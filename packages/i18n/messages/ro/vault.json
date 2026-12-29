@@ -276,7 +276,8 @@
     },
     "approval": {
         "title": "Postare",
-        "askBeforePosting": "Întrebați înainte"
+        "askBeforePosting": "Întrebați înainte",
+        "askBeforePostingHint": "Coworkerul vă arată ce scrie prin această aplicație și așteaptă acordul dumneavoastră. Citirea trece fără acord."
     },
     "usagePrice": {
         "post": "{count, plural, one {# credit} few {# credite} other {# de credite}} per postare"

@@ -76,6 +76,13 @@ describe('editVaultMcp', () => {
         expect(attachVaultItem).not.toHaveBeenCalled()
     })
 
+    it('keeps Ask before posting at a new address', async () => {
+        vi.mocked(getVaultItem).mockResolvedValueOnce({ ...LOURO, mcpServers: [{ ...LOURO.mcpServers[0], askBeforeWriting: true }] } as never)
+        vi.mocked(fetchPublic).mockResolvedValueOnce(new Response(null, { status: 401 }))
+        await editVaultMcp('louro', { name: 'louro', url: 'https://mcp.louro.test/mcp' })
+        expect(edited()).toMatchObject({ mcpServers: [{ name: 'louro', url: 'https://mcp.louro.test/mcp', askBeforeWriting: true }] })
+    })
+
     it('tests a new address that answers without a sign-in, and calls it connected', async () => {
         vi.mocked(getVaultItem).mockResolvedValueOnce(LOURO as never)
         vi.mocked(fetchPublic).mockResolvedValueOnce(new Response('{}', { status: 200 }))

@@ -12,7 +12,7 @@ import { Switch } from '@/components/ui/Switch'
 import { useTheme } from '@/theme/theme'
 import { spacing } from '@/theme/tokens'
 
-// "Ask before posting" of an app that has it (X). The switch moves at once,
+// "Ask before posting" of an entry with an MCP server. The switch moves at once,
 // and a refusal of the hub puts it back and says why. The value moved by hand holds only until the
 // Vault comes back with another one, saved here or anywhere else.
 export function ApprovalSetting({ caller, entry, onSaved }: { caller: Caller; entry: WorkspaceVaultEntry; onSaved: () => void }) {

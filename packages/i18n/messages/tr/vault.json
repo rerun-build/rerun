@@ -276,7 +276,8 @@
     },
     "approval": {
         "title": "Gönderi paylaşma",
-        "askBeforePosting": "Paylaşmadan önce sor"
+        "askBeforePosting": "Paylaşmadan önce sor",
+        "askBeforePostingHint": "Coworker'ınız bu uygulama üzerinden yazdığını size gösterir ve onayınızı bekler. Okuma işlemleri onaysız geçer."
     },
     "usagePrice": {
         "post": "{count, plural, one {# kredi} other {# kredi}} gönderi başına"

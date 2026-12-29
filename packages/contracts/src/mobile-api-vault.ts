@@ -16,7 +16,7 @@ export const workspaceVaultEndpoints = {
     connectVaultEntry: hubEndpoint({ method: 'POST', path: '/api/v1/vault/{id}/connect', response: connectTargetSchema }),
     claimVaultSignIn: hubEndpoint({ method: 'POST', path: '/api/v1/vault/{id}/authorized', body: signInClaimSchema, response: 'none' }),
     setVaultEntryAccess: hubEndpoint({ method: 'POST', path: '/api/v1/vault/{id}/coworkers', body: setVaultEntryAccessInputSchema, response: 'none' }),
-    // "Ask before posting" on an app that has it (X).
+    // "Ask before posting" on an entry of the Vault that has an MCP server.
     setVaultEntryApproval: hubEndpoint({ method: 'POST', path: '/api/v1/vault/{id}/approval', body: setVaultEntryApprovalInputSchema, response: 'none' }),
     // The folders a Google Drive account is held to (RER-1616): browsing its Drive to choose them, and the choice.
     listVaultDriveFolders: hubEndpoint({ method: 'GET', path: '/api/v1/vault/{id}/drive/folders', query: vaultDriveFoldersQuerySchema, response: vaultDriveFoldersSchema }),

@@ -9,15 +9,15 @@ import { PanelList, PanelSection } from '@/components/ui/panel-list'
 import { PanelToggle } from '@/components/ui/panel-row'
 import { useErrorText } from '@/hooks/useErrorText'
 import { CircleCheckIcon } from '@/lib/icons'
+import { askBeforeWritingOf } from '@/lib/vault/ask-before-writing'
 
-// Whether a coworker asks before what it posts or sends through the app, for an app whose catalog entry
-// asks to begin with (X).
+// Whether a coworker asks before what it posts or sends through the entry, for every entry with an MCP server.
 export function VaultApprovalGroup({ entry, changeReason, onChanged }: { entry: VaultEntryView; changeReason?: string; onChanged: () => Promise<void> }) {
     const t = useTranslations('vault')
     const errorText = useErrorText()
-    const asking = entry.mcpServers.find(server => server.askBeforeWriting !== undefined)
+    const { askBeforeWriting } = askBeforeWritingOf(entry)
     const [busy, setBusy] = useState(false)
-    if (!asking) return null
+    if (askBeforeWriting === undefined) return null
 
     const toggle = async (ask: boolean) => {
         setBusy(true)
@@ -33,7 +33,8 @@ export function VaultApprovalGroup({ entry, changeReason, onChanged }: { entry: 
                 <PanelToggle
                     icon={CircleCheckIcon}
                     title={t('approval.askBeforePosting')}
-                    checked={asking.askBeforeWriting === true}
+                    description={t('approval.askBeforePostingHint')}
+                    checked={askBeforeWriting}
                     onCheckedChange={on => void toggle(on)}
                     disabled={busy}
                     disabledReason={changeReason}

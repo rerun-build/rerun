@@ -276,7 +276,8 @@
     },
     "approval": {
         "title": "게시",
-        "askBeforePosting": "게시 전에 확인"
+        "askBeforePosting": "게시 전에 확인",
+        "askBeforePostingHint": "동료가 이 앱으로 작성할 내용을 보여주고 승인을 기다립니다. 읽기는 승인 없이 진행됩니다."
     },
     "usagePrice": {
         "post": "{count, plural, other {# 크레딧}} / 게시물"

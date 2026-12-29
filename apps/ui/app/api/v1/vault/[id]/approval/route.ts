@@ -5,7 +5,7 @@ import { mobileApi } from '@rerun/contracts'
 
 export const dynamic = 'force-dynamic'
 
-// "Ask before posting" on an app that has it (X).
+// "Ask before posting" on an entry of the Vault that has an MCP server.
 export const POST = apiRoute(mobileApi.setVaultEntryApproval, { auth: 'member' }, async ({ ctx, params, body }) => {
     await setVaultEntryAskBeforeWriting(params.id, body.askBeforeWriting, actorFromContext(ctx))
 })

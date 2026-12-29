@@ -276,7 +276,8 @@
     },
     "approval": {
         "title": "פרסום",
-        "askBeforePosting": "לשאול לפני פרסום"
+        "askBeforePosting": "לשאול לפני פרסום",
+        "askBeforePostingHint": "העמית מראה לך מה הוא כותב דרך האפליקציה הזו ומחכה לאישור שלך. קריאה עוברת בלי אישור."
     },
     "usagePrice": {
         "post": "{count, plural, one {קרדיט #} two {# קרדיטים} other {# קרדיטים}} לכל פוסט"

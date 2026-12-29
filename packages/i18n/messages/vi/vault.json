@@ -276,7 +276,8 @@
     },
     "approval": {
         "title": "Đăng bài",
-        "askBeforePosting": "Hỏi trước khi đăng"
+        "askBeforePosting": "Hỏi trước khi đăng",
+        "askBeforePostingHint": "Coworker cho bạn xem nội dung sẽ ghi qua ứng dụng này và chờ bạn đồng ý. Thao tác đọc không cần duyệt."
     },
     "usagePrice": {
         "post": "{count, plural, other {# credit}} mỗi bài đăng"

@@ -151,6 +151,10 @@ const itemFields = {
     // The non-secret inputs of the install form, kept so a reconfigure opens filled in.
     config: z.record(z.string(), z.string()).default({}),
     mcpServers: z.array(mcpServerSchema).default([]),
+    // "Ask before posting" as the person set it, kept on the item so it outlives its servers: a refused
+    // key empties them, and the next compile reads it back. The engine holds each server's own flag;
+    // an older box drops this one, and the servers' flags are all that remain.
+    askBeforeWriting: z.boolean().optional(),
     skills: z.array(vaultSkillSchema).default([]),
     oauth: vaultOAuthSchema.optional(),
     managed: vaultManagedSchema.optional(),
@@ -264,6 +268,7 @@ export const updateVaultItemSchema = z
         authMethodId: z.string().nullable(),
         config: z.record(z.string(), z.string()),
         mcpServers: strictServers,
+        askBeforeWriting: z.boolean(),
         skills: z.array(vaultSkillSchema),
         oauth: vaultOAuthSchema.nullable(),
         managed: vaultManagedSchema.nullable(),

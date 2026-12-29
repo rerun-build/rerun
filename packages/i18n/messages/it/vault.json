@@ -276,7 +276,8 @@
     },
     "approval": {
         "title": "Pubblicazione",
-        "askBeforePosting": "Chiedi prima di pubblicare"
+        "askBeforePosting": "Chiedi prima di pubblicare",
+        "askBeforePostingHint": "Il tuo coworker ti mostra cosa scrive tramite questa app e attende il tuo sì. La lettura passa senza conferma."
     },
     "usagePrice": {
         "post": "{count, plural, one {# credito} other {# crediti}} per post"

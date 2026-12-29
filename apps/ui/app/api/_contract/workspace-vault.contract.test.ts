@@ -149,11 +149,12 @@ describe("the workspace's Vault", () => {
 
     it('says whether an app asks before posting, and switches it', async () => {
         const xServer = { name: 'x', args: [], env: {}, headers: {}, askBeforeWriting: true }
-        vault.listVault.mockResolvedValue({ entries: [entry({ id: STRIPE, slug: 'x', name: 'X', managed: { provider: 'x', serverName: 'x' }, mcpServers: [xServer] }), entry({})], coworkers: [], canAdd: true, isAdmin: false, canRename: true })
+        const docsServer = { name: 'docs', url: 'https://docs.test/mcp', args: [], env: {}, headers: {} }
+        vault.listVault.mockResolvedValue({ entries: [entry({ id: STRIPE, slug: 'x', name: 'X', managed: { provider: 'x', serverName: 'x' }, mcpServers: [xServer] }), entry({ id: NOTION, slug: 'notion', name: 'Notion', mcpServers: [docsServer] }), entry({})], coworkers: [], canAdd: true, isAdmin: false, canRename: true })
         const { GET } = await import('@/app/api/v1/vault/route')
 
         const read = (await expectContract(mobileApi.listVault, await callRoute(GET, mobileApi.listVault))) as { entries: { askBeforeWriting?: boolean }[] }
-        expect(read.entries.map(item => item.askBeforeWriting)).toEqual([true, undefined])
+        expect(read.entries.map(item => item.askBeforeWriting)).toEqual([true, false, undefined])
 
         const { POST } = await import('@/app/api/v1/vault/[id]/approval/route')
         await expectContract(mobileApi.setVaultEntryApproval, await callRoute(POST, mobileApi.setVaultEntryApproval, { params: { id: STRIPE }, body: { askBeforeWriting: false } }))

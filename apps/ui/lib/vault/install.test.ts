@@ -162,6 +162,37 @@ describe('compileIntoVault', () => {
         expect(vi.mocked(createVaultItem).mock.lastCall?.[1].mcpServers).toMatchObject([{ name: 'x', askBeforeWriting: true }])
     })
 
+    it('keeps Ask before posting switched on for an app whose catalog entry never asks', async () => {
+        const docs = serviceManifestSchema.parse({ slug: 'docs', name: 'Docs', mcpServers: [{ name: 'docs', transport: 'http', url: 'https://docs.test/mcp' }] })
+        vi.mocked(getVaultItem).mockResolvedValueOnce({ id: 'item-1', agentIds: [], authMethodId: 'default', envKeys: [], mcpServers: [{ name: 'docs', askBeforeWriting: true }] } as never)
+        await compileIntoVault({ conn, manifest: docs, values: {}, itemId: 'item-1' })
+        expect(vi.mocked(patchVaultItem).mock.lastCall?.[2].mcpServers).toMatchObject([{ name: 'docs', askBeforeWriting: true }])
+
+        await compileIntoVault({ conn, manifest: docs, values: {} })
+        expect(vi.mocked(createVaultItem).mock.lastCall?.[1].mcpServers?.[0]).not.toHaveProperty('askBeforeWriting')
+        expect(vi.mocked(createVaultItem).mock.lastCall?.[1]).not.toHaveProperty('askBeforeWriting')
+    })
+
+    it('gives Ask before posting back to an entry a refused key emptied of its servers', async () => {
+        const docs = serviceManifestSchema.parse({ slug: 'docs', name: 'Docs', mcpServers: [{ name: 'docs', transport: 'http', url: 'https://docs.test/mcp' }] })
+        vi.mocked(getVaultItem).mockResolvedValueOnce({ id: 'item-1', agentIds: [], authMethodId: 'default', envKeys: [], mcpServers: [], askBeforeWriting: true } as never)
+        await compileIntoVault({ conn, manifest: docs, values: {}, itemId: 'item-1' })
+        expect(vi.mocked(patchVaultItem).mock.lastCall?.[2]).toMatchObject({ askBeforeWriting: true, mcpServers: [{ name: 'docs', askBeforeWriting: true }] })
+    })
+
+    it('holds a server the catalog renamed or added when the entry asks', async () => {
+        const docs = serviceManifestSchema.parse({ slug: 'docs', name: 'Docs', mcpServers: [{ name: 'docs-read', transport: 'http', url: 'https://docs.test/read' }, { name: 'docs-write', transport: 'http', url: 'https://docs.test/write' }] })
+        vi.mocked(getVaultItem).mockResolvedValueOnce({ id: 'item-1', agentIds: [], authMethodId: 'default', envKeys: [], mcpServers: [{ name: 'docs', askBeforeWriting: true }] } as never)
+        await compileIntoVault({ conn, manifest: docs, values: {}, itemId: 'item-1' })
+        expect(vi.mocked(patchVaultItem).mock.lastCall?.[2]).toMatchObject({
+            askBeforeWriting: true,
+            mcpServers: [
+                { name: 'docs-read', askBeforeWriting: true },
+                { name: 'docs-write', askBeforeWriting: true },
+            ],
+        })
+    })
+
     it('drops the variables of the method it was compiled with before', async () => {
         vi.mocked(getVaultItem).mockResolvedValueOnce({ id: 'item-1', agentIds: [], authMethodId: 'oauth', envKeys: ['OLD_TOKEN', 'RERUN_SVC_ATLASSIAN_ATLASSIAN_API_TOKEN'] } as never)
         await compileIntoVault({ conn, manifest, values, authMethodId: 'api-token', itemId: 'item-1' })

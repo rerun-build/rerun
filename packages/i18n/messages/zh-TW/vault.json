@@ -276,7 +276,8 @@
     },
     "approval": {
         "title": "發文",
-        "askBeforePosting": "發文前先詢問"
+        "askBeforePosting": "發文前先詢問",
+        "askBeforePostingHint": "同事會先顯示透過此應用程式要寫入的內容，等你同意後再執行。讀取操作無需確認。"
     },
     "usagePrice": {
         "post": "{count, plural, other {# 點數}} / 則貼文"

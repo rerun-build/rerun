@@ -412,15 +412,17 @@ export async function renameVaultEntry(itemId: string, name: string | null, acto
     return patchVaultItem(ctx.conn, itemId, { customLabel, ...(skills ? { skills } : {}) })
 }
 
-// Whether a coworker asks before what it posts or sends through the app. Only an app whose catalog entry
-// asks to begin with (X) has the setting.
+// Whether a coworker asks before what it posts or sends through the entry: every entry with an MCP
+// server has the setting, and the engine holds the tools of those servers that write. The guard is
+// the person's: a coworker's run may switch it on, never off.
 export async function setVaultEntryAskBeforeWriting(itemId: string, ask: boolean, actor?: Actor): Promise<VaultItemSummary> {
     const ctx = await vaultContext(actor)
+    if (!ask && ctx.actor.kind === 'user' && ctx.actor.throughCoworker) throw new Error('A coworker cannot switch off Ask before posting: the person does it in the Vault')
     const item = await readItem(ctx, itemId)
     await assertCanChangeItem(ctx.actor, item, ctx)
-    if (!item.mcpServers.some(server => server.askBeforeWriting !== undefined)) throw new Error('This app has no approval setting')
-    const mcpServers = item.mcpServers.map(server => (server.askBeforeWriting === undefined ? server : { ...server, askBeforeWriting: ask }))
-    return patchVaultItem(ctx.conn, itemId, { mcpServers })
+    if (item.mcpServers.length === 0) throw new Error('Only an entry with an MCP server asks before posting')
+    const mcpServers = item.mcpServers.map(server => ({ ...server, askBeforeWriting: ask }))
+    return patchVaultItem(ctx.conn, itemId, { mcpServers, askBeforeWriting: ask })
 }
 
 // Loaded here rather than at the top: services.service imports this module.

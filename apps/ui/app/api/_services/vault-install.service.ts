@@ -538,7 +538,7 @@ export async function editVaultMcp(itemId: string, input: EditVaultMcpInput, act
     const runsOn = url ? undefined : input.runsOn === undefined ? server.runsOn : (input.runsOn ?? undefined)
     const sameTarget = url ? url === server.url : command === server.command && JSON.stringify(args) === JSON.stringify(server.args) && runsOn === server.runsOn
     const transport = input.transport ?? (url === server.url ? server.transport : undefined)
-    const next = { name: server.name, ...(url ? { url, ...(transport ? { transport } : {}), args: [] } : { command, args, ...(runsOn ? { runsOn } : {}) }), headers, env }
+    const next = { name: server.name, ...(url ? { url, ...(transport ? { transport } : {}), args: [] } : { command, args, ...(runsOn ? { runsOn } : {}) }), headers, env, ...(server.askBeforeWriting === undefined ? {} : { askBeforeWriting: server.askBeforeWriting }) }
 
     if (sameTarget && sameRecord(headers, server.headers) && sameRecord(env, server.env)) return { item: await patchVaultItem(ctx.conn, itemId, { name }), test: null }
 

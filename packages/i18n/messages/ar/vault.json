@@ -276,7 +276,8 @@
     },
     "approval": {
         "title": "النشر",
-        "askBeforePosting": "اسأل قبل النشر"
+        "askBeforePosting": "اسأل قبل النشر",
+        "askBeforePostingHint": "يعرض عليك زميلك ما يكتبه عبر هذا التطبيق وينتظر موافقتك. القراءة تمر دون موافقة."
     },
     "usagePrice": {
         "post": "{count, plural, zero {# رصيد} one {رصيد واحد} two {رصيدان} few {# أرصدة} many {# رصيدًا} other {# رصيد}} لكل منشور"

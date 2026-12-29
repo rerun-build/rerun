@@ -1,5 +1,6 @@
 import { agentKindOfEngineId, ONEDRIVE_TOOLKIT, vaultAccountLabel, type VaultAddResultView, type VaultItemSummary, type VaultEntryState, type VaultEntryView, type VaultListing, type WorkspaceVault, type WorkspaceVaultEntry } from '@rerun/contracts'
 
+import { askBeforeWritingOf } from '@/lib/vault/ask-before-writing'
 import { neverSignedIn } from '@/lib/vault/health'
 import type { VaultAddResult } from '@/lib/vault/types'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
@@ -51,11 +52,6 @@ function toVaultEntryView(entry: VaultEntryView, icons: Map<string, string | nul
         ...(entry.driveFolders === undefined || (!scopesOneDrive && entry.composio?.toolkit === ONEDRIVE_TOOLKIT) ? {} : { driveFolders: entry.driveFolders }),
         ...(entry.kind === 'secret' && !entry.api ? { variables: entry.envKeys } : {}),
     }
-}
-
-function askBeforeWritingOf(entry: VaultEntryView): { askBeforeWriting?: boolean } {
-    const server = entry.mcpServers.find(candidate => candidate.askBeforeWriting !== undefined)
-    return server ? { askBeforeWriting: server.askBeforeWriting === true } : {}
 }
 
 // The Vault as the phone reads it: the entries with their app's icon, the coworkers that may hold

@@ -61,7 +61,7 @@ export async function addOwnApi(caller: Caller, input: AddVaultApiInputView): Pr
     return hub(mobileApi.addVaultApi, { ...caller, body: input })
 }
 
-// "Ask before posting" on an app that has it (X).
+// "Ask before posting" on an entry of the Vault that has an MCP server.
 export async function setVaultEntryApproval(caller: Caller, itemId: string, askBeforeWriting: boolean): Promise<void> {
     await hub(mobileApi.setVaultEntryApproval, { ...caller, params: { id: itemId }, body: { askBeforeWriting } })
 }

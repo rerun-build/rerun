@@ -276,7 +276,8 @@
     },
     "approval": {
         "title": "Posten",
-        "askBeforePosting": "Vraag voor het posten"
+        "askBeforePosting": "Vraag voor het posten",
+        "askBeforePostingHint": "Je coworker laat zien wat hij via deze app schrijft en wacht op je akkoord. Lezen gaat gewoon door."
     },
     "usagePrice": {
         "post": "{count, plural, one {# credit} other {# credits}} per post"

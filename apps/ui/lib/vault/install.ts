@@ -42,6 +42,13 @@ export function accountSkillsOf(manifest: ServiceManifest, item: Pick<VaultItemS
     return vaultSkills(compileServiceParts(manifest, item.config, method.id, VAULT_AGENT_REF, accountOf(item)).skills)
 }
 
+// The entry's own record of the choice, else what its servers say once one of them carries it.
+function askedOn(item: Pick<VaultItemSummary, 'askBeforeWriting' | 'mcpServers'>): boolean | undefined {
+    if (item.askBeforeWriting !== undefined) return item.askBeforeWriting
+    const servers = item.mcpServers ?? []
+    return servers.some(server => server.askBeforeWriting !== undefined) ? servers.some(server => server.askBeforeWriting === true) : undefined
+}
+
 export type VaultInstall = {
     conn: EngineConnection
     manifest: ServiceManifest
@@ -61,15 +68,16 @@ export async function compileIntoVault(install: VaultInstall): Promise<CompileRe
     const { conn, manifest, values, authMethodId, instance, itemId, engineAgentId } = install
     const current = itemId ? await getVaultItem(conn, itemId) : null
     const compiled = compileServiceParts(manifest, values, authMethodId, VAULT_AGENT_REF, current ? accountOf(current) : { instanceId: instance?.instanceId, label: instance?.label })
+    // "Ask before posting" as the person set it survives a recompile, which would bring back the catalog's
+    // default, on every server compiled: one renamed or added is held too, and so are the servers of an
+    // entry a refused key emptied, which only the entry itself still remembers.
+    const asked = current ? askedOn(current) : undefined
     const fields = {
         status: compiled.status,
         authMethodId: compiled.authMethodId,
         config: compiled.config,
-        mcpServers: compiled.servers.map(server => {
-            // "Ask before posting" turned off by the person survives a recompile, which would set it back on.
-            const asked = current?.mcpServers?.find(candidate => candidate.name === server.name)?.askBeforeWriting
-            return server.askBeforeWriting === undefined || asked === undefined ? server : { ...server, askBeforeWriting: asked }
-        }),
+        mcpServers: asked === undefined ? compiled.servers : compiled.servers.map(server => ({ ...server, askBeforeWriting: asked })),
+        ...(asked === undefined ? {} : { askBeforeWriting: asked }),
         skills: vaultSkills(compiled.skills),
     }
     // The account an entry is connected to survives a recompile, so that signing in again can replace it.

@@ -276,7 +276,8 @@
     },
     "approval": {
         "title": "Publication",
-        "askBeforePosting": "Demander avant de publier"
+        "askBeforePosting": "Demander avant de publier",
+        "askBeforePostingHint": "Votre coworker vous montre ce qu'il écrit via cette app et attend votre accord. La lecture passe sans accord."
     },
     "usagePrice": {
         "post": "{count, plural, one {# crédit} other {# crédits}} par post"

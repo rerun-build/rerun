@@ -276,7 +276,8 @@
     },
     "approval": {
         "title": "发帖",
-        "askBeforePosting": "发帖前询问"
+        "askBeforePosting": "发帖前询问",
+        "askBeforePostingHint": "同事会先展示通过此应用要写入的内容，等你同意后再执行。读取操作无需确认。"
     },
     "usagePrice": {
         "post": "{count, plural, other {# 积分}} / 条帖子"

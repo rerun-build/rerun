@@ -276,7 +276,8 @@
     },
     "approval": {
         "title": "投稿",
-        "askBeforePosting": "投稿前に確認"
+        "askBeforePosting": "投稿前に確認",
+        "askBeforePostingHint": "コワーカーはこのアプリで書き込む内容を表示し、承認を待ちます。読み取りは確認なしで実行されます。"
     },
     "usagePrice": {
         "post": "{count, plural, other {#クレジット}} / 投稿"

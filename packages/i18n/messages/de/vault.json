@@ -276,7 +276,8 @@
     },
     "approval": {
         "title": "Posten",
-        "askBeforePosting": "Vor dem Posten fragen"
+        "askBeforePosting": "Vor dem Posten fragen",
+        "askBeforePostingHint": "Dein Coworker zeigt dir, was er über diese App schreibt, und wartet auf dein Ja. Lesen geht ohne Frage durch."
     },
     "usagePrice": {
         "post": "{count, plural, one {# Credit} other {# Credits}} pro Post"
