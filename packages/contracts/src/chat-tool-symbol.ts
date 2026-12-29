@@ -68,6 +68,7 @@ const SYMBOL_OF_TOOL: Record<LabelledTool, ToolSymbol> = {
     team_list_runs: 'history',
     team_get_run: 'history',
     ai_status: 'gauge',
+    set_own_model: 'gauge',
 
     schedule_list: 'calendar',
     schedule_create: 'calendar',

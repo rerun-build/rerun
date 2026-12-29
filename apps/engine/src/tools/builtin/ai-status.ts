@@ -1,6 +1,6 @@
 import { tool, type ToolSet } from 'ai'
 import { z } from 'zod'
-import { PROVIDER_LABELS, RERUN_CONNECTION_ID, creditsFromMicros, type HubRerunCredit, type Provider } from '@rerun/contracts'
+import { PROVIDER_LABELS, RERUN_CONNECTION_ID, creditsFromMicros, errorMessage, type HubRerunCredit, type Provider } from '@rerun/contracts'
 import { isUsable } from '../../agents/availability.js'
 import { answeringModel } from '../../agents/rerun-upstream.js'
 import { readBoxDefault } from '../../connections/default.js'
@@ -11,7 +11,7 @@ import { awaitPendingPlanLimits, refreshStalePlanLimits } from '../../connection
 import { listConnections } from '../../connections/registry.js'
 import type { LoadedConnection } from '../../connections/types.js'
 import type { RunContext } from '../../runtime/context.js'
-import { callHub } from '../../runtime/hub.js'
+import { ACCOUNT_HUB_TIMEOUT_MS, callHub } from '../../runtime/hub.js'
 import { productName, productText } from '../../brand/brand.js'
 
 const SUBSCRIPTION_PROVIDERS: ReadonlySet<Provider> = new Set(['claude', 'codex', 'opencode', 'grok', 'antigravity', 'kimi'])
@@ -70,11 +70,42 @@ async function readRerunCredit(ctx: RunContext) {
     }
 }
 
+export const SET_OWN_MODEL_TOOL = 'set_own_model'
+
+// The person this chat turn is from, writing to the agent themselves: never a routine, a coworker's
+// call, a check-in, or a message the Chief of Staff relayed in their name.
+function asksForItself(ctx: Pick<RunContext, 'author' | 'called' | 'calledBy' | 'readOnly'>): boolean {
+    return Boolean(ctx.author) && ctx.author?.via !== 'foreman' && !ctx.called && !ctx.calledBy && !ctx.readOnly
+}
+
+// The hub saves the model as the picker does, with the right of the person behind the turn, and answers
+// a model the workspace cannot run with the list of what it can.
+function setOwnModelTool(ctx: RunContext): ToolSet {
+    return {
+        [SET_OWN_MODEL_TOOL]: tool({
+            description:
+                'Switch the model you run on, when the user asks you to in this conversation (e.g. "switch to Gemini 4 Neon"). It becomes your model in every conversation, the same change as the model picker, and the next message runs on it; this reply ends on the current one. Pass a model from the `models` of ai_status, and connectionId when several connections serve it. A model the workspace does not run is refused with the list of the ones it does, and nothing changes: tell the user and name them. Only when the user asked for it themselves, never on your own initiative.',
+            inputSchema: z.object({
+                model: z.string().describe("Model id, as ai_status lists it, e.g. 'gemini-4-neon'"),
+                connectionId: z.string().optional().describe('Id of the connection that serves it, from ai_status. Needed only when several connections serve the model.'),
+            }),
+            execute: async ({ model, connectionId }) => {
+                try {
+                    return await callHub(ctx.agent, SET_OWN_MODEL_TOOL, { model, ...(connectionId ? { connectionId } : {}) }, ACCOUNT_HUB_TIMEOUT_MS)
+                } catch (err) {
+                    return { error: `Your model was not changed: ${errorMessage(err)}` }
+                }
+            },
+        }),
+    }
+}
+
 export function aiStatusTools(ctx: RunContext): ToolSet {
     return {
+        ...(asksForItself(ctx) ? setOwnModelTool(ctx) : {}),
         ai_status: tool({
             description:
-                productText('See which AI you run on right now (connection, provider, model), the default of the workspace, every AI provider connected to it, and what is left on each: the Rerun credit, and for a Claude, Codex, OpenCode or Grok subscription the percentage used of each limit window with when it resets. Call it when the user asks which AI or model you use, what they can switch to, how much credit or quota is left, or why you stopped on a limit. API keys carry no quota here, only whether they work. A subscription with no reading yet has planLimits null: say it is unknown, never guess a figure. `models` are the models switched on; an OpenCode connection also lists in availableButOff the models its provider serves today that are switched off, which the user switches on in AI providers, on the page of the connection. The model list follows the provider on its own: nothing has to be reconnected. State the credit in credits, never in dollars. Read-only: to switch model, the user picks it in your settings.'),
+                productText('See which AI you run on right now (connection, provider, model), the default of the workspace, every AI provider connected to it, and what is left on each: the Rerun credit, and for a Claude, Codex, OpenCode or Grok subscription the percentage used of each limit window with when it resets. Call it when the user asks which AI or model you use, what they can switch to, how much credit or quota is left, or why you stopped on a limit. API keys carry no quota here, only whether they work. A subscription with no reading yet has planLimits null: say it is unknown, never guess a figure. `models` are the models switched on; an OpenCode connection also lists in availableButOff the models its provider serves today that are switched off, which the user switches on in AI providers, on the page of the connection. The model list follows the provider on its own: nothing has to be reconnected. State the credit in credits, never in dollars.' + (asksForItself(ctx) ? ` When the user asks to switch model, call ${SET_OWN_MODEL_TOOL} yourself.` : ' To switch model, the user picks it in the model picker of the chat.')),
             inputSchema: z.object({}),
             execute: async () => {
                 const connections = await listConnections()
