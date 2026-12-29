@@ -794,15 +794,11 @@
         "manage": "Gérer les connexions"
     },
     "coworkerRoutes": {
-        "title": "Routes",
-        "workspaceRoutes": "Routes du workspace",
-        "ownRoutes": "Routes propres",
         "followsReason": "Personnalisez pour changer les routes de ce coworker",
         "customize": "Personnaliser",
         "reset": "Utiliser les routes du workspace",
         "editWorkspace": "Modifier les routes du workspace",
         "full": "{max} routes au maximum",
-        "boxRoutes": "Routes de {box}",
         "resetToBox": "Utiliser les routes de {box}",
         "editBox": "Modifier les routes de {box}"
     },
@@ -1007,8 +1003,6 @@
         "revokeFailed": "Impossible de révoquer ce lien",
         "revoked": "Lien révoqué",
         "revokedDescription": "{count, plural, one {La copie qu'il contenait a été supprimée. Qui l'ouvre maintenant n'obtient rien.} other {Les copies qu'il contenait ont été supprimées. Qui l'ouvre maintenant n'obtient rien.}}",
-        "label": "Liens de partage",
-        "helper": "Toute personne en ayant un peut ajouter une copie de ce coworker à son propre board.",
         "carried": {
             "memories": "Souvenirs",
             "database": "Base de données",
@@ -1107,9 +1101,6 @@
     "accessSummary": {
         "youManage": "Vous gérez ce coworker",
         "youCanUse": "Vous pouvez utiliser ce coworker",
-        "youManageViaBox": "Vous gérez ce coworker, via la Box {box}",
-        "youCanUseViaBox": "Vous pouvez utiliser ce coworker, via la Box {box}",
-        "viaBox": "via la Box {box}",
         "everyone": "Tout le workspace",
         "adminsOnly": "Admins uniquement",
         "peopleViaBox": "{count, plural, one {# personne} other {# personnes}}, via la Box {box}"
@@ -1153,10 +1144,6 @@
     },
     "agentPanel": {
         "coworkerCard": "Fiche du coworker"
-    },
-    "agentAccessRow": {
-        "label": "Accès",
-        "manage": "Gérer l'accès"
     },
     "agentCombobox": {
         "unassigned": "Non attribué",
@@ -1220,35 +1207,41 @@
         "name": "Nom",
         "inactive": "Ce coworker est inactif : sa configuration ne peut être ni chargée ni modifiée.",
         "active": {
-            "onLabel": "Allumé",
-            "offLabel": "Éteint",
-            "onHelper": "Il répond, lance ses routines et réagit à ses déclencheurs.",
-            "offHelper": "Il ne tourne pas et ne coûte rien. Tout est conservé.",
             "noFreeSlot": "Aucune place de coworker libre sur votre plan : éteignez un autre coworker ou passez à un plan supérieur.",
             "switchedOn": "{name} est allumé",
             "switchedOff": "{name} est éteint",
             "switchOnFailed": "Impossible d'allumer ce coworker",
             "switchOffFailed": "Impossible d'éteindre ce coworker"
         },
-        "soul": {
-            "label": "Âme (prompt système)",
-            "dialogTitle": "Modifier le prompt système",
-            "placeholder": "Tu es..."
-        },
         "verbosity": {
-            "label": "Verbosité",
-            "helper": "La longueur de ses réponses, pas la quantité de travail qu'il fait.",
             "minimal": "Minimale",
             "concise": "Concise",
             "normal": "Normale",
             "detailed": "Détaillée"
         },
         "notifications": {
-            "label": "Notifications",
-            "choose": "Choisir ce qui vous parvient"
+            "label": "Notifications"
         },
         "delete": "Supprimer le coworker",
-        "deleteButton": "Supprimer"
+        "deleteButton": "Supprimer",
+        "groups": {
+            "identity": "Identité",
+            "answers": "Réponses",
+            "access": "Accès et notifications"
+        },
+        "rows": {
+            "active": "Actif",
+            "instructions": "Instructions",
+            "emptyInstructions": "À écrire",
+            "replyLength": "Longueur des réponses",
+            "routing": "Routage intelligent",
+            "routes": "{count, plural, one {# route} other {# routes}}",
+            "backups": "Modèles de secours",
+            "noBackups": "Aucun",
+            "people": "Personnes",
+            "links": "Liens de partage",
+            "variables": "Variables"
+        }
     },
     "coworkerLook": {
         "color": "Couleur",
@@ -1512,8 +1505,7 @@
     "memberInstructions": {
         "label": "Vos instructions",
         "helper": "Comment le Chief of Staff doit s'adresser à vous et travailler avec vous. Vous seul les voyez, et il les suit dans chacune de vos conversations. Jusqu'à {max, number} caractères.",
-        "dialogTitle": "Vos instructions au Chief of Staff",
-        "placeholder": "Ne m'appelez jamais par mon prénom. Réponses courtes."
+        "dialogTitle": "Vos instructions au Chief of Staff"
     },
     "coworkerBackups": {
         "workspaceChain": "Chaîne du workspace",

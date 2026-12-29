@@ -42,7 +42,7 @@ The counter-example not to reproduce: `SkeletonRows` (stacked `h-4 w-full` bars)
 | `SkeletonTable` | header + rows, `rows`/`cols` | `AgentPanelData` |
 | `SkeletonCardGrid` | bordered cards in a grid | `AgentPanelTools` |
 | `SkeletonChat` | user/assistant bubbles | `AgentChat` |
-| `SkeletonForm` | label+field, separators, switches, textarea | `AgentPanelSettings` |
+| `SkeletonForm` | label+field, separators, switches, textarea | - |
 | `SkeletonRows` | flat bars, **almost never the right choice** | - |
 
 ## The boundary: what is not a content load

@@ -794,15 +794,11 @@
         "manage": "接続を管理"
     },
     "coworkerRoutes": {
-        "title": "ルート",
-        "workspaceRoutes": "ワークスペースのルート",
-        "ownRoutes": "独自のルート",
         "followsReason": "このコワーカーのルートを変更するには、カスタマイズしてください",
         "customize": "カスタマイズ",
         "reset": "ワークスペースのルートを使用",
         "editWorkspace": "ワークスペースのルートを編集",
         "full": "ルートは最大{max}件",
-        "boxRoutes": "{box}のルート",
         "resetToBox": "{box}のルートを使用",
         "editBox": "{box}のルートを編集"
     },
@@ -1007,8 +1003,6 @@
         "revokeFailed": "このリンクを取り消せませんでした",
         "revoked": "リンクを取り消しました",
         "revokedDescription": "{count, plural, other {リンクに含まれていたコピーは削除されました。今リンクを開いても何も得られません。}}",
-        "label": "共有リンク",
-        "helper": "リンクを持っている人は誰でも、このコワーカーのコピーを自分のボードに追加できます。",
         "carried": {
             "memories": "メモリ",
             "database": "データベース",
@@ -1107,9 +1101,6 @@
     "accessSummary": {
         "youManage": "あなたはこのコワーカーを管理しています",
         "youCanUse": "あなたはこのコワーカーを利用できます",
-        "youManageViaBox": "Box {box}を通じて、あなたはこのコワーカーを管理しています",
-        "youCanUseViaBox": "Box {box}を通じて、あなたはこのコワーカーを利用できます",
-        "viaBox": "Box {box}経由",
         "everyone": "ワークスペースの全員",
         "adminsOnly": "管理者のみ",
         "peopleViaBox": "{count, plural, other {#人}}、Box {box}経由"
@@ -1153,10 +1144,6 @@
     },
     "agentPanel": {
         "coworkerCard": "コワーカーカード"
-    },
-    "agentAccessRow": {
-        "label": "アクセス",
-        "manage": "アクセスを管理"
     },
     "agentCombobox": {
         "unassigned": "未割り当て",
@@ -1220,35 +1207,41 @@
         "name": "名前",
         "inactive": "このコワーカーは無効なため、設定の読み込みも変更もできません。",
         "active": {
-            "onLabel": "オン",
-            "offLabel": "オフ",
-            "onHelper": "応答し、ルーティンを実行し、トリガーに反応します。",
-            "offHelper": "実行されず、費用もかかりません。すべて保持されます。",
             "noFreeSlot": "プランにコワーカーの空き枠がありません。他のコワーカーをオフにするか、アップグレードしてください。",
             "switchedOn": "{name}をオンにしました",
             "switchedOff": "{name}をオフにしました",
             "switchOnFailed": "このコワーカーをオンにできませんでした",
             "switchOffFailed": "このコワーカーをオフにできませんでした"
         },
-        "soul": {
-            "label": "ソウル（システムプロンプト）",
-            "dialogTitle": "システムプロンプトを編集",
-            "placeholder": "あなたは..."
-        },
         "verbosity": {
-            "label": "回答の長さ",
-            "helper": "作業量ではなく、回答の長さを決めます。",
             "minimal": "最小",
             "concise": "簡潔",
             "normal": "標準",
             "detailed": "詳細"
         },
         "notifications": {
-            "label": "通知",
-            "choose": "受け取る通知を選択"
+            "label": "通知"
         },
         "delete": "コワーカーを削除",
-        "deleteButton": "削除"
+        "deleteButton": "削除",
+        "groups": {
+            "identity": "基本情報",
+            "answers": "回答",
+            "access": "アクセスと通知"
+        },
+        "rows": {
+            "active": "有効",
+            "instructions": "指示",
+            "emptyInstructions": "指示を書く",
+            "replyLength": "回答の長さ",
+            "routing": "スマートルーティング",
+            "routes": "{count, plural, other {ルート#件}}",
+            "backups": "バックアップモデル",
+            "noBackups": "なし",
+            "people": "メンバー",
+            "links": "共有リンク",
+            "variables": "変数"
+        }
     },
     "coworkerLook": {
         "color": "色",
@@ -1512,8 +1505,7 @@
     "memberInstructions": {
         "label": "あなたの指示",
         "helper": "Chief of Staffがあなたをどう呼び、どう一緒に働くか。あなたにだけ表示され、あなたのすべての会話でChief of Staffが従います。最大{max, number}文字です。",
-        "dialogTitle": "Chief of Staffへのあなたの指示",
-        "placeholder": "下の名前で呼ばないでください。回答は短くしてください。"
+        "dialogTitle": "Chief of Staffへのあなたの指示"
     },
     "coworkerBackups": {
         "workspaceChain": "ワークスペースのチェーン",

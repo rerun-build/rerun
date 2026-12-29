@@ -794,15 +794,11 @@
         "manage": "연결 관리"
     },
     "coworkerRoutes": {
-        "title": "라우트",
-        "workspaceRoutes": "워크스페이스 라우트",
-        "ownRoutes": "자체 라우트",
         "followsReason": "이 동료의 라우트를 바꾸려면 직접 설정하세요",
         "customize": "직접 설정",
         "reset": "워크스페이스 라우트 사용",
         "editWorkspace": "워크스페이스 라우트 편집",
         "full": "라우트는 최대 {max}개",
-        "boxRoutes": "{box} 라우트",
         "resetToBox": "{box} 라우트 사용",
         "editBox": "{box} 라우트 편집"
     },
@@ -1007,8 +1003,6 @@
         "revokeFailed": "이 링크를 취소할 수 없어요",
         "revoked": "링크를 취소했어요",
         "revokedDescription": "{count, plural, other {링크에 담긴 복사본이 삭제됐어요. 이제 링크를 열어도 아무것도 받을 수 없어요.}}",
-        "label": "공유 링크",
-        "helper": "링크를 가진 누구나 자기 보드에 이 동료의 복사본을 추가할 수 있어요.",
         "carried": {
             "memories": "기억",
             "database": "데이터베이스",
@@ -1107,9 +1101,6 @@
     "accessSummary": {
         "youManage": "이 동료를 관리하고 있어요",
         "youCanUse": "이 동료를 사용할 수 있어요",
-        "youManageViaBox": "이 동료를 관리하고 있어요(Box {box} 경유)",
-        "youCanUseViaBox": "이 동료를 사용할 수 있어요(Box {box} 경유)",
-        "viaBox": "Box {box} 경유",
         "everyone": "워크스페이스의 모든 사람",
         "adminsOnly": "관리자만",
         "peopleViaBox": "{count, plural, other {#명}}, Box {box} 경유"
@@ -1153,10 +1144,6 @@
     },
     "agentPanel": {
         "coworkerCard": "동료 카드"
-    },
-    "agentAccessRow": {
-        "label": "접근 권한",
-        "manage": "접근 권한 관리"
     },
     "agentCombobox": {
         "unassigned": "할당 안 됨",
@@ -1220,35 +1207,41 @@
         "name": "이름",
         "inactive": "이 동료는 비활성 상태라 구성을 불러오거나 바꿀 수 없어요.",
         "active": {
-            "onLabel": "켜짐",
-            "offLabel": "꺼짐",
-            "onHelper": "응답하고, 루틴을 실행하며, 트리거에 반응합니다.",
-            "offHelper": "실행되지 않으며 비용도 들지 않습니다. 모든 것이 보관됩니다.",
             "noFreeSlot": "플랜에 남은 동료 자리가 없습니다: 다른 동료를 끄거나 업그레이드하세요.",
             "switchedOn": "{name}이(가) 켜졌습니다",
             "switchedOff": "{name}이(가) 꺼졌습니다",
             "switchOnFailed": "이 동료를 켤 수 없습니다",
             "switchOffFailed": "이 동료를 끌 수 없습니다"
         },
-        "soul": {
-            "label": "소울(시스템 프롬프트)",
-            "dialogTitle": "시스템 프롬프트 편집",
-            "placeholder": "당신은..."
-        },
         "verbosity": {
-            "label": "답변 길이",
-            "helper": "작업량이 아니라 답변 길이를 정해요.",
             "minimal": "최소",
             "concise": "간결",
             "normal": "보통",
             "detailed": "자세히"
         },
         "notifications": {
-            "label": "알림",
-            "choose": "받을 알림 선택"
+            "label": "알림"
         },
         "delete": "동료 삭제",
-        "deleteButton": "삭제"
+        "deleteButton": "삭제",
+        "groups": {
+            "identity": "기본 정보",
+            "answers": "답변",
+            "access": "접근 권한 및 알림"
+        },
+        "rows": {
+            "active": "활성",
+            "instructions": "지침",
+            "emptyInstructions": "작성하기",
+            "replyLength": "답변 길이",
+            "routing": "스마트 라우팅",
+            "routes": "{count, plural, other {라우트 #개}}",
+            "backups": "백업 모델",
+            "noBackups": "없음",
+            "people": "사용자",
+            "links": "공유 링크",
+            "variables": "변수"
+        }
     },
     "coworkerLook": {
         "color": "색상",
@@ -1512,8 +1505,7 @@
     "memberInstructions": {
         "label": "내 지침",
         "helper": "Chief of Staff가 나를 어떻게 부르고 어떻게 함께 일할지 정해요. 나만 볼 수 있고, 모든 대화에서 이 지침을 따라요. 최대 {max, number}자.",
-        "dialogTitle": "Chief of Staff에게 주는 내 지침",
-        "placeholder": "이름으로 부르지 마세요. 답은 짧게 해 주세요."
+        "dialogTitle": "Chief of Staff에게 주는 내 지침"
     },
     "coworkerBackups": {
         "workspaceChain": "워크스페이스 체인",

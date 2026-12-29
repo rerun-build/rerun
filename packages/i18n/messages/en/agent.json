@@ -6,7 +6,6 @@
         "mcpOAuthAuthorize.useBrowserPrompt": "Sent in the chat as the person's own message to a coworker (an AI agent): informal, addressed to the coworker. {app} is the app's name, {brand} the product name. MCP is a protocol name, kept as is.",
         "mcpOAuthAuthorize.askNamed": "Button that sends that message to {name}, a coworker or the Chief of Staff.",
         "shareCta.planAdd": "Button adding a coworker shared through a link. {price} is the monthly plan price like \"$49\".",
-        "accessSummary.viaBox": "A Box is a group of coworkers; {box} is its name.",
         "agentCard.destinations.memories": "Card button opening what the coworker knows (its memories).",
         "agentCard.destinations.monitoring": "Card button opening the coworker's activity and usage.",
         "agentCard.destinations.scheduled": "Card button opening the coworker's scheduled tasks.",
@@ -32,7 +31,6 @@
         "agentPanelScheduled.editor.testRun": "Button: run the scheduled task once now, to test it.",
         "agentPanelServices.account": "Menu item of an installed paid app: opens the picker of the account the app is bound to.",
         "agentPanelServices.uninstallLabeledConfirm": "{label} is the name the user gave to this account of the app (e.g. Work).",
-        "agentPanelSettings.soul.label": "The soul is the coworker's system prompt, its core instructions.",
         "coworkerLook.shuffle": "Button that dresses the coworker's character in a random look.",
         "coworkerLook.reset": "Button that gives the coworker's character back the look it was born with.",
         "coworkerLook.eyesOptions": "Accessible names of the eye shapes a coworker's character can wear, read by a screen reader and shown on hover.",
@@ -110,11 +108,16 @@
         "agentPanelSkills.toBrain": "Short button: moves this skill into the Brain so every coworker can use it.",
         "memberInstructions.label": "Field in the Chief of Staff's settings where a person writes their own standing instructions to it (an AI assistant).",
         "memberInstructions.helper": "Under that field. \"it\" is the Chief of Staff. {max} is a number of characters.",
-        "memberInstructions.placeholder": "Example instructions, written by the person to the Chief of Staff, in the first person.",
         "modelSelector.defaultFor": "Shown for a few seconds in the model pill of the chat composer, with a check, once the picked model is saved as the coworker's own model for every conversation. {name} is the coworker's name.",
         "resetGeneral.formerTitle": "Name given to a coworker's former main conversation (General) once it was reset and archived, so it can be told apart from the new General. {date} is a short day and month already formatted for the language, e.g. \"Dec 15\".",
         "modelPickerProviders.pitch.antigravity.plan": "Google AI Pro and Google AI Ultra are the names of Google's paid AI plans: keep them as they are.",
-        "modelPickerProviders.pitch.kimi.plan": "Kimi Code is the name of Moonshot AI's paid coding plan: a product name, keep it as it is."
+        "modelPickerProviders.pitch.kimi.plan": "Kimi Code is the name of Moonshot AI's paid coding plan: a product name, keep it as it is.",
+        "agentPanelSettings.groups.identity": "Title of a group of settings of an AI coworker: its name, whether it is active, its instructions.",
+        "agentPanelSettings.groups.answers": "Title of a group of settings about the replies the coworker writes: their length, the models that write them.",
+        "agentPanelSettings.rows.active": "Label of an on/off switch: the coworker is active.",
+        "agentPanelSettings.rows.emptyInstructions": "Shown under the row « Instructions » when none are written yet: click to write them.",
+        "agentPanelSettings.rows.noBackups": "Shown under « Backup models » when there is no backup model.",
+        "agentPanelSettings.rows.people": "Row that says who in the workspace can use the coworker."
     },
     "agentCard": {
         "destinations": {
@@ -910,15 +913,11 @@
         "manage": "Manage connections"
     },
     "coworkerRoutes": {
-        "title": "Routes",
-        "workspaceRoutes": "Workspace routes",
-        "ownRoutes": "Own routes",
         "followsReason": "Customize to change the routes of this coworker",
         "customize": "Customize",
         "reset": "Use the workspace routes",
         "editWorkspace": "Edit workspace routes",
         "full": "Up to {max} routes",
-        "boxRoutes": "{box} routes",
         "resetToBox": "Use the {box} routes",
         "editBox": "Edit {box} routes"
     },
@@ -1123,8 +1122,6 @@
         "revokeFailed": "Could not revoke this link",
         "revoked": "Link revoked",
         "revokedDescription": "{count, plural, one {The copy it carried has been deleted. Anyone opening it now gets nothing.} other {The copies it carried have been deleted. Anyone opening it now gets nothing.}}",
-        "label": "Share links",
-        "helper": "Anyone holding one can add a copy of this coworker to their own board.",
         "carried": {
             "memories": "Memories",
             "database": "Database",
@@ -1223,9 +1220,6 @@
     "accessSummary": {
         "youManage": "You manage this coworker",
         "youCanUse": "You can use this coworker",
-        "youManageViaBox": "You manage this coworker, via Box {box}",
-        "youCanUseViaBox": "You can use this coworker, via Box {box}",
-        "viaBox": "via Box {box}",
         "everyone": "Everyone in the workspace",
         "adminsOnly": "Admins only",
         "peopleViaBox": "{count, plural, one {# person} other {# people}}, via Box {box}"
@@ -1269,10 +1263,6 @@
     },
     "agentPanel": {
         "coworkerCard": "Coworker card"
-    },
-    "agentAccessRow": {
-        "label": "Access",
-        "manage": "Manage access"
     },
     "agentCombobox": {
         "unassigned": "Unassigned",
@@ -1336,35 +1326,41 @@
         "name": "Name",
         "inactive": "This coworker is inactive, so its configuration cannot be loaded or changed.",
         "active": {
-            "onLabel": "Switched on",
-            "offLabel": "Switched off",
-            "onHelper": "It answers, runs its routines and reacts to its triggers.",
-            "offHelper": "It does not run and costs nothing. Everything is kept.",
             "noFreeSlot": "No free coworker slot on your plan: switch another coworker off or upgrade.",
             "switchedOn": "{name} is switched on",
             "switchedOff": "{name} is switched off",
             "switchOnFailed": "Could not switch this coworker on",
             "switchOffFailed": "Could not switch this coworker off"
         },
-        "soul": {
-            "label": "Soul (system prompt)",
-            "dialogTitle": "Edit the system prompt",
-            "placeholder": "You are..."
-        },
         "verbosity": {
-            "label": "Verbosity",
-            "helper": "How long its replies are, not how much work it does.",
             "minimal": "Minimal",
             "concise": "Concise",
             "normal": "Normal",
             "detailed": "Detailed"
         },
         "notifications": {
-            "label": "Notifications",
-            "choose": "Choose what reaches you"
+            "label": "Notifications"
         },
         "delete": "Delete coworker",
-        "deleteButton": "Delete"
+        "deleteButton": "Delete",
+        "groups": {
+            "identity": "Identity",
+            "answers": "Answers",
+            "access": "Access and notifications"
+        },
+        "rows": {
+            "active": "Active",
+            "instructions": "Instructions",
+            "emptyInstructions": "Write them",
+            "replyLength": "Reply length",
+            "routing": "Smart routing",
+            "routes": "{count, plural, one {# route} other {# routes}}",
+            "backups": "Backup models",
+            "noBackups": "None",
+            "people": "People",
+            "links": "Share links",
+            "variables": "Variables"
+        }
     },
     "coworkerLook": {
         "color": "Color",
@@ -1628,8 +1624,7 @@
     "memberInstructions": {
         "label": "Your instructions",
         "helper": "How the Chief of Staff should address you and work with you. Only you see them, and it follows them in every one of your conversations. Up to {max, number} characters.",
-        "dialogTitle": "Your instructions to the Chief of Staff",
-        "placeholder": "Never call me by my first name. Keep answers short."
+        "dialogTitle": "Your instructions to the Chief of Staff"
     },
     "coworkerBackups": {
         "workspaceChain": "Workspace chain",

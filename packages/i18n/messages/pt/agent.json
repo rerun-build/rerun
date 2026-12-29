@@ -794,15 +794,11 @@
         "manage": "Gerenciar conexões"
     },
     "coworkerRoutes": {
-        "title": "Rotas",
-        "workspaceRoutes": "Rotas do workspace",
-        "ownRoutes": "Rotas próprias",
         "followsReason": "Personalize para mudar as rotas deste coworker",
         "customize": "Personalizar",
         "reset": "Usar as rotas do workspace",
         "editWorkspace": "Editar as rotas do workspace",
         "full": "Até {max} rotas",
-        "boxRoutes": "Rotas de {box}",
         "resetToBox": "Usar as rotas de {box}",
         "editBox": "Editar as rotas de {box}"
     },
@@ -1007,8 +1003,6 @@
         "revokeFailed": "Não foi possível revogar este link",
         "revoked": "Link revogado",
         "revokedDescription": "{count, plural, one {A cópia que ele levava foi excluída. Quem abrir agora não recebe nada.} other {As cópias que ele levava foram excluídas. Quem abrir agora não recebe nada.}}",
-        "label": "Links de compartilhamento",
-        "helper": "Qualquer pessoa com um deles pode adicionar uma cópia deste coworker ao próprio quadro.",
         "carried": {
             "memories": "Memórias",
             "database": "Banco de dados",
@@ -1107,9 +1101,6 @@
     "accessSummary": {
         "youManage": "Você gerencia este coworker",
         "youCanUse": "Você pode usar este coworker",
-        "youManageViaBox": "Você gerencia este coworker, pela Box {box}",
-        "youCanUseViaBox": "Você pode usar este coworker, pela Box {box}",
-        "viaBox": "pela Box {box}",
         "everyone": "Todos do workspace",
         "adminsOnly": "Só admins",
         "peopleViaBox": "{count, plural, one {# pessoa} other {# pessoas}}, pela Box {box}"
@@ -1153,10 +1144,6 @@
     },
     "agentPanel": {
         "coworkerCard": "Cartão do coworker"
-    },
-    "agentAccessRow": {
-        "label": "Acesso",
-        "manage": "Gerenciar acesso"
     },
     "agentCombobox": {
         "unassigned": "Sem atribuição",
@@ -1220,35 +1207,41 @@
         "name": "Nome",
         "inactive": "Este coworker está inativo, então a configuração dele não pode ser carregada nem alterada.",
         "active": {
-            "onLabel": "Ligado",
-            "offLabel": "Desligado",
-            "onHelper": "Responde, roda as rotinas e reage aos gatilhos.",
-            "offHelper": "Não roda e não custa nada. Tudo fica guardado.",
             "noFreeSlot": "Não há vaga de coworker livre no seu plano: desligue outro coworker ou faça upgrade.",
             "switchedOn": "{name} está ligado",
             "switchedOff": "{name} está desligado",
             "switchOnFailed": "Não foi possível ligar este coworker",
             "switchOffFailed": "Não foi possível desligar este coworker"
         },
-        "soul": {
-            "label": "Alma (prompt de sistema)",
-            "dialogTitle": "Editar o prompt de sistema",
-            "placeholder": "Você é..."
-        },
         "verbosity": {
-            "label": "Verbosidade",
-            "helper": "O tamanho das respostas, não a quantidade de trabalho que ele faz.",
             "minimal": "Mínima",
             "concise": "Concisa",
             "normal": "Normal",
             "detailed": "Detalhada"
         },
         "notifications": {
-            "label": "Notificações",
-            "choose": "Escolha o que chega até você"
+            "label": "Notificações"
         },
         "delete": "Excluir coworker",
-        "deleteButton": "Excluir"
+        "deleteButton": "Excluir",
+        "groups": {
+            "identity": "Identidade",
+            "answers": "Respostas",
+            "access": "Acesso e notificações"
+        },
+        "rows": {
+            "active": "Ativo",
+            "instructions": "Instruções",
+            "emptyInstructions": "Escrever",
+            "replyLength": "Tamanho das respostas",
+            "routing": "Roteamento inteligente",
+            "routes": "{count, plural, one {# rota} other {# rotas}}",
+            "backups": "Modelos de reserva",
+            "noBackups": "Nenhum",
+            "people": "Pessoas",
+            "links": "Links compartilhados",
+            "variables": "Variáveis"
+        }
     },
     "coworkerLook": {
         "color": "Cor",
@@ -1512,8 +1505,7 @@
     "memberInstructions": {
         "label": "Suas instruções",
         "helper": "Como o Chief of Staff deve se dirigir a você e trabalhar com você. Só você as vê, e ele as segue em cada uma das suas conversas. Até {max, number} caracteres.",
-        "dialogTitle": "Suas instruções ao Chief of Staff",
-        "placeholder": "Nunca me chame pelo meu primeiro nome. Respostas curtas."
+        "dialogTitle": "Suas instruções ao Chief of Staff"
     },
     "coworkerBackups": {
         "workspaceChain": "Cadeia do workspace",

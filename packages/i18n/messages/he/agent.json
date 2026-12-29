@@ -794,15 +794,11 @@
         "manage": "לנהל חיבורים"
     },
     "coworkerRoutes": {
-        "title": "נתיבים",
-        "workspaceRoutes": "הנתיבים של סביבת העבודה",
-        "ownRoutes": "נתיבים משלו",
         "followsReason": "אפשר להתאים אישית כדי לשנות את הנתיבים של העמית הזה",
         "customize": "להתאים אישית",
         "reset": "להשתמש בנתיבים של סביבת העבודה",
         "editWorkspace": "לערוך את הנתיבים של סביבת העבודה",
         "full": "עד {max} נתיבים",
-        "boxRoutes": "הנתיבים של {box}",
         "resetToBox": "להשתמש בנתיבים של {box}",
         "editBox": "לערוך את הנתיבים של {box}"
     },
@@ -1007,8 +1003,6 @@
         "revokeFailed": "לא הצלחנו לבטל את הקישור הזה",
         "revoked": "הקישור בוטל",
         "revokedDescription": "{count, plural, one {העותק שהוא הכיל נמחק. מי שפותח אותו עכשיו לא מקבל כלום.} two {העותקים שהוא הכיל נמחקו. מי שפותח אותו עכשיו לא מקבל כלום.} other {העותקים שהוא הכיל נמחקו. מי שפותח אותו עכשיו לא מקבל כלום.}}",
-        "label": "קישורי שיתוף",
-        "helper": "כל מי שמחזיק קישור יכול להוסיף עותק של העמית הזה ללוח שלו.",
         "carried": {
             "memories": "זיכרונות",
             "database": "מסד נתונים",
@@ -1107,9 +1101,6 @@
     "accessSummary": {
         "youManage": "אתה מנהל את העמית הזה",
         "youCanUse": "אתה יכול להשתמש בעמית הזה",
-        "youManageViaBox": "אתה מנהל את העמית הזה, דרך ה-Box {box}",
-        "youCanUseViaBox": "אתה יכול להשתמש בעמית הזה, דרך ה-Box {box}",
-        "viaBox": "דרך ה-Box {box}",
         "everyone": "כל מי שבסביבת העבודה",
         "adminsOnly": "מנהלי מערכת בלבד",
         "peopleViaBox": "{count, plural, one {אדם אחד} two {שני אנשים} other {# אנשים}}, דרך ה-Box {box}"
@@ -1153,10 +1144,6 @@
     },
     "agentPanel": {
         "coworkerCard": "כרטיס העמית"
-    },
-    "agentAccessRow": {
-        "label": "גישה",
-        "manage": "לנהל גישה"
     },
     "agentCombobox": {
         "unassigned": "לא משויך",
@@ -1220,35 +1207,41 @@
         "name": "שם",
         "inactive": "העמית הזה לא פעיל, ולכן אי אפשר לטעון או לשנות את ההגדרות שלו.",
         "active": {
-            "onLabel": "פועל",
-            "offLabel": "כבוי",
-            "onHelper": "הוא עונה, מריץ את השגרות שלו ומגיב לטריגרים שלו.",
-            "offHelper": "הוא לא פועל ולא עולה כלום. הכול נשמר.",
             "noFreeSlot": "אין מקום פנוי לעמית בתוכנית שלך: כבה עמית אחר או שדרג.",
             "switchedOn": "{name} הופעל",
             "switchedOff": "{name} כובה",
             "switchOnFailed": "לא ניתן היה להפעיל את העמית הזה",
             "switchOffFailed": "לא ניתן היה לכבות את העמית הזה"
         },
-        "soul": {
-            "label": "נשמה (הנחיית מערכת)",
-            "dialogTitle": "לערוך את הנחיית המערכת",
-            "placeholder": "אתה..."
-        },
         "verbosity": {
-            "label": "אורך התשובות",
-            "helper": "כמה ארוכות התשובות שלו, לא כמה עבודה הוא עושה.",
             "minimal": "מינימלי",
             "concise": "תמציתי",
             "normal": "רגיל",
             "detailed": "מפורט"
         },
         "notifications": {
-            "label": "התראות",
-            "choose": "לבחור מה יגיע אליך"
+            "label": "התראות"
         },
         "delete": "למחוק את העמית",
-        "deleteButton": "למחוק"
+        "deleteButton": "למחוק",
+        "groups": {
+            "identity": "זהות",
+            "answers": "תשובות",
+            "access": "גישה והתראות"
+        },
+        "rows": {
+            "active": "פעיל",
+            "instructions": "הנחיות",
+            "emptyInstructions": "לכתוב",
+            "replyLength": "אורך התשובות",
+            "routing": "ניתוב חכם",
+            "routes": "{count, plural, one {נתיב אחד} two {# נתיבים} other {# נתיבים}}",
+            "backups": "מודלים לגיבוי",
+            "noBackups": "אין",
+            "people": "אנשים",
+            "links": "קישורי שיתוף",
+            "variables": "משתנים"
+        }
     },
     "coworkerLook": {
         "color": "צבע",
@@ -1512,8 +1505,7 @@
     "memberInstructions": {
         "label": "ההנחיות שלך",
         "helper": "איך ה-Chief of Staff צריך לפנות אליך ולעבוד איתך. רק אתה רואה אותן, והוא פועל לפיהן בכל אחת מהשיחות שלך. עד {max, number} תווים.",
-        "dialogTitle": "ההנחיות שלך ל-Chief of Staff",
-        "placeholder": "אל תקרא לי אף פעם בשם הפרטי שלי. תשובות קצרות."
+        "dialogTitle": "ההנחיות שלך ל-Chief of Staff"
     },
     "coworkerBackups": {
         "workspaceChain": "שרשרת סביבת העבודה",

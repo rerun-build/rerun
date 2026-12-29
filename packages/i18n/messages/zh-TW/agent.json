@@ -794,15 +794,11 @@
         "manage": "管理連結"
     },
     "coworkerRoutes": {
-        "title": "路由",
-        "workspaceRoutes": "工作區路由",
-        "ownRoutes": "專屬路由",
         "followsReason": "自訂後即可變更這位同事的路由",
         "customize": "自訂",
         "reset": "使用工作區路由",
         "editWorkspace": "編輯工作區路由",
         "full": "最多 {max} 條路由",
-        "boxRoutes": "{box} 的路由",
         "resetToBox": "使用 {box} 的路由",
         "editBox": "編輯 {box} 的路由"
     },
@@ -1007,8 +1003,6 @@
         "revokeFailed": "無法撤銷此連結",
         "revoked": "已撤銷連結",
         "revokedDescription": "{count, plural, other {它所帶的副本已刪除。現在開啟它的人將什麼也拿不到。}}",
-        "label": "分享連結",
-        "helper": "任何持有連結的人都能把這位同事的副本加到自己的看板上。",
         "carried": {
             "memories": "記憶",
             "database": "資料庫",
@@ -1107,9 +1101,6 @@
     "accessSummary": {
         "youManage": "您管理這位同事",
         "youCanUse": "您可以使用這位同事",
-        "youManageViaBox": "您透過 Box {box} 管理這位同事",
-        "youCanUseViaBox": "您可以透過 Box {box} 使用這位同事",
-        "viaBox": "透過 Box {box}",
         "everyone": "工作區中的所有人",
         "adminsOnly": "僅限管理員",
         "peopleViaBox": "{count, plural, other {# 人}}，透過 Box {box}"
@@ -1153,10 +1144,6 @@
     },
     "agentPanel": {
         "coworkerCard": "同事卡片"
-    },
-    "agentAccessRow": {
-        "label": "存取權",
-        "manage": "管理存取權"
     },
     "agentCombobox": {
         "unassigned": "未指派",
@@ -1220,35 +1207,41 @@
         "name": "名稱",
         "inactive": "這位同事未啟用，因此無法載入或變更其設定。",
         "active": {
-            "onLabel": "已開啟",
-            "offLabel": "已關閉",
-            "onHelper": "它會回覆、執行例行任務並回應觸發器。",
-            "offHelper": "它不會執行，也不會產生任何費用。一切都會保留。",
             "noFreeSlot": "你的方案沒有空餘的同事名額：請關閉另一位同事或升級方案。",
             "switchedOn": "{name} 已開啟",
             "switchedOff": "{name} 已關閉",
             "switchOnFailed": "無法開啟這位同事",
             "switchOffFailed": "無法關閉這位同事"
         },
-        "soul": {
-            "label": "靈魂（系統提示詞）",
-            "dialogTitle": "編輯系統提示詞",
-            "placeholder": "你是..."
-        },
         "verbosity": {
-            "label": "詳細程度",
-            "helper": "影響回覆的長度，而不是它做多少工作。",
             "minimal": "極簡",
             "concise": "簡潔",
             "normal": "一般",
             "detailed": "詳細"
         },
         "notifications": {
-            "label": "通知",
-            "choose": "選擇要通知您的內容"
+            "label": "通知"
         },
         "delete": "刪除同事",
-        "deleteButton": "刪除"
+        "deleteButton": "刪除",
+        "groups": {
+            "identity": "身分",
+            "answers": "回覆",
+            "access": "存取權與通知"
+        },
+        "rows": {
+            "active": "啟用",
+            "instructions": "指示",
+            "emptyInstructions": "填寫指示",
+            "replyLength": "回覆長度",
+            "routing": "智慧路由",
+            "routes": "{count, plural, other {# 條路由}}",
+            "backups": "備用模型",
+            "noBackups": "無",
+            "people": "人員",
+            "links": "分享連結",
+            "variables": "變數"
+        }
     },
     "coworkerLook": {
         "color": "顏色",
@@ -1512,8 +1505,7 @@
     "memberInstructions": {
         "label": "您的指示",
         "helper": "Chief of Staff 應如何稱呼您、如何與您合作。只有您看得到，它會在您的每一次對話中遵循。最多 {max, number} 個字元。",
-        "dialogTitle": "您給 Chief of Staff 的指示",
-        "placeholder": "不要用我的名字稱呼我。回答要簡短。"
+        "dialogTitle": "您給 Chief of Staff 的指示"
     },
     "coworkerBackups": {
         "workspaceChain": "工作區鏈",

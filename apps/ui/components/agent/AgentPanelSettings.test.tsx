@@ -1,66 +1,95 @@
 // @vitest-environment happy-dom
-import { MotionGlobalConfig } from 'motion/react'
-import { act, createElement, type ReactNode } from 'react'
+import { act, createElement } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import type { IsoAgent } from '@/lib/board/types'
+import type { AgentSettingsProps } from '@/components/agent/settings/types'
 import { trackConfigSave } from '@/lib/agents/pending-config-saves'
+import type { IsoAgent } from '@/lib/board/types'
 import { answerBootParts } from '@/test/boot-fetch'
+import type { ModelRoute } from '@rerun/contracts'
 
 // The panel reads a coworker's soul from its engine, which can answer late. Moved to another coworker
 // in the meantime, it used to fill its form with the first one's soul, and Save wrote it onto the second.
 
 const reads = vi.hoisted(() => ({
-    getAgentDetailAction: vi.fn(() => new Promise(() => {})),
-    listAgentVariablesAction: vi.fn(() => new Promise(() => {})),
-    loadMemberInstructionsAction: vi.fn(() => new Promise(() => {})),
-    getAgentRoutesSupportAction: vi.fn(() => new Promise(() => {})),
-    getAgentBackupsSupportAction: vi.fn(() => new Promise(() => {})),
-    listAgentSharesAction: vi.fn(() => new Promise(() => {})),
+    getAgentDetailAction: vi.fn(),
+    listAgentVariablesAction: vi.fn(),
+    loadMemberInstructionsAction: vi.fn(),
+    getAgentRoutesSupportAction: vi.fn(),
+    getAgentBackupsSupportAction: vi.fn(),
+    listAgentSharesAction: vi.fn(),
 }))
 
-const writes = vi.hoisted(() => ({ updateAgentConfigAction: vi.fn(), saveMemberInstructionsAction: vi.fn() }))
+const mocks = vi.hoisted(() => ({
+    readDetail: vi.fn(),
+    readInstructions: vi.fn(async (): Promise<{ instructions: string | null } | null> => null),
+    updateAgentConfigAction: vi.fn(async () => ({ success: true })),
+    saveMemberInstructionsAction: vi.fn(async (text: string) => ({ ok: true, instructions: text })),
+    updateAgentRoutesAction: vi.fn(async () => ({ success: true })),
+    renameForemanAction: vi.fn(),
+    foremanName: null as string | null,
+    can: true,
+    rows: null as AgentSettingsProps | null,
+    bar: null as { dirty: boolean; disabledReason?: string; onSave: () => void } | null,
+}))
 
 vi.unmock('@/lib/boot/read-boot-part')
 vi.mock('@/app/api/_actions/agent.actions', () => ({
     ...reads,
     activateAgentAction: vi.fn(),
     deactivateAgentAction: vi.fn(),
-    updateAgentConfigAction: writes.updateAgentConfigAction,
+    updateAgentConfigAction: mocks.updateAgentConfigAction,
     updateAgentKeysAction: vi.fn(),
 }))
-vi.mock('@/app/api/_actions/member-instructions.actions', () => ({ ...reads, saveMemberInstructionsAction: writes.saveMemberInstructionsAction }))
-vi.mock('@/app/api/_actions/agent-routes.actions', () => reads)
-vi.mock('@/app/api/_actions/agent-backups.actions', () => reads)
-vi.mock('@/app/api/_actions/agent-share.actions', () => reads)
-vi.mock('@/app/api/_actions/foreman-name.actions', () => ({ renameForemanAction: vi.fn() }))
-vi.mock('next-intl', () => ({ useTranslations: () => (key: string) => key }))
+vi.mock('@/app/api/_actions/member-instructions.actions', () => ({ ...reads, saveMemberInstructionsAction: mocks.saveMemberInstructionsAction }))
+vi.mock('@/app/api/_actions/foreman-name.actions', () => ({ renameForemanAction: mocks.renameForemanAction }))
+vi.mock('@/app/api/_actions/agent-routes.actions', () => ({ ...reads, updateAgentRoutesAction: mocks.updateAgentRoutesAction }))
+vi.mock('@/app/api/_actions/agent-backups.actions', () => ({ ...reads, updateAgentBackupsAction: vi.fn() }))
+vi.mock('@/app/api/_actions/agent-share.actions', () => ({ ...reads, revokeAgentShareAction: vi.fn() }))
+vi.mock('next-intl', () => {
+    const translate = (key: string) => key
+    return { useTranslations: () => translate }
+})
 vi.mock('@/hooks/useErrorText', async importOriginal => ({ ...(await importOriginal<object>()), useErrorText: () => () => 'error' }))
-vi.mock('@/hooks/useBoxAccess', () => ({ useCanOnAgent: () => true }))
-vi.mock('@/hooks/useBoxManageReason', () => ({ useAgentPermissionReason: () => undefined }))
+vi.mock('@/hooks/useBoxAccess', () => ({ useCanOnAgent: () => mocks.can, useCan: () => mocks.can, useAgentAccess: () => 'manage' }))
+vi.mock('@/hooks/useCan', () => ({ useRoleCan: () => mocks.can }))
+vi.mock('@/hooks/useBoxManageReason', () => ({ useAgentPermissionReason: () => 'not allowed' }))
 vi.mock('@/hooks/useEntitlements', () => ({ useEntitlements: () => ({ noFreeAgentSlot: false }) }))
-vi.mock('@/stores/board.store', () => ({ useBoardStore: (select: (state: Record<string, unknown>) => unknown) => select({ renameAgent: vi.fn(), _localActivateAgent: vi.fn(), _localDeactivateAgent: vi.fn() }) }))
+vi.mock('@/hooks/useRerunCredit', () => ({ useRerunCredit: () => null }))
+vi.mock('@/hooks/useNotificationPrefs', () => ({ useNotificationPrefs: () => ({ ruleOf: () => ({ mode: 'default' }) }) }))
+vi.mock('@/hooks/useWorkspaceConnections', () => {
+    const refresh = vi.fn(async () => {})
+    return { useWorkspaceConnections: () => ({ connections: [], boxDefault: null, backups: { backups: [], rerunCreditLastResort: false }, routes: { enabled: true, routes: [] }, spaceRoutes: {}, loading: false, refresh }) }
+})
+vi.mock('@/lib/engine/ai-sources', () => ({ coworkerMain: () => ({ connectionId: 'rerun', model: 'model' }) }))
+vi.mock('@/components/workspace/workspace-features', () => ({ useWorkspaceFeatures: () => ({ modelPicker: true, aiProviders: true, shareLinks: true }) }))
+vi.mock('@/stores/board.store', () => ({ useBoardStore: (select: (state: Record<string, unknown>) => unknown) => select({ renameAgent: vi.fn(), _localActivateAgent: vi.fn(), _localDeactivateAgent: vi.fn(), agents: [], spaces: [], spaceGrants: [] }) }))
 vi.mock('@/stores/notifications.store', () => ({ useNotificationsStore: (select: (state: Record<string, unknown>) => unknown) => select({ openNotifications: vi.fn() }) }))
-vi.mock('@/stores/foreman.store', () => ({ useForemanStore: { getState: () => ({ setName: vi.fn() }) } }))
-vi.mock('@/components/agent/AgentVariables', () => ({ AgentVariables: () => null }))
-vi.mock('@/components/agent/share/SharedLinksSection', () => ({ SharedLinksSection: () => null }))
-vi.mock('@/components/agent/AgentAccessRow', () => ({ AgentAccessRow: () => null }))
-vi.mock('@/components/agent/routes/CoworkerRoutesSection', () => ({ CoworkerRoutesSection: () => null }))
-vi.mock('@/components/agent/backups/CoworkerBackupsSection', () => ({ CoworkerBackupsSection: () => null }))
-vi.mock('@/components/dialogs/DeleteAgentDialog', () => ({ DeleteAgentDialog: ({ children }: { children: ReactNode }) => children }))
-vi.mock('@/components/ui/tooltip', () => ({ TooltipDisabledReason: ({ children }: { children: ReactNode }) => children }))
-vi.mock('@/components/ui/input', () => ({ Input: ({ label: _label, hideRequired: _hide, ...props }: Record<string, unknown>) => createElement('input', props) }))
-vi.mock('@/components/ui/markdown-textarea', () => ({
-    MarkdownTextarea: ({ name, value, onChange }: { name: string; value: string; onChange: (event: unknown) => void }) => createElement('textarea', { 'data-field': name, value, onChange }),
+vi.mock('@/stores/workspace-settings.store', () => ({ useWorkspaceSettingsStore: (select: (state: Record<string, unknown>) => unknown) => select({ openAiProviders: vi.fn() }) }))
+vi.mock('@/stores/foreman.store', () => ({ useForemanStore: { getState: () => ({ name: mocks.foremanName, setName: (name: string | null) => void (mocks.foremanName = name) }) } }))
+vi.mock('@/components/dialogs/DeleteAgentDialog', () => ({ DeleteAgentDialog: () => null }))
+vi.mock('@/components/dialogs/BoxAccessDialog', () => ({ BoxAccessDialog: () => null }))
+vi.mock('@/components/connections/routes/BoxRoutesDialog', () => ({ SpaceRoutesDialog: () => null }))
+vi.mock('@/components/ui/read-error', () => ({ ReadError: () => null }))
+vi.mock('@rerun/ui/forms', () => ({
+    UnsavedChangesBar: (props: NonNullable<typeof mocks.bar>) => {
+        mocks.bar = props
+        return null
+    },
+}))
+vi.mock('@/components/agent/settings/AgentSettingsRows', () => ({
+    AgentSettingsRows: (props: AgentSettingsProps) => {
+        mocks.rows = props
+        return createElement('div', null, props.instructions?.value, props.bar)
+    },
 }))
 
 const { AgentPanelSettings } = await import('./AgentPanelSettings')
 
-MotionGlobalConfig.skipAnimations = true
-
-const coworker = (id: string): IsoAgent => ({ id, name: id, handle: null, description: null, templateId: null, status: 'idle', position: { col: 0, row: 0 }, workspaceId: 7, spaceId: 'box', disabledAt: null, disabledReason: null })
-const detail = (soul: string) => ({ soul, config: { verbosity: 'normal' } })
+const coworker = (id: string, over: Partial<IsoAgent> = {}): IsoAgent => ({ id, name: id, handle: null, description: null, templateId: null, status: 'idle', position: { col: 0, row: 0 }, workspaceId: 7, spaceId: 'box', disabledAt: null, disabledReason: null, ...over })
+const detail = (soul: string) => ({ soul, config: { verbosity: 'normal', routes: null, backups: null } })
+const route = (id: string): ModelRoute => ({ id, name: id, description: id, examples: [], pick: { connectionId: 'rerun', model: 'model' }, effort: null, template: null })
 
 function deferred<T>() {
     let resolve!: (value: T) => void
@@ -70,8 +99,37 @@ function deferred<T>() {
 
 let container: HTMLDivElement
 let root: Root
+let asked: string[][]
+
+const settingsOf = (key: string): unknown => {
+    const [part, id = ''] = key.split(':')
+    const answers: Record<string, () => unknown> = {
+        agentDetail: () => mocks.readDetail(id),
+        memberInstructions: () => mocks.readInstructions(),
+        agentVariables: () => [],
+        agentRoutesSupport: () => true,
+        agentBackupsSupport: () => true,
+        agentShares: () => ({ ok: true, shares: [] }),
+    }
+    return answers[part]?.()
+}
+
+// Past the few milliseconds the reads are gathered for.
+const settle = () => act(async () => void (await new Promise(resolve => setTimeout(resolve, 60))))
+const show = async (agent: IsoAgent) => {
+    await act(async () => root.render(createElement(AgentPanelSettings, { agent })))
+    await settle()
+}
+const close = () => act(async () => root.render(null))
 
 beforeEach(() => {
+    vi.clearAllMocks()
+    mocks.can = true
+    mocks.foremanName = 'Nova'
+    mocks.rows = null
+    mocks.bar = null
+    mocks.readDetail.mockImplementation(async (id: string) => detail(`soul of ${id}`))
+    asked = answerBootParts(settingsOf)
     container = document.createElement('div')
     document.body.appendChild(container)
     root = createRoot(container)
@@ -83,66 +141,133 @@ afterEach(async () => {
     vi.restoreAllMocks()
 })
 
-const settle = () => act(async () => void (await new Promise(resolve => setTimeout(resolve, 60))))
-const open = (agent: IsoAgent) => act(async () => root.render(createElement(AgentPanelSettings, { agent })))
-const close = () => act(async () => root.render(null))
-const save = () => act(async () => void container.querySelector('form')?.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })))
-const type = (field: string, value: string) =>
-    act(async () => {
-        const textarea = container.querySelector<HTMLTextAreaElement>(`[data-field="${field}"]`)!
-        Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value')!.set!.call(textarea, value)
-        textarea.dispatchEvent(new Event('input', { bubbles: true }))
-    })
-const soul = () => container.querySelector<HTMLTextAreaElement>('[data-field="soul"]')?.value
-
-const settingsOf = (key: string): unknown => {
-    const [part, id] = key.split(':')
-    return { agentDetail: detail(`soul of ${id}`), agentVariables: [], agentRoutesSupport: true, agentBackupsSupport: true, agentShares: { ok: true, shares: [] }, memberInstructions: { instructions: 'Be brief' } }[part]
-}
-
 describe('AgentPanelSettings', () => {
     it('never fills the form of a coworker with the soul of the one before', async () => {
         const late = deferred<ReturnType<typeof detail>>()
-        answerBootParts(key => (key === 'agentDetail:first' ? late.promise : settingsOf(key)))
+        mocks.readDetail.mockImplementation(async (id: string) => (id === 'first' ? late.promise : detail('soul of second')))
 
-        await open(coworker('first'))
-        await settle()
-        await open(coworker('second'))
-        await settle()
+        await show(coworker('first'))
+        await show(coworker('second'))
         await act(async () => late.resolve(detail('soul of first')))
         await settle()
 
-        expect(soul()).toBe('soul of second')
+        expect(container.textContent).toBe('soul of second')
+    })
+
+    it('saves the soul and the reply length, never the model', async () => {
+        await show(coworker('ada'))
+        expect(mocks.bar?.dirty).toBe(false)
+
+        await act(async () => mocks.rows?.instructions?.onChange('new soul'))
+        await act(async () => mocks.rows?.verbosity?.onChange('concise'))
+        expect(mocks.bar?.dirty).toBe(true)
+        await act(async () => mocks.bar?.onSave())
+
+        expect(mocks.updateAgentConfigAction).toHaveBeenCalledExactlyOnceWith('ada', { soul: 'new soul', verbosity: 'concise' })
+        expect(mocks.bar?.dirty).toBe(false)
+    })
+
+    it('lets a member who cannot manage the Chief of Staff save their own instructions, and nothing else', async () => {
+        mocks.can = false
+        mocks.readInstructions.mockResolvedValueOnce({ instructions: 'short answers' })
+        await show(coworker('chief', { kind: 'foreman' }))
+        expect(mocks.rows?.instructions).toMatchObject({ kind: 'own', value: 'short answers' })
+        expect(mocks.rows?.instructions?.readOnlyReason).toBeUndefined()
+        expect(mocks.rows?.remove).toBeUndefined()
+        expect(mocks.rows?.active).toBeUndefined()
+
+        await act(async () => mocks.rows?.instructions?.onChange('long answers'))
+        expect(mocks.bar?.disabledReason).toBeUndefined()
+        await act(async () => mocks.bar?.onSave())
+
+        expect(mocks.saveMemberInstructionsAction).toHaveBeenCalledExactlyOnceWith('long answers')
+        expect(mocks.updateAgentConfigAction).not.toHaveBeenCalled()
+        expect(mocks.bar?.dirty).toBe(false)
+    })
+
+    it('offers nothing to save while the engine does not answer', async () => {
+        mocks.readDetail.mockResolvedValue(null)
+        await show(coworker('ada'))
+
+        expect(mocks.rows?.notice).toBeDefined()
+        expect(mocks.rows?.instructions).toBeUndefined()
+        expect(mocks.rows?.verbosity).toBeUndefined()
+        expect(mocks.rows?.routes).toBeUndefined()
+        expect(mocks.rows?.backups).toBeUndefined()
+    })
+
+    it('reads nothing of a switched-off coworker, and reads it anew once switched back on', async () => {
+        const off = { disabledAt: '2026-12-29T00:00:00Z', disabledReason: 'manual' }
+        await show(coworker('ada'))
+        await show(coworker('ada', off))
+        expect(mocks.readDetail).toHaveBeenCalledTimes(1)
+        expect(mocks.rows?.instructions).toBeUndefined()
+
+        mocks.readDetail.mockResolvedValue(detail('soul saved since'))
+        await show(coworker('ada'))
+        expect(mocks.rows?.instructions?.value).toBe('soul saved since')
+    })
+
+    it('shows the new name of the Chief of Staff before the hub answers, then the one it kept', async () => {
+        const answer = deferred<{ ok: true; name: string }>()
+        mocks.renameForemanAction.mockReturnValueOnce(answer.promise)
+        await show(coworker('chief', { kind: 'foreman' }))
+
+        await act(async () => mocks.rows?.onRename('Max  Power'))
+        expect(mocks.foremanName).toBe('Max  Power')
+        await act(async () => answer.resolve({ ok: true, name: 'Max Power' }))
+        expect(mocks.foremanName).toBe('Max Power')
+    })
+
+    it.each([
+        ['is refused', async () => ({ ok: false, error: 'no' })],
+        ['never reaches the hub', async () => Promise.reject(new Error('offline'))],
+    ])('gives the Chief of Staff its name back when the new one %s', async (_, answer) => {
+        mocks.renameForemanAction.mockImplementationOnce(answer)
+        await show(coworker('chief', { kind: 'foreman' }))
+
+        await act(async () => mocks.rows?.onRename('Max'))
+        expect(mocks.foremanName).toBe('Nova')
+    })
+
+    it('sends the routes still being typed when the panel closes', async () => {
+        await show(coworker('ada'))
+        const routes = mocks.rows?.routes
+        if (!routes || routes === 'loading') throw new Error('the routes were not read')
+
+        await act(async () => routes.onChange([route('quick')]))
+        expect(mocks.updateAgentRoutesAction).not.toHaveBeenCalled()
+        await close()
+
+        expect(mocks.updateAgentRoutesAction).toHaveBeenCalledExactlyOnceWith('ada', [route('quick')])
     })
 
     // Next runs the server actions of a tab one after the other: five of them took as long as the five
     // together, up to 17 s at the top of the hour (RER-1888).
     it('reads all it shows of a coworker in one GET, without a server action', async () => {
-        const asked = answerBootParts(settingsOf)
-        await open(coworker('first'))
-        await settle()
+        await show(coworker('first'))
 
         expect(asked.map(parts => parts.toSorted())).toEqual([['agentBackupsSupport:first', 'agentDetail:first', 'agentRoutesSupport:first', 'agentShares', 'agentVariables:first']])
         for (const read of Object.values(reads)) expect(read).not.toHaveBeenCalled()
-        expect(soul()).toBe('soul of first')
+        expect(mocks.rows?.routes).toMatchObject({ own: null })
+        expect(mocks.rows?.backups).toMatchObject({ own: null })
+        expect(mocks.rows?.variables?.variables).toEqual([])
+        expect(mocks.rows?.links?.shares).toEqual([])
     })
 
-    it('reads the person\'s own instructions with the rest for the Chief of Staff', async () => {
-        const asked = answerBootParts(settingsOf)
-        await open({ ...coworker('foreman'), kind: 'foreman' })
-        await settle()
+    it("reads the person's own instructions with the rest for the Chief of Staff", async () => {
+        mocks.readInstructions.mockResolvedValueOnce({ instructions: 'Be brief' })
+        await show(coworker('foreman', { kind: 'foreman' }))
 
         expect(asked).toHaveLength(1)
         expect(asked[0]).toContain('memberInstructions')
-        expect(container.querySelector<HTMLTextAreaElement>('[data-field="instructions"]')?.value).toBe('Be brief')
+        expect(mocks.rows?.instructions?.value).toBe('Be brief')
     })
 
     it('reads a coworker only once its last save has landed', async () => {
         const save = deferred<void>()
         void trackConfigSave('first', save.promise)
-        const asked = answerBootParts(settingsOf)
-        await open(coworker('first'))
-        await settle()
+        await show(coworker('first'))
         expect(asked.flat()).not.toContain('agentDetail:first')
 
         await act(async () => save.resolve())
@@ -151,19 +276,34 @@ describe('AgentPanelSettings', () => {
     })
 
     it('reads a coworker opened again only once the form it saved has landed', async () => {
-        const written = deferred<{ success: true }>()
-        writes.updateAgentConfigAction.mockReturnValueOnce(written.promise)
-        answerBootParts(settingsOf)
-        await open(coworker('first'))
-        await settle()
-        await type('soul', 'a new soul')
-        await save()
+        const written = deferred<{ success: boolean }>()
+        mocks.updateAgentConfigAction.mockReturnValueOnce(written.promise)
+        await show(coworker('first'))
+        await act(async () => mocks.rows?.instructions?.onChange('a new soul'))
+        await act(async () => mocks.bar?.onSave())
         await close()
 
-        const asked = answerBootParts(settingsOf)
-        await open(coworker('first'))
+        asked.length = 0
+        await show(coworker('first'))
+        expect(mocks.updateAgentConfigAction).toHaveBeenCalledWith('first', { soul: 'a new soul', verbosity: 'normal' })
+        expect(asked.flat()).not.toContain('agentDetail:first')
+
+        await act(async () => written.resolve({ success: true }))
         await settle()
-        expect(writes.updateAgentConfigAction).toHaveBeenCalledWith('first', { soul: 'a new soul', verbosity: 'normal' })
+        expect(asked.flat()).toContain('agentDetail:first')
+    })
+
+    it('reads a coworker opened again only once the routes sent as it closed have landed', async () => {
+        const written = deferred<{ success: boolean }>()
+        mocks.updateAgentRoutesAction.mockReturnValueOnce(written.promise)
+        await show(coworker('first'))
+        const routes = mocks.rows?.routes
+        if (!routes || routes === 'loading') throw new Error('the routes were not read')
+        await act(async () => routes.onChange([route('quick')]))
+        await close()
+
+        asked.length = 0
+        await show(coworker('first'))
         expect(asked.flat()).not.toContain('agentDetail:first')
 
         await act(async () => written.resolve({ success: true }))
@@ -172,22 +312,20 @@ describe('AgentPanelSettings', () => {
     })
 
     it('reads the Chief of Staff opened again only once the instructions, then the form, have landed', async () => {
-        const instructions = deferred<{ ok: true; instructions: string }>()
-        const config = deferred<{ success: true }>()
-        writes.saveMemberInstructionsAction.mockReturnValueOnce(instructions.promise)
-        writes.updateAgentConfigAction.mockReturnValueOnce(config.promise)
-        const foreman: IsoAgent = { ...coworker('foreman'), kind: 'foreman' }
-        answerBootParts(settingsOf)
-        await open(foreman)
-        await settle()
-        await type('instructions', 'Be thorough')
-        await save()
+        const instructions = deferred<{ ok: boolean; instructions: string }>()
+        const config = deferred<{ success: boolean }>()
+        mocks.saveMemberInstructionsAction.mockReturnValueOnce(instructions.promise)
+        mocks.updateAgentConfigAction.mockReturnValueOnce(config.promise)
+        mocks.readInstructions.mockResolvedValueOnce({ instructions: 'Be brief' })
+        const foreman = coworker('foreman', { kind: 'foreman' })
+        await show(foreman)
+        await act(async () => mocks.rows?.instructions?.onChange('Be thorough'))
+        await act(async () => mocks.bar?.onSave())
         await close()
 
-        const asked = answerBootParts(settingsOf)
-        await open(foreman)
-        await settle()
-        expect(writes.saveMemberInstructionsAction).toHaveBeenCalledWith('Be thorough')
+        asked.length = 0
+        await show(foreman)
+        expect(mocks.saveMemberInstructionsAction).toHaveBeenCalledWith('Be thorough')
         expect(asked.flat()).not.toContain('memberInstructions')
 
         await act(async () => instructions.resolve({ ok: true, instructions: 'Be thorough' }))

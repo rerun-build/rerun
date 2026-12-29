@@ -794,15 +794,11 @@
         "manage": "Gestionați conexiunile"
     },
     "coworkerRoutes": {
-        "title": "Rute",
-        "workspaceRoutes": "Rutele spațiului",
-        "ownRoutes": "Rute proprii",
         "followsReason": "Alegeți Personalizați pentru a schimba rutele acestui coworker",
         "customize": "Personalizați",
         "reset": "Folosiți rutele spațiului",
         "editWorkspace": "Modificați rutele spațiului de lucru",
         "full": "Cel mult {max} rute",
-        "boxRoutes": "Rutele {box}",
         "resetToBox": "Folosiți rutele {box}",
         "editBox": "Editați rutele {box}"
     },
@@ -1007,8 +1003,6 @@
         "revokeFailed": "Acest link nu a putut fi revocat",
         "revoked": "Link revocat",
         "revokedDescription": "{count, plural, one {Copia pe care o conținea a fost ștearsă. Cine îl deschide acum nu primește nimic.} few {Copiile pe care le conținea au fost șterse. Cine îl deschide acum nu primește nimic.} other {Copiile pe care le conținea au fost șterse. Cine îl deschide acum nu primește nimic.}}",
-        "label": "Linkuri de partajare",
-        "helper": "Oricine are un astfel de link poate adăuga o copie a acestui coworker pe propriul panou.",
         "carried": {
             "memories": "Amintiri",
             "database": "Bază de date",
@@ -1107,9 +1101,6 @@
     "accessSummary": {
         "youManage": "Gestionați acest coworker",
         "youCanUse": "Puteți folosi acest coworker",
-        "youManageViaBox": "Gestionați acest coworker prin Box-ul {box}",
-        "youCanUseViaBox": "Puteți folosi acest coworker prin Box-ul {box}",
-        "viaBox": "prin Box-ul {box}",
         "everyone": "Toată lumea din spațiul de lucru",
         "adminsOnly": "Doar administratorii",
         "peopleViaBox": "{count, plural, one {# persoană} few {# persoane} other {# de persoane}}, prin Box-ul {box}"
@@ -1153,10 +1144,6 @@
     },
     "agentPanel": {
         "coworkerCard": "Fișa coworkerului"
-    },
-    "agentAccessRow": {
-        "label": "Acces",
-        "manage": "Gestionați accesul"
     },
     "agentCombobox": {
         "unassigned": "Neatribuit",
@@ -1220,35 +1207,41 @@
         "name": "Nume",
         "inactive": "Acest coworker este inactiv, deci configurația sa nu poate fi încărcată sau modificată.",
         "active": {
-            "onLabel": "Pornit",
-            "offLabel": "Oprit",
-            "onHelper": "Răspunde, își rulează rutinele și reacționează la declanșatoare.",
-            "offHelper": "Nu rulează și nu costă nimic. Totul este păstrat.",
             "noFreeSlot": "Nu mai există niciun loc liber de coworker în planul tău: oprește alt coworker sau fă upgrade.",
             "switchedOn": "{name} este pornit",
             "switchedOff": "{name} este oprit",
             "switchOnFailed": "Coworkerul nu a putut fi pornit",
             "switchOffFailed": "Coworkerul nu a putut fi oprit"
         },
-        "soul": {
-            "label": "Suflet (prompt de sistem)",
-            "dialogTitle": "Editați promptul de sistem",
-            "placeholder": "Ești..."
-        },
         "verbosity": {
-            "label": "Nivel de detaliu",
-            "helper": "Cât de lungi sunt răspunsurile sale, nu cât lucrează.",
             "minimal": "Minim",
             "concise": "Concis",
             "normal": "Normal",
             "detailed": "Detaliat"
         },
         "notifications": {
-            "label": "Notificări",
-            "choose": "Alegeți ce notificări primiți"
+            "label": "Notificări"
         },
         "delete": "Ștergeți coworkerul",
-        "deleteButton": "Ștergeți"
+        "deleteButton": "Ștergeți",
+        "groups": {
+            "identity": "Identitate",
+            "answers": "Răspunsuri",
+            "access": "Acces și notificări"
+        },
+        "rows": {
+            "active": "Activ",
+            "instructions": "Instrucțiuni",
+            "emptyInstructions": "Scrieți-le",
+            "replyLength": "Lungimea răspunsurilor",
+            "routing": "Rutare inteligentă",
+            "routes": "{count, plural, one {# rută} few {# rute} other {# de rute}}",
+            "backups": "Modele de rezervă",
+            "noBackups": "Niciunul",
+            "people": "Persoane",
+            "links": "Linkuri de partajare",
+            "variables": "Variabile"
+        }
     },
     "coworkerLook": {
         "color": "Culoare",
@@ -1512,8 +1505,7 @@
     "memberInstructions": {
         "label": "Instrucțiunile dumneavoastră",
         "helper": "Cum ar trebui să vi se adreseze Chief of Staff și cum să lucreze cu dumneavoastră. Doar dumneavoastră le vedeți, iar el le urmează în fiecare conversație a dumneavoastră. Până la {max, number} de caractere.",
-        "dialogTitle": "Instrucțiunile dumneavoastră pentru Chief of Staff",
-        "placeholder": "Nu mi te adresa niciodată pe prenume. Răspunde scurt."
+        "dialogTitle": "Instrucțiunile dumneavoastră pentru Chief of Staff"
     },
     "coworkerBackups": {
         "workspaceChain": "Lanțul spațiului",

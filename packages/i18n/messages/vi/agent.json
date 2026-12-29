@@ -794,15 +794,11 @@
         "manage": "Quản lý kết nối"
     },
     "coworkerRoutes": {
-        "title": "Tuyến",
-        "workspaceRoutes": "Tuyến của workspace",
-        "ownRoutes": "Tuyến riêng",
         "followsReason": "Tùy chỉnh để đổi tuyến của coworker này",
         "customize": "Tùy chỉnh",
         "reset": "Dùng tuyến của workspace",
         "editWorkspace": "Sửa tuyến của workspace",
         "full": "Tối đa {max} tuyến",
-        "boxRoutes": "Tuyến của {box}",
         "resetToBox": "Dùng tuyến của {box}",
         "editBox": "Sửa tuyến của {box}"
     },
@@ -1007,8 +1003,6 @@
         "revokeFailed": "Không thể thu hồi liên kết này",
         "revoked": "Đã thu hồi liên kết",
         "revokedDescription": "{count, plural, other {Bản sao đi kèm đã bị xóa. Ai mở liên kết lúc này sẽ không nhận được gì.}}",
-        "label": "Liên kết chia sẻ",
-        "helper": "Bất kỳ ai có liên kết đều có thể thêm một bản sao coworker này vào board của họ.",
         "carried": {
             "memories": "Bộ nhớ",
             "database": "Cơ sở dữ liệu",
@@ -1107,9 +1101,6 @@
     "accessSummary": {
         "youManage": "Bạn quản lý coworker này",
         "youCanUse": "Bạn có thể dùng coworker này",
-        "youManageViaBox": "Bạn quản lý coworker này, qua Box {box}",
-        "youCanUseViaBox": "Bạn có thể dùng coworker này, qua Box {box}",
-        "viaBox": "qua Box {box}",
         "everyone": "Mọi người trong workspace",
         "adminsOnly": "Chỉ quản trị viên",
         "peopleViaBox": "{count, plural, other {# người}}, qua Box {box}"
@@ -1153,10 +1144,6 @@
     },
     "agentPanel": {
         "coworkerCard": "Thẻ coworker"
-    },
-    "agentAccessRow": {
-        "label": "Quyền truy cập",
-        "manage": "Quản lý quyền truy cập"
     },
     "agentCombobox": {
         "unassigned": "Chưa giao",
@@ -1220,35 +1207,41 @@
         "name": "Tên",
         "inactive": "Coworker này đang tắt nên không thể tải hay thay đổi cấu hình.",
         "active": {
-            "onLabel": "Đã bật",
-            "offLabel": "Đã tắt",
-            "onHelper": "Coworker trả lời, chạy các tác vụ định kỳ và phản ứng với trigger của mình.",
-            "offHelper": "Coworker không chạy và không tốn phí. Mọi thứ đều được giữ lại.",
             "noFreeSlot": "Gói của bạn không còn chỗ trống cho coworker: hãy tắt một coworker khác hoặc nâng cấp.",
             "switchedOn": "Đã bật {name}",
             "switchedOff": "Đã tắt {name}",
             "switchOnFailed": "Không thể bật coworker này",
             "switchOffFailed": "Không thể tắt coworker này"
         },
-        "soul": {
-            "label": "Soul (prompt hệ thống)",
-            "dialogTitle": "Chỉnh sửa prompt hệ thống",
-            "placeholder": "Bạn là..."
-        },
         "verbosity": {
-            "label": "Độ chi tiết",
-            "helper": "Câu trả lời dài hay ngắn, không phải lượng việc coworker làm.",
             "minimal": "Tối giản",
             "concise": "Ngắn gọn",
             "normal": "Bình thường",
             "detailed": "Chi tiết"
         },
         "notifications": {
-            "label": "Thông báo",
-            "choose": "Chọn thông báo bạn nhận"
+            "label": "Thông báo"
         },
         "delete": "Xóa coworker",
-        "deleteButton": "Xóa"
+        "deleteButton": "Xóa",
+        "groups": {
+            "identity": "Danh tính",
+            "answers": "Câu trả lời",
+            "access": "Quyền truy cập và thông báo"
+        },
+        "rows": {
+            "active": "Hoạt động",
+            "instructions": "Hướng dẫn",
+            "emptyInstructions": "Viết hướng dẫn",
+            "replyLength": "Độ dài câu trả lời",
+            "routing": "Định tuyến thông minh",
+            "routes": "{count, plural, other {# tuyến}}",
+            "backups": "Mô hình dự phòng",
+            "noBackups": "Không có",
+            "people": "Mọi người",
+            "links": "Liên kết chia sẻ",
+            "variables": "Biến"
+        }
     },
     "coworkerLook": {
         "color": "Màu sắc",
@@ -1512,8 +1505,7 @@
     "memberInstructions": {
         "label": "Hướng dẫn của bạn",
         "helper": "Cách Chief of Staff nên xưng hô và làm việc với bạn. Chỉ bạn thấy các hướng dẫn này, và Chief of Staff sẽ làm theo trong mọi cuộc trò chuyện của bạn. Tối đa {max, number} ký tự.",
-        "dialogTitle": "Hướng dẫn của bạn cho Chief of Staff",
-        "placeholder": "Đừng gọi tôi bằng tên riêng. Hãy trả lời ngắn gọn."
+        "dialogTitle": "Hướng dẫn của bạn cho Chief of Staff"
     },
     "coworkerBackups": {
         "workspaceChain": "Chuỗi workspace",

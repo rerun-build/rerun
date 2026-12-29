@@ -794,15 +794,11 @@
         "manage": "إدارة الاتصالات"
     },
     "coworkerRoutes": {
-        "title": "المسارات",
-        "workspaceRoutes": "مسارات مساحة العمل",
-        "ownRoutes": "مسارات خاصة",
         "followsReason": "خصّص لتغيير مسارات هذا الزميل",
         "customize": "تخصيص",
         "reset": "استخدام مسارات مساحة العمل",
         "editWorkspace": "تعديل مسارات مساحة العمل",
         "full": "الحد الأقصى {max} من المسارات",
-        "boxRoutes": "مسارات {box}",
         "resetToBox": "استخدم مسارات {box}",
         "editBox": "تعديل مسارات {box}"
     },
@@ -1007,8 +1003,6 @@
         "revokeFailed": "تعذّر إلغاء هذا الرابط",
         "revoked": "تم إلغاء الرابط",
         "revokedDescription": "{count, plural, one {حُذفت النسخة التي كان يحملها. من يفتحه الآن لا يحصل على شيء.} zero {حُذفت النسخ التي كان يحملها. من يفتحه الآن لا يحصل على شيء.} two {حُذفت النسخ التي كان يحملها. من يفتحه الآن لا يحصل على شيء.} few {حُذفت النسخ التي كان يحملها. من يفتحه الآن لا يحصل على شيء.} many {حُذفت النسخ التي كان يحملها. من يفتحه الآن لا يحصل على شيء.} other {حُذفت النسخ التي كان يحملها. من يفتحه الآن لا يحصل على شيء.}}",
-        "label": "روابط المشاركة",
-        "helper": "يمكن لأي شخص يملك أحدها إضافة نسخة من هذا الزميل إلى لوحته.",
         "carried": {
             "memories": "الذكريات",
             "database": "قاعدة البيانات",
@@ -1107,9 +1101,6 @@
     "accessSummary": {
         "youManage": "أنت تدير هذا الزميل",
         "youCanUse": "يمكنك استخدام هذا الزميل",
-        "youManageViaBox": "أنت تدير هذا الزميل، عبر Box {box}",
-        "youCanUseViaBox": "يمكنك استخدام هذا الزميل، عبر Box {box}",
-        "viaBox": "عبر Box {box}",
         "everyone": "الجميع في مساحة العمل",
         "adminsOnly": "المسؤولون فقط",
         "peopleViaBox": "{count, plural, zero {# شخص} one {شخص واحد} two {شخصان} few {# أشخاص} many {# شخصًا} other {# شخص}}، عبر Box {box}"
@@ -1153,10 +1144,6 @@
     },
     "agentPanel": {
         "coworkerCard": "بطاقة الزميل"
-    },
-    "agentAccessRow": {
-        "label": "الوصول",
-        "manage": "إدارة الوصول"
     },
     "agentCombobox": {
         "unassigned": "غير معيّن",
@@ -1220,35 +1207,41 @@
         "name": "الاسم",
         "inactive": "هذا الزميل غير نشط، لذا لا يمكن تحميل تهيئته أو تغييرها.",
         "active": {
-            "onLabel": "قيد التشغيل",
-            "offLabel": "متوقف",
-            "onHelper": "يجيب ويشغّل روتيناته ويتفاعل مع مشغّلاته.",
-            "offHelper": "لا يعمل ولا يكلّف شيئًا. يُحتفظ بكل شيء.",
             "noFreeSlot": "لا يوجد مكان شاغر لزميل في خطتك: أوقف زميلًا آخر أو قم بالترقية.",
             "switchedOn": "تم تشغيل {name}",
             "switchedOff": "تم إيقاف {name}",
             "switchOnFailed": "تعذّر تشغيل هذا الزميل",
             "switchOffFailed": "تعذّر إيقاف هذا الزميل"
         },
-        "soul": {
-            "label": "الروح (موجّه النظام)",
-            "dialogTitle": "تعديل موجّه النظام",
-            "placeholder": "أنت..."
-        },
         "verbosity": {
-            "label": "الإسهاب",
-            "helper": "طول ردوده، لا مقدار العمل الذي ينجزه.",
             "minimal": "أدنى",
             "concise": "موجز",
             "normal": "عادي",
             "detailed": "مفصّل"
         },
         "notifications": {
-            "label": "الإشعارات",
-            "choose": "اختر ما يصلك"
+            "label": "الإشعارات"
         },
         "delete": "حذف الزميل",
-        "deleteButton": "حذف"
+        "deleteButton": "حذف",
+        "groups": {
+            "identity": "الهوية",
+            "answers": "الردود",
+            "access": "الوصول والإشعارات"
+        },
+        "rows": {
+            "active": "نشط",
+            "instructions": "التعليمات",
+            "emptyInstructions": "اكتبها",
+            "replyLength": "طول الردود",
+            "routing": "التوجيه الذكي",
+            "routes": "{count, plural, zero {لا مسارات} one {مسار واحد} two {مساران} few {# مسارات} many {# مسارًا} other {# مسار}}",
+            "backups": "النماذج الاحتياطية",
+            "noBackups": "لا يوجد",
+            "people": "الأشخاص",
+            "links": "روابط المشاركة",
+            "variables": "المتغيرات"
+        }
     },
     "coworkerLook": {
         "color": "اللون",
@@ -1512,8 +1505,7 @@
     "memberInstructions": {
         "label": "تعليماتك",
         "helper": "كيف يخاطبك Chief of Staff وكيف يعمل معك. لا يراها أحد غيرك، ويتبعها في كل محادثاتك. حتى {max, number} حرف.",
-        "dialogTitle": "تعليماتك إلى Chief of Staff",
-        "placeholder": "لا تنادني باسمي الأول أبدًا. اجعل الإجابات قصيرة."
+        "dialogTitle": "تعليماتك إلى Chief of Staff"
     },
     "coworkerBackups": {
         "workspaceChain": "سلسلة مساحة العمل",

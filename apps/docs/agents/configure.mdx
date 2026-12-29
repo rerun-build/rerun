@@ -37,7 +37,7 @@ In a workspace with no Box yet, no Box is asked and the first Box is made as it 
 
 The soul is the coworker system prompt. It is the single most important field: it defines who the coworker is, what it owns, how it works and what it must never do.
 
-Edit it in **Settings** > **General**, under **Soul (system prompt)**. It is markdown, so headings and lists are fine.
+Edit it in **Settings** > **General** > **Instructions**: the row shows how it starts, and a click opens the whole text in an editor. It is markdown, so headings and lists are fine. Whoever cannot change the coworker opens it to read.
 
 A soul that works usually says:
 
@@ -50,22 +50,32 @@ You do not have to write it yourself. A coworker created from a description writ
 
 ## General settings
 
-**Settings** > **General** holds:
+**Settings** > **General** has one row per setting, with its value, in three groups. A row with an arrow opens in place of the list, or in a dialog.
 
-- **Name**: what you see on the board. See [Name and handle](#name-and-handle).
-- **Soul (system prompt)**: see [The soul](#the-soul).
-- **Verbosity**: how long its replies are, not how much work it does. Pick **Minimal**, **Concise**, **Normal** or **Detailed**. **Normal** is the default and adds no instruction to the prompt.
-- **Backups**, titled after its model (**When Opus 5.5 runs out**): the path its runs take when the plan they run on hits its limit or is signed out, or their model fails, from its model through each backup to the Rerun credit. See [Its own backups](#its-own-backups).
-- **Variables**: the keys the coworker keeps on its machine, by name only, with the apps or servers that read each one. See [Its variables](/agents/apps#its-variables).
+**Identity**
+
+- **Name**: what you see on the board. Click it to change it. See [Name and handle](#name-and-handle).
+- **Active**: turns the coworker off and back on, see below.
+- **Instructions**: see [The soul](#the-soul).
+
+**Answers**
+
+- **Reply length**: how long its replies are, not how much work it does. Pick **Minimal**, **Concise**, **Normal** or **Detailed**. **Normal** is the default and adds no instruction to the prompt.
+- **Smart routing**: the routes it picks its model from, shown while the workspace has Smart routing on. See [Smart routing](#smart-routing).
+- **Backup models**: the path its runs take when the plan they run on hits its limit or is signed out, or their model fails, from its model through each backup to the Rerun credit. See [Its own backups](#its-own-backups).
+
+**Access and notifications**
+
+- **People**: who can use and manage the coworker, through its Box. An admin clicks it to change it.
 - **Share links**: the links you created to [share the coworker](#share-a-coworker), with how many times each was used. Shown once there is one.
-- **Access**: who can use and manage the coworker, through its Box. **Manage access** changes it.
-- **Notifications**: **Choose what reaches you** opens your notification settings for this coworker. See [Human in the loop](/agents/human-in-the-loop#notifications).
+- **Variables**: the keys the coworker keeps on its machine, by name only, with the apps or servers that read each one. Shown once there is one. See [Its variables](/agents/apps#its-variables).
+- **Notifications**: opens your notification settings for this coworker. See [Human in the loop](/agents/human-in-the-loop#notifications).
 
-Change the soul or the verbosity and a bar comes up at the bottom of the settings: **Save** keeps the change, **Discard** puts back what was saved. The name is saved as you leave its field, the backups as you change them. To change only the name, right-click the coworker on the board or in the list of the classic view (or open the **…** of its line there), pick **Rename** and type the new one. That menu is the same in both places: **New conversation**, **Coworker card**, **Rename**, **Share**, **Duplicate**, **Move to Box** and **Delete**. **Delete** on the **Delete coworker** line, at the bottom of the settings, removes it for good, after you type its name (click the name to copy it, then paste it); **Delete** in its right-click menu, on the board or in the list of the classic view, does the same. Deleting a coworker first stops its running conversations, and those its calls started on other coworkers, so nothing it set off keeps running after it is gone.
+Change the instructions or the reply length and a bar comes up at the bottom of the settings: **Save** keeps the change, **Discard** puts back what was saved. The name is saved as you leave its field, the routes and the backups as you change them. To change only the name, right-click the coworker on the board or in the list of the classic view (or open the **…** of its line there), pick **Rename** and type the new one. That menu is the same in both places: **New conversation**, **Coworker card**, **Rename**, **Share**, **Duplicate**, **Move to Box** and **Delete**. **Delete** on the **Delete coworker** line, at the bottom of the settings, removes it for good, after you type its name (click the name to copy it, then paste it); **Delete** in its right-click menu, on the board or in the list of the classic view, does the same. Deleting a coworker first stops its running conversations, and those its calls started on other coworkers, so nothing it set off keeps running after it is gone.
 
-<Shot src="/images/agents/configure/settings" alt="The General settings of Lead Scout: its name, the Switched on switch, its soul, the verbosity and its backup models" />
+<Shot src="/images/agents/configure/settings" alt="The General settings of Lead Scout: its name, the Active switch, its instructions, the reply length and its backup models" />
 
-The **Switched on** switch, under its name, turns the coworker off and back on. A coworker switched off keeps its soul, its skills, its memory, its files and its place on the board, but runs nothing and costs nothing: its running conversations stop, its scheduled tasks and triggers pause, and nobody can talk to it. Switching it back on restarts exactly the scheduled tasks that were running, and needs a free coworker slot when your plan counts them. You need **Can manage** on its Box. While it is off, its other tabs show **Switch on** instead, and the Chief of Staff or [`update_agent`](/api/tools/agents#update_agent) with `active` do the same.
+The **Active** switch, under its name, turns the coworker off and back on. A coworker switched off keeps its soul, its skills, its memory, its files and its place on the board, but runs nothing and costs nothing: its running conversations stop, its scheduled tasks and triggers pause, and nobody can talk to it. Switching it back on restarts exactly the scheduled tasks that were running, and needs a free coworker slot when your plan counts them. You need **Can manage** on its Box. While it is off, its other tabs show **Switch on** instead, and the Chief of Staff or [`update_agent`](/api/tools/agents#update_agent) with `active` do the same.
 
 A coworker your plan no longer covers stays on the board as inactive in the same way: it keeps everything, runs nothing, and its settings cannot be changed until the plan covers it again.
 
@@ -253,7 +263,7 @@ The line appears again only when the route changes. A conversation that started 
 
 **Routes of a Box.** A [Box](/concepts#box) can have routes of its own, which its coworkers follow instead of the workspace's. Set them in **AI providers** > **Routing**: with **Smart routing** switched on, pick the Box in the list next to the switch, then click **Customize**, which starts its list from the workspace's. A green dot marks a Box with routes of its own; **Use the workspace routes** sends it back. The same routes open from the board: right-click the Box, then **Smart routing**, and choose **Workspace routes** or **Own routes**. Only an admin changes them. Deleting a Box deletes its routes. The workspace's switch decides for every Box.
 
-**Its own routes.** In **Settings** > **General**, the **Routes** section shows the routes the coworker follows, with a **Workspace routes**, **<Box> routes** or **Own routes** badge: its own routes come first, then its Box's, then the workspace's. **Customize** starts its own list from the routes it follows, **Use the workspace routes** (or **Use the <Box> routes**) goes back to them.
+**Its own routes.** **Settings** > **General** > **Smart routing** shows the routes the coworker follows: its own routes come first, then its Box's, then the workspace's. **Customize** starts its own list from the routes it follows, **Use the workspace routes** (or the same button with the name of its Box) goes back to them.
 
 **Routines, triggers and sub-tasks.** A [routine or a trigger](/agents/automations) on **Smart routing** is routed once, when you save it, on its instruction: its runs then start on that route without asking again. A coworker that splits its work into sub-tasks can send each one to a route; without one, a sub-task runs on the coworker's model.
 
@@ -280,7 +290,7 @@ An account its provider signs out (a subscription signed out, a token revoked, a
 
 #### Its own backups
 
-A coworker can have backups of its own instead of the workspace's: your developer can move from Claude Opus to GPT, then to Grok, while simpler coworkers fall back on cheaper models. Open the coworker, then **Settings** > **General**: the section titled after its model, for example **When Opus 5.5 runs out**, shows the whole path its runs take, with a **Workspace chain** or **Own chain** badge.
+A coworker can have backups of its own instead of the workspace's: your developer can move from Claude Opus to GPT, then to Grok, while simpler coworkers fall back on cheaper models. Open the coworker, then **Settings** > **General** > **Backup models**: it shows the whole path its runs take.
 
 - **Customize** starts its own chain from the workspace's, without its own model. Move a backup up or down, remove it, or add one with **Add backup**, up to 5. Each change is saved at once.
 - **Use the workspace chain** drops its own chain and follows the workspace's again. An own chain left empty means no backup: the run waits for its plan to reset, or moves to the Rerun credit if the workspace switched it on.

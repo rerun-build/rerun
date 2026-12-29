@@ -1,9 +1,13 @@
 'use client'
 
 import { DialogHeaderBar } from '@/components/dialogs/DialogHeaderBar'
+import { DOCUMENT_CLASS } from '@/components/published/viewers/MarkdownViewer'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogFooter } from '@/components/ui/dialog'
+import { Textarea } from '@/components/ui/textarea'
 import { Loader2Icon, FileTextIcon } from '@/lib/icons'
+import { cn } from '@/lib/utils'
+import { Markdown } from '@rerun/ui/markdown'
 import { RichTextEditor } from '@rerun/ui/rich-text-editor'
 import { useTranslations } from 'next-intl'
 import { useCallback, useRef, useState, type ReactNode } from 'react'
@@ -19,6 +23,10 @@ type MarkdownEditorDialogProps = {
     submitLabel?: string
     submitIcon?: ReactNode
     submitting?: boolean
+    // `source` edits the text as it is written: the rich editor rewrites what it does not know (tables, tags,
+    // line breaks), which a prompt cannot afford. `read` shows it laid out, and closing hands nothing back.
+    mode?: 'rich' | 'source' | 'read'
+    maxLength?: number
     onClose: (markdown: string) => void
     onSubmit?: (markdown: string) => void
 }
@@ -38,6 +46,8 @@ export function MarkdownEditorDialog({
     submitLabel,
     submitIcon,
     submitting,
+    mode = 'rich',
+    maxLength,
     onClose,
     onSubmit,
 }: MarkdownEditorDialogProps) {
@@ -57,10 +67,10 @@ export function MarkdownEditorDialog({
 
     const handleOpenChange = useCallback(
         (next: boolean) => {
-            if (!next) onClose(resolve())
+            if (!next && mode !== 'read') onClose(resolve())
             onOpenChange(next)
         },
-        [onClose, onOpenChange, resolve]
+        [onClose, onOpenChange, mode, resolve]
     )
 
     const handleSubmit = useCallback(() => {
@@ -73,15 +83,21 @@ export function MarkdownEditorDialog({
     return (
         <Dialog open={open} onOpenChange={handleOpenChange}>
             {/* Radix focuses the content wrapper on open, which would undo the editor's autofocus. */}
-            <DialogContent className="sm:max-w-3xl" onOpenAutoFocus={e => e.preventDefault()}>
+            <DialogContent className="sm:max-w-3xl" onOpenAutoFocus={mode === 'read' ? undefined : e => e.preventDefault()}>
                 <DialogHeaderBar icon={FileTextIcon} title={title} description={description} />
-                <RichTextEditor
-                    autoFocus
-                    contentClassName="max-h-[60vh] min-h-[35vh] overflow-y-auto sm:min-h-[45vh]"
-                    value={markdown}
-                    onChange={handleChange}
-                    onSubmitShortcut={onSubmit ? handleSubmit : undefined}
-                />
+                {mode === 'read' ? (
+                    <Markdown content={initialValue} className={cn(DOCUMENT_CLASS, 'max-h-[60vh] overflow-y-auto')} />
+                ) : mode === 'source' ? (
+                    <Textarea autoFocus aria-label={title} value={markdown} maxLength={maxLength} onChange={e => setMarkdown(e.target.value)} className="max-h-[60vh] min-h-[35vh] resize-none overflow-y-auto font-mono sm:min-h-[45vh] md:text-xs" />
+                ) : (
+                    <RichTextEditor
+                        autoFocus
+                        contentClassName="max-h-[60vh] min-h-[35vh] overflow-y-auto sm:min-h-[45vh]"
+                        value={markdown}
+                        onChange={handleChange}
+                        onSubmitShortcut={onSubmit ? handleSubmit : undefined}
+                    />
+                )}
                 <DialogFooter className="sm:items-center">
                     {hint && <span className="hidden text-xs text-muted-foreground sm:me-auto sm:inline">{hint}</span>}
                     <Button type="button" variant={submitLabel ? 'outline' : 'default'} onClick={() => handleOpenChange(false)}>

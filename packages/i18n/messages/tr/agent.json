@@ -794,15 +794,11 @@
         "manage": "Bağlantıları yönet"
     },
     "coworkerRoutes": {
-        "title": "Rotalar",
-        "workspaceRoutes": "Çalışma alanı rotaları",
-        "ownRoutes": "Kendi rotaları",
         "followsReason": "Bu coworker'ın rotalarını değiştirmek için özelleştirin",
         "customize": "Özelleştir",
         "reset": "Çalışma alanı rotalarını kullan",
         "editWorkspace": "Çalışma alanı rotalarını düzenle",
         "full": "En fazla {max} rota",
-        "boxRoutes": "{box} rotaları",
         "resetToBox": "{box} rotalarını kullan",
         "editBox": "{box} rotalarını düzenle"
     },
@@ -1007,8 +1003,6 @@
         "revokeFailed": "Bu bağlantı iptal edilemedi",
         "revoked": "Bağlantı iptal edildi",
         "revokedDescription": "{count, plural, one {Taşıdığı kopya silindi. Şimdi açan kişi hiçbir şey almaz.} other {Taşıdığı kopyalar silindi. Şimdi açan kişi hiçbir şey almaz.}}",
-        "label": "Paylaşım bağlantıları",
-        "helper": "Birine sahip olan herkes bu coworker'ın bir kopyasını kendi panosuna ekleyebilir.",
         "carried": {
             "memories": "Anılar",
             "database": "Veritabanı",
@@ -1107,9 +1101,6 @@
     "accessSummary": {
         "youManage": "Bu coworker'ı siz yönetiyorsunuz",
         "youCanUse": "Bu coworker'ı kullanabilirsiniz",
-        "youManageViaBox": "Bu coworker'ı {box} Box'ı üzerinden yönetiyorsunuz",
-        "youCanUseViaBox": "Bu coworker'ı {box} Box'ı üzerinden kullanabilirsiniz",
-        "viaBox": "{box} Box'ı üzerinden",
         "everyone": "Çalışma alanındaki herkes",
         "adminsOnly": "Yalnızca yöneticiler",
         "peopleViaBox": "{count, plural, one {# kişi} other {# kişi}}, {box} Box'ı üzerinden"
@@ -1153,10 +1144,6 @@
     },
     "agentPanel": {
         "coworkerCard": "Coworker kartı"
-    },
-    "agentAccessRow": {
-        "label": "Erişim",
-        "manage": "Erişimi yönet"
     },
     "agentCombobox": {
         "unassigned": "Atanmamış",
@@ -1220,35 +1207,41 @@
         "name": "Ad",
         "inactive": "Bu coworker etkin değil, bu yüzden yapılandırması yüklenemez veya değiştirilemez.",
         "active": {
-            "onLabel": "Açık",
-            "offLabel": "Kapalı",
-            "onHelper": "Yanıt verir, rutinlerini çalıştırır ve tetikleyicilerine tepki verir.",
-            "offHelper": "Çalışmaz ve hiçbir maliyeti olmaz. Her şey korunur.",
             "noFreeSlot": "Planınızda boş coworker yeri yok: başka bir coworker'ı kapatın veya planınızı yükseltin.",
             "switchedOn": "{name} açıldı",
             "switchedOff": "{name} kapatıldı",
             "switchOnFailed": "Bu coworker açılamadı",
             "switchOffFailed": "Bu coworker kapatılamadı"
         },
-        "soul": {
-            "label": "Soul (sistem prompt'u)",
-            "dialogTitle": "Sistem prompt'unu düzenle",
-            "placeholder": "Sen..."
-        },
         "verbosity": {
-            "label": "Ayrıntı düzeyi",
-            "helper": "Yanıtlarının ne kadar uzun olduğu, ne kadar iş yaptığı değil.",
             "minimal": "En az",
             "concise": "Kısa",
             "normal": "Normal",
             "detailed": "Ayrıntılı"
         },
         "notifications": {
-            "label": "Bildirimler",
-            "choose": "Size neyin ulaşacağını seçin"
+            "label": "Bildirimler"
         },
         "delete": "Coworker'ı sil",
-        "deleteButton": "Sil"
+        "deleteButton": "Sil",
+        "groups": {
+            "identity": "Kimlik",
+            "answers": "Yanıtlar",
+            "access": "Erişim ve bildirimler"
+        },
+        "rows": {
+            "active": "Etkin",
+            "instructions": "Talimatlar",
+            "emptyInstructions": "Yazın",
+            "replyLength": "Yanıt uzunluğu",
+            "routing": "Akıllı yönlendirme",
+            "routes": "{count, plural, one {# rota} other {# rota}}",
+            "backups": "Yedek modeller",
+            "noBackups": "Yok",
+            "people": "Kişiler",
+            "links": "Paylaşım bağlantıları",
+            "variables": "Değişkenler"
+        }
     },
     "coworkerLook": {
         "color": "Renk",
@@ -1512,8 +1505,7 @@
     "memberInstructions": {
         "label": "Talimatlarınız",
         "helper": "Chief of Staff'in size nasıl hitap edip sizinle nasıl çalışacağı. Bunları yalnızca siz görürsünüz ve tüm konuşmalarınızda bunlara uyar. En fazla {max, number} karakter.",
-        "dialogTitle": "Chief of Staff'e talimatlarınız",
-        "placeholder": "Bana asla adımla hitap etme. Kısa yanıtlar ver."
+        "dialogTitle": "Chief of Staff'e talimatlarınız"
     },
     "coworkerBackups": {
         "workspaceChain": "Çalışma alanı zinciri",
