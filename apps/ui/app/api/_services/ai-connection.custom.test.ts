@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import type { BoxConnection, EngineConnection } from '@/lib/engine/types'
 import { EngineRequestError } from '@/lib/engine/client'
-import { addAiConnection, createAiConnection, probeCustomEndpoint, updateAiConnection, updateAiConnectionKeys } from './ai-connection.service'
+import { addAiConnection, createAiConnection, probeCustomEndpoint, probedCustomEndpoint, updateAiConnection, updateAiConnectionKeys } from './ai-connection.service'
 
 type EngineClient = typeof import('@/lib/engine/client')
 
@@ -154,6 +154,12 @@ describe('the headers of a custom endpoint', () => {
         await updateAiConnectionKeys(7, 'conn-custom', { remove: ['CUSTOM_HEADER_CF-Access-Client-Id'] })
         expect(engine.createConnection).not.toHaveBeenCalled()
         expect(engine.updateConnectionKeys).toHaveBeenCalledTimes(1)
+    })
+
+    it('are named when a new address turns the request away with them', async () => {
+        engine.probeCustomEndpoint.mockResolvedValue(probed({ models: [], problem: 'unauthorized', detail: '403 Forbidden' }))
+        await expect(probedCustomEndpoint(7, { baseUrl: TYPED, apiKey: 'sk-local', headers: SERVICE_TOKEN })).rejects.toMatchObject({ code: 'customUnauthorizedHeaders', params: { status: '403' } })
+        expect(engine.probeCustomEndpoint).toHaveBeenCalledWith(expect.anything(), { baseUrl: TYPED, apiKey: 'sk-local', model: undefined, headers: SERVICE_TOKEN })
     })
 
     it('are named when an edited address turns the request away with them', async () => {

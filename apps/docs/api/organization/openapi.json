@@ -11738,6 +11738,388 @@
                 }
             }
         },
+        "/workspaces/{workspaceId}/ai-connections": {
+            "post": {
+                "description": "Add your own OpenAI-compatible endpoint to one workspace, as a \"Custom endpoint\" of its AI providers. The workspace's machine calls the address first: one that does not answer, or refuses the key, adds nothing. It becomes the model of every coworker that picked none, unless `makeDefault` is false. The key and the values of the headers are stored on the workspace's machine, and never returned by the app nor by this API: use one key per client, so you can revoke it alone. `baseUrl` in the answer is the address that answered, `/v1` added when it was missing. `isDefault: false` when you asked for the default means the connection is there but the default did not change: set it with `set_default_model`, do not add it again. Every call adds a connection: after a timeout, read `list_ai_connections` before you try again. Owner keys only.",
+                "operationId": "addWorkspaceAiConnection",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "workspaceId",
+                        "required": true,
+                        "schema": {
+                            "exclusiveMinimum": 0,
+                            "maximum": 9007199254740991,
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "apiKey": {
+                                        "description": "Leave it out for a server that takes requests without one.",
+                                        "minLength": 1,
+                                        "type": "string"
+                                    },
+                                    "baseUrl": {
+                                        "description": "The address of the OpenAI-compatible server, such as `https://models.example.com/v1`.",
+                                        "format": "uri",
+                                        "type": "string"
+                                    },
+                                    "headers": {
+                                        "additionalProperties": {
+                                            "type": "string"
+                                        },
+                                        "description": "Headers sent with every request, by name. Never `Authorization`: that one is `apiKey`.",
+                                        "propertyNames": {
+                                            "type": "string"
+                                        },
+                                        "type": "object"
+                                    },
+                                    "makeDefault": {
+                                        "default": true,
+                                        "description": "Whether every coworker without a model of its own runs on it.",
+                                        "type": "boolean"
+                                    },
+                                    "models": {
+                                        "description": "The models to switch on, the default one first. Only the first is tried. Left out, the first 10 the server lists.",
+                                        "items": {
+                                            "minLength": 1,
+                                            "type": "string"
+                                        },
+                                        "maxItems": 10,
+                                        "minItems": 1,
+                                        "type": "array"
+                                    },
+                                    "name": {
+                                        "description": "The name your client reads in AI providers and in the model pickers.",
+                                        "maxLength": 100,
+                                        "minLength": 1,
+                                        "type": "string"
+                                    }
+                                },
+                                "required": [
+                                    "name",
+                                    "baseUrl"
+                                ],
+                                "type": "object"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": false,
+                                    "properties": {
+                                        "baseUrl": {
+                                            "type": "string"
+                                        },
+                                        "connectionId": {
+                                            "type": "string"
+                                        },
+                                        "headerNames": {
+                                            "items": {
+                                                "type": "string"
+                                            },
+                                            "type": "array"
+                                        },
+                                        "isDefault": {
+                                            "type": "boolean"
+                                        },
+                                        "models": {
+                                            "items": {
+                                                "type": "string"
+                                            },
+                                            "type": "array"
+                                        },
+                                        "name": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "connectionId",
+                                        "name",
+                                        "baseUrl",
+                                        "models",
+                                        "headerNames",
+                                        "isDefault"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OrganizationApiError"
+                                }
+                            }
+                        },
+                        "description": "A refusal, see [Errors](/api/organization/overview#errors)."
+                    }
+                },
+                "security": [
+                    {
+                        "organizationKey": [
+                            "write",
+                            "owner"
+                        ]
+                    }
+                ],
+                "summary": "Add your own OpenAI-compatible endpoint to one workspace, as a \"Custom endpoint\" of its AI providers.",
+                "tags": [
+                    "models"
+                ],
+                "x-mint": {
+                    "content": "**Key**: Read and write, owner only.\n\n**MCP tool**: `add_workspace_ai_connection`.",
+                    "metadata": {
+                        "sidebarTitle": "Add workspace ai connection",
+                        "title": "Add workspace ai connection"
+                    }
+                }
+            }
+        },
+        "/workspaces/{workspaceId}/ai-connections/{connectionId}": {
+            "delete": {
+                "description": "Remove a custom endpoint from one workspace, with its key. `released` lists the coworkers and automations that ran on it, now back on the workspace default, and whether it was that default. Custom endpoints only: what your client connected by signing in stays theirs to remove. Owner keys only.",
+                "operationId": "deleteWorkspaceAiConnection",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "workspaceId",
+                        "required": true,
+                        "schema": {
+                            "exclusiveMinimum": 0,
+                            "maximum": 9007199254740991,
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "in": "path",
+                        "name": "connectionId",
+                        "required": true,
+                        "schema": {
+                            "description": "The `id` of the connection, from `list_ai_connections` or from the answer that added it.",
+                            "maxLength": 200,
+                            "minLength": 1,
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "description": "Must be true: the change cannot be undone.",
+                        "in": "query",
+                        "name": "confirm",
+                        "required": true,
+                        "schema": {
+                            "const": true,
+                            "type": "boolean"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": false,
+                                    "properties": {
+                                        "released": {
+                                            "additionalProperties": false,
+                                            "properties": {
+                                                "agents": {
+                                                    "default": [],
+                                                    "items": {
+                                                        "additionalProperties": false,
+                                                        "properties": {
+                                                            "id": {
+                                                                "type": "string"
+                                                            },
+                                                            "name": {
+                                                                "type": "string"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "id",
+                                                            "name"
+                                                        ],
+                                                        "type": "object"
+                                                    },
+                                                    "type": "array"
+                                                },
+                                                "automations": {
+                                                    "default": [],
+                                                    "items": {
+                                                        "additionalProperties": false,
+                                                        "properties": {
+                                                            "agentId": {
+                                                                "type": "string"
+                                                            },
+                                                            "kind": {
+                                                                "enum": [
+                                                                    "schedule",
+                                                                    "trigger"
+                                                                ],
+                                                                "type": "string"
+                                                            },
+                                                            "slug": {
+                                                                "type": "string"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "agentId",
+                                                            "kind",
+                                                            "slug"
+                                                        ],
+                                                        "type": "object"
+                                                    },
+                                                    "type": "array"
+                                                },
+                                                "isBoxDefault": {
+                                                    "default": false,
+                                                    "type": "boolean"
+                                                }
+                                            },
+                                            "required": [
+                                                "agents",
+                                                "automations",
+                                                "isBoxDefault"
+                                            ],
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "released"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OrganizationApiError"
+                                }
+                            }
+                        },
+                        "description": "A refusal, see [Errors](/api/organization/overview#errors)."
+                    }
+                },
+                "security": [
+                    {
+                        "organizationKey": [
+                            "write",
+                            "owner"
+                        ]
+                    }
+                ],
+                "summary": "Remove a custom endpoint from one workspace, with its key.",
+                "tags": [
+                    "models"
+                ],
+                "x-mint": {
+                    "content": "**Key**: Read and write, owner only.\n\n**MCP tool**: `delete_workspace_ai_connection`.",
+                    "metadata": {
+                        "sidebarTitle": "Delete workspace ai connection",
+                        "title": "Delete workspace ai connection"
+                    }
+                }
+            }
+        },
+        "/workspaces/{workspaceId}/ai-connections/{connectionId}/key": {
+            "put": {
+                "description": "Replace the key of a custom endpoint of one workspace, to rotate it. Its address, models and headers stay. The new key is stored as it is, without a call to your server: keep the old one valid until a coworker answered on the new one. Custom endpoints only. Owner keys only.",
+                "operationId": "replaceWorkspaceAiConnectionKey",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "workspaceId",
+                        "required": true,
+                        "schema": {
+                            "exclusiveMinimum": 0,
+                            "maximum": 9007199254740991,
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "in": "path",
+                        "name": "connectionId",
+                        "required": true,
+                        "schema": {
+                            "description": "The `id` of the connection, from `list_ai_connections` or from the answer that added it.",
+                            "maxLength": 200,
+                            "minLength": 1,
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "apiKey": {
+                                        "minLength": 1,
+                                        "type": "string"
+                                    }
+                                },
+                                "required": [
+                                    "apiKey"
+                                ],
+                                "type": "object"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "204": {
+                        "description": "Done, nothing to answer."
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OrganizationApiError"
+                                }
+                            }
+                        },
+                        "description": "A refusal, see [Errors](/api/organization/overview#errors)."
+                    }
+                },
+                "security": [
+                    {
+                        "organizationKey": [
+                            "write",
+                            "owner"
+                        ]
+                    }
+                ],
+                "summary": "Replace the key of a custom endpoint of one workspace, to rotate it.",
+                "tags": [
+                    "models"
+                ],
+                "x-mint": {
+                    "content": "**Key**: Read and write, owner only.\n\n**MCP tool**: `replace_workspace_ai_connection_key`.",
+                    "metadata": {
+                        "sidebarTitle": "Replace workspace ai connection key",
+                        "title": "Replace workspace ai connection key"
+                    }
+                }
+            }
+        },
         "/workspaces/{workspaceId}/ai-data": {
             "get": {
                 "description": "Read the OpenRouter route and the features of one workspace: `followsDefaults` is true while it has no settings of its own.",
@@ -15693,7 +16075,7 @@
         },
         {
             "name": "models",
-            "description": "Where the coworkers of your workspaces get their models (the Rerun credit or your own OpenRouter key), your catalogue, and the models, cap and key of each workspace.",
+            "description": "Where the coworkers of your workspaces get their models (the Rerun credit or your own OpenRouter key), your catalogue, the models, cap and key of each workspace, and the endpoints of your own you add to one.",
             "x-group": "Models"
         },
         {

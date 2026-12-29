@@ -92,7 +92,7 @@ describe('tools/list', () => {
     it('keeps from an admin’s key what only an owner may do', async () => {
         const names = (await toolsOf(apiCall({ role: 'admin' }))).map(tool => tool.name)
         expect(names).toContain('create_workspace')
-        for (const ownerOnly of ['update_organization_brand', 'invite_team_member', 'revoke_team_invitation', 'remove_team_member']) expect(names).not.toContain(ownerOnly)
+        for (const ownerOnly of ['update_organization_brand', 'invite_team_member', 'revoke_team_invitation', 'remove_team_member', 'add_workspace_ai_connection', 'replace_workspace_ai_connection_key', 'delete_workspace_ai_connection']) expect(names).not.toContain(ownerOnly)
     })
 
     it('shows a read key the tools that read only', async () => {
@@ -111,6 +111,24 @@ describe('tools/call', () => {
 
         await callTool('update_workspace_member', { workspaceId: 4, userId: USER, role: 'admin' })
         expect(handlers.updateWorkspaceMember).toHaveBeenCalledWith(expect.anything(), { params: { workspaceId: 4, userId: USER }, query: {}, body: { role: 'admin' } })
+    })
+
+    it('adds an AI connection as the default unless told otherwise, and refuses to delete one unconfirmed', async () => {
+        const endpoint = { name: 'Agency models', baseUrl: 'https://models.example.com/v1', apiKey: 'sk-client' }
+        handlers.addWorkspaceAiConnection.mockResolvedValue({ connectionId: 'conn-1', name: endpoint.name, baseUrl: endpoint.baseUrl, models: ['large'], headerNames: [], isDefault: true })
+        const added = await callTool('add_workspace_ai_connection', { workspaceId: 4, ...endpoint })
+        expect(handlers.addWorkspaceAiConnection).toHaveBeenCalledWith(expect.anything(), { params: { workspaceId: 4 }, query: {}, body: { ...endpoint, makeDefault: true } })
+        expect(added.structuredContent).toMatchObject({ connectionId: 'conn-1' })
+
+        await callTool('add_workspace_ai_connection', { workspaceId: 4, ...endpoint, headers: { ' X-Tenant ': 'acme' } })
+        expect(handlers.addWorkspaceAiConnection).toHaveBeenLastCalledWith(expect.anything(), expect.objectContaining({ body: { ...endpoint, headers: { 'X-Tenant': 'acme' }, makeDefault: true } }))
+
+        const refused = await callTool('add_workspace_ai_connection', { workspaceId: 4, ...endpoint, headers: { Authorization: 'Bearer sk-client' } })
+        expect(refused.isError).toBe(true)
+        expect(refused.content[0].text).not.toContain('sk-client')
+
+        expect((await callTool('delete_workspace_ai_connection', { workspaceId: 4, connectionId: 'conn-1' })).isError).toBe(true)
+        expect(handlers.deleteWorkspaceAiConnection).not.toHaveBeenCalled()
     })
 
     it('says it is done when the operation answers nothing', async () => {

@@ -411,7 +411,7 @@ export async function codexKeysWhenApproved(deviceAuthId: string, userCode: stri
 // default models, the way the web dialog creates one.
 export async function addAiConnection(workspaceId: number, provider: AddableProvider, keys: Record<string, string>, options: { name?: string; baseUrl?: string; models?: string[] } & SignInOrigin = {}): Promise<string> {
     const name = options.name ?? suggestName(provider, await takenNames(workspaceId))
-    const endpoint = provider === 'custom' ? await probedCustomEndpoint(workspaceId, options.baseUrl ?? '', keys[CONNECTION_TOKEN_KEY.custom], options.models?.[0]) : null
+    const endpoint = provider === 'custom' ? await probedCustomEndpoint(workspaceId, { baseUrl: options.baseUrl ?? '', apiKey: keys[CONNECTION_TOKEN_KEY.custom], model: options.models?.[0] }) : null
     const created = await createAiConnection(workspaceId, { name, provider, models: endpoint?.models ?? options.models ?? DEFAULT_CONNECTION_MODELS[provider], extraModels: [], baseUrl: endpoint?.baseUrl ?? options.baseUrl, keys }, { signedIn: options.signedIn })
     return created.id
 }
@@ -420,9 +420,9 @@ export async function addAiConnection(workspaceId: number, provider: AddableProv
 // before the connection exists, so an address that answers nothing is refused rather than added with no
 // model, and the connection lands with its first models on (the engine stars one when it is the first
 // provider). `model` is the one typed after a server that does not list its models.
-async function probedCustomEndpoint(workspaceId: number, baseUrl: string, apiKey: string | undefined, model: string | undefined): Promise<{ baseUrl: string; models: string[] }> {
-    const probed = await probeCustomEndpoint(workspaceId, { baseUrl, apiKey: apiKey || undefined, model })
-    const refusal = probeRefusal(probed, model, { keyGiven: !!apiKey, headersGiven: false })
+export async function probedCustomEndpoint(workspaceId: number, { baseUrl, apiKey, model, headers }: CustomProbeInput): Promise<{ baseUrl: string; models: string[] }> {
+    const probed = await probeCustomEndpoint(workspaceId, { baseUrl, apiKey: apiKey || undefined, model, headers })
+    const refusal = probeRefusal(probed, model, { keyGiven: !!apiKey, headersGiven: Object.keys(headers ?? {}).length > 0 })
     if (refusal) throw refusal
     return { baseUrl: probed.baseUrl, models: probed.models.slice(0, CUSTOM_MODELS_ON_AT_CONNECT).map(entry => entry.id) }
 }

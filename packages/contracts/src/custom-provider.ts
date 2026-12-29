@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { discoveredModelSchema } from './connection.js'
+import { CONNECTION_TOKEN_KEY, discoveredModelSchema } from './connection.js'
 
 // What compaction budgets against when neither the endpoint nor its owner said how large a model's
 // window is. Without one, compaction has no threshold and a session grows until the server refuses it.
@@ -55,6 +55,14 @@ export function customHeadersOf(env: Record<string, string>): Record<string, str
     const headers: Record<string, string> = {}
     for (const [key, value] of Object.entries(env)) if (isCustomHeaderKey(key) && value) headers[key.slice(CUSTOM_HEADER_KEY_PREFIX.length)] = value
     return headers
+}
+
+// The secrets a custom endpoint is created with: its key, left out when the server takes none, and its headers.
+export function customEndpointKeys(apiKey: string | undefined, headers: Record<string, string>): Record<string, string> {
+    return {
+        ...(apiKey ? { [CONNECTION_TOKEN_KEY.custom]: apiKey } : {}),
+        ...Object.fromEntries(Object.entries(headers).map(([name, value]) => [customHeaderKey(name), value])),
+    }
 }
 
 export function customHeaderProblem(name: string): 'invalid' | 'reserved' | null {

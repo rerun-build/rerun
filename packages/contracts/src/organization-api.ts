@@ -9,6 +9,7 @@ import { organizationModelsSchema, updateOrganizationModelsSchema, updateWorkspa
 import { workspaceSettingsInputSchema, workspaceSettingsSchema } from './workspace-features.js'
 
 import { captureOrganizationTemplateSchema, confirmation, createOrganizationTemplateSchema, creditChangeSchema, creditMovementSchema, emailSchema, imageUploadSchema, installedOrganizationTemplatesSchema, installOrganizationTemplatesSchema, operation, organizationTemplateSchema, organizationUsageSchema, organizationViewSchema, organizationWebhookSchema, pageQuery, teamInvitationSchema, teamMemberSchema, teamRoleSchema, toolArgumentsSchema, toolResultSchema, updateOrganizationBrandSchema, updateOrganizationTemplateSchema, templatePath, workspacePath, workspaceToolSchema, workspaceUsageSchema } from './organization-api-schemas.js'
+import { aiConnectionOperations } from './organization-ai-connections.js'
 import { domainOperations } from './organization-api-domains.js'
 import { workspaceOperations } from './organization-api-workspaces.js'
 import { roleOperations } from './organization-api-roles.js'
@@ -374,6 +375,8 @@ export const organizationApi = {
         body: updateWorkspaceModelsSchema,
         response: workspaceModelsSchema,
     }),
+
+    ...aiConnectionOperations,
 
     listWebhooks: operation({
         method: 'GET',

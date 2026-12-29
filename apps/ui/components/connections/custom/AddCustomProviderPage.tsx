@@ -12,7 +12,7 @@ import { PanelScroller } from '@/components/ui/panel-list'
 import { RERUN_CLOUD } from '@rerun/cloud/edition'
 import { suggestName, uniqueName } from '@/lib/engine/ai-sources'
 import type { BoxConnection, CreateBoxConnectionInput } from '@/lib/engine/types'
-import { CONNECTION_TOKEN_KEY, CUSTOM_MODELS_ON_AT_CONNECT, customHeaderKey, customHeadersProblem, type CustomPreset } from '@rerun/contracts'
+import { CUSTOM_MODELS_ON_AT_CONNECT, customEndpointKeys, customHeadersProblem, type CustomPreset } from '@rerun/contracts'
 import { useTranslations } from 'next-intl'
 import { useId, useState } from 'react'
 
@@ -91,7 +91,7 @@ export function AddCustomProviderPage({ probe = probeCustomEndpointAction, onCre
                 baseUrl: probed.result.baseUrl,
                 models: probed.result.models.slice(0, CUSTOM_MODELS_ON_AT_CONNECT).map(entry => entry.id),
                 extraModels: [],
-                keys: { ...(key ? { [CONNECTION_TOKEN_KEY.custom]: key } : {}), ...Object.fromEntries(Object.entries(headers).map(([header, value]) => [customHeaderKey(header), value])) },
+                keys: customEndpointKeys(key, headers),
             })
             setNeedsPlan(!created.success && created.reason === 'no_plan')
             if (created.success) onOpen(created.connection.id)

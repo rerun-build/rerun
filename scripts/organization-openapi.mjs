@@ -27,7 +27,7 @@ const TAGS = [
     { name: 'domains', label: 'Domains', description: 'The domains the app and the published pages answer on, and the domains the emails leave from and the coworkers\' addresses live on, with the DNS records to publish.' },
     { name: 'workspaces', label: 'Workspaces', description: 'One workspace per client: create, read, rename, archive, restore and delete them, and the regions their machines run in.' },
     { name: 'access', label: 'Access', description: 'What the clients of your workspaces may do: the defaults of the organization and the settings of each workspace.' },
-    { name: 'models', label: 'Models', description: 'Where the coworkers of your workspaces get their models (the Rerun credit or your own OpenRouter key), your catalogue, and the models, cap and key of each workspace.' },
+    { name: 'models', label: 'Models', description: 'Where the coworkers of your workspaces get their models (the Rerun credit or your own OpenRouter key), your catalogue, the models, cap and key of each workspace, and the endpoints of your own you add to one.' },
     { name: 'ai-data', label: 'AI data', description: 'Where the AI of your workspaces runs (the OpenRouter route of the Rerun credit and of the hub) and the features that read their content: the defaults of the organization and the settings of each workspace.' },
     { name: 'members', label: 'Members', description: 'The people of a client workspace and their pending invitations.' },
     { name: 'roles', label: 'Roles', description: 'The roles of the organization, pushed into the workspaces they reach, and the roles each workspace holds.' },
@@ -48,6 +48,7 @@ function tagOf(route) {
     if (third === 'invitations') return 'members'
     if (third === 'usage') return 'credit'
     if (third === 'tools') return 'workspace-tools'
+    if (third === 'ai-connections') return 'models'
     return third
 }
 

@@ -3,6 +3,7 @@ import { z } from 'zod'
 
 import { AccessDeniedError } from '@/app/api/_auth/access'
 import { AuthorizationError, UnauthenticatedError } from '@/app/api/_auth/errors'
+import { EngineRequestError } from '@/lib/engine/client/errors'
 import { AppError, type ErrorCode } from '@/lib/i18n/action-error'
 
 // A refusal of the organization API, with the status of its REST answer.
@@ -16,6 +17,12 @@ export class OrganizationApiFailure extends Error {
         super(message)
         this.name = 'OrganizationApiFailure'
     }
+}
+
+// What a workspace's machine turned down, the caller's to fix. A 401 is the hub's own key to the machine:
+// an outage of Rerun's, so it is not one.
+export function isMachineRefusal(err: unknown): err is EngineRequestError {
+    return err instanceof EngineRequestError && err.status >= 400 && err.status < 500 && err.status !== 401
 }
 
 // The refusals that name what an integration has to do differently, before the generic ones.

@@ -74,6 +74,17 @@ describe('handleOrganizationRest', () => {
         expect(handlers.deleteWorkspace).toHaveBeenCalledWith(expect.anything(), { params: { workspaceId: 4 }, query: { confirm: true }, body: undefined })
     })
 
+    it('replaces the key of an AI connection, and keeps it from an admin’s key and a read only one', async () => {
+        const replace = () => call('PUT', '/workspaces/4/ai-connections/conn-1/key', { body: JSON.stringify({ apiKey: ' sk-next ' }) })
+        expect((await replace()).status).toBe(204)
+        expect(handlers.replaceWorkspaceAiConnectionKey).toHaveBeenCalledExactlyOnceWith(expect.anything(), { params: { workspaceId: 4, connectionId: 'conn-1' }, query: {}, body: { apiKey: 'sk-next' } })
+        for (const refused of [apiCall({ role: 'admin' }), apiCall({ access: 'read' })]) {
+            mocks.authenticate.mockResolvedValue(refused)
+            expect((await replace()).status).toBe(403)
+        }
+        expect(handlers.replaceWorkspaceAiConnectionKey).toHaveBeenCalledTimes(1)
+    })
+
     it('answers 400 to a body that is not JSON, or that does not read', async () => {
         const broken = await call('PATCH', '/organization/brand', { body: '{"name":' })
         expect(broken.status).toBe(400)

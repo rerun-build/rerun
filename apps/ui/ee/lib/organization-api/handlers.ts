@@ -29,6 +29,7 @@ import { loadOrganizationModels, saveOrganizationModels } from '@/ee/services/or
 import { loadOrganizationDefaults, loadWorkspaceAccess, saveOrganizationDefaults, saveWorkspaceAccess } from '@/ee/services/organization-workspace-access.service'
 import { loadOrganizationAiData, loadWorkspaceAiDataFor, saveOrganizationAiData, saveWorkspaceAiDataFor } from '@/ee/services/organization-ai-data.service'
 import { checkWorkspaceModelSettings, loadWorkspaceModels, saveWorkspaceModels, type WorkspaceModelsView } from '@/ee/services/organization-workspace-models.service'
+import { addWorkspaceAiConnection, deleteWorkspaceAiConnection, replaceWorkspaceAiConnectionKey } from '@/ee/services/organization-ai-connections.service'
 import { createOrganizationWebhook, deleteOrganizationWebhook, listOrganizationWebhooks } from '@/ee/services/organization-webhooks.service'
 import { inviteTeamMember, listOrganizationTeam, removeTeamMember, revokeTeamInvitation } from '@/ee/services/organization-team.service'
 import {
@@ -464,6 +465,10 @@ export const ORGANIZATION_HANDLERS: { [N in OrganizationOperationName]: Handler<
     updateModels: async ({ ctx }, { body }) => saveOrganizationModels(ctx, body),
     getWorkspaceModels: async ({ ctx }, { params }) => workspaceModelsView(await loadWorkspaceModels(ctx, params.workspaceId)),
     updateWorkspaceModels: async ({ ctx }, { params, body }) => workspaceModelsView(await saveWorkspaceModels(ctx, params.workspaceId, body)),
+
+    addWorkspaceAiConnection: async ({ ctx }, { params, body }) => addWorkspaceAiConnection(ctx, params.workspaceId, body),
+    replaceWorkspaceAiConnectionKey: async ({ ctx }, { params, body }) => replaceWorkspaceAiConnectionKey(ctx, params.workspaceId, params.connectionId, body.apiKey),
+    deleteWorkspaceAiConnection: async ({ ctx }, { params }) => ({ released: await deleteWorkspaceAiConnection(ctx, params.workspaceId, params.connectionId) }),
 
     listWebhooks: async ({ ctx }) => ({ webhooks: await listOrganizationWebhooks(ctx) }),
     createWebhook: async ({ ctx }, { body }) => createOrganizationWebhook(ctx, body),
