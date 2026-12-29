@@ -53,6 +53,11 @@
                 "error": "확인 실패",
                 "verified": "확인됨"
             }
+        },
+        "inboundMail": {
+            "label": "이메일",
+            "title": "동료 메일 수신",
+            "description": "Chief of Staff 포함"
         }
     },
     "access": {

@@ -53,6 +53,11 @@
                 "error": "Verificare eșuată",
                 "verified": "Verificat"
             }
+        },
+        "inboundMail": {
+            "label": "E-mail",
+            "title": "Coworkerii primesc e-mailuri",
+            "description": "Inclusiv Chief of Staff"
         }
     },
     "access": {

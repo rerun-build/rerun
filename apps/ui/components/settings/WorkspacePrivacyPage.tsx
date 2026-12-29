@@ -6,7 +6,9 @@ import { useEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
 
 import { loadAiDataAction, loadOffRegionAction, saveAiDataAction, type WorkspaceAiDataView } from '@/app/api/_actions/ai-data.actions'
+import { loadWorkspaceInboundMailAction, saveWorkspaceInboundMailAction } from '@/app/api/_actions/coworker-email.actions'
 import { AiDataPage } from '@/components/settings/ai-data/AiDataPanel'
+import { WorkspaceInboundMail } from '@/components/settings/WorkspaceInboundMail'
 import { ReadError } from '@/components/ui/read-error'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useErrorText } from '@/hooks/useErrorText'
@@ -23,6 +25,7 @@ export function WorkspacePrivacyPage() {
     const saving = useRef(0)
     const [failed, setFailed] = useState(false)
     const [attempt, setAttempt] = useState(0)
+    const inboundMail = useInboundMail()
 
     useEffect(() => {
         let live = true
@@ -70,7 +73,40 @@ export function WorkspacePrivacyPage() {
         toast.error(errorText(result))
     }
 
-    return <AiDataPage value={view.settings} onChange={change} disabledReason={isAdmin ? undefined : t('adminOnly')} managedBy={view.lockedBy ?? undefined} offRegion={offRegion} machine={view.machine} savedAt={savedAt} />
+    const disabledReason = isAdmin ? undefined : t('adminOnly')
+    return (
+        <AiDataPage value={view.settings} onChange={change} disabledReason={disabledReason} managedBy={view.lockedBy ?? undefined} offRegion={offRegion} machine={view.machine} savedAt={savedAt}>
+            {inboundMail.receives !== null && <WorkspaceInboundMail receives={inboundMail.receives} onChange={inboundMail.change} disabledReason={disabledReason} />}
+        </AiDataPage>
+    )
+}
+
+// Whether the workspace's coworkers receive mail: null while it is read, and on an install that sends none.
+function useInboundMail() {
+    const errorText = useErrorText()
+    const [receives, setReceives] = useState<boolean | null>(null)
+    const saving = useRef(0)
+
+    useEffect(() => {
+        let live = true
+        void loadWorkspaceInboundMailAction().then(result => {
+            if (live && result.ok) setReceives(result.receives)
+        })
+        return () => {
+            live = false
+        }
+    }, [])
+
+    const change = async (next: boolean) => {
+        const attempt = ++saving.current
+        setReceives(next)
+        const result = await saveWorkspaceInboundMailAction(next)
+        if (attempt !== saving.current || result.ok) return
+        setReceives(!next)
+        toast.error(errorText(result))
+    }
+
+    return { receives, change }
 }
 
 // Laid out like the page: the machine, the three routes, then the five features.

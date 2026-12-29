@@ -1558,7 +1558,6 @@
         "copy": "העתקת הכתובת",
         "senderNameLabel": "שם השולח",
         "allowedLabel": "מורשים נוספים",
-        "allowedHelper": "חברי סביבת העבודה תמיד יכולים לכתוב.",
         "addSender": "הוספת שולח",
         "addPlaceholder": "name@company.com או @company.com",
         "add": "הוספה",
@@ -1573,14 +1572,34 @@
             "ignore": "להתעלם"
         },
         "addressInput": "כתובת",
-        "locked": "נשמרת אחרי שינוי שם",
         "availability": {
             "checking": "בודק",
             "taken": "תפוסה",
             "availableForGood": "זמינה. לא ניתן לשנות אחר כך",
             "failed": "לא נבדק. מנסה שוב"
         },
-        "pick": "להשתמש ב-{address}"
+        "pick": "להשתמש ב-{address}",
+        "offForWorkspace": "כבוי לכל סביבת העבודה",
+        "listLabel": "מורשים",
+        "newAddress": "כתובת חדשה",
+        "newAddressConfirm": "הכתובת הישנה תפסיק לפעול.",
+        "change": "לשנות",
+        "cancel": "ביטול",
+        "level": {
+            "open": {
+                "title": "פתוח",
+                "description": "חברים וכתובות ברשימה. פועל בעצמו."
+            },
+            "strict": {
+                "title": "קפדני",
+                "description": "רק כתובות ברשימה. שואל לפני שפועל."
+            },
+            "off": {
+                "title": "כבוי",
+                "description": "לא מקבל דואר."
+            }
+        },
+        "levelLabel": "דואר"
     },
     "coworkerRequests": {
         "askedBy": "{name} ביקש · {title}"

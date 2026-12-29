@@ -69,6 +69,11 @@
                 "error": "Check failed",
                 "verified": "Verified"
             }
+        },
+        "inboundMail": {
+            "label": "Email",
+            "title": "Coworkers receive mail",
+            "description": "Chief of Staff included"
         }
     },
     "access": {

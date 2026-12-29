@@ -53,6 +53,11 @@
                 "error": "Неуспешна проверка",
                 "verified": "Потвърден"
             }
+        },
+        "inboundMail": {
+            "label": "Имейл",
+            "title": "Колегите получават поща",
+            "description": "Включително Chief of Staff"
         }
     },
     "access": {

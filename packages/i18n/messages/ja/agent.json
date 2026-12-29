@@ -1558,7 +1558,6 @@
         "copy": "アドレスをコピー",
         "senderNameLabel": "送信者名",
         "allowedLabel": "追加で許可",
-        "allowedHelper": "ワークスペースのメンバーは常に送信できます。",
         "addSender": "送信者を追加",
         "addPlaceholder": "name@company.com / @company.com",
         "add": "追加",
@@ -1573,14 +1572,34 @@
             "ignore": "無視"
         },
         "addressInput": "アドレス",
-        "locked": "名前変更後も維持",
         "availability": {
             "checking": "確認中",
             "taken": "使用済み",
             "availableForGood": "利用可能。後から変更できません",
             "failed": "確認できませんでした。再試行中"
         },
-        "pick": "{address}を使う"
+        "pick": "{address}を使う",
+        "offForWorkspace": "ワークスペース全体でオフ",
+        "listLabel": "許可リスト",
+        "newAddress": "新しいアドレス",
+        "newAddressConfirm": "以前のアドレスは使えなくなります。",
+        "change": "変更",
+        "cancel": "キャンセル",
+        "level": {
+            "open": {
+                "title": "オープン",
+                "description": "メンバーとリストのアドレス。自分で対応します。"
+            },
+            "strict": {
+                "title": "厳格",
+                "description": "リストのアドレスのみ。対応前に確認します。"
+            },
+            "off": {
+                "title": "オフ",
+                "description": "メールを受信しません。"
+            }
+        },
+        "levelLabel": "メール"
     },
     "coworkerRequests": {
         "askedBy": "{name} の依頼 · {title}"

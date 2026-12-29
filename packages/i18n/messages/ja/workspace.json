@@ -53,6 +53,11 @@
                 "error": "確認に失敗",
                 "verified": "確認済み"
             }
+        },
+        "inboundMail": {
+            "label": "メール",
+            "title": "コワーカーのメール受信",
+            "description": "Chief of Staffを含む"
         }
     },
     "access": {

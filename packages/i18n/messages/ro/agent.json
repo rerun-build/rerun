@@ -1558,7 +1558,6 @@
         "copy": "Copiați adresa",
         "senderNameLabel": "Numele expeditorului",
         "allowedLabel": "Permise în plus",
-        "allowedHelper": "Membrii spațiului de lucru pot scrie oricând.",
         "addSender": "Adăugați un expeditor",
         "addPlaceholder": "name@company.com sau @company.com",
         "add": "Adăugați",
@@ -1573,14 +1572,34 @@
             "ignore": "Ignoră"
         },
         "addressInput": "Adresă",
-        "locked": "Se păstrează după redenumire",
         "availability": {
             "checking": "Se verifică",
             "taken": "Ocupată",
             "availableForGood": "Disponibilă. Nu mai poate fi schimbată",
             "failed": "Neverificată. Se încearcă din nou"
         },
-        "pick": "Folosiți {address}"
+        "pick": "Folosiți {address}",
+        "offForWorkspace": "Dezactivat pentru tot spațiul de lucru",
+        "listLabel": "Permise",
+        "newAddress": "Adresă nouă",
+        "newAddressConfirm": "Vechea adresă nu va mai funcționa.",
+        "change": "Schimbați",
+        "cancel": "Anulați",
+        "level": {
+            "open": {
+                "title": "Deschis",
+                "description": "Membri și adrese din listă. Acționează singur."
+            },
+            "strict": {
+                "title": "Strict",
+                "description": "Doar adrese din listă. Întreabă înainte să acționeze."
+            },
+            "off": {
+                "title": "Dezactivat",
+                "description": "Nu primește e-mailuri."
+            }
+        },
+        "levelLabel": "E-mailuri"
     },
     "coworkerRequests": {
         "askedBy": "{name} a cerut · {title}"

@@ -1558,7 +1558,6 @@
         "copy": "Adres kopiëren",
         "senderNameLabel": "Afzendernaam",
         "allowedLabel": "Ook toegestaan",
-        "allowedHelper": "Leden van de workspace mogen altijd schrijven.",
         "addSender": "Afzender toevoegen",
         "addPlaceholder": "name@company.com of @company.com",
         "add": "Toevoegen",
@@ -1573,14 +1572,34 @@
             "ignore": "Negeren"
         },
         "addressInput": "Adres",
-        "locked": "Blijft na hernoemen",
         "availability": {
             "checking": "Controleren",
             "taken": "Bezet",
             "availableForGood": "Beschikbaar. Later niet te wijzigen",
             "failed": "Niet gecontroleerd. Opnieuw proberen"
         },
-        "pick": "{address} gebruiken"
+        "pick": "{address} gebruiken",
+        "offForWorkspace": "Uit voor de hele workspace",
+        "listLabel": "Toegestaan",
+        "newAddress": "Nieuw adres",
+        "newAddressConfirm": "Het oude adres werkt dan niet meer.",
+        "change": "Wijzigen",
+        "cancel": "Annuleren",
+        "level": {
+            "open": {
+                "title": "Open",
+                "description": "Leden en adressen in de lijst. Handelt zelf."
+            },
+            "strict": {
+                "title": "Streng",
+                "description": "Alleen adressen in de lijst. Vraagt eerst."
+            },
+            "off": {
+                "title": "Uit",
+                "description": "Ontvangt geen mail."
+            }
+        },
+        "levelLabel": "Mail"
     },
     "coworkerRequests": {
         "askedBy": "{name} vroeg · {title}"

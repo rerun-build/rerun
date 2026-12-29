@@ -1558,7 +1558,6 @@
         "copy": "Copia l'indirizzo",
         "senderNameLabel": "Nome mittente",
         "allowedLabel": "Autorizzati anche",
-        "allowedHelper": "I membri del workspace possono sempre scrivere.",
         "addSender": "Aggiungi un mittente",
         "addPlaceholder": "name@company.com o @company.com",
         "add": "Aggiungi",
@@ -1573,14 +1572,34 @@
             "ignore": "Ignora"
         },
         "addressInput": "Indirizzo",
-        "locked": "Resta dopo la rinomina",
         "availability": {
             "checking": "Verifica in corso",
             "taken": "Già in uso",
             "availableForGood": "Disponibile. Non si potrà cambiare dopo",
             "failed": "Non verificato. Riprovo"
         },
-        "pick": "Usa {address}"
+        "pick": "Usa {address}",
+        "offForWorkspace": "Disattivato per tutto il workspace",
+        "listLabel": "Autorizzati",
+        "newAddress": "Nuovo indirizzo",
+        "newAddressConfirm": "Il vecchio indirizzo smette di funzionare.",
+        "change": "Cambia",
+        "cancel": "Annulla",
+        "level": {
+            "open": {
+                "title": "Aperto",
+                "description": "Membri e indirizzi in elenco. Agisce da solo."
+            },
+            "strict": {
+                "title": "Rigido",
+                "description": "Solo indirizzi in elenco. Chiede prima di agire."
+            },
+            "off": {
+                "title": "Disattivato",
+                "description": "Non riceve email."
+            }
+        },
+        "levelLabel": "Email"
     },
     "coworkerRequests": {
         "askedBy": "{name} ha chiesto · {title}"

@@ -53,6 +53,11 @@
                 "error": "Перевірку не пройдено",
                 "verified": "Підтверджено"
             }
+        },
+        "inboundMail": {
+            "label": "Електронна пошта",
+            "title": "Колеги отримують листи",
+            "description": "Зокрема Chief of Staff"
         }
     },
     "access": {

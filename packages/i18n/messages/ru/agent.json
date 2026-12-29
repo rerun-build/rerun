@@ -1558,7 +1558,6 @@
         "copy": "Копировать адрес",
         "senderNameLabel": "Имя отправителя",
         "allowedLabel": "Также разрешены",
-        "allowedHelper": "Участники пространства всегда могут писать.",
         "addSender": "Добавить отправителя",
         "addPlaceholder": "name@company.com или @company.com",
         "add": "Добавить",
@@ -1573,14 +1572,34 @@
             "ignore": "Игнорировать"
         },
         "addressInput": "Адрес",
-        "locked": "Остаётся после смены имени",
         "availability": {
             "checking": "Проверка",
             "taken": "Занят",
             "availableForGood": "Свободен. Позже изменить нельзя",
             "failed": "Не проверено. Повторная попытка"
         },
-        "pick": "Использовать {address}"
+        "pick": "Использовать {address}",
+        "offForWorkspace": "Отключено во всём пространстве",
+        "listLabel": "Разрешены",
+        "newAddress": "Новый адрес",
+        "newAddressConfirm": "Старый адрес перестанет работать.",
+        "change": "Сменить",
+        "cancel": "Отмена",
+        "level": {
+            "open": {
+                "title": "Открытый",
+                "description": "Участники и адреса из списка. Действует сам."
+            },
+            "strict": {
+                "title": "Строгий",
+                "description": "Только адреса из списка. Спрашивает перед действием."
+            },
+            "off": {
+                "title": "Выключен",
+                "description": "Не получает писем."
+            }
+        },
+        "levelLabel": "Почта"
     },
     "coworkerRequests": {
         "askedBy": "{name} попросил · {title}"

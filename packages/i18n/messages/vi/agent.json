@@ -1558,7 +1558,6 @@
         "copy": "Sao chép địa chỉ",
         "senderNameLabel": "Tên người gửi",
         "allowedLabel": "Được phép thêm",
-        "allowedHelper": "Thành viên workspace luôn có thể gửi thư.",
         "addSender": "Thêm người gửi",
         "addPlaceholder": "name@company.com hoặc @company.com",
         "add": "Thêm",
@@ -1573,14 +1572,34 @@
             "ignore": "Bỏ qua"
         },
         "addressInput": "Địa chỉ",
-        "locked": "Giữ nguyên sau khi đổi tên",
         "availability": {
             "checking": "Đang kiểm tra",
             "taken": "Đã dùng",
             "availableForGood": "Khả dụng. Không thể đổi sau này",
             "failed": "Chưa kiểm tra được. Đang thử lại"
         },
-        "pick": "Dùng {address}"
+        "pick": "Dùng {address}",
+        "offForWorkspace": "Đang tắt cho cả workspace",
+        "listLabel": "Được phép",
+        "newAddress": "Địa chỉ mới",
+        "newAddressConfirm": "Địa chỉ cũ sẽ ngừng hoạt động.",
+        "change": "Đổi",
+        "cancel": "Hủy",
+        "level": {
+            "open": {
+                "title": "Mở",
+                "description": "Thành viên và địa chỉ trong danh sách. Tự hành động."
+            },
+            "strict": {
+                "title": "Nghiêm ngặt",
+                "description": "Chỉ địa chỉ trong danh sách. Hỏi trước khi làm."
+            },
+            "off": {
+                "title": "Tắt",
+                "description": "Không nhận thư."
+            }
+        },
+        "levelLabel": "Thư"
     },
     "coworkerRequests": {
         "askedBy": "{name} đã yêu cầu · {title}"

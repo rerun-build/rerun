@@ -1558,7 +1558,6 @@
         "copy": "نسخ العنوان",
         "senderNameLabel": "اسم المرسل",
         "allowedLabel": "مسموح أيضًا",
-        "allowedHelper": "يمكن لأعضاء مساحة العمل الكتابة دائمًا.",
         "addSender": "إضافة مرسل",
         "addPlaceholder": "name@company.com أو @company.com",
         "add": "إضافة",
@@ -1573,14 +1572,34 @@
             "ignore": "تجاهل"
         },
         "addressInput": "العنوان",
-        "locked": "محفوظ بعد إعادة التسمية",
         "availability": {
             "checking": "جارٍ التحقق",
             "taken": "مستخدم",
             "availableForGood": "متاح. لا يمكن تغييره لاحقًا",
             "failed": "لم يتم التحقق. جارٍ إعادة المحاولة"
         },
-        "pick": "استخدم {address}"
+        "pick": "استخدم {address}",
+        "offForWorkspace": "متوقف لمساحة العمل بأكملها",
+        "listLabel": "المسموح لهم",
+        "newAddress": "عنوان جديد",
+        "newAddressConfirm": "سيتوقف العنوان القديم عن العمل.",
+        "change": "تغيير",
+        "cancel": "إلغاء",
+        "level": {
+            "open": {
+                "title": "مفتوح",
+                "description": "الأعضاء وعناوين القائمة. يتصرف من تلقاء نفسه."
+            },
+            "strict": {
+                "title": "صارم",
+                "description": "عناوين القائمة فقط. يسأل قبل التصرف."
+            },
+            "off": {
+                "title": "متوقف",
+                "description": "لا يستقبل أي بريد."
+            }
+        },
+        "levelLabel": "البريد"
     },
     "coworkerRequests": {
         "askedBy": "طلب {name} · {title}"

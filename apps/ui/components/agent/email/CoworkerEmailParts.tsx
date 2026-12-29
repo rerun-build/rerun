@@ -1,14 +1,17 @@
 'use client'
 
+import { MOTION } from '@rerun/ui/motion'
 import { GlassStatus } from '@rerun/ui/primitives'
+import { AnimatedSize } from '@rerun/ui/steps'
+import { AnimatePresence, motion } from 'motion/react'
 import { useTranslations } from 'next-intl'
 import { useState, type FormEvent } from 'react'
 
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Segmented } from '@/components/ui/segmented'
-import { Tooltip, TooltipContent, TooltipDisabledReason, TooltipTrigger } from '@/components/ui/tooltip'
-import { CopyIcon, LockIcon, XIcon } from '@/lib/icons'
+import { TooltipDisabledReason } from '@/components/ui/tooltip'
+import { CopyIcon, RefreshCwIcon, XIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 import { useCopy } from '@/lib/use-copy'
 
@@ -24,23 +27,54 @@ export function CopyAddressButton({ address, variant = 'outline' }: { address: s
     )
 }
 
-// `locked`: the address is confirmed, a rename leaves it as it is.
-export function AddressField({ address, locked, className }: { address: string; locked?: boolean; className?: string }) {
+// The address drawn again, behind one confirmation: the old one stops working at once.
+export function NewAddressButton({ onConfirm, manageReason }: { onConfirm: () => void; manageReason?: string }) {
     const t = useTranslations('agent.coworkerEmail')
+    const [asking, setAsking] = useState(false)
+    return (
+        <div className="flex flex-col">
+            <div className="flex justify-end">
+                <TooltipDisabledReason reason={manageReason}>
+                    <Button size="xs" variant="ghost" className="text-muted-foreground" disabled={!!manageReason || asking} onClick={() => setAsking(true)}>
+                        <RefreshCwIcon className="size-3" />
+                        {t('newAddress')}
+                    </Button>
+                </TooltipDisabledReason>
+            </div>
+            <AnimatedSize>
+                {asking && (
+                    <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2 rounded-lg bg-warning/10 px-3 py-2">
+                        <p className="text-xs text-foreground">{t('newAddressConfirm')}</p>
+                        <div className="flex items-center gap-1.5">
+                            <Button size="xs" variant="ghost" onClick={() => setAsking(false)}>
+                                {t('cancel')}
+                            </Button>
+                            <Button
+                                size="xs"
+                                onClick={() => {
+                                    setAsking(false)
+                                    onConfirm()
+                                }}
+                            >
+                                {t('change')}
+                            </Button>
+                        </div>
+                    </div>
+                )}
+            </AnimatedSize>
+        </div>
+    )
+}
+
+export function AddressField({ address, className }: { address: string; className?: string }) {
     return (
         <div className={cn('flex items-center gap-1.5', className)}>
-            <code className="flex h-8 min-w-0 flex-1 items-center gap-1.5 rounded-md border border-input bg-muted/40 px-3 font-mono text-xs">
-                <span className="truncate">{address}</span>
-                {locked && (
-                    <Tooltip>
-                        <TooltipTrigger asChild>
-                            <span role="img" aria-label={t('locked')} className="ms-auto flex shrink-0 text-muted-foreground">
-                                <LockIcon className="size-3" />
-                            </span>
-                        </TooltipTrigger>
-                        <TooltipContent>{t('locked')}</TooltipContent>
-                    </Tooltip>
-                )}
+            <code className="flex h-8 min-w-0 flex-1 items-center rounded-md border border-input bg-muted/40 px-3 font-mono text-xs">
+                <AnimatePresence mode="popLayout" initial={false}>
+                    <motion.span key={address} {...MOTION.fade} className="truncate">
+                        {address}
+                    </motion.span>
+                </AnimatePresence>
             </code>
             <CopyAddressButton address={address} />
         </div>

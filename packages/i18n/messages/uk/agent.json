@@ -1558,7 +1558,6 @@
         "copy": "Скопіювати адресу",
         "senderNameLabel": "Ім'я відправника",
         "allowedLabel": "Також дозволено",
-        "allowedHelper": "Учасники робочого простору завжди можуть писати.",
         "addSender": "Додати відправника",
         "addPlaceholder": "name@company.com або @company.com",
         "add": "Додати",
@@ -1573,14 +1572,34 @@
             "ignore": "Ігнорувати"
         },
         "addressInput": "Адреса",
-        "locked": "Лишається після перейменування",
         "availability": {
             "checking": "Перевірка",
             "taken": "Зайнята",
             "availableForGood": "Вільна. Пізніше змінити не можна",
             "failed": "Не перевірено. Повторна спроба"
         },
-        "pick": "Використати {address}"
+        "pick": "Використати {address}",
+        "offForWorkspace": "Вимкнено для всього робочого простору",
+        "listLabel": "Дозволені",
+        "newAddress": "Нова адреса",
+        "newAddressConfirm": "Стара адреса перестане працювати.",
+        "change": "Змінити",
+        "cancel": "Скасувати",
+        "level": {
+            "open": {
+                "title": "Відкритий",
+                "description": "Учасники та адреси зі списку. Діє сам."
+            },
+            "strict": {
+                "title": "Суворий",
+                "description": "Лише адреси зі списку. Питає перед дією."
+            },
+            "off": {
+                "title": "Вимкнено",
+                "description": "Не отримує листів."
+            }
+        },
+        "levelLabel": "Пошта"
     },
     "coworkerRequests": {
         "askedBy": "{name} попросив · {title}"

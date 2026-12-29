@@ -5,7 +5,7 @@ import { Appear, MOTION } from '@rerun/ui/motion'
 import { PanelList, PanelRow, PanelSection, PanelToggle } from '@rerun/ui/primitives'
 import { AnimatePresence, motion } from 'motion/react'
 import { useTranslations } from 'next-intl'
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { ChoiceCards } from '@/components/ui/choice-cards'
@@ -113,12 +113,14 @@ export function AiDataSections(props: AiDataProps) {
 }
 
 // The Privacy page of Settings: who decides, where the machine stands, then what the AI may do.
-export function AiDataPage({ machine, ...props }: AiDataProps & { machine: RegionPlace | null }) {
+// `children`: the page's other sections, under the AI's.
+export function AiDataPage({ machine, children, ...props }: AiDataProps & { machine: RegionPlace | null; children?: ReactNode }) {
     return (
         <div className="flex flex-col gap-8 px-4 pt-2 pb-8">
             <LockLine disabledReason={props.disabledReason} managedBy={props.managedBy} />
             {machine && <MachinePlace place={machine} />}
             <AiDataSections {...props} />
+            {children}
         </div>
     )
 }

@@ -1558,7 +1558,6 @@
         "copy": "复制地址",
         "senderNameLabel": "发件人名称",
         "allowedLabel": "另外允许",
-        "allowedHelper": "工作区成员始终可以发送。",
         "addSender": "添加发件人",
         "addPlaceholder": "name@company.com 或 @company.com",
         "add": "添加",
@@ -1573,14 +1572,34 @@
             "ignore": "忽略"
         },
         "addressInput": "地址",
-        "locked": "重命名后保持不变",
         "availability": {
             "checking": "检查中",
             "taken": "已被占用",
             "availableForGood": "可用。之后无法更改",
             "failed": "未能检查，正在重试"
         },
-        "pick": "使用 {address}"
+        "pick": "使用 {address}",
+        "offForWorkspace": "整个工作区已关闭",
+        "listLabel": "允许名单",
+        "newAddress": "新地址",
+        "newAddressConfirm": "旧地址将停止使用。",
+        "change": "更换",
+        "cancel": "取消",
+        "level": {
+            "open": {
+                "title": "开放",
+                "description": "成员和名单内地址。自行处理。"
+            },
+            "strict": {
+                "title": "严格",
+                "description": "仅限名单内地址。行动前先询问。"
+            },
+            "off": {
+                "title": "关闭",
+                "description": "不接收邮件。"
+            }
+        },
+        "levelLabel": "邮件"
     },
     "coworkerRequests": {
         "askedBy": "{name} 请求 · {title}"

@@ -11,11 +11,11 @@ When you create a coworker with **New coworker**, on the web or in the iPhone an
 
 The icon in the field says whether the address is free. When it is taken, a few free ones are offered under the field, like `nora-2`, `nora.sales` or `nora.k7f2`: tap one to use it. **Create** waits until the address is free. A few addresses are kept for mail servers and for Rerun's own mail, and are never given (`postmaster`, `abuse`, `admin`, `support`, `noreply` and the like).
 
-Once the coworker is created, its address can't be changed. It stays the same when you rename the coworker: the lock next to the address on its card says so. When a coworker is deleted, its address is never given to a coworker of another workspace, so mail still sent to it reaches nobody else.
+The address stays the same when you rename the coworker. To give it another one, see [New address](#new-address). When a coworker is deleted, its address is never given to a coworker of another workspace, so mail still sent to it reaches nobody else. An address replaced with **New address** is never given again, not even in its own workspace.
 
 A coworker that comes from a template, a copy or a shared link, and the Chief of Staff, get their name followed by four letters nobody guesses, like `nora.k7f2@rerun.email`.
 
-An address made of a plain name is easy to guess. With **Ask me first**, the default, a stranger's mail waits until someone lets the coworker read it (see [Who may write to it](#who-may-write-to-it)).
+An address made of a plain name is easy to guess. With **Ask me first**, the default, a stranger's mail waits until someone lets the coworker read it, and **Strict** lets only the addresses you list write to it (see [Who may write to it](#who-may-write-to-it)).
 
 In a workspace of an [organization](/organizations), the address never names Rerun: it is on `teamhq.cloud`, a domain shared between organizations, or on the organization's own domain once it adds one (see [Coworker addresses](/organizations#coworker-addresses)). Only the part after the `@` changes, and a mail to an address the coworker had before still reaches it.
 
@@ -39,7 +39,7 @@ If the records go missing, the addresses go back to `rerun.email` until the doma
 
 ## Find the address
 
-Open the coworker's card: the address sits under its name. Click the copy button next to it, or click the address to see who may write to it. On the iPhone and Android apps, tap the address under the name to copy it.
+Open the coworker's card: the address sits under its name. Click the copy button next to it, or click the address to see who may write to it. On the iPhone and Android apps, tap the address under the name to pick its level or give it a new address, and the copy button next to it to copy it. An address struck through receives no mail.
 
 ## What happens when it gets a mail
 
@@ -57,14 +57,34 @@ The people it writes to read its name as the sender, `Nora <nora@rerun.email>`. 
 
 ## Who may write to it
 
-| Sender | What happens |
-| --- | --- |
-| A member of the workspace | The coworker reads the mail at once. It is their own request, so it is not screened for planted orders. |
-| An address or a domain in **Also allowed** | The coworker reads the mail at once, unless it reads as orders planted for it (see below). |
-| Anyone else, with **Ask me first** | The conversation opens with the mail held: the coworker reads nothing until someone clicks **Run anyway**. Its attached files are listed by name, never copied into the coworker's files. |
-| Anyone else, with **Ignore** | The mail is never read. |
+Click the address on the card and pick one of three levels under **Mail**:
 
-To change it, click the address on the card. Under **Also allowed**, add an address (`jane@partner.io`) or a whole domain (`@partner.io`), up to 50. Under **Anyone else**, pick **Ask me first** or **Ignore**. Whoever manages the coworker's Box changes these and the sender name, an admin for the Chief of Staff; everyone else sees them.
+- **Open**, the default: the members of the workspace and the addresses you list write to it, and it acts on what they ask.
+- **Strict**: only the addresses you list write to it, the members included only if they are listed. What their mail asks never acts on its own.
+- **Off**: it receives no mail.
+
+| Sender | Open | Strict | Off |
+| --- | --- | --- | --- |
+| A member of the workspace | Read at once. It is their own request, so it is not screened for planted orders. | Read only if their address is listed, as below. Otherwise never read. | Never read. |
+| An address or a domain in the list | Read at once, unless it reads as orders planted for it (see below). | Read in a run that only reads: the coworker tells you what the mail asks and asks before anything (see below). | Never read. |
+| Anyone else, with **Ask me first** | The conversation opens with the mail held: the coworker reads nothing until someone clicks **Run anyway**. Its attached files are listed by name, never copied into the coworker's files. | Never read. | Never read. |
+| Anyone else, with **Ignore** | The mail is never read. | Never read. | Never read. |
+
+The list is called **Also allowed** at Open and **Allowed** at Strict: add an address (`jane@partner.io`) or a whole domain (`@partner.io`), up to 50. **Anyone else** shows at Open only: pick **Ask me first** or **Ignore**. Strict ignores strangers whatever it says, and keeps your choice for a return to Open. Whoever manages the coworker's Box changes these and the sender name, an admin for the Chief of Staff; everyone else sees them.
+
+### What a mail can do at Strict
+
+A mail that wakes a coworker set to **Strict** starts a run that only reads, as a [read-only coworker](/agents/configure#presets) does: it reads the mail, its files, the web, the brain and what its apps can read. It can't send a mail, answer this one, publish, change a file, run a command, or use an action of an app that creates, sends, changes or deletes. The engine holds it to that, whatever the mail says.
+
+It tells you in the conversation what the mail asks and what it would do. Before acting, it asks on an approval card: once you say yes there, it carries on in the chat, on your behalf.
+
+## New address
+
+Click the address on the card, then **New address** under it, and confirm with **Change**. The coworker gets a fresh address, its name followed by four letters nobody guesses (`nora.p3xw@rerun.email`). The old address stops working at once: a mail sent to it reaches nobody, and it is never given to any coworker again. Whoever manages the coworker changes it, an admin for the Chief of Staff. On the iPhone and Android apps, tap the address under the name.
+
+## Turn mail off for the workspace
+
+An admin can turn every coworker's mail off at once, the Chief of Staff included: in **Settings › Privacy**, switch off **Coworkers receive mail** under **Email**. No address wakes anyone while it is off, whatever level each coworker is at, and every address shows **Off for the whole workspace**. Switch it back on to return each coworker to its own level.
 
 A sender counts as who they say only when their own domain vouches for the mail (it passes DMARC). A mail that only claims to come from a member, without that proof, is treated like a stranger's. Out-of-office answers, bounces and mailing lists are never read, so two coworkers cannot keep answering each other.
 

@@ -200,10 +200,10 @@
             "archive": "Archive",
             "delete": "Delete",
             "olderThan": {
-                "trigger": "Select older than",
                 "7": "Older than 1 week",
                 "30": "Older than 1 month",
-                "90": "Older than 3 months"
+                "90": "Older than 3 months",
+                "trigger": "Select older than"
             },
             "periods": {
                 "7": "1 week",
@@ -1676,7 +1676,6 @@
         "copy": "Copy the address",
         "senderNameLabel": "Sender name",
         "allowedLabel": "Also allowed",
-        "allowedHelper": "Workspace members can always write.",
         "addSender": "Add a sender",
         "addPlaceholder": "name@company.com or @company.com",
         "add": "Add",
@@ -1691,14 +1690,34 @@
             "ignore": "Ignore"
         },
         "addressInput": "Address",
-        "locked": "Kept after a rename",
         "availability": {
             "checking": "Checking",
             "taken": "Taken",
             "availableForGood": "Available. Can't be changed later",
             "failed": "Not checked. Trying again"
         },
-        "pick": "Use {address}"
+        "pick": "Use {address}",
+        "offForWorkspace": "Off for the whole workspace",
+        "listLabel": "Allowed",
+        "newAddress": "New address",
+        "newAddressConfirm": "The old address stops working.",
+        "change": "Change",
+        "cancel": "Cancel",
+        "level": {
+            "open": {
+                "title": "Open",
+                "description": "Members and listed addresses. Acts on its own."
+            },
+            "strict": {
+                "title": "Strict",
+                "description": "Listed addresses only. Asks before acting."
+            },
+            "off": {
+                "title": "Off",
+                "description": "Receives no mail."
+            }
+        },
+        "levelLabel": "Mail"
     },
     "coworkerRequests": {
         "askedBy": "{name} asked · {title}"

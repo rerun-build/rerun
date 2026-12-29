@@ -53,6 +53,11 @@
                 "error": "فشل التحقق",
                 "verified": "تم التحقق"
             }
+        },
+        "inboundMail": {
+            "label": "البريد الإلكتروني",
+            "title": "الزملاء يستقبلون البريد",
+            "description": "بما في ذلك Chief of Staff"
         }
     },
     "access": {

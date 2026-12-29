@@ -1558,7 +1558,6 @@
         "copy": "주소 복사",
         "senderNameLabel": "보낸 사람 이름",
         "allowedLabel": "추가 허용",
-        "allowedHelper": "워크스페이스 멤버는 항상 보낼 수 있어요.",
         "addSender": "발신자 추가",
         "addPlaceholder": "name@company.com 또는 @company.com",
         "add": "추가",
@@ -1573,14 +1572,34 @@
             "ignore": "무시"
         },
         "addressInput": "주소",
-        "locked": "이름을 바꿔도 유지돼요",
         "availability": {
             "checking": "확인 중",
             "taken": "사용 중",
             "availableForGood": "사용 가능. 나중에 변경할 수 없어요",
             "failed": "확인하지 못했어요. 다시 시도하는 중"
         },
-        "pick": "{address} 사용"
+        "pick": "{address} 사용",
+        "offForWorkspace": "워크스페이스 전체에서 꺼짐",
+        "listLabel": "허용 목록",
+        "newAddress": "새 주소",
+        "newAddressConfirm": "이전 주소는 더 이상 작동하지 않아요.",
+        "change": "변경",
+        "cancel": "취소",
+        "level": {
+            "open": {
+                "title": "개방",
+                "description": "멤버와 목록의 주소. 알아서 처리해요."
+            },
+            "strict": {
+                "title": "엄격",
+                "description": "목록의 주소만. 처리 전에 물어봐요."
+            },
+            "off": {
+                "title": "끔",
+                "description": "메일을 받지 않아요."
+            }
+        },
+        "levelLabel": "메일"
     },
     "coworkerRequests": {
         "askedBy": "{name} 요청 · {title}"

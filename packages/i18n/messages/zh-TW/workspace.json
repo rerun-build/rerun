@@ -53,6 +53,11 @@
                 "error": "驗證失敗",
                 "verified": "已驗證"
             }
+        },
+        "inboundMail": {
+            "label": "電子郵件",
+            "title": "同事接收郵件",
+            "description": "包括 Chief of Staff"
         }
     },
     "access": {

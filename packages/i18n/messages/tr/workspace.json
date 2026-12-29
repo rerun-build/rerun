@@ -53,6 +53,11 @@
                 "error": "Kontrol başarısız",
                 "verified": "Doğrulandı"
             }
+        },
+        "inboundMail": {
+            "label": "E-posta",
+            "title": "Coworker'lar e-posta alsın",
+            "description": "Chief of Staff dahil"
         }
     },
     "access": {

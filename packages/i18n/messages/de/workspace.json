@@ -53,6 +53,11 @@
                 "error": "Prüfung fehlgeschlagen",
                 "verified": "Verifiziert"
             }
+        },
+        "inboundMail": {
+            "label": "E-Mail",
+            "title": "Coworker empfangen E-Mails",
+            "description": "Auch der Chief of Staff"
         }
     },
     "access": {

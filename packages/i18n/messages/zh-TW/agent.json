@@ -1558,7 +1558,6 @@
         "copy": "複製地址",
         "senderNameLabel": "寄件者名稱",
         "allowedLabel": "另外允許",
-        "allowedHelper": "工作區成員一律可以寄信。",
         "addSender": "新增寄件者",
         "addPlaceholder": "name@company.com 或 @company.com",
         "add": "新增",
@@ -1573,14 +1572,34 @@
             "ignore": "忽略"
         },
         "addressInput": "地址",
-        "locked": "重新命名後維持不變",
         "availability": {
             "checking": "檢查中",
             "taken": "已被使用",
             "availableForGood": "可用。之後無法變更",
             "failed": "未能檢查，正在重試"
         },
-        "pick": "使用 {address}"
+        "pick": "使用 {address}",
+        "offForWorkspace": "整個工作區已關閉",
+        "listLabel": "允許清單",
+        "newAddress": "新地址",
+        "newAddressConfirm": "舊地址將停止運作。",
+        "change": "變更",
+        "cancel": "取消",
+        "level": {
+            "open": {
+                "title": "開放",
+                "description": "成員和清單中的地址。自行處理。"
+            },
+            "strict": {
+                "title": "嚴格",
+                "description": "僅限清單中的地址。行動前先詢問。"
+            },
+            "off": {
+                "title": "關閉",
+                "description": "不接收郵件。"
+            }
+        },
+        "levelLabel": "郵件"
     },
     "coworkerRequests": {
         "askedBy": "{name} 請求 · {title}"

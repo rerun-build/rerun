@@ -1558,7 +1558,6 @@
         "copy": "Копиране на адреса",
         "senderNameLabel": "Име на подателя",
         "allowedLabel": "Разрешени още",
-        "allowedHelper": "Членовете винаги могат да пишат.",
         "addSender": "Добавяне на подател",
         "addPlaceholder": "name@company.com или @company.com",
         "add": "Добавяне",
@@ -1573,14 +1572,34 @@
             "ignore": "Игнориране"
         },
         "addressInput": "Адрес",
-        "locked": "Остава след преименуване",
         "availability": {
             "checking": "Проверка",
             "taken": "Зает",
             "availableForGood": "Свободен. Не може да се промени по-късно",
             "failed": "Не е проверен. Нов опит"
         },
-        "pick": "Използвай {address}"
+        "pick": "Използвай {address}",
+        "offForWorkspace": "Изключено за цялото пространство",
+        "listLabel": "Разрешени",
+        "newAddress": "Нов адрес",
+        "newAddressConfirm": "Старият адрес спира да работи.",
+        "change": "Смяна",
+        "cancel": "Отказ",
+        "level": {
+            "open": {
+                "title": "Отворен",
+                "description": "Членове и адреси от списъка. Действа сам."
+            },
+            "strict": {
+                "title": "Строг",
+                "description": "Само адреси от списъка. Пита, преди да действа."
+            },
+            "off": {
+                "title": "Изключен",
+                "description": "Не получава поща."
+            }
+        },
+        "levelLabel": "Поща"
     },
     "coworkerRequests": {
         "askedBy": "{name} поиска · {title}"

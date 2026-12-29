@@ -53,6 +53,11 @@
                 "error": "Controle mislukt",
                 "verified": "Geverifieerd"
             }
+        },
+        "inboundMail": {
+            "label": "E-mail",
+            "title": "Coworkers ontvangen mail",
+            "description": "Ook de Chief of Staff"
         }
     },
     "access": {
