@@ -677,7 +677,6 @@
     "managedWorkspacePaused": "مساحة العمل هذه متوقفة مؤقتًا. تواصل مع المنظمة التي تديرها.",
     "domainInvalid": "أدخل نطاقًا، مثل app.acme.com.",
     "domainReserved": "لا يمكن استخدام هذا النطاق.",
-    "pagesDomainInvalid": "يبدأ نطاق الصفحات بـ pages.، مثل pages.acme.com.",
     "pagesDomainSharesApp": "تطبيقك موجود بالفعل على {domain}. ضع الصفحات على نطاق آخر: يمكن لصفحة أن تضع ملفات تعريف الارتباط على {domain}.",
     "domainTaken": "هذا النطاق مستخدم بالفعل.",
     "domainAlreadyAdded": "هذا النطاق موجود في القائمة بالفعل.",

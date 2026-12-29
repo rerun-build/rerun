@@ -677,7 +677,6 @@
     "managedWorkspacePaused": "Bu çalışma alanı duraklatıldı. Onu yöneten kuruluşla iletişime geçin.",
     "domainInvalid": "app.acme.com gibi bir alan adı girin.",
     "domainReserved": "Bu alan adı kullanılamaz.",
-    "pagesDomainInvalid": "Bir sayfa alan adı pages. ile başlar, örneğin pages.acme.com.",
     "pagesDomainSharesApp": "Uygulamanız zaten {domain} üzerinde. Sayfaları başka bir alan adına koyun: bir sayfa {domain} üzerinde çerez ayarlayabilir.",
     "domainTaken": "Bu alan adı zaten kullanılıyor.",
     "domainAlreadyAdded": "Bu alan adı zaten listede.",

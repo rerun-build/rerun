@@ -471,8 +471,7 @@
                 "title": "انشر الصفحات تحت نطاقك",
                 "description": "تحصل كل صفحة ينشرها عملاؤك على عنوانها الخاص تحت هذا النطاق.",
                 "domain": "النطاق",
-                "invalid": "أدخل نطاقًا يبدأ بـ pages.، مثل pages.acme.com",
-                "apex": "استخدم نطاقًا فرعيًا، مثل pages.{hostname}",
+                "invalid": "أدخل نطاقًا، مثل clients.acme-sites.com",
                 "submit": "إضافة النطاق"
             }
         },

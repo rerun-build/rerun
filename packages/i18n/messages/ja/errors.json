@@ -677,7 +677,6 @@
     "managedWorkspacePaused": "このワークスペースは一時停止中です。運営している組織にお問い合わせください。",
     "domainInvalid": "app.acme.comのようなドメインを入力してください。",
     "domainReserved": "このドメインは使用できません。",
-    "pagesDomainInvalid": "ページ用ドメインは、pages.acme.comのようにpages.で始まります。",
     "pagesDomainSharesApp": "アプリはすでに {domain} にあります。ページは別のドメインに置いてください。ページが {domain} に Cookie を設定できるためです。",
     "domainTaken": "このドメインはすでに使用されています。",
     "domainAlreadyAdded": "このドメインはすでにリストにあります。",

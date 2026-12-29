@@ -471,8 +471,7 @@
                 "title": "내 도메인으로 페이지 게시",
                 "description": "고객이 게시하는 모든 페이지가 이 도메인 아래에 자기만의 주소를 가져요.",
                 "domain": "도메인",
-                "invalid": "pages.acme.com 같은 pages.로 시작하는 도메인을 입력하세요",
-                "apex": "pages.{hostname} 같은 하위 도메인을 사용하세요",
+                "invalid": "도메인을 입력하세요. 예: clients.acme-sites.com",
                 "submit": "도메인 추가"
             }
         },

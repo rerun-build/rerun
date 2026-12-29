@@ -677,7 +677,6 @@
     "managedWorkspacePaused": "Workspace này đang tạm dừng. Hãy liên hệ tổ chức đang vận hành nó.",
     "domainInvalid": "Hãy nhập một tên miền, ví dụ app.acme.com.",
     "domainReserved": "Không thể dùng tên miền này.",
-    "pagesDomainInvalid": "Tên miền trang bắt đầu bằng pages., như pages.acme.com.",
     "pagesDomainSharesApp": "Ứng dụng của bạn đã ở trên {domain}. Hãy đặt các trang trên một tên miền khác: một trang có thể đặt cookie trên {domain}.",
     "domainTaken": "Tên miền này đã được sử dụng.",
     "domainAlreadyAdded": "Tên miền này đã có trong danh sách.",

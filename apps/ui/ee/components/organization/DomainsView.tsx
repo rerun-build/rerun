@@ -256,10 +256,10 @@ function PagesDomain({ pages, defaultHostname, checking, blockReason, onAdd, onC
                     title: t('dialog.title'),
                     description: t('dialog.description'),
                     label: t('dialog.domain'),
-                    placeholder: 'pages.acme-sites.com',
+                    placeholder: 'clients.acme-sites.com',
                     submit: t('dialog.submit'),
-                    accepts: hostname => hostname.startsWith('pages.'),
-                    problem: (problem, hostname) => t(`dialog.${problem}`, { hostname }),
+                    apex: true,
+                    problem: () => t('dialog.invalid'),
                 }}
             />
         </>
@@ -367,8 +367,8 @@ function EmailDomainSetup({ namespace, domain, checking, blockReason, onCheck, o
     )
 }
 
-// `accepts`: a further rule of the name, read as `invalid` when it fails.
-type DomainDialogTexts = { icon: LucideIcon; title: string; description: string; label: string; placeholder: string; submit: string; accepts?: (hostname: string) => boolean; problem: (problem: NonNullable<HostnameReading['problem']>, hostname: string) => string }
+// `apex`: a bare domain is taken, its records sitting one label under it.
+type DomainDialogTexts = { icon: LucideIcon; title: string; description: string; label: string; placeholder: string; submit: string; apex?: true; problem: (problem: NonNullable<HostnameReading['problem']>, hostname: string) => string }
 
 function AddDomainDialog({ open, onOpenChange, onAdd, texts }: { open: boolean; onOpenChange: (open: boolean) => void; onAdd: DomainsViewProps['onAdd']; texts: DomainDialogTexts }) {
     const dialog = useHeldDialog(onOpenChange)
@@ -386,9 +386,7 @@ function AddDomainForm({ onAdd, texts, hold, onClose }: { onAdd: DomainsViewProp
     const [left, setLeft] = useState(false)
     const [sending, setSending] = useState(false)
     const [error, setError] = useState<string | null>(null)
-    const reading = readHostname(typed)
-    const { hostname } = reading
-    const problem = reading.problem ?? (texts.accepts && !texts.accepts(hostname) ? 'invalid' : null)
+    const { hostname, problem } = readHostname(typed, { apex: texts.apex })
     const problemText = problem && left && typed ? texts.problem(problem, hostname) : undefined
 
     const submit = async (event: FormEvent) => {

@@ -471,8 +471,7 @@
                 "title": "Pubblica le pagine sotto il tuo dominio",
                 "description": "Ogni pagina pubblicata dai tuoi clienti ottiene un indirizzo suo sotto questo dominio.",
                 "domain": "Dominio",
-                "invalid": "Inserisci un dominio che inizia con pages., come pages.acme.com",
-                "apex": "Usa un sottodominio, come pages.{hostname}",
+                "invalid": "Inserisci un dominio, come clients.acme-sites.com",
                 "submit": "Aggiungi il dominio"
             }
         },

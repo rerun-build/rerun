@@ -40,7 +40,6 @@ const REASON_FAILURES: Partial<Record<ErrorCode, { status: number; code: Organiz
     domainNotFound: { status: 404, code: 'not_found' },
     domainInvalid: { status: 400, code: 'invalid_request' },
     domainReserved: { status: 400, code: 'invalid_request' },
-    pagesDomainInvalid: { status: 400, code: 'invalid_request' },
     domainTaken: { status: 409, code: 'conflict' },
     domainAlreadyAdded: { status: 409, code: 'conflict' },
     domainLimit: { status: 409, code: 'conflict' },

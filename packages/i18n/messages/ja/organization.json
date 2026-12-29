@@ -471,8 +471,7 @@
                 "title": "独自ドメインでページを公開",
                 "description": "クライアントが公開するページごとに、このドメイン配下の専用アドレスが付きます。",
                 "domain": "ドメイン",
-                "invalid": "pages.acme.comのように、pages.で始まるドメインを入力してください",
-                "apex": "pages.{hostname}のようなサブドメインを使用してください",
+                "invalid": "clients.acme-sites.comのようなドメインを入力してください",
                 "submit": "ドメインを追加"
             }
         },

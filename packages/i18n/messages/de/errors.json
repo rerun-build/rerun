@@ -677,7 +677,6 @@
     "managedWorkspacePaused": "Dieser Workspace ist pausiert. Wende dich an die Organisation, die ihn verwaltet.",
     "domainInvalid": "Gib eine Domain ein, zum Beispiel app.acme.com.",
     "domainReserved": "Diese Domain kann nicht verwendet werden.",
-    "pagesDomainInvalid": "Eine Pages-Domain beginnt mit pages., etwa pages.acme.com.",
     "pagesDomainSharesApp": "Deine App läuft bereits auf {domain}. Lege die Seiten auf eine andere Domain: Eine Seite könnte Cookies auf {domain} setzen.",
     "domainTaken": "Diese Domain wird bereits verwendet.",
     "domainAlreadyAdded": "Diese Domain ist bereits in der Liste.",

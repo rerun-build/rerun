@@ -471,8 +471,7 @@
                 "title": "Pagina's publiceren onder je domein",
                 "description": "Elke pagina die je klanten publiceren krijgt onder dit domein een eigen adres.",
                 "domain": "Domein",
-                "invalid": "Vul een domein in dat met pages. begint, zoals pages.acme.com",
-                "apex": "Gebruik een subdomein, zoals pages.{hostname}",
+                "invalid": "Vul een domein in, zoals clients.acme-sites.com",
                 "submit": "Domein toevoegen"
             }
         },

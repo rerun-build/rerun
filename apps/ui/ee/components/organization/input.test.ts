@@ -42,6 +42,12 @@ describe('readHostname', () => {
         expect(readHostname('acme.com')).toEqual({ hostname: 'acme.com', problem: 'apex' })
     })
 
+    it('reads a bare domain where its records sit one label under it', () => {
+        expect(readHostname('acme-pages.co.uk', { apex: true })).toEqual({ hostname: 'acme-pages.co.uk', problem: null })
+        expect(readHostname('https://Wow.Senna.rocks/', { apex: true })).toEqual({ hostname: 'wow.senna.rocks', problem: null })
+        expect(readHostname('acme', { apex: true }).problem).toBe('invalid')
+    })
+
     it.each(['', 'acme', 'app..acme.com', '-app.acme.com', 'app_1.acme.com', '203.0.113.7', 'app.acme.c', 'a b.acme.com', '*.acme.com'])('refuses %j', value => {
         expect(readHostname(value).problem).toBe('invalid')
     })

@@ -677,7 +677,6 @@
     "managedWorkspacePaused": "סביבת העבודה הזו מושהית. יש לפנות לארגון שמנהל אותה.",
     "domainInvalid": "יש להזין דומיין, כמו app.acme.com.",
     "domainReserved": "אי אפשר להשתמש בדומיין הזה.",
-    "pagesDomainInvalid": "דומיין של דפים מתחיל ב-pages., כמו pages.acme.com.",
     "pagesDomainSharesApp": "האפליקציה שלך כבר נמצאת ב-{domain}. העבר את הדפים לדומיין אחר: דף עלול לשמור קובצי Cookie ב-{domain}.",
     "domainTaken": "הדומיין הזה כבר בשימוש.",
     "domainAlreadyAdded": "הדומיין הזה כבר ברשימה.",

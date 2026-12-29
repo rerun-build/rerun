@@ -471,8 +471,7 @@
                 "title": "在您的網域下發布頁面",
                 "description": "您的客戶發布的每個頁面，都會在此網域下取得自己的網址。",
                 "domain": "網域",
-                "invalid": "請輸入以 pages. 開頭的網域，例如 pages.acme.com",
-                "apex": "請使用子網域，例如 pages.{hostname}",
+                "invalid": "請輸入網域，例如 clients.acme-sites.com",
                 "submit": "新增網域"
             }
         },

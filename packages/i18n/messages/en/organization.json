@@ -552,8 +552,7 @@
                 "title": "Publish pages under your domain",
                 "description": "Every page your clients publish gets its own address under it.",
                 "domain": "Domain",
-                "invalid": "Enter a domain that starts with pages., like pages.acme.com",
-                "apex": "Use a subdomain, like pages.{hostname}",
+                "invalid": "Enter a domain, like clients.acme-sites.com",
                 "submit": "Add domain"
             }
         },

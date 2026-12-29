@@ -471,8 +471,7 @@
                 "title": "Sayfaları alan adınız altında yayınlayın",
                 "description": "Müşterilerinizin yayınladığı her sayfa, bu alan adı altında kendi adresini alır.",
                 "domain": "Alan adı",
-                "invalid": "pages. ile başlayan bir alan adı girin, örneğin pages.acme.com",
-                "apex": "Bir alt alan adı kullanın, örneğin pages.{hostname}",
+                "invalid": "clients.acme-sites.com gibi bir alan adı girin",
                 "submit": "Alan adı ekle"
             }
         },

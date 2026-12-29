@@ -677,7 +677,6 @@
     "managedWorkspacePaused": "Это рабочее пространство приостановлено. Свяжитесь с организацией, которая им управляет.",
     "domainInvalid": "Введите домен, например app.acme.com.",
     "domainReserved": "Этот домен нельзя использовать.",
-    "pagesDomainInvalid": "Домен страниц начинается с pages., например pages.acme.com.",
     "pagesDomainSharesApp": "Ваше приложение уже на {domain}. Разместите страницы на другом домене: страница могла бы устанавливать cookie для {domain}.",
     "domainTaken": "Этот домен уже используется.",
     "domainAlreadyAdded": "Этот домен уже в списке.",

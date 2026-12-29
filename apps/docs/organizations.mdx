@@ -368,17 +368,19 @@ The pages and files your clients' coworkers publish each get an address of their
 
 <Steps>
   <Step title="Add the domain">
-    Click **Use your domain**, then enter a subdomain that starts with `pages.`, like `pages.acme-sites.com`. Every page then opens one level under it, like `q1-report-k3m9xqw7pt.pages.acme-sites.com`. An organization has one pages domain.
+    Click **Use your domain**, then enter the domain of your choice: a subdomain, like `clients.acme-sites.com`, or a domain of its own, like `acme-pages.com`. Every page then opens one level under it, like `q1-report-k3m9xqw7pt.clients.acme-sites.com`. An organization has one pages domain.
   </Step>
   <Step title="Publish the records">
-    The console shows three DNS records: a wildcard CNAME, `*.pages.acme-sites.com`, that points every page to Rerun; a CNAME on `_acme-challenge.pages.acme-sites.com` that lets Rerun get the certificate of the domain; and a TXT record that proves the domain is yours. **Copy prompt** copies them all, values in full, ready to paste to an AI assistant that manages your DNS.
+    The console shows three DNS records: a wildcard CNAME, `*.clients.acme-sites.com`, that points every page to Rerun; a CNAME on `_acme-challenge.clients.acme-sites.com` that lets Rerun get the certificate of the domain; and a TXT record on `_verify.clients.acme-sites.com` that proves the domain is yours. **Copy prompt** copies them all, values in full, ready to paste to an AI assistant that manages your DNS.
   </Step>
   <Step title="Check">
     Click the refresh button, **Check now**. Once the three records are read, every page of your workspaces opens under your domain, the links already shared included: their old address sends visitors on. A few minutes after the check, the domain gets one certificate for all its pages, which Rerun renews for you.
   </Step>
 </Steps>
 
-The pages domain is never on the same domain as your app: with your app at `app.acme.com`, `pages.acme.com` is refused, since a page published there could set cookies on `acme.com`, which your app reads. Use another domain you own, like `acme-sites.com`.
+The pages domain is never on the same domain as your app: with your app at `app.acme.com`, `pages.acme.com` and `acme.com` are refused, since a page published there could set cookies on `acme.com`, which your app reads. Use another domain you own, like `acme-sites.com`.
+
+With a domain of its own as the pages domain, like `acme-pages.com`, the wildcard sends to Rerun every name of that domain you have not set yourself: such a name answers with a page that does not exist. The records you already have, like `www.acme-pages.com`, keep working, but the domain can no longer have a wildcard of yours.
 
 **Remove** is in the **...** menu of the domain, and sends the pages back to the shared domain. Their links under your domain stop working.
 

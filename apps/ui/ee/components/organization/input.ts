@@ -30,12 +30,13 @@ export function readCredits(value: string): number | null {
 
 export type HostnameReading = { hostname: string; problem: 'invalid' | 'apex' | null }
 
-// An address pasted from a browser is read as its domain. A CNAME cannot sit on a bare domain.
-export function readHostname(value: string): HostnameReading {
+// An address pasted from a browser is read as its domain. A CNAME cannot sit on a bare domain, except
+// where it sits one label under it (`apex`: a pages domain, `*.acme-pages.com`).
+export function readHostname(value: string, { apex = false }: { apex?: boolean } = {}): HostnameReading {
     const hostname = cutLastLineAt(value.trim().toLowerCase().replace(/^https?:\/\//, ''), /[/?#:]/).replace(/\.$/, '')
     const name = normalizeHostname(hostname)
     if (!name) return { hostname, problem: 'invalid' }
-    return { hostname: name, problem: name.split('.').length < 3 ? 'apex' : null }
+    return { hostname: name, problem: !apex && name.split('.').length < 3 ? 'apex' : null }
 }
 
 export const BRAND_NAME_MAX = 40

@@ -677,7 +677,6 @@
     "managedWorkspacePaused": "此工作區已暫停。請聯絡管理它的組織。",
     "domainInvalid": "請輸入網域，例如 app.acme.com。",
     "domainReserved": "此網域無法使用。",
-    "pagesDomainInvalid": "頁面網域以 pages. 開頭，例如 pages.acme.com。",
     "pagesDomainSharesApp": "你的應用程式已在 {domain} 上。請把頁面放在另一個網域下：頁面可能會在 {domain} 上設定 Cookie。",
     "domainTaken": "此網域已在使用中。",
     "domainAlreadyAdded": "此網域已在清單中。",

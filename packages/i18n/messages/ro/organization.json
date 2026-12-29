@@ -471,8 +471,7 @@
                 "title": "Publicați paginile pe domeniul dvs.",
                 "description": "Fiecare pagină publicată de clienții dvs. primește propria adresă pe acest domeniu.",
                 "domain": "Domeniu",
-                "invalid": "Introduceți un domeniu care începe cu pages., de exemplu pages.acme.com",
-                "apex": "Folosiți un subdomeniu, de exemplu pages.{hostname}",
+                "invalid": "Introduceți un domeniu, de exemplu clients.acme-sites.com",
                 "submit": "Adăugați domeniul"
             }
         },

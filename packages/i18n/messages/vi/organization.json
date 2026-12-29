@@ -471,8 +471,7 @@
                 "title": "Xuất bản trang dưới tên miền của bạn",
                 "description": "Mỗi trang khách hàng của bạn xuất bản đều có địa chỉ riêng dưới tên miền này.",
                 "domain": "Tên miền",
-                "invalid": "Hãy nhập một tên miền bắt đầu bằng pages., như pages.acme.com",
-                "apex": "Hãy dùng tên miền phụ, như pages.{hostname}",
+                "invalid": "Hãy nhập một tên miền, ví dụ clients.acme-sites.com",
                 "submit": "Thêm tên miền"
             }
         },

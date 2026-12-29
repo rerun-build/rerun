@@ -345,8 +345,19 @@ describe('a pages domain', () => {
         await expect(addOrganizationDomain(ours(), 'pages.other.co.uk', 'pages')).resolves.toBeUndefined()
     })
 
-    it('starts with `pages.`, and an organization has one', async () => {
-        await expect(addOrganizationDomain(ours(), 'docs.acme.com', 'pages')).rejects.toMatchObject({ code: 'pagesDomainInvalid' })
+    it.each(['wow.senna.rocks', 'acme-pages.com', 'acme-pages.co.uk', 'pages.acme-sites.com'])('may be named %s, a bare domain included', async hostname => {
+        await expect(addOrganizationDomain(ours(), hostname, 'pages')).resolves.toBeUndefined()
+        const listed = await listOrganizationDomains(ours())
+        expect(listed.pages?.records.map(record => `${record.type} ${record.name}`)).toEqual([`CNAME *.${hostname}`, `CNAME _acme-challenge.${hostname}`, `TXT _verify.${hostname}`])
+    })
+
+    it('is never a public suffix, nor the bare registered domain of the organization’s app', async () => {
+        await expect(addOrganizationDomain(ours(), 'co.uk', 'pages')).rejects.toMatchObject({ code: 'domainInvalid' })
+        await addOrganizationDomain(ours(), HOST)
+        await expect(addOrganizationDomain(ours(), 'acme.com', 'pages')).rejects.toMatchObject({ code: 'pagesDomainSharesApp', params: { domain: 'acme.com' } })
+    })
+
+    it('is one per organization', async () => {
         await expect(addOrganizationDomain(ours(), 'pages.sharedpage.space', 'pages')).rejects.toMatchObject({ code: 'domainReserved' })
         await addOrganizationDomain(ours(), PAGES, 'pages')
         await expect(addOrganizationDomain(ours(), 'pages.other.com', 'pages')).rejects.toMatchObject({ code: 'domainLimit' })

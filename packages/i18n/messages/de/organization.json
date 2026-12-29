@@ -471,8 +471,7 @@
                 "title": "Seiten unter deiner Domain veröffentlichen",
                 "description": "Jede Seite, die deine Kunden veröffentlichen, bekommt unter dieser Domain eine eigene Adresse.",
                 "domain": "Domain",
-                "invalid": "Gib eine Domain ein, die mit pages. beginnt, etwa pages.acme.com",
-                "apex": "Nimm eine Subdomain, etwa pages.{hostname}",
+                "invalid": "Gib eine Domain ein, zum Beispiel clients.acme-sites.com",
                 "submit": "Domain hinzufügen"
             }
         },

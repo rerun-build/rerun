@@ -471,8 +471,7 @@
                 "title": "在您的域名下发布页面",
                 "description": "您的客户发布的每个页面，都会在此域名下获得自己的地址。",
                 "domain": "域名",
-                "invalid": "请输入以 pages. 开头的域名，例如 pages.acme.com",
-                "apex": "请使用子域名，例如 pages.{hostname}",
+                "invalid": "请输入域名，例如 clients.acme-sites.com",
                 "submit": "添加域名"
             }
         },

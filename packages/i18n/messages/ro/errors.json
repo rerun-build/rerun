@@ -677,7 +677,6 @@
     "managedWorkspacePaused": "Acest spațiu de lucru este suspendat. Contactați organizația care îl administrează.",
     "domainInvalid": "Introduceți un domeniu, de exemplu app.acme.com.",
     "domainReserved": "Acest domeniu nu poate fi folosit.",
-    "pagesDomainInvalid": "Un domeniu de pagini începe cu pages., ca pages.acme.com.",
     "pagesDomainSharesApp": "Aplicația ta este deja pe {domain}. Pune paginile pe alt domeniu: o pagină ar putea seta cookie-uri pe {domain}.",
     "domainTaken": "Acest domeniu este deja folosit.",
     "domainAlreadyAdded": "Acest domeniu este deja în listă.",

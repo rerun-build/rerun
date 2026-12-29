@@ -83,9 +83,6 @@ export function slugUnder(host: string, base: string): string | null {
     return isValidSlugLabel(slug) ? slug : null
 }
 
-// The pages domains named `pages.<domain>`, which the proxy's matcher lets in without the edge's mark.
-export const PAGES_DOMAIN_PREFIX = 'pages.'
-
 // `<slug>.pages.agency.com`, `<slug>.agency-pages.com`: the page and the pages domain it would be
 // under, if that domain is one. An agency names its pages domain freely, a bare domain included, so
 // whose domain it is, and whether it is proven, is the database's to say (organizationOfPagesHost).

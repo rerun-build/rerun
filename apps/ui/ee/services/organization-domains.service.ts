@@ -6,7 +6,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import type { Database } from '@/app/api/database.types'
 import { publicDns, readDomain, verificationName, type DnsResolver, type DomainChallenge } from '@/ee/lib/organizations/domain-dns'
 import { nextDomainState, sweepDomains, toDomainProblem, toDomainStatus, type DomainProblem, type DomainStatus, type DomainSweep } from '@/ee/lib/organizations/domain-state'
-import { isPagesHostname, isReservedHostname, normalizeHostname } from '@/ee/lib/organizations/hostname'
+import { isReservedHostname, normalizeHostname } from '@/ee/lib/organizations/hostname'
 import { forgetOrganizationBrands, organizationOfHost } from '@/ee/services/organization-brand.service'
 import type { OrganizationContext } from '@/ee/services/organization-context.service'
 import { pageDomainUnder, pageOfDomainHost, servedPageDomainHostnames } from '@/ee/services/page-domains.service'
@@ -104,7 +104,6 @@ export async function addOrganizationDomain({ supabase, organization }: Organiza
     const hostname = normalizeHostname(rawHostname)
     if (!hostname) throw new AppError('domainInvalid')
     if (isReservedHostname(hostname, [organizationRootDomain(), ...legacyRootDomains(), ...sharedPublishHostnames(), canonicalHostname()])) throw new AppError('domainReserved')
-    if (kind === 'pages' && !isPagesHostname(hostname)) throw new AppError('pagesDomainInvalid')
 
     const { data: served, error: servedError } = await selectMaybeSingle(supabase, 'organization_domains', ['organization_id'] as const, { hostname, status: 'active' })
     if (servedError) throw new Error(servedError.message)
@@ -113,6 +112,8 @@ export async function addOrganizationDomain({ supabase, organization }: Organiza
 
     // A page may set cookies on its parent domain: never on the one the app of the organization runs on.
     const registered = getDomain(hostname)
+    // A pages domain may be a bare domain, never a public suffix (`co.uk`) its pages would sit right under.
+    if (kind === 'pages' && !registered) throw new AppError('domainInvalid')
     const { data: others, error: othersError } = await selectMany(supabase, 'organization_domains', ['hostname'] as const, { organization_id: organization.id, kind: kind === 'pages' ? 'app' : 'pages' })
     if (othersError) throw new Error(othersError.message)
     if (registered && others?.some(other => getDomain(other.hostname) === registered)) throw new AppError('pagesDomainSharesApp', { domain: registered })
