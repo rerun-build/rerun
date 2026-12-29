@@ -57,6 +57,13 @@ describe('brain page markdown', () => {
         expect(roundTrip(page)).toBe(page)
     })
 
+    // markdown-it keeps the first number of such a list as a number, not a string (RER-1853).
+    it('keeps a numbered list that starts past 1', () => {
+        expect(roundTrip('8. Upload fails on HEAD\n9. Fetch with GET first')).toBe('8. Upload fails on HEAD\n9. Fetch with GET first')
+        const page = ['Files go in [[shared-files|pCloud]].', '', '| Folder | Page |', '| --- | --- |', '| Reports | [[reports]] |', '', '11. Check the model', '12. Link [[policy]]'].join('\n')
+        expect(roundTrip(page)).toBe(page)
+    })
+
     it('keeps the links of a page once it has been edited', () => {
         const editor = new Editor({ extensions: brainExtensions(), content: 'Sold to [[acme-corp]], deck in [q3.pdf](shared:reports/q3.pdf).' })
         editor.commands.focus('end')

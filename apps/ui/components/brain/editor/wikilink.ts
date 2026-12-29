@@ -11,7 +11,8 @@ type WikilinkOptions = {
 }
 
 type InlineState = { src: string; pos: number; push: (type: string, tag: string, nesting: number) => { meta: unknown } }
-type Token = { content: string; attrs: [string, string][] | null; children: Token[] | null }
+// An ordered list that starts past 1 keeps its start as a number.
+type Token = { content: string; attrs: [string, string | number][] | null; children: Token[] | null }
 type CoreState = { src: string; tokens: Token[] }
 type MarkdownIt = {
     core: { ruler: { after: (name: string, rule: string, fn: (state: CoreState) => void) => void; push: (rule: string, fn: (state: CoreState) => void) => void } }
@@ -85,7 +86,9 @@ export const showLinkPipes = (text: string) => text.replace(/[\uE000\uE001]/g, p
 function showTokenPipes(tokens: Token[] | null) {
     for (const token of tokens ?? []) {
         token.content = showLinkPipes(token.content)
-        token.attrs?.forEach(attr => (attr[1] = showLinkPipes(attr[1])))
+        token.attrs?.forEach(attr => {
+            if (typeof attr[1] === 'string') attr[1] = showLinkPipes(attr[1])
+        })
         showTokenPipes(token.children)
     }
 }
