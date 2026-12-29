@@ -808,6 +808,22 @@ describe('run loop paths', () => {
             expect(sent.find(n => n.event === 'agent.notification')).toBeUndefined()
             expect(completions()[0]).toMatchObject({ message: 'Which angle do you want?' })
         })
+
+        // RER-1872: the Chief of Staff's first question on the Rerun credit, its arguments written as
+        // tags inside the card. Left as text, the user saw the JSON and no card.
+        it('makes the call it meant when the tag holds the arguments, and stops on the card', async () => {
+            const questions = [{ question: 'Which coworker should I set up first?', options: ['Brief me every morning', 'Keep my projects on track'] }]
+            stream.parts = textTurn(`Which one should I set up first?\n\n<ask_user>\n<questions>${JSON.stringify(questions)}</questions>\n</ask_user>`)
+
+            const { started, sessionId, outcome } = await run('set up my first coworker')
+
+            expect(outcome).toEqual({ kind: 'done', awaitingHuman: true })
+            expect(stream.calls).toHaveLength(1)
+            expect(sent.find(n => n.event === 'agent.notification')).toMatchObject({ kind: 'question', runId: started.runId, metadata: expect.objectContaining({ toolName: 'ask_user' }) })
+            const answer = (await listMessages(id, sessionId)).find(m => m.role === 'assistant')
+            const parts = JSON.parse(answer?.contentJson ?? '[]') as Array<Record<string, unknown>>
+            expect(parts).toEqual([{ type: 'text', text: 'Which one should I set up first?' }, expect.objectContaining({ type: 'tool-call', toolName: 'ask_user', input: { questions } })])
+        })
     })
 
     describe('the managed-model budget latch', () => {

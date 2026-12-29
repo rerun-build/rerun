@@ -162,6 +162,88 @@ describe('CardTagSplitter on a tool call written as text', () => {
     })
 })
 
+// The Chief of Staff's first question on the Rerun credit, 29 December (RER-1872), shortened: the
+// ask_user call written as text, its argument as a tag of its own or in Anthropic's invoke format.
+const QUESTIONS = [{ question: 'Which coworker should I set up first?', header: 'First coworker', options: ['Brief me every morning', 'Keep my projects on track'] }]
+const BEFORE_CARD = 'Since you use Notion, I would start with a coworker that works in it. Which one should I set up first?'
+const QUESTIONS_CARD = `${BEFORE_CARD}\n\n<ask_user>\n<questions>${JSON.stringify(QUESTIONS)}</questions>\n</ask_user>`
+const INVOKE_CARD = `${BEFORE_CARD}\n\n<ask_user>\n<parameter name="questions">${JSON.stringify(QUESTIONS)}</parameter>\n</invoke>`
+
+function splitCards(deltas: string[], id = 't') {
+    const splitter = new CardTagSplitter(() => {})
+    const text = deltas.flatMap(delta => splitter.delta(id, delta))
+    text.push(...splitter.end(id))
+    return { text: text.join(''), calls: splitter.takeCalls() }
+}
+
+describe('CardTagSplitter on a card written with its arguments', () => {
+    it('takes the arguments written as tags out of the text and keeps them for the call', () => {
+        const { text, calls } = splitCards([QUESTIONS_CARD])
+        expect(text).toBe(BEFORE_CARD)
+        expect(calls).toEqual([{ toolName: 'ask_user', input: { questions: QUESTIONS } }])
+    })
+
+    it('reads an argument written in the invoke format, its closing tag included', () => {
+        const { text, calls } = splitCards([INVOKE_CARD])
+        expect(text).toBe(BEFORE_CARD)
+        expect(calls).toEqual([{ toolName: 'ask_user', input: { questions: QUESTIONS } }])
+    })
+
+    it('reads an argument over several lines and split across deltas, and lets the text after the card through', () => {
+        const card = `<ask_user>\n<questions>\n${JSON.stringify(QUESTIONS, null, 2)}\n</questions>\n</ask_user>\nAnything else?`
+        const deltas = `${BEFORE_CARD}\n\n${card}`.match(/[\s\S]{1,7}/g)!
+        const { text, calls } = splitCards(deltas)
+        expect(text).toBe(`${BEFORE_CARD}\n\nAnything else?`)
+        expect(calls).toEqual([{ toolName: 'ask_user', input: { questions: QUESTIONS } }])
+    })
+
+    it('keeps an argument that is not JSON as it was written', () => {
+        const { calls } = splitCards(['<mcp__rerun__ask_user><questions>Which angle?</questions></mcp__rerun__ask_user>'])
+        expect(calls).toEqual([{ toolName: 'ask_user', input: { questions: 'Which angle?' } }])
+    })
+
+    it('makes no call of a card that held no argument', () => {
+        expect(splitCards([`${MESSAGE}\n\n${EMPTY_TAG}`]).calls).toEqual([])
+        expect(splitCards([`${MESSAGE}\n\n<ask_user>\nQuel angle veux-tu ?\n</ask_user>\n`]).calls).toEqual([])
+    })
+
+    it('reads no tag after the prose of a card as an argument', () => {
+        const card = `${BEFORE_CARD}\n\n<ask_user>\nWhich plan, <strong>Pro</strong> or Team?\n</ask_user>\nThanks.`
+        const { text, calls } = splitCards([card])
+        expect(text).toBe(`${BEFORE_CARD}\n\nWhich plan, <strong>Pro</strong> or Team?\nThanks.`)
+        expect(calls).toEqual([])
+    })
+
+    it('closes an invoke card on its </invoke>, and lets the markup after it through', () => {
+        const after = 'Tell me and I start.\nUse <br> here, and <code>this</code>.\nLast line.'
+        const { text, calls } = splitCards([`${INVOKE_CARD}\n\n${after}`])
+        expect(text).toBe(`${BEFORE_CARD}\n\n\n${after}`)
+        expect(calls).toEqual([{ toolName: 'ask_user', input: { questions: QUESTIONS } }])
+    })
+
+    it('leaves a quick replies block to its own reader', () => {
+        const replies = '<quick_replies>\nBrief me every morning\nKeep my projects on track\n</quick_replies>'
+        const { text, calls } = splitCards([`${BEFORE_CARD}\n\n<ask_user>\n\n${replies}`])
+        expect(text).toBe(`${BEFORE_CARD}\n\n\n${replies}`)
+        expect(calls).toEqual([])
+    })
+
+    it('gives an argument that never closes back to the text, whole or char by char', () => {
+        const card = `${BEFORE_CARD}\n\n<ask_user>\n<questions>[{"question":"Whi`
+        for (const deltas of [[card], card.split('')]) {
+            const { text, calls } = splitCards(deltas)
+            expect(text).toBe(`${BEFORE_CARD}\n\n<questions>[{"question":"Whi`)
+            expect(calls).toEqual([])
+        }
+    })
+
+    it('reads no argument outside a card', () => {
+        const { text, calls } = splitCards(['Use <questions>[]</questions> here.'])
+        expect(text).toBe('Use <questions>[]</questions> here.')
+        expect(calls).toEqual([])
+    })
+})
+
 describe('firstTextCut', () => {
     it('spots a card tag, bridged or not, and nothing else', () => {
         expect(firstTextCut(`${MESSAGE}\n\n${EMPTY_TAG}`)).toEqual({ kind: 'tag', name: 'ask_user' })
@@ -183,14 +265,14 @@ describe('firstTextCut', () => {
 })
 
 describe('createCardTagGuard', () => {
-    async function run(parts: Array<Record<string, unknown>>) {
+    async function run(parts: Array<Record<string, unknown>>, provider = 'claude') {
         const stream = new ReadableStream({
             start(controller) {
                 for (const part of parts) controller.enqueue(part)
                 controller.close()
             },
         })
-        const wrapped = await createCardTagGuard('agent-1', 'claude').wrapStream!({ doStream: async () => ({ stream }) } as never)
+        const wrapped = await createCardTagGuard('agent-1', provider).wrapStream!({ doStream: async () => ({ stream }) } as never)
         const seen: Array<Record<string, unknown>> = []
         for await (const part of wrapped.stream as unknown as AsyncIterable<Record<string, unknown>>) seen.push(part)
         return seen
@@ -241,6 +323,70 @@ describe('createCardTagGuard', () => {
             .map(part => part.delta)
             .join('')
         expect(text).toBe(`${BEFORE_CALL}\n\n${AFTER_CALL}`)
+    })
+
+    const cardStream = (finishReason?: Record<string, unknown>) => [
+        { type: 'text-start', id: 't' },
+        { type: 'text-delta', id: 't', delta: QUESTIONS_CARD },
+        { type: 'text-end', id: 't' },
+        { type: 'finish', ...(finishReason ? { finishReason } : {}) },
+    ]
+
+    it('makes the call a card written as text meant, on a model whose tools Rerun runs', async () => {
+        const seen = await run(cardStream({ unified: 'stop', raw: 'stop' }), 'rerun')
+        const call = seen.find(part => part.type === 'tool-call')
+        expect(call).toMatchObject({ toolName: 'ask_user', input: JSON.stringify({ questions: QUESTIONS }) })
+        expect(String(call?.toolCallId)).toMatch(/^text_card_[\w-]+$/)
+        expect(seen.findIndex(part => part.type === 'tool-call')).toBeGreaterThan(seen.findIndex(part => part.type === 'text-end'))
+        expect(seen.at(-1)).toEqual({ type: 'finish', finishReason: { unified: 'tool-calls', raw: 'stop' } })
+        expect(
+            seen
+                .filter(part => part.type === 'text-delta')
+                .map(part => part.delta)
+                .join('')
+        ).toBe(BEFORE_CARD)
+    })
+
+    it('only cuts the card on a CLI, which runs its tools itself', async () => {
+        const seen = await run(cardStream({ unified: 'stop', raw: 'stop' }), 'claude')
+        expect(seen.some(part => part.type === 'tool-call')).toBe(false)
+        expect(seen.at(-1)).toEqual({ type: 'finish', finishReason: { unified: 'stop', raw: 'stop' } })
+    })
+
+    it('makes no second call when the model also made the real one', async () => {
+        const toolCall = { type: 'tool-call', toolCallId: 'c1', toolName: 'ask_user', input: '{}' }
+        const parts = cardStream({ unified: 'tool-calls', raw: 'tool_use' })
+        parts.splice(3, 0, toolCall)
+        const seen = await run(parts, 'rerun')
+        expect(seen.filter(part => part.type === 'tool-call')).toEqual([toolCall])
+    })
+
+    it('makes no call of a card in a step cut short', async () => {
+        const seen = await run(cardStream({ unified: 'length', raw: 'length' }), 'rerun')
+        expect(seen.some(part => part.type === 'tool-call')).toBe(false)
+        expect(seen.at(-1)).toEqual({ type: 'finish', finishReason: { unified: 'length', raw: 'length' } })
+        const wrapped = await createCardTagGuard('agent-1', 'rerun').wrapGenerate!({
+            doGenerate: async () => ({ content: [{ type: 'text', text: QUESTIONS_CARD }], finishReason: { unified: 'error', raw: 'error' } }),
+        } as never)
+        expect(wrapped.content.some(part => part.type === 'tool-call')).toBe(false)
+        expect(wrapped.finishReason).toEqual({ unified: 'error', raw: 'error' })
+    })
+
+    it('still makes the card when the model called another tool in the same step', async () => {
+        const toolCall = { type: 'tool-call', toolCallId: 'c1', toolName: 'memory_save', input: '{}' }
+        const parts = cardStream({ unified: 'tool-calls', raw: 'tool_use' })
+        parts.splice(3, 0, toolCall)
+        const seen = await run(parts, 'rerun')
+        expect(seen.filter(part => part.type === 'tool-call')).toEqual([toolCall, expect.objectContaining({ toolName: 'ask_user', input: JSON.stringify({ questions: QUESTIONS }) })])
+        expect(seen.at(-1)).toEqual({ type: 'finish', finishReason: { unified: 'tool-calls', raw: 'tool_use' } })
+    })
+
+    it('makes the call of a card written as text in a one-shot answer', async () => {
+        const wrapped = await createCardTagGuard('agent-1', 'openrouter').wrapGenerate!({
+            doGenerate: async () => ({ content: [{ type: 'text', text: INVOKE_CARD }], finishReason: { unified: 'stop', raw: 'stop' } }),
+        } as never)
+        expect(wrapped.content).toEqual([{ type: 'text', text: BEFORE_CARD }, expect.objectContaining({ type: 'tool-call', toolName: 'ask_user', input: JSON.stringify({ questions: QUESTIONS }) })])
+        expect(wrapped.finishReason).toEqual({ unified: 'tool-calls', raw: 'stop' })
     })
 
     it('returns a one-shot answer without a card tag as it was', async () => {
