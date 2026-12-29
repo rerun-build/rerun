@@ -31,7 +31,8 @@
         "microphoneSystem": "Tự động",
         "appLock": "Khóa ứng dụng",
         "openLinks": "Mở liên kết",
-        "coworkerList": "Danh sách coworker"
+        "coworkerList": "Danh sách coworker",
+        "email": "Email"
     },
     "notifications": {
         "title": "Thông báo",
@@ -343,6 +344,20 @@
             "slack": "Tham gia Slack của bạn",
             "telegram": "Mỗi coworker một bot Telegram",
             "x": "Đăng lên X, trả theo bài"
+        }
+    },
+    "email": {
+        "title": "Email",
+        "domain": "Tên miền",
+        "coworkers": "Coworker",
+        "status": {
+            "pending": "Đang chờ DNS",
+            "verified": "Đã xác minh",
+            "error": "Kiểm tra thất bại"
+        },
+        "problems": {
+            "records": "Bản ghi chưa có hoặc chưa đúng. Hãy kiểm tra trên ứng dụng web.",
+            "removed": "Tên miền này không còn được thiết lập. Hãy xóa rồi thêm lại trên ứng dụng web."
         }
     }
 }

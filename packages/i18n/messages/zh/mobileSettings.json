@@ -31,7 +31,8 @@
         "microphoneSystem": "自动",
         "appLock": "应用锁",
         "openLinks": "打开链接",
-        "coworkerList": "同事列表"
+        "coworkerList": "同事列表",
+        "email": "邮箱"
     },
     "notifications": {
         "title": "通知",
@@ -343,6 +344,20 @@
             "slack": "加入你的 Slack",
             "telegram": "每位同事一个 Telegram 机器人",
             "x": "在 X 发帖，按帖计费"
+        }
+    },
+    "email": {
+        "title": "邮箱",
+        "domain": "域名",
+        "coworkers": "同事",
+        "status": {
+            "pending": "等待 DNS",
+            "verified": "已验证",
+            "error": "验证失败"
+        },
+        "problems": {
+            "records": "记录尚未添加或不正确。请在网页版中检查。",
+            "removed": "此域名已不再配置。请在网页版中移除后重新添加。"
         }
     }
 }

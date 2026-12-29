@@ -31,7 +31,8 @@
         "microphoneSystem": "自動",
         "appLock": "アプリロック",
         "openLinks": "リンクを開く",
-        "coworkerList": "コワーカー一覧"
+        "coworkerList": "コワーカー一覧",
+        "email": "メール"
     },
     "notifications": {
         "title": "通知",
@@ -343,6 +344,20 @@
             "slack": "Slackに参加",
             "telegram": "コワーカーごとのTelegramボット",
             "x": "Xに投稿、1件ごとに課金"
+        }
+    },
+    "email": {
+        "title": "メール",
+        "domain": "ドメイン",
+        "coworkers": "コワーカー",
+        "status": {
+            "pending": "DNS待ち",
+            "verified": "確認済み",
+            "error": "確認に失敗"
+        },
+        "problems": {
+            "records": "レコードがまだないか、正しくありません。Webアプリで確認してください。",
+            "removed": "このドメインは設定されていません。削除して、Webアプリから追加し直してください。"
         }
     }
 }

@@ -31,7 +31,8 @@
         "microphoneSystem": "Automático",
         "appLock": "Bloqueo de la app",
         "openLinks": "Abrir enlaces",
-        "coworkerList": "Lista de coworkers"
+        "coworkerList": "Lista de coworkers",
+        "email": "Correo"
     },
     "notifications": {
         "title": "Notificaciones",
@@ -343,6 +344,20 @@
             "slack": "Unirse a tu Slack",
             "telegram": "Un bot de Telegram por coworker",
             "x": "Publica en X, pago por post"
+        }
+    },
+    "email": {
+        "title": "Correo",
+        "domain": "Dominio",
+        "coworkers": "Coworkers",
+        "status": {
+            "pending": "Esperando el DNS",
+            "verified": "Verificado",
+            "error": "Verificación fallida"
+        },
+        "problems": {
+            "records": "Los registros aún no están o no son correctos. Revísalos en la app web.",
+            "removed": "Este dominio ya no está configurado. Quítalo y vuelve a añadirlo en la app web."
         }
     }
 }

@@ -31,7 +31,8 @@
         "microphoneSystem": "Automatisch",
         "appLock": "App-vergrendeling",
         "openLinks": "Links openen",
-        "coworkerList": "Coworker-lijst"
+        "coworkerList": "Coworker-lijst",
+        "email": "E-mail"
     },
     "notifications": {
         "title": "Meldingen",
@@ -343,6 +344,20 @@
             "slack": "Je Slack in",
             "telegram": "Een Telegram-bot per coworker",
             "x": "Posten op X, per post betaald"
+        }
+    },
+    "email": {
+        "title": "E-mail",
+        "domain": "Domein",
+        "coworkers": "Coworkers",
+        "status": {
+            "pending": "Wachten op DNS",
+            "verified": "Geverifieerd",
+            "error": "Controle mislukt"
+        },
+        "problems": {
+            "records": "De records staan er nog niet of kloppen niet. Controleer ze in de webapp.",
+            "removed": "Dit domein is niet meer ingesteld. Verwijder het en voeg het opnieuw toe in de webapp."
         }
     }
 }

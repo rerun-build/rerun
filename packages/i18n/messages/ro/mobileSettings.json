@@ -31,7 +31,8 @@
         "microphoneSystem": "Automat",
         "appLock": "Blocarea aplicației",
         "openLinks": "Deschiderea linkurilor",
-        "coworkerList": "Lista de coworkeri"
+        "coworkerList": "Lista de coworkeri",
+        "email": "E-mail"
     },
     "notifications": {
         "title": "Notificări",
@@ -343,6 +344,20 @@
             "slack": "Intrare în Slack-ul dvs.",
             "telegram": "Un bot Telegram per coworker",
             "x": "Postări pe X, plătite per post"
+        }
+    },
+    "email": {
+        "title": "E-mail",
+        "domain": "Domeniu",
+        "coworkers": "Coworkeri",
+        "status": {
+            "pending": "Se așteaptă DNS",
+            "verified": "Verificat",
+            "error": "Verificare eșuată"
+        },
+        "problems": {
+            "records": "Înregistrările lipsesc sau nu sunt corecte. Verificați-le din aplicația web.",
+            "removed": "Acest domeniu nu mai este configurat. Eliminați-l și adăugați-l din nou din aplicația web."
         }
     }
 }

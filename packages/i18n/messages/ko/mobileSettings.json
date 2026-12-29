@@ -31,7 +31,8 @@
         "microphoneSystem": "자동",
         "appLock": "앱 잠금",
         "openLinks": "링크 열기",
-        "coworkerList": "동료 목록"
+        "coworkerList": "동료 목록",
+        "email": "이메일"
     },
     "notifications": {
         "title": "알림",
@@ -343,6 +344,20 @@
             "slack": "Slack에 참여",
             "telegram": "동료마다 Telegram 봇",
             "x": "X에 게시, 게시물당 결제"
+        }
+    },
+    "email": {
+        "title": "이메일",
+        "domain": "도메인",
+        "coworkers": "동료",
+        "status": {
+            "pending": "DNS 대기 중",
+            "verified": "확인됨",
+            "error": "확인 실패"
+        },
+        "problems": {
+            "records": "레코드가 아직 없거나 올바르지 않아요. 웹 앱에서 확인하세요.",
+            "removed": "이 도메인은 더 이상 설정되어 있지 않아요. 삭제한 뒤 웹 앱에서 다시 추가하세요."
         }
     }
 }

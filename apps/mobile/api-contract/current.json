@@ -22178,6 +22178,134 @@
                 "x-mobile-api": "stopConversation"
             }
         },
+        "/api/v1/coworker-domain": {
+            "get": {
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "coworkers": {
+                                            "items": {
+                                                "properties": {
+                                                    "address": {
+                                                        "type": "string"
+                                                    },
+                                                    "agentId": {
+                                                        "type": "string"
+                                                    },
+                                                    "name": {
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "agentId",
+                                                    "name",
+                                                    "address"
+                                                ],
+                                                "type": "object"
+                                            },
+                                            "type": "array"
+                                        },
+                                        "domain": {
+                                            "nullable": true,
+                                            "properties": {
+                                                "domain": {
+                                                    "type": "string"
+                                                },
+                                                "problem": {
+                                                    "enum": [
+                                                        "records",
+                                                        "removed"
+                                                    ],
+                                                    "nullable": true,
+                                                    "type": "string"
+                                                },
+                                                "status": {
+                                                    "enum": [
+                                                        "pending",
+                                                        "verified",
+                                                        "error"
+                                                    ],
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "required": [
+                                                "domain",
+                                                "status",
+                                                "problem"
+                                            ],
+                                            "type": "object"
+                                        },
+                                        "sharedDomain": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "sharedDomain",
+                                        "domain",
+                                        "coworkers"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": {},
+                                    "properties": {
+                                        "error": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "error"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "A failure the app tells apart"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": {},
+                                    "properties": {
+                                        "error": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "error"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "A failure the app tells apart"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "getCoworkerDomain"
+            }
+        },
         "/api/v1/coworker-email/availability": {
             "get": {
                 "parameters": [

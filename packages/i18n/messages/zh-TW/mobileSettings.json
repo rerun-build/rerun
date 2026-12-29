@@ -31,7 +31,8 @@
         "microphoneSystem": "自動",
         "appLock": "App 鎖定",
         "openLinks": "開啟連結",
-        "coworkerList": "同事列表"
+        "coworkerList": "同事列表",
+        "email": "電子郵件"
     },
     "notifications": {
         "title": "通知",
@@ -343,6 +344,20 @@
             "slack": "加入你的 Slack",
             "telegram": "每位同事一個 Telegram 機器人",
             "x": "在 X 發文，按篇計費"
+        }
+    },
+    "email": {
+        "title": "電子郵件",
+        "domain": "網域",
+        "coworkers": "同事",
+        "status": {
+            "pending": "等待 DNS",
+            "verified": "已驗證",
+            "error": "驗證失敗"
+        },
+        "problems": {
+            "records": "記錄尚未新增或不正確。請在網頁版中檢查。",
+            "removed": "此網域已不再設定。請在網頁版中移除後重新新增。"
         }
     }
 }

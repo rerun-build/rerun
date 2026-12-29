@@ -31,7 +31,8 @@
         "microphoneSystem": "Otomatik",
         "appLock": "Uygulama kilidi",
         "openLinks": "Bağlantıları aç",
-        "coworkerList": "Coworker listesi"
+        "coworkerList": "Coworker listesi",
+        "email": "E-posta"
     },
     "notifications": {
         "title": "Bildirimler",
@@ -343,6 +344,20 @@
             "slack": "Slack'inize katılın",
             "telegram": "Her coworker'a bir Telegram botu",
             "x": "X'te paylaş, gönderi başına"
+        }
+    },
+    "email": {
+        "title": "E-posta",
+        "domain": "Alan adı",
+        "coworkers": "Coworker'lar",
+        "status": {
+            "pending": "DNS bekleniyor",
+            "verified": "Doğrulandı",
+            "error": "Kontrol başarısız"
+        },
+        "problems": {
+            "records": "Kayıtlar henüz yok veya yanlış. Web uygulamasından kontrol edin.",
+            "removed": "Bu alan adı artık ayarlı değil. Kaldırıp web uygulamasından yeniden ekleyin."
         }
     }
 }

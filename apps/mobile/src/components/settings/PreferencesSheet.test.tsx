@@ -20,6 +20,8 @@ jest.mock('@/components/layout/PaneSize', () => ({ ...jest.requireActual('@/comp
 let mockReferral: { link: string } | null = null
 jest.mock('@/data/useReferral', () => ({ useReferral: () => ({ value: mockReferral }) }))
 jest.mock('@/data/useBrand', () => ({ useLegalUrl: () => null }))
+let mockCoworkerDomain: { sharedDomain: string; domain: { domain: string; status: 'pending' | 'verified' | 'error'; problem: null } | null; coworkers: [] } | null = null
+jest.mock('@/components/settings/email/useCoworkerDomain', () => ({ useCoworkerDomain: () => mockCoworkerDomain }))
 jest.mock('@/data/useMentionComputers', () => ({ useMentionComputers: () => null, useCanLinkComputers: () => false }))
 jest.mock('@/store/useStoreBilling', () => ({ useStoreBilling: () => ({ billing: null, failed: false, reload: async () => null }), sellsHere: () => false }))
 jest.mock('@/notifications/usePushPermission', () => ({ usePushPermission: () => ({ status: 'granted', on: true }) }))
@@ -41,6 +43,17 @@ describe('the preferences', () => {
         mockSignOut.mockClear()
         mockReferral = null
         mockSplit = false
+        mockCoworkerDomain = null
+    })
+
+    it('shows the domain of the coworkers’ addresses where the caller may read it', async () => {
+        await render(<PreferencesSheet />)
+        expect(screen.queryByTestId('row-email')).toBeNull()
+        mockCoworkerDomain = { sharedDomain: 'rerun.email', domain: { domain: 'agents.acme.com', status: 'verified', problem: null }, coworkers: [] }
+        await render(<PreferencesSheet />)
+        expect(screen.getByText('agents.acme.com')).toBeTruthy()
+        await fireEvent.press(screen.getByTestId('row-email'))
+        expect(router.push).toHaveBeenCalledWith('/settings/email')
     })
 
     it('invites friends only where the workspace can refer', async () => {

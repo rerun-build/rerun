@@ -37,6 +37,7 @@ import { agentShareLinkRequestSchema, agentShareLinkSchema, agentSharePlanSchema
 import { coworkerShareCardQuerySchema, coworkerSharedSchema, coworkerShareViewSchema } from './coworker-share.js'
 import { rewindCardQuerySchema, rewindSharedSchema, rewindViewSchema } from './rewind.js'
 import { freeMachineStorageRequestSchema, machineStorageQuerySchema, machineStorageViewSchema } from './storage.js'
+import { coworkerDomainViewSchema } from './coworker-domain.js'
 import {
     agentModelsSchema,
     aiConnectionCreatedSchema,
@@ -298,6 +299,9 @@ export const mobileApi = {
     // The Storage screen: what fills the disk of the machine, and freeing a file, a cache or the logs (an admin).
     getMachineStorage: hubEndpoint({ method: 'GET', path: '/api/v1/machine/storage', query: machineStorageQuerySchema, response: machineStorageViewSchema }),
     freeMachineStorage: hubEndpoint({ method: 'POST', path: '/api/v1/machine/storage/free', body: freeMachineStorageRequestSchema, response: machineStorageViewSchema, errors: { 403: hubErrorSchema } }),
+    // The Email page of the settings, read only (an admin): the domain the coworkers' addresses are on and
+    // each address. 404 where no workspace has a domain of its own: an organization's, a self-hosted install.
+    getCoworkerDomain: hubEndpoint({ method: 'GET', path: '/api/v1/coworker-domain', response: coworkerDomainViewSchema, errors: { 403: hubErrorSchema, 404: hubErrorSchema } }),
 
     listAgents: hubEndpoint({ method: 'GET', path: '/api/v1/agents', response: z.array(boardAgentSchema) }),
     createAgent: hubEndpoint({ method: 'POST', path: '/api/v1/agents', body: createCoworkerSchema, response: createdCoworkerSchema }),

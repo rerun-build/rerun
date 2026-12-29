@@ -31,7 +31,8 @@
         "microphoneSystem": "Automatic",
         "appLock": "App lock",
         "openLinks": "Open links",
-        "coworkerList": "Coworker list"
+        "coworkerList": "Coworker list",
+        "email": "Email"
     },
     "notifications": {
         "title": "Notifications",
@@ -379,6 +380,20 @@
             "slack": "Join your Slack",
             "telegram": "A Telegram bot per coworker",
             "x": "Post on X, paid per post"
+        }
+    },
+    "email": {
+        "title": "Email",
+        "domain": "Domain",
+        "coworkers": "Coworkers",
+        "status": {
+            "pending": "Waiting for DNS",
+            "verified": "Verified",
+            "error": "Check failed"
+        },
+        "problems": {
+            "records": "The records are not there yet, or not right. Check them from the web app.",
+            "removed": "This domain is no longer set up. Remove it and add it again from the web app."
         }
     }
 }

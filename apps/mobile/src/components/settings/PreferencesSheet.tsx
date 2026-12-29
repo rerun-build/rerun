@@ -29,6 +29,7 @@ import { useLinkTarget, type LinkTarget } from '@/lib/link-target'
 import { microphoneKey, useMicrophoneChoice } from '@/lib/microphone'
 import { usePushPermission } from '@/notifications/usePushPermission'
 import { useAddOns } from '@/components/settings/addons/useAddOns'
+import { useCoworkerDomain } from '@/components/settings/email/useCoworkerDomain'
 import { MoodDot } from '@/components/settings/machine/MachineMood'
 import { useMachineLine } from '@/components/settings/machine/useMachineLine'
 import { useMicrophoneInputs } from '@/components/settings/useMicrophoneInputs'
@@ -74,6 +75,7 @@ export function PreferencesSheet() {
     const push = usePushPermission()
     const computers = useMentionComputers()
     const canLinkComputers = useCanLinkComputers()
+    const coworkerDomain = useCoworkerDomain()
     const t = useTranslations('mobileSettings.preferences')
     const tHome = useTranslations('mobileHome')
     const tVoice = useTranslations('mobileSettings.voice')
@@ -192,6 +194,7 @@ export function PreferencesSheet() {
                         <SettingsRow key="notifications" testID="row-notifications" icon="bell" label={t('notifications')} value={push.status !== null && (push.status !== 'granted' || push.on === false) ? t('pushOff') : undefined} accessory="chevron" onPress={() => router.push('/settings/notifications')} />,
                         appLock && <SettingsRow key="lock" testID="row-app-lock" icon="scan-face" label={t('appLock')} accessory="chevron" onPress={() => router.push('/settings/lock')} />,
                         <SettingsRow key="storage" testID="row-storage" icon="database" label={t('storage')} accessory="chevron" onPress={() => router.push('/settings/storage')} />,
+                        coworkerDomain && <SettingsRow key="email" testID="row-email" icon="mail" label={t('email')} value={coworkerDomain.domain?.status === 'verified' ? coworkerDomain.domain.domain : coworkerDomain.sharedDomain} accessory="chevron" onPress={() => router.push('/settings/email')} />,
                         ((computers && computers.length > 0) || canLinkComputers) && <SettingsRow key="computers" testID="row-computers" icon="monitor" label={t('computers')} accessory="chevron" onPress={() => router.push('/settings/computers')} />,
                     ]}
                 </Rows>
