@@ -26,6 +26,8 @@
     "viewer": {
         "shareFailed": "Impossible de partager le fichier",
         "noPreview": "Aucun aperçu pour ce fichier. Partagez-le pour l'ouvrir dans une autre app.",
+        "downloadFailed": "Impossible de télécharger ce fichier. Vérifiez votre connexion et réessayez.",
+        "retry": "Réessayer",
         "position": "{index} / {total}"
     },
     "vault": {

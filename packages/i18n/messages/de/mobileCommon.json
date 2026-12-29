@@ -26,6 +26,8 @@
     "viewer": {
         "shareFailed": "Datei konnte nicht geteilt werden",
         "noPreview": "Keine Vorschau für diese Datei. Teile sie, um sie in einer anderen App zu öffnen.",
+        "downloadFailed": "Download fehlgeschlagen. Prüfe deine Verbindung und versuch es erneut.",
+        "retry": "Erneut versuchen",
         "position": "{index} / {total}"
     },
     "vault": {

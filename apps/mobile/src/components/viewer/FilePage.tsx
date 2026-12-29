@@ -8,6 +8,7 @@ import { useTranslations } from 'use-intl'
 
 import { AppText } from '@/components/ui/AppText'
 import { Icon } from '@/components/ui/Icon'
+import { PillButton } from '@/components/ui/PillButton'
 import { filePreviewOf } from '@/components/viewer/file-preview'
 import { MediaPage } from '@/components/viewer/MediaPage'
 import { textPageHtml } from '@/components/viewer/text-page'
@@ -19,15 +20,17 @@ const HEADER_ROOM = 64
 // phone's player, built only for the page on screen and its neighbours so a set of videos does not hold
 // every decoder at once; the rest goes to a web view, where iOS draws PDFs, text, spreadsheets and office
 // documents and Android web pages and text (see filePreviewOf). What it cannot draw or play says so, the
-// share sheet stays a tap away.
+// share sheet stays a tap away; a download that failed says so too, and offers to try again.
 export function FilePage({ url, name, active, nearby, load }: { url: string; name: string; active: boolean; nearby: boolean; load: () => Promise<string> }) {
     const t = useTranslations('mobileCommon')
     const { width, height } = useWindowDimensions()
     const insets = useSafeAreaInsets()
     const [uri, setUri] = useState<string | null>(null)
     const [failed, setFailed] = useState(false)
+    const [downloadFailed, setDownloadFailed] = useState(false)
+    const [attempt, setAttempt] = useState(0)
     const preview = filePreviewOf(name)
-    // Downloaded once per file: the loader is rebuilt on every render of the viewer.
+    // Downloaded once per file and per try: the loader is rebuilt on every render of the viewer.
     const loadRef = useRef(load)
     useEffect(() => {
         loadRef.current = load
@@ -38,11 +41,16 @@ export function FilePage({ url, name, active, nearby, load }: { url: string; nam
         loadRef
             .current()
             .then(local => alive && setUri(local))
-            .catch(() => alive && setFailed(true))
+            .catch(() => alive && setDownloadFailed(true))
         return () => {
             alive = false
         }
-    }, [url])
+    }, [url, attempt])
+
+    const retry = () => {
+        setDownloadFailed(false)
+        setAttempt(count => count + 1)
+    }
 
     const source = useMemo(() => {
         if (!uri) return null
@@ -54,7 +62,8 @@ export function FilePage({ url, name, active, nearby, load }: { url: string; nam
         }
     }, [uri, preview])
 
-    if (failed || preview === 'none' || (uri && !source)) {
+    const noPreview = failed || preview === 'none' || (uri && !source)
+    if (noPreview || downloadFailed) {
         return (
             <View style={{ width, height, alignItems: 'center', justifyContent: 'center', gap: 8, paddingHorizontal: 32 }}>
                 <Icon name="file" size={28} color="#a1a1a1" />
@@ -62,8 +71,13 @@ export function FilePage({ url, name, active, nearby, load }: { url: string; nam
                     {name}
                 </AppText>
                 <AppText variant="footnote" style={{ color: '#a1a1a1', textAlign: 'center' }}>
-                    {t('viewer.noPreview')}
+                    {noPreview ? t('viewer.noPreview') : t('viewer.downloadFailed')}
                 </AppText>
+                {!noPreview && (
+                    <View style={{ marginTop: 8 }}>
+                        <PillButton label={t('viewer.retry')} variant="secondary" onPress={retry} />
+                    </View>
+                )}
             </View>
         )
     }

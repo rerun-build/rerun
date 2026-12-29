@@ -26,6 +26,8 @@
     "viewer": {
         "shareFailed": "ファイルを共有できませんでした",
         "noPreview": "このファイルはプレビューできません。共有して別のアプリで開いてください。",
+        "downloadFailed": "このファイルをダウンロードできませんでした。接続を確認して、もう一度お試しください。",
+        "retry": "再試行",
         "position": "{index} / {total}"
     },
     "vault": {

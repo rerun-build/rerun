@@ -1,4 +1,4 @@
-import { act, render, screen } from '@testing-library/react-native'
+import { act, fireEvent, render, screen } from '@testing-library/react-native'
 import { Platform } from 'react-native'
 
 import { FilePage } from '@/components/viewer/FilePage'
@@ -38,6 +38,7 @@ beforeEach(() => {
 })
 
 const NO_PREVIEW = 'No preview for this file. Share it to open it in another app.'
+const DOWNLOAD_FAILED = "Couldn't download this file. Check your connection and try again."
 const onAndroid = Platform.OS === 'android'
 
 describe('FilePage', () => {
@@ -86,6 +87,22 @@ describe('FilePage', () => {
         await render(<FilePage url="https://hub/clip.mov" name="clip.mov" active nearby load={() => Promise.resolve('file:///cache/clip.mov')} />)
         expect(await screen.findByText(NO_PREVIEW)).toBeTruthy()
         expect(screen.queryByTestId('video-view')).toBeNull()
+    })
+
+    it('says a download that failed failed, instead of claiming the file has no preview', async () => {
+        await render(<FilePage url="https://hub/clip.mp4" name="clip.mp4" active nearby load={() => Promise.reject(new Error('timeout'))} />)
+        expect(await screen.findByText(DOWNLOAD_FAILED)).toBeTruthy()
+        expect(screen.getByRole('button', { name: 'Try again' })).toBeTruthy()
+        expect(screen.queryByText(NO_PREVIEW)).toBeNull()
+    })
+
+    it('downloads the file again from Try again, then plays it', async () => {
+        const load = jest.fn().mockRejectedValueOnce(new Error('timeout')).mockResolvedValueOnce('file:///cache/clip.mp4')
+        await render(<FilePage url="https://hub/clip.mp4" name="clip.mp4" active nearby load={load} />)
+        await fireEvent.press(await screen.findByRole('button', { name: 'Try again' }))
+        expect(await screen.findByTestId('video-view')).toBeTruthy()
+        expect(load).toHaveBeenCalledTimes(2)
+        expect(screen.queryByText(DOWNLOAD_FAILED)).toBeNull()
     })
 
     it('sends a PDF to another app on Android instead of a blank page, and reads it in place on iOS', async () => {

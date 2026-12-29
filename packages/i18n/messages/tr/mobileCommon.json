@@ -26,6 +26,8 @@
     "viewer": {
         "shareFailed": "Dosya paylaşılamadı",
         "noPreview": "Bu dosya için önizleme yok. Başka bir uygulamada açmak için paylaşın.",
+        "downloadFailed": "Bu dosya indirilemedi. Bağlantınızı kontrol edip tekrar deneyin.",
+        "retry": "Tekrar dene",
         "position": "{index} / {total}"
     },
     "vault": {

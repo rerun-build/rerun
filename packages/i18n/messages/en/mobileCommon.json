@@ -26,6 +26,8 @@
     "viewer": {
         "shareFailed": "Could not share the file",
         "noPreview": "No preview for this file. Share it to open it in another app.",
+        "downloadFailed": "Couldn't download this file. Check your connection and try again.",
+        "retry": "Try again",
         "position": "{index} / {total}"
     },
     "vault": {
@@ -40,6 +42,7 @@
         "time.hoursAgo": "As short as possible: hours since the last activity, next to a row.",
         "time.daysAgo": "As short as possible: days since the last activity, next to a row.",
         "errors.requestFailed": "Shown when the server answered an error without a message of its own. {status} is the HTTP status code, like 502. Same for errors.uploadFailed, after sending a file.",
+        "viewer.downloadFailed": "Shown in the full-screen file viewer when the file could not be fetched from the server (slow or lost network). viewer.retry is the button under it that downloads the file again.",
         "vault.useAccount": "Button that lends an account already connected in the workspace's Vault to the coworker. {label} is the account, usually an email."
     }
 }

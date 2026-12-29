@@ -26,6 +26,8 @@
     "viewer": {
         "shareFailed": "無法分享此檔案",
         "noPreview": "此檔案無法預覽。請分享以在其他應用程式中開啟。",
+        "downloadFailed": "無法下載此檔案。請檢查您的網路連線，然後再試一次。",
+        "retry": "重試",
         "position": "{index} / {total}"
     },
     "vault": {

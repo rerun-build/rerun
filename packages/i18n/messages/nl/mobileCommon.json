@@ -26,6 +26,8 @@
     "viewer": {
         "shareFailed": "Kan het bestand niet delen",
         "noPreview": "Geen voorbeeld voor dit bestand. Deel het om het in een andere app te openen.",
+        "downloadFailed": "Dit bestand kon niet worden gedownload. Controleer je verbinding en probeer het opnieuw.",
+        "retry": "Opnieuw proberen",
         "position": "{index} / {total}"
     },
     "vault": {

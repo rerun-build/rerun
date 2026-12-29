@@ -50,13 +50,16 @@ export function fileHeadersFor(caller: Caller | null, url: string): Record<strin
 // A file fetched once into the cache and read from there, for what has to play or seek locally: the
 // engine streams a file whole, with no ranges. A web address never sees the person's token, whoever
 // the caller is. The viewer fetches every file of a message at once, several in the same millisecond:
-// each download gets a folder of its own.
+// each download gets a folder of its own. A download task, not File.downloadFileAsync: on Android the
+// latter gives up after 10 s without a byte, where a slow file or a stalling network still delivers.
 let downloads = 0
 
 export async function cachedFile(caller: Caller | null, url: string, name: string): Promise<string> {
     downloads += 1
     const folder = new Directory(Paths.cache, 'files', `${Date.now()}-${downloads}`)
     folder.create({ intermediates: true })
-    const file = await File.downloadFileAsync(url, new File(folder, name.replace(/[/\\]/g, '_')), { headers: fileHeadersFor(caller, url), idempotent: true })
+    const task = File.createDownloadTask(url, new File(folder, name.replace(/[/\\]/g, '_')), { headers: fileHeadersFor(caller, url), sessionType: 'foreground' })
+    const file = await task.downloadAsync()
+    if (!file) throw new Error(`Download of ${name} ended without a file`)
     return file.uri
 }

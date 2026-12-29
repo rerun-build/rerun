@@ -26,6 +26,8 @@
     "viewer": {
         "shareFailed": "Fișierul nu a putut fi partajat",
         "noPreview": "Nicio previzualizare pentru acest fișier. Partajați-l pentru a-l deschide în altă aplicație.",
+        "downloadFailed": "Fișierul nu a putut fi descărcat. Verificați conexiunea și încercați din nou.",
+        "retry": "Reîncercați",
         "position": "{index} / {total}"
     },
     "vault": {
