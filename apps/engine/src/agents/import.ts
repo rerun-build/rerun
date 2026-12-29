@@ -27,6 +27,7 @@ import { readSecretFile } from '../secrets/files.js'
 import { writeConfigFile } from './config-write.js'
 import { loadAgentFromDisk } from './loader.js'
 import { defaultSoul } from './soul.js'
+import { rewriteCopyMentions } from './rename-references.js'
 import { boxBrand, productText, refreshBrand } from '../brand/brand.js'
 
 // The mirror of `buildArchive`. What matters here is that the tarball is untrusted input: it
@@ -280,6 +281,8 @@ export type ImportAgentInput = AgentKeepOff & {
     rerunTexts?: boolean
     // The archive is somebody else's (a share link): its MCP servers that start a command stay behind.
     dropCommandServers?: boolean
+    // Coworkers copied together: the handle each had where it came from (lowercase), and the one its copy has here.
+    renames?: ReadonlyMap<string, string>
 }
 
 export async function importAgent(input: ImportAgentInput): Promise<AgentImportResult> {
@@ -309,6 +312,7 @@ export async function importAgent(input: ImportAgentInput): Promise<AgentImportR
         await mkdir(resolve(agentDir(id), 'memory'), { recursive: true })
         if (!existsSync(soulPath(id))) await writeFile(soulPath(id), defaultSoul(config), 'utf8')
         if (input.rerunTexts) await brandImportedTexts(id)
+        if (input.renames?.size) await rewriteCopyMentions(id, input.renames)
         // Rewritten rather than left as extracted: tar restores the archived mode, and the copy's
         // `.env` deserves the same 0600 a freshly created agent gets.
         await writeAgentEnv(id, env)

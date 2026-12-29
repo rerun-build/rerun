@@ -10,9 +10,10 @@ import { reattributePages } from '../brain/pages.js'
 import { reattributeFiles } from '../brain/files.js'
 import { renameProposalAuthor } from '../brain/proposals.js'
 import { reattributeBrainSkills, rewriteBrainSkillMentions } from '../skills/brain.js'
-import { rewriteScheduleText } from '../schedules/loader.js'
-import { rewriteTriggerText } from '../triggers/loader.js'
+import { listSchedules, rewriteScheduleText } from '../schedules/loader.js'
+import { listTriggers, rewriteTriggerText } from '../triggers/loader.js'
 import { writeFileAtomic } from '../lib/atomic-write.js'
+import { isPathGone } from '../lib/errors.js'
 import { logger } from '../lib/logger.js'
 import { withAgentLock } from './lock.js'
 import { unloadAgent } from './registry.js'
@@ -22,9 +23,26 @@ const WORD = String.raw`\p{L}\p{N}_`
 
 // Case-insensitive like call_agent's own resolution. The look-behind keeps an address such as
 // `team@scout.io` intact, the look-ahead keeps `@scout_2` pointing at the other agent.
+// Every handle in one pass: moved one after the other, a coworker that takes the name another one
+// leaves (`a` to `b` while `b` becomes `c`) would drag the mentions of both to the last.
+export function replaceMentions(text: string, renames: ReadonlyMap<string, string>): string {
+    if (renames.size === 0) return text
+    // Longest first: `scout-copy` is a handle of its own, not `scout` followed by a dash.
+    const handles = [...renames.keys()].sort((a, b) => b.length - a.length).map(escapeRegExp)
+    return text.replace(new RegExp(`(?<![${WORD}.@])@(${handles.join('|')})(?![${WORD}])`, 'giu'), (mention, handle: string) => {
+        const next = renames.get(handle.toLowerCase())
+        return next === undefined ? mention : `@${next}`
+    })
+}
+
 export function replaceMention(text: string, fromHandle: string, toHandle: string): string {
-    if (!fromHandle) return text
-    return text.replace(new RegExp(`(?<![${WORD}.@])@${escapeRegExp(fromHandle)}(?![${WORD}])`, 'giu'), () => `@${toHandle}`)
+    return fromHandle ? replaceMentions(text, new Map([[fromHandle.toLowerCase(), toHandle]])) : text
+}
+
+const MENTION = new RegExp(`(?<![${WORD}.@])@([${WORD}]+)`, 'gu')
+
+export function handlesCalledIn(text: string): string[] {
+    return [...text.matchAll(MENTION)].map(([, handle]) => handle.toLowerCase())
 }
 
 // Case-sensitive on purpose: a display name such as "Scout" is also an ordinary word, and only the
@@ -73,7 +91,7 @@ async function attempt(what: Record<string, string>, fn: () => Promise<unknown>)
     }
 }
 
-async function rewriteAgentMentions(id: string, fromHandle: string, rewrite: (text: string) => string): Promise<void> {
+async function rewriteAgentTexts(id: string, rewrite: (text: string) => string): Promise<void> {
     await attempt({ agentId: id, part: 'files' }, async () => {
         const promptChanged = await withAgentLock(id, async () => {
             let changed = false
@@ -85,7 +103,31 @@ async function rewriteAgentMentions(id: string, fromHandle: string, rewrite: (te
     })
     for (const slug of await markdownSlugs(schedulesDir(id))) await attempt({ agentId: id, schedule: slug }, () => rewriteScheduleText(id, slug, rewrite))
     for (const slug of await markdownSlugs(triggersDir(id))) await attempt({ agentId: id, trigger: slug }, () => rewriteTriggerText(id, slug, rewrite))
+}
+
+async function rewriteAgentMentions(id: string, fromHandle: string, rewrite: (text: string) => string): Promise<void> {
+    await rewriteAgentTexts(id, rewrite)
     if (systemDbExists(id)) await attempt({ agentId: id, part: 'memories' }, () => rewriteMemoryText(id, `@${fromHandle}`, rewrite))
+}
+
+// Coworkers copied together: each copy calls the other copies, under the handles they were given here.
+// Only the copy is rewritten, before its memories are indexed: the coworkers already on the machine keep
+// calling the ones they know.
+export async function rewriteCopyMentions(id: string, renames: ReadonlyMap<string, string>): Promise<void> {
+    await rewriteAgentTexts(id, text => replaceMentions(text, renames))
+}
+
+// The handles a coworker calls in what it runs on. Its memories are left out: they only travel when
+// their owner says so.
+export async function agentMentions(id: string): Promise<Set<string>> {
+    const files = await Promise.all([soulPath(id), installPath(id), ...(await skillFiles(id))].map(path => readFile(path, 'utf8').catch(missingFile)))
+    const automations = [...(await listSchedules(id)), ...(await listTriggers(id))].map(({ description, body }) => `${description}\n${body}`)
+    return new Set([...files, ...automations].flatMap(handlesCalledIn))
+}
+
+function missingFile(err: unknown): string {
+    if (isPathGone(err)) return ''
+    throw err
 }
 
 // The handle is how every other agent names this one in text, so moving it means moving each

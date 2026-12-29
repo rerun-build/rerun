@@ -229,6 +229,34 @@ describe('importAgent', () => {
 
     // The memory index lives in `data/system.db`, which never travels: without a reindex the copy
     // holds memories it cannot recall.
+    it('makes copies sent together call each other, and leaves the coworkers already here alone', async () => {
+        const resident = await importAgent({ body: bodyOf(await tarballOf({ 'config.json': JSON.stringify(config), 'SOUL.md': 'Ask @penny.' })), name: 'resident' })
+        const copy = await importAgent({
+            body: bodyOf(
+                await tarballOf({
+                    'config.json': JSON.stringify(config),
+                    'SOUL.md': 'Hand invoices to @Penny, write to team@penny.io.',
+                    'INSTALL.md': 'Say hello to @penny.',
+                    'skills/research/SKILL.md': '---\nname: Research\ndescription: Looks things up\n---\n\nSend it to @penny.',
+                    'schedules/daily.md': '---\nname: Daily\ncron: 0 9 * * *\nenabled: true\n---\n\nAsk @penny, then @atlas.',
+                    'triggers/inbound.md': `---\nname: Inbound\nenabled: true\ntoken: ${SOURCE_TRIGGER_TOKEN}\nmethods:\n  - POST\ncreatedAt: '2026-01-01T00:00:00.000Z'\n---\n\nForward it to @penny.`,
+                    'memory/mem1.md': '---\nid: mem1\nkind: note\ntags: []\ncreatedAt: 2026-01-01T00:00:00.000Z\n---\n\n@penny keeps the books.',
+                }),
+            ),
+            name: 'scout_2',
+            renames: new Map([['penny', 'penny_2']]),
+        })
+        const read = (path: string) => readFile(resolve(agentDir(copy.id), path), 'utf8')
+
+        expect(copy.soul).toBe('Hand invoices to @penny_2, write to team@penny.io.')
+        expect(await read('INSTALL.md')).toContain('@penny_2')
+        expect(await read('skills/research/SKILL.md')).toContain('@penny_2')
+        expect(await read('schedules/daily.md')).toContain('Ask @penny_2, then @atlas.')
+        expect(await read('triggers/inbound.md')).toContain('@penny_2')
+        expect(await read('memory/mem1.md')).toContain('@penny_2')
+        expect(await readFile(resolve(agentDir(resident.id), 'SOUL.md'), 'utf8')).toBe('Ask @penny.')
+    })
+
     it('makes the imported memories recallable again', async () => {
         const result = await importAgent({ body: bodyOf(await archiveOfSource()), name: 'source_5' })
         expect(result.memoriesIndexed).toBe(1)

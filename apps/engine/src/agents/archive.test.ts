@@ -12,6 +12,8 @@ const { buildArchive, listArchivablePaths, planArchive, scrubConfig } = await im
 const { agentConfigSchema } = await import('./types.js')
 const { mkdir, readFile, writeFile } = await import('node:fs/promises')
 const { agentDir } = await import('../config/paths.js')
+const { migrate } = await import('../db/migrate.js')
+const { insertAgentIndex } = await import('../db/repos/agents.js')
 const { list } = await import('tar')
 
 const AGENT_ID = 'archiveagent'
@@ -40,6 +42,8 @@ const config = agentConfigSchema.parse({
 })
 
 beforeAll(async () => {
+    await migrate()
+    await Promise.all([insertAgentIndex(AGENT_ID, 'archived'), insertAgentIndex('pennyid', 'penny'), insertAgentIndex('atlasid', 'atlas'), insertAgentIndex('scoutid', 'scout')])
     const root = agentDir(AGENT_ID)
     await mkdir(resolve(root, 'workspace/.rerun'), { recursive: true })
     await mkdir(resolve(root, 'workspace/.secrets'), { recursive: true })
@@ -56,7 +60,7 @@ beforeAll(async () => {
     await mkdir(resolve(root, 'workspace/.rerun/tool-results'), { recursive: true })
 
     await writeFile(resolve(root, 'config.json'), JSON.stringify(config, null, 2))
-    await writeFile(resolve(root, 'SOUL.md'), 'You are a research agent.')
+    await writeFile(resolve(root, 'SOUL.md'), 'You are a research agent, @archived. Invoices go to @Penny, never to team@scout.io nor @nobody.')
     await writeFile(resolve(root, 'INSTALL.md'), 'Connect the Stripe connector, then confirm you can read a customer.')
     await writeFile(resolve(root, '.env'), 'RERUN_SVC_FAL_FAL_KEY=fal-AAAAAAAAAAAAAAAAAAAA\nCLAUDE_CODE_OAUTH_TOKEN=sk-ant-CCCCCCCCCCCCCCCCCCCCCC\nOPENCODE_API_KEY=oc_sk_DDDDDDDDDDDDDDDDDDDD\n')
     await writeFile(resolve(root, 'mcp/fal.json'), JSON.stringify({ accessToken: 'secret-token' }))
@@ -67,7 +71,7 @@ beforeAll(async () => {
     await writeFile(resolve(root, 'memory/mem1.md'), 'A learned memory about the client.')
     await writeFile(resolve(root, 'memory/archive/mem0.md'), 'A retired memory.')
     await writeFile(resolve(root, 'skills/research/SKILL.md'), '---\nname: Research\ndescription: Looks things up\n---\n\nDo research.')
-    await writeFile(resolve(root, 'schedules/daily.md'), '---\nname: Daily\ncron: 0 9 * * *\n---\n\nReport.')
+    await writeFile(resolve(root, 'schedules/daily.md'), '---\nname: Daily\ncron: 0 9 * * *\n---\n\nReport to @atlas.')
     await writeFile(
         resolve(root, 'triggers/inbound.md'),
         `---\nname: Inbound\ndescription: A refund arrived\nenabled: true\ntoken: ${TRIGGER_TOKEN}\nmethods:\n  - POST\nlastFiredAt: '2026-02-02T00:00:00.000Z'\nfireCount: 3\nprovider: anthropic\nmodel: claude-sonnet-4-6\ncreatedAt: '2026-01-01T00:00:00.000Z'\n---\n\nA Stripe refund event arrives, record it.`,
@@ -259,6 +263,10 @@ describe('planArchive', () => {
         const leaky = plan.files.find(f => f.path === 'triggers/leaky.md')
         expect(leaky?.flagged).toContain('Anthropic API key')
         expect(leaky?.defaultExcluded).toBe(true)
+    })
+
+    it('names the other coworkers of the machine its texts call', async () => {
+        expect((await planArchive(AGENT_ID)).mentions).toEqual(['atlas', 'penny'])
     })
 
     it('honours exclusions', async () => {

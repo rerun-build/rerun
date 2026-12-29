@@ -163,6 +163,19 @@ describe('agent import', () => {
     })
 })
 
+describe('agent import renames', () => {
+    it('refuses a rename it cannot read', async () => {
+        const res = await app.request('/agents/import?name=copy&rename=penny', { method: 'POST', body: new Uint8Array([1, 2, 3]) })
+        expect(res.status).toBe(400)
+        expect(await res.json()).toEqual({ error: 'A `rename` reads `<old handle>:<new handle>`' })
+    })
+
+    it('takes a handle written with a dash', async () => {
+        const res = await app.request('/agents/import?name=copy&rename=scout-copy:ranger-2', { method: 'POST', body: new Uint8Array([1, 2, 3]) })
+        expect(await res.text()).not.toContain('`rename`')
+    })
+})
+
 describe('agent archive', () => {
     it('streams a gzip named after the agent with its exact length', async () => {
         const id = await createAgent('Archived')

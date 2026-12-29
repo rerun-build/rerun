@@ -343,6 +343,10 @@ export const ENGINE_CAPABILITY_IMPORT_KEEP_OFF = 'agents.import.keep-off'
 // start a command on the machine, and the answer names them in `droppedMcpServers`. An older box ignores it.
 export const ENGINE_CAPABILITY_IMPORT_DROP_COMMANDS = 'agents.import.drop-commands'
 
+// `POST /agents/import` takes one `rename=<old handle>:<new handle>` per coworker copied together: the copy
+// mentions the new copies instead of the originals. An older box ignores it and keeps the old mentions.
+export const ENGINE_CAPABILITY_IMPORT_RENAME_MENTIONS = 'agents.import.rename-mentions'
+
 // What the mobile app shows about the machine of the workspace: the hub picks the one alert that stops
 // the coworkers soonest. A shipped build parses `kind` strictly: a new kind goes only to the builds
 // that know it (see the mobile-api-change skill).

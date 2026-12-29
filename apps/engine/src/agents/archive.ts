@@ -29,6 +29,8 @@ import { badRequest } from '../lib/errors.js'
 import { readRegistry, type RegistryEntry, type ServiceRegistry } from '../services/registry.js'
 import { registryWithVault, withVaultFolded } from '../vault/archive-view.js'
 import { VAULT_SKILLS_MARKER } from '../vault/skills.js'
+import { listAgentIndex } from '../db/repos/agents.js'
+import { agentMentions } from './rename-references.js'
 
 // An allowlist, not a denylist: anything an agent folder gains later stays out of the archive
 // until someone adds it here on purpose. The goal is a copy as complete as the original, so what
@@ -314,6 +316,11 @@ function noteFor(path: string, redaction: Redaction | null): string {
     return ''
 }
 
+async function mentionedCoworkers(id: string): Promise<string[]> {
+    const [mentions, index] = await Promise.all([agentMentions(id), listAgentIndex()])
+    return index.filter(agent => agent.id !== id && mentions.has(agent.name.toLowerCase())).map(agent => agent.name).sort()
+}
+
 export async function planArchive(id: string, exclude: string[] = []): Promise<AgentArchivePlan> {
     const agent = withVaultFolded(await getAgent(id))
     const root = agentDir(id)
@@ -366,6 +373,7 @@ export async function planArchive(id: string, exclude: string[] = []): Promise<A
         mcpAuth: await mcpAuthServers(id, registry),
         redactions,
         memoryCount,
+        mentions: await mentionedCoworkers(id),
         setup: { required: agent.config.setup.required, completedAt: agent.config.setup.completedAt, prompt: agent.install },
         engineCommit: buildCommit(),
     }

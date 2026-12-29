@@ -59,6 +59,18 @@ agentRoutes.post('/', async c => {
     return c.json(publicView(agent.id, agent.config, agent.soul, agent.install, agent.resolved), 201)
 })
 
+const RENAME = /^([\p{L}\p{N}_-]{1,120}):([\p{L}\p{N}_-]{1,120})$/u
+
+function parseRenames(values: string[]): Map<string, string> {
+    return new Map(
+        values.map(value => {
+            const [, from, to] = RENAME.exec(value) ?? []
+            if (!from || !to) throw badRequest('A `rename` reads `<old handle>:<new handle>`')
+            return [from.toLowerCase(), to]
+        }),
+    )
+}
+
 // The body is the gzipped folder itself rather than a multipart field: an archive runs to
 // 150 MB and `parseBody` would hold all of it in memory before anything is written.
 agentRoutes.post('/import', async c => {
@@ -74,6 +86,7 @@ agentRoutes.post('/import', async c => {
         keepSchedulesOff: c.req.query('keepSchedulesOff') === '1',
         keepTriggersOff: c.req.query('keepTriggersOff') === '1',
         dropCommandServers: c.req.query('dropCommandServers') === '1',
+        renames: parseRenames(c.req.queries('rename') ?? []),
     })
     await applyVaultChange([imported.id])
     return c.json(imported, 201)

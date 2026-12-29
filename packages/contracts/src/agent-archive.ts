@@ -81,6 +81,9 @@ export const agentArchivePlanSchema = z.object({
     // What the archive rewrote on its way out, so the review can state it rather than imply it.
     redactions: z.array(agentArchiveRedactionSchema).default([]),
     memoryCount: z.number().int().nonnegative().default(0),
+    // The handles of the other coworkers of the machine its texts call (`@penny`): a copy sent without
+    // them calls nobody. Empty on an engine that predates it.
+    mentions: z.array(z.string()).default([]),
     // The guided-setup answer the agent carries, and the INSTALL.md the copy will run, so a capture
     // can show both and force the answer before the archive is built. Defaulted rather than
     // required: an engine that predates INSTALL.md reads as unanswered. The conversation the

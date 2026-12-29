@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { replaceDisplayName, replaceMention } from './rename-references.js'
+import { handlesCalledIn, replaceDisplayName, replaceMention, replaceMentions } from './rename-references.js'
 
 describe('replaceMention', () => {
     it('moves every mention of the old handle, whatever its case', () => {
@@ -12,6 +12,35 @@ describe('replaceMention', () => {
 
     it('leaves the bare word alone', () => {
         expect(replaceMention('the scout goes first', 'scout', 'ranger')).toBe('the scout goes first')
+    })
+})
+
+describe('replaceMentions', () => {
+    it('moves a handle written with a dash, and never a shorter one inside it', () => {
+        expect(replaceMention('Ask @scout-copy.', 'scout-copy', 'ranger')).toBe('Ask @ranger.')
+        const renames = new Map([
+            ['scout', 'ranger'],
+            ['scout-copy', 'penny'],
+        ])
+        expect(replaceMentions('@scout-copy, then @scout.', renames)).toBe('@penny, then @ranger.')
+    })
+
+    it('swaps handles without dragging one along with the other', () => {
+        const renames = new Map([
+            ['penny', 'scout'],
+            ['scout', 'scout_2'],
+        ])
+        expect(replaceMentions('@penny, then @Scout.', renames)).toBe('@scout, then @scout_2.')
+    })
+
+    it('leaves a longer handle, an email address and everyone else alone', () => {
+        expect(replaceMentions('@scout_2, team@scout.io, @atlas', new Map([['scout', 'ranger']]))).toBe('@scout_2, team@scout.io, @atlas')
+    })
+})
+
+describe('handlesCalledIn', () => {
+    it('reads the handles as call_agent does, never an email address', () => {
+        expect(handlesCalledIn('Hand it to @Penny, write to team@scout.io, then @atlas_2.')).toEqual(['penny', 'atlas_2'])
     })
 })
 

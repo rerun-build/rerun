@@ -122,6 +122,7 @@ version the folder is at against the one this build takes it to.
   `agents.deep-effort` (an agent's `effort` and a chat turn's take `xhigh`, `max` and `ultra`),
   `agents.import.keep-off` (`POST /agents/import` takes `keepSchedulesOff` and `keepTriggersOff`, see [`POST /agents/import`](#post-agentsimport)),
   `agents.import.drop-commands` (`POST /agents/import` takes `dropCommandServers`, see [`POST /agents/import`](#post-agentsimport)),
+  `agents.import.rename-mentions` (`POST /agents/import` takes `rename`, see [`POST /agents/import`](#post-agentsimport)),
   `automations.effort` (a schedule and a trigger keep an `effort` of their own, see
   [`POST /agents/:id/schedules`](#post-agentsidschedules)), `brain.skills.audience` (a skill of the Brain has an
   audience), `brain.skills.editors` (a skill of the Brain has editors, see
@@ -1205,7 +1206,7 @@ shows. `?exclude=<path>` (repeatable) leaves paths out.
   "schedules": [{ "slug": "daily-digest", "name": "Daily digest", "cron": "0 8 * * *" }],
   "triggers": [{ "slug": "inbound", "name": "Inbound", "description": "", "methods": ["POST"], "enabled": true }],
   "strippedConfigKeys": [], "envKeys": ["SERP_API_KEY"], "mcpAuth": [{ "server": "linear", "kind": "oauth" }],
-  "redactions": [], "memoryCount": 3,
+  "redactions": [], "memoryCount": 3, "mentions": ["penny"],
   "setup": { "required": true, "completedAt": null, "prompt": "Ask the user..." },
   "engineCommit": "e70322d"
 }
@@ -1244,6 +1245,11 @@ the `agents.import.keep-off` capability ignores both.
 machine (a `command`, whatever its transport): the copy keeps its servers reached by URL, and the answer names
 the ones left out in `droppedMcpServers`. Meant for an archive somebody else wrote, such as a share link. A machine
 without the `agents.import.drop-commands` capability ignores it and keeps them all.
+
+`?rename=<old handle>:<new handle>`, repeated once per coworker copied together, makes the copies call each other:
+`@old` becomes `@new` in the copy's SOUL, INSTALL, skills, schedules, triggers and memories, all of them in one pass.
+The coworkers already on the machine are left as they are. `400` for a value that does not read that way. A machine
+without the `agents.import.rename-mentions` capability ignores it and keeps the old handles.
 
 ```bash
 curl -X POST "$B/agents/import?name=scout-copy&displayName=Scout" --data-binary @scout.tar.gz
