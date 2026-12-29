@@ -221,13 +221,24 @@ export async function executeTool(project: ComposioProject, toolSlug: string, ac
 
 const GOOGLE_TOKENINFO_URL = 'https://www.googleapis.com/oauth2/v1/tokeninfo'
 
-// Composio never hands out an account's token, so Google is asked through its proxy, which signs the
-// request with it. Google only names the account when the connection was granted its email.
-export async function googleAccountEmail(project: ComposioProject, connectedAccountId: string): Promise<string | undefined> {
-    const res = await composioFetch<{ data?: unknown }>(project, '/tools/execute/proxy', {
+// Asked while a sign-in is being finished: a provider slow to answer only costs the account its name.
+const PROXY_TIMEOUT_MS = 5000
+
+// Composio never hands out an account's token, so the provider is asked through its proxy, which signs
+// the request with it. The proxy answers 200 with the provider's own status beside its body.
+export async function proxyAccountGet(project: ComposioProject, connectedAccountId: string, url: string): Promise<unknown> {
+    const res = await composioFetch<{ data?: unknown; status?: number }>(project, '/tools/execute/proxy', {
         method: 'POST',
-        body: JSON.stringify({ connected_account_id: connectedAccountId, endpoint: GOOGLE_TOKENINFO_URL, method: 'GET' }),
+        body: JSON.stringify({ connected_account_id: connectedAccountId, endpoint: url, method: 'GET' }),
+        signal: AbortSignal.timeout(PROXY_TIMEOUT_MS),
     })
-    const email = isRecord(res.data) ? res.data.email : undefined
+    if (typeof res.status === 'number' && (res.status < 200 || res.status >= 300)) throw new ComposioApiError(res.status, `${new URL(url).host} answered ${res.status} through the Composio proxy`)
+    return res.data
+}
+
+// Google only names the account when the connection was granted its email.
+export async function googleAccountEmail(project: ComposioProject, connectedAccountId: string): Promise<string | undefined> {
+    const data = await proxyAccountGet(project, connectedAccountId, GOOGLE_TOKENINFO_URL)
+    const email = isRecord(data) ? data.email : undefined
     return typeof email === 'string' && email.includes('@') ? email : undefined
 }

@@ -13,13 +13,13 @@ import { fakeSupabase } from '@/test/supabase-fake'
 import { withServiceRole } from '@/test/service-role'
 import { loadManifest } from './services.service'
 import { assertVaultComposioAccount, beginVaultComposio, beginVaultManaged, connectVaultComposio, connectVaultManaged, discardVaultComposioAccount, vaultSignInContext } from './vault-sign-in.service'
-import { assertCanAdd, recordVaultAdded, vaultContext } from './vault.service'
+import { accountSkills, assertCanAdd, recordVaultAdded, vaultContext } from './vault.service'
 import { findWorkspaceEngine } from './workspace-engine.service'
 
 vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/app/api/_auth/access', async importOriginal => ({ ...(await importOriginal<typeof import('@/app/api/_auth/access')>()), requireWorkspaceActor: vi.fn() }))
 vi.mock('./services.service', () => ({ loadManifest: vi.fn() }))
-vi.mock('./vault.service', async importOriginal => ({ ...(await importOriginal<typeof import('./vault.service')>()), vaultContext: vi.fn(), assertCanAdd: vi.fn(), recordVaultAdded: vi.fn() }))
+vi.mock('./vault.service', async importOriginal => ({ ...(await importOriginal<typeof import('./vault.service')>()), vaultContext: vi.fn(), assertCanAdd: vi.fn(), recordVaultAdded: vi.fn(), accountSkills: vi.fn() }))
 vi.mock('./workspace-engine.service', async importOriginal => ({ ...(await importOriginal<typeof import('./workspace-engine.service')>()), findWorkspaceEngine: vi.fn() }))
 vi.mock('@/lib/engine/vault-client', () => ({ getVaultItem: vi.fn(), patchVaultItem: vi.fn(), putVaultToken: vi.fn() }))
 vi.mock('@/lib/managed/registry', () => ({ getManagedProvider: vi.fn() }))
@@ -38,8 +38,8 @@ const GMAIL = serviceManifestSchema.parse({
     authMethods: [{ id: 'composio', kind: 'composio', composio: { toolkit: 'gmail', authConfigId: 'ac_gmail' }, mcpServers: [{ name: 'gmail', transport: 'http', url: 'https://rerun.test/api/mcp/composio/gmail' }] }],
 })
 
-const gmailItem = (composio: Record<string, unknown> = {}) => ({ id: 'item-1', slug: 'gmail', name: 'Gmail', status: 'needs_auth', agentIds: [], composio: { toolkit: 'gmail', serverName: 'gmail', ...composio } }) as never
-const typeformItem = { id: 'item-2', slug: 'typeform', name: 'Typeform', status: 'needs_auth', agentIds: [], managed: { provider: 'typeform', serverName: 'typeform-k3x9ab' } } as never
+const gmailItem = (composio: Record<string, unknown> = {}) => ({ id: 'item-1', slug: 'gmail', name: 'Gmail', status: 'needs_auth', agentIds: [], skills: [], composio: { toolkit: 'gmail', serverName: 'gmail', ...composio } }) as never
+const typeformItem = { id: 'item-2', slug: 'typeform', name: 'Typeform', status: 'needs_auth', agentIds: [], skills: [], managed: { provider: 'typeform', serverName: 'typeform-k3x9ab' } } as never
 
 const account = (over: Partial<{ id: string; userId: string; authConfigId: string; status: string; grantedScopes: string[] }> = {}) => ({ id: 'ca_new', userId: OWN_USER, authConfigId: 'ac_gmail', status: 'ACTIVE', toolkit: 'gmail', ...over })
 
@@ -176,6 +176,51 @@ describe('connectVaultComposio', () => {
         expect(patchVaultItem).toHaveBeenCalledWith(CONN, 'item-1', { status: 'active', composio: { toolkit: 'gmail', serverName: 'gmail', connectedAccountId: 'ca_new' }, label: null })
     })
 
+    // RER-1666: accounts named « Instagram 2 » on the naming page, before their sign-in could say who they were.
+    it('gives a name that told nothing of the account up for the one its sign-in reports', async () => {
+        vi.mocked(getVaultItem).mockResolvedValue({ ...(gmailItem() as object), label: 'Gmail 2', customLabel: 'Gmail 2', skills: [] } as never)
+        vi.mocked(getConnectedAccount).mockResolvedValue(account({ grantedScopes: ['https://www.googleapis.com/auth/userinfo.email'] }))
+        vi.mocked(googleAccountEmail).mockResolvedValue('mgandhi@example.com')
+
+        await connectVaultComposio(CTX, 'item-1', 'ca_new')
+
+        expect(patchVaultItem).toHaveBeenCalledWith(CONN, 'item-1', { status: 'active', composio: { toolkit: 'gmail', serverName: 'gmail', connectedAccountId: 'ca_new', accountLabel: 'mgandhi@example.com' }, label: 'mgandhi@example.com', customLabel: null })
+    })
+
+    it('keeps a name the person typed when the account is signed in again', async () => {
+        vi.mocked(getVaultItem).mockResolvedValue({ ...(gmailItem({ accountLabel: 'a@example.com' }) as object), label: 'a@example.com', customLabel: 'Work', skills: [] } as never)
+        vi.mocked(getConnectedAccount).mockResolvedValue(account({ grantedScopes: ['https://www.googleapis.com/auth/userinfo.email'] }))
+        vi.mocked(googleAccountEmail).mockResolvedValue('b@example.com')
+
+        await connectVaultComposio(CTX, 'item-1', 'ca_new')
+
+        expect(vi.mocked(patchVaultItem).mock.calls[0][2]).not.toHaveProperty('customLabel')
+        expect(vi.mocked(patchVaultItem).mock.calls[0][2]).toHaveProperty('label', 'b@example.com')
+    })
+
+    it('drops a name copied from the account it replaced when the new one cannot be named', async () => {
+        vi.mocked(getVaultItem).mockResolvedValue({ ...(gmailItem({ connectedAccountId: 'ca_old', accountLabel: 'a@example.com' }) as object), label: 'a@example.com', customLabel: 'a@example.com' } as never)
+        vi.mocked(getConnectedAccount).mockResolvedValue(account({ grantedScopes: ['https://www.googleapis.com/auth/userinfo.email'] }))
+        vi.mocked(googleAccountEmail).mockRejectedValue(new ComposioApiError(502, 'proxy down'))
+
+        await connectVaultComposio(CTX, 'item-1', 'ca_new')
+
+        expect(patchVaultItem).toHaveBeenCalledWith(CONN, 'item-1', { status: 'active', composio: { toolkit: 'gmail', serverName: 'gmail', connectedAccountId: 'ca_new' }, label: null, customLabel: null })
+    })
+
+    it('writes the skills of a second account again when its name changes', async () => {
+        const skills = [{ slug: 'gmail', name: 'Gmail', description: 'd', body: 'b@example.com' }]
+        vi.mocked(getVaultItem).mockResolvedValue({ ...(gmailItem({ connectedAccountId: 'ca_old', accountLabel: 'a@example.com' }) as object), instanceId: 'k3x9ab', label: 'a@example.com', skills: [{ slug: 'gmail', name: 'Gmail', description: 'd', body: 'a@example.com' }] } as never)
+        vi.mocked(getConnectedAccount).mockResolvedValue(account({ grantedScopes: ['https://www.googleapis.com/auth/userinfo.email'] }))
+        vi.mocked(googleAccountEmail).mockResolvedValue('b@example.com')
+        vi.mocked(accountSkills).mockResolvedValue(skills)
+
+        await connectVaultComposio(CTX, 'item-1', 'ca_new')
+
+        expect(accountSkills).toHaveBeenCalledWith(expect.objectContaining({ instanceId: 'k3x9ab', label: 'b@example.com' }))
+        expect(patchVaultItem).toHaveBeenCalledWith(CONN, 'item-1', expect.objectContaining({ label: 'b@example.com', skills }))
+    })
+
     it('keeps a numbered name when the new account cannot be named', async () => {
         vi.mocked(getVaultItem).mockResolvedValue({ ...(gmailItem() as object), label: 'Gmail 2' } as never)
         vi.mocked(getConnectedAccount).mockResolvedValue(account({ grantedScopes: ['https://www.googleapis.com/auth/userinfo.email'] }))
@@ -278,6 +323,12 @@ describe('connectVaultManaged', () => {
         await connectVaultManaged(CTX, 'item-2', 'typeform', { accessToken: 'at', refreshToken: 'rt' }, 'ops@acme.test')
         expect(putVaultToken).toHaveBeenCalledWith(CONN, 'item-2', 'typeform-k3x9ab', expect.objectContaining({ accessToken: 'at', refreshToken: 'rt', tokenEndpoint: 'https://tf.test/token', clientId: 'tf-id', clientSecret: 'tf-secret' }))
         expect(patchVaultItem).toHaveBeenCalledWith(CONN, 'item-2', { status: 'active', managed: { provider: 'typeform', serverName: 'typeform-k3x9ab', accountEmail: 'ops@acme.test' }, label: 'ops@acme.test' })
+    })
+
+    it('gives a numbered name up for the email the new sign-in reports', async () => {
+        vi.mocked(getVaultItem).mockResolvedValue({ ...(typeformItem as object), label: 'Typeform 2', customLabel: 'Typeform 2' } as never)
+        await connectVaultManaged(CTX, 'item-2', 'typeform', { accessToken: 'at' }, 'ops@acme.test')
+        expect(patchVaultItem).toHaveBeenCalledWith(CONN, 'item-2', { status: 'active', managed: { provider: 'typeform', serverName: 'typeform-k3x9ab', accountEmail: 'ops@acme.test' }, label: 'ops@acme.test', customLabel: null })
     })
 
     it('writes nothing for an entry of another provider, or with no client secret', async () => {

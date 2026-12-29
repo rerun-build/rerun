@@ -1,7 +1,7 @@
 import { loadManifest, markComposioAuthorized } from '@/app/api/_services/services.service'
 import { assertVaultComposioAccount, connectVaultComposio, discardVaultComposioAccount, vaultSignInContext } from '@/app/api/_services/vault-sign-in.service'
 import { vaultContext } from '@/app/api/_services/vault.service'
-import { assertConnectedAccount, connectedAccountEmail, discardForeignSignIn } from '@/lib/composio/connected-account'
+import { assertConnectedAccount, connectedAccountName, discardForeignSignIn } from '@/lib/composio/connected-account'
 import { authConfigIdFor } from '@/lib/composio/client'
 import { findConnectedAccount } from '@/lib/composio/project'
 import { composioUserForKey } from '@/lib/vault/composio'
@@ -109,7 +109,7 @@ export async function GET(req: Request) {
         const authConfigId = authConfigIdFor(method.composio, project)
         if (!authConfigId) return finish({ ok: false, ...refusal('connectionMismatch') })
         const account = await assertConnectedAccount(project, ctx.connectedAccountId, { userId, authConfigId })
-        const accountLabel = await connectedAccountEmail(project, account)
+        const accountLabel = await connectedAccountName(project, account)
 
         if (grant) return finish({ ok: true, claim: await parkSignIn(grant, { kind: 'composio', key: ctx.key, connectedAccountId: ctx.connectedAccountId, ...(accountLabel ? { accountLabel } : {}) }) })
         await markComposioAuthorized(ctx.agentId, ctx.key, ctx.connectedAccountId, accountLabel, actor)

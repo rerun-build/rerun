@@ -1,10 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { AppError } from '@/lib/i18n/action-error'
-import { type ComposioConnectedAccount, deleteConnectedAccount, getAuthConfigScopes, getConnectedAccount, googleAccountEmail } from './client'
-import { assertConnectedAccount, connectedAccountEmail, missingRequestedScopes } from './connected-account'
+import { type ComposioConnectedAccount, deleteConnectedAccount, getAuthConfigScopes, getConnectedAccount, googleAccountEmail, proxyAccountGet } from './client'
+import { assertConnectedAccount, connectedAccountName, missingRequestedScopes } from './connected-account'
 
-vi.mock('./client', () => ({ getConnectedAccount: vi.fn(), getAuthConfigScopes: vi.fn(), deleteConnectedAccount: vi.fn(), googleAccountEmail: vi.fn() }))
+vi.mock('./client', () => ({ getConnectedAccount: vi.fn(), getAuthConfigScopes: vi.fn(), deleteConnectedAccount: vi.fn(), googleAccountEmail: vi.fn(), proxyAccountGet: vi.fn() }))
 
 const SLIDES_USER = 'user-own'
 const SLIDES_AUTH_CONFIG = 'ac_slides'
@@ -149,7 +149,7 @@ describe('missingRequestedScopes', () => {
     })
 })
 
-describe('connectedAccountEmail', () => {
+describe('connectedAccountName', () => {
     beforeEach(() => {
         vi.clearAllMocks()
         vi.spyOn(console, 'warn').mockImplementation(() => {})
@@ -158,24 +158,59 @@ describe('connectedAccountEmail', () => {
     it('names a Google account granted its email after that email', async () => {
         vi.mocked(googleAccountEmail).mockResolvedValue('mgandhi@example.com')
 
-        expect(await connectedAccountEmail('rerun', { id: 'ca_tasks', grantedScopes: ['https://www.googleapis.com/auth/tasks', 'https://www.googleapis.com/auth/userinfo.email'] })).toBe('mgandhi@example.com')
+        expect(await connectedAccountName('rerun', { id: 'ca_tasks', toolkit: 'googletasks', grantedScopes: ['https://www.googleapis.com/auth/tasks', 'https://www.googleapis.com/auth/userinfo.email'] })).toBe('mgandhi@example.com')
         expect(googleAccountEmail).toHaveBeenCalledWith('rerun', 'ca_tasks')
+        expect(proxyAccountGet).not.toHaveBeenCalled()
     })
 
     it('does not ask an account that was never granted its email', async () => {
-        expect(await connectedAccountEmail('rerun', { id: 'ca_tasks', grantedScopes: ['https://www.googleapis.com/auth/tasks'] })).toBeUndefined()
-        expect(await connectedAccountEmail('rerun', { id: 'ca_outlook' })).toBeUndefined()
+        expect(await connectedAccountName('rerun', { id: 'ca_tasks', toolkit: 'googletasks', grantedScopes: ['https://www.googleapis.com/auth/tasks'] })).toBeUndefined()
+        expect(await connectedAccountName('rerun', { id: 'ca_quickbooks', toolkit: 'quickbooks' })).toBeUndefined()
         expect(googleAccountEmail).not.toHaveBeenCalled()
+        expect(proxyAccountGet).not.toHaveBeenCalled()
+    })
+
+    it('asks the app itself who the account is, at its own host', async () => {
+        vi.mocked(proxyAccountGet).mockResolvedValue({ username: 'northwind.studio', id: '1784' })
+
+        expect(await connectedAccountName('rerun', { id: 'ca_insta', toolkit: 'instagram', grantedScopes: ['instagram_business_basic'] })).toBe('@northwind.studio')
+        expect(proxyAccountGet).toHaveBeenCalledWith('rerun', 'ca_insta', 'https://graph.instagram.com/me?fields=username')
+    })
+
+    it('names a YouTube account after its channel, not the Google email every channel shares', async () => {
+        vi.mocked(proxyAccountGet).mockResolvedValue({ items: [{ id: 'UC1', snippet: { title: 'Northwind Gaming' } }] })
+        vi.mocked(googleAccountEmail).mockResolvedValue('mgandhi@example.com')
+
+        expect(await connectedAccountName('rerun', { id: 'ca_yt', toolkit: 'youtube', grantedScopes: ['https://www.googleapis.com/auth/youtube.readonly', 'https://www.googleapis.com/auth/userinfo.email'] })).toBe('Northwind Gaming')
+        expect(googleAccountEmail).not.toHaveBeenCalled()
+    })
+
+    it('falls back on the Google email when the channel cannot be read', async () => {
+        vi.mocked(proxyAccountGet).mockRejectedValue(new Error('youtube answered 403'))
+        vi.mocked(googleAccountEmail).mockResolvedValue('mgandhi@example.com')
+
+        expect(await connectedAccountName('rerun', { id: 'ca_yt', toolkit: 'youtube', grantedScopes: ['https://www.googleapis.com/auth/userinfo.email'] })).toBe('mgandhi@example.com')
     })
 
     it('never sends a token of another provider granted the bare email scope to Google', async () => {
-        expect(await connectedAccountEmail('rerun', { id: 'ca_linkedin', grantedScopes: ['openid', 'profile', 'email', 'w_member_social'] })).toBeUndefined()
+        vi.mocked(proxyAccountGet).mockResolvedValue({ name: 'Mohandas Gandhi' })
+
+        expect(await connectedAccountName('rerun', { id: 'ca_linkedin', toolkit: 'linkedin', grantedScopes: ['openid', 'profile', 'email', 'w_member_social'] })).toBe('Mohandas Gandhi')
+        expect(proxyAccountGet).toHaveBeenCalledWith('rerun', 'ca_linkedin', 'https://api.linkedin.com/v2/userinfo')
         expect(googleAccountEmail).not.toHaveBeenCalled()
     })
 
-    it('leaves the account unnamed when Google cannot be asked', async () => {
+    it('leaves the account unnamed when the app cannot be asked', async () => {
         vi.mocked(googleAccountEmail).mockRejectedValue(new Error('Composio down'))
+        vi.mocked(proxyAccountGet).mockRejectedValue(new Error('Composio down'))
 
-        expect(await connectedAccountEmail('rerun', { id: 'ca_gmail', grantedScopes: ['https://www.googleapis.com/auth/userinfo.email'] })).toBeUndefined()
+        expect(await connectedAccountName('rerun', { id: 'ca_gmail', toolkit: 'gmail', grantedScopes: ['https://www.googleapis.com/auth/userinfo.email'] })).toBeUndefined()
+        expect(await connectedAccountName('rerun', { id: 'ca_insta', toolkit: 'instagram' })).toBeUndefined()
+    })
+
+    it('cuts a name longer than an account name may be', async () => {
+        vi.mocked(proxyAccountGet).mockResolvedValue({ items: [{ snippet: { title: 'N'.repeat(80) } }] })
+
+        expect(await connectedAccountName('rerun', { id: 'ca_yt', toolkit: 'youtube' })).toBe('N'.repeat(60))
     })
 })

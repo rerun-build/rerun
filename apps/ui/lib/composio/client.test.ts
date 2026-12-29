@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { ComposioApiError, executeTool, getAuthConfigScopes, getConnectedAccount, googleAccountEmail, uploadComposioFile } from './client'
+import { ComposioApiError, executeTool, getAuthConfigScopes, getConnectedAccount, googleAccountEmail, proxyAccountGet, uploadComposioFile } from './client'
 
 describe('executeTool', () => {
     beforeEach(() => {
@@ -129,5 +129,11 @@ describe('googleAccountEmail', () => {
         vi.stubGlobal('fetch', vi.fn(async () => Response.json({ error: { message: 'Connected account not found' } }, { status: 404 })))
 
         await expect(googleAccountEmail('rerun', 'ca_gone')).rejects.toBeInstanceOf(ComposioApiError)
+    })
+
+    it('fails when the provider behind the proxy refuses, even though the proxy itself answered', async () => {
+        vi.stubGlobal('fetch', vi.fn(async () => Response.json({ data: { error: { message: 'Invalid OAuth access token' } }, status: 401, headers: {} })))
+
+        await expect(proxyAccountGet('rerun', 'ca_insta', 'https://graph.instagram.com/me?fields=username')).rejects.toMatchObject({ status: 401 })
     })
 })

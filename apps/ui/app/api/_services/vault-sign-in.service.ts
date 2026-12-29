@@ -1,10 +1,10 @@
 import 'server-only'
 
-import type { VaultItemSummary } from '@rerun/contracts'
+import { type VaultItemSummary, type VaultSkill, vaultAccountLabel } from '@rerun/contracts'
 
 import { requireWorkspaceActor } from '@/app/api/_auth/access'
 import { ComposioApiError, type ComposioConnectedAccount, type ComposioProject, authConfigIdFor, composioConfigured, initiateConnectedAccount } from '@/lib/composio/client'
-import { assertConnectedAccount, connectedAccountEmail, staleAccountLabel } from '@/lib/composio/connected-account'
+import { assertConnectedAccount, connectedAccountName } from '@/lib/composio/connected-account'
 import { composioProjectOf, deleteConnectedAccountOf, findConnectedAccount } from '@/lib/composio/project'
 import { COMPOSIO_COOKIE_PATH, COMPOSIO_COOKIE_PREFIX, type ComposioOAuthContext, composioCallbackUrl, createComposioState, encodeComposioContext } from '@/lib/composio/oauth'
 import { getVaultItem, patchVaultItem, putVaultToken } from '@/lib/engine/vault-client'
@@ -16,10 +16,11 @@ import type { ContextCookie } from '@/lib/oauth/context-cookie'
 import type { AbandonedComposioAccount, AbandonedVaultAccount } from '@/lib/oauth/pending-grant'
 import type { ManagedOAuthConfig } from '@/lib/managed/types'
 import type { AuthMethod, ServiceManifest } from '@/lib/services/manifest'
+import { signInAccountNames } from '@/lib/vault/account-name'
 import { composioVaultUserId, revokeVaultComposioAccount } from '@/lib/vault/composio'
 import { assertSignInOffered } from '@/lib/services/editions'
 import { loadManifest } from './services.service'
-import { assertCanAdd, readItem, recordVaultAdded, vaultContext, type VaultContext } from './vault.service'
+import { accountSkills, assertCanAdd, readItem, recordVaultAdded, vaultContext, type VaultContext } from './vault.service'
 import { closeVaultAlert } from './vault-alert.service'
 import { findWorkspaceEngine } from './workspace-engine.service'
 
@@ -99,15 +100,27 @@ export async function assertVaultComposioAccount(ctx: VaultContext, itemId: stri
     return { item, account, project }
 }
 
+// The names a sign-in leaves on an entry, and its skills again when the name they quote changed.
+async function signInNamesPatch(item: VaultItemSummary, reported: string | undefined, former: string | undefined): Promise<{ label?: string | null; customLabel?: null; skills?: VaultSkill[] }> {
+    const names = signInAccountNames(item, reported, former)
+    const next = { ...item, label: names.label === undefined ? item.label : (names.label ?? undefined), customLabel: names.customLabel === null ? undefined : item.customLabel }
+    const renamed = names.customLabel === null || vaultAccountLabel(next) !== vaultAccountLabel(item)
+    const skills = renamed && item.skills.length > 0 ? await accountSkills(next) : null
+    return { ...names, ...(skills ? { skills } : {}) }
+}
+
 // The account it had goes once the new one is in: a tool call names the Composio user alone, and two
-// accounts of one user would leave Composio to pick. Returns the email the entry is now named after.
+// accounts of one user would leave Composio to pick. Returns the name the entry is now known by.
 export async function connectVaultComposio(ctx: VaultContext, itemId: string, connectedAccountId: string): Promise<string | undefined> {
     const { item, account, project } = await assertVaultComposioAccount(ctx, itemId, connectedAccountId)
     if (!item.composio) return undefined
     const { toolkit, serverName, userId, connectedAccountId: previous } = item.composio
-    const accountLabel = await connectedAccountEmail(project, account)
-    const label = accountLabel ?? (staleAccountLabel(item, accountLabel) ? null : undefined)
-    const connected = await patchVaultItem(ctx.conn, item.id, { status: 'active', composio: { toolkit, serverName, connectedAccountId, ...(userId ? { userId } : {}), ...(accountLabel ? { accountLabel } : {}) }, ...(label === undefined ? {} : { label }) })
+    const accountLabel = await connectedAccountName(project, account)
+    const connected = await patchVaultItem(ctx.conn, item.id, {
+        status: 'active',
+        composio: { toolkit, serverName, connectedAccountId, ...(userId ? { userId } : {}), ...(accountLabel ? { accountLabel } : {}) },
+        ...(await signInNamesPatch(item, accountLabel, item.composio.accountLabel)),
+    })
     await closeVaultAlert(ctx.actor.workspaceId, item)
     if (item.status !== 'active') recordVaultAdded(ctx, connected)
     if (previous && previous !== connectedAccountId) {
@@ -150,7 +163,7 @@ export async function connectVaultManaged(ctx: VaultContext, itemId: string, pro
     if (!provider || item.managed?.provider !== providerId) throw new AppError('providerMismatch')
     const { serverName } = item.managed
     await putVaultToken(ctx.conn, item.id, serverName, managedTokenBundle(provider, token))
-    const connected = await patchVaultItem(ctx.conn, item.id, { status: 'active', managed: { provider: providerId, serverName, ...(email ? { accountEmail: email } : {}) }, ...(email ? { label: email } : {}) })
+    const connected = await patchVaultItem(ctx.conn, item.id, { status: 'active', managed: { provider: providerId, serverName, ...(email ? { accountEmail: email } : {}) }, ...(await signInNamesPatch(item, email, item.managed.accountEmail)) })
     await closeVaultAlert(ctx.actor.workspaceId, item)
     if (item.status !== 'active') recordVaultAdded(ctx, connected)
 }

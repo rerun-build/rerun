@@ -426,7 +426,7 @@ export async function setVaultEntryAskBeforeWriting(itemId: string, ask: boolean
 }
 
 // Loaded here rather than at the top: services.service imports this module.
-async function accountSkills(item: VaultItemSummary): Promise<VaultSkill[] | null> {
+export async function accountSkills(item: VaultItemSummary): Promise<VaultSkill[] | null> {
     const [{ loadManifest }, { accountSkillsOf }] = await Promise.all([import('./services.service'), import('@/lib/vault/install')])
     const manifest = item.slug ? await loadManifest(item.slug) : null
     return manifest && accountSkillsOf(manifest, item)

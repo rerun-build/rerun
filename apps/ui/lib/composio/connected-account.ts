@@ -1,7 +1,9 @@
-import { sleep } from '@rerun/contracts'
+import { sleep, VAULT_ACCOUNT_LABEL_MAX } from '@rerun/contracts'
 
 import { AppError } from '@/lib/i18n/action-error'
-import { ComposioApiError, type ComposioConnectedAccount, type ComposioProject, deleteConnectedAccount, getAuthConfigScopes, getConnectedAccount, googleAccountEmail } from './client'
+import { formerLabelIsStale } from '@/lib/vault/account-name'
+import { accountIdentityRequest } from './account-identity'
+import { ComposioApiError, type ComposioConnectedAccount, type ComposioProject, deleteConnectedAccount, getAuthConfigScopes, getConnectedAccount, googleAccountEmail, proxyAccountGet } from './client'
 import type { ComposioReturn } from './oauth'
 import { findConnectedAccount, forgetPinnedAccount } from './project'
 
@@ -68,10 +70,18 @@ export async function assertConnectedAccount(project: ComposioProject, connected
     throw new AppError('connectionMissingPermissions')
 }
 
-// The Google account a connection signed in to, which names it next to another account of the same
-// app. Best effort: a connection that cannot say keeps its numbered name, or loses the email of the
-// account it replaced (staleAccountLabel).
-export async function connectedAccountEmail(project: ComposioProject, account: Pick<ComposioConnectedAccount, 'id' | 'grantedScopes'>): Promise<string | undefined> {
+async function appAccountName(project: ComposioProject, account: Pick<ComposioConnectedAccount, 'id' | 'toolkit'>): Promise<string | undefined> {
+    const request = accountIdentityRequest(account.toolkit)
+    if (!request) return undefined
+    try {
+        return request.nameOf(await proxyAccountGet(project, account.id, request.url))
+    } catch (err) {
+        console.warn(`[composio] could not read who ${account.toolkit} account ${account.id} is:`, err instanceof Error ? err.message : err)
+        return undefined
+    }
+}
+
+async function googleEmailOf(project: ComposioProject, account: Pick<ComposioConnectedAccount, 'id' | 'grantedScopes'>): Promise<string | undefined> {
     if (!account.grantedScopes?.includes(GOOGLE_EMAIL_SCOPE)) return undefined
     try {
         return await googleAccountEmail(project, account.id)
@@ -81,10 +91,18 @@ export async function connectedAccountEmail(project: ComposioProject, account: P
     }
 }
 
-// The label an entry got from the email of the account a sign-in just replaced. With no email read for
-// the new one, it would name an account the entry no longer acts with.
+// Who a connection signed in as, which names it next to another account of the same app: what the app
+// itself says (a YouTube channel, an Instagram @, a Microsoft address), else the Google email. Best
+// effort: a connection that cannot say keeps its numbered name, or loses the name of the account it
+// replaced (staleAccountLabel).
+export async function connectedAccountName(project: ComposioProject, account: Pick<ComposioConnectedAccount, 'id' | 'grantedScopes' | 'toolkit'>): Promise<string | undefined> {
+    const name = (await appAccountName(project, account)) ?? (await googleEmailOf(project, account))
+    return name?.slice(0, VAULT_ACCOUNT_LABEL_MAX)
+}
+
+// The label an entry got from the account a sign-in just replaced (formerLabelIsStale).
 export function staleAccountLabel(entry: { label?: string; composio?: { accountLabel?: string } }, accountLabel: string | undefined): boolean {
-    return !accountLabel && entry.label !== undefined && entry.label === entry.composio?.accountLabel
+    return formerLabelIsStale(entry.label, entry.composio?.accountLabel, accountLabel)
 }
 
 // A sign-in page that sent back a browser without its context cookie was finished by someone else: a
