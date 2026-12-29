@@ -1,10 +1,11 @@
 'use client'
 
+import type { AgentCallLink } from '@rerun/contracts'
 import { IsoGrid } from '@rerun/ui/iso-grid'
 import { useKitTranslations } from '@rerun/ui/locale'
 import { useTranslations } from 'next-intl'
 import { useMemo } from 'react'
-import type { AgentLink, IsoAgent, SpacePublic } from '@/lib/board/types'
+import type { IsoAgent, SpacePublic } from '@/lib/board/types'
 import { containerFromSpace, tileFromAgent } from '@/lib/board/iso-adapter'
 import type { StageScript } from './auth-stage-board'
 import { stageLinkId } from './auth-stage-board'
@@ -81,7 +82,7 @@ export const AUTH_ISO_SCRIPT: StageScript = {
     ],
 }
 
-const SCRIPTED_LINKS = new Map<string, AgentLink>([
+const SCRIPTED_LINKS = new Map<string, AgentCallLink>([
     [LEAD_HANDOFF, { source: LEADS, target: OUTREACH }],
 ])
 

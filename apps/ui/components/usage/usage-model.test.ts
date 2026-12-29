@@ -1,6 +1,6 @@
+import type { WorkspaceUsageRun } from '@rerun/contracts'
 import { describe, expect, it } from 'vitest'
 import { DAY, HOUR, NOT_RECORDED, readableModelId, autoGranularity, bucketStarts, bucketize, granularitiesFor, groupRows, loadWindow, matches, presetPeriod, previousPeriod, rangePeriod, reachesNow, sortRows, spendOf, splitModelKey, splitTokens, toUsageRow, totalsOf, usageCsv, EMPTY_FILTER_VALUES, type UsageRow } from './usage-model'
-import type { WorkspaceUsageRun } from '@/app/api/_services/usage.service'
 
 const NOW = new Date(2026, 10, 26, 14, 20).getTime()
 

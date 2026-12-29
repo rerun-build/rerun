@@ -20,13 +20,6 @@ export type SessionEntry = {
     limitResumesAt?: string | null
 }
 
-// "Live" link between two agents: a call in progress (call_agent) from `source` to `target`.
-// Derived in real time from the engine's runs/sessions (see checkAllAgentsHealth).
-export type AgentLink = {
-    source: string
-    target: string
-}
-
 // String-keyed (not Record<SessionStatus>) so the awaiting_* values work before
 // the session_status enum migration lands in the generated DB types.
 const STATUS_PRIORITY: Record<string, number> = {

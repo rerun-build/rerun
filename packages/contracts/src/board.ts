@@ -3,6 +3,7 @@ import { z } from 'zod'
 import { agentDetailSchema } from './agent.js'
 import { brandWordmarkSchema } from './brand.js'
 import { coworkerLookSchema } from './coworker-look.js'
+import type { MachineResources, MachineTransitionView } from './health.js'
 import { workspaceFeaturesSchema } from './workspace-features.js'
 
 // A member of the workspace. Admins run it (billing, members, keys, AI providers).
@@ -93,6 +94,27 @@ export type BoardAgent = z.infer<typeof boardAgentSchema>
 // What each engine answered for its agents on the last poll. `unconfigured` is an agent whose Box
 // has no engine behind it yet.
 export const agentHealthSchema = z.record(z.string(), z.union([agentStatusSchema, z.literal('unconfigured')]))
+
+// "Live" link between two agents: a call in progress (call_agent) from `source` to `target`.
+// Derived in real time from the engine's runs/sessions (see checkAllAgentsHealth).
+export type AgentCallLink = {
+    source: string
+    target: string
+}
+
+// The board poll of the web app: the live status of every coworker the caller reaches, and its machine.
+export type AgentHealthResult = {
+    statuses: Record<string, AgentStatus | 'unconfigured'>
+    // In-flight agent-to-agent calls (call_agent). source/target are Supabase ids.
+    links: AgentCallLink[]
+    // The Boxes the caller reaches right now: the board drops one it still draws that is not listed,
+    // its access having been taken away since it loaded.
+    spaceIds: string[]
+    // What the machine has left (the engine's sample), whether its host sees it saturated while the
+    // engine does not answer, and otherwise what stopped it (a backup, an update, a restart) and when
+    // it comes back. Absent when the board has no coworker to read.
+    machine?: { resources: MachineResources | null; saturated: boolean; transition: MachineTransitionView | null }
+}
 
 // `agents.disabled_reason` when the plan had no slot for it (null is an older row of that same cause).
 export const PLAN_LIMIT_REASON = 'plan_limit'

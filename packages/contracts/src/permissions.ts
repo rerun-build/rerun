@@ -182,6 +182,9 @@ export const DEFAULT_ROLE_PERMISSIONS: Record<DefaultRoleKey, readonly Permissio
     billing: ['workspace.usage', 'workspace.billing'],
 }
 
+// One role of a workspace, as its members page and its organization's console read it.
+export type WorkspaceRoleEntry = { id: string; kind: WorkspaceRoleKind; defaultKey: DefaultRoleKey | null; name: string | null; permissions: PermissionKey[]; templateId: string | null }
+
 export type RolePermissionSource = { kind: WorkspaceRoleKind; permissions: readonly string[] | null | undefined }
 
 // The permissions a role grants, before the organization's switches.

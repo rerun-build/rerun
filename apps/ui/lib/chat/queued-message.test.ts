@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { appendAttachmentsRef, buildAttachmentsRef } from './attachments-marker'
-import { buildQuoteBlock } from '@rerun/contracts'
-import { isSendNowKey, mergeQueued, moveQueued, parseQueue, parseQueued, queuedPreview, shouldFlush, shouldKeepQueue, shouldKeepQueued, type QueuedMessage } from './queued-message'
+import { buildQuoteBlock, moveQueued, parseQueue, parseQueued, shouldKeepQueued } from '@rerun/contracts'
+import { isSendNowKey, mergeQueued, queuedPreview, shouldFlush, shouldKeepQueue, type QueuedMessage } from './queued-message'
 
 const queued: QueuedMessage = { id: 'q1', text: 'Ship it', createdAt: 1_757_000_000_000, behindRunId: 'run-1' }
 

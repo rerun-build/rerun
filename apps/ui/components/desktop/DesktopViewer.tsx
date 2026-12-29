@@ -1,11 +1,12 @@
 'use client'
 
 import type RFB from '@novnc/novnc/lib/rfb'
+import { useElementSize } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
 import { useEffect, useImperativeHandle, useRef, useState, type Ref } from 'react'
 
 import { DesktopScreenLoader } from '@/components/desktop/DesktopScreenLoader'
-import { DEFAULT_SCREEN_ASPECT, panView, SCREEN_VIEW_AT_REST, screenPlacement, zoomView, type Point, type ScreenView, type Size } from '@/components/desktop/screen-zoom'
+import { DEFAULT_SCREEN_ASPECT, panView, SCREEN_VIEW_AT_REST, screenPlacement, zoomView, type Point, type ScreenView } from '@/components/desktop/screen-zoom'
 import { isApplePlatform } from '@/lib/platform'
 import { cn } from '@/lib/utils'
 
@@ -90,7 +91,6 @@ export function DesktopViewer({ socketUrl, onDisconnect, viewOnly = false, ref, 
     const rfbRef = useRef<RFB | null>(null)
     const [connected, setConnected] = useState(false)
     const [view, setView] = useState<ScreenView>(SCREEN_VIEW_AT_REST)
-    const [frameSize, setFrameSize] = useState<Size>({ width: 0, height: 0 })
     const [aspect, setAspect] = useState(DEFAULT_SCREEN_ASPECT)
     const viewRef = useRef(view)
     const aspectRef = useRef(aspect)
@@ -103,13 +103,7 @@ export function DesktopViewer({ socketUrl, onDisconnect, viewOnly = false, ref, 
         aspectRef.current = aspect
     }, [onDisconnect, onCanvas, view, aspect])
 
-    useEffect(() => {
-        const frame = frameRef.current
-        if (!frame || viewOnly) return
-        const observer = new ResizeObserver(([entry]) => setFrameSize({ width: entry.contentRect.width, height: entry.contentRect.height }))
-        observer.observe(frame)
-        return () => observer.disconnect()
-    }, [viewOnly])
+    const frameSize = useElementSize(frameRef, { enabled: !viewOnly })
 
     // noVNC sends a pinch to the machine as Ctrl+wheel, which zooms the page in the coworker's browser
     // and keeps it zoomed for that site. Caught before it reaches the canvas, a pinch enlarges the view

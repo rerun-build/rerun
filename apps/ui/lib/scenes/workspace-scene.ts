@@ -1,12 +1,13 @@
 // Fake workspaces: a plausible isometric board (Boxes, agents, a few calls in progress) drawn from
 // a seed, to capture visuals. The scene is described with the real board's vocabulary (SpacePublic /
-// IsoAgent / AgentLink), not with Tiles: the app's adapter does the translation, so the image is
+// IsoAgent / AgentCallLink), not with Tiles: the app's adapter does the translation, so the image is
 // what the app would render.
 
+import type { AgentCallLink } from '@rerun/contracts'
 import { CONTAINER_SIDES, GRID_SIZE, hashUnit, isoPosition, TILE_H, TILE_W } from '@rerun/ui/iso-grid/iso'
 import type { IsoCamera } from '@rerun/ui/iso-grid'
 
-import type { AgentLink, AgentStatus, IsoAgent, SpacePublic } from '@/lib/board/types'
+import type { AgentStatus, IsoAgent, SpacePublic } from '@/lib/board/types'
 import { findFreeRect, rectOnSide, type NewSpaceRect, type SpaceRect } from '@/lib/board/space-layout'
 import { CARD_THEMES, type CardTheme } from '@/lib/og/size'
 import { randomUuid } from '@/lib/random-uuid'
@@ -24,7 +25,7 @@ export type WorkspaceScene = {
     theme: CardTheme
     spaces: SpacePublic[]
     agents: IsoAgent[]
-    links: AgentLink[]
+    links: AgentCallLink[]
     camera: IsoCamera
 }
 
@@ -266,7 +267,7 @@ export function buildWorkspaceScene(seed: string, options: SceneOptions = {}): W
         agents[Math.floor(rng() * agents.length)].status = 'working'
     }
 
-    const links: AgentLink[] = []
+    const links: AgentCallLink[] = []
     for (const source of agents) {
         if (links.length >= 3) break
         if (source.status !== 'working' || rng() > 0.7) continue

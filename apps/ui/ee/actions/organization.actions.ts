@@ -1,12 +1,11 @@
 'use server'
 
-import { ADDON_MAX_QUANTITIES, linkTokenSchema, ORGANIZATION_API_ACCESS, ORGANIZATION_CREDIT_MAX_USD, ORGANIZATION_CREDIT_MIN_USD, THEME_FONT_ROLES, updateOrganizationModelsSchema, updateWorkspaceModelsSchema, templateKeepOffSchema, type OrganizationTheme, workspaceSettingsSchema, type OrganizationModels, type RerunTier, type TemplateKeepOff, type UpdateOrganizationModels, type UpdateWorkspaceModels, type WorkspaceSettings } from '@rerun/contracts'
+import { ADDON_MAX_QUANTITIES, linkTokenSchema, ORGANIZATION_API_ACCESS, ORGANIZATION_CREDIT_MAX_USD, ORGANIZATION_CREDIT_MIN_USD, THEME_FONT_ROLES, updateOrganizationModelsSchema, updateWorkspaceModelsSchema, templateKeepOffSchema, type OrganizationTheme, workspaceSettingsSchema, type OrganizationModels, type RerunTier, type TemplateKeepOff, type UpdateOrganizationModels, type UpdateWorkspaceModels, type WorkspaceSettings, type WorkspaceRoleEntry } from '@rerun/contracts'
 import { getLocale } from 'next-intl/server'
 import { z } from 'zod'
 
 import { AuthorizationError } from '@/app/api/_auth/errors'
 import type { InviteEntry, MemberEntry } from '@/app/api/_services/members.service'
-import type { WorkspaceRoleEntry } from '@/app/api/_services/roles.service'
 import { createOrganizationApiKey, listOrganizationApiKeys, revokeOrganizationApiKey, type OrganizationApiKeyEntry } from '@/ee/services/organization-api-keys.service'
 import { brandOfOrganization } from '@/ee/services/organization-brand.service'
 import { requireActiveOrganization, requireOrganizationContext } from '@/ee/services/organization-context.service'

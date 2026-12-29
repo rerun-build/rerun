@@ -1,8 +1,7 @@
 import { spaceAccessMap, type Actor } from '@/app/api/_auth/access'
-import { isMachineSaturated, type MachineResources, type MachineTransitionView } from '@rerun/contracts'
+import { isMachineSaturated, type AgentHealthResult, type AgentCallLink, type AgentStatus, type MachineResources } from '@rerun/contracts'
 import { readMachinePressure, readMachineTransition } from '@rerun/cloud/engines'
 import { getMachineResources, getSession, listRuns, listSessions } from '@/lib/engine/client'
-import type { AgentLink, AgentStatus } from '@/lib/board/types'
 import type { EngineConnection } from '@/lib/engine/types'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMaybeSingle, selectMany } from '@/supabase/supabase-helpers'
@@ -123,19 +122,6 @@ function engineReading(workspaceId: number, conn: EngineConnection): Promise<Eng
     return reading
 }
 
-export type AgentHealthResult = {
-    statuses: Record<string, AgentStatus | 'unconfigured'>
-    // In-flight agent-to-agent calls (call_agent). source/target are Supabase ids.
-    links: AgentLink[]
-    // The Boxes the caller reaches right now: the board drops one it still draws that is not listed,
-    // its access having been taken away since it loaded.
-    spaceIds: string[]
-    // What the machine has left (the engine's sample), whether its host sees it saturated while the
-    // engine does not answer, and otherwise what stopped it (a backup, an update, a restart) and when
-    // it comes back. Absent when the board has no coworker to read.
-    machine?: { resources: MachineResources | null; saturated: boolean; transition: MachineTransitionView | null }
-}
-
 // For a busy agent, resolve who triggered its current run: the running run pins
 // the active session, whose `originAgentId` (engine id) is the caller. null when
 // the run was user/schedule-initiated (no origin) or nothing is running.
@@ -204,7 +190,7 @@ export async function checkAllAgentsHealth(actor: Actor): Promise<AgentHealthRes
         if (!agent.engine_agent_id || statuses[agent.id] !== 'working') return []
         const originEngineId = reading?.callers.get(agent.engine_agent_id)
         const source = originEngineId ? engineToSupabase.get(originEngineId) : undefined
-        return source && source !== agent.id ? [{ source, target: agent.id } satisfies AgentLink] : []
+        return source && source !== agent.id ? [{ source, target: agent.id } satisfies AgentCallLink] : []
     })
 
     return { statuses, links, spaceIds, machine }

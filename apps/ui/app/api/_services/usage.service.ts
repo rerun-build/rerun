@@ -5,7 +5,7 @@ import { getWorkspaceConnection } from '@/app/api/_services/workspace-engine.ser
 import { EngineRequestError, listUsageRuns } from '@/lib/engine/client'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectAll } from '@/supabase/supabase-helpers'
-import type { AgentKind, UsageRun, UsageRunsQuery } from '@rerun/contracts'
+import type { AgentKind, UsageRunsQuery, WorkspaceUsageRun } from '@rerun/contracts'
 
 const USAGE_AGENT_COLUMNS = ['id', 'name', 'kind', 'engine_agent_id'] as const
 
@@ -19,10 +19,6 @@ export class UsageNotSupportedError extends Error {
 
 export type UsageCoworker = { id: string; name: string; kind: AgentKind }
 export type UsagePerson = { id: string; name: string | null; avatarUrl: string | null }
-
-// A run read by the hub: `coworkerId` is the coworker's id in the app, and so is `starterId` when
-// another coworker started it.
-export type WorkspaceUsageRun = Omit<UsageRun, 'agentId'> & { coworkerId: string }
 
 export type WorkspaceUsage = { runs: WorkspaceUsageRun[]; coworkers: UsageCoworker[]; people: UsagePerson[]; truncated: boolean }
 

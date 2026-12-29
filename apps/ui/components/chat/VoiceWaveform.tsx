@@ -1,6 +1,7 @@
 'use client'
 
 import { cn } from '@/lib/utils'
+import { useElementSize } from '@rerun/ui/primitives'
 import { useTheme } from 'next-themes'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
@@ -26,19 +27,11 @@ const UNPLAYED_ALPHA_SCALE = 0.3
 /** The waveform of a recorded voice message, doubling as its progress bar. */
 export function VoiceWaveform({ peaks, progress = 0, barWidth = 3, barGap = 1, barRadius = 1.5, minBarHeight = 4, height = 32, className }: VoiceWaveformProps) {
     const canvasRef = useRef<HTMLCanvasElement>(null)
-    const [width, setWidth] = useState(0)
+    const { width } = useElementSize(canvasRef)
     // Sampling the inherited colour is what makes the bars follow a text-* class, and re-sampling
     // it on a theme change is what makes them follow light / dark.
     const [barColor, setBarColor] = useState('')
     const { resolvedTheme } = useTheme()
-
-    useEffect(() => {
-        const canvas = canvasRef.current
-        if (!canvas) return
-        const observer = new ResizeObserver(([entry]) => setWidth(entry.contentRect.width))
-        observer.observe(canvas)
-        return () => observer.disconnect()
-    }, [])
 
     useEffect(() => {
         const canvas = canvasRef.current

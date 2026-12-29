@@ -94,6 +94,26 @@ export function moveQueued<T extends { id: string }>(queue: readonly T[], id: st
     return next
 }
 
+/** The queue with one more message: last in line, or first when it has to leave next. */
+export function enqueueQueued<T>(queue: readonly T[], item: T, front = false): T[] {
+    return front ? [item, ...queue] : [...queue, item]
+}
+
+/** The queue with `id` first in line. Unchanged when it is no longer there. */
+export function promoteQueued<T extends { id: string }>(queue: T[], id: string): T[] {
+    const item = queue.find(entry => entry.id === id)
+    return item ? [item, ...queue.filter(entry => entry.id !== id)] : queue
+}
+
+/**
+ * The queue waiting behind `behindRunId`: once the first message has started its own run, the others
+ * wait behind that one, and a reload during it has to find them still waiting. The same array when
+ * they all do already.
+ */
+export function rebindQueue(queue: QueuedMessage[], behindRunId: string): QueuedMessage[] {
+    return queue.every(item => item.behindRunId === behindRunId) ? queue : queue.map(item => ({ ...item, behindRunId }))
+}
+
 /**
  * A queue found waiting once its run is over, as one draft for the composer: the words of each
  * message in order, every attachment under a single marker, and the first passage quoted.

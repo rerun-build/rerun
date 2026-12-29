@@ -2,11 +2,12 @@
 // generic types (Tile/Container/TileLink). The package only knows tiles & containers; all the
 // "agent" semantics live here.
 
+import type { AgentCallLink } from '@rerun/contracts'
 import { SPACE_COLOR, agentTileStyle, disabledAgentTileStyle, wearLook } from '@rerun/ui/iso-grid'
 import { englishKitTranslator, type KitTranslator } from '@rerun/ui/locale'
 import type { Container, Tile, TileCountdown, TileLink, TileResults, TileStyle } from '@rerun/ui/iso-grid'
 import type { WorkspaceAccess } from '@/hooks/useWorkspaceAccess'
-import { type AgentLink, type IsoAgent, type SessionEntry, type SpacePublic } from './types'
+import { type IsoAgent, type SessionEntry, type SpacePublic } from './types'
 import { isPlaced } from './iso'
 
 // A tile = a 2×2 agent, styled by its status. Unplaced agents are not draggable. A switched-off
@@ -59,7 +60,7 @@ export function containerFromSpace(s: SpacePublic, t: KitTranslator = englishKit
 
 // "Live" links: real calls (liveLinks) + sessions in progress (working + origin). The package
 // dedupes and filters absent/unplaced tiles, so they can simply be concatenated.
-export function linksFromSessions(sessions: SessionEntry[], live: AgentLink[]): TileLink[] {
+export function linksFromSessions(sessions: SessionEntry[], live: AgentCallLink[]): TileLink[] {
     const out: TileLink[] = []
     for (const l of live) out.push({ source: l.source, target: l.target })
     for (const s of sessions) if (s.status === 'working' && s.originAgentId) out.push({ source: s.originAgentId, target: s.agentId })

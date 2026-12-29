@@ -1,12 +1,11 @@
 import type { OrganizationCredit } from '@/ee/services/organization-credit.service'
 import type { OrganizationDomain } from '@/ee/services/organization-domains.service'
-import type { EmailDomainProblem } from '@rerun/contracts'
+import type { EmailDomainProblem, WorkspaceRoleEntry } from '@rerun/contracts'
 import type { OrganizationEmailDomain } from '@/ee/services/organization-email-domain.service'
 import type { DomainProblem } from '@/ee/lib/organizations/domain-state'
 import type { OrganizationTeam } from '@/ee/services/organization-team.service'
 import type { OrganizationWorkspaceDetail, OrganizationWorkspaceSummary } from '@/ee/services/organization-workspaces.service'
 import type { MemberEntry, InviteEntry } from '@/app/api/_services/members.service'
-import type { WorkspaceRoleEntry } from '@/app/api/_services/roles.service'
 
 import { consoleStatusOf, type ConsoleDomain, type ConsoleEmailDomain, type ConsoleInvitation, type ConsoleMachine, type ConsolePerson, type ConsoleWorkspace, type OrganizationRole } from './types'
 import type { MachinePerformance } from './MachineSection'

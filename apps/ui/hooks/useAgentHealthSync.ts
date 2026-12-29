@@ -1,6 +1,5 @@
 'use client'
 
-import type { AgentHealthResult } from '@/app/api/_services/gateway.service'
 import { reloadUnreadAgentContexts } from '@/hooks/useAgentContext'
 import { useLastInteraction } from '@/hooks/useLastInteraction'
 import { useVisibleInterval } from '@/hooks/useVisibleInterval'
@@ -8,7 +7,7 @@ import { isIdle } from '@/lib/notifications/presence'
 import { translated } from '@/lib/i18n/toast-text'
 import { useBoardStore } from '@/stores/board.store'
 import { useMachineHealthStore } from '@/stores/machine-health.store'
-import { settleMachineTransition } from '@rerun/contracts'
+import { settleMachineTransition, type AgentHealthResult } from '@rerun/contracts'
 import { useCallback, useRef } from 'react'
 import { toast } from 'sonner'
 

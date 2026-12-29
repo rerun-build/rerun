@@ -1,11 +1,11 @@
 import 'server-only'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import type { Database } from '@/app/api/database.types'
-import { legacyRoleOf } from '@rerun/contracts'
+import { legacyRoleOf, type WorkspaceRoleEntry } from '@rerun/contracts'
 
 import type { BoxScope, WorkspaceRole } from '@/app/api/_auth/ownership'
 import { INVITE_TTL_MS, inviteMember, isLastAdmin, listMembersAndInvites, removeMember, revokeInvitation, setMemberRole, type InviteResult, type InviteEntry, type InviteScope, type MemberEntry } from '@/app/api/_services/members.service'
-import { adminEditor, assignMemberRoleAs, listWorkspaceRoles, resolveWorkspaceRole, type WorkspaceRoleEntry } from '@/app/api/_services/roles.service'
+import { adminEditor, assignMemberRoleAs, listWorkspaceRoles, resolveWorkspaceRole } from '@/app/api/_services/roles.service'
 import { roleLabelOf } from '@/lib/auth/role-permissions'
 import { requireOrganizationWorkspace, type OrganizationContext } from '@/ee/services/organization-context.service'
 import { toBoxScope } from '@/app/api/_auth/box-scope'

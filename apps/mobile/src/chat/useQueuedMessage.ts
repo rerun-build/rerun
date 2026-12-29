@@ -1,4 +1,4 @@
-import { moveQueued, parseQueue, type QueuedMessage } from '@rerun/contracts'
+import { enqueueQueued, moveQueued, parseQueue, promoteQueued, rebindQueue, type QueuedMessage } from '@rerun/contracts'
 import { randomUUID } from 'expo-crypto'
 import { Directory, File, Paths } from 'expo-file-system'
 import { useCallback, useEffect, useRef, useState } from 'react'
@@ -66,7 +66,7 @@ export function useQueuedMessage(key: string) {
     const enqueue = useCallback(
         (text: string, behindRunId: string | null) => {
             const item: QueuedMessage = { id: randomUUID(), text, createdAt: Date.now(), behindRunId }
-            update(queue => [...queue, item])
+            update(queue => enqueueQueued(queue, item))
         },
         [update]
     )
@@ -86,23 +86,11 @@ export function useQueuedMessage(key: string) {
     // The send ended without a run: the message never left the line.
     const stayed = useCallback(() => markLeaving(null), [markLeaving])
 
-    const promote = useCallback(
-        (id: string) =>
-            update(queue => {
-                const item = queue.find(entry => entry.id === id)
-                return item ? [item, ...queue.filter(entry => entry.id !== id)] : queue
-            }),
-        [update]
-    )
+    const promote = useCallback((id: string) => update(queue => promoteQueued(queue, id)), [update])
 
     const move = useCallback((id: string, toId: string) => update(queue => moveQueued(queue, id, toId)), [update])
 
-    // Once the first message has started its own run, the others wait behind that one.
-    const rebind = useCallback(
-        (behindRunId: string) =>
-            update(queue => (queue.every(item => item.behindRunId === behindRunId) ? queue : queue.map(item => ({ ...item, behindRunId })))),
-        [update]
-    )
+    const rebind = useCallback((behindRunId: string) => update(queue => rebindQueue(queue, behindRunId)), [update])
 
     // The message on its way is not on the strip any more: clearing what waits leaves it to its send.
     const clear = useCallback(() => update(queue => queue.filter(item => item.id === leavingRef.current)), [update])

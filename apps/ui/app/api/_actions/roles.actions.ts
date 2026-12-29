@@ -1,8 +1,9 @@
 'use server'
 
+import type { WorkspaceRoleEntry } from '@rerun/contracts'
 import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
 import { requirePermission } from '@/app/api/_auth/permissions'
-import { assignMemberRole, createRole, deleteRole, listWorkspaceRoles, renameRole, resetRole, setRolePermissions, type WorkspaceRoleEntry } from '@/app/api/_services/roles.service'
+import { assignMemberRole, createRole, deleteRole, listWorkspaceRoles, renameRole, resetRole, setRolePermissions } from '@/app/api/_services/roles.service'
 import { failureOf } from '@/lib/i18n/action-error'
 
 import type { ActionResult } from './space.actions'

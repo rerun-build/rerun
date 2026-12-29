@@ -1,12 +1,12 @@
 import 'server-only'
 
-import { readPermissionKeys, ROLE_NAME_MAX, type OrganizationRoleTemplate, type OrganizationRoleTemplateInput, type OrganizationRoleReach, type WorkspaceFeatures } from '@rerun/contracts'
+import { readPermissionKeys, ROLE_NAME_MAX, type OrganizationRoleTemplate, type OrganizationRoleTemplateInput, type OrganizationRoleReach, type WorkspaceFeatures, type WorkspaceRoleEntry } from '@rerun/contracts'
 
 import { AuthorizationError } from '@/app/api/_auth/errors'
 import { selectWorkspaceMembers } from '@/app/api/_auth/workspace-members'
 import type { Database } from '@/app/api/database.types'
 import { recordAudit } from '@/app/api/_services/audit.service'
-import { announceRoleChanges, listWorkspaceRoles, type WorkspaceRoleEntry } from '@/app/api/_services/roles.service'
+import { announceRoleChanges, listWorkspaceRoles } from '@/app/api/_services/roles.service'
 import { roleLabelOf } from '@/lib/auth/role-permissions'
 import { batchesOf } from '@/ee/lib/organizations/batches'
 import { AppError } from '@/lib/i18n/action-error'

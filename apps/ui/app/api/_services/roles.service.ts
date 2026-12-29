@@ -1,6 +1,6 @@
 import 'server-only'
 
-import { PERMISSION_KEYS, ROLE_NAME_MAX, DEFAULT_ROLE_KEYS, DEFAULT_ROLE_PERMISSIONS, grantsWithin, isDefaultRoleKey, legacyRoleOf, readPermissionKeys, rolePermissions, type DefaultRoleKey, type PermissionKey, type WorkspaceRoleKind } from '@rerun/contracts'
+import { PERMISSION_KEYS, ROLE_NAME_MAX, DEFAULT_ROLE_KEYS, DEFAULT_ROLE_PERMISSIONS, grantsWithin, isDefaultRoleKey, legacyRoleOf, readPermissionKeys, rolePermissions, type DefaultRoleKey, type PermissionKey, type WorkspaceRoleEntry, type WorkspaceRoleKind } from '@rerun/contracts'
 import type { SupabaseClient } from '@supabase/supabase-js'
 
 import { contextPermissions, type WorkspaceContext } from '@/app/api/_auth/ownership'
@@ -19,8 +19,6 @@ type RoleUpdate = Database['public']['Tables']['workspace_roles']['Update']
 type MemberUpdate = Database['public']['Tables']['workspace_members']['Update']
 
 export const ROLE_COLUMNS = ['id', 'kind', 'default_key', 'name', 'permissions', 'template_id', 'created_at'] as const
-
-export type WorkspaceRoleEntry = { id: string; kind: WorkspaceRoleKind; defaultKey: DefaultRoleKey | null; name: string | null; permissions: PermissionKey[]; templateId: string | null }
 
 type RoleRow = { id: string; kind: string; default_key: string | null; name: string | null; permissions: string[]; template_id: string | null; created_at: string }
 

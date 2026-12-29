@@ -34,6 +34,10 @@ export const usageRunSchema = z.object({
 })
 export type UsageRun = z.infer<typeof usageRunSchema>
 
+// A run read by the hub: `coworkerId` is the coworker's id in the app, and so is `starterId` when
+// another coworker started it.
+export type WorkspaceUsageRun = Omit<UsageRun, 'agentId'> & { coworkerId: string }
+
 export const USAGE_RUNS_LIMIT = 20_000
 
 export const usageRunsResponseSchema = z.object({ runs: z.array(usageRunSchema), truncated: z.boolean() })

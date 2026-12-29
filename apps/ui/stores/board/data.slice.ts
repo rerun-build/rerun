@@ -1,9 +1,10 @@
+import type { AgentCallLink } from '@rerun/contracts'
 import { findIdleSessionsAction } from '@/app/api/_actions/session.actions'
 import { sitsInABox } from '@/lib/agents/in-box'
 import type { SpaceGrant } from '@/lib/board/box-access'
 import { fetchLiveSessions, sweepZombieSessions } from '@/lib/board/live-sessions'
 import type { AgentSchedule } from '@/lib/board/next-runs'
-import { BOARD_AGENT_COLUMNS, SWITCHED_OFF_BY_HAND, agentFromRow, computeAgentStatus, type AgentLink, type IsoAgent, type SessionEntry, type SpacePublic } from '@/lib/board/types'
+import { BOARD_AGENT_COLUMNS, SWITCHED_OFF_BY_HAND, agentFromRow, computeAgentStatus, type IsoAgent, type SessionEntry, type SpacePublic } from '@/lib/board/types'
 import { selectMany } from '@/supabase/supabase-helpers'
 import { lookSaveIsPending } from './agent-writes.slice'
 import { boardDb, type BoardSlice } from './shared'
@@ -14,7 +15,7 @@ export type BoardDataSlice = {
     agents: IsoAgent[]
     spaces: SpacePublic[]
     sessions: SessionEntry[]
-    liveLinks: AgentLink[]
+    liveLinks: AgentCallLink[]
     agentOnlineMap: Record<string, boolean>
     agentEngineBusyMap: Record<string, boolean>
     agentSchedules: AgentSchedule[]
@@ -26,7 +27,7 @@ export type BoardDataSlice = {
     hydrated: boolean
 
     hydrate: (workspaceId: number) => Promise<void>
-    setLiveLinks: (links: AgentLink[]) => void
+    setLiveLinks: (links: AgentCallLink[]) => void
     setAgentOnline: (agentId: string, online: boolean) => void
     setAgentEngineBusy: (agentId: string, busy: boolean) => void
     setAgentSchedules: (schedules: AgentSchedule[]) => void
@@ -58,7 +59,7 @@ export const boardDataInitialState = {
     agents: [] as IsoAgent[],
     spaces: [] as SpacePublic[],
     sessions: [] as SessionEntry[],
-    liveLinks: [] as AgentLink[],
+    liveLinks: [] as AgentCallLink[],
     agentOnlineMap: {} as Record<string, boolean>,
     agentEngineBusyMap: {} as Record<string, boolean>,
     agentSchedules: [] as AgentSchedule[],

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { nanoid } from 'nanoid'
-import { moveQueued, parseQueue, type QueuedMessage } from '@/lib/chat/queued-message'
+import { enqueueQueued, moveQueued, parseQueue, promoteQueued, rebindQueue, type QueuedMessage } from '@rerun/contracts'
 
 function getStorageKey(uid: string) {
     return `composer-queued-${uid}`
@@ -81,7 +81,7 @@ export function useQueuedMessage(uid: string) {
     const enqueue = useCallback(
         (text: string, behindRunId: string | null, options?: { front?: boolean }) => {
             const item: QueuedMessage = { id: nanoid(8), text, createdAt: Date.now(), behindRunId }
-            update(queue => (options?.front ? [item, ...queue] : [...queue, item]))
+            update(queue => enqueueQueued(queue, item, options?.front))
         },
         [update]
     )
@@ -115,24 +115,11 @@ export function useQueuedMessage(uid: string) {
     // The send ended without a run: the message never left the line.
     const stayed = useCallback(() => markLeaving(null), [markLeaving])
 
-    const promote = useCallback(
-        (id: string) =>
-            update(queue => {
-                const item = queue.find(entry => entry.id === id)
-                return item ? [item, ...queue.filter(entry => entry.id !== id)] : queue
-            }),
-        [update]
-    )
+    const promote = useCallback((id: string) => update(queue => promoteQueued(queue, id)), [update])
 
     const move = useCallback((id: string, toId: string) => update(queue => moveQueued(queue, id, toId)), [update])
 
-    // The queue waits behind each run in turn: once the first message has started its own, the others
-    // wait behind that one, and a reload during it has to find them still waiting.
-    const rebind = useCallback(
-        (behindRunId: string) =>
-            update(queue => (queue.every(item => item.behindRunId === behindRunId) ? queue : queue.map(item => ({ ...item, behindRunId })))),
-        [update]
-    )
+    const rebind = useCallback((behindRunId: string) => update(queue => rebindQueue(queue, behindRunId)), [update])
 
     // The message on its way is not on the strip any more: clearing what waits leaves it to its send.
     const clear = useCallback(() => update(queue => queue.filter(item => item.id === leavingRef.current)), [update])

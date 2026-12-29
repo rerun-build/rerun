@@ -2,9 +2,10 @@
 
 import { dayAndMonth, formatNumber } from '@rerun/i18n/format'
 import { MOTION } from '@rerun/ui/motion'
+import { useElementSize } from '@rerun/ui/primitives'
 import { AnimatePresence, motion } from 'motion/react'
 import { useLocale, useTranslations } from 'next-intl'
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 
 import { BrandLogo } from '@/components/brand/BrandLogo'
 import { useBrand } from '@/components/brand/BrandProvider'
@@ -117,26 +118,14 @@ function Actions({ stats, signUpHref, offersMonth, homeHref, stacked }: { stats:
     )
 }
 
-function useBox() {
-    const ref = useRef<HTMLDivElement>(null)
-    const [box, setBox] = useState({ width: 0, height: 0 })
-    useLayoutEffect(() => {
-        const node = ref.current
-        if (!node) return
-        const observer = new ResizeObserver(([entry]) => setBox({ width: entry.contentRect.width, height: entry.contentRect.height }))
-        observer.observe(node)
-        return () => observer.disconnect()
-    }, [])
-    return { ref, box }
-}
-
 // Bars on top, a tap on the left third goes back, anywhere else goes on, and it plays on its own
 // unless a card is pinned (a capture).
 function StoryPlayer({ stats, pinned, className }: { stats: CoworkerShareStats; pinned: CoworkerShareCardId | null; className?: string }) {
     const t = useTranslations('coworkerShare')
     const cards = cardsOf(stats)
     const [index, setIndex] = useState(() => Math.max(0, pinned ? cards.indexOf(pinned) : 0))
-    const { ref, box } = useBox()
+    const ref = useRef<HTMLDivElement>(null)
+    const box = useElementSize(ref)
     const height = Math.min(box.height, (box.width * 16) / 9)
     const width = (height * 9) / 16
     const go = useCallback((step: number) => setIndex(current => (current + step + cards.length) % cards.length), [cards.length])

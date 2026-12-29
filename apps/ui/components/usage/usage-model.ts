@@ -1,6 +1,5 @@
-import type { RunStarterKind } from '@rerun/contracts'
+import type { RunStarterKind, WorkspaceUsageRun } from '@rerun/contracts'
 import { startOfDay } from '@rerun/ui/foreman'
-import type { WorkspaceUsageRun } from '@/app/api/_services/usage.service'
 import { csvCell } from '@/lib/csv'
 import { isSubscriptionProvider } from '@/lib/engine/subscription-providers'
 

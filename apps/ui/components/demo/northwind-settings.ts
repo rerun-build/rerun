@@ -11,6 +11,8 @@ import {
     type MemberProfile,
     type StoragePlace,
     type WebhookEventType,
+    type WorkspaceRoleEntry,
+    type WorkspaceUsageRun,
 } from '@rerun/contracts'
 
 import { getAccountDeletionStatusAction, getSignInMethodsAction } from '@/app/api/_actions/account.actions'
@@ -40,8 +42,6 @@ import {
     type WebhookView,
 } from '@/app/api/_actions/webhooks.actions'
 import { getWorkspaceDeletionStatusAction, updateWorkspaceAction } from '@/app/api/_actions/workspace.actions'
-import type { WorkspaceRoleEntry } from '@/app/api/_services/roles.service'
-import type { WorkspaceUsageRun } from '@/app/api/_services/usage.service'
 import { graphWindow, streaks, type AccountYearView, type ActivityDay } from '@/lib/account/year'
 import { answering, type DemoBackend } from '@/lib/demo/backend'
 import { browserMcpAccountUrl } from '@/lib/mcp/connect'
