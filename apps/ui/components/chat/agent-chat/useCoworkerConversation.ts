@@ -7,9 +7,10 @@ import { cancelRunAction, getRunAction } from '@/app/api/_actions/agent.actions'
 import { cancelSessionRunsAction, finalizeSessionAction } from '@/app/api/_actions/session.actions'
 import type { ConversationHandle } from '@/components/ai-elements/conversation'
 import type { ChatComposerHandle } from '@/components/chat/ChatComposer'
-import type { ModelSelection } from '@/hooks/useAgentModel'
+import { draftConversationId, type ModelSelection } from '@/hooks/useAgentModel'
 import type { ThreadFeed } from '@/hooks/useAgentThreads'
 import { useEngineConversation, type EngineConversationTransport } from '@/hooks/useEngineConversation'
+import { reReadAgentsChangedBy } from '@/hooks/useAgentContext'
 import { useGeneralWindow } from '@/hooks/useGeneralWindow'
 import { refreshWorkspaceConnections } from '@/hooks/useWorkspaceConnections'
 import { fetchSessionPage, fetchSessionTail } from '@/lib/chat/session-snapshot'
@@ -188,8 +189,9 @@ export function useCoworkerConversation({ uid, active, agentId, sessionId, sessi
             } else if (teammateRun) callbacks.current.queue.enqueue(text, behindRunId)
             else composerRef.current?.restore(text)
         },
-        onFinish: ({ isDisconnect, isError }) => {
+        onFinish: ({ message, isDisconnect, isError }) => {
             if (!isDisconnect && !isError) void refreshWorkspaceConnections()
+            reReadAgentsChangedBy(message.parts, { agentId, conversationId: sessionIdRef.current ?? draftConversationId(uid) })
             // An installation ends with the agent calling install_complete, which only the engine
             // knows about: re-read it rather than infer the end of the setup from the transcript.
             callbacks.current.onRunFinished?.()

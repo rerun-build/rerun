@@ -97,6 +97,12 @@ export function adoptDraftModel(agentId: string, draftId: string, sessionId: str
     if (draft.model && !getSnapshot(agentId, sessionId).model) setSelection(agentId, draft, sessionId)
 }
 
+// The agent switched its own model: the conversation's pick, sent with every message and read before
+// the agent's model, gives way, unless someone picked again since `carried` was read.
+export function dropModelPick(agentId: string, conversationId: string | undefined, carried: ModelSelection) {
+    if (carried.model && getSnapshot(agentId, conversationId) === carried) setSelection(agentId, EMPTY, conversationId)
+}
+
 export function forgetDraftModel(agentId: string, draftId: string) {
     if (getSnapshot(agentId, draftId).model) setSelection(agentId, EMPTY, draftId)
 }

@@ -11,7 +11,7 @@ vi.mock('@/app/api/_actions/agent.actions', () => ({ getAgentContextAction: mock
 
 const pinned = (model: string) => ({ model: { connectionId: 'claude-1', model, effort: null, resolvedConnectionId: 'claude-1', resolvedModel: model, smartRouting: false, ownRoutes: null, loaded: true }, setup: null })
 
-const toolPart = (toolName: string, input: unknown, state = 'output-available') => ({ type: 'dynamic-tool', toolName, toolCallId: `call-${toolName}`, state, input, output: {} })
+const toolPart = (toolName: string, input: unknown, state = 'output-available', output: unknown = {}) => ({ type: 'dynamic-tool', toolName, toolCallId: `call-${toolName}`, state, input, output })
 
 let roots: Root[] = []
 
@@ -88,5 +88,57 @@ describe('reReadAgentsChangedBy', () => {
         await settle()
 
         expect(mocks.getAgentContextAction).not.toHaveBeenCalled()
+    })
+
+    // RER-1828: asked in its chat, the coworker switches its own model, and its pill follows.
+    it('shows the model the agent of the chat switched itself to, and not a switch the hub refused', async () => {
+        mocks.getAgentContextAction.mockResolvedValue(pinned('claude-sonnet-5-5'))
+        const modelOfScout = await showModelOf('scout')
+        const { reReadAgentsChangedBy } = await import('@/hooks/useAgentContext')
+
+        mocks.getAgentContextAction.mockClear()
+        await act(async () => reReadAgentsChangedBy([toolPart('set_own_model', { model: 'grok-4.7' }, 'output-available', { error: 'No AI connection of this workspace runs "grok-4.7"' })], { agentId: 'scout' }))
+        await act(async () => reReadAgentsChangedBy([toolPart('set_own_model', { model: 'gemini-4-neon' })]))
+        await settle()
+        expect(mocks.getAgentContextAction).not.toHaveBeenCalled()
+
+        mocks.getAgentContextAction.mockResolvedValue(pinned('gemini-4-neon'))
+        await act(async () => reReadAgentsChangedBy([toolPart('set_own_model', { model: 'gemini-4-neon' }, 'output-available', { runsOn: { model: 'gemini-4-neon' } })], { agentId: 'scout' }))
+        await settle()
+        expect(modelOfScout()).toBe('gemini-4-neon')
+
+        mocks.getAgentContextAction.mockResolvedValue(pinned('gemini-4-pro'))
+        await act(async () => reReadAgentsChangedBy([toolPart('tool_call', { tool: 'set_own_model', arguments: { model: 'gemini-4-pro' } }, 'output-available', { runsOn: { model: 'gemini-4-pro' } })], { agentId: 'scout' }))
+        await settle()
+        expect(modelOfScout()).toBe('gemini-4-pro')
+    })
+
+    // The conversation's pick goes with every message and outweighs the agent's own model.
+    it('lets the pick of the conversation give way to the model the agent switched to, never to a refused switch', async () => {
+        mocks.getAgentContextAction.mockResolvedValue(pinned('claude-sonnet-5-5'))
+        const modelOfScout = await showModelOf('scout')
+        const { reReadAgentsChangedBy } = await import('@/hooks/useAgentContext')
+        const { readAgentModel, useAgentModel } = await import('@/hooks/useAgentModel')
+        let select: (next: { connectionId?: string; model?: string }) => void = () => {}
+        function Composer() {
+            select = useAgentModel('scout', 's1').select
+            return null
+        }
+        const root = createRoot(document.createElement('div'))
+        roots.push(root)
+        await act(async () => root.render(createElement(Composer)))
+        const carried = { connectionId: 'claude-1', model: 'claude-haiku-5-5' }
+        act(() => select(carried))
+        const own = { agentId: 'scout', conversationId: 's1' }
+
+        await act(async () => reReadAgentsChangedBy([toolPart('set_own_model', { model: 'grok-4.7' }, 'output-available', { error: 'No AI connection of this workspace runs "grok-4.7"' })], own))
+        await settle()
+        expect(readAgentModel('scout', 's1')).toBe(carried)
+
+        mocks.getAgentContextAction.mockResolvedValue(pinned('gemini-4-neon'))
+        await act(async () => reReadAgentsChangedBy([toolPart('tool_call', { tool: 'mcp__rerun__set_own_model', arguments: { model: 'gemini-4-neon' } }, 'output-available', { runsOn: { model: 'gemini-4-neon' } })], own))
+        await settle()
+        expect(modelOfScout()).toBe('gemini-4-neon')
+        expect(readAgentModel('scout', 's1')).toEqual({})
     })
 })

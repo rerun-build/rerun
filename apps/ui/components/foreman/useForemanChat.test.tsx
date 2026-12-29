@@ -77,7 +77,7 @@ describe('useForemanChat re-reading the coworkers a turn changed', () => {
     ])('re-reads them when the turn %s', async (_, how) => {
         await mountChat()
         act(() => mocks.onFinish!({ message: { parts: [UPDATE] }, isAbort: false, isDisconnect: false, isError: false, ...how }))
-        expect(mocks.reReadAgentsChangedBy).toHaveBeenCalledWith([UPDATE])
+        expect(mocks.reReadAgentsChangedBy).toHaveBeenCalledWith([UPDATE], { agentId: 'foreman' })
         // Its turn may have written or deleted its own skills (RER-986).
         expect(mocks.invalidateAgentSkillSummaries).toHaveBeenCalledWith('foreman')
     })
@@ -96,7 +96,7 @@ describe('useForemanChat re-reading the coworkers a turn changed', () => {
         await mountChat()
         act(() => useForemanStore.getState().setEngineRunId('run-1'))
         expect(await mocks.reconnect!()!.fetchMessages()).toEqual(messages)
-        expect(mocks.reReadAgentsChangedBy).toHaveBeenCalledWith([UPDATE, answer])
+        expect(mocks.reReadAgentsChangedBy).toHaveBeenCalledWith([UPDATE, answer], { agentId: 'foreman' })
         expect(mocks.invalidateAgentSkillSummaries).toHaveBeenCalledWith('foreman')
     })
 })

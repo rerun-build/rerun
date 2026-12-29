@@ -134,7 +134,7 @@ export function useForemanChat({ onRefused, simpleView = false }: ForemanChatOpt
                 fetchMessages: async () => {
                     const transcript = await readHistoryOrNothing()
                     const turn = transcript.slice(transcript.findLastIndex(message => message.role === 'user') + 1)
-                    reReadAgentsChangedBy(turn.flatMap(message => message.parts))
+                    reReadAgentsChangedBy(turn.flatMap(message => message.parts), { agentId: FOREMAN_AGENT_ID })
                     invalidateAgentSkillSummaries(FOREMAN_AGENT_ID)
                     return stillOnScreen(conversationId) ? transcript : []
                 },
@@ -156,7 +156,7 @@ export function useForemanChat({ onRefused, simpleView = false }: ForemanChatOpt
         },
         onFinish: ({ message, isAbort, isDisconnect, isError }) => {
             if (!isDisconnect && !isError) void refreshWorkspaceConnections()
-            reReadAgentsChangedBy(message.parts)
+            reReadAgentsChangedBy(message.parts, { agentId: FOREMAN_AGENT_ID })
             invalidateAgentSkillSummaries(FOREMAN_AGENT_ID)
             if (isAbort || isDisconnect || isError) return
             // It just took the name they gave it: every label that names it follows.
