@@ -6,7 +6,7 @@ import { antigravitySignInFinishInputSchema, antigravitySignInStartSchema } from
 import { microsoftSignInPollInputSchema, microsoftSignInStartInputSchema, microsoftSignInStartSchema, microsoftSignInStatusSchema } from './microsoft.js'
 import { agentKeysListSchema, createCoworkerSchema, createdCoworkerSchema, updateAgentKeysSchema, updateCoworkerSchema } from './agent.js'
 import { accountDeletionStatusSchema, appSessionSchema, backupCodeRequestSchema, deleteAccountRequestSchema, emailCodePreparedSchema, emailCodeRequestSchema, passkeyAloneSignInRequestSchema, passkeyOptionsSchema, passkeySignInRequestSchema, phoneCodeRequestSchema, phoneCodeSentSchema, phoneSignInRequestSchema, raisedSessionSchema, signInRefusalSchema } from './app-auth.js'
-import { agentViewSchema, boardAgentSchema, boxSchema, coworkerEmailViewSchema, workspaceSummarySchema } from './board.js'
+import { agentViewSchema, boardAgentSchema, boxSchema, coworkerEmailLevelPatchSchema, coworkerEmailViewSchema, workspaceSummarySchema } from './board.js'
 import { coworkerAddressAvailabilitySchema, coworkerAddressQuerySchema } from './coworker-address.js'
 import { clientConfigSchema } from './client.js'
 import { machineHealthViewSchema, machineSaturationViewSchema } from './health.js'
@@ -321,6 +321,10 @@ export const mobileApi = {
     createCoworkerCopyLink: hubEndpoint({ method: 'POST', path: '/api/v1/agents/{id}/copy', body: agentShareLinkRequestSchema, response: agentShareLinkSchema, errors: { 403: hubErrorSchema, 404: hubErrorSchema } }),
     // The coworker's own email address, the Chief of Staff's under `foreman`: null when the install sends no mail.
     getAgentEmail: hubEndpoint({ method: 'GET', path: '/api/v1/agents/{id}/email', response: coworkerEmailViewSchema }),
+    // What a mail to it may do, and a fresh address in place of its own, by whoever manages it: 403 for
+    // anyone else, 404 for a coworker without an address.
+    updateAgentEmailLevel: hubEndpoint({ method: 'PATCH', path: '/api/v1/agents/{id}/email', body: coworkerEmailLevelPatchSchema, response: coworkerEmailViewSchema, errors: { 403: hubErrorSchema, 404: hubErrorSchema } }),
+    newAgentEmailAddress: hubEndpoint({ method: 'POST', path: '/api/v1/agents/{id}/email/address', response: coworkerEmailViewSchema, errors: { 403: hubErrorSchema, 404: hubErrorSchema } }),
     listAgentFiles: hubEndpoint({ method: 'GET', path: '/api/v1/agents/{id}/files', response: coworkerFilesSchema }),
     // The first rows of a table the coworker keeps, or of the Box database with `scope: 'shared'`: 404 for a table it does not have.
     readAgentTable: hubEndpoint({ method: 'GET', path: '/api/v1/agents/{id}/tables/{table}', query: coworkerTableQuerySchema, response: coworkerTableSchema, errors: { 404: hubErrorSchema } }),

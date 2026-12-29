@@ -98,7 +98,7 @@ function Hero({ profile }: { profile: CoworkerProfile }) {
             )}
             <RenamableName name={profile.name} canRename={!profile.lock.locked} onRename={profile.rename} />
             <StateLine profile={profile} />
-            {profile.email ? <CoworkerEmailLine address={profile.email} /> : null}
+            {profile.email?.address ? <CoworkerEmailLine agentId={profile.agentId} email={{ ...profile.email, address: profile.email.address }} /> : null}
         </View>
     )
 }

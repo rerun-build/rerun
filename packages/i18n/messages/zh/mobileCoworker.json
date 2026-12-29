@@ -30,7 +30,29 @@
         "appearance": "更改外观",
         "copyEmail": "复制地址 {address}",
         "emailCopied": "地址已复制",
-        "emailKept": "重命名后保持不变"
+        "openEmail": "{address} 的邮件设置"
+    },
+    "email": {
+        "title": "邮箱",
+        "failed": "无法保存",
+        "offForWorkspace": "整个工作区已关闭",
+        "newAddress": "新地址",
+        "newAddressConfirm": "旧地址将停止使用。",
+        "change": "更换",
+        "level": {
+            "open": {
+                "title": "开放",
+                "description": "成员和名单内地址。自行处理。"
+            },
+            "strict": {
+                "title": "严格",
+                "description": "仅限名单内地址。行动前先询问。"
+            },
+            "off": {
+                "title": "关闭",
+                "description": "不接收邮件。"
+            }
+        }
     },
     "apps": {
         "title": "应用",

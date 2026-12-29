@@ -30,7 +30,29 @@
         "appearance": "Schimbați aspectul",
         "copyEmail": "Copiază adresa {address}",
         "emailCopied": "Adresă copiată",
-        "emailKept": "Se păstrează după redenumire"
+        "openEmail": "Setări de e-mail pentru {address}"
+    },
+    "email": {
+        "title": "E-mail",
+        "failed": "Nu s-a putut salva",
+        "offForWorkspace": "Dezactivat pentru tot spațiul de lucru",
+        "newAddress": "Adresă nouă",
+        "newAddressConfirm": "Vechea adresă nu va mai funcționa.",
+        "change": "Schimbați",
+        "level": {
+            "open": {
+                "title": "Deschis",
+                "description": "Membri și adrese din listă. Acționează singur."
+            },
+            "strict": {
+                "title": "Strict",
+                "description": "Doar adrese din listă. Întreabă înainte să acționeze."
+            },
+            "off": {
+                "title": "Dezactivat",
+                "description": "Nu primește e-mailuri."
+            }
+        }
     },
     "apps": {
         "title": "Aplicații",

@@ -30,7 +30,29 @@
         "appearance": "Cambia aspetto",
         "copyEmail": "Copia l'indirizzo {address}",
         "emailCopied": "Indirizzo copiato",
-        "emailKept": "Resta dopo la rinomina"
+        "openEmail": "Impostazioni email di {address}"
+    },
+    "email": {
+        "title": "Email",
+        "failed": "Salvataggio non riuscito",
+        "offForWorkspace": "Disattivato per tutto il workspace",
+        "newAddress": "Nuovo indirizzo",
+        "newAddressConfirm": "Il vecchio indirizzo smette di funzionare.",
+        "change": "Cambia",
+        "level": {
+            "open": {
+                "title": "Aperto",
+                "description": "Membri e indirizzi in elenco. Agisce da solo."
+            },
+            "strict": {
+                "title": "Rigido",
+                "description": "Solo indirizzi in elenco. Chiede prima di agire."
+            },
+            "off": {
+                "title": "Disattivato",
+                "description": "Non riceve email."
+            }
+        }
     },
     "apps": {
         "title": "App",

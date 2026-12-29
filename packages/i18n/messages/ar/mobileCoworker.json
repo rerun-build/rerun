@@ -30,7 +30,29 @@
         "appearance": "تغيير المظهر",
         "copyEmail": "نسخ العنوان {address}",
         "emailCopied": "تم نسخ العنوان",
-        "emailKept": "محفوظ بعد إعادة التسمية"
+        "openEmail": "إعدادات البريد للعنوان {address}"
+    },
+    "email": {
+        "title": "البريد الإلكتروني",
+        "failed": "تعذر الحفظ",
+        "offForWorkspace": "متوقف لمساحة العمل بأكملها",
+        "newAddress": "عنوان جديد",
+        "newAddressConfirm": "سيتوقف العنوان القديم عن العمل.",
+        "change": "تغيير",
+        "level": {
+            "open": {
+                "title": "مفتوح",
+                "description": "الأعضاء وعناوين القائمة. يتصرف من تلقاء نفسه."
+            },
+            "strict": {
+                "title": "صارم",
+                "description": "عناوين القائمة فقط. يسأل قبل التصرف."
+            },
+            "off": {
+                "title": "متوقف",
+                "description": "لا يستقبل أي بريد."
+            }
+        }
     },
     "apps": {
         "title": "التطبيقات",

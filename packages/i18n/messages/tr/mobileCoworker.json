@@ -30,7 +30,29 @@
         "appearance": "Görünümü değiştir",
         "copyEmail": "{address} adresini kopyala",
         "emailCopied": "Adres kopyalandı",
-        "emailKept": "Yeniden adlandırınca korunur"
+        "openEmail": "{address} için e-posta ayarları"
+    },
+    "email": {
+        "title": "E-posta",
+        "failed": "Kaydedilemedi",
+        "offForWorkspace": "Tüm çalışma alanında kapalı",
+        "newAddress": "Yeni adres",
+        "newAddressConfirm": "Eski adres artık çalışmaz.",
+        "change": "Değiştir",
+        "level": {
+            "open": {
+                "title": "Açık",
+                "description": "Üyeler ve listedeki adresler. Kendi başına hareket eder."
+            },
+            "strict": {
+                "title": "Sıkı",
+                "description": "Yalnızca listedeki adresler. Harekete geçmeden sorar."
+            },
+            "off": {
+                "title": "Kapalı",
+                "description": "E-posta almaz."
+            }
+        }
     },
     "apps": {
         "title": "Uygulamalar",

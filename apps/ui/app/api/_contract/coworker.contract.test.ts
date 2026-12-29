@@ -150,13 +150,43 @@ describe('a coworker in the mobile app', () => {
                 const given = (await expectContract(mobileApi.getAgentEmail, await callRoute(GET, mobileApi.getAgentEmail, { params: { id: SCOUT } }))) as CoworkerEmailView
                 expect(given.address).toMatch(/^scout\.[a-z2-9]{4}@rerun\.email$/)
                 Object.assign(state.rows.agents.find(row => (row as { id: string }).id === SCOUT)!, { email_local_part: 'scout.k7f2' })
-                expect(await expectContract(mobileApi.getAgentEmail, await callRoute(GET, mobileApi.getAgentEmail, { params: { id: SCOUT }, client: OLD_IOS }))).toEqual({ address: 'scout.k7f2@rerun.email' })
+                expect(await expectContract(mobileApi.getAgentEmail, await callRoute(GET, mobileApi.getAgentEmail, { params: { id: SCOUT }, client: OLD_IOS }))).toEqual({ address: 'scout.k7f2@rerun.email', level: 'open', workspaceReceives: true, canManage: true })
                 await expectContract(mobileApi.getAgentEmail, await callRoute(GET, mobileApi.getAgentEmail, { params: { id: STRANGER } }), 404)
                 vi.stubEnv('COWORKER_EMAIL_DOMAIN', '')
                 expect(await expectContract(mobileApi.getAgentEmail, await callRoute(GET, mobileApi.getAgentEmail, { params: { id: SCOUT } }))).toEqual({ address: null })
             } finally {
                 vi.unstubAllEnvs()
             }
+        })
+
+        it('sets what a mail to it may do, and gives it a fresh address in place of its own', async () => {
+            const { PATCH } = await import('@/app/api/v1/agents/[id]/email/route')
+            const { POST } = await import('@/app/api/v1/agents/[id]/email/address/route')
+            vi.stubEnv('COWORKER_EMAIL_DOMAIN', 'rerun.email')
+            try {
+                Object.assign(state.rows.agents.find(row => (row as { id: string }).id === SCOUT)!, { email_local_part: 'scout.k7f2' })
+                await expectContract(mobileApi.updateAgentEmailLevel, await callRoute(PATCH, mobileApi.updateAgentEmailLevel, { params: { id: SCOUT }, body: { level: 'strict' } }))
+                expect(state.db?.writes('agents')).toContainEqual(expect.objectContaining({ method: 'update', payload: { email_level: 'strict' } }))
+                await expectContract(mobileApi.updateAgentEmailLevel, await callRoute(PATCH, mobileApi.updateAgentEmailLevel, { params: { id: SCOUT }, body: { level: 'loud' as 'off' } }), 400)
+
+                await expectContract(mobileApi.newAgentEmailAddress, await callRoute(POST, mobileApi.newAgentEmailAddress, { params: { id: SCOUT } }))
+                const drawn = state.db?.writes('agents').map(write => (write.payload as { email_local_part?: string } | undefined)?.email_local_part).find(Boolean)
+                expect(drawn).toMatch(/^scout\.[a-z2-9]{4}$/)
+                expect(drawn).not.toBe('scout.k7f2')
+                expect(state.db?.writes('retired_coworker_addresses')).toContainEqual(expect.objectContaining({ payload: expect.objectContaining({ local_part: 'scout.k7f2', workspace_id: 7 }) }))
+                await expectContract(mobileApi.newAgentEmailAddress, await callRoute(POST, mobileApi.newAgentEmailAddress, { params: { id: STRANGER } }), 404)
+            } finally {
+                vi.unstubAllEnvs()
+            }
+        })
+
+        it('refuses the level and a new address to a member who only uses its Box', async () => {
+            state.ctx = contractContext(state.db as FakeSupabase, { role: 'member', boxScope: 'all' })
+            const { PATCH } = await import('@/app/api/v1/agents/[id]/email/route')
+            const { POST } = await import('@/app/api/v1/agents/[id]/email/address/route')
+            await expectContract(mobileApi.updateAgentEmailLevel, await callRoute(PATCH, mobileApi.updateAgentEmailLevel, { params: { id: SCOUT }, body: { level: 'off' } }), 403)
+            await expectContract(mobileApi.newAgentEmailAddress, await callRoute(POST, mobileApi.newAgentEmailAddress, { params: { id: SCOUT } }), 403)
+            expect(state.db?.writes('agents')).toEqual([])
         })
 
         it('refuses a body that changes nothing, a colour that is not a hex, or a material it does not know', async () => {

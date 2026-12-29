@@ -30,7 +30,29 @@
         "appearance": "Cambiar apariencia",
         "copyEmail": "Copiar la dirección {address}",
         "emailCopied": "Dirección copiada",
-        "emailKept": "Se mantiene tras renombrar"
+        "openEmail": "Ajustes de correo de {address}"
+    },
+    "email": {
+        "title": "Email",
+        "failed": "No se pudo guardar",
+        "offForWorkspace": "Desactivado en todo el workspace",
+        "newAddress": "Nueva dirección",
+        "newAddressConfirm": "La dirección anterior dejará de funcionar.",
+        "change": "Cambiar",
+        "level": {
+            "open": {
+                "title": "Abierto",
+                "description": "Miembros y direcciones de la lista. Actúa solo."
+            },
+            "strict": {
+                "title": "Estricto",
+                "description": "Solo direcciones de la lista. Pregunta antes de actuar."
+            },
+            "off": {
+                "title": "Desactivado",
+                "description": "No recibe correo."
+            }
+        }
     },
     "apps": {
         "title": "Apps",

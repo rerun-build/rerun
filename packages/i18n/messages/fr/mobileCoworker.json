@@ -30,7 +30,29 @@
         "appearance": "Modifier l’apparence",
         "copyEmail": "Copier l’adresse {address}",
         "emailCopied": "Adresse copiée",
-        "emailKept": "Conservée après un renommage"
+        "openEmail": "Réglages e-mail de {address}"
+    },
+    "email": {
+        "title": "E-mail",
+        "failed": "Échec de l’enregistrement",
+        "offForWorkspace": "Désactivé pour tout le workspace",
+        "newAddress": "Nouvelle adresse",
+        "newAddressConfirm": "L’ancienne adresse cessera de fonctionner.",
+        "change": "Changer",
+        "level": {
+            "open": {
+                "title": "Ouvert",
+                "description": "Membres et adresses listées. Agit seul."
+            },
+            "strict": {
+                "title": "Strict",
+                "description": "Adresses listées uniquement. Demande avant d’agir."
+            },
+            "off": {
+                "title": "Désactivé",
+                "description": "Ne reçoit aucun e-mail."
+            }
+        }
     },
     "apps": {
         "title": "Apps",

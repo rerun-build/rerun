@@ -30,7 +30,29 @@
         "appearance": "Uiterlijk wijzigen",
         "copyEmail": "Adres {address} kopiëren",
         "emailCopied": "Adres gekopieerd",
-        "emailKept": "Blijft na hernoemen"
+        "openEmail": "E-mailinstellingen voor {address}"
+    },
+    "email": {
+        "title": "E-mail",
+        "failed": "Opslaan mislukt",
+        "offForWorkspace": "Uit voor de hele workspace",
+        "newAddress": "Nieuw adres",
+        "newAddressConfirm": "Het oude adres werkt dan niet meer.",
+        "change": "Wijzigen",
+        "level": {
+            "open": {
+                "title": "Open",
+                "description": "Leden en adressen in de lijst. Handelt zelf."
+            },
+            "strict": {
+                "title": "Streng",
+                "description": "Alleen adressen in de lijst. Vraagt eerst."
+            },
+            "off": {
+                "title": "Uit",
+                "description": "Ontvangt geen mail."
+            }
+        }
     },
     "apps": {
         "title": "Apps",

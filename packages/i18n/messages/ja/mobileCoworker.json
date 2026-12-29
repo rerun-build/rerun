@@ -30,7 +30,29 @@
         "appearance": "外観を変更",
         "copyEmail": "アドレス{address}をコピー",
         "emailCopied": "アドレスをコピーしました",
-        "emailKept": "名前変更後も維持"
+        "openEmail": "{address}のメール設定"
+    },
+    "email": {
+        "title": "メール",
+        "failed": "保存できませんでした",
+        "offForWorkspace": "ワークスペース全体でオフ",
+        "newAddress": "新しいアドレス",
+        "newAddressConfirm": "以前のアドレスは使えなくなります。",
+        "change": "変更",
+        "level": {
+            "open": {
+                "title": "オープン",
+                "description": "メンバーとリストのアドレス。自分で対応します。"
+            },
+            "strict": {
+                "title": "厳格",
+                "description": "リストのアドレスのみ。対応前に確認します。"
+            },
+            "off": {
+                "title": "オフ",
+                "description": "メールを受信しません。"
+            }
+        }
     },
     "apps": {
         "title": "アプリ",

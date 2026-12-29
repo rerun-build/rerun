@@ -30,7 +30,29 @@
         "appearance": "Change appearance",
         "copyEmail": "Copy the address {address}",
         "emailCopied": "Address copied",
-        "emailKept": "Kept after a rename"
+        "openEmail": "Mail settings for {address}"
+    },
+    "email": {
+        "title": "Email",
+        "failed": "Couldn't save",
+        "offForWorkspace": "Off for the whole workspace",
+        "newAddress": "New address",
+        "newAddressConfirm": "The old address stops working.",
+        "change": "Change",
+        "level": {
+            "open": {
+                "title": "Open",
+                "description": "Members and listed addresses. Acts on its own."
+            },
+            "strict": {
+                "title": "Strict",
+                "description": "Listed addresses only. Asks before acting."
+            },
+            "off": {
+                "title": "Off",
+                "description": "Receives no mail."
+            }
+        }
     },
     "apps": {
         "title": "Apps",

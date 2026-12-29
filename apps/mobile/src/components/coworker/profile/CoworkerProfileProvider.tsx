@@ -1,4 +1,4 @@
-import { FOREMAN_AGENT_ID, type AgentView, type Box } from '@rerun/contracts'
+import { FOREMAN_AGENT_ID, type AgentView, type Box, type CoworkerEmailView } from '@rerun/contracts'
 import { router, useFocusEffect } from 'expo-router'
 import { useCallback, useRef, useState, type ReactNode } from 'react'
 import { Alert } from 'react-native'
@@ -33,7 +33,7 @@ export function CoworkerProfileProvider({ agentId, nameParam, from, onBack, chil
     const [boxes, setBoxes] = useState<Box[]>(kept.boxes ?? [])
     // The board the chat came from knows its name while the hub, or a machine that is down, does not answer.
     const [name, setName] = useState(() => kept.view?.agent.name || nameParam || (me ? (cachedBoard(me.workspace.id).read()?.agents.find(agent => agent.id === agentId)?.name ?? '') : ''))
-    const [email, setEmail] = useState<string | null>(null)
+    const [email, setEmail] = useState<CoworkerEmailView | null>(null)
     const accessToken = session?.access_token
     const workspaceId = me?.workspace.id
     const caller = accessToken && workspaceId ? { accessToken, workspaceId } : null

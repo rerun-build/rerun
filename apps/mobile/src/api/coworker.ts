@@ -1,4 +1,4 @@
-import { mobileApi, type CoworkerFiles, type CoworkerTable, type CoworkerLook, type InstalledServiceView, type MentionMember, type RoutineDetail, type RoutineKind, type RoutineRun, type RoutineView, type SkillSummary, type UpdateRoutineInput } from '@rerun/contracts'
+import { mobileApi, type CoworkerEmailView, type CoworkerFiles, type CoworkerMailLevel, type CoworkerTable, type CoworkerLook, type InstalledServiceView, type MentionMember, type RoutineDetail, type RoutineKind, type RoutineRun, type RoutineView, type SkillSummary, type UpdateRoutineInput } from '@rerun/contracts'
 
 import { hub, type Caller } from '@/api/client'
 
@@ -24,8 +24,17 @@ export async function clearCoworkerErrors(caller: Caller, agentId: string): Prom
     await hub(mobileApi.clearCoworkerErrors, { ...caller, params: { id: agentId } })
 }
 
-export async function fetchCoworkerEmail(caller: Caller, agentId: string): Promise<string | null> {
-    return (await hub(mobileApi.getAgentEmail, { ...caller, params: { id: agentId } })).address
+export async function fetchCoworkerEmail(caller: Caller, agentId: string): Promise<CoworkerEmailView> {
+    return hub(mobileApi.getAgentEmail, { ...caller, params: { id: agentId } })
+}
+
+export async function setCoworkerMailLevel(caller: Caller, agentId: string, level: CoworkerMailLevel): Promise<CoworkerEmailView> {
+    return hub(mobileApi.updateAgentEmailLevel, { ...caller, params: { id: agentId }, body: { level } })
+}
+
+// A fresh address in place of the coworker's: the old one reaches nobody from then on.
+export async function renewCoworkerEmail(caller: Caller, agentId: string): Promise<CoworkerEmailView> {
+    return hub(mobileApi.newAgentEmailAddress, { ...caller, params: { id: agentId } })
 }
 
 export async function fetchCoworkerFiles(caller: Caller, agentId: string): Promise<CoworkerFiles> {

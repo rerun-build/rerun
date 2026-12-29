@@ -30,7 +30,29 @@
         "appearance": "Đổi diện mạo",
         "copyEmail": "Sao chép địa chỉ {address}",
         "emailCopied": "Đã sao chép địa chỉ",
-        "emailKept": "Giữ nguyên sau khi đổi tên"
+        "openEmail": "Cài đặt thư cho {address}"
+    },
+    "email": {
+        "title": "Email",
+        "failed": "Không lưu được",
+        "offForWorkspace": "Đang tắt cho cả workspace",
+        "newAddress": "Địa chỉ mới",
+        "newAddressConfirm": "Địa chỉ cũ sẽ ngừng hoạt động.",
+        "change": "Đổi",
+        "level": {
+            "open": {
+                "title": "Mở",
+                "description": "Thành viên và địa chỉ trong danh sách. Tự hành động."
+            },
+            "strict": {
+                "title": "Nghiêm ngặt",
+                "description": "Chỉ địa chỉ trong danh sách. Hỏi trước khi làm."
+            },
+            "off": {
+                "title": "Tắt",
+                "description": "Không nhận thư."
+            }
+        }
     },
     "apps": {
         "title": "Ứng dụng",

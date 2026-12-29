@@ -30,7 +30,29 @@
         "appearance": "Aussehen ändern",
         "copyEmail": "Adresse {address} kopieren",
         "emailCopied": "Adresse kopiert",
-        "emailKept": "Bleibt nach Umbenennung"
+        "openEmail": "E-Mail-Einstellungen für {address}"
+    },
+    "email": {
+        "title": "E-Mail",
+        "failed": "Speichern fehlgeschlagen",
+        "offForWorkspace": "Für den ganzen Workspace aus",
+        "newAddress": "Neue Adresse",
+        "newAddressConfirm": "Alte Adresse geht dann nicht mehr.",
+        "change": "Ändern",
+        "level": {
+            "open": {
+                "title": "Offen",
+                "description": "Mitglieder und gelistete Adressen. Handelt selbst."
+            },
+            "strict": {
+                "title": "Streng",
+                "description": "Nur gelistete Adressen. Fragt, bevor er handelt."
+            },
+            "off": {
+                "title": "Aus",
+                "description": "Empfängt keine E-Mails."
+            }
+        }
     },
     "apps": {
         "title": "Apps",

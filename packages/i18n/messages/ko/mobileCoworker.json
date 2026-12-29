@@ -30,7 +30,29 @@
         "appearance": "외형 변경",
         "copyEmail": "{address} 주소 복사",
         "emailCopied": "주소를 복사했어요",
-        "emailKept": "이름을 바꿔도 유지돼요"
+        "openEmail": "{address} 메일 설정"
+    },
+    "email": {
+        "title": "이메일",
+        "failed": "저장하지 못했어요",
+        "offForWorkspace": "워크스페이스 전체에서 꺼짐",
+        "newAddress": "새 주소",
+        "newAddressConfirm": "이전 주소는 더 이상 작동하지 않아요.",
+        "change": "변경",
+        "level": {
+            "open": {
+                "title": "개방",
+                "description": "멤버와 목록의 주소. 알아서 처리해요."
+            },
+            "strict": {
+                "title": "엄격",
+                "description": "목록의 주소만. 처리 전에 물어봐요."
+            },
+            "off": {
+                "title": "끔",
+                "description": "메일을 받지 않아요."
+            }
+        }
     },
     "apps": {
         "title": "앱",

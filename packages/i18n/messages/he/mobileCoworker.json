@@ -30,7 +30,29 @@
         "appearance": "שינוי מראה",
         "copyEmail": "העתקת הכתובת {address}",
         "emailCopied": "הכתובת הועתקה",
-        "emailKept": "נשמרת אחרי שינוי שם"
+        "openEmail": "הגדרות דואר עבור {address}"
+    },
+    "email": {
+        "title": "אימייל",
+        "failed": "השמירה נכשלה",
+        "offForWorkspace": "כבוי לכל סביבת העבודה",
+        "newAddress": "כתובת חדשה",
+        "newAddressConfirm": "הכתובת הישנה תפסיק לפעול.",
+        "change": "לשנות",
+        "level": {
+            "open": {
+                "title": "פתוח",
+                "description": "חברים וכתובות ברשימה. פועל בעצמו."
+            },
+            "strict": {
+                "title": "קפדני",
+                "description": "רק כתובות ברשימה. שואל לפני שפועל."
+            },
+            "off": {
+                "title": "כבוי",
+                "description": "לא מקבל דואר."
+            }
+        }
     },
     "apps": {
         "title": "אפליקציות",

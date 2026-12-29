@@ -1,7 +1,7 @@
 import { createContext, useContext, type ReactNode, type RefObject } from 'react'
 
 import type { ManageLock } from '@/auth/access'
-import type { AgentView } from '@rerun/contracts'
+import type { AgentView, CoworkerEmailView } from '@rerun/contracts'
 
 export type CoworkerProfile = {
     agentId: string
@@ -10,7 +10,7 @@ export type CoworkerProfile = {
     view: AgentView | null
     switchedOff: boolean
     boxName: string | null
-    email: string | null
+    email: CoworkerEmailView | null
     // Whether the caller can change the coworker, and why not when they cannot.
     lock: ManageLock
     // Deleting asks a permission of its own.

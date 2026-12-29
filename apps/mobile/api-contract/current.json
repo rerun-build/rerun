@@ -4351,6 +4351,20 @@
                                         "address": {
                                             "nullable": true,
                                             "type": "string"
+                                        },
+                                        "canManage": {
+                                            "type": "boolean"
+                                        },
+                                        "level": {
+                                            "enum": [
+                                                "open",
+                                                "strict",
+                                                "off"
+                                            ],
+                                            "type": "string"
+                                        },
+                                        "workspaceReceives": {
+                                            "type": "boolean"
                                         }
                                     },
                                     "required": [
@@ -4374,6 +4388,223 @@
                     }
                 },
                 "x-mobile-api": "getAgentEmail"
+            },
+            "patch": {
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "level": {
+                                        "enum": [
+                                            "open",
+                                            "strict",
+                                            "off"
+                                        ],
+                                        "type": "string"
+                                    }
+                                },
+                                "required": [
+                                    "level"
+                                ],
+                                "type": "object"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "address": {
+                                            "nullable": true,
+                                            "type": "string"
+                                        },
+                                        "canManage": {
+                                            "type": "boolean"
+                                        },
+                                        "level": {
+                                            "enum": [
+                                                "open",
+                                                "strict",
+                                                "off"
+                                            ],
+                                            "type": "string"
+                                        },
+                                        "workspaceReceives": {
+                                            "type": "boolean"
+                                        }
+                                    },
+                                    "required": [
+                                        "address"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": {},
+                                    "properties": {
+                                        "error": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "error"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "A failure the app tells apart"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": {},
+                                    "properties": {
+                                        "error": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "error"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "A failure the app tells apart"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "updateAgentEmailLevel"
+            }
+        },
+        "/api/v1/agents/{id}/email/address": {
+            "post": {
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "address": {
+                                            "nullable": true,
+                                            "type": "string"
+                                        },
+                                        "canManage": {
+                                            "type": "boolean"
+                                        },
+                                        "level": {
+                                            "enum": [
+                                                "open",
+                                                "strict",
+                                                "off"
+                                            ],
+                                            "type": "string"
+                                        },
+                                        "workspaceReceives": {
+                                            "type": "boolean"
+                                        }
+                                    },
+                                    "required": [
+                                        "address"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": {},
+                                    "properties": {
+                                        "error": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "error"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "A failure the app tells apart"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": {},
+                                    "properties": {
+                                        "error": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "error"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "A failure the app tells apart"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "newAgentEmailAddress"
             }
         },
         "/api/v1/agents/{id}/files": {

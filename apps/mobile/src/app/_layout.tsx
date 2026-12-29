@@ -150,6 +150,7 @@ function App() {
                                             <Stack.Screen name="search" options={{ animation: 'fade' }} />
                                             <Stack.Screen name="coworker/[id]/(tabs)" />
                                             <Stack.Screen name="coworker/[id]/table" options={sheetOptions(scheme, [0.6, 1])} />
+                                            <Stack.Screen name="coworker/[id]/email" options={sheetOptions(scheme, 'fitToContents')} />
                                             <Stack.Screen name="coworker/[id]/apps" options={{ animation: 'none' }} />
                                             <Stack.Screen name="coworker/[id]/catalog" />
                                             <Stack.Screen name="vault/index" />

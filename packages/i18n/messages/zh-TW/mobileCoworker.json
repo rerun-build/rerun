@@ -30,7 +30,29 @@
         "appearance": "變更外觀",
         "copyEmail": "複製地址 {address}",
         "emailCopied": "已複製地址",
-        "emailKept": "重新命名後維持不變"
+        "openEmail": "{address} 的郵件設定"
+    },
+    "email": {
+        "title": "電子郵件",
+        "failed": "無法儲存",
+        "offForWorkspace": "整個工作區已關閉",
+        "newAddress": "新地址",
+        "newAddressConfirm": "舊地址將停止運作。",
+        "change": "變更",
+        "level": {
+            "open": {
+                "title": "開放",
+                "description": "成員和清單中的地址。自行處理。"
+            },
+            "strict": {
+                "title": "嚴格",
+                "description": "僅限清單中的地址。行動前先詢問。"
+            },
+            "off": {
+                "title": "關閉",
+                "description": "不接收郵件。"
+            }
+        }
     },
     "apps": {
         "title": "App",
