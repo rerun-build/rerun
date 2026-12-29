@@ -35,7 +35,7 @@ import { callTimingMiddleware } from './call/call-timing.js'
 import { newId } from '../lib/ids.js'
 import { heldToolsOf } from '../tools/tool-search.js'
 import { starterOf } from './run-starter.js'
-import { runsReadOnly, type PartialResult, type RunTrigger, type SkillProposalNotice } from './context.js'
+import { readsOnlyFor, runsReadOnly, type PartialResult, type RunTrigger, type SkillProposalNotice } from './context.js'
 import { workOomKills } from './resources/monitor.js'
 import { streamedTurn } from './streamed-turn.js'
 import { toolLoopGuard } from './tool-loop.js'
@@ -108,7 +108,7 @@ function stillSignedOut(unstored: ProviderSwitch[], standing: ProviderSwitch | n
 }
 
 export async function runAgent(agent: LoadedAgent, sessionId: string, userText: string, override?: ModelOverride, writer?: UIMessageStreamWriter, runId?: string, trigger: RunTrigger = { source: 'chat' }, resume?: LimitResume): Promise<AgentRun> {
-    return runTurn(agent, sessionId, userText, override, writer, runId, trigger, undefined, resume)
+    return runTurn(readsOnlyFor(agent, trigger), sessionId, userText, override, writer, runId, trigger, undefined, resume)
 }
 
 // Smart routing picks the model of a conversation a person writes in, unless a model was asked for this

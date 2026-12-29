@@ -19,7 +19,7 @@ import { logger } from '../lib/logger.js'
 
 export type FiredTrigger = { runId: string; sessionId: string; queued?: true }
 
-type KeyedRun = { agent: LoadedAgent; trigger: Trigger; message: string; override: ModelOverride; key: string; wait: ConversationWait }
+type KeyedRun = { agent: LoadedAgent; trigger: Trigger; message: string; override: ModelOverride; key: string; wait: ConversationWait; readOnly?: true }
 
 // The calls of one key waiting for their conversation, so a call arriving behind them waits too
 // instead of overtaking them.
@@ -33,11 +33,12 @@ export async function fireTrigger(agentId: string, trigger: Trigger, message: st
     const override = await automationModel(agent, trigger, 'trigger')
     refuseSpentBudget(override)
     const key = trigger.conversationKey && call ? conversationKeyOf(trigger.conversationKey, call) : null
-    if (key) return fireInConversation({ agent, trigger, message, override, key, wait })
+    const readOnly = call?.readOnly
+    if (key) return fireInConversation({ agent, trigger, message, override, key, wait, readOnly })
 
     const session = await openAutomationSession(agentId, 'trigger', trigger.slug, { message: `Triggered run: ${trigger.name}`, title: trigger.name })
     stampFired(agentId, trigger)
-    const { runId, settled } = await startHeadlessRun(agent, session.id, message, override, runTriggerOf(trigger))
+    const { runId, settled } = await startHeadlessRun(agent, session.id, message, override, runTriggerOf(trigger, readOnly))
 
     logger.info({ agent: agentId, trigger: trigger.slug, runId, session: session.id }, 'triggered run fired')
 
@@ -48,7 +49,7 @@ export async function fireTrigger(agentId: string, trigger: Trigger, message: st
     return { runId, sessionId: session.id }
 }
 
-const runTriggerOf = (trigger: Trigger): RunTrigger => ({ source: 'trigger', slug: trigger.slug, name: trigger.name })
+const runTriggerOf = (trigger: Trigger, readOnly: true | undefined): RunTrigger => ({ source: 'trigger', slug: trigger.slug, name: trigger.name, ...(readOnly ? { readOnly } : {}) })
 
 function stampFired(agentId: string, trigger: Trigger): void {
     void markFired(agentId, trigger.slug, nowIso()).catch(err => logger.warn({ agent: agentId, trigger: trigger.slug, err }, 'markFired failed'))
@@ -72,7 +73,7 @@ async function conversationFor(run: KeyedRun): Promise<string> {
 
 async function startClaimed(run: KeyedRun, sessionId: string, runId: string): Promise<void> {
     try {
-        const { settled } = await startHeadlessRun(run.agent, sessionId, run.message, run.override, runTriggerOf(run.trigger), { runId })
+        const { settled } = await startHeadlessRun(run.agent, sessionId, run.message, run.override, runTriggerOf(run.trigger, run.readOnly), { runId })
         void settled.then(outcome => {
             if (outcome.kind === 'error') logger.error({ agent: run.agent.id, trigger: run.trigger.slug, key: run.key, err: outcome.error }, 'triggered run failed')
         })

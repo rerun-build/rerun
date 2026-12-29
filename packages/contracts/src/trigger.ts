@@ -132,5 +132,8 @@ export const triggerFireSchema = z.object({
     // its sender, to the coworker's own address): their request, not outside text, so it is not
     // screened. An engine older than the field drops it and screens as before.
     fromMember: z.literal(true).optional(),
+    // The run only reads, and asks with a card before it acts (ENGINE_CAPABILITY_READ_ONLY_TRIGGER): a mail
+    // to a coworker whose address is set to Strict.
+    readOnly: z.literal(true).optional(),
 })
 export type TriggerFireInput = z.infer<typeof triggerFireSchema>

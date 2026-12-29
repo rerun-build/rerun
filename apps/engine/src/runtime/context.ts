@@ -28,7 +28,8 @@ export type RunTrigger =
     // thread of a routine or a check-in someone answered in included (RER-1368). `oneOff`: a one-off
     // reminder, no check, which writes whatever it finds.
     | { source: 'schedule'; slug: string; name: string; inConversation?: boolean; oneOff?: true }
-    | { source: 'trigger'; slug: string; name: string }
+    // `readOnly`: the hub asked for a run that only reads and asks (a mail to an address set to Strict).
+    | { source: 'trigger'; slug: string; name: string; readOnly?: true }
     | { source: 'job'; computer: string; jobId: string }
     // A task the coworker sent another one with call_agent failed, or ended after the person answered it
     // (`call-end-wake.ts`): `coworker` is the engine id of the coworker it was sent to. `chain`: the chain
@@ -70,6 +71,10 @@ export const keepsSetupPrivate = (trigger: RunTrigger): boolean => (trigger.sour
 
 // A check-in only reads and suggests: its tools, its CLI sandbox and its end all follow from this.
 export const runsReadOnly = (trigger: RunTrigger): boolean => trigger.source === 'checkin'
+
+// A call the hub asked to only read (a mail to an address set to Strict) runs the coworker as a read-only
+// one: its apps only answer what reads, nothing is sent, published nor run, and it asks with a card first.
+export const readsOnlyFor = <A extends { config: { readOnly: boolean } }>(agent: A, trigger: RunTrigger): A => (trigger.source === 'trigger' && trigger.readOnly && !agent.config.readOnly ? { ...agent, config: { ...agent.config, readOnly: true } } : agent)
 
 // The routine a run carries out, by its name: the author its files are filed under.
 export const routineOf = (trigger: RunTrigger): string | undefined => (trigger.source === 'schedule' ? trigger.name : undefined)

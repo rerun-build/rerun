@@ -116,6 +116,13 @@ describe('buildTools', () => {
         for (const family of ['shell', 'sharedDb', 'schedule', 'trigger', 'hub', 'computer', 'callAgent', 'delegate', 'self']) for (const name of familyTools[family] ?? []) expect(names, name).not.toContain(name)
     })
 
+    // RER-1637: a mail to the Chief of Staff's address set to Strict runs it read-only.
+    it('leaves a read-only Chief of Staff the coworkers\' files and the brain to read, never to write', async () => {
+        const names = await namesOf(ctxWith({ kind: 'foreman', readOnly: true }))
+        expect(names).toEqual(expect.arrayContaining(['agent_files_read', 'agent_files_list', 'agent_files_search', 'brain_search']))
+        for (const name of ['agent_files_write', 'agent_files_edit', 'brain_write', 'brain_delete', 'brain_decide', 'fs_write']) expect(names, name).not.toContain(name)
+    })
+
     it('keeps of a read-only coworker\'s apps only the actions that read', async () => {
         state.mcpServer = 'gmail'
         state.mcpTools = { gmail_GMAIL_FETCH_EMAILS: { description: 'read' }, gmail_GMAIL_SEND_EMAIL: { description: 'send' }, gmail_list_labels: { description: 'list' }, gmail_frobnicate: { description: 'unknown' } }

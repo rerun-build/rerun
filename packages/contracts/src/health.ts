@@ -268,6 +268,11 @@ export const ENGINE_CAPABILITY_HELD_TRIGGER = 'triggers.hold'
 // write with a 400, so the hub tells the person to update the engine instead.
 export const ENGINE_CAPABILITY_TRIGGER_JWT = 'triggers.jwt'
 
+// `POST /agents/:id/triggers/:slug/fire` takes `readOnly`: the run it starts reads and asks, nothing
+// more (a mail to a coworker set to Strict). A hub never asks it of an older box: that box would run
+// the call with every tool.
+export const ENGINE_CAPABILITY_READ_ONLY_TRIGGER = 'triggers.read-only'
+
 // `POST /agents/:id/sessions/:sid/messages/:mid/fork` opens a new conversation of the coworker on a
 // copy of that message, without a run.
 export const ENGINE_CAPABILITY_MESSAGE_FORK = 'messages.fork'

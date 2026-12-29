@@ -135,6 +135,17 @@ describe('fireTrigger', () => {
         expect(state.markFired).toHaveBeenCalledOnce()
     })
 
+    it('carries a call asked to only read into its run, and no other', async () => {
+        const call = { token: 't', method: 'POST' as const, query: '', contentType: 'application/json', body: '{}', bodyBytes: 2, headers: {} }
+        await fireTrigger('on', hook, 'mail', { ...call, readOnly: true })
+        await fireTrigger('on', hook, 'mail', call)
+
+        expect(state.runs.map(r => r.trigger)).toEqual([
+            { source: 'trigger', slug: 'inbound', name: 'Inbound mail', readOnly: true },
+            { source: 'trigger', slug: 'inbound', name: 'Inbound mail' },
+        ])
+    })
+
     it('opens a trigger session, announces it and runs the given message', async () => {
         const started = await fireTrigger('on', hook, 'payload: {"id":1}')
 
@@ -207,6 +218,12 @@ describe('fireTrigger with a conversation key', () => {
             [first.sessionId, 'opened'],
             [first.sessionId, 'commented'],
         ])
+    })
+
+    it('keeps a call asked to only read read-only when it runs in its conversation', async () => {
+        await fireTrigger('on', issues, 'opened', { ...call(nextRepo(), 3), readOnly: true }, wait)
+
+        expect(state.runs[0]!.trigger).toMatchObject({ source: 'trigger', readOnly: true })
     })
 
     it('keeps the same number in another repository apart', async () => {

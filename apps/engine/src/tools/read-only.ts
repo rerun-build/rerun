@@ -6,8 +6,9 @@ import type { PooledMcp } from './mcp-pool.js'
 import type { McpTool } from './mcp.js'
 import { wordsOf } from './held-search.js'
 
-// The tools of the families a read-only agent keeps that write outside its own notes.
-const WRITING_TOOLS = ['fs_write', 'fs_edit', 'shared_write', 'shared_edit', 'download', 'brain_write', 'skill_share']
+// The tools of the families a read-only agent keeps that write outside its own notes. The `agent_files_`
+// and the last two `brain_` ones are the Chief of Staff's, read-only on a mail set to Strict.
+const WRITING_TOOLS = ['fs_write', 'fs_edit', 'shared_write', 'shared_edit', 'download', 'brain_write', 'skill_share', 'agent_files_write', 'agent_files_edit', 'brain_delete', 'brain_decide']
 
 // The verbs a tool of a connected app is named after when it only reads (GITHUB_LIST_COMMITS,
 // get_issue, searchMessages). The first verb of the name decides, so GMAIL_SEND_EMAIL, which has

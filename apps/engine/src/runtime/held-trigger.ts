@@ -44,9 +44,11 @@ function claimHold(agentId: string, slug: string, now = Date.now()): boolean {
     return true
 }
 
-type HeldPart = { type?: string; text?: string; providerOptions?: { rerun?: { held?: { slug?: unknown } } } }
+type HeldPart = { type?: string; text?: string; providerOptions?: { rerun?: { held?: { slug?: unknown; readOnly?: unknown } } } }
 
-export async function holdTrigger(agentId: string, trigger: Trigger, message: string, reason: HoldReason = 'injection'): Promise<{ sessionId: string | null }> {
+// `readOnly`: the call asked for a run that only reads (a mail to an address set to Strict), which the
+// run a person starts later keeps.
+export async function holdTrigger(agentId: string, trigger: Trigger, message: string, reason: HoldReason = 'injection', readOnly?: true): Promise<{ sessionId: string | null }> {
     const agent = await getAgent(agentId)
     if (!agent.config.enabled) throw agentDisabled()
     if (!claimHold(agentId, trigger.slug)) {
@@ -54,7 +56,7 @@ export async function holdTrigger(agentId: string, trigger: Trigger, message: st
         return { sessionId: null }
     }
     const session = await createSession(agentId, `trigger: ${trigger.slug}`, undefined, 'trigger')
-    await appendMessage(agentId, session.id, { role: 'user', content: [{ type: 'text', text: message, providerOptions: { rerun: { held: { slug: trigger.slug } } } }] })
+    await appendMessage(agentId, session.id, { role: 'user', content: [{ type: 'text', text: message, providerOptions: { rerun: { held: { slug: trigger.slug, ...(readOnly ? { readOnly } : {}) } } } }] })
     const toolCallId = `held-${newId()}`
     const alert = heldAlert(reason)
     await appendMessage(agentId, session.id, { role: 'assistant', content: [{ type: 'tool-call', toolCallId, toolName: 'notify_user', input: { kind: 'info', message: alert, [HELD_ALERT_FLAG]: true } }] })
@@ -69,7 +71,7 @@ export async function holdTrigger(agentId: string, trigger: Trigger, message: st
     return { sessionId: session.id }
 }
 
-type HeldMessage = { id: string; text: string; slug: string }
+type HeldMessage = { id: string; text: string; slug: string; readOnly?: true }
 
 function heldAmong(rows: MessageRow[]): HeldMessage | null {
     for (const row of rows) {
@@ -77,8 +79,9 @@ function heldAmong(rows: MessageRow[]): HeldMessage | null {
         const parts = JSON.parse(row.contentJson) as unknown
         if (!Array.isArray(parts)) continue
         for (const part of parts as HeldPart[]) {
-            const slug = part.providerOptions?.rerun?.held?.slug
-            if (part.type === 'text' && typeof part.text === 'string' && typeof slug === 'string') return { id: row.id, text: part.text, slug }
+            const held = part.providerOptions?.rerun?.held
+            const slug = held?.slug
+            if (part.type === 'text' && typeof part.text === 'string' && typeof slug === 'string') return { id: row.id, text: part.text, slug, ...(held?.readOnly === true ? { readOnly: true as const } : {}) }
         }
     }
     return null
@@ -118,7 +121,7 @@ export async function runHeldTrigger(agentId: string, sessionId: string): Promis
     refuseSpentBudget(override)
     const at = rows.findIndex(row => row.id === held.id)
     await truncateSessionFrom(agentId, sessionId, held.id)
-    const { runId } = await startHeadlessRun(agent, sessionId, held.text, override, { source: 'trigger', slug: trigger.slug, name: trigger.name }).catch(async err => {
+    const { runId } = await startHeadlessRun(agent, sessionId, held.text, override, { source: 'trigger', slug: trigger.slug, name: trigger.name, ...(held.readOnly ? { readOnly: true as const } : {}) }).catch(async err => {
         await holdAgain(agentId, sessionId, rows.slice(0, at), rows.slice(at)).catch(restoreErr => logger.error({ agent: agentId, session: sessionId, err: restoreErr }, 'held message not put back'))
         throw err
     })

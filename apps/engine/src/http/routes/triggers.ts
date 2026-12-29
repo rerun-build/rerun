@@ -115,7 +115,7 @@ triggerRoutes.post('/:slug/fire', async c => {
         const screened = unscreened ? null : await screenWithHub(agent, { kind: 'trigger', source: `trigger:${slug}`, content: callerText(call).slice(0, SCREEN_MAX_CHARS) })
         const holdReason = screened?.verdict === 'injection' ? 'injection' : (fire.hold ?? null)
         if (holdReason) {
-            const { sessionId } = await holdTrigger(agentId, trigger, message, holdReason)
+            const { sessionId } = await holdTrigger(agentId, trigger, message, holdReason, call.readOnly)
             // `verified` lets the hub give the ids to a caller that proved who it is.
             return c.json({ runId: null, sessionId, triggerSlug: slug, held: true, ...(verified ? { verified: true } : {}) }, 202)
         }
