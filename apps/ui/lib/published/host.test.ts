@@ -115,8 +115,15 @@ describe('a page under a pages domain', () => {
     it('reads the page and the pages domain off the host, nothing else', () => {
         expect(splitPagesHost('q1-report-k3m9.pages.acme-sites.com')).toEqual({ slug: 'q1-report-k3m9', parent: 'pages.acme-sites.com' })
         expect(splitPagesHost('Q1-Report-k3m9.Pages.Acme-Sites.com:443')).toEqual({ slug: 'q1-report-k3m9', parent: 'pages.acme-sites.com' })
-        expect(splitPagesHost('pages.acme-sites.com')).toBeNull()
-        expect(splitPagesHost('q1-report-k3m9.docs.acme-sites.com')).toBeNull()
         expect(splitPagesHost('a.pages.acme-sites.com')).toBeNull()
+        expect(splitPagesHost('app.acme-sites.com')).toBeNull()
+    })
+
+    it('reads a pages domain of any name, a bare domain included', () => {
+        expect(splitPagesHost('q1-report-k3m9.wow.senna.rocks')).toEqual({ slug: 'q1-report-k3m9', parent: 'wow.senna.rocks' })
+        expect(splitPagesHost('q1-report-k3m9.acme-pages.com')).toEqual({ slug: 'q1-report-k3m9', parent: 'acme-pages.com' })
+        expect(splitPagesHost('q1-report-k3m9.acme-pages.co.uk')).toEqual({ slug: 'q1-report-k3m9', parent: 'acme-pages.co.uk' })
+        expect(splitPagesHost('acme-pages.com')).toBeNull()
+        expect(splitPagesHost('localhost')).toBeNull()
     })
 })

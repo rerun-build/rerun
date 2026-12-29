@@ -166,8 +166,8 @@ async function readPagesHost(organizationId: string): Promise<string | null> {
     return data?.hostname ?? null
 }
 
-// A page asked on an organization's pages domain: `<slug>.pages.agency.com`. Only a name one label
-// under a proven pages domain is one.
+// A page asked on an organization's pages domain: `<slug>.pages.agency.com`, `<slug>.agency-pages.com`.
+// Only a name one label under a proven pages domain is one.
 export async function organizationOfPagesHost(hostname: string): Promise<{ organizationId: string; slug: string } | null> {
     const page = splitPagesHost(hostname)
     const organizationId = page && (await organizationsOfPagesHosts.get(page.parent))

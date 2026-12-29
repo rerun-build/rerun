@@ -16,8 +16,9 @@ import {
     type PublishedAccess,
     type PublishPolicy,
 } from '@/lib/published/access'
-import { extractPublishedSlug, PUBLISHED_SLUG_TOKEN_LENGTH, rendersAsPage, splitPagesHost, suffixedSlug } from '@/lib/published/host'
+import { extractPublishedSlug, PUBLISHED_SLUG_TOKEN_LENGTH, rendersAsPage, suffixedSlug } from '@/lib/published/host'
 import { pageOriginIn, publishHostsOf, type PublishHosts } from '@/lib/published/origin'
+import { organizationOfPagesHost } from '@rerun/cloud/organizations.server'
 import { pageOfDomainHost } from '@rerun/cloud/page-domains.server'
 import { SHARED_DATABASE, parseDataGrants } from '@/lib/published/data-grants'
 import { grantsForPage, publishedTables, type PageTableRequest } from '@/lib/published/page-tables'
@@ -455,7 +456,13 @@ async function publishedSlugOf(slugOrUrl: string): Promise<string> {
     const address = input.includes('://') ? input : /[./]/.test(input) ? `https://${input}` : null
     if (!address || !URL.canParse(address)) return address ? input : input.toLowerCase()
     const url = new URL(address)
-    return extractPublishedSlug(url.host) ?? splitPagesHost(url.host)?.slug ?? url.pathname.match(/^\/p\/([^/]+)/)?.[1] ?? (await pageOfDomainHost(url.hostname))?.slug ?? input
+    return (
+        extractPublishedSlug(url.host) ??
+        (await pageOfDomainHost(url.hostname))?.slug ??
+        (await organizationOfPagesHost(url.hostname))?.slug ??
+        url.pathname.match(/^\/p\/([^/]+)/)?.[1] ??
+        input
+    )
 }
 
 // The coworker reads this: it names the pages it may show, since its own list holds only the pages it

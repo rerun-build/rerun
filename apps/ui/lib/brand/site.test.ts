@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { RERUN_BRAND, type Brand } from '@rerun/contracts'
 
-const mocks = vi.hoisted(() => ({ host: null as string | null, forwarded: null as string | null, organizationOfHost: vi.fn(), loadPublished: vi.fn(), workspaceBrand: vi.fn(), pageOfDomainHost: vi.fn() }))
+const mocks = vi.hoisted(() => ({ host: null as string | null, forwarded: null as string | null, organizationOfHost: vi.fn(), loadPublished: vi.fn(), workspaceBrand: vi.fn(), pageOfDomainHost: vi.fn(), organizationOfPagesHost: vi.fn() }))
 vi.mock('@rerun/cloud/page-domains.server', () => ({ pageOfDomainHost: mocks.pageOfDomainHost, pageHostsOfWorkspace: async () => new Map() }))
 vi.mock('react', async importOriginal => ({ ...(await importOriginal<object>()), cache: (read: unknown) => read }))
 vi.mock('next/headers', () => ({
@@ -14,7 +14,7 @@ vi.mock('next/navigation', () => ({
 }))
 vi.mock('@/lib/app-url', () => ({ APP_URL: 'https://app.rerun.build' }))
 vi.mock('@rerun/cloud/organizations', () => ({ ORGANIZATIONS_ENABLED: true }))
-vi.mock('@rerun/cloud/organizations.server', () => ({ organizationOfHost: mocks.organizationOfHost, organizationOfPagesHost: async () => null }))
+vi.mock('@rerun/cloud/organizations.server', () => ({ organizationOfHost: mocks.organizationOfHost, organizationOfPagesHost: mocks.organizationOfPagesHost }))
 vi.mock('@/lib/published/gate', () => ({ loadPublished: mocks.loadPublished }))
 vi.mock('./workspace', () => ({ workspaceBrand: mocks.workspaceBrand }))
 
@@ -35,7 +35,11 @@ beforeEach(() => {
     mocks.organizationOfHost.mockReset().mockImplementation(async (address: { slug?: string; hostname?: string }) => (address.slug === 'nordlys' || address.hostname === 'app.nordlys.no' ? NORDLYS : address.slug === 'havre' ? HAVRE : null))
     mocks.loadPublished.mockReset().mockResolvedValue({ workspace_id: 7 })
     mocks.workspaceBrand.mockReset().mockResolvedValue(NORDLYS.brand)
-    mocks.pageOfDomainHost.mockReset().mockImplementation(async (hostname: string) => (hostname === 'portal.acme.com' ? { slug: 'portal-k3m9', workspaceId: 7 } : null))
+    mocks.pageOfDomainHost.mockReset().mockImplementation(async (hostname: string) => (['portal.acme.com', 'portal.sites.acme.com'].includes(hostname) ? { slug: 'portal-k3m9', workspaceId: 7 } : null))
+    mocks.organizationOfPagesHost.mockReset().mockImplementation(async (hostname: string) => {
+        const [slug, ...parent] = hostname.split('.')
+        return ['sites.acme.com', 'acme-pages.com'].includes(parent.join('.')) ? { organizationId: 'org-nordlys', slug } : null
+    })
     return () => vi.unstubAllEnvs()
 })
 
@@ -133,4 +137,22 @@ it('classifies a suspended organization as suspended, not as nobody', async () =
 it('classifies a domain a workspace pointed at one of its pages as that page, and as nothing else', async () => {
     expect(await hostSite('portal.acme.com')).toEqual({ kind: 'published', slug: 'portal-k3m9', ownDomain: true })
     expect(await hostSite('www.acme.com')).toEqual({ kind: 'unknown' })
+})
+
+it.each(['q1-k3m9.sites.acme.com', 'q1-k3m9.acme-pages.com'])('classifies %s as a page of its agency’s pages domain, a bare domain included', async host => {
+    expect(await hostSite(host)).toEqual({ kind: 'published', slug: 'q1-k3m9', organizationId: 'org-nordlys' })
+})
+
+it('classifies a page’s own domain under its agency’s pages domain as that page, not as one named after its first label', async () => {
+    expect(await hostSite('portal.sites.acme.com')).toEqual({ kind: 'published', slug: 'portal-k3m9', ownDomain: true })
+})
+
+it('classifies an organization’s app domain under another one’s bare pages domain as that app, not as a page', async () => {
+    mocks.organizationOfHost.mockImplementation(async (address: { hostname?: string }) => (address.hostname === 'portal.agency.com' ? NORDLYS : null))
+    mocks.organizationOfPagesHost.mockImplementation(async (hostname: string) => {
+        const [slug, ...parent] = hostname.split('.')
+        return parent.join('.') === 'agency.com' ? { organizationId: 'org-havre', slug } : null
+    })
+    expect(await hostSite('portal.agency.com')).toMatchObject({ kind: 'organization', organizationId: 'org-nordlys' })
+    expect(await hostSite('q1-k3m9.agency.com')).toEqual({ kind: 'published', slug: 'q1-k3m9', organizationId: 'org-havre' })
 })

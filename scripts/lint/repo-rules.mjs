@@ -101,7 +101,6 @@ export const FROZEN = {
         'apps/ui/lib/email/ics.ts',
         'apps/ui/lib/engine/parse-mcp-config.ts',
         'apps/ui/lib/mcp-oauth.ts',
-        'apps/ui/lib/published/host.ts',
         'apps/ui/lib/services/custom-mcp.ts',
         'apps/ui/lib/skills/reference-files.ts',
         'apps/ui/lib/templates/archives.ts',

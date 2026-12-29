@@ -192,6 +192,19 @@ describe('a published page asked off its own host', () => {
         expect((await proxy(request(`${SLUG}.sharedpage.space`, '/'))).headers.get('location')).toBe(`https://${SLUG}.pages.acme.com/`)
     })
 
+    it.each(['wow.senna.rocks', 'acme-pages.co.uk'])('opens on an agency’s pages domain named %s, images included', async parent => {
+        mocks.whiteLabelWorkspaces.add(7)
+        mocks.pagesHostOfWorkspace.mockResolvedValue(parent)
+        mocks.organizationOfPagesHost.mockResolvedValue({ organizationId: 'org-n', slug: SLUG })
+        mocks.loadPublished.mockResolvedValue(entry(7))
+        for (const path of ['/', '/logo.png', '/favicon.ico']) {
+            const response = await proxy(request(`${SLUG}.${parent}`, path, { headers: { 'x-rerun-edge': '1' } }))
+            expect(response.status).toBe(200)
+            expect(response.headers.get('x-middleware-rewrite')).toBe(`https://${SLUG}.${parent}/published-site/${SLUG}${path === '/' ? '' : path}`)
+        }
+        expect(mocks.updateSession).not.toHaveBeenCalled()
+    })
+
     it('does not exist on another agency’s pages domain', async () => {
         mocks.organizationOfPagesHost.mockResolvedValue({ organizationId: 'org-h', slug: SLUG })
         mocks.loadPublished.mockResolvedValue(entry(8))

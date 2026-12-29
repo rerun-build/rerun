@@ -24,13 +24,17 @@ export async function hostSite(host: string | null): Promise<HostSite> {
         const movedTo = organizationDefaultOrigin(address.slug)
         return organization && movedTo ? { kind: 'organization', ...organization, movedTo } : UNKNOWN
     }
+    // The exact name before the wildcard: a page's own domain, then an organization's app, may sit one
+    // label under a pages domain (`portal.acme.com` under `acme.com`), which would read it as a page.
     if (address.kind === 'domain') {
-        const pages = await organizationOfPagesHost(address.hostname)
-        if (pages) return { kind: 'published', slug: pages.slug, organizationId: pages.organizationId }
         const page = await pageOfDomainHost(address.hostname)
         if (page) return { kind: 'published', slug: page.slug, ownDomain: true }
+        const organization = await organizationOfHost(address)
+        if (organization) return { kind: 'organization', ...organization }
+        const pages = await organizationOfPagesHost(address.hostname)
+        return pages ? { kind: 'published', slug: pages.slug, organizationId: pages.organizationId } : UNKNOWN
     }
-    if (address.kind !== 'organization' && address.kind !== 'domain') return address
+    if (address.kind !== 'organization') return address
     const organization = await organizationOfHost(address)
     return organization ? { kind: 'organization', ...organization } : UNKNOWN
 }

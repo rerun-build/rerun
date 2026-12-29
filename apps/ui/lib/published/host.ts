@@ -83,18 +83,18 @@ export function slugUnder(host: string, base: string): string | null {
     return isValidSlugLabel(slug) ? slug : null
 }
 
-// An organization's pages domain is always named `pages.<domain>`: the proxy's matcher is written
-// once, before any domain exists, and it is how a page's host is told from the app's.
+// The pages domains named `pages.<domain>`, which the proxy's matcher lets in without the edge's mark.
 export const PAGES_DOMAIN_PREFIX = 'pages.'
 
-// `<slug>.pages.agency.com`: the page and the pages domain it would be under, if that domain is one.
-// Whose domain it is, and whether it is proven, is the database's to say (organizationOfPagesHost).
+// `<slug>.pages.agency.com`, `<slug>.agency-pages.com`: the page and the pages domain it would be
+// under, if that domain is one. An agency names its pages domain freely, a bare domain included, so
+// whose domain it is, and whether it is proven, is the database's to say (organizationOfPagesHost).
 export function splitPagesHost(host: string): { slug: string; parent: string } | null {
     const name = hostname(host)
     const dot = name.indexOf('.')
     if (dot < 0) return null
     const [slug, parent] = [name.slice(0, dot), name.slice(dot + 1)]
-    return parent.startsWith(PAGES_DOMAIN_PREFIX) && isValidSlugLabel(slug) ? { slug, parent } : null
+    return parent.includes('.') && isValidSlugLabel(slug) ? { slug, parent } : null
 }
 
 // A page asked on one of the shared hosts. An agency's own pages domain is read from the database

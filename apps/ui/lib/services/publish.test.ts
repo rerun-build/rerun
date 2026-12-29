@@ -15,6 +15,13 @@ vi.mock('@rerun/cloud/page-domains.server', () => ({
     pageHostsOfWorkspace: async () => pageDomains.hosts,
     pageOfDomainHost: async (hostname: string) => (hostname === 'portal.acme.com' ? { slug: 'command-center-k3m9xqw7pt', workspaceId: 7 } : null),
 }))
+vi.mock('@rerun/cloud/organizations.server', async importOriginal => ({
+    ...(await importOriginal<typeof import('@rerun/cloud/organizations.server')>()),
+    organizationOfPagesHost: async (hostname: string) => {
+        const [slug, ...parent] = hostname.split('.')
+        return ['pages.acme-sites.com', 'acme-pages.co.uk'].includes(parent.join('.')) ? { organizationId: 'org-acme', slug } : null
+    },
+}))
 vi.mock('@/app/api/_services/workspace-engine.service', () => ({ getWorkspaceConnection: vi.fn(async () => ({ baseUrl: 'http://engine.test', apiKey: 'key' })) }))
 vi.mock('@/lib/engine/client', async importOriginal => ({
     ...(await importOriginal<typeof import('@/lib/engine/client')>()),
@@ -68,7 +75,7 @@ describe('showPublished', () => {
     afterEach(() => vi.unstubAllEnvs())
 
     it('finds a page by its slug, its address, its address without https://, or its address on an agency’s pages domain', async () => {
-        for (const asked of [SLUG, `https://${SLUG}.rerun.site/tasks`, `${SLUG}.rerun.site`, `https://${SLUG}.pages.acme-sites.com/`]) {
+        for (const asked of [SLUG, `https://${SLUG}.rerun.site/tasks`, `${SLUG}.rerun.site`, `https://${SLUG}.pages.acme-sites.com/`, `${SLUG}.acme-pages.co.uk`]) {
             await expect(showPublished(workspaceActor(7), asked)).resolves.toMatchObject({ status: 'shown', slug: SLUG, title: 'Command center' })
         }
     })
@@ -77,6 +84,10 @@ describe('showPublished', () => {
         pageDomains.hosts = new Map([[SLUG, 'portal.acme.com']])
         await expect(showPublished(workspaceActor(7), 'https://portal.acme.com/tasks')).resolves.toMatchObject({ slug: SLUG, url: 'https://portal.acme.com' })
         pageDomains.hosts = new Map()
+    })
+
+    it('never reads the first label of a stranger’s address as a slug', async () => {
+        await expect(showPublished(workspaceActor(7), `https://${SLUG}.docs.example.com`)).rejects.toThrow('No published page')
     })
 
     it('names the pages of the workspace when the slug is unknown, never another file', async () => {

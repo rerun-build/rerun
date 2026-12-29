@@ -254,8 +254,8 @@ export const config = {
         // Every path of a published site, images and favicon.ico included, which the exclusions
         // above would otherwise hand to the app's own files instead of the site's.
         { source: '/:path*', has: [{ type: 'host', value: '.+\\.rerun\\.site' }] },
-        // The pages of white label workspaces, and those of an agency's own pages domain, always named
-        // `pages.<domain>` for this line (isPagesHostname).
+        // The pages of white label workspaces, and those of an agency's pages domain named `pages.<domain>`.
+        // A pages domain of another name comes in by the edge's mark below.
         { source: '/:path*', has: [{ type: 'host', value: '.+\\.sharedpage\\.space' }] },
         { source: '/:path*', has: [{ type: 'host', value: '.+\\.pages\\..+' }] },
         { source: '/:path*', has: [{ type: 'host', value: '.+\\.localhost' }] },
