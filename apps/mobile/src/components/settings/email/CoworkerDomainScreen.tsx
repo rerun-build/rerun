@@ -76,7 +76,7 @@ export function CoworkerDomainScreen() {
                                         <AppText variant="body" numberOfLines={1} style={{ paddingHorizontal: spacing.sm }}>
                                             {coworker.name}
                                         </AppText>
-                                        <CoworkerEmailLine address={coworker.address} />
+                                        <CoworkerEmailLine agentId={coworker.agentId} email={{ address: coworker.address }} />
                                     </View>
                                 </View>
                             ))}
