@@ -153,7 +153,7 @@ A payload that reads as orders planted for the coworker, rather than an event to
 
 <Shot src="/images/agents/automations/triggers" alt="The Triggers tab of Invoice Chaser's Routines, with the Stripe payment trigger" />
 
-To make sure a call really comes from the service, pick a mode under **Verify the sender**: a **Signature (HMAC-SHA256)** of the body, or a **Token in the body**, checked against a secret of the coworker's [Vault](/vault). Set **Delivery ID header** to the header that names each delivery, and a delivery sent twice starts only one run. See [Verify the sender](/api/webhooks#verify-the-sender).
+To make sure a call really comes from the service, pick a mode under **Verify the sender**: a **Signature (HMAC-SHA256)** of the body, a **Token in the body**, or a **Signed token (JWT)** checked with the sender's public key, against a variable of the coworker's [Vault](/vault). Switch on **Trust verified calls** to run the calls that pass the check without screening them for planted orders. Set **Delivery ID header** to the header that names each delivery, and a delivery sent twice starts only one run. See [Verify the sender](/api/webhooks#verify-the-sender).
 
 To keep every call about one piece of work in one conversation, set **Conversation key** to the fields of the payload that name it, like `{repository.full_name}#{issue.number}` for a GitHub issue. Calls with the same key continue the conversation named after it, and a call that comes while the coworker is still working there waits for its turn. See [One conversation per issue](/api/webhooks#one-conversation-per-issue).
 

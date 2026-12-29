@@ -29,6 +29,7 @@ import {
     supportsScheduleRename,
     supportsScriptRoutines,
     supportsScheduleWeeks,
+    supportsTriggerJwt,
     listRuns as engineListRuns,
     listSchedules as engineListSchedules,
     listSessions as engineListSessions,
@@ -266,10 +267,16 @@ export async function getTriggerAction(agentId: string, slug: string): Promise<E
     }
 }
 
-export async function createTriggerAction(agentId: string, input: TriggerCreateParams & SmartRoutingAsk): Promise<SuccessResult & { trigger?: EngineTrigger }> {
+// An engine that predates the JWT check refuses the whole write: the editor asks to update it instead.
+async function refusesJwt(conn: EngineConnection, input: Pick<TriggerUpdateParams, 'verification'>): Promise<boolean> {
+    return input.verification?.mode === 'jwt' && !(await supportsTriggerJwt(conn))
+}
+
+export async function createTriggerAction(agentId: string, input: TriggerCreateParams & SmartRoutingAsk): Promise<SuccessResult & { trigger?: EngineTrigger; engineTooOld?: true }> {
     try {
         await requireFeatureContext('triggers')
         const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'coworkers.edit')
+        if (await refusesJwt(conn, input)) return { success: false, engineTooOld: true }
         const trigger = await engineCreateTrigger(conn, engineAgentId, await withAutomationRoute(conn, engineAgentId, input))
         await followAsCaller(agentId)
         return { success: true, trigger }
@@ -278,10 +285,11 @@ export async function createTriggerAction(agentId: string, input: TriggerCreateP
     }
 }
 
-export async function updateTriggerAction(agentId: string, slug: string, input: TriggerUpdateParams & SmartRoutingAsk): Promise<SuccessResult & { trigger?: EngineTrigger }> {
+export async function updateTriggerAction(agentId: string, slug: string, input: TriggerUpdateParams & SmartRoutingAsk): Promise<SuccessResult & { trigger?: EngineTrigger; engineTooOld?: true }> {
     try {
         await requireFeatureContext('triggers')
         const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'coworkers.edit')
+        if (await refusesJwt(conn, input)) return { success: false, engineTooOld: true }
         const trigger = await engineUpdateTrigger(conn, engineAgentId, slug, await withAutomationRoute(conn, engineAgentId, input))
         return { success: true, trigger }
     } catch (err) {

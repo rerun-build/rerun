@@ -4,7 +4,7 @@ import { engineTriggerSchema, engineTriggersListSchema, type EngineConnection, t
 import { buildHeaders, DEFAULT_TIMEOUT_MS, fetchEngine, refusedRequest, request } from './http'
 
 // Triggers are the public webhook URLs of an agent.
-type TriggerCheckParams = { verification?: TriggerVerification | null; deliveryHeader?: string | null; conversationKey?: string | null }
+type TriggerCheckParams = { verification?: TriggerVerification | null; trusted?: boolean; deliveryHeader?: string | null; conversationKey?: string | null }
 export type TriggerCreateParams = TriggerCheckParams & { name: string; description?: string; body: string; methods?: EngineTriggerMethod[]; enabled?: boolean; connectionId?: string | null; provider?: EngineProvider | null; model?: string | null; effort?: ReasoningEffort | null; smartRoute?: AutomationRoute | null }
 export type TriggerUpdateParams = TriggerCheckParams & { description?: string; body?: string; methods?: EngineTriggerMethod[]; enabled?: boolean; connectionId?: string | null; provider?: EngineProvider | null; model?: string | null; effort?: ReasoningEffort | null; smartRoute?: AutomationRoute | null }
 // `hold` only to a box that lists ENGINE_CAPABILITY_HELD_TRIGGER: an older one would run the call.

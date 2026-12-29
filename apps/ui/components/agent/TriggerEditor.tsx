@@ -21,9 +21,11 @@ import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useCanOnAgent } from '@/hooks/useBoxAccess'
 import { useAgentPermissionReason } from '@/hooks/useBoxManageReason'
 import type { EngineTrigger, EngineTriggerMethod } from '@/lib/engine/types'
-import { HistoryIcon, TriangleAlertIcon } from '@/lib/icons'
+import { HistoryIcon, ShieldCheckIcon, TriangleAlertIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 import { conversationKeyTemplateSchema, type TriggerVerification } from '@rerun/contracts'
+import { clippedWhileMoving, MOTION } from '@rerun/ui/motion'
+import { AnimatePresence, motion } from 'motion/react'
 import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useState } from 'react'
 
@@ -31,23 +33,36 @@ const ALL_METHODS: EngineTriggerMethod[] = ['GET', 'POST', 'PUT', 'PATCH', 'DELE
 const DEFAULT_METHODS: EngineTriggerMethod[] = ['POST']
 const HEADER_NAME_RE = /^[A-Za-z0-9_-]{1,100}$/
 const DEFAULT_TOKEN_FIELD = 'token'
+const DEFAULT_JWT_HEADER = 'Authorization'
+const TRUST_FOLD = clippedWhileMoving(MOTION.collapse)
 const CONVERSATION_KEY_EXAMPLE = '{repository.full_name}#{issue.number}'
 
 type VerificationMode = 'none' | TriggerVerification['mode']
-type VerificationDraft = { mode: VerificationMode; secret: string; header: string; prefix: string; field: string }
+// `header` is the signature header in HMAC and the token header in JWT; `trusted` only counts with a mode.
+type VerificationDraft = { mode: VerificationMode; secret: string; header: string; prefix: string; field: string; issuer: string; audience: string; trusted: boolean }
 
-const NO_VERIFICATION: VerificationDraft = { mode: 'none', secret: '', header: '', prefix: '', field: DEFAULT_TOKEN_FIELD }
+const NO_VERIFICATION: VerificationDraft = { mode: 'none', secret: '', header: '', prefix: '', field: DEFAULT_TOKEN_FIELD, issuer: '', audience: '', trusted: false }
 
-function draftOf(verification: TriggerVerification | null): VerificationDraft {
+function draftOf(verification: TriggerVerification | null, trusted: boolean): VerificationDraft {
     if (!verification) return NO_VERIFICATION
-    if (verification.mode === 'hmac') return { ...NO_VERIFICATION, mode: 'hmac', secret: verification.secret, header: verification.header, prefix: verification.prefix }
-    return { ...NO_VERIFICATION, mode: 'body-token', secret: verification.secret, field: verification.field }
+    const base = { ...NO_VERIFICATION, secret: verification.secret, trusted }
+    if (verification.mode === 'hmac') return { ...base, mode: 'hmac', header: verification.header, prefix: verification.prefix }
+    if (verification.mode === 'jwt') return { ...base, mode: 'jwt', header: verification.header, issuer: verification.issuer ?? '', audience: verification.audience ?? '' }
+    return { ...base, mode: 'body-token', field: verification.field }
 }
 
 function verificationOf(draft: VerificationDraft): TriggerVerification | null {
     if (draft.mode === 'none') return null
     if (draft.mode === 'hmac') return { mode: 'hmac', secret: draft.secret, header: draft.header.trim(), prefix: draft.prefix.trim() }
+    if (draft.mode === 'jwt') return { mode: 'jwt', secret: draft.secret, header: draft.header.trim() || DEFAULT_JWT_HEADER, issuer: draft.issuer.trim() || null, audience: draft.audience.trim() || null }
     return { mode: 'body-token', secret: draft.secret, field: draft.field.trim() || DEFAULT_TOKEN_FIELD }
+}
+
+// HMAC and JWT read different headers: switching between them starts from the other one's default.
+function headerFor(mode: VerificationMode, draft: VerificationDraft): string {
+    if (mode === draft.mode) return draft.header
+    if (mode === 'jwt') return DEFAULT_JWT_HEADER
+    return draft.mode === 'jwt' ? '' : draft.header
 }
 
 const invalidHeader = (value: string) => value.trim() !== '' && !HEADER_NAME_RE.test(value.trim())
@@ -70,13 +85,13 @@ function TriggerVerificationFields({ agentId, draft, onChange, deliveryHeader, o
     const set = (patch: Partial<VerificationDraft>) => onChange({ ...draft, ...patch })
     const detached = !!draft.secret && variables !== null && !variables.includes(draft.secret)
     const choices = detached ? [draft.secret, ...(variables ?? [])] : (variables ?? [])
-    const modeHelper = { none: t('verificationNoneHelper'), hmac: t('verificationHmacHelper'), 'body-token': t('verificationBodyTokenHelper') }[draft.mode]
+    const modeHelper = { none: t('verificationNoneHelper'), hmac: t('verificationHmacHelper'), 'body-token': t('verificationBodyTokenHelper'), jwt: t('verificationJwtHelper') }[draft.mode]
     const secretHelper = detached ? t('secretDetached', { name: draft.secret }) : variables?.length === 0 ? t('secretNone') : t('secretHelper')
 
     return (
         <>
             <Field label={t('verification')} htmlFor="trigger-verification" helperText={modeHelper}>
-                <Select value={draft.mode} onValueChange={mode => set({ mode: mode as VerificationMode })} disabled={disabled}>
+                <Select value={draft.mode} onValueChange={mode => set({ mode: mode as VerificationMode, header: headerFor(mode as VerificationMode, draft) })} disabled={disabled}>
                     <SelectTrigger id="trigger-verification" className="w-full">
                         <SelectValue />
                     </SelectTrigger>
@@ -84,12 +99,13 @@ function TriggerVerificationFields({ agentId, draft, onChange, deliveryHeader, o
                         <SelectItem value="none">{t('verificationNone')}</SelectItem>
                         <SelectItem value="hmac">{t('verificationHmac')}</SelectItem>
                         <SelectItem value="body-token">{t('verificationBodyToken')}</SelectItem>
+                        <SelectItem value="jwt">{t('verificationJwt')}</SelectItem>
                     </SelectContent>
                 </Select>
             </Field>
 
             {draft.mode !== 'none' && (
-                <Field label={t('secret')} htmlFor="trigger-secret" helperText={secretHelper}>
+                <Field label={draft.mode === 'jwt' ? t('publicKey') : t('secret')} htmlFor="trigger-secret" helperText={draft.mode === 'jwt' && !detached && variables?.length !== 0 ? t('publicKeyHelper') : secretHelper}>
                     <Select value={draft.secret} onValueChange={secret => set({ secret })} disabled={disabled || choices.length === 0}>
                         <SelectTrigger id="trigger-secret" className={cn('w-full', draft.secret && 'font-mono')} aria-invalid={detached || undefined}>
                             <SelectValue placeholder={t('secretPlaceholder')} />
@@ -126,6 +142,25 @@ function TriggerVerificationFields({ agentId, draft, onChange, deliveryHeader, o
                 <Input label={t('tokenField')} hideRequired value={draft.field} onChange={e => set({ field: e.target.value })} disabled={disabled} placeholder={DEFAULT_TOKEN_FIELD} helperText={t('tokenFieldHelper')} className="h-8 text-sm font-mono" />
             )}
 
+            {draft.mode === 'jwt' && (
+                <>
+                    <Input
+                        id="trigger-jwt-header"
+                        label={t('jwtHeader')}
+                        hideRequired
+                        value={draft.header}
+                        onChange={e => set({ header: e.target.value })}
+                        disabled={disabled}
+                        placeholder={DEFAULT_JWT_HEADER}
+                        aria-invalid={invalidHeader(draft.header) || undefined}
+                        helperText={invalidHeader(draft.header) ? t('headerInvalid') : t('jwtHeaderHelper')}
+                        className="h-8 text-sm font-mono"
+                    />
+                    <Input id="trigger-jwt-issuer" label={t('jwtIssuer')} optional value={draft.issuer} onChange={e => set({ issuer: e.target.value })} disabled={disabled} helperText={t('jwtIssuerHelper')} className="h-8 text-sm font-mono" />
+                    <Input id="trigger-jwt-audience" label={t('jwtAudience')} optional value={draft.audience} onChange={e => set({ audience: e.target.value })} disabled={disabled} helperText={t('jwtAudienceHelper')} className="h-8 text-sm font-mono" />
+                </>
+            )}
+
             <Input
                 label={t('deliveryHeader')}
                 optional
@@ -137,6 +172,16 @@ function TriggerVerificationFields({ agentId, draft, onChange, deliveryHeader, o
                 helperText={invalidHeader(deliveryHeader) ? t('headerInvalid') : t('deliveryHeaderHelper')}
                 className="h-8 text-sm font-mono"
             />
+
+            <AnimatePresence initial={false}>
+                {draft.mode !== 'none' && (
+                    <motion.div key="trusted" {...TRUST_FOLD}>
+                        <PanelList>
+                            <PanelToggle icon={ShieldCheckIcon} title={t('trusted')} description={t('trustedHelper')} checked={draft.trusted} disabled={disabled} onCheckedChange={trusted => set({ trusted })} data-testid="trigger-trusted" />
+                        </PanelList>
+                    </motion.div>
+                )}
+            </AnimatePresence>
         </>
     )
 }
@@ -185,7 +230,7 @@ export function TriggerEditor({ agentId, slug, onDone, onBack, onShowHistory }: 
                 setEnabled(loaded.enabled ?? true)
                 setPick({ connectionId: loaded.connectionId ?? null, model: loaded.model, smartRoute: loaded.smartRoute })
                 setBody(loaded.body ?? '')
-                setVerification(draftOf(loaded.verification))
+                setVerification(draftOf(loaded.verification, loaded.trusted))
                 setDeliveryHeader(loaded.deliveryHeader ?? '')
                 setConversationKey(loaded.conversationKey ?? '')
             })
@@ -203,15 +248,16 @@ export function TriggerEditor({ agentId, slug, onDone, onBack, onShowHistory }: 
         setSaving(true)
         setError(null)
         const provider = providerFor(pick)
-        const checks = { verification: verificationOf(verification), deliveryHeader: deliveryHeader.trim() || null, conversationKey: conversationKey.trim() || null }
+        const verified = verificationOf(verification)
+        const checks = { verification: verified, trusted: !!verified && verification.trusted, deliveryHeader: deliveryHeader.trim() || null, conversationKey: conversationKey.trim() || null }
         const result = isEdit
             ? await updateTriggerAction(agentId, slug!, { description, body, methods, enabled, connectionId: pick.connectionId, provider, model: pick.model, smartRouting: !!pick.smartRoute, ...checks })
             : await createTriggerAction(agentId, { name, description, body, methods, connectionId: pick.connectionId, provider, model: pick.model, smartRouting: !!pick.smartRoute, ...checks })
         setSaving(false)
-        if (!result.success) return setError(errorText(result, t('saveFailed')))
+        if (!result.success) return setError(result.engineTooOld ? t('verificationNeedsUpdate') : errorText(result, t('saveFailed')))
         // An engine older than the fields drops them without a word: saying nothing would leave the
         // trigger open while the editor showed it checked.
-        if ((checks.verification && !result.trigger?.verification) || (checks.deliveryHeader && !result.trigger?.deliveryHeader)) return setError(t('verificationNeedsUpdate'))
+        if ((checks.verification && !result.trigger?.verification) || (checks.trusted && !result.trigger?.trusted) || (checks.deliveryHeader && !result.trigger?.deliveryHeader)) return setError(t('verificationNeedsUpdate'))
         if (checks.conversationKey && !result.trigger?.conversationKey) return setError(t('conversationKeyNeedsUpdate'))
         onDone()
     }, [agentId, slug, isEdit, name, description, methods, enabled, pick, body, verification, deliveryHeader, conversationKey, onDone, providerFor, t, errorText])
@@ -243,7 +289,8 @@ export function TriggerEditor({ agentId, slug, onDone, onBack, onShowHistory }: 
         )
     }
 
-    const verificationReady = verification.mode === 'none' || (!!verification.secret && (verification.mode !== 'hmac' || HEADER_NAME_RE.test(verification.header.trim())))
+    const headerReady = verification.mode === 'hmac' ? HEADER_NAME_RE.test(verification.header.trim()) : verification.mode !== 'jwt' || !invalidHeader(verification.header)
+    const verificationReady = verification.mode === 'none' || (!!verification.secret && headerReady)
     const canSave = name.trim() && body.trim() && methods.length > 0 && verificationReady && !invalidHeader(deliveryHeader) && !invalidConversationKey(conversationKey)
 
     return (
