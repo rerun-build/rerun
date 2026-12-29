@@ -78,7 +78,6 @@ export const FROZEN = {
         'apps/engine/src/tools/mcp-auth.ts',
         'apps/engine/src/tools/mcp-hub-headers.ts',
         'apps/engine/src/tools/mcp.ts',
-        'apps/ui/app/api/_services/agent.service.ts',
         'apps/ui/app/api/_services/mcp-knowledge.service.ts',
         'apps/ui/app/api/_services/remote-computers.service.ts',
         'apps/ui/app/api/v1/client/route.ts',
