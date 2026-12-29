@@ -5,6 +5,9 @@ import { connectionsDir } from '../config/paths.js'
 export type JsonFileStore<Value> = {
     read: () => Promise<Value>
     write: (next: Value) => Promise<Value>
+    // A change of part of the value: read and written in the same turn, so two changes never start
+    // from the same value and lose one another.
+    update: (change: (current: Value) => Value) => Promise<Value>
     clear: () => Promise<void>
 }
 
@@ -28,24 +31,29 @@ export function jsonFileStore<Value>(path: () => string, schema: { parse: (data:
         return cached
     }
 
-    async function write(next: Value): Promise<Value> {
-        const done = writing.then(async () => {
-            await mkdir(connectionsDir(), { recursive: true })
-            const target = path()
-            const tmp = `${target}.tmp`
-            await writeFile(tmp, `${JSON.stringify(next, null, 4)}\n`, 'utf8')
-            await rename(tmp, target)
-            cached = next
-            return next
-        })
+    async function store(next: Value): Promise<Value> {
+        await mkdir(connectionsDir(), { recursive: true })
+        const target = path()
+        const tmp = `${target}.tmp`
+        await writeFile(tmp, `${JSON.stringify(next, null, 4)}\n`, 'utf8')
+        await rename(tmp, target)
+        cached = next
+        return next
+    }
+
+    function queued(task: () => Promise<Value>): Promise<Value> {
+        const done = writing.then(task)
         writing = done.catch(() => {})
         return done
     }
+
+    const write = (next: Value) => queued(() => store(next))
+    const update = (change: (current: Value) => Value) => queued(async () => store(change(await read())))
 
     async function clear(): Promise<void> {
         await rm(path(), { force: true })
         cached = empty
     }
 
-    return { read, write, clear }
+    return { read, write, update, clear }
 }

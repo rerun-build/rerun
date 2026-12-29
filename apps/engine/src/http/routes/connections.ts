@@ -1,13 +1,13 @@
 import { Hono } from 'hono'
 import { z } from 'zod'
-import { CONNECTION_TOKEN_KEY, RERUN_CONNECTION_ID, boxBackupsSchema, boxDefaultModelSchema, boxRoutesSchema, createConnectionSchema, customProbeInputSchema, openaiRegionProblem, retireModelsSchema, trimBaseUrl, updateConnectionKeysSchema, updateConnectionSchema } from '@rerun/contracts'
+import { CONNECTION_TOKEN_KEY, RERUN_CONNECTION_ID, boxBackupsSchema, boxDefaultModelSchema, boxRoutesSchema, createConnectionSchema, spaceRoutesWriteSchema, customProbeInputSchema, openaiRegionProblem, retireModelsSchema, trimBaseUrl, updateConnectionKeysSchema, updateConnectionSchema } from '@rerun/contracts'
 import { connectionExists, isConnected, toSummary } from '../../connections/loader.js'
 import { findConnection, getConnection, listConnections } from '../../connections/registry.js'
 import { assertConnectionDeletable, createConnection, deleteConnection, patchConnection, updateConnectionKeys } from '../../connections/store.js'
 import { connectionUsage, releaseConnection } from '../../connections/release.js'
 import { clearBoxDefault, readBoxDefault, writeBoxDefault } from '../../connections/default.js'
 import { dropConnectionBackups, readBoxBackups, refuseBackupChain, writeBoxBackups } from '../../connections/backups.js'
-import { readBoxRoutes, refuseRoutes, writeBoxRoutes } from '../../connections/routes.js'
+import { readBoxRoutes, readSpaceRoutes, refuseRoutes, writeBoxRoutes, writeRoutesOfSpace } from '../../connections/routes.js'
 import { servesModel } from '../../connections/resolve.js'
 import { retireModels } from '../../connections/migrate.js'
 import { defaultModelOf, repairBoxDefault } from '../../agents/availability.js'
@@ -62,7 +62,7 @@ connectionRoutes.get('/', async c => {
     refreshStaleKimiModels(connections)
     // A picker lists the models of the organization's catalogue too: read them, within the hub's 2 s.
     if (connections.some(connection => connection.id === RERUN_CONNECTION_ID)) await rerunCatalog()
-    return c.json({ connections: connections.map(toSummary), default: await readBoxDefault(), backups: await readBoxBackups(), routes: await readBoxRoutes() })
+    return c.json({ connections: connections.map(toSummary), default: await readBoxDefault(), backups: await readBoxBackups(), routes: await readBoxRoutes(), spaceRoutes: await readSpaceRoutes() })
 })
 
 // Registered before `/:id`: Hono matches same-method routes in registration order, so `/default`
@@ -95,6 +95,18 @@ connectionRoutes.put('/routes', async c => {
     const refused = await refuseRoutes(next.routes, (await readBoxRoutes()).routes)
     if (refused) return c.json({ error: refused.error }, refused.status)
     return c.json(await writeBoxRoutes(next))
+})
+
+// The whole list of one Box, null to send it back to the workspace's. Its list starts as a copy of the
+// workspace's: the picks of either go through as they are.
+connectionRoutes.put('/space-routes/:spaceId', async c => {
+    const { routes } = spaceRoutesWriteSchema.parse(await c.req.json())
+    const spaceId = c.req.param('spaceId')
+    if (routes) {
+        const refused = await refuseRoutes(routes, [...((await readSpaceRoutes())[spaceId] ?? []), ...(await readBoxRoutes()).routes])
+        if (refused) return c.json({ error: refused.error }, refused.status)
+    }
+    return c.json({ spaceRoutes: await writeRoutesOfSpace(spaceId, routes) })
 })
 
 // Models their provider stopped serving, moved to their successors everywhere the box names them: the

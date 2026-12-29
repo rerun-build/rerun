@@ -600,6 +600,10 @@ describe('data-dir ladder', () => {
               19,
               "remote-computers-signed",
             ],
+            [
+              20,
+              "space-routes",
+            ],
           ]
         `)
     })

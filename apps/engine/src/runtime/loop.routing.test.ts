@@ -67,7 +67,8 @@ const { saveCheckpoint } = await import('../db/repos/checkpoints.js')
 const { getSystemDb } = await import('../db/systemDb.js')
 const { messages } = await import('../db/schema.js')
 const { createConnection } = await import('../connections/store.js')
-const { clearBoxRoutes, writeBoxRoutes } = await import('../connections/routes.js')
+const { clearBoxRoutes, writeBoxRoutes, writeRoutesOfSpace } = await import('../connections/routes.js')
+const { setAgentBoxes } = await import('../brain/boxes.js')
 const { runAgent } = await import('./loop.js')
 
 const id = 'routedagent'
@@ -128,6 +129,8 @@ describe('Smart routing picks a model per conversation and never moves it betwee
         hold.reached = null
         runs.length = 0
         await clearBoxRoutes()
+        await writeRoutesOfSpace('marketing', null)
+        await setAgentBoxes({})
     })
 
     it('routes the first message, runs on the route, and stores the route on the conversation, the run and the transcript', async () => {
@@ -228,6 +231,33 @@ describe('Smart routing picks a model per conversation and never moves it betwee
 
         expect(asked[0].routes.map(route => route.name)).toEqual(['Code'])
         expect(runs.map(r => [r.model, r.effort])).toEqual([['claude-opus-4-8', 'high']])
+    })
+
+    it("picks from its Box's routes before the workspace's, and its own before its Box's", async () => {
+        await setAgentBoxes({ [id]: 'marketing' })
+        await writeRoutesOfSpace('marketing', [ROUTES[1]])
+        answers.push({ status: 'routed', route: 'Code', confidence: 0.9 })
+        await send('Fix the failing test')
+        expect(asked[0].routes.map(route => route.name)).toEqual(['Code'])
+
+        await writeAgentConfig(id, agentConfigSchema.parse({ name: 'routed', connectionId: claude, provider: 'anthropic', model: 'claude-opus-4-8', smartRouting: true, routes: [ROUTES[0]] }))
+        clearAgentCache()
+        answers.push({ status: 'routed', route: 'Summaries', confidence: 0.9 })
+        await send('Summarize this email thread')
+        expect(asked[1].routes.map(route => route.name)).toEqual(['Summaries'])
+    })
+
+    it("keeps the workspace's routes for a coworker whose Box has none, and none once the workspace switched it off", async () => {
+        await setAgentBoxes({ [id]: 'sales' })
+        await writeRoutesOfSpace('marketing', [ROUTES[1]])
+        answers.push({ status: 'routed', route: 'Summaries', confidence: 0.9 })
+        await send('Summarize this email thread')
+        expect(asked[0].routes.map(route => route.name)).toEqual(['Summaries', 'Code'])
+
+        await setAgentBoxes({ [id]: 'marketing' })
+        await writeBoxRoutes({ enabled: false, routes: ROUTES })
+        await send('Fix the failing test')
+        expect(asked).toHaveLength(1)
     })
 
     it('stops a run whose Stop arrives while the hub is still picking the route, before any model call', async () => {

@@ -11,7 +11,7 @@ import { readBoxBackups, writeBoxBackups } from './backups.js'
 import { logger } from '../lib/logger.js'
 import { readBoxDefault, writeBoxDefault } from './default.js'
 import { listConnectionIds, readConnectionConfig } from './loader.js'
-import { readBoxRoutes, writeBoxRoutes } from './routes.js'
+import { readBoxRoutes, readSpaceRoutes, updateSpaceRoutes, writeBoxRoutes } from './routes.js'
 import { ensureRerunConnection, patchConnection } from './store.js'
 
 // The id a model should be read under today, given the provider of the connection that serves it.
@@ -67,9 +67,9 @@ async function renamedPin(pin: Pin, rename: Rename): Promise<string | null> {
     return model === pin.model ? null : model
 }
 
-// The coworkers (the Chief of Staff with them), their schedules, triggers, backups and routes, and the
-// box's own backups and routes, that pinned a model under an id it has since lost. One that does not
-// read is left as it is rather than keeping the rest, or the boot, from going on.
+// The coworkers (the Chief of Staff with them), their schedules, triggers, backups and routes, the box's
+// own backups and routes, and the routes of its Boxes, that pinned a model under an id it has since lost.
+// One that does not read is left as it is rather than keeping the rest, or the boot, from going on.
 async function renameAliasedPins(rename: Rename): Promise<number> {
     let agentsMoved = 0
     for (const agentId of await listAgentIdsOnDisk()) {
@@ -104,6 +104,11 @@ async function renameAliasedPins(rename: Rename): Promise<number> {
     const boxRoutes = await readBoxRoutes()
     const routes = await renamedRoutes(boxRoutes.routes, rename)
     if (routes) await writeBoxRoutes({ ...boxRoutes, routes })
+
+    const spaces = await readSpaceRoutes()
+    const renamedSpaces = await Promise.all(Object.entries(spaces).map(async ([spaceId, list]) => [spaceId, await renamedRoutes(list, rename)] as const))
+    const moved = renamedSpaces.filter((entry): entry is readonly [string, ModelRoute[]] => entry[1] !== null)
+    if (moved.length > 0) await updateSpaceRoutes(current => ({ ...current, ...Object.fromEntries(moved.filter(([spaceId]) => spaceId in current)) }))
     return agentsMoved
 }
 

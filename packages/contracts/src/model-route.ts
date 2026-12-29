@@ -37,6 +37,27 @@ export const boxRoutesSchema = z.object({
 export type BoxRoutes = z.infer<typeof boxRoutesSchema>
 export const NO_BOX_ROUTES: BoxRoutes = { enabled: false, routes: [] }
 
+// The routes of each Box that has its own, keyed by the Box's id. A Box missing from it follows the
+// workspace's routes; the workspace's switch decides for every Box.
+export const spaceRoutesSchema = z.record(z.string(), modelRouteListSchema)
+export type SpaceRoutes = z.infer<typeof spaceRoutesSchema>
+export const NO_SPACE_ROUTES: SpaceRoutes = {}
+
+// PUT /connections/space-routes/:spaceId on the engine. Null sends the Box back to the workspace's routes.
+export const spaceRoutesWriteSchema = z.object({ routes: modelRouteListSchema.nullable() })
+export type SpaceRoutesWrite = z.infer<typeof spaceRoutesWriteSchema>
+
+// The routes of every Box once one of them has its own list, or follows the workspace's again (null).
+export function withSpaceRoutes(spaces: SpaceRoutes, spaceId: string, routes: ModelRoute[] | null): SpaceRoutes {
+    const others = Object.fromEntries(Object.entries(spaces).filter(([id]) => id !== spaceId))
+    return routes ? { ...others, [spaceId]: routes } : others
+}
+
+// The routes a coworker picks from: its own, else its Box's, else the workspace's.
+export function routesFor(own: readonly ModelRoute[] | null | undefined, spaceId: string | null | undefined, spaces: SpaceRoutes, workspace: readonly ModelRoute[]): readonly ModelRoute[] {
+    return own ?? (spaceId ? spaces[spaceId] : undefined) ?? workspace
+}
+
 // Two picks of the same connection and model. A null pick (the fallback model) matches nothing.
 export const sameRoutePick = (a: ModelRoute['pick'], b: ModelRoute['pick']) => !!a && !!b && a.connectionId === b.connectionId && a.model === b.model
 

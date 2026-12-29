@@ -217,6 +217,10 @@ export const ENGINE_CAPABILITY_AGENT_BACKUPS = 'agent.backups'
 // `routes`, and picks a route per conversation. An older engine drops those fields without a word.
 export const ENGINE_CAPABILITY_MODEL_ROUTES = 'agent.modelRoutes'
 
+// The engine keeps routes of a Box (`/connections/space-routes`), which its coworkers pick from before the
+// workspace's. An older engine has no such route and runs every Box on the workspace's routes.
+export const ENGINE_CAPABILITY_BOX_ROUTES = 'agent.boxRoutes'
+
 // An agent's config keeps `readOnly`, and its runs hold to it. An older engine drops the field from a
 // PATCH without a word, so the hub only offers the read-only preset to a box that lists this.
 export const ENGINE_CAPABILITY_READ_ONLY = 'agent.readOnly'

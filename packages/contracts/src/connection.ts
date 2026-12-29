@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import { MAX_BOX_BACKUPS, boxDefaultModelSchema, providerSchema, type Provider } from './agent.js'
-import { NO_BOX_ROUTES, boxRoutesSchema } from './model-route.js'
+import { NO_BOX_ROUTES, NO_SPACE_ROUTES, boxRoutesSchema, spaceRoutesSchema } from './model-route.js'
 import { providerModelSchema, type ProviderModel } from './opencode.js'
 import { reasoningEffortSchema } from './reasoning-effort.js'
 import { azureConfigSchema } from './azure.js'
@@ -215,6 +215,8 @@ export const connectionsListSchema = z.object({
     default: boxDefaultModelSchema.nullable().default(null),
     backups: boxBackupsSchema.default(NO_BOX_BACKUPS),
     routes: boxRoutesSchema.default(NO_BOX_ROUTES),
+    // An engine older than routes per Box answers without it: every Box follows the workspace's routes.
+    spaceRoutes: spaceRoutesSchema.default(NO_SPACE_ROUTES),
 })
 export type ConnectionsList = z.infer<typeof connectionsListSchema>
 

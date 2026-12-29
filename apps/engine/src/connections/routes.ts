@@ -1,5 +1,5 @@
-import { NO_BOX_ROUTES, boxRoutesSchema, sameRoutePick, type ModelRoute } from '@rerun/contracts'
-import { boxRoutesPath } from '../config/paths.js'
+import { NO_BOX_ROUTES, NO_SPACE_ROUTES, boxRoutesSchema, sameRoutePick, spaceRoutesSchema, withSpaceRoutes, type ModelRoute, type SpaceRoutes } from '@rerun/contracts'
+import { boxRoutesPath, spaceRoutesPath } from '../config/paths.js'
 import { jsonFileStore } from './json-file-store.js'
 import { findConnection } from './registry.js'
 import { servesModel } from './resolve.js'
@@ -10,6 +10,18 @@ const routesFile = jsonFileStore(boxRoutesPath, boxRoutesSchema, NO_BOX_ROUTES)
 export const readBoxRoutes = routesFile.read
 export const writeBoxRoutes = routesFile.write
 export const clearBoxRoutes = routesFile.clear
+
+// The routes of the Boxes that have their own. An unreadable file reads as none: every Box follows the
+// workspace's routes.
+const spaceRoutesFile = jsonFileStore(spaceRoutesPath, spaceRoutesSchema, NO_SPACE_ROUTES)
+export const readSpaceRoutes = spaceRoutesFile.read
+export const updateSpaceRoutes = spaceRoutesFile.update
+export const clearSpaceRoutes = spaceRoutesFile.clear
+
+// Null sends the Box back to the workspace's routes.
+export function writeRoutesOfSpace(spaceId: string, routes: ModelRoute[] | null): Promise<SpaceRoutes> {
+    return updateSpaceRoutes(spaces => withSpaceRoutes(spaces, spaceId, routes))
+}
 
 export type RoutesRefusal = { error: string; status: 400 | 404 }
 

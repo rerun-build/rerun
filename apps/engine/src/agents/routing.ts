@@ -1,6 +1,7 @@
-import { ROUTE_MESSAGE_MAX_CHARS, ROUTE_UNAVAILABLE, routeChoiceSchema, routableRoutes, routeCriterion, routeResponseSchema, type ModelRoute, type RouteBoundary, type Provider, type ReasoningEffort, type RouteChoice, type RouteResponse } from '@rerun/contracts'
+import { ROUTE_MESSAGE_MAX_CHARS, ROUTE_UNAVAILABLE, routeChoiceSchema, routableRoutes, routeCriterion, routesFor, routeResponseSchema, type ModelRoute, type RouteBoundary, type Provider, type ReasoningEffort, type RouteChoice, type RouteResponse } from '@rerun/contracts'
 import { z } from 'zod'
-import { readBoxRoutes } from '../connections/routes.js'
+import { agentSpaceId } from '../brain/boxes.js'
+import { readBoxRoutes, readSpaceRoutes } from '../connections/routes.js'
 import { findConnection } from '../connections/registry.js'
 import { getLatestCheckpoint } from '../db/repos/checkpoints.js'
 import { lastMessage } from '../db/repos/messages.js'
@@ -37,21 +38,24 @@ function readStoredRoute(json: string | null | undefined): StoredRoute | null {
     }
 }
 
-// The routes a run of this coworker picks from: none when it is not on Smart routing or the workspace
-// switched it off, its own list when it has one, the workspace's otherwise.
-async function activeRoutes(agent: LoadedAgent): Promise<ModelRoute[]> {
-    if (!agent.config.smartRouting) return []
+// The routes a coworker follows while the workspace's switch is on: its own list when it has one, its
+// Box's when that Box has its own, the workspace's otherwise. None while the switch is off.
+async function routesOf(agent: LoadedAgent): Promise<ModelRoute[]> {
     const box = await readBoxRoutes()
     if (!box.enabled) return []
-    return routableRoutes(agent.config.routes ?? box.routes)
+    if (agent.config.routes) return routableRoutes(agent.config.routes)
+    const [spaces, spaceId] = await Promise.all([readSpaceRoutes(), agentSpaceId(agent.id)])
+    return routableRoutes(routesFor(null, spaceId, spaces, box.routes))
+}
+
+// The routes a run of this coworker picks from: none when it is not on Smart routing.
+async function activeRoutes(agent: LoadedAgent): Promise<ModelRoute[]> {
+    return agent.config.smartRouting ? routesOf(agent) : []
 }
 
 // The routes a coworker may hand a delegated task to: the workspace's switch decides, whether or not the
 // coworker itself is on Smart routing.
-export async function delegationRoutes(agent: LoadedAgent): Promise<ModelRoute[]> {
-    const box = await readBoxRoutes()
-    return box.enabled ? routableRoutes(agent.config.routes ?? box.routes) : []
-}
+export const delegationRoutes = routesOf
 
 // Null when the conversation keeps the route it holds. A conversation that ran before its coworker was
 // put on Smart routing holds none, and only routes once its cache is gone: switching now would throw

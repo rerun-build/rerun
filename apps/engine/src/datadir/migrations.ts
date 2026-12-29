@@ -19,6 +19,7 @@ import { claude56Models } from './steps/16-claude-5-6-models.js'
 import { geminiHeliumApiModel } from './steps/17-gemini-helium-api.js'
 import { soundChatOnly } from './steps/18-sound-chat-only.js'
 import { remoteComputersSigned } from './steps/19-remote-computers-signed.js'
+import { spaceRoutes } from './steps/20-space-routes.js'
 
 // One change to the layout of the data-dir: a file or folder moved, renamed, rewritten, or a schema
 // change of `rerun.db`. A shipped step is never edited nor removed, because an archived data-dir may
@@ -201,6 +202,13 @@ export const DATA_DIR_MIGRATIONS: DataDirMigration[] = [
         version: 19,
         id: 'remote-computers-signed',
         up: () => remoteComputersSigned(stepIo()),
+    },
+    {
+        // The Smart routing routes of each Box, none at first: every Box follows the workspace's routes.
+        // An engine from before this step never reads the file.
+        version: 20,
+        id: 'space-routes',
+        up: () => spaceRoutes(stepIo()),
     },
 ]
 

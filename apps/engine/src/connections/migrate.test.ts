@@ -11,7 +11,7 @@ const { RERUN_CONNECTION_ID } = await import('@rerun/contracts')
 const { agentDir, agentEnvPath, codexAuthPath, configPath, connectionConfigPath, connectionDir, connectionsDir, connectionsMigratedPath } = await import('../config/paths.js')
 const { readEnvFile, writeEnvFile } = await import('../lib/env-file.js')
 const { reconcileConnections, retireModels } = await import('./migrate.js')
-const { clearBoxRoutes, readBoxRoutes, writeBoxRoutes } = await import('./routes.js')
+const { clearBoxRoutes, clearSpaceRoutes, readBoxRoutes, readSpaceRoutes, writeBoxRoutes, writeRoutesOfSpace } = await import('./routes.js')
 const { DATA_DIR_MIGRATIONS } = await import('../datadir/migrations.js')
 const { listConnections, unloadConnection } = await import('./registry.js')
 const { getAgent } = await import('../agents/registry.js')
@@ -52,6 +52,7 @@ beforeEach(async () => {
     await rm(agentsDir(), { recursive: true, force: true })
     await clearBoxBackups()
     await clearBoxRoutes()
+    await clearSpaceRoutes()
 })
 
 describe('migrateConnections', () => {
@@ -224,6 +225,7 @@ describe('migrateConnections', () => {
     async function seedRoutesOn(model: string) {
         const route = { id: 'code', name: 'Code', description: 'asks for code', examples: [], pick: { connectionId: 'alpha', model }, effort: null, template: null }
         await writeBoxRoutes({ enabled: true, routes: [route] })
+        await writeRoutesOfSpace('space-1', [route])
         const config = await readConfig('seo')
         await writeFile(configPath('seo'), JSON.stringify({ ...config, smartRouting: true, routes: [route] }, null, 4), 'utf8')
     }
@@ -244,6 +246,7 @@ describe('migrateConnections', () => {
         expect(await readBoxDefault()).toEqual({ connectionId: 'alpha', model: opus })
         expect(await pinnedModels()).toEqual({ agent: opus, schedule: opus, trigger: opus, backup: opus, ownBackup: opus })
         expect((await readBoxRoutes()).routes[0].pick?.model).toBe(opus)
+        expect((await readSpaceRoutes())['space-1'][0].pick?.model).toBe(opus)
         const own = await readConfig('seo')
         expect((own.routes as Array<{ pick: { model: string } }>)[0].pick.model).toBe(opus)
         expect(own.smartRouting).toBe(true)

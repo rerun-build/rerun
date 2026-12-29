@@ -4,7 +4,8 @@ import { existsSync } from 'node:fs'
 import { Readable } from 'node:stream'
 import { createAgentSchema, duplicateAgentSchema, mcpTokenSchema, updateAgentKeysSchema, updateAgentMcpServersSchema, validTimeZone, type BoxDefaultModel, type ModelRoute } from '@rerun/contracts'
 import { refuseBackupChain } from '../../connections/backups.js'
-import { readBoxRoutes, refuseRoutes } from '../../connections/routes.js'
+import { readBoxRoutes, readSpaceRoutes, refuseRoutes } from '../../connections/routes.js'
+import { agentSpaceId } from '../../brain/boxes.js'
 import { clearToken, saveToken } from '../../tools/mcp-auth.js'
 import { probeMcpStatuses } from '../../tools/mcp-status.js'
 import { agentMcpSpawn } from '../../tools/mcp-pool.js'
@@ -149,9 +150,11 @@ agentRoutes.patch('/:id', async c => {
         if (refused) return c.json({ error: refused.error }, refused.status)
     }
     if (Array.isArray(patch.routes)) {
-        // A coworker's own list starts as a copy of the workspace's: the picks of either go through as they are.
+        // A coworker's own list starts as a copy of its Box's or the workspace's: the picks of any go through as they are.
         const saved = agentConfigSchema.parse(JSON.parse(await readFile(configPath(id), 'utf8')))
-        const refused = await refuseRoutes(patch.routes as ModelRoute[], [...(saved.routes ?? []), ...(await readBoxRoutes()).routes])
+        const spaceId = await agentSpaceId(id)
+        const boxRoutes = spaceId ? ((await readSpaceRoutes())[spaceId] ?? []) : []
+        const refused = await refuseRoutes(patch.routes as ModelRoute[], [...(saved.routes ?? []), ...boxRoutes, ...(await readBoxRoutes()).routes])
         if (refused) return c.json({ error: refused.error }, refused.status)
     }
     const agent = await withAgentLock(id, async () => {
