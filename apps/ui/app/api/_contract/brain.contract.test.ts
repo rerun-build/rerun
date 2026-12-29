@@ -53,6 +53,7 @@ const engine = vi.hoisted(() => ({
 }))
 const seed = vi.hoisted(() => ({ requestCompanyBrainSeed: vi.fn(async () => true) }))
 
+vi.mock('next/server', async importOriginal => ({ ...(await importOriginal<typeof import('next/server')>()), after: () => undefined }))
 vi.mock('@/app/api/_auth/ownership', async importOriginal => (await import('@/test/mobile-contract')).ownershipMock(state, importOriginal))
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => state.db?.client }))
 vi.mock('@/supabase/server', async () => (await import('@/test/mobile-contract')).serverClientMock(state))

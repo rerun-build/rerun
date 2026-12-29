@@ -7,6 +7,7 @@ import { syncCoworkerBoxes } from '@/app/api/_services/coworker-box.service'
 import { getWorkspaceConnection, NoEngineError } from '@/app/api/_services/workspace-engine.service'
 import * as engine from '@/lib/engine/client'
 import { FOREMAN_DISPLAY_NAME } from '@rerun/contracts'
+import { after } from 'next/server'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import {
     createBrainSkillAction,
@@ -36,6 +37,7 @@ vi.mock('@/app/api/_auth/access', () => ({ actorFromContext: (ctx: unknown) => c
 vi.mock('@/app/api/_services/chat.service', () => ({ resolveAgentTarget: vi.fn() }))
 const chief = vi.hoisted(() => ({ available: true }))
 vi.mock('@/lib/foreman/availability.server', () => ({ workspaceHasChiefOfStaff: async () => chief.available }))
+vi.mock('next/server', () => ({ after: vi.fn() }))
 vi.mock('@/app/api/_services/coworker-box.service', () => ({ syncCoworkerBoxes: vi.fn() }))
 const rows = vi.hoisted(() => ({ spaces: [] as unknown[], agents: [] as unknown[] }))
 const ofKind = (filter: { kind?: string | string[] }) => (row: unknown) => !filter.kind || [filter.kind].flat().includes((row as { kind?: string }).kind ?? 'coworker')
@@ -186,6 +188,10 @@ describe('the Boxes the Brain files under', () => {
             historyAvailable: true,
             pageAccessAvailable: true,
         })
+        // Only once the Brain has answered: the machine takes the map of the Boxes in its own time.
+        expect(syncCoworkerBoxes).not.toHaveBeenCalled()
+        const [afterwards] = vi.mocked(after).mock.calls[0]
+        await (afterwards as () => Promise<void>)()
         expect(syncCoworkerBoxes).toHaveBeenCalledWith(7)
     })
 

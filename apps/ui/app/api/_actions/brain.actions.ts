@@ -1,5 +1,7 @@
 'use server'
 
+import { after } from 'next/server'
+
 import { actorFromContext, can, visibleSpaceIds } from '@/app/api/_auth/access'
 import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
 import { contextCan, requirePermission, spaceIdsWhereCan } from '@/app/api/_auth/permissions'
@@ -115,7 +117,7 @@ export async function loadBrainAction(): Promise<BrainOverview> {
             readPageAccessAvailable(conn),
             seen,
         ])
-        await syncCoworkerBoxes(workspaceId)
+        after(() => syncCoworkerBoxes(workspaceId))
         return { available: true, pages, openProposals, boxes, coworkers, files, skills: skills ?? [], skillsAvailable: skills !== null, audienceAvailable, editorsAvailable, historyAvailable, pageAccessAvailable }
     } catch (err) {
         if (err instanceof NoEngineError) return { available: false, reason: 'no_machine' }

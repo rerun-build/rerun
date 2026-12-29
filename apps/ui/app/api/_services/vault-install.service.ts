@@ -9,13 +9,11 @@ import { appInfo } from '@/lib/apps/catalog'
 import { asksForSignIn } from '@/lib/mcp-oauth'
 import { APP_SLUGS, isAppSlug, type AppSlug } from '@/lib/apps/types'
 import { attachVaultItem, createVaultItem, deleteVaultItem, deleteVaultToken, getVaultItem, getVaultItemMcpStatuses, listVaultItems, moveAgentKeysToVault, patchVaultItem, putVaultItemHealth, updateVaultItemEnv } from '@/lib/engine/vault-client'
-import { appTarget, getMethod, goesThroughThirdParty, missingRequiredInputs, serviceManifestSchema, takesSeveralAccounts, type AuthMethod } from '@/lib/services/manifest'
+import { appTarget, getMethod, goesThroughThirdParty, missingRequiredInputs, takesSeveralAccounts, type AuthMethod } from '@/lib/services/manifest'
 import { catalogUsagePrice } from '@/lib/managed/billing'
 import { creditSoldServiceSlugs } from '@/lib/managed/registry'
 import type { ConnectionTest } from '@/lib/services/connection-test'
 import { sanitizeIlike } from '@/lib/search/ilike'
-import { createServiceRoleClient } from '@/supabase/serviceRole'
-import { selectAll, selectMany } from '@/supabase/supabase-helpers'
 import { nextServiceInstance } from '@/lib/services/instances'
 import { checkFileCredentials } from '@/lib/services/file-credentials'
 import { checkShopifyCredentials } from '@/lib/services/shopify-credentials'
@@ -25,6 +23,7 @@ import { emptyVaultEntry } from '@/lib/vault/empty-entry'
 import { VAULT_METHOD_KINDS, compileIntoVault } from '@/lib/vault/install'
 import { vaultServerName } from '@/lib/vault/server-name'
 import { assertCanAdd, assertCanChangeItem, assertManagesCoworker, readItem, recordVaultAdded, requireManageShared, rethrowConflict, vaultContext } from './vault.service'
+import { catalogRows, type CatalogRow } from './catalog-rows.service'
 import { loadManifest, loadWorkspaceManifest, toAuthMethodSummaries } from './services.service'
 import { assertSignInConfigured } from './vault-sign-in.service'
 import { composioProjectOf } from '@/lib/composio/project'
@@ -159,16 +158,11 @@ export async function reconfigureVaultService(itemId: string, values: Record<str
     return resultOf(item, toAuthMethodSummaries(manifest), test)
 }
 
-const CATALOG_COLUMNS = ['slug', 'name', 'icon', 'category', 'summary', 'manifest'] as const
-
-type CatalogRow = { slug: string; name: string; icon: string | null; category: string; summary: string; manifest: unknown }
-
 // The catalog as the Vault offers it: no coworker to read installs from, and only the sign-in methods
 // the Vault holds, plus the paid apps the plan sells.
 function toVaultCatalogApps(rows: CatalogRow[], paidApps: Set<AppSlug>, edition: Edition): VaultCatalogApp[] {
     return rows.flatMap((row): VaultCatalogApp[] => {
-        const parsed = serviceManifestSchema.safeParse(row.manifest)
-        const manifest = parsed.success ? manifestForEdition(parsed.data, edition) : null
+        const manifest = row.manifest && manifestForEdition(row.manifest, edition)
         if (!manifest) return []
         const app = { slug: row.slug, name: row.name, icon: row.icon, category: row.category, summary: row.summary, multiInstance: takesSeveralAccounts(manifest), thirdParty: goesThroughThirdParty(manifest.authMethods) }
         const paidApp = manifest.authMethods.map(method => appTarget(method)?.appSlug).find(isAppSlug)
@@ -181,20 +175,13 @@ function toVaultCatalogApps(rows: CatalogRow[], paidApps: Set<AppSlug>, edition:
 }
 
 export async function vaultCatalog(workspaceId: number, query?: string): Promise<VaultCatalogApp[]> {
-    const supabase = createServiceRoleClient()
-    const text = sanitizeIlike(query ?? '')
-    const pattern = `%${text}%`
-    const filters = text ? { enabled: true, or: { name: { ilike: pattern }, slug: { ilike: pattern } } } : { enabled: true }
-    const flags = await paidAppFlags()
+    const text = sanitizeIlike(query ?? '').toLowerCase()
+    const [rows, flags, edition] = await Promise.all([catalogRows(), paidAppFlags(), workspaceEdition(workspaceId)])
     const paidApps = APP_SLUGS.filter(slug => flags[slug])
-    // Browsed without a query, the paid apps are read on their own and come first, ahead of the catalog by name.
-    const pinnedSlugs = text ? [] : paidApps.map(slug => appInfo(slug).serviceSlug)
-    const [{ data: page }, { data: pinned }] = await Promise.all([
-        selectAll(supabase, 'services', CATALOG_COLUMNS, filters, { column: 'name' }),
-        pinnedSlugs.length ? selectMany(supabase, 'services', CATALOG_COLUMNS, { enabled: true, slug: pinnedSlugs }) : Promise.resolve({ data: [] }),
-    ])
-    const rows = [...(pinned ?? []), ...(page ?? []).filter(row => !pinnedSlugs.includes(row.slug))]
-    return toVaultCatalogApps(rows, new Set(paidApps), await workspaceEdition(workspaceId))
+    if (text) return toVaultCatalogApps(rows.filter(row => row.name.toLowerCase().includes(text) || row.slug.includes(text)), new Set(paidApps), edition)
+    // Browsed without a query, the paid apps come first, ahead of the catalog by name.
+    const pinned = new Set<string>(paidApps.map(slug => appInfo(slug).serviceSlug))
+    return toVaultCatalogApps([...rows.filter(row => pinned.has(row.slug)), ...rows.filter(row => !pinned.has(row.slug))], new Set(paidApps), edition)
 }
 
 // The apps of the catalog sold per call on the Rerun credit (X), listed beside the paid apps. None
@@ -202,8 +189,8 @@ export async function vaultCatalog(workspaceId: number, query?: string): Promise
 export async function creditSoldApps(workspaceId: number): Promise<VaultCatalogApp[]> {
     const slugs = creditSoldServiceSlugs()
     if (slugs.length === 0) return []
-    const { data } = await selectMany(createServiceRoleClient(), 'services', CATALOG_COLUMNS, { enabled: true, slug: slugs })
-    return toVaultCatalogApps(data ?? [], new Set(), await workspaceEdition(workspaceId)).filter(app => app.usagePrice)
+    const [rows, edition] = await Promise.all([catalogRows(), workspaceEdition(workspaceId)])
+    return toVaultCatalogApps(rows.filter(row => slugs.includes(row.slug)), new Set(), edition).filter(app => app.usagePrice)
 }
 
 export type AddVaultSecretInput = { name: string; key: string; value: string; agentIds?: string[] }
