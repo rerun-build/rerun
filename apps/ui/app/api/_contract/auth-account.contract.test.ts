@@ -477,7 +477,7 @@ describe('signing in from the mobile app and its account', () => {
 
         // RER-840: the builds that turn push on one workspace at a time.
         describe('workspace by workspace', () => {
-            const sync = async (body: { push?: boolean } = {}) => {
+            const sync = async (body: { push?: boolean; appVersion?: string } = {}) => {
                 const { POST } = await import('@/app/api/v1/me/devices/push/route')
                 return expectContract(mobileApi.syncDevicePush, await callRoute(POST, mobileApi.syncDevicePush, { body: { token: PUSH_TOKEN, platform: 'ios', appVersion: '1.0.3 (40)', ...body } }))
             }
@@ -513,6 +513,16 @@ describe('signing in from the mobile app and its account', () => {
                 ] satisfies Rows<'device_tokens'>
                 expect(await sync()).toEqual({ on: true })
                 expect(written()).toMatchObject({ user_id: 'user-ada', token: PUSH_TOKEN, workspace_ids: [7] })
+            })
+
+            // RER-1898: the token from before the Apple team transfer is silenced, after its list was read.
+            it('gives an iPhone updated across the Apple team transfer the workspaces it rang for', async () => {
+                state.tables.device_tokens = [{ id: 'old', token: 'ExponentPushToken[old]', user_id: 'user-ada', platform: 'ios', app_version: '1.0.6 (88)', workspace_ids: [3], revoked_at: null, last_seen_at: '2026-12-22T16:52:12Z' }] satisfies Rows<'device_tokens'>
+                expect(await sync({ appVersion: '1.0.6 (92)' })).toEqual({ on: false })
+                expect(state.db?.writes('device_tokens')).toEqual([
+                    expect.objectContaining({ method: 'upsert', payload: expect.objectContaining({ token: PUSH_TOKEN, workspace_ids: [3], revoked_at: null }) }),
+                    expect.objectContaining({ method: 'update', payload: { revoked_at: expect.any(String) }, filters: [expect.objectContaining({ method: 'eq', args: ['id', 'old'] })] }),
+                ])
             })
 
             it('turns it on for the workspace of the call, keeping the others', async () => {
