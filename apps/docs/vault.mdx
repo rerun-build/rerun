@@ -127,6 +127,8 @@ Click **Add secret**.
 
 A coworker the secret is lent to is told the variable's name and the entry it comes from, not its value. It uses that variable in its commands and scripts before it asks you for a key. An MCP server the coworker registers itself cannot read it: to give a server the key, add that server to the Vault with the key in its **API key** field. An MCP server of the Vault cannot read it either: a server the machine starts by command reads only the variables of its own entry, never a secret's nor the coworker's own, so give it the key as an environment variable of its entry.
 
+A key already given to one coworker, or to your [Chief of Staff](/chief-of-staff), in the masked form of a chat is kept as its own variable. Ask your Chief of Staff to put it in the Vault: it moves it into a new secret lent to the coworkers you name, or to every coworker, and the variable leaves the coworker that held it. The value stays on your workspace's machine and never enters the chat. It takes the same rights as adding a secret, and the right to change the variables of the one that held it: Can manage on its Box for a coworker, the role that configures the Chief of Staff for the Chief of Staff (Admin by default). A key that one of its apps or its own MCP servers reads stays where it is: they read only its own variables, never the Vault, so the Chief of Staff says what reads it instead of moving it.
+
 ### Add an API
 
 An API lets a coworker call a REST API over HTTPS on its own, without a shell, a browser or an MCP server, and without ever seeing its credentials. Click **Custom**, then **API**.
