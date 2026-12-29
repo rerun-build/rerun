@@ -292,6 +292,36 @@ describe('screen control on a Windows PC', () => {
         expect(requests.some(request => request.cmd === 'watch' || request.cmd === 'raise')).toBe(false)
     })
 
+    // RER-1694: Windows cloaks the windows of its other virtual desktops; they used to read as closed.
+    it('lists a window of another desktop as such, after the ones on screen, refuses to begin on it, and lets it cover nothing', async () => {
+        const AUDIALS: HelperWindow = { id: '3030', pid: 880, app: 'Audials', title: 'Audials One', x: 0, y: 0, width: 1400, height: 900, otherDesktop: true }
+        const CHROME_AWAY: HelperWindow = { ...CHROME, id: '3040', title: 'Gmail', otherDesktop: true }
+        const { controller, requests } = setup({ os: 'win', windows: [AUDIALS, CHROME_AWAY, NOTEPAD, CHROME] })
+        const { windows } = (await controller.handle('c1', 'screen.windows', {})) as { windows: { id: string; otherDesktop?: boolean }[] }
+        expect(windows.map(window => [window.id, window.otherDesktop ?? false])).toEqual([
+            ['3014', false],
+            [CHROME.id, false],
+            ['3030', true],
+            ['3040', true],
+        ])
+        const refused = await failure(controller.handle('c1', 'screen.begin', { windowId: '3030', coworker: JULIA }))
+        expect(refused.code).toBe('other_desktop')
+        expect(refused.message).toBe('The Audials window is on another desktop of this PC.')
+        expect(requests.some(request => request.cmd === 'watch' || request.cmd === 'raise')).toBe(false)
+        expect(coveredBy([AUDIALS, NOTEPAD], NOTEPAD)).toBe(false)
+    })
+
+    it('ends the session when the window moves to another desktop, before any click lands on the one on screen', async () => {
+        const { controller, session, requests, ended, setWindows } = await begun(setup({ os: 'win', windows: [CHROME, NOTEPAD] }))
+        setWindows([{ ...CHROME, otherDesktop: true }, NOTEPAD])
+        const moved = await failure(controller.handle('c1', 'screen.act', { session, action: { action: 'click', x: 10, y: 10, button: 'left', double: false } }))
+        expect(moved.code).toBe('other_desktop')
+        expect(moved.message).toBe('The Chrome window is on another desktop of this PC.')
+        expect(requests.some(request => request.cmd === 'click')).toBe(false)
+        expect(ended.map(end => end.reason)).toEqual(['window_closed'])
+        expect(controller.current).toBeNull()
+    })
+
     // Brave opens its file picker in a utility process of its own: another pid, owned by the page's window.
     const BRAVE: HelperWindow = { id: '42', pid: 7152, app: 'Brave Browser', title: 'Upload test - Brave', x: 25, y: 15, width: 1555, height: 980 }
     const PICKER: HelperWindow = { id: '393618', pid: 4736, app: 'Brave Browser', title: 'This page wants to open', x: 36, y: 15, width: 940, height: 710, owner: BRAVE.id }

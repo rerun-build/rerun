@@ -6,7 +6,9 @@ use std::time::Duration;
 
 use serde_json::{json, Value};
 use windows_sys::Win32::Foundation::{CloseHandle, BOOL, FILETIME, HANDLE, HWND, LPARAM, POINT, RECT};
-use windows_sys::Win32::Graphics::Dwm::{DwmGetWindowAttribute, DWMWA_CLOAKED, DWMWA_EXTENDED_FRAME_BOUNDS};
+use windows_sys::core::{GUID, HRESULT};
+use windows_sys::Win32::Graphics::Dwm::{DwmGetWindowAttribute, DWMWA_CLOAKED, DWMWA_EXTENDED_FRAME_BOUNDS, DWM_CLOAKED_SHELL};
+use windows_sys::Win32::System::Com::{CoCreateInstance, CoInitializeEx, CLSCTX_ALL, COINIT_MULTITHREADED};
 use windows_sys::Win32::Security::{GetSidSubAuthority, GetSidSubAuthorityCount, GetTokenInformation, TokenIntegrityLevel, TOKEN_MANDATORY_LABEL, TOKEN_QUERY};
 use windows_sys::Win32::Storage::FileSystem::{GetFileVersionInfoSizeW, GetFileVersionInfoW, VerQueryValueW};
 use windows_sys::Win32::System::StationsAndDesktops::{CloseDesktop, GetUserObjectInformationW, OpenInputDesktop, DESKTOP_READOBJECTS, UOI_NAME};
@@ -55,10 +57,60 @@ fn class_of(hwnd: HWND) -> String {
     String::from_utf16_lossy(&buffer[..copied.max(0) as usize])
 }
 
-fn cloaked(hwnd: HWND) -> bool {
+fn cloaking(hwnd: HWND) -> u32 {
     let mut value: u32 = 0;
     let result = unsafe { DwmGetWindowAttribute(hwnd, DWMWA_CLOAKED as u32, &mut value as *mut u32 as *mut c_void, std::mem::size_of::<u32>() as u32) };
-    result == 0 && value != 0
+    if result == 0 {
+        value
+    } else {
+        0
+    }
+}
+
+fn cloaked(hwnd: HWND) -> bool {
+    cloaking(hwnd) != 0
+}
+
+// IVirtualDesktopManager, the documented part of virtual desktops (shobjidl_core.h), which windows-sys
+// declares no vtable for.
+#[repr(C)]
+struct VirtualDesktopManagerVtbl {
+    _query_interface: unsafe extern "system" fn(*mut c_void, *const GUID, *mut *mut c_void) -> HRESULT,
+    _add_ref: unsafe extern "system" fn(*mut c_void) -> u32,
+    _release: unsafe extern "system" fn(*mut c_void) -> u32,
+    is_window_on_current_virtual_desktop: unsafe extern "system" fn(*mut c_void, HWND, *mut BOOL) -> HRESULT,
+}
+
+const CLSID_VIRTUAL_DESKTOP_MANAGER: GUID = GUID::from_u128(0xaa509086_5ca9_4c25_8f95_589d3c07b48a);
+const IID_IVIRTUAL_DESKTOP_MANAGER: GUID = GUID::from_u128(0xa5cd92ff_29be_454c_8d04_d82879fb3f1b);
+
+// The manager lives as long as the helper, on the thread that answers requests.
+thread_local! {
+    static DESKTOPS: Option<usize> = virtual_desktop_manager();
+}
+
+fn virtual_desktop_manager() -> Option<usize> {
+    unsafe { CoInitializeEx(std::ptr::null(), COINIT_MULTITHREADED as u32) };
+    let mut manager: *mut c_void = std::ptr::null_mut();
+    let result = unsafe { CoCreateInstance(&CLSID_VIRTUAL_DESKTOP_MANAGER, std::ptr::null_mut(), CLSCTX_ALL, &IID_IVIRTUAL_DESKTOP_MANAGER, &mut manager) };
+    (result >= 0 && !manager.is_null()).then_some(manager as usize)
+}
+
+// Windows cloaks the windows of the other virtual desktops: they stay open, with their place on the
+// screen, and come back when the person switches to their desktop. A Store app it keeps suspended is
+// cloaked by the shell too, on this desktop: that one is no window a person sees.
+fn on_other_desktop(hwnd: HWND) -> bool {
+    if cloaking(hwnd) & DWM_CLOAKED_SHELL == 0 {
+        return false;
+    }
+    DESKTOPS.with(|manager| {
+        let Some(manager) = *manager else { return false };
+        let manager = manager as *mut c_void;
+        let vtable = unsafe { &**(manager as *mut *const VirtualDesktopManagerVtbl) };
+        let mut on_current: BOOL = 1;
+        let result = unsafe { (vtable.is_window_on_current_virtual_desktop)(manager, hwnd, &mut on_current) };
+        result >= 0 && on_current == 0
+    })
 }
 
 // The frame as the screen shows it, without the invisible borders Windows keeps for resizing.
@@ -91,9 +143,10 @@ fn owner_of(hwnd: HWND) -> Option<HWND> {
 }
 
 // A window as a person sees one: shown, with a title, and no tool window (a menu, a tooltip, a list
-// dropped from a field). Those are the ones listed, and the dialogs drawn over the window they belong to.
+// dropped from a field), on this virtual desktop or another one. Those are the ones listed, and the
+// dialogs drawn over the window they belong to.
 fn shown_as_window(hwnd: HWND) -> bool {
-    if unsafe { IsWindowVisible(hwnd) } == 0 || unsafe { IsIconic(hwnd) } != 0 || cloaked(hwnd) {
+    if unsafe { IsWindowVisible(hwnd) } == 0 || unsafe { IsIconic(hwnd) } != 0 || (cloaked(hwnd) && !on_other_desktop(hwnd)) {
         return false;
     }
     if unsafe { GetWindowLongW(hwnd, GWL_EXSTYLE) } as u32 & WS_EX_TOOLWINDOW != 0 {
@@ -267,6 +320,9 @@ fn listed(hwnd: HWND, parent_pid: u32) -> Option<Value> {
     if owner.elevated {
         window["elevated"] = true.into();
     }
+    if on_other_desktop(hwnd) {
+        window["otherDesktop"] = true.into();
+    }
     if let Some(opener) = owner_of(hwnd) {
         window["owner"] = id_of(opener).into();
     }
@@ -366,6 +422,10 @@ pub fn raise(window: Window) -> Result<(), String> {
     let hwnd = window.0;
     if let Some(message) = elevated_message(hwnd) {
         return Err(message);
+    }
+    // Brought to the front, it would switch the person's screen to its desktop.
+    if on_other_desktop(hwnd) {
+        return Err(format!("The {} window is on another desktop of this PC.", app_name(&process(pid_of(hwnd)))));
     }
     if unsafe { IsIconic(hwnd) } != 0 {
         unsafe { ShowWindow(hwnd, SW_RESTORE) };

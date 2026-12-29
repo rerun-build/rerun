@@ -123,9 +123,17 @@ function refusalOf(view: RemoteComputerView, err: RemoteCallError, window?: Remo
             return refusal(view, 'window_closed', `The window was closed on ${name}`, window)
         case 'elevated':
             return refusal(view, 'elevated', `${err.message} The user picks a window that does not run as administrator`, window)
+        case 'other_desktop':
+            return otherDesktopRefusal(view, err.message, window)
         default:
             return refusal(view, err.code, `${name} refused: ${err.message}`, window)
     }
+}
+
+// RER-1694: open, but on a virtual desktop of Windows the person is not looking at, where the mouse
+// cannot reach it.
+function otherDesktopRefusal(view: RemoteComputerView, message: string, window?: RemoteScreenWindow): Refusal {
+    return refusal(view, 'other_desktop', `${message.replace(/\.?$/, '.')} The user moves it to the desktop they are on (Win+Tab, then drag it there), or switches to its desktop, then asks you again`, window)
 }
 
 // A call the coworker got wrong (a missing x, a key the computer does not know, a click before any
@@ -195,6 +203,7 @@ export function remoteScreenTools(ctx: RunContext): ToolSet {
         const { windows } = await connection.call('screen.windows', { author })
         const window = grant.windowId ? windows.find(item => item.id === grant.windowId) : findScreenWindow(windows, wanted.app, wanted.title)
         if (!window) return refusal(view, 'window_closed', `The ${wanted.app}${wanted.title ? ` window "${wanted.title}"` : ' window'} the user said yes to is not open on #${view.handle} any more`)
+        if (window.otherDesktop) return otherDesktopRefusal(view, `The ${screenAppName(window.app)} window is on another desktop of #${view.handle}`, window)
         const opened = await connection.call('screen.begin', { windowId: window.id, coworker: { id: ctx.agent.id, name: ctx.agent.config.name }, author })
         return openScreenSession(ctx, { computerId: view.id, handle: view.handle, session: opened.session, window: opened.window, card: grant.card })
     }
@@ -205,7 +214,7 @@ export function remoteScreenTools(ctx: RunContext): ToolSet {
     // front-most of them; otherwise the coworker names the app it needs on the ask.
     async function takeUpKeptApp(view: RemoteComputerView, connection: RemoteConnection, kept: RemoteScreenGrant[]): Promise<ScreenGrant | null> {
         const { windows } = await connection.call('screen.windows', { author })
-        const covered = windows.filter(window => !window.elevated && kept.some(grant => keptCovers(grant, window, windows)))
+        const covered = windows.filter(window => !window.elevated && !window.otherDesktop && kept.some(grant => keptCovers(grant, window, windows)))
         const window = covered[0]
         if (!window || covered.some(other => !sameScreenApp(other.app, window.app))) return null
         const grant: ScreenGrant = { card: `kept:${newId()}`, window: { app: window.app, title: window.title }, windowId: window.id, approvedAt: Date.now() }
@@ -317,9 +326,11 @@ export function remoteScreenTools(ctx: RunContext): ToolSet {
             return { status: 'refused', reason: noneLeft, message: noneLeft === 'carry-on' ? message : `${message} Give the screen back with done first.`, window: shownWindow(current.window) }
         }
 
+        let acted = false
         try {
             if (action) {
                 await connection.call('screen.act', { session: current.session, action, author }, { timeoutMs: ACT_TIMEOUT_MS, signal: ctx.abortSignal })
+                acted = true
                 await sleep(SETTLE_MS, undefined, { signal: ctx.abortSignal })
             }
             const capture = await connection.call('screen.capture', { session: current.session, maxWidth: CAPTURE_MAX_WIDTH, author }, { timeoutMs: ACT_TIMEOUT_MS, signal: ctx.abortSignal })
@@ -343,6 +354,13 @@ export function remoteScreenTools(ctx: RunContext): ToolSet {
         } catch (err) {
             if (ctx.abortSignal?.aborted) throw err
             if (!(err instanceof RemoteCallError)) throw err
+            if (err.code === 'other_desktop') {
+                markScreenEnded(current, 'window_closed')
+                forgetScreenSession(current)
+                // The window left after the action went through: the coworker must not do it again.
+                const message = acted ? `Your ${input.action} went through, then the window moved: ${err.message}` : err.message
+                return otherDesktopRefusal(view, message, current.window)
+            }
             const endReason = current.ended ?? SESSION_ENDING_CODES[err.code]
             if (endReason && err.code !== 'locked' && err.code !== 'asleep' && err.code !== 'paused' && err.code !== 'disconnected') {
                 markScreenEnded(current, endReason)

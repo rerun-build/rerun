@@ -81,6 +81,20 @@ describe('one window of the screen', () => {
         expect(sameScreenApp('Code', 'Xcode')).toBe(false)
     })
 
+    // RER-1694: a window of another virtual desktop of Windows is found, after one on screen.
+    it('takes a window of the desktop on screen before one of another desktop', () => {
+        const bounds = { x: 0, y: 0, width: 100, height: 100 }
+        const open = [
+            { id: 'away', app: 'Audials', title: 'Audials One', bounds, otherDesktop: true },
+            { id: 'here', app: 'Audials', title: 'Audials One', bounds },
+            { id: 'code', app: 'Code', title: 'notes.md', bounds, otherDesktop: true },
+            { id: 'xcode', app: 'Xcode', title: 'App', bounds },
+        ]
+        expect(findScreenWindow(open, 'Audials')?.id).toBe('here')
+        expect(findScreenWindow(open.slice(0, 1), 'Audials')?.id).toBe('away')
+        expect(findScreenWindow(open, 'Code')?.id).toBe('code')
+    })
+
     // RER-1098: how long a window kept for longer holds, read on the device of the person who answers.
     it('ends a kept window an hour on, at 23:59 of the same day, or never', () => {
         const afternoon = new Date(2026, 11, 15, 17, 30)

@@ -165,12 +165,13 @@ export function remoteComputerTools(ctx: RunContext): ToolSet {
             const { windows } = await connection.call('screen.windows', { author })
             const window = findScreenWindow(windows, wanted.app, wanted.window)
             if (window?.elevated) return `Not asked: the ${window.app} window on ${name} runs as administrator, and Windows lets no other app click or type in it. Tell the user to pick another window, or to open that app without administrator rights; do not retry.`
+            if (window?.otherDesktop) return `Not asked: the ${window.app} window on ${name} is on another desktop of Windows, where coworkers cannot use it. Tell the user to move it to the desktop they are on (Win+Tab, then drag it there), or to switch to its desktop, then ask again; do not retry.`
             if (window) {
                 const keptForIt = kept.find(grant => keptCovers(grant, window, windows)) ?? null
                 if (!keptForIt && ctx.unattended) return nobodyThere
                 return { window: { id: window.id, app: window.app, title: window.title }, kept: keptForIt }
             }
-            const open = [...new Set(windows.slice(0, 15).map(item => `${item.app}${item.title ? ` (${item.title})` : ''}`))].join(', ')
+            const open = [...new Set(windows.slice(0, 15).map(item => `${item.app}${item.title ? ` (${item.title})` : ''}${item.otherDesktop ? ' on another desktop' : ''}`))].join(', ')
             return `Not asked: no ${wanted.app}${wanted.window ? ` window "${wanted.window}"` : ' window'} is open on ${name}.${open ? ` Open windows: ${open}.` : ''} Ask again naming one of them, or tell the user to open it first.`
         } catch (err) {
             if (!(err instanceof RemoteCallError)) throw err
