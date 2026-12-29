@@ -22,7 +22,7 @@ import { VAULT_METHOD_KINDS, compileIntoVault } from '@/lib/vault/install'
 import { decompileMigrationCopy } from '@/lib/vault/copies'
 import { emptyRetiredRegistrySignIns, emptyVaultEntry } from '@/lib/vault/empty-entry'
 import { isRegistryItem, vaultRegistryKey } from '@/lib/vault/registry-view'
-import { assertCanChangeItem, canChangeItem, lendVaultEntry, readItem, recordVaultAccess, recordVaultAdded, rethrowConflict, vaultContext, type VaultContext } from '@/app/api/_services/vault.service'
+import { assertCanChangeItem, canChangeItem, lendVaultEntry, readItem, recordVaultAccess, recordVaultAdded, rethrowConflict, seenVaultItems, vaultContext, type VaultContext } from '@/app/api/_services/vault.service'
 import { AccessDeniedError } from '@/app/api/_auth/access'
 import { getMcpServerStatuses, supportsVault } from '@/lib/engine/client'
 import type { ConnectionTest } from '@/lib/services/connection-test'
@@ -603,12 +603,12 @@ type VaultInstallTarget = { conn: EngineConnection; engineAgentId: string; itemI
 // The entries of this account the coworker does not hold yet. A connected one is lent as it is when the
 // install brings nothing; one other coworkers use is never compiled again from here, or a typo in a key
 // would disconnect them. Only an entry still waiting on its sign-in, or a connected one nobody uses any
-// more given a new value, is taken back. Another account of the app has a key of its own.
-async function vaultEntryToReuse(conn: EngineConnection, engineAgentId: string, key: string, authMethodId: string, values: Record<string, string>): Promise<{ lend?: VaultItemSummary; join?: VaultItemSummary }> {
+// more given a new value, is taken back. Another account of the app has a key of its own, and one the
+// caller does not see in the Vault is never offered.
+async function vaultEntryToReuse(ctx: VaultContext, engineAgentId: string, key: string, authMethodId: string, values: Record<string, string>): Promise<{ lend?: VaultItemSummary; join?: VaultItemSummary }> {
     const typed = Object.values(values).some(value => value.trim())
-    const candidates = (await listVaultItems(conn))
-        .filter(item => isRegistryItem(item) && vaultRegistryKey(item) === key && !item.sharedWithAll && !item.agentIds.includes(engineAgentId))
-        .sort((a, b) => b.agentIds.length - a.agentIds.length || b.updatedAt.localeCompare(a.updatedAt))
+    const sameAccount = (await listVaultItems(ctx.conn)).filter(item => isRegistryItem(item) && vaultRegistryKey(item) === key && !item.sharedWithAll && !item.agentIds.includes(engineAgentId))
+    const candidates = (await seenVaultItems(ctx, sameAccount)).sort((a, b) => b.agentIds.length - a.agentIds.length || b.updatedAt.localeCompare(a.updatedAt))
     const lend = typed ? undefined : candidates.find(item => item.status === 'active' && item.authMethodId === authMethodId)
     return { lend, join: lend ? undefined : candidates.find(item => item.status !== 'active' || (typed && item.agentIds.length === 0)) }
 }
@@ -632,7 +632,7 @@ async function vaultInstallTarget(agentId: string, key: string, method: AuthMeth
     const createdBy = signerIdOf(ctx.actor)
     if (!entry?.vaultItemId) {
         if (ctx.actor.kind === 'workspace' || ownEntry) return { conn, engineAgentId, itemId: null, createdBy, ctx }
-        const { lend, join } = await vaultEntryToReuse(conn, engineAgentId, key, method.id, values)
+        const { lend, join } = await vaultEntryToReuse(ctx, engineAgentId, key, method.id, values)
         if (lend) return { conn, engineAgentId, itemId: null, createdBy, ctx, lend }
         const joining = !!join && (await canChangeItem(ctx.actor, join, ctx, engineAgentId))
         return { conn, engineAgentId, itemId: joining ? join.id : null, createdBy, ctx, joining }

@@ -33,6 +33,7 @@ vi.mock('./vault.service', async () => ({
     assertCanChangeItem: vi.fn(async () => {}),
     canChangeItem: vi.fn(async () => true),
     lendVaultEntry: vi.fn(),
+    seenVaultItems: vi.fn(async (_ctx: unknown, items: unknown[]) => items),
 }))
 vi.mock('@/lib/services/registry', async importOriginal => ({
     ...(await importOriginal<typeof import('@/lib/services/registry')>()),

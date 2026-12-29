@@ -57,7 +57,7 @@ export function PaidAppDialogFrame({ slug, name, hiddenDescription, open, onOpen
 // The first page has no account yet: the app is introduced whole, without the header. `requested`:
 // opened to add an account, the app is introduced even with accounts connected.
 export function isPaidAppIntro(overview: AppsOverview | null, requested = false): boolean {
-    return overview !== null && (requested || overview.connections.length === 0)
+    return overview !== null && (requested || overview.accountCount === 0)
 }
 
 type PaidAppAccountsStepProps = {

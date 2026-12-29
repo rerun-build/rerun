@@ -110,6 +110,9 @@ export type AppsOverview = {
     // are not on the bill, so they do not hold the billing dialog's "−" back.
     slotsInUse: number
     canRemoveSlot: boolean
+    // Every account of the workspace, `connections` being those the caller reaches (a member limited to
+    // some Boxes sees fewer).
+    accountCount: number
     connections: AppConnectionView[]
 }
 

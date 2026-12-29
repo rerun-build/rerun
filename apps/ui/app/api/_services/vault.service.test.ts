@@ -6,7 +6,7 @@ import { EngineRequestError, supportsForemanCoworker, supportsVault } from '@/li
 import { attachVaultItem, deleteVaultItem, getVaultItem, listVaultItems, patchVaultItem } from '@/lib/engine/vault-client'
 import { recordAudit } from './audit.service'
 import { revokeVaultComposioAccount } from '@/lib/vault/composio'
-import { VaultUnavailableError, attachVaultEntry, canChangeItem, coworkerVault, deleteVaultEntry, listVault, shareVaultEntry } from './vault.service'
+import { VaultUnavailableError, attachVaultEntry, canChangeItem, coworkerVault, deleteVaultEntry, listVault, seenVaultItems, shareVaultEntry, vaultContext } from './vault.service'
 
 beforeEach(resetVault)
 
@@ -18,14 +18,37 @@ describe('the Vault of a box', () => {
 })
 
 describe('listing', () => {
-    it('shows every entry to any member, naming only the coworkers they can see', async () => {
+    it('shows a member only the entries used in a Box they see, or by every coworker', async () => {
         const listing = await listVault(user)
-        expect(listing.entries.map(e => e.id)).toEqual(['item-1', 'item-2', 'item-3'])
-        expect(listing.entries[1].coworkers).toEqual([])
-        expect(listing.entries[1].hiddenCoworkers).toBe(2)
+        expect(listing.entries.map(e => e.id)).toEqual(['item-3'])
         expect(listing.coworkers.map(c => [c.id, c.canManage])).toEqual([['bob', false]])
         expect(listing.canAdd).toBe(false)
         expect(listing.isAdmin).toBe(false)
+    })
+
+    it('names on an entry it shows only the coworkers the member can see, and counts the others', async () => {
+        vi.mocked(listVaultItems).mockResolvedValue([item({ agentIds: ['e-bob', 'e-carol'] })] as never)
+        const [entry] = (await listVault(user)).entries
+        expect(entry.coworkers.map(c => c.id)).toEqual(['bob'])
+        expect(entry.hiddenCoworkers).toBe(1)
+    })
+
+    it('shows an entry no coworker uses yet, and hides one only coworkers the hub does not know use', async () => {
+        vi.mocked(listVaultItems).mockResolvedValue([item({ id: 'free', agentIds: [] }), item({ id: 'ghost', agentIds: ['e-gone'] })] as never)
+        expect((await listVault(user)).entries.map(e => e.id)).toEqual(['free'])
+        expect((await listVault(admin)).entries.map(e => e.id)).toEqual(['free', 'ghost'])
+    })
+
+    it('keeps, out of a list of entries, those the caller sees', async () => {
+        const entries = [item({ id: 'b', agentIds: ['e-bob'] }), item({ id: 'private', agentIds: ['e-carol'] })] as never
+        expect((await seenVaultItems(await vaultContext(user), entries)).map(e => e.id)).toEqual(['b'])
+        expect((await seenVaultItems(await vaultContext(admin), entries)).map(e => e.id)).toEqual(['b', 'private'])
+    })
+
+    it('answers an entry the member does not see as one that does not exist', async () => {
+        vi.mocked(getVaultItem).mockResolvedValue(item({ agentIds: ['e-carol'] }) as never)
+        await expect(attachVaultEntry('item-1', 'alice', managerOfA)).rejects.toMatchObject({ code: 'vaultItemNotFound' })
+        expect(attachVaultItem).not.toHaveBeenCalled()
     })
 
     it('lets a manager of one Box add, and attach to the coworkers of that Box only', async () => {
@@ -162,6 +185,12 @@ describe("a coworker's side of the Vault", () => {
         expect(forManager?.available.map(i => i.id)).toEqual(['other'])
         expect(forManager?.canAttach).toBe(true)
         expect((await coworkerVault('bob', managerOfA))?.canAttach).toBe(false)
+    })
+
+    it('offers only the entries used in a Box the caller sees', async () => {
+        vi.mocked(listVaultItems).mockResolvedValue([item({ id: 'b', kind: 'secret', slug: null, agentIds: ['e-bob'] }), item({ id: 'private', kind: 'secret', slug: null, agentIds: ['e-carol'] })] as never)
+        expect((await coworkerVault('alice', managerOfA))?.available.map(i => i.id)).toEqual(['b'])
+        expect((await coworkerVault('alice', admin))?.available.map(i => i.id)).toEqual(['b', 'private'])
     })
 
     it("shows the Chief of Staff's side to every member, and lets only an admin attach to it", async () => {

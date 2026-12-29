@@ -34,6 +34,7 @@ const overview = (slug: AppsOverview['slug']): AppsOverview => ({
     allowance: 'free_slot',
     slotsInUse: 0,
     canRemoveSlot: false,
+    accountCount: 0,
     connections: [],
 })
 
@@ -117,7 +118,7 @@ describe('WhatsApp Pro dialog', () => {
     // A client workspace of an agency: the agency gives its accounts, it never sees a price nor buys one.
     it('asks the agency for another account once every one it gave is taken, with no price', () => {
         const connection = { id: 'c1', label: 'Le Comptoir', status: 'connected' as const, pauseReason: null, pausedUntil: null, createdAt: '2026-12-01T00:00:00Z', agents: [] }
-        show({ kind: 'accounts' }, noop, undefined, { ...overview('whatsapp'), managed: true, allowance: 'buy_slot', connections: [connection] })
+        show({ kind: 'accounts' }, noop, undefined, { ...overview('whatsapp'), managed: true, allowance: 'buy_slot', connections: [connection], accountCount: 1 })
         const text = document.body.textContent ?? ''
         expect(text).toContain('Ask Nordlys to add an account')
         expect(text).toContain('given by Nordlys')
@@ -127,7 +128,7 @@ describe('WhatsApp Pro dialog', () => {
     it('opens who answers from a connected number', async () => {
         const senderRouting = routing(null)
         const connection = { id: 'c1', label: 'Le Comptoir', status: 'connected' as const, pauseReason: null, pausedUntil: null, createdAt: '2026-12-01T00:00:00Z', agents: [] }
-        show({ kind: 'accounts' }, noop, senderRouting, { ...overview('whatsapp'), connections: [connection] })
+        show({ kind: 'accounts' }, noop, senderRouting, { ...overview('whatsapp'), connections: [connection], accountCount: 1 })
         const open = document.querySelector<HTMLButtonElement>('button[aria-label="Who answers on Le Comptoir"]')
         expect(open).not.toBeNull()
         await act(async () => open?.click())
@@ -247,7 +248,7 @@ describe('LinkedIn Pro dialog', () => {
 
     // The workspace menu's Add-ons offers one more account: the app is presented again, its accounts aside.
     it('opens on the presentation when asked, with an account already connected', () => {
-        const connected = { ...overview('linkedin'), connections: [{ id: 'c1', label: 'Léa', status: 'connected' as const, pauseReason: null, pausedUntil: null, createdAt: '2026-12-01T00:00:00Z', agents: [] }] }
+        const connected = { ...overview('linkedin'), connections: [{ id: 'c1', label: 'Léa', status: 'connected' as const, pauseReason: null, pausedUntil: null, createdAt: '2026-12-01T00:00:00Z', agents: [] }], accountCount: 1 }
         const showConnected = (intro: boolean) =>
             act(() =>
                 root.render(
@@ -287,7 +288,7 @@ describe('A paid app during the workspace trial', () => {
     })
 
     it('names the plan under the accounts, over a yearly plan too', () => {
-        showLinkedin({ kind: 'accounts' }, { ...trial('linkedin'), interval: 'yearly', slotPriceCents: 10800, planPriceCents: 27600, stripeSlots: 1, allowance: 'buy_slot', connections: [connection] })
+        showLinkedin({ kind: 'accounts' }, { ...trial('linkedin'), interval: 'yearly', slotPriceCents: 10800, planPriceCents: 27600, stripeSlots: 1, allowance: 'buy_slot', connections: [connection], accountCount: 1 })
         expect(text()).toContain('$0 during your trial, then $108/yr each on top of your Pro plan ($276/yr)')
     })
 
@@ -371,7 +372,7 @@ describe('A paid app during the workspace trial', () => {
     })
 
     it('keeps the price of a paid workspace as it was', () => {
-        showLinkedin({ kind: 'accounts' }, { ...overview('linkedin'), slotPriceCents: 900, stripeSlots: 2, allowance: 'buy_slot', connections: [connection] })
+        showLinkedin({ kind: 'accounts' }, { ...overview('linkedin'), slotPriceCents: 900, stripeSlots: 2, allowance: 'buy_slot', connections: [connection], accountCount: 1 })
         expect(text()).toContain('$9/mo each, billed with your plan')
         expect(text()).not.toContain('Pro plan')
     })
@@ -387,7 +388,7 @@ describe('Slack Pro dialog', () => {
                 <SlackProDialogView
                     open
                     {...handlers}
-                    overview={{ ...overview('slack'), managed: true, allowance: 'buy_slot', connections: [connection] }}
+                    overview={{ ...overview('slack'), managed: true, allowance: 'buy_slot', connections: [connection], accountCount: 1 }}
                     teamName="Acme"
                     tokenReady
                     candidates={[]}

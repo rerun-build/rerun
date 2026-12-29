@@ -1,8 +1,7 @@
 import { signedInUserId, type Actor } from '@/app/api/_auth/access'
 import { assertPermissionOnAgent } from '@/app/api/_auth/permissions'
-import { assertCanAdd, vaultContext } from '@/app/api/_services/vault.service'
+import { assertCanAdd, readItem, vaultContext } from '@/app/api/_services/vault.service'
 import { getBrand } from '@/lib/brand/server'
-import { getVaultItem } from '@/lib/engine/vault-client'
 import { OAUTH_COOKIE_PATH, OAUTH_COOKIE_PREFIX, type ClientInfo, type OAuthContext, buildAuthorizeUrl, callbackUrl, discoverAuthServer, encodeContext, isPreRegistered, ownClientOf, resolveClient, withExtraScopes } from '@/lib/mcp-oauth'
 import { createPkce } from '@/lib/oauth/pkce'
 import { assertSignInOffered } from '@/lib/services/editions'
@@ -30,7 +29,7 @@ export async function POST(req: Request) {
             // An entry signs in where it was compiled to: its own server and address, never the caller's.
             const ctx = await vaultContext()
             await assertCanAdd(ctx.actor)
-            const item = await getVaultItem(ctx.conn, body.vaultItemId)
+            const item = await readItem(ctx, body.vaultItemId)
             if (!item.oauth || item.oauth.serverName !== serverName) return NextResponse.json(refusal('vaultEntryOtherServer'), { status: 400 })
             mcpUrl = item.oauth.url
             extraScopes = item.oauth.extraScopes

@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import type { Actor } from '@/app/api/_auth/access'
-import { assertAgentInWorkspace } from '@/app/api/_auth/access'
+import { actorFromContext, assertAgentInWorkspace, can, visibleSpaceIds } from '@/app/api/_auth/access'
 import { assertPermissionOnAgent } from '@/app/api/_auth/permissions'
 import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
 import { fakeSupabase, tableResolver, writeMethodOf, type FakeSupabase } from '@/test/supabase-fake'
@@ -15,7 +15,7 @@ import { addPaidSlot } from '@/lib/apps/stripe-slots'
 import { addAppSlot, attachAgentToConnection, detachAgentFromConnection, getAgentAppAccounts, getAppsOverview, removeAppSlot, setAgentWakeEvents, submitAppCheckpoint } from './apps.service'
 
 vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
-vi.mock('@/app/api/_auth/access', () => ({ assertAgentInWorkspace: vi.fn() }))
+vi.mock('@/app/api/_auth/access', () => ({ assertAgentInWorkspace: vi.fn(), actorFromContext: vi.fn(), can: vi.fn(), visibleSpaceIds: vi.fn() }))
 vi.mock('@/app/api/_auth/permissions', () => ({ assertPermissionOnAgent: vi.fn() }))
 vi.mock('@/app/api/_auth/ownership', () => ({
     AuthorizationError: class AuthorizationError extends Error {},
@@ -57,6 +57,9 @@ beforeEach(() => {
     vi.clearAllMocks()
     vi.mocked(assertPermissionOnAgent).mockImplementation(async agentId => ({ actor: KEY_ACTOR, agent: { id: agentId, engine_agent_id: 'engine-1' } }) as never)
     vi.mocked(requireWorkspaceContext).mockRejectedValue(new Error('no browser session'))
+    vi.mocked(actorFromContext).mockReturnValue(KEY_ACTOR as never)
+    vi.mocked(can).mockReturnValue(true)
+    vi.mocked(visibleSpaceIds).mockResolvedValue('all')
 })
 
 describe('attachAgentToConnection', () => {
@@ -70,6 +73,21 @@ describe('attachAgentToConnection', () => {
         expect(supabase.chainsOn('app_connections')[0]).toContainEqual({ table: 'app_connections', method: 'eq', args: ['workspace_id', 7] })
         expect(supabase.writes('app_connection_agents')).toEqual([expect.objectContaining({ method: 'upsert', payload: { agent_id: 'agent-1', app_slug: 'linkedin', connection_id: 'conn-a' } })])
         expect(syncAppConnector).toHaveBeenCalledWith(supabase.client, 'agent-1', 'linkedin')
+    })
+
+    it('refuses an account only coworkers of Boxes the member does not see use', async () => {
+        vi.mocked(can).mockReturnValue(false)
+        vi.mocked(visibleSpaceIds).mockResolvedValue(new Set(['box-mine']))
+        supabase = fakeSupabase((table, calls) => {
+            if (table === 'app_connections') return { data: { status: 'connected' } }
+            if (table === 'app_connection_agents' && !writeMethodOf(calls)) return { data: [{ agent_id: 'hidden', connection_id: 'conn-a' }] }
+            if (table === 'agents') return { data: [{ id: 'hidden', name: 'Hidden', kind: 'coworker', space_id: 'box-other' }] }
+            return undefined
+        })
+        withServiceRole(supabase)
+
+        await expect(attachAgentToConnection('linkedin', 'agent-1', 'conn-a', KEY_ACTOR)).rejects.toThrow('accountNotFound')
+        expect(supabase.writes('app_connection_agents')).toEqual([])
     })
 
     it('refuses an account the actor workspace does not hold', async () => {
@@ -252,6 +270,64 @@ function useClientWorkspace(given: number, connections: { id: string; status: st
     })
     vi.mocked(requireWorkspaceContext).mockResolvedValue({ workspace: { id: 7 }, supabase: supabase.client } as never)
 }
+
+const ACCOUNT = { label: null, pause_reason: null, paused_until: null, created_at: '2026-12-01T00:00:00Z', status: 'connected' }
+
+function useAccountsAcrossBoxes() {
+    supabase = fakeSupabase(table => {
+        if (table === 'workspaces') return { data: CLIENT }
+        if (table === 'workspace_apps') return { data: { slots: 4, status: 'active', trial_ends_at: null, trial_settled_at: null } }
+        if (table === 'app_connections') return { data: ['c-mine', 'c-hidden', 'c-free', 'c-chief'].map(id => ({ ...ACCOUNT, id })) }
+        if (table === 'app_connection_agents')
+            return {
+                data: [
+                    { agent_id: 'mine', connection_id: 'c-mine' },
+                    { agent_id: 'hidden', connection_id: 'c-mine' },
+                    { agent_id: 'hidden', connection_id: 'c-hidden' },
+                    { agent_id: 'chief', connection_id: 'c-chief' },
+                ],
+            }
+        if (table === 'agents')
+            return {
+                data: [
+                    { id: 'mine', name: 'Mine', kind: 'coworker', space_id: 'box-mine' },
+                    { id: 'hidden', name: 'Hidden', kind: 'coworker', space_id: 'box-other' },
+                    { id: 'chief', name: 'Chief of Staff', kind: 'foreman', space_id: null },
+                ],
+            }
+        return undefined
+    })
+    vi.mocked(requireWorkspaceContext).mockResolvedValue({ workspace: { id: 7 }, supabase: supabase.client } as never)
+}
+
+describe('the accounts a member limited to some Boxes reaches', () => {
+    beforeEach(() => {
+        useAccountsAcrossBoxes()
+        vi.mocked(visibleSpaceIds).mockResolvedValue(new Set(['box-mine']))
+    })
+
+    it('lists the accounts used in their Boxes, by the Chief of Staff or by nobody, naming only the coworkers they see, and counts every account', async () => {
+        vi.mocked(can).mockReturnValue(false)
+        const overview = await getAppsOverview('whatsapp')
+        expect(overview.connections.map(connection => [connection.id, connection.agents.map(agent => agent.name)])).toEqual([
+            ['c-mine', ['Mine']],
+            ['c-free', []],
+            ['c-chief', ['Chief of Staff']],
+        ])
+        expect(overview.accountCount).toBe(4)
+    })
+
+    it('lists every account to a role that manages the paid apps', async () => {
+        const overview = await getAppsOverview('whatsapp')
+        expect(overview.connections.map(connection => [connection.id, connection.agents.map(agent => agent.name)])).toEqual([
+            ['c-mine', ['Mine', 'Hidden']],
+            ['c-hidden', ['Hidden']],
+            ['c-free', []],
+            ['c-chief', ['Chief of Staff']],
+        ])
+        expect(overview.accountCount).toBe(4)
+    })
+})
 
 describe('the accounts an organization gives a client workspace', () => {
     it('lets it connect up to what it was given, with no Stripe of its own and nothing to buy', async () => {

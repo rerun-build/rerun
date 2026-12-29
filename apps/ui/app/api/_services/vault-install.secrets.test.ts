@@ -14,6 +14,7 @@ vi.mock('./vault.service', async () => {
     const alice = { id: 'alice', engineAgentId: 'e-alice', name: 'Alice', spaceId: 'box' }
     return {
         rethrowConflict: actual.rethrowConflict,
+        readItem: async (ctx: { conn: never }, id: string) => (await import('@/lib/engine/vault-client')).getVaultItem(ctx.conn, id),
         requireManageShared: actual.requireManageShared,
         vaultContext: vi.fn(async (actor?: unknown) => ({ actor: actor ?? { kind: 'user', userId: 'user-1', workspaceId: 7 }, conn: {}, coworkers: [alice], byEngineId: new Map([[alice.engineAgentId, alice]]) })),
         assertCanAdd: vi.fn(async () => {}),

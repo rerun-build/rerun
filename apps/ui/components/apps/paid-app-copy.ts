@@ -27,7 +27,7 @@ function shortDate(iso: string, locale: string) {
 }
 
 export function slotTotal(overview: AppsOverview): number {
-    return Math.max(overview.stripeSlots + (overview.subscriberTrialEndsAt ? 1 : 0), overview.connections.length)
+    return Math.max(overview.stripeSlots + (overview.subscriberTrialEndsAt ? 1 : 0), overview.accountCount)
 }
 
 export function workspaceBlockedReason(t: AppsTranslator, overview: AppsOverview): string | undefined {

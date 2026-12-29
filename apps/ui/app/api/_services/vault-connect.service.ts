@@ -1,10 +1,10 @@
 import type { Actor } from '@/app/api/_auth/access'
 import { claimParkedSignIn } from '@/app/api/_services/oauth-claim.service'
-import { assertCanAdd, markVaultEntryAuthorized, vaultContext } from '@/app/api/_services/vault.service'
+import { assertCanAdd, markVaultEntryAuthorized, readItem, vaultContext } from '@/app/api/_services/vault.service'
 import { connectVaultComposio, connectVaultManaged, discardVaultComposioAccount } from '@/app/api/_services/vault-sign-in.service'
 import { requestingDesktop, vaultConnectUrl } from '@/app/api/v1/_lib/service-view'
 import { ApiError } from '@/lib/api-error'
-import { getVaultItem, putVaultToken } from '@/lib/engine/vault-client'
+import { putVaultToken } from '@/lib/engine/vault-client'
 import { AppError, refusal } from '@/lib/i18n/action-error'
 import { engineClientSecret } from '@/lib/mcp-oauth'
 import { appReturnBase } from '@/lib/oauth/app-return'
@@ -15,9 +15,10 @@ import type { ConnectTarget } from '@rerun/contracts'
 // claims it for the entry it started the sign-in for.
 
 export async function startVaultSignIn(req: Request, itemId: string, actor?: Actor): Promise<ConnectTarget> {
-    const { actor: member, conn } = await vaultContext(actor)
+    const ctx = await vaultContext(actor)
+    const { actor: member } = ctx
     await assertCanAdd(member)
-    const item = await getVaultItem(conn, itemId)
+    const item = await readItem(ctx, itemId)
     if (!item.oauth && !item.managed && !item.composio) throw new AppError('vaultEntryOtherServer')
     if (member.kind !== 'user') throw new AppError('authorizationFailed')
     return { url: vaultConnectUrl(req, member, item.id), returnUrl: appReturnBase(requestingDesktop(req)) }
@@ -32,7 +33,7 @@ export async function claimVaultSignIn(itemId: string, claim: string, { actor, a
     const { actor: member, conn } = ctx
     await assertCanAdd(member)
     if (member.kind !== 'user') throw new AppError('authorizationFailed')
-    const item = await getVaultItem(conn, itemId)
+    const item = await readItem(ctx, itemId)
     const parked = await claimParkedSignIn(claim, { agentId: '', workspaceId: member.workspaceId, userId: member.userId })
     // The row names the entry it was parked for: it never connects another one of the workspace.
     if (parked.kind === 'composio') {

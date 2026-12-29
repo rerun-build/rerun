@@ -33,7 +33,8 @@ import { workspaceHasChiefOfStaff } from '@/lib/foreman/availability.server'
 // coworkers turned into the hub's. Every value stays on the box; nothing here reads one.
 //
 // | Action                                    | Who                                   |
-// | List (names, accounts, never a value)     | any member                            |
+// | List (names, accounts, never a value)     | any member, for the entries used in a |
+// |                                           | Box they see (seesVaultItem)          |
 // | Add an entry, reconnect it                | `manage` on at least one Box          |
 // | Attach or detach a coworker               | `manage` on that coworker's Box       |
 // | Share with everyone, change, delete       | an admin, or whoever manages every    |
@@ -76,16 +77,17 @@ export async function vaultContext(actor?: Actor): Promise<VaultContext> {
     const engine = await findWorkspaceEngine(resolved.workspaceId)
     if (!engine) throw new NoEngineError()
     if (!(await supportsVault(engine.conn))) throw new VaultUnavailableError()
-    const [{ data }, foremanCoworker, chiefOfStaff] = await Promise.all([
-        selectAll(createServiceRoleClient(), 'agents', ['id', 'engine_agent_id', 'name', 'space_id'] as const, { workspace_id: resolved.workspaceId, kind: 'coworker' }),
-        supportsForemanCoworker(engine.conn),
-        workspaceHasChiefOfStaff(resolved.workspaceId),
-    ])
-    const withForeman = foremanCoworker && chiefOfStaff
-    const coworkers = (data ?? []).filter(sitsInABox).flatMap(row => (row.engine_agent_id ? [{ id: row.id, engineAgentId: row.engine_agent_id, name: row.name, spaceId: row.space_id }] : []))
-    if (withForeman) coworkers.unshift(FOREMAN_VAULT_COWORKER)
-    return { actor: resolved, conn: engine.conn, coworkers, byEngineId: new Map(coworkers.map(c => [c.engineAgentId, c])) }
+    const [boxed, foremanCoworker, chiefOfStaff] = await Promise.all([boxedCoworkers(resolved.workspaceId), supportsForemanCoworker(engine.conn), workspaceHasChiefOfStaff(resolved.workspaceId)])
+    const coworkers = foremanCoworker && chiefOfStaff ? [FOREMAN_VAULT_COWORKER, ...boxed] : boxed
+    return { actor: resolved, conn: engine.conn, coworkers, byEngineId: byEngineIdOf(coworkers) }
 }
+
+async function boxedCoworkers(workspaceId: number): Promise<VaultCoworker[]> {
+    const { data } = await selectAll(createServiceRoleClient(), 'agents', ['id', 'engine_agent_id', 'name', 'space_id'] as const, { workspace_id: workspaceId, kind: 'coworker' })
+    return (data ?? []).filter(sitsInABox).flatMap(row => (row.engine_agent_id ? [{ id: row.id, engineAgentId: row.engine_agent_id, name: row.name, spaceId: row.space_id }] : []))
+}
+
+const byEngineIdOf = (coworkers: VaultCoworker[]) => new Map(coworkers.map(c => [c.engineAgentId, c]))
 
 // An entry shared with every coworker, and deleting an entry, reach coworkers in every Box.
 export function canManageShared(actor: Actor): boolean {
@@ -169,13 +171,33 @@ export async function rethrowConflict<T>(ctx: Pick<VaultContext, 'byEngineId'>, 
     }
 }
 
+// A member sees an entry used in a Box they see, by the Chief of Staff, whom every member reaches, by
+// every coworker, or by none yet. An engine id the hub does not know names no Box they see.
+function seesVaultItem(item: VaultItemSummary, visible: 'all' | Set<string>, byEngineId: Map<string, VaultCoworker>): boolean {
+    if (visible === 'all' || item.sharedWithAll || item.agentIds.length === 0) return true
+    return item.agentIds.some(id => {
+        const coworker = byEngineId.get(id)
+        return id === FOREMAN_AGENT_ID || (coworker !== undefined && visible.has(coworker.spaceId))
+    })
+}
+
+export async function seenVaultItems(ctx: Pick<VaultContext, 'actor' | 'byEngineId'>, items: VaultItemSummary[]): Promise<VaultItemSummary[]> {
+    if (items.length === 0) return items
+    const visible = await visibleSpaceIds(ctx.actor)
+    return items.filter(item => seesVaultItem(item, visible, ctx.byEngineId))
+}
+
+// An entry the caller does not see answers as one that does not exist.
 export async function readItem(ctx: VaultContext, id: string): Promise<VaultItemSummary> {
-    try {
-        return await getVaultItem(ctx.conn, id)
-    } catch (err) {
-        if (err instanceof EngineRequestError && err.status === 404) throw new AuthorizationError('vaultItemNotFound')
-        throw err
-    }
+    const notFound = new AuthorizationError('vaultItemNotFound')
+    const [item, visible] = await Promise.all([
+        getVaultItem(ctx.conn, id).catch(err => {
+            throw err instanceof EngineRequestError && err.status === 404 ? notFound : err
+        }),
+        visibleSpaceIds(ctx.actor),
+    ])
+    if (!seesVaultItem(item, visible, ctx.byEngineId)) throw notFound
+    return item
 }
 
 // The box names an app it moved into the Vault on its own by its slug: it has no catalog to read.
@@ -190,7 +212,8 @@ async function withCatalogNames(items: VaultItemSummary[]): Promise<VaultItemSum
 
 export async function listVault(actor?: Actor): Promise<VaultListing> {
     const ctx = await vaultContext(actor)
-    const [items, visible, manageable, canRename] = await Promise.all([listVaultItems(ctx.conn).then(items => emptyRetiredSignIns(ctx.conn, items)).then(withCatalogNames), visibleSpaceIds(ctx.actor), connectableSpaceIds(ctx.actor), supportsVaultRename(ctx.conn)])
+    const [all, visible, manageable, canRename] = await Promise.all([listVaultItems(ctx.conn).then(items => emptyRetiredSignIns(ctx.conn, items)).then(withCatalogNames), visibleSpaceIds(ctx.actor), connectableSpaceIds(ctx.actor), supportsVaultRename(ctx.conn)])
+    const items = all.filter(item => seesVaultItem(item, visible, ctx.byEngineId))
     const driveScopes = items.some(isDriveEntry) ? await vaultDriveScopes(ctx.actor.workspaceId) : new Map<string, DriveFolderPicks>()
     const sees = (c: VaultCoworker) => visible === 'all' || visible.has(c.spaceId)
     const manages = (c: VaultCoworker) => managesCoworker(ctx.actor, manageable, c)
@@ -513,11 +536,12 @@ export async function coworkerVault(agentId: string, actor?: Actor): Promise<Cow
     const { engineAgentId, access } = await vaultHolder(agentId, resolved)
     const engine = await findWorkspaceEngine(resolved.workspaceId)
     if (!engine || !engineAgentId || !(await supportsVault(engine.conn))) return null
-    const items = await withCatalogNames(await listVaultItems(engine.conn))
+    const [items, visible, coworkers] = await Promise.all([listVaultItems(engine.conn).then(withCatalogNames), visibleSpaceIds(resolved), boxedCoworkers(resolved.workspaceId)])
+    const byEngineId = byEngineIdOf(coworkers)
     const holds = (item: VaultItemSummary) => item.sharedWithAll || item.agentIds.includes(engineAgentId)
     return {
         attached: items.filter(item => holds(item) && item.kind !== 'service'),
-        available: items.filter(item => !holds(item)),
+        available: items.filter(item => !holds(item) && seesVaultItem(item, visible, byEngineId)),
         canAttach: canInBox(actorPermissions(resolved), 'apps.connect', access),
     }
 }

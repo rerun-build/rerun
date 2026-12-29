@@ -2,12 +2,13 @@ import { markWorkToolConnected } from '@/app/api/_services/getting-started.servi
 import 'server-only'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { PLAN_PRICES_CENTS, TRIAL_DAYS, basePriceCents } from '@rerun/contracts'
-import { assertAgentInWorkspace, type Actor } from '@/app/api/_auth/access'
+import { actorFromContext, assertAgentInWorkspace, type Actor } from '@/app/api/_auth/access'
 import { assertPermissionOnAgent } from '@/app/api/_auth/permissions'
 import { AuthorizationError, requireWorkspaceContext } from '@/app/api/_auth/ownership'
 import type { Database } from '@/app/api/database.types'
 import { auditByOfCaller, recordAudit } from '@/app/api/_services/audit.service'
 import { getWorkspaceConnection } from '@/app/api/_services/workspace-engine.service'
+import { accountHolders, assertPaidAccountInReach, paidAccountReach } from '@/app/api/_services/paid-account-reach'
 import { reportWorkspaceEvent } from '@/lib/apps/analytics'
 import { dropWakeTrigger, syncAppConnector, unbindAccount, unbindConnection } from '@/lib/apps/bindings'
 import { parseDisconnectedSetup, readSetup } from '@/lib/apps/disconnected-setup'
@@ -75,13 +76,13 @@ function slotsInUseOf(state: SlotState): number {
 }
 
 export async function getAppsOverview(slug: AppSlug): Promise<AppsOverview> {
-    const { workspace, supabase } = await requireWorkspaceContext()
-    const state = await readSlotState(supabase, workspace.id, slug)
+    const ctx = await requireWorkspaceContext()
+    const { workspace, supabase } = ctx
+    const [state, reach] = await Promise.all([readSlotState(supabase, workspace.id, slug), paidAccountReach(actorFromContext(ctx))])
     const { data: rows } = await selectMany(supabase, 'app_connections', APP_CONNECTION_COLUMNS, { workspace_id: workspace.id, app_slug: slug, status: [...SLOT_HOLDING_STATUSES] }, { column: 'created_at', ascending: true })
-    const connections = rows ?? []
-    const { data: bindings } = connections.length ? await selectMany(supabase, 'app_connection_agents', ['agent_id', 'connection_id'] as const, { connection_id: connections.map(connection => connection.id) }) : { data: [] }
-    const { data: agents } = bindings?.length ? await selectMany(supabase, 'agents', ['id', 'name'] as const, { id: bindings.map(binding => binding.agent_id) }) : { data: [] }
-    const nameOf = new Map((agents ?? []).map(agent => [agent.id, agent.name]))
+    // A member who sees neither every Box nor the paid apps' bill gets the accounts in reach alone.
+    const holders = await accountHolders(supabase, reach, (rows ?? []).map(connection => connection.id))
+    const connections = (rows ?? []).filter(connection => holders.inReach(connection.id))
     const chatsOf = slug === 'telegram' ? await openChatCounts(supabase, connections.map(connection => connection.id)) : null
     const interval = state.subscription ? intervalOfItems(state.subscription.items.data) : 'monthly'
     const slotsInUse = slotsInUseOf(state)
@@ -106,6 +107,7 @@ export async function getAppsOverview(slug: AppSlug): Promise<AppsOverview> {
         allowance: allowanceOf(state),
         slotsInUse,
         canRemoveSlot: canRemoveSlot(state.stripeSlots, slotsInUse),
+        accountCount: rows?.length ?? 0,
         connections: connections.map(connection => ({
             id: connection.id,
             label: connection.label,
@@ -113,7 +115,7 @@ export async function getAppsOverview(slug: AppSlug): Promise<AppsOverview> {
             pauseReason: connection.pause_reason,
             pausedUntil: connection.paused_until,
             createdAt: connection.created_at,
-            agents: (bindings ?? []).filter(binding => binding.connection_id === connection.id).map(binding => ({ id: binding.agent_id, name: nameOf.get(binding.agent_id) ?? 'Coworker' })),
+            agents: holders.named(connection.id).map(agent => ({ id: agent.id, name: agent.name ?? 'Coworker' })),
             ...(chatsOf ? { chats: chatsOf.get(connection.id) ?? 0 } : {}),
         })),
     }
@@ -509,6 +511,7 @@ export async function attachAgentToConnection(slug: AppSlug, agentId: string, co
     const supabase = createServiceRoleClient()
     const { data: connection } = await selectMaybeSingle(supabase, 'app_connections', ['status'] as const, { id: connectionId, workspace_id: resolved.workspaceId, app_slug: slug })
     if (!connection || connection.status === 'deleted') throw new AuthorizationError('accountNotFound')
+    await assertPaidAccountInReach(resolved, connectionId)
 
     await bindAccount(supabase, agent.id, slug, connectionId)
     void recordAccountHolders(resolved, slug, connectionId, agent.id, 'given')

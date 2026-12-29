@@ -12,6 +12,7 @@ vi.mock('./services.service', () => ({ loadManifest: vi.fn(), toAuthMethodSummar
 vi.mock('@/lib/net/public-fetch', () => ({ fetchPublic: vi.fn() }))
 vi.mock('./vault.service', async () => ({
     rethrowConflict: (await vi.importActual<typeof import('./vault.service')>('./vault.service')).rethrowConflict,
+    readItem: async (ctx: { conn: never }, id: string) => (await import('@/lib/engine/vault-client')).getVaultItem(ctx.conn, id),
     vaultContext: vi.fn(async () => ({ actor: { kind: 'user', userId: 'user-1', workspaceId: 7 }, conn: {}, coworkers: [], byEngineId: new Map() })),
     assertCanChangeItem: vi.fn(async () => {}),
 }))

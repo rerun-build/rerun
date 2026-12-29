@@ -25,6 +25,7 @@ vi.mock('@/lib/net/public-fetch', () => ({ fetchPublic: vi.fn() }))
 vi.mock('@/lib/engine/client', async importOriginal => ({ ...(await importOriginal<object>()), supportsVaultApi: vi.fn(async () => true) }))
 vi.mock('./vault.service', async () => ({
     rethrowConflict: (await vi.importActual<typeof import('./vault.service')>('./vault.service')).rethrowConflict,
+    readItem: async (ctx: { conn: never }, id: string) => (await import('@/lib/engine/vault-client')).getVaultItem(ctx.conn, id),
     requireManageShared: (await vi.importActual<typeof import('./vault.service')>('./vault.service')).requireManageShared,
     vaultContext: vi.fn(async (actor?: unknown) => {
         const alice = { id: 'alice', engineAgentId: 'e-alice', name: 'Alice', spaceId: 'box' }

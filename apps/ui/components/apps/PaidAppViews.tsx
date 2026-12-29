@@ -191,7 +191,7 @@ export function AccountsScreen({ overview, pending, onConnectStart, onReconnect,
     const manager = useManagerName()
     const { providerLabel } = appInfo(overview.slug)
     const total = slotTotal(overview)
-    const used = overview.connections.length
+    const used = overview.accountCount
     const { reason: blocked, adminOnly: blockedForMember } = useBlockedReason(overview)
     const adminOnly = blockedForMember ? blocked : undefined
     const freeSlots = overview.allowance === 'buy_slot' ? 0 : Math.max(1, total - used)

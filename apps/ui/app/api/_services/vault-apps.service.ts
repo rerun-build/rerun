@@ -13,6 +13,7 @@ import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMany } from '@/supabase/supabase-helpers'
 import { attachAgentToConnection, detachAgentFromConnection } from './apps.service'
 import { installService, uninstallService } from './services.service'
+import { accountInReach, assertPaidAccountInReach, paidAccountReach } from './paid-account-reach'
 
 // The accounts of the paid apps (LinkedIn Pro, WhatsApp Pro), as the Vault lists them. They already
 // belong to the workspace, in Supabase, with their slots and their bill: the Vault only shows them and
@@ -28,7 +29,7 @@ export async function vaultPaidAccounts(actor?: Actor): Promise<VaultPaidAccount
     if (connections.length === 0) return []
     const { data: bindings } = await selectMany(supabase, 'app_connection_agents', ['agent_id', 'connection_id'] as const, { connection_id: connections.map(connection => connection.id) })
     const { data: agents } = bindings?.length ? await selectMany(supabase, 'agents', ['id', 'kind', 'space_id'] as const, { id: bindings.map(binding => binding.agent_id) }) : { data: [] }
-    const visible = await visibleSpaceIds(resolved)
+    const [visible, reach] = await Promise.all([visibleSpaceIds(resolved), paidAccountReach(resolved)])
     const rowOf = new Map((agents ?? []).map(agent => [agent.id, agent]))
     // The Vault names each coworker by the id the app calls it by: the Chief of Staff by its address,
     // which every member reaches.
@@ -38,11 +39,12 @@ export async function vaultPaidAccounts(actor?: Actor): Promise<VaultPaidAccount
         if (agentKindPolicy(agent.kind).reach === 'workspace') return agentAddress(agent)
         return visible === 'all' || visible.has(agent.space_id ?? '') ? agent.id : null
     }
-    return connections.map(connection => {
+    return connections.flatMap(connection => {
         const bound = (bindings ?? []).filter(binding => binding.connection_id === connection.id).map(binding => binding.agent_id)
+        if (!accountInReach(reach, bound.map(agentId => rowOf.get(agentId)))) return []
         const seen = bound.flatMap(agentId => listed(agentId) ?? [])
         const slug = connection.app_slug as AppSlug
-        return { slug, name: appInfo(slug).name, serviceSlug: appInfo(slug).serviceSlug, connectionId: connection.id, label: connection.label, status: connection.status as AppConnectionStatus, agentIds: seen, hiddenAgents: bound.length - seen.length }
+        return [{ slug, name: appInfo(slug).name, serviceSlug: appInfo(slug).serviceSlug, connectionId: connection.id, label: connection.label, status: connection.status as AppConnectionStatus, agentIds: seen, hiddenAgents: bound.length - seen.length }]
     })
 }
 
@@ -58,6 +60,7 @@ function assertLendable(slug: AppSlug): void {
 export async function attachVaultPaidAccount(slug: AppSlug, connectionId: string, agentId: string, actor?: Actor): Promise<void> {
     assertLendable(slug)
     const { actor: resolved } = await assertPermissionOnAgent(agentId, 'apps.connect', actor)
+    await assertPaidAccountInReach(resolved, connectionId)
     await installService(agentId, appInfo(slug).serviceSlug, {}, undefined, resolved)
     await attachAgentToConnection(slug, agentId, connectionId, resolved)
 }

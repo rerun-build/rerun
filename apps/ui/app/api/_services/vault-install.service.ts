@@ -24,7 +24,7 @@ import type { AddVaultMcpInput, EditVaultMcpInput, VaultAddResult, VaultCatalogA
 import { emptyVaultEntry } from '@/lib/vault/empty-entry'
 import { VAULT_METHOD_KINDS, compileIntoVault } from '@/lib/vault/install'
 import { vaultServerName } from '@/lib/vault/server-name'
-import { assertCanAdd, assertCanChangeItem, assertManagesCoworker, recordVaultAdded, requireManageShared, rethrowConflict, vaultContext } from './vault.service'
+import { assertCanAdd, assertCanChangeItem, assertManagesCoworker, readItem, recordVaultAdded, requireManageShared, rethrowConflict, vaultContext } from './vault.service'
 import { loadManifest, loadWorkspaceManifest, toAuthMethodSummaries } from './services.service'
 import { assertSignInConfigured } from './vault-sign-in.service'
 import { composioProjectOf } from '@/lib/composio/project'
@@ -143,7 +143,7 @@ export async function addPickedAppsToVault(slugs: readonly string[], actor?: Act
 // entry for every coworker using it.
 export async function reconfigureVaultService(itemId: string, values: Record<string, string>, authMethodId: string | undefined, actor?: Actor): Promise<VaultAddResult> {
     const ctx = await vaultContext(actor)
-    const current = await getVaultItem(ctx.conn, itemId)
+    const current = await readItem(ctx, itemId)
     await assertCanChangeItem(ctx.actor, current, ctx)
     if (!current.slug) throw new Error('Only a catalog app is configured through its install form')
     const manifest = await loadManifest(current.slug)
@@ -294,7 +294,7 @@ export async function replaceSecretValues(entryId: string, values: Record<string
 // server) takes each variable under its name, the one its package reads (RER-1191).
 async function replaceVaultKeys(entryId: string, values: Record<string, string>, actor: Actor): Promise<VaultItemSummary> {
     const ctx = await vaultContext(actor)
-    const current = await getVaultItem(ctx.conn, entryId)
+    const current = await readItem(ctx, entryId)
     await assertCanChangeItem(ctx.actor, current, ctx)
     if (current.kind === 'service') throw new AccessDeniedError('vaultKeysUnknown')
     const keys = Object.keys(values)
@@ -502,7 +502,7 @@ const sameRecord = (a: Record<string, string>, b: Record<string, string>) => JSO
 // test turns away gives the entry back as it was, signed out if that token is gone.
 export async function editVaultMcp(itemId: string, input: EditVaultMcpInput, actor?: Actor): Promise<{ item: VaultItemSummary; test: ConnectionTest | null }> {
     const ctx = await vaultContext(actor)
-    const current = await getVaultItem(ctx.conn, itemId)
+    const current = await readItem(ctx, itemId)
     await assertCanChangeItem(ctx.actor, current, ctx)
     const [server] = current.mcpServers
     if (current.kind !== 'mcp' || current.mcpServers.length !== 1) throw new Error('Only the server of a custom MCP entry is edited')

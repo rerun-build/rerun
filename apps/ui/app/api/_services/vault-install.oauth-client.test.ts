@@ -14,6 +14,7 @@ vi.mock('@/lib/brand/workspace', () => ({ workspaceBrand: vi.fn(async () => ({ o
 vi.mock('./services.service', () => ({ loadManifest: vi.fn(), loadWorkspaceManifest: vi.fn(), toAuthMethodSummaries: vi.fn() }))
 vi.mock('./vault.service', async () => ({
     rethrowConflict: (await vi.importActual<typeof import('./vault.service')>('./vault.service')).rethrowConflict,
+    readItem: async (ctx: { conn: never }, id: string) => (await import('@/lib/engine/vault-client')).getVaultItem(ctx.conn, id),
     vaultContext: vi.fn(async () => ({ actor: { kind: 'user', userId: 'user-1', workspaceId: 7 }, conn: {}, coworkers: [], byEngineId: new Map() })),
     assertCanAdd: vi.fn(async () => {}),
     recordVaultAdded: vi.fn(),

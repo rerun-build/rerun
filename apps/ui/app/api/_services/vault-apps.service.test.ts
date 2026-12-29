@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { paidAppFlag, unbindAgent } from '@rerun/cloud/apps.server'
 import type { Actor } from '@/app/api/_auth/access'
-import { visibleSpaceIds } from '@/app/api/_auth/access'
+import { can, visibleSpaceIds } from '@/app/api/_auth/access'
 import { assertPermissionOnAgent } from '@/app/api/_auth/permissions'
 import { selectMany } from '@/supabase/supabase-helpers'
 import { attachAgentToConnection, detachAgentFromConnection } from './apps.service'
@@ -12,7 +12,7 @@ import { attachVaultPaidAccount, detachVaultPaidAccount, vaultPaidAccounts } fro
 vi.mock('@rerun/cloud/apps.server', () => ({ paidAppFlag: vi.fn(), unbindAgent: vi.fn() }))
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn(() => ({})) }))
 vi.mock('@/supabase/supabase-helpers', () => ({ selectMany: vi.fn() }))
-vi.mock('@/app/api/_auth/access', () => ({ requireLightSessionActor: vi.fn(), visibleSpaceIds: vi.fn() }))
+vi.mock('@/app/api/_auth/access', () => ({ requireLightSessionActor: vi.fn(), visibleSpaceIds: vi.fn(), can: vi.fn() }))
 vi.mock('@/app/api/_auth/permissions', () => ({ assertPermissionOnAgent: vi.fn() }))
 vi.mock('./apps.service', () => ({ attachAgentToConnection: vi.fn(), detachAgentFromConnection: vi.fn() }))
 vi.mock('./services.service', () => ({ installService: vi.fn(), uninstallService: vi.fn() }))
@@ -39,6 +39,7 @@ beforeEach(() => {
     vi.mocked(paidAppFlag).mockImplementation(async slug => slug === 'linkedin')
     vi.mocked(selectMany).mockImplementation((async (_client: unknown, table: string) => ({ data: TABLES[table] ?? [], error: null })) as never)
     vi.mocked(visibleSpaceIds).mockResolvedValue(new Set(['box-a']) as never)
+    vi.mocked(can).mockReturnValue(false)
     vi.mocked(assertPermissionOnAgent).mockImplementation(async agentId => ({ actor, agent: { id: agentId } }) as never)
 })
 
@@ -64,6 +65,31 @@ describe('vaultPaidAccounts', () => {
         expect(accounts[1]).toMatchObject({ connectionId: 'conn-b', agentIds: ['foreman'], hiddenAgents: 0 })
     })
 
+    it('leaves out an account only coworkers of Boxes the caller does not see use', async () => {
+        vi.mocked(visibleSpaceIds).mockResolvedValue(new Set(['box-b']) as never)
+        const accounts = await vaultPaidAccounts(actor)
+        expect(accounts.map(account => account.connectionId)).toEqual(['conn-b'])
+    })
+
+    it('lists every account to a caller who sees every Box', async () => {
+        vi.mocked(visibleSpaceIds).mockResolvedValue('all')
+        const accounts = await vaultPaidAccounts(actor)
+        expect(accounts.map(account => [account.connectionId, account.hiddenAgents])).toEqual([
+            ['conn-a', 0],
+            ['conn-b', 0],
+        ])
+    })
+
+    it('lists every account to a role that manages the paid apps, whatever Boxes it sees', async () => {
+        vi.mocked(visibleSpaceIds).mockResolvedValue(new Set(['box-b']) as never)
+        vi.mocked(can).mockImplementation((_actor, key) => key === 'apps.paid')
+        const accounts = await vaultPaidAccounts(actor)
+        expect(accounts.map(account => [account.connectionId, account.agentIds, account.hiddenAgents])).toEqual([
+            ['conn-a', [], 2],
+            ['conn-b', [], 0],
+        ])
+    })
+
     it('lists nothing when no paid app is switched on', async () => {
         vi.mocked(paidAppFlag).mockResolvedValue(false)
         expect(await vaultPaidAccounts(actor)).toEqual([])
@@ -77,6 +103,13 @@ describe('attachVaultPaidAccount', () => {
         expect(assertPermissionOnAgent).toHaveBeenCalledWith('bob', 'apps.connect', actor)
         expect(installService).toHaveBeenCalledWith('bob', 'linkedin-pro', {}, undefined, actor)
         expect(attachAgentToConnection).toHaveBeenCalledWith('linkedin', 'bob', 'conn-a', actor)
+    })
+
+    it('refuses an account the caller does not see, before anything', async () => {
+        vi.mocked(visibleSpaceIds).mockResolvedValue(new Set(['box-b']) as never)
+        await expect(attachVaultPaidAccount('linkedin', 'conn-a', 'bob', actor)).rejects.toMatchObject({ name: 'AuthorizationError' })
+        expect(installService).not.toHaveBeenCalled()
+        expect(attachAgentToConnection).not.toHaveBeenCalled()
     })
 
     it('stops before anything when the caller does not manage the coworker', async () => {

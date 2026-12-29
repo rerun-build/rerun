@@ -26,7 +26,7 @@ vi.mock('@/app/api/_services/custom-mcp.service', () => ({
 }))
 vi.mock('@/app/api/_services/services.service', () => ({ getServiceDetails: vi.fn(), loadManifest: vi.fn(), markComposioAuthorized: vi.fn(), markManagedAuthorized: vi.fn(), markServiceAuthorized: vi.fn() }))
 vi.mock('@/app/api/_services/chat.service', () => ({ resolveAgentTarget: async (agentId: string) => ({ conn: { baseUrl: 'https://engine.test', apiKey: null }, engineAgentId: `engine-${agentId}` }) }))
-vi.mock('@/app/api/_services/vault.service', () => ({ vaultContext: async () => ({ actor: ACTOR, conn: { baseUrl: 'https://engine.test', apiKey: null }, coworkers: [], byEngineId: new Map() }), assertCanAdd: async () => undefined, markVaultEntryAuthorized: async () => undefined }))
+vi.mock('@/app/api/_services/vault.service', () => ({ readItem: async (ctx: { conn: never }, id: string) => (await import('@/lib/engine/vault-client')).getVaultItem(ctx.conn, id), vaultContext: async () => ({ actor: ACTOR, conn: { baseUrl: 'https://engine.test', apiKey: null }, coworkers: [], byEngineId: new Map() }), assertCanAdd: async () => undefined, markVaultEntryAuthorized: async () => undefined }))
 vi.mock('@/lib/engine/vault-client', () => ({
     getVaultItem: async () => VAULT_ITEM,
     getVaultOAuthClient: async () => null,

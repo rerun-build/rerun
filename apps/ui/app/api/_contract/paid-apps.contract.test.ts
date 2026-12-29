@@ -70,6 +70,7 @@ const overview = (over: Partial<AppsOverview> = {}): AppsOverview => ({
     allowance: 'buy_slot',
     slotsInUse: 1,
     canRemoveSlot: false,
+    accountCount: 1,
     connections: [{ id: CONNECTION, label: 'Ada Lovelace', status: 'connected', pauseReason: null, pausedUntil: null, createdAt: '2026-12-01T09:00:00.000Z', agents: [{ id: COWORKER, name: 'Rerun Socials' }] }],
     ...over,
 })

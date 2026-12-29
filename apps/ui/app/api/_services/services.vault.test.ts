@@ -8,7 +8,7 @@ import { attachVaultItem, createVaultItem, detachVaultItem, getVaultItem, listVa
 import { deleteConnectorToken } from '@/lib/vault/tokens'
 import { fakeSupabase } from '@/test/supabase-fake'
 import { withServiceRole } from '@/test/service-role'
-import { assertCanChangeItem, canChangeItem, lendVaultEntry, recordVaultAccess, recordVaultAdded, vaultContext } from './vault.service'
+import { assertCanChangeItem, canChangeItem, lendVaultEntry, recordVaultAccess, recordVaultAdded, seenVaultItems, vaultContext } from './vault.service'
 import { supportsVault } from '@/lib/engine/client'
 import { installService, resetServiceConnection, uninstallService } from './services.service'
 
@@ -42,6 +42,7 @@ vi.mock('./vault.service', async () => ({
     recordVaultAccess: vi.fn(),
     recordVaultAdded: vi.fn(),
     readItem: vi.fn(),
+    seenVaultItems: vi.fn(async (_ctx: unknown, items: VaultItemSummary[]) => items),
 }))
 vi.mock('@/lib/services/registry', async importOriginal => ({
     ...(await importOriginal<typeof import('@/lib/services/registry')>()),
@@ -303,6 +304,15 @@ describe('installService on an app the Vault already holds (RER-438)', () => {
         await installService('agent-1', 'linear', {}, 'oauth', undefined, { newInstance: true })
         expect(compileIntoVault).toHaveBeenCalledWith(expect.objectContaining({ itemId: null }))
         expect(lendVaultEntry).not.toHaveBeenCalled()
+    })
+
+    it('never lends an account the caller does not see in the Vault', async () => {
+        vi.mocked(listVaultItems).mockResolvedValue([vaultItem({ id: 'hidden', agentIds: ['other-agent'] })])
+        vi.mocked(seenVaultItems).mockResolvedValueOnce([])
+        await installService('agent-1', 'linear', {}, 'oauth')
+        expect(seenVaultItems).toHaveBeenCalledWith(expect.anything(), [expect.objectContaining({ id: 'hidden' })])
+        expect(lendVaultEntry).not.toHaveBeenCalled()
+        expect(compileIntoVault).toHaveBeenCalledWith(expect.objectContaining({ itemId: null }))
     })
 
     it("never lets a coworker's own call help itself to an account of the Vault", async () => {
