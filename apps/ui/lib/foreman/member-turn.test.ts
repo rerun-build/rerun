@@ -60,7 +60,7 @@ describe('sendForemanTurnAsMember', () => {
         expect(mocks.memberContext).toHaveBeenCalledWith(7, 'u-ada')
         expect(turn).toMatchObject({ runId: 'run-cos', target: TARGET })
         const sent = mocks.sendTurn.mock.calls[0][0]
-        expect(sent).toMatchObject({ text: 'Plan my week', queued: false, engineSessionId: undefined, conversationId: turn.conversationId })
+        expect(sent).toMatchObject({ text: 'Plan my week', queued: true, engineSessionId: undefined, conversationId: turn.conversationId })
 
         await sent.open('engine-new')
         expect(mocks.startEngineConversation).toHaveBeenCalledWith(CTX, turn.conversationId, 'engine-new', 'Plan my week', 'thread', 'api')
@@ -90,10 +90,10 @@ describe('sendForemanTurnAsMember', () => {
         expect(mocks.sendTurn).not.toHaveBeenCalled()
     })
 
-    it('says the Chief of Staff is still answering rather than queueing behind it', async () => {
+    it('names the run the Chief of Staff is still answering once the conversation stayed busy', async () => {
         mocks.engineSessionOf.mockResolvedValue({ engineSessionId: 'engine-1' })
         mocks.sendTurn.mockResolvedValue(Response.json({ error: 'run_in_flight', runId: 'run-0' }, { status: 409 }))
-        await expect(sendForemanTurnAsMember(ADA, 'hi', 'conv-1')).rejects.toThrow('still answering')
+        await expect(sendForemanTurnAsMember(ADA, 'hi', 'conv-1')).rejects.toThrow('still answering in this conversation (run run-0). Wait for that run with get_run and agentId "foreman"')
     })
 
     it('never tails the run in flight, which would hand its answer back as the answer to this message', async () => {
@@ -104,7 +104,7 @@ describe('sendForemanTurnAsMember', () => {
         await expect(busy.json()).resolves.toEqual({ error: 'run_in_flight', runId: 'run-0' })
     })
 
-    it("writes no preview for the pick-up of a call, which nobody said, and waits behind the turn it cut off", async () => {
+    it("writes no preview for the pick-up of a call, which nobody said", async () => {
         const { CALL_PICK_UP_MARKER } = await import('@rerun/contracts')
         mocks.engineSessionOf.mockResolvedValue(null)
         const call = { id: 'call-1', thinking: 'off' as const, language: 'de' }
@@ -113,6 +113,6 @@ describe('sendForemanTurnAsMember', () => {
         expect(mocks.sendTurn.mock.calls[0][0]).toMatchObject({ preview: null, queued: true })
 
         await sendForemanTurnAsMember(ADA, 'Plan my week')
-        expect(mocks.sendTurn.mock.calls[1][0]).toMatchObject({ preview: 'Plan my week', queued: false })
+        expect(mocks.sendTurn.mock.calls[1][0]).toMatchObject({ preview: 'Plan my week', queued: true })
     })
 })

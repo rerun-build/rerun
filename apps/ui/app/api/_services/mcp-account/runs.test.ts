@@ -12,7 +12,7 @@ import { runTools } from './runs'
 vi.mock('@/lib/engine/client')
 vi.mock('../chat.service', () => ({ ensureSessionRow: vi.fn(), resolveAgentTarget: vi.fn() }))
 vi.mock('../notification-audience.service', () => ({ recordSessionParticipant: vi.fn() }))
-vi.mock('@/lib/chat/start-chat', () => ({ refusedAsArchived: vi.fn(), startChat: vi.fn() }))
+vi.mock('@/lib/chat/start-chat', () => ({ QUEUED_RETRY_DELAYS_MS: [], refusedAsArchived: vi.fn(), startChat: vi.fn() }))
 vi.mock('@/lib/foreman/member-turn', () => ({ sendForemanTurnAsMember: vi.fn() }))
 vi.mock('@/lib/foreman/inbox-tools', () => ({ waitingCardIn: vi.fn() }))
 vi.mock('@/lib/webhooks/payload', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/webhooks/payload')>()), webhookOrigin: vi.fn(async () => 'https://app.test') }))

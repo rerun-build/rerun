@@ -52,8 +52,11 @@ async function waitingOn(run: EngineRunDetail, actor: Actor, conversationId: str
     return { waitingOn: { ...card, url }, note }
 }
 
-async function waitForRun(conn: EngineConnection, engineAgentId: string, runId: string, waitSeconds: number): Promise<EngineRunDetail> {
-    const deadline = Date.now() + waitSeconds * 1000
+// `deadline` is counted from the call itself: the time a message waits for its conversation to be free
+// comes off the wait, or the answer would land past MAX_WAIT_SECONDS.
+const waitDeadline = (waitSeconds: number) => Date.now() + waitSeconds * 1000
+
+async function waitForRun(conn: EngineConnection, engineAgentId: string, runId: string, deadline: number): Promise<EngineRunDetail> {
     let run = await engineGetRun(conn, engineAgentId, runId)
     while (run.status === 'running' && Date.now() < deadline) {
         await sleep(RUN_POLL_INTERVAL_MS)
@@ -65,8 +68,9 @@ async function waitForRun(conn: EngineConnection, engineAgentId: string, runId: 
 // A conversation of the member who created the key, as their own chat would hold it: `sessionId` is
 // the conversation as the app knows it, the id that continues it.
 async function messageChiefOfStaff(actor: Actor, message: string, sessionId: string | undefined, waitSeconds: number) {
+    const deadline = waitDeadline(waitSeconds)
     const turn = await sendForemanTurnAsMember(memberBehindKey(actor), message, sessionId)
-    const run = await waitForRun(turn.target.conn, turn.target.engineAgentId, turn.runId, waitSeconds)
+    const run = await waitForRun(turn.target.conn, turn.target.engineAgentId, turn.runId, deadline)
     return {
         ...projectRun(run),
         sessionId: turn.conversationId,
@@ -91,12 +95,13 @@ export const runTools: Record<string, AccountToolHandler> = {
         const { agentId, message, sessionId: continued, waitSeconds } = parseArgs(sendMessageArgs, args)
         if (agentId === FOREMAN_AGENT_ID) return await messageChiefOfStaff(actor, message, continued, waitSeconds)
 
+        const deadline = waitDeadline(waitSeconds)
         const { conn, engineAgentId, res, runId, sessionId, conversationId } = await startCoworkerTurn(actor, agentId, message, continued, followerId)
         // The engine buffers the run's stream on its side, so dropping the response here
         // reads as one subscriber leaving: the agent keeps working either way.
         discardBody(res)
 
-        const run = await waitForRun(conn, engineAgentId, runId, waitSeconds)
+        const run = await waitForRun(conn, engineAgentId, runId, deadline)
         return {
             ...projectRun(run),
             sessionId: sessionId ?? run.sessionId,

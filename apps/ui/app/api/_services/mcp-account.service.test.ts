@@ -350,6 +350,70 @@ describe('dispatchAccountTool', () => {
         })
     })
 
+    // RER-1895: the engine writes a run done, then holds its conversation until the CLI is down, up to 15 s.
+    // A follow-up sent as soon as the answer was in failed on that hold.
+    describe('send_message to a conversation that is not free yet', () => {
+        const CLOSING_MS = 15_000
+        const followUp = { agentId: 'agent-own', message: 'And the photos?', sessionId: 'enginesession123' }
+
+        function engineBusyFor(busyMs: number) {
+            const freeAt = Date.now() + busyMs
+            vi.mocked(engineChat).mockImplementation(async () =>
+                Date.now() < freeAt
+                    ? Response.json({ error: 'a run is already in flight on this session', code: 'run_in_flight', runId: 'run-1' }, { status: 409 })
+                    : new Response(null, { status: 200, headers: { 'x-run-id': 'run-2', 'x-session-id': 'enginesession123' } }),
+            )
+        }
+
+        async function send(args: Record<string, unknown> = {}) {
+            const startedAt = Date.now()
+            const sent = dispatchAccountTool(workspaceActor(WORKSPACE_ID), 'send_message', { ...followUp, ...args }).then(
+                answer => ({ answer, error: null, tookMs: Date.now() - startedAt }),
+                (error: Error) => ({ answer: null, error: error.message, tookMs: Date.now() - startedAt }),
+            )
+            await vi.runAllTimersAsync()
+            return sent
+        }
+
+        beforeEach(() => {
+            vi.useFakeTimers()
+            vi.mocked(resolveAgentTarget).mockResolvedValue({ conn: { baseUrl: 'https://engine.test', apiKey: null }, engineAgentId: 'eng-own' } as never)
+            vi.mocked(ensureSessionRow).mockResolvedValue(null)
+            vi.mocked(getRun).mockImplementation(async (_conn, _agent, runId) => ({ id: runId, status: 'done', sessionId: 'enginesession123', output: 'Two photos.' }) as never)
+        })
+
+        afterEach(() => {
+            vi.useRealTimers()
+        })
+
+        it('waits for the run that just ended to let go of it, then answers the message', async () => {
+            engineBusyFor(CLOSING_MS)
+
+            await expect(send()).resolves.toMatchObject({ error: null, answer: { runId: 'run-2', status: 'done', output: 'Two photos.' } })
+        })
+
+        it('names the run to wait for when the coworker is still working in it', async () => {
+            engineBusyFor(Infinity)
+
+            const { error } = await send()
+
+            expect(error).toContain('still working in this conversation (run run-1)')
+            expect(error).toContain('get_run')
+            expect(error).not.toContain('{')
+        })
+
+        it('takes that wait off waitSeconds rather than adding to it', async () => {
+            engineBusyFor(CLOSING_MS)
+            const freeAt = Date.now() + 600_000
+            vi.mocked(getRun).mockImplementation(async (_conn, _agent, runId) => ({ id: runId, status: Date.now() < freeAt ? 'running' : 'done', sessionId: 'enginesession123', output: null }) as never)
+
+            const { answer, tookMs } = await send({ waitSeconds: 30 })
+
+            expect(answer).toMatchObject({ runId: 'run-2', status: 'running' })
+            expect(tookMs).toBeLessThan(33_000)
+        })
+    })
+
     // RER-662: the Chief of Staff and the paths of the machine name a coworker by its engine id.
     describe('a coworker named by its engine id', () => {
         const conn = { baseUrl: 'https://engine.test', apiKey: null }

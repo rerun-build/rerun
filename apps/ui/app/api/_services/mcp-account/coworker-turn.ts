@@ -26,23 +26,28 @@ async function conversationArchivedOn(agentId: string, engineSessionId: string):
 // app opens it by.
 export type CoworkerTurn = { conn: EngineConnection; engineAgentId: string; res: Response; runId: string; sessionId: string | null; conversationId: string | null }
 
-// `call`: a turn of a voice call, which waits behind the turn it cut off rather than failing on it.
 // `title`: the name of the conversation it opens, when it should not be named after the message.
 type TurnOptions = { call?: VoiceCall; title?: string; signal?: AbortSignal }
 
 // A message an API key sends to a coworker other than the Chief of Staff, as its member would send it.
+// A caller writes again as soon as a run reads done, while the engine still holds the conversation until
+// the run's CLI is down (up to 15 s): the message waits for it rather than failing (RER-1895).
 export async function startCoworkerTurn(actor: Actor, agentId: string, message: string, continued: string | undefined, followerId: string | null, { call, title, signal }: TurnOptions = {}): Promise<CoworkerTurn> {
     const [{ conn, engineAgentId, access }, person, recipient, { privateSetup }] = await Promise.all([resolveAgentTarget(agentId, parseHitlReply(message) ? 'conversations.answer' : 'coworkers.use', actor), personRunParams(actor), assertAgentInWorkspace(agentId, 'use', actor), turnRulesFor(actor)])
     // Its conversations are each member's own: they go through the door that opens one of the member's.
     if (agentKindPolicy(recipient.kind).conversations === 'per-member') throw new Error(`Talk to the ${FOREMAN_DISPLAY_NAME} with agentId "${FOREMAN_AGENT_ID}".`)
 
     if (continued && (await conversationArchivedOn(agentId, continued))) throw new Error(ARCHIVED_CONVERSATION)
-    const res = await startPastDepartedApprover(conn, engineAgentId, () => startChat(conn, engineAgentId, { message, sessionId: continued, source: 'api', ...(call && { call }), ...personRunIn(person, access), ...(privateSetup ? { privateSetup } : {}) }, call ? QUEUED_RETRY_DELAYS_MS : null, { signal }))
+    const res = await startPastDepartedApprover(conn, engineAgentId, () => startChat(conn, engineAgentId, { message, sessionId: continued, source: 'api', ...(call && { call }), ...personRunIn(person, access), ...(privateSetup ? { privateSetup } : {}) }, QUEUED_RETRY_DELAYS_MS, { signal }))
     if (await refusedAsArchived(res)) throw new Error(ARCHIVED_CONVERSATION)
     const awaited = await refusedForApprover(res)
     if (awaited) {
         discardBody(res)
         throw new Error(`${(await approverOnlyRefusal(awaited, conn.workspaceId)).error} They answer the card with answer_card; nothing else goes into this conversation until then.`)
+    }
+    if (res.status === 409) {
+        const busy = (await res.json().catch(() => null)) as { runId?: string } | null
+        throw new Error(`The coworker is still working in this conversation${busy?.runId ? ` (run ${busy.runId})` : ''}. Wait for that run with get_run, then send the message again, or start a new conversation without sessionId.`)
     }
     if (!res.ok) throw new Error(`The coworker could not be reached: ${res.status} ${await res.text().catch(() => '')}`.trim())
 

@@ -28,8 +28,8 @@ export async function sendForemanTurnAsMember(actor: UserActor, message: string,
     return turn
 }
 
-// The same turn with its stream still open in `res`. `call`: a turn of a voice call, which waits
-// behind the turn it cut off rather than failing on it.
+// The same turn with its stream still open in `res`. It waits for a turn that is ending, or that a voice
+// call cut off, to let go of the conversation rather than failing on it (RER-1895).
 export async function startForemanTurnAsMember(actor: UserActor, message: string, conversationId?: string, { call, signal }: { call?: VoiceCall; signal?: AbortSignal } = {}): Promise<MemberForemanTurn & { res: Response }> {
     if (!(await workspaceHasChiefOfStaff(actor.workspaceId))) throw new Error('This workspace has no Chief of Staff: talk to one of its coworkers instead.')
     const ctx = await memberContext(actor.workspaceId, actor.userId)
@@ -51,7 +51,7 @@ export async function startForemanTurnAsMember(actor: UserActor, message: string
         text: message,
         sender: ctx,
         author: await messageAuthorOf(ctx),
-        queued: !!call,
+        queued: true,
         signal,
         engine: () => foremanTurnParams(ctx, state, target, { source: 'api', typed: true, call }),
         conversationId: sessionId,
@@ -70,8 +70,8 @@ export async function startForemanTurnAsMember(actor: UserActor, message: string
     })
 
     if (!res.ok) {
-        const body = (await res.json().catch(() => null)) as { error?: string } | null
-        if (body?.error === 'run_in_flight') throw new Error('The Chief of Staff is still answering in this conversation. Wait for that run with get_run, or start a new conversation.')
+        const body = (await res.json().catch(() => null)) as { error?: string; runId?: string | null } | null
+        if (body?.error === 'run_in_flight') throw new Error(`The Chief of Staff is still answering in this conversation${body.runId ? ` (run ${body.runId})` : ''}. Wait for that run with get_run and agentId "${FOREMAN_AGENT_ID}", then send the message again, or start a new conversation without sessionId.`)
         throw new Error(body?.error ?? `The Chief of Staff could not be reached (${res.status}).`)
     }
     const runId = res.headers.get('x-run-id')
