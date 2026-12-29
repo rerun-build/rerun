@@ -10,6 +10,7 @@ import { RowsSkeleton } from '@/components/brain/BrainScreen'
 import { SharedFolder, useImportFiles } from '@/components/brain/SharedFolder'
 import { useCaller } from '@/auth/useCaller'
 import { useBrainRead } from '@/components/brain/useBrain'
+import { AttachSheetScope } from '@/components/chat/attach/AttachPanel'
 import { AppText } from '@/components/ui/AppText'
 import { GlassButton } from '@/components/ui/GlassButton'
 import { Card, Separator } from '@/components/ui/GroupedList'
@@ -20,8 +21,16 @@ import { spacing } from '@/theme/tokens'
 
 // One folder of the shared folder, reached from a Box or a search; + imports files into it.
 export function FolderScreen({ path }: { path: string }) {
+    return (
+        <AttachSheetScope>
+            <Folder path={path} />
+        </AttachSheetScope>
+    )
+}
+
+function Folder({ path }: { path: string }) {
     const t = useTranslations('mobileBrain')
-    const importFiles = useImportFiles()
+    const importFiles = useImportFiles(path)
     const name = path.split('/').filter(Boolean).pop() ?? t('tabs.files')
     return (
         <View style={{ flex: 1 }}>
@@ -29,7 +38,7 @@ export function FolderScreen({ path }: { path: string }) {
                 <LargeTitle title={name} icon="folder" />
                 <SharedFolder path={path} depth={0} />
             </BrainScroll>
-            <BrainHeader onBack={() => router.back()} trailing={<GlassButton symbol="upload" label={t('importFiles')} disabled={importFiles.busy} onPress={() => void importFiles.pick(path)} />} />
+            <BrainHeader onBack={() => router.back()} trailing={<GlassButton symbol="upload" label={t('importFiles')} disabled={importFiles.busy} onPress={importFiles.open} />} />
         </View>
     )
 }

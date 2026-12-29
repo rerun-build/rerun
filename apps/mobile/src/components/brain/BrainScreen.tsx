@@ -13,6 +13,7 @@ import { openSharedFile, SharedFolder, useImportFiles } from '@/components/brain
 import { useCaller } from '@/auth/useCaller'
 import { useBrain, useBrainRead } from '@/components/brain/useBrain'
 import { useReloadOnReturn } from '@/lib/reload-on-return'
+import { AttachSheetScope } from '@/components/chat/attach/AttachPanel'
 import { useInTab } from '@/components/layout/InTab'
 import { usePaneSize } from '@/components/layout/PaneSize'
 import { AppText } from '@/components/ui/AppText'
@@ -44,6 +45,14 @@ type Ready = Extract<BrainOverview, { available: true }>
 // The web's Brain laid out like Notion on iOS: its four tabs on the line of the back button, a swipe
 // to the next one, the tree of pages, the search at the bottom beside the compose button.
 export function BrainScreen() {
+    return (
+        <AttachSheetScope>
+            <Brain />
+        </AttachSheetScope>
+    )
+}
+
+function Brain() {
     const t = useTranslations('mobileBrain')
     const brain = useBrain()
     const inTab = useInTab()
@@ -53,7 +62,6 @@ export function BrainScreen() {
     const [query, setQuery] = useState('')
     const [seeding, setSeeding] = useState(false)
     const pager = useRef<ComponentRef<typeof ScrollView>>(null)
-    const importFiles = useImportFiles()
     const caller = useCaller()
     const tCommon = useTranslations('mobileCommon')
     const overview = brain.value
@@ -97,6 +105,7 @@ export function BrainScreen() {
         setTab(next)
         pager.current?.scrollTo({ x: offsetOfPage(TABS.findIndex(entry => entry.id === next), width, TABS.length), animated: true })
     }
+    const importFiles = useImportFiles('', () => goTo('files'))
     const onPaged = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
         const index = Math.round(offsetFromStart(event.nativeEvent) / width)
         const next = TABS[index]?.id
@@ -156,7 +165,7 @@ export function BrainScreen() {
                         <NativeMenu glass="circle" label={t('compose')} trigger={<CircleTrigger symbol="pencil" />}>
                             <MenuItem label={t('newPage')} icon="file-text" onPress={() => router.push('/brain/new-page')} />
                             {ready.skillsAvailable && <MenuItem label={t('createSkill')} icon="layers" onPress={() => router.push('/brain/new-skill')} />}
-                            <MenuItem label={t('importFiles')} icon="upload" onPress={() => void importFiles.pick('').then(count => count > 0 && goTo('files'))} />
+                            <MenuItem label={t('importFiles')} icon="upload" onPress={importFiles.open} />
                             <MenuSection>
                                 <MenuItem label={t('downloadAllPages')} icon="download" disabled={exporting} onPress={() => void downloadAll()} />
                             </MenuSection>

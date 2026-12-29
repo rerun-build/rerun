@@ -1,4 +1,3 @@
-import * as DocumentPicker from 'expo-document-picker'
 import { useState } from 'react'
 import { Alert, View } from 'react-native'
 import { useTranslations } from 'use-intl'
@@ -6,9 +5,13 @@ import { useTranslations } from 'use-intl'
 import { fetchSharedFiles } from '@/api/brain'
 import { rawFileUrl } from '@/api/files'
 import { uploadSharedFile } from '@/api/uploads'
+import { releaseGalleryItem } from '@/chat/attach-gallery'
 import { EmptyState, TreeRow } from '@/components/brain/BrainParts'
 import { useCaller } from '@/auth/useCaller'
+import { freeName } from '@/components/brain/free-name'
 import { refreshBrain, useBrainRead } from '@/components/brain/useBrain'
+import { isImage, isTooLarge, readAttachment, warnTooLarge, type ComposerAttachment } from '@/components/chat/attachments'
+import { useAttachmentPicker } from '@/components/chat/useAttachmentPicker'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { openViewer } from '@/components/viewer/viewer-store'
 import { spacing } from '@/theme/tokens'
@@ -43,27 +46,38 @@ export function SharedFolder({ path, depth }: { path: string; depth: number }) {
     )
 }
 
-// Files picked on the phone, sent into a folder of the shared folder.
-export function useImportFiles() {
+// The panel of the chat's +, whose photos and files go into a folder of the shared folder. Only inside an
+// AttachSheetScope. A file sent again replaces itself, as on the web; a photo, which the phone names,
+// never replaces another.
+export function useImportFiles(folder: string, onImported?: () => void) {
     const tCommon = useTranslations('mobileCommon')
     const caller = useCaller()
     const [busy, setBusy] = useState(false)
-    const pick = async (folder: string): Promise<number> => {
-        if (!caller) return 0
-        const result = await DocumentPicker.getDocumentAsync({ multiple: true, copyToCacheDirectory: true }).catch(() => null)
-        if (!result || result.canceled) return 0
+    const send = async (picked: ComposerAttachment[]) => {
+        if (!caller || picked.length === 0) return
         setBusy(true)
         try {
-            for (const asset of result.assets) await uploadSharedFile(caller, asset.uri, asset.name, folder)
-            return result.assets.length
+            const taken = new Set((await fetchSharedFiles(caller, folder)).entries.map(entry => entry.name))
+            for (const item of picked) {
+                const file = await readAttachment(item)
+                if (isTooLarge(file)) {
+                    warnTooLarge([file])
+                    continue
+                }
+                const name = isImage(file) || file.id ? freeName(file.name, taken) : file.name
+                await uploadSharedFile(caller, file.uri, name, folder)
+                taken.add(name)
+            }
+            onImported?.()
         } catch {
             // What landed before the file that was refused is listed all the same.
             Alert.alert(tCommon('errors.generic'))
-            return 0
         } finally {
+            for (const { id } of picked) if (id) releaseGalleryItem(id)
             await refreshBrain(caller, `files:${folder}`, current => fetchSharedFiles(current, folder))
             setBusy(false)
         }
     }
-    return { busy, pick }
+    const { panel } = useAttachmentPicker([], files => void send(files), { max: Infinity })
+    return { busy, open: () => panel.toggle() }
 }
