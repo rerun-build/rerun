@@ -25,6 +25,8 @@ const open = (workspace: MemoryRow, agents: MemoryRow[] = []) => {
 beforeEach(() => vi.setSystemTime(Date.now() + 60_000))
 afterAll(() => void vi.useRealTimers())
 
+// The rule itself is tested where it lives, in supabase/tests/organization_passwords.test.sql; the
+// memory database plays it as the function does.
 describe('an account that works beyond an organization', () => {
     it('is not one its workspaces are all it has', async () => {
         withServiceRole(organizationWorld())

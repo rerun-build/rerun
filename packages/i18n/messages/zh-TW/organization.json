@@ -340,6 +340,15 @@
                 "none": "僅顯示表單",
                 "colors": "您的顏色",
                 "image": "您的圖片"
+            },
+            "password": {
+                "title": "密碼登入",
+                "description": "電子郵件驗證碼以外的方式",
+                "off": {
+                    "title": "要關閉密碼登入嗎？",
+                    "description": "所有客戶的密碼都會被清除。",
+                    "confirm": "關閉"
+                }
             }
         },
         "iconProblems": {

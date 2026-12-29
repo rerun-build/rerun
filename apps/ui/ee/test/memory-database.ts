@@ -84,6 +84,15 @@ export function memoryDatabase(tables: MemoryTables, { unique = {}, defaults = {
         return { data: moved.map(row => row.user_id) }
     }
 
+    // As reaches_beyond_organization(): a workspace of another organization, or one of Rerun's in use.
+    function reachesBeyond({ p_user_id, p_organization_id }: { p_user_id: string; p_organization_id: string }): SupabaseResult {
+        const workspaceIds = rowsOf('workspace_members').filter(row => row.user_id === p_user_id).map(row => row.workspace_id)
+        const elsewhere = rowsOf('workspaces').filter(row => workspaceIds.includes(row.id) && row.organization_id !== p_organization_id)
+        const inUse = (row: MemoryRow) =>
+            row.organization_id != null || row.plan !== 'base' || row.subscription_status != null || (row.rerun_topup_micros ?? 0) !== 0 || rowsOf('agents').some(agent => agent.workspace_id === row.id && agent.kind === 'coworker')
+        return { data: elsewhere.some(inUse) }
+    }
+
     const db = fakeSupabase((table, calls) => {
         const planned = before?.(table, calls)
         if (planned) return planned
@@ -95,6 +104,7 @@ export function memoryDatabase(tables: MemoryTables, { unique = {}, defaults = {
         }
         if (table === 'rpc:email_domain_is_blocked') return { data: false }
         if (table === 'rpc:open_notification_incident') return openIncident(calls[0].args[1] as { p_user_id: string; p_source_key: string })
+        if (table === 'rpc:reaches_beyond_organization') return reachesBeyond(calls[0].args[1] as { p_user_id: string; p_organization_id: string })
         if (table === 'rpc:delete_workspace_role') return deleteWorkspaceRole(calls[0].args[1] as { p_workspace_id: number; p_role_id: string; p_replacement_id?: string })
         const method = writeMethodOf(calls)
         if (!method) return read(table, calls)

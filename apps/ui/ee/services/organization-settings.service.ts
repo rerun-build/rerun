@@ -25,7 +25,7 @@ const signInPanelKindSchema = z.enum(SIGN_IN_PANEL_KINDS)
 // `signInImageUrl` is kept whichever panel is picked, so going back to the picture finds it.
 export type BrandPictures = { wordmarkLight: string | null; wordmarkDark: string | null; signInPanel: SignInPanel['kind']; signInImageUrl: string | null }
 
-export type OrganizationBrandSettings = { fields: BrandFields; iconUrl: string | null; coworkerImages: OrganizationCoworkerImage[]; chiefOfStaffImageUrl: string | null; pictures: BrandPictures }
+export type OrganizationBrandSettings = { fields: BrandFields; iconUrl: string | null; coworkerImages: OrganizationCoworkerImage[]; chiefOfStaffImageUrl: string | null; pictures: BrandPictures; passwordSignIn: boolean }
 
 export function brandSettingsOf(organization: OrganizationRow): OrganizationBrandSettings {
     return {
@@ -47,6 +47,7 @@ export function brandSettingsOf(organization: OrganizationRow): OrganizationBran
             signInPanel: signInPanelKindSchema.catch('none').parse(organization.sign_in_panel),
             signInImageUrl: organization.sign_in_image_url,
         },
+        passwordSignIn: organization.password_sign_in,
     }
 }
 
@@ -132,6 +133,13 @@ export async function saveOrganizationBrand({ supabase, organization }: Organiza
         .eq('id', organization.id)
     if (error) throw new Error(error.message)
     forgetOrganizationBrands()
+}
+
+// Saved on its own, at once. Turned off, it erases every password its clients set (a trigger of the
+// table): Supabase would sign them in anywhere otherwise.
+export async function setOrganizationPasswordSignIn({ supabase, organization }: OrganizationContext, on: boolean): Promise<void> {
+    const { error } = await supabase.from('organizations').update<OrganizationUpdate>({ password_sign_in: on }).eq('id', organization.id)
+    if (error) throw new Error(error.message)
 }
 
 // A PNG at the size of an installed app: what a mail client and a phone's home screen both draw. Named

@@ -340,6 +340,15 @@
                 "none": "Chỉ có biểu mẫu",
                 "colors": "Màu của bạn",
                 "image": "Ảnh của bạn"
+            },
+            "password": {
+                "title": "Đăng nhập bằng mật khẩu",
+                "description": "Ngoài mã qua email",
+                "off": {
+                    "title": "Tắt đăng nhập bằng mật khẩu?",
+                    "description": "Mật khẩu của mọi khách hàng sẽ bị xóa.",
+                    "confirm": "Tắt"
+                }
             }
         },
         "iconProblems": {

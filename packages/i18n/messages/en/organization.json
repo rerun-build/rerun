@@ -419,6 +419,15 @@
                 "none": "Form only",
                 "colors": "Your color",
                 "image": "Your image"
+            },
+            "password": {
+                "title": "Password sign-in",
+                "description": "Besides the email code",
+                "off": {
+                    "title": "Turn off password sign-in?",
+                    "description": "Every client's password is erased.",
+                    "confirm": "Turn off"
+                }
             }
         },
         "iconProblems": {

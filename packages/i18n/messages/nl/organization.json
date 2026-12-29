@@ -340,6 +340,15 @@
                 "none": "Alleen formulier",
                 "colors": "Jouw kleur",
                 "image": "Jouw afbeelding"
+            },
+            "password": {
+                "title": "Inloggen met wachtwoord",
+                "description": "Naast de e-mailcode",
+                "off": {
+                    "title": "Inloggen met wachtwoord uitschakelen?",
+                    "description": "Het wachtwoord van elke klant wordt gewist.",
+                    "confirm": "Uitschakelen"
+                }
             }
         },
         "iconProblems": {

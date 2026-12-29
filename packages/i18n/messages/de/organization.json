@@ -340,6 +340,15 @@
                 "none": "Nur Formular",
                 "colors": "Deine Farbe",
                 "image": "Dein Bild"
+            },
+            "password": {
+                "title": "Anmeldung mit Passwort",
+                "description": "Zusätzlich zum E-Mail-Code",
+                "off": {
+                    "title": "Anmeldung mit Passwort deaktivieren?",
+                    "description": "Die Passwörter aller Kunden werden gelöscht.",
+                    "confirm": "Deaktivieren"
+                }
             }
         },
         "iconProblems": {

@@ -340,6 +340,15 @@
                 "none": "Solo formulario",
                 "colors": "Tu color",
                 "image": "Tu imagen"
+            },
+            "password": {
+                "title": "Con contraseña",
+                "description": "Además del código por email",
+                "off": {
+                    "title": "¿Desactivar las contraseñas?",
+                    "description": "Se borran las contraseñas de los clientes.",
+                    "confirm": "Desactivar"
+                }
             }
         },
         "iconProblems": {

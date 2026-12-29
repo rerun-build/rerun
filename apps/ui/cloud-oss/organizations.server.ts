@@ -2,6 +2,7 @@ import type { User } from '@supabase/supabase-js'
 import type { BillingInterval, Brand, OrganizationCoworkerImage } from '@rerun/contracts'
 import type { Locale } from '@rerun/i18n'
 
+import type { OrganizationPassword, PasswordGrant, PasswordSave, PasswordSignIn, PasswordSignInAsk, PasswordWrite } from '@/lib/auth/organization-password'
 import type { ImageFile } from '@/lib/images/upload'
 
 // No organization in this build: every workspace carries Rerun's own brand, every host is Rerun's, and
@@ -54,6 +55,23 @@ export type InvitedSignInOutcome = 'asked' | 'too_many'
 
 export async function askInvitedSignInCode(_ask: InvitedSignIn): Promise<InvitedSignInOutcome> {
     return 'too_many'
+}
+
+// No organization lets anyone sign in with a password here.
+export async function passwordSignInAllowed(_organizationId: string): Promise<boolean> {
+    return false
+}
+
+export async function passwordOfAccount(_user: User, _organizationId: string): Promise<OrganizationPassword | null> {
+    return null
+}
+
+export async function setOrganizationPassword(_user: User, _organizationId: string, _password: string, _write: PasswordWrite): Promise<PasswordSave> {
+    return 'unavailable'
+}
+
+export async function signInWithOrganizationPassword(_ask: PasswordSignInAsk, _grant: () => Promise<PasswordGrant>): Promise<PasswordSignIn> {
+    return 'wrong'
 }
 
 export async function joinOrganization(_user: User, _organizationId: string, _options: { locale: Locale }): Promise<{ signedUp: boolean } | null> {

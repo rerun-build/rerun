@@ -340,6 +340,15 @@
                 "none": "Solo modulo",
                 "colors": "Il tuo colore",
                 "image": "La tua immagine"
+            },
+            "password": {
+                "title": "Accesso con password",
+                "description": "Oltre al codice via email",
+                "off": {
+                    "title": "Disattivare l'accesso con password?",
+                    "description": "La password di ogni cliente viene cancellata.",
+                    "confirm": "Disattiva"
+                }
             }
         },
         "iconProblems": {

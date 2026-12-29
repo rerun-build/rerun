@@ -22,6 +22,24 @@ export const appSessionSchema = z.object({
 })
 export type AppSession = z.infer<typeof appSessionSchema>
 
+// A password a client of an organization chooses once their address is proven (RER-1878). Supabase
+// keeps a bcrypt hash, which reads no further than 72 bytes.
+export const PASSWORD_MIN_LENGTH = 8
+export const PASSWORD_MAX_LENGTH = 72
+export const newPasswordSchema = z.string().min(PASSWORD_MIN_LENGTH).max(PASSWORD_MAX_LENGTH)
+
+// The way in by password on an organization's server that allows it, answered with the session.
+export const passwordSignInRequestSchema = z.object({ email: z.string().trim().email().max(320), password: z.string().min(1).max(PASSWORD_MAX_LENGTH) })
+// A forgotten password: the code mailed to the address proves it, the hub sets the new password and
+// opens the session in one call, as the app enters as soon as a session opens. The code proved the
+// address, so the session is handed over even when the password could not be saved (`saved` false, and
+// why): an account with a second step goes through it first, and the person is told.
+export const passwordResetRequestSchema = z.object({ email: z.string().trim().email().max(320), code: z.string().trim().min(4).max(10), password: newPasswordSchema })
+export const PASSWORD_NOT_SAVED_REASONS = ['two_step', 'unavailable', 'same_password', 'weak_password'] as const
+export type PasswordNotSavedReason = (typeof PASSWORD_NOT_SAVED_REASONS)[number]
+export const passwordResetSchema = z.object({ saved: z.boolean(), reason: z.string().optional(), session: z.object({ accessToken: z.string(), refreshToken: z.string() }) })
+export type PasswordReset = z.infer<typeof passwordResetSchema>
+
 // The hidden factor the hub signs in with on an account with two-step verification: every list of
 // the person's methods leaves it out by this name.
 export const TWO_STEP_RECOVERY_FACTOR_NAME = 'rerun-recovery'

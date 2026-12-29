@@ -340,6 +340,15 @@
                 "none": "Doar formularul",
                 "colors": "Culoarea dumneavoastră",
                 "image": "Imaginea dumneavoastră"
+            },
+            "password": {
+                "title": "Conectare cu parolă",
+                "description": "Pe lângă codul pe e-mail",
+                "off": {
+                    "title": "Dezactivați conectarea cu parolă?",
+                    "description": "Parola fiecărui client este ștearsă.",
+                    "confirm": "Dezactivați"
+                }
             }
         },
         "iconProblems": {

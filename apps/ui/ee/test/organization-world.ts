@@ -29,6 +29,7 @@ export function organizationRow(overrides: MemoryRow = {}): MemoryRow {
         wordmark_light_url: null,
         wordmark_dark_url: null,
         sign_in_panel: 'none',
+        password_sign_in: false,
         sign_in_image_url: null,
         color: '#0a7d5a',
         chief_of_staff_image_url: null,

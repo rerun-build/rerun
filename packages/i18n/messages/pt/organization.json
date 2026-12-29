@@ -340,6 +340,15 @@
                 "none": "Somente formulário",
                 "colors": "Sua cor",
                 "image": "Sua imagem"
+            },
+            "password": {
+                "title": "Login com senha",
+                "description": "Além do código por e-mail",
+                "off": {
+                    "title": "Desativar o login com senha?",
+                    "description": "A senha de cada cliente é apagada.",
+                    "confirm": "Desativar"
+                }
             }
         },
         "iconProblems": {

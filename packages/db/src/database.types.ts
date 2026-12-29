@@ -2942,6 +2942,7 @@ export type Database = {
           model_source: string
           model_tiers: Json | null
           name: string
+          password_sign_in: boolean
           privacy_url: string | null
           sign_in_image_url: string | null
           sign_in_panel: string
@@ -2994,6 +2995,7 @@ export type Database = {
           model_source?: string
           model_tiers?: Json | null
           name: string
+          password_sign_in?: boolean
           privacy_url?: string | null
           sign_in_image_url?: string | null
           sign_in_panel?: string
@@ -3046,6 +3048,7 @@ export type Database = {
           model_source?: string
           model_tiers?: Json | null
           name?: string
+          password_sign_in?: boolean
           privacy_url?: string | null
           sign_in_image_url?: string | null
           sign_in_panel?: string
@@ -6142,6 +6145,18 @@ export type Database = {
           points: Json
         }[]
       }
+      erase_organization_passwords: {
+        Args: { p_organization_id: string; p_user_id?: string }
+        Returns: number
+      }
+      erase_password_reaching_beyond: {
+        Args: { p_user_id: string }
+        Returns: undefined
+      }
+      erase_passwords_of_workspace_reaching_beyond: {
+        Args: { p_workspace_id: number }
+        Returns: undefined
+      }
       grant_rerun_credit_purchase: {
         Args: {
           p_micros: number
@@ -6197,6 +6212,10 @@ export type Database = {
       permitted_workspace_ids: {
         Args: { p_permission: string }
         Returns: number[]
+      }
+      reaches_beyond_organization: {
+        Args: { p_organization_id: string; p_user_id: string }
+        Returns: boolean
       }
       rerun_credit_usage: {
         Args: {

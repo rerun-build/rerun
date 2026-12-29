@@ -15,11 +15,11 @@ import { useErrorText } from '@/hooks/useErrorText'
 import { CONSOLE_BRAND_THEME, type PreviewSurface } from '@/ee/lib/organizations/console-routes'
 import type { BrandPictures } from '@/ee/services/organization-settings.service'
 import { helpCenterUrl } from '@/lib/brand/links'
-import { ArrowRightIcon, XIcon } from '@/lib/icons'
+import { ArrowRightIcon, LockIcon, XIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 import { LOGO_ACCEPT, LOGO_MAX_BYTES } from '@/lib/workspace/logo-input'
 import { UnsavedChangesBar } from '@rerun/ui/forms'
-import { Segmented } from '@rerun/ui/primitives'
+import { PanelList, PanelToggle, Segmented } from '@rerun/ui/primitives'
 
 import { CoworkerImages } from './CoworkerImages'
 import { BRAND_NAME_REFUSED, brandProblems, coworkerImageProblem, readIcon, type IconProblem } from './input'
@@ -42,6 +42,7 @@ type BrandViewProps = {
     chiefOfStaffImageUrl: string | null
     pictures: BrandPictures
     block: WriteBlock | null
+    passwordSignIn?: { on: boolean; onChange: (on: boolean) => void }
     // `color` is a full hex or an empty string, the other fields are trimmed.
     onSave: (fields: BrandFields, icon: File | null, images: CoworkerImagesDraft | null, pictures: BrandPicturesDraft | null) => Promise<ConsoleResult>
 }
@@ -79,7 +80,7 @@ const fileName = (file: File) => file.name.replace(/\.[a-z0-9]+$/i, '').slice(0,
 const FORM_ID = 'organization-brand'
 const PICKER_START = '#888888'
 
-export function BrandView({ fields: saved, brand, iconUrl, coworkerImages, chiefOfStaffImageUrl, pictures: savedPictureSettings, block, onSave }: BrandViewProps) {
+export function BrandView({ fields: saved, brand, iconUrl, coworkerImages, chiefOfStaffImageUrl, pictures: savedPictureSettings, block, passwordSignIn, onSave }: BrandViewProps) {
     const t = useTranslations('organization.brand')
     const errorText = useErrorText()
     const blockReason = useBlockReason(block)
@@ -297,6 +298,11 @@ export function BrandView({ fields: saved, brand, iconUrl, coworkerImages, chief
                             <Field error={signInProblem ?? undefined}>
                                 <SignInPanelField panel={signInPanel} imageUrl={pictures.image?.url ?? null} color={color} disabled={blocked} onChange={pickSignInPanel} onPickImage={pickSignInImage} />
                             </Field>
+                            {passwordSignIn && (
+                                <PanelList>
+                                    <PanelToggle icon={LockIcon} title={t('signIn.password.title')} description={t('signIn.password.description')} checked={passwordSignIn.on} onCheckedChange={passwordSignIn.onChange} disabled={blocked} />
+                                </PanelList>
+                            )}
                         </Section>
                         <Section title={t('themeLink.title')}>
                             <div className="flex flex-wrap items-center justify-between gap-3 pt-4">

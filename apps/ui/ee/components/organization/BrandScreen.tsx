@@ -1,8 +1,13 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import { useRouter } from 'next/navigation'
+import { useState } from 'react'
+
+import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
 
 import { loadOrganizationBrandAction, updateOrganizationBrandAction, uploadOrganizationCoworkerImageAction } from '@/ee/actions/organization.actions'
+import { setOrganizationPasswordSignInAction } from '@/ee/actions/organization-password.actions'
 import type { OrganizationImageFolder } from '@/ee/services/organization-coworker-images.service'
 import type { OrganizationBrandSettings } from '@/ee/services/organization-settings.service'
 
@@ -74,25 +79,50 @@ export function BrandScreen({ initial }: { initial: OrganizationBrandSettings })
     const { brand } = useConsole()
     const block = useWriteBlock('owner')
     const { data, reload } = useConsoleData(initial, loadOrganizationBrandAction)
-    const { submit } = useConsoleChange(reload)
+    const { submit, change } = useConsoleChange(reload)
+    const { passwordSignIn, ...settings } = data
+    const t = useTranslations('organization.brand.signIn.password.off')
+    // What the switch shows while its change is under way.
+    const [passwordShown, setPasswordShown] = useState<boolean | null>(null)
+    const [confirmingOff, setConfirmingOff] = useState(false)
+
+    const setPasswordSignIn = async (on: boolean) => {
+        setPasswordShown(on)
+        await change(() => setOrganizationPasswordSignInAction(on))
+        setPasswordShown(null)
+    }
 
     return (
-        <BrandView
-            {...data}
-            brand={brand}
-            block={block}
-            onSave={async (fields, icon, images, pictures) => {
-                const result = await submit(async () => {
-                    const hosted = images && (await hostImages(images))
-                    if (hosted && !hosted.ok) return hosted
-                    const hostedPictures = pictures && (await hostPictures(pictures))
-                    if (hostedPictures && !hostedPictures.ok) return hostedPictures
-                    return updateOrganizationBrandAction(formOf(fields, icon, hosted, hostedPictures && hostedPictures.hosted))
-                })
-                // The console wears the brand too.
-                if (result.ok) router.refresh()
-                return result
-            }}
-        />
+        <>
+            <BrandView
+                {...settings}
+                brand={brand}
+                block={block}
+                passwordSignIn={{ on: passwordShown ?? passwordSignIn, onChange: on => (on ? void setPasswordSignIn(true) : setConfirmingOff(true)) }}
+                onSave={async (fields, icon, images, pictures) => {
+                    const result = await submit(async () => {
+                        const hosted = images && (await hostImages(images))
+                        if (hosted && !hosted.ok) return hosted
+                        const hostedPictures = pictures && (await hostPictures(pictures))
+                        if (hostedPictures && !hostedPictures.ok) return hostedPictures
+                        return updateOrganizationBrandAction(formOf(fields, icon, hosted, hostedPictures && hostedPictures.hosted))
+                    })
+                    // The console wears the brand too.
+                    if (result.ok) router.refresh()
+                    return result
+                }}
+            />
+            <ConfirmDialog
+                open={confirmingOff}
+                onOpenChange={setConfirmingOff}
+                title={t('title')}
+                description={t('description')}
+                confirmLabel={t('confirm')}
+                onConfirm={() => {
+                    setConfirmingOff(false)
+                    void setPasswordSignIn(false)
+                }}
+            />
+        </>
     )
 }

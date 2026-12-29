@@ -340,6 +340,15 @@
                 "none": "Yalnızca form",
                 "colors": "Rengиniz",
                 "image": "Görseliniz"
+            },
+            "password": {
+                "title": "Şifreyle giriş",
+                "description": "E-posta koduna ek olarak",
+                "off": {
+                    "title": "Şifreyle giriş kapatılsın mı?",
+                    "description": "Tüm müşterilerin şifresi silinir.",
+                    "confirm": "Kapat"
+                }
             }
         },
         "iconProblems": {

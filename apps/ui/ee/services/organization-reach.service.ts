@@ -1,38 +1,21 @@
 // No 'server-only': the proxy asks, on every page of an organization's own domain.
 import type { Database } from '@/app/api/database.types'
 import { keeper } from '@/ee/lib/organizations/keeper'
-import { BASE_PLAN_SLUG } from '@/ee/lib/billing/plans'
 import { organizationDefaultUrl } from '@/ee/services/organization-brand.service'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
-import { selectAll, selectCount, selectMany } from '@/supabase/supabase-helpers'
 import type { Brand } from '@rerun/contracts'
 import type { SupabaseClient } from '@supabase/supabase-js'
 
 type Client = SupabaseClient<Database>
 
-const WORKSPACE_COLUMNS = ['id', 'organization_id', 'plan', 'subscription_status', 'rerun_topup_micros'] as const
-type WorkspaceRow = Pick<Database['public']['Tables']['workspaces']['Row'], (typeof WORKSPACE_COLUMNS)[number]>
-
-// A workspace of Rerun's that only exists because an account has to have one (the one opened for an
-// organization's team, or for a client it let go) holds nothing: no plan, no credit, no coworker.
-const holdsNothingYet = (workspace: WorkspaceRow): boolean => workspace.plan === BASE_PLAN_SLUG && workspace.subscription_status === null && workspace.rerun_topup_micros === 0
-
+// The rule lives in the database (`reaches_beyond_organization`), where the triggers that erase an
+// organization's password once its client works beyond it read it too.
 async function readReach(key: string): Promise<boolean> {
     const [userId, organizationId] = key.split(' ')
     const supabase: Client = createServiceRoleClient()
-    const { data: memberships, error } = await selectAll(supabase, 'workspace_members', ['workspace_id'] as const, { user_id: userId })
+    const { data, error } = await supabase.rpc('reaches_beyond_organization', { p_user_id: userId, p_organization_id: organizationId })
     if (error) throw new Error(error.message)
-    if (memberships.length === 0) return false
-
-    const { data: workspaces, error: workspacesError } = await selectMany(supabase, 'workspaces', WORKSPACE_COLUMNS, { id: memberships.map(row => row.workspace_id) })
-    if (workspacesError) throw new Error(workspacesError.message)
-    const elsewhere = (workspaces ?? []).filter(workspace => workspace.organization_id !== organizationId)
-    if (elsewhere.some(workspace => workspace.organization_id !== null || !holdsNothingYet(workspace))) return true
-    if (elsewhere.length === 0) return false
-
-    const { data: coworkers, error: coworkersError } = await selectCount(supabase, 'agents', { workspace_id: elsewhere.map(workspace => workspace.id), kind: 'coworker' })
-    if (coworkersError) throw new Error(coworkersError.message)
-    return (coworkers ?? 0) > 0
+    return data === true
 }
 
 const reaches = keeper(readReach)

@@ -340,6 +340,15 @@
                 "none": "입력란만",
                 "colors": "내 색상",
                 "image": "내 이미지"
+            },
+            "password": {
+                "title": "비밀번호 로그인",
+                "description": "이메일 코드 외에 추가",
+                "off": {
+                    "title": "비밀번호 로그인을 끌까요?",
+                    "description": "모든 고객의 비밀번호가 삭제돼요.",
+                    "confirm": "끄기"
+                }
             }
         },
         "iconProblems": {

@@ -340,6 +340,15 @@
                 "none": "Formulaire seul",
                 "colors": "Votre couleur",
                 "image": "Votre image"
+            },
+            "password": {
+                "title": "Connexion par mot de passe",
+                "description": "En plus du code par e-mail",
+                "off": {
+                    "title": "Désactiver les mots de passe ?",
+                    "description": "Le mot de passe de chaque client est effacé.",
+                    "confirm": "Désactiver"
+                }
             }
         },
         "iconProblems": {

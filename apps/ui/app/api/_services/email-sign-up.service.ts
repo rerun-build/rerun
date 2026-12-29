@@ -37,6 +37,18 @@ export async function claimInvitedCodeAsk(organizationId: string, email: string)
     return !error && data === true
 }
 
+// A password tried on an organization's address, counted per network and per address typed: the grant
+// runs from the hub, so Supabase's own pace sees every client as one. A counter that cannot be read refuses.
+const MAX_PASSWORD_TRIES_PER_IP = 30
+const MAX_PASSWORD_TRIES_PER_ADDRESS = 10
+
+export async function claimPasswordAttempt(ip: string, organizationId: string, email: string): Promise<boolean> {
+    const supabase = createServiceRoleClient()
+    const claim = (key: string, max: number) => supabase.rpc('claim_email_sign_up', { p_ip: key, p_ip_max: max, p_window_seconds: SIGN_UP_WINDOW_SECONDS })
+    const [network, address] = await Promise.all([claim(`password:${callerRateKey(ip)}`, MAX_PASSWORD_TRIES_PER_IP), claim(`password:${organizationId}:${email}`, MAX_PASSWORD_TRIES_PER_ADDRESS)])
+    return !network.error && network.data === true && !address.error && address.data === true
+}
+
 export type EmailAccountFailure = 'blocked_domain' | 'too_many' | 'unavailable'
 // `created` is whether this call opened the account: the address is new, and the sign-in about to
 // follow is a signup.
