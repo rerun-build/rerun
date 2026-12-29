@@ -73,6 +73,11 @@ const REFUSED_IN_A_CHECKIN = new Set([
     // Held only where the engine has a desktop (a box), so absent from a run on a laptop.
     'request_takeover',
     'focus_agent',
+    'my_capabilities',
+    'join_meeting',
+    'leave_meeting',
+    'meeting_chat_send',
+    'meeting_recap',
     'db_execute',
     'card_table',
     'table_view_save',

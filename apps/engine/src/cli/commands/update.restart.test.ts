@@ -82,7 +82,7 @@ describe('restarting once the engine is at rest', () => {
         const update = updateCommand([])
         await vi.advanceTimersByTimeAsync(1)
         expect(state.calls).not.toContain(RESTART)
-        expect(out).toContain('waiting for the engine to be at rest before restarting (1 run(s), 0 background command(s), 0 screen viewer(s))')
+        expect(out).toContain('waiting for the engine to be at rest before restarting (1 run(s), 0 background command(s), 0 screen viewer(s), 0 call(s))')
         await vi.advanceTimersByTimeAsync(5_000)
         expect(state.calls).not.toContain(RESTART)
         await vi.advanceTimersByTimeAsync(5_000)
