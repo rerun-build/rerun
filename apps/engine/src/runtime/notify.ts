@@ -69,10 +69,15 @@ export function authorMetadata(author: MessageAuthor | undefined): { authorId?: 
 
 const TIMEOUT_MS = 5000
 
+// Longer than a restart of the hub (two containers killed one after the other took 15 minutes on
+// 22/12/2026, RER-1630). The hub knows a resend by its timestamp and records it once.
+export const HUB_RESEND_DELAYS_MS = [30_000, 120_000, 300_000, 600_000]
+
 // `superseded`: true once a later run of the conversation started, what was sent no longer its last word.
 export type NotificationRetry = { delaysMs: readonly number[]; superseded?: () => Promise<boolean> }
 
-type Delivery = { delivered: boolean; reason?: string }
+// `pending`: the first try got no answer, and the same notification is being sent again in the background.
+type Delivery = { delivered: boolean; reason?: string; pending?: true }
 type Attempt = Delivery & { worthRetrying: boolean }
 
 const SUPERSEDED = 'superseded'
@@ -127,6 +132,7 @@ export async function sendNotification(input: NotificationInput, retry?: Notific
     }
 
     const { worthRetrying, ...delivery } = await post(payload)
-    if (worthRetrying && retry?.delaysMs.length) void resend(payload, retry)
-    return delivery
+    if (!worthRetrying || !retry?.delaysMs.length) return delivery
+    void resend(payload, retry)
+    return { ...delivery, pending: true }
 }

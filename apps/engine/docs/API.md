@@ -2591,11 +2591,11 @@ carry `done` or `error`; `metadata.status` is `cancelled` for a run that was sto
 `metadata.error` holds the message of a failure. `agentId` is `null` for the engine-wide events
 (`box.*`), and `sessionId` / `runId` / `metadata` may be `null`. Delivery is best-effort with a 5 s
 timeout: a non-2xx response or a network error is logged and never affects the run. The end of a
-run (`*.completed`) is the exception: when the app does not answer, or answers 5xx or 429, the
-same payload, `timestamp` included, is sent again in the background after 30 s, 2, 5 and 10 min,
-until a later run of the same conversation has started, and the app ignores an end it already
-recorded for that run and `timestamp`. The app validates `event` against a closed list, so adding
-one here means updating the app first.
+run (`*.completed`) and a `notify_user` are the exceptions: when the app does not answer, or answers
+5xx or 429, the same payload, `timestamp` included, is sent again in the background after 30 s, 2, 5
+and 10 min (for the end of a run, until a later run of the same conversation has started), and the
+app ignores a notification it already recorded for that run, event and `timestamp`. The app
+validates `event` against a closed list, so adding one here means updating the app first.
 
 ### Agent notifications (`notify_user`)
 
@@ -2620,7 +2620,9 @@ user marks it as read or sends the next message. The human-in-the-loop tools sen
 (`ask_user`), `connector` (`suggest_service`, `request_secret`, `request_mcp_sign_in`) or `approval`
 (`request_approval`, `request_takeover`, `request_spend`, `request_computer_access`, `request_computer_link`, `request_feature`, and a skill proposal), with the tool's
 `toolCallId`, `toolName` and `input` in `metadata`. When the tool is called with nothing configured,
-it tells the agent the notification was not delivered.
+or the app refuses the notification (4xx), it tells the agent the notification was not delivered.
+When the app does not answer, or answers 5xx or 429, it tells the agent the notification was sent and
+is being sent again in the background, so the agent neither sends it twice nor reports it as lost.
 
 ---
 

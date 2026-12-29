@@ -8,6 +8,7 @@ process.env.RERUN_API_KEY = 'engine-token'
 
 const { afterEach, describe, expect, it, vi } = await import('vitest')
 const { sendNotification } = await import('./notify.js')
+const { notifyTools } = await import('../tools/builtin/notify.js')
 
 const originalFetch = globalThis.fetch
 
@@ -16,6 +17,12 @@ function mockFetch(impl: (url: string, init: RequestInit) => Promise<Response>) 
     globalThis.fetch = fn as unknown as typeof fetch
     return fn
 }
+
+function hubDownFor(failures: number, failure: (init: RequestInit) => Promise<Response>) {
+    let calls = 0
+    return mockFetch(async (_url, init) => (++calls <= failures ? failure(init) : new Response(null, { status: 202 })))
+}
+const stalls = (init: RequestInit) => new Promise<Response>((_resolve, reject) => init.signal!.addEventListener('abort', () => reject(init.signal!.reason)))
 
 afterEach(() => {
     globalThis.fetch = originalFetch
@@ -114,19 +121,13 @@ describe('sendNotification, sent again', () => {
     const runEnd = { event: 'agent.trigger.completed', kind: 'done', agentId: 'a1', sessionId: 's1', runId: 'r1', message: 'done' } as const
     const retry = { delaysMs: [30_000, 120_000] }
 
-    function hubDownFor(failures: number, failure: (init: RequestInit) => Promise<Response>) {
-        let calls = 0
-        return mockFetch(async (_url, init) => (++calls <= failures ? failure(init) : new Response(null, { status: 202 })))
-    }
-    const stalls = (init: RequestInit) => new Promise<Response>((_resolve, reject) => init.signal!.addEventListener('abort', () => reject(init.signal!.reason)))
-
     it('sends the same end again once the hub answers after a timeout', async () => {
         vi.useFakeTimers()
         const fetchMock = hubDownFor(1, stalls)
 
         const pending = sendNotification(runEnd, retry)
         await vi.advanceTimersByTimeAsync(5_000)
-        expect(await pending).toEqual({ delivered: false, reason: 'The operation was aborted due to timeout' })
+        expect(await pending).toEqual({ delivered: false, reason: 'The operation was aborted due to timeout', pending: true })
         await vi.advanceTimersByTimeAsync(30_000)
 
         expect(fetchMock).toHaveBeenCalledTimes(2)
@@ -178,6 +179,39 @@ describe('sendNotification, sent again', () => {
         const fetchMock = hubDownFor(1, async () => new Response(null, { status: 503 }))
 
         await sendNotification(runEnd)
+        await vi.advanceTimersByTimeAsync(200_000)
+
+        expect(fetchMock).toHaveBeenCalledTimes(1)
+    })
+})
+
+// RER-1863: at the top of the hour the hub recorded and rang a notify_user after more than 5 s. The coworker
+// was told it was lost, said so to its owner and sent it again, who got it twice.
+describe('notify_user, a hub slow to answer', () => {
+    function notify(message: string) {
+        const tool = notifyTools({ agent: { id: 'a1' }, sessionId: 's1', runId: 'r1' } as never).notify_user as unknown as { execute: (input: unknown, options: unknown) => Promise<string>; inputSchema: { parse: (input: unknown) => unknown } }
+        return tool.execute(tool.inputSchema.parse({ message }), { toolCallId: 'c', messages: [] })
+    }
+
+    it('tells the coworker the notification is on its way, and sends the same one again in the background', async () => {
+        vi.useFakeTimers()
+        const fetchMock = hubDownFor(1, stalls)
+
+        const answer = notify('Trip Line weekly report')
+        await vi.advanceTimersByTimeAsync(5_000)
+        expect(await answer).not.toMatch(/not delivered/i)
+        expect(await answer).toMatch(/do not send it again/i)
+        await vi.advanceTimersByTimeAsync(30_000)
+
+        expect(fetchMock).toHaveBeenCalledTimes(2)
+        expect(fetchMock.mock.calls[1][1].body).toBe(fetchMock.mock.calls[0][1].body)
+    })
+
+    it('says it was not delivered, and sends nothing again, when the hub refused it', async () => {
+        vi.useFakeTimers()
+        const fetchMock = hubDownFor(1, async () => new Response(null, { status: 400 }))
+
+        expect(await notify('Trip Line weekly report')).toBe('Notification not delivered (status 400). Continue without it.')
         await vi.advanceTimersByTimeAsync(200_000)
 
         expect(fetchMock).toHaveBeenCalledTimes(1)
