@@ -860,6 +860,13 @@
         "open": "Öffnen",
         "forkedFrom": "Abgezweigt aus"
     },
+    "conversationLink": {
+        "open": "Öffnen",
+        "openTitle": "{title} öffnen",
+        "archived": "Archiviert",
+        "withCoworker": "Mit {name} · {when}",
+        "found": "Gefundene Unterhaltungen"
+    },
     "reactions": {
         "chip": "{emoji}, {count, plural, one {# Person} other {# Personen}}{mine, select, true {, du auch} other {}}",
         "names": {

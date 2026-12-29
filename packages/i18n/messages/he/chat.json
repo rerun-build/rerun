@@ -860,6 +860,13 @@
         "open": "לפתוח",
         "forkedFrom": "פוצל מתוך"
     },
+    "conversationLink": {
+        "open": "לפתוח",
+        "openTitle": "לפתוח את {title}",
+        "archived": "בארכיון",
+        "withCoworker": "עם {name} · {when}",
+        "found": "שיחות שנמצאו"
+    },
     "reactions": {
         "chip": "{emoji}, {count, plural, one {אדם אחד} two {# אנשים} other {# אנשים}}{mine, select, true {, כולל אותך} other {}}",
         "names": {

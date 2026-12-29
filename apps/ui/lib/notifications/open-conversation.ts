@@ -45,6 +45,13 @@ export async function openConversationFromNotification({ agentId, engineAgentId,
     useBoardStore.getState().setPendingOpenSession({ agentId, sessionId, runId: engineRunId })
 }
 
+// A coworker's chat, opened on one of its conversations by the hub's row: a card of the Chief of Staff
+// that points into it.
+export function openCoworkerConversation(agentId: string, sessionId: string, title?: string): void {
+    useBoardStore.getState().openAgentChat(agentId)
+    useBoardStore.getState().setPendingOpenSession({ agentId, sessionId, runId: null, title })
+}
+
 // A notification names its conversation by the engine's id; the hub tracks it by its own row.
 export async function resolveSessionId(agentId: string, engineSessionId: string): Promise<string | null> {
     const { data } = await selectMaybeSingle(createClient(), 'sessions', ['id'] as const, {

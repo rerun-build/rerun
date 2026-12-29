@@ -860,6 +860,13 @@
         "open": "열기",
         "forkedFrom": "포크한 위치"
     },
+    "conversationLink": {
+        "open": "열기",
+        "openTitle": "{title} 열기",
+        "archived": "보관됨",
+        "withCoworker": "{name}의 대화 · {when}",
+        "found": "찾은 대화"
+    },
     "reactions": {
         "chip": "{emoji}, {count, plural, other {#명}}{mine, select, true {, 나 포함} other {}}",
         "names": {

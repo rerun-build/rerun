@@ -860,6 +860,13 @@
         "open": "Aç",
         "forkedFrom": "Şuradan dallandırıldı"
     },
+    "conversationLink": {
+        "open": "Aç",
+        "openTitle": "{title} sohbetini aç",
+        "archived": "Arşivlendi",
+        "withCoworker": "{name} ile · {when}",
+        "found": "Bulunan sohbetler"
+    },
     "reactions": {
         "chip": "{emoji}, {count, plural, one {# kişi} other {# kişi}}{mine, select, true {, siz dahil} other {}}",
         "names": {

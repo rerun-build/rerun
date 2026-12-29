@@ -860,6 +860,13 @@
         "open": "開啟",
         "forkedFrom": "分岔自"
     },
+    "conversationLink": {
+        "open": "開啟",
+        "openTitle": "開啟 {title}",
+        "archived": "已封存",
+        "withCoworker": "與 {name} · {when}",
+        "found": "找到的對話"
+    },
     "reactions": {
         "chip": "{emoji}，{count, plural, other {# 人}}{mine, select, true {，包括您} other {}}",
         "names": {

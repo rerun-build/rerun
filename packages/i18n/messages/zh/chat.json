@@ -860,6 +860,13 @@
         "open": "打开",
         "forkedFrom": "分叉自"
     },
+    "conversationLink": {
+        "open": "打开",
+        "openTitle": "打开 {title}",
+        "archived": "已归档",
+        "withCoworker": "与 {name} · {when}",
+        "found": "找到的对话"
+    },
     "reactions": {
         "chip": "{emoji}，{count, plural, other {# 人}}{mine, select, true {，包括您} other {}}",
         "names": {

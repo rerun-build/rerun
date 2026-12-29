@@ -998,6 +998,13 @@
         "open": "Open",
         "forkedFrom": "Forked from"
     },
+    "conversationLink": {
+        "open": "Open",
+        "openTitle": "Open {title}",
+        "archived": "Archived",
+        "withCoworker": "With {name} · {when}",
+        "found": "Conversations found"
+    },
     "reactions": {
         "chip": "{emoji}, {count, plural, one {# person} other {# people}}{mine, select, true {, you included} other {}}",
         "names": {

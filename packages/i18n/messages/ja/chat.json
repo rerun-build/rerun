@@ -860,6 +860,13 @@
         "open": "開く",
         "forkedFrom": "フォーク元"
     },
+    "conversationLink": {
+        "open": "開く",
+        "openTitle": "{title}を開く",
+        "archived": "アーカイブ済み",
+        "withCoworker": "{name}との会話 · {when}",
+        "found": "見つかった会話"
+    },
     "reactions": {
         "chip": "{emoji}、{count, plural, other {# 人}}{mine, select, true {（自分を含む）} other {}}",
         "names": {

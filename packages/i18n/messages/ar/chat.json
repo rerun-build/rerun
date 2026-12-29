@@ -860,6 +860,13 @@
         "open": "فتح",
         "forkedFrom": "متفرّع من"
     },
+    "conversationLink": {
+        "open": "فتح",
+        "openTitle": "فتح {title}",
+        "archived": "مؤرشفة",
+        "withCoworker": "مع {name} · {when}",
+        "found": "المحادثات التي تم العثور عليها"
+    },
     "reactions": {
         "chip": "{emoji}، {count, plural, zero {#} one {شخص} two {شخصان} few {# أشخاص} many {# شخصًا} other {# شخص}}{mine, select, true {، وأنت} other {}}",
         "names": {

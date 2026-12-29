@@ -860,6 +860,13 @@
         "open": "Отваряне",
         "forkedFrom": "Разклонено от"
     },
+    "conversationLink": {
+        "open": "Отваряне",
+        "openTitle": "Отваряне на {title}",
+        "archived": "Архивиран",
+        "withCoworker": "С {name} · {when}",
+        "found": "Намерени разговори"
+    },
     "reactions": {
         "chip": "{emoji}, {count, plural, one {# човек} other {# души}}{mine, select, true {, ти също} other {}}",
         "names": {

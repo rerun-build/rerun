@@ -22,7 +22,7 @@ import type { ComposerMention } from '@/lib/chat/composer-links'
 import { hitlCallBefore, hitlCallKind, isLatestUserMessage, screenSessionAfter, spentAfter } from '@/lib/chat/hitl-receipts'
 import { authorTurnsOf, type AuthorProfile } from '@/lib/chat/message-author'
 import { splitTurnsAtBreaks, timeBreaksOf } from '@/lib/chat/message-times'
-import { coworkerMessageIndex, generalWindowOf, isUnwrittenCueMessage, messageText, paidDataSourcesByTurn, parseMeetingWake, placeRoutineRuns, publishCardOf, type ConversationRoutine, type ThreadRow } from '@rerun/contracts'
+import { coworkerMessageIndex, generalWindowOf, isUnwrittenCueMessage, messageText, paidDataSourcesByTurn, parseMeetingWake, placeRoutineRuns, publishCardOf, conversationLinksOf, type ConversationRoutine, type ThreadRow } from '@rerun/contracts'
 import { Appear } from '@rerun/ui/motion'
 
 type Feedback = ReturnType<typeof useMessageFeedback>
@@ -154,7 +154,7 @@ const TranscriptRow = memo(function TranscriptRow({ wrap, message, ...view }: Ro
 const TranscriptRows = memo(function TranscriptRows({ messages, agentId, agentName, sessionId, streaming, showLoader, coworkerBelow, historyAwaited, windowStart = null, olderLeft = false, hitlPending, pendingHitlToolCallId, pendingMcpSignIn, pendingAlertToolCallId, quickRepliesOpen, activeRunId, installing, wrap, selectedId, onSendMessage, onDraftReply, onRegenerate, onRateMessage, votes, skillProposals, decidingProposalId, onDecideProposal, pinnedProposalIds, mentions, threads, onOpenThread, profileOf, routineRuns }: TranscriptProps) {
     const messageTimes = useMessageTimes(messages)
     // The web draws a published file as its card, out of the steps.
-    const coworkerAt = useMemo(() => coworkerMessageIndex(messages, part => !!publishCardOf(part)), [messages])
+    const coworkerAt = useMemo(() => coworkerMessageIndex(messages, part => !!publishCardOf(part) || !!conversationLinksOf(part)), [messages])
     const endedOnAnswer = messages.at(-1)?.role === 'assistant' && endsOnAnswer(messages.at(-1))
     const timeBreaks = useMemo(() => timeBreaksOf(messageTimes), [messageTimes])
     const { firstMessage, placement: threadRows } = useMemo(() => generalWindowOf(messageTimes, threads ?? [], windowStart), [messageTimes, threads, windowStart])

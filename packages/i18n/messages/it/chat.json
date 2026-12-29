@@ -860,6 +860,13 @@
         "open": "Apri",
         "forkedFrom": "Diramato da"
     },
+    "conversationLink": {
+        "open": "Apri",
+        "openTitle": "Apri {title}",
+        "archived": "Archiviata",
+        "withCoworker": "Con {name} · {when}",
+        "found": "Conversazioni trovate"
+    },
     "reactions": {
         "chip": "{emoji}, {count, plural, one {# persona} other {# persone}}{mine, select, true {, anche tu} other {}}",
         "names": {

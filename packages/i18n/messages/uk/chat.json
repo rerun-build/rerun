@@ -860,6 +860,13 @@
         "open": "Відкрити",
         "forkedFrom": "Відгалужено з"
     },
+    "conversationLink": {
+        "open": "Відкрити",
+        "openTitle": "Відкрити {title}",
+        "archived": "В архіві",
+        "withCoworker": "З {name} · {when}",
+        "found": "Знайдені розмови"
+    },
     "reactions": {
         "chip": "{emoji}, {count, plural, one {# людина} few {# людини} many {# людей} other {# людини}}{mine, select, true {, разом із вами} other {}}",
         "names": {

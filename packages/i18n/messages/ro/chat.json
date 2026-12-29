@@ -860,6 +860,13 @@
         "open": "Deschideți",
         "forkedFrom": "Ramificat din"
     },
+    "conversationLink": {
+        "open": "Deschideți",
+        "openTitle": "Deschideți {title}",
+        "archived": "Arhivată",
+        "withCoworker": "Cu {name} · {when}",
+        "found": "Conversații găsite"
+    },
     "reactions": {
         "chip": "{emoji}, {count, plural, one {# persoană} few {# persoane} other {# de persoane}}{mine, select, true {, inclusiv dumneavoastră} other {}}",
         "names": {

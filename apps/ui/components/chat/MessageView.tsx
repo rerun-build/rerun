@@ -44,6 +44,7 @@ import { SubRunBlock } from '@/components/chat/SubRunBlock'
 import { ToolCallStep, toolStatusOf, type ToolState } from '@/components/chat/ToolCallBlock'
 import { VoiceUserMessage } from '@/components/chat/VoiceUserMessage'
 import { WebhookRunBlock } from '@/components/chat/WebhookRunBlock'
+import { ConversationLinkCard } from '@/components/chat/ConversationLinkCard'
 import { ForkedFromDivider } from '@/components/chat/fork/ForkedFromDivider'
 import { RunOriginLink } from '@/components/chat/trigger-origin/RunOriginLink'
 import { ServiceInstalledBlock } from '@/components/services/ServiceInstalledBlock'
@@ -55,6 +56,7 @@ import { hitlKindOf, parseHitlReply } from '@/lib/chat-hitl'
 import type { HitlCallPart, ScreenSessionState } from '@/lib/chat/hitl-receipts'
 import type { ComposerMention } from '@/lib/chat/composer-links'
 import { parseInstallMessage } from '@/lib/chat/install-marker'
+import { openCoworkerConversation } from '@/lib/notifications/open-conversation'
 import type { RawUrlFor } from '@/lib/files/raw-url'
 import { cancelSubRunAction } from '@/app/api/_actions/agent.actions'
 import { isSubRunLive, pairSubRuns, SUB_RUN_TOOL_NAMES } from '@/lib/chat/sub-run-progress'
@@ -64,7 +66,7 @@ import { parseTriggerPayload } from '@/lib/triggers/trigger-payload'
 import { parseScheduledRun } from '@/lib/schedules/scheduled-run'
 import { parseVoiceMessage } from '@/lib/voice/marker'
 import { cn } from '@/lib/utils'
-import { PROVIDER_SWITCH_PART, QUICK_REPLIES_TOOL, ROUTE_PART, routeChoiceSchema, chatCardOf, connectCardOf, eventCardOf, messageText, parseCallEnd, parseForkedFrom, parseJobEnd, parseMeetingWake, providerSwitchSchema, parseQuote, publishCardOf, quickRepliesOf, quickReplyDraft, readCompactionData, skillProposalIdOf, startedComputerJobOf, startedMeetingOf, meetingNeedsMachineOf, tableRefsOfParts, toolActivityOf, toolGestureOf, toolNameOf, type EventCard, type TableRef, type TableTarget, type MessageFeedbackRating, type PaidTurnSources } from '@rerun/contracts'
+import { PROVIDER_SWITCH_PART, QUICK_REPLIES_TOOL, ROUTE_PART, routeChoiceSchema, chatCardOf, connectCardOf, conversationLinksOf, eventCardOf, messageText, parseCallEnd, parseForkedFrom, parseJobEnd, parseMeetingWake, providerSwitchSchema, parseQuote, publishCardOf, quickRepliesOf, quickReplyDraft, readCompactionData, skillProposalIdOf, startedComputerJobOf, startedMeetingOf, meetingNeedsMachineOf, tableRefsOfParts, toolActivityOf, toolGestureOf, toolNameOf, type EventCard, type TableRef, type TableTarget, type MessageFeedbackRating, type PaidTurnSources } from '@rerun/contracts'
 import type { UIMessage } from 'ai'
 import type { BuddyAct } from '@rerun/ui/iso-grid'
 import { BrainIcon, FoldVerticalIcon, RefreshCcwIcon, ThumbsDownIcon, ThumbsUpIcon } from '@/lib/icons'
@@ -318,6 +320,8 @@ function MessageViewInner({ message, isActive = false, settled = false, carriesC
                 if (connect?.kind === 'mcp-server') return { kind: 'standalone', key, node: <McpServerCard agentId={agentId} {...connect.card} signInPending={connect.card.name === pendingMcpSignIn} /> }
                 const published = publishCardOf(toolPart)
                 if (published) return { kind: 'standalone', key, node: <PublishedChatCard agentId={agentId} card={published} /> }
+                const links = conversationLinksOf(toolPart)
+                if (links) return { kind: 'standalone', key, node: <ConversationLinkCard links={links} onOpen={link => (link.coworker ? openCoworkerConversation(link.coworker.agentId, link.id, link.title) : onOpenThread?.(link.id, link.title))} /> }
                 const job = startedComputerJobOf(toolPart)
                 if (job) return { kind: 'standalone', key, node: <ComputerJobCard {...job} /> }
                 const meeting = startedMeetingOf(toolPart)

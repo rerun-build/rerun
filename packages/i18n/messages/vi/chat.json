@@ -860,6 +860,13 @@
         "open": "Mở",
         "forkedFrom": "Tách nhánh từ"
     },
+    "conversationLink": {
+        "open": "Mở",
+        "openTitle": "Mở {title}",
+        "archived": "Đã lưu trữ",
+        "withCoworker": "Với {name} · {when}",
+        "found": "Cuộc trò chuyện đã tìm thấy"
+    },
     "reactions": {
         "chip": "{emoji}, {count, plural, other {# người}}{mine, select, true {, gồm cả bạn} other {}}",
         "names": {

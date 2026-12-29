@@ -860,6 +860,13 @@
         "open": "Openen",
         "forkedFrom": "Afgesplitst van"
     },
+    "conversationLink": {
+        "open": "Openen",
+        "openTitle": "{title} openen",
+        "archived": "Gearchiveerd",
+        "withCoworker": "Met {name} · {when}",
+        "found": "Gevonden gesprekken"
+    },
     "reactions": {
         "chip": "{emoji}, {count, plural, one {# persoon} other {# personen}}{mine, select, true {, jij ook} other {}}",
         "names": {

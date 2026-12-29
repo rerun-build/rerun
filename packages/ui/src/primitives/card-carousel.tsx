@@ -15,13 +15,15 @@ const DEFAULT_ITEM_CLASS = 'w-[85%] shrink-0 snap-center sm:w-[calc((100%-1.5rem
 // Snapping row of cards with edge fades and round arrows that only show in the directions you can
 // still scroll. `fadeClassName` is the gradient start and must match the surface behind the row.
 // The scroller bleeds past the row (1rem on the sides, 2.5rem below where the shadows fall) so its
-// overflow does not clip the cards' shadows.
+// overflow does not clip the cards' shadows. `inset`: for a row inside a column that clips (a chat
+// message), nothing bleeds, the arrows sit inside its edges and no fade is drawn over the cards.
 export function CardCarousel({
     label,
     itemClassName = DEFAULT_ITEM_CLASS,
     fadeClassName = 'from-background',
     className,
     dots = false,
+    inset = false,
     children,
 }: {
     label: string
@@ -30,6 +32,7 @@ export function CardCarousel({
     className?: string
     /** Pagination dots under the row, one per card. */
     dots?: boolean
+    inset?: boolean
     children: ReactNode
 }) {
     const t = useKitTranslations()
@@ -85,21 +88,25 @@ export function CardCarousel({
                 <div
                     ref={scrollerRef}
                     onScroll={updatePosition}
-                    className={cn('-mx-4 -mt-2 -mb-10 flex snap-x snap-mandatory scroll-px-4 gap-6 overflow-x-auto px-4 pt-2 pb-10 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden', className)}
+                    className={cn('flex snap-x snap-mandatory gap-6 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden', !inset && '-mx-4 -mt-2 -mb-10 scroll-px-4 px-4 pt-2 pb-10', className)}
                 >
                     {Children.map(children, child => (
                         <div className={itemClassName}>{child}</div>
                     ))}
                 </div>
 
-                <div aria-hidden className={cn(FADE_CLASS, '-start-4 bg-gradient-to-r rtl:bg-gradient-to-l to-transparent', fadeClassName, canLeft ? 'opacity-100' : 'opacity-0')} />
-                <div aria-hidden className={cn(FADE_CLASS, '-end-4 bg-gradient-to-l rtl:bg-gradient-to-r to-transparent', fadeClassName, canRight ? 'opacity-100' : 'opacity-0')} />
+                {!inset && (
+                    <>
+                        <div aria-hidden className={cn(FADE_CLASS, '-start-4 bg-gradient-to-r rtl:bg-gradient-to-l to-transparent', fadeClassName, canLeft ? 'opacity-100' : 'opacity-0')} />
+                        <div aria-hidden className={cn(FADE_CLASS, '-end-4 bg-gradient-to-l rtl:bg-gradient-to-r to-transparent', fadeClassName, canRight ? 'opacity-100' : 'opacity-0')} />
+                    </>
+                )}
 
                 <button
                     type="button"
                     aria-label={t('primitives.carousel.previous', { label })}
                     onClick={() => scrollByCard(-1)}
-                    className={cn(ARROW_CLASS, 'start-1 sm:start-0 sm:-translate-x-1/2 sm:rtl:translate-x-1/2', canLeft ? 'opacity-100' : 'pointer-events-none opacity-0')}
+                    className={cn(ARROW_CLASS, inset ? 'start-1' : 'start-1 sm:start-0 sm:-translate-x-1/2 sm:rtl:translate-x-1/2', canLeft ? 'opacity-100' : 'pointer-events-none opacity-0')}
                 >
                     <ChevronLeft className="size-4" />
                 </button>
@@ -107,7 +114,7 @@ export function CardCarousel({
                     type="button"
                     aria-label={t('primitives.carousel.next', { label })}
                     onClick={() => scrollByCard(1)}
-                    className={cn(ARROW_CLASS, 'end-1 sm:end-0 sm:translate-x-1/2 sm:rtl:-translate-x-1/2', canRight ? 'opacity-100' : 'pointer-events-none opacity-0')}
+                    className={cn(ARROW_CLASS, inset ? 'end-1' : 'end-1 sm:end-0 sm:translate-x-1/2 sm:rtl:-translate-x-1/2', canRight ? 'opacity-100' : 'pointer-events-none opacity-0')}
                 >
                     <ChevronRight className="size-4" />
                 </button>

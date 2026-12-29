@@ -860,6 +860,13 @@
         "open": "Открыть",
         "forkedFrom": "Ответвлено от"
     },
+    "conversationLink": {
+        "open": "Открыть",
+        "openTitle": "Открыть {title}",
+        "archived": "В архиве",
+        "withCoworker": "С {name} · {when}",
+        "found": "Найденные разговоры"
+    },
     "reactions": {
         "chip": "{emoji}, {count, plural, one {# человек} few {# человека} many {# человек} other {# человека}}{mine, select, true {, включая вас} other {}}",
         "names": {
