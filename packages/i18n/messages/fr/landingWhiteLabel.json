@@ -180,6 +180,10 @@
                 "question": "Quelle aide pour démarrer ?",
                 "answer": "La documentation Organizations couvre chaque écran de la console, et vos demandes passent en priorité. Aucun délai de réponse garanti : un SLA écrit accompagne un contrat Enterprise, sur devis."
             },
+            "listed": {
+                "question": "Ai-je un profil sur la page Experts de Rerun ?",
+                "answer": "Oui, dès que votre abonnement est payé : écrivez-nous et nous ajoutons votre profil à l'annuaire des experts, où des clients vous envoient leurs projets par e-mail. L'essai gratuit ne l'inclut pas, et le profil reste en ligne tant que vous payez."
+            },
             "cost": {
                 "question": "Combien coûte la marque blanche ?",
                 "answer": "Cela dépend du nombre de clients. Réservez un appel avec les fondateurs, nous vous donnerons un prix."

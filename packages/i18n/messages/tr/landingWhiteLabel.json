@@ -180,6 +180,10 @@
                 "question": "Kurulumda nasıl yardım alırım?",
                 "answer": "Organizasyonlar belgeleri konsolun her ekranını anlatır ve talepleriniz önceliklidir. Garantili yanıt süresi yok: yazılı SLA, teklif üzerine Enterprise sözleşmesiyle gelir."
             },
+            "listed": {
+                "question": "Rerun Uzmanlar sayfasında profilim olur mu?",
+                "answer": "Evet, planınız ödendiğinde: bize yazın, profilinizi uzman dizinine ekleyelim; müşteriler projelerini size orada e-postayla gönderir. Ücretsiz deneme bunu içermez ve profil, ödeme yaptığınız sürece yayında kalır."
+            },
             "cost": {
                 "question": "White label ne kadar tutar?",
                 "answer": "Üzerinde kaç müşteri çalıştırdığınıza bağlı. Kurucularla bir görüşme ayarlayın, size bir fiyat verelim."

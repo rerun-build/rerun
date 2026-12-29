@@ -180,6 +180,10 @@
                 "question": "Ce ajutor primesc la configurare?",
                 "answer": "Documentația Organizations acoperă fiecare ecran al consolei, iar solicitările dumneavoastră sunt tratate cu prioritate. Nu există un timp de răspuns garantat: un SLA scris vine cu un contract Enterprise, pe bază de ofertă."
             },
+            "listed": {
+                "question": "Am un profil pe pagina Experți Rerun?",
+                "answer": "Da, de îndată ce planul este plătit: scrieți-ne și vă punem profilul în directorul de experți, unde clienții vă trimit proiectele prin e-mail. Perioada gratuită nu îl include, iar profilul rămâne afișat cât timp plătiți."
+            },
             "cost": {
                 "question": "Cât costă white label-ul?",
                 "answer": "Depinde de câți clienți rulați pe el. Programați un apel cu fondatorii și vă dăm un preț."

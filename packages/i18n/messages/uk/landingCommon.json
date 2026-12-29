@@ -135,7 +135,7 @@
         "community": {
             "experts": {
                 "label": "Експерти",
-                "description": "Перевірені творці колег, яких можна найняти."
+                "description": "Творці колег, яких можна найняти."
             },
             "discord": {
                 "label": "Discord",

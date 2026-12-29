@@ -94,7 +94,7 @@
             "filtered": "Aucun template ne correspond à ces filtres",
             "none": "Aucun template ici pour l’instant",
             "selfHosted": "Recrutez un coworker, puis enregistrez-le comme template.",
-            "cloud": "Créez-le vous-même et vendez-le sur Rerun.",
+            "cloud": "Créez-le vous-même, ou vendez des coworkers sous votre propre marque.",
             "become": "Devenir expert Rerun"
         }
     },

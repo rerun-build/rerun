@@ -180,6 +180,10 @@
                 "question": "Welke hulp krijg ik bij het opzetten?",
                 "answer": "De documentatie over organisaties beschrijft elk scherm van de console, en jouw verzoeken gaan voor. Geen gegarandeerde reactietijd: een schriftelijke SLA hoort bij een Enterprise-overeenkomst, op offerte."
             },
+            "listed": {
+                "question": "Krijg ik een profiel bij de experts van Rerun?",
+                "answer": "Ja, zodra je abonnement betaald is: schrijf ons en we zetten je profiel in de expertgids, waar klanten je hun projecten per e-mail sturen. De gratis proefperiode bevat dit niet, en het profiel blijft staan zolang je betaalt."
+            },
             "cost": {
                 "question": "Hoeveel kost de white label?",
                 "answer": "Dat hangt af van het aantal klanten dat je erop laat draaien. Plan een gesprek met de oprichters en we geven je een prijs."

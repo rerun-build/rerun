@@ -180,6 +180,10 @@
                 "question": "Tôi được hỗ trợ gì khi thiết lập?",
                 "answer": "Tài liệu Organizations bao quát mọi màn hình của console, và yêu cầu của bạn được xử lý trước. Không cam kết thời gian phản hồi: SLA bằng văn bản đi kèm hợp đồng Enterprise, theo báo giá."
             },
+            "listed": {
+                "question": "Tôi có hồ sơ trên trang Chuyên gia Rerun không?",
+                "answer": "Có, ngay khi gói của bạn được thanh toán: viết cho chúng tôi và chúng tôi đưa hồ sơ của bạn vào danh bạ chuyên gia, nơi khách hàng gửi dự án cho bạn qua email. Bản dùng thử không bao gồm, và hồ sơ hiển thị chừng nào bạn còn trả phí."
+            },
             "cost": {
                 "question": "White label giá bao nhiêu?",
                 "answer": "Tùy số khách hàng bạn chạy trên đó. Hãy đặt một cuộc gọi với những người sáng lập, chúng tôi sẽ báo giá."

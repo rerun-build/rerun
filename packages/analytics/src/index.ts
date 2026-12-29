@@ -54,8 +54,8 @@ export type ExpertProps = {
     expert_slug: string
 }
 
-// One PostHog person per expert, shared by the admin app and the landing (application, unsubscribe):
-// the application address is the stable key across both.
+// One PostHog person per expert, shared by every event about its profile (a request, a removal):
+// its address is the stable key across them.
 export function expertDistinctId(expert: { id: string; email?: string | null }): string {
     return expert.email?.trim().toLowerCase() || `expert:${expert.id}`
 }
@@ -301,11 +301,7 @@ export interface AnalyticsEventMap {
     phone_verification_delivery: { status: PhoneDeliveryStatus; channel?: string; reason?: string; country?: string; context?: string }
     signup_abandoned: { last_step: SignupStep; seconds_spent: number; surface?: SignupSurface; trigger: SignupAbandonTrigger }
 
-    expert_application_submitted: ExpertProps & { expert_type: string }
     expert_invite_declined: ExpertProps
-
-    creator_application_accepted: ExpertProps
-    creator_application_rejected: ExpertProps
     // A visitor's request from a listed profile, for the owners of its organization.
     expert_hire_request_sent: { expert_id: string; organization_id: string }
 

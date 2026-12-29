@@ -238,6 +238,10 @@
                 "question": "What help do I get to set up?",
                 "answer": "The Organizations documentation covers every screen of the console, and your requests are handled first. There is no guaranteed response time: a written SLA comes with an Enterprise agreement, on quote."
             },
+            "listed": {
+                "question": "Do I get a profile on the Rerun Experts page?",
+                "answer": "Yes, once your plan is paid: write to us and we put your profile in the Expert directory, where clients send you their projects by email. The free trial does not include it, and the profile is listed for as long as you pay."
+            },
             "cost": {
                 "question": "How much does the white label cost?",
                 "answer": "It depends on how many clients you run on it. Book a call with the founders and we will give you a price."

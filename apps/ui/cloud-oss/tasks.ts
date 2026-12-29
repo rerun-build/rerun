@@ -13,7 +13,6 @@ const RUNNERS: Record<string, () => Promise<Runner>> = {
     'seed-company-brain': async () => (await import('@/trigger/seed-company-brain')).seedCompanyBrainRun,
     'suggest-agent-ideas': async () => (await import('@/trigger/suggest-agent-ideas')).suggestAgentIdeasRun,
     'sync-agent-activation': async () => (await import('@/trigger/sync-agent-activation')).syncAgentActivationRun,
-    'prefill-expert-application': async () => (await import('@/trigger/prefill-expert-application')).prefillExpertApplicationRun,
     'deliver-webhook': async () => (await import('@/trigger/webhooks')).deliverWebhookRun,
 }
 

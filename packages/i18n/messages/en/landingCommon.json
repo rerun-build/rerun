@@ -135,7 +135,7 @@
         "community": {
             "experts": {
                 "label": "Experts",
-                "description": "Browse vetted coworker builders and hire them."
+                "description": "Browse coworker builders and hire them."
             },
             "discord": {
                 "label": "Discord",

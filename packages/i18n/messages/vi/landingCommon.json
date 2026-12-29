@@ -135,7 +135,7 @@
         "community": {
             "experts": {
                 "label": "Chuyên gia",
-                "description": "Duyệt và thuê các nhà xây dựng coworker đã thẩm định."
+                "description": "Duyệt và thuê các nhà xây dựng coworker."
             },
             "discord": {
                 "label": "Discord",

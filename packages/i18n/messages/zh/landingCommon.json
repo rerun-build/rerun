@@ -135,7 +135,7 @@
         "community": {
             "experts": {
                 "label": "专家",
-                "description": "浏览经过审核的同事构建者并雇佣他们。"
+                "description": "浏览同事构建者并雇佣他们。"
             },
             "discord": {
                 "label": "Discord",

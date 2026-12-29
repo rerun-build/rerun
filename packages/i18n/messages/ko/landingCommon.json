@@ -135,7 +135,7 @@
         "community": {
             "experts": {
                 "label": "전문가",
-                "description": "검증된 동료 제작자를 찾아 의뢰하세요."
+                "description": "동료 제작자를 찾아 의뢰하세요."
             },
             "discord": {
                 "label": "Discord",

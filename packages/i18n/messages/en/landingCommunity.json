@@ -18,15 +18,15 @@
     "metadata": {
         "layout": {
             "title": "Experts",
-            "description": "Discover trusted builders and studios to design, ship and run your AI agents on Rerun."
+            "description": "Discover builders and studios to design, ship and run your AI agents on Rerun."
         },
         "directory": {
             "title": "Hire the Best AI Experts",
-            "description": "Work with vetted builders, freelancers and studios who design, ship and run AI agents that actually deliver. Browse Rerun experts by skill and location."
+            "description": "Work with builders, freelancers and studios who design, ship and run AI agents that actually deliver. Browse Rerun experts by skill and location."
         },
         "program": {
-            "title": "Become a Rerun Expert",
-            "description": "Join the Rerun Expert Program: get listed in the directory, get matched with clients and earn 20% recurring on every client plan you bring in."
+            "title": "Get Listed as a Rerun Expert",
+            "description": "The Expert directory comes with a paid White Label plan: a public profile, client requests by email, and AI coworkers you sell under your own brand."
         }
     },
     "jsonLd": {
@@ -34,9 +34,9 @@
         "experts": "Experts"
     },
     "directory": {
-        "eyebrow": "{count, plural, one {# vetted expert} other {# vetted experts}}",
+        "eyebrow": "{count, plural, one {# expert} other {# experts}}",
         "title": "Find your AI expert",
-        "description": "Vetted builders and studios who set up your most complex systems, with Coworkers wired into every tool and process your business runs on.",
+        "description": "Builders and studios who set up your most complex systems, with Coworkers wired into every tool and process your business runs on.",
         "joinAside": "Join the experts already listed on Rerun",
         "becomeExpert": "Become an expert",
         "featured": {
@@ -47,9 +47,13 @@
         "grid": {
             "allLabel": "All experts",
             "resultsLabel": "Results",
-            "title": "{count, plural, one {# vetted builder.} other {# vetted builders and studios.}}",
+            "title": "{count, plural, one {# builder.} other {# builders and studios.}}",
             "clear": "Clear filters",
             "empty": "No experts match these filters."
+        },
+        "empty": {
+            "eyebrow": "Experts",
+            "description": "No expert is listed right now. Sell coworkers under your own brand and your profile can be the first one here."
         }
     },
     "filters": {
@@ -127,7 +131,7 @@
         "sending": "Sending...",
         "sent": {
             "title": "Request sent",
-            "description": "{name} will get back to you by email. Usually within 24 hours.",
+            "description": "{name} will get back to you by email.",
             "close": "Close"
         },
         "validation": {
@@ -147,10 +151,10 @@
     "program": {
         "hero": {
             "eyebrow": "Expert program",
-            "title": "Join the <mark></mark>Rerun Expert Program",
+            "title": "Get listed as a <mark></mark>Rerun Expert",
             "promises": {
-                "listed": "Get listed in the Expert directory and get matched with clients",
-                "revenue": "Earn 20% recurring on every client plan you bring in"
+                "listed": "Your profile in the Expert directory, with a paid White Label plan",
+                "brand": "Sell AI coworkers under your own brand, at your own price"
             },
             "findExpert": "Find an expert",
             "joined": "Join the experts already listed on Rerun"
@@ -164,8 +168,8 @@
         },
         "cta": {
             "label": "Expert program",
-            "title": "Become a Rerun expert",
-            "subtitle": "Apply once. We review every application by hand, and a profile that fits goes live in the Expert directory."
+            "title": "Get listed as a Rerun Expert",
+            "subtitle": "Your listing comes with White Label. The free trial does not include it: your profile can go live once your plan is paid."
         },
         "valueProps": {
             "badge": "Why Rerun",
@@ -201,29 +205,29 @@
         "benefits": {
             "badge": "What you get",
             "title": "Grow faster as a Rerun Expert.",
-            "subtitle": "One application, two ways to get paid for the work you already do.",
+            "subtitle": "One White Label plan: clients find you, and what you sell them is yours.",
             "items": {
                 "listed": {
                     "title": "Get listed in the Expert directory",
-                    "desc": "A public profile clients browse, filter by skill and budget, and contact in one click. Every brief that comes in lands straight in your inbox."
+                    "desc": "A public profile clients browse, filter by skill and budget, and contact in one click. Every request lands straight in your inbox."
                 },
-                "revenue": {
-                    "title": "Earn 20% on every client you bring",
-                    "desc": "When a client you onboarded subscribes, you earn 20% of their Rerun plan, every month, for as long as they stay."
+                "brand": {
+                    "title": "Sell under your own brand",
+                    "desc": "Your clients see your name, your logo and your domain. You set your price and bill them yourself: Rerun bills you, never them."
                 }
             }
         },
         "perks": {
             "badge": "Expert advantage",
             "title": "What every Rerun Expert gets.",
-            "subtitle": "One tier, no points to farm. Here is what changes the day your application is accepted.",
+            "subtitle": "One plan, no points to farm. Here is what a paid White Label plan adds.",
             "regular": {
                 "title": "Regular account",
                 "subtitle": "Any Rerun user"
             },
             "expert": {
                 "title": "Rerun Expert",
-                "subtitle": "Accepted into the program"
+                "subtitle": "On a paid White Label plan"
             },
             "rows": {
                 "directory": {
@@ -231,73 +235,29 @@
                     "regular": "Not listed, clients cannot find you",
                     "expert": "A public profile, indexed and filterable by clients"
                 },
-                "matching": {
-                    "label": "Client matching",
+                "requests": {
+                    "label": "Client requests",
                     "regular": "You chase your own leads",
-                    "expert": "Inbound briefs routed to you by skill and budget"
+                    "expert": "Sent from your profile straight to your inbox"
                 },
-                "revenue": {
-                    "label": "Revenue share",
-                    "regular": "None",
-                    "expert": "20% recurring on the client plans you bring in"
+                "brand": {
+                    "label": "Brand and domain",
+                    "regular": "Your clients see Rerun",
+                    "expert": "Your clients see your name, your logo and your domain"
                 },
-                "community": {
-                    "label": "Community",
-                    "regular": "Docs and the shared support inbox",
-                    "expert": "A private channel and a direct line to the team"
+                "console": {
+                    "label": "Client workspaces",
+                    "regular": "One workspace at a time",
+                    "expert": "One console to run every client, each on its own machine"
                 },
-                "earlyAccess": {
-                    "label": "Early access",
-                    "regular": "Features when they ship publicly",
-                    "expert": "New features and models before they ship publicly"
-                },
-                "coMarketing": {
-                    "label": "Co-marketing",
-                    "regular": "None",
-                    "expert": "Featured profiles, case studies and launch support"
+                "price": {
+                    "label": "Your price",
+                    "regular": "Each client pays Rerun",
+                    "expert": "You set your own price and bill your clients yourself"
                 }
             }
         },
-        "apply": {
-            "button": "Apply as an expert",
-            "sent": {
-                "title": "Application received",
-                "description": "We review every application by hand. If it is a fit, your profile goes live in the Expert directory.",
-                "close": "Close"
-            },
-            "title": "Apply to the Expert Program",
-            "description": "Tell us who you are. We review every application by hand.",
-            "fields": {
-                "name": "Name or studio",
-                "namePlaceholder": "Ada Lovelace",
-                "email": "Email",
-                "emailPlaceholder": "you@studio.com",
-                "type": "You work as",
-                "location": "Location",
-                "locationPlaceholder": "Paris, France",
-                "website": "Website or portfolio",
-                "linkedin": "LinkedIn",
-                "x": "X"
-            },
-            "types": {
-                "freelancer": "Freelancer",
-                "studio": "Studio"
-            },
-            "submit": "Send application",
-            "sending": "Sending...",
-            "validation": {
-                "nameRequired": "Name is required",
-                "emailRequired": "Email is required",
-                "emailInvalid": "Invalid email",
-                "locationTooLong": "Location is too long",
-                "urlProtocol": "Must start with http:// or https://"
-            },
-            "errors": {
-                "alreadyApplied": "This email is already on file. We will get back to you.",
-                "invalid": "Please check the form and try again.",
-                "failed": "Something went wrong. Please try again."
-            }
-        }
+        "getListed": "Get listed: take White Label"
     },
     "visuals": {
         "harness": {

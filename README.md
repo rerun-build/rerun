@@ -249,7 +249,7 @@ live in this repository, in the open.
 
 ## 🎓 Rerun Experts
 
-Need a coworker built around your business, or a hand to set Rerun up? Rerun Experts are vetted
+Need a coworker built around your business, or a hand to set Rerun up? Rerun Experts are
 builders, freelancers and studios who design, ship and run AI coworkers on Rerun.
 
 <table>
@@ -260,7 +260,7 @@ builders, freelancers and studios who design, ship and run AI coworkers on Rerun
     </td>
     <td width="50%" valign="top">
       <a href="https://rerun.build/community/experts/program?utm_source=github&amp;utm_medium=readme"><strong>🛠️ Become an expert</strong></a><br />
-      <sub>Get listed and earn 20% on every client you bring</sub>
+      <sub>Get listed with a White Label plan, and sell coworkers under your own brand</sub>
     </td>
   </tr>
 </table>

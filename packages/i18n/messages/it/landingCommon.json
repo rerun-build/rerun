@@ -135,7 +135,7 @@
         "community": {
             "experts": {
                 "label": "Esperti",
-                "description": "Sfoglia i creatori di coworker selezionati e assumili."
+                "description": "Sfoglia i creatori di coworker e assumili."
             },
             "discord": {
                 "label": "Discord",

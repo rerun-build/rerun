@@ -180,6 +180,10 @@
                 "question": "Que ajuda recebo para configurar?",
                 "answer": "A documentação de Organizations cobre cada tela do console, e seus pedidos são atendidos primeiro. Não há prazo de resposta garantido: um SLA por escrito vem com um contrato Enterprise, sob consulta."
             },
+            "listed": {
+                "question": "Tenho um perfil na página de Especialistas do Rerun?",
+                "answer": "Sim, assim que seu plano estiver pago: escreva para nós e colocamos seu perfil no diretório de especialistas, onde clientes enviam projetos por e-mail. O teste grátis não inclui isso, e o perfil fica no ar enquanto você pagar."
+            },
             "cost": {
                 "question": "Quanto custa o white label?",
                 "answer": "Depende de quantos clientes você tem nele. Agende uma chamada com os fundadores e passamos um preço."

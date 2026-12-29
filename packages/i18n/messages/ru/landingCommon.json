@@ -135,7 +135,7 @@
         "community": {
             "experts": {
                 "label": "Эксперты",
-                "description": "Проверенные создатели коллег: выберите и наймите."
+                "description": "Создатели коллег: выберите и наймите."
             },
             "discord": {
                 "label": "Discord",

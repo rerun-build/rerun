@@ -180,6 +180,10 @@
                 "question": "¿Qué ayuda recibo para configurarlo?",
                 "answer": "La documentación de Organizations cubre cada pantalla de la consola, y tus solicitudes van primero. No hay tiempo de respuesta garantizado: un SLA por escrito llega con un contrato Enterprise, a medida."
             },
+            "listed": {
+                "question": "¿Tengo un perfil en la página de Expertos de Rerun?",
+                "answer": "Sí, en cuanto tu plan esté pagado: escríbenos y ponemos tu perfil en el directorio de expertos, donde los clientes te envían sus proyectos por correo. La prueba gratuita no lo incluye, y el perfil sigue publicado mientras pagues."
+            },
             "cost": {
                 "question": "¿Cuánto cuesta la marca blanca?",
                 "answer": "Depende de cuántos clientes gestiones. Reserva una llamada con los fundadores y te damos un precio."

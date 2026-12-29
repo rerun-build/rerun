@@ -135,7 +135,7 @@
         "community": {
             "experts": {
                 "label": "Uzmanlar",
-                "description": "Onaylı coworker geliştiricilerine göz atın, işe alın."
+                "description": "Coworker geliştiricilerine göz atın, işe alın."
             },
             "discord": {
                 "label": "Discord",

@@ -180,6 +180,10 @@
                 "question": "Welche Hilfe bekomme ich bei der Einrichtung?",
                 "answer": "Die Dokumentation zu Organisationen deckt jeden Bildschirm der Konsole ab, und deine Anfragen kommen zuerst dran. Eine garantierte Antwortzeit gibt es nicht: Ein schriftliches SLA gehört zu einem Enterprise-Vertrag, auf Anfrage."
             },
+            "listed": {
+                "question": "Bekomme ich ein Profil bei den Rerun-Experten?",
+                "answer": "Ja, sobald dein Plan bezahlt ist: Schreib uns, und wir stellen dein Profil ins Experten-Verzeichnis, wo dir Kunden ihre Projekte per E-Mail schicken. Der Gratis-Test enthält es nicht, und das Profil bleibt online, solange du zahlst."
+            },
             "cost": {
                 "question": "Wie viel kostet das White Label?",
                 "answer": "Das hängt davon ab, wie viele Kunden du betreibst. Buch einen Call mit den Gründern, und wir nennen dir einen Preis."

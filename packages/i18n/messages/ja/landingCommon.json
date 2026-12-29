@@ -135,7 +135,7 @@
         "community": {
             "experts": {
                 "label": "エキスパート",
-                "description": "審査済みのコワーカー開発者を探して依頼できます。"
+                "description": "コワーカー開発者を探して依頼できます。"
             },
             "discord": {
                 "label": "Discord",

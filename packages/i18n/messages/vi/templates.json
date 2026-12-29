@@ -94,7 +94,7 @@
             "filtered": "Không có mẫu nào phù hợp với bộ lọc này",
             "none": "Chưa có mẫu nào ở đây",
             "selfHosted": "Hãy tuyển một coworker, rồi lưu nó thành mẫu.",
-            "cloud": "Tự tạo và bán trên Rerun.",
+            "cloud": "Tự tạo, hoặc bán coworker dưới thương hiệu của bạn.",
             "become": "Trở thành chuyên gia Rerun"
         }
     },
