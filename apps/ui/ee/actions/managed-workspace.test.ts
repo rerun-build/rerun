@@ -26,6 +26,7 @@ vi.mock('@/supabase/session/getServerSession', () => {
 })
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => mocks.db }))
 vi.mock('@rerun/cloud/billing', async importOriginal => ({ ...(await importOriginal<object>()), ...(await import('@/test/cloud-fakes')).CLOUD_ENTITLEMENTS }))
+vi.mock('@rerun/cloud/organizations.server', async importOriginal => ({ ...(await importOriginal<object>()), organizationBrandOfWorkspace: async () => null }))
 vi.mock('@/lib/app-origin', () => ({ getAppOrigin: async () => 'https://app.rerun.test' }))
 vi.mock('@rerun/cloud/apps.server', async importOriginal => ({ ...(await importOriginal<typeof import('@rerun/cloud/apps.server')>()), paidAppFlag: async () => true }))
 
@@ -89,7 +90,11 @@ describe('a workspace an organization runs', () => {
         expect(mocks.stripeTouched).not.toHaveBeenCalled()
     })
 
-    it('reads none of Rerun’s announcements', async () => {
+    it('reads no announcement while the brand of its organization is unknown', async () => {
+        const seen = '2026-11-02T09:00:00.000Z'
+        mocks.workspace = { ...MANAGED, onboarded_at: seen }
+        db = fakeSupabase(table => (table === 'users' ? { data: { signed_up_at: seen, changelog_seen_at: seen } } : undefined))
+        mocks.db = db.client
         expect(await listChangelogAction()).toEqual({ entries: [], seenAt: null, side: 'app' })
         expect(db.chainsOn('changelog_entries')).toEqual([])
     })

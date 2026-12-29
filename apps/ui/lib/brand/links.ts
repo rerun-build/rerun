@@ -7,6 +7,12 @@ export function helpCenterUrl(brand: Brand): string | null {
     return brand.appUrl ? `${brand.appUrl}${routes.helpCenter}` : null
 }
 
+// Every update: Rerun's own page, or the one the app serves on an organization's address.
+export function brandChangelogUrl(brand: Brand): string | null {
+    if (!isWhiteLabel(brand)) return landingUrl(routes.changelog)
+    return brand.appUrl ? `${brand.appUrl}${routes.changelog}` : null
+}
+
 // An organization's own help center, unless it links one of its own.
 export function brandDocsUrl(brand: Brand): string | null {
     if (!isWhiteLabel(brand)) return docsUrl()

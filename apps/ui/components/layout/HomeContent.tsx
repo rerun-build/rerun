@@ -2,7 +2,6 @@
 
 import { useBrand } from '@/components/brand/BrandProvider'
 import { PhoneVerifyPrompt } from '@rerun/cloud/phone.client'
-import { isWhiteLabel } from '@rerun/contracts'
 import { EngineWaitlistDialog } from '@/components/dialogs/EngineWaitlistDialog'
 import { BuilderView } from '@/components/builder/BuilderView'
 import { WorkspaceGlanceProvider } from '@/components/coworker-glance/WorkspaceGlanceProvider'
@@ -11,6 +10,7 @@ import { CallPill } from '@/components/voice/CallPill'
 import { SimplePhoneHome } from '@/components/workspace-view/SimplePhoneHome'
 import { SimpleWorkspace } from '@/components/workspace-view/SimpleWorkspace'
 import { useWorkspaceView } from '@/components/workspace-view/WorkspaceViewProvider'
+import { brandChangelogUrl } from '@/lib/brand/links'
 import { FOREMAN_COLUMN_QUERY } from '@/lib/foreman-open'
 import { useResolvedIsMobile } from '@rerun/ui/primitives'
 import { ForemanDock } from '@/components/foreman/ForemanDock'
@@ -140,10 +140,9 @@ export function HomeContent({ initialSpaces = [], initialWorkspaceId = null }: {
     }, [selectedAgentWorking])
 
     // The changelog thread waits until no journey holds the screen (onboarding, template or share
-    // deep link): its thumbnail does not arrive on top. It tells about Rerun: an
-    // organization has none.
-    const whiteLabel = isWhiteLabel(useBrand())
-    const changelogReady = !whiteLabel && hydrated && Boolean(workspace?.onboarded_at) && !templateLinkSlug && !shareLinkToken
+    // deep link): its thumbnail does not arrive on top.
+    const brand = useBrand()
+    const changelogReady = hydrated && Boolean(workspace?.onboarded_at) && !templateLinkSlug && !shareLinkToken
     useChangelogFeed(user?.id, changelogReady)
     // The Rewind waits for the same moment, and tells an organization's workspace its year too.
     useRewindLauncher(workspace?.id, hydrated && Boolean(workspace?.onboarded_at) && !templateLinkSlug && !shareLinkToken)
@@ -205,7 +204,7 @@ export function HomeContent({ initialSpaces = [], initialWorkspaceId = null }: {
             <PostPaymentDialog open={postPaymentOpen} onOpenChange={setPostPaymentOpen} />
             {templateLinkSlug && <TemplateDeepLinkDialog slug={templateLinkSlug} />}
             {shareLinkToken && <AgentShareDeepLinkDialog token={shareLinkToken} />}
-            <ChangelogDialog />
+            <ChangelogDialog pageUrl={brandChangelogUrl(brand)} />
             <RewindDialog />
             <ControlCenter />
             <WorkspaceDialogs />

@@ -1,4 +1,4 @@
-import { mobileApi, type WhatsNewFeed } from '@rerun/contracts'
+import { mobileApi, RERUN_BRAND, type WhatsNewFeed } from '@rerun/contracts'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import type { WorkspaceContext } from '@/app/api/_auth/ownership'
@@ -10,6 +10,12 @@ import { fakeSupabase, tableResolver, type FakeSupabase } from '@/test/supabase-
 const state = vi.hoisted(() => ({ db: null as FakeSupabase | null, ctx: null as WorkspaceContext | null }))
 
 vi.mock('@/app/api/_auth/ownership', async importOriginal => (await import('@/test/mobile-contract')).ownershipMock(state, importOriginal))
+
+vi.mock('@/lib/brand/workspace', async importOriginal => ({
+    ...(await importOriginal<object>()),
+    workspaceBrand: async () => ({ ...RERUN_BRAND, organizationId: 'org-nordlys', name: 'Nordlys', appUrl: 'https://app.nordlys.example' }),
+}))
+vi.mock('@/lib/foreman/availability.server', async importOriginal => ({ ...(await importOriginal<object>()), workspaceHasChiefOfStaff: async () => true }))
 
 const SEEN = '2026-12-10T00:00:00.000Z'
 
@@ -26,6 +32,7 @@ const entry = (slug: string, overrides: object = {}) => ({
     translations: {},
     audience: 'mobile',
     level: 'highlight',
+    for_clients: false,
     published_at: '2026-12-15T00:00:00.000Z',
     ...overrides,
 })
@@ -75,12 +82,25 @@ describe('the What’s new sheet of the mobile app', { timeout: 30_000 }, () => 
         expect(feed.entries[0]).toMatchObject({ title: 'Un rail', body: 'Corps.' })
     })
 
-    it('reads nothing for a workspace an organization runs, nor one still in onboarding', async () => {
+    it('reads nothing for a workspace still in onboarding', async () => {
         const { GET } = await import('@/app/api/v1/changelog/route')
-        for (const workspace of [{ ...CONTRACT_WORKSPACE, organization_id: 'org-nordlys' }, { ...CONTRACT_WORKSPACE, onboarded_at: null }]) {
-            state.ctx = contractContext(state.db!, { workspace })
-            expect(await expectContract(mobileApi.getWhatsNew, await callRoute(GET, mobileApi.getWhatsNew))).toEqual({ entries: [] })
-        }
+        state.ctx = contractContext(state.db!, { workspace: { ...CONTRACT_WORKSPACE, onboarded_at: null } })
+        expect(await expectContract(mobileApi.getWhatsNew, await callRoute(GET, mobileApi.getWhatsNew))).toEqual({ entries: [] })
+    })
+
+    it('reads only what is meant for clients in a workspace an organization runs, in its name', async () => {
+        state.db = world([entry('rail'), entry('calls', { title: 'Call Rerun', body_md: 'The iPhone app rings. Rerun answers.', for_clients: true })])
+        state.ctx = contractContext(state.db, { workspace: { ...CONTRACT_WORKSPACE, organization_id: 'org-nordlys' } })
+        const { GET } = await import('@/app/api/v1/changelog/route')
+        const feed = (await expectContract(mobileApi.getWhatsNew, await callRoute(GET, mobileApi.getWhatsNew))) as WhatsNewFeed
+        expect(feed.entries).toHaveLength(1)
+        expect(feed.entries[0]).toMatchObject({
+            id: 'calls',
+            title: 'Call Nordlys',
+            body: 'The iPhone app rings. Nordlys answers.',
+            portraitUrl: 'https://cdn.rerun.test/calls-portrait.webp',
+            bannerUrl: null,
+        })
     })
 
     it('moves the phone’s cursor only, and never back', async () => {

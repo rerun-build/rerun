@@ -73,7 +73,7 @@ export function ConsoleFrame({ organization, hosted, children }: ConsoleFramePro
             <div className="fixed start-4 bottom-[calc(1rem+var(--chrome-bottom-inset,0px))] z-40 empty:hidden max-sm:hidden">
                 <WhatsNewCornerCard />
             </div>
-            <ChangelogDialog publicPage={false} />
+            <ChangelogDialog pageUrl={null} />
         </OrganizationShell>
     )
 }

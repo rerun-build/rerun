@@ -1,10 +1,12 @@
 import 'server-only'
-import { isChangelogLevel, MOBILE_SIDE, RERUN_SIDE, WHITE_LABEL_SIDE, type Brand, type ChangelogLevel } from '@rerun/contracts'
+import { isChangelogLevel, isWhiteLabel, MOBILE_SIDE, RERUN_SIDE, WHITE_LABEL_SIDE, type Brand, type ChangelogLevel } from '@rerun/contracts'
 import type { SupabaseClient } from '@supabase/supabase-js'
 
 import type { WorkspaceContext } from '@/app/api/_auth/ownership'
 import type { Database } from '@/app/api/database.types'
 import type { DocsReader } from '@/lib/brand/docs'
+import { workspaceBrand } from '@/lib/brand/workspace'
+import { workspaceHasChiefOfStaff } from '@/lib/foreman/availability.server'
 import { isManagedWorkspace } from '@/lib/workspace/managed'
 import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 
@@ -131,11 +133,19 @@ export async function readChangelogFeed(supabase: SupabaseClient<Database>, user
     return { entries, seenAt, side }
 }
 
-// What Rerun ships, for Rerun's own customers, on the web or on the phone: a workspace an organization
-// runs has none, and an account still in onboarding waits for it.
+// What Rerun ships, on the web or on the phone. A workspace an organization runs reads the entries meant
+// for its clients, under its brand, and an account still in onboarding waits for it.
 export async function readWorkspaceChangelog(ctx: Pick<WorkspaceContext, 'supabase' | 'userId' | 'workspace'>, side: 'app' | 'mobile', locale: string): Promise<ChangelogFeed> {
-    if (isManagedWorkspace(ctx.workspace) || !ctx.workspace.onboarded_at) return emptyFeed(side)
-    return readChangelogFeed(ctx.supabase, ctx.userId, side, locale)
+    if (!ctx.workspace.onboarded_at) return emptyFeed(side)
+    if (!isManagedWorkspace(ctx.workspace)) return readChangelogFeed(ctx.supabase, ctx.userId, side, locale)
+    const client = await workspaceClientReader(ctx.workspace.id, side)
+    // Without its organization's brand, the entries would speak in the name of Rerun.
+    return isWhiteLabel(client.brand) ? readChangelogFeed(ctx.supabase, ctx.userId, side, locale, client) : emptyFeed(side)
+}
+
+async function workspaceClientReader(workspaceId: number, side: 'app' | 'mobile'): Promise<ClientReader> {
+    const [brand, chiefOfStaff] = await Promise.all([workspaceBrand(workspaceId), workspaceHasChiefOfStaff(workspaceId)])
+    return { brand, reader: { chiefOfStaff, mobileApp: side === 'mobile' } }
 }
 
 // The cursor never moves back: two tabs, two phones, or a call that comes back late, must not reopen

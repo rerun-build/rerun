@@ -47,7 +47,7 @@ Until you have a client, the console lists what is left to do: set your brand, c
 
 Above that list, **Let your agent set it up** hands the whole setup to an AI agent: Claude, ChatGPT, Cursor, Claude Code or Codex. **Copy prompt** creates a key named `Agent setup`, with read and write access, that expires in 7 days, and copies a prompt that carries it with the address of the [organization MCP server](/api/organization/mcp). Paste it to your agent: it connects, asks for your agency's website, reads it, and asks you only what the site does not say. Then it sets your brand (name, icon, color, links, support email), adds your domains and gives you every DNS record to publish, invites your team and creates a first client workspace with the templates that fit it. **Show prompt** shows the prompt first, its key hidden. Only an owner can copy it; the key shows in **API**, where you can revoke it.
 
-When we ship something for organizations, a **What's new** card waits in the bottom left corner of the console until you open or close it. It only shows to your team, never to your clients, and not on a phone. It speaks each person's language, set in **Preferences**, and English until an announcement is translated.
+When we ship something for organizations, a **What's new** card waits in the bottom left corner of the console until you open or close it. It only shows to your team, never to your clients, who have [their own](#whats-new), and not on a phone. It speaks each person's language, set in **Preferences**, and English until an announcement is translated.
 
 ## Your team
 
@@ -419,7 +419,7 @@ The apps your clients connect sign in through screens that never name Rerun. Goo
 
 The cookie banner names your brand, links to the privacy policy you set in **Brand**, and has no link when you set none. Your clients' sessions are recorded like any other: see [Session replays](#session-replays).
 
-What belongs to Rerun's own customers does not show in a workspace you run: plans and billing, the referral program, the paid apps you have not given it (see [Pro apps](#pro-apps)), Rerun's support chat and changelog, the thumbs under an answer, and requests to the Rerun team.
+What belongs to Rerun's own customers does not show in a workspace you run: plans and billing, the referral program, the paid apps you have not given it (see [Pro apps](#pro-apps)), Rerun's support chat, the thumbs under an answer, and requests to the Rerun team.
 
 ## Help center
 
@@ -428,6 +428,14 @@ Your address serves a help center under your brand at `/help` (for example `http
 It follows this documentation on its own: a page changed here shows there within an hour, with nothing to publish. It has a search, a page per topic and the pages of each topic in order.
 
 The **Docs** entry of the app's help menu leads there, and so does the link your clients' Chief of Staff and coworkers hand out when they answer from the documentation. Set a **Help center** address in [Brand](#brand) to send them to pages of your own instead.
+
+## What's new
+
+Your address serves a changelog under your brand at `/changelog` (for example `https://app.youragency.com/changelog`), open to anyone without an account: every new feature, improvement and fix your clients can use, week by week, with your name, your icon and your color. It never names Rerun nor shows a price, and **Read the guide** leads to your [help center](#help-center).
+
+In a workspace you run, a new feature also shows in a **What's new** card in the bottom left corner of the app, until your client opens or closes it. The **What's new** entry of the app's menu opens the latest ones again, and **See all updates** leads to your page. The card stays closed until the workspace has finished its setup. On a phone, what is new in the phone app opens in a sheet as the app starts, under your name too.
+
+The page, the card and the sheet speak each person's language, and English until an update is translated. There is nothing to write nor to turn on: we pick the updates that hold for your clients. What only concerns your team shows in [the console](#the-console).
 
 ## Access
 

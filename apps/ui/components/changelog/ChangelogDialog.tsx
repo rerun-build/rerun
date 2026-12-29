@@ -7,15 +7,14 @@ import { useEffect } from 'react'
 import { SplitDialogContent } from '@/components/dialogs/SplitDialogContent'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogFooter } from '@/components/ui/dialog'
-import { landingUrl } from '@/lib/site'
 import { useChangelogStore } from '@/stores/changelog.store'
 import { ChangelogDots } from './ChangelogDots'
 import { ChangelogEntrySlide } from './ChangelogEntrySlide'
 import { ChangelogEntryVisual } from './ChangelogEntryVisual'
 
-// `publicPage`: the entries are those of rerun.build/changelog. The organization console's are not,
-// and it may run on the agency's own domain.
-export function ChangelogDialog({ publicPage = true }: { publicPage?: boolean }) {
+// `pageUrl`: the page that lists every update, Rerun's own or an organization's at its address. The
+// organization console's entries are on neither: it passes null.
+export function ChangelogDialog({ pageUrl }: { pageUrl: string | null }) {
     const open = useChangelogStore(state => state.open)
     const shown = useChangelogStore(state => state.shown)
     const close = useChangelogStore(state => state.close)
@@ -23,12 +22,12 @@ export function ChangelogDialog({ publicPage = true }: { publicPage?: boolean })
     if (!open || shown.length === 0) return null
     return (
         <Dialog open onOpenChange={next => !next && close()}>
-            <ChangelogSteps key={shown[0]?.id} publicPage={publicPage} />
+            <ChangelogSteps key={shown[0]?.id} pageUrl={pageUrl} />
         </Dialog>
     )
 }
 
-function ChangelogSteps({ publicPage }: { publicPage: boolean }) {
+function ChangelogSteps({ pageUrl }: { pageUrl: string | null }) {
     const t = useTranslations('changelog')
     const shown = useChangelogStore(state => state.shown)
     const close = useChangelogStore(state => state.close)
@@ -60,8 +59,8 @@ function ChangelogSteps({ publicPage }: { publicPage: boolean }) {
                 </div>
                 <DialogFooter className="-mx-6 mt-auto -mb-6 flex-row flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t bg-muted/50 px-6 py-4 sm:-mx-8 sm:-mb-8 sm:justify-between sm:px-8">
                     <ChangelogDots count={shown.length} current={index} />
-                    {publicPage && (
-                        <a href={landingUrl('/changelog')} target="_blank" rel="noreferrer" className="text-xs text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">
+                    {pageUrl && (
+                        <a href={pageUrl} target="_blank" rel="noreferrer" className="text-xs text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">
                             {t('seeAll')}
                         </a>
                     )}

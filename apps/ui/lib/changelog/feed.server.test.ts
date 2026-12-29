@@ -1,18 +1,24 @@
-import { describe, expect, it } from 'vitest'
+import { RERUN_BRAND, type Brand } from '@rerun/contracts'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { fakeSupabase } from '@/test/supabase-fake'
 
 import { markChangelogSeen, readChangelogFeed, readWorkspaceChangelog } from './feed.server'
 import { changelogSourceHash } from './translations'
 
+const NORDLYS: Brand = { ...RERUN_BRAND, organizationId: 'org-nordlys', name: 'Nordlys', appUrl: 'https://app.nordlys.example' }
+const mocks = vi.hoisted(() => ({ brand: null as unknown, chiefOfStaff: true }))
+vi.mock('@/lib/brand/workspace', () => ({ workspaceBrand: async () => mocks.brand }))
+vi.mock('@/lib/foreman/availability.server', () => ({ workspaceHasChiefOfStaff: async () => mocks.chiefOfStaff }))
+
 const SEEN = '2026-12-01T00:00:00.000Z'
 const LATER = '2026-12-10T00:00:00.000Z'
 
-const entry = (slug: string, published_at: string, translations: object = {}) => ({ id: slug, slug, title: slug, body_md: 'Body.', image_url: null, image_dark_url: null, dialog_image_url: null, dialog_image_dark_url: null, image_alt: null, translations, published_at })
+const entry = (slug: string, published_at: string, translations: object = {}) => ({ id: slug, slug, title: slug, body_md: 'Body.', image_url: null, image_dark_url: null, dialog_image_url: null, dialog_image_dark_url: null, image_alt: null, level: 'highlight', translations, published_at })
 
 type Account = { signed_up_at: string | null; changelog_seen_at: string; organization_changelog_seen_at: string; mobile_changelog_seen_at: string }
 
-function db(user: Account | null, entries = [entry('newer', '2026-12-05T00:00:00.000Z'), entry('older', '2026-11-20T00:00:00.000Z')]) {
+function db(user: Account | null, entries: object[] = [entry('newer', '2026-12-05T00:00:00.000Z'), entry('older', '2026-11-20T00:00:00.000Z')]) {
     return fakeSupabase(table => {
         if (table === 'users') return { data: user }
         if (table === 'changelog_entries') return { data: entries }
@@ -111,12 +117,63 @@ describe('readWorkspaceChangelog', () => {
         expect(feed.entries).toHaveLength(2)
     })
 
-    it('reads nothing for a workspace an organization runs, nor one still in onboarding', async () => {
-        for (const overrides of [{ organization_id: 'org-nordlys' }, { onboarded_at: null }]) {
+    beforeEach(() => Object.assign(mocks, { brand: NORDLYS, chiefOfStaff: true }))
+
+    const managed = workspace({ organization_id: 'org-nordlys' })
+    const withVisuals = (slug: string, title: string, body_md: string) => ({
+        ...entry(slug, '2026-12-05T00:00:00.000Z'),
+        title,
+        body_md,
+        image_url: 'https://cdn.example/banner.webp',
+        image_dark_url: 'https://cdn.example/banner-dark.webp',
+        dialog_image_url: 'https://cdn.example/portrait.webp',
+        dialog_image_dark_url: 'https://cdn.example/portrait-dark.webp',
+    })
+
+    it('reads nothing for a workspace still in onboarding, whoever runs it', async () => {
+        for (const overrides of [{ onboarded_at: null }, { onboarded_at: null, organization_id: 'org-nordlys' }]) {
             const fake = db(account())
             expect(await readWorkspaceChangelog({ supabase: fake.client, userId: 'user', workspace: workspace(overrides) }, 'mobile', 'en')).toEqual({ entries: [], seenAt: null, side: 'mobile' })
             expect(fake.chainsOn('changelog_entries')).toEqual([])
         }
+    })
+
+    it('reads only the entries meant for clients in a workspace an organization runs, in its name', async () => {
+        const fake = db(account(), [withVisuals('drive', 'Rerun reads your Drive', 'Rerun opens it.\n\n[Read the guide](https://docs.rerun.build/vault)')])
+        const feed = await readWorkspaceChangelog({ supabase: fake.client, userId: 'user', workspace: managed }, 'app', 'en')
+        expect(fake.chainsOn('changelog_entries')[0]).toContainEqual(expect.objectContaining({ method: 'eq', args: ['for_clients', true] }))
+        expect(feed.entries).toEqual([
+            expect.objectContaining({
+                title: 'Nordlys reads your Drive',
+                bodyMd: 'Nordlys opens it.\n\n[Read the guide](https://app.nordlys.example/help/vault)',
+                imageUrl: 'https://cdn.example/portrait.webp',
+                imageDarkUrl: 'https://cdn.example/portrait-dark.webp',
+                imageFill: true,
+                bannerUrl: null,
+                bannerDarkUrl: null,
+                unread: true,
+            }),
+        ])
+    })
+
+    it('asks nothing about clients in a workspace of its own', async () => {
+        const fake = db(account())
+        await readWorkspaceChangelog({ supabase: fake.client, userId: 'user', workspace: workspace() }, 'app', 'en')
+        expect(fake.chainsOn('changelog_entries')[0].some(call => call.args[0] === 'for_clients')).toBe(false)
+    })
+
+    it('leaves out what speaks of a Chief of Staff the workspace has not', async () => {
+        mocks.chiefOfStaff = false
+        const entries = [withVisuals('chief', 'Your Chief of Staff can call', 'It rings.'), withVisuals('brain', 'Diagrams in the Brain', 'Draw them.')]
+        const feed = await readWorkspaceChangelog({ supabase: db(account(), entries).client, userId: 'user', workspace: managed }, 'app', 'en')
+        expect(feed.entries.map(({ slug }) => slug)).toEqual(['brain'])
+    })
+
+    it('stays silent rather than speak in the name of Rerun when the brand is unknown', async () => {
+        mocks.brand = RERUN_BRAND
+        const fake = db(account())
+        expect((await readWorkspaceChangelog({ supabase: fake.client, userId: 'user', workspace: managed }, 'app', 'en')).entries).toEqual([])
+        expect(fake.chainsOn('changelog_entries')).toEqual([])
     })
 })
 
