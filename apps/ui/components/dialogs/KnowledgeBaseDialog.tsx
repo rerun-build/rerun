@@ -7,6 +7,7 @@ import { PanelDialogContent } from '@/components/dialogs/PanelDialogContent'
 import { Dialog, DialogDescription, DialogTitle } from '@/components/ui/dialog'
 import { useWorkspaceSettingsStore } from '@/stores/workspace-settings.store'
 import { useSession } from '@/supabase/session/SessionProvider'
+import type { BrainOverview } from '@rerun/contracts'
 import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useState } from 'react'
 
@@ -22,6 +23,9 @@ export function KnowledgeBaseDialog({ open, onOpenChange }: { open: boolean; onO
     // What the rest of the app asked to open travels as one request, the table along with the
     // section: the database view only mounts once selected, and would miss a table sent apart.
     const [request, setRequest] = useState<BrainRequest | null>(null)
+
+    // This dialog stays mounted once closed, the Brain inside it does not.
+    const [overview, setOverview] = useState<BrainOverview | null>(null)
 
     const consumeRequest = useCallback(() => setRequest(null), [])
     const close = useCallback(() => onOpenChange(false), [onOpenChange])
@@ -48,7 +52,7 @@ export function KnowledgeBaseDialog({ open, onOpenChange }: { open: boolean; onO
             >
                 <DialogTitle className="sr-only">{t('title')}</DialogTitle>
                 <DialogDescription className="sr-only">{t('description')}</DialogDescription>
-                <BrainWorkspace request={request} publishedEnabled={publishedEnabled} onRequestConsumed={consumeRequest} onClose={close} />
+                <BrainWorkspace request={request} publishedEnabled={publishedEnabled} lastOverview={overview} onOverview={setOverview} onRequestConsumed={consumeRequest} onClose={close} />
             </PanelDialogContent>
         </Dialog>
     )

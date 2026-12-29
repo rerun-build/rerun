@@ -1,7 +1,7 @@
 'use client'
 
 import { renderBrainMain } from '@/components/brain/BrainMain'
-import { useBrainWorkspace, type BrainRequest } from '@/components/brain/useBrainWorkspace'
+import { useBrainWorkspace, type BrainWorkspaceProps } from '@/components/brain/useBrainWorkspace'
 import { BrainImportDialog } from '@/components/brain/BrainImportDialog'
 import { BrainSidebar } from '@/components/brain/BrainSidebar'
 import { BrainSidebarFrame } from '@/components/brain/BrainSidebarFrame'
@@ -13,8 +13,8 @@ import { UploadTray } from '@/components/ui/upload-tray'
 
 // The Brain as one workspace: a sidebar holding everything the company shares with its agents, and
 // whatever is selected in it, open in the main panel.
-export function BrainWorkspace({ request, publishedEnabled, onRequestConsumed, onClose }: { request: BrainRequest | null; publishedEnabled: boolean; onRequestConsumed: () => void; onClose: () => void }) {
-    const brain = useBrainWorkspace({ request, publishedEnabled, onRequestConsumed, onClose })
+export function BrainWorkspace(props: BrainWorkspaceProps) {
+    const brain = useBrainWorkspace(props)
     const { t, sidebarFrame, overview, proposals, selection, tables, newPageDraft, importSpaceId, setImportSpaceId, importRun, openImport, files, pages, skills, skillsAvailable, filing, tagSuggestions, sidebarTab, select, uploads, importFiles, offline, chrome, available } = brain
 
     const sidebar = overview ? (
@@ -26,7 +26,7 @@ export function BrainWorkspace({ request, publishedEnabled, onRequestConsumed, o
             selection={selection}
             tab={sidebarTab}
             openProposals={proposals?.length ?? (overview.available ? overview.openProposals : 0)}
-            publishedEnabled={publishedEnabled}
+            publishedEnabled={props.publishedEnabled}
             files={files}
             tables={tables}
             filing={filing}

@@ -32,7 +32,6 @@ import type { AppSlug } from '@/lib/apps/types'
 import { appInfo } from '@/lib/apps/catalog'
 import { usePaidAppsStore } from '@/stores/paid-apps.store'
 import { renameVaultEntryAction } from '@/app/api/_actions/vault.actions'
-import { readVaultCatalog } from './useVault'
 import { VaultAppsAside, type VaultSection } from './VaultAppsAside'
 import { catalogAppMatches, ConnectedGrid, NoMatch, VaultCategoryApps, VaultDiscover, VaultSearchApps, type VaultListItem } from './VaultAppsPage'
 import { VaultNameDriveAccount } from './VaultDriveAccess'
@@ -57,8 +56,9 @@ type Props = {
     paid?: VaultPaidAccount[]
     error: string | null
     onChanged: () => Promise<void>
-    // The lab has no session to read the catalog with.
-    loadCatalog?: () => Promise<VaultCatalogApp[]>
+    loadCatalog: () => Promise<VaultCatalogApp[]>
+    // The catalog as it was last read, shown while it is read again.
+    lastCatalog?: VaultCatalogApp[] | null
     // An entry or a paid account to open on, as list_vault names it.
     initialEntryId?: string
     // An app of the catalog to open on (Billing, the workspace menu): its first account, or its sign-in.
@@ -75,7 +75,7 @@ async function renameEntryInVault(id: string, name: string) {
 const HEALTH_STEP_MS = 700
 const TEST_STEP: Record<VaultTestStage, number> = { authorized: 0, connected: 1, operational: 2 }
 
-export function VaultPanel({ listing: loaded, paid = [], error, onChanged, loadCatalog = readVaultCatalog, initialEntryId, initialAppSlug, testEntry }: Props) {
+export function VaultPanel({ listing: loaded, paid = [], error, onChanged, loadCatalog, lastCatalog = null, initialEntryId, initialAppSlug, testEntry }: Props) {
     const t = useTranslations('vault')
     const tServices = useTranslations('services')
     const thrownText = useThrownText()
@@ -115,7 +115,7 @@ export function VaultPanel({ listing: loaded, paid = [], error, onChanged, loadC
     }
     const healthOf = (id: string) => (testEntry ? { running: running[id] ?? null, onTest: () => void runTest(id) } : undefined)
 
-    const [catalog, setCatalog] = useState<VaultCatalogApp[] | null>(null)
+    const [catalog, setCatalog] = useState<VaultCatalogApp[] | null>(lastCatalog)
     const [catalogError, setCatalogError] = useState<string | null>(null)
     useEffect(() => {
         let cancelled = false

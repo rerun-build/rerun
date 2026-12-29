@@ -35,8 +35,18 @@ const UNREACHABLE: Overview = { available: false, reason: 'unreachable' }
 
 const toSummary = ({ slug, title, type, hash, updatedAt, updatedBy, tags, createdBy, spaceId, access }: BrainPageDetail['page']): BrainPageSummary => ({ slug, title, type, hash, updatedAt, updatedBy, tags, createdBy, spaceId, access })
 
+export type BrainWorkspaceProps = {
+    request: BrainRequest | null
+    publishedEnabled: boolean
+    // What the Brain last held, shown while it is read again: its dialog keeps it from one opening to the next.
+    lastOverview: BrainOverview | null
+    onOverview: (overview: BrainOverview) => void
+    onRequestConsumed: () => void
+    onClose: () => void
+}
+
 // The Brain's state: what it loaded, what is open in it, and every change made from its panes.
-export function useBrainWorkspace({ request, publishedEnabled, onRequestConsumed, onClose }: { request: BrainRequest | null; publishedEnabled: boolean; onRequestConsumed: () => void; onClose: () => void }) {
+export function useBrainWorkspace({ request, publishedEnabled, lastOverview, onOverview, onRequestConsumed, onClose }: BrainWorkspaceProps) {
     const t = useTranslations('brain')
     const errorText = useErrorText()
     const thrownText = useThrownText()
@@ -44,7 +54,10 @@ export function useBrainWorkspace({ request, publishedEnabled, onRequestConsumed
     const setOpenProposals = useBrainStore(s => s.setOpenProposals)
     const sidebarFrame = useBrainSidebarFrame()
     const { isMobile, closeAfterPick, openDrawer } = sidebarFrame
-    const [overview, setOverview] = useState<Overview | null>(null)
+    const [overview, setOverview] = useState<Overview | null>(lastOverview)
+    useEffect(() => {
+        if (overview?.available) onOverview(overview)
+    }, [overview, onOverview])
     const [proposals, setProposals] = useState<BrainProposal[] | null>(null)
     const [selection, setSelection] = useState<BrainSelection | null>(null)
     const [pageState, setPageState] = useState<PageState | null>(null)
@@ -149,23 +162,41 @@ export function useBrainWorkspace({ request, publishedEnabled, onRequestConsumed
         [select, onRequestConsumed, publishedEnabled],
     )
 
+    const openFirstPage = useCallback(
+        (from: Overview) => {
+            const first = from.available ? from.pages[0]?.slug : undefined
+            if (first) return select({ kind: 'page', slug: first })
+            setSelection(null)
+            setPageState(null)
+        },
+        [select],
+    )
+
     // A request made before mount is the first selection; one made while open replaces the current.
     const mountRequest = useRef(request)
+    // The page opened from the last overview, which may be gone from the one being read.
+    const openedFromLast = useRef<string | null>(null)
     const loadWorkspace = useCallback(() => {
         void reloadTables()
         return reloadOverview().then(next => {
             if (next.available) void reloadProposals()
-            if (selectionRef.current) return next
-            if (next.available && next.pages[0]) select({ kind: 'page', slug: next.pages[0].slug })
-            else if (!next.available && next.reason === 'outdated') select({ kind: 'folder', path: '' })
+            const shown = selectionRef.current
+            const gone = next.available && shown?.kind === 'page' && shown.slug === openedFromLast.current && !next.pages.some(page => page.slug === shown.slug)
+            if (shown && !gone) return next
+            if (!next.available && next.reason === 'outdated') select({ kind: 'folder', path: '' })
+            else openFirstPage(next)
             return next
         })
-    }, [reloadTables, reloadOverview, reloadProposals, select])
+    }, [reloadTables, reloadOverview, reloadProposals, select, openFirstPage])
 
     useEffect(() => {
         // eslint-disable-next-line react-hooks/set-state-in-effect
         void loadWorkspace()
         if (mountRequest.current) consumeRequest(mountRequest.current)
+        else if (lastOverview?.available && lastOverview.pages[0]) {
+            openedFromLast.current = lastOverview.pages[0].slug
+            openFirstPage(lastOverview)
+        }
         // eslint-disable-next-line react-hooks/exhaustive-deps -- opened once: a new `loadWorkspace` or `consumeRequest` must not load the workspace again
     }, [])
 
@@ -279,15 +310,9 @@ export function useBrainWorkspace({ request, publishedEnabled, onRequestConsumed
                 toast.error(errorText(result, t('workspace.deleteFailed')))
                 return
             }
-            const next = await reloadOverview()
-            const fallback = next.available ? next.pages[0]?.slug : undefined
-            if (fallback) select({ kind: 'page', slug: fallback })
-            else {
-                setSelection(null)
-                setPageState(null)
-            }
+            openFirstPage(await reloadOverview())
         },
-        [reloadOverview, select, t, errorText],
+        [reloadOverview, openFirstPage, t, errorText],
     )
 
     const restore = useCallback(

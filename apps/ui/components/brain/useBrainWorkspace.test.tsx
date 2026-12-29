@@ -3,6 +3,8 @@ import { act, createElement, useEffect } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
+import type { BrainOverview } from '@rerun/contracts'
+
 import { answerBootParts } from '@/test/boot-fetch'
 
 // The Brain opened on nine server actions, which Next runs one after the other (RER-1888).
@@ -39,9 +41,11 @@ const answers = (key: string): unknown => {
 }
 
 let brain: ReturnType<typeof useBrainWorkspace>
+let kept: BrainOverview | null
+const keep = (next: BrainOverview) => void (kept = next)
 const noop = () => {}
 function Brain() {
-    const shown = useBrainWorkspace({ request: null, publishedEnabled: true, onRequestConsumed: noop, onClose: noop })
+    const shown = useBrainWorkspace({ request: null, publishedEnabled: true, lastOverview: kept, onOverview: keep, onRequestConsumed: noop, onClose: noop })
     useEffect(() => void (brain = shown))
     return null
 }
@@ -56,6 +60,7 @@ const open = async () => {
 beforeEach(() => {
     vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true)
     overview = overviewOf('alpha', 'beta')
+    kept = null
     root = createRoot(document.createElement('div'))
 })
 
@@ -75,6 +80,28 @@ describe('the Brain as it opens', () => {
         expect(brain.pageState?.detail?.page.slug).toBe('alpha')
         expect(brain.files.entriesOf('')?.map(entry => entry.name)).toEqual(['deck.pdf'])
         expect(brain.proposals).toHaveLength(1)
+        expect(kept).toEqual(overview)
+    })
+
+    it('opens again on what it last held while it reads it anew', async () => {
+        kept = overviewOf('alpha', 'beta') as unknown as BrainOverview
+        const late = new Promise(() => {})
+        const asked = answerBootParts(key => (key === 'brainOverview' ? late : answers(key)))
+        await open()
+
+        expect(asked[0]).toEqual(expect.arrayContaining(['brainOverview', 'brainPage:alpha']))
+        expect(brain.pages.map(({ slug }) => slug)).toEqual(['alpha', 'beta'])
+        expect(brain.pageState?.detail?.page.slug).toBe('alpha')
+    })
+
+    it('leaves a page that was deleted since for the first one left', async () => {
+        kept = overviewOf('retired', 'beta') as unknown as BrainOverview
+        overview = overviewOf('beta')
+        answerBootParts(key => (key === 'brainPage:retired' ? null : answers(key)))
+        await open()
+
+        expect(brain.selection).toEqual({ kind: 'page', slug: 'beta' })
+        expect(brain.pageState?.detail?.page.slug).toBe('beta')
     })
 
     it('says in its own words that the tables could not be read', async () => {

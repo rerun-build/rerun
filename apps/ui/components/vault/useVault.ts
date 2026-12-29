@@ -8,18 +8,20 @@ import { RefusalError, useErrorText } from '@/hooks/useErrorText'
 import { readBootPart } from '@/lib/boot/read-boot-part'
 import { usePaidAppsStore } from '@/stores/paid-apps.store'
 
-export async function readVaultCatalog(): Promise<VaultCatalogApp[]> {
+async function readVaultCatalog(): Promise<VaultCatalogApp[]> {
     const res = await readBootPart('vaultCatalog')
     if (!res.ok) throw new RefusalError(res)
     return res.result
 }
 
 // The workspace's Vault while its dialog is open: read when it opens, read again after every change,
-// since an attachment refused by the engine or a sign-in that just landed is only known there.
+// since an attachment refused by the engine or a sign-in that just landed is only known there. The dialog
+// stays mounted once closed: it opens again on what it last read, catalog included, and reads it anew.
 export function useVault(open: boolean) {
     const errorText = useErrorText()
     const [listing, setListing] = useState<VaultListing | null>(null)
     const [paid, setPaid] = useState<VaultPaidAccount[]>([])
+    const [catalog, setCatalog] = useState<VaultCatalogApp[] | null>(null)
     const [error, setError] = useState<string | null>(null)
 
     const reload = useCallback(async () => {
@@ -37,6 +39,12 @@ export function useVault(open: boolean) {
         }
     }, [errorText])
 
+    const loadCatalog = useCallback(async () => {
+        const apps = await readVaultCatalog()
+        setCatalog(apps)
+        return apps
+    }, [])
+
     // Bumped by a paid app's window when an account connects: the Vault lists it without being reopened.
     const paidAppsRevision = usePaidAppsStore(s => s.revision)
 
@@ -45,5 +53,5 @@ export function useVault(open: boolean) {
         if (open) void reload()
     }, [open, reload, paidAppsRevision])
 
-    return { listing, paid, error, reload }
+    return { listing, paid, catalog, error, reload, loadCatalog }
 }

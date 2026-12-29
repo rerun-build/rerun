@@ -106,7 +106,7 @@ let host: HTMLDivElement
 
 async function open(request: { selection: BrainSelection | null; data: { table: string } | null } | null = null) {
     const consumed = vi.fn()
-    await act(async () => root.render(createElement(BrainWorkspace, { request: request as never, publishedEnabled: true, onRequestConsumed: consumed, onClose: () => {} })))
+    await act(async () => root.render(createElement(BrainWorkspace, { request: request as never, publishedEnabled: true, lastOverview: null, onOverview: () => {}, onRequestConsumed: consumed, onClose: () => {} })))
     await act(async () => {
         for (let i = 0; i < 5; i++) await Promise.resolve()
     })
