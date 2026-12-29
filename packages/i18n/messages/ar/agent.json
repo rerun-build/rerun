@@ -783,7 +783,10 @@
         "customize": "تخصيص",
         "reset": "استخدام مسارات مساحة العمل",
         "editWorkspace": "تعديل مسارات مساحة العمل",
-        "full": "الحد الأقصى {max} من المسارات"
+        "full": "الحد الأقصى {max} من المسارات",
+        "boxRoutes": "مسارات {box}",
+        "resetToBox": "استخدم مسارات {box}",
+        "editBox": "تعديل مسارات {box}"
     },
     "runModelField": {
         "label": "النموذج",

@@ -783,7 +783,10 @@
         "customize": "Özelleştir",
         "reset": "Çalışma alanı rotalarını kullan",
         "editWorkspace": "Çalışma alanı rotalarını düzenle",
-        "full": "En fazla {max} rota"
+        "full": "En fazla {max} rota",
+        "boxRoutes": "{box} rotaları",
+        "resetToBox": "{box} rotalarını kullan",
+        "editBox": "{box} rotalarını düzenle"
     },
     "runModelField": {
         "label": "Model",

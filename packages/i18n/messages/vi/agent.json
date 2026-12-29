@@ -783,7 +783,10 @@
         "customize": "Tùy chỉnh",
         "reset": "Dùng tuyến của workspace",
         "editWorkspace": "Sửa tuyến của workspace",
-        "full": "Tối đa {max} tuyến"
+        "full": "Tối đa {max} tuyến",
+        "boxRoutes": "Tuyến của {box}",
+        "resetToBox": "Dùng tuyến của {box}",
+        "editBox": "Sửa tuyến của {box}"
     },
     "runModelField": {
         "label": "Model",

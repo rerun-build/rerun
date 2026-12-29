@@ -247,7 +247,9 @@ A workspace starts with no route. It holds up to 6, and two routes cannot share 
 
 The line appears again only when the route changes. A conversation that started before its coworker was put on Smart routing keeps its model until one of these moments.
 
-**Its own routes.** In **Settings** > **General**, the **Routes** section shows the routes the coworker follows, with a **Workspace routes** or **Own routes** badge. **Customize** starts its own list from the workspace's, **Use the workspace routes** goes back to them. The workspace's switch decides for every coworker.
+**Routes of a Box.** A [Box](/concepts#box) can have routes of its own, which its coworkers follow instead of the workspace's. Set them in **AI providers** > **Routing**: with **Smart routing** switched on, pick the Box in the list next to the switch, then click **Customize**, which starts its list from the workspace's. A green dot marks a Box with routes of its own; **Use the workspace routes** sends it back. The same routes open from the board: right-click the Box, then **Smart routing**, and choose **Workspace routes** or **Own routes**. Only an admin changes them. Deleting a Box deletes its routes. The workspace's switch decides for every Box.
+
+**Its own routes.** In **Settings** > **General**, the **Routes** section shows the routes the coworker follows, with a **Workspace routes**, **<Box> routes** or **Own routes** badge: its own routes come first, then its Box's, then the workspace's. **Customize** starts its own list from the routes it follows, **Use the workspace routes** (or **Use the <Box> routes**) goes back to them.
 
 **Routines, triggers and sub-tasks.** A [routine or a trigger](/agents/automations) on **Smart routing** is routed once, when you save it, on its instruction: its runs then start on that route without asking again. A coworker that splits its work into sub-tasks can send each one to a route; without one, a sub-task runs on the coworker's model.
 

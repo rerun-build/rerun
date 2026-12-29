@@ -783,7 +783,10 @@
         "customize": "Personalizați",
         "reset": "Folosiți rutele spațiului",
         "editWorkspace": "Modificați rutele spațiului de lucru",
-        "full": "Cel mult {max} rute"
+        "full": "Cel mult {max} rute",
+        "boxRoutes": "Rutele {box}",
+        "resetToBox": "Folosiți rutele {box}",
+        "editBox": "Editați rutele {box}"
     },
     "runModelField": {
         "label": "Model",

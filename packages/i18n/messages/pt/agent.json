@@ -783,7 +783,10 @@
         "customize": "Personalizar",
         "reset": "Usar as rotas do workspace",
         "editWorkspace": "Editar as rotas do workspace",
-        "full": "Até {max} rotas"
+        "full": "Até {max} rotas",
+        "boxRoutes": "Rotas de {box}",
+        "resetToBox": "Usar as rotas de {box}",
+        "editBox": "Editar as rotas de {box}"
     },
     "runModelField": {
         "label": "Modelo",

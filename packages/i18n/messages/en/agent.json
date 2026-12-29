@@ -899,7 +899,10 @@
         "customize": "Customize",
         "reset": "Use the workspace routes",
         "editWorkspace": "Edit workspace routes",
-        "full": "Up to {max} routes"
+        "full": "Up to {max} routes",
+        "boxRoutes": "{box} routes",
+        "resetToBox": "Use the {box} routes",
+        "editBox": "Edit {box} routes"
     },
     "runModelField": {
         "label": "Model",

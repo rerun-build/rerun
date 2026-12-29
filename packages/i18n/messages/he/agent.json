@@ -783,7 +783,10 @@
         "customize": "להתאים אישית",
         "reset": "להשתמש בנתיבים של סביבת העבודה",
         "editWorkspace": "לערוך את הנתיבים של סביבת העבודה",
-        "full": "עד {max} נתיבים"
+        "full": "עד {max} נתיבים",
+        "boxRoutes": "הנתיבים של {box}",
+        "resetToBox": "להשתמש בנתיבים של {box}",
+        "editBox": "לערוך את הנתיבים של {box}"
     },
     "runModelField": {
         "label": "מודל",

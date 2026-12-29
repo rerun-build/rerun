@@ -783,7 +783,10 @@
         "customize": "カスタマイズ",
         "reset": "ワークスペースのルートを使用",
         "editWorkspace": "ワークスペースのルートを編集",
-        "full": "ルートは最大{max}件"
+        "full": "ルートは最大{max}件",
+        "boxRoutes": "{box}のルート",
+        "resetToBox": "{box}のルートを使用",
+        "editBox": "{box}のルートを編集"
     },
     "runModelField": {
         "label": "モデル",

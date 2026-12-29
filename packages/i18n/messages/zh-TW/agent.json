@@ -783,7 +783,10 @@
         "customize": "自訂",
         "reset": "使用工作區路由",
         "editWorkspace": "編輯工作區路由",
-        "full": "最多 {max} 條路由"
+        "full": "最多 {max} 條路由",
+        "boxRoutes": "{box} 的路由",
+        "resetToBox": "使用 {box} 的路由",
+        "editBox": "編輯 {box} 的路由"
     },
     "runModelField": {
         "label": "模型",

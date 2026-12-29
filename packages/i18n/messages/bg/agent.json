@@ -783,7 +783,10 @@
         "customize": "Персонализиране",
         "reset": "Като пространството",
         "editWorkspace": "Маршрути на пространството",
-        "full": "До {max} маршрута"
+        "full": "До {max} маршрута",
+        "boxRoutes": "Маршрути на {box}",
+        "resetToBox": "Използвай маршрутите на {box}",
+        "editBox": "Маршрути на {box}"
     },
     "runModelField": {
         "label": "Модел",

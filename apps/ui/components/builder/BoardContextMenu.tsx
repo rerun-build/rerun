@@ -3,14 +3,17 @@
 import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuLabel, ContextMenuSeparator, ContextMenuTrigger } from '@/components/ui/context-menu'
 import { CONTEXT_KIT, CoworkerMenuItems, useCoworkerMenu } from '@/components/agent/CoworkerMenuItems'
 import { BoxAccessDialog } from '@/components/dialogs/BoxAccessDialog'
+import { SpaceRoutesDialog } from '@/components/connections/routes/BoxRoutesDialog'
 import { DeleteSpaceDialog } from '@/components/dialogs/DeleteSpaceDialog'
 import { RenameBoxDialog } from '@/components/dialogs/RenameBoxDialog'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useWorkspaceFeatures } from '@/components/workspace/workspace-features'
 import { useBoxViewer, useCan, useCanInSpace } from '@/hooks/useBoxAccess'
+import { useRoleCan } from '@/hooks/useCan'
 import { useSpacePermissionReason } from '@/hooks/useBoxManageReason'
 import { useWorkspaceAccess } from '@/hooks/useWorkspaceAccess'
-import { CirclePlusIcon, PencilIcon, Trash2Icon, UsersIcon } from '@/lib/icons'
+import { useWorkspaceConnections } from '@/hooks/useWorkspaceConnections'
+import { CirclePlusIcon, PencilIcon, Trash2Icon, UsersIcon, ZapIcon } from '@/lib/icons'
 import { useBoardStore } from '@/stores/board.store'
 import { useTranslations } from 'next-intl'
 import { useState, type ReactNode } from 'react'
@@ -43,6 +46,10 @@ export function BoardContextMenu({ children, target, onTargetClear, onNewCoworke
     const [deleteSpaceId, setDeleteSpaceId] = useState<string | null>(null)
     const [renameSpaceId, setRenameSpaceId] = useState<string | null>(null)
     const [accessSpaceId, setAccessSpaceId] = useState<string | null>(null)
+    const [routesSpaceId, setRoutesSpaceId] = useState<string | null>(null)
+    const tRoutes = useTranslations('connections.panel')
+    const { routes, boxRoutingOffered } = useWorkspaceConnections()
+    const canRoute = useRoleCan('ai.routing')
 
     const targetAgent = target?.kind === 'agent' ? agents.find(agent => agent.id === target.id) : undefined
     const targetSpace = target?.kind === 'space' ? spaces.find(space => space.id === target.id) : undefined
@@ -50,6 +57,7 @@ export function BoardContextMenu({ children, target, onTargetClear, onNewCoworke
     const agentsInSpaceToDelete = deleteSpaceId ? agents.filter(agent => agent.spaceId === deleteSpaceId).length : 0
     const spaceToRename = renameSpaceId ? spaces.find(space => space.id === renameSpaceId) : undefined
     const spaceForAccess = accessSpaceId ? spaces.find(space => space.id === accessSpaceId) : undefined
+    const spaceForRoutes = routesSpaceId ? spaces.find(space => space.id === routesSpaceId) : undefined
     const canChangeAccess = useCan('boxes.access')
     const canCreateHere = useCanInSpace('coworkers.create', targetSpace?.id)
     const createReason = useSpacePermissionReason('coworkers.create', targetSpace?.id)
@@ -104,6 +112,14 @@ export function BoardContextMenu({ children, target, onTargetClear, onNewCoworke
                                 {t('manageAccess')}
                             </ContextMenuItem>
                         </Forbidden>
+                        {features.modelPicker && features.aiProviders && boxRoutingOffered && routes.enabled && (
+                            <Forbidden reason={canRoute ? undefined : tRoutes('adminOnly')}>
+                                <ContextMenuItem disabled={!canRoute} className="w-full" onSelect={() => setRoutesSpaceId(targetSpace.id)}>
+                                    <ZapIcon className="size-4" />
+                                    {tRoutes('boxRoutes.menu')}
+                                </ContextMenuItem>
+                            </Forbidden>
+                        )}
                         {features.createCoworkers && (
                             <>
                                 <ContextMenuSeparator />
@@ -135,6 +151,15 @@ export function BoardContextMenu({ children, target, onTargetClear, onNewCoworke
                 open={!!accessSpaceId}
                 onOpenChange={open => {
                     if (!open) setAccessSpaceId(null)
+                }}
+            />
+
+            <SpaceRoutesDialog
+                spaceId={routesSpaceId}
+                boxName={spaceForRoutes?.name || t('untitledBox')}
+                open={!!routesSpaceId}
+                onOpenChange={open => {
+                    if (!open) setRoutesSpaceId(null)
                 }}
             />
 

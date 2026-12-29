@@ -2,6 +2,7 @@
 
 import { useRoleCan } from '@/hooks/useCan'
 import { getAgentRoutesSupportAction, updateAgentRoutesAction } from '@/app/api/_actions/agent-routes.actions'
+import { SpaceRoutesDialog } from '@/components/connections/routes/BoxRoutesDialog'
 import { RoutesTree } from '@/components/connections/routes/RoutesTree'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
@@ -13,6 +14,7 @@ import { useWorkspaceConnections } from '@/hooks/useWorkspaceConnections'
 import { effectiveDefault } from '@/lib/engine/ai-sources'
 import type { EngineAgentDetail } from '@/lib/engine/types'
 import { ChevronRightIcon } from '@/lib/icons'
+import { useBoardStore } from '@/stores/board.store'
 import { useWorkspaceSettingsStore } from '@/stores/workspace-settings.store'
 import { MAX_MODEL_ROUTES, type ModelRoute } from '@rerun/contracts'
 import { Badge } from '@rerun/ui/primitives'
@@ -29,8 +31,9 @@ type CoworkerRoutesSectionProps = {
     manageReason?: string
 }
 
-// The routes a coworker on Smart routing picks from: the workspace's, or its own (a "Star" coworker with
-// routes of its own). Shown while the workspace has Smart routing on: its switch decides for everyone.
+// The routes a coworker on Smart routing picks from: its own (a "Star" coworker with routes of its own),
+// else its Box's when the Box has its own, else the workspace's. Shown while the workspace has Smart
+// routing on: its switch decides for everyone.
 export function CoworkerRoutesSection({ agentId, detail, manageReason }: CoworkerRoutesSectionProps) {
     const t = useTranslations('agent.coworkerRoutes')
     const tSettings = useTranslations('agent.agentPanelSettings')
@@ -39,7 +42,11 @@ export function CoworkerRoutesSection({ agentId, detail, manageReason }: Coworke
     const canEditWorkspaceChain = useRoleCan('ai.routing')
     const credit = useRerunCredit()
     const openAiProviders = useWorkspaceSettingsStore(state => state.openAiProviders)
-    const { connections, boxDefault, routes: workspace, loading } = useWorkspaceConnections()
+    const { connections, boxDefault, routes: workspace, spaceRoutes, loading } = useWorkspaceConnections()
+    const tBoard = useTranslations('builder.contextMenu')
+    const spaceId = useBoardStore(state => state.agents.find(agent => agent.id === agentId)?.spaceId ?? null)
+    const boxName = useBoardStore(state => state.spaces.find(space => space.id === spaceId)?.name) || tBoard('untitledBox')
+    const [editingBox, setEditingBox] = useState(false)
     const [supported, setSupported] = useState<{ agentId: string; value: boolean } | null>(null)
     const [own, setOwn] = useState<ModelRoute[] | null>(detail.config.routes ?? null)
     const [openId, setOpenId] = useState<string | null>(null)
@@ -101,7 +108,9 @@ export function CoworkerRoutesSection({ agentId, detail, manageReason }: Coworke
     }
 
     const follows = own === null
-    const list = own ?? workspace.routes
+    const boxRoutes = spaceId ? spaceRoutes[spaceId] : undefined
+    const inherited = boxRoutes ?? workspace.routes
+    const list = own ?? inherited
     const fallback = detail.resolvedConnectionId && detail.resolvedModel ? { connectionId: detail.resolvedConnectionId, model: detail.resolvedModel } : effectiveDefault(boxDefault)
     const readOnlyReason = manageReason ?? (follows ? t('followsReason') : undefined)
     const addDisabledReason = readOnlyReason ?? (list.length >= MAX_MODEL_ROUTES ? t('full', { max: MAX_MODEL_ROUTES }) : undefined)
@@ -111,7 +120,7 @@ export function CoworkerRoutesSection({ agentId, detail, manageReason }: Coworke
             <div className="flex items-center justify-between gap-2">
                 <h3 className="truncate text-sm font-medium text-muted-foreground">{t('title')}</h3>
                 <Badge size="xs" tone={follows ? 'neutral' : 'brand'}>
-                    {follows ? t('workspaceRoutes') : t('ownRoutes')}
+                    {!follows ? t('ownRoutes') : boxRoutes ? t('boxRoutes', { box: boxName }) : t('workspaceRoutes')}
                 </Badge>
             </div>
             <RoutesTree routes={list} connections={connections} current={fallback} credit={credit} onChange={change} readOnlyReason={readOnlyReason} openId={openId} onOpen={setOpenId} addDisabledReason={addDisabledReason} />
@@ -119,13 +128,13 @@ export function CoworkerRoutesSection({ agentId, detail, manageReason }: Coworke
                 {follows ? (
                     <>
                         <TooltipDisabledReason reason={manageReason}>
-                            <Button size="xs" variant="secondary" disabled={!!manageReason} onClick={() => change(workspace.routes)}>
+                            <Button size="xs" variant="secondary" disabled={!!manageReason} onClick={() => change(inherited)}>
                                 {t('customize')}
                             </Button>
                         </TooltipDisabledReason>
                         {canEditWorkspaceChain && features.aiProviders && (
-                            <Button variant="link" size="xs" className="px-0" onClick={() => openAiProviders()}>
-                                {t('editWorkspace')}
+                            <Button variant="link" size="xs" className="px-0" onClick={() => (boxRoutes ? setEditingBox(true) : openAiProviders())}>
+                                {boxRoutes ? t('editBox', { box: boxName }) : t('editWorkspace')}
                                 <ChevronRightIcon className="size-3" />
                             </Button>
                         )}
@@ -133,11 +142,12 @@ export function CoworkerRoutesSection({ agentId, detail, manageReason }: Coworke
                 ) : (
                     <TooltipDisabledReason reason={manageReason}>
                         <Button size="xs" variant="ghost" disabled={!!manageReason} onClick={() => change(null)}>
-                            {t('reset')}
+                            {boxRoutes ? t('resetToBox', { box: boxName }) : t('reset')}
                         </Button>
                     </TooltipDisabledReason>
                 )}
             </div>
+            <SpaceRoutesDialog spaceId={spaceId} boxName={boxName} open={editingBox} onOpenChange={setEditingBox} />
         </section>
     )
 }

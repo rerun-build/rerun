@@ -783,7 +783,10 @@
         "customize": "직접 설정",
         "reset": "워크스페이스 라우트 사용",
         "editWorkspace": "워크스페이스 라우트 편집",
-        "full": "라우트는 최대 {max}개"
+        "full": "라우트는 최대 {max}개",
+        "boxRoutes": "{box} 라우트",
+        "resetToBox": "{box} 라우트 사용",
+        "editBox": "{box} 라우트 편집"
     },
     "runModelField": {
         "label": "모델",
