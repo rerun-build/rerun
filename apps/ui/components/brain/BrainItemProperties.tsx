@@ -160,7 +160,7 @@ export function useFilingCrumbs() {
     }
 }
 
-function useForemanDisplayName(): string {
+export function useForemanDisplayName(): string {
     return useTranslations('workspaceView.foreman')('name', useForemanName())
 }
 

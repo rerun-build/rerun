@@ -1,6 +1,6 @@
 import 'server-only'
 
-import { personReadsBrainPage, type BrainAccessDirectory, type BrainPageAccess, type BrainPageSummary } from '@rerun/contracts'
+import { FOREMAN_AGENT_ID, personReadsBrainPage, type BrainAccessDirectory, type BrainPageAccess, type BrainPageSummary } from '@rerun/contracts'
 import { boxAccessOf, toAccessLevel, type UserActor } from '@/app/api/_auth/access'
 import { toBoxScope } from '@/app/api/_auth/box-scope'
 import { brainReaderOf } from '@/app/api/_auth/brain-reader'
@@ -50,8 +50,10 @@ export async function readAccessDirectory(workspaceId: number, visibleBoxes: 'al
     }
 }
 
+// The Chief of Staff reads a page as the person it speaks for, and alone only what the whole workspace
+// reads: it is never named on one.
 function mapAccessCoworkers(access: BrainPageAccess, ids: ReadonlyMap<string, string>): BrainPageAccess {
-    return access && { ...access, coworkers: mapCoworkerIds(access.coworkers, ids) }
+    return access && { ...access, coworkers: mapCoworkerIds(access.coworkers.filter(id => id !== FOREMAN_AGENT_ID), ids) }
 }
 
 const namesCoworkers = (access: BrainPageAccess) => !!access?.coworkers.length

@@ -25,6 +25,7 @@ vi.mock('@/app/api/_services/brain-skill-audience.service', async importOriginal
         coworkers: [
             { id: 'hub-ada', name: 'Ada', handle: null, spaceId: 'b-sales', engineAgentId: 'eng-ada' },
             { id: 'hub-iris', name: 'Iris', handle: null, spaceId: 'b-hidden', engineAgentId: 'eng-iris' },
+            { id: 'foreman', name: 'Chief of Staff', handle: null, spaceId: '', engineAgentId: 'foreman' },
         ],
         boxes: [
             { id: 'b-sales', name: 'Sales' },
@@ -60,6 +61,12 @@ describe('saveBrainPageAccess', () => {
         mocks.readBrainPage.mockResolvedValue(detailWith({ members: [], boxes: ['b-hidden'], coworkers: ['eng-iris'] }))
         await saveBrainPageAccess({ conn, actor, slug: 'salaries', access: { members: ['u2', 'ghost'], boxes: ['b-sales', 'b-gone'], coworkers: [] }, visible })
         expect(mocks.setBrainPageAccess).toHaveBeenCalledWith(conn, 'salaries', { members: ['u2'], boxes: ['b-sales', 'b-hidden'], coworkers: ['eng-iris'] })
+    })
+
+    it('never names the Chief of Staff among the readers of a page', async () => {
+        const detail = await saveBrainPageAccess({ conn, actor, slug: 'salaries', access: { members: ['u1'], boxes: [], coworkers: ['hub-ada', 'foreman'] }, visible })
+        expect(mocks.setBrainPageAccess).toHaveBeenCalledWith(conn, 'salaries', { members: ['u1'], boxes: [], coworkers: ['eng-ada'] })
+        expect(detail.page.access).toEqual({ members: ['u1'], boxes: [], coworkers: ['hub-ada'] })
     })
 
     it('keeps the person among the readers of a page they would lose', async () => {

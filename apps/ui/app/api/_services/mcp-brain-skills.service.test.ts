@@ -131,6 +131,33 @@ describe('share_skill_to_brain', () => {
     })
 })
 
+describe('the Chief of Staff in an audience', () => {
+    const withChief = { ...directory, coworkers: [...directory.coworkers, { id: 'foreman', name: 'Chief of Staff', handle: null, spaceId: '', engineAgentId: 'foreman' }] }
+    beforeEach(() => mocks.readAudienceDirectory.mockResolvedValue(withChief))
+
+    it('is added by the id list_agents gives it, by a member of one Box too', async () => {
+        mocks.readBrainSkill.mockResolvedValue(skill({ boxes: [], coworkers: ['engine-beck'] }))
+        await dispatchBrainSkillTool(MEMBER, 'set_brain_skill_audience', { slug: 'planning-qc', add: { coworkers: ['foreman'] } })
+        expect(mocks.saveSkillAudience).toHaveBeenCalledWith(expect.objectContaining({ audience: { boxes: [], coworkers: ['beck', 'foreman'] } }))
+    })
+
+    it('is named in the audience list_brain_skills gives', async () => {
+        mocks.listBrainSkills.mockResolvedValue([skill({ boxes: [], coworkers: ['foreman', 'engine-beck'] })])
+        const out = (await dispatchBrainSkillTool(MEMBER, 'list_brain_skills', {})) as { skills: { audience: { coworkers: unknown } }[] }
+        expect(out.skills[0].audience.coworkers).toEqual([
+            { id: 'beck', name: 'Beck' },
+            { id: 'foreman', name: 'Chief of Staff' },
+        ])
+    })
+
+    it('signs a skill it shares as agent:foreman, and keeps itself in its audience', async () => {
+        mocks.resolveAgentTarget.mockResolvedValue({ conn, engineAgentId: 'foreman' })
+        mocks.shareSkillToBrain.mockResolvedValue(skill({ boxes: [], coworkers: ['foreman', 'engine-beck'] }))
+        await dispatchBrainSkillTool(ADMIN, 'share_skill_to_brain', { agentId: 'foreman', slug: 'planning-qc', coworkers: ['beck'] })
+        expect(mocks.shareSkillToBrain).toHaveBeenCalledWith(conn, 'foreman', 'planning-qc', 'agent:foreman', { boxes: [], coworkers: ['foreman', 'engine-beck'] })
+    })
+})
+
 describe('delete_brain_skill', () => {
     it('deletes the skill of the Brain for an admin who confirmed', async () => {
         mocks.deleteBrainSkill.mockResolvedValue(undefined)

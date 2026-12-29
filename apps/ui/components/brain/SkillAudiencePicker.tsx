@@ -1,6 +1,8 @@
 'use client'
 
-import { useBoxLabel } from '@/components/brain/BrainItemProperties'
+import { useBoxLabel, useForemanDisplayName } from '@/components/brain/BrainItemProperties'
+import { Orb } from '@/components/foreman/Orb'
+import { useForemanVisible } from '@/components/foreman/useForemanVisible'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Command, CommandEmpty, CommandGroup, CommandItem, CommandList, CommandSeparator } from '@/components/ui/command'
@@ -14,15 +16,30 @@ import { cn } from '@/lib/utils'
 import { useFieldSurface } from '@rerun/ui/forms'
 import { AgentBuddy } from '@rerun/ui/iso-grid'
 import { Badge } from '@rerun/ui/primitives'
+import { FOREMAN_AGENT_ID } from '@rerun/contracts'
 import { useTranslations } from 'next-intl'
 import { useState, type ReactNode, type Ref } from 'react'
 
 // The Boxes and coworkers the person can see, to pick an audience from.
 export type AudienceDirectory = { boxes: BrainBox[]; coworkers: BrainCoworker[] }
 
-export function useAudienceSummary(directory: AudienceDirectory) {
+// The Chief of Staff sits in no Box, so the Brain's list of coworkers leaves it out: it is added where
+// a skill names who uses it, never where a page names its readers nor among a skill's editors.
+function useWithChiefOfStaff(directory: AudienceDirectory, enabled = true): AudienceDirectory {
+    const visible = useForemanVisible()
+    const name = useForemanDisplayName()
+    if (!enabled || !visible || directory.coworkers.some(coworker => coworker.id === FOREMAN_AGENT_ID)) return directory
+    return { ...directory, coworkers: [...directory.coworkers, { id: FOREMAN_AGENT_ID, name, handle: null, spaceId: '' }] }
+}
+
+function AudienceAvatar({ id, size }: { id: string; size: number }) {
+    return id === FOREMAN_AGENT_ID ? <Orb size={size} paused /> : <AgentBuddy agentId={id} size={size} animated={false} facing="right" />
+}
+
+export function useAudienceSummary(source: AudienceDirectory) {
     const t = useTranslations('brain.skills.audience')
     const boxLabel = useBoxLabel()
+    const directory = useWithChiefOfStaff(source)
     return (audience: SkillAudience): string => {
         if (!audience) return t('wholeWorkspace')
         const boxes = directory.boxes.filter(box => audience.boxes.includes(box.id))
@@ -41,9 +58,10 @@ export function useAudienceSummary(directory: AudienceDirectory) {
 // `coworkersOnly` picks coworkers one by one, for the editors of a skill: no whole workspace, no Box.
 type ListProps = { audience: SkillAudience; onChange: (audience: SkillAudience) => void; directory: AudienceDirectory; locked?: string; coworkersOnly?: boolean }
 
-function AudienceList({ audience, onChange, directory, locked, coworkersOnly = false }: ListProps) {
+function AudienceList({ audience, onChange, directory: source, locked, coworkersOnly = false }: ListProps) {
     const t = useTranslations('brain.skills.audience')
     const boxLabel = useBoxLabel()
+    const directory = useWithChiefOfStaff(source, !coworkersOnly)
     const boxOf = (spaceId: string) => directory.boxes.find(box => box.id === spaceId) ?? null
     return (
         <Command>
@@ -89,7 +107,7 @@ function AudienceList({ audience, onChange, directory, locked, coworkersOnly = f
                                 className={PICKER_ITEM}
                             >
                                 <Checkbox size="sm" checked={covered || isLocked || (audience?.coworkers.includes(coworker.id) ?? false)} className="pointer-events-none" />
-                                <AgentBuddy agentId={coworker.id} size={20} animated={false} facing="right" />
+                                <AudienceAvatar id={coworker.id} size={20} />
                                 <span className="flex-1 truncate">{coworker.name}</span>
                                 <span className="truncate text-xs text-muted-foreground">{isLocked ? t('itsSkill') : viaBox && box ? t('viaBox', { box: boxLabel(box) }) : box ? boxLabel(box) : ''}</span>
                             </CommandItem>
@@ -153,9 +171,10 @@ type UsedByProps = {
 // The "Used by" of a skill of the Brain: its audience as badges, each with a cross, and the picker.
 // On an engine from before the audience it reads as the whole workspace, with nothing to change. With
 // `coworkersOnly` it is the "Can edit" line, and `disabledReason` shows the picker to whoever may not use it.
-export function SkillUsedBy({ audience, directory, editable, onChange, coworkersOnly, emptyLabel, disabledReason }: UsedByProps) {
+export function SkillUsedBy({ audience, directory: source, editable, onChange, coworkersOnly, emptyLabel, disabledReason }: UsedByProps) {
     const t = useTranslations('brain.skills.audience')
     const boxLabel = useBoxLabel()
+    const directory = useWithChiefOfStaff(source, !coworkersOnly)
     const boxes = audience ? directory.boxes.filter(box => audience.boxes.includes(box.id)) : []
     const coworkers = audience ? directory.coworkers.filter(coworker => audience.coworkers.includes(coworker.id)) : []
     return (
@@ -182,7 +201,7 @@ export function SkillUsedBy({ audience, directory, editable, onChange, coworkers
                             size="xs"
                             tone="neutral"
                             glow={false}
-                            leading={<AgentBuddy agentId={coworker.id} size={12} animated={false} facing="right" />}
+                            leading={<AudienceAvatar id={coworker.id} size={12} />}
                             trailing={editable && <RemoveX label={t('remove', { name: coworker.name })} onRemove={() => onChange(toggleCoworker(audience, coworker.id))} />}
                         >
                             {coworker.name}
@@ -218,7 +237,7 @@ export function SkillUsedBy({ audience, directory, editable, onChange, coworkers
 // The field of the share dialog: the trigger of CoworkerSelect, buddies then who, over the same picker.
 export function SkillAudienceField({ audience, onChange, directory, locked, disabled }: { audience: SkillAudience; onChange: (audience: SkillAudience) => void; directory: AudienceDirectory; locked: string; disabled?: boolean }) {
     const summary = useAudienceSummary(directory)
-    const users = membersOf(audience, directory.coworkers)
+    const users = membersOf(audience, useWithChiefOfStaff(directory).coworkers)
     const surface = useFieldSurface('trigger')
     const field = (open: boolean, ref?: Ref<HTMLButtonElement>) => (
         <button
@@ -232,7 +251,9 @@ export function SkillAudienceField({ audience, onChange, directory, locked, disa
             ) : (
                 <span className="flex shrink-0 items-center">
                     {users.slice(0, 3).map((user, index) => (
-                        <AgentBuddy key={user.id} agentId={user.id} size={18} animated={false} facing="right" className={cn(index > 0 && '-ms-2')} />
+                        <span key={user.id} className={cn('flex', index > 0 && '-ms-2')}>
+                            <AudienceAvatar id={user.id} size={18} />
+                        </span>
                     ))}
                 </span>
             )}

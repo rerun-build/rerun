@@ -196,7 +196,7 @@ export const KNOWLEDGE_TOOL_DEFS = [
                 agentId: { type: 'string', description: 'The coworker that has the skill.' },
                 slug: { type: 'string', description: 'Its slug, from list_skills.' },
                 boxes: { type: 'array', items: { type: 'string' }, description: 'Ids of Boxes (list_spaces) whose coworkers use it.' },
-                coworkers: { type: 'array', items: { type: 'string' }, description: 'Ids of other coworkers (list_agents) who use it.' },
+                coworkers: { type: 'array', items: { type: 'string' }, description: 'Ids of other coworkers (list_agents) who use it; `foreman` is the Chief of Staff.' },
                 wholeWorkspace: { type: 'boolean', description: 'Every coworker of the workspace uses it.' },
             },
             required: ['agentId', 'slug'],
@@ -205,7 +205,7 @@ export const KNOWLEDGE_TOOL_DEFS = [
     {
         name: 'set_brain_skill_audience',
         description:
-            'Change who uses a skill of the Brain (list_brain_skills). `add` and `remove` take Box ids and coworker ids; `wholeWorkspace` true gives it to every coworker, false keeps only the Boxes and coworkers listed; without false, `add` on a skill the whole workspace uses changes nothing. A coworker that gets it through a Box keeps it until that Box is removed.',
+            'Change who uses a skill of the Brain (list_brain_skills). `add` and `remove` take Box ids and coworker ids (list_agents; `foreman` is the Chief of Staff); `wholeWorkspace` true gives it to every coworker, false keeps only the Boxes and coworkers listed; without false, `add` on a skill the whole workspace uses changes nothing. A coworker that gets it through a Box keeps it until that Box is removed.',
         inputSchema: {
             type: 'object',
             properties: {

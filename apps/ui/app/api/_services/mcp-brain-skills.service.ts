@@ -7,7 +7,7 @@ import { deleteBrainSkill, EngineRequestError, listBrainSkills, readBrainSkill, 
 import { asString, asStringArray, requireConfirmation, requireString } from '@/lib/mcp/args'
 import { memberBehindKey, memberEmailOf } from '@/lib/mcp/member'
 import type { SkillAudience } from '@/lib/brain/skill-audience'
-import { brainSkillUpdateSchema, type BrainSkill, type BrainSkillUpdate } from '@rerun/contracts'
+import { FOREMAN_AGENT_ID, brainSkillUpdateSchema, type BrainSkill, type BrainSkillUpdate } from '@rerun/contracts'
 import { engineAudienceOf, hubSkillOf, readAudienceDirectory, requireSkillAudience, saveSkillAudience, type AudienceDirectory } from './brain-skill-audience.service'
 import { resolveAgentTarget } from './chat.service'
 import { dispatchConversationTool } from './mcp-conversations.service'
@@ -20,13 +20,14 @@ function skillError(err: unknown, slug: string): Error {
     return err instanceof Error ? err : new Error('The Brain could not be reached.')
 }
 
-// What the member behind the key can see: the Boxes they open and the coworkers sitting in them.
+// What the member behind the key can see: the Boxes they open and the coworkers sitting in them, and
+// the Chief of Staff, which sits in no Box and which every member uses.
 async function visibleTo(actor: Actor, directory: AudienceDirectory) {
     const spaces = await visibleSpaceIds(actor)
-    const sees = (spaceId: string) => spaces === 'all' || spaces.has(spaceId)
+    const sees = (coworker: { id: string; spaceId: string }) => spaces === 'all' || coworker.id === FOREMAN_AGENT_ID || spaces.has(coworker.spaceId)
     return {
-        boxes: new Set(directory.boxes.filter(box => sees(box.id)).map(box => box.id)),
-        coworkers: new Set(directory.coworkers.filter(coworker => sees(coworker.spaceId)).map(coworker => coworker.id)),
+        boxes: new Set(directory.boxes.filter(box => spaces === 'all' || spaces.has(box.id)).map(box => box.id)),
+        coworkers: new Set(directory.coworkers.filter(sees).map(coworker => coworker.id)),
     }
 }
 
@@ -121,7 +122,8 @@ async function shareSkill(actor: Actor, args: Record<string, unknown>) {
     await requireSkillAudience(conn)
     const directory = await readAudienceDirectory(actor.workspaceId)
     const visible = await visibleTo(actor, directory)
-    const coworker = directory.coworkers.find(item => item.id === agentId)
+    // The Chief of Staff signs `agent:foreman`, the author "Added by" reads it as.
+    const coworker = engineAgentId === FOREMAN_AGENT_ID ? undefined : directory.coworkers.find(item => item.id === agentId)
     const audience: SkillAudience =
         args.wholeWorkspace === true
             ? null

@@ -9,14 +9,14 @@ import { requireWorkspaceConnection } from '@/app/api/_auth/workspace-target'
 import { resolveAgentTarget } from '@/app/api/_services/chat.service'
 import { syncCoworkerBoxes } from '@/app/api/_services/coworker-box.service'
 import { hubDetailOf, hubPagesOf, readAccessDirectory, saveBrainPageAccess } from '@/app/api/_services/brain-page-access.service'
-import { engineAudienceOf, hubSkillOf, readAudienceDirectory, requireSkillAudience, saveSkillAudience, saveSkillEditors } from '@/app/api/_services/brain-skill-audience.service'
+import { chiefOfStaffIn, engineAudienceOf, hubSkillOf, readAudienceDirectory, requireSkillAudience, saveSkillAudience, saveSkillEditors, type AudienceDirectory } from '@/app/api/_services/brain-skill-audience.service'
 import { reasonOf, toggleCoworker, type SkillAudience } from '@/lib/brain/skill-audience'
 import { getWorkspaceConnection, NoEngineError } from '@/app/api/_services/workspace-engine.service'
 import * as engine from '@/lib/engine/client'
 import type { EngineConnection } from '@/lib/engine/types'
 import { connectorSkillSlugs, readRegistry } from '@/lib/services/registry'
 import { selectMany } from '@/supabase/supabase-helpers'
-import { brainFilesMetaWriteSchema, brainItemMetaPatchSchema, type BrainFileMeta, type BrainItemMetaPatch, type BrainPageType, type BrainProposal, type BrainRevision, type BrainSkill, type BrainSkillRevision, type BrainSkillRevisionContent, type BrainBox, type BrainCoworker, type BrainOverview, type BrainSkillsView, type ShareableSkills, type BrainAccessDirectory, type BrainPageAccess } from '@rerun/contracts'
+import { FOREMAN_AGENT_ID, brainFilesMetaWriteSchema, brainItemMetaPatchSchema, type BrainFileMeta, type BrainItemMetaPatch, type BrainPageType, type BrainProposal, type BrainRevision, type BrainSkill, type BrainSkillRevision, type BrainSkillRevisionContent, type BrainBox, type BrainCoworker, type BrainOverview, type BrainSkillsView, type ShareableSkills, type BrainAccessDirectory, type BrainPageAccess } from '@rerun/contracts'
 import { AppError, failure, failureOf, refusal, refusalOf, type ActionFailure, type ActionRefusal } from '@/lib/i18n/action-error'
 import { sitsInABox } from '@/lib/agents/in-box'
 import { brainProposalPayload, emitCoworkerEvent } from '@/lib/webhooks/hub-events'
@@ -71,10 +71,10 @@ async function readFileMeta(conn: EngineConnection): Promise<BrainFileMeta[]> {
 
 // An engine from before the Brain's skills answers 404 here: null, so nothing offers to write one. Their
 // audience comes back in the hub's ids, `null` (the whole workspace) from an engine that predates it.
-async function readBrainSkills(conn: EngineConnection, workspaceId: number): Promise<BrainSkill[] | null> {
+async function readBrainSkills(conn: EngineConnection, workspaceId: number): Promise<{ skills: BrainSkill[]; directory: AudienceDirectory } | null> {
     try {
         const [skills, directory] = await Promise.all([engine.listBrainSkills(conn), readAudienceDirectory(workspaceId)])
-        return skills.map(skill => hubSkillOf(skill, directory))
+        return { skills: skills.map(skill => hubSkillOf(skill, directory)), directory }
     } catch (err) {
         if (isMissingRoute(err)) return null
         throw err
@@ -86,7 +86,8 @@ const readEditorsAvailable = (conn: EngineConnection) => engine.supportsBrainSki
 const readHistoryAvailable = (conn: EngineConnection) => engine.supportsBrainSkillHistory(conn).catch(() => false)
 const readPageAccessAvailable = (conn: EngineConnection) => engine.supportsBrainPageAccess(conn).catch(() => false)
 
-const visibleOf = ({ boxes, coworkers }: { boxes: BrainBox[]; coworkers: BrainCoworker[] }) => ({ boxes: new Set(boxes.map(box => box.id)), coworkers: new Set(coworkers.map(coworker => coworker.id)) })
+// Every member sees the Chief of Staff, which sits in no Box: taking it out of an audience sticks.
+const visibleOf = ({ boxes, coworkers }: { boxes: BrainBox[]; coworkers: BrainCoworker[] }) => ({ boxes: new Set(boxes.map(box => box.id)), coworkers: new Set([...coworkers.map(coworker => coworker.id), FOREMAN_AGENT_ID]) })
 
 // Read again as the files of an import land: they are filed before their bytes arrive.
 export async function listBrainFileMetaAction(): Promise<BrainFileMeta[] | null> {
@@ -107,7 +108,7 @@ export async function loadBrainAction(): Promise<BrainOverview> {
             engine.listBrainPages(conn).then(list => hubPagesOf(ctx.workspace.id, list)),
             engine.countBrainProposals(conn),
             readFileMeta(conn),
-            seen.then(({ workspaceId }) => readBrainSkills(conn, workspaceId)),
+            seen.then(({ workspaceId }) => readBrainSkills(conn, workspaceId)).then(read => read?.skills ?? null),
             readAudienceAvailable(conn),
             readEditorsAvailable(conn),
             readHistoryAvailable(conn),
@@ -304,8 +305,10 @@ export async function listBrainSkillsAction(): Promise<BrainSkillsView | null> {
         if (!contextCan(await requireWorkspaceContext(), 'brain.read')) return null
         const conn = await brainConnection()
         const { boxes, coworkers, workspaceId } = await readBoxes()
-        const [skills, audienceAvailable, historyAvailable] = await Promise.all([readBrainSkills(conn, workspaceId), readAudienceAvailable(conn), readHistoryAvailable(conn)])
-        return { available: skills !== null, audienceAvailable, historyAvailable, skills: skills ?? [], coworkers, boxes }
+        const [read, audienceAvailable, historyAvailable] = await Promise.all([readBrainSkills(conn, workspaceId), readAudienceAvailable(conn), readHistoryAvailable(conn)])
+        // The Chief of Staff sits in no Box: named here, an audience that holds it reads its name.
+        const chief = read && chiefOfStaffIn(read.directory)
+        return { available: read !== null, audienceAvailable, historyAvailable, skills: read?.skills ?? [], coworkers: chief ? [...coworkers, chief] : coworkers, boxes }
     } catch {
         return null
     }
@@ -340,8 +343,9 @@ export async function setCoworkerUsesBrainSkillAction(agentId: string, slug: str
         await requireFeatureContext('brain')
         const { conn } = await resolveAgentTarget(agentId, 'coworkers.edit')
         const seen = await readBoxes()
-        const coworker = seen.coworkers.find(item => item.id === agentId)
-        const skill = (await readBrainSkills(conn, seen.workspaceId))?.find(item => item.slug === slug)
+        // The Chief of Staff sits in no Box: only its own name puts it in an audience.
+        const coworker = agentId === FOREMAN_AGENT_ID ? { id: FOREMAN_AGENT_ID, spaceId: '' } : seen.coworkers.find(item => item.id === agentId)
+        const skill = (await readBrainSkills(conn, seen.workspaceId))?.skills.find(item => item.slug === slug)
         if (!coworker || !skill) return failure('saveBrainSkillAudienceFailed')
         const reason = reasonOf(skill.audience, coworker)
         if (uses === (reason !== null)) return { ok: true, skill }

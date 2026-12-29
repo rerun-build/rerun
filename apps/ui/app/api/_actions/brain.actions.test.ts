@@ -6,6 +6,7 @@ import { requireWorkspaceConnection } from '@/app/api/_auth/workspace-target'
 import { syncCoworkerBoxes } from '@/app/api/_services/coworker-box.service'
 import { getWorkspaceConnection, NoEngineError } from '@/app/api/_services/workspace-engine.service'
 import * as engine from '@/lib/engine/client'
+import { FOREMAN_DISPLAY_NAME } from '@rerun/contracts'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import {
     createBrainSkillAction,
@@ -33,9 +34,12 @@ vi.mock('@/app/api/_auth/permissions', () => ({ contextCan: () => true, requireP
 vi.mock('@/lib/brand/workspace', () => ({ workspaceBrand: async () => ({ name: 'Nordlys' }) }))
 vi.mock('@/app/api/_auth/access', () => ({ actorFromContext: (ctx: unknown) => ctx, can: () => true, visibleSpaceIds: vi.fn() }))
 vi.mock('@/app/api/_services/chat.service', () => ({ resolveAgentTarget: vi.fn() }))
+const chief = vi.hoisted(() => ({ available: true }))
+vi.mock('@/lib/foreman/availability.server', () => ({ workspaceHasChiefOfStaff: async () => chief.available }))
 vi.mock('@/app/api/_services/coworker-box.service', () => ({ syncCoworkerBoxes: vi.fn() }))
 const rows = vi.hoisted(() => ({ spaces: [] as unknown[], agents: [] as unknown[] }))
-vi.mock('@/supabase/supabase-helpers', () => ({ selectMany: async (_client: unknown, table: string) => ({ data: table === 'spaces' ? rows.spaces : rows.agents }) }))
+const ofKind = (filter: { kind?: string | string[] }) => (row: unknown) => !filter.kind || [filter.kind].flat().includes((row as { kind?: string }).kind ?? 'coworker')
+vi.mock('@/supabase/supabase-helpers', () => ({ selectMany: async (_client: unknown, table: string, _columns: unknown, filter: { kind?: string | string[] }) => ({ data: table === 'spaces' ? rows.spaces : rows.agents.filter(ofKind(filter)) }) }))
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => ({}) }))
 vi.mock('@/app/api/_auth/workspace-target', () => ({ requireWorkspaceConnection: vi.fn() }))
 vi.mock('@/app/api/_auth/brain-reader', () => ({ brainReaderOf: async () => undefined }))
@@ -275,7 +279,9 @@ describe('who uses a skill of the Brain', () => {
             { id: 'a1', name: 'Beck', handle: 'beck', space_id: 'b1', engine_agent_id: 'e1' },
             { id: 'a2', name: 'CFO', handle: 'cfo', space_id: 'hidden', engine_agent_id: 'e2' },
             { id: 'a3', name: 'Assistant', handle: 'assistant', space_id: 'b2', engine_agent_id: 'e3' },
+            { id: 'cos-row', kind: 'foreman', name: 'Chief of Staff', handle: null, space_id: null, engine_agent_id: 'foreman' },
         ]
+        chief.available = true
     })
 
     it('hands the screen the audience in the hub ids', async () => {
@@ -307,6 +313,50 @@ describe('who uses a skill of the Brain', () => {
         expect(await setCoworkerUsesBrainSkillAction('a1', 'planning-qc', false)).toMatchObject({ ok: false, code: 'brainSkillComesWithBox' })
     })
 
+    it('hands the screen the Chief of Staff under foreman, and drops it where the workspace has none', async () => {
+        vi.mocked(engine.listBrainSkills).mockResolvedValue([skill({ boxes: [], coworkers: ['foreman', 'e1'] })])
+        expect((await listBrainSkillsAction())?.skills[0].audience).toEqual({ boxes: [], coworkers: ['foreman', 'a1'] })
+        chief.available = false
+        expect((await listBrainSkillsAction())?.skills[0].audience).toEqual({ boxes: [], coworkers: ['a1'] })
+    })
+
+    it('keeps the Chief of Staff when the audience is saved from the Brain, and takes it out from its badge', async () => {
+        vi.mocked(engine.readBrainSkill).mockResolvedValue(skill({ boxes: [], coworkers: ['foreman', 'e1'] }))
+        vi.mocked(engine.setBrainSkillAudience).mockImplementation(async (_conn, _slug, audience) => skill(audience))
+        await setBrainSkillAudienceAction('planning-qc', { boxes: [], coworkers: ['a1', 'a3', 'foreman'] })
+        expect(engine.setBrainSkillAudience).toHaveBeenLastCalledWith(conn, 'planning-qc', { boxes: [], coworkers: ['e1', 'e3', 'foreman'] })
+        await setBrainSkillAudienceAction('planning-qc', { boxes: [], coworkers: ['a1'] })
+        expect(engine.setBrainSkillAudience).toHaveBeenLastCalledWith(conn, 'planning-qc', { boxes: [], coworkers: ['e1'] })
+    })
+
+    it('names the Chief of Staff beside the coworkers, so the screens read who it is', async () => {
+        vi.mocked(engine.listBrainSkills).mockResolvedValue([skill({ boxes: [], coworkers: ['foreman'] })])
+        expect((await listBrainSkillsAction())?.coworkers).toContainEqual({ id: 'foreman', name: 'Chief of Staff', handle: null, spaceId: '' })
+        chief.available = false
+        expect((await listBrainSkillsAction())?.coworkers.map(coworker => coworker.id)).not.toContain('foreman')
+    })
+
+    it('knows the Chief of Staff before its row is written, under its default name', async () => {
+        rows.agents = rows.agents.filter(agent => (agent as { kind?: string }).kind !== 'foreman')
+        vi.mocked(engine.listBrainSkills).mockResolvedValue([skill({ boxes: [], coworkers: ['foreman'] })])
+        const view = await listBrainSkillsAction()
+        expect(view?.skills[0].audience).toEqual({ boxes: [], coworkers: ['foreman'] })
+        expect(view?.coworkers).toContainEqual({ id: 'foreman', name: FOREMAN_DISPLAY_NAME, handle: null, spaceId: '' })
+    })
+
+    it('adds the Chief of Staff from its Skills tab, then takes it out', async () => {
+        vi.mocked(resolveAgentTarget).mockResolvedValue({ conn, engineAgentId: 'foreman' } as never)
+        vi.mocked(engine.setBrainSkillAudience).mockImplementation(async (_conn, _slug, audience) => skill(audience))
+        vi.mocked(engine.listBrainSkills).mockResolvedValue([skill({ boxes: [], coworkers: ['e1'] })])
+        vi.mocked(engine.readBrainSkill).mockResolvedValue(skill({ boxes: [], coworkers: ['e1'] }))
+        expect(await setCoworkerUsesBrainSkillAction('foreman', 'planning-qc', true)).toMatchObject({ ok: true, skill: { audience: { boxes: [], coworkers: ['a1', 'foreman'] } } })
+        expect(engine.setBrainSkillAudience).toHaveBeenLastCalledWith(conn, 'planning-qc', { boxes: [], coworkers: ['e1', 'foreman'] })
+        vi.mocked(engine.listBrainSkills).mockResolvedValue([skill({ boxes: [], coworkers: ['e1', 'foreman'] })])
+        vi.mocked(engine.readBrainSkill).mockResolvedValue(skill({ boxes: [], coworkers: ['e1', 'foreman'] }))
+        expect(await setCoworkerUsesBrainSkillAction('foreman', 'planning-qc', false)).toMatchObject({ ok: true, skill: { audience: { boxes: [], coworkers: ['a1'] } } })
+        expect(engine.setBrainSkillAudience).toHaveBeenLastCalledWith(conn, 'planning-qc', { boxes: [], coworkers: ['e1'] })
+    })
+
     it('shares a coworker skill with the audience chosen, in the engine ids', async () => {
         vi.mocked(resolveAgentTarget).mockResolvedValue({ conn, engineAgentId: 'e1' } as never)
         vi.mocked(engine.shareSkillToBrain).mockImplementation(async (_conn, _agent, _slug, _author, audience) => skill(audience))
@@ -329,7 +379,14 @@ describe('which coworkers can edit a skill of the Brain', () => {
         rows.agents = [
             { id: 'a1', name: 'Beck', handle: 'beck', space_id: 'b1', engine_agent_id: 'e1' },
             { id: 'a3', name: 'Assistant', handle: 'assistant', space_id: 'b1', engine_agent_id: 'e3' },
+            { id: 'cos-row', kind: 'foreman', name: 'Chief of Staff', handle: null, space_id: null, engine_agent_id: 'foreman' },
         ]
+    })
+
+    it('never lets the Chief of Staff edit one: it changes a skill once the user approved', async () => {
+        vi.mocked(engine.setBrainSkillEditors).mockImplementation(async (_conn, _slug, editors) => skill(editors))
+        await setBrainSkillEditorsAction('planning-qc', ['a1', 'foreman'])
+        expect(engine.setBrainSkillEditors).toHaveBeenCalledWith(conn, 'planning-qc', ['e1'])
     })
 
     it('saves them in the engine ids and hands them back in the hub ids, the audience untouched', async () => {
