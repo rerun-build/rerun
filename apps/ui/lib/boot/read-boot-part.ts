@@ -1,6 +1,7 @@
 'use client'
 
 import type { BootIdPart, BootLine, BootParts, BootPlainPart } from '@/app/api/bootstrap/parts'
+import { RefusalError } from '@/hooks/useErrorText'
 import { BOOT_PART_ID, MAX_BOOT_PARTS } from './protocol'
 
 type Waiter = { resolve: (value: never) => void; reject: (error: Error) => void }
@@ -10,26 +11,27 @@ type Waiter = { resolve: (value: never) => void; reject: (error: Error) => void 
 // by part. A read asked later goes out with whatever is asked alongside it.
 const GATHER_MS = 15
 
-class BootPartError extends Error {
-    constructor(
-        readonly part: string,
-        readonly code: string,
-    ) {
-        super(`${part}: ${code}`)
+// A screen says the refusal in the reader's language. `generic` is not one: the read may go through again.
+// `cause` is what kept the hub from answering, for the logs only.
+class BootPartError extends RefusalError {
+    constructor(part: string, code: string, cause?: Error) {
+        super(code === 'generic' ? {} : { code })
         this.name = 'BootPartError'
+        this.message = `${part}: ${cause?.message ?? code}`
+        this.cause = cause
     }
 }
 
 let gathering: Map<string, Waiter[]> | null = null
 
 async function send(batch: Map<string, Waiter[]>): Promise<void> {
-    const settle = (part: string, line: BootLine | null, failure?: Error) => {
+    const settle = (part: string, line: BootLine | null, cause?: Error) => {
         const waiters = batch.get(part)
         if (!waiters) return
         batch.delete(part)
         for (const waiter of waiters) {
             if (line && 'data' in line) waiter.resolve(line.data as never)
-            else waiter.reject(failure ?? new BootPartError(part, line && 'error' in line ? line.error : 'generic'))
+            else waiter.reject(new BootPartError(part, line && 'error' in line ? line.error : 'generic', cause))
         }
     }
     try {
@@ -50,11 +52,11 @@ async function send(batch: Map<string, Waiter[]>): Promise<void> {
             }
         }
     } catch (err) {
-        const failure = err instanceof Error ? err : new Error(String(err))
-        for (const part of [...batch.keys()]) settle(part, null, failure)
+        const cause = err instanceof Error ? err : new Error(String(err))
+        for (const part of [...batch.keys()]) settle(part, null, cause)
         return
     }
-    for (const part of [...batch.keys()]) settle(part, null, new Error(`bootstrap left ${part} unanswered`))
+    for (const part of [...batch.keys()]) settle(part, null, new Error('bootstrap left it unanswered'))
 }
 
 function enqueue<T>(key: string): Promise<T> {
@@ -80,7 +82,7 @@ export function readBootPart<K extends BootPlainPart>(part: K): Promise<BootPart
     return enqueue(part)
 }
 
-// A part about one coworker or one conversation, named by its id.
+// A part about one coworker, one conversation or one page, named by its id.
 export function readBootPartFor<K extends BootIdPart>(part: K, id: string): Promise<BootParts[K]> {
     if (!BOOT_PART_ID.test(id)) return Promise.reject(new BootPartError(part, 'invalidRequest'))
     return enqueue(`${part}:${id}`)

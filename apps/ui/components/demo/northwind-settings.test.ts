@@ -52,7 +52,18 @@ async function expectAnswered(actions: Action[]) {
     }
 }
 
+// The settings of a coworker, read through `/api/bootstrap`.
+const COWORKER_PARTS = ['agentDetail:lead', 'agentVariables:lead', 'agentRoutesSupport:lead', 'agentBackupsSupport:lead', 'agentShares', 'memberInstructions']
+
 describe('the settings of the Northwind demo', () => {
     it.each(Object.entries(READ_ON_OPEN))('answers what %s reads as it opens', async (_place, actions) => expectAnswered(actions))
     it.each(Object.entries(WRITES))('answers what %s writes', async (_place, actions) => expectAnswered(actions))
+
+    it('answers what the settings of a coworker read', async () => {
+        const url = new URL(`http://demo.test/api/bootstrap?parts=${COWORKER_PARTS.join(',')}`)
+        const answer = (await NORTHWIND_BACKEND.routes['/api/bootstrap']({ url, method: 'GET', params: {}, body: null })) as Response
+        const lines = (await answer.text()).trim().split('\n').map(line => JSON.parse(line))
+        expect(lines.map(line => line.key)).toEqual(COWORKER_PARTS)
+        expect(lines.filter(line => 'error' in line)).toEqual([])
+    })
 })

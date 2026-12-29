@@ -1,22 +1,29 @@
-import { getAgentContextAction } from '@/app/api/_actions/agent.actions'
+import { getAgentContextAction, getAgentDetailAction, listAgentVariablesAction } from '@/app/api/_actions/agent.actions'
+import { getAgentBackupsSupportAction } from '@/app/api/_actions/agent-backups.actions'
 import { loadAgentIdeasAction } from '@/app/api/_actions/agent-ideas.actions'
+import { getAgentRoutesSupportAction } from '@/app/api/_actions/agent-routes.actions'
+import { listAgentSharesAction } from '@/app/api/_actions/agent-share.actions'
 import { listSkillSummariesAction } from '@/app/api/_actions/agent-skills.actions'
-import { countBrainProposalsAction } from '@/app/api/_actions/brain.actions'
+import { countBrainProposalsAction, listBrainProposalsAction, loadBrainAccessDirectoryAction, loadBrainAction, readBrainPageAction } from '@/app/api/_actions/brain.actions'
 import { listChangelogAction } from '@/app/api/_actions/changelog.actions'
 import { listAgentConnectorsAction } from '@/app/api/_actions/custom-mcp.actions'
 import { listForemanConversationsAction } from '@/app/api/_actions/foreman-conversation.actions'
 import { foremanCoworkerAction, foremanEngineFilesAction } from '@/app/api/_actions/foreman-file.actions'
 import { getMachineDiskAlertAction, getMachineSaturationRecapAction, getWorkspaceMachineAction } from '@/app/api/_actions/machine.actions'
+import { loadMemberInstructionsAction } from '@/app/api/_actions/member-instructions.actions'
 import { readMobileAppNudgeAction } from '@/app/api/_actions/mobile-app-nudge.actions'
 import { listMentionComputersAction } from '@/app/api/_actions/remote-computers.actions'
 import { listAgentThreadsAction, listArchivedAgentSessionsAction } from '@/app/api/_actions/session.actions'
+import { listVaultAction, vaultCatalogAction, vaultPaidAccountsAction } from '@/app/api/_actions/vault.actions'
 import { listAiConnectionsAction } from '@/app/api/_actions/workspace-connection.actions'
+import { listWorkspaceTablesAction } from '@/app/api/_actions/workspace-db.actions'
+import { listWorkspaceFilesAction } from '@/app/api/_actions/workspace-file.actions'
 import { BOOT_PART_ID } from '@/lib/boot/protocol'
 
-// What the board reads on its own as it opens, or on an interval, that used to be one server action
-// each: Next runs a page's actions one after the other, so the last one landed seconds after the
-// board and a click waited behind them all. Each part is the action it replaces, guards included; a
-// part about one coworker takes its id, which that action checks like any other.
+// What the board, the Vault, the Brain and a coworker's settings read as they open, or on an interval,
+// that used to be one server action each: Next runs a page's actions one after the other, so the last
+// one landed seconds after the screen and a click waited behind them all. Each part is the action it
+// replaces, guards included; a part about one coworker takes its id, which that action checks like any other.
 const BOOT_PARTS = {
     machineDisk: () => getMachineDiskAlertAction(),
     machineSaturation: () => getMachineSaturationRecapAction(),
@@ -36,6 +43,22 @@ const BOOT_PARTS = {
     agentSkills: (agentId: string) => listSkillSummariesAction(agentId),
     agentContext: (agentId: string) => getAgentContextAction(agentId),
     agentConnectors: (agentId: string) => listAgentConnectorsAction(agentId),
+    agentDetail: (agentId: string) => getAgentDetailAction(agentId),
+    agentVariables: (agentId: string) => listAgentVariablesAction(agentId),
+    agentRoutesSupport: (agentId: string) => getAgentRoutesSupportAction(agentId),
+    agentBackupsSupport: (agentId: string) => getAgentBackupsSupportAction(agentId),
+    agentShares: () => listAgentSharesAction(),
+    memberInstructions: () => loadMemberInstructionsAction(),
+    vaultListing: () => listVaultAction(),
+    vaultPaidAccounts: () => vaultPaidAccountsAction(),
+    vaultCatalog: () => vaultCatalogAction(),
+    brainOverview: () => loadBrainAction(),
+    brainPage: (slug: string) => readBrainPageAction(slug),
+    brainProposalList: () => listBrainProposalsAction(),
+    brainAccess: () => loadBrainAccessDirectoryAction(),
+    sharedTables: () => listWorkspaceTablesAction(),
+    // The top of the shared folder: a folder inside it has a path, which a part cannot name.
+    sharedFiles: () => listWorkspaceFilesAction(),
 } satisfies Record<string, (() => Promise<unknown>) | ((id: string) => Promise<unknown>) | ((id?: string) => Promise<unknown>)>
 
 type BootPartName = keyof typeof BOOT_PARTS
@@ -44,7 +67,7 @@ export type BootParts = { [K in BootPartName]: Awaited<ReturnType<(typeof BOOT_P
 
 type PartArgs<K extends BootPartName> = Parameters<(typeof BOOT_PARTS)[K]>
 
-// The parts that may name a coworker or a conversation, and the ones read without one.
+// The parts that may name a coworker, a conversation or a page, and the ones read without one.
 export type BootIdPart = { [K in BootPartName]: PartArgs<K> extends [string?] ? (PartArgs<K> extends [] ? never : K) : never }[BootPartName]
 export type BootPlainPart = { [K in BootPartName]: [] extends PartArgs<K> ? K : never }[BootPartName]
 

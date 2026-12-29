@@ -1,15 +1,16 @@
 'use client'
 
 import { useErrorText } from '@/hooks/useErrorText'
-import { activateAgentAction, deactivateAgentAction, getAgentDetailAction, listAgentVariablesAction, updateAgentConfigAction, updateAgentKeysAction } from '@/app/api/_actions/agent.actions'
+import { activateAgentAction, deactivateAgentAction, updateAgentConfigAction, updateAgentKeysAction } from '@/app/api/_actions/agent.actions'
 import { AgentVariables } from '@/components/agent/AgentVariables'
 import { CoworkerRoutesSection } from '@/components/agent/routes/CoworkerRoutesSection'
 import { CoworkerBackupsSection } from '@/components/agent/backups/CoworkerBackupsSection'
 import type { AgentVariableItem } from '@/lib/services/agent-variables'
 import { PanelEditorBody, PanelEditorShell } from '@/components/ui/panel-editor'
 import { AgentAccessRow } from '@/components/agent/AgentAccessRow'
-import { loadMemberInstructionsAction, saveMemberInstructionsAction } from '@/app/api/_actions/member-instructions.actions'
+import { saveMemberInstructionsAction } from '@/app/api/_actions/member-instructions.actions'
 import { SharedLinksSection } from '@/components/agent/share/SharedLinksSection'
+import { useSharedLinks } from '@/components/agent/share/useSharedLinks'
 import { DeleteAgentDialog } from '@/components/dialogs/DeleteAgentDialog'
 import { Button } from '@/components/ui/button'
 import { Field } from '@/components/ui/field'
@@ -21,12 +22,16 @@ import { Skeleton, SkeletonForm } from '@/components/ui/skeleton'
 import { Segmented } from '@/components/ui/segmented'
 import { MarkdownTextarea } from '@/components/ui/markdown-textarea'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
+import { useActionRead } from '@/hooks/useActionRead'
 import { useCanOnAgent } from '@/hooks/useBoxAccess'
 import { useAgentPermissionReason } from '@/hooks/useBoxManageReason'
 import { useEntitlements } from '@/hooks/useEntitlements'
 import { MEMBER_INSTRUCTIONS_MAX, VERBOSITY_LEVELS, agentKindPolicy } from '@rerun/contracts'
 import { renameForemanAction } from '@/app/api/_actions/foreman-name.actions'
 import { useForemanStore } from '@/stores/foreman.store'
+import { configSaved, trackConfigSave } from '@/lib/agents/pending-config-saves'
+import { readBootPart, readBootPartFor } from '@/lib/boot/read-boot-part'
+import type { BootParts } from '@/app/api/bootstrap/parts'
 import { canSwitchBackOnReason, type IsoAgent } from '@/lib/board/types'
 import type { EngineAgentDetail, EngineVerbosity } from '@/lib/engine/types'
 import { useBoardStore } from '@/stores/board.store'
@@ -47,25 +52,37 @@ type ConfigValues = { soul: string; verbosity: EngineVerbosity; instructions: st
 // The save button lives in the floating bar, outside the <form>: it targets it by its id.
 const SETTINGS_FORM_ID = 'agent-settings-form'
 
+const readVariables = (agentId: string) => readBootPartFor('agentVariables', agentId).catch(() => null)
+
+type AgentVariablesRead = { variables: AgentVariableItem[] | null | undefined; refresh: () => Promise<void> }
+
 // `undefined` while the engine answers, `null` when it cannot: an empty state before the answer would
 // claim the coworker keeps nothing. The answer is kept with the coworker it is about, so another
-// coworker's list never shows under this one while its own loads.
-function AgentVariablesSection({ agentId, disabledReason }: { agentId: string; disabledReason?: string }) {
-    const errorText = useErrorText()
+// coworker's list never shows under this one while its own loads. No id reads nothing.
+function useAgentVariables(agentId: string | null): AgentVariablesRead {
     const [loaded, setLoaded] = useState<{ agentId: string; variables: AgentVariableItem[] | null } | null>(null)
-    const variables = loaded?.agentId === agentId ? loaded.variables : undefined
 
-    const refresh = useCallback(() => listAgentVariablesAction(agentId).then(result => setLoaded({ agentId, variables: result })), [agentId])
+    const refresh = useCallback(async () => {
+        if (agentId === null) return
+        setLoaded({ agentId, variables: await readVariables(agentId) })
+    }, [agentId])
 
     useEffect(() => {
+        if (agentId === null) return
         let cancelled = false
-        void listAgentVariablesAction(agentId).then(result => {
-            if (!cancelled) setLoaded({ agentId, variables: result })
+        void readVariables(agentId).then(variables => {
+            if (!cancelled) setLoaded({ agentId, variables })
         })
         return () => {
             cancelled = true
         }
     }, [agentId])
+
+    return { variables: loaded?.agentId === agentId ? loaded.variables : undefined, refresh }
+}
+
+function AgentVariablesSection({ agentId, read: { variables, refresh }, disabledReason }: { agentId: string; read: AgentVariablesRead; disabledReason?: string }) {
+    const errorText = useErrorText()
 
     const apply = async (body: { set?: Record<string, string>; remove?: string[] }) => {
         const result = await updateAgentKeysAction(agentId, body)
@@ -109,6 +126,14 @@ export function AgentPanelSettings({ agent }: AgentPanelSettingsProps) {
     // The person's own instructions to the Chief of Staff, shown once its machine has read them.
     const [ownInstructions, setOwnInstructions] = useState(false)
     const [detail, setDetail] = useState<EngineAgentDetail | null>(null)
+    // Read with the rest rather than by the sections, which only mount once the form is in.
+    const reachableId = switchedOff ? null : agent.id
+    const { data: supports } = useActionRead(reachableId, async () => {
+        const [routes, backups] = await Promise.all([readBootPartFor('agentRoutesSupport', agent.id).catch(() => false), readBootPartFor('agentBackupsSupport', agent.id).catch(() => false)])
+        return { routes, backups }
+    })
+    const variables = useAgentVariables(reachableId)
+    const sharedLinks = useSharedLinks(policy.shareable ? agent.id : null)
 
     const form = useForm<ConfigValues>({ defaultValues: { soul: '', verbosity: 'normal', instructions: '' } })
     const {
@@ -140,7 +165,7 @@ export function AgentPanelSettings({ agent }: AgentPanelSettingsProps) {
         renameAgent(agent.id, trimmed)
     }, [name, agent.id, agent.name, agent.kind, renameAgent, errorText])
 
-    const showConfig = useEffectEvent((detail: Awaited<ReturnType<typeof getAgentDetailAction>>, instructions: Awaited<ReturnType<typeof loadMemberInstructionsAction>> | null) => {
+    const showConfig = useEffectEvent((detail: BootParts['agentDetail'], instructions: BootParts['memberInstructions']) => {
         if (!detail) {
             setError(t('unreachable'))
             return
@@ -160,7 +185,8 @@ export function AgentPanelSettings({ agent }: AgentPanelSettingsProps) {
     useEffect(() => {
         let current = true
         setLoading(true)
-        Promise.all([getAgentDetailAction(agent.id), agent.kind === 'foreman' ? loadMemberInstructionsAction() : null])
+        configSaved(agent.id)
+            .then(() => Promise.all([readBootPartFor('agentDetail', agent.id), agent.kind === 'foreman' ? readBootPart('memberInstructions') : null]))
             .then(([detail, instructions]) => {
                 if (current) showConfig(detail, instructions)
             })
@@ -175,7 +201,7 @@ export function AgentPanelSettings({ agent }: AgentPanelSettingsProps) {
         }
     }, [agent.id, agent.kind, switchedOff])
 
-    const handleSave = form.handleSubmit(async ({ soul, verbosity, instructions }) => {
+    const saveConfig = async ({ soul, verbosity, instructions }: ConfigValues) => {
         setSaveError(null)
         // Only when edited: what the chat saved since the panel opened is not written over.
         if (instructionsEdited) {
@@ -196,7 +222,8 @@ export function AgentPanelSettings({ agent }: AgentPanelSettingsProps) {
             }
         }
         form.reset(form.getValues())
-    })
+    }
+    const handleSave = form.handleSubmit(values => trackConfigSave(agent.id, saveConfig(values)))
 
     const discard = () => {
         form.reset()
@@ -292,13 +319,13 @@ export function AgentPanelSettings({ agent }: AgentPanelSettingsProps) {
                     </form>
                 </Form>
 
-                {!agent.disabledAt && detail && <CoworkerRoutesSection key={`routes-${agent.id}`} agentId={agent.id} detail={detail} manageReason={manageReason} />}
+                {!agent.disabledAt && detail && <CoworkerRoutesSection key={`routes-${agent.id}`} agentId={agent.id} detail={detail} supported={supports?.routes} manageReason={manageReason} />}
 
-                {!agent.disabledAt && detail && <CoworkerBackupsSection key={agent.id} agentId={agent.id} detail={detail} manageReason={manageReason} />}
+                {!agent.disabledAt && detail && <CoworkerBackupsSection key={agent.id} agentId={agent.id} detail={detail} supported={supports?.backups} manageReason={manageReason} />}
 
-                {!agent.disabledAt && <AgentVariablesSection agentId={agent.id} disabledReason={manageReason} />}
+                {!agent.disabledAt && <AgentVariablesSection agentId={agent.id} read={variables} disabledReason={manageReason} />}
 
-                {policy.shareable && <SharedLinksSection agentId={agent.id} />}
+                {policy.shareable && <SharedLinksSection agentId={agent.id} links={sharedLinks} />}
 
                 {policy.reach === 'box' && <AgentAccessRow agent={agent} />}
 

@@ -11,7 +11,7 @@ import { PanelSteps } from '@/components/ui/panel-steps'
 import { Skeleton } from '@/components/ui/skeleton'
 import { ScrollFade } from '@rerun/ui/primitives'
 import { useCatalogServices } from '@/hooks/useCatalogServices'
-import { RefusalError, useThrownText } from '@/hooks/useErrorText'
+import { RefusalError, useErrorText, useThrownText } from '@/hooks/useErrorText'
 import { LockKeyholeIcon, PlusIcon, SearchIcon } from '@/lib/icons'
 import { resolveServiceIcon, serviceIconProps } from '@/lib/services/icons'
 import { NO_CATALOG_FILTERS, isPremiumApp, passesCatalogFilters } from '@/lib/services/catalog-filters'
@@ -31,7 +31,8 @@ import { customEntryIcon, vaultGroupOf } from './vault-text'
 import type { AppSlug } from '@/lib/apps/types'
 import { appInfo } from '@/lib/apps/catalog'
 import { usePaidAppsStore } from '@/stores/paid-apps.store'
-import { renameVaultEntryAction, vaultCatalogAction } from '@/app/api/_actions/vault.actions'
+import { renameVaultEntryAction } from '@/app/api/_actions/vault.actions'
+import { readVaultCatalog } from './useVault'
 import { VaultAppsAside, type VaultSection } from './VaultAppsAside'
 import { catalogAppMatches, ConnectedGrid, NoMatch, VaultCategoryApps, VaultDiscover, VaultSearchApps, type VaultListItem } from './VaultAppsPage'
 import { VaultNameDriveAccount } from './VaultDriveAccess'
@@ -66,12 +67,6 @@ type Props = {
     testEntry?: (id: string) => Promise<VaultEntryHealth>
 }
 
-async function readCatalog(): Promise<VaultCatalogApp[]> {
-    const res = await vaultCatalogAction()
-    if (!res.ok) throw new RefusalError(res)
-    return res.result
-}
-
 async function renameEntryInVault(id: string, name: string) {
     const res = await renameVaultEntryAction(id, name)
     if (!res.ok) throw new RefusalError(res)
@@ -80,10 +75,11 @@ async function renameEntryInVault(id: string, name: string) {
 const HEALTH_STEP_MS = 700
 const TEST_STEP: Record<VaultTestStage, number> = { authorized: 0, connected: 1, operational: 2 }
 
-export function VaultPanel({ listing: loaded, paid = [], error, onChanged, loadCatalog = readCatalog, initialEntryId, initialAppSlug, testEntry }: Props) {
+export function VaultPanel({ listing: loaded, paid = [], error, onChanged, loadCatalog = readVaultCatalog, initialEntryId, initialAppSlug, testEntry }: Props) {
     const t = useTranslations('vault')
     const tServices = useTranslations('services')
     const thrownText = useThrownText()
+    const errorText = useErrorText()
     // A test run here shows at once, until the Vault read again brings back what the box kept (`seen`:
     // what it held when the test started). A box that keeps nothing goes on showing the test.
     const [tested, setTested] = useState<Record<string, { health: VaultEntryHealth; seen: string }>>({})
@@ -125,12 +121,12 @@ export function VaultPanel({ listing: loaded, paid = [], error, onChanged, loadC
         let cancelled = false
         loadCatalog().then(
             apps => !cancelled && setCatalog(apps),
-            err => !cancelled && setCatalogError(thrownText(err, t('errors.changeFailed'))),
+            err => !cancelled && setCatalogError(thrownText(err, errorText({}))),
         )
         return () => {
             cancelled = true
         }
-    }, [loadCatalog, thrownText, t])
+    }, [loadCatalog, thrownText, errorText])
 
     const slugs = useMemo(() => [...new Set((listing?.entries ?? []).flatMap(entry => (entry.slug ? [entry.slug] : [])))], [listing])
     const { resolved: services } = useCatalogServices(slugs)

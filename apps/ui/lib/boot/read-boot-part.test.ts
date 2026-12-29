@@ -1,5 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
+import { RefusalError } from '@/hooks/useErrorText'
+
 vi.unmock('@/lib/boot/read-boot-part')
 const { readBootPart, readBootPartFor } = await import('./read-boot-part')
 
@@ -58,6 +60,17 @@ describe('readBootPart', () => {
         const recap = expect(readBootPart('machineSaturation')).rejects.toThrow('unanswered')
         await vi.runAllTimersAsync()
         await recap
+    })
+
+    // A screen prints the message of any other error as it is: 'bootstrap answered 502', in English.
+    it('leaves the screen its own words when the hub gave no reason', async () => {
+        vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(new Response('no', { status: 502 })).mockRejectedValueOnce(new TypeError('Failed to fetch')).mockResolvedValueOnce(ndjson([]))
+        for (let request = 0; request < 3; request++) {
+            const failure = readBootPart('machineDisk').catch((err: unknown) => err)
+            await vi.runAllTimersAsync()
+            expect(await failure).toBeInstanceOf(RefusalError)
+            expect(await failure).toMatchObject({ refusal: {} })
+        }
     })
 
     it('splits a list too long for one GET, and refuses an id of another shape on its own', async () => {

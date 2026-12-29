@@ -1,10 +1,10 @@
 'use client'
 
-import { RefusalError, useErrorText } from '@/hooks/useErrorText'
-import { useActionRead } from '@/hooks/useActionRead'
+import { useErrorText } from '@/hooks/useErrorText'
 import { toast } from 'sonner'
 import { Badge, GlassStatus } from '@rerun/ui/primitives'
-import { listAgentSharesAction, revokeAgentShareAction } from '@/app/api/_actions/agent-share.actions'
+import { revokeAgentShareAction } from '@/app/api/_actions/agent-share.actions'
+import type { SharedLinks } from '@/components/agent/share/useSharedLinks'
 import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
 import { Button } from '@/components/ui/button'
 import { PanelList, PanelSection } from '@/components/ui/panel-list'
@@ -22,20 +22,13 @@ import { useTranslations } from 'next-intl'
 
 // A link has no expiry, so revoking is the only way it ever ends: it has to be reachable from the
 // agent it came from, not only from the dialog that created it.
-export function SharedLinksSection({ agentId }: { agentId: string }) {
+export function SharedLinksSection({ agentId, links }: { agentId: string; links: SharedLinks }) {
     const canManage = useCanOnAgent('coworkers.share', agentId)
     const manageReason = useAgentPermissionReason('coworkers.share', agentId)
     const t = useTranslations('agent.sharedLinksSection')
     const errorText = useErrorText()
-    // A workspace whose links are switched off refuses the read: nothing to list, nothing to say.
     const { shareLinks } = useWorkspaceFeatures()
-    const { data: shares, error, retry, update } = useActionRead(shareLinks ? agentId : null, async () => {
-        const result = await listAgentSharesAction()
-        if (!result.ok) throw new RefusalError(result)
-        // Filtered on the id rather than the name: two agents can share a name, and the name on
-        // a link is the one frozen when it was made.
-        return result.shares.filter(share => share.sourceAgentId === agentId)
-    })
+    const { data: shares, error, retry, update } = links
 
     async function revoke(shareId: string) {
         const result = await revokeAgentShareAction(shareId)

@@ -165,6 +165,12 @@ const BOOT: { [K in keyof BootParts]?: (id: string | null) => BootParts[K] } = {
         setup: null,
     }),
     agentConnectors: () => ({ services: [], custom: [] }),
+    agentDetail: () => null,
+    agentVariables: () => null,
+    agentRoutesSupport: () => false,
+    agentBackupsSupport: () => false,
+    agentShares: () => ({ ok: true, shares: [] }),
+    memberInstructions: () => null,
 }
 
 function bootstrap(parts: string): Response {

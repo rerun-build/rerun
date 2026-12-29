@@ -1,11 +1,13 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-const mocks = vi.hoisted(() => ({ identity: vi.fn(), disk: vi.fn(), threads: vi.fn(), changelog: vi.fn(), conversations: vi.fn() }))
+const mocks = vi.hoisted(() => ({ identity: vi.fn(), disk: vi.fn(), threads: vi.fn(), changelog: vi.fn(), conversations: vi.fn(), brainPage: vi.fn(), vault: vi.fn() }))
 vi.mock('@/supabase/session/getServerSession', () => ({ getSessionIdentity: mocks.identity }))
 vi.mock('@/app/api/_actions/machine.actions', () => ({ getMachineDiskAlertAction: mocks.disk }))
 vi.mock('@/app/api/_actions/session.actions', () => ({ listAgentThreadsAction: mocks.threads }))
 vi.mock('@/app/api/_actions/changelog.actions', () => ({ listChangelogAction: mocks.changelog }))
 vi.mock('@/app/api/_actions/foreman-conversation.actions', () => ({ listForemanConversationsAction: mocks.conversations }))
+vi.mock('@/app/api/_actions/brain.actions', () => ({ readBrainPageAction: mocks.brainPage }))
+vi.mock('@/app/api/_actions/vault.actions', () => ({ listVaultAction: mocks.vault }))
 
 import { AppError } from '@/lib/i18n/action-error'
 import { GET } from './route'
@@ -48,6 +50,13 @@ describe('GET /api/bootstrap', () => {
         expect(await lines(await ask('changelog,machineDisk'))).toEqual(expect.arrayContaining([{ key: 'changelog', error: 'notMember' }, { key: 'machineDisk', data: null }]))
     })
 
+    it('reads a page of the Brain by its slug, beside a Vault the caller may not open', async () => {
+        mocks.brainPage.mockResolvedValue({ page: { slug: 'acme-corp' } })
+        mocks.vault.mockRejectedValue(new AppError('featureUnavailable'))
+        expect(await lines(await ask('vaultListing,brainPage:acme-corp'))).toEqual(expect.arrayContaining([{ key: 'vaultListing', error: 'featureUnavailable' }, { key: 'brainPage:acme-corp', data: { page: { slug: 'acme-corp' } } }]))
+        expect(mocks.brainPage).toHaveBeenCalledWith('acme-corp')
+    })
+
     it('says nothing of an unexpected failure but that it failed', async () => {
         vi.spyOn(console, 'error').mockImplementation(() => {})
         mocks.disk.mockRejectedValue(new Error('connect ECONNREFUSED 10.0.0.4:5432'))
@@ -61,7 +70,7 @@ describe('GET /api/bootstrap', () => {
         expect(mocks.disk).not.toHaveBeenCalled()
     })
 
-    it.each(['', 'nothing', 'machineDisk:user-2', 'agentThreads', 'agentThreads:../x', 'agentThreads:a:b', 'machineDisk,nothing'])('refuses the parts %j', async parts => {
+    it.each(['', 'nothing', 'machineDisk:user-2', 'agentThreads', 'agentThreads:../x', 'agentThreads:a:b', 'agentDetail', 'vaultListing:7', 'brainPage:../x', 'machineDisk,nothing'])('refuses the parts %j', async parts => {
         const response = await ask(parts)
         expect(response.status).toBe(400)
         expect(mocks.identity).not.toHaveBeenCalled()

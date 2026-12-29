@@ -1,8 +1,7 @@
 'use client'
 
-import { useErrorText } from '@/hooks/useErrorText'
-import { listWorkspaceTablesAction } from '@/app/api/_actions/workspace-db.actions'
-import { deleteBrainPageAction, listBrainFileMetaAction, listBrainProposalsAction, loadBrainAccessDirectoryAction, loadBrainAction, readBrainPageAction, revertBrainPageAction, setBrainFilesMetaAction } from '@/app/api/_actions/brain.actions'
+import { useErrorText, useThrownText } from '@/hooks/useErrorText'
+import { deleteBrainPageAction, listBrainFileMetaAction, revertBrainPageAction, setBrainFilesMetaAction } from '@/app/api/_actions/brain.actions'
 import { type BrainNewPageDraft } from '@/components/brain/BrainNewPage'
 import { useBrainTab } from '@/components/brain/BrainSidebar'
 import { useBrainSidebarFrame } from '@/components/brain/BrainSidebarFrame'
@@ -11,6 +10,7 @@ import { useSharedFilesTree } from '@/components/brain/useSharedFilesTree'
 import { useSharedTablesEmpty } from '@/components/data/SharedDataPanel'
 import { pendingBrainSave } from '@/hooks/useBrainAutosave'
 import { usePanelUploads } from '@/hooks/usePanelUploads'
+import { readBootPart, readBootPartFor } from '@/lib/boot/read-boot-part'
 import { tablesOrThrow, type DataFocus } from '@/lib/data/source'
 import type { BrainPageDetail } from '@/lib/engine/client'
 import type { EngineDbTable } from '@/lib/engine/types'
@@ -18,7 +18,7 @@ import type { UploadEntry } from '@/lib/files/upload'
 import { importedPaths, type ImportFile } from '@/lib/brain/import'
 import { allTags, EMPTY_FILING, type BrainFiling } from '@/lib/brain/items'
 import { useBrainStore } from '@/stores/brain.store'
-import type { BrainAccessMember, BrainFileMeta, BrainOverview, BrainPageSummary, BrainProposal, BrainSkill } from '@rerun/contracts'
+import { bestEffort, type BrainAccessMember, type BrainFileMeta, type BrainOverview, type BrainPageSummary, type BrainProposal, type BrainSkill } from '@rerun/contracts'
 import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { toast } from 'sonner'
@@ -39,6 +39,7 @@ const toSummary = ({ slug, title, type, hash, updatedAt, updatedBy, tags, create
 export function useBrainWorkspace({ request, publishedEnabled, onRequestConsumed, onClose }: { request: BrainRequest | null; publishedEnabled: boolean; onRequestConsumed: () => void; onClose: () => void }) {
     const t = useTranslations('brain')
     const errorText = useErrorText()
+    const thrownText = useThrownText()
     const sharedTablesEmpty = useSharedTablesEmpty()
     const setOpenProposals = useBrainStore(s => s.setOpenProposals)
     const sidebarFrame = useBrainSidebarFrame()
@@ -77,7 +78,10 @@ export function useBrainWorkspace({ request, publishedEnabled, onRequestConsumed
     const [accessMembers, setAccessMembers] = useState<BrainAccessMember[] | null>(null)
     useEffect(() => {
         if (!pageAccessAvailable || accessMembers) return
-        void loadBrainAccessDirectoryAction().then(directory => setAccessMembers(directory?.members ?? null))
+        bestEffort(
+            readBootPart('brainAccess').then(directory => setAccessMembers(directory?.members ?? null)),
+            'brain access directory not read',
+        )
     }, [pageAccessAvailable, accessMembers])
     const titles = useMemo(() => new Map(pages.map(page => [page.slug, page.title])), [pages])
     const filing = useMemo<BrainFiling>(() => (overview?.available ? { boxes: overview.boxes, coworkers: overview.coworkers, files: overview.files } : EMPTY_FILING), [overview])
@@ -85,7 +89,7 @@ export function useBrainWorkspace({ request, publishedEnabled, onRequestConsumed
     const sidebarTab = useBrainTab(selection, filing)
 
     const reloadOverview = useCallback(async (): Promise<Overview> => {
-        const next = await loadBrainAction().catch(() => UNREACHABLE)
+        const next = await readBootPart('brainOverview').catch(() => UNREACHABLE)
         setOverview(next)
         if (next.available) setOpenProposals(next.openProposals)
         return next
@@ -93,19 +97,19 @@ export function useBrainWorkspace({ request, publishedEnabled, onRequestConsumed
 
     const reloadTables = useCallback(async () => {
         try {
-            const list = tablesOrThrow(await listWorkspaceTablesAction())
+            const list = tablesOrThrow(await readBootPart('sharedTables'))
             setTables(list)
             setTablesError(null)
             return list
         } catch (err) {
             setTables([])
-            setTablesError(err instanceof Error && err.message ? err.message : t('workspace.unreachableFallback'))
+            setTablesError(thrownText(err, t('workspace.unreachableFallback')))
             return []
         }
-    }, [t])
+    }, [t, thrownText])
 
     const reloadProposals = useCallback(async () => {
-        const list = await listBrainProposalsAction().catch(() => [])
+        const list = await readBootPart('brainProposalList').catch(() => [])
         setProposals(list)
         setOpenProposals(list.length)
     }, [setOpenProposals])
@@ -116,7 +120,7 @@ export function useBrainWorkspace({ request, publishedEnabled, onRequestConsumed
         const seq = ++readSeq.current
         setPageState(current => (current?.slug === slug ? current : { slug, detail: null, missing: false, version: 0 }))
         await pendingBrainSave(slug)
-        const detail = await readBrainPageAction(slug)
+        const detail = await readBootPartFor('brainPage', slug)
         if (seq !== readSeq.current) return
         setPageState(current => ({ slug, detail, missing: !detail, version: (current?.slug === slug ? current.version : 0) + 1 }))
     }, [])
@@ -187,7 +191,7 @@ export function useBrainWorkspace({ request, publishedEnabled, onRequestConsumed
         const open = pageStateRef.current
         if (!open?.detail) return
         const seq = ++readSeq.current
-        void readBrainPageAction(open.slug).then(detail => {
+        void readBootPartFor('brainPage', open.slug).then(detail => {
             if (seq !== readSeq.current || detail?.page.hash === open.detail?.page.hash) return
             setPageState(current => (current?.slug === open.slug ? { slug: open.slug, detail, missing: !detail, version: current.version + 1 } : current))
         })

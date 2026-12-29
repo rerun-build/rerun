@@ -28,7 +28,7 @@ vi.mock('@/app/api/_actions/brain.actions', () => ({
 vi.mock('@/app/api/_actions/workspace-db.actions', () => ({ listWorkspaceTablesAction: vi.fn(async () => [{ name: 'clients' }]) }))
 vi.mock('@/lib/data/source', () => ({ tablesOrThrow: (tables: unknown) => tables }))
 vi.mock('sonner', () => ({ toast: { error: vi.fn(), success: vi.fn() } }))
-vi.mock('@/hooks/useErrorText', () => ({ useErrorText: () => () => 'error' }))
+vi.mock('@/hooks/useErrorText', async importOriginal => ({ ...(await importOriginal<object>()), useErrorText: () => () => 'error' }))
 vi.mock('@/hooks/useBrainAutosave', () => ({ pendingBrainSave: async () => undefined }))
 vi.mock('@/hooks/useAgentSkillSummaries', () => ({ invalidateAllAgentSkillSummaries: vi.fn() }))
 vi.mock('@/hooks/usePanelUploads', () => ({ usePanelUploads: () => ({ active: false, items: [], totalProgress: 0, enqueue: vi.fn(), cancel: vi.fn(), retry: vi.fn(), cancelAll: vi.fn(), clearFinished: vi.fn() }) }))

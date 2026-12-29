@@ -1,7 +1,7 @@
 'use client'
 
 import { useRoleCan } from '@/hooks/useCan'
-import { getAgentRoutesSupportAction, updateAgentRoutesAction } from '@/app/api/_actions/agent-routes.actions'
+import { updateAgentRoutesAction } from '@/app/api/_actions/agent-routes.actions'
 import { SpaceRoutesDialog } from '@/components/connections/routes/BoxRoutesDialog'
 import { RoutesTree } from '@/components/connections/routes/RoutesTree'
 import { Button } from '@/components/ui/button'
@@ -11,6 +11,7 @@ import { useWorkspaceFeatures } from '@/components/workspace/workspace-features'
 import { useErrorText } from '@/hooks/useErrorText'
 import { useRerunCredit } from '@/hooks/useRerunCredit'
 import { useWorkspaceConnections } from '@/hooks/useWorkspaceConnections'
+import { trackConfigSave } from '@/lib/agents/pending-config-saves'
 import { effectiveDefault } from '@/lib/engine/ai-sources'
 import type { EngineAgentDetail } from '@/lib/engine/types'
 import { ChevronRightIcon } from '@/lib/icons'
@@ -28,13 +29,15 @@ const SAVE_DELAY_MS = 400
 type CoworkerRoutesSectionProps = {
     agentId: string
     detail: EngineAgentDetail
+    // Whether its machine keeps routes per coworker, undefined until it says.
+    supported: boolean | undefined
     manageReason?: string
 }
 
 // The routes a coworker on Smart routing picks from: its own (a "Star" coworker with routes of its own),
 // else its Box's when the Box has its own, else the workspace's. Shown while the workspace has Smart
 // routing on: its switch decides for everyone.
-export function CoworkerRoutesSection({ agentId, detail, manageReason }: CoworkerRoutesSectionProps) {
+export function CoworkerRoutesSection({ agentId, detail, supported, manageReason }: CoworkerRoutesSectionProps) {
     const t = useTranslations('agent.coworkerRoutes')
     const tSettings = useTranslations('agent.agentPanelSettings')
     const errorText = useErrorText()
@@ -47,7 +50,6 @@ export function CoworkerRoutesSection({ agentId, detail, manageReason }: Coworke
     const spaceId = useBoardStore(state => state.agents.find(agent => agent.id === agentId)?.spaceId ?? null)
     const boxName = useBoardStore(state => state.spaces.find(space => space.id === spaceId)?.name) || tBoard('untitledBox')
     const [editingBox, setEditingBox] = useState(false)
-    const [supported, setSupported] = useState<{ agentId: string; value: boolean } | null>(null)
     const [own, setOwn] = useState<ModelRoute[] | null>(detail.config.routes ?? null)
     const [openId, setOpenId] = useState<string | null>(null)
     const saved = useRef(detail.config.routes ?? null)
@@ -55,23 +57,13 @@ export function CoworkerRoutesSection({ agentId, detail, manageReason }: Coworke
     // The list typed but not sent yet: closing the panel sends it rather than dropping it.
     const pending = useRef<{ next: ModelRoute[] | null } | null>(null)
 
-    useEffect(() => {
-        let current = true
-        void getAgentRoutesSupportAction(agentId).then(value => {
-            if (current) setSupported({ agentId, value })
-        })
-        return () => {
-            current = false
-        }
-    }, [agentId])
-
     const failedText = tSettings('saveFailed')
     useEffect(
         () => () => {
             clearTimeout(timer.current)
             const unsent = pending.current
             if (!unsent) return
-            void updateAgentRoutesAction(agentId, unsent.next).then(result => {
+            void trackConfigSave(agentId, updateAgentRoutesAction(agentId, unsent.next)).then(result => {
                 if (!result.success) toast.error(errorText(result, failedText))
             })
         },
@@ -86,7 +78,7 @@ export function CoworkerRoutesSection({ agentId, detail, manageReason }: Coworke
         pending.current = { next }
         timer.current = setTimeout(() => {
             pending.current = null
-            void updateAgentRoutesAction(agentId, next).then(result => {
+            void trackConfigSave(agentId, updateAgentRoutesAction(agentId, next)).then(result => {
                 if (result.success) {
                     saved.current = next
                     return
@@ -97,8 +89,8 @@ export function CoworkerRoutesSection({ agentId, detail, manageReason }: Coworke
         }, SAVE_DELAY_MS)
     }
 
-    if (!features.modelPicker || supported?.value === false || (!loading && !workspace.enabled)) return null
-    if (supported?.agentId !== agentId || loading) {
+    if (!features.modelPicker || supported === false || (!loading && !workspace.enabled)) return null
+    if (supported === undefined || loading) {
         return (
             <div className="flex flex-col gap-3">
                 <Skeleton className="h-4 w-40" />
