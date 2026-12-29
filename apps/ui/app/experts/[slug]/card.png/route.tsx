@@ -409,14 +409,14 @@ export async function GET(req: Request, { params }: { params: Promise<{ slug: st
     const { slug } = await params
 
     const supabase = createServiceRoleClient()
-    const { data: row } = await selectMaybeSingle(supabase, 'experts', EXPERT_COLUMNS, { slug })
-    if (!row) return new Response('Not found', { status: 404 })
+    const { data: row } = await selectMaybeSingle(supabase, 'listed_experts', EXPERT_COLUMNS, { slug })
+    if (!row?.name || !row.type) return new Response('Not found', { status: 404 })
 
     const badge = badgeFromType(row.type)
     const data: ExpertCard = {
         name: row.name.trim(),
         badge,
-        expertise: row.skills.slice(0, 2).join(' · ').trim() || badge,
+        expertise: (row.skills ?? []).slice(0, 2).join(' · ').trim() || badge,
         location: row.location?.trim() ?? '',
         description: markdownToPlainText(row.bio ?? ''),
         avatarUrl: row.avatar_url?.trim() ?? '',

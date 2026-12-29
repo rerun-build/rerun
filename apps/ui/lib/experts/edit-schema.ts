@@ -17,6 +17,7 @@ export const adminExpertSchema = z.object({
         .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'Slug can only contain lowercase letters, numbers and dashes'),
     type: z.enum(EXPERT_TYPES),
     status: z.enum(EXPERT_STATUSES),
+    organization_id: z.union([z.guid(), z.literal('')]),
     featured: z.boolean(),
     seo_indexed: z.boolean(),
     availability: z.enum(EXPERT_AVAILABILITIES),

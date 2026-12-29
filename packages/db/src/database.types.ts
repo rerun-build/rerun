@@ -1584,6 +1584,7 @@ export type Database = {
           linkedin_url: string | null
           location: string | null
           name: string
+          organization_id: string | null
           seo_indexed: boolean
           skills: string[]
           slug: string
@@ -1624,6 +1625,7 @@ export type Database = {
           linkedin_url?: string | null
           location?: string | null
           name: string
+          organization_id?: string | null
           seo_indexed?: boolean
           skills?: string[]
           slug: string
@@ -1664,6 +1666,7 @@ export type Database = {
           linkedin_url?: string | null
           location?: string | null
           name?: string
+          organization_id?: string | null
           seo_indexed?: boolean
           skills?: string[]
           slug?: string
@@ -1681,6 +1684,13 @@ export type Database = {
             columns: ["application_reviewed_by"]
             isOneToOne: false
             referencedRelation: "users"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "experts_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: true
+            referencedRelation: "organizations"
             referencedColumns: ["id"]
           },
         ]
@@ -6006,6 +6016,33 @@ export type Database = {
           updated_at?: string | null
           user_agent?: string | null
           user_id?: string | null
+        }
+        Relationships: []
+      }
+      listed_experts: {
+        Row: {
+          availability:
+            | Database["public"]["Enums"]["expert_availability"]
+            | null
+          avatar_url: string | null
+          banner_url: string | null
+          bio: string | null
+          budget: string | null
+          created_at: string | null
+          featured: boolean | null
+          github_url: string | null
+          id: string | null
+          languages: string[] | null
+          linkedin_url: string | null
+          location: string | null
+          name: string | null
+          seo_indexed: boolean | null
+          skills: string[] | null
+          slug: string | null
+          type: Database["public"]["Enums"]["expert_type"] | null
+          updated_at: string | null
+          website_url: string | null
+          x_url: string | null
         }
         Relationships: []
       }
