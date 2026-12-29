@@ -32,9 +32,9 @@ vi.mock('@/app/api/_services/coworker-box.service', () => ({ syncCoworkerBoxes: 
 const WORKSPACE_ID = 42
 const actor = { kind: 'workspace', workspaceId: WORKSPACE_ID } as const
 const target = { actor, workspaceId: WORKSPACE_ID, spaceId: 'box-1', position: { col: 1, row: 1 } }
-const supabase = {
-    from: () => ({ insert: () => ({ select: () => ({ single: async () => ({ data: { id: 'row-1' }, error: null }) }) }) }),
-}
+const insert = vi.fn().mockReturnValue({ select: () => ({ single: async () => ({ data: { id: 'row-1' }, error: null }) }) })
+const supabase = { from: () => ({ insert }) }
+const LOOK = { eyes: 'wink', mouth: 'smile', color: '#4fb800', image: { id: 'img-1', url: 'https://example.supabase.co/storage/v1/object/public/coworker-images/org-1/library/a.webp' } }
 
 function reportedOrigin() {
     expect(reportWorkspaceEvent).toHaveBeenCalledOnce()
@@ -76,5 +76,16 @@ describe('coworker_created', () => {
         await duplicateAgent({ actor, agentRowId: 'row-0', workspaceId: WORKSPACE_ID, spaceId: 'box-1', position: target.position })
 
         expect(reportedOrigin()).toBe('duplicate')
+    })
+})
+
+describe('the look a new coworker wears', () => {
+    it('writes the look an import hands it, and none when it hands nothing', async () => {
+        vi.mocked(importAgentArchive).mockResolvedValue({ id: 'eng-1', description: '' } as never)
+
+        await importAgent({ ...target, archive: new Blob(), name: 'Analyst', handle: 'analyst', templateId: 'tpl-1', look: LOOK as never, keepRoutinesOff: false, keepWebhooksOff: false, dropCommandServers: false })
+        await importAgent({ ...target, archive: new Blob(), name: 'Analyst', handle: 'analyst', keepRoutinesOff: true, keepWebhooksOff: false, dropCommandServers: true })
+
+        expect(insert.mock.calls.map(([row]) => row.look)).toEqual([LOOK, null])
     })
 })

@@ -2,11 +2,12 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 const selectSingle = vi.fn()
 const selectMany = vi.fn()
+const selectMaybeSingle = vi.fn()
 const importAgent = vi.fn()
 const deriveUniqueHandles = vi.fn(async (_supabase: unknown, _workspaceId: number, names: string[]) => names.map(name => name.toLowerCase()))
 const downloadPrivateFile = vi.fn(async () => new Blob(['archive']))
 
-vi.mock('@/supabase/supabase-helpers', () => ({ selectSingle, selectMany }))
+vi.mock('@/supabase/supabase-helpers', () => ({ selectSingle, selectMany, selectMaybeSingle }))
 vi.mock('@/app/api/_services/agent.service', () => ({ importAgent, deriveUniqueHandles }))
 const supportsImportKeepOff = vi.fn(async () => true)
 vi.mock('@/lib/storage/private', () => ({ downloadPrivateFile }))
@@ -25,6 +26,7 @@ describe('installTemplate', () => {
     beforeEach(() => {
         vi.clearAllMocks()
         selectSingle.mockResolvedValue({ data: TEMPLATE })
+        selectMaybeSingle.mockResolvedValue({ data: null })
         importAgent.mockResolvedValue({ agent: { id: 'agent-new', disabled_at: null }, imported: { skippedPaths: [], triggers: [] } })
     })
 
@@ -121,5 +123,56 @@ describe('installTemplate', () => {
         await installTemplate({} as never, 'ad-remaker', TARGET)
 
         expect(importAgent).toHaveBeenCalledWith(expect.objectContaining({ rerunTexts: false }))
+    })
+
+    describe('the look it was captured with', () => {
+        const IMAGE = { id: 'img-1', url: 'https://example.supabase.co/storage/v1/object/public/coworker-images/org-nordlys/library/a.webp' }
+        const UPLOAD = { id: 'upload-1', url: 'https://example.supabase.co/storage/v1/object/public/coworker-images/org-nordlys/uploads/b.webp' }
+        const BUDDY = { eyes: 'wink', mouth: 'smile', color: '#4fb800' }
+        const withLook = (organizationId: string | null, look: unknown) => ({
+            ...TEMPLATE,
+            organization_id: organizationId,
+            agents: [{ key: 'ad_remaker', name: 'Ad Remaker', look }],
+            agent_archives: [{ ...TEMPLATE.agent_archives[0], agentKey: 'ad_remaker' }],
+        })
+
+        beforeEach(() => selectMany.mockResolvedValue({ data: [] }))
+
+        it('keeps the picture when the template is installed in a workspace of its own organization', async () => {
+            selectSingle.mockResolvedValue({ data: withLook('org-nordlys', { ...BUDDY, image: IMAGE, upload: UPLOAD }) })
+            selectMaybeSingle.mockResolvedValue({ data: { organization_id: 'org-nordlys' } })
+
+            await installTemplate({} as never, 'ad-remaker', TARGET)
+
+            expect(selectMaybeSingle).toHaveBeenCalledWith({}, 'workspaces', ['organization_id'], { id: 13119 })
+            expect(importAgent).toHaveBeenCalledWith(expect.objectContaining({ look: { ...BUDDY, image: IMAGE, upload: UPLOAD } }))
+        })
+
+        it('keeps only the buddy when the workspace belongs to another organization', async () => {
+            selectSingle.mockResolvedValue({ data: withLook('org-nordlys', { ...BUDDY, image: IMAGE, upload: UPLOAD }) })
+            selectMaybeSingle.mockResolvedValue({ data: { organization_id: 'org-other' } })
+
+            await installTemplate({} as never, 'ad-remaker', TARGET)
+
+            expect(importAgent).toHaveBeenCalledWith(expect.objectContaining({ look: BUDDY }))
+        })
+
+        it('installs one of Rerun’s templates with the buddy it was captured with', async () => {
+            selectSingle.mockResolvedValue({ data: withLook(null, { ...BUDDY, image: IMAGE, upload: UPLOAD }) })
+            selectMaybeSingle.mockResolvedValue({ data: { organization_id: null } })
+
+            await installTemplate({} as never, 'ad-remaker', TARGET)
+
+            expect(importAgent).toHaveBeenCalledWith(expect.objectContaining({ look: BUDDY }))
+        })
+
+        it('leaves the face to the new coworker when the template captured none', async () => {
+            selectSingle.mockResolvedValue({ data: withLook('org-nordlys', undefined) })
+            selectMaybeSingle.mockResolvedValue({ data: { organization_id: 'org-nordlys' } })
+
+            await installTemplate({} as never, 'ad-remaker', TARGET)
+
+            expect(importAgent).toHaveBeenCalledWith(expect.objectContaining({ look: null }))
+        })
     })
 })

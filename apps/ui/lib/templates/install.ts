@@ -1,14 +1,15 @@
-import { reportBestEffortFailure, type TemplateInstallOutcome, type TemplateKeepOff } from '@rerun/contracts'
+import { reportBestEffortFailure, type CoworkerLook, type TemplateAgent, type TemplateInstallOutcome, type TemplateKeepOff } from '@rerun/contracts'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import type { Actor } from '@/app/api/_auth/access'
 import type { Database } from '@/app/api/database.types'
 import { deriveUniqueHandles, importAgent } from '@/app/api/_services/agent.service'
-import { selectMany, selectSingle } from '@/supabase/supabase-helpers'
+import { selectMany, selectMaybeSingle, selectSingle } from '@/supabase/supabase-helpers'
 import { downloadPrivateFile } from '@/lib/storage/private'
 import { staleImportError } from '@/lib/agents/capture-archive'
 import { supportsImportKeepOff } from '@/lib/engine/client'
 import { getSpaceConnection } from '@/app/api/_services/space.service'
 import { AppError } from '@/lib/i18n/action-error'
+import { withoutPicture } from '@/lib/agents/look'
 import { agentsFromRow } from './document'
 import { AGENT_ARCHIVE_BUCKET, archiveAgentNames, archivesFromRow } from './archives'
 import { AGENT_SPAN, containerContainsTile } from '@/lib/board/iso'
@@ -31,6 +32,13 @@ async function anchorsInsideSpace(supabase: SupabaseClient<Database>, spaceId: s
     if (!space) return []
 
     return positions.map(p => (containerContainsTile(space, p, AGENT_SPAN) ? p : undefined))
+}
+
+// The picture is an image of the organization's library or one uploaded for it: it travels only into
+// that organization's own workspaces, while the buddy goes everywhere.
+function installedLook(entry: TemplateAgent | undefined, templateOrganizationId: string | null, workspaceOrganizationId: string | null): CoworkerLook | null {
+    if (!entry?.look) return null
+    return templateOrganizationId !== null && templateOrganizationId === workspaceOrganizationId ? entry.look : withoutPicture(entry.look)
 }
 
 // The mirror of capture.ts: capture archives a folder, install unpacks it back into a space.
@@ -67,6 +75,7 @@ export async function installTemplate(
     const names = archiveAgentNames(archives, agents)
     const handles = await deriveUniqueHandles(supabase, target.workspaceId, names)
     const anchors = await anchorsInsideSpace(supabase, target.spaceId, target.positions)
+    const { data: workspace } = await selectMaybeSingle(supabase, 'workspaces', ['organization_id'] as const, { id: target.workspaceId })
 
     const failed: TemplateInstallOutcome['failed'] = []
     const warnings: string[] = []
@@ -89,6 +98,11 @@ export async function installTemplate(
                 templateId: template.id,
                 // An organization's own template is its words; only Rerun's are said under the workspace's brand.
                 rerunTexts: template.organization_id === null,
+                look: installedLook(
+                    agents.find(agent => agent.key === archive.agentKey),
+                    template.organization_id,
+                    workspace?.organization_id ?? null
+                ),
                 ...keepOff,
                 dropCommandServers: false,
             })
