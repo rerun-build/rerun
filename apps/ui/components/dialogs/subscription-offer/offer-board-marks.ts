@@ -1,4 +1,4 @@
-import { CLAUDE_PATH, OPENAI_PATH } from '@/lib/engine/provider-icons'
+import { CLAUDE_PATH, OPENAI_PATH } from '@rerun/ui/beams'
 
 // The catalog has no tile icon for the two chat plans, so their brand marks are inlined, already
 // drawn for a dark tile (the tone filter only reads a catalog URL, never a data one).

@@ -2,6 +2,7 @@
 
 import { Shimmer } from '@/components/ai-elements/shimmer'
 import { ChromeBar, ChromeButton, ChromeDivider } from '@rerun/ui/chrome'
+import { CreateCoworkerItems } from '@/components/builder/CreateCoworkerItems'
 import { Gauge } from '@/components/ui/gauge'
 import { useWorkspaceFeature } from '@/components/workspace/workspace-features'
 import { useWorkspaceAccess } from '@/hooks/useWorkspaceAccess'
@@ -9,7 +10,7 @@ import { isPlaced } from '@/lib/board/iso'
 import { placementLabel, useBoardStore } from '@/stores/board.store'
 import { useBuilderDialogsStore } from '@/stores/builder-dialogs.store'
 import { useControlCenterStore } from '@/stores/control-center.store'
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { TooltipDisabledReason, TooltipLabeled } from '@/components/ui/tooltip'
 import { CirclePlusIcon, GridIcon, PlusIcon, SearchIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
@@ -95,14 +96,7 @@ export function BuilderToolbar() {
                                                     </DropdownMenuTrigger>
                                                 </TooltipDisabledReason>
                                                 <DropdownMenuContent side="top" align="center" sideOffset={12} className="w-auto">
-                                                    <DropdownMenuItem onSelect={openNewAgent} className="gap-2 whitespace-nowrap">
-                                                        <CirclePlusIcon className="size-4" />
-                                                        {t('newCoworker')}
-                                                    </DropdownMenuItem>
-                                                    <DropdownMenuItem onSelect={() => openLibrary()} className="gap-2 whitespace-nowrap">
-                                                        <GridIcon className="size-4" />
-                                                        {t('template')}
-                                                    </DropdownMenuItem>
+                                                    <CreateCoworkerItems />
                                                 </DropdownMenuContent>
                                             </DropdownMenu>
                                         )}

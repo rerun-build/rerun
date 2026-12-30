@@ -8,13 +8,14 @@ import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 
 import { useCoworkerMenu, type CoworkerMenuActions } from '@/components/agent/CoworkerMenuItems'
+import { CreateCoworkerItems } from '@/components/builder/CreateCoworkerItems'
 import { BoardCornerActions } from '@/components/layout/BoardCornerActions'
 import { HelpButton } from '@/components/layout/HelpButton'
 import { MachineTransitionOverlay } from '@/components/machine/MachineTransitionOverlay'
 import { useMachineAway } from '@/components/machine/useMachineTransition'
 import { WorkspaceSwitcher } from '@/components/layout/WorkspaceSwitcher'
 import { Button } from '@/components/ui/button'
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { Segmented } from '@/components/ui/segmented'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useWorkspaceFeature } from '@/components/workspace/workspace-features'
@@ -26,13 +27,12 @@ import { useWorkspaceAccess } from '@/hooks/useWorkspaceAccess'
 import type { IsoAgent } from '@/lib/board/types'
 import { openFromNumber } from '@/lib/notifications/open-inbox-item'
 import { unseenCountsByAgent } from '@/lib/notifications/unseen-runs'
-import { ChevronDownIcon, CirclePlusIcon, GridIcon, PlusIcon, SearchIcon } from '@/lib/icons'
+import { ChevronDownIcon, PlusIcon, SearchIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 import { useSidebarList } from '@/lib/sidebar-list'
 import { loadGrouping, loadPins, saveGrouping, savePins, togglePin, type ListGrouping } from '@/lib/workspace-view'
 import { useBoardCoverStore } from '@/stores/board-cover.store'
 import { useBoardStore } from '@/stores/board.store'
-import { useBuilderDialogsStore } from '@/stores/builder-dialogs.store'
 import { useControlCenterStore } from '@/stores/control-center.store'
 import { useCoworkerPreviewsStore, type CoworkerPreview } from '@/stores/coworker-previews.store'
 import { useSession } from '@/supabase/session/SessionProvider'
@@ -128,14 +128,7 @@ export function SimplePhoneHome() {
                             </DropdownMenuTrigger>
                         </TooltipDisabledReason>
                         <DropdownMenuContent align="end" className="w-auto">
-                            <DropdownMenuItem onSelect={() => useBuilderDialogsStore.getState().openNewAgent()} className="gap-2 whitespace-nowrap">
-                                <CirclePlusIcon className="size-4" />
-                                {tBuilder('newCoworker')}
-                            </DropdownMenuItem>
-                            <DropdownMenuItem onSelect={() => useBuilderDialogsStore.getState().openLibrary()} className="gap-2 whitespace-nowrap">
-                                <GridIcon className="size-4" />
-                                {tBuilder('template')}
-                            </DropdownMenuItem>
+                            <CreateCoworkerItems />
                         </DropdownMenuContent>
                     </DropdownMenu>
                 )}

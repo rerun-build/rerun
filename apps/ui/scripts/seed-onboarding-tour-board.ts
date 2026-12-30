@@ -18,7 +18,7 @@ import { MODEL_LOGOS, type ModelLogoSlug } from '../../../packages/ui/src/beams/
 //
 // Run: ../engine/node_modules/.bin/tsx scripts/seed-onboarding-tour-board.ts
 
-// Brand colours taken from lib/engine/provider-icons.tsx, which already made this call for the model
+// Brand colours taken from packages/ui/src/beams/provider-icons.tsx, which already made this call for the model
 // picker. The three marks their owners draw in black stay black here.
 const MODEL_MARKS: readonly { id: string; slug: ModelLogoSlug; color: string }[] = [
     { id: 'anthropic', slug: 'anthropic', color: '#D97757' },
