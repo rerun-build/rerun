@@ -7,6 +7,7 @@ import { workspaceFounderUserId, type WorkspaceContext } from '@/app/api/_auth/o
 import { selectWorkspaceMembers } from '@/app/api/_auth/workspace-members'
 import { actorFromContext } from '@/app/api/_auth/access'
 import { FIRST_MESSAGE_MAX_CHARS, GENERAL_SESSION_TITLE, GeneralAlreadyOpenError, findIdleSessions, lastRunError, listSessionRuns, readSessionUsage, readUsageSeed, type GeneralSession } from '@/app/api/_services/chat.service'
+import { unseenConversationIds } from '@/app/api/_services/unseen-conversations.service'
 import { getWorkspaceConnection } from '@/app/api/_services/workspace-engine.service'
 import type { Database } from '@/app/api/database.types'
 import { generateSessionTitle } from '@/lib/ai/generate-title'
@@ -24,12 +25,10 @@ import type { EngineConnection, EngineSkillProposal } from '@/lib/engine/types'
 import { stripAttachmentsRef } from '@/lib/chat/attachments-marker'
 import { coworkerRuleOf, normalizeNotificationPrefs } from '@/lib/notifications/prefs'
 import { stripVoiceMarker } from '@/lib/voice/marker'
-import { createClient } from '@/supabase/server'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMany, selectMaybeSingle, selectMaybeSingleWithJoins } from '@/supabase/supabase-helpers'
 import { ensureForemanAgentRow } from './agent-row'
-import { readMembersNotificationPrefs, readNotificationPrefs } from '@/app/api/_services/notification-prefs.service'
-import { inboxShowsFinishedRuns } from '@/lib/notifications/routing'
+import { readMembersNotificationPrefs } from '@/app/api/_services/notification-prefs.service'
 
 // A conversation with the Chief of Staff is a `sessions` row of its agent row, owned by the member who
 // holds it: the transcript stays on the engine, the row says whose it is and where to read it.
@@ -161,22 +160,13 @@ export function foremanConversationOf(row: ListedRow): Conversation {
 }
 
 // General and its threads, the latest first.
-// `unseen`, as on a coworker's: a run finished in it since the caller last had it on screen. Under « Only
-// when I am needed » none, unless the Chief of Staff is set to « All activity », as on the web's tile.
+// `unseen`, as on a coworker's: the caller has yet to open it.
 // The archived ones are left out: the web reads them apart, the app never shows them.
 // With `limit`, a page of the threads updated at or before `before`, General on the first one; without
 // it, as many as a build before paging reads.
 export async function listForemanConversations(ctx: WorkspaceContext, { before, limit, with: shown }: ConversationListPage = {}): Promise<Conversation[]> {
     const owner = { ...(await ownedBy(ctx)), archived_at: { isNull: true } as const }
-    // `unseen_runs` answers for `auth.uid()`: it runs as the caller, not through the service role.
-    const asCaller = await createClient()
-    const [rows, unseen, prefs] = await Promise.all([
-        limit === undefined ? listedRows(owner) : pageOfRows(owner, before, limit, shown),
-        asCaller.rpc('unseen_runs', { p_workspace_id: ctx.workspace.id }),
-        readNotificationPrefs(ctx.userId, ctx.workspace.id).catch(() => null),
-    ])
-    const counted = prefs && inboxShowsFinishedRuns(prefs, FOREMAN_AGENT_ID) ? (unseen.data ?? []) : []
-    const unseenIds = unseen.error || !prefs ? null : new Set(counted.filter(run => run.agent_id === owner.agent_id).map(run => run.session_id))
+    const [rows, unseenIds] = await Promise.all([limit === undefined ? listedRows(owner) : pageOfRows(owner, before, limit, shown), unseenConversationIds(ctx, FOREMAN_AGENT_ID)])
     return rows.map(row => ({ ...foremanConversationOf(row), ...(unseenIds && { unseen: unseenIds.has(row.id) }) }))
 }
 

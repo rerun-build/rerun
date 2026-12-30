@@ -87,6 +87,7 @@ let tables: {
     spaces: Rows<'spaces'>
     space_members: Rows<'space_members'>
     sessions: Rows<'sessions'>
+    session_reads: Rows<'session_reads'>
     foreman_conversations: Rows<'foreman_conversations'>
     services: Rows<'services'>
     'rpc:unseen_runs': Database['public']['Functions']['unseen_runs']['Returns']
@@ -127,6 +128,7 @@ describe('the onboarding of the mobile app', () => {
             spaces: [{ id: 'space-sales', workspace_id: 7, name: 'Sales', visibility: 'workspace' }],
             space_members: [],
             sessions: [],
+            session_reads: [],
             foreman_conversations: [],
             services: [{ slug: 'shopify', enabled: true }, { slug: 'gmail', enabled: true }, { slug: 'retired', enabled: false }],
             'rpc:unseen_runs': [],
@@ -313,6 +315,15 @@ describe('the onboarding of the mobile app', () => {
 
             tables.workspace_members[0].notification_prefs = { version: 2, scope: 'needed' }
             expect(await unseenOf()).toEqual([false])
+
+            // RER-1913: a conversation marked unread by hand is no notification, it shows under every setting.
+            tables.session_reads = [{ session_id: 'fc-general', user_id: 'user-grace', marked_unread_at: '2026-11-18T10:40:00.000Z' }]
+            expect(await unseenOf()).toEqual([false])
+            tables.session_reads = [{ session_id: 'fc-general', user_id: 'user-ada', marked_unread_at: null }]
+            expect(await unseenOf()).toEqual([false])
+            tables.session_reads = [{ session_id: 'fc-general', user_id: 'user-ada', marked_unread_at: '2026-11-18T10:40:00.000Z' }]
+            expect(await unseenOf()).toEqual([true])
+            tables.session_reads = []
 
             tables.workspace_members[0].notification_prefs = { version: 2, scope: 'needed', coworkers: { [FOREMAN_AGENT_ID]: { mode: 'everything' } } }
             expect(await unseenOf()).toEqual([true])

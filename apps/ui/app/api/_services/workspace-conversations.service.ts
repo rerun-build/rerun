@@ -2,7 +2,7 @@ import { FOREMAN_AGENT_ID, type WorkspaceConversations } from '@rerun/contracts'
 
 import type { WorkspaceContext } from '@/app/api/_auth/ownership'
 import { lastMessageOf, reachableAgents } from '@/app/api/_services/conversation.service'
-import { readNotificationPrefs } from '@/app/api/_services/notification-prefs.service'
+import { readUnseen } from '@/app/api/_services/unseen-conversations.service'
 import { byLastUpdate, readConversationsById, readWorkspaceConversations } from '@/lib/chat/workspace-conversations'
 import { ensureForemanAgentRow } from '@/lib/foreman/agent-row'
 import { workspaceHasChiefOfStaff } from '@/lib/foreman/availability.server'
@@ -12,17 +12,16 @@ import { createServiceRoleClient } from '@/supabase/serviceRole'
 
 // The Home of the app when it lists conversations rather than coworkers: the Classic view's own read, as
 // the caller, so its policies decide what they reach. Under « Only when I am needed » a finished run is
-// not news: it reads as seen, and a routine's stays out.
+// not news: it reads as seen, and a routine's stays out. One marked unread by hand always shows.
 export async function listWorkspaceConversations(ctx: WorkspaceContext, { before, limit }: { before?: string; limit?: number } = {}): Promise<WorkspaceConversations> {
     const asCaller = await createClient()
-    const [agents, foremanId, unseen, prefs] = await Promise.all([
+    const [agents, foremanId, unseen] = await Promise.all([
         reachableAgents(ctx),
         workspaceHasChiefOfStaff(ctx.workspace.id).then(has => (has ? ensureForemanAgentRow(createServiceRoleClient(), ctx.workspace.id) : null)),
-        asCaller.rpc('unseen_runs', { p_workspace_id: ctx.workspace.id }),
-        readNotificationPrefs(ctx.userId, ctx.workspace.id).catch(() => null),
+        readUnseen(ctx),
     ])
     const scope = { coworkerIds: agents.map(agent => agent.id), foreman: foremanId ? { rowId: foremanId, ownerId: ctx.userId } : null }
-    const unseenIds = unseen.error || !prefs ? null : new Set(countedUnseenRuns(unseen.data ?? [], prefs, foremanId).map(run => run.session_id))
+    const unseenIds = unseen && new Set([...countedUnseenRuns(unseen.runs, unseen.prefs, foremanId), ...unseen.marked].map(row => row.session_id))
 
     const page = await readWorkspaceConversations(asCaller, scope, { routines: false, before, limit })
     const listed = new Set(page.rows.map(row => row.id))

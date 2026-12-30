@@ -29,9 +29,9 @@ describe('listAgentConversations', () => {
         vi.mocked(createClient).mockResolvedValue({ rpc: vi.fn().mockResolvedValue(result) } as never)
     }
 
-    it('marks a conversation whose run finished since the last read, for this agent only', async () => {
+    it('marks the conversation whose run finished since the last read, whatever finished on another coworker', async () => {
         history({ threads: [session('a', 's1', '2026-10-26T10:00:00Z'), session('a', 's2', '2026-10-25T10:00:00Z')] })
-        unseenRuns({ data: [{ session_id: 's1', agent_id: 'a' }, { session_id: 's2', agent_id: 'b' }], error: null })
+        unseenRuns({ data: [{ session_id: 's1', agent_id: 'a' }, { session_id: 's3', agent_id: 'b' }], error: null })
 
         const conversations = await listAgentConversations(asMember, 'a')
 

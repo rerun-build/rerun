@@ -70,6 +70,29 @@ describe('a conversation in the mobile app', () => {
             expect(conversations.at(-1)).toMatchObject({ title: `Title of ${PRICING}`, status: 'awaiting_question', kind: 'thread', lastMessage: { text: 'Send me the price list', mine: true } })
         })
 
+        // RER-1913
+        it('shows a conversation the caller marked unread by hand, even a routine’s', async () => {
+            const db = fakeSupabase(
+                tableResolver({
+                    ...tables,
+                    sessions: [row(PRICING, AGENT, 10), row(DIGEST, AGENT, 20), row('marked-run', AGENT, 5, { source: 'schedule' })],
+                    session_reads: [
+                        { session_id: PRICING, user_id: 'user-ada', marked_unread_at: '2026-11-19T09:00:00.000Z' },
+                        { session_id: 'marked-run', user_id: 'user-ada', marked_unread_at: '2026-11-19T09:00:00.000Z' },
+                        { session_id: DIGEST, user_id: 'user-grace', marked_unread_at: '2026-11-19T09:00:00.000Z' },
+                    ],
+                })
+            )
+            state.db = db
+            state.ctx = contractContext(db)
+            const { conversations } = await read()
+            expect(conversations.map(({ id, unseen }) => ({ id, unseen }))).toEqual([
+                { id: DIGEST, unseen: false },
+                { id: PRICING, unseen: true },
+                { id: 'marked-run', unseen: true },
+            ])
+        })
+
         it('says nothing of what was read when the unseen runs cannot be, rather than reading it all as seen', async () => {
             const answers = tableResolver({ ...tables, sessions: [row(PRICING, AGENT, 10)] })
             const db = fakeSupabase((table, calls) => (table === 'rpc:unseen_runs' ? { data: null, error: { message: 'timeout' } } : answers(table, calls)))

@@ -1,8 +1,9 @@
 import { create } from 'zustand'
 
 import type { Database } from '@/app/api/database.types'
-import { withoutSeenLocally, type UnseenRun } from '@/lib/notifications/unseen-runs'
+import { markedRunOf, withoutSeenLocally, type UnseenRun } from '@/lib/notifications/unseen-runs'
 import { createClient } from '@/supabase/client'
+import { selectManyWithJoins } from '@/supabase/supabase-helpers'
 
 type SessionReadInsert = Database['public']['Tables']['session_reads']['Insert']
 
@@ -10,6 +11,8 @@ type UnseenRunsState = {
     workspaceId: number | null
     userId: string | null
     runs: UnseenRun[]
+    // The conversations marked unread by hand, a run finished in them or not. Null until read once.
+    marked: UnseenRun[] | null
     seenLocally: Record<string, number>
     // Conversations on screen right now: a run finishing in one of them is seen as it lands.
     viewing: Record<string, number>
@@ -23,8 +26,12 @@ type UnseenRunsState = {
     // The echo of a read this tab recorded itself: the list already left it out.
     recordedHere: (read: { session_id: string; seen_at: string }) => boolean
     markSeen: (sessionIds: string[]) => Promise<void>
+    // False when it could not be recorded. The mark of a conversation on screen stays until it is opened again.
+    markUnread: (sessionId: string) => Promise<boolean>
     view: (sessionId: string) => () => void
 }
+
+const SESSION_OF_MARK = { session: { table: 'sessions', foreignKey: 'sessions', columns: ['agent_id', 'title', 'archived_at'] } } as const
 
 const SOON_MS = 300
 const FOCUS_MAX_AGE_MS = 10_000
@@ -38,11 +45,12 @@ export const useUnseenRunsStore = create<UnseenRunsState>()((set, get) => ({
     workspaceId: null,
     userId: null,
     runs: [],
+    marked: null,
     seenLocally: {},
     viewing: {},
     hydrate: (workspaceId, userId) => {
         if (get().workspaceId === workspaceId && get().userId === userId) return
-        set({ workspaceId, userId, runs: [], seenLocally: {} })
+        set({ workspaceId, userId, runs: [], marked: null, seenLocally: {} })
         void get().refresh()
     },
     refresh: async () => {
@@ -53,14 +61,25 @@ export const useUnseenRunsStore = create<UnseenRunsState>()((set, get) => ({
         refreshing = (async () => {
             do {
                 refreshAgain = false
-                const { workspaceId } = get()
-                if (workspaceId === null) return
-                const { data, error } = await createClient().rpc('unseen_runs', { p_workspace_id: workspaceId })
+                const { workspaceId, userId } = get()
+                if (workspaceId === null || userId === null) return
+                const supabase = createClient()
+                const [{ data, error }, marks] = await Promise.all([
+                    supabase.rpc('unseen_runs', { p_workspace_id: workspaceId }),
+                    selectManyWithJoins(supabase, 'session_reads', ['session_id', 'marked_unread_at'] as const, SESSION_OF_MARK, { user_id: userId, marked_unread_at: { notNull: true } }),
+                ])
+                if (marks.error) console.error('[unseen-runs] failed to read the conversations marked unread', marks.error)
                 if (error || !data || get().workspaceId !== workspaceId) continue
                 loadedAt = Date.now()
                 const runs = withoutSeenLocally(data, get().seenLocally)
-                set({ runs })
-                const onScreen = runs.filter(run => get().viewing[run.session_id] && isTabVisible()).map(run => run.session_id)
+                // The page just opened on a conversation reads it, marked or not. From then on, one marked
+                // while it is on screen keeps its mark, whatever finishes in it.
+                const opening = get().marked === null
+                const marked = marks.error ? get().marked : withoutSeenLocally((marks.data ?? []).flatMap(row => markedRunOf(row) ?? []), get().seenLocally)
+                set({ runs, marked })
+                const kept = new Set(opening ? [] : marked?.map(mark => mark.session_id))
+                const news = opening ? [...runs, ...(marked ?? [])] : runs
+                const onScreen = news.filter(run => get().viewing[run.session_id] && !kept.has(run.session_id) && isTabVisible()).map(run => run.session_id)
                 if (onScreen.length) void get().markSeen(onScreen)
             } while (refreshAgain)
         })().finally(() => {
@@ -83,13 +102,15 @@ export const useUnseenRunsStore = create<UnseenRunsState>()((set, get) => ({
         return seenAt === Number.POSITIVE_INFINITY || seenAt === new Date(read.seen_at).getTime()
     },
     markSeen: async sessionIds => {
-        const { userId, runs } = get()
-        const ids = sessionIds.filter(id => runs.some(run => run.session_id === id))
+        const { userId, runs, marked } = get()
+        const unread = new Set([...runs, ...(marked ?? [])].map(run => run.session_id))
+        const ids = sessionIds.filter(id => unread.has(id))
         if (!userId || !ids.length) return
         // Hidden outright until the server says when it stamped the read: its clock, not the
         // browser's, is what `unseen_runs` compares the runs to.
         set(state => ({
             runs: state.runs.filter(run => !ids.includes(run.session_id)),
+            marked: state.marked?.filter(mark => !ids.includes(mark.session_id)) ?? null,
             seenLocally: { ...state.seenLocally, ...Object.fromEntries(ids.map(id => [id, Number.POSITIVE_INFINITY])) },
         }))
         const { data, error } = await createClient()
@@ -105,6 +126,23 @@ export const useUnseenRunsStore = create<UnseenRunsState>()((set, get) => ({
             return
         }
         set(state => ({ seenLocally: { ...state.seenLocally, ...Object.fromEntries(data.map(row => [row.session_id, new Date(row.seen_at).getTime()])) } }))
+    },
+    markUnread: async sessionId => {
+        const { userId } = get()
+        if (!userId) return false
+        const { data, error } = await createClient()
+            .from('session_reads')
+            .upsert<SessionReadInsert>({ session_id: sessionId, user_id: userId, marked_unread_at: new Date().toISOString() }, { onConflict: 'session_id,user_id' })
+            .select('session_id, marked_unread_at, session:sessions(agent_id, title, archived_at)')
+        const mark = data?.[0] && markedRunOf(data[0])
+        if (error || !mark) {
+            console.error('[unseen-runs] failed to mark the conversation unread', error)
+            return false
+        }
+        // A read of the list under way started before the mark: the one after it holds it.
+        refreshAgain = true
+        set(state => ({ marked: [mark, ...(state.marked ?? []).filter(({ session_id }) => session_id !== sessionId)] }))
+        return true
     },
     view: sessionId => {
         set(state => ({ viewing: { ...state.viewing, [sessionId]: (state.viewing[sessionId] ?? 0) + 1 } }))

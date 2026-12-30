@@ -1,7 +1,7 @@
 import { FOREMAN_AGENT_ID } from '@rerun/contracts'
 import { describe, expect, it } from 'vitest'
 
-import { countedUnseenRuns, groupUnseenRuns, unseenCount, unseenCountsByAgent, unseenGroupLabel, withoutSeenLocally, type UnseenRun } from './unseen-runs'
+import { countedUnseenRuns, groupUnseenRuns, markedRunOf, unseenCount, unseenCountsByAgent, unseenGroupLabel, withMarked, withoutSeenLocally, type UnseenRun } from './unseen-runs'
 
 const run = (over: Partial<UnseenRun>): UnseenRun => ({
     session_id: 's1',
@@ -102,5 +102,24 @@ describe('countedUnseenRuns', () => {
         const chief = [run({ session_id: 'c1', agent_id: 'chief-row' })]
         expect(countedUnseenRuns(chief, { version: 2, scope: 'needed', coworkers: { [FOREMAN_AGENT_ID]: { mode: 'everything' } } }, 'chief-row')).toHaveLength(1)
         expect(countedUnseenRuns(chief, { version: 2, scope: 'needed', coworkers: { 'chief-row': { mode: 'everything' } } }, 'chief-row')).toEqual([])
+    })
+})
+
+// RER-1913
+describe('conversations marked unread', () => {
+    const session = { agent_id: 'a1', title: 'Find founders in Lyon', archived_at: null }
+    const mark = (session_id: string, marked_unread_at = '2026-10-20T12:00:00Z') => markedRunOf({ session_id, marked_unread_at, session })!
+
+    it('reads none from a conversation read since, archived, or out of reach', () => {
+        expect(mark('s9')).toMatchObject({ session_id: 's9', agent_id: 'a1', source: 'dashboard', run_count: 1 })
+        expect(markedRunOf({ session_id: 's9', marked_unread_at: null, session })).toBeNull()
+        expect(markedRunOf({ session_id: 's9', marked_unread_at: '2026-10-20T12:00:00Z', session: { ...session, archived_at: '2026-10-21T00:00:00Z' } })).toBeNull()
+        expect(markedRunOf({ session_id: 's9', marked_unread_at: '2026-10-20T12:00:00Z', session: null })).toBeNull()
+    })
+
+    it('counts each conversation once, the newest first', () => {
+        const merged = withMarked([run({ session_id: 's1' })], [mark('s9'), mark('s1')])
+        expect(merged.map(({ session_id }) => session_id)).toEqual(['s9', 's1'])
+        expect(unseenCountsByAgent(merged).get('a1')).toBe(2)
     })
 })

@@ -103,6 +103,21 @@ describe('a conversation in the mobile app', () => {
             ])
         })
 
+        // RER-1913: marked unread by somebody no run was addressed to, it would come back with its dot once restored.
+        it('erases the unread marks of every member, a run finished in it or not', async () => {
+            await expectContract(mobileApi.archiveConversation, await archive(BAKERIES))
+            expect(state.db!.writes('session_reads')).toEqual([
+                {
+                    method: 'update',
+                    payload: { marked_unread_at: null },
+                    filters: [
+                        { table: 'session_reads', method: 'eq', args: ['session_id', BAKERIES] },
+                        { table: 'session_reads', method: 'not', args: ['marked_unread_at', 'is', null] },
+                    ],
+                },
+            ])
+        })
+
         it('stops the runs itself on a machine that predates archiving', async () => {
             engine.supportsSessionArchive.mockResolvedValue(false)
             engine.listRuns.mockResolvedValue([{ id: 'run-live', sessionId: 'eng-bakeries', status: 'running' } as EngineRun])

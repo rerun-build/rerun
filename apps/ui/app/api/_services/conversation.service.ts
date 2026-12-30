@@ -6,13 +6,12 @@ import { readTranscriptTail, transcriptPageOf } from '@/lib/chat/transcript-page
 import { EMPTY_SESSION_SNAPSHOT, type SessionSnapshot, type TranscriptPage, type TranscriptTail } from '@/lib/chat/session-snapshot'
 import { openSkillProposal, PEEK_STATUSES, pendingRequestPeek, type PendingRequestPeek } from '@/lib/chat/pending-request-peek'
 import { recordTranscriptEnd } from '@/app/api/_services/session-preview.service'
+import { unseenConversationIds } from '@/app/api/_services/unseen-conversations.service'
 import { findWorkspaceEngine } from '@/app/api/_services/workspace-engine.service'
-import { readNotificationPrefs } from '@/app/api/_services/notification-prefs.service'
 import { getBrand } from '@/lib/brand/server'
 import { recipientLocale, workspaceLocale } from '@/lib/i18n/recipient-locale'
 import { translatorFor } from '@/lib/i18n/server-translator'
 import { ATTENTION_NOTIFICATION_COLUMNS, attentionDetailsOf, attentionNotificationsFilter } from '@/lib/notifications/attention-details'
-import { inboxShowsFinishedRuns } from '@/lib/notifications/routing'
 import { sanitizeIlike } from '@/lib/search/ilike'
 import { deleteSession as deleteEngineSession, deleteSessionMessage, EngineRequestError, getSession, getSessionMessagePage, getSessionMessages, listRuns, listSessions, listSkillProposals, setSessionArchived as setEngineSessionArchived, supportsMessageEdit, supportsSessionArchive } from '@/lib/engine/client'
 import { ApiError } from '@/lib/api-error'
@@ -34,8 +33,7 @@ import { copyToShippedForemanRow } from '@/lib/foreman/conversation'
 import { approvalsAddressedToOthers } from '@/app/api/_services/approver.service'
 
 // The app's list of a coworker's conversations: the history, plus what the inbox knows of each one,
-// whether a run finished since the caller last opened it, and what a waiting one asks. Under « Only
-// when I am needed » a finished run is not news, as on the web's tiles: none reads unseen.
+// whether the caller has yet to open it (`unseenConversationIds`), and what a waiting one asks.
 // A page of them with `limit` (`before` the oldest `updatedAt` the app holds), all of them without, as
 // the builds before paging read it.
 export async function listAgentConversations(ctx: WorkspaceContext, agentId: string, { before, limit, with: shown }: ConversationListPage = {}): Promise<Conversation[]> {
@@ -45,16 +43,11 @@ export async function listAgentConversations(ctx: WorkspaceContext, agentId: str
     const waiting = entries.flatMap(entry => (entry.id && needsHuman(entry.status) ? [{ id: entry.id, agent_id: entry.agentId, engine_session_id: entry.engineSessionId, title: entry.title, updated_at: entry.updatedAt }] : []))
     const filter = attentionNotificationsFilter(waiting)
 
-    // `unseen_runs` answers for `auth.uid()`: it runs as the caller, not through the service role.
-    const asCaller = await createClient()
-    const [unseen, prefs, notifications, tErrors] = await Promise.all([
-        asCaller.rpc('unseen_runs', { p_workspace_id: ctx.workspace.id }),
-        readNotificationPrefs(ctx.userId, ctx.workspace.id).catch(() => null),
+    const [unseenIds, notifications, tErrors] = await Promise.all([
+        unseenConversationIds(ctx, agentId),
         filter ? selectMany(ctx.supabase, 'notifications', ATTENTION_NOTIFICATION_COLUMNS, filter, { column: 'created_at', ascending: false }) : { data: [], error: null },
         Promise.all([recipientLocale(ctx.supabase, ctx.userId, ctx.workspace.id), getBrand()]).then(([locale, brand]) => translatorFor(locale, 'chatErrors', brand.name)),
     ])
-    const counted = prefs && inboxShowsFinishedRuns(prefs, agentId) ? (unseen.data ?? []) : []
-    const unseenIds = unseen.error || !prefs ? null : new Set(counted.filter(run => run.agent_id === agentId).map(run => run.session_id))
     const details = notifications.error ? {} : attentionDetailsOf(waiting, notifications.data ?? [], ctx.userId, tErrors)
 
     return entries.map(entry => ({
@@ -303,10 +296,11 @@ export async function archiveConversation(sessionId: string, actor?: Actor): Pro
 async function settleArchived(session: { id: string; agent_id: string; engine_session_id: string | null }, actor?: Actor): Promise<void> {
     await archiveOnEngine(session.id, true, actor).catch(err => console.error('[conversation] the machine did not archive the conversation', err))
     const supabase = createServiceRoleClient()
-    await Promise.all([supabase.from('open_chats').delete().eq('session_id', session.id), supabase.from('foreman_conversations').delete().eq('id', session.id), markSeenByRecipients(session)])
+    await Promise.all([supabase.from('open_chats').delete().eq('session_id', session.id), supabase.from('foreman_conversations').delete().eq('id', session.id), markSeenByRecipients(session).then(() => clearUnreadMarks(session.id))])
 }
 
 type SessionReadInsert = Database['public']['Tables']['session_reads']['Insert']
+type SessionReadUpdate = Database['public']['Tables']['session_reads']['Update']
 
 // `recipients` is keyed by user id (`{ "<user id>": "mine" }`), as `unseen_runs` reads it with `?`.
 function recipientIdsOf(recipients: Json | null): string[] {
@@ -327,6 +321,12 @@ async function markSeenByRecipients(session: { id: string; agent_id: string; eng
     const rows = [...userIds].map((userId): SessionReadInsert => ({ session_id: session.id, user_id: userId, seen_at: seenAt }))
     const { error: readError } = await supabase.from('session_reads').upsert<SessionReadInsert>(rows, { onConflict: 'session_id,user_id' })
     if (readError) console.error('[conversation] could not mark the archived conversation read', readError)
+}
+
+// Whoever marked it unread may have been told of no run: restored, it would come back with its dot.
+async function clearUnreadMarks(sessionId: string): Promise<void> {
+    const { error } = await createServiceRoleClient().from('session_reads').update<SessionReadUpdate>({ marked_unread_at: null }).eq('session_id', sessionId).not('marked_unread_at', 'is', null)
+    if (error) console.error('[conversation] could not clear the unread marks of the archived conversation', error)
 }
 
 // The machine first: should it fail, the thread stays archived on both sides rather than live on the

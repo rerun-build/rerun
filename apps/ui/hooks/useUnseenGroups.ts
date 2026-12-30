@@ -5,7 +5,7 @@ import { useMemo } from 'react'
 import { useNotificationPrefs } from '@/hooks/useNotificationPrefs'
 import { isScheduledSource } from '@/lib/notifications/prefs'
 import { inboxShowsFinishedRuns } from '@/lib/notifications/routing'
-import { countedUnseenRuns, groupUnseenRuns, unseenGroupLabel, type UnseenGroup, type UnseenRun } from '@/lib/notifications/unseen-runs'
+import { countedUnseenRuns, groupUnseenRuns, unseenGroupLabel, withMarked, type UnseenGroup, type UnseenRun } from '@/lib/notifications/unseen-runs'
 import { useBoardStore } from '@/stores/board.store'
 import { useUnseenRunsStore } from '@/stores/unseen-runs.store'
 
@@ -26,21 +26,24 @@ export function useUnseenGroups(): LabeledUnseenGroup[] {
 }
 
 // The unseen runs a coworker's tile counts: none of one whose finished runs the reader keeps quiet
-// (« Only when I am needed »). `foremanRowId` is the Chief of Staff's row, read under its own rule.
+// (« Only when I am needed »), and every conversation the reader marked unread. `foremanRowId` is the
+// Chief of Staff's row, read under its own rule.
 export function useCountedUnseenRuns(foremanRowId: string | null = null): UnseenRun[] {
     const runs = useUnseenRunsStore(state => state.runs)
+    const marked = useUnseenRunsStore(state => state.marked)
     const { prefs } = useNotificationPrefs()
-    return useMemo(() => countedUnseenRuns(runs, prefs, foremanRowId), [runs, prefs, foremanRowId])
+    return useMemo(() => withMarked(countedUnseenRuns(runs, prefs, foremanRowId), marked), [runs, marked, prefs, foremanRowId])
 }
 
-// The conversations a list marks as not opened yet: the ones its coworker's tile counts. None when the
-// reader keeps that coworker's finished runs quiet. `ruleAgentId` is `FOREMAN_AGENT_ID` for the Chief of
-// Staff, as its settings are keyed.
+// The conversations a list marks as not opened yet: the ones its coworker's tile counts. When the reader
+// keeps that coworker's finished runs quiet, only those marked unread by hand. `ruleAgentId` is
+// `FOREMAN_AGENT_ID` for the Chief of Staff, as its settings are keyed.
 export function useCountedUnseenSessionIds(ruleAgentId: string): ReadonlySet<string> {
     const runs = useUnseenRunsStore(state => state.runs)
+    const marked = useUnseenRunsStore(state => state.marked)
     const { prefs } = useNotificationPrefs()
     const counted = inboxShowsFinishedRuns(prefs, ruleAgentId)
-    return useMemo(() => new Set(counted ? runs.map(run => run.session_id) : []), [runs, counted])
+    return useMemo(() => new Set(withMarked(counted ? runs : [], marked).map(run => run.session_id)), [runs, marked, counted])
 }
 
 // The board's results on each coworker, under the same rule as the tiles.

@@ -77,3 +77,21 @@ export function withoutSeenLocally(runs: UnseenRun[], seenLocally: Record<string
         return seenAt === undefined || new Date(run.last_at).getTime() > seenAt
     })
 }
+
+// What a conversation marked unread by hand is read from: its row of `session_reads`, with its session.
+type UnreadMarkRow = { session_id: string; marked_unread_at: string | null; session: { agent_id: string; title: string; archived_at: string | null } | null }
+
+// A conversation marked unread by hand, shaped as a run so everything that counts runs counts it. It never
+// passes for a scheduled one: marked by the person, it opens as a tab, even a routine's. Null once read,
+// archived, or out of the reader's reach.
+export function markedRunOf({ session_id, marked_unread_at, session }: UnreadMarkRow): UnseenRun | null {
+    if (!marked_unread_at || !session || session.archived_at) return null
+    return { session_id, agent_id: session.agent_id, title: session.title, source: 'dashboard', slug: null, message: '', last_at: marked_unread_at, run_count: 1, automation_name: null }
+}
+
+// Newest first, each conversation once: the run speaks for one that has both.
+export function withMarked(runs: UnseenRun[], marked: UnseenRun[] | null): UnseenRun[] {
+    const held = new Set(runs.map(run => run.session_id))
+    const added = (marked ?? []).filter(mark => !held.has(mark.session_id))
+    return added.length === 0 ? runs : [...runs, ...added].sort((a, b) => new Date(b.last_at).getTime() - new Date(a.last_at).getTime())
+}

@@ -43,6 +43,7 @@ export function history({ threads = [], general = [], mirrored = [], notificatio
     vi.mocked(selectMany).mockImplementation((async (_client: unknown, table: string, _columns: unknown, filters: Record<string, unknown>) => {
         if (table === 'notifications') return { data: notifications, error: null }
         if (table === 'agents') return { data: agents, error: null }
+        if (table === 'session_reads') return { data: [], error: null }
         if (filters.kind === 'general') return { data: general, error: null }
         if (filters.engine_session_id) return { data: mirrored.filter(id => (filters.engine_session_id as string[]).includes(id)).map(engine_session_id => ({ engine_session_id })), error: null }
         return { data: threads, error: null }

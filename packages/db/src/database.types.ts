@@ -3960,16 +3960,19 @@ export type Database = {
       }
       session_reads: {
         Row: {
+          marked_unread_at: string | null
           seen_at: string
           session_id: string
           user_id: string
         }
         Insert: {
+          marked_unread_at?: string | null
           seen_at?: string
           session_id: string
           user_id: string
         }
         Update: {
+          marked_unread_at?: string | null
           seen_at?: string
           session_id?: string
           user_id?: string
