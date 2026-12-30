@@ -8,6 +8,7 @@ import { UnauthenticatedError } from '@/app/api/_auth/errors'
 import type { Database } from '@/app/api/database.types'
 import { checkoutConversion } from '@/ee/lib/billing/ad-conversions'
 import { isAppsPackSubscription } from '@/ee/lib/billing/apps-pack'
+import { attributionMetadata } from '@/ee/lib/billing/attribution'
 import { WHITE_LABEL_TERMS_VERSION } from '@/ee/lib/billing/consent'
 import { stopBilling } from '@/ee/lib/billing/stop-billing'
 import { idOf, stripe } from '@/ee/lib/billing/stripe'
@@ -110,7 +111,10 @@ export async function createOrganizationCheckout(start: OrganizationStart): Prom
     const iconUrl = start.icon ? await hostIcon(supabase, `start/${account.userId}`, start.icon) : null
 
     const locale = await requestLocale()
-    const metadata = organizationCheckoutMetadata({ userId: account.userId, ...input, slug, termsVersion: WHITE_LABEL_TERMS_VERSION, locale, organizationId: null, color: normalizeHex(start.color), iconUrl })
+    const metadata = {
+        ...organizationCheckoutMetadata({ userId: account.userId, ...input, slug, termsVersion: WHITE_LABEL_TERMS_VERSION, locale, organizationId: null, color: normalizeHex(start.color), iconUrl }),
+        ...(await sourceOfAccount(supabase, account.userId)),
+    }
     const origin = await getAppOrigin()
     const checkout = await stripe.checkout.sessions.create({
         mode: 'subscription',
@@ -133,6 +137,19 @@ export async function createOrganizationCheckout(start: OrganizationStart): Prom
     if (!checkout.client_secret) throw new Error('Stripe did not return a checkout secret')
     if (start.trial) await recordCheckoutStart(supabase, account.userId, input)
     return { clientSecret: checkout.client_secret, sessionId: checkout.id, adConversion: checkoutConversion(checkout.id, whiteLabelMonthlyCents(input.workspaces), [whiteLabelPriceId()]) }
+}
+
+// How the agency reached Rerun, so its subscription carries a source in Stripe like the plan's. It is kept
+// on the workspace its account was born with, the first it joined: the one it has open may be somebody
+// else's. Never in the way of the payment.
+async function sourceOfAccount(supabase: Client, userId: string): Promise<Record<string, string>> {
+    const { data: joined, error: joinedError } = await selectMany(supabase, 'workspace_members', ['workspace_id'] as const, { user_id: userId, organization_staff: false }, { column: 'created_at' }, 1)
+    if (joinedError) console.error('[organizations] the source of an account could not be read', userId, joinedError)
+    const first = joined?.[0]
+    if (!first) return {}
+    const { data: workspace, error } = await selectMaybeSingle(supabase, 'workspaces', ['attribution'] as const, { id: first.workspace_id })
+    if (error) console.error('[organizations] the source of an account could not be read', userId, error)
+    return attributionMetadata(workspace?.attribution)
 }
 
 // What the reminders of an unpaid checkout read (ee/lib/lifecycle, `organization_checkout_*`). Only a

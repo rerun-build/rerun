@@ -17,13 +17,14 @@ import { opensOnHost, pickHostWorkspace, type HostMembership, type HostScope } f
 import { clearTabWorkspace, forgetHostWorkspace, installWorkspaceHeader, pinTabWorkspace, readLastHostWorkspace, readTabWorkspace, readUrlWorkspace, rememberHostWorkspace } from '@/lib/workspace/tab-workspace'
 import { PHONE_STATUS_COLUMNS, phoneStatusOf, type PhoneStatus } from '@rerun/cloud/phone'
 import { awaitSignupStamp } from '@/supabase/session/signup-stamp'
+import { useReportAccountCreated } from '@/supabase/session/useReportAccountCreated'
 import { Session } from '@supabase/supabase-js'
-import { track, readAttribution, getCookie, identifyPerson, joinWorkspaceGroup, setSharedCookie, deleteSharedCookie } from '@rerun/analytics/client'
+import { readAttribution, identifyPerson, joinWorkspaceGroup } from '@rerun/analytics/client'
 import { experimentProperties, readExperimentCookie, STALE_EXPERIMENT_PROPERTIES } from '@rerun/analytics/experiments'
-import { SIGNUP_INTENT_COOKIE, prefixedAttribution, type SignupMethod } from '@rerun/analytics'
-import { reportAffiliateSignup, type PermissionKey } from '@rerun/contracts'
+import { prefixedAttribution } from '@rerun/analytics'
+import type { PermissionKey } from '@rerun/contracts'
 import { ROLE_OF_MEMBERSHIP, permissionsOfMembership } from '@/lib/auth/role-permissions'
-import { adEventId, clearSessionHintCookie, reportAdConversion } from '@rerun/contracts/browser'
+import { clearSessionHintCookie } from '@rerun/contracts/browser'
 import posthog from 'posthog-js'
 import { useRouter } from 'next/navigation'
 import { createContext, PropsWithChildren, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
@@ -70,8 +71,6 @@ type MemberNotificationPrefs = Database['public']['Tables']['workspace_members']
 function toBoxScope(value: string | null | undefined): BoxScope {
     return value === 'assigned' ? 'assigned' : 'all'
 }
-
-const FRESH_SIGNUP_MS = 60 * 60 * 1000
 
 type PhoneRead = { userId: string; status: PhoneStatus; number: string | null; promptDismissed: boolean }
 
@@ -310,31 +309,8 @@ export function SessionProvider({ children, initial = null, hostScope = null }: 
         posthog.setPersonProperties(undefined, { [TRIAL_CARD_PROPERTY]: trialTestArm })
     }, [trialTestArm, session?.user?.id])
 
-    // The intent cookie says an account is about to be born: every sign-in path that can land on an
-    // account already signed up leaves it out, or has it cleared (`/auth/callback` for Google). It is
-    // emitted once `signed_up_at` reaches this row, the server stamping it the moment the account is
-    // provisioned. The freshness window only guards against a forgotten cookie.
-    const signedUpAt = user?.id === session?.user?.id ? user?.signed_up_at : null
-    useEffect(() => {
-        const authUser = session?.user
-        if (!authUser || !signedUpAt) return
-        if (getCookie('rr_signup_at')) return
-        const method = getCookie(SIGNUP_INTENT_COOKIE) as SignupMethod | undefined
-        if (!method) return
-        if (Date.now() - Date.parse(signedUpAt) > FRESH_SIGNUP_MS) {
-            deleteSharedCookie(SIGNUP_INTENT_COOKIE)
-            return
-        }
-        // The first touch is frozen on the person and rides every event as `ft_*`, the last one follows the latest campaign it came on.
-        const { first, last } = readAttribution()
-        track('account_created', { method, ...prefixedAttribution('last_', last) }, { setOnce: prefixedAttribution('initial_', first), set: prefixedAttribution('last_', last) })
-        // The only moment an affiliate can be credited: the referral cookie is still there, and
-        // this effect is the one place that knows the account is new rather than merely signed in.
-        reportAffiliateSignup({ email: authUser.email, externalUserId: authUser.id })
-        reportAdConversion({ event: 'CompleteRegistration', eventId: adEventId.registration(authUser.id) })
-        setSharedCookie('rr_signup_at', String(Date.now()))
-        deleteSharedCookie(SIGNUP_INTENT_COOKIE)
-    }, [session?.user?.id, signedUpAt])
+    const signedUpAt = user && user.id === session?.user?.id ? user.signed_up_at : null
+    useReportAccountCreated({ userId: session?.user?.id ?? null, email: session?.user?.email ?? null, signedUpAt })
 
     const accountId = session?.user?.id ?? null
 

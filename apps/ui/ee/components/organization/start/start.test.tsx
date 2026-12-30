@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { act, type ReactNode } from 'react'
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { mountsConsoleView, button, buttons, render, text } from '../console-view.harness'
 
@@ -41,7 +41,7 @@ vi.mock('@/ee/components/dialogs/billing/StripeCheckout', () => ({
     StripePaymentFieldsSkeleton: () => <div data-stripe-skeleton />,
 }))
 
-const analytics = vi.hoisted(() => ({ identifyPerson: vi.fn(), track: vi.fn(), getCookie: vi.fn() }))
+const analytics = vi.hoisted(() => ({ identifyPerson: vi.fn(), track: vi.fn(), getCookie: vi.fn(), readAttribution: vi.fn(() => ({ first: {}, last: {} })), setSharedCookie: vi.fn(), deleteSharedCookie: vi.fn() }))
 vi.mock('@rerun/analytics/client', () => analytics)
 
 const { StartView } = await import('./StartView')
@@ -331,11 +331,10 @@ describe('the white label sign-up', () => {
     it('opens the payment once, records the terms on it, then confirms it in the page', async () => {
         vi.useFakeTimers()
         const assign = vi.spyOn(window.location, 'assign').mockImplementation(() => {})
-        analytics.getCookie.mockReturnValue('email')
         actions.startOrganizationAction.mockResolvedValue({ ok: true, clientSecret: 'cs_1_secret', sessionId: 'cs_1' })
         actions.acceptOrganizationTermsAction.mockResolvedValue({ ok: true })
         stripe.confirm.mockResolvedValue({ type: 'success' })
-        await render(<StartScreen initial={{ name: 'Studio', workspaces: 12, trial: true }} rootDomain="rerun.work" email="founder@studio.test" closeHref="/" />)
+        await render(<StartScreen initial={{ name: 'Studio', workspaces: 12, trial: true }} rootDomain="rerun.work" userId="user-1" signedUpAt={new Date().toISOString()} email="founder@studio.test" closeHref="/" />)
         expect(analytics.identifyPerson).toHaveBeenCalledWith('founder@studio.test', expect.objectContaining({ email: 'founder@studio.test' }))
         expect(analytics.track).toHaveBeenCalledWith('white_label_start_viewed', { account: 'created' })
         expect(document.querySelector('[data-stripe-skeleton]')).not.toBeNull()
@@ -368,7 +367,7 @@ describe('the white label sign-up', () => {
         actions.startOrganizationAction.mockResolvedValueOnce({ ok: true, clientSecret: 'cs_1_secret', sessionId: 'cs_1' }).mockResolvedValueOnce({ ok: true, clientSecret: 'cs_2_secret', sessionId: 'cs_2' })
         actions.acceptOrganizationTermsAction.mockResolvedValue({ ok: true })
         stripe.confirm.mockResolvedValue({ type: 'error', error: { message: 'Your card was declined.' } })
-        await render(<StartScreen initial={{ name: 'Studio', workspaces: 12, trial: true }} rootDomain="rerun.work" email={null} closeHref="/" />)
+        await render(<StartScreen initial={{ name: 'Studio', workspaces: 12, trial: true }} rootDomain="rerun.work" userId="user-1" signedUpAt={null} email={null} closeHref="/" />)
         await act(async () => vi.advanceTimersByTimeAsync(400))
         await continueToPayment()
         await act(async () => button('Edit')!.click())
@@ -389,10 +388,78 @@ describe('the white label sign-up', () => {
 
     it('tells an account that was already signed in apart from one born on the way', async () => {
         vi.clearAllMocks()
-        analytics.getCookie.mockReturnValue(undefined)
-        await render(<StartScreen initial={{ name: '', workspaces: 10, trial: true }} rootDomain={null} email={null} closeHref="/" />)
+        await render(<StartScreen initial={{ name: '', workspaces: 10, trial: true }} rootDomain={null} userId="user-1" signedUpAt={null} email={null} closeHref="/" />)
         expect(analytics.identifyPerson).not.toHaveBeenCalled()
         expect(analytics.track).toHaveBeenCalledWith('white_label_start_viewed', { account: 'signed_in' })
+    })
+
+    describe('the account born on the way (RER-1935)', () => {
+        const cookies = new Map<string, string>()
+        const CAMPAIGN = { utm_source: 'youtube', utm_campaign: 'white-label-launch', utm_content: 'video-1' }
+        const born = () => analytics.track.mock.calls.filter(([event]) => event === 'account_created')
+        const viewed = () => analytics.track.mock.calls.filter(([event]) => event === 'white_label_start_viewed').map(([, properties]) => properties.account)
+        const fbq = vi.fn()
+        const affiliateSignup = vi.fn()
+
+        beforeEach(() => {
+            vi.clearAllMocks()
+            cookies.clear()
+            analytics.getCookie.mockImplementation((name: string) => cookies.get(name))
+            analytics.setSharedCookie.mockImplementation((name: string, value: string) => void cookies.set(name, value))
+            analytics.deleteSharedCookie.mockImplementation((name: string) => void cookies.delete(name))
+            analytics.readAttribution.mockReturnValue({ first: CAMPAIGN, last: CAMPAIGN })
+            window.fbq = fbq
+            window.Affonso = { signup: affiliateSignup }
+        })
+
+        afterEach(() => {
+            delete window.fbq
+            delete window.Affonso
+            analytics.readAttribution.mockReturnValue({ first: {}, last: {} })
+        })
+
+        let loads = 0
+        const arrive = (signedUpAt: string | null) => render(<StartScreen key={++loads} initial={{ name: '', workspaces: 10, trial: true }} rootDomain={null} userId="user-1" signedUpAt={signedUpAt} email="founder@studio.test" closeHref="/" />)
+
+        it('is reported once, with the campaign that brought it', async () => {
+            cookies.set('rr_signup_intent', 'google')
+            await arrive(new Date().toISOString())
+            expect(born()).toEqual([
+                [
+                    'account_created',
+                    { method: 'google', last_utm_source: 'youtube', last_utm_campaign: 'white-label-launch', last_utm_content: 'video-1' },
+                    expect.objectContaining({ setOnce: { initial_utm_source: 'youtube', initial_utm_campaign: 'white-label-launch', initial_utm_content: 'video-1' } }),
+                ],
+            ])
+            expect(analytics.identifyPerson.mock.invocationCallOrder[0]).toBeLessThan(analytics.track.mock.invocationCallOrder[0]!)
+            expect(analytics.track).toHaveBeenCalledWith('white_label_start_viewed', { account: 'created' })
+            expect(fbq).toHaveBeenCalledExactlyOnceWith('track', 'CompleteRegistration', { content_name: 'white_label' }, { eventID: 'reg_user-1' })
+            expect(affiliateSignup).toHaveBeenCalledExactlyOnceWith({ email: 'founder@studio.test', externalUserId: 'user-1' })
+            expect(cookies.has('rr_signup_at')).toBe(true)
+            expect(cookies.has('rr_signup_intent')).toBe(false)
+
+            await arrive(new Date().toISOString())
+            expect(born()).toHaveLength(1)
+            expect(viewed()).toEqual(['created', 'created'])
+        })
+
+        it('is an account that signs in once its sign-up is over an hour old', async () => {
+            cookies.set('rr_signup_intent', 'email')
+            await arrive(new Date(Date.now() - 61 * 60 * 1000).toISOString())
+            expect(viewed()).toEqual(['signed_in'])
+        })
+
+        it.each([
+            ['was already signed in', {}, 0],
+            ['was already reported', { rr_signup_intent: 'email', rr_signup_at: '1' }, 0],
+            ['signed up more than an hour ago', { rr_signup_intent: 'email' }, 61 * 60 * 1000],
+        ])('is not reported when it %s', async (_case, held, age) => {
+            for (const [name, value] of Object.entries(held)) cookies.set(name, value)
+            await arrive(new Date(Date.now() - age).toISOString())
+            expect(born()).toEqual([])
+            expect(fbq).not.toHaveBeenCalled()
+            expect(affiliateSignup).not.toHaveBeenCalled()
+        })
     })
 
     it('waits for the organization, then says when it takes long', async () => {

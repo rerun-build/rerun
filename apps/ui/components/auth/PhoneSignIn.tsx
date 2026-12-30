@@ -49,7 +49,7 @@ export function PhoneSignIn({
         // listening.
         const { error } = await createClient().auth.setSession({ access_token: result.session.accessToken, refresh_token: result.session.refreshToken })
         if (error) throw new Error(t('errors.sessionFailed'))
-        // SessionProvider reads it back to emit account_created, as it does for the other methods.
+        // useReportAccountCreated reads it back to emit account_created, as it does for the other methods.
         if (result.created) setSharedCookie(SIGNUP_INTENT_COOKIE, 'phone', 1)
         rememberSignInMethod('phone')
         await onSignedIn(result.created)

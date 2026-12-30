@@ -19,6 +19,8 @@ const mocks = vi.hoisted(() => ({
     experimentArms: {} as Record<string, string>,
     register: vi.fn(),
     setPersonProperties: vi.fn(),
+    track: vi.fn(),
+    cookies: new Map<string, string>(),
 }))
 
 // Every read waits until the test lets it through: what the provider shows before that came from
@@ -72,7 +74,7 @@ vi.mock('@/stores/board.store', () => ({ useBoardStore: { getState: () => ({ res
 vi.mock('@/stores/foreman.store', () => ({ useForemanStore: { getState: () => ({ reset: () => {} }) } }))
 vi.mock('@/lib/workspace/workspace-switch', () => ({ enterActiveWorkspace: () => {}, isWorkspaceSwitchInFlight: () => false }))
 vi.mock('posthog-js', () => ({ default: { register: mocks.register, unregister: () => {}, reset: () => {}, resetGroups: () => {}, setPersonProperties: mocks.setPersonProperties } }))
-vi.mock('@rerun/analytics/client', () => ({ track: () => {}, readAttribution: () => ({ first: {}, last: {} }), getCookie: () => undefined, identifyPerson: () => {}, joinWorkspaceGroup: () => {}, setSharedCookie: () => {}, deleteSharedCookie: () => {} }))
+vi.mock('@rerun/analytics/client', () => ({ track: mocks.track, readAttribution: () => ({ first: { utm_source: 'youtube' }, last: { utm_source: 'google' } }), getCookie: (name: string) => mocks.cookies.get(name), identifyPerson: () => {}, joinWorkspaceGroup: () => {}, setSharedCookie: (name: string, value: string) => mocks.cookies.set(name, value), deleteSharedCookie: (name: string) => mocks.cookies.delete(name) }))
 vi.mock('@rerun/analytics/experiments', () => ({ experimentProperties: (arms: Record<string, string>) => Object.fromEntries(Object.entries(arms).map(([key, value]) => [`ab_${key}`, value])), readExperimentCookie: () => mocks.experimentArms, STALE_EXPERIMENT_PROPERTIES: [], writeExperimentVariants: () => {} }))
 vi.mock('@rerun/cloud/billing', () => ({ isSubscriptionEntitled: () => false, TRIAL_CARD_PROPERTY: 'trial', trialArm: () => null }))
 vi.mock('@/lib/crisp', () => ({ resetCrisp: mocks.resetCrisp }))
@@ -123,6 +125,8 @@ beforeEach(() => {
     mocks.experimentArms = {}
     mocks.register.mockClear()
     mocks.setPersonProperties.mockClear()
+    mocks.track.mockClear()
+    mocks.cookies.clear()
     root = createRoot(document.createElement('div'))
 })
 
@@ -296,5 +300,51 @@ describe('SessionProvider and the landing test', () => {
         await mount(INITIAL)
         await authEvent('INITIAL_SESSION', 'u1')
         expect(mocks.setPersonProperties).not.toHaveBeenCalled()
+    })
+})
+
+describe('SessionProvider and an account being born', () => {
+    const born = () => mocks.track.mock.calls.filter(([event]) => event === 'account_created')
+    const fbq = vi.fn()
+    const affiliateSignup = vi.fn()
+
+    beforeEach(() => {
+        fbq.mockClear()
+        affiliateSignup.mockClear()
+        window.fbq = fbq
+        window.Affonso = { signup: affiliateSignup }
+    })
+
+    afterEach(() => {
+        delete window.fbq
+        delete window.Affonso
+    })
+
+    const signedUp = (at: Date) => ({ user: { ...USER, signed_up_at: at.toISOString() }, workspace: WORKSPACE, role: 'admin', boxScope: 'all' })
+
+    it('reports it once, with the campaign that brought it', async () => {
+        mocks.cookies.set('rr_signup_intent', 'email')
+        await mount(signedUp(new Date()))
+        await authEvent('INITIAL_SESSION', 'u1')
+        await authEvent('TOKEN_REFRESHED', 'u1')
+        expect(born()).toEqual([['account_created', { method: 'email', last_utm_source: 'google' }, { setOnce: { initial_utm_source: 'youtube' }, set: { last_utm_source: 'google' } }]])
+        expect(affiliateSignup).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ externalUserId: 'u1' }))
+        expect(fbq).toHaveBeenCalledExactlyOnceWith('track', 'CompleteRegistration', expect.anything(), { eventID: 'reg_u1' })
+        expect(mocks.cookies.has('rr_signup_at')).toBe(true)
+        expect(mocks.cookies.has('rr_signup_intent')).toBe(false)
+    })
+
+    it('reports nothing for an account that only signs in', async () => {
+        await mount(signedUp(new Date()))
+        await authEvent('INITIAL_SESSION', 'u1')
+        expect(born()).toEqual([])
+    })
+
+    it('forgets the intent of an account born long ago', async () => {
+        mocks.cookies.set('rr_signup_intent', 'email')
+        await mount(INITIAL)
+        await authEvent('INITIAL_SESSION', 'u1')
+        expect(born()).toEqual([])
+        expect(mocks.cookies.has('rr_signup_intent')).toBe(false)
     })
 })

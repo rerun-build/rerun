@@ -1,7 +1,6 @@
 'use client'
 
-import { SIGNUP_INTENT_COOKIE } from '@rerun/analytics'
-import { getCookie, identifyPerson, track } from '@rerun/analytics/client'
+import { identifyPerson, track } from '@rerun/analytics/client'
 import { reportAdConversion } from '@rerun/contracts/browser'
 import { Logo } from '@rerun/ui/logo'
 import { useCheckout } from '@stripe/react-stripe-js/checkout'
@@ -17,28 +16,30 @@ import { StripeCheckoutProvider, StripePaymentFields, StripePaymentFieldsSkeleto
 import { CONSOLE_HOME, START_DONE_PATH, startWithoutTrialPath } from '@/ee/lib/organizations/console-routes'
 import { personProperties } from '@/lib/analytics'
 import { ClockIcon, InfoIcon, XIcon } from '@/lib/icons'
+import { isFreshSignup, useReportAccountCreated } from '@/supabase/session/useReportAccountCreated'
 
 import type { ConsoleResult } from '../types'
 import { DEFAULT_BRAND_COLOR } from './BrandLook'
 import type { StripeCharge } from './StartPayment'
 import { StartView, type StartLook, type StartValues } from './StartView'
 
-type StartScreenProps = { initial: StartValues; rootDomain: string | null; email: string | null; closeHref: string }
+type StartScreenProps = { initial: StartValues; rootDomain: string | null; email: string | null; closeHref: string; userId: string; signedUpAt: string | null }
 
-export function StartScreen(props: StartScreenProps) {
-    const { email } = props
+export function StartScreen({ userId, signedUpAt, ...view }: StartScreenProps) {
+    const { email } = view
     // The page has no session provider: it names the person itself, which merges the visitor of the
-    // landing into the account, under the email the payment is told by too. The intent cookie is
-    // only read, the console still needs it to report the account born.
+    // landing into the account, under the email the payment is told by too. It comes before the
+    // report of the account born, which lands on the person named here.
     useEffect(() => {
         if (email) identifyPerson(email, personProperties(email))
-        track('white_label_start_viewed', { account: getCookie(SIGNUP_INTENT_COOKIE) ? 'created' : 'signed_in' })
-    }, [email])
+        track('white_label_start_viewed', { account: isFreshSignup(signedUpAt) ? 'created' : 'signed_in' })
+    }, [email, signedUpAt])
+    useReportAccountCreated({ userId, email, signedUpAt, contentName: 'white_label' })
     const [session, setSession] = useState<PaymentSession | null>(null)
     const [loaded, setLoaded] = useState<LoadedPayment | null>(null)
     return (
         <StartView
-            {...props}
+            {...view}
             charge={loaded?.charge ?? null}
             payment={
                 session ? (

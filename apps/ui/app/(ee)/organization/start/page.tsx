@@ -13,6 +13,7 @@ import { organizationRootDomain } from '@/lib/brand/root-domain'
 import { getBrand } from '@/lib/brand/server'
 import { routes } from '@/lib/routes'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
+import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { ORGANIZATIONS_ENABLED } from '@rerun/cloud/organizations'
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -39,12 +40,16 @@ export default async function StartPage({ searchParams }: { searchParams: Promis
         redirect(`${routes.auth}?next=${encodeURIComponent(back)}`)
     }
 
-    const [owned, closeHref] = await Promise.all([ownedOrganization(createServiceRoleClient(), account.userId), startExitHref()])
+    const supabase = createServiceRoleClient()
+    const [owned, closeHref, signup] = await Promise.all([ownedOrganization(supabase, account.userId), startExitHref(), selectMaybeSingle(supabase, 'users', ['signed_up_at'] as const, { id: account.userId })])
+    if (signup.error) console.error('[organizations] the sign-up date of an account could not be read', account.userId, signup.error)
     if (owned) return <OwnedView name={owned.name} closeHref={closeHref} />
     return (
         <StartScreen
             initial={{ name: one(search.name).slice(0, 60), workspaces: Number(one(search.workspaces)) || DEFAULT_START_WORKSPACES, trial: one(search.trial) !== '0' }}
             rootDomain={organizationRootDomain()}
+            userId={account.userId}
+            signedUpAt={signup.data?.signed_up_at ?? null}
             email={account.email}
             closeHref={closeHref}
         />

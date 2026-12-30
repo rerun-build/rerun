@@ -2,7 +2,7 @@ import type Stripe from 'stripe'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { whiteLabelMonthlyCents } from '@rerun/contracts'
 
-import { CLIENT, NORDLYS, organizationRow, organizationWorld, OWNER, STRANGER, type OrganizationWorld } from '@/ee/test/organization-world'
+import { AGENCY_HOME, CLIENT, memberRow, NORDLYS, organizationRow, organizationWorld, OWNER, STRANGER, type OrganizationWorld } from '@/ee/test/organization-world'
 import type { FakeStripe } from '@/ee/test/stripe-fake'
 import { withServiceRole } from '@/test/service-role'
 import type { SupabaseCall, SupabaseResult } from '@/test/supabase-fake'
@@ -321,6 +321,45 @@ describe('the checkout', () => {
         await expect(signup.createOrganizationCheckout({ name: 'Studio Nova', workspaces: 12, trial: true, color: null, icon: null })).resolves.toMatchObject({ clientSecret: 'cs_new_secret' })
         expect(logged).toHaveBeenCalledWith(expect.stringContaining('not recorded'), STRANGER, { message: 'down' })
         logged.mockRestore()
+    })
+
+    describe('and where the account came from', () => {
+        const start = { name: 'Studio Nova', workspaces: 12, trial: true, color: null, icon: null }
+        const sent = () => mocks.stripe.checkout.sessions.create.mock.calls[0]![0]
+        const cameFrom = (attribution: unknown) => world.rows('workspaces').push({ id: 99, attribution })
+
+        it('tells it on the session and on the subscription', async () => {
+            cameFrom({ first: { utm_source: 'youtube', utm_content: 'video-1' }, last: { utm_source: 'google', gclid: 'g1' } })
+            await signup.createOrganizationCheckout(start)
+            const source = { first_utm_source: 'youtube', first_utm_content: 'video-1', last_utm_source: 'google', last_gclid: 'g1' }
+            expect(sent().metadata).toMatchObject({ kind: 'organization_subscription', ...source })
+            expect(sent().subscription_data.metadata).toMatchObject({ kind: 'organization_subscription', ...source })
+        })
+
+        it('tells the source of the account, not of the workspace it has open', async () => {
+            cameFrom({ first: { utm_source: 'youtube' }, last: { utm_source: 'youtube' } })
+            Object.assign(world.rows('workspaces').find(row => row.id === CLIENT)!, { attribution: { first: { utm_source: 'meta' }, last: { utm_source: 'meta' } } })
+            world.rows('workspace_members').push(memberRow(STRANGER, CLIENT), memberRow(STRANGER, AGENCY_HOME, { organization_staff: true, created_at: '2026-10-01T00:00:00.000Z' }))
+            world.rows('users').find(row => row.id === STRANGER)!.workspace_id = CLIENT
+            await signup.createOrganizationCheckout(start)
+            expect(sent().metadata).toMatchObject({ first_utm_source: 'youtube', last_utm_source: 'youtube' })
+        })
+
+        it('leaves no key for an account nothing is known about', async () => {
+            cameFrom(null)
+            await signup.createOrganizationCheckout(start)
+            expect(Object.keys(sent().metadata).filter(key => /^(first|last)_/.test(key))).toEqual([])
+        })
+
+        it('still opens the payment when it cannot be read', async () => {
+            world = organizationWorld({ organizations: [organizationRow()] }, table => (table === 'workspaces' ? { data: null, error: { message: 'down' } } : undefined))
+            for (const row of world.rows('users')) row.deleted_at ??= null
+            withServiceRole(world)
+            const logged = vi.spyOn(console, 'error').mockImplementation(() => {})
+            await expect(signup.createOrganizationCheckout(start)).resolves.toMatchObject({ clientSecret: 'cs_new_secret' })
+            expect(logged).toHaveBeenCalledWith(expect.stringContaining('source'), STRANGER, expect.anything())
+            logged.mockRestore()
+        })
     })
 
     it('hosts the icon picked under the account before Stripe, and carries it with the colour', async () => {
