@@ -16,8 +16,10 @@ import { answering, unanswered, type DemoBackend, type DemoRow } from '@/lib/dem
 import { randomUuid } from '@/lib/random-uuid'
 
 import { ADDON_ACTIONS } from './northwind-addons'
+import { BRAIN_ACTIONS, BRAIN_BOOT } from './northwind-brain'
 import { CARD_ACTIONS } from './northwind-card'
 import { SETTINGS_ACTIONS, SETTINGS_ROUTES } from './northwind-settings'
+import { SHARED_ACTIONS, SHARED_BOOT } from './northwind-shared'
 import { VAULT_ACTIONS, VAULT_BOOT, VAULT_ROUTES } from './northwind-vault'
 import { AGENTS, conversationOf, FOREMAN_GENERAL_ID, FOREMAN_ID, FOREMAN_ROW, FOREMAN_SESSIONS, GENERALS, SESSIONS, SPACE_IDS, SPACES, sessionsOf, type DemoMessage } from './northwind'
 
@@ -171,12 +173,13 @@ const AI_CONNECTIONS: BootParts['aiConnections'] = {
     boxRoutingOffered: false,
 }
 
-const BOOT: { [K in keyof BootParts]?: (id: string | null) => BootParts[K] } = {
+const BOOT: { [K in keyof BootParts]: (id: string | null) => BootParts[K] } = {
     ...VAULT_BOOT,
+    ...BRAIN_BOOT,
+    ...SHARED_BOOT,
     machineDisk: () => null,
     machineSaturation: () => null,
     machine: () => null,
-    brainProposals: () => 0,
     changelog: () => ({ entries: [], seenAt: null, side: 'app' }),
     mobileNudge: () => null,
     agentIdeas: () => null,
@@ -298,5 +301,7 @@ export const NORTHWIND_BACKEND: DemoBackend = {
         ...CARD_ACTIONS,
         ...SETTINGS_ACTIONS,
         ...VAULT_ACTIONS,
+        ...BRAIN_ACTIONS,
+        ...SHARED_ACTIONS,
     ],
 }

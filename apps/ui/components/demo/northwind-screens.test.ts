@@ -1,13 +1,58 @@
 import {
+    brainAccessDirectorySchema,
+    brainOverviewSchema,
+    brainPageResponseSchema,
+    brainProposalsListSchema,
     remoteComputerSettingsSchema,
     remoteFactsSchema,
     remoteJobSchema,
+    sharedFilesSchema,
+    sharedTablesSchema,
     vaultItemSummarySchema,
 } from '@rerun/contracts'
 import { describe, expect, it } from 'vitest'
 
 import { listAcademyGuidesAction } from '@/app/api/_actions/academy.actions'
+import { seedCompanyBrainAction } from '@/app/api/_actions/brain-seed.actions'
+import {
+    confirmBrainSectionsAction,
+    createBrainSkillAction,
+    decideBrainProposalAction,
+    deleteBrainPageAction,
+    deleteBrainSkillAction,
+    listBrainFileMetaAction,
+    listBrainSkillRevisionsAction,
+    listShareableSkillsAction,
+    readBrainPageAction,
+    readBrainRevisionAction,
+    readBrainSkillRevisionAction,
+    revertBrainPageAction,
+    revertBrainSkillAction,
+    saveBrainPageAction,
+    setBrainFilesMetaAction,
+    setBrainPageAccessAction,
+    setBrainPageMetaAction,
+    setBrainSkillAudienceAction,
+    setBrainSkillEditorsAction,
+    setBrainSkillJoinLockAction,
+    shareSkillToBrainAction,
+    updateBrainSkillAction,
+} from '@/app/api/_actions/brain.actions'
 import { requestConnectorAction } from '@/app/api/_actions/connector-requests.actions'
+import {
+    attachRowFileAction,
+    deleteTableViewAction,
+    listRowFilesAction,
+    listTableViewsAction,
+    readTableGroupsAction,
+    removeRowFileAction,
+    requestRowFileAction,
+    saveTableViewAction,
+    setRowFileStatusAction,
+    setTableViewWidthAction,
+    updateTableRowAction,
+} from '@/app/api/_actions/data-views.actions'
+import { getPublishedAction, getPublishedDataAction, listPageDomainsAction, listWorkspacePublishedAction, unpublishLinkAction, updatePublishedAccessAction, updatePublishedDataAction } from '@/app/api/_actions/publish.actions'
 import { computerJobsAction, listComputersAction, removeMcpLaunchAction, removeScreenGrantAction, stopComputerJobAction, unlinkComputerAction, updateComputerSettingsAction } from '@/app/api/_actions/remote-computers.actions'
 import { getCatalogServicesBySlugsAction } from '@/app/api/_actions/services.actions'
 import {
@@ -30,6 +75,8 @@ import {
     vaultCatalogAction,
     vaultEntryUsageAction,
 } from '@/app/api/_actions/vault.actions'
+import { deleteWorkspaceTableRowsAction, dropWorkspaceTableAction, listWorkspaceTablesAction, purgeWorkspaceTableAction, readWorkspaceTableRowsAction } from '@/app/api/_actions/workspace-db.actions'
+import { deleteWorkspaceFileAction, listWorkspaceFilesAction, readWorkspaceFileAction, renameWorkspaceFileAction, writeWorkspaceFileAction } from '@/app/api/_actions/workspace-file.actions'
 import type { BootParts } from '@/app/api/bootstrap/parts'
 
 import { NORTHWIND_BACKEND } from './northwind-backend'
@@ -60,12 +107,23 @@ function resultOf<T>(answer: { ok: true; result: T } | { ok: false }): T {
     return answer.result
 }
 
+async function overview() {
+    const read = brainOverviewSchema.parse(await bootPart('brainOverview'))
+    if (!read.available) throw new Error('the Brain of the demo is not available')
+    return read
+}
+
+async function detailOf(slug: string) {
+    return brainPageResponseSchema.parse(await bootPart('brainPage', slug))
+}
+
 const listingOf = async () => resultOf(await bootPart('vaultListing'))
 
 // What each screen of the workspace menu reads as it opens: a part the demo leaves out shows an error or
 // its skeleton for good (RER-1955).
 const SCREEN_PARTS = {
     'Vault & Apps': ['vaultListing', 'vaultPaidAccounts', 'vaultCatalog'],
+    Brain: ['brainOverview', 'brainProposalList', 'brainAccess', 'sharedTables', 'sharedFiles'],
 }
 
 describe('the screens of the Northwind workspace menu', () => {
@@ -219,5 +277,247 @@ describe('the computers of the demo', () => {
 
         await answerOf(unlinkComputerAction, busy.id)
         expect(await shown()).toBeUndefined()
+    })
+})
+
+describe('the Brain of the demo', () => {
+    it('opens every page it lists, and every page they link to', async () => {
+        const { pages } = await overview()
+        expect(pages.length).toBeGreaterThan(5)
+        const slugs = new Set(pages.map(page => page.slug))
+        for (const { slug } of pages) {
+            const { page, revisions } = await detailOf(slug)
+            expect(page.slug).toBe(slug)
+            expect([...page.links, ...page.backlinks.map(link => link.slug)].filter(link => !slugs.has(link)), slug).toEqual([])
+            expect(revisions[0]?.hash, slug).toBe(page.hash)
+            expect(await answerOf(readBrainPageAction, slug)).toEqual({ page, revisions })
+            for (const revision of revisions) expect(await answerOf(readBrainRevisionAction, slug, revision.id), slug).toMatchObject({ content: expect.any(String) })
+        }
+        expect(await bootPart('brainPage', 'no-such-page')).toBeNull()
+    })
+
+    it('counts the proposals it lists, each on a page that exists', async () => {
+        const { openProposals, pages } = await overview()
+        const { proposals } = brainProposalsListSchema.parse({ proposals: await bootPart('brainProposalList') })
+        expect(proposals.length).toBe(openProposals)
+        expect(await bootPart('brainProposals')).toBe(openProposals)
+        for (const proposal of proposals) {
+            const { page } = await detailOf(proposal.slug)
+            expect(pages.map(({ slug }) => slug)).toContain(proposal.slug)
+            expect(proposal.baseHash).toBe(page.hash)
+            expect(proposal.currentContent).toBe(page.content)
+            expect(await answerOf(decideBrainProposalAction, proposal.id, 'accept')).toMatchObject({ ok: true, proposal: { status: 'accepted' } })
+            expect((await detailOf(proposal.slug)).page.content).toBe(proposal.content)
+        }
+        expect((await overview()).openProposals).toBe(0)
+        expect(await bootPart('brainProposals')).toBe(0)
+        expect(await bootPart('brainProposalList')).toEqual([])
+    })
+
+    it('keeps what a visitor types in a page', async () => {
+        const input = { title: 'Pricing', type: 'note' as const, content: 'Typed by a visitor', sources: [], baseHash: null }
+        const slug = (await overview()).pages[0].slug
+        for (const saved of [await answerOf(saveBrainPageAction, slug, input), await answerOf(saveBrainPageAction, 'pricing', input)]) {
+            if (!saved.ok) throw new Error('refused')
+            expect(brainPageResponseSchema.parse(saved.detail).page).toMatchObject({ title: input.title, content: input.content })
+            expect(await answerOf(readBrainPageAction, saved.detail.page.slug)).toEqual(saved.detail)
+        }
+    })
+
+    it('keeps the tags, the Box and the readers of a page, one its visitor wrote included', async () => {
+        const { boxes, pages } = await overview()
+        const input = { title: 'Partners', type: 'note' as const, content: 'See [[brume|Brume]].', sources: [], baseHash: null }
+        await answerOf(saveBrainPageAction, 'partners', input, { spaceId: boxes[0].id })
+        expect((await detailOf('partners')).page).toMatchObject({ spaceId: boxes[0].id, links: ['brume'] })
+        expect((await detailOf('brume')).page.backlinks).toContainEqual({ slug: 'partners', title: 'Partners' })
+
+        const access = { members: [], boxes: [boxes[1].id], coworkers: [] }
+        for (const slug of [pages[1].slug, 'partners']) {
+            const filed = await answerOf(setBrainPageMetaAction, slug, { tags: ['new'], spaceId: boxes[1].id })
+            const shared = await answerOf(setBrainPageAccessAction, slug, access)
+            if (!filed.ok || !shared.ok) throw new Error('refused')
+            expect(filed.value.page).toMatchObject({ slug, tags: ['new'], spaceId: boxes[1].id })
+            expect(shared.value.page).toMatchObject({ slug, tags: ['new'], spaceId: boxes[1].id, access })
+            expect((await overview()).pages.find(page => page.slug === slug)).toMatchObject({ tags: ['new'], spaceId: boxes[1].id, access })
+        }
+
+        await answerOf(deleteBrainPageAction, 'partners')
+        expect((await overview()).pages.map(page => page.slug)).toEqual(expect.not.arrayContaining(['partners']))
+        expect(await bootPart('brainPage', 'partners')).toBeNull()
+    })
+
+    it('keeps the filing of every file when one is filed', async () => {
+        const before = (await overview()).files
+        const [first, second] = before.filter(file => file.kind === 'file')
+        await answerOf(setBrainFilesMetaAction, { paths: [first.path], tags: ['one'] })
+        const filed = await answerOf(setBrainFilesMetaAction, { paths: [second.path], tags: ['two'] })
+        if (!filed.ok) throw new Error('refused')
+        const expected = before.map(file => (file.path === first.path ? { ...file, tags: ['one'] } : file.path === second.path ? { ...file, tags: ['two'] } : file))
+        expect(filed.value).toEqual(expected)
+        expect((await overview()).files).toEqual(expected)
+        expect(await answerOf(listBrainFileMetaAction)).toEqual(expected)
+    })
+
+    it('keeps who uses a skill, who edits it and what it says', async () => {
+        const [{ slug }] = (await overview()).skills
+        const audience = { boxes: [], coworkers: ['any'] }
+        await answerOf(setBrainSkillAudienceAction, slug, audience)
+        await answerOf(setBrainSkillEditorsAction, slug, ['any'])
+        await answerOf(setBrainSkillJoinLockAction, slug, true)
+        const updated = await answerOf(updateBrainSkillAction, slug, { body: 'Do it.' })
+        const kept = { slug, audience, editors: ['any'], joinLocked: true, body: 'Do it.' }
+        expect(updated).toMatchObject({ ok: true, skill: kept })
+        expect((await overview()).skills.find(skill => skill.slug === slug)).toMatchObject(kept)
+
+        const text = { description: '', body: 'Do it.' }
+        await answerOf(createBrainSkillAction, { name: 'Write a brief', ...text })
+        await answerOf(createBrainSkillAction, { name: 'Review a brief', ...text })
+        const slugs = async () => (await overview()).skills.map(skill => skill.slug)
+        expect(await slugs()).toEqual(expect.arrayContaining(['write-a-brief', 'review-a-brief']))
+        await answerOf(deleteBrainSkillAction, 'write-a-brief')
+        expect(await slugs()).toEqual(expect.not.arrayContaining(['write-a-brief']))
+    })
+
+    it('answers every change of a page, of a file and of a skill', async () => {
+        const { pages, skills } = await overview()
+        const [{ slug }] = pages
+        const [skill] = skills
+        const text = { name: 'Skill', description: '', body: 'Do it.' }
+        const answers = [
+            await answerOf(setBrainPageMetaAction, slug, { tags: ['new'] }),
+            await answerOf(setBrainPageAccessAction, slug, null),
+            await answerOf(confirmBrainSectionsAction, slug, null),
+            await answerOf(revertBrainPageAction, slug, 'any'),
+            await answerOf(deleteBrainPageAction, 'no-such-page'),
+            await answerOf(setBrainFilesMetaAction, { paths: ['a.md'], tags: [] }),
+            await answerOf(seedCompanyBrainAction),
+            await answerOf(createBrainSkillAction, text),
+            await answerOf(updateBrainSkillAction, skill.slug, text),
+            await answerOf(setBrainSkillAudienceAction, skill.slug, null),
+            await answerOf(setBrainSkillEditorsAction, skill.slug, []),
+            await answerOf(setBrainSkillJoinLockAction, skill.slug, true),
+            await answerOf(revertBrainSkillAction, skill.slug, 'any'),
+            await answerOf(shareSkillToBrainAction, 'any', skill.slug),
+            await answerOf(deleteBrainSkillAction, 'no-such-skill'),
+        ]
+        expect(answers.filter(answer => !answer.ok)).toEqual([])
+        expect(await answerOf(listShareableSkillsAction)).toEqual([])
+        const revisions = await answerOf(listBrainSkillRevisionsAction, skill.slug)
+        expect(await answerOf(readBrainSkillRevisionAction, skill.slug, revisions![0].id)).not.toBeNull()
+    })
+
+    it('names the members a page can be shared with', async () => {
+        expect(brainAccessDirectorySchema.parse(await bootPart('brainAccess')).members.length).toBeGreaterThan(0)
+    })
+})
+
+describe('the shared folder and the database of the demo', () => {
+    it('opens every folder and every file, filed as the Brain says', async () => {
+        const filed = new Map((await overview()).files.map(file => [file.path, file.kind]))
+        const seen: string[] = []
+        const walk = async (dir: string) => {
+            const { entries } = sharedFilesSchema.parse(dir ? await answerOf(listWorkspaceFilesAction, dir) : await bootPart('sharedFiles'))
+            expect(entries.length, dir).toBeGreaterThan(0)
+            for (const entry of entries) {
+                const path = dir ? `${dir}/${entry.name}` : entry.name
+                seen.push(path)
+                if (entry.type === 'dir') await walk(path)
+                else expect((await answerOf(readWorkspaceFileAction, path)).content, path).not.toBe('')
+            }
+        }
+        await walk('')
+        expect(seen.sort()).toEqual([...filed.keys()].sort())
+        expect(await answerOf(listBrainFileMetaAction)).toHaveLength(filed.size)
+    })
+
+    it('answers every change of a file', async () => {
+        expect(await answerOf(writeWorkspaceFileAction, 'a.md', 'text', null)).toEqual({ success: true })
+        await answerOf(renameWorkspaceFileAction, 'a.md', 'b.md')
+        await answerOf(deleteWorkspaceFileAction, 'a.md')
+    })
+
+    it('reads the rows of every table it lists', async () => {
+        const read = await bootPart('sharedTables')
+        if (!read.success) throw new Error('refused')
+        expect(await answerOf(listWorkspaceTablesAction)).toEqual(read)
+        const { tables } = sharedTablesSchema.parse(read)
+        expect(tables.length).toBeGreaterThan(0)
+        for (const table of tables) {
+            const first = table.columns[0].name
+            const page = await answerOf(readWorkspaceTableRowsAction, table.name, { limit: 2, offset: 1, sort: first, dir: 'desc' })
+            expect(page).toMatchObject({ total: table.rows, columns: table.columns.map(column => column.name) })
+            expect(page!.rows).toHaveLength(2)
+            const value = page!.rows[0][first] as string
+            const found = await answerOf(readWorkspaceTableRowsAction, table.name, { limit: 50, offset: 0, where: [{ column: first, equals: value }] })
+            expect(found!.rows).toContainEqual(page!.rows[0])
+            expect(await answerOf(readWorkspaceTableRowsAction, table.name, { limit: 50, offset: 0, q: 'nothing matches this' })).toMatchObject({ rows: [], total: 0 })
+        }
+    })
+
+    it('keeps each view of a table, whatever the width of its columns', async () => {
+        const shared = { kind: 'shared' as const }
+        const saved = async (name: string) => {
+            const answer = await answerOf(saveTableViewAction, shared, 'leads', { name, layout: 'board', groupBy: 'stage' })
+            if (!answer.success) throw new Error('refused')
+            return answer.view
+        }
+        const views = [await saved('By stage'), await saved('Pipeline')]
+        const listed = async (table: string) => {
+            const answer = await answerOf(listTableViewsAction, shared, table)
+            if (!answer.success) throw new Error('refused')
+            return answer.views
+        }
+        expect(await listed('leads')).toEqual(views)
+        expect(new Set(views.map(view => view.id)).size).toBe(2)
+        expect(await listed('invoices')).toEqual([])
+
+        const [{ id }] = views
+        await answerOf(setTableViewWidthAction, shared, 'leads', id, 'company', 120)
+        expect(await answerOf(setTableViewWidthAction, shared, 'leads', id, 'value', 80)).toEqual({ success: true, view: { ...views[0], widths: { company: 120, value: 80 } } })
+        await answerOf(setTableViewWidthAction, shared, 'leads', id, 'company', null)
+        expect((await listed('leads'))[0].widths).toEqual({ value: 80 })
+        await answerOf(saveTableViewAction, shared, 'leads', { name: 'Renamed', layout: 'list' }, id)
+        expect((await listed('leads')).map(view => view.name)).toEqual(['Renamed', 'Pipeline'])
+
+        for (const view of views) await answerOf(deleteTableViewAction, shared, 'leads', view.id)
+        expect(await listed('leads')).toEqual([])
+    })
+
+    it('answers every change of a table', async () => {
+        const shared = { kind: 'shared' as const }
+        const view = { name: 'By owner', layout: 'table' as const }
+        const upload = { path: 'a.md', name: 'a.md', size: 1, mime: 'text/markdown' }
+        const answers = [
+            await answerOf(listTableViewsAction, shared, 'leads'),
+            await answerOf(saveTableViewAction, shared, 'leads', view, 'view'),
+            await answerOf(setTableViewWidthAction, shared, 'leads', 'view', 'company', 120),
+            await answerOf(deleteTableViewAction, shared, 'leads', 'view'),
+            await answerOf(readTableGroupsAction, shared, 'leads', { groupBy: 'stage' }),
+            await answerOf(updateTableRowAction, shared, 'leads', 1, { stage: 'Won' }),
+            await answerOf(listRowFilesAction, shared, 'leads', 1),
+            await answerOf(requestRowFileAction, shared, 'leads', 1, 'Contract'),
+            await answerOf(attachRowFileAction, shared, 'leads', 1, upload),
+            await answerOf(setRowFileStatusAction, shared, 'leads', 'file', 'verified'),
+            await answerOf(removeRowFileAction, shared, 'leads', 'file'),
+        ]
+        expect(answers.filter(answer => !answer.success)).toEqual([])
+        const changes = [await answerOf(deleteWorkspaceTableRowsAction, 'leads', [1]), await answerOf(dropWorkspaceTableAction, 'leads'), await answerOf(purgeWorkspaceTableAction, 'leads')]
+        expect(changes.filter(change => !change.success)).toEqual([])
+    })
+
+    it('opens the share settings of every published page', async () => {
+        const files = await answerOf(listWorkspacePublishedAction)
+        expect(files.length).toBeGreaterThan(0)
+        for (const file of files) {
+            expect(await answerOf(getPublishedAction, file.slug)).toEqual(file)
+            const answers = [
+                await answerOf(getPublishedDataAction, file.slug),
+                await answerOf(updatePublishedDataAction, file.slug, []),
+                await answerOf(updatePublishedAccessAction, file.slug, { access: 'workspace' }),
+                await answerOf(unpublishLinkAction, file.slug),
+            ]
+            expect(answers.filter(answer => !answer.ok)).toEqual([])
+        }
+        expect(await answerOf(listPageDomainsAction)).toMatchObject({ ok: true, available: false })
     })
 })
