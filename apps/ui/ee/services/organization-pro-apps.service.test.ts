@@ -1,4 +1,4 @@
-import { whiteLabelMonthlyCents } from '@rerun/contracts'
+import { whiteLabelMonthlyCents, whiteLabelStripeTiers } from '@rerun/contracts'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { CLIENT, NORDLYS, organizationContext, organizationRow, organizationWorld, workspaceRow, type OrganizationWorld } from '@/ee/test/organization-world'
@@ -14,13 +14,16 @@ const { resyncOrganizationItems } = await import('./organization-items.service')
 const OTHER = 21
 const REQUEST = '00000000-0000-4000-8000-0000000f0001'
 
+const SEAT_PRICE = 'price_white_label'
+const priceOf = (id: string) => (id === SEAT_PRICE ? { id, billing_scheme: 'tiered', tiers: whiteLabelStripeTiers() } : { id })
+
 let world: OrganizationWorld
 
 function subscription(items: { id: string; price: string; quantity: number }[], fields: Record<string, unknown> = {}) {
-    return { id: 'sub_org', status: 'active', pending_update: null, items: { data: items.map(item => ({ id: item.id, price: { id: item.price }, quantity: item.quantity, metadata: {} })) }, ...fields }
+    return { id: 'sub_org', status: 'active', pending_update: null, items: { data: items.map(item => ({ id: item.id, price: priceOf(item.price), quantity: item.quantity, metadata: {} })) }, ...fields }
 }
 
-const SEATS = { id: 'si_seats', price: 'price_white_label', quantity: 3 }
+const SEATS = { id: 'si_seats', price: SEAT_PRICE, quantity: 3 }
 
 function onStripe(fields: Record<string, unknown> = {}) {
     world.rows('organizations').splice(0, 1, organizationRow({ billing: 'stripe', stripe_subscription_id: 'sub_org', stripe_customer_id: 'cus_org', subscription_status: 'active' }))
@@ -40,7 +43,7 @@ const slotsOf = (workspaceId: number) => Object.fromEntries(world.rows('workspac
 
 beforeEach(() => {
     vi.clearAllMocks()
-    process.env.STRIPE_PRICE_WHITE_LABEL_MONTHLY = 'price_white_label'
+    process.env.STRIPE_PRICE_WHITE_LABEL_MONTHLY = SEAT_PRICE
     world = organizationWorld({ workspaces: [workspaceRow(CLIENT), workspaceRow(OTHER)], workspace_apps: [], app_connections: [] })
 })
 

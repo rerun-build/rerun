@@ -48,7 +48,7 @@ async function pickEffort(model: string, level: string) {
 }
 
 // The module-level connections store is re-imported with the picker, so every test reads its own list.
-describe('NewAgentModelPicker', { timeout: 20_000 }, () => {
+describe('NewAgentModelPicker', () => {
     beforeEach(() => {
         vi.resetModules()
         picked = []

@@ -15,6 +15,7 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock('@/app/api/_services/remote-computers.service', () => ({ revokeMemberComputers: mocks.revokeMemberComputers }))
 vi.mock('@/app/api/_services/health-data.service', () => ({ forgetMemberHealthData: mocks.forgetMemberHealthData }))
+vi.mock('@rerun/cloud/billing', async importOriginal => ({ ...(await importOriginal<object>()), isStoreBilled: (await import('@/ee/lib/billing/ownership')).isStoreBilled }))
 vi.mock('@rerun/cloud/organizations.server', () => ({ leaveOrganizations: mocks.leaveOrganizations }))
 vi.mock('@rerun/cloud/account', () => ({ subscriptionStillCharges: mocks.subscriptionStillCharges, stopWorkspaceCharges: mocks.stopWorkspaceCharges, uninstallWorkspaceApps: mocks.uninstallWorkspaceApps }))
 

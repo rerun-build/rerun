@@ -10,6 +10,7 @@ vi.mock('@rerun/cloud/billing', async importOriginal => ({
         return billing.enabled
     },
 }))
+vi.mock('@rerun/cloud/billing.server', async importOriginal => ({ ...(await importOriginal<object>()), storeWebCheckoutUrl: (await import('@/ee/services/store-billing/web-checkout')).storeWebCheckoutUrl }))
 vi.mock('@/app/api/_auth/permissions', async importOriginal => ({
     ...(await importOriginal<typeof import('@/app/api/_auth/permissions')>()),
     requirePermission: async () => ({ userId: 'user-1', authUser: { id: 'user-1' }, workspace: workspace.current, role: 'admin', supabase: {} }),

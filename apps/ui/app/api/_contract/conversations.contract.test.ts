@@ -37,8 +37,7 @@ describe('a conversation in the mobile app', () => {
                 { type: 'text', text: 'Boulangerie Saint-Louis is not in your list yet.' },
                 { type: 'tool-suggest_replies', toolCallId: 'call-replies', toolName: 'suggest_replies', state: 'input-available', input: { replies: ['Find 20 more', 'Add it to the sheet'] } },
             ])
-            // The first test of the file loads the route and every service behind it, cold: ~4.5 s on CI.
-        }, 20_000)
+        })
 
         it('answers 404 for a conversation of another workspace', async () => {
             const { GET } = await import('@/app/api/v1/conversations/[id]/messages/route')
@@ -79,7 +78,7 @@ describe('a conversation in the mobile app', () => {
             expect(page.messages.map(message => message.id)).toEqual(['engine-msg-u1', 'engine-msg-a1', 'engine-msg-a2'])
             expect(page).toMatchObject({ olderCursor: null, from: null })
             expect(res.headers.get(TRANSCRIPT_UPDATED_AT_HEADER)).toBe('2026-11-19T08:40:00.000Z')
-        }, 20_000)
+        })
 
         it('carries what the context gauge reads: the last finished run and what every run spent', async () => {
             engine.listRuns.mockResolvedValue([run({ id: 'run-1', status: 'done', totalTokens: 9_000, usageJson: JSON.stringify({ totalTokens: 9_000, context: { usedTokens: 41_000, maxTokens: 400_000 } }) }), run({ id: 'run-2', status: 'error', totalTokens: 1_000, startedAt: '2026-11-19T08:38:00.000Z' })])

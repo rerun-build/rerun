@@ -2,7 +2,7 @@
 import { act, createElement } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { CLAUDE_DEFAULT, connection, modelContext, FOLLOWS_CLAUDE, view, settle, skipAnimations, renderInto, mount, unmount, openPicker, pickModel, carried, REIMPORT_TIMEOUT } from './ModelSelector.harness'
+import { CLAUDE_DEFAULT, connection, modelContext, FOLLOWS_CLAUDE, view, settle, skipAnimations, renderInto, mount, unmount, openPicker, pickModel, carried } from './ModelSelector.harness'
 
 const mocks = await vi.hoisted(async () => (await import('./ModelSelector.harness')).createModelSelectorMocks())
 
@@ -17,7 +17,7 @@ vi.mock('@/stores/board.store', async () => (await import('./ModelSelector.harne
 
 // A model picked in the chat is the coworker's, in every conversation and on every device (RER-624):
 // the pill confirms it, and a save the engine refuses puts the coworker back.
-describe("ModelSelector picks the coworker's model", REIMPORT_TIMEOUT, () => {
+describe("ModelSelector picks the coworker's model", () => {
     const PINNED_SONNET = modelContext({ connectionId: 'claude-1', model: 'claude-sonnet-5-5', resolvedConnectionId: 'claude-1', resolvedModel: 'claude-sonnet-5-5' })
     const PINNED_OPUS = modelContext({ connectionId: 'claude-1', model: 'claude-opus-5-5', resolvedConnectionId: 'claude-1', resolvedModel: 'claude-opus-5-5' })
     const pill = () => view().querySelector('button')!
@@ -138,7 +138,7 @@ describe("ModelSelector picks the coworker's model", REIMPORT_TIMEOUT, () => {
 
 // The session of a new chat comes with the answer to its first message, or for General through the
 // hub's realtime channel first. A pick made before it is the coworker's model all the same.
-describe('ModelSelector when a new chat opens its session', REIMPORT_TIMEOUT, () => {
+describe('ModelSelector when a new chat opens its session', () => {
     const DEAD_PIN = modelContext({ connectionId: 'gone', model: 'gpt-6-astra', resolvedConnectionId: 'gone', resolvedModel: 'gpt-6-astra' })
     const pill = () => view().querySelector('button')!.textContent
 

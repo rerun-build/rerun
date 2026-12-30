@@ -102,7 +102,7 @@ async function pickBox(name: string) {
     await settle()
 }
 
-describe('NewCoworkerDialog', { timeout: 20_000 }, () => {
+describe('NewCoworkerDialog', () => {
     it('asks everything on one page and creates only on Create', async () => {
         const created = await mount()
         expect(button('Create')!.disabled).toBe(true)

@@ -276,6 +276,6 @@ describe('what a managed workspace installs', () => {
     it('waits while the workspace is paused, with no plan to start', async () => {
         mocks.workspace = { ...MANAGED, subscription_status: 'canceled' }
         expect(await ctaOf(() => useTemplateCta(template, () => {}))).toMatchObject({ gate: 'blocked', disabledReason: 'This workspace is paused. Contact Nordlys.' })
-        expect(await ctaOf(() => useAgentShareCta('token', { agent: { name: 'Otto' } } as never, () => {}))).toMatchObject({ gate: 'place', disabledReason: 'This workspace is paused. Contact Nordlys.', steps: [] })
+        expect(await ctaOf(() => useAgentShareCta('token', { coworkers: [{ agent: { name: 'Otto' } }] } as never, () => {}))).toMatchObject({ gate: 'place', disabledReason: 'This workspace is paused. Contact Nordlys.', steps: [] })
     })
 })

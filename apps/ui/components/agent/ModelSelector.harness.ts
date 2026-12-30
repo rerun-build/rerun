@@ -125,7 +125,3 @@ export async function carried(agentId: string, conversationId?: string) {
     const { readAgentModel } = await import('@/hooks/useAgentModel')
     return readAgentModel(agentId, conversationId)
 }
-
-// Each test imports ModelSelector afresh after vi.resetModules(), its whole module graph with it: on a
-// loaded machine that alone can pass vitest's default 5 s.
-export const REIMPORT_TIMEOUT = { timeout: 20_000 }

@@ -42,6 +42,10 @@ export default defineConfig({
         ],
     },
     test: {
+        // The first test of a file also loads the code it runs, seconds on a busy machine. A test that measures a
+        // duration does it itself.
+        testTimeout: 30_000,
+        hookTimeout: 30_000,
         setupFiles: ['test/setup-env.ts', 'test/intl.ts', 'test/workspace-features.ts', 'test/boot-parts.ts'],
         // The tests of Rerun Cloud's side run with the app's, against the same aliases and setup.
         include: ['**/*.test.?(c|m)[jt]s?(x)', `${I18N_SCRIPTS}/**/*.test.mjs`, `${MOBILE_CONTRACT_SCRIPTS}/**/*.test.mjs`, `${AUDIT_WEEKLY_SCRIPTS}/**/*.test.mjs`, `${HYGIENE_DIFF_SCRIPTS}/**/*.test.mjs`, `${LINT_SCRIPTS}/**/*.test.mjs`, `${INSTALL_SCRIPTS}/**/*.test.mjs`, `${ANALYTICS_SOURCE}/**/*.test.ts`, `${CONTRACTS_SOURCE}/**/*.test.ts`, `${KIT_SOURCE}/**/*.test.ts`, ...(HAS_CLOUD ? [`${CLOUD_SOURCE}/**/*.test.?(c|m)[jt]s?(x)`, `${ADMIN_APP}/{app,lib}/**/*.test.?(c|m)[jt]s?(x)`, `${LANDING_APP}/{app,lib}/**/*.test.?(c|m)[jt]s?(x)`] : [])],

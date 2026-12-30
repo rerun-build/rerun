@@ -156,8 +156,7 @@ describe('the team of an organization is in no list', () => {
         const shown = JSON.stringify([answered, state.heard, written])
         expect(shown, 'the member is there').toMatch(new RegExp(`${MEMBER}|${EMAILS[MEMBER]}`))
         expect(shown, 'the staff is not').not.toMatch(new RegExp(`${STAFF}|${EMAILS[STAFF]}`))
-        // The first list imports the services cold, past the default 5 s on a loaded machine.
-    }, 30_000)
+    })
 })
 
 describe('what counts people leaves them out', () => {

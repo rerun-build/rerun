@@ -2,7 +2,7 @@
 import { act } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { CLAUDE_DEFAULT, FOLLOWS_CLAUDE, settle, mount, unmount, openPicker, REIMPORT_TIMEOUT } from './ModelSelector.harness'
+import { CLAUDE_DEFAULT, FOLLOWS_CLAUDE, settle, mount, unmount, openPicker } from './ModelSelector.harness'
 
 const mocks = await vi.hoisted(async () => (await import('./ModelSelector.harness')).createModelSelectorMocks())
 
@@ -17,7 +17,7 @@ vi.mock('@/stores/board.store', async () => (await import('./ModelSelector.harne
 
 // RER-763: the models a person pins sit in a section of their own at the top of the list, whatever
 // their provider, and are saved on their membership so the mobile app reads the same list.
-describe('ModelSelector pins', REIMPORT_TIMEOUT, () => {
+describe('ModelSelector pins', () => {
     const OPUS = { connectionId: 'claude-1', model: 'claude-opus-5-5' }
     const SONNET = { connectionId: 'claude-1', model: 'claude-sonnet-5-5' }
 

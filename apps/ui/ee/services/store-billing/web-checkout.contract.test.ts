@@ -12,6 +12,7 @@ const state = vi.hoisted(() => ({ db: null as FakeSupabase | null, ctx: null as 
 
 vi.mock('@/app/api/_auth/ownership', async importOriginal => (await import('@/test/mobile-contract')).ownershipMock(state, importOriginal))
 vi.mock('@rerun/cloud/billing', async importOriginal => ({ ...(await importOriginal<typeof import('@rerun/cloud/billing')>()), BILLING_ENABLED: true }))
+vi.mock('@rerun/cloud/billing.server', async importOriginal => ({ ...(await importOriginal<object>()), storeWebCheckoutUrl: (await import('@/ee/services/store-billing/web-checkout')).storeWebCheckoutUrl }))
 
 const US = { [STOREFRONT_HEADER]: 'USA' }
 

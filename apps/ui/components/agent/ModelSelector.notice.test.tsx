@@ -2,7 +2,7 @@
 import { act } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { CLAUDE_DEFAULT, modelContext, FOLLOWS_CLAUDE, view, settle, mount, unmount, openPicker, pickModel, carried, REIMPORT_TIMEOUT } from './ModelSelector.harness'
+import { CLAUDE_DEFAULT, modelContext, FOLLOWS_CLAUDE, view, settle, mount, unmount, openPicker, pickModel, carried } from './ModelSelector.harness'
 
 const mocks = await vi.hoisted(async () => (await import('./ModelSelector.harness')).createModelSelectorMocks())
 
@@ -17,7 +17,7 @@ vi.mock('@/stores/board.store', async () => (await import('./ModelSelector.harne
 
 // The usage limit notice opens the picker so the stopped turn goes on with the model picked there.
 // Any other way of changing the model must not send a turn the user never asked for.
-describe('ModelSelector opened by a notice', REIMPORT_TIMEOUT, () => {
+describe('ModelSelector opened by a notice', () => {
     beforeEach(() => {
         vi.resetModules()
         localStorage.clear()
@@ -91,7 +91,7 @@ describe('ModelSelector opened by a notice', REIMPORT_TIMEOUT, () => {
 
 // The settings icon of a model row opens the Reasoning submenu; a level picked there picks the row
 // with it. A model that takes no effort (the Rerun tiers) has no icon at all.
-describe('ModelSelector reasoning effort', REIMPORT_TIMEOUT, () => {
+describe('ModelSelector reasoning effort', () => {
     beforeEach(() => {
         vi.resetModules()
         localStorage.clear()
@@ -186,7 +186,7 @@ describe('ModelSelector reasoning effort', REIMPORT_TIMEOUT, () => {
 
 // A lifetime plan carries no Rerun credit: its Rerun models stay in sight, greyed with the reason,
 // instead of running into a refusal that says the credit ran out (RER-498).
-describe('ModelSelector on a plan without Rerun credit', REIMPORT_TIMEOUT, () => {
+describe('ModelSelector on a plan without Rerun credit', () => {
     const rerunRows = () => [...document.querySelectorAll<HTMLElement>('[role="option"]')].filter(item => /rerun/i.test(item.getAttribute('data-value') ?? ''))
 
     beforeEach(() => {

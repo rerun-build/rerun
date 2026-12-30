@@ -20,6 +20,8 @@ const shared = {
 }
 
 module.exports = {
+    // The first test of a file also loads the code it runs, seconds on a busy machine.
+    "testTimeout": 30_000,
     "projects": [
         { ...shared, "displayName": "ios", "preset": "jest-expo/ios" },
         { ...shared, "displayName": "android", "preset": "jest-expo/android" }

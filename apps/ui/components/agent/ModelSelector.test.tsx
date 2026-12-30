@@ -2,7 +2,7 @@
 import { createElement } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { connection, CLAUDE_DEFAULT, modelContext, FAILED_READ, FOLLOWS_CLAUDE, settle, skipAnimations, renderInto, mount, unmount, openPicker, carried, REIMPORT_TIMEOUT } from './ModelSelector.harness'
+import { connection, CLAUDE_DEFAULT, modelContext, FAILED_READ, FOLLOWS_CLAUDE, settle, skipAnimations, renderInto, mount, unmount, openPicker, carried } from './ModelSelector.harness'
 
 // The picker writes the model the conversation sends with its messages. One it writes on its own pins
 // the conversation: a workspace running on Claude ended up spending its Rerun credit, and being told
@@ -19,7 +19,7 @@ vi.mock('@rerun/cloud/billing', async () => (await import('./ModelSelector.harne
 vi.mock('@/hooks/useBoxAccess', async () => (await import('./ModelSelector.harness')).boxAccessMock(mocks))
 vi.mock('@/stores/board.store', async () => (await import('./ModelSelector.harness')).boardStoreMock(mocks))
 
-describe('ModelSelector override', REIMPORT_TIMEOUT, () => {
+describe('ModelSelector override', () => {
     beforeEach(() => {
         vi.resetModules()
         localStorage.clear()
@@ -84,7 +84,7 @@ describe('ModelSelector override', REIMPORT_TIMEOUT, () => {
 })
 
 // What a coworker runs is managed through its Box: someone who only uses it sees every row greyed.
-describe('ModelSelector rights', REIMPORT_TIMEOUT, () => {
+describe('ModelSelector rights', () => {
     const modelRows = () => [...document.querySelectorAll<HTMLElement>('[role="option"]')].filter(item => /Sonnet 5.5|Opus 5.5|Workspace default/.test(item.textContent ?? ''))
 
     beforeEach(() => {

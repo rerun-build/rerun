@@ -1,5 +1,5 @@
 import type { MachineReading } from '@rerun/contracts'
-import { INCLUDED_MACHINE_SIZE, whiteLabelMonthlyCents } from '@rerun/contracts'
+import { INCLUDED_MACHINE_SIZE, whiteLabelMonthlyCents, whiteLabelStripeTiers } from '@rerun/contracts'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { CLIENT, NORDLYS, organizationContext, organizationRow, organizationWorld, workspaceRow, type OrganizationWorld } from '@/ee/test/organization-world'
@@ -27,11 +27,14 @@ let world: OrganizationWorld
 
 type Item = { id: string; price: string; quantity: number; kind?: string }
 
+const SEAT_PRICE = 'price_white_label'
+const priceOf = (id: string) => (id === SEAT_PRICE ? { id, billing_scheme: 'tiered', tiers: whiteLabelStripeTiers() } : { id })
+
 function subscription(items: Item[], fields: Record<string, unknown> = {}) {
-    return { id: 'sub_org', status: 'active', pending_update: null, items: { data: items.map(item => ({ id: item.id, price: { id: item.price }, quantity: item.quantity, metadata: item.kind ? { kind: item.kind } : {} })) }, ...fields }
+    return { id: 'sub_org', status: 'active', pending_update: null, items: { data: items.map(item => ({ id: item.id, price: priceOf(item.price), quantity: item.quantity, metadata: item.kind ? { kind: item.kind } : {} })) }, ...fields }
 }
 
-const SEATS: Item = { id: 'si_seats', price: 'price_white_label', quantity: 3 }
+const SEATS: Item = { id: 'si_seats', price: SEAT_PRICE, quantity: 3 }
 
 function onStripe(items: Item[] = [SEATS], fields: Record<string, unknown> = {}) {
     world.rows('organizations').splice(0, 1, organizationRow({ billing: 'stripe', stripe_subscription_id: 'sub_org', stripe_customer_id: 'cus_org', subscription_status: 'active' }))
@@ -44,7 +47,7 @@ const running = (size: MachineReading['size'], diskGib: number, usedDiskGib: num
 
 beforeEach(() => {
     vi.clearAllMocks()
-    process.env.STRIPE_PRICE_WHITE_LABEL_MONTHLY = 'price_white_label'
+    process.env.STRIPE_PRICE_WHITE_LABEL_MONTHLY = SEAT_PRICE
     world = withServiceRole(organizationWorld({ workspaces: [workspaceRow(CLIENT), workspaceRow(OTHER, { machine_size: 'medium' })], workspace_apps: [] }))
 })
 
