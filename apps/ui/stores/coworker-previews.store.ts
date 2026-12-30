@@ -3,6 +3,7 @@ import { create } from 'zustand'
 import type { Database } from '@/app/api/database.types'
 import type { SessionStatus } from '@/lib/board/types'
 import { createClient } from '@/supabase/client'
+import { selectMany } from '@/supabase/supabase-helpers'
 
 type SessionRow = Database['public']['Tables']['sessions']['Row']
 
@@ -42,6 +43,11 @@ const isNewer = (candidate: CoworkerPreview, current: CoworkerPreview | undefine
 
 const sameIds = (a: readonly string[], b: readonly string[]) => a.length === b.length && a.every((id, index) => id === b[index])
 
+async function readAgentIds(workspaceId: number): Promise<string[]> {
+    const { data } = await selectMany(createClient(), 'agents', ['id'] as const, { workspace_id: workspaceId })
+    return (data ?? []).map(agent => agent.id).sort()
+}
+
 export const useCoworkerPreviewsStore = create<CoworkerPreviewsState>((set, get) => ({
     workspaceId: null,
     byAgent: {},
@@ -54,9 +60,11 @@ export const useCoworkerPreviewsStore = create<CoworkerPreviewsState>((set, get)
         const { data, error } = await createClient().rpc('coworker_previews', { p_workspace_id: workspaceId })
         // Another workspace was opened while this one was read.
         if (get().workspaceId !== workspaceId) return
-        // A failed read keeps what was there, and the list shows its coworkers without their line.
+        // A failed read keeps what was there, and the list shows its coworkers without their line. Their
+        // sessions are followed all the same: the one channel of the tab names the coworkers listed here.
         if (error || !data) {
-            set({ loaded: true })
+            const agentIds = get().agentIds.length > 0 ? get().agentIds : await readAgentIds(workspaceId)
+            if (get().workspaceId === workspaceId) set({ agentIds, loaded: true })
             return
         }
         set(state => {

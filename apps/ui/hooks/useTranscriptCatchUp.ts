@@ -2,8 +2,8 @@
 
 import { useCallback, useEffect, useRef } from 'react'
 
+import { useSessionRows } from '@/hooks/useSessionRows'
 import { endsOnUnansweredCall, historyCovers, historyExtendsLastTurn, needsReconcile, userTurns } from '@/lib/chat/transcript-reconcile'
-import { useRealtimeSubscription } from '@/supabase/useRealtimeSubscription'
 
 type MessageLike = Parameters<typeof historyCovers>[0][number]
 
@@ -15,7 +15,7 @@ type CatchUpSource<M extends MessageLike> = {
     fetchMessages: () => Promise<unknown[]>
     setMessages: (messages: M[]) => void
     // The row a run updates when it starts and ends in that conversation.
-    row: { table: 'sessions'; id: string | null | undefined; channelId: string; enabled: boolean }
+    row: { id: string | null | undefined; enabled: boolean }
 }
 
 /**
@@ -90,22 +90,29 @@ export function useTranscriptCatchUp<M extends MessageLike>(source: CatchUpSourc
         if (missed || needsReconcile(source.messages)) void catchUp(false)
     }, [source.idle, source.messages, catchUp])
 
-    const { table, id, channelId, enabled } = source.row
-    // The conversation was read when it opened, so the first join of its channel brings nothing new.
-    // Joining it again, once the chat comes back on screen, does: nothing listened in between.
-    const joinedFor = useRef<string | null>(null)
-    useRealtimeSubscription(table, {
-        channelId,
-        enabled: enabled && !!id,
-        filter: { column: 'id', value: id ?? '' },
+    const resync = useCallback(() => {
+        if (!live.current.idle) missedResync.current = true
+        void catchUp(false)
+    }, [catchUp])
+
+    const { id, enabled } = source.row
+    const listening = enabled && !!id
+    // The conversation was read when it opened. Once the chat comes back on screen it is read again:
+    // nothing listened in between.
+    const wasListening = useRef(false)
+    const listenedTo = useRef<string | null>(null)
+    useEffect(() => {
+        const cameBack = listening && !wasListening.current && listenedTo.current === id
+        wasListening.current = listening
+        if (listening) listenedTo.current = id
+        if (cameBack) resync()
+    }, [listening, id, resync])
+
+    useSessionRows({
+        match: { id: id ?? '' },
+        enabled: listening,
         onUpdate: () => void catchUp(true),
-        onResync: () => {
-            if (joinedFor.current !== id) {
-                joinedFor.current = id ?? null
-                return
-            }
-            if (!live.current.idle) missedResync.current = true
-            void catchUp(false)
-        },
+        onResync: resync,
+        resyncOnFirstJoin: false,
     })
 }

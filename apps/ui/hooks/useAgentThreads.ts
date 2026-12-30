@@ -32,8 +32,8 @@ function withOlderPage(held: readonly ThreadRow[], page: ThreadPage): ThreadRow[
 
 /**
  * The threads General hangs under its messages, a page at a time from the newest, like its turns.
- * `refresh` reads the newest page again, debounced: the panel calls it from the one realtime channel
- * it already holds on the coworker's sessions (a new thread, a title, an outcome), and `patch` puts
+ * `refresh` reads the newest page again, debounced: the panel calls it as the coworker's sessions
+ * move (`useSessionRows`: a new thread, a title, an outcome), and `patch` puts
  * the change of a thread read further back on screen without reading its page again. What runs right
  * now comes from the board's live statuses, like the dots of the tabs. Nothing is read while `enabled`
  * is false (a column folded away).

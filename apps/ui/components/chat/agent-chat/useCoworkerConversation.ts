@@ -167,7 +167,7 @@ export function useCoworkerConversation({ uid, active, agentId, sessionId, sessi
                 },
             }
         },
-        catchUp: { channelId: `session-transcript-${uid}`, enabled: active },
+        catchUp: active,
         // Scrolling up unsticks the conversation for good, so speaking up has to re-arm the follow:
         // otherwise the message just sent, and the answer streaming under it, land off-screen.
         onSent: () => {

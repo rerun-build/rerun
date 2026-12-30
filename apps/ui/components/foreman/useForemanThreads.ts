@@ -5,9 +5,9 @@ import { useEffect, useMemo, useRef } from 'react'
 
 import { useAgentThreads } from '@/hooks/useAgentThreads'
 import { useGeneralWindow } from '@/hooks/useGeneralWindow'
+import { useSessionRows } from '@/hooks/useSessionRows'
 import { isThread, useForemanThreadsStore, useHiddenThreadIds, type Thread } from '@/stores/foreman-threads.store'
 import { useSession } from '@/supabase/session/SessionProvider'
-import { useRealtimeSubscription } from '@/supabase/useRealtimeSubscription'
 
 // A thread drawn with the parts of a coworker's: nobody else opens a conversation of the foreman, and
 // none of them is a routine's run.
@@ -102,7 +102,7 @@ export function useForemanGeneralWindow(messages: readonly TimedMessage[], messa
 /**
  * Reads the list while a part of the screen shows it, then again, debounced, on every change of this
  * person's conversations: a thread that opens, starts working, waits on an answer, gets its title or
- * goes. Mounted once per tab: one channel and one read, however many places show the list.
+ * goes. Mounted once per tab: one read, however many places show the list.
  */
 export function useForemanThreadsSync() {
     const { user, workspace } = useSession()
@@ -115,16 +115,14 @@ export function useForemanThreadsSync() {
         if (enabled && owner) useForemanThreadsStore.getState().open(owner)
     }, [enabled, owner])
 
-    useRealtimeSubscription('sessions', {
-        channelId: `foreman-conversations-${user?.id ?? 'none'}`,
+    useSessionRows({
         enabled,
-        filter: { column: 'owner_user_id', value: user?.id ?? '' },
+        match: { owner_user_id: user?.id ?? '' },
         onInsert: refresh,
         onUpdate: refresh,
-        // A DELETE reaches every tab of every workspace, unfiltered and carrying only its id (RER-796).
         onDelete: row => useForemanThreadsStore.getState().forget(row.id),
         onResync: refresh,
-        // `open` reads the list as the channel joins; any later change of this person's
+        // `open` reads the list as it starts to be shown; any later change of this person's
         // conversations reads it whole again, so the first join need not.
         resyncOnFirstJoin: false,
     })

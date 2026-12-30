@@ -67,7 +67,7 @@ type EngineConversationOptions = {
     // plain failure.
     reconnect?: (conversation: ReconnectTools) => RunReconnectTarget | null
     // Reads the conversation back when its row moves, for a run this tab did not start.
-    catchUp?: { channelId: string; enabled: boolean }
+    catchUp?: boolean
     // A message was handed to the chat.
     onSent?: () => void
     onRefused?: (refused: RefusedSend) => void
@@ -171,7 +171,7 @@ export function useEngineConversation({ chatId, conversationId, transport, autho
         messages,
         fetchMessages: readHistory,
         setMessages: applyHistory,
-        row: { table: 'sessions', id: conversationId, channelId: catchUp?.channelId ?? '', enabled: !!catchUp?.enabled },
+        row: { id: conversationId, enabled: !!catchUp },
     })
 
     // Every message funnels through here, so this is where a duplicate send is stopped: a second one

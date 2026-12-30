@@ -1,17 +1,15 @@
 // @vitest-environment happy-dom
-import { act, createElement } from 'react'
+import { act, createElement, StrictMode } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 
-import { useRealtimeSubscription } from '@/supabase/useRealtimeSubscription'
+import type { Tables } from '@/app/api/database.types'
 
+import { sessionRows } from './useSessionRows'
 import { useTranscriptCatchUp } from './useTranscriptCatchUp'
-
-vi.mock('@/supabase/useRealtimeSubscription', () => ({ useRealtimeSubscription: vi.fn() }))
 
 type Part = { type: string; text?: string; id?: string; data?: unknown; toolCallId?: string; toolName?: string; state?: string; input?: unknown; output?: unknown; errorText?: string }
 type Message = { id: string; role: 'user' | 'assistant'; parts: Part[] }
-type Subscription = { channelId: string; enabled?: boolean; filter?: { column: string; value: string | number }; onUpdate?: () => void; onResync?: () => void }
 
 const say = (id: string, role: Message['role'], text: string): Message => ({ id, role, parts: [{ type: 'text', text }] })
 const onScreen = [say('u1', 'user', 'Render the teaser'), say('a1', 'assistant', 'It runs, I will tell you.')]
@@ -70,16 +68,12 @@ const callStopped: Message[] = [asked, { id: 'a1', role: 'assistant', parts: [{ 
 
 let root: Root | null = null
 
-function subscription() {
-    const calls = vi.mocked(useRealtimeSubscription).mock.calls
-    const [table, options] = calls[calls.length - 1] as unknown as [string, Subscription]
-    return { table, options }
-}
+type Row = { id: string | null; enabled: boolean }
+const sessionRow: Row = { id: 'session-1', enabled: true }
 
-type Row = { table: 'sessions'; id: string | null; channelId: string; enabled: boolean }
-const sessionRow: Row = { table: 'sessions', id: 'session-1', channelId: 'session-transcript-1', enabled: true }
+const updated = (id: string) => act(async () => sessionRows.update({ id } as Tables<'sessions'>))
+const resynced = ({ firstJoin = false } = {}) => act(async () => sessionRows.resync({ firstJoin }))
 
-// The channel's first join is already behind a mounted chat, as it is a moment after a conversation opens.
 type Props = { idle: boolean; messages: Message[]; fetchMessages: () => Promise<unknown[]>; row?: Row }
 
 function Probe({ setMessages, ...props }: Props & { setMessages: (messages: Message[]) => void }) {
@@ -87,19 +81,17 @@ function Probe({ setMessages, ...props }: Props & { setMessages: (messages: Mess
     return null
 }
 
-async function mount(props: Props, { joined = true } = {}) {
+async function mount(props: Props) {
     const setMessages = vi.fn()
     let current = props
     const render = () => act(async () => root!.render(createElement(Probe, { ...current, setMessages })))
     root = createRoot(document.createElement('div'))
     await render()
-    const fire = (event: 'onUpdate' | 'onResync') => act(async () => subscription().options[event]?.())
-    if (joined) await fire('onResync')
     const rerender = (next: Partial<Props>) => {
         current = { ...current, ...next }
         return render()
     }
-    return { rowUpdated: () => fire('onUpdate'), resynced: () => fire('onResync'), rerender, setMessages }
+    return { rowUpdated: () => updated('session-1'), resynced, rerender, setMessages }
 }
 
 function deferred() {
@@ -107,10 +99,6 @@ function deferred() {
     const promise = new Promise<unknown[]>(r => (resolve = r))
     return { promise, resolve }
 }
-
-beforeEach(() => {
-    vi.mocked(useRealtimeSubscription).mockClear()
-})
 
 afterEach(() => {
     act(() => root?.unmount())
@@ -131,23 +119,47 @@ describe('useTranscriptCatchUp', () => {
     })
 
     it('listens to the row of the conversation on screen, and to nothing without one', async () => {
-        await mount({ idle: true, messages: onScreen, fetchMessages: async () => onScreen })
-        expect(subscription()).toMatchObject({ table: 'sessions', options: { channelId: 'session-transcript-1', enabled: true, filter: { column: 'id', value: 'session-1' } } })
-        act(() => root?.unmount())
-        await mount({ idle: true, messages: [], fetchMessages: async () => [], row: { ...sessionRow, id: null } })
-        expect(subscription().options.enabled).toBe(false)
-        act(() => root?.unmount())
-        await mount({ idle: true, messages: [], fetchMessages: async () => [], row: { ...sessionRow, enabled: false } })
-        expect(subscription().options.enabled).toBe(false)
+        const fetchMessages = vi.fn(async () => onScreen)
+        const { rerender } = await mount({ idle: true, messages: onScreen, fetchMessages })
+        await updated('session-2')
+        expect(fetchMessages).not.toHaveBeenCalled()
+        await updated('session-1')
+        expect(fetchMessages).toHaveBeenCalledTimes(1)
+        await rerender({ row: { id: null, enabled: true } })
+        await updated('session-1')
+        await rerender({ row: { id: 'session-1', enabled: false } })
+        await updated('session-1')
+        await resynced()
+        expect(fetchMessages).toHaveBeenCalledTimes(1)
     })
 
-    it('reads nothing on the first join of a conversation, which was read as it opened', async () => {
+    it('reads nothing when the channel of the tab first joins: the conversation was read as it opened', async () => {
         const fetchMessages = vi.fn(async () => sentElsewhere)
-        const { resynced, setMessages } = await mount({ idle: true, messages: onScreen, fetchMessages }, { joined: false })
-        await resynced()
+        const { resynced, setMessages } = await mount({ idle: true, messages: onScreen, fetchMessages })
+        await resynced({ firstJoin: true })
         expect(fetchMessages).not.toHaveBeenCalled()
         await resynced()
         expect(setMessages).toHaveBeenCalledWith(sentElsewhere)
+    })
+
+    // Strict mode runs every effect twice as a component mounts: that is not a chat coming back.
+    it('reads nothing as the chat mounts, strict mode included', async () => {
+        const fetchMessages = vi.fn(async () => sentElsewhere)
+        root = createRoot(document.createElement('div'))
+        await act(async () => root!.render(createElement(StrictMode, null, createElement(Probe, { idle: true, messages: onScreen, fetchMessages, setMessages: vi.fn() }))))
+        expect(fetchMessages).not.toHaveBeenCalled()
+    })
+
+    it('reads a conversation again when its chat comes back on screen, not when another one opens in it', async () => {
+        const fetchMessages = vi.fn(async () => sentElsewhere)
+        const { rerender, setMessages } = await mount({ idle: true, messages: onScreen, fetchMessages })
+        await rerender({ row: { id: 'session-1', enabled: false } })
+        expect(fetchMessages).not.toHaveBeenCalled()
+        await rerender({ row: { id: 'session-1', enabled: true } })
+        expect(fetchMessages).toHaveBeenCalledTimes(1)
+        expect(setMessages).toHaveBeenCalledWith(sentElsewhere)
+        await rerender({ row: { id: 'session-2', enabled: true } })
+        expect(fetchMessages).toHaveBeenCalledTimes(1)
     })
 
     it('reads once when the tab comes back while a read is in flight', async () => {

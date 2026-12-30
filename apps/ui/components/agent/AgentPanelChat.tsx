@@ -5,12 +5,12 @@ import { fetchGeneralSession } from '@/lib/chat/session-snapshot'
 import { useOpenChatsSync } from '@/hooks/useOpenChatsSync'
 import { useAgentSetup } from '@/hooks/useAgentSetup'
 import { useAgentThreads } from '@/hooks/useAgentThreads'
+import { useSessionRows } from '@/hooks/useSessionRows'
 import { invalidateAgentSkillSummaries } from '@/hooks/useAgentSkillSummaries'
 import { isGeneralTab, NEW_THREAD_TITLE, tabChatKey, useSessionTabs, type SessionTab } from '@/hooks/useSessionTabs'
 import { useCountedUnseenSessionIds } from '@/hooks/useUnseenGroups'
 import { installSessionTitle } from '@/lib/chat/install-marker'
 import { useBoardStore } from '@/stores/board.store'
-import { useRealtimeSubscription } from '@/supabase/useRealtimeSubscription'
 import { bestEffort } from '@rerun/contracts'
 import { SLIDE } from '@rerun/ui/motion'
 import { useUiDirection } from '@rerun/ui/locale'
@@ -303,11 +303,10 @@ export function AgentPanelChat({ agentId, agentName, selected, openSessionReques
         return () => document.removeEventListener('keydown', handleKeyDown)
     }, [selected, createNew, requestCloseTab, activeIndex])
 
-    // One channel on the coworker's sessions: a General opened elsewhere takes its pinned tab, a
+    // The coworker's sessions as they move: a General opened elsewhere takes its pinned tab, a
     // title the hub generated reaches its tab, and the threads of General are read again.
-    useRealtimeSubscription('sessions', {
-        channelId: `sessions-title-${agentId}`,
-        filter: { column: 'agent_id', value: agentId },
+    useSessionRows({
+        match: { agent_id: agentId },
         onInsert: inserted => {
             if (inserted.kind === 'general') setGeneralSessionId(inserted.id)
             refreshThreads()

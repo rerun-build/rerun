@@ -2,6 +2,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 const rpc = vi.fn()
 vi.mock('@/supabase/client', () => ({ createClient: () => ({ rpc }) }))
+const selectMany = vi.hoisted(() => vi.fn())
+vi.mock('@/supabase/supabase-helpers', () => ({ selectMany }))
 
 const { useCoworkerPreviewsStore } = await import('./coworker-previews.store')
 
@@ -23,6 +25,7 @@ const answer = (data: unknown) => Promise.resolve({ data, error: null })
 beforeEach(() => {
     useCoworkerPreviewsStore.getState().reset()
     rpc.mockReset()
+    selectMany.mockReset().mockResolvedValue({ data: null, error: null })
 })
 
 describe('coworker previews', () => {
@@ -86,6 +89,14 @@ describe('coworker previews', () => {
         rpc.mockReturnValueOnce(Promise.resolve({ data: null, error: { message: 'boom' } }))
         await useCoworkerPreviewsStore.getState().load(7)
         expect(useCoworkerPreviewsStore.getState()).toMatchObject({ workspaceId: 7, byAgent: {}, loaded: true })
+    })
+
+    it('still names the coworkers to follow after a first read that fails, the Chief of Staff among them', async () => {
+        rpc.mockReturnValueOnce(Promise.resolve({ data: null, error: { message: 'boom' } }))
+        selectMany.mockResolvedValue({ data: [{ id: 'scout' }, { id: 'chief' }], error: null })
+        await useCoworkerPreviewsStore.getState().load(7)
+        expect(selectMany).toHaveBeenCalledWith(expect.anything(), 'agents', ['id'], { workspace_id: 7 })
+        expect(useCoworkerPreviewsStore.getState()).toMatchObject({ agentIds: ['chief', 'scout'], loaded: true })
     })
 
     it('listens to nothing while no workspace is loaded', () => {

@@ -145,7 +145,7 @@ export function useForemanChat({ onRefused, simpleView = false }: ForemanChatOpt
                 },
             }
         },
-        catchUp: { channelId: `foreman-transcript-${sessionId}`, enabled: true },
+        catchUp: true,
         onRefused,
         // A gesture the engine foreman makes on the board. Its tool already answered on the engine,
         // so what the browser makes of it goes nowhere.

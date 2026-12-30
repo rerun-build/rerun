@@ -7,13 +7,13 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { listForemanConversationsAction } from '@/app/api/_actions/foreman-conversation.actions'
 import { listArchivedAgentSessionsAction } from '@/app/api/_actions/session.actions'
 import type { SessionHistoryEntry } from '@rerun/contracts'
+import type { Tables } from '@/app/api/database.types'
+import { sessionRows } from '@/hooks/useSessionRows'
 import { useForemanThreadsStore } from '@/stores/foreman-threads.store'
-import { useRealtimeSubscription } from '@/supabase/useRealtimeSubscription'
 
 import { useForemanThreads, useForemanThreadsSync, type ForemanThreads } from './useForemanThreads'
 
 const account = vi.hoisted(() => ({ userId: 'ada' }))
-vi.mock('@/supabase/useRealtimeSubscription', () => ({ useRealtimeSubscription: vi.fn() }))
 vi.mock('@/supabase/session/SessionProvider', () => ({ useSession: () => ({ user: { id: account.userId }, workspace: { id: 7 } }) }))
 vi.mock('@/app/api/_actions/foreman-conversation.actions', () => ({ listForemanConversationsAction: vi.fn() }))
 vi.mock('@/app/api/_actions/session.actions', () => ({ listArchivedAgentSessionsAction: vi.fn(), listAgentThreadsAction: vi.fn(async () => null) }))
@@ -44,10 +44,10 @@ async function mount(places: Record<string, boolean>) {
     await act(async () => root!.render(createElement(Tab)))
 }
 
-const subscription = () => vi.mocked(useRealtimeSubscription).mock.calls.at(-1)?.[1] as { enabled: boolean; onDelete?: (row: { id: string }) => void; onUpdate?: () => void }
+const updated = (owner = 'ada') => act(() => sessionRows.update({ id: 'thread-open', owner_user_id: owner } as Tables<'sessions'>))
 
 function deleted(id: string) {
-    act(() => subscription().onDelete?.({ id }))
+    act(() => sessionRows.delete({ id }))
     act(() => vi.advanceTimersByTime(600))
 }
 
@@ -55,7 +55,6 @@ beforeEach(() => {
     vi.useFakeTimers()
     account.userId = 'ada'
     useForemanThreadsStore.setState(STORE, true)
-    vi.mocked(useRealtimeSubscription).mockClear()
     vi.mocked(listForemanConversationsAction).mockReset().mockResolvedValue(SHOWN)
     vi.mocked(listArchivedAgentSessionsAction).mockReset().mockResolvedValue(ARCHIVED)
 })
@@ -66,10 +65,9 @@ afterEach(() => {
 })
 
 describe("the Chief of Staff's list, shown in several places of a tab", () => {
-    it('is read once and followed by one channel, whatever the number of places', async () => {
+    it('is read once, whatever the number of places', async () => {
         await mount({ column: true, inbox: true })
         expect(listForemanConversationsAction).toHaveBeenCalledTimes(1)
-        expect(subscription().enabled).toBe(true)
         expect(seen.column.threads.map(thread => thread.id)).toEqual(['thread-open'])
         expect(seen.inbox.sessionIds).toEqual(new Set(['general', 'thread-open', 'thread-archived']))
     })
@@ -85,7 +83,9 @@ describe("the Chief of Staff's list, shown in several places of a tab", () => {
         await mount({ column: false })
         expect(seen.column.read).toBe(false)
         expect(listForemanConversationsAction).not.toHaveBeenCalled()
-        expect(subscription().enabled).toBe(false)
+        updated()
+        act(() => vi.advanceTimersByTime(600))
+        expect(listForemanConversationsAction).not.toHaveBeenCalled()
     })
 
     it('stays empty for a place that does not need it, even when another one has it', async () => {
@@ -97,7 +97,24 @@ describe("the Chief of Staff's list, shown in several places of a tab", () => {
 
     it('reads once for a change, however many places show it', async () => {
         await mount({ column: true, inbox: true })
-        act(() => subscription().onUpdate?.())
+        updated()
+        act(() => vi.advanceTimersByTime(600))
+        expect(listForemanConversationsAction).toHaveBeenCalledTimes(2)
+    })
+
+    it("is not read again for another member's conversation", async () => {
+        await mount({ inbox: true })
+        updated('grace')
+        act(() => vi.advanceTimersByTime(600))
+        expect(listForemanConversationsAction).toHaveBeenCalledTimes(1)
+    })
+
+    it('is read again once events may have been missed, not when the channel of the tab first joins', async () => {
+        await mount({ inbox: true })
+        act(() => sessionRows.resync({ firstJoin: true }))
+        act(() => vi.advanceTimersByTime(600))
+        expect(listForemanConversationsAction).toHaveBeenCalledTimes(1)
+        act(() => sessionRows.resync({ firstJoin: false }))
         act(() => vi.advanceTimersByTime(600))
         expect(listForemanConversationsAction).toHaveBeenCalledTimes(2)
     })
@@ -152,7 +169,7 @@ describe("the Chief of Staff's list, its newest page", () => {
         expect(seen.column.threads.map(thread => thread.id)).toContain('far-back')
 
         vi.mocked(listForemanConversationsAction).mockResolvedValueOnce(first)
-        act(() => subscription().onUpdate?.())
+        updated()
         await act(async () => vi.advanceTimersByTime(600))
         expect(seen.column.threads.map(thread => thread.id)).toContain('far-back')
     })

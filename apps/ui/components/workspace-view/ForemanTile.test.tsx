@@ -3,12 +3,12 @@ import { act, createElement } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
+import type { Tables } from '@/app/api/database.types'
+import { sessionRows } from '@/hooks/useSessionRows'
 import { fetchLiveSessions } from '@/lib/board/live-sessions'
-import { useRealtimeSubscription } from '@/supabase/useRealtimeSubscription'
 
 import { useForemanThreadsStatus } from './ForemanTile'
 
-vi.mock('@/supabase/useRealtimeSubscription', () => ({ useRealtimeSubscription: vi.fn() }))
 vi.mock('@/supabase/client', () => ({ createClient: () => ({}) }))
 vi.mock('@/lib/board/live-sessions', () => ({ fetchLiveSessions: vi.fn() }))
 
@@ -24,8 +24,7 @@ async function mount() {
 }
 
 async function deleted(id: string) {
-    const options = vi.mocked(useRealtimeSubscription).mock.calls.at(-1)?.[1] as { onDelete?: (row: { id: string }) => void }
-    await act(async () => options.onDelete?.({ id }))
+    await act(async () => sessionRows.delete({ id }))
 }
 
 beforeEach(() => {
@@ -36,6 +35,14 @@ beforeEach(() => {
 afterEach(() => {
     act(() => root?.unmount())
     root = null
+})
+
+it("reads its sessions again when one of its own moves, not a coworker's", async () => {
+    await mount()
+    await act(async () => sessionRows.update({ id: 's1', agent_id: 'scout' } as Tables<'sessions'>))
+    expect(fetchLiveSessions).toHaveBeenCalledTimes(1)
+    await act(async () => sessionRows.update({ id: 's2', agent_id: 'foreman-row' } as Tables<'sessions'>))
+    expect(fetchLiveSessions).toHaveBeenCalledTimes(2)
 })
 
 // RER-796: every DELETE of `sessions`, in every workspace, reaches every tab with only the row's id.

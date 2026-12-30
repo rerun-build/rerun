@@ -10,6 +10,7 @@ import type { CoworkerMenuActions } from '@/components/agent/CoworkerMenuItems'
 import { CoworkerTile } from '@/components/workspace-view/CoworkerTile'
 import { useForemanInCenter } from '@/components/workspace-view/useForemanInCenter'
 import { useForemanRowId } from '@/hooks/useForemanRowId'
+import { useSessionRows } from '@/hooks/useSessionRows'
 import { useCountedUnseenRuns } from '@/hooks/useUnseenGroups'
 import { fetchLiveSessions } from '@/lib/board/live-sessions'
 import { computeAgentStatus, type AgentStatus } from '@/lib/board/types'
@@ -21,7 +22,6 @@ import { useForemanVisible } from '@/components/foreman/useForemanVisible'
 import { useSimpleDetailsStore } from '@/stores/simple-details.store'
 import { createClient } from '@/supabase/client'
 import { useSession } from '@/supabase/session/SessionProvider'
-import { useRealtimeSubscription } from '@/supabase/useRealtimeSubscription'
 
 // Where its own threads stand: waiting on the person, or stopped on an error. Its sessions are not on the
 // board, which only follows the coworkers of a Box, so they are read again whenever one of them changes:
@@ -31,13 +31,11 @@ export function useForemanThreadsStatus(rowId: string | null): AgentStatus {
     const [reads, setReads] = useState(0)
     const liveIds = useRef<ReadonlySet<string>>(new Set())
     const readAgain = () => setReads(n => n + 1)
-    useRealtimeSubscription('sessions', {
-        channelId: `foreman-tile-status-${rowId ?? 'none'}`,
-        filter: rowId ? { column: 'agent_id', value: rowId } : undefined,
+    useSessionRows({
+        match: { agent_id: rowId ?? '' },
         enabled: !!rowId,
         onInsert: readAgain,
         onUpdate: readAgain,
-        // A DELETE reaches every tab of every workspace, unfiltered and carrying only its id (RER-796).
         // An idle session is not in hand, and its going changes nothing shown.
         onDelete: row => {
             if (liveIds.current.has(row.id)) readAgain()
