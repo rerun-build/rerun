@@ -18,13 +18,13 @@ export function shellFor(platform: NodeJS.Platform, env: NodeJS.ProcessEnv): She
 export type RunResult = { exitCode: number | null; stdout: string; stderr: string; truncated: boolean; timedOut: boolean; durationMs: number }
 
 // `sudoPassword`: handed to the sudo of this command only (sudo-preauth.ts), never readable by it.
-export type RunOptions = { command: string; cwd: string; env: NodeJS.ProcessEnv; shell: ShellSpec; timeoutMs: number; signal?: AbortSignal; platform?: NodeJS.Platform; sudoPassword?: string | null }
+export type RunOptions = { command: string; cwd: string; env: NodeJS.ProcessEnv; shell: ShellSpec; timeoutMs: number; signal?: AbortSignal; platform?: NodeJS.Platform; sudoPassword?: string | null; sudoProgram?: string }
 
 // Runs one command to its end, or until its time limit or the abort, killing every process it started.
-export function runCommand({ command, cwd, env, shell, timeoutMs, signal, platform = process.platform, sudoPassword }: RunOptions): Promise<RunResult> {
+export function runCommand({ command, cwd, env, shell, timeoutMs, signal, platform = process.platform, sudoPassword, sudoProgram }: RunOptions): Promise<RunResult> {
     const started = Date.now()
     return new Promise((resolve, reject) => {
-        const child = spawnInShell(shell, command, { cwd, env, detached: platform !== 'win32', sudoPassword })
+        const child = spawnInShell(shell, command, { cwd, env, detached: platform !== 'win32', sudoPassword, sudoProgram })
         const stdout = new OutputBuffer()
         const stderr = new OutputBuffer()
         let timedOut = false

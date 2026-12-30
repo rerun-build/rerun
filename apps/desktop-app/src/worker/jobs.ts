@@ -27,6 +27,7 @@ export type JobsDeps = {
     env: () => Promise<NodeJS.ProcessEnv>
     // The sudo password a command may use (Admin commands), null for any other.
     sudoPassword?: (command: string) => string | null
+    sudoProgram?: string
     platform: NodeJS.Platform
     onFinished: (job: JobMeta) => void
     onCountChange: (running: number) => void
@@ -123,7 +124,7 @@ export class Jobs {
         await mkdir(folder, { recursive: true })
         const shell = await this.deps.shell()
         const log = createWriteStream(join(folder, 'output.log'), { flags: 'a' })
-        const child = spawnInShell(shell, params.command, { cwd: params.cwd, env: await this.deps.env(), detached: this.deps.platform !== 'win32', sudoPassword: this.deps.sudoPassword?.(params.command) })
+        const child = spawnInShell(shell, params.command, { cwd: params.cwd, env: await this.deps.env(), detached: this.deps.platform !== 'win32', sudoPassword: this.deps.sudoPassword?.(params.command), sudoProgram: this.deps.sudoProgram })
         const meta: JobMeta = { id, command: params.command, label: params.label, cwd: params.cwd, state: 'running', exitCode: null, startedAt: new Date().toISOString(), endedAt: null, author: params.author, computerId, pid: child.pid ?? null, acked: false, context: params.context }
         const entry = { child, log, written: 0, stopping: false, finishing: false, tail: '' }
         this.running.set(id, entry)

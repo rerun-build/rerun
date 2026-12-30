@@ -73,7 +73,7 @@ afterEach(async () => {
     await new Promise(done => hub.close(done))
 })
 
-function startWorker(overrides: { paused?: boolean; pingIntervalMs?: number; capabilities?: RemoteCapability[]; sudoPassword?: string; path?: string } = {}) {
+function startWorker(overrides: { paused?: boolean; pingIntervalMs?: number; capabilities?: RemoteCapability[]; sudoPassword?: string; path?: string; sudoProgram?: string } = {}) {
     const worker = new ComputerWorker({
         dataDir,
         appVersion: '0.2.0',
@@ -81,6 +81,7 @@ function startWorker(overrides: { paused?: boolean; pingIntervalMs?: number; cap
         send: message => messages.push(message),
         env: Promise.resolve({ ...process.env, SHELL: '/bin/sh', ...(overrides.path ? { PATH: overrides.path } : {}) }),
         pingIntervalMs: overrides.pingIntervalMs,
+        sudoProgram: overrides.sudoProgram,
     })
     workers.push(worker)
     worker.setLinks([{ computerId: 'c1', hubOrigin, token: 'rrn_computer_secret' }])
@@ -328,7 +329,7 @@ describe('a linked computer', () => {
 
         async function online(sudoPassword: string | undefined, capabilities: RemoteCapability[] = ['shell', 'jobs', 'admin']) {
             welcomeProtocol = 3
-            startWorker({ capabilities, sudoPassword, path: sudo.path })
+            startWorker({ capabilities, sudoPassword, path: sudo.path, sudoProgram: sudo.program })
             await vi.waitFor(() => expect(lastState()?.status).toBe('online'), { timeout: 10_000 })
         }
 
@@ -340,7 +341,7 @@ describe('a linked computer', () => {
 
         it('stay unannounced to an engine of protocol 2', async () => {
             welcomeProtocol = 2
-            const worker = startWorker({ capabilities: ['shell', 'mcp', 'admin'], sudoPassword: 's3cret', path: sudo.path })
+            const worker = startWorker({ capabilities: ['shell', 'mcp', 'admin'], sudoPassword: 's3cret', path: sudo.path, sudoProgram: sudo.program })
             await vi.waitFor(() => expect(lastState()?.status).toBe('online'), { timeout: 10_000 })
             await vi.waitFor(() => expect(frames).toContainEqual(expect.objectContaining({ type: 'event', event: 'status', capabilities: ['shell', 'mcp'] })))
             worker.setSettings({ paused: true, workDir, capabilities: ['shell', 'mcp', 'admin'], sudoPassword: 's3cret' })

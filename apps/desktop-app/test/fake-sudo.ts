@@ -37,5 +37,22 @@ export function fakeSudo(password: string) {
             return 0
         }
     }
-    return { dir, path: `${dir}:/usr/bin:/bin`, tries }
+    // `program` is the fake's absolute path, handed to the code as the sudo to run; `path` is a PATH
+    // that finds it by name, for the command's own `sudo` calls.
+    return { dir, path: `${dir}:/usr/bin:/bin`, program: join(dir, 'sudo'), tries }
+}
+
+// A `sudo` that keeps what its `-S` call reads, to check which one was run.
+export function recordingSudo() {
+    const dir = mkdtempSync(join(tmpdir(), 'rerun-recording-sudo-'))
+    const record = join(dir, 'received')
+    writeFileSync(join(dir, 'sudo'), ['#!/bin/sh', 'case " $* " in', `  *" -S "*) head -n1 > "${record}" ;;`, 'esac', 'exit 0', ''].join('\n'), { mode: 0o755 })
+    const received = () => {
+        try {
+            return readFileSync(record, 'utf8').trim()
+        } catch {
+            return ''
+        }
+    }
+    return { dir, received }
 }

@@ -79,7 +79,7 @@ A `sudo` command then follows the approval mode of the coworker that runs it (it
 
 Right before the command, the app hands the password to `sudo` itself, through a channel the command cannot read: the command never sees it, and it is never written to disk. `sudo` then runs without asking for the rest of that command, `sudo -n` included. Write `sudo` in the command itself: a script the command starts that calls `sudo` inside gets no password, so run the script with `sudo` (`sudo ./install.sh`) instead.
 
-Admin commands need a keychain: they are not offered on a Linux desktop without one, nor on Windows, which has no `sudo`.
+Admin commands need a keychain: they are not offered on a Linux desktop without one. They need `sudo` too, so they are not offered on Windows, nor on a Linux computer where `sudo` is not installed.
 
 **Without anyone in the chat** lets schedules, triggers, other coworkers and a coworker woken by the end of a job use the computer. When one of them needs your yes, it reaches you as a notification, and the work goes on once you answer. Turn it off and the computer only takes work while someone is in the chat.
 

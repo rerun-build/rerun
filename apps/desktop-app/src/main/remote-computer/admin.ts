@@ -1,7 +1,7 @@
 import { app } from 'electron'
 import { readFileSync, rmSync } from 'node:fs'
 import { join } from 'node:path'
-import { sudoAcceptsPassword } from '../../worker/sudo-preauth'
+import { sudoAcceptsPassword, systemSudo } from '../../worker/sudo-preauth'
 import { keychainAvailable, decryptWithKeychain, encryptWithKeychain, writePrivateJson } from './secrets'
 
 // The sudo password the owner lends to Admin commands. Kept only where the system's keychain encrypts
@@ -10,7 +10,7 @@ import { keychainAvailable, decryptWithKeychain, encryptWithKeychain, writePriva
 
 const passwordPath = () => join(app.getPath('userData'), 'remote-admin.json')
 
-export const adminSupported = (): boolean => process.platform !== 'win32' && keychainAvailable()
+export const adminSupported = (): boolean => process.platform !== 'win32' && systemSudo() !== null && keychainAvailable()
 
 export function sudoPassword(): string | null {
     if (!adminSupported()) return null

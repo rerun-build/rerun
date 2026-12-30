@@ -30,6 +30,8 @@ export type ComputerWorkerOptions = {
     // The main process, which drives the screen and the Mac apps: it answers a `screen.*` or `apps.*`
     // request or throws a RemoteFailure.
     callMain?: (computerId: string, method: RemoteMethod, params: Record<string, unknown>) => Promise<unknown>
+    // Set by the tests only.
+    sudoProgram?: string
 }
 
 const summarize = (command: string) => (command.length > 300 ? `${command.slice(0, 300)}…` : command)
@@ -60,6 +62,7 @@ export class ComputerWorker {
             shell: () => this.shell,
             env: () => this.env,
             sudoPassword: command => this.sudoPasswordFor(command),
+            sudoProgram: options.sudoProgram,
             platform: this.platform,
             onFinished: job => this.tellJobFinished(job.computerId, job.id),
             onCountChange: running => this.jobCountChanged(running),
@@ -350,7 +353,7 @@ export class ComputerWorker {
         const controller = new AbortController()
         this.running.set(params.execId, controller)
         try {
-            const result = await runCommand({ command: params.command, cwd, env: await this.env, shell: await this.shell, timeoutMs: params.timeoutMs, signal: controller.signal, platform: this.platform, sudoPassword: this.sudoPasswordFor(params.command) })
+            const result = await runCommand({ command: params.command, cwd, env: await this.env, shell: await this.shell, timeoutMs: params.timeoutMs, signal: controller.signal, platform: this.platform, sudoPassword: this.sudoPasswordFor(params.command), sudoProgram: this.options.sudoProgram })
             this.record({ ...base, outcome: result.exitCode === 0 ? 'ok' : 'failed' })
             if (controller.signal.aborted) throw new RemoteFailure(this.settings.paused ? 'paused' : 'cancelled', this.settings.paused ? 'The person paused Rerun on this computer: the command was stopped.' : 'The command was stopped.')
             return result
