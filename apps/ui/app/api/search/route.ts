@@ -4,6 +4,7 @@ import { authenticateEngineToken } from '@/app/api/_services/workspace-engine.se
 import { minuteWindow, tooManyCalls } from '@/lib/rate-limit/window'
 import { readCachedSearch, searchCacheKey, storeSearch } from '@/lib/search/cache'
 import { searchTheWeb, WEB_SEARCH_PAGE_SIZE } from '@/lib/search/web-search'
+import { bearerToken } from '@/lib/secure-compare'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 
 // The one door a coworker's web_search goes through. The engine calls it with its RERUN_API_KEY,
@@ -27,8 +28,7 @@ async function recordWebSearch(event: Database['public']['Tables']['web_search_e
 }
 
 export async function POST(req: Request): Promise<Response> {
-    const header = req.headers.get('authorization') ?? ''
-    const token = header.startsWith('Bearer ') ? header.slice(7) : ''
+    const token = bearerToken(req)
     if (!token) return Response.json({ error: 'Unauthorized' }, { status: 401 })
 
     let body: unknown

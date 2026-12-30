@@ -2,6 +2,7 @@ import { DAY_MS, checkinTriageRequestSchema } from '@rerun/contracts'
 
 import { authenticateEngineToken } from '@/app/api/_services/workspace-engine.service'
 import { triageCheckin } from '@/lib/foreman/checkin-triage'
+import { bearerToken } from '@/lib/secure-compare'
 import { aiHelperOn } from '@/lib/workspace/ai-data.server'
 import { chiefOfStaffRefusal, workspaceHasChiefOfStaff } from '@/lib/foreman/availability.server'
 
@@ -22,8 +23,7 @@ function takeCall(workspaceId: number, now = Date.now()): boolean {
 }
 
 export async function POST(req: Request): Promise<Response> {
-    const header = req.headers.get('authorization') ?? ''
-    const engine = await authenticateEngineToken(header.startsWith('Bearer ') ? header.slice(7) : '')
+    const engine = await authenticateEngineToken(bearerToken(req))
     if (!engine) return new Response('Unauthorized', { status: 401 })
     if (!(await workspaceHasChiefOfStaff(engine.workspaceId))) return chiefOfStaffRefusal()
 

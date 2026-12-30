@@ -1,12 +1,12 @@
 import { z } from 'zod'
 import { authenticateEngineToken } from '@/app/api/_services/workspace-engine.service'
+import { bearerToken } from '@/lib/secure-compare'
 import { embedTextShared } from '@/lib/services/embed'
 
 const bodySchema = z.object({ text: z.string().min(1) })
 
 export async function POST(req: Request) {
-    const header = req.headers.get('authorization') ?? ''
-    const token = header.startsWith('Bearer ') ? header.slice(7) : ''
+    const token = bearerToken(req)
     if (!token) return Response.json({ error: 'Unauthorized' }, { status: 401 })
 
     let body: unknown

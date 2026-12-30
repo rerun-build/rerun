@@ -8,11 +8,11 @@ import { liftLimitPause, markRunInConversation, recordNotification } from '@/app
 import { alertLostVaultEntry } from '@/app/api/_services/vault-alert.service'
 import { authenticateEngineToken } from '@/app/api/_services/workspace-engine.service'
 import { engineAccountSignedOutSchema, engineCreatedEventSchema, engineVaultSignedOutSchema, engineWebhookEventSchema, notificationPayloadSchema } from '@/lib/engine/types'
+import { bearerToken } from '@/lib/secure-compare'
 import { aiAccountStateKey, emitConnectionEvent, emitEngineWebhook, emitScheduleFiredInConversation } from '@/lib/webhooks/hub-events'
 
 export async function POST(req: Request) {
-    const header = req.headers.get('authorization') ?? ''
-    const token = header.startsWith('Bearer ') ? header.slice(7) : ''
+    const token = bearerToken(req)
     if (!token) return Response.json({ error: 'Unauthorized' }, { status: 401 })
     const engine = await authenticateEngineToken(token)
     if (!engine) return Response.json({ error: 'Unauthorized' }, { status: 401 })

@@ -11,6 +11,7 @@ import { UsersIcon } from '@/lib/icons'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { createClient } from '@/supabase/server'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
+import { firstValue, type PageSearch } from '@/lib/search-params'
 import { getTranslations } from 'next-intl/server'
 import { readSettledUser } from '@/lib/auth/two-step/gate'
 
@@ -21,19 +22,12 @@ export async function generateMetadata(): Promise<Metadata> {
     return { title: t('metaTitle'), robots: { index: false, follow: false } }
 }
 
-type Search = Record<string, string | string[] | undefined>
-
-function param(search: Search, key: string): string | undefined {
-    const value = search[key]
-    return Array.isArray(value) ? value[0] : value
-}
-
 // The round trip a member makes to open a page of their workspace: the page's host never sees the
 // app's session, so the app proves membership here and hands that host a one-minute ticket.
-export default async function PublishedAuthPage({ searchParams }: { searchParams: Promise<Search> }) {
+export default async function PublishedAuthPage({ searchParams }: { searchParams: Promise<PageSearch> }) {
     const search = await searchParams
-    const slug = param(search, 'slug')?.trim() ?? ''
-    const next = safeNextPath(param(search, 'next'))
+    const slug = firstValue(search.slug)?.trim() ?? ''
+    const next = safeNextPath(firstValue(search.next))
     const entry = slug ? await loadPublished(slug) : null
     const t = await getTranslations('publicPages')
     if (!entry) return <GateScreen brand={await getBrand()} lock={null} mark={<BrandTile />} title={t('linkOff.title')} subtitle={t('linkOff.subtitle')} />

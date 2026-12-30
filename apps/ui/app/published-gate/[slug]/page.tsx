@@ -16,17 +16,12 @@ import { publishedSlugOfHost } from '@/lib/brand/site'
 import { requestHost } from '@/lib/request-host'
 import { openPublishedHref } from '@/lib/published/links'
 import { KeyIcon, LogInIcon, MailIcon } from '@/lib/icons'
+import { firstValue, type PageSearch } from '@/lib/search-params'
 import { getTranslations } from 'next-intl/server'
 
 export const dynamic = 'force-dynamic'
 
 type Params = { slug: string }
-type Search = Record<string, string | string[] | undefined>
-
-function param(search: Search, key: string): string | undefined {
-    const value = search[key]
-    return Array.isArray(value) ? value[0] : value
-}
 
 async function onOwnHost(slug: string): Promise<boolean> {
     return (await publishedSlugOfHost(requestHost(await headers()))) === slug
@@ -79,20 +74,20 @@ function isGateError(value: string | undefined): value is GateError {
     return value === 'password' || value === 'code' || value === 'limited' || value === 'email'
 }
 
-export default async function PublishedGatePage({ params, searchParams }: { params: Promise<Params>; searchParams: Promise<Search> }) {
+export default async function PublishedGatePage({ params, searchParams }: { params: Promise<Params>; searchParams: Promise<PageSearch> }) {
     const { slug } = await params
     if (!(await onOwnHost(slug))) notFound()
 
     const search = await searchParams
-    const next = safeNextPath(param(search, 'next'))
-    const rawError = param(search, GATE_ERROR_PARAM)
+    const next = safeNextPath(firstValue(search.next))
+    const rawError = firstValue(search[GATE_ERROR_PARAM])
     const error = isGateError(rawError) ? rawError : undefined
-    const email = param(search, GATE_EMAIL_PARAM)?.trim()
+    const email = firstValue(search[GATE_EMAIL_PARAM])?.trim()
     const { entry, brand } = await gateContext(slug)
     const tPages = await getTranslations('publicPages')
     const t = await getTranslations('publicPages.gate')
 
-    if (!entry || param(search, 'gate') === 'gone') {
+    if (!entry || firstValue(search.gate) === 'gone') {
         return <GateScreen brand={brand} lock={null} mark={<BrandTile />} title={tPages('linkOff.title')} subtitle={tPages('linkOff.subtitle')} />
     }
 

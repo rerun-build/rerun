@@ -7,14 +7,14 @@ import { foremanCheckinBrief } from '@/lib/foreman/engine-brief'
 import { chiefOfStaffRefusal, workspaceHasChiefOfStaff } from '@/lib/foreman/availability.server'
 import { mintForemanHubToken } from '@/lib/foreman/hub-token'
 import { loadForemanState } from '@/lib/foreman/state'
+import { bearerToken } from '@/lib/secure-compare'
 
 // The box asks for the brief of a check-in of its Chief of Staff, with its engine key, which names the
 // workspace. The token it gets back opens only the hub tools that read, for an hour.
 export const dynamic = 'force-dynamic'
 
 export async function POST(req: Request): Promise<Response> {
-    const header = req.headers.get('authorization') ?? ''
-    const engine = await authenticateEngineToken(header.startsWith('Bearer ') ? header.slice(7) : '')
+    const engine = await authenticateEngineToken(bearerToken(req))
     if (!engine) return new Response('Unauthorized', { status: 401 })
     if (!(await workspaceHasChiefOfStaff(engine.workspaceId))) return chiefOfStaffRefusal()
 

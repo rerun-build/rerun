@@ -10,7 +10,8 @@ import { Input } from '@/components/ui/input'
 import { PairRows, type Pair } from '@/components/ui/pair-rows'
 import { PanelScroller } from '@/components/ui/panel-list'
 import { RERUN_CLOUD } from '@rerun/cloud/edition'
-import { suggestName, uniqueName } from '@/lib/engine/ai-sources'
+import { suggestName } from '@/lib/engine/ai-sources'
+import { freeName } from '@/lib/free-name'
 import type { BoxConnection, CreateBoxConnectionInput } from '@/lib/engine/types'
 import { CUSTOM_MODELS_ON_AT_CONNECT, customEndpointKeys, customHeadersProblem, type CustomPreset } from '@rerun/contracts'
 import { useTranslations } from 'next-intl'
@@ -44,7 +45,7 @@ export function AddCustomProviderPage({ probe = probeCustomEndpointAction, onCre
     const presets = presetsFor(RERUN_CLOUD)
     const id = useId()
     const [preset, setPreset] = useState<CustomPreset | null>(() => (RERUN_CLOUD ? null : (presets[0] ?? null)))
-    const [name, setName] = useState(() => (preset ? uniqueName(preset.label, takenNames) : suggestName('custom', takenNames)))
+    const [name, setName] = useState(() => (preset ? freeName(preset.label, takenNames) : suggestName('custom', takenNames)))
     const [baseUrl, setBaseUrl] = useState<string>(preset?.baseUrl ?? '')
     const [apiKey, setApiKey] = useState('')
     const [headerRows, setHeaderRows] = useState<Pair[]>([])
@@ -56,7 +57,7 @@ export function AddCustomProviderPage({ probe = probeCustomEndpointAction, onCre
 
     const pick = (next: CustomPreset | null) => {
         setPreset(next)
-        setName(next ? uniqueName(next.label, takenNames) : suggestName('custom', takenNames))
+        setName(next ? freeName(next.label, takenNames) : suggestName('custom', takenNames))
         setBaseUrl(next?.baseUrl ?? '')
         setAsksModel(false)
         setError(null)

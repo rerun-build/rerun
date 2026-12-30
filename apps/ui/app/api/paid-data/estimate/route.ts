@@ -1,6 +1,7 @@
 import { estimatePaidDataProviderCost, isPaidDataCapability, paidDataEstimateSchema } from '@rerun/contracts'
 import { ensureCurrentPeriod, getWorkspaceBudgetByEngineKey, RERUN_CREDIT_PAUSED_ERROR, remainingMicros } from '@/ee/services/rerunBudget.service'
 import { PAID_DATA_CLOSED_MESSAGE, paidDataPriceMultiplier } from '@/lib/paid-data/pricing'
+import { bearerToken } from '@/lib/secure-compare'
 
 // What a planned batch of paid data calls should cost the workspace, at the hub's current price
 // multiplier, next to the credit it has left. The coworker shows it to the user before asking to
@@ -8,8 +9,7 @@ import { PAID_DATA_CLOSED_MESSAGE, paidDataPriceMultiplier } from '@/lib/paid-da
 export const dynamic = 'force-dynamic'
 
 export async function POST(req: Request): Promise<Response> {
-    const header = req.headers.get('authorization') ?? ''
-    const token = header.startsWith('Bearer ') ? header.slice(7) : ''
+    const token = bearerToken(req)
     if (!token) return Response.json({ error: 'Unauthorized' }, { status: 401 })
 
     let body: unknown

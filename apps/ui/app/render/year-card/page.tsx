@@ -7,7 +7,7 @@ import { BrandProvider } from '@/components/brand/BrandProvider'
 import { OgReadyMarker } from '@/components/og/OgReadyMarker'
 import { readSignedYearCard } from '@/lib/account/year-card'
 import { workspaceBrand } from '@/lib/brand/workspace'
-import type { RenderSearch } from '@/lib/og/render-search'
+import type { PageSearch } from '@/lib/search-params'
 import { OG_HEIGHT, OG_WIDTH } from '@/lib/og/size'
 
 // Rendering surface for the screenshot service: a person's card of the year at the size of a link
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 
 export const dynamic = 'force-dynamic'
 
-export default async function YearCardRenderPage({ searchParams }: { searchParams: Promise<RenderSearch> }) {
+export default async function YearCardRenderPage({ searchParams }: { searchParams: Promise<PageSearch> }) {
     const search = await searchParams
     const params = new URLSearchParams(Object.entries(search).flatMap(([key, value]) => (typeof value === 'string' ? [[key, value]] : [])))
     const signed = readSignedYearCard(params)

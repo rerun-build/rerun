@@ -8,7 +8,8 @@ import { OgReadyMarker } from '@/components/og/OgReadyMarker'
 import { workspaceBrand } from '@/lib/brand/workspace'
 import { ALERT_HEAD_SIZE } from '@/lib/og/alert-head'
 import { readAlertHeadRequest, type AlertHeadRequest } from '@/lib/og/alert-head-image'
-import { renderSearchParams, type RenderSearch } from '@/lib/og/render-search'
+import { renderSearchParams } from '@/lib/og/render-search'
+import type { PageSearch } from '@/lib/search-params'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 
@@ -29,7 +30,7 @@ async function subjectOf({ subject }: AlertHeadRequest): Promise<{ subject: Aler
     return app ? { subject: { kind: 'app', icon: app.icon, category: app.category ?? '' }, label: app.name } : null
 }
 
-export default async function AlertHeadRenderPage({ searchParams }: { searchParams: Promise<RenderSearch> }) {
+export default async function AlertHeadRenderPage({ searchParams }: { searchParams: Promise<PageSearch> }) {
     // Checked here as well as on the capture route: this page is outside auth.
     const request = readAlertHeadRequest(renderSearchParams(await searchParams))
     if (!request) notFound()

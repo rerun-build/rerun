@@ -9,6 +9,7 @@ import { createClient, getRequestWorkspaceId } from '@/supabase/server'
 import { getSessionWorkspace } from '@/supabase/session/getServerSession'
 import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 import type { SpacePublic } from '@/lib/board/types'
+import { firstValue, type PageSearch } from '@/lib/search-params'
 import { WORKSPACE_PARAM } from '@/lib/workspace/workspace-header'
 import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
 import { readWelcomeState } from '@/lib/onboarding/welcome.server'
@@ -17,13 +18,9 @@ import { cookies } from 'next/headers'
 import { redirect } from 'next/navigation'
 import { Suspense } from 'react'
 
-// Spaces are fetched server-side: the first paint already shows the right content (real spaces OR
-// the placeholder block), with no flash during client hydration.
-type HomeSearch = Record<string, string | string[] | undefined>
-
 // Where the welcome page sends them once it is done: back here, with whatever the link carried (a
 // template, a share, a prompt, a purchase), which the board then plays as it always has.
-function homeWithSearch(search: HomeSearch): string {
+function homeWithSearch(search: PageSearch): string {
     const query = new URLSearchParams()
     for (const [key, value] of Object.entries(search)) for (const item of Array.isArray(value) ? value : value === undefined ? [] : [value]) query.append(key, item)
     const encoded = query.toString()
@@ -44,7 +41,7 @@ async function workspaceAndMembership(supabase: Awaited<ReturnType<typeof create
     return { workspace, membership }
 }
 
-async function leaveForOrganization(supabase: Awaited<ReturnType<typeof createClient>>, userId: string, workspaceId: number, search: HomeSearch, session: SessionWorkspace): Promise<void> {
+async function leaveForOrganization(supabase: Awaited<ReturnType<typeof createClient>>, userId: string, workspaceId: number, search: PageSearch, session: SessionWorkspace): Promise<void> {
     const { workspace, membership } = await workspaceAndMembership(supabase, userId, workspaceId, session)
     if (!membership || !isManagedWorkspace(workspace)) return
     const { appUrl } = await workspaceBrand(workspaceId)
@@ -52,20 +49,19 @@ async function leaveForOrganization(supabase: Awaited<ReturnType<typeof createCl
     if (appUrl && !(await requestDesktopShell())) redirect(`${appUrl}${homeWithSearch(search)}`)
 }
 
-const namedWorkspace = (search: HomeSearch): number | null => {
-    const value = search[WORKSPACE_PARAM]
-    return readWorkspaceId(Array.isArray(value) ? value[0] : value)
-}
+const namedWorkspace = (search: PageSearch): number | null => readWorkspaceId(firstValue(search[WORKSPACE_PARAM]))
 
 // An organization's team arriving at its address lands in its console, not in the last client they opened
 // from it. Not while they move around in the app: the console and links name the workspace.
-async function arrivesForConsole(organizationId: string, userId: string, search: HomeSearch): Promise<boolean> {
+async function arrivesForConsole(organizationId: string, userId: string, search: PageSearch): Promise<boolean> {
     if (namedWorkspace(search) !== null || (await getRequestWorkspaceId()) !== null) return false
     const { membership } = await getSessionWorkspace()
     return !!membership?.organization_staff && (await isInOrganizationTeam(organizationId, userId))
 }
 
-export default async function Home({ searchParams }: { searchParams: Promise<HomeSearch> }) {
+// Spaces are fetched server-side: the first paint already shows the right content (real spaces OR
+// the placeholder block), with no flash during client hydration.
+export default async function Home({ searchParams }: { searchParams: Promise<PageSearch> }) {
     let initialSpaces: SpacePublic[] = []
     let initialWorkspaceId: number | null = null
     let consoleUnlessTabPinned = false

@@ -5,10 +5,11 @@ import { fetchAppleSubscription } from '@/ee/lib/billing/apple/server-api'
 import type { AppleVerifierOptions } from '@/ee/lib/billing/apple/verify'
 import { googlePlayConfig } from '@/ee/lib/billing/google/config'
 import { isStoreOption } from '@/ee/lib/billing/store/catalog'
+import { STORE_OPTION_KINDS } from '@/lib/apps/slots-store'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMany } from '@/supabase/supabase-helpers'
 import { BILLING_ENABLED } from '@rerun/cloud/billing'
-import { STORE_SLOT_KINDS, type StoreProvider } from '@rerun/contracts'
+import type { StoreProvider } from '@rerun/contracts'
 import { applyStoreOption } from './options'
 import { applyStorePlan } from './plan'
 import { readAppleTransaction, readGoogleSubscription, type StoreReading } from './readings'
@@ -22,8 +23,6 @@ const SWEEP_HORIZON_MS = 60 * 60_000
 // An option stays due for as long as its store may still collect a failed renewal (Apple retries for
 // sixty days, Google holds for as long): past that, its last reading is final.
 const OPTION_RETRY_MS = 60 * 86_400_000
-
-const OPTION_KINDS = [...STORE_SLOT_KINDS, 'machine', 'storage']
 
 export type StoreSweepResult = { considered: number; applied: number; unchanged: number; failed: string[] }
 
@@ -45,7 +44,7 @@ async function dueSubscriptions(providers: StoreProvider[], now: Date, workspace
         }),
         selectMany(supabase, 'store_purchases', ['workspace_id', 'provider', 'purchase_id', 'environment'] as const, {
             provider: providers,
-            kind: OPTION_KINDS,
+            kind: [...STORE_OPTION_KINDS],
             revoked_at: { isNull: true },
             expires_at: { gte: new Date(now.getTime() - OPTION_RETRY_MS).toISOString(), lte: horizon },
             ...(workspaceIds?.length ? { workspace_id: workspaceIds } : {}),

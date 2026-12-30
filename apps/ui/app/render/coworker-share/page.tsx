@@ -10,7 +10,8 @@ import { OgReadyMarker } from '@/components/og/OgReadyMarker'
 import { workspaceBrand } from '@/lib/brand/workspace'
 import { COWORKER_CARD_SIZE, COWORKER_OG_SIZE, isCoworkerShareCard, isCoworkerShareFormat, readSignedCoworkerCard } from '@/lib/coworker-share/card'
 import type { CoworkerShareStats } from '@/lib/coworker-share/stats'
-import { firstValue, renderSearchParams, type RenderSearch } from '@/lib/og/render-search'
+import { renderSearchParams } from '@/lib/og/render-search'
+import { firstValue, type PageSearch } from '@/lib/search-params'
 import type { CoworkerShareCardId, CoworkerShareFormat } from '@rerun/contracts'
 import type { Locale } from '@rerun/i18n'
 
@@ -26,7 +27,7 @@ export const dynamic = 'force-dynamic'
 
 type Drawn = { workspaceId: number; stats: CoworkerShareStats; card: CoworkerShareCardId; format: CoworkerShareFormat | 'og'; locale: Locale | null }
 
-async function drawnOf(search: RenderSearch): Promise<Drawn | null> {
+async function drawnOf(search: PageSearch): Promise<Drawn | null> {
     const slug = firstValue(search.slug)
     const format = firstValue(search.format)
     if (slug) {
@@ -42,7 +43,7 @@ async function drawnOf(search: RenderSearch): Promise<Drawn | null> {
     return stats && { workspaceId: signed.workspaceId, stats, card: signed.card, format: signed.format, locale: signed.locale }
 }
 
-export default async function CoworkerShareRenderPage({ searchParams }: { searchParams: Promise<RenderSearch> }) {
+export default async function CoworkerShareRenderPage({ searchParams }: { searchParams: Promise<PageSearch> }) {
     const drawn = await drawnOf(await searchParams)
     if (!drawn) notFound()
     const brand = await workspaceBrand(drawn.workspaceId)

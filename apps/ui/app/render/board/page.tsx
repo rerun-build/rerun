@@ -6,7 +6,8 @@ import { OgReadyMarker } from '@/components/og/OgReadyMarker'
 import { TemplateCardStage } from '@/components/templates/TemplateCardStage'
 import { isAlertBoard, readBoardImageRequest, type BoardImageRequest } from '@/lib/og/board-image'
 import { alertAppIcon, boardImageMaxZoom, stageBoardScene } from '@/lib/og/board-scene'
-import { renderSearchParams, type RenderSearch } from '@/lib/og/render-search'
+import { renderSearchParams } from '@/lib/og/render-search'
+import type { PageSearch } from '@/lib/search-params'
 import { CARD_BACKGROUND } from '@/lib/og/size'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 
@@ -38,7 +39,7 @@ async function stageOf(request: BoardImageRequest) {
     )
 }
 
-export default async function BoardRenderPage({ searchParams }: { searchParams: Promise<RenderSearch> }) {
+export default async function BoardRenderPage({ searchParams }: { searchParams: Promise<PageSearch> }) {
     // Checked here as well as on the capture route: this page is outside auth, and unsigned it
     // would write any text it is handed on our own domain.
     const request = readBoardImageRequest(renderSearchParams(await searchParams))

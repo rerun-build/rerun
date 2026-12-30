@@ -3,6 +3,7 @@ import { catalogFor, modelLabel, modelPower, type CatalogModel } from '@/lib/eng
 import { withCatalogUpdate } from '@/lib/engine/model-catalog'
 import type { BoxConnection, BoxConnectionsList, BoxDefault, EngineAgentDetail } from '@/lib/engine/types'
 import type { SubscriptionProvider } from '@/lib/engine/subscription-providers'
+import { freeName } from '@/lib/free-name'
 import { shortUntil } from '@/lib/time'
 import { isManagedWorkspace } from '@/lib/workspace/managed'
 import { formatNumber, shortDate } from '@rerun/i18n/format'
@@ -452,13 +453,5 @@ export function sourceSummary(source: BoxConnection, credit: RerunCredit, t: Sou
 // "Claude", then "Claude 2": a name is what tells two subscriptions of the same provider apart in
 // every model picker, so it must never come out identical to one already there.
 export function suggestName(provider: Provider, taken: string[]): string {
-    return uniqueName(PLAN_NAMES[provider] ?? PROVIDER_LABELS[provider], taken)
-}
-
-export function uniqueName(base: string, taken: string[]): string {
-    if (!taken.includes(base)) return base
-    for (let n = 2; ; n += 1) {
-        const candidate = `${base} ${n}`
-        if (!taken.includes(candidate)) return candidate
-    }
+    return freeName(PLAN_NAMES[provider] ?? PROVIDER_LABELS[provider], taken)
 }

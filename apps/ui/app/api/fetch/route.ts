@@ -3,6 +3,7 @@ import type { Database } from '@/app/api/database.types'
 import { authenticateEngineToken } from '@/app/api/_services/workspace-engine.service'
 import { isPublicUrl, scrapePage } from '@/lib/company/firecrawl'
 import { minuteWindow, tooManyCalls } from '@/lib/rate-limit/window'
+import { bearerToken } from '@/lib/secure-compare'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 
 // Where a coworker's web_fetch falls back once the site refused the box itself. The engine calls it
@@ -31,8 +32,7 @@ async function recordWebFetch(event: Database['public']['Tables']['web_fetch_eve
 }
 
 export async function POST(req: Request): Promise<Response> {
-    const header = req.headers.get('authorization') ?? ''
-    const token = header.startsWith('Bearer ') ? header.slice(7) : ''
+    const token = bearerToken(req)
     if (!token) return Response.json({ error: 'Unauthorized' }, { status: 401 })
 
     let body: unknown

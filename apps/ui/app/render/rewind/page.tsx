@@ -8,7 +8,8 @@ import { OgReadyMarker } from '@/components/og/OgReadyMarker'
 import { RewindLooks } from '@/components/rewind/RewindLooks'
 import { RewindShareCard } from '@/components/rewind/RewindShareCard'
 import { workspaceBrand } from '@/lib/brand/workspace'
-import { firstValue, renderSearchParams, type RenderSearch } from '@/lib/og/render-search'
+import { renderSearchParams } from '@/lib/og/render-search'
+import { firstValue, type PageSearch } from '@/lib/search-params'
 import { isRewindCardFormat, readSignedRewindCard, REWIND_CARD_SIZE, type RewindCardFormat } from '@/lib/rewind/card'
 import { rewindPalettesFor } from '@/lib/rewind/palettes'
 import type { Locale } from '@rerun/i18n'
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
 
 export const dynamic = 'force-dynamic'
 
-async function cardOf(search: RenderSearch): Promise<{ workspaceId: number; format: RewindCardFormat; locale: Locale | null; year: Awaited<ReturnType<typeof readPublicRewind>> } | null> {
+async function cardOf(search: PageSearch): Promise<{ workspaceId: number; format: RewindCardFormat; locale: Locale | null; year: Awaited<ReturnType<typeof readPublicRewind>> } | null> {
     const slug = firstValue(search.slug)
     const format = firstValue(search.format)
     if (slug && isRewindCardFormat(format)) {
@@ -34,7 +35,7 @@ async function cardOf(search: RenderSearch): Promise<{ workspaceId: number; form
     return signed && { ...signed, year: await readPublicRewind(signed.workspaceId) }
 }
 
-export default async function RewindRenderPage({ searchParams }: { searchParams: Promise<RenderSearch> }) {
+export default async function RewindRenderPage({ searchParams }: { searchParams: Promise<PageSearch> }) {
     const card = await cardOf(await searchParams)
     if (!card?.year) notFound()
     const brand = await workspaceBrand(card.workspaceId)

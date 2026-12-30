@@ -6,7 +6,7 @@ import { selectMany } from '@/supabase/supabase-helpers'
 
 type Client = SupabaseClient<Database>
 
-const OPTION_KINDS = [...STORE_SLOT_KINDS, 'machine', 'storage'] as const
+export const STORE_OPTION_KINDS = [...STORE_SLOT_KINDS, 'machine', 'storage'] as const
 
 export function isStoreSlotKind(kind: StoreProductKind): kind is StoreSlotKind {
     return (STORE_SLOT_KINDS as readonly StoreProductKind[]).includes(kind)
@@ -16,7 +16,7 @@ export function isStoreSlotKind(kind: StoreProductKind): kind is StoreSlotKind {
 // bills its plan: a row of store_purchases still in its period and never refunded. A self-hosted
 // install has none. Read with a service role client: the table has no policy for anyone else.
 export async function activeStoreOptions(supabase: Client, workspaceId: number, now: Date): Promise<StoreProduct[]> {
-    const { data, error } = await selectMany(supabase, 'store_purchases', ['product_id', 'expires_at'] as const, { workspace_id: workspaceId, kind: [...OPTION_KINDS], revoked_at: { isNull: true } })
+    const { data, error } = await selectMany(supabase, 'store_purchases', ['product_id', 'expires_at'] as const, { workspace_id: workspaceId, kind: [...STORE_OPTION_KINDS], revoked_at: { isNull: true } })
     if (error) throw new Error(`Could not read the store options of workspace ${workspaceId}: ${error.message}`)
     return (data ?? []).flatMap(row => {
         if (!row.expires_at || Date.parse(row.expires_at) <= now.getTime()) return []

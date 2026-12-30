@@ -2,6 +2,7 @@ import { ROUTE_UNAVAILABLE, routeRequestSchema } from '@rerun/contracts'
 
 import { authenticateEngineToken } from '@/app/api/_services/workspace-engine.service'
 import { routeMessage } from '@/lib/ai/route'
+import { bearerToken } from '@/lib/secure-compare'
 import { aiHelperOn } from '@/lib/workspace/ai-data.server'
 
 // Where an engine asks which route of Smart routing the first message of a conversation belongs to.
@@ -10,8 +11,7 @@ import { aiHelperOn } from '@/lib/workspace/ai-data.server'
 export const dynamic = 'force-dynamic'
 
 export async function POST(req: Request): Promise<Response> {
-    const header = req.headers.get('authorization') ?? ''
-    const token = header.startsWith('Bearer ') ? header.slice(7) : ''
+    const token = bearerToken(req)
     if (!token) return Response.json({ error: 'Unauthorized' }, { status: 401 })
 
     let body: unknown

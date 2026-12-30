@@ -17,6 +17,7 @@ import { FOREMAN_READ_TOOL_NAMES } from '@/lib/foreman/engine-brief'
 import { foremanHubTokenRequired, verifyForemanHubToken } from '@/lib/foreman/hub-token'
 import { workspaceHasChiefOfStaff } from '@/lib/foreman/availability.server'
 import { minuteWindow, tooManyCalls } from '@/lib/rate-limit/window'
+import { bearerToken } from '@/lib/secure-compare'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 
@@ -43,8 +44,7 @@ const coworkerCalls = minuteWindow(600, key => console.warn('[hub] a coworker is
 const workspaceCalls = minuteWindow(1200, key => console.warn('[hub] a workspace is over its calls of the minute', { workspaceId: key }))
 
 export async function POST(req: Request): Promise<Response> {
-    const header = req.headers.get('authorization') ?? ''
-    const token = header.startsWith('Bearer ') ? header.slice(7) : ''
+    const token = bearerToken(req)
     const engine = await authenticateEngineToken(token)
     if (!engine) {
         console.warn('[hub] rejected request with invalid/absent engine key')

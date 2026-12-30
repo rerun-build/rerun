@@ -4,6 +4,7 @@ import { workspaceBrand } from '@/lib/brand/workspace'
 import { chargeManagedResult, managedCallRefusal, pricedToolDefs } from '@/lib/managed/billing'
 import { getManagedProvider } from '@/lib/managed/registry'
 import { getTool, toolDefs } from '@/lib/managed/types'
+import { bearerToken } from '@/lib/secure-compare'
 
 // A managed provider's MCP server, hosted by the UI — the "interface" an agent's tool points
 // at instead of the third party. A tiny stateless JSON-RPC 2.0 handler for the four
@@ -69,8 +70,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ provide
     }
 
     if (method === 'tools/call') {
-        const authHeader = req.headers.get('authorization') ?? ''
-        const accessToken = authHeader.startsWith('Bearer ') ? authHeader.slice(7) : ''
+        const accessToken = bearerToken(req)
         if (!accessToken) {
             return rpcResult(id, { content: [{ type: 'text', text: JSON.stringify({ error: `${provider.label} is not connected. Ask the user to connect it.` }) }], isError: true })
         }

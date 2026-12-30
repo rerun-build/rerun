@@ -397,6 +397,14 @@ describe('the checkout', () => {
         await expect(signup.createOrganizationCheckout({ name: 'Second', workspaces: 5, trial: true, color: null, icon: null })).rejects.toMatchObject({ code: 'organizationAlreadyOwned' })
     })
 
+    it('opens no payment when the organization it owns cannot be read', async () => {
+        mocks.identity = { id: OWNER, email: 'owner@nordlys.test', is_anonymous: false }
+        world = organizationWorld({ organizations: [organizationRow()] }, table => (table === 'organizations' ? { data: null, error: { message: 'down' } } : undefined))
+        withServiceRole(world)
+        await expect(signup.createOrganizationCheckout({ name: 'Second', workspaces: 5, trial: true, color: null, icon: null })).rejects.toThrow('down')
+        expect(mocks.stripe.checkout.sessions.create).not.toHaveBeenCalled()
+    })
+
     it('needs a real account', async () => {
         mocks.identity = { id: STRANGER, email: '', is_anonymous: true }
         await expect(signup.createOrganizationCheckout({ name: 'Studio', workspaces: 5, trial: true, color: null, icon: null })).rejects.toMatchObject({ code: 'notAuthenticated' })

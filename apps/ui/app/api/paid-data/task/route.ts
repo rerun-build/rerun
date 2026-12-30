@@ -2,6 +2,7 @@ import { z } from 'zod'
 import { findPaidCall, getWorkspaceBudgetByEngineKey, settlePaidCall } from '@/ee/services/rerunBudget.service'
 import { billedMicros } from '@/lib/paid-data/pricing'
 import { pollTregGeneration } from '@/lib/paid-data/treg'
+import { bearerToken } from '@/lib/secure-compare'
 
 // Where a generation /api/paid-data started stands. The engine asks until it is made, then gets the
 // file's link; the first answer that sees it made bills it, at what Treg reserved when it started.
@@ -10,8 +11,7 @@ export const dynamic = 'force-dynamic'
 const bodySchema = z.object({ task: z.string().min(1).max(200) })
 
 export async function POST(req: Request): Promise<Response> {
-    const header = req.headers.get('authorization') ?? ''
-    const token = header.startsWith('Bearer ') ? header.slice(7) : ''
+    const token = bearerToken(req)
     const budget = token ? await getWorkspaceBudgetByEngineKey(token) : null
     if (!budget) return Response.json({ error: 'Unauthorized' }, { status: 401 })
 

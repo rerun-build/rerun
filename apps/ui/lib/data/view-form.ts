@@ -13,6 +13,7 @@ import {
 } from '@rerun/contracts'
 import { z } from 'zod'
 import { cellInputText } from '@/lib/data/views'
+import { freeName } from '@/lib/free-name'
 
 /** Select value standing for "no column" or "no format": Radix refuses an empty item value. */
 export const NONE = '__none'
@@ -105,14 +106,6 @@ const IMAGE_COLUMN = /(^|_)(image|photo|picture|avatar|thumbnail|logo|cover)($|_
 const GROUP_COLUMN = /(^|_)(status|stage|state|phase|step|category|type|priority)($|_)/i
 const MAX_GUESSED_GROUPS = 12
 
-function freeName(base: string, taken: string[]): string {
-    const lowered = new Set(taken.map(name => name.toLowerCase()))
-    if (!lowered.has(base.toLowerCase())) return base
-    let n = 2
-    while (lowered.has(`${base} ${n}`.toLowerCase())) n++
-    return `${base} ${n}`
-}
-
 // Falls back on the column of the sampled rows with the fewest distinct values, as long as they
 // still repeat: a column where every row differs is an id, not a status.
 function guessGroupColumn(columns: string[], rows: Record<string, unknown>[]): string | undefined {
@@ -131,7 +124,7 @@ function guessGroupColumn(columns: string[], rows: Record<string, unknown>[]): s
 export function quickViewInput(layout: CardLayout, sample: { columns: string[]; rows: Record<string, unknown>[]; takenNames: string[]; baseName: string }): TableViewInput | null {
     const { columns, rows, takenNames, baseName } = sample
     const values = viewToFormValues(undefined, columns)
-    values.name = freeName(baseName, takenNames)
+    values.name = freeName(baseName, takenNames, { ignoreCase: true })
     values.layout = layout
     const title = columns.find(column => TITLE_COLUMN.test(column))
     if (title) values.fields.title = title

@@ -4,6 +4,7 @@ import { after } from 'next/server'
 import type { Database } from '@/app/api/database.types'
 import { authenticateEngineToken } from '@/app/api/_services/workspace-engine.service'
 import { reportWorkspaceEvent } from '@/lib/apps/analytics'
+import { bearerToken } from '@/lib/secure-compare'
 import { claimScreening, contentFingerprint, screenText } from '@/lib/security/screen'
 import { aiHelperOn } from '@/lib/workspace/ai-data.server'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
@@ -40,8 +41,7 @@ async function recordWithheld(workspaceId: number, engineAgentId: string | null,
 }
 
 export async function POST(req: Request): Promise<Response> {
-    const header = req.headers.get('authorization') ?? ''
-    const token = header.startsWith('Bearer ') ? header.slice(7) : ''
+    const token = bearerToken(req)
     if (!token) return Response.json({ error: 'Unauthorized' }, { status: 401 })
 
     let body: unknown

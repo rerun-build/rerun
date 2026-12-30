@@ -71,7 +71,8 @@ export async function ownedOrganization(supabase: Client, userId: string): Promi
     if (error) throw new Error(error.message)
     const organizationId = memberships?.[0]?.organization_id
     if (!organizationId) return null
-    const { data } = await selectMaybeSingle(supabase, 'organizations', ['id', 'name', 'status', 'billing'] as const, { id: organizationId })
+    const { data, error: unread } = await selectMaybeSingle(supabase, 'organizations', ['id', 'name', 'status', 'billing'] as const, { id: organizationId })
+    if (unread) throw new Error(unread.message)
     return data
 }
 

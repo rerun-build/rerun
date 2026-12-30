@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button'
 import { claimPartnerOffer, paidPartnerOfferSession } from '@/ee/services/partner-offer.service'
 import { failureOf } from '@/lib/i18n/action-error'
 import { routes } from '@/lib/routes'
+import { firstValue } from '@/lib/search-params'
 import { getServerSession } from '@/supabase/session/getServerSession'
 import { OfferSignIn } from './OfferSignIn'
 
@@ -14,8 +15,7 @@ import { OfferSignIn } from './OfferSignIn'
 // they paid for lands on their workspace on the spot, like an invitation accepted on arrival.
 export default async function OfferClaimPage({ searchParams }: { searchParams: Promise<{ session_id?: string | string[] }> }) {
     if (!BILLING_ENABLED) notFound()
-    const raw = (await searchParams).session_id
-    const sessionId = (Array.isArray(raw) ? raw[0] : raw)?.trim() ?? ''
+    const sessionId = firstValue((await searchParams).session_id)?.trim() ?? ''
     const t = await getTranslations('auth.offer')
     const tErrors = await getTranslations('errors')
 
