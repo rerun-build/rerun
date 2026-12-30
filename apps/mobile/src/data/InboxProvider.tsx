@@ -1,9 +1,9 @@
-import { realtimeInFilters, type InboxMention } from '@rerun/contracts'
+import { bestEffort, realtimeInFilters, type InboxMention, type SystemMessage } from '@rerun/contracts'
 import { createContext, use, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 
-import { fetchInbox, fetchInboxMentions, markInboxRead } from '@/api/inbox'
+import { fetchInbox, fetchInboxMentions, fetchSystemMessages, markInboxRead } from '@/api/inbox'
 import { useAuth } from '@/auth/AuthProvider'
-import { inboxCount, mentionRowOf, unseenDoneByAgent, type InboxRowItem } from '@/components/inbox/inbox'
+import { inboxCount, mentionRowOf, systemRowOf, unseenDoneByAgent, type InboxRowItem } from '@/components/inbox/inbox'
 import { cachedInbox } from '@/data/local-cache'
 import { useBurstReload, useLiveReload } from '@/data/useLiveReload'
 import { reloadWorkspaceAgents, useWorkspaceAgents } from '@/data/useWorkspaceAgents'
@@ -30,6 +30,8 @@ export function InboxProvider({ children }: { children: ReactNode }) {
     const [read, setRead] = useState<{ workspaceId: number; inbox: InboxState } | null>(null)
     // Teammates' mentions, read beside the inbox and never kept on the phone: they wait on someone.
     const [mentions, setMentions] = useState<{ workspaceId: number; list: InboxMention[] } | null>(null)
+    // The messages of the team behind the app, read the same way.
+    const [systemMessages, setSystemMessages] = useState<{ workspaceId: number; list: SystemMessage[] } | null>(null)
     // Row id → the first read that may show it again: one started after the write landed. A read
     // already on its way when the row was marked would otherwise bring it back.
     const [hidden, setHidden] = useState<Record<string, number>>({})
@@ -48,6 +50,10 @@ export function InboxProvider({ children }: { children: ReactNode }) {
         fetchInboxMentions({ accessToken, workspaceId })
             .then(list => !cancelled && setMentions({ workspaceId, list }))
             .catch(() => {})
+        bestEffort(
+            fetchSystemMessages({ accessToken, workspaceId }).then(list => !cancelled && setSystemMessages({ workspaceId, list })),
+            'mobile.inbox.system-messages'
+        )
         cachedInbox(workspaceId)
             .load(() => fetchInbox({ accessToken, workspaceId }))
             .then(inbox => {
@@ -117,8 +123,9 @@ export function InboxProvider({ children }: { children: ReactNode }) {
         const kept = workspaceId && read?.workspaceId !== workspaceId ? cachedInbox(workspaceId).read() : null
         const inbox: InboxState = read && read.workspaceId === workspaceId ? read.inbox : kept ? { state: 'ready', ...kept, fresh: false } : { state: 'loading' }
         const mentioned = mentions && mentions.workspaceId === workspaceId ? mentions.list.map(mentionRowOf) : []
-        return inbox.state === 'ready' ? { ...inbox, items: [...mentioned, ...inbox.items].filter(item => !(item.id in hidden)) } : inbox
-    }, [read, mentions, workspaceId, hidden])
+        const system = systemMessages && systemMessages.workspaceId === workspaceId ? systemMessages.list.map(systemRowOf) : []
+        return inbox.state === 'ready' ? { ...inbox, items: [...system, ...mentioned, ...inbox.items].filter(item => !(item.id in hidden)) } : inbox
+    }, [read, mentions, systemMessages, workspaceId, hidden])
 
     const markRead = useCallback((items: InboxRowItem[]) => write(items.flatMap(item => item.sessionIds), items.map(item => item.id)), [write])
 

@@ -108,6 +108,7 @@ import { routineOfferDecidedSchema, routineOfferDecideRequestSchema, routineOffe
 import { conversationRoutineRunsSchema } from './routine-runs.js'
 import { skillProposalDecideRequestSchema, skillProposalSchema, skillProposalsListSchema } from './skill-proposal.js'
 import { skillSummariesViewSchema } from './skill.js'
+import { systemMessageSchema } from './system-messages.js'
 import { attachVaultAccountInputSchema, coworkerVaultAccountsSchema } from './vault.js'
 import { voiceCallSchema } from './voice-call.js'
 
@@ -489,6 +490,8 @@ export const mobileApi = {
     getInbox: hubEndpoint({ method: 'GET', path: '/api/v1/inbox', response: inboxSchema }),
     // The teammates' mentions waiting for the caller, which the inbox lists among what needs them.
     listInboxMentions: hubEndpoint({ method: 'GET', path: '/api/v1/inbox/mentions', response: z.array(inboxMentionSchema) }),
+    // The messages of the team behind the app waiting for the caller. A build that never asks for them never has to draw one.
+    listSystemMessages: hubEndpoint({ method: 'GET', path: '/api/v1/inbox/system-messages', response: z.array(systemMessageSchema) }),
     markInboxRead: hubEndpoint({ method: 'POST', path: '/api/v1/inbox/read', body: markHandledSchema, response: 'none' }),
 
     listComputers: hubEndpoint({ method: 'GET', path: '/api/v1/computers', response: computersListSchema }),

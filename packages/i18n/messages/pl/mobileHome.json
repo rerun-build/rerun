@@ -129,6 +129,9 @@
             "title": "{name} wspomina o tobie",
             "detail": "W {agent}: {message}"
         },
+        "system": {
+            "dismiss": "Rozumiem"
+        },
         "decision": {
             "approve": "Zatwierdź",
             "decline": "Odrzuć",

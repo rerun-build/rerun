@@ -85,10 +85,10 @@ function watchAskKindOf(item: InboxRowItem, decision: ConversationDecision | und
     return { kind: 'reply', options: [], toolCallId: null }
 }
 
-// The rows of « Needs you » the watch can show: a teammate's mention is answered in its conversation.
+// The rows of « Needs you » the watch can show: a teammate's mention is answered in its conversation, and a message of the team opens a screen of the phone.
 export function watchRows(items: readonly InboxRowItem[]): InboxRowItem[] {
     return waitingRows(items)
-        .filter(item => item.status !== 'mentioned')
+        .filter(item => item.status !== 'mentioned' && item.status !== 'system')
         .slice(0, WATCH_ASKS_MAX)
 }
 

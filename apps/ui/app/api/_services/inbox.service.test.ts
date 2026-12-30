@@ -2,6 +2,7 @@ import type { WorkspaceContext } from '@/app/api/_auth/ownership'
 import { visibleSpaceIds } from '@/app/api/_auth/access'
 import { markSessionsHandled } from '@/app/api/_services/conversation.service'
 import { markMentionsRead } from '@/app/api/_services/mention.service'
+import { markSystemMessagesRead } from '@/app/api/_services/system-message.service'
 import { readPendingRequest } from '@/app/api/_services/pending-request.service'
 import { readNotificationPrefs } from '@/app/api/_services/notification-prefs.service'
 import { DEFAULT_NOTIFICATION_PREFS, type NotificationScope } from '@/lib/notifications/prefs'
@@ -23,6 +24,7 @@ vi.mock('@/app/api/_services/pending-request.service', () => ({ readPendingReque
 vi.mock('@/lib/foreman/conversation', () => ({ readForemanPendingRequest: vi.fn(async () => null) }))
 vi.mock('@/lib/workspace/features.server', () => ({ workspaceFeaturesOf: vi.fn(async () => ({ credits: true })) }))
 vi.mock('@/app/api/_services/mention.service', () => ({ markMentionsRead: vi.fn() }))
+vi.mock('@/app/api/_services/system-message.service', () => ({ markSystemMessagesRead: vi.fn() }))
 vi.mock('@/app/api/_services/notification-prefs.service', async () => {
     const { DEFAULT_NOTIFICATION_PREFS } = await import('@/lib/notifications/prefs')
     return { readNotificationPrefs: vi.fn(async () => DEFAULT_NOTIFICATION_PREFS) }
@@ -244,5 +246,18 @@ describe('markInboxRead', () => {
         await markInboxRead(ctx, 'all')
 
         expect(markMentionsRead).toHaveBeenCalledWith('me', 7, { all: true })
+    })
+
+    it('reads a message of the team by its own id, and leaves it on all, which older apps send without showing it', async () => {
+        const db = callerReturning([])
+
+        await markInboxRead(ctx, ['system:n-2'])
+        expect(markSystemMessagesRead).toHaveBeenCalledWith('me', 7, ['n-2'])
+        expect(markSessionsHandled).not.toHaveBeenCalled()
+        expect(db.writes('session_reads')).toEqual([])
+
+        vi.mocked(markSystemMessagesRead).mockClear()
+        await markInboxRead(ctx, 'all')
+        expect(markSystemMessagesRead).not.toHaveBeenCalled()
     })
 })

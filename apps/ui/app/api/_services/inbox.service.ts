@@ -3,6 +3,7 @@ import type { WorkspaceContext } from '@/app/api/_auth/ownership'
 import { markSessionsHandled } from '@/app/api/_services/conversation.service'
 import { NOT_ARCHIVED } from '@/app/api/_services/session-history.service'
 import { markMentionsRead } from '@/app/api/_services/mention.service'
+import { markSystemMessagesRead } from '@/app/api/_services/system-message.service'
 import { readNotificationPrefs } from '@/app/api/_services/notification-prefs.service'
 import { readPendingRequest } from '@/app/api/_services/pending-request.service'
 import type { Database } from '@/app/api/database.types'
@@ -15,7 +16,7 @@ import { groupUnseenRuns } from '@/lib/notifications/unseen-runs'
 import { workspaceFeaturesOf } from '@/lib/workspace/features.server'
 import { createClient } from '@/supabase/server'
 import { selectCount, selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
-import { agentAddress, ATTENTION_STATUSES, MENTION_ROW_PREFIX, reportBestEffortFailure, type Inbox, type InboxItem } from '@rerun/contracts'
+import { agentAddress, ATTENTION_STATUSES, MENTION_ROW_PREFIX, reportBestEffortFailure, SYSTEM_ROW_PREFIX, type Inbox, type InboxItem } from '@rerun/contracts'
 
 type SessionReadInsert = Database['public']['Tables']['session_reads']['Insert']
 
@@ -104,12 +105,16 @@ async function settleClosedSpends(ctx: WorkspaceContext, sessions: (AttentionSes
     return new Set(ids.filter(id => !stillWaiting.has(id)))
 }
 
+const idsUnder = (prefix: string, rowIds: string[]) => rowIds.filter(id => id.startsWith(prefix)).map(id => id.slice(prefix.length))
+
 // « Mark as read » on the web: a waiting conversation goes back to idle, a finished run is recorded as
 // seen. `'all'` does both for the whole inbox.
 export async function markInboxRead(ctx: WorkspaceContext, rowIds: string[] | 'all'): Promise<void> {
     // A mention's row names the mention, not a conversation: it leaves with the caller's other mentions.
-    const mentionIds = rowIds === 'all' ? [] : rowIds.filter(id => id.startsWith(MENTION_ROW_PREFIX)).map(id => id.slice(MENTION_ROW_PREFIX.length))
-    const sessionIds = rowIds === 'all' ? 'all' : rowIds.filter(id => !id.startsWith(MENTION_ROW_PREFIX))
+    const mentionIds = rowIds === 'all' ? [] : idsUnder(MENTION_ROW_PREFIX, rowIds)
+    const sessionIds = rowIds === 'all' ? 'all' : rowIds.filter(id => !id.startsWith(MENTION_ROW_PREFIX) && !id.startsWith(SYSTEM_ROW_PREFIX))
+    // « all » leaves the messages of the team: a build that does not show them must not close them unread.
+    if (rowIds !== 'all') await markSystemMessagesRead(ctx.userId, ctx.workspace.id, idsUnder(SYSTEM_ROW_PREFIX, rowIds))
     await markMentionsRead(ctx.userId, ctx.workspace.id, rowIds === 'all' ? { all: true } : { ids: mentionIds })
     if (sessionIds !== 'all' && sessionIds.length === 0) return
     await markSessionsHandled(ctx, sessionIds)

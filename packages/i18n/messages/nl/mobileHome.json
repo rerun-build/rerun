@@ -129,6 +129,9 @@
             "title": "{name} heeft je genoemd",
             "detail": "In {agent}: {message}"
         },
+        "system": {
+            "dismiss": "Begrepen"
+        },
         "decision": {
             "approve": "Goedkeuren",
             "decline": "Weigeren",

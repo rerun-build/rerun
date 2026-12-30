@@ -129,6 +129,9 @@
             "title": "{name} menyebut anda",
             "detail": "Dalam {agent}: {message}"
         },
+        "system": {
+            "dismiss": "Faham"
+        },
         "decision": {
             "approve": "Luluskan",
             "decline": "Tolak",

@@ -1,4 +1,4 @@
-import type { Inbox, InboxItem } from '@rerun/contracts'
+import type { Inbox, InboxItem, SystemMessage } from '@rerun/contracts'
 import { act, renderHook } from '@testing-library/react-native'
 import type { ReactNode } from 'react'
 
@@ -11,11 +11,12 @@ import { InboxProvider, useInbox } from './InboxProvider'
 
 const mockFetchInbox = jest.fn<Promise<Inbox>, []>()
 const mockMarkInboxRead = jest.fn<Promise<void>, [unknown, string[] | 'all']>()
+const mockFetchSystemMessages = jest.fn<Promise<SystemMessage[]>, []>()
 const mockFetchBoardAgents = jest.fn<Promise<{ id: string }[]>, []>()
 
 jest.mock('expo-file-system', () => ({ Directory: class {}, File: class {}, Paths: {} }))
 jest.mock('@/api/board', () => ({ fetchBoardAgents: () => mockFetchBoardAgents() }))
-jest.mock('@/api/inbox', () => ({ fetchInbox: () => mockFetchInbox(), fetchInboxMentions: async () => [], markInboxRead: (caller: unknown, ids: string[] | 'all') => mockMarkInboxRead(caller, ids) }))
+jest.mock('@/api/inbox', () => ({ fetchInbox: () => mockFetchInbox(), fetchInboxMentions: async () => [], fetchSystemMessages: () => mockFetchSystemMessages(), markInboxRead: (caller: unknown, ids: string[] | 'all') => mockMarkInboxRead(caller, ids) }))
 jest.mock('@/auth/AuthProvider', () => ({ useAuth: () => ({ session: { access_token: 't', user: { id: 'u1' } }, me: { user: { id: 'u1' }, workspace: { id: 7 } } }) }))
 jest.mock('@/auth/supabase', () => ({ supabase: require('@/test/realtime').fakeSupabase }))
 jest.mock('@/notifications/push', () => ({ setBadge: async () => {} }))
@@ -39,6 +40,8 @@ describe('InboxProvider', () => {
         realtime.reset()
         mockFetchInbox.mockReset()
         mockMarkInboxRead.mockReset()
+        mockFetchSystemMessages.mockReset()
+        mockFetchSystemMessages.mockResolvedValue([])
         mockFetchBoardAgents.mockReset()
         mockFetchBoardAgents.mockResolvedValue([{ id: 'a2' }, { id: 'a1' }])
     })
@@ -120,5 +123,27 @@ describe('InboxProvider', () => {
         })
         await act(async () => jest.advanceTimersByTime(BURST_MS))
         expect(mockFetchInbox).toHaveBeenCalledTimes(2)
+    })
+
+    it('lists a message of the team beside the conversations, and closes it by its own id', async () => {
+        mockFetchInbox.mockResolvedValue(inboxWith(item('one')))
+        mockFetchSystemMessages.mockResolvedValue([{ id: 'n-1', title: 'Shipped', message: 'It is there.', action: null, createdAt: '2026-12-30T10:00:00Z' }])
+        mockMarkInboxRead.mockResolvedValue()
+        const { result } = await renderHook(() => useInbox(), { wrapper })
+        await act(async () => {})
+        expect(result.current.state === 'ready' && result.current.items.map(i => i.id)).toEqual(['system:n-1', 'one'])
+
+        await act(async () => result.current.state === 'ready' && result.current.markRead([result.current.items[0]]))
+        expect(mockMarkInboxRead).toHaveBeenCalledWith(expect.anything(), ['system:n-1'])
+        expect(result.current.state === 'ready' && result.current.items.map(i => i.id)).toEqual(['one'])
+    })
+
+    // A hub older than the messages of the team answers 404.
+    it('keeps the inbox when the messages of the team cannot be read', async () => {
+        mockFetchInbox.mockResolvedValue(inboxWith(item('one')))
+        mockFetchSystemMessages.mockRejectedValue(new Error('404'))
+        const { result } = await renderHook(() => useInbox(), { wrapper })
+        await act(async () => {})
+        expect(result.current.state === 'ready' && result.current.items.map(i => i.id)).toEqual(['one'])
     })
 })

@@ -129,6 +129,9 @@
             "title": "{name} tě zmiňuje",
             "detail": "V {agent}: {message}"
         },
+        "system": {
+            "dismiss": "Rozumím"
+        },
         "decision": {
             "approve": "Schválit",
             "decline": "Zamítnout",

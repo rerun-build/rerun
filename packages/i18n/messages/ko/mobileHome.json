@@ -129,6 +129,9 @@
             "title": "{name}님이 나를 멘션했어요",
             "detail": "{agent} 대화: {message}"
         },
+        "system": {
+            "dismiss": "확인"
+        },
         "decision": {
             "approve": "승인",
             "decline": "거절",

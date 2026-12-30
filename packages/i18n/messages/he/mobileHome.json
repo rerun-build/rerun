@@ -129,6 +129,9 @@
             "title": "אזכור מאת {name}",
             "detail": "בשיחה עם {agent}: {message}"
         },
+        "system": {
+            "dismiss": "הבנתי"
+        },
         "decision": {
             "approve": "אישור",
             "decline": "דחייה",

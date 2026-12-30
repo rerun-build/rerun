@@ -129,6 +129,9 @@
             "title": "{name}があなたをメンションしました",
             "detail": "{agent}内：{message}"
         },
+        "system": {
+            "dismiss": "OK"
+        },
         "decision": {
             "approve": "承認",
             "decline": "却下",

@@ -8,7 +8,7 @@ import { ApiError } from '@/api/client'
 import { replyToConversation } from '@/api/chat'
 import { fetchConversationDecision } from '@/api/inbox'
 import { useCaller } from '@/auth/useCaller'
-import type { InboxRowItem } from '@/components/inbox/inbox'
+import type { ConversationRowItem } from '@/components/inbox/inbox'
 import { AppText } from '@/components/ui/AppText'
 import { Button } from '@/components/ui/Button'
 import { GlassStatus } from '@/components/ui/GlassStatus'
@@ -32,7 +32,7 @@ const ASKING: Phase = { step: 'asking' }
  * shows, for the list to keep the row its next read drops; `onSettled` once the receipt was read, or when
  * the request had been answered elsewhere already.
  */
-export function InboxRowDecision({ item, onHold, onSettled }: { item: InboxRowItem; onHold: (item: InboxRowItem, held: boolean) => void; onSettled: (item: InboxRowItem) => void }) {
+export function InboxRowDecision({ item, onHold, onSettled }: { item: ConversationRowItem; onHold: (item: ConversationRowItem, held: boolean) => void; onSettled: (item: ConversationRowItem) => void }) {
     const caller = useCaller()
     const theme = useTheme()
     const t = useTranslations('mobileHome.inbox.decision')

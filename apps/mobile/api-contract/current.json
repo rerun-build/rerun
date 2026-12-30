@@ -25222,6 +25222,79 @@
                 "x-mobile-api": "markInboxRead"
             }
         },
+        "/api/v1/inbox/system-messages": {
+            "get": {
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "items": {
+                                        "properties": {
+                                            "action": {
+                                                "nullable": true,
+                                                "properties": {
+                                                    "destination": {
+                                                        "type": "string"
+                                                    },
+                                                    "label": {
+                                                        "type": "string"
+                                                    },
+                                                    "url": {
+                                                        "nullable": true,
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "label",
+                                                    "destination",
+                                                    "url"
+                                                ],
+                                                "type": "object"
+                                            },
+                                            "createdAt": {
+                                                "type": "string"
+                                            },
+                                            "id": {
+                                                "type": "string"
+                                            },
+                                            "message": {
+                                                "type": "string"
+                                            },
+                                            "title": {
+                                                "type": "string"
+                                            }
+                                        },
+                                        "required": [
+                                            "id",
+                                            "title",
+                                            "message",
+                                            "action",
+                                            "createdAt"
+                                        ],
+                                        "type": "object"
+                                    },
+                                    "type": "array"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "listSystemMessages"
+            }
+        },
         "/api/v1/invitations/{token}/accept": {
             "post": {
                 "parameters": [

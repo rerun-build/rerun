@@ -129,6 +129,9 @@
             "title": "{name} đã nhắc đến bạn",
             "detail": "Trong {agent}: {message}"
         },
+        "system": {
+            "dismiss": "Đã hiểu"
+        },
         "decision": {
             "approve": "Phê duyệt",
             "decline": "Từ chối",

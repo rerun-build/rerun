@@ -15,6 +15,13 @@ function hrefOf(agentId: string, conversationId: string | null, messageId: strin
     return { pathname: '/chat/[id]', params: { id: conversationId ?? 'new', to: agentId, ...(conversationId && messageId && { message: messageId }) } }
 }
 
+// What a tapped push opens: its conversation, or the inbox for a message of the team, which waits there.
+// A notice of the workspace opens the app and nothing more.
+function pushHrefOf(kind: string | null, agentId: string | null, conversationId: string | null, messageId: string | null): Href | null {
+    if (kind === 'system') return '/inbox'
+    return agentId === null ? null : hrefOf(agentId, conversationId, messageId)
+}
+
 type Target = { id: string; workspaceId: number | null; href: Href }
 
 // The phone moves to the target's workspace first; its conversation is handed to `OpenPushTarget` only
@@ -57,14 +64,16 @@ export function usePushTarget() {
 
     const identifier = response?.notification.request.identifier ?? null
     const data = response ? pushDataOf(response.notification) : null
+    const kind = data?.kind ?? null
     const agentId = data?.agentId ?? null
     const conversationId = data?.conversationId ?? null
     const workspaceId = data?.workspaceId ?? null
     const messageId = data?.messageId ?? null
-    const target = useMemo(
-        () => (identifier !== null && identifier !== handledId && agentId !== null ? { id: identifier, workspaceId, href: hrefOf(agentId, conversationId, messageId) } : null),
-        [identifier, handledId, agentId, workspaceId, conversationId, messageId]
-    )
+    const target = useMemo(() => {
+        if (identifier === null || identifier === handledId) return null
+        const href = pushHrefOf(kind, agentId, conversationId, messageId)
+        return href ? { id: identifier, workspaceId, href } : null
+    }, [identifier, handledId, kind, agentId, workspaceId, conversationId, messageId])
     return useTargetInItsWorkspace(target, setHandledId)
 }
 

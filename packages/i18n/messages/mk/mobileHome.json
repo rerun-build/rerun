@@ -129,6 +129,9 @@
             "title": "{name} те спомна",
             "detail": "Кај {agent}: {message}"
         },
+        "system": {
+            "dismiss": "Разбрав"
+        },
         "decision": {
             "approve": "Одобри",
             "decline": "Одбиј",

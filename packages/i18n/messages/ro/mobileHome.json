@@ -129,6 +129,9 @@
             "title": "{name} v-a menționat",
             "detail": "În {agent}: {message}"
         },
+        "system": {
+            "dismiss": "Am înțeles"
+        },
         "decision": {
             "approve": "Aprobă",
             "decline": "Refuză",

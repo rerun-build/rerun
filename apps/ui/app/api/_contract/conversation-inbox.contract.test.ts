@@ -145,6 +145,13 @@ describe('a conversation in the mobile app', () => {
             ])
         })
 
+        it('lists the messages of the team waiting for the caller, never one meant for someone else', async () => {
+            const { GET } = await import('@/app/api/v1/inbox/system-messages/route')
+            expect(await expectContract(mobileApi.listSystemMessages, await callRoute(GET, mobileApi.listSystemMessages))).toEqual([
+                { id: 'n-system-ada', title: 'Your request shipped: spreadsheet export', message: 'You can now export a table to a spreadsheet.', action: { label: "See what's new", destination: 'whats_new', url: null }, createdAt: '2026-11-19T08:50:00.000Z' },
+            ])
+        })
+
         it('marks the rows read', async () => {
             const { POST } = await import('@/app/api/v1/inbox/read/route')
             await expectContract(mobileApi.markInboxRead, await callRoute(POST, mobileApi.markInboxRead, { body: { sessionIds: [PRICING, MORNING_RUN_2] } }))

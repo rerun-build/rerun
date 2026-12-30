@@ -3,7 +3,7 @@ import { act, fireEvent, render, screen } from '@testing-library/react-native'
 import { router } from 'expo-router'
 import { Alert } from 'react-native'
 
-import { mentionRowOf, type InboxRowItem } from './inbox'
+import { mentionRowOf, systemRowOf, type InboxRowItem } from './inbox'
 import { InboxSheet } from './InboxSheet'
 
 const mockInbox = { state: 'ready' as const, items: [] as InboxRowItem[], running: 0, fresh: true, markRead: jest.fn(), reload: jest.fn() }
@@ -21,6 +21,15 @@ jest.mock('@/components/ui/NativeMenu', () => jest.requireActual('@/test/native-
 jest.mock('@/components/inbox/ChiefOfStaffCard', () => {
     const { Text } = jest.requireActual('react-native')
     return { ChiefOfStaffCard: ({ recap, onOpen }: { recap: InboxRowItem; onOpen: (recap: InboxRowItem) => void }) => <Text onPress={() => onOpen(recap)}>{`card ${recap.title}`}</Text> }
+})
+jest.mock('@/components/inbox/SystemMessageRow', () => {
+    const { Text } = jest.requireActual('react-native')
+    return { SystemMessageRow: ({ item, onAct, onMarkRead }: { item: InboxRowItem; onAct: (item: InboxRowItem) => void; onMarkRead: (item: InboxRowItem) => void }) => (
+        <>
+            <Text onPress={() => onAct(item)}>{`act ${item.id}`}</Text>
+            <Text onPress={() => onMarkRead(item)}>{`dismiss ${item.id}`}</Text>
+        </>
+    ) }
 })
 jest.mock('@/components/inbox/InboxRow', () => {
     const { Text } = jest.requireActual('react-native')
@@ -44,6 +53,7 @@ const done = item('done', { count: 3 })
 const headsUp = item('heads-up', { status: 'awaiting_ack' })
 const recap = item('recap', { agentId: FOREMAN_AGENT_ID, status: 'awaiting_ack', title: 'Your morning', sessionId: 'cos-1' })
 const mention = mentionRowOf({ id: 'n-1', conversationId: 's9', agentId: 'a1', agentName: 'Closer', authorName: 'Alice Martin', authorAvatarUrl: null, boxName: 'Sales', message: '@bruno look', messageId: 'engine-42', createdAt: '2026-11-19T08:00:00Z' })
+const systemRow = systemRowOf({ id: 'n-2', title: 'Shipped', message: 'It is there.', action: { label: 'Open AI providers', destination: 'ai_providers', url: null }, createdAt: '2026-12-30T10:00:00Z' })
 
 describe('Needs you on the phone', () => {
     beforeEach(() => {
@@ -237,5 +247,22 @@ describe('Mark as read and Clear all on the phone', () => {
         mockInbox.fresh = false
         await screen.rerender(<InboxSheet />)
         expect(screen.getByText('Mark notifications as read (disabled)')).toBeTruthy()
+    })
+
+    it('closes a message of the team with its button, which opens the screen it is about', async () => {
+        mockInbox.items = [systemRow, approval]
+        await render(<InboxSheet />)
+        await fireEvent.press(screen.getByText('act system:n-2'))
+        expect(mockInbox.markRead).toHaveBeenCalledWith([systemRow])
+        expect(router.back).toHaveBeenCalled()
+        expect(router.push).toHaveBeenCalledWith('/providers')
+    })
+
+    it('puts a message of the team aside without opening anything', async () => {
+        mockInbox.items = [systemRow]
+        await render(<InboxSheet />)
+        await fireEvent.press(screen.getByText('dismiss system:n-2'))
+        expect(mockInbox.markRead).toHaveBeenCalledWith([systemRow])
+        expect(router.push).not.toHaveBeenCalled()
     })
 })

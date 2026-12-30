@@ -324,6 +324,18 @@ describe('push display and taps', () => {
         expect(mockDispatch).not.toHaveBeenCalled()
     })
 
+    it('opens the inbox of its workspace for a message of the team, and nothing for a notice', async () => {
+        mockLastResponse = { notification: notification({ workspaceId: 18259, agentId: null, conversationId: null, kind: 'system' }, 'n-system') }
+        await renderRouting()
+        expect(mockPush).toHaveBeenCalledWith('/inbox')
+
+        mockPush.mockClear()
+        mockLastResponse = { notification: notification({ workspaceId: 18259, agentId: null, conversationId: null, kind: 'notice' }, 'n-notice') }
+        await view!.rerender(<Routing />)
+        await settle()
+        expect(mockPush).not.toHaveBeenCalled()
+    })
+
     // RER-1528: pushed above a sheet, the conversation opened inside it, its header pushed down by the sheet's top.
     async function tapWith(routes: MockRoute[]) {
         mockRoot.state = appStackOf(routes)

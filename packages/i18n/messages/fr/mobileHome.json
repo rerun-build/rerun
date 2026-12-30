@@ -129,6 +129,9 @@
             "title": "{name} vous a mentionné",
             "detail": "Dans {agent} : {message}"
         },
+        "system": {
+            "dismiss": "Compris"
+        },
         "decision": {
             "approve": "Approuver",
             "decline": "Refuser",

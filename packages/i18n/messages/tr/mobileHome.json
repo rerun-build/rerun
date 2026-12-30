@@ -129,6 +129,9 @@
             "title": "{name} sizden bahsetti",
             "detail": "{agent} içinde: {message}"
         },
+        "system": {
+            "dismiss": "Anladım"
+        },
         "decision": {
             "approve": "Onayla",
             "decline": "Reddet",

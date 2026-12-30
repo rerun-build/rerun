@@ -129,6 +129,9 @@
             "title": "{name} те помиње",
             "detail": "{agent}: {message}"
         },
+        "system": {
+            "dismiss": "Разумем"
+        },
         "decision": {
             "approve": "Одобри",
             "decline": "Одбиј",

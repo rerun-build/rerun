@@ -11,9 +11,9 @@ const NO_ENTRIES: WhatsNewEntry[] = []
 
 const newestOf = (entries: readonly WhatsNewEntry[]) => entries.reduce((newest, entry) => (Date.parse(entry.publishedAt) > Date.parse(newest) ? entry.publishedAt : newest), entries[0].publishedAt)
 
-// The announcements written for the phone that it has not shown yet, and the way to mark the shown ones
+// The announcements written for the phone, those it has not shown yet, and the way to mark the shown ones
 // read: on the hub, which keeps the phone's cursor, and in the cache, so nothing offers them again.
-export function useWhatsNew(): { unread: WhatsNewEntry[]; markRead: (shown: readonly WhatsNewEntry[]) => void } {
+export function useWhatsNew(): { entries: WhatsNewEntry[]; unread: WhatsNewEntry[]; markRead: (shown: readonly WhatsNewEntry[]) => void } {
     const { session, me } = useAuth()
     const accessToken = session?.access_token
     const workspaceId = me?.workspace.id
@@ -29,5 +29,5 @@ export function useWhatsNew(): { unread: WhatsNewEntry[]; markRead: (shown: read
         bestEffort(markWhatsNewSeen({ accessToken: accessToken!, workspaceId: workspaceId! }, seenAt), 'mobile.whats-new.seen')
     })
 
-    return { unread, markRead }
+    return { entries: value?.entries ?? NO_ENTRIES, unread, markRead }
 }

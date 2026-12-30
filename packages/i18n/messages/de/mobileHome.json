@@ -129,6 +129,9 @@
             "title": "{name} hat dich erwähnt",
             "detail": "In {agent}: {message}"
         },
+        "system": {
+            "dismiss": "Verstanden"
+        },
         "decision": {
             "approve": "Genehmigen",
             "decline": "Ablehnen",

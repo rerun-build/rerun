@@ -8,8 +8,10 @@ import { useTranslations } from 'use-intl'
 
 import { HomeSkeleton } from '@/components/home/HomeSkeleton'
 import { ChiefOfStaffCard } from '@/components/inbox/ChiefOfStaffCard'
-import { inboxCount, recapRowOf, settledKeyOf, waitingRows, type InboxRowItem } from '@/components/inbox/inbox'
+import { inboxCount, isSystemRow, recapRowOf, settledKeyOf, waitingRows, type ConversationRowItem, type InboxRowItem, type SystemRowItem } from '@/components/inbox/inbox'
 import { InboxRow } from '@/components/inbox/InboxRow'
+import { openSystemDestination } from '@/components/inbox/system-destination'
+import { SystemMessageRow } from '@/components/inbox/SystemMessageRow'
 import { AppText } from '@/components/ui/AppText'
 import { GLASS_BUTTON_SIZE, GlassButton } from '@/components/ui/GlassButton'
 import { GlassStatus } from '@/components/ui/GlassStatus'
@@ -34,18 +36,25 @@ export function InboxSheet() {
     const [held, setHeld] = useState<ReadonlyMap<string, InboxRowItem>>(new Map())
     const rows = inbox.state === 'ready' ? waitingRows([...inbox.items.filter(item => !held.has(item.id)), ...held.values()]).filter(item => !settled.has(settledKeyOf(item))) : []
     const recap = inbox.state === 'ready' ? recapRowOf(inbox.items.filter(item => !settled.has(settledKeyOf(item)))) : null
-    // What only informs (errors, mentions) leaves from the menu at once; the requests only with « Clear all », after a confirmation.
+    // What only informs (errors, mentions, messages of the team) leaves from the menu at once; the requests only with « Clear all », after a confirmation.
     const informative = rows.filter(item => !needsYou(item.status))
     const requests = rows.length - informative.length
     // Never off the copy kept from the last visit: what leaves is what the hub says waits now.
     const fresh = inbox.state === 'ready' && inbox.fresh
 
     // A mention is read once opened, on the message it was made in, as on the web; a request stays until it is answered.
-    const open = (item: InboxRowItem) => {
+    const open = (item: ConversationRowItem) => {
         if (item.status === 'mentioned') inbox.markRead([item])
         router.back()
         const message = item.status === 'mentioned' ? item.mention.messageId : null
         router.push({ pathname: '/chat/[id]', params: { id: item.sessionId, to: item.agentId, ...(message && { message }) } })
+    }
+
+    // A message of the team leaves with its button, which opens the screen it is about.
+    const act = (item: SystemRowItem) => {
+        inbox.markRead([item])
+        router.back()
+        openSystemDestination(item.systemMessage.action)
     }
 
     // Read once opened: the Chief of Staff's conversation does not clear a heads-up on its own. A held
@@ -132,7 +141,7 @@ export function InboxSheet() {
 
             {rows.map(item => (
                 <Animated.View key={item.id} layout={layout} exiting={FADE_OUT}>
-                    <InboxRow item={item} onOpen={open} onHold={hold} onSettled={settle} onMarkRead={row => markRead([row])} />
+                    {isSystemRow(item) ? <SystemMessageRow item={item} onAct={act} onMarkRead={row => markRead([row])} /> : <InboxRow item={item} onOpen={open} onHold={hold} onSettled={settle} onMarkRead={row => markRead([row])} />}
                 </Animated.View>
             ))}
         </ScrollView>

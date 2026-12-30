@@ -129,6 +129,9 @@
             "title": "{name} 提及了您",
             "detail": "在 {agent} 中：{message}"
         },
+        "system": {
+            "dismiss": "我知道了"
+        },
         "decision": {
             "approve": "核准",
             "decline": "拒絕",

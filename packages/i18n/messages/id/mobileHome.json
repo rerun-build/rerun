@@ -129,6 +129,9 @@
             "title": "{name} menyebut Anda",
             "detail": "Di {agent}: {message}"
         },
+        "system": {
+            "dismiss": "Mengerti"
+        },
         "decision": {
             "approve": "Setujui",
             "decline": "Tolak",

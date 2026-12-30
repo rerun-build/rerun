@@ -129,6 +129,9 @@
             "title": "{name} упоминает вас",
             "detail": "В чате «{agent}»: {message}"
         },
+        "system": {
+            "dismiss": "Понятно"
+        },
         "decision": {
             "approve": "Одобрить",
             "decline": "Отклонить",

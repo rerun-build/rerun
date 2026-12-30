@@ -1,4 +1,4 @@
-import { mobileApi, type ConversationDecision, type Inbox, type InboxMention } from '@rerun/contracts'
+import { mobileApi, type ConversationDecision, type Inbox, type InboxMention, type SystemMessage } from '@rerun/contracts'
 
 import { hub, type Caller } from '@/api/client'
 
@@ -8,6 +8,10 @@ export async function fetchInbox(caller: Caller): Promise<Inbox> {
 
 export async function fetchInboxMentions(caller: Caller): Promise<InboxMention[]> {
     return hub(mobileApi.listInboxMentions, caller)
+}
+
+export async function fetchSystemMessages(caller: Caller): Promise<SystemMessage[]> {
+    return hub(mobileApi.listSystemMessages, caller)
 }
 
 export async function markInboxRead(caller: Caller, sessionIds: string[]): Promise<void> {

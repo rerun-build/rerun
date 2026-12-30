@@ -129,6 +129,9 @@
             "title": "أشار إليك {name}",
             "detail": "في {agent}: {message}"
         },
+        "system": {
+            "dismiss": "حسنًا"
+        },
         "decision": {
             "approve": "موافقة",
             "decline": "رفض",

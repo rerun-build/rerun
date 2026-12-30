@@ -1,12 +1,22 @@
-import { isChiefOfStaffRecap, MENTION_ROW_PREFIX, waitsOnYou, type AgentStatus, type InboxItem, type InboxMention, type InboxStatus } from '@rerun/contracts'
+import { isChiefOfStaffRecap, MENTION_ROW_PREFIX, SYSTEM_ROW_PREFIX, SYSTEM_SENDER_NAME, waitsOnYou, type AgentStatus, type InboxItem, type InboxMention, type InboxStatus, type SystemMessage } from '@rerun/contracts'
 
-// A row of the inbox: what the hub's inbox lists, or a teammate's `@`, read beside it. A mention's row
-// marks itself read by its own id, which the hub tells from a conversation's.
-export type InboxRowItem = InboxItem | (Omit<InboxItem, 'status'> & { status: 'mentioned'; mention: InboxMention })
+// A row of the inbox: what the hub's inbox lists, or a teammate's `@` and a message of the team behind
+// the app, read beside it. Those two mark themselves read by their own id, which the hub tells from a conversation's.
+export type ConversationRowItem = InboxItem | (Omit<InboxItem, 'status'> & { status: 'mentioned'; mention: InboxMention })
+export type SystemRowItem = Omit<InboxItem, 'status'> & { status: 'system'; systemMessage: SystemMessage }
+export type InboxRowItem = ConversationRowItem | SystemRowItem
 
-export function mentionRowOf(mention: InboxMention): InboxRowItem {
+export const isSystemRow = (item: InboxRowItem): item is SystemRowItem => item.status === 'system'
+
+export function mentionRowOf(mention: InboxMention): ConversationRowItem {
     const id = `${MENTION_ROW_PREFIX}${mention.id}`
     return { id, sessionId: mention.conversationId, sessionIds: [id], agentId: mention.agentId, agentName: mention.agentName, status: 'mentioned', title: mention.authorName, message: mention.message, updatedAt: mention.createdAt, count: 1, mention }
+}
+
+// About no coworker and no conversation: only its own id stands for it.
+export function systemRowOf(systemMessage: SystemMessage): SystemRowItem {
+    const id = `${SYSTEM_ROW_PREFIX}${systemMessage.id}`
+    return { id, sessionId: id, sessionIds: [id], agentId: '', agentName: SYSTEM_SENDER_NAME, status: 'system', title: systemMessage.title, message: systemMessage.message, updatedAt: systemMessage.createdAt, count: 1, systemMessage }
 }
 
 // The finished conversations each coworker left unopened, the « Done N » of its row: one per conversation,

@@ -129,6 +129,9 @@
             "title": "{name} згадує вас",
             "detail": "У {agent}: {message}"
         },
+        "system": {
+            "dismiss": "Зрозуміло"
+        },
         "decision": {
             "approve": "Схвалити",
             "decline": "Відхилити",

@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react-native'
 
-import type { InboxRowItem } from '@/components/inbox/inbox'
+import type { ConversationRowItem } from '@/components/inbox/inbox'
 import { InboxRow } from '@/components/inbox/InboxRow'
 
 jest.mock('@/components/ui/CoworkerFace', () => ({ CoworkerFace: () => null }))
@@ -20,7 +20,7 @@ jest.mock('@/components/inbox/InboxRowDecision', () => {
     return { InboxRowDecision: () => <Text accessibilityRole="button">Approve</Text> }
 })
 
-const item = { id: 'session-1', sessionId: 'session-1', sessionIds: ['session-1'], agentId: 'scout', agentName: 'Scout', status: 'awaiting_approval', title: 'Leads', message: 'Send the 3 leads?', updatedAt: '2026-12-22T10:00:00Z', count: 1 } as InboxRowItem
+const item = { id: 'session-1', sessionId: 'session-1', sessionIds: ['session-1'], agentId: 'scout', agentName: 'Scout', status: 'awaiting_approval', title: 'Leads', message: 'Send the 3 leads?', updatedAt: '2026-12-22T10:00:00Z', count: 1 } as ConversationRowItem
 
 describe('InboxRow', () => {
     it("keeps its answers out of the row's button, for VoiceOver to reach them", async () => {

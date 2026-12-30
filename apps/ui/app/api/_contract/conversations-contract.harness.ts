@@ -103,6 +103,10 @@ export const notifications: Row<'notifications'>[] = [
     // Grace mentioned Ada in the pricing conversation, and Ada mentioned Grace: only the first is Ada's.
     { id: 'n-mention-ada', workspace_id: 7, agent_id: AGENT, engine_session_id: 'eng-pricing', event: 'member.mentioned', kind: 'info', message: '@ada can you check the price list?', metadata: { authorId: 'user-grace', authorName: 'Grace Hopper', agentName: 'Scout', boxName: 'Sales', conversationId: PRICING, messageId: 'engine-msg-m1' }, recipients: { 'user-ada': 'mentioned' }, read_at: null, created_at: '2026-11-19T08:45:00.000Z' },
     { id: 'n-mention-grace', workspace_id: 7, agent_id: AGENT, engine_session_id: 'eng-pricing', event: 'member.mentioned', kind: 'info', message: '@grace look', metadata: { authorId: 'user-ada', authorName: 'Ada Lovelace', agentName: 'Scout', boxName: 'Sales', conversationId: PRICING, messageId: null }, recipients: { 'user-grace': 'mentioned' }, read_at: null, created_at: '2026-11-19T08:46:00.000Z' },
+    // The team wrote to Ada and to Grace: each reads their own, and one Ada closed is gone.
+    { id: 'n-system-ada', workspace_id: 7, event: 'system.message', kind: 'info', message: 'You can now export a table to a spreadsheet.', metadata: { key: 'feature-request:1:shipped', title: 'Your request shipped: spreadsheet export', action: { label: "See what's new", destination: 'whats_new', url: null } }, recipients: { 'user-ada': 'workspace' }, read_at: null, created_at: '2026-11-19T08:50:00.000Z' },
+    { id: 'n-system-ada-read', workspace_id: 7, event: 'system.message', kind: 'info', message: 'Closed already.', metadata: { key: 'message:1', title: 'Closed', action: null }, recipients: { 'user-ada': 'workspace' }, read_at: '2026-11-19T08:00:00.000Z', created_at: '2026-11-18T08:50:00.000Z' },
+    { id: 'n-system-grace', workspace_id: 7, event: 'system.message', kind: 'info', message: 'For Grace.', metadata: { key: 'message:2', title: 'For Grace', action: null }, recipients: { 'user-grace': 'workspace' }, read_at: null, created_at: '2026-11-19T08:50:00.000Z' },
 ]
 
 export const unseenRuns: Database['public']['Functions']['unseen_runs']['Returns'] = [

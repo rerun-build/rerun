@@ -129,6 +129,9 @@
             "title": "{name} те спомена",
             "detail": "В {agent}: {message}"
         },
+        "system": {
+            "dismiss": "Разбрах"
+        },
         "decision": {
             "approve": "Одобряване",
             "decline": "Отказ",
