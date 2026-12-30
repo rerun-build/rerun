@@ -10,6 +10,7 @@ import { DeleteConnectionButton, type DeleteResult } from '@/components/connecti
 import { DetailBlock } from '@/components/connections/DetailBlock'
 import { ModelBuckets } from '@/components/connections/ModelBuckets'
 import { OpencodeModels } from '@/components/connections/OpencodeModels'
+import { AntigravityRiskAlert } from '@/components/connections/plan-connect/AntigravityRisk'
 import { PlanConnect } from '@/components/connections/plan-connect/PlanConnect'
 import { PlanLimitsBlock } from '@/components/connections/PlanLimitsBlock'
 import { Alert, AlertDescription } from '@/components/ui/alert'
@@ -47,13 +48,14 @@ type ConnectionDetailProps = {
     // A sign-in stored by the hub (Grok) or the machine (Google AI) on its own, on this connection.
     onSignedIn: (id: string) => Promise<MutationResult>
     onDelete: (id: string) => Promise<DeleteResult>
+    onUseGoogleKey?: () => void
     // A member reads the connection; every control is held disabled, the reason on top.
     readOnlyReason?: string
 }
 
 // Everything one named credential of the workspace owns. Every edit persists immediately: a moved
 // model is a PATCH, a pasted key is a PATCH, and a failed one says so under the header.
-export function ConnectionDetail({ connection, credit, defaultModel, reconnectRequested = false, onReconnected, onBack, onUpdate, onUpdateKeys, onSignedIn, onDelete, readOnlyReason }: ConnectionDetailProps) {
+export function ConnectionDetail({ connection, credit, defaultModel, reconnectRequested = false, onReconnected, onBack, onUpdate, onUpdateKeys, onSignedIn, onDelete, onUseGoogleKey, readOnlyReason }: ConnectionDetailProps) {
     const t = useTranslations('connections')
     const tErrors = useTranslations('chatErrors')
     const errorText = useErrorText()
@@ -126,7 +128,8 @@ export function ConnectionDetail({ connection, credit, defaultModel, reconnectRe
                 <fieldset disabled={!!readOnlyReason} className="contents space-y-5">
                 {readOnlyReason && <p className="text-xs text-muted-foreground">{t('detail.readOnly', { reason: readOnlyReason })}</p>}
                 {error && <p className="text-[11px] text-destructive">{error}</p>}
-                <SourceAlert connection={connection} credit={credit} reconnectRequested={rejected} onKeys={applyKeys} onSignedIn={signedInAgain} />
+                <SourceAlert connection={connection} credit={credit} reconnectRequested={rejected} onKeys={applyKeys} onSignedIn={signedInAgain} onUseGoogleKey={onUseGoogleKey} />
+                {connection.provider === 'antigravity' && connection.connected && !rejected && <AntigravityRiskAlert onUseKey={onUseGoogleKey} />}
                 {connection.accountTier?.id === ANTIGRAVITY_FREE_TIER && connection.connected && (
                     <Alert variant="info">
                         <AlertDescription>{t('antigravity.freeTier')}</AlertDescription>
@@ -173,9 +176,9 @@ function AlertBlock({ children }: { children: ReactNode }) {
 }
 
 // Renders nothing while a source works: switching account or key is remove, then add again.
-type SourceAlertProps = { connection: BoxConnection; credit: RerunCredit; reconnectRequested: boolean; onKeys: (keys: Record<string, string>) => Promise<MutationResult>; onSignedIn: (id: string) => Promise<MutationResult> }
+type SourceAlertProps = { connection: BoxConnection; credit: RerunCredit; reconnectRequested: boolean; onKeys: (keys: Record<string, string>) => Promise<MutationResult>; onSignedIn: (id: string) => Promise<MutationResult>; onUseGoogleKey?: () => void }
 
-function SourceAlert({ connection, credit, reconnectRequested, onKeys, onSignedIn }: SourceAlertProps) {
+function SourceAlert({ connection, credit, reconnectRequested, onKeys, onSignedIn, onUseGoogleKey }: SourceAlertProps) {
     const t = useTranslations('connections')
     const tCommon = useTranslations('common')
     const errorText = useErrorText()
@@ -250,7 +253,7 @@ function SourceAlert({ connection, credit, reconnectRequested, onKeys, onSignedI
                 <AlertBlock>
                     <p className="text-xs">{connection.connected ? t('detail.signInRejected') : t('detail.signInExpired')}</p>
                 </AlertBlock>
-                <PlanConnect provider={signInProviderOf(method)} onKeys={onKeys} onSignedIn={onSignedIn} target={{ connectionId: connection.id }} surface="reconnect" lastStep={() => ({ title: t('detail.reconnected') })} />
+                <PlanConnect provider={signInProviderOf(method)} onKeys={onKeys} onSignedIn={onSignedIn} target={{ connectionId: connection.id }} surface="reconnect" lastStep={() => ({ title: t('detail.reconnected') })} onUseKey={onUseGoogleKey} />
             </div>
         )
     }

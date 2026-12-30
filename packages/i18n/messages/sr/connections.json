@@ -615,7 +615,12 @@
         "codePlaceholder": "Код који даје Google",
         "paste": "Налепи",
         "pasteHint": "Налепи га у поље помоћу ⌘V или Ctrl+V.",
-        "freeTier": "На бесплатној Antigravity квоти. Google AI Pro и Ultra иду уз лични Google налог."
+        "freeTier": "На бесплатној Antigravity квоти. Google AI Pro и Ultra иду уз лични Google налог.",
+        "risk": {
+            "title": "Google може да суспендује твој приступ услузи Antigravity",
+            "description": "Услови ограничавају овај план у другим апликацијама. Google API кључ је дозвољен.",
+            "useKey": "Користи API кључ"
+        }
     },
     "foundPlans": {
         "onComputer": "Активна пријава на овом рачунару",

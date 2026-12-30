@@ -615,7 +615,12 @@
         "codePlaceholder": "Codice di Google",
         "paste": "Incolla",
         "pasteHint": "Incollalo nel campo con ⌘V o Ctrl+V.",
-        "freeTier": "Sulla quota gratuita di Antigravity. Google AI Pro e Ultra sono inclusi con un account Google personale."
+        "freeTier": "Sulla quota gratuita di Antigravity. Google AI Pro e Ultra sono inclusi con un account Google personale.",
+        "risk": {
+            "title": "Google può sospendere il tuo accesso ad Antigravity",
+            "description": "I suoi termini limitano questo piano in altre app. Una chiave API di Google è consentita.",
+            "useKey": "Usa una chiave API"
+        }
     },
     "foundPlans": {
         "onComputer": "Accesso effettuato su questo computer",

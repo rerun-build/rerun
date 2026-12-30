@@ -615,7 +615,12 @@
         "codePlaceholder": "קוד מ-Google",
         "paste": "הדבקה",
         "pasteHint": "הדביקו אותו בשדה עם ⌘V או Ctrl+V.",
-        "freeTier": "במכסה החינמית של Antigravity. Google AI Pro ו-Ultra מגיעים עם חשבון Google אישי."
+        "freeTier": "במכסה החינמית של Antigravity. Google AI Pro ו-Ultra מגיעים עם חשבון Google אישי.",
+        "risk": {
+            "title": "Google עלולה להשעות את הגישה שלך ל-Antigravity",
+            "description": "התנאים של Google מגבילים את התוכנית הזו באפליקציות אחרות. מפתח API של Google מותר.",
+            "useKey": "להשתמש במפתח API"
+        }
     },
     "foundPlans": {
         "onComputer": "מחובר במחשב הזה",

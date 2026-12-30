@@ -615,7 +615,12 @@
         "codePlaceholder": "Kód od Google",
         "paste": "Vložit",
         "pasteHint": "Vlož ho do pole pomocí ⌘V nebo Ctrl+V.",
-        "freeTier": "Na bezplatné kvótě Antigravity. Google AI Pro a Ultra se vážou na osobní účet Google."
+        "freeTier": "Na bezplatné kvótě Antigravity. Google AI Pro a Ultra se vážou na osobní účet Google.",
+        "risk": {
+            "title": "Google může pozastavit tvůj přístup k Antigravity",
+            "description": "Podmínky omezují tento tarif v jiných aplikacích. Klíč API Google je povolený.",
+            "useKey": "Použít klíč API"
+        }
     },
     "foundPlans": {
         "onComputer": "Přihlášeno na tomto počítači",

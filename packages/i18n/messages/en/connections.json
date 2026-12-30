@@ -211,6 +211,9 @@
         "sources.pitch.antigravity.title": "Google AI Pro and Google AI Ultra are the names of Google's paid AI plans: keep them as they are.",
         "sources.windows.groupFiveHour": "{label} names a group of models that share a limit, e.g. 'Claude and GPT'. The window lasts 5 hours.",
         "antigravity.freeTier": "Antigravity is Google's coding agent; its free quota is what an account without a paid plan gets. Google AI Pro and Ultra are Google's paid plans. A Google Workspace (work) account always gets the free quota.",
+        "antigravity.risk.title": "Warning shown before a Google AI plan is connected. Antigravity is Google's coding agent, a product name: Google suspends that access, not the Google account.",
+        "antigravity.risk.description": "\"Its terms\" are Google's terms for Antigravity; \"this plan\" is the Google AI Pro or Ultra plan. \"Other apps\" are apps not made by Google, this one included.",
+        "antigravity.risk.useKey": "Button: connect with a Google API key instead of the plan.",
         "antigravity.open": "Google's own wording on its sign-in buttons.",
         "azure": "Microsoft Azure AI Foundry: a company's own Azure resource that runs AI models, paid on its Microsoft bill. A deployment is a model set up on that resource, under a name. Sweden Central is an Azure region: keep it as it is.",
         "microsoft": "Microsoft 365 Copilot is Microsoft's paid AI assistant for work accounts. A licence is the paid seat of one person. The screen below is the screen of the workspace's machine, shown in the dialog, where Microsoft's sign-in page opened.",
@@ -699,7 +702,12 @@
         "codePlaceholder": "Code from Google",
         "paste": "Paste",
         "pasteHint": "Paste it in the field with ⌘V or Ctrl+V.",
-        "freeTier": "On the free quota of Antigravity. Google AI Pro and Ultra come with a personal Google account."
+        "freeTier": "On the free quota of Antigravity. Google AI Pro and Ultra come with a personal Google account.",
+        "risk": {
+            "title": "Google can suspend your Antigravity access",
+            "description": "Its terms restrict this plan in other apps. A Google API key is allowed.",
+            "useKey": "Use an API key"
+        }
     },
     "foundPlans": {
         "onComputer": "Signed in on this computer",

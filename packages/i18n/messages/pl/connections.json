@@ -615,7 +615,12 @@
         "codePlaceholder": "Kod z Google",
         "paste": "Wklej",
         "pasteHint": "Wklej go w pole skrótem ⌘V lub Ctrl+V.",
-        "freeTier": "W ramach darmowego limitu Antigravity. Google AI Pro i Ultra są dostępne z osobistym kontem Google."
+        "freeTier": "W ramach darmowego limitu Antigravity. Google AI Pro i Ultra są dostępne z osobistym kontem Google.",
+        "risk": {
+            "title": "Google może zawiesić twój dostęp do Antigravity",
+            "description": "Warunki ograniczają ten plan w innych aplikacjach. Klucz API Google jest dozwolony.",
+            "useKey": "Użyj klucza API"
+        }
     },
     "foundPlans": {
         "onComputer": "Zalogowano na tym komputerze",

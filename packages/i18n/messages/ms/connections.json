@@ -615,7 +615,12 @@
         "codePlaceholder": "Kod daripada Google",
         "paste": "Tampal",
         "pasteHint": "Tampal dalam medan dengan ⌘V atau Ctrl+V.",
-        "freeTier": "Pada kuota percuma Antigravity. Google AI Pro dan Ultra disertakan dengan akaun Google peribadi."
+        "freeTier": "Pada kuota percuma Antigravity. Google AI Pro dan Ultra disertakan dengan akaun Google peribadi.",
+        "risk": {
+            "title": "Google boleh menggantung akses Antigravity anda",
+            "description": "Termanya mengehadkan pelan ini dalam aplikasi lain. Kunci API Google dibenarkan.",
+            "useKey": "Guna kunci API"
+        }
     },
     "foundPlans": {
         "onComputer": "Telah log masuk pada komputer ini",

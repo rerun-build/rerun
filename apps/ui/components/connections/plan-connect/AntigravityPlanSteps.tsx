@@ -1,5 +1,6 @@
 'use client'
 
+import { Appear } from '@rerun/ui/motion'
 import { useTranslations } from 'next-intl'
 
 import type { AntigravitySignIn } from '@/components/connections/use-antigravity-sign-in'
@@ -7,12 +8,13 @@ import { Button } from '@/components/ui/button'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { ProviderIcon } from '@/lib/engine/provider-icons'
 
+import { AntigravityRiskAlert } from './AntigravityRisk'
 import { CodeInput } from './CodeInput'
 import { ForemanTrack, type TrackStep } from './ForemanTrack'
 
 // The person signs in on Google's page, opened from here, and pastes back the code Google shows. A link
 // lives ten minutes on the machine: past that, or after a refused code, the first step makes a new one.
-export function AntigravityPlanSteps({ auth, lastStep }: { auth: AntigravitySignIn; lastStep: (linked: boolean) => TrackStep }) {
+export function AntigravityPlanSteps({ auth, lastStep, onUseKey }: { auth: AntigravitySignIn; lastStep: (linked: boolean) => TrackStep; onUseKey?: () => void }) {
     const t = useTranslations('connections.antigravity')
     const { phase } = auth
     const opened = phase === 'waiting' || phase === 'checking' || phase === 'connected'
@@ -20,7 +22,7 @@ export function AntigravityPlanSteps({ auth, lastStep }: { auth: AntigravitySign
     const linked = phase === 'connected'
     const last = lastStep(linked)
 
-    return (
+    const track = (
         <ForemanTrack
             at={linked ? 2 : opened ? 1 : 0}
             done={linked ? 3 : opened ? 1 : 0}
@@ -46,5 +48,16 @@ export function AntigravityPlanSteps({ auth, lastStep }: { auth: AntigravitySign
                 last,
             ]}
         />
+    )
+
+    return (
+        <>
+            <Appear preset="collapse" show={!opened} initial={false}>
+                <div className="pb-4">
+                    <AntigravityRiskAlert onUseKey={onUseKey} />
+                </div>
+            </Appear>
+            {track}
+        </>
     )
 }

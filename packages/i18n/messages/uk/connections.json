@@ -615,7 +615,12 @@
         "codePlaceholder": "Код від Google",
         "paste": "Вставити",
         "pasteHint": "Вставте його в поле через ⌘V або Ctrl+V.",
-        "freeTier": "На безкоштовній квоті Antigravity. Google AI Pro і Ultra доступні з особистим акаунтом Google."
+        "freeTier": "На безкоштовній квоті Antigravity. Google AI Pro і Ultra доступні з особистим акаунтом Google.",
+        "risk": {
+            "title": "Google може призупинити ваш доступ до Antigravity",
+            "description": "Умови Google обмежують цей план в інших застосунках. API-ключ Google дозволено.",
+            "useKey": "Використати API-ключ"
+        }
     },
     "foundPlans": {
         "onComputer": "Виконано вхід на цьому комп'ютері",

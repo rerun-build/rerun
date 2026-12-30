@@ -615,7 +615,12 @@
         "codePlaceholder": "Kode dari Google",
         "paste": "Tempel",
         "pasteHint": "Tempel di kolom dengan ⌘V atau Ctrl+V.",
-        "freeTier": "Dengan kuota gratis Antigravity. Google AI Pro dan Ultra memerlukan akun Google pribadi."
+        "freeTier": "Dengan kuota gratis Antigravity. Google AI Pro dan Ultra memerlukan akun Google pribadi.",
+        "risk": {
+            "title": "Google dapat menangguhkan akses Antigravity Anda",
+            "description": "Ketentuannya membatasi paket ini di aplikasi lain. Kunci API Google diizinkan.",
+            "useKey": "Gunakan kunci API"
+        }
     },
     "foundPlans": {
         "onComputer": "Sudah masuk di komputer ini",

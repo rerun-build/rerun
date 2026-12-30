@@ -28,6 +28,8 @@ type PlanConnectProps = {
     target: GrokSignInTarget
     surface: AiConnectionSurface
     lastStep: (linked: boolean) => TrackStep
+    // Where the warning about a Google AI plan leads instead: the page of a Google API key.
+    onUseKey?: () => void
 }
 
 export function PlanConnect({ provider, ...props }: PlanConnectProps) {
@@ -60,9 +62,9 @@ function MicrosoftPlanConnect({ onSignedIn, target, surface, lastStep }: Provide
     return <DeviceCodePlanSteps provider="microsoft" auth={auth} lastStep={lastStep} />
 }
 
-function AntigravityPlanConnect({ onSignedIn, target, surface, lastStep }: ProviderConnectProps) {
+function AntigravityPlanConnect({ onSignedIn, target, surface, lastStep, onUseKey }: ProviderConnectProps) {
     const auth = useAntigravitySignIn(onSignedIn, surface, target)
-    return <AntigravityPlanSteps auth={auth} lastStep={lastStep} />
+    return <AntigravityPlanSteps auth={auth} lastStep={lastStep} onUseKey={onUseKey} />
 }
 
 function KimiPlanConnect({ onSignedIn, target, surface, lastStep }: ProviderConnectProps) {

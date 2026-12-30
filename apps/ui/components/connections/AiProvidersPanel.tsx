@@ -236,7 +236,7 @@ export function AiProvidersPanel({
             ) : page.kind === 'add' && page.provider === 'azure' ? (
                 <AddAzureProviderPage onCreate={createFromPage} onSignedIn={signedInFromPage} onOpen={open} takenNames={connections.map(c => c.name)} willBecomeBoxDefault={willBecomeBoxDefault} signInOffered={azureSignInOffered} />
             ) : page.kind === 'add' ? (
-                <AddProviderPage key={page.provider} provider={page.provider} onCreate={createFromPage} onOpen={open} onRename={rename} onSignedIn={signedInFromPage} takenNames={connections.map(c => c.name)} willBecomeBoxDefault={willBecomeBoxDefault} />
+                <AddProviderPage key={page.provider} provider={page.provider} onCreate={createFromPage} onOpen={open} onRename={rename} onSignedIn={signedInFromPage} takenNames={connections.map(c => c.name)} willBecomeBoxDefault={willBecomeBoxDefault} onUseGoogleKey={() => add('google')} />
             ) : selected ? (
                 <ConnectionDetail
                     connection={selected}
@@ -249,6 +249,7 @@ export function AiProvidersPanel({
                     onUpdateKeys={(id, body) => updateKeys(id, body, 'reconnect')}
                     onSignedIn={signedInAgain}
                     onDelete={remove}
+                    onUseGoogleKey={needsPlan ? undefined : () => add('google')}
                     readOnlyReason={readOnlyReason}
                 />
             ) : loading ? (

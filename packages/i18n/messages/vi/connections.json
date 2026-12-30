@@ -615,7 +615,12 @@
         "codePlaceholder": "Mã từ Google",
         "paste": "Dán",
         "pasteHint": "Dán vào ô bằng ⌘V hoặc Ctrl+V.",
-        "freeTier": "Đang dùng hạn mức miễn phí của Antigravity. Google AI Pro và Ultra đi kèm tài khoản Google cá nhân."
+        "freeTier": "Đang dùng hạn mức miễn phí của Antigravity. Google AI Pro và Ultra đi kèm tài khoản Google cá nhân.",
+        "risk": {
+            "title": "Google có thể tạm ngưng quyền truy cập Antigravity của bạn",
+            "description": "Điều khoản của Google hạn chế dùng gói này trong ứng dụng khác. API key của Google thì được phép.",
+            "useKey": "Dùng API key"
+        }
     },
     "foundPlans": {
         "onComputer": "Đã đăng nhập trên máy tính này",

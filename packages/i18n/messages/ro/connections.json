@@ -615,7 +615,12 @@
         "codePlaceholder": "Codul de la Google",
         "paste": "Lipiți",
         "pasteHint": "Lipiți-l în câmp cu ⌘V sau Ctrl+V.",
-        "freeTier": "Pe cota gratuită Antigravity. Google AI Pro și Ultra vin cu un cont Google personal."
+        "freeTier": "Pe cota gratuită Antigravity. Google AI Pro și Ultra vin cu un cont Google personal.",
+        "risk": {
+            "title": "Google vă poate suspenda accesul la Antigravity",
+            "description": "Termenii Google restricționează acest plan în alte aplicații. O cheie API Google este permisă.",
+            "useKey": "Folosiți o cheie API"
+        }
     },
     "foundPlans": {
         "onComputer": "Autentificat pe acest computer",

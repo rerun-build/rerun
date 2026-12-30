@@ -615,7 +615,12 @@
         "codePlaceholder": "Google에서 받은 코드",
         "paste": "붙여넣기",
         "pasteHint": "⌘V 또는 Ctrl+V로 입력란에 붙여 넣으세요.",
-        "freeTier": "Antigravity 무료 사용량이에요. Google AI Pro와 Ultra는 개인 Google 계정에서 쓸 수 있어요."
+        "freeTier": "Antigravity 무료 사용량이에요. Google AI Pro와 Ultra는 개인 Google 계정에서 쓸 수 있어요.",
+        "risk": {
+            "title": "Google에서 Antigravity 이용을 정지할 수 있어요",
+            "description": "Google 약관은 다른 앱에서 이 요금제를 쓰는 것을 제한해요. Google API 키는 허용돼요.",
+            "useKey": "API 키 사용"
+        }
     },
     "foundPlans": {
         "onComputer": "이 컴퓨터에 로그인됨",

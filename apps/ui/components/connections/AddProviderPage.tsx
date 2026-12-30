@@ -27,12 +27,13 @@ type AddProviderPageProps = {
     takenNames: string[]
     // Whether the engine will adopt this one as the workspace default the moment it is plugged in.
     willBecomeBoxDefault: boolean
+    onUseGoogleKey?: () => void
 }
 
 // Name the connection, hand it a credential. The name is what the model picker shows, so it is the
 // difference between "Claude" twice and "Claude Clement" / "Claude Theo". A plan is named last, once
 // signed in: the connection is created under the suggested name and renamed on Done.
-export function AddProviderPage({ provider, onCreate, onOpen, onRename, onSignedIn, takenNames, willBecomeBoxDefault }: AddProviderPageProps) {
+export function AddProviderPage({ provider, onCreate, onOpen, onRename, onSignedIn, takenNames, willBecomeBoxDefault, onUseGoogleKey }: AddProviderPageProps) {
     const t = useTranslations('connections')
     const tCommon = useTranslations('common')
     const errorText = useErrorText()
@@ -96,7 +97,7 @@ export function AddProviderPage({ provider, onCreate, onOpen, onRename, onSigned
                 {/* The two plans create the connection from inside their own flow, the moment the token lands,
                     and Done in the last step opens it. */}
                 {isPlan ? (
-                    <PlanConnect provider={signInProviderOf(method)} onKeys={create} onSignedIn={signedIn} target={{ name: suggestedName }} surface="add_provider" lastStep={lastStep} />
+                    <PlanConnect provider={signInProviderOf(method)} onKeys={create} onSignedIn={signedIn} target={{ name: suggestedName }} surface="add_provider" lastStep={lastStep} onUseKey={onUseGoogleKey} />
                 ) : (
                     <>
                         <Input label={t('name.label')} value={name} onChange={e => setName(e.target.value)} helperText={t('name.helper')} className="h-8" />

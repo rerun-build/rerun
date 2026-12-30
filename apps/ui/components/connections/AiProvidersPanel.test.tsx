@@ -11,7 +11,7 @@ function connection(id: string, name: string, provider: BoxConnection['provider'
     return { id, name, provider, models, extraModels: [], createdAt: '2026-01-01T00:00:00.000Z', connected: true, credentialRejected: false, planLimits: null, cliModels: null, providerModels: null, discoveredModels: null, customHeaders: [] }
 }
 
-const state = vi.hoisted(() => ({ credit: { usedMicros: 4, budgetMicros: 10, resetAt: null, percent: 40, paused: false } as RerunCredit }))
+const state = vi.hoisted(() => ({ credit: { usedMicros: 4, budgetMicros: 10, resetAt: null, percent: 40, paused: false } as RerunCredit, extra: [] as BoxConnection[] }))
 
 vi.mock('@/supabase/session/SessionProvider', () => ({ useSession: () => ({ workspace: null, role: 'admin' }) }))
 vi.mock('@/supabase/client', () => ({ createClient: () => ({}) }))
@@ -24,7 +24,7 @@ vi.mock('@/hooks/useWorkspaceConnections', () => {
     const done = async () => ({ success: true })
     return {
         useWorkspaceConnections: () => ({
-            connections: [connection('rerun', 'Rerun', 'rerun', ['rerun-max']), connection('claude', 'Claude', 'claude', ['claude-opus-5-5'])],
+            connections: [connection('rerun', 'Rerun', 'rerun', ['rerun-max']), connection('claude', 'Claude', 'claude', ['claude-opus-5-5']), ...state.extra],
             boxDefault: null,
             backups: { backups: [], rerunCreditLastResort: false },
             opencodeOffered: false,
@@ -57,6 +57,7 @@ beforeEach(() => {
 afterEach(() => {
     act(() => root.unmount())
     container.remove()
+    state.extra = []
     state.credit = { usedMicros: 4, budgetMicros: 10, resetAt: null, percent: 40, paused: false }
 })
 
@@ -115,5 +116,20 @@ describe('AiProvidersPanel', () => {
         act(() => menuItem('Routing').click())
         expect(current()).toBe('Routing')
         expect(container.textContent).toContain('Default model')
+    })
+
+    it('warns once on a Google AI plan, connected or turned away, and leads to the Google API key', () => {
+        const plan = { ...connection('agy', 'Google AI', 'antigravity', ['agy/gemini-4-hydrogen']), accountTier: { id: 'g1-pro-tier', name: 'Google AI Pro' } }
+        const warnings = () => container.textContent!.split('Google can suspend your Antigravity access').length - 1
+        state.extra = [plan]
+        render(<AiProvidersPanel key="connected" initialConnection={{ connectionId: 'agy', reconnect: false }} />)
+        expect(warnings()).toBe(1)
+
+        state.extra = [{ ...plan, credentialRejected: true }]
+        render(<AiProvidersPanel key="rejected" initialConnection={{ connectionId: 'agy', reconnect: false }} />)
+        expect(warnings()).toBe(1)
+        act(() => [...container.querySelectorAll<HTMLButtonElement>('button')].find(button => button.textContent === 'Use an API key')!.click())
+        expect(current()).toBe('API keys')
+        expect(warnings()).toBe(0)
     })
 })

@@ -22,6 +22,8 @@ let container: HTMLDivElement
 let root: Root
 let clipboard = ''
 const onSignedIn = vi.fn(async () => ({ success: true }))
+const onUseKey = vi.fn()
+const RISK = 'Google can suspend your Antigravity access'
 
 const button = (label: string) => [...container.querySelectorAll('button')].find(element => element.textContent?.includes(label))
 
@@ -43,7 +45,7 @@ async function paste(text: string) {
 }
 
 function render(target: { connectionId?: string; name?: string } = { name: 'Google AI' }) {
-    act(() => root.render(createElement(TooltipProvider, null, createElement(PlanConnect, { provider: 'antigravity', onKeys: vi.fn(), onSignedIn, target, surface: 'add_provider', lastStep: (linked: boolean) => ({ title: linked ? 'Linked' : 'Name it' }) }))))
+    act(() => root.render(createElement(TooltipProvider, null, createElement(PlanConnect, { provider: 'antigravity', onKeys: vi.fn(), onSignedIn, target, surface: 'add_provider', lastStep: (linked: boolean) => ({ title: linked ? 'Linked' : 'Name it' }), onUseKey }))))
 }
 
 beforeEach(() => {
@@ -87,6 +89,15 @@ describe('connecting a Google AI plan', () => {
         expect(tab.location.href).toBe('')
         await act(async () => answer({ ok: true, ticket: 'ticket-1', verificationUrl: LINK, expiresAt: Date.now() + 600_000 }))
         expect(tab.location.href).toBe(LINK)
+    })
+
+    it('warns that Google can suspend the access until Google is open, and leads to an API key instead', async () => {
+        render()
+        expect(container.textContent).toContain(RISK)
+        act(() => button('Use an API key')!.click())
+        expect(onUseKey).toHaveBeenCalledTimes(1)
+        await signIn()
+        expect(container.textContent).not.toContain(RISK)
     })
 
     it('signs the same connection in again', async () => {

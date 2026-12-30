@@ -615,7 +615,12 @@
         "codePlaceholder": "الرمز من Google",
         "paste": "الصق",
         "pasteHint": "الصقه في الحقل بـ ⌘V أو Ctrl+V.",
-        "freeTier": "ضمن الحصة المجانية من Antigravity. يأتي Google AI Pro وUltra مع حساب Google شخصي."
+        "freeTier": "ضمن الحصة المجانية من Antigravity. يأتي Google AI Pro وUltra مع حساب Google شخصي.",
+        "risk": {
+            "title": "قد تعلّق Google وصولك إلى Antigravity",
+            "description": "تقيّد شروط Google استخدام هذه الخطة في تطبيقات أخرى. مفتاح Google API مسموح به.",
+            "useKey": "استخدام مفتاح API"
+        }
     },
     "foundPlans": {
         "onComputer": "مسجّل الدخول على هذا الكمبيوتر",

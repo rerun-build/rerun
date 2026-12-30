@@ -615,7 +615,12 @@
         "codePlaceholder": "Code de Google",
         "paste": "Coller",
         "pasteHint": "Collez-le dans le champ avec ⌘V ou Ctrl+V.",
-        "freeTier": "Quota gratuit d’Antigravity. Google AI Pro et Ultra s’utilisent avec un compte Google personnel."
+        "freeTier": "Quota gratuit d’Antigravity. Google AI Pro et Ultra s’utilisent avec un compte Google personnel.",
+        "risk": {
+            "title": "Google peut suspendre votre accès à Antigravity",
+            "description": "Ses conditions restreignent ce forfait dans d'autres applications. Une clé API Google est autorisée.",
+            "useKey": "Utiliser une clé API"
+        }
     },
     "foundPlans": {
         "onComputer": "Connecté sur cet ordinateur",

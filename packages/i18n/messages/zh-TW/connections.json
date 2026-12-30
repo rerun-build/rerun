@@ -615,7 +615,12 @@
         "codePlaceholder": "Google 提供的代碼",
         "paste": "貼上",
         "pasteHint": "使用 ⌘V 或 Ctrl+V 貼到欄位中。",
-        "freeTier": "使用 Antigravity 的免費額度。Google AI Pro 和 Ultra 需要個人 Google 帳號。"
+        "freeTier": "使用 Antigravity 的免費額度。Google AI Pro 和 Ultra 需要個人 Google 帳號。",
+        "risk": {
+            "title": "Google 可能會停用您的 Antigravity 存取權",
+            "description": "Google 的條款限制在其他應用程式中使用此方案。可以使用 Google API 金鑰。",
+            "useKey": "使用 API 金鑰"
+        }
     },
     "foundPlans": {
         "onComputer": "已在這台電腦登入",

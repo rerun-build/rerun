@@ -615,7 +615,12 @@
         "codePlaceholder": "Code von Google",
         "paste": "Einfügen",
         "pasteHint": "Füge ihn mit ⌘V oder Strg+V in das Feld ein.",
-        "freeTier": "Mit dem kostenlosen Kontingent von Antigravity. Google AI Pro und Ultra gibt es mit einem persönlichen Google-Konto."
+        "freeTier": "Mit dem kostenlosen Kontingent von Antigravity. Google AI Pro und Ultra gibt es mit einem persönlichen Google-Konto.",
+        "risk": {
+            "title": "Google kann deinen Antigravity-Zugang sperren",
+            "description": "Googles Bedingungen beschränken diesen Tarif in anderen Apps. Google-API-Schlüssel sind erlaubt.",
+            "useKey": "API-Schlüssel nutzen"
+        }
     },
     "foundPlans": {
         "onComputer": "Auf diesem Computer angemeldet",

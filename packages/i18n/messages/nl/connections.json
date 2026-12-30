@@ -615,7 +615,12 @@
         "codePlaceholder": "Code van Google",
         "paste": "Plakken",
         "pasteHint": "Plak hem in het veld met ⌘V of Ctrl+V.",
-        "freeTier": "Op het gratis quotum van Antigravity. Google AI Pro en Ultra horen bij een persoonlijk Google-account."
+        "freeTier": "Op het gratis quotum van Antigravity. Google AI Pro en Ultra horen bij een persoonlijk Google-account.",
+        "risk": {
+            "title": "Google kan je toegang tot Antigravity opschorten",
+            "description": "De voorwaarden van Google beperken dit abonnement in andere apps. Een Google API-sleutel mag wel.",
+            "useKey": "API-sleutel gebruiken"
+        }
     },
     "foundPlans": {
         "onComputer": "Aangemeld op deze computer",
