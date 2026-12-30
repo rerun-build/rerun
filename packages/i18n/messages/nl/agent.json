@@ -164,7 +164,9 @@
         "failed": "Hernoemen mislukt. Probeer het opnieuw.",
         "copySessionId": "Sessie-ID kopiëren",
         "sessionIdCopied": "Sessie-ID gekopieerd",
-        "sessionIdCopyFailed": "Kopiëren mislukt"
+        "sessionIdCopyFailed": "Kopiëren mislukt",
+        "markUnread": "Als ongelezen markeren",
+        "markUnreadFailed": "Markeren als ongelezen mislukt. Probeer het opnieuw."
     },
     "threadBranch": {
         "needs": "Wacht op jou",

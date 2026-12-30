@@ -14,6 +14,8 @@ type ServerAction = (...args: never[]) => Promise<unknown>
 export type DemoBackend = {
     // The rows of each table, as PostgREST would read them, embedded joins included.
     tables: Partial<Record<string, DemoRow[]>>
+    // A table that takes writes: what it makes of the rows sent, answered as PostgREST would. The others stay frozen.
+    writes?: Partial<Record<string, (rows: DemoRow[]) => DemoRow[]>>
     rpc?: Record<string, (args: Record<string, unknown>) => unknown>
     // `/api/agents/:id/health` → `{ id }`, read with GET or HEAD; `POST /api/chat` answers that write alone.
     routes: Record<string, (request: DemoRequest) => Answer | Promise<Answer>>
@@ -151,10 +153,12 @@ async function answerRest(backend: DemoBackend, url: URL, request: Request): Pro
         return json(await answer(args ?? {}))
     }
     if (request.method === 'GET' || request.method === 'HEAD') return readTable(backend, path, url, request)
-    // A write goes nowhere: the demo keeps its frozen rows.
-    const written = await bodyOf(request)
+    const body = await bodyOf(request)
+    const sent = (Array.isArray(body) ? body : body === null ? [] : [body]) as DemoRow[]
+    // A write goes nowhere, unless its table takes it: the demo keeps its frozen rows.
+    const written = backend.writes?.[path]?.(sent) ?? sent
     if (!request.headers.get('prefer')?.includes('return=representation')) return new Response(null, { status: 204 })
-    return json(Array.isArray(written) ? written : written === null ? [] : [written], 201)
+    return json(written, 201)
 }
 
 type CompiledRoute = { methods: string[]; pattern: RegExp; names: string[]; answer: DemoBackend['routes'][string] }

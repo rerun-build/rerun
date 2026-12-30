@@ -164,7 +164,9 @@
         "failed": "Redenumirea nu a reușit. Încercați din nou.",
         "copySessionId": "Copiați ID-ul sesiunii",
         "sessionIdCopied": "ID-ul sesiunii a fost copiat",
-        "sessionIdCopyFailed": "ID-ul sesiunii nu a putut fi copiat"
+        "sessionIdCopyFailed": "ID-ul sesiunii nu a putut fi copiat",
+        "markUnread": "Marcați ca necitit",
+        "markUnreadFailed": "Marcarea ca necitit nu a reușit. Încercați din nou."
     },
     "threadBranch": {
         "needs": "Vă așteaptă",

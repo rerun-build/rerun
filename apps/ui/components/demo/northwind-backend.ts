@@ -1,4 +1,4 @@
-import { connectionsListSchema, connectionSummarySchema, type Conversation, type OpenChats, type ThreadPage, type ThreadRow, type AgentHealthResult } from '@rerun/contracts'
+import { connectionsListSchema, connectionSummarySchema, type Conversation, type OpenChats, type SessionHistoryPage, type ThreadPage, type ThreadRow, type AgentHealthResult } from '@rerun/contracts'
 
 import type { Database } from '@/app/api/database.types'
 import { listConversationRoutineRunsAction } from '@/app/api/_actions/conversation-routine-runs.actions'
@@ -8,7 +8,7 @@ import { fetchSessionFeedbackAction } from '@/app/api/_actions/message-feedback.
 import { readRoutineOfferAction } from '@/app/api/_actions/routine-offer.actions'
 import { getCatalogServicesBySlugsAction } from '@/app/api/_actions/services.actions'
 import { listSkillProposalsAction } from '@/app/api/_actions/skill-proposal.actions'
-import { findIdleSessionsAction, peekPendingRequestsAction } from '@/app/api/_actions/session.actions'
+import { findIdleSessionsAction, listAgentSessionsAction, listArchivedAgentSessionsAction, peekPendingRequestsAction } from '@/app/api/_actions/session.actions'
 import { refreshAiConnectionsAction } from '@/app/api/_actions/workspace-connection.actions'
 import type { BootLine, BootParts } from '@/app/api/bootstrap/parts'
 import type { HistoryMessage } from '@/lib/chat/engine-history'
@@ -49,6 +49,26 @@ function messagesOf(session: Session): HistoryMessage[] {
 // conversation opened again shows them.
 const sentTurns = new Map<string, HistoryMessage[]>()
 
+type ReadSession = Pick<Session, 'agent_id' | 'title' | 'archived_at'>
+
+// The conversations a visitor started, for as long as the page lives too.
+const startedSessions = new Map<string, ReadSession>()
+
+// What the visitor read and marked unread. As the trigger of the table does, a write that says nothing of
+// the mark is a read and erases it.
+const sessionReads: DemoRow[] = []
+
+function recordReads(rows: DemoRow[]): DemoRow[] {
+    const now = new Date().toISOString()
+    return rows.map(({ session_id, user_id, marked_unread_at }) => {
+        const session: ReadSession | undefined = sessionOf(String(session_id)) ?? startedSessions.get(String(session_id))
+        const read = { session_id, user_id, seen_at: now, marked_unread_at: marked_unread_at ? now : null, session: session ? { agent_id: session.agent_id, title: session.title, archived_at: session.archived_at } : null }
+        const held = sessionReads.findIndex(row => row.session_id === session_id)
+        sessionReads.splice(held === -1 ? sessionReads.length : held, 1, read)
+        return read
+    })
+}
+
 const DEMO_REPLY = 'This is Northwind, a demo workspace. Start a trial to give me real work.'
 
 function textMessage(id: string, role: HistoryMessage['role'], text: string, createdAt: number): HistoryMessage {
@@ -58,8 +78,9 @@ function textMessage(id: string, role: HistoryMessage['role'], text: string, cre
 // The answer of a send, streamed as the hub streams a run: the fixed line, a few words at a time. No run
 // id, so nothing reconnects to a run that does not exist; a new conversation gets its id.
 function reply(body: unknown, fallbackSessionId: string | null): Response {
-    const { sessionId, text } = (body ?? {}) as { sessionId?: string | null; text?: string }
+    const { agentId, sessionId, text } = (body ?? {}) as { agentId?: string; sessionId?: string | null; text?: string }
     const conversationId = sessionId ?? fallbackSessionId ?? randomUuid()
+    if (agentId && !sessionOf(conversationId) && !startedSessions.has(conversationId)) startedSessions.set(conversationId, { agent_id: agentId, title: text ?? '', archived_at: null })
     const now = Date.now()
     const turns = sentTurns.get(conversationId) ?? []
     sentTurns.set(conversationId, [...turns, textMessage(`${conversationId}-sent-${turns.length}`, 'user', text ?? '', now), textMessage(`${conversationId}-sent-${turns.length + 1}`, 'assistant', DEMO_REPLY, now + 1)])
@@ -100,7 +121,7 @@ const threadOf = (session: Session): ThreadRow => ({
     firstMessage: session.first_message,
 })
 
-const conversationRowOf = (session: Session): Conversation => ({
+const conversationRowOf = (session: Session) => ({
     id: session.id,
     agentId: session.agent_id,
     engineSessionId: session.engine_session_id,
@@ -118,10 +139,15 @@ const conversationRowOf = (session: Session): Conversation => ({
     lastMessage: session.last_message ? { text: session.last_message, mine: session.last_message_from === 'user' } : null,
     archivedAt: null,
     limitResumesAt: null,
-})
+}) satisfies Conversation
 
-const threadsOf = (agentId: string): ThreadPage => ({
-    threads: (agentId === 'foreman' || agentId === FOREMAN_ID ? FOREMAN_SESSIONS.map(({ row }) => row) : sessionsOf(agentId)).map(threadOf).reverse(),
+const newestOf = (agentId: string): Session[] => [...(agentId === 'foreman' || agentId === FOREMAN_ID ? FOREMAN_SESSIONS.map(({ row }) => row) : sessionsOf(agentId))].reverse()
+
+const threadsOf = (agentId: string): ThreadPage => ({ threads: newestOf(agentId).map(threadOf), before: null })
+
+// The list keeps the ones of the place it shows by itself.
+const historyPageOf = (agentId: string, query = ''): SessionHistoryPage => ({
+    entries: newestOf(agentId).filter(session => session.title.toLowerCase().includes(query.toLowerCase())).map(conversationRowOf),
     before: null,
 })
 
@@ -221,9 +247,10 @@ export const NORTHWIND_BACKEND: DemoBackend = {
         space_members: [],
         sessions: ALL_SESSIONS as unknown as DemoRow[],
         notifications: [],
-        session_reads: [],
+        session_reads: sessionReads,
         workspace_getting_started: [],
     },
+    writes: { session_reads: recordReads },
     rpc: {
         coworker_previews: () => previews,
         unseen_runs: () => [],
@@ -253,6 +280,8 @@ export const NORTHWIND_BACKEND: DemoBackend = {
     },
     actions: [
         answering(findIdleSessionsAction, () => []),
+        answering(listAgentSessionsAction, (agentId, _filter, _before, options) => historyPageOf(agentId, options?.query)),
+        answering(listArchivedAgentSessionsAction, () => ({ entries: [], total: 0 })),
         answering(peekPendingRequestsAction, () => ({})),
         answering(getCatalogServicesBySlugsAction, () => []),
         answering(listMentionMembersAction, () => []),

@@ -6,13 +6,14 @@ import { useTranslations } from 'next-intl'
 
 import { renameSessionAction } from '@/app/api/_actions/session.actions'
 import { AgentChatsList } from '@/components/agent/sheet/AgentChatsList'
+import { useMarkUnread } from '@/components/agent/sheet/SessionRename'
 import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { TooltipDisabledReason, TooltipLabeled } from '@/components/ui/tooltip'
 import { useForemanName } from '@/hooks/useForemanName'
 import { useCountedUnseenSessionIds } from '@/hooks/useUnseenGroups'
-import { EllipsisIcon, HistoryIcon, MessageCircle, MessagesSquare, RefreshCcwIcon } from '@/lib/icons'
+import { CircleIcon, EllipsisIcon, HistoryIcon, MessageCircle, MessagesSquare, RefreshCcwIcon } from '@/lib/icons'
 import { isTypingTarget } from '@/lib/typing-target'
 import { cn } from '@/lib/utils'
 import { useForemanThreadsStore } from '@/stores/foreman-threads.store'
@@ -107,12 +108,14 @@ export function ForemanHistory({ open, onOpenChange, waiting, activeThreadId, on
 
 type GeneralRowProps = { active: boolean; general: ForemanHistoryProps['general']; busy: boolean; onOpen: () => void; onReset: () => void }
 
-// General, on top of the chats, with what can be done to it: start it over.
+// General, on top of the chats, with what can be done to it: mark it unread, start it over.
 function GeneralRow({ active, general, busy, onOpen, onReset }: GeneralRowProps) {
     const t = useTranslations('foreman.history')
     const tThreads = useTranslations('foreman.threads')
     const tList = useTranslations('agent.agentChatsList')
     const tReset = useTranslations('agent.resetGeneral')
+    const tRename = useTranslations('agent.sessionRename')
+    const markUnread = useMarkUnread()
     const unseen = useCountedUnseenSessionIds(FOREMAN_AGENT_ID).has(general?.id ?? '')
     const lockedReason = !general ? t('resetEmpty') : busy || general.status === 'working' ? t('resetBusy') : undefined
 
@@ -139,6 +142,10 @@ function GeneralRow({ active, general, busy, onOpen, onReset }: GeneralRowProps)
                         </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end" className="w-auto">
+                        <DropdownMenuItem disabled={!general || unseen} onSelect={() => general && void markUnread(general.id)}>
+                            <CircleIcon />
+                            {tRename('markUnread')}
+                        </DropdownMenuItem>
                         <TooltipDisabledReason reason={lockedReason} side="left" className="flex w-full">
                             <DropdownMenuItem disabled={!!lockedReason} onSelect={onReset} className="w-full">
                                 <RefreshCcwIcon />

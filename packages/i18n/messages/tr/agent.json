@@ -164,7 +164,9 @@
         "failed": "Yeniden adlandırılamadı. Tekrar deneyin.",
         "copySessionId": "Oturum kimliğini kopyala",
         "sessionIdCopied": "Oturum kimliği kopyalandı",
-        "sessionIdCopyFailed": "Oturum kimliği kopyalanamadı"
+        "sessionIdCopyFailed": "Oturum kimliği kopyalanamadı",
+        "markUnread": "Okunmadı olarak işaretle",
+        "markUnreadFailed": "Okunmadı olarak işaretlenemedi. Tekrar deneyin."
     },
     "threadBranch": {
         "needs": "Sizi bekliyor",

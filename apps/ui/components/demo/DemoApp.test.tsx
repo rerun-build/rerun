@@ -47,6 +47,10 @@ visitorStorage.setItem(PARKED_KEY, parked)
 const { loadDemoApp } = await import('./DemoAppEntry')
 const DemoApp = await loadDemoApp()
 const { useTemplateFlowStore } = await import('@/stores/template-flow.store')
+const { useUnseenRunsStore } = await import('@/stores/unseen-runs.store')
+const { SESSIONS } = await import('./northwind')
+const { NORTHWIND_BACKEND } = await import('./northwind-backend')
+const { listAgentSessionsAction, listArchivedAgentSessionsAction } = await import('@/app/api/_actions/session.actions')
 
 const container = document.createElement('div')
 const root = createRoot(container)
@@ -100,5 +104,29 @@ describe('the demo of the app', () => {
         const snapshot = (await (await window.fetch(`/api/sessions/${sessionId}/snapshot`)).json()) as { messages: { role: string; parts: { text: string }[] }[] }
         expect(snapshot.messages.map(message => message.role)).toEqual(['user', 'assistant'])
         expect(snapshot.messages[0].parts[0].text).toBe('Hello')
+    })
+
+    it('lists the conversations of a coworker, and finds one by its title', () => {
+        const answerOf = (action: unknown) => NORTHWIND_BACKEND.actions.find(([known]) => known === action)![1]
+        const [{ agent_id, title }] = SESSIONS
+        const titles = (query?: string) => (answerOf(listAgentSessionsAction)(agent_id, 'all', undefined, { query }) as { entries: { title: string }[] }).entries.map(entry => entry.title)
+        expect(titles()).toHaveLength(SESSIONS.filter(session => session.agent_id === agent_id).length)
+        expect(titles(title.toUpperCase())).toEqual([title])
+        expect(answerOf(listArchivedAgentSessionsAction)(agent_id)).toEqual({ entries: [], total: 0 })
+    })
+
+    // RER-1913
+    it('marks a conversation unread until it is read, one of its own or one just started', async () => {
+        const sent = await window.fetch('/api/chat', { method: 'POST', body: JSON.stringify({ agentId: SESSIONS[0].agent_id, sessionId: null, text: 'Hello' }) })
+        const store = () => useUnseenRunsStore.getState()
+        const markedIds = () => store().marked?.map(mark => mark.session_id) ?? []
+        for (const id of [SESSIONS[0].id, sent.headers.get('x-session-id')!]) {
+            await act(async () => expect(await store().markUnread(id)).toBe(true))
+            await act(() => store().refresh())
+            expect(markedIds()).toContain(id)
+            await act(() => store().markSeen([id]))
+            await act(() => store().refresh())
+            expect(markedIds()).not.toContain(id)
+        }
     })
 })

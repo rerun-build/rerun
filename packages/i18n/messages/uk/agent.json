@@ -164,7 +164,9 @@
         "failed": "Не вдалося перейменувати. Спробуйте ще раз.",
         "copySessionId": "Копіювати ID сесії",
         "sessionIdCopied": "ID сесії скопійовано",
-        "sessionIdCopyFailed": "Не вдалося скопіювати ID сесії"
+        "sessionIdCopyFailed": "Не вдалося скопіювати ID сесії",
+        "markUnread": "Позначити непрочитаним",
+        "markUnreadFailed": "Не вдалося позначити непрочитаним. Спробуйте ще раз."
     },
     "threadBranch": {
         "needs": "Чекає на вас",

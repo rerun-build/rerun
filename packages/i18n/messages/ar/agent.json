@@ -164,7 +164,9 @@
         "failed": "تعذّرت إعادة التسمية. حاول مجددًا.",
         "copySessionId": "نسخ معرّف الجلسة",
         "sessionIdCopied": "تم نسخ معرّف الجلسة",
-        "sessionIdCopyFailed": "تعذّر نسخ معرّف الجلسة"
+        "sessionIdCopyFailed": "تعذّر نسخ معرّف الجلسة",
+        "markUnread": "تحديد كغير مقروء",
+        "markUnreadFailed": "تعذّر تحديدها كغير مقروءة. حاول مجددًا."
     },
     "threadBranch": {
         "needs": "تحتاجك",

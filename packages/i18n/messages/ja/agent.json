@@ -164,7 +164,9 @@
         "failed": "名前を変更できませんでした。もう一度お試しください。",
         "copySessionId": "セッションIDをコピー",
         "sessionIdCopied": "セッションIDをコピーしました",
-        "sessionIdCopyFailed": "セッションIDをコピーできませんでした"
+        "sessionIdCopyFailed": "セッションIDをコピーできませんでした",
+        "markUnread": "未読にする",
+        "markUnreadFailed": "未読にできませんでした。もう一度お試しください。"
     },
     "threadBranch": {
         "needs": "対応待ち",

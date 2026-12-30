@@ -1,6 +1,7 @@
 {
     "untitledBox": "Untitled Box",
     "_context": {
+        "sessionRename.markUnread": "Entry of the menu of a conversation, like \"Mark as unread\" on an e-mail: its dot comes back.",
         "modelSelector.smartRoutingFallbackModel": "Same line as modelSelector.smartRoutingFallback, for the product's own models: {model} already carries the product name (e.g. \"Falls back to Rerun Smart\"), so no connection is named. No final period.",
         "modelSelector.smartRoutingFallback": "Under \"Smart routing\" in the model picker, once it is on: the model and the AI connection (as the user named it in AI providers) a chat runs on when no route fits it, e.g. \"Falls back to GPT-6 Astra on OpenAI\". No final period.",
         "mcpOAuthAuthorize.useBrowserPrompt": "Sent in the chat as the person's own message to a coworker (an AI agent): informal, addressed to the coworker. {app} is the app's name, {brand} the product name. MCP is a protocol name, kept as is.",
@@ -285,7 +286,9 @@
         "failed": "Couldn't rename. Try again.",
         "copySessionId": "Copy session ID",
         "sessionIdCopied": "Session ID copied",
-        "sessionIdCopyFailed": "Couldn't copy the session ID"
+        "sessionIdCopyFailed": "Couldn't copy the session ID",
+        "markUnread": "Mark as unread",
+        "markUnreadFailed": "Couldn't mark it as unread. Try again."
     },
     "threadBranch": {
         "needs": "Needs you",

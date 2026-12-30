@@ -164,7 +164,9 @@
         "failed": "이름을 바꿀 수 없어요. 다시 시도하세요.",
         "copySessionId": "세션 ID 복사",
         "sessionIdCopied": "세션 ID를 복사했어요",
-        "sessionIdCopyFailed": "세션 ID를 복사하지 못했어요"
+        "sessionIdCopyFailed": "세션 ID를 복사하지 못했어요",
+        "markUnread": "읽지 않음으로 표시",
+        "markUnreadFailed": "읽지 않음으로 표시할 수 없어요. 다시 시도하세요."
     },
     "threadBranch": {
         "needs": "확인 필요",

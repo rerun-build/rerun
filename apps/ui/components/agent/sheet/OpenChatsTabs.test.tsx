@@ -14,6 +14,8 @@ vi.mock('next-intl', async () => {
 })
 vi.mock('@/stores/board.store', () => ({ useBoardStore: (select: (state: unknown) => unknown) => select({ sessions: [] }) }))
 vi.mock('@/supabase/client', () => ({ createClient: vi.fn() }))
+const markUnread = vi.hoisted(() => vi.fn(async () => true))
+vi.mock('@/stores/unseen-runs.store', () => ({ useUnseenRunsStore: (select: (state: unknown) => unknown) => select({ markUnread }) }))
 
 const { OpenChatsTabs } = await import('./OpenChatsTabs')
 
@@ -109,6 +111,44 @@ describe('OpenChatsTabs', () => {
         unmount()
 
         expect(copyOf(renderRow([general, threads[0], draft], undefined, { rename }), NEW_THREAD_TITLE).hasAttribute('data-disabled')).toBe(true)
+    })
+
+    describe('« Mark as unread »', () => {
+        const rename: SessionRename = { rename: null, start: vi.fn(), cancel: vi.fn(), submit: vi.fn() }
+        const entryOf = (host: HTMLElement, title: string) => {
+            const tab = [...host.querySelectorAll<HTMLElement>('[data-active]')].find(node => node.textContent === title)!
+            act(() => void tab.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, clientX: 10, clientY: 10 })))
+            return [...document.querySelectorAll<HTMLElement>('[role="menuitem"]')].find(item => item.textContent === 'Mark as unread')
+        }
+        const dots = (host: HTMLElement) => [...host.querySelectorAll('[aria-label="Not opened yet"]')].map(dot => dot.closest('[data-active]')?.textContent)
+
+        it('marks a thread from its tab, the active one included', () => {
+            const entry = entryOf(renderRow([general, threads[0]], undefined, { rename }), 'Thread 1')!
+            act(() => entry.click())
+            expect(markUnread).toHaveBeenLastCalledWith('s1')
+        })
+
+        it('marks General, whether or not it can be started over', () => {
+            const entry = entryOf(renderRow([{ ...general, id: 'g1' }, threads[0]], undefined, { rename }), 'General')!
+            act(() => entry.click())
+            expect(markUnread).toHaveBeenLastCalledWith('g1')
+        })
+
+        it('is greyed on a tab already unread and on a draft, and absent from a read-only row', () => {
+            const unseen = new Set(['s1'])
+            const disabled = (title: string) => {
+                const greyed = entryOf(renderRow([general, threads[0], draft], unseen, { rename }), title)!.hasAttribute('data-disabled')
+                unmount()
+                return greyed
+            }
+            expect(disabled('Thread 1')).toBe(true)
+            expect(disabled(NEW_THREAD_TITLE)).toBe(true)
+            expect(entryOf(renderRow([general, threads[0]], unseen), 'Thread 1')).toBeUndefined()
+        })
+
+        it('puts a dot on every tab not opened yet', () => {
+            expect(dots(renderRow([{ ...general, id: 'g1' }, threads[0], threads[1]], new Set(['g1', 's2'])))).toEqual(['General', 'Thread 2'])
+        })
     })
 
     it('starts General over from its right-click menu, once General has a row', () => {

@@ -164,7 +164,9 @@
         "failed": "無法重新命名，請再試一次。",
         "copySessionId": "複製對話 ID",
         "sessionIdCopied": "已複製對話 ID",
-        "sessionIdCopyFailed": "無法複製對話 ID"
+        "sessionIdCopyFailed": "無法複製對話 ID",
+        "markUnread": "標示為未讀",
+        "markUnreadFailed": "無法標示為未讀，請再試一次。"
     },
     "threadBranch": {
         "needs": "需要您處理",

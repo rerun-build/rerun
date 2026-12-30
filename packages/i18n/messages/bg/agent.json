@@ -164,7 +164,9 @@
         "failed": "Не се преименува. Опитай пак.",
         "copySessionId": "Копиране на ID на сесията",
         "sessionIdCopied": "ID на сесията е копирано",
-        "sessionIdCopyFailed": "ID на сесията не можа да се копира"
+        "sessionIdCopyFailed": "ID на сесията не можа да се копира",
+        "markUnread": "Непрочетено",
+        "markUnreadFailed": "Не се отбеляза като непрочетено. Опитай пак."
     },
     "threadBranch": {
         "needs": "Чака те",

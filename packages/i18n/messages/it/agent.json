@@ -164,7 +164,9 @@
         "failed": "Impossibile rinominare. Riprova.",
         "copySessionId": "Copia ID sessione",
         "sessionIdCopied": "ID sessione copiato",
-        "sessionIdCopyFailed": "Copia non riuscita"
+        "sessionIdCopyFailed": "Copia non riuscita",
+        "markUnread": "Segna come non letto",
+        "markUnreadFailed": "Impossibile segnare come non letto. Riprova."
     },
     "threadBranch": {
         "needs": "Tocca a te",

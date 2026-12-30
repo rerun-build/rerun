@@ -25,6 +25,7 @@ const ROWS = [
 beforeAll(() => {
     installDemoBackend({
         tables: { agents: ROWS },
+        writes: { reads: rows => rows.map(row => ({ ...row, at: 'now' })) },
         rpc: { previews: args => ({ asked: args }) },
         routes: { '/api/agents/:id/general': ({ params }) => ({ id: params.id }), 'POST /api/chat': ({ body }) => ({ sent: body }) },
         actions: [answering(readUsage, query => ({ ...query, read: true }))],
@@ -50,6 +51,12 @@ describe('the demo backend', () => {
     it('keeps its rows through a write', async () => {
         expect((await rest('agents', { method: 'POST', body: JSON.stringify({ id: 'd' }) })).status).toBe(204)
         expect(await (await rest('agents?select=id')).json()).toHaveLength(3)
+    })
+
+    it('answers a write with what its table makes of it, or with the rows sent', async () => {
+        const write = async (table: string, body: unknown) => (await rest(table, { method: 'POST', headers: { prefer: 'return=representation' }, body: JSON.stringify(body) })).json()
+        expect(await write('reads', { id: 'a' })).toEqual([{ id: 'a', at: 'now' }])
+        expect(await write('agents', [{ id: 'd' }])).toEqual([{ id: 'd' }])
     })
 
     it('answers its functions and routes, and lists what it does not', async () => {

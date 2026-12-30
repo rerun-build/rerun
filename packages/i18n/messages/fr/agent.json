@@ -164,7 +164,9 @@
         "failed": "Impossible de renommer. Réessayez.",
         "copySessionId": "Copier l'ID de session",
         "sessionIdCopied": "ID de session copié",
-        "sessionIdCopyFailed": "Impossible de copier l'ID de session"
+        "sessionIdCopyFailed": "Impossible de copier l'ID de session",
+        "markUnread": "Marquer comme non lu",
+        "markUnreadFailed": "Impossible de marquer comme non lu. Réessayez."
     },
     "threadBranch": {
         "needs": "Pour vous",

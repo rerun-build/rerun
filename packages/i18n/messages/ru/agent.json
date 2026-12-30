@@ -164,7 +164,9 @@
         "failed": "Не удалось переименовать. Попробуйте ещё раз.",
         "copySessionId": "Скопировать ID сессии",
         "sessionIdCopied": "ID сессии скопирован",
-        "sessionIdCopyFailed": "Не удалось скопировать ID сессии"
+        "sessionIdCopyFailed": "Не удалось скопировать ID сессии",
+        "markUnread": "Отметить непрочитанным",
+        "markUnreadFailed": "Не отмечено. Попробуйте ещё раз."
     },
     "threadBranch": {
         "needs": "Ждёт вас",

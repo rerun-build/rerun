@@ -21,12 +21,12 @@ import { useAgentLiveSessions } from '@/hooks/useAgentLiveSessions'
 import { useAttentionSessions } from '@/hooks/useAttentionSessions'
 import { useCountedUnseenSessionIds } from '@/hooks/useUnseenGroups'
 import { isAutomatedSource } from '@/lib/chat/history-filter'
-import { ArchiveIcon, CalendarClock, CheckCheckIcon, CopyIcon, EllipsisIcon, InboxIcon, LoaderIcon, PencilIcon, Trash2Icon, WebhookIcon } from '@/lib/icons'
+import { ArchiveIcon, CalendarClock, CheckCheckIcon, CircleIcon, CopyIcon, EllipsisIcon, InboxIcon, LoaderIcon, PencilIcon, Trash2Icon, WebhookIcon } from '@/lib/icons'
 import { messageDayLabel, messageTime } from '@/lib/time'
 import { cn } from '@/lib/utils'
 import { useBoardStore } from '@/stores/board.store'
 
-import { ChatRowRenameField, useCopySessionId, useSessionRename, type SessionRename } from './SessionRename'
+import { ChatRowRenameField, useCopySessionId, useMarkUnread, useSessionRename, type SessionRename } from './SessionRename'
 import { ArchivedThreads, InboxThreadActions, InboxThreadMenu, useThreadArchive, type ThreadRowActions } from './ThreadArchive'
 import { folderOfPlace } from './thread-folders'
 import { DraggableThread, ThreadMoveMenu, useAfterMenuClose, type ThreadFoldersModel } from './ThreadFolders'
@@ -353,7 +353,8 @@ export type RowMove = { folders: ThreadFolder[]; currentId: string | null; onMov
 // `selecting`: some thread of the list is ticked.
 type RowSelection = { selecting: boolean; selected: boolean; onToggle: (range: boolean) => void }
 
-// `unseen`: a run finished in it that the reader has not opened, one of those its coworker's number counts.
+// `unseen`: the reader has not opened it since a run finished, or marked it unread: one of those its coworker's
+// number counts.
 type ChatRowProps = { entry: SessionHistoryEntry; active: boolean; running: boolean; unseen?: boolean; adopting: boolean; onOpen: () => void }
 // `inset`: the row sits in a surface that already draws its hover and its state, after a box.
 // `shownTitle`: the title last seen, kept while the row is a field.
@@ -368,7 +369,8 @@ export function ChatListRow({ rename, actions, selection, move, ...row }: ChatRo
     const t = useTranslations('agent.agentChatsList')
     const tRename = useTranslations('agent.sessionRename')
     const copySessionId = useCopySessionId()
-    const { entry, running } = row
+    const markUnread = useMarkUnread()
+    const { entry, running, unseen } = row
     const archived = !!entry.archivedAt
     const renaming = rename.rename?.id === entry.engineSessionId ? rename.rename : null
     const afterClose = useAfterMenuClose()
@@ -389,7 +391,7 @@ export function ChatListRow({ rename, actions, selection, move, ...row }: ChatRo
             <ChatRow {...row} inset shownTitle={shownTitle} />
         </div>
     ) : (
-        <div className={cn('group/row relative', archived || !actions ? '[@media(hover:none)]:pe-8' : '[@media(hover:none)]:pe-16 [&:focus-within>button>span:last-child]:invisible [&:hover>button>span:last-child]:invisible')}>
+        <div className={cn('group/row relative', archived || !actions ? '[@media(hover:none)]:pe-8' : '[@media(hover:none)]:pe-16 [&:has(:focus-visible)>button>span:last-child]:invisible [&:hover>button>span:last-child]:invisible')}>
             <ChatRow {...row} inset={!!selection} shownTitle={shownTitle} />
             <div className="absolute end-1.5 top-1/2 flex -translate-y-1/2 items-center [@media(hover:none)]:end-0">
                 {actions && !archived && (
@@ -441,6 +443,12 @@ export function ChatListRow({ rename, actions, selection, move, ...row }: ChatRo
                             <CopyIcon />
                             {tRename('copySessionId')}
                         </DropdownMenuItem>
+                        {!archived && (
+                            <DropdownMenuItem disabled={!entry.id || unseen} onSelect={() => entry.id && void markUnread(entry.id)}>
+                                <CircleIcon />
+                                {tRename('markUnread')}
+                            </DropdownMenuItem>
+                        )}
                         {actions && (
                             <>
                                 <DropdownMenuSeparator />

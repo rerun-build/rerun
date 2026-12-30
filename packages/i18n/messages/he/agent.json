@@ -164,7 +164,9 @@
         "failed": "לא הצלחנו לשנות את השם. כדאי לנסות שוב.",
         "copySessionId": "להעתיק מזהה שיחה",
         "sessionIdCopied": "מזהה השיחה הועתק",
-        "sessionIdCopyFailed": "לא ניתן להעתיק את מזהה השיחה"
+        "sessionIdCopyFailed": "לא ניתן להעתיק את מזהה השיחה",
+        "markUnread": "לסמן כלא נקרא",
+        "markUnreadFailed": "לא הצלחנו לסמן כלא נקרא. כדאי לנסות שוב."
     },
     "threadBranch": {
         "needs": "מחכה לך",

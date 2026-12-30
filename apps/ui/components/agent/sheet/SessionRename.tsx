@@ -9,6 +9,7 @@ import { toast } from 'sonner'
 import { Input } from '@/components/ui/input'
 import { Spinner } from '@/components/ui/spinner'
 import { cn } from '@/lib/utils'
+import { useUnseenRunsStore } from '@/stores/unseen-runs.store'
 
 type RenameStatus = 'editing' | 'saving' | 'error'
 
@@ -44,6 +45,15 @@ export function useCopySessionId() {
             () => void toast.success(t('sessionIdCopied')),
             () => void toast.error(t('sessionIdCopyFailed'))
         )
+}
+
+// The dot that comes back says it worked; only a failure needs words.
+export function useMarkUnread() {
+    const t = useTranslations('agent.sessionRename')
+    const markUnread = useUnseenRunsStore(s => s.markUnread)
+    return async (sessionId: string) => {
+        if (!(await markUnread(sessionId))) toast.error(t('markUnreadFailed'))
+    }
 }
 
 type RenameFieldProps = { title: string; status: RenameStatus; focus: boolean; onSubmit: (title: string) => void; onCancel: () => void }

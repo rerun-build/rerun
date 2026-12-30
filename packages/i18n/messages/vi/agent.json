@@ -164,7 +164,9 @@
         "failed": "Không đổi được tên. Hãy thử lại.",
         "copySessionId": "Sao chép ID phiên",
         "sessionIdCopied": "Đã sao chép ID phiên",
-        "sessionIdCopyFailed": "Không thể sao chép ID phiên"
+        "sessionIdCopyFailed": "Không thể sao chép ID phiên",
+        "markUnread": "Đánh dấu là chưa đọc",
+        "markUnreadFailed": "Không đánh dấu được là chưa đọc. Hãy thử lại."
     },
     "threadBranch": {
         "needs": "Cần bạn",

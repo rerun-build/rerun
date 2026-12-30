@@ -38,8 +38,9 @@ vi.mock('@/app/api/_actions/thread-folders.actions', () => ({
 }))
 vi.mock('sonner', () => ({ toast: { error: toastError } }))
 vi.mock('@/app/api/_actions/session.actions', () => ({ listAgentSessionsAction, listAgentThreadPlacesAction: vi.fn(async () => places.current), adoptEngineSessionAction, listArchivedAgentSessionsAction, archiveConversationAction, restoreConversationAction, deleteConversationAction: vi.fn(), conversationsDeletableAction: vi.fn(async () => true), archiveConversationsAction, restoreConversationsAction, deleteConversationsAction, listFinishedThreadsAction }))
+const markUnread = vi.hoisted(() => vi.fn<(sessionId: string) => Promise<boolean>>())
 const unseen = vi.hoisted(() => ({ runs: [] as { session_id: string; agent_id: string }[], prefs: {} as unknown }))
-vi.mock('@/stores/unseen-runs.store', () => ({ useUnseenRunsStore: (select: (state: unknown) => unknown) => select({ runs: unseen.runs, markSeen: vi.fn() }) }))
+vi.mock('@/stores/unseen-runs.store', () => ({ useUnseenRunsStore: (select: (state: unknown) => unknown) => select({ runs: unseen.runs, marked: null, markSeen: vi.fn(), markUnread }) }))
 vi.mock('@/hooks/useNotificationPrefs', async () => {
     const { normalizeNotificationPrefs } = await import('@rerun/contracts')
     return { useNotificationPrefs: () => ({ prefs: normalizeNotificationPrefs(unseen.prefs) }) }
@@ -110,6 +111,7 @@ export function mountChatsList() {
     deleteConversationsAction.mockReset().mockImplementation(settleAll)
     listFinishedThreadsAction.mockReset().mockResolvedValue([])
     toastError.mockReset()
+    markUnread.mockReset().mockResolvedValue(true)
     folderBook.current = { folders: [], available: false }
     fileThreadAction.mockReset().mockResolvedValue({ ok: true })
     createThreadFolderAction.mockReset()
@@ -149,4 +151,4 @@ export const titles = () => [...container.querySelectorAll('button span.truncate
 
 export const chip = (label: string) => [...container.querySelectorAll('button')].find(button => button.textContent?.startsWith(label))!
 
-export { adoptEngineSessionAction, archiveConversationAction, archiveConversationsAction, attention, createThreadFolderAction, deleteConversationsAction, fileThreadAction, folderBook, listAgentSessionsAction, listArchivedAgentSessionsAction, listFinishedThreadsAction, places, restoreConversationAction, restoreConversationsAction, toastError, unseen }
+export { adoptEngineSessionAction, archiveConversationAction, archiveConversationsAction, attention, createThreadFolderAction, deleteConversationsAction, fileThreadAction, folderBook, listAgentSessionsAction, listArchivedAgentSessionsAction, listFinishedThreadsAction, markUnread, places, restoreConversationAction, restoreConversationsAction, toastError, unseen }

@@ -164,7 +164,9 @@
         "failed": "无法重命名，请重试。",
         "copySessionId": "复制会话 ID",
         "sessionIdCopied": "会话 ID 已复制",
-        "sessionIdCopyFailed": "无法复制会话 ID"
+        "sessionIdCopyFailed": "无法复制会话 ID",
+        "markUnread": "标为未读",
+        "markUnreadFailed": "无法标为未读，请重试。"
     },
     "threadBranch": {
         "needs": "待您处理",

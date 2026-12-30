@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // Must stay the first import: it registers the mocks the modules imported below are bound to.
-import { adoptEngineSessionAction, archiveConversationAction, attention, chip, container, entry, listAgentSessionsAction, minutesAgo, mountChatsList, onSelect, onThreadGone, places, render, restoreConversationAction, scrollToTheEnd, titles, toastError, UNFILED, unmountChatsList, unseen } from './agent-chats-list.harness'
+import { adoptEngineSessionAction, archiveConversationAction, attention, chip, container, entry, listAgentSessionsAction, markUnread, minutesAgo, mountChatsList, onSelect, onThreadGone, places, render, restoreConversationAction, scrollToTheEnd, titles, toastError, UNFILED, unmountChatsList, unseen } from './agent-chats-list.harness'
 import { act, createElement } from 'react'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import type { SessionHistoryPage } from '@rerun/contracts'
@@ -30,6 +30,36 @@ describe('AgentChatsList', () => {
         await render()
 
         expect(notOpened()).toEqual([])
+    })
+
+    describe('« Mark as unread » in the menu of a row', () => {
+        const entryOf = async (title: string) => {
+            await act(async () => void container.querySelector<HTMLButtonElement>(`button[aria-label="More for ${title}"]`)!.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, button: 0 })))
+            return [...document.querySelectorAll<HTMLElement>('[role="menuitem"]')].find(item => item.textContent === 'Mark as unread')!
+        }
+
+        it('marks the thread, and says so only when it failed', async () => {
+            listAgentSessionsAction.mockResolvedValue({ entries: [entry('t1', minutesAgo(1))], before: null })
+            await render()
+            const marking = await entryOf('t1 title')
+            await act(async () => marking.click())
+            expect(markUnread).toHaveBeenCalledWith('t1')
+            expect(toastError).not.toHaveBeenCalled()
+
+            markUnread.mockResolvedValue(false)
+            const failing = await entryOf('t1 title')
+            await act(async () => failing.click())
+            expect(toastError).toHaveBeenCalledWith("Couldn't mark it as unread. Try again.")
+        })
+
+        it('is greyed on a thread already unread, and on one with no conversation yet', async () => {
+            unseen.runs = [{ session_id: 't1', agent_id: 'a' }]
+            listAgentSessionsAction.mockResolvedValue({ entries: [entry('t1', minutesAgo(1)), { ...entry('t2', minutesAgo(2)), id: null }], before: null })
+            await render()
+            expect((await entryOf('t1 title')).hasAttribute('data-disabled')).toBe(true)
+            await act(async () => void document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })))
+            expect((await entryOf('t2 title')).hasAttribute('data-disabled')).toBe(true)
+        })
     })
 
     it('archives a thread in one click: it folds into Archived, its tab closes, and Undo brings it back', async () => {

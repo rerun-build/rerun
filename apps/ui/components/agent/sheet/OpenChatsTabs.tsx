@@ -16,11 +16,11 @@ import { isGeneralTab, type SessionTab } from '@/hooks/useSessionTabs'
 import { ATTENTION_STATUSES } from '@/lib/board/attention'
 import type { SessionStatus } from '@/lib/board/types'
 import { alongTheAxis } from '@/lib/dnd'
-import { CopyIcon, MessagesSquare, PencilIcon, PlusIcon, RefreshCcwIcon, XIcon } from '@/lib/icons'
+import { CircleIcon, CopyIcon, MessagesSquare, PencilIcon, PlusIcon, RefreshCcwIcon, XIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 import { useBoardStore } from '@/stores/board.store'
 
-import { TabRenameField, useCopySessionId, type SessionRename, type SessionRenameState } from './SessionRename'
+import { TabRenameField, useCopySessionId, useMarkUnread, type SessionRename, type SessionRenameState } from './SessionRename'
 
 export type TabState = 'live' | 'needs' | 'quiet'
 
@@ -56,9 +56,9 @@ type OpenChatsTabsProps = {
     rename?: SessionRename
     // Conversations that are not the board's sessions (the Chief of Staff's threads) say their own status.
     statusOf?: (tab: SessionTab) => SessionStatus | undefined
-    // The conversations its coworker's number counts: General, behind another tab, says it holds one.
+    // The conversations its coworker's number counts: the tab of each one carries a dot.
     unseenIds?: ReadonlySet<string>
-    // General's right-click menu; without it, General has none.
+    // Starts General over, from its right-click menu.
     onResetGeneral?: () => void
     // Moves on when the titles are read again rather than changed: none of them scrambles then.
     titlesRead?: string | number
@@ -84,6 +84,10 @@ export function OpenChatsTabs({ tabs, activeIndex, onSelect, onClose, onCloseOth
     const row = useMemo(() => ({ look, fillId }), [look, fillId])
     const browser = look === 'browser'
     const copySessionId = useCopySessionId()
+    const markUnread = useMarkUnread()
+    const isUnseen = (tab: SessionTab) => !!tab.id && !!unseenIds?.has(tab.id)
+    // Undefined on a tab nobody has spoken in yet, and on one already unread.
+    const markUnreadOf = (tab: SessionTab) => (tab.id && !isUnseen(tab) ? () => void markUnread(tab.id!) : undefined)
 
     useEffect(() => {
         if (!scroller) return
@@ -121,7 +125,7 @@ export function OpenChatsTabs({ tabs, activeIndex, onSelect, onClose, onCloseOth
                 <div className={cn('flex w-full gap-1', browser ? 'items-end px-2 md:px-3' : 'items-center px-3')}>
                     {general && (
                         <>
-                            <MainChatTab active={activeIndex === 0} unseen={!!general.id && !!unseenIds?.has(general.id)} onSelect={() => onSelect(0)} onReset={general.id ? onResetGeneral : undefined} />
+                            <MainChatTab active={activeIndex === 0} unseen={isUnseen(general)} onSelect={() => onSelect(0)} hasMenu={!!rename && !!general.id} onMarkUnread={markUnreadOf(general)} onReset={general.id ? onResetGeneral : undefined} />
                             {!browser && <span aria-hidden className="mx-0.5 h-4 w-px shrink-0 bg-border" />}
                         </>
                     )}
@@ -140,10 +144,12 @@ export function OpenChatsTabs({ tabs, activeIndex, onSelect, onClose, onCloseOth
                                                         tab={tab}
                                                         active={index === activeIndex}
                                                         state={stateOf(tab)}
+                                                        unseen={isUnseen(tab)}
                                                         onSelect={() => onSelect(index)}
                                                         onClose={() => onClose(index)}
                                                         onCloseOthers={onCloseOthers && threads.length > 1 ? () => onCloseOthers(index) : undefined}
                                                         onCopyId={sessionId ? () => void copySessionId(sessionId) : undefined}
+                                                        onMarkUnread={markUnreadOf(tab)}
                                                         rename={rename}
                                                         renaming={renamed}
                                                         titlesRead={titlesRead}
@@ -238,19 +244,21 @@ type ThreadTabProps = {
     tab: SessionTab
     active: boolean
     state: TabState
+    unseen: boolean
     onSelect: () => void
     onClose: () => void
     // Undefined when no other thread is open.
     onCloseOthers?: () => void
     // Undefined on a tab nobody has spoken in yet: there is no conversation to point at, nor to rename.
     onCopyId?: () => void
+    onMarkUnread?: () => void
     rename?: SessionRename
     // Set while this tab is the one being renamed: it turns into the field.
     renaming: SessionRenameState | null
     titlesRead?: string | number
 }
 
-function ThreadTab({ tab, active, state, onSelect, onClose, onCloseOthers, onCopyId, rename, renaming, titlesRead }: ThreadTabProps) {
+function ThreadTab({ tab, active, state, unseen, onSelect, onClose, onCloseOthers, onCopyId, onMarkUnread, rename, renaming, titlesRead }: ThreadTabProps) {
     const t = useTranslations('agent.openChatsTabs')
     const tRename = useTranslations('agent.sessionRename')
     const browser = use(RowContext).look === 'browser'
@@ -275,6 +283,7 @@ function ThreadTab({ tab, active, state, onSelect, onClose, onCloseOthers, onCop
             <button type="button" onClick={onSelect} onDoubleClick={onRename} className="flex min-w-0 items-center gap-1.5 after:absolute after:-inset-x-0.5 after:inset-y-0 after:content-['']">
                 <TabStateMark state={state} />
                 <ScrambleText text={title} shown={shownTitle} readKey={titlesRead} className="max-w-[160px] truncate" />
+                <UnseenDot unseen={unseen} />
             </button>
             <button
                 type="button"
@@ -299,6 +308,7 @@ function ThreadTab({ tab, active, state, onSelect, onClose, onCloseOthers, onCop
                     <CopyIcon className="size-4" />
                     {tRename('copySessionId')}
                 </ContextMenuItem>
+                <MarkUnreadItem onSelect={onMarkUnread} />
                 <ContextMenuSeparator />
                 <ContextMenuItem onSelect={onClose}>
                     <XIcon className="size-4" />
@@ -319,9 +329,8 @@ function ThreadTab({ tab, active, state, onSelect, onClose, onCloseOthers, onCop
  * and pauses where it is in the default color otherwise. Two beams fade into each other, so the
  * color changes without the ring jumping.
  */
-function MainChatTab({ active, unseen, onSelect, onReset }: { active: boolean; unseen: boolean; onSelect: () => void; onReset?: () => void }) {
+function MainChatTab({ active, unseen, onSelect, hasMenu, onMarkUnread, onReset }: { active: boolean; unseen: boolean; onSelect: () => void; hasMenu: boolean; onMarkUnread?: () => void; onReset?: () => void }) {
     const t = useTranslations('agent.openChatsTabs')
-    const tList = useTranslations('agent.agentChatsList')
     const tReset = useTranslations('agent.resetGeneral')
     const animationPlayState = active ? 'running' : 'paused'
     const browser = use(RowContext).look === 'browser'
@@ -347,20 +356,46 @@ function MainChatTab({ active, unseen, onSelect, onReset }: { active: boolean; u
             )}
             <MessagesSquare className={cn('relative size-3.5 transition-colors', active && 'text-brand-text')} />
             <span className="relative">{t('general')}</span>
-            {unseen && <StatusDot tone="brand" label={tList('notOpened')} />}
+            <UnseenDot unseen={unseen} />
         </button>
     )
-    if (!onReset) return tab
+    if (!hasMenu && !onReset) return tab
     return (
         <ContextMenu>
             <ContextMenuTrigger asChild>{tab}</ContextMenuTrigger>
             <ContextMenuContent>
-                <ContextMenuItem onSelect={onReset}>
-                    <RefreshCcwIcon className="size-4" />
-                    {tReset('menu')}
-                </ContextMenuItem>
+                {hasMenu && <MarkUnreadItem onSelect={onMarkUnread} />}
+                {onReset && (
+                    <ContextMenuItem onSelect={onReset}>
+                        <RefreshCcwIcon className="size-4" />
+                        {tReset('menu')}
+                    </ContextMenuItem>
+                )}
             </ContextMenuContent>
         </ContextMenu>
+    )
+}
+
+function MarkUnreadItem({ onSelect }: { onSelect?: () => void }) {
+    const t = useTranslations('agent.sessionRename')
+    return (
+        <ContextMenuItem disabled={!onSelect} onSelect={onSelect}>
+            <CircleIcon className="size-4" />
+            {t('markUnread')}
+        </ContextMenuItem>
+    )
+}
+
+function UnseenDot({ unseen }: { unseen: boolean }) {
+    const t = useTranslations('agent.agentChatsList')
+    return (
+        <AnimatePresence initial={false}>
+            {unseen && (
+                <motion.span {...MOTION.pop} className="relative flex shrink-0">
+                    <StatusDot tone="brand" label={t('notOpened')} />
+                </motion.span>
+            )}
+        </AnimatePresence>
     )
 }
 
