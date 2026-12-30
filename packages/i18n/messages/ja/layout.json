@@ -427,6 +427,20 @@
         "action": "ワークスペースをアップデート",
         "dismiss": "次のアップデートまで非表示"
     },
+    "machineRestart": {
+        "action": "再起動",
+        "actionLong": "マシンを再起動",
+        "title": "マシンを再起動しますか？",
+        "idle": "コワーカーは1分ほど不在になります。",
+        "stops": "{count, plural, other {#人のコワーカーが作業中です。今すぐ再起動すると作業が停止します。}}",
+        "now": "今すぐ再起動",
+        "whenIdle": "作業が終わったら",
+        "waiting": {
+            "title": "再起動予定",
+            "short": "予定",
+            "description": "{count, plural, =0 {進行中の作業が終わると再起動します。} other {#人のコワーカーの作業が終わるのを待っています。}}"
+        }
+    },
     "welcomeBack": {
         "title": "お久しぶりです！",
         "titleNamed": "{name}さん、お久しぶりです！",

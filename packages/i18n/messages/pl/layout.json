@@ -427,6 +427,20 @@
         "action": "Aktualizuj workspace",
         "dismiss": "Ukryj do następnej aktualizacji"
     },
+    "machineRestart": {
+        "action": "Zrestartuj",
+        "actionLong": "Zrestartuj maszynę",
+        "title": "Zrestartować maszynę?",
+        "idle": "Coworkerzy będą niedostępni przez około minutę.",
+        "stops": "{count, plural, one {# coworker pracuje. Restart teraz przerwie jego zadanie.} few {# coworkerzy pracują. Restart teraz przerwie ich zadania.} many {# coworkerów pracuje. Restart teraz przerwie ich zadania.} other {# coworkera pracuje. Restart teraz przerwie ich zadania.}}",
+        "now": "Zrestartuj teraz",
+        "whenIdle": "Gdy skończą",
+        "waiting": {
+            "title": "Restart zaplanowany",
+            "short": "Zaplanowano",
+            "description": "{count, plural, =0 {Restart nastąpi po zakończeniu trwającej pracy.} one {Czeka, aż # coworker skończy.} few {Czeka, aż # coworkerzy skończą.} many {Czeka, aż # coworkerów skończy.} other {Czeka, aż # coworkera skończy.}}"
+        }
+    },
     "welcomeBack": {
         "title": "Dawno się nie widzieliśmy!",
         "titleNamed": "Dawno się nie widzieliśmy, {name}!",

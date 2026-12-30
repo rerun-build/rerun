@@ -427,6 +427,20 @@
         "action": "Çalışma alanını güncelle",
         "dismiss": "Sonraki güncellemeye kadar gizle"
     },
+    "machineRestart": {
+        "action": "Yeniden başlat",
+        "actionLong": "Makineyi yeniden başlat",
+        "title": "Makine yeniden başlatılsın mı?",
+        "idle": "Coworker'larınız yaklaşık bir dakika uzakta olur.",
+        "stops": "{count, plural, one {# coworker çalışıyor. Şimdi yeniden başlatmak görevini durdurur.} other {# coworker çalışıyor. Şimdi yeniden başlatmak görevlerini durdurur.}}",
+        "now": "Şimdi yeniden başlat",
+        "whenIdle": "İşleri bitince",
+        "waiting": {
+            "title": "Yeniden başlatma planlandı",
+            "short": "Planlandı",
+            "description": "{count, plural, =0 {Devam eden işler bitince yeniden başlar.} one {# coworker bekleniyor.} other {# coworker bekleniyor.}}"
+        }
+    },
     "welcomeBack": {
         "title": "Uzun zaman oldu!",
         "titleNamed": "Uzun zaman oldu, {name}!",

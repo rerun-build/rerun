@@ -427,6 +427,20 @@
         "action": "Aggiorna workspace",
         "dismiss": "Nascondi fino al prossimo"
     },
+    "machineRestart": {
+        "action": "Riavvia",
+        "actionLong": "Riavvia macchina",
+        "title": "Riavviare la macchina?",
+        "idle": "I tuoi coworker sono assenti per circa un minuto.",
+        "stops": "{count, plural, one {# coworker sta lavorando. Riavviare ora interrompe la sua attività.} other {# coworker stanno lavorando. Riavviare ora interrompe le loro attività.}}",
+        "now": "Riavvia ora",
+        "whenIdle": "Quando finiscono",
+        "waiting": {
+            "title": "Riavvio programmato",
+            "short": "Programmato",
+            "description": "{count, plural, =0 {Si riavvia al termine del lavoro in corso.} one {In attesa di # coworker.} other {In attesa di # coworker.}}"
+        }
+    },
     "welcomeBack": {
         "title": "Quanto tempo!",
         "titleNamed": "Quanto tempo, {name}!",

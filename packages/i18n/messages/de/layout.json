@@ -427,6 +427,20 @@
         "action": "Workspace aktualisieren",
         "dismiss": "Bis zum nächsten Update ausblenden"
     },
+    "machineRestart": {
+        "action": "Neu starten",
+        "actionLong": "Maschine neu starten",
+        "title": "Maschine neu starten?",
+        "idle": "Deine Coworker sind etwa eine Minute weg.",
+        "stops": "{count, plural, one {# Coworker arbeitet gerade. Ein Neustart jetzt stoppt seine Aufgabe.} other {# Coworker arbeiten gerade. Ein Neustart jetzt stoppt ihre Aufgaben.}}",
+        "now": "Jetzt neu starten",
+        "whenIdle": "Wenn sie fertig sind",
+        "waiting": {
+            "title": "Neustart geplant",
+            "short": "Geplant",
+            "description": "{count, plural, =0 {Startet neu, sobald die laufende Arbeit fertig ist.} one {Wartet auf # Coworker.} other {Wartet auf # Coworker.}}"
+        }
+    },
     "welcomeBack": {
         "title": "Lange nicht gesehen!",
         "titleNamed": "Lange nicht gesehen, {name}!",

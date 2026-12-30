@@ -10,7 +10,7 @@ import type { ComponentProps, ReactNode } from 'react'
 import { useMachineUpdate, useMachineUpdateCard } from '@/components/machine/useMachineUpdate'
 import { Button } from '@/components/ui/button'
 import { BRAND_BAND_COLORS, ShaderBand } from '@/components/ui/shader-band'
-import { AlertTriangleIcon, ClockIcon, RefreshCwIcon, XIcon } from '@/lib/icons'
+import { AlertTriangleIcon, ClockIcon, RefreshCwIcon, XIcon, type LucideIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 import { useMachineHealthStore } from '@/stores/machine-health.store'
 
@@ -39,14 +39,12 @@ export function OutdatedMachineAction() {
     return update ? <MachineUpdateButton /> : null
 }
 
-// In the machine's detail, over what it holds.
-export function MachineUpdateNote({ update, action }: { update: MachineUpdateState; action: ReactNode }) {
-    const { title, description } = useUpdateText(update)
-    const Glyph = ICON_OF[update]
+// In the machine's detail, over what it holds: what it waits for, or what it offers.
+export function MachineNote({ stepKey, icon: Glyph, title, description, action }: { stepKey: string; icon: LucideIcon; title: string; description: string; action?: ReactNode }) {
     return (
         <div role="status" className="relative isolate flex flex-col gap-2.5 overflow-hidden rounded-lg bg-accent/60 p-2.5">
             <Stripes fade="center" className="-z-10" />
-            <StepTransition stepKey={update} direction={1} variant="header">
+            <StepTransition stepKey={stepKey} direction={1} variant="header">
                 <span className="flex items-start gap-2">
                     <Glyph aria-hidden className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" />
                     <span className="min-w-0">
@@ -55,9 +53,14 @@ export function MachineUpdateNote({ update, action }: { update: MachineUpdateSta
                     </span>
                 </span>
             </StepTransition>
-            {update !== 'waiting' && action}
+            {action}
         </div>
     )
+}
+
+export function MachineUpdateNote({ update, action }: { update: MachineUpdateState; action: ReactNode }) {
+    const { title, description } = useUpdateText(update)
+    return <MachineNote stepKey={update} icon={ICON_OF[update]} title={title} description={description} action={update !== 'waiting' && action} />
 }
 
 // Perched with the corner cards, at the foot of the list or in the board's corner. Unlike them, only

@@ -427,6 +427,20 @@
         "action": "Actualizar workspace",
         "dismiss": "Ocultar hasta la próxima actualización"
     },
+    "machineRestart": {
+        "action": "Reiniciar",
+        "actionLong": "Reiniciar máquina",
+        "title": "¿Reiniciar la máquina?",
+        "idle": "Tus coworkers se ausentan cerca de un minuto.",
+        "stops": "{count, plural, one {# coworker está trabajando. Reiniciar ahora detiene su tarea.} other {# coworkers están trabajando. Reiniciar ahora detiene sus tareas.}}",
+        "now": "Reiniciar ahora",
+        "whenIdle": "Cuando terminen",
+        "waiting": {
+            "title": "Reinicio programado",
+            "short": "Programado",
+            "description": "{count, plural, =0 {Se reinicia cuando termine el trabajo en curso.} one {Esperando a que termine # coworker.} other {Esperando a que terminen # coworkers.}}"
+        }
+    },
     "welcomeBack": {
         "title": "¡Cuánto tiempo!",
         "titleNamed": "¡Cuánto tiempo, {name}!",

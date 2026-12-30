@@ -427,6 +427,20 @@
         "action": "Kemas kini ruang kerja",
         "dismiss": "Sorok hingga versi baharu"
     },
+    "machineRestart": {
+        "action": "Mulakan semula",
+        "actionLong": "Mulakan semula mesin",
+        "title": "Mulakan semula mesin?",
+        "idle": "Coworker anda tidak tersedia selama kira-kira seminit.",
+        "stops": "{count, plural, other {# coworker sedang bekerja. Memulakan semula sekarang menghentikan tugasnya.}}",
+        "now": "Mulakan semula sekarang",
+        "whenIdle": "Selepas selesai",
+        "waiting": {
+            "title": "Mula semula dijadualkan",
+            "short": "Dijadualkan",
+            "description": "{count, plural, =0 {Dimulakan semula selepas kerja yang sedang berjalan selesai.} other {Menunggu # coworker selesai.}}"
+        }
+    },
     "welcomeBack": {
         "title": "Lama tak jumpa!",
         "titleNamed": "Lama tak jumpa, {name}!",

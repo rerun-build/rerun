@@ -427,6 +427,20 @@
         "action": "Mettre à jour le workspace",
         "dismiss": "Masquer jusqu'à la prochaine"
     },
+    "machineRestart": {
+        "action": "Redémarrer",
+        "actionLong": "Redémarrer la machine",
+        "title": "Redémarrer la machine ?",
+        "idle": "Vos coworkers sont absents environ une minute.",
+        "stops": "{count, plural, one {# coworker travaille. Redémarrer maintenant arrête sa tâche.} other {# coworkers travaillent. Redémarrer maintenant arrête leurs tâches.}}",
+        "now": "Redémarrer maintenant",
+        "whenIdle": "Quand ils ont fini",
+        "waiting": {
+            "title": "Redémarrage programmé",
+            "short": "Programmé",
+            "description": "{count, plural, =0 {Redémarre dès que le travail en cours est terminé.} one {En attente de # coworker.} other {En attente de # coworkers.}}"
+        }
+    },
     "welcomeBack": {
         "title": "Ça faisait longtemps !",
         "titleNamed": "Ça faisait longtemps, {name} !",

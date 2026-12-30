@@ -427,6 +427,20 @@
         "action": "Aktualizovat prostor",
         "dismiss": "Skrýt do další aktualizace"
     },
+    "machineRestart": {
+        "action": "Restartovat",
+        "actionLong": "Restartovat stroj",
+        "title": "Restartovat stroj?",
+        "idle": "Kolegové budou asi minutu nedostupní.",
+        "stops": "{count, plural, one {# kolega pracuje. Restart teď přeruší jeho úkol.} few {# kolegové pracují. Restart teď přeruší jejich úkoly.} many {# kolegy pracuje. Restart teď přeruší jejich úkoly.} other {# kolegů pracuje. Restart teď přeruší jejich úkoly.}}",
+        "now": "Restartovat teď",
+        "whenIdle": "Až dokončí práci",
+        "waiting": {
+            "title": "Restart je naplánovaný",
+            "short": "Naplánováno",
+            "description": "{count, plural, =0 {Restartuje se, jakmile skončí rozdělaná práce.} one {Čeká se, až skončí # kolega.} few {Čeká se, až skončí # kolegové.} many {Čeká se, až skončí # kolegy.} other {Čeká se, až skončí # kolegů.}}"
+        }
+    },
     "welcomeBack": {
         "title": "Dlouho jsme se neviděli!",
         "titleNamed": "Dlouho jsme se neviděli, {name}!",

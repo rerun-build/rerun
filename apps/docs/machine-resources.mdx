@@ -27,7 +27,7 @@ One banner at a time, the one that stops your coworkers soonest:
 
 An admin of a workspace that sells machines and storage (Pro once its trial is over, or the lifetime plan) gets **Larger machine** or **Add 50 GB** on the banner, which opens the **Machine** tile of [Billing](/billing#machine-sizes). Admins are also emailed once the disk is 90% full, once a month at most.
 
-To see how full the machine is before a banner shows, open the workspace menu (the workspace's name, top left; on a phone it comes up from the bottom of the screen, swipe it down or tap outside to close it). Under Settings and Members, the machine's line names its size (**Medium machine**) with a dot on its icon: green while it runs, orange when its memory is tight or its disk 80% full, red when it is full, in Rerun's color while it updates, restarts or is backed up. Three short bars give the disk, the memory and the CPU. Hover it, or tap it on a phone, for the detail: the processors and memory of the size, each bar with its share and amount, and, for an admin of a workspace that sells machines, **Upgrade machine**, which opens the **Machine** tile of [Billing](/billing#machine-sizes). That tile shows the same: the disk in use, and the memory and CPU of the last minute. On a self-hosted server the line only says how the machine is doing, without a size. To see what fills the disk, open [Storage](#see-what-fills-the-disk); the disk banners have a **See what fills it** button that opens it.
+To see how full the machine is before a banner shows, open the workspace menu (the workspace's name, top left; on a phone it comes up from the bottom of the screen, swipe it down or tap outside to close it). Under Settings and Members, the machine's line names its size (**Medium machine**) with a dot on its icon: green while it runs, orange when its memory is tight or its disk 80% full, red when it is full, in Rerun's color while it updates, restarts or is backed up. Three short bars give the disk, the memory and the CPU. Hover it, or tap it on a phone, for the detail: the processors and memory of the size, each bar with its share and amount, and, for an admin of a workspace that sells machines, **Upgrade machine**, which opens the **Machine** tile of [Billing](/billing#machine-sizes). That tile shows the same: the disk in use, and the memory and CPU of the last minute. On Rerun Cloud, the power icon next to the machine's state [restarts it](#restart-the-machine). On a self-hosted server the line only says how the machine is doing, without a size. To see what fills the disk, open [Storage](#see-what-fills-the-disk); the disk banners have a **See what fills it** button that opens it.
 
 A busy or full machine also shows in a conversation: a run that stops on it says **Machine out of memory**, **Machine disk full** or **Machine too busy** rather than a technical error, and offers to try again when the load clears up.
 
@@ -69,6 +69,19 @@ On Rerun Cloud, Rerun updates every machine with each release. A machine that mi
 **Update workspace** asks first, because the machine restarts for a few seconds and the work in progress stops: a run that was cut shows as interrupted in its conversation. Then the machine reads **Update scheduled** until its turn comes, updates, and its coworkers answer again. If it reads **Update didn't finish**, the machine still runs its previous version: start the update again from the same place.
 
 A screen the machine is too old for ([Storage](#see-what-fills-the-disk), [Usage](/usage), the [audit log](/audit-log)) has the same button. In the mobile app it is in **Preferences** > **Machine**. On a self-hosted server there is no button: you [update the engine yourself](/self-host/servers#updating).
+
+## Restart the machine
+
+On Rerun Cloud, the people who manage the machine, admins to begin with, can restart it: open the workspace menu, then the machine's line, and click the power icon next to its state. Rerun asks first. The coworkers are away for about a minute, and nothing they saved is lost.
+
+When coworkers are working, you choose:
+
+- **Restart now** stops their tasks: a run that was cut shows as interrupted in its conversation.
+- **When they finish** waits for the work in progress: tasks, commands left running in the background and video calls. The machine reads **Scheduled**, for every person who manages it, until then. The same place has **Cancel** and **Restart now**. The wait goes on with the app closed, and is given up after 24 hours.
+
+If no coworker seems to be working but the machine still has work in progress, the restart waits for it in the same way. The machine does not restart while it is backed up, updated, archived or restored: try again once it is back.
+
+In the mobile app, **Restart machine** is in **Preferences** > **Machine**. On a self-hosted server there is no button: restart the engine from the server it runs on.
 
 ## When the machine was full while you were away
 

@@ -427,6 +427,20 @@
         "action": "Cập nhật workspace",
         "dismiss": "Ẩn đến bản cập nhật tiếp theo"
     },
+    "machineRestart": {
+        "action": "Khởi động lại",
+        "actionLong": "Khởi động lại máy",
+        "title": "Khởi động lại máy?",
+        "idle": "Các coworker của bạn vắng mặt khoảng một phút.",
+        "stops": "{count, plural, other {# coworker đang làm việc. Khởi động lại ngay sẽ dừng việc của họ.}}",
+        "now": "Khởi động lại ngay",
+        "whenIdle": "Khi họ làm xong",
+        "waiting": {
+            "title": "Đã lên lịch khởi động lại",
+            "short": "Đã lên lịch",
+            "description": "{count, plural, =0 {Khởi động lại khi công việc đang chạy hoàn tất.} other {Đang chờ # coworker làm xong.}}"
+        }
+    },
     "welcomeBack": {
         "title": "Lâu rồi không gặp!",
         "titleNamed": "Lâu rồi không gặp, {name}!",

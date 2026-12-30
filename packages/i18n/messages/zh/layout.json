@@ -427,6 +427,20 @@
         "action": "更新工作区",
         "dismiss": "隐藏至下次更新"
     },
+    "machineRestart": {
+        "action": "重启",
+        "actionLong": "重启机器",
+        "title": "重启机器？",
+        "idle": "您的同事会离开约一分钟。",
+        "stops": "{count, plural, other {# 位同事正在工作。现在重启会停止他们的任务。}}",
+        "now": "立即重启",
+        "whenIdle": "等他们完成后",
+        "waiting": {
+            "title": "重启已安排",
+            "short": "已安排",
+            "description": "{count, plural, =0 {正在进行的工作完成后重启。} other {正在等待 # 位同事完成。}}"
+        }
+    },
     "welcomeBack": {
         "title": "好久不见！",
         "titleNamed": "好久不见，{name}！",

@@ -427,6 +427,20 @@
         "action": "更新工作區",
         "dismiss": "隱藏至下次更新"
     },
+    "machineRestart": {
+        "action": "重新啟動",
+        "actionLong": "重新啟動機器",
+        "title": "要重新啟動機器嗎？",
+        "idle": "您的同事會離開約一分鐘。",
+        "stops": "{count, plural, other {# 位同事正在工作。現在重新啟動會停止他們的任務。}}",
+        "now": "立即重新啟動",
+        "whenIdle": "等他們完成後",
+        "waiting": {
+            "title": "已排定重新啟動",
+            "short": "已排定",
+            "description": "{count, plural, =0 {進行中的工作完成後重新啟動。} other {正在等待 # 位同事完成。}}"
+        }
+    },
     "welcomeBack": {
         "title": "好久不見！",
         "titleNamed": "好久不見，{name}！",

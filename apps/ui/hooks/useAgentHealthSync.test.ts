@@ -17,6 +17,7 @@ vi.mock('@/stores/board.store', () => ({
 }))
 
 const { useAgentHealthSync } = await import('@/hooks/useAgentHealthSync')
+const { useMachineHealthStore } = await import('@/stores/machine-health.store')
 
 const SECOND = 1000
 const MINUTE = 60 * SECOND
@@ -94,6 +95,24 @@ describe('useAgentHealthSync', () => {
         expect(polls()).toBe(hidden)
         await setAttention('focused')
         expect(polls()).toBe(hidden + 1)
+    })
+
+    it('ends the restart shown ahead of the read once the machine is back, on a board without a coworker', async () => {
+        const answers = (machine: object) => fetchMock.mockImplementation(async () => Response.json({ statuses: {}, links: [], machine: { resources: null, saturated: false, transition: null, update: null, restart: null, foremanWorking: false, ...machine } }))
+        const shown = () => useMachineHealthStore.getState()
+        answers({ restart: 'waiting' })
+        await wait(10 * SECOND)
+        expect(shown()).toMatchObject({ restartWaiting: true, transition: null })
+
+        shown().markRestart('starting')
+        answers({ restart: 'starting', transition: { kind: 'restarting', minutesLeft: null, progress: null } })
+        await wait(10 * SECOND)
+        expect(shown()).toMatchObject({ restartWaiting: false, transition: { kind: 'restarting' } })
+
+        answers({})
+        await wait(10 * SECOND)
+        expect(shown()).toMatchObject({ restartWaiting: false, transition: null, back: true })
+        fetchMock.mockImplementation(async () => Response.json({ statuses: {}, links: [] }))
     })
 
     it('over twelve minutes, an idle tab reads 31 times instead of 73', async () => {

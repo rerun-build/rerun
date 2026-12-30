@@ -427,6 +427,20 @@
         "action": "Workspace bijwerken",
         "dismiss": "Verbergen tot de volgende update"
     },
+    "machineRestart": {
+        "action": "Herstarten",
+        "actionLong": "Machine herstarten",
+        "title": "Machine herstarten?",
+        "idle": "Je coworkers zijn ongeveer een minuut weg.",
+        "stops": "{count, plural, one {# coworker is aan het werk. Nu herstarten stopt de taak.} other {# coworkers zijn aan het werk. Nu herstarten stopt hun taken.}}",
+        "now": "Nu herstarten",
+        "whenIdle": "Als ze klaar zijn",
+        "waiting": {
+            "title": "Herstart gepland",
+            "short": "Gepland",
+            "description": "{count, plural, =0 {Herstart zodra het lopende werk klaar is.} one {Wacht op # coworker.} other {Wacht op # coworkers.}}"
+        }
+    },
     "welcomeBack": {
         "title": "Dat is lang geleden!",
         "titleNamed": "Dat is lang geleden, {name}!",

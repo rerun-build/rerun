@@ -427,6 +427,20 @@
         "action": "Actualizați spațiul de lucru",
         "dismiss": "Ascundeți până la următoarea"
     },
+    "machineRestart": {
+        "action": "Reporniți",
+        "actionLong": "Reporniți mașina",
+        "title": "Reporniți mașina?",
+        "idle": "Coworkerii lipsesc aproximativ un minut.",
+        "stops": "{count, plural, one {# coworker lucrează. Repornirea acum îi oprește sarcina.} few {# coworkeri lucrează. Repornirea acum le oprește sarcinile.} other {# de coworkeri lucrează. Repornirea acum le oprește sarcinile.}}",
+        "now": "Reporniți acum",
+        "whenIdle": "Când termină",
+        "waiting": {
+            "title": "Repornire programată",
+            "short": "Programată",
+            "description": "{count, plural, =0 {Repornește când se încheie lucrările în curs.} one {Se așteaptă # coworker.} few {Se așteaptă # coworkeri.} other {Se așteaptă # de coworkeri.}}"
+        }
+    },
     "welcomeBack": {
         "title": "A trecut ceva timp!",
         "titleNamed": "A trecut ceva timp, {name}!",

@@ -427,6 +427,20 @@
         "action": "워크스페이스 업데이트",
         "dismiss": "다음 업데이트까지 숨기기"
     },
+    "machineRestart": {
+        "action": "다시 시작",
+        "actionLong": "머신 다시 시작",
+        "title": "머신을 다시 시작할까요?",
+        "idle": "동료가 1분 정도 자리를 비워요.",
+        "stops": "{count, plural, other {동료 #명이 작업 중이에요. 지금 다시 시작하면 작업이 중단돼요.}}",
+        "now": "지금 다시 시작",
+        "whenIdle": "작업이 끝나면",
+        "waiting": {
+            "title": "다시 시작 예약됨",
+            "short": "예약됨",
+            "description": "{count, plural, =0 {진행 중인 작업이 끝나면 다시 시작돼요.} other {동료 #명의 작업이 끝나기를 기다리는 중이에요.}}"
+        }
+    },
     "welcomeBack": {
         "title": "오랜만이에요!",
         "titleNamed": "{name}님, 오랜만이에요!",

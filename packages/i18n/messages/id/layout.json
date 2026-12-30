@@ -427,6 +427,20 @@
         "action": "Perbarui workspace",
         "dismiss": "Tutup sampai pembaruan"
     },
+    "machineRestart": {
+        "action": "Mulai ulang",
+        "actionLong": "Mulai ulang mesin",
+        "title": "Mulai ulang mesin?",
+        "idle": "Coworker Anda tidak tersedia selama sekitar satu menit.",
+        "stops": "{count, plural, other {# coworker sedang bekerja. Memulai ulang sekarang menghentikan tugasnya.}}",
+        "now": "Mulai ulang sekarang",
+        "whenIdle": "Setelah selesai",
+        "waiting": {
+            "title": "Mulai ulang dijadwalkan",
+            "short": "Terjadwal",
+            "description": "{count, plural, =0 {Dimulai ulang setelah pekerjaan yang berjalan selesai.} other {Menunggu # coworker selesai.}}"
+        }
+    },
     "welcomeBack": {
         "title": "Sudah lama tidak bertemu!",
         "titleNamed": "Sudah lama tidak bertemu, {name}!",

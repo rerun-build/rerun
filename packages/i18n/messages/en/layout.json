@@ -6,6 +6,8 @@
         "machineUpdate.waiting.short": "In one word: the update was asked for and has not started yet.",
         "machineUpdate.confirm.description": "Said before the update starts: the coworkers' runs in progress are cut.",
         "machineUpdate.confirm.action": "Button that confirms. A verb.",
+        "machineRestart.whenIdle": "Button: the machine restarts once the coworkers have finished their tasks in progress.",
+        "machineRestart.waiting.short": "In one word: the restart was asked for and waits for the coworkers to finish.",
         "signIn": "Button for an anonymous visitor to sign in.",
         "settings.breadcrumb": "Accessible name of the path above the title of a settings page (Workspace settings › Team), read by screen readers.",
         "settings.entries.thisComputer.label": "Page of My account, in the desktop app only: the settings of the computer the person is using right now.",
@@ -495,6 +497,20 @@
         },
         "action": "Update workspace",
         "dismiss": "Hide until the next update"
+    },
+    "machineRestart": {
+        "action": "Restart",
+        "actionLong": "Restart machine",
+        "title": "Restart the machine?",
+        "idle": "Your coworkers are away for about a minute.",
+        "stops": "{count, plural, one {# coworker is working. Restarting now stops its task.} other {# coworkers are working. Restarting now stops their tasks.}}",
+        "now": "Restart now",
+        "whenIdle": "When they finish",
+        "waiting": {
+            "title": "Restart scheduled",
+            "short": "Scheduled",
+            "description": "{count, plural, =0 {Restarts once the work in progress is done.} one {Waiting for # coworker to finish.} other {Waiting for # coworkers to finish.}}"
+        }
     },
     "welcomeBack": {
         "title": "It's been a while!",

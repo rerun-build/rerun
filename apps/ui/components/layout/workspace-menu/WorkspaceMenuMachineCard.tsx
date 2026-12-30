@@ -10,6 +10,7 @@ import { useState } from 'react'
 
 import { RAISED, RAISED_CHIP } from '@/components/layout/workspace-menu/menu-surface'
 import { useEtaText, type MachineTransitionEta } from '@/components/machine/MachineTransition'
+import { RestartItem, RestartNote, useMachineRestart } from '@/components/machine/MachineRestart'
 import { MachineUpdateNote } from '@/components/machine/MachineUpdate'
 import { useMachineAway, useMachineTransition } from '@/components/machine/useMachineTransition'
 import { useMachineUpdate } from '@/components/machine/useMachineUpdate'
@@ -56,6 +57,8 @@ function MachineMark({ mood }: { mood: MachineMood }) {
 function MachineLine({ mood, reading, update }: { mood: MachineMood; reading: MachineReading; update: MachineUpdateState | null }) {
     const t = useTranslations('layout.workspaceMenu.machine')
     const tUpdate = useTranslations('layout.machineUpdate')
+    const tRestart = useTranslations('layout.machineRestart')
+    const { waiting } = useMachineRestart()
     return (
         <div className="flex min-w-0 flex-1 items-center gap-2">
             <MachineMark mood={mood} />
@@ -65,6 +68,8 @@ function MachineLine({ mood, reading, update }: { mood: MachineMood; reading: Ma
                 <span className="ms-auto shrink-0 text-xs text-muted-foreground" aria-hidden>
                     {t(`state.${mood}`)}
                 </span>
+            ) : waiting ? (
+                <span className="ms-auto shrink-0 text-xs text-muted-foreground">{tRestart('waiting.short')}</span>
             ) : update ? (
                 <span className="ms-auto flex shrink-0 items-center gap-1.5 text-xs text-muted-foreground">
                     {update !== 'waiting' && <StatusDot tone="destructive" />}
@@ -115,6 +120,8 @@ function MachineDetail({ mood, reading, update, inline }: { mood: MachineMood; r
     const specs = t('specs', { vcpus: spec.vcpus, memory: spec.memoryGib })
     // A plan that sells no machine (a trial, an organization, the restricted lifetime plan) has no larger one to offer.
     const canUpgrade = canBill && !!workspace && isStoragePackOffered(workspace)
+    const { canRestart, waiting } = useMachineRestart()
+    const offersRestart = canRestart && !waiting
     const strained = isMachineStrained(mood)
     // The largest machine has no size above it: only its storage grows.
     const largest = reading.size === MACHINE_SIZES[MACHINE_SIZES.length - 1]
@@ -123,7 +130,10 @@ function MachineDetail({ mood, reading, update, inline }: { mood: MachineMood; r
         <div className="flex flex-col gap-3 p-1.5">
             {inline ? (
                 <div className="flex min-w-0 items-center justify-between gap-3">
-                    <MoodLabel mood={mood} />
+                    <span className="flex shrink-0 items-center gap-1.5">
+                        <MoodLabel mood={mood} />
+                        {offersRestart && <RestartItem />}
+                    </span>
                     <span className="truncate text-xs text-muted-foreground tabular-nums">{specs}</span>
                 </div>
             ) : (
@@ -132,10 +142,14 @@ function MachineDetail({ mood, reading, update, inline }: { mood: MachineMood; r
                         <span className="block truncate text-sm font-medium text-foreground">{t('name', { size: reading.size })}</span>
                         <span className="block truncate text-xs text-muted-foreground tabular-nums">{specs}</span>
                     </span>
-                    <MoodLabel mood={mood} className="pt-0.5" />
+                    <span className={cn('flex shrink-0 items-center gap-1', offersRestart ? '-me-1' : 'pt-0.5')}>
+                        <MoodLabel mood={mood} />
+                        {offersRestart && <RestartItem />}
+                    </span>
                 </div>
             )}
-            {update && <MachineUpdateNote update={update} action={<UpdateItem />} />}
+            {waiting && <RestartNote />}
+            {update && !waiting && <MachineUpdateNote update={update} action={<UpdateItem />} />}
             {isMachineAway(mood) ? <AwayNote mood={mood} /> : <MachineUsage size={reading.size} diskGib={reading.diskGib} machine={reading} />}
             {!isMachineAway(mood) && canUpgrade && (
                 <DropdownMenuItem
