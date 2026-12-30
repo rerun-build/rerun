@@ -24,6 +24,7 @@ export const PAID_DATA_ROUTE_MAX_COST_ERROR = 'route_max_cost'
 
 export const PAID_DATA_TOOL = 'paid_data'
 export const PAID_DATA_CATALOG_TOOL = 'paid_data_catalog'
+export const PAID_DATA_READ_TOOL = 'paid_data_read'
 // Sent by an engine that saves each paid answer whole: the hub then adds it to its reply.
 export const PAID_DATA_FULL_ANSWER_HEADER = 'x-rerun-paid-data-full'
 

@@ -974,6 +974,10 @@
                 "label": "Thanh toán",
                 "description": "Liên kết thanh toán và thước đo credit"
             },
+            "credits": {
+                "label": "Credit",
+                "description": "Model đi kèm và dữ liệu trả phí. Tắt thì cả hai dừng"
+            },
             "aiProviders": {
                 "label": "Nhà cung cấp AI",
                 "description": "Model và gói đăng ký của riêng họ"

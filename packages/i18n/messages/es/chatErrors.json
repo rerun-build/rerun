@@ -116,5 +116,9 @@
             "antigravityVerify": "Google retiene esta cuenta hasta que se verifique. Abre Antigravity con esta cuenta y envíale un mensaje, como «hola»: Google iniciará entonces su verificación. Complétala y vuelve a enviar tu mensaje aquí. Si no se inicia ninguna verificación, confirma tu edad en {url} y espera unos minutos sin VPN ni proxy.",
             "antigravityVerifyLink": "Google retiene esta cuenta hasta que la verifiques. Abre {url}, sigue los pasos de Google y vuelve a enviar tu mensaje."
         }
+    },
+    "noAi": {
+        "title": "No hay IA disponible",
+        "message": "Ahora mismo no hay ninguna IA disponible aquí. Contacta a quien gestiona este workspace."
     }
 }

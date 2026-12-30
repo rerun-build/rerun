@@ -218,7 +218,7 @@ How long the credit of a workspace lasts is its balance divided by what it has s
 
 Credit moves in whole credits. **History** lists every movement: credit bought, added, taken back, and what did not go through. Until you buy credit, **Give** stays off and says to buy some first.
 
-When a workspace runs out of the credit you gave it, its members read that they should contact you, and your whole team gets an email, once, until you add credit again. A workspace you never gave credit cannot run out: its members see no credit, and nobody gets an email.
+When a workspace runs out of the credit you gave it, its members read that they should contact you, and your whole team gets an email, once, until you add credit again. A workspace you never gave credit cannot run out: its members see no credit, and nobody gets an email. To remove every mention of credits from a workspace, turn off **Credits** on [Access](#access).
 
 ## Brand
 
@@ -455,13 +455,19 @@ The page, the card and the sheet speak each person's language, and English until
 
 **Access** sets what your clients can do in their workspaces. A feature you turn off disappears from their app, their menus and their command palette, and the server refuses it to them, from the web, the mobile app and their API keys. You and your team keep everything when you open one of their workspaces.
 
-Three shortcuts at the top fill the switches at once: **Full access**, **Standard** (no billing, AI providers, API keys or webhooks) and **Use only** (your clients talk to their coworkers and nothing else). The shortcuts leave **Chief of Staff** as it is. Then turn each feature on or off:
+Three shortcuts at the top fill the switches at once: **Full access**, **Standard** (no billing, AI providers, API keys or webhooks) and **Use only** (your clients talk to their coworkers and nothing else). The shortcuts leave **Chief of Staff** and **Credits** as they are. Then turn each feature on or off:
 
-- **Workspace**: Billing, AI providers, Model choice, Invite people, Brain, Vault, Usage, Audit log.
+- **Workspace**: Billing, Credits, AI providers, Model choice, Invite people, Brain, Vault, Usage, Audit log.
 - **Building**: Chief of Staff, Create coworkers, Rerun templates (Rerun's free templates in their library, next to [yours](#templates)), Computer (the screen, files and terminal of a coworker), Apps, Routines, Incoming webhooks (the [webhook triggers](/api/webhooks) that wake a coworker from another app).
 - **Sharing and developers**: Share links, Published pages, API keys, Webhooks.
 
 **Chief of Staff** is the one feature that starts off: turn it on to give a workspace the [Chief of Staff](/chief-of-staff), the assistant that creates and runs its coworkers, under your name. Your own team sees it only in the workspaces where it is on, and its routines and check-ins run there only.
+
+**Credits** is on by default. Turn it off for clients you sell an offer without credits to: nothing in their app speaks of credits any more, and nothing runs on them.
+
+- The included models stop at once. The coworkers of the workspace run on its own AI (a Claude or ChatGPT plan, an API key) or on [your OpenRouter key](#models); with neither, they stop and their people read that they should contact you.
+- [Paid data](/agents/configure#paid-data) is gone, and so are the X app and the transcription of meetings, which spend credit. A coworker works with its other tools and never mentions credits.
+- Your team sees the workspace the same way, since the credit is closed there for everyone. What you already gave stays in the workspace, and works again when you turn Credits back on.
 
 What you turn off is off for the coworkers of the workspace too, not only for the people who talk to them: with **Published pages** off a coworker cannot publish a file, and with **Apps** off it cannot find or install an app, even in a routine your team set up. Otherwise a client would only have to ask a coworker to do it for them.
 

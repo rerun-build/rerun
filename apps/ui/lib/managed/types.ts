@@ -26,7 +26,7 @@ export type ManagedCharge = { operation: string; costMicros: number }
 
 // Whether the workspace's Rerun credit covers a call, and the debit of one that ran: what
 // `@rerun/cloud/billing.server` answers on both sides.
-export type ManagedCreditVerdict = 'ok' | 'paused' | 'exhausted'
+export type ManagedCreditVerdict = 'ok' | 'paused' | 'exhausted' | 'closed'
 
 export type ManagedCallCharge = { workspaceId: number; engineAgentId: string | null; provider: string; operation: string; costMicros: number }
 

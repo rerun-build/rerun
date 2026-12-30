@@ -116,5 +116,9 @@
             "antigravityVerify": "O Google mantém esta conta bloqueada até ela ser verificada. Abra o Antigravity com esta conta e envie uma mensagem, como \"oi\": o Google inicia então a verificação. Conclua-a e envie sua mensagem de novo aqui. Se nenhuma verificação começar, confirme sua idade em {url} e aguarde alguns minutos sem VPN nem proxy.",
             "antigravityVerifyLink": "O Google mantém esta conta bloqueada até você verificá-la. Abra {url}, siga as etapas do Google e envie sua mensagem de novo."
         }
+    },
+    "noAi": {
+        "title": "Nenhuma IA disponível",
+        "message": "Não há nenhuma IA disponível aqui no momento. Fale com quem gerencia este workspace."
     }
 }

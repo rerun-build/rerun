@@ -1,4 +1,4 @@
-import { RERUN_MODELS } from '@rerun/contracts'
+import { DEFAULT_WORKSPACE_SETTINGS, RERUN_MODELS } from '@rerun/contracts'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 const state = vi.hoisted(() => ({
@@ -11,6 +11,7 @@ const state = vi.hoisted(() => ({
     setDefault: vi.fn(),
     engine: { conn: {} } as { conn: object } | null,
     listFails: false,
+    credits: true,
 }))
 
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => ({}) }))
@@ -21,6 +22,7 @@ vi.mock('@/supabase/supabase-helpers', () => ({
         return { data: state.events, error: null }
     },
 }))
+vi.mock('@/lib/workspace/features.server', () => ({ workspaceFeaturesOf: async () => ({ ...DEFAULT_WORKSPACE_SETTINGS.features, credits: state.credits }) }))
 vi.mock('./organization-context.service', () => ({ requireOrganizationWorkspace: vi.fn(async () => ({})) }))
 vi.mock('@/app/api/_services/workspace-engine.service', () => ({ findWorkspaceEngine: async () => state.engine }))
 vi.mock('@/lib/engine/client', () => ({
@@ -31,7 +33,7 @@ vi.mock('@/lib/engine/client', () => ({
     setBoxDefault: state.setDefault,
 }))
 
-const { addWorkspaceKeySpend, applyWorkspaceDefaultModel, assertModelOffered, checkWorkspaceModelSettings, loadWorkspaceModels, saveWorkspaceModels, workspaceKeySpentThisMonth, workspaceModelPlanOf } = await import('./organization-workspace-models.service')
+const { addWorkspaceKeySpend, applyWorkspaceDefaultModel, assertModelOffered, checkWorkspaceModelSettings, includedModelsClosed, loadWorkspaceModels, saveWorkspaceModels, workspaceKeySpentThisMonth, workspaceModelPlanOf } = await import('./organization-workspace-models.service')
 const { organizationModelKeySealer } = await import('./organization-models.service')
 
 const KIMI = { id: 'kimi', name: 'Kimi', description: null, model: 'moonshotai/kimi-k2', contextLength: 262_144, tier: null }
@@ -57,6 +59,28 @@ beforeEach(() => {
     state.setDefault.mockClear()
     state.engine = { conn: {} }
     state.listFails = false
+    state.credits = true
+})
+
+describe('includedModelsClosed', () => {
+    it('leaves them open while the workspace has its credits', async () => {
+        state.organization.model_source = 'rerun_credit'
+
+        expect(await includedModelsClosed(1)).toBe(false)
+    })
+
+    it('closes them with the credits', async () => {
+        state.credits = false
+        state.organization.model_source = 'rerun_credit'
+
+        expect(await includedModelsClosed(1)).toBe(true)
+    })
+
+    it('leaves them open when a key of the organization pays for them', async () => {
+        state.credits = false
+
+        expect(await includedModelsClosed(1)).toBe(false)
+    })
 })
 
 describe('workspaceModelPlanOf', () => {

@@ -974,6 +974,10 @@
                 "label": "Facturación",
                 "description": "Enlace de facturación e indicador de crédito"
             },
+            "credits": {
+                "label": "Créditos",
+                "description": "Modelos incluidos y datos de pago. Apagado, ambos paran"
+            },
             "aiProviders": {
                 "label": "Proveedores de IA",
                 "description": "Sus propios modelos y suscripciones"

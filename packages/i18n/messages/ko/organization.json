@@ -974,6 +974,10 @@
                 "label": "결제",
                 "description": "결제 링크와 크레딧 게이지"
             },
+            "credits": {
+                "label": "크레딧",
+                "description": "포함된 모델과 유료 데이터. 끄면 둘 다 중지돼요"
+            },
             "aiProviders": {
                 "label": "AI 제공자",
                 "description": "자체 모델과 구독"

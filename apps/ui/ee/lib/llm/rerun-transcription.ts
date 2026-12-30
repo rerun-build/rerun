@@ -16,6 +16,8 @@ export async function POST(req: Request): Promise<Response> {
     const resolved = token ? await getWorkspaceBudgetByEngineKey(token) : null
     if (!resolved) return Response.json({ error: 'Unauthorized' }, { status: 401 })
 
+    if (resolved.closed) return Response.json({ error: RERUN_BUDGET_ERROR_CODE }, { status: 402 })
+
     const key = process.env.OPENROUTER_API_KEY
     if (!key) return Response.json({ error: 'transcription_not_configured' }, { status: 503 })
     if (resolved.paused) return Response.json({ error: RERUN_CREDIT_PAUSED_ERROR }, { status: 402 })

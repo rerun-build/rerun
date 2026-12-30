@@ -53,6 +53,15 @@ describe('workspace features', () => {
         expect(WORKSPACE_ACCESS_PRESETS.useOnly.triggers).toBe(false)
     })
 
+    it('leaves the credits open in settings stored before they could be closed, and in every shortcut', () => {
+        const storedBefore = Object.fromEntries(Object.entries({ ...FULL_ACCESS, billing: false }).filter(([feature]) => feature !== 'credits'))
+        expect(readWorkspaceSettings({ features: storedBefore }).features.credits).toBe(true)
+        expect(readWorkspaceSettings({ features: { ...storedBefore, credits: false } }).features.credits).toBe(false)
+        expect(withUnsentFeaturesOf(workspaceSettingsInputSchema.parse({ features: storedBefore }), { features: { ...FULL_ACCESS, credits: false } }).features.credits).toBe(false)
+        expect(withUnsentFeaturesOf(workspaceSettingsInputSchema.parse({ features: { ...storedBefore, credits: true } }), { features: { ...FULL_ACCESS, credits: false } }).features.credits).toBe(true)
+        for (const preset of Object.values(WORKSPACE_ACCESS_PRESETS)) expect(preset.credits).toBe(true)
+    })
+
     it('gives every workspace of Rerun its Chief of Staff, and an organization\'s only once it is on', () => {
         const nordlys = { ...RERUN_BRAND, organizationId: 'org-nordlys', name: 'Nordlys' }
         expect(hasChiefOfStaff(RERUN_BRAND, { chiefOfStaff: false })).toBe(true)

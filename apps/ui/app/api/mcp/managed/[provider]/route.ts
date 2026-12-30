@@ -65,7 +65,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ provide
     }
 
     if (method === 'tools/list') {
-        return rpcResult(id, { tools: brandTools(pricedToolDefs(provider, toolDefs(provider)), await workspaceBrand(engine.workspaceId)) })
+        return rpcResult(id, { tools: brandTools(await pricedToolDefs(provider, toolDefs(provider), engine.workspaceId), await workspaceBrand(engine.workspaceId)) })
     }
 
     if (method === 'tools/call') {

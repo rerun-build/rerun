@@ -4,7 +4,7 @@ import { isPaidDataCapability, legacyPaidDataCapability, PAID_DATA_FULL_ANSWER_H
 import { notifyBudgetExhausted } from '@/ee/services/budgetNotification.service'
 import { ensureCurrentPeriod, getWorkspaceBudgetByEngineKey, hasRemainingBudget, pendingPaidMicros, remainingMicros, RERUN_CREDIT_PAUSED_ERROR, recordPaidDataUsage, type WorkspaceBudget } from '@/ee/services/rerunBudget.service'
 import { BILLING_ENABLED } from '@rerun/cloud/billing'
-import { billedMicros, paidDataPriceMultiplier } from '@/lib/paid-data/pricing'
+import { billedMicros, PAID_DATA_CLOSED_MESSAGE, paidDataPriceMultiplier } from '@/lib/paid-data/pricing'
 import { bearerToken } from '@/lib/secure-compare'
 import { callTregCapability, startTregGeneration, type TregCall, type TregFullAnswer } from '@/lib/paid-data/treg'
 
@@ -23,11 +23,13 @@ const ROUTE_MAX_COST_MESSAGE = 'no source answered this at the catalog price: th
 const bodySchema = z.object({ capability: z.string().optional(), tool: z.string().optional(), params: z.record(z.string(), z.unknown()).default({}) })
 
 // What the engine needs before it offers paid data: whether this hub sells any (it bills them on the
-// Rerun credit, so only a deployment that sells plans does), and the multiplier POST bills with.
+// Rerun credit, so only a deployment that sells plans does, in a workspace whose organization left the
+// credit open), and the multiplier POST bills with.
 export async function GET(req: Request): Promise<Response> {
     const token = bearerToken(req)
-    if (!token || !(await getWorkspaceBudgetByEngineKey(token))) return Response.json({ error: 'Unauthorized' }, { status: 401 })
-    return Response.json({ enabled: BILLING_ENABLED, priceMultiplier: paidDataPriceMultiplier() })
+    const budget = token ? await getWorkspaceBudgetByEngineKey(token) : null
+    if (!budget) return Response.json({ error: 'Unauthorized' }, { status: 401 })
+    return Response.json({ enabled: BILLING_ENABLED && !budget.closed, priceMultiplier: paidDataPriceMultiplier() })
 }
 
 export async function POST(req: Request): Promise<Response> {
@@ -35,6 +37,7 @@ export async function POST(req: Request): Promise<Response> {
     if (!token) return Response.json({ error: 'Unauthorized' }, { status: 401 })
     const resolved = await getWorkspaceBudgetByEngineKey(token)
     if (!resolved) return Response.json({ error: 'Unauthorized' }, { status: 401 })
+    if (resolved.closed) return Response.json({ error: PAID_DATA_CLOSED_MESSAGE }, { status: 403 })
 
     let body: unknown
     try {

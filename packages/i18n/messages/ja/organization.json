@@ -974,6 +974,10 @@
                 "label": "請求",
                 "description": "請求リンクとクレジットのゲージ"
             },
+            "credits": {
+                "label": "クレジット",
+                "description": "付属モデルと有料データ。オフにすると両方停止します"
+            },
             "aiProviders": {
                 "label": "AIプロバイダー",
                 "description": "クライアント独自のモデルとサブスクリプション"

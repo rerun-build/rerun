@@ -8,9 +8,11 @@ import { findWorkspaceEngine } from '@/app/api/_services/workspace-engine.servic
 import { MICROS_PER_USD } from '@/ee/lib/billing/plans'
 import { allowedEntries, defaultEntry, isModelAllowed, type ModelKeyHolder, type WorkspaceModelPlan } from '@/ee/lib/llm/workspace-model-route'
 import { assertKeyReachesRegion } from '@/lib/ai/region-models'
+import { rerunCreditOf, type RerunCredit } from '@/lib/engine/ai-sources'
 import { listConnections, setBoxDefault } from '@/lib/engine/client'
 import { AppError } from '@/lib/i18n/action-error'
 import { workspaceAiRegion } from '@/lib/workspace/ai-data.server'
+import { workspaceFeaturesOf } from '@/lib/workspace/features.server'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectAll, selectMaybeSingle } from '@/supabase/supabase-helpers'
 
@@ -50,6 +52,18 @@ export function openModelKey(key: NonNullable<WorkspaceModelPlan['key']>): strin
 export async function runsOnOrganizationKey(workspace: { id: number; organization_id?: string | null }): Promise<boolean> {
     if (!workspace.organization_id) return false
     return (await workspaceModelPlanOf(workspace.id))?.key != null
+}
+
+// The credit of a workspace as its app shows it, with what its organization set for it.
+export async function workspaceCreditOf(workspace: NonNullable<Parameters<typeof rerunCreditOf>[0]> & { id: number }): Promise<RerunCredit> {
+    const [modelsOnOrganizationKey, { credits }] = await Promise.all([runsOnOrganizationKey(workspace), workspaceFeaturesOf(workspace.id)])
+    return rerunCreditOf(workspace, { modelsOnOrganizationKey, closed: !credits })
+}
+
+// With the credits closed and no key of the organization, nothing pays for an included model: a call on one is refused.
+export async function includedModelsClosed(workspaceId: number): Promise<boolean> {
+    if ((await workspaceFeaturesOf(workspaceId)).credits) return false
+    return (await workspaceModelPlanOf(workspaceId))?.key == null
 }
 
 // Summing the month before every call would cost more as the month goes: the sum is read at most once a

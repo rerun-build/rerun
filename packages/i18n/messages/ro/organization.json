@@ -974,6 +974,10 @@
                 "label": "Facturare",
                 "description": "Link de facturare și indicator de credit"
             },
+            "credits": {
+                "label": "Credite",
+                "description": "Modele incluse și date cu plată. Dezactivat, ambele se opresc"
+            },
             "aiProviders": {
                 "label": "Furnizori AI",
                 "description": "Propriile modele și abonamente"

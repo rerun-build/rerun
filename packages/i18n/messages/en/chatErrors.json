@@ -28,7 +28,9 @@
         "limits.messages.antigravityVerify": "Antigravity is Google's coding agent, a product name. \"hi\" is an example of a first message: translate it. {url} is the address of Google's age verification page, keep it as it is. A VPN or a proxy hides where the person connects from.",
         "limits.messages.antigravityVerifyLink": "{url} is the address of Google's verification page, keep it as it is.",
         "kimi.concurrency.message": "Kimi is Moonshot AI's assistant, a product name. Kimi Code is the name of its paid coding plan and of its command-line tool.",
-        "kimi.clientRefused.message": "Kimi Code is the name of Moonshot AI's coding plan and of its command-line tool, a product name. The engine is the program that runs the coworkers on the workspace's machine."
+        "kimi.clientRefused.message": "Kimi Code is the name of Moonshot AI's coding plan and of its command-line tool, a product name. The engine is the program that runs the coworkers on the workspace's machine.",
+        "noAi.title": "A coworker (an AI assistant) stopped because the workspace has no AI model to run it on. Never mention credits.",
+        "noAi.message": "Never mention credits, a budget or a payment."
     },
     "generic": "Something went wrong. Try sending your message again.",
     "modelAtCapacity": {
@@ -147,5 +149,9 @@
             "antigravityVerify": "Google holds this account back until it's verified. Open Antigravity with this account and send it a message, like \"hi\": Google then starts its check. Finish it, then send your message again here. If no check starts, confirm your age at {url} and wait a few minutes with no VPN or proxy.",
             "antigravityVerifyLink": "Google holds this account back until you verify it. Open {url}, follow Google's steps, then send your message again."
         }
+    },
+    "noAi": {
+        "title": "No AI to run on",
+        "message": "There is no AI to run on here right now. Contact whoever manages this workspace."
     }
 }

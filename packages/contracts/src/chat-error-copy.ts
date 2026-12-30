@@ -218,7 +218,13 @@ type LimitTitleKey = 'usageLimit' | 'modelUnavailable' | 'anyModelUnavailable' |
 type LimitMessageKey = 'googleFreeTier' | 'grokNoSubscription' | 'kimiNoPlan' | 'monthlyResets' | 'monthly' | 'antigravityVerify' | 'antigravityVerifyLink' | 'openaiCredits' | 'anthropicCredits' | 'anthropicSpend' | 'chatgptCredits' | 'chatgptSpend' | 'opencodeCredits' | 'opencodeNoGo' | 'opencodeWindowResets' | 'opencodeWindow' | 'modelUnavailable' | 'anyModelUnavailable' | 'modelNotInPlan' | 'anyModelNotInPlan' | 'usageLimit' | 'credits' | 'spend' | 'weeklyResets' | 'weekly' | 'model' | 'sessionResets' | 'session'
 
 // The `chatErrors` namespace: next-intl's, use-intl's or the server's `t` of it fits as is.
-export type ChatErrorCopy = (key: 'generic' | 'modelAtCapacity.title' | 'modelAtCapacity.message' | 'providerRefusal.message' | 'anthropicKeyNotScoped.title' | 'anthropicKeyNotScoped.message' | `kimi.${KimiNotice}.title` | `kimi.${KimiNotice}.message` | 'opencodePrivacy.title' | 'opencodePrivacy.region' | 'opencodePrivacy.training' | `titles.${TitledKind}` | `messages.${ExplainedKind}` | `limits.titles.${LimitTitleKey}` | `limits.messages.${LimitMessageKey}`, values?: Record<string, string>) => string
+export type ChatErrorCopy = (key: 'generic' | 'modelAtCapacity.title' | 'modelAtCapacity.message' | 'providerRefusal.message' | 'anthropicKeyNotScoped.title' | 'anthropicKeyNotScoped.message' | `kimi.${KimiNotice}.title` | `kimi.${KimiNotice}.message` | 'noAi.title' | 'noAi.message' | 'opencodePrivacy.title' | 'opencodePrivacy.region' | 'opencodePrivacy.training' | `titles.${TitledKind}` | `messages.${ExplainedKind}` | `limits.titles.${LimitTitleKey}` | `limits.messages.${LimitMessageKey}`, values?: Record<string, string>) => string
+
+// The same copy where the organization closed the credits: a run they no longer pay for has no AI to run
+// on, and nothing says what used to pay for it.
+export function withoutCreditWords(t: ChatErrorCopy): ChatErrorCopy {
+    return (key, values) => t(key === 'titles.budget' ? 'noAi.title' : key === 'messages.budget' ? 'noAi.message' : key, values)
+}
 
 function opencodeLimitMessage(limit: SubscriptionLimit, t: ChatErrorCopy): string {
     if (limit.scope === 'credits') return t('limits.messages.opencodeCredits')

@@ -974,6 +974,10 @@
                 "label": "Fatturazione",
                 "description": "Link di fatturazione e indicatore del credito"
             },
+            "credits": {
+                "label": "Crediti",
+                "description": "Modelli inclusi e dati a pagamento. Spento, si fermano"
+            },
             "aiProviders": {
                 "label": "Provider AI",
                 "description": "I loro modelli e abbonamenti"

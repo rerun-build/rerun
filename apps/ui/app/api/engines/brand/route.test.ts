@@ -61,6 +61,14 @@ describe('GET /api/engines/brand', () => {
         expect(await (await ask('box-key')).json()).toMatchObject({ whiteLabel: true, routines: false, triggers: false })
     })
 
+    it('says the organization closed the credits, with or without a brand of its own, and nothing while they are open', async () => {
+        expect(await (await ask('box-key')).json()).not.toHaveProperty('credits')
+        vi.mocked(workspaceFeaturesOf).mockResolvedValue({ ...FULL_ACCESS, credits: false })
+        expect(await (await ask('box-key')).json()).toMatchObject({ whiteLabel: false, credits: false })
+        vi.mocked(workspaceBrand).mockResolvedValue({ ...RERUN_BRAND, organizationId: 'org', name: 'Nordlys' })
+        expect(await (await ask('box-key')).json()).toMatchObject({ whiteLabel: true, credits: false })
+    })
+
     it('leaves both out while they are open', async () => {
         vi.mocked(workspaceFeaturesOf).mockResolvedValue({ ...FULL_ACCESS, routines: true, triggers: true })
         const answer = await (await ask('box-key')).json()

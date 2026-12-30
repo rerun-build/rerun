@@ -21,5 +21,6 @@ export async function GET(req: Request): Promise<Response> {
         ...(features.coworkerConfig === 'hidden' ? { privateSetup: true } : {}),
         ...(features.routines ? {} : { routines: false }),
         ...(features.triggers ? {} : { triggers: false }),
+        ...(features.credits ? {} : { credits: false }),
     })
 }

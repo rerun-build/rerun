@@ -1,5 +1,7 @@
+import { RERUN_CONNECTION_ID } from '@rerun/contracts'
+
 import { agentRowIdOfAnyId, type Actor } from '@/app/api/_auth/access'
-import { withOrganizationCatalog } from '@/ee/services/organization-workspace-models.service'
+import { includedModelsClosed, withOrganizationCatalog } from '@/ee/services/organization-workspace-models.service'
 import { connectionBrand } from '@/lib/brand/connection'
 import { brandConnections } from '@/lib/engine/ai-sources'
 import { listConnections } from '@/lib/engine/client'
@@ -31,10 +33,11 @@ const ACCOUNT_TOOLS = new Map<string, AccountToolHandler>(
     Object.entries({ ...boxTools, ...agentTools, ...modelTools, ...skillTools, ...memoryTools, ...fileTools, ...scheduleTools, ...triggerTools, ...runTools, ...callTools, ...dbTools, ...connectorTools }),
 )
 
-// The keyless connection goes by the name of the workspace's brand.
+// The keyless connection goes by the name of the workspace's brand, and is left out while nothing pays for it.
 export async function listWorkspaceConnections(conn: EngineConnection): Promise<BoxConnectionsList> {
-    const [list, brand] = await Promise.all([listConnections(conn).then(list => withOrganizationCatalog(list, conn.workspaceId)), connectionBrand(conn)])
-    return brandConnections(list, brand)
+    const [list, brand, closed] = await Promise.all([listConnections(conn).then(list => withOrganizationCatalog(list, conn.workspaceId)), connectionBrand(conn), conn.workspaceId ? includedModelsClosed(conn.workspaceId) : false])
+    const branded = brandConnections(list, brand)
+    return closed ? { ...branded, connections: branded.connections.filter(connection => connection.id !== RERUN_CONNECTION_ID) } : branded
 }
 
 async function withAgentRowId(workspaceId: number, args: Record<string, unknown>): Promise<Record<string, unknown>> {

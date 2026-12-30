@@ -43,6 +43,11 @@ describe('the guards', () => {
         expect(await featuresForActor(STAFF)).toEqual({ ...FULL_ACCESS, chiefOfStaff: false })
     })
 
+    it('closes the credits for the organization team too, since nothing runs on them there', async () => {
+        rows.workspaces.set(2, { organization_id: 'org', organization_settings: { features: { ...FULL_ACCESS, credits: false } } })
+        expect(await featuresForActor(STAFF)).toEqual({ ...FULL_ACCESS, credits: false })
+    })
+
     it('lets through what needs nothing', async () => {
         await expect(assertToolAllowed(MEMBER, 'list_agents')).resolves.toBeUndefined()
     })

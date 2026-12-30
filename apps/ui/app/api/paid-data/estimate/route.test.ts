@@ -53,6 +53,15 @@ describe('POST /api/paid-data/estimate', () => {
         expect(ensureCurrentPeriod).not.toHaveBeenCalled()
     })
 
+    it('prices nothing where the organization closed the credit, and never says the word', async () => {
+        vi.mocked(getWorkspaceBudgetByEngineKey).mockResolvedValue({ ...SPENT_LAST_MONTH, closed: true })
+
+        const response = await POST(estimateRequest())
+
+        expect(response.status).toBe(403)
+        expect(((await response.json()) as { error: string }).error).not.toMatch(/credit|billing|price/i)
+    })
+
     it('refuses to price a spend while the credit is paused, so no card goes out', async () => {
         vi.mocked(getWorkspaceBudgetByEngineKey).mockResolvedValue({ ...SPENT_LAST_MONTH, paused: true })
 

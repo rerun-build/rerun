@@ -54,6 +54,17 @@ describe('POST /api/paid-data', () => {
         expect(callTregCapability).not.toHaveBeenCalled()
     })
 
+    it('sells nothing where the organization closed the credit, and never says the word', async () => {
+        vi.mocked(getWorkspaceBudgetByEngineKey).mockResolvedValue({ workspaceId: WORKSPACE_ID, closed: true } as Awaited<ReturnType<typeof getWorkspaceBudgetByEngineKey>>)
+
+        const res = await POST(paidRequest())
+
+        expect(res.status).toBe(403)
+        expect(((await res.json()) as { error: string }).error).not.toMatch(/credit|billing|price/i)
+        expect(callTregCapability).not.toHaveBeenCalled()
+        expect(notifyBudgetExhausted).not.toHaveBeenCalled()
+    })
+
     it('refuses an unknown capability and parameters its schema rejects', async () => {
         expect((await POST(paidRequest({ body: 'not json' }))).status).toBe(400)
         expect((await POST(paidRequest({ body: { capability: 'treg.anything', params: {} } }))).status).toBe(400)
@@ -264,6 +275,11 @@ describe('GET /api/paid-data', () => {
         const response = await GET(priceRequest('engine-key'))
 
         expect(await response.json()).toEqual({ enabled: true, priceMultiplier: expected })
+    })
+
+    it('takes paid data away where the organization closed the credit, in an answer the engine still reads', async () => {
+        vi.mocked(getWorkspaceBudgetByEngineKey).mockResolvedValueOnce({ workspaceId: WORKSPACE_ID, closed: true } as Awaited<ReturnType<typeof getWorkspaceBudgetByEngineKey>>)
+        expect(await (await GET(priceRequest('engine-key'))).json()).toEqual({ enabled: false, priceMultiplier: expect.any(Number) })
     })
 
     it('tells the engine that a hub selling no plan sells no paid data either', async () => {

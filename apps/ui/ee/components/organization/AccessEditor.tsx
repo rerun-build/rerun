@@ -13,8 +13,8 @@ import { Section } from './parts'
 const PRESETS = Object.keys(WORKSPACE_ACCESS_PRESETS) as WorkspaceAccessPreset[]
 const LOCKED_BY_CONFIG = new Set<WorkspaceFeature>(FEATURES_HIDDEN_WITH_COWORKER_CONFIG)
 
-// A shortcut leaves the Chief of Staff as it is: giving one is a choice of its own, not a level of access.
-const withPreset = (preset: WorkspaceAccessPreset, { chiefOfStaff }: WorkspaceFeatures): WorkspaceFeatures => ({ ...WORKSPACE_ACCESS_PRESETS[preset], chiefOfStaff })
+// A shortcut leaves the Chief of Staff and the credits as they are: each is a choice of its own, not a level of access.
+const withPreset = (preset: WorkspaceAccessPreset, { chiefOfStaff, credits }: WorkspaceFeatures): WorkspaceFeatures => ({ ...WORKSPACE_ACCESS_PRESETS[preset], chiefOfStaff, credits })
 
 function presetOf(features: WorkspaceFeatures): WorkspaceAccessPreset | null {
     return PRESETS.find(preset => JSON.stringify(withPreset(preset, features)) === JSON.stringify(features)) ?? null

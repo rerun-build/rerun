@@ -12,7 +12,7 @@ vi.mock('@/ee/services/rerunBudget.service', async () => {
     return { remainingMicros: actual.remainingMicros, ensureCurrentPeriod: async (budget: WorkspaceBudget) => budget, getWorkspaceBudget: vi.fn(), recordPaidDataUsage: vi.fn(), announceLowCredit: vi.fn() }
 })
 
-const budget = (overrides: Partial<WorkspaceBudget> = {}): WorkspaceBudget => ({ workspaceId: 7, budgetMicros: 1_000_000, usedMicros: 0, topupMicros: 0, periodAnchor: '2026-12-01T00:00:00Z', currentPeriodEnd: null, paused: false, managed: false, ...overrides })
+const budget = (overrides: Partial<WorkspaceBudget> = {}): WorkspaceBudget => ({ workspaceId: 7, budgetMicros: 1_000_000, usedMicros: 0, topupMicros: 0, periodAnchor: '2026-12-01T00:00:00Z', currentPeriodEnd: null, paused: false, managed: false, closed: false, ...overrides })
 
 describe('managed calls on the Rerun credit', () => {
     beforeEach(() => {
@@ -44,6 +44,13 @@ describe('managed calls on the Rerun credit', () => {
         vi.mocked(getWorkspaceBudget).mockResolvedValue(budget({ paused: true }))
 
         expect(await checkManagedCredit(7, 15_000)).toBe('paused')
+    })
+
+    it('refuses a credit the organization closed, whatever is left of it, and tells nobody it ran out', async () => {
+        vi.mocked(getWorkspaceBudget).mockResolvedValue(budget({ managed: true, closed: true }))
+
+        expect(await checkManagedCredit(7, 15_000)).toBe('closed')
+        expect(notifyBudgetExhausted).not.toHaveBeenCalled()
     })
 
     it('writes the call in the paid data ledger at the credit margin', async () => {

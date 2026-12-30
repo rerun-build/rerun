@@ -116,5 +116,9 @@
             "antigravityVerify": "在完成驗證之前，Google 會暫時限制此帳號。請用此帳號開啟 Antigravity 並傳送一則訊息，例如「你好」：Google 接著會開始驗證。完成驗證後，請在這裡重新傳送訊息。如果沒有開始驗證，請在 {url} 確認您的年齡，並在不使用 VPN 或代理伺服器的情況下等待幾分鐘。",
             "antigravityVerifyLink": "在您驗證之前，Google 會暫時限制此帳號。請開啟 {url}，依照 Google 的步驟操作，然後重新傳送訊息。"
         }
+    },
+    "noAi": {
+        "title": "沒有可執行的 AI",
+        "message": "目前這裡沒有可執行的 AI。請聯絡此工作區的管理者。"
     }
 }

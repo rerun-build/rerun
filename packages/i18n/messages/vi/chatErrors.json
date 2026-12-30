@@ -116,5 +116,9 @@
             "antigravityVerify": "Google đang giữ tài khoản này cho đến khi được xác minh. Hãy mở Antigravity bằng tài khoản này và gửi cho nó một tin nhắn, chẳng hạn \"xin chào\": khi đó Google sẽ bắt đầu xác minh. Hoàn tất bước đó rồi gửi lại tin nhắn tại đây. Nếu không có bước xác minh nào bắt đầu, hãy xác nhận tuổi của bạn tại {url} và chờ vài phút mà không dùng VPN hay proxy.",
             "antigravityVerifyLink": "Google đang giữ tài khoản này cho đến khi bạn xác minh. Hãy mở {url}, làm theo các bước của Google, rồi gửi lại tin nhắn."
         }
+    },
+    "noAi": {
+        "title": "Không có AI để chạy",
+        "message": "Hiện ở đây không có AI nào để chạy. Hãy liên hệ người quản lý workspace này."
     }
 }

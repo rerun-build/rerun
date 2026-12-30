@@ -974,6 +974,10 @@
                 "label": "Abrechnung",
                 "description": "Abrechnungslink und Guthabenanzeige"
             },
+            "credits": {
+                "label": "Credits",
+                "description": "Enthaltene Modelle und Bezahldaten. Aus: beides stoppt"
+            },
             "aiProviders": {
                 "label": "KI-Anbieter",
                 "description": "Eigene Modelle und Abos"

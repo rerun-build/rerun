@@ -1053,6 +1053,10 @@
                 "label": "Billing",
                 "description": "Billing link and credit gauge"
             },
+            "credits": {
+                "label": "Credits",
+                "description": "Included models and paid data. Off, both stop"
+            },
             "aiProviders": {
                 "label": "AI providers",
                 "description": "Their own models and subscriptions"

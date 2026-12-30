@@ -116,5 +116,9 @@
             "antigravityVerify": "Google bloque ce compte tant qu’il n’est pas vérifié. Ouvrez Antigravity avec ce compte et envoyez-lui un message, par exemple « bonjour » : Google lance alors sa vérification. Terminez-la, puis renvoyez votre message ici. Si rien ne se lance, confirmez votre âge sur {url} et attendez quelques minutes sans VPN ni proxy.",
             "antigravityVerifyLink": "Google bloque ce compte tant que vous ne l’avez pas vérifié. Ouvrez {url}, suivez les étapes de Google, puis renvoyez votre message."
         }
+    },
+    "noAi": {
+        "title": "Aucune IA disponible",
+        "message": "Aucune IA n'est disponible ici pour le moment. Contactez la personne qui gère ce workspace."
     }
 }

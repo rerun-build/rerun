@@ -974,6 +974,10 @@
                 "label": "Facturatie",
                 "description": "Facturatielink en tegoedmeter"
             },
+            "credits": {
+                "label": "Credits",
+                "description": "Inbegrepen modellen en betaalde data. Uit: beide stoppen"
+            },
             "aiProviders": {
                 "label": "AI-providers",
                 "description": "Eigen modellen en abonnementen"

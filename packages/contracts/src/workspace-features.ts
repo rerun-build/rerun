@@ -8,9 +8,12 @@ import { isRecord } from './record.js'
 // own team and its API key are never held back: they set up what the client does not see. A workspace
 // outside any organization has every feature, always. `chiefOfStaff` is the one an organization opens
 // rather than closes: closed until it gives it, and closed for its own team too where it did not.
+// `credits` closes the Rerun credit itself (included models, paid data, the apps sold per call), for the
+// organization's team as well: nothing of it runs in the workspace, and nothing there speaks of it.
 
 export const WORKSPACE_FEATURES = [
     'billing',
+    'credits',
     'aiProviders',
     'modelPicker',
     'inviteMembers',
@@ -38,7 +41,7 @@ export const COWORKER_CONFIG_ACCESS = ['edit', 'view', 'hidden'] as const
 export type CoworkerConfigAccess = (typeof COWORKER_CONFIG_ACCESS)[number]
 
 export const WORKSPACE_FEATURE_GROUPS = {
-    workspace: ['billing', 'aiProviders', 'modelPicker', 'inviteMembers', 'brain', 'vault', 'usage', 'auditLog'],
+    workspace: ['billing', 'credits', 'aiProviders', 'modelPicker', 'inviteMembers', 'brain', 'vault', 'usage', 'auditLog'],
     coworkers: ['chiefOfStaff', 'createCoworkers', 'rerunTemplates', 'computer', 'connectApps', 'routines', 'triggers'],
     sharing: ['shareLinks', 'publish', 'apiKeys', 'webhooks'],
 } as const satisfies Record<string, readonly WorkspaceFeature[]>
@@ -54,14 +57,14 @@ export type WorkspaceFeatures = z.infer<typeof workspaceFeaturesSchema>
 export const workspaceSettingsSchema = z.object({ features: workspaceFeaturesSchema })
 export type WorkspaceSettings = z.infer<typeof workspaceSettingsSchema>
 
-// What a client of the organization API sends. One written before `chiefOfStaff` or `triggers` leaves
-// them out, and each keeps what it has rather than being turned off by a call that never named it.
-export const workspaceSettingsInputSchema = z.object({ features: workspaceFeaturesSchema.extend({ chiefOfStaff: z.boolean().optional(), triggers: z.boolean().optional() }) })
+// What a client of the organization API sends. One written before `chiefOfStaff`, `triggers` or
+// `credits` leaves them out, and each keeps what it has rather than being turned off by a call that never named it.
+export const workspaceSettingsInputSchema = z.object({ features: workspaceFeaturesSchema.extend({ chiefOfStaff: z.boolean().optional(), triggers: z.boolean().optional(), credits: z.boolean().optional() }) })
 export type WorkspaceSettingsInput = z.infer<typeof workspaceSettingsInputSchema>
 
 export function withUnsentFeaturesOf(input: WorkspaceSettingsInput, current: WorkspaceSettings): WorkspaceSettings {
-    const { chiefOfStaff = current.features.chiefOfStaff, triggers = current.features.triggers } = input.features
-    return { features: { ...input.features, chiefOfStaff, triggers } }
+    const { chiefOfStaff = current.features.chiefOfStaff, triggers = current.features.triggers, credits = current.features.credits } = input.features
+    return { features: { ...input.features, chiefOfStaff, triggers, credits } }
 }
 
 export const FULL_ACCESS: WorkspaceFeatures = {
@@ -69,12 +72,14 @@ export const FULL_ACCESS: WorkspaceFeatures = {
     coworkerConfig: 'edit',
 }
 
-// Shortcuts of the console: they fill the boxes at once, nothing stores which one was used.
+// Shortcuts of the console: they fill the boxes at once, nothing stores which one was used. None closes
+// the credits: that stops the included models, a choice of its own rather than a level of access.
 export const WORKSPACE_ACCESS_PRESETS = {
     full: FULL_ACCESS,
     standard: { ...FULL_ACCESS, billing: false, aiProviders: false, apiKeys: false, webhooks: false },
     useOnly: {
         ...(Object.fromEntries(WORKSPACE_FEATURES.map(feature => [feature, false])) as Record<WorkspaceFeature, boolean>),
+        credits: true,
         coworkerConfig: 'hidden',
     },
 } as const satisfies Record<string, WorkspaceFeatures>
@@ -82,8 +87,9 @@ export type WorkspaceAccessPreset = keyof typeof WORKSPACE_ACCESS_PRESETS
 
 export const DEFAULT_WORKSPACE_SETTINGS: WorkspaceSettings = { features: { ...FULL_ACCESS, chiefOfStaff: false } }
 
-// The organization's own team keeps every feature but a Chief of Staff the workspace was not given.
-export const organizationStaffFeatures = ({ chiefOfStaff }: Pick<WorkspaceFeatures, 'chiefOfStaff'>): WorkspaceFeatures => ({ ...FULL_ACCESS, chiefOfStaff })
+// The organization's own team keeps every feature but a Chief of Staff the workspace was not given, and
+// credits that are closed there.
+export const organizationStaffFeatures = ({ chiefOfStaff, credits }: Pick<WorkspaceFeatures, 'chiefOfStaff' | 'credits'>): WorkspaceFeatures => ({ ...FULL_ACCESS, chiefOfStaff, credits })
 
 // With the make-up hidden, these would read it anyway: the terminal and the files open the SOUL, a
 // share link or an API key exports it.

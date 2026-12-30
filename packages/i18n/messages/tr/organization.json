@@ -974,6 +974,10 @@
                 "label": "Faturalandırma",
                 "description": "Faturalandırma bağlantısı ve kredi göstergesi"
             },
+            "credits": {
+                "label": "Krediler",
+                "description": "Dahil modeller ve ücretli veriler. Kapalıyken ikisi de durur"
+            },
             "aiProviders": {
                 "label": "AI sağlayıcıları",
                 "description": "Kendi modelleri ve abonelikleri"

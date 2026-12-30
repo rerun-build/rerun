@@ -18,7 +18,7 @@ vi.mock('@/ee/services/rerunBudget.service', async importOriginal => ({
 
 const { isAiStatusHubTool, readRerunCredit } = await import('./ai-status-hub.service')
 
-const BUDGET = { workspaceId: 7, budgetMicros: 20_000_000, usedMicros: 5_000_000, topupMicros: 1_000_000, periodAnchor: '2026-11-01T00:00:00Z', currentPeriodEnd: '2026-12-01T00:00:00Z', paused: false, managed: false }
+const BUDGET = { workspaceId: 7, budgetMicros: 20_000_000, usedMicros: 5_000_000, topupMicros: 1_000_000, periodAnchor: '2026-11-01T00:00:00Z', currentPeriodEnd: '2026-12-01T00:00:00Z', paused: false, managed: false, closed: false }
 
 describe('readRerunCredit', () => {
     beforeEach(() => {
@@ -36,6 +36,12 @@ describe('readRerunCredit', () => {
         expect(await readRerunCredit(7)).toEqual({ credit: { remainingMicros: 16_000_000, usedMicros: 5_000_000, totalMicros: 21_000_000, paused: false, resetsAt: '2026-12-01T00:00:00Z' } })
         expect(getWorkspaceBudget).toHaveBeenCalledWith(7)
         expect(ensureCurrentPeriod).toHaveBeenCalledWith(BUDGET)
+    })
+
+    it('has no credit to report where the organization closed it', async () => {
+        vi.mocked(getWorkspaceBudget).mockResolvedValue({ ...BUDGET, managed: true, closed: true })
+        expect(await readRerunCredit(7)).toEqual({ credit: null })
+        expect(ensureCurrentPeriod).not.toHaveBeenCalled()
     })
 
     it('has no credit to report on a build that sells none', async () => {

@@ -3,6 +3,7 @@ import type { Database } from '@/app/api/database.types'
 import { authenticateEngineToken } from '@/app/api/_services/workspace-engine.service'
 import { rerunCreditBilledMicros } from '@/ee/lib/billing/rerun-credit-price'
 import { billedMicros } from '@/lib/paid-data/pricing'
+import { featuresOfWorkspaceRow } from '@/lib/workspace/features.server'
 import { isManagedWorkspace } from '@/lib/workspace/managed'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
@@ -21,6 +22,8 @@ export type WorkspaceBudget = {
     paused: boolean
     // An organization runs the workspace and hands its credit out: no month brings any back.
     managed: boolean
+    // That organization closed the credit: nothing may spend it, and nothing says so to the client.
+    closed: boolean
 }
 
 // The 402 body of a call refused because the credit is paused, so it is never read as used up.
@@ -30,8 +33,9 @@ export const RERUN_CREDIT_PAUSED_ERROR = 'rerun_credit_paused'
 // where a box asks for it through its engine key.
 export async function getWorkspaceBudget(workspaceId: number): Promise<WorkspaceBudget | null> {
     const supabase = createServiceRoleClient()
-    const { data: ws } = await selectMaybeSingle(supabase, 'workspaces', ['id', 'rerun_budget_micros', 'rerun_used_micros', 'rerun_topup_micros', 'rerun_period_anchor', 'current_period_end', 'rerun_credit_paused_at', 'organization_id'] as const, { id: workspaceId })
+    const { data: ws } = await selectMaybeSingle(supabase, 'workspaces', ['id', 'rerun_budget_micros', 'rerun_used_micros', 'rerun_topup_micros', 'rerun_period_anchor', 'current_period_end', 'rerun_credit_paused_at', 'organization_id', 'organization_settings'] as const, { id: workspaceId })
     if (!ws) return null
+    const managed = isManagedWorkspace(ws)
 
     return {
         workspaceId: ws.id,
@@ -41,7 +45,8 @@ export async function getWorkspaceBudget(workspaceId: number): Promise<Workspace
         periodAnchor: ws.rerun_period_anchor,
         currentPeriodEnd: ws.current_period_end,
         paused: ws.rerun_credit_paused_at !== null,
-        managed: isManagedWorkspace(ws),
+        managed,
+        closed: managed && !(await featuresOfWorkspaceRow(ws)).credits,
     }
 }
 

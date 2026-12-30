@@ -40,6 +40,12 @@ describe('POST /api/llm/audio/transcriptions on Rerun Cloud', () => {
         expect(recordRerunUsage).toHaveBeenCalledWith(expect.objectContaining({ workspaceId: 7, engineAgentId: 'scout', costMicros: 1200, tier: null }))
     })
 
+    it('transcribes nothing where the organization closed the credit', async () => {
+        vi.mocked(getWorkspaceBudgetByEngineKey).mockResolvedValue({ workspaceId: 7, closed: true } as Awaited<ReturnType<typeof getWorkspaceBudgetByEngineKey>>)
+        expect((await post()).status).toBe(402)
+        expect(fetch).not.toHaveBeenCalled()
+    })
+
     it('refuses a window that never ends without reading past the largest one it takes', async () => {
         const body = endlessBody()
         const res = await POST(streamedRequest('https://hub.test/api/llm/audio/transcriptions?agent=scout', body.stream, { authorization: 'Bearer box-7' }))

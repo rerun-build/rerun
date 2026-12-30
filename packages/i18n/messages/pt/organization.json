@@ -974,6 +974,10 @@
                 "label": "Faturamento",
                 "description": "Link de faturamento e medidor de crédito"
             },
+            "credits": {
+                "label": "Créditos",
+                "description": "Modelos incluídos e dados pagos. Desativado, ambos param"
+            },
             "aiProviders": {
                 "label": "Provedores de IA",
                 "description": "Os próprios modelos e assinaturas"

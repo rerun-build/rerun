@@ -1,9 +1,10 @@
 import { MICROS_PER_CREDIT, reportBestEffortFailure } from '@rerun/contracts'
 import { chargeManagedCall, checkManagedCredit, managedPriceMultiplier } from '@rerun/cloud/billing.server'
-import { getManagedProvider } from '@/lib/managed/registry'
+import { creditSoldServiceSlugs, getManagedProvider } from '@/lib/managed/registry'
 import type { ManagedCharge, ManagedProvider, ManagedToolDef } from '@/lib/managed/types'
 import { managedTarget, type ServiceManifest } from '@/lib/services/manifest'
 import type { VaultUsagePrice } from '@/lib/vault/types'
+import { workspaceFeaturesOf } from '@/lib/workspace/features.server'
 
 // What a managed app Rerun pays per call costs the workspace: checked before the call, taken off its
 // Rerun credit after. A self-hosted install prices nothing (`managedPriceMultiplier` is null there).
@@ -11,7 +12,13 @@ import type { VaultUsagePrice } from '@/lib/vault/types'
 const REFUSALS = {
     exhausted: 'Not run: the Rerun credit of this workspace is used up. Tell the user to top it up in Settings › Billing, then run the same call again.',
     paused: 'Not run: a member paused the Rerun credit of this workspace. Tell the user to resume it in Settings › Billing, then run the same call again.',
+    closed: 'Not run: this app is not available in this workspace. Do not call it again; carry on with the other tools you have.',
 } as const
+
+// The apps a workspace is not offered because its organization closed the credit they are paid with.
+export async function closedCreditApps(workspaceId: number): Promise<string[]> {
+    return (await workspaceFeaturesOf(workspaceId)).credits ? [] : creditSoldServiceSlugs()
+}
 
 // "1.9 credits", "<0.1 credit": the model reads a figure precise enough to weigh a post against a read.
 function creditsLabel(micros: number): string {
@@ -25,11 +32,12 @@ function atMultiplier(costMicros: number, multiplier: number): number {
     return Math.round(costMicros * multiplier)
 }
 
-// Every tool of a priced provider says what it costs, so the coworker weighs it before calling.
-export function pricedToolDefs(provider: ManagedProvider, defs: ManagedToolDef[]): ManagedToolDef[] {
+// Every tool of a priced provider says what it costs, so the coworker weighs it before calling. Where the
+// credit is closed the call is refused, and its price would only have the coworker speak of credits.
+export async function pricedToolDefs(provider: ManagedProvider, defs: ManagedToolDef[], workspaceId: number): Promise<ManagedToolDef[]> {
     const multiplier = managedPriceMultiplier()
     const { pricing } = provider
-    if (!pricing || multiplier === null) return defs
+    if (!pricing || multiplier === null || !(await workspaceFeaturesOf(workspaceId)).credits) return defs
     return defs.map(def => {
         const note = pricing.priceNote(def.name, cost => creditsLabel(atMultiplier(cost, multiplier)))
         return note ? { ...def, description: `${def.description} ${note}` } : def

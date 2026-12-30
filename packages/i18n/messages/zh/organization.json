@@ -974,6 +974,10 @@
                 "label": "账单",
                 "description": "账单链接和积分余量"
             },
+            "credits": {
+                "label": "积分",
+                "description": "内含模型和付费数据。关闭后两者都停用"
+            },
             "aiProviders": {
                 "label": "AI 提供商",
                 "description": "自己的模型和订阅"

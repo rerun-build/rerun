@@ -974,6 +974,10 @@
                 "label": "Facturation",
                 "description": "Lien de facturation et jauge de crédit"
             },
+            "credits": {
+                "label": "Crédits",
+                "description": "Modèles inclus et données payantes. Coupé, les deux s'arrêtent"
+            },
             "aiProviders": {
                 "label": "Fournisseurs d’IA",
                 "description": "Leurs propres modèles et abonnements"

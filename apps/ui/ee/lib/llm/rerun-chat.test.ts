@@ -96,6 +96,18 @@ describe('POST /api/llm/chat/completions', () => {
         expect(notifyBudgetExhausted).not.toHaveBeenCalled()
     })
 
+    it('refuses a credit the organization closed as a spent one, and tells nobody it ran out', async () => {
+        vi.mocked(getWorkspaceBudgetByEngineKey).mockResolvedValue({ workspaceId: 1, closed: true } as Awaited<ReturnType<typeof getWorkspaceBudgetByEngineKey>>)
+        const fetchMock = vi.spyOn(globalThis, 'fetch')
+
+        const response = await POST(request())
+
+        expect(response.status).toBe(402)
+        expect(await response.json()).toEqual({ error: 'rerun_budget_exhausted' })
+        expect(fetchMock).not.toHaveBeenCalled()
+        expect(notifyBudgetExhausted).not.toHaveBeenCalled()
+    })
+
     it('calls the global address, and the EU one for a workspace on the Europe route', async () => {
         const fetchMock = vi.spyOn(globalThis, 'fetch').mockImplementation(async () => Response.json({ choices: [] }))
 
@@ -322,6 +334,13 @@ describe('POST /api/llm/chat/completions', () => {
         })
 
         afterEach(() => vi.mocked(workspaceModelPlanOf).mockResolvedValue(null))
+
+        it('still calls its model with its key once the credits are closed', async () => {
+            vi.mocked(getWorkspaceBudgetByEngineKey).mockResolvedValue({ workspaceId: 1, closed: true } as Awaited<ReturnType<typeof getWorkspaceBudgetByEngineKey>>)
+            vi.spyOn(globalThis, 'fetch').mockImplementation(async () => Response.json({ choices: [], usage: { cost: 0.002 } }))
+
+            expect((await POST(request(RERUN_MODELS.smart))).status).toBe(200)
+        })
 
         it('calls its model with its key, records the call against it and takes no credit', async () => {
             vi.mocked(hasRemainingBudget).mockReturnValue(false)

@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { RERUN_CONNECTION_ID } from '@rerun/contracts'
-import { creditWindowView, isCreditExhausted, isCreditUsedUp, isRerunNotIncluded, isUsable, pillUsage, rerunCreditOf, sourceSummary } from './ai-sources'
+import { creditWindowView, isCreditExhausted, isCreditUsedUp, isRerunClosed, isRerunNotIncluded, isUsable, pillUsage, rerunCreditOf, sourceSummary } from './ai-sources'
 import { englishTranslator } from '@/lib/i18n/english-translator'
 import type { BoxConnection } from './types'
 
@@ -133,5 +133,31 @@ describe('a workspace its organization never gave credit', () => {
         const spent = managed({ rerun_used_micros: 2_000_000 })
         expect(spent).not.toHaveProperty('none')
         expect(isCreditUsedUp(spent)).toBe(true)
+    })
+})
+
+describe('a workspace whose organization closed the credits', () => {
+    const t = englishTranslator('connections')
+    const given = { ...lifetime, plan: 'managed', organization_id: 'org', rerun_topup_micros: 5_000_000, rerun_used_micros: 5_000_000, rerun_credit_paused_at: '2026-12-01T00:00:00.000Z' }
+
+    beforeEach(() => {
+        billing.enabled = true
+    })
+
+    it('stops the included models without a word of the credit it holds', () => {
+        const credit = rerunCreditOf(given, { closed: true })
+        expect(credit).toMatchObject({ closed: true, none: true, usedMicros: 0, budgetMicros: 0 })
+        expect(isRerunClosed(RERUN_CONNECTION_ID, credit)).toBe(true)
+        expect(isUsable(rerun, credit)).toBe(false)
+        expect(creditWindowView(credit, t, 'en')).toBeNull()
+        expect(sourceSummary(rerun, credit, t, 'en')).not.toMatch(/credit/i)
+    })
+
+    it('leaves its own AI and the key of the organization alone', () => {
+        expect(isRerunClosed('c1', rerunCreditOf(given, { closed: true }))).toBe(false)
+        expect(isUsable(claude, rerunCreditOf(given, { closed: true }))).toBe(true)
+        const onKey = rerunCreditOf(given, { closed: true, modelsOnOrganizationKey: true })
+        expect(isRerunClosed(RERUN_CONNECTION_ID, onKey)).toBe(false)
+        expect(isUsable(rerun, onKey)).toBe(true)
     })
 })

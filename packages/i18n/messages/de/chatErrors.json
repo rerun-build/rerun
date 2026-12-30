@@ -116,5 +116,9 @@
             "antigravityVerify": "Google sperrt dieses Konto, bis es bestätigt ist. Öffne Antigravity mit diesem Konto und schick ihm eine Nachricht, etwa „Hallo“: Dann startet Google die Prüfung. Schließ sie ab und sende deine Nachricht dann hier erneut. Startet keine Prüfung, bestätige dein Alter unter {url} und warte ein paar Minuten ohne VPN oder Proxy.",
             "antigravityVerifyLink": "Google sperrt dieses Konto, bis du es bestätigst. Öffne {url}, folge den Schritten von Google und sende deine Nachricht dann erneut."
         }
+    },
+    "noAi": {
+        "title": "Keine KI verfügbar",
+        "message": "Hier ist gerade keine KI verfügbar. Wende dich an die Person, die diesen Workspace verwaltet."
     }
 }

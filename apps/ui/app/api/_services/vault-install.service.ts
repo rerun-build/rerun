@@ -10,7 +10,7 @@ import { asksForSignIn } from '@/lib/mcp-oauth'
 import { APP_SLUGS, isAppSlug, type AppSlug } from '@/lib/apps/types'
 import { attachVaultItem, createVaultItem, deleteVaultItem, deleteVaultToken, getVaultItem, getVaultItemMcpStatuses, listVaultItems, moveAgentKeysToVault, patchVaultItem, putVaultItemHealth, updateVaultItemEnv } from '@/lib/engine/vault-client'
 import { appTarget, getMethod, goesThroughThirdParty, missingRequiredInputs, takesSeveralAccounts, type AuthMethod } from '@/lib/services/manifest'
-import { catalogUsagePrice } from '@/lib/managed/billing'
+import { catalogUsagePrice, closedCreditApps } from '@/lib/managed/billing'
 import { creditSoldServiceSlugs } from '@/lib/managed/registry'
 import type { ConnectionTest } from '@/lib/services/connection-test'
 import { sanitizeIlike } from '@/lib/search/ilike'
@@ -176,20 +176,22 @@ function toVaultCatalogApps(rows: CatalogRow[], paidApps: Set<AppSlug>, edition:
 
 export async function vaultCatalog(workspaceId: number, query?: string): Promise<VaultCatalogApp[]> {
     const text = sanitizeIlike(query ?? '').toLowerCase()
-    const [rows, flags, edition] = await Promise.all([catalogRows(), paidAppFlags(), workspaceEdition(workspaceId)])
+    const [rows, flags, edition, closed] = await Promise.all([catalogRows(), paidAppFlags(), workspaceEdition(workspaceId), closedCreditApps(workspaceId)])
     const paidApps = APP_SLUGS.filter(slug => flags[slug])
-    if (text) return toVaultCatalogApps(rows.filter(row => row.name.toLowerCase().includes(text) || row.slug.includes(text)), new Set(paidApps), edition)
+    const offered = closed.length ? rows.filter(row => !closed.includes(row.slug)) : rows
+    if (text) return toVaultCatalogApps(offered.filter(row => row.name.toLowerCase().includes(text) || row.slug.includes(text)), new Set(paidApps), edition)
     // Browsed without a query, the paid apps come first, ahead of the catalog by name.
     const pinned = new Set<string>(paidApps.map(slug => appInfo(slug).serviceSlug))
-    return toVaultCatalogApps([...rows.filter(row => pinned.has(row.slug)), ...rows.filter(row => !pinned.has(row.slug))], new Set(paidApps), edition)
+    return toVaultCatalogApps([...offered.filter(row => pinned.has(row.slug)), ...offered.filter(row => !pinned.has(row.slug))], new Set(paidApps), edition)
 }
 
 // The apps of the catalog sold per call on the Rerun credit (X), listed beside the paid apps. None
-// where nothing is sold.
+// where nothing is sold, or where the organization closed the credit.
 export async function creditSoldApps(workspaceId: number): Promise<VaultCatalogApp[]> {
     const slugs = creditSoldServiceSlugs()
     if (slugs.length === 0) return []
-    const [rows, edition] = await Promise.all([catalogRows(), workspaceEdition(workspaceId)])
+    const [rows, edition, closed] = await Promise.all([catalogRows(), workspaceEdition(workspaceId), closedCreditApps(workspaceId)])
+    if (closed.length > 0) return []
     return toVaultCatalogApps(rows.filter(row => slugs.includes(row.slug)), new Set(), edition).filter(app => app.usagePrice)
 }
 

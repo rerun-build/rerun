@@ -8,11 +8,11 @@ export function isAiStatusHubTool(name: string): name is 'rerun_credit' {
 }
 
 // A self-hosted install sells no credit, so it has none to report; nor does a workspace whose
-// organization pays the models with its own key, where the credit says nothing of them.
+// organization closed the credit, or pays the models with its own key, where the credit says nothing of them.
 export async function readRerunCredit(workspaceId: number): Promise<{ credit: HubRerunCredit | null }> {
     if (!BILLING_ENABLED) return { credit: null }
     const stored = await getWorkspaceBudget(workspaceId)
-    if (!stored) return { credit: null }
+    if (!stored || stored.closed) return { credit: null }
     if (stored.managed && (await workspaceModelPlanOf(workspaceId))?.key) return { credit: null }
     const budget = await ensureCurrentPeriod(stored)
     return {

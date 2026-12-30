@@ -116,5 +116,9 @@
             "antigravityVerify": "Google houdt dit account tegen tot het geverifieerd is. Open Antigravity met dit account en stuur het een bericht, zoals \"hoi\": Google start dan zijn controle. Rond die af en verstuur je bericht hier opnieuw. Start er geen controle, bevestig dan je leeftijd op {url} en wacht een paar minuten zonder VPN of proxy.",
             "antigravityVerifyLink": "Google houdt dit account tegen tot je het verifieert. Open {url}, volg de stappen van Google en verstuur je bericht opnieuw."
         }
+    },
+    "noAi": {
+        "title": "Geen AI beschikbaar",
+        "message": "Er is hier nu geen AI beschikbaar. Neem contact op met wie deze workspace beheert."
     }
 }

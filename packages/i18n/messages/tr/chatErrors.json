@@ -116,5 +116,9 @@
             "antigravityVerify": "Google, doğrulanana kadar bu hesabı bekletiyor. Antigravity'yi bu hesapla açıp ona \"merhaba\" gibi bir mesaj gönderin: Google o zaman doğrulamayı başlatır. Doğrulamayı tamamlayın, ardından mesajınızı burada yeniden gönderin. Doğrulama başlamazsa yaşınızı {url} adresinde onaylayın ve VPN veya proxy olmadan birkaç dakika bekleyin.",
             "antigravityVerifyLink": "Google, doğrulayana kadar bu hesabı bekletiyor. {url} adresini açın, Google'ın adımlarını izleyin, ardından mesajınızı yeniden gönderin."
         }
+    },
+    "noAi": {
+        "title": "Yapay zekâ yok",
+        "message": "Şu anda burada kullanılabilecek bir yapay zekâ yok. Bu çalışma alanını yöneten kişiye ulaşın."
     }
 }

@@ -116,5 +116,9 @@
             "antigravityVerify": "Google blochează acest cont până este verificat. Deschideți Antigravity cu acest cont și trimiteți-i un mesaj, de exemplu „salut”: Google pornește atunci verificarea. Finalizați-o, apoi trimiteți din nou mesajul aici. Dacă nu pornește nicio verificare, confirmați-vă vârsta pe {url} și așteptați câteva minute fără VPN sau proxy.",
             "antigravityVerifyLink": "Google blochează acest cont până îl verificați. Deschideți {url}, urmați pașii Google, apoi trimiteți din nou mesajul."
         }
+    },
+    "noAi": {
+        "title": "Niciun AI disponibil",
+        "message": "Momentan nu există niciun AI disponibil aici. Contactați persoana care administrează acest spațiu de lucru."
     }
 }

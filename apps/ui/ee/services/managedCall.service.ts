@@ -17,6 +17,7 @@ const managedCallCapability = (provider: string, operation: string) => `managed.
 export async function checkManagedCredit(workspaceId: number, estimateMicros: number): Promise<ManagedCreditVerdict> {
     const found = await getWorkspaceBudget(workspaceId)
     if (!found) return 'exhausted'
+    if (found.closed) return 'closed'
     if (found.paused) return 'paused'
     const budget = await ensureCurrentPeriod(found)
     if (remainingMicros(budget) >= Math.max(rerunCreditBilledMicros(estimateMicros), 1)) return 'ok'
