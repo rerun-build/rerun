@@ -103,7 +103,6 @@
         "schedule.monthly": "{day} is a day of the month, a number such as 1 or 15; {time} a clock time.",
         "agentPanelServices.vault": "Title of the section listing the workspace Vault entries this coworker does not have yet. Keep \"Vault\" as is.",
         "agentPanelMcp.count": "Above the list of MCP servers of a coworker.",
-        "agentPanelTriggers.count": "Above the list of triggers of a coworker.",
         "agentPanelScheduled.count": "Above the list of scheduled tasks of a coworker.",
         "agentPanelSkills.count": "Above the list of skills of a coworker.",
         "agentPanelSkills.ownGroup": "Heading of the skills only this coworker has. {name} is the coworker's name.",
@@ -311,6 +310,7 @@
         "alternativeLoadFailed": "{name} could not be loaded.",
         "signInHint": "Sign in to {host} so the coworker can use its tools.",
         "searchPlaceholder": "Search apps…",
+        "addons": "Add-ons",
         "installed": "Installed",
         "library": "Library",
         "libraryHint": "Connect a new app.",
@@ -578,11 +578,6 @@
                 "blurb": "Music, effects and voices",
                 "help": "Lets the coworker make sound effects, ambiences, instrumental music and voices with OpenAI Sound, saved in its files and played in the chat. Paid ChatGPT plans only, each generation counts against the plan, and no songs nor singing."
             },
-            "meetings": {
-                "label": "Join calls",
-                "blurb": "Google Meet",
-                "help": "Lets the coworker join a Google Meet call as a participant, under its own name, from a link or an invitation. It answers in the call chat when someone speaks to it, then writes the summary and the actions agreed. Calls need a Medium machine or larger."
-            },
             "paidData": {
                 "label": "Leads, data & media",
                 "blurb": "Paid from your {brand} credits",
@@ -652,13 +647,11 @@
         }
     },
     "agentPanelTriggers": {
-        "new": "New",
         "emptyTitle": "No triggers yet",
         "emptyDescription": "A trigger gives your coworker a public URL. Whenever another service calls it, the coworker runs with the payload it received.",
         "summary": "{methods} · {count, plural, one {# call} other {# calls}}",
         "paused": "paused",
-        "neverCalled": "Never called yet",
-        "count": "{count, plural, one {# trigger} other {# triggers}}"
+        "neverCalled": "Never called yet"
     },
     "triggerEditor": {
         "saveFailed": "Failed to save",

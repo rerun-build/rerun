@@ -159,7 +159,7 @@ function AccountCard({ slug, account, binding, isLast, disabled, onToggle, onWak
 }
 
 // A coworker in Slack or Telegram has no account to pick: it is its own app or bot there, added from
-// Slack Pro or Telegram Pro.
+// Slack or Telegram.
 function CoworkerOwnAppPicker({ slug, title }: { slug: CoworkerAppSlug; title: string }) {
     const t = useTranslations('services.appAccount')
     const openApp = usePaidAppsStore(s => s.openApp)

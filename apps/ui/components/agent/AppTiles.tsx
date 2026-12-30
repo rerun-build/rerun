@@ -147,6 +147,24 @@ function ReadOnlyNote({ reason }: { reason: string }) {
     )
 }
 
+// What every tile of the tab shows: its icon with a status dot, its name and one line.
+export function TileFace({ icon, name, line, mono, status, statusLabel }: { icon: ReactNode; name: string; line: string; mono?: boolean; status: TileStatus; statusLabel: string | null }) {
+    const broken = isBroken(status)
+    return (
+        <>
+            {broken && <BorderBeam pattern="arcs" tone="yellow" width={1} outset={1} />}
+            <span className="relative flex shrink-0">
+                {icon}
+                <StatusPip status={status} label={statusLabel} />
+            </span>
+            <span className="w-full truncate text-center text-xs font-medium">{name}</span>
+            <span className={cn('-mt-1 w-full truncate text-center text-[10px]', broken ? 'text-warning' : 'text-muted-foreground', mono && 'font-mono')}>{line}</span>
+        </>
+    )
+}
+
+export const TILE = 'relative flex min-w-0 flex-col items-center gap-1.5 rounded-lg border border-border bg-card p-2.5 hover:bg-accent disabled:opacity-60 data-[state=open]:bg-accent'
+
 type TileProps = {
     tiles: AppTile[]
     icon: ReactNode
@@ -175,19 +193,8 @@ export function AppTileCard({ tiles, icon, canAddAccount, busy, readOnlyReason, 
     return (
         <DropdownMenu>
             <DropdownMenuTrigger asChild>
-                <button
-                    type="button"
-                    disabled={busy}
-                    aria-busy={busy}
-                    className="relative flex min-w-0 flex-col items-center gap-1.5 rounded-lg border border-border bg-card p-2.5 hover:bg-accent disabled:opacity-60 data-[state=open]:bg-accent"
-                >
-                    {broken && <BorderBeam pattern="arcs" tone="yellow" width={1} outset={1} />}
-                    <span className="relative flex shrink-0">
-                        {icon}
-                        <StatusPip status={worst} label={pipLabel} />
-                    </span>
-                    <span className="w-full truncate text-center text-xs font-medium">{first.name}</span>
-                    <span className={cn('-mt-1 w-full truncate text-center text-[10px]', broken ? 'text-warning' : 'text-muted-foreground', mono && 'font-mono')}>{line}</span>
+                <button type="button" disabled={busy} aria-busy={busy} className={TILE}>
+                    <TileFace icon={icon} name={first.name} line={line} mono={mono} status={worst} statusLabel={pipLabel} />
                 </button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="center" className="max-w-[min(18rem,calc(100vw-2rem))] min-w-52">

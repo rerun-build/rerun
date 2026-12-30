@@ -133,7 +133,7 @@ export function ServiceSuggestionBlock({ agentId, services, onDone, inline }: Se
             setUnreachable(!reachable)
             if (!reachable) return
             const iconBySlug = new Map(catalog.map(c => [c.slug, c.icon]))
-            setResolved(suggested.map((s, i) => ({ ...toResolved(s, details[i], iconBySlug.get(s.slug) ?? null, alternatives[s.slug] ?? []), vaultAccounts: vaultAccounts(vault?.available ?? []).filter(account => account.slug === s.slug), canAttachVault: vault?.canAttach ?? false })))
+            setResolved(suggested.map((s, i) => ({ ...toResolved(s, details[i], iconBySlug.get(details[i]?.slug ?? s.slug) ?? null, alternatives[s.slug] ?? []), vaultAccounts: vaultAccounts(vault?.available ?? []).filter(account => account.slug === s.slug), canAttachVault: vault?.canAttach ?? false })))
         }
         load()
         return () => {

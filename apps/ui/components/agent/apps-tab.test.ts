@@ -4,7 +4,8 @@ import type { VaultItemSummary } from '@rerun/contracts'
 
 import type { CustomMcpServer, CustomMcpStatus, InstalledService } from '@/lib/services/types'
 
-import { groupTiles, mcpSignInAction, takenSlugs, tileMatches, toTiles, vaultEntryMatches, worstStatus } from './apps-tab'
+import { groupTiles, mcpSignInAction, takenSlugs, tileMatches, toTiles, vaultEntryMatches, worstStatus, addonMatches, isTileOf, type AppTile } from './apps-tab'
+import type { AddonView } from '@/components/addons/addon'
 
 function app(key: string, slug: string, name: string, status: InstalledService['status'] = 'active', label?: string): InstalledService {
     return { key, slug, name, label, status, icon: null, category: 'other', toolNames: [], installedAt: '2026-11-26T00:00:00Z' }
@@ -90,5 +91,28 @@ describe('the search of the Apps tab', () => {
 
     it('keeps an app the coworker holds or the Vault offers out of the library', () => {
         expect([...takenSlugs(tiles, available)].sort()).toEqual(['getxapi', 'gmail', 'hubspot', 'linear'])
+    })
+})
+
+describe('the tiles an add-on stands for', () => {
+    const addon = (slug: AddonView['slug'], accounts: AddonView['accounts'] = []): AddonView => ({ slug, connected: true, accounts, coworkers: [], team: [], rules: {}, cost: null })
+
+    it('are the connector of its accounts and its accounts of the Vault, never an app set up another way', () => {
+        const linkedin = { kind: 'app', service: { app: { appSlug: 'linkedin', serverName: 'linkedin_pro' } } } as AppTile
+        const fromVault = { kind: 'vault', item: { id: 'entry-1' } } as AppTile
+        const ownX = { kind: 'app', slug: 'x', service: {} } as AppTile
+        const x = addon('x', [{ id: 'entry-1', name: '@nora', status: 'connected' }])
+        expect(isTileOf(addon('linkedin'), linkedin)).toBe(true)
+        expect(isTileOf(x, linkedin)).toBe(false)
+        expect(isTileOf(x, fromVault)).toBe(true)
+        expect(isTileOf(x, ownX)).toBe(false)
+    })
+
+    it('are found by the name of the add-on, of an account, or by what the search returned', () => {
+        const linkedin = addon('linkedin', [{ id: 'a', name: 'Ada', status: 'connected' }])
+        expect(addonMatches('linked', linkedin)).toBe(true)
+        expect(addonMatches('ada', linkedin)).toBe(true)
+        expect(addonMatches('prospect', linkedin)).toBe(false)
+        expect(addonMatches('prospect', linkedin, new Set(['linkedin-pro']))).toBe(true)
     })
 })

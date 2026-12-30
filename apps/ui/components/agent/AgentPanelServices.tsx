@@ -1,10 +1,9 @@
 'use client'
 
 import { useErrorText } from '@/hooks/useErrorText'
-import { useLoadMoreOnScroll } from '@/hooks/useLoadMoreOnScroll'
 import { parseServiceRegistryKey } from '@rerun/contracts'
 
-import { getServiceAlternativesAction, getServiceDetailsAction, installServiceAction, listCatalogServicesAction, resetServiceConnectionAction, searchServicesAction, uninstallServiceAction } from '@/app/api/_actions/services.actions'
+import { getServiceAlternativesAction, getServiceDetailsAction, installServiceAction, resetServiceConnectionAction, uninstallServiceAction } from '@/app/api/_actions/services.actions'
 import { getAgentDetailAction, patchAgentMcpServersAction } from '@/app/api/_actions/agent.actions'
 import { listAgentConnectorsAction, removeCustomMcpServerAction } from '@/app/api/_actions/custom-mcp.actions'
 import { McpOAuthAuthorize } from '@/components/agent/McpOAuthAuthorize'
@@ -32,21 +31,28 @@ import { useAgentPermissionReason } from '@/hooks/useBoxManageReason'
 import { serviceIconProps } from '@/lib/services/icons'
 import { MAX_OFFERED_ALTERNATIVES } from '@/lib/services/alternatives'
 import { customMcpSignIn } from '@/lib/services/custom-mcp'
-import type { AppTarget, AuthMethodSummary, ComposioTarget, CustomMcpServer, InstalledService, ManagedTarget, OAuthTarget, ServiceAlternative, ServiceDetails, ServiceSearchResult } from '@/lib/services/types'
+import type { AppTarget, AuthMethodSummary, ComposioTarget, CustomMcpServer, InstalledService, ManagedTarget, OAuthTarget, ServiceAlternative, ServiceDetails } from '@/lib/services/types'
 import { Loader2Icon, ServerIcon } from '@/lib/icons'
 import { PanelScroller } from '@/components/ui/panel-list'
 import { SkeletonPanelRows } from '@/components/ui/skeleton'
 import { useTranslations } from 'next-intl'
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { CoworkerVaultAvailable, useCoworkerVault, useVaultIcons } from '@/components/vault/CoworkerVaultSection'
 import { useCatalogServices } from '@/hooks/useCatalogServices'
+import { addonsOf, type AddonSlug } from '@/components/addons/addon'
+import { CoworkerAddonScreen } from '@/components/addons/CoworkerAddonScreen'
+import { useAddons } from '@/components/addons/useAddons'
+import { AddonTile } from '@/components/agent/AddonTile'
 import { AppTileCard, AppsHeading, TILE_GRID, TileSkeletons, type TileHandlers } from '@/components/agent/AppTiles'
-import { type AppTile, groupTiles, takenSlugs, tileMatches, toTiles, vaultEntryMatches } from '@/components/agent/apps-tab'
+import { type AppTile, addonMatches, groupTiles, isTileOf, takenSlugs, tileMatches, toTiles, vaultEntryMatches } from '@/components/agent/apps-tab'
+import { useAppsCatalog } from '@/components/agent/useAppsCatalog'
+import { appOfService } from '@/lib/apps/catalog'
 import { usePaidAppsStore } from '@/stores/paid-apps.store'
 import { useWorkspaceSettingsStore } from '@/stores/workspace-settings.store'
 
 type AgentPanelServicesProps = {
     agentId: string
+    agentName: string
 }
 
 type AuthTargets = { oauth?: OAuthTarget; managed?: ManagedTarget; composio?: ComposioTarget; app?: AppTarget }
@@ -89,13 +95,9 @@ function toSetupTarget(details: ServiceDetails, icon: string | null, alternative
 
 type Confirm = { title: string; description: string; label: string; onConfirm: () => Promise<void> }
 
-// Browse page size for the paginated catalog. Matches the server default; a full page back
-// means there may be more, so infinite scroll keeps going.
-const BROWSE_PAGE_SIZE = 60
-
 // Services tab: browse the library and manage installed services. Reuses the exact
 // same ServiceConfigForm shown inline in chat, so config is identical on both sides.
-export function AgentPanelServices({ agentId }: AgentPanelServicesProps) {
+export function AgentPanelServices({ agentId, agentName }: AgentPanelServicesProps) {
     const boxManageReason = useAgentPermissionReason('apps.connect', agentId)
     const t = useTranslations('agent.agentPanelServices')
     const tMcp = useTranslations('services.customMcp')
@@ -104,10 +106,9 @@ export function AgentPanelServices({ agentId }: AgentPanelServicesProps) {
     const [custom, setCustom] = useState<CustomMcpServer[]>([])
     const [customStep, setCustomStep] = useState<CustomStep | null>(null)
     const { statuses: customStatuses } = useMcpServerStatuses(agentId)
-    const [query, setQuery] = useState('')
+    const { query, setQuery, isSearchActive, searchLoading, searchResults, browseServices, browseHasMore, browseLoading, resetBrowse, sentinelRef } = useAppsCatalog(agentId)
     const [filters, setFilters] = useState(NO_CATALOG_FILTERS)
     const premiumOffered = usePremiumFilterOffered()
-    const [debouncedQuery, setDebouncedQuery] = useState('')
     const [loading, setLoading] = useState(true)
     const [setupTarget, setSetupTarget] = useState<SetupTarget | null>(null)
     const [setupTest, setSetupTest] = useState<ConnectionTestState | null>(null)
@@ -116,58 +117,13 @@ export function AgentPanelServices({ agentId }: AgentPanelServicesProps) {
     const [error, setError] = useState<string | null>(null)
     const [reconnecting, setReconnecting] = useState<string | null>(null)
     const [confirm, setConfirm] = useState<Confirm | null>(null)
+    const source = useAddons()
+    const [addon, setAddon] = useState<AddonSlug | null>(null)
     // Bumped after every change of the list, so the Vault section below reads its own state again.
     const [revision, setRevision] = useState(0)
     const canManage = useCanOnAgent('apps.connect', agentId)
     const askCoworker = useAskCoworkerInBrowser(customStep?.kind === 'connect' ? customStep.server.displayName : (setupTarget?.name ?? ''), { id: agentId })
     const manageReason = canManage ? undefined : boxManageReason
-
-    // Paginated browse accumulation (empty query). A ref tracks server rows fetched so
-    // client-side dedup can't drift the offset, and a ref guard blocks the concurrent calls a
-    // fast scroll or observer re-fire would otherwise make.
-    const [browseServices, setBrowseServices] = useState<ServiceSearchResult[]>([])
-    const [browseHasMore, setBrowseHasMore] = useState(true)
-    const [browseLoading, setBrowseLoading] = useState(false)
-    const browseOffsetRef = useRef(0)
-    const browseLoadingRef = useRef(false)
-    const sentinelRef = useRef<HTMLDivElement | null>(null)
-
-    // Ranked search results (non-empty query) — bounded, flat, no infinite scroll.
-    const [searchResults, setSearchResults] = useState<ServiceSearchResult[]>([])
-    const [searching, setSearching] = useState(false)
-
-    const isSearchActive = query.trim().length > 0
-    // True while a query is typed but its results aren't ready yet — covers both the debounce
-    // window and the in-flight semantic search, so the skeleton shows immediately.
-    const searchLoading = isSearchActive && (searching || query.trim() !== debouncedQuery.trim())
-
-    // Semantic search embeds the query, so debounce keystrokes to avoid one call each.
-    useEffect(() => {
-        const id = setTimeout(() => setDebouncedQuery(query), 300)
-        return () => clearTimeout(id)
-    }, [query])
-
-    const loadMoreBrowse = useCallback(async () => {
-        if (browseLoadingRef.current || !browseHasMore) return
-        browseLoadingRef.current = true
-        setBrowseLoading(true)
-        const offset = browseOffsetRef.current
-        const page = await listCatalogServicesAction({ limit: BROWSE_PAGE_SIZE, offset })
-        browseOffsetRef.current = offset + page.length
-        setBrowseServices(prev => {
-            const seen = new Set(prev.map(s => s.slug))
-            return [...prev, ...page.filter(s => !seen.has(s.slug))]
-        })
-        setBrowseHasMore(page.length === BROWSE_PAGE_SIZE)
-        setBrowseLoading(false)
-        browseLoadingRef.current = false
-    }, [browseHasMore])
-
-    const resetBrowse = useCallback(() => {
-        browseOffsetRef.current = 0
-        setBrowseServices([])
-        setBrowseHasMore(true)
-    }, [])
 
     // Reload the installed section and re-seed the first browse page. Called on mount and after
     // any (un)install, so an app that was just added leaves the library.
@@ -189,33 +145,6 @@ export function AgentPanelServices({ agentId }: AgentPanelServicesProps) {
     }, [load, paidAppsRevision])
 
     const coworkerVault = useCoworkerVault(agentId, revision, load, setError)
-
-    // Seed the first browse page once the initial load has cleared it.
-    useEffect(() => {
-        if (isSearchActive) return
-        if (browseServices.length === 0) loadMoreBrowse()
-    }, [isSearchActive, browseServices.length, loadMoreBrowse])
-
-    // Run the ranked search when a query is active; annulable so a stale response can't clobber
-    // a newer one.
-    useEffect(() => {
-        const q = debouncedQuery.trim()
-        if (!q) {
-            setSearchResults([])
-            setSearching(false)
-            return
-        }
-        let active = true
-        setSearching(true)
-        searchServicesAction(agentId, q).then(results => {
-            if (!active) return
-            setSearchResults(results)
-            setSearching(false)
-        })
-        return () => {
-            active = false
-        }
-    }, [agentId, debouncedQuery])
 
     const onInstall = useCallback(
         async (key: string, authTarget?: AuthTargets) => {
@@ -331,6 +260,13 @@ export function AgentPanelServices({ agentId }: AgentPanelServicesProps) {
         [agentId, t],
     )
 
+    // An add-on is set on its own screen, where its accounts are ticked or a first one is connected.
+    const install = (key: string) => {
+        const app = appOfService(parseServiceRegistryKey(key).slug)
+        if (app && source.addons?.some(item => item.slug === app)) return setAddon(app)
+        return void onInstall(key)
+    }
+
     const swapTo = async (alternative: ServiceAlternative) => {
         if (!setupTarget || swapping) return
         setSwapping(alternative.slug)
@@ -346,14 +282,13 @@ export function AgentPanelServices({ agentId }: AgentPanelServicesProps) {
     }
 
     const tiles = useMemo(() => toTiles(installed, custom, customStatuses, coworkerVault.vault?.attached ?? []), [installed, custom, customStatuses, coworkerVault.vault])
+    const addons = useMemo(() => addonsOf(source.addons ?? [], agentId), [source.addons, agentId])
     const vaultAvailable = useMemo(() => coworkerVault.vault?.available ?? [], [coworkerVault.vault])
     const taken = useMemo(() => takenSlugs(tiles, vaultAvailable), [tiles, vaultAvailable])
     // Results still on screen while a new query is typed belong to the previous one.
     const foundSlugs = useMemo(() => new Set(searchLoading ? [] : searchResults.map(s => s.slug)), [searchLoading, searchResults])
     const { resolved: catalogRows } = useCatalogServices([...new Set(installed.map(s => s.slug))])
     const vaultIconOf = useVaultIcons(coworkerVault.vault?.attached ?? [])
-
-    useLoadMoreOnScroll({ sentinelRef, enabled: !isSearchActive && browseHasMore, loaded: browseServices.length, loadMore: loadMoreBrowse })
 
     const tileHandlers: TileHandlers = {
         onSignIn: tile => {
@@ -399,6 +334,14 @@ export function AgentPanelServices({ agentId }: AgentPanelServicesProps) {
         return !!row?.multiInstance && !row.paidApp
     }
     const isBusy = (tile: AppTile) => (tile.kind === 'vault' ? coworkerVault.busy === tile.item.id : reconnecting === tile.key)
+
+    if (addon && source.addons) {
+        return (
+            <PanelSteps stepKey={`addon:${addon}`} depth={1}>
+                <CoworkerAddonScreen source={source} slug={addon} coworker={{ id: agentId, name: agentName }} onBack={() => setAddon(null)} />
+            </PanelSteps>
+        )
+    }
 
     const signInUrl = customStep?.kind === 'connect' ? customStep.server.signInUrl : null
     if (customStep?.kind === 'connect' && signInUrl) {
@@ -478,12 +421,13 @@ export function AgentPanelServices({ agentId }: AgentPanelServicesProps) {
         )
     }
 
-    const groups = groupTiles(tiles.filter(tile => tileMatches(query, tile, foundSlugs)))
+    const shownAddons = addons.filter(item => addonMatches(query, item, foundSlugs))
+    const groups = groupTiles(tiles.filter(tile => !addons.some(item => isTileOf(item, tile)) && tileMatches(query, tile, foundSlugs)))
     const shownVault = vaultAvailable.filter(item => vaultEntryMatches(query, item, foundSlugs))
     const catalog = (isSearchActive ? searchResults : browseServices).filter(s => !taken.has(s.slug))
     const library = catalog.filter(s => passesCatalogFilters(filters, { thirdParty: s.thirdParty, premium: isPremiumApp(s) }))
     const filteredOut = library.length === 0 && catalog.length > 0 && !searchLoading && (isSearchActive || !browseHasMore)
-    const nothing = isSearchActive && !searchLoading && !filteredOut && groups.length + shownVault.length + library.length === 0
+    const nothing = isSearchActive && !searchLoading && !filteredOut && shownAddons.length + groups.length + shownVault.length + library.length === 0
     const showRequest = !filteredOut && (isSearchActive ? !searchLoading && library.length === 0 : !browseHasMore)
     const initialLoading = loading || (!isSearchActive && browseServices.length === 0 && browseHasMore)
 
@@ -502,6 +446,16 @@ export function AgentPanelServices({ agentId }: AgentPanelServicesProps) {
                     ) : (
                         <>
                             {nothing && <p className="py-8 text-center text-xs text-muted-foreground">{t('noMatch', { query: query.trim() })}</p>}
+                            {shownAddons.length > 0 && (
+                                <section>
+                                    <AppsHeading title={t('addons')} count={shownAddons.length} />
+                                    <div className={TILE_GRID}>
+                                        {shownAddons.map(item => (
+                                            <AddonTile key={item.slug} addon={item} coworkerId={agentId} onOpen={() => setAddon(item.slug)} />
+                                        ))}
+                                    </div>
+                                </section>
+                            )}
                             {groups.length > 0 && (
                                 <section>
                                     <AppsHeading title={t('installed')} count={groups.length} />
@@ -529,7 +483,7 @@ export function AgentPanelServices({ agentId }: AgentPanelServicesProps) {
                                 library.length > 0 && (
                                     <section>
                                         <AppsHeading title={t('library')} count={isSearchActive || !browseHasMore ? library.length : undefined} hint={t('libraryHint')} />
-                                        <ServiceList services={library} onInstall={onInstall} disabledReason={manageReason} />
+                                        <ServiceList services={library} onInstall={install} disabledReason={manageReason} />
                                     </section>
                                 )
                             )}

@@ -1,5 +1,8 @@
-import { vaultAccountLabel, type VaultItemSummary } from '@rerun/contracts'
+import { ADDON_NAMES, vaultAccountLabel, type VaultItemSummary } from '@rerun/contracts'
 
+import type { AddonView } from '@/components/addons/addon'
+import { appInfo } from '@/lib/apps/catalog'
+import { isAppSlug } from '@/lib/apps/types'
 import type { AgentServiceStatus, CustomMcpServer, CustomMcpStatus, InstalledService } from '@/lib/services/types'
 import { customEntryDetail } from '@/components/vault/vault-text'
 
@@ -88,6 +91,18 @@ export function tileMatches(query: string, tile: AppTile, found?: ReadonlySet<st
 export function vaultEntryMatches(query: string, item: VaultItemSummary, found?: ReadonlySet<string>): boolean {
     if (item.slug && found?.has(item.slug)) return true
     return tileMatchesQuery(query, item.name, vaultAccountLabel(item), item.slug, item.envKeys.join(' '))
+}
+
+export function addonMatches(query: string, addon: AddonView, found?: ReadonlySet<string>): boolean {
+    if (found?.has(isAppSlug(addon.slug) ? appInfo(addon.slug).serviceSlug : addon.slug)) return true
+    return tileMatchesQuery(query, ADDON_NAMES[addon.slug], addon.slug, ...addon.accounts.map(account => account.name))
+}
+
+// What the add-on's own tile already stands for: the connector of its accounts, or an account of the Vault.
+export function isTileOf(addon: AddonView, tile: AppTile): boolean {
+    if (tile.kind === 'app' && tile.service.app) return tile.service.app.appSlug === addon.slug
+    const entry = tile.kind === 'vault' ? tile.item.id : tile.kind === 'app' ? tile.service.vault?.itemId : undefined
+    return !!entry && addon.accounts.some(account => account.id === entry)
 }
 
 // An app already on the coworker, or one click away in the Vault, is never offered a second time
