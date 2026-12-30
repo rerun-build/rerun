@@ -1,3 +1,5 @@
+import { DAY_MS } from '@rerun/contracts'
+
 import type { GoogleProductPurchase, GoogleSubscriptionPurchase } from '@/ee/lib/billing/google/state'
 
 export const TEST_GOOGLE_PRODUCT_ID = 'rerun.pro.monthly'
@@ -11,8 +13,6 @@ export const TEST_GOOGLE_CONFIG = {
     pushAudience: TEST_PUSH_AUDIENCE,
     pushServiceAccount: TEST_PUSH_SERVICE_ACCOUNT,
 }
-
-const DAY_MS = 86_400_000
 
 // purchases.subscriptionsv2.get for the plan, in its free days by default.
 export function googlePurchase(overrides: Partial<GoogleSubscriptionPurchase> = {}, line: Record<string, unknown> = {}, now = Date.now()): GoogleSubscriptionPurchase {

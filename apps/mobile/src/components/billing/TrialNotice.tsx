@@ -1,3 +1,4 @@
+import { DAY_MS } from '@rerun/contracts'
 import { router } from 'expo-router'
 import { Pressable, View } from 'react-native'
 import Animated from 'react-native-reanimated'
@@ -10,8 +11,6 @@ import { sellsHere } from '@/store/offers'
 import { useStoreBilling } from '@/store/useStoreBilling'
 import { useTheme } from '@/theme/theme'
 import { fonts, spacing } from '@/theme/tokens'
-
-const DAY_MS = 86_400_000
 
 // The days of trial left, the last one counted as one until it ends.
 export function trialDaysLeft(trialEndsAt: string, now = Date.now()): number {

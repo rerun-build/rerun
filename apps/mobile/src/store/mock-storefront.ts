@@ -1,4 +1,4 @@
-import { isStoreSubscription, STORE_TRIAL_DAYS, storeProduct, type StoreProduct } from '@rerun/contracts'
+import { DAY_MS, isStoreSubscription, STORE_TRIAL_DAYS, storeProduct, type StoreProduct } from '@rerun/contracts'
 import { Platform } from 'react-native'
 
 import type { StoreItem, StoreTransaction, Storefront, StorefrontEvents } from './types'
@@ -9,8 +9,6 @@ import type { StoreItem, StoreTransaction, Storefront, StorefrontEvents } from '
 // No production hub accepts it. `EXPO_PUBLIC_STOREFRONT` is the country it answers for (`USA` shows the
 // web's checkout), `EXPO_PUBLIC_STORE_OUTCOME=fail|cancel` makes every purchase fail or be cancelled.
 const MOCK_PURCHASE_DELAY_MS = 1200
-
-const DAY_MS = 86_400_000
 
 export type MockOutcome = 'buy' | 'fail' | 'cancel'
 

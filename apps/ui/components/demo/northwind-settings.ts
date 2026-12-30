@@ -1,4 +1,5 @@
 import {
+    DAY_MS,
     DEFAULT_AI_DATA,
     DEFAULT_ROLE_KEYS,
     DEFAULT_ROLE_PERMISSIONS,
@@ -47,8 +48,6 @@ import { answering, type DemoBackend } from '@/lib/demo/backend'
 import { browserMcpAccountUrl } from '@/lib/mcp/connect'
 
 import { AGENTS, ago, FOREMAN_ID, FOREMAN_ROW, USER_EMAIL, USER_ID, USER_NAME, WORKSPACE } from './northwind'
-
-const DAY_MS = 86_400_000
 
 const ROLES: WorkspaceRoleEntry[] = [
     { id: 'role-admin', kind: 'admin', defaultKey: null, name: null, permissions: [], templateId: null },

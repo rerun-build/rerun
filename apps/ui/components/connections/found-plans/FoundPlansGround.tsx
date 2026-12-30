@@ -1,5 +1,7 @@
 'use client'
 
+import { CODEX_BAND_COLORS } from '@rerun/ui/shader-band'
+
 import type { OfferedPlan } from '@/components/foreman/widgets/SubscriptionOfferCard'
 import { ShaderBand } from '@/components/ui/shader-band'
 
@@ -7,7 +9,7 @@ import { ShaderBand } from '@/components/ui/shader-band'
 // speak for none of them: grey.
 export const PLAN_COLORS: Record<OfferedPlan, string[]> = {
     claude: ['#A9472A', '#E08A6C', '#F5C2AC', '#C8623F'],
-    codex: ['#06624B', '#19B38D', '#9BE6CF', '#0B8566'],
+    codex: CODEX_BAND_COLORS,
     grok: ['#0B0B0C', '#48484A', '#A1A1A6', '#1C1C1E'],
     antigravity: ['#0F3E8C', '#4285F4', '#A8C7FF', '#1A5DC8'],
     kimi: ['#111113', '#3C3C42', '#A7A7AE', '#24242A'],

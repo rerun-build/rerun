@@ -2,6 +2,7 @@ import { z } from 'zod'
 
 import type { QuestionItem } from './chat-hitl.js'
 import { messageReactionSchema } from './message-reactions.js'
+import { isScheduledSource } from './notifications.js'
 import { usageSeedSchema } from './token-usage.js'
 import { sessionSourceSchema, type SessionSource } from './session.js'
 import { threadFolderFilterSchema } from './thread-folders.js'
@@ -210,7 +211,7 @@ export const routineRefOf = (run: { title: string; automationName?: string | nul
 
 export const isRunOf = (thread: { source: SessionSource; title: string; automationName?: string | null }, routine: RoutineRef) => {
     const ref = routineRefOf(thread)
-    return (thread.source === 'schedule' || thread.source === 'trigger') && ref.byTitle === routine.byTitle && ref.name === routine.name
+    return isScheduledSource(thread.source) && ref.byTitle === routine.byTitle && ref.name === routine.name
 }
 
 // How many threads each place of a coworker's list holds. The routines come from their runs, newest

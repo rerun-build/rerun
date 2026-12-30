@@ -1,4 +1,4 @@
-import { firstNameOf, FOREMAN_AGENT_ID } from '@rerun/contracts'
+import { agentKindOfEngineId, firstNameOf } from '@rerun/contracts'
 import { Pressable, View } from 'react-native'
 import { useTranslations } from 'use-intl'
 
@@ -44,7 +44,7 @@ export function InboxRow({ item, onOpen, onHold, onSettled, onMarkRead }: InboxR
             <View style={{ backgroundColor: theme.background, paddingBottom: spacing.md }}>
                 <Pressable onPress={() => onOpen(item)} accessibilityRole="button" accessibilityLabel={t('row.label', { headline, detail })} accessibilityHint={t('row.opensConversation')} accessibilityActions={[{ name: 'markRead', label: t('row.markRead') }]} onAccessibilityAction={event => event.nativeEvent.actionName === 'markRead' && onMarkRead(item)} style={({ pressed }) => ({ backgroundColor: pressed ? theme.muted : undefined })}>
                     <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: spacing.lg, paddingTop: spacing.md, paddingHorizontal: spacing.xl }}>
-                        <View style={mention ? { alignSelf: 'center' } : { paddingTop: 2 }}>{mention ? <AuthorAvatar author={{ id: mention.id, name: mention.authorName, photo: mention.authorAvatarUrl ?? undefined }} size={AVATAR} /> : <CoworkerFace coworker={{ id: item.agentId, kind: item.agentId === FOREMAN_AGENT_ID ? 'foreman' : 'coworker', status: moodOfInbox(item.status) }} size={AVATAR} animated={false} />}</View>
+                        <View style={mention ? { alignSelf: 'center' } : { paddingTop: 2 }}>{mention ? <AuthorAvatar author={{ id: mention.id, name: mention.authorName, photo: mention.authorAvatarUrl ?? undefined }} size={AVATAR} /> : <CoworkerFace coworker={{ id: item.agentId, kind: agentKindOfEngineId(item.agentId), status: moodOfInbox(item.status) }} size={AVATAR} animated={false} />}</View>
                         <View style={{ flex: 1, gap: 2 }}>
                             <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: spacing.sm }}>
                                 <AppText variant="callout" medium numberOfLines={2} maxFontSizeMultiplier={1.4} style={{ flex: 1 }}>

@@ -1,4 +1,4 @@
-import { conversationAgentStatus, conversationState, FOREMAN_AGENT_ID, type Conversation } from '@rerun/contracts'
+import { agentKindOfEngineId, conversationAgentStatus, conversationState, type Conversation } from '@rerun/contracts'
 import { groupByDay } from '@rerun/i18n/format'
 import { View } from 'react-native'
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated'
@@ -72,7 +72,7 @@ function ConversationRow({ conversation, name, selected, onPress, asleep }: { co
     const title = conversation.kind === 'general' ? conversation.lastMessage?.text || t('general') : conversation.title
     return (
         <CoworkerRow
-            coworker={{ id: agentId, kind: agentId === FOREMAN_AGENT_ID ? 'foreman' : 'coworker', name, status: asleep ? 'offline' : conversationAgentStatus(conversation.status) }}
+            coworker={{ id: agentId, kind: agentKindOfEngineId(agentId), name, status: asleep ? 'offline' : conversationAgentStatus(conversation.status) }}
             title={title}
             state={asleep ? 'asleep' : conversationState(conversation.status, conversation.unseen ?? false)}
             count={1}

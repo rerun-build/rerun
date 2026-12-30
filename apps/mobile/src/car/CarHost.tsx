@@ -1,4 +1,4 @@
-import { FOREMAN_AGENT_ID } from '@rerun/contracts'
+import { agentKindOfEngineId, FOREMAN_AGENT_ID } from '@rerun/contracts'
 import { useEffect, useMemo, useReducer, useRef, useState, useSyncExternalStore, type ComponentRef } from 'react'
 import { findNodeHandle, View } from 'react-native'
 import { useTranslations } from 'use-intl'
@@ -73,7 +73,7 @@ function CarFace({ coworker }: { coworker: CarCoworker }) {
         })
     return (
         <View ref={view} collapsable={false} onLayout={hand} style={{ width: FACE_SIZE, height: FACE_SIZE }}>
-            <CoworkerFace coworker={{ id: coworker.id, kind: coworker.id === FOREMAN_AGENT_ID ? 'foreman' : 'coworker', status: 'idle' }} size={FACE_SIZE} animated={false} />
+            <CoworkerFace coworker={{ id: coworker.id, kind: agentKindOfEngineId(coworker.id), status: 'idle' }} size={FACE_SIZE} animated={false} />
         </View>
     )
 }

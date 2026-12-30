@@ -1,4 +1,4 @@
-import { DEFAULT_WORKSPACE_SETTINGS, MICROS_PER_CREDIT, PERMISSION_GROUPS, RERUN_BRAND, RERUN_CATALOG_ENTRIES, whiteLabelMonthlyCents, whiteLabelStripeTiers, whiteLabelWorkspaceCents, type Brand, type CoworkerLook, type OrganizationModels, type OrganizationRoleTemplate, type PermissionKey, type WorkspaceSettings } from '@rerun/contracts'
+import { DAY_MS, DEFAULT_WORKSPACE_SETTINGS, MICROS_PER_CREDIT, PERMISSION_GROUPS, RERUN_BRAND, RERUN_CATALOG_ENTRIES, whiteLabelMonthlyCents, whiteLabelStripeTiers, whiteLabelWorkspaceCents, type Brand, type CoworkerLook, type OrganizationModels, type OrganizationRoleTemplate, type PermissionKey, type WorkspaceSettings } from '@rerun/contracts'
 import type { WorkspaceRegion } from '@rerun/cloud/engines'
 
 import type { Role } from '@/components/settings/roles/permission-catalog'
@@ -16,7 +16,6 @@ import { DEMO_ROOT } from '@/lib/demo/paths'
 
 // Every date is counted from the start of today, so the console never reads as months old, and the
 // server and the browser draw the same day.
-const DAY_MS = 86_400_000
 const TODAY = Date.parse(new Date().toISOString().slice(0, 10))
 const daysAgo = (days: number, hour = 9) => new Date(TODAY - days * DAY_MS + hour * 3_600_000).toISOString()
 

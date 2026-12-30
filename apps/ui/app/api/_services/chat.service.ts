@@ -9,7 +9,7 @@ import { decideSkillProposal, EngineRequestError, getRunSteps, listRuns, runHeld
 import { ApiError } from '@/lib/api-error'
 import { AppError, refusal } from '@/lib/i18n/action-error'
 import type { EngineConnection, EngineModelPick, EngineRun, EngineSkillProposal, SessionSource } from '@/lib/engine/types'
-import { FOREMAN_AGENT_ID, agentKindPolicy, bestEffort, permissionBoxLevel, type AgentKind, type PermissionKey, type SessionKind, type Usage, type UsageSeed, reportBestEffortFailure } from '@rerun/contracts'
+import { FOREMAN_AGENT_ID, agentKindPolicy, bestEffort, isScheduledSource, permissionBoxLevel, type AgentKind, type PermissionKey, type SessionKind, type Usage, type UsageSeed, reportBestEffortFailure } from '@rerun/contracts'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMany, selectManyWithJoins, selectMaybeSingle, selectMaybeSingleWithJoins } from '@/supabase/supabase-helpers'
 import { isPlanLimited } from './capacity.service'
@@ -231,7 +231,7 @@ export async function ensureSessionRow(agentId: string, engineSessionId: string,
             origin_agent_id: options?.originAgentId ?? null,
             source: options?.source ?? 'dashboard',
             status: options?.status ?? 'idle',
-            automation_name: options?.source === 'schedule' || options?.source === 'trigger' ? title : null,
+            automation_name: isScheduledSource(options?.source) ? title : null,
         },
         { onConflict: 'engine_session_id', ignoreDuplicates: true },
     )

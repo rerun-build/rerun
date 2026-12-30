@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { buildKickoff, DEFAULT_CUSTOM, DESCRIBED, type ScheduleChoice, scheduleLabel, toggleDay } from '@rerun/ui/new-agent/schedule'
+import { buildKickoff, dayInitials, DEFAULT_CUSTOM, DESCRIBED, type ScheduleChoice, scheduleLabel, toggleDay } from '@rerun/ui/new-agent/schedule'
 
 const JOB = 'Sort every Lemlist reply and ping me in Slack'
 
@@ -42,6 +42,16 @@ describe('scheduleLabel', () => {
 
     it.each(SAID)('says %j as %s', (choice, label) => {
         expect(scheduleLabel(choice)).toBe(label)
+    })
+})
+
+describe('dayInitials', () => {
+    it.each([
+        ['en', 'MTWTFSS'],
+        ['fr', 'LMMJVSD'],
+        ['de', 'MDMDFSS'],
+    ])('opens the week on Monday in %s', (locale, initials) => {
+        expect(dayInitials(locale).join('')).toBe(initials)
     })
 })
 

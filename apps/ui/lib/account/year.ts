@@ -1,11 +1,9 @@
-import type { ReferralView } from '@rerun/contracts'
+import { DAY_MS, type ReferralView } from '@rerun/contracts'
 
 import { getLocalParts, zonedWallTimeToInstant } from '@/lib/experts/schedule/window'
 
 // The graph of the profile holds this many Monday-started weeks, the current one last.
 const YEAR_WEEKS = 53
-
-const DAY_MS = 86_400_000
 
 // One day of the graph. `runs`: what the coworkers of the workspace started that day, in its time
 // zone. `here`: the person had the app open on the workspace that day.

@@ -1,4 +1,4 @@
-import { formatDate } from '@rerun/i18n/format'
+import { weekdayName } from '@rerun/i18n/format'
 
 import { englishKitTranslator, type KitTranslator } from '../kit-translator'
 
@@ -21,9 +21,7 @@ export const DESCRIBED: ScheduleChoice = { kind: 'described' }
 const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
 
 function dayNames(locale: string): string[] {
-    if (locale === 'en') return DAYS
-    // 2024-01-01 is a Monday.
-    return DAYS.map((_, index) => formatDate(Date.UTC(2024, 0, 1 + index), locale, { weekday: 'long', timeZone: 'UTC' }))
+    return DAYS.map((_, index) => weekdayName((index + 1) % 7, locale))
 }
 
 export function dayInitials(locale: string): string[] {

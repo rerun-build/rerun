@@ -1,4 +1,4 @@
-import { parseCoworkerLook, type EngineRewind } from '@rerun/contracts'
+import { DAY_MS, parseCoworkerLook, type EngineRewind } from '@rerun/contracts'
 import { hashedBuddyLook } from '@rerun/ui/iso-grid/buddy-look'
 
 import { CHARS_PER_WORD, localHours, type RewindService } from '@/lib/rewind/build'
@@ -6,7 +6,6 @@ import { CHARS_PER_WORD, localHours, type RewindService } from '@/lib/rewind/bui
 import type { CoworkerShareApp, CoworkerShareAppCategory, CoworkerShareStats } from './stats'
 
 const HOUR_MS = 3_600_000
-const DAY_MS = 24 * HOUR_MS
 
 // The catalog's categories, read as the line of work they say most about. The apps the catalog files
 // under productivity are mostly mail and documents: the mailboxes are told apart by their slug.

@@ -1,4 +1,4 @@
-import { teamEmptyStateOf, type TeamEmptyStateAction, type TeamEmptyStateCopy, type TeamEmptyStateModel, type TeamEmptyStateRow, type TeamPulse } from '@rerun/contracts'
+import { firstNameOf, teamEmptyStateOf, type TeamEmptyStateAction, type TeamEmptyStateCopy, type TeamEmptyStateModel, type TeamEmptyStateRow, type TeamPulse } from '@rerun/contracts'
 import { useMemo } from 'react'
 import { Pressable, StyleSheet, View } from 'react-native'
 import { useTranslations } from 'use-intl'
@@ -175,6 +175,6 @@ export function ForemanEmptyState({ compact = false, onSend, onPrefill }: { comp
     const agents = useWorkspaceAgents()
     const copy = useTeamEmptyStateCopy()
     if (!agents) return <ForemanEmptyStateSkeleton compact={compact} />
-    const firstName = me?.user.name?.trim().split(/\s+/)[0] ?? ''
+    const firstName = firstNameOf(me?.user.name ?? '')
     return <ForemanEmptyStateView model={teamEmptyStateOf({ agents, nextRoutine: null, firstName, copy })} compact={compact} onSend={onSend} onPrefill={onPrefill} />
 }

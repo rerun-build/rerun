@@ -1,9 +1,8 @@
-import { ATTENTION_STATUSES } from '@rerun/contracts'
+import { ATTENTION_STATUSES, SCHEDULED_SOURCES } from '@rerun/contracts'
 import type { SupabaseClient } from '@supabase/supabase-js'
 
 import type { Database } from '@/app/api/database.types'
 import { idChunks } from '@/lib/chat/filed-threads'
-import { AUTOMATED_SOURCES } from '@/lib/chat/history-filter'
 import { selectMany, type Filters } from '@/supabase/supabase-helpers'
 
 const COLUMNS = ['id', 'agent_id', 'engine_session_id', 'title', 'status', 'source', 'kind', 'last_message', 'last_message_from', 'last_message_author_id', 'archived_at', 'created_at', 'updated_at'] as const
@@ -49,8 +48,8 @@ export async function readConversationsById(supabase: SupabaseClient<Database>, 
  */
 export async function readWorkspaceConversations(supabase: SupabaseClient<Database>, scope: ConversationListScope, { routines, before, limit = WORKSPACE_CONVERSATIONS_PAGE }: { routines: boolean; before?: string; limit?: number }): Promise<WorkspaceConversationPage> {
     const [page, waiting] = await Promise.all([
-        readRows(supabase, scope, { source: routines ? undefined : { notIn: [...AUTOMATED_SOURCES] }, updated_at: before ? { lte: before } : undefined }, limit),
-        routines || before ? null : readRows(supabase, scope, { source: [...AUTOMATED_SOURCES], status: [...ATTENTION_STATUSES] }, WAITING_RUNS_MAX),
+        readRows(supabase, scope, { source: routines ? undefined : { notIn: [...SCHEDULED_SOURCES] }, updated_at: before ? { lte: before } : undefined }, limit),
+        routines || before ? null : readRows(supabase, scope, { source: [...SCHEDULED_SOURCES], status: [...ATTENTION_STATUSES] }, WAITING_RUNS_MAX),
     ])
     const newest = page.rows.sort(byLastUpdate)
     const kept = newest.slice(0, limit)

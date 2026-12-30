@@ -15,7 +15,7 @@ import { logger } from '../lib/logger.js'
 import { offersComputer } from '../tools/builtin/computer.js'
 import type { RunTrigger } from './context.js'
 import type { startHeadlessRun } from './headless-run.js'
-import { CUSTOM_RETRY, RUN_ERROR_CODES } from '@rerun/contracts'
+import { CUSTOM_RETRY, isScheduledSource, RUN_ERROR_CODES } from '@rerun/contracts'
 import { emitRunTerminal } from './run-events.js'
 import { agentHasLiveRun, claimRoutine, claimSession, releaseRunClaims, routineClaim, routineStarting, sessionClaim, type StartedRun } from './run-control.js'
 
@@ -36,7 +36,7 @@ export const TRANSIENT_PAUSE_MAX_MS = CUSTOM_RETRY.later.forMinutes * 60_000
 // Which runs wait: someone in the chat, a schedule, a webhook. A coworker another one called is
 // awaited by its caller, a check-in only suggests, and the end of a job is told once.
 export function pausesOnLimit(trigger: RunTrigger): boolean {
-    return (trigger.source === 'chat' && trigger.calledBy === undefined) || trigger.source === 'schedule' || trigger.source === 'trigger'
+    return (trigger.source === 'chat' && trigger.calledBy === undefined) || isScheduledSource(trigger.source)
 }
 
 export function withinLimitPause(pausedSince: string, now = Date.now(), reason: LimitResumeReason = 'limit'): boolean {
@@ -46,7 +46,7 @@ export function withinLimitPause(pausedSince: string, now = Date.now(), reason: 
 // A run someone waits on in the chat sees the error and can retry it: only a routine or a webhook,
 // which nobody watches, waits for the endpoint to come back.
 export function pausesOnPassingFailure(trigger: RunTrigger): boolean {
-    return trigger.source === 'schedule' || trigger.source === 'trigger'
+    return isScheduledSource(trigger.source)
 }
 
 function readPlanLimitsNow(connection: LoadedConnection): Promise<void> {

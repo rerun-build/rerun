@@ -1,10 +1,9 @@
 import type { ChangelogLevel } from './changelog-level.js'
+import { DAY_MS } from './durations.js'
 
 export type ChangelogWeek<Entry> = { start: string; highlights: Entry[]; improvements: Entry[]; fixes: Entry[] }
 
 type DateOf<Entry> = (entry: Entry) => string
-
-const DAY_MS = 86_400_000
 
 // Weeks start on Monday, in UTC: every reader sees the same ones, whatever their zone.
 function weekStartOf(publishedAt: string): string {

@@ -1,3 +1,5 @@
+import { DAY_MS } from '@rerun/contracts'
+
 // Apple's payloads as the App Store fills them, for the plan by default, with the values a test
 // changes in front.
 
@@ -7,8 +9,6 @@ const TEST_APP_APPLE_ID = 6825274993
 export const TEST_ACCOUNT_TOKEN = '7d7c1c5e-8b8b-4b5e-9d47-0f9a4b0c2a11'
 
 export const TEST_APPLE_CONFIG = { bundleId: TEST_BUNDLE_ID, appAppleId: TEST_APP_APPLE_ID, acceptXcode: false }
-
-const DAY_MS = 86_400_000
 
 export function appleTransaction(overrides: Record<string, unknown> = {}, now = Date.now()) {
     return {

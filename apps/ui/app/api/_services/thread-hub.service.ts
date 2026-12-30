@@ -2,12 +2,11 @@ import { assertAgentAccess, workspaceActor, type Actor } from '@/app/api/_auth/a
 import { isConversationId } from '@/lib/chat/conversation-id'
 import { transformEngineMessages } from '@/lib/chat/engine-history'
 import { getSession, getSessionMessages } from '@/lib/engine/client'
-import { isAutomatedSource } from '@/lib/chat/history-filter'
 import { asString, requireString } from '@/lib/mcp/args'
 import { transcriptPage } from '@/lib/mcp/transcript-view'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
-import { SHOWN_CONVERSATIONS_MAX, agentKindPolicy, isUuid, type ConversationLink, type SessionHistoryEntry } from '@rerun/contracts'
+import { SHOWN_CONVERSATIONS_MAX, agentKindPolicy, isScheduledSource, isUuid, type ConversationLink, type SessionHistoryEntry } from '@rerun/contracts'
 import { resolveAgentTarget } from './chat.service'
 import { adoptEngineSession, archiveConversation } from './conversation.service'
 import { listAgentSessions, listArchivedAgentSessions, ownerFilterOf } from './session-history.service'
@@ -42,7 +41,7 @@ export async function dispatchThreadHubTool(callerAgentId: string, workspaceId: 
     if (row?.kind === 'general') throw new Error('General is never archived.')
     if (row?.archived_at) return { sessionId, archived: true }
     if (row?.status === 'working') throw new Error('This thread is still running: let it finish first.')
-    if (row && isAutomatedSource(row.source) && args.automation !== true) throw new Error('A scheduled task or a trigger opened this thread: archive it only when the person asked for exactly that, with automation: true.')
+    if (row && isScheduledSource(row.source) && args.automation !== true) throw new Error('A scheduled task or a trigger opened this thread: archive it only when the person asked for exactly that, with automation: true.')
 
     const conversationId = row?.id ?? (await adoptEngineOnlyThread(callerAgentId, sessionId, actor))
     if (!conversationId) throw notYours(sessionId)

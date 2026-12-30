@@ -1,3 +1,4 @@
+import { DAY_MS } from '@rerun/contracts'
 import { describe, expect, it } from 'vitest'
 
 import { readAddonsAction, readMachineAddonsAction, readSlackChannelsAction, saveAddonAction } from '@/app/api/_actions/addons.actions'
@@ -42,7 +43,6 @@ const WRITES: Record<string, Action[]> = {
     webhooks: [createWebhookAction, updateWebhookAction, setWebhookEnabledAction, deleteWebhookAction, rotateWebhookSecretAction, sendTestWebhookAction, redeliverWebhookAction],
 }
 
-const DAY_MS = 86_400_000
 const range = { from: new Date(Date.now() - 30 * DAY_MS).toISOString(), to: new Date().toISOString() }
 
 async function expectAnswered(actions: Action[]) {

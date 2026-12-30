@@ -1,3 +1,4 @@
+import { isScheduledSource } from '@rerun/contracts'
 import { memo, useId } from 'react'
 import { Pressable, StyleSheet, View } from 'react-native'
 import Svg, { Defs, LinearGradient, Mask, Path, Pattern, Rect, Stop } from 'react-native-svg'
@@ -19,7 +20,7 @@ const STATE_BADGE_TONE = { needs: 'brand', error: 'red' } as const
 const ROW_HEIGHT = 40
 const CONNECTOR_INSET = 14
 
-export const isAutomated = (thread: ThreadItem) => thread.source === 'schedule' || thread.source === 'trigger'
+export const isAutomated = (thread: ThreadItem) => isScheduledSource(thread.source)
 
 // What stands in for the opening message when the hub never saw one: a run the engine started, a
 // coworker's request, or a thread older than the column that keeps it.

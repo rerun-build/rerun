@@ -1,6 +1,6 @@
 'use client'
 
-import { formatDate } from '@rerun/i18n/format'
+import { formatDate, weekdayName } from '@rerun/i18n/format'
 import { useLocale, useTranslations } from 'next-intl'
 import { useEffect, useMemo, useRef, useState, type RefObject } from 'react'
 
@@ -84,7 +84,7 @@ export function ActivityGraph({ days, minCell = 11, maxCell = 15, className }: {
                 <div aria-hidden className="flex w-6 shrink-0 flex-col pt-5 text-[10px] text-muted-foreground" style={{ gap: GAP }}>
                     {Array.from({ length: 7 }, (_, row) => (
                         <span key={row} className="leading-none" style={{ height: cell, lineHeight: `${cell}px` }}>
-                            {WEEKDAY_ROWS.includes(row) ? formatDate(new Date(Date.UTC(2024, 0, 1 + row)), locale, { weekday: 'short', timeZone: 'UTC' }) : ''}
+                            {WEEKDAY_ROWS.includes(row) ? weekdayName((row + 1) % 7, locale, 'short') : ''}
                         </span>
                     ))}
                 </div>

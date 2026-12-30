@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { isRecord } from "./record.js";
+import type { SessionSource } from "./session.js";
 
 // The one question of the settings: which runs are worth hearing about at all.
 export const NOTIFICATION_SCOPES = [
@@ -70,8 +71,14 @@ export const resetRule = (rule: CoworkerRule): CoworkerRule =>
     ? { mode: "default", follow: false }
     : { mode: "default" };
 
+// The runs no one started by hand: a routine and a webhook.
+export const SCHEDULED_SOURCES = [
+  "schedule",
+  "trigger",
+] as const satisfies readonly SessionSource[];
+
 export function isScheduledSource(source: string | null | undefined): boolean {
-  return source === "schedule" || source === "trigger";
+  return SCHEDULED_SOURCES.some((scheduled) => scheduled === source);
 }
 
 export const taskKey = (agentId: string, source: string, slug: string) =>

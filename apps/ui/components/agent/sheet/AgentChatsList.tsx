@@ -11,7 +11,7 @@ import { toast as notify } from 'sonner'
 
 import { adoptEngineSessionAction, listAgentThreadPlacesAction, listArchivedAgentSessionsAction, listFinishedThreadsAction } from '@/app/api/_actions/session.actions'
 import { fileThreadAction } from '@/app/api/_actions/thread-folders.actions'
-import { reportBestEffortFailure, type SessionHistoryEntry, type ThreadFolder, type ThreadPlaces } from '@rerun/contracts'
+import { isScheduledSource, reportBestEffortFailure, type SessionHistoryEntry, type ThreadFolder, type ThreadPlaces } from '@rerun/contracts'
 import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
 import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
@@ -20,7 +20,6 @@ import { TooltipDisabledReason, TooltipLabeled } from '@/components/ui/tooltip'
 import { useAgentLiveSessions } from '@/hooks/useAgentLiveSessions'
 import { useAttentionSessions } from '@/hooks/useAttentionSessions'
 import { useCountedUnseenSessionIds } from '@/hooks/useUnseenGroups'
-import { isAutomatedSource } from '@/lib/chat/history-filter'
 import { ArchiveIcon, CalendarClock, CheckCheckIcon, CircleIcon, CopyIcon, EllipsisIcon, InboxIcon, LoaderIcon, PencilIcon, Trash2Icon, WebhookIcon } from '@/lib/icons'
 import { messageDayLabel, messageTime } from '@/lib/time'
 import { cn } from '@/lib/utils'
@@ -40,7 +39,7 @@ import { useThreadPages } from './useThreadPages'
 // Where the list opens: on what waits for the person, or on the place that makes sense right now.
 export type ChatsFilter = 'all' | 'needs'
 
-const isAutomated = (entry: SessionHistoryEntry) => isAutomatedSource(entry.source)
+const isAutomated = (entry: SessionHistoryEntry) => isScheduledSource(entry.source)
 
 type AgentChatsListProps = {
     agentId: string
