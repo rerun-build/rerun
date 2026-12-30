@@ -16,9 +16,9 @@ const OPAQUE_TILE = '[&>[data-slot=icon]]:[background:linear-gradient(var(--icon
 
 // The top of every paid app's presentation: the app and Rerun linked, on a card of the app's grain.
 // The card is drawn in the dark theme so its tiles, dots and text read on the grain in both themes.
-export function PaidAppHero({ slug, icon, pitch, children }: { slug: AppSlug; icon: ReactNode; pitch: string; children?: ReactNode }) {
+export function PaidAppHero({ slug, name = appInfo(slug).name, icon, pitch, children }: { slug: AppSlug; name?: string; icon: ReactNode; pitch: string; children?: ReactNode }) {
     const t = useTranslations('apps')
-    const { name, providerLabel, bandColors } = appInfo(slug)
+    const { providerLabel, bandColors } = appInfo(slug)
     return (
         <div data-paid-app-hero className="dark relative isolate overflow-hidden rounded-2xl text-white">
             <ShaderBand colors={bandColors} fade={false} className="-z-10" />

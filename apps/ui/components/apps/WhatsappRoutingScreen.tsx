@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, type FormEvent, type ReactNode } from 'react'
-import { AgentBuddy } from '@rerun/ui/iso-grid'
+import { CoworkerFace } from '@rerun/ui/inbox'
 import type { CountryCode } from 'libphonenumber-js/min'
 import { useTranslations } from 'next-intl'
 import type { RoutingCoworker, SenderRoute, SenderRoutingView, UnlistedRoute } from '@/app/api/_services/sender-routes.service'
@@ -117,7 +117,7 @@ export function WhatsappRoutingScreen({ routing, defaultCountry, pending, error,
     )
 }
 
-function CoworkerRows({ coworkers, entry }: { coworkers: RoutingCoworker[]; entry: CoworkerAccessEntry }) {
+export function CoworkerRows({ coworkers, entry }: { coworkers: RoutingCoworker[]; entry: CoworkerAccessEntry }) {
     const t = useTranslations('dialogs.whatsappPro.routing')
     return (
         <PanelList>
@@ -127,7 +127,7 @@ function CoworkerRows({ coworkers, entry }: { coworkers: RoutingCoworker[]; entr
                     <PanelRow
                         key={coworker.id}
                         onClick={() => entry.onOpen(coworker.id)}
-                        leading={<AgentBuddy agentId={coworker.id} size={32} animated={false} facing="right" />}
+                        leading={<CoworkerFace agentId={coworker.address} size={32} />}
                         title={coworker.name}
                         actions={
                             <>
@@ -203,7 +203,7 @@ function CoworkerSelect({ label, coworkers, value, placeholder, disabled, onChan
                 {coworkers.map(coworker => (
                     <SelectItem key={coworker.id} value={coworker.id}>
                         <span className="flex min-w-0 items-center gap-2">
-                            <AgentBuddy agentId={coworker.id} size={18} animated={false} facing="right" />
+                            <CoworkerFace agentId={coworker.address} size={18} />
                             <span className="truncate">{coworker.name}</span>
                         </span>
                     </SelectItem>

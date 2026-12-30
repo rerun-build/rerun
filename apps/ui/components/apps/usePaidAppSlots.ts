@@ -1,11 +1,12 @@
 'use client'
 
+import type { SlotAppSlug } from '@rerun/contracts'
 import { formatNumber } from '@rerun/i18n/format'
 import { useLocale, useTranslations } from 'next-intl'
 import { toast } from 'sonner'
 import { addAppSlotAction, removeAppSlotAction } from '@/app/api/_actions/apps.actions'
 import { useErrorText } from '@/hooks/useErrorText'
-import type { AppSlug, AppsOverview } from '@/lib/apps/types'
+import type { AppsOverview } from '@/lib/apps/types'
 import { randomUuid } from '@/lib/random-uuid'
 
 type SlotHandlers = {
@@ -15,7 +16,7 @@ type SlotHandlers = {
 }
 
 // Adding and giving back a slot, the same in every paid app's dialog.
-export function usePaidAppSlots(slug: AppSlug, { load, setPending, setError }: SlotHandlers) {
+export function usePaidAppSlots(slug: SlotAppSlug, { load, setPending, setError }: SlotHandlers) {
     const t = useTranslations('dialogs')
     const errorText = useErrorText()
     const locale = useLocale()

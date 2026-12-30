@@ -5,7 +5,7 @@ import { AiProvidersDialog } from '@/components/dialogs/AiProvidersDialog'
 import { CreateWorkspaceDialog } from '@/components/dialogs/CreateWorkspaceDialog'
 import { ServersDialog } from '@/components/dialogs/ServersDialog'
 import { VaultDialog } from '@/components/vault/VaultDialog'
-import type { AppSlug } from '@/lib/apps/types'
+import { useEnabledPaidApps } from '@/components/layout/FeatureFlagsProvider'
 import { useWorkspaceSettingsStore } from '@/stores/workspace-settings.store'
 import { useSettingsStore } from '@/stores/settings.store'
 import { useLazyMount } from '@/hooks/useLazyMount'
@@ -22,7 +22,6 @@ export function WorkspaceMenuDialogs({
     features,
     workspaceName,
     activeIcon,
-    paidApps,
     createOpen,
     onCreateOpenChange,
     serversOpen,
@@ -31,7 +30,6 @@ export function WorkspaceMenuDialogs({
     features: WorkspaceFeatures
     workspaceName: string
     activeIcon: string
-    paidApps: AppSlug[]
     createOpen: boolean
     onCreateOpenChange: (open: boolean) => void
     serversOpen: boolean
@@ -40,6 +38,7 @@ export function WorkspaceMenuDialogs({
     // Held in a store rather than in the menu: the foreman opens these panels too, from a chat that
     // does not own this menu.
     const panel = useWorkspaceSettingsStore(s => s.panel)
+    const paidApps = useEnabledPaidApps()
     const setPanel = useWorkspaceSettingsStore(s => s.setPanel)
     // The team invite email links straight to the members page (`?members=1`), the trial's WhatsApp
     // messages to the panel of their action (`?panel=`), and the param is dropped at once so a refresh

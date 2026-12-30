@@ -1,4 +1,5 @@
 import 'server-only'
+import { agentAddress } from '@rerun/contracts'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { AuthorizationError } from '@/app/api/_auth/ownership'
 import { requirePermission } from '@/app/api/_auth/permissions'
@@ -29,7 +30,8 @@ const ROUTED_EVENT: WakeEvent = 'message_received'
 
 export type SenderRoute = { id: string; name: string | null; number: string; agentId: string }
 export type UnlistedRoute = { kind: 'everyone' } | { kind: 'nobody' } | { kind: 'agent'; agentId: string }
-export type RoutingCoworker = { id: string; name: string }
+// `id` is its row, what a route is saved with; `address` is what the app knows it by (`foreman`).
+export type RoutingCoworker = { id: string; address: string; name: string }
 
 export type SenderRoutingView = {
     connectionId: string
@@ -55,7 +57,7 @@ async function workspaceCoworkers(supabase: Client, workspaceId: number, named: 
     const rows = data ?? []
     const foreman = rows.find(row => row.id === foremanId)
     const coworkers = rows.filter(row => row.kind === 'coworker' && sitsInABox(row) && (!row.disabled_at || named.includes(row.id)))
-    return [...(foreman ? [foreman] : []), ...coworkers].map(row => ({ id: row.id, name: row.name }))
+    return [...(foreman ? [foreman] : []), ...coworkers].map(row => ({ id: row.id, address: agentAddress(row), name: row.name }))
 }
 
 async function readRouting(supabase: Client, workspaceId: number, connectionId: string): Promise<SenderRoutingView> {

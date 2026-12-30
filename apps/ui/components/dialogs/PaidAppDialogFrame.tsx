@@ -18,7 +18,7 @@ export type PaidAppHeader = { title: ReactNode; description?: ReactNode; onBack?
 
 type PaidAppDialogFrameProps = {
     slug: AppSlug
-    // "Slack Pro": the title of the accounts page, and of the dialog for a screen reader when a page
+    // "LinkedIn Pro": the title of the accounts page, and of the dialog for a screen reader when a page
     // is shown whole, without the header.
     name: string
     hiddenDescription: string
@@ -71,8 +71,8 @@ type PaidAppAccountsStepProps = {
     onConnectStart: () => void
     onReconnect: (connection: AppConnectionView) => void
     onDisconnect: (connection: AppConnectionView) => void
-    onAddSlot: () => void
-    onRemoveSlot: () => void
+    onAddSlot?: () => void
+    onRemoveSlot?: () => void
     onRouting?: (connection: AppConnectionView) => void
 }
 

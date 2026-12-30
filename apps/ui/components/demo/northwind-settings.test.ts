@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
+import { readAddonsAction, readMachineAddonsAction, readSlackChannelsAction, saveAddonAction } from '@/app/api/_actions/addons.actions'
+import { saveWorkspaceInboundMailAction } from '@/app/api/_actions/coworker-email.actions'
 import { getSecurityAction } from '@/app/api/_actions/two-step.actions'
 import { getPublishSettingsAction, updatePublishPolicyAction } from '@/app/api/_actions/publish.actions'
 import { getWorkspaceDeletionStatusAction, updateWorkspaceAction } from '@/app/api/_actions/workspace.actions'
@@ -9,7 +11,6 @@ import { loadAiDataAction, loadOffRegionAction, saveAiDataAction } from '@/app/a
 import { loadRunAlertsAction, saveRunAlertsAction } from '@/app/api/_actions/run-alerts.actions'
 import { readMachineStorageAction } from '@/app/api/_actions/storage.actions'
 import { readWorkspaceAuditAction } from '@/app/api/_actions/audit.actions'
-import { creditSoldAppsAction } from '@/app/api/_actions/vault.actions'
 
 import { NORTHWIND_BACKEND } from './northwind-backend'
 
@@ -19,6 +20,7 @@ type Action = (...args: never[]) => Promise<unknown>
 // page that reads `.ok` on it takes the whole demo down (RER-1820).
 const READ_ON_OPEN: Record<string, Action[]> = {
     general: [getPublishSettingsAction, getWorkspaceDeletionStatusAction],
+    'add-ons': [readAddonsAction, readMachineAddonsAction, readSlackChannelsAction],
     privacy: [loadAiDataAction, loadOffRegionAction],
     storage: [readMachineStorageAction],
     api_keys: [listApiKeysAction],
@@ -27,12 +29,13 @@ const READ_ON_OPEN: Record<string, Action[]> = {
     alerts: [loadRunAlertsAction],
     audit_log: [readWorkspaceAuditAction],
     security: [getSecurityAction],
-    'workspace menu': [creditSoldAppsAction],
+    'workspace menu': [readAddonsAction],
 }
 
 // What a visitor can click on those places: each write answers that it went through.
 const WRITES: Record<string, Action[]> = {
     general: [updateWorkspaceAction, updatePublishPolicyAction],
+    'add-ons': [saveAddonAction, saveWorkspaceInboundMailAction],
     privacy: [saveAiDataAction],
     alerts: [saveRunAlertsAction],
     api_keys: [createApiKeyAction, revokeApiKeyAction],

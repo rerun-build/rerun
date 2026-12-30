@@ -35,8 +35,8 @@ export type KnowledgeBaseTab = (typeof KNOWLEDGE_BASE_TABS)[number]
 // workspace an organization bills, where it opens the organization's page.
 const SETTINGS_PAGES = [
     'general',
+    'addons',
     'privacy',
-    'email',
     'storage',
     'members',
     'roles',

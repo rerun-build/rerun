@@ -1,9 +1,10 @@
+import type { AddonSlug } from '@rerun/contracts'
 import { create } from 'zustand'
 import { settingsScopeOf, type SettingsPage, type SettingsScope } from '@/lib/settings/panels'
 
 // Where a page of Settings lands: a section further down the page (the ways to sign in, closing the
-// account), the phone editor of the sign-in methods.
-export type SettingsLanding = { section?: 'sign-in' | 'danger'; signInStart?: 'list' | 'phone' }
+// account), the phone editor of the sign-in methods, one of the add-ons.
+export type SettingsLanding = { section?: 'sign-in' | 'danger'; signInStart?: 'list' | 'phone'; addon?: AddonSlug | null }
 
 type SettingsState = {
     open: boolean
@@ -19,6 +20,8 @@ type SettingsState = {
     // `scope` only counts without a page: the list of that side on a phone.
     openSettings: (page?: SettingsPage | null, landing?: SettingsLanding, scope?: SettingsScope) => void
     setPage: (page: SettingsPage | null) => void
+    // The add-on open on the Add-ons page, kept here for the address to name it.
+    setAddon: (addon: AddonSlug | null) => void
     setOpen: (open: boolean) => void
 }
 
@@ -31,5 +34,6 @@ export const useSettingsStore = create<SettingsState>(set => ({
     openSettings: (page, landing, scope) =>
         set(state => ({ open: true, scope: page ? settingsScopeOf(page) : (scope ?? 'workspace'), page: page ?? null, landing: landing ?? {}, request: state.request + 1 })),
     setPage: page => set(state => ({ page, scope: page ? settingsScopeOf(page) : state.scope, landing: {} })),
+    setAddon: addon => set({ landing: { addon } }),
     setOpen: open => set(open ? { open } : { open: false, landing: {} }),
 }))

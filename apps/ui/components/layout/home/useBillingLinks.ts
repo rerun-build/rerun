@@ -12,6 +12,7 @@ import { useSettingsStore } from '@/stores/settings.store'
 import { useTemplateFlowStore } from '@/stores/template-flow.store'
 import { useSession } from '@/supabase/session/SessionProvider'
 import { usePaidAppsStore } from '@rerun/cloud/apps.client'
+import { appNeedsSlot } from '@rerun/contracts'
 import { useSearchParams } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 
@@ -40,7 +41,7 @@ export function useBillingLinks(machineCheckout: MachineCheckout) {
         if (!isAppSlug(slug) || loading) return
         const sessionId = searchParams.get(SLOTS_CHECKOUT_PARAM)
         clearSearchParams(PAID_APP_PARAM, SLOTS_CHECKOUT_PARAM)
-        void (sessionId ? settleSlotsCheckoutAction(slug, sessionId) : Promise.resolve()).finally(() => usePaidAppsStore.getState().openApp(slug))
+        void (sessionId && appNeedsSlot(slug) ? settleSlotsCheckoutAction(slug, sessionId) : Promise.resolve()).finally(() => usePaidAppsStore.getState().openApp(slug))
     }, [searchParams, loading])
 
     // Every end-of-access email links here: open billing straight away, once the account is known.

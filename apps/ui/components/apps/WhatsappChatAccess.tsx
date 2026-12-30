@@ -1,7 +1,7 @@
 'use client'
 
 import { useDialogPortalContainer } from '@rerun/ui/forms'
-import { AgentBuddy } from '@rerun/ui/iso-grid'
+import { CoworkerFace } from '@rerun/ui/inbox'
 import { messageDayLabel, messageTime } from '@rerun/i18n/format'
 import { useState, type ComponentType, type KeyboardEvent, type ReactNode } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
@@ -13,18 +13,29 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import { Switch } from '@/components/ui/switch'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 import { ChevronDownIcon, EyeIcon, EyeOffIcon, FileTextIcon, ImageIcon, MicIcon, PaperclipIcon, PlusIcon, TypeIcon, UsersIcon, XIcon, ZapIcon } from '@/lib/icons'
-import { MAX_KEYWORD_LENGTH, MESSAGE_TYPES, readsChat, type WhatsappChatAccess, type WhatsappMessageType } from '@/lib/apps/whatsapp/chat-access'
+import { MAX_KEYWORD_LENGTH, MESSAGE_TYPES, OPEN_ACCESS, readsChat, type WhatsappChatAccess, type WhatsappMessageType } from '@/lib/apps/whatsapp/chat-access'
 import type { WhatsappChat, WhatsappMessage } from '@/lib/apps/whatsapp/inbox'
 import { PANEL_CARD, PANEL_ROW_HOVER, PANEL_ROW_SEPARATOR } from '@/components/ui/panel-row'
 import { cn } from '@/lib/utils'
+import type { RoutingCoworker, SenderRoutingView } from '@/app/api/_services/sender-routes.service'
 import { AccountAvatar } from './PaidAppViews'
+import type { CoworkerReach } from './WhatsappRoutingScreen'
 
 export type WhatsappAccessProps = {
-    coworker: { id: string; name: string }
+    coworker: Pick<RoutingCoworker, 'address'>
     // null while the chats of the number load.
     chats: WhatsappChat[] | null
     access: WhatsappChatAccess
     onChange: (access: WhatsappChatAccess) => void
+}
+
+export function chatAccessOf(view: SenderRoutingView | null | undefined, agentId: string): WhatsappChatAccess {
+    return view?.access[agentId] ?? OPEN_ACCESS
+}
+
+export function reachOf(access: WhatsappChatAccess, chats: WhatsappChat[] | null): CoworkerReach | null {
+    if (!chats) return null
+    return { seen: chats.filter(chat => readsChat(access, chat.id)).length, total: chats.length, readOnly: access.readOnly }
 }
 
 const TYPE_ICONS: Record<WhatsappMessageType, ComponentType<{ className?: string }>> = { text: TypeIcon, voice: MicIcon, document: FileTextIcon, image: ImageIcon }
@@ -236,7 +247,7 @@ export function WhatsappAccessMirror({ coworker, chats, access, onChange }: What
                     chats && (
                         <span className="flex items-center gap-1">
                             <span className="flex items-center gap-2 text-xs text-muted-foreground tabular-nums" aria-label={t('seesOf', { count: seen, total: chats.length })}>
-                                <AgentBuddy agentId={coworker.id} size={24} mood={seen ? 'idle' : 'asleep'} alive facing="right" />
+                                <CoworkerFace agentId={coworker.address} size={24} mood={seen ? 'idle' : 'asleep'} alive />
                                 {seen}/{chats.length}
                             </span>
                             <AllChatsToggle access={access} onChange={onChange} />

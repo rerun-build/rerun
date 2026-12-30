@@ -46,6 +46,7 @@
               "agents/configure",
               "agents/skills",
               "agents/apps",
+              "agents/add-ons",
               "agents/slack",
               "agents/telegram",
               "agents/email",

@@ -13,6 +13,7 @@ const currentParam = () => new URL(window.location.href).searchParams.get(SETTIN
  * such an address opens it (`usePanelLinks`).
  */
 export function useSettingsUrl(open: boolean, page: SettingsPage | null, scope: SettingsScope) {
+    const addon = useSettingsStore(s => (s.page === 'addons' ? (s.landing.addon ?? null) : null))
     // Whether the entry on screen is the one opening added: leaving then goes back over it.
     const pushed = useRef(false)
 
@@ -20,8 +21,8 @@ export function useSettingsUrl(open: boolean, page: SettingsPage | null, scope: 
         const current = currentParam()
         if (open) {
             const value = settingsLinkValue(page, scope)
-            if (current === value) return
-            const href = withSettingsParam(window.location.href, value)
+            const href = withSettingsParam(window.location.href, value, addon)
+            if (href === `${window.location.pathname}${window.location.search}${window.location.hash}`) return
             if (current === null) {
                 window.history.pushState(null, '', href)
                 pushed.current = true
@@ -32,7 +33,7 @@ export function useSettingsUrl(open: boolean, page: SettingsPage | null, scope: 
         if (pushed.current) window.history.back()
         else window.history.replaceState(null, '', withSettingsParam(window.location.href, null))
         pushed.current = false
-    }, [open, page, scope])
+    }, [open, page, scope, addon])
 
     useEffect(() => {
         const onPop = () => {

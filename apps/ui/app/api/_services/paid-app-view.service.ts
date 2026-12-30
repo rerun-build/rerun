@@ -3,7 +3,6 @@ import 'server-only'
 import { paidAppFlag } from '@rerun/cloud/apps.server'
 import { agentAddress, type PaidAppConnectOutcome, type PaidAppLinkCode, type PaidAppView, type WhatsappRouting } from '@rerun/contracts'
 
-import { refuseManagedSession } from '@/app/api/_auth/managed-workspace'
 import type { WorkspaceContext } from '@/app/api/_auth/ownership'
 import { contextCan } from '@/app/api/_auth/permissions'
 import { AppActionError, getAppsOverview } from '@/app/api/_services/apps.service'
@@ -11,15 +10,13 @@ import type { SenderRoutingView } from '@/app/api/_services/sender-routes.servic
 import { getSlackWorkspace } from '@/app/api/_services/slack-apps.service'
 import { appInfo } from '@/lib/apps/catalog'
 import type { LinkupLinkCode } from '@/lib/apps/linkup/client'
-import { isOrganizationAppSlug, type AppSlug, type ConnectOutcome } from '@/lib/apps/types'
+import { type AppSlug, type ConnectOutcome } from '@/lib/apps/types'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMany } from '@/supabase/supabase-helpers'
 
 // A paid app moves money and logs into somebody's account: every call checks the app is open on this
 // server, whichever client makes it.
 export async function assertPaidAppOffered(slug: AppSlug): Promise<void> {
-    // A client workspace uses the apps its organization gives it accounts of, and never buys one.
-    if (!isOrganizationAppSlug(slug)) await refuseManagedSession()
     if (!(await paidAppFlag(slug))) throw new AppActionError('not_entitled', 'appNotAvailableYet', { app: appInfo(slug).name })
 }
 
@@ -71,5 +68,5 @@ export function newCodeView(link: LinkupLinkCode | null): { link: PaidAppLinkCod
 
 // Who answers on the number: what each coworker reads of it stays a setting of the web.
 export function whatsappRoutingView(view: SenderRoutingView): WhatsappRouting {
-    return { connectionId: view.connectionId, label: view.label, senders: view.senders, unlisted: view.unlisted, coworkers: view.coworkers }
+    return { connectionId: view.connectionId, label: view.label, senders: view.senders, unlisted: view.unlisted, coworkers: view.coworkers.map(({ id, name }) => ({ id, name })) }
 }

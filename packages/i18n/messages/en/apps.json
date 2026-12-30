@@ -1,13 +1,5 @@
 {
     "_context": {
-        "menu.title": "Row of the workspace menu that opens the paid apps (LinkedIn Pro, WhatsApp Pro, Slack Pro), bought one account at a time. Short, like a menu entry.",
-        "menu.heading": "Line at the top of the Add-ons submenu, above one row per paid app.",
-        "menu.connected": "Under a paid app's name in the Add-ons submenu: how many of its accounts are connected to the workspace.",
-        "menu.add": "Small button on each paid app's row of the Add-ons submenu: adds one more account of the app.",
-        "menu.hint.linkedin": "Under \"LinkedIn Pro\" when no account is connected: what the coworkers do with it. Very short (about 25 characters).",
-        "menu.hint.whatsapp": "Under \"WhatsApp Pro\" when no account is connected: the coworkers answer messages from the workspace's WhatsApp number. Very short (about 25 characters).",
-        "menu.hint.slack": "Under \"Slack Pro\" when no account is connected: the coworkers join the team's Slack. Very short (about 25 characters).",
-        "menu.hint.x": "Under \"X\" in the Add-ons submenu: the coworkers post on X, each post paid from the Rerun credit. Very short (about 25 characters).",
         "linkedToRerun": "Accessible label of a picture of the app's logo linked to Rerun's. {provider} is the app's brand (LinkedIn, WhatsApp).",
         "slots.footer": "Footer of the list of accounts. {description} is one of the slots.* sentences, starting lower case.",
         "slots.subscriberTrial": "Starts lower case: it follows a comma in slots.footer.",
@@ -24,32 +16,13 @@
         "whatsapp.link.onPhone": "{phone} is the phone number being linked.",
         "slotPrice.monthly": "A price per month: one account slot, or the plan itself. {price} is already formatted (\"$9\").",
         "offer.workspaceTrial.detail": "{planPrice} is the price of the Pro plan with its period (\"$29/mo\"), {price} the price of one slot (\"$9/mo\"): the slot is billed on top of the plan once the trial ends.",
-        "offer.perCoworker.workspaceTrial": "{planPrice} is the price of the Pro plan with its period (\"$29/mo\"), {price} the price of one slot (\"$9/mo\"): the slot is billed on top of the plan once the trial ends.",
         "connectHint.workspaceTrial": "{planPrice} is the price of the Pro plan with its period (\"$29/mo\"), {price} the price of one slot (\"$9/mo\"): the slot is billed on top of the plan once the trial ends.",
         "connectHint.lifetimeTrial": "A lifetime workspace during the trial of its slots subscription: it has no Pro plan, so none is named. {price} is the price of one slot with its period (\"$9/mo\").",
-        "managed.slots": "End of the sentence \"2 of 3 slots used, given by {organization}\". {organization} is the agency that runs the client workspace and gives it its WhatsApp/LinkedIn accounts and its Slack slots.",
+        "managed.slots": "End of the sentence \"2 of 3 slots used, given by {organization}\". {organization} is the agency that runs the client workspace and gives it its WhatsApp/LinkedIn accounts.",
         "managed.askMore": "{organization} is the agency (white-label partner) that runs this workspace: only it can add a paid app account.",
-        "managed.askMoreCoworker": "{organization} is the agency (white-label partner) that runs this workspace: only it can add a Slack Pro slot, which lets one more coworker join the workspace's Slack.",
-        "managed.disconnectDescriptionCoworker": "Confirmation shown before taking an AI coworker out of the client's Slack, in a workspace an agency runs. The Slack Pro slot it held stays given by the agency, free for another coworker.",
-        "menu.signedOut": "Under a paid app in the workspace menu's Add-ons: how many of its accounts the provider signed out, to reconnect",
-        "menu.hint.telegram": "Under \"Telegram Pro\" when no account is connected: each coworker answers from its own Telegram bot. Very short (about 25 characters).",
-        "managed.askMoreTelegram": "{organization} is the agency (white-label partner) that runs this workspace: only it can add a Telegram Pro slot, which gives one more coworker its own Telegram bot.",
-        "managed.disconnectDescriptionTelegram": "Confirmation shown before taking an AI coworker off Telegram, in a workspace an agency runs: its bot stops answering. The Telegram Pro slot it held stays given by the agency.",
-        "accounts.summary.telegramIn": "Under a coworker's name in the Telegram Pro list: {username} is its bot's Telegram username (without @), {count} how many Telegram chats the bot is in."
-    },
-    "menu": {
-        "title": "Add-ons",
-        "heading": "Your coworkers can use these apps",
-        "connected": "{count, plural, other {# connected}}",
-        "signedOut": "{count, plural, other {# signed out}}",
-        "add": "Add",
-        "hint": {
-            "linkedin": "Prospect from LinkedIn",
-            "whatsapp": "Answer on WhatsApp",
-            "slack": "Join your Slack",
-            "telegram": "Talk on Telegram",
-            "x": "Post on X, paid per post"
-        }
+        "accounts.summary.telegramIn": "Under a coworker's name in the Telegram list: {username} is its bot's Telegram username (without @), {count} how many Telegram chats the bot is in.",
+        "accounts.disconnectDescriptionSlack": "Confirmation shown before taking an AI coworker out of the customer's Slack.",
+        "accounts.disconnectDescriptionTelegram": "Confirmation shown before taking an AI coworker off Telegram."
     },
     "linkedToRerun": "{provider} linked to {brand}",
     "slotPrice": {
@@ -96,12 +69,6 @@
         },
         "lifetimeSlot": {
             "detail": "Billed monthly, apart from your lifetime plan"
-        },
-        "perCoworker": {
-            "subscriberTrial": "Then {price} per coworker, billed with your plan",
-            "workspaceTrial": "Then {price} per coworker, on top of your Pro plan ({planPrice})",
-            "lifetimeTrial": "Then {price} per coworker, billed monthly",
-            "buySlot": "{price} per coworker"
         }
     },
     "connectHint": {
@@ -175,9 +142,7 @@
         "freeSlotHint": {
             "subscriberTrial": "Connect an account, free for {days} days",
             "workspaceTrial": "Connect an account, $0 during your trial",
-            "default": "Connect a {provider} account to fill it",
-            "slack": "Add a coworker to Slack to fill it",
-            "telegram": "Add a coworker to Telegram to fill it"
+            "default": "Connect a {provider} account to fill it"
         },
         "addAnother": "Add another account",
         "addAnotherCoworker": "Add another coworker",
@@ -217,7 +182,9 @@
         "giveBack": "Give back",
         "giveBackTitle": "Give back this {provider} slot?",
         "giveBackDescription": "It is no longer billed from your next renewal, and stays usable until then.",
-        "openBot": "Open @{username} in Telegram"
+        "openBot": "Open @{username} in Telegram",
+        "disconnectDescriptionSlack": "It leaves your Slack right away.",
+        "disconnectDescriptionTelegram": "Its bot stops answering right away."
     },
     "success": {
         "connectedIcon": "{provider} connected",
@@ -303,13 +270,7 @@
         "slots": "given by {organization}",
         "given": "Given by {organization}",
         "full": "Every account is in use",
-        "fullCoworkers": "Every Slack slot is in use",
         "askMore": "Ask {organization} to add an account",
-        "askMoreCoworker": "Ask {organization} for another Slack slot",
-        "disconnectDescription": "Its coworkers lose their {provider} tools right away. Its place stays free for another account.",
-        "disconnectDescriptionCoworker": "It leaves your Slack right away. Its slot stays free for another coworker.",
-        "fullTelegram": "Every Telegram slot is in use",
-        "askMoreTelegram": "Ask {organization} for another Telegram slot",
-        "disconnectDescriptionTelegram": "Its bot stops answering right away. Its slot stays free for another coworker."
+        "disconnectDescription": "Its coworkers lose their {provider} tools right away. Its place stays free for another account."
     }
 }

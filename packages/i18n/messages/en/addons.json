@@ -1,0 +1,131 @@
+{
+    "_context": {
+        "summary.both": "One line under an add-on's name: what it runs on, then who uses it. Example: 1 account · 3 coworkers.",
+        "wake.title": "Title of the block that lists the events (a message, a mention) that wake a coworker up and start its work.",
+        "cost.monthly.account": "Price of an add-on, very short. {price} is like $9.",
+        "machineOff": "Shown in place of an add-on's settings when the workspace's machine (the server its AI coworkers run on) did not answer.",
+        "wake.mailOff": "Why the checkbox that lets an email wake a coworker is greyed: the switch 'Receive emails' is off for the whole workspace.",
+        "wake.unreached": "Under a coworker's name in the Meetings add-on: its own email address is switched off, and a meeting invitation comes by mail.",
+        "rules.whoAnswersValue": "Who answers the people writing to a shared WhatsApp number. 'sender' is a person listed by phone number, each with their own coworker; then who answers anyone else: every coworker of the number, nobody, or one coworker called {name}.",
+        "rules.chatsValue": "{count} is the number of AI coworkers that may read only some of the chats of the WhatsApp number.",
+        "rules.noPlace": "The coworker answers in no channel or group.",
+        "rules.callsAtOnceValue": "How many video calls the coworkers may join at the same time, for the size of the workspace's machine (its server).",
+        "empty": "Title of the add-ons page when the organization running the workspace opened none of them to it.",
+        "triggers.instructions": "Row that opens what an AI coworker is told to do when an event of the add-on (a message, an email) wakes it."
+    },
+    "title": "Add-ons",
+    "empty": "No add-on available",
+    "name": {
+        "linkedin": "LinkedIn Pro",
+        "whatsapp": "WhatsApp Pro",
+        "email": "Email",
+        "meetings": "Meetings",
+        "slack": "Slack",
+        "telegram": "Telegram",
+        "x": "X"
+    },
+    "pitch": {
+        "linkedin": "Prospect from LinkedIn",
+        "whatsapp": "Answer on WhatsApp",
+        "email": "An address for each coworker",
+        "meetings": "Coworkers join your calls",
+        "slack": "Coworkers join your Slack",
+        "telegram": "A Telegram bot for each coworker",
+        "x": "Post on X"
+    },
+    "summary": {
+        "both": "{what} · {who}",
+        "accounts": "{count, plural, one {# account} other {# accounts}}",
+        "numbers": "{count, plural, one {# number} other {# numbers}}",
+        "coworkers": "{count, plural, =0 {no coworker} one {# coworker} other {# coworkers}}",
+        "everyCoworker": "all coworkers",
+        "signedOut": "{count, plural, one {# signed out} other {# signed out}}"
+    },
+    "cost": {
+        "title": "Cost",
+        "free": "Free",
+        "included": "Included",
+        "credits": "Credits per use",
+        "monthly": {
+            "account": "{price}/mo per account",
+            "number": "{price}/mo per number"
+        },
+        "credit": "{credits, plural, one {# credit} other {# credits}}",
+        "rates": {
+            "post": "Post",
+            "postWithLink": "Post with a link",
+            "dm": "Send a DM",
+            "dmRead": "Read a DM",
+            "postRead": "Read a post",
+            "userRead": "Read a profile"
+        }
+    },
+    "connect": "Connect",
+    "connection": {
+        "title": "Connection",
+        "add": "Add",
+        "connected": "Connected",
+        "signedOut": "Signed out",
+        "paused": "Paused",
+        "connecting": "Connecting",
+        "reconnect": "Reconnect",
+        "disconnect": "Disconnect",
+        "openInVault": "Open in the Vault",
+        "options": "Options of {name}"
+    },
+    "coworkers": {
+        "title": "Coworkers"
+    },
+    "wake": {
+        "title": "Wakes up on",
+        "label": "{event} wakes up {name}",
+        "mailOff": "Receive emails is off",
+        "unreached": "Its email address is off",
+        "events": {
+            "message": "New message",
+            "invitationReceived": "Invitation received",
+            "invitationAccepted": "Invitation accepted",
+            "mail": "New email",
+            "meetingInvite": "Meeting invitation",
+            "dm": "Direct message",
+            "mention": "Mention",
+            "thread": "Reply in its thread",
+            "reply": "Reply to it",
+            "command": "Command"
+        }
+    },
+    "rules": {
+        "title": "Rules",
+        "askBeforePosting": "Ask before posting",
+        "receivesMail": "Receive emails",
+        "whoAnswers": "Who answers",
+        "chats": "Chats it can read",
+        "callsAtOnce": "Calls at once",
+        "callsAtOnceValue": "{calls} on a {machine, select, small {small} medium {medium} large {large} other {{machine}}} machine",
+        "channels": "Channels",
+        "groups": "Groups",
+        "everyPlace": "All",
+        "whoCanWrite": "Who can write",
+        "mail": {
+            "open": "Open",
+            "strict": "Strict"
+        },
+        "whoAnswersValue": "{senders, plural, =0 {{others, select, everyone {All its coworkers} nobody {Nobody} other {{name}}}} one {# sender, then {others, select, everyone {all its coworkers} nobody {nobody} other {{name}}}} other {# senders, then {others, select, everyone {all its coworkers} nobody {nobody} other {{name}}}}}",
+        "chatsValue": "{count, plural, =0 {All} one {Limited for # coworker} other {Limited for # coworkers}}",
+        "noPlace": "None"
+    },
+    "triggers": {
+        "addons": "Add-ons",
+        "webhooks": "Webhooks",
+        "new": "New",
+        "newWebhook": "Webhook",
+        "newAddon": "Add-on event",
+        "instructions": "Instructions",
+        "none": "Off",
+        "settings": "{name} settings"
+    },
+    "machineOff": "The machine is not answering",
+    "steps": {
+        "domain": "Email domain"
+    }
+}

@@ -2,16 +2,16 @@
 
 import type { CountryCode } from 'libphonenumber-js/min'
 import type { AppConnectionView, AppsOverview } from '@/lib/apps/types'
-import type { SenderRoute, SenderRoutingView, UnlistedRoute } from '@/app/api/_services/sender-routes.service'
+import type { RoutingCoworker, SenderRoute, SenderRoutingView, UnlistedRoute } from '@/app/api/_services/sender-routes.service'
 import { SuccessScreen, connectHint } from '@/components/apps/PaidAppViews'
-import { WhatsappAccessMirror } from '@/components/apps/WhatsappChatAccess'
-import { RoutingError, WhatsappRoutingScreen, type CoworkerReach, type NewSender } from '@/components/apps/WhatsappRoutingScreen'
+import { WhatsappAccessMirror, chatAccessOf, reachOf } from '@/components/apps/WhatsappChatAccess'
+import { RoutingError, WhatsappRoutingScreen, type NewSender } from '@/components/apps/WhatsappRoutingScreen'
 import { WHATSAPP_PRESENTATION, WhatsappConnectScreen, WhatsappLinkScreen, type WhatsappConnectInput, type WhatsappLinkMethod } from '@/components/apps/WhatsappProViews'
 import { PaidAppAccountsStep, PaidAppDialogFrame, isPaidAppIntro } from '@/components/dialogs/PaidAppDialogFrame'
 import { PanelScroller } from '@/components/ui/panel-list'
 import { useTranslations } from 'next-intl'
 import type { LinkupLinkCode } from '@/lib/apps/linkup/client'
-import { OPEN_ACCESS, readsChat, type WhatsappChatAccess } from '@/lib/apps/whatsapp/chat-access'
+import type { WhatsappChatAccess } from '@/lib/apps/whatsapp/chat-access'
 import type { WhatsappChat } from '@/lib/apps/whatsapp/inbox'
 
 export type WhatsappProScreen =
@@ -59,16 +59,7 @@ type ChatAccessProps = {
     onChange: (agentId: string, access: WhatsappChatAccess) => void
 }
 
-function accessOf(view: SenderRoutingView | null | undefined, agentId: string): WhatsappChatAccess {
-    return view?.access[agentId] ?? OPEN_ACCESS
-}
-
-function reachOf(access: WhatsappChatAccess, chats: WhatsappChat[] | null): CoworkerReach | null {
-    if (!chats) return null
-    return { seen: chats.filter(chat => readsChat(access, chat.id)).length, total: chats.length, readOnly: access.readOnly }
-}
-
-export type SenderRoutingProps = {
+type SenderRoutingProps = {
     view: SenderRoutingView | null
     onOpen: (connection: AppConnectionView) => void
     onAdd: (sender: NewSender) => Promise<boolean>
@@ -87,11 +78,11 @@ function nameInLabel(label: string | null): string {
     return label?.replace(/(?<!\s)\s*\(\+\d{7,15}\)$/, '') || label || 'WhatsApp'
 }
 
-function coworkerName(view: SenderRoutingView | null | undefined, agentId: string): string {
-    return view?.coworkers.find(coworker => coworker.id === agentId)?.name ?? ''
+function coworkerOf(view: SenderRoutingView | null | undefined, agentId: string): RoutingCoworker {
+    return view?.coworkers.find(coworker => coworker.id === agentId) ?? { id: agentId, address: agentId, name: '' }
 }
 
-type AccessScreenProps = { chats: WhatsappChat[] | null; access: WhatsappChatAccess; error: string | null; onChange: (access: WhatsappChatAccess) => void; coworker: { id: string; name: string } }
+type AccessScreenProps = { chats: WhatsappChat[] | null; access: WhatsappChatAccess; error: string | null; onChange: (access: WhatsappChatAccess) => void; coworker: RoutingCoworker }
 
 function AccessScreen({ chats, access, error, onChange, coworker }: AccessScreenProps) {
     return (
@@ -117,7 +108,7 @@ export function WhatsappProDialogView(props: WhatsappProDialogViewProps) {
               : screen.kind === 'routing'
                 ? { title: t('routing.title'), description: t('routing.description', { account: nameInLabel(screen.label) }), onBack: props.onBack, backLabel: 'WhatsApp Pro' }
                 : screen.kind === 'access'
-                  ? { title: coworkerName(routingView, screen.agentId), description: nameInLabel(screen.label), onBack: props.onBack, backLabel: t('routing.title') }
+                  ? { title: coworkerOf(routingView, screen.agentId).name, description: nameInLabel(screen.label), onBack: props.onBack, backLabel: t('routing.title') }
                   : screen.kind === 'accounts' && !intro
                 ? { title: 'WhatsApp Pro', description: t('description') }
                 : null
@@ -171,16 +162,16 @@ export function WhatsappProDialogView(props: WhatsappProDialogViewProps) {
                     onRouteAgent={props.senderRouting.onRouteAgent}
                     onRemove={props.senderRouting.onRemove}
                     onUnlisted={props.senderRouting.onUnlisted}
-                    coworkerAccess={chatAccess && { reachOf: agentId => reachOf(accessOf(routingView, agentId), chatAccess.chats), onOpen: chatAccess.onOpen }}
+                    coworkerAccess={chatAccess && { reachOf: agentId => reachOf(chatAccessOf(routingView, agentId), chatAccess.chats), onOpen: chatAccess.onOpen }}
                 />
             )}
             {screen.kind === 'access' && chatAccess && (
                 <AccessScreen
                     chats={chatAccess.chats}
-                    access={accessOf(routingView, screen.agentId)}
+                    access={chatAccessOf(routingView, screen.agentId)}
                     error={error}
                     onChange={access => chatAccess.onChange(screen.agentId, access)}
-                    coworker={{ id: screen.agentId, name: coworkerName(routingView, screen.agentId) }}
+                    coworker={coworkerOf(routingView, screen.agentId)}
                 />
             )}
             {screen.kind === 'success' && <SuccessScreen slug="whatsapp" label={screen.label} onDone={props.onDone} />}

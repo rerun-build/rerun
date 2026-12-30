@@ -6,12 +6,10 @@ import { BrandWordmark } from '@/components/brand/BrandWordmark'
 import { useWorkspaceManager } from '@/components/brand/useWorkspaceManager'
 import { useWorkspaceFeatures } from '@/components/workspace/workspace-features'
 import { UpgradePill } from '@rerun/cloud/billing.client'
-import { usePaidAppsStore } from '@rerun/cloud/apps.client'
-import { useEnabledPaidApps } from '@/components/layout/FeatureFlagsProvider'
 import { HelpButton } from '@/components/layout/HelpButton'
 import { useNudgeMobileApp } from '@/components/mobile-app/MobileAppNudge'
 import { HIDDEN_WHEN_EMPTY, RAISED } from '@/components/layout/workspace-menu/menu-surface'
-import { WorkspaceMenuApps } from '@/components/layout/workspace-menu/WorkspaceMenuApps'
+import { WorkspaceMenuAddons } from '@/components/layout/workspace-menu/WorkspaceMenuAddons'
 import { WorkspaceMenuDeveloper } from '@/components/layout/workspace-menu/WorkspaceMenuDeveloper'
 import { WorkspaceMenuDialogs } from '@/components/layout/workspace-menu/WorkspaceMenuDialogs'
 import { WorkspaceMenuDiscover } from '@/components/layout/workspace-menu/WorkspaceMenuDiscover'
@@ -50,8 +48,6 @@ export function WorkspaceSwitcher({ placement = 'corner', accountAtFoot = false 
     const tManaged = useTranslations('managed.paused')
     const t = useTranslations('layout.workspaceMenu')
     const { workspace, workspaces, signOut } = useSession()
-    const paidApps = useEnabledPaidApps()
-    const openApp = usePaidAppsStore(s => s.openApp)
     const [serversOpen, setServersOpen] = useState(false)
     const [createOpen, setCreateOpen] = useState(false)
     const refreshBrainProposals = useBrainStore(s => s.refreshProposalCount)
@@ -129,7 +125,7 @@ export function WorkspaceSwitcher({ placement = 'corner', accountAtFoot = false 
                         needsPlanReason={needsPlanReason}
                         brainProposals={brainProposals}
                         servers={<WorkspaceMenuDeveloper onOpenServers={() => setServersOpen(true)} />}
-                        addOns={<WorkspaceMenuApps apps={paidApps} needsPlan={needsPlan} onOpen={(slug, reconnectId) => openApp(slug, reconnectId ? { reconnectId } : { intro: true })} />}
+                        addOns={<WorkspaceMenuAddons workspaceId={workspace.id} needsPlan={needsPlan} needsPlanReason={needsPlanReason} />}
                     />
                     <WorkspaceMenuDiscover canRefer={canRefer} offerWhiteLabel={!managed} nudgeMobileApp={nudgeMobileApp} />
                 </div>
@@ -198,7 +194,6 @@ export function WorkspaceSwitcher({ placement = 'corner', accountAtFoot = false 
                 features={features}
                 workspaceName={name}
                 activeIcon={activeIcon}
-                paidApps={paidApps}
                 createOpen={createOpen}
                 onCreateOpenChange={setCreateOpen}
                 serversOpen={serversOpen}

@@ -459,9 +459,9 @@
                 "label": "This computer",
                 "description": "What coworkers may use on the machine you are on"
             },
-            "email": {
-                "label": "Email",
-                "description": "Your coworkers' addresses."
+            "addons": {
+                "label": "Add-ons",
+                "description": "The accounts, numbers and addresses your coworkers work from"
             }
         },
         "signOut": "Sign out",

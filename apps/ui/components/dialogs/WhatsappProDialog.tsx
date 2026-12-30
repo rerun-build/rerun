@@ -1,32 +1,22 @@
 'use client'
 
 import { useErrorText } from '@/hooks/useErrorText'
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import {
-    addSenderRouteAction,
     cancelAppConnectAction,
     connectWhatsappAction,
     disconnectAppConnectionAction,
     getAppsOverviewAction,
-    getSenderRoutingAction,
-    getWhatsappChatsAction,
-    removeSenderRouteAction,
-    setChatAccessAction,
-    setSenderRouteAgentAction,
-    setUnlistedRouteAction,
     submitAppCheckpointAction,
 } from '@/app/api/_actions/apps.actions'
 import type { AppConnectionView, AppsOverview, ConnectOutcome } from '@/lib/apps/types'
-import type { SenderRoute, SenderRoutingView, UnlistedRoute } from '@/app/api/_services/sender-routes.service'
-import type { NewSender } from '@/components/apps/WhatsappRoutingScreen'
 import type { WhatsappConnectInput, WhatsappLinkMethod } from '@/components/apps/WhatsappProViews'
 import { WhatsappProDialogView, type WhatsappProScreen } from '@/components/dialogs/WhatsappProDialogView'
-import { readsChat, type WhatsappChatAccess } from '@/lib/apps/whatsapp/chat-access'
-import type { WhatsappChat } from '@/lib/apps/whatsapp/inbox'
 import { countryFromLocale } from '@/lib/phone/normalize'
 import { usePaidAppsStore } from '@/stores/paid-apps.store'
 import { usePaidAppPoll } from '@/components/apps/usePaidAppPoll'
 import { usePaidAppSlots } from '@/components/apps/usePaidAppSlots'
+import { useWhatsappRouting } from '@/components/apps/useWhatsappRouting'
 
 const SLUG = 'whatsapp'
 const ACCOUNTS: WhatsappProScreen = { kind: 'accounts' }
@@ -34,7 +24,6 @@ const POLL_MS = 3_000
 const DEFAULT_CODE_LIFETIME_S = 180
 
 type CheckpointResult = Awaited<ReturnType<typeof submitAppCheckpointAction>>
-type RoutingResult = Awaited<ReturnType<typeof getSenderRoutingAction>>
 type LinkRequest = WhatsappConnectInput & { reconnect: { id: string; label: string | null } | null }
 
 // On a phone the QR code would be on the very screen that has to scan it.
@@ -55,14 +44,7 @@ export function WhatsappProDialog() {
     const [screen, setScreen] = useState<WhatsappProScreen>(ACCOUNTS)
     const [pending, setPending] = useState<string | null>(null)
     const [error, setError] = useState<string | null>(null)
-    const [routing, setRouting] = useState<SenderRoutingView | null>(null)
-    const [chats, setChats] = useState<WhatsappChat[] | null>(null)
-    const [accessDrafts, setAccessDrafts] = useState<Record<string, WhatsappChatAccess>>({})
-    // The last access sent for each coworker, read when an answer lands, and the saves one after
-    // the other, so the database ends on the last click.
-    const lastSentAccess = useRef<Record<string, WhatsappChatAccess>>({})
-    const accessSaves = useRef<Promise<unknown>>(Promise.resolve())
-    const shownRouting = useMemo(() => (routing && Object.keys(accessDrafts).length ? { ...routing, access: { ...routing.access, ...accessDrafts } } : routing), [routing, accessDrafts])
+    const routing = useWhatsappRouting({ setPending, setError })
     const [defaultMethod, setDefaultMethod] = useState<WhatsappLinkMethod>('qr')
     const [defaultCountry] = useState(() => countryFromLocale(typeof navigator === 'undefined' ? undefined : navigator.language))
     // What the link screen was opened with, to ask for a new code or switch method with the same.
@@ -151,10 +133,7 @@ export function WhatsappProDialog() {
         abandonLink()
         closeApp()
         setOverview(null)
-        setRouting(null)
-        setChats(null)
-        setAccessDrafts({})
-        lastSentAccess.current = {}
+        routing.reset()
         setError(null)
         setScreen(ACCOUNTS)
         lastRequest.current = null
@@ -211,79 +190,13 @@ export function WhatsappProDialog() {
         setScreen(ACCOUNTS)
     }
 
-    const loadChats = async (connectionId: string) => {
-        const result = await getWhatsappChatsAction(connectionId)
-        if (result.ok) return setChats(result.value)
-        setChats([])
-        setError(errorText(result))
-    }
-
-    const openRouting = async (connection: AppConnectionView) => {
-        setError(null)
-        setRouting(null)
-        setChats(null)
+    const openRouting = (connection: AppConnectionView) => {
         setScreen({ kind: 'routing', connectionId: connection.id, label: connection.label })
-        void loadChats(connection.id)
-        const result = await getSenderRoutingAction(connection.id)
-        if (result.ok) setRouting(result.value)
-        else setError(errorText(result))
+        void routing.open(connection.id)
     }
 
     const openAccess = (agentId: string) => {
         if (screen.kind === 'routing') setScreen({ kind: 'access', connectionId: screen.connectionId, label: screen.label, agentId })
-    }
-
-    // Every click sends the whole access: the latest one stays shown until its own answer, so the
-    // answer of an earlier click never takes a later one back. A chat no coworker read came without
-    // its last words: shown to one now, they are fetched.
-    const changeAccess = async (agentId: string, access: WhatsappChatAccess) => {
-        if (screen.kind !== 'access') return
-        const { connectionId } = screen
-        setError(null)
-        lastSentAccess.current[agentId] = access
-        setAccessDrafts(current => ({ ...current, [agentId]: access }))
-        const save = accessSaves.current.then(() => setChatAccessAction(connectionId, agentId, access))
-        accessSaves.current = save.catch(() => null)
-        const result = await save
-        if (lastSentAccess.current[agentId] !== access) return
-        delete lastSentAccess.current[agentId]
-        setAccessDrafts(current => Object.fromEntries(Object.entries(current).filter(([id]) => id !== agentId)))
-        if (!result.ok) {
-            setError(errorText(result))
-            const fresh = await getSenderRoutingAction(connectionId)
-            if (fresh.ok) setRouting(fresh.value)
-            return
-        }
-        setRouting(result.value)
-        if (chats?.some(chat => chat.last?.masked && readsChat(access, chat.id))) void loadChats(connectionId)
-    }
-
-    // Shown as picked straight away, then as the server saved it, or back as it was.
-    const saveRouting = async (key: string, optimistic: ((current: SenderRoutingView) => SenderRoutingView) | null, call: () => Promise<RoutingResult>): Promise<boolean> => {
-        const before = routing
-        setPending(key)
-        setError(null)
-        if (optimistic) setRouting(current => (current ? optimistic(current) : current))
-        const result = await call()
-        setPending(null)
-        if (result.ok) {
-            setRouting(result.value)
-            return true
-        }
-        setRouting(before)
-        setError(errorText(result))
-        return false
-    }
-
-    const addSender = (sender: NewSender) => (screen.kind === 'routing' ? saveRouting('add', null, () => addSenderRouteAction(screen.connectionId, sender)) : Promise.resolve(false))
-
-    const routeAgent = (route: SenderRoute, agentId: string) =>
-        void saveRouting(route.id, current => ({ ...current, senders: current.senders.map(other => (other.id === route.id ? { ...other, agentId } : other)) }), () => setSenderRouteAgentAction(route.id, agentId))
-
-    const removeSender = (route: SenderRoute) => void saveRouting(route.id, current => ({ ...current, senders: current.senders.filter(other => other.id !== route.id) }), () => removeSenderRouteAction(route.id))
-
-    const chooseUnlisted = (unlisted: UnlistedRoute) => {
-        if (screen.kind === 'routing') void saveRouting('unlisted', current => ({ ...current, unlisted }), () => setUnlistedRouteAction(screen.connectionId, unlisted))
     }
 
     const disconnect = async (connection: AppConnectionView) => {
@@ -325,8 +238,8 @@ export function WhatsappProDialog() {
             onNewCode={newCode}
             onSwitchMethod={switchMethod}
             onDone={() => setScreen(ACCOUNTS)}
-            senderRouting={{ view: shownRouting, onOpen: connection => void openRouting(connection), onAdd: addSender, onRouteAgent: routeAgent, onRemove: removeSender, onUnlisted: chooseUnlisted }}
-            chatAccess={{ chats, onOpen: openAccess, onChange: (agentId, access) => void changeAccess(agentId, access) }}
+            senderRouting={{ view: routing.view, onOpen: openRouting, onAdd: routing.addSender, onRouteAgent: routing.routeAgent, onRemove: routing.removeSender, onUnlisted: routing.chooseUnlisted }}
+            chatAccess={{ chats: routing.chats, onOpen: openAccess, onChange: routing.changeAccess }}
         />
     )
 }

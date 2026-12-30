@@ -33,7 +33,6 @@ const EE_IMPORTERS = [
   'app/api/_services/notification.service.routine-push.test.ts',
   'app/api/_services/run-alert.service.test.ts',
   'app/api/_services/services.service.ts',
-  'app/api/_services/slack-apps.service.ts',
   'app/api/_services/user-provisioning.service.ts',
   'app/api/_services/workspace-deletion.service.test.ts',
   'app/api/_services/workspace-deletion.service.ts',

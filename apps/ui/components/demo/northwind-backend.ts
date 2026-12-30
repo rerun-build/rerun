@@ -16,6 +16,7 @@ import type { SessionSnapshot, TranscriptTail } from '@/lib/chat/session-snapsho
 import { answering, unanswered, type DemoBackend, type DemoRow } from '@/lib/demo/backend'
 import { randomUuid } from '@/lib/random-uuid'
 
+import { ADDON_ACTIONS } from './northwind-addons'
 import { CARD_ACTIONS } from './northwind-card'
 import { SETTINGS_ACTIONS, SETTINGS_ROUTES } from './northwind-settings'
 import { AGENTS, conversationOf, FOREMAN_GENERAL_ID, FOREMAN_ID, FOREMAN_ROW, FOREMAN_SESSIONS, GENERALS, SESSIONS, SPACE_IDS, SPACES, sessionsOf, type DemoMessage } from './northwind'
@@ -291,6 +292,7 @@ export const NORTHWIND_BACKEND: DemoBackend = {
         answering(loadCheckinPointsAction, () => []),
         answering(listSkillProposalsAction, () => []),
         answering(refreshAiConnectionsAction, () => AI_CONNECTIONS),
+        ...ADDON_ACTIONS,
         ...CARD_ACTIONS,
         ...SETTINGS_ACTIONS,
     ],

@@ -110,8 +110,8 @@ describe('WhatsApp Pro dialog', () => {
         unlisted: { kind: 'everyone' },
         access: {},
         coworkers: [
-            { id: 'a-chief', name: 'Chief of Staff' },
-            { id: 'a-sales', name: 'Sales' },
+            { id: 'a-chief', address: 'foreman', name: 'Chief of Staff' },
+            { id: 'a-sales', address: 'a-sales', name: 'Sales' },
         ],
     }
 
@@ -180,7 +180,7 @@ describe('WhatsApp Pro, what a coworker reads', () => {
         { id: 'site@g.us', name: 'Chantier Lyon', kind: 'group' as const },
         { id: 'family@g.us', name: 'Famille', kind: 'group' as const },
     ]
-    const ACCESS_VIEW: SenderRoutingProps['view'] = { connectionId: 'c1', label: 'Le Comptoir', senders: [], unlisted: { kind: 'everyone' }, access: {}, coworkers: [{ id: 'a-front', name: 'Reception' }] }
+    const ACCESS_VIEW: SenderRoutingProps['view'] = { connectionId: 'c1', label: 'Le Comptoir', senders: [], unlisted: { kind: 'everyone' }, access: {}, coworkers: [{ id: 'a-front', address: 'a-front', name: 'Reception' }] }
 
     const showAccess = (access: Record<string, unknown>, onChange: (agentId: string, access: unknown) => void) =>
         act(() =>
@@ -301,29 +301,6 @@ describe('A paid app during the workspace trial', () => {
         expect(text()).toContain('Then $9/mo per account, on top of your Pro plan ($29/mo)')
     })
 
-    it('prices Slack Pro per coworker, on top of the plan', async () => {
-        const { SlackProDialogView } = await import('./SlackProDialogView')
-        act(() =>
-            root.render(
-                <SlackProDialogView
-                    open
-                    {...handlers}
-                    overview={{ ...trial('slack'), slotPriceCents: 300 }}
-                    teamName="Acme"
-                    tokenReady
-                    candidates={[]}
-                    screen={{ kind: 'accounts' }}
-                    pending={null}
-                    error={null}
-                    onRenewToken={noop}
-                    onSubmitToken={noop}
-                    onPick={noop}
-                />
-            )
-        )
-        expect(text()).toContain('Then $3/mo per coworker, on top of your Pro plan ($29/mo)')
-    })
-
     // A lifetime workspace on the trial of its slots subscription reads the same allowance, with no Pro plan.
     describe('of a lifetime workspace', () => {
         const lifetimeTrial = (slug: AppsOverview['slug']): AppsOverview => ({ ...trial(slug), lifetime: true })
@@ -345,30 +322,6 @@ describe('A paid app during the workspace trial', () => {
             expect(text()).toContain('$0 during your trial, then $9/mo')
             expect(text()).not.toContain('Pro plan')
         })
-
-        it('prices Slack Pro per coworker, billed monthly', async () => {
-            const { SlackProDialogView } = await import('./SlackProDialogView')
-            act(() =>
-                root.render(
-                    <SlackProDialogView
-                        open
-                        {...handlers}
-                        overview={{ ...lifetimeTrial('slack'), slotPriceCents: 300 }}
-                        teamName="Acme"
-                        tokenReady
-                        candidates={[]}
-                        screen={{ kind: 'accounts' }}
-                        pending={null}
-                        error={null}
-                        onRenewToken={noop}
-                        onSubmitToken={noop}
-                        onPick={noop}
-                    />
-                )
-            )
-            expect(text()).toContain('Then $3/mo per coworker, billed monthly')
-            expect(text()).not.toContain('Pro plan')
-        })
     })
 
     it('keeps the price of a paid workspace as it was', () => {
@@ -378,17 +331,17 @@ describe('A paid app during the workspace trial', () => {
     })
 })
 
-describe('Slack Pro dialog', () => {
-    // A client workspace of an agency takes a coworker out of its Slack: the slot frees for a coworker.
-    it('tells the client of an agency the slot stays free for another coworker', async () => {
+describe('Slack dialog', () => {
+    const connection = { id: 'c1', label: 'Léa', status: 'connected' as const, pauseReason: null, pausedUntil: null, createdAt: '2026-12-01T00:00:00Z', agents: [{ id: 'agent-1', name: 'Léa' }] }
+
+    async function showSlack(shown: AppsOverview) {
         const { SlackProDialogView } = await import('./SlackProDialogView')
-        const connection = { id: 'c1', label: 'Léa', status: 'connected' as const, pauseReason: null, pausedUntil: null, createdAt: '2026-12-01T00:00:00Z', agents: [{ id: 'agent-1', name: 'Léa' }] }
         act(() =>
             root.render(
                 <SlackProDialogView
                     open
                     {...handlers}
-                    overview={{ ...overview('slack'), managed: true, allowance: 'buy_slot', connections: [connection], accountCount: 1 }}
+                    overview={shown}
                     teamName="Acme"
                     tokenReady
                     candidates={[]}
@@ -401,9 +354,19 @@ describe('Slack Pro dialog', () => {
                 />
             )
         )
+        return document.body.textContent ?? ''
+    }
+
+    it('names no price and no slot, before the first coworker and after', async () => {
+        expect(await showSlack(overview('slack'))).not.toMatch(/\$|slot/i)
+        const listed = await showSlack({ ...overview('slack'), connections: [connection], accountCount: 1 })
+        expect(listed).toContain('Add another coworker')
+        expect(listed).not.toMatch(/\$|slot/i)
+    })
+
+    it('says what taking a coworker out does', async () => {
+        await showSlack({ ...overview('slack'), managed: true, connections: [connection], accountCount: 1 })
         await act(async () => document.querySelector<HTMLButtonElement>('button[aria-label="Disconnect Léa"]')?.click())
-        const text = document.body.textContent ?? ''
-        expect(text).toContain('It leaves your Slack right away. Its slot stays free for another coworker.')
-        expect(text).not.toContain('another account')
+        expect(document.body.textContent).toContain('It leaves your Slack right away.')
     })
 })
