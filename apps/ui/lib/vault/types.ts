@@ -56,4 +56,6 @@ export type VaultPaidAccount = {
     // The hub's ids of the coworkers acting with this account that the caller can see.
     agentIds: string[]
     hiddenAgents: number
+    // "Ask before posting" of the account, on the apps that have it.
+    askBeforeWriting?: boolean
 }

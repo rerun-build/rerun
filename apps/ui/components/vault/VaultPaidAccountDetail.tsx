@@ -7,17 +7,22 @@ import { Badge } from '@rerun/ui/primitives'
 import type { VaultListing } from '@rerun/contracts'
 
 import { disconnectAppConnectionAction } from '@/app/api/_actions/apps.actions'
-import { attachVaultPaidAccountAction, detachVaultPaidAccountAction } from '@/app/api/_actions/vault.actions'
+import { attachVaultPaidAccountAction, detachVaultPaidAccountAction, setPaidAccountAskBeforePostingAction } from '@/app/api/_actions/vault.actions'
 import type { VaultPaidAccount } from '@/lib/vault/types'
 import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
 import { Button } from '@/components/ui/button'
-import { PanelScroller } from '@/components/ui/panel-list'
+import { RowChevron } from '@/components/addons/AddonConnection'
+import { AddonIcon } from '@/components/addons/AddonIcon'
+import { openAddon } from '@/components/addons/open-addon'
+import { PanelList, PanelScroller } from '@/components/ui/panel-list'
+import { PanelRow } from '@/components/ui/panel-row'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useErrorText } from '@/hooks/useErrorText'
 import { appInfo } from '@/lib/apps/catalog'
 import { isCoworkerAppSlug } from '@/lib/apps/types'
 import { LogOutIcon } from '@/lib/icons'
 import { usePaidAppsStore } from '@/stores/paid-apps.store'
+import { VaultApprovalGroup } from './VaultApprovalGroup'
 import { VaultCoworkersGroup } from './VaultCoworkersGroup'
 
 type Props = { account: VaultPaidAccount; listing: VaultListing; onBack: () => void; onChanged: () => Promise<void> }
@@ -42,7 +47,7 @@ export function VaultPaidAccountActions({ account, listing }: { account: VaultPa
 }
 
 // An account of a paid app, seen from the Vault: who acts with it, a way to sign it in again and to
-// disconnect it. The sign-in itself, its slot and its bill stay in the app's own window.
+// disconnect it. What wakes them, its rules and its price are on its page of Settings › Add-ons.
 export function VaultPaidAccountDetail({ account, listing, onBack, onChanged }: Props) {
     const t = useTranslations('vault')
     const errorText = useErrorText()
@@ -66,7 +71,9 @@ export function VaultPaidAccountDetail({ account, listing, onBack, onChanged }: 
     return (
         <div className="flex h-full flex-col">
             <PanelScroller className="space-y-6 p-4">
-                <p className="text-xs text-muted-foreground">{t('paid.managedInApp', { provider: appInfo(account.slug).providerLabel })}</p>
+                <PanelList>
+                    <PanelRow leading={<AddonIcon slug={account.slug} size="sm" />} title={t('paid.openInAddons')} onClick={() => openAddon(account.slug)} actions={<RowChevron />} />
+                </PanelList>
 
                 {/* A coworker's Slack app or Telegram bot is that coworker there: there is nobody else to put on it. */}
                 {!isCoworkerAppSlug(account.slug) && (
@@ -81,6 +88,8 @@ export function VaultPaidAccountDetail({ account, listing, onBack, onChanged }: 
                         busy={busy}
                     />
                 )}
+
+                <VaultApprovalGroup asks={account.askBeforeWriting} save={ask => setPaidAccountAskBeforePostingAction(account.connectionId, ask)} changeReason={adminOnly} onChanged={onChanged} />
 
                 <DisconnectAccount account={account} adminOnly={adminOnly} onBack={onBack} />
             </PanelScroller>
@@ -106,7 +115,7 @@ function DisconnectAccount({ account, adminOnly, onBack }: { account: VaultPaidA
         if (!res.ok) return void toast.error(errorText(res))
         toast.success(t('paid.disconnected', { name }))
         onBack()
-        // Reloads the Vault (useVault) and the Apps menu counts (WorkspaceSwitcher) at once.
+        // Reloads the Vault (useVault) and the Add-ons of the menu at once.
         bumpRevision()
     }
 

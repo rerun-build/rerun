@@ -85,6 +85,7 @@ const SALES_NAV_COMPANY_FILTERS = {
 export const SALES_NAVIGATOR_TOOLS: LinkedinTool[] = [
     {
         name: 'sales_nav_search_people',
+        reads: true,
         scope: 'sales_navigator',
         description: `${SALES_NAV} Lead search with every Sales Navigator filter. Values within one filter are OR, filters together are AND. Ids for the filters come from linkedin_pro_typeahead with category sales_nav. Page with offset, up to 2500.`,
         inputSchema: { type: 'object', properties: { ...SALES_NAV_PEOPLE_FILTERS, count: count(100), offset } },
@@ -95,6 +96,7 @@ export const SALES_NAVIGATOR_TOOLS: LinkedinTool[] = [
     },
     {
         name: 'sales_nav_search_companies',
+        reads: true,
         scope: 'sales_navigator',
         description: `${SALES_NAV} Account search with every Sales Navigator filter: headcount and its growth, revenue, Fortune rank, hiring, funding. Page with offset, up to 2500.`,
         inputSchema: { type: 'object', properties: { ...SALES_NAV_COMPANY_FILTERS, count: count(100), offset } },
@@ -105,6 +107,7 @@ export const SALES_NAVIGATOR_TOOLS: LinkedinTool[] = [
     },
     {
         name: 'sales_nav_get_profile',
+        reads: true,
         scope: 'sales_navigator',
         description: `${SALES_NAV} A lead as Sales Navigator shows it.`,
         inputSchema: { type: 'object', properties: { profile: { type: 'string', description: 'Profile URL, Sales Navigator lead URL or urn' } }, required: ['profile'] },
@@ -114,6 +117,7 @@ export const SALES_NAVIGATOR_TOOLS: LinkedinTool[] = [
     },
     {
         name: 'sales_nav_get_company',
+        reads: true,
         scope: 'sales_navigator',
         description: `${SALES_NAV} A company as Sales Navigator shows it, with its headcount over time, and on request its decision makers, warm paths in and news.`,
         inputSchema: {
@@ -130,6 +134,7 @@ export const SALES_NAVIGATOR_TOOLS: LinkedinTool[] = [
     },
     {
         name: 'sales_nav_check_inmail',
+        reads: true,
         scope: 'sales_navigator',
         description: `${SALES_NAV} Which of up to 100 profiles accept a free InMail (Open Profile). Nothing is sent.`,
         inputSchema: { type: 'object', properties: { profiles: { type: 'array', items: { type: 'string' }, maxItems: 100 } }, required: ['profiles'] },
@@ -138,6 +143,7 @@ export const SALES_NAVIGATOR_TOOLS: LinkedinTool[] = [
     },
     {
         name: 'sales_nav_check_inmail_seat',
+        reads: true,
         scope: 'sales_navigator',
         description: `${SALES_NAV} Whether the seat can send an InMail right now, to anyone or to one profile. Nothing is sent.`,
         inputSchema: { type: 'object', properties: { profile: { type: 'string' } } },
@@ -146,6 +152,7 @@ export const SALES_NAVIGATOR_TOOLS: LinkedinTool[] = [
     },
     {
         name: 'sales_nav_inmail_balance',
+        reads: true,
         scope: 'sales_navigator',
         description: `${SALES_NAV} How many InMail credits the seat has left.`,
         inputSchema: { type: 'object', properties: {} },
@@ -163,6 +170,7 @@ export const SALES_NAVIGATOR_TOOLS: LinkedinTool[] = [
     },
     {
         name: 'sales_nav_list_lists',
+        reads: true,
         scope: 'sales_navigator',
         description: `${SALES_NAV} The seat's lead and account lists.`,
         inputSchema: { type: 'object', properties: { type: { type: 'string', enum: ['lead', 'account'] }, ownership: { type: 'string', enum: ['all', 'owned', 'editable'] }, count: count(100), offset } },
@@ -208,6 +216,7 @@ export const SALES_NAVIGATOR_TOOLS: LinkedinTool[] = [
     },
     {
         name: 'sales_nav_list_saved_searches',
+        reads: true,
         scope: 'sales_navigator',
         description: `${SALES_NAV} The seat's saved searches, each with its saved_search_id.`,
         inputSchema: { type: 'object', properties: { type: { type: 'string', enum: ['people', 'company'] }, count: count(100), offset } },

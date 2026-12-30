@@ -212,7 +212,7 @@
         "incomplete": "Give the server a name and an address or a command"
     },
     "paid": {
-        "managedInApp": "Its slot and billing live in the {provider} window of the Apps menu.",
+        "openInAddons": "Manage in Add-ons",
         "paused": "Paused",
         "connecting": "Connecting",
         "disconnectDescription": "Its coworkers lose their {provider} tools right away. Its slot stays on your plan, ready for another account.",

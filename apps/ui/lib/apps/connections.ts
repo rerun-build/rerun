@@ -57,6 +57,8 @@ export async function agentConnections(supabase: Client, agentId: string, slug: 
     return bindings.flatMap(binding => rows?.find(row => row.id === binding.connection_id) ?? [])
 }
 
+export const asksBeforePosting = (accounts: Pick<AgentConnection, 'ask_before_posting'>[]) => accounts.some(account => account.ask_before_posting)
+
 // The coworker holds accounts and none of them can act until the user reconnects it. An account bound
 // to a coworker is only `connecting` while it is reconnected, which can be left halfway for an hour. A
 // paused account is not signed out: it comes back on its own or with its slot.

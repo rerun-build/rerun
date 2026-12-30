@@ -8,7 +8,7 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { useTranslations } from 'next-intl'
 import { toast } from 'sonner'
 
-import { attachVaultEntryAction, deleteVaultEntryAction, detachVaultEntryAction, markVaultEntryAuthorizedAction, renameVaultEntryAction, replaceVaultSecretAction, setVaultEntryCoworkersAction, shareVaultEntryAction, vaultCatalogAction, vaultEntryUsageAction } from '@/app/api/_actions/vault.actions'
+import { attachVaultEntryAction, deleteVaultEntryAction, detachVaultEntryAction, markVaultEntryAuthorizedAction, renameVaultEntryAction, replaceVaultSecretAction, setVaultEntryAskBeforeWritingAction, setVaultEntryCoworkersAction, shareVaultEntryAction, vaultCatalogAction, vaultEntryUsageAction } from '@/app/api/_actions/vault.actions'
 import { McpOAuthAuthorize, type AskCoworker } from '@/components/agent/McpOAuthAuthorize'
 import { Group } from '@/components/connections/AiProvidersPanel'
 import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
@@ -31,6 +31,7 @@ import { useCatalogServices } from '@/hooks/useCatalogServices'
 import { PencilIcon, Trash2Icon } from '@/lib/icons'
 import type { AuthMethodSummary } from '@/lib/services/types'
 import { cn } from '@/lib/utils'
+import { askBeforeWritingOf } from '@/lib/vault/ask-before-writing'
 import { neverSignedIn } from '@/lib/vault/health'
 import type { SignInService } from '@/lib/oauth/sign-in-window'
 import type { VaultCatalogApp } from '@/lib/vault/types'
@@ -110,7 +111,7 @@ export function VaultEntryDetail({ entry, listing, app, iconOf, accounts, onOpen
             footer={<DeleteEntry entry={entry} isAdmin={listing.isAdmin} onDeleted={deleted} />}
         >
             <VaultMcpServerGroup entry={entry} editReason={changeReason(entry, t)} onChanged={onChanged} />
-            <VaultApprovalGroup entry={entry} changeReason={changeReason(entry, t)} onChanged={onChanged} />
+            <VaultApprovalGroup asks={askBeforeWritingOf(entry).askBeforeWriting} save={ask => setVaultEntryAskBeforeWritingAction(entry.id, ask)} changeReason={changeReason(entry, t)} onChanged={onChanged} />
             <VaultEntryDriveAccess entry={entry} changeReason={changeReason(entry, t)} onChanged={onChanged} />
             {health && showsConnectionHealth(entry) && <VaultConnectionHealth entry={entry} {...health} />}
             {entry.api && <VaultApiGroup api={entry.api} />}

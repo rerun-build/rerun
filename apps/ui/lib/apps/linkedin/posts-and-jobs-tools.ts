@@ -9,6 +9,7 @@ const jobUrl = { type: 'string', description: 'LinkedIn job URL, e.g. https://ww
 export const POSTS_AND_JOBS_TOOLS: LinkedinTool[] = [
     {
         name: 'read_feed',
+        reads: true,
         scope: 'posts',
         description:
             "Scroll the user's LinkedIn home feed, as they would see it: each post with its author, text, kind (regular, sponsored, reshare), media, reaction, comment and repost counts and its URL. No publication date: get it from get_profile_posts of the author. Pass next_cursor from the last answer to scroll further.",
@@ -20,6 +21,7 @@ export const POSTS_AND_JOBS_TOOLS: LinkedinTool[] = [
     },
     {
         name: 'get_post',
+        reads: true,
         scope: 'posts',
         description: 'One LinkedIn post: author, text, media, date and counts.',
         inputSchema: { type: 'object', properties: { post_url: postUrl }, required: ['post_url'] },
@@ -29,6 +31,7 @@ export const POSTS_AND_JOBS_TOOLS: LinkedinTool[] = [
     },
     {
         name: 'get_post_analytics',
+        reads: true,
         scope: 'posts',
         description: "The numbers of a post the user wrote: impressions, members reached, reactions, comments, reposts, who viewed it. Only the user's own posts.",
         inputSchema: { type: 'object', properties: { post_url: postUrl }, required: ['post_url'] },
@@ -37,6 +40,7 @@ export const POSTS_AND_JOBS_TOOLS: LinkedinTool[] = [
     },
     {
         name: 'search_posts',
+        reads: true,
         scope: 'posts',
         description: 'Search LinkedIn posts by keyword, author, company or date, the way LinkedIn search does.',
         inputSchema: {
@@ -65,6 +69,7 @@ export const POSTS_AND_JOBS_TOOLS: LinkedinTool[] = [
     },
     {
         name: 'get_post_comments',
+        reads: true,
         scope: 'posts',
         description: "The comments under a LinkedIn post, each with the tracking_id, comment_urn and commenter's profile_urn that answer_comment needs.",
         inputSchema: { type: 'object', properties: { post_url: postUrl, count: count(1000), offset }, required: ['post_url'] },
@@ -75,6 +80,7 @@ export const POSTS_AND_JOBS_TOOLS: LinkedinTool[] = [
     },
     {
         name: 'get_post_reactions',
+        reads: true,
         scope: 'posts',
         description: 'Who reacted to a LinkedIn post, and how.',
         inputSchema: { type: 'object', properties: { post_url: postUrl, count: count(1000), offset }, required: ['post_url'] },
@@ -168,6 +174,7 @@ export const POSTS_AND_JOBS_TOOLS: LinkedinTool[] = [
     },
     {
         name: 'search_jobs',
+        reads: true,
         scope: 'jobs',
         description:
             "Search LinkedIn job postings with the filters of LinkedIn's Jobs tab. Give keywords or a location. Each job comes with its linkedin_job_id, company and whether it takes Easy Apply. LinkedIn returns the first 1,000 results.",
@@ -201,6 +208,7 @@ export const POSTS_AND_JOBS_TOOLS: LinkedinTool[] = [
     },
     {
         name: 'get_job',
+        reads: true,
         scope: 'jobs',
         description:
             'One LinkedIn job posting by job_id or job_url: its description, salary, workplace and state, how to apply (apply.type is easy_apply or external) and hiring_team, the people who posted it, with their profile URLs.',
@@ -210,6 +218,7 @@ export const POSTS_AND_JOBS_TOOLS: LinkedinTool[] = [
     },
     {
         name: 'get_job_apply_form',
+        reads: true,
         scope: 'jobs',
         description:
             'The Easy Apply form of a job, by job_id or job_url: each question with its question_id, label, the pattern an answer must match and the value LinkedIn pre-fills from the profile. can_apply is false when the form has a question that cannot be answered here, already_applied says the user applied before.',

@@ -6,7 +6,7 @@ import { deleteTrigger, getAgent, patchMcpServers } from '@/lib/engine/client'
 import { readRegistry, upsertRegistryEntry } from '@/lib/services/registry'
 import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { appInfo } from './catalog'
-import { agentConnections, type AgentConnection } from './connections'
+import { agentConnections, asksBeforePosting, type AgentConnection } from './connections'
 import { removeCoworkerApps } from './coworker-apps'
 import { isCoworkerAppSlug, type AppSlug } from './types'
 import type { ChatAccessRow } from './whatsapp/chat-access'
@@ -60,7 +60,7 @@ export async function unbindConnection(supabase: Client, workspaceId: number, co
 }
 
 function accountsFingerprint(accounts: AgentConnection[]): string {
-    return createHash('sha256').update(JSON.stringify(accounts.map(account => [account.id, account.label]))).digest('hex').slice(0, 12)
+    return createHash('sha256').update(JSON.stringify(accounts.map(account => [account.id, account.label, ...(account.ask_before_posting ? ['asks'] : [])]))).digest('hex').slice(0, 12)
 }
 
 function withAccounts(url: string, fingerprint: string): string {
@@ -72,7 +72,8 @@ function withAccounts(url: string, fingerprint: string): string {
 
 // Brings the app's connector on the coworker in line with the accounts it holds. The engine reads a
 // server's tools once and keeps them for as long as it dials it the same way, so the accounts are part
-// of the address: the tools that name them are read again. Answers how many it holds.
+// of the address: the tools that name them are read again. One server carries them all, so it asks
+// before posting as soon as one of them does. Answers how many it holds.
 export async function syncAppConnector(supabase: Client, agentId: string, slug: AppSlug): Promise<number> {
     const { data: agent } = await selectMaybeSingle(supabase, 'agents', ['workspace_id', 'engine_agent_id'] as const, { id: agentId })
     if (!agent?.engine_agent_id) return 0
@@ -87,7 +88,7 @@ export async function syncAppConnector(supabase: Client, agentId: string, slug: 
     await upsertRegistryEntry(conn, agent.engine_agent_id, serviceSlug, { ...entry, status: accounts.length > 0 ? 'active' : 'needs_auth', app: { appSlug, serverName, ...(accountLabel ? { accountLabel } : {}) } })
 
     const server = (await getAgent(conn, agent.engine_agent_id)).config.mcpServers?.find(candidate => candidate.name === serverName)
-    if (server?.url) await patchMcpServers(conn, agent.engine_agent_id, { upsert: [{ ...server, url: withAccounts(server.url, accountsFingerprint(accounts)) }] })
+    if (server?.url) await patchMcpServers(conn, agent.engine_agent_id, { upsert: [{ ...server, url: withAccounts(server.url, accountsFingerprint(accounts)), askBeforeWriting: asksBeforePosting(accounts) }] })
     return accounts.length
 }
 

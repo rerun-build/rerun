@@ -60,6 +60,21 @@ describe('syncAppConnector', () => {
         expect(await sync('conn-a')).toBe(one)
     })
 
+    it('asks before posting as soon as one of its accounts does, and reads the tools again', async () => {
+        const patched = () => vi.mocked(patchMcpServers).mock.calls.at(-1)?.[2].upsert?.[0]
+        const sync = (asks: boolean) =>
+            syncAppConnector(
+                fakeSupabase(tableResolver({ agents: AGENTS, app_connections: CONNECTIONS.map(row => ({ ...row, ask_before_posting: asks && row.id === 'conn-b' })), app_connection_agents: [bound('alice', 'conn-a'), bound('alice', 'conn-b')] })).client,
+                'alice',
+                'linkedin',
+            )
+        await sync(false)
+        const quiet = patched()
+        await sync(true)
+        expect([quiet?.askBeforeWriting, patched()?.askBeforeWriting]).toEqual([false, true])
+        expect(patched()?.url).not.toBe(quiet?.url)
+    })
+
     it('sends the connector back to its sign-in when no account is left, and leaves an app that is not installed alone', async () => {
         vi.mocked(readRegistry).mockResolvedValue({ services: { 'linkedin-pro': { status: 'active', app: { appSlug: 'linkedin', serverName: 'linkedin_pro', accountLabel: 'Ada' } } } } as never)
         await expect(syncAppConnector(workspace([]).client, 'alice', 'linkedin')).resolves.toBe(0)

@@ -1,15 +1,17 @@
 import { bareToolName } from '@rerun/contracts'
-import { APP_LIST_TOOLS, APP_RUN_TOOL, type AppInfo } from './catalog'
-import { accountNames, type AgentConnection } from './connections'
+import { APP_LIST_TOOLS, APP_READ_TOOL, APP_RUN_TOOL, type AppInfo } from './catalog'
+import { accountNames, asksBeforePosting, type AgentConnection } from './connections'
 import { missingRequired, toolParams, type AppScope, type AppTool } from './tools'
 
 // A paid app has more tools than a coworker should carry on every run. It loads the everyday ones,
 // and reads the rest from a directory, one scope at a time, the way paid_data reads its catalog:
-// list_tools gives a scope's tools with their parameters, run_tool runs one of them.
+// list_tools gives a scope's tools with their parameters, run_tool runs one of them. On an account that
+// asks before posting the engine holds run_tool until the person says yes, whatever it runs: read_tool
+// is its twin for the tools that only read.
 
 type AppDirectory = Pick<AppInfo, 'name' | 'serverName'> & { tools: AppTool[]; scopes: Record<string, AppScope>; quotaPace(action: string): string }
 
-type ListedTool = Pick<AppTool, 'name' | 'description' | 'inputSchema'>
+type ListedTool = Pick<AppTool, 'name' | 'description' | 'inputSchema'> & { annotations?: { readOnlyHint: true } }
 
 export type RunToolCall = { tool: AppTool; args: Record<string, unknown> } | { refusal: string }
 
@@ -22,7 +24,7 @@ function scopeIndex(app: AppDirectory) {
 }
 
 function listed(app: AppDirectory) {
-    return ({ name, description, inputSchema, quota }: AppTool): ListedTool => ({ name, description: quota ? `${description} ${app.quotaPace(quota.action)}` : description, inputSchema })
+    return ({ name, description, inputSchema, quota, reads }: AppTool): ListedTool => ({ name, description: quota ? `${description} ${app.quotaPace(quota.action)}` : description, inputSchema, ...(reads ? { annotations: { readOnlyHint: true } } : {}) })
 }
 
 const ACCOUNT_PARAM = 'account'
@@ -35,6 +37,15 @@ function withAccount(accounts: AgentConnection[]) {
         return { ...tool, inputSchema: { ...tool.inputSchema, properties: { [ACCOUNT_PARAM]: account, ...tool.inputSchema.properties }, required: [ACCOUNT_PARAM, ...(tool.inputSchema.required ?? [])] } }
     }
 }
+
+const runSchema = (example: AppTool | undefined): ListedTool['inputSchema'] => ({
+    type: 'object',
+    properties: {
+        tool: { type: 'string', description: `The tool name as its scope lists it, e.g. ${example?.name}` },
+        arguments: { type: 'object', description: 'The parameters of that tool' },
+    },
+    required: ['tool'],
+})
 
 export function listedTools(app: AppDirectory, accounts: AgentConnection[] = []): ListedTool[] {
     const scopes = scopeIndex(app)
@@ -50,16 +61,18 @@ export function listedTools(app: AppDirectory, accounts: AgentConnection[] = [])
         {
             name: APP_RUN_TOOL,
             description: `Run a ${app.name} tool read in ${loadedAs(app, APP_LIST_TOOLS)}, on the same account and with the same recommended daily pace as the loaded tools. Read its scope first: a tool or a parameter the scope does not list is refused.`,
-            inputSchema: {
-                type: 'object',
-                properties: {
-                    tool: { type: 'string', description: `The tool name as its scope lists it, e.g. ${app.tools.find(tool => tool.scope)?.name}` },
-                    arguments: { type: 'object', description: 'The parameters of that tool' },
-                },
-                required: ['tool'],
-            },
+            inputSchema: runSchema(app.tools.find(tool => tool.scope)),
         },
     ]
+    const read = app.tools.find(tool => tool.scope && tool.reads)
+    if (read && asksBeforePosting(accounts)) {
+        tools.push({
+            name: APP_READ_TOOL,
+            description: `Run a ${app.name} tool that only reads: the ones ${loadedAs(app, APP_LIST_TOOLS)} marks readOnlyHint. It goes through at once, while ${loadedAs(app, APP_RUN_TOOL)} waits for the user's approval.`,
+            inputSchema: runSchema(read),
+            annotations: { readOnlyHint: true },
+        })
+    }
     return tools.map(withAccount(accounts))
 }
 
@@ -74,7 +87,7 @@ export function takeAccount(call: Record<string, unknown>): { account: string | 
     return { account: typeof named === 'string' ? named.trim() : null, call: rest }
 }
 
-export function readDirectory(app: AppDirectory, scope: unknown) {
+export function readDirectory(app: AppDirectory, scope: unknown, accounts: AgentConnection[] = []) {
     const entry = typeof scope === 'string' ? app.scopes[scope] : undefined
     if (typeof scope !== 'string' || !entry) {
         return { ...(scope === undefined ? {} : { error: `Unknown scope "${String(scope)}".` }), scopes: scopeIndex(app), next: `Call ${loadedAs(app, APP_LIST_TOOLS)} with one of these scopes.` }
@@ -83,6 +96,7 @@ export function readDirectory(app: AppDirectory, scope: unknown) {
         scope,
         ...(entry.requires ? { requires: entry.requires } : {}),
         run_with: `${loadedAs(app, APP_RUN_TOOL)}, the name as tool and the parameters as arguments`,
+        ...(asksBeforePosting(accounts) ? { read_with: `${loadedAs(app, APP_READ_TOOL)}, the same way, for the tools marked readOnlyHint` } : {}),
         tools: toolsOf(app, scope).map(listed(app)),
     }
 }
@@ -98,6 +112,13 @@ function argumentsOf(value: unknown): Record<string, unknown> | null {
         }
     }
     return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? (parsed as Record<string, unknown>) : null
+}
+
+// Whether the call may skip the person's yes is read on the tool itself, never on what the call says.
+export function resolveReadTool(app: AppDirectory, call: Record<string, unknown>): RunToolCall {
+    const resolved = resolveRunTool(app, call)
+    if ('refusal' in resolved || resolved.tool.reads) return resolved
+    return { refusal: `${resolved.tool.name} does more than read. Nothing was run. Run it with ${loadedAs(app, APP_RUN_TOOL)}.` }
 }
 
 // The model's provider checks a loaded tool's arguments against its schema; a tool run by name has

@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
-import { APP_INFO, APP_LIST_TOOLS, APP_RUN_TOOL } from './catalog'
-import { listedTools, readDirectory, resolveRunTool } from './directory'
+import { APP_INFO, APP_LIST_TOOLS, APP_READ_TOOL, APP_RUN_TOOL } from './catalog'
+import { listedTools, readDirectory, resolveReadTool, resolveRunTool } from './directory'
+import type { AgentConnection } from './connections'
 import { quotaPace as linkedinPace } from './linkedin/quotas'
 import { LINKEDIN_SCOPES, LINKEDIN_TOOLS } from './linkedin/tools'
 import { quotaPace as whatsappPace } from './whatsapp/quotas'
@@ -135,5 +136,29 @@ describe('running a tool by its name', () => {
         expect(resolveRunTool(whatsapp, { tool: 'get_my_profile', arguments: { phone_number: '+33612345678' } })).toEqual({
             refusal: 'get_my_profile has no parameter phone_number. Nothing was run. It takes no parameter.',
         })
+    })
+})
+
+describe('an account that asks before posting', () => {
+    const asking = [{ id: 'conn-a', label: 'Ada', ask_before_posting: true } as AgentConnection]
+
+    it('gets a twin of run_tool that only reads, marked as such', () => {
+        const twin = listedTools(linkedin, asking).find(tool => tool.name === APP_READ_TOOL)
+        expect(twin?.annotations).toEqual({ readOnlyHint: true })
+        expect(listedTools(linkedin, asking).find(tool => tool.name === APP_RUN_TOOL)?.annotations).toBeUndefined()
+        expect(loadedNames(linkedin)).not.toContain(APP_READ_TOOL)
+        expect(JSON.stringify(readDirectory(linkedin, 'posts', asking))).toContain(`linkedin_pro_${APP_READ_TOOL}`)
+        expect(JSON.stringify(readDirectory(linkedin, 'posts'))).not.toContain(APP_READ_TOOL)
+    })
+
+    it('runs through it only what reads', () => {
+        expect(resolveReadTool(linkedin, { tool: 'search_posts', arguments: {} })).not.toHaveProperty('refusal', expect.stringContaining('more than read'))
+        expect(resolveReadTool(linkedin, { tool: 'delete_message', arguments: { message_id: 'm', conversation_id: 'c' } })).toHaveProperty('refusal')
+        expect(resolveReadTool(linkedin, { tool: 'visit_profile', arguments: { profile_url: 'https://www.linkedin.com/in/ada' } })).toHaveProperty('refusal', expect.stringContaining('more than read'))
+    })
+
+    it.each([linkedin, whatsapp])('never marks a tool of $name that writes as reading', app => {
+        const writing = /^(recruiter_|sales_nav_)?(send|create|post|react|comment|answer|repost|apply|publish|close|add|move|remove|delete|save|unlock|update|accept|decline|withdraw|invite|follow|unfollow|edit|visit|forward|reject|archive|pin|mute|leave)/
+        expect(app.tools.filter(tool => tool.reads && writing.test(tool.name)).map(tool => tool.name)).toEqual([])
     })
 })

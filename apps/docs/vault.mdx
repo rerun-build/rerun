@@ -247,7 +247,7 @@ Click **Delete** in the footer of an entry. The confirmation names the coworkers
 
 ## Ask before posting
 
-Every app account and MCP server of the Vault, paid apps aside, has **Ask before posting**, under **Posting** in its entry. Turn it on and nothing your coworkers write through it goes out without your yes: before a tool that posts, sends, creates, changes or deletes runs, the coworker shows an [approval card](/agents/human-in-the-loop) with the exact content of the call, and the call runs only once you approve it. A refusal runs nothing. If the coworker changes the text, even by a word, it has to ask again, and one yes runs the call once.
+Every app account and MCP server of the Vault has **Ask before posting**, under **Posting** in its entry, the LinkedIn Pro and WhatsApp Pro accounts included. For LinkedIn Pro, WhatsApp Pro and X, the [page of the add-on](/agents/add-ons) has the same switch for all its accounts at once, and an account you add to LinkedIn Pro or WhatsApp Pro while every other one asks starts with it on. Turn it on and nothing your coworkers write through it goes out without your yes: before a tool that posts, sends, creates, changes or deletes runs, the coworker shows an [approval card](/agents/human-in-the-loop) with the exact content of the call, and the call runs only once you approve it. A refusal runs nothing. If the coworker changes the text, even by a word, it has to ask again, and one yes runs the call once.
 
 Tools that only read go through without a card: those the server marks as read-only, and those named after reading (`list`, `get`, `search`…). Any other tool waits, including one whose name tells nothing.
 
@@ -255,7 +255,6 @@ Tools that only read go through without a card: those the server marks as read-o
 - The coworker needs **Request approval** in its [capabilities](/agents/configure#capabilities). Without it, the call is refused and the coworker tells you to switch it on, or to turn **Ask before posting** off.
 - It is off by default, except on X, which asks from the start.
 - It covers the tools of the entry's MCP servers only. What a coworker does in its browser, in its shell or with an app it reaches without MCP (a key used in a script, for instance) is not held back.
-- [Paid apps](#paid-apps) such as LinkedIn Pro and WhatsApp Pro do not have it yet: their accounts are lent coworker by coworker, outside the entries that carry the switch.
 
 A secret has no MCP server, so it has no **Ask before posting**. In the [mobile app](/iphone-app), the switch is under **Posting** in the entry's sheet.
 
@@ -300,7 +299,7 @@ An AI assistant connected to your workspace through the [Rerun API](/api/introdu
 
 The accounts of paid apps, like LinkedIn Pro and WhatsApp Pro, show in the Vault next to the other apps, with **Connected** once they are ready, or **Paused** or **Connecting** while they are not. They are attached coworker by coworker: **Every coworker** stays off (**A paid app is attached coworker by coworker**). A coworker can have several accounts of the same paid app: switching one on adds it to those it has, and switching one off leaves the others and their wake-ups as they are. An admin signs a signed-out account in again with **Reconnect** in its entry, which opens the app's window on that account, and removes an account with **Disconnect** at the bottom of the entry: its coworkers lose its tools at once, and its slot stays on your plan for another account. Slots and billing stay in the app's own window. See [Plans and billing](/billing).
 
-A coworker put in Slack with [Slack Pro](/agents/slack) shows there too, under its own name. Its Slack app belongs to it alone: it is never attached to another coworker, and **Reconnect** opens Slack Pro to allow it again. A coworker's bot of [Telegram Pro](/agents/telegram) shows the same way, and **Reconnect** opens Telegram Pro to paste its new token.
+A coworker put in [Slack](/agents/slack) shows there too, under its own name. Its Slack app belongs to it alone: it is never attached to another coworker, and **Reconnect** opens Slack's window in Rerun to allow it again. A coworker's [Telegram](/agents/telegram) bot shows the same way, and **Reconnect** opens Telegram's window to paste its new token. Neither takes a slot.
 
 ## Apps paid as you go
 

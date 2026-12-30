@@ -1,4 +1,4 @@
-import { reportBestEffortFailure } from '@rerun/contracts'
+import { ADDONS_LENT, reportBestEffortFailure } from '@rerun/contracts'
 import type { Actor } from '@/app/api/_auth/access'
 import { resolveAgentTarget } from '@/app/api/_services/chat.service'
 import { brandText } from '@/lib/brand/text'
@@ -232,7 +232,9 @@ export async function compileService(
 
     // 2. MCP servers → engine merges by name atomically (never send the whole array).
     if (compiled.servers.length > 0) {
-        await patchMcpServers(conn, engineAgentId, { upsert: compiled.servers })
+        // An account a coworker is lent asks before posting until syncAppConnector writes what it says.
+        const lent = (ADDONS_LENT as readonly string[]).includes(compiled.app?.appSlug ?? '')
+        await patchMcpServers(conn, engineAgentId, { upsert: lent ? compiled.servers.map(server => ({ ...server, askBeforeWriting: true })) : compiled.servers })
     }
 
     // 3. Behavioural instructions → skills (shared across methods; collect slugs for clean uninstall).

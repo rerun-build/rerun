@@ -14,10 +14,12 @@ const disconnectedSetupSchema = z.object({
     routes: z.array(z.object({ agentId: z.string(), senderNumber: z.string(), senderName: z.string().nullable() })),
     unlistedAgentId: z.string().nullable(),
     ignoreUnlisted: z.boolean(),
+    // Missing from a setup saved before RER-1894.
+    askBeforePosting: z.boolean().default(false),
 })
 export type DisconnectedSetup = z.infer<typeof disconnectedSetupSchema>
 
-export async function readSetup(supabase: Client, connectionId: string, connection: { unlisted_agent_id: string | null; ignore_unlisted: boolean }): Promise<DisconnectedSetup | null> {
+export async function readSetup(supabase: Client, connectionId: string, connection: { unlisted_agent_id: string | null; ignore_unlisted: boolean; ask_before_posting: boolean }): Promise<DisconnectedSetup | null> {
     const [{ data: bindings }, { data: routes }] = await Promise.all([
         selectMany(supabase, 'app_connection_agents', ['agent_id', 'wake_on_events', ...CHAT_ACCESS_COLUMNS] as const, { connection_id: connectionId }),
         selectMany(supabase, 'app_connection_routes', ['agent_id', 'sender_number', 'sender_name'] as const, { connection_id: connectionId }),
@@ -28,6 +30,7 @@ export async function readSetup(supabase: Client, connectionId: string, connecti
         routes: (routes ?? []).map(route => ({ agentId: route.agent_id, senderNumber: route.sender_number, senderName: route.sender_name })),
         unlistedAgentId: connection.unlisted_agent_id,
         ignoreUnlisted: connection.ignore_unlisted,
+        askBeforePosting: connection.ask_before_posting,
     }
 }
 

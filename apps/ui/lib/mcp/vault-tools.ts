@@ -86,11 +86,11 @@ export const VAULT_TOOL_DEFS = [
     {
         name: 'set_vault_entry_approval',
         description:
-            'Switch "Ask before posting" on or off for an app account or custom MCP server of the Vault (askBeforeWriting in list_vault). While on, every coworker holding the entry, in the chat and in its scheduled tasks and triggers alike, runs a tool of it that posts, sends, creates, changes or deletes only once a person approved that exact call on an approval card; a changed text asks again, and tools that only read go through. It holds the MCP tools of the entry only, never a browser, a shell or an app reached without MCP. The coworker needs its Request approval capability, without which those calls are refused. A secret has no MCP server and is refused, and so is a paid app account of paidAccounts (LinkedIn Pro, WhatsApp Pro), which has no such setting yet. Needs the right to change the entry (canChange in list_vault). Returns the entry as list_vault shows it.',
+            'Switch "Ask before posting" on or off for an app account, a custom MCP server or a LinkedIn Pro or WhatsApp Pro account of paidAccounts (askBeforeWriting in list_vault). While on, every coworker holding the entry, in the chat and in its scheduled tasks and triggers alike, runs a tool of it that posts, sends, creates, changes or deletes only once a person approved that exact call on an approval card; a changed text asks again, and tools that only read go through. It holds the MCP tools of the entry only, never a browser, a shell or an app reached without MCP. The coworker needs its Request approval capability, without which those calls are refused. A secret has no MCP server and is refused, and so is a Slack or Telegram account, which is the coworker itself there. Needs the right to change the entry (canChange in list_vault), or to manage paid apps for an account of paidAccounts. Returns the entry as list_vault shows it.',
         inputSchema: {
             type: 'object',
             properties: {
-                entryId: { type: 'string', description: 'The id of an app account or a custom MCP server, from list_vault.' },
+                entryId: { type: 'string', description: 'The id of an app account, a custom MCP server or a paid account, from list_vault.' },
                 askBeforeWriting: { type: 'boolean' },
             },
             required: ['entryId', 'askBeforeWriting'],

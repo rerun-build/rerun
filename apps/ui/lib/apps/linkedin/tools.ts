@@ -33,6 +33,7 @@ const eventUrl = { type: 'string', description: 'LinkedIn event URL, urn:li:fsd_
 export const LINKEDIN_TOOLS: LinkedinTool[] = [
     {
         name: 'get_my_profile',
+        reads: true,
         description: "The profile of the LinkedIn account you act with: name, headline, experience. Read it before writing on the user's behalf.",
         inputSchema: { type: 'object', properties: {} },
         category: 'profiles',
@@ -40,6 +41,7 @@ export const LINKEDIN_TOOLS: LinkedinTool[] = [
     },
     {
         name: 'get_profile',
+        reads: true,
         description: "Read a LinkedIn profile with the user's account, free of Rerun credit. Each read counts against the account's daily profile views.",
         inputSchema: {
             type: 'object',
@@ -55,6 +57,7 @@ export const LINKEDIN_TOOLS: LinkedinTool[] = [
     },
     {
         name: 'search_people',
+        reads: true,
         description: "Search people on LinkedIn as the user, the way they would in LinkedIn's own search, ranked by their network. Give at least one filter. Free of Rerun credit; each result counts against the account's daily search results.",
         inputSchema: {
             type: 'object',
@@ -76,6 +79,7 @@ export const LINKEDIN_TOOLS: LinkedinTool[] = [
     },
     {
         name: 'search_companies',
+        reads: true,
         scope: 'company_pages',
         description: 'Search LinkedIn company pages by keyword, location, sector or size.',
         inputSchema: {
@@ -96,6 +100,7 @@ export const LINKEDIN_TOOLS: LinkedinTool[] = [
     },
     {
         name: 'get_company',
+        reads: true,
         scope: 'company_pages',
         description: 'A LinkedIn company page: description, industry, size, headquarters, website, followers.',
         inputSchema: { type: 'object', properties: { company_url: companyUrl }, required: ['company_url'] },
@@ -104,6 +109,7 @@ export const LINKEDIN_TOOLS: LinkedinTool[] = [
     },
     {
         name: 'get_contact_info',
+        reads: true,
         scope: 'profiles',
         description: 'The email, phone numbers and websites a LinkedIn member shares with the user, usually only 1st-degree connections. Counts as a profile view.',
         inputSchema: { type: 'object', properties: { profile_url: profileUrl }, required: ['profile_url'] },
@@ -113,6 +119,7 @@ export const LINKEDIN_TOOLS: LinkedinTool[] = [
     },
     {
         name: 'get_profile_posts',
+        reads: true,
         scope: 'profiles',
         description: "A member's own posts, newest first, each with its published_at date. Also the way to date a post from read_feed, which gives none.",
         inputSchema: { type: 'object', properties: { profile_url: profileUrl, count: count(500), cursor, include_reshares: { type: 'boolean', description: 'Also return the posts they reshared' } }, required: ['profile_url'] },
@@ -123,6 +130,7 @@ export const LINKEDIN_TOOLS: LinkedinTool[] = [
     },
     {
         name: 'get_profile_comments',
+        reads: true,
         scope: 'profiles',
         description: 'The comments a member wrote lately on any post, newest first.',
         inputSchema: { type: 'object', properties: { profile_url: profileUrl, count: count(100), cursor }, required: ['profile_url'] },
@@ -133,6 +141,7 @@ export const LINKEDIN_TOOLS: LinkedinTool[] = [
     },
     {
         name: 'get_profile_reactions',
+        reads: true,
         scope: 'profiles',
         description: 'The posts a member reacted to lately, newest first.',
         inputSchema: { type: 'object', properties: { profile_url: profileUrl, count: count(100), cursor }, required: ['profile_url'] },
@@ -143,6 +152,7 @@ export const LINKEDIN_TOOLS: LinkedinTool[] = [
     },
     {
         name: 'get_profile_viewers',
+        reads: true,
         scope: 'profiles',
         description: "Who viewed the user's profile lately. LinkedIn blurs some viewers, more so on a free account.",
         inputSchema: { type: 'object', properties: { count: count(100), offset } },
@@ -152,6 +162,7 @@ export const LINKEDIN_TOOLS: LinkedinTool[] = [
     },
     {
         name: 'get_my_analytics',
+        reads: true,
         scope: 'profiles',
         description: "The user's LinkedIn numbers over the last 7 days: profile views, post impressions, search appearances, followers.",
         inputSchema: { type: 'object', properties: {} },
@@ -230,6 +241,7 @@ export const LINKEDIN_TOOLS: LinkedinTool[] = [
     },
     {
         name: 'typeahead',
+        reads: true,
         description:
             'Turn a name into the LinkedIn id a search filter takes: a company, a school, a location, an industry, a title. Sales Navigator and Recruiter filters (seniority, function, lead lists, projects, occupations) take their ids from category sales_nav or recruiter.',
         inputSchema: {
@@ -262,6 +274,7 @@ export const LINKEDIN_TOOLS: LinkedinTool[] = [
     },
     {
         name: 'check_invitation',
+        reads: true,
         description: 'Whether the user is already connected to someone, or an invitation is pending in either direction.',
         inputSchema: { type: 'object', properties: { profile_url: profileUrl }, required: ['profile_url'] },
         category: 'network',
@@ -276,6 +289,7 @@ export const LINKEDIN_TOOLS: LinkedinTool[] = [
     },
     {
         name: 'list_received_invitations',
+        reads: true,
         description: 'Invitations the user received and has not answered yet.',
         inputSchema: { type: 'object', properties: { count: count(100), offset: { type: 'integer', minimum: 0 } } },
         category: 'network',
@@ -299,6 +313,7 @@ export const LINKEDIN_TOOLS: LinkedinTool[] = [
     },
     {
         name: 'list_sent_invitations',
+        reads: true,
         description: 'Invitations the user sent that are still pending.',
         inputSchema: { type: 'object', properties: { count: count(100), offset: { type: 'integer', minimum: 0 } } },
         category: 'network',
@@ -307,6 +322,7 @@ export const LINKEDIN_TOOLS: LinkedinTool[] = [
     },
     {
         name: 'check_connection',
+        reads: true,
         scope: 'network',
         description: 'Whether someone is a 1st-degree connection of the user, from the copy Linkup keeps. Free and silent: nothing reaches LinkedIn.',
         inputSchema: { type: 'object', properties: { profile_url: profileUrl }, required: ['profile_url'] },
@@ -315,6 +331,7 @@ export const LINKEDIN_TOOLS: LinkedinTool[] = [
     },
     {
         name: 'list_connections',
+        reads: true,
         scope: 'network',
         description: "The user's 1st-degree connections, most recent first: name, headline, profile URL. Page with offset.",
         inputSchema: { type: 'object', properties: { count: count(1000), offset } },
@@ -324,6 +341,7 @@ export const LINKEDIN_TOOLS: LinkedinTool[] = [
     },
     {
         name: 'list_followers',
+        reads: true,
         scope: 'network',
         description: 'The people who follow the user on LinkedIn.',
         inputSchema: { type: 'object', properties: { count: count(100), offset } },
@@ -333,6 +351,7 @@ export const LINKEDIN_TOOLS: LinkedinTool[] = [
     },
     {
         name: 'list_following',
+        reads: true,
         scope: 'network',
         description: 'The people and pages the user follows on LinkedIn.',
         inputSchema: { type: 'object', properties: { count: count(100), offset } },
@@ -342,6 +361,7 @@ export const LINKEDIN_TOOLS: LinkedinTool[] = [
     },
     {
         name: 'get_recommendations',
+        reads: true,
         scope: 'network',
         description: 'The "People you may know" LinkedIn suggests to the user right now.',
         inputSchema: { type: 'object', properties: { count: count(100) } },
@@ -351,6 +371,7 @@ export const LINKEDIN_TOOLS: LinkedinTool[] = [
     },
     {
         name: 'get_event',
+        reads: true,
         scope: 'groups_events',
         description: 'A LinkedIn event: title, organizer, date, attendees count, and whether the user attends.',
         inputSchema: { type: 'object', properties: { event_url: eventUrl }, required: ['event_url'] },
@@ -388,6 +409,7 @@ export const LINKEDIN_TOOLS: LinkedinTool[] = [
     },
     {
         name: 'search_groups',
+        reads: true,
         scope: 'groups_events',
         description: 'Find LinkedIn groups by keyword.',
         inputSchema: { type: 'object', properties: { keyword: { type: 'string' }, count: count(100), offset } },
@@ -397,6 +419,7 @@ export const LINKEDIN_TOOLS: LinkedinTool[] = [
     },
     {
         name: 'get_group',
+        reads: true,
         scope: 'groups_events',
         description: 'A LinkedIn group: name, description, members count, rules. Works on groups the user is not in.',
         inputSchema: { type: 'object', properties: { group_url: groupUrl }, required: ['group_url'] },
@@ -405,6 +428,7 @@ export const LINKEDIN_TOOLS: LinkedinTool[] = [
     },
     {
         name: 'get_group_members',
+        reads: true,
         scope: 'groups_events',
         description: 'The members of a LinkedIn group the user belongs to.',
         inputSchema: { type: 'object', properties: { group_url: groupUrl, count: count(1000), offset, first_degree_only: { type: 'boolean', description: "Only the user's 1st-degree connections" } }, required: ['group_url'] },
@@ -414,6 +438,7 @@ export const LINKEDIN_TOOLS: LinkedinTool[] = [
     },
     {
         name: 'get_group_posts',
+        reads: true,
         scope: 'groups_events',
         description: 'The posts of a LinkedIn group the user belongs to, newest first.',
         inputSchema: { type: 'object', properties: { group_url: groupUrl, count: count(100), cursor }, required: ['group_url'] },
@@ -448,6 +473,7 @@ export const LINKEDIN_TOOLS: LinkedinTool[] = [
     },
     {
         name: 'list_conversations',
+        reads: true,
         description:
             "The user's LinkedIn inbox, most recent first. With sales_nav: true, the Sales Navigator InMail inbox instead (category INBOX, UNREAD, ARCHIVED or SENT). Pass next_cursor from the last answer to go further back.",
         inputSchema: {
@@ -466,6 +492,7 @@ export const LINKEDIN_TOOLS: LinkedinTool[] = [
     },
     {
         name: 'get_conversation',
+        reads: true,
         description: 'The messages of one conversation, most recent first, by conversation_id or by the other person’s profile_url. A message from the user carries their own profile URL as sender. To open a file in a message, pass its download_url to linkedin_pro_download_attachment: its `url` is LinkedIn’s private link and does not open.',
         inputSchema: {
             type: 'object',

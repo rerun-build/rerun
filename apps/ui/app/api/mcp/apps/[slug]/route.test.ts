@@ -69,7 +69,7 @@ describe('POST /api/mcp/apps/[slug] for a coworker with no account attached', ()
     })
 })
 
-const JANE = { id: 'connection-1', workspace_id: WORKSPACE_ID, app_slug: 'linkedin', status: 'connected', pause_reason: null, provider_account_id: 'linkup-account-1', provider_member_id: 'jane-doe', label: 'Jane' }
+const JANE = { id: 'connection-1', workspace_id: WORKSPACE_ID, app_slug: 'linkedin', status: 'connected', pause_reason: null, provider_account_id: 'linkup-account-1', provider_member_id: 'jane-doe', label: 'Jane', ask_before_posting: false }
 const BEA = { ...JANE, id: 'connection-2', provider_account_id: 'linkup-account-2', provider_member_id: 'bea-martin', label: 'Bea' }
 
 // A coworker bound to connected LinkedIn accounts of its own workspace, whose counters read `counts`
@@ -114,14 +114,24 @@ describe('POST /api/mcp/apps/[slug] and the tools it does not load', () => {
         expect(names.length).toBeLessThanOrEqual(20)
     })
 
-    it('reads a scope of the directory without looking any account up', async () => {
+    it('reads a scope of the directory for a coworker that holds no account', async () => {
+        withServiceRole(workspaceWith(0))
         const result = await answer(rpc('tools/call', { name: 'list_tools', arguments: { scope: 'recruiter' } }))
 
         const scope = JSON.parse(result.content[0].text)
         expect(scope.tools.map((tool: { name: string }) => tool.name)).toContain('recruiter_list_projects')
         expect(scope.requires).toBe('a LinkedIn Recruiter seat')
+        expect(scope).not.toHaveProperty('read_with')
         expect(result.isError).toBeUndefined()
-        expect(createServiceRoleClient).not.toHaveBeenCalled()
+        expect(runAction).not.toHaveBeenCalled()
+    })
+
+    it('says how to read without a yes once the account of the coworker asks before posting', async () => {
+        withServiceRole(workspaceWithBoundAccount([1], [{ ...JANE, ask_before_posting: true }]))
+        const result = await answer(rpc('tools/call', { name: 'list_tools', arguments: { scope: 'posts' } }))
+
+        expect(JSON.parse(result.content[0].text).read_with).toContain('linkedin_pro_read_tool')
+        expect(runAction).not.toHaveBeenCalled()
     })
 
     it('refuses a tool the directory does not hold before touching the account', async () => {

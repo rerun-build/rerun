@@ -1,32 +1,33 @@
 import { markWorkToolConnected } from '@/app/api/_services/getting-started.service'
 import 'server-only'
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { PLAN_PRICES_CENTS, TRIAL_DAYS, basePriceCents } from '@rerun/contracts'
+import { PLAN_PRICES_CENTS, TRIAL_DAYS, appNeedsSlot, basePriceCents, type SlotAppSlug } from '@rerun/contracts'
 import { actorFromContext, assertAgentInWorkspace, type Actor } from '@/app/api/_auth/access'
 import { assertPermissionOnAgent } from '@/app/api/_auth/permissions'
 import { AuthorizationError, requireWorkspaceContext } from '@/app/api/_auth/ownership'
 import type { Database } from '@/app/api/database.types'
 import { auditByOfCaller, recordAudit } from '@/app/api/_services/audit.service'
+import { freeTerms, readCoworkerAppAccess, type AppAccess, type AppTerms } from '@/app/api/_services/coworker-app-access.service'
 import { getWorkspaceConnection } from '@/app/api/_services/workspace-engine.service'
 import { accountHolders, assertPaidAccountInReach, paidAccountReach } from '@/app/api/_services/paid-account-reach'
 import { reportWorkspaceEvent } from '@/lib/apps/analytics'
-import { dropWakeTrigger, syncAppConnector, unbindAccount, unbindConnection } from '@/lib/apps/bindings'
+import { syncAppConnector, unbindAccount, unbindConnection } from '@/lib/apps/bindings'
 import { parseDisconnectedSetup, readSetup } from '@/lib/apps/disconnected-setup'
 import type { ChatAccessRow } from '@/lib/apps/whatsapp/chat-access'
 import { claimQuota, updateConnection, workspaceScope } from '@/lib/apps/connections'
 import { appInfo, isWakeEventOf } from '@/lib/apps/catalog'
-import { workspaceBrand } from '@/lib/brand/workspace'
 import { loginLinkedin, type LinkedinCredentials } from '@/lib/apps/linkedin/connect'
 import { loginWhatsapp } from '@/lib/apps/whatsapp/connect'
 import { LinkupError, createWebhook, deleteAccount, resendCheckpointCode, submitCheckpoint, type LinkupLinkCode, type LinkupLoginResult } from '@/lib/apps/linkup/client'
 import { linkupAccountName } from '@/lib/apps/linkup/namespace'
 import { DAILY_LOGIN_ATTEMPT_LIMIT, dayKey } from '@/lib/apps/quotas'
 import { appDefinition, linkupApp } from '@/lib/apps/registry'
+import { setAccountEvents } from '@/lib/apps/wake-triggers'
 import { openChatCounts } from '@/lib/apps/telegram/connections'
 import { canRemoveSlot, type ConnectAllowance } from '@/lib/apps/slots'
 import { SLOT_PAUSE_REASONS, subscriberTrialOpen } from '@/lib/apps/slots-sync'
 import { addPaidSlot, addTrialSlot, slotQuantity } from '@/lib/apps/stripe-slots'
-import { APP_CONNECTION_COLUMNS, SLOT_HOLDING_STATUSES, type AgentAppAccount, type AppConnectionStatus, type AppSlug, type AppsOverview, type ConnectOutcome } from '@/lib/apps/types'
+import { APP_ADDON_KEYS, APP_CONNECTION_COLUMNS, SLOT_HOLDING_STATUSES, type AgentAppAccount, type AppConnectionStatus, type AppSlug, type AppsOverview, type ConnectOutcome } from '@/lib/apps/types'
 import { subscriptionPeriodEndIso } from '@/ee/lib/billing/marketplace'
 import {
     adoptPendingLifetimeAddonsSubscription,
@@ -36,7 +37,6 @@ import {
     settleLifetimeAddonsCheckout,
 } from '@/ee/services/lifetime-addons.service'
 import { intervalOfItems, stripe } from '@/ee/lib/billing/stripe'
-import { createTrigger as engineCreateTrigger } from '@/lib/engine/client'
 import { readRegistry } from '@/lib/services/registry'
 import { appUrl } from '@/lib/app-url'
 import { AppError, type ErrorCode, type ErrorParams } from '@/lib/i18n/action-error'
@@ -50,7 +50,6 @@ type WorkspaceAppInsert = Database['public']['Tables']['workspace_apps']['Insert
 type WorkspaceAppUpdate = Database['public']['Tables']['workspace_apps']['Update']
 type TrialClaimInsert = Database['public']['Tables']['app_trial_claims']['Insert']
 type BindingInsert = Database['public']['Tables']['app_connection_agents']['Insert']
-type BindingUpdate = Database['public']['Tables']['app_connection_agents']['Update']
 
 export type AppRefusalReason = 'needs_slot' | 'not_entitled' | 'paused' | 'too_many_attempts' | 'refused' | 'trial_used' | 'duplicate' | 'unknown'
 
@@ -75,24 +74,13 @@ function slotsInUseOf(state: SlotState): number {
     return Math.max(0, occupying - (subscriberTrialOpen(state.app) ? 1 : 0))
 }
 
-export async function getAppsOverview(slug: AppSlug): Promise<AppsOverview> {
-    const ctx = await requireWorkspaceContext()
-    const { workspace, supabase } = ctx
-    const [state, reach] = await Promise.all([readSlotState(supabase, workspace.id, slug), paidAccountReach(actorFromContext(ctx))])
-    const { data: rows } = await selectMany(supabase, 'app_connections', APP_CONNECTION_COLUMNS, { workspace_id: workspace.id, app_slug: slug, status: [...SLOT_HOLDING_STATUSES] }, { column: 'created_at', ascending: true })
-    // A member who sees neither every Box nor the paid apps' bill gets the accounts in reach alone.
-    const holders = await accountHolders(supabase, reach, (rows ?? []).map(connection => connection.id))
-    const connections = (rows ?? []).filter(connection => holders.inReach(connection.id))
-    const chatsOf = slug === 'telegram' ? await openChatCounts(supabase, connections.map(connection => connection.id)) : null
+function slotTerms(slug: SlotAppSlug, state: SlotState): AppTerms {
     const interval = state.subscription ? intervalOfItems(state.subscription.items.data) : 'monthly'
     const slotsInUse = slotsInUseOf(state)
-
     return {
-        slug,
-        name: appDefinition(slug).name,
         stripeSlots: state.stripeSlots,
         heldSlots: state.app?.slots ?? state.stripeSlots,
-        slotPriceCents: PLAN_PRICES_CENTS[interval][appDefinition(slug).addonKey],
+        slotPriceCents: PLAN_PRICES_CENTS[interval][APP_ADDON_KEYS[slug]],
         planPriceCents: basePriceCents(interval),
         interval,
         workspaceTrialing: state.workspaceTrialing,
@@ -107,6 +95,27 @@ export async function getAppsOverview(slug: AppSlug): Promise<AppsOverview> {
         allowance: allowanceOf(state),
         slotsInUse,
         canRemoveSlot: canRemoveSlot(state.stripeSlots, slotsInUse),
+    }
+}
+
+async function appTerms(supabase: Client, workspaceId: number, slug: AppSlug): Promise<AppTerms> {
+    return appNeedsSlot(slug) ? slotTerms(slug, await readSlotState(supabase, workspaceId, slug)) : freeTerms(await readCoworkerAppAccess(supabase, workspaceId, slug))
+}
+
+export async function getAppsOverview(slug: AppSlug): Promise<AppsOverview> {
+    const ctx = await requireWorkspaceContext()
+    const { workspace, supabase } = ctx
+    const [terms, reach] = await Promise.all([appTerms(supabase, workspace.id, slug), paidAccountReach(actorFromContext(ctx))])
+    const { data: rows } = await selectMany(supabase, 'app_connections', APP_CONNECTION_COLUMNS, { workspace_id: workspace.id, app_slug: slug, status: [...SLOT_HOLDING_STATUSES] }, { column: 'created_at', ascending: true })
+    // A member who sees neither every Box nor the paid apps' bill gets the accounts in reach alone.
+    const holders = await accountHolders(supabase, reach, (rows ?? []).map(connection => connection.id))
+    const connections = (rows ?? []).filter(connection => holders.inReach(connection.id))
+    const chatsOf = slug === 'telegram' ? await openChatCounts(supabase, connections.map(connection => connection.id)) : null
+
+    return {
+        slug,
+        name: appDefinition(slug).name,
+        ...terms,
         accountCount: rows?.length ?? 0,
         connections: connections.map(connection => ({
             id: connection.id,
@@ -128,7 +137,7 @@ export async function getAppsOverview(slug: AppSlug): Promise<AppsOverview> {
 // no slots subscription yet is sent to Checkout for it.
 export type AddSlotOutcome = { trialSlot: boolean; checkoutUrl: string | null }
 
-export async function addAppSlot(slug: AppSlug, requestId: string): Promise<AddSlotOutcome> {
+export async function addAppSlot(slug: SlotAppSlug, requestId: string): Promise<AddSlotOutcome> {
     const { workspace, supabase } = await requireWorkspaceContext()
     let state = await readSlotState(supabase, workspace.id, slug)
     const app = appDefinition(slug)
@@ -141,7 +150,7 @@ export async function addAppSlot(slug: AppSlug, requestId: string): Promise<AddS
     // A Checkout already paid whose webhook has not landed holds the slot this click asks for.
     if (state.lifetime && !state.subscription && (await adoptPendingLifetimeAddonsSubscription())) state = await readSlotState(supabase, workspace.id, slug)
     if (!state.subscription) {
-        const checkoutUrl = await createLifetimeAddonsCheckout(slug, app.addonKey, requestId, { trial: state.lifetimeTrialAvailable })
+        const checkoutUrl = await createLifetimeAddonsCheckout(slug, APP_ADDON_KEYS[slug], requestId, { trial: state.lifetimeTrialAvailable })
         await reportWorkspaceEvent(supabase, workspace.id, 'app_slot_checkout', { app: slug, trial: state.lifetimeTrialAvailable })
         return { trialSlot: false, checkoutUrl }
     }
@@ -150,16 +159,16 @@ export async function addAppSlot(slug: AppSlug, requestId: string): Promise<AddS
     if (state.lifetime && subscription.cancel_at_period_end) {
         subscription = await resumeLifetimeAddons(subscription)
         // The slot given back is still on the bill until the renewal: keeping it is all this click asks.
-        if (slotQuantity(subscription, app.addonKey) > 0) return { trialSlot: false, checkoutUrl: null }
+        if (slotQuantity(subscription, APP_ADDON_KEYS[slug]) > 0) return { trialSlot: false, checkoutUrl: null }
     }
 
     if (state.workspaceTrialing) {
         if (state.stripeSlots > 0) throw new AppActionError('needs_slot', state.lifetime ? 'appSlotsTrialOneSlot' : 'appTrialOneSlot', { provider: app.providerLabel })
-        await addTrialSlot(subscription, app.addonKey, `trial-slot-${requestId}`)
+        await addTrialSlot(subscription, APP_ADDON_KEYS[slug], `trial-slot-${requestId}`)
         await reportWorkspaceEvent(supabase, workspace.id, 'app_slot_added', { app: slug, trial_slot: true })
         return { trialSlot: true, checkoutUrl: null }
     }
-    await addPaidSlot(subscription, app.addonKey, `slot-${requestId}`)
+    await addPaidSlot(subscription, APP_ADDON_KEYS[slug], `slot-${requestId}`)
     // Set to end with nothing but a machine size given back on it: it runs on now that it carries the slot.
     if (state.lifetime && subscription.cancel_at_period_end) await resumeLifetimeAddons(await stripe.subscriptions.retrieve(subscription.id))
     await reportWorkspaceEvent(supabase, workspace.id, 'app_slot_added', { app: slug, trial_slot: false })
@@ -168,13 +177,13 @@ export async function addAppSlot(slug: AppSlug, requestId: string): Promise<AddS
 
 // A lifetime workspace gives a slot back one at a time, from the app or from its billing dialog. A
 // plan's slots are changed with the plan.
-export async function removeAppSlot(slug: AppSlug): Promise<void> {
+export async function removeAppSlot(slug: SlotAppSlug): Promise<void> {
     const { workspace, supabase } = await requireWorkspaceContext()
     const state = await readSlotState(supabase, workspace.id, slug)
     const app = appDefinition(slug)
     if (!state.lifetime || !state.subscription) throw new AppActionError('not_entitled', 'appSubscribeToAddSlot', { provider: app.providerLabel })
     if (!canRemoveSlot(state.stripeSlots, slotsInUseOf(state))) throw new AppActionError('needs_slot', 'appSlotInUse', { provider: app.providerLabel })
-    await removeLifetimeAddonSlot(state.subscription, app.addonKey)
+    await removeLifetimeAddonSlot(state.subscription, APP_ADDON_KEYS[slug])
 }
 
 // Back from the Checkout of a lifetime workspace's first slot.
@@ -199,14 +208,14 @@ function refusal(slug: AppSlug, err: unknown): AppActionError {
     return new AppActionError('unknown', 'connectionFailedRetry')
 }
 
-export function assertCanConnect(state: SlotState, slug: AppSlug): void {
+export function assertCanConnect(state: AppAccess, slug: AppSlug): void {
     const app = appDefinition(slug)
     if (!state.entitled) throw new AppActionError('not_entitled', 'appSubscribeToConnect', { provider: app.providerLabel })
     if (state.boxesArchived || state.app?.status === 'frozen') throw new AppActionError('paused', 'workspacePaused')
 }
 
-export async function openConnection(supabase: Client, workspaceId: number, userId: string, slug: AppSlug): Promise<string> {
-    const { data, error } = await supabase.from('app_connections').insert<ConnectionInsert>({ workspace_id: workspaceId, app_slug: slug, connected_by: userId, status: 'connecting' }).select('id').single()
+export async function openConnection(supabase: Client, workspaceId: number, userId: string, slug: AppSlug, setup: Pick<ConnectionInsert, 'ask_before_posting'> = {}): Promise<string> {
+    const { data, error } = await supabase.from('app_connections').insert<ConnectionInsert>({ workspace_id: workspaceId, app_slug: slug, connected_by: userId, status: 'connecting', ...setup }).select('id').single()
     if (error || !data) throw new Error(error?.message ?? 'Could not open the connection')
     return data.id
 }
@@ -221,7 +230,7 @@ export async function claimLoginAttempt(supabase: Client, workspaceId: number, s
 
 // Opens or reopens the connection row, then signs in at Linkup with what `signIn` sends. Shared by
 // every app: only what is sent to Linkup differs.
-async function startConnection(slug: AppSlug, reconnectId: string | undefined, signIn: (accountName: string) => Promise<LinkupLoginResult>): Promise<ConnectOutcome> {
+async function startConnection(slug: SlotAppSlug, reconnectId: string | undefined, signIn: (accountName: string) => Promise<LinkupLoginResult>): Promise<ConnectOutcome> {
     const { workspace, userId, supabase } = await requireWorkspaceContext()
     const state = await readSlotState(supabase, workspace.id, slug)
     assertCanConnect(state, slug)
@@ -234,7 +243,7 @@ async function startConnection(slug: AppSlug, reconnectId: string | undefined, s
     if (!reconnecting && allowanceOf(state) === 'buy_slot') throw new AppActionError('needs_slot', 'appSlotsTaken', { provider: appDefinition(slug).providerLabel })
     await claimLoginAttempt(supabase, workspace.id, slug)
 
-    const connectionId = reconnecting?.id ?? (await openConnection(supabase, workspace.id, userId, slug))
+    const connectionId = reconnecting?.id ?? (await openConnection(supabase, workspace.id, userId, slug, { ask_before_posting: state.holding.length > 0 && state.holding.every(connection => connection.ask_before_posting) }))
     if (reconnecting) await updateConnection(supabase, connectionId, { status: 'connecting', paused_until: null })
 
     let result: LinkupLoginResult
@@ -260,15 +269,15 @@ export async function connectWhatsapp(input: WhatsappConnectInput): Promise<Conn
     return startConnection('whatsapp', input.connectionId, accountName => loginWhatsapp({ phoneNumber: input.phoneNumber, pairingCode: input.pairingCode }, accountName))
 }
 
-type ConnectingRow = { slug: AppSlug; providerAccountId: string; label: string | null }
+type ConnectingRow = { slug: SlotAppSlug; providerAccountId: string; label: string | null }
 
-async function connectingRow(supabase: Client, workspaceId: number, slug: AppSlug, connectionId: string): Promise<ConnectingRow> {
+async function connectingRow(supabase: Client, workspaceId: number, slug: SlotAppSlug, connectionId: string): Promise<ConnectingRow> {
     const { data: connection } = await selectMaybeSingle(supabase, 'app_connections', ['provider_account_id', 'status', 'label'] as const, { id: connectionId, workspace_id: workspaceId, app_slug: slug })
     if (!connection?.provider_account_id || connection.status !== 'connecting') throw new AuthorizationError('accountNotFound')
     return { slug, providerAccountId: connection.provider_account_id, label: connection.label }
 }
 
-export async function submitAppCheckpoint(slug: AppSlug, connectionId: string, code?: string): Promise<ConnectOutcome> {
+export async function submitAppCheckpoint(slug: SlotAppSlug, connectionId: string, code?: string): Promise<ConnectOutcome> {
     const { workspace, userId, supabase } = await requireWorkspaceContext()
     const connection = await connectingRow(supabase, workspace.id, slug, connectionId)
     try {
@@ -282,7 +291,7 @@ export async function submitAppCheckpoint(slug: AppSlug, connectionId: string, c
 }
 
 // A new code sent by LinkedIn, or a new QR code for WhatsApp, which comes back in the answer.
-export async function resendAppCode(slug: AppSlug, connectionId: string): Promise<LinkupLinkCode | null> {
+export async function resendAppCode(slug: SlotAppSlug, connectionId: string): Promise<LinkupLinkCode | null> {
     const { workspace, supabase } = await requireWorkspaceContext()
     const connection = await connectingRow(supabase, workspace.id, slug, connectionId)
     try {
@@ -303,7 +312,7 @@ export async function cancelAppConnect(slug: AppSlug, connectionId: string): Pro
     await updateConnection(supabase, connectionId, { status: reconnecting ? 'needs_reconnect' : 'deleted' })
 }
 
-async function advance(supabase: Client, slug: AppSlug, workspaceId: number, userId: string, connectionId: string, result: LinkupLoginResult, reconnecting: boolean): Promise<ConnectOutcome> {
+async function advance(supabase: Client, slug: SlotAppSlug, workspaceId: number, userId: string, connectionId: string, result: LinkupLoginResult, reconnecting: boolean): Promise<ConnectOutcome> {
     const { data: previous } = await selectMaybeSingle(supabase, 'app_connections', ['provider_account_id', 'provider_webhook_id'] as const, { id: connectionId })
     const sameAccount = previous?.provider_account_id === result.accountId
     if (!sameAccount) {
@@ -331,7 +340,7 @@ async function advance(supabase: Client, slug: AppSlug, workspaceId: number, use
     }
 }
 
-async function finishConnection(supabase: Client, slug: AppSlug, workspaceId: number, userId: string, connectionId: string, accountId: string, reconnecting: boolean, webhookKept: boolean): Promise<ConnectOutcome> {
+async function finishConnection(supabase: Client, slug: SlotAppSlug, workspaceId: number, userId: string, connectionId: string, accountId: string, reconnecting: boolean, webhookKept: boolean): Promise<ConnectOutcome> {
     const app = linkupApp(slug)
     const { label, memberId } = await app.profile(accountId)
 
@@ -364,7 +373,7 @@ async function finishConnection(supabase: Client, slug: AppSlug, workspaceId: nu
     return { status: 'connected', connectionId, label, trialEndsAt }
 }
 
-export async function claimSubscriberTrial(supabase: Client, slug: AppSlug, workspaceId: number, memberId: string): Promise<string> {
+async function claimSubscriberTrial(supabase: Client, slug: SlotAppSlug, workspaceId: number, memberId: string): Promise<string> {
     const { error } = await supabase.from('app_trial_claims').insert<TrialClaimInsert>({ app_slug: slug, workspace_id: workspaceId, provider_member_id: memberId })
     if (error?.code === '23505') throw new AppActionError('trial_used', 'appTrialUsed', { provider: appDefinition(slug).providerLabel })
     if (error) throw new Error(error.message)
@@ -389,15 +398,15 @@ export async function ensureWorkspaceApp(supabase: Client, slug: AppSlug, worksp
 
 export type SlotClaim = { state: SlotState; allowance: ConnectAllowance }
 
-export async function readSlotClaim(supabase: Client, workspaceId: number, slug: AppSlug, excludeConnectionId?: string): Promise<SlotClaim> {
+async function readSlotClaim(supabase: Client, workspaceId: number, slug: SlotAppSlug, excludeConnectionId?: string): Promise<SlotClaim> {
     const state = await readSlotState(supabase, workspaceId, slug)
     return { state, allowance: allowanceOf(state, excludeConnectionId) }
 }
 
 // Puts a new account into its slot, billed or on trial, and turns the app on. Returns when its trial ends.
-export async function takeSlot(supabase: Client, slug: AppSlug, { state, allowance }: SlotClaim, connectionId: string, memberId: string): Promise<string | null> {
+export async function takeSlot(supabase: Client, slug: SlotAppSlug, { state, allowance }: SlotClaim, connectionId: string, memberId: string): Promise<string | null> {
     const trialEndsAt = allowance === 'subscriber_trial' ? await claimSubscriberTrial(supabase, slug, state.workspaceId, memberId) : null
-    if (allowance === 'workspace_trial_slot' && state.subscription) await addTrialSlot(state.subscription, appDefinition(slug).addonKey, `trial-slot-${connectionId}`)
+    if (allowance === 'workspace_trial_slot' && state.subscription) await addTrialSlot(state.subscription, APP_ADDON_KEYS[slug], `trial-slot-${connectionId}`)
     const kept = slotsToKeep(state, connectionId)
     if (kept) await resumeLifetimeAddons(kept)
     await ensureWorkspaceApp(supabase, slug, state.workspaceId, trialEndsAt)
@@ -410,7 +419,7 @@ export async function takeSlot(supabase: Client, slug: AppSlug, { state, allowan
 // until it is removed from Billing: a slot is what is sold, not an account.
 export async function disconnectConnection(slug: AppSlug, connectionId: string): Promise<void> {
     const { workspace, supabase } = await requireWorkspaceContext()
-    const { data: connection } = await selectMaybeSingle(supabase, 'app_connections', ['provider_account_id', 'status', 'unlisted_agent_id', 'ignore_unlisted'] as const, { id: connectionId, workspace_id: workspace.id, app_slug: slug })
+    const { data: connection } = await selectMaybeSingle(supabase, 'app_connections', ['provider_account_id', 'status', 'unlisted_agent_id', 'ignore_unlisted', 'ask_before_posting'] as const, { id: connectionId, workspace_id: workspace.id, app_slug: slug })
     if (!connection || connection.status === 'deleted') throw new AuthorizationError('accountNotFound')
     const setup = await readSetup(supabase, connectionId, connection)
     if (connection.provider_account_id) await appDefinition(slug).deleteProviderAccount(connection.provider_account_id)
@@ -448,6 +457,8 @@ async function restorePreviousSetup(supabase: Client, slug: AppSlug, workspaceId
         await updateConnection(supabase, previous.id, { disconnected_setup: null })
         if (!setup.success) return null
         pending = setup.data.coworkers.length
+        // Before any coworker holds the account again: none may post without asking in between.
+        if (setup.data.askBeforePosting) await updateConnection(supabase, connectionId, { ask_before_posting: true })
 
         const { data: agents } = await selectMany(supabase, 'agents', ['id', 'engine_agent_id'] as const, { id: setup.data.coworkers.map(coworker => coworker.agentId), workspace_id: workspaceId })
         const conn = await getWorkspaceConnection(workspaceId)
@@ -556,8 +567,8 @@ async function recordAccountHolders(actor: Actor, slug: AppSlug, connectionId: s
     }
 }
 
-// The hub creates the trigger on the engine, and only it knows its token: the webhook fires it as
-// any caller of its public URL would. Turning every event off removes the trigger altogether.
+// The events of the account that wake the coworker. Its trigger on the engine follows them
+// (lib/apps/wake-triggers.ts); no event left pauses it.
 export async function setAgentWakeEvents(slug: AppSlug, agentId: string, connectionId: string, events: string[]): Promise<void> {
     const { agent: owned } = await assertPermissionOnAgent(agentId, 'apps.connect')
     const { workspace, supabase } = await requireWorkspaceContext()
@@ -565,36 +576,8 @@ export async function setAgentWakeEvents(slug: AppSlug, agentId: string, connect
 }
 
 async function applyWakeEvents(supabase: Client, workspaceId: number, agent: { id: string; engine_agent_id: string | null }, slug: AppSlug, connectionId: string, events: string[]): Promise<void> {
-    const app = linkupApp(slug)
     const wanted = [...new Set(events.filter(event => isWakeEventOf(slug, event)))]
-    const { data: bindings } = await selectMany(supabase, 'app_connection_agents', ['connection_id', 'trigger_slug'] as const, { agent_id: agent.id, app_slug: slug })
-    const binding = bindings?.find(candidate => candidate.connection_id === connectionId)
-    if (!binding) throw new AppActionError('unknown', 'appPickAccountFirst', { provider: app.providerLabel })
-
-    if (wanted.length === 0) return dropWakeTrigger(supabase, workspaceId, agent.id, connectionId, slug)
-
-    let trigger = binding.trigger_slug ? { slug: binding.trigger_slug } : null
-    let token: string | null = null
-    if (!trigger) {
-        if (!agent.engine_agent_id) throw new AppActionError('unknown', 'coworkerNotRunning')
-        const conn = await getWorkspaceConnection(workspaceId)
-        const name = bindings?.some(other => other.trigger_slug) ? await accountTriggerName(supabase, app.wakeTrigger.name, connectionId) : app.wakeTrigger.name
-        const created = await engineCreateTrigger(conn, agent.engine_agent_id, { name, description: app.wakeTrigger.description((await workspaceBrand(workspaceId)).name), body: app.wakeTrigger.prompt(wanted), methods: ['POST'] })
-        trigger = { slug: created.slug }
-        token = created.token
-    }
-
-    const { error } = await supabase
-        .from('app_connection_agents')
-        .update<BindingUpdate>({ wake_on_events: wanted, trigger_slug: trigger.slug, ...(token ? { trigger_token: token } : {}), updated_at: new Date().toISOString() })
-        .eq('agent_id', agent.id)
-        .eq('connection_id', connectionId)
-    if (error) throw new Error(error.message)
-}
-
-// The engine keeps one trigger per name: a second account's under the same name would be the first
-// one's, and turning either off would silence both.
-async function accountTriggerName(supabase: Client, name: string, connectionId: string): Promise<string> {
-    const { data: connection } = await selectMaybeSingle(supabase, 'app_connections', ['provider_member_id'] as const, { id: connectionId })
-    return `${name} (${connection?.provider_member_id ?? connectionId})`
+    const { data: binding } = await selectMaybeSingle(supabase, 'app_connection_agents', ['connection_id'] as const, { agent_id: agent.id, connection_id: connectionId, app_slug: slug })
+    if (!binding) throw new AppActionError('unknown', 'appPickAccountFirst', { provider: appDefinition(slug).providerLabel })
+    await setAccountEvents(supabase, { ...agent, workspace_id: workspaceId }, slug, connectionId, wanted)
 }

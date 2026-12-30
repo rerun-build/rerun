@@ -2,16 +2,16 @@ import { authenticateEngineToken, getWorkspaceConnection } from '@/app/api/_serv
 import { brandTools } from '@/lib/brand/text'
 import { workspaceBrand } from '@/lib/brand/workspace'
 import { reportWorkspaceEvent } from '@/lib/apps/analytics'
-import { APP_LIST_TOOLS, APP_RUN_TOOL } from '@/lib/apps/catalog'
-import { agentConnections, connectionScope, countUsage, pickConnection, updateConnection } from '@/lib/apps/connections'
-import { listedTools, readDirectory, resolveRunTool, takeAccount } from '@/lib/apps/directory'
+import { APP_LIST_TOOLS, APP_READ_TOOL, APP_RUN_TOOL } from '@/lib/apps/catalog'
+import { agentConnections, type AgentConnection, connectionScope, countUsage, pickConnection, updateConnection } from '@/lib/apps/connections'
+import { listedTools, readDirectory, resolveReadTool, resolveRunTool, takeAccount } from '@/lib/apps/directory'
 import { runAction } from '@/lib/apps/linkup/client'
 import { linkupToolFailure } from '@/lib/apps/linkup/tool-failure'
 import { slackToolFailure } from '@/lib/apps/slack/tool-failure'
 import { telegramToolFailure } from '@/lib/apps/telegram/tool-failure'
 import { appDefinition } from '@/lib/apps/registry'
 import { AppToolRefusal, missingRequired, toolParams } from '@/lib/apps/tools'
-import { isAppSlug } from '@/lib/apps/types'
+import { isAppSlug, type AppSlug } from '@/lib/apps/types'
 import { accessOfRow, CHAT_ACCESS_COLUMNS, chatAccessRefusal, keepsChats, listVisibleConversations, visibleToolResult, type WhatsappChatAccess } from '@/lib/apps/whatsapp/chat-access'
 import { negotiatedProtocolVersion, rpcError, rpcResult, toolError, toolResult, type RpcRequest } from '@/lib/mcp/hub-rpc'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
@@ -29,6 +29,12 @@ async function callingAgent(supabase: ReturnType<typeof createServiceRoleClient>
     if (!engineAgentId) return null
     const { data } = await selectMaybeSingle(supabase, 'agents', ['id'] as const, { engine_agent_id: engineAgentId, workspace_id: workspaceId })
     return data
+}
+
+async function heldAccounts(engineAgentId: string, workspaceId: number, slug: AppSlug): Promise<AgentConnection[]> {
+    const supabase = createServiceRoleClient()
+    const agent = await callingAgent(supabase, engineAgentId, workspaceId)
+    return agent ? agentConnections(supabase, agent.id, slug) : []
 }
 
 // Null when it cannot be read: the call is then refused rather than run with no limit.
@@ -64,19 +70,17 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
     const engineAgentId = req.headers.get('x-rerun-agent') ?? ''
 
     if (method === 'tools/list') {
-        const supabase = createServiceRoleClient()
-        const agent = await callingAgent(supabase, engineAgentId, engine.workspaceId)
-        const [tools, brand] = await Promise.all([agent ? agentConnections(supabase, agent.id, slug).then(connections => listedTools(app, connections)) : listedTools(app, []), workspaceBrand(engine.workspaceId)])
-        return rpcResult(id, { tools: brandTools(tools, brand) })
+        const [accounts, brand] = await Promise.all([heldAccounts(engineAgentId, engine.workspaceId, slug), workspaceBrand(engine.workspaceId)])
+        return rpcResult(id, { tools: brandTools(listedTools(app, accounts), brand) })
     }
 
     if (method !== 'tools/call') return rpcError(id, -32601, `Method not found: ${method}`)
 
     const toolName = typeof rpcParams?.name === 'string' ? rpcParams.name : ''
     const { account, call: callArguments } = takeAccount((rpcParams?.arguments ?? {}) as Record<string, unknown>)
-    if (toolName === APP_LIST_TOOLS) return toolResult(id, readDirectory(app, callArguments.scope))
+    if (toolName === APP_LIST_TOOLS) return toolResult(id, readDirectory(app, callArguments.scope, await heldAccounts(engineAgentId, engine.workspaceId, slug)))
 
-    const call = toolName === APP_RUN_TOOL ? resolveRunTool(app, callArguments) : { tool: app.tools.find(candidate => candidate.name === toolName), args: callArguments }
+    const call = toolName === APP_RUN_TOOL ? resolveRunTool(app, callArguments) : toolName === APP_READ_TOOL ? resolveReadTool(app, callArguments) : { tool: app.tools.find(candidate => candidate.name === toolName), args: callArguments }
     if ('refusal' in call) return toolError(id, call.refusal)
     const { tool, args } = call
     if (!tool) return rpcError(id, -32601, `Unknown tool: ${String(rpcParams?.name)}`)

@@ -81,7 +81,7 @@ export const vaultCatalogAppSchema = z.object({
     multiInstance: z.boolean(),
     thirdParty: z.boolean(),
     authMethods: z.array(authMethodSummarySchema),
-    // A paid app (LinkedIn Pro, WhatsApp Pro, Slack Pro), connected on its own screen rather than with
+    // A paid app (LinkedIn Pro, WhatsApp Pro, Slack), connected on its own screen rather than with
     // the methods above. Only the builds that connect paid apps get one in the catalog.
     paidApp: paidAppSlugSchema.optional(),
     // An app Rerun pays per call (X): what one unit of it (`post`) takes off the Rerun credit.

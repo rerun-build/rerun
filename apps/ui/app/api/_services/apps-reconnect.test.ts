@@ -7,10 +7,10 @@ import { stripe } from '@/ee/lib/billing/stripe'
 import { reportWorkspaceEvent } from '@/lib/apps/analytics'
 import { createTrigger, fireTrigger } from '@/lib/engine/client'
 import { readRegistry, upsertRegistryEntry } from '@/lib/services/registry'
-import { getMe, submitCheckpoint } from '@/lib/apps/linkup/client'
+import { getMe, login, submitCheckpoint } from '@/lib/apps/linkup/client'
 import { parseEnvelope } from '@/lib/apps/linkup/envelope'
 import { handleLinkupEnvelope, type InboundConnection } from '@/lib/apps/inbound'
-import { disconnectConnection, submitAppCheckpoint } from './apps.service'
+import { connectWhatsapp, disconnectConnection, submitAppCheckpoint } from './apps.service'
 
 vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/app/api/_auth/access', () => ({ assertAgentAccess: vi.fn(), assertAgentInWorkspace: vi.fn() }))
@@ -22,8 +22,11 @@ vi.mock('@/lib/engine/client', () => ({
     createTrigger: vi.fn(async () => ({ slug: 'whatsapp-messages', token: 'tok-new' })),
     deleteTrigger: vi.fn(async () => undefined),
     fireTrigger: vi.fn(async () => ({ fired: true })),
+    EngineRequestError: class EngineRequestError extends Error {},
     getAgent: vi.fn(async () => ({ config: { mcpServers: [] } })),
+    getTrigger: vi.fn(),
     patchMcpServers: vi.fn(async () => undefined),
+    updateTrigger: vi.fn(),
 }))
 vi.mock('@/lib/services/registry', () => ({ readRegistry: vi.fn(), upsertRegistryEntry: vi.fn() }))
 vi.mock('@/lib/apps/analytics', () => ({ reportWorkspaceEvent: vi.fn() }))
@@ -33,6 +36,7 @@ vi.mock('@/lib/apps/connections', async importOriginal => ({ ...(await importOri
 vi.mock('@/lib/apps/linkup/client', async importOriginal => ({
     ...(await importOriginal<typeof import('@/lib/apps/linkup/client')>()),
     submitCheckpoint: vi.fn(),
+    login: vi.fn(),
     deleteAccount: vi.fn(async () => undefined),
     createWebhook: vi.fn(async () => ({ webhookId: 'wh-new', secret: 'secret' })),
     getMe: vi.fn(),
@@ -179,6 +183,14 @@ describe('a number disconnected and connected again', () => {
         expect(appConnected()).toMatchObject({ restored_coworkers: 1, restore_failures: 0 })
     })
 
+    it('still asks before posting', async () => {
+        const tables = workspace()
+        tables.app_connections[0].ask_before_posting = true
+        await disconnectThenConnect(tables)
+
+        expect(tables.app_connections.find(row => row.id === NEW)).toMatchObject({ ask_before_posting: true })
+    })
+
     it('gives it back once only', async () => {
         const tables = workspace()
         await disconnectThenConnect(tables)
@@ -255,5 +267,17 @@ describe('a number disconnected and connected again', () => {
         expect(tables.app_connection_agents).toEqual([])
         expect(createTrigger).not.toHaveBeenCalled()
         expect(appConnected()).not.toHaveProperty('restored_coworkers')
+    })
+})
+
+describe('a second number', () => {
+    it.each([true, false])('asks before posting when the first one does (%s)', async asks => {
+        const tables = workspace()
+        tables.app_connections = [{ ...tables.app_connections[0], ask_before_posting: asks }]
+        signedInAs(tables)
+        vi.mocked(login).mockRejectedValue(new Error('stopped after the account is opened'))
+
+        await expect(connectWhatsapp({ phoneNumber: '+33600000000', pairingCode: true })).rejects.toThrow()
+        expect(tables.app_connections.at(-1)).toMatchObject({ connected_by: 'u-1', ask_before_posting: asks })
     })
 })

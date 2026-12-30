@@ -167,6 +167,19 @@ describe('decompileService', () => {
     })
 })
 
+describe('compileService for an app of the workspace', () => {
+    beforeEach(() => vi.clearAllMocks())
+
+    const appManifest = (appSlug: string) =>
+        serviceManifestSchema.parse({ slug: `${appSlug}-pro`, name: appSlug, authMethods: [{ id: 'app', kind: 'app', app: { appSlug }, mcpServers: [{ name: `${appSlug}_pro`, transport: 'http', url: `https://hub.test/api/mcp/apps/${appSlug}` }] }] })
+
+    it('asks before posting on a lent account until its own setting is written, never on the coworker’s own app', async () => {
+        await compileService('agent', appManifest('linkedin'), {})
+        await compileService('agent', appManifest('slack'), {})
+        expect(vi.mocked(patchMcpServers).mock.calls.map(([, , { upsert }]) => upsert![0].askBeforeWriting)).toEqual([true, undefined])
+    })
+})
+
 const firebase = serviceManifestSchema.parse({
     slug: 'firebase',
     name: 'Firebase',

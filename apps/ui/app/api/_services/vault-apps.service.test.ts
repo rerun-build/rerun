@@ -3,17 +3,21 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { paidAppFlag, unbindAgent } from '@rerun/cloud/apps.server'
 import type { Actor } from '@/app/api/_auth/access'
 import { can, visibleSpaceIds } from '@/app/api/_auth/access'
-import { assertPermissionOnAgent } from '@/app/api/_auth/permissions'
-import { selectMany } from '@/supabase/supabase-helpers'
+import { assertPermission, assertPermissionOnAgent } from '@/app/api/_auth/permissions'
+import { syncAppConnector } from '@/lib/apps/bindings'
+import { createServiceRoleClient } from '@/supabase/serviceRole'
+import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
+import { fakeSupabase } from '@/test/supabase-fake'
 import { attachAgentToConnection, detachAgentFromConnection } from './apps.service'
 import { installService, uninstallService } from './services.service'
-import { attachVaultPaidAccount, detachVaultPaidAccount, vaultPaidAccounts } from './vault-apps.service'
+import { attachVaultPaidAccount, detachVaultPaidAccount, setPaidAccountAskBeforePosting, vaultPaidAccounts } from './vault-apps.service'
 
 vi.mock('@rerun/cloud/apps.server', () => ({ paidAppFlag: vi.fn(), unbindAgent: vi.fn() }))
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn(() => ({})) }))
-vi.mock('@/supabase/supabase-helpers', () => ({ selectMany: vi.fn() }))
+vi.mock('@/supabase/supabase-helpers', () => ({ selectMany: vi.fn(), selectMaybeSingle: vi.fn() }))
+vi.mock('@/lib/apps/bindings', () => ({ syncAppConnector: vi.fn() }))
 vi.mock('@/app/api/_auth/access', () => ({ requireLightSessionActor: vi.fn(), visibleSpaceIds: vi.fn(), can: vi.fn() }))
-vi.mock('@/app/api/_auth/permissions', () => ({ assertPermissionOnAgent: vi.fn() }))
+vi.mock('@/app/api/_auth/permissions', () => ({ assertPermission: vi.fn(), assertPermissionOnAgent: vi.fn() }))
 vi.mock('./apps.service', () => ({ attachAgentToConnection: vi.fn(), detachAgentFromConnection: vi.fn() }))
 vi.mock('./services.service', () => ({ installService: vi.fn(), uninstallService: vi.fn() }))
 
@@ -117,6 +121,47 @@ describe('attachVaultPaidAccount', () => {
         await expect(attachVaultPaidAccount('linkedin', 'conn-a', 'bob', actor)).rejects.toThrow('forbidden')
         expect(installService).not.toHaveBeenCalled()
         expect(attachAgentToConnection).not.toHaveBeenCalled()
+    })
+})
+
+describe('setPaidAccountAskBeforePosting', () => {
+    function account(row: object | null = { app_slug: 'linkedin', ask_before_posting: false }) {
+        const supabase = fakeSupabase(() => ({ data: null }))
+        vi.mocked(createServiceRoleClient).mockReturnValue(supabase.client as never)
+        vi.mocked(selectMaybeSingle).mockResolvedValue({ data: row, error: null } as never)
+        return () => supabase.writes('app_connections').map(write => (write.payload as { ask_before_posting: boolean }).ask_before_posting)
+    }
+
+    it('saves it on the account and copies it on every coworker acting with it', async () => {
+        const saved = account()
+        await setPaidAccountAskBeforePosting('conn-a', true, actor)
+        expect(assertPermission).toHaveBeenCalledWith(actor, 'apps.paid', 'adminOnlyPaidApps')
+        expect(saved()).toEqual([true])
+        expect(vi.mocked(syncAppConnector).mock.calls.map(call => call.slice(1))).toEqual([['alice', 'linkedin'], ['carol', 'linkedin']])
+    })
+
+    it('goes back to what it was when one coworker could not be told', async () => {
+        const saved = account()
+        vi.mocked(syncAppConnector).mockRejectedValueOnce(new Error('machine off'))
+        await expect(setPaidAccountAskBeforePosting('conn-a', true, actor)).rejects.toThrow('machine off')
+        expect(saved()).toEqual([true, false])
+        expect(syncAppConnector).toHaveBeenCalledTimes(4)
+    })
+
+    it('is switched off by the person, never by a coworker acting for them', async () => {
+        const saved = account()
+        const through: Actor = { ...actor, throughCoworker: { spaceId: null } }
+        await expect(setPaidAccountAskBeforePosting('conn-a', false, through)).rejects.toThrow('A coworker cannot switch off')
+        await setPaidAccountAskBeforePosting('conn-a', true, through)
+        expect(saved()).toEqual([true])
+    })
+
+    it('knows no account of another workspace, nor one of Slack', async () => {
+        const saved = account(null)
+        await expect(setPaidAccountAskBeforePosting('conn-z', true, actor)).rejects.toMatchObject({ name: 'AuthorizationError' })
+        account({ app_slug: 'slack', ask_before_posting: false })
+        await expect(setPaidAccountAskBeforePosting('conn-s', true, actor)).rejects.toThrow()
+        expect(saved()).toEqual([])
     })
 })
 

@@ -17,6 +17,7 @@ const mocks = vi.hoisted(() => ({
     vaultPaidAccounts: vi.fn(),
     attachVaultPaidAccount: vi.fn(),
     detachVaultPaidAccount: vi.fn(),
+    setPaidAccountAskBeforePosting: vi.fn(),
     dispatchShareTool: vi.fn(),
     addVaultService: vi.fn(),
     addVaultMcp: vi.fn(),
@@ -49,6 +50,7 @@ vi.mock('./vault-apps.service', () => ({
     vaultPaidAccounts: mocks.vaultPaidAccounts,
     attachVaultPaidAccount: mocks.attachVaultPaidAccount,
     detachVaultPaidAccount: mocks.detachVaultPaidAccount,
+    setPaidAccountAskBeforePosting: mocks.setPaidAccountAskBeforePosting,
 }))
 vi.mock('./vault-install.service', () => ({ addVaultService: mocks.addVaultService, addVaultMcp: mocks.addVaultMcp, moveVariablesToVault: mocks.moveVariablesToVault }))
 vi.mock('./workspace-engine.service', () => import('./no-engine-error'))
@@ -275,8 +277,13 @@ describe('set_vault_entry_approval', () => {
         expect(out.entries[0]).not.toHaveProperty('askBeforeWriting')
     })
 
-    it('refuses a paid account id and a value that is no boolean', async () => {
-        await expect(dispatchVaultTool(ADMIN, 'set_vault_entry_approval', { entryId: 'conn-1', askBeforeWriting: true })).rejects.toThrow('paid app account')
+    it('switches it on a paid account, through the account itself', async () => {
+        await dispatchVaultTool(ADMIN, 'set_vault_entry_approval', { entryId: 'conn-1', askBeforeWriting: true })
+        expect(mocks.setPaidAccountAskBeforePosting).toHaveBeenCalledExactlyOnceWith('conn-1', true, ADMIN)
+        expect(mocks.setVaultEntryAskBeforeWriting).not.toHaveBeenCalled()
+    })
+
+    it('refuses a value that is no boolean', async () => {
         await expect(dispatchVaultTool(ADMIN, 'set_vault_entry_approval', { entryId: 'item-gmail', askBeforeWriting: 'yes' })).rejects.toThrow('askBeforeWriting')
         expect(mocks.setVaultEntryAskBeforeWriting).not.toHaveBeenCalled()
     })

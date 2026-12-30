@@ -5,7 +5,7 @@ import { vaultAccountLabel, type VaultCoworker, type VaultEntryView, type VaultL
 import type { Actor } from '@/app/api/_auth/access'
 import { asString, asStringArray, requireConfirmation, requireString } from '@/lib/mcp/args'
 import { dispatchShareTool } from './mcp-shares.service'
-import { attachVaultPaidAccount, detachVaultPaidAccount, vaultPaidAccounts } from './vault-apps.service'
+import { attachVaultPaidAccount, detachVaultPaidAccount, setPaidAccountAskBeforePosting, vaultPaidAccounts } from './vault-apps.service'
 import { askBeforeWritingOf } from '@/lib/vault/ask-before-writing'
 import type { VaultPaidAccount } from '@/lib/vault/types'
 import { attachVaultEntry, canManageShared, deleteVaultEntry, detachVaultEntry, listVault, renameVaultEntry, setVaultEntryAskBeforeWriting, shareVaultEntry, VaultConflictError, VaultUnavailableError } from './vault.service'
@@ -46,6 +46,7 @@ function paidAccountView(account: VaultPaidAccount, names: Map<string, string>) 
         name: account.name,
         ...(account.label ? { account: account.label } : {}),
         status: account.status,
+        ...(account.askBeforeWriting === undefined ? {} : { askBeforeWriting: account.askBeforeWriting }),
         coworkers: account.agentIds.flatMap(id => (names.has(id) ? [{ id, name: names.get(id) as string }] : [])),
         ...(account.hiddenAgents > 0 ? { hiddenCoworkers: account.hiddenAgents } : {}),
     }
@@ -173,8 +174,8 @@ async function renameEntry(actor: Actor, args: Record<string, unknown>) {
 async function setEntryApproval(actor: Actor, args: Record<string, unknown>) {
     const entryId = requireString(args.entryId, 'entryId')
     if (typeof args.askBeforeWriting !== 'boolean') throw new Error('askBeforeWriting must be true or false.')
-    if (await paidAccount(actor, entryId)) throw new Error('A paid app account (LinkedIn Pro, WhatsApp Pro) has no Ask before posting yet: its server sits with each coworker, outside the Vault.')
-    await setVaultEntryAskBeforeWriting(entryId, args.askBeforeWriting, actor)
+    if (await paidAccount(actor, entryId)) await setPaidAccountAskBeforePosting(entryId, args.askBeforeWriting, actor)
+    else await setVaultEntryAskBeforeWriting(entryId, args.askBeforeWriting, actor)
     return entryAfter(actor, entryId)
 }
 

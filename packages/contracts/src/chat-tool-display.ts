@@ -109,8 +109,10 @@ const isReadable = (value: unknown): value is string => typeof value === 'string
 
 export const argsOf = (input: unknown) => (input && typeof input === 'object' ? (input as Record<string, unknown>) : undefined)
 
-// The call a paid app runs a tool of its directory through.
+// The calls a paid app runs a tool of its directory through: any of them, or one that only reads, which
+// goes through without a yes on an account that asks before posting.
 export const APP_RUN_TOOL = 'run_tool'
+export const APP_READ_TOOL = 'read_tool'
 
 // A tool name as its server lists it, whichever prefix a provider or a model put before it.
 export function bareToolName(name: string, server: string): string {
@@ -121,10 +123,11 @@ export function bareToolName(name: string, server: string): string {
 // A step that ran a tool of an app's directory is named after that tool, under the server prefix
 // of the call, not after the call.
 export function ranToolName(toolName: string, input: unknown): string {
-    if (!toolName.endsWith(`_${APP_RUN_TOOL}`)) return toolName
+    const call = [APP_RUN_TOOL, APP_READ_TOOL].find(name => toolName.endsWith(`_${name}`))
+    if (!call) return toolName
     const ran = argsOf(input)?.tool
     if (typeof ran !== 'string' || !ran) return toolName
-    const head = toolName.slice(0, -APP_RUN_TOOL.length)
+    const head = toolName.slice(0, -call.length)
     return head + bareToolName(ran, trimEndMatching(head.replace(/^mcp__/, ''), /_/))
 }
 

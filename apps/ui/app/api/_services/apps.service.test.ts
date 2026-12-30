@@ -9,8 +9,8 @@ import { withServiceRole } from '@/test/service-role'
 import { stripe } from '@/ee/lib/billing/stripe'
 import { createLifetimeAddonsCheckout, removeLifetimeAddonSlot, resumeLifetimeAddons } from '@/ee/services/lifetime-addons.service'
 import { deleteAccount, submitCheckpoint } from '@/lib/apps/linkup/client'
-import { dropWakeTrigger, syncAppConnector, unbindAccount } from '@/lib/apps/bindings'
-import { createTrigger } from '@/lib/engine/client'
+import { syncAppConnector, unbindAccount } from '@/lib/apps/bindings'
+import { createTrigger, getTrigger, updateTrigger } from '@/lib/engine/client'
 import { addPaidSlot } from '@/lib/apps/stripe-slots'
 import { addAppSlot, attachAgentToConnection, detachAgentFromConnection, getAgentAppAccounts, getAppsOverview, removeAppSlot, setAgentWakeEvents, submitAppCheckpoint, takeSlot, type SlotClaim } from './apps.service'
 
@@ -23,7 +23,8 @@ vi.mock('@/app/api/_auth/ownership', () => ({
 }))
 vi.mock('@/app/api/_services/workspace-engine.service', () => ({ getWorkspaceConnection: vi.fn() }))
 vi.mock('@/lib/apps/bindings', () => ({ syncAppConnector: vi.fn(async () => 1), dropWakeTrigger: vi.fn(), unbindAccount: vi.fn(), unbindConnection: vi.fn() }))
-vi.mock('@/lib/engine/client', () => ({ createTrigger: vi.fn() }))
+vi.mock('@/lib/engine/client', () => ({ createTrigger: vi.fn(), deleteTrigger: vi.fn(), getTrigger: vi.fn(), updateTrigger: vi.fn(), EngineRequestError: class EngineRequestError extends Error {} }))
+vi.mock('@/lib/brand/workspace', () => ({ workspaceBrand: vi.fn(async () => ({ name: 'Rerun' })) }))
 vi.mock('@/ee/lib/billing/stripe', async importOriginal => ({
     ...(await importOriginal<typeof import('@/ee/lib/billing/stripe')>()),
     stripe: (await import('@/ee/test/stripe-fake')).fakeStripe(),
@@ -114,6 +115,9 @@ describe('the accounts of a coworker', () => {
         withServiceRole(supabase)
         vi.mocked(assertAgentInWorkspace).mockImplementation(async agentId => ({ id: agentId, engine_agent_id: 'engine-1' }) as never)
         vi.mocked(createTrigger).mockImplementation(async (_conn, _agent, { name }) => ({ slug: name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, ''), token: 'tok' }) as never)
+        const live = { slug: 'linkedin-events', token: 'tok', body: 'Mine.', methods: ['POST'], enabled: true, verification: null, managedBy: 'linkedin' }
+        vi.mocked(getTrigger).mockResolvedValue(live as never)
+        vi.mocked(updateTrigger).mockResolvedValue(live as never)
     }
 
     it('are listed in the order it got them, each with its own wake-ups', async () => {
@@ -137,14 +141,14 @@ describe('the accounts of a coworker', () => {
         expect(vi.mocked(createTrigger).mock.calls[0][2].name).toBe('LinkedIn events')
     })
 
-    it('change their events without a new trigger, and lose only their own when they are switched off', async () => {
+    it('change their events without a new trigger, and pause only their own when they are switched off', async () => {
         coworker()
         await setAgentWakeEvents('linkedin', 'agent-1', 'conn-a', ['message_received', 'invitation_received', 'not_an_event'])
         expect(createTrigger).not.toHaveBeenCalled()
         expect(supabase.writes('app_connection_agents')[0].payload).toMatchObject({ wake_on_events: ['message_received', 'invitation_received'], trigger_slug: 'linkedin-events' })
 
         await setAgentWakeEvents('linkedin', 'agent-1', 'conn-a', [])
-        expect(dropWakeTrigger).toHaveBeenCalledExactlyOnceWith(supabase.client, 7, 'agent-1', 'conn-a', 'linkedin')
+        expect(updateTrigger).toHaveBeenCalledExactlyOnceWith(undefined, 'engine-1', 'linkedin-events', { enabled: false })
         await expect(setAgentWakeEvents('linkedin', 'agent-1', 'conn-c', ['message_received'])).rejects.toMatchObject({ code: 'appPickAccountFirst' })
     })
 
@@ -263,7 +267,7 @@ describe('slots of a lifetime workspace', () => {
 // brings it back only when no slot bought in the mobile app's store holds that account (RER-1847).
 describe('an account connected while the slots subscription of a lifetime workspace is set to end', () => {
     const ending = slotsSubscription('active', 1, { cancel_at_period_end: true })
-    const account = (id: string, status = 'connected') => ({ id, status, pause_reason: null })
+    const account = (id: string, status = 'connected') => ({ id, status, pause_reason: null, ask_before_posting: false })
 
     beforeEach(() => useWorkspace({ ...LIFETIME, stripe_addons_subscription_id: 'sub_addons' }))
 
