@@ -75,7 +75,7 @@ describe('reading', () => {
         expect(res.status).toBe(200)
         const request = new Request(`${ORIGIN}/__rerun/data/tables/clients/rows?limit=5000&where=${encodeURIComponent(JSON.stringify({ company: 'Globex' }))}`)
         await answerDataRequest(entry, request, ['tables', 'clients', 'rows'], ORIGIN)
-        expect(engine.readDbTableRows).toHaveBeenLastCalledWith(expect.anything(), '/shared/data', 'clients', expect.objectContaining({ limit: 200, where: [{ column: 'company', equals: 'Globex' }] }))
+        expect(engine.readDbTableRows).toHaveBeenLastCalledWith(expect.anything(), '/shared/data', 'clients', expect.objectContaining({ limit: 500, where: [{ column: 'company', equals: 'Globex' }] }))
     })
 
     it('answers a table out of the grants as if it did not exist', async () => {

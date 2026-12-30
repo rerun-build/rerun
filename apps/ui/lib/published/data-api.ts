@@ -23,7 +23,7 @@ import { z } from 'zod'
 export type DataEntry = Pick<PublishedEntry, 'slug' | 'workspace_id' | 'data_tables'>
 
 const DEFAULT_LIMIT = 50
-const MAX_LIMIT = 200
+const MAX_LIMIT = 500
 const MAX_BODY_BYTES = 64 * 1024
 const MAX_COLUMNS = 50
 const MAX_VALUE_LENGTH = 10_000

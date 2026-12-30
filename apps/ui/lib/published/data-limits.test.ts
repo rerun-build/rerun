@@ -175,4 +175,9 @@ describe('the limits of a published page (RER-2003)', () => {
         await vi.advanceTimersByTimeAsync(120_000)
         expect(answers).toHaveLength(31)
     })
+
+    it('reads a page of 5,300 rows in 14 reads', async () => {
+        expect(await loadPage(openPage())).toBe(WHOLE_PAGE)
+        expect(answers).toHaveLength(14)
+    })
 })

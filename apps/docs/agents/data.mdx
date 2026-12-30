@@ -205,7 +205,7 @@ A published page or site can read the workspace's database live, and add rows to
 
 Limits worth knowing:
 
-- A page reads at most 200 rows per request, and a visitor makes at most 120 reads a minute.
+- A page reads at most 500 rows per request, and a visitor makes at most 120 reads a minute.
 - A visitor adds or edits at most 30 rows a minute and 120 an hour, and a page at most 600 an hour.
 - A visitor is counted by their IP address: the tabs they keep open on the page, and the people on the same connection, share these limits.
 - The minute or the hour starts with the first request, and a refused request does not extend it. Past a limit, the page gets a `429` whose `Retry-After` header says how many seconds are left. Reads wait for that long, then go on by themselves; a refused change is not sent again, so the page has to tell the visitor when to retry.
