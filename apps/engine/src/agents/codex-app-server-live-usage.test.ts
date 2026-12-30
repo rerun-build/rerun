@@ -28,5 +28,5 @@ describe('the usage a Codex turn reports as it goes', () => {
             expect.objectContaining({ inputTokens: { total: 700, noCache: 200, cacheRead: 500, cacheWrite: 0 }, outputTokens: expect.objectContaining({ total: 50, reasoning: 10 }) }),
         ])
         expect(String(ended)).toContain('aborted')
-    }, 15_000)
+    })
 })

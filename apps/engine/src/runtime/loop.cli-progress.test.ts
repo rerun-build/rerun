@@ -116,5 +116,5 @@ describe('a Claude or ChatGPT turn that runs its own tools', () => {
         expect((await listToolCalls(id, run.runId)).map(call => call.toolCallId)).toEqual(['t1', 't2', 'failed', 't3'])
         expect(await listRunSteps(id, run.runId)).toEqual([expect.objectContaining({ stepNumber: 1, toolCallCount: 4 })])
         expect(await getRun(id, run.runId)).toMatchObject({ status: 'done', stepCount: 1, inputTokens: 500 })
-    }, 20_000)
+    })
 })

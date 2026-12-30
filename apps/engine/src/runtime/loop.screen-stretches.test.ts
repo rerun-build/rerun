@@ -207,13 +207,18 @@ describe('a run on a subscription that uses up the screenshots of a stretch', ()
     ])('goes on when the session of the last stretch %s', async (_name, closing) => {
         vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
         state.provider = 'codex'
-        state.closing = closing
+        let closingStarted = false
+        state.closing = () => {
+            closingStarted = true
+            return closing()
+        }
         sessions.push({ say: 'Filling.', note: 'NOTE: 8 of 12 done.' }, { say: 'All done.' })
         let answered: Awaited<ReturnType<typeof send>> | undefined
         void send().then(answer => (answered = answer))
-        for (let tick = 0; tick < 400 && !answered; tick++) {
+        const giveUpAt = performance.now() + 20_000
+        while (!answered && performance.now() < giveUpAt) {
             await new Promise(resolve => setImmediate(resolve))
-            await vi.advanceTimersByTimeAsync(100)
+            if (closingStarted) await vi.advanceTimersByTimeAsync(100)
         }
         vi.useRealTimers()
         expect(answered?.outcome).toEqual({ kind: 'done' })

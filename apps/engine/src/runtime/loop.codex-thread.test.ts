@@ -7,7 +7,7 @@ process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-codex-thread-'
 
 const { calls, turn } = vi.hoisted(() => ({
     calls: [] as Array<Record<string, unknown> | undefined>,
-    turn: { threadId: 'thread-1', fail: false, closeHangs: false },
+    turn: { threadId: 'thread-1', fail: false, closeHangs: false, closing: false },
 }))
 
 vi.mock('./notify.js', async importOriginal => ({ ...(await importOriginal<typeof import('./notify.js')>()), sendNotification: async () => ({ delivered: true }) }))
@@ -51,7 +51,10 @@ vi.mock('../agents/providers.js', async importOriginal => {
                     }
                 },
             }),
-            close: () => (turn.closeHangs ? new Promise<void>(() => {}) : Promise.resolve()),
+            close: () => {
+                turn.closing = true
+                return turn.closeHangs ? new Promise<void>(() => {}) : Promise.resolve()
+            },
             quickReplies: () => undefined,
         }),
     }
@@ -88,6 +91,7 @@ describe('a Codex conversation keeps its thread', () => {
         turn.threadId = 'thread-1'
         turn.fail = false
         turn.closeHangs = false
+        turn.closing = false
         forgetCliThreadsOf('codex-cnx')
     })
 
@@ -138,9 +142,10 @@ describe('a Codex conversation keeps its thread', () => {
         turn.closeHangs = true
         let settled = false
         void send(session.id, 'hello').then(() => (settled = true))
-        for (let tick = 0; tick < 300 && !settled; tick++) {
+        const giveUpAt = performance.now() + 20_000
+        while (!settled && performance.now() < giveUpAt) {
             await new Promise(resolve => setImmediate(resolve))
-            await vi.advanceTimersByTimeAsync(100)
+            if (turn.closing) await vi.advanceTimersByTimeAsync(100)
         }
         expect(settled).toBe(true)
         vi.useRealTimers()

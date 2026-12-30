@@ -87,7 +87,7 @@ describe('a run that called the model, then failed or was stopped', () => {
 
         expect(await getRun(id, run.runId)).toMatchObject({ status: 'error', stepCount: 3, inputTokens: 300, outputTokens: 30, totalTokens: 330 })
         expect(await aggregateUsageByDay(id, null)).toEqual([expect.objectContaining({ model: 'm', inputTokens: 300, outputTokens: 30, runCount: 1 })])
-    }, 20_000)
+    })
 
     it('keeps the tokens of the two calls a stopped run made', async () => {
         answers.push(screenshot(), screenshot(), hangs)
@@ -98,5 +98,5 @@ describe('a run that called the model, then failed or was stopped', () => {
 
         expect(await getRun(id, run.runId)).toMatchObject({ status: 'cancelled', stepCount: 2, inputTokens: 200, outputTokens: 20, totalTokens: 220 })
         expect(await aggregateUsageByDay(id, null)).toEqual([expect.objectContaining({ model: 'm', inputTokens: 500, outputTokens: 50, runCount: 2 })])
-    }, 20_000)
+    })
 })

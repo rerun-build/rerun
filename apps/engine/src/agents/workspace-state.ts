@@ -9,7 +9,8 @@ import { contextTexts } from '@rerun/contracts'
  * first time a conversation needs it (a new session, after a summary), then only the sections that
  * changed, each one replacing the earlier copy of the same name.
  */
-const STATE_BLOCK = /<workspace_state>\n([\s\S]*?)\n<\/workspace_state>/g
+// The tag alone on its line: a memory or a skill may name it within a line of the state.
+const STATE_BLOCK = /^<workspace_state>\n((?:(?!^<workspace_state>\n)[\s\S])*?)\n<\/workspace_state>/gm
 const SECTION = /<([a-z_]+)>\n([\s\S]*?)\n<\/\1>/g
 const GONE = '(none now)'
 

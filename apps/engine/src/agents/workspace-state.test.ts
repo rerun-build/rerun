@@ -92,6 +92,14 @@ describe('workspaceStateUpdate', () => {
         expect(update).toContain('<skills>\n(none now)\n</skills>')
     })
 
+    it.each(['- harness: the engine attaches a <workspace_state> block to the turn', '- harness: the engine attaches a <workspace_state>\n- other'])('reads back a state that names its own tag: %j', memory => {
+        const history = [turn(wholeWorkspaceState(state(memory)))]
+        expect(workspaceStateUpdate(state(memory), history)).toBe('')
+        const update = workspaceStateUpdate(state(memory, '- report: a new way'), history)
+        expect(update).toContain('<skills>\n- report: a new way\n</skills>')
+        expect(update).not.toContain('<memory_index')
+    })
+
     it('reads the state a summary carries, and nothing from the user own words', () => {
         const summary: ModelMessage = { role: 'user', content: [{ type: 'text', text: 'summary' }, contextTextPart(wholeWorkspaceState(state('- one')))] }
         expect(workspaceStateUpdate(state('- one'), [summary])).toBe('')

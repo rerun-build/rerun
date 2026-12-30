@@ -40,7 +40,7 @@ describe('cutOffWhenSettled', () => {
 
         expect(chunks[0]).toEqual({ type: 'text-start', id: '0' })
         expect(chunks.at(-1)).toEqual({ type: 'error', errorText: 'the provider gave up' })
-    }, 10_000)
+    })
 
     it('closes without an error chunk when the run was stopped', async () => {
         const source = open()
@@ -48,7 +48,7 @@ describe('cutOffWhenSettled', () => {
         const chunks = await drain(cutOffWhenSettled(source.stream, settledWith({ kind: 'cancelled' })))
 
         expect(chunks).toEqual([])
-    }, 10_000)
+    })
 
     // A run that reached `done` produced its finish part, so its stream ends on its own: cutting it
     // would truncate the tail of a perfectly good answer.
@@ -61,7 +61,7 @@ describe('cutOffWhenSettled', () => {
         source.close()
 
         expect(await chunks).toEqual([{ type: 'text-delta', id: '0', delta: 'tail' }])
-    }, 10_000)
+    })
 
     it('reports a source that fails to cancel once the run is cut off', async () => {
         const reporter = vi.fn()
@@ -75,7 +75,7 @@ describe('cutOffWhenSettled', () => {
 
         expect(await drain(cutOffWhenSettled(source, settledWith({ kind: 'cancelled' })))).toEqual([])
         await vi.waitFor(() => expect(reporter).toHaveBeenCalledWith(failure, 'run stream: backup reader not cancelled', undefined))
-    }, 10_000)
+    })
 })
 
 describe('withQuickReplies', () => {

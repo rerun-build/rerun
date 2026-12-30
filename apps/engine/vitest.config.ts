@@ -2,6 +2,10 @@ import { defineConfig } from 'vitest/config'
 
 export default defineConfig({
     test: {
+        // The first test of a file also loads the code it runs, seconds on a busy machine. A test that measures a
+        // duration does it itself.
+        testTimeout: 30_000,
+        hookTimeout: 30_000,
         // Run through Vite rather than loaded as is, so a test can stand in for the Agent SDK it
         // drives and read the prompt it builds (`claude-history-blocks.test.ts`).
         server: { deps: { inline: ['ai-sdk-provider-claude-code'] } },

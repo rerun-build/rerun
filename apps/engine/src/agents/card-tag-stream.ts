@@ -29,7 +29,7 @@ type CardCall = { toolName: string; input: Record<string, unknown> }
 // or in Anthropic's invoke format, `<parameter name="questions">[…]</parameter>` then `</invoke>` (RER-1872).
 // Left in the text, the chat hides the tags and shows the JSON. Only the head of a card holds them: once
 // prose shows up, a tag is the model's markup (`<strong>`, `<br>`), and `<quick_replies>` is never one.
-const HEAD_TAG = /<(\/)?invoke\b[^>]*>|<parameter\s+name="([a-z][\w-]*)"\s*>|<([a-z][\w-]*)\s*>/i
+const HEAD_TAG = /<(\/)?invoke\b[^<>]*>|<parameter\s+name="([a-z][\w-]*)"\s*>|<([a-z][\w-]*)\s*>/i
 const NOT_AN_ARGUMENT = new Set(['quick_replies'])
 // `raw` is the argument as it was written, given back to the text when it never closes.
 type OpenArgument = { key: string; close: string; value: string; raw: string }

@@ -213,7 +213,7 @@ describe('a turn on Kimi Code', () => {
         expect(sent('session/cancel')).toHaveLength(1)
         expect(parts.some(part => part.type === 'text-delta')).toBe(false)
         expect(String((parts.at(-1) as { error?: unknown }).error)).toContain(KIMI_SIGN_IN_REFUSED)
-    }, 15_000)
+    })
 
     it('lets Kimi Code retry a busy service, out of the answer', async () => {
         const notice = '\n\nModel request failed; retrying (attempt 2) · in 1s · provider · Error: 429 The engine is currently overloaded, please try again later'
@@ -236,7 +236,7 @@ describe('a turn on Kimi Code', () => {
         const parts = await partsOf(kimiLanguageModel({ connection, model: 'kimi/kimi-for-coding', agentId: 'agent-1' }).model, [userTurn('Hello')], { abortSignal: stopped.signal })
         expect(sent('session/cancel')).toHaveLength(1)
         expect(parts.at(-1)).toMatchObject({ type: 'finish', finishReason: { raw: 'cancelled' } })
-    }, 10_000)
+    })
 
     it('sends no prompt for a run stopped while its session opened, and closes the session', async () => {
         const stopped = new AbortController()
@@ -278,7 +278,7 @@ describe('a turn on Kimi Code', () => {
         expect(parts.find(part => part.type === 'tool-result')).toMatchObject({ result: expect.stringContaining('both done') })
         // The parent's prompt stays open while its tool runs: each sub-task runs beside it, never beside the other one.
         expect(fake.received().filter(message => 'promptStarted' in message).map(turn => turn.active)).toEqual([1, 2, 2])
-    }, 15_000)
+    })
 
     it('runs one turn at a time on a connection, whoever asks', async () => {
         fake.set({ acp: { turn: [{ waitMs: 300 }, { sessionUpdate: 'agent_message_chunk', content: { type: 'text', text: 'done' } }] } })

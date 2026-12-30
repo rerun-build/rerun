@@ -102,7 +102,7 @@ describe('a provider that fails in the middle of its stream', () => {
         expect(status).toBe('done')
         expect(clicks).toEqual([[1, 1]])
         expect(agentsOnScreen()).toEqual([])
-    }, 15_000)
+    })
 
     it('does nothing more once the run failed, and leaves the screen to the next one', async () => {
         const failsWithATool = [delta({ delta: { role: 'assistant', content: 'On it.' } }), failure, PAUSE, ...clickAt(2)]
@@ -121,5 +121,5 @@ describe('a provider that fails in the middle of its stream', () => {
         answers.push(clickAt(4), says('Clicked.'))
         expect((await send('again')).outcome).toEqual({ kind: 'done' })
         expect(clicks).toEqual([[4, 4]])
-    }, 15_000)
+    })
 })

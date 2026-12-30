@@ -21,6 +21,7 @@ const BOUNDED = [
     { file: 'apps/ui/lib/email/tracked-links.ts', body: String.raw`<a\b[^>]*>`, reason: 'the HTML of our own lifecycle emails' },
     { file: 'apps/ui/lib/engine/parse-mcp-config.ts', reason: 'a config a person pastes, read in their own browser' },
     { file: 'apps/ui/lib/templates/use-cases.ts', reason: 'the descriptions of our own templates' },
+    { file: 'apps/engine/src/agents/workspace-state.ts', body: String.raw`<([a-z_]+)>\n([\s\S]*?)\n<\/\1>`, reason: 'the state the engine writes itself, every section closed' },
     { file: 'apps/engine/src/agents/grok.ts', body: String.raw`does not exist or your team|does not have access to (?:it|this model)|model .* (?:is )?not available`, reason: 'an error xAI answers' },
     { file: 'apps/engine/src/db/sharedDb.ts', body: String.raw`\/\*[\s\S]*?\*\/`, reason: 'SQL a coworker writes, one answer of its model at most' },
     { file: 'apps/engine/src/db/sqlStore.ts', reason: 'SQL a coworker writes, one answer of its model at most' },

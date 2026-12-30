@@ -10,11 +10,11 @@ process.env.RERUN_API_KEY = ''
 process.env.RERUN_LOG_LEVEL = 'fatal'
 
 vi.mock('./notify.js', async importOriginal => ({ ...(await importOriginal<typeof import('./notify.js')>()), sendNotification: async () => ({ delivered: true }) }))
-// A sign-in that cannot be renewed fails the turn before its message is stored. It rejects a moment
-// later, as a refresh over the network does, once the run is already waiting on it.
+// A sign-in that cannot be renewed fails the turn before its message is stored. It rejects at
+// once, while the run still prepares and nothing waits on it yet.
 const cliAuth = vi.hoisted(() => ({ fails: false }))
 vi.mock('../connections/cli-auth.js', () => ({
-    ensureCliAuth: () => (cliAuth.fails ? new Promise((_, reject) => setTimeout(() => reject(new Error('sign-in expired')), 50)) : Promise.resolve(() => {})),
+    ensureCliAuth: () => (cliAuth.fails ? Promise.reject(new Error('sign-in expired')) : Promise.resolve(() => {})),
 }))
 vi.mock('./curator.js', () => ({ curate: async () => {} }))
 // The engine replays a step that failed before saying anything, after 2 s then 8 s: the same replays, without the wait.

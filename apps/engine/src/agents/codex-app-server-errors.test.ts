@@ -18,5 +18,5 @@ describe('codex app-server errors', () => {
             await provider.close()
         }
         expect(String(errors[0] ?? '')).toContain('not supported when using Codex with a ChatGPT account')
-    }, 15_000)
+    })
 })

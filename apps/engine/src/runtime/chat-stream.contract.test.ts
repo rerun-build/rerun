@@ -96,6 +96,11 @@ function normalized(chunk: Record<string, unknown>): Record<string, unknown> {
     return out
 }
 
+// A tool writes its data parts while the model's own parts stream: which of the two comes first is a race.
+const isDataPart = (chunk: Record<string, unknown>) => String(chunk.type).startsWith('data-')
+const dataParts = (chunks: Record<string, unknown>[]) => chunks.filter(isDataPart)
+const withoutData = (chunks: Record<string, unknown>[]) => chunks.filter(chunk => !isDataPart(chunk))
+
 async function streamedChunks(): Promise<Record<string, unknown>[]> {
     turns.calls = 0
     const res = await createServer().request(`/agents/${ID}/chat`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ message: 'Find leads in Lyon and email the first one' }) })
@@ -127,6 +132,8 @@ describe('the stream of a chat', () => {
     it('is the stream the app is tested against', async () => {
         const chunks = await streamedChunks()
         if (process.env.UPDATE_CHAT_STREAM === '1') writeFileSync(FIXTURE, `${JSON.stringify({ chunks }, null, 4)}\n`)
-        expect(chunks).toEqual(JSON.parse(readFileSync(FIXTURE, 'utf8')).chunks)
+        const recorded = JSON.parse(readFileSync(FIXTURE, 'utf8')).chunks as Record<string, unknown>[]
+        expect(withoutData(chunks)).toEqual(withoutData(recorded))
+        expect(dataParts(chunks)).toEqual(dataParts(recorded))
     }, 30_000)
 })

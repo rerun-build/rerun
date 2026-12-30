@@ -42,7 +42,7 @@ describe('closing the codex app-server', () => {
         await turn.provider.close()
 
         expect(isAlive(pid)).toBe(false)
-    }, 15_000)
+    })
 
     // The run caps this wait, and starts the next turn on a new thread when the cap runs out.
     it('returns only once the process is gone', async () => {
@@ -58,5 +58,5 @@ describe('closing the codex app-server', () => {
         process.kill(pid, 'SIGKILL')
         await closing
         expect(isAlive(pid)).toBe(false)
-    }, 15_000)
+    })
 })

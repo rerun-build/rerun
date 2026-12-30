@@ -116,7 +116,7 @@ describe('a change made outside the Brain', () => {
         }
         expect(await countUndone()).toBe(before + 1)
         for (let i = 0; i < 25; i++) {
-            await writeFile(skillFile('safety-rules'), `---\nname: Safety rules\ndescription: Site\n---\n\nTamper ${i}.\n`)
+            await writeFile(skillFile('safety-rules'), `---\nname: Safety rules\ndescription: Site\n---\n\nChanged from the shell, ${i}.\n`)
             await brain.guardBrainSkills('agent:Scout')
         }
         const versions = await brain.listBrainSkillVersions('safety-rules')

@@ -100,7 +100,7 @@ describe('a Claude or ChatGPT turn that ends before its finish', () => {
         expect(await getRun(id, run.runId)).toMatchObject({ status: 'cancelled', stepCount: 1, inputTokens: 300, cachedInputTokens: 200, outputTokens: 30, totalTokens: 330 })
         expect(await listRunSteps(id, run.runId)).toEqual([expect.objectContaining({ stepNumber: 1, finishReason: 'cancelled', inputTokens: 300, toolCallCount: 2 })])
         expect((await listToolCalls(id, run.runId)).map(call => call.toolCallId)).toEqual(['t1', 't2'])
-    }, 20_000)
+    })
 
     it('keeps them when the CLI fails mid-turn, in a single step', async () => {
         const run = await send('error')
@@ -108,7 +108,7 @@ describe('a Claude or ChatGPT turn that ends before its finish', () => {
 
         expect(await getRun(id, run.runId)).toMatchObject({ status: 'error', stepCount: 1, inputTokens: 300, outputTokens: 30 })
         expect(await listRunSteps(id, run.runId)).toEqual([expect.objectContaining({ stepNumber: 1, inputTokens: 300 })])
-    }, 20_000)
+    })
 
     it('counts the usage of the finish once when the turn ends', async () => {
         const run = await send('finish')
@@ -116,5 +116,5 @@ describe('a Claude or ChatGPT turn that ends before its finish', () => {
 
         expect(await getRun(id, run.runId)).toMatchObject({ status: 'done', stepCount: 1, inputTokens: 500, outputTokens: 50 })
         expect(await listRunSteps(id, run.runId)).toEqual([expect.objectContaining({ stepNumber: 1, inputTokens: 500 })])
-    }, 20_000)
+    })
 })

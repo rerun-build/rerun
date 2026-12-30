@@ -543,8 +543,9 @@ describe('moveConfigOutOfDataDir', () => {
     })
 })
 
+// The script looks for the group `root`, which macOS does not have.
 describe('lockReleaseTree', () => {
-    it('gives every release to root and only the reserve to the service user', () => {
+    it.skipIf(process.platform !== 'linux')('gives every release to root and only the reserve to the service user', () => {
         const dir = root()
         const kept = release(dir, 'aaaaaaa')
         symlinkSync('releases/aaaaaaa', currentLink(dir))
@@ -552,15 +553,15 @@ describe('lockReleaseTree', () => {
         chmodSync(resolve(kept, 'shared.js'), 0o666)
         lockReleaseTree(dir, 'rerun')
         const log = runAsRootScript(rootCommands[0]!, resolve(dir, 'root.log'))
-        const chowned = log.filter(line => line.startsWith('chown -h root:root ')).flatMap(line => line.slice('chown -h root:root '.length).split(' '))
-        expect(chowned).toEqual(expect.arrayContaining([currentLink(dir), resolve(dir, 'releases'), resolve(kept, 'dist', 'cli', 'bin.js'), resolve(kept, 'build-info.json')]))
-        expect(chowned).not.toContain(resolve(dir, 'reserve'))
-        expect(log).toContain(`chmod go-w ${resolve(kept, 'shared.js')}`)
+        const targetsOf = (command: string) => log.filter(line => line.startsWith(command)).flatMap(line => line.slice(command.length).split(' '))
+        expect(targetsOf('chown -h root:root ')).toEqual(expect.arrayContaining([currentLink(dir), resolve(dir, 'releases'), resolve(kept, 'dist', 'cli', 'bin.js'), resolve(kept, 'build-info.json')]))
+        expect(targetsOf('chown -h root:root ')).not.toContain(resolve(dir, 'reserve'))
+        expect(targetsOf('chmod go-w ')).toContain(resolve(kept, 'shared.js'))
         expect(log.slice(-2)).toEqual([`chown rerun ${resolve(dir, 'reserve')}`, `chmod 600 ${resolve(dir, 'reserve')}`])
         expect(existsSync(resolve(dir, 'reserve'))).toBe(true)
     })
 
-    it('leaves alone a data-dir an install put under the root', () => {
+    it.skipIf(process.platform !== 'linux')('leaves alone a data-dir an install put under the root', () => {
         const dir = root()
         const kept = release(dir, 'aaaaaaa')
         const data = resolve(dir, 'data')

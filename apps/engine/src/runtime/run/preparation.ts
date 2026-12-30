@@ -206,6 +206,12 @@ export async function prepareRun(state: AttemptState, setup: AttemptSetup) {
     const mcpServersP = httpRelaysP ? httpRelaysP.then(relays => relays.servers) : relayedP
     const cliAuthP = ensureCliAuth(provider, connection)
     state.cliAuthP = cliAuthP
+    // Read at the end of the preparation: one that fails before then fails the run there. Left rejected
+    // meanwhile, Node would take it for an error nobody handles and stop the engine.
+    const readyP = Promise.all([memoriesP, mcpServersP, cliAuthP]).then(
+        values => ({ values }),
+        (error: unknown) => ({ error })
+    )
 
     void setAgentStatus(agent.id, 'busy').catch(err => logger.warn({ err, agent: agent.id }, 'setAgentStatus busy failed'))
 
@@ -271,7 +277,9 @@ export async function prepareRun(state: AttemptState, setup: AttemptSetup) {
         : undefined
     const history = repairToolPairs(runtime.cli ? stored : withToolResultsInToolMessages(stored))
 
-    const [memories, mcpServers] = await Promise.all([memoriesP, mcpServersP, cliAuthP])
+    const ready = await readyP
+    if ('error' in ready) throw ready.error
+    const [memories, mcpServers] = ready.values
     const recall = recallSection(memories, history)
 
     // Read before the turn is stored: a resumed thread only gets this turn, so the session must

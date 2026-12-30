@@ -10,7 +10,7 @@ process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-availability-'
 process.env.RERUN_HUB_BASE_URL = 'https://hub.example.com'
 process.env.RERUN_API_KEY = 'hub-key'
 
-const { beforeEach, describe, expect, it } = await import('vitest')
+const { afterEach, beforeEach, describe, expect, it, vi } = await import('vitest')
 const { rm } = await import('node:fs/promises')
 const { DEFAULT_CONNECTION_MODELS, RERUN_CONNECTION_ID, RERUN_MODEL, agentConfigSchema } = await import('@rerun/contracts')
 const { connectionsDir } = await import('../config/paths.js')
@@ -47,6 +47,8 @@ beforeEach(async () => {
     clearAgentCache()
     seq = 0
 })
+
+afterEach(() => void vi.useRealTimers())
 
 describe('isUsable', () => {
     it('needs both a credential and the model on the connection', async () => {
@@ -187,7 +189,9 @@ describe('resolveConfiguredModel', () => {
     })
 
     it('still maps a bare provider onto the oldest connection of that provider', async () => {
+        vi.useFakeTimers({ toFake: ['Date'], now: Date.parse('2026-12-01T09:00:00Z') })
         const first = await connect('anthropic', { ANTHROPIC_API_KEY: 'k1' })
+        vi.setSystemTime(Date.parse('2026-12-01T09:00:01Z'))
         await connect('anthropic', { ANTHROPIC_API_KEY: 'k2' })
         const resolved = await resolveConfiguredModel(agentConfigSchema.parse({ name: 'a1', provider: 'anthropic', model: 'claude-opus-4-8' }))
         expect(resolved.connection?.id).toBe(first.id)

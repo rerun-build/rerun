@@ -51,7 +51,7 @@ describe('Codex image generation reaches the chat', () => {
         expect(JSON.stringify(parts)).not.toContain(PNG_1PX)
         expect(parts.filter(part => part.type === 'text-delta').map(part => part.text).join('')).toBe('Here is the regenerated chair.')
         expect(parts.some(part => part.type === 'error')).toBe(false)
-    }, 15_000)
+    })
 
     it('copies the file Codex saved when the item carries no inline bytes, and leaves the original in place', async () => {
         const saved = resolve(process.env.RERUN_DATA_DIR!, 'codex-home', 'generated_images', 'thread-1', 'ig_1.png')
@@ -63,7 +63,7 @@ describe('Codex image generation reaches the chat', () => {
         const card = fileCardSchema.parse(imagePart(parts, 'tool-result')?.output)
         expect(card.files[0]).toMatchObject({ path: 'generated-images/ig_1.png', size: 70 })
         expect((await stat(saved)).size).toBe(70)
-    }, 15_000)
+    })
 
     it('reports a failed generation as a tool error and writes nothing', async () => {
         const parts = await runTurn({ FAKE_IMAGE_STATUS: 'failed' })
@@ -72,7 +72,7 @@ describe('Codex image generation reaches the chat', () => {
         expect(imagePart(parts, 'tool-error')?.error).toEqual({ error: 'Image generation is not available on this plan' })
         expect(JSON.stringify(parts)).not.toContain(PNG_1PX)
         expect(parts.filter(part => part.type === 'text-delta').map(part => part.text).join('')).toBe('I could not generate the image.')
-    }, 15_000)
+    })
 })
 
 describe('rewriteImageGenerationPart', () => {
