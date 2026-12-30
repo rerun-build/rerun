@@ -119,7 +119,7 @@ describe('page attention in the desktop app', () => {
     })
 
     const settle = () => new Promise(resolve => setTimeout(resolve, 0))
-    const settings = (animateWhenUnfocused: boolean) => ({ openAtLogin: false, closeToTray: true, quickAsk: true, animateWhenUnfocused })
+    const settings = (animateWhenUnfocused?: boolean) => ({ openAtLogin: false, closeToTray: true, quickAsk: true, animateWhenUnfocused })
 
     it('pauses the animations behind another app, unless the person asked them to go on there', async () => {
         const { pageAnimates } = await load()
@@ -177,5 +177,24 @@ describe('page attention in the desktop app', () => {
         switched.applyDesktopSettings(settings(false))
         await settle()
         expect(other.pageAnimates()).toBe(false)
+    })
+
+    it('leaves the floating windows moving when an app that predates the switch changes another setting', async () => {
+        shell.current = { onState: () => {}, state: windowState({ focused: false }) }
+        vi.spyOn(document, 'hasFocus').mockReturnValue(false)
+        const main = await load()
+        main.pageAnimates()
+        const floating = await load()
+        floating.floatingPageAnimates()
+        await settle()
+
+        main.applyDesktopSettings(settings())
+        await settle()
+        expect(floating.floatingPageAnimates()).toBe(true)
+        expect(main.pageAnimates()).toBe(false)
+
+        main.applyDesktopSettings(settings(false))
+        await settle()
+        expect(floating.floatingPageAnimates()).toBe(false)
     })
 })

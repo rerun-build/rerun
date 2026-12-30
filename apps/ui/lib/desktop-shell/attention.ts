@@ -7,7 +7,8 @@ export type PageAttention = 'focused' | 'visible' | 'hidden'
 // app the window keeps its timers when hidden (so its realtime channel stays up), which leaves
 // `document.visibilityState` stuck on visible: the window's own state answers instead.
 let windowState: DesktopWindowState | null = null
-let animatesUnfocused = false
+// Undefined until the shell answers, and for good on a shell that predates the setting.
+let animatesUnfocused: boolean | undefined
 const SETTINGS_CHANNEL = 'rerun-desktop-settings'
 let settingsChannel: BroadcastChannel | null = null
 let watching = false
@@ -32,13 +33,13 @@ function watchWindow(): void {
     })
     const settingsShell = desktopShell('settings')
     if (!settingsShell) return
-    void settingsShell.settings.get().then((settings) => followAnimatesUnfocused(settings.animateWhenUnfocused === true))
+    void settingsShell.settings.get().then((settings) => followAnimatesUnfocused(settings.animateWhenUnfocused))
     if (typeof BroadcastChannel === 'undefined') return
     settingsChannel = new BroadcastChannel(SETTINGS_CHANNEL)
-    settingsChannel.onmessage = (event: MessageEvent<{ animateWhenUnfocused?: unknown }>) => followAnimatesUnfocused(event.data?.animateWhenUnfocused === true)
+    settingsChannel.onmessage = (event: MessageEvent<Pick<DesktopSettings, 'animateWhenUnfocused'>>) => followAnimatesUnfocused(event.data.animateWhenUnfocused)
 }
 
-function followAnimatesUnfocused(next: boolean): void {
+function followAnimatesUnfocused(next: boolean | undefined): void {
     if (next === animatesUnfocused) return
     animatesUnfocused = next
     notify()
@@ -47,7 +48,7 @@ function followAnimatesUnfocused(next: boolean): void {
 // The desktop app's settings, as the shell answered a change made on this page: the page reads
 // `animateWhenUnfocused`, and passes it on to the app's other windows, which share the session.
 export function applyDesktopSettings(settings: DesktopSettings): void {
-    const animateWhenUnfocused = settings.animateWhenUnfocused === true
+    const { animateWhenUnfocused } = settings
     followAnimatesUnfocused(animateWhenUnfocused)
     settingsChannel?.postMessage({ animateWhenUnfocused })
 }
@@ -69,7 +70,15 @@ export function pageAttention(): PageAttention {
 // they asked the desktop app to keep animating there. Never while hidden.
 export function pageAnimates(): boolean {
     const attention = pageAttention()
-    return attention === 'focused' || (attention === 'visible' && animatesUnfocused)
+    return attention === 'focused' || (attention === 'visible' && animatesUnfocused === true)
+}
+
+// The same for the desktop app's dock and island. The shell tells them their window's state once, when they
+// load, sometimes before it shows them, and never their focus: only the setting and their own document count.
+// They pause only once the person turned the setting off, which an older shell has no switch for.
+export function floatingPageAnimates(): boolean {
+    watchWindow()
+    return animatesUnfocused !== false || document.hasFocus()
 }
 
 // Called on every change of `pageAttention()` or `pageAnimates()`, for `useSyncExternalStore`.

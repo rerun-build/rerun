@@ -12,8 +12,9 @@ import { usePageAnimates } from '@/hooks/usePageAttention'
 // `animateWhenUnfocused` setting keeps them running while the window stays on screen (`pageAnimates`).
 // A /render page is embedded or captured and never holds the focus: the mobile app plays its sign-in
 // board in a WebView nobody can touch, where `document.hasFocus()` stays false. It is never frozen.
-export function PageAttentionWatcher() {
-    const animates = usePageAnimates()
+// `floating`: the desktop app's dock and island, which mount it in their layout since `AppChrome` leaves them out.
+export function PageAttentionWatcher({ floating = false }: { floating?: boolean }) {
+    const animates = usePageAnimates({ floating })
     const embedded = usePathname().startsWith('/render/')
 
     useEffect(() => {
