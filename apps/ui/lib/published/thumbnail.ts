@@ -7,6 +7,7 @@ import { publishedOriginOf } from '@/lib/published/origin'
 import { thumbnailKeyFor } from '@/lib/services/publish'
 import { PUBLISHED_BUCKET } from '@/lib/services/publish-storage'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
+import { safeSharp } from '@/lib/images/safe-sharp'
 
 const THUMB_WIDTH = 1280
 const THUMB_HEIGHT = 800
@@ -20,8 +21,7 @@ function isCapturable(contentType: string): boolean {
 async function imageThumbnail(storageKey: string): Promise<Buffer | null> {
     const { data } = await createServiceRoleClient().storage.from(PUBLISHED_BUCKET).download(storageKey)
     if (!data) return null
-    const { default: sharp } = await import('sharp')
-    return sharp(Buffer.from(await data.arrayBuffer()))
+    return (await safeSharp(Buffer.from(await data.arrayBuffer())))
         .resize(THUMB_WIDTH * THUMB_SCALE, THUMB_HEIGHT * THUMB_SCALE, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
         .png()
         .toBuffer()

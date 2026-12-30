@@ -1,5 +1,6 @@
-import { readCapped } from '@rerun/contracts'
+import { isRasterImage, readCapped } from '@rerun/contracts'
 import { fetchPublic } from '@/lib/net/public-fetch'
+import { drawVector } from '@/lib/images/draw-vector'
 
 import { AppError, failure, type ActionFailure } from '@/lib/i18n/action-error'
 
@@ -34,14 +35,9 @@ export async function fetchLogoBytes(url: string): Promise<FetchedLogo> {
 // by a resize, which sharp hands to the drawing itself. Never by `density`: sharp counts it twice on a size
 // in mm, pt or inches, and a small logo then passes its pixel limit.
 export async function rasterizeVectorLogo(bytes: Uint8Array, targetSize: number): Promise<Uint8Array> {
-    return drawAtSize(bytes, targetSize).catch(() => {
+    if (isRasterImage(bytes)) return bytes
+    const drawn = await drawVector(bytes, targetSize).catch(() => {
         throw new AppError('imageUnreadable')
     })
-}
-
-async function drawAtSize(bytes: Uint8Array, targetSize: number): Promise<Uint8Array> {
-    const { default: sharp } = await import('sharp')
-    const { format, width, height } = await sharp(bytes).metadata()
-    if (format !== 'svg' || !width || !height) return bytes
-    return new Uint8Array(await sharp(bytes).resize(targetSize, targetSize, { fit: 'inside' }).png().toBuffer())
+    return new Uint8Array(drawn)
 }

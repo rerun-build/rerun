@@ -34,6 +34,7 @@ import { publishedOgImage } from '@/lib/published/og-image'
 import { verifyPassword } from '@/lib/published/password'
 import { resolveSitePath, siteObjectKey } from '@/lib/published/site-path'
 import { PUBLISHED_BUCKET } from '@/lib/services/publish-storage'
+import { safeSharp } from '@/lib/images/safe-sharp'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { getTranslations } from 'next-intl/server'
@@ -216,8 +217,7 @@ async function logoDataUrl(url: string | null): Promise<string | null> {
     try {
         const res = await fetch(url)
         if (!res.ok) return null
-        const { default: sharp } = await import('sharp')
-        const png = await sharp(Buffer.from(await res.arrayBuffer())).resize(80, 80, { fit: 'cover' }).png().toBuffer()
+        const png = await (await safeSharp(Buffer.from(await res.arrayBuffer()))).resize(80, 80, { fit: 'cover' }).png().toBuffer()
         return `data:image/png;base64,${png.toString('base64')}`
     } catch {
         return null

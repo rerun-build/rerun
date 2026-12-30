@@ -45,6 +45,14 @@ describe('a picture of the Brand page', () => {
         await expect(host('wordmark', { ...LETTERING, bytes: new TextEncoder().encode('<svg') })).rejects.toMatchObject({ code: 'imageUnreadable' })
     })
 
+    // The second one held the server for minutes, its size being read by laying the text out (RER-1996).
+    it.each([
+        ['a small one', '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"/>'],
+        ['a heavy one that declares no size', `<svg xmlns="http://www.w3.org/2000/svg"><text>${'A'.repeat(200_000)}</text></svg>`],
+    ])('takes no vector that claims to be a PNG: %s', async (_, markup) => {
+        await expect(host('library', { type: 'image/png', bytes: new TextEncoder().encode(markup) })).rejects.toMatchObject({ code: 'imageUnreadable' })
+    }, 5_000)
+
     it.each(['library', 'chief-of-staff', 'sign-in'] as const)('takes no vector in %s', async folder => {
         await expect(host(folder, LETTERING)).rejects.toMatchObject({ code: 'chooseImage' })
     })

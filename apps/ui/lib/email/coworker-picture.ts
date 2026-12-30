@@ -1,6 +1,7 @@
 // No 'server-only', see lib/email/client.ts: the lifecycle sweeper builds its emails from a
 // Trigger.dev task.
 import { PORTRAIT_SIZE } from '@/lib/og/coworker-portrait'
+import { safeSharp } from '@/lib/images/safe-sharp'
 
 // The picture a coworker of a white label workspace wears, beside its message in an email: a PNG
 // disc, as its initials and Rerun's buddies are. Outlook on Windows shows no WebP, and an <img> there
@@ -40,10 +41,9 @@ export async function readPicture(source: PictureSource): Promise<Uint8Array> {
 }
 
 export async function roundPicture(bytes: Uint8Array): Promise<Buffer> {
-    const { default: sharp } = await import('sharp')
     const half = PORTRAIT_SIZE / 2
     const disc = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${PORTRAIT_SIZE}" height="${PORTRAIT_SIZE}"><circle cx="${half}" cy="${half}" r="${half}"/></svg>`)
-    return sharp(Buffer.from(bytes))
+    return (await safeSharp(Buffer.from(bytes)))
         .resize(PORTRAIT_SIZE, PORTRAIT_SIZE, { fit: 'cover', position: 'centre' })
         .composite([{ input: disc, blend: 'dest-in' }])
         .png()

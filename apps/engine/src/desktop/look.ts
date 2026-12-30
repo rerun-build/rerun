@@ -6,6 +6,7 @@ import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { brandPalette, hexContrast, type EngineBrand } from '@rerun/contracts'
 import { logger } from '../lib/logger.js'
+import { safeSharp } from '../lib/safe-sharp.js'
 import { DOCK_APPS } from './panels.js'
 
 export const DESKTOP_ASSETS_DIR = fileURLToPath(new URL('../../assets/desktop', import.meta.url))
@@ -130,7 +131,7 @@ async function downloadIcon(url: string): Promise<Buffer> {
 async function iconTile(sharp: Sharp, brand: EngineBrand, { fill, ink }: Tile): Promise<{ image: Buffer; iconMissing: boolean }> {
     if (brand.iconUrl) {
         try {
-            const icon = await sharp(await downloadIcon(brand.iconUrl))
+            const icon = await (await safeSharp(await downloadIcon(brand.iconUrl)))
                 .resize(ICON_SIZE, ICON_SIZE, { fit: 'cover' })
                 .png()
                 .toBuffer()

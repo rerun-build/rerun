@@ -23,6 +23,7 @@ import { addOrganizationDomain, checkOrganizationDomain, listOrganizationDomains
 import { checkOrganizationEmailDomain, removeOrganizationEmailDomain, setOrganizationEmailDomain } from '@/ee/services/organization-email-domain.service'
 import { BRAND_ICON_MIN } from '@/ee/components/organization/input'
 import { fetchLogoBytes, rasterizeVectorLogo } from '@/lib/workspace/fetch-logo'
+import { safeSharp } from '@/lib/images/safe-sharp'
 import { saveOrganizationTheme } from '@/ee/services/organization-theme.service'
 import { forgetOrganizationBrands, storedTheme } from '@/ee/services/organization-brand.service'
 import { loadOrganizationModels, saveOrganizationModels } from '@/ee/services/organization-models.service'
@@ -150,8 +151,7 @@ async function brandIconFile(icon: { url: string } | { data: string; contentType
     const fetched = await fetchLogoBytes(icon.url)
     if (!fetched.ok) throw new AppError(fetched.code ?? 'noLogoFound', fetched.params)
     const bytes = await rasterizeVectorLogo(fetched.bytes, BRAND_ICON_MIN)
-    const { default: sharp } = await import('sharp')
-    const format = (await sharp(bytes).metadata().catch(() => null))?.format
+    const format = (await (await safeSharp(bytes)).metadata().catch(() => null))?.format
     return new File([Buffer.from(bytes)], 'icon', { type: format ? `image/${format}` : 'application/octet-stream' })
 }
 

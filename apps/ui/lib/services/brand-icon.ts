@@ -4,6 +4,7 @@ import { withBrandIconTone, type BrandIconTone } from '@rerun/ui/brand-icon'
 import type { Database } from '@/app/api/database.types'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMany } from '@/supabase/supabase-helpers'
+import { safeSharp } from '@/lib/images/safe-sharp'
 import { analyzeBrandIconTone } from './icon-tone.server'
 
 // Brand-icon pipeline for the service library. Given a service website, produce a clean,
@@ -106,8 +107,7 @@ async function downloadBytes(url: string): Promise<Uint8Array> {
 // anti-aliasing. No-op (returns the original) if the image has no uniform border to trim.
 async function trimTransparentPng(bytes: Uint8Array): Promise<Uint8Array> {
     try {
-        const { default: sharp } = await import('sharp')
-        const out = await sharp(bytes, { failOn: 'none' }).trim({ threshold: 10 }).png().toBuffer()
+        const out = await (await safeSharp(bytes, { failOn: 'none' })).trim({ threshold: 10 }).png().toBuffer()
         return new Uint8Array(out)
     } catch {
         return bytes

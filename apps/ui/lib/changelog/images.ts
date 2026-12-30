@@ -2,6 +2,7 @@ import type { Database } from '@/app/api/database.types'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { uploadPublicImage } from '@/lib/images/upload'
 import { randomUuid } from '@/lib/random-uuid'
+import { safeSharp } from '@/lib/images/safe-sharp'
 
 const CHANGELOG_BUCKET = 'changelog-images'
 
@@ -13,21 +14,23 @@ const IMMUTABLE_CACHE_CONTROL = '31536000'
 // attention better than a long one anyway.
 const MAX_ANIMATED_BYTES = 2_000_000
 
+// The pixel limit counts every frame of an animation: sharp's own default, for a recording of the team.
+const MAX_ANIMATED_PIXELS = 268_402_689
+
 // An entry shows either a capture, a screen recording, or a generated image. The shared
 // `uploadPublicImage` path does not pass `{ animated: true }` to sharp and would keep only the first
 // frame of a GIF, without saying so. Hence this sorting upstream.
 export async function uploadChangelogMedia(supabase: SupabaseClient<Database>, bytes: ArrayBuffer | Uint8Array): Promise<string> {
     const buffer = Buffer.from(bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes))
-    const { default: sharp } = await import('sharp')
 
-    const { pages } = await sharp(buffer).metadata()
+    const { pages } = await (await safeSharp(buffer)).metadata()
     if ((pages ?? 1) <= 1) return uploadPublicImage(supabase, buffer, CHANGELOG_BUCKET, FOLDER, { maxSize: MAX_WIDTH, sharpen: true })
 
     await supabase.storage.createBucket(CHANGELOG_BUCKET, { public: true }).catch(() => {})
 
     // No `.rotate()` on an animation: a GIF has no EXIF, and libvips treats the pages as one vertical
     // strip that a rotation would turn sideways.
-    const animated = await sharp(buffer, { animated: true })
+    const animated = await (await safeSharp(buffer, { animated: true, limitInputPixels: MAX_ANIMATED_PIXELS }))
         .resize(MAX_WIDTH, null, { fit: 'inside', withoutEnlargement: true })
         .webp({ quality: 75, effort: 4 })
         .toBuffer()

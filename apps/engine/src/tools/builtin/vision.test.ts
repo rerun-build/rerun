@@ -181,6 +181,12 @@ describe('fs_read on an image', () => {
         expect(ctx.screenshots!.get(result.screenshotId)!.mediaType).toBe('image/jpeg')
     })
 
+    it('refuses an SVG named as a PNG, before anything draws it', async () => {
+        writeFileSync(resolve(uploads, 'vector.png'), '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"><rect width="24" height="24"/></svg>')
+
+        expect(await read(runCtx('anthropic'), 'chat-uploads/vector.png')).toBe('Could not read chat-uploads/vector.png as an image: not a PNG, JPEG, GIF or WebP image')
+    })
+
     it('tells the model to open an image again once it left the view', async () => {
         await png('small.png', 40, 30)
 

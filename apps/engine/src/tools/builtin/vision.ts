@@ -12,6 +12,7 @@ import { grokVisionModel } from '../../agents/grok.js'
 import { NO_AZURE_VISION_MODEL, azureVisionModel } from '../../agents/azure.js'
 import { ensureCliAuth } from '../../connections/cli-auth.js'
 import { deadlineSignal, raceAbort } from '../../lib/abort.js'
+import { safeSharp } from '../../lib/safe-sharp.js'
 import type { RunContext } from '../../runtime/context.js'
 import { createScreenshotStore } from '../../runtime/screenshots.js'
 
@@ -46,11 +47,10 @@ const VISION_MAX_BYTES = 4 * 1024 * 1024
 const SENT_AS_IS: Record<string, string> = { png: 'image/png', jpeg: 'image/jpeg', gif: 'image/gif', webp: 'image/webp' }
 
 async function downscaleForVision(image: Buffer): Promise<{ image: Buffer; mediaType: string }> {
-    const { default: sharp } = await import('sharp')
-    const { width = 0, height = 0, format = '' } = await sharp(image).metadata()
+    const { width = 0, height = 0, format = '' } = await (await safeSharp(image)).metadata()
     const mediaType = SENT_AS_IS[format]
     if (mediaType && Math.max(width, height) <= VISION_MAX_EDGE && image.byteLength <= VISION_MAX_BYTES) return { image, mediaType }
-    const reduced = await sharp(image).rotate().resize(VISION_MAX_EDGE, VISION_MAX_EDGE, { fit: 'inside', withoutEnlargement: true }).webp({ quality: 85 }).toBuffer()
+    const reduced = await (await safeSharp(image)).rotate().resize(VISION_MAX_EDGE, VISION_MAX_EDGE, { fit: 'inside', withoutEnlargement: true }).webp({ quality: 85 }).toBuffer()
     return { image: reduced, mediaType: 'image/webp' }
 }
 

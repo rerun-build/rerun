@@ -1,6 +1,7 @@
-import sharp from 'sharp'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import type { Database } from '@rerun/db'
+
+import { safeSharp } from '@/lib/images/safe-sharp'
 
 // Re-hosts scraped images in our own bucket instead of hotlinking (LinkedIn and X CDN URLs expire).
 // Cover crop, webp. Best-effort — returns null on any
@@ -19,7 +20,7 @@ async function rehostImage(
     try {
         const res = await fetch(sourceUrl)
         if (!res.ok) return null
-        const webp = await sharp(Buffer.from(await res.arrayBuffer())).resize(width, height, { fit: 'cover' }).webp({ quality: 82 }).toBuffer()
+        const webp = await (await safeSharp(Buffer.from(await res.arrayBuffer()))).resize(width, height, { fit: 'cover' }).webp({ quality: 82 }).toBuffer()
         const { error } = await supabase.storage.from(BUCKET).upload(path, new Uint8Array(webp), { contentType: 'image/webp', upsert: true })
         if (error) return null
         const { data } = supabase.storage.from(BUCKET).getPublicUrl(path)

@@ -1,9 +1,10 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { COWORKER_IMAGE_LIMIT, parseCoworkerImageLibrary, type OrganizationCoworkerImage } from '@rerun/contracts'
+import { COWORKER_IMAGE_LIMIT, isRasterImage, parseCoworkerImageLibrary, type OrganizationCoworkerImage } from '@rerun/contracts'
 
 import type { Database } from '@/app/api/database.types'
 import { BRAND_IMAGE_ACCEPT } from '@/ee/components/organization/input'
 import { AppError } from '@/lib/i18n/action-error'
+import { safeSharp } from '@/lib/images/safe-sharp'
 import { uploadPublicImage, type ImageFile } from '@/lib/images/upload'
 import { rasterizeVectorLogo } from '@/lib/workspace/fetch-logo'
 import { LOGO_ACCEPT, LOGO_MAX_BYTES } from '@/lib/workspace/logo-input'
@@ -56,9 +57,9 @@ function checkFile({ bytes, type }: ImageFile, accept: string): void {
 }
 
 async function checkImage(bytes: Uint8Array): Promise<void> {
-    const { default: sharp } = await import('sharp')
-    const read = await sharp(Buffer.from(bytes))
-        .metadata()
+    if (!isRasterImage(bytes)) throw new AppError('imageUnreadable')
+    const read = await safeSharp(Buffer.from(bytes))
+        .then(image => image.metadata())
         .catch(() => null)
     if (!read?.width || !read.height || !['png', 'jpeg', 'webp'].includes(read.format ?? '')) throw new AppError('imageUnreadable')
 }

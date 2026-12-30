@@ -12,6 +12,7 @@ import { readOrganization, type OrganizationContext, type OrganizationRow } from
 import { isHostedOrganizationImage, type OrganizationImageFolder } from '@/ee/services/organization-coworker-images.service'
 import { AppError } from '@/lib/i18n/action-error'
 import { randomUuid } from '@/lib/random-uuid'
+import { safeSharp } from '@/lib/images/safe-sharp'
 import { rasterizeVectorLogo } from '@/lib/workspace/fetch-logo'
 import { LOGO_ACCEPT, LOGO_MAX_BYTES } from '@/lib/workspace/logo-input'
 
@@ -159,12 +160,11 @@ export async function hostIcon(supabase: SupabaseClient<Database>, folder: strin
 }
 
 async function drawIcon(bytes: Uint8Array): Promise<Uint8Array> {
-    const { default: sharp } = await import('sharp')
-    const read = await sharp(Buffer.from(bytes)).metadata().catch(() => null)
+    const read = await (await safeSharp(Buffer.from(bytes))).metadata().catch(() => null)
     if (!read || !['png', 'jpeg', 'webp'].includes(read.format ?? '') || !read.width || !read.height) throw new AppError('imageUnreadable')
     if (read.width !== read.height) throw new AppError('brandIconNotSquare')
     if (read.width < BRAND_ICON_MIN) throw new AppError('brandIconTooSmall', { min: BRAND_ICON_MIN })
-    const drawn = await sharp(Buffer.from(bytes))
+    const drawn = await (await safeSharp(Buffer.from(bytes)))
         .rotate()
         .resize(BRAND_ICON_MIN, BRAND_ICON_MIN)
         .png()
