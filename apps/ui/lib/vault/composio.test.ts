@@ -6,7 +6,7 @@ import { readRegistry } from '@/lib/services/registry'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { fakeSupabase, type SupabaseCall } from '@/test/supabase-fake'
 import { withServiceRole } from '@/test/service-role'
-import { composioUserForKey, composioVaultUserId, revokeVaultComposioAccount } from './composio'
+import { composioUserForKey, composioVaultUserId, revokeComposioAccount, revokeVaultComposioAccount } from './composio'
 
 vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/lib/engine/vault-client', () => ({ getVaultItem: vi.fn() }))
@@ -103,6 +103,28 @@ describe('the Composio user of a connector', () => {
         expect(await composioUserForKey(conn, WORKSPACE_ID, 'e-1', 'agent-1', 'gmail')).toBe('local_agent_agent-1')
         expect(await composioUserForKey(conn, WORKSPACE_ID, 'e-1', 'agent-1', 'gmail@k3x9ab')).toBe('local_agent_agent-1_k3x9ab')
         expect(getVaultItem).not.toHaveBeenCalled()
+    })
+})
+
+describe('revoking a Composio account the box named (RER-1996)', () => {
+    it('refuses to delete an account that belongs to another Composio user', async () => {
+        vi.mocked(getConnectedAccount).mockResolvedValue(account('local_agent_victim'))
+        await revokeComposioAccount(WORKSPACE_ID, 'local_agent_attacker', 'ca-1')
+        expect(deleteConnectedAccount).not.toHaveBeenCalled()
+        expect(console.warn).toHaveBeenCalled()
+    })
+
+    it('deletes the account of the user it should run under', async () => {
+        vi.mocked(getConnectedAccount).mockResolvedValue(account('local_agent_me'))
+        await revokeComposioAccount(WORKSPACE_ID, 'local_agent_me', 'ca-1')
+        expect(deleteConnectedAccount).toHaveBeenCalledWith('rerun', 'ca-1')
+    })
+
+    it('never reaches Composio without an owner to check the account against', async () => {
+        await revokeComposioAccount(WORKSPACE_ID, undefined, 'ca-1')
+        expect(getConnectedAccount).not.toHaveBeenCalled()
+        expect(deleteConnectedAccount).not.toHaveBeenCalled()
+        expect(console.warn).toHaveBeenCalled()
     })
 })
 

@@ -19,7 +19,7 @@ const isNotFound = (err: unknown) => err instanceof ComposioApiError && err.stat
 
 const PINNED_CACHE_TTL_MS = 10 * 60 * 1000
 
-export async function findConnectedAccount(workspaceId: number, connectedAccountId: string): Promise<{ project: ComposioProject; account: ComposioConnectedAccount }> {
+export async function findConnectedAccount(workspaceId: number | undefined, connectedAccountId: string): Promise<{ project: ComposioProject; account: ComposioConnectedAccount }> {
     const primary = await composioProjectOf(workspaceId)
     try {
         return { project: primary, account: await getConnectedAccount(primary, connectedAccountId) }

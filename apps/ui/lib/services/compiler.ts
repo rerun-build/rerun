@@ -6,7 +6,7 @@ import { workspaceBrand } from '@/lib/brand/workspace'
 import { createSkill, deleteMcpToken, deleteSkill, listSkills, patchMcpServers, updateAgentKeys, updateSkill } from '@/lib/engine/client'
 import type { EngineConnection, EngineMcpServer } from '@/lib/engine/types'
 import type { InputDef, McpServerTemplate, ServiceManifest, ServiceSkill } from './manifest'
-import { deleteConnectedAccountOf } from '@/lib/composio/project'
+import { revokeComposioAccount } from '@/lib/vault/composio'
 import { type ServiceInstanceTarget, defaultInstanceEnvVar, heldAccounts, instanceEnvVar, instanceServerName, ordinalInstanceLabel } from './instances'
 import { FILE_INPUT_PLACEHOLDER, appTarget, composioTarget, fileInputKeys, getMethod, managedTarget, oauthServer, skillQuotesAccount, variablePattern } from './manifest'
 import { type RegistryEntry, readRegistry, registryFootprint, upsertRegistryEntry } from './registry'
@@ -279,7 +279,7 @@ async function instanceRegistryFields(conn: EngineConnection, engineAgentId: str
 // Reverse of compileService: strip exactly what the install added (recorded in the
 // registry entry), preserving the Hub and every other installed service.
 // `keepSkills` lists the skills another account of the same app still relies on.
-export async function decompileService(conn: EngineConnection, engineAgentId: string, entry: RegistryEntry, opts?: { keepSkills?: Set<string> }): Promise<void> {
+export async function decompileService(conn: EngineConnection, engineAgentId: string, entry: RegistryEntry, opts?: { keepSkills?: Set<string>; composioUser?: string }): Promise<void> {
     // A Vault item put nothing in the coworker's folder: detaching it is the whole uninstall.
     if (entry.vaultItemId) return
     const { envKeys, mcpServers, skills } = registryFootprint(entry)
@@ -307,10 +307,11 @@ export async function decompileService(conn: EngineConnection, engineAgentId: st
     }
 
     // 5. A Composio service has no engine token: revoking means deleting the connected
-    //    account at Composio. Best-effort — the engine teardown above must not be undone by
-    //    a Composio outage; a residual account is removable from the Composio dashboard.
+    //    account at Composio, but only once it is proven to be this coworker's own — the box names
+    //    the id and the hub's key acts for any user. Best-effort — the engine teardown above must
+    //    not be undone by a Composio outage; a residual account is removable from the dashboard.
     if (entry.composio?.connectedAccountId) {
-        await deleteConnectedAccountOf(conn.workspaceId, entry.composio.connectedAccountId).catch(err => {
+        await revokeComposioAccount(conn.workspaceId, opts?.composioUser, entry.composio.connectedAccountId).catch(err => {
             console.warn(`[composio] could not delete connected account ${entry.composio?.connectedAccountId}:`, err instanceof Error ? err.message : err)
         })
     }

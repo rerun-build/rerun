@@ -92,7 +92,7 @@ beforeAll(async () => {
             services: {
                 fal: { status: 'active', envKeys: ['RERUN_SVC_FAL_FAL_KEY'], mcpServers: ['fal'] },
                 'google-indexing': { status: 'active', envKeys: [], managed: { provider: 'google-indexing', serverName: 'google-indexing', accountEmail: 'someone@example.com' } },
-                gmail: { status: 'active', label: 'me@acme.com', mcpServers: ['gmail'], composio: { serverName: 'gmail', accountLabel: 'me@acme.com' } },
+                gmail: { status: 'active', label: 'me@acme.com', mcpServers: ['gmail'], composio: { serverName: 'gmail', accountLabel: 'me@acme.com', connectedAccountId: 'ca_me', userId: 'local_agent_me' } },
                 'gmail@k3x9ab': { status: 'active', instanceId: 'k3x9ab', label: 'support@acme.com', mcpServers: ['gmail-k3x9ab'], composio: { serverName: 'gmail-k3x9ab', accountLabel: 'support@acme.com' } },
                 'gmail@zzzzzz': { status: 'active', instanceId: 'zzzzzz', label: 'Gmail 3', mcpServers: ['gmail-zzzzzz'], composio: { serverName: 'gmail-zzzzzz' } },
             },
@@ -332,6 +332,7 @@ describe('buildArchive', () => {
         expect(Object.keys(registry.services)).toContain('gmail@k3x9ab')
         expect(registry.services['gmail@k3x9ab'].instanceId).toBe('k3x9ab')
         expect(registry.services['gmail@k3x9ab'].composio).toEqual({ serverName: 'gmail-k3x9ab' })
+        // A Composio account id and user name the author's own connection: a copy never carries them (RER-1996).
         expect(registry.services.gmail.composio).toEqual({ serverName: 'gmail' })
         expect(registry.services.gmail.label).toBeUndefined()
         expect(registry.services['gmail@k3x9ab'].label).toBeUndefined()

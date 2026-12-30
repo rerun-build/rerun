@@ -178,25 +178,27 @@ export function scrubConfig(config: AgentConfig, agentId?: string): { config: Ag
 // The copy holds each connector's shape but neither its secrets nor its tokens, so leaving an
 // entry `active` would have the agent claim tools it cannot reach. Account labels and emails name
 // the original owner's accounts, not the ones the copy will connect, so a label that is one of
-// them goes too; an ordinal label ("Gmail 2") stays, it is what tells two accounts apart.
+// them goes too; an ordinal label ("Gmail 2") stays, it is what tells two accounts apart. A
+// Composio account id and user name the author's own connection: carried into a copy they let one
+// box revoke another's grant, so they never travel.
 function redactRegistry(registry: ServiceRegistry): { content: string; reason: string } {
     const services: Record<string, RegistryEntry> = {}
     let reset = 0
     for (const [key, entry] of Object.entries(registry.services ?? {})) {
         const status = entry.oauth || entry.managed ? 'needs_auth' : entry.envKeys?.length ? 'needs_config' : (entry.status ?? 'active')
         if (status !== entry.status) reset += 1
-        const managed = entry.managed && withoutKey(entry.managed, 'accountEmail')
-        const composio = entry.composio && withoutKey(entry.composio, 'accountLabel')
+        const managed = entry.managed && withoutKeys(entry.managed, ['accountEmail'])
+        const composio = entry.composio && withoutKeys(entry.composio, ['accountLabel', 'connectedAccountId', 'userId'])
         const ownerLabel = entry.managed?.accountEmail ?? entry.composio?.accountLabel
-        const redacted = entry.label && entry.label === ownerLabel ? withoutKey(entry, 'label') : entry
+        const redacted = entry.label && entry.label === ownerLabel ? withoutKeys(entry, ['label']) : entry
         services[key] = { ...redacted, status, ...(managed ? { managed } : {}), ...(composio ? { composio } : {}) }
     }
     const reason = reset > 0 ? `${reset} app${reset === 1 ? '' : 's'} reset to needs_auth or needs_config` : ''
     return { content: `${JSON.stringify({ ...registry, services }, null, 2)}\n`, reason }
 }
 
-function withoutKey<T extends object>(value: T, omitted: string): T {
-    return Object.fromEntries(Object.entries(value).filter(([key]) => key !== omitted)) as T
+function withoutKeys<T extends object>(value: T, omitted: string[]): T {
+    return Object.fromEntries(Object.entries(value).filter(([key]) => !omitted.includes(key))) as T
 }
 
 // The catalog apps the agent uses, one per app however many accounts it holds.

@@ -12,7 +12,7 @@ import { isLifetimePlan } from '@/ee/lib/billing/plans'
 import { appOfService, onlyOfferedPaidApps } from '@/lib/apps/catalog'
 import { isCoworkerAppSlug, type AppSlug } from '@/lib/apps/types'
 import { agentConnections, heldAccountsSignedOut } from '@/lib/apps/connections'
-import { deleteConnectedAccountOf } from '@/lib/composio/project'
+import { composioUserForKey, revokeComposioAccount } from '@/lib/vault/composio'
 import { type Edition, manifestForEdition, workspaceEdition } from '@/lib/services/editions'
 import { currentServiceSlug, hiddenSlugsOf, onlyServedInWorkspace, workspaceOfAgent } from './service-editions.service'
 import { staleAccountLabel } from '@/lib/composio/connected-account'
@@ -731,9 +731,12 @@ export async function resetServiceConnection(agentId: string, key: string, actor
     // account at Composio (best-effort) and sending the entry back to its sign-in step.
     if (entry.composio?.serverName && entry.composio.toolkit) {
         if (entry.composio.connectedAccountId) {
-            await deleteConnectedAccountOf(conn.workspaceId, entry.composio.connectedAccountId).catch(err => {
-                console.warn(`[composio] could not delete connected account ${entry.composio?.connectedAccountId}:`, err instanceof Error ? err.message : err)
-            })
+            const { connectedAccountId } = entry.composio
+            await composioUserForKey(conn, conn.workspaceId, engineAgentId, agentId, key)
+                .then(expectedUser => revokeComposioAccount(conn.workspaceId, expectedUser, connectedAccountId))
+                .catch(err => {
+                    console.warn(`[composio] could not delete connected account ${connectedAccountId}:`, err instanceof Error ? err.message : err)
+                })
         }
         const composio = { toolkit: entry.composio.toolkit, serverName: entry.composio.serverName, ...(entry.composio.userId ? { userId: entry.composio.userId } : {}) }
         await upsertRegistryEntry(conn, engineAgentId, key, { ...entry, status: 'needs_auth', composio })
@@ -829,7 +832,10 @@ export async function uninstallService(agentId: string, key: string, actor?: Act
     // An entry shared with every coworker cannot be taken from one of them: it is changed in the Vault,
     // and saying it was uninstalled while the coworker keeps it would be a lie.
     if (entry?.vaultSharedWithAll) throw new AccessDeniedError('vaultSharedItem')
-    if (entry) await decompileService(conn, engineAgentId, entry, { keepSkills: sharedSkillSlugs(reg, key) })
+    if (entry) {
+        const composioUser = entry.composio?.connectedAccountId && !entry.vaultItemId ? await composioUserForKey(conn, conn.workspaceId, engineAgentId, agentId, key) : undefined
+        await decompileService(conn, engineAgentId, entry, { keepSkills: sharedSkillSlugs(reg, key), composioUser })
+    }
     // An account the coworker connected itself under the entry's key is no copy: it keeps its place in
     // the coworker's registry, and only the entry leaves.
     const lentFrom = entry?.vaultItemId && !(await decompileMigrationCopy(conn, engineAgentId, key, entry, reg)) ? entry.vaultItemId : null

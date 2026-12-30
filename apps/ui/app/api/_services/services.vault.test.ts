@@ -422,6 +422,14 @@ describe('uninstalling and resetting an entry the Vault lends', () => {
         )
     })
 
+    it('sends a Composio entry back to its sign-in step even when its Composio user cannot be resolved', async () => {
+        const composio = { toolkit: 'linear', serverName: 'linear' }
+        vi.mocked(readRegistry).mockResolvedValue({ services: { linear: entry({ vaultItemId: 'item-1', composio: { ...composio, connectedAccountId: 'ca-1' } }) } })
+        vi.spyOn(console, 'warn').mockImplementationOnce(() => {})
+        await expect(resetServiceConnection('agent-1', 'linear')).resolves.toEqual({ mode: 'auth', composio })
+        expect(upsertRegistryEntry).toHaveBeenCalledWith(expect.anything(), 'engine-agent', 'linear', expect.objectContaining({ status: 'needs_auth', composio }))
+    })
+
     it('drops the token of the entry, wherever it is kept', async () => {
         vi.mocked(readRegistry).mockResolvedValue({ services: { linear: entry({ vaultItemId: 'item-1', oauth: { serverName: 'linear', url: 'https://mcp.linear.test' } }) } })
         const result = await resetServiceConnection('agent-1', 'linear')
