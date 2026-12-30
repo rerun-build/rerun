@@ -18,7 +18,7 @@ function WaveLine({ side, flowing }: { side: 'left' | 'right'; flowing: boolean 
     const middle = WAVE_HEIGHT / 2
 
     return (
-        <svg aria-hidden height={WAVE_HEIGHT} className={cn('min-w-0 flex-1 text-border', FADE_TOWARD_EDGE[side])}>
+        <svg aria-hidden height={WAVE_HEIGHT} className={cn('min-w-6 flex-1 text-border', FADE_TOWARD_EDGE[side])}>
             <defs>
                 <pattern id={patternId} width={WAVELENGTH} height={WAVE_HEIGHT} patternUnits="userSpaceOnUse">
                     <path d={`M0 ${middle} Q ${WAVELENGTH / 4} ${middle - AMPLITUDE * 2} ${WAVELENGTH / 2} ${middle} T ${WAVELENGTH} ${middle}`} fill="none" stroke="currentColor" strokeWidth={1} />
@@ -31,16 +31,27 @@ function WaveLine({ side, flowing }: { side: 'left' | 'right'; flowing: boolean 
 }
 
 // `wrap` lets a line too long for the width break between its items, each one kept whole, instead of overflowing.
-export function ThreadDividerLine({ icon, flowing = false, wrap = false, children }: { icon: ReactNode; flowing?: boolean; wrap?: boolean; children: ReactNode }) {
+export function ThreadDividerLine({ icon, flowing = false, wrap = false, children }: { icon?: ReactNode; flowing?: boolean; wrap?: boolean; children: ReactNode }) {
     return (
         <div className="flex w-full items-center gap-3 py-1 text-xs text-muted-foreground">
             <WaveLine side="left" flowing={flowing} />
-            <span className={cn('flex min-w-0 items-center gap-1.5 whitespace-nowrap', wrap && 'flex-wrap justify-center gap-y-0.5')}>
+            <span className={cn('flex min-w-0 items-center gap-1.5 whitespace-nowrap [&>svg]:shrink-0', wrap && 'flex-wrap justify-center gap-y-0.5')}>
                 {icon}
                 {children}
             </span>
             <WaveLine side="right" flowing={flowing} />
         </div>
+    )
+}
+
+// A whole sentence between the waves, in place of the line's own `icon`: too long for the width, it breaks
+// between its words, its icon staying against the first one.
+export function ThreadDividerText({ icon, children }: { icon: ReactNode; children: ReactNode }) {
+    return (
+        <span className="min-w-0 whitespace-normal text-center wrap-break-word">
+            <span className="me-1.5 inline-flex align-middle">{icon}</span>
+            {children}
+        </span>
     )
 }
 

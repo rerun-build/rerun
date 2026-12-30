@@ -1,5 +1,5 @@
 // Must stay the first import: it registers the mocks the modules imported below are bound to.
-import { adminActor, reached, session } from './conversation.harness'
+import { adminActor, COS_ROW, history, minutesAgo, PEER_ROW, reached, session } from './conversation.harness'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { assertAgentAccess } from '@/app/api/_auth/access'
@@ -7,7 +7,7 @@ import { resolveAgentTarget } from '@/app/api/_services/chat.service'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMany } from '@/supabase/supabase-helpers'
 import { THREAD_PAGE_SIZE } from '@rerun/contracts'
-import { listAgentThreads } from './general-threads.service'
+import { listAgentThreads, listGeneralThreads } from './general-threads.service'
 
 describe('listAgentThreads', () => {
     beforeEach(() => {
@@ -52,5 +52,24 @@ describe('listAgentThreads', () => {
         vi.mocked(selectMany).mockClear()
         expect(await listAgentThreads('foreman', { kind: 'workspace', workspaceId: 7 })).toEqual({ threads: [], before: null })
         expect(selectMany).not.toHaveBeenCalled()
+    })
+})
+
+describe('listGeneralThreads', () => {
+    it('names the Chief of Staff that opened a thread by its address, a coworker by its row (RER-1938)', async () => {
+        vi.clearAllMocks()
+        vi.mocked(assertAgentAccess).mockResolvedValue(reached())
+        vi.mocked(createServiceRoleClient).mockReturnValue({} as never)
+        const opened = (id: string, originId: string | null) => ({ ...session('a', id, minutesAgo(5)), origin_agent_id: originId })
+        vi.mocked(selectMany).mockReset()
+        history({ threads: [opened('by-cos', COS_ROW.id), opened('by-peer', PEER_ROW.id), opened('by-person', null)], agents: [COS_ROW, PEER_ROW] })
+
+        const { threads } = await listGeneralThreads({ userId: 'admin', workspace: { id: 7 }, role: 'admin', boxScope: 'all', organizationStaff: false } as never, 'a')
+
+        expect(threads.map(thread => [thread.id, thread.originAgentId, thread.originAgentName])).toEqual([
+            ['by-cos', 'foreman', 'Maya'],
+            ['by-peer', PEER_ROW.id, 'Ledger'],
+            ['by-person', null, null],
+        ])
     })
 })

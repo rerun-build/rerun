@@ -4,7 +4,9 @@ import type { ThreadFeed } from '@/hooks/useAgentThreads'
 import type { GeneralReset } from '@/components/agent/sheet/ResetGeneralDialog'
 import { AgentChat } from '@/components/chat/AgentChat'
 import type { MentionAgent, MentionPeople } from '@/components/chat/MentionAutocomplete'
+import { StartedByDivider } from '@/components/chat/StartedByDivider'
 import { useAgentSkillSummaries } from '@/hooks/useAgentSkillSummaries'
+import { useConversationOpener } from '@/hooks/useConversationOpener'
 import { useForemanName } from '@/hooks/useForemanName'
 import { useMentionMembers } from '@/hooks/useMentionMembers'
 import { usePageAttention } from '@/hooks/usePageAttention'
@@ -12,13 +14,9 @@ import { NEW_THREAD_TITLE } from '@/hooks/useSessionTabs'
 import { ERROR_STATUS } from '@/lib/board/attention'
 import { useBoardStore } from '@/stores/board.store'
 import { useSession } from '@/supabase/session/SessionProvider'
-import { createClient } from '@/supabase/client'
-import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { AGENT_KIND_POLICY, FOREMAN_AGENT_ID } from '@rerun/contracts'
-import { AgentBuddy } from '@rerun/ui/iso-grid'
-import { Stripes } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
-import { useEffect, useMemo, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, type ReactNode } from 'react'
 import { useHasChiefOfStaff } from '@/components/foreman/useHasChiefOfStaff'
 
 type AgentSheetChatProps = {
@@ -89,14 +87,7 @@ export function AgentSheetChat({ uid, active, onScreen, agentId, sessionId, sess
     // Alone in the workspace, there is nobody to call in: the list stays the coworkers'.
     const mentionPeople = useMemo<MentionPeople | null>(() => (mentionMembers.some(member => member.id !== selfId) ? { members: mentionMembers, boxName, selfId } : null), [mentionMembers, boxName, selfId])
 
-    const [originAgentId, setOriginAgentId] = useState<string | null>(null)
-    useEffect(() => {
-        setOriginAgentId(null)
-        if (!sessionId) return
-        selectMaybeSingle(createClient(), 'sessions', ['origin_agent_id'] as const, { id: sessionId })
-            .then(({ data }) => setOriginAgentId(data?.origin_agent_id ?? null))
-    }, [sessionId])
-    const originAgentName = originAgentId ? (boardAgents.find(a => a.id === originAgentId)?.name ?? t('agentSheetChat.anotherCoworker')) : null
+    const opener = useConversationOpener(sessionId)
 
     const onSessionInsert = useBoardStore(s => s._onSessionInsert)
     const setSessionStatus = useBoardStore(s => s.setSessionStatus)
@@ -119,15 +110,7 @@ export function AgentSheetChat({ uid, active, onScreen, agentId, sessionId, sess
     // A thread keeps the default name until the hub has named it after its first message.
     const composerPlaceholder = kind === 'general' || !sessionId || !title || title === NEW_THREAD_TITLE ? undefined : t('agentSheetChat.replyPlaceholder', { title })
 
-    const header = originAgentName ? (
-        <div className="relative mx-3 mt-[calc(var(--chat-top,1rem)-0.5rem)] flex items-center gap-2 rounded-md border border-border bg-muted/50 p-3">
-            <Stripes className="rounded-md" fade="right" />
-            {originAgentId && <AgentBuddy agentId={originAgentId} size={20} animated={false} facing="right" className="relative" />}
-            <p className="relative flex-1 min-w-0 text-xs text-muted-foreground">
-                {t.rich('agentSheetChat.startedBy', { name: originAgentName, b: chunks => <span className="font-medium text-foreground">{chunks}</span> })}
-            </p>
-        </div>
-    ) : null
+    const opening = opener && <StartedByDivider agentId={opener.agentId} name={opener.name} />
 
     return (
         <AgentChat
@@ -149,7 +132,7 @@ export function AgentSheetChat({ uid, active, onScreen, agentId, sessionId, sess
             sessionIdle={sessionIdle}
             alertPending={alertPending}
             body={body}
-            header={header}
+            opening={opening}
             setup={setup}
             onSetupSkipped={onSetupSkipped}
             onOpenInstall={onOpenInstall}

@@ -1,5 +1,5 @@
 // Must stay the first import: it registers the mocks the modules imported below are bound to.
-import { adminActor, history, historyCall, minutesAgo, reached, session } from './conversation.harness'
+import { adminActor, COS_ROW, history, historyCall, minutesAgo, PEER_ROW, reached, session } from './conversation.harness'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { assertAgentAccess } from '@/app/api/_auth/access'
@@ -93,6 +93,22 @@ describe('listAgentSessions', () => {
         expect((await listAgentSessions('a', adminActor, 'chats')).entries).toEqual([])
         expect(listSessions).not.toHaveBeenCalled()
         expect((await listAgentSessions('a', adminActor, 'all')).entries.map(e => e.engineSessionId)).toEqual(['fresh'])
+    })
+
+    it('names the Chief of Staff that opened a conversation by its address, a coworker by its row (RER-1938)', async () => {
+        const opened = (id: string, originId: string) => ({ ...session('a', id, minutesAgo(5)), source: 'agent', origin_agent_id: originId })
+        history({ threads: [opened('by-cos', COS_ROW.id), opened('by-peer', PEER_ROW.id), opened('by-deleted', 'gone')], agents: [COS_ROW, PEER_ROW] })
+        vi.mocked(listSessions).mockResolvedValue([engineSession('live-cos', minutesAgo(1), 'foreman'), engineSession('live-peer', minutesAgo(1))] as never)
+
+        const { entries } = await listAgentSessions('a', adminActor)
+
+        expect(Object.fromEntries(entries.map(e => [e.id ?? e.engineSessionId, [e.originAgentId, e.originAgentName]]))).toEqual({
+            'by-cos': ['foreman', 'Maya'],
+            'by-peer': [PEER_ROW.id, 'Ledger'],
+            'by-deleted': ['gone', 'another coworker'],
+            'live-cos': ['foreman', 'Maya'],
+            'live-peer': [PEER_ROW.id, 'Ledger'],
+        })
     })
 
     it('reads the next page up to its cursor, without the General again', async () => {

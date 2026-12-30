@@ -48,4 +48,18 @@ describe('ProviderSwitchDivider', () => {
         expect(container.textContent).toContain('reconnected')
         expect(container.textContent).not.toContain('reset')
     })
+
+    // RER-1938: the line reads like every other moment of the thread, between two waves.
+    it.each<[string, ProviderSwitch]>([
+        ['a limit', { ...signedOut, reason: 'limit', resetsAt: '2099-12-01T09:00:00Z' }],
+        ['a failure', { ...signedOut, reason: 'error' }],
+        ['a signed out account', signedOut],
+        ['the way back', { ...signedOut, kind: 'back', reason: 'limit' }],
+    ])('draws %s between two waves, never straight lines', (_, change) => {
+        act(() => root.render(createElement(ProviderSwitchDivider, { change })))
+        const line = container.firstElementChild
+        expect(line?.firstElementChild?.querySelector('pattern')).not.toBeNull()
+        expect(line?.lastElementChild?.querySelector('pattern')).not.toBeNull()
+        expect(container.querySelector('.h-px')).toBeNull()
+    })
 })

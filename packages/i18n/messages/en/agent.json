@@ -51,7 +51,7 @@
         "agentSetupFields.chiefOfStaff.label": "Yes/No question asked to an organization writing a template: whether the Chief of Staff of the workspaces it goes to gets install instructions.",
         "agentSetupFields.needsSetup.label": "Yes/No question asked to a template author.",
         "agentSheetChat.replyPlaceholder": "Composer placeholder inside a conversation; {title} is the conversation's title.",
-        "agentSheetChat.startedBy": "Banner over a conversation another coworker started; {name} is that coworker.",
+        "agentSheetChat.startedBy": "Line at the head of a conversation another coworker started; {name} is that coworker.",
         "agentTabs.actions.label": "Tab listing the conversations that wait on the user (a question, an approval).",
         "agentTabs.memories.label": "Tab of what the coworker has learned and remembers.",
         "agentTabs.scheduled.label": "Tab of recurring tasks the coworker runs on a schedule.",

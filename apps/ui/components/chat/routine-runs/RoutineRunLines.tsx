@@ -16,7 +16,7 @@ function FoldedDivider({ icon, summary, destructive = false, children }: { icon:
             <ThreadDividerLine icon={null}>
                 <CollapsibleTrigger className={cn('flex min-w-0 items-center gap-1.5 rounded-md transition-colors hover:text-foreground', destructive && 'text-destructive hover:text-destructive')}>
                     {icon}
-                    <span className="min-w-0 truncate">{summary}</span>
+                    <span className="min-w-0 whitespace-normal text-center">{summary}</span>
                     <ChevronDownIcon className={cn('size-3 shrink-0 transition-transform', open && 'rotate-180')} />
                 </CollapsibleTrigger>
             </ThreadDividerLine>

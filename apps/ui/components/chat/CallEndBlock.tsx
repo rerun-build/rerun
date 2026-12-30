@@ -6,7 +6,7 @@ import { useState } from 'react'
 
 import { AgentWorkspaceMessage } from '@/components/chat/AgentWorkspaceMessage'
 import { ThreadDividerDialog } from '@/components/chat/ThreadDividerDialog'
-import { ThreadDividerDot, ThreadDividerLine, ThreadDividerLink } from '@/components/chat/ThreadDividerLine'
+import { ThreadDividerDot, ThreadDividerLine, ThreadDividerLink, ThreadDividerText } from '@/components/chat/ThreadDividerLine'
 import { AlertTriangleIcon, ReplyIcon } from '@/lib/icons'
 
 // A task sent to another coworker failed, or ended after the person answered it: the coworker that
@@ -18,12 +18,10 @@ export function CallEndBlock({ agentId, end }: { agentId: string | undefined; en
 
     return (
         <>
-            <ThreadDividerLine icon={<Icon className={end.state === 'failed' ? 'size-3.5 text-destructive' : 'size-3.5'} />}>
-                <span className="min-w-0 truncate font-medium text-foreground">{end.coworker}</span>
-                <ThreadDividerDot />
-                {t(end.state)}
-                <ThreadDividerDot />
-                <ThreadDividerLink onClick={() => setReportOpen(true)}>{t('viewReport')}</ThreadDividerLink>
+            <ThreadDividerLine>
+                <ThreadDividerText icon={<Icon className={end.state === 'failed' ? 'size-3.5 text-destructive' : 'size-3.5'} />}>
+                    <span className="font-medium text-foreground">{end.coworker}</span> <ThreadDividerDot /> {t(end.state)} <ThreadDividerDot /> <ThreadDividerLink onClick={() => setReportOpen(true)}>{t('viewReport')}</ThreadDividerLink>
+                </ThreadDividerText>
             </ThreadDividerLine>
             <ThreadDividerDialog open={reportOpen} onOpenChange={setReportOpen} icon={Icon} title={end.coworker}>
                 <AgentWorkspaceMessage agentId={agentId}>{end.report}</AgentWorkspaceMessage>

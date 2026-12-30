@@ -1,6 +1,6 @@
 import { actorFromContext, assertAgentAccess, type Actor } from '@/app/api/_auth/access'
 import type { WorkspaceContext } from '@/app/api/_auth/ownership'
-import { NOT_ARCHIVED, originNames, ownerFilterOf } from '@/app/api/_services/session-history.service'
+import { NOT_ARCHIVED, originsById, ownerFilterOf } from '@/app/api/_services/session-history.service'
 import { isFolderNone, readFolderPage, readUntilFull, threadsOfFolder, type FolderRead } from '@/lib/chat/filed-threads'
 import { routineFilter } from '@/lib/chat/history-filter'
 import type { SessionSource } from '@/lib/engine/types'
@@ -48,10 +48,14 @@ export async function listAgentThreads(agentId: string, actor?: Actor, before?: 
     return { threads, before: page.before }
 }
 
-// The threads of General as the app reads them, a page at a time, each with the name of the
-// coworker that opened it.
+// The threads of General as the app reads them, a page at a time, each with the address and
+// the name of the coworker that opened it.
 export async function listGeneralThreads(ctx: WorkspaceContext, agentId: string, before?: string, origin?: ThreadOrigin, routine?: RoutineRef, filed?: FolderRead): Promise<GeneralThreadPage> {
     const page = await listAgentThreads(agentId, actorFromContext(ctx), before, origin, routine, filed)
-    const namesById = await originNames(createServiceRoleClient(), [...new Set(page.threads.map(thread => thread.originAgentId).filter((id): id is string => !!id))])
-    return { threads: page.threads.map(thread => ({ ...thread, originAgentName: thread.originAgentId ? (namesById.get(thread.originAgentId) ?? null) : null })), before: page.before }
+    const origins = await originsById(createServiceRoleClient(), [...new Set(page.threads.map(thread => thread.originAgentId).filter((id): id is string => !!id))])
+    const threads = page.threads.map(thread => {
+        const origin = thread.originAgentId ? origins.get(thread.originAgentId) : undefined
+        return { ...thread, originAgentId: origin?.address ?? thread.originAgentId, originAgentName: origin?.name ?? null }
+    })
+    return { threads, before: page.before }
 }

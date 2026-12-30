@@ -30,7 +30,7 @@ export function LimitPauseDivider({ kind, message, resumesAt, onSwitchModel, swi
     const when = due <= now ? t('resuming') : calendarDaysBetween(new Date(now), new Date(due)) === 0 ? t('resumesAt', { time: messageTime(resumesAt, locale) }) : t('resumesOn', { date: shortDate(resumesAt, locale), time: messageTime(resumesAt, locale) })
 
     return (
-        <ThreadDividerLine flowing icon={<Glyph className="size-3.5" />}>
+        <ThreadDividerLine flowing wrap icon={<Glyph className="size-3.5" />}>
             <span className="min-w-0 truncate">{title}</span>
             <ThreadDividerDot />
             <span className="font-medium text-foreground">{when}</span>

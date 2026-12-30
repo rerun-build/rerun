@@ -105,7 +105,8 @@ type AgentChatProps = {
     sessionIdle?: boolean
     alertPending?: boolean
     body?: Record<string, unknown>
-    header?: ReactNode
+    // The first line of the thread, above its first message: who opened the conversation.
+    opening?: ReactNode
     suppressEmptyState?: boolean
     setup?: { pending: boolean; prompt: string; skipped: boolean; sessionId: string | null }
     onSetupSkipped?: () => void
@@ -131,7 +132,7 @@ type AgentChatProps = {
 
 const NO_SIDE_COMMANDS: MentionSlashCommand[] = []
 
-export function AgentChat({ uid, active, onScreen = active, agentId, agentName, sessionId, sessionPending = false, onSessionCreated, initialRunId, arrival = 0, focusMessageId, mentionAgents = [], mentionSkills = [], mentionPeople = null, sessionWorking = false, sessionIdle = false, alertPending = false, body, header, suppressEmptyState = false, setup, onSetupSkipped, onOpenInstall, onRunFinished, onSessionInserted, onSessionStatusChange, onMessageSent, onNewConversation, threadFeed, generalReset, onOpenThread, composerPlaceholder, aboveComposer, call = null }: AgentChatProps) {
+export function AgentChat({ uid, active, onScreen = active, agentId, agentName, sessionId, sessionPending = false, onSessionCreated, initialRunId, arrival = 0, focusMessageId, mentionAgents = [], mentionSkills = [], mentionPeople = null, sessionWorking = false, sessionIdle = false, alertPending = false, body, opening, suppressEmptyState = false, setup, onSetupSkipped, onOpenInstall, onRunFinished, onSessionInserted, onSessionStatusChange, onMessageSent, onNewConversation, threadFeed, generalReset, onOpenThread, composerPlaceholder, aboveComposer, call = null }: AgentChatProps) {
     const t = useTranslations('chat.agentChat')
     const tHitlCue = useTranslations('chat.hitlCue')
     const { workspace, user, organizationStaff } = useSession()
@@ -442,15 +443,15 @@ export function AgentChat({ uid, active, onScreen = active, agentId, agentName, 
     return (
         <FeatureRequestConversationProvider value={featureRequestConversation}>
             <div ref={chatRootRef} data-chat-scrolled={active && scrollEdges.top > 0 ? '' : undefined} data-quote-enabled={canQuote || undefined} className="relative flex flex-1 flex-col overflow-hidden">
-                {header}
                 {/* An opened conversation lands on its latest message without scrolling the history
                     in front of the user. */}
                 <QuoteReplyContext value={canQuote ? quoteReply.context : null}>
                     <Conversation className="flex-1" contextRef={conversationRef} initial="instant">
                         <div className="h-full" style={{ maskImage: scrollMask, WebkitMaskImage: scrollMask }}>
-                            <ConversationContent className={cn(CHAT_THREAD_COLUMN, !header && 'pt-[var(--chat-top,1rem)]')}>
+                            <ConversationContent className={cn(CHAT_THREAD_COLUMN, 'pt-[var(--chat-top,1rem)]')}>
                                 {historyAwaited && <SkeletonChat className="py-2" />}
                                 <OlderMessagesEdge rootRef={scrollRef} {...generalWindow.edge} />
+                                {!historyAwaited && !conversation.conversationWindow.olderLeft && opening}
                                 <ChatTranscript
                                     messages={messages}
                                     agentId={agentId}

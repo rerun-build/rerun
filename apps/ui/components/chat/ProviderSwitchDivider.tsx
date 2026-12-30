@@ -1,6 +1,7 @@
 'use client'
 
 import { useBrand } from '@/components/brand/BrandProvider'
+import { ThreadDividerLine, ThreadDividerText } from '@/components/chat/ThreadDividerLine'
 import { useWorkspaceConnections } from '@/hooks/useWorkspaceConnections'
 import { modelName, planName } from '@/lib/engine/ai-sources'
 import { ProviderIcon } from '@/lib/engine/provider-icons'
@@ -32,17 +33,18 @@ export function ProviderSwitchDivider({ change }: { change: ProviderSwitch }) {
     })()
 
     return (
-        <div className="flex w-full items-center gap-3 py-1">
-            <span aria-hidden className="h-px flex-1 bg-border" />
-            <span className="flex max-w-[80%] items-center gap-2 text-xs text-muted-foreground">
-                <span aria-hidden className="flex shrink-0 items-center gap-1">
-                    <ProviderIcon provider={change.from.provider} className="size-3.5" />
-                    <ArrowRightIcon className="size-3" />
-                    <ProviderIcon provider={change.to.provider} className="size-3.5" />
-                </span>
-                <span>{text}</span>
-            </span>
-            <span aria-hidden className="h-px flex-1 bg-border" />
-        </div>
+        <ThreadDividerLine>
+            <ThreadDividerText
+                icon={
+                    <span aria-hidden className="flex items-center gap-1">
+                        <ProviderIcon provider={change.from.provider} className="size-3.5" />
+                        <ArrowRightIcon className="size-3" />
+                        <ProviderIcon provider={change.to.provider} className="size-3.5" />
+                    </span>
+                }
+            >
+                {text}
+            </ThreadDividerText>
+        </ThreadDividerLine>
     )
 }

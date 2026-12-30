@@ -9,7 +9,7 @@ import { ForkIcon } from '@/lib/icons'
 export function ForkedFromDivider({ threadTitle, onOpen }: { threadTitle: string; onOpen?: () => void }) {
     const t = useTranslations('chat.fork')
     return (
-        <ThreadDividerLine icon={<ForkIcon className="size-3.5" />}>
+        <ThreadDividerLine wrap icon={<ForkIcon className="size-3.5" />}>
             {t('forkedFrom')}
             <ThreadDividerDot />
             <span className="min-w-0 truncate font-medium text-foreground">{threadTitle}</span>

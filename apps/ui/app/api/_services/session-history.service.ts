@@ -5,7 +5,7 @@ import { routineFilter, sourcesOf, type HistoryOptions, type SessionHistoryFilte
 import { sanitizeIlike } from '@/lib/search/ilike'
 import { listSessions } from '@/lib/engine/client'
 import type { EngineSession, SessionSource } from '@/lib/engine/types'
-import { agentKindPolicy, CONVERSATION_LIST_MAX, isUuid, sessionStatusSchema, type AgentKind, type SessionHistoryEntry, type SessionHistoryPage, type SessionKind, type SessionOutcome, type SessionStatus } from '@rerun/contracts'
+import { agentAddress, agentKindPolicy, CONVERSATION_LIST_MAX, isUuid, sessionStatusSchema, type AgentKind, type SessionHistoryEntry, type SessionHistoryPage, type SessionKind, type SessionOutcome, type SessionStatus } from '@rerun/contracts'
 import type { Database } from '@/app/api/database.types'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
@@ -86,16 +86,16 @@ async function readHistoryPage(agentId: string, actor: Actor | undefined, filter
     const engineOriginIds = [...new Set(unmirrored.map(s => s.originAgentId).filter((v): v is string => !!v))]
     const supabaseOriginIds = [...new Set(supabaseRows.map(r => r.origin_agent_id).filter((v): v is string => !!v))]
 
-    const byEngineId = new Map<string, { id: string; name: string }>()
+    const byEngineId = new Map<string, ConversationOrigin>()
     if (engineOriginIds.length > 0) {
-        const { data } = await selectMany(supabase, 'agents', ['id', 'engine_agent_id', 'name'] as const, { workspace_id: caller.workspaceId, engine_agent_id: { in: engineOriginIds } })
-        for (const a of data ?? []) if (a.engine_agent_id) byEngineId.set(a.engine_agent_id, { id: a.id, name: a.name })
+        const { data } = await selectMany(supabase, 'agents', ['id', 'engine_agent_id', 'name', 'kind'] as const, { workspace_id: caller.workspaceId, engine_agent_id: { in: engineOriginIds } })
+        for (const a of data ?? []) if (a.engine_agent_id) byEngineId.set(a.engine_agent_id, { address: agentAddress(a), name: a.name })
     }
 
-    const namesById = await originNames(supabase, supabaseOriginIds)
+    const origins = await originsById(supabase, supabaseOriginIds)
 
     const entries: SessionHistoryEntry[] = [
-        ...supabaseRows.map(r => historyEntryOf(r, agentId, namesById)),
+        ...supabaseRows.map(r => historyEntryOf(r, agentId, origins)),
         ...unmirrored.map(s => ({
             id: null,
             agentId,
@@ -106,7 +106,7 @@ async function readHistoryPage(agentId: string, actor: Actor | undefined, filter
             status: sessionStatusSchema.catch('idle').parse(s.status),
             updatedAt: s.updatedAt,
             source: s.source,
-            originAgentId: s.originAgentId ? (byEngineId.get(s.originAgentId)?.id ?? null) : null,
+            originAgentId: s.originAgentId ? (byEngineId.get(s.originAgentId)?.address ?? null) : null,
             originAgentName: s.originAgentId ? (byEngineId.get(s.originAgentId)?.name ?? 'another coworker') : null,
             automationName: null,
             outcome: null,
@@ -137,7 +137,8 @@ function searchedFilter(needle: string) {
 
 type HistoryRow = { id: string; engine_session_id: string; title: string; status: SessionStatus; updated_at: string; source: SessionSource | null; origin_agent_id: string | null; automation_name: string | null; outcome: SessionOutcome | null; kind: SessionKind; created_at: string; first_message: string | null; archived_at: string | null; channel: string | null; limit_resumes_at: string | null }
 
-function historyEntryOf(r: HistoryRow, agentId: string, namesById: Map<string, string>): SessionHistoryEntry {
+function historyEntryOf(r: HistoryRow, agentId: string, origins: Map<string, ConversationOrigin>): SessionHistoryEntry {
+    const origin = r.origin_agent_id ? origins.get(r.origin_agent_id) : undefined
     return {
         id: r.id,
         agentId,
@@ -146,8 +147,8 @@ function historyEntryOf(r: HistoryRow, agentId: string, namesById: Map<string, s
         status: r.status,
         updatedAt: r.updated_at,
         source: (r.source ?? 'dashboard') as SessionSource,
-        originAgentId: r.origin_agent_id,
-        originAgentName: r.origin_agent_id ? (namesById.get(r.origin_agent_id) ?? 'another coworker') : null,
+        originAgentId: origin?.address ?? r.origin_agent_id,
+        originAgentName: r.origin_agent_id ? (origin?.name ?? 'another coworker') : null,
         automationName: r.automation_name,
         outcome: r.outcome,
         kind: r.kind,
@@ -160,12 +161,15 @@ function historyEntryOf(r: HistoryRow, agentId: string, namesById: Map<string, s
     }
 }
 
-export async function originNames(supabase: SupabaseClient<Database>, originIds: string[]): Promise<Map<string, string>> {
-    const namesById = new Map<string, string>()
-    if (originIds.length === 0) return namesById
-    const { data } = await selectMany(supabase, 'agents', ['id', 'name'] as const, { id: { in: originIds } })
-    for (const a of data ?? []) namesById.set(a.id, a.name)
-    return namesById
+// The coworker that opened a conversation, under the address the apps know it by.
+type ConversationOrigin = { address: string; name: string }
+
+export async function originsById(supabase: SupabaseClient<Database>, originIds: string[]): Promise<Map<string, ConversationOrigin>> {
+    const origins = new Map<string, ConversationOrigin>()
+    if (originIds.length === 0) return origins
+    const { data } = await selectMany(supabase, 'agents', ['id', 'name', 'kind'] as const, { id: { in: originIds } })
+    for (const a of data ?? []) origins.set(a.id, { address: agentAddress(a), name: a.name })
+    return origins
 }
 
 // The engine's sessions another coworker opened on this one that have no row yet, within the page:
@@ -202,8 +206,8 @@ export async function historyEntryById(agentId: string, actor: Actor, id: string
     const { data, error } = await selectMaybeSingle(supabase, 'sessions', HISTORY_COLUMNS, { id, agent_id: agent.id, ...owner.filter, ...NOT_ARCHIVED })
     if (error) throw error
     if (!data) return null
-    const namesById = await originNames(supabase, data.origin_agent_id ? [data.origin_agent_id] : [])
-    return historyEntryOf(data, agentId, namesById)
+    const origins = await originsById(supabase, data.origin_agent_id ? [data.origin_agent_id] : [])
+    return historyEntryOf(data, agentId, origins)
 }
 
 // The archived threads of a coworker, newest first, for the folded section at the bottom of its list,
@@ -218,6 +222,6 @@ export async function listArchivedAgentSessions(agentId: string, actor?: Actor, 
     if (rows.error) throw rows.error
     if (counted.error) throw counted.error
     const data = rows.data ?? []
-    const namesById = await originNames(supabase, [...new Set(data.map(r => r.origin_agent_id).filter((v): v is string => !!v))])
-    return { entries: data.map(r => historyEntryOf(r, agentId, namesById)), total: counted.data ?? data.length }
+    const origins = await originsById(supabase, [...new Set(data.map(r => r.origin_agent_id).filter((v): v is string => !!v))])
+    return { entries: data.map(r => historyEntryOf(r, agentId, origins)), total: counted.data ?? data.length }
 }

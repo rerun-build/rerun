@@ -38,10 +38,11 @@ export function session(agentId: string, id: string, updatedAt: string, status =
 export type HistoryRow = ReturnType<typeof session> & Record<string, unknown>
 
 // The history reads, routed by what they ask for: the newest threads, the General, the engine ids
-// already mirrored, and the notifications of the waiting ones.
-export function history({ threads = [], general = [], mirrored = [], notifications = [] }: { threads?: HistoryRow[]; general?: HistoryRow[]; mirrored?: string[]; notifications?: unknown[] }) {
+// already mirrored, the notifications of the waiting ones, and the coworkers that opened them.
+export function history({ threads = [], general = [], mirrored = [], notifications = [], agents = [] }: { threads?: HistoryRow[]; general?: HistoryRow[]; mirrored?: string[]; notifications?: unknown[]; agents?: unknown[] }) {
     vi.mocked(selectMany).mockImplementation((async (_client: unknown, table: string, _columns: unknown, filters: Record<string, unknown>) => {
         if (table === 'notifications') return { data: notifications, error: null }
+        if (table === 'agents') return { data: agents, error: null }
         if (filters.kind === 'general') return { data: general, error: null }
         if (filters.engine_session_id) return { data: mirrored.filter(id => (filters.engine_session_id as string[]).includes(id)).map(engine_session_id => ({ engine_session_id })), error: null }
         return { data: threads, error: null }
@@ -49,5 +50,9 @@ export function history({ threads = [], general = [], mirrored = [], notificatio
 }
 
 export const historyCall = (match: (filters: Record<string, unknown>) => boolean) => vi.mocked(selectMany).mock.calls.find(call => call[1] === 'sessions' && match(call[3] as Record<string, unknown>))
+
+// The two kinds of coworker that open a conversation on another one, as their rows are.
+export const COS_ROW = { id: '5d0c6a52-0f3e-4c1d-9a57-2f1f6d1f7b10', engine_agent_id: 'foreman', name: 'Maya', kind: 'foreman' }
+export const PEER_ROW = { id: 'b7c6d5e4-f3a2-4b1c-8d9e-0f1a2b3c4d5e', engine_agent_id: 'engine-peer', name: 'Ledger', kind: 'coworker' }
 
 export const minutesAgo = (minutes: number) => new Date(Date.parse('2026-11-23T12:00:00Z') - minutes * 60_000).toISOString()
