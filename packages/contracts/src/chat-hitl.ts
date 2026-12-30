@@ -410,11 +410,13 @@ const ALERT_FALLBACK_MESSAGE = 'The coworker sent you a notification.'
 
 // The notification the session is waiting on: the last `notify_user` raised with kind `info`. It is
 // not necessarily the last tool call, since it does not stop the run. The status in the database is
-// what decides whether one is pending, so a transcript that no longer holds the call (history
-// trimmed, notification raised in an earlier run) still gets a block to acknowledge.
+// what decides whether one is pending, so a transcript whose last turn holds no such call (history
+// trimmed, a warning the engine raised on its own) still gets a block to acknowledge. An earlier turn
+// is not searched: its notification was settled by the message sent since (RER-1899).
 export function findPendingAlert(messages: readonly { role: string; parts: readonly unknown[] }[]): PendingAlert {
     for (let i = messages.length - 1; i >= 0; i--) {
         const message = messages[i]
+        if (message.role === 'user') break
         if (message.role !== 'assistant') continue
         for (let j = message.parts.length - 1; j >= 0; j--) {
             const part = message.parts[j] as { type: string; toolCallId?: string; toolName?: string; input?: unknown }

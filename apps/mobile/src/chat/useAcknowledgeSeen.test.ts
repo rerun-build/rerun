@@ -3,7 +3,7 @@ import { act, renderHook } from '@testing-library/react-native'
 import { AppState, type AppStateStatus } from 'react-native'
 
 import { acknowledgeAlert } from '@/api/chat'
-import { useAcknowledgeSeenError } from '@/chat/useAcknowledgeSeenError'
+import { useAcknowledgeSeen } from '@/chat/useAcknowledgeSeen'
 
 jest.mock('@/api/chat', () => ({ acknowledgeAlert: jest.fn(async () => {}) }))
 
@@ -20,7 +20,7 @@ type Props = { status: SessionStatus | null; shown: boolean; focused: boolean; s
 
 async function seen(initial: Partial<Props> = {}) {
     const onAcknowledged = jest.fn()
-    const { rerender } = await renderHook((props: Props) => useAcknowledgeSeenError({ caller: CALLER, onAcknowledged, ...props }), { initialProps: { status: 'error', shown: true, focused: true, sessionId: 's1', ...initial } })
+    const { rerender } = await renderHook((props: Props) => useAcknowledgeSeen({ caller: CALLER, onAcknowledged, ...props }), { initialProps: { status: 'error', shown: true, focused: true, sessionId: 's1', ...initial } })
     return { rerender, onAcknowledged }
 }
 
@@ -70,7 +70,7 @@ describe('a conversation that stopped on an error', () => {
         expect(acknowledge).toHaveBeenCalledTimes(1)
     })
 
-    it('waits for the transcript, and leaves alone a conversation that is not in error', async () => {
+    it('waits for the transcript, and leaves alone a conversation that waits on an answer', async () => {
         const { rerender } = await seen({ shown: false })
         await act(async () => {})
         await rerender({ status: 'awaiting_question', shown: true, focused: true, sessionId: 's1' })
@@ -82,6 +82,35 @@ describe('a conversation that stopped on an error', () => {
         const { rerender } = await seen()
         await act(async () => {})
         await rerender({ status: 'working', shown: false, focused: true, sessionId: 's1' })
+        await rerender({ status: 'error', shown: true, focused: true, sessionId: 's1' })
+        await act(async () => {})
+        expect(acknowledge).toHaveBeenCalledTimes(2)
+    })
+})
+
+// RER-1899
+describe('a conversation that left a heads-up', () => {
+    it('is acknowledged once it is on screen', async () => {
+        const { onAcknowledged, rerender } = await seen({ status: 'awaiting_ack' })
+        await act(async () => {})
+        await rerender({ status: 'awaiting_ack', shown: true, focused: true, sessionId: 's1' })
+        await act(async () => {})
+        expect(acknowledge).toHaveBeenCalledTimes(1)
+        expect(onAcknowledged).toHaveBeenCalledTimes(1)
+    })
+
+    it('waits while it is not shown, covered, or the app is in the background', async () => {
+        setAppState('background')
+        const { rerender } = await seen({ status: 'awaiting_ack' })
+        await rerender({ status: 'awaiting_ack', shown: true, focused: false, sessionId: 's1' })
+        await rerender({ status: 'awaiting_ack', shown: false, focused: true, sessionId: 's1' })
+        await act(async () => appStateListener('active'))
+        expect(acknowledge).not.toHaveBeenCalled()
+    })
+
+    it('is acknowledged when the conversation then stops on an error', async () => {
+        const { rerender } = await seen({ status: 'awaiting_ack' })
+        await act(async () => {})
         await rerender({ status: 'error', shown: true, focused: true, sessionId: 's1' })
         await act(async () => {})
         expect(acknowledge).toHaveBeenCalledTimes(2)

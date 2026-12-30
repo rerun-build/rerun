@@ -11,7 +11,7 @@ import { useForemanName } from '@/hooks/useForemanName'
 import { useMentionMembers } from '@/hooks/useMentionMembers'
 import { usePageAttention } from '@/hooks/usePageAttention'
 import { NEW_THREAD_TITLE } from '@/hooks/useSessionTabs'
-import { ERROR_STATUS } from '@/lib/board/attention'
+import { ALERT_STATUS, ERROR_STATUS } from '@/lib/board/attention'
 import { useBoardStore } from '@/stores/board.store'
 import { useSession } from '@/supabase/session/SessionProvider'
 import { AGENT_KIND_POLICY, FOREMAN_AGENT_ID } from '@rerun/contracts'
@@ -104,6 +104,7 @@ export function AgentSheetChat({ uid, active, onScreen, agentId, sessionId, sess
     useEffect(() => {
         if (seen && errorPending && sessionId) useBoardStore.getState().markSessionsHandled([sessionId], ERROR_STATUS)
     }, [seen, errorPending, sessionId])
+    const onAlertSeen = useMemo(() => (seen && sessionId ? () => useBoardStore.getState().markSessionsHandled([sessionId], ALERT_STATUS) : undefined), [seen, sessionId])
 
     const body = useMemo(() => ({ source: 'builder' as const, ...(kind === 'general' && { kind }) }), [kind])
     const agentName = boardAgents.find(a => a.id === agentId)?.name ?? t('panelsShared.yourCoworker')
@@ -131,6 +132,7 @@ export function AgentSheetChat({ uid, active, onScreen, agentId, sessionId, sess
             sessionWorking={sessionWorking}
             sessionIdle={sessionIdle}
             alertPending={alertPending}
+            onAlertSeen={onAlertSeen}
             body={body}
             opening={opening}
             setup={setup}

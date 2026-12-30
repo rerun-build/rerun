@@ -104,6 +104,7 @@ type AgentChatProps = {
     sessionWorking?: boolean
     sessionIdle?: boolean
     alertPending?: boolean
+    onAlertSeen?: () => void
     body?: Record<string, unknown>
     // The first line of the thread, above its first message: who opened the conversation.
     opening?: ReactNode
@@ -132,7 +133,7 @@ type AgentChatProps = {
 
 const NO_SIDE_COMMANDS: MentionSlashCommand[] = []
 
-export function AgentChat({ uid, active, onScreen = active, agentId, agentName, sessionId, sessionPending = false, onSessionCreated, initialRunId, arrival = 0, focusMessageId, mentionAgents = [], mentionSkills = [], mentionPeople = null, sessionWorking = false, sessionIdle = false, alertPending = false, body, opening, suppressEmptyState = false, setup, onSetupSkipped, onOpenInstall, onRunFinished, onSessionInserted, onSessionStatusChange, onMessageSent, onNewConversation, threadFeed, generalReset, onOpenThread, composerPlaceholder, aboveComposer, call = null }: AgentChatProps) {
+export function AgentChat({ uid, active, onScreen = active, agentId, agentName, sessionId, sessionPending = false, onSessionCreated, initialRunId, arrival = 0, focusMessageId, mentionAgents = [], mentionSkills = [], mentionPeople = null, sessionWorking = false, sessionIdle = false, alertPending = false, onAlertSeen, body, opening, suppressEmptyState = false, setup, onSetupSkipped, onOpenInstall, onRunFinished, onSessionInserted, onSessionStatusChange, onMessageSent, onNewConversation, threadFeed, generalReset, onOpenThread, composerPlaceholder, aboveComposer, call = null }: AgentChatProps) {
     const t = useTranslations('chat.agentChat')
     const tHitlCue = useTranslations('chat.hitlCue')
     const { workspace, user, organizationStaff } = useSession()
@@ -260,8 +261,6 @@ export function AgentChat({ uid, active, onScreen = active, agentId, agentName, 
     const pendingHitlRef = useArriveByTop(conversationRef, pendingHitl ? `${pendingHitl.toolCallId}:${arrival}` : null)
     const pendingCue = useMemo(() => (pendingHitl ? { key: pendingHitl.toolCallId, summary: summarizePendingHitl(pendingHitl.kind, pendingHitl.input, tHitlCue), blockRef: pendingHitlRef } : null), [pendingHitl, pendingHitlRef, tHitlCue])
 
-    const alert = useAlertAcknowledge({ sessionId, alertPending, messages, onSessionStatusChange })
-
     // Raised by the agent mid-turn, decided here without a message and without a run: accepting
     // starts the writing on the engine and this row reports it when it lands.
     const skillProposals = useSkillProposals(agentId, sessionId ?? null, status)
@@ -299,6 +298,7 @@ export function AgentChat({ uid, active, onScreen = active, agentId, agentName, 
     // Whether the conversation is busy at all, this tab's own stream included. It decides the
     // loader, whether a message goes out or waits in the queue, and what the send button offers.
     const showLoader = status === 'submitted' || status === 'streaming' || sessionWorking || reconnecting
+    const alert = useAlertAcknowledge({ sessionId, alertPending, messages, settled: !historyAwaited && !showLoader, onAlertSeen, onSessionStatusChange })
 
     useRunTracking({ agentId, status, runError, replayedRunErrorRef })
 

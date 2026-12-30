@@ -256,6 +256,17 @@ describe('findPendingAlert', () => {
         expect(findPendingAlert([{ role: 'user', parts: [{ type: 'text', text: 'hello' }] }])).toEqual({ toolCallId: null, message: 'The coworker sent you a notification.', held: false })
     })
 
+    // RER-1899
+    it('leaves out a notification of an earlier turn, settled by the message sent since', () => {
+        const earlier = [
+            { role: 'user', parts: [{ type: 'text', text: 'Watch the invoices' }] },
+            { role: 'assistant', parts: [alertCall('Three invoices are late')] },
+            { role: 'user', parts: [{ type: 'text', text: 'Thanks' }] },
+        ]
+        expect(findPendingAlert([...earlier, { role: 'assistant', parts: [{ type: 'text', text: 'You are welcome' }] }])).toEqual({ toolCallId: null, message: 'The coworker sent you a notification.', held: false })
+        expect(findPendingAlert([...earlier, { role: 'assistant', parts: [alertCall('One more is late', 'call-2')] }, { role: 'assistant', parts: [{ type: 'text', text: 'Done' }] }])).toMatchObject({ toolCallId: 'call-2' })
+    })
+
     it('says when the alert is a message the screening held, which can be run anyway', () => {
         expect(findPendingAlert([{ role: 'assistant', parts: [{ type: 'tool-notify_user', toolCallId: 'held-1', toolName: 'notify_user', input: { kind: 'info', message: 'A message was held.', held: true } }] }])).toEqual({ toolCallId: 'held-1', message: 'A message was held.', held: true })
     })

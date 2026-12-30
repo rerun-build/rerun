@@ -1,7 +1,7 @@
 'use client'
 
 import type { UIMessage } from 'ai'
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { toast } from 'sonner'
 
 import { acknowledgeSessionAlertAction, runHeldMessageAction } from '@/app/api/_actions/session.actions'
@@ -13,19 +13,26 @@ import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 type SessionStatus = 'working' | 'idle' | 'error'
 
 /**
- * The alert a coworker raised in the conversation, still unread: when it asked, marking it read, and
- * running anyway the message it held back.
+ * The alert a coworker raised in the conversation, still unread. One the person has in front of them is
+ * read by that alone and stays where it was said; only a message held back, which waits for a choice, or
+ * an alert the last turn does not show is pinned, to be marked read or run anyway.
  */
 export function useAlertAcknowledge({
     sessionId,
     alertPending,
     messages,
+    settled = false,
+    onAlertSeen,
     onSessionStatusChange,
     onRunStarted,
 }: {
     sessionId: string | null
     alertPending: boolean
     messages: UIMessage[]
+    // The history is read and no run is under way: what the transcript shows is what there is.
+    settled?: boolean
+    // Given only while the conversation is in front of the person.
+    onAlertSeen?: () => void
     onSessionStatusChange?: (sessionId: string, status: SessionStatus) => void
     // For a chat that follows a run itself rather than through the conversation's status.
     onRunStarted?: (runId: string) => void
@@ -33,8 +40,20 @@ export function useAlertAcknowledge({
     const errorText = useErrorText()
 
     // An alert never stopped the run, so it is the session status, not the shape of the transcript,
-    // that says whether one is still unread. It stays pinned while the agent keeps working.
-    const pendingAlert = useMemo(() => (alertPending ? findPendingAlert(messages) : null), [alertPending, messages])
+    // that says whether one is still unread. A held one stays pinned while the agent keeps working.
+    const unread = useMemo(() => (alertPending ? findPendingAlert(messages) : null), [alertPending, messages])
+    const pendingAlert = unread && (unread.held || (settled && unread.toolCallId === null)) ? unread : null
+    const pinned = pendingAlert !== null
+
+    // Once per alert: a read that failed to be written is left unread rather than tried over and over.
+    const shownCallId = unread && !unread.held && settled ? unread.toolCallId : null
+    const seenCallId = useRef<string | null>(null)
+    useEffect(() => {
+        if (!shownCallId || !onAlertSeen || seenCallId.current === shownCallId) return
+        seenCallId.current = shownCallId
+        onAlertSeen()
+    }, [shownCallId, onAlertSeen])
+
     const [acknowledging, setAcknowledging] = useState(false)
 
     // Same value the "To handle" tab shows next to the session, so both surfaces agree on when the
@@ -43,7 +62,7 @@ export function useAlertAcknowledge({
     const [alertAt, setAlertAt] = useState<{ sessionId: string; at: string | null } | null>(null)
     const pendingAlertToolCallId = pendingAlert?.toolCallId ?? null
     useEffect(() => {
-        if (!alertPending || !sessionId) return
+        if (!pinned || !sessionId) return
         let cancelled = false
         void selectMaybeSingle(createClient(), 'sessions', ['updated_at'] as const, { id: sessionId }).then(({ data }) => {
             if (!cancelled) setAlertAt({ sessionId, at: data?.updated_at ?? null })
@@ -51,7 +70,7 @@ export function useAlertAcknowledge({
         return () => {
             cancelled = true
         }
-    }, [alertPending, sessionId, pendingAlertToolCallId])
+    }, [pinned, sessionId, pendingAlertToolCallId])
 
     const acknowledgeAlert = useCallback(async () => {
         if (!sessionId) return

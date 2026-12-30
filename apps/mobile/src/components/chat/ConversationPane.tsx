@@ -22,7 +22,7 @@ import { endTiming } from '@/perf/timing'
 import type { ChatEndpoints } from '@/chat/endpoints'
 import type { FileOwner } from '@/api/files'
 import { useConversationDraft, useKeepDraft } from '@/chat/useConversationDraft'
-import { useAcknowledgeSeenError } from '@/chat/useAcknowledgeSeenError'
+import { useAcknowledgeSeen } from '@/chat/useAcknowledgeSeen'
 import { useCoworkerChat } from '@/chat/useCoworkerChat'
 import { useMessageTimes } from '@/chat/useMessageTimes'
 import { useMessageFeedback } from '@/chat/useMessageFeedback'
@@ -263,7 +263,7 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
     // Scrolled up past the whole block: the cue says what waits down the thread, as on the web.
     const blockOutOfSight = pending !== null && thread.blockHeight > 0 && thread.pastBlock
     const waitingOnHuman = status !== null && status !== 'error' && needsHuman(status)
-    const { alert, acknowledge, runHeld } = usePendingAlert({ caller, chat, status, settled, onStatusChange })
+    const { alert, readInPlace, acknowledge, runHeld } = usePendingAlert({ caller, chat, status, settled, onStatusChange })
     const unknownCall = pending || alert || !settled || !waitingOnHuman ? null : findUnknownPendingCall(chat.messages)
     const replies = !settled || pending || unknownCall || lastAssistant < 0 || lastAssistant !== chat.messages.length - 1 ? [] : quickRepliesOf(chat.messages[lastAssistant])
     // A General with no message yet but threads already opened shows them, not the empty state, as on the web.
@@ -418,7 +418,7 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
     const errorActions = useErrorCardActions(coworker.id, models, 'chat')
     // The failure of the run this screen followed, or else the one the newest run stopped on before it was opened.
     const shownError = chat.error?.message ?? chat.replayedError ?? null
-    useAcknowledgeSeenError({ caller, sessionId: chat.sessionId, status, shown: chat.fresh && !chat.busy && chat.history === 'ready' && shownError !== null, focused, onAcknowledged: statusChanged })
+    useAcknowledgeSeen({ caller, sessionId: chat.sessionId, status, shown: chat.fresh && !chat.busy && chat.history === 'ready' && (status === 'error' ? shownError !== null : readInPlace), focused, onAcknowledged: statusChanged })
     // Paused on its plan or waiting for its endpoint: the line stands for the error, seen stop or opened afterwards.
     const limitPaused = !!limitResumesAt && !chat.busy && (shownError === null || resumesByItself(classifyChatError(shownError)))
     // The pause lifted: the engine carries the run on, which the chat follows instead of the limit. A

@@ -210,6 +210,12 @@ async function openPane({ coworker = PULSE, status = 'idle', initialMessage, thr
 // On Android the pane draws Expo UI's Jetpack Compose views, whose native module Jest does not have.
 const describeOnIos = Platform.OS === 'ios' ? describe : describe.skip
 
+function withAppInForeground() {
+    const appState = Object.getOwnPropertyDescriptor(AppState, 'currentState')!
+    beforeEach(() => Object.defineProperty(AppState, 'currentState', { value: 'active', configurable: true }))
+    afterEach(() => Object.defineProperty(AppState, 'currentState', appState))
+}
+
 const composerInput = () => screen.getByTestId('composer-input')
 
 async function type(text: string) {
@@ -322,9 +328,7 @@ describeOnIos('what a conversation shows', () => {
     })
 
     describe('a conversation that stopped on an error before it was opened', () => {
-        const appState = Object.getOwnPropertyDescriptor(AppState, 'currentState')!
-        beforeEach(() => Object.defineProperty(AppState, 'currentState', { value: 'active', configurable: true }))
-        afterEach(() => Object.defineProperty(AppState, 'currentState', appState))
+        withAppInForeground()
 
         it('shows why it stopped, then sets it back to rest and reads the list again', async () => {
             const { acknowledgeAlert } = jest.requireMock<{ acknowledgeAlert: jest.Mock }>('@/api/chat')
@@ -347,6 +351,7 @@ describeOnIos('what a conversation shows', () => {
 })
 
 describeOnIos('an alert that waits to be read', () => {
+    withAppInForeground()
     const chatApi = () => jest.requireMock<{ acknowledgeAlert: jest.Mock; runHeldMessage: jest.Mock }>('@/api/chat')
     const alerting = (input: { message: string; held?: true }) => [said('u1', 'user', 'Subject: Invitation'), { id: 'a1', role: 'assistant', parts: [{ type: 'tool-notify_user', toolCallId: 'alert-1', state: 'output-available', input: { kind: 'info', ...input }, output: 'Delivered.' } as never] } satisfies UIMessage]
     const HELD = 'An email from someone outside the workspace is waiting.'
@@ -376,15 +381,6 @@ describeOnIos('an alert that waits to be read', () => {
         })
     })
 
-    it('reads the conversation again when a teammate ran it first', async () => {
-        chatApi().runHeldMessage.mockResolvedValueOnce({ runId: null })
-        chatIs({ messages: alerting({ message: HELD, held: true }) })
-        await openPane({ status: 'awaiting_ack' })
-        await fireEvent.press(screen.getByText('Run anyway'))
-        expect(mockChat.retry).toHaveBeenCalledTimes(1)
-        await waitFor(() => expect(screen.queryByText('Run anyway')).toBeNull())
-    })
-
     it.each([
         { error: new ApiError(409, 'The coworker is still working. Try again in a moment.', null, 'coworkerStillWorking'), shown: 'The coworker is still working. Try again in a moment.' },
         { error: new TypeError('Network request failed'), shown: 'Could not run this message. Try again in a moment.' },
@@ -399,12 +395,14 @@ describeOnIos('an alert that waits to be read', () => {
         expect(chatApi().runHeldMessage).toHaveBeenCalledTimes(2)
     })
 
-    it('offers nothing to run on a plain notification', async () => {
+    it.each([PULSE, FOREMAN])('reads a heads-up by showing it in the thread, with $name', async coworker => {
+        const onStatusChange = jest.fn()
         chatIs({ messages: alerting({ message: 'The digest is ready.' }) })
-        await openPane({ status: 'awaiting_ack' })
-        expect(screen.getByText('Notification')).toBeTruthy()
-        expect(screen.getByText('Mark as read')).toBeTruthy()
+        await openPane({ coworker, status: 'awaiting_ack', onStatusChange })
+        expect(screen.queryByText('Mark as read')).toBeNull()
         expect(screen.queryByText('Run anyway')).toBeNull()
+        expect(chatApi().acknowledgeAlert).toHaveBeenCalledTimes(1)
+        expect(onStatusChange).toHaveBeenCalledTimes(1)
     })
 })
 
