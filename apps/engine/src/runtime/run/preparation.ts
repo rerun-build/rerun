@@ -151,7 +151,7 @@ export async function prepareRun(state: AttemptState, setup: AttemptSetup) {
     // Only where the engine chooses the lifetime of a Claude cache: a CLI and an OpenAI model keep their own.
     const promptCacheTtl = cachesBriefly(trigger) ? '5m' : trigger.source === 'chat' && cachedForAnHour ? await chatTurnCacheTtl(baseAgent.id, sessionId) : undefined
     const person = personOf(trigger)
-    const agent: LoadedAgent = { ...baseAgent, resolved, runClass: runsUnattended(trigger) ? 'background' : 'interactive', runSessionId: sessionId, ...(promptCacheTtl ? { promptCacheTtl } : {}), ...(trigger.source === 'chat' && trigger.hubToken ? { hubToken: trigger.hubToken } : {}) }
+    const agent: LoadedAgent = { ...baseAgent, resolved, runClass: runsUnattended(trigger) ? 'background' : 'interactive', runSessionId: sessionId, ...(promptCacheTtl ? { promptCacheTtl } : {}), ...(trigger.source === 'chat' && trigger.hubToken ? { hubToken: trigger.hubToken } : {}), ...(person?.brainReader ? { personId: person.brainReader.id } : {}) }
     state.agent = agent
     const order = turnOrder(provider, answering)
     const callableAgentIds = person?.callableAgentIds

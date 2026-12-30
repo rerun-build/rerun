@@ -34,8 +34,11 @@ export { toAccessLevel, toVisibility, type AccessLevel, type BoxAccess, type Spa
 //
 // `throughCoworker`: the person acting through a coworker's run, which hands back their token. They see
 // and use what they see and use, but manage no Box other than the coworker's (`null`: it sits in none).
+//
+// `limitedTo`: whom a coworker's run says it works for, with no token to prove it. The workspace is held
+// to what that person may do, and stays the workspace: what is a person's alone stays shut.
 export type UserActor = { kind: 'user'; userId: string; workspaceId: number; role: WorkspaceRole; boxScope: BoxScope; organizationStaff?: boolean; roleId?: string | null; permissions?: ReadonlySet<PermissionKey>; throughCoworker?: { spaceId: string | null } }
-export type Actor = UserActor | { kind: 'workspace'; workspaceId: number }
+export type Actor = UserActor | { kind: 'workspace'; workspaceId: number; limitedTo?: UserActor }
 
 export const BOX_MANAGE_ONLY = 'boxManagerOnly' satisfies ErrorCode
 export const COWORKER_NOT_FOUND = 'coworkerNotFound' satisfies ErrorCode
@@ -71,8 +74,8 @@ export function deniedCode(err: unknown): DeniedCode | undefined {
     return undefined
 }
 
-export function workspaceActor(workspaceId: number): Actor {
-    return { kind: 'workspace', workspaceId }
+export function workspaceActor(workspaceId: number, limitedTo?: UserActor): Actor {
+    return { kind: 'workspace', workspaceId, ...(limitedTo ? { limitedTo } : {}) }
 }
 
 export function actorFromContext(ctx: Pick<WorkspaceContext, 'userId' | 'role' | 'boxScope' | 'organizationStaff'> & Partial<Pick<WorkspaceContext, 'roleId' | 'permissions'>> & { workspace: { id: number } }): UserActor {
@@ -81,9 +84,15 @@ export function actorFromContext(ctx: Pick<WorkspaceContext, 'userId' | 'role' |
 
 const EVERY_PERMISSION: ReadonlySet<PermissionKey> = new Set(PERMISSION_KEYS)
 
+// Whose role and Boxes bound the actor. Only for a rule that takes away: who is asking is `actor.kind`.
+function boundsOf(actor: Actor): UserActor | undefined {
+    return actor.kind === 'user' ? actor : actor.limitedTo
+}
+
 export function actorPermissions(actor: Actor): ReadonlySet<PermissionKey> {
-    if (actor.kind === 'workspace') return EVERY_PERMISSION
-    return actor.permissions ?? legacyPermissions(actor.role)
+    const person = boundsOf(actor)
+    if (!person) return EVERY_PERMISSION
+    return person.permissions ?? legacyPermissions(person.role)
 }
 
 // Whether the actor's role holds a permission, before any Box. The organization's switches are checked
@@ -94,7 +103,7 @@ export function can(actor: Actor, key: PermissionKey): boolean {
 
 // Every Box in hand: a role with boxes.manageAll, unless the person acts through a coworker's run.
 export function managesEveryBox(actor: Actor): boolean {
-    return can(actor, 'boxes.manageAll') && !(actor.kind === 'user' && actor.throughCoworker)
+    return can(actor, 'boxes.manageAll') && !boundsOf(actor)?.throughCoworker
 }
 
 export function signedInUserId(actor: Actor): string {
@@ -120,8 +129,9 @@ export async function requireLightSessionActor(): Promise<UserActor> {
 // The rule itself, with every input already read. Pure, so the matrix is tested without a database.
 export function boxAccessOf(actor: Actor, space: { id?: string; workspace_id: number; visibility: string | null }, grant: AccessLevel | null): BoxAccess {
     if (space.workspace_id !== actor.workspaceId) return 'none'
-    const access = boxAccessRule({ permissions: actorPermissions(actor), grant, boxScope: actor.kind === 'user' ? actor.boxScope : 'all', visibility: space.visibility })
-    const elsewhere = actor.kind === 'user' && actor.throughCoworker && space.id !== actor.throughCoworker.spaceId
+    const person = boundsOf(actor)
+    const access = boxAccessRule({ permissions: actorPermissions(actor), grant, boxScope: person?.boxScope ?? 'all', visibility: space.visibility })
+    const elsewhere = person?.throughCoworker && space.id !== person.throughCoworker.spaceId
     return elsewhere && access === 'manage' ? 'use' : access
 }
 
@@ -131,8 +141,9 @@ export function hasAccess(have: BoxAccess, need: AccessLevel): boolean {
 }
 
 async function grantOf(actor: Actor, spaceId: string): Promise<AccessLevel | null> {
-    if (actor.kind !== 'user' || can(actor, 'boxes.manageAll')) return null
-    const { data } = await selectMaybeSingle(createServiceRoleClient(), 'space_members', ['access'] as const, { space_id: spaceId, user_id: actor.userId })
+    const person = boundsOf(actor)
+    if (!person || can(actor, 'boxes.manageAll')) return null
+    const { data } = await selectMaybeSingle(createServiceRoleClient(), 'space_members', ['access'] as const, { space_id: spaceId, user_id: person.userId })
     return toAccessLevel(data?.access)
 }
 
@@ -227,7 +238,8 @@ export function assertRunInReach(reach: { inReach: (engineSessionId: string) => 
 // it; a single Box goes through spaceAccessFor.
 export async function spaceAccessMap(actor: Actor): Promise<Map<string, BoxAccess>> {
     const supabase = createServiceRoleClient()
-    const grantsRead = actor.kind === 'user' && !can(actor, 'boxes.manageAll') ? selectMany(supabase, 'space_members', ['space_id', 'access'] as const, { user_id: actor.userId, workspace_id: actor.workspaceId }) : Promise.resolve({ data: [] })
+    const person = boundsOf(actor)
+    const grantsRead = person && !can(actor, 'boxes.manageAll') ? selectMany(supabase, 'space_members', ['space_id', 'access'] as const, { user_id: person.userId, workspace_id: actor.workspaceId }) : Promise.resolve({ data: [] })
     const [{ data: spaces }, { data: grants }] = await Promise.all([selectAll(supabase, 'spaces', ['id', 'workspace_id', 'visibility'] as const, { workspace_id: actor.workspaceId }), grantsRead])
     const grantBySpace = new Map((grants ?? []).map(row => [row.space_id, toAccessLevel(row.access)]))
     return new Map((spaces ?? []).map(space => [space.id, boxAccessOf(actor, space, grantBySpace.get(space.id) ?? null)]))

@@ -46,6 +46,7 @@ const { migrate } = await import('../db/migrate.js')
 const { createSession } = await import('../db/repos/sessions.js')
 const { workspaceDir } = await import('../config/paths.js')
 const { getMeeting, ongoingMeetings, patchMeeting } = await import('../db/repos/meetings.js')
+const { meetingTools } = await import('../tools/builtin/meetings.js')
 const { joinMeeting, leaveMeeting, postInMeeting, recordRecap, resumeMeetings, retryMeeting } = await import('./service.js')
 import type { LoadedAgent } from '../agents/types.js'
 
@@ -142,6 +143,19 @@ describe('a coworker in a call on a Medium machine', () => {
         await leaveMeeting(AVA, meeting.id)
         expect(bot.left).toBe(1)
         await endCall(meeting.id)
+    })
+
+    it('keeps who the coworker worked for when it was sent in', async () => {
+        const sentBy = async (brainPerson?: { id: string; all: boolean; boxes: 'all' }) => {
+            const session = await createSession('ava', 'Weekly')
+            const tools = meetingTools({ agent: AVA, sessionId: session.id, brainPerson } as never)
+            const { meetingId } = (await tools.join_meeting!.execute!({ url: URL, intro: INTRO }, { toolCallId: 'x', messages: [] })) as { meetingId: string }
+            const personId = (await getMeeting('ava', meetingId))?.personId
+            await endCall(meetingId)
+            return personId
+        }
+        expect(await sentBy({ id: 'member-b', all: true, boxes: 'all' })).toBe('member-b')
+        expect(await sentBy()).toBeNull()
     })
 
     it('leaves the waiting room without a summary to write', async () => {

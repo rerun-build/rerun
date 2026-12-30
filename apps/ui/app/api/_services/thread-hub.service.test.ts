@@ -230,6 +230,7 @@ describe('read_thread', () => {
         rows.e1 = { id: ROW_E1, owner_user_id: null }
         await expect(read({ sessionId: 'e1' }, WORKSPACE_ACTOR)).rejects.toThrow('only in a conversation with a member')
         await expect(read({ sessionId: ROW_E1 }, WORKSPACE_ACTOR)).rejects.toThrow('only in a conversation with a member')
+        await expect(read({ sessionId: 'e1' }, { kind: 'workspace', workspaceId: 7, limitedTo: ANA })).rejects.toThrow('only in a conversation with a member')
         expect(mocks.selectMaybeSingle).not.toHaveBeenCalled()
         expect(mocks.getSessionMessages).not.toHaveBeenCalled()
     })

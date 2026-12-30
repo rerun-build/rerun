@@ -1,4 +1,4 @@
-import { buildCallEndMessage, parseCallEnd, visibleText, type CallEndState } from '@rerun/contracts'
+import { buildCallEndMessage, parseCallEnd, sleep, visibleText, type CallEndState } from '@rerun/contracts'
 import type { ModelMessage } from 'ai'
 import { agentExists } from '../agents/loader.js'
 import { getAgent } from '../agents/registry.js'
@@ -8,10 +8,11 @@ import { getSession, isArchived } from '../db/repos/sessions.js'
 import { newId } from '../lib/ids.js'
 import { logger } from '../lib/logger.js'
 import { findPendingHitl } from '../tools/builtin/hitl.js'
-import { waitForFreeConversation, type ConversationWait } from './conversation-free.js'
+import { conversationDeadline, waitForFreeConversation, type ConversationWait } from './conversation-free.js'
 import type { RunTrigger } from './context.js'
 import { startHeadlessRun } from './headless-run.js'
 import type { RunOutcome } from './loop.js'
+import { HUB_RETRY_MS, wakeRights } from './person-access.js'
 import { claimSession, releaseSession } from './run-control.js'
 
 // A coworker that sends another one a task with call_agent and moves on never hears of it again: when
@@ -128,23 +129,33 @@ export async function wakeCallerOnCallEnd(end: CallRunEnd, deps: CallEndDeps = {
     try {
         const message = buildCallEndMessage({ coworker: end.agentName, callSessionId: end.sessionId, state, report: reportOf(end, state, rows) })
         if (!agentExists(caller.agentId)) return
-        // Claimed before the run starts, as a routine does: two calls that fail together would otherwise
-        // wake two runs side by side in one conversation.
-        const runId = newId()
-        do {
-            if (!(await waitForFreeConversation(caller.agentId, caller.sessionId, deps))) return logger.warn({ ...caller, call: end.sessionId }, 'call end not delivered: the conversation stayed busy')
-            if (!agentExists(caller.agentId)) return
-        } while (claimSession(caller.sessionId, runId))
-        let started = false
-        try {
-            if (isArchived(await getSession(caller.agentId, caller.sessionId))) return
-            if (await alreadyWoken(caller, key)) return
-            const agent = await getAgent(caller.agentId)
-            if (!agent.config.enabled) return
-            await (deps.start ?? startHeadlessRun)(agent, caller.sessionId, message, undefined, wakeTrigger({ ...end, trigger }, state, key), { runId })
-            started = true
-        } finally {
-            if (!started) releaseSession(runId)
+        const wait = { ...deps, until: conversationDeadline(deps) }
+        for (;;) {
+            // Claimed before the run starts, as a routine does: two calls that fail together would otherwise
+            // wake two runs side by side in one conversation.
+            const runId = newId()
+            do {
+                if (!(await waitForFreeConversation(caller.agentId, caller.sessionId, wait))) return logger.warn({ ...caller, call: end.sessionId }, 'call end not delivered: the conversation stayed busy')
+                if (!agentExists(caller.agentId)) return
+            } while (claimSession(caller.sessionId, runId))
+            let started = false
+            try {
+                if (isArchived(await getSession(caller.agentId, caller.sessionId))) return
+                if (await alreadyWoken(caller, key)) return
+                const agent = await getAgent(caller.agentId)
+                if (!agent.config.enabled) return
+                const rights = await wakeRights(caller.agentId, wakeTrigger({ ...end, trigger }, state, key))
+                if (rights.state === 'refused') return
+                if (rights.state === 'ready') {
+                    await (deps.start ?? startHeadlessRun)(agent, caller.sessionId, message, undefined, rights.trigger, { runId })
+                    started = true
+                    return
+                }
+            } finally {
+                if (!started) releaseSession(runId)
+            }
+            if (Date.now() > wait.until) return logger.warn({ ...caller, call: end.sessionId }, 'call end not delivered: the hub did not answer')
+            await sleep(deps.pollMs ?? HUB_RETRY_MS)
         }
     } finally {
         delivering.delete(key)

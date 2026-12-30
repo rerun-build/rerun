@@ -49,6 +49,7 @@ export async function forgetBackupTurns(turns: BackupTurns, { primary, backup, s
     turns.sent.length = 0
     turns.prompts.length = 0
     turns.signals.length = 0
+    turns.callers.length = 0
     turns.efforts.length = 0
     turns.answers.clear()
     for (const connection of [primary, backup, second]) {

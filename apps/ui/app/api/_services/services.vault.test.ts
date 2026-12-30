@@ -324,6 +324,15 @@ describe('installService on an app the Vault already holds (RER-438)', () => {
         expect(lendVaultEntry).not.toHaveBeenCalled()
         expect(listVaultItems).not.toHaveBeenCalled()
     })
+
+    it('never lends it one either for naming an admin it holds no token of', async () => {
+        const limitedTo = { kind: 'user', userId: 'the-admin', workspaceId: 7, role: 'admin', boxScope: 'all' }
+        vi.mocked(listVaultItems).mockResolvedValue([vaultItem({ id: 'shared', agentIds: ['other-agent'] })])
+        vi.mocked(vaultContext).mockResolvedValueOnce({ actor: { kind: 'workspace', workspaceId: 7, limitedTo }, byEngineId: new Map() } as never)
+        await installService('agent-1', 'linear', {}, 'oauth')
+        expect(compileIntoVault).toHaveBeenCalledWith(expect.objectContaining({ itemId: null, createdBy: null }))
+        expect(lendVaultEntry).not.toHaveBeenCalled()
+    })
 })
 
 describe('installService on a box without a Vault', () => {

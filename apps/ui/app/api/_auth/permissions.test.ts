@@ -17,10 +17,11 @@ vi.mock('@/lib/workspace/features.server', async () => {
     return { FeatureUnavailableError: class extends AccessDeniedError {}, featuresForActor: mocks.features, workspaceFeaturesOf: mocks.features }
 })
 
-const { AccessDeniedError, MissingPermissionError } = await import('./access')
-const { assertPermissionInSpace, assertPermissionOnAgent, personRunIn, personRunParams, spaceIdsWhereCan } = await import('./permissions')
+const { AccessDeniedError, MissingPermissionError, workspaceActor } = await import('./access')
+const { appConnectNeed, assertPermissionInSpace, assertPermissionOnAgent, personRunIn, personRunParams, spaceIdsWhereCan } = await import('./permissions')
 const { verifyForemanHubToken } = await import('@/lib/foreman/hub-token')
 type Actor = import('./access').Actor
+type UserActor = import('./access').UserActor
 
 // A person of the given default role, scoped to the Boxes they are named on.
 const person = (role: DefaultRoleKey): Actor => ({ kind: 'user', userId: `u-${role}`, workspaceId: 1, role: 'member', boxScope: 'assigned', permissions: new Set(DEFAULT_ROLE_PERMISSIONS[role]) })
@@ -85,6 +86,27 @@ describe('a permission of a Box', () => {
         namedOnTheBox('use')
         await expect(assertPermissionInSpace('box-1', 'boxes.delete', person('manager'))).resolves.toMatchObject({ access: 'manage' })
         await expect(assertPermissionOnAgent('a1', 'coworkers.edit', person('manager'))).resolves.toMatchObject({ access: 'manage' })
+    })
+})
+
+describe('the workspace limited to a person', () => {
+    it('holds what their role holds in the Box, and nothing the role lacks', async () => {
+        for (const grant of ['use', 'manage'] as const) {
+            namedOnTheBox(grant)
+            for (const role of ['manager', 'member', 'viewer', 'billing'] as const) {
+                const limited = workspaceActor(1, person(role) as UserActor)
+                for (const key of ['coworkers.edit', 'coworkers.use', 'apps.connect', 'publishing.workspace', 'computers.use'] as const) {
+                    const passes = (actor: Actor) => assertPermissionOnAgent('a1', key, actor).then(() => true, () => false)
+                    expect([role, grant, key, await passes(limited)]).toEqual([role, grant, key, await passes(person(role))])
+                }
+                await expect(spaceIdsWhereCan(limited, 'coworkers.create')).resolves.toEqual(await spaceIdsWhereCan(person(role), 'coworkers.create'))
+            }
+        }
+    })
+
+    it('asks their permission to connect an app, where the workspace alone asks the Box', () => {
+        expect(appConnectNeed(workspaceActor(1))).toBe('manage')
+        expect(appConnectNeed(workspaceActor(1, person('viewer') as UserActor))).toBe('apps.connect')
     })
 })
 

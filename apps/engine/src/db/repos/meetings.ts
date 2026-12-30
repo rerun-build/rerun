@@ -22,6 +22,8 @@ export type MeetingRow = {
     joinAt: string | null
     // What the coworker writes in the call chat once let in: that it is an AI assistant taking notes.
     intro: string | null
+    // Who the coworker worked for when it was sent into the call: its wakes work for them.
+    personId: string | null
 }
 
 function json<T>(raw: unknown, schema: z.ZodType<T>, fallback: T): T {
@@ -59,6 +61,7 @@ const rowOf = (agentId: string, row: Record<string, unknown>): MeetingRow => ({
     endWokeAt: nullable(row.end_woke_at),
     joinAt: nullable(row.join_at),
     intro: nullable(row.intro),
+    personId: nullable(row.person_id),
 })
 
 // The meeting as the chat card draws it.
@@ -81,8 +84,8 @@ export function meetingView(row: MeetingRow): Meeting {
 export async function insertMeeting(row: Omit<MeetingRow, 'botId' | 'failure' | 'events' | 'recap' | 'liveAt' | 'endedAt' | 'endWokeAt'>): Promise<void> {
     const { client } = await getSystemDb(row.agentId)
     await client.execute({
-        sql: 'INSERT INTO meetings (id, session_id, provider, title, url, state, transcript_path, started_at, join_at, intro) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
-        args: [row.id, row.sessionId, row.provider, row.title, row.url, row.state, row.transcriptPath, row.startedAt, row.joinAt, row.intro],
+        sql: 'INSERT INTO meetings (id, session_id, provider, title, url, state, transcript_path, started_at, join_at, intro, person_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+        args: [row.id, row.sessionId, row.provider, row.title, row.url, row.state, row.transcriptPath, row.startedAt, row.joinAt, row.intro, row.personId],
     })
 }
 

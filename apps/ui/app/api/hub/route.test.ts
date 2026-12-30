@@ -1,4 +1,4 @@
-import { DEFAULT_ROLE_PERMISSIONS, FOREMAN_AGENT_ID, FOREMAN_HUB_TOKEN_HEADER } from '@rerun/contracts'
+import { DEFAULT_ROLE_PERMISSIONS, FOREMAN_AGENT_ID, FOREMAN_HUB_TOKEN_HEADER, RUN_PERSON_HEADER } from '@rerun/contracts'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { readRerunCredit } from '@/app/api/_services/ai-status-hub.service'
@@ -34,11 +34,12 @@ const WORKSPACE_ID = 7
 const MEMBERSHIP = { workspace_id: WORKSPACE_ID, role: 'member', role_id: null, box_scope: 'assigned', roleRow: null }
 const MEMBER_PERMISSIONS = new Set(DEFAULT_ROLE_PERMISSIONS.member)
 
-function hubRequest({ token = 'engine-key', agent, foremanToken, body = { tool: 'list_agents', args: {} } }: { token?: string | null; agent?: string; foremanToken?: string | null; body?: unknown } = {}) {
+function hubRequest({ token = 'engine-key', agent, foremanToken, person, body = { tool: 'list_agents', args: {} } }: { token?: string | null; agent?: string; foremanToken?: string | null; person?: string; body?: unknown } = {}) {
     const headers: Record<string, string> = { 'Content-Type': 'application/json' }
     if (token !== null) headers.authorization = `Bearer ${token}`
     if (agent !== undefined) headers['x-rerun-agent'] = agent
     if (foremanToken) headers[FOREMAN_HUB_TOKEN_HEADER] = foremanToken
+    if (person !== undefined) headers[RUN_PERSON_HEADER] = person
     return new Request('https://rerun.test/api/hub', { method: 'POST', headers, body: JSON.stringify(body) })
 }
 
@@ -161,6 +162,46 @@ describe('POST /api/hub', () => {
         vi.mocked(selectMaybeSingleWithJoins).mockResolvedValue({ data: null, error: null })
         expect((await POST(hubRequest({ agent: 'engine-agent', foremanToken: mintForemanHubToken(WORKSPACE_ID, 'user-gone'), body: { tool: 'service_install', args: {} } }))).status).toBe(403)
         expect(dispatchHubTool).not.toHaveBeenCalled()
+    })
+
+    describe('a run that names its person without a token', () => {
+        const call = (person: string, agent = 'engine-agent') => POST(hubRequest({ agent, person, body: { tool: 'service_install', args: { slug: 'gmail' } } }))
+        beforeEach(() => {
+            vi.mocked(selectMaybeSingle).mockResolvedValue({ data: { id: 'agent-1', space_id: 'box-1' }, error: null } as never)
+        })
+
+        it('stays the workspace, held to what that person may do', async () => {
+            vi.mocked(selectMaybeSingleWithJoins).mockResolvedValue({ data: MEMBERSHIP, error: null } as never)
+            expect((await call('user-7')).status).toBe(200)
+            const limitedTo = { kind: 'user', userId: 'user-7', workspaceId: WORKSPACE_ID, role: 'member', roleId: null, boxScope: 'assigned', permissions: MEMBER_PERMISSIONS, throughCoworker: { spaceId: 'box-1' } }
+            expect(dispatchHubTool).toHaveBeenCalledWith('agent-1', 'service_install', { slug: 'gmail' }, WORKSPACE_ID, { kind: 'workspace', workspaceId: WORKSPACE_ID, limitedTo })
+        })
+
+        // Every coworker of the machine can send the header, naming whom it likes: only the signed token speaks for a person.
+        it('gains nothing by naming an admin: no tool takes it for a person', async () => {
+            vi.mocked(selectMaybeSingleWithJoins).mockResolvedValue({ data: { ...MEMBERSHIP, role: 'admin', box_scope: 'all' }, error: null } as never)
+            for (const tool of ['service_install', 'team_status', 'create_agent']) await POST(hubRequest({ agent: 'engine-agent', person: 'the-admin', body: { tool, args: {} } }))
+            const actors = [vi.mocked(dispatchHubTool), vi.mocked(dispatchTeamHubTool), vi.mocked(dispatchCreateAgentHubTool)].map(dispatch => dispatch.mock.calls[0]?.[4])
+            expect(actors.map(actor => actor?.kind)).toEqual(['workspace', 'workspace', 'workspace'])
+
+            await POST(hubRequest({ agent: 'engine-agent', person: 'the-admin', foremanToken: mintForemanHubToken(WORKSPACE_ID, 'user-7'), body: { tool: 'service_install', args: {} } }))
+            expect(vi.mocked(dispatchHubTool).mock.calls[1]?.[4]).toMatchObject({ kind: 'user', userId: 'user-7' })
+        })
+
+        it('is refused once they left, and when it names no one', async () => {
+            vi.mocked(selectMaybeSingleWithJoins).mockResolvedValue({ data: null, error: null })
+            expect((await call('user-gone')).status).toBe(403)
+            expect((await call('')).status).toBe(403)
+            expect(dispatchHubTool).not.toHaveBeenCalled()
+        })
+
+        it('opens none of the account tools of the foreman, which ask for a token', async () => {
+            vi.stubEnv('FOREMAN_HUB_TOKEN_REQUIRED', '1')
+            vi.mocked(selectMaybeSingleWithJoins).mockResolvedValue({ data: MEMBERSHIP, error: null } as never)
+            const response = await POST(hubRequest({ agent: FOREMAN_AGENT_ID, person: 'user-7', body: { tool: 'list_agents', args: {} } }))
+            expect(response.status).toBe(403)
+            expect(dispatchAccountTool).not.toHaveBeenCalled()
+        })
     })
 
     it('keeps the foreman creating coworkers on its own belt', async () => {

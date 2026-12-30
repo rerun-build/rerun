@@ -113,12 +113,12 @@ describe('a job on a linked computer', () => {
     let sessionId = ''
 
     it('starts as a job with what the engine needs to wake the conversation, and the turn ends', async () => {
-        const res = await send('POST', `/agents/${agentId}/chat`, { message: 'Render the teaser on #studio-pc', author: { id: 'u1', name: 'Claire' } })
+        const res = await send('POST', `/agents/${agentId}/chat`, { message: 'Render the teaser on #studio-pc', author: { id: 'u1', name: 'Claire' }, brainReader: { id: 'u1', all: true, boxes: 'all' } })
         await res.text()
         sessionId = res.headers.get('x-session-id')!
         await vi.waitFor(() => expect(sessionClaimCount()).toBe(0), { timeout: 10_000 })
         expect(computer.requests.map(request => request.method)).toEqual(['job.start'])
-        expect(readJobContext(computer.requests[0].params.context as string, 'c1')).toEqual({ agentId, sessionId })
+        expect(readJobContext(computer.requests[0].params.context as string, 'c1')).toEqual({ agentId, sessionId, personId: 'u1' })
         expect(await listRemoteJobs(agentId, sessionId)).toEqual([expect.objectContaining({ id: 'job-42', computerId: 'c1', state: 'running', label: 'Teaser', author: 'Claire', wokeAt: null })])
         expect((await messagesOf(sessionId)).at(-1)?.text).toContain('I will tell you when it is done')
     }, 30_000)

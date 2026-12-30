@@ -78,9 +78,9 @@ export async function spaceIdsWhereCan(actor: Actor, key: PermissionKey, { roleO
 
 // Connecting an app as the workspace (a sign-in a person started and that ends now, an API key, a hub
 // tool) asks the Box alone, as before roles: the switches were read where the call came in. A person,
-// or the session when no actor is named, asks the permission.
+// the workspace limited to one, or the session when no actor is named, asks the permission.
 export function appConnectNeed(actor: Actor | undefined): 'manage' | 'apps.connect' {
-    return actor?.kind === 'workspace' ? 'manage' : 'apps.connect'
+    return actor?.kind === 'workspace' && !actor.limitedTo ? 'manage' : 'apps.connect'
 }
 
 export type PersonRun = { callableAgentIds?: string[]; permissions?: string[]; hubToken?: string; brainReader?: BrainReaderPerson }

@@ -16,6 +16,7 @@ vi.mock('@/supabase/supabase-helpers', () => ({ selectSingle: vi.fn(), selectMay
 const { AuthorizationError } = await import('./ownership')
 const { AccessDeniedError, assertAgentAccess, managesEveryBox, assertRunInReach, assertSessionInWorkspace, runSessionsInReach, boxAccessOf, callableEngineAgentIds, coworkerRowIdsOf, hasAccess, keepVisible, requireAgentWorkspaceId, requireWorkspaceActor, visibleSpaceIds, workspaceActor } = await import('./access')
 type Actor = import('./access').Actor
+type UserActor = import('./access').UserActor
 
 const admin: Actor = { kind: 'user', userId: 'u-admin', workspaceId: 1, role: 'admin', boxScope: 'all' }
 const member = (boxScope: 'all' | 'assigned'): Actor => ({ kind: 'user', userId: 'u-member', workspaceId: 1, role: 'member', boxScope })
@@ -58,6 +59,18 @@ describe('boxAccessOf', () => {
         expect(boxAccessOf({ ...member('assigned'), throughCoworker: { spaceId: 'coworker-box' } } as Actor, { id: 'other-box', workspace_id: 1, visibility: 'workspace' }, null)).toBe('none')
         expect(managesEveryBox(admin)).toBe(true)
         expect(managesEveryBox(throughCoworker)).toBe(false)
+    })
+
+    it('holds the workspace to the person it is limited to, and never past what it reaches itself', () => {
+        const people = [admin, member('all'), member('assigned')] as UserActor[]
+        for (const person of [...people, ...people.map(one => ({ ...one, throughCoworker: { spaceId: 'coworker-box' } }))]) {
+            const limited = workspaceActor(1, person)
+            for (const space of [{ id: 'coworker-box', ...restrictedBox }, { id: 'other-box', ...openBox }, { id: 'other-box', ...restrictedBox }]) {
+                for (const grant of [null, 'use', 'manage'] as const) expect(boxAccessOf(limited, space, grant)).toBe(boxAccessOf(person, space, grant))
+            }
+            expect(managesEveryBox(limited)).toBe(managesEveryBox(person))
+            expect(boxAccessOf(limited, { workspace_id: 2, visibility: 'workspace' }, 'manage')).toBe('none')
+        }
     })
 
     it('reads a missing visibility as open to the workspace', () => {
@@ -323,6 +336,8 @@ describe('assertSessionInWorkspace', () => {
         await expect(assertSessionInWorkspace('se2', admin)).rejects.toThrow('Session not found')
         mocks.selectMaybeSingleWithJoins.mockResolvedValueOnce({ data: foremanRow('u-member'), error: null })
         await expect(assertSessionInWorkspace('se2', workspaceActor(1))).rejects.toThrow('Session not found')
+        mocks.selectMaybeSingleWithJoins.mockResolvedValueOnce({ data: foremanRow('u-member'), error: null })
+        await expect(assertSessionInWorkspace('se2', workspaceActor(1, member('assigned') as UserActor))).rejects.toThrow('Session not found')
     })
 
     it('refuses an id that is not a uuid as a session that does not exist', async () => {
@@ -355,6 +370,7 @@ describe('visibleSpaceIds', () => {
         mocks.selectMany.mockResolvedValue({ data: [{ space_id: 'granted', access: 'use' }], error: null })
         await expect(visibleSpaceIds(member('all'))).resolves.toEqual(new Set(['open', 'granted']))
         await expect(visibleSpaceIds(member('assigned'))).resolves.toEqual(new Set(['granted']))
+        await expect(visibleSpaceIds(workspaceActor(1, member('assigned') as UserActor))).resolves.toEqual(new Set(['granted']))
     })
 })
 

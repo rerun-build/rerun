@@ -64,6 +64,7 @@ export const SYSTEM_DB_MIGRATIONS: SqliteMigration[] = [
     { version: 25, id: 'meetings', up: frozen.meetings },
     { version: 26, id: 'limit-resume-reason', up: frozen.limitResumeReason },
     { version: 27, id: 'thread-folders', up: frozen.threadFolders },
+    { version: 28, id: 'meeting-person', up: frozen.meetingPerson },
 ]
 
 export const SYSTEM_DB_VERSION = latestVersion(SYSTEM_DB_MIGRATIONS)

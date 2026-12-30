@@ -1,5 +1,5 @@
-import { memberActor, workspaceActor, type Actor } from '@/app/api/_auth/access'
-import { FOREMAN_AGENT_ID, FOREMAN_HUB_TOKEN_HEADER } from '@rerun/contracts'
+import { memberActor, workspaceActor, type Actor, type UserActor } from '@/app/api/_auth/access'
+import { FOREMAN_AGENT_ID, FOREMAN_HUB_TOKEN_HEADER, RUN_PERSON_HEADER } from '@rerun/contracts'
 
 import { isAiStatusHubTool, readRerunCredit } from '@/app/api/_services/ai-status-hub.service'
 import { isOwnModelHubTool, setOwnModel } from '@/app/api/_services/own-model-hub.service'
@@ -26,7 +26,9 @@ import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 // webhooks), which names one workspace. The `x-rerun-agent` header carries the ENGINE agent
 // id, resolved here to the Supabase agent of that workspace. Every coworker of the box holds that
 // key, so `foreman` must also carry the token the hub signed into the foreman's brief. A coworker's
-// run started by a person carries one too, which has the hub act as that person.
+// run started by a person carries one too, which has the hub act as that person; one that carries on
+// later in their name, without a token, names them in `x-rerun-person`, which only holds it to what they
+// may do.
 export const dynamic = 'force-dynamic'
 
 // The foreman's own coworker tools: it reads the team, the credit and the catalog and installs on
@@ -80,24 +82,36 @@ export async function POST(req: Request): Promise<Response> {
     const callerAgentId = agent?.id ?? FOREMAN_AGENT_ID
 
     // The person the run speaks for, from the token the hub signed for their turn and the run hands back:
-    // their access, not the workspace's. Through a coworker, they manage no Box but its own. A token that
-    // names nobody, and a run with no token at all (a routine, a webhook, an engine that predates it),
-    // act as the workspace, the foreman only on its coworker tools once a token is required.
+    // their access, not the workspace's. Through a coworker, they manage no Box but its own. A run with no
+    // token names them itself, and any coworker could name anyone: it stays the workspace, held to what
+    // they may do, and never passes for them. A token that names nobody, and a run that names nobody at all
+    // (a routine, a webhook, an engine that predates it), act as the workspace, the foreman only on its
+    // coworker tools once a token is required.
     let actor: Actor = workspaceActor(engine.workspaceId)
     // A check-in's token: only the tools that read pass, whoever it speaks for.
     let readOnly = false
+    const memberBehind = async (userId: string): Promise<UserActor | null> => {
+        const member = await memberActor(engine.workspaceId, userId)
+        return member && agent ? { ...member, throughCoworker: { spaceId: agent.space_id } } : member
+    }
+    const memberLeft = () => new Response('The member this run speaks for has left the workspace', { status: 403 })
     const personToken = req.headers.get(FOREMAN_HUB_TOKEN_HEADER)
+    const namedPerson = req.headers.get(RUN_PERSON_HEADER)
     if (personToken) {
         const claims = verifyForemanHubToken(personToken, engine.workspaceId)
         if (!claims) return new Response('Invalid foreman token', { status: 403 })
         readOnly = claims.scope === 'read'
         if (claims.uid) {
-            const member = await memberActor(engine.workspaceId, claims.uid)
-            if (!member) return new Response('The member this run speaks for has left the workspace', { status: 403 })
-            actor = agent ? { ...member, throughCoworker: { spaceId: agent.space_id } } : member
+            const member = await memberBehind(claims.uid)
+            if (!member) return memberLeft()
+            actor = member
         }
     } else if (isForeman && !asCoworker && foremanHubTokenRequired()) {
         return new Response('Missing foreman token', { status: 403 })
+    } else if (namedPerson !== null) {
+        const member = await memberBehind(namedPerson)
+        if (!member) return memberLeft()
+        actor = workspaceActor(engine.workspaceId, member)
     } else if (isForeman && !asCoworker) {
         console.warn('[hub] foreman call without token (tolerated)', { workspaceId: engine.workspaceId })
     }

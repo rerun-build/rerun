@@ -16,6 +16,7 @@ import { offersComputer } from '../tools/builtin/computer.js'
 import type { RunTrigger } from './context.js'
 import type { startHeadlessRun } from './headless-run.js'
 import { CUSTOM_RETRY, isScheduledSource, RUN_ERROR_CODES } from '@rerun/contracts'
+import { wakeRights } from './person-access.js'
 import { emitRunTerminal } from './run-events.js'
 import { agentHasLiveRun, claimRoutine, claimSession, releaseRunClaims, routineClaim, routineStarting, sessionClaim, type StartedRun } from './run-control.js'
 
@@ -87,7 +88,7 @@ async function savePause(pause: LimitPause, connectionId: string, resumesAt: str
         runId: pause.runId,
         connectionId,
         overrideJson: pause.override ? JSON.stringify(pause.override) : null,
-        // The person's token stays in memory: carried on hours later, the run acts on the hub as its Box.
+        // The person's token stays in memory: carried on hours later, the run names them on its calls to the hub.
         triggerJson: JSON.stringify(pause.trigger, (key, value: unknown) => (key === 'hubToken' ? undefined : value)),
         resumesAt,
         pausedSince: pause.pausedSince,
@@ -119,6 +120,12 @@ async function resume(agentId: string, row: LimitResumeRow, start: typeof startH
         return
     }
     if (sessionClaim(row.sessionId)) return
+    const rights = await wakeRights(agentId, trigger)
+    if (rights.state === 'unanswered') return
+    if (rights.state === 'refused') {
+        if (await deleteLimitResume(agentId, row.sessionId)) await giveUp(agentId, row, trigger, 'its person may not have this coworker work')
+        return
+    }
     const agent = await getAgent(agentId)
     const runId = newId()
     // Like a schedule: a coworker's screen is taken by its first run to act on it.
@@ -126,7 +133,7 @@ async function resume(agentId: string, row: LimitResumeRow, start: typeof startH
     // Its routine may be running its next occurrence: the paused one waits for a tick after it.
     if (trigger.source === 'schedule' && routineClaim(agentId, trigger.slug)) return
     if (claimSession(row.sessionId, runId)) return
-    const started = carryOn(agent, row, trigger, runId, start)
+    const started = carryOn(agent, row, rights.trigger, runId, start)
     if (trigger.source === 'schedule') claimRoutine(trigger.slug, { agentId, runId, script: false, started })
     try {
         await started
@@ -147,10 +154,10 @@ async function carryOn(agent: LoadedAgent, row: LimitResumeRow, trigger: RunTrig
 }
 
 // The paused run told the hub it carries on: it now ends for good, so the conversation shows what stopped it.
-async function giveUp(agentId: string, row: LimitResumeRow, trigger: RunTrigger): Promise<void> {
+async function giveUp(agentId: string, row: LimitResumeRow, trigger: RunTrigger, why = row.reason === 'transient' ? 'the endpoint stayed away too long' : 'the plan stayed out too long'): Promise<void> {
     const paused = await getRun(agentId, row.runId).catch(() => undefined)
     const transient = row.reason === 'transient'
-    logger.info({ agent: agentId, session: row.sessionId, pausedRun: row.runId, pausedSince: row.pausedSince, reason: row.reason }, transient ? 'paused run given up, the endpoint stayed away too long' : 'paused run given up, the plan stayed out too long')
+    logger.info({ agent: agentId, session: row.sessionId, pausedRun: row.runId, pausedSince: row.pausedSince, reason: row.reason }, `paused run given up, ${why}`)
     const error = paused?.error ?? (transient ? 'The endpoint did not answer' : 'Subscription usage limit reached')
     await emitRunTerminal({ agentId, sessionId: row.sessionId, runId: row.runId, trigger, kind: 'error', cancelled: false, error, errorCode: transient ? RUN_ERROR_CODES.unavailable : RUN_ERROR_CODES.usageLimit, stepCount: 0, provider: paused?.provider ?? undefined, model: paused?.model ?? undefined })
 }

@@ -132,7 +132,7 @@ export function remoteComputerTools(ctx: RunContext): ToolSet {
     async function startJob(connection: RemoteConnection, view: RemoteComputerView, command: string, cwd: string | undefined, label: string | undefined): Promise<unknown> {
         if (!connection.offers('jobs')) return `#${view.handle} does not run jobs: update ${productName()} on it, or run the command without background.`
         try {
-            const { job } = await connection.call('job.start', { command, cwd, label, author, context: jobContext({ agentId: ctx.agent.id, sessionId: ctx.sessionId }, view.id) })
+            const { job } = await connection.call('job.start', { command, cwd, label, author, context: jobContext({ agentId: ctx.agent.id, sessionId: ctx.sessionId, personId: ctx.brainPerson?.id }, view.id) })
             await recordRemoteJob(ctx.agent.id, ctx.sessionId, view.id, job)
             return {
                 status: 'job_started',

@@ -491,3 +491,22 @@ describe('system.db v26 to v27', () => {
         ])
     })
 })
+
+describe('system.db v27 to v28', () => {
+    it('keeps who sent the coworker into a call, leaves the calls already there with nobody, lets an older engine still write its own, and replays without harm', async () => {
+        const client = freshFile('v27-system')
+        await migrateSqlite(client, SYSTEM_DB_MIGRATIONS.slice(0, 27), 'v27-system.db')
+        const meeting = (id: string) => client.execute({ sql: 'INSERT INTO meetings (id, session_id, provider, title, url, state, started_at) VALUES (?, ?, ?, ?, ?, ?, ?)', args: [id, 's1', 'meet', 'Weekly', 'https://meet.google.com/abc-defg-hij', 'live', '2026-12-30T09:00:00.000Z'] })
+        await meeting('m1')
+
+        await migrateSystemDb(client, 'v27-system.db')
+        expect(await sqliteVersion(client)).toBe(SYSTEM_DB_VERSION)
+        await SYSTEM_DB_MIGRATIONS[27].up(client)
+        await meeting('m2')
+
+        expect((await client.execute('SELECT id, person_id FROM meetings ORDER BY id')).rows.map(row => ({ ...row }))).toEqual([
+            { id: 'm1', person_id: null },
+            { id: 'm2', person_id: null },
+        ])
+    })
+})

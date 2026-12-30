@@ -505,3 +505,8 @@ CREATE INDEX IF NOT EXISTS thread_folders_owner_idx ON thread_folders(owner_user
     await ensureColumns(client, 'sessions', ['folder_id TEXT'])
     await client.execute('CREATE INDEX IF NOT EXISTS sessions_folder_idx ON sessions(folder_id)')
 }
+
+// Who a coworker worked for when it was sent into a video call. A call already there keeps nobody.
+export async function meetingPerson(client: Client): Promise<void> {
+    await ensureColumns(client, 'meetings', ['person_id TEXT'])
+}

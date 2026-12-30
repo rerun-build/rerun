@@ -2,6 +2,7 @@
 import { AGENTS, WORKSPACE, admin, conn, item, managerOfA, resetVault, user, workspace } from './vault.harness'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
+import type { Actor } from '@/app/api/_auth/access'
 import { EngineRequestError, supportsForemanCoworker, supportsVault } from '@/lib/engine/client'
 import { attachVaultItem, deleteVaultItem, getVaultItem, listVaultItems, patchVaultItem } from '@/lib/engine/vault-client'
 import { recordAudit } from './audit.service'
@@ -143,6 +144,9 @@ describe('who may change an item', () => {
         expect(await canChangeItem(workspace, item({ agentIds: ['e-alice'] }) as never, ctx, 'e-alice')).toBe(true)
         expect(await canChangeItem(workspace, item({ agentIds: ['e-alice', 'e-bob'] }) as never, ctx, 'e-alice')).toBe(false)
         expect(await canChangeItem(workspace, item({ sharedWithAll: true, agentIds: [] }) as never, ctx, 'e-alice')).toBe(false)
+        const naming = { ...workspace, limitedTo: admin } as Actor
+        expect(await canChangeItem(naming, item({ agentIds: ['e-alice', 'e-bob'] }) as never, ctx, 'e-alice')).toBe(false)
+        expect(await canChangeItem(naming, item({ sharedWithAll: true, agentIds: [] }) as never, ctx, 'e-alice')).toBe(false)
     })
 
     it('keeps an item shared with everyone for admins', async () => {

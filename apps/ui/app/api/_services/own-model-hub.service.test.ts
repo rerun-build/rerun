@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import type { Actor } from '@/app/api/_auth/access'
+import type { Actor, UserActor } from '@/app/api/_auth/access'
 
 const mocks = vi.hoisted(() => ({ getAgent: vi.fn(), listWorkspaceConnections: vi.fn(), resolveRunTarget: vi.fn(), setAgentModelAs: vi.fn(), assertToolAllowed: vi.fn() }))
 vi.mock('@/app/api/_services/chat.service', () => ({ resolveRunTarget: mocks.resolveRunTarget }))
@@ -64,6 +64,7 @@ describe('set_own_model', () => {
 
     it('changes nothing for a run nobody speaks for', async () => {
         await expect(setOwnModel('a1', { kind: 'workspace', workspaceId: 7 }, { model: 'gemini-4-neon' })).rejects.toThrow(/Only the person you chat with/)
+        await expect(setOwnModel('a1', { kind: 'workspace', workspaceId: 7, limitedTo: member as UserActor }, { model: 'gemini-4-neon' })).rejects.toThrow(/Only the person you chat with/)
         expect(mocks.resolveRunTarget).not.toHaveBeenCalled()
     })
 

@@ -28,6 +28,8 @@ export function createBackupTurns() {
         answers: new Map<string, BackupAnswer>(),
         prompts: [] as Array<{ connectionId: string; prompt: string }>,
         signals: [] as AbortSignal[],
+        // The agent each run built its tools for, as its calls to the hub are made.
+        callers: [] as Array<{ id: string; hubToken?: string; personId?: string }>,
     }
 }
 
@@ -46,8 +48,9 @@ export function notifyMock<Actual extends object>(actual: Actual, turns: BackupT
 
 export function toolsRegistryMock(turns: BackupTurns) {
     return {
-        buildTools: async (ctx: { abortSignal: AbortSignal }) => {
+        buildTools: async (ctx: { abortSignal: AbortSignal; agent: BackupTurns['callers'][number] }) => {
             turns.signals.push(ctx.abortSignal)
+            turns.callers.push(ctx.agent)
             return { tools: {}, close: async () => {} }
         },
     }

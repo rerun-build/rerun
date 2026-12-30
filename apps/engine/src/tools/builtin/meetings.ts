@@ -36,7 +36,7 @@ export function meetingTools(ctx: RunContext): ToolSet {
                     .describe('What you write in the call chat once let in, in the language of the call: one line saying you are an AI assistant taking notes for the person who sent you.'),
             }),
             execute: async ({ url, title, joinAt, intro }) => {
-                const joined = await joinMeeting(ctx.agent, ctx.sessionId, { url, title, joinAt, intro })
+                const joined = await joinMeeting(ctx.agent, ctx.sessionId, { url, title, joinAt, intro, personId: ctx.brainPerson?.id })
                 if (!joined.ok) return refused(joined)
                 const meeting = joined.value
                 return { status: 'joining' as const, meetingId: meeting.id, agentId: ctx.agent.id, provider: meeting.provider, title: meeting.title, url: meeting.url, ...(meeting.joinAt ? { joinAt: meeting.joinAt } : {}), transcript: meeting.transcriptPath }

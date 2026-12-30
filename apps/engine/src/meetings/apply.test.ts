@@ -24,6 +24,7 @@ const row = (patch: Partial<MeetingRow> = {}): MeetingRow => ({
     endWokeAt: null,
     joinAt: null,
     intro: null,
+    personId: null,
     ...patch,
 })
 

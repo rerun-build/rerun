@@ -1,4 +1,4 @@
-import { buildMeetingWakeMessage, isMeetingOngoing, type MeetingFailure, type MeetingWakeReason } from '@rerun/contracts'
+import { buildMeetingWakeMessage, isMeetingOngoing, sleep, type MeetingFailure, type MeetingWakeReason } from '@rerun/contracts'
 import { agentExists } from '../agents/loader.js'
 import { getAgent } from '../agents/registry.js'
 import { claimMeetingEndWake, getMeeting, type MeetingRow } from '../db/repos/meetings.js'
@@ -7,6 +7,7 @@ import { newId } from '../lib/ids.js'
 import { logger } from '../lib/logger.js'
 import { conversationDeadline, waitForFreeConversation, type ConversationWait } from '../runtime/conversation-free.js'
 import { startHeadlessRun } from '../runtime/headless-run.js'
+import { HUB_RETRY_MS, wakeRights } from '../runtime/person-access.js'
 import { claimSession, releaseSession } from '../runtime/run-control.js'
 import type { Heard } from './apply.js'
 import { transcriptTail } from './transcript.js'
@@ -33,29 +34,36 @@ const HEARD_GIVE_UP_MS = 10 * 60_000
 const pending = new Map<string, Heard[]>()
 const keyOf = (agentId: string, meetingId: string) => `${agentId}:${meetingId}`
 
-type Wake = { meeting: MeetingRow; reason: MeetingWakeReason; report: string }
-
 // Claimed before the run starts, as the end of a call between coworkers is: two wakes, or a wake and a
 // person's message, never run side by side in one conversation. `build` reads the meeting once the
 // conversation is ours, and returns null when there is nothing to say any more.
-async function deliver(meeting: MeetingRow, deps: MeetingWakeDeps, build: () => Promise<Wake | null>): Promise<void> {
+async function deliver(meeting: MeetingRow, reason: MeetingWakeReason, deps: MeetingWakeDeps, build: () => Promise<string | null>): Promise<void> {
     const wait = { ...deps, until: conversationDeadline(deps) }
-    const runId = newId()
-    do {
-        if (!(await waitForFreeConversation(meeting.agentId, meeting.sessionId, wait))) return logger.warn({ agentId: meeting.agentId, meetingId: meeting.id }, 'meeting wake not delivered: the conversation stayed busy')
-        if (!agentExists(meeting.agentId)) return
-    } while (claimSession(meeting.sessionId, runId))
-    let started = false
-    try {
-        if (isArchived(await getSession(meeting.agentId, meeting.sessionId))) return
-        const wake = await build()
-        if (!wake) return
-        const agent = await getAgent(meeting.agentId)
-        const message = buildMeetingWakeMessage({ meetingId: wake.meeting.id, reason: wake.reason, report: wake.report })
-        await (deps.start ?? startHeadlessRun)(agent, meeting.sessionId, message, undefined, { source: 'meeting', meetingId: wake.meeting.id, reason: wake.reason }, { runId })
-        started = true
-    } finally {
-        if (!started) releaseSession(runId)
+    for (;;) {
+        const runId = newId()
+        do {
+            if (!(await waitForFreeConversation(meeting.agentId, meeting.sessionId, wait))) return logger.warn({ agentId: meeting.agentId, meetingId: meeting.id }, 'meeting wake not delivered: the conversation stayed busy')
+            if (!agentExists(meeting.agentId)) return
+        } while (claimSession(meeting.sessionId, runId))
+        let started = false
+        try {
+            if (isArchived(await getSession(meeting.agentId, meeting.sessionId))) return
+            const rights = await wakeRights(meeting.agentId, { source: 'meeting', meetingId: meeting.id, reason }, meeting.personId ?? undefined)
+            if (rights.state === 'refused') return
+            if (rights.state === 'ready') {
+                const report = await build()
+                if (!report) return
+                const agent = await getAgent(meeting.agentId)
+                const message = buildMeetingWakeMessage({ meetingId: meeting.id, reason, report })
+                await (deps.start ?? startHeadlessRun)(agent, meeting.sessionId, message, undefined, rights.trigger, { runId })
+                started = true
+                return
+            }
+        } finally {
+            if (!started) releaseSession(runId)
+        }
+        if (Date.now() > wait.until) return logger.warn({ agentId: meeting.agentId, meetingId: meeting.id }, 'meeting wake not delivered: the hub did not answer')
+        await sleep(deps.pollMs ?? HUB_RETRY_MS)
     }
 }
 
@@ -96,12 +104,12 @@ export function wakeOnHeard(meeting: MeetingRow, heard: Heard, deps: MeetingWake
     }
     void (async () => {
         try {
-            await deliver(meeting, { giveUpMs: HEARD_GIVE_UP_MS, ...deps }, async () => {
+            await deliver(meeting, 'heard', { giveUpMs: HEARD_GIVE_UP_MS, ...deps }, async () => {
                 const current = await getMeeting(meeting.agentId, meeting.id)
                 release()
                 if (!current || !isMeetingOngoing(current.state)) return null
                 const tail = current.transcriptPath ? await transcriptTail(current.agentId, current.transcriptPath) : ''
-                return { meeting: current, reason: 'heard', report: heardReport(current, queue, tail) }
+                return heardReport(current, queue, tail)
             })
         } catch (err) {
             logger.warn({ err, agentId: meeting.agentId, meetingId: meeting.id }, 'meeting wake failed')
@@ -115,10 +123,10 @@ export async function wakeOnEnd(agentId: string, meetingId: string, deps: Meetin
     pending.delete(keyOf(agentId, meetingId))
     const meeting = await getMeeting(agentId, meetingId)
     if (!meeting) return
-    await deliver(meeting, deps, async () => {
+    await deliver(meeting, 'end', deps, async () => {
         // Once, across restarts too: the bot may tell the end more than once.
         if (!(await claimMeetingEndWake(agentId, meetingId, new Date().toISOString()))) return null
         const current = (await getMeeting(agentId, meetingId)) ?? meeting
-        return { meeting: current, reason: 'end', report: endReport(current) }
+        return endReport(current)
     })
 }

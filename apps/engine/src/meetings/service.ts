@@ -61,7 +61,7 @@ const inAnotherCall = async (agentId: string, meetingId?: string): Promise<boole
 
 // Sends the coworker into a call, now or at `joinAt`. One call at a time for a coworker, and as many on
 // the machine as its size allows.
-export async function joinMeeting(agent: LoadedAgent, sessionId: string, params: { url: string; title?: string; joinAt?: string; intro?: string }): Promise<MeetingOutcome<MeetingRow>> {
+export async function joinMeeting(agent: LoadedAgent, sessionId: string, params: { url: string; title?: string; joinAt?: string; intro?: string; personId?: string }): Promise<MeetingOutcome<MeetingRow>> {
     const url = params.url.trim()
     const provider = meetingProviderOf(url)
     if (!provider) return { ok: false, refusal: 'invalidLink' }
@@ -74,7 +74,7 @@ export async function joinMeeting(agent: LoadedAgent, sessionId: string, params:
     const joinAt = plannedFor(params.joinAt)
     const startedAt = now()
     const title = params.title?.trim() || PROVIDER_TITLE[provider]
-    const row: MeetingRow = { id: newId(), agentId: agent.id, sessionId, botId: null, provider, title, url, state: 'joining', failure: null, events: [], recap: null, transcriptPath: transcriptPathOf(title, startedAt), startedAt, liveAt: null, endedAt: null, endWokeAt: null, joinAt, intro: params.intro?.trim() || null }
+    const row: MeetingRow = { id: newId(), agentId: agent.id, sessionId, botId: null, provider, title, url, state: 'joining', failure: null, events: [], recap: null, transcriptPath: transcriptPathOf(title, startedAt), startedAt, liveAt: null, endedAt: null, endWokeAt: null, joinAt, intro: params.intro?.trim() || null, personId: params.personId ?? null }
     const record = async () => {
         await insertMeeting(row)
         await startTranscript(agent.id, row.transcriptPath!, { title, url, startedAt }).catch(err => logger.warn({ err, meetingId: row.id }, 'meeting transcript not started'))

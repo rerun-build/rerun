@@ -8,6 +8,7 @@ import { claimRemoteJobWake, getRemoteJob, recordRemoteJob, settleRemoteJob } fr
 import { logger } from '../lib/logger.js'
 import { startHeadlessRun } from '../runtime/headless-run.js'
 import { waitForFreeConversation } from '../runtime/conversation-free.js'
+import { wakeRights } from '../runtime/person-access.js'
 import { codexMcpApprovalNote, codexMcpRefusals } from './codex-mcp-approval.js'
 import type { RemoteConnection } from './connection.js'
 import { liveConnection, onRemoteEvent } from './registry.js'
@@ -22,23 +23,24 @@ import { productText } from '../brand/brand.js'
 // that restarts while it waits picks the end up where it left it.
 
 // `runId` names the run of a script routine the job is: its end settles that run, and wakes nobody.
-export type JobContext = { agentId: string; sessionId: string; runId?: string }
+// `personId` names who the coworker worked for when it started the job.
+export type JobContext = { agentId: string; sessionId: string; runId?: string; personId?: string }
 
-// The run is signed only when there is one, so a job started before script routines still reads.
-const signedPart = (computerId: string, context: JobContext) => `${computerId}\n${context.agentId}\n${context.sessionId}${context.runId ? `\n${context.runId}` : ''}`
+// The run and the person are signed only when there is one, so a job started before them still reads.
+const signedPart = (computerId: string, context: JobContext) => [computerId, context.agentId, context.sessionId, ...(context.runId ? [context.runId] : []), ...(context.personId ? [`person:${context.personId}`] : [])].join('\n')
 
 // Signed with the box key for the one computer it is handed to: a computer cannot name a
 // conversation the engine never started a job from on it. A box without a key signs nothing, like
 // its tickets (`lib/signed-ticket.ts`).
 export function jobContext(context: JobContext, computerId: string, key: string | undefined = env().RERUN_API_KEY): string {
-    return JSON.stringify({ a: context.agentId, s: context.sessionId, ...(context.runId ? { r: context.runId } : {}), ...(key ? { m: signatureOf(key, signedPart(computerId, context)) } : {}) })
+    return JSON.stringify({ a: context.agentId, s: context.sessionId, ...(context.runId ? { r: context.runId } : {}), ...(context.personId ? { p: context.personId } : {}), ...(key ? { m: signatureOf(key, signedPart(computerId, context)) } : {}) })
 }
 
 export function readJobContext(raw: string | undefined, computerId: string, key: string | undefined = env().RERUN_API_KEY): JobContext | null {
     try {
-        const parsed = JSON.parse(raw ?? '') as { a?: unknown; s?: unknown; r?: unknown; m?: unknown }
+        const parsed = JSON.parse(raw ?? '') as { a?: unknown; s?: unknown; r?: unknown; p?: unknown; m?: unknown }
         if (typeof parsed.a !== 'string' || typeof parsed.s !== 'string') return null
-        const context: JobContext = { agentId: parsed.a, sessionId: parsed.s, ...(typeof parsed.r === 'string' ? { runId: parsed.r } : {}) }
+        const context: JobContext = { agentId: parsed.a, sessionId: parsed.s, ...(typeof parsed.r === 'string' ? { runId: parsed.r } : {}), ...(typeof parsed.p === 'string' ? { personId: parsed.p } : {}) }
         if (key && !signedWith(key, signedPart(computerId, context), typeof parsed.m === 'string' ? parsed.m : undefined)) return null
         return context
     } catch {
@@ -82,13 +84,17 @@ export type WakeDeps = { pollMs?: number; giveUpMs?: number; start?: typeof star
 
 async function wakeWhenFree(context: JobContext, message: string, trigger: { computer: string; jobId: string }, deps: WakeDeps): Promise<void> {
     // Given up, the job's end stays readable with remote_job.
-    if (!(await waitForFreeConversation(context.agentId, context.sessionId, deps))) return logger.warn({ ...context, jobId: trigger.jobId }, 'job end not delivered: the conversation stayed busy')
+    if (!(await waitForFreeConversation(context.agentId, context.sessionId, deps))) return logger.warn({ agentId: context.agentId, sessionId: context.sessionId, jobId: trigger.jobId }, 'job end not delivered: the conversation stayed busy')
     if (!agentExists(context.agentId)) return
-    if (isArchived(await getSession(context.agentId, context.sessionId))) return logger.info({ ...context, jobId: trigger.jobId }, 'job end not delivered: the conversation is archived')
+    if (isArchived(await getSession(context.agentId, context.sessionId))) return logger.info({ agentId: context.agentId, sessionId: context.sessionId, jobId: trigger.jobId }, 'job end not delivered: the conversation is archived')
+    const rights = await wakeRights(context.agentId, { source: 'job', ...trigger }, context.personId)
+    // Not acknowledged: the computer tells the end again.
+    if (rights.state === 'unanswered') throw new Error('the hub did not say what the person behind the job may do')
+    if (rights.state === 'refused') return
     // Once, across restarts too: the end may be told again after a wake that was already delivered.
     if (!(await claimRemoteJobWake(context.agentId, trigger.jobId, new Date().toISOString()))) return
     const agent = await getAgent(context.agentId)
-    await (deps.start ?? startHeadlessRun)(agent, context.sessionId, message, undefined, { source: 'job', ...trigger })
+    await (deps.start ?? startHeadlessRun)(agent, context.sessionId, message, undefined, rights.trigger)
 }
 
 // The ends being delivered: the computer tells each one again every half minute meanwhile.
