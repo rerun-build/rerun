@@ -9180,6 +9180,9 @@
                                                     "title": {
                                                         "type": "string"
                                                     },
+                                                    "unseen": {
+                                                        "type": "boolean"
+                                                    },
                                                     "updatedAt": {
                                                         "type": "string"
                                                     }
@@ -23651,6 +23654,55 @@
                     }
                 },
                 "x-mobile-api": "stopConversation"
+            }
+        },
+        "/api/v1/conversations/{id}/unread": {
+            "post": {
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Success"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": {},
+                                    "properties": {
+                                        "error": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "error"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "A failure the app tells apart"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "markConversationUnread"
             }
         },
         "/api/v1/coworker-copies": {

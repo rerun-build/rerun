@@ -11,6 +11,7 @@ import { reportBestEffortFailure, type ThreadFolder, type ThreadFolderFilter, ty
 import type { WorkspaceContext } from '@/app/api/_auth/ownership'
 import { listGeneralThreads } from '@/app/api/_services/general-threads.service'
 import { listAgentThreadPlaces } from '@/app/api/_services/thread-places.service'
+import { unseenConversationIds } from '@/app/api/_services/unseen-conversations.service'
 import type { HistoryOptions, SessionHistoryFilter } from '@/lib/chat/history-filter'
 import { idChunks, type FiledThread, type FolderOf } from '@/lib/chat/filed-threads'
 import { fallbackAfter } from '@/lib/fallback-after'
@@ -156,8 +157,9 @@ export async function listThreadPlaces(agentId: string, actor: Actor | undefined
     return listAgentThreadPlaces(agentId, actor, filedOut ? await filedLiveThreads(agentId, actor) : [])
 }
 
-/** The threads of General as the app reads them, of one folder or of none when it asks. */
+/** The threads of General as the app reads them, of one folder or of none when it asks, each with whether the caller has yet to open it. */
 export async function listGeneralThreadsOfPlace(ctx: WorkspaceContext, agentId: string, before: string | undefined, origin: ThreadOrigin | undefined, routine: RoutineRef | undefined, folder: ThreadFolderFilter | undefined): Promise<GeneralThreadPage> {
     const filed = folder ? { folder, folderOf: await filedThreads(agentId, actorFromContext(ctx)) } : undefined
-    return listGeneralThreads(ctx, agentId, before, origin, routine, filed)
+    const [page, unseenIds] = await Promise.all([listGeneralThreads(ctx, agentId, before, origin, routine, filed), unseenConversationIds(ctx, agentId)])
+    return unseenIds ? { ...page, threads: page.threads.map(thread => ({ ...thread, unseen: unseenIds.has(thread.id) })) } : page
 }

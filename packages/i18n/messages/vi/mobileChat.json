@@ -202,6 +202,8 @@
         "general": "Chung",
         "generalActions": "Hành động của Chung",
         "identityLabel": "{name}, {title}",
+        "markUnread": "Đánh dấu là chưa đọc",
+        "markUnreadFailed": "Không thể đánh dấu là chưa đọc",
         "newThread": "Cuộc trò chuyện mới",
         "rename": "Đổi tên",
         "renameConversation": "Đổi tên cuộc trò chuyện",

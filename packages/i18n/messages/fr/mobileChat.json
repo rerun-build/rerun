@@ -202,6 +202,8 @@
         "general": "Général",
         "generalActions": "Actions de Général",
         "identityLabel": "{name}, {title}",
+        "markUnread": "Marquer comme non lu",
+        "markUnreadFailed": "Impossible de marquer comme non lu",
         "newThread": "Nouvelle conversation",
         "rename": "Renommer",
         "renameConversation": "Renommer la conversation",

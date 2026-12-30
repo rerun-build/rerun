@@ -10,8 +10,9 @@ export type GeneralThreadFeed = { threads: ThreadItem[]; olderLeft: boolean; loa
 
 // `settled`: false while the first page of the place picked is on its way. `forget`: a thread archived
 // or deleted from here, gone from the pages read. `settle`: threads set aside from here (marked read),
-// idle in the pages read: only the newest one is read again when the list changes.
-export type FilteredThreadFeed = GeneralThreadFeed & { settled: boolean; forget: (id: string) => void; settle: (ids: ReadonlySet<string>) => void }
+// idle in the pages read: only the newest one is read again when the list changes. `setUnseen`: a thread
+// opened or marked unread from here, in the pages read for the same reason.
+export type FilteredThreadFeed = GeneralThreadFeed & { settled: boolean; forget: (id: string) => void; settle: (ids: ReadonlySet<string>) => void; setUnseen: (id: string, unseen: boolean) => void }
 
 // The pages read from the hub for one filter, by its key. `cursor`: the `before` of the next page, null
 // at the first thread, undefined until a page has been read. `readBack`: a page past the newest was
@@ -121,6 +122,8 @@ export function useGeneralThreads(caller: Caller | null, agentId: string, conver
     const forget = useCallback((id: string) => setRead(current => ({ ...current, threads: current.threads.filter(thread => thread.id !== id) })), [])
     const settle = useCallback((ids: ReadonlySet<string>) => setRead(current => ({ ...current, threads: current.threads.map(thread => (ids.has(thread.id) ? { ...thread, status: 'idle' } : thread)) })), [])
 
+    const setUnseen = useCallback((id: string, unseen: boolean) => setRead(current => ({ ...current, threads: current.threads.map(thread => (thread.id === id ? { ...thread, unseen } : thread)) })), [])
+
     const firstPageDue = readsHub && pages.cursor === undefined && !pages.failed
     // A failure of the place left behind does not hold back the first page of the one picked.
     useEffect(() => {
@@ -130,5 +133,5 @@ export function useGeneralThreads(caller: Caller | null, agentId: string, conver
         if (firstPageDue && !loadingOlder) void loadOlder()
     }, [firstPageDue, loadingOlder, loadOlder])
 
-    return useMemo(() => ({ threads, olderLeft, loadingOlder, loadOlder, settled: !firstPageDue, forget, settle }), [threads, olderLeft, loadingOlder, loadOlder, firstPageDue, forget, settle])
+    return useMemo(() => ({ threads, olderLeft, loadingOlder, loadOlder, settled: !firstPageDue, forget, settle, setUnseen }), [threads, olderLeft, loadingOlder, loadOlder, firstPageDue, forget, settle, setUnseen])
 }

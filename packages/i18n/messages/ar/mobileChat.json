@@ -202,6 +202,8 @@
         "general": "عام",
         "generalActions": "إجراءات عام",
         "identityLabel": "{name}، {title}",
+        "markUnread": "تحديد كغير مقروء",
+        "markUnreadFailed": "تعذّر تحديدها كغير مقروءة",
         "newThread": "محادثة جديدة",
         "rename": "إعادة تسمية",
         "renameConversation": "إعادة تسمية المحادثة",

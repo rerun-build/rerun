@@ -1,12 +1,15 @@
 import { FOREMAN_AGENT_ID, FOREMAN_KICKOFF_MARKER, hubPath, mobilePages, type Conversation, type ResumeChat } from '@rerun/contracts'
 import { act, fireEvent, render, screen } from '@testing-library/react-native'
 import { router } from 'expo-router'
+import { Alert } from 'react-native'
 
+import { markConversationUnread } from '@/api/chat'
 import { fetchForemanEngineFiles, fetchForemanState } from '@/api/foreman'
 import { markInboxRead } from '@/api/inbox'
 import { setPendingAsk } from '@/chat/pending-ask'
 import { CoworkerChat } from '@/components/chat/CoworkerChat'
 import { ForemanChat } from '@/components/chat/ForemanChat'
+import type { ConversationActions } from '@/components/chat/threads/ConversationLongPress'
 import { useAgentModels } from '@/data/useAgentModels'
 
 // Which page a coworker's or the Chief of Staff's chat opens on (its General or one of its threads),
@@ -15,7 +18,7 @@ import { useAgentModels } from '@/data/useAgentModels'
 
 type PaneProps = Record<string, unknown> & { initialSessionId: string | null; onSessionCreated: (id: string) => void; onOpenThread?: (id: string) => void; aboveComposer?: unknown }
 type HeaderProps = Record<string, unknown> & { conversation: unknown; onBack?: () => void; onOpenDetails?: () => void; threads?: { waiting: number; onOpen?: () => void } }
-type PanelProps = { agentId: string; name: string; currentId: string | null; feed: unknown }
+type PanelProps = { agentId: string; name: string; currentId: string | null; feed: unknown; actions: ConversationActions }
 type ListState = { conversations: Conversation[]; loaded: boolean; fresh: boolean; reload: () => Promise<unknown> }
 
 const mockPane = { props: null as PaneProps | null, mounts: [] as (string | null)[] }
@@ -23,10 +26,11 @@ const mockHeader = { props: null as HeaderProps | null }
 const mockPanel = { props: null as PanelProps | null }
 const mockList = { state: null as unknown as ListState, set: (_next: ListState) => {} }
 const mockOpenChats = { resume: null as ResumeChat | null, options: null as unknown, agentId: null as string | null, select: jest.fn(), dismiss: jest.fn(), settle: jest.fn() }
-const mockThreads = { agentId: null as string | null, feed: { threads: [], olderLeft: false, loadingOlder: false, loadOlder: async () => {} } }
+const mockThreads = { agentId: null as string | null, feed: { threads: [], olderLeft: false, loadingOlder: false, loadOlder: async () => {}, setUnseen: jest.fn() } }
 const mockChatBack = jest.fn()
 const mockNavigation = { getState: () => ({ index: 0, routes: [{ name: 'chat/[id]', params: {} }] }), canGoBack: () => true }
 const mockView = { value: { agent: { name: 'Pulse', description: 'Sales follow-ups', status: 'idle', disabledAt: null } }, reload: jest.fn() }
+const mockFocusEffects = new Set<() => void | (() => void)>()
 const mockForemanKept = { value: null as { surface: string } | null }
 
 jest.mock('@/components/chat/ConversationPane', () => {
@@ -85,7 +89,7 @@ jest.mock('@/auth/AuthProvider', () => {
     return { useAuth: () => auth }
 })
 jest.mock('@/api/inbox', () => ({ markInboxRead: jest.fn(async () => {}) }))
-jest.mock('@/api/chat', () => ({ fetchAgentView: jest.fn(), renameConversation: jest.fn(), archiveConversation: jest.fn(), deleteConversation: jest.fn() }))
+jest.mock('@/api/chat', () => ({ fetchAgentView: jest.fn(), renameConversation: jest.fn(), archiveConversation: jest.fn(), deleteConversation: jest.fn(), markConversationUnread: jest.fn(async () => {}) }))
 jest.mock('@/api/foreman', () => ({ fetchForemanState: jest.fn(), fetchForemanEngineFiles: jest.fn(), fetchForemanConversations: jest.fn() }))
 jest.mock('@/data/hub-store', () => ({ useHub: () => mockView }))
 jest.mock('@/data/local-cache', () => ({ coworkerScreenPart: () => undefined, cachedForeman: () => ({ read: () => mockForemanKept.value }) }))
@@ -106,7 +110,15 @@ jest.mock('expo-router', () => {
     const { useEffect } = jest.requireActual<typeof import('react')>('react')
     return {
         router: { push: jest.fn(), back: jest.fn(), replace: jest.fn(), setParams: jest.fn(), canGoBack: () => true },
-        useFocusEffect: (effect: () => void | (() => void)) => useEffect(effect, [effect]),
+        useFocusEffect: (effect: () => void | (() => void)) =>
+            useEffect(() => {
+                mockFocusEffects.add(effect)
+                const leave = effect()
+                return () => {
+                    mockFocusEffects.delete(effect)
+                    leave?.()
+                }
+            }, [effect]),
         useNavigation: () => mockNavigation,
     }
 })
@@ -251,6 +263,62 @@ describe('a coworker’s chat', () => {
         listOf([general('g1'), conversation('t1', { unseen: true, status: 'awaiting_question' })])
         await open('t1')
         expect(markInboxRead).not.toHaveBeenCalled()
+    })
+
+    // RER-1913
+    describe('marking a conversation unread', () => {
+        const markUnread = (id: string) => act(async () => mockPanel.props!.actions.onMarkUnread(id))
+        const listSays = (conversations: Conversation[]) => act(async () => mockList.set({ ...mockList.state, conversations }))
+
+        it('marks it on the hub and in the pages read, then reads the list again', async () => {
+            listOf([general('g1'), conversation('t1')])
+            await open('general')
+            await markUnread('t1')
+            expect(markConversationUnread).toHaveBeenCalledWith({ accessToken: 'token', workspaceId: 7 }, 't1')
+            expect(mockThreads.feed.setUnseen).toHaveBeenCalledWith('t1', true)
+            expect(mockReload).toHaveBeenCalled()
+        })
+
+        it('keeps the mark of the one on screen, and reads it when it is opened again', async () => {
+            listOf([general('g1'), conversation('t1')])
+            await open('t1')
+            await markUnread('t1')
+            await listSays([general('g1'), conversation('t1', { unseen: true })])
+            expect(markInboxRead).not.toHaveBeenCalled()
+
+            await screen.unmount()
+            listOf([general('g1'), conversation('t1', { unseen: true })])
+            await open('t1')
+            expect(markInboxRead).toHaveBeenCalledWith({ accessToken: 'token', workspaceId: 7 }, ['t1'])
+        })
+
+        it('reads the list again once back from the conversation opened on top, read or marked there', async () => {
+            listOf([general('g1'), conversation('t1', { unseen: true })])
+            await open('general')
+            expect(mockReload).not.toHaveBeenCalled()
+            await act(async () => mockFocusEffects.forEach(comeBack => comeBack()))
+            expect(mockReload).toHaveBeenCalledTimes(1)
+        })
+
+        it('says why when the hub refuses', async () => {
+            const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => {})
+            jest.mocked(markConversationUnread).mockRejectedValueOnce(new Error('No connection'))
+            listOf([general('g1'), conversation('t1')])
+            await open('general')
+            await markUnread('t1')
+            expect(alert).toHaveBeenCalledWith('Could not mark as unread', 'No connection')
+            expect(mockThreads.feed.setUnseen).not.toHaveBeenCalled()
+        })
+
+        it('reads what finishes in the one on screen again, once the hub refused its mark', async () => {
+            jest.spyOn(Alert, 'alert').mockImplementation(() => {})
+            jest.mocked(markConversationUnread).mockRejectedValueOnce(new Error('No connection'))
+            listOf([general('g1'), conversation('t1')])
+            await open('t1')
+            await markUnread('t1')
+            await listSays([general('g1'), conversation('t1', { unseen: true })])
+            expect(markInboxRead).toHaveBeenCalledWith({ accessToken: 'token', workspaceId: 7 }, ['t1'])
+        })
     })
 
     it('names a new thread by its first send, in the route, the open chats and the list', async () => {

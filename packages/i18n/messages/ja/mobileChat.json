@@ -202,6 +202,8 @@
         "general": "全般",
         "generalActions": "全般の操作",
         "identityLabel": "{name}、{title}",
+        "markUnread": "未読にする",
+        "markUnreadFailed": "未読にできませんでした",
         "newThread": "新しい会話",
         "rename": "名前を変更",
         "renameConversation": "会話の名前を変更",

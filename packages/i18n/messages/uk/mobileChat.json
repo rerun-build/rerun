@@ -202,6 +202,8 @@
         "general": "Загальна",
         "generalActions": "Дії для «Загальної»",
         "identityLabel": "{name}, {title}",
+        "markUnread": "Позначити непрочитаним",
+        "markUnreadFailed": "Не вдалося позначити непрочитаним",
         "newThread": "Нова розмова",
         "rename": "Перейменувати",
         "renameConversation": "Перейменувати розмову",

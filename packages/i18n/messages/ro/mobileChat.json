@@ -202,6 +202,8 @@
         "general": "General",
         "generalActions": "Acțiuni pentru General",
         "identityLabel": "{name}, {title}",
+        "markUnread": "Marcați ca necitit",
+        "markUnreadFailed": "Marcarea ca necitit a eșuat",
         "newThread": "Conversație nouă",
         "rename": "Redenumiți",
         "renameConversation": "Redenumiți conversația",

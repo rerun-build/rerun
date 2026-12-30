@@ -67,7 +67,8 @@ export const conversationSchema = z.object({
     // Optional for a hub older than it: the app then names the coworker without drawing it.
     originAgentId: z.string().nullable().optional(),
     originAgentName: z.string().nullable(),
-    // Optional for a hub older than them. `unseen`: a run finished after the caller last opened it.
+    // Optional for a hub older than them. `unseen`: a run finished after the caller last opened it, or
+    // they marked it unread.
     // `ask`: what the coworker waits on, for a status of `ATTENTION_STATUSES`.
     unseen: z.boolean().optional(),
     ask: z.string().nullable().optional(),
@@ -184,6 +185,8 @@ export const generalThreadSchema = z.object({
     // Sent when the app asked for the threads of a folder or of none (`folder`): the folder it is filed
     // in, null in none.
     folderId: z.string().nullable().optional(),
+    // As on a conversation. Absent when the hub is older than it, or could not read it.
+    unseen: z.boolean().optional(),
 })
 
 // What started a thread, as the app's Threads sheet filters them.

@@ -15,11 +15,11 @@ async function copySessionId(sessionId: string) {
 
 // `title`: what the rename opens on. `folders`: where the conversation can be filed, once the coworker's
 // engine keeps folders.
-export type ConversationActions = { onRename: (threadId: string, title: string) => void; onArchive: (threadId: string) => void; onDelete: (threadId: string) => void; folders?: FolderActions }
+export type ConversationActions = { onRename: (threadId: string, title: string) => void; onMarkUnread: (threadId: string) => void; onArchive: (threadId: string) => void; onDelete: (threadId: string) => void; folders?: FolderActions }
 
 // A conversation in a list: a tap opens it, a long press offers to rename it, copy its id (what a coworker
-// reads it by from another conversation), file, archive or delete it.
-export function ConversationLongPress({ threadId, title, label, onOpen, actions, children }: { threadId: string; title: string; label: string; onOpen: (threadId: string) => void; actions: ConversationActions; children: ReactElement }) {
+// reads it by from another conversation), mark it unread, file, archive or delete it. `unseen`: it already is.
+export function ConversationLongPress({ threadId, title, label, unseen = false, onOpen, actions, children }: { threadId: string; title: string; label: string; unseen?: boolean; onOpen: (threadId: string) => void; actions: ConversationActions; children: ReactElement }) {
     const t = useTranslations('mobileChat.header')
     return (
         <RowLongPress
@@ -30,6 +30,7 @@ export function ConversationLongPress({ threadId, title, label, onOpen, actions,
                     <MenuSection>
                         <MenuItem label={t('rename')} icon="pencil" onPress={() => actions.onRename(threadId, title)} />
                         <MenuItem label={t('copySessionId')} icon="copy" onPress={() => void copySessionId(threadId)} />
+                        <MenuItem label={t('markUnread')} icon="circle-fill" disabled={unseen} onPress={() => actions.onMarkUnread(threadId)} />
                         {actions.folders && <MoveToFolderMenu conversationId={threadId} actions={actions.folders} />}
                         <MenuItem label={t('archiveConversation')} icon="archive" onPress={() => actions.onArchive(threadId)} />
                     </MenuSection>

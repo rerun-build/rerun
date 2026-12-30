@@ -202,6 +202,8 @@
         "general": "일반",
         "generalActions": "일반 작업",
         "identityLabel": "{name}, {title}",
+        "markUnread": "읽지 않음으로 표시",
+        "markUnreadFailed": "읽지 않음으로 표시하지 못했어요",
         "newThread": "새 대화",
         "rename": "이름 바꾸기",
         "renameConversation": "대화 이름 바꾸기",

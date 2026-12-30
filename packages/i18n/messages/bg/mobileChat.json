@@ -202,6 +202,8 @@
         "general": "Общ",
         "generalActions": "Общи действия",
         "identityLabel": "{name}, {title}",
+        "markUnread": "Непрочетено",
+        "markUnreadFailed": "Не се отбеляза",
         "newThread": "Нов разговор",
         "rename": "Преименуване",
         "renameConversation": "Преименуване на разговора",

@@ -202,6 +202,8 @@
         "general": "Genel",
         "generalActions": "Genel eylemleri",
         "identityLabel": "{name}, {title}",
+        "markUnread": "Okunmadı olarak işaretle",
+        "markUnreadFailed": "Okunmadı olarak işaretlenemedi",
         "newThread": "Yeni konuşma",
         "rename": "Yeniden adlandır",
         "renameConversation": "Sohbeti yeniden adlandır",

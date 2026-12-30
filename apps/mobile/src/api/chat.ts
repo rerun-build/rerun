@@ -76,6 +76,11 @@ export async function archiveConversation(caller: Caller, sessionId: string): Pr
     await hub(mobileApi.archiveConversation, { ...caller, params: { id: sessionId } })
 }
 
+// Its dot comes back until it is opened again.
+export async function markConversationUnread(caller: Caller, sessionId: string): Promise<void> {
+    await hub(mobileApi.markConversationUnread, { ...caller, params: { id: sessionId } })
+}
+
 export async function deleteConversation(caller: Caller, sessionId: string): Promise<void> {
     await hub(mobileApi.deleteConversation, { ...caller, params: { id: sessionId } })
 }

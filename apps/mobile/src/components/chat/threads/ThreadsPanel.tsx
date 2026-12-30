@@ -15,6 +15,7 @@ import { Icon } from '@/components/ui/Icon'
 import { PillButton } from '@/components/ui/PillButton'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
+import { UnreadDot } from '@/components/ui/UnreadDot'
 import { useTimeAgo } from '@/lib/time'
 import { useTheme } from '@/theme/theme'
 import { fonts, radius, spacing } from '@/theme/tokens'
@@ -194,13 +195,14 @@ export function SectionLabel({ text }: { text: string }) {
 
 type PanelRowProps = { thread: ThreadItem; current: boolean; withTime: boolean; query: string; onOpen: (threadId: string) => void; actions: ConversationActions }
 
-// A conversation of the panel. A tap opens it, a long press offers to rename, archive or delete it.
+// A conversation of the panel. A tap opens it, a long press offers what can be done to it.
 export function PanelRow({ thread, current, withTime, query, onOpen, actions }: PanelRowProps) {
     const theme = useTheme()
     const t = useTranslations('mobileChat.panel')
     const timeAgo = useTimeAgo()
     const state = threadStateOf(thread.status)
     const waiting = state === 'needs' || state === 'error'
+    const unseen = state === 'done' && !!thread.unseen
     const from = handedByCoworker(thread) ? thread.originAgentName : null
     const fromId = handedByCoworker(thread) ? thread.originAgentId : null
     const label = from ? t('handedBy', { title: thread.title, from }) : thread.title
@@ -216,13 +218,14 @@ export function PanelRow({ thread, current, withTime, query, onOpen, actions }: 
             {state === 'live' && <ActivityIndicator size="small" color={theme.mutedForeground} accessibilityLabel={t('running')} style={{ transform: [{ scale: 0.8 }] }} />}
             {state === 'needs' && <StateChip state="waiting" count={0} agentId={thread.id} />}
             {state === 'error' && <View accessibilityLabel={t('waiting')} style={{ width: 9, height: 9, borderRadius: 5, backgroundColor: theme.destructive }} />}
+            {unseen && <UnreadDot />}
             {fromId && <AgentBuddy agentId={fromId} size={28} animated={false} />}
         </View>
     )
 
     const body = (
         <View style={{ marginHorizontal: spacing.sm, paddingHorizontal: spacing.md, paddingVertical: 11, minHeight: 44, borderRadius: radius.md, borderCurve: 'continuous', backgroundColor: current ? theme.muted : 'transparent', flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
-            <AppText numberOfLines={1} maxFontSizeMultiplier={1.4} style={{ flex: 1, fontFamily: waiting ? fonts.semibold : fonts.regular, fontSize: 17, lineHeight: 22, color: thread.outcome === 'failed' ? theme.destructive : theme.foreground }}>
+            <AppText numberOfLines={1} maxFontSizeMultiplier={1.4} style={{ flex: 1, fontFamily: waiting || unseen ? fonts.semibold : fonts.regular, fontSize: 17, lineHeight: 22, color: thread.outcome === 'failed' ? theme.destructive : theme.foreground }}>
                 <Highlighted text={thread.title} query={query} />
             </AppText>
             {trailing}
@@ -230,7 +233,7 @@ export function PanelRow({ thread, current, withTime, query, onOpen, actions }: 
     )
 
     return (
-        <ConversationLongPress threadId={thread.id} title={thread.title} label={label} onOpen={onOpen} actions={actions}>
+        <ConversationLongPress threadId={thread.id} title={thread.title} label={label} unseen={!!thread.unseen} onOpen={onOpen} actions={actions}>
             {body}
         </ConversationLongPress>
     )

@@ -202,6 +202,8 @@
         "general": "Algemeen",
         "generalActions": "Acties voor General",
         "identityLabel": "{name}, {title}",
+        "markUnread": "Als ongelezen markeren",
+        "markUnreadFailed": "Markeren als ongelezen mislukt",
         "newThread": "Nieuw gesprek",
         "rename": "Naam wijzigen",
         "renameConversation": "Naam van gesprek wijzigen",

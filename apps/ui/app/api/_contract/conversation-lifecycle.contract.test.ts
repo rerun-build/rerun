@@ -52,6 +52,25 @@ describe('a conversation in the mobile app', () => {
         })
     })
 
+    // RER-1913
+    describe('marking it unread', () => {
+        const mark = async (id: string) => {
+            const { POST } = await import('@/app/api/v1/conversations/[id]/unread/route')
+            return callRoute(POST, mobileApi.markConversationUnread, { params: { id } })
+        }
+
+        it('marks it for the caller alone', async () => {
+            expect(await expectContract(mobileApi.markConversationUnread, await mark(PRICING))).toBeUndefined()
+            expect(state.db!.writes('session_reads')).toMatchObject([{ method: 'upsert', payload: { session_id: PRICING, user_id: 'user-ada', marked_unread_at: expect.any(String) } }])
+        })
+
+        it('answers 404 on a conversation of another workspace, and on one another member holds', async () => {
+            await expectContract(mobileApi.markConversationUnread, await mark(ELSEWHERE), 404)
+            await expectContract(mobileApi.markConversationUnread, await mark(CHIEF_GRACE), 404)
+            expect(state.db!.writes('session_reads')).toEqual([])
+        })
+    })
+
     describe('archiving, restoring and deleting it', () => {
         const GENERAL = '28d746f0-47f9-4a1a-9b3c-d6e7f8091a2c'
         const withGeneral = [...sessions, { id: GENERAL, agent_id: AGENT, engine_session_id: 'eng-general', title: 'General', status: 'idle', kind: 'general', source: 'dashboard', updated_at: '2026-11-19T05:00:00.000Z', agent: agentInBox }] as const

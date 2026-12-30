@@ -1,9 +1,13 @@
-import type { ResumeChat } from '@rerun/contracts'
+import { reportBestEffortFailure, type ResumeChat } from '@rerun/contracts'
 import { router } from 'expo-router'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { Alert } from 'react-native'
+import { useTranslations } from 'use-intl'
 
+import { markConversationUnread } from '@/api/chat'
 import { markInboxRead } from '@/api/inbox'
 import { useAuth } from '@/auth/AuthProvider'
+import { useReloadOnReturn } from '@/lib/reload-on-return'
 
 import type { HeaderConversation } from './ChatHeader'
 import { GENERAL_PAGE_ID, generalPaneKey, pageOf } from './conversation-pages'
@@ -36,11 +40,15 @@ type PagesOptions = {
  * device, the header's thread actions, and the read of an unread conversation once it is on screen.
  */
 export function useConversationPages(list: LiveConversations, { agentId, sessionId, knownGeneralId = null, holdGeneralPane = false }: PagesOptions) {
+    const t = useTranslations('mobileChat.header')
+    const tCommon = useTranslations('mobileCommon')
     const { session, me } = useAuth()
     const accessToken = session?.access_token
     const workspaceId = me?.workspace.id
     const caller = accessToken && workspaceId !== undefined ? { accessToken, workspaceId } : null
     const { loaded, reload } = list
+    // The conversation opened on top of this one was read or marked unread there, which moves no row this list follows.
+    useReloadOnReturn(reload)
     const { titled, rename } = useConversationRename(reload)
     const conversations = useMemo(() => list.conversations.map(titled), [list.conversations, titled])
     const [openedAsGeneral] = useState(() => opensGeneral(sessionId, knownGeneralId))
@@ -64,7 +72,7 @@ export function useConversationPages(list: LiveConversations, { agentId, session
     const { resume, select: pickChat, dismiss: dismissResume, settle: settleResume } = useOpenChats(agentId, { openedOn: general ? null : conversationId, activeId: general ? null : (conversationId ?? undefined) })
     const generalThreads = useGeneralThreads(caller, agentId, conversations, list.complete)
     const { openThread, backToGeneral } = useThreadNavigation(agentId, generalId)
-    const { forget, settle } = generalThreads
+    const { forget, settle, setUnseen } = generalThreads
     // What the Conversations panel lists: General's threads, and the old ones used again the pages stop before.
     const panelFeed = useMemo(() => ({ ...generalThreads, threads: panelThreads(conversations, generalThreads.threads) }), [generalThreads, conversations])
     const threadGone = useCallback(
@@ -84,14 +92,34 @@ export function useConversationPages(list: LiveConversations, { agentId, session
 
     // On screen is read: a finished run leaves Unread once it is opened. Only an Unread one: the
     // inbox's read also sends a waiting conversation back to idle.
-    const unseen = !!conversation && stateOf(conversation) === 'new'
+    // Marked unread while it is on screen, it stays so until it is opened again.
+    const [marked, setMarked] = useState<{ onScreen: string | null; id: string | null }>({ onScreen: conversationId, id: null })
+    if (marked.onScreen !== conversationId) setMarked({ onScreen: conversationId, id: null })
+    const unseen = !!conversation && stateOf(conversation) === 'new' && marked.id !== conversationId
     useEffect(() => {
         const token = latestToken.current
         if (!unseen || !conversationId || !token || !workspaceId) return
         markInboxRead({ accessToken: token, workspaceId }, [conversationId])
-            .then(reload)
-            .catch(() => {})
-    }, [unseen, conversationId, workspaceId, reload])
+            .then(() => {
+                setUnseen(conversationId, false)
+                return reload()
+            })
+            .catch(err => reportBestEffortFailure(err, 'conversation not marked read', { conversationId }))
+    }, [unseen, conversationId, workspaceId, reload, setUnseen])
+
+    const markUnread = async (id: string) => {
+        const token = latestToken.current
+        if (!token || !workspaceId) return
+        if (id === conversationId) setMarked({ onScreen: conversationId, id })
+        try {
+            await markConversationUnread({ accessToken: token, workspaceId }, id)
+            setUnseen(id, true)
+            await reload()
+        } catch (err) {
+            setMarked(current => (current.id === id ? { ...current, id: null } : current))
+            Alert.alert(t('markUnreadFailed'), err instanceof Error ? err.message : tCommon('errors.tryAgainShortly'))
+        }
+    }
 
     // Everything that waits on the person, automatic conversations included, set aside at once: the hub
     // sends them back to idle (an approval addressed to another member stays). The badge and the panel's
@@ -168,6 +196,7 @@ export function useConversationPages(list: LiveConversations, { agentId, session
         header,
         conversationActions: {
             onRename: (id: string, title: string) => rename(id, title),
+            onMarkUnread: (id: string) => void markUnread(id),
             onArchive: threadArchive.archive,
             onDelete: threadArchive.remove,
         } satisfies ConversationActions,

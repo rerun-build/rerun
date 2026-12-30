@@ -202,6 +202,8 @@
         "general": "一般",
         "generalActions": "一般操作",
         "identityLabel": "{name}，{title}",
+        "markUnread": "標示為未讀",
+        "markUnreadFailed": "無法標示為未讀",
         "newThread": "新對話",
         "rename": "重新命名",
         "renameConversation": "重新命名對話",
