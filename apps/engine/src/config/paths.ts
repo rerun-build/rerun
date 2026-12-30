@@ -73,6 +73,11 @@ export const remoteDir = () => resolve(dataDir(), 'remote')
 
 export const remoteComputersPath = () => resolve(remoteDir(), 'computers.json')
 
+// What each person's phone shares of their health, one file per person, sealed once the engine holds a key.
+export const healthDir = () => resolve(dataDir(), 'health')
+
+export const memberHealthPath = (personId: string) => resolve(healthDir(), `${pathSegment(personId, 'member id')}.json`)
+
 export const vaultItemDir = (id: string) => resolve(vaultDir(), pathSegment(id, 'vault item id'))
 
 export const vaultItemPath = (id: string) => resolve(vaultItemDir(id), 'item.json')

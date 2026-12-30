@@ -118,7 +118,8 @@ version the folder is at against the one this build takes it to.
   (an MCP server may read a variable as `${file:VAR}`, the path of a file holding it), `memories.update`
   (`PATCH /agents/:id/memories/:memoryId`), `brain.search` (`GET /brain/search`), `chat.side-question`
   (`POST /agents/:id/side-question`), `sessions.archive` (`PATCH` and `DELETE /agents/:id/sessions/:sid`), `sessions.folders` (the folders a session is filed in, see [Thread folders](#thread-folders)), `members.instructions` (`GET`/`PUT /members/:id/instructions`
-  and the Chief of Staff's `save_instructions`, see [Member instructions](#member-instructions)),
+  and the Chief of Staff's `save_instructions`, see [Member instructions](#member-instructions)), `members.health-data`
+  (what a member's phone shares with their coworkers, see [Member health data](#member-health-data)),
   `agents.deep-effort` (an agent's `effort` and a chat turn's take `xhigh`, `max` and `ultra`),
   `agents.import.keep-off` (`POST /agents/import` takes `keepSchedulesOff` and `keepTriggersOff`, see [`POST /agents/import`](#post-agentsimport)),
   `agents.import.drop-commands` (`POST /agents/import` takes `dropCommandServers`, see [`POST /agents/import`](#post-agentsimport)),
@@ -1524,6 +1525,41 @@ into `\n`); an empty text or `null` clears it. At most 2,000 characters (`MEMBER
 instructions before writing any message is not counted among the people who wrote: a check-in does
 not list them, the pulse does not take it for activity, and they date from their first message.
 Answers `200 { "instructions": … }` with what was kept.
+
+## Member health data
+
+What a member's phone shares with the coworkers they picked, out of Health Connect or Apple Health: one
+summary per day, never the measures themselves. It is kept per member in `health/<id>.json`, sealed like
+the credentials of the box once it holds its key, 30 days at most (`HEALTH_DAYS_KEPT` in
+`@rerun/contracts`, where the schemas are: `src/health-data.ts`). Advertised by `members.health-data` on
+`GET /health`. An hourly sweep deletes the days past that limit, and the whole sharing once none is left. No route gives the days back: only the coworkers read them, with `read_health`.
+
+A coworker reads with `read_health` while someone shares with it, the Chief of Staff (`foreman`) included. Deleting a coworker takes it out of every member's `access`.
+
+### `GET /members/:id/health-data`
+
+`200 { "sharing": null }` while they share nothing, else
+`{ "sharing": { "source": "health-connect", "deviceId": "…", "kinds": ["steps", "sleep"], "access": { "everyone": false, "agentIds": ["…"] }, "syncedAt": "…" } }`.
+`400` for an id over 64 characters.
+
+### `PUT /members/:id/health-data`
+
+Body `{ source, deviceId, kinds, access, personName }`: `source` is `health-connect` or `apple-health`,
+`kinds` at least one of `steps`, `sleep`, `heart` and `workouts`, `personName` the name the coworkers read.
+It replaces the sharing. The days kept stay, without the kinds taken out; another `deviceId` or `source`
+drops them all. Answers like the `GET`.
+
+### `POST /members/:id/health-data/days`
+
+Body `{ deviceId, timezone, days }`. A day is
+`{ "date": "2026-12-28", "steps": 8421, "sleep": { "minutes": 432, "start": "2026-12-27T23:40", "end": "2026-12-28T07:10" }, "heart": { "resting": 58, "average": 71, "min": 49, "max": 142 }, "workouts": [{ "type": "running", "start": "2026-12-28T18:05", "minutes": 42 }] }`,
+on the person's own clock. `null` says the phone holds nothing for that day, which is not a zero. Each day
+sent replaces the one kept, and those older than 30 days go. Nothing is written from a phone that no longer
+shares: the answer, like the `GET`'s, then names the one that does, or none.
+
+### `DELETE /members/:id/health-data`
+
+Deletes the sharing and every day kept. Answers `200 { "sharing": null }`.
 
 ## Memories
 

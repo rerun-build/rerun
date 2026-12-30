@@ -8,6 +8,7 @@ import { buildScheduledRunMessage } from '../schedules/message.js'
 import { fireScript } from '../schedules/script-run.js'
 import { SCRIPT_RUN_SESSION_ID } from '../db/repos/runs.js'
 import { dueAt, isDue } from '../schedules/cron.js'
+import { sweepHealthDataIfDue } from '../health-data/store.js'
 import { sweepMemoriesIfDue } from '../memory/maintenance.js'
 import { maintainBrainIfDue } from '../brain/maintenance.js'
 import { sweepCodexHomesIfDue } from '../connections/codex-sweep.js'
@@ -233,6 +234,7 @@ async function tick(): Promise<void> {
     void sweepMemoriesIfDue(agentIds)
     void maintainBrainIfDue()
     void sweepCodexHomesIfDue()
+    void sweepHealthDataIfDue()
     for (const agentId of agentIds) {
         // A switched-off agent normally has its schedules paused too, so this only catches the
         // case where the host could not reach the box at the time. Skipping here rather than

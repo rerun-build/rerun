@@ -31,6 +31,7 @@ const SYMBOL_OF_TOOL: Record<LabelledTool, ToolSymbol> = {
     computer_open_app: 'monitor',
     web_fetch: 'globe',
     api_request: 'globe',
+    read_health: 'heart',
     web_search: 'search',
     WebSearch: 'search',
     x_search: 'search',

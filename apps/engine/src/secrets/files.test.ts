@@ -7,7 +7,7 @@ process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-secret-files-'
 const { randomBytes } = await import('node:crypto')
 const { beforeEach, describe, expect, it } = await import('vitest')
 const { mkdir, readFile, readdir, stat, writeFile } = await import('node:fs/promises')
-const { agentDir, connectionDir, vaultItemDir } = await import('../config/paths.js')
+const { agentDir, connectionDir, healthDir, memberHealthPath, vaultItemDir } = await import('../config/paths.js')
 const { readSecretFile, readSecretFileSync, writeSecretFile } = await import('./files.js')
 const { resetKeyringForTests, setDataKeysForTests } = await import('./keyring.js')
 const { listSecretFiles } = await import('./paths.js')
@@ -74,6 +74,7 @@ describe('listSecretFiles', () => {
         await mkdir(resolve(item, 'tokens'), { recursive: true })
         await mkdir(resolve(agent, 'mcp'), { recursive: true })
         await mkdir(resolve(agent, 'browser-profile'), { recursive: true })
+        await mkdir(healthDir(), { recursive: true })
         for (const path of [
             resolve(conn, '.env'),
             resolve(conn, 'connection.json'),
@@ -86,10 +87,11 @@ describe('listSecretFiles', () => {
             resolve(agent, 'config.json'),
             resolve(agent, 'mcp', 'linear.json'),
             resolve(agent, 'browser-profile', 'Cookies.json'),
+            memberHealthPath('u-1'),
         ])
             await writeFile(path, 'x')
         expect(listSecretFiles()).toEqual(
-            [resolve(agent, '.env'), resolve(agent, 'mcp', 'linear.json'), resolve(conn, '.env'), resolve(item, '.env'), resolve(item, 'tokens', 'notion.json')].sort(),
+            [resolve(agent, '.env'), resolve(agent, 'mcp', 'linear.json'), resolve(conn, '.env'), resolve(item, '.env'), resolve(item, 'tokens', 'notion.json'), memberHealthPath('u-1')].sort(),
         )
     })
 })

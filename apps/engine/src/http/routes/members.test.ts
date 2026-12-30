@@ -53,3 +53,36 @@ describe('/members/:id/instructions', () => {
         expect((await send('GET', `/members/${'x'.repeat(65)}/instructions`)).status).toBe(400)
     })
 })
+
+describe('/members/:id/health-data', () => {
+    const sharing = { source: 'apple-health', deviceId: 'phone-1', kinds: ['steps'], access: { everyone: false, agentIds: ['maya'] }, personName: 'Ana' }
+    const today = new Date().toISOString().slice(0, 10)
+    const day = { date: today, steps: 4200, sleep: null, heart: null, workouts: [] }
+
+    it('answers that nothing is shared at first', async () => {
+        expect(await (await send('GET', '/members/h-new/health-data')).json()).toEqual({ sharing: null })
+    })
+
+    it('shares, takes the days of the phone that shares, and forgets it all', async () => {
+        expect((await send('PUT', '/members/h-ana/health-data', sharing)).status).toBe(200)
+        const sent = await send('POST', '/members/h-ana/health-data/days', { deviceId: 'phone-1', timezone: 'UTC', days: [day] })
+        expect(sent.status).toBe(200)
+        const { sharing: kept } = (await sent.json()) as { sharing: { syncedAt: string | null } }
+        expect(kept).toMatchObject({ source: 'apple-health', deviceId: 'phone-1', kinds: ['steps'], access: { everyone: false, agentIds: ['maya'] } })
+        expect(kept.syncedAt).not.toBeNull()
+        expect(await (await send('DELETE', '/members/h-ana/health-data')).json()).toEqual({ sharing: null })
+        expect(await (await send('GET', '/members/h-ana/health-data')).json()).toEqual({ sharing: null })
+    })
+
+    it('refuses what is not a sharing, a day or a time zone', async () => {
+        expect((await send('PUT', '/members/h-bo/health-data', { ...sharing, kinds: [] })).status).toBe(400)
+        expect((await send('PUT', '/members/h-bo/health-data', { ...sharing, source: 'elsewhere' })).status).toBe(400)
+        await send('PUT', '/members/h-bo/health-data', sharing)
+        expect((await send('POST', '/members/h-bo/health-data/days', { deviceId: 'phone-1', timezone: 'Mars/Olympus', days: [day] })).status).toBe(400)
+        expect((await send('POST', '/members/h-bo/health-data/days', { deviceId: 'phone-1', timezone: 'UTC', days: [{ ...day, date: 'yesterday' }] })).status).toBe(400)
+    })
+
+    it('refuses a member id that leaves the folder', async () => {
+        expect((await send('PUT', `/members/${encodeURIComponent('../x')}/health-data`, sharing)).status).toBe(400)
+    })
+})

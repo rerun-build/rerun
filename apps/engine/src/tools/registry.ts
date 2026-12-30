@@ -35,6 +35,7 @@ import { cardTools } from './builtin/cards.js'
 import { askUserTool, isHitlToolName, offersTakeover, requestApprovalTool, requestComputerLinkTool, requestFeatureTool, requestSecretTool, requestTakeoverTool, suggestServiceTool } from './builtin/hitl.js'
 import { installTools } from './builtin/install.js'
 import { foremanToolGroups, foremanTools } from './builtin/foreman.js'
+import { healthDataTools } from './builtin/health-data.js'
 import { memberInstructionsTools } from './builtin/member-instructions.js'
 import { reportToMemberTool } from './builtin/checkin.js'
 import { routineOutcomeTools } from './builtin/routine-outcome.js'
@@ -255,6 +256,8 @@ export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; hel
     if (cfg.paidData && (await paidDataOffered())) add('paidData', paidDataTools(ctx))
     // Only while an API of the Vault is attached: its credentials are added by the engine, never by a shell.
     Object.assign(tools, apiRequestTools(ctx))
+    // Only while someone shares their phone's health data with this coworker.
+    Object.assign(tools, await healthDataTools(ctx))
     if (cfg.meetings && meetingsRunHere()) add('meetings', meetingTools(ctx))
     if (cfg.cards) add('cards', cardTools(ctx))
     if (cfg.askUser) add('askUser', askUserTool(ctx))

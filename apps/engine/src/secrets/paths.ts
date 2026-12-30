@@ -1,6 +1,6 @@
 import { existsSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
-import { agentsDir, connectionsDir, vaultDir } from '../config/paths.js'
+import { agentsDir, connectionsDir, healthDir, vaultDir } from '../config/paths.js'
 
 const subdirs = (dir: string): string[] => {
     if (!existsSync(dir)) return []
@@ -20,9 +20,9 @@ const isJson = (name: string) => name.endsWith('.json')
 
 const envOf = (dir: string): string[] => filesIn(dir, name => name === '.env')
 
-// Every file of the data-dir that holds a credential the engine reads itself, and the only list of
-// them: the boot, `/health`, `doctor` and `unseal` all walk this one. Left out on purpose, and in clear:
-// what another program reads (the `auth.json` of Codex, the browser profile), the literal values of a
+// Every file of the data-dir that holds a credential the engine reads itself, or what a person shares
+// of their health, and the only list of them: the boot, `/health`, `doctor` and `unseal` all walk this
+// one. Left out on purpose, and in clear: what another program reads (the `auth.json` of Codex, the browser profile), the literal values of a
 // `config.json` or an `item.json`, the tokens of triggers, and what the engine starts with
 // (`config.env`, `engine.key`).
 export function listSecretFiles(): string[] {
@@ -30,5 +30,6 @@ export function listSecretFiles(): string[] {
         ...subdirs(connectionsDir()).flatMap(envOf),
         ...subdirs(vaultDir()).flatMap(item => [...envOf(item), ...filesIn(join(item, 'tokens'), isJson)]),
         ...subdirs(agentsDir()).flatMap(agent => [...envOf(agent), ...filesIn(join(agent, 'mcp'), isJson)]),
+        ...filesIn(healthDir(), isJson),
     ].sort()
 }

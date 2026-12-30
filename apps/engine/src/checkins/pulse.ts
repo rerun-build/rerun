@@ -5,6 +5,7 @@ import { boxHasChiefOfStaff } from '../brand/brand.js'
 import { checkinsEnabled, env } from '../config/env.js'
 import { listMembers } from '../db/repos/members.js'
 import { getSystemDb } from '../db/systemDb.js'
+import { localMinute } from '../lib/local-day.js'
 import { logger } from '../lib/logger.js'
 import { agentHasLiveRun } from '../runtime/run-control.js'
 import { buildDigest } from './digest.js'
@@ -26,8 +27,9 @@ function spreadMinutes(): number {
 }
 
 function localClock(now: Date, timezone: string): { day: string; minutes: number } {
-    const parts = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: timezone, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(now).map(part => [part.type, part.value]))
-    return { day: `${parts.year}-${parts.month}-${parts.day}`, minutes: Number(parts.hour) * 60 + Number(parts.minute) }
+    const [day, time] = localMinute(now, timezone).split(' ') as [string, string]
+    const [hours, minutes] = time.split(':').map(Number) as [number, number]
+    return { day, minutes: hours * 60 + minutes }
 }
 
 async function readMeta(key: string): Promise<string | null> {

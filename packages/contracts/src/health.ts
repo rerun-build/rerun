@@ -285,6 +285,10 @@ export const ENGINE_CAPABILITY_MESSAGE_FORK = 'messages.fork'
 // each of their turns and saves them with save_instructions. A hub shows the field only to a box that says so.
 export const ENGINE_CAPABILITY_MEMBER_INSTRUCTIONS = 'members.instructions'
 
+// `/members/:id/health-data` keeps what a person's phone shares of Health Connect or Apple Health, and
+// the coworkers they chose read it with read_health. The app offers it only on a box that says so.
+export const ENGINE_CAPABILITY_HEALTH_DATA = 'members.health-data'
+
 // `PATCH /agents/:id/sessions/:sid` archives or restores a conversation, which then refuses every run,
 // and `DELETE /agents/:id/sessions/:sid` deletes it.
 export const ENGINE_CAPABILITY_SESSION_ARCHIVE = 'sessions.archive'

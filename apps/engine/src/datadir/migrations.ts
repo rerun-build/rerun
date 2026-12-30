@@ -20,6 +20,7 @@ import { geminiHeliumApiModel } from './steps/17-gemini-helium-api.js'
 import { soundChatOnly } from './steps/18-sound-chat-only.js'
 import { remoteComputersSigned } from './steps/19-remote-computers-signed.js'
 import { spaceRoutes } from './steps/20-space-routes.js'
+import { healthData } from './steps/21-health-data.js'
 
 // One change to the layout of the data-dir: a file or folder moved, renamed, rewritten, or a schema
 // change of `rerun.db`. A shipped step is never edited nor removed, because an archived data-dir may
@@ -209,6 +210,13 @@ export const DATA_DIR_MIGRATIONS: DataDirMigration[] = [
         version: 20,
         id: 'space-routes',
         up: () => spaceRoutes(stepIo()),
+    },
+    {
+        // What people's phones share of their health, one sealed file each, none at first. An engine from
+        // before this step never reads the folder.
+        version: 21,
+        id: 'health-data',
+        up: () => healthData(stepIo()),
     },
 ]
 

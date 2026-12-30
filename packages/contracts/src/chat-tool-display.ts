@@ -7,7 +7,7 @@ import { isUuid } from './uuid.js'
 // one draws its own icon beside it.
 const LABELLED_TOOLS = [
     'shell_exec', 'fs_read', 'fs_write', 'fs_edit', 'fs_list', 'fs_search', 'shared_read', 'shared_write', 'shared_edit', 'shared_list',
-    'shared_search', 'browser_navigate', 'computer', 'computer_open_app', 'web_fetch', 'api_request', 'web_search', 'WebSearch', 'x_search', 'leads_people_search',
+    'shared_search', 'browser_navigate', 'computer', 'computer_open_app', 'web_fetch', 'api_request', 'read_health', 'web_search', 'WebSearch', 'x_search', 'leads_people_search',
     'leads_email_find', 'leads_email_verify', 'leads_phone_find', 'google_serp', 'google_maps_search', 'paid_data', 'paid_data_catalog',
     'paid_data_read', 'tool_result_read', 'download', 'memory_write', 'memory_recall', 'conversation_search', 'conversation_read', 'brain_search', 'brain_read', 'brain_propose', 'brain_write', 'brain_delete',
     'brain_proposals', 'brain_decide', 'vision_analyze', 'delegate_tasks', 'call_agent', 'team_status', 'team_list_schedules', 'team_list_triggers',
@@ -35,7 +35,7 @@ const LABELLED_TOOLS = [
 // back on its label on each client.
 const ACTIVE_TOOLS = [
     'shell_exec', 'fs_read', 'fs_write', 'fs_edit', 'fs_list', 'fs_search', 'shared_read', 'shared_write', 'shared_edit', 'shared_list',
-    'shared_search', 'browser_navigate', 'computer', 'computer_open_app', 'web_fetch', 'api_request', 'web_search', 'WebSearch', 'x_search', 'leads_people_search',
+    'shared_search', 'browser_navigate', 'computer', 'computer_open_app', 'web_fetch', 'api_request', 'read_health', 'web_search', 'WebSearch', 'x_search', 'leads_people_search',
     'leads_email_find', 'leads_email_verify', 'leads_phone_find', 'google_serp', 'google_maps_search', 'download', 'memory_write', 'memory_recall', 'conversation_search', 'conversation_read',
     'brain_search', 'brain_read', 'brain_propose', 'brain_write', 'vision_analyze', 'image_generation', 'sound_generation', 'delegate_tasks', 'call_agent', 'team_status', 'team_list_runs',
     'team_get_run', 'ai_status', 'set_own_model', 'skill_read', 'skill_read_file', 'skill_create', 'skill_edit', 'skill_update', 'skill_brain_join', 'skill_share', 'mcp_search', 'tool_search', 'ToolSearch', 'rerun_hub_service_search',

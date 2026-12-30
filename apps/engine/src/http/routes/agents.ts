@@ -34,6 +34,7 @@ import { abortAgentRuns, liveCallerOf } from '../../runtime/run-control.js'
 import { refreshBrand } from '../../brand/brand.js'
 import type { RunModel } from '../../agents/availability.js'
 import { servedRunModel } from '../../agents/backups.js'
+import { forgetHealthAgent } from '../../health-data/store.js'
 import { copyVaultAttachments, forgetVaultAgent } from '../../vault/store.js'
 import { agentMcpServers } from '../../vault/runtime.js'
 import { applyVaultChange } from '../../vault/apply.js'
@@ -311,6 +312,7 @@ agentRoutes.delete('/:id', async c => {
         // Before the folder goes: an agent id can come back (an import names its copy), and the coworker
         // that gets it must never inherit the accounts of this one.
         await forgetVaultAgent(id)
+        await forgetHealthAgent(id)
         await deleteAgentIndex(id)
         await rm(agentDir(id), { recursive: true, force: true })
         await rm(agentMcpCredentialsDir(id), { recursive: true, force: true })

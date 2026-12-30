@@ -543,6 +543,7 @@ describe('data-dir ladder', () => {
             '18 sound-chat-only',
             '19 remote-computers-signed',
             '20 space-routes',
+            '21 health-data',
         ])
     })
 })
