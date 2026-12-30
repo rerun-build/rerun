@@ -8,7 +8,7 @@ import type { AddVaultMcpInput, EditVaultMcpInput, VaultAddResult, VaultCatalogA
 import { requireLightSessionActor } from '@/app/api/_auth/access'
 import { getCatalogCopy } from '@/app/api/_services/catalog-copy.service'
 import { withCatalogCopy } from '@/app/api/v1/_lib/service-view'
-import { attachVaultPaidAccount, detachVaultPaidAccount, vaultPaidAccounts } from '@/app/api/_services/vault-apps.service'
+import { attachVaultPaidAccount, detachVaultPaidAccount, setPaidAccountAskBeforePosting, vaultPaidAccounts } from '@/app/api/_services/vault-apps.service'
 import { setVaultDriveScope } from '@/app/api/_services/vault-drive-scope.service'
 import { isAppSlug } from '@/lib/apps/types'
 import {
@@ -89,6 +89,11 @@ export async function setVaultEntryAskBeforeWritingAction(itemId: string, ask: b
     return attempt(() => setVaultEntryAskBeforeWriting(itemId, ask))
 }
 
+export async function setPaidAccountAskBeforePostingAction(connectionId: string, ask: boolean): Promise<Result<void>> {
+    await requireFeatureContext('vault')
+    return attempt(() => setPaidAccountAskBeforePosting(connectionId, ask))
+}
+
 export async function setVaultDriveScopeAction(itemId: string, folders: DriveFolderScope): Promise<Result<DriveFolderScope>> {
     await requireFeatureContext('vault')
     return attempt(() => setVaultDriveScope(itemId, folders))
@@ -119,7 +124,7 @@ export async function vaultCatalogAction(query?: string): Promise<Result<VaultCa
     await requireFeatureContext('vault')
     return attempt(async () => {
         const actor = await requireLightSessionActor()
-        const apps = await vaultCatalog(actor.workspaceId, query)
+        const apps = await vaultCatalog(actor.workspaceId, { query })
         const [copy, locale] = await Promise.all([getCatalogCopy(apps.map(app => app.slug)), getLocale()])
         return apps.map(app => {
             const view = withCatalogCopy(app, copy.get(app.slug), locale)

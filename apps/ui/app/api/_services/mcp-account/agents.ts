@@ -2,7 +2,7 @@ import { agentKindPolicy, COWORKER_PALETTE, COWORKER_STICKER_MAX_CHARS, COWORKER
 import { z } from 'zod'
 
 import { activateAgent, deactivateAgent } from '@/app/api/_services/agent-activation.service'
-import { isServedInWorkspace } from '@/app/api/_services/service-editions.service'
+import { currentServiceSlug, isServedInWorkspace } from '@/app/api/_services/service-editions.service'
 import { agentRowIdOf, keepVisible, visibleAgentIds, visibleSpaceIds, type Actor } from '@/app/api/_auth/access'
 import { assertPermissionOnAgent, spaceIdsWhereCan } from '@/app/api/_auth/permissions'
 import type { Database } from '@/app/api/database.types'
@@ -46,8 +46,9 @@ async function resolveSpaceId(actor: Actor, requested?: string, { moving = false
 // read as "connector installed" to the caller. Fail on it instead, before touching the agent.
 async function assertCatalogService(slug: string, workspaceId: number): Promise<void> {
     const supabase = createServiceRoleClient()
-    const { data } = await selectMaybeSingle(supabase, 'services', ['enabled'] as const, { slug })
-    if (!data?.enabled || !(await isServedInWorkspace(slug, workspaceId))) throw new Error(`Unknown app "${slug}". Use search_connectors to find the right slug.`)
+    const current = await currentServiceSlug(slug)
+    const { data } = await selectMaybeSingle(supabase, 'services', ['enabled'] as const, { slug: current })
+    if (!data?.enabled || !(await isServedInWorkspace(current, workspaceId))) throw new Error(`Unknown app "${slug}". Use search_connectors to find the right slug.`)
 }
 
 // The guided-setup answer, written exactly the way the app writes it (lib/templates/capture.ts and

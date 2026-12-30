@@ -9,9 +9,9 @@ import { mobileApi, type VaultCatalogAppView } from '@rerun/contracts'
 export const dynamic = 'force-dynamic'
 
 // The whole catalog the Vault adds from, read once and searched on the phone. A paid app is connected on
-// its own screen, which only the builds that have one get.
+// its own screen, which only the builds that have one get: the others keep the app it replaced, if any.
 export const GET = apiRoute(mobileApi.browseVaultCatalog, { auth: 'member' }, async ({ req, ctx }) => {
-    const apps = (await vaultCatalog(ctx.workspace.id)).filter(app => !app.paidApp || clientConnectsPaidApp(req, app.paidApp))
+    const apps = await vaultCatalog(ctx.workspace.id, { connects: app => clientConnectsPaidApp(req, app) })
     const copy = await getCatalogCopy(apps.map(app => app.slug))
     const locale = callerLocale(req, ctx)
     return apps.map((app): VaultCatalogAppView => {

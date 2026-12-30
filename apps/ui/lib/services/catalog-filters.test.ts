@@ -34,9 +34,10 @@ describe('passesCatalogFilters', () => {
 
 describe('isPremiumApp', () => {
     it('counts the slot apps and the apps sold per call on the credit, nothing else', () => {
-        expect(isPremiumApp({ paidApp: 'linkedin' })).toBe(true)
-        expect(isPremiumApp({ usagePrice: { operation: 'post', billedMicros: 18_750 } })).toBe(true)
-        expect(isPremiumApp({ creditSold: true })).toBe(true)
-        expect(isPremiumApp({})).toBe(false)
+        expect(isPremiumApp({ slug: 'linkedin-pro' })).toBe(true)
+        expect(isPremiumApp({ slug: 'x', usagePrice: { operation: 'post', billedMicros: 18_750 } })).toBe(true)
+        expect(isPremiumApp({ slug: 'x', creditSold: true })).toBe(true)
+        expect(isPremiumApp({ slug: 'gmail' })).toBe(false)
+        expect(isPremiumApp({ slug: 'slack-pro' })).toBe(false)
     })
 })

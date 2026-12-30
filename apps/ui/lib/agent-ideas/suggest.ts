@@ -1,6 +1,7 @@
 import { aiHelperRuns, errorMessage } from '@rerun/contracts'
 import type { SupabaseClient } from '@supabase/supabase-js'
 
+import { onlyServedInWorkspace } from '@/app/api/_services/service-editions.service'
 import type { Database } from '@/app/api/database.types'
 import { workspaceBrand } from '@/lib/brand/workspace'
 import { workspaceAiDataOf } from '@/lib/workspace/ai-data.server'
@@ -20,10 +21,10 @@ const MIN_EVIDENCE = 8
 
 const CATALOG_COLUMNS = ['slug', 'name', 'category', 'summary', 'icon'] as const
 
-async function loadCatalog(supabase: SupabaseClient<Database>): Promise<CatalogApp[]> {
+async function loadCatalog(supabase: SupabaseClient<Database>, workspaceId: number): Promise<CatalogApp[]> {
     const { data, error } = await selectAll(supabase, 'services', CATALOG_COLUMNS, { enabled: true }, { column: 'slug' })
     if (error) throw new Error(error.message)
-    return data ?? []
+    return onlyServedInWorkspace(data ?? [], workspaceId)
 }
 
 type StepResult<K extends SuggestStep> = { data: StepData[K]; highlights: string[]; cost?: CollectorCost }
@@ -62,7 +63,7 @@ export async function suggestAgents(supabase: SupabaseClient<Database>, workspac
             return { data, cost, highlights: data.map(opportunity => `[${opportunity.lens}] ${opportunity.job}`) }
         })
 
-        const catalog = await loadCatalog(supabase)
+        const catalog = await loadCatalog(supabase, workspaceId)
         const candidates = await step('design', async () => {
             const { candidates: data, cost } = await design(dossier, opportunities, catalog, await workspaceBrand(workspaceId), region)
             return { data, cost, highlights: data.map(candidate => `${candidate.name} : ${candidate.role}`) }

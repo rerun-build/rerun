@@ -10,6 +10,7 @@ import { pickedCoworkerAddress } from '@/lib/email/coworker-address'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { createAgent } from './agent.service'
 import { modelPinOnMachine } from './agent-model.service'
+import { currentServiceSlug } from './service-editions.service'
 import { getSpaceConnection } from './space.service'
 import type { ServiceInstanceSeed } from '@/lib/services/instances'
 import { installService, loadWorkspaceManifest, markServiceNeedsConfig, toAuthMethodSummaries } from './services.service'
@@ -23,7 +24,7 @@ export async function installServiceSlugs(agentId: string, slugs: string[], acto
     const { workspaceId } = (await resolveAgentTarget(agentId, appConnectNeed(actor), actor)).conn
     for (const slug of slugs) {
         // An app the workspace's edition cannot connect is skipped like a disabled one.
-        const manifest = await loadWorkspaceManifest(slug, workspaceId)
+        const manifest = await loadWorkspaceManifest(await currentServiceSlug(slug), workspaceId)
         if (!manifest) continue
         const declared = await declareService(agentId, manifest, actor)
         if (declared === 'needs_config') checklist.push({ slug: manifest.slug, name: manifest.name, authMethods: toAuthMethodSummaries(manifest) })

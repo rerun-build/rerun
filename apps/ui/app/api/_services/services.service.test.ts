@@ -25,7 +25,17 @@ vi.mock('@/lib/brand/workspace', async importOriginal => {
     return { ...original, workspaceBrand: async (workspaceId: number) => (brands.has(workspaceId) ? { ...rerun, organizationId: brands.get(workspaceId) ?? null } : original.workspaceBrand(workspaceId)) }
 })
 
-beforeEach(resetCatalog)
+// An app of the catalogue another row replaced, as Slack and Telegram were.
+const replaced = vi.hoisted(() => new Map<string, string>())
+vi.mock('@/app/api/_services/service-editions.service', async importOriginal => ({
+    ...(await importOriginal<typeof import('@/app/api/_services/service-editions.service')>()),
+    currentServiceSlug: async (slug: string) => replaced.get(slug) ?? slug,
+}))
+
+beforeEach(() => {
+    replaced.clear()
+    resetCatalog()
+})
 
 describe('installService', () => {
     it('allocates a new account when the app takes several', async () => {
@@ -69,6 +79,21 @@ describe('installService', () => {
 
         expect(result.key).toBe('gmail@k3x9ab')
         expect(vi.mocked(compileService).mock.calls[0][5]).toEqual({ key: 'gmail@k3x9ab', instanceId: 'k3x9ab', label: 'ops@acme.com' })
+    })
+})
+
+describe('installService of an app another one replaced', () => {
+    beforeEach(() => replaced.set('buffer', 'whatsapp-pro'))
+
+    it('connects the app that took its place', async () => {
+        useRegistry({ services: {} })
+        paidApps.plan = 'lifetime'
+        await expect(installService('agent', 'buffer')).resolves.toMatchObject({ key: 'whatsapp-pro' })
+    })
+
+    it('keeps the old one on a coworker that already holds it', async () => {
+        useRegistry({ services: { buffer: entry() } })
+        await expect(installService('agent', 'buffer', { BUFFER_KEY: 'another-key' })).resolves.toMatchObject({ key: 'buffer' })
     })
 })
 

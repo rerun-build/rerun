@@ -86,10 +86,11 @@ describe("the workspace's Vault", () => {
     })
 
     it('offers the catalog without the paid apps, with the sentences of its sheet', async () => {
-        install.vaultCatalog.mockResolvedValue([
+        const catalog = [
             { slug: 'gmail', name: 'Gmail', icon: null, category: 'productivity', summary: 'Read and send emails.', multiInstance: true, thirdParty: false, authMethods: [] },
             { slug: 'linkedin-pro', name: 'LinkedIn Pro', icon: null, category: 'marketing', summary: '', multiInstance: false, thirdParty: false, authMethods: [], paidApp: 'linkedin' },
-        ])
+        ]
+        install.vaultCatalog.mockImplementation(async (_workspaceId: number, { connects }: { connects: (app: string) => boolean }) => catalog.filter(app => !app.paidApp || connects(app.paidApp)))
         services.getCatalogCopy.mockResolvedValue(new Map([['gmail', { featuredRank: 1, can: 'Your coworkers will read your emails.', summaryI18n: {}, canI18n: {} }]]))
         const { GET } = await import('@/app/api/v1/vault/catalog/route')
 

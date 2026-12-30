@@ -10,11 +10,11 @@ import { isAppSlug } from '@rerun/cloud/apps'
 import { paidAppsOffered } from '@/ee/lib/billing/paid-apps-offered'
 import { isLifetimePlan } from '@/ee/lib/billing/plans'
 import { appOfService, onlyOfferedPaidApps } from '@/lib/apps/catalog'
-import type { AppSlug } from '@/lib/apps/types'
+import { isCoworkerAppSlug, type AppSlug } from '@/lib/apps/types'
 import { agentConnections, heldAccountsSignedOut } from '@/lib/apps/connections'
 import { deleteConnectedAccountOf } from '@/lib/composio/project'
 import { type Edition, manifestForEdition, workspaceEdition } from '@/lib/services/editions'
-import { hiddenSlugsOf, onlyServedInWorkspace, workspaceOfAgent } from './service-editions.service'
+import { currentServiceSlug, hiddenSlugsOf, onlyServedInWorkspace, workspaceOfAgent } from './service-editions.service'
 import { staleAccountLabel } from '@/lib/composio/connected-account'
 import { attachVaultItem, getVaultItem, listVaultItems, patchVaultItem, createVaultItem, deleteVaultItem, detachVaultItem } from '@/lib/engine/vault-client'
 import { deleteConnectorToken } from '@/lib/vault/tokens'
@@ -50,8 +50,7 @@ import { workspaceAiRegion } from '@/lib/workspace/ai-data.server'
 import { checkFileCredentials } from '@/lib/services/file-credentials'
 import { checkShopifyCredentials } from '@/lib/services/shopify-credentials'
 import { sanitizeIlike } from '@/lib/search/ilike'
-import { ALTERNATIVE_THRESHOLD, MAX_OFFERED_ALTERNATIVES } from '@/lib/services/alternatives'
-import type { AgentServiceStatus, AuthMethodSummary, InstallResult, InstalledService, ResetConnectionResult, ServiceAlternative, ServiceDetails, ServiceSearchResult } from '@/lib/services/types'
+import type { AgentServiceStatus, AuthMethodSummary, InstallResult, InstalledService, ResetConnectionResult, ServiceDetails, ServiceSearchResult } from '@/lib/services/types'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMany, selectMaybeSingle, selectSingle } from '@/supabase/supabase-helpers'
 
@@ -223,7 +222,9 @@ async function paidAppsOfferedTo(agentId: string, actor?: Actor): Promise<{ offe
     const agent = await appHolderOf(agentId, actor)
     const supabase = createServiceRoleClient()
     const workspace = agent ? (await selectMaybeSingle(supabase, 'workspaces', ['id', 'plan'] as const, { id: agent.workspace_id })).data : null
-    return { offered: await paidAppsOffered(supabase, workspace), workspace, workspaceId: agent?.workspace_id }
+    const offered = await paidAppsOffered(supabase, workspace)
+    // The Chief of Staff has no Slack nor Telegram of its own: its conversations are each member's.
+    return { offered: agentId === FOREMAN_AGENT_ID ? offered.filter(app => !isCoworkerAppSlug(app)) : offered, workspace, workspaceId: agent?.workspace_id }
 }
 
 // Vector shortlist shared by search and use-case suggestion: embed the query, let pgvector
@@ -389,29 +390,13 @@ export async function listCatalogServices(opts?: { category?: string; limit?: nu
 export async function getCatalogServicesBySlugs(slugs: string[]): Promise<ServiceSearchResult[]> {
     if (slugs.length === 0) return []
     const supabase = createServiceRoleClient()
-    const { data } = await selectMany(supabase, 'services', ['slug', 'name', 'category', 'summary', 'icon', 'manifest', 'verified'] as const, { slug: { in: slugs }, enabled: true })
+    const asked = [...new Set([...slugs, ...(await Promise.all(slugs.map(currentServiceSlug)))])]
+    const { data } = await selectMany(supabase, 'services', ['slug', 'name', 'category', 'summary', 'icon', 'manifest', 'verified'] as const, { slug: { in: asked }, enabled: true })
     return (data ?? []).map(s => toSearchResult(s, new Map(), 'classic'))
 }
 
-// The best replacements for each slug, strongest first. Disabled services drop out here rather
-// than in the pair table, which keeps pointing at them.
-export async function getServiceAlternatives(slugs: string[]): Promise<Record<string, ServiceAlternative[]>> {
-    if (slugs.length === 0) return {}
-    const supabase = createServiceRoleClient()
-    const { data: pairs } = await selectMany(supabase, 'service_alternatives', ['service_slug', 'alternative_slug'] as const, { service_slug: { in: slugs }, probability: { gte: ALTERNATIVE_THRESHOLD } }, { column: 'probability', ascending: false })
-    if (!pairs?.length) return {}
-    const { data: services } = await selectMany(supabase, 'services', ['slug', 'name', 'category', 'icon'] as const, { slug: { in: [...new Set(pairs.map(p => p.alternative_slug))] }, enabled: true })
-    const bySlug = new Map((services ?? []).map(s => [s.slug, s]))
-    const alternatives: Record<string, ServiceAlternative[]> = {}
-    for (const { service_slug, alternative_slug } of pairs) {
-        const service = bySlug.get(alternative_slug)
-        const list = (alternatives[service_slug] ??= [])
-        if (service && list.length < MAX_OFFERED_ALTERNATIVES) list.push(service)
-    }
-    return alternatives
-}
-
-export async function getServiceDetails(agentId: string, slugOrKey: string, actor?: Actor): Promise<ServiceDetails> {
+export async function getServiceDetails(agentId: string, askedKey: string, actor?: Actor): Promise<ServiceDetails> {
+    const slugOrKey = await currentServiceKey(agentId, askedKey, actor)
     const [full, workspaceId] = await Promise.all([loadManifest(slugOrKey), workspaceOfAgent(agentId, 'use', actor)])
     if (!full) throw new Error(`Service not found: ${slugOrKey}`)
     const served = workspaceId === undefined ? full : manifestForEdition(full, await workspaceEdition(workspaceId))
@@ -476,6 +461,20 @@ export async function getServiceDetails(agentId: string, slugOrKey: string, acto
     }
 }
 
+// An app another one replaced leads there, unless the coworker still holds it: it keeps working on
+// the token it was given, and is managed under its own name.
+async function currentServiceKey(agentId: string, key: string, actor?: Actor): Promise<string> {
+    const current = await currentServiceSlug(key)
+    if (current === key) return key
+    try {
+        const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'use', actor)
+        return resolveRegistryEntry(await readRegistry(conn, engineAgentId), key) ? key : current
+    } catch (err) {
+        if (err instanceof AuthorizationError) throw err
+        return key
+    }
+}
+
 // Install a service using the chosen auth method (falls back to the default). Returns
 // needs_config (without compiling) when the method's required inputs are missing, so the
 // caller (chat renderer / settings panel) can show the config form.
@@ -486,12 +485,13 @@ export async function getServiceDetails(agentId: string, slugOrKey: string, acto
 // `ownEntry` never borrows nor takes back an entry the Vault already holds for other coworkers.
 export async function installService(
     agentId: string,
-    slugOrKey: string,
+    askedKey: string,
     values: Record<string, string> = {},
     authMethodId?: string,
     actor?: Actor,
     opts?: { newInstance?: boolean; pending?: boolean; ownEntry?: boolean },
 ): Promise<InstallResult> {
+    const slugOrKey = await currentServiceKey(agentId, askedKey, actor)
     const manifest = await loadWorkspaceManifest(slugOrKey, await workspaceOfAgent(agentId, appConnectNeed(actor), actor))
     if (!manifest) throw new Error(`Service not found: ${slugOrKey}`)
     if (isPaidApp(manifest)) {

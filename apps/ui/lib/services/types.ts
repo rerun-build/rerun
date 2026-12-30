@@ -55,7 +55,7 @@ export type ServiceSearchResult = {
     installStatus: AgentServiceStatus | null
     // Tested & approved by the Rerun team — drives the "Verified" badge in the library.
     verified: boolean
-    // A paid Rerun app (LinkedIn Pro): sold by the slot, shown with a Pro badge.
+    // An app Rerun runs itself (LinkedIn Pro, Slack), connected in its own window.
     paidApp?: boolean
     // Sold per call on the Rerun credit (X): shown with the Pro badge too.
     creditSold?: boolean

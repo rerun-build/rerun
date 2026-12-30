@@ -5,7 +5,8 @@ import { assertPermissionOnAgent, assertPermissionInSpace } from '@/app/api/_aut
 import { createAgentWithSetup } from '@/app/api/_services/agent-setup.service'
 import { readBoardAgents } from '@/app/api/_services/agent.service'
 import type { IsoAgent } from '@/lib/board/types'
-import { getCatalogServicesBySlugs, getServiceAlternatives, getServiceDetails, installService, listCatalogServices, markServiceAuthorized, resetServiceConnection, searchServices, uninstallService } from '@/app/api/_services/services.service'
+import { getServiceAlternatives } from '@/app/api/_services/service-alternatives.service'
+import { getCatalogServicesBySlugs, getServiceDetails, installService, listCatalogServices, markServiceAuthorized, resetServiceConnection, searchServices, uninstallService } from '@/app/api/_services/services.service'
 import { onlyOfferedPaidApps } from '@/lib/apps/catalog'
 import { hiddenSlugsOf, onlyServedInWorkspace } from '@/app/api/_services/service-editions.service'
 import { getServerSession } from '@/supabase/session/getServerSession'
@@ -68,7 +69,8 @@ export async function listCatalogServicesAction(opts?: { category?: string; limi
 export async function getCatalogServicesBySlugsAction(slugs: string[]): Promise<ServiceSearchResult[]> {
     try {
         const [services, { workspace }] = await Promise.all([getCatalogServicesBySlugs(slugs), getServerSession()])
-        return await onlyServedInWorkspace(services, workspace?.id)
+        // Asked by name, an app another one replaced still shows what an older card or row was about.
+        return await onlyServedInWorkspace(services, workspace?.id, () => true)
     } catch {
         return []
     }

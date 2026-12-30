@@ -139,7 +139,7 @@ export function clientBuysInStore(req: Request): boolean {
     return clientAtOrPast(req, FIRST_STORE_BILLING_BUILD_ENV)
 }
 
-// A build connects the paid apps (LinkedIn Pro, WhatsApp Pro, Slack Pro) on screens of its own only
+// A build connects the paid apps (LinkedIn Pro, WhatsApp Pro, Slack) on screens of its own only
 // since the one each variable names: an older one has none, so its Vault's catalog leaves them out and
 // it sends a coworker's to the web. Unset, no build of that platform gets them.
 const FIRST_PAID_APPS_BUILD_ENV: Record<ClientPlatform, string> = { ios: 'MOBILE_IOS_PAID_APPS_BUILD', android: 'MOBILE_ANDROID_PAID_APPS_BUILD' }
@@ -148,7 +148,7 @@ function clientConnectsPaidApps(req: Request): boolean {
     return clientAtOrPast(req, FIRST_PAID_APPS_BUILD_ENV)
 }
 
-// Telegram Pro came after the other paid apps: a build before the ones these variables name parses a
+// Telegram came after the other paid apps: a build before the ones these variables name parses a
 // paid app against LinkedIn, WhatsApp and Slack, and one it does not know fails its whole Vault catalog.
 // Unset, no build of that platform gets it.
 const FIRST_TELEGRAM_PRO_BUILD_ENV: Record<ClientPlatform, string> = { ios: 'MOBILE_IOS_TELEGRAM_PRO_BUILD', android: 'MOBILE_ANDROID_TELEGRAM_PRO_BUILD' }

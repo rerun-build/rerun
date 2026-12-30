@@ -45,6 +45,7 @@ vi.mock('@/lib/services/registry', async importOriginal => ({
 vi.mock('@/lib/services/embed', () => ({ embedText: vi.fn(async () => null), toVectorLiteral: vi.fn() }))
 vi.mock('@/lib/services/rerank', () => ({ rerankRelevant: vi.fn() }))
 vi.mock('@rerun/cloud/apps', () => ({ isAppSlug: () => false }))
+vi.mock('./service-editions.service', async importOriginal => ({ ...(await importOriginal<typeof import('./service-editions.service')>()), currentServiceSlug: async (slug: string) => slug }))
 
 const oauth = { id: 'oauth', label: 'Sign in', kind: 'oauth', recommended: true, mcpServers: [{ name: 'notion', transport: 'http', url: 'https://mcp.notion.test' }] }
 const key = { id: 'key', label: 'API key', kind: 'key', recommended: false, inputs: [{ key: 'TOKEN', label: 'Token', secret: true }], envKeys: [{ key: 'NOTION_TOKEN', fromInput: 'TOKEN' }] }

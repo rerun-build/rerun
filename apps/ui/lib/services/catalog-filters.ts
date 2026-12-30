@@ -1,3 +1,7 @@
+import { appNeedsSlot } from '@rerun/contracts'
+
+import { appOfService } from '@/lib/apps/catalog'
+
 export type CatalogFilters = { directOnly: boolean; premiumOnly: boolean }
 
 export const NO_CATALOG_FILTERS: CatalogFilters = { directOnly: false, premiumOnly: false }
@@ -7,7 +11,8 @@ export function passesCatalogFilters(filters: CatalogFilters, app: { thirdParty:
     return !(filters.directOnly && app.thirdParty) && !(filters.premiumOnly && !app.premium)
 }
 
-// A paid app (LinkedIn Pro, sold by the slot) or an app sold per call on the Rerun credit (X): both carry the Pro badge.
-export function isPremiumApp(app: { paidApp?: unknown; usagePrice?: unknown; creditSold?: boolean }): boolean {
-    return !!app.paidApp || !!app.usagePrice || !!app.creditSold
+// An app sold by the slot (LinkedIn Pro) or per call on the Rerun credit (X): both carry the Pro badge.
+export function isPremiumApp(app: { slug: string; usagePrice?: unknown; creditSold?: boolean }): boolean {
+    const own = appOfService(app.slug)
+    return (!!own && appNeedsSlot(own)) || !!app.usagePrice || !!app.creditSold
 }

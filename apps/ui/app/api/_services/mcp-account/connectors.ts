@@ -10,7 +10,7 @@ import { selectCount } from '@/supabase/supabase-helpers'
 
 import { resolveAgentTarget } from '../chat.service'
 import { declareService } from '../agent-setup.service'
-import { hiddenSlugsOf, onlyServedInWorkspace } from '../service-editions.service'
+import { currentServiceSlug, hiddenSlugsOf, onlyServedInWorkspace } from '../service-editions.service'
 import { allocateServiceInstance, listCatalogServices, listInstalledServices, loadWorkspaceManifest, searchCatalogServices, toAuthMethodSummaries, uninstallService } from '../services.service'
 import { agentIdArgs, connectorView, type AccountToolHandler } from './context'
 
@@ -54,9 +54,10 @@ export const connectorTools: Record<string, AccountToolHandler> = {
     },
 
     attach_connector: async ({ actor, workspaceId, args }) => {
-        const { agentId, slug, newInstance } = parseArgs(attachArgs, args)
+        const { agentId, slug: asked, newInstance } = parseArgs(attachArgs, args)
+        const slug = await currentServiceSlug(asked)
         const [, manifest] = await Promise.all([resolveAgentTarget(agentId, 'apps.connect', actor), loadWorkspaceManifest(slug, workspaceId)])
-        if (!manifest || manifest.slug !== slug) throw new Error(`Unknown app "${slug}". Use search_connectors to find the right slug.`)
+        if (!manifest || manifest.slug !== slug) throw new Error(`Unknown app "${asked}". Use search_connectors to find the right slug.`)
 
         const instance = (newInstance === true && (await allocateServiceInstance(agentId, manifest, actor))) || undefined
         const key = instance?.key ?? manifest.slug

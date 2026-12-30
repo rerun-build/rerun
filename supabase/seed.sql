@@ -820,7 +820,13 @@ insert into public.service_alternatives (service_slug, alternative_slug, probabi
 on conflict do nothing;
 
 -- The paid apps of Rerun Cloud come in with their migrations; they cannot run here.
-update public.services set enabled = false where slug in ('linkedin-pro', 'whatsapp-pro', 'slack-pro');
+update public.services set enabled = false where slug in ('linkedin-pro', 'whatsapp-pro');
+
+-- Slack and Telegram have a row of their own, where the coworker is a member of the team.
+update public.services set replaced_by = 'slack-pro' where slug = 'slack';
+update public.services set replaced_by = 'telegram-pro' where slug = 'telegram';
+update public.services set icon = (select icon from public.services where slug = 'slack') where slug = 'slack-pro' and icon is null;
+update public.services set icon = (select icon from public.services where slug = 'telegram') where slug = 'telegram-pro' and icon is null;
 
 -- Every file the app stores goes through the service role, so the buckets carry no policy.
 insert into storage.buckets (id, name, public) values

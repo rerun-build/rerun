@@ -5,7 +5,7 @@ import { bestEffort, FOREMAN_AGENT_ID, mcpPlaceholderNames, trimEndMatching, typ
 
 import { AccessDeniedError, signerIdOf, type Actor } from '@/app/api/_auth/access'
 import { assertPermissionOnAgent } from '@/app/api/_auth/permissions'
-import { appInfo } from '@/lib/apps/catalog'
+import { appInfo, appOfService } from '@/lib/apps/catalog'
 import { asksForSignIn } from '@/lib/mcp-oauth'
 import { APP_SLUGS, isAppSlug, type AppSlug } from '@/lib/apps/types'
 import { attachVaultItem, createVaultItem, deleteVaultItem, deleteVaultToken, getVaultItem, getVaultItemMcpStatuses, listVaultItems, moveAgentKeysToVault, patchVaultItem, putVaultItemHealth, updateVaultItemEnv } from '@/lib/engine/vault-client'
@@ -24,6 +24,7 @@ import { VAULT_METHOD_KINDS, compileIntoVault } from '@/lib/vault/install'
 import { vaultServerName } from '@/lib/vault/server-name'
 import { assertCanAdd, assertCanChangeItem, assertManagesCoworker, readItem, recordVaultAdded, requireManageShared, rethrowConflict, vaultContext } from './vault.service'
 import { catalogRows, type CatalogRow } from './catalog-rows.service'
+import { hiddenSlugsOf } from './service-editions.service'
 import { loadManifest, loadWorkspaceManifest, toAuthMethodSummaries } from './services.service'
 import { assertSignInConfigured } from './vault-sign-in.service'
 import { composioProjectOf } from '@/lib/composio/project'
@@ -174,15 +175,21 @@ function toVaultCatalogApps(rows: CatalogRow[], paidApps: Set<AppSlug>, edition:
     })
 }
 
-export async function vaultCatalog(workspaceId: number, query?: string): Promise<VaultCatalogApp[]> {
+// `connects`: the paid apps the caller has a screen for, all of them on the web. One it cannot connect
+// is left out, and the app it replaced is offered in its place.
+export async function vaultCatalog(workspaceId: number, { query, connects = () => true }: { query?: string; connects?: (app: AppSlug) => boolean } = {}): Promise<VaultCatalogApp[]> {
     const text = sanitizeIlike(query ?? '').toLowerCase()
-    const [rows, flags, edition, closed] = await Promise.all([catalogRows(), paidAppFlags(), workspaceEdition(workspaceId), closedCreditApps(workspaceId)])
-    const paidApps = APP_SLUGS.filter(slug => flags[slug])
-    const offered = closed.length ? rows.filter(row => !closed.includes(row.slug)) : rows
-    if (text) return toVaultCatalogApps(offered.filter(row => row.name.toLowerCase().includes(text) || row.slug.includes(text)), new Set(paidApps), edition)
+    const connectsService = (slug: string) => {
+        const app = appOfService(slug)
+        return !isAppSlug(app) || connects(app)
+    }
+    const [catalog, flags, hidden, edition] = await Promise.all([catalogRows(), paidAppFlags(), hiddenSlugsOf(workspaceId, replacement => !connectsService(replacement)), workspaceEdition(workspaceId)])
+    const rows = catalog.filter(row => !hidden.includes(row.slug))
+    const paidApps = APP_SLUGS.filter(slug => flags[slug] && connects(slug))
+    if (text) return toVaultCatalogApps(rows.filter(row => row.name.toLowerCase().includes(text) || row.slug.includes(text)), new Set(paidApps), edition)
     // Browsed without a query, the paid apps come first, ahead of the catalog by name.
     const pinned = new Set<string>(paidApps.map(slug => appInfo(slug).serviceSlug))
-    return toVaultCatalogApps([...offered.filter(row => pinned.has(row.slug)), ...offered.filter(row => !pinned.has(row.slug))], new Set(paidApps), edition)
+    return toVaultCatalogApps([...rows.filter(row => pinned.has(row.slug)), ...rows.filter(row => !pinned.has(row.slug))], new Set(paidApps), edition)
 }
 
 // The apps of the catalog sold per call on the Rerun credit (X), listed beside the paid apps. None

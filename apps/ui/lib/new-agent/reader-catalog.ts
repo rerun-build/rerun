@@ -1,3 +1,4 @@
+import { onlyServedInWorkspace } from '@/app/api/_services/service-editions.service'
 import { loadServiceCatalog, type CatalogEntry } from '@/lib/templates/catalog'
 import { createClient } from '@/supabase/server'
 
@@ -9,7 +10,7 @@ let cachedCatalog: { entries: CatalogEntry[]; at: number } | null = null
 
 export async function readerCatalog(): Promise<CatalogEntry[]> {
     if (cachedCatalog && Date.now() - cachedCatalog.at < CATALOG_TTL_MS) return cachedCatalog.entries
-    const entries = [...(await loadServiceCatalog(await createClient())).values()]
+    const entries = await onlyServedInWorkspace([...(await loadServiceCatalog(await createClient())).values()], undefined)
     if (entries.length > 0) cachedCatalog = { entries, at: Date.now() }
     return entries
 }

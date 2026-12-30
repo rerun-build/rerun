@@ -53,7 +53,8 @@ vi.mock('@/lib/services/registry', async importOriginal => ({
 }))
 vi.mock('@/lib/services/embed', () => ({ embedText: vi.fn(async () => null), toVectorLiteral: vi.fn() }))
 vi.mock('@/lib/services/rerank', () => ({ rerankRelevant: vi.fn() }))
-vi.mock('@rerun/cloud/apps', () => ({ isAppSlug: () => false }))
+vi.mock('@rerun/cloud/apps', () => ({ isAppSlug: (slug: string | null) => slug === 'linkedin' }))
+vi.mock('./service-editions.service', async importOriginal => ({ ...(await importOriginal<typeof import('./service-editions.service')>()), currentServiceSlug: async (slug: string) => slug }))
 // The Linear below stands for an app with several ways to connect, one of them a LinkedIn Pro account:
 // only a paid app's own service declares an `app` method, and the paid-apps rule asks which app it is.
 vi.mock('@/lib/apps/catalog', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/apps/catalog')>()), appOfService: (slug: string) => (slug === 'linear' ? 'linkedin' : null) }))
