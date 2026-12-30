@@ -1,0 +1,162 @@
+{
+    "settings": {
+        "fallbackName": "Pracovní prostor",
+        "adminOnly": "Nastavení pracovního prostoru může měnit jen správce",
+        "identity": "Identita",
+        "identityHint": "Jak se pracovní prostor zobrazuje členům, v nabídce a v e-mailech.",
+        "changeLogo": "Změnit logo",
+        "coworkers": "Kolegové",
+        "coworkersHint": "Z čeho každý kolega vychází, když pracuje sám, podle plánu nebo spouštěče.",
+        "language": "Jazyk",
+        "languageHint": "Jazyk, kterým kolegové píšou, když pracují sami.",
+        "timeZone": "Časové pásmo",
+        "timeZoneHint": "Jejich data a hodiny i u nových rutin. Každá rutina si může zvolit vlastní.",
+        "nameRequired": "Název je povinný",
+        "nameTooLong": "Nejvýše {max} znaků",
+        "uploadLogo": "Nahrát logo",
+        "name": "Název",
+        "namePlaceholder": "např. Acme s.r.o.",
+        "logoLink": "Logo z webu nebo odkazu",
+        "noLogoFound": "Na této adrese žádné logo není",
+        "showLess": "Zobrazit méně",
+        "showAll": "Zobrazit všech {count}",
+        "illustrationOption": "Ilustrace {number}",
+        "delete": {
+            "section": "Smazání pracovního prostoru",
+            "title": "Smazat tento pracovní prostor",
+            "consequence": "Jeho kolegové, Brain i stroj navždy zmizí. Tvůj účet a ostatní pracovní prostory zůstanou.",
+            "button": "Smazat pracovní prostor",
+            "openBilling": "Otevřít fakturaci",
+            "blocked": {
+                "organization": "Tento pracovní prostor spravuje tvá organizace.",
+                "member": "Smazat ho může jen správce tohoto pracovního prostoru.",
+                "only": "Jediný pracovní prostor. Smaž raději účet.",
+                "renews": "Předplatné se stále obnovuje. Nejdřív ho zruš.",
+                "busy": "Některý kolega ještě běží. Zkus to, až skončí."
+            }
+        },
+        "coworkerDomain": {
+            "next": "Další",
+            "done": "Hotovo",
+            "wizard": {
+                "domainTitle": "Tvoje doména",
+                "domainDescription": "Doména, kterou vlastníš.",
+                "recordsTitle": "Záznamy DNS",
+                "recordsDescription": "Přidej je tam, kde máš doménu koupenou.",
+                "liveTitle": "Kolegové se přestěhovali"
+            },
+            "invalid": "Zadej doménu, třeba acme.com",
+            "domainSection": "Doména",
+            "coworkersSection": "Kolegové",
+            "status": {
+                "pending": "Čeká na DNS",
+                "error": "Kontrola selhala",
+                "verified": "Ověřeno"
+            }
+        }
+    },
+    "access": {
+        "paused": "Nejdřív si předplať a obnov pracovní prostor",
+        "restoring": "Dostupné po obnovení pracovního prostoru",
+        "paymentFailed": "Nejdřív uprav platbu a obnov pracovní prostor",
+        "adminsOnly": "Jen pro správce",
+        "pausedUntil": "Pozastaveno do {date}"
+    },
+    "aiData": {
+        "managed": "Určuje {organization}",
+        "saved": "Uloženo",
+        "replays": {
+            "title": "Nahrávání obrazovky",
+            "hint": "Relace se nahrávají, aby šlo opravit chyby, na které narazíš. Otevřené stránky a chyby se posílají i při vypnutí.",
+            "label": "Nahrávat obrazovku",
+            "description": "Záznam obrazovky se skrytým psaným textem, pro všechny v tomto pracovním prostoru.",
+            "setBy": "Vypnuto organizací {organization}"
+        },
+        "lock": {
+            "member": "Tato nastavení vidíš, mění je správce.",
+            "managed": "Modely a funkce pracovních prostorů vybírá organizace."
+        },
+        "machine": {
+            "title": "Tvůj stroj",
+            "hint": "Kde jsou uložené soubory kolegů, Brain a sdílená databáze.",
+            "where": "{city} · tam je {time}"
+        },
+        "route": {
+            "title": "Modely za kredity {brand}",
+            "hint": "Volání AI placená kredity {brand} jdou jen přes poskytovatele z tohoto regionu.",
+            "options": {
+                "global": {
+                    "title": "Kdekoli na světě",
+                    "summary": "Všichni poskytovatelé, všechny modely."
+                },
+                "eu": {
+                    "title": "Jen v Evropě",
+                    "summary": "Poskytovatelé z Evropské unie."
+                },
+                "us": {
+                    "title": "Jen v USA",
+                    "summary": "Poskytovatelé z USA."
+                }
+            },
+            "confirm": {
+                "title": "{region, select, eu {Přepnout na Evropu? Tohle se změní.} other {Přepnout na USA? Tohle se změní.}}",
+                "helpersOff": "Tyto funkce se vypnou: běží přes model provozovaný mimo Evropu.",
+                "coworkersStop": "{count, plural, one {Tento kolega se zastaví, dokud mu nedáš jiný model:} few {Tito kolegové se zastaví, dokud jim nedáš jiný model:} many {Tito kolegové se zastaví, dokud jim nedáš jiný model:} other {Tito kolegové se zastaví, dokud jim nedáš jiný model:}}",
+                "cta": "{region, select, eu {Přepnout na Evropu} other {Přepnout na USA}}"
+            },
+            "coworkerModel": "{name} ({model})",
+            "titleNoCredits": "Modely {brand}",
+            "hintNoCredits": "Volání AI na těchto modelech jdou jen přes poskytovatele z tohoto regionu."
+        },
+        "region": {
+            "title": "Region",
+            "options": {
+                "global": {
+                    "label": "Kdekoli",
+                    "summary": "Všechny modely"
+                },
+                "eu": {
+                    "label": "Evropa",
+                    "summary": "Jen poskytovatelé z EU"
+                },
+                "us": {
+                    "label": "USA",
+                    "summary": "Jen poskytovatelé z USA"
+                }
+            },
+            "missing": "{count, plural, one {# kolega používá} few {# kolegové používají} many {# kolegy používá} other {# kolegů používá}} model, který {region, select, eu {Evropa} other {USA}} nenabízí"
+        },
+        "helpers": {
+            "offInEurope": "V Evropě nedostupné",
+            "uses": {
+                "screen": {
+                    "label": "Ochrana před injekcí",
+                    "hint": "Kontroluje weby a odpovědi aplikací"
+                },
+                "routing": {
+                    "label": "Chytré směrování",
+                    "hint": "Vybere model pro každý nový chat"
+                },
+                "checkins": {
+                    "label": "Kontroly Chief of Staff",
+                    "hint": "Rozhoduje, kdy se ozve"
+                },
+                "industry": {
+                    "label": "Rozpoznání oboru",
+                    "hint": "Při nastavení si přečte tvou firmu"
+                },
+                "ideas": {
+                    "label": "Návrhy kolegů",
+                    "hint": "Řadí kolegy, které navrhujeme"
+                }
+            },
+            "screenOff": "Kolegové čtou cizí obsah bez kontroly",
+            "title": "Funkce",
+            "hint": "Vypni, co nemá číst tvá data."
+        },
+        "workspacesMayChange": {
+            "label": "Prostory to můžou měnit",
+            "hint": "Jinak to nastavuješ jen ty"
+        }
+    }
+}

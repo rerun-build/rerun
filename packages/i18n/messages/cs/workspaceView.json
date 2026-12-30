@@ -1,0 +1,127 @@
+{
+    "switch": {
+        "label": "Zobrazení",
+        "board": "Nástěnka",
+        "simple": "Klasické"
+    },
+    "list": {
+        "label": "Kolegové",
+        "search": "Hledat",
+        "templates": "Šablony",
+        "fromTemplate": "Ze šablony",
+        "empty": "Zatím žádní kolegové",
+        "newBox": "Nový Box",
+        "emptyBox": "Žádní kolegové",
+        "boxMore": "Akce pro {name}",
+        "boxWaiting": "{count, plural, one {# kolega čeká na tebe} few {# kolegové čekají na tebe} many {# kolegy čeká na tebe} other {# kolegů čeká na tebe}}"
+    },
+    "conversations": {
+        "label": "Konverzace",
+        "filter": "Filtr",
+        "routines": "Rutiny",
+        "empty": "Zatím žádné konverzace",
+        "general": "Obecné",
+        "loadFailed": "Konverzace se nepodařilo načíst",
+        "retry": "Zkusit znovu"
+    },
+    "tile": {
+        "more": "Další akce pro {name}",
+        "mute": "Ztlumit {name}",
+        "muted": "{name}: ztlumeno.",
+        "unfollow": "Přestat sledovat naplánované úkoly",
+        "unfollowed": "{name}: naplánované úkoly už nesleduješ.",
+        "undo": "Vrátit zpět",
+        "newConversation": "Nová konverzace",
+        "card": "Karta kolegy",
+        "pin": "Připnout nahoru",
+        "unpin": "Odepnout",
+        "clearError": "Vymazat chybu"
+    },
+    "chat": {
+        "allConversations": "Všechny konverzace",
+        "pick": "Vyber kolegu vlevo.",
+        "cardToggle": "{open, select, yes {Zavřít kartu: {name}} other {Otevřít kartu: {name}}}"
+    },
+    "line": {
+        "paused": "Pozastaveno",
+        "waiting": "Čeká na tebe",
+        "error": "Něco se pokazilo",
+        "working": "Pracuje",
+        "workingOn": "Pracuje · {detail}",
+        "asleep": "Spí",
+        "asleepAbout": "Spí · {about}",
+        "you": "Ty: {message}"
+    },
+    "state": {
+        "waiting": "Jsi na řadě",
+        "doneCount": "Hotovo <number>{count}</number>",
+        "error": "Chyba"
+    },
+    "foreman": {
+        "name": "{named, select, yes {{name}} other {Chief of Staff}}",
+        "line": "Zeptej se na cokoli",
+        "card": "{named, select, yes {Karta: {name}} other {Karta Chief of Staff}}",
+        "rename": "Pojmenuj svého Chief of Staff"
+    },
+    "details": {
+        "label": "Karta: {name}"
+    },
+    "phone": {
+        "pinned": "Připnuté",
+        "recent": "Nedávné",
+        "byBox": "Podle Box",
+        "section": "{label}, {count}"
+    },
+    "checkins": {
+        "title": "Kontroly",
+        "toggle": "Kontrolovat sám od sebe",
+        "next": "Další pohled {when}",
+        "waiting": "Čeká, až někdo napíše jako první",
+        "off": "Vypnuto",
+        "unavailable": "Na tomto serveru vypnuto",
+        "switchedOff": "Nejdřív zapni kontroly",
+        "recent": "Nedávné",
+        "runNow": "Zkontrolovat teď",
+        "started": "Probíhá kontrola. Ozve se ti, jen když bude co říct.",
+        "empty": "Zatím žádný check-in",
+        "clear": "Vymazat",
+        "clearTitle": "Vymazat nedávné check-iny?",
+        "clearDescription": "Zmizí z tohoto seznamu a další check-iny už nebudou vědět, co ti tyto sdělily. Jejich konverzace v Obecné zůstanou.",
+        "nothingToClear": "Není co vymazat",
+        "clearUnsupported": "Aktualizuj stroj, ať jde vymazat",
+        "cleared": "Check-iny vymazány",
+        "reasons": {
+            "pulse": "Denní kontrola, nic k hlášení",
+            "promise": "Slíbený návrat, nic nového",
+            "manual": "Kontrola proběhla, nic k hlášení"
+        },
+        "failed": "Check-in se nedokončil",
+        "running": "Probíhá check-in",
+        "stopped": "Check-in zastaven"
+    },
+    "glance": {
+        "kind": {
+            "question": "Otázka",
+            "approval": "Schválení",
+            "connector": "Aplikace k připojení",
+            "headsUp": "Upozornění",
+            "error": "Chyba",
+            "mention": "Zmínka",
+            "done": "Dokončeno",
+            "waiting": "Čeká na tebe"
+        },
+        "action": {
+            "approve": "Schválit",
+            "decline": "Zamítnout",
+            "markRead": "Označit jako přečtené"
+        },
+        "openChat": "Otevřít chat",
+        "working": "Pracuje · {detail}",
+        "last": "Naposledy · {detail}",
+        "asleep": "Spí",
+        "paused": "Pozastaveno",
+        "nothing": "Nic na tebe nečeká",
+        "replyTo": "Odpovědět: {name}…",
+        "send": "Odeslat"
+    }
+}

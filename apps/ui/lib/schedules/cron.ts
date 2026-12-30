@@ -4,6 +4,7 @@ import { Cron } from 'croner'
 import cronstrue from 'cronstrue'
 import 'cronstrue/locales/ar'
 import 'cronstrue/locales/bg'
+import 'cronstrue/locales/cs'
 import 'cronstrue/locales/de'
 import 'cronstrue/locales/es'
 import 'cronstrue/locales/fr'
@@ -34,7 +35,7 @@ export type ScheduleCopy = (
 ) => string
 
 // Only the packs' languages are loaded: cronstrue/i18n would ship its 30 others to the browser.
-const CRONSTRUE_LOCALES: Record<string, string> = { fr: 'fr', es: 'es', pt: 'pt_BR', de: 'de', tr: 'tr', ar: 'ar', zh: 'zh_CN', 'zh-TW': 'zh_TW', he: 'he', ko: 'ko', ro: 'ro', uk: 'uk', nl: 'nl', vi: 'vi', ja: 'ja', it: 'it', ru: 'ru', bg: 'bg', sr: 'sr', mk: 'mk' }
+const CRONSTRUE_LOCALES: Record<string, string> = { fr: 'fr', es: 'es', pt: 'pt_BR', de: 'de', tr: 'tr', ar: 'ar', zh: 'zh_CN', 'zh-TW': 'zh_TW', he: 'he', ko: 'ko', ro: 'ro', uk: 'uk', nl: 'nl', vi: 'vi', ja: 'ja', it: 'it', ru: 'ru', bg: 'bg', sr: 'sr', mk: 'mk', cs: 'cs' }
 
 cronstrue.locales.sr = serbianCyrillic
 cronstrue.locales.mk = cronstrueMacedonian

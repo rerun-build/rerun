@@ -1,0 +1,240 @@
+{
+    "appAccount": {
+        "addAccount": "Přidat účet",
+        "connectTitle": "Připojit účet {provider}",
+        "connectHint": "Připojí se jednou pro celý prostor, pak s ním může pracovat každý kolega.",
+        "connect": "Připojit {provider}",
+        "actsAs": "Jedná jako",
+        "accountName": "Účet {provider}",
+        "selected": "Tento kolega jedná pod tímto účtem",
+        "lastAccount": "Poslední účet kolegy odebereš odinstalováním aplikace {app}",
+        "appAccount": "Účet {app}",
+        "needsAttention": "Vyžaduje pozornost v {app}",
+        "wakeWhen": "Probudit kolegu, když",
+        "wakeWhenAccount": "Probudit kolegu z účtu {account}, když",
+        "done": "Hotovo",
+        "timing": {
+            "rightAway": "Hned",
+            "everyFewHours": "Kontrola každých pár hodin"
+        },
+        "unavailable": "{app} v tomto prostoru zatím není k dispozici.",
+        "wakeEvents": {
+            "message_received": "Přijde zpráva",
+            "accepted_invitation": "Někdo přijme pozvánku",
+            "invitation_received": "Přijde pozvánka"
+        },
+        "slackOwnApp": "Ve Slack je kolega samostatná aplikace pod svým jménem.",
+        "slackOpen": "Nastavit Slack",
+        "telegramOwnApp": "V Telegram je kolega samostatný bot pod svým jménem.",
+        "telegramOpen": "Nastavit Telegram"
+    },
+    "authMethod": {
+        "label": {
+            "oauth": "Přihlášení",
+            "key": "Klíč API",
+            "stdio": "Lokální",
+            "app": "Účet prostoru",
+            "other": "Připojit"
+        },
+        "description": {
+            "oauth": "Přihlas se přes zabezpečené okno.",
+            "key": "Vlož klíč API ze služby.",
+            "stdio": "Běží lokálně na tvém engine.",
+            "app": "Vyber účet připojený k prostoru.",
+            "other": "Bez přihlašovacích údajů."
+        }
+    },
+    "connect": {
+        "authorizationFailed": "Autorizace selhala",
+        "startFailed": "Připojení se nepodařilo spustit",
+        "startOAuthFailed": "OAuth se nepodařilo spustit",
+        "connectedAs": "Připojeno jako {account}",
+        "connected": "Připojeno",
+        "retry": "Zkusit znovu",
+        "secureTitle": "Zabezpečené připojení",
+        "secureBody": "O toto připojení se stará jeden z našich důvěryhodných partnerů.",
+        "waiting": "Čeká se na autorizaci…",
+        "connect": "Připojit"
+    },
+    "credentialGuide": {
+        "title": "Kde najít {label}"
+    },
+    "customMcp": {
+        "custom": "Vlastní",
+        "connect": "Připojit",
+        "edit": "Upravit {name}",
+        "remove": "Odebrat {name}",
+        "removeTitle": "Odebrat {name}?",
+        "removeDescription": "Kolega přijde o všechny nástroje tohoto serveru a jeho přihlášení se smaže.",
+        "removeConfirm": "Odebrat",
+        "status": {
+            "connected": "Připojeno · {count, plural, one {# nástroj} few {# nástroje} many {# nástroje} other {# nástrojů}}",
+            "needsAuth": "Nutné přihlášení",
+            "unreachable": "Nedostupný",
+            "noAnswer": "Server neodpověděl."
+        }
+    },
+    "requestApp": {
+        "required": "Popiš, jakou aplikaci potřebuješ",
+        "sent": "Žádost odeslána. Díky, podíváme se na to.",
+        "title": "Požádat o aplikaci",
+        "description": "Napiš, kterou aplikaci potřebuješ a jak ji chceš používat. Zbytek je na nás.",
+        "placeholder": "Popiš aplikaci, kterou potřebuješ…",
+        "cancel": "Zrušit",
+        "send": "Odeslat žádost"
+    },
+    "alternatives": {
+        "label": "Funguje i s"
+    },
+    "configForm": {
+        "configured": "{name} nastaveno",
+        "connectTitle": "Připojit {name}",
+        "signInOAuth": "Přihlas se do aplikace {name}, ať ji agent může používat.",
+        "signInManaged": "Přihlas se přes {name}, ať ji agent může používat. {brand} se o připojení postará.",
+        "setUp": "Nastavit {name}",
+        "authentication": "Ověření",
+        "backToMethods": "Zpět na metody",
+        "connecting": "Připojování…",
+        "connect": "Připojit",
+        "installing": "Instaluje se…",
+        "chooseAccount": "Vyber účet",
+        "install": "Nainstalovat",
+        "noTarget": "Služba vyžaduje přihlášení, ale nevrátila cíl připojení.",
+        "missingFields": "Některá povinná pole ještě chybí."
+    },
+    "fields": {
+        "selectPlaceholder": "Vyber…",
+        "chooseFile": "nebo vyber soubor",
+        "dropFile": "Přetáhni soubor a pole se vyplní",
+        "fileTooLarge": "Na přihlašovací údaje je soubor moc velký."
+    },
+    "installed": {
+        "title": "{name}: nainstalováno",
+        "nextTurn": "Od dalšího kroku k dispozici: {tools}"
+    },
+    "list": {
+        "addAccount": "Přidat účet",
+        "needsSignIn": "Chybí přihlášení",
+        "needsSetup": "Chybí nastavení",
+        "add": "Přidat"
+    },
+    "suggestion": {
+        "loading": "Načítají se navržené aplikace…",
+        "loadFailed": "{name} se nepodařilo načíst.",
+        "notFoundSkipped": "V katalogu chybí, přeskočeno.",
+        "notNow": "Teď ne",
+        "unreachable": "Z tohoto chatu se ke kolegovi nedostaneš.",
+        "connect": "Připojit",
+        "cancel": "Zrušit",
+        "connected": "{name}: připojeno",
+        "reconnect": "Znovu připojit",
+        "notFound": "V katalogu nenalezeno.",
+        "skipped": "Přeskočeno.",
+        "skip": "Přeskočit",
+        "finish": "Dokončit",
+        "nextApp": "Další aplikace",
+        "fromVault": "Už je ve Vault",
+        "useAccount": "Použít {label}",
+        "connectNew": "Nový účet",
+        "otherAccountHint": "Nejdřív se v prohlížeči odhlas z {name}, nebo si vyber jiný účet, až se {name} zeptá.",
+        "computer": {
+            "divider": "Nebo zdarma",
+            "or": "Nebo",
+            "use": "Použít {site} na počítači",
+            "chosenTitle": "Na počítači, v {site}",
+            "chosenHint": "Otevřu to a přihlášení nechám na tobě."
+        }
+    },
+    "signInPopup": {
+        "title": "Připojení: {brand} a {name}",
+        "opening": "Otevírá se…",
+        "connectedTitle": "{name}: připojeno",
+        "failedTitle": "{name}: nepřipojeno",
+        "connectedUnnamed": "Připojeno",
+        "failedUnnamed": "Nepřipojeno",
+        "close": "Zavřít"
+    },
+    "categories": {
+        "payments": "Platby",
+        "ecommerce": "E-commerce",
+        "crm": "CRM",
+        "marketing": "Marketing",
+        "seo": "SEO",
+        "analytics": "Analytika",
+        "dev": "Vývojáři",
+        "productivity": "Produktivita",
+        "other": "Ostatní"
+    },
+    "connectionTest": {
+        "title": {
+            "testing": "Testuje se",
+            "success": "Prošlo",
+            "danger": "Selhalo",
+            "warning": "Bez odpovědi"
+        },
+        "step": {
+            "key": "Klíč",
+            "server": "Server",
+            "tools": "Nástroje"
+        },
+        "running": {
+            "key": "Ověřuje se klíč…",
+            "server": "Kontaktuje se server…",
+            "tools": "Načítají se nástroje…"
+        },
+        "value": {
+            "key": "Celý klíč"
+        },
+        "problem": {
+            "masked": {
+                "title": "Klíč vypadá zakrytě.",
+                "detail": "Zkopíruj celý klíč z {name}."
+            },
+            "rejected": {
+                "title": "{name} tento klíč odmítá.",
+                "detail": "Zkontroluj, že jde o správný klíč."
+            },
+            "forbidden": {
+                "title": "Chybí oprávnění.",
+                "detail": "Tento klíč nemůže číst tvůj účet {name}."
+            },
+            "unreachable": {
+                "title": "Server je nedostupný.",
+                "detail": "Na adrese {host} nic neodpovídá."
+            },
+            "blocked": {
+                "title": "{name} blokuje {brand}.",
+                "detail": "Ochrana proti botům odmítá servery {brand}. Požádej vlastníka, ať je pustí, nebo ho spusť z propojeného počítače."
+            },
+            "outage": {
+                "title": "{name} neodpovídá.",
+                "detail": "Klíč zůstal uložený. Zkus to za minutu."
+            },
+            "failed": {
+                "title": "{name}: test neprošel.",
+                "detail": "{reason}"
+            }
+        },
+        "passed": "Test připojení prošel.",
+        "connected": "{name}: připojeno",
+        "tools": "{count, plural, one {# nástroj} few {# nástroje} many {# nástroje} other {# nástrojů}}",
+        "badge": {
+            "testing": "Testuje se",
+            "connected": "Připojeno",
+            "notTested": "Neotestováno",
+            "notConnected": "Nepřipojeno"
+        },
+        "close": "Zavřít",
+        "tryAgain": "Zkusit znovu"
+    },
+    "thirdParty": {
+        "filter": "Filtr",
+        "direct": "Přímé",
+        "premium": "Premium",
+        "through": "Vede přes {name}",
+        "directHint": "Bez třetí strany",
+        "premiumHint": "Placené aplikace jako LinkedIn Pro nebo X",
+        "hiddenByFilter": "{count, plural, one {# aplikaci skrývá filtr} few {# aplikace skrývá filtr} many {# aplikace skrývá filtr} other {# aplikací skrývá filtr}}",
+        "clearFilters": "Zrušit filtry"
+    }
+}

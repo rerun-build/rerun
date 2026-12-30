@@ -1,0 +1,570 @@
+{
+    "close": "Zavřít",
+    "chat": {
+        "actionApproval": {
+            "title": "Vyžaduje schválení",
+            "decline": "Teď ne",
+            "explain": "Vysvětlit",
+            "approve": "Schválit",
+            "approved": "Schváleno",
+            "waitingFor": "Čeká na {name}",
+            "onlyApprover": "Odpovědět může jen {name}"
+        },
+        "alert": {
+            "title": "Oznámení",
+            "markAsRead": "Označit jako přečtené",
+            "heldTitle": "Zpráva pozdržena",
+            "heldMessage": "Tato zpráva vypadá jako podstrčené příkazy pro kolegu, proto se nespustila. Přečti si ji výše a spusť ji, jen když věříš odesílateli.",
+            "runAnyway": "Přesto spustit"
+        },
+        "approval": {
+            "title": "Potřeba schválení: {label}",
+            "responded": "Odpověď: <b>{choice}</b>",
+            "choices": {
+                "once": "Povolit jednou",
+                "session": "Pro tuto relaci",
+                "always": "Vždy",
+                "deny": "Zamítnout"
+            }
+        },
+        "decline": {
+            "placeholder": "Proč ne? (nepovinné)",
+            "back": "Zpět",
+            "confirm": "Potvrdit"
+        },
+        "question": {
+            "typeAnswer": "Napiš odpověď…",
+            "somethingElse": "Něco jiného",
+            "attachFiles": "Přiložit soubory",
+            "dropFiles": "Přetáhni sem soubory a přiloží se",
+            "record": "Odpovědět hlasem",
+            "useRecording": "Použít nahrávku",
+            "discardRecording": "Zahodit nahrávku",
+            "selectAll": "Vyber všechny platné možnosti",
+            "dismiss": "Skrýt otázky",
+            "skip": "Přeskočit",
+            "submit": "Odeslat odpovědi",
+            "next": "Další otázka"
+        },
+        "reasoning": {
+            "thinking": "Přemýšlí...",
+            "thoughtFor": "Přemýšlení: {duration}",
+            "thought": "Promyšleno"
+        },
+        "secret": {
+            "saveFailed": "Přihlašovací údaje se nepodařilo uložit",
+            "titleOne": "Potřeba přihlašovací údaj",
+            "titleMany": "Potřeba přihlašovací údaje",
+            "dismiss": "Skrýt žádost o údaje",
+            "storedAs": "Uloženo jako {key}",
+            "replacePlaceholder": "Už uloženo. Zadáním hodnoty ji nahradíš",
+            "placeholder": "Vlož hodnotu",
+            "whereToFind": "Kde ji najít",
+            "storageNote": "Ukládá se na tvém engine jako proměnná kolegy. Modelu se nikdy neposílá.",
+            "vaultNote": "Uloženo ve Vault tvého pracovního prostoru. Modelu se nikdy neposílá.",
+            "skip": "Přeskočit",
+            "saving": "Ukládání…",
+            "save": "Uložit"
+        },
+        "skillProposal": {
+            "remembering": "Ukládá se do paměti",
+            "remembered": "Uloženo do paměti",
+            "failed": "Nepodařilo se zapamatovat",
+            "retry": "Zkusit znovu",
+            "dismiss": "Skrýt",
+            "notRemembered": "Neuloženo do paměti",
+            "remember": "Zapamatovat",
+            "no": "Ne",
+            "view": "Zobrazit",
+            "hideDetails": "Skrýt podrobnosti",
+            "showDetails": "Zobrazit podrobnosti"
+        },
+        "steps": {
+            "previous": "Předchozí krok",
+            "next": "Další krok",
+            "goTo": "Přejít na krok {step}"
+        },
+        "table": {
+            "boxDatabase": "Databáze Box",
+            "coworkerDatabase": "Databáze kolegy",
+            "rows": "{count, plural, one {# řádek} few {# řádky} many {# řádku} other {# řádků}}",
+            "columnsHidden": "některé sloupce jsou skryté",
+            "groupedBy": "podle {column}",
+            "open": "Otevřít databázi",
+            "empty": "Zatím žádné řádky.",
+            "more": "+ {count} navíc",
+            "rating": "{value} z 5"
+        },
+        "routineOffer": {
+            "title": "{name}: první práce hotová",
+            "text": "Chceš to mít hotové každé ráno bez žádání? Jedním klikem z toho uděláš rutinu.",
+            "accept": "Ano, každé ráno",
+            "notNow": "Teď ne",
+            "created": "Rutina vytvořena: každé ráno v 8",
+            "view": "Zobrazit"
+        }
+    },
+    "canvas": {
+        "zoomIn": "Přiblížit",
+        "zoomOut": "Oddálit",
+        "recenter": "Vycentrovat",
+        "recenterView": "Vycentrovat zobrazení"
+    },
+    "consent": {
+        "rejectAll": "Odmítnout vše",
+        "acceptAll": "Přijmout vše",
+        "region": "Souhlas s cookies",
+        "title": "Cookies",
+        "short": "Používáme {ads, select, true {analytické a reklamní cookies} other {analytické cookies}}. <policy>Zásady cookies</policy>",
+        "long": "{ads, select, true {Analytické a reklamní cookies nám pomáhají pochopit, jak se {brand} používá, a měřit naše reklamy.} other {Analytické cookies nám pomáhají pochopit, jak se {brand} používá.}} Cookies nutné k přihlášení, chatu podpory a zapamatování předvoleb jsou vždy zapnuté. <policy>Zásady cookies</policy>"
+    },
+    "experts": {
+        "wizard": {
+            "steps": {
+                "identity": {
+                    "title": "Tvoje identita",
+                    "description": "Tvoje fotka, banner, jméno a styl práce."
+                },
+                "about": {
+                    "title": "O tobě",
+                    "description": "Kde působíš a co děláš."
+                },
+                "pricing": {
+                    "title": "Sazby a dostupnost",
+                    "description": "Tvoje dostupnost a představa o sazbách."
+                },
+                "expertise": {
+                    "title": "Tvoje odbornost",
+                    "description": "Dovednosti a jazyky, se kterými pracuješ. Nepovinné."
+                },
+                "links": {
+                    "title": "Odkazy a zveřejnění",
+                    "description": "Přidej odkazy a zveřejni profil."
+                }
+            },
+            "name": "Jméno",
+            "namePlaceholder": "např. Mira Labs",
+            "email": "E-mail",
+            "emailHelper": "Soukromý. Vidí ho jen tým Rerun.",
+            "type": "Typ",
+            "location": "Místo",
+            "locationPlaceholder": "např. Paris",
+            "bio": "Bio",
+            "bioPlaceholder": "Co vytváříš a komu pomáháš.",
+            "availability": "Dostupnost",
+            "budget": "Rozpočet",
+            "budgetPlaceholder": "Vyber rozmezí",
+            "skills": "Dovednosti",
+            "skillsPlaceholder": "Vyber dovednosti",
+            "languages": "Jazyky",
+            "languagesPlaceholder": "Vyber jazyky",
+            "website": "Web",
+            "back": "Zpět",
+            "continue": "Pokračovat"
+        },
+        "types": {
+            "studio": {
+                "title": "Studio",
+                "description": "Agentura nebo tým, který tvoří pro klienty"
+            },
+            "freelancer": {
+                "title": "Freelancer",
+                "description": "Nezávislý tvůrce, který pracuje sám"
+            },
+            "expert": {
+                "title": "Expert",
+                "description": "Specialista, který radí a vede"
+            }
+        },
+        "availability": {
+            "tooltip": "{label}: {hint}",
+            "available": {
+                "label": "K dispozici",
+                "hint": "Teď bere nové zakázky"
+            },
+            "soon": {
+                "label": "Brzy k dispozici",
+                "hint": "Za chvíli se uvolní"
+            },
+            "unavailable": {
+                "label": "Není k dispozici",
+                "hint": "Zatím plně obsazeno"
+            }
+        },
+        "validation": {
+            "nameRequired": "Jméno je povinné",
+            "nameTooLong": "Jméno je moc dlouhé",
+            "nameInvalid": "Jméno nesmí obsahovat < ani >",
+            "emailRequired": "E-mail je povinný",
+            "emailInvalid": "Neplatný e-mail",
+            "bioTooLong": "Bio je moc dlouhé",
+            "budgetInvalid": "Neplatný rozpočet",
+            "skillInvalid": "Neplatná dovednost",
+            "languageInvalid": "Neplatný jazyk"
+        },
+        "images": {
+            "title": "Fotka a banner",
+            "drop": "Pusť",
+            "dropBanner": "Přetáhni sem banner",
+            "dropPhoto": "Přetáhni sem fotku",
+            "upload": "Nahrát",
+            "uploading": "Nahrávání…",
+            "changeBanner": "Změnit banner",
+            "uploadPhoto": "Nahrát fotku",
+            "remove": "Odebrat",
+            "notAnImage": "Vyber soubor s obrázkem."
+        },
+        "card": {
+            "location": "Místo",
+            "status": "Stav",
+            "links": "Odkazy",
+            "namePlaceholder": "Tvoje jméno",
+            "rolePlaceholder": "Expert Rerun"
+        },
+        "preview": {
+            "hire": "Najmout"
+        },
+        "skills": {
+            "agentDesign": "Návrh agentů",
+            "workflowAutomation": "Automatizace procesů",
+            "ragKnowledgeBases": "RAG a znalostní báze",
+            "integrationsApis": "Integrace a API",
+            "mcpServers": "Servery MCP",
+            "promptEngineering": "Prompt engineering",
+            "dataPipelines": "Datové pipeline",
+            "chatbotsSupport": "Chatboti a podpora",
+            "voiceAgents": "Hlasoví agenti",
+            "leadGenOutreach": "Získávání leadů a oslovování",
+            "crmAutomation": "Automatizace CRM",
+            "webScraping": "Web scraping",
+            "ecommerceAutomation": "Automatizace e-shopů",
+            "analyticsReporting": "Analytika a reporting",
+            "fineTuning": "Fine-tuning",
+            "noCodeAutomation": "Automatizace bez kódu"
+        }
+    },
+    "foreman": {
+        "orbLabel": "Zeptej se Chief of Staff",
+        "tabsLabel": "Chief of Staff",
+        "empty": {
+            "title": "Zeptej se na cokoli o svém pracovním prostoru",
+            "description": "Chief of Staff s tebou sestavuje a řídí tvoje kolegy"
+        },
+        "header": {
+            "closeChat": "Zavřít chat",
+            "resize": "Změnit velikost chatu"
+        },
+        "tabs": {
+            "assistant": "Zeptat se",
+            "tasks": "Úkoly",
+            "routines": "Rutiny",
+            "card": "Karta"
+        },
+        "periods": {
+            "running": "Běží",
+            "morning": "Dnes ráno",
+            "afternoon": "Dnes odpoledne",
+            "tonight": "Dnes večer",
+            "tomorrow": "Zítra",
+            "week": "Tento týden",
+            "later": "Později",
+            "paused": "Pozastaveno"
+        },
+        "routines": {
+            "setupFirst": "Nejdřív dokonči nastavení",
+            "pause": "Pozastavit: {name}",
+            "resume": "Obnovit: {name}",
+            "nameLabel": "Název rutiny",
+            "runningJustNow": "Běží · <1 min",
+            "runningMinutes": "Běží · {minutes} min",
+            "runningHours": "Běží · {hours} h",
+            "startsNow": "Začíná teď",
+            "startsInMinutes": "Začne za {minutes} min",
+            "startsInHours": "Začne za {hours} h"
+        },
+        "agentPicker": {
+            "openTab": "Otevřít {tab}: {name}"
+        }
+    },
+    "forms": {
+        "optional": "Nepovinné",
+        "hidePassword": "Skrýt heslo",
+        "showPassword": "Zobrazit heslo",
+        "select": "Vyber…",
+        "search": "Začni psát a hledej…",
+        "noResults": "Žádné výsledky",
+        "dropFile": "Přetáhni sem soubor",
+        "remove": "Odebrat {item}",
+        "colorPicker": {
+            "hex": "Barva v hex",
+            "wheel": "Odstín a sytost",
+            "wheelValue": "odstín {hue}°, sytost {saturation} %",
+            "lightness": "Světlost",
+            "open": "Vybrat barvu"
+        },
+        "combobox": {
+            "placeholder": "Vyber možnost",
+            "placeholderMultiple": "Vyber možnosti",
+            "search": "Hledat…",
+            "empty": "Žádné výsledky",
+            "selected": "Vybrané",
+            "remove": "Odebrat {option}",
+            "reorder": "Změnit pořadí: {option}"
+        },
+        "filter": {
+            "search": "Hledat: {label}…",
+            "empty": "Žádná shoda",
+            "clear": "Vymazat"
+        },
+        "createBar": {
+            "cancel": "Zrušit",
+            "missing": "Ještě chybí: {fields}",
+            "ready": "Připraveno k vytvoření"
+        },
+        "unsavedChanges": {
+            "unsaved": "Neuložené změny",
+            "discard": "Zahodit",
+            "save": "Uložit",
+            "saved": "Uloženo"
+        }
+    },
+    "primitives": {
+        "loading": "Načítání",
+        "scrollLeft": "Posunout doleva",
+        "scrollRight": "Posunout doprava",
+        "carousel": {
+            "previous": "{label}: předchozí",
+            "next": "{label}: další",
+            "goTo": "{label}: přejít na {index}"
+        },
+        "intelligence": "Inteligence: {tier, select, light {nízká} balanced {vyvážená} smart {chytrá} other {nejchytřejší}} ({power} z {max})",
+        "waveform": {
+            "live": "Živá zvuková vlna",
+            "processing": "Zpracování zvuku",
+            "idle": "Zvuková vlna v klidu"
+        },
+        "uploadProgress": "Průběh nahrávání"
+    },
+    "monitoring": {
+        "metrics": {
+            "count": "Počet",
+            "totalTokens": "Tokeny celkem",
+            "inputTokens": "Vstupní tokeny",
+            "outputTokens": "Výstupní tokeny",
+            "cachedInputTokens": "Tokeny z cache",
+            "reasoningTokens": "Tokeny uvažování",
+            "cost": "Cena",
+            "avgDurationMs": "Průměrná doba",
+            "errorCount": "Chyby",
+            "errorRate": "Míra chyb"
+        },
+        "live": "Živě",
+        "runStatus": {
+            "running": "Běží",
+            "done": "Hotovo",
+            "error": "Chyba",
+            "cancelled": "Zrušeno"
+        },
+        "runs": {
+            "emptyTitle": "Zatím žádné běhy",
+            "emptyDescription": "Tady se zaznamenává každý běh kolegy",
+            "steps": "{count, plural, one {# krok} few {# kroky} many {# kroku} other {# kroků}}",
+            "tokens": "Tokeny: {tokens}"
+        },
+        "agentStatus": {
+            "idle": "Nečinný",
+            "working": "Pracuje",
+            "error": "Chyba",
+            "waiting_human": "Čeká na člověka",
+            "offline": "Offline",
+            "empty": "Žádní kolegové k zobrazení."
+        },
+        "chart": {
+            "rowCount": {
+                "runs": "Běhy: {count}",
+                "runSteps": "Kroky běhů: {count}",
+                "toolCalls": "Volání nástrojů: {count}",
+                "sessions": "Relace: {count}"
+            },
+            "other": "Ostatní",
+            "loading": "Načítání...",
+            "noData": "V tomto období nejsou žádná data."
+        },
+        "usage": {
+            "input": "Vstup",
+            "output": "Výstup",
+            "cached": "Z mezipaměti",
+            "cost": "Cena",
+            "tokens": "Tokeny",
+            "totalCost": "Celková cena",
+            "totalTokens": "Tokeny celkem",
+            "runs": "{count, plural, one {# běh} few {# běhy} many {# běhu} other {# běhů}}",
+            "noUsage": "V tomto období žádné využití."
+        }
+    },
+    "inbox": {
+        "resize": "Změnit velikost oznámení",
+        "close": "Zavřít oznámení",
+        "preferences": "Předvolby",
+        "preferencesUnavailable": "Předvolby tu nejsou dostupné",
+        "markRead": "Označit jako přečtené",
+        "noUpdates": "Nic nového",
+        "pillLabel": "Oznámení: {summary}",
+        "pillLabelEmpty": "Oznámení: nic nového",
+        "needsYouRow": "Čeká na tebe",
+        "settled": "Vše vyřízeno",
+        "inPlace": "v {place}",
+        "recap": {
+            "open": "Zobrazit detaily"
+        },
+        "needsYouCount": "{count, plural, one {# čeká na tebe} few {# čekají na tebe} many {# čeká na tebe} other {# čeká na tebe}}",
+        "doneCount": "{count, plural, one {# hotovo} few {# hotové} many {# hotového} other {# hotových}}",
+        "needsYouRich": "{count, plural, one {<b>#</b> čeká na tebe} few {<b>#</b> čekají na tebe} many {<b>#</b> čeká na tebe} other {<b>#</b> čeká na tebe}}",
+        "doneRich": "{count, plural, one {<b>#</b> hotovo} few {<b>#</b> hotové} many {<b>#</b> hotového} other {<b>#</b> hotových}}",
+        "newUpdates": "{count, plural, one {<b>#</b> novinka} few {<b>#</b> novinky} many {<b>#</b> novinky} other {<b>#</b> novinek}}",
+        "sentences": {
+            "awaiting_question": "{agent} má na tebe otázku",
+            "awaiting_approval": "{agent} čeká na tvoje schválení",
+            "awaiting_connector": "{agent} potřebuje připojit aplikaci",
+            "waiting_human": "{agent} na tebe čeká",
+            "awaiting_ack": "{agent} tě na něco upozorňuje",
+            "error": "{agent} narazil na chybu",
+            "done": "{agent} dokončil běh"
+        }
+    },
+    "richText": {
+        "bold": "Tučné",
+        "italic": "Kurzíva",
+        "heading": "Nadpis",
+        "subheading": "Podnadpis",
+        "bulletList": "Odrážky",
+        "numberedList": "Číslovaný seznam",
+        "quote": "Citace",
+        "inlineCode": "Kód v textu",
+        "codeBlock": "Blok kódu",
+        "link": "Odkaz",
+        "linkPrompt": "URL odkazu"
+    },
+    "theme": {
+        "label": "Motiv",
+        "options": {
+            "system": "Systémový",
+            "light": "Světlý",
+            "dark": "Tmavý"
+        }
+    },
+    "newAgent": {
+        "create": "Vytvořit {name}",
+        "createCoworker": "Vytvořit kolegu",
+        "createShort": "Vytvořit",
+        "apps": "Aplikace",
+        "pickedApps": "Aplikace: {apps}",
+        "or": "Nebo",
+        "browseTemplates": "Projít šablony",
+        "job": {
+            "placeholder": "Popiš práci tak, jak ji zadáváš někomu z týmu.",
+            "label": "Co má tvůj nový kolega dělat?"
+        },
+        "name": {
+            "placeholder": "Pojmenuj kolegu",
+            "label": "Jméno kolegy"
+        },
+        "forYou": {
+            "heading": "Nebo začni s výběrem pro tebe",
+            "closeToIdea": "Blízko tvému nápadu",
+            "otherIdeas": "Další nápady"
+        },
+        "appsPicker": {
+            "search": "Hledat aplikace",
+            "all": "Vše",
+            "empty": "Žádná taková aplikace.",
+            "limit": "Na začátek nejvýš {max} aplikací. Další může kolega připojit později.",
+            "categories": {
+                "payments": "Platby",
+                "ecommerce": "E-commerce",
+                "crm": "CRM",
+                "marketing": "Marketing",
+                "seo": "SEO",
+                "analytics": "Analytika",
+                "dev": "Vývoj",
+                "productivity": "Produktivita",
+                "other": "Ostatní"
+            }
+        },
+        "schedule": {
+            "button": "Naplánovat",
+            "readFromDescription": "Podle tvého popisu",
+            "onASchedule": "Podle plánu",
+            "custom": "Vlastní",
+            "noSchedule": "Bez plánu",
+            "onDemand": "Jen na požádání",
+            "timeOfDay": "Čas",
+            "presets": {
+                "weekday": {
+                    "label": "Každý všední den v 9:00",
+                    "detail": "Pondělí až pátek"
+                },
+                "monday": {
+                    "label": "Každé pondělí v 9:00",
+                    "detail": "Jednou týdně"
+                }
+            },
+            "everyDay": "Každý den v {time}",
+            "everyWeekday": "Každý všední den v {time}",
+            "everyDays": "Každý týden, {days} v {time}"
+        }
+    },
+    "isoGrid": {
+        "board": "Nástěnka kolegů",
+        "addBlock": "Přidat blok na tuto stranu",
+        "status": {
+            "idle": "Nečinný",
+            "working": "Pracuje",
+            "error": "Chyba",
+            "offline": "Offline",
+            "waiting_human": "Čeká na tebe",
+            "disabled": "Neaktivní",
+            "paused": "Pozastaveno",
+            "restoring": "Obnovuje se"
+        },
+        "countdown": {
+            "seconds": "{count} s",
+            "minutes": "{count} min",
+            "hours": "{count} h",
+            "days": "{count} d"
+        },
+        "untitledBox": "Box bez názvu",
+        "boxAria": "Box: {name}",
+        "tileAria": "{name}, {state}{toHandle, plural, =0 {} one {, # k vyřízení} few {, # k vyřízení} many {, # k vyřízení} other {, # k vyřízení}}{results, plural, =0 {} one {, # nový výsledek} few {, # nové výsledky} many {, # nového výsledku} other {, # nových výsledků}}"
+    },
+    "templateStory": {
+        "states": {
+            "running": "Běží",
+            "approval": "Čeká na tebe",
+            "success": "Hotovo",
+            "done": "Hotovo"
+        },
+        "approve": "Schválit",
+        "edit": "Upravit"
+    },
+    "tour": {
+        "boxes": {
+            "marketing": "Marketing",
+            "sales": "Obchod",
+            "ops": "Provoz"
+        },
+        "roles": {
+            "headOfGrowth": "Vedoucí růstu",
+            "accountExecutive": "Obchodní zástupce",
+            "operationsSpecialist": "Specialista provozu"
+        }
+    },
+    "mobileApp": {
+        "installBanner": {
+            "region": "Stáhni si aplikaci {brand}",
+            "title": "{brand}",
+            "line": "V aplikaci je to lepší",
+            "install": "Získat"
+        }
+    }
+}

@@ -1,0 +1,1224 @@
+{
+    "account": {
+        "emailChangeNeedsCurrentAddress": "Tuto změnu je ještě potřeba potvrdit z tvé současné adresy.",
+        "emailUpdated": "E-mail aktualizován",
+        "phoneUpdated": "Telefonní číslo aktualizováno",
+        "connectFailed": "Nepodařilo se připojit {provider}. Zkus to znovu.",
+        "disconnectFailed": "Nepodařilo se odpojit {provider}. Zkus to znovu.",
+        "onlySignInMethod": "{provider} je jediný způsob přihlášení k tomuto účtu.",
+        "disconnected": "{provider} odpojen",
+        "changeEmail": "Změnit e-mail",
+        "addEmail": "Přidat e-mail",
+        "changePhone": "Změnit telefonní číslo",
+        "addPhone": "Přidat telefonní číslo",
+        "googleNeedsBrowser": "Otevři {brand} v prohlížeči a připoj Google."
+    },
+    "members": {
+        "title": "Členové",
+        "description": "Kdo je v pracovním prostoru a jakou má roli.",
+        "adminOnly": "Členy může spravovat jen správce",
+        "seatsFullOne": "Tvůj pracovní prostor je omezený na jedno místo.",
+        "seatsFull": "Tvůj pracovní prostor je omezený na {count, plural, one {# místo} few {# místa} many {# místa} other {# míst}}.",
+        "fallbackLabel": "Člen",
+        "removed": "Z pracovního prostoru odebráno: {name}",
+        "unknownUser": "Neznámý uživatel",
+        "lastAdmin": "Pracovní prostor potřebuje aspoň jednoho správce",
+        "you": "Ty",
+        "adminBadge": "Správce",
+        "manage": "Spravovat: {email}",
+        "remove": "Odebrat",
+        "removeConfirm": {
+            "title": "Odebrat {email}?",
+            "description": "Okamžitě ztratí přístup k tomuto pracovnímu prostoru a všemu v něm. Později můžeš pozvánku poslat znovu."
+        },
+        "revokeConfirm": {
+            "title": "Zrušit pozvánku pro {email}?",
+            "description": "Odkaz v pozvánce přestane fungovat. Novou můžeš poslat kdykoli.",
+            "confirm": "Zrušit pozvánku"
+        },
+        "invite": {
+            "assignLater": "přiřadit později",
+            "pending": "Čeká",
+            "revoke": "Zrušit pozvánku",
+            "linkHint": "Pošli tento odkaz na {email}. Funguje jen pro tuto adresu a jen jednou.",
+            "copyLink": "Zkopírovat odkaz pozvánky",
+            "emailLabel": "Pozvat e-mailem",
+            "emailPlaceholder": "kolega@{domain}",
+            "boxes": "Boxes",
+            "submit": "Pozvat",
+            "sent": "Pozvánka odeslána na {email}",
+            "role": "Role",
+            "bandTitle": "Pozvi svůj tým",
+            "bandDescription": "Každý dostane e-mail a vlastní odkaz. Ty vybereš roli a Boxes, ve kterých bude pracovat.",
+            "adminsOnly": "Zvát může jen správce",
+            "askAdmins": "Požádej: {admins}.",
+            "team": "{people, plural, one {# člověk} few {# lidé} many {# člověka} other {# lidí}}{pending, plural, =0 {} one { · # čeká} few { · # čekají} many { · # čeká} other { · # čeká}}"
+        },
+        "scope": {
+            "all": {
+                "label": "Všechny Boxes",
+                "description": "Každý Box otevřený pro pracovní prostor"
+            },
+            "assigned": {
+                "label": "Žádné, přiřadit později",
+                "description": "Jen Boxes, které přidělíš"
+            }
+        },
+        "boxes": {
+            "title": "Boxes: {person}",
+            "adminsSeeAll": "Správci mají přístup ke každému Box",
+            "sharedField": "Boxes sdílené s pracovním prostorem",
+            "sharedAll": "Používá každý Box otevřený všem",
+            "sharedAssigned": "Používá jen níže jmenované Boxes",
+            "limit": {
+                "title": "Omezit přístup na vybrané Boxes: {person}?",
+                "confirm": "Omezit"
+            },
+            "group": "Boxes",
+            "empty": "Zatím žádný Box",
+            "everyone": {
+                "label": "Všichni",
+                "description": "Může ho používat, Box je otevřený pro pracovní prostor"
+            },
+            "coworkers": "{count, plural, one {# kolega} few {# kolegové} many {# kolegy} other {# kolegů}}",
+            "coworkersRestricted": "{count, plural, one {# kolega} few {# kolegové} many {# kolegy} other {# kolegů}} · Jen vybraní lidé",
+            "accessTo": "Přístup k {box}",
+            "restrictBox": "Omezit tento Box",
+            "restrict": {
+                "title": "Omezit {box}?",
+                "description": "Přístup zůstane jen pro {person}, lidi už na něm uvedené a správce.",
+                "confirm": "Omezit"
+            },
+            "removeAccess": {
+                "title": "Odebrat přístup k {box}?",
+                "confirm": "Odebrat"
+            }
+        },
+        "descriptionManaged": "Správci spravují členy a nastavení. Členové používají kolegy.",
+        "role": "Role",
+        "ownRole": "Vlastní roli změnit nemůžeš",
+        "adminGivesAdmin": "Roli Správce přiděluje jen Správce",
+        "roleTooWide": "Nad rámec tvé role",
+        "nowRole": "{name}: nová role {role}",
+        "sectionCount": "{count, plural, one {# člověk} few {# lidé} many {# člověka} other {# lidí}}",
+        "noRole": "Bez role",
+        "namedBoxes": "Vybrané Boxes"
+    },
+    "createWorkspace": {
+        "nameRequired": "Název je povinný",
+        "invitesFailed": "Pracovní prostor je vytvořený, ale {count, plural, one {# pozvánku} few {# pozvánky} many {# pozvánky} other {# pozvánek}} se nepodařilo odeslat. Chceš-li zvát kolegy z týmu, přejdi na vyšší tarif.",
+        "steps": {
+            "name": {
+                "title": "Pojmenuj svůj pracovní prostor",
+                "description": "Pracovní prostor sdružuje tvoje Boxes, kolegy a tým. Později ho můžeš přejmenovat."
+            },
+            "icon": {
+                "title": "Vyber ikonu",
+                "description": "Vyber ilustraci pro svůj pracovní prostor. Později ji můžeš změnit."
+            },
+            "team": {
+                "title": "Pozvi svůj tým",
+                "description": "Přidej kolegy z týmu a spolupracuj s nimi."
+            }
+        },
+        "name": "Název",
+        "namePlaceholder": "např. Acme Inc.",
+        "email": "E-mail",
+        "emailPlaceholder": "kolega@{domain}",
+        "emailHint": "Lidé z týmu dostanou pozvánku e-mailem, jakmile pracovní prostor vytvoříš. Zvaní vyžaduje tarif Team nebo Scale.",
+        "add": "Přidat",
+        "removeMember": "Odebrat {email}",
+        "open": "Otevřít pracovní prostor",
+        "back": "Zpět",
+        "continue": "Pokračovat",
+        "creating": "Vytváření",
+        "create": "Vytvořit pracovní prostor",
+        "preview": {
+            "you": "ty",
+            "namePlaceholder": "Název pracovního prostoru",
+            "solo": "Solo",
+            "members": "Členové",
+            "owner": "Vlastník"
+        }
+    },
+    "deleteAccount": {
+        "title": "Smazat tvůj účet?",
+        "description": "Odhlásíme tě a do tohoto účtu se už nepřihlásíš. Pracovní prostory, ve kterých nikdo jiný není, se natrvalo zastaví. Tuto akci nelze vrátit.",
+        "typeToConfirm": "Pro potvrzení napiš <strong>{word}</strong>.",
+        "confirm": "Smazat"
+    },
+    "deleteBox": {
+        "title": "Smazat Box?",
+        "holdsCoworkers": "V tomto Box je ještě {count, plural, one {# kolega. Nejdřív ho přesuň do jiného Box, nebo smaž.} few {# kolegové. Nejdřív je přesuň do jiného Box, nebo smaž.} many {# kolegy. Nejdřív je přesuň do jiného Box, nebo smaž.} other {# kolegů. Nejdřív je přesuň do jiného Box, nebo smaž.}}",
+        "description": "Tuto akci nelze vrátit. Box se natrvalo odstraní.",
+        "typeToConfirm": "Pro potvrzení napiš <strong>{name}</strong>.",
+        "confirm": "Smazat"
+    },
+    "claimBox": {
+        "title": "Nový Box",
+        "description": "Pojmenuj Box, nebo vyber navržený název.",
+        "boxFirst": {
+            "heading": "Nejdřív vytvoř Box",
+            "description": "Tvůj nový kolega do něj přijde a ty ho spravuješ."
+        }
+    },
+    "boxExplainer": {
+        "title": "Co je Box?",
+        "points": {
+            "room": {
+                "label": "Místnost pracovního prostoru",
+                "description": "Jeden pro každý tým, klienta nebo projekt."
+            },
+            "home": {
+                "label": "Domov pro víc kolegů",
+                "description": "Kolegové v něm žijí a pracují vedle sebe."
+            },
+            "shared": {
+                "label": "Nic není za zdí",
+                "description": "Každý kolega sdílí soubory a data pracovního prostoru."
+            },
+            "free": {
+                "label": "Zdarma a hned",
+                "description": "Vytvoř jich tolik, kolik práce potřebuje."
+            }
+        }
+    },
+    "boxAccess": {
+        "title": "Přístup k {box}",
+        "description": "Přístup platí pro všechny kolegy v tomto Box",
+        "unnamedBox": "Box bez názvu",
+        "visibilityField": "Kdo může tento Box používat",
+        "visibility": {
+            "workspace": "Všichni v pracovním prostoru",
+            "restricted": "Jen vybraní lidé"
+        },
+        "people": "Lidé",
+        "addPeople": "Přidat lidi",
+        "emptyRestricted": "Tento Box teď můžou používat jen správci.",
+        "emptyOpen": "Jmenuj lidi, kteří budou tento Box spravovat.",
+        "restrict": {
+            "title": "Omezit {box}?",
+            "descriptionWithPeople": "Přístup zůstane jen lidem uvedeným tady a správcům.",
+            "descriptionEmpty": "Dokud nepřidáš lidi, přístup mají jen správci.",
+            "confirm": "Omezit"
+        },
+        "admin": "Správce",
+        "createdBox": "Vytvořil tento Box",
+        "accessOf": "Přístup: {person}",
+        "remove": {
+            "title": "Odebrat {person}?",
+            "confirm": "Odebrat",
+            "ariaLabel": "Odebrat {person}"
+        },
+        "add": {
+            "title": "Přidat lidi",
+            "peopleField": "Lidé",
+            "placeholder": "Vyber lidi z týmu",
+            "search": "Hledat podle jména nebo e-mailu",
+            "empty": "Nikdo další k přidání",
+            "accessField": "Přístup",
+            "submit": "Přidat",
+            "submitMany": "Přidat {count, plural, one {# člověka} few {# lidi} many {# člověka} other {# lidí}}"
+        },
+        "levels": {
+            "none": {
+                "label": "Bez přístupu",
+                "description": "Tento Box nevidí"
+            },
+            "use": {
+                "label": "Může používat",
+                "description": "Chatuje s kolegy a vidí jejich práci"
+            },
+            "manage": {
+                "label": "Může spravovat",
+                "description": "Navíc upravuje, přesouvá a maže kolegy"
+            }
+        },
+        "teammate": "Člověk z týmu",
+        "adminOnly": "Kdo má přístup k Box, může měnit jen správce",
+        "adminsAlways": "Správci mají přístup vždy",
+        "outcome": {
+            "admin": "Správci si nechávají přístup ke každému Box; tímto se jen odstraní řádek.",
+            "restricted": "Okamžitě ztratí přístup k tomuto Box a jeho kolegům.",
+            "manage": "Přestane tento Box spravovat. Ten zůstane otevřený všem v pracovním prostoru.",
+            "use": "Osobní přístup zanikne. Box zůstane otevřený všem v pracovním prostoru.",
+            "scope": "Zůstanou jen níže jmenované Boxes. Ke každému Box otevřenému všem okamžitě ztratí přístup.",
+            "level": "Okamžitě ztratí přístup k tomuto Box a jeho kolegům."
+        }
+    },
+    "newBox": {
+        "heading": "Pojmenuj nový Box",
+        "description": "Box je název na tvé nástěnce, místo, kam si roztřídíš kolegy podle oddělení.",
+        "creating": "Vytváření…",
+        "createNamed": "Vytvořit {name}",
+        "create": "Vytvořit Box",
+        "nameLabel": "Název Box",
+        "failed": "Box se nepodařilo vytvořit",
+        "placeholderName": "Marketing",
+        "suggestedNames": {
+            "clients": "Klienti",
+            "marketing": "Marketing",
+            "newBusiness": "Nové obchody",
+            "operations": "Provoz",
+            "finance": "Finance",
+            "personal": "Osobní",
+            "store": "Prodejna",
+            "customerCare": "Péče o zákazníky",
+            "supplyChain": "Dodavatelský řetězec",
+            "product": "Produkt",
+            "engineering": "Vývoj",
+            "support": "Podpora",
+            "sales": "Prodej",
+            "accounts": "Účty",
+            "recruiting": "Nábor",
+            "listings": "Nabídky",
+            "legal": "Právní",
+            "compliance": "Compliance",
+            "content": "Obsah",
+            "business": "Byznys",
+            "community": "Komunita",
+            "sponsors": "Sponzoři",
+            "work": "Práce",
+            "projects": "Projekty",
+            "admin": "Správa",
+            "ops": "Ops"
+        }
+    },
+    "renameBox": {
+        "title": "Přejmenovat Box",
+        "description": "Název, který čteš na nástěnce. Nic jiného na něm nezávisí.",
+        "nameLabel": "Název",
+        "placeholder": "Box bez názvu",
+        "submit": "Přejmenovat",
+        "nameRequired": "Název je povinný",
+        "nameTooLong": "Nejvýš {max} znaků"
+    },
+    "newAgent": {
+        "headingNamed": "Co má {name} dělat?",
+        "heading": "Co má dělat tvůj nový kolega?",
+        "model": "Model: {model}"
+    },
+    "newCoworker": {
+        "title": "Nový kolega",
+        "description": "Dej mu vzhled, jméno a Box. Pak se v chatu sám představí.",
+        "nameLabel": "Jméno",
+        "namePlaceholder": "Ada",
+        "boxLabel": "Box",
+        "modelLabel": "Model",
+        "roll": "Jiný náhodný vzhled",
+        "faceAndSticker": "Tvář a samolepka",
+        "create": "Vytvořit",
+        "createNamed": "Vytvořit {name}",
+        "emailLabel": "E-mail"
+    },
+    "renameAgent": {
+        "title": "Přejmenovat kolegu",
+        "description": "Jméno na nástěnce a v chatech. Jeho @handle se změní s ním.",
+        "nameLabel": "Jméno",
+        "submit": "Přejmenovat",
+        "nameRequired": "Jméno je povinné",
+        "nameTooLong": "Nejvýš {max} znaků"
+    },
+    "deleteAgent": {
+        "title": "Smazat tohoto kolegu?",
+        "description": "Kolega a jeho data na engine se natrvalo smažou. Tuto akci nelze vrátit.",
+        "typeToConfirm": "Pro potvrzení napiš <b>{name}</b>.",
+        "confirm": "Smazat"
+    },
+    "agentShare": {
+        "unavailable": "Tento sdílený odkaz už není dostupný",
+        "titleNamed": "Přidat {name}",
+        "title": "Přidat tohoto kolegu",
+        "description": "{count, plural, one {Podívej se, co tento kolega dělá, a pak ho umísti na svou nástěnku.} few {Podívej se, co tito kolegové dělají, a pak je umísti na svou nástěnku.} many {Podívej se, co tito kolegové dělají, a pak je umísti na svou nástěnku.} other {Podívej se, co tito kolegové dělají, a pak je umísti na svou nástěnku.}}",
+        "sentBy": "{name} ti posílá kopii tohoto kolegy. Poběží na tvém vlastním Box.",
+        "sentBySomeone": "Někdo ti poslal kopii tohoto kolegy. Poběží na tvém vlastním Box."
+    },
+    "templateDeepLink": {
+        "unavailable": "Tento odkaz na šablonu už není dostupný",
+        "titleNamed": "Instalovat „{title}“",
+        "title": "Instalovat tuto šablonu",
+        "description": "Podívej se, co šablona instaluje, a pak umísti její kolegy na svou nástěnku."
+    },
+    "createTemplate": {
+        "title": "Nová šablona",
+        "doneLabel": "Otevřít šablonu",
+        "titleField": "Název",
+        "titlePlaceholder": "např. SDR pro oslovování",
+        "helperWithSlug": "{length}/{limit} · /templates/{slug}",
+        "helperEmpty": "{length}/{limit} · Veřejná adresa vychází z názvu.",
+        "titleRequired": "Název je povinný",
+        "continue": "Pokračovat"
+    },
+    "apiKeys": {
+        "title": "Klíče API",
+        "connectSection": "Připojit klienta MCP",
+        "connectDescription": "Claude, ChatGPT, Cursor nebo jiný nástroj pracuje v {brand} s klíčem tohoto pracovního prostoru.",
+        "keysSection": "Klíče API",
+        "keysDescription": "{count, plural, =0 {Každý klíč má svůj přístup: zacházej s ním jako s heslem.} one {# klíč · má svůj přístup: zacházej s ním jako s heslem.} few {# klíče · každý má svůj přístup: zacházej s nimi jako s heslem.} many {# klíče · každý má svůj přístup: zacházej s nimi jako s heslem.} other {# klíčů · každý má svůj přístup: zacházej s nimi jako s heslem.}}",
+        "docsLink": "Klíče API",
+        "newKey": {
+            "open": "Nový klíč",
+            "title": "Nový klíč",
+            "description": "Pojmenuj ho a nastav přístup.",
+            "name": "Název",
+            "namePlaceholder": "Claude Code, MacBook",
+            "type": "Typ",
+            "create": "Vytvořit klíč",
+            "grantsNothing": "Dej klíči čtení nebo zápis aspoň u jedné skupiny."
+        },
+        "types": {
+            "read_only": {
+                "label": "Jen pro čtení",
+                "summary": "Vypisuje, čte a hledá. Každá změna se odmítne."
+            },
+            "full": {
+                "label": "Plný přístup",
+                "summary": "Vše, co můžeš ty, včetně mazání kolegů."
+            },
+            "custom": {
+                "label": "Vlastní",
+                "summary": "Vybíráš po skupinách."
+            },
+            "import": {
+                "label": "Import"
+            }
+        },
+        "groups": {
+            "coworkers": "Kolegové",
+            "conversations": "Konverzace",
+            "memory": "Paměť a soubory",
+            "databases": "Databáze",
+            "automations": "Automatizace",
+            "vault": "Vault a aplikace"
+        },
+        "levels": {
+            "none": "Žádný",
+            "read": "Čtení",
+            "write": "Zápis"
+        },
+        "revoked": "Klíč {name} zrušen",
+        "adminOnly": "Klíče API může spravovat jen správce",
+        "empty": "Zatím žádný klíč.",
+        "neverUsed": "nikdy nepoužit",
+        "usedAgo": "použit {time}",
+        "neverUsedFor": "{days, plural, one {# den} few {# dny} many {# dne} other {# dní}} bez použití",
+        "createdBy": "vytvořeno {date}, autor: {name}",
+        "revokeOne": "Zrušit klíč",
+        "revokeNamed": "Zrušit klíč {name}",
+        "created": {
+            "warning": "Zkopíruj si klíč teď. Znovu se už nezobrazí.",
+            "copyKey": "Zkopírovat klíč",
+            "dismiss": "Mám zkopírováno"
+        },
+        "revoke": {
+            "title": "Zrušit tento klíč?",
+            "description": "{name} přestane okamžitě fungovat a vše, co na něm běží, ztratí přístup k pracovnímu prostoru. Klíč nelze obnovit, ale můžeš vytvořit nový.",
+            "descriptionUnnamed": "Tento klíč přestane okamžitě fungovat a vše, co na něm běží, ztratí přístup k pracovnímu prostoru. Klíč nelze obnovit, ale můžeš vytvořit nový.",
+            "confirm": "Zrušit klíč"
+        }
+    },
+    "webhooks": {
+        "title": "Webhooky",
+        "adminOnly": "Webhooky může spravovat jen správce",
+        "endpointsSection": "Tvoje koncové body",
+        "endpointsDescription": "{brand} pošle podepsaný POST na každou URL, když nastane vybraná událost.",
+        "emptyTitle": "Zatím žádný webhook",
+        "emptyDescription": "Dostaneš POST na svůj server, do Slack nebo na telefon, když skončí běh nebo tě kolega potřebuje.",
+        "docsLink": "Jak fungují webhooky",
+        "health": {
+            "ok": "V pořádku",
+            "failing": "Selhává",
+            "never": "Zatím žádné doručení",
+            "paused": "Pozastaveno"
+        },
+        "rowScope": "{count, plural, one {# událost} few {# události} many {# události} other {# událostí}} · {coworkers}",
+        "last": {
+            "delivered": "Naposledy odesláno {time} · {code}",
+            "pending": "Odesláno {time} · čeká na odpověď",
+            "retrying": "Selhalo {time} · {code} · další pokus {when}",
+            "retryingSoon": "Selhalo {time} · {code} · zkouší se znovu",
+            "failed": "Vzdáno {time} po {attempts} pokusech · {code}",
+            "paused": "Pozastaveno: nic se neposílá"
+        },
+        "toggle": "Posílat na {name}",
+        "paused": "{name}: pozastaveno",
+        "resumed": "{name}: zapnuto",
+        "new": {
+            "open": "Nový webhook",
+            "title": "Nový webhook",
+            "description": "{brand} posílá vybrané události na tvou URL.",
+            "name": "Název",
+            "namePlaceholder": "Provozní upozornění",
+            "url": "URL",
+            "urlPlaceholder": "https://example.com/rerun",
+            "urlHelp": "Když nepřijde odpověď 2xx, {brand} to zkusí {attempts}krát během 2 hodin.",
+            "create": "Vytvořit webhook",
+            "created": "Webhook {name} vytvořen"
+        },
+        "detail": {
+            "secretSection": "Podpisové tajemství",
+            "secretHelp": "Zkontroluj jím hlavičku <mono>{header}</mono> u každého doručení: prokazuje, že přišlo od {brand}.",
+            "showSecret": "Zobrazit tajemství",
+            "hideSecret": "Skrýt tajemství",
+            "copySecret": "Zkopírovat tajemství",
+            "secretCopied": "Tajemství zkopírováno",
+            "rotate": "Obměnit",
+            "deliveriesSection": "Poslední doručení",
+            "deliveriesDescription": "{brand} neúspěšné doručení opakuje po dobu {hours, plural, one {# hodiny} few {# hodin} many {# hodiny} other {# hodin}}.",
+            "sendTest": "Poslat test",
+            "testSent": "Testovací událost odeslána",
+            "noDeliveries": "Zatím nic neodešlo. Pošli testovací událost a uvidíš ji tady.",
+            "retryIn": "{code} · opakování {when}",
+            "timedOut": "Vypršel čas",
+            "pending": "Odesílá se",
+            "attempt": "Pokus {attempt} z {max}",
+            "answeredIn": "Pokus {attempt} z {max} · odpověď za {ms} ms",
+            "nextAttempt": "Další pokus {when}",
+            "redeliver": "Poslat znovu",
+            "redelivered": "Odesláno znovu",
+            "testEvent": "Testovací událost",
+            "coworkersSection": "Kolegové",
+            "coworkersDescription": "Posílají se jen události těchto kolegů.",
+            "eventsSection": "Události",
+            "eventsDescription": "Co spustí doručení.",
+            "delete": "Smazat",
+            "deleteTitle": "Smazat tento webhook",
+            "deleteDescription": "Už nic nedostane a zmizí i jeho záznam doručení."
+        },
+        "delete": {
+            "title": "Smazat tento webhook?",
+            "description": "{name} přestane dostávat události a zmizí i jeho záznam doručení.",
+            "confirm": "Smazat",
+            "done": "Webhook {name} smazán"
+        },
+        "rotate": {
+            "title": "Obměnit podpisové tajemství?",
+            "description": "Současné tajemství přestane okamžitě platit. Nastav na svém serveru nové.",
+            "confirm": "Obměnit",
+            "done": "Nové tajemství je připravené"
+        },
+        "coworkers": {
+            "all": "Všichni kolegové",
+            "search": "Hledat kolegy",
+            "empty": "Žádný kolega nenalezen"
+        },
+        "events": {
+            "selectAll": "Vybrat vše",
+            "selectedCount": "Vybráno {count} z {total}",
+            "search": "Hledat události",
+            "noMatch": "Nic pro „{query}“.",
+            "groupSelected": "Vybráno: {count}",
+            "groupCount": "{count, plural, one {# událost} few {# události} many {# události} other {# událostí}}",
+            "selectGroup": "Vybrat všechny události: {group}",
+            "needsOne": "Vyber aspoň jednu událost",
+            "groups": {
+                "run": "Běhy",
+                "message": "Zprávy",
+                "approval": "Schválení",
+                "question": "Otázky",
+                "access": "Přihlášení a připojení",
+                "spend": "Útraty",
+                "computer": "Počítač",
+                "skill": "Dovednosti",
+                "brain": "Brain",
+                "routine": "Plány a spouštěče",
+                "coworker": "Kolegové",
+                "workspace": "Pracovní prostor"
+            },
+            "summaries": {
+                "run_started": "Nastane, když kolega zahájí běh: od člověka, z plánu, spouštěče, API nebo od jiného kolegy.",
+                "run_completed": "Nastane, když běh skončí odpovědí.",
+                "run_failed": "Nastane, když se běh zastaví na chybě.",
+                "run_cancelled": "Nastane, když někdo běh zastaví před koncem.",
+                "run_skipped": "Nastane, když naplánovaný běh nezačne, protože pracovnímu prostoru došel kredit nebo překročil limit předplatného.",
+                "conversation_created": "Nastane, když se s kolegou otevře nová konverzace.",
+                "message_created": "Nastane, když kolega napíše zprávu v konverzaci.",
+                "mention_created": "Nastane, když kolega nebo člověk z týmu zmíní člena.",
+                "approval_requested": "Nastane, když kolega před akcí čeká na svolení.",
+                "approval_approved": "Nastane, když někdo žádost schválí.",
+                "approval_refused": "Nastane, když někdo žádost zamítne.",
+                "question_asked": "Nastane, když se kolega na něco zeptá, než bude pokračovat.",
+                "question_answered": "Nastane, když někdo na otázku odpoví.",
+                "credential_requested": "Nastane, když kolega potřebuje k pokračování přihlášení nebo klíč.",
+                "credential_provided": "Nastane, když někdo poskytne přihlášení nebo klíč.",
+                "connection_requested": "Nastane, když kolega požádá o připojení aplikace nebo serveru MCP.",
+                "connection_connected": "Nastane, když se připojí aplikace nebo server MCP.",
+                "connection_expired": "Nastane, když připojení přestane fungovat a je potřeba se znovu přihlásit.",
+                "spend_requested": "Nastane, když kolega požádá o útratu peněz nebo placeného kreditu.",
+                "spend_answered": "Nastane, když někdo útratu povolí nebo zamítne.",
+                "credit_low": "Nastane, když kredit pracovního prostoru klesne pod pětinu měsíčního objemu.",
+                "credit_exhausted": "Nastane, když kredit pracovního prostoru dojde a běhy se pozastaví.",
+                "takeover_requested": "Nastane, když kolega požádá člověka, aby převzal ovládání jeho počítače.",
+                "takeover_ended": "Nastane, když člověk ovládání počítače vrátí.",
+                "skill_proposal_created": "Nastane, když kolega navrhne novou dovednost nebo její změnu.",
+                "skill_proposal_accepted": "Nastane, když někdo návrh přijme a dovednost se použije.",
+                "skill_proposal_dismissed": "Nastane, když někdo návrh skryje.",
+                "brain_proposal_created": "Nastane, když kolega navrhne přidat nebo upravit stránku v Brain.",
+                "brain_proposal_accepted": "Nastane, když někdo změnu přijme.",
+                "brain_proposal_dismissed": "Nastane, když někdo změnu skryje.",
+                "published_created": "Nastane, když kolega zveřejní stránku nebo soubor na veřejném odkazu.",
+                "schedule_fired": "Nastane, když přijde čas plánu a probudí svého kolegu.",
+                "trigger_received": "Nastane, když na spouštěč dorazí příchozí webhook.",
+                "coworker_created": "Nastane, když do pracovního prostoru přijde nový kolega, vytvořený nebo instalovaný ze šablony.",
+                "coworker_updated": "Nastane, když se změní jeho jméno, model, Duše nebo Box.",
+                "coworker_paused": "Nastane, když se kolega vypne.",
+                "coworker_resumed": "Nastane, když se kolega znovu zapne.",
+                "coworker_deleted": "Nastane, když se kolega odebere.",
+                "member_joined": "Nastane, když se někdo připojí do pracovního prostoru.",
+                "member_removed": "Nastane, když člen odejde nebo je odebrán.",
+                "machine_alert": "Nastane, když se disk stroje zaplní nad 80 % nebo 95 %.",
+                "machine_recovered": "Nastane, když se disk stroje vrátí pod mez upozornění.",
+                "member_roleChanged": "Nastane, když člen dostane jinou roli.",
+                "run_skipped_no_credits": "Nastane, když naplánovaný běh nezačne, protože pracovní prostor nemá žádnou AI, na které by běžel, nebo překročil limit předplatného."
+            }
+        }
+    },
+    "copy": {
+        "snippet": "Zkopírovat: {label}",
+        "fullGuide": "Úplný návod k nastavení"
+    },
+    "servers": {
+        "title": "Servery",
+        "description": "Stroj, na kterém běží tvoji kolegové. Jeden na pracovní prostor.",
+        "connected": "Připojeno",
+        "unreachable": "Nedostupný",
+        "runningSummary": "{address} · {count, plural, one {běží # kolega} few {běží # kolegové} many {běží # kolegy} other {běží # kolegů}}",
+        "runningSummaryWithCommit": "{address} · {count, plural, one {běží # kolega} few {běží # kolegové} many {běží # kolegy} other {běží # kolegů}} · {commit}",
+        "unreachableSummary": "{address} · aplikace se k němu teď nedostane",
+        "thisWorkspace": "Server tohoto pracovního prostoru",
+        "remove": "Odebrat",
+        "manualSection": "Zadat server ručně",
+        "address": "Adresa",
+        "apiKey": "Klíč API",
+        "apiKeyPlaceholder": "RERUN_API_KEY engine",
+        "back": "Zpět",
+        "connect": "Připojit",
+        "addSection": "Přidat server",
+        "addIntro": "Tvoji kolegové běží na tvém vlastním stroji. Spusť na něm tento příkaz, Docker musí být nainstalovaný. Připojí se sám.",
+        "publicAddress": "Adresa, na které ho aplikace dosáhne (nepovinné)",
+        "copyCommand": "Zkopírovat příkaz",
+        "waiting": "Čekám na server. Příkaz funguje jednou, po dobu 15 minut.",
+        "enterManually": "Zadat adresu a klíč",
+        "add": "Přidat server",
+        "removed": "Server odebrán",
+        "confirmRemove": {
+            "title": "Odebrat tento server?",
+            "description": "Tvoji kolegové přestanou odpovídat, dokud nepřipojíš server znovu. Vše, co vědí, zůstane na stroji: připoj ho znovu a budou zpět.",
+            "confirm": "Odebrat"
+        }
+    },
+    "aiProviders": {
+        "title": "Poskytovatelé AI",
+        "description": "Tarify a klíče API, na kterých běží tvoji kolegové."
+    },
+    "knowledgeBase": {
+        "title": "Brain",
+        "description": "Co každý kolega v tomto pracovním prostoru ví o tvé firmě, a soubory a tabulky, které sdílejí."
+    },
+    "clearMemories": {
+        "title": "Vymazat všechny vzpomínky?",
+        "description": "Všechny vzpomínky tohoto kolegy se natrvalo smažou. Tuto akci nelze vrátit.",
+        "confirm": "Vymazat vše"
+    },
+    "deleteTable": {
+        "title": "Smazat tabulku „{table}“?",
+        "description": "Celá tabulka i všechny její řádky se natrvalo smažou. Tuto akci nelze vrátit.",
+        "confirm": "Smazat"
+    },
+    "purgeTable": {
+        "title": "Vyprázdnit tabulku „{table}“?",
+        "description": "Smažou se všechny řádky tabulky, i ty skryté aktuálním hledáním. Tabulka a její sloupce zůstanou. Tuto akci nelze vrátit.",
+        "confirm": "Vyprázdnit"
+    },
+    "notifications": {
+        "pickCoworker": "Vyber kolegu"
+    },
+    "notificationPermission": {
+        "title": "Dát ti vědět, až bude mít kolega hotovo?",
+        "description": "Poběží dál i po zavření této karty. Dáme ti vědět, až tě bude potřebovat.",
+        "enable": "Zapnout oznámení",
+        "later": "Teď ne"
+    },
+    "confirm": {
+        "confirm": "Smazat"
+    },
+    "closeRunningTab": {
+        "title": "Zavřít tuto konverzaci?",
+        "description": "Kolega na této konverzaci ještě pracuje. Zavřením karty běh nezastavíš: bude pokračovat na pozadí.",
+        "confirm": "Zavřít"
+    },
+    "shortcuts": {
+        "title": "Klávesové zkratky",
+        "description": "S těmito zkratkami se po {brand} pohybuješ rychleji.",
+        "groups": {
+            "general": "Obecné",
+            "chat": "Chat",
+            "files": "Soubory",
+            "board": "Nástěnka"
+        },
+        "actions": {
+            "controlCenter": "Otevřít řídicí centrum",
+            "searchConversations": "Hledat v konverzacích",
+            "preferences": "Otevřít předvolby",
+            "askRerun": "{named, select, yes {Zeptej se {name} mimo chat} other {Zeptej se Chief of Staff mimo chat}}",
+            "askRerunAnywhere": "{named, select, yes {Zeptej se {name} odkudkoli} other {Zeptej se Chief of Staff odkudkoli}}",
+            "holdToTalk": "{named, select, yes {Podrž a mluv s {name}} other {Podrž a mluv s Chief of Staff}}",
+            "searchInPage": "Hledat na stránce",
+            "newConversation": "Nová konverzace",
+            "closeTab": "Zavřít aktivní kartu",
+            "sendMessage": "Odeslat zprávu",
+            "newLine": "Nový řádek",
+            "sendNow": "Odeslat hned a zastavit aktuální běh",
+            "selectMessage": "Vybrat zprávu",
+            "editMessage": "Upravit vybranou zprávu",
+            "regenerateReply": "Vygenerovat vybranou odpověď znovu",
+            "quoteSelection": "Odpovědět na vybraný text",
+            "copyMessage": "Zkopírovat vybranou zprávu",
+            "copyMessageLink": "Zkopírovat odkaz na vybranou zprávu",
+            "deleteMessage": "Smazat vybranou zprávu",
+            "deselectMessage": "Zrušit výběr",
+            "previousFile": "Předchozí soubor",
+            "nextFile": "Další soubor",
+            "zoomIn": "Přiblížit",
+            "zoomOut": "Oddálit",
+            "fitBoard": "Zobrazit celou nástěnku",
+            "fitBox": "Zobrazit Box 1 až 9"
+        }
+    },
+    "viewSettings": {
+        "layoutDescriptions": {
+            "table": "Porovnávání hodnot ve sloupcích.",
+            "list": "Řádky čtené podle názvu: lidé, firmy, zprávy.",
+            "gallery": "Řádky rozpoznávané podle obrázku: produkty, nabídky.",
+            "board": "Řádky procházející stavy: pipeline, úkoly."
+        },
+        "editTitle": "Upravit zobrazení",
+        "newTitle": "Nové zobrazení",
+        "description": "Zobrazení tabulky <mono>{table}</mono>. Vidí ho každý, kdo tabulku otevře, a kolega ho může vykreslit v chatu.",
+        "name": "Název",
+        "namePlaceholder": "např. Pipeline",
+        "layout": "Rozvržení",
+        "columns": "Sloupce",
+        "columnsHint": "Neoznačené sloupce v tabulce zůstávají, jen se v tomto zobrazení skryjí.",
+        "groupBy": "Seskupit podle",
+        "roles": {
+            "title": "Nadpis",
+            "subtitle": "Podnadpis",
+            "image": "Obrázek",
+            "badge": "Štítek",
+            "value": "Hodnota",
+            "date": "Datum"
+        },
+        "pictureShape": "Tvar obrázku",
+        "shapes": {
+            "square": "Čtverec",
+            "landscape": "Na šířku",
+            "portrait": "Na výšku"
+        },
+        "sortBy": "Řadit podle",
+        "insertionOrder": "Pořadí vložení",
+        "ascending": "Vzestupně",
+        "descending": "Sestupně",
+        "formats": "Formáty",
+        "formatsHint": "Jak se čte každá hodnota: cena, datum, hodnocení, stav.",
+        "formatOf": "Formát sloupce {column}",
+        "plainFormat": "Prostý",
+        "colors": "Barvy",
+        "colorsBoardHint": "Sloupce uvedené tady jsou první, v tomto pořadí.",
+        "emptyValue": "Prázdné",
+        "colorOf": "Barva hodnoty {value}",
+        "colorOfEmpty": "Barva prázdných hodnot",
+        "automaticColor": "Automatická",
+        "create": "Vytvořit zobrazení",
+        "none": "Žádné",
+        "pickColumn": "Vyber sloupec",
+        "preview": "Náhled",
+        "nameRequired": "Pojmenuj zobrazení",
+        "titleColumnRequired": "Vyber sloupec s názvem položky",
+        "groupByRequired": "Vyber sloupec, z jehož hodnot vzniknou sloupce"
+    },
+    "engineWaitlist": {
+        "title": "Právě jsme na plné kapacitě",
+        "subtitle": "Dnes se přidalo příliš mnoho týmů a všechny stroje jsou obsazené. Jsi na čekací listině: tvoje odpovědi jsou uložené a tato stránka se sama odemkne, jakmile se uvolní stroj.",
+        "signedInAs": "Přihlášený účet: <b>{email}</b>",
+        "signOut": "Odhlásit se"
+    },
+    "paidApp": {
+        "slotAdded": "Místo přidáno do tvého tarifu.",
+        "slotAddedTrial": "Místo přidáno, {price} během zkušebního období.",
+        "slotRemoved": "Místo vráceno. Použitelné zůstane do dalšího obnovení."
+    },
+    "linkedinPro": {
+        "description": "Účty LinkedIn, se kterými tvoji kolegové pracují.",
+        "connectDescription": "Připoj účet LinkedIn, se kterým budou kolegové pracovat.",
+        "approvalNotSeen": "LinkedIn schválení zatím nevidí. Klepni v aplikaci na Ano a zkus to znovu.",
+        "codeResent": "Nový kód je na cestě.",
+        "connect": {
+            "title": "Připojit LinkedIn",
+            "reconnectTitle": "Znovu připojit LinkedIn"
+        },
+        "checkpoint": {
+            "title": "Potvrď, že jsi to ty",
+            "hint": "LinkedIn chce ještě druhý krok"
+        }
+    },
+    "whatsappPro": {
+        "description": "Čísla WhatsApp, se kterými tvoji kolegové pracují.",
+        "connectDescription": "Propoj číslo WhatsApp, se kterým budou kolegové pracovat.",
+        "connect": {
+            "title": "Propojit WhatsApp",
+            "reconnectTitle": "Propojit WhatsApp znovu"
+        },
+        "link": {
+            "title": "Propoj telefon",
+            "hint": "WhatsApp přidá {brand} jako propojené zařízení"
+        },
+        "routing": {
+            "title": "Kdo odpovídá",
+            "description": "Každý odesílatel účtu {account} probudí svého kolegu",
+            "senders": "Odesílatelé",
+            "coworkerOf": "Kolega, který odpovídá: {name}",
+            "remove": "Odebrat {name}",
+            "addSender": "Přidat odesílatele",
+            "number": "Číslo",
+            "invalidNumber": "Zkontroluj číslo i s předvolbou země.",
+            "name": "Jméno",
+            "namePlaceholder": "Kdo z něj píše",
+            "answeredBy": "Odpovídá",
+            "pickCoworker": "Vyber kolegu",
+            "coworkerMissing": "Vyber kolegu, který jim odpoví.",
+            "cancel": "Zrušit",
+            "add": "Přidat",
+            "anyoneElse": "Kdokoli jiný",
+            "unlistedTitle": "Číslo, které není v seznamu",
+            "unlistedHint": "Zákazníci, dodavatelé, kdokoli nový",
+            "everyone": "Každý kolega na něm",
+            "nobody": "Nikdo, ignorovat",
+            "coworkers": "Kolegové",
+            "reach": "Vidí {seen} z {total} chatů",
+            "readOnly": "Jen pro čtení",
+            "coworkersHint": "Co každý čte a jestli odpovídá",
+            "sendersHint": "Jejich zprávy probudí vybraného kolegu",
+            "anyoneElseHint": "Každé další číslo, které napíše"
+        },
+        "access": {
+            "seesOf": "Vidí {count} z {total} chatů",
+            "hideAll": "Skrýt vše",
+            "showAll": "Zobrazit vše",
+            "hide": "Skrýt {name}",
+            "show": "Zobrazit {name}",
+            "keyword": "Klíčové slovo",
+            "removeKeyword": "Odebrat {word}",
+            "anyWord": "Jakékoli slovo",
+            "anyType": "Jakýkoli typ",
+            "type": {
+                "text": "Text",
+                "voice": "Hlas",
+                "document": "Dokument",
+                "image": "Obrázek"
+            },
+            "canReply": "Může odpovídat",
+            "wakesOn": "Probudí se při",
+            "wakesOnHint": "Jen zprávy, které odpovídají",
+            "chats": "Chaty, které čte",
+            "chatsHint": "Skrytý chat zůstává soukromý",
+            "replies": "Odpovědi",
+            "repliesHint": "Vypnuto: jen čte",
+            "group": "Skupina",
+            "noChats": "Zatím žádné chaty"
+        }
+    },
+    "subscriptionOffer": {
+        "connect": "Připojit",
+        "or": "nebo",
+        "useApiKey": "Použít klíč API",
+        "plans": {
+            "claude": "Claude Pro nebo Max",
+            "codex": "ChatGPT Plus nebo Pro",
+            "grok": "SuperGrok",
+            "antigravity": "Google AI",
+            "microsoft": "Microsoft 365 Copilot",
+            "kimi": "Kimi Code"
+        },
+        "arguments": {
+            "ownPlan": {
+                "label": "Každý si přinese vlastní",
+                "description": "Každý člověk z týmu připojí tarif, který platí. Žádný účet se nepředává."
+            },
+            "password": {
+                "label": "{brand} tvoje heslo nikdy neuvidí",
+                "description": "Schválíš to na stránce svého poskytovatele a nikde jinde."
+            },
+            "unplug": {
+                "label": "Odpoj, kdy chceš",
+                "descriptionCloud": "Odpojíš jedním kliknutím a tvoji kolegové se vrátí ke kreditům {brand}.",
+                "descriptionSelfHosted": "Odpojíš jedním kliknutím a tvoji kolegové se vrátí ke tvému klíči OpenRouter.",
+                "descriptionNoCredits": "Odpojíš jedním kliknutím, na stejném místě."
+            }
+        },
+        "board": {
+            "title": "Každý kolega na tvém vlastním připojení",
+            "description": "Dvě předplatná a klíč API vedle sebe na stejné nástěnce.",
+            "crew": {
+                "sales": "Prodej",
+                "customer_support": "Zákaznická podpora",
+                "accounting": "Účetnictví"
+            }
+        },
+        "nudge": {
+            "title": "Dej kolegům vlastní AI",
+            "description": "Připoj tarif AI, který už platíš: kolegové dostanou silnější modely a přestanou čerpat tvoje kredity {brand}.",
+            "later": "Později",
+            "descriptionNoCredits": "Připoj tarif AI, který už platíš: tvoji kolegové na něm poběží."
+        }
+    },
+    "boxPicker": {
+        "title": "Vyber Box",
+        "description": "Nový kolega se do něj přidá na volné místo.",
+        "coworkers": "{count, plural, =0 {Zatím žádný kolega} one {# kolega} few {# kolegové} many {# kolegy} other {# kolegů}}"
+    },
+    "mcpConnect": {
+        "otherClient": "Jiný",
+        "labels": {
+            "terminal": "Terminál",
+            "shellProfile": "Profil shellu",
+            "coworkerPanel": "Panel kolegy, MCP, Nový",
+            "serverUrl": "URL serveru",
+            "header": "Hlavička",
+            "stdioClients": "Klienti, kteří umí jen stdio"
+        },
+        "hints": {
+            "codexCliOnly": "Codex CLI. V aplikaci ChatGPT přidej konektor jen s URL serveru: přihlásí se sám.",
+            "coworkerReach": "Dává jednomu z tvých kolegů stejný dosah na tento pracovní prostor jako externí klient.",
+            "urlOnly": "Přidej vlastní konektor jen s touto URL. Vyzve tě k přihlášení a pak k výběru pracovního prostoru a přístupu."
+        }
+    },
+    "headerBar": {
+        "back": "Zpět",
+        "backTo": "Zpět na {page}"
+    },
+    "slackPro": {
+        "description": "Tvoji kolegové v tvém Slack, každý pod vlastním jménem.",
+        "connectedTo": "Připojeno k {team}.",
+        "tokenMissing": "Chceš-li přidávat, přejmenovávat nebo odebírat kolegy, vlož nový token Slack. Ti, kteří už ve Slack jsou, fungují dál.",
+        "tokenRenew": "Vložit token",
+        "allowed": "{name} je ve Slack.",
+        "notAllowed": "Kolega nebyl přidán do Slack.",
+        "token": {
+            "title": "Připoj svůj Slack",
+            "description": "Jednou pro každý Slack, udělá to jeho správce.",
+            "renew": "Tvoji kolegové jsou v {team}. Nový token je tam udrží.",
+            "stepOpen": "Otevři nastavení aplikací Slack přihlášený do svého Slack.",
+            "stepGenerate": "Dole v části Your App Configuration Tokens klikni na Generate Token a vyber svůj Slack.",
+            "stepPaste": "Zkopíruj Refresh Token (nebo oba tokeny) a vlož ho níže.",
+            "label": "Token Slack",
+            "helper": "Ukládá se šifrovaně. Jen vytváří, upravuje a odstraňuje aplikace tvých kolegů.",
+            "freePlan": "Bezplatný Slack pojme 10 aplikací, včetně vlastních aplikací Slack: počítej jednu na kolegu.",
+            "save": "Připojit Slack",
+            "saved": "Slack je připojený."
+        },
+        "pick": {
+            "title": "Přidat kolegu do Slack",
+            "description": "Do tvého Slack se přidá jako samostatná aplikace.",
+            "empty": "Všichni kolegové tohoto pracovního prostoru už ve Slack jsou.",
+            "creating": "Vytváření…",
+            "freePlan": "Kdokoli ve tvém Slack může kolegu zmínit nebo mu poslat DM."
+        },
+        "allow": {
+            "header": "Povolit ve Slack",
+            "description": "Jedno kliknutí ve Slack a kolega je uvnitř.",
+            "title": "Povolit {name} ve Slack",
+            "hint": "Slack chce po tom, kdo aplikaci přidává, aby ji povolil. Na stránce, která se otevře, klikni na Allow.",
+            "open": "Otevřít Slack",
+            "waiting": "Stránka naváže sama, jakmile {name} dostane povolení. Pokud tvůj Slack vyžaduje schválení aplikací správcem, počká na něj."
+        }
+    },
+    "telegram": {
+        "description": "Mluv se svými kolegy z Telegram.",
+        "intro": {
+            "pitch": "Napiš nebo namluv kolegovi z Telegram. Odpoví tam, kde píšeš.",
+            "voice": {
+                "title": "Hlasové zprávy",
+                "text": "Přepíšou se, než je kolega přečte."
+            },
+            "where": {
+                "title": "Soukromé chaty, skupiny a témata",
+                "text": "Každá odpověď dorazí do chatu, odkud zpráva přišla."
+            },
+            "files": {
+                "title": "Fotky a soubory",
+                "text": "Ke kolegovi dorazí jako přílohy."
+            },
+            "start": "Nastavit"
+        },
+        "pick": {
+            "title": "Vyber kolegu",
+            "description": "Odpovídá pod vlastním botem.",
+            "empty": "Všichni kolegové už na Telegram jsou."
+        },
+        "token": {
+            "title": "Vytvoř bota: {name}",
+            "description": "Jednou, v Telegram.",
+            "stepOpen": "Otevři @BotFather v Telegram.",
+            "stepCreate": "Pošli /newbot a pojmenuj ho {name}.",
+            "stepPaste": "Vlož token, který ti pošle zpět.",
+            "label": "Token bota",
+            "helper": "Ukládá se šifrovaně.",
+            "save": "Připojit"
+        },
+        "ready": {
+            "title": "{name} je na Telegram",
+            "body": "Napiš @{username}, nebo ho přidej do skupiny.",
+            "open": "Otevřít v Telegram",
+            "addToGroup": "Přidat do skupiny",
+            "done": "Hotovo"
+        }
+    },
+    "deleteWorkspace": {
+        "title": "Smazat {name}?",
+        "description": "Tuto akci nelze vrátit.",
+        "consequences": {
+            "erased": "Jeho kolegové, soubory a konverzace se vymažou.",
+            "members": "Jeho členové ztratí přístup.",
+            "stays": "Tvůj účet a ostatní pracovní prostory zůstanou."
+        },
+        "lifetime": "Doživotní tarif zanikne s ním. Na jiný pracovní prostor ho přenést nelze.",
+        "type": "Pro potvrzení napiš <strong></strong>.",
+        "confirm": "Smazat pracovní prostor"
+    },
+    "auditLog": {
+        "title": "Protokol auditu",
+        "description": "Kdo v tomto pracovním prostoru co změnil a kdy.",
+        "rerun": "{brand}",
+        "coworker": "Kolega",
+        "truncated": "Tady i v exportu se zobrazuje jen {limit, number} nejnovějších událostí.",
+        "filters": {
+            "who": "Kdo",
+            "type": "Typ",
+            "box": "Box",
+            "noBox": "Celý pracovní prostor",
+            "search": "Hledat události",
+            "export": "Export CSV",
+            "remove": "Odebrat filtr",
+            "clearAll": "Vymazat vše",
+            "shown": "{shown} z {total, plural, one {# události} few {# událostí} many {# události} other {# událostí}}"
+        },
+        "categories": {
+            "access": "Přístup",
+            "approval": "Schválení",
+            "publish": "Zveřejňování",
+            "vault": "Vault",
+            "soul": "Duše"
+        },
+        "table": {
+            "title": "{count, plural, one {# událost} few {# události} many {# události} other {# událostí}}",
+            "more": "Zobrazit dalších {count}",
+            "none": "Těmto filtrům neodpovídá žádná událost",
+            "description": "Od nejnovějších. Otevřením řádku zobrazíš, co se změnilo.",
+            "inBox": "{sentence} · {box}"
+        },
+        "sources": {
+            "app": "Aplikace {brand}",
+            "api": "API",
+            "mobile": "Mobilní aplikace",
+            "run": "Běh kolegy"
+        },
+        "detail": {
+            "who": "Kdo",
+            "when": "Datum",
+            "change": "Změna",
+            "source": "Odkud"
+        },
+        "empty": {
+            "title": "Zatím nic v záznamu",
+            "description": "Tady se objeví změny rolí, schválení, zveřejnění a změny ve Vault."
+        },
+        "error": {
+            "noEngine": {
+                "title": "Zatím žádný stroj",
+                "description": "Záznam auditu se objeví, až stroj pracovního prostoru spustí prvního kolegu."
+            },
+            "unreachable": {
+                "title": "Záznam auditu teď není dostupný",
+                "description": "Stroj pracovního prostoru neodpověděl. Za chvíli ho otevři znovu."
+            },
+            "outdated": {
+                "title": "Záznam auditu potřebuje novější stroj",
+                "description": "Na stroji pracovního prostoru běží starší verze. Záznam začne po aktualizaci."
+            }
+        },
+        "actions": {
+            "memberInvited": "Pozvání: {target}",
+            "memberJoined": "{target}: vstup v roli {after}",
+            "inviteRevoked": "Zrušení pozvánky: {target}",
+            "memberRemoved": "Odebrání z pracovního prostoru: {target}",
+            "roleChanged": "Změna role pro {target}: z {before} na {after}",
+            "roleCreated": "Vytvoření role {target}",
+            "roleUpdated": "Změna oprávnění role {target}",
+            "roleRenamed": "Přejmenování role {before} na {after}",
+            "roleDeleted": "Smazání role {target}",
+            "boxAccessChanged": "Změna dostupných Boxes: {target}",
+            "boxVisibilityChanged": "Změna toho, kdo může otevřít Box {target}",
+            "actionApproved": "Schválení: {target}",
+            "actionDenied": "Zamítnutí: {target}",
+            "pagePublished": "Zveřejnění: {target}",
+            "pageUnpublished": "Zrušení zveřejnění: {target}",
+            "vaultAppAdded": "Přidání do Vault: {target}",
+            "vaultAppRemoved": "Odebrání z Vault: {target}",
+            "vaultAccessChanged": "Změna toho, kdo může používat {target}",
+            "soulChanged": "Úprava Duše: {target}"
+        }
+    },
+    "phonePrompt": {
+        "title": "Pomoc na WhatsApp během zkušebního období",
+        "description": "Pošleme ti na WhatsApp pár tipů, jak zkušební období využít naplno, a odkaz na mobilní aplikaci.",
+        "later": "Později",
+        "descriptionUnblock": "Když bude kolegovi něco chybět k rozjezdu, třeba tvoje AI nebo nástroj k připojení, napíše ti na WhatsApp."
+    },
+    "roles": {
+        "title": "Role",
+        "description": "Co která role může",
+        "newRole": "Nová role",
+        "duplicate": "Duplikovat",
+        "delete": "Smazat",
+        "memberCount": "{count, plural, =0 {Nikdo} one {# člen} few {# členové} many {# člena} other {# členů}}",
+        "locked": {
+            "admin": "Správci mají vždy všechna oprávnění",
+            "organization": "Nastavuje {organization}"
+        },
+        "closed": "Vypnuto organizací {organization}",
+        "kind": {
+            "custom": "Vlastní"
+        },
+        "custom": "Vlastní",
+        "levels": {
+            "none": "Žádný",
+            "read": "Čtení",
+            "write": "Zápis",
+            "manage": "Správa"
+        },
+        "defaults": {
+            "admin": {
+                "name": "Správce",
+                "summary": "Všechno, včetně fakturace a rolí"
+            },
+            "manager": {
+                "name": "Manažer",
+                "summary": "Řídí kolegy, Boxes a Brain, zve lidi"
+            },
+            "member": {
+                "name": "Člen",
+                "summary": "Zadává práci kolegům ve svých Boxes"
+            },
+            "viewer": {
+                "name": "Pozorovatel",
+                "summary": "Čte Brain, nic nemění"
+            },
+            "billing": {
+                "name": "Fakturace",
+                "summary": "Platí faktury, sleduje využití"
+            }
+        },
+        "groups": {
+            "coworkers": "Kolegové",
+            "conversations": "Konverzace",
+            "chiefOfStaff": "Chief of Staff",
+            "boxes": "Boxes",
+            "brain": "Brain",
+            "apps": "Aplikace a Vault",
+            "publishing": "Zveřejňování",
+            "computers": "Počítače",
+            "ai": "Poskytovatelé AI",
+            "members": "Členové",
+            "workspace": "Pracovní prostor"
+        },
+        "permissions": {
+            "coworkers": {
+                "use": "Mluvit s kolegy",
+                "create": "Vytvářet kolegy",
+                "edit": "Upravovat instrukce, dovednosti a rutiny",
+                "delete": "Mazat kolegy",
+                "share": "Sdílet kolegy"
+            },
+            "conversations": {
+                "answer": "Odpovídat na otázky a schvalovat akce"
+            },
+            "chiefOfStaff": {
+                "use": "Mluvit s Chief of Staff",
+                "configure": "Nastavovat Chief of Staff"
+            },
+            "boxes": {
+                "seeAll": "Vidět omezené Boxes",
+                "create": "Vytvářet Boxes",
+                "delete": "Přejmenovávat a mazat Boxes",
+                "manageAll": "Spravovat každý Box",
+                "access": "Spravovat, kdo má přístup k Box"
+            },
+            "brain": {
+                "read": "Číst Brain",
+                "edit": "Upravovat Brain",
+                "approve": "Schvalovat navržené změny"
+            },
+            "apps": {
+                "connect": "Připojovat aplikace",
+                "manageShared": "Spravovat sdílené přihlašovací údaje",
+                "paid": "Zapínat placené aplikace"
+            },
+            "publishing": {
+                "workspace": "Zveřejňovat pro pracovní prostor",
+                "public": "Zveřejňovat veřejné odkazy"
+            },
+            "computers": {
+                "use": "Používat počítače",
+                "manage": "Přidávat a odebírat počítače"
+            },
+            "ai": {
+                "providers": "Spravovat poskytovatele AI",
+                "routing": "Měnit směrování modelů"
+            },
+            "members": {
+                "invite": "Zvát členy",
+                "manage": "Měnit role a odebírat členy",
+                "roles": "Vytvářet a upravovat role"
+            },
+            "workspace": {
+                "usage": "Zobrazit využití",
+                "audit": "Zobrazit záznam auditu",
+                "settings": "Upravovat nastavení",
+                "machine": "Restartovat stroj a měnit jeho velikost",
+                "developers": "Spravovat klíče API a webhooky",
+                "billing": "Spravovat fakturaci"
+            }
+        },
+        "rename": "Přejmenovat",
+        "reset": "Obnovit výchozí",
+        "readOnly": "Tvoje role to nedovoluje",
+        "copyName": "{name} (kopie)",
+        "boxScope": {
+            "manage": "Jen v Boxes, které spravuje",
+            "use": "Jen v Boxes, kam má přístup"
+        },
+        "nameDialog": {
+            "createTitle": "Nová role",
+            "renameTitle": "Přejmenovat roli",
+            "label": "Název",
+            "placeholder": "Obchodní tým",
+            "required": "Pojmenuj roli",
+            "tooLong": "Nejvýš {max} znaků",
+            "create": "Vytvořit",
+            "save": "Uložit"
+        },
+        "deleteDialog": {
+            "title": "Smazat roli {name}?",
+            "heldBy": "Tuto roli má {count, plural, one {# člen} few {# členové} many {# člena} other {# členů}}. Nastav jim:",
+            "replacement": "Jejich nová role",
+            "confirm": "Smazat"
+        },
+        "summaryGroups": "Pracuje s: {groups}",
+        "summaryNothing": "Zatím žádné oprávnění",
+        "listTitle": "{count, plural, one {# role} few {# role} many {# role} other {# rolí}}",
+        "listDescription": "Každý jednu má. Roli člověka změníš v sekci Členové.",
+        "matrixTitle": "Podrobnosti po skupinách",
+        "matrixDescription": "Každé kliknutí posune buňku o úroveň výš: Čtení, Zápis, Správa. Otevři skupinu a zaškrtni jedno oprávnění."
+    }
+}

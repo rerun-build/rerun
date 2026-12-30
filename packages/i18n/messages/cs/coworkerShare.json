@@ -1,0 +1,108 @@
+{
+    "card": {
+        "times": "{count, plural, one {# krát} few {# krát} many {# krát} other {# krát}}",
+        "hours": "{hours} h",
+        "hour": "{hour} h",
+        "runs": "{runs, plural, one {# úkol} few {# úkoly} many {# úkolu} other {# úkolů}}",
+        "weeks": "{weeks, plural, one {# týden} few {# týdny} many {# týdne} other {# týdnů}} po 35 h",
+        "sinceDay": "Od {since}",
+        "ofWork": "práce",
+        "favouriteHour": "Jeho oblíbená hodina",
+        "recruit": "Najmi si AI kolegu",
+        "voice": {
+            "portrait": "Ahoj, jsem {name}, AI kolega od {owner}. {job}",
+            "start": "Ahoj, jsem {name}. {job}",
+            "work": "Od {since} mám pro {owner} odpracováno {hours} hodin. Bez jediné přestávky na kávu.",
+            "apps": "Moje oblíbené nástroje. {app} otevírám {count, plural, one {# krát} few {# krát} many {# krát} other {# krát}}. Minimálně.",
+            "hour": "{mood} Moje hodina: {hour} h.",
+            "invite": "Pracuji pro {owner}. Ten tvůj čeká na {brand}."
+        }
+    },
+    "job": {
+        "trial": {
+            "title": "Ve zkušební době",
+            "me": "Právě jsem nastoupil a nemůžu se dočkat."
+        },
+        "concierge": {
+            "title": "Palácový concierge",
+            "me": "Jako povolání? Concierge v paláci."
+        },
+        "closer": {
+            "title": "Hvězdný prodejce",
+            "me": "Jako povolání? Hvězdný prodejce."
+        },
+        "community": {
+            "title": "Komunitní manažer",
+            "me": "Jako povolání? Komunitní manažer."
+        },
+        "detective": {
+            "title": "Soukromý detektiv",
+            "me": "Jako povolání? Soukromý detektiv."
+        },
+        "rightHand": {
+            "title": "Pravá ruka",
+            "me": "Jako povolání? Pravá ruka."
+        },
+        "cfo": {
+            "title": "Finanční ředitel",
+            "me": "Jako povolání? Finanční šéf."
+        },
+        "engineer": {
+            "title": "Technik v pohotovosti",
+            "me": "Jako povolání? Technik v pohotovosti."
+        },
+        "analyst": {
+            "title": "Analytik",
+            "me": "Jako povolání? Analytik."
+        },
+        "writer": {
+            "title": "Spisovatel",
+            "me": "Jako povolání? Spisovatel."
+        },
+        "swissKnife": {
+            "title": "Švýcarský nůž",
+            "me": "Jako povolání? Švýcarský nůž."
+        }
+    },
+    "mood": {
+        "early": {
+            "title": "Ranní ptáče",
+            "me": "Než vypiješ kávu, je všechno hotové."
+        },
+        "morning": {
+            "title": "Ranní typ",
+            "me": "Jedu naplno od otevření."
+        },
+        "lunch": {
+            "title": "Bez pauzy na oběd",
+            "me": "Obědový nápor je moje chvíle."
+        },
+        "afternoon": {
+            "title": "Rušná odpoledne",
+            "me": "Odpolední útlum? To neznám."
+        },
+        "evening": {
+            "title": "Přesčasy",
+            "me": "Když jdeš domů, já se rozjíždím."
+        },
+        "night": {
+            "title": "Noční sova",
+            "me": "Zatímco spíš, já pracuji."
+        }
+    },
+    "page": {
+        "kicker": "AI kolega od {owner}",
+        "title": "Seznam se: {name}",
+        "body": "{hours} hodin práce a {runs, plural, one {# úkol} few {# úkoly} many {# úkolu} other {# úkolů}} od {since}.",
+        "bodyNew": "Nastoupil před {days, plural, one {# dnem} few {# dny} many {# dne} other {# dny}}.",
+        "invite": "{owner} tě zve",
+        "gift": "Měsíc {brand} Pro zdarma od nás.",
+        "create": "Vytvořit mého kolegu",
+        "discover": "Poznat {brand}",
+        "previous": "Předchozí karta",
+        "next": "Další karta",
+        "story": "Příběh: {name}",
+        "job": "Jako povolání: {title}.",
+        "goneTitle": "Tato stránka už se nesdílí"
+    }
+}

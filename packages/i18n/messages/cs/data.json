@@ -1,0 +1,129 @@
+{
+    "browser": {
+        "tableNotFound": "Tabulka nenalezena",
+        "deleteRowsFailed": "Řádky se nepodařilo smazat",
+        "saveRowFailed": "Řádek se nepodařilo uložit",
+        "deleteTableFailed": "Tabulku se nepodařilo smazat",
+        "purgeTableFailed": "Tabulku se nepodařilo vyprázdnit",
+        "addViewFailed": "Zobrazení se nepodařilo přidat",
+        "deleteViewFailed": "Zobrazení se nepodařilo smazat",
+        "saveWidthFailed": "Šířku sloupce se nepodařilo uložit",
+        "unavailable": "Databáze není dostupná",
+        "tryAgain": "Zkusit znovu",
+        "rowCount": "{count, plural, one {{total} řádek} few {{total} řádky} many {{total} řádku} other {{total} řádků}}",
+        "rowCountFound": "{count, plural, one {Nalezen {total} řádek} few {Nalezeny {total} řádky} many {Nalezeno {total} řádku} other {Nalezeno {total} řádků}}",
+        "noRows": "Žádné řádky",
+        "noSearchMatch": "Hledání neodpovídá žádný řádek.",
+        "tableEmpty": "Tato tabulka je prázdná."
+    },
+    "pagination": {
+        "count": "Počet <value>{count}</value>",
+        "rowsPerPage": "Řádků na stránku",
+        "perPage": "{size} na stránku",
+        "range": "{range} z {total}",
+        "firstPage": "První stránka",
+        "previousPage": "Předchozí stránka",
+        "nextPage": "Další stránka",
+        "lastPage": "Poslední stránka"
+    },
+    "toolbar": {
+        "selected": "{count, plural, one {# vybraný} few {# vybrané} many {# vybraného} other {# vybraných}}",
+        "deleteRowTitle": "Smazat tento řádek?",
+        "deleteRowsTitle": "Smazat řádky ({count})?",
+        "deleteRowDescription": "Řádek se z tabulky odstraní natrvalo. Tuto akci nelze vrátit.",
+        "deleteRowsDescription": "Řádky se z tabulky odstraní natrvalo. Tuto akci nelze vrátit.",
+        "delete": "Smazat",
+        "clearSelection": "Zrušit výběr",
+        "search": "Hledat",
+        "searchRows": "Hledat v řádcích",
+        "clearSearch": "Vymazat hledání",
+        "tableActions": "Akce tabulky",
+        "export": "Exportovat",
+        "purgeTable": "Vyprázdnit tabulku",
+        "deleteTable": "Smazat tabulku"
+    },
+    "viewBar": {
+        "allRows": "Všechny řádky",
+        "viewOptions": "Možnosti: {name}",
+        "editView": "Upravit zobrazení",
+        "deleteView": "Smazat zobrazení",
+        "addView": "Přidat zobrazení",
+        "addNewView": "Přidat nové zobrazení",
+        "expand": "Rozbalit",
+        "deleteViewTitle": "Smazat zobrazení „{name}“?",
+        "deleteViewDescription": "Zmizí jen zobrazení. Řádky tabulky zůstanou beze změny."
+    },
+    "layouts": {
+        "table": "Tabulka",
+        "list": "Seznam",
+        "gallery": "Galerie",
+        "board": "Nástěnka"
+    },
+    "table": {
+        "selectAllRows": "Vybrat všechny řádky na stránce",
+        "selectRow": "Vybrat řádek",
+        "sources": "Zdroje",
+        "resizeColumn": "Šířka: {column}",
+        "openRow": "Otevřít tento řádek"
+    },
+    "cell": {
+        "yes": "Ano",
+        "no": "Ne"
+    },
+    "board": {
+        "moveFailed": "Řádek se nepodařilo přesunout",
+        "unavailable": "Nástěnka není dostupná",
+        "showMore": "Zobrazit dalších {count}"
+    },
+    "sources": {
+        "verdicts": {
+            "verified": {
+                "label": "Ověřeno",
+                "detail": "Schránka existuje"
+            },
+            "unconfirmed": {
+                "label": "Nepotvrzeno",
+                "detail": "Schránka nepotvrzena"
+            },
+            "invalid": {
+                "label": "Neplatné",
+                "detail": "Schránka neexistuje"
+            }
+        },
+        "openSource": "Otevřít zdroj",
+        "verified": "Ověřeno",
+        "row": "Řádek",
+        "cellLabel": "Zdroje: {names}"
+    },
+    "shared": {
+        "emptyTitle": "Zatím žádné sdílené tabulky",
+        "emptyDescription": "Do této databáze čte a zapisuje každý kolega v pracovním prostoru. Když potřebují společnou evidenci (katalog, frontu, seznam, který prochází víc kolegů), vytvoří tu tabulky, které si můžeš kdykoli projít.",
+        "unreachable": "Nepodařilo se spojit se strojem tohoto pracovního prostoru."
+    },
+    "attachments": {
+        "title": "Soubory",
+        "privacy": "Tyto soubory vidí jen členové tohoto pracovního prostoru",
+        "summary": "Ověřeno {verified} z {total} · jen pro členy",
+        "request": "Vyžádat soubor",
+        "requestPlaceholder": "Napiš, jaký soubor požadovat",
+        "add": "Přidat",
+        "upload": "Nahrát",
+        "drop": "Přetáhni sem záznamy obrazovky, fotky nebo PDF",
+        "browse": "Procházet",
+        "dropOverlay": "Přetažením připojíš k tomuto řádku",
+        "unsupported": "K řádku lze připojit jen záznamy obrazovky, fotky a PDF.",
+        "uploadFailed": "Soubor se nepodařilo nahrát.",
+        "waiting": "Čeká na soubor",
+        "uploading": "Nahrávání · {percent} %",
+        "fileMeta": "{size} · {name}",
+        "download": "Stáhnout",
+        "remove": "Odebrat",
+        "more": "Další akce",
+        "status": {
+            "requested": "Vyžádáno",
+            "received": "Přijato",
+            "verified": "Ověřeno",
+            "change": "Změnit stav"
+        }
+    }
+}

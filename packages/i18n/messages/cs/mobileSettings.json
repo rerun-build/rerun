@@ -1,0 +1,423 @@
+{
+    "preferences": {
+        "title": "Předvolby",
+        "yourAccount": "Tvůj účet",
+        "workspace": "Pracovní prostor",
+        "aiProviders": "Poskytovatelé AI",
+        "appearance": "Vzhled",
+        "appearanceSystem": "Systém",
+        "appearanceLight": "Světlý",
+        "appearanceDark": "Tmavý",
+        "holidayTheme": "Sváteční motiv",
+        "groupRecent": "Nedávné",
+        "groupByBox": "Podle Box",
+        "groupConversations": "Konverzace",
+        "linksBrowser": "Prohlížeč",
+        "linksRerun": "{brand}",
+        "language": "Jazyk",
+        "notifications": "Oznámení",
+        "pushOff": "Push vypnuto",
+        "storage": "Úložiště",
+        "computers": "Počítače",
+        "contactSupport": "Kontaktovat podporu",
+        "privacy": "Zásady ochrany soukromí",
+        "terms": "Podmínky služby",
+        "version": "Verze",
+        "environment": "Prostředí",
+        "signOut": "Odhlásit se",
+        "deleteAccount": "Smazat účet",
+        "server": "Server",
+        "voice": "Hlas při hovoru",
+        "microphone": "Mikrofon",
+        "microphoneSystem": "Automaticky",
+        "appLock": "Zámek aplikace",
+        "openLinks": "Otevírat odkazy",
+        "coworkerList": "Seznam kolegů",
+        "email": "E-mail"
+    },
+    "notifications": {
+        "title": "Oznámení",
+        "saveFailed": "Nepodařilo se uložit",
+        "tryAgainShortly": "Zkus to za chvíli znovu.",
+        "loadFailed": "Nastavení se nepodařilo načíst. Zkus to za chvíli znovu.",
+        "push": {
+            "label": "Push oznámení",
+            "off": "Vypnuto",
+            "turnOn": "Zapnout",
+            "openSettings": "{platform, select, android {Otevřít nastavení Androidu} other {Otevřít nastavení iOS}}",
+            "footnote": "{platform, select, android {Dokud není push zapnutý, nic z níže uvedeného na tento telefon nepřijde.} other {Dokud není push zapnutý, nic z níže uvedeného na tento iPhone nepřijde.}}",
+            "workspaceOn": "{platform, select, android {Tento telefon zvoní pro {workspace}. Každý pracovní prostor má vlastní přepínač.} other {Tento iPhone zvoní pro {workspace}. Každý pracovní prostor má vlastní přepínač.}}",
+            "workspaceOff": "{platform, select, android {Dokud tu nezapneš push, z prostoru {workspace} na tento telefon nic nepřijde.} other {Dokud tu nezapneš push, z prostoru {workspace} na tento iPhone nic nepřijde.}}"
+        },
+        "channels": {
+            "messages": {
+                "name": "Zprávy od kolegů",
+                "description": "Když tě kolega potřebuje nebo má co říct."
+            },
+            "silent": {
+                "name": "Dokončené úkoly",
+                "description": "Když kolega dokončí úkol, bez zvuku."
+            },
+            "crew": {
+                "name": "Parta v práci",
+                "description": "Kdo pracuje a kdo tě potřebuje, po celou dobu nahoře."
+            }
+        },
+        "scopeTitle": "Upozorňovat na",
+        "recommended": "Doporučeno",
+        "scopes": {
+            "everything": {
+                "label": "Všechno",
+                "detail": "Každý běh v pracovním prostoru, ať ho spustil kdokoli."
+            },
+            "mine": {
+                "label": "Moje běhy a co sleduju",
+                "detail": "Běhy, které spouštím, konverzace, kde jsem, kolegové, které sleduju."
+            },
+            "needed": {
+                "label": "Jen když je mě potřeba",
+                "detail": "Otázky, schválení a chyby v mých bězích. Dokončený běh je potichu."
+            },
+            "nothing": {
+                "label": "Nic",
+                "detail": "Schránku si kontroluju po svém."
+            }
+        },
+        "email": {
+            "label": "E-mail",
+            "footnote": "Když tě potřebuje a nejsi u toho. Jeden e-mail na událost, nikdy víc než 3 denně."
+        },
+        "perCoworker": {
+            "title": "Podle kolegy",
+            "add": "Přidat kolegu",
+            "pickTitle": "Každý běh tohoto kolegy tě zastihne",
+            "cancel": "Zrušit",
+            "empty": "Každý kolega se řídí pravidlem výše.",
+            "detail": "Nastavíš i v podrobnostech každého kolegy.",
+            "rowLabel": "{name}, {value}",
+            "followsTasks": "Sleduje úkoly",
+            "yourSetting": "Tvoje nastavení"
+        },
+        "accountEmails": {
+            "title": "E-maily k účtu",
+            "billing": "Zkušební období a fakturace",
+            "product": "Novinky o produktu"
+        },
+        "modes": {
+            "default": {
+                "label": "Výchozí",
+                "hint": "Řídí se tvým nastavením."
+            },
+            "everything": {
+                "label": "Veškerá aktivita",
+                "hint": "Každý běh, ať ho spustil kdokoli."
+            },
+            "muted": {
+                "label": "Ztlumeno",
+                "hint": "Nic. Na nástěnce je to vidět dál."
+            }
+        },
+        "coworker": {
+            "title": "Upozorňovat na: {name}",
+            "yourSetting": "Tvoje nastavení",
+            "quotedScope": "„{scope}“",
+            "follow": "Sledovat jeho naplánované úkoly",
+            "nothingScheduled": "Zatím nic naplánováno.",
+            "scheduled": "Naplánované: {count}. Zastihnou tě jako vlastní běhy.",
+            "reachYou": "Zastihnou tě jako vlastní běhy.",
+            "tasksTitle": "Naplánované úkoly",
+            "tasksFailed": "Úkoly se nepodařilo načíst. Zkus to za chvíli znovu.",
+            "taskSwitch": "Upozorňovat na: {name}",
+            "muted": "{name}: ztlumeno."
+        },
+        "actions": {
+            "approve": "Schválit",
+            "deny": "Zamítnout",
+            "answer": "Odpovědět",
+            "reply": "Odpovědět",
+            "open": "Otevřít",
+            "replyPlaceholder": "Tvoje odpověď",
+            "send": "Odeslat"
+        },
+        "receipts": {
+            "approve": "Schváleno. {agent} na tom pracuje.",
+            "deny": "Zamítnuto. {agent} to neudělá.",
+            "reply": "Odesláno. {agent} na tom pracuje.",
+            "failed": "Neodesláno: {reason}",
+            "signedOut": "Otevři {brand} a přihlas se znovu.",
+            "fallbackAgent": "Tvůj kolega"
+        }
+    },
+    "storage": {
+        "title": "Úložiště",
+        "of": "z {total}",
+        "free": "{percent} · volných {free}",
+        "measured": "Změřeno {ago}",
+        "measuring": "Měří se disk…",
+        "tabs": {
+            "overview": "Přehled",
+            "files": "Největší soubory"
+        },
+        "freeNow": "Uvolnit {size} hned",
+        "overview": "Co zaplňuje disk",
+        "kinds": {
+            "coworker": "Kolegové",
+            "shared": "Sdílené soubory",
+            "brain": "Brain",
+            "uploads": "Nahrané v chatech",
+            "caches": "Mezipaměť",
+            "logs": "Protokoly",
+            "system": "Systém"
+        },
+        "hints": {
+            "coworker": "Jejich soubory, databáze, paměť a dovednosti",
+            "shared": "Sdílená složka a databáze",
+            "brain": "Firemní stránky a sdílené dovednosti",
+            "uploads": "Soubory odeslané v chatech",
+            "caches": "Stažené instalace, v případě potřeby se stáhnou znovu",
+            "logs": "Co zapsaly engine a příkazy",
+            "system": "Nutné pro běh stroje"
+        },
+        "parts": {
+            "files": "Soubory",
+            "database": "Databáze",
+            "memory": "Paměť",
+            "skills": "Dovednosti",
+            "browser": "Prohlížeč"
+        },
+        "otherCoworkers": "Ostatní kolegové",
+        "grew": "+{size} tento týden",
+        "empty": "Nic velkého tu není",
+        "clear": "Vymazat",
+        "delete": "Smazat",
+        "cancel": "Zrušit",
+        "confirm": {
+            "deleteTitle": "Smazat {name}?",
+            "deleteBody": "Uvolní se {size}. Tohle nejde vrátit.",
+            "deleteFolderBody": "Složka i celý její obsah zmizí a uvolní se {size}. Tohle nejde vrátit.",
+            "clearTitle": "Vymazat {name}?",
+            "clearBody": "Uvolní se {size}. Kolegové si při další instalaci stáhnou, co potřebují.",
+            "clearLogsBody": "Uvolní se {size}."
+        },
+        "freeAdminOnly": "Místo může uvolnit jen správce pracovního prostoru.",
+        "freeFailed": "Místo se nepodařilo uvolnit. Zkus to za chvíli znovu.",
+        "error": {
+            "noEngine": {
+                "title": "Zatím žádný stroj",
+                "description": "Úložiště se zobrazí, až na stroji pracovního prostoru poběží první kolega."
+            },
+            "unreachable": {
+                "title": "Úložiště teď není dostupné",
+                "description": "Stroj pracovního prostoru neodpověděl. Zkus to za chvíli znovu."
+            },
+            "outdated": {
+                "title": "Úložiště potřebuje novější stroj",
+                "description": "Na stroji pracovního prostoru běží starší verze. Úložiště se zobrazí po aktualizaci."
+            }
+        }
+    },
+    "computers": {
+        "title": "Počítače",
+        "loadFailed": "Počítače se nepodařilo načíst",
+        "empty": "Žádný propojený počítač",
+        "perCoworker": "Podle kolegy",
+        "everyoneElse": "Ostatní kolegové se řídí: {mode}",
+        "add": "Přidat kolegu",
+        "modeOf": "Režim schvalování: {name}",
+        "durationOf": "Jak dlouho si {name} drží režim",
+        "remove": "Zpět na režim počítače",
+        "modes": {
+            "ask": {
+                "label": "Pokaždé se ptát",
+                "description": "Každý příkaz čeká na souhlas"
+            },
+            "remember": {
+                "label": "Zeptat se a zapamatovat",
+                "description": "Programu, kterému věříš, to povol natrvalo"
+            },
+            "full": {
+                "label": "Plný přístup",
+                "description": "Spouští bez ptaní, kromě citlivých složek"
+            }
+        },
+        "durations": {
+            "none": "Bez konce",
+            "hour": "Na 1 hodinu",
+            "tonight": "Do večera",
+            "week": "Na 7 dní"
+        },
+        "noEnd": "Bez konce",
+        "endsIn": "{unit, select, minute {Končí za {count} min} hour {Končí za {count} h} other {Končí za {count} d}}",
+        "ended": "Skončilo",
+        "exclusions": "Vždy se ptá",
+        "exclusionPlaceholder": "git push, ~/.ssh…",
+        "stopAsking": "Přestat se ptát na {label}",
+        "managersOnly": "Tohle může změnit jen správce nebo ten, kdo počítač propojil",
+        "needsEngine": "Dostupné, až stroj pracovního prostoru odpoví",
+        "link": "Propojit počítač",
+        "linkHint": "Otevři tento odkaz na počítači a nainstaluj {brand}"
+    },
+    "voice": {
+        "title": "Hlas při hovoru",
+        "phone": "Hlas telefonu",
+        "preview": "Ahoj, tady {name}. Jak ti můžu pomoct?",
+        "previewPhone": "Ahoj, tohle je hlas tvého telefonu. Jak ti můžu pomoct?"
+    },
+    "appearance": {
+        "title": "Vzhled",
+        "chatTheme": "Motiv chatu",
+        "coworkerColor": "Barva kolegy",
+        "brandColor": "Fialová {brand}",
+        "ink": "Inkoust",
+        "wallpaper": "Tapeta",
+        "wallpaperNone": "Žádná",
+        "wallpaperMine": "Moje fotka",
+        "wallpaperChoose": "Vybrat",
+        "wallpaperChange": "Změnit",
+        "avatar": "Avatar",
+        "avatarSize": "Velikost",
+        "avatarBackdrop": "Pozadí",
+        "small": "Malý",
+        "medium": "Střední",
+        "large": "Velký",
+        "backdropSystem": "Systém",
+        "backdropNone": "Žádné",
+        "text": "Text",
+        "textSize": "Velikost textu",
+        "textSmall": "Malý",
+        "textDefault": "Výchozí",
+        "textLarge": "Velký",
+        "contextGauge": "Ukazatel kontextu",
+        "mode": "Režim",
+        "previewMine1": "Ozveš se Claře ohledně nabídky?",
+        "previewTheirs1": "Hotovo. Ráno jsem jí napsal, do večera odpoví.",
+        "previewMine2": "Paráda, díky!"
+    },
+    "lock": {
+        "title": "Zámek aplikace",
+        "toggle": "{biometry, select, face {Zamykat pomocí Face ID} touch {Zamykat pomocí Touch ID} fingerprint {Zamykat otiskem prstu} other {Zamykat kódem telefonu}}",
+        "refused": "{brand} nemá přístup k Face ID.",
+        "refusedHint": "Povol ho v Nastavení iPhonu a zkus to znovu.",
+        "openSettings": "Otevřít Nastavení",
+        "noScreenLock": "Tvůj telefon nemá zámek obrazovky.",
+        "after": "Zamknout",
+        "immediately": "Okamžitě",
+        "afterMinutes": "{minutes, plural, one {Po # minutě} few {Po # minutách} many {Po # minuty} other {Po # minutách}}",
+        "afterHour": "Po 1 hodině",
+        "locked": "{brand}: zamčeno",
+        "failed": "{biometry, select, face {Face ID tě nerozpoznalo.} touch {Touch ID tě nerozpoznalo.} fingerprint {Otisk prstu nebyl rozpoznán.} other {Nevyšlo to.}} Zkus to znovu.",
+        "lockout": "{biometry, select, face {Face ID} touch {Touch ID} fingerprint {Odemykání otiskem} other {Odemykání}} je po příliš mnoha pokusech zablokované. Odemkni telefon kódem a vrať se.",
+        "unlock": "{biometry, select, face {Odemknout přes Face ID} touch {Odemknout přes Touch ID} fingerprint {Odemknout otiskem prstu} other {Odemknout}}",
+        "retry": "{biometry, select, face {Zkusit Face ID znovu} touch {Zkusit Touch ID znovu} other {Zkusit znovu}}",
+        "signOut": "Odhlásit se",
+        "prompt": "Odemkni {brand}",
+        "cancel": "Zrušit"
+    },
+    "machine": {
+        "title": "Stroj",
+        "name": "{size, select, small {Malý stroj} medium {Střední stroj} large {Velký stroj} other {Stroj}}",
+        "specs": "{vcpus} vCPU · {memory} GB",
+        "state": {
+            "running": "Běží",
+            "memory": "Málo paměti",
+            "disk": "Disk se plní",
+            "full": "Plné vytížení",
+            "backup": "Zálohování",
+            "updating": "Aktualizace",
+            "restarting": "Restartování",
+            "archived": "Archivovaný",
+            "restoring": "Obnovování"
+        },
+        "meter": {
+            "disk": "Disk",
+            "memory": "Paměť",
+            "cpu": "CPU"
+        },
+        "upgrade": "Vylepšit stroj",
+        "update": {
+            "action": "Aktualizovat prostor",
+            "scheduled": "Aktualizace naplánována",
+            "available": "Dostupná aktualizace",
+            "failed": "Aktualizace nedoběhla",
+            "confirmTitle": "Aktualizovat prostor?",
+            "confirmDescription": "Stroj se na pár sekund restartuje. Rozdělaná práce se zastaví.",
+            "confirm": "Aktualizovat"
+        }
+    },
+    "addOns": {
+        "title": "Doplňky",
+        "name": {
+            "linkedin": "LinkedIn Pro",
+            "whatsapp": "WhatsApp Pro",
+            "email": "E-mail",
+            "meetings": "Schůzky",
+            "slack": "Slack",
+            "telegram": "Telegram",
+            "x": "X"
+        },
+        "hint": {
+            "linkedin": "Oslovování přes LinkedIn",
+            "whatsapp": "Odpovídání na WhatsApp",
+            "email": "Adresa pro každého kolegu",
+            "meetings": "Kolegové se připojí k tvým hovorům",
+            "slack": "Kolegové se přidají do tvého Slack",
+            "telegram": "Telegram bot pro každého kolegu",
+            "x": "Příspěvky na X"
+        },
+        "accounts": "{count, plural, =0 {Žádné} one {# účet} few {# účty} many {# účtu} other {# účtů}}",
+        "signedOut": "{count, plural, one {# odhlášený} few {# odhlášené} many {# odhlášeného} other {# odhlášených}}",
+        "coworkers": "{count, plural, =0 {Žádný kolega} one {# kolega} few {# kolegové} many {# kolegy} other {# kolegů}}",
+        "connection": "Připojení",
+        "usedBy": "Používají",
+        "domain": "Doména",
+        "wakes": "Probudí se při",
+        "wakesOn": "Probudí se při: {event}",
+        "events": {
+            "message": "Nová zpráva",
+            "invitationReceived": "Nová pozvánka",
+            "invitationAccepted": "Přijatá pozvánka",
+            "mail": "Nový e-mail",
+            "meetingInvite": "Pozvánka na schůzku",
+            "dm": "Přímá zpráva",
+            "mention": "Zmínka",
+            "thread": "Odpověď v jeho vlákně",
+            "reply": "Odpověď na jeho zprávu",
+            "command": "Příkaz"
+        },
+        "cost": {
+            "title": "Cena",
+            "free": "Zdarma",
+            "included": "V ceně",
+            "monthly": "Měsíčně",
+            "credits": "Kredity za použití",
+            "credit": "{credits, plural, one {# kredit} few {# kredity} many {# kreditu} other {# kreditů}}",
+            "rates": {
+                "post": "Příspěvek",
+                "postWithLink": "Příspěvek s odkazem",
+                "dm": "Odeslání DM",
+                "dmRead": "Přečtení DM",
+                "postRead": "Přečtení příspěvku",
+                "userRead": "Přečtení profilu"
+            }
+        },
+        "mailOff": "Prostor nepřijímá žádné e-maily.",
+        "unreached": "Jeho e-mailová adresa je vypnutá",
+        "machineOff": "Stroj neodpovídá",
+        "moreOnWeb": "Další nastavení na {host}",
+        "saveFailed": "Nepodařilo se uložit"
+    },
+    "email": {
+        "title": "E-mail",
+        "domain": "Doména",
+        "coworkers": "Kolegové",
+        "status": {
+            "pending": "Čeká se na DNS",
+            "verified": "Ověřeno",
+            "error": "Kontrola selhala"
+        },
+        "problems": {
+            "records": "Záznamy tam ještě nejsou, nebo nesedí. Zkontroluj je ve webové aplikaci.",
+            "removed": "Tato doména už není nastavená. Odeber ji a znovu přidej ve webové aplikaci."
+        }
+    }
+}

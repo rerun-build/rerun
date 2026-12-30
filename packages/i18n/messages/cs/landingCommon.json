@@ -1,0 +1,463 @@
+{
+    "site": {
+        "title": "Rerun: AI agenti pro tvou firmu s libovolným modelem AI",
+        "description": "AI kolegové na obchod, podporu, marketing i administrativu. Pracují celý den i se zavřeným notebookem, na tarifu ChatGPT či Claude. {trialDays} dní za {free}."
+    },
+    "nav": {
+        "items": {
+            "features": "Funkce",
+            "useCases": "Využití",
+            "industries": "Obory",
+            "templates": "Šablony",
+            "whiteLabel": "White label",
+            "pricing": "Ceník",
+            "affiliates": "Affiliate",
+            "community": "Komunita"
+        },
+        "features": {
+            "coworkers": {
+                "label": "Kolegové",
+                "description": "Dáš mu práci a vrátí ti hotový výsledek."
+            },
+            "coworker-manager": {
+                "label": "Manažer kolegů",
+                "description": "Řekneš, co potřebuješ, a on to předá tomu pravému."
+            },
+            "computer-use": {
+                "label": "Ovládání počítače",
+                "description": "Pracuje v tvých aplikacích jako člověk."
+            },
+            "tools": {
+                "label": "{count}+ nástrojů v ceně",
+                "description": "Gmail, Stripe, HubSpot a jakýkoli server MCP."
+            },
+            "human-in-the-loop": {
+                "label": "Člověk ve smyčce",
+                "description": "Než udělají něco zásadního, zeptají se."
+            },
+            "runs-24-7": {
+                "label": "Běží 24/7 v cloudu",
+                "description": "Noci, víkendy, zavřený notebook: běží dál."
+            },
+            "second-brain": {
+                "label": "Druhý mozek",
+                "description": "Zná tvoji nabídku, tvůj trh i tvůj tón."
+            },
+            "workspaces": {
+                "label": "Pracovní prostory",
+                "description": "Jeden účet, pro každou firmu vlastní prostor."
+            },
+            "invite-your-team": {
+                "label": "Pozvi celý tým",
+                "description": "Všechny bez příplatku, na stejnou nástěnku."
+            },
+            "coworkers-work-together": {
+                "label": "Kolegové spolupracují",
+                "description": "Jeden najde leady, další jim napíše."
+            }
+        },
+        "industries": {
+            "agencies": {
+                "label": "Agentury",
+                "description": "Akvizice, zakázky a reporty pro klienty."
+            },
+            "freelancers": {
+                "label": "Freelanceři",
+                "description": "Administrativa, na kterou nikdy není čas."
+            },
+            "ecommerce": {
+                "label": "E-commerce",
+                "description": "Objednávky, sklad, recenze a konkurence."
+            },
+            "real-estate": {
+                "label": "Reality",
+                "description": "Prodávající, poptávky, inzeráty a nájmy."
+            },
+            "startups": {
+                "label": "Startupy",
+                "description": "Pipeline, launche, metriky a podpora."
+            },
+            "saas": {
+                "label": "SaaS",
+                "description": "Churn, zpětná vazba, releasy a inbound."
+            },
+            "legal": {
+                "label": "Právo a compliance",
+                "description": "Smlouvy, závazky, termíny a audity."
+            },
+            "recruiting": {
+                "label": "Nábor a HR",
+                "description": "Životopisy, pohovory a kontakt s uchazeči."
+            }
+        },
+        "useCases": {
+            "findLeads": {
+                "label": "Hledání leadů",
+                "description": "Inzeráty, velikost firem a tvé CRM dohromady."
+            },
+            "trackSales": {
+                "label": "Sledování prodejů",
+                "description": "Tržby, pipeline a tabulka každé ráno."
+            },
+            "runAds": {
+                "label": "Správa reklam",
+                "description": "Útrata denně pod kontrolou, ztrátové stopnuté."
+            },
+            "watchCompetitors": {
+                "label": "Sledování konkurence",
+                "description": "Jejich ceny, novinky a tvé mezery v klíčových slovech."
+            },
+            "createContent": {
+                "label": "Tvorba obsahu",
+                "description": "Od padajícího dotazu ke znovu vydanému článku."
+            },
+            "postSocial": {
+                "label": "Příspěvky na sítě",
+                "description": "Každé ráno příspěvek, komentáře vyřízené."
+            },
+            "replyCustomers": {
+                "label": "Odpovědi zákazníkům",
+                "description": "Nepřečtená vlákna roztříděná a zodpovězená tvým tónem."
+            },
+            "triageInbox": {
+                "label": "Třídění pošty",
+                "description": "Oštítkováno, odpovědi nachystané, dvě zbyly na tebe."
+            },
+            "prepareMeetings": {
+                "label": "Příprava na schůzky",
+                "description": "Před každým hovorem stručně, s kým mluvíš."
+            },
+            "trackOrders": {
+                "label": "Sledování objednávek",
+                "description": "Zpoždění odhalená, zákazníci to ví jako první."
+            }
+        },
+        "community": {
+            "experts": {
+                "label": "Experti",
+                "description": "Vyber si tvůrce kolegů a najmi si ho."
+            },
+            "discord": {
+                "label": "Discord",
+                "description": "Přidej se ke komunitě a získej pomoc hned."
+            }
+        },
+        "faq": "FAQ",
+        "solution": "Řešení",
+        "trialCta": "Vyzkoušej {trialDays} dní za {free}",
+        "openMenu": "Otevřít nabídku",
+        "closeMenu": "Zavřít nabídku",
+        "menu": "Menu",
+        "main": "Hlavní",
+        "login": "Přihlásit se",
+        "download": "Stáhnout",
+        "openWebApp": "Otevřít webovou verzi",
+        "browseAll": {
+            "label": "Všechny šablony",
+            "description": "Celá knihovna, všechny kategorie na jedné stránce."
+        },
+        "allFeatures": "Všechny funkce",
+        "allUseCases": "Všechna využití",
+        "allIndustries": "Všechny obory",
+        "becomeExpert": "Staň se expertem",
+        "startFree": "Začít zdarma",
+        "goToApp": "Do aplikace",
+        "logo": {
+            "brandKit": "Zobrazit brand kit",
+            "copy": "Kopírovat logo (SVG)",
+            "download": "Stáhnout logo"
+        },
+        "featureGroups": {
+            "team": "Tvůj tým",
+            "work": "Co dělají",
+            "control": "Tvoje AI a kontrola",
+            "everywhere": "Všude"
+        },
+        "featurePages": {
+            "coworkers": {
+                "label": "Kolegové",
+                "description": "AI agenti, každý na svou práci, učí se po tvém."
+            },
+            "chief-of-staff": {
+                "label": "Chief of Staff",
+                "description": "Řekni, co potřebuješ. Kolegu postaví sám."
+            },
+            "second-brain": {
+                "label": "Druhý mozek",
+                "description": "Tvoje firma, sepsaná jednou, čte ji každý kolega."
+            },
+            "computer-use": {
+                "label": "Ovládání počítače",
+                "description": "Vlastní počítač v cloudu a k tomu tvůj Mac nebo PC."
+            },
+            "your-computer": {
+                "label": "Tvůj vlastní počítač",
+                "description": "Propoj svůj Mac nebo PC a v chatu ho zavolej přes #."
+            },
+            "tools": {
+                "label": "{connectors}+ aplikací",
+                "description": "Gmail, Slack, HubSpot i vlastní server MCP, připojíš jednou."
+            },
+            "routines": {
+                "label": "Rutiny",
+                "description": "Napiš kdy svými slovy, nebo je spustí webhook."
+            },
+            "lead-data": {
+                "label": "Data pro leady a SEO",
+                "description": "E-maily, telefony a pozice ve vyhledávání na požádání."
+            },
+            "desktop-app": {
+                "label": "Aplikace pro počítač",
+                "description": "Mac, Windows, Linux: ptej se a dostaň odpověď odkudkoli."
+            },
+            "mobile-app": {
+                "label": "Mobilní aplikace",
+                "description": "iPhone, iPad a Android. Schvaluješ rovnou z oznámení."
+            },
+            "runs-24-7": {
+                "label": "Běží 24/7",
+                "description": "Soukromý stroj v cloudu, který běží i se zavřeným notebookem."
+            },
+            "human-in-the-loop": {
+                "label": "Člověk ve smyčce",
+                "description": "Zeptá se, než něco odešle, utratí nebo spustí příkaz."
+            },
+            "bring-your-own-ai": {
+                "label": "Vlastní AI",
+                "description": "Poběží na tarifu Claude nebo ChatGPT, který už platíš."
+            },
+            "security": {
+                "label": "Zabezpečení",
+                "description": "Vlastní stroj, klíče mimo chat, otevřený kód."
+            },
+            "workspaces": {
+                "label": "Pracovní prostory",
+                "description": "Jedno přihlášení, pro každou firmu vlastní AI tým."
+            },
+            "team": {
+                "label": "Tým",
+                "description": "Pozvi všechny zdarma. Urči, kdo co smí."
+            },
+            "channels": {
+                "label": "Kanály",
+                "description": "Vlastní e-mail, tvůj Slack i tvoje hovory v Meet."
+            },
+            "api-and-mcp": {
+                "label": "API a MCP",
+                "description": "Ovládej Rerun z Claude, Cursor nebo jiného agenta."
+            }
+        },
+        "industryPages": {
+            "agencies": {
+                "label": "Agentury",
+                "description": "Pro každého klienta prostor s vlastními kolegy."
+            },
+            "freelancers": {
+                "label": "Freelanceři",
+                "description": "Celý tým pro jednoho člověka."
+            },
+            "consulting": {
+                "label": "Poradenství a koučink",
+                "description": "Podklady před každým hovorem, zápisky během něj."
+            },
+            "real-estate": {
+                "label": "Reality",
+                "description": "Ranní kontrola všech nájmů, obchody naceněné."
+            },
+            "saas": {
+                "label": "SaaS",
+                "description": "Leady nalezené, tikety roztříděné, novinky ohlášené."
+            },
+            "ecommerce": {
+                "label": "E-commerce",
+                "description": "Každá objednávka: odpovědi, vratky i doprava."
+            },
+            "creators": {
+                "label": "Tvůrci a média",
+                "description": "Klipy, příspěvky a odpovědi na komentáře ke každému videu."
+            },
+            "startups": {
+                "label": "Startupy",
+                "description": "Kolegové na práci, na kterou zatím nemůžeš nabírat."
+            },
+            "sales": {
+                "label": "Obchod",
+                "description": "Každý hovor zapsaný v CRM, navazující zpráva připravená."
+            },
+            "marketing": {
+                "label": "Marketing",
+                "description": "Od klíčového slova k příspěvku, pro tvou značku."
+            },
+            "legal": {
+                "label": "Právo a compliance",
+                "description": "První čtení každé smlouvy a každého spisu."
+            },
+            "recruiting": {
+                "label": "Nábor a HR",
+                "description": "Každá přihláška přečtená, užší výběr s důvody."
+            }
+        },
+        "useCasePages": {
+            "find-leads": {
+                "label": "Hledání leadů",
+                "description": "Lidé, kterým tvá nabídka sedí, a první e-mail hotový."
+            },
+            "seo": {
+                "label": "Buď vidět na Google",
+                "description": "Opravy podle dopadu, pozice kontrolované každé pondělí."
+            },
+            "create-content": {
+                "label": "Tvorba obsahu",
+                "description": "Z tvých poznámek články, tvým hlasem."
+            },
+            "post-on-social": {
+                "label": "Příspěvky na sítě",
+                "description": "Týden příspěvků, vyjdou po tvém schválení."
+            },
+            "run-ads": {
+                "label": "Správa reklam",
+                "description": "Útrata za reklamy každé ráno, změny až po tvém ano."
+            },
+            "triage-inbox": {
+                "label": "Ranní přehled",
+                "description": "Pošta roztříděná a odpovědi nachystané do 7:30."
+            },
+            "reply-to-customers": {
+                "label": "Odpovědi zákazníkům",
+                "description": "Návrhy odpovědí podle objednávky a tvých pravidel."
+            },
+            "track-sales": {
+                "label": "Sledování prodejů",
+                "description": "Prognóza hotová před pondělní poradou."
+            },
+            "watch-competitors": {
+                "label": "Sledování konkurence",
+                "description": "Změny jejich cen a stránek, před a po."
+            },
+            "build-software": {
+                "label": "Vývoj softwaru",
+                "description": "Z tiketů otestované změny, které schvaluješ."
+            }
+        },
+        "breadcrumb": "Drobečková navigace"
+    },
+    "github": {
+        "star": "Hvězdička",
+        "ariaStar": "Dej Rerun hvězdičku na GitHubu",
+        "ariaCount": "Rerun na GitHubu, {count} hvězdiček"
+    },
+    "heroCta": "Začni hned zdarma",
+    "finalCta": {
+        "proof": "Rerun používá {count, number}+ uživatelů",
+        "title": "Najmeš si prvního <chip>kolegu</chip>?",
+        "line": "{trialDays} dní, kdy {agents} kolegů pracuje na AI, kterou už platíš. Karta se dnes jen uloží a do {chargeDay}. dne nic neplatíš.",
+        "note": "{free} dnes · zrušíš jedním klikem"
+    },
+    "footer": {
+        "tagline": "AI kolegové na AI, kterou už platíš. Celý den, i se zavřeným notebookem.",
+        "productHuntAlt": "Rerun - AI kolegové s otevřeným kódem, kteří práci opravdu udělají | Product Hunt",
+        "social": "Rerun na {network}",
+        "columns": {
+            "compare": "Srovnání",
+            "aiModels": "Modely AI",
+            "resources": "Zdroje",
+            "freeTools": "Nástroje zdarma",
+            "company": "Firma"
+        },
+        "links": {
+            "download": "Stáhnout",
+            "allComparisons": "Všechna srovnání",
+            "allModels": "Všechny modely",
+            "blog": "Blog",
+            "docs": "Dokumentace",
+            "academy": "Akademie",
+            "templates": "Šablony",
+            "whatsNew": "Co je nového",
+            "support": "Podpora",
+            "personalAgents": "Osobní AI agenti",
+            "noCodeBuilders": "AI agenti bez programování",
+            "about": "O nás",
+            "findExpert": "Najít experta",
+            "becomeExpert": "Staň se expertem",
+            "brandKit": "Brand kit",
+            "partnerBadge": "Partnerský odznak",
+            "community": "Komunita",
+            "contact": "Kontakt"
+        },
+        "legal": {
+            "terms": "Podmínky",
+            "privacy": "Soukromí",
+            "cookies": "Cookies",
+            "refunds": "Vrácení peněz",
+            "dpa": "DPA",
+            "acceptableUse": "Pravidla používání",
+            "partnerTerms": "Podmínky white label"
+        },
+        "copyright": "© {year} Rerun, {legalName}. Všechna práva vyhrazena.",
+        "language": "Jazyk",
+        "cookieSettings": "Nastavení cookies"
+    },
+    "discord": "Přidej se na Discord",
+    "tabNudge": {
+        "firstCoworker": "Za 3 minuty máš prvního kolegu",
+        "allDay": "Kolegové, kteří pro tebe běží 24/7",
+        "welcomeGuest": "Vítej zpátky. Od prvního kolegy tě dělí 3 minuty.",
+        "welcomeMember": "Vítej zpátky. Tvoji kolegové běží v aplikaci.",
+        "start": "Začít zdarma",
+        "goToApp": "Do aplikace",
+        "dismiss": "Skrýt"
+    },
+    "notFound": {
+        "homeAria": "Úvod Rerun",
+        "title": "Tahle stránka vypadla z role.",
+        "body": "Hledaná stránka neexistuje nebo se přestěhovala. Vrátíme tě na správnou cestu.",
+        "back": "Zpět na úvod"
+    },
+    "crash": {
+        "title": "Něco se pokazilo.",
+        "body": "Na stránce nastala nečekaná chyba. Obnov ji a pokračuj, kde to skončilo.",
+        "reload": "Načíst znovu",
+        "back": "Zpět na úvod"
+    },
+    "og": {
+        "default": {
+            "line1": "Tvoje úkoly",
+            "line2": "vyřídí AI",
+            "accent": "I když spíš."
+        },
+        "experts": {
+            "line1": "Najmi ty nejlepší",
+            "accent": "experty na AI",
+            "cta": "Najmout experta",
+            "hire": "Najmout",
+            "badges": {
+                "Studio": "Studio",
+                "Freelancer": "Freelancer",
+                "Expert": "Expert"
+            }
+        },
+        "compare": {
+            "vs": "Rerun vs",
+            "cta": "Zobrazit srovnání"
+        }
+    },
+    "composerPlaceholder": "Napiš zprávu...",
+    "dialog": {
+        "close": "Zavřít"
+    },
+    "app": {
+        "download": "Stáhnout aplikaci",
+        "appStore": "Stáhnout v App Store",
+        "playStore": "Nyní na Google Play",
+        "menu": "macOS, Windows a Linux",
+        "desktop": "Aplikace pro počítač",
+        "mac": "macOS",
+        "windows": "Windows",
+        "linux": "Linux",
+        "appleSilicon": "Apple Silicon",
+        "intel": "Intel",
+        "x64": "x64",
+        "arm64": "Arm",
+        "appImage": "AppImage"
+    }
+}

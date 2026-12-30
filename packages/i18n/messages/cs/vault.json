@@ -1,0 +1,305 @@
+{
+    "title": "Vault",
+    "description": "Přihlas se do aplikace jednou a pak vyber kolegy, kteří ji budou používat.",
+    "row": {
+        "everyone": "Všichni kolegové",
+        "everyoneShort": "Vše",
+        "unused": "Zatím žádný kolega",
+        "usedBy": "{names}",
+        "usedByMore": "{names} a {count, plural, one {# další} few {# další} many {# dalšího} other {# dalších}}"
+    },
+    "status": {
+        "connected": "Připojeno",
+        "needsAuth": "Odhlášeno",
+        "signInRequired": "Je nutné přihlášení",
+        "needsConfig": "Nenastaveno"
+    },
+    "health": {
+        "title": "Připojení",
+        "test": "Otestovat připojení",
+        "testAgain": "Otestovat znovu",
+        "testing": "Testuje se…",
+        "stage": {
+            "saved": "Uloženo",
+            "authorized": "Autorizováno",
+            "connected": "Připojeno",
+            "operational": "Funkční"
+        },
+        "running": {
+            "authorized": "Kontrola klíče…",
+            "connected": "Spojení se serverem…",
+            "operational": "Výpis nástrojů…"
+        },
+        "badge": {
+            "operational": "Funkční",
+            "connected": "Připojeno",
+            "noTools": "Bez nástrojů",
+            "notTested": "Netestováno",
+            "noAnswer": "Bez odpovědi",
+            "failing": "Selhává"
+        },
+        "key": "Klíč",
+        "tools": "{count, plural, one {# nástroj} few {# nástroje} many {# nástroje} other {# nástrojů}}",
+        "coworkers": "{count, plural, =0 {žádný kolega} one {# kolega} few {# kolegové} many {# kolegy} other {# kolegů}}",
+        "block": {
+            "notSetUp": "Zatím nenastaveno.",
+            "signedOut": "Odhlášeno {when}. Jeho kolegové ho nemohou používat, dokud se někdo znovu nepřihlásí.",
+            "neverTested": "Zatím netestováno. Spusť test a zjisti, jestli to jeho kolegové můžou používat.",
+            "noTools": "Server odpovídá, ale nenabízí žádný nástroj: kolegové nemají co volat.",
+            "noCoworker": "Funguje, ale zatím to nemá žádný kolega."
+        },
+        "rawError": "Server hlásí",
+        "testedAgo": "Testováno {when}",
+        "passedAgo": "Prošlo {when}",
+        "signIn": {
+            "rejected": {
+                "title": "{name}: přihlášení odmítnuto.",
+                "detail": "Připoj znovu a přihlas se."
+            },
+            "forbidden": {
+                "detail": "Toto přihlášení nemůže číst tvůj účet {name}."
+            },
+            "outage": {
+                "detail": "Přihlášení zůstává. Zkus to za minutu znovu."
+            }
+        }
+    },
+    "detail": {
+        "signedOut": "Odhlášeno: jeho kolegové nemůžou používat {name}, dokud se někdo znovu nepřihlásí.",
+        "moreScopes": "Kolega potřebuje {count, plural, one {oprávnění, které} few {# oprávnění, která} many {# oprávnění, která} other {# oprávnění, která}} aplikace {name} neudělila. Připoj znovu a {count, plural, one {povol ho} few {povol je} many {povol je} other {povol je}}.",
+        "notSetUp": "{name}: zatím nenastaveno.",
+        "reconnect": "Znovu připojit",
+        "changeCredentials": "Změnit údaje",
+        "replaceValue": "Nahradit hodnotu",
+        "replace": "Nahradit",
+        "valueReplaced": "Hodnota nahrazena",
+        "everyone": "Všichni kolegové",
+        "everyoneHint": "Dostanou ho i později přidaní kolegové.",
+        "coworkers": "Kolegové",
+        "noCoworkers": "Zatím tu žádný kolega není.",
+        "hiddenCoworkers": "{count, plural, one {# kolega} few {# kolegové} many {# kolegy} other {# kolegů}} v Boxes, které nevidíš",
+        "variables": "Proměnné",
+        "rename": "Přejmenovat účet",
+        "accountName": "Název účtu",
+        "namePlaceholder": "Pojmenuj tento účet",
+        "renameSecret": "Přejmenovat tajný údaj",
+        "secretName": "Název tajného údaje",
+        "boxHolders": "{count, plural, =0 {V tomto Box ho nemá žádný kolega} other {Má ho {count} z {total}}}",
+        "wholeBox": "Všichni kolegové v {box}"
+    },
+    "delete": {
+        "button": "Smazat",
+        "title": "Smazat {name}?",
+        "loses": "Tito kolegové o něj přijdou: {names}.",
+        "nobody": "Nepoužívá ho žádný kolega.",
+        "confirm": "Smazat",
+        "deleted": "{name}: smazáno"
+    },
+    "reasons": {
+        "adminOnly": "Může to jen správce",
+        "manageBox": "Box tohoto kolegy nespravuješ",
+        "manageAny": "Pro přidání do Vault musíš spravovat Box",
+        "paidAppEveryone": "Placená aplikace se přidává kolegu po kolegovi",
+        "updateBox": "Stroj tvého pracovního prostoru umí přejmenovávat účty až po příští aktualizaci"
+    },
+    "addPage": {
+        "title": "Přidat do Vault",
+        "mcp": "Server MCP",
+        "secret": "Tajný údaj",
+        "api": "API"
+    },
+    "errors": {
+        "changeFailed": "Změnu se nepodařilo uložit"
+    },
+    "addSecret": {
+        "name": "Název",
+        "namePlaceholder": "Ostrý klíč Stripe",
+        "variable": "Proměnná",
+        "variableHint": "Kolegové ho čtou pod tímto názvem.",
+        "variableInvalid": "Písmena, číslice a podtržítka, nezačíná číslicí",
+        "value": "Hodnota",
+        "valueHint": "Už se nikdy nezobrazí.",
+        "add": "Přidat tajný údaj"
+    },
+    "addApi": {
+        "name": "Název",
+        "namePlaceholder": "Plánovací API",
+        "url": "Adresa",
+        "urlHint": "Požadavky zůstanou pod touto adresou.",
+        "urlInvalid": "Adresa https://",
+        "methods": "Povolené metody",
+        "auth": "Ověření",
+        "authBasic": "Basic",
+        "authBearer": "Bearer token",
+        "authNone": "Žádné",
+        "username": "Uživatelské jméno",
+        "password": "Heslo",
+        "token": "Token",
+        "add": "Přidat API"
+    },
+    "addMcp": {
+        "name": "Název",
+        "namePlaceholder": "Firemní dokumentace",
+        "target": "Adresa nebo příkaz",
+        "targetHint": "Adresa https, nebo příkaz, který stroj spustí.",
+        "header": "Hlavička",
+        "headerValue": "Hodnota",
+        "variable": "Proměnná",
+        "add": "Přidat server",
+        "addServers": "Přidat servery ({count})",
+        "incomplete": "Každému serveru dej název a adresu nebo příkaz",
+        "partlyAdded": "{count, plural, one {Přidán # server, další selhal: {reason}} few {Přidány # servery, další selhal: {reason}} many {Přidáno # serveru, další selhal: {reason}} other {Přidáno # serverů, další selhal: {reason}}}",
+        "addHeader": "Přidat hlavičku",
+        "auth": {
+            "key": "Klíč API",
+            "keyPlaceholder": "Vlož klíč",
+            "keyHint": "Posílá se s každým voláním. Bez přihlášení v prohlížeči.",
+            "emptyKeyHint": "Nech prázdné a přihlas se v prohlížeči, pokud to server bude chtít.",
+            "places": {
+                "bearer": "Authorization: Bearer",
+                "query": "V adrese",
+                "bearerShort": "Bearer",
+                "queryShort": "V URL"
+            },
+            "param": "Název parametru",
+            "tabs": {
+                "label": "Jak se připojit",
+                "key": "Klíč API",
+                "client": "Aplikace OAuth",
+                "headers": "Hlavičky"
+            },
+            "client": {
+                "redirect": "Redirect URI",
+                "redirectHint": "Přidej ho do aplikace OAuth, kterou vytvoříš u poskytovatele.",
+                "copy": "Kopírovat redirect URI",
+                "id": "Client ID",
+                "secret": "Client secret",
+                "methods": {
+                    "post": "Posílá se v těle požadavku",
+                    "basic": "Hlavička HTTP Basic",
+                    "postShort": "Tělo",
+                    "basicShort": "Basic"
+                }
+            }
+        }
+    },
+    "editMcp": {
+        "title": "Server",
+        "edit": "Upravit",
+        "save": "Uložit",
+        "cancel": "Zrušit",
+        "unchanged": "Beze změny",
+        "incomplete": "Dej serveru název a adresu nebo příkaz"
+    },
+    "paid": {
+        "openInAddons": "Spravovat v Doplňcích",
+        "paused": "Pozastaveno",
+        "connecting": "Připojuje se",
+        "disconnectDescription": "Jeho kolegové hned přijdou o nástroje {provider}. Místo v tarifu zůstane volné pro jiný účet.",
+        "disconnected": "{name}: odpojeno"
+    },
+    "list": {
+        "unnamed": "Účet bez názvu"
+    },
+    "naming": {
+        "title": "Pojmenuj tento účet",
+        "label": "Název účtu",
+        "hint": "Tento název se zobrazí tobě i kolegům všude, kde je {app}, tak vyber rozlišitelný.",
+        "work": "Pracovní",
+        "personal": "Osobní",
+        "others": "Tvoje další účty {app}",
+        "required": "Dej tomuto účtu název.",
+        "taken": "Tento název už má jiný účet {app}.",
+        "save": "Uložit"
+    },
+    "apps": {
+        "search": "Hledat aplikace",
+        "searchTitle": "Hledat",
+        "custom": "Vlastní",
+        "featured": "Doporučené",
+        "seeAll": "Zobrazit vše",
+        "connect": "Připojit",
+        "manage": "Spravovat",
+        "noMatch": "Nic pro „{query}“",
+        "signInFirst": "Přihlásit se",
+        "signIn": "Přihlásit znovu",
+        "accounts": "Účty",
+        "addAccount": "Přidat účet",
+        "coworkers": "Kolegové",
+        "whoUses": "Kolegové, kteří můžou používat {app}",
+        "moreApps": "{count, plural, one {# další aplikace} few {# další aplikace} many {# další aplikace} other {# dalších aplikací}}",
+        "categoryHeads": {
+            "productivity": {
+                "title": "Kde se pracuje",
+                "line": "Pošta, kalendáře, dokumenty a chaty."
+            },
+            "payments": {
+                "title": "Sleduj peníze",
+                "line": "Platby, faktury a bankovní účty."
+            },
+            "ecommerce": {
+                "title": "Řiď obchod",
+                "line": "Objednávky, produkty a e-shopy."
+            },
+            "crm": {
+                "title": "Poznej každého zákazníka",
+                "line": "Kontakty, obchody a konverzace."
+            },
+            "marketing": {
+                "title": "Dej o sobě vědět",
+                "line": "Příspěvky, kampaně a reklamy."
+            },
+            "seo": {
+                "title": "Stoupej ve výsledcích",
+                "line": "Klíčová slova, audity a pozice."
+            },
+            "analytics": {
+                "title": "Čti čísla",
+                "line": "Návštěvnost, trychtýře a využití."
+            },
+            "dev": {
+                "title": "Vydávej",
+                "line": "Kód, issues, nasazení a chyby."
+            },
+            "other": {
+                "title": "Všechno ostatní",
+                "line": "Další aplikace pro tvé kolegy."
+            }
+        },
+        "toolCount": "{count, plural, one {# nástroj} few {# nástroje} many {# nástroje} other {# nástrojů}}",
+        "toolsChange": "{count, plural, =0 {Všechny jen čtou} one {# z nich něco mění} few {# z nich něco mění} many {# z nich něco mění} other {# z nich něco mění}}",
+        "installed": "Nainstalované",
+        "categories": "Kategorie",
+        "appCount": "{count, plural, one {# aplikace} few {# aplikace} many {# aplikace} other {# aplikací}}",
+        "results": "{count, plural, =0 {Žádná aplikace} one {# aplikace} few {# aplikace} many {# aplikace} other {# aplikací}}",
+        "discover": "Objevovat"
+    },
+    "approval": {
+        "title": "Zveřejňování",
+        "askBeforePosting": "Ptát se před zveřejněním",
+        "askBeforePostingHint": "Kolega ti ukáže, co přes tuto aplikaci píše, a počká na tvé ano. Čtení projde."
+    },
+    "usagePrice": {
+        "post": "{count, plural, one {# kredit} few {# kredity} many {# kreditu} other {# kreditů}} za příspěvek"
+    },
+    "creditBilling": {
+        "title": "Fakturace",
+        "paidWith": "Platí se tvými kredity {brand}",
+        "usedUp": "Kredity došly",
+        "buy": "Koupit kredity",
+        "billing": "Fakturace"
+    },
+    "folderScope": {
+        "title": "Přístup",
+        "wholeDrive": "Celý Disk",
+        "someFolders": "Vybrané složky",
+        "folderCount": "{count, plural, one {# složka} few {# složky} many {# složky} other {# složek}}",
+        "search": "Hledat složky",
+        "myDrive": "Můj disk",
+        "myFiles": "Moje soubory",
+        "empty": "Žádné složky",
+        "noResults": "Žádná složka nenalezena",
+        "pickOne": "Vyber složku",
+        "failed": "Složky se nepodařilo načíst"
+    }
+}

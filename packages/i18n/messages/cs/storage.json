@@ -1,0 +1,108 @@
+{
+    "title": "Úložiště",
+    "description": "Co zabírá disk stroje",
+    "disk": {
+        "title": "Disk stroje",
+        "hint": "Všechno, co si tvoji kolegové nechávají: soubory, databáze, paměť."
+    },
+    "headline": {
+        "label": "Využitý disk",
+        "of": "z {total}",
+        "free": "{free} volných",
+        "measured": "změřeno {ago}",
+        "addStorage": "Přidat úložiště"
+    },
+    "kinds": {
+        "coworker": "Kolegové",
+        "shared": "Sdílené soubory",
+        "brain": "Brain",
+        "uploads": "Soubory z chatu",
+        "caches": "Mezipaměť",
+        "logs": "Protokoly",
+        "system": "Systém"
+    },
+    "hints": {
+        "coworker": "Jejich soubory, databáze, paměť a dovednosti",
+        "shared": "Sdílená složka a databáze",
+        "brain": "Firemní stránky a sdílené dovednosti",
+        "uploads": "Soubory poslané v chatech",
+        "caches": "Stažené instalace, v případě potřeby se stáhnou znovu",
+        "logs": "Co zapsal engine a příkazy",
+        "system": "Engine a operační systém"
+    },
+    "parts": {
+        "files": "Soubory",
+        "database": "Databáze",
+        "memory": "Paměť",
+        "skills": "Dovednosti",
+        "browser": "Prohlížeč"
+    },
+    "coworkerCount": "{count, plural, one {# kolega} few {# kolegové} many {# kolegy} other {# kolegů}}",
+    "grew": "{size} za týden",
+    "systemLocked": "Potřebné pro běh stroje",
+    "empty": "Nic velkého tu není",
+    "actions": {
+        "delete": "Smazat",
+        "clear": "Vymazat"
+    },
+    "confirm": {
+        "deleteTitle": "Smazat {name}?",
+        "deleteBody": "Uvolní se {size}. Tuhle akci nelze vrátit zpět.",
+        "deleteFolderBody": "Složka a všechno v ní zmizí a uvolní se {size}. Tuhle akci nelze vrátit zpět.",
+        "deleteManyTitle": "Smazat {count, plural, one {# soubor} few {# soubory} many {# souboru} other {# souborů}}?",
+        "deleteManyBody": "Uvolní se {size}. Tuhle akci nelze vrátit zpět.",
+        "deleteCta": "Smazat",
+        "clearTitle": "Vymazat {name}?",
+        "clearBody": "Uvolní se {size}. Kolegové si při další instalaci stáhnou, co budou potřebovat.",
+        "clearCta": "Vymazat",
+        "clearLogsBody": "Uvolní se {size}."
+    },
+    "overview": {
+        "title": "Co zaplňuje disk"
+    },
+    "cleanup": {
+        "freeLossless": "Uvolnit {size} bez jakékoli ztráty",
+        "freeLosslessHint": "Soubory, které si stroj v případě potřeby sám vytvoří znovu.",
+        "why": {
+            "caches": "Stažené balíčky pip, npm a modely, v případě potřeby se stáhnou znovu",
+            "logs": "Staré logy enginu a příkazů"
+        },
+        "largest": "Největší soubory",
+        "filters": {
+            "all": "Vše",
+            "coworker": "Kolegové",
+            "shared": "Sdílené",
+            "uploads": "Nahrané",
+            "caches": "Mezipaměť"
+        },
+        "picked": "{count, plural, one {# soubor} few {# soubory} many {# souboru} other {# souborů}} · {size}",
+        "unpick": "Zrušit výběr",
+        "deletePicked": "Smazat"
+    },
+    "makeRoom": {
+        "title": "Udělej místo",
+        "hint": "Co si žádá tvou pozornost, od největšího: nech si to, nebo to smaž, soubor po souboru.",
+        "grew": "Za týden přibylo {size}: k protřídění {count, plural, one {je jeho největší soubor} few {jsou jeho # největší soubory} many {je # jeho největšího souboru} other {je jeho # největších souborů}}.",
+        "forgotten": "Zapomenuté soubory",
+        "forgottenHint": "{count, plural, one {# velký soubor, který nikdo neupravil déle než měsíc.} few {# velké soubory, které nikdo neupravil déle než měsíc.} many {# velkého souboru, který nikdo neupravil déle než měsíc.} other {# velkých souborů, které nikdo neupravil déle než měsíc.}}",
+        "see": "Zobrazit"
+    },
+    "otherCoworkers": "Ostatní kolegové",
+    "freeAdminOnly": "Místo může uvolnit jen správce pracovního prostoru.",
+    "addStorageAdminOnly": "Úložiště může přidat jen správce pracovního prostoru.",
+    "freeFailed": "Místo se nepodařilo uvolnit. Zkus to za chvíli znovu.",
+    "error": {
+        "noEngine": {
+            "title": "Zatím žádný stroj",
+            "description": "Úložiště se zobrazí, jakmile na stroji pracovního prostoru poběží první kolega."
+        },
+        "unreachable": {
+            "title": "Úložiště teď není dostupné",
+            "description": "Stroj pracovního prostoru neodpovídá. Jakmile se vrátí, údaje se obnoví samy."
+        },
+        "outdated": {
+            "title": "Úložiště potřebuje novější stroj",
+            "description": "Na stroji pracovního prostoru běží starší verze. Úložiště se zobrazí po aktualizaci."
+        }
+    }
+}

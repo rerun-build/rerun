@@ -1,0 +1,277 @@
+{
+    "language": {
+        "field": "Jazyk",
+        "coworkers": "Jen pro tebe: tvoji kolegové mluví jazykem pracovního prostoru.",
+        "appLanguage": "Jazyk aplikace",
+        "automatic": "Automaticky",
+        "automaticHint": "Podle prohlížeče: {language}.",
+        "chosen": "Tvoje volba na všech zařízeních.",
+        "failed": "Jazyk se nepodařilo změnit. Zkus to znovu."
+    },
+    "display": {
+        "title": "Zobrazení",
+        "thisDevice": "Jen na tomto zařízení, projeví se hned.",
+        "theme": "Motiv",
+        "font": "Písmo",
+        "fontDefault": "Výchozí",
+        "fontSystem": "Systémové",
+        "fontSerif": "Patkové",
+        "themeHint": "Světlý, tmavý, nebo podle systému.",
+        "chatTextSize": "Velikost textu v chatu",
+        "chatTextSizeHint": "Mění se jen velikost zpráv v chatu.",
+        "small": "Malé",
+        "default": "Výchozí",
+        "large": "Velké",
+        "sidebar": "Postranní panel",
+        "sidebarCoworkers": "Kolegové",
+        "sidebarConversations": "Konverzace",
+        "chatWidth": "Šířka chatu",
+        "wide": "Široký",
+        "full": "Plný",
+        "enterKey": "Klávesa Enter",
+        "enterKeySend": "Odeslat",
+        "enterKeyNewLine": "Nový řádek",
+        "enterKeySendHint": "Shift + Enter pro nový řádek",
+        "enterKeyNewLineHint": "{mod} + Enter odešle",
+        "contextGauge": "Ukazatel kontextu",
+        "contextGaugeHint": "Zaplnění konverzace v poli pro zprávu.",
+        "linksHint": "Kde se otevírají odkazy z chatu.",
+        "animations": "Animace",
+        "reduceMotion": "Omezit pohyb",
+        "reduceMotionHint": "Okna a seznamy se objevují bez pohybu.",
+        "reduceMotionSystem": "Tvůj systém už pohyb omezuje",
+        "holidayTheme": "Sváteční motiv",
+        "holidayThemeHint": "Santovské čepice a sníh do 6. ledna",
+        "voice": "Hlas",
+        "readAloud": "Číst odpovědi nahlas",
+        "readAloudHint": "Každá nová odpověď kolegy se přečte hned, jak dorazí."
+    },
+    "microphone": {
+        "title": "Mikrofon",
+        "input": "Vstup",
+        "systemDefault": "Výchozí v systému",
+        "numbered": "Mikrofon {index}"
+    },
+    "profile": {
+        "photo": "Fotka",
+        "photoHelp": "Vidí ji tým u tvých zpráv a kurzoru.",
+        "dropPhoto": "Přetáhni sem fotku",
+        "changePhoto": "Změnit fotku",
+        "uploadPhoto": "Nahrát fotku",
+        "removePhoto": "Odebrat",
+        "name": "Jméno",
+        "namePlaceholder": "např. Ada Lovelace",
+        "notAnImage": "Vyber prosím obrázek.",
+        "failed": "Něco se pokazilo. Zkus to znovu."
+    },
+    "signIn": {
+        "email": {
+            "title": "E-mail",
+            "empty": "Nepřipojeno. Přidej e-mail a přihlašuj se kódem, který ti přijde do schránky."
+        },
+        "phone": {
+            "title": "Telefon",
+            "empty": "Nepřipojeno. Přidej číslo a přihlašuj se kódem přes WhatsApp nebo SMS.",
+            "otherAccount": "Toto číslo přihlašuje do jiného účtu {brand}. Změň ho, aby šlo přihlášení telefonem i tady."
+        },
+        "change": "Změnit",
+        "add": "Přidat",
+        "connect": "Připojit",
+        "disconnect": "Odpojit",
+        "connected": "Připojeno",
+        "notConnected": "Nepřipojeno.",
+        "onlyMethod": "{provider} je jediný způsob přihlášení připojený k tomuto účtu.",
+        "disconnectTitle": "Odpojit {provider}?",
+        "disconnectDescription": "Přes {provider} už se do tohoto účtu nepřihlásíš. Ostatní způsoby přihlášení fungují dál.",
+        "linkError": {
+            "identityTaken": "Tento účet {provider} už přihlašuje do jiného účtu {brand}.",
+            "denied": "Účet {provider} se nepřipojil.",
+            "failed": "Účet {provider} se nepodařilo připojit. Zkus to znovu."
+        }
+    },
+    "delete": {
+        "consequences": {
+            "shared": {
+                "title": "Sdílené pracovní prostory",
+                "description": "Opustíš všechny pracovní prostory, které sdílíš s týmem. Týmu zůstanou i s kolegy a soubory."
+            },
+            "own": {
+                "title": "Tvoje vlastní pracovní prostory",
+                "description": "Pracovní prostor, kde jsi jen ty, skončí natrvalo: kolegové se vypnou a stroj se smaže i se soubory."
+            },
+            "signIn": {
+                "title": "Přihlašování",
+                "description": "Všude tě odhlásíme. E-mail, účet Google i telefonní číslo se uvolní, takže se později můžeš zaregistrovat znovu."
+            }
+        },
+        "blocker": {
+            "current": "Jeho předplatné se stále obnovuje. Než smažeš účet, zruš ho ve Fakturaci.",
+            "other": "Jeho předplatné se stále obnovuje. Než smažeš účet, přepni do tohoto pracovního prostoru a zruš ho ve Fakturaci.",
+            "openBilling": "Otevřít fakturaci"
+        },
+        "submit": "Smazat účet",
+        "failed": "Účet se nepodařilo smazat.",
+        "store": {
+            "title": "{store, select, apple {Předplatné v App Store} other {Předplatné v Google Play}}",
+            "cancel": "{store, select, apple {Stále se obnovuje: zruš ho v nastavení iPhonu.} other {Stále se obnovuje: zruš ho v Obchodě Play.}}"
+        }
+    },
+    "security": {
+        "twoStep": "Dvoufázové ověření",
+        "on": "Zapnuto",
+        "off": "Vypnuto",
+        "onHint": "Při přihlášení se zadává i kód nebo klíč.",
+        "offHint": "Přihlášení má jen jeden krok. Přidej metodu a chraň svůj účet.",
+        "remove": "Odebrat",
+        "app": {
+            "title": "Ověřovací aplikace",
+            "description": "Šestimístný kód z aplikace.",
+            "added": "Přidáno {date}",
+            "setUp": "Nastavit",
+            "removeTitle": "Odebrat ověřovací aplikaci?",
+            "removeDescription": "Přihlášení už nebude vyžadovat její kód."
+        },
+        "passkeys": {
+            "title": "Přístupové klíče",
+            "description": "Touch ID, Face ID nebo bezpečnostní klíč.",
+            "add": "Přidat",
+            "addInBrowser": "Přidej přístupový klíč v prohlížeči: tato aplikace se k Touch ID ani Windows Hello nedostane.",
+            "notHere": "Přístupové klíče na této adrese nejsou dostupné.",
+            "rename": "Přejmenovat",
+            "used": "Přidáno {added} · použito {used}",
+            "neverUsed": "Přidáno {added} · zatím nepoužito",
+            "removeTitle": "Odebrat {name}?",
+            "removeDescription": "Tento přístupový klíč už tvůj účet neotevře.",
+            "failed": "Přístupový klíč se nepřidal. Zkus to znovu."
+        },
+        "lastMethod": "Toto je tvoje poslední metoda: dvoufázové ověření se vypne a záložní kódy přestanou fungovat.",
+        "backup": {
+            "title": "Záložní kódy",
+            "left": "Zbývá {left, number} z {total, number} · pro přihlášení bez telefonu",
+            "few": "{left, plural, =0 {Nezbývá žádný kód} one {Zbývá jen # kód z {total, number}} few {Zbývají jen # kódy z {total, number}} many {Zbývá jen # kódu z {total, number}} other {Zbývá jen # kódů z {total, number}}}: vytvoř nové",
+            "newCodes": "Nové kódy",
+            "newTitle": "Vytvořit nové záložní kódy?",
+            "newDescription": "Uložené kódy přestanou fungovat."
+        },
+        "sessions": {
+            "title": "Kde jsi v účtu",
+            "thisDevice": "Toto zařízení",
+            "signOut": "Odhlásit se",
+            "signOutOthers": "Odhlásit všude jinde",
+            "signOutOthersTitle": "Odhlásit všude jinde?",
+            "signOutOthersDescription": "Ve všech ostatních prohlížečích a aplikacích s tímto účtem se bude nutné přihlásit znovu.",
+            "signedOut": "Odhlášeno",
+            "activeNow": "Právě aktivní",
+            "lastActive": "Aktivní {ago}",
+            "lastActiveOn": "Naposledy aktivní {date}",
+            "device": {
+                "browserOn": "{browser} v systému {os}",
+                "browser": "{browser}",
+                "browserOnOs": "Prohlížeč v systému {os}",
+                "desktopOn": "{brand} pro počítač v systému {os}",
+                "desktop": "{brand} pro počítač",
+                "ios": "{brand} pro iPhone",
+                "android": "{brand} pro Android",
+                "unknown": "Neznámé zařízení"
+            }
+        },
+        "setup": {
+            "app": {
+                "title": "Nastavit ověřovací aplikaci",
+                "scan": "Naskenuj kód aplikací, nebo zadej klíč.",
+                "copyKey": "Kopírovat klíč",
+                "keyCopied": "Klíč zkopírován",
+                "codeLabel": "Šestimístný kód z aplikace",
+                "confirm": "Potvrdit",
+                "wrong": "Kód nesedí. Zkontroluj čas v telefonu a zkus další.",
+                "qrAlt": "QR kód k naskenování ověřovací aplikací"
+            },
+            "codes": {
+                "title": "Ulož si záložní kódy",
+                "intro": "Pokud přijdeš o telefon i přístupové klíče, každý kód otevře tvůj účet jednou. Znovu se už nezobrazí.",
+                "copy": "Kopírovat",
+                "download": "Stáhnout",
+                "saved": "Mám je uložené",
+                "copied": "Kódy zkopírovány",
+                "fileHeading": "Záložní kódy {brand} pro účet {account}. Každý kód otevře tvůj účet jednou."
+            },
+            "passkey": {
+                "title": "Pojmenuj přístupový klíč",
+                "renameTitle": "Přejmenovat přístupový klíč",
+                "added": "Přístupový klíč přidán",
+                "hint": "Dej mu název, který v seznamu poznáš.",
+                "save": "Uložit"
+            }
+        },
+        "passkeyNames": {
+            "mac": "Mac (Touch ID)",
+            "iphone": "iPhone (Face ID)",
+            "ipad": "iPad",
+            "windows": "Windows Hello",
+            "android": "Android",
+            "chromebook": "Chromebook",
+            "securityKey": "Bezpečnostní klíč",
+            "passkey": "Přístupový klíč"
+        },
+        "password": {
+            "title": "Heslo",
+            "notSet": "Nenastaveno",
+            "changed": "Změněno {date}",
+            "set": "Nastavit heslo",
+            "change": "Změnit",
+            "stepTitle": "Heslo",
+            "save": "Uložit heslo",
+            "saved": "Heslo uloženo"
+        }
+    },
+    "overview": {
+        "memberSince": "Členství od {date}",
+        "changePhoto": "Změnit fotku",
+        "edit": "Upravit profil",
+        "graph": {
+            "title": "{count, plural, one {# běh za poslední rok} few {# běhy za poslední rok} many {# běhu za poslední rok} other {# běhů za poslední rok}}",
+            "detail": "Tvoje návštěvy: {days, plural, one {# den} few {# dny} many {# dne} other {# dní}} · {streak, plural, =0 {teď žádná série} one {teď # den v řadě} few {teď # dny v řadě} many {teď # dne v řadě} other {teď # dní v řadě}}, tvůj rekord je {record, plural, one {# den} few {# dny} many {# dne} other {# dní}}",
+            "label": "{count, plural, one {# běh za poslední rok} few {# běhy za poslední rok} many {# běhu za poslední rok} other {# běhů za poslední rok}}",
+            "runs": "{count, plural, =0 {Žádné běhy} one {# běh} few {# běhy} many {# běhu} other {# běhů}}",
+            "here": "tvoje návštěva",
+            "less": "Méně",
+            "more": "Více"
+        },
+        "crew": {
+            "title": "Tvůj tým",
+            "detail": "Kolegové, kteří pro tebe letos udělali nejvíc",
+            "runs": "{count, plural, one {# běh} few {# běhy} many {# běhu} other {# běhů}}"
+        },
+        "card": {
+            "subtitle": "Můj rok {year} s kolegy",
+            "hoursValue": "{hours} h",
+            "hoursLabel": "předané práce",
+            "runsLabel": "{count, plural, one {běh} few {běhy} many {běhu} other {běhů}}",
+            "daysLabel": "{count, plural, one {aktivní den} few {aktivní dny} many {aktivního dne} other {aktivních dní}}",
+            "topValue": "Top {percent} %",
+            "topLabel": "pracovních prostorů {brand}"
+        },
+        "share": {
+            "title": "Sdílej svou kartu",
+            "withLink": "Každé sdílení nese tvůj doporučovací odkaz. Když si přes něj přítel pořídí předplatné, každý z vás získá měsíc.",
+            "withoutLink": "Stáhni si obrázek svého roku, nebo ho zkopíruj a zveřejni.",
+            "copy": "Kopírovat",
+            "copyLink": "Kopírovat odkaz",
+            "copied": "Zkopírováno",
+            "copyFailed": "Odkaz se nepodařilo zkopírovat.",
+            "postX": "Zveřejnit na X",
+            "linkedin": "LinkedIn",
+            "download": "Stáhnout",
+            "copyImage": "Kopírovat obrázek",
+            "pictureFailed": "Obrázek se nepodařilo vytvořit. Zkus to znovu.",
+            "postText": "Můj rok {year} s mými kolegy v {brand}",
+            "fileName": "muj-{year}-na-rerun.png"
+        },
+        "referrals": {
+            "count": "{count, plural, =0 {Přes tvůj odkaz se zatím nikdo nezaregistroval} one {# registrace díky tobě} few {# registrace díky tobě} many {# registrace díky tobě} other {# registrací díky tobě}}",
+            "none": "Za přítele s předplatným získá každý z vás měsíc.",
+            "statuses": "{subscribed, plural, one {# s předplatným} few {# s předplatným} many {# s předplatným} other {# s předplatným}} · {trial, plural, one {# ve zkušebním období} few {# ve zkušebním období} many {# ve zkušebním období} other {# ve zkušebním období}}",
+            "months": "{count, plural, one {# získaný měsíc} few {# získané měsíce} many {# získaného měsíce} other {# získaných měsíců}}"
+        }
+    }
+}

@@ -68,6 +68,12 @@ describe('phone helpers', () => {
         expect(countryByCode('SZ', 'mk').name).toBe('Есватини')
         expect(countryByCode('AC', 'mk').name).toBe('Остров Асенсион')
         expect(countryByCode('TA', 'mk').name).toBe('Тристан да Куња')
+        expect(countryByCode('DE', 'cs').name).toBe('Německo')
+        expect(countryByCode('CZ', 'cs').name).toBe('Česko')
+        expect(countryByCode('US', 'cs').name).toBe('Spojené státy')
+        expect(searchCountries('česko', 'cs').map(country => country.code)).toContain('CZ')
+        expect(countryByCode('AC', 'cs').name).toBe('Ascension')
+        expect(countryByCode('TA', 'cs').name).toBe('Tristan da Cunha')
     })
 
     it('names the countries in Traditional characters, the Taiwan way, for zh-TW', () => {

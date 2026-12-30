@@ -1,0 +1,39 @@
+{
+    "time": {
+        "today": "Dnes",
+        "yesterday": "Včera",
+        "now": "teď",
+        "minutesAgo": "{count} min",
+        "hoursAgo": "{count} h",
+        "daysAgo": "{count} d"
+    },
+    "actions": {
+        "close": "Zavřít",
+        "back": "Zpět",
+        "cancel": "Zrušit",
+        "done": "Hotovo",
+        "share": "Sdílet",
+        "update": "Aktualizovat",
+        "clear": "Vymazat"
+    },
+    "errors": {
+        "tryAgainShortly": "Zkus to za chvíli znovu.",
+        "generic": "Něco se pokazilo. Zkus to znovu.",
+        "requestFailed": "Požadavek selhal se stavem {status}",
+        "uploadFailed": "Nahrání selhalo se stavem {status}"
+    },
+    "unread": "Nepřečtené",
+    "viewer": {
+        "shareFailed": "Soubor se nepodařilo sdílet",
+        "noPreview": "Tento soubor nemá náhled. Nasdílej ho a otevři v jiné aplikaci.",
+        "downloadFailed": "Soubor se nepodařilo stáhnout. Zkontroluj připojení a zkus to znovu.",
+        "retry": "Zkusit znovu",
+        "position": "{index} / {total}"
+    },
+    "vault": {
+        "fromVault": "Už ve Vault",
+        "useAccount": "Použít {label}",
+        "manageBox": "Box tohoto kolegy nespravuješ",
+        "lendFailed": "Účet se nepodařilo použít"
+    }
+}

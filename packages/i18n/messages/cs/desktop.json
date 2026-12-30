@@ -1,0 +1,41 @@
+{
+    "session": {
+        "title": "Plocha: {name}",
+        "titleFallback": "Plocha",
+        "description": "Obrazovka, na které tento kolega pracuje. Co tu uděláš, to potom najde.",
+        "takeoverDescription": "Jsi v prohlížeči svého kolegy. Až bude moct pokračovat, klikni na Hotovo.",
+        "takeoverHoldsBrowser": "Prohlížeč tvého kolegy je pro tuto žádost už otevřený.",
+        "clipboardDenied": "Tvůj prohlížeč nedovolil {brand} číst schránku.",
+        "disconnectedDescription": "Připojení ke stroji se přerušilo. Nic se na něm neztratilo.",
+        "reconnect": "Znovu připojit",
+        "tryAgain": "Zkusit znovu"
+    },
+    "screen": {
+        "connecting": "Připojování k obrazovce…",
+        "unavailable": "Obrazovka není dostupná",
+        "wentAway": "Obrazovka zmizela",
+        "resize": "Změnit velikost obrazovky"
+    },
+    "notch": {
+        "browser": "Prohlížeč",
+        "closeBrowser": "Zavřít prohlížeč",
+        "files": "Soubory",
+        "terminal": "Terminál",
+        "paste": "Vložit",
+        "done": "Hotovo",
+        "close": "Zavřít"
+    },
+    "screenCard": {
+        "openBrowser": "Otevřít prohlížeč",
+        "takeControl": "Převzít ovládání"
+    },
+    "typing": {
+        "placeholder": "Piš na obrazovku",
+        "send": "Napsat",
+        "keys": {
+            "tab": "Tab",
+            "delete": "Delete",
+            "return": "Enter"
+        }
+    }
+}

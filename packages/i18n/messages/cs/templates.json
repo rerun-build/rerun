@@ -1,0 +1,316 @@
+{
+    "installFeedback": {
+        "noLongerAvailable": "„{title}“ už není k dispozici",
+        "alreadyOnBoard": "„{title}“ už na nástěnce máš",
+        "alreadyOnBoardHint": "Kolegové z této šablony se otevírají tam, kde zůstali.",
+        "notImported": "{name}: import se nezdařil.",
+        "inactiveCount": "{count, plural, one {# z nich je neaktivní: tvůj tarif nemá volné místo pro kolegu.} few {# z nich jsou neaktivní: tvůj tarif nemá volné místo pro kolegu.} many {# z nich je neaktivní: tvůj tarif nemá volné místo pro kolegu.} other {# z nich je neaktivních: tvůj tarif nemá volné místo pro kolegu.}}",
+        "landed": "{count, plural, one {Na nástěnce přistál # kolega ze šablony „{title}“} few {Na nástěnce přistáli # kolegové ze šablony „{title}“} many {Na nástěnce přistálo # kolegy ze šablony „{title}“} other {Na nástěnce přistálo # kolegů ze šablony „{title}“}}",
+        "openOne": "Některého otevři a spusť jeho instalaci: připojí s tebou, co potřebuje.",
+        "landedInactive": "Kolega přistál neaktivní: tvůj tarif nemá volné místo pro kolegu.",
+        "agentLanded": "„{name}“ přistál na nástěnce",
+        "teamLanded": "{count, plural, one {Na nástěnce přistál # kolega} few {Na nástěnce přistáli # kolegové} many {Na nástěnce přistálo # kolegy} other {Na nástěnce přistálo # kolegů}}",
+        "openIt": "Otevři ho a spusť instalaci: připojí s tebou, co potřebuje.",
+        "webhooksMoved": "{count, plural, one {# webhook dostal novou URL: nasměruj své služby na adresu kopie.} few {# webhooky dostaly novou URL: nasměruj své služby na adresu kopie.} many {# webhooku dostalo novou URL: nasměruj své služby na adresu kopie.} other {# webhooků dostalo novou URL: nasměruj své služby na adresu kopie.}}",
+        "schedulesDoubled": "{count, plural, one {# plán běží i na kopii. Pokud se práce nemá dělat dvakrát, vypni ho.} few {# plány běží i na kopii. Pokud se práce nemá dělat dvakrát, vypni je.} many {# plánu běží i na kopii. Pokud se práce nemá dělat dvakrát, vypni je.} other {# plánů běží i na kopii. Pokud se práce nemá dělat dvakrát, vypni je.}}",
+        "copyReady": "Má všechno, co měl originál, a je připravený k práci.",
+        "prepareBoxFailed": "Nepodařilo se připravit tvůj Box",
+        "settingUp": "Nastavuje se „{title}“",
+        "settingUpHint": "Tvoji kolegové se za chvíli objeví na nástěnce.",
+        "setUpFailed": "Nepodařilo se nastavit „{title}“"
+    },
+    "connectors": {
+        "none": "Bez aplikací",
+        "label": "Aplikace: {names}"
+    },
+    "creator": {
+        "rerunTeam": "Tým {brand}"
+    },
+    "about": {
+        "showMore": "Zobrazit více",
+        "showLess": "Zobrazit méně"
+    },
+    "agentCard": {
+        "comesWith": "Součástí je",
+        "apps": "Aplikace",
+        "skills": "Dovednosti",
+        "schedules": "Naplánované úkoly",
+        "webhooks": "Webhooky",
+        "more": "+{count} dalších"
+    },
+    "detail": {
+        "coworkers": "Kolegové",
+        "useCases": "Případy použití",
+        "alsoDoes": "{coworker} zvládá také",
+        "apps": "Aplikace",
+        "setupTime": "Doba nastavení",
+        "minutes": "{minutes} min",
+        "category": "Kategorie",
+        "about": "O šabloně",
+        "whatYouNeed": "Co budeš potřebovat",
+        "carousel": "kolegové v této šabloně",
+        "securityTitle": "Zabezpečení",
+        "securityBody": "Z šablony byly odstraněny přihlašovací údaje i soukromá data. Aplikace přijdou odpojené, autorizuješ je po importu."
+    },
+    "library": {
+        "title": "Knihovna šablon",
+        "templates": "Šablony",
+        "hideDetails": "Skrýt podrobnosti",
+        "newCoworker": "Nový kolega",
+        "createCoworker": "Vytvořit nového kolegu",
+        "filters": {
+            "app": "Aplikace",
+            "status": "Stav"
+        },
+        "search": {
+            "placeholder": "Hledat šablony",
+            "describe": "Popiš, co potřebuješ udělat",
+            "clear": "Vymazat hledání"
+        },
+        "mode": {
+            "coworkers": "Kolegové",
+            "use-cases": "Případy použití"
+        },
+        "nav": {
+            "discover": "Objevovat",
+            "all": "Vše"
+        },
+        "heading": {
+            "coworkers": "{count, plural, one {# kolega} few {# kolegové} many {# kolegy} other {# kolegů}}",
+            "useCases": "{count, plural, one {# případ použití} few {# případy použití} many {# případu použití} other {# případů použití}}",
+            "results": "Výsledky pro „{query}“",
+            "discoverEmpty": "Sem se uloží šablony, které vytvoříš.",
+            "discover": "Hotoví kolegové od lidí, kteří je sami používají."
+        },
+        "discover": {
+            "seeAll": "Zobrazit vše",
+            "forYou": "Pro tebe",
+            "forYouSubtitle": "Podle tvého oboru a aplikací, které používáš.",
+            "featured": "Doporučené",
+            "featuredSubtitle": "Ručně vybraná nastavení, která stojí za první pohled.",
+            "justAdded": "Nově přidané",
+            "justAddedSubtitle": "Nejnovější šablony zveřejněné na {brand}."
+        },
+        "empty": {
+            "filtered": "Těmto filtrům neodpovídá žádná šablona",
+            "none": "Zatím tu žádná šablona není",
+            "selfHosted": "Naber kolegu a pak ho ulož jako šablonu.",
+            "cloud": "Vytvoř si vlastní, nebo prodávej kolegy pod vlastní značkou.",
+            "become": "Stát se expertem Rerun"
+        }
+    },
+    "scratch": {
+        "title": "Začít od nuly",
+        "description": "Bez šablony. Pojmenuj kolegu a umísti ho do mřížky."
+    },
+    "section": {
+        "back": "Zpět na všechny šablony",
+        "filterBy": "Filtrovat podle: {title}"
+    },
+    "authoring": {
+        "prefill": "Kouzelné předvyplnění",
+        "altText": "Napsat alternativní text",
+        "content": {
+            "title": "Obsah",
+            "tagline": "Slogan",
+            "taglineHelp": "{count}/{limit}, jedna věta.",
+            "taglinePlaceholder": "Najde potenciální zákazníky, napíše první zprávu a připomíná se, dokud neodpoví.",
+            "longDescription": "Dlouhý popis",
+            "longDescriptionPlaceholder": "Co šablona dělá, pro koho je a co potřebuje k běhu."
+        },
+        "faq": {
+            "title": "Časté dotazy",
+            "hint": "Zobrazí se na veřejné stránce a vyhledávačům se posílá jako strukturovaná data FAQ.",
+            "empty": "Zatím žádná otázka. Předvyplň je, nebo nějakou přidej ručně.",
+            "question": "Otázka",
+            "questionPlaceholder": "Které účty je potřeba připojit?",
+            "answer": "Odpověď",
+            "answerPlaceholder": "Dvě nebo tři věty, které na otázku samy odpoví.",
+            "remove": "Odebrat tuto otázku",
+            "add": "Přidat otázku"
+        },
+        "media": {
+            "title": "Média",
+            "videoUrl": "URL videa",
+            "videoPlaceholder": "https://youtube.com/watch?v=… nebo odkaz na Loom",
+            "ogImage": "Vlastní OG obrázek",
+            "ogImagePlaceholder": "Nech prázdné a vygeneruje se",
+            "ogImageHelp": "Vyplň jen pro vlastní kartu na sociální sítě.",
+            "gallery": "Galerie",
+            "galleryHelp": "Nepovinné: karty místo toho vykreslují nástěnku kolegů. Obrázky ilustrují stránku s detailem, první je hlavní a přistane tam i vygenerovaný. Ulož, ať zůstanou. Doporučujeme alternativní text: obrázky se objeví na indexované stránce.",
+            "altCover": "Alt text (titulní)",
+            "alt": "Alternativní text",
+            "cover": "Titulní",
+            "remove": "Odebrat",
+            "dropOverlay": "Přetáhni obrázky",
+            "uploading": "Nahrává se…",
+            "drop": "Přetáhni sem obrázky, nebo klikni a vyber je"
+        },
+        "meta": {
+            "title": "Metadata",
+            "titleLabel": "Název",
+            "titlePlaceholder": "Outbound SDR",
+            "slug": "Slug",
+            "category": "Kategorie",
+            "setupTime": "Doba nastavení (minuty)",
+            "setupTimeHelp": "Zobrazí se na veřejné stránce. Ohledně nastavení aplikací nepřikrášluj.",
+            "tags": "Štítky",
+            "tagsPlaceholder": "oslovování, prodej, automatizace",
+            "tagsHelp": "Oddělené čárkou. Slouží k filtrování na veřejné stránce.",
+            "metaTitle": "Meta titulek",
+            "metaTitlePlaceholder": "{title}, šablona AI kolegy",
+            "metaTitleDefault": "Výchozí je název",
+            "metaDescription": "Meta popis",
+            "metaDescriptionHelp": "{count}/{limit}, ke zveřejnění je potřeba {min} až {limit} znaků.",
+            "metaDescriptionPlaceholder": "Jedna nebo dvě věty do výsledků vyhledávání."
+        }
+    },
+    "capture": {
+        "failedRequest": "Požadavek neprošel. Zkontroluj připojení a zkus to znovu.",
+        "steps": {
+            "select": {
+                "title": "Zachytit kolegy",
+                "description": "Vyber kolegy, jejichž složky se mají stát šablonou."
+            },
+            "review": {
+                "title": "Kontrola zabezpečení",
+                "description": "Zkontroluj, co si každý kolega nese, a před zachycením to potvrď."
+            },
+            "done": {
+                "title": "Zachyceno",
+                "description": "Archivy jsou uložené a šablona teď tyto kolegy popisuje."
+            }
+        },
+        "stages": {
+            "title": {
+                "title": "Pojmenuj šablonu",
+                "description": "Koncept se uloží hned po potvrzení.",
+                "points": {
+                    "private": "Soukromá do zveřejnění",
+                    "signed": "Podepsaná tvým jménem"
+                }
+            },
+            "select": {
+                "title": "Vyber kolegy",
+                "description": "Ze složky kolegy se pořídí snímek v aktuálním stavu.",
+                "points": {
+                    "snapshot": "Snímek, ne odkaz",
+                    "edits": "Pozdější úpravy zůstanou u tebe"
+                }
+            },
+            "review": {
+                "title": "Kontrola zabezpečení",
+                "description": "Tajné údaje se odstraní dřív, než cokoli opustí Box.",
+                "points": {
+                    "env": "Hodnoty env vymazané",
+                    "apps": "Aplikace resetované",
+                    "scan": "Sken tajných údajů v souborech a cestách",
+                    "memories": "Paměť zůstává u tebe"
+                }
+            },
+            "done": {
+                "title": "Zachycení",
+                "description": "Archiv se uloží soukromě a popisuje šablonu.",
+                "points": {
+                    "stored": "Uložené mimo dosah",
+                    "warnings": "Varování, ne překvapení"
+                }
+            }
+        },
+        "select": {
+            "emptyTitle": "Není koho zachytit",
+            "emptyDescription": "Nejdřív vytvoř kolegu v nějakém Box a pak se sem vrať.",
+            "box": "Box",
+            "boxPlaceholder": "Vyber Box s kolegy",
+            "boxFallback": "Box",
+            "coworkers": "Kolegové",
+            "coworkersIn": "Kolegové v {box}",
+            "search": "Hledat podle jména nebo přezdívky",
+            "selected": "Vybráno {selected} z {total}",
+            "clear": "Vymazat",
+            "selectAll": "Vybrat vše",
+            "noMatch": "Hledání neodpovídá žádný kolega."
+        },
+        "review": {
+            "reviewed": "Zkontrolováno: {approved} z {total, plural, one {# kolegy} few {# kolegů} many {# kolegy} other {# kolegů}}",
+            "files": "{kept} z {total} souborů, {size}",
+            "tools": "Nástroje",
+            "apps": "Aplikace",
+            "skills": "Dovednosti",
+            "schedules": "Plány",
+            "oneShot": "Jednorázové",
+            "webhooks": "Webhooky",
+            "memories": "Paměť",
+            "memoriesNote": "Záznamy: {count}, ve výchozím stavu se do archivu nepřidávají",
+            "removed": "Odstraněno při exportu",
+            "toProvide": "Na kopii zadat znovu",
+            "envKeys": "Klíče env",
+            "flagged": "Označené soubory",
+            "flaggedKept": "Pořád je zahrnuto {kept} z {total} souborů, které vypadají, že obsahují přihlašovací údaje. Poputují v archivu.",
+            "flaggedOut": "{count, plural, one {# soubor vypadá, že obsahuje přihlašovací údaje. Zůstane mimo archiv.} few {# soubory vypadají, že obsahují přihlašovací údaje. Zůstanou mimo archiv.} many {# souboru vypadá, že obsahuje přihlašovací údaje. Zůstane mimo archiv.} other {# souborů vypadá, že obsahuje přihlašovací údaje. Zůstanou mimo archiv.}}",
+            "install": "Instalace",
+            "chiefOfStaff": "Chief of Staff",
+            "filesGroup": "Soubory",
+            "hideFolder": "Skrýt složku",
+            "showFolder": "Zobrazit složku",
+            "kept": "Ponecháno {kept} z {total}",
+            "confirm": "Mám zkontrolováno, co si tento kolega nese",
+            "answerFirst": "Nejdřív odpověz na otázku k instalaci výše.",
+            "writeFirst": "Nejdřív napiš instrukce k instalaci výše.",
+            "flaggedTravel": "Označené soubory, které poputují v archivu: {count}.",
+            "nothingSecret": "Nic v tomto seznamu není tajný údaj, který by neměl odejít.",
+            "more": "+{count} dalších"
+        },
+        "tree": {
+            "collapse": "Sbalit",
+            "expand": "Rozbalit",
+            "flagged": "Označené: {count}"
+        },
+        "done": "{count, plural, one {Zachycen # kolega.} few {Zachyceni # kolegové.} many {Zachyceno # kolegy.} other {Zachyceno # kolegů.}} Šablona teď popisuje jejich dovednosti, plány a aplikace.",
+        "panel": {
+            "inspect": "Prohlédnout {count, plural, =0 {kolegy} one {# kolegu} few {# kolegy} many {# kolegy} other {# kolegů}}",
+            "reviewEach": "Pro zachycení zkontroluj každého agenta ({approved}/{total})",
+            "back": "Zpět",
+            "capture": "Zachytit"
+        },
+        "dialog": {
+            "cancel": "Zrušit",
+            "done": "Hotovo"
+        }
+    },
+    "categories": {
+        "agencies": "Agentury",
+        "ecommerce": "E-commerce",
+        "saas": "SaaS",
+        "sales": "Prodej",
+        "recruiting": "Nábor",
+        "real-estate": "Reality",
+        "legal": "Právo a compliance",
+        "creators": "Tvůrci",
+        "productivity": "Produktivita",
+        "other": "Ostatní"
+    },
+    "status": {
+        "draft": "Koncept",
+        "in_review": "Ke schválení",
+        "published": "Zveřejněné",
+        "unlisted": "Jen přes odkaz",
+        "archived": "Archivováno"
+    },
+    "cta": {
+        "place": "{count, plural, one {Umístit # kolegu} few {Umístit # kolegy} many {Umístit # kolegy} other {Umístit # kolegů}}",
+        "placeCaption": "{count, plural, one {Přetáhni ho na nástěnku, je připravený k práci.} few {Přetáhni je na nástěnku, jsou připravení k práci.} many {Přetáhni je na nástěnku, jsou připravení k práci.} other {Přetáhni je na nástěnku, jsou připravení k práci.}}",
+        "trialInstall": "Vyzkoušet zdarma a nainstalovat",
+        "planInstall": "Předplatit {plan}/měs. a nainstalovat",
+        "useTemplate": "Použít šablonu",
+        "nothingCaptured": "Do této šablony zatím není zachycený žádný kolega.",
+        "open": "Otevřít {name}",
+        "alreadyOnBoard": "Na nástěnce už je.",
+        "installAgain": "Nainstalovat znovu"
+    },
+    "activate": {
+        "routines": "Zapnout rutiny",
+        "webhooks": "Zapnout webhooky"
+    },
+    "boardAlt": "Nástěnka kolegů šablony {title}"
+}

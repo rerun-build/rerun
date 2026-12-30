@@ -1,0 +1,187 @@
+{
+    "header": {
+        "move": "Přesunout",
+        "moveChat": "Přesunout chat",
+        "position": {
+            "dockLeft": "Ukotvit vlevo",
+            "dockRight": "Ukotvit vpravo",
+            "float": "Plovoucí"
+        },
+        "newConversation": "Nová konverzace",
+        "conversations": "Konverzace"
+    },
+    "threads": {
+        "general": "Obecné",
+        "back": "Zpět na Obecné",
+        "untitled": "Nová konverzace"
+    },
+    "history": {
+        "title": "Konverzace",
+        "moreForGeneral": "Další akce pro Obecné",
+        "resetEmpty": "Zatím není co resetovat",
+        "resetBusy": "Počkej na dokončení odpovědi"
+    },
+    "resize": "Změnit velikost chatu",
+    "dock": {
+        "tooltip": "{named, select, yes {Hledej nebo se zeptej: {name}} other {Hledej nebo se zeptej Chief of Staff}} <key>{shortcut}</key>",
+        "failedReply": "Tady se něco pokazilo."
+    },
+    "nudge": {
+        "approval": "Potřebuje tvé schválení",
+        "question": "Potřebuje tvou odpověď",
+        "more": "+{count} navíc",
+        "review": "Zkontrolovat",
+        "answer": "Odpovědět",
+        "later": "Později"
+    },
+    "reply": {
+        "open": "Otevřít konverzaci",
+        "dismiss": "Skrýt"
+    },
+    "voice": {
+        "listening": "Poslouchám · pusť mezerník a odešli",
+        "transcribing": "Přepisuje se...",
+        "nothingHeard": "V nahrávce nebylo nic slyšet.",
+        "sendFailed": "Hlasovou zprávu se nepodařilo odeslat."
+    },
+    "pill": {
+        "prompts": {
+            "lastNight": "Co běželo včera v noci?",
+            "failedRun": "Proč ten běh selhal?",
+            "newCoworker": "Sestav mi nového kolegu"
+        },
+        "ask": "{named, select, yes {Zeptej se: {name}} other {Zeptej se Chief of Staff}}",
+        "send": "Odeslat"
+    },
+    "routines": {
+        "resumeFailed": "{name}: nepodařilo se obnovit",
+        "pauseFailed": "{name}: nepodařilo se pozastavit",
+        "renameFailed": "{name}: nepodařilo se přejmenovat",
+        "runFailed": "{name}: nepodařilo se spustit",
+        "started": "{name}: spuštěno",
+        "emptyTitle": "Zatím žádné rutiny",
+        "emptyDescription": "Požádej kolegu, aby něco dělal podle plánu (denní report, týdenní přehled), a objeví se to tady.",
+        "unknownCoworker": "Neznámý kolega",
+        "options": "Možnosti: {name}",
+        "rename": "Přejmenovat",
+        "edit": "Upravit",
+        "runNow": "Spustit teď"
+    },
+    "gettingStarted": {
+        "title": "Začínáme",
+        "hide": "Skrýt",
+        "skip": "Přeskočit",
+        "skipLabel": "Přeskočit: {step}",
+        "pillLabel": "Začínáme: hotovo {done} z {total}",
+        "steps": {
+            "phone": {
+                "title": "Ověř své telefonní číslo",
+                "description": "Na WhatsApp ti pošleme pár tipů, jak vytěžit ze zkušebního období maximum, a odkaz na mobilní aplikaci.",
+                "descriptionUnblock": "Kolega ti napíše na WhatsApp, když mu k rozjezdu něco chybí, třeba tvoje AI nebo nástroj k připojení."
+            },
+            "mobile_app": {
+                "title": "Nainstaluj mobilní aplikaci",
+                "description": "Kolegové v kapse a jejich žádosti v oznámeních."
+            },
+            "ai_provider": {
+                "title": "Zapoj své předplatné AI",
+                "description": "Claude, ChatGPT, SuperGrok, Google AI, Kimi Code nebo vlastní klíč API."
+            },
+            "work_tool": {
+                "title": "Připoj kolegovi pracovní nástroj",
+                "description": "LinkedIn, WhatsApp, Gmail… ať pracuje tam, kde ty.",
+                "titleNamed": "Připoj kolegovi {tool}"
+            },
+            "invite": {
+                "title": "Pozvi spolupracovníka",
+                "description": "Sdílej své kolegy s lidmi, se kterými pracuješ."
+            }
+        },
+        "prompts": {
+            "ai_provider": "Pomoz mi připojit předplatné Claude, ChatGPT, SuperGrok, Google AI nebo Kimi Code, nebo klíč API",
+            "invite": "Pomoz mi pozvat spolupracovníka",
+            "work_tool": "Pomoz mi připojit kolegovi pracovní nástroj, třeba LinkedIn, WhatsApp nebo Gmail"
+        },
+        "day": {
+            "available": "+{days, plural, one {# den} few {# dny} many {# dne} other {# dní}} od nás",
+            "granted": "{days, plural, one {Přidán # den} few {Přidány # dny} many {Přidáno # dne} other {Přidáno # dní}}"
+        },
+        "done": {
+            "title": "Tvůj pracovní prostor je připravený",
+            "description": "Kolegové teď můžou běžet sami."
+        }
+    },
+    "agentTabs": {
+        "chat": "Chat",
+        "actions": "K vyřízení",
+        "services": "Aplikace",
+        "mcp": "MCP",
+        "skills": "Dovednosti",
+        "data": "Databáze",
+        "memories": "Znalosti",
+        "files": "Soubory",
+        "published": "Zveřejněné",
+        "scheduled": "Rutiny",
+        "triggers": "Spouštěče",
+        "tools": "Schopnosti",
+        "monitoring": "Sledování",
+        "logs": "Protokoly",
+        "settings": "Nastavení"
+    },
+    "teamPulse": {
+        "coworkers": "{count, plural, one {# kolega} few {# kolegové} many {# kolegy} other {# kolegů}}",
+        "working": "Právě pracuje: {count}"
+    },
+    "teamEmptyState": {
+        "greeting": "{named, select, yes {Ahoj, tady {name}} other {Ahoj, tady tvůj Chief of Staff}}",
+        "greetingNamed": "{named, select, yes {Ahoj {firstName}, tady {name}} other {Ahoj {firstName}, tady tvůj Chief of Staff}}",
+        "greetingWithTeam": "{greeting}. Tady je tvůj tým.",
+        "emptySubtitle": "Zatím nemáš žádné kolegy. Řekni mi, jakou práci chceš předat, a prvního sestavím.",
+        "buildPrompt": "Sestav mi kolegu, který ",
+        "buildFirst": {
+            "title": "Sestavit prvního kolegu",
+            "description": "Popiš práci jednou větou"
+        },
+        "template": {
+            "title": "Začít ze šablony",
+            "description": "Hotoví kolegové pro tvůj typ podnikání",
+            "send": "Ukaž mi šablony vhodné pro moje podnikání"
+        },
+        "guide": {
+            "title": "Jak to funguje?",
+            "description": "Kolegové, Boxes a rutiny za dvě minuty",
+            "send": "Jak funguje {brand}?"
+        },
+        "checkWorking": {
+            "title": "Co dělá {name}?",
+            "description": "Právě pracuje",
+            "send": "Co právě teď dělá {mention}?"
+        },
+        "checkIdle": {
+            "title": "Co má {name} dnes za sebou?",
+            "description": "Projdi poslední běhy",
+            "send": "Co má {mention} dnes za sebou?"
+        },
+        "handOff": {
+            "title": "Zadat úkol: {name}",
+            "description": "Předám zadání a dohlédnu na to",
+            "prefill": "Zadej úkol pro {mention}: "
+        },
+        "build": {
+            "title": "Sestavit nového kolegu",
+            "description": "Na práci, kterou v týmu zatím nikdo nedělá"
+        }
+    },
+    "subscriptionCard": {
+        "title": "Spouštěj kolegy na vlastním tarifu",
+        "creditLeft": "Zbývá {left} z {total} kreditů",
+        "ownPlan": "S vlastním tarifem běh nestojí kredity",
+        "connect": "Připojit",
+        "apiKey": "Použít klíč API",
+        "notNow": "Teď ne",
+        "connected": "{name}: připojeno",
+        "connectedDetail": "Kolegové teď běží na něm.",
+        "declined": "Zatím zůstávají kredity {brand}",
+        "connectLater": "Připojit tarif"
+    }
+}

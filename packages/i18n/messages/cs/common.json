@@ -1,0 +1,21 @@
+{
+    "save": "Uložit",
+    "saving": "Ukládá se",
+    "cancel": "Zrušit",
+    "somethingWentWrong": "Něco se pokazilo. Zkus to znovu.",
+    "backToDashboard": "Zpět na přehled",
+    "notFound": {
+        "title": "Stránka nenalezena",
+        "body": "Tato stránka neexistuje, nebo se přesunula. Vrátíme tě na správnou cestu."
+    },
+    "crash": {
+        "title": "Něco se pokazilo",
+        "body": "Na stránce došlo k nečekané chybě. Tvoji kolegové i jejich práce jsou v pořádku. Načti stránku znovu a navaž tam, kde to skončilo.",
+        "reload": "Načíst znovu"
+    },
+    "readFailed": {
+        "title": "Nepodařilo se načíst",
+        "description": "Zkontroluj připojení a zkus to znovu.",
+        "retry": "Zkusit znovu"
+    }
+}

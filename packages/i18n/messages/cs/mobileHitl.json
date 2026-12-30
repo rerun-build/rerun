@@ -1,0 +1,211 @@
+{
+    "actions": {
+        "notNow": "Teď ne",
+        "explain": "Vysvětlit",
+        "skip": "Přeskočit",
+        "connect": "Připojit",
+        "connectNew": "Nový účet",
+        "connecting": "Připojování…",
+        "continue": "Pokračovat",
+        "signInAgain": "Přihlásit se znovu",
+        "loading": "Načítání…",
+        "openOnWeb": "Otevřít na webu",
+        "back": "Zpět",
+        "confirm": "Potvrdit",
+        "send": "Odeslat",
+        "next": "Další",
+        "save": "Uložit",
+        "saving": "Ukládání…"
+    },
+    "pending": {
+        "question": "{count, plural, =0 {Otázka čeká} one {Otázka čeká} few {# otázky čekají} many {# otázky čeká} other {# otázek čeká}}",
+        "approval": "{count, plural, =0 {Nutné schválení} one {Nutné schválení} few {Nutná # schválení} many {Nutných # schválení} other {Nutných # schválení}}",
+        "secret": "{count, plural, =0 {Potřebný přihlašovací údaj} one {Potřebný přihlašovací údaj} few {Potřebné # přihlašovací údaje} many {Potřebného # přihlašovacího údaje} other {Potřebných # přihlašovacích údajů}}",
+        "mcpNamed": "Přihlásit se: {name}",
+        "mcp": "Nutné přihlášení",
+        "service": "{count, plural, =0 {Aplikace k připojení} one {Aplikace k připojení} few {# aplikace k připojení} many {# aplikace k připojení} other {# aplikací k připojení}}",
+        "takeover": "Jsi na řadě na obrazovce",
+        "jumpTo": "{label}, přejít na položku",
+        "spend": "Výdaj ke schválení",
+        "computer": "Schval příkaz na #{computer}",
+        "computerLink": "Propoj svůj počítač",
+        "feature": "Žádost pro tým Rerun",
+        "health": "Sdílej zdravotní data"
+    },
+    "alert": {
+        "label": "Oznámení",
+        "heldLabel": "Zpráva pozdržena",
+        "runAnyway": "Přesto spustit",
+        "failed": "Nepodařilo se označit jako přečtené. Zkus to znovu.",
+        "marking": "Označování…",
+        "markAsRead": "Označit jako přečtené"
+    },
+    "approval": {
+        "label": "Vyžaduje schválení",
+        "approved": "Schváleno",
+        "approve": "Schválit",
+        "waitingFor": "Čeká se na: {name}",
+        "onlyApprover": "Odpovědět může jen {name}"
+    },
+    "decline": {
+        "placeholder": "Proč ne? (nepovinné)",
+        "reason": "Důvod"
+    },
+    "fallback": {
+        "replyBelow": "Odpověz níže, nebo",
+        "typeOnWeb": "Zadej to v {brand} na webu, nikdy v tomto chatu.",
+        "needsYou": "{name} čeká na tebe"
+    },
+    "steps": {
+        "previous": "Předchozí krok",
+        "next": "Další krok",
+        "goTo": "Přejít na krok {step} z {count}",
+        "position": "{step} / {count}"
+    },
+    "mcp": {
+        "label": "Nutné přihlášení",
+        "connected": "Připojeno",
+        "signInNeeded": "Nutné přihlášení",
+        "unreachable": "Nedostupný",
+        "customServer": "Vlastní server MCP",
+        "customServerAt": "Vlastní server MCP · {host}",
+        "signInTo": "Přihlásit se: {name}",
+        "loadFailed": "Server se nepodařilo načíst. Připoj ho na webu, nebo ho přeskoč."
+    },
+    "question": {
+        "dismiss": "Skrýt otázky",
+        "selectAll": "Vyber všechno, co platí",
+        "typeAnswer": "Napiš odpověď…",
+        "somethingElse": "Něco jiného",
+        "yourAnswer": "Tvoje odpověď",
+        "record": "Odpovědět hlasem",
+        "useRecording": "Použít nahrávku",
+        "discardRecording": "Zahodit nahrávku",
+        "retryRecording": "Zkusit přepsat znovu",
+        "uploadFailed": "Soubory se nepodařilo přiložit. Zkus to znovu."
+    },
+    "secret": {
+        "labelOne": "Potřebný přihlašovací údaj",
+        "labelMany": "Potřebné přihlašovací údaje",
+        "dismiss": "Skrýt žádost o přihlašovací údaj",
+        "storedAs": "Uloženo jako {key}",
+        "alreadySaved": "Už uloženo. Psaním to nahradíš",
+        "paste": "Vlož hodnotu",
+        "whereToFind": "Kde ji najdeš",
+        "storedNote": "Uloženo v tvém Box jako proměnná kolegy. Do modelu se nikdy neposílá.",
+        "vaultNote": "Uloženo ve Vault tvého pracovního prostoru. Do modelu se nikdy neposílá.",
+        "saveFailed": "Přihlašovací údaje se nepodařilo uložit"
+    },
+    "service": {
+        "label": "Aplikace k připojení",
+        "loadFailed": "Aplikace se nepodařilo načíst. Připoj je na webu, nebo je přeskoč.",
+        "loading": "Načítání aplikací…",
+        "webOnly": "U této aplikace se účet vybírá na webu. Připoj ji tam, nebo ji přeskoč.",
+        "connectFailed": "Aplikaci se nepodařilo připojit",
+        "connected": "{name}: připojeno",
+        "notFound": "V katalogu nenalezeno, přeskočeno.",
+        "skipped": "Přeskočeno.",
+        "orFree": "Nebo zdarma",
+        "useComputer": "Použít {site} na počítači",
+        "onComputer": "Na počítači, v {site}. Otevřu to a přihlášení nechám na tobě."
+    },
+    "receipts": {
+        "cancelled": {
+            "question": "Otázky přeskočeny",
+            "service": "Nastavení aplikace zavřeno",
+            "secret": "Sdílení klíčů odmítnuto",
+            "mcp": "Přihlášení přeskočeno",
+            "takeover": "Prohlížeč zůstal kolegovi",
+            "feature": "Žádost neodeslána",
+            "computerLink": "Zatím nepropojeno",
+            "health": "Zdravotní data zatím nesdílena"
+        },
+        "answer": "Odpověď",
+        "answers": "Odpovědi",
+        "answeredCount": "Zodpovězeno {answered} z {total}",
+        "skipped": "Přeskočeno",
+        "approval": "Schválení",
+        "approvals": "Schválení",
+        "approvalCount": "Schváleno: {approved}, teď ne: {declined}",
+        "approved": "Schváleno",
+        "notNow": "Teď ne",
+        "quotedNote": "„{note}“",
+        "connected": "Připojeno",
+        "notReconnected": "Znovu nepřipojeno",
+        "notFound": "Nenalezeno",
+        "onComputer": "Na počítači",
+        "inSite": "{name}, v {site}",
+        "apps": "Aplikace",
+        "appsConnected": "Připojeno {connected} z {total}",
+        "instead": "{name} (místo {replaced})",
+        "keys": "Klíče",
+        "keysStored": "Uloženo {stored} z {total}",
+        "stored": "Uloženo",
+        "storedOnBox": "Uloženo v Box. Kolega vidí jen názvy.",
+        "storedInVault": "Uloženo ve Vault. Chief of Staff vidí jen názvy.",
+        "mcpServer": "Server MCP",
+        "handedBackOn": "Prohlížeč vrácen na {url}",
+        "handedBack": "Prohlížeč vrácen",
+        "spend": "Placená data",
+        "approvedOnce": "Schváleno jednorázově",
+        "alwaysAllowed": "Povoleno natrvalo",
+        "featureSent": "Odesláno týmu Rerun: {title}",
+        "computerLinked": "Propojeno #{handle}"
+    },
+    "spend": {
+        "estimatedTotal": "Odhad celkem",
+        "creditsUnit": "{count, plural, one {kredit} few {kredity} many {kreditu} other {kreditů}}",
+        "creditsShort": "Zbývá jen {amount} {count, plural, one {kredit} few {kredity} many {kreditu} other {kreditů}}: dokup kredity na webu, nebo zvol Teď ne.",
+        "alwaysAllow": "Vždy povolit",
+        "approveOnce": "Schválit jednou",
+        "addCredits": "Přidat kredity",
+        "alwaysAllowFailed": "Nepodařilo se zapnout „Utrácet bez ptaní“. Toto schválení pořád platí, do výše odhadu."
+    },
+    "computer": {
+        "runOn": "Spustit na #{computer}",
+        "filesOn": "Použít soubory na #{computer}",
+        "deny": "Zamítnout",
+        "allow": "Povolit",
+        "alwaysProgram": "Vždy povolit {program}",
+        "alwaysFolder": "Vždy povolit tuto složku",
+        "interpreterWarning": "Vždy povolíš i každý kód, který {program} spustí",
+        "alwaysFailed": "Pravidlo se na počítači nepodařilo uložit: povoleno jen tentokrát.",
+        "inFolder": "Ve složce {folder}",
+        "folderNote": "„Vždy“ povolí všechny soubory ve složce {folder}",
+        "screen": {
+            "title": "Použít {app} na #{computer}",
+            "titleBy": "{coworker} chce použít {app} na #{computer}",
+            "note": "Dokud neskončí, používá tvoji myš a klávesnici. Pohni myší a vezmeš si je zpět.",
+            "routinesOff": "Rutiny je dál používat nebudou: tento počítač funguje, jen když je někdo v chatu",
+            "once": "Povolit jednou",
+            "longer": "Povolit na delší dobu",
+            "allWindows": "Všechna okna {app}",
+            "hour": "Na 1 hodinu",
+            "tonight": "Do večera",
+            "always": "Natrvalo",
+            "cancel": "Zrušit"
+        },
+        "mcp": {
+            "title": "Spustit {server} na #{computer}?",
+            "exact": "Jen přesně tento příkaz",
+            "hidden": "Skrytá hodnota",
+            "vault": "Vault",
+            "allow": "Povolit spuštění",
+            "failed": "Na počítači neuloženo. Zkus to znovu."
+        }
+    },
+    "feature": {
+        "kinds": {
+            "feature": "Funkce",
+            "bug": "Chyba",
+            "improvement": "Vylepšení"
+        },
+        "today": "<strong>Dnes:</strong> {workaround}",
+        "edit": "Upravit",
+        "done": "Hotovo",
+        "send": "Odeslat týmu",
+        "titleLabel": "Název",
+        "descriptionLabel": "Popis",
+        "sendFailed": "Žádost se nepodařilo odeslat. Zkus to znovu."
+    }
+}

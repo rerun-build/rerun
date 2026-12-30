@@ -1,0 +1,270 @@
+{
+    "toast": {
+        "close": "Zavřít oznámení",
+        "openConversation": "Otevřít konverzaci",
+        "coworker": "Kolega",
+        "scheduledTask": "{name} · Naplánovaný úkol"
+    },
+    "inbox": {
+        "unknownCoworker": "Kolega",
+        "markAll": {
+            "label": "Označit oznámení jako přečtená",
+            "markRead": "{count, plural, one {Označit # oznámení jako přečtené} few {Označit # oznámení jako přečtená} many {Označit # oznámení jako přečtená} other {Označit # oznámení jako přečtených}}",
+            "nothingToMark": "Není co označit",
+            "clearAll": "{count, plural, one {Vymazat vše, i # žádost} few {Vymazat vše, i # žádosti} many {Vymazat vše, i # žádosti} other {Vymazat vše, i # žádostí}}",
+            "confirmTitle": "Vymazat všechna oznámení?",
+            "confirmDescription": "{count, plural, one {# čekající žádost zmizí ze schránky bez odpovědi a kolega na ni bude čekat dál.} few {# čekající žádosti zmizí ze schránky bez odpovědi a kolegové na ně budou čekat dál.} many {# čekající žádosti zmizí ze schránky bez odpovědi a kolegové na ně budou čekat dál.} other {# čekajících žádostí zmizí ze schránky bez odpovědi a kolegové na ně budou čekat dál.}}",
+            "confirm": "Vymazat vše"
+        },
+        "detail": {
+            "close": "Zavřít",
+            "back": "Zpět",
+            "seeAll": "Zobrazit vše",
+            "seeAllCount": "Zobrazit vše ({count})",
+            "markRead": "Označit jako přečtené",
+            "notInList": "Tato novinka ještě v seznamu není",
+            "openConversation": "Otevřít konverzaci",
+            "noCoworker": "Tato novinka nepatří k žádnému kolegovi",
+            "status": {
+                "error": "Chyba",
+                "awaiting_question": "Otázka",
+                "awaiting_approval": "Schválení",
+                "awaiting_ack": "Nepřečtené",
+                "done": "Dokončeno",
+                "waiting_human": "Čeká"
+            }
+        },
+        "peek": {
+            "close": "Zavřít",
+            "back": "Zpět",
+            "openConversation": "Otevřít konverzaci",
+            "showMore": "Zobrazit víc",
+            "showLess": "Zobrazit méně",
+            "sent": "Odesláno: {agent}",
+            "stale": "Na tohle už odpověď přišla.",
+            "openToAnswer": "Pro odpověď otevři konverzaci.",
+            "answeredInConversation": "Na tohle se odpovídá v konverzaci.",
+            "busy": "{agent} ještě pracuje. Zkus to za chvíli znovu.",
+            "failed": "Odpověď neprošla. Zkus to znovu."
+        },
+        "decision": {
+            "approve": "Schválit",
+            "decline": "Zamítnout",
+            "approved": "Schváleno",
+            "declined": "Zamítnuto",
+            "sent": "Odesláno: „{answer}“",
+            "connect": "Připojit {app}"
+        },
+        "quickReply": {
+            "start": "Rychlá odpověď",
+            "title": "Čeká na tebe",
+            "progress": "{position} / {total}",
+            "progressLabel": "Žádost {position} z {total}",
+            "skip": "Přeskočit",
+            "waitingInConversation": "{agent} na tebe čeká v konverzaci.",
+            "allCaughtUp": "Všechno vyřízeno",
+            "passDone": "Kolo hotové",
+            "summary": "{which, select, both {{answered, plural, one {# zodpovězená} few {# zodpovězené} many {# zodpovězené} other {# zodpovězených}} · {skipped, plural, one {# přeskočená} few {# přeskočené} many {# přeskočené} other {# přeskočených}}} answered {{answered, plural, one {# zodpovězená} few {# zodpovězené} many {# zodpovězené} other {# zodpovězených}}} skipped {{skipped, plural, one {# přeskočená} few {# přeskočené} many {# přeskočené} other {# přeskočených}}} other {}}",
+            "stillWaiting": "Ještě na tebe čeká",
+            "backToInbox": "Zpět do schránky",
+            "goThroughSkipped": "Projít přeskočené"
+        },
+        "untitledSession": "Relace bez názvu",
+        "mention": {
+            "title": "{name} tě zmiňuje",
+            "body": "V {agent} · {message}"
+        }
+    },
+    "settings": {
+        "scopeTitle": "Na co tě upozornit",
+        "recommended": "Doporučeno",
+        "notificationsFor": "Oznámení pro {name}",
+        "scopes": {
+            "everything": {
+                "label": "Všechno",
+                "detail": "Každý běh v pracovním prostoru, ať ho spustil kdokoli."
+            },
+            "mine": {
+                "label": "Moje běhy a co sleduju",
+                "detail": "Běhy, které spouštím, konverzace, kde jsem, kolegové, které sleduju."
+            },
+            "needed": {
+                "label": "Jen když je mě potřeba",
+                "detail": "Otázky, schválení a chyby v mých bězích a zmínky. Dokončený běh je potichu."
+            },
+            "nothing": {
+                "label": "Nic",
+                "detail": "Schránku si kontroluju po svém."
+            }
+        },
+        "modes": {
+            "default": {
+                "label": "Výchozí",
+                "yourSetting": "Tvoje nastavení: „{scope}“."
+            },
+            "everything": {
+                "label": "Veškerá aktivita",
+                "hint": "Každý běh, ať ho spustil kdokoli."
+            },
+            "muted": {
+                "label": "Ztlumeno",
+                "hint": "Nic. Na nástěnce je to vidět dál."
+            }
+        },
+        "bell": {
+            "title": "Upozorňovat na: {name}",
+            "follow": "Sledovat jeho naplánované úkoly",
+            "noSchedule": "{name} zatím nemá žádný naplánovaný úkol",
+            "nothingScheduled": "Zatím nic naplánováno.",
+            "scheduled": "Naplánované: {count}. Zastihnou tě jako vlastní běhy.",
+            "allSettings": "Všechna nastavení oznámení"
+        },
+        "perCoworker": {
+            "title": "Kolegové s výjimkou",
+            "detail": "Ti, kteří se neřídí nastavením výše. Nastavíš i zvonkem u každého kolegy.",
+            "add": "Přidat",
+            "allListed": "Všichni kolegové už v seznamu jsou",
+            "empty": "Všichni se řídí nastavením výše.",
+            "following": "Sleduje jeho naplánované úkoly",
+            "alreadyDefault": "{name} se už řídí tvým nastavením",
+            "reset": "Obnovit: {name}",
+            "emptyTitle": "Žádný kolega s výjimkou"
+        },
+        "channels": {
+            "title": "Kde tě upozorníme",
+            "toast": {
+                "label": "V aplikaci",
+                "description": "Bublina nad schránkou, dokud je aplikace {brand} otevřená."
+            },
+            "sound": {
+                "label": "Zvuk",
+                "description": "Jen když tě kolega potřebuje nebo se něco pokazí.",
+                "play": "Přehrát zvuk oznámení"
+            },
+            "email": {
+                "label": "E-mail",
+                "description": "Když tě potřebuje a nejsi u toho. Jeden e-mail na událost, nikdy víc než 3 denně."
+            },
+            "detail": "Když se tě běh týká, podle nastavení výše.",
+            "silentDetail": "Dokud je výše zvoleno „Nic“, nic ti nepošleme.",
+            "silentReason": "Výše máš zvoleno „Nic“"
+        },
+        "accountEmails": {
+            "title": "E-maily od {brand}",
+            "sentTo": "Posílají se na {email}, stejně ve všech pracovních prostorech.",
+            "sameEverywhere": "Stejné ve všech pracovních prostorech.",
+            "billing": {
+                "label": "Zkušební období a fakturace",
+                "description": "Konec zkušebního období, faktury a když kredity nebo účet AI zastaví kolegu.",
+                "off": "Vypnuto: nedáme ti vědět, když se kolega zastaví kvůli nedostatku kreditů."
+            },
+            "product": {
+                "label": "Novinky o produktu",
+                "description": "Nové funkce a občas pár tipů."
+            },
+            "coworkerAlerts": {
+                "title": "Upozornění od kolegů",
+                "description": "Selhaný běh nebo čekající schválení: nastavuje se pro každý pracovní prostor.",
+                "row": "Oznámení pracovního prostoru",
+                "rowHint": "V nastavení prostoru"
+            },
+            "billingNoCredits": {
+                "description": "Konec zkušebního období, faktury a když účet AI zastaví kolegu.",
+                "off": "Vypnuto: nedáme ti vědět, když se kolega zastaví."
+            }
+        },
+        "saveFailed": "Nastavení oznámení se nepodařilo uložit",
+        "networkError": "Chyba sítě",
+        "alerts": {
+            "title": "Upozorni mě, když",
+            "detail": "Jen tvoje. Počítá se z běhů, které vidíš.",
+            "kinds": {
+                "failures": {
+                    "label": "Běhy selžou"
+                },
+                "routine": {
+                    "label": "Rutina neuspěje"
+                },
+                "approvals": {
+                    "label": "Schválení čekají"
+                }
+            },
+            "windowNames": {
+                "1": "1 hodinu",
+                "24": "24 hodin",
+                "168": "7 dní"
+            },
+            "summary": {
+                "failures": "<b>{count, plural, one {# běh selže} few {# běhy selžou} many {# běhu selže} other {# běhů selže}}</b> za <b>{window}</b>, pro <b>{scope}</b>",
+                "routine": "<b>{count, plural, one {Rutina selže} few {Rutina selže #krát po sobě} many {Rutina selže #krát po sobě} other {Rutina selže #krát po sobě}}</b>, pro <b>{scope}</b>",
+                "approvals": "Schválení čeká déle než <b>{wait}</b>, pro <b>{scope}</b>"
+            },
+            "scope": {
+                "every": "Každý kolega",
+                "inSentence": "každého kolegu",
+                "many": "{count, plural, one {# kolegu} few {# kolegy} many {# kolegy} other {# kolegů}}"
+            },
+            "channel": {
+                "app": "V aplikaci",
+                "email": "Aplikace a e-mail",
+                "appInSentence": "v aplikaci",
+                "emailInSentence": "v aplikaci i e-mailem"
+            },
+            "estimate": "{count, plural, =0 {Za posledních 7 dní by se nespustilo.} one {Za posledních 7 dní by se spustilo jednou.} few {Za posledních 7 dní by se spustilo #krát.} many {Za posledních 7 dní by se spustilo #krát.} other {Za posledních 7 dní by se spustilo #krát.}}",
+            "rules": {
+                "add": "Nové upozornění",
+                "fired": "{count, plural, =0 {Tento týden klid} one {Tento týden jednou spuštěno} few {Tento týden #krát spuštěno} many {Tento týden #krát spuštěno} other {Tento týden #krát spuštěno}}",
+                "startTitle": "Začni jedním",
+                "startDetail": "Vyber ho a pak uprav.",
+                "use": "Použít upozornění",
+                "limit": "Upozornění můžeš mít nejvýš {max}. Jedno smaž a přidáš další.",
+                "off": "Vypnuto"
+            },
+            "values": {
+                "failures": "{count, plural, one {# běh} few {# běhy} many {# běhu} other {# běhů}}",
+                "routine": "{count, plural, one {rutina selže} few {rutina selže #krát po sobě} many {rutina selže #krát po sobě} other {rutina selže #krát po sobě}}",
+                "approvals": "{count, plural, =24 {1 den} =48 {2 dny} one {# hodinu} few {# hodiny} many {# hodiny} other {# hodin}}"
+            },
+            "sentence": {
+                "failures": "Dej mi vědět, když <countToken></countToken> {count, plural, one {selže} few {selžou} many {selže} other {selže}} za <windowToken></windowToken>, pro <scopeToken></scopeToken>, <channelToken></channelToken>.",
+                "routine": "Dej mi vědět, když <countToken></countToken>, pro <scopeToken></scopeToken>, <channelToken></channelToken>.",
+                "approvals": "Dej mi vědět, když schválení čeká déle než <countToken></countToken>, pro <scopeToken></scopeToken>, <channelToken></channelToken>."
+            },
+            "editor": {
+                "delete": "Smazat upozornění",
+                "confirmTitle": "Smazat upozornění?",
+                "confirmDescription": "Až k tomu dojde, nedáme ti vědět."
+            },
+            "loadFailed": "Upozornění se nepodařilo načíst.",
+            "retry": "Zkusit znovu"
+        },
+        "scopeDetail": "Jen v tomto pracovním prostoru: ostatní prostory mají vlastní nastavení."
+    },
+    "emailPreferences": {
+        "coworkerTitle": "Oznámení od kolegů",
+        "email": {
+            "label": "E-mail",
+            "description": "Když tě kolega potřebuje a nejsi u toho. Jeden e-mail na událost, nikdy víc než 3 denně."
+        },
+        "saveFailed": "Předvolby se nepodařilo uložit",
+        "saving": "Ukládání…",
+        "saved": "Všechny změny uloženy"
+    },
+    "notices": {
+        "slotsPaused": "{provider}: tvůj tarif teď zahrnuje {slots, plural, one {# místo} few {# místa} many {# místa} other {# míst}}, takže {paused, plural, one {# připojený účet je pozastavený} few {# připojené účty jsou pozastavené} many {# připojeného účtu je pozastaveno} other {# připojených účtů je pozastaveno}}. Přidej místo ve Fakturaci a {paused, plural, one {účet se vrátí} few {účty se vrátí} many {účty se vrátí} other {účty se vrátí}}.",
+        "workspaceBack": "Tvůj pracovní prostor je zpět. Znovu připoj účet {provider} v Nastavení → Aplikace, aby ho kolegové mohli zase používat.",
+        "trialEndsSoon": "Tvoje bezplatné místo pro {provider} končí {endsAt, date, long}. Pak se z něj stane placené místo v tarifu. Pokud ho nechceš, odpoj účet dřív v Nastavení → Aplikace.",
+        "trialEndedPlanInactive": "Bezplatné místo pro {provider} skončilo, když tvůj tarif není aktivní, takže {account, select, none {účet je pozastavený} other {účet {account} je pozastavený}}. Do týdne přidej místo ve Fakturaci, jinak se účet odpojí.",
+        "trialEndedDeclined": "Bezplatné místo pro {provider} skončilo a karta byla zamítnuta, takže {account, select, none {účet je pozastavený} other {účet {account} je pozastavený}}. Do týdne přidej místo ve Fakturaci, jinak se účet odpojí.",
+        "rateLimited": "{provider} chce, aby {account, select, none {jeden z tvých účtů} other {účet {account}}} zpomalil. Kolegové ho 24 hodin nepoužijí, aby byl účet v bezpečí.",
+        "signedOut": "{provider}: {account, select, none {jeden z tvých účtů} other {účet {account}}} je odhlášený. Znovu ho připoj v Nastavení → Aplikace, aby ho kolegové mohli zase používat.",
+        "budgetExhausted": "Kredity {brand} na tento měsíc jsou vyčerpané. Naplánované a spouštěné běhy na modelech {brand} stojí a kolegové nemůžou kupovat leady, data SEO ani ze sociálních sítí, dokud se kredity neobnoví nebo je nedokoupíš.",
+        "rerunCreditNotIncluded": "Tvůj tarif neobsahuje kredity {brand}, takže kolegové nemůžou běžet na modelech {brand} ani kupovat leady, data SEO nebo ze sociálních sítí. Spouštěj je na vlastní AI v Poskytovatelích AI, nebo si kup kredity {brand}.",
+        "managedCreditOut": "Tento pracovní prostor je bez kreditů. O další požádej {manager}: do té doby naplánované a spouštěné běhy stojí a kolegové nemůžou kupovat leady, data SEO ani ze sociálních sítí.",
+        "managedCreditNotGiven": "Od {manager} tento pracovní prostor nedostal žádné kredity, takže kolegové nemůžou běžet na modelech {manager} ani kupovat leady, data SEO nebo ze sociálních sítí. Spouštěj je na vlastní AI v Poskytovatelích AI.",
+        "vaultLost": "{app}: už to nefunguje. Znovu to připoj ve Vault, ať to kolegové můžou zase používat.",
+        "runAlertFailures": "{count, plural, one {Selhal # běh} few {Selhaly # běhy} many {Selhalo # běhu} other {Selhalo # běhů}} za {hours, select, 1 {poslední hodinu} 24 {posledních 24 hodin} other {posledních 7 dní}}{agent, select, none {} other {, kolega: {agent}}}.",
+        "runAlertRoutine": "{count, plural, one {Rutina {routine} u kolegy {agent} selhala.} few {Rutina {routine} u kolegy {agent} selhala #krát po sobě.} many {Rutina {routine} u kolegy {agent} selhala #krát po sobě.} other {Rutina {routine} u kolegy {agent} selhala #krát po sobě.}}",
+        "runAlertApprovals": "{count, plural, one {Žádost čeká} few {# žádosti čekají} many {# žádosti čeká} other {# žádostí čeká}} déle než {hours, plural, =24 {1 den} =48 {2 dny} one {# hodinu} few {# hodiny} many {# hodiny} other {# hodin}}{agent, select, none {} other {, kolega: {agent}}}."
+    }
+}

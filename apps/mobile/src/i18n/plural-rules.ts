@@ -55,6 +55,11 @@ function cardinal(locale: Locale, value: number): PluralCategory {
         const digits = String(absolute).split('.')[1] ?? String(absolute)
         return digits.endsWith('1') && !digits.endsWith('11') ? 'one' : 'other'
     }
+    if (locale === 'cs') {
+        if (!integer) return 'many'
+        if (absolute === 1) return 'one'
+        return absolute >= 2 && absolute <= 4 ? 'few' : 'other'
+    }
     if (locale === 'he') {
         if (absolute === 1 && integer) return 'one'
         if (Math.floor(absolute) === 0 && !integer) return 'one'
@@ -78,6 +83,7 @@ const CARDINAL_CATEGORIES: Partial<Record<Locale, PluralCategory[]>> = {
     uk: ['one', 'few', 'many', 'other'],
     ru: ['one', 'few', 'many', 'other'],
     sr: ['one', 'few', 'other'],
+    cs: ['one', 'few', 'many', 'other'],
     vi: ['other'],
 }
 

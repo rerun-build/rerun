@@ -1,0 +1,1439 @@
+{
+    "credits": "{count, plural, one {# kredit} few {# kredity} many {# kreditu} other {# kreditů}}",
+    "plan": {
+        "billed": {
+            "monthly": "{price}/měs.",
+            "yearly": "{price}/rok"
+        },
+        "yourRenewal": "obnovení",
+        "status": {
+            "ends": "Končí {date}"
+        },
+        "success": {
+            "done": "Hotovo",
+            "backOnTitle": "Pro je zase zapnuté",
+            "backOnBody": "Tarif se obnoví {date}."
+        },
+        "acceptTerms": "Nejdřív přijmi podmínky",
+        "pleaseWait": "Počkej prosím",
+        "nextInvoice": "Další faktura",
+        "overview": {
+            "title": "Fakturace",
+            "invoices": "Faktury",
+            "viewAll": "Zobrazit vše",
+            "creditUsage": "Využití kreditů",
+            "creditsLeft": "Zbývá {credits}"
+        },
+        "change": {
+            "changeScheduledTitle": "Změna naplánována",
+            "changeToSlots": "Změnit na {count, plural, one {<n></n> slot {provider}} few {<n></n> sloty {provider}} many {<n></n> slotu {provider}} other {<n></n> slotů {provider}}}",
+            "changeAppSlots": "Změň sloty aplikací",
+            "dueTodayTaxIncluded": "K úhradě dnes včetně daně",
+            "from": "Od {date}",
+            "until": "Do {date}",
+            "keepMyPlan": "Ponechat tarif",
+            "confirmAndPay": "Potvrdit a zaplatit",
+            "scheduleFor": "Naplánovat na {date}",
+            "nothingToday": "Dnes se nic nestrhne."
+        },
+        "cancelPending": {
+            "endOfPeriod": "konec období",
+            "resumeFailed": "Tarif se nepodařilo obnovit"
+        },
+        "card": {
+            "notSaved": "Kartu se nepodařilo uložit"
+        },
+        "pastDue": {
+            "declinedOn": "Platba {amount} ze dne {date} byla zamítnuta.",
+            "lastDeclined": "Poslední platba byla zamítnuta.",
+            "paused": "Tvůj pracovní prostor je pozastavený a vrátí se, jakmile platba projde.",
+            "keepRunning": "Zaplať teď, ať tvůj pracovní prostor běží dál.",
+            "cta": "Upravit kartu a zaplatit"
+        },
+        "invoices": {
+            "loadFailed": "Faktury se nepodařilo načíst",
+            "status": {
+                "draft": "Koncept",
+                "open": "Neuhrazená",
+                "uncollectible": "Nedobytná",
+                "void": "Zrušená"
+            }
+        },
+        "credit": {
+            "addedTitle": "Kredity přidány",
+            "addedBody": "{count, plural, one {# kredit je} few {# kredity jsou} many {# kreditu je} other {# kreditů je}} ve tvém pracovním prostoru. Kredity nikdy nepropadnou a tvoji kolegové pokračují tam, kde přestali.",
+            "title": "Koupit kredity {brand}",
+            "checkoutFootnote": "Zaplatíš na zabezpečené stránce Stripe a pak se vrátíš sem."
+        }
+    },
+    "lifetime": {
+        "badge": "Doživotní",
+        "title": "Rerun Lifetime",
+        "subtitle": "Neomezený počet kolegů · jednou zaplaceno, navždy tvoje",
+        "appsDescription": "Další superschopnosti pro tvé kolegy, účtované měsíčně mimo doživotní nabídku.",
+        "overview": {
+            "deal": "Doživotní nabídka",
+            "paidOnce": "Zaplaceno jednou",
+            "apps": "Aplikace",
+            "aiProviders": "Poskytovatelé AI",
+            "machine": "Stroj"
+        },
+        "slots": {
+            "oneOnCheckout": "V první platbě jeden slot, další hned potom",
+            "oneDuringTrial": "Ve zkušebním období jeden slot na aplikaci",
+            "slotLine": "{count, plural, one {# slot {provider}} few {# sloty {provider}} many {# slotu {provider}} other {# slotů {provider}}}",
+            "freeThen": "{days} dní zdarma, pak {price}",
+            "monthlyBill": "Aplikace, měsíčně",
+            "billedToday": "Dnes zaplatíš za zbytek měsíce, pak měsíčně spolu s ostatními sloty.",
+            "freeDuringTrial": "Zdarma do konce zkušebního období, pak se účtuje měsíčně.",
+            "continueToPayment": "Pokračovat k platbě",
+            "confirm": "Potvrdit",
+            "addedTitle": "Sloty přidány",
+            "addedBody": "Připoj v aplikaci účet a pusť je do práce.",
+            "scheduledBody": "Vrácené sloty můžeš používat do {date}, pak zmizí z účtu."
+        }
+    },
+    "apps": {
+        "title": "Aplikace",
+        "description": "Další superschopnosti pro tvé kolegy na stejné faktuře jako tarif.",
+        "unit": {
+            "monthly": "/měs.",
+            "yearly": "/rok"
+        },
+        "lessReason": {
+            "freeUntil": "Zdarma do {date}",
+            "loading": "Načítají se tvoje účty",
+            "disconnectFirst": "Nejdřív odpoj účet v aplikaci {app}"
+        },
+        "free": "Zdarma",
+        "slots": {
+            "none": "Zatím žádný slot",
+            "used": "{total, plural, one {Využito <used></used> z <n></n> slotu} few {Využito <used></used> z <n></n> slotů} many {Využito <used></used> z <n></n> slotu} other {Využito <used></used> z <n></n> slotů}}",
+            "count": "{total, plural, one {<n></n> slot} few {<n></n> sloty} many {<n></n> slotu} other {<n></n> slotů}}",
+            "lineMonthly": "<slots></slots>, {price}/měs. za každý",
+            "lineYearly": "<slots></slots>, {price}/rok za každý"
+        },
+        "trial": {
+            "free": "<b>1 slot zdarma do {date}</b>, pak {price}",
+            "withPaid": "{count, plural, one {<trial></trial> a <n></n> placený slot} few {<trial></trial> a <n></n> placené sloty} many {<trial></trial> a <n></n> placeného slotu} other {<trial></trial> a <n></n> placených slotů}}",
+            "withPaidInUse": "{count, plural, one {<trial></trial> a <n></n> placený slot (využito: <inUse></inUse>)} few {<trial></trial> a <n></n> placené sloty (využito: <inUse></inUse>)} many {<trial></trial> a <n></n> placeného slotu (využito: <inUse></inUse>)} other {<trial></trial> a <n></n> placených slotů (využito: <inUse></inUse>)}}"
+        },
+        "lessAria": "O jeden slot {provider} méně",
+        "moreAria": "O jeden slot {provider} více",
+        "leaving": "{count, plural, one {# slot končí: {date}} few {# sloty končí: {date}} many {# slotu končí: {date}} other {# slotů končí: {date}}}"
+    },
+    "business": {
+        "noAddress": "Nejdřív přidej kartu",
+        "title": "Firemní údaje",
+        "add": "Přidat",
+        "saved": "Firemní údaje uloženy",
+        "removeFailed": "Číslo se nepodařilo odebrat",
+        "removed": "Číslo odebráno",
+        "noTaxId": "Pro zemi {country} Stripe daňové číslo nepřijímá.",
+        "nameLabel": "Název firmy",
+        "typeLabel": "Typ",
+        "euVat": "DPH v EU",
+        "field": {
+            "vat": "DIČ k DPH",
+            "taxId": "DIČ"
+        },
+        "confirm": {
+            "title": "Odebrat toto číslo?",
+            "description": "Na dalších fakturách se už neobjeví.",
+            "confirm": "Odebrat"
+        },
+        "removeNumber": "Odebrat číslo",
+        "footnote": "Zobrazí se na dalších fakturách.",
+        "status": {
+            "verified": "Ověřeno",
+            "pending": "Ověřuje se",
+            "unverified": "Neověřeno"
+        }
+    },
+    "dialog": {
+        "title": "Fakturace",
+        "adminOnly": {
+            "title": "Fakturaci spravuje správce",
+            "description": "O změnu tarifu nebo přidání kreditů požádej správce tohoto pracovního prostoru.",
+            "gotIt": "Rozumím"
+        },
+        "error": {
+            "title": "Tarif se nepodařilo načíst",
+            "description": "Stripe neodpověděl. S předplatným se nic nestalo, zkus to za chvíli znovu.",
+            "retry": "Zkusit znovu"
+        }
+    },
+    "postPayment": {
+        "title": "Vše je připraveno",
+        "ready": {
+            "place": "Tvůj tarif je aktivní. Umísti „{title}“ na nástěnku.",
+            "setUp": "Tvůj tarif je aktivní. Jdeme nastavit „{title}“?",
+            "first": "Tvůj tarif je aktivní. Jdeme oživit prvního kolegu?"
+        },
+        "finalizing": "Dokončujeme předplatné, bude to jen chvilka.",
+        "button": {
+            "placeOne": "Umístit kolegu",
+            "placeMany": "Umístit kolegy ({count})",
+            "placingOne": "Umisťuje se kolega",
+            "placingMany": "Umisťují se kolegové ({count})",
+            "startOne": "Spustit kolegu",
+            "startMany": "Spustit kolegy ({count})",
+            "startingOne": "Spouští se kolega",
+            "startingMany": "Spouštějí se kolegové ({count})",
+            "finalizing": "Dokončuje se předplatné"
+        }
+    },
+    "checkout": {
+        "trialEndFallback": "koncem zkušebního období",
+        "badge": {
+            "freeTrial": "Zkušební období",
+            "freeTrialEndsToday": "Zkušební období · končí dnes",
+            "freeTrialDaysLeft": "Zkušební období · {count, plural, one {zbývá # den} few {zbývají # dny} many {zbývá # dne} other {zbývá # dní}}",
+            "trialDays": "{days} dní zdarma",
+            "complimentary": "Přístup zdarma",
+            "paused": "Pozastaveno",
+            "pausedUntil": "Pozastaveno · uloženo do {date}",
+            "yourCoworker": "Tvůj kolega",
+            "parkedMany": "{title} · kolegové: {count}"
+        },
+        "timeline": {
+            "today": "Dnes",
+            "anytime": "Kdykoli",
+            "cancelTitle": "Zrušení jedním klikem",
+            "noNotice": "Bez výpovědní lhůty",
+            "reminderDayBefore": "Připomínka den předem",
+            "proStarts": "Začíná Pro",
+            "unlimitedCoworkers": "Neomezený počet kolegů",
+            "nextInvoice": "Další faktura",
+            "billedExclVat": "<billed></billed> bez DPH",
+            "trialEndsProStarts": "Končí zkušební období, začíná Pro",
+            "chargedToday": "Dnes se strhne <billed></billed>, neomezený počet kolegů",
+            "trialRunning": "Zkušební období běží",
+            "zeroToday": "Dnes 0 $",
+            "trialEnds": "Zkušební období končí",
+            "nothingCharged": "Nic se nestrhne",
+            "reminder": "Připomínka e-mailem",
+            "reminderDetail": "Den předem, ať se v klidu rozhodneš",
+            "firstCharge": "{charge}, při zrušení předem neplatíš nic",
+            "trialStarts": "Začíná zkušební období",
+            "trialStartsDetail": "Dnes 0 $, kolegové: {agents} a {credits, plural, one {# kredit} few {# kredity} many {# kreditu} other {# kreditů}} na AI",
+            "proStartsDetail": "Strhne se {charge}, neomezený počet kolegů a {credits, plural, one {# kredit} few {# kredity} many {# kreditu} other {# kreditů}} měsíčně",
+            "restoreStarts": "Začíná obnova",
+            "restoreDetail": "Kolegové zpět za minutu",
+            "installs": "Nainstaluje se",
+            "placedCount": "{count, plural, one {# kolega umístěn} few {# kolegové umístěni} many {# kolegy umístěno} other {# kolegů umístěno}}",
+            "placedOnBoard": "Umístěno na nástěnce"
+        },
+        "variants": {
+            "startTrial": {
+                "title": "Vyzkoušej zdarma",
+                "subtitle": "Je potřeba karta, dnes 0 $. {price} se strhne {date}, pokud předplatné předtím nezrušíš.",
+                "cta": "Vyzkoušet zdarma",
+                "footnote": "Dnes 0 $. Den před první platbou, která proběhne {date}, ti pošleme e-mail a zrušit můžeš jedním klikem."
+            },
+            "trialCardless": {
+                "title": "Přejít na Pro",
+                "subtitle": "Všechno, co ve zkušebním období vzniklo, zůstane a poběží dál.",
+                "cta": "Ukončit a předplatit"
+            },
+            "trialCard": {
+                "title": "Tvoje zkušební období",
+                "subtitle": "Dnes neplatíš nic. Pro začne {date} samo.",
+                "subtitleWithReminder": "Dnes neplatíš nic. Pro začne {date} samo a den předem ti pošleme e-mail.",
+                "subtitleCancelled": "Zkušební období je zrušené. Tvoji kolegové poběží do {date} a nic se nestrhne.",
+                "cta": "Přejít na Pro hned"
+            },
+            "trialCardPayNow": {
+                "title": "Přejít na Pro",
+                "subtitle": "Zkušební verze má limit kolegů: {agents}. Spusť Pro hned a měj kolegů neomezeně, nebo nech zkušební období přejít do Pro {date}.",
+                "cta": "Ukončit zkušební období a spustit Pro",
+                "footnote": "Tím zkušební období skončí už dnes. Pokud dnes nechceš platit, ponech si zkušební období: Pro začne {date} samo."
+            },
+            "creditLocked": {
+                "title": "Kredity {brand} jsou součástí Pro",
+                "titleCoworker": "Pokračuj s Pro",
+                "subtitle": "Zkušební kredity ({trialCredits, number}) jsou vyčerpané. Pro obsahuje {credits, plural, one {# kredit} few {# kredity} many {# kreditu} other {# kreditů}} každý měsíc a další můžeš kdykoli přidat.",
+                "subtitleCoworker": "{coworker} naváže tam, kde práce skončila.",
+                "cta": "Ukončit a předplatit",
+                "ctaCoworker": "Zaplatit a pokračovat",
+                "payCta": "Zaplatit {amount} a pokračovat",
+                "footnote": "Když tohle zavřeš, nic se nestrhne. Zkušební období zůstane, jak je."
+            },
+            "noPlan": {
+                "title": "Předplať si Pro",
+                "subtitle": "Neomezený počet kolegů, jedna cena. Zrušíš kdykoli.",
+                "cta": "Předplatit"
+            },
+            "complimentary": {
+                "title": "Předplať si Pro",
+                "subtitle": "Tvůj pracovní prostor má přístup zdarma. Předplatným k němu přidáš kredity.",
+                "cta": "Předplatit"
+            },
+            "paused": {
+                "title": "Obnovit Pro",
+                "subtitle": "Kolegové, paměť i soubory jsou v archivu. Vrátí se přesně tak, jak byli.",
+                "cta": "Obnovit Pro"
+            },
+            "template": {
+                "title": "K instalaci potřebuješ Pro",
+                "subtitle": "Vše je připravené. Na nástěnku přistane hned po předplacení.",
+                "cta": "Předplatit"
+            }
+        },
+        "refusal": {
+            "unchanged": "{message} Zkušební období se nemění.",
+            "nothingCharged": "{message} Nic se nestrhlo a zkušební období se nemění."
+        },
+        "usageBack": {
+            "trial": "Zkušební období",
+            "back": "Zpět"
+        },
+        "pastInvoices": "Dřívější faktury",
+        "success": {
+            "plan": "Tarif",
+            "planValue": "Pro · Neomezený počet kolegů",
+            "nextInvoice": "Další faktura",
+            "backToBoard": "Zpět na nástěnku",
+            "lastDayFallback": "v poslední den zkušebního období",
+            "placeCoworkers": "Umístit kolegy ({count})",
+            "placeOnBoard": "Umístit na moji nástěnku",
+            "startCoworker": "Spustit mého kolegu",
+            "paid": {
+                "title": "Máš Pro",
+                "body": "Potvrzení o platbě už míří do e-mailu."
+            },
+            "cardSaved": {
+                "title": "Karta uložena",
+                "body": "Zkušební období běží dál. Pro začne {date} a z této karty se strhne {charge}."
+            },
+            "trialStarted": {
+                "title": "Zkušební období běží",
+                "body": "Dnes se nic nestrhlo. {charge} se strhne {date}, pokud předplatné předtím nezrušíš.",
+                "cta": "Vytvořit moje kolegy"
+            },
+            "restoring": {
+                "title": "Vítej zpět",
+                "body": "Tvůj pracovní prostor se obnovuje. Kolegové se probudí asi za minutu."
+            },
+            "creditUnlocked": {
+                "body": "{coworker} může v úkolu pokračovat. Potvrzení o platbě už míří do e-mailu.",
+                "bodyNoCoworker": "Tvůj kolega může v úkolu pokračovat. Potvrzení o platbě už míří do e-mailu.",
+                "credits": "Kredity",
+                "creditsValue": "{credits, plural, one {# kredit} few {# kredity} many {# kreditu} other {# kreditů}} měsíčně",
+                "coworkers": "Kolegové",
+                "coworkersValue": "Bez omezení",
+                "resume": "Pokračovat v úkolu"
+            }
+        },
+        "pay": {
+            "tryAgain": "Zkusit znovu",
+            "trialRefused": "Tato karta už zkušební období měla",
+            "trialRefusedDescription": "Předplatit můžeš i tak, platba proběhne dnes.",
+            "genericError": "Něco se pokazilo",
+            "acceptTerms": "Nejdřív přijmi podmínky",
+            "updateFailed": "Tarif se nepodařilo změnit",
+            "stillUpdating": "Tarif se ještě aktualizuje",
+            "pleaseWait": "Počkej prosím",
+            "freeFor": "{brand} Pro na {days} dní zdarma",
+            "subscribe": "Předplatit {brand} Pro",
+            "dueToday": "k úhradě dnes",
+            "perYear": "ročně",
+            "perMonth": "měsíčně",
+            "thenPerMonth": "Pak <amount></amount> měsíčně bez DPH.",
+            "authorize": "Předplacením opravňuješ Rerun strhávat platby, dokud předplatné nezrušíš."
+        },
+        "card": {
+            "exclVat": "Bez DPH, ta se spočítá podle tvé adresy.",
+            "payLaterFootnote": "Platbou teď zkušební období skončí už dnes a opravňuješ Rerun strhávat platby, dokud předplatné nezrušíš. Chceš raději zkušební období dokončit? <later></later>",
+            "saving": "Ukládání…",
+            "payOn": "Zaplatit {date}",
+            "payOnLastDay": "Zaplatit v poslední den"
+        },
+        "cardOnFile": {
+            "back": "Tvoje zkušební období",
+            "title": "Spustit Pro dnes",
+            "header": "Přejít rovnou na {brand} Pro",
+            "tax": "Daň",
+            "taxFromAddress": "Daň podle tvé adresy",
+            "dueToday": "K úhradě dnes",
+            "change": "Změnit"
+        },
+        "cancelTrial": "Zrušit zkušební období",
+        "referral": {
+            "trial": "Zkušební období",
+            "trialValue": "{days, plural, one {# den zdarma} few {# dny zdarma} many {# dne zdarma} other {# dní zdarma}}",
+            "invitedBy": "Pozvánka od: {name}",
+            "invitedByFriend": "Pozvánka od přítele",
+            "secondMonthFree": "2. měsíc zdarma"
+        },
+        "trial": {
+            "title": "Tvoje zkušební období",
+            "included": "V ceně",
+            "includedValue": "Kolegové: {agents} a {credits, plural, one {# kredit} few {# kredity} many {# kreditu} other {# kreditů}}",
+            "slots": "{count, plural, one {slot {provider} × #} few {sloty {provider} × #} many {slotu {provider} × #} other {slotů {provider} × #}}",
+            "slotPriceMonthly": "Teď 0 $, od {date} {amount}/měs.",
+            "slotPriceYearly": "Teď 0 $, od {date} {amount}/rok",
+            "ends": "Zkušební období končí",
+            "reminder": "Připomínka e-mailem",
+            "firstCharge": "První platba",
+            "firstChargeValue": "<charge></charge> {date}",
+            "cancelBefore": "Zruš před {date} a nic neplatíš. Do té doby tvoji kolegové běží dál.",
+            "continue": "Pokračovat ve zkoušce"
+        },
+        "trialCancelled": {
+            "resumeFailed": "Zkušební období se nepodařilo obnovit",
+            "title": "Zkušební období končí",
+            "unit": "nic se nestrhne",
+            "body": "Zkušební období je zrušené. Do té doby tvoji kolegové běží dál a nic se nestrhne.",
+            "resume": "Obnovit zkušební období"
+        },
+        "paneError": "Platební formulář se nepodařilo otevřít"
+    },
+    "parts": {
+        "interval": {
+            "monthly": "Měsíčně",
+            "yearly": "Ročně",
+            "perYear": "<amount></amount>/rok",
+            "perMonth": "<amount></amount>/měs."
+        },
+        "features": {
+            "runs": "<b>Neomezené běhy</b> nonstop",
+            "models": "<b>Chytré modely</b> v ceně",
+            "autopilot": "<b>Autopilot</b> pro tvoje podnikání",
+            "trial": {
+                "agents": "Ve zkoušce <b>kolegové: {count}</b>, v Pro neomezeně",
+                "teammates": "Pozvi <b>svůj tým</b> od prvního dne",
+                "credit": "<b>{credits, plural, one {# kredit} few {# kredity} many {# kreditu} other {# kreditů}} na AI</b>, pak {monthly, number} měsíčně"
+            },
+            "pro": {
+                "agents": "<b>Neomezený počet kolegů</b> v práci",
+                "teammates": "Pozvi <b>všechny z týmu</b>",
+                "credit": "<b>{credits, plural, one {# kredit} few {# kredity} many {# kreditu} other {# kreditů}} na AI</b> měsíčně"
+            },
+            "lifetime": {
+                "ownAi": "Běží na <b>tvé vlastní AI</b>",
+                "credit": "<b>Kredity {brand}</b>, když je potřebuješ"
+            }
+        },
+        "plan": {
+            "title": "Tarif Pro",
+            "freeTrialLine": "Zkušební období, pak neomezený počet kolegů",
+            "freeTrialShort": "Zkušební období",
+            "unlimited": "Neomezený počet kolegů",
+            "billedYearly": "účtováno <amount></amount> ročně",
+            "billedMonthly": "účtováno měsíčně",
+            "forDays": "na {days} dní",
+            "perMonth": "měsíčně"
+        },
+        "showTestimonial": "Zobrazit: {company}",
+        "quoted": "„{quote}“",
+        "cardOnFile": "Uložená karta",
+        "promo": {
+            "add": "Přidat promo kód",
+            "label": "Promo kód",
+            "apply": "Použít",
+            "remove": "Odebrat promo kód"
+        },
+        "backToPlan": "Tarif",
+        "terms": "Souhlasím s <terms>Podmínkami</terms> a žádám Rerun o okamžité zahájení služby. Jsem-li spotřebitel, právo na odstoupení zaniká zahájením služby.",
+        "lifetime": {
+            "title": "Doživotní nabídka",
+            "line": "Neomezený počet kolegů · jednou zaplaceno",
+            "paidOnce": "Zaplaceno jednou",
+            "forGood": "navždy tvoje"
+        },
+        "included": "Co je v ceně ({count})"
+    },
+    "stripe": {
+        "orPayWithCard": "nebo zaplať kartou",
+        "percentOff": "sleva {percent} %",
+        "amountOff": "sleva {amount}"
+    },
+    "perks": {
+        "feature": "Funkce",
+        "trial": "Zkušební období",
+        "pro": "Pro",
+        "rows": {
+            "credits": {
+                "title": "Využití AI",
+                "trial": "{credits, plural, one {# kredit} few {# kredity} many {# kreditu} other {# kreditů}} jednorázově",
+                "pro": "{credits, plural, one {# kredit} few {# kredity} many {# kreditu} other {# kreditů}} každý měsíc"
+            },
+            "coworkers": {
+                "title": "Kolegové",
+                "trial": "Aktivní: {count}",
+                "pro": "Bez omezení"
+            },
+            "team": {
+                "title": "Lidé v týmu",
+                "trial": "Jen ty",
+                "pro": "Pozvi celý tým"
+            }
+        },
+        "headlines": {
+            "credits": "{credits, plural, one {# kredit/měs.} few {# kredity/měs.} many {# kreditu/měs.} other {# kreditů/měs.}}",
+            "coworkers": "Neomezený počet kolegů",
+            "team": "Pozvi svůj tým"
+        }
+    },
+    "cancel": {
+        "toasts": {
+            "openFailed": "Zrušení se nepodařilo otevřít",
+            "remindFailed": "Připomínku se nepodařilo nastavit",
+            "claimFailed": "Nabídku se nepodařilo uplatnit",
+            "cancelFailed": "Předplatné se nepodařilo zrušit",
+            "resumeFailed": "Předplatné se nepodařilo obnovit",
+            "trialResumed": "Zkušební období zase běží",
+            "subscriptionResumed": "Předplatné zase běží"
+        },
+        "header": {
+            "goodbyeTitle": "Ještě nevíš? Rozhodni se {date}",
+            "goodbyeTrialDescription": "Nech zkušební období běžet. Den před první platbou ti pošleme e-mail.",
+            "goodbyePaidDescription": "Nech kolegy pracovat. Týden před platbou ti pošleme e-mail, takže ještě půjde zrušit.",
+            "sunkTrialTitle": "Tvoji kolegové už jsou nastavení",
+            "sunkTrialDescription": "To těžké je hotové. Když teď odejdeš, přestanou s tím pracovat.",
+            "sunkPaidTitle": "Tohle už máš zaplacené",
+            "sunkPaidDescription": "Tak či tak je to tvoje do {date}. Nevyužité kredity zaniknou spolu s tím.",
+            "reasonTitle": "Proč odcházíš?",
+            "reasonDescription": "Vlastními slovy. Řekne nám to, co opravit nejdřív.",
+            "offerDescription": "Během spánku se nic neúčtuje a nic se neztratí.",
+            "farewellTitle": "Tvoji kolegové {date} utichnou",
+            "farewellDescription": "Plány se přestanou spouštět a pracovní prostor se pozastaví.",
+            "claimedTitle": "Díky, že zůstáváš",
+            "claimedDescription": "Tvoji kolegové nepřestali pracovat ani na chvíli.",
+            "remindedTitle": "Připomeneme ti to {date}",
+            "remindedDescription": "Do té doby se nic nemění. Tvoji kolegové pracují dál.",
+            "cancelledTitle": "Zrušení potvrzeno",
+            "cancelledDescription": "Další platby se už nestrhnou. Kolegové pracují do {date}.",
+            "offerTrialDescription": "Zkušební období i kolegové zůstanou přesně, jak jsou.",
+            "pausedTitle": "Tvůj pracovní prostor si dá pauzu",
+            "pausedDescription": "Během pauzy se nic neúčtuje."
+        },
+        "offerTitle": {
+            "too_expensive": "Místo placení si dej pauzu",
+            "unused": "Pozastav, dokud to nebude potřeba",
+            "too_complex": "Pozastav a vrať se později",
+            "low_quality": "Mrzí nás to zklamání",
+            "missing_features": "Novinky vydáváme každý týden",
+            "switched_service": "Než přejdeš jinam",
+            "other": "Než odejdeš"
+        },
+        "comeback": {
+            "coming_back": "Vrátím se!",
+            "maybe": "Možná se vrátím.",
+            "not_coming_back": "Spíš ne."
+        },
+        "reason": {
+            "field": "Co tě přimělo odejít?",
+            "placeholder": "Stačí jedna věta",
+            "comebackField": "Použiješ ještě někdy {brand}?",
+            "missingComment": "Napiš pár slov o tom, proč odcházíš",
+            "missingComeback": "Napiš, jestli se vrátíš",
+            "required": "Napiš pár slov o tom, proč odcházíš.",
+            "tooLong": "Vejdi se do {max, number} znaků.",
+            "notAReason": "Tohle nevypadá jako důvod. Co tě přimělo odejít?"
+        },
+        "milestones": {
+            "youStay": "Zůstáváš",
+            "email": "E-mail",
+            "reminder": "Připomínka",
+            "firstCharge": "První platba",
+            "renewal": "Obnovení"
+        },
+        "daysLeft": {
+            "trial": "Zkoušce ještě zbývá <days>{count, plural, one {# den} few {# dny} many {# dne} other {# dní}}</days>",
+            "paid": "V tarifu ti ještě zbývá <days>{count, plural, one {# den} few {# dny} many {# dne} other {# dní}}</days>",
+            "runsSoFar": "{count, plural, one {<figure>#</figure> běh zatím} few {<figure>#</figure> běhy zatím} many {<figure>#</figure> běhu zatím} other {<figure>#</figure> běhů zatím}}",
+            "runsThisWeek": "{count, plural, one {<figure>#</figure> běh tento týden} few {<figure>#</figure> běhy tento týden} many {<figure>#</figure> běhu tento týden} other {<figure>#</figure> běhů tento týden}}"
+        },
+        "offer": {
+            "pause": {
+                "headline": "Pozastav místo odchodu",
+                "terms": "Během pozastavení se nic neúčtuje. Pracovní prostor běží do {startsOn}, pak spí, kolegové a jejich soubory zůstanou uložené, a po skončení pauzy se sám vrátí.",
+                "claim": "{count, plural, one {Pauza na # měsíc, zpět {date}} few {Pauza na # měsíce, zpět {date}} many {Pauza na # měsíce, zpět {date}} other {Pauza na # měsíců, zpět {date}}}",
+                "claimedTitle": "Pozastaveno do {date}",
+                "claimed": "Pracovní prostor běží do {startsOn}, pak spí do {date}, kdy se znovu začne účtovat. Do té doby se nic nestrhne a dřív ho můžeš obnovit z nástěnky."
+            },
+            "trialDays": {
+                "headline": "{count, plural, one {O # den zkušebního období víc} few {O # dny zkušebního období víc} many {O # dne zkušebního období víc} other {O # dní zkušebního období víc}}",
+                "terms": "Zkušební období teď končí {date} místo {endsOn}. Do té doby se nic nestrhne a zrušit můžeš dál jedním klikem.",
+                "claim": "{count, plural, one {Získat # den navíc} few {Získat # dny navíc} many {Získat # dne navíc} other {Získat # dní navíc}}",
+                "claimedTitle": "{count, plural, one {# den přidán} few {# dny přidány} many {# dne přidáno} other {# dní přidáno}}",
+                "claimed": "Zkušební období teď končí {date}. Den předem ti pošleme e-mail."
+            }
+        },
+        "sunk": {
+            "paidCaption": "z tohoto měsíce, už zaplaceno",
+            "creditsLeft": "Zbývající kredity",
+            "runsThisMonth": "Běhy tento měsíc",
+            "agents": "{count, plural, one {# agent} few {# agenti} many {# agenta} other {# agentů}}",
+            "agentsCaption": "nastavení, připojení a v práci",
+            "creditsCaption": "zbývajících kreditů {brand}",
+            "runsSoFar": "Běhy zatím",
+            "schedules": "Plány"
+        },
+        "remindMe": "Připomenout {date}",
+        "keepRunning": "Nechat kolegy pracovat",
+        "keepCoworkers": "Ponechat kolegy",
+        "saved": {
+            "title": "Uloženo do {date}",
+            "description": "Paměť, soubory i dovednosti zůstanou. Když si do té doby znovu předplatíš, všechno se vrátí."
+        },
+        "done": {
+            "emailTitle": "E-mail {date}",
+            "emailTrialDescription": "Den před první platbou. Pokud chceš, zruš to přímo z e-mailu.",
+            "emailPaidDescription": "Týden před obnovením tarifu {date}.",
+            "changedMindTitle": "Změna názoru?",
+            "changedMindDescription": "Obnov před {endsOn} a nic se nezastaví. Potom zůstane pracovní prostor uložený do {keptUntil}."
+        },
+        "buttons": {
+            "resumeTrial": "Obnovit zkušební období",
+            "resumeSubscription": "Obnovit předplatné",
+            "done": "Hotovo",
+            "goBack": "Zpět",
+            "continueToCancel": "Pokračovat ke zrušení",
+            "continue": "Pokračovat",
+            "noThanks": "Ne, díky",
+            "cancelTrial": "Zrušit zkušební období",
+            "cancelSubscription": "Zrušit předplatné"
+        },
+        "trialOfferTitle": {
+            "too_expensive": "AI může být tvoje vlastní",
+            "unused": "Dej si pár dní navíc na vyzkoušení",
+            "too_complex": "Dej si pár dní navíc na nastavení",
+            "low_quality": "Mrzí nás to zklamání",
+            "missing_features": "Novinky vydáváme každý týden",
+            "switched_service": "Než přejdeš jinam",
+            "other": "Než odejdeš"
+        },
+        "ownAi": {
+            "title": "Žádný účet za AI navíc k tarifu",
+            "description": "Zapoj své předplatné Claude nebo ChatGPT, případně klíč API: tvoji kolegové poběží na něm, takže AI tě nad rámec tarifu nestojí nic.",
+            "button": "Zapojit moji AI"
+        }
+    },
+    "usage": {
+        "card": {
+            "title": "Kredity {brand}",
+            "subtitle": "Útrata kolegů za modely {brand} a placená data",
+            "addCredits": "Přidat kredity",
+            "startProNow": "Spustit Pro hned",
+            "usedTrial": "Využito · zkušební kredity",
+            "used": "Využito",
+            "usedResets": "Využito · obnoví se {date}",
+            "usedOf": "{used} z {whole} kreditů",
+            "seeUsage": "Zobrazit využití"
+        },
+        "outOfCredits": {
+            "trialTitle": "Zkušební kredity došly",
+            "title": "Kredity došly",
+            "trialDescription": "Tvoji kolegové nemůžou používat modely {brand} ani placená data. Pro má {count, plural, one {# kredit} few {# kredity} many {# kreditu} other {# kreditů}} každý měsíc.",
+            "description": "Tvoji kolegové nemůžou používat modely {brand} ani placená data.",
+            "descriptionUntil": "Tvoji kolegové nemůžou do {date} používat modely {brand} ani placená data."
+        },
+        "switch": {
+            "label": "Povolit útratu",
+            "on": "Kolegové můžou používat modely {brand} a placená data.",
+            "off": "Pozastaveno. Kolegové nemůžou používat modely {brand} ani placená data."
+        },
+        "kind": {
+            "ai": "Modely AI",
+            "data": "Placená data"
+        },
+        "tier": {
+            "fast": "Rychlý model",
+            "balanced": "Vyvážený model",
+            "smart": "Chytrý model"
+        },
+        "bar": {
+            "aiSpent": "Modely AI · kredity: {figure}",
+            "dataSpent": "Placená data · kredity: {figure}",
+            "leftThisMonth": "Zbývá tento měsíc · kredity: {figure}",
+            "left": "Zbývá · kredity: {figure}",
+            "topup": "Dobití, nepropadá · kredity: {figure}"
+        },
+        "legendLeft": "Zbývá",
+        "calls": "{count, plural, one {# volání} few {# volání} many {# volání} other {# volání}}",
+        "otherCoworker": "Ostatní",
+        "pace": {
+            "onTopup": "Měsíční kredity jsou vyčerpané. Kolegové teď čerpají z dobití, zbývá {figure}.",
+            "runsOutBeforeTrialEnds": "Tímto tempem kredity dojdou kolem {date}, {days, plural, one {# den} few {# dny} many {# dne} other {# dní}} před koncem zkušebního období.",
+            "runsOutBeforeReset": "Tímto tempem kredity dojdou kolem {date}, {days, plural, one {# den} few {# dny} many {# dne} other {# dní}} před obnovením."
+        },
+        "pane": {
+            "title": "Využití kreditů",
+            "loadFailed": "Využití kreditů se nepodařilo načíst. Zkus to za chvíli znovu.",
+            "creditsUsed": "{figure} <muted>využitých kreditů</muted>",
+            "periodLeft": "{start} až {end} · zbývá {left}",
+            "perDay": "Po dnech",
+            "pace": "Tempo",
+            "nothingSpentTrial": "Ve zkoušce se zatím nic neutratilo.",
+            "nothingSpentPeriod": "V tomto období se zatím nic neutratilo.",
+            "bySource": "Podle zdroje",
+            "byCoworker": "Podle kolegy",
+            "latestCharges": "Poslední platby"
+        },
+        "chart": {
+            "spentSoFar": "Zatím utraceno <value>{figure}</value>",
+            "ai": "AI <value>{figure}</value>",
+            "data": "Data <value>{figure}</value>",
+            "perDay": "Kredity po dnech",
+            "paceCaption": "Zatím utraceno a kam tempo povede",
+            "monthly": "Měsíčně {figure}",
+            "trialCredits": "Zkušební kredity {figure}",
+            "topup": "+ dobití {figure}",
+            "credits": "Kredity {figure}",
+            "today": "Dnes",
+            "trialEnds": "Zkušební období končí {date}",
+            "resets": "Obnova {date}"
+        },
+        "paidData": {
+            "people": {
+                "search": "Profily",
+                "email": {
+                    "find": "Pracovní e-maily",
+                    "verify": "Ověření e-mailů"
+                },
+                "phone": {
+                    "find": "Telefonní čísla"
+                },
+                "enrich": "Profily lidí",
+                "identity": {
+                    "resolve": "Dohledání na LinkedIn"
+                }
+            },
+            "companies": {
+                "search": "Firmy",
+                "enrich": "Profily firem",
+                "similar": "Hledání podobných firem",
+                "jobs": {
+                    "search": "Hledání pracovních nabídek"
+                },
+                "news": "Hledání firemních novinek"
+            },
+            "google": {
+                "serp": {
+                    "organic": "Pozice na Google",
+                    "maps": "Hledání v Google Maps",
+                    "local": "Lokální pozice",
+                    "news": "Hledání v Google News"
+                },
+                "keywords": {
+                    "volume": "Hledanost klíčových slov",
+                    "ideas": "Nápady na klíčová slova",
+                    "trends": "Grafy trendů"
+                }
+            },
+            "web": {
+                "backlinks": {
+                    "summary": "Přehledy zpětných odkazů",
+                    "list": "Seznamy zpětných odkazů"
+                },
+                "anchors": {
+                    "list": "Seznamy kotevních textů"
+                },
+                "url": {
+                    "metrics": "Kontroly autority"
+                }
+            },
+            "linkedin": {
+                "user": {
+                    "profile": "Profily na LinkedIn",
+                    "posts": "Seznamy příspěvků na LinkedIn"
+                },
+                "company": {
+                    "profile": "Firemní stránky na LinkedIn"
+                },
+                "post": {
+                    "detail": "Příspěvky na LinkedIn",
+                    "comments": "Seznamy komentářů na LinkedIn",
+                    "reactions": "Seznamy reakcí na LinkedIn"
+                }
+            },
+            "tiktok": {
+                "user": {
+                    "profile": "Profily na TikTok",
+                    "videos": "Seznamy videí na TikTok"
+                },
+                "search": {
+                    "users": "Hledání účtů na TikTok",
+                    "videos": "Hledání videí na TikTok"
+                },
+                "video": {
+                    "detail": "Videa na TikTok",
+                    "comments": "Seznamy komentářů na TikTok"
+                },
+                "comment": {
+                    "replies": "Seznamy odpovědí na TikTok"
+                }
+            },
+            "instagram": {
+                "user": {
+                    "profile": "Profily na Instagram",
+                    "posts": "Seznamy příspěvků na Instagram",
+                    "reels": "Seznamy reels na Instagram"
+                },
+                "search": {
+                    "users": "Hledání účtů na Instagram",
+                    "reels": "Hledání reels na Instagram"
+                },
+                "hashtag": {
+                    "posts": "Hledání hashtagů na Instagram"
+                },
+                "post": {
+                    "detail": "Příspěvky na Instagram",
+                    "comments": "Seznamy komentářů na Instagram"
+                }
+            },
+            "x": {
+                "user": {
+                    "profile": "Profily na X",
+                    "posts": "Seznamy postů na X"
+                },
+                "search": {
+                    "posts": "Hledání na X"
+                },
+                "post": {
+                    "comments": "Seznamy odpovědí na X"
+                }
+            },
+            "youtube": {
+                "channel": {
+                    "profile": "Kanály na YouTube",
+                    "videos": "Seznamy videí na YouTube"
+                },
+                "search": {
+                    "videos": "Hledání na YouTube"
+                },
+                "video": {
+                    "detail": "Videa na YouTube",
+                    "comments": "Seznamy komentářů na YouTube"
+                }
+            },
+            "facebook": {
+                "user": {
+                    "profile": "Stránky na Facebook",
+                    "posts": "Seznamy příspěvků na Facebook"
+                },
+                "post": {
+                    "comments": "Seznamy komentářů na Facebook"
+                }
+            },
+            "reddit": {
+                "subreddit": {
+                    "posts": "Feedy subredditů"
+                },
+                "post": {
+                    "detail": "Příspěvky na Reddit"
+                }
+            },
+            "video": {
+                "generate": "Sekundy videa",
+                "sound": {
+                    "generate": "Sekundy videa se zvukem"
+                }
+            },
+            "music": {
+                "generate": "Hudební skladby"
+            },
+            "image": {
+                "generate": "Obrázky",
+                "gpt": {
+                    "generate": "Obrázky GPT"
+                }
+            },
+            "managed": {
+                "x": {
+                    "post": "Posty na X",
+                    "post_read": "Přečtené posty na X",
+                    "user_read": "Přečtené profily na X",
+                    "dm": "Zprávy odeslané na X",
+                    "dm_read": "Přečtené zprávy na X",
+                    "delete": "Smazané posty na X"
+                }
+            }
+        }
+    },
+    "layout": {
+        "pill": {
+            "updatePayment": "Aktualizovat platbu",
+            "freeTrial": "Zkušební období",
+            "upgrade": "Vyšší tarif",
+            "daysLeft": "zbývá {count} d",
+            "underADayLeft": "zbývá '<'1 d"
+        },
+        "meter": {
+            "trialCredits": "Zkušební kredity",
+            "credits": "Kredity",
+            "noTrialCreditsLeft": "Zkušební kredity došly",
+            "outOfCredits": "Kredity došly",
+            "left": "Zbývá {figure}",
+            "ariaUsed": "Využité kredity {brand}",
+            "info": {
+                "open": "K čemu jsou kredity",
+                "title": "Kredity jsou volitelné",
+                "subtitle": "Kolegové fungují i bez nich.",
+                "ownAi": "Vlastní AI od {brand}",
+                "bestModel": "Nejlepší model na každý úkol",
+                "paidData": "Placená data",
+                "paidDataDetail": "E-maily, telefony, firmy…",
+                "spends": "Kredity",
+                "docs": "Jak fungují kredity"
+            }
+        }
+    },
+    "creditsBar": {
+        "used": "Využité kredity",
+        "resetsOn": "Obnoví se {date}"
+    },
+    "trialOffer": {
+        "limitsDuringTrial": "Ve zkoušce kolegové: {agents} a {credits, plural, one {# kredit} few {# kredity} many {# kreditu} other {# kreditů}}.",
+        "chargeLine": "Je potřeba karta, dnes 0 $. {price} se strhne {date}, pokud předplatné předtím nezrušíš.",
+        "cardlessLine": "Bez karty, dnes 0 $. Přidej ji před {date} a pokračuj za {price}/měsíc.",
+        "startTrial": "Vyzkoušet {days} dní zdarma",
+        "subscribe": "Předplatit za {price}/měs.",
+        "billedToday": "Platba dnes. Zrušíš kdykoli.",
+        "trialUsed": "Zkušební období je vyčerpané. Platba dnes, zrušíš kdykoli."
+    },
+    "startPlan": {
+        "trialFailed": "Zkušební období se nepodařilo spustit",
+        "trialStarted": "Zkušební období spuštěno"
+    },
+    "tiles": {
+        "pages": {
+            "billing": "Fakturace",
+            "home": {
+                "title": "Fakturace",
+                "description": "Tvůj tarif, kredity, stroj a faktury."
+            },
+            "plan": {
+                "title": "Spravovat tarif",
+                "description": "Jak platíš a co obsahuje Pro.",
+                "trialTitle": "Spustit {brand} Pro",
+                "trialDescription": "Ukonči zkušební období dnes a vše nastavené ti zůstane."
+            },
+            "credits": {
+                "title": "Kredity {brand}",
+                "description": "Platí se jimi modely {brand} a placená data.",
+                "trialDescription": "Zkušební kredity se po spuštění Pro přenesou."
+            },
+            "usage": {
+                "title": "Využití kreditů",
+                "description": "Kolik tvoji kolegové utratili a za co."
+            },
+            "machine": {
+                "title": "Stroj",
+                "description": "Jeden stroj pro pracovní prostor, sdílený všemi kolegy."
+            },
+            "apps": {
+                "title": "Placené aplikace",
+                "description": "Jeden slot na každý účet, který kolegové používají."
+            },
+            "payment": {
+                "title": "Platba",
+                "description": "Karta, ze které strháváme, a údaje na fakturách."
+            },
+            "card": {
+                "replaceTitle": "Vyměnit kartu",
+                "addTitle": "Přidat kartu",
+                "payTitle": "Upravit kartu a zaplatit",
+                "description": "Zabezpečeno přes Stripe. {brand} tvou kartu nikdy nevidí."
+            },
+            "business": {
+                "title": "Firemní údaje",
+                "description": "Od teď se tisknou na každou fakturu."
+            },
+            "invoices": {
+                "title": "Faktury",
+                "description": "Všechny platby, připravené ke stažení."
+            },
+            "cancel": {
+                "title": "Zrušit {brand} Pro",
+                "trialTitle": "Zrušit zkušební období",
+                "description": "Takhle to bude dál."
+            }
+        },
+        "card": {
+            "number": "{network} •••• {last4}",
+            "expires": "Platí do {date}",
+            "none": "Žádná uložená karta"
+        },
+        "home": {
+            "notice": {
+                "lowTitle": "Už jen {count, plural, one {# kredit} few {# kredity} many {# kreditu} other {# kreditů}}.",
+                "lowBody": "Kolegové na modelech {brand} se na nule zastaví.",
+                "addCredits": "Přidat kredity",
+                "endsTitle": "Tarif končí {date}.",
+                "trialEndsTitle": "Zkušební období končí {date}.",
+                "endsBody": "Pak se pracovní prostor pozastaví a zůstane uložený {days} dní.",
+                "pauseTitle": "Pozastaveno od {start} do {end}",
+                "resumePro": "Obnovit Pro",
+                "resumeTrial": "Obnovit zkušební období",
+                "trialResumedTitle": "Zkušební období obnoveno",
+                "trialResumedBody": "Pro začne {date} samo.",
+                "trialTitle": "{amount} {date}, do té doby nic.",
+                "trialBody": "Den předem ti pošleme e-mail."
+            },
+            "plan": {
+                "name": "{brand} Pro",
+                "manage": "Spravovat tarif",
+                "startPro": "Spustit Pro hned",
+                "badge": {
+                    "monthly": "Měsíčně",
+                    "yearly": "Ročně",
+                    "trial": "Zkušební období",
+                    "declined": "Platba zamítnuta",
+                    "ends": "Končí {date}",
+                    "monthlyFrom": "Měsíčně od {date}"
+                },
+                "trialLine": "Zdarma do {date}, pak {amount} měsíčně",
+                "offerLine": "Nabídka {offer} do {date}, pak {amount} měsíčně",
+                "lines": {
+                    "planDetail": "Pracovní prostor, jeho kolegové a Brain",
+                    "slots": "{count, plural, one {# slot} few {# sloty} many {# slotu} other {# slotů}}",
+                    "discount": "Sleva",
+                    "adjustment": "Daň a kredity"
+                },
+                "sheet": {
+                    "title": "Další faktura",
+                    "firstTitle": "První faktura",
+                    "lastTitle": "Po tomto období už žádná faktura",
+                    "on": "K datu {date}",
+                    "onCard": "K datu {date} z karty {card}",
+                    "ends": "Tarif končí {date}: nic dalšího se nestrhne.",
+                    "totalMonth": "Celkem měsíčně",
+                    "totalYear": "Celkem ročně"
+                }
+            },
+            "credits": {
+                "title": "Kredity {brand}",
+                "add": "Přidat kredity",
+                "seeUsage": "Zobrazit využití",
+                "details": "Podrobnosti",
+                "leftLabel": "Zbývající kredity",
+                "trialLine": "Zkušební kredity, po spuštění Pro se přenesou",
+                "locked": {
+                    "pastDue": "Nejdřív zaplať zamítnutou fakturu.",
+                    "canceling": "Pro přidání kreditů obnov Pro."
+                },
+                "left": "{count, plural, one {Zbývá <n>{countText}</n> kredit} few {Zbývají <n>{countText}</n> kredity} many {Zbývá <n>{countText}</n> kreditu} other {Zbývá <n>{countText}</n> kreditů}}",
+                "monthOf": "{month} z měsíčních {total}",
+                "monthOfAndPacks": "{month} z měsíčních {total} · {packs} z balíčků",
+                "resets": "K datu {date} se měsíc obnoví na {total}."
+            },
+            "machine": {
+                "title": "Stroj",
+                "change": "Změnit velikost",
+                "locked": {
+                    "pastDue": "Nejdřív zaplať zamítnutou fakturu.",
+                    "canceling": "Pro změnu stroje obnov Pro.",
+                    "paused": "Pro změnu stroje obnov Pro."
+                },
+                "from": "{size} od {date}",
+                "usage": {
+                    "disk": "Disk",
+                    "memory": "Paměť",
+                    "cpu": "CPU",
+                    "used": "{used} z {total} GB",
+                    "total": "{total} GB",
+                    "vcpus": "{count} vCPU",
+                    "gauge": "{label}: {percent}"
+                }
+            },
+            "apps": {
+                "title": "Placené aplikace",
+                "manage": "Spravovat sloty",
+                "notOn": "Vypnuto",
+                "slotsMonthly": "{count, plural, one {# slot} few {# sloty} many {# slotu} other {# slotů}} · {amount}/měs.",
+                "slotsYearly": "{count, plural, one {# slot} few {# sloty} many {# slotu} other {# slotů}} · {amount}/rok"
+            },
+            "payment": {
+                "title": "Platba",
+                "update": "Upravit",
+                "add": "Přidat kartu",
+                "noCard": "Zatím žádná karta",
+                "change": "Změnit kartu",
+                "declinedOn": "Zamítnuto {date}",
+                "billedTo": "Fakturováno: {name}"
+            },
+            "history": "Historie",
+            "allInvoices": "Všechny faktury",
+            "noInvoice": "Zatím žádná faktura.",
+            "noInvoiceTrial": "Zatím žádná faktura. První přijde se spuštěním Pro.",
+            "refer": "Pozvat přítele",
+            "referEarned": "Pozvat přítele · {count, plural, one {# získaný měsíc} few {# získané měsíce} many {# získaného měsíce} other {# získaných měsíců}}",
+            "cancelPlan": "Zrušit tarif",
+            "cancelTrial": "Zrušit zkušební období"
+        },
+        "plan": {
+            "name": "{brand} Pro",
+            "billedMonthly": "Účtováno každý měsíc",
+            "billedYearly": "Účtováno <amount></amount> ročně",
+            "perMonth": "<amount></amount><unit> / měsíc</unit>",
+            "included": {
+                "coworkers": "Neomezený počet kolegů i míst",
+                "machine": "Vlastní soukromý stroj",
+                "credits": "Každý měsíc {credits} kreditů {brand}",
+                "apps": "Všechny aplikace z knihovny, tvoje AI nebo naše",
+                "api": "API {brand}, neomezené běhy"
+            },
+            "yearlySaves": "Roční platbou ušetříš na tarifu {amount} ročně. Cena slotů aplikací se nemění.",
+            "proMonthly": "{brand} Pro, měsíčně",
+            "proYearly": "{brand} Pro, ročně",
+            "appLine": "{app} × {count}",
+            "unusedMonth": "Nevyužitá část období",
+            "dueToday": "K úhradě dnes včetně daně",
+            "startPro": "Ukončit zkušební období a spustit Pro",
+            "switchYearly": "Přejít na roční platbu",
+            "keepTrial": "Nebo si ponech zkušební období: Pro začne {date} samo.",
+            "yearStartsToday": "Tvůj rok začíná dnes. Nevyužitá část období se odečte.",
+            "acceptTerms": "Nejdřív přijmi podmínky",
+            "until": "Do {date}",
+            "from": "Od {date}",
+            "yearlyAt": "Ročně · {amount}",
+            "monthlyAt": "{amount} měsíčně",
+            "switchOn": "Přepnout k datu {date}",
+            "nothingToday": "Dnes neplatíš nic. Zaplacený rok doběhne do konce.",
+            "pendingSwitch": "K datu {date} přejde účtování na měsíční.",
+            "keepYearly": "Ponechat roční platbu",
+            "yourRenewal": "obnovení",
+            "locked": {
+                "pastDue": "Před změnou účtování zaplať zamítnutou fakturu.",
+                "canceling": "Před změnou účtování obnov Pro.",
+                "paused": "Před změnou účtování obnov Pro."
+            },
+            "success": {
+                "proTitle": "Vítej v Pro",
+                "proBody": "Zkušební období skončilo a Pro začíná dnes. Vypnutí kolegové se znovu zapnou.",
+                "yearlyTitle": "Máš roční platbu",
+                "yearlyBody": "Tvůj rok začíná dnes a obnoví se {date}.",
+                "monthlyTitle": "Měsíčně od {date}",
+                "monthlyBody": "Roční tarif doběhne do konce, pak se účtuje měsíčně.",
+                "keptYearlyTitle": "Zůstáváš na roční platbě",
+                "keptYearlyBody": "Tarif se obnoví {date}, na rok."
+            }
+        },
+        "credits": {
+            "leftLabel": "Zbývající kredity",
+            "ownAi": "Kolegové na tvé vlastní AI nespotřebují žádné.",
+            "thisMonth": "Tento měsíc",
+            "thisMonthResets": "Tento měsíc, obnoví se {date}",
+            "monthOf": "{left} z {total}",
+            "fromPacks": "Z balíčků, nepropadají",
+            "seeUsage": "Zobrazit využití",
+            "acceptTerms": "Nejdřív přijmi podmínky",
+            "trialLeft": "Zbývá ze zkušebních kreditů: {trial}. Pro přidá každý měsíc dalších {monthly}.",
+            "packsAfterTrial": "Balíčky kreditů se otevřou po spuštění Pro.",
+            "startPro": "Spustit Pro hned",
+            "locked": {
+                "pastDue": "Nejdřív zaplať zamítnutou fakturu.",
+                "canceling": "Pro přidání kreditů obnov Pro."
+            },
+            "success": {
+                "title": "{count, plural, one {# kredit přidán} few {# kredity přidány} many {# kreditu přidáno} other {# kreditů přidáno}}",
+                "body": "Teď máš {count, plural, one {# kredit} few {# kredity} many {# kreditu} other {# kreditů}}.",
+                "chargedTo": "Strženo z karty {card}"
+            },
+            "popular": "Nejoblíbenější",
+            "creditsWord": "{count, plural, one {kredit} few {kredity} many {kreditu} other {kreditů}}",
+            "payAmount": "Zaplatit {amount}"
+        },
+        "usage": {
+            "lastDays": "{count, plural, one {Poslední den} few {Poslední # dny} many {Posledního # dne} other {Posledních # dní}} · kredity: {credits}",
+            "byCoworker": "Podle kolegy",
+            "empty": "V tomto období se zatím nic neutratilo."
+        },
+        "apps": {
+            "inUse": "Využito {used} z {count, plural, one {# slotu} few {# slotů} many {# slotu} other {# slotů}}",
+            "noSlotMonthly": "Žádný slot · {price} měsíčně",
+            "noSlotYearly": "Žádný slot · {price} ročně",
+            "freeUntil": "Jeden slot zdarma do {date}",
+            "lessAria": "O jeden slot {app} méně",
+            "moreAria": "O jeden slot {app} více",
+            "loading": "Kontrolují se používané účty…",
+            "disconnectFirst": "Nejdřív odpoj účet {app}.",
+            "trialOneSlot": "Zkušební období má jeden slot. Pro víc spusť Pro.",
+            "trialKeepsSlot": "Zkušební slot ti zůstane do spuštění Pro.",
+            "connectHint": "Účty připojuj přímo v aplikaci: každý zabere jeden slot.",
+            "cantRemoveUsed": "Slot s účtem nejde odebrat: nejdřív účet odpoj.",
+            "addedLine": "{app}, +{count, plural, one {# slot} few {# sloty} many {# slotu} other {# slotů}}",
+            "removedLine": "{app}, -{count, plural, one {# slot} few {# sloty} many {# slotu} other {# slotů}}",
+            "newTotal": "Nový součet",
+            "dueToday": "K úhradě dnes za zbytek období",
+            "dueTodayTrial": "K úhradě dnes během zkušebního období",
+            "removedNote": "Odebraný slot zůstane v tarifu do {date}.",
+            "addAndPay": "Přidat {count, plural, one {# slot} few {# sloty} many {# slotu} other {# slotů}} · zaplatit <amount></amount>",
+            "save": "Uložit",
+            "acceptTerms": "Nejdřív přijmi podmínky",
+            "yourRenewal": "obnovení",
+            "locked": {
+                "pastDue": "Před změnou slotů zaplať zamítnutou fakturu.",
+                "canceling": "Před změnou slotů obnov Pro.",
+                "paused": "Před změnou slotů obnov Pro."
+            },
+            "success": {
+                "title": "Sloty upraveny",
+                "addedBody": "Připoj v aplikaci nový účet a pusť slot do práce.",
+                "removedBody": "Slot z tarifu zmizí k datu {date}."
+            },
+            "creditSold": {
+                "paidWith": "Placeno kredity {brand}",
+                "open": "Otevřít"
+            }
+        },
+        "payment": {
+            "card": "Karta",
+            "replace": "Vyměnit",
+            "add": "Přidat",
+            "everyCharge": "Všechny platby jdou z této karty.",
+            "onInvoices": "Na tvých fakturách",
+            "edit": "Upravit",
+            "company": "Firma",
+            "country": "Země",
+            "taxId": "DIČ k DPH nebo DIČ",
+            "saveCard": "Uložit kartu",
+            "saveAndPay": "Uložit kartu a zaplatit {amount}",
+            "cardFootnote": "Další faktury se strhnou z této karty.",
+            "invoiceOf": "Faktura {date}",
+            "success": {
+                "cardTitle": "Karta uložena",
+                "cardBody": "Další platby půjdou z této karty.",
+                "paidTitle": "Platba přijata",
+                "paidBody": "Tvůj pracovní prostor je zase v pořádku.",
+                "detailsTitle": "Údaje uloženy",
+                "numberRemovedTitle": "Číslo odebráno",
+                "detailsBody": "Objeví se na dalších fakturách."
+            }
+        },
+        "invoice": {
+            "plan": "{brand} Pro",
+            "machine": "Stroj {size}",
+            "storage": "{count, plural, one {Balíček úložiště} few {Balíčky úložiště × #} many {Balíčky úložiště × #} other {Balíčky úložiště × #}}",
+            "appSlots": "{count, plural, one {{app}} few {{app} × #} many {{app} × #} other {{app} × #}}",
+            "creditPacks": "{count, plural, one {Balíček kreditů} few {Balíčky kreditů × #} many {Balíčky kreditů × #} other {Balíčky kreditů × #}}",
+            "prorated": "{items} (poměrně)",
+            "other": "Faktura",
+            "paid": "Zaplaceno",
+            "unpaid": "Nezaplaceno",
+            "download": "Stáhnout fakturu"
+        },
+        "invoices": {
+            "empty": "Zatím žádná faktura.",
+            "emptyTrial": "Zatím žádná faktura. První přijde se spuštěním Pro."
+        },
+        "cancel": {
+            "periodEnd": "konec období",
+            "trial": {
+                "nothingCharged": "Nic se nestrhne.",
+                "keepRunning": "Kolegové běží dál do konce zkušebního období, {count, plural, one {zbývá # den} few {zbývají # dny} many {zbývá # dne} other {zbývá # dní}}.",
+                "saved": "Pak se pracovní prostor pozastaví a zůstane uložený {days} dní."
+            },
+            "paid": {
+                "keepRunning": "Tvoji kolegové běží dál do {date}.",
+                "pauses": "Pak se zastaví plány a pracovní prostor se pozastaví.",
+                "saved": "Kolegové, paměť, dovednosti i soubory zůstanou uložené {days} dní.",
+                "restart": "Pro můžeš kdykoli obnovit a navázat tam, kde práce skončila."
+            },
+            "keep": "Ponechat tarif",
+            "cancelPlan": "Zrušit tarif",
+            "cancelTrial": "Zrušit zkušební období"
+        }
+    },
+    "onboardingTrial": {
+        "addCardFree": "Přidat kartu, dnes {amount}",
+        "addCard": "Přidat kartu"
+    },
+    "machine": {
+        "sizes": {
+            "small": "Malý",
+            "medium": "Střední",
+            "large": "Velký"
+        },
+        "current": "Současný",
+        "included": "V ceně",
+        "extraMonthly": "+{amount} / měsíc",
+        "extraYearly": "+{amount} / měsíc, účtováno ročně",
+        "specs": {
+            "disk": "{gb} GB úložiště",
+            "memory": "{gb} GB paměti",
+            "vcpus": "{count} vCPU",
+            "backups": "{days, plural, =0 {Bez záloh} one {# den záloh} few {# dny záloh} many {# dne záloh} other {# dní záloh}}"
+        },
+        "storage": {
+            "title": "Úložiště navíc",
+            "line": "+{gb} GB za {amount} měsíčně za každý",
+            "less": "O balíček úložiště méně",
+            "more": "O balíček úložiště více",
+            "max": "Balíčky: nejvýše {count}."
+        },
+        "lifetimeTrialReason": "Zkušební období aplikací ještě běží. Velikost stroje si vybereš po jeho konci.",
+        "locked": {
+            "pastDue": "Nejdřív zaplať zamítnutou fakturu.",
+            "canceling": "Pro změnu stroje obnov Pro.",
+            "paused": "Pro změnu stroje obnov Pro."
+        },
+        "yourRenewal": "obnovení",
+        "tooFull": "Na stroji je {used} GB, na {size} GB je to moc.",
+        "acceptTerms": "Nejdřív přijmi podmínky",
+        "nothingToday": "Dnes neplatíš nic.",
+        "rows": {
+            "storage": "Úložiště",
+            "change": "{from} → {to} {unit}",
+            "dueToday": "K úhradě dnes",
+            "until": "Do {date}",
+            "from": "Od {date}",
+            "machine": "{size}, {disk} GB",
+            "monthly": "Každý měsíc",
+            "perMonth": "{amount} měsíčně"
+        },
+        "notes": {
+            "diskLive": "Disk se zvětší za běhu. Nic se nerestartuje.",
+            "partLater": "Vrácená část zůstane do {date}.",
+            "move": "K datu {date} se pracovní prostor přesune na nový stroj této velikosti: pár minut výpadek a všechno se přenese.",
+            "pending": "K datu {date} přejde stroj na velikost {size} s {disk} GB. Vyber současnou velikost a zůstane.",
+            "resizing": "Mění se velikost stroje. Za pár minut bude připravený.",
+            "diskUsed": "Využito {used} z {total} GB disku. Větší stroj dá víc místa na soubory a zvládne víc kolegů najednou.",
+            "lifetimeCheckout": "Od dneška účtováno každý měsíc spolu se sloty aplikací.",
+            "lifetimeProrated": "Dnes zaplatíš za zbytek měsíce, pak každý měsíc spolu se sloty aplikací.",
+            "restartShort": "Stroj se jednou restartuje, do minuty. Soubory, kolegové i chaty zůstanou."
+        },
+        "cta": {
+            "upgrade": "Zvětšit · zaplatit <amount></amount>",
+            "upgradePlain": "Zvětšit",
+            "keep": "Ponechat {size}",
+            "switchOn": "Přepnout k datu {date}",
+            "subscribe": "Předplatit · {amount} měsíčně",
+            "startPro": "Spustit Pro · zaplatit <amount></amount>",
+            "startProPlain": "Spustit Pro"
+        },
+        "success": {
+            "upTitle": "{size} stroj je na cestě",
+            "upBody": "Stroj se během pár minut zvětší.",
+            "keptTitle": "{size} stroj zůstává",
+            "keptBody": "Na účtu se nic nemění.",
+            "downTitle": "{size} stroj od {date}",
+            "downBody": "Do té doby máš větší stroj.",
+            "proTitle": "Pro běží, {size} stroj je na cestě"
+        },
+        "lifetimeTitle": "Stroj",
+        "trial": {
+            "body": "Vyber větší velikost a spusť Pro už dnes, účtuje se spolu."
+        },
+        "total": {
+            "then": "Pak <amount></amount>",
+            "startsProBadge": "Pro začne dnes"
+        },
+        "payment": {
+            "needed": "Nejdřív přidej platební metodu.",
+            "add": "Přidat platební metodu",
+            "change": "Změnit"
+        }
+    },
+    "actionLink": {
+        "pageTitle": "Tvůj pracovní prostor",
+        "yourWorkspace": "tvůj pracovní prostor",
+        "openApp": "Otevřít {brand}",
+        "invalid": {
+            "title": "Tento odkaz už nefunguje",
+            "subtitle": "Vypršel, nebo patří k jinému účtu. Otevři aplikaci a pokračuj tam, kde to skončilo."
+        },
+        "checkout": {
+            "title": "Nech kolegy pracovat",
+            "subtitle": "Přidej kartu pro {workspace} na zabezpečené stránce Stripe. Tarif pokračuje a vše zůstane, jak je.",
+            "button": "Pokračovat k platbě",
+            "doneTitle": "Tarif už je aktivní",
+            "doneSubtitle": "Nic dalšího není potřeba: kolegové běží dál."
+        },
+        "trial": {
+            "title": "Vyzkoušej zdarma",
+            "subtitle": "Spusť zkušební období pro {workspace} hned, bez karty.",
+            "button": "Vyzkoušet zdarma",
+            "doneTitle": "Zkušební období už běží",
+            "doneSubtitle": "Otevři aplikaci a podívej se na své kolegy."
+        },
+        "more_time": {
+            "title": "Dej si 3 dny zkušebního období navíc",
+            "subtitle": "Do {workspace} se stále vracíš: zkušební období dostane 3 dny navíc zdarma. Z karty se strhne až po jeho skončení.",
+            "button": "Přidat 3 dny ke zkoušce",
+            "doneTitle": "3 dny navíc jsou přidané",
+            "doneSubtitle": "Zkušební období poběží o 3 dny déle. Otevři aplikaci a pokračuj se svými kolegy.",
+            "subtitleLight": "Zkušební období pro {workspace} dostane 3 dny navíc zdarma. Z karty se strhne až po jeho skončení."
+        },
+        "credit": {
+            "title": "Koupit kredity",
+            "subtitle": "Vyber částku pro {workspace}. Platbu zpracuje Stripe.",
+            "button": "Pokračovat k platbě",
+            "pack": "{amount} · kredity: {credits}",
+            "doneTitle": "Kredity jsou přidané",
+            "doneSubtitle": "Otevři aplikaci a pokračuj se svými kolegy."
+        }
+    },
+    "moreTime": {
+        "title": "Potřebuješ víc času?",
+        "description": "{count, plural, one {Zkušební období končí za méně než den. Získej # den navíc zdarma.} few {Zkušební období končí za méně než den. Získej # dny navíc zdarma.} many {Zkušební období končí za méně než den. Získej # dne navíc zdarma.} other {Zkušební období končí za méně než den. Získej # dní navíc zdarma.}}",
+        "claim": "{count, plural, one {Přidat # den} few {Přidat # dny} many {Přidat # dne} other {Přidat # dní}}",
+        "notNow": "Teď ne",
+        "addedTitle": "{count, plural, one {# den přidán} few {# dny přidány} many {# dne přidáno} other {# dní přidáno}}",
+        "addedDescription": "Zkušební období teď končí {date}.",
+        "close": "Zavřít",
+        "failed": "Dny se nepodařilo přidat"
+    },
+    "pause": {
+        "resumeNow": "Obnovit hned",
+        "resumed": "Tvůj pracovní prostor se vrací",
+        "resumeFailed": "Pracovní prostor se nepodařilo obnovit"
+    },
+    "store": {
+        "billedBy": "{store, select, apple {Účtováno přes App Store} other {Účtováno přes Google Play}}",
+        "trialing": "Zdarma do {date}",
+        "renews": "Obnoví se {date}",
+        "ending": "Končí {date}",
+        "pastDue": "Platba zamítnuta",
+        "manage": "Spravuj to v telefonu."
+    },
+    "referralPreview": {
+        "title": "Přítel tě zve do {brand}",
+        "titleNamed": "{name} tě zve do {brand}",
+        "description": "AI kolegové, kteří pracují za tebe. Po předplacení přes tento odkaz je měsíc {brand} zdarma pro tebe i pro přítele."
+    },
+    "invite": {
+        "title": "Přítel si předplatí, měsíc zdarma pro oba",
+        "rule": "Když přítel zaplatí první měsíc přes tvůj odkaz, odečte se měsíc z další faktury jemu i tobě. Pozvi víc přátel: měsíce zdarma se sčítají.",
+        "postX": "Sdílet na X",
+        "linkedin": "Na LinkedIn",
+        "email": "E-mailem",
+        "copy": "Kopírovat",
+        "copied": "Zkopírováno",
+        "copyLink": "Kopírovat odkaz",
+        "tagMe": "+1 měsíc pro tebe",
+        "tagFriend": "+1 měsíc pro přítele",
+        "postText": "Moji AI kolegové běží na {brand}. Předplať si přes můj odkaz a oba dostaneme měsíc zdarma.",
+        "mailSubject": "Měsíc {brand} zdarma",
+        "mailBody": "Ahoj,\n\nna své AI kolegy používám {brand}. Zaregistruj se přes můj odkaz: když si předplatíš, oba dostaneme měsíc zdarma.\n\n{link}",
+        "months": {
+            "title": "{count, plural, one {Získaný # měsíc} few {Získané # měsíce} many {Získaného # měsíce} other {Získaných # měsíců}} z {cap}",
+            "none": "První měsíc získáš, až přítel zaplatí svůj tarif.",
+            "earned": "Každý získaný měsíc se odečte z faktury.",
+            "nextInvoice": "Každý získaný měsíc se odečte z faktury. Další faktura {date}: {amount}",
+            "capped": "Všechny měsíce ({cap}) jsou získané. Tvůj odkaz dál dává každému příteli měsíc."
+        },
+        "friends": {
+            "title": "{count, plural, one {# přítel se zaregistroval přes tvůj odkaz} few {# přátelé se zaregistrovali přes tvůj odkaz} many {# přítele se zaregistrovalo přes tvůj odkaz} other {# přátel se zaregistrovalo přes tvůj odkaz}}",
+            "emptyTitle": "Tvoji přátelé",
+            "empty": "Zatím nikdo. Přátelé, kteří se zaregistrují přes tvůj odkaz, se ukážou tady.",
+            "more": "+{count} dalších",
+            "line": {
+                "subscribed": "Předplatné od {date} · měsíc zdarma pro oba",
+                "trial": "Zkouší do {date} · když si předplatí, měsíc zdarma pro oba",
+                "signed_up": "Registrace {date} · zkušební období zatím nezačalo",
+                "canceled": "Odchod {date} · bez předplatného"
+            },
+            "badge": {
+                "subscribed": "+1 měsíc",
+                "trial": "Zkouší",
+                "signed_up": "Registrace",
+                "canceled": "Odchod"
+            }
+        }
+    }
+}

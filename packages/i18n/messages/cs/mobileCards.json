@@ -1,0 +1,157 @@
+{
+    "agentPicker": {
+        "open": "{tab, select, chat {Otevřít chat: {name}} actions {Otevřít K vyřízení: {name}} services {Otevřít Aplikace: {name}} mcp {Otevřít MCP: {name}} skills {Otevřít Dovednosti: {name}} data {Otevřít Databázi: {name}} memories {Otevřít Znalosti: {name}} files {Otevřít Soubory: {name}} scheduled {Otevřít Rutiny: {name}} triggers {Otevřít Spouštěče: {name}} other {{name}}}"
+    },
+    "meeting": {
+        "event": {
+            "joined": "Připojení k hovoru",
+            "waiting": "Čeká na vpuštění",
+            "admitted": "Vpuštění do hovoru",
+            "posted": "Zpráva v chatu hovoru",
+            "left": "Odchod z hovoru",
+            "recapSent": "Shrnutí odesláno",
+            "failed": "Nepodařilo se připojit"
+        },
+        "failure": {
+            "invalidLink": "Tento odkaz neotevře hovor",
+            "denied": "Hostitel dovnitř nepustil",
+            "removed": "Odebrání z hovoru",
+            "unavailable": "Hovor není dostupný",
+            "cancelled": "Hovory potřebují větší stroj",
+            "busy": "Už je v jiném hovoru"
+        },
+        "open": "Otevřít hovor",
+        "leave": "Odejít",
+        "retry": "Zkusit znovu",
+        "actions": "{count, plural, =0 {Žádné akce} one {# akce} few {# akce} many {# akce} other {# akcí}}",
+        "actionFailed": "Hovor není dostupný",
+        "needsMachine": {
+            "title": "Dostupné od velikosti {size}",
+            "description": "Hovory potřebují větší stroj"
+        },
+        "sizes": {
+            "small": "Malý",
+            "medium": "Střední",
+            "large": "Velký"
+        }
+    },
+    "connect": {
+        "added": "Přidáno: {name}",
+        "connectedNote": "Připojeno, kolega to může používat",
+        "signInNote": "Jednou se přihlas, ať to kolega může používat",
+        "connected": "Připojeno",
+        "signingIn": "Přihlašování…",
+        "signIn": "Přihlásit se",
+        "connectNew": "Nový účet",
+        "signInNeeded": "Nutné přihlášení",
+        "unreachable": "Nedostupné",
+        "couldNotConnect": "Nepodařilo se připojit: {name}",
+        "notAdded": "Nepřidáno",
+        "customServer": "Vlastní server MCP",
+        "customServerAt": "Vlastní server MCP · {host}",
+        "connecting": "Připojování…",
+        "connect": "Připojit",
+        "installed": "Nainstalováno: {name}",
+        "availableNextTurn": "Dostupné v dalším kroku: {tools}"
+    },
+    "event": {
+        "notification": "Máš oznámení",
+        "setUp": "{name}: nastavení hotovo",
+        "setupComplete": "Nastavení dokončeno",
+        "schedules": "{count, plural, one {# zapnutý plán} few {# zapnuté plány} many {# zapnutého plánu} other {# zapnutých plánů}}",
+        "triggers": "{count, plural, one {# zapnutý spouštěč} few {# zapnuté spouštěče} many {# zapnutého spouštěče} other {# zapnutých spouštěčů}}",
+        "newBrainPage": "Nová stránka v Brain: {title}",
+        "brainChange": "Změna v Brain: {title}",
+        "proposedNote": "Navrženo ke kontrole. Nic se nezmění, dokud to někdo nepřijme.",
+        "undone": "Vráceno zpět: {title}",
+        "undoneNote": "Předchozí verze je zpátky.",
+        "undo": "Vrátit zpět",
+        "undoFailed": "Změnu se nepodařilo vrátit",
+        "tryAgainShortly": "Zkus to za chvíli znovu."
+    },
+    "brain": {
+        "saved": "Brain aktualizován: {title}",
+        "created": "Nová stránka v Brain: {title}",
+        "deleted": "Odebráno z Brain: {title}",
+        "accepted": "Změna přijata: {title}",
+        "acceptedBy": "Přijatá změna ({name}): {title}",
+        "dismissed": "Změna zamítnuta: {title}",
+        "dismissedBy": "Zamítnutá změna ({name}): {title}",
+        "notes": {
+            "saved": "Uloženo. Každý kolega to načte od příštího běhu.",
+            "deleted": "Smazáno natrvalo i s historií verzí.",
+            "accepted": "Uloženo. Každý kolega to načte od příštího běhu.",
+            "dismissed": "Stránka se nezměnila."
+        }
+    },
+    "file": {
+        "open": "Otevřít: {name}",
+        "play": "Přehrát: {name}",
+        "pause": "Pozastavit: {name}",
+        "seek": "Posunout v: {name}",
+        "title": "{count, plural, =0 {Soubor} one {Soubor} few {# soubory} many {# souboru} other {# souborů}}",
+        "size": {
+            "b": "{value} B",
+            "kb": "{value} kB",
+            "mb": "{value} MB"
+        }
+    },
+    "skill": {
+        "remembering": "Ukládá si do paměti",
+        "remembered": "Uloženo do paměti",
+        "failed": "Nepodařilo se zapamatovat",
+        "retry": "Zkusit znovu",
+        "dismiss": "Skrýt",
+        "notRemembered": "Nezapamatováno",
+        "remember": "Zapamatovat",
+        "no": "Ne",
+        "hideDetails": "Skrýt podrobnosti",
+        "showDetails": "Zobrazit podrobnosti"
+    },
+    "sources": {
+        "count": "{count, plural, one {# zdroj} few {# zdroje} many {# zdroje} other {# zdrojů}}"
+    },
+    "table": {
+        "partial": "{shown} z {total}",
+        "open": "Otevřít tabulku",
+        "openTable": "Otevřít tabulku {table}",
+        "rowsAndColumns": "{rows, plural, one {# řádek} few {# řádky} many {# řádku} other {# řádků}} · {columns, plural, one {# sloupec} few {# sloupce} many {# sloupce} other {# sloupců}}",
+        "boxDatabase": "Databáze Box",
+        "empty": "V tabulce zatím nejsou žádné řádky."
+    },
+    "conversationLink": {
+        "open": "Otevřít",
+        "archived": "Archivováno",
+        "withCoworker": "Kolega: {name} · {when}"
+    },
+    "published": {
+        "asksPublic": "{coworker} chce, aby to otevřel kdokoli s odkazem",
+        "keepPrivate": "Nechat soukromé",
+        "makePublic": "Zveřejnit",
+        "madePublicByYou": "Zveřejněno tebou",
+        "madePublic": "Zveřejněno",
+        "keptFor": "Jen pro členy prostoru {workspace}",
+        "unpublished": "Zveřejnění zrušeno",
+        "copy": "Kopírovat odkaz",
+        "copied": "Zkopírováno",
+        "open": "Otevřít",
+        "reload": "Načíst znovu",
+        "updateFailed": "Odkaz se nepodařilo upravit",
+        "fallbackCoworker": "Tvůj kolega",
+        "fallbackWorkspace": "Pracovní prostor",
+        "access": {
+            "public": "Kdokoli s odkazem",
+            "workspace": "Členové prostoru {workspace}",
+            "password": "Kdokoli s heslem",
+            "invited": "Jen lidé, které pozveš"
+        }
+    },
+    "routineOffer": {
+        "title": "{name}: první úkol je hotový",
+        "text": "Chceš to mít hotové každé ráno bez ptaní? Jedním klepnutím z toho uděláš rutinu.",
+        "accept": "Ano, každé ráno",
+        "notNow": "Teď ne",
+        "created": "Rutina vytvořena: každé ráno v 8",
+        "failed": "Rutinu se nepodařilo vytvořit. Zkus to za chvíli znovu."
+    }
+}

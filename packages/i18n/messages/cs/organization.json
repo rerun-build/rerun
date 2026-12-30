@@ -1,0 +1,1500 @@
+{
+    "nav": {
+        "label": "Organizace",
+        "workspaces": "Pracovní prostory",
+        "access": "Přístup",
+        "models": "Modely",
+        "credit": "Kredit",
+        "team": "Tým",
+        "brand": "Značka",
+        "domains": "Domény",
+        "api": "API",
+        "reserve": "{amount} <hint>v rezervě</hint>",
+        "switch": "{name}, změnit pracovní prostor",
+        "alerts": "{count, plural, one {# čeká na tebe} few {# čekají na tebe} many {# čeká na tebe} other {# čeká na tebe}}",
+        "billing": "Fakturace",
+        "offer": "White label",
+        "templates": "Šablony",
+        "apps": "Aplikace",
+        "roles": "Role"
+    },
+    "suspended": {
+        "title": "Tato organizace je pozastavená",
+        "description": "Její pracovní prostory jsou zastavené. Jen vlastník může dál platit a rušit klíče API."
+    },
+    "blocked": {
+        "suspended": "Tato organizace je pozastavená",
+        "ownerOnly": "Tohle může udělat jen vlastník"
+    },
+    "roles": {
+        "owner": "Vlastník",
+        "admin": "Správce",
+        "member": "Člen"
+    },
+    "status": {
+        "active": "Aktivní",
+        "archived": "Archivováno",
+        "archiving": "Archivuje se",
+        "restoring": "Obnovuje se",
+        "provisioning": "Nastavuje se",
+        "outOfCredit": "Bez kreditu",
+        "suspended": "Pozastaveno",
+        "waitingAdmin": "Čeká na správce"
+    },
+    "workspaces": {
+        "title": "Pracovní prostory",
+        "count": "{count} z {max}",
+        "new": "Nový pracovní prostor",
+        "limitReached": "{max, plural, one {Tvoje organizace je omezená na # pracovní prostor} few {Tvoje organizace je omezená na # pracovní prostory} many {Tvoje organizace je omezená na # pracovního prostoru} other {Tvoje organizace je omezená na # pracovních prostorů}}",
+        "limitReachedTrial": "{max, plural, one {Zkušební období zahrnuje # pracovní prostor} few {Zkušební období zahrnuje # pracovní prostory} many {Zkušební období zahrnuje # pracovního prostoru} other {Zkušební období zahrnuje # pracovních prostorů}}. Další otevřeš, když zaplatíš hned ve Fakturaci.",
+        "search": "Najít pracovní prostor",
+        "noMatch": "Nic pro „{query}“",
+        "showMore": "Zobrazit další",
+        "board": "{count, plural, one {Nástěnka prostoru {name}, # kolega} few {Nástěnka prostoru {name}, # kolegové} many {Nástěnka prostoru {name}, # kolegy} other {Nástěnka prostoru {name}, # kolegů}}",
+        "credit": "{count, plural, one {{amount} kredit, {runway}} few {{amount} kredity, {runway}} many {{amount} kreditu, {runway}} other {{amount} kreditů, {runway}}}",
+        "unnamed": "Pracovní prostor bez názvu",
+        "ownAi": "Vlastní AI · bez přiděleného kreditu"
+    },
+    "create": {
+        "title": "Nový pracovní prostor",
+        "question": "Pro koho je?",
+        "close": "Zavřít",
+        "logo": "Nahrát logo",
+        "name": "Klient",
+        "namePlaceholder": "Acme",
+        "nameTooLong": "Nejvýše {max} znaků",
+        "email": "Jejich správce",
+        "emailPlaceholder": "ty@firma.cz",
+        "emailInvalid": "Zadej platnou e-mailovou adresu",
+        "logoTooLarge": "Tento obrázek je větší než 8 MB",
+        "credit": "Počáteční kredit",
+        "noCredit": "Žádný",
+        "submit": "Vytvořit a pozvat",
+        "mailTo": "Komu: {email}",
+        "mailTitle": "E-mail s pozvánkou",
+        "done": {
+            "title": "{name}: vše je připraveno.",
+            "description": "Na adresu {email} odešla pozvánka. Tento odkaz udělá totéž:",
+            "sent": "Na adresu {email} odešla pozvánka.",
+            "copyLink": "Kopírovat odkaz s pozvánkou",
+            "creditFailed": "Kredit se nepodařilo přidat. Přidej ho z pracovního prostoru.",
+            "open": "Zobrazit pracovní prostor"
+        },
+        "addPlace": {
+            "title": "Využíváš {count, plural, one {# pracovní prostor} few {# pracovní prostory} many {# pracovního prostoru} other {# pracovních prostorů}}",
+            "description": "Přidej další: platí se hned, poměrně, a každý pracovní prostor bude za cenu podle nového počtu.",
+            "add": "Přidat pracovní prostor za {amount} měsíčně navíc"
+        },
+        "noCreditHint": "Žádný: jejich kolegové běží na jejich vlastním Claude nebo ChatGPT.",
+        "templates": "Šablony",
+        "templatesHint": "Nainstalují se, až bude pracovní prostor nastavený. Každá je kopie.",
+        "region": "Region",
+        "regionFull": "Teď tu není volný žádný stroj",
+        "regionsFull": "V žádném regionu teď není volný stroj",
+        "aiRegion": "Poskytovatelé AI"
+    },
+    "detail": {
+        "open": "Otevřít",
+        "more": "Více",
+        "notReady": "Tento prostor ještě není hotový",
+        "archived": "Nejdřív obnov tento pracovní prostor",
+        "people": "Lidé",
+        "usage": "Využití",
+        "status": "Stav",
+        "machine": "Stroj",
+        "admin": "Správce",
+        "noAdmin": "Zatím nikdo",
+        "paused": "Kolegové jsou pozastavení",
+        "noCredit": "Zatím bez kreditu",
+        "unspent": "Zatím nic neutraceno",
+        "daysLeft": "{days, plural, =0 {Zbývá méně než den} one {Zbývá asi # den} few {Zbývají asi # dny} many {Zbývá asi # dne} other {Zbývá asi # dní}}",
+        "ownAi": "Bez přiděleného kreditu: jejich kolegové běží na jejich vlastním AI.",
+        "installTemplate": "Nainstalovat šablonu"
+    },
+    "people": {
+        "you": "Ty",
+        "unknown": "Neznámý uživatel",
+        "invite": "Pozvat",
+        "role": "Role uživatele {name}",
+        "remove": "Odebrat {name}",
+        "pending": "Pozvaní",
+        "revoke": "Zrušit pozvánku pro {email}",
+        "lastAdmin": "V pracovním prostoru zůstává aspoň jeden správce",
+        "lastOwner": "V organizaci zůstává aspoň jeden vlastník",
+        "self": "Tvou roli může změnit jiný vlastník",
+        "empty": "Zatím se nikdo nepřipojil",
+        "removeConfirm": {
+            "title": "Odebrat {name}?",
+            "workspace": "Přijdou o přístup k tomuto pracovnímu prostoru.",
+            "team": "Přijdou o přístup k této konzoli i ke všem pracovním prostorům.",
+            "confirm": "Odebrat"
+        },
+        "revokeConfirm": {
+            "title": "Zrušit pozvánku?",
+            "description": "Odkaz odeslaný na {email} přestane fungovat.",
+            "confirm": "Zrušit pozvánku",
+            "keep": "Ponechat"
+        },
+        "resent": "Pozvánka odeslána na {email}",
+        "linkCopied": "Odkaz zkopírován"
+    },
+    "invite": {
+        "workspaceTitle": "Pozvat do prostoru {name}",
+        "description": "Pozvánka přijde e-mailem.",
+        "email": "E-mail",
+        "emailPlaceholder": "ty@firma.cz",
+        "role": "Role",
+        "submit": "Odeslat pozvánku",
+        "linkHint": "Pošli tento odkaz na {email}.",
+        "copyLink": "Kopírovat odkaz s pozvánkou",
+        "done": "Hotovo",
+        "roles": {
+            "workspaceAdmin": "Spravuje pracovní prostor a jeho členy",
+            "workspaceMember": "Pracuje s kolegy"
+        },
+        "teamPlaceholder": "kolega@firma.cz"
+    },
+    "usage": {
+        "empty": "Zatím nic neutraceno"
+    },
+    "machine": {
+        "states": {
+            "running": "Běží",
+            "stopped": "Zastaveno",
+            "error": "Chyba",
+            "archiving": "Archivuje se",
+            "archived": "Archivováno",
+            "restoring": "Obnovuje se",
+            "none": "Nespuštěno"
+        },
+        "notStarted": "Spustí se s prvním kolegou",
+        "restart": "Restartovat",
+        "restartConfirm": {
+            "title": "Restartovat stroj?",
+            "description": "Kolegové asi na minutu přestanou s tím, co dělají.",
+            "confirm": "Restartovat"
+        },
+        "restarting": "Stroj se restartuje",
+        "summary": "{state}, disk {percent} %",
+        "size": {
+            "title": "Velikost stroje",
+            "description": "Na čem běží {name}: paměť, procesory a disk.",
+            "rows": {
+                "organization": "Platí tvoje organizace",
+                "machine": "Stroj"
+            },
+            "cost": {
+                "more": "O {amount} měsíčně více, od dneška",
+                "less": "O {amount} měsíčně méně, od příští faktury"
+            },
+            "grows": "Jeden restart, do minuty",
+            "shrinks": "Přesune se na nový stroj, pár minut offline",
+            "keeps": "Soubory, kolegové i chaty zůstanou.",
+            "move": "Přesunout na {size}",
+            "tooFull": "Je na něm {used} GB, na {disk} GB je to moc.",
+            "resizing": "Mění se velikost, za pár minut bude připraveno",
+            "changeSize": "Změnit velikost"
+        },
+        "perf": {
+            "title": "Stroj",
+            "now": "Právě teď",
+            "day": "Posledních 24 hodin",
+            "overloaded": "Přetížení za posledních 24 hodin: {duration}{count, plural, =0 {} one { · # úkol selhal} few { · # úkoly selhaly} many { · # úkolu selhalo} other { · # úkolů selhalo}}",
+            "calm": "Za posledních 24 hodin žádné přetížení",
+            "notRunning": "Údaje se ukážou, až stroj poběží",
+            "ago": "Před 24 h",
+            "nowTick": "Teď"
+        }
+    },
+    "danger": {
+        "archive": "Archivovat",
+        "archiveConfirm": {
+            "title": "Archivovat {name}?",
+            "description": "Členové přijdou o přístup a kolegové se zastaví, dokud ho neobnovíš.",
+            "confirm": "Archivovat"
+        },
+        "restore": "Obnovit",
+        "delete": "Smazat",
+        "deleteConfirm": {
+            "title": "Smazat tento pracovní prostor?",
+            "description": "Jeho kolegové, soubory a konverzace se nenávratně smažou. Přidělený a neutracený kredit se vrátí do tvé rezervy.",
+            "confirm": "Smazat"
+        },
+        "busy": "Počkej, až to doběhne",
+        "deleted": "{name}: smazáno"
+    },
+    "credit": {
+        "title": "Kredit",
+        "reserve": "V rezervě",
+        "add": "Přidat kredit",
+        "takeBack": "Vzít zpět",
+        "reserveEmpty": "Rezerva je prázdná",
+        "workspaceEmpty": "V tomto pracovním prostoru už nezbývá kredit",
+        "nothingToTakeBack": "Nikde nezbývá žádný kredit",
+        "noWorkspace": "Nejdřív vytvoř pracovní prostor",
+        "history": "Historie",
+        "loadMore": "Zobrazit další",
+        "kinds": {
+            "purchase": "Koupený kredit",
+            "adjustment": "Úprava",
+            "allocation": "Přidáno do prostoru {workspace}",
+            "take_back": "Vzato zpět z prostoru {workspace}"
+        },
+        "deletedWorkspace": "smazaný pracovní prostor",
+        "reversed": "Neprošlo",
+        "reversal": "Zpět v rezervě",
+        "empty": {
+            "title": "Zatím žádný pohyb",
+            "description": "Tady se ukáže kredit, který koupíš, přidělíš a vezmeš zpět."
+        },
+        "dialog": {
+            "allocateTitle": "Přidat kredit",
+            "allocateDescription": "Z tvé rezervy do pracovního prostoru.",
+            "takeBackTitle": "Vzít kredit zpět",
+            "takeBackDescription": "Z pracovního prostoru do tvé rezervy.",
+            "workspace": "Pracovní prostor",
+            "workspacePlaceholder": "Vyber pracovní prostor",
+            "workspaceSearch": "Hledat pracovní prostory",
+            "amount": "Kredity",
+            "reserve": "Rezerva",
+            "change": "{before} → {after}",
+            "tooMuchReserve": "V tvé rezervě je {count, plural, one {# kredit} few {# kredity} many {# kreditu} other {# kreditů}}",
+            "tooMuchWorkspace": "Zpět lze vzít už jen {count, plural, one {# kredit} few {# kredity} many {# kreditu} other {# kreditů}}",
+            "allocate": "Přidat {count, plural, =0 {kredit} one {# kredit} few {# kredity} many {# kreditu} other {# kreditů}}",
+            "takeBack": "Vzít zpět {count, plural, =0 {kredit} one {# kredit} few {# kredity} many {# kreditu} other {# kreditů}}"
+        },
+        "tookLess": "{count, plural, =0 {Nezbýval žádný kredit, který by šel vzít zpět} one {Zpět šel vzít jen # kredit} few {Zpět šly vzít jen # kredity} many {Zpět šlo vzít jen # kreditu} other {Zpět šlo vzít jen # kreditů}}",
+        "withClients": "U klientů",
+        "inReserve": "{amount} v rezervě",
+        "leftInReserve": "V rezervě zbývá {amount}",
+        "becomes": "→ {amount}",
+        "amountLabel": "Kredit k přidání",
+        "more": "Více",
+        "columns": {
+            "workspace": "Pracovní prostor",
+            "lasts": "Vydrží",
+            "has": "Má",
+            "give": "Přidělit",
+            "then": "Potom"
+        },
+        "hasAndLasts": "{amount}, {runway}",
+        "give": "Kredit pro {name}",
+        "giveAll": "{count, plural, one {Přidělit # kredit} few {Přidělit # kredity} many {Přidělit # kreditu} other {Přidělit # kreditů}}",
+        "clear": "Vymazat",
+        "tooMuch": "Víc než je v rezervě",
+        "notGiven": "{count, plural, one {# pracovní prostor kredit nedostal} few {# pracovní prostory kredit nedostaly} many {# pracovního prostoru kredit nedostalo} other {# pracovních prostorů kredit nedostalo}}",
+        "buy": {
+            "action": "Koupit kredit",
+            "title": "Koupit kredit",
+            "description": "Uloží se do tvé rezervy a odtud ho rozdělíš.",
+            "credits": "{count, plural, one {# kredit} few {# kredity} many {# kreditu} other {# kreditů}}",
+            "other": "Jiná",
+            "from": "Od {price}",
+            "amountLabel": "Částka v dolarech",
+            "goesToReserve": "Půjde do tvé rezervy",
+            "dueToday": "K úhradě dnes, bez daně",
+            "footnote": "Platí se jednou. Kredit nikdy nevyprší.",
+            "cancel": "Zrušit",
+            "pay": "Zaplatit {price} přes Stripe",
+            "atLeast": "Nejméně {price}",
+            "atMost": "Nejvýše {price}",
+            "emptyTitle": "Tvoje rezerva je prázdná",
+            "emptyBody": "Kup kredit a přiděl ho svým pracovním prostorům.",
+            "first": "Nejdřív kup kredit",
+            "forWorkspace": "Tvoje rezerva je prázdná. Kup kredit a přiděl ho prostoru {workspace}.",
+            "addedTitle": "Kredit přidán do tvé rezervy",
+            "addedBody": "{count, plural, one {# kredit je připravený k přidělení.} few {# kredity jsou připravené k přidělení.} many {# kreditu je připraveno k přidělení.} other {# kreditů je připraveno k přidělení.}}"
+        }
+    },
+    "team": {
+        "title": "Tým",
+        "hint": "Klienti je nikdy nevidí",
+        "invited": "Pozvaní",
+        "members": "Členové"
+    },
+    "brand": {
+        "title": "Značka",
+        "name": "Název",
+        "nameInvalid": "1 až 40 znaků, bez {list}",
+        "icon": "Ikona",
+        "iconHint": "Čtvercová, aspoň 512 px, s vlastním pozadím.",
+        "iconUpload": "Nahrát ikonu",
+        "iconReplace": "Nahradit",
+        "previewSurface": "Zobrazená obrazovka",
+        "wordmark": {
+            "upload": "Nahrát",
+            "remove": "Odebrat",
+            "uploadSide": "Nahrát {side, select, dark {tmavou} other {světlou}} verzi",
+            "replaceSide": "Nahradit {side, select, dark {tmavou} other {světlou}} verzi",
+            "style": "Logo v aplikaci",
+            "styles": {
+                "icon": "Ikona a název",
+                "full": "Celé logo"
+            }
+        },
+        "signIn": {
+            "title": "Přihlašovací stránka",
+            "upload": "Nahrát obrázek",
+            "replace": "Nahradit",
+            "kinds": {
+                "none": "Jen formulář",
+                "colors": "Tvoje barva",
+                "image": "Tvůj obrázek"
+            },
+            "password": {
+                "title": "Přihlášení heslem",
+                "description": "Kromě kódu z e-mailu",
+                "off": {
+                    "title": "Vypnout přihlášení heslem?",
+                    "description": "Hesla všech klientů se smažou.",
+                    "confirm": "Vypnout"
+                }
+            }
+        },
+        "iconProblems": {
+            "type": "Použij obrázek PNG, JPEG, SVG nebo WebP",
+            "notSquare": "Obrázek má {width} × {height} px, musí být čtvercový",
+            "tooSmall": "Obrázek je široký {width} px, je potřeba aspoň 512 px",
+            "tooLarge": "Tento obrázek je větší než 8 MB",
+            "unreadable": "Obrázek se nepodařilo načíst"
+        },
+        "color": "Barva",
+        "colorPicker": "Vybrat barvu",
+        "colorClear": "Bez barvy",
+        "colorHint": "Upraví se, aby zůstala čitelná. Bez barvy je aplikace černobílá.",
+        "colorInvalid": "Použij barvu v hex formátu, třeba #1668E3",
+        "guarded": "Tahle barva už znamená {status, select, error {chybu} waiting {kolegu, který čeká na odpověď} other {kolegu při práci}}, takže ji má jen bublina chatu.",
+        "support": "E-mail podpory",
+        "supportPlaceholder": "podpora@firma.cz",
+        "supportHint": "Sem tvoji klienti píšou o pomoc.",
+        "emailInvalid": "Zadej platnou e-mailovou adresu",
+        "docs": "Centrum nápovědy",
+        "terms": "Podmínky",
+        "privacy": "Zásady ochrany soukromí",
+        "paymentPage": "Platební stránka",
+        "paymentPageHint": "Tvůj zákaznický portál Stripe nebo jakákoli stránka, kde klienti platí.",
+        "urlInvalid": "Použij celou adresu začínající https://",
+        "leave": {
+            "title": "Odejít bez uložení?",
+            "description": "Změny značky se ztratí.",
+            "confirm": "Odejít",
+            "stay": "Zůstat"
+        },
+        "identity": "Identita",
+        "contact": "Kontakt",
+        "legal": "Právní informace",
+        "billing": "Fakturace",
+        "compare": {
+            "light": "Světlý",
+            "dark": "Tmavý",
+            "handle": "Posunout předěl mezi světlým a tmavým motivem",
+            "handleValue": "{light} % světlý, {dark} % tmavý"
+        },
+        "images": {
+            "title": "Obrázky kolegů",
+            "hint": "Tvoji klienti si z nich vybírají pro každého kolegu. Nejlepší jsou čtvercové: ořízneme je a zmenšíme.",
+            "add": "Přidat obrázky",
+            "drop": "Přetáhni sem obrázky",
+            "emptyTitle": "Zatím žádné obrázky",
+            "emptyHint": "Přetáhni sem soubory PNG, JPEG nebo WebP, nebo klikni a vyber je.",
+            "name": "Název obrázku",
+            "namePlaceholder": "Název",
+            "remove": "Odebrat {name}",
+            "chiefOfStaff": "Chief of Staff",
+            "chiefOfStaffName": "Chief of Staff",
+            "chiefOfStaffHint": "Zobrazí se v pracovních prostorech, kterým ho dáš.",
+            "chiefOfStaffInitials": "Bez obrázku se ukazují iniciály.",
+            "upload": "Nahrát",
+            "replace": "Nahradit",
+            "useInitials": "Použít iniciály",
+            "problems": {
+                "type": "{name} není obrázek PNG, JPEG ani WebP.",
+                "tooLarge": "{name} má víc než {max} MB."
+            }
+        },
+        "themeLink": {
+            "title": "Motiv",
+            "description": "Všechny barvy, písma a rohy aplikace, ve světlém i tmavém.",
+            "open": "Upravit motiv"
+        }
+    },
+    "domains": {
+        "title": "Domény",
+        "copyAddress": "Kopírovat adresu",
+        "add": "Přidat doménu",
+        "status": {
+            "active": "Aktivní"
+        },
+        "record": {
+            "type": "Typ",
+            "priority": "Priorita {priority}",
+            "name": "Název",
+            "value": "Hodnota",
+            "copyName": "Kopírovat název",
+            "copyValue": "Kopírovat hodnotu"
+        },
+        "checkedAt": "Poslední kontrola: {time}",
+        "check": "Zkontrolovat",
+        "copyPrompt": "Kopírovat prompt",
+        "prompt": "Přidej tyto záznamy DNS pro {domain} tam, kde se spravuje její DNS. Každý vytvoř přesně tak, jak je napsaný, TTL Auto. V Cloudflare nastav u všech záznamů DNS only, nikdy Proxied. Název, který nekončí zónou, je k ní relativní.\n\n{records}\n\nPak zkontroluj, že každý název vrací svou hodnotu (dig +short TYPE NAME), a dej mi vědět, až budou v pořádku všechny.",
+        "remove": "Odebrat",
+        "removeConfirm": {
+            "title": "Odebrat {hostname}?",
+            "description": "Tvoji klienti se tam už nepřihlásí. Výchozí adresa funguje dál.",
+            "confirm": "Odebrat"
+        },
+        "dialog": {
+            "title": "Přidat doménu",
+            "description": "Subdoména domény, která ti patří.",
+            "hostname": "Doména",
+            "invalid": "Zadej doménu, třeba app.acme.com",
+            "apex": "Použij subdoménu, třeba app.{hostname}",
+            "submit": "Přidat doménu"
+        },
+        "problems": {
+            "noRecord": "Zatím sem nesměřuje žádný záznam.",
+            "elsewhere": "Tato doména směřuje jinam.",
+            "noToken": "Chybí záznam TXT.",
+            "taken": "Tuto doménu už ověřil někdo jiný.",
+            "lookupFailed": "DNS této domény neodpovědělo. Zkusíme to znovu."
+        },
+        "signInAt": "Tvoji klienti se přihlašují na",
+        "moving": "Přesun na {hostname}",
+        "lost": "{hostname} sem přestala směřovat",
+        "included": "V ceně",
+        "alsoAnswers": "Odpovídá také",
+        "more": "Další informace o {hostname}",
+        "steps": {
+            "records": "Přidej tyto záznamy tam, kde byla doména koupena",
+            "seen": "Už sem směřuje",
+            "https": "Otevírá se přes HTTPS"
+        },
+        "pages": {
+            "title": "Zveřejněné stránky",
+            "add": "Použít svou doménu",
+            "address": "tvoje-stranka.{hostname}",
+            "shared": "Sdílená doména",
+            "own": "Tvoje doména",
+            "removeDescription": "Stránky se vrátí na sdílenou doménu. Odkazy pod tvou doménou přestanou fungovat.",
+            "dialog": {
+                "title": "Zveřejňovat stránky na své doméně",
+                "description": "Každá stránka, kterou klienti zveřejní, pod ní dostane vlastní adresu.",
+                "domain": "Doména",
+                "invalid": "Zadej doménu, třeba clients.acme-sites.com",
+                "submit": "Přidat doménu"
+            }
+        },
+        "email": {
+            "title": "E-maily",
+            "add": "Použít svou doménu",
+            "shared": "Sdílená adresa",
+            "own": "Tvoje doména",
+            "unavailable": "Odesílací domény tu nejsou dostupné.",
+            "moving": "Odesílá se z {domain}",
+            "steps": {
+                "verified": "E-maily odcházejí z {address}"
+            },
+            "removeDescription": "E-maily se zase budou posílat ze sdílené adresy.",
+            "problems": {
+                "records": "Záznamy tam ještě nejsou nebo nejsou správně. Zkontroluj je a zkus to znovu.",
+                "removed": "Tato doména už není nastavená pro odesílání. Odeber ji a přidej znovu."
+            },
+            "dialog": {
+                "title": "Posílat e-maily z vlastní domény",
+                "description": "Klientům z ní chodí přihlašovací kódy, pozvánky a upozornění.",
+                "domain": "Doména",
+                "invalid": "Zadej doménu, třeba mail.acme.com",
+                "apex": "Použij subdoménu, třeba mail.{hostname}",
+                "submit": "Přidat doménu"
+            }
+        },
+        "coworkerEmail": {
+            "title": "Adresy kolegů",
+            "add": "Použít svou doménu",
+            "shared": "Sdílená doména",
+            "own": "Tvoje doména",
+            "unavailable": "Vlastní domény tu nejsou dostupné.",
+            "moving": "Přesun na {domain}",
+            "steps": {
+                "verified": "Adresy tvých kolegů končí na @{domain}"
+            },
+            "removeDescription": "Kolegové se vrátí na sdílenou doménu.",
+            "problems": {
+                "records": "Záznamy tam ještě nejsou nebo nejsou správně. Zkontroluj je a zkus to znovu.",
+                "removed": "Tato doména už není nastavená. Odeber ji a přidej znovu."
+            },
+            "dialog": {
+                "title": "Adresy kolegů na tvé doméně",
+                "description": "Kolegové na ní přijímají a odesílají poštu.",
+                "domain": "Doména",
+                "invalid": "Zadej doménu, třeba agents.acme.com",
+                "apex": "Použij subdoménu, třeba agents.{hostname}",
+                "submit": "Přidat doménu"
+            }
+        }
+    },
+    "api": {
+        "title": "API",
+        "hint": "Řiď pracovní prostory klientů z kódu",
+        "reference": "Dokumentace API",
+        "connect": {
+            "title": "Připojení",
+            "rest": "REST API",
+            "mcp": "Server MCP",
+            "claudeCode": "Claude Code",
+            "curl": "První požadavek",
+            "copyRest": "Kopírovat adresu REST API",
+            "copyMcp": "Kopírovat adresu serveru MCP",
+            "copyClaudeCode": "Kopírovat příkaz Claude Code",
+            "copyCurl": "Kopírovat příkaz curl"
+        },
+        "keys": {
+            "title": "Klíče",
+            "create": "Vytvořit klíč",
+            "empty": "Zatím žádný klíč. Vytvoř ho a můžeš volat API.",
+            "access": {
+                "read": "Jen pro čtení",
+                "write": "Čtení a zápis"
+            },
+            "createdBy": "Vytvořil {email}",
+            "lastUsed": "Použito {time}",
+            "neverUsed": "Nikdy nepoužito",
+            "expires": "Vyprší {date}",
+            "noExpiry": "Bez vypršení",
+            "revoke": "Zneplatnit {name}",
+            "revokeConfirm": {
+                "title": "Zneplatnit {name}?",
+                "description": "Vše, co volá API s tímto klíčem, přestane hned fungovat.",
+                "confirm": "Zneplatnit"
+            }
+        },
+        "dialog": {
+            "title": "Vytvořit klíč",
+            "description": "Pro skript, integraci nebo AI agenta",
+            "name": "Název",
+            "namePlaceholder": "Zapier, backend, Claude…",
+            "access": "Přístup",
+            "read": {
+                "label": "Jen pro čtení",
+                "summary": "Vypisuje a čte"
+            },
+            "write": {
+                "label": "Čtení a zápis",
+                "summary": "Navíc vytváří, mění a maže"
+            },
+            "expiry": "Vyprší",
+            "never": "Nikdy",
+            "days": "{days, plural, one {Za # den} few {Za # dny} many {Za # dne} other {Za # dní}}",
+            "submit": "Vytvořit klíč",
+            "created": {
+                "title": "Zkopíruj si klíč",
+                "description": "Znovu se už neukáže",
+                "warning": "Ulož si ho hned na bezpečné místo. Po zavření okna už ho nikdo neuvidí.",
+                "key": "Klíč",
+                "copyKey": "Kopírovat klíč",
+                "claudeCode": "Claude Code",
+                "copyClaudeCode": "Kopírovat příkaz Claude Code",
+                "done": "Hotovo"
+            }
+        }
+    },
+    "failed": {
+        "title": "Stránku se nepodařilo načíst",
+        "retry": "Zkusit znovu"
+    },
+    "missing": {
+        "title": "Pracovní prostor nenalezen",
+        "description": "Byl smazán, nebo patří někomu jinému.",
+        "back": "Všechny prostory"
+    },
+    "join": {
+        "metaTitle": "Pozvánka do týmu",
+        "title": "Pozvánka do týmu organizace {organization}",
+        "signIn": "Pro připojení se přihlas nebo si vytvoř účet s {email}.",
+        "expired": "Tahle pozvánka vypršela. Požádej vlastníka týmu o novou.",
+        "failed": "Nepodařilo se připojit k týmu"
+    },
+    "runway": {
+        "empty": "Prázdný",
+        "unused": "Nevyužitý",
+        "days": "{days, plural, one {# den} few {# dny} many {# dne} other {# dní}}",
+        "long": "99+ dní",
+        "ownAi": "Vlastní AI"
+    },
+    "alerts": {
+        "outOfCredit": "Došel kredit, kolegové jsou pozastavení",
+        "machine": "Stroj potřebuje kontrolu",
+        "disk": "Disk plný z {percent} %",
+        "invite": "Čeká se na {email}",
+        "inviteExpired": "Pozvánka pro {email} vypršela",
+        "lowCredit": "{days, plural, =0 {Kredit na méně než den} one {Kredit ještě na # den} few {Kredit ještě na # dny} many {Kredit ještě na # dne} other {Kredit ještě na # dní}}",
+        "actions": {
+            "addCredit": "Přidat kredit",
+            "seeMachine": "Zobrazit stroj",
+            "resend": "Poslat znovu"
+        }
+    },
+    "firstVisit": {
+        "title": "{name}: skoro otevřeno.",
+        "done": "Hotovo",
+        "start": "Začít",
+        "optional": "Nepovinné",
+        "steps": {
+            "brand": "Nastav svou značku",
+            "domain": "Připoj svou doménu",
+            "emailDomain": "Posílej e-maily z vlastní domény",
+            "workspace": "Vytvoř první pracovní prostor",
+            "team": "Pozvi svůj tým"
+        }
+    },
+    "agentSetup": {
+        "title": "Nech to nastavit agenta",
+        "description": "Claude, ChatGPT, Cursor",
+        "copy": "Kopírovat prompt",
+        "copied": "Zkopírováno",
+        "copyFailed": "Kopírování selhalo",
+        "show": "Zobrazit prompt",
+        "hide": "Skrýt prompt",
+        "prompt": "Nastav mou white label organizaci {name} přes její organizační API.\n\nNejdřív se připoj. Pokud to nejde samo, řekni mi, co z tohohle mám udělat:\n- V Claude, ChatGPT nebo Cursor: přidej vlastní konektor s adresou {mcpUrl} a přihlas se, až budeš vyzván.\n- V Claude Code: {command}\n- V Codex: {codex}\n- Kdekoli jinde: server MCP {mcpUrl} nebo REST API {restUrl} s hlavičkou Authorization: Bearer {key}. Dokumentace: {docs}\n\nPak si ode mě vyžádej web mé agentury, přečti ho, zeptej se jen na to, co na něm není, a nastav:\n1. Značku: název, logo, barvu a motiv, e-mail podpory, podmínky, soukromí a odkazy na dokumentaci a fakturaci.\n2. Domény aplikace, stránek a e-mailů. Dej mi všechny záznamy DNS, které mám přidat.\n3. Tým: pozvi lidi, které jmenuji.\n4. První pracovní prostor klienta se šablonami, které se k němu hodí.\n\nNa konci mi ukaž, co je nastavené."
+    },
+    "setup": {
+        "title": "Spuštění",
+        "progress": "{done} z {total}",
+        "done": "Hotovo",
+        "created": "Pracovní prostor vytvořen",
+        "credit": "Přidáno {amount} kreditů",
+        "creditMissing": "Kredit přidán",
+        "adminJoins": "{email} se připojí",
+        "adminExpired": "Pozvánka pro {email} vypršela",
+        "adminJoined": "Správce se připojil",
+        "adminMissing": "Připojí se správce",
+        "coworker": "První kolega přijat",
+        "copyLink": "Kopírovat odkaz",
+        "resend": "Poslat znovu",
+        "invite": "Pozvat"
+    },
+    "preview": {
+        "titles": {
+            "app": "Náhled aplikace",
+            "auth": "Náhled přihlašovací stránky",
+            "components": "Náhled komponent aplikace",
+            "dialog": "Náhled dialogu",
+            "phone": "Náhled mobilní aplikace"
+        },
+        "admin": "Správce",
+        "search": "Hledat",
+        "inbox": "Doručené",
+        "chief": "Chief of Staff",
+        "credits": "Kredity",
+        "creditsLeft": "Zbývá {amount}",
+        "tier": "Vyvážený",
+        "composer": "Pošli zprávu...",
+        "attach": "Přiložit soubor",
+        "ask": "Najdi 100 webových agentur v Lyonu, ulož je do `leads` a řekni, co je zajímavé. Stejný formát jako https://example.com/report",
+        "tool": "Hledá na webu",
+        "toolSummary": "Přečteno 40 stránek",
+        "answer": "Mám tu **100 webových agentur v Lyonu**, všechny s veřejným kontaktním e-mailem.\n\n- 38 z nich má méně než 10 lidí\n- 7 právě nabírá",
+        "question": "Komu mám napsat jako prvnímu?",
+        "optionSmall": "38 malým týmům",
+        "optionHiring": "7 firmám, které nabírají",
+        "lines": {
+            "chief": "Ranní přehled hotový.",
+            "nova": "Koncept je hotový: 900 slov, tři části.",
+            "ledger": "Faktury za říjen",
+            "pulse": "Schval kontakty z Lyonu",
+            "echo": "Synchronizovat CRM",
+            "vega": "Tento týden čtyři nové leady."
+        },
+        "signIn": "Přihlášení do aplikace {name}",
+        "components": {
+            "title": "Týdenní report",
+            "subtitle": "Všechny části aplikace v tvém motivu.",
+            "buttons": "Tlačítka",
+            "primary": "Nový kolega",
+            "secondary": "Vedlejší",
+            "outline": "Obrys",
+            "ghost": "Průhledné",
+            "destructive": "Smazat",
+            "disabled": "Neaktivní",
+            "fields": "Pole",
+            "fieldLabel": "Název firmy",
+            "fieldHint": "Jak ho vidí klienti.",
+            "fieldValue": "Northwind",
+            "fieldError": "E-mail",
+            "fieldErrorText": "Zadej platnou e-mailovou adresu",
+            "choices": "Volby",
+            "day": "Den",
+            "week": "Týden",
+            "month": "Měsíc",
+            "toggle": "Denní shrnutí",
+            "checkbox": "Poslat mi kopii",
+            "tabAll": "Vše",
+            "tabMine": "Moje",
+            "cards": "Karty",
+            "cardTitle": "Měsíční uzávěrka",
+            "cardBody": "Ledger spároval 214 transakcí.",
+            "credit": "Využitý kredit",
+            "statuses": "Stavy",
+            "done": "Hotovo",
+            "working": "Pracuje",
+            "needsYou": "Čeká na tebe",
+            "failed": "Selhalo",
+            "badge": "Nové",
+            "brandText": "Text značky",
+            "text": "Text",
+            "body": "Nova má koncept odpovědi a čeká na tvůj souhlas.",
+            "muted": "Upraveno před 3 minutami",
+            "code": "npm run report",
+            "alertInfo": "Čeká se na engine",
+            "alertWarning": "Teď je to pomalé",
+            "alertError": "Gmail odpojen",
+            "alerts": "Upozornění"
+        },
+        "dialog": {
+            "title": "Pozvat do týmu",
+            "description": "Přijde jim e-mail s pozvánkou do pracovního prostoru.",
+            "email": "E-mail",
+            "role": "Role",
+            "member": "Člen",
+            "admin": "Správce",
+            "send": "Poslat pozvánku"
+        }
+    },
+    "start": {
+        "title": "White label",
+        "close": "Zavřít",
+        "question": "Otevři si organizaci",
+        "lead": "Prodávej AI kolegy svým klientům pod vlastní značkou.",
+        "name": "Název organizace",
+        "namePlaceholder": "Nordlys Studio",
+        "nameInvalid": "Použij 1 až {max} znaků, bez '{' '}' < > # a |.",
+        "workspaces": "Prostory klientů",
+        "workspacesValue": "{count, plural, one {# pracovní prostor} few {# pracovní prostory} many {# pracovního prostoru} other {# pracovních prostorů}}",
+        "fewer": "O prostor méně",
+        "more": "O prostor více",
+        "moreThanMax": "Potřebuješ víc než {max}? <call>Ozvi se našemu týmu</call>.",
+        "terms": "Za svou firmu přijímám <terms>Podmínky služby</terms> a <partner>Podmínky partnera White label</partner>.",
+        "submitTrial": "Vyzkoušet zdarma",
+        "cancelAnytime": "Zruš kdykoli",
+        "noChargeToday": "Dnes nic neplatíš",
+        "subscribe": "Předplatit",
+        "next": "Pokračovat",
+        "back": "Zpět",
+        "edit": "Upravit",
+        "payment": "Platba",
+        "email": "Fakturační e-mail",
+        "chargeLine": "Do {date} zdarma, pak <amount></amount> měsíčně.",
+        "chargeNow": "Dnes <amount></amount>, pak každý měsíc.",
+        "missing": {
+            "name": "Pojmenuj organizaci",
+            "terms": "Přijmi podmínky",
+            "email": "Zadej fakturační e-mail"
+        },
+        "signedInAs": "Přihlášení: {email}",
+        "summary": {
+            "title": "Tvůj tarif",
+            "perWorkspace": "Za prostor",
+            "perMonth": "/ měsíc",
+            "save": "Sleva <percent></percent>",
+            "saved": "Ušetříš <amount></amount> měsíčně",
+            "line": "{count, plural, one {<n></n> pracovní prostor} few {<n></n> pracovní prostory} many {<n></n> pracovního prostoru} other {<n></n> pracovních prostorů}} × <price></price>",
+            "total": "Celkem měsíčně",
+            "dueToday": "K úhradě dnes",
+            "terms": "Účtuje se měsíčně v amerických dolarech, bez daní. První měsíc se platí dnes, zrušit můžeš kdykoli.",
+            "trialTerms": "{days} dní zdarma s {count, plural, one {# prostorem klienta} few {# prostory klientů} many {# prostoru klientů} other {# prostory klientů}}, potřeba je karta. Od {date} se účtuje měsíčně v amerických dolarech, bez daní. Zrušíš-li dřív, nic se neúčtuje.",
+            "included": {
+                "brand": "Tvoje logo, tvoje barva a vlastní doména",
+                "clients": "Pracovní prostor a vlastní stroj pro každého klienta",
+                "team": "Tvůj tým v každém prostoru klienta, pro klienty neviditelný",
+                "credit": "Kredit na modely se kupuje zvlášť, od 20 $"
+            }
+        },
+        "owned": {
+            "title": "{name} už provozuješ",
+            "description": "Rozšiřuj ji z konzole: další prostory, kredit pro klienty, tvoje značka a tým.",
+            "open": "Otevřít konzoli"
+        },
+        "brand": {
+            "title": "Udělej si to po svém",
+            "logo": "Logo",
+            "logoUpload": "Přidat logo",
+            "custom": "Jiná barva",
+            "surface": "Obrazovka"
+        },
+        "steps": {
+            "details": "Agentura",
+            "brand": "Značka",
+            "trial": "Zkušební období"
+        }
+    },
+    "startDone": {
+        "title": "Otevíráme tvou organizaci",
+        "pending": "Vše je hotovo. Organizace se za pár sekund otevře.",
+        "slow": {
+            "title": "Trvá to déle než obvykle",
+            "description": "Nic se neztratilo a organizace se otevře sama. Až bude připravená, pošleme ti e-mail, nebo <contact>napiš nám</contact>."
+        },
+        "failed": {
+            "title": "Organizaci teď nemůžeme ověřit",
+            "description": "Nic se neztratilo. Za chvíli stránku znovu načti, nebo <contact>napiš nám</contact>."
+        },
+        "canceled": {
+            "title": "Platba zrušena",
+            "description": "Nic se neúčtovalo.",
+            "back": "Zpět do formuláře"
+        },
+        "trialUsed": {
+            "title": "Tahle karta už zkušební období měla",
+            "description": "Nic se neúčtovalo a žádná organizace se neotevřela. Můžeš si ji předplatit stejnou kartou, první měsíc se platí dnes.",
+            "back": "Předplatit"
+        }
+    },
+    "billing": {
+        "title": "Fakturace",
+        "plan": "White label",
+        "payment": "Platba",
+        "status": {
+            "active": "Aktivní",
+            "trialing": "Zkušební období",
+            "past_due": "Po splatnosti",
+            "canceling": "Zrušeno",
+            "ended": "Skončilo"
+        },
+        "seats": "{count, plural, one {# prostor klienta} few {# prostory klientů} many {# prostoru klientů} other {# prostorů klientů}}",
+        "running": "{count, plural, =0 {Zatím žádný neběží} one {# běží} few {# běží} many {# běží} other {# běží}}, bez archivovaných",
+        "change": "Změnit",
+        "monthly": "{amount} měsíčně",
+        "perWorkspace": "{amount} za prostor, bez daní",
+        "perWorkspaceAndApps": "{workspace} za prostor a {apps} za aplikace Pro, bez daní",
+        "perWorkspaceAndMachines": "{workspace} za prostor a {machines} za větší stroje, bez daní",
+        "perWorkspaceAppsAndMachines": "{workspace} za prostor, {apps} za aplikace Pro a {machines} za větší stroje, bez daní",
+        "renews": "Obnoví se {date}",
+        "trialEnds": "Zkušební období do {date}",
+        "trialHint": "Do té doby jeden prostor klienta. Vybrané prostory se ten den zaúčtují, pokud to předtím nezrušíš v sekci Karta a faktury.",
+        "cancelingTrialHint": "Nic se neúčtuje. Prostor klienta se ten den zastaví a po 30 dnech se smaže.",
+        "payNowLead": "{count, plural, one {Otevři svůj # prostor klienta už dnes} few {Otevři své # prostory klientů už dnes} many {Otevři své # prostoru klientů už dnes} other {Otevři svých # prostorů klientů už dnes}}, bez čekání na konec zkušebního období.",
+        "payNow": "Zaplatit hned",
+        "pastDue": "Poslední platba selhala",
+        "endsOn": "Končí {date}",
+        "deletedOn": "Smaže se {date}",
+        "cancelHint": "Zrušit můžeš v sekci Karta a faktury. Klienti mají přístup do konce zaplaceného měsíce.",
+        "cancelingHint": "Prostory klientů se ten den zastaví a po 90 dnech se smažou.",
+        "endedHint": "Prostory klientů jsou do toho dne zastavené a archivované.",
+        "pastDueHint": "V dalších dnech to zkusíme znovu. Aktualizuj kartu, aby prostory klientů běžely dál.",
+        "settleFirst": "Nejdřív uhraď neúspěšnou platbu",
+        "endedFirst": "Nejdřív obnov předplatné",
+        "card": "{cardBrand} končící na {last4}",
+        "noCard": "Žádná uložená karta",
+        "portalHint": "Karta, faktury, fakturační údaje a zrušení.",
+        "portal": "Karta a faktury",
+        "keepLead": "Předplatné končí {date}.",
+        "keep": "Ponechat předplatné",
+        "renewLead": "Získej prostory zpět před {date}: {count, plural, one {# pracovní prostor} few {# pracovní prostory} many {# pracovního prostoru} other {# pracovních prostorů}} za {amount} měsíčně.",
+        "renew": "Obnovit předplatné",
+        "manual": {
+            "title": "Fakturuje náš tým",
+            "description": "Organizaci fakturuje náš tým. Pro změnu tarifu napiš na <email></email>."
+        }
+    },
+    "seats": {
+        "trial": {
+            "title": "Zaplatit hned",
+            "description": "Ukonči zkušební období a otevři všechny placené prostory klientů.",
+            "due": "Zkušební období teď končí: dnes se účtuje {amount} včetně daní, pak každý měsíc."
+        },
+        "title": "Prostory klientů",
+        "description": "Všechny mají cenu podle celkového počtu.",
+        "count": "Placené prostory",
+        "fewer": "O prostor méně",
+        "more": "O prostor více",
+        "floor": "Prostorů v provozu: {count}. Pro nižší počet některé archivuj.",
+        "perWorkspace": "Za prostor",
+        "monthly": "Měsíčně, bez daní",
+        "up": "Dnes se účtuje {amount} za zbytek měsíce, pak nová cena každý měsíc.",
+        "down": "Počet prostorů se sníží dnes. Nová cena platí od {date}: {amount} měsíčně. Za tento měsíc se nic nevrací.",
+        "quoting": "Počítá se cena…",
+        "quoteFailed": "Cenu se nepodařilo spočítat. Zkus to znovu.",
+        "unchanged": "Vyber jiný počet",
+        "max": "Víc než {max}? <call>Ozvi se našemu týmu</call>.",
+        "pay": "Zaplatit {amount}",
+        "confirm": "Potvrdit"
+    },
+    "trialEnd": {
+        "title": "Ukončit zkušební období zdarma?",
+        "description": "Tohle už zkušební období zdarma nepokrývá. Teď skončí a dnes se účtuje {amount} včetně daní za všechny vybrané prostory klientů a tuhle změnu.",
+        "confirm": "Zaplatit {amount}"
+    },
+    "billingNotice": {
+        "trialing": {
+            "title": "Zkušební období do {date}",
+            "description": "Využito {taken} z {max, plural, one {# prostoru} few {# prostorů} many {# prostoru} other {# prostorů}}. Zaplať hned a otevři všechny vybrané.",
+            "action": "Zaplatit hned"
+        },
+        "past_due": {
+            "title": "Poslední platba selhala",
+            "description": "Aktualizuj kartu nebo uhraď fakturu, aby prostory klientů běžely dál.",
+            "action": "Opravit platbu"
+        },
+        "canceling": {
+            "title": "Předplatné končí {date}",
+            "description": "Prostory klientů se ten den zastaví.",
+            "action": "Ponechat"
+        },
+        "ended": {
+            "title": "Předplatné skončilo",
+            "description": "Prostory klientů jsou archivované a {date} se smažou.",
+            "action": "Obnovit předplatné"
+        }
+    },
+    "access": {
+        "title": "Přístup",
+        "hint": "Co mohou klienti ve svých prostorech. Každý prostor se řídí těmito výchozími hodnotami, dokud mu nenastavíš vlastní.",
+        "discard": "Zahodit",
+        "presets": {
+            "label": "Vycházet z",
+            "full": "Plný přístup",
+            "standard": "Standardní",
+            "useOnly": "Jen používání"
+        },
+        "coworkerConfig": {
+            "title": "Kolegové",
+            "label": "Nastavení kolegů",
+            "description": "Instrukce, dovednosti, paměť a nástroje",
+            "edit": "Upravit",
+            "view": "Zobrazit",
+            "hidden": "Skryto"
+        },
+        "groups": {
+            "workspace": "Pracovní prostor",
+            "coworkers": "Tvorba",
+            "sharing": "Sdílení a vývojáři"
+        },
+        "features": {
+            "billing": {
+                "label": "Fakturace",
+                "description": "Odkaz na fakturaci a ukazatel kreditu"
+            },
+            "credits": {
+                "label": "Kredity",
+                "description": "Zahrnuté modely a placená data. Vypnuto: obojí stojí"
+            },
+            "aiProviders": {
+                "label": "Poskytovatelé AI",
+                "description": "Vlastní modely a předplatné"
+            },
+            "modelPicker": {
+                "label": "Volba modelu",
+                "description": "Model kolegy nebo chatu"
+            },
+            "inviteMembers": {
+                "label": "Zvaní lidí",
+                "description": "Přidávání členů do prostoru"
+            },
+            "brain": {
+                "label": "Brain",
+                "description": "Firemní znalosti a sdílené soubory"
+            },
+            "vault": {
+                "label": "Vault",
+                "description": "Klíče a aplikace sdílené kolegy"
+            },
+            "usage": {
+                "label": "Využití",
+                "description": "Útrata a aktivita"
+            },
+            "auditLog": {
+                "label": "Protokol auditu",
+                "description": "Kdo co v prostoru udělal"
+            },
+            "chiefOfStaff": {
+                "label": "Chief of Staff",
+                "description": "Asistent, který staví a vede tým"
+            },
+            "createCoworkers": {
+                "label": "Vytváření kolegů",
+                "description": "Přidávat, instalovat a mazat kolegy a Boxes"
+            },
+            "computer": {
+                "label": "Počítač",
+                "description": "Obrazovka, soubory a terminál kolegy"
+            },
+            "connectApps": {
+                "label": "Aplikace",
+                "description": "Připojení aplikací, služeb a serverů MCP"
+            },
+            "routines": {
+                "label": "Rutiny",
+                "description": "Naplánované úkoly"
+            },
+            "triggers": {
+                "label": "Příchozí webhooky",
+                "description": "Webhooky, které budí kolegy"
+            },
+            "shareLinks": {
+                "label": "Sdílené odkazy",
+                "description": "Sdílení kolegy odkazem"
+            },
+            "publish": {
+                "label": "Zveřejněné stránky",
+                "description": "Zveřejnění souborů jako stránek"
+            },
+            "apiKeys": {
+                "label": "Klíče API",
+                "description": "Klíče API a přístup přes MCP"
+            },
+            "webhooks": {
+                "label": "Webhooky",
+                "description": "Posílání událostí do jiných nástrojů"
+            },
+            "rerunTemplates": {
+                "label": "Šablony Rerun",
+                "description": "Bezplatné šablony Rerun v knihovně"
+            }
+        },
+        "lockedByConfig": "Vypnuto, když je nastavení kolegů skryté",
+        "detail": {
+            "useDefaults": "Použít výchozí",
+            "useDefaultsHint": "Nastavené na stránce <link>Přístup</link>"
+        },
+        "leave": {
+            "title": "Odejít bez uložení?",
+            "description": "Změny přístupu se ztratí.",
+            "confirm": "Odejít",
+            "stay": "Zůstat"
+        }
+    },
+    "models": {
+        "title": "Modely",
+        "hint": "Odkud kolegové v tvých prostorech berou modely.",
+        "leave": {
+            "title": "Odejít bez uložení?",
+            "description": "Změny modelů se ztratí.",
+            "confirm": "Odejít",
+            "stay": "Zůstat"
+        },
+        "source": {
+            "title": "Platí se z",
+            "rerunCredit": {
+                "label": "Tvůj kredit",
+                "summary": "Všechny modely hradí kredit, který rozdáváš"
+            },
+            "ownKey": {
+                "label": "Tvůj klíč OpenRouter",
+                "summary": "Modely platí tvůj klíč, kredit jen placená data"
+            }
+        },
+        "key": {
+            "title": "Klíč OpenRouter",
+            "label": "Klíč",
+            "replace": "Nový klíč",
+            "current": "Klíč končící na {hint}",
+            "save": "Uložit klíč",
+            "remove": "Odebrat klíč",
+            "organization": {
+                "helper": "Ověří se v OpenRouter a ukládá se šifrovaně. Ke klientům se nikdy nedostane.",
+                "refused": "OpenRouter tvůj klíč odmítl: kolegové klientů stojí. Vlož nový.",
+                "outOfFunds": "Na tvém klíči OpenRouter došly peníze: kolegové klientů stojí, dokud nedobiješ.",
+                "removeConfirm": {
+                    "title": "Odebrat tvůj klíč OpenRouter?",
+                    "description": "Prostory bez vlastního klíče se vrátí na tvůj kredit. Bez kreditu se prostor zastaví."
+                }
+            },
+            "workspace": {
+                "helper": "Útrata tohoto prostoru jde na tento klíč místo tvého. Ukládá se šifrovaně a klient ho nevidí.",
+                "refused": "OpenRouter klíč tohoto prostoru odmítl: jeho kolegové stojí. Vlož nový.",
+                "outOfFunds": "Na klíči tohoto prostoru došly peníze: jeho kolegové stojí, dokud nedobiješ.",
+                "removeConfirm": {
+                    "title": "Odebrat klíč tohoto prostoru?",
+                    "description": "Vrátí se na tvůj klíč, nebo bez něj na tvůj kredit."
+                }
+            }
+        },
+        "tiers": {
+            "fast": "Rychlý",
+            "balanced": "Vyvážený",
+            "smart": "Chytrý",
+            "descriptions": {
+                "fast": "Rychlé odpovědi a jednoduché úkoly",
+                "balanced": "Většina práce za rozumnou cenu",
+                "smart": "Dlouhé a náročné úkoly"
+            }
+        },
+        "cap": {
+            "title": "Měsíční strop",
+            "none": "Bez stropu",
+            "invalid": "Zadej částku vyšší než 0",
+            "defaultLabel": "Výchozí na prostor, v dolarech",
+            "defaultHelper": "Prostor, který v kalendářním měsíci utratí tolik, se zastaví do dalšího měsíce. Každý prostor může mít vlastní strop."
+        },
+        "catalog": {
+            "title": "Katalog",
+            "hint": "Modely, ze kterých klienti vybírají. První tři jsou vestavěné úrovně: nechávají si alias, takže na nich nastavení kolegové běží dál.",
+            "lockedHint": "Na tvém kreditu klienti vybírají ze tří vestavěných úrovní.",
+            "needsKey": "Vlastní katalog běží na tvém klíči OpenRouter",
+            "add": "Přidat model",
+            "search": "Hledat v {count, number} modelech OpenRouter",
+            "searchEmpty": "Žádný model OpenRouter neodpovídá",
+            "facts": "{context} · {input} vstup · {output} výstup za 1M",
+            "context": "Kontext {context}",
+            "level": "Vestavěný",
+            "noDescription": "Bez popisu",
+            "edit": "Upravit {name}",
+            "remove": "Odebrat {name}",
+            "removeShort": "Odebrat",
+            "done": "Hotovo",
+            "alias": "Alias {id}",
+            "changeModel": "Změnit model",
+            "useBuiltInModel": "Použít vestavěný model",
+            "name": "Název",
+            "description": "Krátký popis",
+            "descriptionPlaceholder": "V čem je dobrý"
+        },
+        "workspace": {
+            "title": "Modely",
+            "useDefaults": "Použít výchozí",
+            "useDefaultsHint": "Nastavené na stránce <link>Modely</link>",
+            "discard": "Zahodit",
+            "allowedCount": "Povoleno {count, number} z {total, number}",
+            "allow": "Povolit {name}",
+            "default": "Výchozí",
+            "makeDefault": "Nastavit jako výchozí",
+            "cap": "Měsíční strop, v dolarech",
+            "capHelper": "Po jeho dosažení se kolegové zastaví do dalšího měsíce.",
+            "capFollows": "Tvůj výchozí strop.",
+            "capInvalid": "Zadej částku vyšší než 0",
+            "noCap": "Bez stropu",
+            "spentLabel": "Tento měsíc",
+            "spentOf": "{spent} z {cap}",
+            "key": {
+                "title": "Vlastní klíč OpenRouter",
+                "onOwn": "Tento prostor běží na vlastním klíči.",
+                "onOrganization": "Bez něj běží na tvém klíči, nebo na tvém kreditu."
+            }
+        }
+    },
+    "theme": {
+        "title": "Motiv",
+        "back": "Značka",
+        "light": "Světlý",
+        "dark": "Tmavý",
+        "changed": "Upraveno",
+        "reset": "Vrátit výchozí",
+        "resetAll": "Resetovat celý motiv",
+        "resetAllConfirm": {
+            "title": "Resetovat celý motiv?",
+            "description": "Všechny barvy, písma i pokročilé CSS se vrátí na výchozí. Klientům se nic nezmění, dokud to neuložíš.",
+            "confirm": "Resetovat"
+        },
+        "edit": "Upravit {name}",
+        "value": "Hodnota",
+        "valueHint": "Hex barva nebo jakákoli barva v CSS, třeba oklch(0.6 0.2 260).",
+        "valueInvalid": "Tuhle hodnotu pole nepřijímá",
+        "tabs": {
+            "colors": "Barvy",
+            "fonts": "Písma",
+            "shape": "Tvar",
+            "css": "Pokročilé CSS"
+        },
+        "groups": {
+            "backgrounds": "Pozadí",
+            "text": "Text",
+            "borders": "Okraje",
+            "brand": "Značka",
+            "status": "Stavy",
+            "chat": "Chat",
+            "sidebar": "Postranní panel",
+            "radius": "Rohy",
+            "shadows": "Stíny"
+        },
+        "variables": {
+            "background": "Stránka",
+            "card": "Karty",
+            "popover": "Nabídky",
+            "primary": "Hlavní tlačítko",
+            "secondary": "Vedlejší tlačítko",
+            "muted": "Tlumené plochy",
+            "accent": "Najetí myší",
+            "frame": "Rám okna",
+            "foreground": "Text",
+            "card-foreground": "Text na kartách",
+            "popover-foreground": "Text v nabídkách",
+            "primary-foreground": "Text na hlavním tlačítku",
+            "secondary-foreground": "Text na vedlejších tlačítkách",
+            "muted-foreground": "Vedlejší text",
+            "accent-foreground": "Text při najetí",
+            "border": "Okraje",
+            "input": "Pole",
+            "ring": "Rámeček zaměření",
+            "brand": "Značka",
+            "brand-text": "Text značky",
+            "brand-tint": "Světlá barva značky",
+            "brand-ink": "Text na barvě značky",
+            "brand-chart": "Grafy",
+            "success": "Hotovo",
+            "warning": "Varování",
+            "info": "Čekání",
+            "attention": "Čeká na člověka",
+            "destructive": "Chyba",
+            "destructive-foreground": "Text na chybě",
+            "bubble": "Tvoje zpráva",
+            "bubble-ink": "Text ve tvé zprávě",
+            "sidebar": "Postranní panel",
+            "sidebar-foreground": "Text v panelu",
+            "sidebar-primary": "Výběr v panelu",
+            "sidebar-primary-foreground": "Text na výběru",
+            "sidebar-accent": "Najetí v panelu",
+            "sidebar-accent-foreground": "Text při najetí v panelu",
+            "sidebar-border": "Okraj panelu",
+            "radius": "Zaoblení rohů",
+            "relief-solid": "Reliéf tlačítek",
+            "relief-subtle": "Reliéf polí"
+        },
+        "warnings": {
+            "title": "{count, plural, one {# věc ke kontrole} few {# věci ke kontrole} many {# věci ke kontrole} other {# věcí ke kontrole}}",
+            "contrast": "{name} se na {on} špatně čte ({ratio}:1, doporučeno {least}:1)",
+            "status": "{name} vypadá jako stavová barva {status}",
+            "hint": "Uložit jde i tak, jsou to jen rady."
+        },
+        "fonts": {
+            "text": "Text",
+            "heading": "Nadpisy",
+            "code": "Kód",
+            "googleHint": "Písma Google se při uložení zkopírují na naše servery: prohlížeče klientů Google nikdy nevolají.",
+            "googlePlaceholder": "Hledat písma",
+            "file": "Nahrát písmo",
+            "fileHint": "WOFF2, nejvýše 2 MB.",
+            "fallback": "Arabština a hebrejština mají vlastní písma.",
+            "noResults": "Žádné písmo neodpovídá"
+        },
+        "css": {
+            "title": "Pokročilé CSS",
+            "hint": "Přidá se za motiv tak, jak je. @import a odkazy na jiné weby se odstraní. Nejvýše {max, number} znaků.",
+            "risk": "Pravidla tady můžou klientům rozbít aplikaci. Konzole zůstane vždy čitelná, takže se můžeš vrátit a opravit je."
+        },
+        "transfer": {
+            "menu": "Import nebo export",
+            "importJson": "Importovat motiv JSON",
+            "pasteShadcn": "Vložit motiv shadcn",
+            "export": "Exportovat jako JSON",
+            "pasteTitle": "Vložit motiv shadcn",
+            "pasteDescription": "Bloky :root a .dark z ui.shadcn.com/themes nebo tweakcn tak, jak jsou.",
+            "pasteApply": "Použít",
+            "pasteInvalid": "Nenalezen blok :root ani .dark",
+            "importInvalid": "Tento soubor není exportovaný motiv."
+        },
+        "surfaces": {
+            "app": "Aplikace",
+            "auth": "Přihlášení",
+            "components": "Komponenty",
+            "dialog": "Dialog",
+            "phone": "Mobil"
+        },
+        "split": "Rozdělit",
+        "groupHints": {
+            "backgrounds": "Stránka, karty, nabídky a tlačítka",
+            "text": "Všechny texty na každém pozadí",
+            "borders": "Linky, pole a rámeček zaměření",
+            "brand": "Tvoje barva: signály, štítky, odkazy",
+            "status": "Hotovo, varování, čekání, chyba",
+            "chat": "Bublina zpráv tvých klientů",
+            "sidebar": "Sloupec vlevo v aplikaci",
+            "radius": "Jak moc jsou rohy zaoblené",
+            "shadows": "Reliéf tlačítek a polí"
+        },
+        "previewTitle": "Náhled",
+        "previewMode": "Světlý, nebo tmavý"
+    },
+    "templates": {
+        "title": "Šablony",
+        "new": "Nová šablona",
+        "empty": {
+            "title": "Zatím žádná šablona",
+            "description": "Ulož kolegy jednou nastavené a nainstaluj je do každého prostoru klienta."
+        },
+        "board": "{name}, {count, plural, one {# kolega} few {# kolegové} many {# kolegy} other {# kolegů}}",
+        "noDescription": "Bez popisu",
+        "coworkers": "{count, plural, one {# kolega} few {# kolegové} many {# kolegy} other {# kolegů}}",
+        "installs": "{count, plural, =0 {Zatím neinstalováno} one {Nainstalováno jednou} few {Nainstalováno #krát} many {Nainstalováno #krát} other {Nainstalováno #krát}}",
+        "menu": "Akce pro {name}",
+        "recapture": "Uložit znovu",
+        "saved": "{name}: uloženo. Nabídni ji klientům z konzole.",
+        "recaptureGone": "Zdrojový pracovní prostor byl smazán",
+        "delete": "Smazat",
+        "deleteConfirm": {
+            "title": "Smazat {name}?",
+            "description": "Klienti ji už nenainstalují. Už nainstalovaní kolegové zůstanou, jak jsou.",
+            "confirm": "Smazat šablonu"
+        },
+        "reach": {
+            "label": "Kdo ji může instalovat",
+            "internal": {
+                "label": "Interní",
+                "summary": "Instaluje jen tvůj tým"
+            },
+            "all": {
+                "label": "Všechny prostory",
+                "summary": "V knihovně všech klientů"
+            },
+            "chosen": {
+                "label": "Vybrané prostory",
+                "summary": "Jen ty, které vybereš"
+            },
+            "chosenCount": "{count, plural, =0 {Žádný prostor} one {# prostor} few {# prostory} many {# prostoru} other {# prostorů}}",
+            "search": "Hledat prostory",
+            "noMatch": "Žádný prostor neodpovídá",
+            "dialogTitle": "Kdo může instalovat {name}",
+            "dialogDescription": "Instalace vytvoří kopii: změna tady se už nainstalovaných kolegů nedotkne."
+        },
+        "create": {
+            "title": "Nová šablona",
+            "description": "Vyber prostor, jehož kolegy zkopíruje.",
+            "name": "Název",
+            "namePlaceholder": "Recepce zubní ordinace",
+            "summary": "Popis",
+            "summaryPlaceholder": "Co tito kolegové dělají pro klienta",
+            "source": "Uloženo z",
+            "coworkers": "{count, plural, one {# kolega} few {# kolegové} many {# kolegy} other {# kolegů}}",
+            "continue": "Vybrat kolegy"
+        },
+        "install": {
+            "title": "Instalovat do prostoru {name}",
+            "description": "Každá šablona přidá kopii svých kolegů.",
+            "submit": "{count, plural, =0 {Instalovat} one {Instalovat # šablonu} few {Instalovat # šablony} many {Instalovat # šablony} other {Instalovat # šablon}}",
+            "started": "Instaluje se do prostoru {name}…",
+            "done": "{count, plural, one {Nainstalován # kolega} few {Nainstalováni # kolegové} many {Nainstalováno # kolegy} other {Nainstalováno # kolegů}} do prostoru {name}"
+        }
+    },
+    "replays": {
+        "title": "Záznamy relací",
+        "label": "Nahrávat obrazovku"
+    },
+    "proApps": {
+        "title": "Aplikace Pro",
+        "perMonth": "{amount} měsíčně",
+        "save": "Uložit",
+        "discard": "Zahodit",
+        "fewer": "O účet méně pro {app}",
+        "more": "O účet více pro {app}",
+        "workspace": {
+            "connected": "Připojeno {accounts} z {slots, plural, one {# účtu} few {# účtů} many {# účtu} other {# účtů}}",
+            "none": "Zatím žádný připojený účet",
+            "price": "{price} za účet měsíčně",
+            "hint": "Přičítá se k faktuře za white label každý měsíc. Klient využije nejvýš to, co mu dáš, pod tvou značkou.",
+            "hintManual": "Přičítá se k faktuře podle tvé smlouvy každý měsíc. Klient využije nejvýš to, co mu dáš, pod tvou značkou."
+        }
+    },
+    "apps": {
+        "title": "Aplikace",
+        "renews": "Obnoví se {date}",
+        "ends": "Končí {date}",
+        "progress": "{done}/{total}",
+        "guide": "Otevřít návod",
+        "store": "Obchod",
+        "download": "Stáhnout",
+        "editBrand": "Upravit ve Značce",
+        "sections": {
+            "setup": "Nastavení",
+            "apps": "Tvoje aplikace",
+            "usage": "Využití"
+        },
+        "usage": {
+            "installs": "Instalace",
+            "active": "Aktivní, 7 dní",
+            "mobileOnly": "iPhone a Android"
+        },
+        "platforms": {
+            "ios": "iPhone",
+            "android": "Android",
+            "mac": "Mac",
+            "windows": "Windows",
+            "linux": "Linux"
+        },
+        "status": {
+            "preparing": "Připravuje se",
+            "review": "Kontroluje se",
+            "live": "Aktivní"
+        },
+        "owner": {
+            "you": "Jsi na řadě",
+            "us": "Rerun",
+            "done": "Hotovo"
+        },
+        "steps": {
+            "duns": "Číslo D-U-N-S",
+            "apple": "Účet Apple Developer",
+            "google": "Účet Google Play",
+            "azure": "Azure Artifact Signing",
+            "invite": "Pozvat {email}",
+            "holder": "Kroky majitele účtu Apple",
+            "icon": "Čtvercové logo 1024 px ve Značce",
+            "build": "Sestavit aplikace",
+            "test": "Testovací verze",
+            "submit": "Schválení v obchodě"
+        },
+        "offer": {
+            "title": "{name} v kapsách tvých klientů",
+            "lead": "Tvoje aplikace v <appStore>App Store</appStore>, <googlePlay>Google Play</googlePlay>, na <mac>Mac</mac> a <windows>Windows</windows>.",
+            "packs": {
+                "mobile": "Mobil",
+                "desktop": "Počítač",
+                "pack": "Mobil + počítač"
+            },
+            "perYear": "/ rok",
+            "perMonth": "/ měsíc",
+            "pricePerYear": "{amount} / rok",
+            "pricePerMonth": "{amount} / měsíc",
+            "save": "Ušetři {amount}",
+            "savePerMonth": "Ušetři {amount} / měsíc",
+            "setup": "Nastavení <strike>{amount}</strike> zdarma",
+            "setupOffered": "Nastavení zdarma",
+            "setupOnce": "Nastavení {amount}, jednorázově s prvním měsícem",
+            "commitment": "Závazek na {months} měsíců, pak po měsících",
+            "buy": "Koupit",
+            "ask": "Napsat nám",
+            "asked": "Žádost odeslána",
+            "store": {
+                "where": "App Store",
+                "get": "Získat"
+            },
+            "choose": "Vyber si aplikace",
+            "included": {
+                "ios": "Aplikace pro iPhone v App Store",
+                "android": "Aplikace pro Android na Google Play",
+                "mac": "Aplikace pro Mac",
+                "windows": "Aplikace pro Windows",
+                "linux": "Aplikace pro Linux"
+            }
+        }
+    },
+    "aiData": {
+        "title": "Soukromí"
+    },
+    "consoleRoles": {
+        "title": "Role",
+        "new": "Nová role",
+        "empty": {
+            "title": "Zatím žádné role",
+            "description": "Vytvoř jednu a dostane ji každý prostor"
+        },
+        "copyName": "{name} (kopie)",
+        "closed": "Vypnuto ve výchozím přístupu",
+        "reach": {
+            "menu": "Prostory",
+            "title": "Kde platí {name}",
+            "label": "Prostory",
+            "all": {
+                "label": "Všechny prostory",
+                "summary": "I ty nové"
+            },
+            "chosen": {
+                "label": "Vybrané prostory",
+                "summary": "Jen ty, které vybereš"
+            }
+        },
+        "deleteConfirm": {
+            "title": "Smazat {name}?",
+            "description": "Lidé s touto rolí se stanou členy.",
+            "confirm": "Smazat"
+        }
+    }
+}

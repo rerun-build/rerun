@@ -1,0 +1,62 @@
+{
+    "title": "Stáhni si Rerun pro počítač",
+    "eyebrow": "Aplikace pro počítač",
+    "headline": "Rerun na tvém počítači",
+    "description": "Tvoji kolegové ve vlastním okně, s oznámeními, ikonou v řádku nabídek nebo na hlavním panelu a s funkcí Rychlý dotaz.",
+    "mac": "Stáhnout pro macOS",
+    "windows": "Stáhnout pro Windows",
+    "linux": "Stáhnout pro Linux",
+    "allPlatforms": "Všechny platformy",
+    "alternatives": {
+        "macIntel": "Stáhnout pro Mac s Intel",
+        "macAppleSilicon": "Stáhnout pro Mac s Apple Silicon",
+        "windowsArm64": "Stáhnout pro Windows na Arm",
+        "windowsX64": "Stáhnout pro Windows x64"
+    },
+    "beta": "Beta",
+    "webApp": "Rerun běží i v prohlížeči: <link>otevři webovou verzi</link>.",
+    "platforms": {
+        "label": "Stáhnout",
+        "title": "macOS, Windows a Linux",
+        "mac": {
+            "name": "macOS",
+            "requirements": "macOS 13 nebo novější, Apple Silicon i Intel.",
+            "appleSilicon": "Apple Silicon",
+            "intel": "Intel"
+        },
+        "windows": {
+            "name": "Windows",
+            "requirements": "Windows 10 nebo novější, x64 a Arm.",
+            "warning": "Aplikace pro Windows zatím není podepsaná. Když se ukáže „Systém Windows ochránil váš počítač“, klikni na Další informace a pak Přesto spustit.",
+            "x64": "x64",
+            "arm64": "Arm"
+        },
+        "linux": {
+            "name": "Linux",
+            "requirements": "x64. AppImage běží na většině distribucí a sám se aktualizuje.",
+            "appImage": "AppImage",
+            "deb": ".deb (Debian, Ubuntu)",
+            "rpm": ".rpm (Fedora, openSUSE)"
+        }
+    },
+    "features": {
+        "label": "Co aplikace přidává",
+        "title": "Celý Rerun na jednu zkratku",
+        "notifications": {
+            "title": "Oznámení, která tě přivedou zpátky",
+            "body": "Kolegové se ozvou, i když jsi v jiné aplikaci, a klik otevře konverzaci."
+        },
+        "quickAsk": {
+            "title": "Rychlý dotaz",
+            "body": "⌘⇧Space na Macu, Ctrl+Shift+Space ve Windows a Linux: zeptej se Chief of Staff z jakékoli aplikace a odpověď počká v Rerun."
+        },
+        "always": {
+            "title": "Pořád běží",
+            "body": "Po zavření okna zůstává Rerun v řádku nabídek nebo na hlavním panelu, s počtem věcí, které na tebe čekají, na ikoně."
+        }
+    },
+    "section": {
+        "iphone": "iPhone",
+        "android": "Android"
+    }
+}

@@ -1,0 +1,44 @@
+{
+    "group": {
+        "steps": "{count, plural, one {# krok} few {# kroky} many {# kroku} other {# kroků}}",
+        "stepsWithFailures": "{count, plural, one {# krok} few {# kroky} many {# kroku} other {# kroků}}, selhalo: {failed}",
+        "failed": "Selhalo: {failed}"
+    },
+    "tool": {
+        "input": "Vstup",
+        "error": "Chyba",
+        "output": "Výstup",
+        "completedInMs": "Dokončeno za {ms} ms",
+        "completedInSeconds": "Dokončeno za {seconds} s",
+        "tableAction": "{action, select, created {Tabulka vytvořena} updated {Tabulka upravena} other {Tabulka načtena}}"
+    },
+    "reasoning": {
+        "thinking": "Přemýšlí...",
+        "thought": "Úvaha"
+    },
+    "compaction": {
+        "running": "Zhušťuje se kontext…",
+        "failed": "Zhuštění kontextu selhalo",
+        "done": "Kontext zhuštěn",
+        "summarized": "Shrnuté starší zprávy: {count}",
+        "recovered": "Uvolněno ~{count} tokenů"
+    },
+    "subRun": {
+        "failures": "{count, plural, one {# selhání} few {# selhání} many {# selhání} other {# selhání}}",
+        "idle": "Nečinný {minutes} min",
+        "stop": "Zastavit úkol",
+        "failed": "Selhalo",
+        "stopped": "Zastaveno, rozdělaná práce zachována",
+        "stoppedWithRun": "Zastaveno spolu s během",
+        "earlier": "+{count} dřívějších",
+        "verbs": {
+            "web_search": "Hledá {summary}",
+            "web_fetch": "Čte {summary}",
+            "browser_navigate": "Prochází {summary}",
+            "shell_exec": "Spouští {summary}",
+            "fs_read": "Čte {summary}",
+            "fs_write": "Zapisuje {summary}",
+            "fs_edit": "Upravuje {summary}"
+        }
+    }
+}

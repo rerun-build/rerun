@@ -1,0 +1,483 @@
+{
+    "loading": "Načítání...",
+    "signIn": "Přihlásit se",
+    "help": {
+        "label": "Nápověda",
+        "contactSupport": "Kontaktovat podporu"
+    },
+    "menu": {
+        "whatsNew": "Co je nového",
+        "whatsNewUnread": "Něco nového",
+        "gettingStarted": "Začínáme",
+        "docs": "Dokumentace",
+        "community": "Komunita",
+        "shortcuts": "Zkratky",
+        "installApp": "Nainstalovat aplikaci",
+        "desktopApp": "Stáhnout aplikaci pro počítač",
+        "hireExpert": "Najmout experta",
+        "mobileApp": "Stáhnout mobilní aplikaci",
+        "academy": "{brand} Academy"
+    },
+    "providerStatus": {
+        "headline": {
+            "one": "{providers}: služba má potíže.",
+            "many": "{providers}: služby mají potíže."
+        },
+        "headlineLong": {
+            "one": "{providers}: služba má potíže. Tvoji kolegové můžou být pomalejší nebo selhat.",
+            "many": "{providers}: služby mají potíže. Tvoji kolegové můžou být pomalejší nebo selhat."
+        },
+        "viewStatus": "Zobrazit stav",
+        "dismiss": "Skrýt stav poskytovatele"
+    },
+    "sidePanel": {
+        "close": "Zavřít panel",
+        "resize": "Změnit velikost panelu"
+    },
+    "paused": {
+        "paymentFailed": "Platba selhala, prostor pozastaven.",
+        "savedUntil": "Tvoji kolegové a jejich data zůstanou uložení do {date}.",
+        "updatePayment": "Aktualizovat platbu",
+        "pausedUntil": "Pozastaveno do {date}. Kolegové a jejich soubory zůstávají a do té doby se nic neúčtuje."
+    },
+    "restoring": {
+        "waitingPaid": "Platba přijata, jsi první na řadě.",
+        "waitingHint": "Během pár minut se vrátí sám.",
+        "failed": "Obnovu musíme zkontrolovat u nás.",
+        "failedPaid": "Platba přijata. Už o tom víme a pracovní prostor vracíme ručně.",
+        "steps": {
+            "machine": "Stroj přidělen",
+            "machineActive": "Přidělování stroje",
+            "data": "Obnovování tvých dat",
+            "agents": "Probouzíme tvoje kolegy"
+        }
+    },
+    "workspaceMenu": {
+        "defaultName": "Pracovní prostor",
+        "rename": "Přejmenovat pracovní prostor",
+        "summary": {
+            "seats": "{count, plural, one {# místo} few {# místa} many {# místa} other {# míst}}",
+            "unlimitedSeats": "neomezený počet míst",
+            "limits": "Kolegové: {agents} · {seats}",
+            "trial": "Zkušební období · {limits}",
+            "lifetime": "Doživotní · {limits}",
+            "limitsUnlimited": "neomezený počet kolegů · {seats}"
+        },
+        "adminOnly": {
+            "apiKeys": "Klíče API může spravovat jen správce",
+            "settings": "Nastavení pracovního prostoru může měnit jen správce",
+            "servers": "Servery může spravovat jen správce",
+            "billing": "Fakturaci může spravovat jen správce",
+            "auditLog": "Protokol auditu může číst jen správce"
+        },
+        "needsPlan": "Dostupné po spuštění zkušebního období zdarma",
+        "apiKeys": "Klíče API a MCP",
+        "webhooks": "Webhooky",
+        "settings": "Nastavení",
+        "members": "Členové",
+        "title": "Nabídka prostoru",
+        "tools": "Nástroje",
+        "brain": "Brain",
+        "brainProposals": "{count, plural, one {# návrh ke kontrole} few {# návrhy ke kontrole} many {# návrhu ke kontrole} other {# návrhů ke kontrole}}",
+        "vaultAndApps": "Vault a aplikace",
+        "aiProviders": "Poskytovatelé AI",
+        "computers": "Počítače",
+        "servers": "Servery",
+        "discover": "Objevuj",
+        "inviteFriends": "Pozvat přátele",
+        "freeMonth": "Získej měsíc zdarma",
+        "newWorkspace": "Nový pracovní prostor",
+        "account": "Účet",
+        "signOut": "Odhlásit se",
+        "machine": {
+            "title": "Stroj",
+            "name": "{size, select, small {Malý stroj} medium {Střední stroj} large {Velký stroj} other {Stroj}}",
+            "specs": "{vcpus} vCPU · {memory} GB",
+            "state": {
+                "running": "Běží",
+                "memory": "Málo paměti",
+                "disk": "Disk se plní",
+                "full": "Plné vytížení",
+                "backup": "Zálohování",
+                "updating": "Aktualizace",
+                "restarting": "Restartování",
+                "archived": "Archivováno",
+                "restoring": "Reaktivace"
+            },
+            "upgrade": "Vylepšit stroj"
+        }
+    },
+    "update": {
+        "reload": "Načíst znovu",
+        "available": {
+            "title": "K dispozici je nová verze",
+            "description": "Načti znovu a získej nový {brand}."
+        },
+        "required": {
+            "title": "{brand} má novou verzi",
+            "description": "Běží nová verze. Pro pokračování načti stránku znovu."
+        }
+    },
+    "controlCenter": {
+        "title": "Řídicí centrum",
+        "description": "{named, select, yes {Přejdi na agenta, nastavení nebo konverzaci, nebo se zeptej: {name}.} other {Přejdi na agenta, nastavení nebo konverzaci, nebo se zeptej, co ví Chief of Staff.}}",
+        "descriptionWithoutAssistant": "Přejdi na kolegu, nastavení nebo konverzaci.",
+        "back": "Zpět",
+        "askRerun": "{named, select, yes {Zeptat se: {name}} other {Zeptat se: Chief of Staff}}",
+        "quotedQuery": "„{query}“",
+        "unnamedBox": "Box bez názvu",
+        "pro": "Pro",
+        "boxAgents": "{count, plural, one {# agent} few {# agenti} many {# agenta} other {# agentů}}",
+        "status": {
+            "off": "Vypnuto",
+            "waiting_human": "Čeká na tebe",
+            "working": "Pracuje",
+            "error": "Chyba",
+            "offline": "Offline"
+        },
+        "headings": {
+            "actions": "Akce",
+            "settings": "Nastavení",
+            "agents": "Agenti",
+            "needsYou": "Čeká na tebe",
+            "recent": "Nedávné",
+            "boxes": "Boxes",
+            "conversations": "Konverzace",
+            "recentConversations": "Nedávné konverzace",
+            "assistant": "{named, select, yes {{name}} other {Chief of Staff}}",
+            "open": "Otevřít",
+            "moveTo": "Přesunout do",
+            "bestMatches": "Nejlepší shody"
+        },
+        "agent": {
+            "desktop": "Plocha",
+            "desktopDetail": "Převzít ovládání obrazovky tohoto kolegy",
+            "move": "Přesunout do jiného Box",
+            "notifications": "Oznámení",
+            "notificationsDetail": "Kdy se ti tento agent ozve"
+        },
+        "placeholder": {
+            "rootAssistant": "{named, select, yes {Hledej nebo se zeptej: {name}…} other {Hledej nebo se zeptej: Chief of Staff…}}",
+            "root": "Hledat v celém pracovním prostoru…",
+            "agent": "Hledat v: {name}…",
+            "agentUnknown": "Hledat v tomto agentovi…",
+            "box": "Hledat agenty v tomto Box…",
+            "move": "Vyber Box…"
+        },
+        "empty": {
+            "box": "V tomto Box zatím nejsou žádní agenti.",
+            "noMatch": "Nic neodpovídá.",
+            "nothingMentions": "V tomto pracovním prostoru nic nezmiňuje „{query}“."
+        },
+        "notice": {
+            "unavailable": "Duše, dovednosti, soubory, Brain a tabulky se nepodařilo prohledat.",
+            "partial": "Hledání skončilo předčasně, některé výsledky můžou chybět."
+        },
+        "hints": {
+            "open": "Otevřít",
+            "more": "Více",
+            "searchPage": "<keys></keys> znovu pro hledání na stránce",
+            "nextSource": "Další zdroj"
+        },
+        "commands": {
+            "new_agent": "Nový agent",
+            "browse_templates": "Procházet šablony",
+            "new_box": "Nový Box",
+            "ask_assistant": "{named, select, yes {Zeptat se: {name}} other {Zeptat se: Chief of Staff}}",
+            "contact_support": "Kontaktovat podporu",
+            "recenter_board": "Vycentrovat nástěnku",
+            "toggle_theme_light": "Přepnout na světlý motiv",
+            "toggle_theme_dark": "Přepnout na tmavý motiv",
+            "workspace": "Nastavení pracovního prostoru",
+            "members": "Členové",
+            "billing": "Fakturace",
+            "ai_providers": "Poskytovatelé AI",
+            "api_keys": "Klíče API a MCP",
+            "webhooks": "Webhooky",
+            "company_brain": "Firemní Brain",
+            "shared_files": "Sdílené soubory",
+            "account": "Účet",
+            "notifications": "Oznámení",
+            "shortcuts": "Klávesové zkratky",
+            "whats_new": "Co je nového"
+        },
+        "sources": {
+            "all": "Vše",
+            "coworker": "Kolegové",
+            "skill": "Dovednosti",
+            "file": "Soubory",
+            "brain": "Brain",
+            "table": "Tabulky",
+            "conversation": "Konverzace"
+        },
+        "hit": {
+            "sourceWhere": "{source} · {where}",
+            "shared": "Sdílené",
+            "soul": "{box} · Duše",
+            "skill": "{owner} · SKILL.md",
+            "brainSkill": "Brain · SKILL.md",
+            "file": "{owner}{hasFolder, select, yes { · {folder}} other {}}{hasLine, select, yes { · řádek {line}} other {}}",
+            "table": "{hasOwner, select, yes {{owner} · } other {}}{table}{hasRow, select, yes { · řádek {row}} other {}}",
+            "conversation": "{agent} · {when}"
+        }
+    },
+    "boxNameSuggestions": "Nebo vyber název",
+    "dashboard": {
+        "metaTitle": "Přehled",
+        "metaDescription": "Tvoje Boxes a kolegové v {brand}."
+    },
+    "site": {
+        "title": "{brand} | Úkoly za tebe udělá AI, i když spíš",
+        "description": "Vyber si hotového AI agenta z knihovny nebo si vytvoř vlastního, připoj své nástroje a poběží 24/7 na tvém soukromém stroji v cloudu. Zkušební období zdarma na {trialDays} dní."
+    },
+    "machineDisk": {
+        "warn": {
+            "title": "Disk tvého stroje je zaplněný na {percent}",
+            "canAdd": "Využito {used} z {total} GB. Přidej úložiště, než se zaplní: disk se zvětší hned, nic se nerestartuje.",
+            "cannotAdd": "Využito {used} z {total} GB. Než se disk zaplní, smaž soubory, které kolegové už nepotřebují."
+        },
+        "full": {
+            "title": "Disk tvého stroje je téměř plný",
+            "canAdd": "Využito {used} z {total} GB. Až se zaplní, kolegové už neuloží svou práci. Přidej úložiště: disk se zvětší hned, nic se nerestartuje.",
+            "cannotAdd": "Využito {used} z {total} GB. Až se zaplní, kolegové už neuloží svou práci. Smaž soubory, které už nepotřebují."
+        },
+        "addStorage": "Přidat {gb} GB · {price}/měs.",
+        "dismiss": "Skrýt upozornění na disk",
+        "seeWhat": "Zobrazit, co ho plní",
+        "cleaned": "Stroj už sám vymazal {size} GB mezipaměti."
+    },
+    "machineHealth": {
+        "saturated": {
+            "title": "Tvůj stroj je přetížený",
+            "description": "Nestíhá odpovídat: běží na něm toho naráz moc. Až zátěž klesne, sám to dožene; lidé, kteří píšou, mají pořád přednost."
+        },
+        "memory": {
+            "title": "Paměť tvého stroje je plná",
+            "description": "Když dojde {limit} GB, které kolegové sdílejí, příkazy se zastaví. Zavři prohlížeče, které už nepotřebují, nebo jim dávej menší kroky.",
+            "top": "Nejvíc zabírá {name}: {size} GB."
+        },
+        "cpu": {
+            "title": "Tvůj stroj běží na plný výkon",
+            "description": "Všechny procesory jsou vytížené: kolegové běží pomaleji a lidé, kteří píšou, mají přednost před rutinami."
+        },
+        "upgrade": "Větší stroj",
+        "noUpgrade": "Požádej správce pracovního prostoru o větší stroj."
+    },
+    "machineRecap": {
+        "summary": "<strong>Stroj plný {duration}</strong><extra> za posledních 24 h{count, plural, =0 {} one { · # úkol selhal} few { · # úkoly selhaly} many { · # úkolu selhalo} other { · # úkolů selhalo}}</extra>",
+        "action": "Přejít na {size}",
+        "dismiss": "Skrýt"
+    },
+    "mobileApp": {
+        "title": "Stáhnout mobilní aplikaci",
+        "description": "Tvoji kolegové v telefonu",
+        "scan": "Naskenuj fotoaparátem telefonu",
+        "qrLabel": "QR kód ke stažení mobilní aplikace",
+        "appStore": "App Store",
+        "playStore": "Google Play"
+    },
+    "mobileAppNudge": {
+        "menuTitle": "Stáhnout mobilní aplikaci",
+        "cornerTitle": "Stáhni si aplikaci",
+        "scanShort": "Naskenuj telefonem",
+        "action": "Získat aplikaci",
+        "dismiss": "Teď ne"
+    },
+    "discordCard": {
+        "title": "Přidej se k nám na Discord",
+        "description": "Komunita {brand}",
+        "join": "Přidat se",
+        "dismiss": "Teď ne"
+    },
+    "academy": {
+        "title": "{brand} Academy",
+        "description": "Krátká videa, jak z kolegů dostat víc.",
+        "openOnSite": "Otevřít Academy",
+        "play": "Přehrát: {title}",
+        "meta": "{topic} · {duration}",
+        "next": "Následuje",
+        "readGuide": "Přečíst návod",
+        "empty": "Zatím žádná videa.",
+        "loadFailed": "Academy se nepodařilo načíst."
+    },
+    "settings": {
+        "title": "Nastavení",
+        "workspaceSettings": "Nastavení pracovního prostoru",
+        "breadcrumb": "Drobečková navigace",
+        "back": "Zpět do aplikace",
+        "escKey": "Esc",
+        "scopes": {
+            "account": "Můj účet"
+        },
+        "groups": {
+            "workspace": "Pracovní prostor",
+            "team": "Tým",
+            "plan": "Tarif",
+            "developers": "Vývojáři",
+            "activity": "Upozornění a audit"
+        },
+        "entries": {
+            "general": {
+                "label": "Obecné",
+                "description": "Název, logo, jazyk a časové pásmo."
+            },
+            "privacy": {
+                "label": "Soukromí",
+                "description": "Kde běží AI a co čte."
+            },
+            "storage": {
+                "label": "Úložiště",
+                "description": "Co zabírá disk stroje."
+            },
+            "members": {
+                "label": "Členové",
+                "description": "Kdo je v pracovním prostoru a jakou má roli."
+            },
+            "roles": {
+                "label": "Role",
+                "description": "Co která role smí"
+            },
+            "billing": {
+                "label": "Fakturace",
+                "description": "Tarif, kredit a faktury.",
+                "descriptionNoCredits": "Tarif a faktury."
+            },
+            "usage": {
+                "label": "Využití",
+                "description": "Kolik kolegové utratili, den po dni."
+            },
+            "apiKeys": {
+                "label": "Klíče API a MCP",
+                "description": "Klíče a server MCP pro tvé nástroje."
+            },
+            "webhooks": {
+                "label": "Webhooky",
+                "description": "Události posílané na tvé vlastní endpointy."
+            },
+            "coworkerNotifications": {
+                "label": "Oznámení",
+                "description": "Kvůli čemu tě má cenu vyrušit. Ukládá se průběžně."
+            },
+            "alerts": {
+                "label": "Upozornění",
+                "description": "Dozvíš se, když běhy selžou nebo se hromadí schválení."
+            },
+            "auditLog": {
+                "label": "Protokol auditu",
+                "description": "Kdo co změnil a kdy."
+            },
+            "profile": {
+                "label": "Profil",
+                "description": "Tvůj rok, tvoje karta, fotka a způsob přihlášení."
+            },
+            "invite": {
+                "label": "Pozvat přítele",
+                "description": "Měsíc zdarma pro tebe a pro každého přítele, který si předplatí přes tvůj odkaz."
+            },
+            "security": {
+                "label": "Zabezpečení",
+                "description": "Dvoufázové ověření, přístupové klíče a připojená zařízení."
+            },
+            "emails": {
+                "label": "E-maily",
+                "description": "Vyber, které e-maily k účtu chceš dostávat."
+            },
+            "preferences": {
+                "label": "Předvolby",
+                "description": "Jazyk, motiv a velikost textu."
+            },
+            "thisComputer": {
+                "label": "Tento počítač",
+                "description": "Co kolegové smí používat na stroji, u kterého jsi"
+            },
+            "addons": {
+                "label": "Doplňky",
+                "description": "Účty, čísla a adresy, ze kterých pracují tvoji kolegové"
+            }
+        },
+        "signOut": "Odhlásit se",
+        "dangerZone": "Nebezpečná zóna",
+        "sections": {
+            "signIn": "Přihlášení",
+            "desktop": "Aplikace pro počítač",
+            "photo": "Fotka a jméno"
+        }
+    },
+    "machineUpdate": {
+        "available": {
+            "title": "K dispozici je aktualizace",
+            "short": "Aktualizace",
+            "description": "Během instalace se kolegové pozastaví."
+        },
+        "waiting": {
+            "title": "Aktualizace je naplánovaná",
+            "short": "Naplánováno",
+            "description": "Tvůj stroj se za chvíli restartuje."
+        },
+        "failed": {
+            "title": "Aktualizace se nedokončila",
+            "short": "Aktualizace",
+            "description": "Tvůj stroj je pořád na předchozí verzi."
+        },
+        "confirm": {
+            "title": "Aktualizovat prostor?",
+            "description": "Tvůj stroj se na pár sekund restartuje. Rozdělaná práce se přeruší.",
+            "action": "Aktualizovat"
+        },
+        "action": "Aktualizovat prostor",
+        "dismiss": "Skrýt do další aktualizace"
+    },
+    "welcomeBack": {
+        "title": "Dlouho jsme se neviděli!",
+        "titleNamed": "Dlouho jsme se neviděli, {name}!",
+        "ready": "Rádi tě zase vidíme",
+        "readyNamed": "Rádi tě zase vidíme, {name}",
+        "stage": {
+            "machine": "Připravujeme tvůj pracovní prostor",
+            "data": "Vracíme všechno na své místo",
+            "agents": "Probouzíme tvoje kolegy",
+            "ready": "Všechno je, jak to bylo",
+            "waiting": "Trvá to trochu déle než obvykle, otevře se sám",
+            "failed": "Trochu mu pomáháme, vrať se za chvíli"
+        }
+    },
+    "machineState": {
+        "backup": {
+            "title": "Probíhá noční záloha",
+            "description": "Kolegové spí, zatímco se ukládají jejich data."
+        },
+        "updating": {
+            "title": "Aktualizace tvého stroje",
+            "description": "Tvoji kolegové dostávají nejnovější engine."
+        },
+        "restarting": {
+            "title": "Restartování tvého stroje",
+            "description": "Kolegové se za chvíli probudí."
+        },
+        "archived": {
+            "title": "Tvůj stroj je archivovaný",
+            "description": "Kolegové a jejich data jsou v bezpečí. Probudíš je reaktivací stroje."
+        },
+        "restoring": {
+            "title": "Reaktivace tvého stroje",
+            "description": "Nejdřív se vrátí data, pak se probudí kolegové."
+        },
+        "back": {
+            "title": "Tvůj stroj je zpátky",
+            "description": "Tvoji kolegové jsou zase vzhůru."
+        },
+        "eta": "Zpátky asi za {minutes, plural, one {# minutu} few {# minuty} many {# minuty} other {# minut}}",
+        "etaSoon": "Za chvíli zpátky",
+        "etaUnknown": "Zpátky během pár minut",
+        "reactivate": "Reaktivovat",
+        "tile": {
+            "backup": "Spí během zálohy",
+            "updating": "Spí během aktualizace",
+            "restarting": "Probouzí se po restartu",
+            "archived": "Archivováno se strojem",
+            "restoring": "Probouzí se"
+        },
+        "modelWaiting": "Čeká na stroj",
+        "composer": "Zprávu můžeš poslat, až bude stroj zpátky."
+    }
+}

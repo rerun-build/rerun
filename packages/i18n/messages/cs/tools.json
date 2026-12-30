@@ -1,0 +1,467 @@
+{
+    "labels": {
+        "shell_exec": "Terminál",
+        "fs_read": "Čtení souboru",
+        "fs_write": "Zápis souboru",
+        "fs_edit": "Úprava souboru",
+        "fs_list": "Výpis souborů",
+        "fs_search": "Hledání souborů",
+        "shared_read": "Čtení sdíleného souboru",
+        "shared_write": "Zápis sdíleného souboru",
+        "shared_edit": "Úprava sdíleného souboru",
+        "shared_list": "Výpis sdílených souborů",
+        "shared_search": "Hledání ve sdílených souborech",
+        "browser_navigate": "Procházení webu",
+        "computer": "Použil svůj počítač",
+        "computer_open_app": "Otevřel aplikaci",
+        "web_fetch": "Načtení stránky",
+        "api_request": "Požadavek na API",
+        "read_health": "Údaje o zdraví",
+        "web_search": "Hledání na webu",
+        "WebSearch": "Hledání na webu",
+        "x_search": "Hledání na X",
+        "leads_people_search": "Hledání lidí",
+        "leads_email_find": "Hledání e-mailu",
+        "leads_email_verify": "Ověření e-mailu",
+        "leads_phone_find": "Hledání telefonu",
+        "google_serp": "Výsledky Google",
+        "google_maps_search": "Google Maps",
+        "paid_data": "Placená data",
+        "paid_data_catalog": "Katalog placených dat",
+        "paid_data_read": "Čtení placených dat",
+        "tool_result_read": "Čtení celého výsledku",
+        "download": "Stahování",
+        "memory_write": "Uložení do paměti",
+        "memory_recall": "Vyvolání z paměti",
+        "conversation_search": "Hledání v konverzaci",
+        "conversation_read": "Čtení konverzace",
+        "brain_search": "Hledání v Brain",
+        "brain_read": "Čtení z Brain",
+        "brain_propose": "Návrh do Brain",
+        "brain_write": "Zápis do Brain",
+        "brain_delete": "Odebrání z Brain",
+        "brain_proposals": "Kontrola změn v Brain",
+        "brain_decide": "Rozhodnutí o změně v Brain",
+        "vision_analyze": "Analýza obrázku",
+        "delegate_tasks": "Delegování úkolů",
+        "call_agent": "Volání kolegy",
+        "team_status": "Stav týmu",
+        "team_list_schedules": "Výpis plánů kolegy",
+        "team_list_triggers": "Výpis spouštěčů kolegy",
+        "team_list_runs": "Výpis běhů kolegy",
+        "team_get_run": "Čtení běhu kolegy",
+        "ai_status": "Kontrola poskytovatelů AI",
+        "set_own_model": "Změna modelu",
+        "my_capabilities": "Kontrola schopností",
+        "schedule_list": "Výpis plánů",
+        "schedule_create": "Vytvoření plánu",
+        "schedule_update": "Aktualizace plánu",
+        "schedule_delete": "Smazání plánu",
+        "trigger_list": "Výpis spouštěčů",
+        "trigger_create": "Vytvoření spouštěče",
+        "trigger_get": "Čtení spouštěče",
+        "trigger_update": "Aktualizace spouštěče",
+        "trigger_rotate_token": "Obnovení tajného klíče spouštěče",
+        "trigger_delete": "Smazání spouštěče",
+        "skill_list": "Výpis dovedností",
+        "skill_read": "Čtení dovednosti",
+        "skill_read_file": "Čtení souboru dovednosti",
+        "skill_write_file": "Zápis souboru dovednosti",
+        "skill_delete_file": "Smazání souboru dovednosti",
+        "skill_create": "Vytvoření dovednosti",
+        "skill_import": "Import dovednosti",
+        "skill_edit": "Úprava dovednosti",
+        "skill_update": "Aktualizace dovednosti",
+        "skill_delete": "Smazání dovednosti",
+        "skill_propose": "Návrh dovednosti",
+        "skill_brain_list": "Výpis dovedností z Brain",
+        "skill_brain_join": "Použití dovednosti z Brain",
+        "skill_share": "Sdílení dovednosti do Brain",
+        "soul_update": "Úprava osobnosti",
+        "verbosity_set": "Úprava délky odpovědí",
+        "tool_install": "Instalace nástroje",
+        "mcp_register": "Připojení integrace",
+        "mcp_login": "Přihlášení k integraci",
+        "mcp_login_complete": "Dokončení přihlášení",
+        "mcp_status": "Stav integrace",
+        "mcp_search": "Hledání nástrojů",
+        "tool_search": "Hledání nástrojů",
+        "ToolSearch": "Hledání nástrojů",
+        "card_table": "Zobrazení tabulky",
+        "card_file": "Zobrazení souboru",
+        "image_generation": "Generování obrázku",
+        "sound_generation": "Generování zvuku",
+        "table_view_save": "Uložení zobrazení tabulky",
+        "table_view_delete": "Smazání zobrazení tabulky",
+        "rerun_hub_service_search": "Hledání aplikací",
+        "rerun_hub_service_details": "Podrobnosti o aplikaci",
+        "rerun_hub_service_install": "Instalace aplikace",
+        "rerun_hub_service_list_installed": "Výpis aplikací",
+        "rerun_hub_service_uninstall": "Odebrání aplikace",
+        "rerun_hub_board_look": "Pohled na nástěnku",
+        "rerun_hub_board_move": "Přesun na nástěnce",
+        "rerun_hub_publish_file": "Zveřejnění souboru",
+        "rerun_hub_unpublish_file": "Zrušení zveřejnění souboru",
+        "rerun_hub_list_published": "Výpis zveřejněných souborů",
+        "rerun_hub_show_published": "Zobrazení zveřejněné stránky",
+        "rerun_hub_list_threads": "Hledání konverzací",
+        "rerun_hub_show_conversations": "Zobrazení konverzací",
+        "task_complete": "Úkol dokončen",
+        "list_spaces": "Výpis Boxes",
+        "list_agents": "Výpis kolegů",
+        "get_agent": "Zobrazení kolegy",
+        "create_agent": "Vytvoření kolegy",
+        "update_agent": "Aktualizace kolegy",
+        "update_agent_look": "Změna vzhledu kolegy",
+        "update_agent_capabilities": "Změna schopností kolegy",
+        "delete_agent": "Smazání kolegy",
+        "list_ai_connections": "Výpis poskytovatelů AI",
+        "set_default_model": "Nastavení výchozího modelu",
+        "set_backup_models": "Nastavení záložních modelů",
+        "set_model_routes": "Nastavení tras",
+        "list_conversations": "Výpis konverzací",
+        "show_conversations": "Zobrazení konverzací",
+        "archive_conversations": "Archivace konverzací",
+        "restore_conversations": "Obnovení konverzací",
+        "delete_conversations": "Smazání konverzací",
+        "enable_smart_routing_for_all": "Chytré směrování pro všechny",
+        "list_skills": "Výpis dovedností",
+        "get_skill": "Čtení dovednosti",
+        "upsert_skill": "Zápis dovednosti",
+        "delete_skill": "Smazání dovednosti",
+        "list_brain_skills": "Výpis dovedností z Brain",
+        "get_brain_skill": "Čtení dovednosti z Brain",
+        "update_brain_skill": "Úprava dovednosti v Brain",
+        "share_skill_to_brain": "Sdílení dovednosti do Brain",
+        "set_brain_skill_audience": "Výběr, kdo dovednost používá",
+        "delete_brain_skill": "Smazání dovednosti z Brain",
+        "list_schedules": "Výpis naplánovaných úkolů",
+        "upsert_schedule": "Naplánování úkolu",
+        "run_schedule_now": "Okamžité spuštění úkolu",
+        "delete_schedule": "Smazání naplánovaného úkolu",
+        "list_runs": "Výpis běhů",
+        "get_run": "Čtení běhu",
+        "cancel_run": "Zastavení běhu",
+        "search_connectors": "Hledání aplikací",
+        "list_agent_connectors": "Výpis aplikací",
+        "attach_connector": "Přidání aplikace",
+        "detach_connector": "Odebrání aplikace",
+        "list_vault": "Čtení z Vault",
+        "attach_vault_entry": "Zapůjčení z Vault",
+        "detach_vault_entry": "Vrácení do Vault",
+        "share_vault_entry": "Sdílení záznamu z Vault",
+        "rename_vault_entry": "Přejmenování záznamu ve Vault",
+        "delete_vault_entry": "Smazání záznamu z Vault",
+        "add_vault_entry": "Přidání do Vault",
+        "move_variable_to_vault": "Přesun do Vault",
+        "open_vault": "Otevření Vault",
+        "send_message": "Zpráva kolegovi",
+        "list_pending_cards": "Čtení tvé schránky",
+        "answer_card": "Odpověď na kartu",
+        "create_boxes": "Vytvoření Boxes",
+        "build_team": "Sestavení týmu",
+        "write_agent": "Píše jeho Duši a instalaci",
+        "rename_box": "Přejmenování Box",
+        "move_box": "Přesun Box",
+        "delete_box": "Smazání Box",
+        "file_in_box": "Zařazení do Box",
+        "focus_agent": "Otevření kolegy",
+        "show_agents": "Zobrazení kolegů",
+        "open_connector_setup": "Nastavení aplikace",
+        "offer_subscription": "Nabídka tvého předplatného AI",
+        "open_settings": "Otevření nastavení",
+        "recenter_board": "Vycentrování nástěnky",
+        "open_brain_page": "Otevření Brain",
+        "read_attachment": "Čtení přílohy",
+        "search_docs": "Hledání v dokumentaci",
+        "rerun_hub_search_docs": "Hledání v dokumentaci",
+        "rerun_hub_email_send": "Odeslání e-mailu",
+        "analyze_website": "Čtení webu",
+        "save_company_website": "Uložení firemního webu",
+        "save_profile": "Uložení profilu",
+        "save_needs": "Uložení potřeb",
+        "list_templates": "Procházení šablon",
+        "propose_plan": "Sepsání plánu",
+        "install_template": "Instalace šablony",
+        "install_shared_agent": "Instalace sdíleného kolegy",
+        "open_template_card": "Otevření šablony",
+        "start_agent_setup": "Předání nastavení",
+        "open_checkout": "Start zkušebního období",
+        "open_template_purchase": "Koupě šablony",
+        "ask_choice": "Zeptal se uživatele",
+        "ask_either": "Zeptal se uživatele",
+        "ask_input": "Zeptal se uživatele",
+        "show_templates": "Ukázal šablony",
+        "show_plan": "Ukázal plán",
+        "show_starter_pack": "Ukázal startovací balíček",
+        "contact_team": "Nabídl kontakt na tým",
+        "ask_user": "Zeptal se uživatele",
+        "request_approval": "Požádal o schválení",
+        "suggest_service": "Navrhl aplikaci",
+        "request_secret": "Požádal o přihlašovací údaj",
+        "request_mcp_sign_in": "Požádal tě o přihlášení k serveru MCP",
+        "request_takeover": "Požádal tě o převzetí prohlížeče",
+        "request_spend": "Požádal o utracení kreditů",
+        "notify_user": "Poslal ti oznámení",
+        "install_complete": "Dokončil nastavení",
+        "remote_computers": "Prohlédl propojené počítače",
+        "remote_exec": "{program, select, none {Spustil příkaz} other {Spustil {program}}} na #{computer}",
+        "request_computer_access": "Požádal o použití #{computer}",
+        "request_computer_link": "Požádal tě o propojení počítače",
+        "request_health_data": "Požádal o tvé údaje o zdraví",
+        "remote_job": "Zkontroloval úlohu na #{computer}",
+        "join_meeting": "Připojil se k hovoru",
+        "meeting_chat_send": "Napsal do chatu hovoru",
+        "leave_meeting": "Odešel z hovoru",
+        "meeting_recap": "Sepsal shrnutí hovoru",
+        "remote_file_list": "Vypsal soubory na #{computer}",
+        "remote_file_read": "Přečetl soubor na #{computer}",
+        "remote_file_write": "Zapsal soubor na #{computer}",
+        "remote_transfer": "Zkopíroval soubor s #{computer}",
+        "remote_screen": "{action, select, look {Podíval se na #{computer}} click {Klikl na #{computer}} double_click {Klikl na #{computer}} right_click {Klikl na #{computer}} type {Psal na #{computer}} key {Stiskl klávesy na #{computer}} scroll {Posouval na #{computer}} done {Vrátil obrazovku #{computer}} other {Použil obrazovku #{computer}}}",
+        "remote_mac_app": "Použil {app, select, reminders {Připomínky} notes {Poznámky} messages {Zprávy} mail {Mail} contacts {Kontakty} calendar {Kalendář} other {aplikaci}} na #{computer}",
+        "request_feature": "Připravil požadavek pro tým {brand}",
+        "routine_nothing_new": "Nic nového"
+    },
+    "activities": {
+        "shell_exec": "Spouští příkaz",
+        "fs_read": "Čte soubor",
+        "fs_write": "Zapisuje soubor",
+        "fs_edit": "Upravuje soubor",
+        "fs_list": "Vypisuje soubory",
+        "fs_search": "Prohledává soubory",
+        "shared_read": "Čte sdílený soubor",
+        "shared_write": "Zapisuje sdílený soubor",
+        "shared_edit": "Upravuje sdílený soubor",
+        "shared_list": "Vypisuje sdílené soubory",
+        "shared_search": "Prohledává sdílené soubory",
+        "browser_navigate": "Prochází web",
+        "computer": "Používá svůj počítač",
+        "computer_open_app": "Otevírá aplikaci",
+        "web_fetch": "Čte stránku",
+        "api_request": "Volá API",
+        "read_health": "Čte údaje o zdraví",
+        "web_search": "Hledá na webu",
+        "WebSearch": "Hledá na webu",
+        "x_search": "Hledá na X",
+        "leads_people_search": "Hledá lidi",
+        "leads_email_find": "Hledá e-mail",
+        "leads_email_verify": "Ověřuje e-mail",
+        "leads_phone_find": "Hledá telefonní číslo",
+        "google_serp": "Hledá na Google",
+        "google_maps_search": "Hledá v Google Maps",
+        "download": "Stahuje",
+        "memory_write": "Ukládá do paměti",
+        "memory_recall": "Vzpomíná si",
+        "conversation_search": "Hledá v konverzaci",
+        "conversation_read": "Znovu čte konverzaci",
+        "brain_search": "Hledá v Brain",
+        "brain_read": "Čte Brain",
+        "brain_propose": "Navrhuje změnu v Brain",
+        "brain_write": "Zapisuje do Brain",
+        "vision_analyze": "Prohlíží obrázek",
+        "image_generation": "Generuje obrázek",
+        "sound_generation": "Generuje zvuk",
+        "delegate_tasks": "Deleguje úkoly",
+        "call_agent": "Volá kolegu",
+        "team_status": "Kontroluje tým",
+        "team_list_runs": "Čte běhy kolegy",
+        "team_get_run": "Čte běh kolegy",
+        "ai_status": "Kontroluje poskytovatele AI",
+        "set_own_model": "Mění model",
+        "skill_read": "Čte dovednost",
+        "skill_read_file": "Čte dovednost",
+        "skill_create": "Vytváří dovednost",
+        "skill_edit": "Upravuje dovednost",
+        "skill_update": "Aktualizuje dovednost",
+        "skill_brain_join": "Bere dovednost z Brain",
+        "skill_share": "Sdílí dovednost do Brain",
+        "mcp_search": "Hledá nástroje",
+        "tool_search": "Hledá nástroje",
+        "ToolSearch": "Hledá nástroje",
+        "rerun_hub_service_search": "Hledá aplikace",
+        "rerun_hub_service_install": "Instaluje aplikaci",
+        "rerun_hub_board_look": "Dívá se na nástěnku",
+        "rerun_hub_board_move": "Přesouvá na nástěnce",
+        "list_agents": "Prohlíží tým",
+        "create_agent": "Vytváří kolegu",
+        "update_agent": "Aktualizuje kolegu",
+        "update_agent_look": "Mění vzhled kolegy",
+        "send_message": "Píše kolegovi",
+        "list_pending_cards": "Čte tvou schránku",
+        "answer_card": "Odpovídá na kartu",
+        "build_team": "Sestavuje tým",
+        "search_docs": "Hledá v dokumentaci",
+        "rerun_hub_search_docs": "Hledá v dokumentaci",
+        "rerun_hub_list_threads": "Prochází konverzace",
+        "rerun_hub_email_send": "Odesílá e-mail",
+        "analyze_website": "Čte web",
+        "save_company_website": "Čte firemní web",
+        "list_templates": "Prochází šablony",
+        "propose_plan": "Píše plán",
+        "install_template": "Instaluje šablonu",
+        "remote_computers": "Prohlíží propojené počítače",
+        "remote_exec": "{program, select, none {Spouští příkaz} other {Spouští {program}}} na #{computer}",
+        "remote_screen": "{action, select, look {Dívá se na #{computer}} type {Píše na #{computer}} done {Vrací obrazovku #{computer}} other {Používá obrazovku #{computer}}}",
+        "remote_mac_app": "Používá {app, select, reminders {Připomínky} notes {Poznámky} messages {Zprávy} mail {Mail} contacts {Kontakty} calendar {Kalendář} other {aplikaci}} na #{computer}"
+    },
+    "paidData": {
+        "people": {
+            "search": "Hledá lidi",
+            "email": {
+                "find": "Hledá e-maily",
+                "verify": "Ověřuje e-maily"
+            },
+            "phone": {
+                "find": "Hledá telefonní čísla"
+            },
+            "enrich": "Doplňuje údaje o lidech",
+            "identity": {
+                "resolve": "Hledá profily na LinkedIn"
+            }
+        },
+        "companies": {
+            "search": "Hledá firmy",
+            "enrich": "Doplňuje údaje o firmách",
+            "similar": "Hledá podobné firmy",
+            "jobs": {
+                "search": "Čte pracovní nabídky"
+            },
+            "news": "Čte novinky o firmě"
+        },
+        "google": {
+            "serp": {
+                "organic": "Čte výsledky Google",
+                "maps": "Hledá v Google Maps",
+                "local": "Čte místní pozice",
+                "news": "Čte Google News"
+            },
+            "keywords": {
+                "volume": "Zjišťuje hledanost",
+                "ideas": "Hledá nápady na klíčová slova",
+                "trends": "Čte Google Trends"
+            }
+        },
+        "web": {
+            "backlinks": {
+                "summary": "Čte zpětné odkazy",
+                "list": "Vypisuje zpětné odkazy"
+            },
+            "anchors": {
+                "list": "Čte texty odkazů"
+            },
+            "url": {
+                "metrics": "Zjišťuje autoritu domény"
+            }
+        },
+        "linkedin": {
+            "user": {
+                "profile": "Čte LinkedIn",
+                "posts": "Čte příspěvky na LinkedIn"
+            },
+            "company": {
+                "profile": "Čte LinkedIn"
+            },
+            "post": {
+                "detail": "Čte příspěvky na LinkedIn",
+                "comments": "Čte komentáře na LinkedIn",
+                "reactions": "Čte reakce na LinkedIn"
+            }
+        },
+        "tiktok": {
+            "user": {
+                "profile": "Čte TikTok",
+                "videos": "Čte videa na TikTok"
+            },
+            "search": {
+                "users": "Hledá na TikTok",
+                "videos": "Hledá na TikTok"
+            },
+            "video": {
+                "detail": "Čte videa na TikTok",
+                "comments": "Čte komentáře na TikTok"
+            },
+            "comment": {
+                "replies": "Čte komentáře na TikTok"
+            }
+        },
+        "instagram": {
+            "user": {
+                "profile": "Čte Instagram",
+                "posts": "Čte příspěvky na Instagram",
+                "reels": "Čte reels na Instagram"
+            },
+            "search": {
+                "users": "Hledá na Instagram",
+                "reels": "Hledá na Instagram"
+            },
+            "hashtag": {
+                "posts": "Čte hashtagy na Instagram"
+            },
+            "post": {
+                "detail": "Čte příspěvky na Instagram",
+                "comments": "Čte komentáře na Instagram"
+            }
+        },
+        "x": {
+            "user": {
+                "profile": "Čte X",
+                "posts": "Čte příspěvky na X"
+            },
+            "search": {
+                "posts": "Hledá na X"
+            },
+            "post": {
+                "comments": "Čte odpovědi na X"
+            }
+        },
+        "youtube": {
+            "channel": {
+                "profile": "Čte YouTube",
+                "videos": "Čte videa na YouTube"
+            },
+            "search": {
+                "videos": "Hledá na YouTube"
+            },
+            "video": {
+                "detail": "Čte videa na YouTube",
+                "comments": "Čte komentáře na YouTube"
+            }
+        },
+        "facebook": {
+            "user": {
+                "profile": "Čte Facebook",
+                "posts": "Čte příspěvky na Facebook"
+            },
+            "post": {
+                "comments": "Čte komentáře na Facebook"
+            }
+        },
+        "reddit": {
+            "subreddit": {
+                "posts": "Čte Reddit"
+            },
+            "post": {
+                "detail": "Čte Reddit"
+            }
+        },
+        "video": {
+            "generate": "Vytváří video",
+            "sound": {
+                "generate": "Vytváří video se zvukem"
+            }
+        },
+        "music": {
+            "generate": "Skládá hudbu"
+        },
+        "image": {
+            "generate": "Vytváří obrázek",
+            "gpt": {
+                "generate": "Vytváří obrázek GPT"
+            }
+        }
+    },
+    "errors": {
+        "notFound": "Nástroj nenalezen"
+    }
+}

@@ -1,0 +1,160 @@
+{
+    "start": {
+        "title": "Vítej v Rerun",
+        "continueWithApple": "Pokračovat přes Apple",
+        "continueWithGoogle": "Pokračovat přes Google",
+        "continueWithPhone": "Pokračovat s telefonem",
+        "continueWithEmail": "Pokračovat přes e-mail",
+        "continueWithPasskey": "Pokračovat s přístupovým klíčem",
+        "or": "Nebo",
+        "welcome": "Vítej v Rerun",
+        "ownServer": "Použít vlastní server",
+        "useCloud": "Použít Rerun Cloud"
+    },
+    "back": "Zpět",
+    "phone": {
+        "title": "Tvoje telefonní číslo",
+        "unsupportedCountry": "Do této země zatím kódy posílat neumíme.",
+        "consent": "Pokračováním souhlasíš s tím, že tě Rerun může kontaktovat přes WhatsApp nebo SMS.",
+        "sendByWhatsapp": "Poslat přes WhatsApp",
+        "sendBySms": "Poslat přes SMS",
+        "countryLabel": "Země, {name}",
+        "numberLabel": "Telefonní číslo"
+    },
+    "email": {
+        "title": "Pokračovat přes e-mail",
+        "label": "E-mail",
+        "placeholder": "ty@firma.cz",
+        "send": "Poslat kód"
+    },
+    "code": {
+        "title": "Zadej kód",
+        "sentByPhone": "Posláno přes {channel} na {number}",
+        "sentByEmail": "Posláno na {email}",
+        "fieldLabel": "Ověřovací kód",
+        "continue": "Pokračovat",
+        "resendIn": "Nový kód za {seconds} s",
+        "resend": "Poslat kód znovu",
+        "switchChannel": "Raději poslat přes {channel}",
+        "differentNumber": "Použít jiné číslo",
+        "differentEmail": "Použít jiný e-mail"
+    },
+    "password": {
+        "use": "Přihlásit se heslem",
+        "label": "Heslo",
+        "signIn": "Přihlásit se",
+        "forgot": "Zapomenuté heslo?",
+        "useCode": "Poslat místo toho kód e-mailem",
+        "newTitle": "Zvol si nové heslo",
+        "new": "Nové heslo",
+        "save": "Uložit a pokračovat",
+        "tooShort": "Minimální počet znaků: {min}",
+        "tooLong": "Maximální počet znaků: {max}",
+        "notSaved": {
+            "title": "Heslo se neuložilo",
+            "two_step": "Dokonči dvoufázové ověření a pak si heslo nastav na webu v Nastavení › Zabezpečení.",
+            "same_password": "Tohle už je tvoje heslo.",
+            "weak_password": "Toto heslo se dá snadno uhodnout. Znovu použij Zapomenuté heslo? a zvol jiné.",
+            "unavailable": "Pro tvůj účet heslo není k dispozici. Přihlas se kódem."
+        }
+    },
+    "country": {
+        "search": "Hledat",
+        "searchLabel": "Hledat země"
+    },
+    "errors": {
+        "generic": "Něco se pokazilo. Zkus to znovu.",
+        "offline": "Rerun se nepodařilo kontaktovat. Zkontroluj připojení a zkus to znovu.",
+        "session": "Relaci se nepodařilo otevřít. Zkus to znovu.",
+        "apple": "Přihlášení přes Apple se nepodařilo. Zkus to znovu.",
+        "google": "Přihlášení přes Google se nepodařilo. Zkus to znovu.",
+        "phone": {
+            "taken": "Tímto číslem se už přihlašuje jiný účet Rerun.",
+            "same_number": "Tohle už je číslo tvého účtu.",
+            "not_required": "Tvoje telefonní číslo už je ověřené.",
+            "too_soon": "Kód je už na cestě. Chvíli počkej, než si vyžádáš nový.",
+            "too_many": "Pro toto číslo bylo vyžádáno příliš mnoho kódů. Zkus to později.",
+            "tooManyCodesWait": "Pro toto číslo bylo vyžádáno příliš mnoho kódů. Zkus to znovu za {wait}, nebo se přihlas jinak.",
+            "too_many_tries": "Příliš mnoho pokusů pro toto číslo. Počkej pár minut, nebo se vrať a přihlas se jinak.",
+            "tooManyTriesWait": "Příliš mnoho pokusů pro toto číslo. Počkej až {wait}, nebo se vrať a přihlas se jinak.",
+            "invalid_number": "Zadej platné mobilní číslo.",
+            "unsupported_country": "Do této země zatím kódy posílat neumíme. Použij e-mail nebo Google.",
+            "undeliverable": "Na toto číslo se kód nepodařilo doručit. Zkus druhý kanál, nebo použij e-mail či Google.",
+            "blocked": "Na toto číslo kód poslat nemůžeme. Použij e-mail nebo Google.",
+            "rate_limited": "Příliš mnoho pokusů s tímto číslem. Zkus to později.",
+            "wrong_code": "Kód je špatný nebo vypršel.",
+            "expired": "Kód vypršel. Vyžádej si nový.",
+            "unavailable": "Na tvůj telefon se nepodařilo dostat. Zkus to znovu, nebo použij druhý kanál.",
+            "busy": "Přihlášení telefonem je teď vytížené. Použij e-mail nebo Google.",
+            "captcha_failed": "Nepodařilo se ověřit, že nejsi robot. Zkus to znovu.",
+            "signed_out": "Nejdřív si vytvoř účet."
+        },
+        "email": {
+            "invalid_email": "Zadej platný e-mail",
+            "captcha_failed": "Nepodařilo se ověřit, že nejsi robot. Zkus to znovu.",
+            "blocked_domain": "Tuto e-mailovou doménu nepřijímáme. Použij jinou adresu.",
+            "too_many": "Z tvé sítě vzniklo příliš mnoho účtů. Zkus to později.",
+            "too_many_codes": "Z tvé sítě bylo vyžádáno příliš mnoho kódů. Zkus to později.",
+            "unavailable": "Kód se nepodařilo poslat. Zkus to znovu.",
+            "rate_limited": "Pro tuto adresu bylo vyžádáno příliš mnoho kódů. Zkus to později.",
+            "wrong_code": "Kód je špatný nebo vypršel."
+        },
+        "passkey": {
+            "refused": "Tímto přístupovým klíčem se tady přihlásit nedá. Přihlas se jinak a pak zkontroluj své klíče na webu.",
+            "too_many": "Příliš mnoho pokusů. Počkej pár minut a zkus to znovu."
+        },
+        "password": {
+            "wrong_password": "Špatný e-mail nebo heslo.",
+            "wrong_code": "Kód je špatný nebo vypršel. Vrať se a vyžádej si nový.",
+            "unavailable": "Přihlášení heslem tady není k dispozici. Nech si poslat kód e-mailem.",
+            "too_many": "Příliš mnoho pokusů. Zkus to znovu za pár minut."
+        }
+    },
+    "consent": {
+        "title": "Tvoji kolegové běží na AI",
+        "body": "Aby {brand} splnil tvé úkoly, posílá tvé zprávy, fotky, hlasové zprávy, soubory a web poskytovatelům AI: OpenAI, Anthropic a Google přes OpenRouter a každému poskytovateli, kterého si připojíš.",
+        "noTraining": "Poskytovatelé {brand} na tvých datech netrénují.",
+        "privacy": "Zásady ochrany soukromí",
+        "notNow": "Teď ne",
+        "agree": "Souhlasit a pokračovat"
+    },
+    "server": {
+        "title": "Tvůj server Rerun",
+        "address": "Adresa serveru",
+        "connect": "Připojit",
+        "problems": {
+            "invalid": "Zadej adresu svého serveru Rerun.",
+            "insecure": "Mimo místní síť použij https://.",
+            "unreachable": "K serveru se nepodařilo připojit.",
+            "not-rerun": "Na této adrese není server Rerun.",
+            "outdated": "Aktualizuj tento server Rerun, ať ho můžeš používat v aplikaci."
+        }
+    },
+    "secondStep": {
+        "code": {
+            "title": "Ještě jeden krok",
+            "subtitle": "Zadej šestimístný kód z ověřovací aplikace.",
+            "wrong": "Špatný kód. Zkus ten, který aplikace ukazuje teď.",
+            "verify": "Ověřit"
+        },
+        "passkey": {
+            "title": "Potvrď, že jsi to ty",
+            "subtitle": "Použij přístupový klíč v tomto zařízení: Face ID, Touch ID nebo bezpečnostní klíč.",
+            "use": "Použít přístupový klíč",
+            "failed": "Přístupový klíč neodpověděl. Zkus to znovu, nebo použij jiný způsob."
+        },
+        "backup": {
+            "title": "Použít záložní kód",
+            "subtitle": "Každý kód funguje jednou. Zadej jeden z uložených kódů.",
+            "placeholder": "XXXX-XXXX",
+            "verify": "Ověřit",
+            "wrong": "Kód nefunguje. Zkontroluj ho, nebo zkus jiný.",
+            "tooMany": "Příliš mnoho pokusů. Počkej pár minut a zkus to znovu.",
+            "back": "Zpět k ostatním způsobům"
+        },
+        "useApp": "Použít ověřovací aplikaci",
+        "usePasskey": "Použít přístupový klíč",
+        "useBackup": "Použít záložní kód",
+        "otherAccount": "Přihlásit se jiným účtem"
+    }
+}

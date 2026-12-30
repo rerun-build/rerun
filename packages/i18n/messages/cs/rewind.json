@@ -1,0 +1,113 @@
+{
+    "story": {
+        "label": "Tvůj Rewind {year}",
+        "close": "Zavřít",
+        "previous": "Předchozí",
+        "next": "Další",
+        "soundOn": "Pustit hudbu",
+        "soundOff": "Ztlumit hudbu"
+    },
+    "intro": {
+        "kicker": "Rewind {year}",
+        "title": "Rok v prostoru {workspace}",
+        "firstDays": "{days, plural, one {Tvůj první # den} few {Tvoje první # dny} many {Tvoje první # dne} other {Tvých prvních # dní}} s aplikací {maker}",
+        "team": "{count, plural, one {# kolega} few {# kolegové} many {# kolegy} other {# kolegů}} v týmu"
+    },
+    "hours": {
+        "kicker": "Odpracovaný čas",
+        "unit": "hodin",
+        "weeks": "To je {weeks, plural, one {# týden} few {# týdny} many {# týdne} other {# týdnů}} práce na plný úvazek.",
+        "people": "To je jako {people} lidí na plný úvazek po celý rok.",
+        "runs": "V {runs} bězích.",
+        "legend": "Jedna figurka je jeden člověk na plný úvazek po celý rok"
+    },
+    "night": {
+        "kicker": "Během tvého spánku",
+        "unit": "běhů mezi 23:00 a 7:00",
+        "share": "{percent} % všeho, co tvůj tým udělal.",
+        "midnight": "0:00",
+        "noon": "12:00"
+    },
+    "mvp": {
+        "kicker": "Kolega roku",
+        "runs": "Běhů: {runs} · hodin: {hours}",
+        "busiest": "Nejrušnější den: {date}, běhů: {runs}",
+        "rest": "Zbytek týmu"
+    },
+    "marathon": {
+        "kicker": "Maraton",
+        "lead": "{coworker} má za sebou",
+        "on": "na jediném úkolu"
+    },
+    "apps": {
+        "kicker": "Tvoje nástroje",
+        "title": "{app}: {calls}× v akci",
+        "calls": "{calls} volání"
+    },
+    "reading": {
+        "kicker": "Čtení a psaní",
+        "pages": "stránek z webu",
+        "words": "napsaných slov",
+        "books": "Dlouhé jako {books, plural, one {# výtisk} few {# výtisky} many {# výtisku} other {# výtisků}} Vojny a míru.",
+        "files": "{files} dodaných souborů"
+    },
+    "memory": {
+        "kicker": "Co si pamatují nejvíc",
+        "recalls": "Vybaveno {recalls}×: {coworker}"
+    },
+    "persona": {
+        "kicker": "Tvůj tým je",
+        "top": "Top {percent} % prostorů v {maker}",
+        "night-shift": {
+            "title": "Noční směna",
+            "line": "Většina práce se děje se zhasnutými světly."
+        },
+        "lead-machine": {
+            "title": "Stroj na leady",
+            "line": "Kontakty dovnitř, obchody ven, každý den."
+        },
+        "conductor": {
+            "title": "Dirigent",
+            "line": "Kolegové si předávají práci jako orchestr."
+        },
+        "researcher": {
+            "title": "Badatel",
+            "line": "Všechno přečíst a pak zapsat."
+        }
+    },
+    "share": {
+        "kicker": "Sdílej svůj Rewind",
+        "download": "Stáhnout",
+        "copyLink": "Kopírovat odkaz",
+        "share": "Sdílet",
+        "hours": "odpracovaných hodin",
+        "runs": "běhů",
+        "mvp": "Kolega roku",
+        "apps": "Top aplikace",
+        "made": "Vytvořeno v {maker}",
+        "shareTitle": "Náš Rewind {year}",
+        "copied": "Odkaz zkopírován",
+        "copyFailed": "Odkaz se nepodařilo zkopírovat.",
+        "shareFailed": "Odkaz se nepodařilo upravit. Zkus to znovu.",
+        "downloadFailed": "Kartu se nepodařilo vytvořit. Zkus to znovu.",
+        "stopSharing": "Přestat sdílet",
+        "stopped": "Veřejný odkaz je vypnutý",
+        "publicTitle": "Zveřejnit tvůj Rewind?",
+        "publicDescription": "Kdokoli s odkazem uvidí příběh tvého roku: hodiny, běhy, kolegy a aplikace. Paměť roku zůstane soukromá. Odkaz můžeš kdykoli vypnout.",
+        "publicConfirm": "Zveřejnit"
+    },
+    "corner": {
+        "title": "Tvůj Rewind {year} je hotový",
+        "dismiss": "Skrýt",
+        "menu": "Rewind {year}"
+    },
+    "publicPage": {
+        "title": "Rewind {year}: {workspace}",
+        "description": "Odpracováno: {hours, plural, one {# hodina} few {# hodiny} many {# hodiny} other {# hodin}}, {runs, plural, one {# běh} few {# běhy} many {# běhu} other {# běhů}}, vyprávěno jako příběh."
+    },
+    "banner": {
+        "until": "Rewind {year} · do {date}",
+        "title": "Tvůj rok v kostce",
+        "watch": "Přehrát"
+    }
+}

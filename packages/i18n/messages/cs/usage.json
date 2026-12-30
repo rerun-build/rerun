@@ -1,0 +1,155 @@
+{
+    "live": "Živě",
+    "truncated": "Zobrazují se jen nejnovější běhy za toto období. Vyber kratší období a uvidíš všechny.",
+    "lessThan": "<{amount}",
+    "noPrice": "Bez ceny",
+    "noPriceHint": "Tento model účtuje jeho poskytovatel (předplatné, tvůj klíč API nebo vlastní endpoint). {brand} počítá jeho tokeny, ale nedokáže je ocenit.",
+    "runsCount": "{count, plural, one {# běh} few {# běhy} many {# běhu} other {# běhů}}",
+    "coworker": {
+        "gone": "Smazaný kolega"
+    },
+    "model": {
+        "unknown": "Neznámý model",
+        "subscription": "{model} (předplatné)"
+    },
+    "starter": {
+        "member": "Člen",
+        "formerMember": "Bývalý člen",
+        "one": {
+            "coworker": "Jiný kolega",
+            "schedule": "Plán",
+            "webhook": "Webhook",
+            "checkin": "Kontrola",
+            "job": "Úloha na počítači",
+            "api": "API",
+            "unknown": "Nezaznamenáno"
+        },
+        "many": {
+            "coworker": "Ostatní kolegové",
+            "schedule": "Plány",
+            "webhook": "Webhooky",
+            "checkin": "Kontroly",
+            "job": "Úlohy na počítači",
+            "api": "API",
+            "unknown": "Nezaznamenáno"
+        },
+        "sub": {
+            "coworker": "Delegovaná práce",
+            "schedule": "Nestojí za tím žádný člověk",
+            "webhook": "Spuštěno zvenčí",
+            "checkin": "Chief of Staff z vlastní iniciativy",
+            "job": "Na počítači skončila úloha",
+            "api": "API nebo klient MCP",
+            "unknown": "Běhy z doby před sledováním"
+        }
+    },
+    "pricing": {
+        "priced": "Oceněno",
+        "unpriced": "Bez ocenění"
+    },
+    "period": {
+        "today": "Dnes",
+        "7d": "Posledních 7 dní",
+        "30d": "Posledních 30 dní",
+        "90d": "Posledních 90 dní",
+        "mtd": "Tento měsíc",
+        "range": "{from} - {to}",
+        "cancel": "Zrušit",
+        "apply": "Použít"
+    },
+    "filters": {
+        "coworkers": "Kolegové",
+        "starters": "Kdo spustil",
+        "models": "Modely",
+        "pricing": "Náklady",
+        "export": "Exportovat CSV",
+        "remove": "Odebrat filtr",
+        "clearAll": "Vymazat vše",
+        "shown": "{shownText} z {totalText} {total, plural, one {běhu} few {běhů} many {běhu} other {běhů}}"
+    },
+    "figures": {
+        "runs": "{count, plural, one {<n>{countText}</n> běh} few {<n>{countText}</n> běhy} many {<n>{countText}</n> běhu} other {<n>{countText}</n> běhů}}",
+        "tokens": "<n>{tokens}</n> tokenů",
+        "tokensSplit": "{input} přečteno · {output} zapsáno",
+        "unpriced": "{count, plural, one {<n>{countText}</n> bez ceny} few {<n>{countText}</n> bez ceny} many {<n>{countText}</n> bez ceny} other {<n>{countText}</n> bez ceny}}",
+        "unpricedDetail": "Předplatné nebo vlastní model",
+        "unattributed": "{count, plural, one {<n>{countText}</n> bez spouštějícího} few {<n>{countText}</n> bez spouštějícího} many {<n>{countText}</n> bez spouštějícího} other {<n>{countText}</n> bez spouštějícího}}",
+        "unattributedDetail": "Neznámo, kdo spustil",
+        "same": "Stejně jako v předchozím období",
+        "vsBefore": "<change>{percent} %</change> oproti předchozímu období"
+    },
+    "chart": {
+        "spend": "Útrata",
+        "tokens": "Tokeny",
+        "total": {
+            "cost": "Celková útrata",
+            "tokens": "Tokeny celkem"
+        },
+        "average": {
+            "hour": "Průměr za hodinu",
+            "day": "Průměr za den",
+            "week": "Průměr za týden"
+        },
+        "busiest": "{label} · nejvytíženější",
+        "soFar": "{label} · zatím",
+        "before": "Dříve <value></value>",
+        "share": "{percent} %",
+        "delta": "{percent, number, ::sign-always} %",
+        "other": "Ostatní",
+        "by": {
+            "coworker": "Podle kolegy",
+            "starter": "Podle toho, kdo spustil",
+            "model": "Podle modelu"
+        },
+        "granularity": {
+            "hour": "Po hodinách",
+            "day": "Po dnech",
+            "week": "Po týdnech"
+        }
+    },
+    "rankings": {
+        "coworker": "Podle kolegy",
+        "starter": "Kdo spustil",
+        "model": "Podle modelu",
+        "title": "Kdo kolik utratil",
+        "hint": "Klikni na řádek a na stránce uvidíš jen jeho."
+    },
+    "coverage": {
+        "unpriced": "{count, plural, one {# běh použil model, který {brand} nedokáže ocenit (předplatné, tvůj klíč nebo vlastní endpoint): jeho tokeny se počítají, náklady ne.} few {# běhy použily model, který {brand} nedokáže ocenit (předplatné, tvůj klíč nebo vlastní endpoint): jejich tokeny se počítají, náklady ne.} many {# běhu použilo model, který {brand} nedokáže ocenit (předplatné, tvůj klíč nebo vlastní endpoint): jejich tokeny se počítají, náklady ne.} other {# běhů použilo model, který {brand} nedokáže ocenit (předplatné, tvůj klíč nebo vlastní endpoint): jejich tokeny se počítají, náklady ne.}}",
+        "unattributed": "{count, plural, one {U # běhu není zaznamenáno, kdo ho spustil, a nikdy se neúčtuje žádnému člověku.} few {U # běhů není zaznamenáno, kdo je spustil, a nikdy se neúčtují žádnému člověku.} many {U # běhu není zaznamenáno, kdo ho spustil, a nikdy se neúčtuje žádnému člověku.} other {U # běhů není zaznamenáno, kdo je spustil, a nikdy se neúčtují žádnému člověku.}}"
+    },
+    "runs": {
+        "title": "Běhy",
+        "search": "Hledat běhy",
+        "when": "Kdy",
+        "coworker": "Kolega",
+        "startedBy": "Kdo spustil",
+        "model": "Model",
+        "input": "Vstup",
+        "cached": "Z mezipaměti",
+        "output": "Výstup",
+        "cost": "Náklady",
+        "running": "Běží",
+        "inOut": "{input} vstup · {output} výstup",
+        "inCachedOut": "{input} vstup ({cached} z mezipaměti) · {output} výstup",
+        "none": "Těmto filtrům neodpovídá žádný běh.",
+        "more": "Zobrazit dalších {count}"
+    },
+    "empty": {
+        "short": "V tomto období žádný běh."
+    },
+    "error": {
+        "noEngine": {
+            "title": "Zatím žádný stroj",
+            "description": "Využití se zobrazí, jakmile na stroji pracovního prostoru poběží první kolega."
+        },
+        "unreachable": {
+            "title": "Využití teď není dostupné",
+            "description": "Stroj pracovního prostoru neodpovídá. Jakmile se vrátí, údaje se obnoví samy."
+        },
+        "outdated": {
+            "title": "Využití potřebuje novější stroj",
+            "description": "Na stroji pracovního prostoru běží starší verze. Využití se zobrazí po aktualizaci."
+        }
+    }
+}

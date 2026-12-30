@@ -1,0 +1,79 @@
+{
+    "linkOff": {
+        "title": "Tento odkaz už nefunguje",
+        "subtitle": "Ten, kdo ho sdílel, ho vypnul."
+    },
+    "unsubscribe": {
+        "title": "Nastavení e-mailů",
+        "subtitle": "Uprav, které e-maily ti {brand} posílá. Bez přihlášení k účtu.",
+        "subtitleRuns": "Vyber, jestli ti kolegové můžou psát e-maily. Bez přihlášení k účtu.",
+        "subtitleAlerts": "Zastav e-maily z nastavených upozornění. V aplikaci se budou zobrazovat dál. Bez přihlášení k účtu.",
+        "invalid": "Tento odkaz pro odhlášení je neplatný nebo vypršel.",
+        "logIn": "Přihlas se a uprav si nastavení",
+        "stopAlerts": "Zastavit e-maily",
+        "alertsStopped": "Hotovo. Upozornění se teď ukazují jen v aplikaci."
+    },
+    "publishedView": {
+        "protectedTitle": "Chráněná stránka",
+        "protectedDescription": "Sdílí {workspace}. Pro otevření se přihlas nebo potvrď e-mail.",
+        "publishedBy": "Zveřejnil {agent} z prostoru {workspace}",
+        "publishedByUnknown": "Zveřejnil kolega z prostoru {workspace}",
+        "untitled": "Zveřejněná stránka"
+    },
+    "publishedAuth": {
+        "metaTitle": "Otevřít stránku",
+        "noAccess": "Nemáš přístup",
+        "signedInAs": "Přihlášení: {email}. Stránka je jen pro členy prostoru {workspace}.",
+        "signedInAsOther": "Jsi v jiném účtu. Stránka je jen pro členy prostoru {workspace}."
+    },
+    "gate": {
+        "open": "Otevřít",
+        "errors": {
+            "limited": "Moc pokusů. Počkej pár minut.",
+            "password": "Špatné heslo",
+            "code": "Špatný nebo prošlý kód",
+            "email": "Zadej platný e-mail"
+        },
+        "password": {
+            "subtitle": "{workspace}: stránka je chráněná heslem",
+            "placeholder": "Heslo"
+        },
+        "code": {
+            "title": "Zkontroluj si poštu",
+            "subtitle": "Pokud {email} může stránku otevřít, kód je na cestě",
+            "otherEmail": "Použít jiný e-mail"
+        },
+        "email": {
+            "subtitle": "Potvrď e-mail a stránka se otevře",
+            "submit": "Poslat kód"
+        },
+        "members": {
+            "subtitle": "Pro členy prostoru {workspace}",
+            "continue": "Pokračovat přes {brand}"
+        }
+    },
+    "publishedSite": {
+        "notFound": "Nenalezeno"
+    },
+    "helpCenter": {
+        "title": "Centrum nápovědy",
+        "hero": "Jak můžeme pomoct?",
+        "search": "Hledat v nápovědě",
+        "clear": "Vymazat",
+        "noResults": "Nic pro „{query}“",
+        "contact": "Kontaktuj nás",
+        "previous": "Předchozí",
+        "next": "Další",
+        "articles": "{count, plural, one {# článek} few {# články} many {# článku} other {# článků}}",
+        "more": "Další: {count}",
+        "inTopic": "Další k tématu {topic}",
+        "notFound": "Stránka nenalezena",
+        "groups": {
+            "start": "Začínáme",
+            "workspace": "Tvůj pracovní prostor",
+            "coworkers": "Kolegové",
+            "templates": "Šablony",
+            "api": "API"
+        }
+    }
+}

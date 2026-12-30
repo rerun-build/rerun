@@ -1,0 +1,30 @@
+{
+    "untitledTask": "Dílčí kolega {index}",
+    "untitledAgent": "Kolega",
+    "trouble": {
+        "stalled": "uvázlé: {count}",
+        "failing": "selhávající: {count}"
+    },
+    "progress": {
+        "step": "Krok {steps}",
+        "calls": "{count, plural, =0 {# volání} one {# volání} few {# volání} many {# volání} other {# volání}}"
+    },
+    "headline": {
+        "messageSent": "Zpráva pro {name} odeslána",
+        "calling": "Volá se {name}",
+        "callFailed": "{name}: selhání",
+        "callStopped": "{name}: zastaveno",
+        "callAnswered": "{name}: odpověď je tady",
+        "building": "Vytváří se {name}",
+        "buildFailed": "{name}: vytvoření se nezdařilo",
+        "built": "{name}: vytvořeno",
+        "buildingTeam": "Vytváří se tvůj tým · {count, plural, =0 {# kolegů} one {# kolega} few {# kolegové} many {# kolegy} other {# kolegů}}",
+        "delegating": "Delegování · {count, plural, =0 {# úkolů} one {# úkol} few {# úkoly} many {# úkolu} other {# úkolů}}",
+        "doneOfTotal": "Hotovo {done}/{total}",
+        "coworkersBuilt": "{count, plural, =0 {Vytvořeno # kolegů} one {Vytvořen # kolega} few {Vytvořeni # kolegové} many {Vytvořeno # kolegy} other {Vytvořeno # kolegů}}",
+        "openFromBoard": "Některého otevři z nástěnky",
+        "tasksDone": "{count, plural, =0 {Hotovo # úkolů} one {Hotový # úkol} few {Hotové # úkoly} many {Hotovo # úkolu} other {Hotovo # úkolů}}",
+        "doneAndFailed": "hotovo: {done} · selhalo: {failed}",
+        "doneAndStopped": "hotovo: {done} · zastaveno: {stopped}"
+    }
+}

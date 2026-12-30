@@ -1,0 +1,98 @@
+{
+    "detail": {
+        "readOnly": "Tento soubor je jen pro čtení",
+        "stillLoading": "Soubor se ještě načítá",
+        "previousFile": "Předchozí soubor",
+        "nextFile": "Další soubor",
+        "editNotText": "Tady lze upravovat jen textové soubory.",
+        "editTruncated": "Soubor má víc než {limit} znaků a nelze ho tady upravit. Stáhni si ho, nebo požádej kolegu o úpravu.",
+        "editBinary": "Tento soubor není textový, úpravou tady by se poškodil."
+    },
+    "actions": {
+        "truncated": "Zkráceno",
+        "edit": "Upravit",
+        "download": "Stáhnout",
+        "deleteFile": "Smazat soubor"
+    },
+    "delete": {
+        "title": "Smazat {name}?",
+        "file": "Soubor se smaže z Box. Nelze to vrátit zpět.",
+        "folder": "Složka i celý její obsah se smažou z Box. Nelze to vrátit zpět."
+    },
+    "editor": {
+        "unsaved": "Neuloženo",
+        "cancel": "Zrušit",
+        "noChanges": "Žádné změny k uložení",
+        "save": "Uložit změny",
+        "conflictTitle": "{name}: změna na Box",
+        "conflictDescription": "Po otevření do tohoto souboru někdo nebo některý kolega zapsal. Uložením teď jeho verzi nahradíš svou.",
+        "overwrite": "Přepsat",
+        "keepTheirs": "Ponechat cizí verzi",
+        "discardTitle": "Zahodit změny?",
+        "discardDescription": "Úpravy souboru {name} ještě nejsou uložené. Zavřením editoru se zahodí.",
+        "discard": "Zahodit změny",
+        "keepEditing": "Pokračovat v úpravách"
+    },
+    "preview": {
+        "noPreview": "Pro tento typ souboru není náhled",
+        "download": "Stáhnout",
+        "readFailed": "Soubor se nepodařilo přečíst",
+        "showSource": "Zobrazit zdroj",
+        "showRendered": "Zobrazit jako stránku"
+    },
+    "publish": {
+        "publish": "Zveřejnit",
+        "publishPublicly": "Zveřejnit pro všechny",
+        "publishedLink": "Veřejný odkaz",
+        "publicLink": "Veřejný odkaz",
+        "open": "Otevřít",
+        "openPublicLink": "Otevřít veřejný odkaz",
+        "copyLink": "Kopírovat odkaz",
+        "copyPublicLink": "Kopírovat veřejný odkaz",
+        "shareSettings": "Nastavení sdílení",
+        "unpublish": "Zrušit zveřejnění",
+        "unshare": "Ukončit sdílení",
+        "unpublishTitle": "Zrušit zveřejnění {name}?",
+        "unshareTitle": "Ukončit sdílení {name}?",
+        "unpublishDescription": "Odkaz okamžitě přestane fungovat všem, kdo ho mají.",
+        "unshareDescription": "Veřejný odkaz okamžitě přestane fungovat. Kdo ho má, uvidí chybu 404."
+    },
+    "empty": {
+        "title": "Prázdná složka",
+        "goUp": "O úroveň výš"
+    },
+    "grid": {
+        "parentDirectory": "Nadřazená složka",
+        "openFolder": "Otevřít složku",
+        "open": "Otevřít",
+        "download": "Stáhnout",
+        "downloadZip": "Stáhnout jako ZIP",
+        "rename": "Přejmenovat",
+        "delete": "Smazat",
+        "published": "Zveřejněno"
+    },
+    "list": {
+        "newName": "Nový název",
+        "dropHere": "Přetáhni sem soubory nebo složky k nahrání",
+        "name": "Název",
+        "size": "Velikost",
+        "type": "Typ",
+        "empty": "Zatím tu nic není. Do této složky padá všechno, co kolega stáhne, vytvoří nebo upraví pro celý pracovní prostor, i to, co přetáhneš na tuto stránku.",
+        "actionsFor": "Akce pro {name}",
+        "folder": "Složka",
+        "file": "Soubor"
+    },
+    "uploadOutcome": {
+        "allFailed": "Nahrání selhalo",
+        "someFailed": "Nepodařilo se nahrát: {failed} z {total, plural, one {# souboru} few {# souborů} many {# souboru} other {# souborů}}",
+        "uploaded": "{count, plural, one {Nahrán # soubor} few {Nahrány # soubory} many {Nahráno # souboru} other {Nahráno # souborů}}",
+        "sessionExpired": "Platnost relace vypršela. Obnov stránku a zkus to znovu.",
+        "tooLarge": "Tento soubor je na nahrání moc velký.",
+        "retryLater": "Nahrání selhalo. Zkus to za chvíli.",
+        "networkFailed": "Nahrání selhalo. Zkontroluj připojení a zkus to znovu.",
+        "oversized": "{count, plural, one {Soubor} few {Soubory} many {Soubory} other {Soubory}} nad limitem {limit} MB: {names}{more, plural, =0 {} one { a # další} few { a # další} many { a # dalšího} other { a # dalších}}.",
+        "machineUpdating": "Stroj tohoto pracovního prostoru se aktualizoval. Nahraj soubor znovu.",
+        "engineUpdateNeeded": "Stroj tohoto pracovního prostoru potřebuje aktualizaci engine, aby přijal soubory nad {limit} MB. Aktualizuje se sám, zkus to za pár minut.",
+        "machineUnreachable": "{name} se nepodařilo nahrát. Tvůj stroj je možná nedostupný."
+    }
+}

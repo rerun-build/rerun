@@ -1,0 +1,286 @@
+{
+    "metaTitle": "Vítej",
+    "back": "Zpět",
+    "continue": "Pokračovat",
+    "sector": {
+        "title": "Řekni nám, co děláš",
+        "description": "Vyber nejbližší, nebo vyhledej svůj.",
+        "search": "Hledej svůj obor",
+        "placeholder": "Hledej, např. student, pekárna…",
+        "more": "Zobrazit víc",
+        "use": "Použít „{words}“",
+        "notListed": "Pod tímto názvem nic nemáme a to nevadí: vezmeme tvoje slova.",
+        "panel": {
+            "heading": "Tvůj startovní tým",
+            "anyone": "Jakýkoli byznys",
+            "title": "Tým se mění s ním.",
+            "line": "Agentura začíná někým, kdo hledá klienty, obchod někým, kdo čte jeho prodeje, advokátní kancelář někým, kdo kontroluje smlouvy. Každého z nich můžeš později změnit."
+        },
+        "forClients": {
+            "label": "Děláš to pro klienty?",
+            "yes": "Ano",
+            "no": "Ne"
+        }
+    },
+    "sectors": {
+        "freelance": {
+            "label": "Na volné noze",
+            "keywords": "solo nezávislý osvč živnostník kontraktor freelancer jeden člověk"
+        },
+        "agency": {
+            "label": "Agentura",
+            "keywords": "studio marketing design branding web vývoj pr komunikace reklama"
+        },
+        "consulting": {
+            "label": "Poradenství a koučink",
+            "keywords": "konzultant kouč poradce lektor mentor"
+        },
+        "creators": {
+            "label": "Tvorba a média",
+            "keywords": "youtube podcast newsletter influencer obsah spisovatel autor umělec hudebník fotograf"
+        },
+        "ecommerce": {
+            "label": "E-shop",
+            "keywords": "obchod eshop shopify amazon etsy maloobchod d2c značka dropshipping"
+        },
+        "saas": {
+            "label": "Software a technologie",
+            "keywords": "startup software aplikace saas vývojář it platforma"
+        },
+        "sales": {
+            "label": "Obchod a B2B",
+            "keywords": "obchodní tým prodej rozvoj obchodu generování leadů outbound"
+        },
+        "real-estate": {
+            "label": "Reality",
+            "keywords": "realitní makléř nemovitosti pronájem pronajímatel airbnb"
+        },
+        "legal": {
+            "label": "Právo a compliance",
+            "keywords": "právník advokát advokátní kancelář notář"
+        },
+        "finance": {
+            "label": "Účetnictví a finance",
+            "keywords": "účetní daně finanční ředitel cfo investice banka pojištění"
+        },
+        "recruiting": {
+            "label": "Nábor a HR",
+            "keywords": "náborář recruiter personalista talent lidé"
+        },
+        "health": {
+            "label": "Zdraví a wellness",
+            "keywords": "lékař zubař klinika terapeut fyzio posilovna jóga fitness kosmetika salon lázně"
+        },
+        "education": {
+            "label": "Vzdělávání a školení",
+            "keywords": "škola učitel lektor kurz akademie"
+        },
+        "hospitality": {
+            "label": "Gastro a ubytování",
+            "keywords": "kavárna bar pekárna hotel catering akce svatba restaurace"
+        },
+        "trades": {
+            "label": "Řemesla a služby pro domácnost",
+            "keywords": "instalatér elektrikář stavař stavba úklid opravy zahradník malíř"
+        },
+        "nonprofit": {
+            "label": "Neziskovka",
+            "keywords": "spolek sdružení ngo charita nadace církev klub"
+        },
+        "personal": {
+            "label": "Osobní použití",
+            "keywords": "já život koníček vedlejší projekt rodina domov"
+        },
+        "student": {
+            "label": "Student",
+            "keywords": "studium škola univerzita vysoká škola doktorát diplomka výzkum učení"
+        }
+    },
+    "promises": {
+        "briefMeEveryMorning": "Ranní přehled každý den",
+        "chaseMyUnpaidInvoices": "Upomínat nezaplacené faktury",
+        "keepMyProjectsOnTrack": "Udržet projekty v běhu",
+        "closeMyBooksEveryMonth": "Uzavírat účetnictví každý měsíc",
+        "findMyNextHire": "Najít další posilu",
+        "findOwnersAboutToSell": "Najít majitele, kteří chtějí prodat",
+        "runYourRentalsWithoutTheChasing": "Pronájmy bez upomínání",
+        "knowIfADealIsWorthIt": "Vědět, jestli se obchod vyplatí",
+        "findYourNextClients": "Najít další klienty",
+        "getFoundOnGoogle": "Být k nalezení na Google",
+        "deliverClientProjectsOnTime": "Dodávat projekty klientům včas",
+        "bookMoreDemos": "Domluvit víc ukázek",
+        "saveAccountsBeforeTheyChurn": "Zachránit zákazníky před odchodem",
+        "makeTheNextLaunchLand": "Aby další launch zabral",
+        "bookMoreMeetings": "Domluvit víc schůzek",
+        "seeThePipelineBeforeYourMondayCall": "Vidět pipeline před pondělním hovorem",
+        "walkIntoEveryMeetingPrepared": "Jít na každou schůzku s přípravou",
+        "knowWhatYourStoreDidThisWeek": "Vědět, co tvůj obchod tento týden udělal",
+        "winBackTheAbandonedCarts": "Vrátit opuštěné košíky",
+        "getTheOrdersOutTheDoor": "Dostat objednávky ven",
+        "postEverywhereWithoutDoingItTwice": "Zveřejňovat všude bez dvojí práce",
+        "neverRunOutOfContentIdeas": "Nikdy bez nápadů na obsah",
+        "turnOneIdeaIntoAFinishedArticle": "Z jednoho nápadu hotový článek",
+        "reviewContractsBeforeYouSign": "Zkontrolovat smlouvy před podpisem",
+        "stayAuditReady": "Audit kdykoli bez stresu",
+        "buildACaseFileFromAClientMatter": "Sestavit spis z klientské záležitosti",
+        "findAndScreenYourNextHires": "Najít a prověřit nové posily",
+        "onboardEveryNewHireProperly": "Pořádně zaučit každého nováčka",
+        "runPayrollWithoutTheErrors": "Mzdy bez chyb",
+        "keepMyCourseworkOnTrack": "Zvládat studium včas"
+    },
+    "team": {
+        "title": "Pozvi svůj tým",
+        "description": "Tvoji kolegové pracují pro celý tým.",
+        "label": "E-mail člena týmu",
+        "placeholder": "jmeno@firma.cz",
+        "invite": "Pozvat",
+        "invited": "Pozváno",
+        "link": "Zvací odkaz",
+        "copy": "Kopírovat",
+        "copied": "Zkopírováno",
+        "skip": "Zatím přeskočit",
+        "panel": {
+            "title": "Jeden tým pro všechny.",
+            "line": "Všichni, koho pozveš, pracují se stejnými kolegy, vidí, co udělali, a můžou jim předávat práci. Celý tým pozveš zdarma.",
+            "shared": "Každý kolega pracuje pro celý tým",
+            "more": "{count, plural, one {+# další} few {+# další} many {+# dalšího} other {+# dalších}}"
+        }
+    },
+    "view": {
+        "title": "Jak chceš vidět svůj tým?",
+        "description": "Vyber jedno, přepneš kdykoli.",
+        "popular": "Nejoblíbenější",
+        "options": {
+            "simple": {
+                "line": "Kolegové v seznamu, chat vedle."
+            },
+            "board": {
+                "line": "Tvůj tým na 3D nástěnce, Box pro každý tým nebo klienta."
+            }
+        },
+        "perks": {
+            "messaging": "Jako v chatovací aplikaci",
+            "smallScreen": "Skvělé na malé obrazovce",
+            "glance": "Všichni na první pohled",
+            "live": "Sleduj je živě při práci"
+        },
+        "continue": {
+            "simple": "Pokračovat s klasickým",
+            "board": "Pokračovat s nástěnkou"
+        },
+        "hint": "Přepneš kdykoli v nabídce pracovního prostoru.",
+        "panel": {
+            "simple": {
+                "title": "Mluv se svým týmem.",
+                "line": "Kolegové v seznamu a chat vedle, jako v chatovacích aplikacích, které už používáš."
+            },
+            "board": {
+                "title": "Sleduj, jak pracují.",
+                "line": "Tvoji kolegové žijí v Boxes, jeden pro každý tým nebo klienta, a tvoji spolupracovníci pracují vedle nich. Při práci svítí a když tě potřebují, zvednou ruku."
+            },
+            "app": {
+                "growth": "Růst",
+                "backOffice": "Back office",
+                "triage": "Třídění pošty",
+                "report": "Týdenní report",
+                "now": "teď",
+                "lines": {
+                    "nova": "Ty: Pošli ty dva.",
+                    "atlas": "Dnes ráno kvalifikováno 14 leadů",
+                    "iris": "Koncept na čtvrtek je hotový",
+                    "pico": "Urguje fakturu č. 2214"
+                },
+                "messages": {
+                    "first": "Prošel jsem 34 e-mailů, které přišly přes noc. Devět z nich odpovídá na vlákno o cenách, takže jsem připravil odpovědi a nechal ti je v konceptech.",
+                    "second": "Pošli ty dva od Acme, zbytek podrž.",
+                    "third": "Odesláno. Sedm dalších na tebe čeká v Gmail a další kolo spustím v 9:00.",
+                    "fourth": "Můžeš urgovat i ty dvě nabídky z minulého týdne?",
+                    "fifth": "Hotovo a jedna odpověď už přišla. Dal jsem ji ve schránce nahoru, a pokud druhý bude dál mlčet, ozvu se mu ve čtvrtek."
+                },
+                "foreman": "Vede s tebou pracovní prostor",
+                "workspace": "Acme"
+            }
+        }
+    },
+    "trial": {
+        "proof": {
+            "title": "Přidej se k {count} týmům, které najaly své kolegy",
+            "line": "Začaly stejně: pár dní zkušebního období a jejich kolegové pak pracovali dál."
+        }
+    },
+    "engine": {
+        "title": "Připravuje se tvůj pracovní prostor",
+        "milestones": {
+            "trial": "Potvrzujeme zkušební období…",
+            "machine": "Rezervujeme tvůj stroj…",
+            "engine": "Budíme Chief of Staff…"
+        },
+        "ready": "Pojďme spolu postavit tvůj tým.",
+        "greeting": "Ahoj, jsem tvůj Chief of Staff",
+        "greetingNamed": "Ahoj {name}, jsem tvůj Chief of Staff",
+        "failed": "Stroji to trvá déle než obvykle.",
+        "retry": "Zkusit znovu",
+        "enterAnyway": "Přesto vstoupit",
+        "enter": "Jdeme na to",
+        "wait": "Chvilku"
+    },
+    "showcase": {
+        "connect": {
+            "tab": "Tvůj tarif AI",
+            "title": "Připoj své předplatné AI.",
+            "line": "Tvoji kolegové běží na tarifu Claude, ChatGPT, SuperGrok, Google AI nebo OpenCode, který už platíš. Raději platíš za tokeny? Přidej klíč Anthropic, OpenAI, Google nebo OpenRouter, nebo model, který hostuješ na vlastním serveru."
+        },
+        "create": {
+            "tab": "Kolegové",
+            "title": "Vytvoř si kolegy.",
+            "line": "Připoj je k jakékoli aplikaci, kterou používáš: Gmail, Slack, Notion, HubSpot a 200 dalších v katalogu, i k jinému nástroji s API nebo serverem MCP, klidně takovému, který nikdo neuvádí.",
+            "job": "Odpovídej na e-maily od zákazníků v Gmail {when} a posílej shrnutí do Slack",
+            "when": "každý všední den v 8",
+            "schedule": "Každý všední den v 8:00"
+        },
+        "task": {
+            "tab": "Libovolný úkol",
+            "title": "Zadej jim jakýkoli úkol.",
+            "line": "Řekni to jednou větou. Jednorázově, nebo každé pondělí v devět.",
+            "conversation": "CFO, Dubaj",
+            "placeholder": "Zeptej se, {name} odpoví…",
+            "ask": "Najdi 30 finančních ředitelů v logistických firmách v Dubaji a přidej je do HubSpot.",
+            "answer": "Našel jsem 30 CFO a přidal je do HubSpot. Každému mám v Gmail koncept e-mailu.",
+            "added": "V HubSpot",
+            "columns": {
+                "name": "Jméno",
+                "company": "Firma",
+                "title": "Pozice",
+                "status": "Stav"
+            }
+        },
+        "done": {
+            "tab": "Hotovo",
+            "title": "Práce bude hotová.",
+            "line": "Pracují v noci, o víkendech i se zavřeným notebookem.",
+            "routine": "Ranní pošta",
+            "instructions": "Přečti nepřečtené e-maily, připrav odpovědi, označ, co potřebuje mě, a pošli shrnutí do Slack.",
+            "answer": "Hotovo ještě před budíkem: 34 přečtených e-mailů, 9 připravených odpovědí, 1 pro tebe. Shrnutí je v Slack.",
+            "draftReady": "Koncept připraven",
+            "needsYou": "Čeká na tebe",
+            "columns": {
+                "from": "Od",
+                "subject": "Předmět",
+                "status": "Stav"
+            },
+            "subjects": {
+                "invoice": "Faktura č. 2214",
+                "renewal": "Cena za prodloužení",
+                "delivery": "Doručení do Lyonu",
+                "call": "Úvodní hovor"
+            }
+        }
+    },
+    "trust": {
+        "users": "<b>{count}+ uživatelů</b> svěřuje své podnikání aplikaci {brand}"
+    },
+    "tools": {
+        "title": "Které nástroje používáš?",
+        "optional": "Nepovinné, odškrtni, co nepoužíváš"
+    }
+}

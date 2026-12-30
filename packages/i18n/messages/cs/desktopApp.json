@@ -1,0 +1,147 @@
+{
+    "menu": {
+        "app": {
+            "about": "O aplikaci {name}",
+            "hide": "Skrýt {name}",
+            "hideOthers": "Skrýt ostatní",
+            "showAll": "Zobrazit vše",
+            "quit": "Ukončit {name}",
+            "checkForUpdates": "Zkontrolovat aktualizace…",
+            "settings": "Nastavení…",
+            "changeServer": "Změnit server…"
+        },
+        "file": {
+            "title": "Soubor",
+            "closeWindow": "Zavřít okno",
+            "newWindow": "Nové okno"
+        },
+        "edit": {
+            "title": "Úpravy",
+            "undo": "Vrátit zpět",
+            "redo": "Opakovat",
+            "cut": "Vyjmout",
+            "copy": "Kopírovat",
+            "paste": "Vložit",
+            "pasteAndMatchStyle": "Vložit a přizpůsobit styl",
+            "delete": "Smazat",
+            "selectAll": "Vybrat vše",
+            "find": "Najít…"
+        },
+        "view": {
+            "title": "Zobrazení",
+            "reload": "Načíst znovu",
+            "forceReload": "Vynutit nové načtení",
+            "toggleDevTools": "Zobrazit nástroje pro vývojáře",
+            "actualSize": "Skutečná velikost",
+            "zoomIn": "Přiblížit",
+            "zoomOut": "Oddálit",
+            "toggleFullScreen": "Celá obrazovka"
+        },
+        "window": {
+            "title": "Okno",
+            "minimize": "Minimalizovat",
+            "zoom": "Zvětšit",
+            "front": "Přenést vše do popředí"
+        },
+        "help": {
+            "title": "Nápověda",
+            "docs": "Dokumentace"
+        }
+    },
+    "offline": {
+        "title": "Nelze se spojit s {brand}",
+        "body": "Zkontroluj připojení. Aplikace se k {host} připojí znovu sama.",
+        "unavailable": "{host} teď neodpovídá. Aplikace to zkusí znovu sama.",
+        "retry": "Zkusit znovu"
+    },
+    "incompatible": {
+        "title": "Aktualizuj {brand}",
+        "body": "Tato verze aplikace je pro {host} příliš stará.",
+        "download": "Stáhnout nejnovější verzi",
+        "downloading": "Stahování aktualizace… {percent} %",
+        "restart": "Restartovat a aktualizovat"
+    },
+    "unload": {
+        "message": "Opustit tuto stránku?",
+        "detail": "Některý kolega ještě pracuje nebo v souboru jsou neuložené změny.",
+        "leave": "Opustit",
+        "stay": "Zůstat"
+    },
+    "find": {
+        "placeholder": "Najít na stránce",
+        "matches": "{active} z {total}",
+        "noMatches": "Žádné výsledky",
+        "previous": "Předchozí výskyt",
+        "next": "Další výskyt",
+        "close": "Zavřít"
+    },
+    "server": {
+        "title": "Připoj se ke svému serveru",
+        "description": "Zadej adresu serveru Rerun, který používáš.",
+        "label": "Adresa serveru",
+        "connect": "Připojit",
+        "invalid": "Zadej adresu jako rerun.example.com.",
+        "unreachable": "Na této adrese nic neodpovědělo.",
+        "notRerun": "Na této adrese není server Rerun.",
+        "tooOld": "Tento server potřebuje aplikaci verze {version} nebo novější.",
+        "insecure": "Tato adresa není šifrovaná. Použij https://, pokud server neběží na tomto počítači.",
+        "useRerunCloud": "Použít Rerun Cloud",
+        "cancel": "Zrušit"
+    },
+    "updates": {
+        "upToDate": "Máš nejnovější verzi",
+        "upToDateDetail": "{brand} {version} je nejnovější verze.",
+        "failed": "Aktualizace se nepodařilo zkontrolovat",
+        "readyToInstall": "{brand} {version} čeká na instalaci",
+        "readyDetail": "Aplikace se restartuje a aktualizaci dokončí.",
+        "restartNow": "Restartovat teď",
+        "later": "Později"
+    },
+    "tray": {
+        "open": "Otevřít {name}",
+        "waiting": "{count, plural, one {# čeká na tebe} few {# čekají na tebe} many {# čeká na tebe} other {# čeká na tebe}}",
+        "openAtLogin": "Spouštět po přihlášení",
+        "stillRunning": "{name} tady dál běží. Ukončíš ho přes tuto ikonu.",
+        "quickAsk": "Rychlý dotaz",
+        "quickAskVoice": "Rychlý dotaz hlasem",
+        "notchIsland": "Ostrůvek ve výřezu"
+    },
+    "context": {
+        "addToDictionary": "Přidat do slovníku",
+        "openLink": "Otevřít odkaz v prohlížeči",
+        "copyLink": "Kopírovat odkaz",
+        "copyImage": "Kopírovat obrázek",
+        "saveImage": "Uložit obrázek"
+    },
+    "computer": {
+        "defaultName": "Můj počítač",
+        "chooseFolder": "Vyber složku, ve které budou kolegové pracovat",
+        "trayOnline": "Tento počítač: online",
+        "trayOffline": "Tento počítač: offline",
+        "trayPaused": "Tento počítač: pozastaveno",
+        "trayJobs": "{count, plural, one {Tento počítač: běží # úloha} few {Tento počítač: běží # úlohy} many {Tento počítač: běží # úlohy} other {Tento počítač: běží # úloh}}",
+        "stopScreen": "Zastavit ovládání obrazovky",
+        "pause": "Pozastavit kolegy na tomto počítači",
+        "resume": "Obnovit kolegy na tomto počítači",
+        "quitWithJobs": "{count, plural, one {Na tomto počítači běží úloha kolegy} few {Na tomto počítači běží # úlohy kolegů} many {Na tomto počítači běží # úlohy kolegů} other {Na tomto počítači běží # úloh kolegů}}",
+        "quitWithJobsDetail": "Ukončením {brand} ji zastavíš. Když chceš, aby běžela dál, jen zavři okno.",
+        "quitAnyway": "Přesto ukončit",
+        "keepRunning": "Nechat běžet"
+    },
+    "screen": {
+        "using": "<name>{coworker}</name> používá {app}",
+        "stop": "Zastavit",
+        "takenBack": "Ovládání je zpět u tebe · {coworker} přestal",
+        "done": "{coworker} má hotovo · obrazovka je tvoje",
+        "hint": "Pohni myší nebo stiskni <keys></keys> a ovládání se vrátí k tobě"
+    },
+    "dock": {
+        "collapse": "Sbalit",
+        "expand": "Rozbalit",
+        "moveLeft": "Přesunout k levému okraji",
+        "moveRight": "Přesunout k pravému okraji",
+        "hide": "Skrýt dock",
+        "hideCoworker": "Skrýt {name} z docku",
+        "showInDock": "Zobrazit v docku"
+    }
+}

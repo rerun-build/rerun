@@ -1,0 +1,697 @@
+{
+    "sources": {
+        "kinds": {
+            "included": "V ceně",
+            "plan": "Tarif",
+            "key": "Klíč API"
+        },
+        "pitch": {
+            "claude": {
+                "title": "Claude Pro nebo Max",
+                "hint": "Přihlas se svým účtem Claude"
+            },
+            "codex": {
+                "title": "ChatGPT Plus nebo Pro",
+                "hint": "Přihlas se svým účtem ChatGPT"
+            },
+            "anthropic": {
+                "title": "Anthropic",
+                "hint": "Modely Claude, účtované po tokenech"
+            },
+            "openai": {
+                "title": "OpenAI",
+                "hint": "Modely GPT, účtované po tokenech"
+            },
+            "google": {
+                "title": "Google",
+                "hint": "Modely Gemini, účtované po tokenech"
+            },
+            "openrouter": {
+                "title": "OpenRouter",
+                "hint": "Všechny modely pod jedním klíčem"
+            },
+            "opencode": {
+                "title": "OpenCode Go nebo Console",
+                "hint": "Vlož svůj klíč OpenCode"
+            },
+            "custom": {
+                "title": "Vlastní endpoint",
+                "hint": "Ollama, LM Studio, vLLM nebo jiný server kompatibilní s OpenAI"
+            },
+            "grok": {
+                "title": "SuperGrok",
+                "hint": "Přihlas se svým účtem xAI"
+            },
+            "antigravity": {
+                "title": "Google AI Pro nebo Ultra",
+                "hint": "Přihlas se svým účtem Google"
+            },
+            "azure": {
+                "title": "Microsoft Azure",
+                "hint": "Firemní rozpočet Azure"
+            },
+            "microsoft": {
+                "title": "Microsoft 365 Copilot",
+                "hint": "Přihlas se pracovním účtem"
+            },
+            "kimi": {
+                "title": "Kimi Code",
+                "hint": "Přihlas se svým účtem Kimi"
+            }
+        },
+        "summary": "{kind} · {count, plural, one {# model} few {# modely} many {# modelu} other {# modelů}}",
+        "summaryWindow": "{name} {percent}",
+        "creditPaused": "Kredity {brand} jsou pozastavené",
+        "creditNotIncluded": "Není v tvém tarifu",
+        "creditUsed": "Využito {percent} % kreditů za tento měsíc",
+        "creditUsedUpOn": "Měsíční kredity vyčerpány, zpět {date}",
+        "creditUsedUpNextMonth": "Měsíční kredity vyčerpány, zpět příští měsíc",
+        "creditBackOn": "{date}",
+        "creditBackNextMonth": "příští měsíc",
+        "windows": {
+            "session": "Relace",
+            "fiveHour": "5 hodin",
+            "groupFiveHour": "{label}, 5 hodin",
+            "weekly": "Týdně",
+            "monthly": "Měsíčně",
+            "modelWeekly": "{label} týdně",
+            "modelWeeklyUnnamed": "Model týdně",
+            "monthlyCredit": "Měsíční kredit",
+            "credit": "Kredity"
+        },
+        "windowResets": "obnoví se {when}",
+        "tiers": {
+            "fast": "Rychlý a levný",
+            "smart": "Nejchytřejší"
+        },
+        "opencodePlan": {
+            "go": "V ceně Go",
+            "console": "Kredity Console",
+            "free": "Zdarma"
+        },
+        "unavailable": {
+            "opencodeRetired": "OpenCode ho už nenabízí",
+            "codexOutdated": "Na tomto stroji je zastaralé Codex CLI",
+            "notInChatgptPlan": "Není v tvém tarifu ChatGPT",
+            "notInGrokPlan": "Není v tvém tarifu Grok",
+            "notInGooglePlan": "Není v tvém tarifu Google AI",
+            "azureNoQuota": "Tvoje předplatné Azure nemá kvótu",
+            "notInCopilotLicense": "Není v tvé licenci Copilot",
+            "notInKimiPlan": "Není v tvém tarifu Kimi Code"
+        },
+        "pricePerMillion": "{input} vstup · {output} výstup /M",
+        "guide": {
+            "anthropic": {
+                "title": "Jak získat klíč Anthropic",
+                "step1": "Otevři [Anthropic Console](https://console.anthropic.com/settings/keys) a přihlas se.",
+                "step2": "Klikni na **Create Key** a pojmenuj ho, třeba „{brand}“.",
+                "step3": "Zkopíruj klíč (začíná na `sk-ant-`) a vlož ho nahoře. Zobrazí se jen jednou."
+            },
+            "openai": {
+                "title": "Jak získat klíč OpenAI",
+                "step1": "Otevři [OpenAI API keys](https://platform.openai.com/api-keys) a přihlas se.",
+                "step2": "Klikni na **Create new secret key** a pojmenuj ho, třeba „{brand}“.",
+                "step3": "Zkopíruj klíč (začíná na `sk-`) a vlož ho nahoře. Zobrazí se jen jednou."
+            },
+            "google": {
+                "title": "Jak získat klíč Google",
+                "step1": "Otevři [Google AI Studio](https://aistudio.google.com/apikey) a přihlas se účtem Google.",
+                "step2": "Klikni na **Create API key** a vyber projekt Google Cloud.",
+                "step3": "Zkopíruj klíč a vlož ho nahoře."
+            },
+            "openrouter": {
+                "title": "Jak získat klíč OpenRouter",
+                "step1": "Otevři [OpenRouter keys](https://openrouter.ai/keys) a přihlas se.",
+                "step2": "Klikni na **Create API Key**, a pokud máš prázdný zůstatek, přidej kredity.",
+                "step3": "Zkopíruj klíč (začíná na `sk-or-`) a vlož ho nahoře. Zobrazí se jen jednou."
+            },
+            "opencode": {
+                "title": "Jak získat klíč OpenCode",
+                "step1": "Otevři [OpenCode](https://opencode.ai/auth) a přihlas se.",
+                "step2": "Předplať si **OpenCode Go**, nebo přidej kredity pro modely Console.",
+                "step3": "Vytvoř klíč API, zkopíruj ho (začíná na `oc_sk_`) a vlož ho nahoře."
+            }
+        },
+        "creditManagedUsed": "Využito {percent} % kreditů",
+        "creditManagedUsedUp": "Kredity vyčerpány",
+        "creditBackManaged": "po přidání dalších"
+    },
+    "noPlan": {
+        "trialText": "Spusť bezplatné zkušební období a připoj svůj tarif Claude, ChatGPT nebo klíč API.",
+        "subscribeText": "Předplať si a připoj svůj tarif Claude, ChatGPT nebo klíč API.",
+        "startTrial": "Vyzkoušet zdarma",
+        "subscribe": "Předplatit"
+    },
+    "baseUrl": {
+        "label": "Vlastní základní URL",
+        "helper": "Posílej požadavky na vlastní router kompatibilní s OpenRouter",
+        "inputLabel": "Základní URL OpenRouter"
+    },
+    "openaiBaseUrl": {
+        "label": "Regionální endpoint",
+        "helper": "Pro projekt s uložením dat v regionu, například evropský eu.api.openai.com",
+        "inputLabel": "Základní URL OpenAI"
+    },
+    "planLimits": {
+        "title": "Využití tarifu",
+        "empty": "Využití se tu ukáže po dalším běhu na tomto tarifu.",
+        "updatedJustNow": "Právě aktualizováno",
+        "updatedAgo": "Aktualizováno před {age}",
+        "used": "Využito {percent}",
+        "usedWithReset": "Využito {percent}, {reset}",
+        "resetsToday": "obnoví se v {time}",
+        "resetsOn": "obnoví se: {day} v {time}"
+    },
+    "meter": {
+        "planLimit": "Využitý limit: {name}",
+        "monthlyCredits": "Využité měsíční kredity"
+    },
+    "status": {
+        "paused": "Pozastaveno",
+        "notIncluded": "Není v ceně",
+        "creditsUsedUp": "Kredity vyčerpány",
+        "signInAgain": "Přihlas se znovu",
+        "keyRejected": "Klíč odmítnut",
+        "keyMissing": "Chybí klíč",
+        "ready": "Připraveno"
+    },
+    "subtitle": {
+        "included": "V ceně tvého tarifu",
+        "notIncluded": "Není v tvém tarifu",
+        "apiKey": "Klíč API {provider}"
+    },
+    "key": {
+        "label": "Klíč API",
+        "placeholder": "Vlož svůj klíč"
+    },
+    "name": {
+        "label": "Název",
+        "helper": "Ukazuje se ve výběru modelu u každého kolegy"
+    },
+    "becomesDefault": "Stane se výchozím pro pracovní prostor: poběží na něm každý kolega bez vlastního modelu.",
+    "connecting": "Připojování…",
+    "errors": {
+        "nameRequired": "Pojmenuj toto připojení",
+        "createFailed": "Připojení se nepodařilo vytvořit",
+        "renameFailed": "Připojení se nepodařilo přejmenovat",
+        "saveFailed": "Uložení selhalo",
+        "startFailed": "Připojení se nepodařilo spustit",
+        "saveTokenFailed": "Token se nepodařilo uložit",
+        "saveConnectionFailed": "Připojení se nepodařilo uložit",
+        "codeExpired": "Platnost kódu vypršela, začni znovu",
+        "deleteFailed": "Připojení se nepodařilo smazat",
+        "defaultFailed": "Výchozí model se nepodařilo změnit",
+        "backupsFailed": "Záložní modely se nepodařilo uložit",
+        "routesFailed": "Trasy se nepodařilo uložit",
+        "smartRoutingForAllFailed": "Kolegy se nepodařilo přepnout na Chytré směrování"
+    },
+    "addProvider": {
+        "addKey": "Přidat klíč"
+    },
+    "remove": {
+        "button": "Odebrat {name}",
+        "confirmTitle": "Odebrat {name}?",
+        "confirm": "Odebrat",
+        "removed": "{name}: odebráno",
+        "checking": "Zjišťuje se, co na něm ještě běží…",
+        "fallBack": {
+            "agents": "{agents}: přechod na výchozí model pracovního prostoru.",
+            "automations": "{count, plural, one {# automatizace přejde} few {# automatizace přejdou} many {# automatizace přejde} other {# automatizací přejde}} na výchozí model pracovního prostoru.",
+            "both": "{agents} a {count, plural, one {# automatizace} few {# automatizace} many {# automatizace} other {# automatizací}}: přechod na výchozí model pracovního prostoru."
+        },
+        "holdsDefault": "Drží výchozí model pracovního prostoru, který se zruší: každý kolega bez vlastního modelu přejde na {brand}.",
+        "nothingRuns": "Přihlašovací údaje se z Box odstraní. Nic na nich neběží.",
+        "released": {
+            "agents": "{agents}: teď na výchozím modelu pracovního prostoru.",
+            "automations": "{count, plural, one {# automatizace} few {# automatizace} many {# automatizace} other {# automatizací}} teď běží na výchozím modelu pracovního prostoru.",
+            "both": "{agents} a {count, plural, one {# automatizace} few {# automatizace} many {# automatizace} other {# automatizací}}: teď na výchozím modelu pracovního prostoru."
+        },
+        "defaultCleared": "Výchozí model pracovního prostoru byl zrušen."
+    },
+    "customModels": {
+        "remove": "Odebrat",
+        "add": "Přidat",
+        "addCustom": "Přidat vlastní model",
+        "openrouterHint": "Přidej libovolné ID modelu z OpenRouter (např. <mono>x-ai/grok-4</mono>).",
+        "serverHint": "Přidej model, který server poskytuje, ale neuvádí (např. <mono>llama3.3:70b</mono>).",
+        "idPlaceholder": "ID modelu"
+    },
+    "models": {
+        "title": "Modely",
+        "defaultModel": "Výchozí model",
+        "turnOff": "Vypnout {model}",
+        "turnOn": "Zapnout {model}",
+        "lockDefault": "Toto je výchozí model. Nejdřív vyber jiný.",
+        "lockLast": "Kolegové potřebují z tohoto zdroje aspoň jeden model.",
+        "lockCustom": "Vlastní model. Odebereš ho níže.",
+        "availableEmpty": "Přetáhni sem model, ať ho můžou kolegové používat.",
+        "hidden": "Vypnuté",
+        "hiddenEmpty": "Přetáhni sem model, ať ho kolegové nepoužívají.",
+        "picker": {
+            "title": "Ve výběru modelu",
+            "hint": "Kolegové je vidí v tomto pořadí."
+        },
+        "hiddenHint": "Tyto kolegové vybrat nemůžou."
+    },
+    "opencode": {
+        "goTitle": "V ceně OpenCode Go",
+        "goHint": "Platí se z tarifu Go. Modely zdarma jsou vypnuté, dokud je nezapneš.",
+        "consoleTitle": "Console, placené z tvých kreditů",
+        "consoleHint": "Účtované po tokenech, vypnuté, dokud některý nezapneš.",
+        "included": "V ceně",
+        "credits": "Kredity",
+        "free": "Zdarma",
+        "new": "Nový",
+        "noVision": "Bez obrázků",
+        "search": "Hledat modely",
+        "emptySection": "OpenCode tu teď neuvádí žádný model.",
+        "noMatch": "Žádný model neodpovídá „{query}“."
+    },
+    "detail": {
+        "readOnly": "{reason}.",
+        "keyReplaced": "Klíč vyměněn",
+        "signedInAgain": "Znovu přihlášeno",
+        "creditsTitle": "Kredity za tento měsíc",
+        "topUp": "Dobít",
+        "creditsUsedUpOn": "Kolegové na {brand} jsou pozastavení, dokud se {date} neobnoví kredity. Dobij je, nebo vyber jiný výchozí model, ať můžou pracovat dál.",
+        "creditsUsedUpNextMonth": "Kolegové na {brand} jsou pozastavení, dokud se příští měsíc neobnoví kredity. Dobij je, nebo vyber jiný výchozí model, ať můžou pracovat dál.",
+        "creditsIncluded": "V ceně tvého tarifu {brand}. Bez klíče, bez nastavování.",
+        "creditsNotIncluded": "Tvůj tarif neobsahuje žádné kredity {brand}. Přidej tarif nebo klíč API a nastav ho jako výchozí, ať tvoji kolegové pracují dál, nebo si dobij kredity {brand}.",
+        "signInRejected": "Toto přihlášení bylo odmítnuto. Kolegové, kteří ho používají, stojí, dokud se nepřihlásíš znovu.",
+        "signInExpired": "Platnost tohoto přihlášení vypršela. Kolegové, kteří ho používají, stojí, dokud se nepřihlásíš znovu.",
+        "reconnected": "Tvoji kolegové zase běží",
+        "keyRejected": "Tento klíč byl odmítnut. Kolegové, kteří ho používají, stojí, dokud nevložíš nový.",
+        "keyMissing": "Není uložený žádný klíč. Kolegové, kteří ho používají, stojí, dokud nějaký nevložíš."
+    },
+    "panel": {
+        "adminOnly": "Poskytovatele AI může měnit jen správce",
+        "groups": {
+            "default": "Výchozí model",
+            "routes": "Trasy",
+            "backups": "Zálohy",
+            "lastResort": "Poslední možnost"
+        },
+        "default": {
+            "via": "Přes {source}. Běží na něm kolegové bez vlastního modelu.",
+            "pausedPick": "Kredity {brand} jsou pozastavené, takže stojí i kolegové bez vlastního modelu. Vyber jiný model, ať pracují dál.",
+            "pausedAdd": "Kredity {brand} jsou pozastavené, takže stojí i kolegové bez vlastního modelu. Přidej tarif nebo klíč API, ať pracují dál.",
+            "notIncludedPick": "Tvůj tarif neobsahuje žádné kredity {brand}, takže kolegové bez vlastního modelu nemůžou běžet. Vyber jiný model, ať pracují dál.",
+            "notIncludedAdd": "Tvůj tarif neobsahuje žádné kredity {brand}, takže kolegové bez vlastního modelu nemůžou běžet. Přidej tarif nebo klíč API, ať pracují dál.",
+            "usedUpOnPick": "Kredity {brand} jsou vyčerpané, dokud se {date} neobnoví, takže kolegové bez vlastního modelu stojí. Vyber jiný model, ať pracují dál.",
+            "usedUpOnAdd": "Kredity {brand} jsou vyčerpané, dokud se {date} neobnoví, takže kolegové bez vlastního modelu stojí. Přidej tarif nebo klíč API, ať pracují dál.",
+            "usedUpNextMonthPick": "Kredity {brand} jsou vyčerpané, dokud se příští měsíc neobnoví, takže kolegové bez vlastního modelu stojí. Vyber jiný model, ať pracují dál.",
+            "usedUpNextMonthAdd": "Kredity {brand} jsou vyčerpané, dokud se příští měsíc neobnoví, takže kolegové bez vlastního modelu stojí. Přidej tarif nebo klíč API, ať pracují dál.",
+            "stopped": "Kolegové bez vlastního modelu stojí. Oprav {source}, nebo vyber jiný model.",
+            "noOtherModel": "Žádný jiný model není připravený. Nejdřív přidej tarif nebo klíč API.",
+            "change": "Změnit",
+            "noAiPick": "Kolegové bez vlastního modelu nemůžou běžet. Vyber jiný model, ať pracují dál.",
+            "noAiAdd": "Kolegové bez vlastního modelu nemůžou běžet. Přidej tarif nebo klíč API, ať pracují dál."
+        },
+        "routes": {
+            "auto": "Chytré směrování",
+            "otherwise": "Cokoli jiného",
+            "followsDefault": "Výchozí model ({model})",
+            "add": "Přidat trasu",
+            "full": "Maximální počet tras: {max}",
+            "notReady": "{source} není připraveno: tato trasa běží na výchozím modelu",
+            "remove": "Smazat trasu",
+            "done": "Hotovo",
+            "removeExample": "Odebrat „{example}“",
+            "pickTemplate": "Jaký druh úkolu?",
+            "custom": {
+                "name": "Vlastní trasa",
+                "description": "Popiš vlastní druh úkolu"
+            },
+            "templates": {
+                "quick": {
+                    "name": "Rychlé otázky",
+                    "description": "se ptá na krátký fakt, definici nebo něco rychle dohledat",
+                    "example1": "Kolik je hodin v Tokiu?",
+                    "example2": "Co znamená EBITDA?"
+                },
+                "rewrite": {
+                    "name": "Úpravy a překlady",
+                    "description": "žádá o přepsání, zkrácení, korekturu, překlad nebo formátování textu, který obsahuje",
+                    "example1": "Zkrať tento e-mail",
+                    "example2": "Přelož to do španělštiny"
+                },
+                "summaries": {
+                    "name": "Shrnutí",
+                    "description": "žádá o shrnutí e-mailu, dokumentu, webové stránky nebo vlákna",
+                    "example1": "Shrň toto vlákno",
+                    "example2": "Co se píše v tomto PDF?"
+                },
+                "digests": {
+                    "name": "Pravidelné přehledy",
+                    "description": "chce pravidelný přehled nebo hlášení o stavu, jako to dělá rutina",
+                    "example1": "Denní shrnutí nových leadů",
+                    "example2": "Týdenní stav otevřených ticketů"
+                },
+                "inbox": {
+                    "name": "Třídění pošty",
+                    "description": "žádá o roztřídění, označení štítky nebo archivaci příchozích e-mailů či zpráv, aniž by se někomu psalo",
+                    "example1": "Roztřiď moje nepřečtené e-maily",
+                    "example2": "Archivuj newslettery"
+                },
+                "code": {
+                    "name": "Kód",
+                    "description": "žádá o napsání, kontrolu nebo ladění kódu či skriptu",
+                    "example1": "Oprav selhávající test v tomto repozitáři",
+                    "example2": "Napiš skript, který přejmenuje tyto soubory"
+                },
+                "planning": {
+                    "name": "Plánování a strategie",
+                    "description": "chce plán, strategii nebo rozhodnutí, které zvažuje možnosti",
+                    "example1": "Naplánuj spuštění naší nové nabídky",
+                    "example2": "Máme zdražit?"
+                },
+                "analysis": {
+                    "name": "Hloubková analýza",
+                    "description": "žádá o analýzu dat, čísel nebo dokumentů v několika krocích a vyvození závěrů",
+                    "example1": "Proč minulý měsíc klesly prodeje?",
+                    "example2": "Porovnej tyto tři smlouvy"
+                },
+                "clients": {
+                    "name": "Zprávy klientům",
+                    "description": "žádá o text, který bude číst klient nebo zájemce",
+                    "example1": "Odpověz na stížnost tohoto klienta",
+                    "example2": "Napiš nabídku pro tohoto zájemce"
+                }
+            },
+            "whenPlaceholder": "se ptá na něco krátkého, chce něco dohledat nebo shrnout",
+            "thenRun": "Spustit na",
+            "exampleAdd": "Příklad",
+            "examplesFull": "Maximální počet příkladů: {max}",
+            "name": "Název trasy",
+            "when": "Když první zpráva…",
+            "toggle": "Automatické směrování",
+            "autoLead": "Pošle každý chat na správný model",
+            "forAll": "Použít pro všechny kolegy",
+            "forAllNoRoute": "Nejdřív přidej trasu",
+            "forAllTitle": "Chytré směrování pro všechny kolegy?",
+            "forAllDescription": "Každý si svůj model nechá jako zálohu.",
+            "forAllConfirm": "Použít pro všechny",
+            "forAllDone": "{count, plural, one {# kolega má teď Chytré směrování} few {# kolegové mají teď Chytré směrování} many {# kolegy má teď Chytré směrování} other {# kolegů má teď Chytré směrování}}",
+            "forAllAlready": "Všichni kolegové už mají Chytré směrování",
+            "forAllFailed": "{count, plural, one {# kolega zůstal bez Chytrého směrování} few {# kolegové zůstali bez Chytrého směrování} many {# kolegy zůstalo bez Chytrého směrování} other {# kolegů zůstalo bez Chytrého směrování}}: {names}",
+            "groupLight": "Lehčí · {model}",
+            "groupStrong": "Silnější · {model}"
+        },
+        "backups": {
+            "add": "Přidat zálohu",
+            "addHint": "Zaskočí, když tarifu dojde limit nebo se odhlásí",
+            "rank": "{rank, selectordinal, other {#.}} · přes {source}",
+            "rankNotReady": "{rank, selectordinal, one {#.} two {#.} few {#.} other {#.}} · {source}: není připraveno, přeskočeno",
+            "moveUp": "{model} nahoru",
+            "moveDown": "{model} dolů",
+            "remove": "Odebrat model {model}",
+            "full": "Nejvýš {max} záloh",
+            "noneLeft": "Žádný další model není připravený. Nejdřív přidej tarif nebo klíč API.",
+            "credit": {
+                "title": "Kredit {brand} jako poslední možnost",
+                "description": "Jen když nemůže odpovědět žádný tarif"
+            }
+        },
+        "addSubscription": "Přidat předplatné",
+        "addApiKey": "Přidat klíč API",
+        "sections": {
+            "models": {
+                "label": "Směrování",
+                "description": "Který model běží a co ho nahradí"
+            },
+            "plans": {
+                "label": "Předplatné",
+                "description": "Využij tarif, který už platíš"
+            },
+            "keys": {
+                "label": "Klíče API",
+                "description": "Plať poskytovateli přímo, za tokeny"
+            }
+        },
+        "boxRoutes": {
+            "menu": "Chytré směrování",
+            "title": "Chytré směrování",
+            "follow": "Trasy pracovního prostoru",
+            "followsReason": "Pro změnu použij vlastní trasy",
+            "workspace": "Pracovní prostor",
+            "scope": "Trasy pro",
+            "done": "Hotovo",
+            "followsLine": "Podle tras pracovního prostoru",
+            "ownLine": "Vlastní trasy",
+            "customize": "Přizpůsobit",
+            "reset": "Použít trasy pracovního prostoru",
+            "resetTitle": "Smazat trasy tohoto Box?",
+            "ownDot": "Má vlastní trasy"
+        }
+    },
+    "chatgpt": {
+        "allowStep": "Povol v ChatGPT přihlášení kódem",
+        "openSettings": "Otevřít nastavení ChatGPT",
+        "alreadyOn": "Už je to zapnuté",
+        "codeStep": "Zadej kód u OpenAI",
+        "remarks": {
+            "connected": "Všechno připraveno!",
+            "starting": "Získávám kód",
+            "expired": "Platnost kódu vypršela.",
+            "stuck": "Od OpenAI zatím nic.",
+            "waiting": "Čekám na OpenAI",
+            "grabCode": "Teď si vezmi kód.",
+            "turnOn": "Tohle stačí zapnout jednou."
+        },
+        "setting": {
+            "path": "Kde je nastavení v ChatGPT",
+            "settings": "Nastavení",
+            "security": "Zabezpečení",
+            "deviceCode": "Povolit autorizaci kódem zařízení pro Codex"
+        },
+        "adminSwitches": "Zapíná to správce tvého ChatGPT pro celý pracovní prostor. <copy></copy>",
+        "plusOrPro": "Mám Plus nebo Pro",
+        "businessQuestion": "Používáš ChatGPT Business nebo Enterprise?",
+        "copyCode": "Kopírovat kód",
+        "enterCode": "Zadej ho na <link>stránce OpenAI</link> a schval. Toto okno to pozná samo.",
+        "opening": "OpenAI se otevírá v nové kartě",
+        "gettingCode": "Získává se kód…",
+        "newCode": "Získat nový kód",
+        "getCode": "Získat kód",
+        "stuck": {
+            "expiredAdmin": "Platnost kódu vypršela. Správce nejspíš ještě nepovolil přihlášení kódem. <copy></copy>",
+            "errorAdmin": "Chyba na stránce OpenAI? Správce nejspíš ještě nepovolil přihlášení kódem. <copy></copy>",
+            "expiredSelf": "Platnost kódu vypršela. Přihlášení kódem je nejspíš stále vypnuté: zapni ho v <link>Nastavení → Zabezpečení</link> a pak si vezmi nový kód.",
+            "errorSelf": "Chyba na stránce OpenAI? Přihlášení kódem je nejspíš stále vypnuté: zapni ho v <link>Nastavení → Zabezpečení</link> a pak kód zadej znovu."
+        },
+        "copied": "Zkopírováno",
+        "copyMessage": "Zkopírovat jim zprávu",
+        "adminMessage": "Ahoj! Šlo by v nastavení našeho pracovního prostoru ChatGPT zapnout „Povolit autorizaci kódem zařízení pro Codex“? Potřebuju to pro připojení svého tarifu ChatGPT k {brand}."
+    },
+    "claude": {
+        "remarks": {
+            "idle": "Počkám tady.",
+            "waiting": "Vlož, co ti dal Claude.",
+            "checking": "Ověřuje se",
+            "connected": "Všechno připraveno!"
+        },
+        "approveStep": "Schval {brand} v Claude",
+        "opening": "Claude se otevírá v nové kartě",
+        "openAgain": "Otevřít Claude znovu",
+        "open": "Otevřít Claude",
+        "pasteStep": "Vlož kód",
+        "checkingCode": "Ověřuje se kód…",
+        "codeAccepted": "Kód přijat",
+        "codePlaceholder": "Kód od Claude",
+        "paste": "Vložit",
+        "pasteHint": "Vlož ho do pole pomocí ⌘V nebo Ctrl+V."
+    },
+    "nameStep": {
+        "title": "Pojmenuj to",
+        "remark": "Poslední věc: název.",
+        "fieldLabel": "Název připojení",
+        "saving": "Ukládání…",
+        "done": "Hotovo",
+        "helper": "Zobrazuje se ve výběru modelu u každého kolegy."
+    },
+    "custom": {
+        "server": "Server",
+        "other": "Jiný",
+        "baseUrl": "Základní URL",
+        "checkingAddress": "Kontroluji server na této adrese…",
+        "keyOptionalPlaceholder": "U místního serveru žádný",
+        "modelId": "ID modelu",
+        "connect": "Připojit",
+        "endpoint": "Koncový bod",
+        "contextWindow": "Kontextové okno",
+        "contextWindowHelper": "V tokenech, pro modely, u kterých ho server neudává",
+        "vision": "Modely vidí obrázky",
+        "visionHelper": "Potřebné pro snímky obrazovky a počítač",
+        "responsesApi": "Používat Responses API",
+        "responsesApiHelper": "Pro všechny modely. Ty, které ho potřebují, se přepnou samy",
+        "retryAttempts": "Počet pokusů",
+        "retryAttemptsHelper": "{min} až {max}, když server selže",
+        "retryDelay": "První čekání v sekundách",
+        "retryDelayHelper": "{min} až {max}, pokaždé dvojnásobek",
+        "retryLater": "Spustit rutiny znovu později",
+        "retryLaterHelper": "Každých {minutes} minut po dobu {hours, plural, one {jedné hodiny} few {# hodin} many {# hodiny} other {# hodin}}",
+        "probe": {
+            "unreachableCloud": "Nepodařilo se spojit s {host}. Musí to být veřejná adresa, která odpovídá.",
+            "unreachableLocal": "Nepodařilo se spojit s {host}. Zkontroluj, že server běží a engine se k němu dostane.",
+            "unauthorized": "Server tento klíč odmítl. Zkontroluj, že je zkopírovaný celý.",
+            "forbiddenNoKey": "Server odmítl požadavek bez klíče ({status}). Za tunelem potřebuje Ollama na tunelu volbu --http-host-header localhost:11434. Za Cloudflare Access přidej jeho servisní token jako hlavičky. Jinak vlož klíč, který server očekává.",
+            "notListed": "Tento server svoje modely nevypisuje. Napiš ID toho, který se má spustit.",
+            "refused": "Server odmítl model {model}: {detail}",
+            "refusedPlain": "Server odmítl model {model}.",
+            "refusedUnnamedDetail": "Server tento model odmítl: {detail}",
+            "refusedUnnamed": "Server tento model odmítl.",
+            "unauthorizedHeaders": "Server odmítl požadavek ({status}). Zkontroluj, že klíč i hlavičky jsou zkopírované celé.",
+            "cloudflareAccess": "Cloudflare Access požadavek odmítl. Přidej jeho servisní token jako hlavičky: CF-Access-Client-Id a CF-Access-Client-Secret."
+        },
+        "headers": {
+            "add": "Přidat hlavičky",
+            "addOne": "Přidat hlavičku",
+            "title": "Hlavičky",
+            "helper": "Posílají se s každým požadavkem, třeba servisní token Cloudflare Access",
+            "name": "Hlavička",
+            "value": "Hodnota",
+            "saved": "Uloženo, psaním nahradíš",
+            "saveFailed": "Hlavičku se nepodařilo uložit.",
+            "invalid": "Zkontroluj hlavičku {name}: potřebuje hodnotu z obyčejných znaků a název z písmen, číslic a pomlček, použitý jen jednou a jiný než Authorization, Host nebo Content-Type.",
+            "removeTitle": "Odebrat hlavičku {name}?",
+            "removeDescription": "Požadavky na server ji přestanou posílat. Server, který ji potřebuje, je odmítne.",
+            "remove": "Odebrat"
+        }
+    },
+    "grok": {
+        "codeStep": "Získej kód od xAI",
+        "approveStep": "Schval ho u xAI",
+        "getCode": "Získat kód",
+        "gettingCode": "Získává se kód…",
+        "newCode": "Získat nový kód",
+        "copyCode": "Kopírovat kód",
+        "enterCode": "Zadej ho na <link>stránce xAI</link> a schval. Toto okno to pozná samo.",
+        "opening": "xAI se otevírá v nové kartě",
+        "plans": "Funguje s tarifem Grok, který obsahuje Grok Build, třeba SuperGrok.",
+        "remarks": {
+            "connected": "Všechno připraveno!",
+            "starting": "Získávám kód",
+            "waiting": "Čekám na xAI",
+            "expired": "Platnost kódu vypršela.",
+            "retry": "Zkusíme to znovu.",
+            "grabCode": "Nejdřív si vezmi kód."
+        }
+    },
+    "kimi": {
+        "codeStep": "Získej kód od Kimi",
+        "approveStep": "Schval ho u Kimi",
+        "getCode": "Získat kód",
+        "gettingCode": "Získává se kód…",
+        "newCode": "Získat nový kód",
+        "copyCode": "Kopírovat kód",
+        "enterCode": "Zadej ho na <link>stránce Kimi</link> a schval.",
+        "opening": "Kimi se otevírá v nové kartě",
+        "plans": "Vyžaduje tarif Kimi Code.",
+        "remarks": {
+            "connected": "Všechno připraveno!",
+            "starting": "Získávám kód",
+            "waiting": "Čekám na Kimi",
+            "expired": "Platnost kódu vypršela.",
+            "retry": "Zkusíme to znovu.",
+            "grabCode": "Nejdřív si vezmi kód."
+        }
+    },
+    "antigravity": {
+        "remarks": {
+            "idle": "Počkám tady.",
+            "waiting": "Vlož, co ti dal Google.",
+            "checking": "Ověřuje se",
+            "expired": "Platnost odkazu vypršela.",
+            "connected": "Všechno připraveno!"
+        },
+        "signInStep": "Přihlas se ke Google",
+        "opening": "Google se otevírá v nové kartě",
+        "open": "Přihlásit se přes Google",
+        "openAgain": "Otevřít Google znovu",
+        "newLink": "Získat nový odkaz",
+        "pasteStep": "Vlož kód",
+        "checkingCode": "Ověřuje se kód…",
+        "codeAccepted": "Kód přijat",
+        "codePlaceholder": "Kód od Google",
+        "paste": "Vložit",
+        "pasteHint": "Vlož ho do pole pomocí ⌘V nebo Ctrl+V.",
+        "freeTier": "Na bezplatné kvótě Antigravity. Google AI Pro a Ultra se vážou na osobní účet Google."
+    },
+    "foundPlans": {
+        "onComputer": "Přihlášeno na tomto počítači",
+        "connect": "Připojit",
+        "later": "Teď ne",
+        "pair": {
+            "title": "Používat {plan} v {brand}?",
+            "titleMany": "Používat tvoje tarify AI v {brand}?",
+            "linked": "Tvůj tarif AI je propojený s {brand}"
+        }
+    },
+    "azure": {
+        "endpoint": "Koncový bod",
+        "deployments": "Nasazení",
+        "connect": "Připojit",
+        "endpointInvalid": "Vlož koncový bod svého zdroje Azure AI Foundry.",
+        "limits": "Limity",
+        "perMinute": "{requests} požadavků · {tokens} tokenů za minutu",
+        "noQuota": "Zatím bez kvóty",
+        "requestQuota": "Požádat o kvótu",
+        "addHint": "Nasazení vytvořené v Azure AI Foundry až potom.",
+        "deploymentPlaceholder": "název nasazení",
+        "addDeployment": "Přidat nasazení",
+        "signInStep": "Přihlas se přes Microsoft",
+        "signIn": "Přihlásit se přes Microsoft",
+        "pickStep": "Předplatné a modely",
+        "createStep": "Vytvoření",
+        "subscription": "Předplatné",
+        "resource": "Zdroj",
+        "newResource": "Nový zdroj, Sweden Central (EU)",
+        "models": "Modely",
+        "anyRegion": "Může běžet mimo EU",
+        "alreadyDeployed": "Už nasazeno",
+        "create": "Vytvořit",
+        "useKey": "Použít koncový bod a klíč",
+        "useMicrosoft": "Přihlásit se přes Microsoft",
+        "signInFailed": "Přihlášení k Microsoft se nedokončilo.",
+        "setupFailed": "Azure nedokázal dokončit nastavení.",
+        "partner": {
+            "organization": "Organizace",
+            "country": "Země",
+            "industry": "Odvětví"
+        },
+        "progress": {
+            "creating": "Vytvářím {name}",
+            "reused": "Používám {name}",
+            "deployed": "Model {model} nasazen",
+            "notDeployed": "Model {model} nenasazen: {reason}",
+            "tooSlow": "Azure to trvá příliš dlouho. Zkus to znovu za pár minut."
+        },
+        "remarks": {
+            "idle": "Přihlas se účtem svého předplatného Azure.",
+            "signing-in": "Čekám na Microsoft…",
+            "choosing": "Vyber, kde poběží tvoji kolegové.",
+            "creating": "Nastavuji…",
+            "connected": "Tvoji kolegové na tom můžou běžet.",
+            "retry": "Něco se pokazilo. Zkus to znovu."
+        }
+    },
+    "microsoft": {
+        "codeStep": "Získej kód od Microsoft",
+        "approveStep": "Schval ho u Microsoft",
+        "getCode": "Získat kód",
+        "gettingCode": "Získává se kód…",
+        "newCode": "Získat nový kód",
+        "copyCode": "Kopírovat kód",
+        "enterCode": "Zadej ho na <link>stránce Microsoft</link> a přihlas se pracovním účtem. Toto okno to pozná samo.",
+        "opening": "Microsoft se otevírá v nové kartě",
+        "plans": "Funguje s placenou licencí Microsoft 365 Copilot.",
+        "remarks": {
+            "connected": "Tvoji kolegové můžou běžet na Copilot.",
+            "starting": "Získávám kód",
+            "waiting": "Čekám na Microsoft",
+            "expired": "Platnost kódu vypršela.",
+            "retry": "Zkusíme to znovu.",
+            "grabCode": "Nejdřív si vezmi kód."
+        }
+    }
+}

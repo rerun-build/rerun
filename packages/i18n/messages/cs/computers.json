@@ -1,0 +1,216 @@
+{
+    "title": "Počítače",
+    "description": "Tvoje vlastní počítače, kde kolegové spouštějí příkazy a dlouhé úlohy",
+    "thisComputer": {
+        "heading": "Tento počítač",
+        "offer": "Nech kolegy spouštět tady příkazy a dlouhé úlohy",
+        "link": "Propojit",
+        "pause": "Pozastavit",
+        "pauseHint": "Dokud neobnovíš, nic se tu nespustí",
+        "folder": "Pracovní složka",
+        "changeFolder": "Změnit",
+        "unlinkTitle": "Odpojit tento počítač?",
+        "unlinkBody": "Kolegové z {workspace} tu už nic nespustí. Později ho můžeš propojit znovu.",
+        "unlinkConfirm": "Odpojit",
+        "lends": "Co můžou kolegové používat",
+        "everywhere": "Stejné pro všechny propojené pracovní prostory: {workspaces}",
+        "linkedElsewhere": "Propojeno s: {workspaces}, ne s tímto pracovním prostorem",
+        "linkedTo": "Propojeno s",
+        "unlinkFrom": "Odpojit od {workspace}",
+        "noKeychain": "Systém nemá klíčenku: propojení je uložené v souboru, který přečte jen tvůj účet.",
+        "screen": {
+            "label": "Ovládání obrazovky",
+            "hint": "Kolega může po tvém souhlasu používat jedno okno, které vybereš",
+            "allowed": "Povoleno",
+            "openSettings": "Otevřít Nastavení systému",
+            "missing": "Zapni {brand} v seznamu a vrať se sem. Do té doby se kolegové odmítají.",
+            "screenRecording": {
+                "label": "Nahrávání obrazovky",
+                "why": "Aby bylo vidět vybrané okno"
+            },
+            "accessibility": {
+                "label": "Zpřístupnění",
+                "why": "Aby v něm šlo klikat a psát"
+            }
+        },
+        "admin": {
+            "label": "Příkazy správce",
+            "hint": "sudo, heslo v klíčence",
+            "password": "Heslo",
+            "wrong": "Nesprávné heslo",
+            "save": "Uložit",
+            "cancel": "Zrušit",
+            "saved": "V klíčence",
+            "change": "Změnit",
+            "forget": "Odebrat"
+        },
+        "macApps": {
+            "heading": "Aplikace pro Mac",
+            "turnAllOn": "Zapnout vše",
+            "allowed": "Povoleno",
+            "openSettings": "Otevřít Nastavení systému",
+            "apps": {
+                "reminders": {
+                    "label": "Připomínky",
+                    "does": "Vytvářet a odškrtávat"
+                },
+                "notes": {
+                    "label": "Poznámky",
+                    "does": "Číst a psát"
+                },
+                "messages": {
+                    "label": "Zprávy",
+                    "does": "Číst a posílat"
+                },
+                "mail": {
+                    "label": "Mail",
+                    "does": "Číst a psát koncepty"
+                },
+                "contacts": {
+                    "label": "Kontakty",
+                    "does": "Vyhledávat"
+                },
+                "calendar": {
+                    "label": "Kalendář",
+                    "does": "Číst a přidávat události"
+                }
+            },
+            "permissions": {
+                "reminders": "Připomínky",
+                "calendars": "Kalendáře",
+                "contacts": "Kontakty",
+                "automation": "Automatizace",
+                "fullDiskAccess": "Plný přístup k disku"
+            }
+        }
+    },
+    "linked": "Propojené",
+    "otherComputers": "Ostatní počítače",
+    "linkFromApp": "Propoj počítač z aplikace pro počítač.",
+    "getTheApp": "Stáhnout aplikaci",
+    "lastSeen": "Naposledy online {when}",
+    "neverConnected": "Zatím nepřipojeno",
+    "engineNeedsUpdate": "Počítače přijdou s další aktualizací stroje tohoto pracovního prostoru. Do té doby se zobrazují jako offline.",
+    "engineUnreachable": "Stroj pracovního prostoru neodpovídá: počítače se zatím zobrazují jako offline.",
+    "managersOnly": "Změnit to může jen správce nebo ten, kdo počítač propojil",
+    "settingsNeedEngine": "Dostupné, až stroj pracovního prostoru odpoví",
+    "empty": {
+        "title": "Žádný propojený počítač",
+        "body": "Kolegové spouštějí náročnou práci na tvém vlastním stroji: video, místní modely, tvoje GPU.",
+        "getApp": "Stáhnout aplikaci pro počítač"
+    },
+    "status": {
+        "online": "Online",
+        "busy": "{count, plural, one {Běží úloha} few {Běží # úlohy} many {Běží # úlohy} other {Běží # úloh}}",
+        "paused": "Pozastaveno",
+        "offline": "Offline"
+    },
+    "modes": {
+        "ask": {
+            "label": "Vždy se ptát",
+            "description": "Každý příkaz čeká na tvoje ano"
+        },
+        "remember": {
+            "label": "Zeptat se a zapamatovat",
+            "description": "Programu, kterému věříš, povol přístup natrvalo"
+        },
+        "full": {
+            "label": "Plný přístup",
+            "description": "Spouští bez ptaní, kromě citlivých složek"
+        }
+    },
+    "detail": {
+        "linkedBy": "Propojeno uživatelem {name}",
+        "offlineSince": "Offline od {when}. Kolegové to řeknou, místo aby něco spouštěli.",
+        "neverConnected": "Zatím nepřipojeno. Online se ukáže, jakmile na něm poběží aplikace {brand}.",
+        "paused": "Pozastaveno přímo na počítači. Nic se nespustí, dokud se tam neobnoví.",
+        "approvals": "Schvalování",
+        "openSettings": "{os, select, mac {Ovládání obrazovky, aplikace pro Mac, pracovní složka} other {Ovládání obrazovky, pracovní složka}}",
+        "openSettingsHint": "Nastavuje se v Můj účet, Tento počítač",
+        "open": "Otevřít",
+        "commands": "Příkazy",
+        "modeLabel": "Režim schvalování",
+        "unattended": "Bez nikoho v chatu",
+        "unattendedHint": "Můžou ho používat plány, spouštěče, ostatní kolegové a konec úlohy",
+        "alwaysAllowed": "Povoleno natrvalo",
+        "nothingAllowed": "Zatím nic. Při schvalování v chatu vyber „Vždy povolit“.",
+        "interpreterWarning": "Povolení interpretu povolí jakýkoli kód, který spustí",
+        "stopAllowing": "Zrušit povolení: {label}",
+        "coworkers": {
+            "title": "Podle kolegy",
+            "everyoneElse": "Ostatní kolegové mají režim {mode}",
+            "add": "Přidat kolegu",
+            "pick": "Vyber kolegu",
+            "allListed": "Všichni kolegové už jsou v seznamu",
+            "modeFor": "Režim schvalování pro {name} na tomto počítači",
+            "untilFor": "Jak dlouho má {name} svůj režim",
+            "remove": "Vrátit {name} na režim počítače",
+            "durations": {
+                "none": "Bez konce",
+                "hour": "Na 1 hodinu",
+                "tonight": "Do večera",
+                "week": "Na 7 dní"
+            },
+            "noEnd": "Bez konce",
+            "ends": "Končí {when}",
+            "ended": "Skončilo",
+            "exclusions": "Vždy se ptá",
+            "exclusionPlaceholder": "git push, ~/.ssh…",
+            "exclusionLabel": "Přidat program nebo složku, na které se vždy ptát",
+            "stopAsking": "Přestat se ptát na {label}"
+        },
+        "screen": "Obrazovka",
+        "screenOn": "Zapnuto. Kolega může po tvém souhlasu používat jedno její okno.",
+        "screenOff": "Vypnuto. Zapnout jde jen z aplikace {brand} na tomto počítači.",
+        "machine": "Stroj",
+        "system": "Systém",
+        "processor": "Procesor",
+        "graphics": "Grafika",
+        "memory": "Paměť",
+        "folder": "Složka",
+        "remove": "Odebrat počítač",
+        "removeTitle": "Odebrat {name}?",
+        "removeBody": "Kolegové na něm už nic nespustí. Jeho pravidla se zapomenou a půjde ho znovu propojit z aplikace pro počítač.",
+        "removeConfirm": "Odebrat",
+        "jobs": "Úlohy",
+        "screenGrants": {
+            "window": "{coworker} · {app}",
+            "until": "Do {time}",
+            "always": "Vždy",
+            "remove": "Zrušit povolení: {app}"
+        },
+        "mcpLaunches": {
+            "title": "Servery MCP",
+            "remove": "Zrušit povolení: {server}"
+        }
+    },
+    "linkDialog": {
+        "title": "Propojit tento počítač",
+        "description": "Kolegové z tohoto pracovního prostoru tu budou moct spouštět příkazy",
+        "name": "Název",
+        "handle": "V chatu: <handle></handle>",
+        "everyone": "Může ho přes své kolegy používat každý v tomto pracovním prostoru",
+        "approval": "Každý nový program nejdřív žádá o tvoje schválení",
+        "pauseAnyTime": "Kdykoli jde pozastavit nebo odpojit odsud nebo z lišty",
+        "cancel": "Zrušit",
+        "link": "Propojit",
+        "linked": "Propojeno. Kolegové ho najdou jako #{handle}"
+    },
+    "computerSelect": {
+        "label": "Běží na",
+        "workspaceMachine": "Stroj pracovního prostoru",
+        "linkedComputer": "{name} (propojený počítač)",
+        "unlinkedComputer": "Počítač, který už není propojený"
+    },
+    "mcpLaunch": {
+        "title": "Spustit {server} na <computer></computer>?",
+        "exact": "Jen tento přesný příkaz",
+        "hidden": "Skrytá hodnota",
+        "vault": "Vault",
+        "deny": "Zamítnout",
+        "allow": "Povolit toto spuštění",
+        "allowed": "Povoleno",
+        "denied": "Zamítnuto",
+        "failed": "V počítači se to neuložilo. Zkus to znovu."
+    }
+}

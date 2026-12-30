@@ -1,0 +1,124 @@
+{
+    "generic": "Něco se pokazilo. Zkus zprávu poslat znovu.",
+    "modelAtCapacity": {
+        "title": "Model je vytížený",
+        "message": "Tento model teď nemá volnou kapacitu. Zkus to za chvíli znovu, nebo vyber jiný model."
+    },
+    "providerRefusal": {
+        "message": "Poskytovatel modelu tento požadavek odmítl: „{reason}“ Opakované odeslání dopadne stejně, takže pro pokračování přepni na jiný model."
+    },
+    "opencodePrivacy": {
+        "title": "Zablokováno nastavením OpenCode",
+        "region": "Tvůj účet OpenCode povoluje jen modely hostované v Evropě a ve Spojených státech. V konzoli OpenCode vyber v části Privacy možnost Global, nebo zvol jiný model.",
+        "training": "Tvůj účet OpenCode odmítá modely, které se trénují na odeslaných datech. Povol je v konzoli OpenCode v části Privacy, nebo zvol jiný model."
+    },
+    "anthropicKeyNotScoped": {
+        "title": "Klíč Anthropic bez pracovního prostoru",
+        "message": "Tento klíč funguje ve všech pracovních prostorech své organizace Anthropic. V Anthropic Console vytvoř klíč v jednom pracovním prostoru a pak připojení obnov."
+    },
+    "kimi": {
+        "concurrency": {
+            "title": "Účet Kimi je zaneprázdněný",
+            "message": "Tento účet Kimi právě odpovídá na jiný požadavek. Až skončí, pošli zprávu znovu."
+        },
+        "clientRefused": {
+            "title": "Kimi Code potřebuje aktualizaci",
+            "message": "Kimi už tuto verzi Kimi Code neobsluhuje. Aktualizuj engine a zkus to znovu."
+        }
+    },
+    "titles": {
+        "budget": "Kredity {brand} jsou vyčerpané",
+        "unauthorized": "Připojení je odhlášené",
+        "overloaded": "Poskytovatel je přetížený",
+        "context_window": "Konverzace je příliš dlouhá",
+        "provider_error": "Model nedokázal odpovědět",
+        "thinking_replay": "Běh nemohl pokračovat",
+        "interrupted": "Běh přerušen",
+        "run_in_flight": "Tato konverzace je ještě zaneprázdněná",
+        "session_gone": "Konverzace není dostupná",
+        "session_archived": "Konverzace je archivovaná",
+        "machine_memory": "Stroji došla paměť",
+        "machine_disk": "Disk stroje je plný",
+        "machine_busy": "Stroj je příliš vytížený",
+        "machine_starting": "Stroj startuje",
+        "tool_loop": "Kolega uvízl ve smyčce",
+        "connection_lost": "Spojení ztraceno"
+    },
+    "messages": {
+        "budget": "Kredity {brand} pro toto období jsou vyčerpané. Přidej kredity, nebo počkej na měsíční obnovení.",
+        "unauthorized": "Než bude moct kolega běžet, je potřeba se k tomuto připojení znovu přihlásit.",
+        "overloaded": "Poskytovatel je teď přetížený. Zkus to za chvíli znovu.",
+        "context_window": "Tato konverzace se už do modelu nevejde a další odeslání narazí na totéž. Přepni na model s větším kontextovým oknem, nebo začni novou konverzaci.",
+        "provider_error": "Poskytovatel modelu tento požadavek odmítl a další odeslání dopadne stejně. Pro pokračování přepni na jiný model.",
+        "thinking_replay": "Engine přehrál tento tah způsobem, který poskytovatel modelu odmítá. Je to chyba enginu, ne modelu: změna modelu nepomůže. Zkus to znovu, a pokud se to opakuje, aktualizuj engine.",
+        "interrupted": "Běh se přerušil dřív, než stihl skončit.",
+        "session_gone": "Tento kolega se k této konverzaci už nedostane, takže zpráva nebyla odeslána. Pro pokračování začni novou konverzaci.",
+        "session_archived": "Tato konverzace je archivovaná, takže zpráva nebyla odeslána. Pro pokračování ji obnov.",
+        "machine_memory": "Paměť tvého stroje se zaplnila a jeden příkaz byl zastaven. Zavři prohlížeče, které kolegové nepotřebují, dávej jim menší kroky, nebo přejdi na větší stroj.",
+        "machine_disk": "Disk tvého stroje je plný, takže už nejde nic uložit. Smaž soubory, které kolegové nepotřebují, nebo přidej úložiště.",
+        "machine_busy": "Tvůj stroj byl příliš vytížený na včasnou odpověď: běží na něm moc věcí najednou. Zkus to za chvíli znovu, nebo přejdi na větší stroj.",
+        "machine_starting": "Tvůj stroj se restartuje a ještě není připravený. Zkus to za chvíli znovu.",
+        "tool_loop": "Kolega opakoval stejné volání se stejnou odpovědí, takže běh byl zastaven. Přepni na silnější model, nebo požadavek přeformuluj.",
+        "connection_lost": "Zkontroluj připojení a zkus to znovu."
+    },
+    "limits": {
+        "titles": {
+            "usageLimit": "Dosažen limit využití",
+            "modelUnavailable": "{model}: nedostupné",
+            "anyModelUnavailable": "Model není dostupný",
+            "modelNotInPlan": "{model} není v tarifu {plan}",
+            "anyModelNotInPlan": "Model není v tarifu {plan}",
+            "credits": "{plan}: kredity využití vyčerpány",
+            "spend": "{plan}: dosažen limit útraty",
+            "window": "{plan}: dosažen {window, select, weekly {týdenní} other {měsíční}} limit",
+            "model": "{plan} {model}: dosažen limit",
+            "claudeSession": "{plan}: dosažen limit relace",
+            "usage": "{plan}: dosažen limit využití",
+            "opencodeCredits": "Kredity OpenCode jsou vyčerpané",
+            "opencodeNoGo": "Chybí předplatné OpenCode Go",
+            "opencodeWindow": "OpenCode Go: dosažen {window, select, weekly {týdenní} other {měsíční}} limit",
+            "opencode": "Dosažen limit OpenCode Go",
+            "openaiCredits": "Kredity OpenAI API jsou vyčerpané",
+            "anthropicCredits": "Kredity Anthropic API jsou vyčerpané",
+            "anthropicSpend": "Dosažen limit útraty Anthropic API",
+            "grokNoSubscription": "Chybí předplatné Grok",
+            "kimiNoPlan": "Chybí tarif Kimi Code",
+            "googleFreeTier": "{model} není v bezplatné úrovni Google",
+            "antigravityVerify": "Google potřebuje tento účet ověřit"
+        },
+        "messages": {
+            "openaiCredits": "Na tvém účtu OpenAI API nezbývají žádné kredity. Přidej kredity na platform.openai.com, nebo přepni tohoto kolegu na jiný model.",
+            "anthropicCredits": "Na tvém účtu Anthropic API nezbývají žádné kredity. Přidej je v Anthropic Console v části Billing, nebo přepni tohoto kolegu na jiný model.",
+            "anthropicSpend": "Tvůj klíč Anthropic API dosáhl limitu útraty nastaveného v Anthropic Console. Zvyš ho v části Limits, nebo přepni tohoto kolegu na jiný model.",
+            "grokNoSubscription": "Tento účet xAI nemá předplatné Grok, které zahrnuje Grok Build. Předplať si ho na grok.com, nebo přepni tohoto kolegu na jiného poskytovatele.",
+            "kimiNoPlan": "Tento účet Kimi nemá tarif, který zahrnuje Kimi Code. Předplať si Plus nebo vyšší na kimi.com, nebo přepni tohoto kolegu na jiného poskytovatele.",
+            "googleFreeTier": "Bezplatná úroveň Google nezahrnuje {model}. Zapni fakturaci u svého klíče AI Studio, nebo vyber jiný model.",
+            "chatgptCredits": "V tvém pracovním prostoru ChatGPT nezbývají žádné kredity. Přidej kredity v ChatGPT nebo o to požádej vlastníka, případně přepni tohoto kolegu na jiný model.",
+            "chatgptSpend": "Tvůj pracovní prostor ChatGPT dosáhl limitu útraty. Zvýšit ho může vlastník; mezitím přepni tohoto kolegu na jiný model.",
+            "opencodeCredits": "Kredity Console jsou vyčerpané. Přidej je na opencode.ai, nebo pro pokračování vyber model Go.",
+            "opencodeNoGo": "Tento klíč OpenCode nemá aktivní předplatné Go, takže se odmítají všechny modely Go, i ty zdarma. Předplať si OpenCode Go, nebo vyber model Console či jiného poskytovatele.",
+            "opencodeWindowResets": "Tvůj tarif OpenCode Go dosáhl {window, select, weekly {týdenního} monthly {měsíčního} other {pětihodinového}} limitu. Obnoví se {resetsAt}; do té doby přepni na model Console nebo jiného poskytovatele.",
+            "opencodeWindow": "Tvůj tarif OpenCode Go dosáhl {window, select, weekly {týdenního} monthly {měsíčního} other {pětihodinového}} limitu. Než se obnoví, přepni na model Console nebo jiného poskytovatele.",
+            "modelUnavailable": "Toto připojení neumí spustit {model}. Pro pokračování vyber jiný model.",
+            "anyModelUnavailable": "Toto připojení neumí spustit tento model. Pro pokračování vyber jiný model.",
+            "modelNotInPlan": "Tvůj tarif {plan} nezahrnuje {model}. Pro pokračování vyber jiný model.",
+            "anyModelNotInPlan": "Tvůj tarif {plan} nezahrnuje tento model. Pro pokračování vyber jiný model.",
+            "usageLimit": "Toto předplatné dosáhlo limitu využití. Přepni na jiný model, nebo počkej, až se limit obnoví.",
+            "credits": "Tvůj tarif {plan} vyčerpal kredity využití. Pro pokračování vyber model, který tarif zahrnuje.",
+            "spend": "Tvoje organizace dosáhla měsíčního limitu útraty {plan}. Zvýšit ho může správce; mezitím přepni tohoto kolegu na jiný model.",
+            "weeklyResets": "Tvůj tarif {plan} dosáhl týdenního limitu. Obnoví se {resetsAt}; do té doby přepni tohoto kolegu na jiný model.",
+            "weekly": "Tvůj tarif {plan} dosáhl týdenního limitu. Do nového týdne přepni tohoto kolegu na jiný model.",
+            "monthlyResets": "Tvůj tarif {plan} dosáhl měsíčního limitu. Obnoví se {resetsAt}; do té doby přepni tohoto kolegu na jiný model.",
+            "monthly": "Tvůj tarif {plan} dosáhl měsíčního limitu. Do nového měsíce přepni tohoto kolegu na jiný model.",
+            "model": "Tvůj tarif {plan} dosáhl limitu pro {model}. Ostatní modely {plan} dál fungují: přepni na některý z nich.",
+            "sessionResets": "Tvůj tarif {plan} vyčerpal aktuální okno využití. Doplní se {resetsAt}; mezitím přepni tohoto kolegu na jiný model.",
+            "session": "Tvůj tarif {plan} vyčerpal aktuální okno využití. Doplní se sám; mezitím přepni tohoto kolegu na jiný model.",
+            "antigravityVerify": "Google tento účet blokuje, dokud ho neověří. Otevři Antigravity s tímto účtem a pošli mu zprávu, třeba „ahoj“: Google tím spustí kontrolu. Dokonči ji a pošli zprávu znovu tady. Když se kontrola nespustí, potvrď svůj věk na {url} a pár minut počkej bez VPN a proxy.",
+            "antigravityVerifyLink": "Google tento účet blokuje, dokud ho neověříš. Otevři {url}, projdi kroky od Google a pak pošli zprávu znovu."
+        }
+    },
+    "noAi": {
+        "title": "Není dostupná žádná AI",
+        "message": "Teď tu není dostupná žádná AI. Obrať se na toho, kdo spravuje tento pracovní prostor."
+    }
+}

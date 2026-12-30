@@ -1,0 +1,163 @@
+{
+    "title": "Brain",
+    "search": "Hledat",
+    "compose": "Nový",
+    "newPage": "Nová stránka",
+    "createSkill": "Nová dovednost",
+    "newSkill": {
+        "title": "Nová dovednost",
+        "name": "Název",
+        "description": "Kdy ji použít",
+        "body": "Instrukce",
+        "add": "Přidat do Brain"
+    },
+    "importFiles": "Importovat soubory",
+    "downloadAllPages": "Stáhnout všechny stránky",
+    "proposals": "Návrhy",
+    "proposalsEmpty": "Vše vyřízeno",
+    "everyone": "Všichni",
+    "products": "Produkty",
+    "boxes": "Boxes",
+    "untitledBox": "Box bez názvu",
+    "sharedOutside": "Sdílené navenek",
+    "published": "Zveřejněné",
+    "publishedEmpty": "Zatím nic zveřejněného",
+    "shareSkill": "Sdílet dovednost kolegy",
+    "noResults": "Žádné výsledky",
+    "noFiles": "Zatím žádné soubory",
+    "noTables": "Zatím žádné tabulky",
+    "loadFailed": "Nepodařilo se načíst",
+    "noMachine": "Brain přijde s tvým prvním kolegou",
+    "outdated": "Aby šel Brain otevřít tady, aktualizuj stroj",
+    "seeding": "{brand} čte tvůj web",
+    "fold": "Sbalit",
+    "unfold": "Rozbalit",
+    "tabs": {
+        "pages": "Stránky",
+        "skills": "Dovednosti",
+        "files": "Soubory",
+        "data": "Data"
+    },
+    "empty": {
+        "title": "Tvůj Brain je prázdný",
+        "body": "{brand} ho naplní z tvého webu.",
+        "website": "Web",
+        "fill": "Naplnit z mého webu",
+        "write": "Napsat stránku"
+    },
+    "types": {
+        "company": "Firma",
+        "offering": "Nabídka",
+        "market": "Trh",
+        "team": "Tým",
+        "voice": "Tón",
+        "stack": "Nástroje",
+        "priorities": "Priority",
+        "customer": "Zákazník",
+        "competitor": "Konkurent",
+        "person": "Osoba",
+        "product": "Produkt",
+        "decision": "Rozhodnutí",
+        "note": "Poznámka"
+    },
+    "authors": {
+        "website": "Tvůj web"
+    },
+    "page": {
+        "untitled": "Bez názvu",
+        "box": "Box",
+        "tags": "Štítky",
+        "addTag": "Přidat štítek",
+        "addedBy": "Autor",
+        "type": "Typ",
+        "sources": "Zdroje",
+        "toVerify": "K ověření",
+        "confirm": "Potvrdit",
+        "modified": "Upraveno",
+        "emptyBody": "Klepni a piš",
+        "saving": "Ukládání…",
+        "done": "Hotovo",
+        "history": "Historie verzí",
+        "download": "Stáhnout",
+        "more": "Více",
+        "delete": "Smazat",
+        "cancel": "Zrušit",
+        "deleteTitle": "Smazat „{title}“?",
+        "deleteBody": "Smaže se natrvalo i s historií verzí.",
+        "conflict": "Stránka se změnila jinde. Klepni a načti ji znovu.",
+        "proposalBanner": "{name} navrhuje změnu",
+        "backlinks": "{count, plural, one {# stránka sem odkazuje} few {# stránky sem odkazují} many {# stránky sem odkazuje} other {# stránek sem odkazuje}}",
+        "access": {
+            "label": "Přístup",
+            "everyone": "Celý pracovní prostor",
+            "members": "Členové",
+            "coworkers": "Kolegové",
+            "viaBox": "přes Box",
+            "readsAll": "Všechny stránky",
+            "nobody": "Zatím nikdo",
+            "restricted": "Omezený přístup"
+        }
+    },
+    "editor": {
+        "placeholder": "Piš, nebo klepni na + pro blok",
+        "insert": "Vložit blok",
+        "linkPage": "Odkázat na stránku",
+        "hideKeyboard": "Skrýt klávesnici",
+        "divider": "Oddělovač, odebereš ho podržením",
+        "kinds": {
+            "text": "Text",
+            "heading": "Nadpis",
+            "subheading": "Podnadpis",
+            "bullet": "Seznam s odrážkami",
+            "number": "Číslovaný seznam",
+            "todo": "Seznam úkolů",
+            "quote": "Citace",
+            "divider": "Oddělovač",
+            "code": "Kód"
+        }
+    },
+    "proposal": {
+        "headlineCreate": "Nová stránka: {title}",
+        "headlineEdit": "Úprava: {title}",
+        "details": "Podrobnosti",
+        "before": "Před",
+        "after": "Po",
+        "nothingYet": "Zatím nic",
+        "removed": "Odebráno",
+        "accept": "Přijmout",
+        "dismiss": "Zamítnout"
+    },
+    "history": {
+        "title": "Historie verzí",
+        "current": "Aktuální verze",
+        "empty": "Žádná starší verze",
+        "restore": "Obnovit",
+        "restoreTitle": "Obnovit tuto verzi?",
+        "cancel": "Zrušit",
+        "outside": "Mimo Brain",
+        "undone": "Vráceno",
+        "removed": "Dovednost odebrána"
+    },
+    "box": {
+        "readBy": "Čtou",
+        "empty": "V tomto Box nic není"
+    },
+    "skill": {
+        "usedBy": "Používají",
+        "everyone": "Všichni",
+        "nobody": "Nikdo",
+        "edit": "Upravit",
+        "deleteTitle": "Smazat „{name}“?",
+        "selfJoin": "Samostatné přidání"
+    },
+    "share": {
+        "empty": "Žádná dovednost ke sdílení",
+        "inBrain": "V Brain"
+    },
+    "table": {
+        "empty": "Žádné řádky",
+        "range": "{from} až {to} z {total}",
+        "previous": "Předchozí",
+        "next": "Další"
+    }
+}

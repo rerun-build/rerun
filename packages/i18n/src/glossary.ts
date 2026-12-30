@@ -33,6 +33,7 @@ export const LANGUAGE_NAMES: Record<string, string> = {
     bg: 'Bulgarian',
     sr: 'Serbian (Cyrillic script, Ekavian)',
     mk: 'Macedonian',
+    cs: 'Czech',
 }
 
 // The tone, the words kept as they are, the words imposed and the rules of the glossary, for one language.

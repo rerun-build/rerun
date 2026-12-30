@@ -1,0 +1,143 @@
+{
+    "contextMenu": {
+        "newCoworker": "Nový kolega",
+        "rename": "Přejmenovat",
+        "share": "Sdílet",
+        "duplicate": "Duplikovat",
+        "saveAsTemplate": "Uložit jako šablonu",
+        "moveToBox": "Přesunout do Box",
+        "noOtherBox": "Žádný další Box, který spravuješ",
+        "delete": "Smazat",
+        "manageAccess": "Spravovat přístup",
+        "boxAccessAdminOnly": "Přístup k Box může měnit jen správce",
+        "untitledBox": "Box bez názvu",
+        "thisCoworker": "tento kolega"
+    },
+    "toolbar": {
+        "placementPrompt": "Umísti {name} do Box",
+        "placementPromptDefault": "Umísti kolegu do Box",
+        "placementProgress": "Kolega {current} z {total}",
+        "newCoworker": "Nový kolega",
+        "template": "Šablona",
+        "create": "Vytvořit",
+        "search": "Hledat",
+        "unplaced": "Neumístěno: {count}"
+    },
+    "isoBoard": {
+        "boxCta": "Šablony pro {name}",
+        "boxCtaFallback": "Prozkoumat šablony",
+        "recruitFirst": "Klikni a získej prvního kolegu",
+        "createBox": "Klikni a vytvoř Box",
+        "settingUpTemplate": "Nastavuje se {title}…",
+        "settingUpCoworker": "Nastavuje se tvůj kolega…",
+        "installTemplate": "Klikni a nainstaluj {title}",
+        "addBoxOnSide": "Přidat Box na tuto stranu",
+        "numberedBox": "{number} · {name}",
+        "keys": {
+            "wholeBoard": "Celá nástěnka",
+            "noBox": "Box {number} neexistuje"
+        }
+    },
+    "discoveries": {
+        "statusDigging": "Poznáváme {name}",
+        "statusDone": "{name} v kostce",
+        "found": "Nalezeno: {count}",
+        "sources": {
+            "website": "Tvůj web",
+            "domain": "Tvoje doména",
+            "registry": "Veřejný rejstřík",
+            "web": "Internet"
+        },
+        "teasers": {
+            "profile": "Čteme {domain}…",
+            "stack": "Nakukujeme pod kapotu {domain}…",
+            "dns": "Zjišťujeme, jak řešíš e-maily…",
+            "registry": "Hledáme tě ve veřejném rejstříku…",
+            "site": "Čteme všechny stránky {domain}…",
+            "search": "Hledáme na webu {name}…",
+            "linkedinPerson": "Hledáme tě na LinkedIn…",
+            "linkedinCompany": "Hledáme {name} na LinkedIn…",
+            "googleBusiness": "Čteme tvoje recenze na Google…",
+            "catalog": "Procházíme obchod {domain}…",
+            "synthesis": "Skládáme to dohromady…"
+        },
+        "cards": {
+            "identity": {
+                "title": "Máme tě"
+            },
+            "audience": {
+                "title": "Komu prodáváš"
+            },
+            "tools": {
+                "title": "Nástroje, které vidíme"
+            },
+            "mail": {
+                "title": "Tvoje pošta",
+                "runsOn": "E-maily běží na <b>{provider}</b>"
+            },
+            "social": {
+                "title": "Kde tě najdou"
+            },
+            "brand": {
+                "title": "Tvoje značka"
+            },
+            "registry": {
+                "title": "Na papíře",
+                "since": "Od roku <b>{year}</b>",
+                "people": "Počet lidí: <b>{headcount}</b>"
+            },
+            "person": {
+                "title": "Jsi to ty, {firstName}?"
+            },
+            "linkedin": {
+                "title": "Tvoje stránka na LinkedIn",
+                "followers": "sledujících",
+                "team": "v týmu"
+            },
+            "reviews": {
+                "title": "Co říkají zákazníci",
+                "count": "Recenze na Google: <n>{count}</n>"
+            },
+            "products": {
+                "title": "Co prodáváš"
+            },
+            "competitors": {
+                "title": "Tvoje konkurence"
+            },
+            "customers": {
+                "title": "Kdo už nakupuje"
+            },
+            "brain": {
+                "title": "Firemní Brain",
+                "pages": "{count, plural, one {# stránka, kterou tvoji agenti čtou, než začnou} few {# stránky, které tvoji agenti čtou, než začnou} many {# stránky, které tvoji agenti čtou, než začnou} other {# stránek, které tvoji agenti čtou, než začnou}}",
+                "productsAndCompetitors": "+ {products, plural, one {# produkt} few {# produkty} many {# produktu} other {# produktů}}, {competitors, plural, one {# konkurent} few {# konkurenti} many {# konkurenta} other {# konkurentů}}",
+                "productsOnly": "+ {products, plural, one {# produkt} few {# produkty} many {# produktu} other {# produktů}}",
+                "competitorsOnly": "+ {competitors, plural, one {# konkurent} few {# konkurenti} many {# konkurenta} other {# konkurentů}}"
+            }
+        }
+    },
+    "boardToasts": {
+        "createdInactive": "Kolega „{name}“ je vytvořený, ale neaktivní",
+        "createdInactiveHint": "Tvůj tarif nemá volné místo pro kolegu. Aktivuj ho v panelu kolegy.",
+        "addFailed": "Kolegu se nepodařilo přidat",
+        "lookFailed": "Vzhled kolegy se nepodařilo změnit",
+        "duplicateFailed": "Kolegu se nepodařilo duplikovat",
+        "importFailed": "Šablonu se nepodařilo importovat",
+        "importInterrupted": "Import se přerušil",
+        "importInterruptedHint": "Než importuješ znovu, zkontroluj svůj stroj.",
+        "moveAgentFailed": "Kolegu se nepodařilo přesunout",
+        "moveBoxFailed": "Box se nepodařilo přesunout",
+        "renameAgentFailed": "Kolegu se nepodařilo přejmenovat",
+        "renameBoxFailed": "Box se nepodařilo přejmenovat",
+        "resizeBoxFailed": "Velikost Box se nepodařilo změnit",
+        "markReadFailed": "Nepodařilo se označit jako přečtené",
+        "deleteBoxFailed": "Box se nepodařilo smazat",
+        "checkConnection": "Zkontroluj připojení a zkus to znovu.",
+        "shareLinkGone": "Tento odkaz ke sdílení už není dostupný",
+        "prepareBoxFailed": "Box se nepodařilo připravit",
+        "startCoworkerFailed": "Kolegu se nepodařilo spustit",
+        "placeOutsideBox": "Klepni na volné místo uvnitř Box",
+        "placeOnTakenSpot": "Tohle místo je obsazené. Klepni na volné.",
+        "placeInBox": "Klepni na volné místo v {box}"
+    }
+}

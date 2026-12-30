@@ -107,6 +107,11 @@
     <p style="font-size: 28px; font-weight: 600; letter-spacing: 6px">{{ .Token }}</p>
     <p>Важи 15 минути.</p>
     <p style="color: #666; font-size: 13px">Ако не го побара ти овој код, само игнорирај го имејлот.</p>
+    {{ else if eq .Data.locale "cs" }}
+    <p>Tvůj kód pro Rerun:</p>
+    <p style="font-size: 28px; font-weight: 600; letter-spacing: 6px">{{ .Token }}</p>
+    <p>Platí 15 minut.</p>
+    <p style="color: #666; font-size: 13px">Pokud o kód nežádáš ty, tento e-mail ignoruj.</p>
     {{ else }}
     <p>Your Rerun code:</p>
     <p style="font-size: 28px; font-weight: 600; letter-spacing: 6px">{{ .Token }}</p>

@@ -1,0 +1,368 @@
+{
+    "title": "Kolegové",
+    "loadFailed": "Kolegy se nepodařilo načíst.",
+    "retry": "Zkusit znovu",
+    "empty": "Zatím žádní kolegové.",
+    "loadingCoworkers": "Načítání kolegů",
+    "newCoworker": "Nový kolega",
+    "add": "Přidat",
+    "untitledBox": "Box bez názvu",
+    "teammate": "Člen týmu",
+    "conversations": {
+        "empty": "Zatím žádné konverzace.",
+        "general": "Obecné",
+        "loadFailed": "Konverzace se nepodařilo načíst.",
+        "retry": "Zkusit znovu"
+    },
+    "pinned": {
+        "dragToReorder": "Přetažením změníš pořadí",
+        "done": "Hotovo",
+        "unpin": "Odepnout",
+        "details": "Podrobnosti o kolegovi",
+        "edit": "Upravit připnuté",
+        "unreadLabel": "{name}, nepřečtené",
+        "waitingLabel": "{name}, čeká na tebe",
+        "mute": "Ztlumit: {name}",
+        "unfollow": "Přestat sledovat jeho naplánované úkoly"
+    },
+    "row": {
+        "label": "{name}, {line}",
+        "opensConversation": "Otevře konverzaci",
+        "pin": "Připnout",
+        "unpin": "Odepnout",
+        "pinToTop": "Připnout nahoru"
+    },
+    "line": {
+        "paused": "Pozastaveno",
+        "waiting": "Čeká na tebe",
+        "error": "Něco se pokazilo",
+        "working": "Pracuje",
+        "workingOn": "Pracuje · {detail}",
+        "asleep": "Spí",
+        "asleepAbout": "Spí · {about}",
+        "you": "Ty: {message}"
+    },
+    "state": {
+        "waiting": "Jsi na řadě",
+        "error": "Chyba",
+        "doneCount": "Hotovo <number>{count}</number>",
+        "doneLabel": "{count, plural, one {# neotevřený výsledek} few {# neotevřené výsledky} many {# neotevřeného výsledku} other {# neotevřených výsledků}}"
+    },
+    "foreman": {
+        "askAnything": "Zeptej se na cokoli"
+    },
+    "header": {
+        "account": "Účet"
+    },
+    "account": {
+        "contactSupport": "Kontaktovat podporu",
+        "signOut": "Odhlásit se",
+        "subscriptionTitle": "Nejdřív zruš předplatné",
+        "subscriptionMessage": "{workspaces}: předplatné se pořád obnovuje. Zruš ho ve Fakturaci na rerun.build a pak smaž účet.",
+        "deleteTitle": "Smazat účet?",
+        "deleteMessage": "Opustíš sdílené pracovní prostory. Pracovní prostor, kde jsi jen ty, nadobro skončí i s kolegy a soubory. Tohle nejde vrátit.",
+        "delete": "Smazat",
+        "cancel": "Zrušit",
+        "reauthTitle": "Pro smazání účtu se přihlas znovu",
+        "reauthMessage": "Kvůli bezpečnosti je ke smazání účtu potřeba nové přihlášení. Přihlas se znovu a pak účet smaž odsud.",
+        "deleteFailedTitle": "Účet se nepodařilo smazat",
+        "deleteFailedMessage": "Zkus to za chvíli znovu.",
+        "leaveServerTitle": "Opustit {host}?",
+        "leaveServerMessage": "Odhlásíš se a Rerun se znovu otevře v Rerun Cloud.",
+        "leaveServer": "Opustit"
+    },
+    "workspace": {
+        "untitled": "Můj pracovní prostor",
+        "menuLabel": "Pracovní prostor {name}",
+        "joinFailed": "Připojení se nezdařilo",
+        "otherServer": "Tato pozvánka je pro {host}. Pro připojení se přihlas na tento server."
+    },
+    "section": {
+        "label": "{label}, {count}"
+    },
+    "search": {
+        "title": "Hledat",
+        "back": "Zpět",
+        "placeholder": "Hledej kolegy a konverzace",
+        "askRerun": "{named, select, yes {Zeptat se: {name}} other {Zeptat se Chief of Staff}}",
+        "quotedAsk": "„{query}“",
+        "coworkers": "Kolegové",
+        "conversations": "Konverzace",
+        "noCoworker": "Žádný kolega tohoto jména.",
+        "newConversation": "Nová konverzace",
+        "hitDetail": "{coworker} · {time}"
+    },
+    "inbox": {
+        "notifications": "Oznámení",
+        "bellLabel": "Oznámení, {count}",
+        "title": "Čeká na tebe",
+        "close": "Zavřít",
+        "settings": "Nastavení oznámení",
+        "markLabel": "Označit oznámení jako přečtená",
+        "markRead": "{count, plural, one {Označit # oznámení jako přečtené} few {Označit # oznámení jako přečtená} many {Označit # oznámení jako přečtená} other {Označit # oznámení jako přečtených}}",
+        "nothingToMark": "Není co označit",
+        "clearAll": "{count, plural, one {Vymazat vše, i # žádost} few {Vymazat vše, i # žádosti} many {Vymazat vše, i # žádosti} other {Vymazat vše, i # žádostí}}",
+        "clearAllTitle": "Vymazat všechna oznámení?",
+        "clearAllMessage": "{count, plural, one {# čekající žádost zmizí ze schránky bez odpovědi a kolega na ni bude čekat dál.} few {# čekající žádosti zmizí ze schránky bez odpovědi a kolegové na ně budou čekat dál.} many {# čekající žádosti zmizí ze schránky bez odpovědi a kolegové na ně budou čekat dál.} other {# čekajících žádostí zmizí ze schránky bez odpovědi a kolegové na ně budou čekat dál.}}",
+        "clearAllConfirm": "Vymazat vše",
+        "cancel": "Zrušit",
+        "loadFailed": "Oznámení se nepodařilo načíst.",
+        "retry": "Zkusit znovu",
+        "settled": "Vše vyřízeno",
+        "sentences": {
+            "awaiting_question": "{agent} se tě na něco ptá",
+            "awaiting_approval": "{agent} potřebuje tvoje schválení",
+            "awaiting_connector": "{agent} potřebuje připojit aplikaci",
+            "waiting_human": "{agent} na tebe čeká",
+            "awaiting_ack": "{agent} tě na něco upozorňuje",
+            "error": "{agent}: došlo k chybě",
+            "done": "{agent}: běh dokončen"
+        },
+        "row": {
+            "detail": "{agent} · {title}",
+            "label": "{headline}, {detail}",
+            "read": "Přečíst",
+            "markRead": "Označit jako přečtené",
+            "opensConversation": "Otevře konverzaci"
+        },
+        "mention": {
+            "title": "{name} tě zmiňuje",
+            "detail": "V {agent}: {message}"
+        },
+        "decision": {
+            "approve": "Schválit",
+            "decline": "Zamítnout",
+            "approved": "Schváleno",
+            "declined": "Zamítnuto",
+            "sent": "Odesláno: „{answer}“",
+            "failed": "Odpověď neprošla. Zkus to znovu."
+        },
+        "recap": {
+            "open": "Zobrazit podrobnosti"
+        }
+    },
+    "widgets": {
+        "headline": {
+            "both": "{waiting, plural, one {# čeká na tebe} few {# čekají na tebe} many {# čeká na tebe} other {# čeká na tebe}} · {working} v práci",
+            "waiting": "{waiting, plural, one {# čeká na tebe} few {# čekají na tebe} many {# čeká na tebe} other {# čeká na tebe}}",
+            "working": "{working} v práci",
+            "none": "Vše hotovo",
+            "stopped": "{done, plural, =0 {} one {# hotovo · } few {# hotovo · } many {# hotovo · } other {# hotovo · }}{stopped} zastaveno"
+        },
+        "crew": "Parta",
+        "needsYou": "Čeká na tebe",
+        "atWork": "v práci",
+        "allDone": "vše hotovo",
+        "you": "Ty",
+        "stopped": "Zastaveno",
+        "done": "Hotovo",
+        "review": "Zkontrolovat",
+        "minutes": "{count} min",
+        "asks": "{name} se ptá",
+        "othersAtWork": "+{count} v práci"
+    },
+    "watch": {
+        "askChief": "{named, select, yes {Zeptat se: {name}} other {Zeptat se Chief of Staff}}",
+        "atWork": "V práci",
+        "reply": "Odpovědět",
+        "thinking": "Přemýšlí…",
+        "openOnPhone": "Připoj to na iPhonu",
+        "others": "{count, plural, one {+# další na tebe čeká} few {+# další na tebe čekají} many {+# dalšího na tebe čeká} other {+# dalších na tebe čeká}}",
+        "failed": "Zpráva neprošla. Zkus to znovu."
+    },
+    "boxes": {
+        "newBox": "Nový Box",
+        "newCoworkerIn": "Nový kolega v {box}",
+        "empty": "Zatím žádný kolega",
+        "count": "{count, plural, one {# kolega} few {# kolegové} many {# kolegy} other {# kolegů}}",
+        "openToAll": "Otevřený celému prostoru",
+        "restricted": "Omezený přístup",
+        "share": {
+            "open": "Sdílet kolegy",
+            "title": "Sdílet kolegy",
+            "full": "Nejvýš {max} kolegů",
+            "count": "{count, plural, one {# kolega} few {# kolegové} many {# kolegy} other {# kolegů}}",
+            "all": "Vybrat vše",
+            "none": "Vymazat",
+            "leftBehind": "{from} předává práci kolegovi {to}",
+            "add": "Přidat",
+            "continue": "{count, plural, =0 {Pokračovat} one {Pokračovat · #} few {Pokračovat · #} many {Pokračovat · #} other {Pokračovat · #}}",
+            "refused": "Tyto kolegy sdílet nemůžeš"
+        },
+        "create": {
+            "title": "Nový Box",
+            "stage": "Pojmenuj svůj Box",
+            "nameLabel": "Název",
+            "placeholder": "Marketing",
+            "hint": "Box seskupuje kolegy na nástěnce. Všichni sdílejí stejný stroj.",
+            "submit": "Vytvořit Box",
+            "failed": "Box se nepodařilo vytvořit"
+        },
+        "waiting": "{count, plural, one {# kolega na tebe čeká} few {# kolegové na tebe čekají} many {# kolegy na tebe čeká} other {# kolegů na tebe čeká}}"
+    },
+    "machine": {
+        "saturated": {
+            "title": "Tvůj stroj je přetížený",
+            "body": "Nestíhá odpovídat: běží na něm toho moc najednou. Až zátěž klesne, sám to dožene."
+        },
+        "memory": {
+            "title": "Paměť stroje je plná",
+            "body": "Když dojde {limit} GB, o které se kolegové dělí, příkazy se zastaví. Zavři prohlížeče, které už nepotřebují, nebo jim dávej menší kroky."
+        },
+        "cpu": {
+            "title": "Tvůj stroj jede naplno",
+            "body": "Všechny procesory jsou vytížené: kolegové běží pomaleji a lidé, kteří píšou, mají přednost."
+        },
+        "diskFull": {
+            "title": "Disk stroje je skoro plný"
+        },
+        "diskFilling": {
+            "title": "Disk stroje je plný z {percent}"
+        },
+        "disk": {
+            "body": "Využito {used} z {total} GB. Smaž soubory, které kolegové už nepotřebují.",
+            "open": "Otevře, co zaplňuje disk"
+        }
+    },
+    "machineRecap": {
+        "title": "Stroj byl plný {duration}",
+        "details": "za posledních 24 h{count, plural, =0 {} one { · # úkol selhal} few { · # úkoly selhaly} many { · # úkolu selhalo} other { · # úkolů selhalo}}",
+        "dismiss": "Skrýt"
+    },
+    "rewind": {
+        "title": "Tvůj Rewind {year} je připravený",
+        "body": "Příběh roku tvého týmu, zhruba za minutu.",
+        "dismiss": "Skrýt",
+        "failed": "Rewind se nepodařilo otevřít.",
+        "publicTitle": "Zveřejnit Rewind?",
+        "publicBody": "Kdokoli s odkazem uvidí příběh tvého roku: hodiny, běhy, kolegy a aplikace. Vzpomínky za celý rok zůstávají soukromé. Odkaz můžeš kdykoli vypnout.",
+        "publicConfirm": "Zveřejnit",
+        "cancel": "Zrušit",
+        "shareFailed": "Odkaz se nepodařilo aktualizovat. Zkus to znovu.",
+        "downloadFailed": "Kartu se nepodařilo vytvořit. Zkus to znovu."
+    },
+    "split": {
+        "pick": "Vyber kolegu vlevo."
+    },
+    "welcomeBack": {
+        "title": "Dlouho jsme se neviděli!",
+        "titleNamed": "Dlouho jsme se neviděli, {name}!",
+        "ready": "Rádi tě zase vidíme",
+        "readyNamed": "Rádi tě zase vidíme, {name}",
+        "stage": {
+            "machine": "Připravujeme tvůj pracovní prostor",
+            "data": "Vracíme všechno na místo",
+            "agents": "Probouzíme tvoje kolegy",
+            "ready": "Všechno je tak, jak to bylo",
+            "waiting": "Trvá to o chvilku déle, otevře se to samo",
+            "failed": "Pomáháme mu, vrať se za chvíli"
+        }
+    },
+    "machineState": {
+        "backup": {
+            "title": "Probíhá noční zálohování",
+            "description": "Tvoji kolegové spí, zatímco se ukládají jejich data."
+        },
+        "updating": {
+            "title": "Aktualizace stroje",
+            "description": "Tvoji kolegové dostávají nejnovější engine."
+        },
+        "restarting": {
+            "title": "Restartování stroje",
+            "description": "Tvoji kolegové se za chvíli probudí."
+        },
+        "archived": {
+            "title": "Tvůj stroj je archivovaný",
+            "description": "Tvoji kolegové i jejich data jsou v bezpečí."
+        },
+        "restoring": {
+            "title": "Obnovování stroje",
+            "description": "Vrátí se data a pak se probudí kolegové."
+        },
+        "back": {
+            "title": "Tvůj stroj je zpět",
+            "description": "Tvoji kolegové jsou zase vzhůru."
+        },
+        "eta": "Zpět asi za {minutes, plural, one {# minutu} few {# minuty} many {# minuty} other {# minut}}",
+        "etaSoon": "Za chvíli zpět",
+        "etaUnknown": "Zpět během pár minut",
+        "tile": {
+            "backup": "Spí během zálohování",
+            "updating": "Spí během aktualizace",
+            "restarting": "Probouzí se po restartu",
+            "archived": "Archivováno se strojem",
+            "restoring": "Probouzí se"
+        },
+        "composer": "Zprávu pošleš, až bude stroj zpět."
+    },
+    "rail": {
+        "menu": "Menu",
+        "close": "Zavřít menu",
+        "workspaceSection": "Pracovní prostor",
+        "moreSection": "Více",
+        "coworkers": "Kolegové",
+        "brain": "Brain",
+        "vault": "Vault a konektory",
+        "settings": "Nastavení",
+        "support": "Nápověda a podpora",
+        "switchWorkspace": "Pracovní prostor {name}, přepnout prostor",
+        "account": "Účet, {name}",
+        "plan": "{plan, select, free {Zdarma} lifetime {Lifetime} lifetime_restricted {Lifetime} organization {Organizace} other {Pro}}",
+        "noPlan": "Bez tarifu",
+        "planAndCoworkers": "{plan} · {count, plural, one {# kolega} few {# kolegové} many {# kolegy} other {# kolegů}}",
+        "inviteFriends": "Pozvat přátele"
+    },
+    "referral": {
+        "title": "Pozvat přátele",
+        "offer": "Daruj příteli měsíc {brand} Pro. Až přejde na Pro, dostaneš měsíc i ty. Až {cap} měsíců.",
+        "scratch": "Setři a uvidíš svůj odkaz",
+        "reveal": "Ukázat můj odkaz",
+        "copyLink": "Kopírovat {link}",
+        "shareMessage": "Měsíc {brand} Pro ode mě: {link}",
+        "follow": "Tvoje doporučení",
+        "monthsEarned": "Získané měsíce",
+        "monthsOf": "{earned} z {cap}",
+        "monthsLabel": "Získáno {earned} z {cap} měsíců zdarma",
+        "capped": "Získáno všech {cap} měsíců. Tvůj odkaz dál dává přátelům měsíc.",
+        "empty": "Tady se ukážou přátelé, kteří se zaregistrují přes tvůj odkaz.",
+        "more": "{count, plural, one {+# další} few {+# další} many {+# dalšího} other {+# dalších}}",
+        "status": {
+            "subscribed": "+1 měsíc",
+            "trial": "Zkušební období",
+            "signed_up": "Registrace",
+            "canceled": "Zrušeno"
+        },
+        "loadFailed": "Doporučení se nepodařilo načíst",
+        "retry": "Zkusit znovu"
+    },
+    "share": {
+        "more": "Sdílet",
+        "messages": "Zprávy",
+        "whatsapp": "WhatsApp",
+        "mail": "Mail",
+        "save": "Uložit",
+        "copy": "Kopírovat",
+        "copyLink": "Kopírovat odkaz",
+        "saved": "Obrázek uložen",
+        "copied": "Odkaz zkopírován"
+    },
+    "whatsNew": {
+        "skip": "Přeskočit",
+        "done": "Hotovo"
+    },
+    "templates": {
+        "fromTemplate": "Ze šablony",
+        "title": "Šablony",
+        "empty": "Zatím žádná šablona",
+        "install": "Nainstalovat",
+        "installNamed": "Nainstalovat {title}",
+        "installing": "Instalace…",
+        "failed": "Šablonu se nepodařilo nainstalovat",
+        "loadFailed": "Šablony se nepodařilo načíst",
+        "alreadyInstalled": "„{title}“ už je na tvé nástěnce",
+        "open": "Otevřít",
+        "landed": "{count, plural, one {Na nástěnku přibyl # kolega ze šablony „{title}“} few {Na nástěnku přibyli # kolegové ze šablony „{title}“} many {Na nástěnku přibylo # kolegy ze šablony „{title}“} other {Na nástěnku přibylo # kolegů ze šablony „{title}“}}",
+        "notImported": "{name}: import se nezdařil.",
+        "inactiveCount": "{count, plural, one {# z nich je neaktivní: tvůj tarif nemá volné místo pro kolegu.} few {# z nich jsou neaktivní: tvůj tarif nemá volné místo pro kolegu.} many {# z nich je neaktivních: tvůj tarif nemá volné místo pro kolegu.} other {# z nich je neaktivních: tvůj tarif nemá volné místo pro kolegu.}}"
+    }
+}

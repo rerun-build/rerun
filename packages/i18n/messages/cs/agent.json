@@ -1,0 +1,1645 @@
+{
+    "untitledBox": "Box bez názvu",
+    "agentCard": {
+        "destinations": {
+            "services": "Aplikace",
+            "skills": "Dovednosti",
+            "memories": "Znalosti",
+            "scheduled": "Rutiny",
+            "files": "Soubory",
+            "data": "Databáze",
+            "monitoring": "Aktivita",
+            "settings": "Nastavení"
+        },
+        "delete": "Smazat tohoto kolegu",
+        "share": "Sdílet",
+        "close": "Zavřít kartu",
+        "nameField": "Jméno kolegy",
+        "rename": "Přejmenovat {name}",
+        "customize": "Přizpůsobit",
+        "customizeMe": "Uprav si mě!",
+        "customizeName": "Přizpůsobit {name}",
+        "lookTitle": "{name}: vzhled",
+        "lookDescription": "Barva, materiál a tvář",
+        "presets": {
+            "readOnly": "Jen pro čtení",
+            "chatOnly": "Jen chat"
+        }
+    },
+    "agentChatsList": {
+        "title": "Konverzace",
+        "newThread": "Nová konverzace",
+        "close": "Zavřít",
+        "places": {
+            "needsYou": "Čeká na tebe",
+            "chats": "Chaty",
+            "fromCoworkers": "Od kolegů",
+            "automations": "Automatizace"
+        },
+        "search": "Hledat konverzace",
+        "noMatch": "Žádná konverzace neodpovídá.",
+        "markAllRead": {
+            "title": "Označit vše jako přečtené?",
+            "description": "{count, plural, one {Ze seznamu zmizí # konverzace.} few {Ze seznamu zmizí # konverzace.} many {Ze seznamu zmizí # konverzace.} other {Ze seznamu zmizí # konverzací.}} Vymažou se i požadavky, které čekají na odpověď, a to bez odpovědi.",
+            "confirm": "Označit vše jako přečtené"
+        },
+        "emptyNeeds": "Nic na tebe nečeká.",
+        "emptyChats": "Zatím žádný chat.",
+        "emptyThreads": "Zatím žádná konverzace.",
+        "running": "Běží",
+        "notOpened": "Zatím neotevřeno",
+        "startedBy": "Zahájeno: {name}",
+        "moreFor": "Další možnosti: {title}",
+        "loadOlderFailed": "Starší konverzace se nepodařilo načíst. Zkus to znovu",
+        "fromSlack": "Zahájeno ve Slack",
+        "fromTelegram": "Zahájeno v Telegram",
+        "archive": "Archivovat",
+        "stopAndArchive": "Zastavit a archivovat",
+        "archiveFor": "Archivovat: {title}",
+        "restore": "Obnovit",
+        "delete": "Smazat",
+        "archived": "Archivované",
+        "toast": {
+            "archived": "Konverzace archivována",
+            "restored": "Konverzace obnovena",
+            "deleted": "Konverzace smazána",
+            "archivedMany": "{count, plural, one {# konverzace archivována} few {# konverzace archivovány} many {# konverzace archivováno} other {# konverzací archivováno}}",
+            "deletedMany": "{count, plural, one {# konverzace smazána} few {# konverzace smazány} many {# konverzace smazáno} other {# konverzací smazáno}}",
+            "undo": "Vrátit zpět",
+            "dismiss": "Skrýt"
+        },
+        "deleteConfirm": {
+            "title": "Smazat tuto konverzaci?",
+            "description": "Zprávy zmizí natrvalo. Pokud je chceš zachovat, konverzaci raději archivuj.",
+            "confirm": "Smazat"
+        },
+        "selection": {
+            "selectFor": "Vybrat: {title}",
+            "all": "Vybrat vše",
+            "count": "{count, plural, =0 {Nic nevybráno} one {# vybraná} few {# vybrané} many {# vybrané} other {# vybraných}}",
+            "countRich": "{count, plural, one {<n>#</n> vybraná} few {<n>#</n> vybrané} many {<n>#</n> vybrané} other {<n>#</n> vybraných}}",
+            "clear": "Zrušit výběr",
+            "archive": "Archivovat",
+            "delete": "Smazat",
+            "olderThan": {
+                "7": "Starší než 1 týden",
+                "30": "Starší než 1 měsíc",
+                "90": "Starší než 3 měsíce",
+                "trigger": "Vybrat starší než"
+            },
+            "periods": {
+                "7": "1 týden",
+                "30": "1 měsíc",
+                "90": "3 měsíce"
+            },
+            "deleteConfirm": {
+                "title": "Smazat {count, plural, one {# konverzaci} few {# konverzace} many {# konverzace} other {# konverzací}}?",
+                "description": "Zprávy zmizí natrvalo. Pokud je chceš zachovat, konverzace raději archivuj.",
+                "confirm": "Smazat"
+            }
+        },
+        "folders": {
+            "title": "Složky",
+            "new": "Nová složka",
+            "name": "Název složky",
+            "rename": "Přejmenovat",
+            "delete": "Smazat složku",
+            "moreFor": "Další možnosti: {name}",
+            "moveTo": "Přesunout do složky",
+            "takeOut": "Vyjmout ze složky",
+            "path": "Cesta ke složce",
+            "up": "O úroveň výš",
+            "empty": "Prázdná složka"
+        }
+    },
+    "agentComputerThumbnail": {
+        "working": "Pracuje na svém počítači",
+        "live": "Jeho počítač",
+        "computer": "Počítač",
+        "wentAway": "Obrazovka zmizela"
+    },
+    "agentView": {
+        "closePanel": "Zavřít panel",
+        "views": {
+            "apps": "Aplikace",
+            "skills": "Dovednosti",
+            "knowledge": "Znalosti",
+            "files": "Soubory",
+            "data": "Databáze",
+            "routines": "Rutiny",
+            "activity": "Aktivita",
+            "settings": "Nastavení"
+        },
+        "tabs": {
+            "services": "Aplikace",
+            "mcp": "MCP",
+            "skills": "Dovednosti",
+            "memories": "Znalosti",
+            "files": "Soubory",
+            "published": "Zveřejněné",
+            "data": "Databáze",
+            "scheduled": "Naplánované",
+            "triggers": "Spouštěče",
+            "monitoring": "Sledování",
+            "logs": "Protokoly",
+            "settings": "Obecné",
+            "tools": "Schopnosti"
+        }
+    },
+    "openChatsTabs": {
+        "closeTab": "Zavřít: {title}",
+        "closeTabMenu": "Zavřít kartu",
+        "closeOtherTabs": "Zavřít ostatní karty",
+        "newThread": "Nová konverzace",
+        "general": "Obecné"
+    },
+    "resumeChat": {
+        "continue": "<verb>Pokračovat</verb> <name>{title}</name>",
+        "dismiss": "Skrýt",
+        "untitled": "Nová konverzace"
+    },
+    "sessionRename": {
+        "rename": "Přejmenovat",
+        "label": "Název konverzace",
+        "failed": "Přejmenování selhalo.",
+        "copySessionId": "Kopírovat ID relace",
+        "sessionIdCopied": "ID konverzace zkopírováno",
+        "sessionIdCopyFailed": "ID konverzace se nepodařilo zkopírovat",
+        "markUnread": "Označit jako nepřečtené",
+        "markUnreadFailed": "Nepodařilo se označit jako nepřečtené. Zkus to znovu."
+    },
+    "threadBranch": {
+        "needs": "Čeká na tebe",
+        "error": "Chyba",
+        "opener": {
+            "schedule": "Plánovaný běh · {name}",
+            "trigger": "Webhook · {name}",
+            "askedBy": "Na žádost: {name}",
+            "askedByUnknown": "Na žádost jiného kolegy",
+            "started": "Zahájení konverzace"
+        }
+    },
+    "floating": {
+        "backToChat": "Zpět do chatu"
+    },
+    "agentPanelServices": {
+        "uninstallFailed": "Aplikaci se nepodařilo odinstalovat",
+        "removeServerFailed": "Server se nepodařilo odebrat",
+        "loadServerFailed": "Server se nepodařilo načíst z enginu.",
+        "alternativeLoadFailed": "{name} se nepodařilo načíst.",
+        "signInHint": "Přihlas se k {host}, aby kolega mohl používat jeho nástroje.",
+        "searchPlaceholder": "Hledat aplikace…",
+        "addons": "Doplňky",
+        "installed": "Nainstalované",
+        "library": "Knihovna",
+        "libraryHint": "Připojit novou aplikaci.",
+        "vault": "Vault",
+        "noMatch": "Nic pro „{query}“",
+        "needsAuthHint": "Než ji kolega použije, musíš se v aplikaci přihlásit. Klikni na Připojit.",
+        "needsConfigHint": "Než ji kolega použije, aplikace potřebuje přihlašovací údaje. Klikni na Nakonfigurovat.",
+        "errorHint": "Aplikace přestala fungovat. Otevři ji a nastav znovu.",
+        "configure": "Nakonfigurovat",
+        "connect": "Připojit",
+        "account": "Účet",
+        "reconnect": "Znovu připojit",
+        "edit": "Upravit",
+        "accounts": "{count, plural, one {# účet} few {# účty} many {# účtu} other {# účtů}}",
+        "uninstallConfirm": "Odinstalovat {name}?",
+        "uninstallLabeledConfirm": "Odinstalovat {name} ({label})?",
+        "uninstallDescription": "Kolega o tuto službu a její nástroje přijde. Připojení se zruší, takže po další instalaci ji bude nutné připojit znovu.",
+        "uninstallAction": "Odinstalovat",
+        "requestHint": "Stále hledáš? Aplikaci, kterou potřebuješ, můžeme přidat.",
+        "requestApp": "Požádat o aplikaci",
+        "vaultAdd": "Přidat",
+        "vaultShared": "Z Vault ji dostává každý kolega. Změnit ji můžeš tam.",
+        "vaultReady": "K dispozici tomuto kolegovi",
+        "vaultRemoveConfirm": "Odebrat {name} tomuto kolegovi?",
+        "vaultRemoveDescription": "Zůstane ve Vault pro ostatní kolegy i na později.",
+        "vaultRemoveAction": "Odebrat",
+        "vaultAttachFailed": "{name} se nepodařilo přidat"
+    },
+    "agentPanelMcp": {
+        "unreachableTitle": "Engine je nedostupný",
+        "unreachableDescription": "Nepodařilo se spojit s enginem tohoto kolegy.",
+        "new": "Nový",
+        "emptyTitle": "Zatím žádné servery MCP",
+        "emptyDescription": "Servery MCP dávají kolegovi další nástroje nad rámec vestavěných aplikací. Přidej si nějaký a rozšiř, co umí.",
+        "appBadge": "Aplikace",
+        "count": "{count, plural, one {# server MCP} few {# servery MCP} many {# serveru MCP} other {# serverů MCP}}",
+        "summaryOnComputer": "{command} · na počítači {computer}"
+    },
+    "mcpOAuthAuthorize": {
+        "discoveryFailed": "Zjišťování selhalo",
+        "authorizationFailed": "Autorizace selhala",
+        "startFailed": "OAuth se nepodařilo spustit",
+        "discovering": "Zjišťuje se poskytovatel OAuth...",
+        "connected": "Připojeno",
+        "retry": "Zkusit znovu",
+        "waiting": "Čeká se na autorizaci…",
+        "connect": "Připojit",
+        "askCoworker": "Zeptat se kolegy",
+        "askNamed": "Zeptat se: {name}",
+        "useBrowserPrompt": "Aplikace {app} nedovoluje připojení {brand} ke svému serveru MCP. Otevři ji místo toho v prohlížeči a řekni mi, až bude potřeba moje přihlášení."
+    },
+    "mcpServerEditor": {
+        "invalidName": "Název musí mít 1-64 znaků: písmena, číslice, podtržítka nebo spojovníky.",
+        "storeCredentialsFailed": "Přihlašovací údaje se nepodařilo uložit",
+        "saveFailed": "Uložení selhalo",
+        "deleteFailed": "Smazání selhalo",
+        "secretWarning": "Našlo se tu tajemství. Při uložení se přesune do enginu a stane se z něj {token}.",
+        "titleReadOnly": "Server MCP",
+        "titleEdit": "Upravit server MCP",
+        "titleNew": "Nový server MCP",
+        "providedByApp": "Tento server MCP dodává aplikace a spravuje se automaticky.",
+        "name": "Název",
+        "nameHelper": "Nástroje se slučují jako „{prefix}_{tool}“.",
+        "namePrefixFallback": "název",
+        "transport": "Přenos",
+        "command": "Příkaz",
+        "arguments": "Argumenty",
+        "argumentsHelper": "Jeden argument na řádek.",
+        "argumentsHelperEditable": "Jeden argument na řádek. Kliknutím na zvýrazněný {token} změníš hodnotu za ním.",
+        "url": "URL",
+        "urlHelper": "Kliknutím na zvýrazněný {token} změníš hodnotu za ním.",
+        "environment": "Prostředí",
+        "environmentHelper": "Jeden KLÍČ=hodnota na řádek. Hodnoty se ukládají v enginu.",
+        "environmentHelperEditable": "Jeden KLÍČ=hodnota na řádek. Hodnoty se ukládají v enginu; kliknutím na zvýrazněný {token} změníš hodnotu za ním.",
+        "headers": "Hlavičky",
+        "headersHelper": "Jeden Header=hodnota na řádek. Posílá se s každým požadavkem (pro ověření).",
+        "headersHelperEditable": "Jeden Header=hodnota na řádek. Posílá se s každým požadavkem (pro ověření). Kliknutím na zvýrazněný {token} změníš hodnotu za ním.",
+        "deleteServer": "Smazat server",
+        "deleteConfirm": "Smazat {name}?",
+        "deleteConfirmUnnamed": "Smazat tento server?",
+        "deleteDescription": "Kolega přijde o všechny nástroje tohoto serveru. Smažou se i jeho uložené proměnné.",
+        "saveChanges": "Uložit změny",
+        "createServer": "Vytvořit server",
+        "nameProposed": "{source, select, address {Navrženo podle adresy, klidně přejmenuj} other {Navrženo podle balíčku, klidně přejmenuj}}",
+        "transportGuessed": "Odhadnuto z adresy",
+        "incomplete": "Každému serveru dej název a příkaz nebo adresu",
+        "duplicateName": "Dva servery se jmenují „{name}“",
+        "addServers": "Přidat servery ({count})",
+        "runsOnHelper": "Spustí se na tom počítači, dokud tam běží aplikace {brand}, pokud to její nastavení dovolí."
+    },
+    "mcpVariableToken": {
+        "editVariable": "Upravit proměnnou {name}",
+        "statusSaved": "Uloženo",
+        "statusEngine": "Z enginu",
+        "statusUnset": "Nenastaveno",
+        "placeholderOverride": "Zadej hodnotu pro přepsání",
+        "placeholderNew": "Zadej hodnotu",
+        "helperSaved": "Uloženo v enginu a už se nezobrazí. Zadej novou hodnotu, pokud ji chceš nahradit.",
+        "helperEngine": "Dodává prostředí enginu. Uložená hodnota ji pro tohoto kolegu přepíše.",
+        "helperUnset": "Ukládá se v enginu, mimo dosah prohlížeče i databáze.",
+        "remove": "Odebrat {name}",
+        "save": "Uložit",
+        "removeConfirm": "Odebrat {name}?",
+        "removeDescription": "Hodnota se z enginu smaže. Servery, které ji používají, přestanou fungovat, dokud ji znovu nenastavíš.",
+        "removeAction": "Odebrat"
+    },
+    "agentVariables": {
+        "title": "Proměnné",
+        "hint": "Klíče, které si kolega drží na svém stroji. Hodnoty se nikdy nezobrazují.",
+        "usedBy": "Používá: {names}",
+        "unused": "Nepoužívá žádná aplikace",
+        "ownedByApp": "Nastavuje {app}. Změnit ji můžeš na kartě Aplikace.",
+        "empty": "Zatím nic uloženo. Sem se uloží klíč, o který si kolega řekne v chatu.",
+        "replaceLabel": "Nahradit {name}",
+        "placeholder": "Vlož novou hodnotu",
+        "replaceHelper": "Přepíše hodnotu na stroji. Nikdy se nezobrazí.",
+        "save": "Uložit",
+        "cancel": "Zrušit",
+        "removeLabel": "Smazat {name}",
+        "removeConfirm": "Smazat {name}?",
+        "removeDescription": "Hodnota se ze stroje vymaže. Co ji používá, přestane fungovat, dokud ji znovu nenastavíš.",
+        "removeAction": "Smazat"
+    },
+    "agentPanelTools": {
+        "unreachable": "Nepodařilo se spojit s enginem tohoto kolegy.",
+        "updateFailed": "Úprava selhala",
+        "lockedByKind": "Tuto si Chief of Staff vždy nechává.",
+        "soundNeedsChatgpt": "Dostupné s předplatným ChatGPT",
+        "unavailableTitle": "Schopnosti nejsou dostupné",
+        "intro": "Vyber, co kolega smí. Změny se projeví při dalším běhu.",
+        "about": "O schopnosti {capability}",
+        "includes": "Obsahuje",
+        "selfImprovement": {
+            "allowToolInstall": {
+                "label": "Instalovat nástroje a MCP",
+                "description": "Kolega smí instalovat balíčky npm a registrovat servery MCP."
+            },
+            "allowSoulEdit": {
+                "label": "Upravit vlastní duši",
+                "description": "Kolega smí přepsat svou identitu v SOUL.md."
+            },
+            "autoMemory": {
+                "label": "Automatická paměť",
+                "description": "Po každé odpovědi si sám třídí vzpomínky."
+            }
+        },
+        "capabilities": {
+            "filesystem": {
+                "label": "Číst a zapisovat soubory",
+                "blurb": "Práce se soubory ve svém prostoru",
+                "help": "Kolega smí otevírat, vytvářet a upravovat soubory ve svém pracovním prostoru."
+            },
+            "shared": {
+                "label": "Sdílené soubory",
+                "blurb": "Práce se soubory, které sdílí všichni kolegové",
+                "help": "Kolega smí otevírat, vytvářet a upravovat soubory ve sdílené složce všech kolegů v pracovním prostoru."
+            },
+            "shell": {
+                "label": "Spouštět příkazy",
+                "blurb": "Spouštění příkazů na svém stroji",
+                "help": "Kolega smí spouštět příkazy v terminálu, instalovat nástroje a automatizovat úkoly."
+            },
+            "web": {
+                "label": "Procházet web",
+                "blurb": "Hledání a čtení webových stránek",
+                "help": "Kolega smí hledat na internetu a číst webové stránky, aby našel informace."
+            },
+            "browser": {
+                "label": "Používat prohlížeč",
+                "blurb": "Otevírání webů ve skutečném prohlížeči",
+                "help": "Kolega smí otevírat stránky ve skutečném prohlížeči Chromium, i weby vyžadující JavaScript nebo přihlášení, pořizovat snímky obrazovky a předat ti prohlížeč k přihlášení nebo captche."
+            },
+            "memory": {
+                "label": "Pamatovat si",
+                "blurb": "Ukládání a vybavování informací",
+                "help": "Kolega si smí ukládat fakta napříč běhy a později si je vybavit."
+            },
+            "db": {
+                "label": "Přístup k datům",
+                "blurb": "Dotazy do vlastní databáze",
+                "help": "Kolega smí číst a zapisovat strukturovaná data ve své databázi."
+            },
+            "brain": {
+                "label": "Používat firemní Brain",
+                "blurb": "Čtení toho, co firma schválila",
+                "help": "Kolega smí prohledávat a číst Brain, stránky o firmě schválené tvým týmem, a navrhovat změny, které před uložením zkontroluješ."
+            },
+            "sharedDb": {
+                "label": "Přístup ke sdíleným datům",
+                "blurb": "Dotazy do sdílené databáze",
+                "help": "Kolega smí číst a zapisovat databázi, kterou sdílí všichni kolegové v pracovním prostoru."
+            },
+            "skills": {
+                "label": "Používat dovednosti",
+                "blurb": "Spouštění dovedností",
+                "help": "Kolega smí pro specializované úkoly používat dovednosti, které máš nainstalované."
+            },
+            "self": {
+                "label": "Zlepšovat se",
+                "blurb": "Úprava vlastního nastavení",
+                "help": "Kolega si smí postupně ladit instrukce a nastavení."
+            },
+            "schedule": {
+                "label": "Plánovat úkoly",
+                "blurb": "Plánování práce na později",
+                "help": "Kolega smí plánovat úkoly, které se samy spustí ve zvolený čas."
+            },
+            "trigger": {
+                "label": "Reagovat na webhooky",
+                "blurb": "Spuštění, když ho zavolá jiná aplikace",
+                "help": "Kolega smí zveřejnit veřejné URL, která spustí běh, když je zavolá externí služba."
+            },
+            "callAgent": {
+                "label": "Pracovat s ostatními kolegy",
+                "blurb": "Delegování na kolegy",
+                "help": "Kolega smí předávat práci ostatním kolegům v pracovním prostoru."
+            },
+            "team": {
+                "label": "Vidět ostatní kolegy",
+                "blurb": "Čtení jejich rutin a běhů",
+                "help": "Kolega smí kontrolovat ostatní kolegy v pracovním prostoru: jejich stav, naplánované úkoly, spouštěče a poslední běhy, včetně nástrojů, které běh volal, když potřebuje pochopit selhání. Nic měnit nemůže. Běh může obsahovat data z připojených aplikací druhého kolegy."
+            },
+            "createAgent": {
+                "label": "Vytvářet další kolegy",
+                "blurb": "Přidávání kolegů do Box",
+                "help": "Kolega smí vytvářet nové kolegy v kterémkoli Box pracovního prostoru, s názvem, rolí a instrukcemi. Dostanou stejné schopnosti jako on, kromě této. Pokud to není na tvou žádost, nejdřív si vyžádá schválení. Ve výchozím stavu vypnuto."
+            },
+            "aiProviders": {
+                "label": "Vidět poskytovatele AI",
+                "blurb": "Použitý model, kredit a kvóty",
+                "help": "Kolega smí zjistit, na kterém poskytovateli AI a modelu běží, jaké další poskytovatele má prostor připojené a kolik u každého zbývá: kredit {brand} a limity předplatného Claude, Codex nebo OpenCode. Nic měnit nemůže."
+            },
+            "askUser": {
+                "label": "Ptát se tě",
+                "blurb": "Pauza s otázkou a možnostmi odpovědí",
+                "help": "Kolega se smí zastavit a před pokračováním ti položit otázku s možnostmi odpovědí."
+            },
+            "requestApproval": {
+                "label": "Žádat o schválení",
+                "blurb": "Pauza, dokud to neschválíš",
+                "help": "Kolega se smí zastavit a před provedením akce tě požádat o schválení nebo zamítnutí."
+            },
+            "cards": {
+                "label": "Ukazovat karty v chatu",
+                "blurb": "Náhled tabulky nebo souboru přímo v chatu",
+                "help": "Kolega smí do konverzace vložit náhledovou kartu: první řádky některé ze svých tabulek nebo soubor ze svého prostoru, který otevřeš jedním kliknutím."
+            },
+            "quickReplies": {
+                "label": "Navrhovat odpovědi",
+                "blurb": "Nabídka odpovědí na jedno kliknutí",
+                "help": "Kolega smí zprávu zakončit až třemi krátkými odpověďmi, které pošleš jedním kliknutím, třeba „Najdi dalších 100“."
+            },
+            "computer": {
+                "label": "Používat svůj počítač",
+                "blurb": "Vidět a ovládat vlastní obrazovku",
+                "help": "Kolega se smí dívat na svou plochu a klikat, psát a posouvat v prohlížeči, souborech a terminálu, když je potřeba v aplikaci nebo na webu pracovat ručně. Můžeš ho sledovat živě a během tvého ovládání obrazovky se pozastaví."
+            },
+            "remoteComputers": {
+                "label": "Používat propojené počítače",
+                "blurb": "Práce na počítačích, které lidé propojili",
+                "help": "Kolega smí spouštět příkazy, číst a zapisovat soubory a spouštět dlouhé úlohy na počítačích, které lidé propojili s prostorem z aplikace {brand} pro počítač, označených pomocí #. Každý příkaz i složka mimo povolené čekají na souhlas člověka v chatu, pokud majitel počítače neurčil jinak."
+            },
+            "sound": {
+                "label": "Zvuk",
+                "blurb": "Hudba, efekty a hlasy",
+                "help": "Kolega smí s OpenAI Sound vytvářet zvukové efekty, atmosféry, instrumentální hudbu a hlasy, ukládat je do souborů a přehrávat v chatu. Jen s placeným tarifem ChatGPT, každé generování se počítá do tarifu, bez písní a zpěvu."
+            },
+            "paidData": {
+                "label": "Leady, data a média",
+                "blurb": "Platí se z kreditů {brand}",
+                "help": "Kolega smí vyhledávat potenciální zákazníky, jejich pracovní e-maily, telefonní čísla a data o firmách, zjišťovat objemy vyhledávání, nápady na klíčová slova a zpětné odkazy, číst výsledky Google a místní podniky a veřejné profily a příspěvky na LinkedIn, TikTok, Instagram, X, YouTube, Facebook a Reddit, bez předplatného Apollo, Semrush nebo scrapovacích služeb. Na požádání také vytváří videa, hudbu a obrázky bez účtu Pika nebo fal.ai. Každé volání se platí z kreditů {brand} a kolega si nejdřív vyžádá schválení odhadované ceny."
+            },
+            "requestSecret": {
+                "label": "Žádat o přihlašovací údaj",
+                "blurb": "Pauza na klíč zadaný bezpečně",
+                "help": "Kolega se smí zastavit a požádat tě v maskovaném formuláři o klíč API nebo token. Hodnota se uloží jako proměnná kolegy a do konverzace se nikdy nedostane."
+            },
+            "aiProvidersNoCredits": {
+                "blurb": "Použitý model a kvóty",
+                "help": "Kolega smí zjistit, na kterém poskytovateli AI a modelu běží, jaké další poskytovatele má prostor připojené a kolik zbývá v předplatném Claude, Codex nebo OpenCode. Nic měnit nemůže."
+            }
+        },
+        "paidDataAlwaysAllow": {
+            "label": "Utrácet bez ptaní",
+            "description": "Přeskočí schválení ceny, takže naplánované běhy a delegované úkoly mohou používat placená data i bez tebe."
+        },
+        "skillWriting": {
+            "label": "Vytvářet a upravovat dovednosti"
+        },
+        "keepConsentBanners": {
+            "label": "Zachovat lišty cookies",
+            "description": "Lišty se souhlasem zůstanou na stránce a nic se nepřijme, takže web uvidíš jako nový návštěvník."
+        },
+        "freshSession": {
+            "label": "Každou návštěvu začít bez cookies",
+            "description": "Stránky se otevírají bez cookies a přihlášení uložených v prohlížeči; ty zůstanou beze změny."
+        },
+        "allowedSites": {
+            "title": "Povolené weby",
+            "subdomains": "Včetně subdomén. Přidáš klávesou Enter.",
+            "inputLabel": "Web k povolení",
+            "placeholderEnter": "Přidej web, např. yorby.ai",
+            "remove": "Odebrat {site}",
+            "modeAny": "Jakýkoli web",
+            "modeOnly": "Jen tyto weby",
+            "invalid": "Zadej web, např. yorby.ai."
+        },
+        "presets": {
+            "label": "Předvolba",
+            "full": {
+                "label": "Plný přístup",
+                "description": "Všechny schopnosti zapnuté: čte, zapisuje, spouští a jedná za tebe."
+            },
+            "readOnly": {
+                "label": "Jen pro čtení",
+                "description": "Čte soubory, web a své aplikace. Nic nezapisuje, neodesílá ani nespouští.",
+                "needsUpdate": "Stroj tvého pracovního prostoru to bude umět po další aktualizaci.",
+                "notForKind": "Chief of Staff si nástroje ponechává: řídí za tebe pracovní prostor."
+            },
+            "chatOnly": {
+                "label": "Jen chat",
+                "description": "Odpovídá v konverzaci s pamětí a dovednostmi. Bez souborů, webu a příkazů."
+            },
+            "custom": {
+                "label": "Vlastní",
+                "description": "Schopnosti nastavené po jedné níže."
+            },
+            "readsOnly": "Jen čte"
+        },
+        "approver": {
+            "label": "Schvaluje",
+            "inChat": "Člověk v chatu",
+            "owner": "Vlastník"
+        }
+    },
+    "agentPanelTriggers": {
+        "emptyTitle": "Zatím žádné spouštěče",
+        "emptyDescription": "Spouštěč dá kolegovi veřejné URL. Kdykoli ho jiná služba zavolá, kolega se spustí s přijatými daty.",
+        "summary": "{methods} · {count, plural, one {# volání} few {# volání} many {# volání} other {# volání}}",
+        "paused": "pozastaveno",
+        "neverCalled": "Zatím nevoláno"
+    },
+    "triggerEditor": {
+        "saveFailed": "Uložení selhalo",
+        "rotateFailed": "Tajemství se nepodařilo změnit",
+        "deleteFailed": "Smazání selhalo",
+        "titleEdit": "Upravit spouštěč",
+        "titleReadOnly": "Spouštěč",
+        "titleNew": "Nový spouštěč",
+        "history": "Historie",
+        "name": "Název",
+        "nameLockedHelper": "Název nejde změnit (určuje URL).",
+        "nameHelper": "URL se odvozuje z tohoto názvu.",
+        "namePlaceholder": "GitHub push",
+        "description": "Popis",
+        "descriptionPlaceholder": "Spustí se po commitu do main",
+        "methods": "Přijímané metody",
+        "methodsGetHelper": "GET je pro služby, které umí zavolat jen prosté URL. Náhledy odkazů a návštěvy z prohlížeče se ignorují.",
+        "methodsHelper": "Většina služeb posílá POST.",
+        "modelHelper": "Model, na kterém spouštěč po spuštění běží. Vyžaduje klíč API poskytovatele.",
+        "enabled": "Zapnuto",
+        "prompt": "Prompt spouštěče",
+        "promptDialogTitle": "Upravit prompt spouštěče",
+        "promptHelper": "Co kolega provede po zavolání URL. Pod to se přiloží data od volajícího.",
+        "promptPlaceholder": "Právě dorazil commit. Zkontroluj diff v datech a pošli shrnutí do Slack.",
+        "delete": "Smazat spouštěč",
+        "deleteConfirm": "Smazat {name}?",
+        "deleteConfirmUnnamed": "Smazat tento spouštěč?",
+        "deleteDescription": "Jeho URL webhooku přestane hned odpovídat. Cokoli ho stále volá, začne selhávat.",
+        "saveChanges": "Uložit změny",
+        "create": "Vytvořit spouštěč",
+        "verification": "Ověřit odesílatele",
+        "verificationNone": "Jen URL",
+        "verificationHmac": "Podpis (HMAC-SHA256)",
+        "verificationBodyToken": "Token v těle",
+        "verificationNoneHelper": "Běh může spustit každý, kdo zná URL.",
+        "verificationHmacHelper": "Odesílatel podepisuje surové tělo sdíleným tajemstvím. Volání s chybným nebo chybějícím podpisem se odmítne.",
+        "verificationBodyTokenHelper": "Odesílatel vloží do těla sdílený token. Ten se zkontroluje a odstraní, než kolega data uvidí.",
+        "verificationJwt": "Podepsaný token (JWT)",
+        "verificationJwtHelper": "Odesílatel podepisuje krátkodobý token svým soukromým klíčem (RS256 nebo ES256). Musí vypršet do hodiny, obsahovat jti a každý funguje jen jednou.",
+        "publicKey": "Veřejný klíč z Vault",
+        "publicKeyHelper": "Proměnná s veřejným klíčem odesílatele na jednom řádku: PEM s \\n místo zalomení, jeho base64, JWK nebo JWKS.",
+        "jwtHeader": "Hlavička tokenu",
+        "jwtHeaderHelper": "Hlavička, která nese token. Může před ním být „Bearer “.",
+        "jwtIssuer": "Vydavatel",
+        "jwtIssuerHelper": "Pokud je vyplněný, musí se shodovat iss tokenu.",
+        "jwtAudience": "Příjemce",
+        "jwtAudienceHelper": "Pokud je vyplněný, musí ho obsahovat aud tokenu.",
+        "trusted": "Důvěřovat ověřeným voláním",
+        "trustedHelper": "Volání, která projdou kontrolou, spustí běh bez prověření na podstrčené příkazy. Co kolega čte přes nástroje, se dál prověřuje.",
+        "secret": "Tajemství z Vault",
+        "secretPlaceholder": "Vyber proměnnou",
+        "secretHelper": "Zobrazují se jen proměnné přiřazené tomuto kolegovi.",
+        "secretNone": "Nejdřív tomuto kolegovi přiřaď tajemství z Vault.",
+        "secretDetached": "{name} už není přiřazeno tomuto kolegovi, takže se všechna volání odmítají.",
+        "signatureHeader": "Hlavička podpisu",
+        "signatureHeaderPlaceholder": "X-Signature",
+        "signaturePrefix": "Předpona podpisu",
+        "signaturePrefixHelper": "Text před podpisem, například sha256=. Funguje hex i base64.",
+        "tokenField": "Pole s tokenem",
+        "tokenFieldHelper": "Pole v těle JSON nebo formuláře, které nese token.",
+        "deliveryHeader": "Hlavička s ID doručení",
+        "deliveryHeaderPlaceholder": "X-Delivery-Id",
+        "deliveryHeaderHelper": "Dvakrát poslané doručení spustí jen jeden běh.",
+        "headerInvalid": "Jen písmena, číslice, pomlčky a podtržítka.",
+        "conversationKey": "Klíč konverzace",
+        "conversationKeyHelper": "Volání se stejným klíčem pokračují v jedné konverzaci.",
+        "conversationKeyInvalid": "Načti z dat aspoň jedno '{field}'.",
+        "conversationKeyNeedsUpdate": "Engine tohoto kolegy je na klíč konverzace moc starý. Aktualizuj ho a ulož znovu.",
+        "verificationNeedsUpdate": "Engine tohoto kolegy je na ověřování volání moc starý. Aktualizuj ho a ulož znovu.",
+        "verificationUnreadableTitle": "Všechna volání se odmítají",
+        "verificationUnreadable": "Ověření tohoto spouštěče nejde přečíst, takže žádné volání nespustí běh. Vyber níže režim a ulož, tím ho nahradíš."
+    },
+    "triggerUrlField": {
+        "label": "URL webhooku",
+        "noSecretHelper": "Výměna vydá nové tajemství a k němu patřící URL.",
+        "noSecret": "Spouštěč zatím nemá tajemství, a tedy ani URL.",
+        "getUrl": "Získat URL",
+        "helper": "Běh může spustit každý, kdo toto URL má. Zacházej s ním jako s tajemstvím. Zkopírování, náhled v chatu ani otevření v prohlížeči nic nespustí.",
+        "verifiedHelper": "Běh spustí jen volání, která projdou kontrolou níže. Zkopírování, náhled v chatu ani otevření v prohlížeči nic nespustí.",
+        "copy": "Kopírovat URL webhooku",
+        "rotateConfirm": "Vyměnit tajemství webhooku?",
+        "rotateDescription": "Současné URL přestane hned fungovat. Nové musíš vložit všude, odkud se spouštěč volá.",
+        "rotateAction": "Obměnit",
+        "rotate": "Vyměnit tajemství"
+    },
+    "agentPanelScheduled": {
+        "new": "Nový",
+        "emptyTitle": "Zatím žádné naplánované úkoly",
+        "emptyDescription": "Požádej kolegu, ať něco dělá podle plánu (denní report, týdenní souhrn), a opakované úkoly se ukážou tady.",
+        "paused": "pozastaveno",
+        "noExecutions": "Zatím žádné běhy",
+        "picker": {
+            "when": "Kdy",
+            "notSet": "Nenastaveno",
+            "describe": "Popiš plán",
+            "describePlaceholder": "každý pracovní den v 8:00",
+            "update": "Upravit plán",
+            "once": "Jednou",
+            "repeats": "Opakovaně",
+            "date": "Datum",
+            "time": "Čas",
+            "minute": "Minuta",
+            "dayOfMonth": "Den v měsíci",
+            "repeat": {
+                "hourly": "Každou hodinu",
+                "daily": "Každý den",
+                "weekly": "{count, plural, one {Každý týden} few {Každé # týdny} many {Každého # týdne} other {Každých # týdnů}}",
+                "monthly": "Každý měsíc",
+                "custom": "Vlastní"
+            },
+            "nextRun": "Další běh <strong>{date}</strong>",
+            "past": "Tento čas už uplynul"
+        },
+        "editor": {
+            "saveFailed": "Uložení selhalo",
+            "runFailed": "Spuštění selhalo",
+            "deleteFailed": "Smazání selhalo",
+            "titleEdit": "Upravit úkol",
+            "titleReadOnly": "Úkol",
+            "titleNew": "Nový úkol",
+            "history": "Historie",
+            "name": "Název",
+            "nameLockedHelper": "Název nejde změnit (určuje slug).",
+            "namePlaceholder": "Denní souhrn",
+            "description": "Popis",
+            "descriptionPlaceholder": "Ranní shrnutí",
+            "timezone": "Časové pásmo",
+            "modelHelper": "Model, na kterém úkol po spuštění běží. Vyžaduje klíč API poskytovatele.",
+            "enabled": "Zapnuto",
+            "prompt": "Prompt úkolu",
+            "promptDialogTitle": "Upravit prompt úkolu",
+            "promptHelper": "Prompt, který kolega provede při spuštění úkolu (pokaždé v nové relaci).",
+            "promptPlaceholder": "Shrň včerejší poznámky a pošli mi souhrn e-mailem.",
+            "setupPendingContinue": "Test Run se odemkne po dokončení nastavení. <link>Pokračovat v nastavení</link>",
+            "setupPendingStart": "Test Run se odemkne po dokončení nastavení. Nejdřív ho spusť z chatu.",
+            "delete": "Smazat úkol",
+            "deleteConfirm": "Smazat {name}?",
+            "deleteConfirmUnnamed": "Smazat tento úkol?",
+            "deleteDescription": "Úkol se přestane spouštět a plán se odstraní. Dosavadní běhy zůstanou.",
+            "testRun": "Zkušební běh",
+            "saveChanges": "Uložit změny",
+            "create": "Vytvořit úkol"
+        },
+        "count": "{count, plural, one {# naplánovaný úkol} few {# naplánované úkoly} many {# naplánovaného úkolu} other {# naplánovaných úkolů}}",
+        "script": {
+            "runInstead": "Místo toho spouštět příkaz, bez modelu",
+            "instructionInstead": "Místo toho napsat instrukci",
+            "onlineOnly": "Běží jen, když je tento počítač online.",
+            "command": "Příkaz",
+            "folder": "Složka",
+            "stopAfter": "Zastavit po",
+            "timeoutMinutes": "{minutes} min",
+            "timeoutHours": "{hours, plural, one {# hodina} few {# hodiny} many {# hodiny} other {# hodin}}",
+            "notifyFailures": "Upozornit jen při selhání",
+            "notifyHelper": "Každý běh si ukládá výstup a návratový kód.",
+            "runNow": "Spustit teď",
+            "neverRan": "Zatím neběželo",
+            "rowSucceeded": "Kód 0 za {duration} · {time}",
+            "rowFailed": "Selhalo, kód {code} · {time}",
+            "rowFailedNoCode": "Selhalo · {time}",
+            "cardSucceeded": "Úspěch",
+            "cardFailed": "Selhalo, kód {code}",
+            "cardFailedNoCode": "Selhalo",
+            "running": "Běží",
+            "exitCode": "kód {code}",
+            "noExitCode": "bez kódu",
+            "noOutput": "Nic nevypsalo."
+        }
+    },
+    "taskNotifyField": {
+        "label": "Upozornit mě",
+        "muted": "Tento kolega je ztlumený"
+    },
+    "taskOutcomeFooter": {
+        "lastRun": "poslední běh před {time}",
+        "neverRan": "Zatím neběželo",
+        "failed": "Selhalo",
+        "done": "Hotovo"
+    },
+    "modelsShared": {
+        "boxManageReason": "Změnit to může jen správce nebo manažer tohoto Box",
+        "creditPaused": "Kredity {brand} jsou pozastavené",
+        "creditNotIncluded": "Tvůj tarif neobsahuje žádné kredity {brand}",
+        "requestQuota": "Požádat o kvótu"
+    },
+    "modelSelector": {
+        "setUp": "Nastavit model",
+        "defaultLabel": "Výchozí · {model}",
+        "select": "Vybrat model",
+        "loading": "Načítání",
+        "empty": "Žádné modely",
+        "workspaceDefault": "Výchozí pro prostor",
+        "smartRouting": "Chytré směrování",
+        "smartRoutingLead": "Každý chat pošle správnému modelu",
+        "smartRoutingFallback": "Záložně {model} u {connection}",
+        "smartRoutingFallbackModel": "Záložně {model}",
+        "smartRoutingNoRoute": "Nejdřív přidej trasu u poskytovatelů AI",
+        "pinned": "Připnuté",
+        "pin": "Připnout {model}",
+        "unpin": "Odepnout {model}",
+        "refused": "{model} · {reason}. Vyber níže jiný model.",
+        "refusedLocked": "{model} · {reason}. Jiný model může vybrat jen správce nebo manažer tohoto Box.",
+        "pillWithEffort": "{model} · {effort}",
+        "reasoning": "Uvažování",
+        "reasoningOf": "Uvažování modelu {model}",
+        "effortDefault": "Výchozí",
+        "effortLow": "Nízké",
+        "effortMedium": "Střední",
+        "effortHigh": "Vysoké",
+        "effortXhigh": "Velmi vysoké",
+        "effortMax": "Max",
+        "effortUltra": "Ultra",
+        "effortDefaultHint": "Volba poskytovatele",
+        "effortLowHint": "Rychlé odpovědi",
+        "effortMediumHint": "Vyvážené",
+        "effortHighHint": "Přemýšlí déle",
+        "defaultFor": "Výchozí pro {name}",
+        "effortXhighHint": "Přemýšlí mnohem déle",
+        "effortMaxHint": "Nejhlubší přemýšlení",
+        "effortUltraHint": "Nejdelší a nejdražší běhy"
+    },
+    "modelPickerProviders": {
+        "pitch": {
+            "claude": {
+                "plan": "Claude Pro nebo Max",
+                "hint": "Přihlas se svým účtem Claude",
+                "nudge": "Máš Claude Pro nebo Max?"
+            },
+            "codex": {
+                "plan": "ChatGPT Plus nebo Pro",
+                "hint": "Přihlas se svým účtem ChatGPT",
+                "nudge": "Máš ChatGPT Plus nebo Pro?"
+            },
+            "grok": {
+                "plan": "SuperGrok",
+                "hint": "Přihlas se svým účtem xAI",
+                "nudge": "Máš SuperGrok?"
+            },
+            "antigravity": {
+                "plan": "Google AI Pro nebo Ultra",
+                "hint": "Přihlas se svým účtem Google",
+                "nudge": "Máš Google AI Pro?"
+            },
+            "microsoft": {
+                "plan": "Microsoft 365 Copilot",
+                "hint": "Přihlas se pracovním účtem",
+                "nudge": "Máš Microsoft 365 Copilot?"
+            },
+            "kimi": {
+                "plan": "Kimi Code",
+                "hint": "Přihlas se svým účtem Kimi",
+                "nudge": "Máš Kimi Code?"
+            }
+        },
+        "hints": {
+            "claude": "Pro nebo Max",
+            "codex": "Plus nebo Pro",
+            "anthropic": "Modely Claude",
+            "openai": "Modely GPT",
+            "google": "Modely Gemini",
+            "openrouter": "Všechny modely",
+            "grok": "SuperGrok",
+            "antigravity": "Pro nebo Ultra",
+            "azure": "Rozpočet tvé firmy",
+            "microsoft": "Business nebo Enterprise",
+            "kimi": "Kimi Code"
+        },
+        "pitchHeading": "Využij tarif, který už platíš",
+        "connect": "Připojit",
+        "addProvider": "Přidat poskytovatele",
+        "sections": {
+            "subscription": "Předplatné",
+            "api": "Klíč API"
+        },
+        "connected": "Připojeno",
+        "manage": "Spravovat připojení"
+    },
+    "coworkerRoutes": {
+        "followsReason": "Přizpůsob si je a změň trasy tohoto kolegy",
+        "customize": "Přizpůsobit",
+        "reset": "Použít trasy prostoru",
+        "editWorkspace": "Upravit trasy prostoru",
+        "full": "Nejvýše {max} tras",
+        "resetToBox": "Použít trasy {box}",
+        "editBox": "Upravit trasy {box}"
+    },
+    "runModelField": {
+        "label": "Model",
+        "placeholder": "Vybrat model",
+        "coworkerDefault": "Výchozí pro kolegu",
+        "coworkerDefaultWithModel": "Výchozí pro kolegu · {model}",
+        "current": "Aktuální",
+        "smartRouting": "Chytré směrování",
+        "smartRoutingHint": "Trasu vybere při uložení",
+        "smartRoutingRoute": "Chytré směrování → {route} ({model})",
+        "smartRoutingOther": "Chytré směrování → Cokoli jiného ({model})",
+        "smartRoutingNoRoute": "Nejdřív přidej trasu u poskytovatelů AI"
+    },
+    "planLimitHint": {
+        "windows": {
+            "session": "Relace",
+            "fiveHour": "5 hodin",
+            "weekly": "Týdenní",
+            "monthly": "Měsíční",
+            "modelWeekly": "{label}: týdenní",
+            "modelWeeklyUnnamed": "Model: týdenní"
+        },
+        "windowUsed": "{name}: využito {percent}",
+        "windowResets": "{name}: využito {percent}, obnoví se {when}",
+        "paused": "Pozastaveno",
+        "notIncluded": "Není součástí",
+        "credit": {
+            "usedUpOn": "Měsíční kredity vyčerpány, zpět {date}",
+            "usedUpNextMonth": "Měsíční kredity vyčerpány, zpět příští měsíc",
+            "usageOn": "Měsíční kredity: využito {percent} %, obnoví se {date}",
+            "usageNextMonth": "Měsíční kredity: využito {percent} %, obnoví se příští měsíc"
+        }
+    },
+    "skillEditor": {
+        "titleView": "Dovednost",
+        "titleEdit": "Upravit dovednost",
+        "titleNew": "Nová dovednost",
+        "download": "Stáhnout dovednost",
+        "connectorManaged": "Tuto dovednost dodává aplikace a spravuje se automaticky.",
+        "name": "Název",
+        "nameLocked": "Název nejde změnit (určuje slug).",
+        "namePlaceholder": "Rešerše na webu",
+        "description": "Popis",
+        "descriptionPlaceholder": "Jak prozkoumat téma",
+        "procedure": "Postup",
+        "procedureDialogTitle": "Upravit postup",
+        "procedurePlaceholder": "1. Najít zdroje\n2. Stáhnout\n3. Shrnout",
+        "delete": "Smazat dovednost",
+        "deleteTitle": "Smazat {name}?",
+        "deleteTitleUnnamed": "Smazat tuto dovednost?",
+        "deleteDescription": "Dovednost a všechny její soubory se kolegovi odeberou. Nejde to vrátit zpět.",
+        "saveChanges": "Uložit změny",
+        "create": "Vytvořit dovednost",
+        "saveFailed": "Uložení selhalo",
+        "downloadFailed": "Dovednost se nepodařilo stáhnout",
+        "deleteFailed": "Smazání selhalo"
+    },
+    "skillFileEditor": {
+        "readFailed": "Soubor se nepodařilo přečíst",
+        "saveFailed": "Uložení selhalo",
+        "deleteFailed": "Smazání selhalo",
+        "truncated": "Soubor je na úpravy tady příliš velký; zobrazuje se jen prvních 100 000 znaků.",
+        "delete": "Smazat soubor",
+        "deleteTitle": "Smazat {path}?",
+        "deleteDescription": "Soubor se z dovednosti odebere. Nejde to vrátit zpět.",
+        "saveChanges": "Uložit změny"
+    },
+    "skillFilesSection": {
+        "label": "Přiložené soubory",
+        "helper": "Sem patří dlouhé checklisty, banky a korpusy. Kolega je čte, jen když na ně postup odkazuje.",
+        "empty": "Žádné přiložené soubory.",
+        "pathRequired": "Zadej cestu k souboru, například references/checklist.md",
+        "createFailed": "Soubor se nepodařilo vytvořit",
+        "deleteFailed": "Soubor se nepodařilo smazat",
+        "deleteLabel": "Smazat {path}",
+        "deleteTitle": "Smazat {path}?",
+        "deleteDescription": "Soubor se z dovednosti odebere. Nejde to vrátit zpět.",
+        "add": "Přidat",
+        "cancel": "Zrušit",
+        "addFile": "Přidat soubor"
+    },
+    "agentPanelSkills": {
+        "notFound": "Dovednost nenalezena",
+        "fileTooLarge": "Soubor je příliš velký (max. 10 MB)",
+        "importFailed": "Dovednost se nepodařilo importovat",
+        "folderImportFailed": "import selhal",
+        "folderFailure": "{name}: {error}",
+        "readFolderFailed": "Složku se nepodařilo přečíst",
+        "imported": "{count, plural, one {Importována # dovednost} few {Importovány # dovednosti} many {Importováno # dovednosti} other {Importováno # dovedností}}",
+        "importedSkipped": "{count, plural, one {Importována # dovednost} few {Importovány # dovednosti} many {Importováno # dovednosti} other {Importováno # dovedností}}, {skipped, plural, one {přeskočen # netextový soubor} few {přeskočeny # netextové soubory} many {přeskočeno # netextového souboru} other {přeskočeno # netextových souborů}}",
+        "upload": "Nahrát",
+        "markdownFile": "Soubor Markdown",
+        "skillFolder": "Složka dovednosti",
+        "newSkill": "Nová",
+        "emptyTitle": "Zatím žádné dovednosti",
+        "emptyDescription": "Dovednosti jsou opakovaně použitelné postupy krok za krokem, které se kolega naučí, aby opakované úkoly dělal pokaždé stejně.",
+        "appBadge": "Aplikace",
+        "count": "{count, plural, one {# dovednost} few {# dovednosti} many {# dovednosti} other {# dovedností}}",
+        "ownGroup": "Jen {name}",
+        "brainGroup": "Z Brain",
+        "toBrain": "Do Brain",
+        "toBrainHint": "Přesuň ji do Brain a vyber, kdo další ji bude používat",
+        "fromBrain": "Z Brain",
+        "fromBrainSearch": "Hledat dovednosti v Brain",
+        "fromBrainHeading": "{name} je zatím nepoužívá",
+        "fromBrainEmpty": "{name} už používá všechny dovednosti z Brain.",
+        "usedBySummary": "Používá: {summary}",
+        "reasonWorkspace": "Pracovní prostor",
+        "remove": "Odebrat",
+        "removeFromBox": "Přichází s Box {box}. Změnit ji můžeš v Brain.",
+        "removeFromWorkspace": "Sdílená s celým prostorem. Změnit ji můžeš v Brain.",
+        "addedFromBrain": "{name} teď používá {skill}",
+        "removedFromBrain": "{name} už nepoužívá {skill}"
+    },
+    "shareAgentDialog": {
+        "title": "Sdílet: {name}",
+        "description": "Co udělal, nebo přímo kolegu.",
+        "choice": {
+            "copy": {
+                "title": "Poslat kolegu"
+            },
+            "stats": {
+                "title": "Ukázat jeho statistiky"
+            }
+        },
+        "done": "Hotovo",
+        "cancel": "Zrušit",
+        "packing": "Balím kolegu…",
+        "createLink": "Vytvořit odkaz",
+        "addCoworkers": "Přidat kolegy",
+        "carried": {
+            "memories": "{count, plural, one {# vzpomínku} few {# vzpomínky} many {# vzpomínky} other {# vzpomínek}}",
+            "database": "{count, plural, one {jeho databázi} few {jejich databáze} many {jejich databáze} other {jejich databáze}} ({size}, bez kontroly tajemství)",
+            "files": "{count, plural, one {# soubor z prostoru} few {# soubory z prostoru} many {# souboru z prostoru} other {# souborů z prostoru}}"
+        },
+        "confirmTitle": "Poslat {name} i s daty?",
+        "confirmDescription": "{count, plural, one {Kopie ponese} few {Kopie ponesou} many {Kopie ponesou} other {Kopie ponesou}} {items}. Kdo má odkaz, přečte si všechno, dokud odkaz nezneplatníš."
+    },
+    "shareAgentLink": {
+        "label": "Odkaz ke sdílení",
+        "reused": "{count, plural, one {Odkaz se stejnými odpověďmi už pro tohoto kolegu existoval, tady je místo druhé kopie.} few {Odkaz se stejnými odpověďmi už pro tyto kolegy existoval, tady je místo druhé kopie.} many {Odkaz se stejnými odpověďmi už pro tyto kolegy existoval, tady je místo druhé kopie.} other {Odkaz se stejnými odpověďmi už pro tyto kolegy existoval, tady je místo druhé kopie.}}",
+        "fresh": "{count, plural, one {Kdo má tento odkaz, může si přidat kopii kolegy na svou nástěnku. Zneplatnit ho můžeš kdykoli.} few {Kdo má tento odkaz, může si přidat kopie těchto # kolegů na svou nástěnku. Zneplatnit ho můžeš kdykoli.} many {Kdo má tento odkaz, může si přidat kopie těchto # kolegů na svou nástěnku. Zneplatnit ho můžeš kdykoli.} other {Kdo má tento odkaz, může si přidat kopie těchto # kolegů na svou nástěnku. Zneplatnit ho můžeš kdykoli.}}",
+        "copy": "Kopírovat odkaz ke sdílení"
+    },
+    "shareAgentSend": {
+        "alwaysTitle": "{count, plural, one {Vždy s ním} few {Vždy s nimi} many {Vždy s nimi} other {Vždy s nimi}}",
+        "always": {
+            "personality": "{count, plural, one {Jeho osobnost} few {Jejich osobnosti} many {Jejich osobnosti} other {Jejich osobnosti}}",
+            "skills": "{count, plural, one {Jeho dovednosti} few {Jejich dovednosti} many {Jejich dovednosti} other {Jejich dovednosti}}",
+            "routines": "{count, plural, one {Jeho rutiny} few {Jejich rutiny} many {Jejich rutiny} other {Jejich rutiny}}",
+            "webhooks": "{count, plural, one {Jeho webhooky} few {Jejich webhooky} many {Jejich webhooky} other {Jejich webhooky}}"
+        },
+        "dataTitle": "{count, plural, one {Jeho data, pokud chceš} few {Jejich data, pokud chceš} many {Jejich data, pokud chceš} other {Jejich data, pokud chceš}}",
+        "memories": "Vzpomínky",
+        "memoriesCount": "{count, plural, one {# vzpomínka} few {# vzpomínky} many {# vzpomínky} other {# vzpomínek}} · {size}",
+        "memoriesEmpty": "Zatím si nic nepamatuje",
+        "database": "Databáze kolegy",
+        "databaseSize": "{size} · bez kontroly tajemství",
+        "databaseEmpty": "Zatím žádné tabulky",
+        "files": "Soubory prostoru",
+        "filesCount": "{count, plural, one {# soubor} few {# soubory} many {# souboru} other {# souborů}} · {size}",
+        "filesEmpty": "Zatím žádné soubory",
+        "neverTitle": "Nikdy neodejde",
+        "never": {
+            "keys": "{count, plural, =0 {Tvoje klíče API} one {Tvůj # klíč API} few {Tvoje # klíče API} many {Tvého # klíče API} other {Tvých # klíčů API}}",
+            "accounts": "{count, plural, =0 {Tvoje připojené účty} one {Tvůj # připojený účet} few {Tvoje # připojené účty} many {Tvého # připojeného účtu} other {Tvých # připojených účtů}}",
+            "conversations": "Tvoje konverzace"
+        }
+    },
+    "shareAgentStats": {
+        "card": {
+            "portrait": "Jeho role",
+            "start": "Čerstvě tu",
+            "work": "Jeho práce",
+            "apps": "Jeho aplikace",
+            "hour": "Jeho hodina",
+            "invite": "Pořiď si svého"
+        },
+        "cardLabel": "{label}, karta {index} z {count}",
+        "format": "Formát",
+        "story": "Příběh",
+        "square": "Čtverec",
+        "download": "Stáhnout",
+        "copyLink": "Kopírovat odkaz",
+        "shareOn": "Sdílet na {network}",
+        "shareText": "Tohle je {name}, můj kolega v {brand}.",
+        "failed": "Nevyšlo to. Zkus to znovu.",
+        "downloadFailed": "Kartu se nepodařilo stáhnout. Zkus to znovu.",
+        "loadFailed": "Karty se nepodařilo vykreslit: stroj neodpověděl. Zkus to za chvíli znovu.",
+        "retry": "Zkusit znovu",
+        "publishTitle": "Zveřejnit stránku {name}?",
+        "publishBody": "Kdo má odkaz, uvidí jeho karty: jméno, tvář a čísla. Konverzace nikdy.",
+        "publish": "Zveřejnit",
+        "stopSharing": "Přestat sdílet",
+        "stopTitle": "Přestat sdílet stránku {name}?",
+        "stopBody": "Odkaz hned přestane fungovat: kdo ho otevře z příspěvku nebo zprávy, nic nenajde. Nové sdílení vytvoří nový odkaz.",
+        "stopped": "Stránka je zase soukromá"
+    },
+    "sharedLinksSection": {
+        "revokeFailed": "Odkaz se nepodařilo zneplatnit",
+        "revoked": "Odkaz zneplatněn",
+        "revokedDescription": "{count, plural, one {Kopie, kterou nesl, byla smazána. Kdo ho teď otevře, nic nedostane.} few {Kopie, které nesl, byly smazány. Kdo ho teď otevře, nic nedostane.} many {Kopie, které nesl, byly smazány. Kdo ho teď otevře, nic nedostane.} other {Kopie, které nesl, byly smazány. Kdo ho teď otevře, nic nedostane.}}",
+        "carried": {
+            "memories": "Vzpomínky",
+            "database": "Databáze",
+            "files": "Soubory"
+        },
+        "notUsed": "Zatím nepoužito",
+        "added": "Přidáno {count, plural, one {#krát} few {#krát} many {#krát} other {#krát}}",
+        "agentOnly": "Jen kolega, bez dat",
+        "with": "Spolu s: {names}",
+        "copy": "Kopírovat odkaz ke sdílení",
+        "revokeTitle": "Zneplatnit tento odkaz?",
+        "revokeDescription": "{count, plural, one {Kopie, kterou nese, se hned smaže. Kdo už si kolegu přidal, ho bude mít dál.} few {# kopie, které nese, se hned smažou. Kdo už si je přidal, bude je mít dál.} many {# kopie, které nese, se hned smaže. Kdo už si je přidal, bude je mít dál.} other {# kopií, které nese, se hned smaže. Kdo už si je přidal, bude je mít dál.}}",
+        "revoke": "Zneplatnit",
+        "revokeLabel": "Zneplatnit tento odkaz"
+    },
+    "sharedAgentContents": {
+        "memories": "{count, plural, one {# vzpomínka} few {# vzpomínky} many {# vzpomínky} other {# vzpomínek}}",
+        "memoriesSubtitle": "Všechno, co se zatím naučil",
+        "database": "Jeho databáze",
+        "databaseSubtitle": "Jeho vlastní tabulky i s řádky",
+        "files": "{count, plural, one {# soubor z prostoru} few {# soubory z prostoru} many {# souboru z prostoru} other {# souborů z prostoru}}",
+        "keys": "{count, plural, one {# klíč API} few {# klíče API} many {# klíče API} other {# klíčů API}}",
+        "keysSubtitle": "Doplníš si je",
+        "mcpAuth": "{count, plural, one {# služba k novému přihlášení} few {# služby k novému přihlášení} many {# služby k novému přihlášení} other {# služeb k novému přihlášení}}",
+        "mcpAuthSubtitle": "Na tvé vlastní účty",
+        "agentOnly": "Jen kolega",
+        "agentOnlySubtitle": "Žádná data s ním necestují",
+        "connectorsNote": "Tyhle si připojíš na vlastní účty.",
+        "triggersNote": "Každý dostane vlastní nové URL."
+    },
+    "useShareAgentFlow": {
+        "failedRequest": "Požadavek neprošel. Zkontroluj připojení a zkus to znovu."
+    },
+    "agentTabs": {
+        "chat": {
+            "label": "Chat",
+            "description": "Mluv s tímto kolegou"
+        },
+        "actions": {
+            "label": "K vyřízení",
+            "description": "Věci, které potřebují tvou pozornost"
+        },
+        "services": {
+            "label": "Aplikace",
+            "description": "Hotové integrace, které kolega může používat"
+        },
+        "mcp": {
+            "label": "MCP",
+            "description": "Servery Model Context Protocol"
+        },
+        "skills": {
+            "label": "Dovednosti",
+            "description": "Dovednosti, které kolega umí spustit"
+        },
+        "data": {
+            "label": "Databáze",
+            "description": "Data tohoto kolegy"
+        },
+        "memories": {
+            "label": "Znalosti",
+            "description": "Co si tento kolega pamatuje"
+        },
+        "files": {
+            "label": "Soubory",
+            "description": "Soubory tohoto kolegy"
+        },
+        "published": {
+            "label": "Zveřejněné",
+            "description": "Co kolega zveřejnil a kdo to může otevřít"
+        },
+        "scheduled": {
+            "label": "Rutiny",
+            "description": "Opakované a naplánované úkoly"
+        },
+        "triggers": {
+            "label": "Spouštěče",
+            "description": "Veřejná URL, která po zavolání spustí běh"
+        },
+        "tools": {
+            "label": "Schopnosti",
+            "description": "Nástroje, které kolega může používat"
+        },
+        "monitoring": {
+            "label": "Sledování",
+            "description": "Využití, náklady a aktivita kolegy"
+        },
+        "logs": {
+            "label": "Protokoly",
+            "description": "Aktivita a protokoly běhů"
+        },
+        "settings": {
+            "label": "Nastavení",
+            "description": "Nastav tohoto kolegu"
+        }
+    },
+    "accessSummary": {
+        "youManage": "Tohoto kolegu spravuješ",
+        "youCanUse": "Tohoto kolegu můžeš používat",
+        "everyone": "Všichni v pracovním prostoru",
+        "adminsOnly": "Jen správci",
+        "peopleViaBox": "{count, plural, one {# člověk} few {# lidé} many {# člověka} other {# lidí}} přes Box {box}"
+    },
+    "agentLockedOverlay": {
+        "saved": "Konverzace, paměť, dovednosti, plány i soubory jsou uložené.",
+        "savedUntil": "Konverzace, paměť, dovednosti, plány i soubory jsou uložené do {date}.",
+        "paused": {
+            "title": "{name} má pauzu spolu s tvým prostorem",
+            "subscribeToResume": "Pořiď si předplatné a {name} naváže přesně tam, kde skončil.",
+            "updatePaymentToResume": "Aktualizuj platbu a {name} naváže přesně tam, kde skončil.",
+            "updatePayment": "Aktualizovat platbu",
+            "subscribe": "Obnovit předplatným",
+            "backOn": "{name} se vrátí s tvým prostorem {date}."
+        },
+        "restoring": {
+            "title": "{name} se vrací",
+            "description": "Tvůj pracovní prostor se obnovuje. {name} se s ním probudí za minutu nebo dvě."
+        },
+        "switchedOff": {
+            "title": "{name}: vypnuto",
+            "nothingLost": "Neběží a nic nestojí. SOUL, vzpomínky, dovednosti, rutiny i soubory zůstávají.",
+            "switchOn": "Zapnout"
+        },
+        "slot": {
+            "activateFailed": "Kolegu se nepodařilo aktivovat",
+            "backOnline": "{name} je zase online",
+            "inactive": "{name} je neaktivní",
+            "templateEnded": "Předplatné šablony, ze které tento kolega pochází, skončilo. Kup šablonu znovu a vrátí se.",
+            "nothingLost": "Nic se neztratilo: vzpomínky, soubory i dovednosti tu jsou. Jen potřebuje volné místo pro kolegu.",
+            "fixedLimit": "Tento prostor má pevný limit kolegů. Pro navýšení kontaktuj podporu.",
+            "upgradeToActivate": "Vyšší tarif pro aktivaci",
+            "activeCount": "Aktivní kolegové: {active} z {max}",
+            "activating": "Aktivuje se…",
+            "activate": "Aktivovat"
+        }
+    },
+    "panelsShared": {
+        "yourCoworker": "tvůj kolega",
+        "closePanel": "Zavřít panel"
+    },
+    "agentPanel": {
+        "coworkerCard": "Karta kolegy"
+    },
+    "agentCombobox": {
+        "unassigned": "Nepřiřazeno",
+        "selectMany": "Vybrat kolegy",
+        "selectOne": "Vybrat kolegu",
+        "search": "Hledat kolegy…",
+        "empty": "Žádní kolegové"
+    },
+    "timezoneCombobox": {
+        "placeholder": "Vybrat pásmo",
+        "search": "Hledat pásmo…",
+        "empty": "Žádné pásmo nenalezeno"
+    },
+    "agentFileNavigation": {
+        "notFound": "Soubor nenalezen"
+    },
+    "agentSetupFields": {
+        "yes": "Ano",
+        "no": "Ne",
+        "resetToDefault": "Obnovit výchozí šablonu",
+        "useDefault": "Použít výchozí šablonu",
+        "needsSetup": {
+            "label": "Je potřeba tohoto kolegu po instalaci nastavit?",
+            "helper": "Odpovídá se jednou. Kdo kolegu nainstaluje, vidí výsledek, takže bez odpovědi ho nejde zveřejnit."
+        },
+        "chiefOfStaff": {
+            "label": "Má Chief of Staff postupovat podle instrukcí k instalaci?",
+            "helper": "Pošle se jako jeho první zpráva v každém prostoru, kam se šablona nainstaluje.",
+            "instructionsHelper": "Psáno pro Chief of Staff: přečte si je a krok za krokem přivítá člověka."
+        },
+        "instructions": {
+            "label": "Instrukce k instalaci",
+            "helper": "Psáno pro kolegu, ne pro uživatele: přečte si je a v chatu ho jimi provede.",
+            "dialogTitle": "Upravit instrukce k instalaci"
+        },
+        "resetConfirm": {
+            "title": "Obnovit výchozí šablonu?",
+            "description": "Co je tu napsáno, nahradí výchozí instrukce. Nejde to vrátit zpět.",
+            "confirm": "Obnovit"
+        }
+    },
+    "agentPanelData": {
+        "unreachable": "Nepodařilo se spojit s enginem tohoto kolegy.",
+        "emptyTitle": "Zatím žádné tabulky",
+        "emptyDescription": "Kolega má vlastní soukromou databázi. Když potřebuje ukládat strukturovaná data (kontakty, výsledky, seznamy), vytvoří tu tabulky, které si můžeš kdykoli projít.",
+        "dialogTitle": "Databáze kolegy",
+        "dialogDescription": "Soukromá databáze tohoto kolegy v plné velikosti."
+    },
+    "agentSheetChat": {
+        "anotherCoworker": "jiný kolega",
+        "replyPlaceholder": "Odpověď: {title}...",
+        "startedBy": "Tuto relaci zahájil <b>{name}</b>"
+    },
+    "agentPanelChat": {
+        "notSetUp": "Tento kolega ještě není nastavený",
+        "setUp": "Nastavit ho"
+    },
+    "agentPanelSettings": {
+        "unreachable": "Nepodařilo se spojit s enginem tohoto kolegy.",
+        "saveFailed": "Uložení selhalo",
+        "name": "Jméno",
+        "inactive": "Kolega je neaktivní, takže jeho nastavení nejde načíst ani měnit.",
+        "active": {
+            "noFreeSlot": "Tarif nemá volné místo pro kolegu: vypni jiného nebo přejdi na vyšší tarif.",
+            "switchedOn": "{name}: zapnuto",
+            "switchedOff": "{name}: vypnuto",
+            "switchOnFailed": "Kolegu se nepodařilo zapnout",
+            "switchOffFailed": "Kolegu se nepodařilo vypnout"
+        },
+        "verbosity": {
+            "minimal": "Minimální",
+            "concise": "Stručné",
+            "normal": "Běžné",
+            "detailed": "Podrobné"
+        },
+        "notifications": {
+            "label": "Oznámení"
+        },
+        "delete": "Smazat kolegu",
+        "deleteButton": "Smazat",
+        "groups": {
+            "identity": "Identita",
+            "answers": "Odpovědi",
+            "access": "Přístup a oznámení"
+        },
+        "rows": {
+            "active": "Aktivní",
+            "instructions": "Instrukce",
+            "emptyInstructions": "Napsat je",
+            "replyLength": "Délka odpovědí",
+            "routing": "Chytré směrování",
+            "routes": "{count, plural, one {# trasa} few {# trasy} many {# trasy} other {# tras}}",
+            "backups": "Záložní modely",
+            "noBackups": "Žádné",
+            "people": "Lidé",
+            "links": "Odkazy ke sdílení",
+            "variables": "Proměnné"
+        }
+    },
+    "coworkerLook": {
+        "color": "Barva",
+        "material": "Materiál",
+        "eyes": "Oči",
+        "mouth": "Ústa",
+        "face": "Tvář",
+        "sticker": "Samolepka",
+        "shuffle": "Zamíchat",
+        "reset": "Výchozí",
+        "customColor": "Vlastní barva",
+        "materialOptions": {
+            "classic": "Klasický",
+            "fluffy": "Chlupatý",
+            "plush": "Plyš",
+            "felt": "Plsť",
+            "knit": "Úplet",
+            "clay": "Hlína",
+            "rubber": "Guma",
+            "glass": "Sklo",
+            "chrome": "Chrom"
+        },
+        "colors": {
+            "sky": "Nebeská",
+            "blue": "Modrá",
+            "indigo": "Indigová",
+            "violet": "Fialová",
+            "purple": "Purpurová",
+            "pink": "Růžová",
+            "rose": "Malinová",
+            "orange": "Oranžová",
+            "brown": "Hnědá",
+            "lime": "Limetková",
+            "green": "Zelená",
+            "teal": "Modrozelená",
+            "graphite": "Grafitová"
+        },
+        "eyesOptions": {
+            "pill": "Oválné oči",
+            "round": "Kulaté oči",
+            "happy": "Veselé oči",
+            "googly": "Vykulené oči",
+            "visor": "Hledí",
+            "sleepy": "Ospalé oči",
+            "wink": "Mrknutí",
+            "pixel": "Pixelové oči",
+            "star": "Hvězdné oči",
+            "heart": "Srdíčkové oči",
+            "dot": "Tečkové oči",
+            "brows": "Oči s obočím",
+            "cyclops": "Jedno oko",
+            "shades": "Sluneční brýle",
+            "glasses": "Brýle",
+            "sparkle": "Třpytivé oči",
+            "line": "Zavřené oči"
+        },
+        "mouthOptions": {
+            "none": "Bez úst",
+            "smile": "Úsměv",
+            "open": "Otevřená ústa",
+            "cat": "Kočičí ústa",
+            "flat": "Rovná ústa"
+        },
+        "tooClose": {
+            "working": "Podobá se barvě kolegy v práci. Při práci bude i tak poskakovat a svítit.",
+            "error": "Podobá se barvě kolegy v chybovém stavu: hůř se pak pozná, že se něco pokazilo.",
+            "waiting": "Podobá se barvě kolegy, který na tebe čeká: hůř se pak pozná, že čeká."
+        },
+        "stickerPicker": {
+            "search": "Hledat samolepky",
+            "searchIcons": "Hledat v {count, number} ikonách",
+            "searchEmoji": "Hledat v {count, number} emoji",
+            "picturePlaceholder": "Vlastní obrázek",
+            "sources": {
+                "icons": "Ikony",
+                "emoji": "Emoji",
+                "picture": "Obrázek"
+            },
+            "popularIcons": "Oblíbené ikony",
+            "allIcons": "Všechny ikony · {count, number}",
+            "icons": "Ikony",
+            "emoji": "Emoji",
+            "typedEmoji": "Tvoje emoji",
+            "categories": {
+                "people": "Smajlíci a lidé",
+                "nature": "Zvířata a příroda",
+                "food": "Jídlo a pití",
+                "activities": "Aktivity",
+                "travel": "Cestování a místa",
+                "objects": "Předměty a práce",
+                "symbols": "Symboly",
+                "flags": "Vlajky"
+            },
+            "yourPicture": "Tvůj obrázek",
+            "nothing": "Nic pro „{query}“",
+            "dropTitle": "Přetáhni nebo vyber obrázek",
+            "replaceTitle": "Nahradit obrázek",
+            "dropHint": "Nejlépe se tiskne PNG s průhledným pozadím. Zmenší se na {size}×{size}.",
+            "dropOverlay": "Pusť obrázek",
+            "counts": "{icons, number} ikon · {emoji, number} emoji",
+            "remove": "Odebrat",
+            "errors": {
+                "unreadable": "Soubor nejde přečíst jako obrázek.",
+                "tooLarge": "Obrázek je na tisk moc detailní. Zkus jednodušší."
+            }
+        }
+    },
+    "coworkerImage": {
+        "initials": "Iniciály",
+        "upload": "Nahrát",
+        "replaceUpload": "Nahradit",
+        "uploaded": "Tvůj obrázek"
+    },
+    "agentPanelLogs": {
+        "routeOtherwise": "Cokoli jiného",
+        "routeWhy": "Chytré směrování, jistota {confidence} %, na {boundary}",
+        "routeBoundary": {
+            "first-message": "první zprávu",
+            "compaction": "první zprávu po shrnutí",
+            "idle": "první zprávu po pauze"
+        },
+        "routeUnsure": "Chytré směrování nenašlo jasnou shodu: záložní model",
+        "routeUnavailable": "Chytré směrování neodpovědělo: záložní model",
+        "empty": {
+            "title": "Zatím žádné běhy",
+            "description": "Každý běh kolegy se tu zaznamená, takže si krok za krokem projdeš, co udělal a proč."
+        },
+        "tokens": "{total} tokenů",
+        "cacheWrite": "{total} zapsáno do mezipaměti",
+        "stepCount": "{count, plural, one {# krok} few {# kroky} many {# kroku} other {# kroků}}",
+        "step": "Krok {number}",
+        "noSteps": "U tohoto běhu nejsou žádné kroky.",
+        "input": "Vstup",
+        "output": "Výstup"
+    },
+    "agentRunHistory": {
+        "tokens": "{total} tokenů",
+        "stepCount": "{count, plural, one {# krok} few {# kroky} many {# kroku} other {# kroků}}"
+    },
+    "agentPanelMemories": {
+        "dormant": "spící",
+        "delete": {
+            "label": "Smazat vzpomínku",
+            "confirmTitle": "Smazat tuto vzpomínku?",
+            "confirmDescription": "Kolega ji natrvalo zapomene. Nejde to vrátit zpět."
+        },
+        "recallPlaceholder": "Vybavit vzpomínky...",
+        "new": "Nová",
+        "clearAll": "Smazat všechny vzpomínky",
+        "searching": "Hledá se…",
+        "recalled": "{count, plural, one {# vzpomínka pro „{query}“} few {# vzpomínky pro „{query}“} many {# vzpomínky pro „{query}“} other {# vzpomínek pro „{query}“}}",
+        "form": {
+            "contentPlaceholder": "Uživatel dává přednost stručným odpovědím.",
+            "kindPlaceholder": "druh (např. preference)",
+            "tagsPlaceholder": "štítky, čárkou",
+            "save": "Uložit vzpomínku",
+            "tooLong": "{count, number} / {max, number} znaků. Rozděl text na víc vzpomínek."
+        },
+        "empty": {
+            "noMatches": "Nic nenalezeno",
+            "title": "Zatím žádné vzpomínky",
+            "description": "Kolega si sem ukládá dlouhodobá fakta o tobě a své práci, takže neztrácí souvislosti mezi konverzacemi.",
+            "add": "Přidat vzpomínku"
+        }
+    },
+    "agentPanelMonitoring": {
+        "charts": {
+            "kpiRuns": "Běhy",
+            "kpiCost": "Celkové náklady",
+            "kpiTokens": "Tokeny celkem",
+            "kpiErrorRate": "Chybovost",
+            "runsOverTime": "Běhy v čase",
+            "costOverTime": "Náklady v čase",
+            "avgDuration": "Průměrná délka běhu",
+            "runsByModel": "Běhy podle modelu",
+            "topTools": "Nejčastější nástroje",
+            "toolErrors": "Chyby nástrojů"
+        },
+        "tokenUsage": {
+            "title": "Spotřeba tokenů",
+            "subtitle": "Tokeny za den"
+        },
+        "ranges": {
+            "24h": {
+                "short": "24 h",
+                "label": "Posledních 24 hodin"
+            },
+            "7d": {
+                "short": "7 d",
+                "label": "Posledních 7 dní"
+            },
+            "30d": {
+                "short": "30 d",
+                "label": "Posledních 30 dní"
+            },
+            "90d": {
+                "short": "90 d",
+                "label": "Posledních 90 dní"
+            }
+        },
+        "empty": {
+            "title": "Zatím žádná aktivita",
+            "description": "Jakmile kolega začne pracovat, ukážou se tu statistiky využití, nákladů a běhů."
+        },
+        "expand": "Rozbalit: {title}"
+    },
+    "agentPanelFiles": {
+        "publishFailed": "{name} se nepodařilo zveřejnit",
+        "dropToUpload": "Přetáhni sem soubory nebo složky",
+        "hideHidden": "Skrýt skryté soubory",
+        "showHidden": "Zobrazit skryté soubory",
+        "emptyDescription": "Tohle je pracovní prostor kolegy. Ukládají se sem soubory, které při běhu stáhne, vytvoří nebo upraví."
+    },
+    "shareCta": {
+        "placeLabel": "Umísti kolegu",
+        "placeCaption": "Pusť ho na nástěnku, je připravený.",
+        "trialAdd": "Vyzkoušet zdarma a přidat",
+        "planAdd": "Předplatit {price}/měs. a přidat",
+        "add": "Přidat na nástěnku",
+        "addAll": "{count, plural, one {Přidat na nástěnku} few {Přidat všechny # na nástěnku} many {Přidat všechny # na nástěnku} other {Přidat všech # na nástěnku}}"
+    },
+    "schedule": {
+        "onceOn": "Jednou, {date}",
+        "everyMinutes": "{count, plural, one {Každou minutu} few {Každé # minuty} many {Každých # minuty} other {Každých # minut}}",
+        "everyDay": "Každý den v {time}",
+        "weekdays": "Ve všední dny v {time}",
+        "everyWeekday": "Každý týden, {day} v {time}",
+        "someDays": "{days} v {time}",
+        "monthly": "Měsíčně, {day}. den v {time}",
+        "everyWeeksWeekday": "{count, plural, =2 {Každý druhý týden, {day} v {time}} one {Každý # týden, {day} v {time}} few {Každé # týdny, {day} v {time}} many {Každého # týdne, {day} v {time}} other {Každých # týdnů, {day} v {time}}}",
+        "everyWeeks": "{count, plural, =2 {Každý druhý týden} one {Každý # týden} few {Každé # týdny} many {Každého # týdne} other {Každých # týdnů}}: {schedule}"
+    },
+    "mcpJsonPaste": {
+        "link": "Vložit konfiguraci JSON",
+        "linkVault": "nebo vlož konfiguraci JSON",
+        "linkAgain": "Vložit jiný JSON",
+        "boxLabel": "Konfigurace JSON serveru MCP",
+        "placeholder": "Vlož JSON z README serveru\n{example}",
+        "close": "Zavřít",
+        "unnamed": "bez názvu",
+        "keysStored": "{count, plural, one {# hodnota se uloží jako klíč, ne v konfiguraci} few {# hodnoty se uloží jako klíče, ne v konfiguraci} many {# hodnoty se uloží jako klíče, ne v konfiguraci} other {# hodnot se uloží jako klíče, ne v konfiguraci}}",
+        "errors": {
+            "invalidJson": "Neplatný JSON: {detail}",
+            "notAnObject": "Vlož objekt JSON: {example}",
+            "containerNotObject": "„mcpServers“ musí být objekt se servery",
+            "noServer": "Server nenalezen: čeká se „mcpServers“, pojmenovaný server nebo server s „command“ či „url“",
+            "emptyContainer": "„mcpServers“ je prázdné",
+            "serverNotObject": "{scope, select, named {„{server}“ musí být objekt} other {Server musí být objekt}}",
+            "invalidName": "„{server}“: název smí obsahovat jen písmena, číslice, - a _",
+            "unknownField": "{scope, select, named {„{server}“: neznámé pole {fields}} other {Neznámé pole {fields}}}",
+            "notText": "{scope, select, named {„{server}“: {field} musí být text} other {{field} musí být text}}",
+            "commandAndUrl": "{scope, select, named {„{server}“ má command i url} other {Server má command i url}}",
+            "argsNotList": "{scope, select, named {„{server}“: args musí být seznam textů} other {args musí být seznam textů}}",
+            "unknownTransport": "{scope, select, named {„{server}“: neznámý přenos „{transport}“} other {Neznámý přenos „{transport}“}}",
+            "needsCommand": "{scope, select, named {„{server}“: server stdio potřebuje command} other {Server stdio potřebuje command}}",
+            "needsUrl": "{scope, select, named {„{server}“: server {transport} potřebuje url} other {Server {transport} potřebuje url}}",
+            "notMap": "{scope, select, named {„{server}“: {field} musí být objekt s textovými hodnotami} other {{field} musí být objekt s textovými hodnotami}}",
+            "unresolvedRef": "{scope, select, named {„{server}“: {field} používá {ref}, nahraď to skutečnou hodnotou} other {{field} používá {ref}, nahraď to skutečnou hodnotou}}",
+            "multiline": "{scope, select, named {„{server}“: {field} se musí vejít na jeden řádek} other {{field} se musí vejít na jeden řádek}}"
+        }
+    },
+    "memberInstructions": {
+        "label": "Tvoje instrukce",
+        "helper": "Jak tě má Chief of Staff oslovovat a spolupracovat s tebou. Vidíš je jen ty a drží se jich ve všech tvých konverzacích. Nejvýš {max, number} znaků.",
+        "dialogTitle": "Tvoje instrukce pro Chief of Staff"
+    },
+    "coworkerBackups": {
+        "workspaceChain": "Řetězec prostoru",
+        "ownChain": "Vlastní řetězec",
+        "editWorkspace": "Upravit řetězec prostoru",
+        "path": {
+            "title": "Když dojde {model}",
+            "main": "Hlavní model",
+            "via": "přes {source}",
+            "notReady": "{source}: nepřipraveno, přeskočeno",
+            "noBackup": "Bez zálohy: běh počká na obnovení limitu",
+            "credit": "Kredit {brand}",
+            "creditNote": "Poslední možnost, nastavená pro prostor",
+            "customize": "Přizpůsobit",
+            "reset": "Použít řetězec prostoru",
+            "add": "Přidat zálohu",
+            "full": "Nejvýše {max} záloh",
+            "noneLeft": "Žádný další model není připravený. Nejdřív přidej tarif nebo klíč API.",
+            "moveUp": "Posunout {model} nahoru",
+            "moveDown": "Posunout {model} dolů",
+            "remove": "Odebrat {model}"
+        }
+    },
+    "resetGeneral": {
+        "menu": "Resetovat Obecné…",
+        "title": "Resetovat Obecné?",
+        "description": "Vymaže konverzaci všem.",
+        "descriptionOwn": "Vymaže tvou konverzaci.",
+        "goes": {
+            "title": "Zmizí",
+            "messages": "{count, plural, one {# zpráva} few {# zprávy} many {# zprávy} other {# zpráv}}",
+            "messagesUnknown": "Zprávy",
+            "context": "Kontext, {percent} %",
+            "contextUnknown": "Kontext"
+        },
+        "stays": {
+            "title": "Zůstane",
+            "memory": "Paměť",
+            "skills": "Dovednosti",
+            "files": "Soubory",
+            "routines": "Rutiny",
+            "threads": "Ostatní konverzace"
+        },
+        "confirm": "Resetovat",
+        "cancel": "Zrušit",
+        "done": "Obecné resetováno",
+        "formerTitle": "Obecné, {date}"
+    },
+    "coworkerEmail": {
+        "title": "E-mail",
+        "open": "E-mail {address}, kdo může psát",
+        "addressLabel": "{name}: adresa",
+        "copy": "Kopírovat adresu",
+        "senderNameLabel": "Jméno odesílatele",
+        "allowedLabel": "Povolení navíc",
+        "addSender": "Přidat odesílatele",
+        "addPlaceholder": "jmeno@firma.cz nebo @firma.cz",
+        "add": "Přidat",
+        "remove": "Odebrat {sender}",
+        "senderError": {
+            "invalid": "Zadej adresu nebo doménu, např. @firma.cz",
+            "duplicate": "Už je v seznamu"
+        },
+        "unknownLabel": "Kdokoli jiný",
+        "unknown": {
+            "ask": "Zeptat se mě",
+            "ignore": "Ignorovat"
+        },
+        "addressInput": "Adresa",
+        "availability": {
+            "checking": "Ověřuje se",
+            "taken": "Obsazená",
+            "availableForGood": "Volná. Později ji nejde změnit",
+            "failed": "Neověřeno. Zkouší se znovu"
+        },
+        "pick": "Použít {address}",
+        "offForWorkspace": "Vypnuto pro celý prostor",
+        "listLabel": "Povolení",
+        "newAddress": "Nová adresa",
+        "newAddressConfirm": "Stará adresa přestane fungovat.",
+        "change": "Změnit",
+        "cancel": "Zrušit",
+        "level": {
+            "open": {
+                "title": "Otevřený",
+                "description": "Členové a adresy v seznamu. Jedná sám."
+            },
+            "strict": {
+                "title": "Přísný",
+                "description": "Jen adresy v seznamu. Před akcí se ptá."
+            },
+            "off": {
+                "title": "Vypnuto",
+                "description": "Nepřijímá poštu."
+            }
+        },
+        "levelLabel": "Pošta"
+    },
+    "coworkerRequests": {
+        "askedBy": "Na žádost: {name} · {title}"
+    },
+    "shareTeam": {
+        "title": "Sdílet kolegy",
+        "full": "{max} kolegů, víc odkaz neunese",
+        "confirmTitle": "{count, plural, one {Poslat # kolegu i s daty?} few {Poslat # kolegy i s daty?} many {Poslat # kolegy i s daty?} other {Poslat # kolegů i s daty?}}",
+        "description": "{count, plural, =0 {Vyber, kdo jde} one {# kolega, jeden odkaz} few {# kolegové, jeden odkaz} many {# kolegy, jeden odkaz} other {# kolegů, jeden odkaz}}",
+        "packing": "{count, plural, one {Balím # kolegu…} few {Balím # kolegy…} many {Balím # kolegy…} other {Balím # kolegů…}}",
+        "selectAll": "Vybrat vše",
+        "clear": "Vymazat",
+        "search": "Hledat kolegu",
+        "nobody": "Zatím nikdo",
+        "leftBehind": "{from} předává práci kolegovi {to}",
+        "add": "Přidat"
+    },
+    "sharedTeam": {
+        "names": "{names} a {count, plural, one {# další} few {# další} many {# dalšího} other {# dalších}}",
+        "sentBy": "{name} ti posílá {count, plural, one {# kolegu} few {# kolegy} many {# kolegy} other {# kolegů}}.",
+        "sentBySomeone": "Někdo ti posílá {count, plural, one {# kolegu} few {# kolegy} many {# kolegy} other {# kolegů}}.",
+        "apps": "Aplikace k připojení"
+    }
+}

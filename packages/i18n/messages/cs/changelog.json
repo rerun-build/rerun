@@ -1,0 +1,22 @@
+{
+    "eyebrow": "Novinky · {date}",
+    "seeAll": "Všechny aktualizace",
+    "back": "Zpět",
+    "next": "Další",
+    "done": "Hotovo",
+    "corner": {
+        "dismiss": "Skrýt"
+    },
+    "page": {
+        "title": "Novinky",
+        "count": "{count, plural, one {# aktualizace} few {# aktualizace} many {# aktualizace} other {# aktualizací}}, od nejnovější",
+        "improvements": "Vylepšení",
+        "fixes": "Opravy",
+        "empty": "Zatím nic nového",
+        "summary": {
+            "highlights": "{count, plural, one {# oznámení} few {# oznámení} many {# oznámení} other {# oznámení}}",
+            "improvements": "{count, plural, one {# vylepšení} few {# vylepšení} many {# vylepšení} other {# vylepšení}}",
+            "fixes": "{count, plural, one {# oprava} few {# opravy} many {# opravy} other {# oprav}}"
+        }
+    }
+}

@@ -1,0 +1,925 @@
+{
+    "actions": {
+        "copy": "Kopírovat",
+        "copied": "Zkopírováno",
+        "connect": "Připojit",
+        "cancel": "Zrušit",
+        "continue": "Pokračovat",
+        "notNow": "Teď ne",
+        "copiedExclaim": "Zkopírováno!"
+    },
+    "messageActions": {
+        "edit": "Upravit",
+        "regenerate": "Vygenerovat znovu",
+        "copy": "Kopírovat",
+        "copyLink": "Kopírovat odkaz",
+        "copyAppLink": "Kopírovat odkaz aplikace",
+        "link": "Odkaz",
+        "fork": "Rozvětvit",
+        "delete": "Smazat",
+        "editHint": "Odpovědi po této zprávě se nahradí.",
+        "cancel": "Zrušit",
+        "send": "Odeslat",
+        "copied": "Zpráva zkopírována",
+        "selectionCopied": "Výběr zkopírován",
+        "linkCopied": "Odkaz zkopírován",
+        "deleted": "Zpráva smazána",
+        "deleteTitle": "Smazat tuto zprávu?",
+        "deleteUserDescription": "{name} ji už také neuvidí. Odpovědi v konverzaci zůstanou.",
+        "deleteReplyDescription": "Zmizí z konverzace a {name} ji už také neuvidí.",
+        "voiceNotEditable": "Hlasovou zprávu nejde upravit.",
+        "busy": "Než zprávu změníš, počkej na dokončení odpovědi.",
+        "engineOutdated": "Pro úpravu zpráv aktualizuj stroj tohoto pracovního prostoru.",
+        "notReady": "Zpráva se ještě ukládá. Zkus to za chvíli znovu.",
+        "failed": "Zprávu se nepodařilo změnit. Zkus to znovu.",
+        "readAloud": "Přečíst nahlas",
+        "stopReading": "Zastavit čtení"
+    },
+    "sources": {
+        "used": "{count, plural, one {Použitý # zdroj} few {Použité # zdroje} many {Použito # zdroje} other {Použito # zdrojů}}"
+    },
+    "draft": {
+        "label": "Koncept"
+    },
+    "mcpServer": {
+        "failed": "Nepodařilo se připojit {name}",
+        "notAdded": "Nepřidáno",
+        "added": "{name}: přidáno",
+        "custom": "Vlastní server MCP",
+        "customWithHost": "Vlastní server MCP · {host}"
+    },
+    "mcpSignIn": {
+        "title": "Přihlášení: {name}",
+        "signInAgain": "Přihlásit se znovu"
+    },
+    "mentions": {
+        "coworkers": "Kolegové",
+        "people": "Lidé",
+        "coworkersAndPeople": "Kolegové a lidé",
+        "commands": "Příkazy",
+        "skills": "Dovednosti",
+        "computers": "Počítače",
+        "button": "Zmínit kolegu, dovednost nebo počítač",
+        "coworker": {
+            "action": "Zmínit kolegu",
+            "description": "Přizvi kolegu do této konverzace",
+            "empty": "V tomto pracovním prostoru zatím není další kolega",
+            "descriptionWithPeople": "Přizvi kolegu, nebo upozorni někoho z týmu",
+            "emptyWithPeople": "Žádný kolega ani člen týmu neodpovídá"
+        },
+        "skill": {
+            "action": "Použít dovednost",
+            "description": "Spusť uložený postup, který tvůj kolega zná",
+            "empty": "Tento kolega zatím nemá žádnou dovednost"
+        },
+        "computer": {
+            "action": "Použít počítač",
+            "description": "Nech kolegu pracovat na propojeném počítači",
+            "empty": "Zatím není propojený žádný počítač"
+        },
+        "cantSee": "Nevidí {box}",
+        "cantSeeReason": "{name} nevidí Box {box}, takže by se to sem nedostalo"
+    },
+    "paidSources": {
+        "count": "{count, plural, one {# zdroj} few {# zdroje} many {# zdroje} other {# zdrojů}}",
+        "emailsVerified": "Ověřené e-maily: {valid} z {checked}"
+    },
+    "tableCard": {
+        "openDisabledReason": "Databázi tohoto kolegy otevřeš z nástěnky."
+    },
+    "tableLinks": {
+        "action": "{action, select, created {Vytvořená tabulka} updated {Upravená tabulka} other {Přečtená tabulka}}",
+        "openTable": "Otevřít tabulku {table}"
+    },
+    "conversation": {
+        "emptyTitle": "Zatím žádné zprávy",
+        "emptyDescription": "Začni konverzaci a zprávy se ukážou tady",
+        "scrollToLatest": "Přejít na poslední zprávu",
+        "loadOlderFailed": "Starší zprávy se nepodařilo načíst. Zkus to znovu"
+    },
+    "brainProposal": {
+        "create": "Nová stránka v Brain: {title}",
+        "edit": "Změna v Brain: {title}",
+        "description": "Navrženo ke kontrole. Dokud to někdo nepřijme, nic se nezmění.",
+        "review": "Zkontrolovat"
+    },
+    "attachments": {
+        "attach": "Přiložit soubory",
+        "open": "Otevřít {name}",
+        "position": "{current} / {total}",
+        "previous": "Předchozí příloha",
+        "next": "Další příloha",
+        "download": "Stáhnout",
+        "waiting": "Čeká",
+        "finishing": "Dokončuje se",
+        "progress": "{percent} %",
+        "progressWithEta": "{percent} % · {eta}",
+        "fileFallback": "soubor",
+        "uploading": "Nahrává se {name}",
+        "retryUpload": "Nahrát znovu",
+        "cancelUpload": "Zrušit nahrávání",
+        "remove": "Odebrat přílohu",
+        "openMore": "Otevřít další: {count}",
+        "uploadFailed": "Nahrání selhalo",
+        "uploadingProgress": "Nahrává se · {percent} %",
+        "retryUploading": "Zkusit znovu nahrát {name}",
+        "removeNamed": "Odebrat {name}"
+    },
+    "screen": {
+        "openBrowser": "Otevřít prohlížeč",
+        "takeControl": "Převzít ovládání"
+    },
+    "composer": {
+        "link": {
+            "open": "Otevřít",
+            "unlink": "Zrušit odkaz"
+        },
+        "subscriptionCta": "Už platíš předplatné AI? Nech na něm běžet tohoto kolegu.",
+        "placeholder": "Napiš @ pro kolegu, / pro dovednost, # pro počítač",
+        "placeholderNoSkill": "Napiš @ pro kolegu, # pro počítač",
+        "attachmentsMissing": "Některé přílohy se nenahrály. Před odesláním je odeber a přilož znovu.",
+        "attachmentsFailed": "{count, plural, one {# příloha se nenahrála. Před odesláním ji nahraj znovu, nebo ji odeber.} few {# přílohy se nenahrály. Před odesláním je nahraj znovu, nebo je odeber.} many {# přílohy se nenahrálo. Před odesláním je nahraj znovu, nebo je odeber.} other {# příloh se nenahrálo. Před odesláním je nahraj znovu, nebo je odeber.}}",
+        "noFiles": "Chat zatím neumí přijímat soubory.",
+        "sendFailed": "Zprávu se nepodařilo odeslat",
+        "openEditor": "Otevřít celý editor",
+        "stop": "Zastavit aktuální běh",
+        "editor": {
+            "title": "Napiš zprávu",
+            "description": "Prostor na delší zprávu. Enter začne nový řádek.",
+            "hint": "Odešli přes Cmd + Enter",
+            "cancel": "Zrušit",
+            "send": "Odeslat"
+        },
+        "sidePlaceholder": "Zeptej se, {name} mezitím pracuje dál"
+    },
+    "message": {
+        "showLess": "Zobrazit méně",
+        "showMore": "Zobrazit více",
+        "openFile": "Otevřít {path}",
+        "goodResponse": "Dobrá odpověď",
+        "badResponse": "Špatná odpověď",
+        "regenerate": "Vygenerovat znovu",
+        "relayedFor": "{named, select, yes {{name} za {person}} other {Chief of Staff za {person}}}",
+        "notified": "{count, plural, one {Upozornění pro {names}} few {Upozornění pro {names}} many {Upozornění pro {names}} other {Upozornění pro {names}}}"
+    },
+    "installGate": {
+        "title": "Nastav {name}",
+        "inProgressTitle": "{name} se nastavuje",
+        "inProgressHint": "V jiné konverzaci",
+        "facts": "{apps, plural, =0 {~{minutes} min} one {# aplikace · ~{minutes} min} few {# aplikace · ~{minutes} min} many {# aplikace · ~{minutes} min} other {# aplikací · ~{minutes} min}}",
+        "continue": "Pokračovat v nastavení",
+        "installing": "Instaluje se",
+        "install": "Nainstalovat {name}",
+        "skip": "Zatím přeskočit"
+    },
+    "activity": {
+        "thinking": "Přemýšlí...",
+        "processing": "Zpracovává tvůj požadavek...",
+        "crafting": "Připravuje odpověď...",
+        "writing": "Píše...",
+        "runningTool": "Spouští {tool}",
+        "waitingOn": "Čeká na: {name}",
+        "building": "Vytváří se {name}",
+        "buildingCoworkers": "{count, plural, one {Vytváří se # kolega} few {Vytvářejí se # kolegové} many {Vytváří se # kolegy} other {Vytváří se # kolegů}} · hotovo: {done}",
+        "waitingOnSubCoworkers": "{count, plural, one {Čeká na # podřízeného kolegu} few {Čeká na # podřízené kolegy} many {Čeká na # podřízeného kolegy} other {Čeká na # podřízených kolegů}} · hotovo: {done}"
+    },
+    "hitlCue": {
+        "question": "{count, plural, =0 {Čeká otázka} one {Čeká otázka} few {Čekají # otázky} many {Čeká # otázky} other {Čeká # otázek}}",
+        "approval": "{count, plural, =0 {Nutné schválení} one {Nutné schválení} few {Nutná # schválení} many {Nutného # schválení} other {Nutných # schválení}}",
+        "secret": "{count, plural, =0 {Chybí údaje} one {Chybí údaje} few {Chybí # údaje} many {Chybí # údaje} other {Chybí # údajů}}",
+        "mcpNamed": "Přihlášení: {name}",
+        "mcp": "Nutné přihlášení",
+        "service": "{count, plural, =0 {Aplikace k připojení} one {Aplikace k připojení} few {# aplikace k připojení} many {# aplikace k připojení} other {# aplikací k připojení}}",
+        "takeover": "Na obrazovce jsi na řadě ty",
+        "spend": "Útrata ke schválení",
+        "computer": "Schval příkaz na #{computer}",
+        "computerLink": "Propoj svůj počítač",
+        "feature": "Požadavek pro tým {brand}",
+        "health": "Zdravotní údaje ke sdílení"
+    },
+    "pendingHitl": {
+        "goTo": "{label}, přejít"
+    },
+    "reasoning": {
+        "thinking": "Přemýšlí...",
+        "thought": "Úvaha"
+    },
+    "secretRequest": {
+        "saveFailed": "Přihlašovací údaje se nepodařilo uložit"
+    },
+    "brainChange": {
+        "headline": {
+            "saved": "Brain aktualizován: {title}",
+            "created": "Nová stránka v Brain: {title}",
+            "deleted": "Odebráno z Brain: {title}",
+            "accepted": "Změna přijata: {title}",
+            "acceptedBy": "Přijata změna od {name}: {title}",
+            "dismissed": "Změna zamítnuta: {title}",
+            "dismissedBy": "Zamítnuta změna od {name}: {title}"
+        },
+        "notes": {
+            "saved": "Uloženo. Každý kolega to načte od příštího běhu.",
+            "deleted": "Smazáno natrvalo i s historií verzí.",
+            "accepted": "Uloženo. Každý kolega to načte od příštího běhu.",
+            "dismissed": "Stránka se nezměnila."
+        },
+        "undone": "Vráceno zpět: {title}",
+        "undoneNote": "Předchozí verze je zpátky.",
+        "undo": "Vrátit zpět",
+        "open": "Otevřít"
+    },
+    "compaction": {
+        "running": "Zhušťuje se kontext…",
+        "failed": "Zhuštění kontextu selhalo",
+        "done": "Kontext zhuštěn",
+        "summarized": "{count, plural, one {Shrnuta # starší zpráva} few {Shrnuty # starší zprávy} many {Shrnuto # starší zprávy} other {Shrnuto # starších zpráv}}",
+        "recovered": "Uvolněno ~{tokens} tokenů"
+    },
+    "routeDivider": {
+        "label": "Chytré směrování",
+        "otherwise": "Cokoli jiného",
+        "modelOn": "{model} přes {connection}",
+        "why": "Proč",
+        "whyTitle": "Proč {route}",
+        "boundary": {
+            "first-message": "Chytré směrování přečetlo první zprávu tohoto chatu.",
+            "compaction": "Chytré směrování po shrnutí chatu přečetlo zprávu znovu.",
+            "idle": "Chytré směrování přečetlo zprávu znovu po pauze delší, než mezipaměť chat udrží."
+        },
+        "matched": "Odpovídá to trase:",
+        "matchedSure": "Odpovídá to trase, jistota {percent} %:",
+        "unsure": "Žádná trasa neodpovídala dost jasně, takže tento chat běží na záložním modelu {model}.",
+        "unavailable": "Chytré směrování neodpovědělo včas, takže tento chat běží na záložním modelu {model}.",
+        "stays": "Tento chat zůstane na {model} do další pauzy nebo shrnutí, aby dál fungovala mezipaměť."
+    },
+    "providerSwitch": {
+        "limit": "{plan}: dosažen limit · {model}",
+        "limitUntil": "{plan}: dosažen limit · {model} do {time}",
+        "limitUntilDate": "{plan}: dosažen limit · {model} do {date}, {time}",
+        "back": "{plan}: limit obnoven. Zpět na {model}.",
+        "backSignedIn": "{plan}: znovu připojeno. Zpět na {model}.",
+        "failed": "{plan}: nedostupné · {model}",
+        "signedOut": "{plan}: odhlášeno · {model}"
+    },
+    "limitPause": {
+        "resumesAt": "pokračuje v {time}",
+        "resumesOn": "pokračuje {date}, {time}",
+        "resuming": "právě pokračuje",
+        "switch": "Změnit model"
+    },
+    "scheduledRun": {
+        "label": "Naplánovaný běh",
+        "viewPrompt": "Zobrazit prompt",
+        "promptTitle": "Prompt: {name}"
+    },
+    "routineRuns": {
+        "quietSummary": "{count, plural, one {Kontrola v {time} · nic nového} few {# kontroly · nic nového · {time}} many {# kontroly · nic nového · {time}} other {# kontrol · nic nového · {time}}}",
+        "nextRun": "Další v {time}",
+        "failedSummary": "Běh v {time} selhal · další pokus v {next}",
+        "checking": "Kontroluje se…",
+        "paused": "Pozastaveno",
+        "failedSummaryNoRetry": "Běh v {time} selhal"
+    },
+    "steps": {
+        "count": "{count, plural, one {# krok} few {# kroky} many {# kroku} other {# kroků}}",
+        "countWithFailures": "{count, plural, one {# krok} few {# kroky} many {# kroku} other {# kroků}}, selhalo: {failed}",
+        "failed": "Selhalo: {failed}",
+        "thinking": "Přemýšlí",
+        "compacting": "Zhušťuje"
+    },
+    "subRun": {
+        "failuresInARow": "Selhání v řadě: {count}",
+        "idle": "Nečinný {minutes} min",
+        "stopTask": "Zastavit tento úkol",
+        "stopped": "Zastaveno, rozpracovaná práce zůstala",
+        "stoppedWithRun": "Zastaveno spolu s během",
+        "failed": "Selhalo",
+        "earlier": "Dřívější: +{count}",
+        "verbs": {
+            "search": "Hledá {summary}",
+            "read": "Čte {summary}",
+            "browse": "Prochází {summary}",
+            "run": "Spouští {summary}",
+            "write": "Píše {summary}",
+            "edit": "Upravuje {summary}"
+        }
+    },
+    "triggerPayload": {
+        "truncated": "zkráceno",
+        "empty": "Žádná data",
+        "payload": "Přijatá data"
+    },
+    "voice": {
+        "sendFailed": "Nahrávku se nepodařilo odeslat.",
+        "sendFailedHint": "Zkus to znovu, nebo ji zahoď.",
+        "waitingForMicrophone": "Čeká se na mikrofon...",
+        "microphone": "Mikrofon...",
+        "transcribing": "Přepisuje se...",
+        "hideTranscript": "Skrýt přepis",
+        "transcript": "Přepis",
+        "copyTranscript": "Kopírovat přepis",
+        "pause": "Pozastavit",
+        "play": "Přehrát hlasovou zprávu",
+        "seek": "Posunout",
+        "record": "Nahrát hlasovou zprávu",
+        "discard": "Zahodit",
+        "discardLabel": "Zahodit nahrávku",
+        "retry": "Zkusit znovu",
+        "send": "Odeslat",
+        "retryLabel": "Zkusit nahrávku odeslat znovu",
+        "sendLabel": "Odeslat nahrávku",
+        "unsupported": "Tento prohlížeč hlasové zprávy nepodporuje.",
+        "microphoneBlocked": "Přístup k mikrofonu je zablokovaný. Pro nahrávání ho povol v nastavení prohlížeče.",
+        "noMicrophone": "Není k dispozici žádný mikrofon.",
+        "startFailed": "Nahrávání se nepodařilo spustit.",
+        "nothingHeard": "V nahrávce není nic slyšet.",
+        "voiceMessageFailed": "Hlasovou zprávu se nepodařilo odeslat.",
+        "nothingRecorded": "Nic se nenahrálo."
+    },
+    "agentInstall": {
+        "started": "Instalace spuštěna",
+        "complete": "Instalace dokončena",
+        "viewGuide": "Zobrazit návod",
+        "guideTitle": "Návod k instalaci: {name}"
+    },
+    "setupEvents": {
+        "notificationSent": "Posláno ti oznámení",
+        "read": "Přečteno",
+        "schedulesOn": "{count, plural, one {# zapnutý plán} few {# zapnuté plány} many {# zapnutého plánu} other {# zapnutých plánů}}",
+        "triggersOn": "{count, plural, one {# zapnutý spouštěč} few {# zapnuté spouštěče} many {# zapnutého spouštěče} other {# zapnutých spouštěčů}}",
+        "setUp": "{name}: nastaveno",
+        "setupComplete": "Nastavení dokončeno",
+        "connectedHint": "Připojeno, kolega to může používat",
+        "signInHint": "Přihlas se jednou, aby to kolega mohl používat",
+        "connected": "Připojeno",
+        "signIn": "Přihlásit se"
+    },
+    "takeover": {
+        "opened": "Prohlížeč je otevřený na ploše tvého kolegy. Až to vyřídíš, vrať se sem.",
+        "opensSite": "Otevře {site} v prohlížeči tvého kolegy, ovládáš ho ty.",
+        "opens": "Otevře prohlížeč tvého kolegy, ovládáš ho ty.",
+        "skipLabel": "Přeskočit převzetí prohlížeče",
+        "privacy": "Tvoje přihlášení zůstanou v prohlížeči tohoto kolegy na tvém stroji.",
+        "openAgain": "Otevřít znovu",
+        "closing": "Zavírá se…",
+        "done": "Hotovo",
+        "skip": "Přeskočit",
+        "openBrowser": "Otevřít prohlížeč"
+    },
+    "video": {
+        "play": "Přehrát {name}",
+        "pause": "Pozastavit {name}",
+        "previewUnavailable": "Náhled není k dispozici",
+        "openFullScreen": "Otevřít {name} na celou obrazovku"
+    },
+    "tool": {
+        "error": "Chyba",
+        "output": "Výstup",
+        "input": "Vstup",
+        "completedIn": "Dokončeno za {duration}"
+    },
+    "webhookRun": {
+        "label": "Přijat webhook",
+        "viewPrompt": "Zobrazit prompt",
+        "viewPayload": "Zobrazit data",
+        "promptTitle": "Prompt: {name}",
+        "payloadTitle": "Data: {name}"
+    },
+    "triggerOrigin": {
+        "active": "Aktivní",
+        "paused": "Pozastaveno",
+        "url": "URL",
+        "copyUrl": "Kopírovat URL",
+        "calls": "Volání",
+        "callsValue": "{count, plural, one {# volání} few {# volání} many {# volání} other {# volání}}, poslední {when}",
+        "callsNever": "Zatím žádné volání",
+        "when": "Kdy",
+        "lastRun": "Poslední běh",
+        "lastRunNever": "Zatím neběželo",
+        "instruction": "Instrukce",
+        "openInTriggers": "Otevřít ve Spouštěčích",
+        "openInScheduled": "Otevřít v Naplánovaných",
+        "webhookDeleted": "Tento webhook už neexistuje",
+        "routineDeleted": "Tato rutina už neexistuje",
+        "webhookDeletedDescription": "Po tomto běhu byl smazán.",
+        "routineDeletedDescription": "Po tomto běhu byla smazána."
+    },
+    "question": {
+        "tooManyFiles": "Můžeš přiložit nejvýš {max} souborů. Nepřidáno: {rejected}.",
+        "uploadsFailed": "{count, plural, one {# přílohu se nepodařilo nahrát. Před odpovědí ji nahraj znovu, nebo ji odeber.} few {# přílohy se nepodařilo nahrát. Před odpovědí je nahraj znovu, nebo je odeber.} many {# přílohy se nepodařilo nahrát. Před odpovědí je nahraj znovu, nebo je odeber.} other {# příloh se nepodařilo nahrát. Před odpovědí je nahraj znovu, nebo je odeber.}}"
+    },
+    "queued": {
+        "stopping": "Zastavuje se aktuální běh",
+        "badge": "Ve frontě",
+        "attachmentsOnly": "Jen přílohy",
+        "sendNowStops": "Odeslat hned, zastaví aktuální běh",
+        "sendNow": "Odeslat hned",
+        "sendNowLabel": "Odeslat zprávu z fronty hned",
+        "remove": "Odebrat",
+        "removeLabel": "Odebrat zprávu z fronty",
+        "badgeCount": "Ve frontě · {count}",
+        "order": "Odesílají se po jedné, popořadě",
+        "clear": "Vyčistit",
+        "clearLabel": "Odebrat všechny zprávy z fronty",
+        "reorderRole": "zpráva ve frontě",
+        "reorderInstructions": "Mezerníkem zprávu uchopíš, šipkami ji přesuneš, dalším mezerníkem ji pustíš, klávesou Escape ji vrátíš zpět.",
+        "reorderPicked": "Uchopena zpráva {position} z {count}",
+        "reorderMoved": "Teď na pozici {position} z {count}",
+        "reorderDropped": "Puštěno na pozici {position} z {count}",
+        "reorderCancelled": "Vráceno na původní místo"
+    },
+    "side": {
+        "command": "Zeptat se bokem",
+        "commandDescription": "Rychlý dotaz, {name} pracuje dál",
+        "strip": "{name} pracuje dál · mimo konverzaci",
+        "exit": "Zpět na běžnou zprávu",
+        "badge": "Bokem",
+        "close": "Zavřít (Esc)",
+        "closeLabel": "Zavřít",
+        "answering": "{name} odpovídá…",
+        "footer": "Nepřidáno do konverzace · Esc zavře",
+        "errors": {
+            "engineOutdated": "Stroj tvého pracovního prostoru zatím neumí odpovídat bokem. Aktualizuje se sám, zkus to později.",
+            "budget": "Kredity {brand} jsou vyčerpané, takže {name} nemůže odpovědět.",
+            "planLimit": "Tarif tohoto modelu dosáhl limitu využití. Vyber jiný model a zeptej se znovu.",
+            "sessionNotFound": "Tato konverzace už neexistuje. Otevři ji znovu a zeptej se bokem.",
+            "failed": "{name} nemůže odpovědět. Zkus to znovu.",
+            "noAi": "Teď není k dispozici žádná AI, takže {name} nemůže odpovědět."
+        }
+    },
+    "quote": {
+        "reply": "Odpovědět",
+        "replyToBubble": "Odpovědět na tuto bublinu",
+        "placeholder": "Odpověz na tuto pasáž…",
+        "remove": "Odebrat citaci",
+        "you": "Ty",
+        "showSource": "Přejít na citovanou zprávu"
+    },
+    "context": {
+        "usedLabel": "Využitý kontext: {percent} %",
+        "title": "Kontext",
+        "input": "Vstup",
+        "cached": "Z mezipaměti",
+        "reasoning": "Uvažování",
+        "output": "Výstup",
+        "total": "Celkem",
+        "conversation": "Tato konverzace"
+    },
+    "feedback": {
+        "negativeTitle": "Dát zápornou zpětnou vazbu",
+        "positiveTitle": "Dát kladnou zpětnou vazbu",
+        "categoryLabel": "Jaký problém chceš nahlásit?",
+        "categoryPlaceholder": "Vyber…",
+        "detailsLabel": "Popiš podrobnosti",
+        "negativePlaceholder": "Co na odpovědi nebylo v pořádku?",
+        "positivePlaceholder": "Co se ti na odpovědi líbilo?",
+        "disclaimer": "Odesláním sdílíš tuto konverzaci s týmem {brand}, abychom mohli tvé kolegy zlepšovat.",
+        "cancel": "Zrušit",
+        "submit": "Odeslat",
+        "categories": {
+            "ui_bug": "Chyba v rozhraní",
+            "did_not_follow": "Nedodržení mého požadavku",
+            "not_factual": "Věcně nesprávné",
+            "incomplete": "Neúplná odpověď",
+            "wrong_tool": "Špatný nástroj nebo aplikace",
+            "tool_error": "Chyba nástroje nebo připojení",
+            "too_slow": "Příliš pomalé",
+            "memory": "Problém s pamětí",
+            "other": "Jiné"
+        },
+        "removeFailed": "Zpětnou vazbu se nepodařilo odebrat",
+        "saveFailed": "Zpětnou vazbu se nepodařilo uložit",
+        "thanks": "Díky za zpětnou vazbu"
+    },
+    "providerError": {
+        "fallbackTitle": "Něco se pokazilo",
+        "runInFlight": "Tuto konverzaci pořád drží dřív spuštěný běh. Zastav ho, ať můžeš poslat zprávu.",
+        "stop": {
+            "title": "Zastavit tento běh",
+            "cta": "Zastavit běh",
+            "description": "Uvolní konverzaci pro tvou zprávu."
+        },
+        "newConversation": {
+            "title": "Začít novou konverzaci",
+            "cta": "Nová konverzace",
+            "description": "Otevře novou konverzaci s tímto kolegou."
+        },
+        "restore": {
+            "title": "Obnovit tuto konverzaci",
+            "cta": "Obnovit",
+            "description": "Vrátí ji do seznamu a pošle tvou zprávu znovu."
+        },
+        "continue": {
+            "title": "Pokračovat v běhu",
+            "cta": "Pokračovat",
+            "description": "Naváže tam, kde se běh přerušil."
+        },
+        "retry": {
+            "title": "Zkusit znovu",
+            "cta": "Zkusit znovu",
+            "description": "Pošle tvou poslední zprávu znovu."
+        },
+        "switch": {
+            "title": "Přepnout na jiný model",
+            "cta": "Přepnout",
+            "descriptionModel": "Vyber pro tohoto kolegu jiný model.",
+            "descriptionConnection": "Vyber jiné připojení tohoto pracovního prostoru."
+        },
+        "reconnect": {
+            "title": "Znovu připojit",
+            "cta": "Znovu připojit",
+            "description": "Přihlas se znovu k připojení, na kterém tento kolega běží.",
+            "descriptionReplaceKey": "Vlož nový klíč k připojení, na kterém tento kolega běží."
+        }
+    },
+    "budget": {
+        "title": "Kredity {brand}",
+        "paused": {
+            "title": "Kredity {brand} jsou pozastavené",
+            "body": "Dokud je někdo neobnoví, tvoji kolegové nemůžou používat modely {brand} ani placená data.",
+            "actionTitle": "Obnovit kredity {brand}",
+            "actionDescription": "Utrácení začne hned znovu.",
+            "cta": "Obnovit"
+        },
+        "preTrial": {
+            "body": "{credits, plural, one {# kredit k novému účtu je vyčerpaný.} few {# kredity k novému účtu jsou vyčerpané.} many {# kreditu k novému účtu je vyčerpáno.} other {# kreditů k novému účtu je vyčerpáno.}} Zbytek odemkne až předplatné.",
+            "actionDescription": "Tvoji kolegové pracují dál, zrušit jde kdykoli."
+        },
+        "subscribe": {
+            "title": "Objednat předplatné",
+            "cta": "Předplatit",
+            "descriptionTrial": "Ukončí zkušební období ještě dnes. {credits, plural, one {# kredit} few {# kredity} many {# kreditu} other {# kreditů}} každý měsíc v ceně.",
+            "description": "{credits, plural, one {# kredit} few {# kredity} many {# kreditu} other {# kreditů}} každý měsíc v ceně."
+        },
+        "topUp": {
+            "title": "Dobij si kredity {brand}",
+            "cta": "Dobít",
+            "description": "Nebo počkej, příští měsíc se obnoví."
+        },
+        "usedUp": {
+            "noCredit": "Tento pracovní prostor zatím nemá žádné kredity {brand}.",
+            "trial": "{credits, plural, one {# kredit zkušebního období je vyčerpaný.} few {# kredity zkušebního období jsou vyčerpané.} many {# kreditu zkušebního období je vyčerpáno.} other {# kreditů zkušebního období je vyčerpáno.}}",
+            "period": "Kredity {brand} pro toto období jsou vyčerpané."
+        },
+        "ownConnection": {
+            "body": "Tato konverzace běžela na {brand}, a přitom máš připojený tarif {plan}."
+        },
+        "runOn": "Spustit na {plan}",
+        "or": "Nebo",
+        "connectProvider": {
+            "body": "Už platíš za Claude nebo ChatGPT? Nech kolegy běžet na tomto tarifu, tady bez dalších nákladů.",
+            "claude": "Připojit Claude",
+            "chatgpt": "Připojit ChatGPT"
+        },
+        "subscribeToKeepWorking": "Předplať si, ať tvoji kolegové pracují dál.",
+        "resetsNextMonth": "Obnoví se příští měsíc.",
+        "lifetime": {
+            "ownConnection": "Tvůj doživotní tarif běží na tvojí vlastní AI a máš připojený tarif {plan}.",
+            "connectProvider": "Tvůj doživotní tarif běží na tvojí vlastní AI. Přidej klíč API nebo připoj ChatGPT, ať tvoji kolegové pracují dál.",
+            "connectProviderWithClaude": "Tvůj doživotní tarif běží na tvojí vlastní AI. Přidej klíč API nebo připoj Claude či ChatGPT, ať tvoji kolegové pracují dál.",
+            "apiKeyTitle": "Použít klíč API",
+            "apiKeyDescription": "Anthropic, OpenAI, Google, OpenRouter nebo vlastní endpoint.",
+            "apiKeyCta": "Přidat klíč",
+            "body": "Tvůj doživotní tarif běží na tvojí vlastní AI.",
+            "connectTitle": "Připoj svoji AI",
+            "connectDescription": "Klíč API nebo ChatGPT.",
+            "connectDescriptionWithClaude": "Klíč API, Claude nebo ChatGPT.",
+            "connectCta": "Připojit"
+        },
+        "trial": {
+            "onPro": "Jsi na Pro.",
+            "resuming": "Tvůj kolega se k úkolu vrací.",
+            "resumingNamed": "{name} se k úkolu vrací.",
+            "title": "Zkušební kredity jsou vyčerpané",
+            "stopped": "{name}: zastaveno.",
+            "continueWithPro": "Pokračovat s Pro · {price}/měs.",
+            "useMyPlan": "Nebo použít můj tarif:"
+        }
+    },
+    "receipt": {
+        "status": {
+            "connected": "Připojeno",
+            "skipped": "Přeskočeno",
+            "notReconnected": "Nepřipojeno znovu",
+            "notFound": "Nenalezeno",
+            "stored": "Uloženo",
+            "approved": "Schváleno",
+            "notNow": "Teď ne"
+        },
+        "apps": {
+            "title": "Aplikace",
+            "meta": "Připojeno {connected} z {total}",
+            "insteadOf": "Místo {name}"
+        },
+        "answers": {
+            "title": {
+                "one": "Odpověď",
+                "other": "Odpovědi"
+            },
+            "meta": "Zodpovězeno {answered} z {total}"
+        },
+        "keys": {
+            "title": "Klíče",
+            "meta": "Uloženo {stored} z {total}",
+            "note": "Uloženo v Box. Kolega vidí jen názvy.",
+            "vaultNote": "Uloženo ve Vault. Chief of Staff vidí jen názvy."
+        },
+        "approvals": {
+            "title": {
+                "one": "Schválení",
+                "other": "Schválení"
+            },
+            "metaBoth": "Schváleno: {approved}, teď ne: {declined}",
+            "metaApproved": "Schváleno: {approved}",
+            "metaDeclined": "Teď ne: {declined}"
+        },
+        "mcp": {
+            "title": "Server MCP"
+        },
+        "takeover": {
+            "handedBackOn": "Prohlížeč vrácen na {url}",
+            "handedBack": "Prohlížeč vrácen"
+        },
+        "dismissed": {
+            "service": "Nastavení aplikace zavřeno",
+            "question": "Otázky přeskočeny",
+            "secret": "Sdílení klíčů odmítnuto",
+            "mcp": "Přihlášení přeskočeno",
+            "takeover": "Prohlížeč zůstal kolegovi",
+            "feature": "Požadavek neodeslán",
+            "health": "Zdravotní údaje nesdíleny"
+        },
+        "computer": {
+            "status": {
+                "allowed": "Povoleno",
+                "always": "Povoleno natrvalo",
+                "denied": "Zamítnuto"
+            },
+            "screen": "Obrazovka, myš a klávesnice"
+        },
+        "screen": {
+            "using": "{coworker} používá {window}",
+            "used": "{end, select, taken_back {{coworker} používal {window}, ovládání se vrátilo tobě} stopped {{coworker} používal {window}, zastaveno z chatu} done {{coworker} používal {window} a pak ho vrátil} other {{coworker} používal {window}}}",
+            "stop": "Zastavit",
+            "denied": "Zamítnuta obrazovka <computer></computer>"
+        }
+    },
+    "agentChat": {
+        "stopFailed": "Aktuální běh se nepodařilo zastavit. Zpráva se odešle, až skončí.",
+        "stopRunFailed": "Tento běh se nepodařilo zastavit",
+        "selectModel": "Nejdřív vyber model: otevři nabídku modelů níže.",
+        "emptyTitle": "Začni konverzaci",
+        "emptyDescription": "Pošli tomuto kolegovi zprávu",
+        "runStoppedResponding": "Běh přestal odpovídat. Zastav ho, ať můžeš poslat další zprávu.",
+        "continueWhereLeftOff": "Pokračuj tam, kde byla práce přerušená.",
+        "alwaysAllowFailed": "Nepodařilo se zapnout „Utrácet bez ptaní“. Toto schválení platí dál, až do výše odhadu."
+    },
+    "promptInput": {
+        "tooLarge": "{count, plural, one {{names}: soubor je na přiložení příliš velký.} =2 {{names}: soubory jsou na přiložení příliš velké.} few {{names} a ještě {more}: soubory jsou na přiložení příliš velké.} many {{names} a ještě {more}: soubory jsou na přiložení příliš velké.} other {{names} a ještě {more}: soubory jsou na přiložení příliš velké.}}",
+        "noMatchingFiles": "Žádný soubor nemá povolený typ.",
+        "tooManyFiles": "Můžeš přiložit nejvýš {max} souborů. Nepřidáno: {rejected}.",
+        "uploadFiles": "Nahrát soubory",
+        "dropFiles": "Přetáhni sem soubory",
+        "placeholder": "Co chceš vědět?",
+        "stop": "Zastavit",
+        "submit": "Odeslat"
+    },
+    "spend": {
+        "estimatedTotal": "Odhad celkem",
+        "creditsUnit": "{count, plural, one {kredit} few {kredity} many {kreditu} other {kreditů}}",
+        "creditsLeft": "Zbývá {amount} {count, plural, one {kredit} few {kredity} many {kreditu} other {kreditů}}",
+        "creditsMissing": "Chybí {amount}",
+        "notNow": "Teď ne",
+        "alwaysAllow": "Vždy povolit",
+        "approveOnce": "Schválit jednou",
+        "addCredits": "Přidat kredity",
+        "receipt": {
+            "approvedOnce": "Schváleno jednou",
+            "alwaysAllowed": "Povoleno natrvalo",
+            "notNow": "Teď ne",
+            "ofTotal": "/ {amount} {count, plural, one {kredit} few {kredity} many {kreditu} other {kreditů}}"
+        }
+    },
+    "computerAccess": {
+        "titleCommand": "Spustit příkaz na <computer></computer>",
+        "titleCommands": "Spustit příkazy ({count}) na <computer></computer>",
+        "titleScreen": "Použít obrazovku <computer></computer>",
+        "deny": "Zamítnout",
+        "allow": "Povolit",
+        "alwaysAllow": "Vždy povolit {program}",
+        "interpreterWarning": "Trvalé povolení {program} povolí jakýkoli kód, který spustí",
+        "alwaysFailed": "Pravidlo se v počítači nepodařilo uložit: povoleno jen tentokrát.",
+        "titleFiles": "{count, plural, one {Použít soubor na <computer></computer>} few {Použít # soubory na <computer></computer>} many {Použít # souboru na <computer></computer>} other {Použít # souborů na <computer></computer>}}",
+        "alwaysAllowFolder": "Vždy povolit tuto složku",
+        "folderNote": "„Vždy“ povolí všechny soubory v {folder}",
+        "inFolder": "Ve složce {folder}",
+        "titleWindow": "{coworker, select, none {Použít {app} na <computer></computer>} other {{coworker} chce použít {app} na <computer></computer>}}",
+        "onlyThisWindow": "Jen toto okno",
+        "screenNote": "Dokud neskončí, používá tvoji myš a klávesnici. Pohni myší a vezmeš si je zpět.",
+        "screenGrant": {
+            "allowOnce": "Povolit jednou",
+            "moreDurations": "Povolit na déle",
+            "allWindows": "Všechna okna {app}",
+            "routinesOff": "Rutiny ho ani tak nepoužijí: tento počítač funguje, jen když je někdo v chatu",
+            "menu": {
+                "hour": "Na 1 hodinu",
+                "tonight": "Do večera",
+                "always": "Vždy"
+            }
+        }
+    },
+    "computerLink": {
+        "title": "Propoj svůj počítač",
+        "askedBy": "{coworker} potřebuje tvůj počítač",
+        "name": "Název",
+        "handle": "V chatu: <handle></handle>",
+        "guarded": "Každý nový program nejdřív žádá o tvoje schválení. Kdykoli jde pozastavit nebo odpojit.",
+        "webHint": "Nainstaluj aplikaci {brand} pro počítač a otevři v ní tento chat: propojí se jedním kliknutím.",
+        "link": "Propojit tento počítač",
+        "linking": "Propojuje se…",
+        "getApp": "Stáhnout aplikaci pro počítač",
+        "notNow": "Teď ne",
+        "linked": "{coworker, select, none {Propojeno jako <handle></handle>} other {Propojeno jako <handle></handle>, {coworker} pokračuje}}",
+        "skipped": "Zatím nepropojeno"
+    },
+    "health": {
+        "title": "Jsou potřeba tvoje zdravotní údaje",
+        "askedBy": "{coworker} potřebuje tvoje zdravotní údaje",
+        "onPhone": "Odpověz v aplikaci {brand} v telefonu.",
+        "notNow": "Teď ne",
+        "shared": "{coworker, select, none {Sdíleno} other {Sdíleno s: {coworker}}}",
+        "kinds": {
+            "steps": "Kroky",
+            "sleep": "Spánek",
+            "heart": "Srdeční tep",
+            "workouts": "Tréninky"
+        }
+    },
+    "computerJob": {
+        "state": {
+            "running": "Běží",
+            "succeeded": "Hotovo",
+            "failed": "Selhalo",
+            "stopped": "Zastaveno",
+            "lost": "Ztraceno",
+            "offline": "Počítač offline",
+            "gone": "Nedostupné"
+        },
+        "stop": "Zastavit",
+        "offlineNote": "Úloha tam běží dál. Až se počítač ozve, kolega se to dozví.",
+        "lostNote": "Aplikace {brand} se v počítači během běhu zavřela.",
+        "goneNote": "Tuto úlohu už nejde přečíst: počítač byl odebrán, nebo o ní už neví."
+    },
+    "jobEnd": {
+        "label": "Úloha na <computer>#{handle}</computer> skončila",
+        "viewReport": "Zobrazit zprávu",
+        "reportTitle": "Hlášení z #{computer}"
+    },
+    "callEnd": {
+        "failed": "Selhalo",
+        "answered": "Přijato",
+        "viewReport": "Zobrazit zprávu"
+    },
+    "meeting": {
+        "event": {
+            "joined": "Připojeno k hovoru",
+            "waiting": "Čeká na vpuštění",
+            "admitted": "Vpuštěno",
+            "posted": "Zpráva v chatu hovoru",
+            "left": "Odchod z hovoru",
+            "recapSent": "Shrnutí odesláno",
+            "failed": "Nepodařilo se připojit"
+        },
+        "failure": {
+            "invalidLink": "Tento odkaz neotevře hovor",
+            "denied": "Hostitel ho nevpustil",
+            "removed": "Odebrán z hovoru",
+            "unavailable": "Hovor není dostupný",
+            "cancelled": "Hovory potřebují větší stroj",
+            "busy": "Už je v jiném hovoru"
+        },
+        "open": "Otevřít hovor",
+        "leave": "Odejít",
+        "retry": "Zkusit znovu",
+        "actions": "{count, plural, =0 {Žádné akce} one {# akce} few {# akce} many {# akce} other {# akcí}}",
+        "needsMachine": {
+            "title": "Dostupné od {size}",
+            "description": "Hovory potřebují větší stroj",
+            "upgrade": "Přejít na {size}"
+        }
+    },
+    "featureRequest": {
+        "kinds": {
+            "feature": "Funkce",
+            "bug": "Chyba",
+            "improvement": "Vylepšení"
+        },
+        "today": "<strong>Už dnes:</strong> {workaround}",
+        "notNow": "Teď ne",
+        "edit": "Upravit",
+        "done": "Hotovo",
+        "send": "Odeslat týmu",
+        "titleLabel": "Název",
+        "descriptionLabel": "Popis",
+        "sent": "Odesláno týmu {brand}: <muted>{title}</muted>",
+        "reviewIt": "Zkontrolovat",
+        "sendFailed": "Požadavek se nepodařilo odeslat. Zkus to znovu."
+    },
+    "screenStep": {
+        "label": {
+            "look": "Náhled na {app} na #{computer}",
+            "click": "Kliknutí v {app}",
+            "clickOn": "Kliknutí na „{target}“ v {app}",
+            "doubleClick": "Dvojklik v {app}",
+            "rightClick": "Kliknutí pravým tlačítkem v {app}",
+            "move": "Najetí myší v {app}",
+            "drag": "Přetažení v {app}",
+            "type": "Napsaný text v {app}",
+            "typing": "Psaní v {app}",
+            "key": "Stisk {keys} v {app}",
+            "scroll": "Posun {direction, select, up {nahoru} left {doleva} right {doprava} other {dolů}} v {app}",
+            "gaveBack": "Obrazovka vrácena",
+            "takenBack": "Obrazovka byla převzata zpět",
+            "stopped": "Ovládání obrazovky zastaveno",
+            "ended": "Ovládání obrazovky skončilo",
+            "needsYes": "Žádost o obrazovku #{computer}",
+            "outsideWindow": "Kliknutí mimo {app} odmítnuto",
+            "locked": "#{computer} je zamčený",
+            "asleep": "#{computer} má vypnutou obrazovku",
+            "paused": "#{computer} je pozastavený",
+            "offline": "#{computer} je offline",
+            "screenRecordingOff": "Na #{computer} je vypnuté Nahrávání obrazovky",
+            "accessibilityOff": "Na #{computer} je vypnuté Zpřístupnění",
+            "notShared": "#{computer} nesdílí obrazovku",
+            "refused": "Odmítnuto na #{computer}",
+            "notDone": "Krok v {app} neproběhl"
+        },
+        "why": {
+            "outsideWindow": "Jen vybrané okno: {title}",
+            "locked": "Odemkni ho a požádej znovu",
+            "asleep": "Někdo u něj pohne myší, pak požádej znovu",
+            "paused": "Někdo to pozastavil přímo v počítači",
+            "offline": "Aplikace {brand} na něm neběží",
+            "screenRecordingOff": "Zapni to v Můj účet, Tento počítač",
+            "notShared": "Zapni Ovládání obrazovky v aplikaci {brand} pro počítač",
+            "refused": "Kolega se tady zastavil"
+        },
+        "captureGone": "Snímek se už neuchovává",
+        "captureAlt": "Okno, které kolega viděl"
+    },
+    "audio": {
+        "play": "Přehrát {name}",
+        "pause": "Pozastavit {name}",
+        "seek": "Posunout v {name}",
+        "download": "Stáhnout {name}"
+    },
+    "fork": {
+        "forkedNew": "Rozvětveno do nové konverzace",
+        "open": "Otevřít",
+        "forkedFrom": "Rozvětveno z"
+    },
+    "conversationLink": {
+        "open": "Otevřít",
+        "openTitle": "Otevřít {title}",
+        "archived": "Archivováno",
+        "withCoworker": "Konverzace: {name} · {when}",
+        "found": "Nalezené konverzace"
+    },
+    "reactions": {
+        "chip": "{emoji}, {count, plural, one {# osoba} few {# osoby} many {# osoby} other {# osob}}{mine, select, true {, včetně tebe} other {}}",
+        "names": {
+            "thumbsUp": "Palec nahoru",
+            "heart": "Srdce",
+            "laugh": "Smích",
+            "surprise": "Překvapení",
+            "sad": "Smutek",
+            "thanks": "Díky",
+            "fire": "Oheň",
+            "party": "Oslava"
+        }
+    },
+    "call": {
+        "callName": "Zavolat {name}",
+        "calling": "Volá se…",
+        "listening": "Poslouchá",
+        "thinking": "Přemýšlí…",
+        "speaking": "Mluví",
+        "muted": "Ztlumeno",
+        "mute": "Ztlumit",
+        "unmute": "Zrušit ztlumení",
+        "end": "Ukončit hovor",
+        "showCaptions": "Zobrazit titulky",
+        "hideCaptions": "Skrýt titulky",
+        "interrupt": "Přerušit",
+        "microphoneBlocked": "Povol v prohlížeči mikrofon, ať můžeš mluvit s {name}.",
+        "transcriptionFailed": "Nepodařilo se to zachytit. Řekni to znovu.",
+        "sendFailed": "Odpověď se přerušila. Řekni to znovu.",
+        "pill": {
+            "back": "Zpět k hovoru s {name}"
+        }
+    },
+    "readAloud": {
+        "reading": "Čte se nahlas",
+        "stop": "Zastavit"
+    }
+}

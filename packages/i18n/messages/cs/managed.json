@@ -1,0 +1,50 @@
+{
+    "contact": "Kontaktovat {manager}",
+    "contactShort": "Kontaktovat",
+    "pay": "Zaplatit",
+    "removeAsk": "Požádat o odebrání: {manager}",
+    "paused": {
+        "title": "Tento prostor je pozastaven.",
+        "body": "Pro jeho obnovení kontaktuj organizaci {manager}.",
+        "reason": "Prostor je pozastavený. Kontaktuj: {manager}.",
+        "coworker": "Kontaktuj organizaci {manager} a {name} naváže přesně tam, kde práce skončila."
+    },
+    "restoring": {
+        "waiting": "Tento pracovní prostor je první na řadě.",
+        "failed": "Už o tom víme a vracíme ho ručně."
+    },
+    "credit": {
+        "title": "Kredity",
+        "providedBy": "Poskytuje {manager}",
+        "outTitle": "Kredity došly",
+        "out": "Pro další kontaktuj organizaci {manager}.",
+        "outOwnPlan": "Pro další kontaktuj organizaci {manager}, nebo běž na svém tarifu {plan}, který už je připojený.",
+        "outOwnAi": "Pro další kontaktuj organizaci {manager}, nebo nech kolegy běžet na vlastní AI.",
+        "usedUp": "Kredity došly. Kontaktuj: {manager}.",
+        "usage": "Využito {percent} % kreditů",
+        "detailUsedUp": "Kolegové, kteří běží na těchto kreditech, jsou pozastavení. Pro další kontaktuj organizaci {manager}, nebo vyber jiný výchozí model, aby běželi dál.",
+        "detailIncluded": "Poskytuje {manager}. Žádný klíč, nic se nenastavuje.",
+        "defaultPick": "Kredity jsou vyčerpané, takže kolegové bez vlastního modelu jsou pozastavení. Kontaktuj organizaci {manager}, nebo vyber jiný model, aby běželi dál.",
+        "defaultAdd": "Kredity jsou vyčerpané, takže kolegové bez vlastního modelu jsou pozastavení. Kontaktuj organizaci {manager}, nebo přidej tarif či klíč API, aby běželi dál.",
+        "noneTitle": "Kredity nejsou součástí",
+        "noneBody": "Tvoji kolegové běží na AI, kterou máš připojenou. Pokud chceš kredity, zeptej se organizace {manager}.",
+        "notGiven": "{manager}: tento pracovní prostor nemá přidělené žádné kredity. Nech kolegy běžet na vlastní AI."
+    },
+    "host": {
+        "noAccess": {
+            "title": "Nemáš přístup",
+            "body": "{email} tu nemá žádný pracovní prostor. Požádej o pozvánku organizaci {brand}.",
+            "bodyUnnamed": "Tento účet tu nemá žádný pracovní prostor. Požádej o pozvánku organizaci {brand}."
+        },
+        "unavailable": {
+            "title": "{brand} není k dispozici",
+            "body": "Zkus to prosím později."
+        }
+    },
+    "noAi": {
+        "title": "Chybí AI, na které běžet",
+        "contact": "Aby kolegové zase běželi, kontaktuj organizaci {manager}.",
+        "ownPlan": "Běž na svém tarifu {plan}, který už je připojený, nebo kontaktuj organizaci {manager}.",
+        "ownAi": "Nech kolegy běžet na vlastní AI, nebo kontaktuj organizaci {manager}."
+    }
+}

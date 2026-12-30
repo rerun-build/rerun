@@ -1,0 +1,850 @@
+{
+    "hero": {
+        "title": {
+            "lead": "<chip>AI kolegové</chip> <nowrap>pro tvou firmu.</nowrap>",
+            "leadTeam": "<chip>AI tým</chip> <nowrap>pro tvou firmu.</nowrap>",
+            "tail": "Běží na jakékoli AI."
+        },
+        "subtitle": "Chatbot poradí, co dělat. AI kolegové to udělají. Připoj do aplikace Rerun LLM, který už platíš, a dej jim práci.",
+        "cta": "Vyzkoušej 5 dní za {price}",
+        "productHuntAlt": "Podpoř Rerun na Product Hunt",
+        "trust": "Rerun pro svou firmu používá {count, number}+ uživatelů",
+        "pillLeads": {
+            "jobs": "Najmi na",
+            "tasks": "Najmi kolegu:",
+            "sectors": "Rerun pro"
+        },
+        "tiles": {
+            "tour-research": {
+                "job": "B2B obchodník",
+                "pill": "Obchod",
+                "task": "Hledat nové klienty"
+            },
+            "tour-social": {
+                "job": "Community manažer",
+                "pill": "Komunitu",
+                "task": "Postovat na sítě"
+            },
+            "tour-docs": {
+                "job": "Zákaznická podpora",
+                "pill": "Podporu",
+                "task": "Odpovídat na e-maily"
+            },
+            "tour-invoices": {
+                "job": "Výkonný asistent",
+                "pill": "Asistenci",
+                "task": "Vyřídit administrativu"
+            },
+            "tour-watch": {
+                "job": "Analytik trhu",
+                "pill": "Analýzu trhu",
+                "task": "Sledovat konkurenci"
+            },
+            "tour-writer": {
+                "job": "Obsahový marketér"
+            },
+            "tour-desk": {
+                "job": "Analytik tržeb"
+            }
+        },
+        "boxes": {
+            "tour-marketing": "Marketing",
+            "tour-sales": "Obchod",
+            "tour-ops": "Admin"
+        },
+        "handoffs": {
+            "handoff-marketing-sales": "Včerejší příspěvek přinesl 14 poptávek. Ve čtyřech je pracovní e-mail.",
+            "handoff-marketing-ops": "Případovka o Acme vyjde ve čtvrtek. Přišla už jejich faktura?"
+        },
+        "sources": {
+            "lead": "Funguje s předplatným, které už platíš",
+            "router": "nebo s jiným modelem přes<router></router>",
+            "also": "Běží i na",
+            "openSource": "Open source modely"
+        },
+        "tools": {
+            "title": "<chip>Kolegové</chip> pracují s tvými nástroji.",
+            "count": "{count, number}+ integrací"
+        },
+        "screen": {
+            "hint": {
+                "tap": "Klepni na kolegu a sleduj ho při práci",
+                "click": "Klikni na kolegu a sleduj ho při práci, nebo se zeptej Chief of Staff"
+            },
+            "inboxSettings": "Předvolby: k dispozici ve tvém vlastním prostoru",
+            "useCases": {
+                "find-leads": {
+                    "label": "Hledání leadů",
+                    "ask": "Najdi SaaS firmy ve Francii, které právě začaly nabírat obchodníky.",
+                    "request": "Po vyřazení firem, které už jsou v HubSpot, jich zbývá 26. Jak je mám seřadit?"
+                },
+                "post-on-social": {
+                    "label": "Příspěvky na sítě",
+                    "ask": "Udělej z článku na blogu z tohoto týdne příspěvky na X a Instagram.",
+                    "request": "Dva úvody pro vlákno. Který zní víc jako ty?"
+                },
+                "reply-to-customers": {
+                    "label": "Odpovědi zákazníkům",
+                    "ask": "Každé ráno projdi podporu v poště a připrav, co půjde.",
+                    "request": "Odeslat 31 odpovědí"
+                },
+                "handle-admin": {
+                    "label": "Administrativa",
+                    "ask": "Každou noc spáruj faktury. Vzbuď mě, jen když se zasekneš.",
+                    "request": "Tři faktury se přes noc nespárovaly, dohromady 4 210 $. Acme i Northwind mají prošlé karty, takže platbu bez nové platební metody nezkusím znovu."
+                },
+                "track-sales": {
+                    "label": "Sledování prodejů",
+                    "ask": "Každé pondělí před obchodní poradou projdi pipeline. Řekni mi, jestli splníme cíl.",
+                    "request": "Poslat 2 popostrčení"
+                },
+                "watch-competitors": {
+                    "label": "Sledování konkurence",
+                    "ask": "Dej vědět, když tři naši konkurenti změní něco podstatného.",
+                    "request": "Chceš takové změny hned, jak je uvidím, nebo souhrnně?"
+                },
+                "create-content": {
+                    "label": "Tvorba obsahu",
+                    "ask": "Napiš článek na tento týden na klíčové slovo, kde jsme nejblíž první stránce.",
+                    "request": "„Orchestrace agentů“ je na 11. pozici a má 2 400 hledání měsíčně. Přepsat náš článek, nebo napsat nový?"
+                }
+            },
+            "scripts": {
+                "find-leads": {
+                    "steps": {
+                        "1": "Čtu inzeráty na LinkedIn",
+                        "2": "Porovnávám je s tvým ICP",
+                        "3": "Kontroluju tvoje CRM"
+                    },
+                    "say": "Z 62 inzerátů zbylo 26 firem, když vypadly ty, se kterými už mluvíš.",
+                    "checks": {
+                        "linkedin": "62 inzerátů přečteno",
+                        "apollo": "38 firem doplněno",
+                        "hubspot": "12 vyřazeno · už je máš"
+                    },
+                    "found": "26 firem, top 3 podle shody",
+                    "cards": {
+                        "forma": {
+                            "name": "Forma",
+                            "meta": "Head of Sales",
+                            "line": "Nabírá 2 account executives"
+                        },
+                        "northstar": {
+                            "name": "Northstar",
+                            "meta": "Obchodní ředitel",
+                            "line": "Otevírá obchodní tým v Paříži"
+                        },
+                        "arc-labs": {
+                            "name": "Arc Labs",
+                            "meta": "VP Sales",
+                            "line": "Nabírá 3 SDR"
+                        }
+                    },
+                    "relay": "Northstar před dvěma hodinami zlevnil základní tarif na 59 $. Tím stojí za to začít.",
+                    "reply": "Top 3 vypadají dobře. Dej je do HubSpot a pouštěj to každé pondělí.",
+                    "routine": "Každé pondělí v 9:00, jen nová jména"
+                },
+                "post-on-social": {
+                    "steps": {
+                        "1": "Čtu článek z tohoto týdne",
+                        "2": "Kreslím 5 slidů karuselu",
+                        "3": "Řadím oba příspěvky do fronty"
+                    },
+                    "say": "Jeden článek, dva příspěvky: vlákno na X dnes a karusel o pěti slidech zítra v 9:00.",
+                    "checks": {
+                        "canva": "5 slidů navrženo",
+                        "buffer": "2 příspěvky naplánovány"
+                    },
+                    "found": "2 příspěvky čekají na tvoje OK",
+                    "cards": {
+                        "x": {
+                            "name": "Vlákno na X",
+                            "meta": "Dnes",
+                            "line": "Začíná 20 tikety, které se pořád opakují"
+                        },
+                        "instagram": {
+                            "name": "Instagram",
+                            "meta": "Zítra, 9:00",
+                            "line": "5 slidů, na každém jedna myšlenka"
+                        }
+                    },
+                    "relay": "Článek vyšel před hodinou. Karusel vychází přímo z něj.",
+                    "reply": "Oba dobré. Dělej to po každém článku.",
+                    "routine": "Po každém článku, který vydáš"
+                },
+                "reply-to-customers": {
+                    "steps": {
+                        "1": "Čtu 34 nepřečtených vláken",
+                        "2": "Hledám v nápovědě",
+                        "3": "Kontroluju, co jsme odpověděli dřív"
+                    },
+                    "say": "31 z 34 je nachystaných z dřívějších odpovědí a tyhle tři potřebují tebe.",
+                    "checks": {
+                        "gmail": "34 vláken přečteno · 31 konceptů",
+                        "notion": "19 článků nápovědy sedí",
+                        "intercom": "7 starších konverzací využito"
+                    },
+                    "found": "3 vlákna, která potřebují tebe",
+                    "cards": {
+                        "refund": {
+                            "name": "Vrácení #1042",
+                            "meta": "Čeká 2 dny",
+                            "line": "Sporná platba, mimo pravidla"
+                        },
+                        "renewal": {
+                            "name": "Obnovení smlouvy",
+                            "meta": "Čeká 1 den",
+                            "line": "Chtějí SLA na míru"
+                        },
+                        "export": {
+                            "name": "Export dat",
+                            "meta": "Čeká 4 hodiny",
+                            "line": "Právní formulace, hádat nebudu"
+                        }
+                    },
+                    "relay": "Vrácení u #1042 bankou neprošlo, tak ho podrž, dokud to neuzavřu.",
+                    "reply": "Odešli těch 31. Tyhle tři si vezmu.",
+                    "routine": "Každé ráno v 7:30, jen ty těžké"
+                },
+                "handle-admin": {
+                    "steps": {
+                        "1": "Kontroluju 148 zaplacených faktur",
+                        "2": "Páruju je s bankou",
+                        "3": "Zakládám všechny účtenky"
+                    },
+                    "say": "Všech 148 účtenek je založených, nespárovaly se jen tři faktury, celkem 4 210 $.",
+                    "checks": {
+                        "stripe": "148 faktur spárováno",
+                        "mercury": "141 bankovních převodů sedí",
+                        "gmail": "148 účtenek založeno"
+                    },
+                    "found": "3 faktury, 4 210 $ visí",
+                    "cards": {
+                        "acme": {
+                            "name": "Acme",
+                            "meta": "#1042",
+                            "line": "Karta prošlá, platbu nemůžu zkusit znovu"
+                        },
+                        "northwind": {
+                            "name": "Northwind",
+                            "meta": "#1057",
+                            "line": "Karta prošlá, je potřeba nová"
+                        },
+                        "halden": {
+                            "name": "Halden Group",
+                            "meta": "#1061",
+                            "line": "Převod přišel o 120 $ nižší"
+                        }
+                    },
+                    "relay": "Rozdíl 120 $ u Halden je poplatek jejich banky, ne nedoplatek. Můžeš uzavřít.",
+                    "reply": "Tak Halden uzavři. Ty dva urguj každou noc.",
+                    "routine": "Každou noc ve 2:00, vzbudím tě jen při potížích"
+                },
+                "track-sales": {
+                    "steps": {
+                        "1": "Čtu 38 otevřených obchodů",
+                        "2": "Kontroluju poslední aktivitu u obchodů",
+                        "3": "Píšu připomínku každému vlastníkovi"
+                    },
+                    "say": "Získáno 42k $, prognóza 31k $: k cíli 90k $ chybí 17k $.",
+                    "checks": {
+                        "deals": "38 obchodů přečteno",
+                        "activity": "2 bez odezvy 14+ dní",
+                        "gmail": "2 připomínky napsány"
+                    },
+                    "found": "3 obchody rozhodnou o kvartálu",
+                    "cards": {
+                        "larchmont": {
+                            "name": "Larchmont Freight",
+                            "meta": "14 000 $",
+                            "line": "Ve fázi Nabídka, největší ze tří"
+                        },
+                        "halvorsen": {
+                            "name": "Halvorsen Dental",
+                            "meta": "9 500 $",
+                            "line": "Ve fázi Jednání, nejblíž uzavření"
+                        },
+                        "brightline": {
+                            "name": "Brightline Studio",
+                            "meta": "8 000 $",
+                            "line": "Demo proběhlo, zatím nejranější fáze"
+                        }
+                    },
+                    "relay": "Brightline chtěli po demu nabídku. Dnes ji píšu.",
+                    "reply": "Pošli obě připomínky. A takhle každé pondělí před poradou.",
+                    "routine": "Každé pondělí v 8:00, před obchodní poradou"
+                },
+                "watch-competitors": {
+                    "steps": {
+                        "1": "Kontroluju znovu 3 ceníky",
+                        "2": "Hledám nové launche",
+                        "3": "Porovnávám 212 mezer ve slovech"
+                    },
+                    "say": "Pohnul se jen jeden ze tří, a zrovna ten, který tě stojí peníze: ceník Northstar.",
+                    "checks": {
+                        "firecrawl": "3 stránky s ceníkem prošly",
+                        "producthunt": "1 launch nalezen",
+                        "semrush": "212 mezer v klíčových slovech"
+                    },
+                    "found": "3 konkurenti, 1 skutečná změna",
+                    "cards": {
+                        "northstar": {
+                            "name": "Northstar",
+                            "meta": "Před 2 hodinami",
+                            "line": "Základní tarif z 79 $ na 59 $, nový free tarif"
+                        },
+                        "cobalt": {
+                            "name": "Cobalt",
+                            "meta": "Včera",
+                            "line": "Spustili katalog integrací"
+                        },
+                        "tenley": {
+                            "name": "Tenley",
+                            "meta": "Zkontrolováno dnes",
+                            "line": "Žádný pohyb, ceny beze změny"
+                        }
+                    },
+                    "relay": "Už přepisuju náš ceník proti jejich 59 $. Koncept bude do večera.",
+                    "reply": "Když se hnou ceny, řekni mi to do hodiny.",
+                    "routine": "Ceny do hodiny, zbytek v pátek"
+                },
+                "create-content": {
+                    "steps": {
+                        "1": "Čtu 1 204 vyhledávacích dotazů",
+                        "2": "Otevírám top 3 výsledky",
+                        "3": "Přepisuju článek"
+                    },
+                    "say": "Přepsal jsem článek, který už máme. Nový by se v pořadí zařadil až za něj.",
+                    "checks": {
+                        "searchConsole": "1 204 dotazů přečteno",
+                        "firecrawl": "3 nejlepší výsledky otevřeny",
+                        "notion": "Napsáno 1 850 slov"
+                    },
+                    "found": "1 koncept, 1 850 slov",
+                    "cards": {
+                        "orchestration": {
+                            "name": "Orchestrace",
+                            "meta": "11. pozice",
+                            "line": "2 400 hledání měsíčně, dnes druhá strana"
+                        },
+                        "rewrite": {
+                            "name": "Nová verze",
+                            "meta": "1 850 slov",
+                            "line": "Postavená na 3 otázkách, které řeší první strana"
+                        }
+                    },
+                    "relay": "Northstar se na tohle slovo začal zobrazovat před dvěma dny. Přepis stojí za to.",
+                    "reply": "Zveřejni to. A takhle každé úterý.",
+                    "routine": "Každé úterý v 10:00, nejbližší klíčové slovo"
+                }
+            },
+            "chat": {
+                "customer": "Zákazník",
+                "routineCreated": "Rutina vytvořena · {routine}",
+                "relayFrom": "Zpráva od {agent}",
+                "wantTitle": "Chceš kolegu jako {name}?",
+                "wantBody": "Na tvých aplikacích, 5 dní za {price}.",
+                "start": "Začít s tímto kolegou"
+            },
+            "panel": {
+                "chats": "Chaty",
+                "card": "Karta kolegy",
+                "close": "Zavřít kolegu",
+                "newConversation": "Nová konverzace"
+            },
+            "foreman": {
+                "newTask": "Nový úkol",
+                "unknown": "Neznámý kolega",
+                "running": {
+                    "prompt": "Co právě běží?",
+                    "tool": "Vypsat kolegy",
+                    "toolResult": "Kolegové: {count}",
+                    "answer": "**3 kolegové** právě pracují. Kolega {writer} píše článek na tento týden, kolega {research} doplňuje 40 nových leadů a kolega {invoices} prochází faktury po splatnosti."
+                },
+                "waiting": {
+                    "prompt": "Kdo na mě čeká?",
+                    "tool": "Přečíst doručené",
+                    "toolResult": "Otevřeno: {count}",
+                    "answer": "**{count, plural, one {# kolega čeká} few {# kolegové čekají} many {# kolegy čeká} other {# kolegů čeká}}** na tebe. Nejdéle čeká {name}: {message}",
+                    "empty": "Teď nikdo. Doručené jsou prázdné a každý kolega buď pracuje, nebo má hotovo."
+                },
+                "handoff": {
+                    "prompt": "Ať {writer} předá brief pro {social}",
+                    "ask": "Ať {writer} předá {social} podklady k článku z tohoto týdne.",
+                    "plan": "Článek má na starosti {writer}, příspěvky {social}. Raději to předám, než abych to psal znovu.",
+                    "tool": "Zpráva pro {writer}",
+                    "toolResult": "odesláno",
+                    "answer": "Hotovo. Kolega {writer} předává svůj koncept kolegovi {social}, který z něj udělá příspěvek na LinkedIn a vlákno na X."
+                },
+                "routines": {
+                    "chase-overdue": {
+                        "name": "Urgovat faktury po splatnosti",
+                        "frequency": "Každé 4 hodiny"
+                    },
+                    "enrich-leads": {
+                        "name": "Doplnit nové leady",
+                        "frequency": "Každou hodinu"
+                    },
+                    "overnight-tickets": {
+                        "name": "Odpovědět na noční tikety",
+                        "frequency": "Každý den v 7:00"
+                    },
+                    "competitor-digest": {
+                        "name": "Denní přehled konkurence",
+                        "frequency": "Každý den v 8:00"
+                    },
+                    "morning-thread": {
+                        "name": "Zveřejnit ranní vlákno",
+                        "frequency": "Každý den v 9:00"
+                    },
+                    "pipeline-digest": {
+                        "name": "Přehled pipeline",
+                        "frequency": "Každý den v 17:00"
+                    },
+                    "weekly-seo": {
+                        "name": "Týdenní SEO report",
+                        "frequency": "Každý týden v 8:00"
+                    },
+                    "churn-review": {
+                        "name": "Měsíční rozbor churnu",
+                        "frequency": "Měsíčně 1. den v 9:00"
+                    }
+                }
+            },
+            "classic": {
+                "search": "Hledat",
+                "inbox": "Doručené",
+                "coworkers": "Kolegové",
+                "chiefOfStaff": "Chief of Staff",
+                "chiefOfStaffLine": "Zeptej se na cokoli o svém týmu",
+                "recent": "Nedávné",
+                "byBox": "Podle Box",
+                "back": "Zpět"
+            }
+        },
+        "lines": {
+            "plans": "Připoj do aplikace Rerun své AI předplatné <keep><chatgpt>ChatGPT</chatgpt>,</keep> <keep><claude>Claude</claude>,</keep> <keep><grok>Grok</grok> nebo</keep> <copilot>Microsoft 365 Copilot</copilot>.",
+            "work": "Tvoji kolegové hledají leady, tvoří obsah, vyřizují administrativu a mnohem víc, celý den, i se zavřeným notebookem."
+        },
+        "reviews": {
+            "worthTenThousand": {
+                "value": "10 000 $",
+                "label": "co vzejde z tarifu Claude za 120 $"
+            },
+            "notTechnical": {
+                "value": "2",
+                "label": "nahrazené nástroje na automatizaci"
+            },
+            "threeTimes": {
+                "value": "3×",
+                "label": "vyšší produktivita"
+            }
+        },
+        "demoTitle": "Rerun, aplikace"
+    },
+    "cases": {
+        "title": "Najmi si <keep>AI <chip>kolegy</chip></keep>",
+        "industriesLead": "Pro",
+        "industries": {
+            "agency": "Agentury",
+            "freelancer": "Freelancery",
+            "ecommerce": "E-commerce",
+            "real-estate": "Reality",
+            "startup": "Startupy",
+            "other": "Ostatní"
+        },
+        "create": "Vytvoř si vlastního kolegu",
+        "quoteByline": "<author>{name}</author>, {role}, {company}",
+        "quoted": "„{quote}“",
+        "card": {
+            "tasks": "· {count, plural, one {# úkol} few {# úkoly} many {# úkolu} other {# úkolů}}",
+            "noApps": "Bez aplikací",
+            "apps": "Aplikace: {list}",
+            "run": "Spustit kolegu"
+        }
+    },
+    "coworker": {
+        "label": "V čem je jejich síla",
+        "title": "<keep><chip>Kolegové</chip></keep> jsou parťáci se superschopnostmi.",
+        "traits": {
+            "delivers": {
+                "title": "Odvedou skutečnou práci.",
+                "body": "Napojení na {count, number}+ nástrojů a data, na která ChatGPT ani Claude samy nedosáhnou."
+            },
+            "tools": {
+                "title": "Pracuje na počítači jako člověk",
+                "body": "Otevírá tvoje aplikace na vlastní obrazovce a prokliká je, i ty, na které nic nenapojíš."
+            },
+            "always": {
+                "title": "Běží 24/7 na vlastním stroji",
+                "body": "Noci, víkendy, zavřený notebook: běží dál. Tvůj je vypnutý, jeho stroj nikdy."
+            },
+            "asks": {
+                "title": "Samostatný, dokud nepotřebuje tvoje ano",
+                "body": "Běží sám a před zásadním krokem se zastaví. Ano může dát kdokoli z týmu."
+            },
+            "together": {
+                "title": "Kolegové spolupracují",
+                "body": "Jeden najde leady, druhý jim napíše, třetí je zapíše do tvého CRM."
+            }
+        },
+        "subjectJob": "Účetní",
+        "delivers": {
+            "ask": "Najdi mi 50 leadů podobných našim nejlepším zákazníkům a dej je do HubSpot.",
+            "steps": {
+                "deals": {
+                    "label": "42 tvých vyhraných obchodů přečteno",
+                    "elapsed": "6 s"
+                },
+                "screen": {
+                    "label": "312 firem prověřeno, zbylo 50 nejbližších",
+                    "elapsed": "1 min 12 s"
+                },
+                "verify": {
+                    "label": "47 pracovních e-mailů ověřeno, žádný tip",
+                    "elapsed": "48 s"
+                },
+                "create": {
+                    "label": "50 leadů založeno, vlastník: ty",
+                    "elapsed": "19 s"
+                }
+            },
+            "table": {
+                "name": "Leady",
+                "noun": "leady",
+                "company": "Firma",
+                "contact": "Kontakt",
+                "fit": "Proč sedí",
+                "rows": {
+                    "alvera": {
+                        "company": "Alvera Logistics",
+                        "contact": "Camille Perrin · COO",
+                        "fit": "Stejná velikost i stack jako ty"
+                    },
+                    "northbay": {
+                        "company": "Northbay Freight",
+                        "contact": "Tom Vasquez · Head of Ops",
+                        "fit": "Právě přešli na Shopify"
+                    },
+                    "kerio": {
+                        "company": "Kerio Supply",
+                        "contact": "Lena Haas · Supply lead",
+                        "fit": "V lednu získali 4 mil. €"
+                    },
+                    "portside": {
+                        "company": "Portside Group",
+                        "contact": "Marc Dubreuil · CFO",
+                        "fit": "Odešli od konkurence"
+                    },
+                    "mairon": {
+                        "company": "Mairon & Co",
+                        "contact": "Sofia Lindqvist · CEO",
+                        "fit": "Sedí, e-mail nenalezen"
+                    }
+                }
+            },
+            "reply": "50 leadů je v HubSpot, vybraných podle tvých 42 vyhraných obchodů. 47 má pracovní e-mail, který jsem ověřil. U zbylých tří jsem pole radši nechal prázdné, než abych hádal."
+        },
+        "tools": {
+            "windowTitle": "Doručená pošta - Gmail - Chromium",
+            "tab": "Doručená pošta (12)",
+            "available": "<strong>{count, number}</strong> dostupných aplikací",
+            "gmail": {
+                "search": "Hledat v poště",
+                "compose": "Napsat",
+                "folders": {
+                    "inbox": "Doručené",
+                    "starred": "S hvězdičkou",
+                    "snoozed": "Odložené",
+                    "sent": "Odeslané",
+                    "drafts": "Koncepty"
+                },
+                "threads": {
+                    "invoice4412": {
+                        "subject": "Faktura #4412",
+                        "preview": "- splatná před 14 dny, platba nepřišla",
+                        "at": "09:12"
+                    },
+                    "payment": {
+                        "subject": "Platba přijata",
+                        "preview": "- díky, #4408 máme uhrazenou",
+                        "at": "08:40"
+                    },
+                    "summary": {
+                        "subject": "Tvůj týdenní souhrn",
+                        "preview": "- vybráno 14 208 € v 62 platbách",
+                        "at": "07:55"
+                    },
+                    "statement": {
+                        "subject": "Výpis je připraven",
+                        "preview": "- září 2026 je ke stažení",
+                        "at": "1. 10."
+                    },
+                    "vat": {
+                        "subject": "Koncept přiznání k DPH",
+                        "preview": "- 3 položkám chybí před podáním kategorie",
+                        "at": "30. 9."
+                    },
+                    "invoice4390": {
+                        "subject": "Faktura #4390 uhrazena",
+                        "preview": "- doklad v příloze, děkujeme za spolupráci",
+                        "at": "28. 9."
+                    },
+                    "payout": {
+                        "subject": "Výplata je na cestě",
+                        "preview": "- 3 912 € dorazí 3. října",
+                        "at": "27. 9."
+                    },
+                    "card": {
+                        "subject": "Výpis z karty",
+                        "preview": "- 48 transakcí ke spárování za září",
+                        "at": "25. 9."
+                    },
+                    "invoice4377": {
+                        "subject": "Faktura #4377 vyrovnána",
+                        "preview": "- není co řešit, založeno minulý týden",
+                        "at": "24. 9."
+                    }
+                },
+                "newMessage": "Nová zpráva",
+                "to": "Komu",
+                "subject": "Třetí upomínka: faktura #4412",
+                "typed1": "Zdravím, faktura 4412 je 14 dní po termínu.",
+                "typed2": "Kdy ji prosím uhradíte?",
+                "send": "Odeslat",
+                "sent": "Zpráva odeslána",
+                "undo": "Vrátit zpět",
+                "view": "Zobrazit zprávu"
+            }
+        },
+        "apps": {
+            "caption": "{count, number}+ aplikací a jakýkoli server MCP",
+            "beyond": "+{count, number}"
+        }
+    },
+    "workspaces": {
+        "your-company": {
+            "name": "Tvoje firma",
+            "crew": "6 kolegů · Marketing, finance, admin"
+        },
+        "your-second-company": {
+            "name": "Tvoje druhá firma",
+            "crew": "3 kolegové · Obchod, podpora"
+        },
+        "your-side-project": {
+            "name": "Tvůj vedlejší projekt",
+            "crew": "1 kolega · Obsah"
+        }
+    },
+    "jobs": {
+        "title": "Dej každému <chip>kolegovi</chip> <end>práci.</end>",
+        "lead": "Kolegové jsou AI agenti pro jakoukoli firmu. Začni tím, co dáš nováčkovi."
+    },
+    "abilities": {
+        "title": "Každý <chip>kolega</chip> je samostatný.",
+        "items": {
+            "memory": {
+                "title": "Vlastní paměť",
+                "line": "Pamatuje si, co zazní jednou: tvoje zákazníky, tvůj tón i to, co už nedělat."
+            },
+            "skills": {
+                "title": "Vlastní dovednosti",
+                "line": "Sepsaný postup jeho práce. Nauč ho nový a udělá ho pokaždé stejně."
+            },
+            "apps": {
+                "title": "Vlastní aplikace",
+                "line": "Tvoje nástroje, připojené jednou: přihlásí se a pracuje v nich sám."
+            },
+            "computer": {
+                "title": "Vlastní počítač",
+                "line": "Vlastní obrazovka v cloudu: otevírá tvoje aplikace a prokliká je jako člověk."
+            }
+        },
+        "card": {
+            "share": "Sdílet",
+            "apps": "Aplikace",
+            "skills": "Dovednosti",
+            "knowledge": "Znalosti",
+            "routines": "Rutiny",
+            "files": "Soubory",
+            "database": "Databáze",
+            "working": "Pracuje na svém počítači",
+            "activity": "Aktivita",
+            "settings": "Nastavení",
+            "delete": "Smazat tohoto kolegu"
+        },
+        "hubspot": {
+            "contacts": "Kontakty",
+            "search": "Hledat",
+            "create": "Vytvořit kontakt",
+            "name": "Jméno",
+            "company": "Firma",
+            "jobTitle": "Pozice",
+            "stage": "Fáze",
+            "lead": "Lead"
+        }
+    },
+    "everywhere": {
+        "title": "Noční směna, co pracuje, zatímco spíš.",
+        "line": "Běží to v cloudu. Navaž na jakékoli obrazovce.",
+        "receivable": "Pohledávky",
+        "notes": {
+            "assistant": "Den máš připravený. První hovor v 10, i s poznámkami.",
+            "sales": "12 e-mailů je připraveno. Můžu je odeslat?",
+            "receivable": "6 faktur upomenuto, 4 210 $ je na cestě.",
+            "support": "31 tiketů vyřízeno. 2 vrácení peněz čekají na tebe."
+        },
+        "get": "Získat",
+        "getOn": "Získat Rerun pro {platform}",
+        "open": "Otevřít",
+        "web": "Web",
+        "license": "Open source, AGPL‑3.0"
+    },
+    "tools": {
+        "title": "<keep>Tvoji <chip>kolegové</chip></keep> pracují v tvých nástrojích.",
+        "lines": {
+            "apps": "{count, number}+ aplikací a k tomu MCP či API pro tvoje nástroje.",
+            "noConnector": "Chybí konektor? Otevřou to na svém počítači v cloudu."
+        }
+    },
+    "useCases": {
+        "title": "Dej každému <chip>kolegovi</chip> práci.",
+        "line": "Začni tím, co dáš nováčkovi. Každý je hotový a zeptá se, než cokoli odejde.",
+        "previous": "Předchozí využití",
+        "next": "Další využití",
+        "use": "Použít tohoto kolegu",
+        "worksWith": "Funguje s aplikacemi {apps} a dalšími {count, number}+",
+        "cases": {
+            "leads": {
+                "title": "Najdi leady pro svou nabídku",
+                "badge": "SDR",
+                "bubble": "Každé pondělí ti přinesu vhodné kontakty, každý s prvním e-mailem ke kontrole."
+            },
+            "linkedin": {
+                "title": "Oslovuj na LinkedIn",
+                "badge": "Oslovení na LinkedIn",
+                "bubble": "Najdu na LinkedIn tvé ideální zákazníky a po tvé kontrole každému pošlu osobní zprávu."
+            },
+            "social": {
+                "title": "Příspěvky na sítě",
+                "badge": "Správce sítí",
+                "bubble": "Napíšu příspěvky na příští týden pro každou síť a zveřejním je, až řekneš."
+            },
+            "blog": {
+                "title": "Piš články na blog",
+                "badge": "Redaktor",
+                "bubble": "Dej mi klíčové slovo. Napíšu článek, ověřím každý fakt a počkám na tvé schválení."
+            },
+            "assistant": {
+                "title": "Ranní přehled",
+                "badge": "Výkonný asistent",
+                "bubble": "Každé ráno ti roztřídím poštu a řeknu tři věci, které čekají na tebe."
+            }
+        },
+        "own": {
+            "title": "Postav si kolegu na svou práci",
+            "badge": "Tvoje práce",
+            "bubble": "Není v seznamu? Popiš mi práci svými slovy. Aplikace a AI mi vybereš.",
+            "button": "Postavit kolegu",
+            "apps": "Tvoje aplikace",
+            "appsLabel": "Tvoje aplikace z {count, number}+"
+        }
+    },
+    "ai": {
+        "title": "Použij AI, kterou už platíš.",
+        "tail": "Model si vyber podle sebe.",
+        "line": "Přihlas se svým tarifem, bez další faktury za AI. Měň kdykoli, nic tě neváže.",
+        "plans": {
+            "label": "Přihlas se svými tarify",
+            "sub": "I více účtů u stejného poskytovatele."
+        },
+        "others": {
+            "label": "Nebo přidej model jinak",
+            "sub": "Klíč, OpenRouter, open source, kredity Rerun"
+        },
+        "caption": "Zálohy v základu: až 5 modelů na kolegu.",
+        "hint": {
+            "click": "Klikni na AI a přepni",
+            "tap": "Klepni na AI a přepni"
+        },
+        "limitReached": "Limit {plan} vyčerpán",
+        "crew": {
+            "leadScout": "Lead Scout",
+            "copywriter": "Copywriter",
+            "executiveAssistant": "Výkonný asistent"
+        },
+        "sources": {
+            "claude": "Claude {number, number}",
+            "apiKey": "Klíč API",
+            "openSource": "Open source",
+            "credits": "Kredity Rerun"
+        }
+    },
+    "team": {
+        "title": "<nowrap><chip>AI tým</chip></nowrap>, který funguje jako opravdový tým.",
+        "line": "Předej opakovanou práci. Uvolni si čas na práci, která tě opravdu potřebuje.",
+        "chief": "Chief of Staff",
+        "you": "Ty",
+        "tiles": {
+            "chief": {
+                "title": "Chief of Staff, když ho chceš.",
+                "sub": "Postaví ti tým a zeptá se správného kolegy. Nebo s nimi mluv napřímo."
+            },
+            "own": {
+                "title": "Každý má vlastní práci a paměť."
+            },
+            "pass": {
+                "title": "Práci si předávají mezi sebou."
+            },
+            "yes": {
+                "title": "Nic citlivého neodejde bez tvého souhlasu."
+            }
+        },
+        "exchanges": {
+            "build": {
+                "ask": "Postav mi tým na hledání zákazníků.",
+                "answer": "Hotovo. {first}, {second}, {third}."
+            },
+            "route": {
+                "ask": "Kdo nám tenhle týden odpověděl na e-maily?",
+                "answer": "{coworker} to ověřil: 4 odpovědi, 2 chtějí hovor."
+            }
+        },
+        "own": {
+            "memory": "Paměť",
+            "skills": "Dovednosti",
+            "apps": "Aplikace",
+            "computer": "Počítač"
+        },
+        "status": {
+            "waiting": "Čeká",
+            "working": "Pracuje",
+            "done": "Hotovo"
+        },
+        "approval": "Poslat 20 e-mailů novým leadům?",
+        "approved": "Schváleno. Odesílám.",
+        "mates": {
+            "leadScout": {
+                "job": "Hledá leady",
+                "memory": "Cílí na agentury, 10 až 50 lidí",
+                "skill": "Kvalifikace leadu",
+                "handoff": "{count, plural, one {# lead} few {# leady} many {# leadu} other {# leadů}}",
+                "says": "Hledám na Google Maps…"
+            },
+            "copywriter": {
+                "job": "Píše každému z nich",
+                "memory": "Tón: krátký, přátelský, bez žargonu",
+                "skill": "Napsat studený e-mail",
+                "handoff": "{count, plural, one {# hovor k domluvení} few {# hovory k domluvení} many {# hovoru k domluvení} other {# hovorů k domluvení}}",
+                "says": "Píšu e-mail 3 z 20…"
+            },
+            "executiveAssistant": {
+                "job": "Domlouvá hovory",
+                "memory": "Hovory: úterý až čtvrtek, 30 min",
+                "skill": "Domluvit schůzku",
+                "handoff": "{count, plural, one {# domluvený hovor} few {# domluvené hovory} many {# domluveného hovoru} other {# domluvených hovorů}}",
+                "says": "Domlouvám 2 hovory…"
+            }
+        }
+    }
+}

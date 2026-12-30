@@ -1,0 +1,9 @@
+{
+    "ios": {
+        "NSPhotoLibraryUsageDescription": "Rerun používá tvoji knihovnu fotek, aby šlo připojit fotku ke zprávě.",
+        "NSCameraUsageDescription": "Rerun používá fotoaparát, aby šlo připojit fotku ke zprávě.",
+        "NSMicrophoneUsageDescription": "Rerun používá mikrofon k nahrávání hlasových zpráv.",
+        "NSFaceIDUsageDescription": "Rerun používá Face ID k odemknutí aplikace, když zapneš zámek aplikace.",
+        "NSHealthShareUsageDescription": "Rerun čte tvoje kroky, spánek, tep a cvičení, aby tě mohli trénovat kolegové, které vybereš."
+    }
+}

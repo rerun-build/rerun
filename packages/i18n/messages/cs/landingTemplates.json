@@ -1,0 +1,21 @@
+{
+    "price": {
+        "useForFree": "Použít zdarma"
+    },
+    "categories": {
+        "agencies": "Agentury",
+        "ecommerce": "E-commerce",
+        "saas": "SaaS",
+        "sales": "Obchod",
+        "recruiting": "Nábor",
+        "real-estate": "Reality",
+        "legal": "Právo a compliance",
+        "creators": "Tvůrci",
+        "productivity": "Produktivita",
+        "other": "Ostatní"
+    },
+    "connectors": {
+        "none": "Bez aplikací",
+        "label": "Aplikace: {apps}"
+    }
+}

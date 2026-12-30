@@ -1,0 +1,153 @@
+{
+    "setup": {
+        "blocked": {
+            "title": "Tento pracovní prostor tady nejde spustit",
+            "body": "Dokonči jeho nastavení na {host}."
+        }
+    },
+    "waitlist": {
+        "title": "Momentálně máme plnou kapacitu",
+        "body": "Všechny stroje jsou obsazené. Jsi v pořadníku: tvoje odpovědi jsou uložené a jakmile se nějaký stroj uvolní, otevře se to samo."
+    },
+    "noPlan": {
+        "title": "Prostor je pozastavený",
+        "body": "Přepni prostor nebo účet v nabídkách nahoře."
+    },
+    "update": {
+        "title": "Nutná aktualizace",
+        "body": "Tato verze už není podporovaná."
+    },
+    "questions": {
+        "back": "Zpět",
+        "progress": "Otázka {current} z {total}",
+        "continue": "Pokračovat",
+        "later": "Později",
+        "saveFailed": "Nepodařilo se uložit. Zkus to znovu.",
+        "name": {
+            "title": "Tvoje křestní jméno",
+            "placeholder": "Křestní jméno"
+        },
+        "sector": {
+            "title": "Tvůj obor",
+            "description": "Vyber nejbližší, nebo vyhledej svůj.",
+            "placeholder": "Hledej svůj obor",
+            "more": "Zobrazit všechny obory ({count})",
+            "use": "Použít „{words}“",
+            "siteHint": "Přečteme si {site}, abychom pochopili, co děláš."
+        },
+        "sectors": {
+            "freelance": {
+                "label": "Na volné noze",
+                "keywords": "solo nezávislý osvč živnostník kontraktor freelancer jeden člověk"
+            },
+            "agency": {
+                "label": "Agentura",
+                "keywords": "studio marketing design branding web vývoj pr komunikace reklama"
+            },
+            "consulting": {
+                "label": "Poradenství a koučink",
+                "keywords": "konzultant kouč poradce lektor mentor"
+            },
+            "creators": {
+                "label": "Tvorba a média",
+                "keywords": "youtube podcast newsletter influencer obsah spisovatel autor umělec hudebník fotograf"
+            },
+            "ecommerce": {
+                "label": "E-shop",
+                "keywords": "obchod eshop shopify amazon etsy maloobchod d2c značka dropshipping"
+            },
+            "saas": {
+                "label": "Software a technologie",
+                "keywords": "startup software aplikace saas vývojář it platforma"
+            },
+            "sales": {
+                "label": "Obchod a B2B",
+                "keywords": "obchodní tým prodej rozvoj obchodu generování leadů outbound"
+            },
+            "real-estate": {
+                "label": "Reality",
+                "keywords": "realitní makléř nemovitosti pronájem pronajímatel airbnb"
+            },
+            "legal": {
+                "label": "Právo a compliance",
+                "keywords": "právník advokát advokátní kancelář notář"
+            },
+            "finance": {
+                "label": "Účetnictví a finance",
+                "keywords": "účetní daně finanční ředitel cfo investice banka pojištění"
+            },
+            "recruiting": {
+                "label": "Nábor a HR",
+                "keywords": "náborář recruiter personalista talent lidé"
+            },
+            "health": {
+                "label": "Zdraví a wellness",
+                "keywords": "lékař zubař klinika terapeut fyzio posilovna jóga fitness kosmetika salon lázně"
+            },
+            "education": {
+                "label": "Vzdělávání a školení",
+                "keywords": "škola učitel lektor kurz akademie"
+            },
+            "hospitality": {
+                "label": "Gastro a ubytování",
+                "keywords": "kavárna bar pekárna hotel catering akce svatba restaurace"
+            },
+            "trades": {
+                "label": "Řemesla a služby pro domácnost",
+                "keywords": "instalatér elektrikář stavař stavba úklid opravy zahradník malíř"
+            },
+            "nonprofit": {
+                "label": "Neziskovka",
+                "keywords": "spolek sdružení ngo charita nadace církev klub"
+            },
+            "personal": {
+                "label": "Osobní použití",
+                "keywords": "já život koníček vedlejší projekt rodina domov"
+            },
+            "student": {
+                "label": "Student",
+                "keywords": "studium škola univerzita vysoká škola doktorát diplomka výzkum učení"
+            }
+        },
+        "notifications": {
+            "title": "Oznámení",
+            "description": "Víš, když tě kolega potřebuje nebo má hotovo. Nic víc.",
+            "allow": "Zapnout oznámení",
+            "exampleQuote": "Nabídka pro Acme je hotová. Mám ji poslat?",
+            "exampleReport": "Týdenní report je hotový: 14 objednávek, 2 vratky.",
+            "now": "teď"
+        },
+        "team": {
+            "title": "Pozvi svůj tým",
+            "description": "Tvoji kolegové pracují pro celý tým. Pozvání je zdarma.",
+            "placeholder": "jmeno@firma.cz",
+            "invite": "Pozvat",
+            "invited": "Pozváno",
+            "skip": "Zatím přeskočit",
+            "alreadyIn": "{email} už v pracovním prostoru je.",
+            "noSeat": "Pro {email} nezbývá volné místo.",
+            "failed": "{email}: pozvání se nezdařilo."
+        },
+        "apps": {
+            "title": "Tvoje aplikace",
+            "description": "Vyber ty, které už používáš. Uloží se do Vault a připojíš je později.",
+            "search": "Hledat aplikace",
+            "forYou": "Pro tvůj obor",
+            "none": "Žádná aplikace tohoto názvu.",
+            "cta": "{count, plural, one {Přidat # aplikaci} few {Přidat # aplikace} many {Přidat # aplikace} other {Přidat # aplikací}}"
+        },
+        "setup": {
+            "title": "Připravuje se tvůj pracovní prostor",
+            "machine": "Rezervace stroje…",
+            "waking": "Budíme Chief of Staff…",
+            "greeting": "Ahoj {name}, jsem tvůj Chief of Staff",
+            "greetingNoName": "Ahoj, jsem tvůj Chief of Staff",
+            "ready": "Pojďme spolu postavit tvůj tým.",
+            "enter": "Jdeme na to",
+            "wait": "Chvilku",
+            "slow": "Stroji to trvá déle než obvykle.",
+            "retry": "Zkusit znovu",
+            "enterAnyway": "Přesto vstoupit"
+        }
+    }
+}

@@ -1,0 +1,175 @@
+{
+    "paywall": {
+        "title": "Přejdi na {brand} Pro",
+        "trialEnded": {
+            "title": "Zkušební období skončilo",
+            "subtitle": "Tvoji kolegové jsou pozastavení."
+        },
+        "close": "Zavřít",
+        "perks": {
+            "subscriptions": "Připoj <b>předplatné AI</b> podle výběru",
+            "coworkers": "<b>Neomezený počet kolegů</b> v práci",
+            "team": "Pozvi <b>celý svůj tým</b>",
+            "runs": "<b>Neomezené běhy</b>, 24/7",
+            "models": "<b>Chytré modely</b> v ceně",
+            "apps": "Připoj <b>{count}+ aplikací</b>",
+            "logos": "Claude, ChatGPT a Grok",
+            "modelsInfo": "Zobrazit podporované modely"
+        },
+        "plan": {
+            "monthly": "Měsíčně",
+            "yearly": "Ročně",
+            "popular": "Oblíbené",
+            "save": "−{percent} %",
+            "trial": "{days, plural, one {# den zdarma} few {# dny zdarma} many {# dne zdarma} other {# dní zdarma}}",
+            "perMonthHint": "{price}/měs.",
+            "priceMonthly": "{price}/měs.",
+            "priceYearly": "{price}/rok",
+            "perMonth": "/měs.",
+            "perYear": "/rok"
+        },
+        "renew": {
+            "afterTrial": "{days, plural, one {# den zdarma} few {# dny zdarma} many {# dne zdarma} other {# dní zdarma}}, pak {price}/měsíc. Zrušit můžeš kdykoli.",
+            "monthly": "Obnovuje se měsíčně. Zrušit můžeš kdykoli.",
+            "yearly": "Obnovuje se ročně. Zrušit můžeš kdykoli."
+        },
+        "cta": {
+            "startTrial": "Vyzkoušet zdarma",
+            "subscribe": "Předplatit"
+        },
+        "links": {
+            "terms": "Podmínky",
+            "privacy": "Soukromí",
+            "restore": "Obnovit"
+        },
+        "web": "Předplatit na webu",
+        "failed": "Nákup neprošel. Nic se neúčtovalo.",
+        "unapplied": "Zaplaceno, ale zatím se neprojevilo. Za chvíli zkus Obnovit.",
+        "nothingToRestore": {
+            "title": "Není co obnovit",
+            "message": "K tomuto účtu není připojené žádné předplatné {brand} Pro."
+        },
+        "pro": {
+            "title": "Máš {brand} Pro",
+            "manage": "Spravovat předplatné",
+            "web": "Předplaceno na webu: spravuj ho ve svém účtu {brand}.",
+            "otherStore": "{store, select, apple {Předplaceno přes App Store} other {Předplaceno přes Google Play}}: spravuj ho tam."
+        }
+    },
+    "welcome": {
+        "badge": "{brand} Pro",
+        "title": "Vítej v {brand} Pro",
+        "body": "Tvoji kolegové se můžou pustit do práce.",
+        "cta": "Pokračovat"
+    },
+    "noPlan": {
+        "title": "Tvoji kolegové čekají",
+        "body": "{days, plural, one {# den zdarma} few {# dny zdarma} many {# dne zdarma} other {# dní zdarma}}, pak {price}/měsíc.",
+        "cta": "Vyzkoušet zdarma",
+        "bodyNoTrial": "{price}/měsíc. Zrušit můžeš kdykoli.",
+        "upgrade": "Vyšší tarif"
+    },
+    "subscription": {
+        "title": "Předplatné",
+        "plan": "Tarif",
+        "pro": "{brand} Pro",
+        "monthly": "Měsíčně",
+        "yearly": "Ročně",
+        "renews": "Obnoví se {date}",
+        "ends": "Končí {date}",
+        "trialEnds": "Zkušební do {date}",
+        "trial": "Zkušební období",
+        "source": {
+            "apple": "App Store",
+            "google": "Google Play",
+            "web": "Web"
+        },
+        "manage": {
+            "apple": "Spravovat v App Store",
+            "google": "Spravovat v Google Play"
+        },
+        "restore": "Obnovit nákupy",
+        "web": "Spravovat na webu",
+        "credit": "Kredit",
+        "balance": "Kredity: {amount}",
+        "addCredit": "Přidat kredit",
+        "options": "Možnosti",
+        "off": "Vypnuto",
+        "addon": {
+            "machine": "Stroj",
+            "storage": "Úložiště",
+            "linkedin": "LinkedIn Pro",
+            "whatsapp": "WhatsApp Pro"
+        },
+        "storageValue": "+{gb} GB",
+        "accounts": "{count, plural, one {# účet} few {# účty} many {# účtu} other {# účtů}}",
+        "size": {
+            "small": "Malý",
+            "medium": "Střední",
+            "large": "Velký"
+        },
+        "upgrade": "Přejít na Pro"
+    },
+    "sheet": {
+        "credit": {
+            "title": "Přidat kredit",
+            "reason": "Došel kredit",
+            "pack": "Kredity: {count}"
+        },
+        "machine": {
+            "title": "Větší stroj",
+            "reason": "Stroj je plný",
+            "specs": "{cpu} vCPU · {ram} GB"
+        },
+        "storage": {
+            "title": "Víc úložiště",
+            "reason": "Úložiště je skoro plné",
+            "level": "+{gb} GB"
+        },
+        "slot": {
+            "title": "{app}",
+            "reason": "Bezplatný účet je obsazený"
+        },
+        "current": "Aktuální",
+        "perMonth": "{price}/měs.",
+        "buy": "Koupit · {price}",
+        "subscribe": "Předplatit · {price}/měs.",
+        "choose": "Koupit",
+        "web": "Koupit na webu",
+        "notSold": "Přidej na {host}",
+        "held": {
+            "storage": "+{gb} GB na webu",
+            "slot": "{count, plural, one {+# účet} few {+# účty} many {+# účtu} other {+# účtů}} na webu",
+            "machine": "{size} na webu"
+        }
+    },
+    "trialNotice": {
+        "line": "Zkušební období · {days, plural, one {zbývá # den} few {zbývají # dny} many {zbývá # dne} other {zbývá # dní}}",
+        "cta": "Přejít na Pro"
+    },
+    "models": {
+        "title": "Připoj AI podle výběru",
+        "subtitle": "Tvoji kolegové běží na tvém předplatném nebo klíči API. Modely {brand} zůstávají v ceně.",
+        "subscriptions": "Tvoje předplatná",
+        "apiKeys": "Tvoje klíče API",
+        "included": "V ceně Pro",
+        "line": "{models} a {count, plural, one {# další} few {# další} many {# dalšího} other {# dalších}}",
+        "openrouter": "a stovky dalších",
+        "custom": {
+            "name": "Tvůj server",
+            "line": "Jakýkoli server kompatibilní s OpenAI"
+        },
+        "ok": "Rozumím"
+    },
+    "paused": {
+        "body": "Tvůj tarif nemá volné místo pro kolegu.",
+        "cta": "Přejít na Pro"
+    },
+    "spend": {
+        "creditsShort": "{count, plural, one {Zbývá jen {amount} kredit.} few {Zbývají jen {amount} kredity.} many {Zbývá jen {amount} kreditu.} other {Zbývá jen {amount} kreditů.}}"
+    },
+    "unpriced": {
+        "title": "Ceny se nepodařilo načíst",
+        "retry": "Zkusit znovu"
+    }
+}

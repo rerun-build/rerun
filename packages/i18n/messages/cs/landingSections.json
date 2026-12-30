@@ -1,0 +1,487 @@
+{
+    "jobs": {
+        "bookkeeper": "Účetní",
+        "executiveAssistant": "Výkonný asistent",
+        "contentMarketer": "Obsahový marketér",
+        "outreach": "Oslovování",
+        "sdr": "SDR",
+        "customerSupport": "Zákaznická podpora",
+        "seoWriter": "SEO copywriter",
+        "cashController": "Cash controller",
+        "officeManager": "Office manažer",
+        "salesRep": "Obchodník",
+        "socialManager": "Správce sítí",
+        "newsletterWriter": "Autor newsletteru"
+    },
+    "boards": {
+        "crew": {
+            "label": "Pracovní prostory",
+            "invite": "Pozvat kolegy z týmu"
+        }
+    },
+    "plan": {
+        "cards": {
+            "model": {
+                "title": "Vlastní model",
+                "body": "Připoj vlastní předplatné Claude nebo ChatGPT, klíče API, nebo využij kredity Rerun v ceně."
+            },
+            "team": {
+                "title": "Stvořené pro týmy",
+                "body": "Pozvi celý tým zdarma, bez příplatků."
+            },
+            "runs": {
+                "title": "Naplánované úkoly a spouštěče",
+                "body": "Každé ráno, každé pondělí, nebo když zavolá aplikace."
+            }
+        },
+        "machine": {
+            "connected": "Připojeno",
+            "usage": "Relace: využito 23 %, obnoví se za 2 h",
+            "subscriptions": "Tvoje předplatné",
+            "keys": "Tvoje klíče API"
+        },
+        "sources": {
+            "claude": {
+                "name": "Claude Pro nebo Max",
+                "hint": "Přihlášení účtem Claude"
+            },
+            "chatgpt": {
+                "name": "ChatGPT Plus nebo Pro",
+                "hint": "Přihlášení účtem ChatGPT"
+            },
+            "anthropic": {
+                "name": "Anthropic",
+                "hint": "Modely Claude, platba za tokeny"
+            },
+            "openai": {
+                "name": "OpenAI",
+                "hint": "Modely GPT, platba za tokeny"
+            },
+            "google": {
+                "name": "Google",
+                "hint": "Modely Gemini, platba za tokeny"
+            },
+            "openrouter": {
+                "name": "OpenRouter",
+                "hint": "Všechny modely pod jedním klíčem"
+            }
+        },
+        "composer": "Najdi 30 finančních ředitelů v logistice v Dubaji.",
+        "members": {
+            "title": "Členové",
+            "lead": "Pozvi kolegy z týmu ke spolupráci v tomto prostoru.",
+            "field": "Pozvat e-mailem",
+            "action": "Pozvat",
+            "owner": "Vlastník",
+            "pending": "Čeká"
+        },
+        "routines": {
+            "title": "Rutiny",
+            "action": "Nová",
+            "items": {
+                "invoices": {
+                    "name": "Urgovat nezaplacené faktury",
+                    "when": "Každý všední den v 7:00 · Europe/Paris",
+                    "badge": "za 34 min"
+                },
+                "payment": {
+                    "name": "Nahlásit neúspěšnou platbu",
+                    "when": "Když Stripe zavolá webhook",
+                    "badge": "naslouchá"
+                },
+                "drafts": {
+                    "name": "Zveřejnit tři dnešní koncepty",
+                    "when": "Každý den v 11:30",
+                    "badge": "11:30"
+                },
+                "welcome": {
+                    "name": "Přivítat nového zákazníka",
+                    "when": "Když tvoje CRM zavolá webhook",
+                    "badge": "naslouchá"
+                },
+                "ranking": {
+                    "name": "Týdenní report pozic",
+                    "when": "Každý pátek v 9:00",
+                    "badge": "pá 9:00"
+                },
+                "close": {
+                    "name": "Uzavřít měsíc",
+                    "when": "Poslední den v měsíci v 18:00",
+                    "badge": "31. 10."
+                }
+            }
+        },
+        "schedule": {
+            "repeat": "Opakování",
+            "every": "Každý všední den",
+            "hook": "URL webhooku",
+            "next": "Další běh dnes v 7:00",
+            "save": "Uložit"
+        },
+        "bring": {
+            "title": "Přines si AI, kterou už platíš",
+            "body": "Připoj tarif <chatgpt>ChatGPT</chatgpt>, <claude>Claude</claude> nebo <opencode>OpenCode</opencode>, který už máš, vlastní klíče API, nebo kredity Rerun v ceně."
+        }
+    },
+    "steps": {
+        "label": "Jak to začíná",
+        "title": "<keep>První <chip>kolega</chip></keep> za pár minut.",
+        "line": "Žádný kód, žádné schéma. Popiš práci a kolega se do ní pustí ještě týž den.",
+        "items": {
+            "connect": {
+                "title": "Připoj AI, kterou platíš",
+                "body": "Přihlas se přes Claude, ChatGPT nebo Grok. Ještě nemáš tarif?\nRozjede tě {credits, number} kreditů ze zkušebního období."
+            },
+            "hire": {
+                "title": "Popiš práci jednou větou",
+                "body": "Chief of Staff kolegu postaví, připojí mu aplikace a nastaví, kdy poběží."
+            },
+            "run": {
+                "title": "Pustí se do práce",
+                "body": "Podle plánu, na zavolání aplikace, nebo když řekneš.\nVidíš každý jeho krok."
+            }
+        },
+        "rail": {
+            "board": "Nástěnka",
+            "hire": "Nový kolega",
+            "inbox": "Doručené",
+            "brain": "Brain",
+            "providers": "Poskytovatelé AI"
+        },
+        "connect": {
+            "label": "Poskytovatelé AI",
+            "description": "Tarify a klíče API, na kterých běží tvoji kolegové.",
+            "plans": "Předplatná",
+            "keys": "Klíče API",
+            "included": "V ceně",
+            "ready": "Připraveno",
+            "connecting": "Připojování…",
+            "sources": {
+                "keys": "Anthropic, OpenAI, Google",
+                "openSource": "Open source modely",
+                "openSourceShort": "Open source",
+                "credits": "Kredity Rerun"
+            }
+        },
+        "hire": {
+            "label": "Chief of Staff",
+            "description": "Popiš práci. Kolegu nastaví sám.",
+            "ask": "Urguj všechny nezaplacené faktury a v pondělí mi řekni, jak to šlo.",
+            "tools": {
+                "creating": "Vytváření kolegy",
+                "create": "Vytvořit kolegu · {name}",
+                "addApp": "Přidat aplikaci · {app}",
+                "schedule": "Naplánovat úkol · {when}"
+            },
+            "coworker": {
+                "name": "Účetní",
+                "job": "Urguje nezaplacené faktury",
+                "when": "Každé pondělí"
+            },
+            "signIn": "Přihlásit se",
+            "reply": "Účetní je nastavený. Přihlas se do Stripe a Gmail a každé pondělí ti pošle hlášení."
+        },
+        "board": {
+            "box": "Provoz",
+            "beats": {
+                "chased": "Po 7:00. 3 faktury urgované",
+                "drafted": "Acme píše. Odpověď nachystaná",
+                "closed": "Acme zaplatili. Faktura uzavřena",
+                "followUp": "Připomínka odeslána, jak chceš"
+            }
+        }
+    },
+    "layer": {
+        "eyebrows": {
+            "live": "Tvůj pracovní prostor",
+            "gains": "Tvůj pracovní prostor",
+            "week": "Běžný týden",
+            "anatomy": "Co je kolega",
+            "jobs": "Pořád se dělá ručně",
+            "steps": "Jak to začíná",
+            "cloud": "Co pokryjí"
+        },
+        "gainTitles": {
+            "tidy": {
+                "lead": "Celá tvoje firma,",
+                "mid": "v pořádku."
+            },
+            "organized": {
+                "lead": "Celá tvoje firma,",
+                "mid": "v pořádku.",
+                "tail": "A samo to tak zůstane."
+            },
+            "never": {
+                "lead": "Už nikdy",
+                "mid": "ani hodinu",
+                "tail": "nad úklidem ve firmě."
+            },
+            "once": {
+                "lead": "Ukliď si ve firmě",
+                "mid": "jednou.",
+                "tail": "A už se to nerozsype."
+            },
+            "board": {
+                "lead": "Firma,",
+                "mid": "kterou vidíš,",
+                "tail": "ne složka, ve které se hrabeš."
+            },
+            "mess": {
+                "lead": "Dvacet",
+                "mid": "kolegů.",
+                "tail": "A po nich žádný nepořádek."
+            },
+            "files": {
+                "lead": "Všechno",
+                "mid": "na svém místě,",
+                "tail": "a bez jediného třídění."
+            },
+            "brief": {
+                "lead": "Nastav prostor",
+                "mid": "jen jednou.",
+                "tail": "Kolegovi nic neopakuj dvakrát."
+            },
+            "workspace": {
+                "lead": "Prostor,",
+                "mid": "který",
+                "tail": "zná tvoji firmu."
+            },
+            "concretely": {
+                "lead": "Co Rerun",
+                "mid": "doopravdy",
+                "tail": "přinese tvé firmě?"
+            },
+            "needs": {
+                "lead": "Rerun",
+                "mid": "je všechno, co tvoje",
+                "tail": "firma potřebuje."
+            }
+        },
+        "boxes": {
+            "marketing": "Marketing",
+            "sales": "Obchod",
+            "finance": "Finance",
+            "admin": "Admin",
+            "support": "Podpora"
+        },
+        "says": {
+            "posts": "Šest příspěvků ve frontě",
+            "founders": "Dnes e-mail 40 zakladatelům",
+            "invoices": "Urguju 3 opožděné faktury",
+            "emails": "Třídím 41 nových e-mailů",
+            "demos": "Tento týden 12 domluvených dem",
+            "inbox": "Doručená pošta zase prázdná"
+        },
+        "live": {
+            "tablist": "Kroky pracovního prostoru",
+            "steps": {
+                "boxes": {
+                    "tab": "Boxes",
+                    "title": "Rozděl si práci do Boxes",
+                    "body": "Marketing, obchod, finance, admin. Jeden Box pro oddělení, klienta nebo projekt."
+                },
+                "coworkers": {
+                    "tab": "Kolegové",
+                    "title": "Najmi kolegy, které potřebuješ",
+                    "body": "Oslovování, účetnictví, podpora: každý přistane ve svém Box s vlastní pamětí a aplikacemi."
+                },
+                "brain": {
+                    "tab": "Firemní Brain",
+                    "title": "Jeden Brain pro celou firmu",
+                    "body": "Tvoje nabídka, trh a tón. Sepsané jednou a každý kolega si je přečte před každým během."
+                },
+                "workspaces": {
+                    "tab": "Pracovní prostory",
+                    "title": "Provozuj víc pracovních prostorů najednou",
+                    "body": "Klient, značka, vedlejší podnik. Každý má vlastní kolegy a vlastní stroj."
+                }
+            },
+            "brain": "Firemní Brain",
+            "workspaces": {
+                "company": "Tvoje firma",
+                "studio": "Tvoje druhá firma",
+                "spare": "Tvůj vedlejší projekt"
+            },
+            "plan": "{coworkers, plural, one {# kolega} few {# kolegové} many {# kolegy} other {# kolegů}} · {seats, plural, one {# místo} few {# místa} many {# místa} other {# míst}}",
+            "menu": {
+                "settings": "Nastavení",
+                "invite": "Pozvat",
+                "brain": "Brain",
+                "aiProviders": "Poskytovatelé AI",
+                "apiKeys": "Klíče API a MCP",
+                "pro": "PRO",
+                "billing": "Fakturace",
+                "newWorkspace": "Nový pracovní prostor"
+            }
+        },
+        "workspaces": {
+            "new": "Nový pracovní prostor",
+            "newHint": "Vlastní kolegové, vlastní stroj, vlastní členové"
+        }
+    },
+    "testimonials": {
+        "title": "<line>Milují své <keep><chip>kolegy</chip>.</keep></line> <tail>Poznej ty svoje.</tail>",
+        "line": "Přidej se k {count, number}+ uživatelům.",
+        "rated": "Hodnocení {rating} z 5",
+        "reviews": "{count, plural, one {# recenze} few {# recenze} many {# recenze} other {# recenzí}}",
+        "readOn": "Přečíst recenzi na {site}",
+        "role": "{role}, {company}",
+        "more": "Další recenze",
+        "founders": {
+            "title": "Promluv si s dvojicí, která staví Rerun.",
+            "line": "Jsme dva, Clément a Théo, a Rerun stavíme sami. Napiš nám, nebo se zeptej na Discordu.",
+            "email": "Napsat zakladatelům",
+            "discord": "Přidat se na Discord",
+            "role": "Spoluzakladatel"
+        }
+    },
+    "faq": {
+        "title": "Otázky před zkušebním obdobím.",
+        "line": "Na co se lidé ptají, než si najmou prvního kolegu.",
+        "categories": {
+            "start": "Než začneš",
+            "first": "První kroky",
+            "runs": "Jak to běží",
+            "plans": "Tarify a tým"
+        },
+        "items": {
+            "subscription": {
+                "question": "Můžu použít AI, kterou už platím?",
+                "answer": "Ano. Přihlas se tarifem Claude, ChatGPT, Grok, Kimi nebo Microsoft 365 Copilot, nebo přidej klíč API, OpenRouter, OpenCode či open source model. Tyhle běhy se kreditu Rerun nedotknou. Nemáš co připojit? Kredit je v každém tarifu, takže kolegové začnou hned první den."
+            },
+            "usage": {
+                "question": "Nespálí mi to kredity nebo limity Claude?",
+                "answer": "Záleží na práci: dlouhý úkol spotřebuje mnohem víc než krátký. Chceš držet spotřebu nízko? Začni jednou malou naplánovanou prací, na jednoduché úkoly dej lehčí model a přidej zálohy, aby kolega přešel na jiný účet, když jeden narazí na limit. Kredit Rerun se zapojí, jen když ho zapneš."
+            },
+            "trial": {
+                "question": "Jak funguje zkušební období zdarma?",
+                "answer": "{trialDays} dní za {free}, na začátek {trialCredits} kreditů Rerun. Na webu chceme kartu a dnes nic nestrhneme. Den před koncem ti pošleme e-mail: klikni do {trialDays}. dne ve Fakturaci na Zrušit zkušební období. Pak nezaplatíš nic a kolegové běží dál až do jeho konce."
+            },
+            "tools": {
+                "question": "Jaké nástroje můžou kolegové používat?",
+                "answer": "Stripe, HubSpot, Notion, Linear, Google Drive a {connectors}+ dalších, plus jakýkoli server MCP. Přihlásíš se jednou a vybereš, kteří kolegové kterou aplikaci používají. Nástroj bez konektoru? Otevřou ho v prohlížeči na počítači tvého prostoru, stejně jako ty."
+            },
+            "whiteLabel": {
+                "question": "Mám agenturu. Můžu Rerun prodávat pod svou značkou?",
+                "answer": "Ano. S white label běží Rerun pod tvým jménem, logem a doménou, s prostorem pro každého klienta. Zkušební období zdarma spustíš na stránce white label: {trialDays} dní s {clientTrial, plural, one {jedním klientským prostorem} few {# klientskými prostory} many {# klientského prostoru} other {# klientskými prostory}}, do konce se nic neplatí. Potom od {clientMin} klientských prostorů za {clientFrom} měsíčně za každý, a jak porosteš, cena klesá až na {clientFloor}.",
+                "link": "stránce white label"
+            },
+            "safe": {
+                "question": "Jsou moje data v bezpečí?",
+                "answer": "Tvůj prostor běží na vlastním počítači v cloudu, odděleném od všech ostatních zákazníků. Na tvém obsahu modely netrénujeme a poskytovatelé, ke kterým jdeme přes náš účet, mají trénování na něm vypnuté. Když připojíš vlastní tarif nebo klíč, platí podmínky daného poskytovatele."
+            },
+            "flows": {
+                "question": "Čím se to liší od Zapier, Make nebo n8n?",
+                "answer": "Ty jedou po pevném schématu krok za krokem a rozbijí se, když se změní stránka nebo e-mail. Kolega pracuje od cíle: přizpůsobí se tomu, co najde, a ukáže ti každý svůj krok."
+            },
+            "better": {
+                "question": "Proč je na stejný úkol lepší kolega než Claude nebo ChatGPT?",
+                "answer": "Protože chatbot končí u odpovědi. E-mail napíše, ale kartu otevíráš, text kopíruješ, do starého portálu se hlásíš a odesíláš pořád ty. Kolega má tvoje aplikace a počítač v cloudu, takže tyhle kroky udělá sám a spustí se v 7 ráno, aniž cokoli otevřeš."
+            },
+            "start": {
+                "question": "Nevím, co mu dát jako první. Kde začít?",
+                "answer": "Vezmi to, co děláš každý týden znovu a s nechutí: urgence faktur, třídění pošty, pondělní report. Nebo si z knihovny nainstaluj hotového kolegu pro agentury, e-commerce, SaaS, obchod či nábor a uprav, co neodpovídá tvému způsobu práce."
+            },
+            "code": {
+                "question": "Musím umět programovat?",
+                "answer": "Ne. Popiš práci vlastními slovy, nebo si nainstaluj hotového kolegu. Dovednosti si píše sám a potřebné aplikace si připojí."
+            },
+            "api": {
+                "question": "Můžu Rerun ovládat z Claude, ChatGPT nebo vlastního kódu?",
+                "answer": "Ano. Přidej Rerun jako vlastní konektor v Claude, Claude Code, Codex, Cursor nebo ChatGPT (tarify Business, Enterprise a Edu), nebo ho volej ze svého kódu přes klíč API, i ve zkušebním období. Kolega může mít i vlastní URL webhooku, takže jeho běhy spustí jiná aplikace."
+            },
+            "experts": {
+                "question": "Může mi někdo kolegy nastavit?",
+                "answer": "Ano. Naši experti jsou agentury a freelanceři, kteří pro své klienty staví a provozují kolegy, a ty si je můžeš projít a některého najmout. My dva, co Rerun stavíme, odpovídáme zdarma i na Discordu.",
+                "link": "experti"
+            },
+            "together": {
+                "question": "Můžou kolegové spolupracovat?",
+                "answer": "Ano. Práci si předávají: jeden najde leady, druhý jim napíše, třetí uloží výsledek. Zadáš to jednou a řetěz běží, aniž v něm musíš stát."
+            },
+            "howLong": {
+                "question": "Za jak dlouho začne první kolega pracovat?",
+                "answer": "Za pár minut. Připoj svou AI, popiš práci jednou větou nebo vyber hotového kolegu, připoj nástroj či dva a řekni, kdy má běžet. Dál už to bere na sebe."
+            },
+            "laptop": {
+                "question": "Běží dál, i když zavřu notebook?",
+                "answer": "Ano. Kolegové běží na počítači tvého prostoru v cloudu, který nikdy nespí. Zavři notebook, jdi spát: běh v 7 ráno proběhne i tak a po návratu na tebe čeká výsledek."
+            },
+            "computer": {
+                "question": "Může kolega používat můj vlastní počítač?",
+                "answer": "Ano, když ho propojíš. Nainstaluj aplikaci pro počítač, přihlas se a kolegové na něm můžou spouštět příkazy, dokud je aplikace otevřená, každý nový program až po tvém Povolit. Hodí se na střih videa, lokální modely nebo GPU. Když je počítač vypnutý, pracují dál v cloudu."
+            },
+            "where": {
+                "question": "Kde vlastně moji kolegové běží?",
+                "answer": "Na vlastním počítači tvého prostoru v cloudu, v Evropě (Německo, Finsko, Francie nebo Polsko) nebo v Severní Americe (Kanada nebo USA). Kolegové ho sdílejí, je oddělený od všech ostatních zákazníků a jejich soubory, paměť i databáze zůstávají na něm."
+            },
+            "unwanted": {
+                "question": "Co když kolega udělá chybu nebo se zasekne?",
+                "answer": "Ve výchozím stavu se před zásadním krokem zeptá, třeba před utrácením nebo e-mailem klientovi, a u každého kolegy to jde vypnout. Selhání, otázka nebo žádost o schválení ti přijde jako oznámení, případně e-mailem, když si to zapneš. Počká, odpovědět může kdokoli z týmu a pak naváže tam, kde skončil."
+            },
+            "phone": {
+                "question": "Můžu Rerun používat z telefonu?",
+                "answer": "Ano. Rerun má vlastní aplikaci v App Store a Google Play: nástěnka, konverzace i schvalování, udělané pro malou obrazovku. Když kolega potřebuje tvoje ano, schválíš ho rovnou z oznámení."
+            },
+            "watch": {
+                "question": "Můžu je sledovat při práci a převzít ovládání?",
+                "answer": "Ano. Všichni kolegové jsou na jedné nástěnce, živě, s celou historií každého běhu. Otevři obrazovku kolegy, vezmi si myš, udělej přihlášení nebo oprav pole a pak ovládání vrať: pokračuje od téže stránky."
+            },
+            "memory": {
+                "question": "Pamatuje si kolega mou firmu mezi běhy?",
+                "answer": "Ano, a v tom je většina jeho hodnoty. Vede si vlastní soubory, poznámky i to, co zjistil o tvé nabídce, trhu a klientech, takže ví, že Acme platí za 60 dní, aniž to říkáš dvakrát. Chatbot v pondělí začíná od nuly, tvůj kolega otevře soubor, který plní už týdny."
+            },
+            "billing": {
+                "question": "Jak se platí? Platí se za každého člověka?",
+                "answer": "Za lidi nikdy. {price} měsíčně pokrývá jeden pracovní prostor: kolegové bez omezení, vlastní počítač v cloudu a tolik členů týmu, kolik chceš. Další firma? Otevři si druhý prostor s vlastním tarifem pod stejným přihlášením. Zrušit jde kdykoli ve Fakturaci, zaplacený měsíc se nevrací."
+            },
+            "team": {
+                "question": "Může ho používat celý tým?",
+                "answer": "Ano, s libovolným počtem členů týmu bez příplatku. Všichni sdílejí jednu nástěnku, čekajícímu kolegovi může odpovědět kdokoli a jeho paměť i dovednosti zůstávají v prostoru, i když někdo odejde."
+            },
+            "models": {
+                "question": "Které modely AI můžu používat?",
+                "answer": "Claude, ChatGPT, Grok a další, a vybíráš pro každého kolegu zvlášť: rychlý levný model na třídění pošty, ten nejsilnější na práci, která musí sedět."
+            },
+            "data": {
+                "question": "Kolik stojí e-maily, telefony a další data?",
+                "answer": "Platí se z kreditu Rerun a e-mail nebo telefon se účtuje, jen když se najde. Před hledáním kolega ukáže, co to bude stát, a počká na tvoje ano, pokud to nemáš povolené napořád. Žádného dodavatele dat si předplácet nemusíš."
+            },
+            "social": {
+                "question": "Jsou LinkedIn a WhatsApp v ceně?",
+                "answer": "Jsou to placené doplňky, každý za {addOn} měsíčně. Obohacování leadů může běžet i na tvém vlastním účtu Apollo, Clay nebo Prospeo."
+            },
+            "selfHost": {
+                "question": "Můžu Rerun hostovat u sebe?",
+                "answer": "Ano. Rerun má otevřený kód pod licencí AGPL-3.0 a běží na tvém počítači nebo serveru s Docker."
+            },
+            "shutdown": {
+                "question": "Co když Rerun skončí?",
+                "answer": "Rerun má otevřený kód pod licencí AGPL-3.0. Kód je veřejný na GitHubu a kdokoli ho může provozovat na vlastním serveru s Docker, takže software nezávisí na tom, jestli naše firma přežije."
+            }
+        },
+        "team": {
+            "role": "Spoluzakladatel",
+            "title": "Máš ještě otázku? <fade>Zeptej se zakladatelů.</fade>",
+            "sub": "Jsme dva a Rerun stavíme sami. Napiš nám e-mail, nebo se zeptej na Discordu.",
+            "email": "Napsat zakladatelům",
+            "discord": "Přidat se na Discord"
+        }
+    },
+    "foreman": {
+        "voice": {
+            "listening": "Poslouchám · pro odeslání pusť mezerník",
+            "transcribing": "Přepisuje se...",
+            "thinking": "Přemýšlí...",
+            "running": "Spouští se Zpráva kolegovi",
+            "space": "Mezerník",
+            "prompts": {
+                "lastNight": "Co běželo v noci?",
+                "failed": "Proč ten běh selhal?",
+                "build": "Postav mi nového kolegu"
+            },
+            "reply": "Jdu na to! 🙌 Tvůj obchodník dostal úkol: nové leady z tohoto týdne. Do poledne je máš v doručených.",
+            "open": "Otevřít konverzaci"
+        }
+    }
+}

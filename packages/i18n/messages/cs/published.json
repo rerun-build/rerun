@@ -1,0 +1,208 @@
+{
+    "access": {
+        "short": {
+            "public": "Veřejné",
+            "workspace": "Prostor",
+            "password": "Heslo",
+            "invited": "Pozvaní"
+        },
+        "hint": {
+            "public": "Bez přihlášení",
+            "workspace": "Jen přihlášení členové",
+            "password": "Návštěvníci ho zadají jednou",
+            "invited": "Návštěvníci potvrdí e-mail"
+        },
+        "label": {
+            "public": "Kdokoli s odkazem",
+            "workspace": "Členové prostoru {workspace}",
+            "password": "Kdokoli s heslem",
+            "invited": "Jen ti, které pozveš"
+        },
+        "anyoneAt": "Kdokoli z {domain}",
+        "workspaceFallback": "Pracovní prostor"
+    },
+    "gate": {
+        "madeWith": "Vytvořeno v {brand}",
+        "locked": "{workspace}, zamčeno",
+        "code": "Kód",
+        "switchAccount": "Přepnout účet"
+    },
+    "viewer": {
+        "download": "Stáhnout",
+        "report": "Nahlásit",
+        "updated": "Aktualizováno {when}",
+        "slides": "{count, plural, one {# snímek} few {# snímky} many {# snímku} other {# snímků}}",
+        "page": "Stránka {page}",
+        "previousSlide": "Předchozí snímek",
+        "nextSlide": "Další snímek"
+    },
+    "csv": {
+        "meta": "{rows, plural, one {# řádek} few {# řádky} many {# řádku} other {# řádků}}{truncated, select, true {+} other {}} · {columns, plural, one {# sloupec} few {# sloupce} many {# sloupce} other {# sloupců}}",
+        "truncated": "Zobrazuje se prvních {rows, plural, one {# řádek} few {# řádky} many {# řádku} other {# řádků}}. Zbytek je v souboru ke stažení."
+    },
+    "row": {
+        "more": "Více",
+        "open": "Otevřít",
+        "copyLink": "Kopírovat odkaz",
+        "shareSettings": "Nastavení sdílení",
+        "unpublish": "Zrušit zveřejnění",
+        "unpublishFailed": "Zveřejnění se nepodařilo zrušit"
+    },
+    "unpublishConfirm": {
+        "title": "Zrušit zveřejnění {title}?",
+        "description": "Odkaz hned přestane fungovat všem, kdo ho mají.",
+        "confirm": "Zrušit zveřejnění"
+    },
+    "panel": {
+        "emptyTitle": "Zatím nic zveřejněného",
+        "emptyDescription": "Tady se objeví stránky, reporty a soubory, které sdílí {agent}.",
+        "updated": "Aktualizováno {when}",
+        "copyLink": "Kopírovat odkaz"
+    },
+    "list": {
+        "filterAll": "Vše {count}",
+        "emptyTitle": "Zatím nic zveřejněného",
+        "emptyDescription": "Tady se objeví stránky, reporty a soubory, které sdílejí tvoji kolegové.",
+        "fallbackCoworker": "Kolega"
+    },
+    "chat": {
+        "unpublished": "Zveřejnění zrušeno",
+        "updateFailed": "Odkaz se nepodařilo upravit",
+        "copy": "Kopírovat",
+        "open": "Otevřít",
+        "fallbackCoworker": "Tvůj kolega",
+        "asksPublic": "{coworker} chce, aby to mohl otevřít kdokoli s odkazem",
+        "keepPrivate": "Nechat soukromé",
+        "makePublic": "Zveřejnit",
+        "madePublicByYou": "Zveřejněno tebou",
+        "madePublic": "Zveřejněno",
+        "keptFor": "Jen pro členy prostoru {workspace}"
+    },
+    "share": {
+        "title": "Sdílet",
+        "description": "Kdo může stránku otevřít a co smí s tvými daty.",
+        "updateFailed": "Odkaz se nepodařilo upravit",
+        "unpublishFailed": "Zveřejnění se nepodařilo zrušit",
+        "unpublish": "Zrušit zveřejnění",
+        "publicOff": "Vypnuto pro prostor {workspace}",
+        "noEmail": "Tento server neposílá e-maily",
+        "passwordSet": "Heslo nastaveno",
+        "setPassword": "Nastavit heslo",
+        "password": "Heslo",
+        "invitePlaceholder": "E-maily nebo @firma.cz",
+        "invite": "Pozvat e-maily nebo domény",
+        "removeInvite": "Odebrat {entry}",
+        "copyLink": "Kopírovat odkaz",
+        "copied": "Zkopírováno",
+        "data": {
+            "title": "Živá data",
+            "empty": "Stránka ukazuje to, co v ní bylo při zveřejnění.",
+            "addTable": "Přidat tabulku",
+            "rows": "{count, plural, one {# řádek} few {# řádky} many {# řádku} other {# řádků}}",
+            "tableMeta": "{owner} · {rows}",
+            "workspace": "Pracovní prostor",
+            "grant": {
+                "read": {
+                    "label": "Zobrazení",
+                    "hint": "Návštěvníci vidí řádky živě"
+                },
+                "write": {
+                    "label": "Zobrazení a přidávání",
+                    "hint": "Návštěvníci můžou řádky i přidávat a upravovat"
+                },
+                "off": {
+                    "label": "Bez přístupu",
+                    "hint": "Stránka tuto tabulku nevidí"
+                }
+            },
+            "publicWrite": "Do tabulek této stránky může přidávat řádky kdokoli s odkazem.",
+            "updateFailed": "Nepodařilo se změnit, co stránka smí s tvými daty",
+            "loadFailed": "Tabulky tohoto prostoru se nepodařilo načíst"
+        }
+    },
+    "policy": {
+        "label": "Veřejné odkazy",
+        "hint": "Smí to, co kolegové zveřejní, ven z prostoru?",
+        "people": {
+            "title": "Zveřejnit odkaz můžou jen lidé",
+            "hint": "Kolegové zveřejňují pro {workspace} a před zveřejněním ven se zeptají"
+        },
+        "anyone": {
+            "title": "Odkaz můžou zveřejnit i kolegové",
+            "hint": "Přístup si vyberou sami"
+        },
+        "never": {
+            "title": "Nic nejde ven",
+            "hint": "Jen prostor, heslo a pozvané odkazy"
+        },
+        "turnOffTitle": "Vypnout veřejné odkazy?",
+        "turnOffDescription": "{count, plural, one {Po uložení se # veřejný odkaz přepne na členy prostoru {workspace}.} few {Po uložení se # veřejné odkazy přepnou na členy prostoru {workspace}.} many {Po uložení se # veřejného odkazu přepne na členy prostoru {workspace}.} other {Po uložení se # veřejných odkazů přepne na členy prostoru {workspace}.}}",
+        "turnOff": "Vypnout"
+    },
+    "embed": {
+        "reload": "Načíst znovu",
+        "fullScreen": "Celá obrazovka",
+        "openInTab": "Otevřít na nové kartě"
+    },
+    "domain": {
+        "hostname": "Doména",
+        "hint": "Subdoména domény, která ti patří. HTTPS nastavíme za tebe.",
+        "continue": "Pokračovat",
+        "check": "Zkontrolovat",
+        "checkedAt": "Poslední kontrola: {time}",
+        "setup": {
+            "domain": {
+                "title": "Doména",
+                "description": "Adresa a stránka, kterou otevírá."
+            },
+            "records": {
+                "title": "Přidej záznamy DNS",
+                "description": "Tam, kde byla doména koupena, přesně jako tady."
+            },
+            "verify": {
+                "title": "Ověření",
+                "description": "Kontrolujeme každou hodinu, nebo na požádání."
+            },
+            "https": {
+                "title": "HTTPS",
+                "description": "{brand} nastaví certifikát při první návštěvě."
+            }
+        },
+        "status": {
+            "pending": "Čeká na DNS",
+            "active": "Aktivní",
+            "lost": "Přestala sem směřovat"
+        },
+        "problems": {
+            "noRecord": "Zatím sem nesměřuje žádný záznam.",
+            "elsewhere": "Tato doména směřuje jinam.",
+            "noToken": "Chybí záznam TXT.",
+            "lookupFailed": "DNS této domény neodpovědělo. Zkusíme to znovu.",
+            "taken": "Tuto doménu už obsluhuje jiný pracovní prostor."
+        },
+        "disconnect": "Odpojit",
+        "disconnectConfirm": {
+            "title": "Odpojit {hostname}?",
+            "description": "Stránka se vrátí na adresu {fallback}. Odkazy na {hostname} přestanou fungovat.",
+            "confirm": "Odpojit",
+            "descriptionNoPage": "Odkazy na {hostname} přestanou fungovat."
+        },
+        "workspace": {
+            "title": "Domény",
+            "description": "Každá otevírá zveřejněnou stránku.",
+            "add": "Přidat doménu",
+            "empty": "Otevři zveřejněnou stránku na vlastní adrese.",
+            "opens": "Otevírá {title}",
+            "page": "Stránka",
+            "pagePlaceholder": "Vyber stránku",
+            "addDescription": "Subdoména domény, která ti patří, nasměrovaná na jednu stránku.",
+            "noPage": "Neotevírá žádnou stránku",
+            "noPages": "Nejdřív zveřejni stránku.",
+            "allPagesTaken": "Každá stránka už doménu má."
+        },
+        "blocked": {
+            "adminOnly": "Domény může spravovat jen správce.",
+            "needsPlan": "Vlastní doména vyžaduje aktivní předplatné."
+        }
+    }
+}

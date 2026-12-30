@@ -52,6 +52,8 @@ describe('resolveLocale', () => {
         expect(parseAcceptLanguage('sr-RS,sr;q=0.9,en-US;q=0.8')).toBe('sr')
         expect(matchLocale('mk-MK')).toBe('mk')
         expect(parseAcceptLanguage('mk-MK,mk;q=0.9,en-US;q=0.8')).toBe('mk')
+        expect(matchLocale('cs-CZ')).toBe('cs')
+        expect(parseAcceptLanguage('cs-CZ,cs;q=0.9,en-US;q=0.8')).toBe('cs')
         expect(parseAcceptLanguage('*, fr;q=0')).toBeNull()
     })
 
@@ -85,12 +87,13 @@ describe('resolveLocale', () => {
         expect(localeNativeName('bg')).toBe('Български')
         expect(localeNativeName('sr')).toBe('Српски')
         expect(localeNativeName('mk')).toBe('Македонски')
+        expect(localeNativeName('cs')).toBe('Čeština')
     })
 
     it('reads Arabic and Hebrew right to left, and only them', () => {
         expect(localeDirection('ar')).toBe('rtl')
         expect(localeDirection('he')).toBe('rtl')
-        expect(['en', 'fr', 'es', 'pt', 'de', 'tr', 'zh', 'zh-TW', 'ko', 'ro', 'uk', 'nl', 'vi', 'ja', 'it', 'ru', 'bg', 'sr', 'mk', 'en-XA'].map(localeDirection)).toEqual(Array(20).fill('ltr'))
+        expect(['en', 'fr', 'es', 'pt', 'de', 'tr', 'zh', 'zh-TW', 'ko', 'ro', 'uk', 'nl', 'vi', 'ja', 'it', 'ru', 'bg', 'sr', 'mk', 'cs', 'en-XA'].map(localeDirection)).toEqual(Array(21).fill('ltr'))
     })
 
     it('names Chinese and Serbian with their script for a model', () => {
@@ -108,6 +111,7 @@ describe('resolveLocale', () => {
         expect(languageName('bg')).toBe('Bulgarian')
         expect(languageName('sr')).toBe('Serbian (Cyrillic)')
         expect(languageName('mk')).toBe('Macedonian')
+        expect(languageName('cs')).toBe('Czech')
     })
 })
 

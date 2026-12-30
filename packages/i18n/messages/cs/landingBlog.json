@@ -1,0 +1,62 @@
+{
+    "seo": {
+        "metaTitle": "Blog Rerun: AI agenti, návody, srovnání a novinky",
+        "pagedTitle": "Blog Rerun: AI agenti, návody, srovnání a novinky (strana {page})",
+        "metaDescription": "Praktické návody k AI agentům, poctivá srovnání nástrojů, mezi kterými lidé vybírají, a naše novinky od týmu, který staví Rerun.",
+        "blogName": "Blog Rerun",
+        "home": "Domů"
+    },
+    "index": {
+        "eyebrow": "Návody, vývoj a novinky z produktu",
+        "title": "Blog a novinky",
+        "lede": "Jak stavět, spouštět a sledovat kolegy: praktické návody, technické rozbory a produktové novinky od týmu Rerun.",
+        "empty": "Zatím tu nejsou žádné články.",
+        "latestLabel": "Nejnovější",
+        "latestTitle": "Nejnovější od týmu.",
+        "latestInCategory": "Nejnovější v kategorii {category}.",
+        "moreArticles": "Další články.",
+        "categoryArticles": "Články: {category}.",
+        "pageLabel": "Strana {page}",
+        "all": "Vše",
+        "readArticle": "Číst článek"
+    },
+    "categories": {
+        "Product": "Produkt",
+        "Engineering": "Vývoj",
+        "Tutorials": "Návody",
+        "Company": "Firma"
+    },
+    "pagination": {
+        "label": "Stránkování blogu",
+        "previous": "Předchozí",
+        "next": "Další"
+    },
+    "article": {
+        "breadcrumb": "Drobečková navigace",
+        "blog": "Blog",
+        "readingTime": "{minutes} min čtení",
+        "faq": "Časté otázky",
+        "writtenBy": "Autor",
+        "backToBlog": "Zpět na blog",
+        "ctaTitle": "Svěř to kolegovi",
+        "ctaBody": "Postav ho za pár minut a sleduj ho při práci.",
+        "ctaButton": "Začít zdarma",
+        "compare": "Srovnej Rerun",
+        "compareWith": "Rerun vs {competitor}",
+        "related": "Související články",
+        "onThisPage": "Na této stránce",
+        "shareX": "Rerun na X",
+        "shareLinkedIn": "Rerun na LinkedIn",
+        "copyLink": "Kopírovat odkaz",
+        "summarizeWith": "Shrnout přes",
+        "summarizePrompt": "Shrň a rozeber hlavní poznatky z {url}",
+        "copyCode": "Kopírovat kód",
+        "prompt": "Prompt",
+        "showFullPrompt": "Zobrazit celý prompt",
+        "collapse": "Sbalit"
+    },
+    "feed": {
+        "title": "Blog Rerun",
+        "description": "Návody, technické poznámky a produktové novinky od týmu Rerun."
+    }
+}

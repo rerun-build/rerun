@@ -1,0 +1,22 @@
+{
+    "states": {
+        "done": "Hotovo",
+        "error": "Selhalo",
+        "question": "Otázka",
+        "approval": "Čeká na schválení",
+        "connector": "Potřebuje aplikaci",
+        "info": "Aktualizace"
+    },
+    "subtitle": "{source} · {state}",
+    "androidTitle": "{agent} · {subtitle}",
+    "fallbackAgent": "tvůj kolega",
+    "mention": {
+        "title": "{name} tě zmiňuje",
+        "body": "V konverzaci s {agent}: {message}"
+    },
+    "paymentFailed": {
+        "title": "Platba za {brand} neprošla",
+        "body": "Aktualizuj kartu do {date}, aby kolegové běželi dál. Odkaz je v e-mailu.",
+        "storeBody": "{store, select, apple {Aktualizuj platební metodu v App Store do {date}, aby kolegové běželi dál.} other {Aktualizuj platební metodu v Google Play do {date}, aby kolegové běželi dál.}}"
+    }
+}

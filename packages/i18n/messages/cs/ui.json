@@ -1,0 +1,35 @@
+{
+    "close": "Zavřít",
+    "back": "Zpět",
+    "deleteConfirmTitle": "{label}?",
+    "command": {
+        "title": "Paleta příkazů",
+        "description": "Najdi příkaz, který chceš spustit..."
+    },
+    "phone": {
+        "code": "Telefonní předvolba země, napiš kód nebo zemi",
+        "noCountry": "Žádná země nenalezena"
+    },
+    "markdown": {
+        "openEditor": "Otevřít celý editor",
+        "done": "Hotovo"
+    },
+    "upload": {
+        "menu": "Nahrát",
+        "files": "Nahrát soubory",
+        "folder": "Nahrát složku",
+        "failed": "Nahrávání selhalo",
+        "finishing": "Dokončuje se",
+        "waiting": "Čeká · {size}",
+        "uploadingFile": "Nahrává se {name}",
+        "totalProgress": "Celkový průběh nahrávání",
+        "retry": "Zkusit znovu",
+        "cancel": "Zrušit",
+        "cancelAll": "Zrušit vše",
+        "dismiss": "Skrýt",
+        "headingFailed": "Nepodařilo se nahrát {failed} z {total} souborů",
+        "headingDone": "{count, plural, one {Nahrán # soubor} few {Nahrány # soubory} many {Nahráno # souboru} other {Nahráno # souborů}}",
+        "headingUploading": "Nahrává se {current} z {total}",
+        "more": "+ {count} dalších"
+    }
+}

@@ -1,0 +1,512 @@
+{
+    "default-seo": {
+        "title": "Automatizovat moje SEO",
+        "description": "Úpravy, které stojí za to, seřazené, se zadáním.",
+        "name": "SEO asistent",
+        "kickoff": "Zkontroluj SEO mého webu. Vypiš deset úprav s největším dopadem seřazených podle náročnosti a pak připrav zadání obsahu pro stránky, které ho potřebují."
+    },
+    "default-inbox": {
+        "title": "Roztřídit mou poštu",
+        "description": "Co dnes potřebuje tebe, i s návrhy odpovědí.",
+        "name": "Třídič pošty",
+        "kickoff": "Pomoz mi prokousat se poštou. Zeptej se, na kterém účtu pracovat, pak roztřiď, co přijde, řekni mi, co dnes opravdu potřebuje mě, a navrhni odpovědi, které můžu rovnou odeslat."
+    },
+    "default-research": {
+        "title": "Zjišťovat za mě informace",
+        "description": "Podklady, podle kterých se dá jednat, se zdroji.",
+        "name": "Rešeršní asistent",
+        "kickoff": "Chci od tebe rešerše na různá témata. Nejdřív se zeptej, co prozkoumat, pak si o tom načti a přines podklady se zdroji, podle kterých se dá jednat."
+    },
+    "default-content": {
+        "title": "Psát za mě obsah",
+        "description": "Další text rozepsaný a tři nápady navíc.",
+        "name": "Autor obsahu",
+        "kickoff": "Pomoz mi psát obsah. Zeptej se, co publikuju, kdo to čte a jakým tónem píšu, pak rozepiš další text a navrhni tři další, které můžou přijít po něm."
+    },
+    "default-meeting-notes": {
+        "title": "Ze schůzek udělat úkoly",
+        "description": "Zápis a kdo má co do kdy.",
+        "name": "Zápisy ze schůzek",
+        "kickoff": "Z mých schůzek dělej zápisy a úkoly. Zeptej se, kam chodí nahrávky nebo přepisy, pak každou shrň a vypiš, kdo má co do kdy."
+    },
+    "default-daily-brief": {
+        "title": "Každé ráno mi udělat přehled",
+        "description": "Tvůj den: schůzky, e-maily a termíny.",
+        "name": "Ranní přehled",
+        "kickoff": "Každé ráno mi řekni, jak vypadá můj den: schůzky, e-maily, které potřebují mě, a co má dnes termín."
+    },
+    "default-follow-ups": {
+        "title": "Urgovat, na co čekám",
+        "description": "Kdo ti dluží odpověď a jak se připomenout.",
+        "name": "Hlídač odpovědí",
+        "kickoff": "Hlídej, na co čekám. Každé ráno mi řekni, kdo mi dluží odpověď, a pro každého navrhni připomínku."
+    },
+    "default-weekly-report": {
+        "title": "Sestavit týdenní report",
+        "description": "Čísla stažená a sepsaná, každý pátek.",
+        "name": "Tvůrce reportů",
+        "kickoff": "Každý pátek stáhni z mé tabulky čísla za týden a sepiš report, který posílám týmu."
+    },
+    "agencies-client-report": {
+        "title": "Posílat reporty klientům",
+        "description": "Týdenní přehled čísel sepsaný pro klienta.",
+        "name": "Klientské reporty",
+        "kickoff": "Pomoz mi nastavit týdenní report pro klienta. Zeptej se, se kterým klientem začít a kde má čísla, pak je stáhni, sepiš shrnutí srozumitelnou řečí a řekni, co se od minulého týdne změnilo."
+    },
+    "agencies-proposal": {
+        "title": "Připravovat nabídky",
+        "description": "Rozsah, cena a termíny v tvém obvyklém tónu.",
+        "name": "Autor nabídek",
+        "kickoff": "Chci od tebe návrhy nabídek pro nové klienty. Zeptej se na rozsah, rozpočet a výstupy a pak sepiš nabídku s cenou a harmonogramem v tónu, který s klienty už používáme."
+    },
+    "agencies-meeting-notes": {
+        "title": "Z hovorů udělat úkoly",
+        "description": "Zápis a zodpovědné po každém hovoru s klientem.",
+        "name": "Zápisy ze schůzek",
+        "kickoff": "Po každém hovoru s klientem chci zápis a úkoly. Zeptej se, kam chodí nahrávky nebo přepisy, pak každou shrň, vypiš, kdo má co do kdy, a upozorni na vše, co mění rozsah."
+    },
+    "agencies-seo": {
+        "title": "Automatizovat moje SEO",
+        "description": "Úpravy, které stojí za to, seřazené, se zadáním.",
+        "name": "SEO asistent",
+        "kickoff": "Zkontroluj SEO mého webu. Vypiš deset úprav s největším dopadem seřazených podle náročnosti a pak připrav zadání obsahu pro stránky, které ho potřebují."
+    },
+    "agencies-lead-responder": {
+        "title": "Odpovídat novým leadům",
+        "description": "Na každou poptávku odpověď a zpráva týmu.",
+        "name": "Odpovídač leadům",
+        "kickoff": "Odpovídej na každou novou poptávku z našeho kontaktního formuláře. Zeptej se, kam chodí, pak odpověz během pár minut, polož kvalifikační otázky a lead pošli do Slack."
+    },
+    "agencies-case-studies": {
+        "title": "Psát případové studie",
+        "description": "Koncept z projektu, hotový ke zveřejnění.",
+        "name": "Autor případových studií",
+        "kickoff": "Když se uzavře projekt, připrav jeho případovou studii. Zeptej se, kde jsou poznámky k projektu, pak sepiš příběh, výsledky a výrazný citát a řekni, co chybí ke zveřejnění."
+    },
+    "agencies-inbox": {
+        "title": "Třídit sdílenou poštu",
+        "description": "Co dnes potřebuje tým, každé ráno.",
+        "name": "Třídič pošty",
+        "kickoff": "Každé ráno roztřiď naši sdílenou poštu a řekni nám v Slack, co dnes potřebuje nás, s návrhy odpovědí, které můžu rovnou odeslat."
+    },
+    "agencies-invoices": {
+        "title": "Urgovat nezaplacené faktury",
+        "description": "Kdo je v prodlení a jakou upomínku poslat.",
+        "name": "Hlídač faktur",
+        "kickoff": "Pomoz mi vymáhat nezaplacené faktury. Zeptej se, kde faktury jsou, pak mi každé pondělí řekni, kdo je v prodlení, a pro každého navrhni upomínku."
+    },
+    "ecommerce-product-copy": {
+        "title": "Psát produktové stránky",
+        "description": "Názvy a popisy v souladu s tvým katalogem.",
+        "name": "Produktové texty",
+        "kickoff": "Chci od tebe popisy produktů pro můj obchod. Zeptej se, kterými začít, pak napiš názvy, popisy a odrážky ve stylu zbytku katalogu."
+    },
+    "ecommerce-abandoned-cart": {
+        "title": "Zachránit opuštěné košíky",
+        "description": "Série pro návrat a kdy každý e-mail odejde.",
+        "name": "Záchrana košíků",
+        "kickoff": "Pomoz mi zachránit opuštěné košíky. Zeptej se, jak vypadá můj současný postup, pak napiš sérii e-mailů, řekni, kdy má který odejít, a navrhni, co otestovat jako první."
+    },
+    "ecommerce-reviews": {
+        "title": "Shrnovat recenze zákazníků",
+        "description": "Na co si kupující pořád stěžují, týdně.",
+        "name": "Přehled recenzí",
+        "kickoff": "Přečti poslední recenze a zprávy podpoře, seskup je podle problému a připrav mi týdenní přehled, na co si kupující stěžují a co mají rádi."
+    },
+    "ecommerce-sales-report": {
+        "title": "Každé ráno sledovat prodeje",
+        "description": "Tržby, objednávky a vše, co se hnulo divně.",
+        "name": "Report prodejů",
+        "kickoff": "Posílej mi denní report prodejů. Zeptej se, kde mám data o prodejích, pak mi každé ráno pošli tržby, objednávky a nejprodávanější zboží a upozorni na neobvyklé pohyby."
+    },
+    "ecommerce-support": {
+        "title": "Odpovídat zákazníkům",
+        "description": "Dotazy k objednávkám vyřízené, ostatní označené.",
+        "name": "Asistent podpory",
+        "kickoff": "Pomoz mi odpovídat na e-maily zákazníků. Zeptej se, kam chodí a jaká mám pravidla, pak navrhni odpověď na každý dotaz k objednávce a označ ty, které potřebují mě."
+    },
+    "ecommerce-ads": {
+        "title": "Hlídat výdaje na reklamu",
+        "description": "Co přinesla každá kampaň a co pozastavit.",
+        "name": "Hlídač reklam",
+        "kickoff": "Sleduj moje reklamní kampaně. Každé pondělí mi řekni, kolik každá utratila a vrátila a které pozastavit nebo posílit."
+    },
+    "ecommerce-newsletter": {
+        "title": "Psát můj newsletter",
+        "description": "E-mail tohoto týdne z novinek v obchodě.",
+        "name": "Autor newsletteru",
+        "kickoff": "Piš můj týdenní newsletter. Zeptej se, co je v obchodě nového a jak obvykle píšu, pak připrav e-mail a navrhni dva předměty."
+    },
+    "ecommerce-stock": {
+        "title": "Hlídat, co dochází",
+        "description": "Nízké zásoby a ležáky, každý týden.",
+        "name": "Hlídač skladu",
+        "kickoff": "Hlídej mi sklad. Každý týden řekni, které produkty při současném tempu brzy dojdou a které se přestaly prodávat."
+    },
+    "saas-changelog": {
+        "title": "Psát můj changelog",
+        "description": "Poznámky k vydání, které zákazník opravdu přečte.",
+        "name": "Autor changelogu",
+        "kickoff": "Chci changelog z toho, co vydáváme. Zeptej se, kde máme repozitář a vydání, pak z hotové práce sepiš poznámky k vydání srozumitelné zákazníkovi, seskupené podle toho, co se pro něj mění."
+    },
+    "saas-issue-triage": {
+        "title": "Třídit moje issues",
+        "description": "Označené, bez duplicit a seřazené podle priority.",
+        "name": "Třídič issues",
+        "kickoff": "Pomoz mi třídit nové issues. Zeptej se, kam chodí, pak každé označ, posuď naléhavost, najdi duplicity a každé ráno mi řekni, co dnes stojí za pozornost."
+    },
+    "saas-onboarding-emails": {
+        "title": "Uvést nové uživatele",
+        "description": "Série po registraci, napsaná a naplánovaná.",
+        "name": "Uvítací e-maily",
+        "kickoff": "Navrhni uvítací sérii e-mailů pro nové registrace. Zeptej se, co produkt umí a jak vypadá první úspěch, pak napiš každý e-mail a řekni, kdy ho poslat."
+    },
+    "saas-seo": {
+        "title": "Automatizovat moje SEO",
+        "description": "Úpravy, které stojí za to, seřazené, se zadáním.",
+        "name": "SEO asistent",
+        "kickoff": "Zkontroluj SEO mého webu. Vypiš deset úprav s největším dopadem seřazených podle náročnosti a pak připrav zadání obsahu pro stránky, které ho potřebují."
+    },
+    "saas-churn": {
+        "title": "Včas zachytit odchody",
+        "description": "Kdo utichl a co mu poslat.",
+        "name": "Hlídač odchodů",
+        "kickoff": "Pomoz mi zachytit účty, které se chystají odejít. Zeptej se, kde je využití a fakturace, pak mi každý týden řekni, kdo utichl, a navrhni zprávu, kterou mu poslat."
+    },
+    "saas-support": {
+        "title": "Odpovídat na tikety",
+        "description": "Odpověď z dokumentace a nahlášené chyby.",
+        "name": "Asistent podpory",
+        "kickoff": "Pomoz mi s podporou. Zeptej se, kam chodí tikety, pak na každý navrhni odpověď z naší dokumentace a pro skutečné chyby založ issue."
+    },
+    "saas-errors": {
+        "title": "Třídit moje chyby",
+        "description": "Nové chyby seskupené i s pravděpodobnou příčinou.",
+        "name": "Třídič chyb",
+        "kickoff": "Každé ráno přečti nové chyby v Sentry, seskup je podle příčiny a v Slack mi řekni, které stojí za to dnes opravit."
+    },
+    "saas-metrics": {
+        "title": "Posílat týdenní metriky",
+        "description": "Registrace, aktivace a tržby i se změnami.",
+        "name": "Přehled metrik",
+        "kickoff": "Každé pondělí mi pošli čísla, na kterých záleží: registrace, aktivaci, tržby a churn, co se od minulého týdne změnilo a proč."
+    },
+    "sales-prospect-research": {
+        "title": "Prověřovat potenciální firmy",
+        "description": "Podklady o firmě před každým hovorem.",
+        "name": "Průzkum zákazníků",
+        "kickoff": "Před každým hovorem chci podklady o potenciálním zákazníkovi. Zeptej se, koho prozkoumat, pak mi dej firmu, lidi, co nedávno oznámili a jak začít rozhovor."
+    },
+    "sales-follow-ups": {
+        "title": "Dohánět follow-upy",
+        "description": "Kdo utichl a jakou zprávu mu poslat.",
+        "name": "Asistent follow-upů",
+        "kickoff": "Pomoz mi udržet follow-upy. Zeptej se, kde mám pipeline, pak mi každé ráno řekni, kdo utichl, a pro každého navrhni follow-up."
+    },
+    "sales-outreach": {
+        "title": "Psát studená oslovení",
+        "description": "První e-mail a dva follow-upy pro každého.",
+        "name": "Autor oslovení",
+        "kickoff": "Chci od tebe studená oslovení. Zeptej se, komu prodáváme a co, pak napiš první e-mail a dva follow-upy přizpůsobené každému příjemci, ne podle šablony."
+    },
+    "sales-crm-hygiene": {
+        "title": "Udržovat CRM v pořádku",
+        "description": "Chybějící pole, staré fáze a duplicity, týdně.",
+        "name": "Asistent CRM",
+        "kickoff": "Udržuj moje CRM aktuální. Zeptej se, které CRM používám, pak najdi záznamy s chybějícími poli, zastaralými fázemi nebo duplicitami a dej mi týdenní seznam, co opravit."
+    },
+    "sales-reply-sorter": {
+        "title": "Třídit odpovědi z kampaní",
+        "description": "Zájemci označení, odpovědi připravené.",
+        "name": "Třídič odpovědí",
+        "kickoff": "Roztřiď každou odpověď na moje studené kampaně, navrhni odpověď pro zájemce a dej mi vědět v Slack, když chce někdo mluvit."
+    },
+    "sales-lead-responder": {
+        "title": "Odpovídat příchozím leadům",
+        "description": "Na každý formulář odpověď během minut.",
+        "name": "Odpovídač leadům",
+        "kickoff": "Odpovídej na každý nový kontaktní formulář do pěti minut. Zeptej se, kam chodí, pak odpověz, kvalifikuj lead a pošli ho do Slack."
+    },
+    "sales-call-notes": {
+        "title": "Zapisovat obchodní hovory",
+        "description": "Zápis a další kroky rovnou v CRM.",
+        "name": "Zápisy z hovorů",
+        "kickoff": "Po každém obchodním hovoru sepiš zápis a další kroky a ulož je k obchodu. Nejdřív se zeptej, kam chodí moje nahrávky."
+    },
+    "sales-pipeline": {
+        "title": "Zkontrolovat pipeline",
+        "description": "Ohrožené obchody a co s nimi, každé pondělí.",
+        "name": "Revize pipeline",
+        "kickoff": "Každé pondělí projdi moji pipeline a řekni mi, které obchody jsou ohrožené, které stojí a co s každým tento týden udělat."
+    },
+    "recruiting-screening": {
+        "title": "Prověřovat uchazeče",
+        "description": "Každá přihláška přečtená, shrnutá a seřazená.",
+        "name": "Výběr uchazečů",
+        "kickoff": "Pomoz mi prověřit uchazeče. Zeptej se na pozici a co je na ní nejdůležitější, pak podle toho projdi každou přihlášku, shrň kandidáta do pěti řádků a seřaď je pro mě."
+    },
+    "recruiting-sourcing": {
+        "title": "Najdi mi kandidáty",
+        "description": "Vhodné profily a první zpráva pro každého.",
+        "name": "Asistent sourcingu",
+        "kickoff": "Chci, ať hledáš kandidáty na otevřenou pozici. Zeptej se mě na roli, senioritu a trh, pak najdi vhodné profily a každému připrav návrh první zprávy."
+    },
+    "recruiting-job-posts": {
+        "title": "Piš mi pracovní inzeráty",
+        "description": "Pozice popsaná tak, jak opravdu mluvíš.",
+        "name": "Autor inzerátů",
+        "kickoff": "Napiš pracovní inzerát na pozici, kterou otevírám. Zeptej se mě, co ta práce opravdu obnáší a co nabízíme, a napiš inzerát tak, jak mluvíme my, ne jak to dělají pracovní portály."
+    },
+    "recruiting-scheduling": {
+        "title": "Naplánuj mi pohovory",
+        "description": "Termíny navržené, pozvánky odeslané, připomínky vyřízené.",
+        "name": "Plánovač pohovorů",
+        "kickoff": "Starej se za mě o plánování pohovorů. Zeptej se mě, kde mám kalendář a kandidáty, pak navrhni termíny, rozešli pozvánky a den před každým pohovorem mi to připomeň."
+    },
+    "recruiting-updates": {
+        "title": "Informuj kandidáty",
+        "description": "Nikdo nezůstane čekat na odpověď.",
+        "name": "Novinky pro kandidáty",
+        "kickoff": "Udržuj kandidáty v obraze. Zeptej se mě, kde vedu svůj pipeline, pak mi každý týden řekni, kdo čeká na odpověď, a každému připrav návrh zprávy."
+    },
+    "recruiting-interview-prep": {
+        "title": "Připrav mi pohovory",
+        "description": "Profil a otázky před každým z nich.",
+        "name": "Příprava pohovorů",
+        "kickoff": "Před každým pohovorem v mém kalendáři mi pošli shrnutí o kandidátovi a otázky, které mám pro tuhle pozici položit."
+    },
+    "recruiting-references": {
+        "title": "Prověř mi reference",
+        "description": "Referenti osloveni, odpovědi shrnuté.",
+        "name": "Ověřovatel referencí",
+        "kickoff": "Vyřizuj ověřování referencí. Zeptej se mě na kandidáta a jeho referenty, pak každému napiš, vymáhej odpovědi a shrň, co řekli."
+    },
+    "recruiting-offers": {
+        "title": "Připrav mi nabídky",
+        "description": "Nabídkový dopis připravený k podpisu.",
+        "name": "Autor nabídek",
+        "kickoff": "Připravuj nabídkové dopisy. Zeptej se mě na pozici, balíček a datum nástupu, pak napiš dopis podle naší šablony a připrav ho k podpisu."
+    },
+    "real-estate-leads": {
+        "title": "Sleduj moje leady",
+        "description": "Každá poptávka zodpovězená a prověřená ještě týž den.",
+        "name": "Péče o leady",
+        "kickoff": "Pomoz mi s novými leady. Zeptej se mě, kam chodí poptávky, pak na každou rychle odpověz, polož kvalifikační otázky a řekni mi, komu se dnes vyplatí zavolat."
+    },
+    "real-estate-listings": {
+        "title": "Piš mi inzeráty",
+        "description": "Popisy a přednosti bez klišé.",
+        "name": "Autor nabídek nemovitostí",
+        "kickoff": "Chci, ať píšeš inzeráty na nemovitosti. Zeptej se mě na podrobnosti o nemovitosti, pak napiš popis, hlavní přednosti a krátkou verzi pro sociální sítě, bez obvyklých klišé."
+    },
+    "real-estate-market-watch": {
+        "title": "Hlídej můj trh",
+        "description": "Nové nabídky, změny cen a prodeje, každý týden.",
+        "name": "Hlídač trhu",
+        "kickoff": "Hlídej můj trh. Zeptej se mě, v jakých lokalitách a cenových hladinách působím, a pak mi každý týden pošli přehled nových nabídek, změn cen a toho, co se prodalo."
+    },
+    "real-estate-documents": {
+        "title": "Připrav mi papíry",
+        "description": "Dokumenty vyplněné podle obchodu a co není podepsané.",
+        "name": "Asistent dokumentů",
+        "kickoff": "Pomoz mi s papírováním u každého obchodu. Zeptej se mě, které dokumenty používám, pak je připrav podle údajů o obchodu, zkontroluj, že nic nechybí, a sleduj, co ještě není podepsané."
+    },
+    "real-estate-viewings": {
+        "title": "Domlouvej mi prohlídky",
+        "description": "Termíny navržené, potvrzené a připomenuté.",
+        "name": "Plánovač prohlídek",
+        "kickoff": "Vyřizuj za mě prohlídky. Zeptej se mě, kde mám kalendář, pak každému zájemci navrhni termíny, potvrď je a den předem to všem připomeň."
+    },
+    "real-estate-seller-updates": {
+        "title": "Reportuj mým prodávajícím",
+        "description": "Týdenní přehled prohlídek a ohlasů.",
+        "name": "Zprávy pro prodávající",
+        "kickoff": "Každý pátek napiš každému prodávajícímu zprávu o jeho nemovitosti: prohlídky, ohlasy a co navrhuji dál. Nejdřív se mě zeptej, kde to sleduji."
+    },
+    "real-estate-social": {
+        "title": "Zveřejňuj moje nabídky",
+        "description": "Z každé nové nemovitosti příspěvky.",
+        "name": "Příspěvky k nabídkám",
+        "kickoff": "Když přidám novou nabídku, udělej z ní příspěvky na moje sociální sítě s popiskem pro každou platformu."
+    },
+    "real-estate-nurture": {
+        "title": "Kontakt s bývalými klienty",
+        "description": "Komu tento měsíc zavolat a proč.",
+        "name": "Péče o klienty",
+        "kickoff": "Pomoz mi zůstat v kontaktu s bývalými klienty. Každý měsíc mi řekni, komu se mám ozvat a proč, a připrav návrh zprávy."
+    },
+    "legal-contract-review": {
+        "title": "Zkontroluj mi smlouvy",
+        "description": "Rizikové doložky, mezery a o čem vyjednávat.",
+        "name": "Kontrola smluv",
+        "kickoff": "Kontroluj mi smlouvy. Zeptej se mě, na co se dívat nejdřív a jaké obvykle zastáváme postoje, pak upozorni na rizikové doložky, na to, co chybí, a o čem se vyplatí vyjednávat."
+    },
+    "legal-drafting": {
+        "title": "Připravuj mi dokumenty",
+        "description": "Návrh podle tvých šablon a otevřená rozhodnutí.",
+        "name": "Tvorba dokumentů",
+        "kickoff": "Chci, ať připravuješ právní dokumenty podle našich šablon. Zeptej se mě, který dokument a k jaké věci, pak vytvoř návrh a vypiš všechny body, o kterých ještě musím rozhodnout."
+    },
+    "legal-summaries": {
+        "title": "Shrň mi spisy",
+        "description": "Fakta, data a povinnosti s odkazy.",
+        "name": "Shrnovač spisů",
+        "kickoff": "Shrnuj mi dlouhé dokumenty a spisy. Zeptej se mě, kde jsou, a pak mi vypiš fakta, data, povinnosti a otevřené otázky s odkazy na zdroj."
+    },
+    "legal-deadlines": {
+        "title": "Hlídej moje lhůty",
+        "description": "Seznam s daty a upozornění před termínem.",
+        "name": "Hlídač lhůt",
+        "kickoff": "Hlídej mi lhůty a obnovy. Zeptej se mě, kde mám smlouvy a kauzy, pak veď seznam s daty a včas mě upozorni, než něco vyprší."
+    },
+    "legal-intake": {
+        "title": "Vyřizuj nové klienty",
+        "description": "Nové poptávky prověřené před prvním hovorem.",
+        "name": "Příjem klientů",
+        "kickoff": "Vyřizuj poptávky nových klientů. Zeptej se mě, co potřebuji vědět, než věc převezmu, pak to u každé poptávky zjisti a řekni mi, komu se vyplatí zavolat."
+    },
+    "legal-signatures": {
+        "title": "Hlídej mi podpisy",
+        "description": "Co ještě není podepsané, a připomínka.",
+        "name": "Hlídač podpisů",
+        "kickoff": "Sleduj, co čeká na podpis. Každé ráno mi řekni, které dokumenty ještě nejsou podepsané, a u těch, které mají zpoždění, pošli připomínku."
+    },
+    "legal-research": {
+        "title": "Prozkoumej právní otázku",
+        "description": "Co říkají zdroje, s citacemi.",
+        "name": "Právní rešerše",
+        "kickoff": "Chci, ať mi děláš právní rešerše. Zeptej se mě na otázku a jurisdikci a pak přines, co říkají zdroje, s citacemi, které si můžu ověřit."
+    },
+    "legal-time-entries": {
+        "title": "Připrav mi výkazy času",
+        "description": "Práce za týden jako fakturovatelné položky.",
+        "name": "Výkazy času",
+        "kickoff": "Každý pátek projdi můj kalendář a e-maily a připrav mi ke kontrole týdenní výkazy času, kauzu po kauze."
+    },
+    "creators-content-calendar": {
+        "title": "Naplánuj mi obsah",
+        "description": "Měsíc příspěvků, každý s háčkem a úhlem pohledu.",
+        "name": "Obsahový kalendář",
+        "kickoff": "Pomoz mi naplánovat obsah. Zeptej se mě, co zveřejňuji a pro koho, a pak sestav kalendář na příští měsíc s háčkem a úhlem pohledu pro každý příspěvek."
+    },
+    "creators-repurpose": {
+        "title": "Využij znovu můj obsah",
+        "description": "Jeden obsah přepsaný pro každou tvou platformu.",
+        "name": "Asistent recyklace obsahu",
+        "kickoff": "Chci z každého zveřejněného obsahu vytěžit víc. Zeptej se mě na nějaký nedávný a udělej z něj příspěvky pro každou platformu, na které jsem, přepsané pro ni, ne jen zkopírované."
+    },
+    "creators-newsletter": {
+        "title": "Piš můj newsletter",
+        "description": "Návrh tvým stylem a co z něj vyškrtnout.",
+        "name": "Autor newsletteru",
+        "kickoff": "Pomoz mi napsat newsletter. Zeptej se mě, o čem má vydání být a jak obvykle píšu, pak připrav návrh a řekni mi, co můžu vyškrtnout."
+    },
+    "creators-seo": {
+        "title": "Automatizuj moje SEO",
+        "description": "Úpravy, které stojí za to, seřazené i se zadáním.",
+        "name": "Asistent SEO",
+        "kickoff": "Udělej audit SEO mého webu. Vypiš deset úprav s největším dopadem seřazených podle náročnosti a pro stránky, které to potřebují, připrav zadání obsahu."
+    },
+    "creators-comments": {
+        "title": "Odpovídej na komentáře",
+        "description": "Návrhy odpovědí a upozornění na ty důležité.",
+        "name": "Odpovědi na komentáře",
+        "kickoff": "Pomoz mi stíhat komentáře. Každý den si přečti nové pod mými videi, připrav návrhy odpovědí a řekni mi, které si zaslouží odpověď přímo ode mě."
+    },
+    "creators-scheduler": {
+        "title": "Plánuj moje příspěvky",
+        "description": "Týden naplánovaný na každé platformě.",
+        "name": "Plánovač příspěvků",
+        "kickoff": "Každé pondělí vezmi připravené příspěvky a naplánuj je na týden na moje platformy v nejlepších časech."
+    },
+    "creators-ideas": {
+        "title": "Najdi mi další nápady",
+        "description": "Na co se tvé publikum ptá, každý týden.",
+        "name": "Lovec nápadů",
+        "kickoff": "Každý týden se podívej, na co se lidi v mém oboru ptají a o čem diskutují, a dej mi pět nápadů na příspěvek i s úhlem pohledu pro každý."
+    },
+    "creators-analytics": {
+        "title": "Vyhodnocuj moje čísla",
+        "description": "Co tento týden fungovalo a co zopakovat.",
+        "name": "Zpráva o publiku",
+        "kickoff": "Každé pondělí mi řekni, jak si vedl obsah z minulého týdne: co rostlo, co propadlo a čeho mám dělat víc."
+    },
+    "productivity-inbox": {
+        "title": "Roztřiď mi poštu",
+        "description": "Co dnes čeká na tebe, i s návrhy odpovědí.",
+        "name": "Třídění pošty",
+        "kickoff": "Pomoz mi zvládnout poštu. Zeptej se mě, na kterém účtu pracovat, pak tříď, co přijde, řekni mi, co dnes opravdu čeká na mě, a připrav odpovědi, které můžu rovnou odeslat."
+    },
+    "productivity-meeting-notes": {
+        "title": "Udělej ze schůzek úkoly",
+        "description": "Zápisy a kdo co do kdy dluží.",
+        "name": "Zápisy ze schůzek",
+        "kickoff": "Dělej z mých schůzek zápisy a úkoly. Zeptej se mě, kam chodí nahrávky nebo přepisy, pak každou shrň a vypiš, kdo co do kdy dluží."
+    },
+    "productivity-weekly-review": {
+        "title": "Připrav mi týdenní přehled",
+        "description": "Co se pohnulo a co vázne, každý pátek.",
+        "name": "Týdenní přehled",
+        "kickoff": "Připravuj mi týdenní přehled. Zeptej se mě, kde sleduji svou práci, a pak mi každý pátek řekni, co se pohnulo, co vázne a co mělo být podle mých slov hotové a není."
+    },
+    "productivity-research": {
+        "title": "Dělej mi rešerše",
+        "description": "Shrnutí se zdroji, se kterým se dá pracovat.",
+        "name": "Asistent rešerší",
+        "kickoff": "Chci, ať mi děláš rešerše. Zeptej se mě, co prozkoumat nejdřív, pak si to nastuduj a přines mi shrnutí se zdroji, se kterým můžu rovnou pracovat."
+    },
+    "productivity-daily-brief": {
+        "title": "Ranní přehled každý den",
+        "description": "Tvůj den: schůzky, e-maily a termíny.",
+        "name": "Denní přehled",
+        "kickoff": "Každé ráno mi řekni, jak vypadá můj den: schůzky, e-maily, které čekají na mě, a co má termín."
+    },
+    "productivity-follow-ups": {
+        "title": "Urguj, na co čekám",
+        "description": "Kdo ti dluží odpověď a jakou urgenci poslat.",
+        "name": "Hlídač odpovědí",
+        "kickoff": "Sleduj, na co čekám. Každé ráno mi řekni, kdo mi dluží odpověď, a každému připrav návrh urgence."
+    },
+    "productivity-weekly-report": {
+        "title": "Sestav mi týdenní report",
+        "description": "Čísla stažená a sepsaná, každý pátek.",
+        "name": "Tvůrce reportů",
+        "kickoff": "Každý pátek vytáhni z mé tabulky čísla za týden a napiš report, který posílám týmu."
+    },
+    "productivity-docs": {
+        "title": "Aktualizuj mi dokumentaci",
+        "description": "Zastaralé stránky nalezené, úpravy připravené.",
+        "name": "Správce dokumentace",
+        "kickoff": "Udržuj naši interní dokumentaci aktuální. Každý týden najdi zastaralé stránky a ke každé připrav návrh úpravy."
+    },
+    "support-help-center": {
+        "title": "Aktualizuj centrum nápovědy",
+        "description": "Z otázek, které se vracejí, články.",
+        "name": "Autor nápovědy",
+        "kickoff": "Pomoz mi udržovat centrum nápovědy aktuální. Zeptej se mě, kam chodí dotazy na podporu, pak mi každý týden řekni, které se stále vracejí, a ke každému připrav návrh článku s odpovědí."
+    },
+    "support-escalations": {
+        "title": "Hlas nespokojené zákazníky",
+        "description": "Kdo je dnes naštvaný, proč a co mu napsat.",
+        "name": "Hlídač eskalací",
+        "kickoff": "Hlídej v mé poště podpory nespokojené zákazníky. Každé ráno mi řekni, kdo je naštvaný a proč, a připrav návrh, co každému odpovědět."
+    },
+    "finance-cash-brief": {
+        "title": "Týdenní přehled o penězích",
+        "description": "Co přišlo, co odešlo a co je splatné.",
+        "name": "Přehled hotovosti",
+        "kickoff": "Každé pondělí mi řekni, jak jsem na tom s penězi: co minulý týden přišlo, co odešlo a které platby jsou splatné v příštích dvou týdnech."
+    },
+    "finance-expenses": {
+        "title": "Roztřiď mi účtenky",
+        "description": "Každá účtenka založená a víš, co chybí.",
+        "name": "Třídič účtenek",
+        "kickoff": "Pomoz mi udržet pořádek v účtenkách. Zeptej se mě, kam chodí, pak každou zapiš do mé tabulky s částkou, datem a kategorií a na konci měsíce mi řekni, které chybí."
+    },
+    "finance-failed-payments": {
+        "title": "Zachraň neúspěšné platby",
+        "description": "Každá neúspěšná platba a e-mail k jejímu získání.",
+        "name": "Záchrana plateb",
+        "kickoff": "Pomoz mi zachránit neúspěšné platby. Každé ráno vypiš platby, které včera selhaly, a připrav e-mail, který mám každému zákazníkovi poslat."
+    }
+}

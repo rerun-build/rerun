@@ -121,6 +121,15 @@ describe('coworker details', () => {
         expect((await listCoworkerRoutines(ctx, 'a1')).routines[0].cronLabel).toBe('Tous les jours à 9:00')
     })
 
+    it('words a routine as the web does, days and counts declined', async () => {
+        const crons = ['0 9 * * *', '*/3 * * * *', '30 8 * * 1-5', '0 10 * * 1']
+        mocks.listSchedules.mockResolvedValue(crons.map((cron, i) => ({ slug: `r${i}`, name: `r${i}`, enabled: true, cron, runAt: null, timezone: 'Europe/Prague', body: '' })))
+        mocks.listTriggers.mockResolvedValue([])
+        mocks.recipientLocale.mockResolvedValueOnce('cs')
+
+        expect((await listCoworkerRoutines(ctx, 'a1')).routines.map(routine => routine.cronLabel)).toEqual(['Každý den v 9:00', 'Každé 3 minuty', 'Ve všední dny v 8:30', 'Každý týden, pondělí v 10:00'])
+    })
+
     it('puts a routine of every other week in words for the phone', async () => {
         mocks.listSchedules.mockResolvedValue([{ slug: 'fortnight', name: 'Fortnight', enabled: true, cron: '0 9 * * 1', runAt: null, timezone: 'Europe/Paris', everyWeeks: 2, weeksFrom: '2026-12-07', body: '' }])
         mocks.listTriggers.mockResolvedValue([])

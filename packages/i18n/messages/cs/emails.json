@@ -1,0 +1,547 @@
+{
+    "common": {
+        "footer": {
+            "tagline": "Nech práci běžet na kolezích. Vytvoř je, sleduj je při práci a měj všechno pod dohledem.",
+            "copyright": "© 2026 {brand}",
+            "unsubscribe": "Odhlásit odběr"
+        },
+        "openConversation": "Otevřít konverzaci",
+        "openRerun": "Otevřít {brand}",
+        "useThisCoworker": "Použít tohoto kolegu",
+        "yourWorkspace": "tvůj pracovní prostor",
+        "dateAtTime": "{date}, {time} UTC",
+        "meta": {
+            "accessEnds": "Přístup končí",
+            "amount": "Částka",
+            "archivedOn": "Archivováno",
+            "backOn": "Zpátky",
+            "coworker": "Kolega",
+            "coworkers": "Kolegové",
+            "coworkersSaved": "Uložení kolegové",
+            "created": "Vytvořeno",
+            "deletedOn": "Smazáno",
+            "included": "V ceně",
+            "lastOpened": "Naposledy otevřeno",
+            "pausedSince": "Pozastaveno od",
+            "renewsOn": "Obnoví se",
+            "runs": "Běhy",
+            "runsLast90Days": "Běhy za posledních 90 dní",
+            "savedUntil": "Uloženo do",
+            "then": "Potom",
+            "trialEnded": "Po zkoušce",
+            "trialEnds": "Zkušební období končí",
+            "workspace": "Pracovní prostor",
+            "workspacePaused": "Pracovní prostor pozastaven"
+        }
+    },
+    "subjects": {
+        "signInCode": "Tvůj kód {brand}: {code}",
+        "publishedAccessCode": "Tvůj kód k otevření {pageTitle}: {code}",
+        "lifetimeCode": "Tvůj doživotní kód Rerun: {code}",
+        "partnerOffer": "Tvoje nabídka {partner} v {brand} je zaplacená",
+        "workspaceInvite": "Pozvánka do {workspaceName} v {brand}",
+        "appNotice": "{appName}: je potřeba tvůj zásah",
+        "budgetExhausted": "{workspace}: kredity {brand} došly",
+        "onboardingResume": "Dokonči nastavení {brand}, už nám chybíš",
+        "agentRecommendations": "{count, plural, one {# kolega z {brand}, který se hodí pro {company}} few {# kolegové z {brand}, kteří se hodí pro {company}} many {# kolegy z {brand}, kteří se hodí pro {company}} other {# kolegů z {brand}, kteří se hodí pro {company}}}",
+        "agentIdle": "{agentName} má všechno připravené, ale ještě neběžel",
+        "teamInvite": "Pozvi kolegy z práce do {workspaceName} zdarma ({brand})",
+        "automateAgent": "Nech svého kolegu pracovat na autopilota, bez tebe",
+        "trialStarted": "Tvoje {trialDays}denní zkušební období {brand} běží",
+        "trialEnding": "{daysLeft, plural, =1 {Zkušební období {brand} končí zítra} one {Zkušební období {brand} končí za # den} few {Zkušební období {brand} končí za # dny} many {Zkušební období {brand} končí za # dne} other {Zkušební období {brand} končí za # dní}}",
+        "trialFinalNoticeNoCard": "Zkušební období {brand} končí za 2 hodiny, přidej kartu a kolegové poběží dál",
+        "trialEndedPaymentFailed": "První platba za {brand} selhala, pracovní prostor se za 24 hodin pozastaví",
+        "trialEndedNoCard": "Zkušební období {brand} skončilo, pracovní prostor se za 2 hodiny pozastaví",
+        "paymentFailed": "Platba zamítnuta: pracovní prostor se pozastaví {days, plural, =1 {za den} one {za # den} few {za # dny} many {za # dne} other {za # dní}}",
+        "subscriptionEnding": "{daysLeft, plural, =1 {Tvoje předplatné {brand} zítra končí} one {Tvoje předplatné {brand} končí za # den} few {Tvoje předplatné {brand} končí za # dny} many {Tvoje předplatné {brand} končí za # dne} other {Tvoje předplatné {brand} končí za # dní}}",
+        "archiveExpiring": "Tvůj pozastavený pracovní prostor {brand} se smaže {date}",
+        "renewalReminder": "{daysLeft, plural, =1 {Tvůj tarif {brand} se zítra obnoví} one {Tvůj tarif {brand} se obnoví za # den} few {Tvůj tarif {brand} se obnoví za # dny} many {Tvůj tarif {brand} se obnoví za # dne} other {Tvůj tarif {brand} se obnoví za # dní}}",
+        "organizationCreditOut": "{workspaceName}: došly kredity",
+        "expertHireRequest": "{visitor} chce spolupracovat s expertem {expert}",
+        "organizationBillingWelcome": "{organization} je na {brand} připravená",
+        "organizationBillingTrialStarted": "Bezplatné zkušební období pro {organization} začalo",
+        "organizationBillingTrialEnding": "Bezplatné zkušební období pro {organization} zítra končí",
+        "organizationBillingPaymentFailed": "Zamítnutá platba za {organization}",
+        "organizationBillingSuspended": "{organization}: pozastaveno",
+        "organizationBillingDeletion": "{organization} a její pracovní prostory se smažou {date}",
+        "organizationBillingAppsPack": "Aplikace pro {organization} jsou na cestě",
+        "machineDisk": "Disk {workspace}: zaplněno {percent}",
+        "runAlert": "Upozornění: {sentence}",
+        "workspacePaused": "Tvůj pracovní prostor {brand} je pozastavený, vše zůstane uložené do {keptUntil}",
+        "connectAi": "Připoj svou AI k {brand} (Claude, ChatGPT...)",
+        "connectTool": "Připoj {tool} k {brand}, ať v něm můžou tvoji kolegové pracovat",
+        "moreTime": "Potřebuješ víc času? Vezmi si další dny: {count}",
+        "cardAbandonedReminder": "Zbývá to dokončit? Máme pro tebe dárek",
+        "cardAbandonedCardless": "{brand} na {days} dní zdarma, bez karty",
+        "organizationCheckoutReminder": "{organization}: zbývá jediný krok",
+        "organizationCheckoutLastCall": "Bezplatné zkušební období pro {organization} ({days} dní) pořád čeká",
+        "pauseResuming": "{daysLeft, plural, =1 {Tvůj pracovní prostor {brand} se zítra vrátí} one {Tvůj pracovní prostor {brand} se vrátí {date}} few {Tvůj pracovní prostor {brand} se vrátí {date}} many {Tvůj pracovní prostor {brand} se vrátí {date}} other {Tvůj pracovní prostor {brand} se vrátí {date}}}",
+        "switchToYearly": "Ušetři {percent} % na {brand} s ročním tarifem",
+        "referralInvite": "Daruj příteli měsíc {brand} a získej ho taky",
+        "usageReview": "{months, plural, one {# měsíc} few {# měsíce} many {# měsíce} other {# měsíců}} s {brand}: co zvládli tvoji kolegové",
+        "usageDrop": "Co tento měsíc zvládli tvoji kolegové v {brand}",
+        "agencyWhiteLabelIntro": "Představujeme {brand} White Label: prodávej AI agenty svým klientům",
+        "agencyWhiteLabelCancelled": "Než odejdeš: nehodil by se ti {brand} White Label?",
+        "trustpilotInvite": "Tvoje zpětná vazba na {brand} by nám moc pomohla",
+        "connectToolAny": "Připoj LinkedIn a WhatsApp k {brand}, ať v nich můžou tvoji kolegové pracovat",
+        "moreTimeLight": "Málo času? Zkoušej dál, dny navíc: {count}"
+    },
+    "reasons": {
+        "mine": "Tento běh spustil tvůj účet.",
+        "participant": "Účastníš se této konverzace.",
+        "followed": "Sleduješ naplánované úkoly kolegy {agentName}.",
+        "allActivity": "Dostáváš veškerou aktivitu kolegy {agentName}.",
+        "everything": "Dostáváš všechny běhy v pracovním prostoru.",
+        "workspace": "Týká se to tvého pracovního prostoru.",
+        "mentioned": "Někdo z týmu tě zmínil v konverzaci."
+    },
+    "signInCode": {
+        "preview": "Tvůj kód pro {brand}: {code}",
+        "headingSignIn": "Přihlášení do {brand}",
+        "headingConfirm": "Potvrď nový e-mail",
+        "bodySignIn": "Zadej tento kód na kartě, odkud přišla žádost, nebo se rovnou přihlas tlačítkem níže.",
+        "bodyConfirm": "Zadej tento kód v nastavení účtu {brand}, aby se tento e-mail stal e-mailem tvého účtu.",
+        "button": "Přihlásit se do {brand}",
+        "footnoteSignIn": "Platnost kódu a tlačítka vyprší za {minutes, plural, one {# minutu} few {# minuty} many {# minuty} other {# minut}} a fungují jen jednou. Pokud žádost není od tebe, můžeš tento e-mail v klidu ignorovat.",
+        "footnoteConfirm": "Platnost kódu vyprší za {minutes, plural, one {# minutu} few {# minuty} many {# minuty} other {# minut}} a funguje jen jednou. Pokud žádost není od tebe, můžeš tento e-mail v klidu ignorovat."
+    },
+    "publishedAccessCode": {
+        "preview": "Tvůj kód k otevření {pageTitle}: {code}",
+        "heading": "Otevřít {pageTitle}",
+        "body": "{workspaceName} s tebou sdílí tuto stránku. Otevřeš ji zadáním tohoto kódu na stránce.",
+        "footnote": "Platnost kódu vyprší za {minutes, plural, one {# minutu} few {# minuty} many {# minuty} other {# minut}} a funguje jen jednou. Pokud žádost není od tebe, můžeš tento e-mail v klidu ignorovat.",
+        "untitledPage": "stránku"
+    },
+    "lifetimeCode": {
+        "preview": "Tvůj doživotní kód Rerun: {code}",
+        "heading": "Tvůj doživotní přístup je připravený",
+        "body": "Děkujeme za nákup. Tady je tvůj kód: uplatni ho ve svém pracovním prostoru Rerun a přepni ho na doživotní tarif.",
+        "button": "Uplatnit kód",
+        "footnote": "Kód funguje jednou, v jednom pracovním prostoru. Tento e-mail si nech, je to tvůj doklad o nákupu. Máš otázky? Odpověz na tento e-mail."
+    },
+    "partnerOffer": {
+        "preview": "Tvoje nabídka od {partner} je zaplacená, aktivuj ji ve svém pracovním prostoru",
+        "heading": "Tvoje nabídka je zaplacená",
+        "body": "Děkujeme za nákup. Na začátek máš předplaceno: {months, plural, one {# měsíc} few {# měsíce} many {# měsíce} other {# měsíců}} s {brand}. Přihlas se nebo si vytvoř účet a spusť svůj tarif.",
+        "button": "Aktivovat nabídku",
+        "footnote": "Nabídka funguje jednou, v jednom pracovním prostoru. Potom se tarif obnovuje každý měsíc za běžnou cenu, dokud ho nezrušíš. Máš otázky? Odpověz na tento e-mail."
+    },
+    "workspaceInvite": {
+        "preview": "Pozvánka do {workspaceName} v {brand}",
+        "heading": "Máš pozvánku",
+        "bodyWithInviter": "<strong>{inviter}</strong> tě zve do <strong>{workspaceName}</strong> v {brand}.",
+        "bodyAnonymous": "Máš pozvánku do <strong>{workspaceName}</strong> v {brand}.",
+        "pitch": "{brand} řídí tvoje podnikání pomocí autonomních AI kolegů. Přijmi pozvánku a začni spolupracovat v tomto pracovním prostoru.",
+        "button": "Vstoupit do {workspaceName}",
+        "footnote": "Platnost pozvánky vyprší za 7 dní. Pokud ji nečekáš, můžeš tento e-mail v klidu ignorovat."
+    },
+    "teamInvite": {
+        "preview": "Přiveď svůj tým do {workspaceName}",
+        "heading": "Přiveď svůj tým do {workspaceName}",
+        "button": "Pozvat tým",
+        "footnote": "O tom, kdo se přidá, rozhoduješ ty. Dokud nepošleš pozvánku, nic se nesdílí.",
+        "fallbackAgent": "Tvůj kolega",
+        "alone": "V tomto pracovním prostoru zatím nikdo další není a <strong>{agentName}</strong> pracuje jen pro tebe.",
+        "free": "Pozvaní členové jsou zdarma: mluví se stejnými kolegy, zadávají jim úkoly a schvalují, co se chystají udělat.",
+        "dayOnUs": "Pozvání člena týmu ti přidá den zkušebního období zdarma."
+    },
+    "budgetExhausted": {
+        "heading": "Došly ti kredity {brand}",
+        "body": "Naplánované a spouštěčem vyvolané běhy na modelech {brand} jsou pozastavené do {date}, nebo dokud nepřidáš kredity. Kolegové s vlastními klíči API běží dál.",
+        "bodyNoReset": "Naplánované a spouštěčem vyvolané běhy na modelech {brand} jsou pozastavené, dokud nepřidáš kredity. Kolegové s vlastními klíči API běží dál.",
+        "button": "Přidat kredity"
+    },
+    "agentNotification": {
+        "question": {
+            "heading": "{agentName} má otázku",
+            "button": "Odpovědět"
+        },
+        "approval": {
+            "heading": "{agentName} čeká na tvoje schválení",
+            "button": "Schválit nebo zamítnout"
+        },
+        "connector": {
+            "heading": "{agentName} chce {app}",
+            "headingUnnamed": "{agentName} potřebuje aplikaci",
+            "button": "Připojit {app}"
+        }
+    },
+    "accountSignedOut": {
+        "more": "{count, plural, one {# další} few {# další} many {# dalšího} other {# dalších}}",
+        "subscription": {
+            "subject": "{account}: odhlášeno, {count, plural, one {# kolega stojí} few {# kolegové stojí} many {# kolegy stojí} other {# kolegů stojí}}",
+            "heading": "{account}: odhlášeno",
+            "body": "{count, plural, one {Jakmile se přihlásíš, {coworkers} z {workspace} zase začne pracovat.} few {Jakmile se přihlásíš, {coworkers} z {workspace} zase začnou pracovat.} many {Jakmile se přihlásíš, {coworkers} z {workspace} zase začnou pracovat.} other {Jakmile se přihlásíš, {coworkers} z {workspace} zase začnou pracovat.}}",
+            "bodyUnnamed": "Kolegové z {workspace}, kteří běží na účtu {account}, zase začnou pracovat, jakmile se přihlásíš.",
+            "bodyBackedUp": "Dokud se nepřihlásíš, kolegy z {workspace} drží v chodu tvoje záložní modely.",
+            "button": "Přihlásit se k {account}"
+        },
+        "key": {
+            "subject": "{account}: klíč odmítnut, {count, plural, one {# kolega stojí} few {# kolegové stojí} many {# kolegy stojí} other {# kolegů stojí}}",
+            "heading": "{account}: klíč odmítnut",
+            "body": "{count, plural, one {Jakmile klíč aktualizuješ, {coworkers} z {workspace} zase začne pracovat.} few {Jakmile klíč aktualizuješ, {coworkers} z {workspace} zase začnou pracovat.} many {Jakmile klíč aktualizuješ, {coworkers} z {workspace} zase začnou pracovat.} other {Jakmile klíč aktualizuješ, {coworkers} z {workspace} zase začnou pracovat.}}",
+            "bodyUnnamed": "Kolegové z {workspace}, kteří běží na účtu {account}, zase začnou pracovat, jakmile klíč aktualizuješ.",
+            "bodyBackedUp": "Dokud klíč neaktualizuješ, kolegy z {workspace} drží v chodu tvoje záložní modely.",
+            "button": "Aktualizovat klíč"
+        },
+        "app": {
+            "subject": "{account}: připojení nefunguje, {count, plural, one {týká se to # kolegy} few {týká se to # kolegů} many {týká se to # kolegy} other {týká se to # kolegů}}",
+            "heading": "{account}: připojení nefunguje",
+            "body": "{count, plural, one {Dokud připojení ve Vault neobnovíš, {coworkers} z {workspace} ho nemůže použít.} few {Dokud připojení ve Vault neobnovíš, {coworkers} z {workspace} ho nemůžou použít.} many {Dokud připojení ve Vault neobnovíš, {coworkers} z {workspace} ho nemůžou použít.} other {Dokud připojení ve Vault neobnovíš, {coworkers} z {workspace} ho nemůžou použít.}}",
+            "bodyUnnamed": "Kolegové z {workspace}, kteří používají {account}, to nemůžou, dokud připojení ve Vault neobnovíš.",
+            "button": "Otevřít Vault"
+        }
+    },
+    "agentIdle": {
+        "preview": "{agentName} je připravený, ale ještě neběžel",
+        "heading": "{agentName} ještě neběžel",
+        "body": "Kolega <strong>{agentName}</strong> je vytvořený, ale zatím nespustil jediný běh. Dej mu nejdřív jeden malý úkol: výsledek, který přečteš za minutu, ti ukáže, jestli je nastavení správně, než ho zařadíš do plánu.",
+        "button": "Otevřít {agentName}",
+        "footnote": "Otevřením této stránky se žádný běh nespustí.",
+        "createdHoursAgo": "{count, plural, one {před # hodinou} few {před # hodinami} many {před # hodiny} other {před # hodinami}}",
+        "createdYesterday": "včera",
+        "createdDaysAgo": "{count, plural, one {před # dnem} few {před # dny} many {před # dne} other {před # dny}}"
+    },
+    "agentRecommendations": {
+        "preview": "{count, plural, one {# kolega {brand}, který se hodí pro {company}} few {# kolegové {brand}, kteří se hodí pro {company}} many {# kolegy {brand}, který se hodí pro {company}} other {# kolegů {brand}, kteří se hodí pro {company}}}",
+        "yourCompany": "tvoji firmu",
+        "heading": "Kde začít: {company}",
+        "bodyWithSite": "Při nastavování zazněla doména <strong>{domain}</strong>. Podle opakované práce popsané na webu a nástrojů, které používáš, jsou tohle nejjasnější nastavení na začátek.",
+        "bodyWithoutSite": "Podle nástrojů, které používáš, jsou tohle nejjasnější nastavení na začátek.",
+        "button": "Projít knihovnu",
+        "footnote": "Nic se nespustí, dokud některé nevybereš a nezkontroluješ jeho nastavení."
+    },
+    "automateAgent": {
+        "preview": "{agentName} umí pracovat samostatně, každý den",
+        "heading": "{agentName} může pracovat i bez tebe",
+        "body": "<strong>{agentName}</strong> zatím pracuje jen na požádání. Zadej mu úkol, který poběží sám každý den, i když budeš pryč.",
+        "examples": "Ranní přehled, týdenní zpráva, připomenutí leadům, které se odmlčely: nastavíš to jednou.",
+        "button": "Zadat denní úkol",
+        "footnote": "Plán si před uložením zkontroluješ a kdykoli ho můžeš pozastavit."
+    },
+    "onboardingResume": {
+        "preview": "Nastavení {brand} není dokončené",
+        "headingNamed": "{firstName}, nastavení není dokončené",
+        "heading": "Nastavení není dokončené",
+        "leftEarly": "Pracovní prostor je vytvořený, ale nastavení zůstalo nedokončené. Všechny odpovědi zůstaly uložené: pokračuj tam, kde to skončilo.",
+        "whyItMatters": "Až bude hotovo, Chief of Staff s tebou sestaví první kolegy na práci, které se chceš zbavit.",
+        "button": "Dokončit nastavení",
+        "stoppedAt": "Nastavení zůstalo u kroku: <strong>{step}</strong>. Všechny odpovědi zůstaly uložené: pokračuj přesně odtud.",
+        "steps": {
+            "industry": "popis tvé činnosti",
+            "team": "pozvání týmu",
+            "view": "výběr zobrazení pracovního prostoru",
+            "engine": "spuštění pracovního prostoru"
+        },
+        "video": "Je pro tebe {brand} novinka? <video>Podívej se, jak za 5 minut vytvořit prvního kolegu</video>."
+    },
+    "archiveExpiring": {
+        "preview": "Tvůj pozastavený pracovní prostor {brand} se smaže {date}",
+        "heading": "Tvůj pozastavený pracovní prostor se smaže {date}",
+        "statusNamed": "<strong>{workspaceName}</strong> má pozastaveno od <strong>{pausedOn}</strong>. Kolegové i všechno, co vědí, jsou pořád uložení, ale už jen poslední týden.",
+        "statusUnnamed": "Tvůj pracovní prostor má pozastaveno od <strong>{pausedOn}</strong>. Kolegové i všechno, co vědí, jsou pořád uložení, ale už jen poslední týden.",
+        "deletion": "<strong>{date}</strong> se uložená kopie nadobro smaže a nepůjde obnovit. Když si do té doby pořídíš předplatné, pracovní prostor se vrátí přesně v tom stavu, v jakém zůstal.",
+        "button": "Vrátit pracovní prostor",
+        "footnote": "Tohle je poslední e-mail o tomto pracovním prostoru."
+    },
+    "paymentFailed": {
+        "heading": "Tvoje platba byla zamítnuta",
+        "renewal": {
+            "bodyWithAmount": "Obnovení {workspace} za {amount} neprošlo. Kolegové se zastaví {pausedAt}. Nic se nesmaže. Zaplať jinou kartou a poběží dál.",
+            "body": "Obnovení {workspace} neprošlo. Kolegové se zastaví {pausedAt}. Nic se nesmaže. Zaplať jinou kartou a poběží dál."
+        },
+        "first": {
+            "bodyWithAmount": "První platba za {workspace} ({amount}) neprošla. Kolegové se zastaví {pausedAt}. Nic se nesmaže. Zaplať jinou kartou a poběží dál.",
+            "body": "První platba za {workspace} neprošla. Kolegové se zastaví {pausedAt}. Nic se nesmaže. Zaplať jinou kartou a poběží dál."
+        },
+        "button": "Zaplatit jinou kartou"
+    },
+    "renewalReminder": {
+        "preview": "Tvůj tarif {brand} se obnoví {date}",
+        "heading": "Tvůj tarif se obnoví za {daysLeft, plural, =1 {den} one {# den} few {# dny} many {# dne} other {# dní}}",
+        "body": "Tady je slíbené připomenutí před obnovením tarifu pro <strong>{workspace}</strong>. Obnoví se <strong>{date}</strong> a tehdy se platba strhne z uložené karty. Do té doby kolegové běží beze změny.",
+        "button": "Zkontrolovat tarif",
+        "footnote": "Chceš tarif zrušit? Udělej to před {date} v sekci Fakturace v nabídce pracovního prostoru a z karty se už nic nestrhne."
+    },
+    "subscriptionEnding": {
+        "preview": "Tvoje předplatné {brand} končí {date}",
+        "heading": "{daysLeft, plural, =1 {Tvoje předplatné zítra končí} one {Tvoje předplatné končí za # den} few {Tvoje předplatné končí za # dny} many {Tvoje předplatné končí za # dne} other {Tvoje předplatné končí za # dní}}",
+        "cancelled": "Předplatné pro <strong>{workspace}</strong> je zrušené a končí <strong>{date}</strong>. Ten den se kolegové zastaví a pracovní prostor se pozastaví.",
+        "nothingDeleted": "Nic se nesmaže. Kolegové, jejich paměť, soubory i historie zůstanou uložené do <strong>{keptUntil}</strong> a s novým předplatným se všechno vrátí přesně tak, jak to zůstalo.",
+        "button": "Ponechat předplatné",
+        "footnote": "Máš jiný názor? Když předplatné obnovíš před {date}, všechno poběží dál a nebude co obnovovat."
+    },
+    "trialEnded": {
+        "preview": "{reason, select, payment_failed {První platba za {brand} neprošla, pracovní prostor se pozastaví {pausedAt}} other {Zkušební období {brand} skončilo, pracovní prostor se pozastaví {pausedAt}}}",
+        "heading": "{reason, select, payment_failed {První platba neprošla} other {Zkušební období skončilo}}",
+        "ended": "{reason, select, payment_failed {Zkušební období pro <strong>{workspace}</strong> skončilo <strong>{date}</strong> a první stržení z karty neprošlo. Možná tvoje banka jen čeká na potvrzení.} other {Zkušební období pro <strong>{workspace}</strong> skončilo <strong>{date}</strong> a kolegové se zastavili.}}",
+        "paused": "{reason, select, payment_failed {Pracovní prostor se <strong>pozastaví {pausedAt}</strong>. Nic se nesmaže: kolegové a všechno, co vědí, zůstanou uložení do <strong>{keptUntil}</strong>. Když fakturu zaplatíš před pozastavením, poběží dál. Nebo si kdykoli do té doby pořiď předplatné a všechno se vrátí přesně tak, jak to zůstalo.} other {Pracovní prostor se <strong>pozastaví {pausedAt}</strong>. Nic se nesmaže: kolegové a všechno, co vědí, zůstanou uložení do <strong>{keptUntil}</strong>. Kdykoli do té doby si můžeš pořídit předplatné a všechno se vrátí přesně tak, jak to zůstalo.}}",
+        "button": "{reason, select, payment_failed {Zaplatit fakturu} other {Aktivovat předplatné}}",
+        "footnote": "Teď se to nehodí? Klidně to nech být, nic dalšího se nestrhne. Pracovní prostor zůstane uložený do {keptUntil}."
+    },
+    "trialEnding": {
+        "preview": "Tvoje zkušební období {brand} končí {date}",
+        "heading": "Zkušební období končí za {daysLeft, plural, =1 {den} one {# den} few {# dny} many {# dne} other {# dní}}",
+        "endsOn": "Zkušební období pro <strong>{workspace}</strong> končí <strong>{date}</strong>. Aby kolegové běželi dál, aktivuj si tady předplatné: zabere to minutu na zabezpečené stránce Stripe. Bez něj se pracovní prostor pozastaví 2 hodiny po konci zkušebního období.",
+        "nothingDeleted": "Nic se nesmaže: kolegové a všechno, co vědí, zůstanou uložení do {keptUntil} a s předplatným se všechno vrátí přesně tak, jak to zůstalo.",
+        "button": "Aktivovat předplatné",
+        "card": {
+            "heading": "Zítra začíná tvůj tarif",
+            "chargeWithAmount": "Zkušební období pro <strong>{workspace}</strong> končí <strong>{when}</strong>. Pak začíná tarif: z uložené karty se strhne <strong>{amount}</strong> a potom každý měsíc.",
+            "charge": "Zkušební období pro <strong>{workspace}</strong> končí <strong>{when}</strong>. Pak začíná tarif a z uložené karty se strhne platba, potom každý měsíc.",
+            "promise": "Jak jsme slíbili, tady je připomenutí den předem. Aby kolegové běželi dál, nemusíš dělat nic.",
+            "button": "Spravovat předplatné",
+            "footnote": "Nechceš pokračovat? Zruš tarif před {when} v sekci Fakturace v nabídce pracovního prostoru a nic se nestrhne."
+        }
+    },
+    "trialFinalNotice": {
+        "previewNoCard": "Přidej kartu před {date}, ať tvoji kolegové v {brand} běží dál",
+        "heading": "Zkušební období končí za 2 hodiny",
+        "noCard": "Zkušební období pro <strong>{workspace}</strong> končí <strong>{date}</strong> a není uložená žádná karta.",
+        "noCardPause": "Bez tarifu se kolegové na konci zkušebního období zastaví a pracovní prostor se <strong>pozastaví {pausedAt}</strong>. Nic se nesmaže: kolegové a všechno, co vědí, zůstanou uložení do {keptUntil} a s předplatným se všechno vrátí přesně tak, jak to zůstalo.",
+        "buttonNoCard": "Spustit tarif"
+    },
+    "trialStarted": {
+        "preview": "Zkušební období {brand} na {trialDays, plural, one {# den} few {# dny} many {# dne} other {# dní}} běží",
+        "heading": "Zkušební období běží",
+        "body": "<strong>{workspace}</strong> má bezplatné zkušební období na {trialDays, plural, one {# den} few {# dny} many {# dne} other {# dní}}. Kolegové běží, plány se spouštějí a dnes se nic nestrhne.",
+        "included": "{coworkers, plural, one {# kolega} few {# kolegové} many {# kolegy} other {# kolegů}} a {credits, plural, one {# kredit} few {# kredity} many {# kreditu} other {# kreditů}}",
+        "perMonth": "{price}/měsíc",
+        "button": "Otevřít pracovní prostor",
+        "footnoteCard": "Tarif se sám spustí {date}: z přidané karty se strhne {price} a potom každý měsíc. Den před první platbou ti pošleme e-mail a zrušit ho můžeš jedním kliknutím v sekci Fakturace v nabídce pracovního prostoru.",
+        "footnoteNoCard": "Zkušební období nevyžaduje kartu. Chceš pokračovat i po {date}? Přidej ji v sekci Fakturace v nabídce pracovního prostoru a tarif začne na {price}/měsíc. Bez ní se kolegové zastaví a nic se nestrhne."
+    },
+    "organizationCreditOut": {
+        "preview": "Jednomu z tvých pracovních prostorů došly kredity",
+        "heading": "Pracovnímu prostoru došly kredity",
+        "bodyNamed": "<strong>{workspaceName}</strong> má vyčerpané přidělené kredity. Naplánované a spouštěčem vyvolané běhy jsou pozastavené, dokud nepřidáš další.",
+        "bodyUnnamed": "Jeden z tvých pracovních prostorů má vyčerpané přidělené kredity. Naplánované a spouštěčem vyvolané běhy jsou pozastavené, dokud nepřidáš další.",
+        "members": "Jeho členové vidí, že došly kredity, a mají se ti ozvat.",
+        "button": "Přidat kredity"
+    },
+    "expertHireRequest": {
+        "heading": "{visitor} chce spolupracovat s tebou",
+        "body": "Posláno z profilu experta <strong>{expert}</strong> na stránce {brand} Experti.",
+        "email": "E-mail",
+        "website": "Web",
+        "reply": "Odpověz na tento e-mail: odpověď půjde rovnou odesílateli."
+    },
+    "organizationBilling": {
+        "welcome": {
+            "heading": "Vítej v {brand}, {organization}",
+            "body": "Organizace je založená a má místo pro {count, plural, one {# pracovní prostor klienta} few {# pracovní prostory klientů} many {# pracovního prostoru klientů} other {# pracovních prostorů klientů}}. Přidej logo a barvu, připoj doménu, pozvi tým a pak otevři prvního klienta.",
+            "button": "Otevřít konzoli"
+        },
+        "trialStarted": {
+            "heading": "Bezplatné zkušební období začalo, {organization}",
+            "body": "{organization} má na {days} dní zdarma jeden pracovní prostor klienta. {date} se ti z karty strhne {amount} měsíčně za {count, plural, one {# pracovní prostor klienta} few {# pracovní prostory klientů} many {# pracovního prostoru klientů} other {# pracovních prostorů klientů}}, bez daní, a potom každý měsíc, dokud tarif nezrušíš. Chceš skončit dřív? Zruš ho v konzoli v sekci Fakturace a nic se nestrhne.",
+            "button": "Otevřít konzoli"
+        },
+        "trialEnding": {
+            "heading": "Bezplatné zkušební období zítra končí",
+            "body": "{date} se ti z karty strhne {amount} za {count, plural, one {# pracovní prostor klienta} few {# pracovní prostory klientů} many {# pracovního prostoru klientů} other {# pracovních prostorů klientů}} organizace {organization}, bez daní, a potom každý měsíc, dokud tarif nezrušíš. Chceš skončit? Zruš ho předtím v konzoli v sekci Fakturace.",
+            "button": "Spravovat fakturaci"
+        },
+        "paymentFailed": {
+            "heading": "Tvoje platba byla zamítnuta",
+            "bodyWithAmount": "Nepodařilo se nám strhnout {amount} za {organization}. V příštích dnech to zkusíme znovu: zaplať fakturu nebo změň kartu, ať pracovní prostory klientů běží dál.",
+            "body": "Nepodařilo se nám strhnout předplatné za {organization}. V příštích dnech to zkusíme znovu: zaplať fakturu nebo změň kartu, ať pracovní prostory klientů běží dál.",
+            "button": "Zaplatit fakturu"
+        },
+        "suspended": {
+            "heading": "{organization}: pozastaveno",
+            "body": "Předplatné skončilo, takže pracovní prostory klientů jsou zastavené a jejich stroje archivované. Obnov předplatné před {date} a všechno dostaneš zpět. Po tomto dni se organizace, její pracovní prostory i jejich archivy smažou.",
+            "button": "Obnovit předplatné"
+        },
+        "deletion": {
+            "heading": "{organization} se smaže {date}",
+            "body": "Předplatné skončilo a pracovní prostory klientů jsou archivované. {date} se organizace, její pracovní prostory i jejich archivy nadobro smažou. Chceš si je nechat? Obnov předtím předplatné.",
+            "button": "Obnovit předplatné"
+        },
+        "appsPack": {
+            "heading": "Tvoje aplikace jsou na cestě, {organization}",
+            "body": "{organization} teď má vlastní aplikace pod svou značkou. Průvodce uvádí, jaké účty založit a koho pozvat; jakmile bude tvoje část hotová, aplikace sestavíme, otestujeme a zveřejníme. Jak jednotlivé kroky pokračují, sleduj na kartě Aplikace v konzoli.",
+            "button": "Otevřít průvodce"
+        }
+    },
+    "machineDisk": {
+        "heading": "Disk tvého stroje je zaplněný na {percent}",
+        "usage": "Využito {used} z {total} GB. Až se disk zaplní, kolegové už nebudou moct ukládat svou práci.",
+        "free": "Chceš uvolnit místo? Požádej některého z kolegů, ať smaže staré soubory, které už nepotřebuje.",
+        "grow": "Nebo mu přidej místo, soubory zůstanou:",
+        "storageOption": "Dalších {gb} GB úložiště za {price} měsíčně",
+        "machineOption": "{size, select, medium {Stroj Medium} large {Stroj Large} other {Větší stroj}} za {price} měsíčně navíc",
+        "openBilling": "Zobrazit možnosti"
+    },
+    "runAlert": {
+        "body": "Toto upozornění máš nastavené v sekci Oznámení, Upozornění. Tam ho můžeš změnit nebo vypnout.",
+        "openRuns": "Zobrazit běhy",
+        "openRequests": "Zobrazit, co čeká"
+    },
+    "workspacePaused": {
+        "preview": "Pracovní prostor je pozastavený, vše zůstane uložené do {keptUntil}",
+        "heading": "Tvůj pracovní prostor je pozastavený",
+        "body": "Platba za <strong>{workspace}</strong> neprošla, takže kolegové mají pauzu. Nic se nesmaže: oni i všechno, co vědí, zůstanou uložení do <strong>{keptUntil}</strong>. Přidej jinou kartu a jedním kliknutím se všechno vrátí přesně tak, jak to zůstalo.",
+        "button": "Použít jinou kartu",
+        "footnote": "Teď se to nehodí? Během pozastavení se nic dalšího nestrhne."
+    },
+    "connectAi": {
+        "preview": "Tvoji kolegové můžou běžet na tvé vlastní AI, bez kreditů, které dojdou",
+        "heading": "Připoj své předplatné AI (Claude, ChatGPT...)",
+        "body": "Bez připojené vlastní AI běží <strong>{agentName}</strong> i ostatní kolegové na tvých kreditech {brand} a zastaví se, když dojdou.",
+        "how": "Připoj předplatné Claude, ChatGPT nebo Grok, případně klíč API: zabere to 2 minuty a nic se nestrhne.",
+        "button": "Připojit mou AI",
+        "dayOnUs": "Připojení AI ti přidá den zkušebního období zdarma."
+    },
+    "founderNote": {
+        "subject": "Rychlý dotaz",
+        "greetingNamed": "Ahoj, {firstName},",
+        "greeting": "Ahoj,",
+        "intro": "Tady Théo, spoluzakladatel {brand}. Díky za spuštění zkušebního období.",
+        "question": "Mám jen jednu otázku: co by pro tebe měl {brand} dělat?",
+        "templates": "Pokud zatím nemáš nápad, klikni v aplikaci na „Šablony“ (levý sloupec, nebo tlačítko Šablona na nástěnce). Najdeš tam hotové kolegy, které si nainstaluješ tak, jak jsou.",
+        "video": "A tady uvidíš, jak za 5 minut vytvořit prvního kolegu: {url}",
+        "reply": "Stačí odpovědět na tento e-mail, čtu všechno.",
+        "signature": "Théo",
+        "unsubscribe": "Odhlásit odběr těchto e-mailů: {url}"
+    },
+    "connectTool": {
+        "preview": "Tvůj kolega pracuje přímo ve tvých nástrojích, i když máš vypnutý počítač",
+        "headingNamed": "Připoj {tool} ke svému pracovnímu prostoru",
+        "heading": "{agentName}: připoj mu nástroj",
+        "bodyNamed": "Jakmile bude {tool} připojený, <strong>{agentName}</strong> v něm bude pracovat za tebe: třídí, odpovídá a připomíná se, i když máš vypnutý počítač.",
+        "body": "Připoj LinkedIn nebo WhatsApp a <strong>{agentName}</strong> může za tebe oslovovat zákazníky nebo odpovídat na zprávy, i když máš vypnutý počítač.",
+        "button": "Připojit nástroj",
+        "video": "<video>Podívej se, jak vytvořit kolegu na oslovování</video>.",
+        "dayOnUs": "Připojení nástroje ti přidá 1 den bezplatného zkušebního období."
+    },
+    "moreTime": {
+        "preview": "Dny navíc: {count}, na jedno kliknutí",
+        "heading": "Potřebuješ víc času?",
+        "body": "V posledních dnech se pravidelně vracíš a <strong>{agentName}</strong> ti má ještě hodně co ukázat. Vezmi si zdarma {count, plural, one {# den} few {# dny} many {# dne} other {# dní}} zkušebního období navíc.",
+        "button": "{count, plural, one {Přidat # den zkušebního období} few {Přidat # dny zkušebního období} many {Přidat # dne zkušebního období} other {Přidat # dní zkušebního období}}",
+        "footnote": "Z karty se strhne platba až po skončení zkušebního období. Do té doby ho můžeš jedním kliknutím zrušit."
+    },
+    "cardAbandoned": {
+        "reminder": {
+            "preview": "Do tvých kolegů zbývá jediný krok",
+            "heading": "Tvoje zkušební období {brand} ({days} dní) na tebe čeká",
+            "body": "Odpovědi jsou uložené a pracovní prostor je připravený: spusť zkušební období na {days} dní a Chief of Staff s tebou sestaví první kolegy.",
+            "button": "Vyzkoušet zdarma",
+            "footnote": "Den před první platbou ti pošleme e-mail a zrušit ji můžeš jedním kliknutím v sekci Fakturace."
+        },
+        "cardless": {
+            "preview": "{days} dní na vyzkoušení, bez karty",
+            "heading": "Vyzkoušej {brand} na {days} dní, bez karty",
+            "body": "Spusť zkušební období na {days} dní hned, bez karty: Chief of Staff s tebou sestaví první kolegy a nic se nestrhne.",
+            "button": "Začít zkoušet bez karty",
+            "footnote": "Odkaz platí 7 dní a jen pro tvůj pracovní prostor. Na konci zkušebního období přidej kartu, ať kolegové běží dál."
+        }
+    },
+    "organizationCheckoutAbandoned": {
+        "reminder": {
+            "preview": "Připraveno k otevření: {count, plural, one {# pracovní prostor klienta} few {# pracovní prostory klientů} many {# pracovního prostoru klientů} other {# pracovních prostorů klientů}}",
+            "heading": "{organization}: zbývá jediný krok",
+            "body": "Ve výběru pro {organization} máš {count, plural, one {# pracovní prostor klienta} few {# pracovní prostory klientů} many {# pracovního prostoru klientů} other {# pracovních prostorů klientů}}. Spusť bezplatné zkušební období na {days} dní: dnes se nic nestrhne.",
+            "button": "Otevřít {organization}",
+            "footnote": "Formulář je vyplněný tak, jak zůstal."
+        },
+        "lastCall": {
+            "preview": "Do konce zkušebního období se nic nestrhne",
+            "heading": "Tvoje bezplatné zkušební období pořád čeká",
+            "body": "{organization} a {count, plural, one {# pracovní prostor klienta} few {# pracovní prostory klientů} many {# pracovního prostoru klientů} other {# pracovních prostorů klientů}}: vše je připravené. Spusť bezplatné zkušební období na {days} dní ještě dnes: před jeho koncem se nic nestrhne.",
+            "button": "Vyzkoušet zdarma",
+            "footnote": "Než zkušební období skončí, pošleme ti e-mail."
+        }
+    },
+    "pauseResuming": {
+        "preview": "Tvůj pracovní prostor {brand} se vrátí {date}",
+        "heading": "Pracovní prostor se vrátí za {daysLeft, plural, =1 {den} one {# den} few {# dny} many {# dne} other {# dní}}",
+        "body": "Pauza pro <strong>{workspace}</strong> končí <strong>{date}</strong>. Ten den se kolegové vrátí i s pamětí a soubory a od té doby se tarif zase účtuje.",
+        "button": "Zkontrolovat tarif",
+        "footnote": "Ještě se ti nechce vracet? Zruš tarif před {date} v sekci Fakturace v nabídce pracovního prostoru a z karty se už nic nestrhne."
+    },
+    "switchToYearly": {
+        "preview": "Stejný tarif o {percent} % levněji, účtovaný jednou ročně",
+        "heading": "Ušetři {percent} % s ročním tarifem",
+        "headingNamed": "{firstName}, ušetři {percent} % s ročním tarifem",
+        "body": "Dny s {brand} za posledních 30 dní: <strong>{days, plural, one {# den} few {# dny} many {# dne} other {# dní}}</strong>. Při ročním účtování vyjde stejný tarif o <strong>{percent} % levněji</strong> než po měsících.",
+        "button": "Přejít na roční tarif",
+        "footnote": "Rok začíná dnem přechodu a nevyužitá část tohoto měsíce se ti započte."
+    },
+    "referral": {
+        "rule": "Přítel získá měsíc zdarma a ty získáš měsíc zdarma za každého přítele, který si pořídí předplatné, maximálně {cap}."
+    },
+    "referralInvite": {
+        "preview": "Tvůj odkaz, kterým darováváš příteli měsíc zdarma",
+        "heading": "Daruj příteli měsíc {brand}",
+        "headingNamed": "{firstName}, daruj příteli měsíc {brand}",
+        "body": "Hodili by se kolegové i někomu z tvých známých? Pošli mu svůj odkaz.",
+        "button": "Pozvat přítele",
+        "footnote": "Odkaz funguje jen pro nový účet. Měsíce se odečtou z tvých dalších faktur."
+    },
+    "usageReview": {
+        "preview": "Už {months, plural, one {# měsíc} few {# měsíce} many {# měsíce} other {# měsíců}}: co zvládli tvoji kolegové",
+        "heading": "{months, plural, one {# měsíc} few {# měsíce} many {# měsíce} other {# měsíců}} s {brand}",
+        "headingNamed": "{firstName}, {months, plural, one {# měsíc} few {# měsíce} many {# měsíce} other {# měsíců}} s {brand}",
+        "body": "Tohle pro tebe udělali tvoji kolegové.",
+        "coworkers": "{count, plural, one {# kolega} few {# kolegové} many {# kolegy} other {# kolegů}}",
+        "runs": "{count, plural, one {# úspěšný běh} few {# úspěšné běhy} many {# úspěšného běhu} other {# úspěšných běhů}}",
+        "highlight": {
+            "storage": "Disk tvého stroje je zaplněný na {percent} %. Dalších {gb} GB stojí {price} {period, select, year {ročně} other {měsíčně}} a všechny soubory zůstanou, kde jsou.",
+            "linkedin": "Dej kolegovi účet LinkedIn na oslovování, se zprávami, pozvánkami a hledáním profilů, za {price} {period, select, year {ročně} other {měsíčně}}.",
+            "whatsapp": "Dej kolegovi číslo WhatsApp, ze kterého bude odpovídat textem, soubory i hlasovkami, za {price} {period, select, year {ročně} other {měsíčně}}."
+        },
+        "button": {
+            "storage": "Přidat úložiště",
+            "linkedin": "Přidat LinkedIn Pro",
+            "whatsapp": "Přidat WhatsApp Pro",
+            "open": "Otevřít {brand}"
+        },
+        "referralIntro": "Znáš někoho, komu by se hodili kolegové?"
+    },
+    "usageDrop": {
+        "preview": "Co tento měsíc zvládli tvoji kolegové, a jeden další na vyzkoušení",
+        "heading": "Vyzkoušej dalšího kolegu",
+        "headingNamed": "{firstName}, vyzkoušej dalšího kolegu",
+        "headingRuns": "{count, plural, one {# běh pro tebe tento měsíc} few {# běhy pro tebe tento měsíc} many {# běhu pro tebe tento měsíc} other {# běhů pro tebe tento měsíc}}",
+        "runs": "Za posledních 30 dní tvoji kolegové dokončili <strong>{count, plural, one {# běh} few {# běhy} many {# běhu} other {# běhů}}</strong>, zatímco tebe zaměstnávalo všechno ostatní.",
+        "idea": "Nápad na dalšího: <strong>{title}</strong>. {line}.",
+        "button": {
+            "idea": "Nastavit v aplikaci",
+            "open": "Otevřít {brand}"
+        }
+    },
+    "agencyWhiteLabel": {
+        "intro": {
+            "preview": "White label: pracovní prostor pro každého klienta pod tvou značkou",
+            "heading": "Tvoji kolegové pro tvé klienty, pod tvou značkou",
+            "headingNamed": "{firstName}, tvoji kolegové pro tvé klienty, pod tvou značkou",
+            "body": "S white label má každý tvůj klient vlastní pracovní prostor s vlastními kolegy, pod tvým jménem a logem. Začíná se od 5 pracovních prostorů klientů, s bezplatným zkušebním obdobím.",
+            "video": "<video>Video: White label AI agenti pod vlastní značkou</video>"
+        },
+        "cancelled": {
+            "preview": "Pokud tvoříš kolegy pro klienty",
+            "heading": "Než odejdeš: {brand} pod vlastní značkou",
+            "headingNamed": "{firstName}, než odejdeš: {brand} pod vlastní značkou",
+            "body": "Pokud prodáváš AI klientům, white label dá každému z nich vlastní pracovní prostor pod tvým jménem a logem. Začíná se od 5 pracovních prostorů klientů, s bezplatným zkušebním obdobím.",
+            "video": "<video>Video: White label AI agenti pod vlastní značkou</video>"
+        },
+        "button": "Zobrazit {brand} White Label",
+        "footnote": "Chceš to nejdřív probrat? <call>Domluv si hovor</call>, není to povinné."
+    },
+    "trustpilotInvite": {
+        "preview": "Dvě minuty na Trustpilot, ať si o tom myslíš cokoli",
+        "heading": "Jak ti {brand} funguje?",
+        "headingNamed": "{firstName}, jak ti {brand} funguje?",
+        "body": "Ať si o tom myslíš cokoli, recenze na Trustpilot napoví dalším týmům, co čekat, a nám, co opravit. Zabere to dvě minuty.",
+        "button": "Napsat recenzi",
+        "footnote": "Zabere to dvě minuty a čteme každou recenzi."
+    },
+    "moreTimeLight": {
+        "preview": "Dny zdarma navíc pro tebe: {count}",
+        "heading": "Dny zdarma navíc pro tebe: {count}",
+        "body": "Máme pocit, že ještě neznáš všechno, co {brand} umí. Proto ti dáváme další dny zdarma ({count}), ať si {brand} ještě vyzkoušíš.",
+        "button": "{count, plural, one {Přidat # den zkušebního období} few {Přidat # dny zkušebního období} many {Přidat # dne zkušebního období} other {Přidat # dní zkušebního období}}"
+    }
+}

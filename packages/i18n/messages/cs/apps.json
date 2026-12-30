@@ -1,0 +1,251 @@
+{
+    "linkedToRerun": "{provider} propojeno s {brand}",
+    "slotPrice": {
+        "monthly": "{price}/měs.",
+        "yearly": "{price}/rok"
+    },
+    "blocked": {
+        "notSubscribed": "Nejdřív si předplať {brand}",
+        "paused": "Tvůj pracovní prostor je pozastavený",
+        "trialSlot": "Ve zkušebním období je jeden slot {provider}. Pro další přejdi na vyšší tarif.",
+        "lifetimeTrialSlot": "Zkušební období zdarma má jeden slot {provider}. Další přidáš po jeho skončení.",
+        "adminOnly": "Placené aplikace může spravovat jen správce"
+    },
+    "slots": {
+        "footer": "<b>Využito {used} z {total, plural, one {# slotu} few {# slotů} many {# slotu} other {# slotů}}</b>, {description}",
+        "subscriberTrial": "první zdarma do {date}, pak {price}",
+        "workspaceTrial": "během zkušebního období 0 $, pak {price} za každý k tvému tarifu Pro ({planPrice})",
+        "paid": "{price} za každý, účtováno s tarifem",
+        "lifetime": "{price} za každý, účtováno měsíčně",
+        "lifetimeTrial": "během zkušebního období zdarma, pak {price} za každý",
+        "lifetimeEnding": "skončí {date}"
+    },
+    "offer": {
+        "subscriberTrial": {
+            "headline": "{days} dní zdarma",
+            "detail": "Pak {price} za účet, účtováno s tarifem"
+        },
+        "workspaceTrial": {
+            "headline": "Během zkušebního období 0 $",
+            "detail": "Pak {price} za účet k tvému tarifu Pro ({planPrice})"
+        },
+        "lifetimeTrial": {
+            "detail": "Pak {price} za účet, účtováno měsíčně"
+        },
+        "freeSlot": {
+            "headline": "Čeká volný slot",
+            "detail": "Už je v tvém tarifu",
+            "detailLifetime": "Už je v tvých měsíčních slotech",
+            "detailLifetimeEnding": "Tvoje sloty skončí {date}"
+        },
+        "buySlot": {
+            "headline": "{price} za účet",
+            "detail": "Přidá se k tarifu, dnes zaplatíš zbytek období"
+        },
+        "lifetimeSlot": {
+            "detail": "Účtováno měsíčně, mimo tvůj doživotní tarif"
+        }
+    },
+    "connectHint": {
+        "reconnect": "Přihlas se znovu jako {label}",
+        "subscriberTrial": "{days} dní zdarma, pak {price}",
+        "workspaceTrial": "Ve zkušebním období 0 $, pak {price} + tarif Pro ({planPrice})",
+        "lifetimeTrial": "Během zkušebního období 0 $, pak {price}",
+        "default": "Účet, pod kterým jednají tvoji kolegové"
+    },
+    "addSlot": {
+        "title": "Přidat slot {provider}?",
+        "description": "K tvému tarifu přibude {price}. Dnes zaplatíš za zbytek aktuálního období.",
+        "descriptionLifetime": "K tvým měsíčním slotům přibude {price}. Dnes zaplatíš za zbytek měsíce.",
+        "confirm": "Přidat slot",
+        "button": "Přidat slot",
+        "startTrial": "Vyzkoušet zdarma"
+    },
+    "intro": {
+        "connect": "Připojit {provider}",
+        "yourAccounts": "{count, plural, one {Tvůj účet} few {Tvoje # účty} many {Tvého # účtu} other {Tvých # účtů}}"
+    },
+    "presentation": {
+        "pitch": {
+            "linkedin": "Tvoji kolegové oslovují lidi z tvého účtu LinkedIn. Píšou, navazují spojení a připomínají se za tebe.",
+            "whatsapp": "Tvoji kolegové odpovídají z tvého čísla WhatsApp. Čtou konverzaci, odpovídají a připomínají se za tebe.",
+            "slack": "Tvoji kolegové vstoupí do tvého Slack pod vlastním jménem. Kdokoli je může zmínit nebo jim poslat DM.",
+            "telegram": "Každý kolega odpovídá z vlastního bota na Telegram, soukromě nebo ve skupinách."
+        },
+        "capabilities": {
+            "linkedinMessages": {
+                "title": "Zprávy a pozvánky",
+                "text": "Píše potenciálním klientům a připomíná se v rámci denních limitů LinkedIn."
+            },
+            "linkedinSearch": {
+                "title": "Hledání a čtení profilů",
+                "text": "Najde správné lidi a před psaním si přečte jejich profil."
+            },
+            "linkedinReplies": {
+                "title": "Probudí ho odpovědi",
+                "text": "Odpověď nebo přijatá pozvánka kolegu hned spustí."
+            },
+            "whatsappReplies": {
+                "title": "Odpovědi a připomenutí",
+                "text": "Odpovídá lidem, kteří ti píšou, textem, soubory i hlasovkami."
+            },
+            "whatsappMessages": {
+                "title": "Probudí ho zprávy",
+                "text": "Nová zpráva kolegu hned spustí."
+            },
+            "whatsappCareful": {
+                "title": "Šetrný k tvému číslu",
+                "text": "Drží se denních limitů WhatsApp a nikdy nepíše cizím lidem."
+            },
+            "slackProfile": {
+                "title": "Vlastní profil",
+                "text": "Každý kolega je aplikace ve tvém Slack se svým jménem a tváří."
+            },
+            "slackThreads": {
+                "title": "Odpovědi ve vlákně",
+                "text": "Zmínka nebo DM kolegu spustí a odpověď přijde do stejného vlákna."
+            },
+            "slackApprovals": {
+                "title": "Otázky jako tlačítka",
+                "text": "Schválení a otázky přijdou jako tlačítka, konverzaci najdeš i v {brand}."
+            }
+        }
+    },
+    "accounts": {
+        "pausedAlert": "Tvůj pracovní prostor je pozastavený, takže jsou jeho účty {provider} odhlášené. Obnov prostor a pak je znovu připoj.",
+        "freeSlot": "Volný slot",
+        "freeSlotHint": {
+            "subscriberTrial": "Připoj účet, {days} dní zdarma",
+            "workspaceTrial": "Připoj účet, ve zkušebním období za 0 $",
+            "default": "Obsaď ho připojením účtu {provider}"
+        },
+        "addAnother": "Přidat další účet",
+        "addAnotherCoworker": "Přidat dalšího kolegu",
+        "addAnotherHint": "Přidá do tarifu slot za {price}",
+        "addAnotherHintLifetime": "Přidá slot za {price}",
+        "status": {
+            "connected": "Připraveno",
+            "needsReconnect": "Přihlas se znovu",
+            "paused": "Pozastaveno",
+            "connecting": "Připojování",
+            "disconnected": "Odpojeno"
+        },
+        "summary": {
+            "signedOutWhilePaused": "Odhlášeno během pozastavení pracovního prostoru",
+            "signedOut": "{provider}: tento účet byl odhlášen",
+            "rateLimited": "Den odpočívá, {provider} chce, aby zpomalil",
+            "unpaid": "Slot není zaplacený",
+            "unused": "Zatím ho žádný kolega nepoužívá. Vyber ho u kolegy v jeho Službách.",
+            "usedBy": "Používá: {names}",
+            "slackIn": "Ve Slack",
+            "slackWaiting": "Čeká na povolení ve Slack",
+            "slackRemoved": "Odebráno ze Slack, povol ho znovu",
+            "telegramIn": "@{username} · {count, plural, =0 {zatím žádný chat} one {# chat} few {# chaty} many {# chatu} other {# chatů}}",
+            "telegramTokenDead": "Token bota už nefunguje, vlož nový"
+        },
+        "defaultName": "Účet {provider}",
+        "reconnect": "Znovu připojit",
+        "resume": "Obnovit provoz",
+        "disconnectLabel": "Odpojit {name}",
+        "routing": "Kdo odpovídá za {name}",
+        "routingTooltip": "Kdo odpovídá",
+        "disconnectTitle": "Odpojit {name}?",
+        "disconnectDescription": "Jeho kolegové hned přijdou o nástroje {provider}. Slot zůstává v tarifu, dokud ho neodebereš ve Fakturaci.",
+        "disconnectDescriptionLifetime": "Jeho kolegové hned přijdou o nástroje {provider}. Slot ti zůstane, dokud ho tady nevrátíš.",
+        "disconnect": "Odpojit",
+        "disconnectTooltip": "Odpojit tento účet",
+        "giveBack": "Vrátit",
+        "giveBackTitle": "Vrátit tento slot {provider}?",
+        "giveBackDescription": "Od příštího obnovení se už neúčtuje a do té doby ho můžeš používat.",
+        "openBot": "Otevřít @{username} v Telegram",
+        "disconnectDescriptionSlack": "Hned zmizí z tvého Slack.",
+        "disconnectDescriptionTelegram": "Jeho bot hned přestane odpovídat."
+    },
+    "success": {
+        "connectedIcon": "{provider} připojeno",
+        "title": "{app}: zapnuto",
+        "body": "<b>{label}</b>: připojeno. Vyber ho u kolegy v jeho Službách, ať může začít pracovat.",
+        "bodySlack": "<b>{label}</b> je ve tvém Slack. Pošli mu DM nebo ho pozvi do kanálu a zmiň ho.",
+        "yourAccount": "Tvůj účet",
+        "done": "Hotovo"
+    },
+    "linkedin": {
+        "method": {
+            "password": "E-mail a heslo",
+            "cookie": "Cookie relace"
+        },
+        "cookieLabel": "Cookie relace (li_at)",
+        "cookieHelp": "Pro účet, do kterého se přihlašuješ přes Google nebo Apple. Zkopíruj z prohlížeče cookie li_at z linkedin.com.",
+        "emailLabel": "E-mail na LinkedIn",
+        "emailPlaceholder": "jana@firma.cz",
+        "passwordLabel": "Heslo na LinkedIn",
+        "passwordPlaceholder": "Tvoje heslo na LinkedIn",
+        "signInFrom": "Přihlásit ze země",
+        "signInFromHelp": "LinkedIn důvěřuje přihlášení ze země, odkud obvykle pracuješ.",
+        "searchCountry": "Hledat zemi",
+        "noCountry": "Žádná země nenalezena",
+        "neverStored": "{brand} tvoje heslo ani cookie nikdy neukládá.",
+        "connect": "Připojit",
+        "approval": {
+            "figureLabel": "Telefon se žádostí o přihlášení a rozsvíceným tlačítkem pro schválení",
+            "title": "Schval to v telefonu",
+            "body": "LinkedIn poslal do tvého telefonu žádost o přihlášení. Otevři aplikaci LinkedIn a klepni na <b>Ano</b>.",
+            "approved": "Mám schváleno",
+            "polling": "Čeká se na tvé schválení",
+            "slow": "Pořád nic? Zkontroluj aplikaci LinkedIn a pak klepni níže."
+        },
+        "code": {
+            "title": "Zadej kód",
+            "description": "{length}místný kód {where}.",
+            "where": {
+                "authenticator": "z ověřovací aplikace",
+                "sentTo": "od LinkedIn, poslaný na tvůj {sentTo}",
+                "sms": "od LinkedIn z SMS",
+                "email": "od LinkedIn z e-mailu"
+            },
+            "resend": "Poslat nový kód",
+            "verify": "Ověřit"
+        }
+    },
+    "whatsapp": {
+        "connect": {
+            "phoneLabel": "Číslo WhatsApp",
+            "invalidPhone": "Tohle nevypadá jako celé telefonní číslo.",
+            "linkBy": "Propojit pomocí",
+            "linkByQr": "Telefonem naskenuješ kód zobrazený tady.",
+            "linkByCode": "Když máš tuhle stránku otevřenou v tom telefonu: místo toho zadáš kód ve WhatsApp.",
+            "method": {
+                "qr": "Naskenovat QR kód",
+                "code": "Zadat kód"
+            },
+            "linkedDevice": "{brand} se připojí jako propojené zařízení, stejně jako WhatsApp Web. Telefon funguje dál jako obvykle.",
+            "submit": "Získat kód"
+        },
+        "link": {
+            "steps": {
+                "open": "Otevři WhatsApp v telefonu",
+                "settings": "Nastavení, pak Propojená zařízení a Propojit zařízení",
+                "pointQr": "Namiř telefon na tento kód",
+                "typeCode": "Klepni na Propojit pomocí telefonního čísla a zadej tento kód"
+            },
+            "expiredTitle": "Platnost kódu vypršela",
+            "scanTitle": "Naskenuj přes WhatsApp",
+            "typeTitle": "Zadej tento kód ve WhatsApp",
+            "expiredBody": "Kódy platí tři minuty. Vyžádej si nový a telefon hned propoj.",
+            "onPhone": "V telefonu s číslem <b>{phone}</b>",
+            "waiting": "Čeká se na telefon",
+            "switchToCode": "Raději zadat kód",
+            "switchToQr": "Raději naskenovat QR kód",
+            "newCode": "Nový kód",
+            "codeLabel": "Kód {code}",
+            "qrAlt": "QR kód pro propojení WhatsApp"
+        }
+    },
+    "managed": {
+        "slots": "přiděluje {organization}",
+        "given": "Přiděluje {organization}",
+        "full": "Všechny účty jsou obsazené",
+        "askMore": "Požádej {organization} o další účet",
+        "disconnectDescription": "Jeho kolegové hned přijdou o nástroje {provider}. Místo zůstane volné pro jiný účet."
+    }
+}
