@@ -29,6 +29,10 @@ vi.mock('next/navigation', () => ({
     useSearchParams: () => new URLSearchParams(),
 }))
 
+// What the page tells the site that frames it, and whether the coworkers were listed by then.
+const told: { type: string; listed: boolean }[] = []
+vi.mock('@/lib/demo/site-frame', () => ({ tellSite: ({ type }: { type: string }) => told.push({ type, listed: !!document.body.textContent?.includes('B2B Sales Rep') }) }))
+
 const network: string[] = []
 window.fetch = vi.fn(async (input: RequestInfo | URL) => {
     const url = String(input instanceof Request ? input.url : input)
@@ -76,6 +80,10 @@ describe('the demo of the app', () => {
         expect(text).toContain('Marketing')
         expect(text).toContain('B2B Sales Rep')
         expect(text).toContain('Chief of Staff')
+    })
+
+    it('tells the site once, when its coworkers are listed, that it can be shown', () => {
+        expect(told).toEqual([{ type: 'site-app-ready', listed: true }])
     })
 
     it('answers every read of the workspace itself', () => {

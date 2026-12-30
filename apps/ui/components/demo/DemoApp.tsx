@@ -13,6 +13,7 @@ import { HomeContent } from '@/components/layout/HomeContent'
 import { WorkspaceFeaturesContext } from '@/components/workspace/workspace-features'
 import { WorkspaceViewProvider } from '@/components/workspace-view/WorkspaceViewProvider'
 import { installDemoBackend } from '@/lib/demo/backend'
+import { tellSite } from '@/lib/demo/site-frame'
 import { useFrameTheme } from '@/lib/frame-theme'
 import { legacyPermissions } from '@/lib/auth/role-permissions'
 import { isSettingsPage, settingsScopeOf, type SettingsPage } from '@/lib/settings/panels'
@@ -70,21 +71,38 @@ const NORTHWIND_SESSION: SessionContextValue = {
 
 const DEFAULT_PAGE = { workspace: 'general', account: 'profile' } as const satisfies Record<string, SettingsPage>
 
-// The inbox and the Share dialog are the state of the component that opens them: the demo clicks what a
-// visitor would (`data-place`), once it shows.
-function clickOnceShown(selector: string): () => void {
-    const click = () => {
-        const target = document.querySelector<HTMLElement>(selector)
-        if (!target) return false
-        target.click()
-        return true
-    }
-    if (click()) return () => {}
+// Runs `attempt` on every change of the page until it says it is done.
+function untilDone(attempt: () => boolean): () => void {
+    if (attempt()) return () => {}
     const observer = new MutationObserver(() => {
-        if (click()) observer.disconnect()
+        if (attempt()) observer.disconnect()
     })
     observer.observe(document.body, { childList: true, subtree: true })
     return () => observer.disconnect()
+}
+
+// The inbox and the Share dialog are the state of the component that opens them: the demo clicks what a
+// visitor would (`data-place`), once it shows.
+function clickOnceShown(selector: string): () => void {
+    return untilDone(() => {
+        const target = document.querySelector<HTMLElement>(selector)
+        target?.click()
+        return target !== null
+    })
+}
+
+// The site keeps its picture of the app until the coworkers are listed: the frame's own `load` event fires
+// seconds before, on a blank page.
+function useTellSiteReady(): void {
+    useEffect(
+        () =>
+            untilDone(() => {
+                if (!document.body.textContent?.includes(FEATURED.name)) return false
+                tellSite({ type: 'site-app-ready' })
+                return true
+            }),
+        [],
+    )
 }
 
 // Where `?go=` opens the demo, so each section of the site shows its moment: the inbox, a coworker's card
@@ -108,6 +126,7 @@ export function DemoApp() {
     const params = useSearchParams()
     useFrameTheme(params.get('theme') === 'dark' ? 'dark' : 'light')
     useDemoPlace(params.get('go'), params.get('page'))
+    useTellSiteReady()
     return (
         <SessionFixture value={NORTHWIND_SESSION}>
             <WorkspaceBrandProvider initial={RERUN_BRAND}>
