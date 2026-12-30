@@ -189,6 +189,10 @@ describe('sqlite ladders', () => {
               28,
               "meeting-person",
             ],
+            [
+              29,
+              "mcp-tools",
+            ],
           ]
         `)
         expect(SHARED_DB_MIGRATIONS.map(s => [s.version, s.id])).toMatchInlineSnapshot(`

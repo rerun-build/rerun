@@ -82,7 +82,8 @@ agents/<id>/
   browser-profile/          its Chromium profile (never archived)
   data/system.db            sessions, messages (+ FTS), the memory index (vector + FTS), runs,
                             run steps, tool calls, compaction checkpoints, skill proposals,
-                            the paid data calls behind table rows
+                            the paid data calls behind table rows, the last tools each remote
+                            MCP server listed
   data/agent.db             its own SQL database (db_* tools, /agents/:id/data)
 ```
 

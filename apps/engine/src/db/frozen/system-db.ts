@@ -510,3 +510,15 @@ CREATE INDEX IF NOT EXISTS thread_folders_owner_idx ON thread_folders(owner_user
 export async function meetingPerson(client: Client): Promise<void> {
     await ensureColumns(client, 'meetings', ['person_id TEXT'])
 }
+
+// The tools each remote MCP server listed last (RER-2016), for a run that starts while the server is too
+// slow to answer. `address_hash` is a digest of the address they were listed at, which can carry a key.
+export async function mcpTools(client: Client): Promise<void> {
+    await client.execute(`
+CREATE TABLE IF NOT EXISTS mcp_tools (
+    server TEXT PRIMARY KEY,
+    address_hash TEXT NOT NULL,
+    tools_json TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+)`)
+}

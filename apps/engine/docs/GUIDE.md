@@ -100,7 +100,7 @@ Two SQL databases a coworker writes coexist the same way: its private `data/agen
 | File | Holds |
 | --- | --- |
 | `rerun.db` | the `agents` index (id, name, status), for fast listing |
-| `agents/<id>/data/system.db` | `sessions`, `messages` (+ `messages_fts`), `memories` (embedding + FTS, each row points to its `.md`), `runs`, `run_steps`, `tool_calls`, `compaction_checkpoints`, `skill_proposals`, and the paid data calls behind table rows |
+| `agents/<id>/data/system.db` | `sessions`, `messages` (+ `messages_fts`), `memories` (embedding + FTS, each row points to its `.md`), `runs`, `run_steps`, `tool_calls`, `compaction_checkpoints`, `skill_proposals`, the paid data calls behind table rows, and `mcp_tools` (the last tools each remote MCP server listed) |
 | `agents/<id>/data/agent.db` | the coworker's own tables, plus the saved table views |
 | `shared-db/shared.db` | the tables every coworker shares, who created each, and the saved views |
 | `brain-db/brain.db` | `brain_pages`, `brain_chunks` (embeddings), `brain_links`, `brain_proposals`, `brain_revisions`, `brain_files` (tags, creator and Box of the shared folder's files), `brain_agent_boxes` (the Box of each coworker, sent by the app); pages, chunks and links are rebuilt from `brain/*.md` |

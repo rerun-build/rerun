@@ -510,3 +510,19 @@ describe('system.db v27 to v28', () => {
         ])
     })
 })
+
+describe('system.db v28 to v29', () => {
+    it('adds the tools each MCP server listed last, keeps the conversations, and replays without harm', async () => {
+        const client = freshFile('v28-system')
+        await migrateSqlite(client, SYSTEM_DB_MIGRATIONS.slice(0, 28), 'v28-system.db')
+        await client.execute("INSERT INTO sessions (id, agent_id, title, created_at, updated_at) VALUES ('s1', 'a1', 'Quote for Acme', '2026-12-30T10:00:00.000Z', '2026-12-30T10:00:00.000Z')")
+
+        await migrateSystemDb(client, 'v28-system.db')
+        expect(await sqliteVersion(client)).toBe(SYSTEM_DB_VERSION)
+        await client.execute("INSERT INTO mcp_tools (server, address_hash, tools_json, updated_at) VALUES ('sheets', 'h', '[]', '2026-12-30T10:00:00.000Z')")
+        await SYSTEM_DB_MIGRATIONS[28].up(client)
+
+        expect((await client.execute('SELECT server, tools_json FROM mcp_tools')).rows.map(row => ({ ...row }))).toEqual([{ server: 'sheets', tools_json: '[]' }])
+        expect((await client.execute('SELECT id FROM sessions')).rows).toHaveLength(1)
+    })
+})

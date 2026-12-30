@@ -84,11 +84,13 @@ vi.mock('@modelcontextprotocol/sdk/client/index.js', () => ({
 const { afterEach, beforeEach, describe, expect, it } = await import('vitest')
 const { McpError, ErrorCode } = await import('@modelcontextprotocol/sdk/types.js')
 const { MCP_CONNECT_TIMEOUT_MS, MCP_DIAL_RETRY_PAUSES_MS, MCP_IDLE_MS, MCP_TOOL_CALL_OPTIONS, MCP_TOOL_TIMEOUT_MS, acquireMcp, agentMcpSpawn, closeAllMcp, pooledMcpCount, pooledMcpToolSet, releaseAgentMcp } = await import('./mcp-pool.js')
+const { closeSystemDb, getSystemDb } = await import('../db/systemDb.js')
 
 type Server = Parameters<typeof acquireMcp>[1]
 
 const spawn = { cwd: '/w', env: { PATH: '/usr/bin' } }
 const server = (name: string, overrides: Partial<Server> = {}): Server => ({ name, url: `https://${name}.example/mcp`, args: [], env: {}, headers: {}, ...overrides })
+const httpError = (code: number) => Object.assign(new Error(`HTTP ${code}`), { code })
 const settle = () => new Promise(resolve => setTimeout(resolve, 0))
 
 beforeEach(async () => {
@@ -107,6 +109,7 @@ beforeEach(async () => {
     mcp.listErrors.length = 0
     mcp.refusedBearers.clear()
     mcp.calledWith.length = 0
+    for (const agentId of ['a1', 'a2']) await (await getSystemDb(agentId)).client.execute('DELETE FROM mcp_tools')
 })
 
 afterEach(() => {
@@ -166,7 +169,7 @@ describe('acquireMcp', () => {
 
     it('leaves the server out of the run when the fresh dial cannot list its tools either', async () => {
         await acquireMcp('a1', server('gh'), spawn)
-        mcp.listErrors.push(new Error('Session not found'), Object.assign(new Error('HTTP 502'), { code: 502 }))
+        mcp.listErrors.push(new Error('Session not found'), httpError(403))
 
         expect(await acquireMcp('a1', server('gh'), spawn)).toBeNull()
         expect(mcp.connects).toHaveLength(2)
@@ -232,13 +235,13 @@ describe('acquireMcp', () => {
 
     it('never dials again a server that answered with an error: it was reached', async () => {
         vi.useFakeTimers()
-        mcp.listErrors.push(Object.assign(new Error('HTTP 503'), { code: 503 }))
+        mcp.listErrors.push(httpError(503))
         const unreachable = vi.fn()
         const pending = acquireMcp('a1', server('busy'), spawn, 'a1', undefined, unreachable)
         await vi.advanceTimersByTimeAsync(MCP_CONNECT_TIMEOUT_MS)
         expect(await pending).toBeNull()
         expect(mcp.connects).toHaveLength(1)
-        expect(unreachable).not.toHaveBeenCalled()
+        expect(unreachable).toHaveBeenCalledOnce()
     })
 
     it('leaves out a server that does not answer in time, and dials it afresh next time', async () => {
@@ -249,6 +252,111 @@ describe('acquireMcp', () => {
         expect(await pending).toBeNull()
         expect(mcp.connects).toHaveLength(1)
         expect(pooledMcpCount()).toBe(0)
+    })
+
+    // RER-2016: at the top of the hour the hub took longer than the connect budget, and the routine ran
+    // without the apps it was written for.
+    describe('a server too slow to answer when the run starts', () => {
+        const SHEETS = 'https://sheets.example/mcp'
+
+        async function acquireWhileSilent(overrides: Partial<Server> = {}, onUnreachable?: () => void, agentId = 'a1') {
+            vi.useFakeTimers()
+            const declared = server('sheets', overrides)
+            mcp.hanging.add(declared.url ?? declared.command!)
+            const pending = acquireMcp(agentId, declared, spawn, 'a1', undefined, onUnreachable)
+            await vi.advanceTimersByTimeAsync(MCP_CONNECT_TIMEOUT_MS)
+            const pooled = await pending
+            vi.useRealTimers()
+            mcp.hanging.clear()
+            return pooled
+        }
+
+        it('comes with the tools it listed last, after a restart of the engine too, and is dialed by the first call', async () => {
+            mcp.toolNames = ['GOOGLESHEETS_BATCH_GET']
+            await acquireMcp('a1', server('sheets'), spawn)
+            await closeAllMcp()
+            closeSystemDb('a1')
+
+            const unreachable = vi.fn()
+            const pooled = await acquireWhileSilent({}, unreachable)
+            expect(pooled?.tools.map(tool => tool.name)).toEqual(['GOOGLESHEETS_BATCH_GET'])
+            expect(unreachable).not.toHaveBeenCalled()
+            expect(await pooled!.call('GOOGLESHEETS_BATCH_GET', {})).toEqual({ content: [{ type: 'text', text: 'GOOGLESHEETS_BATCH_GET ran' }] })
+            expect(mcp.connects).toEqual([SHEETS, SHEETS, SHEETS])
+        })
+
+        it('keeps its tools across a new key, and follows the list when it changes', async () => {
+            await acquireMcp('a1', server('sheets', { headers: { 'x-rerun-key': 'old' } }), spawn)
+            mcp.toolNames = ['search', 'append']
+            await acquireMcp('a1', server('sheets', { headers: { 'x-rerun-key': 'old' } }), spawn)
+            await closeAllMcp()
+
+            const pooled = await acquireWhileSilent({ headers: { 'x-rerun-key': 'new' } })
+            expect(pooled?.tools.map(tool => tool.name)).toEqual(['search', 'append'])
+        })
+
+        it('says why when it still does not answer the call', async () => {
+            await acquireMcp('a1', server('sheets'), spawn)
+            await closeAllMcp()
+            const pooled = await acquireWhileSilent()
+            mcp.failing.add(SHEETS)
+            await expect(pooled!.call('search', {})).rejects.toThrow('server "sheets" unreachable: ECONNREFUSED')
+        })
+
+        it('is left out when it never listed its tools, or listed them at another address', async () => {
+            const unreachable = vi.fn()
+            expect(await acquireWhileSilent({}, unreachable)).toBeNull()
+            await acquireMcp('a1', server('sheets'), spawn)
+            await closeAllMcp()
+            expect(await acquireWhileSilent({ url: 'https://moved.example/mcp' }, unreachable)).toBeNull()
+            expect(unreachable).toHaveBeenCalledTimes(2)
+        })
+
+        it('is left out when it refused the run, whatever it listed before', async () => {
+            await acquireMcp('a1', server('sheets'), spawn)
+            await closeAllMcp()
+            mcp.listErrors.push(httpError(403))
+            const unreachable = vi.fn()
+            expect(await acquireMcp('a1', server('sheets'), spawn, 'a1', undefined, unreachable)).toBeNull()
+            expect(unreachable).not.toHaveBeenCalled()
+        })
+
+        it('comes with the tools it listed last when a proxy answers in its place that it is down', async () => {
+            await acquireMcp('a1', server('sheets'), spawn)
+            await closeAllMcp()
+            mcp.listErrors.push(httpError(502))
+            const unreachable = vi.fn()
+            const pooled = await acquireMcp('a1', server('sheets'), spawn, 'a1', undefined, unreachable)
+            expect(pooled?.tools.map(tool => tool.name)).toEqual(['search'])
+            expect(unreachable).not.toHaveBeenCalled()
+        })
+
+        it('shares its tools between a coworker and its delegates, whose own database goes away with them', async () => {
+            await acquireMcp('a1', server('sheets'), spawn)
+            await closeAllMcp()
+            expect((await acquireWhileSilent({}, undefined, 'a2'))?.tools.map(tool => tool.name)).toEqual(['search'])
+
+            mcp.toolNames = ['search', 'append']
+            await acquireMcp('a2', server('sheets'), spawn, 'a1')
+            await closeAllMcp()
+            expect((await acquireWhileSilent())?.tools.map(tool => tool.name)).toEqual(['search', 'append'])
+        })
+
+        it('is left out when the last list it gave was empty', async () => {
+            mcp.toolNames = []
+            await acquireMcp('a1', server('sheets'), spawn)
+            await closeAllMcp()
+            const unreachable = vi.fn()
+            expect(await acquireWhileSilent({}, unreachable)).toBeNull()
+            expect(unreachable).toHaveBeenCalledOnce()
+        })
+
+        it('never remembers the tools of a command', async () => {
+            const command = { url: undefined, command: 'npx' }
+            await acquireMcp('a1', server('sheets', command), spawn)
+            await closeAllMcp()
+            expect(await acquireWhileSilent(command)).toBeNull()
+        })
     })
 
     it('closes a connection left unused for the idle spell', async () => {

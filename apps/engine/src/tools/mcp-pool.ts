@@ -10,6 +10,7 @@ import { agentProcessEnv } from '../agents/process-env.js'
 import { agentMcpServers, recordMissingScopes, type AgentMcpServer } from '../vault/runtime.js'
 import { currentBearer } from './mcp-auth.js'
 import { agentConnectorStates, mcpSignInStep } from './mcp-index.js'
+import { readKnownMcpTools, saveKnownMcpTools } from '../db/repos/mcp-tools.js'
 import { childProcessEnv } from '../lib/child-env.js'
 import { logger } from '../lib/logger.js'
 import { withRetry } from '../lib/retry.js'
@@ -154,6 +155,9 @@ const answered = (error: unknown): boolean => {
     return typeof code === 'number' && code >= 400
 }
 
+// Turned down for good, unlike a 5xx: the proxy of a server too busy to answer says one in its place.
+const refused = (error: unknown): boolean => answered(error) && (error as { code: number }).code < 500
+
 const withBearer = (server: McpServer, token: string | null): McpServer => (token ? { ...server, headers: { ...server.headers, Authorization: `Bearer ${token}` } } : server)
 
 type Dialed = { live: Live; token: string | null } | { error: Error; token: string | null }
@@ -205,6 +209,27 @@ async function relistTools(server: McpServer, session: Session): Promise<boolean
     }
 }
 
+// Of the address alone: a refreshed bearer or a new key leaves the tools of the server what they were.
+const addressHashOf = (server: McpServer): string => createHash('sha256').update(server.url ?? '').digest('hex')
+
+async function rememberTools(agentId: string, server: McpServer, tools: McpTool[]): Promise<void> {
+    try {
+        await saveKnownMcpTools(agentId, server.name, { addressHash: addressHashOf(server), toolsJson: JSON.stringify(tools) })
+    } catch (err) {
+        logger.warn({ err, agent: agentId, server: server.name }, 'mcp: the tools of the server could not be remembered')
+    }
+}
+
+async function rememberedTools(agentId: string, server: McpServer): Promise<McpTool[] | null> {
+    try {
+        const known = await readKnownMcpTools(agentId, server.name)
+        return known?.addressHash === addressHashOf(server) ? (JSON.parse(known.toolsJson) as McpTool[]) : null
+    } catch (err) {
+        logger.warn({ err, agent: agentId, server: server.name }, 'mcp: the remembered tools of the server could not be read')
+        return null
+    }
+}
+
 async function callOn(live: Live, server: McpServer, name: string, args: Record<string, unknown>, options?: RequestOptions): Promise<CallResult> {
     live.entry.inFlight++
     const slot: CallSlot = {}
@@ -226,7 +251,11 @@ async function callOn(live: Live, server: McpServer, name: string, args: Record<
 // the OAuth token it started with: closed as idle between two of its calls, dropped by the server, or
 // past its expiry. Every call dials with the bearer of the moment, so the connection follows a refresh,
 // and a bearer the server turns down is refreshed once and the call made again (RER-1131).
-// `onUnreachable` hears of a server left out because it never answered, not one that refused the run.
+// A remote server too slow to answer at the start, as the hub is when every routine fires at the top of
+// the hour, comes with the tools it listed last, and is dialed again by the first call (RER-2016). They
+// are kept with `vaultOwnerId`: the database of a delegate goes away with it.
+// `onUnreachable` hears of a server left out because it never answered, or answered that it is down, not
+// one that refused the run.
 export async function acquireMcp(agentId: string, server: McpServer, spawn: McpSpawn, vaultOwnerId = agentId, bearer?: McpBearer, onUnreachable?: () => void): Promise<PooledMcp | null> {
     const dialWith = async (token: string | null, timeoutMs?: number): Promise<Dialed> => {
         const live = await connect(agentId, withBearer(server, token), spawn, vaultOwnerId, timeoutMs)
@@ -262,14 +291,24 @@ export async function acquireMcp(agentId: string, server: McpServer, spawn: McpS
         void drop(first.live.key, first.live.entry)
         first = await dialInBudget()
     }
+    let tools: McpTool[]
     if ('error' in first) {
-        if (!answered(first.error)) onUnreachable?.()
-        return null
+        if (refused(first.error)) return null
+        const remembered = remote ? await rememberedTools(vaultOwnerId, server) : null
+        if (!remembered?.length) {
+            onUnreachable?.()
+            return null
+        }
+        logger.info({ agent: agentId, server: server.name, tools: remembered.length }, 'mcp: no answer yet, the run starts with the tools the server listed last')
+        tools = remembered
+    } else {
+        tools = first.live.session.tools
+        if (remote) await rememberTools(vaultOwnerId, server, tools)
     }
     return {
         agentId,
         name: server.name,
-        tools: first.live.session.tools,
+        tools,
         call: async (name, args, options) => {
             const dialed = await dial()
             if ('error' in dialed) throw failed(dialed)
