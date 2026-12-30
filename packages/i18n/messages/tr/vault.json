@@ -189,7 +189,8 @@
         "save": "Kaydet",
         "cancel": "İptal",
         "unchanged": "Değişmedi",
-        "incomplete": "Sunucuya bir ad ve bir adres ya da komut verin"
+        "incomplete": "Sunucuya bir ad ve bir adres ya da komut verin",
+        "valuesAgain": "Yeni adres ya da komut için değerleri yeniden girin"
     },
     "paid": {
         "openInAddons": "Eklentilerde yönet",

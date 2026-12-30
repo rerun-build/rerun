@@ -376,6 +376,24 @@ describe('GET /api/mcp/oauth/callback with a Vault', () => {
         expect(listVaultItems).toHaveBeenCalledWith(expect.anything(), 'engine-agent')
     })
 
+    it('refuses a sign-in made at another address than the one of the entry the coworker draws from', async () => {
+        vi.mocked(supportsVault).mockResolvedValue(true)
+        const otherUrl = 'https://mcp.other.test/mcp'
+        for (const entry of [
+            { ...vaultItem, oauth: { serverName: 'acme', url: otherUrl } },
+            { ...vaultItem, oauth: undefined, mcpServers: [{ ...vaultItem.mcpServers[0], url: otherUrl }] },
+        ]) {
+            vi.mocked(listVaultItems).mockResolvedValue([entry] as never)
+            withContext(CONTEXT)
+
+            const res = await callback({ code: 'code-1', state: STATE })
+
+            expect(await res.text()).toContain('"code":"signInForAnotherServer"')
+        }
+        expect(putVaultToken).not.toHaveBeenCalled()
+        expect(putMcpToken).not.toHaveBeenCalled()
+    })
+
     it("keeps the coworker's own server in its folder on a box that keeps a Vault", async () => {
         vi.mocked(supportsVault).mockResolvedValue(true)
         vi.mocked(listVaultItems).mockResolvedValue([])
@@ -397,6 +415,7 @@ describe('GET /api/mcp/oauth/callback with a Vault', () => {
 
         beforeEach(() => {
             vi.mocked(supportsVault).mockResolvedValue(true)
+            vi.mocked(getVaultItem).mockResolvedValue({ id: 'item-1', oauth: { serverName: 'acme', url: CONTEXT.mcpUrl } } as never)
             vi.mocked(createServiceRoleClient).mockReturnValue(
                 fakeSupabase((table, calls) => {
                     if (table === 'workspace_members') {
@@ -427,12 +446,24 @@ describe('GET /api/mcp/oauth/callback with a Vault', () => {
             vi.stubEnv('RERUN_ASANA_MCP_CLIENT_ID', 'asana-id')
             vi.stubEnv('RERUN_ASANA_MCP_CLIENT_SECRET', 'asana-secret')
             signedIn('admin')
+            vi.mocked(getVaultItem).mockResolvedValue({ id: 'item-1', oauth: { serverName: 'asana', url: 'https://mcp.asana.com/v2/mcp' } } as never)
             withContext({ ...VAULT_CONTEXT, serverName: 'asana', mcpUrl: 'https://mcp.asana.com/v2/mcp', clientId: 'asana-id' })
 
             await callback({ code: 'code-1', state: STATE })
 
             expect(putVaultToken).toHaveBeenCalledWith(expect.anything(), 'item-1', 'asana', expect.objectContaining({ accessToken: 'access', clientId: 'asana-id', hubRefresh: true }))
             expect(JSON.stringify(vi.mocked(putVaultToken).mock.calls)).not.toContain('asana-secret')
+        })
+
+        it('writes nothing to an entry whose address changed during the sign-in', async () => {
+            signedIn('admin')
+            vi.mocked(getVaultItem).mockResolvedValue({ id: 'item-1', oauth: { serverName: 'acme', url: 'https://mcp.other.test/mcp' } } as never)
+            withContext(VAULT_CONTEXT)
+
+            const res = await callback({ code: 'code-1', state: STATE })
+
+            expect(await res.text()).toContain('"code":"signInForAnotherServer"')
+            expect(putVaultToken).not.toHaveBeenCalled()
         })
 
         // RER-1282: the secret of the person's own app is read from the entry for the exchange, never

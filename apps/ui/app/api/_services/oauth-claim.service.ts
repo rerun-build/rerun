@@ -41,7 +41,7 @@ async function storeParkedSignIn(agentId: string, actor: Actor, parked: ParkedSi
     const { conn, engineAgentId } = await resolveAgentTarget(agentId, appConnectNeed(actor), actor)
     if (parked.kind === 'mcp') {
         const refresh = parked.mcpUrl ? engineRefreshFields({ ...parked.token, mcpUrl: parked.mcpUrl }) : {}
-        await putConnectorToken(conn, engineAgentId, parked.serverName, { ...parked.token, ...refresh })
+        await putConnectorToken(conn, engineAgentId, parked.serverName, { ...parked.token, ...refresh }, parked.mcpUrl)
         return
     }
     const provider = getManagedProvider(parked.provider)

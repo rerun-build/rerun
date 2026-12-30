@@ -189,7 +189,8 @@
         "save": "Zapisz",
         "cancel": "Anuluj",
         "unchanged": "Bez zmian",
-        "incomplete": "Podaj nazwę serwera i adres lub polecenie"
+        "incomplete": "Podaj nazwę serwera i adres lub polecenie",
+        "valuesAgain": "Wpisz wartości ponownie dla nowego adresu lub polecenia"
     },
     "paid": {
         "openInAddons": "Zarządzaj w Dodatkach",

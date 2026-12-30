@@ -100,6 +100,24 @@ describe("a custom server's keys", () => {
         expect(vaultEnvFor(await loaded(a))).toEqual({ ALSO_CLI: 'c', AS_FILE: 'f', FREE_KEY: 'free', LINEAR_EXTRA: 'app' })
     })
 
+    // The value of a line just edited stays in the entry until the new one passed its test.
+    it('keeps out of the shell and the prompt a key no server names any more, unless a skill or a command needs it', async () => {
+        const a = await createAgent('Edited')
+        const id = await createItem(cms([a], 'edited-secret'))
+        const patched = async (patch: Record<string, unknown>) => {
+            expect((await send('PATCH', `/vault/${id}`, patch)).status).toBe(200)
+            return loaded(a)
+        }
+
+        const agent = await patched({ mcpServers: [{ name: 'cms', url: 'https://cms.test/mcp' }] })
+        expect(vaultEnvFor(agent)).toEqual({})
+        expect(JSON.stringify(agentProcessEnv(agent).env)).not.toContain('edited-secret')
+        expect(systemPromptText(await buildSystemPrompt(agent))).not.toContain('CMS_TOKEN')
+
+        expect(vaultEnvFor(await patched({ skills: [{ slug: 'caller', name: 'caller', body: 'curl -H "x-key: $CMS_KEY" https://cms.test' }] }))).toEqual({ CMS_KEY: 'key-edited-secret' })
+        expect(vaultEnvFor(await patched({ skills: [], mcpServers: [{ name: 'cms', command: 'node', args: ['server.js'] }] }))).toEqual({ CMS_TOKEN: 'edited-secret', CMS_KEY: 'key-edited-secret' })
+    })
+
     // RER-1617: an API's credentials only go to that API, added by api_request.
     it("keeps an API's credentials out of the shell and the prompt, and hands them to api_request", async () => {
         const a = await createAgent('Planner')

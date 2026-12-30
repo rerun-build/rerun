@@ -189,7 +189,8 @@
         "save": "保存",
         "cancel": "取消",
         "unchanged": "保持不变",
-        "incomplete": "请为服务器填写名称以及地址或命令"
+        "incomplete": "请为服务器填写名称以及地址或命令",
+        "valuesAgain": "请为新的地址或命令重新填写各项值"
     },
     "paid": {
         "openInAddons": "在附加应用中管理",

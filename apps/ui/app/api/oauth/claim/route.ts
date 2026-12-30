@@ -3,13 +3,13 @@ import { UnauthenticatedError } from '@/app/api/_auth/errors'
 import { claimParkedSignIn, finishParkedSignIn } from '@/app/api/_services/oauth-claim.service'
 import { connectVaultManaged } from '@/app/api/_services/vault-sign-in.service'
 import { assertCanAdd, vaultContext } from '@/app/api/_services/vault.service'
-import { getVaultItem, putVaultToken } from '@/lib/engine/vault-client'
-import { AppError, refusal, refusalOf, type ActionRefusal } from '@/lib/i18n/action-error'
-import { engineRefreshFields } from '@/lib/mcp-oauth'
+import { getVaultItem } from '@/lib/engine/vault-client'
+import { AppError, refusal, type ActionRefusal } from '@/lib/i18n/action-error'
 import { forgetNonce, openHostResult, type HostReturn } from '@/lib/oauth/host-sign-in'
 import type { ParkedSignIn } from '@/lib/oauth/pending-grant'
-import { failedSignIn, oauthPopupResponse } from '@/lib/oauth/popup-result'
+import { failedSignIn, oauthPopupResponse, signInRefusalOf } from '@/lib/oauth/popup-result'
 import { requestOrigin } from '@/lib/request-host'
+import { putSignInToken } from '@/lib/vault/tokens'
 import { getSessionIdentity } from '@/supabase/session/getServerSession'
 import { cookies } from 'next/headers'
 import type { NextResponse } from 'next/server'
@@ -38,9 +38,8 @@ async function finishForVault(back: HostReturn, vaultItem: string, parked: Parke
     const { conn } = vault
     await assertCanAdd(actor)
     if (parked.kind === 'managed') return connectVaultManaged(vault, vaultItem, parked.provider, parked.token, parked.email)
-    const item = await getVaultItem(conn, vaultItem)
-    if (parked.kind !== 'mcp' || !item.oauth || parked.serverName !== item.oauth.serverName || parked.mcpUrl !== item.oauth.url) throw new AppError('signInForAnotherServer')
-    await putVaultToken(conn, item.id, parked.serverName, { ...parked.token, ...engineRefreshFields({ ...parked.token, mcpUrl: item.oauth.url }) })
+    if (parked.kind !== 'mcp') throw new AppError('signInForAnotherServer')
+    await putSignInToken(conn, await getVaultItem(conn, vaultItem), parked)
 }
 
 async function finish(back: HostReturn, claim: string): Promise<Finished> {
@@ -68,7 +67,7 @@ export async function GET(req: Request) {
         const { outcome } = result
         return forgetNonce(await popup(outcome.ok ? await finish(back, outcome.claim) : outcome, back.target), back)
     } catch (err) {
-        const failure = back ? refusalOf(err, 'authorizationFailed') : refusal('signInExpired')
+        const failure = back ? signInRefusalOf(err) : refusal('signInExpired')
         const res = await popup({ ok: false, ...failure }, back?.target)
         return back ? forgetNonce(res, back) : res
     }

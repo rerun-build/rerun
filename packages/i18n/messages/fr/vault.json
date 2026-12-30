@@ -189,7 +189,8 @@
         "save": "Enregistrer",
         "cancel": "Annuler",
         "unchanged": "Inchangée",
-        "incomplete": "Donnez au serveur un nom et une adresse ou une commande"
+        "incomplete": "Donnez au serveur un nom et une adresse ou une commande",
+        "valuesAgain": "Saisissez à nouveau les valeurs pour la nouvelle adresse ou commande"
     },
     "paid": {
         "openInAddons": "Gérer dans Add-ons",

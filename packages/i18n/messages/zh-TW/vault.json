@@ -189,7 +189,8 @@
         "save": "儲存",
         "cancel": "取消",
         "unchanged": "保持不變",
-        "incomplete": "請為伺服器提供名稱，以及位址或指令"
+        "incomplete": "請為伺服器提供名稱，以及位址或指令",
+        "valuesAgain": "請為新的位址或指令重新輸入各項值"
     },
     "paid": {
         "openInAddons": "在附加應用中管理",

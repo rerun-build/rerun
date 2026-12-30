@@ -189,7 +189,8 @@
         "save": "Salvar",
         "cancel": "Cancelar",
         "unchanged": "Sem alteração",
-        "incomplete": "Dê ao servidor um nome e um endereço ou um comando"
+        "incomplete": "Dê ao servidor um nome e um endereço ou um comando",
+        "valuesAgain": "Digite os valores de novo para o novo endereço ou comando"
     },
     "paid": {
         "openInAddons": "Gerenciar em Complementos",

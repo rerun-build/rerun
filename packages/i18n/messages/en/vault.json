@@ -209,7 +209,8 @@
         "save": "Save",
         "cancel": "Cancel",
         "unchanged": "Unchanged",
-        "incomplete": "Give the server a name and an address or a command"
+        "incomplete": "Give the server a name and an address or a command",
+        "valuesAgain": "Enter the values again for the new address or command"
     },
     "paid": {
         "openInAddons": "Manage in Add-ons",

@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { attachVaultItem, createVaultItem, getVaultItem, patchVaultItem, updateVaultItemEnv } from '@/lib/engine/vault-client'
+import { attachVaultItem, createVaultItem, deleteVaultToken, getVaultItem, patchVaultItem, updateVaultItemEnv } from '@/lib/engine/vault-client'
 import { serviceManifestSchema } from '@/lib/services/manifest'
 import { compileServiceParts } from '@/lib/services/compiler'
 import { VAULT_AGENT_REF, accountSkillsOf, compileIntoVault, vaultSkills } from './install'
@@ -14,6 +14,7 @@ vi.mock('@/lib/engine/vault-client', () => ({
     getVaultItem: vi.fn(async () => ({ id: 'item-1', agentIds: ['engine-agent'], authMethodId: 'api-token', envKeys: ['RERUN_SVC_ATLASSIAN_ATLASSIAN_API_TOKEN'] })),
     attachVaultItem: vi.fn(async () => ({ id: 'item-1', agentIds: ['engine-agent'], sharedWithAll: false })),
     updateVaultItemEnv: vi.fn(),
+    deleteVaultToken: vi.fn(),
 }))
 
 const conn = { baseUrl: 'https://engine.test', apiKey: null }
@@ -147,7 +148,7 @@ describe('compileIntoVault', () => {
         await compileIntoVault({ conn, manifest: plutus, values: {}, itemId: 'item-1' })
         expect(patchVaultItem).toHaveBeenCalledWith(conn, 'item-1', expect.objectContaining({ oauth: held }))
 
-        vi.mocked(getVaultItem).mockResolvedValueOnce({ id: 'item-1', agentIds: [], authMethodId: 'oauth', envKeys: [], oauth: { ...held, url: 'https://old.plutusdoc.test/mcp' } } as never)
+        vi.mocked(getVaultItem).mockResolvedValueOnce({ id: 'item-1', agentIds: [], authMethodId: 'oauth', envKeys: [], tokens: [], oauth: { ...held, url: 'https://old.plutusdoc.test/mcp' } } as never)
         await compileIntoVault({ conn, manifest: plutus, values: {}, itemId: 'item-1' })
         expect(patchVaultItem).toHaveBeenLastCalledWith(conn, 'item-1', expect.objectContaining({ oauth: { serverName: 'plutusdoc', url: 'https://www.plutusdoc.test/api/mcp' } }))
     })
@@ -202,6 +203,50 @@ describe('compileIntoVault', () => {
     it('keeps the secret held when the form leaves it blank', async () => {
         await compileIntoVault({ conn, manifest, values: { ATLASSIAN_EMAIL: 'ops@acme.test' }, authMethodId: 'api-token', itemId: 'item-1' })
         expect(updateVaultItemEnv).not.toHaveBeenCalled()
+    })
+
+    describe('an app at an address the person types', () => {
+        const SITE = { key: 'SITE', label: 'Site', type: 'text', required: true, secret: false }
+        const wordpress = serviceManifestSchema.parse({
+            slug: 'wordpress',
+            name: 'WordPress',
+            authMethods: [
+                { id: 'key', kind: 'key', inputs: [SITE, { key: 'API_KEY', label: 'Key', type: 'password', required: false, secret: true }], mcpServers: [{ name: 'wordpress', transport: 'http', url: '${input.SITE}/mcp', headers: { 'X-Key': '${input.API_KEY}' } }] },
+                { id: 'oauth', kind: 'oauth', inputs: [SITE], mcpServers: [{ name: 'wordpress', transport: 'http', url: '${input.SITE}/mcp', oauth: {} }] },
+            ],
+        })
+        const KEY = 'RERUN_SVC_WORDPRESS_API_KEY'
+        const url = 'https://blog.acme.test/mcp'
+        const held = { id: 'item-1', agentIds: [], config: { SITE: 'https://blog.acme.test' }, mcpServers: [{ name: 'wordpress', url, args: [], env: {}, headers: {} }] }
+        const withKey = { ...held, authMethodId: 'key', envKeys: [KEY], tokens: [] }
+        const signedIn = { ...held, authMethodId: 'oauth', envKeys: [], tokens: ['wordpress'], oauth: { serverName: 'wordpress', url } }
+        const compileAt = (site: string, authMethodId: string) => compileIntoVault({ conn, manifest: wordpress, values: { SITE: site }, authMethodId, itemId: 'item-1' })
+
+        it('keeps a key left blank at the same host, and removes it at another', async () => {
+            vi.mocked(getVaultItem).mockResolvedValueOnce(withKey as never)
+            await compileAt('https://blog.acme.test', 'key')
+            expect(updateVaultItemEnv).not.toHaveBeenCalled()
+
+            vi.mocked(getVaultItem).mockResolvedValueOnce(withKey as never)
+            await compileAt('https://shop.acme.test', 'key')
+            expect(updateVaultItemEnv).toHaveBeenCalledWith(conn, 'item-1', { set: {}, remove: [KEY] })
+        })
+
+        it('takes an address with a variable in front of its host for another host', async () => {
+            vi.mocked(getVaultItem).mockResolvedValueOnce(withKey as never)
+            await compileAt('https://${TEAM}@blog.acme.test', 'key')
+            expect(updateVaultItemEnv).toHaveBeenCalledWith(conn, 'item-1', { set: {}, remove: [KEY] })
+        })
+
+        it('keeps the sign-in at the same address, and forgets it at another', async () => {
+            vi.mocked(getVaultItem).mockResolvedValueOnce(signedIn as never)
+            await compileAt('https://blog.acme.test', 'oauth')
+            expect(deleteVaultToken).not.toHaveBeenCalled()
+
+            vi.mocked(getVaultItem).mockResolvedValueOnce(signedIn as never)
+            await compileAt('https://shop.acme.test', 'oauth')
+            expect(deleteVaultToken).toHaveBeenCalledWith(conn, 'item-1', 'wordpress')
+        })
     })
 })
 

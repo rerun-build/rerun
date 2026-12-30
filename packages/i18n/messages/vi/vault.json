@@ -189,7 +189,8 @@
         "save": "Lưu",
         "cancel": "Hủy",
         "unchanged": "Giữ nguyên",
-        "incomplete": "Hãy đặt tên và nhập địa chỉ hoặc lệnh cho máy chủ"
+        "incomplete": "Hãy đặt tên và nhập địa chỉ hoặc lệnh cho máy chủ",
+        "valuesAgain": "Hãy nhập lại các giá trị cho địa chỉ hoặc lệnh mới"
     },
     "paid": {
         "openInAddons": "Mở Tiện ích bổ sung",

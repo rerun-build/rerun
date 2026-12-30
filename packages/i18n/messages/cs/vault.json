@@ -189,7 +189,8 @@
         "save": "Uložit",
         "cancel": "Zrušit",
         "unchanged": "Beze změny",
-        "incomplete": "Dej serveru název a adresu nebo příkaz"
+        "incomplete": "Dej serveru název a adresu nebo příkaz",
+        "valuesAgain": "Zadej hodnoty znovu pro novou adresu nebo příkaz"
     },
     "paid": {
         "openInAddons": "Spravovat v Doplňcích",

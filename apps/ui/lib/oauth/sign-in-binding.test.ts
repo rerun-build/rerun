@@ -34,7 +34,7 @@ vi.mock('@/lib/engine/vault-client', () => ({
     patchVaultItem: async () => undefined,
     putVaultToken: async (_conn: unknown, itemId: string, serverName: string, token: { accessToken: string }) => void engine.writes.push({ to: `vault:${itemId}`, serverName, accessToken: token.accessToken }),
 }))
-vi.mock('@/lib/vault/tokens', () => ({ putConnectorToken: async (_conn: unknown, engineAgentId: string, serverName: string, token: { accessToken: string }) => void engine.writes.push({ to: engineAgentId, serverName, accessToken: token.accessToken }) }))
+vi.mock('@/lib/vault/tokens', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/vault/tokens')>()), putConnectorToken: async (_conn: unknown, engineAgentId: string, serverName: string, token: { accessToken: string }) => void engine.writes.push({ to: engineAgentId, serverName, accessToken: token.accessToken }) }))
 vi.mock('@/lib/webhooks/hub-events', () => ({ emitConnectionEvent: async () => undefined }))
 vi.mock('@/lib/mcp-oauth', async importOriginal => ({
     ...(await importOriginal<typeof import('@/lib/mcp-oauth')>()),

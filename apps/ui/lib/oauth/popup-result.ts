@@ -1,5 +1,6 @@
 import { randomBytes } from 'node:crypto'
-import type { ActionRefusal } from '@/lib/i18n/action-error'
+import { ApiError } from '@/lib/api-error'
+import { refusal, refusalOf, type ActionRefusal } from '@/lib/i18n/action-error'
 import { SIGN_IN_OUTCOME_KEY, signInSettledPath, type SettledSignIn } from '@/lib/oauth/sign-in-window'
 import { THEME_COOKIE } from '@rerun/ui/theme'
 import { getTranslations } from 'next-intl/server'
@@ -44,6 +45,12 @@ export function oauthPopupResponse({ channel, message, outcome }: OAuthPopupResu
             'Cache-Control': 'no-store',
         },
     })
+}
+
+// What stopped a sign-in, with the code its window translates, also when a service shared with the
+// JSON routes threw it with a status.
+export function signInRefusalOf(err: unknown): ActionRefusal {
+    return err instanceof ApiError && err.code ? refusal(err.code, err.params) : refusalOf(err, 'authorizationFailed')
 }
 
 // How a failed sign-in reads in its window, in the reader's language.

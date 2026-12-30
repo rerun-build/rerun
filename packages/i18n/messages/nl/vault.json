@@ -189,7 +189,8 @@
         "save": "Opslaan",
         "cancel": "Annuleren",
         "unchanged": "Ongewijzigd",
-        "incomplete": "Geef de server een naam en een adres of commando"
+        "incomplete": "Geef de server een naam en een adres of commando",
+        "valuesAgain": "Voer de waarden opnieuw in voor het nieuwe adres of commando"
     },
     "paid": {
         "openInAddons": "Beheren in Add-ons",

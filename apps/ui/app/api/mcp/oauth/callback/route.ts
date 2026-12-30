@@ -1,7 +1,7 @@
 import { resolveAgentTarget } from '@/app/api/_services/chat.service'
 import { appConnectNeed } from '@/app/api/_auth/permissions'
-import { putConnectorToken } from '@/lib/vault/tokens'
-import { failedSignIn, oauthPopupResponse } from '@/lib/oauth/popup-result'
+import { putConnectorToken, putSignInToken } from '@/lib/vault/tokens'
+import { failedSignIn, oauthPopupResponse, signInRefusalOf } from '@/lib/oauth/popup-result'
 import { OAUTH_COOKIE_PATH, OAUTH_COOKIE_PREFIX, type ExchangedToken, type OAuthContext, decodeContext, engineRefreshFields, exchangeCode, oauthResource } from '@/lib/mcp-oauth'
 import type { McpTokenBundle } from '@/lib/engine/client'
 import { appReturnUrl } from '@/lib/oauth/app-return'
@@ -11,8 +11,8 @@ import { parkForHost, parkSignIn } from '@/lib/oauth/pending-grant'
 import { requireAgentWorkspaceId, workspaceActor } from '@/app/api/_auth/access'
 import { vaultSignInContext } from '@/app/api/_services/vault-sign-in.service'
 import { vaultContext } from '@/app/api/_services/vault.service'
-import { getVaultItem, getVaultOAuthClient, patchVaultItem, putVaultToken } from '@/lib/engine/vault-client'
-import { refusal, refusalOf, type ActionRefusal } from '@/lib/i18n/action-error'
+import { getVaultItem, getVaultOAuthClient, patchVaultItem } from '@/lib/engine/vault-client'
+import { refusal, type ActionRefusal } from '@/lib/i18n/action-error'
 import { cookies } from 'next/headers'
 import { NextResponse } from 'next/server'
 
@@ -137,8 +137,8 @@ export async function GET(req: Request) {
                 return finish({ ok: true, claim: await parkSignIn(vaultGrant, { kind: 'mcp', serverName: ctx.serverName, mcpUrl: ctx.mcpUrl, token: tokenBundle(ctx, await exchange(ctx, code)) }) })
             }
             const vaultCtx = await vaultSignInContext(ctx.vault.workspaceId)
-            const token = await exchange(ctx, code)
-            await putVaultToken(vaultCtx.conn, ctx.vault.itemId, ctx.serverName, { ...tokenBundle(ctx, token), ...engineRefreshFields({ ...ctx, refreshToken: token.refreshToken }) })
+            const token = tokenBundle(ctx, await exchange(ctx, code))
+            await putSignInToken(vaultCtx.conn, await getVaultItem(vaultCtx.conn, ctx.vault.itemId), { serverName: ctx.serverName, mcpUrl: ctx.mcpUrl, token })
             return finish({ ok: true })
         }
         const grant = callbackGrant(ctx)
@@ -148,9 +148,9 @@ export async function GET(req: Request) {
         const { conn, engineAgentId } = await resolveAgentTarget(ctx.agentId, appConnectNeed(actor), actor)
         const bundle = tokenBundle(ctx, await exchange(ctx, code))
         if (grant) return finish({ ok: true, claim: await parkSignIn(grant, { kind: 'mcp', serverName: ctx.serverName, mcpUrl: ctx.mcpUrl, token: bundle }) })
-        await putConnectorToken(conn, engineAgentId, ctx.serverName, { ...bundle, ...engineRefreshFields({ ...ctx, refreshToken: bundle.refreshToken }) })
+        await putConnectorToken(conn, engineAgentId, ctx.serverName, { ...bundle, ...engineRefreshFields({ ...ctx, refreshToken: bundle.refreshToken }) }, ctx.mcpUrl)
         return finish({ ok: true })
     } catch (err) {
-        return finish({ ok: false, ...refusalOf(err, 'authorizationFailed') })
+        return finish({ ok: false, ...signInRefusalOf(err) })
     }
 }

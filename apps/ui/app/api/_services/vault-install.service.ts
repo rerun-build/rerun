@@ -1,7 +1,7 @@
 import 'server-only'
 
 import { paidAppFlags } from '@rerun/cloud/apps.server'
-import { bestEffort, FOREMAN_AGENT_ID, mcpPlaceholderNames, trimEndMatching, type AddVaultApiInputView, type SecretVaultTarget, type VaultApiAuth, type VaultItemSummary, VAULT_ENTRY_NAME_MAX } from '@rerun/contracts'
+import { bestEffort, FOREMAN_AGENT_ID, MCP_PLACEHOLDER, mcpPlaceholderNames, trimEndMatching, type AddVaultApiInputView, type SecretVaultTarget, type VaultApiAuth, type VaultItemSummary, VAULT_ENTRY_NAME_MAX } from '@rerun/contracts'
 
 import { AccessDeniedError, signerIdOf, type Actor } from '@/app/api/_auth/access'
 import { assertPermissionOnAgent } from '@/app/api/_auth/permissions'
@@ -21,6 +21,7 @@ import type { AuthMethodSummary } from '@/lib/services/types'
 import type { AddVaultMcpInput, EditVaultMcpInput, VaultAddResult, VaultCatalogApp } from '@/lib/vault/types'
 import { emptyVaultEntry } from '@/lib/vault/empty-entry'
 import { VAULT_METHOD_KINDS, compileIntoVault } from '@/lib/vault/install'
+import { sameMcpHost } from '@/lib/vault/mcp-target'
 import { vaultServerName } from '@/lib/vault/server-name'
 import { assertCanAdd, assertCanChangeItem, assertManagesCoworker, readItem, recordVaultAdded, requireManageShared, rethrowConflict, vaultContext } from './vault.service'
 import { catalogRows, type CatalogRow } from './catalog-rows.service'
@@ -490,12 +491,17 @@ function freeVariable(base: string, taken: Set<string>): string {
     for (let n = 2; ; n++) if (!taken.has(`${base}_${n}`)) return `${base}_${n}`
 }
 
+// As written: `${file:VAR}` is another reading of VAR than `${VAR}`.
+const placeholdersOf = (value = ''): string[] => value.match(MCP_PLACEHOLDER) ?? []
+
 const sameRecord = (a: Record<string, string>, b: Record<string, string>) => JSON.stringify(Object.entries(a).sort()) === JSON.stringify(Object.entries(b).sort())
 
 // The custom MCP server of an entry changed in place: its coworkers stay, and so does its server name,
 // so their tools keep theirs. A value left empty keeps the one stored, a new one goes to a variable of
-// its own until the change holds. A new address never gets the old sign-in's token, and a change the
-// test turns away gives the entry back as it was, signed out if that token is gone.
+// its own until the change holds. What the entry holds was typed for its host: at another one, every
+// value is typed again, and an address reads no stored variable it did not already read. A new address
+// never gets the old sign-in's token, and a change the test turns away gives the entry back as it was,
+// signed out if that token is gone.
 export async function editVaultMcp(itemId: string, input: EditVaultMcpInput, actor?: Actor): Promise<{ item: VaultItemSummary; test: ConnectionTest | null }> {
     const ctx = await vaultContext(actor)
     const current = await readItem(ctx, itemId)
@@ -509,8 +515,12 @@ export async function editVaultMcp(itemId: string, input: EditVaultMcpInput, act
     const command = input.command?.trim()
     if (!url === !command) throw new AccessDeniedError('vaultMcpTarget')
     if (url) refuseMaskedKey(name, (input.headers ?? []).map(pair => pair.value))
+    const args = input.args ?? []
+    const moved = !sameMcpHost(url, server.url)
+    const namesStored = (value: string) => mcpPlaceholderNames(value).some(variable => current.envKeys.includes(variable))
+    if (moved ? [url ?? '', command ?? '', ...args].some(namesStored) : placeholdersOf(url).some(ref => namesStored(ref) && !placeholdersOf(server.url).includes(ref))) throw new AccessDeniedError('vaultHeaderValueMissing')
 
-    const taken = new Set(current.envKeys)
+    const taken = new Set([...current.envKeys, ...mcpPlaceholderNames(url ?? '')])
     const written: Record<string, string> = {}
     const toRefs = (pairs: Array<{ name: string; value: string }> = [], stored: Record<string, string>) => {
         const refs: Record<string, string> = {}
@@ -518,7 +528,9 @@ export async function editVaultMcp(itemId: string, input: EditVaultMcpInput, act
             const key = pair.name.trim()
             if (!key) continue
             if (!pair.value) {
-                if (stored[key] !== undefined) refs[key] = stored[key]
+                if (stored[key] === undefined) continue
+                if (moved) throw new AccessDeniedError('vaultHeaderValueMissing')
+                refs[key] = stored[key]
                 continue
             }
             const variable = freeVariable(entryVariable(server.name, key), taken)
@@ -530,7 +542,6 @@ export async function editVaultMcp(itemId: string, input: EditVaultMcpInput, act
     }
     const headers = toRefs(input.headers, server.headers)
     const env = toRefs(input.env, server.env)
-    const args = input.args ?? []
     const runsOn = url ? undefined : input.runsOn === undefined ? server.runsOn : (input.runsOn ?? undefined)
     const sameTarget = url ? url === server.url : command === server.command && JSON.stringify(args) === JSON.stringify(server.args) && runsOn === server.runsOn
     const transport = input.transport ?? (url === server.url ? server.transport : undefined)
@@ -543,9 +554,12 @@ export async function editVaultMcp(itemId: string, input: EditVaultMcpInput, act
     const signInFirst = signInUrl && !keepsToken ? await asksForSignIn(signInUrl) : false
     const dropsToken = !keepsToken && current.tokens.includes(server.name)
     if (dropsToken) await deleteVaultToken(ctx.conn, itemId, server.name)
-    if (Object.keys(written).length > 0) await updateVaultItemEnv(ctx.conn, itemId, { set: written })
-    // The person's own OAuth app stays with the entry: the edit form does not show it.
-    const oauth = signInUrl ? (keepsToken ? current.oauth : { serverName: server.name, url: signInUrl, ...(current.oauth?.client ? { client: current.oauth.client } : {}) }) : null
+    // A command starts with every variable of its entry: those of the address go before it is written,
+    // even if the box then refuses it and they have to be typed again.
+    const former = moved && !url ? current.envKeys : []
+    if (Object.keys(written).length > 0 || former.length > 0) await updateVaultItemEnv(ctx.conn, itemId, { set: written, ...(former.length > 0 ? { remove: former } : {}) })
+    // The person's own OAuth app stays with the entry on its host: the edit form does not show it.
+    const oauth = signInUrl ? (keepsToken ? current.oauth : { serverName: server.name, url: signInUrl, ...(current.oauth?.client && !moved ? { client: current.oauth.client } : {}) }) : null
     const status = keepsToken ? current.status : signInFirst ? 'needs_auth' : 'active'
     // The entry as it was, its last verdict included: the patch to `active` cleared it. A token
     // already forgot leaves it signed out, lost from the moment the box recorded.
@@ -573,7 +587,7 @@ export async function editVaultMcp(itemId: string, input: EditVaultMcpInput, act
     const stillUsed = new Set(referencedVariables({ url, headers, env }))
     // The secret of the person's own OAuth app goes with the sign-in it was for.
     const ownClientSecret = oauth ? undefined : current.oauth?.client?.secretVar
-    const unused = [...referencedVariables(server).filter(variable => !stillUsed.has(variable)), ...(ownClientSecret ? [ownClientSecret] : [])]
+    const unused = moved ? (url ? current.envKeys : []) : [...referencedVariables(server).filter(variable => !stillUsed.has(variable)), ...(ownClientSecret ? [ownClientSecret] : [])]
     if (unused.length > 0) await updateVaultItemEnv(ctx.conn, itemId, { remove: unused })
     return { item: edited, test }
 }

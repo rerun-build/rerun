@@ -8,11 +8,13 @@ import { editVaultMcpAction } from '@/app/api/_actions/vault.actions'
 import { Group } from '@/components/connections/AiProvidersPanel'
 import { CONNECTION_REVEAL_MS } from '@/components/services/ConnectionTestSteps'
 import { Button } from '@/components/ui/button'
+import type { Pair } from '@/components/ui/pair-rows'
 import { PANEL_CARD } from '@/components/ui/panel-row'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useErrorText } from '@/hooks/useErrorText'
 import { PencilIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
+import { sameMcpHost } from '@/lib/vault/mcp-target'
 import { EMPTY_HEADER, useVaultMcpTest, VaultMcpFields, whereOf, type VaultMcpForm } from './VaultMcpFields'
 
 type EntryServer = VaultEntryView['mcpServers'][number]
@@ -21,9 +23,9 @@ const targetTextOf = (server: EntryServer) => server.url ?? [server.command, ...
 
 // The stored values are never shown again: each line keeps its name, locked since the value stored
 // under it would not follow a new one, and its value stays as it is unless something is typed over it.
-function formOfEntry(server: EntryServer, name: string, unchanged: string): VaultMcpForm {
+function formOfEntry(server: EntryServer, name: string): VaultMcpForm {
     const target = targetTextOf(server)
-    const kept = (record: Record<string, string>) => Object.keys(record).map(key => ({ name: key, value: '', nameLocked: true, valuePlaceholder: unchanged }))
+    const kept = (record: Record<string, string>) => Object.keys(record).map(key => ({ name: key, value: '', nameLocked: true }))
     const headers = kept(server.headers)
     return {
         name,
@@ -39,7 +41,7 @@ function VaultEditMcp({ entry, server, onDone, onCancel }: { entry: VaultEntryVi
     const t = useTranslations('vault.editMcp')
     const tTest = useTranslations('services.connectionTest')
     const errorText = useErrorText()
-    const [form, setForm] = useState(() => formOfEntry(server, entry.name, t('unchanged')))
+    const [form, setForm] = useState(() => formOfEntry(server, entry.name))
     const check = useVaultMcpTest()
     const update = (patch: Partial<VaultMcpForm>) => {
         check.clearVerdict()
@@ -51,6 +53,12 @@ function VaultEditMcp({ entry, server, onDone, onCancel }: { entry: VaultEntryVi
         const target = whereOf(form)
         return 'url' in target && target.url === server.url && !server.transport ? { url: target.url } : target
     })()
+
+    // The values stored were typed for the host of the entry: another one asks for them again.
+    const moved = !sameMcpHost('url' in where ? where.url : undefined, server.url)
+    const shown = (pairs: Pair[]) => pairs.map(pair => ({ ...pair, valuePlaceholder: pair.nameLocked && !moved ? t('unchanged') : undefined }))
+    const awaitsValues = moved && [...form.headers, ...form.env].some(pair => pair.nameLocked && !pair.value)
+    const blocked = !ready ? t('incomplete') : awaitsValues ? t('valuesAgain') : undefined
 
     const save = async () => {
         const input = { name: form.name.trim(), ...where, headers: form.headers, env: form.env, ...('command' in where ? { runsOn: form.runsOn ?? null } : {}) }
@@ -70,7 +78,7 @@ function VaultEditMcp({ entry, server, onDone, onCancel }: { entry: VaultEntryVi
 
     return (
         <div className="space-y-4">
-            <VaultMcpFields form={form} headers={form.headers} env={form.env} check={check} onName={name => setForm(current => ({ ...current, name }))} onTarget={target => update({ target })} onSecrets={update} onRunsOn={runsOn => update({ runsOn })} editableRows />
+            <VaultMcpFields form={form} headers={shown(form.headers)} env={shown(form.env)} check={check} onName={name => setForm(current => ({ ...current, name }))} onTarget={target => update({ target })} onSecrets={update} onRunsOn={runsOn => update({ runsOn })} editableRows />
             {check.outage ? (
                 <div className="flex justify-end">
                     <Button size="sm" onClick={() => void onDone()}>
@@ -83,8 +91,8 @@ function VaultEditMcp({ entry, server, onDone, onCancel }: { entry: VaultEntryVi
                         <Button size="sm" variant="ghost" disabled={check.pending} onClick={onCancel}>
                             {t('cancel')}
                         </Button>
-                        <TooltipDisabledReason reason={ready ? undefined : t('incomplete')}>
-                            <Button size="sm" loading={check.pending && !check.test} disabled={!ready || check.pending} onClick={() => void save()}>
+                        <TooltipDisabledReason reason={blocked}>
+                            <Button size="sm" loading={check.pending && !check.test} disabled={!!blocked || check.pending} onClick={() => void save()}>
                                 {t('save')}
                             </Button>
                         </TooltipDisabledReason>

@@ -189,7 +189,8 @@
         "save": "Salva",
         "cancel": "Annulla",
         "unchanged": "Invariato",
-        "incomplete": "Dai al server un nome e un indirizzo o un comando"
+        "incomplete": "Dai al server un nome e un indirizzo o un comando",
+        "valuesAgain": "Inserisci di nuovo i valori per il nuovo indirizzo o comando"
     },
     "paid": {
         "openInAddons": "Gestisci negli Add-on",

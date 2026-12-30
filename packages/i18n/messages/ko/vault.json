@@ -189,7 +189,8 @@
         "save": "저장",
         "cancel": "취소",
         "unchanged": "변경 없음",
-        "incomplete": "서버에 이름과 주소 또는 명령을 지정하세요"
+        "incomplete": "서버에 이름과 주소 또는 명령을 지정하세요",
+        "valuesAgain": "새 주소 또는 명령에 맞게 값을 다시 입력하세요"
     },
     "paid": {
         "openInAddons": "애드온에서 관리",

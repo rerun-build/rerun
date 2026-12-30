@@ -3,10 +3,11 @@ import 'server-only'
 import { type VaultItemSummary, type VaultSkill, vaultAccountLabel, engineSlug } from '@rerun/contracts'
 
 import type { EngineConnection } from '@/lib/engine/types'
-import { attachVaultItem, createVaultItem, getVaultItem, patchVaultItem, updateVaultItemEnv } from '@/lib/engine/vault-client'
+import { attachVaultItem, createVaultItem, deleteVaultToken, getVaultItem, patchVaultItem, updateVaultItemEnv } from '@/lib/engine/vault-client'
 import { type AccountRef, type CompileResult, compileServiceParts } from '@/lib/services/compiler'
 import type { ServiceInstanceTarget } from '@/lib/services/instances'
 import { type ServiceManifest, type ServiceSkill, getMethod, skillQuotesAccount } from '@/lib/services/manifest'
+import { sameMcpHost } from '@/lib/vault/mcp-target'
 
 // What `${agent.id}` becomes in a Vault item: the engine resolves it to whichever coworker calls.
 export const VAULT_AGENT_REF = '${RERUN_AGENT_ID}'
@@ -47,6 +48,17 @@ function askedOn(item: Pick<VaultItemSummary, 'askBeforeWriting' | 'mcpServers'>
     if (item.askBeforeWriting !== undefined) return item.askBeforeWriting
     const servers = item.mcpServers ?? []
     return servers.some(server => server.askBeforeWriting !== undefined) ? servers.some(server => server.askBeforeWriting === true) : undefined
+}
+
+type ServerTarget = Pick<VaultItemSummary['mcpServers'][number], 'name' | 'url'>
+
+// Whether a server of the app now reaches another host than the one it had.
+function reachesAnotherHost(servers: ServerTarget[], former: ServerTarget[]): boolean {
+    if (former.length === 0) return false
+    return servers.some(server => {
+        const namesakes = former.filter(({ name }) => name === server.name)
+        return !(namesakes.length > 0 ? namesakes : former).some(({ url }) => sameMcpHost(url, server.url))
+    })
 }
 
 export type VaultInstall = {
@@ -91,9 +103,11 @@ export async function compileIntoVault(install: VaultInstall): Promise<CompileRe
     let item: VaultItemSummary
     if (itemId && current) {
         // A recompile only adds or replaces values: a secret left blank in the form keeps the one held.
-        // Another sign-in method is another set of variables, and the old ones go.
-        const stale = current.authMethodId !== compiled.authMethodId ? current.envKeys.filter(key => !(key in compiled.env)) : []
+        // Another sign-in method is another set of variables, another host asks for its own: the old ones go.
+        const renewed = current.authMethodId !== compiled.authMethodId || reachesAnotherHost(compiled.servers, current.mcpServers ?? [])
+        const stale = renewed ? current.envKeys.filter(key => !(key in compiled.env)) : []
         if (Object.keys(compiled.env).length > 0 || stale.length > 0) await updateVaultItemEnv(conn, itemId, { set: compiled.env, remove: stale })
+        if (current.oauth && current.oauth.url !== compiled.oauth?.url && current.tokens.includes(current.oauth.serverName)) await deleteVaultToken(conn, itemId, current.oauth.serverName)
         item = await patchVaultItem(conn, itemId, { ...fields, ...targets })
         if (engineAgentId && !item.sharedWithAll && !item.agentIds.includes(engineAgentId)) item = await attachVaultItem(conn, itemId, engineAgentId)
     } else {

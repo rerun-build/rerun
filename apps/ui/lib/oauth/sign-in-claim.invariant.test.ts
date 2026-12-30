@@ -43,6 +43,22 @@ describe('a parked sign-in', () => {
     })
 })
 
+describe('a Vault entry', () => {
+    // A token is written where its address is checked, or where a managed provider sets that address.
+    it('takes the token of a sign-in only through the module that checks its address', () => {
+        expect(filesMatching(/\bputVaultToken\(/)).toEqual(['app/api/_services/vault-sign-in.service.ts', 'lib/engine/vault-client.ts', 'lib/vault/tokens.ts'])
+        expect(sourceOf('app/api/_services/vault-sign-in.service.ts')).toMatch(/\bputVaultToken\([^\n]*\bmanagedTokenBundle\(/)
+    })
+
+    it('changes the servers of an entry only where their host is compared, or never changes it', () => {
+        const writers = filesMatching(/\bpatchVaultItem\(/).filter(path => /\bmcpServers\b/.test(sourceOf(path)))
+        const compareHosts = ['app/api/_services/vault-install.service.ts', 'lib/vault/install.ts']
+        const keepHosts = ['app/api/_services/services.service.ts', 'app/api/_services/vault.service.ts', 'lib/services/registry.ts', 'lib/vault/empty-entry.ts']
+        expect(writers).toEqual([...compareHosts, ...keepHosts].sort())
+        for (const path of compareHosts) expect(sourceOf(path)).toMatch(/\bsameMcpHost\(/)
+    })
+})
+
 describe('a Composio tool', () => {
     it('is executed only through the client that names the acting account', () => {
         expect(filesMatching(/\/tools\/execute\//)).toEqual(['lib/composio/client.ts'])

@@ -189,7 +189,8 @@
         "save": "Simpan",
         "cancel": "Batal",
         "unchanged": "Tidak berubah",
-        "incomplete": "Berikan pelayan nama dan alamat atau arahan"
+        "incomplete": "Berikan pelayan nama dan alamat atau arahan",
+        "valuesAgain": "Masukkan semula nilai untuk alamat atau arahan baharu"
     },
     "paid": {
         "openInAddons": "Urus dalam Tambahan",

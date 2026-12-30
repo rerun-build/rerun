@@ -189,7 +189,8 @@
         "save": "Speichern",
         "cancel": "Abbrechen",
         "unchanged": "Unverändert",
-        "incomplete": "Gib dem Server einen Namen und eine Adresse oder einen Befehl"
+        "incomplete": "Gib dem Server einen Namen und eine Adresse oder einen Befehl",
+        "valuesAgain": "Gib die Werte für die neue Adresse oder den neuen Befehl erneut ein"
     },
     "paid": {
         "openInAddons": "In Add-ons verwalten",

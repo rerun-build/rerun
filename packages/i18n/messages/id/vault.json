@@ -189,7 +189,8 @@
         "save": "Simpan",
         "cancel": "Batal",
         "unchanged": "Tidak berubah",
-        "incomplete": "Beri server nama dan alamat atau perintah"
+        "incomplete": "Beri server nama dan alamat atau perintah",
+        "valuesAgain": "Masukkan lagi nilainya untuk alamat atau perintah baru"
     },
     "paid": {
         "openInAddons": "Kelola di Add-on",

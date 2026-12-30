@@ -4,10 +4,9 @@ import { assertCanAdd, markVaultEntryAuthorized, readItem, vaultContext } from '
 import { connectVaultComposio, connectVaultManaged, discardVaultComposioAccount } from '@/app/api/_services/vault-sign-in.service'
 import { requestingDesktop, vaultConnectUrl } from '@/app/api/v1/_lib/service-view'
 import { ApiError } from '@/lib/api-error'
-import { putVaultToken } from '@/lib/engine/vault-client'
 import { AppError, refusal } from '@/lib/i18n/action-error'
-import { engineRefreshFields } from '@/lib/mcp-oauth'
 import { appReturnBase } from '@/lib/oauth/app-return'
+import { putSignInToken } from '@/lib/vault/tokens'
 import type { ConnectTarget } from '@rerun/contracts'
 
 // A Vault entry signed in from an app (the desktop's, the phone's) through the system browser, which
@@ -51,7 +50,7 @@ export async function claimVaultSignIn(itemId: string, claim: string, { actor, a
         await connectVaultManaged(ctx, item.id, parked.provider, parked.token, parked.email)
         return
     }
-    if (parked.kind !== 'mcp' || !item.oauth || parked.serverName !== item.oauth.serverName || parked.mcpUrl !== item.oauth.url) throw new ApiError(409, refusal('signInForAnotherServer'))
-    await putVaultToken(conn, item.id, parked.serverName, { ...parked.token, ...engineRefreshFields({ ...parked.token, mcpUrl: item.oauth.url }) })
+    if (parked.kind !== 'mcp') throw new ApiError(409, refusal('signInForAnotherServer'))
+    await putSignInToken(conn, item, parked)
     if (activate) await markVaultEntryAuthorized(item.id, member)
 }

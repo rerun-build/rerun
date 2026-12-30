@@ -2,9 +2,12 @@ import 'server-only'
 
 import type { VaultItemSummary } from '@rerun/contracts'
 
+import { ApiError } from '@/lib/api-error'
 import { deleteMcpToken, putMcpToken, supportsVault, type McpTokenBundle } from '@/lib/engine/client'
 import type { EngineConnection } from '@/lib/engine/types'
 import { deleteVaultToken, listVaultItems, putVaultToken } from '@/lib/engine/vault-client'
+import { refusal } from '@/lib/i18n/action-error'
+import { engineRefreshFields } from '@/lib/mcp-oauth'
 
 function holdsServer(item: VaultItemSummary, serverName: string): boolean {
     return item.mcpServers.some(server => server.name === serverName) || [item.oauth?.serverName, item.managed?.serverName].includes(serverName)
@@ -19,10 +22,23 @@ async function vaultItemHoldingServer(conn: EngineConnection, engineAgentId: str
     return items.find(item => holdsServer(item, serverName)) ?? null
 }
 
-export async function putConnectorToken(conn: EngineConnection, engineAgentId: string, serverName: string, token: McpTokenBundle): Promise<void> {
+const signInForAnotherServer = () => new ApiError(409, refusal('signInForAnotherServer'))
+
+// The token of an MCP sign-in lands on the entry it was started for, if the entry still signs in at
+// the server and the address it was made at.
+export async function putSignInToken(conn: EngineConnection, item: Pick<VaultItemSummary, 'id' | 'oauth'>, signIn: { serverName: string; mcpUrl?: string; token: McpTokenBundle }): Promise<void> {
+    const { serverName, mcpUrl, token } = signIn
+    if (!item.oauth || serverName !== item.oauth.serverName || mcpUrl !== item.oauth.url) throw signInForAnotherServer()
+    await putVaultToken(conn, item.id, serverName, { ...token, ...engineRefreshFields({ ...token, mcpUrl }) })
+}
+
+// `mcpUrl` is the address an MCP sign-in was made at. A managed one has none: its provider sets it.
+export async function putConnectorToken(conn: EngineConnection, engineAgentId: string, serverName: string, token: McpTokenBundle, mcpUrl?: string): Promise<void> {
     const item = await vaultItemHoldingServer(conn, engineAgentId, serverName)
-    if (item) await putVaultToken(conn, item.id, serverName, token)
-    else await putMcpToken(conn, engineAgentId, serverName, token)
+    if (!item) return putMcpToken(conn, engineAgentId, serverName, token)
+    const address = item.oauth?.serverName === serverName ? item.oauth.url : item.mcpServers.find(server => server.name === serverName)?.url
+    if (mcpUrl && address && mcpUrl !== address) throw signInForAnotherServer()
+    await putVaultToken(conn, item.id, serverName, token)
 }
 
 export async function deleteConnectorToken(conn: EngineConnection, engineAgentId: string, serverName: string): Promise<void> {

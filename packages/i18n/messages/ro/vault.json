@@ -189,7 +189,8 @@
         "save": "Salvați",
         "cancel": "Anulați",
         "unchanged": "Neschimbată",
-        "incomplete": "Dați serverului un nume și o adresă sau o comandă"
+        "incomplete": "Dați serverului un nume și o adresă sau o comandă",
+        "valuesAgain": "Introduceți din nou valorile pentru noua adresă sau comandă"
     },
     "paid": {
         "openInAddons": "Gestionați în Suplimente",

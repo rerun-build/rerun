@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
+import { ApiError } from '@/lib/api-error'
+import { AppError, refusal } from '@/lib/i18n/action-error'
 import { connected, refused } from '@/test/sign-in-page'
-import { oauthPopupResponse, scriptSafeJson } from './popup-result'
+import { oauthPopupResponse, scriptSafeJson, signInRefusalOf } from './popup-result'
 
 describe('scriptSafeJson', () => {
     it('cannot close the script block it is printed into', () => {
@@ -9,6 +11,15 @@ describe('scriptSafeJson', () => {
         expect(json).not.toContain('>')
         expect(json).not.toContain('\u2028')
         expect(JSON.parse(json)).toEqual({ error: '</script><script>alert(1)</script>\u2028' })
+    })
+})
+
+describe('signInRefusalOf', () => {
+    it('keeps the code of a refusal, thrown with a status or not', () => {
+        const expected = refusal('signInForAnotherServer')
+        expect(signInRefusalOf(new AppError('signInForAnotherServer'))).toEqual(expected)
+        expect(signInRefusalOf(new ApiError(409, expected))).toEqual(expected)
+        expect(signInRefusalOf(new ApiError(409, 'Try later'))).toMatchObject({ error: 'Try later', code: undefined })
     })
 })
 

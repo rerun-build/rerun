@@ -9,13 +9,16 @@ const namedIn = (text: string, name: string): boolean => new RegExp(`(?<![A-Za-z
 // them to the request it sends that server's host, and nothing of the coworker ever reads them. One a
 // command, a file or a skill of the item also reads stays a variable of the shell. An app of the
 // catalog keeps its keys in the shell: its skills may call its API with them. The credentials of an API
-// go only to that API, added by `api_request`.
-export function transportOnlyVariables(item: Pick<LoadedVaultItem, 'config'>): Set<string> {
+// go only to that API, added by `api_request`. In an entry without a command, a variable nothing names
+// any more is the key of a line just edited, kept until the new one passed its test: it stays out too.
+export function transportOnlyVariables(item: Pick<LoadedVaultItem, 'config' | 'env'>): Set<string> {
     if (item.config.api) return new Set(vaultApiVariables(item.config.api.auth))
     if (item.config.kind !== 'mcp') return new Set()
-    const sentToHost = new Set<string>()
+    const { mcpServers } = item.config
+    const remoteOnly = mcpServers.length > 0 && mcpServers.every(server => !server.command)
+    const sentToHost = new Set<string>(remoteOnly ? Object.keys(item.env) : [])
     const readElsewhere = new Set<string>()
-    for (const server of item.config.mcpServers) {
+    for (const server of mcpServers) {
         const transport = server.command ? [] : [server.url ?? '', ...Object.values(server.headers)]
         const elsewhere = server.command ? [server.command, ...server.args, ...Object.values(server.env), server.url ?? '', ...Object.values(server.headers)] : [...server.args, ...Object.values(server.env)]
         for (const value of transport) {

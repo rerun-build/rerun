@@ -93,7 +93,7 @@ describe('editVaultMcp', () => {
 
     it('keeps a header left empty, and puts a new value in a variable of its own until it holds', async () => {
         vi.mocked(getVaultItem).mockResolvedValue(WITH_KEY as never)
-        await editVaultMcp('docs', { name: 'Company docs', url: 'https://docs2.acme.test/mcp', headers: [{ name: 'Authorization', value: '' }] })
+        await editVaultMcp('docs', { name: 'Company docs', url: 'https://docs.acme.test/v2/mcp', headers: [{ name: 'Authorization', value: '' }] })
         expect(edited()).toMatchObject({ oauth: null, mcpServers: [{ headers: { Authorization: '${VAULT_COMPANY_DOCS_AUTHORIZATION}' } }] })
         expect(updateVaultItemEnv).not.toHaveBeenCalled()
 
@@ -145,7 +145,7 @@ describe('editVaultMcp', () => {
     it('keeps a variable a kept line still reads, whatever the way it is written', async () => {
         const shared = { ...WITH_KEY, mcpServers: [{ ...WITH_KEY.mcpServers[0], headers: { Authorization: 'Bearer ${VAULT_TOKEN}', 'X-Token': '${VAULT_TOKEN}' } }], envKeys: ['VAULT_TOKEN'] }
         vi.mocked(getVaultItem).mockResolvedValueOnce(shared as never)
-        await editVaultMcp('docs', { name: 'Company docs', url: 'https://docs2.acme.test/mcp', headers: [{ name: 'Authorization', value: '' }] })
+        await editVaultMcp('docs', { name: 'Company docs', url: 'https://docs.acme.test/v2/mcp', headers: [{ name: 'Authorization', value: '' }] })
         expect(edited()).toMatchObject({ mcpServers: [{ headers: { Authorization: 'Bearer ${VAULT_TOKEN}' } }] })
         expect(updateVaultItemEnv).not.toHaveBeenCalled()
     })
@@ -185,6 +185,98 @@ describe('editVaultMcp', () => {
         await editVaultMcp('louro', { name: 'louro', url: 'https://wrong.louro.test/mcp', headers: [{ name: 'Authorization', value: 'Bearer k' }] })
         expect(edited()).toMatchObject({ oauth: null })
         expect(updateVaultItemEnv).toHaveBeenLastCalledWith({}, 'louro', { remove: [secretVar] })
+    })
+
+    describe('a variable named by the address, on the same host', () => {
+        const KEY = 'VAULT_COMPANY_DOCS_AUTHORIZATION'
+
+        it.each([
+            ['its value', `https://docs.acme.test/mcp?key=\${${KEY}}`],
+            ['the path of its file', `https://docs.acme.test/mcp#\${file:${KEY}}`],
+        ])('asks for a stored value again: %s', async (_case, url) => {
+            vi.mocked(getVaultItem).mockResolvedValue(WITH_KEY as never)
+            await expect(editVaultMcp('docs', { name: 'Company docs', url, headers: [{ name: 'Authorization', value: '' }] })).rejects.toMatchObject({ code: 'vaultHeaderValueMissing' })
+            expect(patchVaultItem).not.toHaveBeenCalled()
+            expect(updateVaultItemEnv).not.toHaveBeenCalled()
+        })
+
+        it('keeps the one the address already read, written the same way', async () => {
+            const at = (path: string, ref: string) => `https://docs.acme.test${path}?api_key=${ref}`
+            const inAddress = { ...WITH_KEY, mcpServers: [{ ...WITH_KEY.mcpServers[0], url: at('/mcp', `\${${KEY}}`), headers: {} }] }
+            vi.mocked(getVaultItem).mockResolvedValue(inAddress as never)
+            await editVaultMcp('docs', { name: 'Company docs', url: at('/v2/mcp', `\${${KEY}}`) })
+            expect(edited()).toMatchObject({ mcpServers: [{ url: at('/v2/mcp', `\${${KEY}}`) }] })
+            expect(updateVaultItemEnv).not.toHaveBeenCalled()
+
+            await expect(editVaultMcp('docs', { name: 'Company docs', url: at('/v2/mcp', `\${file:${KEY}}`) })).rejects.toMatchObject({ code: 'vaultHeaderValueMissing' })
+        })
+
+        it('never writes a new value under a name the address already reads', async () => {
+            vi.mocked(getVaultItem).mockResolvedValue(WITH_KEY as never)
+            await editVaultMcp('docs', { name: 'Company docs', url: `https://docs.acme.test/mcp?key=\${${KEY}_2}`, headers: [{ name: 'Authorization', value: 'Bearer new' }] })
+            expect(updateVaultItemEnv).toHaveBeenNthCalledWith(1, {}, 'docs', { set: { [`${KEY}_3`]: 'Bearer new' } })
+        })
+    })
+
+    describe('at another host', () => {
+        const KEY = 'VAULT_COMPANY_DOCS_AUTHORIZATION'
+        const HEADER = { name: 'Authorization', value: '' }
+
+        it.each([
+            ['another host', { url: 'https://docs2.acme.test/mcp', headers: [HEADER] }],
+            ['another port', { url: 'https://docs.acme.test:8443/mcp', headers: [HEADER] }],
+            ['another scheme', { url: 'http://docs.acme.test/mcp', headers: [HEADER] }],
+            ['a host read from a variable', { url: 'https://${HOST}/mcp', headers: [HEADER] }],
+            ['a variable in front of the host', { url: 'https://${VAULT_COMPANY_DOCS_X_TEAM}@docs.acme.test/mcp', headers: [HEADER, { name: 'X-Team', value: '7' }] }],
+            ['a variable as the password of the address', { url: 'https://docs:${VAULT_COMPANY_DOCS_X_TEAM}@docs.acme.test/mcp', headers: [HEADER, { name: 'X-Team', value: '7' }] }],
+            ['a stored variable in the address', { url: `https://docs2.acme.test/mcp?key=\${${KEY}}`, headers: [] }],
+            ['a stored variable in a command', { command: 'npx', args: ['docs-mcp', `--key=\${${KEY}}`] }],
+        ])('asks for the values again: %s', async (_case, target) => {
+            vi.mocked(getVaultItem).mockResolvedValue(WITH_KEY as never)
+            await expect(editVaultMcp('docs', { name: 'Company docs', ...target })).rejects.toMatchObject({ code: 'vaultHeaderValueMissing' })
+            expect(patchVaultItem).not.toHaveBeenCalled()
+            expect(updateVaultItemEnv).not.toHaveBeenCalled()
+            expect(deleteVaultToken).not.toHaveBeenCalled()
+            expect(fetchPublic).not.toHaveBeenCalled()
+        })
+
+        it('never takes two addresses that are not http for the same host', async () => {
+            vi.mocked(getVaultItem).mockResolvedValue({ ...WITH_KEY, mcpServers: [{ ...WITH_KEY.mcpServers[0], url: 'docs://docs.acme.test/mcp' }] } as never)
+            await expect(editVaultMcp('docs', { name: 'Company docs', url: 'docs://docs2.acme.test/mcp', headers: [HEADER] })).rejects.toMatchObject({ code: 'vaultHeaderValueMissing' })
+            expect(patchVaultItem).not.toHaveBeenCalled()
+        })
+
+        it('takes a value typed again, and removes all it had', async () => {
+            vi.mocked(getVaultItem).mockResolvedValue({ ...WITH_KEY, envKeys: [KEY, 'VAULT_COMPANY_DOCS_OLD'] } as never)
+            await editVaultMcp('docs', { name: 'Company docs', url: 'https://docs2.acme.test/mcp', headers: [{ name: 'Authorization', value: 'Bearer new' }] })
+            expect(edited()).toMatchObject({ mcpServers: [{ url: 'https://docs2.acme.test/mcp', headers: { Authorization: `\${${KEY}_2}` } }] })
+            expect(updateVaultItemEnv).toHaveBeenLastCalledWith({}, 'docs', { remove: [KEY, 'VAULT_COMPANY_DOCS_OLD'] })
+        })
+
+        it('leaves no stored variable to a command that takes the place of an address', async () => {
+            vi.mocked(getVaultItem).mockResolvedValue({ ...WITH_KEY, envKeys: [KEY, 'VAULT_COMPANY_DOCS_OLD'] } as never)
+            await editVaultMcp('docs', { name: 'Company docs', command: 'npx', args: ['docs-mcp'], env: [{ name: 'DOCS_KEY', value: 'k' }] })
+            expect(edited()).toMatchObject({ mcpServers: [{ command: 'npx', env: { DOCS_KEY: '${VAULT_COMPANY_DOCS_DOCS_KEY}' } }] })
+            expect(updateVaultItemEnv).toHaveBeenCalledTimes(1)
+            expect(updateVaultItemEnv).toHaveBeenCalledWith({}, 'docs', { set: { VAULT_COMPANY_DOCS_DOCS_KEY: 'k' }, remove: [KEY, 'VAULT_COMPANY_DOCS_OLD'] })
+            expect(vi.mocked(updateVaultItemEnv).mock.invocationCallOrder[0]).toBeLessThan(vi.mocked(patchVaultItem).mock.invocationCallOrder[0])
+        })
+
+        it("leaves the person's own OAuth app with the host it was made for", async () => {
+            const secretVar = 'VAULT_LOURO_OAUTH_CLIENT_SECRET'
+            const client = { clientId: 'cid', tokenAuthMethod: 'client_secret_post', secretVar }
+            const own = { ...LOURO, oauth: { ...LOURO.oauth, client }, envKeys: [secretVar] }
+            vi.mocked(getVaultItem).mockResolvedValueOnce(own as never)
+            await editVaultMcp('louro', { name: 'louro', url: 'https://wrong.louro.test/v2/mcp' })
+            expect(edited()).toMatchObject({ oauth: { url: 'https://wrong.louro.test/v2/mcp', client } })
+            expect(updateVaultItemEnv).not.toHaveBeenCalled()
+
+            vi.mocked(patchVaultItem).mockClear()
+            vi.mocked(getVaultItem).mockResolvedValueOnce(own as never)
+            await editVaultMcp('louro', { name: 'louro', url: 'https://mcp.louro.test/mcp' })
+            expect(edited().oauth).toEqual({ serverName: 'louro', url: 'https://mcp.louro.test/mcp' })
+            expect(updateVaultItemEnv).toHaveBeenLastCalledWith({}, 'louro', { remove: [secretVar] })
+        })
     })
 
     it('edits only the server of a custom MCP entry', async () => {
