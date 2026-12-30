@@ -1,7 +1,7 @@
 import { rowFilterSchema } from '@rerun/contracts'
 import { z } from 'zod'
 
-import { readAgentTableRowsAction } from '@/app/api/_actions/agent.actions'
+import { readAgentTableRowsAction, recallMemoriesAction } from '@/app/api/_actions/agent.actions'
 import { listRowFilesAction, listTableViewsAction, readTableGroupsAction, readTableSourcesAction } from '@/app/api/_actions/data-views.actions'
 import { listFilesAction, readFileAction, readFileHeadAction } from '@/app/api/_actions/file.actions'
 import { listCatalogServicesAction, searchServicesAction } from '@/app/api/_actions/services.actions'
@@ -38,6 +38,7 @@ export const HUB_READS = {
     tableGroups: read(z.tuple([scope, table, groupsParams]), readTableGroupsAction),
     tableSources: read(z.tuple([scope, sourceRows]), readTableSourcesAction),
     rowFiles: read(z.tuple([scope, table, z.union([z.number(), z.string()])]), listRowFilesAction),
+    memoryRecall: read(z.tuple([agentId, z.string().min(1)]), (id, query) => recallMemoriesAction(id, query)),
     catalogPage: read(z.tuple([catalogPage]), listCatalogServicesAction),
     catalogSearch: read(z.tuple([agentId, z.string()]), (id, query) => searchServicesAction(id, query)),
 } satisfies Record<string, HubRead>

@@ -14,6 +14,9 @@ export const parentPath = (path: string) => path.split('/').filter(Boolean).slic
 
 export type SharedFilesTree = {
     entriesOf: (dir: string) => FileEntry[] | undefined
+    // What the last read of a folder threw. A folder already listed keeps its entries.
+    errorOf: (dir: string) => unknown
+    retry: (dir: string) => void
     expanded: ReadonlySet<string>
     toggle: (dir: string) => void
     expand: (dir: string) => void
@@ -26,18 +29,19 @@ export type SharedFilesTree = {
 // The folder view in the main panel reads the same listing, so a rename shows up in both at once.
 export function useSharedFilesTree(): SharedFilesTree {
     const [listings, setListings] = useState<Record<string, FileEntry[]>>({})
+    const [failures, setFailures] = useState<Record<string, unknown>>({})
     const [expanded, setExpanded] = useState<ReadonlySet<string>>(() => new Set())
     const requested = useRef(new Set<string>())
 
     const refresh = useCallback(async (dir: string) => {
         requested.current.add(dir)
-        let entries: FileEntry[] = []
+        setFailures(current => ({ ...current, [dir]: null }))
         try {
-            entries = (await (dir ? readFromHub('sharedFiles', dir) : readBootPart('sharedFiles'))).entries
-        } catch {
-            entries = []
+            const { entries } = await (dir ? readFromHub('sharedFiles', dir) : readBootPart('sharedFiles'))
+            setListings(current => ({ ...current, [dir]: sortFileEntries(entries) }))
+        } catch (err) {
+            setFailures(current => ({ ...current, [dir]: err }))
         }
-        setListings(current => ({ ...current, [dir]: sortFileEntries(entries) }))
     }, [])
 
     const load = useCallback(
@@ -76,6 +80,8 @@ export function useSharedFilesTree(): SharedFilesTree {
     )
 
     const entriesOf = useCallback((dir: string) => listings[dir], [listings])
+    const errorOf = useCallback((dir: string) => failures[dir], [failures])
+    const retry = useCallback((dir: string) => void refresh(dir), [refresh])
 
     const knownFiles = useMemo(
         () =>
@@ -85,5 +91,5 @@ export function useSharedFilesTree(): SharedFilesTree {
         [listings],
     )
 
-    return { entriesOf, expanded, toggle, expand, refresh, knownFiles }
+    return { entriesOf, errorOf, retry, expanded, toggle, expand, refresh, knownFiles }
 }

@@ -1,10 +1,11 @@
 'use client'
 
+import { bestEffort } from '@rerun/contracts'
 import { useState } from 'react'
 
-import { listTriggersAction } from '@/app/api/_actions/agent-routines.actions'
 import { CoworkerBellMenu } from '@/components/notifications/settings/CoworkerBellMenu'
 import { useNotificationPrefs } from '@/hooks/useNotificationPrefs'
+import { readBootPartFor } from '@/lib/boot/read-boot-part'
 import { useBoardStore } from '@/stores/board.store'
 import { useNotificationsStore } from '@/stores/notifications.store'
 
@@ -17,9 +18,10 @@ export function CoworkerNotificationBell({ agentId, name }: { agentId: string; n
 
     const countTriggers = (open: boolean) => {
         if (!open) return
-        listTriggersAction(agentId)
-            .then(triggers => setTriggerCount(triggers.length))
-            .catch(() => {})
+        bestEffort(
+            readBootPartFor('agentTriggers', agentId).then(triggers => setTriggerCount(triggers.length)),
+            'coworker triggers not counted',
+        )
     }
 
     return (

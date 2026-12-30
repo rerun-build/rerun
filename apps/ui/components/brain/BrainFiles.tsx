@@ -12,6 +12,7 @@ import { joinPath, parentPath, type SharedFilesTree } from '@/components/brain/u
 import { FileDetail } from '@/components/files/FileDetail'
 import { FileList } from '@/components/files/FileList'
 import { useSiblingFiles } from '@/components/files/useSiblingFiles'
+import { ReadError } from '@/components/ui/read-error'
 import { downloadFromUrl, sharedFileRawUrl, sharedFolderZipUrl } from '@/lib/files/raw-url'
 import type { UploadEntry } from '@/lib/files/upload'
 import { FileIcon, FolderIcon } from '@/lib/icons'
@@ -69,6 +70,8 @@ type FolderProps = FilingProps & { path: string; files: SharedFilesTree; onSelec
 export function BrainFolderView({ path, files, onSelect, onUpload, ...filingProps }: FolderProps) {
     const t = useTranslations('brain.files')
     const { expand, refresh } = files
+    const entries = files.entriesOf(path)
+    const readError = files.errorOf(path)
 
     useEffect(() => {
         if (path) expand(path)
@@ -96,16 +99,20 @@ export function BrainFolderView({ path, files, onSelect, onUpload, ...filingProp
         <div className="flex min-h-0 flex-1 flex-col">
             <BrainTopBar crumbs={folderCrumbs(path, t('root'), onSelect)} />
             {path && <FileFiling key={path} path={path} {...filingProps} />}
-            <FileList
-                title={path.split('/').filter(Boolean).pop() ?? t('root')}
-                entries={files.entriesOf(path)}
-                onOpen={entry => onSelect({ kind: entry.type === 'dir' ? 'folder' : 'file', path: joinPath(path, entry.name) })}
-                onRename={(name, next) => void rename(name, next)}
-                onDelete={name => void remove(name)}
-                onDownload={name => download(joinPath(path, name))}
-                onDownloadFolder={name => downloadFolder(joinPath(path, name))}
-                onUpload={entries => onUpload(entries, path)}
-            />
+            {!entries && readError ? (
+                <ReadError error={readError} onRetry={() => files.retry(path)} className="m-4 w-auto" />
+            ) : (
+                <FileList
+                    title={path.split('/').filter(Boolean).pop() ?? t('root')}
+                    entries={entries}
+                    onOpen={entry => onSelect({ kind: entry.type === 'dir' ? 'folder' : 'file', path: joinPath(path, entry.name) })}
+                    onRename={(name, next) => void rename(name, next)}
+                    onDelete={name => void remove(name)}
+                    onDownload={name => download(joinPath(path, name))}
+                    onDownloadFolder={name => downloadFolder(joinPath(path, name))}
+                    onUpload={entries => onUpload(entries, path)}
+                />
+            )}
         </div>
     )
 }

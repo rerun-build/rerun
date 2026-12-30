@@ -60,6 +60,7 @@ export function useBrainWorkspace({ request, publishedEnabled, lastOverview, onO
         if (overview?.available) onOverview(overview)
     }, [overview, onOverview])
     const [proposals, setProposals] = useState<BrainProposal[] | null>(null)
+    const [proposalsError, setProposalsError] = useState<unknown>(null)
     const [selection, setSelection] = useState<BrainSelection | null>(null)
     const [pageState, setPageState] = useState<PageState | null>(null)
     const [dataFocus, setDataFocus] = useState<DataFocus | null>(null)
@@ -116,16 +117,27 @@ export function useBrainWorkspace({ request, publishedEnabled, lastOverview, onO
             setTablesError(null)
             return list
         } catch (err) {
-            setTables([])
+            setTables(current => current ?? [])
             setTablesError(thrownText(err, t('workspace.unreachableFallback')))
             return []
         }
     }, [t, thrownText])
 
+    const retryTables = useCallback(() => {
+        setTables(null)
+        setTablesError(null)
+        void reloadTables()
+    }, [reloadTables])
+
     const reloadProposals = useCallback(async () => {
-        const list = await readBootPart('brainProposalList').catch(() => [])
-        setProposals(list)
-        setOpenProposals(list.length)
+        setProposalsError(null)
+        try {
+            const list = await readBootPart('brainProposalList')
+            setProposals(list)
+            setOpenProposals(list.length)
+        } catch (err) {
+            setProposalsError(err)
+        }
     }, [setOpenProposals])
 
     // Two quick clicks fire two reads, and the later-resolving one would otherwise win.
@@ -374,7 +386,7 @@ export function useBrainWorkspace({ request, publishedEnabled, lastOverview, onO
     const available = overview?.available ?? false
     const noPagesYet = available && pages.length === 0
 
-    return { t, sharedTablesEmpty, sidebarFrame, overview, proposals, selection, setSelection, pageState, dataFocus, setDataFocus, tables, tablesError, seeding, setSeeding, newPageDraft, setNewPageDraft, importSpaceId, setImportSpaceId, importRun, openImport, selectionRef, files, pages, skills, skillsAvailable, audienceAvailable, accessMembers, titles, filing, tagSuggestions, sidebarTab, reloadOverview, loadPage, select, loadWorkspace, changeSkills, filedFiles, uploads, upload, importFiles, openPage, openFile, savedPage, createdPage, deletePage, restore, tableDropped, proposalDecided, offline, chrome, available, noPagesYet }
+    return { t, sharedTablesEmpty, sidebarFrame, overview, proposals, proposalsError, reloadProposals, selection, setSelection, pageState, dataFocus, setDataFocus, tables, tablesError, retryTables, seeding, setSeeding, newPageDraft, setNewPageDraft, importSpaceId, setImportSpaceId, importRun, openImport, selectionRef, files, pages, skills, skillsAvailable, audienceAvailable, accessMembers, titles, filing, tagSuggestions, sidebarTab, reloadOverview, loadPage, select, loadWorkspace, changeSkills, filedFiles, uploads, upload, importFiles, openPage, openFile, savedPage, createdPage, deletePage, restore, tableDropped, proposalDecided, offline, chrome, available, noPagesYet }
 }
 
 export type BrainWorkspaceState = ReturnType<typeof useBrainWorkspace>

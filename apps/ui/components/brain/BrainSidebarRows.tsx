@@ -4,6 +4,7 @@ import type { FileEntry } from '@/app/api/_actions/workspace-file.actions'
 import { SHARED_FILE_DRAG_TYPE } from '@/components/brain/editor/file-link'
 import type { BrainSelection } from '@/components/brain/selection'
 import { joinPath, type SharedFileRef, type SharedFilesTree } from '@/components/brain/useSharedFilesTree'
+import { ReadErrorLine } from '@/components/ui/read-error'
 import { Skeleton } from '@/components/ui/skeleton'
 import { ArchiveIcon, ChevronRightIcon, FileIcon, FolderIcon, type LucideIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
@@ -115,6 +116,12 @@ export function FolderRows({ dir, depth, files, selection, onSelect }: { dir: st
     const t = useTranslations('brain.sidebar')
     const entries = files.entriesOf(dir)
     const indent = `${(dir ? 1.5 : 0.5) + depth * 0.875}rem`
+    if (!entries && files.errorOf(dir))
+        return (
+            <div style={{ paddingInlineStart: indent }}>
+                <ReadErrorLine onRetry={() => files.retry(dir)} className="py-1" />
+            </div>
+        )
     if (!entries)
         return (
             <div style={{ paddingInlineStart: indent }} className="flex h-7 items-center">

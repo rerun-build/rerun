@@ -230,12 +230,10 @@ export async function deleteScheduleAction(agentId: string, slug: string): Promi
 // Firing one is not here: that happens on the public /api/t/... route, with no session at all.
 
 export async function listTriggersAction(agentId: string): Promise<EngineTrigger[]> {
-    try {
+    return readOrNothing(async () => {
         await requireFeatureContext('triggers')
-        return await listAgentTriggers(agentId)
-    } catch {
-        return []
-    }
+        return listAgentTriggers(agentId)
+    }, [])
 }
 
 const OUTCOME_RUNS = 100

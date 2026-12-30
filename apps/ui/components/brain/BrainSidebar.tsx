@@ -9,6 +9,7 @@ import { brainTabFor, brainTabOf, type BrainSelection, type BrainTabValue } from
 import type { SharedFilesTree } from '@/components/brain/useSharedFilesTree'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import { ReadErrorLine } from '@/components/ui/read-error'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Spinner } from '@/components/ui/spinner'
 import { fileMetaOf, type BrainFiling } from '@/lib/brain/items'
@@ -39,6 +40,8 @@ type BrainSidebarProps = {
     files: SharedFilesTree
     // Null while the shared database is being listed.
     tables: EngineDbTable[] | null
+    // Set when the tables could not be read.
+    onRetryTables?: () => void
     filing: BrainFiling
     // The page being written, shown in its Box until it is created.
     newPageDraft: BrainNewPageDraft | null
@@ -72,7 +75,7 @@ function ProposalsBadge({ count }: { count: number }) {
 
 // What the workspace shares, one kind of thing at a time as Notion's top bar does: the company pages
 // and what agents proposed, the skills, the shared folder and the shared database.
-export function BrainSidebar({ pages, skills = NO_SKILLS, skillsAvailable = false, pagesAvailable, selection, tab, openProposals, publishedEnabled, files, tables, filing, newPageDraft, searchRef, searchOpen, onSearchOpenChange, onSelect, onImport }: BrainSidebarProps) {
+export function BrainSidebar({ pages, skills = NO_SKILLS, skillsAvailable = false, pagesAvailable, selection, tab, openProposals, publishedEnabled, files, tables, onRetryTables, filing, newPageDraft, searchRef, searchOpen, onSearchOpenChange, onSelect, onImport }: BrainSidebarProps) {
     const t = useTranslations('brain.sidebar')
     const errorText = useErrorText()
     const tCrumbs = useTranslations('brain.crumbs')
@@ -304,6 +307,8 @@ export function BrainSidebar({ pages, skills = NO_SKILLS, skillsAvailable = fals
             </div>
         ) : tables.length ? (
             tables.map(tableRow)
+        ) : onRetryTables ? (
+            <ReadErrorLine onRetry={onRetryTables} className="px-2 py-1" />
         ) : (
             <EmptyLine>{t('noTables')}</EmptyLine>
         )

@@ -1,6 +1,6 @@
 'use client'
 
-import { listTaskOutcomesAction, listTriggerRunsAction, listTriggersAction } from '@/app/api/_actions/agent-routines.actions'
+import { listTriggerRunsAction } from '@/app/api/_actions/agent-routines.actions'
 import { adoptRunSession, RunHistoryList } from '@/components/agent/AgentRunHistory'
 import { TaskOutcomeFooter } from '@/components/agent/TaskOutcomeFooter'
 import { TriggerEditor } from '@/components/agent/TriggerEditor'
@@ -9,6 +9,7 @@ import { RowChevron } from '@/components/addons/AddonConnection'
 import { CoworkerAddonScreen } from '@/components/addons/CoworkerAddonScreen'
 import { AddonEventPicker, CoworkerAddonTriggers, NewTriggerMenu } from '@/components/addons/CoworkerAddonTriggers'
 import { useAddons } from '@/components/addons/useAddons'
+import { useActionRead } from '@/hooks/useActionRead'
 import { useCanOnAgent } from '@/hooks/useBoxAccess'
 import { useAgentPermissionReason } from '@/hooks/useBoxManageReason'
 import { usePanelFocusRequest } from '@/hooks/usePanelFocusRequest'
@@ -21,11 +22,12 @@ import { PanelRow } from '@/components/ui/panel-row'
 import { PanelSteps } from '@/components/ui/panel-steps'
 import { SkeletonPanelRows } from '@/components/ui/skeleton'
 import { Badge } from '@rerun/ui/primitives'
+import { readBootPartFor } from '@/lib/boot/read-boot-part'
 import type { EngineRun, EngineTrigger } from '@/lib/engine/types'
 import { FileTextIcon, PauseIcon, WebhookIcon } from '@/lib/icons'
 import { outcomeKey, type TaskOutcome } from '@/lib/schedules/outcomes'
 import { useTranslations } from 'next-intl'
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useState } from 'react'
 
 type AgentPanelTriggersProps = {
     agentId: string
@@ -50,32 +52,26 @@ export function AgentPanelTriggers({ agentId, agentName, onOpenSession, focusSlu
     const boxManageReason = useAgentPermissionReason('coworkers.edit', agentId)
     const t = useTranslations('agent.agentPanelTriggers')
     const tAddons = useTranslations('addons')
-    const [triggers, setTriggers] = useState<EngineTrigger[]>([])
-    const [outcomes, setOutcomes] = useState<Record<string, TaskOutcome>>({})
-    const [loading, setLoading] = useState(true)
+    const { data: triggers, error, retry } = useActionRead(agentId, () => readBootPartFor('agentTriggers', agentId))
+    // How its last runs ended only adds to a row: without it, the row shows as it is.
+    const { data: outcomes, retry: reloadOutcomes } = useActionRead(agentId, () => readBootPartFor('agentOutcomes', agentId))
     const [view, setView] = useState<View>(LIST)
     const canManage = useCanOnAgent('coworkers.edit', agentId)
     usePanelFocusRequest(focusSlug, onFocusConsumed, slug => setView({ mode: 'edit', slug }))
 
-    const load = useCallback(async () => {
-        const [nextTriggers, nextOutcomes] = await Promise.all([listTriggersAction(agentId), listTaskOutcomesAction(agentId)])
-        setTriggers(nextTriggers)
-        setOutcomes(nextOutcomes)
-        setLoading(false)
-    }, [agentId])
-
-    useEffect(() => {
-        load()
-    }, [load])
+    const reload = useCallback(() => {
+        retry()
+        reloadOutcomes()
+    }, [retry, reloadOutcomes])
     // An event switched on or off makes or pauses the trigger behind it.
-    const source = useAddons({ onSaved: load })
+    const source = useAddons({ onSaved: reload })
 
     const backToList = () => {
         setView(LIST)
-        void load()
+        reload()
     }
     const addons = source.addons ?? []
-    const webhooks = triggers.filter(trigger => !trigger.managedBy)
+    const webhooks = triggers?.filter(trigger => !trigger.managedBy) ?? []
 
     const screen = () => {
         if (view.mode === 'create') return <TriggerEditor agentId={agentId} onDone={backToList} onBack={() => setView(LIST)} />
@@ -93,7 +89,7 @@ export function AgentPanelTriggers({ agentId, agentName, onOpenSession, focusSlu
         if (view.mode === 'addon')
             return (
                 <CoworkerAddonScreen source={source} slug={view.addon} coworker={{ id: agentId, name: agentName }} onBack={() => setView(LIST)}>
-                    <AddonInstructions triggers={triggers.filter(trigger => trigger.managedBy === view.addon && trigger.enabled)} outcomes={outcomes} onOpen={slug => setView({ mode: 'edit', slug, addon: view.addon })} />
+                    <AddonInstructions triggers={triggers?.filter(trigger => trigger.managedBy === view.addon && trigger.enabled) ?? []} outcomes={outcomes} onOpen={slug => setView({ mode: 'edit', slug, addon: view.addon })} />
                 </CoworkerAddonScreen>
             )
 
@@ -106,7 +102,7 @@ export function AgentPanelTriggers({ agentId, agentName, onOpenSession, focusSlu
                     slug={slug}
                     onDone={() => {
                         leave()
-                        void load()
+                        reload()
                     }}
                     onBack={leave}
                     onShowHistory={() => setView({ mode: 'runs', slug, addon })}
@@ -114,10 +110,17 @@ export function AgentPanelTriggers({ agentId, agentName, onOpenSession, focusSlu
             )
         }
 
-        if (view.mode === 'runs') return <TriggerRuns agentId={agentId} trigger={triggers.find(trigger => trigger.slug === view.slug)} slug={view.slug} onBack={() => setView({ ...view, mode: 'edit' })} onOpenSession={onOpenSession} />
+        if (view.mode === 'runs') return <TriggerRuns agentId={agentId} trigger={triggers?.find(trigger => trigger.slug === view.slug)} slug={view.slug} onBack={() => setView({ ...view, mode: 'edit' })} onOpenSession={onOpenSession} />
 
         const unread = source.addons ? null : source.refusal
-        if (loading || (!source.addons && !unread)) return <SkeletonPanelRows rows={5} lines={3} badge />
+        if (!triggers && error) {
+            const readAgain = () => {
+                reload()
+                if (unread) source.reload()
+            }
+            return <ReadError className="m-3 w-auto" error={error} onRetry={readAgain} />
+        }
+        if (!triggers || (!source.addons && !unread)) return <SkeletonPanelRows rows={5} lines={3} badge />
 
         const newButton = <NewTriggerMenu onWebhook={() => setView({ mode: 'create' })} onAddon={addonsWaking(addons, agentId).length > 0 ? () => setView({ mode: 'pick' }) : undefined} disabledReason={canManage ? undefined : boxManageReason} />
         const woken = addonsWaking(addonsOf(addons, agentId), agentId).length > 0
@@ -140,7 +143,7 @@ export function AgentPanelTriggers({ agentId, agentName, onOpenSession, focusSlu
                                             onClick={() => setView({ mode: 'edit', slug: trigger.slug })}
                                             title={trigger.name}
                                             description={t('summary', { methods: trigger.methods.join('/'), count: trigger.fireCount })}
-                                            footer={<TaskOutcomeFooter outcome={outcomes[outcomeKey('trigger', trigger.slug)]} lastStartedAt={trigger.lastFiredAt} />}
+                                            footer={<TaskOutcomeFooter outcome={outcomes?.[outcomeKey('trigger', trigger.slug)]} lastStartedAt={trigger.lastFiredAt} />}
                                             meta={
                                                 !trigger.enabled && (
                                                     <Badge size="xs" tone="neutral" glow={false} leading={<PauseIcon className="size-3" />}>
@@ -163,7 +166,7 @@ export function AgentPanelTriggers({ agentId, agentName, onOpenSession, focusSlu
 }
 
 // What the coworker does once one of the add-on's events wakes it, and how it last went: a line per account.
-function AddonInstructions({ triggers, outcomes, onOpen }: { triggers: EngineTrigger[]; outcomes: Record<string, TaskOutcome>; onOpen: (slug: string) => void }) {
+function AddonInstructions({ triggers, outcomes, onOpen }: { triggers: EngineTrigger[]; outcomes?: Record<string, TaskOutcome>; onOpen: (slug: string) => void }) {
     const t = useTranslations('addons')
     if (triggers.length === 0) return null
     return (
@@ -175,7 +178,7 @@ function AddonInstructions({ triggers, outcomes, onOpen }: { triggers: EngineTri
                     onClick={() => onOpen(trigger.slug)}
                     title={t('triggers.instructions')}
                     description={triggers.length > 1 ? trigger.name : undefined}
-                    footer={<TaskOutcomeFooter outcome={outcomes[outcomeKey('trigger', trigger.slug)]} lastStartedAt={trigger.lastFiredAt} />}
+                    footer={<TaskOutcomeFooter outcome={outcomes?.[outcomeKey('trigger', trigger.slug)]} lastStartedAt={trigger.lastFiredAt} />}
                     actions={<RowChevron />}
                 />
             ))}

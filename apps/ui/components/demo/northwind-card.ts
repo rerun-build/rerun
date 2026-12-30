@@ -1,5 +1,4 @@
 import { getAgentDetailAction } from '@/app/api/_actions/agent.actions'
-import { listTriggersAction } from '@/app/api/_actions/agent-routines.actions'
 import { planAgentShareAction } from '@/app/api/_actions/agent-share.actions'
 import { readCoworkerShareAction } from '@/app/api/_actions/coworker-share.actions'
 import type { BootParts } from '@/app/api/bootstrap/parts'
@@ -52,7 +51,6 @@ export function emailOf(agentId: string): BootParts['agentEmail'] {
 
 export const CARD_ACTIONS: DemoBackend['actions'] = [
     answering(getAgentDetailAction, () => null),
-    answering(listTriggersAction, () => []),
     answering(planAgentShareAction, agentId => ({
         ok: true as const,
         plan: {

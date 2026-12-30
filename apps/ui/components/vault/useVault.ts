@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from 'react'
 import type { VaultListing } from '@rerun/contracts'
 
 import type { VaultCatalogApp, VaultPaidAccount } from '@/lib/vault/types'
-import { RefusalError, useErrorText } from '@/hooks/useErrorText'
+import { RefusalError } from '@/hooks/useErrorText'
 import { readBootPart } from '@/lib/boot/read-boot-part'
 import { usePaidAppsStore } from '@/stores/paid-apps.store'
 
@@ -18,26 +18,22 @@ async function readVaultCatalog(): Promise<VaultCatalogApp[]> {
 // since an attachment refused by the engine or a sign-in that just landed is only known there. The dialog
 // stays mounted once closed: it opens again on what it last read, catalog included, and reads it anew.
 export function useVault(open: boolean) {
-    const errorText = useErrorText()
     const [listing, setListing] = useState<VaultListing | null>(null)
     const [paid, setPaid] = useState<VaultPaidAccount[]>([])
     const [catalog, setCatalog] = useState<VaultCatalogApp[] | null>(null)
-    const [error, setError] = useState<string | null>(null)
+    const [error, setError] = useState<unknown>(null)
 
     const reload = useCallback(async () => {
+        setError(null)
         try {
             const [res, accounts] = await Promise.all([readBootPart('vaultListing'), readBootPart('vaultPaidAccounts')])
-            if (res.ok) {
-                setListing(res.result)
-                setError(null)
-            } else {
-                setError(errorText(res))
-            }
+            if (res.ok) setListing(res.result)
+            else setError(new RefusalError(res))
             if (accounts.ok) setPaid(accounts.result)
         } catch (err) {
-            setError(errorText(err instanceof RefusalError ? err.refusal : {}))
+            setError(err)
         }
-    }, [errorText])
+    }, [])
 
     const loadCatalog = useCallback(async () => {
         const apps = await readVaultCatalog()

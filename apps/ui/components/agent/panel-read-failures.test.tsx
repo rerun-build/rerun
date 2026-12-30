@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 import { act, createElement as h, type ReactNode } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
+import { toast } from 'sonner'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { randomUuid } from '@/lib/random-uuid'
@@ -16,7 +17,8 @@ vi.unmock('@/lib/reads/read-from-hub')
 vi.mock('motion/react', async original => (await import('@/test/motion-mock')).motionMock({ original: await original<object>() }))
 vi.mock('sonner', () => ({ toast: { error: vi.fn(), success: vi.fn() } }))
 vi.mock('@/app/api/_actions/addons.actions', () => ({}))
-vi.mock('@/app/api/_actions/agent.actions', () => ({}))
+const clearMemoriesAction = vi.hoisted(() => vi.fn())
+vi.mock('@/app/api/_actions/agent.actions', () => ({ clearMemoriesAction }))
 vi.mock('@/app/api/_actions/agent-routines.actions', () => ({}))
 vi.mock('@/app/api/_actions/coworker-email.actions', () => ({}))
 vi.mock('@/app/api/_actions/custom-mcp.actions', () => ({}))
@@ -67,8 +69,10 @@ globalThis.IntersectionObserver ??= class {
 const { AgentPanelData } = await import('./AgentPanelData')
 const { AgentPanelFiles } = await import('./AgentPanelFiles')
 const { AgentPanelMcp } = await import('./AgentPanelMcp')
+const { AgentPanelMemories } = await import('./AgentPanelMemories')
 const { AgentPanelScheduled } = await import('./AgentPanelScheduled')
 const { AgentPanelServices } = await import('./AgentPanelServices')
+const { AgentPanelTriggers } = await import('./AgentPanelTriggers')
 const { CoworkerEmail } = await import('./email/CoworkerEmail')
 const { AgentPublishedPanel } = await import('@/components/published/AgentPublishedPanel')
 const { ForemanCheckinsRow, ForemanCheckinsScreen } = await import('@/components/foreman/ForemanCheckins')
@@ -97,6 +101,9 @@ const HEALTHY: Record<string, unknown> = {
     agentRoutines: { routines: [routine], canRename: true },
     workspaceRoutines: { routines: [routine], canRename: true },
     agentOutcomes: {},
+    agentTriggers: [{ slug: 'lead', name: 'New lead', enabled: true, methods: ['POST'], fireCount: 2, lastFiredAt: null }],
+    agentMemories: [{ id: 'm1', content: 'Prefers short answers' }],
+    memoryRecall: [{ id: 'm2', content: 'Works from Lyon' }],
     foremanCheckins: { available: true, proactive: { enabled: true, connectionId: null, model: null }, nextAt: null, checkins: [], canClear: true },
     agentEmail: { address: 'scout@mail.test', workspaceReceives: true },
 }
@@ -128,6 +135,9 @@ const SCREENS: Screen[] = [
     { screen: 'Published', render: () => h(AgentPublishedPanel, { agentId, agentName: 'Scout' }), read: 'agentPublished', content: 'Landing page' },
     { screen: 'Routines of a coworker', render: () => h(AgentPanelScheduled, { agentId, agentName: 'Scout', onOpenSession: () => {} }), read: 'agentRoutines', content: 'Morning digest' },
     { screen: 'Routines of the Chief of Staff', render: () => h(ForemanRoutines, { docked: true }), read: 'workspaceRoutines', content: 'Morning digest' },
+    { screen: 'Triggers', render: () => h(AgentPanelTriggers, { agentId, agentName: 'Scout', onOpenSession: () => {} }), read: 'agentTriggers', content: 'New lead', empty: 'No triggers' },
+    { screen: 'Triggers, its add-ons', render: () => h(AgentPanelTriggers, { agentId, agentName: 'Scout', onOpenSession: () => {} }), read: 'addons', content: 'Slack', empty: 'No triggers' },
+    { screen: 'Memories', render: () => h(AgentPanelMemories, { agentId }), read: 'agentMemories', content: 'Prefers short answers', empty: 'No memories yet' },
     { screen: 'Check-ins', render: () => h(ForemanCheckinsScreen, { name: 'Chief of Staff', avatar: null, onBack: () => {}, onClose: () => {} }), read: 'foremanCheckins', content: 'Check in now' },
     { screen: 'E-mail', render: () => h(CoworkerEmail, { agentId: randomUuid(), name: 'Scout' }), read: 'agentEmail', content: 'scout@mail.test' },
 ]
@@ -227,6 +237,67 @@ describe.each(SCREENS)('$screen', ({ render, read, content, empty, answers }) =>
         await tryAgain()
         await pass(1_000)
         expect(shown()).toContain(content)
+    })
+})
+
+describe('a search of the memories', () => {
+    it('says a search that failed, never as no match, and searches again on Try again', async () => {
+        let down = true
+        answerHub(name => {
+            if (name === 'memoryRecall' && down) throw new Error('engine down')
+            return HEALTHY[name]
+        })
+        await open(h(AgentPanelMemories, { agentId }))
+        const input = container.querySelector('input')!
+        await act(async () => {
+            Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(input, 'city')
+            input.dispatchEvent(new Event('input', { bubbles: true }))
+        })
+        await act(async () => input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })))
+        await pass(1_000)
+        expect(shown()).toMatch(FAILED)
+        expect(shown()).not.toContain('No matches')
+
+        down = false
+        await tryAgain()
+        await pass(1_000)
+        expect(shown()).toContain('Works from Lyon')
+    })
+})
+
+describe('clearing the memories', () => {
+    let down: boolean
+    const clearAll = async () => {
+        await act(async () => container.querySelector<HTMLButtonElement>('button[aria-label="Clear all memories"]')!.click())
+        await pass(1_000)
+        const confirm = document.querySelector<HTMLButtonElement>('[role="alertdialog"] [data-slot="alert-dialog-action"]')
+        if (!confirm) throw new Error(`No confirmation in: ${document.body.textContent}`)
+        await act(async () => confirm.click())
+        await pass(1_000)
+    }
+
+    beforeEach(async () => {
+        down = false
+        answerHub(name => {
+            if (down) throw new Error('engine down')
+            return HEALTHY[name]
+        })
+        await open(h(AgentPanelMemories, { agentId }))
+        down = true
+    })
+
+    it('takes them off the screen, even when the list cannot be read again', async () => {
+        clearMemoriesAction.mockResolvedValue({ success: true })
+        await clearAll()
+        expect(shown()).not.toContain('Prefers short answers')
+        expect(shown()).toContain('No memories yet')
+    })
+
+    it('leaves them there and says so when the machine refused', async () => {
+        clearMemoriesAction.mockResolvedValue({ success: false, error: 'Failed to clear memories', code: 'clearMemoriesFailed' })
+        await clearAll()
+        expect(shown()).toContain('Prefers short answers')
+        expect(toast.error).toHaveBeenCalledWith('Failed to clear memories')
     })
 })
 

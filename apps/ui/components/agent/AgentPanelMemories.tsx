@@ -1,25 +1,29 @@
 'use client'
 
-import { clearMemoriesAction, createMemoryAction, deleteMemoryAction, listMemoriesAction, recallMemoriesAction } from '@/app/api/_actions/agent.actions'
+import { clearMemoriesAction, createMemoryAction, deleteMemoryAction } from '@/app/api/_actions/agent.actions'
 import { PanelDeleteButton } from '@/components/ui/panel-editor'
 import { ClearMemoriesDialog } from '@/components/dialogs/ClearMemoriesDialog'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
+import { useActionRead } from '@/hooks/useActionRead'
 import { useCanOnAgent } from '@/hooks/useBoxAccess'
 import { useAgentPermissionReason } from '@/hooks/useBoxManageReason'
 import { useErrorText } from '@/hooks/useErrorText'
+import { readBootPartFor } from '@/lib/boot/read-boot-part'
 import type { EngineMemory } from '@/lib/engine/types'
 import { BrainIcon, PlusIcon, SearchIcon, Trash2Icon, XIcon } from '@/lib/icons'
+import { readFromHub } from '@/lib/reads/read-from-hub'
 import { EmptyState } from '@/components/ui/empty-state'
 import { PanelList, PanelListHeader, PanelScroller } from '@/components/ui/panel-list'
 import { PanelRow } from '@/components/ui/panel-row'
+import { ReadError } from '@/components/ui/read-error'
 import { SkeletonPanelRows } from '@/components/ui/skeleton'
 import { MAX_MEMORY_CHARS } from '@rerun/contracts'
 import { Badge } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useState } from 'react'
 import { toast } from 'sonner'
 
 type AgentPanelMemoriesProps = {
@@ -74,8 +78,8 @@ export function AgentPanelMemories({ agentId }: AgentPanelMemoriesProps) {
     const boxManageReason = useAgentPermissionReason('coworkers.edit', agentId)
     const t = useTranslations('agent.agentPanelMemories')
     const errorText = useErrorText()
-    const [memories, setMemories] = useState<EngineMemory[]>([])
-    const [loading, setLoading] = useState(true)
+    const list = useActionRead(agentId, () => readBootPartFor('agentMemories', agentId))
+    const reloadList = list.retry
     const [creating, setCreating] = useState(false)
     const [content, setContent] = useState('')
     const [kind, setKind] = useState('')
@@ -83,21 +87,11 @@ export function AgentPanelMemories({ agentId }: AgentPanelMemoriesProps) {
     const [saving, setSaving] = useState(false)
 
     const [query, setQuery] = useState('')
-    const [recall, setRecall] = useState<EngineMemory[] | null>(null)
-    const [searching, setSearching] = useState(false)
+    const [recalled, setRecalled] = useState<string | null>(null)
+    const recall = useActionRead(recalled === null ? null : `${agentId}:${recalled}`, () => readFromHub('memoryRecall', agentId, recalled ?? ''))
     const [confirmClear, setConfirmClear] = useState(false)
     const canManage = useCanOnAgent('coworkers.edit', agentId)
     const manageReason = canManage ? undefined : boxManageReason
-
-    const load = useCallback(async () => {
-        setLoading(true)
-        setMemories(await listMemoriesAction(agentId))
-        setLoading(false)
-    }, [agentId])
-
-    useEffect(() => {
-        load()
-    }, [load])
 
     const contentLength = content.trim().length
     const tooLong = contentLength > MAX_MEMORY_CHARS
@@ -116,39 +110,40 @@ export function AgentPanelMemories({ agentId }: AgentPanelMemoriesProps) {
             setKind('')
             setTags('')
             setCreating(false)
-            load()
+            reloadList()
         } else {
             toast.error(errorText(result))
         }
-    }, [agentId, content, kind, tags, tooLong, load, errorText])
+    }, [agentId, content, kind, tags, tooLong, reloadList, errorText])
 
-    const handleSearch = useCallback(async () => {
-        if (!query.trim()) {
-            setRecall(null)
-            return
-        }
-        setSearching(true)
-        setRecall(await recallMemoriesAction(agentId, query.trim(), 5))
-        setSearching(false)
-    }, [agentId, query])
+    const handleSearch = () => {
+        const asked = query.trim()
+        if (asked && asked === recalled) recall.retry()
+        else setRecalled(asked || null)
+    }
 
-    const handleDelete = useCallback(async (memoryId: string) => {
+    const handleDelete = async (memoryId: string) => {
         const result = await deleteMemoryAction(agentId, memoryId)
-        if (result.success) {
-            setMemories(prev => prev.filter(m => m.id !== memoryId))
-            setRecall(prev => (prev ? prev.filter(m => m.id !== memoryId) : prev))
-        }
-    }, [agentId])
+        if (!result.success) return
+        const without = (memories: EngineMemory[]) => memories.filter(m => m.id !== memoryId)
+        list.update(without)
+        recall.update(without)
+    }
 
-    const handleClearAll = useCallback(async () => {
+    const handleClearAll = async () => {
         setConfirmClear(false)
-        await clearMemoriesAction(agentId)
+        const result = await clearMemoriesAction(agentId)
+        if (!result.success) return void toast.error(errorText(result))
+        // Off the screen at once: a read made again keeps showing the last answer until the next one.
+        list.update(() => [])
+        recall.update(() => [])
         setQuery('')
-        setRecall(null)
-        load()
-    }, [agentId, load])
+        setRecalled(null)
+        reloadList()
+    }
 
-    const shown = recall ?? memories
+    const read = recalled === null ? list : recall
+    const shown = read.data
 
     return (
         <div className="flex flex-col h-full">
@@ -164,8 +159,8 @@ export function AgentPanelMemories({ agentId }: AgentPanelMemoriesProps) {
                             placeholder={t('recallPlaceholder')}
                             className="h-8 ps-7 text-xs"
                         />
-                        {recall !== null && (
-                            <button onClick={() => { setQuery(''); setRecall(null) }} className="absolute end-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground">
+                        {recalled !== null && (
+                            <button onClick={() => { setQuery(''); setRecalled(null) }} className="absolute end-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground">
                                 <XIcon className="size-3.5" />
                             </button>
                         )}
@@ -175,7 +170,7 @@ export function AgentPanelMemories({ agentId }: AgentPanelMemoriesProps) {
                             <PlusIcon className="size-3.5 me-1" /> {t('new')}
                         </Button>
                     </TooltipDisabledReason>
-                    {memories.length > 0 && (
+                    {!!list.data?.length && (
                         <TooltipDisabledReason reason={manageReason}>
                             <Button size="icon-sm" variant="destructive" disabled={!canManage} onClick={() => setConfirmClear(true)} title={t('clearAll')} aria-label={t('clearAll')}>
                                 <Trash2Icon />
@@ -183,7 +178,7 @@ export function AgentPanelMemories({ agentId }: AgentPanelMemoriesProps) {
                         </TooltipDisabledReason>
                     )}
                 </div>
-                {recall !== null && <p className="text-[11px] text-muted-foreground">{searching ? t('searching') : t('recalled', { count: recall.length, query })}</p>}
+                {recalled !== null && (recall.loading || recall.data) && <p className="text-[11px] text-muted-foreground">{recall.loading ? t('searching') : t('recalled', { count: recall.data?.length ?? 0, query: recalled })}</p>}
             </PanelListHeader>
 
             {creating && canManage && (
@@ -200,15 +195,17 @@ export function AgentPanelMemories({ agentId }: AgentPanelMemoriesProps) {
                 </div>
             )}
 
-            {loading ? (
+            {!shown && read.error ? (
+                <ReadError className="m-3 w-auto" error={read.error} onRetry={read.retry} />
+            ) : !shown ? (
                 <SkeletonPanelRows rows={5} badge />
             ) : shown.length === 0 ? (
                 <EmptyState
                     icon={BrainIcon}
-                    title={recall !== null ? t('empty.noMatches') : t('empty.title')}
-                    description={recall !== null ? undefined : t('empty.description')}
+                    title={recalled !== null ? t('empty.noMatches') : t('empty.title')}
+                    description={recalled !== null ? undefined : t('empty.description')}
                     action={
-                        recall === null ? (
+                        recalled === null ? (
                             <TooltipDisabledReason reason={manageReason}>
                                 <Button size="sm" variant="outline" disabled={!canManage} onClick={() => setCreating(true)}>
                                     <PlusIcon className="size-3.5 me-1" /> {t('empty.add')}

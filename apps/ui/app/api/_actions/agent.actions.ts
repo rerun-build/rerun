@@ -9,6 +9,7 @@ import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
 import { activateAgent, deactivateAgent } from '@/app/api/_services/agent-activation.service'
 import { auditByOfCaller, recordAudit } from '@/app/api/_services/audit.service'
 import { resolveAgentTarget, resolveRunTarget, sessionRowOf } from '@/app/api/_services/chat.service'
+import { readOrNothing } from '@/app/api/_services/read-or-nothing'
 import { NoEngineError } from '@/app/api/_services/workspace-engine.service'
 import { deleteAgent, duplicateAgent, moveAgentToBox, readBoardAgents, renameAgent, setAgentLook } from '@/app/api/_services/agent.service'
 import type { IsoAgent } from '@/lib/board/types'
@@ -400,13 +401,11 @@ export async function readAgentMonitoringAction(agentId: string, usageRange: Usa
 // --- Memories tab ---
 
 export async function listMemoriesAction(agentId: string): Promise<EngineMemory[]> {
-    try {
+    return readOrNothing(async () => {
         await requireCoworkerConfigContext('view')
         const { conn, engineAgentId } = await resolveAgentTarget(agentId)
-        return await engineListMemories(conn, engineAgentId)
-    } catch {
-        return []
-    }
+        return engineListMemories(conn, engineAgentId)
+    }, [])
 }
 
 export async function createMemoryAction(agentId: string, params: { content: string; kind?: string; tags?: string[] }): Promise<SuccessResult> {
@@ -422,13 +421,11 @@ export async function createMemoryAction(agentId: string, params: { content: str
 }
 
 export async function recallMemoriesAction(agentId: string, query: string, limit = 5): Promise<EngineMemory[]> {
-    try {
+    return readOrNothing(async () => {
         await requireCoworkerConfigContext('view')
         const { conn, engineAgentId } = await resolveAgentTarget(agentId)
-        return await engineRecallMemories(conn, engineAgentId, { query, limit })
-    } catch {
-        return []
-    }
+        return engineRecallMemories(conn, engineAgentId, { query, limit })
+    }, [])
 }
 
 export async function deleteMemoryAction(agentId: string, memoryId: string): Promise<SuccessResult> {

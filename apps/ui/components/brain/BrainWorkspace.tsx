@@ -15,7 +15,7 @@ import { UploadTray } from '@/components/ui/upload-tray'
 // whatever is selected in it, open in the main panel.
 export function BrainWorkspace(props: BrainWorkspaceProps) {
     const brain = useBrainWorkspace(props)
-    const { t, sidebarFrame, overview, proposals, selection, tables, newPageDraft, importSpaceId, setImportSpaceId, importRun, openImport, files, pages, skills, skillsAvailable, filing, tagSuggestions, sidebarTab, select, uploads, importFiles, offline, chrome, available } = brain
+    const { t, sidebarFrame, overview, proposals, selection, tables, tablesError, retryTables, newPageDraft, importSpaceId, setImportSpaceId, importRun, openImport, files, pages, skills, skillsAvailable, filing, tagSuggestions, sidebarTab, select, uploads, importFiles, offline, chrome, available } = brain
 
     const sidebar = overview ? (
         <BrainSidebar
@@ -29,6 +29,7 @@ export function BrainWorkspace(props: BrainWorkspaceProps) {
             publishedEnabled={props.publishedEnabled}
             files={files}
             tables={tables}
+            onRetryTables={tablesError ? retryTables : undefined}
             filing={filing}
             newPageDraft={selection?.kind === 'new-page' ? newPageDraft : null}
             searchRef={sidebarFrame.searchRef}

@@ -205,6 +205,8 @@ const BOOT: { [K in keyof BootParts]: (id: string | null) => BootParts[K] } = {
     agentEmail: id => emailOf(id ?? ''),
     agentRoutines: () => ({ routines: [], canRename: false }),
     agentOutcomes: () => ({}),
+    agentTriggers: () => [],
+    agentMemories: () => [],
     agentTables: () => ({ success: true, tables: [] }),
     agentPublished: () => [],
     agentVault: () => null,
@@ -236,6 +238,7 @@ const READS: { [K in HubReadName]: (...args: HubReadArgs<K>) => HubReadAnswer<K>
     agentFile: () => ({ content: '', truncated: false }),
     agentFileHead: () => '',
     agentTableRows: () => ({ columns: [], rows: [], total: 0 }),
+    memoryRecall: () => [],
     catalogPage: () => [],
     catalogSearch: () => [],
 }

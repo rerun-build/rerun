@@ -5,6 +5,7 @@ import { decideBrainProposalAction } from '@/app/api/_actions/brain.actions'
 import { PageColumn } from '@/components/brain/BrainPageParts'
 import { BrainTopBar } from '@/components/brain/BrainTopBar'
 import { ProposalList } from '@/components/brain/proposals/ProposalList'
+import { ReadError } from '@/components/ui/read-error'
 import { InboxIcon } from '@/lib/icons'
 import type { BrainProposal } from '@rerun/contracts'
 import { useTranslations } from 'next-intl'
@@ -13,13 +14,15 @@ import { toast } from 'sonner'
 
 type BrainProposalsPanelProps = {
     proposals: BrainProposal[] | null
+    error: unknown
+    onRetry: () => void
     onDecided: (proposal: BrainProposal, decision: 'accept' | 'dismiss') => void
     onOpenPage: (slug: string) => void
 }
 
 // What agents learned about the company and want written down. Nothing reaches a page until a
 // person accepts it here.
-export function BrainProposalsPanel({ proposals, onDecided, onOpenPage }: BrainProposalsPanelProps) {
+export function BrainProposalsPanel({ proposals, error, onRetry, onDecided, onOpenPage }: BrainProposalsPanelProps) {
     const t = useTranslations('brain.proposals')
     const errorText = useErrorText()
     const [busyId, setBusyId] = useState<string | null>(null)
@@ -44,7 +47,11 @@ export function BrainProposalsPanel({ proposals, onDecided, onOpenPage }: BrainP
                     <h1 className="text-[2rem] font-semibold leading-tight tracking-tight">{t('title')}</h1>
                     <p className="mt-1 text-sm text-muted-foreground">{t('description')}</p>
                     <div className="mt-8">
-                        <ProposalList proposals={proposals} busyId={busyId} onAccept={proposal => void decide(proposal, 'accept')} onDismiss={proposal => void decide(proposal, 'dismiss')} onOpenPage={onOpenPage} />
+                        {!proposals && error ? (
+                            <ReadError error={error} onRetry={onRetry} />
+                        ) : (
+                            <ProposalList proposals={proposals} busyId={busyId} onAccept={proposal => void decide(proposal, 'accept')} onDismiss={proposal => void decide(proposal, 'dismiss')} onOpenPage={onOpenPage} />
+                        )}
                     </div>
                 </PageColumn>
             </div>

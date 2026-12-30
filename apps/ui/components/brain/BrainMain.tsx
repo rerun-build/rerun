@@ -46,9 +46,10 @@ function PageSkeleton() {
 // What the main panel of the Brain shows for what is open. A function, not a component: the panel's
 // steps key on what it returns, as when it was written inline.
 export function renderBrainMain(brain: BrainWorkspaceState) {
-    const { t, sharedTablesEmpty, overview, proposals, selection, setSelection, pageState, dataFocus, setDataFocus, tables, tablesError, seeding, setSeeding, newPageDraft, setNewPageDraft, openImport, selectionRef, files, pages, skills, audienceAvailable, accessMembers, titles, filing, tagSuggestions, reloadOverview, loadPage, select, loadWorkspace, changeSkills, filedFiles, upload, openPage, openFile, savedPage, createdPage, deletePage, restore, tableDropped, proposalDecided, offline, available, noPagesYet } = brain
+    const { t, sharedTablesEmpty, overview, proposals, proposalsError, reloadProposals, selection, setSelection, pageState, dataFocus, setDataFocus, tables, tablesError, retryTables, seeding, setSeeding, newPageDraft, setNewPageDraft, openImport, selectionRef, files, pages, skills, audienceAvailable, accessMembers, titles, filing, tagSuggestions, reloadOverview, loadPage, select, loadWorkspace, changeSkills, filedFiles, upload, openPage, openFile, savedPage, createdPage, deletePage, restore, tableDropped, proposalDecided, offline, available, noPagesYet } = brain
 
     if (!overview) return <PageSkeleton />
+    const tablesUnread = tablesError && !tables?.length ? <ReadError error={tablesError} title={t('workspace.databaseUnavailable')} description={tablesError} onRetry={retryTables} className="m-4 w-auto" /> : null
 
     if (offline) {
         return (
@@ -184,7 +185,7 @@ export function renderBrainMain(brain: BrainWorkspaceState) {
         case 'new-page':
             return newPageDraft && <BrainNewPage draft={newPageDraft} boxes={filing.boxes} onDraftChange={setNewPageDraft} pages={pages} titles={titles} files={files.knownFiles} onOpenPage={openPage} onOpenFile={openFile} onCreated={createdPage} />
         case 'proposals':
-            return <BrainProposalsPanel proposals={available ? proposals : []} onDecided={proposalDecided} onOpenPage={openPage} />
+            return <BrainProposalsPanel proposals={available ? proposals : []} error={proposalsError} onRetry={() => void reloadProposals()} onDecided={proposalDecided} onOpenPage={openPage} />
         case 'published':
             return <BrainPublishedView />
         case 'folder':
@@ -216,11 +217,7 @@ export function renderBrainMain(brain: BrainWorkspaceState) {
             return (
                 <>
                     <BrainTopBar crumbs={[{ label: t('crumbs.database'), icon: DatabaseIcon }]} />
-                    {tablesError ? (
-                        <EmptyState icon={DatabaseIcon} title={t('workspace.databaseUnavailable')} description={tablesError} />
-                    ) : (
-                        <EmptyState icon={DatabaseIcon} title={sharedTablesEmpty.title} description={sharedTablesEmpty.description} />
-                    )}
+                    {tablesUnread ?? <EmptyState icon={DatabaseIcon} title={sharedTablesEmpty.title} description={sharedTablesEmpty.description} />}
                 </>
             )
         case 'table': {
@@ -229,6 +226,14 @@ export function renderBrainMain(brain: BrainWorkspaceState) {
                 { label: t('crumbs.database'), icon: DatabaseIcon },
                 { label: humanizeTableName(name), icon: TableIcon },
             ]
+            if (tablesUnread) {
+                return (
+                    <>
+                        <BrainTopBar crumbs={crumbs} />
+                        {tablesUnread}
+                    </>
+                )
+            }
             if (tables && !tables.some(table => table.name === name)) {
                 return (
                     <>

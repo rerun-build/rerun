@@ -85,7 +85,8 @@ vi.mock('@/components/data/SharedDataPanel', () => ({
 }))
 
 const { BrainWorkspace } = await import('./BrainWorkspace')
-const { readBrainPageAction } = await import('@/app/api/_actions/brain.actions')
+const { listBrainProposalsAction, readBrainPageAction } = await import('@/app/api/_actions/brain.actions')
+const { listWorkspaceTablesAction } = await import('@/app/api/_actions/workspace-db.actions')
 
 const page = (slug: string, title: string) => ({ slug, title, type: 'note', hash: `${slug}-1`, updatedAt: '2026-12-01T10:00:00Z', updatedBy: null, tags: [], createdBy: null, spaceId: null })
 const OVERVIEW = {
@@ -150,6 +151,32 @@ describe('the Brain workspace', () => {
         await act(async () => retry!.click())
         expect(panes()).toContain('BrainPage Alpha')
         expect(host.textContent).not.toContain(ENGLISH_MESSAGES.common.readFailed.title)
+    })
+
+    it('says the tables could not be read, a table asked for included, then lists them once asked again', async () => {
+        for (const data of [{ table: 'clients' }, null]) {
+            vi.mocked(listWorkspaceTablesAction).mockRejectedValueOnce(new Error('no answer'))
+            await open({ selection: data ? null : { kind: 'database' }, data })
+            expect(host.textContent).toContain(ENGLISH_MESSAGES.brain.workspace.databaseUnavailable)
+            expect(host.textContent).not.toContain('No table "clients"')
+            expect(host.textContent).not.toContain('No tables yet')
+            expect(brain.seen.BrainSidebar!.onRetryTables).toBeTypeOf('function')
+
+            const retry = [...host.querySelectorAll('button')].find(button => button.textContent === ENGLISH_MESSAGES.common.readFailed.retry)
+            await act(async () => retry!.click())
+            expect(panes()).toContain('SharedDataPanel clients')
+            expect(brain.seen.BrainSidebar!.onRetryTables).toBeUndefined()
+            await act(async () => root.render(null))
+        }
+    })
+
+    it('never passes proposals it could not read for none', async () => {
+        vi.mocked(listBrainProposalsAction).mockRejectedValueOnce(new Error('no answer'))
+        await open({ selection: { kind: 'proposals' }, data: null })
+        expect(brain.seen.BrainProposalsPanel).toMatchObject({ proposals: null, error: expect.any(Error) })
+
+        await act(async () => (brain.seen.BrainProposalsPanel!.onRetry as () => void)())
+        expect(brain.seen.BrainProposalsPanel).toMatchObject({ proposals: [], error: null })
     })
 
     it('opens a page of the sidebar', async () => {

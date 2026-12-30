@@ -1,9 +1,9 @@
 import { readAddonsAction, readMachineAddonsAction, readSlackChannelsAction } from '@/app/api/_actions/addons.actions'
-import { getAgentContextAction, getAgentDetailAction, listAgentTablesAction, listAgentVariablesAction } from '@/app/api/_actions/agent.actions'
+import { getAgentContextAction, getAgentDetailAction, listAgentTablesAction, listAgentVariablesAction, listMemoriesAction } from '@/app/api/_actions/agent.actions'
 import { getAgentBackupsSupportAction } from '@/app/api/_actions/agent-backups.actions'
 import { loadAgentIdeasAction } from '@/app/api/_actions/agent-ideas.actions'
 import { getAgentRoutesSupportAction } from '@/app/api/_actions/agent-routes.actions'
-import { listAgentRoutinesAction, listTaskOutcomesAction, listWorkspaceRoutinesAction } from '@/app/api/_actions/agent-routines.actions'
+import { listAgentRoutinesAction, listTaskOutcomesAction, listTriggersAction, listWorkspaceRoutinesAction } from '@/app/api/_actions/agent-routines.actions'
 import { listAgentSharesAction } from '@/app/api/_actions/agent-share.actions'
 import { listSkillSummariesAction } from '@/app/api/_actions/agent-skills.actions'
 import { getSenderRoutingAction, getWhatsappChatsAction } from '@/app/api/_actions/apps.actions'
@@ -56,6 +56,8 @@ const BOOT_PARTS = {
     agentEmail: (agentId: string) => getCoworkerEmailAction(agentId),
     agentRoutines: (agentId: string) => listAgentRoutinesAction(agentId),
     agentOutcomes: (agentId: string) => listTaskOutcomesAction(agentId),
+    agentTriggers: (agentId: string) => listTriggersAction(agentId),
+    agentMemories: (agentId: string) => listMemoriesAction(agentId),
     agentTables: (agentId: string) => listAgentTablesAction(agentId),
     agentPublished: (agentId: string) => listPublishedAction(agentId),
     agentVault: (agentId: string) => coworkerVaultAction(agentId),

@@ -89,6 +89,35 @@ describe('rerun/no-next-in-kit', () => {
     })
 })
 
+describe('rerun/no-queued-read', () => {
+    const file = 'apps/ui/components/agent/new-panel.mjs'
+
+    it.each([
+        'listMemoriesAction(agentId)',
+        'const load = async () => setRuns(await listRunsAction(agentId))',
+        "useActionRead(agentId, listMemoriesAction)",
+        'getAgentDetailAction(agentId).then(setDetail)',
+    ])('refuses a read through a server action: %s', code => {
+        expect(problems(file, code)).toEqual(['rerun/no-queued-read'])
+        expect(problems('apps/ui/hooks/useNewThing.mjs', code)).toEqual(['rerun/no-queued-read'])
+        expect(problems('apps/ui/stores/new-thing.store.mjs', code)).toEqual(['rerun/no-queued-read'])
+    })
+
+    it.each([
+        "useActionRead(agentId, () => readBootPartFor('agentMemories', agentId))",
+        "readFromHub('agentFiles', agentId, path, true)",
+        'await createMemoryAction(agentId, { content })',
+        'await deleteMemoryAction(agentId, id)',
+    ])('lets a read out of the queue and a write through: %s', code => {
+        expect(problems(file, code)).toEqual([])
+    })
+
+    it('leaves the server and the tests alone', () => {
+        expect(problems('apps/ui/app/api/bootstrap/new-file.mjs', 'listMemoriesAction(agentId)')).toEqual([])
+        expect(problems('apps/ui/components/agent/new-panel.test.mjs', 'listMemoriesAction(agentId)')).toEqual([])
+    })
+})
+
 describe('rerun/no-leading-quantifier-regex', () => {
     const file = 'packages/contracts/src/new-file.mjs'
 

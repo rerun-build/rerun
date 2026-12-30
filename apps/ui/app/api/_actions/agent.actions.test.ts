@@ -58,6 +58,8 @@ vi.mock('@/lib/engine/client', () => ({
     getSessionMessages: vi.fn(),
     listSchedules: vi.fn(async () => [{ slug: 'daily', name: 'Daily', cron: '0 9 * * *', runAt: null, timezone: 'UTC', enabled: true, lastRunAt: null }]),
     listRuns: vi.fn(async () => []),
+    listMemories: vi.fn(async () => [{ id: 'm1', content: 'Prefers short answers' }]),
+    recallMemories: vi.fn(async () => [{ id: 'm2', content: 'Works from Lyon' }]),
     getRun: vi.fn(),
     getAgent: vi.fn(async () => null),
     getSkill: vi.fn(async () => ({ slug: 'outreach', name: 'Outreach', description: 'd', body: 'Real procedure', files: [] })),
@@ -164,6 +166,15 @@ describe('the level each action asks of the Box', () => {
         mocks.resolveAgentTarget.mockRejectedValue(new Error('engine unreachable'))
 
         await expect(routineActions.listAgentRoutinesAction(AGENT)).rejects.toThrow('engine unreachable')
+    })
+
+    it('says the memories could not be read or searched, rather than that there are none', async () => {
+        await expect(actions.listMemoriesAction(AGENT)).resolves.toMatchObject([{ id: 'm1' }])
+        await expect(actions.recallMemoriesAction(AGENT, 'city')).resolves.toMatchObject([{ id: 'm2' }])
+        vi.mocked(engine.listMemories).mockRejectedValueOnce(new Error('fetch failed'))
+        vi.mocked(engine.recallMemories).mockRejectedValueOnce(new Error('fetch failed'))
+        await expect(actions.listMemoriesAction(AGENT)).rejects.toThrow()
+        await expect(actions.recallMemoriesAction(AGENT, 'city')).rejects.toThrow()
     })
 
     it('hands the session actor to a move and a duplicate, which check both Boxes', async () => {

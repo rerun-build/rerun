@@ -8,10 +8,11 @@ import { useTranslations } from 'next-intl'
 import { DialogHeaderBar } from '@/components/dialogs/DialogHeaderBar'
 import { Icon } from '@/components/ui/icon'
 import { PanelSteps } from '@/components/ui/panel-steps'
+import { ReadError } from '@/components/ui/read-error'
 import { Skeleton } from '@/components/ui/skeleton'
 import { ScrollFade } from '@rerun/ui/primitives'
 import { useCatalogServices } from '@/hooks/useCatalogServices'
-import { RefusalError, useErrorText, useThrownText } from '@/hooks/useErrorText'
+import { RefusalError, useThrownText } from '@/hooks/useErrorText'
 import { LockKeyholeIcon, PlusIcon, SearchIcon } from '@/lib/icons'
 import { resolveServiceIcon, serviceIconProps } from '@/lib/services/icons'
 import { NO_CATALOG_FILTERS, isPremiumApp, passesCatalogFilters } from '@/lib/services/catalog-filters'
@@ -54,7 +55,7 @@ const setUp = (app: VaultCatalogApp): VaultPage => ({ kind: 'setup', app, state:
 type Props = {
     listing: VaultListing | null
     paid?: VaultPaidAccount[]
-    error: string | null
+    error: unknown
     onChanged: () => Promise<void>
     loadCatalog: () => Promise<VaultCatalogApp[]>
     // The catalog as it was last read, shown while it is read again.
@@ -79,7 +80,6 @@ export function VaultPanel({ listing: loaded, paid = [], error, onChanged, loadC
     const t = useTranslations('vault')
     const tServices = useTranslations('services')
     const thrownText = useThrownText()
-    const errorText = useErrorText()
     // A test run here shows at once, until the Vault read again brings back what the box kept (`seen`:
     // what it held when the test started). A box that keeps nothing goes on showing the test.
     const [tested, setTested] = useState<Record<string, { health: VaultEntryHealth; seen: string }>>({})
@@ -116,17 +116,25 @@ export function VaultPanel({ listing: loaded, paid = [], error, onChanged, loadC
     const healthOf = (id: string) => (testEntry ? { running: running[id] ?? null, onTest: () => void runTest(id) } : undefined)
 
     const [catalog, setCatalog] = useState<VaultCatalogApp[] | null>(lastCatalog)
-    const [catalogError, setCatalogError] = useState<string | null>(null)
+    const [catalogError, setCatalogError] = useState<unknown>(null)
+    const [catalogAttempt, setCatalogAttempt] = useState(0)
     useEffect(() => {
         let cancelled = false
         loadCatalog().then(
             apps => !cancelled && setCatalog(apps),
-            err => !cancelled && setCatalogError(thrownText(err, errorText({}))),
+            err => !cancelled && setCatalogError(err),
         )
         return () => {
             cancelled = true
         }
-    }, [loadCatalog, thrownText, errorText])
+    }, [loadCatalog, catalogAttempt])
+    const readAgain = () => {
+        if (catalogError) {
+            setCatalogError(null)
+            setCatalogAttempt(attempt => attempt + 1)
+        }
+        if (!loaded) void onChanged()
+    }
 
     const slugs = useMemo(() => [...new Set((listing?.entries ?? []).flatMap(entry => (entry.slug ? [entry.slug] : [])))], [listing])
     const { resolved: services } = useCatalogServices(slugs)
@@ -288,7 +296,7 @@ export function VaultPanel({ listing: loaded, paid = [], error, onChanged, loadC
     const clearFilters = () => setFilters(NO_CATALOG_FILTERS)
     const sectionPane = () => {
         const apps = { connected: items, onConnect: connect, addReason }
-        if (catalogError && catalog === null && section !== 'installed') return <p className="p-4 text-sm text-muted-foreground">{catalogError}</p>
+        if (catalogError && catalog === null && section !== 'installed') return <ReadError error={catalogError} onRetry={readAgain} className="m-4 w-auto" />
         if (query.trim()) {
             const hidden = (catalog ?? []).filter(app => catalogAppMatches(app, query)).length
             return <VaultSearchApps apps={searched} {...apps} empty={hidden > 0 ? <FilteredOutNotice count={hidden} onClear={clearFilters} /> : <NoMatch query={query} />} />
@@ -343,7 +351,7 @@ export function VaultPanel({ listing: loaded, paid = [], error, onChanged, loadC
                             health={healthOf(selected.id)}
                         />
                     ) : !listing && error ? (
-                        <p className="p-4 text-sm text-muted-foreground">{error}</p>
+                        <ReadError error={error} onRetry={readAgain} className="m-4 w-auto" />
                     ) : !listing && askedKey ? (
                         <DetailSkeleton />
                     ) : (

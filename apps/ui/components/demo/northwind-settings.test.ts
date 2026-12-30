@@ -81,7 +81,7 @@ describe('the settings of the Northwind demo', () => {
     })
 
     it('answers what the card of a coworker and its panels read', async () => {
-        const parts = ['agentEmail:lead', 'agentRoutines:lead', 'agentOutcomes:lead', 'agentTables:lead', 'agentPublished:lead', 'agentVault:lead', 'workspaceRoutines', 'foremanCheckins']
+        const parts = ['agentEmail:lead', 'agentRoutines:lead', 'agentOutcomes:lead', 'agentTriggers:lead', 'agentMemories:lead', 'agentTables:lead', 'agentPublished:lead', 'agentVault:lead', 'workspaceRoutines', 'foremanCheckins']
         const url = new URL(`http://demo.test/api/bootstrap?parts=${parts.join(',')}`)
         const answer = (await NORTHWIND_BACKEND.routes['/api/bootstrap']({ url, method: 'GET', params: {}, body: null })) as Response
         const lines = (await answer.text()).trim().split('\n').map(line => JSON.parse(line))
