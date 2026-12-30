@@ -246,6 +246,38 @@ describe('a turn on Antigravity', () => {
         expect((error?.error as Error).message).toBe('Google needs to verify this account · https://accounts.google.com/signin/continue?sarp=1')
     })
 
+    describe('on an account Google turned Antigravity off for', () => {
+        const DISABLED = 'This service has been disabled in this account for violation of Terms of Service.'
+        const SUSPENDED = "Google suspended this account's Antigravity access"
+        const agyOn = (id: string) => antigravityLanguageModel({ connection: { ...connection, id }, model: 'agy/gemini-4-hydrogen', agentId: 'agent-1', authRecheckDelaysMs: [60_000] })
+        const errorOf = (parts: Part[]) => (parts.find(part => part.type === 'error')?.error as Error).message
+
+        it('says so when Google wrote it as the text of the turn, never showing it as an answer', async () => {
+            fake.set({ acp: { turn: [{ sessionUpdate: 'agent_message_chunk', content: { type: 'text', text: 'PERMISSION_DENIED (code 403): ' }, messageId: 'step-1' }, { sessionUpdate: 'agent_message_chunk', content: { type: 'text', text: DISABLED }, messageId: 'step-1' }] } })
+            const parts = await partsOf(agyOn('agy-suspended-text').model, [userTurn('Hello')])
+            expect(parts.some(part => part.type === 'text-delta')).toBe(false)
+            expect(errorOf(parts)).toBe(SUSPENDED)
+        })
+
+        it('says so when the turn is refused, whether the message or its details carry the sentence', async () => {
+            fake.set({ acp: { promptError: { code: -32603, message: 'Internal error', data: { details: DISABLED } } } })
+            expect(errorOf(await partsOf(agyOn('agy-suspended-turn').model, [userTurn('Hello')]))).toBe(SUSPENDED)
+        })
+
+        it('says so at once when no session opens, without trying the sign-in again', async () => {
+            fake.set({ acp: { newSessionError: { code: -32000, message: `Authentication required: ${DISABLED}` } } })
+            await expect(agyOn('agy-suspended-session').model.doStream({ prompt: [userTurn('Hello')] } as never)).rejects.toThrow(SUSPENDED)
+            expect(sent('session/new')).toHaveLength(1)
+        })
+    })
+
+    it('lets an answer about an API error through, whole, even cut right after those words', async () => {
+        fake.set({ acp: { turn: [{ sessionUpdate: 'agent_message_chunk', content: { type: 'text', text: 'API error' }, messageId: 'step-1' }, { sessionUpdate: 'agent_message_chunk', content: { type: 'text', text: 's in your code come from the missing token.' }, messageId: 'step-1' }] } })
+        const parts = await partsOf(antigravityLanguageModel({ connection, model: 'agy/gemini-4-hydrogen', agentId: 'agent-1' }).model, [userTurn('Why?')])
+        expect(parts.filter(part => part.type === 'text-delta').map(part => part.delta).join('')).toBe('API errors in your code come from the missing token.')
+        expect(parts.some(part => part.type === 'error')).toBe(false)
+    })
+
     it('lets an answer that only looked like a failure through, whole', async () => {
         fake.set({ acp: { turn: [{ sessionUpdate: 'agent_message_chunk', content: { type: 'text', text: '⚠ Careful: ' }, messageId: 'step-1' }, { sessionUpdate: 'agent_message_chunk', content: { type: 'text', text: 'the file is large.' }, messageId: 'step-1' }] } })
         const agy = antigravityLanguageModel({ connection, model: 'agy/gemini-4-hydrogen', agentId: 'agent-1' })

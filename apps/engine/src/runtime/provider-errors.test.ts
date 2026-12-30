@@ -3,7 +3,7 @@ import { createOpenAI } from '@ai-sdk/openai'
 import { APICallError, generateText, LoadAPIKeyError, RetryError } from 'ai'
 import { classifyChatError, describeSubscriptionLimit, RERUN_BUDGET_ERROR_CODE, RUN_ERROR_CODES } from '@rerun/contracts'
 import { customEndpointFetch } from '../agents/custom-endpoint-fetch.js'
-import { chatGptWorkspaceError, classifyFinishReason, classifyProviderError, errorMessageOf, isFailedFinish, isFetchTimeout, openAiCreditsError, ProviderRefusedError, refusalReason, STREAM_CUT_RAW_REASON, switchReasonOf, unreachableEndpointError, upstreamReason } from './provider-errors.js'
+import { chatGptWorkspaceError, classifyFinishReason, classifyProviderError, errorMessageOf, isFailedFinish, isFetchTimeout, isSuspendedAccount, openAiCreditsError, ProviderRefusedError, refusalReason, STREAM_CUT_RAW_REASON, switchReasonOf, unreachableEndpointError, upstreamReason } from './provider-errors.js'
 
 const apiError = (init: { statusCode?: number; message?: string; data?: unknown; isRetryable?: boolean; responseBody?: string }) =>
     new APICallError({
@@ -261,6 +261,15 @@ describe('classifyProviderError', () => {
     it('waits for no window on a Google account its owner has to verify, and asks no sign-in again', () => {
         const error = new Error('Google needs to verify this account · https://accounts.google.com/signin/continue?sarp=1')
         expect(classifyProviderError('antigravity', error)).toBeNull()
+        expect(classifyChatError(error.message)).toBe('usage_limit')
+    })
+
+    it('hands an account Google suspended to a backup, waiting for no window, while the chat words it like a limit', () => {
+        const error = new Error("Google suspended this account's Antigravity access")
+        expect(classifyProviderError('antigravity', error)).toBe(RUN_ERROR_CODES.unauthorized)
+        expect(switchReasonOf(RUN_ERROR_CODES.unauthorized)).toBe('signedOut')
+        expect(isSuspendedAccount(error)).toBe(true)
+        expect(isSuspendedAccount(new Error('Antigravity sign-in refused (401)'))).toBe(false)
         expect(classifyChatError(error.message)).toBe('usage_limit')
     })
 

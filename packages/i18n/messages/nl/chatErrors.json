@@ -84,7 +84,8 @@
             "grokNoSubscription": "Geen Grok-abonnement",
             "kimiNoPlan": "Geen Kimi Code-abonnement",
             "googleFreeTier": "{model} zit niet in de gratis laag van Google",
-            "antigravityVerify": "Google moet dit account verifiëren"
+            "antigravityVerify": "Google moet dit account verifiëren",
+            "antigravitySuspended": "Google heeft je toegang tot Antigravity opgeschort"
         },
         "messages": {
             "openaiCredits": "Je OpenAI API-account heeft geen tegoed meer. Voeg credits toe op platform.openai.com, of zet deze coworker op een ander model.",
@@ -114,7 +115,8 @@
             "sessionResets": "Je {plan}-abonnement heeft het huidige gebruiksvenster opgemaakt. Het vult zich weer om {resetsAt}; zet deze coworker in de tussentijd op een ander model.",
             "session": "Je {plan}-abonnement heeft het huidige gebruiksvenster opgemaakt. Het vult zich vanzelf weer; zet deze coworker in de tussentijd op een ander model.",
             "antigravityVerify": "Google houdt dit account tegen tot het geverifieerd is. Open Antigravity met dit account en stuur het een bericht, zoals \"hoi\": Google start dan zijn controle. Rond die af en verstuur je bericht hier opnieuw. Start er geen controle, bevestig dan je leeftijd op {url} en wacht een paar minuten zonder VPN of proxy.",
-            "antigravityVerifyLink": "Google houdt dit account tegen tot je het verifieert. Open {url}, volg de stappen van Google en verstuur je bericht opnieuw."
+            "antigravityVerifyLink": "Google houdt dit account tegen tot je het verifieert. Open {url}, volg de stappen van Google en verstuur je bericht opnieuw.",
+            "antigravitySuspended": "Google heeft die uitgezet vanwege zijn voorwaarden. Je Google-account werkt nog. Ga in beroep bij Google of kies een ander model om verder te gaan."
         }
     },
     "noAi": {

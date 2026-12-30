@@ -259,7 +259,8 @@
         "back": "Ліміт {plan} оновлено. Знову на {model}.",
         "backSignedIn": "{plan}: знову підключено. Знову на {model}.",
         "failed": "{plan}: недоступний · {model}",
-        "signedOut": "{plan}: виконано вихід · {model}"
+        "signedOut": "{plan}: виконано вихід · {model}",
+        "suspended": "{plan}: доступ призупинено · {model}"
     },
     "limitPause": {
         "resumesAt": "продовжить о {time}",

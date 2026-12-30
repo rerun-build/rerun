@@ -7,7 +7,7 @@ import { armCreditLatch, armPlanLimitLatch } from '../../connections/plan-limits
 import type { LoadedConnection } from '../../connections/types.js'
 import { logger } from '../../lib/logger.js'
 import { armBudgetLatch } from '../budget-latch.js'
-import { chatGptWorkspaceError, ClaudeSignInRenewedError, errorMessageOf, isFetchTimeout, openAiCreditsError, paymentRequired, ProviderRefusedError, refusalReason, unreachableEndpointError } from '../provider-errors.js'
+import { chatGptWorkspaceError, ClaudeSignInRenewedError, errorMessageOf, isFetchTimeout, isSuspendedAccount, openAiCreditsError, paymentRequired, ProviderRefusedError, refusalReason, unreachableEndpointError } from '../provider-errors.js'
 import { DISK_FULL_MESSAGE, isDiskFullError } from '../resources/disk.js'
 import { diskIsShortNow, MACHINE_BUSY_MESSAGE, machineIsBusy } from '../resources/monitor.js'
 
@@ -58,7 +58,7 @@ export async function applyRunErrorEffects(errorCode: RunErrorCode | null, { pro
     }
     // The token is still on file, so the connection would keep reading "Ready" while every
     // run on it fails. The keyless Rerun connection answers for the hub's key, not the user's.
-    if (errorCode === RUN_ERROR_CODES.unauthorized && connection && connection.id !== RERUN_CONNECTION_ID) recordCredentialRejected(connection.id)
+    if (errorCode === RUN_ERROR_CODES.unauthorized && connection && connection.id !== RERUN_CONNECTION_ID) recordCredentialRejected(connection.id, Date.now(), { suspended: isSuspendedAccount(error) })
     // Codex's and Grok's answer to a real request outranks the list they gave: the model is
     // greyed out from now on, and a box default naming it moves to one the account serves.
     if (errorCode === RUN_ERROR_CODES.modelNotInPlan && providerRuntime(provider).refusesUnlistedModels && connection) {

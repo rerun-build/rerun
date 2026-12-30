@@ -84,7 +84,8 @@
             "grokNoSubscription": "Aucun abonnement Grok",
             "kimiNoPlan": "Aucun forfait Kimi Code",
             "googleFreeTier": "{model} n'est pas inclus dans l'offre gratuite de Google",
-            "antigravityVerify": "Google doit vérifier ce compte"
+            "antigravityVerify": "Google doit vérifier ce compte",
+            "antigravitySuspended": "Google a suspendu votre accès à Antigravity"
         },
         "messages": {
             "openaiCredits": "Votre compte API OpenAI n'a plus de crédits. Ajoutez des crédits sur platform.openai.com, ou passez ce coworker sur un autre modèle.",
@@ -114,7 +115,8 @@
             "sessionResets": "Votre forfait {plan} a épuisé sa fenêtre d'utilisation actuelle. Elle se recharge à {resetsAt} ; en attendant, passez ce coworker sur un autre modèle.",
             "session": "Votre forfait {plan} a épuisé sa fenêtre d'utilisation actuelle. Elle se recharge d'elle-même ; en attendant, passez ce coworker sur un autre modèle.",
             "antigravityVerify": "Google bloque ce compte tant qu’il n’est pas vérifié. Ouvrez Antigravity avec ce compte et envoyez-lui un message, par exemple « bonjour » : Google lance alors sa vérification. Terminez-la, puis renvoyez votre message ici. Si rien ne se lance, confirmez votre âge sur {url} et attendez quelques minutes sans VPN ni proxy.",
-            "antigravityVerifyLink": "Google bloque ce compte tant que vous ne l’avez pas vérifié. Ouvrez {url}, suivez les étapes de Google, puis renvoyez votre message."
+            "antigravityVerifyLink": "Google bloque ce compte tant que vous ne l’avez pas vérifié. Ouvrez {url}, suivez les étapes de Google, puis renvoyez votre message.",
+            "antigravitySuspended": "Google l'a coupé en vertu de ses conditions. Votre compte Google fonctionne toujours. Faites appel auprès de Google, ou choisissez un autre modèle pour continuer."
         }
     },
     "noAi": {

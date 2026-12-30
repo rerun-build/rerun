@@ -259,7 +259,8 @@
         "back": "{plan}: limit obnoven. Zpět na {model}.",
         "backSignedIn": "{plan}: znovu připojeno. Zpět na {model}.",
         "failed": "{plan}: nedostupné · {model}",
-        "signedOut": "{plan}: odhlášeno · {model}"
+        "signedOut": "{plan}: odhlášeno · {model}",
+        "suspended": "{plan}: pozastaveno · {model}"
     },
     "limitPause": {
         "resumesAt": "pokračuje v {time}",

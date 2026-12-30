@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { agyToolCall, isAgyFileRead, isClientMcpCall } from './antigravity-stream.js'
+import { agyFailureOf, agyToolCall, isAgyFileRead, isClientMcpCall, opensLikeAFailure } from './antigravity-stream.js'
 
 describe('agyToolCall', () => {
     it('writes an eager tool of a client server the way Claude names it, without the summary Antigravity adds', () => {
@@ -55,5 +55,32 @@ describe('isAgyFileRead', () => {
         expect(isAgyFileRead({ name: 'run_command', kind: 'execute' })).toBe(false)
         expect(isAgyFileRead({ name: 'mcp_rerun_echo', kind: 'other' })).toBe(false)
         expect(isAgyFileRead({})).toBe(false)
+    })
+})
+
+describe('an account Google turned Antigravity off for', () => {
+    const DISABLED = 'This service has been disabled in this account for violation of Terms of Service. If you believe this is an error, please contact support.'
+
+    it.each([
+        ['with its status', `PERMISSION_DENIED (code 403): ${DISABLED}`],
+        ['after a warning sign', `⚠ API error: PERMISSION_DENIED (code 403): ${DISABLED}`],
+        ['on its own', DISABLED],
+        ['after a failed eligibility check', `Eligibility check failed: ${DISABLED} Verify your account to continue: https://accounts.google.com/signin/continue`],
+    ])('holds the sentence back and reads a suspension %s', (_, text) => {
+        expect(opensLikeAFailure(text)).toBe(true)
+        expect(agyFailureOf(text)).toEqual({ kind: 'suspended' })
+    })
+
+    it('leaves another refused permission as the failure it is', () => {
+        expect(agyFailureOf('PERMISSION_DENIED (code 403): Cloud Code API is not enabled.')).toEqual({ kind: 'other', text: 'PERMISSION_DENIED (code 403): Cloud Code API is not enabled.' })
+    })
+
+    it.each(['API errors in your code come from the missing token.', 'PERMISSION_DENIED means the service account lacks a role.'])('leaves an answer about an error alone: %s', text => {
+        expect(opensLikeAFailure(text)).toBe(false)
+        expect(agyFailureOf(text)).toBeNull()
+    })
+
+    it.each(['PERMISSION_DENIED', 'PERMISSION_DENIED (code', 'API error', 'API error: '])('holds back a first piece that stops inside the code: %s', piece => {
+        expect(opensLikeAFailure(piece)).toBe(true)
     })
 })

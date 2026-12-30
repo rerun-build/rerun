@@ -259,7 +259,8 @@
         "back": "{plan} is gereset. Weer op {model}.",
         "backSignedIn": "{plan} is weer verbonden. Weer op {model}.",
         "failed": "{plan} niet beschikbaar · {model}",
-        "signedOut": "{plan} uitgelogd · {model}"
+        "signedOut": "{plan} uitgelogd · {model}",
+        "suspended": "{plan} opgeschort · {model}"
     },
     "limitPause": {
         "resumesAt": "gaat verder om {time}",

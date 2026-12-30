@@ -11,6 +11,8 @@ export type FakeAcpSettings = {
     goneSessions?: string[]
     refusedModels?: string[]
     authRequired?: boolean
+    newSessionError?: { code: number; message: string; data?: unknown }
+    promptError?: { code: number; message: string; data?: unknown }
 }
 
 export type FakeAgySettings = { email?: string; refreshToken?: string; noLink?: boolean; usage?: string; usageExit?: number; acp?: FakeAcpSettings }

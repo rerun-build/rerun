@@ -259,7 +259,8 @@
         "back": "تمت إعادة ضبط {plan}. العودة إلى {model}.",
         "backSignedIn": "تمت إعادة الاتصال بـ {plan}. العودة إلى {model}.",
         "failed": "{plan} غير متاح · {model}",
-        "signedOut": "تم تسجيل الخروج من {plan} · {model}"
+        "signedOut": "تم تسجيل الخروج من {plan} · {model}",
+        "suspended": "تم تعليق {plan} · {model}"
     },
     "limitPause": {
         "resumesAt": "يستأنف في {time}",

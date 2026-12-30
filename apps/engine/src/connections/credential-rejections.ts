@@ -3,28 +3,35 @@
 // while every run fails. Kept in memory like plan-limits.ts: after a restart, the next run that
 // fails raises it again, so nothing here is worth a file a restored data-dir would have to carry.
 // `at`: when it was last turned away. `announced`: the hub already heard a backup took over from it.
-const rejected = new Map<string, { at: number; announced: boolean }>()
+// `suspended`: the provider turned the account off, until a new sign-in or a run that goes through.
+const rejected = new Map<string, { at: number; announced: boolean; suspended: boolean }>()
 
 // A backup serves a signed-out account's runs: one of them tries the account again this often, since
 // nothing else would bring it back when it signs in again outside Rerun (a key turned on again).
 export const SIGNED_OUT_RETRY_MS = 30 * 60_000
 
-export function recordCredentialRejected(connectionId: string, now = Date.now()): void {
-    rejected.set(connectionId, { at: now, announced: rejected.get(connectionId)?.announced ?? false })
+export function recordCredentialRejected(connectionId: string, now = Date.now(), { suspended = false } = {}): void {
+    const known = rejected.get(connectionId)
+    rejected.set(connectionId, { at: now, announced: known?.announced ?? false, suspended: suspended || (known?.suspended ?? false) })
 }
 
 export function isCredentialRejected(connectionId: string): boolean {
     return rejected.has(connectionId)
 }
 
+export function isAccountSuspended(connectionId: string): boolean {
+    return rejected.get(connectionId)?.suspended ?? false
+}
+
 export function forgetCredentialRejected(connectionId: string): void {
     rejected.delete(connectionId)
 }
 
-// Whether this run tries the account again: the first to ask once the delay is over, alone.
+// Whether this run tries the account again: the first to ask once the delay is over, alone. Never a
+// suspended one while a backup serves its runs. With no backup, every run still goes to it.
 export function claimCredentialRetry(connectionId: string, now = Date.now()): boolean {
     const entry = rejected.get(connectionId)
-    if (!entry || now - entry.at < SIGNED_OUT_RETRY_MS) return false
+    if (!entry || entry.suspended || now - entry.at < SIGNED_OUT_RETRY_MS) return false
     entry.at = now
     return true
 }

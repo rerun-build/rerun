@@ -126,6 +126,7 @@ function serveAcp(acp) {
         if (method === 'initialize') return send({ id, result: { protocolVersion: 1, agentInfo: { name: 'Antigravity ACP Server', version: '1.5.32' }, agentCapabilities: { loadSession: true, mcpCapabilities: { http: true } } } })
         if (method === 'session/new') {
             if (acp.authRequired) return send({ id, error: { code: -32000, message: 'Authentication required' } })
+            if (acp.newSessionError) return send({ id, error: acp.newSessionError })
             const sessionId = `session-${++sessions}`
             takeServers(sessionId, params.mcpServers)
             return send({ id, result: session(sessionId) })
@@ -140,6 +141,7 @@ function serveAcp(acp) {
             return send({ id, result: {} })
         }
         if (method === 'session/prompt') {
+            if (acp.promptError) return send({ id, error: acp.promptError })
             current = { id, cancelled: false }
             return void turn(id, params.sessionId)
         }

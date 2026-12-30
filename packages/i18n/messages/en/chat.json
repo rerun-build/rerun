@@ -401,7 +401,8 @@
         "back": "{plan} reset. Back on {model}.",
         "backSignedIn": "{plan} reconnected. Back on {model}.",
         "failed": "{plan} unavailable · {model}",
-        "signedOut": "{plan} signed out · {model}"
+        "signedOut": "{plan} signed out · {model}",
+        "suspended": "{plan} suspended · {model}"
     },
     "limitPause": {
         "resumesAt": "resumes at {time}",

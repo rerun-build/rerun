@@ -26,6 +26,7 @@ export function ProviderSwitchDivider({ change }: { change: ProviderSwitch }) {
         if (change.kind === 'back') return t(change.reason === 'signedOut' ? 'backSignedIn' : 'back', { plan: planName(change.to, brand), model })
         const plan = planName(change.from, brand)
         if (change.reason === 'error') return t('failed', { plan, model })
+        if (change.suspended) return t('suspended', { plan, model })
         if (change.reason === 'signedOut') return t('signedOut', { plan, model })
         if (!change.resetsAt || Date.parse(change.resetsAt) <= now) return t('limit', { plan, model })
         const time = messageTime(change.resetsAt, locale)

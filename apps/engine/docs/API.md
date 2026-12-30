@@ -555,6 +555,11 @@ first time a backup serves it, at a failed run or at the start of one, the engin
 `box.connection.signed_out` so the app asks for a new sign-in. The run back on it says so with a
 `back` marker whose `reason` is `signedOut`.
 
+An account Google suspended from Antigravity (the run's `error` is `Google suspended this account's
+Antigravity access`) moves the same way. Its marker keeps `reason: "signedOut"` and adds `suspended: true`,
+and while a backup serves its runs, none tries the account again until it is signed in again. With no
+backup free, each run still goes to the account, and the first one that goes through clears the suspension.
+
 ### `POST /connections`
 
 ```json

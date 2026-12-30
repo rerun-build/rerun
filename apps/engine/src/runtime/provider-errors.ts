@@ -1,5 +1,5 @@
 import { APICallError, LoadAPIKeyError, RetryError } from 'ai'
-import { ANTHROPIC_KEY_NOT_SCOPED, ANTIGRAVITY_VERIFY_ACCOUNT, CHATGPT_SPEND_CAP, CHATGPT_WORKSPACE_CREDITS, CHATGPT_WORKSPACE_LIMIT, CONTEXT_WINDOW, googleQuotaOf, MODEL_NOT_IN_PLAN, OPENAI_API_CREDITS_USED_UP, PROVIDER_OVERLOADED, PROVIDER_UNAUTHORIZED, RERUN_BUDGET_ERROR_CODE, RUN_ERROR_CODES, stripErrorPrefix, SUBSCRIPTION_LIMIT, urlHost, type Provider, type RunErrorCode } from '@rerun/contracts'
+import { ANTHROPIC_KEY_NOT_SCOPED, ANTIGRAVITY_SUSPENDED, ANTIGRAVITY_VERIFY_ACCOUNT, CHATGPT_SPEND_CAP, CHATGPT_WORKSPACE_CREDITS, CHATGPT_WORKSPACE_LIMIT, CONTEXT_WINDOW, googleQuotaOf, MODEL_NOT_IN_PLAN, OPENAI_API_CREDITS_USED_UP, PROVIDER_OVERLOADED, PROVIDER_UNAUTHORIZED, RERUN_BUDGET_ERROR_CODE, RUN_ERROR_CODES, stripErrorPrefix, SUBSCRIPTION_LIMIT, urlHost, type Provider, type RunErrorCode } from '@rerun/contracts'
 import type { SwitchReason } from '../agents/backups.js'
 import { parseJsonOr } from '../lib/json.js'
 import { isRerunBudgetError } from './budget-latch.js'
@@ -236,6 +236,11 @@ export function switchReasonOf(errorCode: RunErrorCode | null | undefined): Swit
     return errorCode != null && PASSING_FAILURES.has(errorCode) ? 'error' : null
 }
 
+// An account its provider turned off: no window and no new try brings it back, only its owner's appeal.
+export function isSuspendedAccount(error: unknown): boolean {
+    return errorText(error).toLowerCase().includes(ANTIGRAVITY_SUSPENDED.toLowerCase())
+}
+
 export function classifyProviderError(provider: Provider, error: unknown): RunErrorCode | null {
     if (provider === 'rerun' && isRerunBudgetError(error)) return RERUN_BUDGET_ERROR_CODE
     const text = `${errorText(error)} ${upstreamReason(error) ?? ''} ${providerErrorCodeOf(error) ?? ''}`
@@ -249,6 +254,8 @@ export function classifyProviderError(provider: Provider, error: unknown): RunEr
     if (googleQuota === 'model_excluded') return RUN_ERROR_CODES.modelNotInPlan
     if (googleQuota === 'per_minute') return RUN_ERROR_CODES.overloaded
     if (MODEL_NOT_IN_PLAN.test(text)) return RUN_ERROR_CODES.modelNotInPlan
+    // Worded like a plan limit in the chat as well, but a backup takes over and nothing is waited for.
+    if (isSuspendedAccount(error)) return RUN_ERROR_CODES.unauthorized
     // The chat words it like a plan limit, but no window brings the account back: only its owner can,
     // at Google. Neither waited for nor handed to a backup, and not a sign-in to renew either.
     if (text.toLowerCase().includes(ANTIGRAVITY_VERIFY_ACCOUNT.toLowerCase())) return null

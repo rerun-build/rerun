@@ -69,11 +69,13 @@ export const GROK_MODEL_NOT_IN_PLAN = 'Grok plan does not include'
 // What the engine stores when a Google AI plan refuses a run, in place of Antigravity's own words: a
 // spent window of the model's quota group ("Google AI plan limit reached: weekly window, Gemini models
 // · resets Dec 23, 10:09 AM UTC"), a model the account's tier does not serve ("Google AI plan does not
-// include `agy/gemini-4-neon`"), or an account Google wants verified before it serves it, with the link
-// Google gave ("Google needs to verify this account · https://accounts.google.com/…").
+// include `agy/gemini-4-neon`"), an account Google wants verified before it serves it, with the link
+// Google gave ("Google needs to verify this account · https://accounts.google.com/…"), or an account
+// Google turned Antigravity off for, over its terms.
 export const ANTIGRAVITY_LIMIT = 'Google AI plan limit reached'
 export const ANTIGRAVITY_MODEL_NOT_IN_PLAN = 'Google AI plan does not include'
 export const ANTIGRAVITY_VERIFY_ACCOUNT = 'Google needs to verify this account'
+export const ANTIGRAVITY_SUSPENDED = "Google suspended this account's Antigravity access"
 
 // What the engine stores when a Kimi Code plan refuses a run, in place of Kimi's own words: a spent window
 // ("Kimi Code limit reached: 5-hour window · resets Dec 18, 3:00 PM UTC", weekly or monthly), an account
@@ -122,7 +124,7 @@ export const CUSTOM_ENDPOINT_REFUSED = 'Custom endpoint refused the request'
 // "The 'gpt-6-astra' model is not supported when using Codex with a ChatGPT account".
 // Shared with the engine's `classifyProviderError`, so both ends agree.
 export const SUBSCRIPTION_LIMIT =
-    /hit your (?:session|weekly|opus|sonnet|usage) limit|usage limit reached|usage_limit_exceeded|5-hour limit|quota exceeded|monthly spend limit|usage credits|not supported when using codex with a chatgpt account|does not exist or you do not have access|opencode console credits used up|opencode go limit reached|active opencode go subscription is required|openai api credits used up|no credits remaining|insufficient_quota|credit balance is too low|reached your specified (?:workspace )?api usage limits|workspace is out of credits\. (?:add credits to continue|ask your workspace owner)|hit your spend cap set (?:in|by)|grok weekly limit reached|no grok subscription on this xai account|grok plan does not include|google ai plan limit reached|google ai plan does not include|google needs to verify this account|kimi code limit reached|no kimi code plan on this kimi account|kimi code plan does not include|azure resource has no deployment|microsoft 365 copilot limit reached|microsoft 365 copilot does not serve|no microsoft 365 copilot licence on this account/i
+    /hit your (?:session|weekly|opus|sonnet|usage) limit|usage limit reached|usage_limit_exceeded|5-hour limit|quota exceeded|monthly spend limit|usage credits|not supported when using codex with a chatgpt account|does not exist or you do not have access|opencode console credits used up|opencode go limit reached|active opencode go subscription is required|openai api credits used up|no credits remaining|insufficient_quota|credit balance is too low|reached your specified (?:workspace )?api usage limits|workspace is out of credits\. (?:add credits to continue|ask your workspace owner)|hit your spend cap set (?:in|by)|grok weekly limit reached|no grok subscription on this xai account|grok plan does not include|google ai plan limit reached|google ai plan does not include|google needs to verify this account|google suspended this account's antigravity access|kimi code limit reached|no kimi code plan on this kimi account|kimi code plan does not include|azure resource has no deployment|microsoft 365 copilot limit reached|microsoft 365 copilot does not serve|no microsoft 365 copilot licence on this account/i
 
 // The subset of `SUBSCRIPTION_LIMIT` that names OpenAI: the engine's sentence, or OpenAI's own one,
 // which points at platform.openai.com. An OpenAI-compatible gateway answering `insufficient_quota`

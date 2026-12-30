@@ -259,7 +259,8 @@
         "back": "{plan} је обновљен. Поново ради {model}.",
         "backSignedIn": "{plan} је поново на вези. Поново ради {model}.",
         "failed": "{plan} није на располагању · {model}",
-        "signedOut": "{plan} је без пријаве · {model}"
+        "signedOut": "{plan} је без пријаве · {model}",
+        "suspended": "{plan} је суспендован · {model}"
     },
     "limitPause": {
         "resumesAt": "наставља се у {time}",

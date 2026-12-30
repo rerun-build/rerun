@@ -259,7 +259,8 @@
         "back": "{plan} est réinitialisé. Retour sur {model}.",
         "backSignedIn": "{plan} est reconnecté. Retour sur {model}.",
         "failed": "{plan} indisponible · {model}",
-        "signedOut": "{plan} déconnecté · {model}"
+        "signedOut": "{plan} déconnecté · {model}",
+        "suspended": "{plan} suspendu · {model}"
     },
     "limitPause": {
         "resumesAt": "reprise à {time}",

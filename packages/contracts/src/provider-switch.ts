@@ -26,6 +26,9 @@ export const providerSwitchSchema = z.object({
   // its provider signed out. Absent on the lines written before it existed, which were all limits. A
   // line back from a signed-out account says `signedOut` too.
   reason: z.enum(["limit", "error", "signedOut"]).optional(),
+  // With `signedOut`, an account its provider suspended. Apart from `reason`, whose values the builds of
+  // the app already installed know by heart.
+  suspended: z.boolean().optional(),
 });
 export type ProviderSwitch = z.infer<typeof providerSwitchSchema>;
 

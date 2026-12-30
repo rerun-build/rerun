@@ -259,7 +259,8 @@
         "back": "{plan} diset semula. Guna {model}.",
         "backSignedIn": "{plan} disambung semula. Kembali ke {model}.",
         "failed": "{plan} tidak tersedia · {model}",
-        "signedOut": "{plan} log keluar · {model}"
+        "signedOut": "{plan} log keluar · {model}",
+        "suspended": "{plan} digantung · {model}"
     },
     "limitPause": {
         "resumesAt": "sambung pada {time}",

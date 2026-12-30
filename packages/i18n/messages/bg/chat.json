@@ -259,7 +259,8 @@
         "back": "{plan} е нулиран. Отново на {model}.",
         "backSignedIn": "{plan} е свързан отново. Отново на {model}.",
         "failed": "{plan} не е наличен · {model}",
-        "signedOut": "Изход от {plan} · {model}"
+        "signedOut": "Изход от {plan} · {model}",
+        "suspended": "{plan}: спрян достъп · {model}"
     },
     "limitPause": {
         "resumesAt": "продължава в {time}",

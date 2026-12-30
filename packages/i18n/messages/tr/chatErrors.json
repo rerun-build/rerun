@@ -84,7 +84,8 @@
             "grokNoSubscription": "Grok aboneliği yok",
             "kimiNoPlan": "Kimi Code planı yok",
             "googleFreeTier": "{model}, Google'ın ücretsiz katmanında yok",
-            "antigravityVerify": "Google bu hesabı doğrulamalı"
+            "antigravityVerify": "Google bu hesabı doğrulamalı",
+            "antigravitySuspended": "Google, Antigravity erişiminizi askıya aldı"
         },
         "messages": {
             "openaiCredits": "OpenAI API hesabınızda kredi kalmadı. platform.openai.com üzerinden kredi ekleyin veya bu coworker'ı başka bir modele geçirin.",
@@ -114,7 +115,8 @@
             "sessionResets": "{plan} planınız mevcut kullanım penceresini tüketti. Yenilenme zamanı: {resetsAt}. Bu arada bu coworker'ı başka bir modele geçirin.",
             "session": "{plan} planınız mevcut kullanım penceresini tüketti. Kendiliğinden yenilenecek; bu arada bu coworker'ı başka bir modele geçirin.",
             "antigravityVerify": "Google, doğrulanana kadar bu hesabı bekletiyor. Antigravity'yi bu hesapla açıp ona \"merhaba\" gibi bir mesaj gönderin: Google o zaman doğrulamayı başlatır. Doğrulamayı tamamlayın, ardından mesajınızı burada yeniden gönderin. Doğrulama başlamazsa yaşınızı {url} adresinde onaylayın ve VPN veya proxy olmadan birkaç dakika bekleyin.",
-            "antigravityVerifyLink": "Google, doğrulayana kadar bu hesabı bekletiyor. {url} adresini açın, Google'ın adımlarını izleyin, ardından mesajınızı yeniden gönderin."
+            "antigravityVerifyLink": "Google, doğrulayana kadar bu hesabı bekletiyor. {url} adresini açın, Google'ın adımlarını izleyin, ardından mesajınızı yeniden gönderin.",
+            "antigravitySuspended": "Google, erişimi kendi şartları nedeniyle kapattı. Google hesabınız çalışmaya devam ediyor. Google'a itiraz edin veya devam etmek için başka bir model seçin."
         }
     },
     "noAi": {

@@ -259,7 +259,8 @@
         "back": "{plan} sıfırlandı. Yine {model} kullanılıyor.",
         "backSignedIn": "{plan} yeniden bağlandı. Yine {model}.",
         "failed": "{plan} kullanılamıyor · {model}",
-        "signedOut": "{plan} oturumu kapandı · {model}"
+        "signedOut": "{plan} oturumu kapandı · {model}",
+        "suspended": "{plan} askıya alındı · {model}"
     },
     "limitPause": {
         "resumesAt": "{time} saatinde devam eder",

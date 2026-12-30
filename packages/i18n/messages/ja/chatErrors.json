@@ -84,7 +84,8 @@
             "grokNoSubscription": "Grokのサブスクリプションがありません",
             "kimiNoPlan": "Kimi Codeのプランがありません",
             "googleFreeTier": "{model}はGoogleの無料枠に含まれていません",
-            "antigravityVerify": "Googleでこのアカウントの確認が必要です"
+            "antigravityVerify": "Googleでこのアカウントの確認が必要です",
+            "antigravitySuspended": "GoogleがAntigravityの利用を停止しました"
         },
         "messages": {
             "openaiCredits": "OpenAI APIアカウントのクレジットが残っていません。platform.openai.comでクレジットを追加するか、このコワーカーを別のモデルに切り替えてください。",
@@ -114,7 +115,8 @@
             "sessionResets": "{plan}プランの現在の使用枠を使い切りました。{resetsAt}に回復します。それまでは、このコワーカーを別のモデルに切り替えてください。",
             "session": "{plan}プランの現在の使用枠を使い切りました。自動的に回復します。それまでは、このコワーカーを別のモデルに切り替えてください。",
             "antigravityVerify": "このアカウントは確認が済むまでGoogleに保留されています。このアカウントでAntigravityを開き、「こんにちは」などのメッセージを送信すると、Googleが確認を始めます。確認を完了してから、ここでもう一度メッセージを送信してください。確認が始まらない場合は、{url} で年齢を確認し、VPNやプロキシを使わずに数分待ってください。",
-            "antigravityVerifyLink": "このアカウントは確認が済むまでGoogleに保留されています。{url}を開き、Googleの手順に従ってから、もう一度メッセージを送信してください。"
+            "antigravityVerifyLink": "このアカウントは確認が済むまでGoogleに保留されています。{url}を開き、Googleの手順に従ってから、もう一度メッセージを送信してください。",
+            "antigravitySuspended": "Googleの規約に基づく停止です。Googleアカウントは引き続き使えます。Googleに異議を申し立てるか、別のモデルを選択してください。"
         }
     },
     "noAi": {

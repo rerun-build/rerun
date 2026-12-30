@@ -84,7 +84,8 @@
             "grokNoSubscription": "Chưa đăng ký Grok",
             "kimiNoPlan": "Chưa có gói Kimi Code",
             "googleFreeTier": "{model} không có trong gói miễn phí của Google",
-            "antigravityVerify": "Google cần xác minh tài khoản này"
+            "antigravityVerify": "Google cần xác minh tài khoản này",
+            "antigravitySuspended": "Google đã tạm ngưng quyền truy cập Antigravity của bạn"
         },
         "messages": {
             "openaiCredits": "Tài khoản OpenAI API của bạn đã hết credit. Hãy thêm credit tại platform.openai.com, hoặc chuyển coworker này sang model khác.",
@@ -114,7 +115,8 @@
             "sessionResets": "Gói {plan} của bạn đã dùng hết khung sử dụng hiện tại. Khung sẽ được nạp lại lúc {resetsAt}; trong lúc đó hãy chuyển coworker này sang model khác.",
             "session": "Gói {plan} của bạn đã dùng hết khung sử dụng hiện tại. Khung sẽ tự nạp lại; trong lúc đó hãy chuyển coworker này sang model khác.",
             "antigravityVerify": "Google đang giữ tài khoản này cho đến khi được xác minh. Hãy mở Antigravity bằng tài khoản này và gửi cho nó một tin nhắn, chẳng hạn \"xin chào\": khi đó Google sẽ bắt đầu xác minh. Hoàn tất bước đó rồi gửi lại tin nhắn tại đây. Nếu không có bước xác minh nào bắt đầu, hãy xác nhận tuổi của bạn tại {url} và chờ vài phút mà không dùng VPN hay proxy.",
-            "antigravityVerifyLink": "Google đang giữ tài khoản này cho đến khi bạn xác minh. Hãy mở {url}, làm theo các bước của Google, rồi gửi lại tin nhắn."
+            "antigravityVerifyLink": "Google đang giữ tài khoản này cho đến khi bạn xác minh. Hãy mở {url}, làm theo các bước của Google, rồi gửi lại tin nhắn.",
+            "antigravitySuspended": "Google đã tắt quyền này theo điều khoản của họ. Tài khoản Google của bạn vẫn hoạt động. Hãy khiếu nại với Google hoặc chọn model khác để tiếp tục."
         }
     },
     "noAi": {

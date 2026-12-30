@@ -84,7 +84,8 @@
             "grokNoSubscription": "Tiada langganan Grok",
             "kimiNoPlan": "Tiada pelan Kimi Code",
             "googleFreeTier": "{model} tiada dalam peringkat percuma Google",
-            "antigravityVerify": "Google perlu mengesahkan akaun ini"
+            "antigravityVerify": "Google perlu mengesahkan akaun ini",
+            "antigravitySuspended": "Google menggantung akses Antigravity anda"
         },
         "messages": {
             "openaiCredits": "Akaun API OpenAI anda tiada baki kredit. Tambah kredit di platform.openai.com, atau tukar coworker ini ke model lain.",
@@ -114,7 +115,8 @@
             "sessionResets": "Pelan {plan} anda telah menghabiskan tetingkap penggunaan semasanya. Ia diisi semula pada {resetsAt}; sementara itu, tukar coworker ini ke model lain.",
             "session": "Pelan {plan} anda telah menghabiskan tetingkap penggunaan semasanya. Ia diisi semula secara sendiri; sementara itu, tukar coworker ini ke model lain.",
             "antigravityVerify": "Google menahan akaun ini sehingga ia disahkan. Buka Antigravity dengan akaun ini dan hantar mesej, contohnya \"hai\": Google kemudian memulakan semakannya. Selesaikannya, kemudian hantar mesej anda semula di sini. Jika tiada semakan bermula, sahkan umur anda di {url} dan tunggu beberapa minit tanpa VPN atau proksi.",
-            "antigravityVerifyLink": "Google menahan akaun ini sehingga anda mengesahkannya. Buka {url}, ikut langkah Google, kemudian hantar mesej anda semula."
+            "antigravityVerifyLink": "Google menahan akaun ini sehingga anda mengesahkannya. Buka {url}, ikut langkah Google, kemudian hantar mesej anda semula.",
+            "antigravitySuspended": "Google mematikannya kerana termanya. Akaun Google anda masih berfungsi. Buat rayuan kepada Google, atau pilih model lain untuk meneruskan."
         }
     },
     "noAi": {

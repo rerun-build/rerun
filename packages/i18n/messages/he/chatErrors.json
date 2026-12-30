@@ -84,7 +84,8 @@
             "grokNoSubscription": "אין מינוי ל-Grok",
             "kimiNoPlan": "אין תוכנית Kimi Code",
             "googleFreeTier": "{model} לא כלול בשכבה החינמית של Google",
-            "antigravityVerify": "Google צריכה לאמת את החשבון הזה"
+            "antigravityVerify": "Google צריכה לאמת את החשבון הזה",
+            "antigravitySuspended": "Google השעתה את הגישה שלך ל-Antigravity"
         },
         "messages": {
             "openaiCredits": "לא נשארו קרדיטים בחשבון OpenAI API שלך. אפשר להוסיף קרדיטים ב-platform.openai.com, או להעביר את העמית הזה למודל אחר.",
@@ -114,7 +115,8 @@
             "sessionResets": "תוכנית {plan} שלך ניצלה את חלון השימוש הנוכחי. הוא מתמלא שוב ב-{resetsAt}; בינתיים אפשר להעביר את העמית הזה למודל אחר.",
             "session": "תוכנית {plan} שלך ניצלה את חלון השימוש הנוכחי. הוא מתמלא שוב מעצמו; בינתיים אפשר להעביר את העמית הזה למודל אחר.",
             "antigravityVerify": "Google מחזיקה את החשבון הזה עד שיאומת. פתחו את Antigravity עם החשבון הזה ושלחו לו הודעה, למשל \"היי\": אז Google מתחילה את האימות. השלימו אותו ושלחו את ההודעה שוב כאן. אם שום אימות לא מתחיל, אשרו את גילכם ב-{url} והמתינו כמה דקות בלי VPN או פרוקסי.",
-            "antigravityVerifyLink": "Google מחזיקה את החשבון הזה עד שתאמתו אותו. פתחו את {url}, עקבו אחר השלבים של Google ושלחו את ההודעה שוב."
+            "antigravityVerifyLink": "Google מחזיקה את החשבון הזה עד שתאמתו אותו. פתחו את {url}, עקבו אחר השלבים של Google ושלחו את ההודעה שוב.",
+            "antigravitySuspended": "Google חסמה אותה בגלל התנאים שלה. חשבון Google שלך עדיין פועל. אפשר לערער בפני Google, או לבחור מודל אחר כדי להמשיך."
         }
     },
     "noAi": {

@@ -49,8 +49,9 @@ export function isAgyFileRead(call: Pick<AcpToolCall, 'name' | 'kind'>): boolean
 
 // Antigravity reports most failures as the text of the turn, often after a `⚠ `, then ends it as if
 // it went well (1.5.32; OpenBot and T3 Code read them the same way). A message that opens on one of
-// these is held back until the turn ends, then read.
-const FAILURE_OPENING = /^\s*(?:⚠\s*|Usage Limit Reached|Agent execution (?:terminated|error)|Eligibility check failed|Verification required|Please verify your account|RESOURCE_EXHAUSTED|(?:Individual|Third-party) quota reached|Authentication expired|MODEL_CAPACITY_EX)/u
+// these is held back until the turn ends, then read. Only its first piece is known then: a code that ends
+// it is held too, and goes out as an answer if a sentence follows.
+const FAILURE_OPENING = /^\s*(?:⚠\s*|(?:PERMISSION_DENIED|API error)\s*(?:$|[:(])|This service has been disabled in this account|Usage Limit Reached|Agent execution (?:terminated|error)|Eligibility check failed|Verification required|Please verify your account|RESOURCE_EXHAUSTED|(?:Individual|Third-party) quota reached|Authentication expired|MODEL_CAPACITY_EX)/u
 
 export function opensLikeAFailure(text: string): boolean {
     return FAILURE_OPENING.test(text)
@@ -59,6 +60,7 @@ export function opensLikeAFailure(text: string): boolean {
 export type AgyFailure =
     | { kind: 'quota'; resetsInMs: number | null }
     | { kind: 'verify'; url: string | null }
+    | { kind: 'suspended' }
     | { kind: 'capacity' }
     | { kind: 'auth' }
     | { kind: 'blocked' }
@@ -75,18 +77,28 @@ function goDurationMs(text: string): number | null {
 
 const VERIFY_LINK = /https:\/\/accounts\.google\.com\/[^\s"'<>)]+/
 
+// Google's 403 to an account it turned Antigravity off for. Its sentence is the same everywhere it was
+// reported (antigravity-cli#2326), what comes before it is not: "PERMISSION_DENIED (code 403): …".
+const SUSPENDED = /service has been disabled in this account for violation of terms of service|\btos_violation\b/i
+
+export function saysSuspended(text: string): boolean {
+    return SUSPENDED.test(text)
+}
+
 // What a held-back message says, or null when it was an answer after all.
 export function agyFailureOf(text: string): AgyFailure | null {
     if (/usage limit reached|(?:individual|third-party) quota reached/i.test(text)) {
         const resets = /\bresets? in ((?:\d+(?:\.\d+)?(?:ns|us|µs|μs|ms|h|m|s))+)/iu.exec(text)?.[1]
         return { kind: 'quota', resetsInMs: resets ? goDurationMs(resets) : null }
     }
+    // Before the check of an account: a suspended one may fail its eligibility check too.
+    if (saysSuspended(text)) return { kind: 'suspended' }
     if (/eligibility check failed|VALIDATION_REQUIRED|verification required|verify your account/i.test(text)) return { kind: 'verify', url: VERIFY_LINK.exec(text)?.[0] ?? null }
     if (/MODEL_CAPACITY_EX(?:HAUSTED|CEEDED)|no capacity available for model/i.test(text)) return { kind: 'capacity' }
     if (/authentication expired|invalid authentication credentials|please log back in/i.test(text)) return { kind: 'auth' }
     // A 429 with room left in the plan is Google turning the request down, not a limit to wait for.
     if (/RESOURCE_EXHAUSTED|\b429\b/.test(text)) return { kind: 'blocked' }
     // Only Antigravity's own words: a `⚠` alone opens an answer as well (a warning the model writes).
-    if (/^\s*(?:⚠\s*)?(?:Agent execution (?:terminated|error)|Agent connection was lost|API error)/u.test(text)) return { kind: 'other', text: text.replace(/^\s*⚠\s*/u, '').trim() }
+    if (/^\s*(?:⚠\s*API error|(?:⚠\s*)?(?:Agent execution (?:terminated|error)|Agent connection was lost|API error\s*:|PERMISSION_DENIED(?:\s*\(code \d+\))?\s*:))/u.test(text)) return { kind: 'other', text: text.replace(/^\s*⚠\s*/u, '').trim() }
     return null
 }

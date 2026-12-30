@@ -39,6 +39,14 @@ describe('Google AI plan limits', () => {
         expect(friendlyError(verifyBare)).toBe('Google holds this account back until it\'s verified. Open Antigravity with this account and send it a message, like "hi": Google then starts its check. Finish it, then send your message again here. If no check starts, confirm your age at myaccount.google.com/age-verification and wait a few minutes with no VPN or proxy.')
     })
 
+    it('says Google suspended the Antigravity access, not the Google account', () => {
+        const suspended = "Error: Google suspended this account's Antigravity access"
+        expect(classifyChatError(suspended)).toBe('usage_limit')
+        expect(describeSubscriptionLimit(suspended)).toEqual({ plan: 'antigravity', scope: 'suspended' })
+        expect(chatErrorTitle('usage_limit', suspended)).toBe('Google suspended your Antigravity access')
+        expect(friendlyError(suspended)).toBe('Google turned it off over its terms. Your Google account still works. Appeal to Google, or pick another model to keep going.')
+    })
+
     it('leaves a Gemini model reached with a key to the generic rules', () => {
         expect(describeSubscriptionLimit('Error: You exceeded your current quota for gemini-4-neon').plan).not.toBe('antigravity')
     })

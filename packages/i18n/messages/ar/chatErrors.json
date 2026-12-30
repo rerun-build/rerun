@@ -84,7 +84,8 @@
             "grokNoSubscription": "لا يوجد اشتراك Grok",
             "kimiNoPlan": "لا توجد خطة Kimi Code",
             "googleFreeTier": "{model} غير متاح في المستوى المجاني من Google",
-            "antigravityVerify": "يجب أن تتحقق Google من هذا الحساب"
+            "antigravityVerify": "يجب أن تتحقق Google من هذا الحساب",
+            "antigravitySuspended": "علّقت Google وصولك إلى Antigravity"
         },
         "messages": {
             "openaiCredits": "لم يتبقَّ أي رصيد في حسابك على OpenAI API. أضف رصيدًا على platform.openai.com، أو انقل هذا الزميل إلى نموذج آخر.",
@@ -114,7 +115,8 @@
             "sessionResets": "استنفدت خطة {plan} نافذة الاستخدام الحالية. تتجدد في {resetsAt}؛ انقل هذا الزميل إلى نموذج آخر في الأثناء.",
             "session": "استنفدت خطة {plan} نافذة الاستخدام الحالية. تتجدد تلقائيًا؛ انقل هذا الزميل إلى نموذج آخر في الأثناء.",
             "antigravityVerify": "تحتجز Google هذا الحساب حتى يتم التحقق منه. افتح Antigravity بهذا الحساب وأرسل إليه رسالة، مثل «مرحبًا»: عندها تبدأ Google التحقق. أكمله، ثم أعد إرسال رسالتك هنا. إذا لم يبدأ أي تحقق، فأكّد عمرك على {url} وانتظر بضع دقائق دون VPN أو وكيل.",
-            "antigravityVerifyLink": "تحتجز Google هذا الحساب حتى تتحقق منه. افتح {url}، واتبع خطوات Google، ثم أعد إرسال رسالتك."
+            "antigravityVerifyLink": "تحتجز Google هذا الحساب حتى تتحقق منه. افتح {url}، واتبع خطوات Google، ثم أعد إرسال رسالتك.",
+            "antigravitySuspended": "أوقفته Google بموجب شروطها. لا يزال حساب Google يعمل. قدّم اعتراضًا إلى Google، أو اختر نموذجًا آخر للمتابعة."
         }
     },
     "noAi": {

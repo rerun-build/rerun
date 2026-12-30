@@ -24,6 +24,8 @@
         "limits.messages.opencodeNoGo": "OpenCode Go is the name of a paid plan, Console the pay-as-you-go side of OpenCode. Both are product names.",
         "limits.titles.googleFreeTier": "{model} is a Gemini model (e.g. Gemini 4 Carbon). Google's free tier is the free use of the Gemini API that a key without billing gets.",
         "limits.messages.googleFreeTier": "{model} is a Gemini model (e.g. Gemini 4 Carbon). An AI Studio key is a Gemini API key made on Google AI Studio; turning on billing makes it a paid key. Keep AI Studio as it is.",
+        "limits.titles.antigravitySuspended": "Antigravity is Google's coding agent, a product name, and the way a Google AI plan runs here. Google can turn that access off for an account.",
+        "limits.messages.antigravitySuspended": "Under the title \"Google suspended your Antigravity access\": \"it\" is that access. An appeal is the request Google offers to get it back.",
         "limits.titles.antigravityVerify": "Google checks some accounts before it lets them use Antigravity, Google's coding agent and the way a Google AI plan runs here.",
         "limits.messages.antigravityVerify": "Antigravity is Google's coding agent, a product name. \"hi\" is an example of a first message: translate it. {url} is the address of Google's age verification page, keep it as it is. A VPN or a proxy hides where the person connects from.",
         "limits.messages.antigravityVerifyLink": "{url} is the address of Google's verification page, keep it as it is.",
@@ -117,7 +119,8 @@
             "grokNoSubscription": "No Grok subscription",
             "kimiNoPlan": "No Kimi Code plan",
             "googleFreeTier": "{model} isn't in Google's free tier",
-            "antigravityVerify": "Google needs to verify this account"
+            "antigravityVerify": "Google needs to verify this account",
+            "antigravitySuspended": "Google suspended your Antigravity access"
         },
         "messages": {
             "openaiCredits": "Your OpenAI API account has no credits left. Add credits on platform.openai.com, or switch this coworker to another model.",
@@ -147,7 +150,8 @@
             "sessionResets": "Your {plan} plan has used up its current usage window. It refills at {resetsAt}; switch this coworker to another model in the meantime.",
             "session": "Your {plan} plan has used up its current usage window. It refills on its own; switch this coworker to another model in the meantime.",
             "antigravityVerify": "Google holds this account back until it's verified. Open Antigravity with this account and send it a message, like \"hi\": Google then starts its check. Finish it, then send your message again here. If no check starts, confirm your age at {url} and wait a few minutes with no VPN or proxy.",
-            "antigravityVerifyLink": "Google holds this account back until you verify it. Open {url}, follow Google's steps, then send your message again."
+            "antigravityVerifyLink": "Google holds this account back until you verify it. Open {url}, follow Google's steps, then send your message again.",
+            "antigravitySuspended": "Google turned it off over its terms. Your Google account still works. Appeal to Google, or pick another model to keep going."
         }
     },
     "noAi": {

@@ -186,6 +186,22 @@ describe('servedRunModel', () => {
         expect(await servedRunModel(agent, undefined, { retry: true })).toMatchObject({ served: { connection: { id: 'claude-b' } } })
         forgetCredentialRejected('claude-a')
     })
+
+    it('never tries a suspended account again until it signs in, even once a run was refused for something else', async () => {
+        connect('agy')
+        connect('claude-b')
+        state.latched = new Set()
+        state.backups = { backups: [{ connectionId: 'claude-b', model: 'sonnet' }], rerunCreditLastResort: false }
+        state.asked = run('agy', 'agy/gemini-4-hydrogen')
+        const rejectedAt = Date.now() - SIGNED_OUT_RETRY_MS
+        recordCredentialRejected('agy', rejectedAt, { suspended: true })
+        recordCredentialRejected('agy', rejectedAt)
+
+        expect(await servedRunModel(agent, undefined, { retry: true })).toMatchObject({ served: { connection: { id: 'claude-b' } }, askedOut: 'signedOut' })
+
+        forgetCredentialRejected('agy')
+        expect(await servedRunModel(agent, undefined, { retry: true })).toMatchObject({ served: { connection: { id: 'agy' } }, askedOut: null })
+    })
 })
 
 describe('a coworker with its own chain', () => {
@@ -247,6 +263,14 @@ describe('switchOpeningTurn', () => {
         expect(last).toMatchObject({ kind: 'switch', reason: 'signedOut', resetsAt: null })
         expect(switchOpeningTurn(primary, backup, null, 'signedOut')).toMatchObject({ kind: 'switch', reason: 'signedOut' })
         expect(switchOpeningTurn(primary, primary, last, null)).toMatchObject({ kind: 'back', reason: 'signedOut', to: { connectionId: 'claude' } })
+    })
+
+    it('says a suspended account was suspended, under the reason the installed apps know', () => {
+        recordCredentialRejected('claude', Date.now(), { suspended: true })
+        expect(switchedTo(primary, backup, 'signedOut')).toMatchObject({ kind: 'switch', reason: 'signedOut', suspended: true })
+        expect(switchedTo(primary, backup, 'error')).not.toHaveProperty('suspended')
+        forgetCredentialRejected('claude')
+        expect(switchedTo(primary, backup, 'signedOut')).not.toHaveProperty('suspended')
     })
 
     it('says nothing again when the backup of a signed-out account serves another model the turn asked for', () => {

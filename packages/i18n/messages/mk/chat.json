@@ -259,7 +259,8 @@
         "back": "{plan} се обнови. Повторно на {model}.",
         "backSignedIn": "{plan} е повторно поврзан. Повторно на {model}.",
         "failed": "{plan} е недостапен · {model}",
-        "signedOut": "{plan} е одјавен · {model}"
+        "signedOut": "{plan} е одјавен · {model}",
+        "suspended": "{plan} е суспендиран · {model}"
     },
     "limitPause": {
         "resumesAt": "продолжува во {time}",

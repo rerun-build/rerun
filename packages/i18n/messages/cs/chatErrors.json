@@ -84,7 +84,8 @@
             "grokNoSubscription": "Chybí předplatné Grok",
             "kimiNoPlan": "Chybí tarif Kimi Code",
             "googleFreeTier": "{model} není v bezplatné úrovni Google",
-            "antigravityVerify": "Google potřebuje tento účet ověřit"
+            "antigravityVerify": "Google potřebuje tento účet ověřit",
+            "antigravitySuspended": "Google pozastavil tvůj přístup k Antigravity"
         },
         "messages": {
             "openaiCredits": "Na tvém účtu OpenAI API nezbývají žádné kredity. Přidej kredity na platform.openai.com, nebo přepni tohoto kolegu na jiný model.",
@@ -114,7 +115,8 @@
             "sessionResets": "Tvůj tarif {plan} vyčerpal aktuální okno využití. Doplní se {resetsAt}; mezitím přepni tohoto kolegu na jiný model.",
             "session": "Tvůj tarif {plan} vyčerpal aktuální okno využití. Doplní se sám; mezitím přepni tohoto kolegu na jiný model.",
             "antigravityVerify": "Google tento účet blokuje, dokud ho neověří. Otevři Antigravity s tímto účtem a pošli mu zprávu, třeba „ahoj“: Google tím spustí kontrolu. Dokonči ji a pošli zprávu znovu tady. Když se kontrola nespustí, potvrď svůj věk na {url} a pár minut počkej bez VPN a proxy.",
-            "antigravityVerifyLink": "Google tento účet blokuje, dokud ho neověříš. Otevři {url}, projdi kroky od Google a pak pošli zprávu znovu."
+            "antigravityVerifyLink": "Google tento účet blokuje, dokud ho neověříš. Otevři {url}, projdi kroky od Google a pak pošli zprávu znovu.",
+            "antigravitySuspended": "Google ho vypnul kvůli svým podmínkám. Tvůj účet Google dál funguje. Odvolej se u Googlu, nebo vyber jiný model a pokračuj."
         }
     },
     "noAi": {

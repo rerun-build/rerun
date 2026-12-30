@@ -49,6 +49,12 @@ describe('ProviderSwitchDivider', () => {
         expect(container.textContent).not.toContain('reset')
     })
 
+    it('says the account was suspended, never signed out', () => {
+        act(() => root.render(createElement(ProviderSwitchDivider, { change: { ...signedOut, suspended: true } })))
+        expect(container.textContent).toContain('suspended')
+        expect(container.textContent).not.toContain('signed out')
+    })
+
     // RER-1938: the line reads like every other moment of the thread, between two waves.
     it.each<[string, ProviderSwitch]>([
         ['a limit', { ...signedOut, reason: 'limit', resetsAt: '2099-12-01T09:00:00Z' }],

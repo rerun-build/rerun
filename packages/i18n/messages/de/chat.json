@@ -259,7 +259,8 @@
         "back": "{plan} ist zurückgesetzt. Wieder auf {model}.",
         "backSignedIn": "{plan} wieder verbunden. Wieder auf {model}.",
         "failed": "{plan} nicht verfügbar · {model}",
-        "signedOut": "{plan} abgemeldet · {model}"
+        "signedOut": "{plan} abgemeldet · {model}",
+        "suspended": "{plan} gesperrt · {model}"
     },
     "limitPause": {
         "resumesAt": "geht um {time} weiter",

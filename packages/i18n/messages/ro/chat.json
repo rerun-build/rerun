@@ -259,7 +259,8 @@
         "back": "{plan} resetat. Din nou pe {model}.",
         "backSignedIn": "{plan} reconectat. Din nou pe {model}.",
         "failed": "{plan} indisponibil · {model}",
-        "signedOut": "{plan} deconectat · {model}"
+        "signedOut": "{plan} deconectat · {model}",
+        "suspended": "{plan} suspendat · {model}"
     },
     "limitPause": {
         "resumesAt": "se reia la {time}",

@@ -1,4 +1,4 @@
-import { ANTIGRAVITY_LIMIT, ANTIGRAVITY_MODEL_NOT_IN_PLAN, ANTIGRAVITY_VERIFY_ACCOUNT, agyCliModel, antigravityQuotaGroup, effortFor, modelContextWindow, type ContextOccupancy, type ReasoningEffort } from '@rerun/contracts'
+import { ANTIGRAVITY_LIMIT, ANTIGRAVITY_MODEL_NOT_IN_PLAN, ANTIGRAVITY_SUSPENDED, ANTIGRAVITY_VERIFY_ACCOUNT, agyCliModel, antigravityQuotaGroup, effortFor, modelContextWindow, type ContextOccupancy, type ReasoningEffort } from '@rerun/contracts'
 import type { ToolSet } from 'ai'
 import { setTimeout as wait } from 'node:timers/promises'
 import { ensureAgyAuth } from '../connections/agy-auth.js'
@@ -16,7 +16,7 @@ import { agyHost, agyRunHost, type AgyAgent, type AgyHost } from './acp/host.js'
 import { gatheredAnswer, jsonAnswerBlock, TurnTranslator } from './acp/turn.js'
 import { acpMcpServers, acpRelayNames, acpServerAliasNote } from './acp/mcp-servers.js'
 import { acpFinishReason, acpPromptBlocks, acpUsage, promptSystem, type CallOptions, type Prompt, type StreamPart } from './acp/stream.js'
-import { agyFailureOf, agyToolCall, isAgyFileRead, isClientMcpCall, opensLikeAFailure, type AgyFailure } from './antigravity-stream.js'
+import { agyFailureOf, agyToolCall, isAgyFileRead, isClientMcpCall, opensLikeAFailure, saysSuspended, type AgyFailure } from './antigravity-stream.js'
 import type { ScreenshotLookup } from './cli-mcp-config.js'
 import type { LanguageModelV3 } from './opencode.js'
 import { BRIDGE_SERVER_NAME } from './types.js'
@@ -70,6 +70,8 @@ async function agyFailureSentence(failure: AgyFailure, connection: LoadedConnect
         }
         case 'verify':
             return failure.url ? `${ANTIGRAVITY_VERIFY_ACCOUNT} · ${failure.url}` : ANTIGRAVITY_VERIFY_ACCOUNT
+        case 'suspended':
+            return ANTIGRAVITY_SUSPENDED
         case 'capacity':
             return 'This model is at capacity on Google (MODEL_CAPACITY_EXHAUSTED): try again in a moment or pick another model.'
         case 'auth':
@@ -79,6 +81,12 @@ async function agyFailureSentence(failure: AgyFailure, connection: LoadedConnect
         case 'other':
             return `Provider returned error: ${failure.text}`
     }
+}
+
+// The same refusal as an error of the protocol, whose details may sit in its `data`.
+function suspensionOf(error: unknown): AntigravityError | null {
+    if (!(error instanceof AcpRequestError) || !saysSuspended(`${error.rpc.message} ${JSON.stringify(error.rpc.data ?? '')}`)) return null
+    return new AntigravityError(ANTIGRAVITY_SUSPENDED)
 }
 
 // Google out of reach reads as a sign-in refused (`-32000` at `session/new`, "token may still be
@@ -91,7 +99,7 @@ async function newSessionRechecked(open: () => Promise<AcpSession>, delays: read
             return await open()
         } catch (error) {
             const refused = error instanceof AcpRequestError && error.rpc.code === -32000
-            if (!refused) throw error
+            if (!refused || suspensionOf(error)) throw error
             const delay = delays[attempt]
             if (delay === undefined) throw new AntigravityError('Antigravity sign-in refused (401): sign in to the Google account again in AI providers.')
             await wait(delay, undefined, { signal })
@@ -169,7 +177,7 @@ export function antigravityLanguageModel(options: AntigravityModelOptions): Anti
         const system = [options.system ?? promptSystem(callOptions.prompt as Prompt), acpServerAliasNote(agyNames)].filter(Boolean).join('\n\n') || undefined
         const { session, resumed } = await openSession(host, callOptions, system, mcpServers).catch((error: unknown) => {
             host.release()
-            throw error
+            throw suspensionOf(error) ?? error
         })
         const sessionId = session.sessionId
         // A run stopped while its session opened: the signal fired before anyone listened, and would
@@ -179,7 +187,7 @@ export function antigravityLanguageModel(options: AntigravityModelOptions): Anti
             callOptions.abortSignal?.throwIfAborted()
         } catch (error) {
             await host.closeSession(sessionId)
-            throw error
+            throw suspensionOf(error) ?? error
         }
         // Antigravity only names a tool `mcp_rerun_…` when it comes from Rerun's own server.
         const serverNames = [BRIDGE_SERVER_NAME, ...mcpServers.map(server => server.name)]
@@ -224,7 +232,7 @@ export function antigravityLanguageModel(options: AntigravityModelOptions): Anti
                     .catch((error: unknown) => {
                         translator.closeAll()
                         translator.closeCalls('Antigravity stopped before this call answered.')
-                        emit({ type: 'error', error })
+                        emit({ type: 'error', error: suspensionOf(error) ?? error })
                     })
                     .finally(() => {
                         callOptions.abortSignal?.removeEventListener('abort', abort)

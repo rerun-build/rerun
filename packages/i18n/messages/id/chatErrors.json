@@ -84,7 +84,8 @@
             "grokNoSubscription": "Tidak ada langganan Grok",
             "kimiNoPlan": "Tidak ada paket Kimi Code",
             "googleFreeTier": "{model} tidak termasuk paket gratis Google",
-            "antigravityVerify": "Google perlu memverifikasi akun ini"
+            "antigravityVerify": "Google perlu memverifikasi akun ini",
+            "antigravitySuspended": "Google menangguhkan akses Antigravity Anda"
         },
         "messages": {
             "openaiCredits": "Akun OpenAI API Anda tidak punya kredit tersisa. Tambah kredit di platform.openai.com, atau alihkan coworker ini ke model lain.",
@@ -114,7 +115,8 @@
             "sessionResets": "Paket {plan} Anda sudah menghabiskan jendela penggunaan saat ini. Jendela terisi lagi pukul {resetsAt}; sementara itu, alihkan coworker ini ke model lain.",
             "session": "Paket {plan} Anda sudah menghabiskan jendela penggunaan saat ini. Jendela akan terisi sendiri; sementara itu, alihkan coworker ini ke model lain.",
             "antigravityVerify": "Google menahan akun ini sampai diverifikasi. Buka Antigravity dengan akun ini dan kirim pesan, misalnya \"halo\": Google lalu memulai pemeriksaannya. Selesaikan, lalu kirim lagi pesan Anda di sini. Jika pemeriksaan tidak dimulai, konfirmasi usia Anda di {url} dan tunggu beberapa menit tanpa VPN atau proxy.",
-            "antigravityVerifyLink": "Google menahan akun ini sampai Anda memverifikasinya. Buka {url}, ikuti langkah dari Google, lalu kirim pesan Anda lagi."
+            "antigravityVerifyLink": "Google menahan akun ini sampai Anda memverifikasinya. Buka {url}, ikuti langkah dari Google, lalu kirim pesan Anda lagi.",
+            "antigravitySuspended": "Google menonaktifkannya karena ketentuannya. Akun Google Anda tetap berfungsi. Ajukan banding ke Google, atau pilih model lain untuk melanjutkan."
         }
     },
     "noAi": {
