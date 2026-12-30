@@ -1,11 +1,13 @@
 import { router, useLocalSearchParams } from 'expo-router'
 import * as WebBrowser from 'expo-web-browser'
 
+import { useAuth } from '@/auth/AuthProvider'
 import { AccessList, useEntryAccess } from '@/components/connectors/AccessList'
 import { ConnectSheet } from '@/components/connectors/ConnectSheet'
 import { useDoorCoworker } from '@/components/connectors/door-actions'
 import { useConnectFlow } from '@/components/connectors/useConnectFlow'
 import { useConnectors } from '@/components/connectors/useConnectors'
+import { supportAction } from '@/components/home/account-actions'
 import { useLegalUrl } from '@/data/useBrand'
 import { useVaultAccounts } from '@/data/useVaultAccounts'
 
@@ -13,6 +15,7 @@ import { useVaultAccounts } from '@/data/useVaultAccounts'
 export default function ConnectSheetScreen() {
     const { slug, agent, name } = useLocalSearchParams<{ slug: string; agent?: string; name?: string }>()
     const agentId = agent ?? null
+    const { me } = useAuth()
     const door = useConnectors(agentId)
     const coworker = useDoorCoworker(agentId, name)
     const lending = useVaultAccounts(agentId ?? '', agentId !== null)
@@ -43,6 +46,7 @@ export default function ConnectSheetScreen() {
             onRetry={flow.retry}
             onClose={() => router.back()}
             onPrivacy={privacyUrl ? () => void WebBrowser.openBrowserAsync(privacyUrl) : null}
+            onSupport={supportAction(me)}
         />
     )
 }

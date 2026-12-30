@@ -298,5 +298,12 @@
         "noData": "Ancora nessun dato",
         "noDataAction": "Apri {source}",
         "failed": "Dati sulla salute non condivisi"
+    },
+    "activation": {
+        "badge": "Su richiesta",
+        "title": "Attivato dal nostro team",
+        "body": "{name} comporta costi aggiuntivi.",
+        "short": "Attivato dal nostro team, costi extra",
+        "contact": "Contatta l'assistenza"
     }
 }

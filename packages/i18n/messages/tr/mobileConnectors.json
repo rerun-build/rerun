@@ -298,5 +298,12 @@
         "noData": "Henüz veri yok",
         "noDataAction": "{source} uygulamasını aç",
         "failed": "Sağlık verileriniz paylaşılmadı"
+    },
+    "activation": {
+        "badge": "Talep üzerine",
+        "title": "Ekibimiz etkinleştirir",
+        "body": "{name} ek maliyet getirir.",
+        "short": "Ekibimiz etkinleştirir, ek maliyetli",
+        "contact": "Destekle iletişime geçin"
     }
 }

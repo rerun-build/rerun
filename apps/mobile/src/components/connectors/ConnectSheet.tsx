@@ -141,15 +141,18 @@ export type ConnectSheetProps = {
     onRetry: () => void
     onClose: () => void
     onPrivacy: (() => void) | null
+    // For an app only the team turns on. Null where nobody answers.
+    onSupport: (() => void) | null
 }
 
 // The "Connect" sheet: what the app is, what the coworkers will do with it, the fine print, the button.
 // Then the key or the sign-in, and what follows it: who may use the account, or the coworker that has it.
-export function ConnectSheet({ connector, coworker, phase, method, values, onValue, accounts, account, onAccount, connectedAs, failure, naming, access, onStart, onRetry, onClose, onPrivacy }: ConnectSheetProps) {
+export function ConnectSheet({ connector, coworker, phase, method, values, onValue, accounts, account, onAccount, connectedAs, failure, naming, access, onStart, onRetry, onClose, onPrivacy, onSupport }: ConnectSheetProps) {
     const insets = useSafeAreaInsets()
     const scroll = useRef<ScrollViewInstance>(null)
     const { androidRoom } = useKeyboardUp(scroll)
     const t = useTranslations('mobileConnectors.sheet')
+    const tActivation = useTranslations('mobileConnectors.activation')
     const price = useUsagePriceText()(connector.usagePrice)
     const lending = coworker !== null && account !== 'new'
     const keyed = connector.requiresSecrets && !lending
@@ -200,6 +203,25 @@ export function ConnectSheet({ connector, coworker, phase, method, values, onVal
         footer = (
             <>
                 <PillButton label={connecting ? t('testingKey') : t('connect')} loading={connecting} disabled={connecting || !method || method.inputs.some(input => input.required && !values[input.key]?.trim())} onPress={onStart} />
+                <PillButton label={t('cancel')} variant="secondary" onPress={onClose} />
+            </>
+        )
+    } else if (connector.needsTeamActivation && !lending) {
+        body = (
+            <View>
+                <SheetHead connector={connector} title={connector.name} body={connector.summary} />
+                <View style={{ gap: 22, paddingHorizontal: 22, marginTop: 28 }}>
+                    <Point icon="life-buoy" title={tActivation('title')}>
+                        {tActivation('body', { name: connector.name })}
+                    </Point>
+                    {connector.can ? <Point icon="zap" title={t('canTitle', { name: connector.name })}>{connector.can}</Point> : null}
+                </View>
+                {accounts.length > 0 && <AccountChoice connector={connector} accounts={accounts} value={account} onChange={onAccount} />}
+            </View>
+        )
+        footer = (
+            <>
+                {onSupport && <PillButton label={tActivation('contact')} onPress={onSupport} />}
                 <PillButton label={t('cancel')} variant="secondary" onPress={onClose} />
             </>
         )

@@ -298,5 +298,12 @@
         "noData": "Belum ada data",
         "noDataAction": "Buka {source}",
         "failed": "Data kesehatan Anda tidak dibagikan"
+    },
+    "activation": {
+        "badge": "Sesuai permintaan",
+        "title": "Diaktifkan oleh tim kami",
+        "body": "{name} memerlukan biaya tambahan.",
+        "short": "Diaktifkan oleh tim kami, biaya tambahan",
+        "contact": "Hubungi dukungan"
     }
 }

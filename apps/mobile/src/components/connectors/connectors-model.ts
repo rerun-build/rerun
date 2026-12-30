@@ -20,6 +20,8 @@ export type Connector = {
     paidApp?: PaidAppSlug | null
     // An app Rerun pays per call (X), from the Vault's catalog: what one post costs on the credit.
     usagePrice: VaultUsagePriceView | null
+    // Only Rerun's team turns it on for a workspace: its sheet opens the support instead of a sign-in.
+    needsTeamActivation?: boolean
 }
 
 // The order of the sections on the page, the apps people connect most first.
@@ -33,13 +35,13 @@ const categoryOf = (category: string): ServiceCategory => ((SERVICE_CATEGORIES a
 export const isCategory = (value: string | undefined): value is ServiceCategory => (SERVICE_CATEGORIES as readonly (string | undefined)[]).includes(value)
 
 export function fromSearchResult(view: ServiceSearchResultView): Connector {
-    return { slug: view.slug, name: view.name, category: categoryOf(view.category), summary: view.summary, can: view.can ?? '', icon: view.icon, featuredRank: view.featuredRank ?? null, requiresSecrets: view.requiresSecrets, authMethods: null, installStatus: view.installStatus, paidApp: paidAppOfService(view.slug), usagePrice: null }
+    return { slug: view.slug, name: view.name, category: categoryOf(view.category), summary: view.summary, can: view.can ?? '', icon: view.icon, featuredRank: view.featuredRank ?? null, requiresSecrets: view.requiresSecrets, authMethods: null, installStatus: view.installStatus, paidApp: paidAppOfService(view.slug), usagePrice: null, needsTeamActivation: view.needsTeamActivation }
 }
 
 export const recommendedMethod = (methods: AuthMethodSummary[]) => methods.find(method => method.recommended) ?? methods[0] ?? null
 
 export function fromVaultCatalog(app: VaultCatalogAppView): Connector {
-    return { slug: app.slug, name: app.name, category: categoryOf(app.category), summary: app.summary, can: app.can, icon: app.icon, featuredRank: app.featuredRank, requiresSecrets: recommendedMethod(app.authMethods)?.requiresSecrets ?? false, authMethods: app.authMethods, installStatus: null, paidApp: app.paidApp ?? null, usagePrice: app.usagePrice ?? null }
+    return { slug: app.slug, name: app.name, category: categoryOf(app.category), summary: app.summary, can: app.can, icon: app.icon, featuredRank: app.featuredRank, requiresSecrets: recommendedMethod(app.authMethods)?.requiresSecrets ?? false, authMethods: app.authMethods, installStatus: null, paidApp: app.paidApp ?? null, usagePrice: app.usagePrice ?? null, needsTeamActivation: app.needsTeamActivation }
 }
 
 export function featuredConnectors(connectors: readonly Connector[]): Connector[] {

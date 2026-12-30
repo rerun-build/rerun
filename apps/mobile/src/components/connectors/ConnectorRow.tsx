@@ -74,14 +74,19 @@ export function ConnectorRow({ connector, logo, aside, state, busy = false, disa
 }
 
 export function ConnectorList({ connectors, stateOf, busySlug = null, disabled = false, onOpen }: { connectors: Connector[]; stateOf: (connector: Connector) => RowState; busySlug?: string | null; disabled?: boolean; onOpen: (connector: Connector) => void }) {
+    const t = useTranslations('mobileConnectors.activation')
     return (
         <Card>
-            {connectors.map((connector, index) => (
-                <Fragment key={connector.slug}>
-                    {index > 0 && <Separator inset={ROW_INSET} />}
-                    <ConnectorRow connector={connector} state={stateOf(connector)} busy={busySlug === connector.slug} disabled={disabled} onPress={() => onOpen(connector)} />
-                </Fragment>
-            ))}
+            {connectors.map((connector, index) => {
+                const state = stateOf(connector)
+                const onRequest = connector.needsTeamActivation && state.action === 'add'
+                return (
+                    <Fragment key={connector.slug}>
+                        {index > 0 && <Separator inset={ROW_INSET} />}
+                        <ConnectorRow connector={connector} aside={onRequest ? t('badge') : undefined} state={onRequest ? { ...state, action: 'open' } : state} busy={busySlug === connector.slug} disabled={disabled} onPress={() => onOpen(connector)} />
+                    </Fragment>
+                )
+            })}
         </Card>
     )
 }

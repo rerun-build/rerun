@@ -298,5 +298,12 @@
         "noData": "Chưa có dữ liệu",
         "noDataAction": "Mở {source}",
         "failed": "Dữ liệu sức khỏe của bạn chưa được chia sẻ"
+    },
+    "activation": {
+        "badge": "Theo yêu cầu",
+        "title": "Do đội ngũ chúng tôi kích hoạt",
+        "body": "{name} có chi phí phát sinh.",
+        "short": "Đội ngũ chúng tôi kích hoạt, có phụ phí",
+        "contact": "Liên hệ hỗ trợ"
     }
 }

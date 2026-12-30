@@ -298,5 +298,12 @@
         "noData": "尚無資料",
         "noDataAction": "開啟 {source}",
         "failed": "您的健康資料未能分享"
+    },
+    "activation": {
+        "badge": "依需求開通",
+        "title": "由我們的團隊開通",
+        "body": "{name} 會產生額外費用。",
+        "short": "由我們的團隊開通，有額外費用",
+        "contact": "聯絡客服"
     }
 }

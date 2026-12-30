@@ -298,5 +298,12 @@
         "noData": "아직 데이터가 없어요",
         "noDataAction": "{source} 열기",
         "failed": "건강 데이터를 공유하지 못했어요"
+    },
+    "activation": {
+        "badge": "요청 시",
+        "title": "저희 팀이 활성화해요",
+        "body": "{name}은(는) 추가 비용이 들어요.",
+        "short": "저희 팀이 활성화, 추가 비용",
+        "contact": "고객 지원 문의"
     }
 }

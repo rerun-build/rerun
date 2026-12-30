@@ -298,5 +298,12 @@
         "noData": "Nog geen gegevens",
         "noDataAction": "{source} openen",
         "failed": "Je gezondheidsgegevens zijn niet gedeeld"
+    },
+    "activation": {
+        "badge": "Op aanvraag",
+        "title": "Geactiveerd door ons team",
+        "body": "{name} brengt extra kosten met zich mee.",
+        "short": "Geactiveerd door ons team, extra kosten",
+        "contact": "Contact met support"
     }
 }

@@ -5,11 +5,13 @@ import { View } from 'react-native'
 import { useTranslations } from 'use-intl'
 
 import { resolveServices } from '@/api/services'
+import { useAuth } from '@/auth/AuthProvider'
 import { useCaller } from '@/auth/useCaller'
 import { OrDivider } from '@/components/auth/OrDivider'
 import { AppText } from '@/components/ui/AppText'
 import { Button } from '@/components/ui/Button'
 import { GlassStatus } from '@/components/ui/GlassStatus'
+import { supportAction } from '@/components/home/account-actions'
 import { paidAppScreen } from '@/components/paid-apps/paid-app-model'
 import { methodOf, missingInputs, ServiceHeader, ServiceSetupFields } from '@/components/services/ServiceSetupFields'
 import { useVaultAccounts } from '@/data/useVaultAccounts'
@@ -34,7 +36,9 @@ export function ServiceWidget({ pending, agentId: chatAgentId, onAnswer, webUrl 
     const agentId = target ?? chatAgentId
     const sites = useMemo(() => new Map(target ? [] : pendingServices(pending.input).flatMap(item => (item.computer ? [[item.slug, item.computer.site] as const] : []))), [pending.input, target])
     const t = useTranslations('mobileHitl')
+    const tActivation = useTranslations('mobileConnectors.activation')
     const caller = useCaller()
+    const contactSupport = supportAction(useAuth().me)
     const [services, setServices] = useState<ResolvedService[] | null>(null)
     const [failed, setFailed] = useState(false)
     const [index, setIndex] = useState(0)
@@ -171,8 +175,9 @@ export function ServiceWidget({ pending, agentId: chatAgentId, onAnswer, webUrl 
                 onIndexChange={goTo}
                 done={at => entries[at] !== null}
                 renderStep={at => {
-                    const step = services[at]
                     const outcome = entries[at]?.outcome
+                    const onRequest = services[at].needsTeamActivation && !outcome
+                    const step = onRequest ? { ...services[at], reason: tActivation('short'), authMethods: [] } : services[at]
                     const stepValues = values[step.slug] ?? {}
                     return (
                         <>
@@ -203,7 +208,11 @@ export function ServiceWidget({ pending, agentId: chatAgentId, onAnswer, webUrl 
                     !decided && (
                         <>
                             <HitlAction label={services.length > 1 ? t('actions.skip') : t('actions.notNow')} onPress={() => settle('skipped')} disabled={busy || lending} />
-                            <HitlAction label={busy ? t('actions.connecting') : fromVault ? t('actions.connectNew') : t('actions.connect')} primary={!fromVault} disabled={busy || lending || missing || !method} onPress={connect} />
+                            {service.needsTeamActivation ? (
+                                contactSupport && <HitlAction label={tActivation('contact')} primary={!fromVault} disabled={busy || lending} onPress={contactSupport} />
+                            ) : (
+                                <HitlAction label={busy ? t('actions.connecting') : fromVault ? t('actions.connectNew') : t('actions.connect')} primary={!fromVault} disabled={busy || lending || missing || !method} onPress={connect} />
+                            )}
                         </>
                     )
                 }

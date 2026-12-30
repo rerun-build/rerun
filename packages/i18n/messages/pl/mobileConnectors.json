@@ -298,5 +298,12 @@
         "noData": "Nie ma jeszcze danych",
         "noDataAction": "Otwórz {source}",
         "failed": "Nie udostępniono danych o zdrowiu"
+    },
+    "activation": {
+        "badge": "Na prośbę",
+        "title": "Włącza nasz zespół",
+        "body": "{name} wiąże się z dodatkowymi kosztami.",
+        "short": "Włącza nasz zespół, dodatkowe koszty",
+        "contact": "Skontaktuj się z pomocą"
     }
 }

@@ -1,6 +1,6 @@
 import { onboardingProfile } from '@rerun/analytics'
 import { sectorById, type OnboardingState } from '@rerun/contracts'
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 
 import { claimEngine, decideIndustry, engineAnswers, finishOnboarding, inviteMember, saveIntake, saveOnboardingApps, startWorkspace } from '@/api/onboarding'
 import { useCaller } from '@/auth/useCaller'
@@ -61,7 +61,8 @@ export function Onboarding({ state, onDone, onRefused }: { state: OnboardingStat
 
 function Questions({ state, askNotifications, resume, onDone }: { state: OnboardingState; askNotifications: boolean; resume: QuestionsProgress | null; onDone: (firstName: string | null) => void }) {
     const caller = useCaller()
-    const catalog = useConnectors(null, { vault: false }).connectors
+    const { connectors } = useConnectors(null, { vault: false })
+    const catalog = useMemo(() => connectors?.filter(connector => !connector.needsTeamActivation) ?? null, [connectors])
     const signedIn = () => {
         if (!caller) throw new Error('Signed out')
         return caller

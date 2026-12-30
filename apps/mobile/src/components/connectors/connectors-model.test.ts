@@ -26,6 +26,12 @@ describe('the catalog of connectors', () => {
         expect(searchConnectors(list, 'Doctolib')).toEqual([])
     })
 
+    it('keeps which app only the team turns on', () => {
+        const app = { slug: 'ledger', name: 'Ledger', category: 'payments', summary: '', can: '', icon: null, featuredRank: null, multiInstance: false, thirdParty: false, authMethods: [] }
+        expect(fromVaultCatalog({ ...app, needsTeamActivation: true }).needsTeamActivation).toBe(true)
+        expect(fromVaultCatalog(app).needsTeamActivation).toBeFalsy()
+    })
+
     it('reads a key app from its recommended method', () => {
         const key = { id: 'key', label: 'Key', kind: 'key' as const, recommended: true, inputs: [], requiresSecrets: true }
         const app = fromVaultCatalog({ slug: 'stripe', name: 'Stripe', category: 'payments', summary: '', can: '', icon: null, featuredRank: null, multiInstance: false, thirdParty: false, authMethods: [key] })

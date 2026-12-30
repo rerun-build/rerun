@@ -298,5 +298,12 @@
         "noData": "Încă nu există date",
         "noDataAction": "Deschideți {source}",
         "failed": "Datele de sănătate nu s-au partajat"
+    },
+    "activation": {
+        "badge": "La cerere",
+        "title": "Activat de echipa noastră",
+        "body": "{name} implică costuri suplimentare.",
+        "short": "Activat de echipa noastră, costuri în plus",
+        "contact": "Contactați asistența"
     }
 }

@@ -298,5 +298,12 @@
         "noData": "Pas encore de données",
         "noDataAction": "Ouvrir {source}",
         "failed": "Vos données de santé ne sont pas partagées"
+    },
+    "activation": {
+        "badge": "Sur demande",
+        "title": "Activé par notre équipe",
+        "body": "{name} entraîne des coûts supplémentaires.",
+        "short": "Activé par notre équipe, coûts en plus",
+        "contact": "Contacter le support"
     }
 }

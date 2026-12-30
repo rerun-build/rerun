@@ -298,5 +298,12 @@
         "noData": "Belum ada data",
         "noDataAction": "Buka {source}",
         "failed": "Data kesihatan anda tidak dikongsi"
+    },
+    "activation": {
+        "badge": "Atas permintaan",
+        "title": "Diaktifkan oleh pasukan kami",
+        "body": "{name} melibatkan kos tambahan.",
+        "short": "Diaktifkan oleh pasukan kami, kos tambahan",
+        "contact": "Hubungi sokongan"
     }
 }

@@ -305,5 +305,12 @@
         "noData": "No data yet",
         "noDataAction": "Open {source}",
         "failed": "Your health data was not shared"
+    },
+    "activation": {
+        "badge": "On request",
+        "title": "Activated by our team",
+        "body": "{name} comes with extra costs.",
+        "short": "Activated by our team, extra costs",
+        "contact": "Contact support"
     }
 }

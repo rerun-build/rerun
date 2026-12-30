@@ -298,5 +298,12 @@
         "noData": "Zatím žádná data",
         "noDataAction": "Otevřít {source}",
         "failed": "Zdravotní data se nesdílela"
+    },
+    "activation": {
+        "badge": "Na vyžádání",
+        "title": "Zapíná náš tým",
+        "body": "{name} s sebou nese další náklady.",
+        "short": "Zapíná náš tým, další náklady",
+        "contact": "Kontaktovat podporu"
     }
 }
