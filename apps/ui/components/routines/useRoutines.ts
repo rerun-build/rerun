@@ -17,16 +17,14 @@ import { routineKey } from '@rerun/ui/foreman'
 const RUN_SETTLE_MS = 1500
 
 type UseRoutinesOptions = {
-    // Stable: a new function reloads the list. Null when it could not be read: the list on screen stays.
-    load: () => Promise<WorkspaceRoutines | null>
+    // Stable: a new function reloads the list. When it throws, the list on screen stays.
+    load: () => Promise<WorkspaceRoutines>
     // Only this coworker's runs reload the list; left out, any coworker's do.
     agentId?: string
     // False while the list is out of sight: nothing is read until it shows again.
     enabled?: boolean
     onRunStarted: (routine: WorkspaceRoutine, sessionId: string, runId: string) => void
 }
-
-const NO_ROUTINES: WorkspaceRoutines = { routines: [], canRename: false }
 
 /**
  * A list of routines as `RoutineList` draws them, and what its rows do: pause or resume one, rename it,
@@ -38,6 +36,7 @@ export function useRoutines({ load, agentId, enabled = true, onRunStarted }: Use
     const tAgent = useTranslations('agent')
     const errorText = useErrorText()
     const [data, setData] = useState<WorkspaceRoutines | null>(null)
+    const [error, setError] = useState<unknown>(null)
     const [saving, setSaving] = useState<string[]>([])
     const [renamingKey, setRenamingKey] = useState<string | null>(null)
     // A switched row keeps the place it had when it was switched, until that hour has passed: paused,
@@ -65,9 +64,16 @@ export function useRoutines({ load, agentId, enabled = true, onRunStarted }: Use
         if (!enabled) return
         let cancelled = false
         const fetchRoutines = () =>
-            load()
-                .then(next => !cancelled && setData(current => next ?? current ?? NO_ROUTINES))
-                .catch(() => !cancelled && setData(current => current ?? NO_ROUTINES))
+            load().then(
+                next => {
+                    if (cancelled) return
+                    setData(next)
+                    setError(null)
+                },
+                (err: unknown) => {
+                    if (!cancelled) setError(err)
+                },
+            )
         const timer = setTimeout(fetchRoutines, Math.max(0, settledAt.current - Date.now()))
         return () => {
             cancelled = true
@@ -131,8 +137,16 @@ export function useRoutines({ load, agentId, enabled = true, onRunStarted }: Use
         onRunStarted(routine, sessionId, result.runId)
     }
 
+    const readAgain = () => {
+        setError(null)
+        setReloadKey(key => key + 1)
+    }
+
     return {
         routines,
+        // Only for a list with nothing to show: a refresh that fails leaves the one on screen.
+        error: data ? null : error,
+        retry: readAgain,
         canRename: data?.canRename ?? false,
         now,
         isSaving: (routine: WorkspaceRoutine) => saving.includes(routineKey(routine)),
@@ -145,7 +159,7 @@ export function useRoutines({ load, agentId, enabled = true, onRunStarted }: Use
         // After a change the rows cannot show on their own (a routine created or deleted): back to the skeleton until it is read again.
         reload: () => {
             setData(null)
-            setReloadKey(key => key + 1)
+            readAgain()
         },
     }
 }

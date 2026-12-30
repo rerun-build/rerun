@@ -44,7 +44,7 @@ type LoadedConfig = {
 // Whether its machine keeps routes and a backup chain per coworker.
 type Supports = { routes: boolean; backups: boolean }
 
-type LoadedSettingsProps = { agent: IsoAgent; loaded: LoadedConfig; supports: Supports | undefined; variablesRead: VariablesRead; linksRead: SharedLinks }
+type LoadedSettingsProps = { agent: IsoAgent; loaded: LoadedConfig; readError: unknown; onRetry: () => void; supports: Supports | undefined; variablesRead: VariablesRead; linksRead: SharedLinks }
 
 // A switched-off coworker is not asked, an unreachable engine does not answer: nothing of the configuration
 // shows, so nothing empty can be saved over it.
@@ -60,24 +60,30 @@ export function AgentPanelSettings({ agent }: { agent: IsoAgent }) {
 // wait for the configuration first.
 function ReadSettings({ agent }: { agent: IsoAgent }) {
     const reachableId = agent.disabledAt ? null : agent.id
-    const { data, error } = useActionRead<LoadedConfig>(reachableId, async () => {
+    const { data, error, retry } = useActionRead<LoadedConfig>(reachableId, async () => {
         await configSaved(agent.id)
         const [detail, member] = await Promise.all([readBootPartFor('agentDetail', agent.id), agent.kind === 'foreman' ? readBootPart('memberInstructions') : null])
-        return detail ? { detail, member } : NOTHING_READ
+        if (!detail) throw new Error('The engine did not answer')
+        return { detail, member }
     })
-    const { data: supports } = useActionRead<Supports>(reachableId, async () => {
+    const { data: supports, retry: readSupportsAgain } = useActionRead<Supports>(reachableId, async () => {
         const [routes, backups] = await Promise.all([readBootPartFor('agentRoutesSupport', agent.id).catch(() => false), readBootPartFor('agentBackupsSupport', agent.id).catch(() => false)])
         return { routes, backups }
     })
     const variablesRead = useVariablesRead(reachableId)
     const linksRead = useSharedLinks(agentKindPolicy(agent.kind ?? 'coworker').shareable ? agent.id : null)
     const loaded = !reachableId || error ? NOTHING_READ : data
+    const readAgain = () => {
+        retry()
+        readSupportsAgain()
+        void variablesRead.refresh()
+    }
 
     if (!loaded) return <SettingsSkeleton />
-    return <LoadedSettings agent={agent} loaded={loaded} supports={supports} variablesRead={variablesRead} linksRead={linksRead} />
+    return <LoadedSettings agent={agent} loaded={loaded} readError={error} onRetry={readAgain} supports={supports} variablesRead={variablesRead} linksRead={linksRead} />
 }
 
-function LoadedSettings({ agent, loaded: { detail, member }, supports, variablesRead, linksRead }: LoadedSettingsProps) {
+function LoadedSettings({ agent, loaded: { detail, member }, readError, onRetry, supports, variablesRead, linksRead }: LoadedSettingsProps) {
     const t = useTranslations('agent.agentPanelSettings')
     const tModes = useTranslations('notifications.settings.modes')
     const errorText = useErrorText()
@@ -165,7 +171,7 @@ function LoadedSettings({ agent, loaded: { detail, member }, supports, variables
     }
 
     // Switched off by hand, its Active row says it all.
-    const notice = agent.disabledAt ? (active ? undefined : <p className="text-xs text-muted-foreground">{t('inactive')}</p>) : detail ? undefined : <p className="text-xs text-destructive">{t('unreachable')}</p>
+    const notice = agent.disabledAt ? (active ? undefined : <p className="text-xs text-muted-foreground">{t('inactive')}</p>) : detail ? undefined : <ReadError title={t('unreachable')} error={readError} onRetry={onRetry} />
 
     return (
         <>

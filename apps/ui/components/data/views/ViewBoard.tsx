@@ -1,9 +1,10 @@
 'use client'
 
-import { useErrorText } from '@/hooks/useErrorText'
+import { useErrorText, useThrownText } from '@/hooks/useErrorText'
 import { rowKey, type DbRow } from '@/components/data/DataBrowserTable'
 import { Button } from '@/components/ui/button'
 import { EmptyState } from '@/components/ui/empty-state'
+import { ReadError } from '@/components/ui/read-error'
 import { Skeleton } from '@/components/ui/skeleton'
 import type { DataSource } from '@/lib/data/source'
 import { boardColumns, isSummable, type BoardColumn } from '@/lib/data/views'
@@ -33,7 +34,9 @@ type ViewBoardProps = {
 
 export function ViewBoard({ source, table, view, query, refreshKey, context, onOpenRow }: ViewBoardProps) {
     const t = useTranslations('data')
+    const tFailed = useTranslations('common.readFailed')
     const errorText = useErrorText()
+    const thrownText = useThrownText()
     const { groupBy, where, sort, tones } = view
     const fields = view.fields ?? {}
     const formats = view.formats ?? {}
@@ -41,6 +44,8 @@ export function ViewBoard({ source, table, view, query, refreshKey, context, onO
     const sumColumn = isSummable(valueFormat) ? fields.value : undefined
     const [lanes, setLanes] = useState<Lane[] | null>(null)
     const [error, setError] = useState<string | null>(null)
+    const [readError, setReadError] = useState<unknown>(null)
+    const [attempt, setAttempt] = useState(0)
     const [dragged, setDragged] = useState<DbRow | null>(null)
     const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 6 } }), useSensor(KeyboardSensor))
 
@@ -52,7 +57,7 @@ export function ViewBoard({ source, table, view, query, refreshKey, context, onO
 
     useEffect(() => {
         let cancelled = false
-        ;(async () => {
+        const readLanes = async () => {
             const result = await source.readGroups(table, { groupBy, sum: sumColumn, q: query || undefined, where })
             if (cancelled) return
             if (!result.success) {
@@ -64,17 +69,25 @@ export function ViewBoard({ source, table, view, query, refreshKey, context, onO
             const reads = await Promise.all(columns.map(column => (column.total > 0 ? readLane(column.value, PER_COLUMN) : Promise.resolve(null))))
             if (cancelled) return
             setError(null)
+            setReadError(null)
             setLanes(columns.map((column, i) => ({ ...column, rows: (reads[i]?.rows ?? []) as DbRow[], limit: PER_COLUMN })))
-        })()
+        }
+        readLanes().catch((err: unknown) => {
+            if (!cancelled) setReadError(err)
+        })
         return () => {
             cancelled = true
         }
-    }, [source, table, groupBy, sumColumn, query, where, tones, readLane, refreshKey, errorText])
+    }, [source, table, groupBy, sumColumn, query, where, tones, readLane, refreshKey, errorText, attempt])
 
     const showMore = async (lane: Lane) => {
         const limit = lane.limit + PER_COLUMN
-        const result = await readLane(lane.value, limit)
-        if (result) setLanes(current => current?.map(l => (l.key === lane.key ? { ...l, rows: result.rows as DbRow[], limit } : l)) ?? null)
+        try {
+            const result = await readLane(lane.value, limit)
+            setLanes(current => current?.map(l => (l.key === lane.key ? { ...l, rows: result.rows as DbRow[], limit } : l)) ?? null)
+        } catch (err) {
+            toast.error(t('board.unavailable'), { description: thrownText(err, tFailed('description')) })
+        }
     }
 
     const move = async (row: DbRow, from: string, to: string) => {
@@ -105,6 +118,15 @@ export function ViewBoard({ source, table, view, query, refreshKey, context, onO
         const data = active.data.current as DragData | undefined
         if (!over || !data || data.from === over.id) return
         void move(data.row, data.from, String(over.id))
+    }
+
+    if (readError) {
+        const retry = () => {
+            setReadError(null)
+            setLanes(null)
+            setAttempt(count => count + 1)
+        }
+        return <ReadError className="m-3 w-auto" error={readError} onRetry={retry} />
     }
 
     if (lanes === null) {

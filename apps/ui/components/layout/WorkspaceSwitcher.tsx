@@ -1,6 +1,6 @@
 'use client'
 
-import { hasWordmark, isWhiteLabel } from '@rerun/contracts'
+import { bestEffort, hasWordmark, isWhiteLabel } from '@rerun/contracts'
 import { useBrand } from '@/components/brand/BrandProvider'
 import { BrandWordmark } from '@/components/brand/BrandWordmark'
 import { useWorkspaceManager } from '@/components/brand/useWorkspaceManager'
@@ -66,7 +66,7 @@ export function WorkspaceSwitcher({ placement = 'corner', accountAtFoot = false 
     // Read ahead, so the machine's line has its size and gauges the first time the menu opens.
     const workspaceId = workspace?.id
     useEffect(() => {
-        if (workspaceId !== undefined && !needsPlan) void refreshMachine(workspaceId)
+        if (workspaceId !== undefined && !needsPlan) bestEffort(refreshMachine(workspaceId), 'machine not read')
     }, [workspaceId, needsPlan, refreshMachine])
 
     if (!workspace) return null
@@ -146,7 +146,7 @@ export function WorkspaceSwitcher({ placement = 'corner', accountAtFoot = false 
                 onOpenChange={open => {
                     if (!open) return setSwitching(false)
                     void refreshBrainProposals()
-                    if (!needsPlan) void refreshMachine(workspace.id)
+                    if (!needsPlan) bestEffort(refreshMachine(workspace.id), 'machine not read')
                 }}
             >
                 {placement === 'column' ? (

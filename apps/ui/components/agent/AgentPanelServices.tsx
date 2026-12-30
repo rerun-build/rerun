@@ -1,6 +1,6 @@
 'use client'
 
-import { useErrorText } from '@/hooks/useErrorText'
+import { RefusalError, useErrorText } from '@/hooks/useErrorText'
 import { parseServiceRegistryKey } from '@rerun/contracts'
 
 import { getServiceAlternativesAction, getServiceDetailsAction, installServiceAction, resetServiceConnectionAction, uninstallServiceAction } from '@/app/api/_actions/services.actions'
@@ -35,9 +35,10 @@ import { customMcpSignIn } from '@/lib/services/custom-mcp'
 import type { AppTarget, AuthMethodSummary, ComposioTarget, CustomMcpServer, InstalledService, ManagedTarget, OAuthTarget, ServiceAlternative, ServiceDetails } from '@/lib/services/types'
 import { Loader2Icon, ServerIcon } from '@/lib/icons'
 import { PanelScroller } from '@/components/ui/panel-list'
+import { ReadError } from '@/components/ui/read-error'
 import { SkeletonPanelRows } from '@/components/ui/skeleton'
 import { useTranslations } from 'next-intl'
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { CoworkerVaultAvailable, useCoworkerVault, useVaultIcons } from '@/components/vault/CoworkerVaultSection'
 import { useCatalogServices } from '@/hooks/useCatalogServices'
 import { addonsOf, type AddonSlug } from '@/components/addons/addon'
@@ -107,10 +108,14 @@ export function AgentPanelServices({ agentId, agentName }: AgentPanelServicesPro
     const [custom, setCustom] = useState<CustomMcpServer[]>([])
     const [customStep, setCustomStep] = useState<CustomStep | null>(null)
     const { statuses: customStatuses } = useMcpServerStatuses(agentId)
-    const { query, setQuery, isSearchActive, searchLoading, searchResults, browseServices, browseHasMore, browseLoading, resetBrowse, sentinelRef } = useAppsCatalog(agentId)
+    const { query, setQuery, isSearchActive, searchLoading, searchResults, searchError, retrySearch, browseServices, browseHasMore, browseLoading, browseError, retryBrowse, resetBrowse, sentinelRef } = useAppsCatalog(agentId)
     const [filters, setFilters] = useState(NO_CATALOG_FILTERS)
     const premiumOffered = usePremiumFilterOffered()
     const [loading, setLoading] = useState(true)
+    // Until the apps were listed once, an app already installed would be offered as a new one.
+    const [listed, setListed] = useState(false)
+    const [loadError, setLoadError] = useState<unknown>(null)
+    const latestLoad = useRef(0)
     const [setupTarget, setSetupTarget] = useState<SetupTarget | null>(null)
     const [setupTest, setSetupTest] = useState<ConnectionTestState | null>(null)
     const [swapping, setSwapping] = useState<string | null>(null)
@@ -129,14 +134,23 @@ export function AgentPanelServices({ agentId, agentName }: AgentPanelServicesPro
     // Reload the installed section and re-seed the first browse page. Called on mount and after
     // any (un)install, so an app that was just added leaves the library.
     const load = useCallback(async () => {
+        const request = ++latestLoad.current
         setLoading(true)
-        const { services, custom: customServers } = await readBootPartFor('agentConnectors', agentId)
-        setInstalled(services)
-        setCustom(customServers)
-        resetBrowse()
+        try {
+            const { services, custom: customServers } = await readBootPartFor('agentConnectors', agentId)
+            if (request !== latestLoad.current) return
+            setInstalled(services)
+            setCustom(customServers)
+            setListed(true)
+            setLoadError(null)
+            setConnectorServices(agentId, services, customServers)
+            resetBrowse()
+        } catch (err) {
+            if (request !== latestLoad.current) return
+            setLoadError(err)
+        }
         setLoading(false)
         setRevision(r => r + 1)
-        setConnectorServices(agentId, services, customServers)
     }, [agentId, resetBrowse])
 
     // A paid app's account reconnected or signed out in its own window moves the status of its tile.
@@ -254,7 +268,7 @@ export function AgentPanelServices({ agentId, agentName }: AgentPanelServicesPro
     const onEditCustom = useCallback(
         async (name: string) => {
             setError(null)
-            const server = (await readBootPartFor('agentDetail', agentId))?.config.mcpServers?.find(s => s.name === name)
+            const server = (await readBootPartFor('agentDetail', agentId).catch(() => null))?.config.mcpServers?.find(s => s.name === name)
             if (server) setCustomStep({ kind: 'edit', server: server as EngineMcpServer })
             else setError(t('loadServerFailed'))
         },
@@ -428,9 +442,17 @@ export function AgentPanelServices({ agentId, agentName }: AgentPanelServicesPro
     const catalog = (isSearchActive ? searchResults : browseServices).filter(s => !taken.has(s.slug))
     const library = catalog.filter(s => passesCatalogFilters(filters, { thirdParty: s.thirdParty, premium: isPremiumApp(s) }))
     const filteredOut = library.length === 0 && catalog.length > 0 && !searchLoading && (isSearchActive || !browseHasMore)
-    const nothing = isSearchActive && !searchLoading && !filteredOut && shownAddons.length + groups.length + shownVault.length + library.length === 0
-    const showRequest = !filteredOut && (isSearchActive ? !searchLoading && library.length === 0 : !browseHasMore)
-    const initialLoading = loading || (!isSearchActive && browseServices.length === 0 && browseHasMore)
+    const catalogError = isSearchActive ? !searchLoading && searchError : browseError
+    const addonsError = !source.addons && source.refusal ? new RefusalError(source.refusal) : null
+    const nothing = isSearchActive && !searchLoading && !catalogError && !addonsError && !filteredOut && shownAddons.length + groups.length + shownVault.length + library.length === 0
+    const showRequest = !filteredOut && !catalogError && (isSearchActive ? !searchLoading && library.length === 0 : !browseHasMore)
+    const unlisted = !!loadError && !listed
+    const initialLoading = loading || (!unlisted && !isSearchActive && browseServices.length === 0 && browseHasMore && !browseError)
+    const panelError = loadError ?? coworkerVault.error ?? addonsError
+    const readAgain = () => {
+        void load()
+        if (addonsError) source.reload()
+    }
 
     return (
         <PanelSteps stepKey="list" depth={0}>
@@ -444,8 +466,11 @@ export function AgentPanelServices({ agentId, agentName }: AgentPanelServicesPro
                     {error && <p className="text-xs text-destructive">{error}</p>}
                     {initialLoading ? (
                         <TileSkeletons />
+                    ) : unlisted ? (
+                        <ReadError error={loadError} onRetry={readAgain} />
                     ) : (
                         <>
+                            {panelError ? <ReadError error={panelError} onRetry={readAgain} /> : null}
                             {nothing && <p className="py-8 text-center text-xs text-muted-foreground">{t('noMatch', { query: query.trim() })}</p>}
                             {shownAddons.length > 0 && (
                                 <section>
@@ -488,6 +513,7 @@ export function AgentPanelServices({ agentId, agentName }: AgentPanelServicesPro
                                     </section>
                                 )
                             )}
+                            {catalogError ? <ReadError error={catalogError} onRetry={isSearchActive ? retrySearch : retryBrowse} /> : null}
                             {!isSearchActive && (
                                 <>
                                     <div ref={sentinelRef} className="h-px" />

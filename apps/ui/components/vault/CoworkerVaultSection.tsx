@@ -26,13 +26,20 @@ export function useCoworkerVault(agentId: string, revision: number, onChanged: (
     const t = useTranslations('agent.agentPanelServices')
     const errorText = useErrorText()
     const [vault, setVault] = useState<CoworkerVault | null>(null)
-    // Null is also the answer of a workspace without a Vault: `loaded` says the first read is back.
+    // Null is also the answer of a workspace without a Vault: `loaded` says the first read is back, `error`
+    // that the last one failed. What was read before stays.
     const [loaded, setLoaded] = useState(false)
+    const [error, setError] = useState<unknown>(null)
     const [busy, setBusy] = useState<string | null>(null)
     const vaultOpen = useWorkspaceSettingsStore(s => s.panel === 'vault')
 
     const read = useCallback(async () => {
-        setVault(await readBootPartFor('agentVault', agentId))
+        try {
+            setVault(await readBootPartFor('agentVault', agentId))
+            setError(null)
+        } catch (err) {
+            setError(err)
+        }
         setLoaded(true)
     }, [agentId])
     useEffect(() => {
@@ -49,7 +56,7 @@ export function useCoworkerVault(agentId: string, revision: number, onChanged: (
         setBusy(null)
     }
 
-    return { vault, loaded, reload: read, busy, change }
+    return { vault, loaded, error, reload: read, busy, change }
 }
 
 type AvailableProps = { items: VaultItemSummary[]; canAttach: boolean; busy: string | null; change: Change; disabledReason?: string }

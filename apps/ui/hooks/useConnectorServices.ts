@@ -32,10 +32,9 @@ function emit(agentId: string) {
     for (const listener of listeners.get(agentId) ?? []) listener()
 }
 
-// The action behind `agentConnectors` already swallows every failure and answers empty lists, so an asleep Box, an
-// unreachable engine and an agent without connectors all settle on the same loaded empty map. The
-// previous snapshot stays in place while the read runs: every tool row of the chat reads this store,
-// and would otherwise flash back to its generic icon on each refresh.
+// The previous snapshot stays in place while the read runs, and when it fails: every tool row of the chat
+// reads this store, and would otherwise flash back to its generic icon on each refresh. A first read that
+// fails settles on an empty map, so no reader waits for it.
 async function load(agentId: string) {
     if (inflight.has(agentId)) {
         rerun.add(agentId)
@@ -46,7 +45,7 @@ async function load(agentId: string) {
         const { services, custom } = await readBootPartFor('agentConnectors', agentId)
         snapshots.set(agentId, fromInstalled(services, custom))
     } catch {
-        snapshots.set(agentId, { ...EMPTY, loaded: true })
+        snapshots.set(agentId, { ...(snapshots.get(agentId) ?? EMPTY), loaded: true })
     } finally {
         inflight.delete(agentId)
     }

@@ -42,26 +42,18 @@ export async function installServiceAction(
 
 // Browse the library (optionally filtered). `installed` is resolved per agent.
 export async function searchServicesAction(agentId: string, query?: string, category?: string): Promise<ServiceSearchResult[]> {
-    try {
-        const { actor } = await assertAgentAccess(agentId, 'use')
-        const { results } = await searchServices(agentId, query, category, actor)
-        return results
-    } catch {
-        return []
-    }
+    const { actor } = await assertAgentAccess(agentId, 'use')
+    const { results } = await searchServices(agentId, query, category, actor)
+    return results
 }
 
 // Browse the global catalog with no agent context (agent-creation dialog). Paginated so it
 // scales past 1000 services; `installed` is always false and selection is applied at creation
 // via createAgentWithSetupAction. Free-text lookup uses searchCatalogServicesAction instead.
 export async function listCatalogServicesAction(opts?: { category?: string; limit?: number; offset?: number }): Promise<ServiceSearchResult[]> {
-    try {
-        const { workspace } = await getServerSession()
-        const services = await listCatalogServices({ category: opts?.category, limit: opts?.limit, offset: opts?.offset, except: await hiddenSlugsOf(workspace?.id) })
-        return onlyOfferedPaidApps(services, await paidAppsOffered(createServiceRoleClient(), workspace))
-    } catch {
-        return []
-    }
+    const { workspace } = await getServerSession()
+    const services = await listCatalogServices({ category: opts?.category, limit: opts?.limit, offset: opts?.offset, except: await hiddenSlugsOf(workspace?.id) })
+    return onlyOfferedPaidApps(services, await paidAppsOffered(createServiceRoleClient(), workspace))
 }
 
 // Resolve full catalog metadata for specific slugs (agent-creation dialog tile cache, e.g.

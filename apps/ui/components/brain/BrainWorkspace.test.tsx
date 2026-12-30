@@ -141,6 +141,17 @@ describe('the Brain workspace', () => {
         expect(panes()).toEqual(['BrainSidebar 2', 'BrainPage Alpha'])
     })
 
+    it('says a page could not be read, then shows it once asked again', async () => {
+        vi.mocked(readBrainPageAction).mockRejectedValueOnce(new Error('no answer'))
+        await open()
+        expect(host.textContent).toContain(ENGLISH_MESSAGES.common.readFailed.title)
+
+        const retry = [...host.querySelectorAll('button')].find(button => button.textContent === ENGLISH_MESSAGES.common.readFailed.retry)
+        await act(async () => retry!.click())
+        expect(panes()).toContain('BrainPage Alpha')
+        expect(host.textContent).not.toContain(ENGLISH_MESSAGES.common.readFailed.title)
+    })
+
     it('opens a page of the sidebar', async () => {
         await open()
         await act(async () => (brain.seen.BrainSidebar!.onSelect as (selection: BrainSelection) => void)({ kind: 'page', slug: 'beta' }))

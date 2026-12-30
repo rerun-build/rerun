@@ -1,5 +1,6 @@
 'use client'
 
+import { bestEffort } from '@rerun/contracts'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 import { readBootPart } from '@/lib/boot/read-boot-part'
@@ -16,9 +17,12 @@ export function useMentionComputers(): { computers: MentionComputer[] | null; re
     const refresh = useCallback(() => {
         if (Date.now() - readAt.current < FRESH_MS) return
         readAt.current = Date.now()
-        void readBootPart('mentionComputers').then(res => {
-            if (res.ok) setComputers(res.computers.map(({ id, name, handle, os, status }) => ({ id, name, handle, os, status })))
-        })
+        bestEffort(
+            readBootPart('mentionComputers').then(res => {
+                if (res.ok) setComputers(res.computers.map(({ id, name, handle, os, status }) => ({ id, name, handle, os, status })))
+            }),
+            'computers to mention not read',
+        )
     }, [])
 
     useEffect(refresh, [refresh])

@@ -34,13 +34,9 @@ export async function listWorkspaceTablesAction(): Promise<TableListResult> {
     }
 }
 
-export async function readWorkspaceTableRowsAction(table: string, params: ReadDbTableRowsParams): Promise<EngineDbRows | null> {
-    try {
-        const conn = await requireWorkspaceConnection()
-        return await engine.readDbTableRows(conn, engine.SPACE_DATA_BASE, table, params)
-    } catch {
-        return null
-    }
+export async function readWorkspaceTableRowsAction(table: string, params: ReadDbTableRowsParams): Promise<EngineDbRows> {
+    const conn = await requireWorkspaceConnection()
+    return engine.readDbTableRows(conn, engine.SPACE_DATA_BASE, table, params)
 }
 
 export async function deleteWorkspaceTableRowsAction(table: string, rowids: (number | string)[]): Promise<SuccessResult & { deleted?: number }> {

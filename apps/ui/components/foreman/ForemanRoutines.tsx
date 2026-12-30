@@ -7,6 +7,7 @@ import { toast } from 'sonner'
 import type { WorkspaceRoutine } from '@/app/api/_actions/agent-routines.actions'
 import { findForemanThreadAction } from '@/app/api/_actions/foreman-conversation.actions'
 import { EmptyState } from '@/components/ui/empty-state'
+import { ReadError } from '@/components/ui/read-error'
 import { RoutineMenu } from '@/components/routines/RoutineMenu'
 import { RoutinesSkeleton } from '@/components/routines/RoutinesSkeleton'
 import { useRoutines } from '@/components/routines/useRoutines'
@@ -75,6 +76,14 @@ export function ForemanRoutines({ docked, active = true, className }: { docked: 
         void openForemanRun(sessionId).then(opened => opened || toast.success(t('started', { name: routine.name })))
     }
     const list = useRoutines({ load: readWorkspaceRoutines, enabled: active, onRunStarted: openRun })
+
+    if (list.error) {
+        return (
+            <div className={cn('p-3', className)}>
+                <ReadError error={list.error} onRetry={list.retry} />
+            </div>
+        )
+    }
 
     if (!list.routines) {
         return <RoutinesSkeleton className={className} />

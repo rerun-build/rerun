@@ -337,13 +337,9 @@ export async function listAgentTablesAction(agentId: string): Promise<TableListR
     }
 }
 
-export async function readAgentTableRowsAction(agentId: string, table: string, params: ReadDbTableRowsParams): Promise<EngineDbRows | null> {
-    try {
-        const { conn, engineAgentId } = await resolveAgentTarget(agentId)
-        return await engineReadDbTableRows(conn, agentDataBase(engineAgentId), table, params)
-    } catch {
-        return null
-    }
+export async function readAgentTableRowsAction(agentId: string, table: string, params: ReadDbTableRowsParams): Promise<EngineDbRows> {
+    const { conn, engineAgentId } = await resolveAgentTarget(agentId)
+    return engineReadDbTableRows(conn, agentDataBase(engineAgentId), table, params)
 }
 
 export async function deleteAgentTableRowsAction(agentId: string, table: string, rowids: (number | string)[]): Promise<SuccessResult & { deleted?: number }> {

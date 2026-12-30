@@ -12,6 +12,7 @@ import { CardRowButton } from '@/components/agent/sheet/AgentCard'
 import { AgentViewHeader } from '@/components/agent/sheet/AgentView'
 import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
 import { Button } from '@/components/ui/button'
+import { ReadError } from '@/components/ui/read-error'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useErrorText } from '@/hooks/useErrorText'
 import { readBootPart } from '@/lib/boot/read-boot-part'
@@ -20,6 +21,9 @@ import { cn } from '@/lib/utils'
 
 type CheckinsControls = {
     checkins: LoadedForemanCheckins | null | undefined
+    // Why there is nothing to show yet. A reload that fails keeps what is on screen.
+    error: unknown
+    retry: () => void
     running: boolean
     clearing: boolean
     setEnabled: (enabled: boolean) => void
@@ -35,13 +39,23 @@ function useForemanCheckins(active: boolean): CheckinsControls {
     const t = useTranslations('workspaceView.checkins')
     const errorText = useErrorText()
     const [checkins, setCheckins] = useState<LoadedForemanCheckins | null | undefined>(undefined)
+    const [error, setError] = useState<unknown>(null)
     const [running, setRunning] = useState(false)
     const [clearing, setClearing] = useState(false)
 
-    // A reload that fails keeps what is on screen: only a first load says there is nothing to show.
     const reload = useCallback(() => {
-        void readBootPart('foremanCheckins').then(next => setCheckins(current => next ?? current ?? null))
+        void readBootPart('foremanCheckins').then(
+            next => {
+                setCheckins(current => next ?? current ?? null)
+                setError(null)
+            },
+            (err: unknown) => setError(err),
+        )
     }, [])
+    const retry = useCallback(() => {
+        setError(null)
+        reload()
+    }, [reload])
 
     useEffect(() => {
         if (active) reload()
@@ -85,7 +99,7 @@ function useForemanCheckins(active: boolean): CheckinsControls {
         reload()
     }
 
-    return { checkins, running, clearing, setEnabled: enabled => void setEnabled(enabled), runNow: () => void runNow(), clear: () => void clear() }
+    return { checkins, error: checkins === undefined ? error : null, retry, running, clearing, setEnabled: enabled => void setEnabled(enabled), runNow: () => void runNow(), clear: () => void clear() }
 }
 
 function useCheckinsStatus(checkins: Checkins, now?: Date): string {
@@ -98,8 +112,11 @@ function useCheckinsStatus(checkins: Checkins, now?: Date): string {
 
 /** The row of the card that opens its check-ins, with where they stand. Absent on a box without them. */
 export function ForemanCheckinsRow({ active, onOpen }: { active: boolean; onOpen: () => void }) {
-    const { checkins } = useForemanCheckins(active)
+    const t = useTranslations('workspaceView.checkins')
+    const tFailed = useTranslations('common.readFailed')
+    const { checkins, error } = useForemanCheckins(active)
     if (checkins === null) return null
+    if (error) return <CardRowButton icon={Sunrise} label={t('title')} detail={tFailed('title')} onClick={onOpen} />
     if (checkins === undefined) return <Skeleton className="h-10 w-full rounded-lg" />
     return <ForemanCheckinsRowView checkins={checkins} onOpen={onOpen} />
 }
@@ -112,7 +129,7 @@ function ForemanCheckinsRowView({ checkins, onOpen, now }: { checkins: Checkins;
 /** The screen of the card its row opens: the switch, a discreet way to check in now, and what it did. */
 export function ForemanCheckinsScreen({ name, avatar, onBack, onClose }: { name: string; avatar: ReactNode; onBack: () => void; onClose: () => void }) {
     const t = useTranslations('workspaceView.checkins')
-    const { checkins, running, clearing, setEnabled, runNow, clear } = useForemanCheckins(true)
+    const { checkins, error, retry, running, clearing, setEnabled, runNow, clear } = useForemanCheckins(true)
     // Nothing to show on this box, or none to reach: back to the card, where the row is gone too.
     useEffect(() => {
         if (checkins === null) onBack()
@@ -120,7 +137,7 @@ export function ForemanCheckinsScreen({ name, avatar, onBack, onClose }: { name:
     return (
         <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
             <AgentViewHeader name={name} avatar={avatar} title={t('title')} onBack={onBack} onClose={onClose} />
-            <div className="min-h-0 flex-1 overflow-y-auto">{checkins ? <ForemanCheckinsView checkins={checkins} running={running} onEnabledChange={setEnabled} onRunNow={runNow} clear={{ supported: checkins.canClear, pending: clearing, onClear: clear }} /> : <ForemanCheckinsSkeleton />}</div>
+            <div className="min-h-0 flex-1 overflow-y-auto">{checkins ? <ForemanCheckinsView checkins={checkins} running={running} onEnabledChange={setEnabled} onRunNow={runNow} clear={{ supported: checkins.canClear, pending: clearing, onClear: clear }} /> : error ? <ReadError className="m-4 w-auto" error={error} onRetry={retry} /> : <ForemanCheckinsSkeleton />}</div>
         </div>
     )
 }

@@ -7,7 +7,7 @@ import { setMailLevel } from '@/lib/apps/wake-triggers'
 import { coworkerAddressAvailability, coworkerEmailDomainOf, ensureCoworkerAddress, renewCoworkerAddress, workspaceReceivesMail } from '@/lib/email/coworker-address'
 import { isUnknownSenderPolicy, normalizeSenders, type CoworkerEmailSettings, type CoworkerEmailState, type UnknownSenderPolicy } from '@/lib/email/coworker-senders'
 import { senderName } from '@/lib/email/sender'
-import { failureOf, refusal, refusalOf, type ActionFailure, type SuccessResult } from '@/lib/i18n/action-error'
+import { AppError, failureOf, refusal, refusalOf, type ActionFailure, type SuccessResult } from '@/lib/i18n/action-error'
 import { requireFeatureContext } from '@/lib/workspace/features.server'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { isCoworkerMailLevel, type CoworkerAddressCheck, type CoworkerMailLevel } from '@rerun/contracts'
@@ -24,8 +24,8 @@ export async function getCoworkerEmailAction(agentId: string): Promise<CoworkerE
         const [email, workspaceReceives] = await Promise.all([ensureCoworkerAddress(supabase, agent.id), workspaceReceivesMail(supabase, agent.workspace_id)])
         return email ? { ...email, workspaceReceives } : null
     } catch (err) {
-        console.error('[coworker-email] address not read', err)
-        return null
+        if (err instanceof AppError) return null
+        throw err
     }
 }
 

@@ -26,7 +26,8 @@ import { toast } from 'sonner'
 // What the rest of the app asks the Brain to open on: a page, a section, a table of the database.
 export type BrainRequest = { selection: BrainSelection | null; data: DataFocus | null }
 
-type PageState = { slug: string; detail: BrainPageDetail | null; missing: boolean; version: number }
+// `error` is what a read threw with no page in hand; one already shown stays as it was.
+type PageState = { slug: string; detail: BrainPageDetail | null; missing: boolean; error?: unknown; version: number }
 
 // A read that failed outright, the machine down or the network gone, rather than a box that answered.
 type Overview = BrainOverview | { available: false; reason: 'unreachable' }
@@ -131,10 +132,14 @@ export function useBrainWorkspace({ request, publishedEnabled, lastOverview, onO
     const readSeq = useRef(0)
     const loadPage = useCallback(async (slug: string) => {
         const seq = ++readSeq.current
-        setPageState(current => (current?.slug === slug ? current : { slug, detail: null, missing: false, version: 0 }))
+        setPageState(current => (current?.slug === slug && !current.error ? current : { slug, detail: null, missing: false, version: 0 }))
         await pendingBrainSave(slug)
-        const detail = await readBootPartFor('brainPage', slug)
+        const { detail, error } = await readBootPartFor('brainPage', slug).then(
+            read => ({ detail: read, error: null }),
+            (thrown: unknown) => ({ detail: null, error: thrown }),
+        )
         if (seq !== readSeq.current) return
+        if (error) return setPageState(current => (current?.slug === slug && !current.detail ? { ...current, error } : current))
         setPageState(current => ({ slug, detail, missing: !detail, version: (current?.slug === slug ? current.version : 0) + 1 }))
     }, [])
 
@@ -222,10 +227,13 @@ export function useBrainWorkspace({ request, publishedEnabled, lastOverview, onO
         const open = pageStateRef.current
         if (!open?.detail) return
         const seq = ++readSeq.current
-        void readBootPartFor('brainPage', open.slug).then(detail => {
-            if (seq !== readSeq.current || detail?.page.hash === open.detail?.page.hash) return
-            setPageState(current => (current?.slug === open.slug ? { slug: open.slug, detail, missing: !detail, version: current.version + 1 } : current))
-        })
+        bestEffort(
+            readBootPartFor('brainPage', open.slug).then(detail => {
+                if (seq !== readSeq.current || detail?.page.hash === open.detail?.page.hash) return
+                setPageState(current => (current?.slug === open.slug ? { slug: open.slug, detail, missing: !detail, version: current.version + 1 } : current))
+            }),
+            'brain page not read again',
+        )
     }, [brainVersion, reloadOverview, reloadProposals])
 
     const changeSkills = useCallback(

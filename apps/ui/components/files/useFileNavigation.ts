@@ -15,6 +15,9 @@ export type FileNavigation<T> = {
     depth: number
     loading: boolean
     busy: boolean
+    // The last listing asked for failed: `entries` is still the folder on screen before it, empty when none was.
+    error: unknown
+    retry: () => void
     showHidden: boolean
     navigate: (path: string) => void
     enter: (name: string) => void
@@ -28,6 +31,7 @@ export function useFileNavigation<T>({ list, initialPath = '', initialShowHidden
     const [requestedPath, setRequestedPath] = useState(initialPath)
     const [directory, setDirectory] = useState<{ path: string; entries: T[] } | null>(null)
     const [pending, setPending] = useState(true)
+    const [error, setError] = useState<unknown>(null)
     const [showHidden, setShowHidden] = useState(initialShowHidden)
     const requestRef = useRef(0)
     const loadedRef = useRef(onDirectoryLoaded)
@@ -39,11 +43,15 @@ export function useFileNavigation<T>({ list, initialPath = '', initialShowHidden
     const load = useCallback(async (path: string) => {
         const request = ++requestRef.current
         setPending(true)
-        let entries: T[] = []
+        setError(null)
+        let entries: T[]
         try {
             entries = await list(path, showHidden)
-        } catch {
-            entries = []
+        } catch (err) {
+            if (request !== requestRef.current) return
+            setError(err)
+            setPending(false)
+            return
         }
         if (request !== requestRef.current) return
         setDirectory({ path, entries })
@@ -61,15 +69,20 @@ export function useFileNavigation<T>({ list, initialPath = '', initialShowHidden
     // clicked: the step animation then carries the real grid instead of sliding in a skeleton.
     const currentPath = directory?.path ?? requestedPath
 
-    const enter = useCallback((name: string) => setRequestedPath(currentPath ? `${currentPath}/${name}` : name), [currentPath])
+    const retry = useCallback(() => void load(requestedPath), [load, requestedPath])
+
+    // A folder that could not be opened is still the one requested: asking for it again reads it again.
+    const navigate = useCallback((path: string) => (path === requestedPath && error ? retry() : setRequestedPath(path)), [requestedPath, error, retry])
+
+    const enter = useCallback((name: string) => navigate(currentPath ? `${currentPath}/${name}` : name), [currentPath, navigate])
 
     const goUp = useCallback(() => {
         const parts = currentPath.split('/').filter(Boolean)
         parts.pop()
-        setRequestedPath(parts.join('/'))
-    }, [currentPath])
+        navigate(parts.join('/'))
+    }, [currentPath, navigate])
 
-    const goHome = useCallback(() => setRequestedPath(''), [])
+    const goHome = useCallback(() => navigate(''), [navigate])
 
     // Refreshing while a navigation is still in flight abandons it, so the requested path is pulled
     // back in line: otherwise the effect would never re-fire and that navigation would be lost.
@@ -82,10 +95,12 @@ export function useFileNavigation<T>({ list, initialPath = '', initialShowHidden
         currentPath,
         entries: directory?.entries ?? [],
         depth: currentPath.split('/').filter(Boolean).length,
-        loading: directory === null,
+        loading: directory === null && pending,
         busy: pending && directory !== null,
+        error,
+        retry,
         showHidden,
-        navigate: setRequestedPath,
+        navigate,
         enter,
         goUp,
         goHome,

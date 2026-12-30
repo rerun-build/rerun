@@ -1,5 +1,6 @@
 'use server'
 
+import { readOrNothing } from '@/app/api/_services/read-or-nothing'
 import { keepVisible, requireLightSessionActor, visibleAgentIds } from '@/app/api/_auth/access'
 import { requireWorkspaceId } from '@/app/api/_auth/ownership'
 import { workspaceAiRegion } from '@/lib/workspace/ai-data.server'
@@ -87,17 +88,15 @@ export async function listWorkspaceRoutinesAction(): Promise<WorkspaceRoutines> 
     return { routines: perAgent.flatMap(result => (result.status === 'fulfilled' ? result.value : [])).sort(byNextRun), canRename: await canRename }
 }
 
-// One coworker's routines, read the way the workspace's list reads them. Null when they could not be
+// One coworker's routines, read the way the workspace's list reads them. Throws when they could not be
 // read, which is not a coworker without any: the list on screen stays.
-export async function listAgentRoutinesAction(agentId: string): Promise<WorkspaceRoutines | null> {
-    try {
+export async function listAgentRoutinesAction(agentId: string): Promise<WorkspaceRoutines> {
+    return readOrNothing(async () => {
         await requireFeatureContext('routines')
         const { conn, engineAgentId } = await resolveAgentTarget(agentId)
         const [routines, canRename] = await Promise.all([routinesOf(conn, agentId, engineAgentId, new Date()), supportsScheduleRename(conn)])
         return { routines: routines.sort(byNextRun), canRename }
-    } catch {
-        return null
-    }
+    }, { routines: [], canRename: false })
 }
 
 async function routinesOf(conn: EngineConnection, agentId: string, engineAgentId: string, now: Date): Promise<WorkspaceRoutine[]> {

@@ -1,5 +1,6 @@
 'use server'
 
+import { readOrNothing } from '@/app/api/_services/read-or-nothing'
 import { assertAgentInWorkspace, requireLightSessionActor, visibleAgentIds, type Actor } from '@/app/api/_auth/access'
 import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
 import { assertPermission, assertPermissionOnAgent, contextCan, requirePermission } from '@/app/api/_auth/permissions'
@@ -57,14 +58,12 @@ async function writablePublishedWorkspaceId(slug: string): Promise<number> {
 // (components/AgentPanelFiles.tsx) to mark which workspace files are published, and by the
 // coworker's Published tab.
 export async function listPublishedAction(agentId: string): Promise<PublishedFile[]> {
-    try {
+    return readOrNothing(async () => {
         await requireFeatureContext('publish')
         const agent = await assertAgentInWorkspace(agentId)
         const { files } = await listPublished(agent.id)
         return files
-    } catch {
-        return []
-    }
+    }, [])
 }
 
 export async function listWorkspacePublishedAction(): Promise<PublishedFile[]> {

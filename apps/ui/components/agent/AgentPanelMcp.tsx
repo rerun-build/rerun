@@ -31,6 +31,7 @@ import { PanelEditorBody, PanelEditorHeader, PanelEditorShell } from '@/componen
 import { PanelList, PanelListHeader, PanelScroller } from '@/components/ui/panel-list'
 import { PanelRow } from '@/components/ui/panel-row'
 import { PanelSteps } from '@/components/ui/panel-steps'
+import { ReadError } from '@/components/ui/read-error'
 import { SkeletonPanelRows } from '@/components/ui/skeleton'
 import { useWorkspaceSettingsStore } from '@/stores/workspace-settings.store'
 import { useTranslations } from 'next-intl'
@@ -58,7 +59,7 @@ export function AgentPanelMcp({ agentId }: AgentPanelMcpProps) {
     const { map: connectors, custom, loaded: connectorsLoaded } = useConnectorServices(agentId)
     const { statuses, loading: statusesLoading } = useMcpServerStatuses(agentId)
     const [loading, setLoading] = useState(true)
-    const [unreachable, setUnreachable] = useState(false)
+    const [readError, setReadError] = useState<unknown>(null)
     const [view, setView] = useState<View>({ mode: 'list' })
     const askCoworker = useAskCoworkerInBrowser(view.mode === 'connect' ? view.server.displayName : '', { id: agentId })
     const [error, setError] = useState<string | null>(null)
@@ -76,12 +77,13 @@ export function AgentPanelMcp({ agentId }: AgentPanelMcpProps) {
     const load = useCallback(async () => {
         setLoading(true)
         invalidateConnectorServices(agentId)
-        const detail = await readBootPartFor('agentDetail', agentId)
-        if (!detail) {
-            setUnreachable(true)
-        } else {
-            setUnreachable(false)
+        try {
+            const detail = await readBootPartFor('agentDetail', agentId)
+            if (!detail) throw new Error('The engine did not answer')
             setServers((detail.config.mcpServers ?? []) as EngineMcpServer[])
+            setReadError(null)
+        } catch (err) {
+            setReadError(err)
         }
         setLoading(false)
     }, [agentId])
@@ -90,7 +92,7 @@ export function AgentPanelMcp({ agentId }: AgentPanelMcpProps) {
         load()
     }, [load])
 
-    const { vault, loaded: vaultLoaded, reload: reloadVault } = useCoworkerVault(agentId, 0, load, setError)
+    const { vault, loaded: vaultLoaded, error: vaultError, reload: reloadVault } = useCoworkerVault(agentId, 0, load, setError)
     const vaultServers = useMemo(() => (vault?.attached ?? []).filter(item => item.kind === 'mcp'), [vault])
     const vaultIconOf = useVaultIcons(vaultServers)
 
@@ -206,10 +208,12 @@ export function AgentPanelMcp({ agentId }: AgentPanelMcpProps) {
         )
     }
 
-    if (unreachable) {
-        return (
-            <EmptyState className="h-full" icon={PlugIcon} title={t('unreachableTitle')} description={t('unreachableDescription')} />
-        )
+    if (readError) {
+        const retry = () => {
+            void load()
+            void reloadVault()
+        }
+        return <ReadError className="m-3 w-auto" title={t('unreachableTitle')} description={t('unreachableDescription')} error={readError} onRetry={retry} />
     }
 
     const newButton = (
@@ -227,13 +231,16 @@ export function AgentPanelMcp({ agentId }: AgentPanelMcpProps) {
                     {newButton}
                 </PanelListHeader>
 
+                {vaultError ? <ReadError className="mx-3 mb-3 w-auto" error={vaultError} onRetry={() => void reloadVault()} /> : null}
                 {servers.length + vaultServers.length === 0 ? (
+                    vaultError ? null : (
                     <EmptyState
                         icon={PlugIcon}
                         title={t('emptyTitle')}
                         description={t('emptyDescription')}
                         action={newButton}
                     />
+                    )
                 ) : (
                     <PanelScroller className="space-y-2">
                         {error && <p className="text-xs text-destructive">{error}</p>}

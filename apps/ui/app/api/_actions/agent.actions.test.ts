@@ -163,7 +163,7 @@ describe('the level each action asks of the Box', () => {
     it('says a coworker\'s routines could not be read, rather than that it has none', async () => {
         mocks.resolveAgentTarget.mockRejectedValue(new Error('engine unreachable'))
 
-        await expect(routineActions.listAgentRoutinesAction(AGENT)).resolves.toBeNull()
+        await expect(routineActions.listAgentRoutinesAction(AGENT)).rejects.toThrow('engine unreachable')
     })
 
     it('hands the session actor to a move and a duplicate, which check both Boxes', async () => {

@@ -1,6 +1,6 @@
 'use client'
 
-import { useErrorText } from '@/hooks/useErrorText'
+import { useErrorText, useThrownText } from '@/hooks/useErrorText'
 import { DeleteTableDialog } from '@/components/dialogs/DeleteTableDialog'
 import { PurgeTableDialog } from '@/components/dialogs/PurgeTableDialog'
 import { ViewSettingsDialog } from '@/components/dialogs/ViewSettingsDialog'
@@ -15,11 +15,12 @@ import { showsSourcesColumn } from '@/components/data/sources/table-sources'
 import { useTableSources } from '@/components/data/sources/useTableSources'
 import { ViewBoard } from '@/components/data/views/ViewBoard'
 import { ViewGallery } from '@/components/data/views/ViewGallery'
+import { DataBrowserSkeleton, SkeletonGrid } from '@/components/data/DataBrowserSkeleton'
 import { ViewList } from '@/components/data/views/ViewList'
 import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { EmptyState } from '@/components/ui/empty-state'
-import { Skeleton, SkeletonTable } from '@/components/ui/skeleton'
+import { ReadError } from '@/components/ui/read-error'
 import { friendlyColumns, gridColumns } from '@/lib/data/friendly-columns'
 import type { DataFocus, DataSource, SqlValue } from '@/lib/data/source'
 import { humanizeTableName } from '@rerun/contracts'
@@ -59,6 +60,7 @@ export function DataBrowser({ source, initial, onInitialConsumed, onExpand, tabl
     const t = useTranslations('data.browser')
     const tLayouts = useTranslations('data.layouts')
     const errorText = useErrorText()
+    const thrownText = useThrownText()
     const [requested] = useState(() => initial ?? null)
     const requestedTableRef = useRef(requested?.table ?? null)
     const requestedViewRef = useRef(requested?.view)
@@ -71,7 +73,6 @@ export function DataBrowser({ source, initial, onInitialConsumed, onExpand, tabl
     const [search, setSearch] = useState('')
     const [query, setQuery] = useState('')
     const [loadingTables, setLoadingTables] = useState(true)
-    const [loadingRows, setLoadingRows] = useState(false)
     const [error, setError] = useState<string | null>(null)
     const [selectedRowIds, setSelectedRowIds] = useState<Set<string>>(new Set())
     const [refreshKey, setRefreshKey] = useState(0)
@@ -81,6 +82,9 @@ export function DataBrowser({ source, initial, onInitialConsumed, onExpand, tabl
     const [actionError, setActionError] = useState<string | null>(null)
     const [views, setViews] = useState<TableView[]>([])
     const [viewsError, setViewsError] = useState<string | null>(null)
+    // A read of the views or of the rows that did not come back: said in place of the rows, with a retry.
+    const [readError, setReadError] = useState<{ of: 'views' | 'rows'; error: unknown } | null>(null)
+    const [viewsAttempt, setViewsAttempt] = useState(0)
     // Null until the views of the selected table are in: the rows wait for them, since the view
     // picks their order.
     const [activeId, setActiveId] = useState<string | null>(null)
@@ -128,9 +132,9 @@ export function DataBrowser({ source, initial, onInitialConsumed, onExpand, tabl
                 }
                 setSelected(prev => pinnedTable ?? (prev && result.some(table => table.name === prev) ? prev : (result[0]?.name ?? null)))
             })
-            .catch((e: unknown) => setError(e instanceof Error && e.message ? e.message : source.unreachableMessage))
+            .catch((e: unknown) => setError(thrownText(e, source.unreachableMessage)))
             .finally(() => setLoadingTables(false))
-    }, [source, pinnedTable])
+    }, [source, pinnedTable, thrownText])
 
     useEffect(() => {
         loadTables()
@@ -154,6 +158,7 @@ export function DataBrowser({ source, initial, onInitialConsumed, onExpand, tabl
         if (!selected) return
         let cancelled = false
         setActiveId(null)
+        setReadError(null)
         source.listViews(selected).then(result => {
             if (cancelled) return
             const list = result.success ? result.views : []
@@ -164,11 +169,13 @@ export function DataBrowser({ source, initial, onInitialConsumed, onExpand, tabl
             const remembered = readLastView(source.storageKey, selected)
             const picked = findView(list, wanted) ?? (remembered && remembered !== ALL_ROWS ? findView(list, remembered) : undefined)
             setActiveId(picked?.id ?? (remembered === ALL_ROWS ? ALL_ROWS : (list[0]?.id ?? ALL_ROWS)))
+        }, (err: unknown) => {
+            if (!cancelled) setReadError({ of: 'views', error: err })
         })
         return () => {
             cancelled = true
         }
-    }, [source, selected, errorText])
+    }, [source, selected, errorText, viewsAttempt])
 
     const activeView = activeId && activeId !== ALL_ROWS ? views.find(view => view.id === activeId) : undefined
     const boardView = activeView?.layout === 'board' && activeView.groupBy ? (activeView as TableView & { groupBy: string }) : undefined
@@ -193,7 +200,7 @@ export function DataBrowser({ source, initial, onInitialConsumed, onExpand, tabl
         }
         let cancelled = false
         const sort = sorting[0]
-        setLoadingRows(true)
+        setReadError(null)
         source
             .readRows(selected, {
                 limit: pageSize,
@@ -206,9 +213,14 @@ export function DataBrowser({ source, initial, onInitialConsumed, onExpand, tabl
             .then(result => {
                 if (cancelled) return
                 setData(result)
-                setLoadingRows(false)
                 const sampleKey = `${selected}\u0000${activeId}`
-                if (result) setKindSample(current => (current?.key === sampleKey ? current : { key: sampleKey, rows: result.rows as DbRow[] }))
+                setKindSample(current => (current?.key === sampleKey ? current : { key: sampleKey, rows: result.rows as DbRow[] }))
+            })
+            .catch((err: unknown) => {
+                if (cancelled) return
+                // The rows on screen are another page's, or another order's.
+                setData(null)
+                setReadError({ of: 'rows', error: err })
             })
         return () => {
             cancelled = true
@@ -447,6 +459,8 @@ export function DataBrowser({ source, initial, onInitialConsumed, onExpand, tabl
         if (activeId === view.id) selectView(ALL_ROWS)
     }
 
+    const retryRead = () => (readError?.of === 'views' ? setViewsAttempt(attempt => attempt + 1) : setRefreshKey(key => key + 1))
+
     if (loadingTables) return <DataBrowserSkeleton />
 
     if (error) {
@@ -534,9 +548,13 @@ export function DataBrowser({ source, initial, onInitialConsumed, onExpand, tabl
             </div>
             {actionError && <div className="mx-4 mt-2 rounded-md bg-destructive/10 px-3 py-2 text-xs text-destructive @3xl:mx-12">{actionError}</div>}
             <div className={cn('min-h-0 flex-1 overflow-auto', !boardView && '@3xl:px-12')}>
-                {boardView && selected ? (
+                {readError ? (
+                    <div className="px-4 pt-4 @3xl:px-0">
+                        <ReadError error={readError.error} onRetry={retryRead} />
+                    </div>
+                ) : boardView && selected ? (
                     <ViewBoard source={source} table={selected} view={boardView} query={query} refreshKey={refreshKey} context={cellContext} onOpenRow={setOpenRow} />
-                ) : (loadingRows && !data) || activeId === null ? (
+                ) : !data || activeId === null ? (
                     <SkeletonGrid />
                 ) : rows.length === 0 ? (
                     <EmptyState className="h-full" icon={DatabaseIcon} title={t('noRows')} description={search ? t('noSearchMatch') : t('tableEmpty')} />
@@ -566,7 +584,7 @@ export function DataBrowser({ source, initial, onInitialConsumed, onExpand, tabl
                     />
                 )}
             </div>
-            {!boardView && (
+            {!boardView && !readError && (
                 <DataBrowserPagination
                     pageIndex={pageIndex}
                     pageSize={pageSize}
@@ -603,33 +621,6 @@ export function DataBrowser({ source, initial, onInitialConsumed, onExpand, tabl
             </LeadSourcesSheet>
             <PurgeTableDialog open={purgeDialogOpen} onOpenChange={setPurgeDialogOpen} onConfirm={confirmPurgeTable} table={selected ?? ''} />
             <DeleteTableDialog open={tableDialogOpen} onOpenChange={setTableDialogOpen} onConfirm={confirmDropTable} table={selected ?? ''} />
-        </div>
-    )
-}
-
-function SkeletonGrid() {
-    return (
-        <div className="px-4 @3xl:px-0">
-            <SkeletonTable rows={10} cols={5} className="[&>div]:h-9 [&>div]:items-center" />
-        </div>
-    )
-}
-
-function DataBrowserSkeleton() {
-    return (
-        <div className="@container flex h-full flex-col">
-            <div className="px-4 pt-5 @3xl:px-12 @3xl:pt-10">
-                <Skeleton className="mb-3 hidden size-10 rounded-lg @3xl:block" />
-                <Skeleton className="h-6 w-48 @3xl:h-8" />
-                <Skeleton className="mt-2 h-3 w-16" />
-                <div className="mt-4 flex gap-4 border-b border-border pb-2.5">
-                    <Skeleton className="h-4 w-16" />
-                    <Skeleton className="h-4 w-20" />
-                </div>
-            </div>
-            <div className="@3xl:px-12">
-                <SkeletonGrid />
-            </div>
         </div>
     )
 }

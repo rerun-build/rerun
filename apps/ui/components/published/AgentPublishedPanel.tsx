@@ -1,13 +1,15 @@
 'use client'
 
 import { useLocale, useTranslations } from 'next-intl'
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useState } from 'react'
 
 import { Button } from '@/components/ui/button'
 import { EmptyState } from '@/components/ui/empty-state'
 import { PanelList } from '@/components/ui/panel-list'
 import { PanelRow } from '@/components/ui/panel-row'
+import { ReadError } from '@/components/ui/read-error'
 import { Skeleton } from '@/components/ui/skeleton'
+import { useActionRead } from '@/hooks/useActionRead'
 import { readBootPartFor } from '@/lib/boot/read-boot-part'
 import { relativeDate } from '@/lib/data/friendly-columns'
 import { publishedHostOf } from '@rerun/contracts'
@@ -25,22 +27,13 @@ const SKELETON_ROWS = 3
 export function AgentPublishedPanel({ agentId, agentName }: { agentId: string; agentName: string }) {
     const t = useTranslations('published.panel')
     const locale = useLocale()
-    const [files, setFiles] = useState<PublishedFile[] | null>(null)
+    const { data: files, error, retry, update } = useActionRead(agentId, () => readBootPartFor('agentPublished', agentId))
     const [sharing, setSharing] = useState<PublishedFile | null>(null)
 
-    useEffect(() => {
-        let cancelled = false
-        void readBootPartFor('agentPublished', agentId).then(list => {
-            if (!cancelled) setFiles(list)
-        })
-        return () => {
-            cancelled = true
-        }
-    }, [agentId])
+    const replace = useCallback((file: PublishedFile) => update(list => list.map(other => (other.slug === file.slug ? file : other))), [update])
+    const remove = useCallback((slug: string) => update(list => list.filter(other => other.slug !== slug)), [update])
 
-    const replace = useCallback((file: PublishedFile) => setFiles(list => list?.map(other => (other.slug === file.slug ? file : other)) ?? null), [])
-    const remove = useCallback((slug: string) => setFiles(list => list?.filter(other => other.slug !== slug) ?? null), [])
-
+    if (!files && error) return <ReadError className="m-3 w-auto" error={error} onRetry={retry} />
     if (files?.length === 0) {
         return <EmptyState icon={GlobeIcon} title={t('emptyTitle')} description={t('emptyDescription', { agent: agentName })} />
     }
@@ -49,7 +42,7 @@ export function AgentPublishedPanel({ agentId, agentName }: { agentId: string; a
         <div className="flex min-h-0 flex-1 flex-col">
             <div className="flex min-h-0 flex-1 flex-col overflow-y-auto p-3">
                 <PanelList>
-                {files === null
+                {!files
                     ? Array.from({ length: SKELETON_ROWS }, (_, index) => <PublishedRowSkeleton key={index} />)
                     : files.map(file => (
                           <PanelRow

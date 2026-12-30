@@ -14,6 +14,7 @@ import { SkeletonFileGrid } from '@/components/ui/skeleton'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { FileUploadMenu } from '@/components/ui/file-upload-menu'
 import { PanelSteps } from '@/components/ui/panel-steps'
+import { ReadError } from '@/components/ui/read-error'
 import { UploadTray } from '@/components/ui/upload-tray'
 import { usePanelUploads } from '@/hooks/usePanelUploads'
 import { useAgentFileNavigation } from '@/components/agent/useAgentFileNavigation'
@@ -24,8 +25,11 @@ import { useSiblingFiles } from '@/components/files/useSiblingFiles'
 import { ShareDialog } from '@/components/published/ShareDialog'
 import { useWorkspaceFeature } from '@/components/workspace/workspace-features'
 import { openPublishedHref } from '@/lib/published/links'
+import { bestEffort, reportBestEffortFailure } from '@rerun/contracts'
 import { useTranslations } from 'next-intl'
 import { toast } from 'sonner'
+
+const PUBLISHED_NOT_READ = 'published files not read'
 
 type AgentPanelFilesProps = {
     agentId: string
@@ -53,7 +57,7 @@ export function AgentPanelFiles({ agentId, focusPath, onFocusConsumed }: AgentPa
 
     const openFileAtPath = useCallback((filePath: string, name: string) => setOpenFile({ path: filePath, name }), [])
 
-    const { currentPath, entries, depth, loading, busy, showHidden, navigate, enter, goUp, goHome, setShowHidden, reload } = useAgentFileNavigation({
+    const { currentPath, entries, depth, loading, busy, error, retry, showHidden, navigate, enter, goUp, goHome, setShowHidden, reload } = useAgentFileNavigation({
         agentId,
         focusPath,
         onFocusConsumed,
@@ -66,15 +70,21 @@ export function AgentPanelFiles({ agentId, focusPath, onFocusConsumed }: AgentPa
         onDirectoryChanged: reload,
     })
 
+    // The published mark is an extra on a file: without it the folder still lists, so a failure keeps the last answer.
     const loadPublished = useCallback(async () => {
-        setPublished(await readBootPartFor('agentPublished', agentId))
+        try {
+            setPublished(await readBootPartFor('agentPublished', agentId))
+        } catch (err) {
+            reportBestEffortFailure(err, PUBLISHED_NOT_READ)
+        }
     }, [agentId])
 
     useEffect(() => {
         let cancelled = false
-        void readBootPartFor('agentPublished', agentId).then(files => {
-            if (!cancelled) setPublished(files)
-        })
+        bestEffort(
+            readBootPartFor('agentPublished', agentId).then(files => !cancelled && setPublished(files)),
+            PUBLISHED_NOT_READ,
+        )
         return () => {
             cancelled = true
         }
@@ -240,12 +250,13 @@ export function AgentPanelFiles({ agentId, focusPath, onFocusConsumed }: AgentPa
 
                         <PanelSteps stepKey={`dir:${currentPath}`} depth={depth}>
                             <div className={`flex min-h-0 flex-1 flex-col transition-opacity duration-200 ${busy ? 'opacity-60 pointer-events-none' : ''}`}>
+                                {error ? <ReadError className="m-3 w-auto" error={error} onRetry={retry} /> : null}
                                 {loading ? (
                                     <div className="flex-1 overflow-y-auto">
                                         <SkeletonFileGrid tiles={10} />
                                     </div>
                                 ) : entries.length === 0 ? (
-                                    <FilesEmptyState
+                                    error ? null : <FilesEmptyState
                                         description={t('emptyDescription')}
                                         onGoUp={currentPath ? goUp : undefined}
                                     />

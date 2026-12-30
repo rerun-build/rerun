@@ -32,11 +32,12 @@ import { SchedulePicker } from '@/components/routines/schedule/SchedulePicker'
 import { RoutinesSkeleton } from '@/components/routines/RoutinesSkeleton'
 import { useRoutines } from '@/components/routines/useRoutines'
 import { PanelSteps } from '@/components/ui/panel-steps'
+import { ReadError } from '@/components/ui/read-error'
 import { SkeletonRows } from '@/components/ui/skeleton'
 import { useBoardStore } from '@/stores/board.store'
 import { RoutineList } from '@rerun/ui/foreman'
 import { AgentBuddy } from '@rerun/ui/iso-grid'
-import { nextRunOf, runAtIso, sameTiming, timingOf, validTimeZone, type RoutineTiming, type ScheduleKind } from '@rerun/contracts'
+import { bestEffort, nextRunOf, runAtIso, sameTiming, timingOf, validTimeZone, type RoutineTiming, type ScheduleKind } from '@rerun/contracts'
 import { ModeLink, newScriptDraft, ScriptFields, ScriptGlyph, ScriptNotifyToggle, ScriptLastRunCard, ScriptOutcomeFooter, ScriptRunHistory, type ScriptDraft } from '@/components/agent/ScriptRoutine'
 import { useMentionComputers } from '@/components/computers/useMentionComputers'
 import { useTranslations } from 'next-intl'
@@ -68,7 +69,11 @@ export function AgentPanelScheduled({ agentId, agentName, onOpenSession, focusSl
 
     useEffect(() => {
         let cancelled = false
-        void readBootPartFor('agentOutcomes', agentId).then(next => !cancelled && setOutcomes(next))
+        // How its last runs ended only adds to a row: without it, the row shows as it is.
+        bestEffort(
+            readBootPartFor('agentOutcomes', agentId).then(next => !cancelled && setOutcomes(next)),
+            'task outcomes not read',
+        )
         return () => {
             cancelled = true
         }
@@ -110,6 +115,14 @@ export function AgentPanelScheduled({ agentId, agentName, onOpenSession, focusSl
         return (
             <PanelSteps stepKey={stepKey} depth={stepDepth}>
                 <ScheduleRuns agentId={agentId} schedule={list.routines?.find(s => s.slug === view.slug)} slug={view.slug} onBack={() => setView({ mode: 'edit', slug: view.slug })} onOpenSession={onOpenSession} />
+            </PanelSteps>
+        )
+    }
+
+    if (list.error) {
+        return (
+            <PanelSteps stepKey={stepKey} depth={stepDepth}>
+                <ReadError className="m-3 w-auto" error={list.error} onRetry={list.retry} />
             </PanelSteps>
         )
     }

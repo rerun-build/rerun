@@ -15,6 +15,7 @@ import { BrainTopBar } from '@/components/brain/BrainTopBar'
 import { SharedDataPanel } from '@/components/data/SharedDataPanel'
 import { Button } from '@/components/ui/button'
 import { EmptyState } from '@/components/ui/empty-state'
+import { ReadError } from '@/components/ui/read-error'
 import { Skeleton } from '@/components/ui/skeleton'
 import { humanizeTableName } from '@rerun/contracts'
 import { BrainIcon, DatabaseIcon, RefreshCwIcon, TableIcon } from '@/lib/icons'
@@ -127,6 +128,14 @@ export function renderBrainMain(brain: BrainWorkspaceState) {
 
     switch (selection.kind) {
         case 'page': {
+            if (pageState?.slug === selection.slug && !pageState.detail && pageState.error) {
+                return (
+                    <>
+                        <BrainTopBar crumbs={[{ label: t('crumbs.pages') }, { label: selection.slug }]} />
+                        <ReadError error={pageState.error} onRetry={() => void loadPage(selection.slug)} className="m-3 w-auto" />
+                    </>
+                )
+            }
             if (pageState?.slug !== selection.slug || (!pageState.detail && !pageState.missing)) return <PageSkeleton />
             if (!pageState.detail) {
                 return (

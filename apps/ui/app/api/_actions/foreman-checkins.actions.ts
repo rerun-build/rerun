@@ -6,7 +6,7 @@ import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
 import { requirePermission } from '@/app/api/_auth/permissions'
 import { getWorkspaceConnection } from '@/app/api/_services/workspace-engine.service'
 import { readCheckinPoints } from '@/lib/foreman/checkin-thread'
-import { failureOf } from '@/lib/i18n/action-error'
+import { AppError, failureOf } from '@/lib/i18n/action-error'
 import { clearForemanCheckins, getForemanCheckins, patchAgent, runForemanCheckin, supportsForemanCheckins, supportsForemanCheckinsClear } from '@/lib/engine/client'
 import type { ActionResult } from './space.actions'
 
@@ -21,8 +21,10 @@ export async function loadForemanCheckinsAction(): Promise<LoadedForemanCheckins
         if (!(await supportsForemanCheckins(conn))) return null
         const [checkins, canClear] = await Promise.all([getForemanCheckins(conn), supportsForemanCheckinsClear(conn)])
         return { ...checkins, canClear }
-    } catch {
-        return null
+    } catch (err) {
+        // Not theirs to see, or no machine to run them: the card has no such row. Any other failure is said.
+        if (err instanceof AppError) return null
+        throw err
     }
 }
 

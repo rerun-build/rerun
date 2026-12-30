@@ -1,5 +1,6 @@
 'use server'
 
+import { readOrNothing } from '@/app/api/_services/read-or-nothing'
 import { getLocale } from 'next-intl/server'
 import { addVaultApiInputSchema, replaceVaultValuesInputSchema, type AddVaultApiInputView, type CoworkerVault, type DriveFolderScope, type VaultCoworker, type VaultItemHealth, type VaultItemSummary, type VaultListing } from '@rerun/contracts'
 
@@ -143,12 +144,10 @@ export async function creditSoldAppsAction(): Promise<Result<VaultCatalogApp[]>>
 }
 
 export async function coworkerVaultAction(agentId: string): Promise<CoworkerVault | null> {
-    try {
+    return readOrNothing(async () => {
         await requireFeatureContext('vault')
-        return await coworkerVault(agentId)
-    } catch {
-        return null
-    }
+        return coworkerVault(agentId)
+    }, null)
 }
 
 export async function addVaultSecretAction(input: AddVaultSecretInput): Promise<Result<VaultItemSummary>> {

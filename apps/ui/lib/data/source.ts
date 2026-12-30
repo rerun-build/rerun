@@ -56,7 +56,7 @@ export type DataSource = {
     /** Distinguishes this database when the last view opened on each table is remembered. */
     storageKey: string
     listTables: () => Promise<EngineDbTable[]>
-    readRows: (table: string, params: DataReadParams) => Promise<EngineDbRows | null>
+    readRows: (table: string, params: DataReadParams) => Promise<EngineDbRows>
     deleteRows: (table: string, rowids: (number | string)[]) => Promise<{ success: boolean; error?: string; deleted?: number }>
     dropTable: (table: string) => Promise<{ success: boolean; error?: string }>
     purgeTable: (table: string) => Promise<{ success: boolean; error?: string; deleted?: number }>

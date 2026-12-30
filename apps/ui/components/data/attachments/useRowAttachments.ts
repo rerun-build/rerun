@@ -54,6 +54,7 @@ const keyOf = (ref: RowRef) => `${ref.table}:${ref.rowid}`
 /** Ties the Files block of the row sheet to the files stored next to the row's database. Null when the row has none to offer. */
 export function useRowAttachments(rowFiles: RowFilesSource | undefined, table: string | null, rowid: number | string | null): RowAttachmentsProps | null {
     const t = useTranslations('data.attachments')
+    const tFailed = useTranslations('common.readFailed')
     const row = useMemo<RowRef | null>(() => (rowFiles && table !== null && rowid !== null ? { table, rowid } : null), [rowFiles, table, rowid])
     const rowKey = row ? keyOf(row) : null
     // Kept with the row they were read for, so another row never shows them while its own load.
@@ -76,6 +77,10 @@ export function useRowAttachments(rowFiles: RowFilesSource | undefined, table: s
             if (result.code === 'dataNeedsEngineUpdate') return setUnsupported(true)
             setLoaded({ key: rowKey, files: [] })
             toast.error(result.error)
+        }, () => {
+            if (!live) return
+            setLoaded({ key: rowKey, files: [] })
+            toast.error(tFailed('title'))
         })
         return () => {
             live = false

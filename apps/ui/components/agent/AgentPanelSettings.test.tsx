@@ -1,12 +1,14 @@
 // @vitest-environment happy-dom
-import { act, createElement } from 'react'
+import { act, createElement, type ReactElement } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import type { AgentSettingsProps } from '@/components/agent/settings/types'
 import { trackConfigSave } from '@/lib/agents/pending-config-saves'
 import type { IsoAgent } from '@/lib/board/types'
+import { READ_LIMIT_MS } from '@/lib/reads/time-limit'
 import { answerBootParts } from '@/test/boot-fetch'
+import { answerHub, BLOCKED } from '@/test/hub-fetch'
 import type { ModelRoute } from '@rerun/contracts'
 
 // The panel reads a coworker's soul from its engine, which can answer late. Moved to another coworker
@@ -152,6 +154,50 @@ describe('AgentPanelSettings', () => {
         await settle()
 
         expect(container.textContent).toBe('soul of second')
+    })
+
+    const readAgain = () => act(async () => (mocks.rows?.notice as ReactElement<{ onRetry: () => void }>).props.onRetry())
+
+    it('says the configuration could not be read, and reads it again on Try again', async () => {
+        mocks.readDetail.mockResolvedValueOnce(null)
+        await show(coworker('ada'))
+        expect(mocks.rows?.notice).toBeDefined()
+        expect(mocks.rows?.instructions).toBeUndefined()
+
+        await readAgain()
+        await settle()
+        expect(container.textContent).toBe('soul of ada')
+        expect(mocks.rows?.notice).toBeUndefined()
+    })
+
+    it('stops waiting for a hub that never answers, and reads again on Try again', async () => {
+        vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
+        try {
+            let blocked = true
+            answerHub((part, id) => (blocked ? BLOCKED : settingsOf(id === undefined ? part : `${part}:${String(id)}`)))
+            const pass = (ms: number) =>
+                act(async () => {
+                    await vi.advanceTimersByTimeAsync(ms)
+                    for (let tick = 0; tick < 10; tick++) await new Promise(resolve => setImmediate(resolve))
+                })
+            await act(async () => root.render(createElement(AgentPanelSettings, { agent: coworker('ada') })))
+            await pass(1_000)
+            expect(mocks.rows).toBeNull()
+
+            await pass(READ_LIMIT_MS)
+            expect(mocks.rows).not.toBeNull()
+            expect((mocks.rows as AgentSettingsProps | null)?.notice).toBeDefined()
+
+            blocked = false
+            await readAgain()
+            await pass(1_000)
+            expect(container.textContent).toBe('soul of ada')
+            expect(mocks.rows?.backups).toMatchObject({ own: null })
+            expect(mocks.rows?.routes).toMatchObject({ own: null })
+            expect(mocks.rows?.variables?.variables).toEqual([])
+        } finally {
+            vi.useRealTimers()
+        }
     })
 
     it('saves the soul and the reply length, never the model', async () => {
