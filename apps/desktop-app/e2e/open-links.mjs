@@ -1,21 +1,9 @@
 // A page of Rerun opened in the app from a browser (`rerun-desktop://open?path=…`):
 //   pnpm verify:desktop --scenario apps/desktop-app/e2e/open-links.mjs
 
-function check(condition, message) {
-    if (!condition) throw new Error(`Check failed: ${message}`)
-    console.log(`[e2e] ok: ${message}`)
-}
+import { check, waitUpTo } from './harness.mjs'
 
-async function waitUntil(read, predicate, message, timeoutMs = 20_000) {
-    const deadline = Date.now() + timeoutMs
-    let value
-    while (Date.now() < deadline) {
-        value = await read()
-        if (predicate(value)) return value
-        await new Promise((done) => setTimeout(done, 250))
-    }
-    throw new Error(`Timed out: ${message} (last value: ${JSON.stringify(value)})`)
-}
+const waitUntil = waitUpTo(20_000)
 
 const openLink = (app, url) => app.evaluate(({ app: electronApp }, link) => electronApp.emit('open-url', { preventDefault() {} }, link), url)
 

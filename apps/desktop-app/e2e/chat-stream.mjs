@@ -5,6 +5,7 @@
 // A scripted model streams the answer a few words at a time: no model key, nothing spent.
 
 import { startScriptedModel } from '../../engine/src/remote/__fixtures__/scripted-model.mjs'
+import { check, waitUpTo } from './harness.mjs'
 
 const RUN = Date.now().toString(36)
 const COWORKER_NAME = `Streamer ${RUN}`
@@ -12,21 +13,7 @@ const MID_STREAM_WORDS = 300
 // The words still landing when the page is read: the last few chunks, never the whole answer.
 const MAX_WORDS_WITH_A_FILTER = 60
 
-function check(condition, message) {
-    if (!condition) throw new Error(`Check failed: ${message}`)
-    console.log(`[e2e] ok: ${message}`)
-}
-
-async function waitUntil(read, predicate, message, timeoutMs = 120_000) {
-    const deadline = Date.now() + timeoutMs
-    let value
-    while (Date.now() < deadline) {
-        value = await read()
-        if (predicate(value)) return value
-        await new Promise((done) => setTimeout(done, 250))
-    }
-    throw new Error(`Timed out: ${message} (last value: ${JSON.stringify(value)})`)
-}
+const waitUntil = waitUpTo(120_000)
 
 const WORDS = 'the coworker checks every unpaid invoice of last month against the payments table and writes down what it finds for each client'.split(' ')
 const words = (count, seed) => Array.from({ length: count }, (_, i) => WORDS[(i * 7 + seed) % WORDS.length]).join(' ')

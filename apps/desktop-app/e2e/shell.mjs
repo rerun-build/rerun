@@ -8,22 +8,9 @@ import { spawnSync } from 'node:child_process'
 import { existsSync, mkdtempSync, readdirSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { check, waitUpTo } from './harness.mjs'
 
-function check(condition, message) {
-    if (!condition) throw new Error(`Check failed: ${message}`)
-    console.log(`[e2e] ok: ${message}`)
-}
-
-async function waitUntil(read, predicate, message, timeoutMs = 20_000) {
-    const deadline = Date.now() + timeoutMs
-    let value
-    while (Date.now() < deadline) {
-        value = await read()
-        if (predicate(value)) return value
-        await new Promise((done) => setTimeout(done, 250))
-    }
-    throw new Error(`Timed out: ${message} (last value: ${JSON.stringify(value)})`)
-}
+const waitUntil = waitUpTo(20_000)
 
 async function stubSystemBrowser(app) {
     await app.evaluate(({ shell }) => {

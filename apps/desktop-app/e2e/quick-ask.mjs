@@ -4,29 +4,16 @@
 //
 // Playwright cannot press a global shortcut: the window is opened by the File menu's item, which
 // runs the same toggle, and the shortcut's registration is checked on its own. The second half
-// changes the shortcut, from the page and from the recorder of the Desktop tab.
+// changes the shortcut, from the page and from the recorder of the desktop settings.
 
 import { inMacDock } from './mac-dock.mjs'
-
-function check(condition, message) {
-    if (!condition) throw new Error(`Check failed: ${message}`)
-    console.log(`[e2e] ok: ${message}`)
-}
+import { check, openDesktopSettings, waitUpTo } from './harness.mjs'
 
 const isRegistered = (app, accelerator) => app.evaluate(({ globalShortcut }, keys) => globalShortcut.isRegistered(keys), accelerator)
 const menuAccelerator = (app) => app.evaluate(({ Menu }) => Menu.getApplicationMenu().getMenuItemById('quick-ask').accelerator ?? null)
 const setShortcut = (page, accelerator) => page.evaluate((keys) => window.rerunShell.quickAsk.setShortcut('text', keys), accelerator)
 
-async function waitUntil(read, predicate, message, timeoutMs = 30_000) {
-    const deadline = Date.now() + timeoutMs
-    let value
-    while (Date.now() < deadline) {
-        value = await read()
-        if (predicate(value)) return value
-        await new Promise((done) => setTimeout(done, 250))
-    }
-    throw new Error(`Timed out: ${message} (last value: ${JSON.stringify(value)})`)
-}
+const waitUntil = waitUpTo(30_000)
 
 // The tray icon is drawn by the system, where Playwright cannot click: its instance is caught as the
 // shell refreshes it, sent the click the system would send, and its menu recorded instead of shown
@@ -195,13 +182,11 @@ export default async function quickAskScenario({ app, page, step, base }) {
     const legacy = await page.evaluate(() => window.rerunShell.settings.set({ quickAsk: true }))
     check(legacy.quickAskShortcut === initial.quickAskShortcut && (await isRegistered(app, initial.quickAskShortcut)), 'the old switch puts the default back')
 
-    // The recorder of the Desktop tab.
-    await page.getByRole('button', { name: /workspace/i }).first().click()
-    await page.getByRole('menuitem', { name: /account/i }).first().click()
-    await page.getByRole('tab', { name: 'Desktop app' }).click()
+    // The recorder of the desktop settings.
+    await openDesktopSettings(page, base)
     const recorder = page.locator('#desktop-quick-ask')
     await recorder.waitFor()
-    await step('desktop tab with the shortcut')
+    await step('desktop settings with the shortcut')
     await recorder.click()
     await waitUntil(() => isRegistered(app, initial.quickAskShortcut), (registered) => !registered, 'clicking the recorder holds the shortcut back')
     await page.keyboard.press('Meta+Space')

@@ -4,49 +4,16 @@
 // clipboard, which the read back goes through, is put back at the end.
 //
 //   node native/mac/smoke.mjs [path to rerun-screen-helper]
-import { execFileSync, spawn } from 'node:child_process'
+import { execFileSync } from 'node:child_process'
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
-import { createInterface } from 'node:readline'
 import { fileURLToPath } from 'node:url'
+import { check, finish, sleep, startHelper } from '../smoke-harness.mjs'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const helperPath = resolve(process.argv[2] ?? join(here, 'build', 'rerun-screen-helper'))
-const sleep = ms => new Promise(done => setTimeout(done, ms))
-const failures = []
-const check = (ok, what) => {
-    console.log(`${ok ? 'ok  ' : 'FAIL'} ${what}`)
-    if (!ok) failures.push(what)
-}
-
-const helper = spawn(helperPath, [String(process.pid)], { stdio: ['pipe', 'pipe', 'inherit'] })
-helper.on('exit', (code, signal) => console.log(`helper exited: ${code ?? signal}`))
-const pending = new Map()
-const humans = []
-let nextId = 1
-let inFlight = 'nothing'
-let ready
-const started = new Promise(done => (ready = done))
-createInterface({ input: helper.stdout }).on('line', line => {
-    const message = JSON.parse(line)
-    if (message.event === 'ready') return ready()
-    if (message.event === 'human') return humans.push({ kind: message.kind, during: inFlight })
-    pending.get(message.id)?.(message)
-    pending.delete(message.id)
-})
-const request = (cmd, fields = {}) =>
-    new Promise((done, fail) => {
-        const id = nextId++
-        inFlight = cmd
-        const timer = setTimeout(() => fail(new Error(`no answer to ${cmd}`)), 15_000)
-        pending.set(id, message => {
-            clearTimeout(timer)
-            if (message.ok) done(message)
-            else fail(new Error(`${cmd}: ${message.error}`))
-        })
-        helper.stdin.write(`${JSON.stringify({ ...fields, id, cmd })}\n`)
-    })
+const { helper, started, humans, request } = startHelper(helperPath)
 
 const textEditPids = () => {
     try {
@@ -131,5 +98,4 @@ try {
     helper.stdin.end()
     rmSync(dir, { recursive: true, force: true })
 }
-console.log(failures.length ? `\n${failures.length} check(s) failed` : '\nall checks passed')
-process.exit(failures.length ? 1 : 0)
+finish()

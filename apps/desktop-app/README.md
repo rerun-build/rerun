@@ -101,12 +101,12 @@ follows the server the window shows, not only the configured one.
   Quick ask right under the icon (`toggleQuickAskUnder`, placed by `quick-ask-placement.ts`), a right
   click or ⌃click the menu, which a click also opens while Quick ask is off or no server is linked.
   On Windows and Linux, closing the window leaves the app there (a setting); macOS keeps the app in the Dock.
-- Open at login, started hidden; settings in the Desktop tab of the account (`settings.get/set`).
+- Open at login, started hidden; settings in the Desktop app section of Preferences (`settings.get/set`).
 - A browser that signed the app in (cookie `rr_desktop_app`) offers once per tab to open the page in
   the app (`rerun-desktop://open?path=/…`, a path of the server and nothing else): the link of an
   email lands in the browser, the work happens in the app.
 - Quick ask: ⌘⇧Space (Ctrl+Shift+Space) by default, from any app, opens a small floating field for
-  the Chief of Staff (`/quick-ask`). The person records another shortcut, or none, in the Desktop tab
+  the Chief of Staff (`/quick-ask`). The person records another shortcut, or none, in the same section
   (`quickAsk.setShortcut`, capability `quickAskShortcut`); the shell checks it
   (`quickAskAccelerator` of `@rerun/contracts`), keeps the previous one when the system refuses the
   new keys, and holds it back while a new one is recorded (`quickAsk.pauseShortcuts`).

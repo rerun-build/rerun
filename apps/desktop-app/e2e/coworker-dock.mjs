@@ -12,24 +12,11 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { COWORKERS, seedDemoWorkspace } from '../../../scripts/docs-media/demo-workspace.mjs'
 import { inMacDock } from './mac-dock.mjs'
+import { check, openDesktopSettings, waitUpTo } from './harness.mjs'
 
 const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), '../../..')
 
-function check(condition, message) {
-    if (!condition) throw new Error(`Check failed: ${message}`)
-    console.log(`[e2e] ok: ${message}`)
-}
-
-async function waitUntil(read, predicate, message, timeoutMs = 30_000) {
-    const deadline = Date.now() + timeoutMs
-    let value
-    while (Date.now() < deadline) {
-        value = await read()
-        if (predicate(value)) return value
-        await new Promise((done) => setTimeout(done, 250))
-    }
-    throw new Error(`Timed out: ${message} (last value: ${JSON.stringify(value)})`)
-}
+const waitUntil = waitUpTo(30_000)
 
 const isDock = (url) => url.endsWith('/coworker-dock')
 const dockWindow = (app) =>
@@ -331,11 +318,9 @@ export default async function coworkerDockScenario({ app, page, step, base, admi
     await fresh.evaluate(() => window.rerunShell.coworkerDock.drop({ x: screen.availLeft + screen.availWidth - 10, y: screen.availTop + screen.availHeight / 2 }))
     await waitUntil(() => dockWindow(app), (value) => value && value.bounds.x + value.bounds.width === value.workArea.x + value.workArea.width, 'and goes back to the right edge')
 
-    // The Desktop tab of the settings has the switch. The workspace menu is named after the workspace.
-    await page.getByRole('button', { name: /Acme Studio/ }).first().click()
-    await page.getByRole('menuitem', { name: /account/i }).first().click()
-    await page.getByRole('tab', { name: 'Desktop app' }).click()
+    // The desktop settings have the switch.
+    await openDesktopSettings(page, base)
     await page.locator('#desktop-coworker-dock').waitFor()
-    check((await page.locator('#desktop-coworker-dock').getAttribute('aria-checked')) === 'true', 'the Desktop tab shows the dock switch, on')
-    await step('desktop tab with the dock switch')
+    check((await page.locator('#desktop-coworker-dock').getAttribute('aria-checked')) === 'true', 'the desktop settings show the dock switch, on')
+    await step('desktop settings with the dock switch')
 }

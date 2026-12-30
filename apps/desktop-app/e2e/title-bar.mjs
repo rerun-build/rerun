@@ -2,21 +2,9 @@
 // it, native full screen. With `--native` each step also captures the window as macOS draws it.
 //   pnpm verify:desktop --native --scenario apps/desktop-app/e2e/title-bar.mjs
 
-function check(condition, message) {
-    if (!condition) throw new Error(`Check failed: ${message}`)
-    console.log(`[e2e] ok: ${message}`)
-}
+import { check, waitUpTo, WORKSPACE_MENU } from './harness.mjs'
 
-async function waitUntil(read, predicate, message, timeoutMs = 15_000) {
-    const deadline = Date.now() + timeoutMs
-    let value
-    while (Date.now() < deadline) {
-        value = await read()
-        if (predicate(value)) return value
-        await new Promise((done) => setTimeout(done, 200))
-    }
-    throw new Error(`Timed out: ${message} (last value: ${JSON.stringify(value)})`)
-}
+const waitUntil = waitUpTo(15_000)
 
 const measure = (page) =>
     page.evaluate(() => {
@@ -62,7 +50,7 @@ export default async function titleBarScenario({ app, page, step, base, shell })
     await shell.resize(1280, 800)
     await page.goto(base)
     await page.waitForSelector('[data-foreman-split]')
-    await page.getByRole('button', { name: /workspace/i }).first().click()
+    await page.getByRole('button', { name: WORKSPACE_MENU }).first().click()
     await page.getByRole('menuitem').first().waitFor()
     await step('workspace menu open')
     await page.keyboard.press('Escape')

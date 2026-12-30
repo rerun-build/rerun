@@ -4,23 +4,9 @@
 // The system draws notifications and the tray outside the window, where Playwright cannot click:
 // the notification's `show` is stubbed to record it and click it, everything else is the real thing.
 
-function check(condition, message) {
-    if (!condition) throw new Error(`Check failed: ${message}`)
-    console.log(`[e2e] ok: ${message}`)
-}
+import { check, openDesktopSettings, waitUpTo } from './harness.mjs'
 
-async function waitUntil(read, predicate, message, timeoutMs = 20_000) {
-    const deadline = Date.now() + timeoutMs
-    let value
-    while (Date.now() < deadline) {
-        value = await read()
-        if (predicate(value)) return value
-        await new Promise((done) => setTimeout(done, 250))
-    }
-    throw new Error(`Timed out: ${message} (last value: ${JSON.stringify(value)})`)
-}
-
-const mainWindow = (BrowserWindow) => BrowserWindow.getAllWindows().sort((a, b) => a.id - b.id)[0]
+const waitUntil = waitUpTo(20_000)
 
 export default async function nativeScenario({ app, page, step, base }) {
     await page.goto(base)
@@ -51,7 +37,6 @@ export default async function nativeScenario({ app, page, step, base }) {
     check(visible, 'the click brings the hidden window back')
     const attention = await page.evaluate(async () => (await window.rerunShell.window.getState()).visible)
     check(attention, 'the page sees the window visible again')
-    void mainWindow
 
     // 2. The count of what waits, on the Dock (macOS) or the taskbar.
     await page.evaluate(() => window.rerunShell.badge.set(3))
@@ -86,11 +71,10 @@ export default async function nativeScenario({ app, page, step, base }) {
     await page.evaluate(() => window.rerunShell.locale.set('en'))
     await waitUntil(() => app.evaluate(({ Menu }) => Menu.getApplicationMenu().items.map((item) => item.label)), (labels) => labels.includes('Edit'), 'and back to English')
 
-    // 5. The Desktop tab of the account, in the app only.
-    await page.getByRole('button', { name: /workspace/i }).first().click()
-    await page.getByRole('menuitem', { name: /account/i }).first().click()
-    await page.getByRole('tab', { name: 'Desktop app' }).click()
-    await page.getByText('Open at login').waitFor()
-    await step('desktop tab of the account')
-    check(await page.getByText('Rerun 0.1.0').isVisible(), 'the tab shows the app version')
+    // 5. The app's own section of Preferences, in the app only.
+    await openDesktopSettings(page, base)
+    await step('desktop settings')
+    const version = await page.evaluate(() => window.rerunShell.version)
+    await page.getByText(version).first().waitFor()
+    check(true, `the settings show the app version (${version})`)
 }

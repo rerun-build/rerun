@@ -1,10 +1,7 @@
 // Ctrl + / Ctrl − zoom the page on every keyboard (RER-537), and the board keeps its own + / −:
 //   pnpm verify:desktop --scenario apps/desktop-app/e2e/page-zoom.mjs
 
-function check(condition, message) {
-    if (!condition) throw new Error(`Check failed: ${message}`)
-    console.log(`[e2e] ok: ${message}`)
-}
+import { check } from './harness.mjs'
 
 // What the keyboard sends for these keys: `keyCode` is the physical key, the character follows the layout.
 // Ctrl + Shift + = on US types `+`; the numpad types `+` and `-`.

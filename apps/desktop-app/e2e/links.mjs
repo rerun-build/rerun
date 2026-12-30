@@ -2,25 +2,12 @@ import { mkdtempSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { check, waitUpTo } from './harness.mjs'
 
 // Links, popups, payments and downloads, end to end on the local hub:
 //   pnpm verify:desktop --scenario apps/desktop-app/e2e/links.mjs
 
-function check(condition, message) {
-    if (!condition) throw new Error(`Check failed: ${message}`)
-    console.log(`[e2e] ok: ${message}`)
-}
-
-async function waitUntil(read, predicate, message, timeoutMs = 20_000) {
-    const deadline = Date.now() + timeoutMs
-    let value
-    while (Date.now() < deadline) {
-        value = await read()
-        if (predicate(value)) return value
-        await new Promise((done) => setTimeout(done, 250))
-    }
-    throw new Error(`Timed out: ${message} (last value: ${JSON.stringify(value)})`)
-}
+const waitUntil = waitUpTo(20_000)
 
 // The coworker dock is a window of the app too: the counts leave it out.
 const windowUrls = (app) => app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows().filter((window) => !window.webContents.getURL().endsWith('/coworker-dock')).sort((a, b) => a.id - b.id).map((window) => window.webContents.getURL()))

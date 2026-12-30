@@ -200,7 +200,7 @@ export function resetNotchIsland(): void {
     islandWindow = null
 }
 
-// The Desktop tab of the settings and the menu of the menu bar icon land here.
+// The desktop settings and the menu of the menu bar icon land here.
 export function setNotchIsland(patch: Partial<NotchIslandSettings>): void {
     const next = { ...settings(), ...patch }
     updateSettings({ notchIsland: next })

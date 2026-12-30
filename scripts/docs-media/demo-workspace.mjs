@@ -224,6 +224,16 @@ async function resetHubRows(admin, workspaceId, { fixedIds = false } = {}) {
     }
     await check(admin.from('spaces').delete().eq('workspace_id', workspaceId), 'clear the demo Boxes')
     if (fixedIds) await check(admin.from('spaces').delete().in('id', BOXES.map((box) => box.id)), 'clear the demo Boxes')
+    await clearChiefOfStaff(admin, workspaceId)
+}
+
+async function clearChiefOfStaff(admin, workspaceId) {
+    const rows = await check(admin.from('agents').select('id').eq('workspace_id', workspaceId).eq('kind', 'foreman'), 'find the Chief of Staff')
+    const ids = rows.map((row) => row.id)
+    if (ids.length) {
+        await check(admin.from('sessions').delete().in('agent_id', ids), 'clear the Chief of Staff sessions')
+        await check(admin.from('agents').delete().in('id', ids), 'clear the Chief of Staff')
+    }
     await check(admin.from('foreman_conversations').delete().eq('workspace_id', workspaceId), 'clear the Chief of Staff conversation')
 }
 
@@ -423,7 +433,9 @@ export async function seedDemoWorkspace({ admin, workspaceId, userId, email, api
 
     await engine('GET', '/agents/foreman/sessions')
     writeConversation(dataDir, 'foreman', FOREMAN_SESSION, FOREMAN_SESSION.turns)
-    // Its conversations hang off its agent row, which the reset above took away with the coworkers.
+    // Its conversations hang off its agent row, which the reset above took away with the coworkers. The hub
+    // writes a new one as soon as an open page finds none: it goes right before ours is written.
+    await clearChiefOfStaff(admin, workspaceId)
     const [foreman] = await check(admin.from('agents').insert({ workspace_id: workspaceId, kind: 'foreman', space_id: null, name: 'Chief of Staff', engine_agent_id: 'foreman' }).select('id'), 'write the Chief of Staff')
     const [general] = await check(
         admin.from('sessions').insert({

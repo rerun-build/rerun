@@ -7,6 +7,7 @@
 import { DatabaseSync } from 'node:sqlite'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { check, waitUpTo, WORKSPACE_MENU } from './harness.mjs'
 
 // Where `pnpm verify:desktop --engine` keeps the local engine's data (scripts/verify/shared.mjs).
 const ENGINE_DATA = join(dirname(fileURLToPath(import.meta.url)), '../../../.context/verify/engine-data')
@@ -28,21 +29,7 @@ const KNOWLEDGE_BASE_WITHIN_MS = 2000
 
 const sleep = (ms) => new Promise((done) => setTimeout(done, ms))
 
-function check(condition, message) {
-    if (!condition) throw new Error(`Check failed: ${message}`)
-    console.log(`[e2e] ok: ${message}`)
-}
-
-async function waitUntil(read, predicate, message, timeoutMs = 120_000) {
-    const deadline = Date.now() + timeoutMs
-    let value
-    while (Date.now() < deadline) {
-        value = await read()
-        if (predicate(value)) return value
-        await sleep(250)
-    }
-    throw new Error(`Timed out: ${message} (last value: ${JSON.stringify(value)})`)
-}
+const waitUntil = waitUpTo(120_000)
 
 const WORDS = 'invoice payment client report revenue ledger customer account order shipment delivery refund balance quarter margin forecast pipeline contract renewal subscription ticket support'.split(' ')
 const text = (size, salt) => {
@@ -217,7 +204,7 @@ export default async function longThread({ page, step, base, admin, workspaceId 
     await step('a run that ended adds only what is new')
 
     // The Knowledge Base still opens at once with the thread on screen.
-    const trigger = page.locator('button[aria-haspopup="menu"]').filter({ hasText: /workspace/i }).first()
+    const trigger = page.locator('button[aria-haspopup="menu"]').filter({ hasText: WORKSPACE_MENU }).first()
     await trigger.click()
     const clicked = await now(page)
     await page.getByRole('menuitem', { name: /brain|knowledge/i }).click()

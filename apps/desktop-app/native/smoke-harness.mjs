@@ -1,4 +1,4 @@
-// What the smoke tests of the Windows and Linux screen helpers share (`win/smoke.mjs`, `linux/smoke.mjs`):
+// What the smoke tests of the screen helpers share (`win/smoke.mjs`, `linux/smoke.mjs`, `mac/smoke.mjs`):
 // the helper started over its line protocol, the checks and their report, the capture check.
 import { spawn } from 'node:child_process'
 import { readFileSync } from 'node:fs'

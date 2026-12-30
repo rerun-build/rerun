@@ -1,21 +1,9 @@
 // More windows, and what the app no longer offers inside itself:
 //   pnpm verify:desktop --scenario apps/desktop-app/e2e/launch.mjs
 
-function check(condition, message) {
-    if (!condition) throw new Error(`Check failed: ${message}`)
-    console.log(`[e2e] ok: ${message}`)
-}
+import { check, waitUpTo } from './harness.mjs'
 
-async function waitUntil(read, predicate, message, timeoutMs = 30_000) {
-    const deadline = Date.now() + timeoutMs
-    let value
-    while (Date.now() < deadline) {
-        value = await read()
-        if (predicate(value)) return value
-        await new Promise((done) => setTimeout(done, 250))
-    }
-    throw new Error(`Timed out: ${message} (last value: ${JSON.stringify(value)})`)
-}
+const waitUntil = waitUpTo(30_000)
 
 export default async function launchScenario({ app, page, step, base }) {
     await page.goto(base)

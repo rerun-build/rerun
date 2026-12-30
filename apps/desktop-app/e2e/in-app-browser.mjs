@@ -6,22 +6,9 @@
 import { existsSync, rmSync, statSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { join } from 'node:path'
+import { check, openDesktopSettings, waitUpTo } from './harness.mjs'
 
-function check(condition, message) {
-    if (!condition) throw new Error(`Check failed: ${message}`)
-    console.log(`[e2e] ok: ${message}`)
-}
-
-async function waitUntil(read, predicate, message, timeoutMs = 20_000) {
-    const deadline = Date.now() + timeoutMs
-    let value
-    while (Date.now() < deadline) {
-        value = await read()
-        if (predicate(value)) return value
-        await new Promise((done) => setTimeout(done, 250))
-    }
-    throw new Error(`Timed out: ${message} (last value: ${JSON.stringify(value)})`)
-}
+const waitUntil = waitUpTo(20_000)
 
 const PAGE = 'https://example.com/'
 
@@ -52,8 +39,6 @@ const followLink = (page, href) =>
         link.click()
         link.remove()
     }, href)
-
-const dialogOpen = (page) => page.locator('[role="dialog"]').isVisible().catch(() => false)
 
 // The floating window that holds the shell's page. A link followed in place leaves Playwright
 // waiting on a navigation the shell cancelled, so the window is read and clicked from inside the page.
@@ -111,20 +96,15 @@ export default async function inAppBrowserScenario({ app, page, step, base, shel
     await waitUntil(opened, (list) => list.includes(PAGE), 'a link opens in the system browser by default')
     check(!(await windowOpen(page)) && !(await browserView(app, base)), 'and no browser opens in Rerun')
 
-    // 2. The setting, in Preferences of the account, under Desktop app: the workspace menu is the
-    // first menu of the sidebar.
-    await page.locator('button[aria-haspopup="menu"]').first().click()
-    // The account is the person's own row, right above Sign out.
-    await page.getByRole('menuitem', { name: 'Sign out', exact: true }).locator('xpath=preceding-sibling::*[@role="menuitem"][1]').click()
-    const account = page.locator('[role="dialog"]')
-    await account.getByText('Preferences', { exact: true }).first().click()
-    await account.getByText('Open links', { exact: true }).waitFor({ timeout: 15_000 })
+    // 2. The setting, in the desktop settings.
+    await openDesktopSettings(page, base)
+    await page.getByText('Open links', { exact: true }).waitFor({ timeout: 15_000 })
     await step('setting, In your browser by default')
-    await account.getByRole('radio', { name: 'In Rerun', exact: true }).click()
+    await page.getByRole('radio', { name: 'In Rerun', exact: true }).click()
     await waitUntil(() => page.evaluate(() => window.rerunShell.settings.get()), (settings) => settings.linkTarget === 'app', 'In Rerun is kept')
     await step('setting, In Rerun')
-    await page.keyboard.press('Escape')
-    await waitUntil(() => dialogOpen(page), (open) => !open, 'the account dialog closes')
+    await page.goto(base)
+    await page.waitForSelector('[data-foreman-split]', { timeout: 60_000 })
 
     // 3. A mail link followed in place leaves the page where it is, and it still hosts the browser.
     await followLink(page, 'mailto:in-place@example.com')

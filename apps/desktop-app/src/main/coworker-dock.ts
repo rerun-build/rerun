@@ -245,7 +245,7 @@ export function resetCoworkerDock(): void {
     pageWantsInput = false
 }
 
-// The Desktop tab of the settings and "Hide Dock" both land here.
+// The desktop settings and "Hide Dock" both land here.
 export function setCoworkerDockEnabled(enabled: boolean): void {
     savePlacement({ enabled })
     if (enabled) return showDock()

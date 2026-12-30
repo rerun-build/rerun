@@ -8,22 +8,9 @@
 
 import { createHash, randomBytes } from 'node:crypto'
 import { chromium, localStack, signInPage, testAccount } from '../../../scripts/verify/shared.mjs'
+import { check, waitUpTo } from './harness.mjs'
 
-function check(condition, message) {
-    if (!condition) throw new Error(`Check failed: ${message}`)
-    console.log(`[e2e] ok: ${message}`)
-}
-
-async function waitUntil(read, predicate, message, timeoutMs = 30_000) {
-    const deadline = Date.now() + timeoutMs
-    let value
-    while (Date.now() < deadline) {
-        value = await read()
-        if (predicate(value)) return value
-        await new Promise((done) => setTimeout(done, 250))
-    }
-    throw new Error(`Timed out: ${message} (last value: ${JSON.stringify(value)})`)
-}
+const waitUntil = waitUpTo(30_000)
 
 const DESKTOP_UA = 'Mozilla/5.0 (Macintosh) Chrome/156.0.0.0 Safari/537.36 RerunDesktop/0.1.0 (mac; dev)'
 
