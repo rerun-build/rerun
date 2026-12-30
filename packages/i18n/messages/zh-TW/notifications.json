@@ -167,6 +167,10 @@
                 "description": "執行失敗、核准等待中：依工作區設定。",
                 "row": "工作區通知",
                 "rowHint": "在工作區設定中"
+            },
+            "billingNoCredits": {
+                "description": "試用結束、帳單，以及 AI 帳戶讓同事停止時。",
+                "off": "已關閉：同事停止時，您將不會再收到通知。"
             }
         },
         "saveFailed": "無法儲存您的通知設定",

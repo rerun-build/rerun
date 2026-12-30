@@ -303,7 +303,9 @@
             "usedUpNextMonthAdd": "Credit {brand} đã hết cho đến khi có lại vào tháng sau, nên các coworker không có model riêng đang tạm dừng. Hãy thêm một gói hoặc một API key để tiếp tục.",
             "stopped": "Các coworker không có model riêng đã dừng. Hãy sửa {source} hoặc chọn model khác.",
             "noOtherModel": "Chưa có model nào khác sẵn sàng. Hãy thêm một gói hoặc một API key trước.",
-            "change": "Thay đổi"
+            "change": "Thay đổi",
+            "noAiPick": "Các coworker không có model riêng không thể chạy. Chọn model khác để chúng tiếp tục.",
+            "noAiAdd": "Các coworker không có model riêng không thể chạy. Thêm gói hoặc khóa API để chúng tiếp tục."
         },
         "routes": {
             "auto": "Định tuyến thông minh",

@@ -1,6 +1,6 @@
 'use client'
 
-import { useModelsOnOrganizationKey } from '@/components/workspace/workspace-features'
+import { useModelsOnOrganizationKey, useWorkspaceFeature } from '@/components/workspace/workspace-features'
 import { rerunCreditOf, type RerunCredit } from '@/lib/engine/ai-sources'
 import { useWorkspaceCreditStore } from '@/stores/workspace-credit.store'
 import { useSession } from '@/supabase/session/SessionProvider'
@@ -11,5 +11,6 @@ export function useRerunCredit(): RerunCredit {
     const { workspace } = useSession()
     const live = useWorkspaceCreditStore(state => (workspace && state.workspaceId === workspace.id ? state.credit : null))
     const modelsOnOrganizationKey = useModelsOnOrganizationKey()
-    return useMemo(() => rerunCreditOf(workspace && live ? { ...workspace, ...live } : workspace, { modelsOnOrganizationKey }), [workspace, live, modelsOnOrganizationKey])
+    const closed = !useWorkspaceFeature('credits')
+    return useMemo(() => rerunCreditOf(workspace && live ? { ...workspace, ...live } : workspace, { modelsOnOrganizationKey, closed }), [workspace, live, modelsOnOrganizationKey, closed])
 }

@@ -1,11 +1,12 @@
 'use client'
 
 import { useChat } from '@ai-sdk/react'
-import { contextStatsOf, conversationTokensOf, REQUEST_ALREADY_ANSWERED, sleep, turnOpenerId, withoutLastTurn, type UsageSeed } from '@rerun/contracts'
+import { contextStatsOf, conversationTokensOf, REQUEST_ALREADY_ANSWERED, sleep, turnOpenerId, withoutLastTurn, withoutSpending, type UsageSeed } from '@rerun/contracts'
 import type { ChatOnDataCallback, ChatOnErrorCallback, ChatOnFinishCallback, UIMessage } from 'ai'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 import { getRunAction } from '@/app/api/_actions/agent.actions'
+import { useWorkspaceFeature } from '@/components/workspace/workspace-features'
 import { useConversationWindow } from '@/hooks/useConversationWindow'
 import { useRunReconnect, type RunReconnectTarget } from '@/hooks/useRunReconnect'
 import { useTranscriptCatchUp } from '@/hooks/useTranscriptCatchUp'
@@ -287,8 +288,11 @@ export function useEngineConversation({ chatId, conversationId, transport, autho
         [resumeStream, readHistoryOrNothing, applyHistory]
     )
 
+    const credits = useWorkspaceFeature('credits')
+    const shown = useMemo(() => (credits ? messages : withoutSpending(messages)), [credits, messages])
+
     return {
-        messages,
+        messages: shown,
         setMessages,
         status,
         // Read again rather than shown: the effect above clears it before anyone acts on it.

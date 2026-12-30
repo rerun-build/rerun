@@ -167,6 +167,10 @@
                 "description": "Un'esecuzione che fallisce, un'approvazione in attesa: si impostano per workspace.",
                 "row": "Notifiche del workspace",
                 "rowHint": "Nelle impostazioni del workspace"
+            },
+            "billingNoCredits": {
+                "description": "Fine della prova, fatture, e quando un account AI ferma un coworker.",
+                "off": "Disattivate: non saprai più quando un coworker si ferma."
             }
         },
         "saveFailed": "Impossibile salvare le tue impostazioni di notifica",

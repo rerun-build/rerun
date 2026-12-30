@@ -125,7 +125,9 @@
                 "coworkersStop": "{count, plural, one {This coworker stops until you give it another model:} other {These coworkers stop until you give them another model:}}",
                 "cta": "{region, select, eu {Switch to Europe} other {Switch to the United States}}"
             },
-            "coworkerModel": "{name} ({model})"
+            "coworkerModel": "{name} ({model})",
+            "titleNoCredits": "{brand} models",
+            "hintNoCredits": "AI calls on these models only go through providers of this region."
         },
         "region": {
             "title": "Region",

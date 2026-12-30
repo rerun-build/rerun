@@ -568,7 +568,8 @@
                 "member_removed": "當成員離開或被移除時觸發。",
                 "machine_alert": "當機器磁碟使用率超過 80% 或 95% 時觸發。",
                 "machine_recovered": "當機器磁碟回到警示門檻以下時觸發。",
-                "member_roleChanged": "成員被授予其他角色時觸發。"
+                "member_roleChanged": "成員被授予其他角色時觸發。",
+                "run_skipped_no_credits": "當排定的執行因工作區沒有可執行的 AI 或超出訂閱限制而未啟動時觸發。"
             }
         }
     },
@@ -851,7 +852,8 @@
             "unplug": {
                 "label": "隨時中斷連結",
                 "descriptionCloud": "一鍵中斷連結，您的同事就會改用 {brand} 點數。",
-                "descriptionSelfHosted": "一鍵中斷連結，您的同事就會改用您的 OpenRouter 金鑰。"
+                "descriptionSelfHosted": "一鍵中斷連結，您的同事就會改用您的 OpenRouter 金鑰。",
+                "descriptionNoCredits": "在同一處一鍵中斷連結。"
             }
         },
         "board": {
@@ -866,7 +868,8 @@
         "nudge": {
             "title": "讓您的同事用上您自己的 AI",
             "description": "連結您已在付費的 AI 方案：您的同事將使用更強的模型，不再消耗您的 {brand} 點數。",
-            "later": "稍後"
+            "later": "稍後",
+            "descriptionNoCredits": "連結您已在付費的 AI 方案：您的同事將使用它執行。"
         }
     },
     "boxPicker": {

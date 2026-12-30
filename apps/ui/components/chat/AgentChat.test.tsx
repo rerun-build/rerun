@@ -28,7 +28,7 @@ const ui = vi.hoisted(() => ({
     textareaProps: { onKeyDown: () => {} },
     noCommands: [] as unknown[],
     arriveRef: { current: null },
-    features: { modelPicker: true, aiProviders: true },
+    features: { modelPicker: true, aiProviders: true, credits: true },
     session: { workspace: { id: 'workspace-1', subscription_status: 'active', rerun_credit_paused_at: null }, user: { id: 'user-1' }, organizationStaff: false, role: 'admin' },
     connections: { connections: [], boxDefault: null, grokOffered: false },
     connectors: { map: new Map() },
@@ -155,7 +155,7 @@ vi.mock('@/components/chat/feature-request/FeatureRequestConversation', () => ({
 vi.mock('@/components/computers/useMentionComputers', () => ({ useMentionComputers: () => ({ computers: [], refresh: vi.fn() }) }))
 vi.mock('@/components/ui/skeleton', () => ({ SkeletonChat: () => h('div', { 'data-skeleton': '' }) }))
 vi.mock('@/components/brand/useWorkspaceManager', () => ({ useWorkspaceManager: () => null }))
-vi.mock('@/components/workspace/workspace-features', () => ({ useModelsOnOrganizationKey: () => false, useWorkspaceFeatures: () => ui.features }))
+vi.mock('@/components/workspace/workspace-features', () => ({ useModelsOnOrganizationKey: () => false, useWorkspaceFeature: (feature: keyof typeof ui.features) => ui.features[feature], useWorkspaceFeatures: () => ui.features }))
 vi.mock('@rerun/ui/iso-grid', () => ({ AgentBuddy: () => null }))
 vi.mock('@rerun/ui/primitives', () => ({ scrollFadeMask: () => undefined, useScrollEdges: () => ({ top: 0, bottom: 0 }) }))
 vi.mock('@rerun/analytics/client', () => ({ track: vi.fn() }))
@@ -514,6 +514,16 @@ describe('AgentChat', () => {
         await click('[data-action="approve-spend"]')
         await settle()
         expect(fakeChat.sendMessage).toHaveBeenCalledWith(expect.objectContaining({ text: expect.stringContaining('Enrich 40 leads') }), { body: { answering: 'call-spend' } })
+    })
+
+    it('leaves the spend card out once the organization closed the credits', async () => {
+        ui.features.credits = false
+        history.fetchSessionSnapshot.mockResolvedValue({ ...EMPTY_SNAPSHOT, messages: SPEND_ASKED })
+        await mount()
+        await settle()
+        ui.features.credits = true
+
+        expect(find('[data-action="approve-spend"]')).toBeNull()
     })
 
     // RER-1775: its takeover.ended webhook carries the card's request_id.

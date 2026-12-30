@@ -568,7 +568,8 @@
                 "member_removed": "Bir üye ayrıldığında veya kaldırıldığında gerçekleşir.",
                 "machine_alert": "Makinenin diski %80 veya %95 doluluğu aştığında gerçekleşir.",
                 "machine_recovered": "Makinenin diski uyarı eşiğinin altına döndüğünde gerçekleşir.",
-                "member_roleChanged": "Bir üyeye başka bir rol verildiğinde gerçekleşir."
+                "member_roleChanged": "Bir üyeye başka bir rol verildiğinde gerçekleşir.",
+                "run_skipped_no_credits": "Çalışma alanında kullanılabilecek bir yapay zekâ olmadığı veya abonelik limiti aşıldığı için zamanlanmış bir çalıştırma başlamadığında gerçekleşir."
             }
         }
     },
@@ -851,7 +852,8 @@
             "unplug": {
                 "label": "İstediğiniz zaman ayırın",
                 "descriptionCloud": "Tek tıkla bağlantıyı kesin, coworker'larınız {brand} kredilerine geri döner.",
-                "descriptionSelfHosted": "Tek tıkla bağlantıyı kesin, coworker'larınız OpenRouter anahtarınıza geri döner."
+                "descriptionSelfHosted": "Tek tıkla bağlantıyı kesin, coworker'larınız OpenRouter anahtarınıza geri döner.",
+                "descriptionNoCredits": "Aynı yerden tek tıkla bağlantıyı kesin."
             }
         },
         "board": {
@@ -866,7 +868,8 @@
         "nudge": {
             "title": "Coworker'larınıza kendi yapay zekânızı verin",
             "description": "Zaten ödediğiniz yapay zekâ planını bağlayın: coworker'larınız daha güçlü modeller kullanır ve {brand} kredilerinizi harcamaz.",
-            "later": "Daha sonra"
+            "later": "Daha sonra",
+            "descriptionNoCredits": "Zaten ödediğiniz yapay zekâ planını bağlayın: coworker'larınız onunla çalışır."
         }
     },
     "boxPicker": {

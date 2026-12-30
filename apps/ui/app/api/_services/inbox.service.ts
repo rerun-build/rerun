@@ -4,17 +4,18 @@ import { markSessionsHandled } from '@/app/api/_services/conversation.service'
 import { NOT_ARCHIVED } from '@/app/api/_services/session-history.service'
 import { markMentionsRead } from '@/app/api/_services/mention.service'
 import { readNotificationPrefs } from '@/app/api/_services/notification-prefs.service'
+import { readPendingRequest } from '@/app/api/_services/pending-request.service'
 import type { Database } from '@/app/api/database.types'
-import { getBrand } from '@/lib/brand/server'
-import { recipientLocale } from '@/lib/i18n/recipient-locale'
-import { translatorFor } from '@/lib/i18n/server-translator'
-import { ATTENTION_NOTIFICATION_COLUMNS, attentionDetailsOf, attentionNotificationsFilter } from '@/lib/notifications/attention-details'
+import { readForemanPendingRequest } from '@/lib/foreman/conversation'
+import { chatErrorCopyForCaller } from '@/lib/i18n/chat-error-copy.server'
+import { ATTENTION_NOTIFICATION_COLUMNS, attentionDetailsOf, attentionNotificationsFilter, waitsOnSpend, type AttentionNotificationRow, type AttentionSessionRow } from '@/lib/notifications/attention-details'
 import { isScheduledSource } from '@/lib/notifications/prefs'
 import { inboxShowsFinishedRuns } from '@/lib/notifications/routing'
 import { groupUnseenRuns } from '@/lib/notifications/unseen-runs'
+import { workspaceFeaturesOf } from '@/lib/workspace/features.server'
 import { createClient } from '@/supabase/server'
 import { selectCount, selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
-import { agentAddress, ATTENTION_STATUSES, MENTION_ROW_PREFIX, type Inbox, type InboxItem } from '@rerun/contracts'
+import { agentAddress, ATTENTION_STATUSES, MENTION_ROW_PREFIX, reportBestEffortFailure, type Inbox, type InboxItem } from '@rerun/contracts'
 
 type SessionReadInsert = Database['public']['Tables']['session_reads']['Insert']
 
@@ -53,7 +54,7 @@ export async function listWorkspaceInbox(ctx: WorkspaceContext, { foremanRuns }:
         asCaller.rpc('unseen_runs', { p_workspace_id: ctx.workspace.id }),
         agentIds.length ? selectCount(ctx.supabase, 'sessions', { agent_id: agentIds, status: 'working', ...NOT_ARCHIVED }) : Promise.resolve({ data: 0, error: null }),
         chief ? selectCount(ctx.supabase, 'sessions', { agent_id: chief.id, owner_user_id: ctx.userId, status: 'working', ...NOT_ARCHIVED }) : Promise.resolve({ data: 0, error: null }),
-        Promise.all([recipientLocale(ctx.supabase, ctx.userId, ctx.workspace.id), getBrand()]).then(([locale, brand]) => translatorFor(locale, 'chatErrors', brand.name)),
+        chatErrorCopyForCaller(ctx),
         readNotificationPrefs(ctx.userId, ctx.workspace.id),
     ])
     if (attention.error) throw attention.error
@@ -67,11 +68,12 @@ export async function listWorkspaceInbox(ctx: WorkspaceContext, { foremanRuns }:
     const notifications = filter ? await selectMany(ctx.supabase, 'notifications', ATTENTION_NOTIFICATION_COLUMNS, filter, { column: 'created_at', ascending: false }) : { data: [], error: null }
     if (notifications.error) throw notifications.error
     const details = attentionDetailsOf(sessions, notifications.data ?? [], ctx.userId, tErrors)
+    const settled = await settleClosedSpends(ctx, sessions, notifications.data ?? [], chief?.id)
 
     // A row whose notification went to someone else is theirs, as on the web.
     const waiting: InboxItem[] = sessions.flatMap(session => {
         const detail = details[session.id]
-        if (!detail?.reason) return []
+        if (!detail?.reason || settled.has(session.id)) return []
         return [{ id: session.id, sessionId: session.id, sessionIds: [session.id], agentId: addressOf(session.agent_id), agentName: namesById.get(session.agent_id) ?? 'Coworker', status: session.status as InboxItem['status'], title: detail.title, message: detail.message, updatedAt: session.updated_at, count: 1, ...(detail.held && { held: true as const }) }]
     })
 
@@ -85,6 +87,21 @@ export async function listWorkspaceInbox(ctx: WorkspaceContext, { foremanRuns }:
     })
 
     return { items: [...waiting, ...done], running: (running.data ?? 0) + (chiefRunning.data ?? 0) }
+}
+
+// The app lists what waits without reading each request, as the web's inbox does: a request to spend credits the
+// organization closed since is read here, which sets its conversation back to idle. Answers those that no longer wait.
+async function settleClosedSpends(ctx: WorkspaceContext, sessions: (AttentionSessionRow & { status: string })[], notifications: AttentionNotificationRow[], chiefId: string | undefined): Promise<Set<string>> {
+    const spends = sessions.filter(session => session.status === 'awaiting_approval' && waitsOnSpend(session, notifications))
+    if (!spends.length || (await workspaceFeaturesOf(ctx.workspace.id)).credits) return new Set()
+    const actor = actorFromContext(ctx)
+    const read = async (session: AttentionSessionRow) => (session.agent_id === chiefId ? readForemanPendingRequest(ctx, session.id) : readPendingRequest(session.id, actor))
+    await Promise.all(spends.map(session => read(session).catch(error => reportBestEffortFailure(error, 'closed spend request not settled', { sessionId: session.id }))))
+    const ids = spends.map(session => session.id)
+    const { data, error } = await selectMany(ctx.supabase, 'sessions', ['id'] as const, { id: ids, status: 'awaiting_approval' })
+    if (error) throw error
+    const stillWaiting = new Set((data ?? []).map(row => row.id))
+    return new Set(ids.filter(id => !stillWaiting.has(id)))
 }
 
 // « Mark as read » on the web: a waiting conversation goes back to idle, a finished run is recorded as

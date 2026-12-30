@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl'
 import { useEffect, useMemo, useRef, useState } from 'react'
 
 import { useAgentLiveSessions } from '@/hooks/useAgentLiveSessions'
+import { useChatErrorCopy } from '@/hooks/useChatErrorCopy'
 import { ATTENTION_STATUSES } from '@/lib/board/attention'
 import type { ChatErrorCopy } from '@/lib/chat-error'
 import type { SessionStatus } from '@/lib/board/types'
@@ -40,7 +41,7 @@ export function useAttentionSessions(agentId?: string): AttentionSession[] {
     const sessions = agentId ? agentSessions : board
     const { user } = useSession()
     const userId = user?.id
-    const tErrors = useTranslations('chatErrors')
+    const tErrors = useChatErrorCopy()
     const tInbox = useTranslations('notifications.inbox')
     const tErrorsRef = useRef(tErrors)
     useEffect(() => {

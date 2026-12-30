@@ -339,7 +339,8 @@
             },
             "billing": {
                 "label": "帳務",
-                "description": "方案、點數和發票。"
+                "description": "方案、點數和發票。",
+                "descriptionNoCredits": "方案和發票。"
             },
             "usage": {
                 "label": "用量",

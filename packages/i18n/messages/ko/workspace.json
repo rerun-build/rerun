@@ -109,7 +109,9 @@
                 "coworkersStop": "{count, plural, other {다른 모델을 지정할 때까지 다음 동료가 멈춰요:}}",
                 "cta": "{region, select, eu {유럽으로 전환} other {미국으로 전환}}"
             },
-            "coworkerModel": "{name} ({model})"
+            "coworkerModel": "{name} ({model})",
+            "titleNoCredits": "{brand} 모델",
+            "hintNoCredits": "이 모델의 AI 호출은 이 지역의 제공업체만 거쳐요."
         },
         "region": {
             "title": "리전",

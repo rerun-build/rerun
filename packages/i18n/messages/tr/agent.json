@@ -470,6 +470,10 @@
                 "label": "Kimlik bilgisi isteme",
                 "blurb": "Güvenle girilen bir anahtar için bekler",
                 "help": "Coworker'ın durup sizden maskelenmiş bir formda API anahtarı veya token istemesine izin verir. Değer bir coworker değişkeni olarak saklanır ve sohbete asla girmez."
+            },
+            "aiProvidersNoCredits": {
+                "blurb": "Kullanılan model ve kotalar",
+                "help": "Coworker'ın hangi AI sağlayıcısı ve modelle çalıştığını, çalışma alanına bağlı diğer sağlayıcıları ve Claude, Codex veya OpenCode aboneliğinde ne kaldığını kontrol etmesine izin verir. Hiçbir şeyi değiştiremez."
             }
         },
         "paidDataAlwaysAllow": {

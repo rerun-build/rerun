@@ -303,7 +303,9 @@
             "usedUpNextMonthAdd": "Os créditos {brand} acabaram até voltarem no próximo mês, então os coworkers sem modelo próprio estão pausados. Adicione um plano ou uma chave de API para mantê-los funcionando.",
             "stopped": "Os coworkers sem modelo próprio estão parados. Corrija {source} ou escolha outro modelo.",
             "noOtherModel": "Nenhum outro modelo está pronto. Adicione um plano ou uma chave de API primeiro.",
-            "change": "Mudar"
+            "change": "Mudar",
+            "noAiPick": "Coworkers sem modelo próprio não podem rodar. Escolha outro modelo para que continuem.",
+            "noAiAdd": "Coworkers sem modelo próprio não podem rodar. Adicione um plano ou uma chave de API para que continuem."
         },
         "routes": {
             "auto": "Roteamento inteligente",

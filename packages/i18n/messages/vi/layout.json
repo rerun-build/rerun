@@ -339,7 +339,8 @@
             },
             "billing": {
                 "label": "Thanh toán",
-                "description": "Gói, credit và hóa đơn."
+                "description": "Gói, credit và hóa đơn.",
+                "descriptionNoCredits": "Gói và hóa đơn."
             },
             "usage": {
                 "label": "Mức sử dụng",

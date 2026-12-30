@@ -339,7 +339,8 @@
             },
             "billing": {
                 "label": "Fatturazione",
-                "description": "Piano, credito e fatture."
+                "description": "Piano, credito e fatture.",
+                "descriptionNoCredits": "Piano e fatture."
             },
             "usage": {
                 "label": "Utilizzo",

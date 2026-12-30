@@ -2,6 +2,7 @@
 
 import { RERUN_CLOUD } from '@rerun/cloud/edition'
 import { Icon } from '@/components/ui/icon'
+import { useWorkspaceFeature } from '@/components/workspace/workspace-features'
 import { ProviderIcon } from '@/lib/engine/provider-icons'
 import { PlugIcon, ShieldCheckIcon, UsersIcon, type LucideIcon } from '@/lib/icons'
 import { useTranslations } from 'next-intl'
@@ -20,7 +21,8 @@ const TEAM_CONNECTIONS = ['claude', 'codex', 'openrouter'] as const
 
 export function OfferArguments() {
     const t = useTranslations('dialogs.subscriptionOffer.arguments')
-    const description = (key: OfferArgument['key']) => (key === 'unplug' ? t(RERUN_CLOUD ? 'unplug.descriptionCloud' : 'unplug.descriptionSelfHosted') : t(`${key}.description`))
+    const credits = useWorkspaceFeature('credits')
+    const description = (key: OfferArgument['key']) => (key === 'unplug' ? t(!credits ? 'unplug.descriptionNoCredits' : RERUN_CLOUD ? 'unplug.descriptionCloud' : 'unplug.descriptionSelfHosted') : t(`${key}.description`))
     return (
         <ul className="flex flex-col gap-4">
             {ARGUMENTS.map(point => (

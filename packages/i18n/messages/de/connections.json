@@ -303,7 +303,9 @@
             "usedUpNextMonthAdd": "Das {brand}-Guthaben ist aufgebraucht, bis es nächsten Monat zurück ist, daher sind Coworker ohne eigenes Modell pausiert. Füge einen Tarif oder einen API-Schlüssel hinzu, damit sie weiterarbeiten.",
             "stopped": "Coworker ohne eigenes Modell sind gestoppt. Repariere {source} oder wähle ein anderes Modell.",
             "noOtherModel": "Kein anderes Modell ist bereit. Füge zuerst einen Tarif oder einen API-Schlüssel hinzu.",
-            "change": "Ändern"
+            "change": "Ändern",
+            "noAiPick": "Coworker ohne eigenes Modell können nicht laufen. Wähle ein anderes Modell, damit sie weiterarbeiten.",
+            "noAiAdd": "Coworker ohne eigenes Modell können nicht laufen. Füge einen Tarif oder einen API-Schlüssel hinzu, damit sie weiterarbeiten."
         },
         "routes": {
             "auto": "Intelligentes Routing",

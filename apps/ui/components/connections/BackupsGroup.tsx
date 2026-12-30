@@ -111,10 +111,10 @@ function AddBackupTile({ disabledReason, ...props }: ComponentProps<'button'> & 
     )
 }
 
-// The Rerun credit's last-resort switch, absent when an organization gave the workspace no credit to fall back on.
+// The Rerun credit's last-resort switch, absent when an organization gave the workspace no credit to fall back on, or closed them.
 function useLastResortSwitch({ connections, backups, credit, onChange, readOnlyReason }: Pick<BackupsGroupProps, 'connections' | 'backups' | 'credit' | 'onChange' | 'readOnlyReason'>): LastResortSwitch | undefined {
     const tShared = useTranslations('agent.modelsShared')
-    const hasCredit = connections.some(c => c.id === RERUN_CONNECTION_ID) && !(credit.managed && credit.none && !backups.rerunCreditLastResort)
+    const hasCredit = connections.some(c => c.id === RERUN_CONNECTION_ID) && !credit.closed && !(credit.managed && credit.none && !backups.rerunCreditLastResort)
     if (!hasCredit) return undefined
     return {
         checked: backups.rerunCreditLastResort,

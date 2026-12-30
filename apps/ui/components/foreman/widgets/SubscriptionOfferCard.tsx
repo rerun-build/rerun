@@ -4,6 +4,7 @@ import { OPENCODE_PLAN } from '@/components/dialogs/subscription-offer/OfferConn
 import { Button } from '@/components/ui/button'
 import { GlassStatus } from '@/components/ui/glass-status'
 import { Progress } from '@/components/ui/progress'
+import { useWorkspaceFeature } from '@/components/workspace/workspace-features'
 import { ProviderIcon } from '@/lib/engine/provider-icons'
 import { KeyIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
@@ -65,6 +66,7 @@ export function SubscriptionOfferCard({ plans, state, credit, onConnect, onApiKe
     const t = useTranslations('foreman.subscriptionCard')
     const planName = useOfferedPlanName()
     const locale = useLocale()
+    const credits = useWorkspaceFeature('credits')
 
     if (state.kind === 'connected') return <ConnectedLine name={state.name} className={className} />
     if (state.kind === 'declined') return <DeclinedLine onReopen={onOpenProviders} className={className} />
@@ -80,7 +82,7 @@ export function SubscriptionOfferCard({ plans, state, credit, onConnect, onApiKe
             ) : (
                 <div className="flex flex-col gap-0.5">
                     <span className="text-sm font-medium">{t('title')}</span>
-                    <span className="text-xs text-muted-foreground">{t('ownPlan')}</span>
+                    {credits && <span className="text-xs text-muted-foreground">{t('ownPlan')}</span>}
                 </div>
             )}
             <div className="flex flex-col gap-1.5">
@@ -127,9 +129,10 @@ function ConnectedLine({ name, className }: { name: string; className?: string }
 
 function DeclinedLine({ onReopen, className }: { onReopen: () => void; className?: string }) {
     const t = useTranslations('foreman.subscriptionCard')
+    const credits = useWorkspaceFeature('credits')
     return (
         <div className={cn('flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-muted-foreground', className)}>
-            <span>{t('declined')}</span>
+            <span>{t(credits ? 'declined' : 'notNow')}</span>
             <Button variant="link" size="xs" className="h-auto p-0" onClick={onReopen}>
                 {t('connectLater')}
             </Button>

@@ -109,7 +109,9 @@
                 "coworkersStop": "{count, plural, one {Този колега спира, докато не му дадеш друг модел:} other {Тези колеги спират, докато не им дадеш друг модел:}}",
                 "cta": "{region, select, eu {Към Европа} other {Към САЩ}}"
             },
-            "coworkerModel": "{name} ({model})"
+            "coworkerModel": "{name} ({model})",
+            "titleNoCredits": "Модели на {brand}",
+            "hintNoCredits": "ИИ заявките към тези модели минават само през доставчици от този регион."
         },
         "region": {
             "title": "Регион",

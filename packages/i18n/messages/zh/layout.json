@@ -339,7 +339,8 @@
             },
             "billing": {
                 "label": "账单",
-                "description": "套餐、积分和发票。"
+                "description": "套餐、积分和发票。",
+                "descriptionNoCredits": "套餐和发票。"
             },
             "usage": {
                 "label": "用量",

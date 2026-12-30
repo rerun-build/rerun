@@ -109,7 +109,9 @@
                 "coworkersStop": "{count, plural, one {Deze coworker stopt tot je hem een ander model geeft:} other {Deze coworkers stoppen tot je ze een ander model geeft:}}",
                 "cta": "{region, select, eu {Overstappen naar Europa} other {Overstappen naar de Verenigde Staten}}"
             },
-            "coworkerModel": "{name} ({model})"
+            "coworkerModel": "{name} ({model})",
+            "titleNoCredits": "{brand}-modellen",
+            "hintNoCredits": "AI-aanroepen op deze modellen gaan alleen via aanbieders uit deze regio."
         },
         "region": {
             "title": "Regio",

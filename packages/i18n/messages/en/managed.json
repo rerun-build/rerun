@@ -9,7 +9,11 @@
         "credit.providedBy": "Under \"Credits\". {manager} is the organization that gives the workspace its AI credits.",
         "credit.outOwnPlan": "{plan} is \"Claude\" or \"ChatGPT\". {manager} is the organization that gives the workspace its AI credits.",
         "credit.notGiven": "{manager} is the organization (an agency) that runs the workspace. It gave the workspace no AI credits on purpose: its people use their own Claude or ChatGPT.",
-        "credit.noneBody": "{manager} is the organization (an agency) that runs the workspace."
+        "credit.noneBody": "{manager} is the organization (an agency) that runs the workspace.",
+        "noAi.title": "A coworker stopped because the workspace has no AI model to run it on. Never mention credits.",
+        "noAi.contact": "{manager} is the organization (an agency) that runs the workspace. Never mention credits.",
+        "noAi.ownPlan": "{plan} is \"Claude\" or \"ChatGPT\". {manager} is the organization that runs the workspace. Never mention credits.",
+        "noAi.ownAi": "{manager} is the organization that runs the workspace. Never mention credits."
     },
     "contact": "Contact {manager}",
     "contactShort": "Contact",
@@ -52,5 +56,11 @@
             "title": "{brand} is unavailable",
             "body": "Please come back later."
         }
+    },
+    "noAi": {
+        "title": "No AI to run on",
+        "contact": "Contact {manager} to get your coworkers going again.",
+        "ownPlan": "Run on your {plan} plan, already connected, or contact {manager}.",
+        "ownAi": "Run your coworkers on your own AI, or contact {manager}."
     }
 }

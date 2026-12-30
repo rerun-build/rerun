@@ -339,7 +339,8 @@
             },
             "billing": {
                 "label": "Оплата",
-                "description": "План, кредити й рахунки."
+                "description": "План, кредити й рахунки.",
+                "descriptionNoCredits": "План і рахунки."
             },
             "usage": {
                 "label": "Використання",

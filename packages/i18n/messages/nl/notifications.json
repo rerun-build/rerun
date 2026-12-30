@@ -167,6 +167,10 @@
                 "description": "Een run die mislukt, een goedkeuring die wacht: dat stel je per workspace in.",
                 "row": "Meldingen van de workspace",
                 "rowHint": "In de instellingen van de workspace"
+            },
+            "billingNoCredits": {
+                "description": "Einde proefperiode, facturen, en wanneer een AI-account een coworker stopt.",
+                "off": "Uit: je hoort niet meer wanneer een coworker stopt."
             }
         },
         "saveFailed": "Kon je meldingsinstellingen niet opslaan",

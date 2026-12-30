@@ -30,6 +30,7 @@ import { useWorkspaceSettingsStore } from '@/stores/workspace-settings.store'
 import { useUnseenRunsStore } from '@/stores/unseen-runs.store'
 import { useSession } from '@/supabase/session/SessionProvider'
 import { useRealtimeSubscription } from '@/supabase/useRealtimeSubscription'
+import { useChatErrorCopy } from '@/hooks/useChatErrorCopy'
 import { storedNotificationPrefs } from '@/hooks/useNotificationPrefs'
 
 // Turns incoming `notifications` rows into a hub announcement, an optional sound, and (when the tab
@@ -61,7 +62,7 @@ export function useNotificationsRealtime(workspaceId: number | undefined) {
     useEffect(() => {
         vaultRef.current = vault
     }, [vault])
-    const tErrors = useTranslations('chatErrors')
+    const tErrors = useChatErrorCopy()
     const tErrorsRef = useRef(tErrors)
     useEffect(() => {
         tErrorsRef.current = tErrors

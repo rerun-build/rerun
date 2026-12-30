@@ -167,6 +167,10 @@
                 "description": "运行失败、审批等待：按工作区设置。",
                 "row": "工作区通知",
                 "rowHint": "在工作区设置中"
+            },
+            "billingNoCredits": {
+                "description": "试用结束、账单，以及 AI 账户导致同事停止时。",
+                "off": "已关闭：同事停止时，您将不再收到通知。"
             }
         },
         "saveFailed": "无法保存您的通知设置",

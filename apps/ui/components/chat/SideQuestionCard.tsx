@@ -4,6 +4,7 @@ import { PromptInputButton } from '@/components/ai-elements/prompt-input'
 import { MessageResponse } from '@/components/ai-elements/message'
 import { DotSpinner } from '@/components/ui/dot-spinner'
 import { TooltipProvider } from '@/components/ui/tooltip'
+import { useWorkspaceFeature } from '@/components/workspace/workspace-features'
 import type { SideQuestion } from '@/hooks/useSideQuestion'
 import { MessageCircleQuestionIcon, XIcon } from '@/lib/icons'
 import { isTypingTarget } from '@/lib/typing-target'
@@ -63,7 +64,8 @@ export function SideQuestionCard({ side, name, active, onClose }: { side: SideQu
 
 function SideAnswer({ side, name }: { side: SideQuestion; name: string }) {
     const t = useTranslations('chat.side')
-    if (side.error) return <p className="text-sm text-destructive">{t(ERROR_KEY[side.error], { name })}</p>
+    const credits = useWorkspaceFeature('credits')
+    if (side.error) return <p className="text-sm text-destructive">{t(side.error === SIDE_QUESTION_ERRORS.budget && !credits ? 'errors.noAi' : ERROR_KEY[side.error], { name })}</p>
     if (side.answer === null) {
         return (
             <div className="flex h-6 items-center gap-2">

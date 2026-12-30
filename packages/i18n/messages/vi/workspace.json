@@ -109,7 +109,9 @@
                 "coworkersStop": "{count, plural, other {Coworker dưới đây sẽ dừng cho đến khi bạn chọn model khác:}}",
                 "cta": "{region, select, eu {Chuyển sang châu Âu} other {Chuyển sang Hoa Kỳ}}"
             },
-            "coworkerModel": "{name} ({model})"
+            "coworkerModel": "{name} ({model})",
+            "titleNoCredits": "Model {brand}",
+            "hintNoCredits": "Các lệnh gọi AI tới những model này chỉ đi qua nhà cung cấp trong khu vực này."
         },
         "region": {
             "title": "Khu vực",

@@ -5,11 +5,12 @@ import { type HistoryMessage, transformEngineMessages } from '@/lib/chat/engine-
 import { readTranscriptTail, transcriptPageOf } from '@/lib/chat/transcript-page'
 import { EMPTY_SESSION_SNAPSHOT, type SessionSnapshot, type TranscriptPage, type TranscriptTail } from '@/lib/chat/session-snapshot'
 import { openSkillProposal, PEEK_STATUSES, pendingRequestPeek, type PendingRequestPeek } from '@/lib/chat/pending-request-peek'
+import { readPendingRequest } from '@/app/api/_services/pending-request.service'
 import { recordTranscriptEnd } from '@/app/api/_services/session-preview.service'
 import { unseenConversationIds } from '@/app/api/_services/unseen-conversations.service'
 import { findWorkspaceEngine } from '@/app/api/_services/workspace-engine.service'
-import { getBrand } from '@/lib/brand/server'
 import { recipientLocale, workspaceLocale } from '@/lib/i18n/recipient-locale'
+import { chatErrorCopyForCaller } from '@/lib/i18n/chat-error-copy.server'
 import { translatorFor } from '@/lib/i18n/server-translator'
 import { ATTENTION_NOTIFICATION_COLUMNS, attentionDetailsOf, attentionNotificationsFilter } from '@/lib/notifications/attention-details'
 import { sanitizeIlike } from '@/lib/search/ilike'
@@ -46,7 +47,7 @@ export async function listAgentConversations(ctx: WorkspaceContext, agentId: str
     const [unseenIds, notifications, tErrors] = await Promise.all([
         unseenConversationIds(ctx, agentId),
         filter ? selectMany(ctx.supabase, 'notifications', ATTENTION_NOTIFICATION_COLUMNS, filter, { column: 'created_at', ascending: false }) : { data: [], error: null },
-        Promise.all([recipientLocale(ctx.supabase, ctx.userId, ctx.workspace.id), getBrand()]).then(([locale, brand]) => translatorFor(locale, 'chatErrors', brand.name)),
+        chatErrorCopyForCaller(ctx),
     ])
     const details = notifications.error ? {} : attentionDetailsOf(waiting, notifications.data ?? [], ctx.userId, tErrors)
 
@@ -504,16 +505,6 @@ export async function readConversationPage(sessionId: string, query: { before?: 
     }
     const [page, usage] = await Promise.all([readTranscriptTail(readPage, query.from || null, query.turns), readSessionUsage(conn, engineAgentId, engineSessionId)])
     return { page, updatedAt: updatedAt ?? null, usage }
-}
-
-// What the conversation waits on, read the way the chat would read it when opened: its last turn is
-// enough. Without its proposals, the request is still worth showing.
-export async function readPendingRequest(sessionId: string, actor?: Actor): Promise<PendingRequestPeek> {
-    const ctx = await getSessionEngineContext(sessionId, actor)
-    if (!ctx || !ctx.engineSessionId) return pendingRequestPeek([])
-    const { conn, engineAgentId, engineSessionId } = ctx
-    const [lastTurn, proposals] = await Promise.all([getSessionMessagePage(conn, engineAgentId, engineSessionId, { turns: 1 }),listSkillProposals(conn, engineAgentId, engineSessionId).catch(() => [])])
-    return pendingRequestPeek(transformEngineMessages(lastTurn?.messages ?? []), openSkillProposal(proposals))
 }
 
 // Everything a reopened conversation shows, from one resolution of the session and one read of its

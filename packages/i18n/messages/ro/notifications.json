@@ -167,6 +167,10 @@
                 "description": "O rulare eșuată, o aprobare în așteptare: se setează pentru fiecare spațiu de lucru.",
                 "row": "Notificările spațiului de lucru",
                 "rowHint": "În setările spațiului de lucru"
+            },
+            "billingNoCredits": {
+                "description": "Sfârșitul perioadei de probă, facturi și când un cont AI oprește un coworker.",
+                "off": "Dezactivat: nu veți mai afla când un coworker se oprește."
             }
         },
         "saveFailed": "Setările de notificare nu au putut fi salvate",

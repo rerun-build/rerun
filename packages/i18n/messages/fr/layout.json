@@ -339,7 +339,8 @@
             },
             "billing": {
                 "label": "Facturation",
-                "description": "Offre, crédit et factures."
+                "description": "Offre, crédit et factures.",
+                "descriptionNoCredits": "Offre et factures."
             },
             "usage": {
                 "label": "Consommation",

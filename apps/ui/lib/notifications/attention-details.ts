@@ -45,6 +45,12 @@ function isHeldAlert(metadata: Json | null): boolean {
     return (metadata as { [HELD_ALERT_FLAG]?: unknown } | null)?.[HELD_ALERT_FLAG] === true
 }
 
+// Whether the last thing a conversation asked for is to spend credits, by the tool its notification names.
+export function waitsOnSpend(session: AttentionSessionRow, notifications: AttentionNotificationRow[]): boolean {
+    const latest = notifications.find(n => n.agent_id === session.agent_id && n.engine_session_id === session.engine_session_id)
+    return (latest?.metadata as { toolName?: unknown } | null | undefined)?.toolName === 'request_spend'
+}
+
 // The message of a failed run is `Schedule "<name>" failed: <provider error>`: every error row would open on the
 // same words. The row says what went wrong instead, in the chat's own words when it has some.
 export function errorHeadline(notification: { message: string; metadata: Json | null }, tErrors: ChatErrorCopy): string {

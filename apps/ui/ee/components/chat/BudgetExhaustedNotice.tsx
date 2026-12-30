@@ -9,6 +9,7 @@ import { ContactManagerButton } from '@/components/brand/ContactManagerButton'
 import type { WorkspaceManager } from '@/components/brand/useWorkspaceManager'
 import { NoticeActions, type NoticeAction } from '@/components/chat/NoticeActions'
 import { Button } from '@/components/ui/button'
+import { useWorkspaceFeature } from '@/components/workspace/workspace-features'
 import { Icon } from '@/components/ui/icon'
 import { ProviderIcon } from '@/lib/engine/provider-icons'
 import { cn } from '@/lib/utils'
@@ -51,6 +52,9 @@ type SubscriptionProvider = 'claude' | 'codex'
 // ask for more, and the workspace's own AI is the other way out. With `noCredit` it never gave any: the
 // workspace runs on its own AI by design, so the notice points there without saying anything ran out.
 //
+// `closed` is an organization that turned credits off for the workspace: the notice says there is no AI
+// to run on, never what used to pay for it.
+//
 // On a trial, `coworker` names who stopped, `onPaid` hands the checkout a way to pick the task back
 // up, and `resuming` is the moment between paying and the plan landing, when the notice turns into
 // the receipt. `onResumeNow` is the hand-held way back if that moment drags on.
@@ -65,11 +69,12 @@ export function BudgetExhaustedNotice({
     trialing,
     paused,
     noCredit,
+    closed,
     lifetime,
     claudePlanOffered,
     manager,
     ...upgrade
-}: { onConnectProvider?: (provider: SubscriptionProvider) => void; ownConnection?: BudgetNoticeOwnConnection; preTrial?: boolean; trialing?: boolean; paused?: boolean; noCredit?: boolean; lifetime?: boolean; claudePlanOffered?: boolean; manager?: WorkspaceManager | null } & TrialUpgrade) {
+}: { onConnectProvider?: (provider: SubscriptionProvider) => void; ownConnection?: BudgetNoticeOwnConnection; preTrial?: boolean; trialing?: boolean; paused?: boolean; noCredit?: boolean; closed?: boolean; lifetime?: boolean; claudePlanOffered?: boolean; manager?: WorkspaceManager | null } & TrialUpgrade) {
     const t = useTranslations('chat.budget')
     const openBilling = useBillingStore(s => s.openBilling)
     const errorText = useErrorText()
@@ -91,6 +96,8 @@ export function BudgetExhaustedNotice({
             </div>
         )
     }
+
+    if (manager && closed) return <NoAiNotice manager={manager} onConnectProvider={onConnectProvider} ownConnection={ownConnection} />
 
     if (manager) return <ManagedNotice manager={manager} notGiven={!!noCredit} onConnectProvider={onConnectProvider} ownConnection={ownConnection} />
 
@@ -186,9 +193,7 @@ export function BudgetExhaustedNotice({
 }
 
 function ManagedNotice({ manager, notGiven, onConnectProvider, ownConnection }: { manager: WorkspaceManager; notGiven: boolean; onConnectProvider?: (provider: SubscriptionProvider) => void; ownConnection?: BudgetNoticeOwnConnection }) {
-    const t = useTranslations('chat.budget')
     const tManaged = useTranslations('managed.credit')
-    const openAiProviders = useWorkspaceSettingsStore(s => s.openAiProviders)
 
     return (
         <div className={cn('relative mb-2 space-y-2.5 overflow-hidden rounded-lg px-4 pt-3 pb-4', notGiven && 'border border-border')}>
@@ -199,31 +204,59 @@ function ManagedNotice({ manager, notGiven, onConnectProvider, ownConnection }: 
             </div>
             <p className="text-sm">{notGiven ? tManaged('notGiven', { manager: manager.name }) : ownConnection ? tManaged('outOwnPlan', { manager: manager.name, plan: ownConnection.label }) : tManaged('outOwnAi', { manager: manager.name })}</p>
             {!notGiven && <ContactManagerButton manager={manager} size="sm" className="w-full" />}
-            {ownConnection ? (
-                <Button size="sm" variant="outline" className="w-full" onClick={ownConnection.onUse}>
-                    <ProviderIcon provider={ownConnection.provider} className="size-3.5" />
-                    <span className="truncate">{t('runOn', { plan: ownConnection.label })}</span>
-                </Button>
-            ) : (
-                <>
-                    {onConnectProvider && (
-                        <div className="grid grid-cols-2 gap-2">
-                            <Button size="sm" variant="outline" onClick={() => onConnectProvider('claude')}>
-                                <ProviderIcon provider="claude" className="size-3.5" />
-                                {t('connectProvider.claude')}
-                            </Button>
-                            <Button size="sm" variant="outline" onClick={() => onConnectProvider('codex')}>
-                                <ProviderIcon provider="openai" className="size-3.5" />
-                                {t('connectProvider.chatgpt')}
-                            </Button>
-                        </div>
-                    )}
-                    <Button size="sm" variant="outline" className="w-full" onClick={() => openAiProviders('keys')}>
-                        <KeyIcon className="size-3.5" />
-                        {t('lifetime.apiKeyTitle')}
+            <OwnAiButtons onConnectProvider={onConnectProvider} ownConnection={ownConnection} />
+        </div>
+    )
+}
+
+function OwnAiButtons({ onConnectProvider, ownConnection }: { onConnectProvider?: (provider: SubscriptionProvider) => void; ownConnection?: BudgetNoticeOwnConnection }) {
+    const t = useTranslations('chat.budget')
+    const openAiProviders = useWorkspaceSettingsStore(s => s.openAiProviders)
+
+    if (ownConnection) {
+        return (
+            <Button size="sm" variant="outline" className="w-full" onClick={ownConnection.onUse}>
+                <ProviderIcon provider={ownConnection.provider} className="size-3.5" />
+                <span className="truncate">{t('runOn', { plan: ownConnection.label })}</span>
+            </Button>
+        )
+    }
+    return (
+        <>
+            {onConnectProvider && (
+                <div className="grid grid-cols-2 gap-2">
+                    <Button size="sm" variant="outline" onClick={() => onConnectProvider('claude')}>
+                        <ProviderIcon provider="claude" className="size-3.5" />
+                        {t('connectProvider.claude')}
                     </Button>
-                </>
+                    <Button size="sm" variant="outline" onClick={() => onConnectProvider('codex')}>
+                        <ProviderIcon provider="openai" className="size-3.5" />
+                        {t('connectProvider.chatgpt')}
+                    </Button>
+                </div>
             )}
+            <Button size="sm" variant="outline" className="w-full" onClick={() => openAiProviders('keys')}>
+                <KeyIcon className="size-3.5" />
+                {t('lifetime.apiKeyTitle')}
+            </Button>
+        </>
+    )
+}
+
+function NoAiNotice({ manager, onConnectProvider, ownConnection }: { manager: WorkspaceManager; onConnectProvider?: (provider: SubscriptionProvider) => void; ownConnection?: BudgetNoticeOwnConnection }) {
+    const t = useTranslations('managed.noAi')
+    const ownAi = useWorkspaceFeature('aiProviders')
+
+    return (
+        <div className="relative mb-2 space-y-2.5 overflow-hidden rounded-lg px-4 pt-3 pb-4">
+            <BorderBeam animated pattern="arcs" tone="red" glow width={1} duration={7} />
+            <div className="flex items-center gap-2.5 text-sm">
+                <Icon size="sm" tone="red" icon={ZapOffIcon} className="bg-destructive/10 text-foreground" />
+                <span className="font-medium">{t('title')}</span>
+            </div>
+            <p className="text-sm">{ownConnection ? t('ownPlan', { manager: manager.name, plan: ownConnection.label }) : t(ownAi ? 'ownAi' : 'contact', { manager: manager.name })}</p>
+            <ContactManagerButton manager={manager} size="sm" className="w-full" />
+            {(ownConnection || ownAi) && <OwnAiButtons onConnectProvider={onConnectProvider} ownConnection={ownConnection} />}
         </div>
     )
 }

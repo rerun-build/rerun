@@ -321,7 +321,9 @@ export function DefaultRow({ connections, current, credit, onPick, onFix, readOn
     const description = !broken
         ? t('panel.default.via', { source: source?.name ?? brandName })
         : creditNotIncluded
-          ? credit.managed
+          ? credit.closed
+              ? t(canChange ? 'panel.default.noAiPick' : 'panel.default.noAiAdd')
+              : credit.managed
               ? tManaged('notGiven', { manager: brandName })
               : t(canChange ? 'panel.default.notIncludedPick' : 'panel.default.notIncludedAdd')
           : creditPaused

@@ -470,6 +470,10 @@
                 "label": "Yêu cầu thông tin xác thực",
                 "blurb": "Tạm dừng để nhận khóa, nhập an toàn",
                 "help": "Cho phép coworker tạm dừng và yêu cầu bạn nhập khóa API hoặc token trong một ô được ẩn. Giá trị được lưu thành biến của coworker và không bao giờ xuất hiện trong cuộc trò chuyện."
+            },
+            "aiProvidersNoCredits": {
+                "blurb": "Model đang dùng và hạn mức",
+                "help": "Cho phép coworker xem nó đang chạy trên nhà cung cấp AI và model nào, các nhà cung cấp khác đã kết nối với workspace, và phần còn lại của gói Claude, Codex hoặc OpenCode. Nó không thể thay đổi gì."
             }
         },
         "paidDataAlwaysAllow": {

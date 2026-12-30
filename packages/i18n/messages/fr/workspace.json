@@ -109,7 +109,9 @@
                 "coworkersStop": "{count, plural, one {Ce coworker s’arrête jusqu’à ce que vous lui donniez un autre modèle :} other {Ces coworkers s’arrêtent jusqu’à ce que vous leur donniez un autre modèle :}}",
                 "cta": "{region, select, eu {Passer en Europe} other {Passer aux États-Unis}}"
             },
-            "coworkerModel": "{name} ({model})"
+            "coworkerModel": "{name} ({model})",
+            "titleNoCredits": "Modèles {brand}",
+            "hintNoCredits": "Les appels IA sur ces modèles ne passent que par des fournisseurs de cette région."
         },
         "region": {
             "title": "Région",

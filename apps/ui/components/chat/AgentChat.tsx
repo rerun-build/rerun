@@ -507,7 +507,7 @@ export function AgentChat({ uid, active, onScreen = active, agentId, agentName, 
                                     />
                                 )}
                                 {!screen.shown && activityLoader}
-                                {outOfPaidCredit && !showLoader && displayedError === null && (
+                                {outOfPaidCredit && !budgetNotice.closed && !showLoader && displayedError === null && (
                                     <Message from="assistant">
                                         {/* Paid data only runs on Rerun credit: connecting a Claude or ChatGPT plan would not buy it. */}
                                         <MessageContent>

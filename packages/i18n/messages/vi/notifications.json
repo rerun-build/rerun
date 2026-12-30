@@ -167,6 +167,10 @@
                 "description": "Lượt chạy thất bại, phê duyệt đang chờ: được đặt theo từng workspace.",
                 "row": "Thông báo của workspace",
                 "rowHint": "Trong cài đặt của workspace"
+            },
+            "billingNoCredits": {
+                "description": "Hết dùng thử, hóa đơn, và khi một tài khoản AI làm coworker dừng lại.",
+                "off": "Đã tắt: bạn sẽ không còn biết khi một coworker dừng."
             }
         },
         "saveFailed": "Không thể lưu cài đặt thông báo của bạn",

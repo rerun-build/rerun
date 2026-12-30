@@ -387,7 +387,9 @@
             "usedUpNextMonthAdd": "{brand} credits are used up until they are back next month, so coworkers with no model of their own are paused. Add a plan or an API key to keep them going.",
             "stopped": "Coworkers with no model of their own are stopped. Fix {source} or pick another model.",
             "noOtherModel": "No other model is ready. Add a plan or an API key first.",
-            "change": "Change"
+            "change": "Change",
+            "noAiPick": "Coworkers with no model of their own cannot run. Pick another model to keep them going.",
+            "noAiAdd": "Coworkers with no model of their own cannot run. Add a plan or an API key to keep them going."
         },
         "routes": {
             "auto": "Smart routing",

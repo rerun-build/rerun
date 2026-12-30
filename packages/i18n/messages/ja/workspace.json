@@ -109,7 +109,9 @@
                 "coworkersStop": "{count, plural, other {別のモデルを指定するまで、次のコワーカーは停止します：}}",
                 "cta": "{region, select, eu {ヨーロッパに切り替え} other {米国に切り替え}}"
             },
-            "coworkerModel": "{name}（{model}）"
+            "coworkerModel": "{name}（{model}）",
+            "titleNoCredits": "{brand}のモデル",
+            "hintNoCredits": "これらのモデルへのAI呼び出しは、この地域のプロバイダーのみを経由します。"
         },
         "region": {
             "title": "リージョン",

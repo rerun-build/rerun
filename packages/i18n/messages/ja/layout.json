@@ -339,7 +339,8 @@
             },
             "billing": {
                 "label": "請求",
-                "description": "プラン、クレジット、請求書。"
+                "description": "プラン、クレジット、請求書。",
+                "descriptionNoCredits": "プランと請求書。"
             },
             "usage": {
                 "label": "使用状況",

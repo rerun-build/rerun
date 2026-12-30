@@ -10,6 +10,7 @@ import { useState } from 'react'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
+import { useWorkspaceFeature } from '@/components/workspace/workspace-features'
 import { GlobeIcon, TriangleAlertIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 
@@ -22,6 +23,8 @@ export function AiRouteRows({ value, onChange, disabledReason, managedBy, offReg
     const t = useTranslations('workspace.aiData')
     const lock = useLock({ disabledReason, managedBy })
     const [pending, setPending] = useState<AiRegion | null>(null)
+    const credits = useWorkspaceFeature('credits')
+    const title = t(credits ? 'route.title' : 'route.titleNoCredits')
     const stopped = (region: AiRegion) => (region === 'global' ? [] : (offRegion[region] ?? []))
 
     const pick = (region: AiRegion) => {
@@ -34,9 +37,9 @@ export function AiRouteRows({ value, onChange, disabledReason, managedBy, offReg
     }
 
     return (
-        <PanelSection label={t('route.title')} description={t('route.hint')} aside={<SavedMark at={savedAt} />}>
+        <PanelSection label={title} description={t(credits ? 'route.hint' : 'route.hintNoCredits')} aside={<SavedMark at={savedAt} />}>
             <TooltipDisabledReason reason={lock} className="flex w-full">
-                <PanelRadioGroup label={t('route.title')}>
+                <PanelRadioGroup label={title}>
                     {AI_REGIONS.map(region => (
                         <PanelRow key={region} leading={<RouteMark region={region} />} title={t(`route.options.${region}.title`)} description={t(`route.options.${region}.summary`)} disabled={!!lock} onClick={() => pick(region)} className={cn(pending === region && 'bg-accent/60')} checked={value.region === region} />
                     ))}

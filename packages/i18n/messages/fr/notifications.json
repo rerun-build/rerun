@@ -167,6 +167,10 @@
                 "description": "Une exécution qui échoue, une validation qui attend : elles se règlent par workspace.",
                 "row": "Notifications du workspace",
                 "rowHint": "Dans les paramètres du workspace"
+            },
+            "billingNoCredits": {
+                "description": "Fin de l'essai, factures, et quand un compte IA arrête un coworker.",
+                "off": "Coupé : un coworker à l'arrêt ne vous préviendra plus."
             }
         },
         "saveFailed": "Impossible d'enregistrer vos paramètres de notification",

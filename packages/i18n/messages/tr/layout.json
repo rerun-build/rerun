@@ -339,7 +339,8 @@
             },
             "billing": {
                 "label": "Faturalandırma",
-                "description": "Plan, kredi ve faturalar."
+                "description": "Plan, kredi ve faturalar.",
+                "descriptionNoCredits": "Plan ve faturalar."
             },
             "usage": {
                 "label": "Kullanım",

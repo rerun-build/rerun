@@ -20,7 +20,7 @@ import { useTranslations } from 'next-intl'
 
 type EntryText = 'general' | 'privacy' | 'members' | 'roles' | 'billing' | 'usage' | 'storage' | 'email' | 'apiKeys' | 'webhooks' | 'auditLog' | 'profile' | 'invite' | 'security' | 'coworkerNotifications' | 'alerts' | 'emails' | 'preferences' | 'thisComputer'
 
-type EntryExtra = Pick<SettingsEntry, 'disabledReason' | 'action'>
+type EntryExtra = Pick<SettingsEntry, 'disabledReason' | 'action'> & Partial<Pick<SettingsEntry, 'description'>>
 
 // The entries follow what the workspace menu used to offer, under the same conditions: an entry the
 // workspace cannot have is left out, one the person may not use is shown greyed with its reason.
@@ -77,7 +77,7 @@ export function useSettingsEntries(): SettingsEntry[] {
         !noWorkspace && entry('storage', 'workspace', ServerIcon, 'storage'),
         !noWorkspace && entry('members', 'team', UsersIcon, 'members'),
         !noWorkspace && entry('roles', 'team', UserCogIcon, 'roles'),
-        (!!billingLink || billingPage) && entry('billing', 'plan', CreditCardIcon, 'billing', { disabledReason: adminOnly('billing'), action: billingLink }),
+        (!!billingLink || billingPage) && entry('billing', 'plan', CreditCardIcon, 'billing', { disabledReason: adminOnly('billing'), action: billingLink, ...(features.credits ? {} : { description: t('billing.descriptionNoCredits') }) }),
         features.usage && entry('usage', 'plan', BarChart3Icon, 'usage', { disabledReason: needsPlan ? needsPlanReason : readsUsage ? undefined : tErrors('missingPermission') }),
         features.apiKeys && entry('api_keys', 'developers', KeyIcon, 'apiKeys', developers('api_keys')),
         features.webhooks && entry('webhooks', 'developers', WebhookIcon, 'webhooks', developers('webhooks')),

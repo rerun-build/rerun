@@ -15,11 +15,11 @@ import { useSession } from '@/supabase/session/SessionProvider'
 type BudgetNoticeProps = ComponentProps<typeof BudgetExhaustedNotice>
 
 /** What every credit notice of a conversation says of the workspace: its plan, its credit, who manages it. */
-export function useBudgetNotice(): Pick<BudgetNoticeProps, 'trialing' | 'paused' | 'noCredit' | 'lifetime' | 'claudePlanOffered' | 'manager'> {
+export function useBudgetNotice(): Pick<BudgetNoticeProps, 'trialing' | 'paused' | 'noCredit' | 'closed' | 'lifetime' | 'claudePlanOffered' | 'manager'> {
     const { workspace } = useSession()
     const rerunCredit = useRerunCredit()
     const manager = useWorkspaceManager()
-    return { trialing: workspace?.subscription_status === 'trialing', paused: !!rerunCredit.paused, noCredit: rerunCredit.budgetMicros === 0, lifetime: isLifetimePlan(workspace), claudePlanOffered: isClaudePlanOffered(workspace), manager }
+    return { trialing: workspace?.subscription_status === 'trialing', paused: !!rerunCredit.paused, noCredit: rerunCredit.budgetMicros === 0, closed: !!rerunCredit.closed, lifetime: isLifetimePlan(workspace), claudePlanOffered: isClaudePlanOffered(workspace), manager }
 }
 
 type ConversationErrorNoticeProps = {

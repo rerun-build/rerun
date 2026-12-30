@@ -470,6 +470,10 @@
                 "label": "Demander un identifiant",
                 "blurb": "Attendre une clé, saisie en sécurité",
                 "help": "Permet au coworker de s'arrêter et de vous demander une clé API ou un jeton dans un champ masqué. La valeur est stockée comme variable du coworker et n'entre jamais dans la conversation."
+            },
+            "aiProvidersNoCredits": {
+                "blurb": "Modèle utilisé et quotas",
+                "help": "Permet au coworker de savoir sur quel fournisseur d'IA et quel modèle il tourne, quels autres fournisseurs sont connectés au workspace, et ce qu'il reste sur un abonnement Claude, Codex ou OpenCode. Il ne peut rien modifier."
             }
         },
         "paidDataAlwaysAllow": {

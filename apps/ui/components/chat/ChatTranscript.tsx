@@ -13,6 +13,7 @@ import { ChatTimeSeparator } from '@/components/chat/ChatTimeSeparator'
 import { MessageView } from '@/components/chat/MessageView'
 import { RoutineRunLines } from '@/components/chat/routine-runs/RoutineRunLines'
 import { RoutineStatusLine } from '@/components/chat/routine-runs/RoutineStatusLine'
+import { useWorkspaceFeature } from '@/components/workspace/workspace-features'
 import { useTablesByTurn } from '@/hooks/useTablesByTurn'
 import type { useMessageFeedback } from '@/hooks/useMessageFeedback'
 import { useMessageTimes } from '@/hooks/useMessageTimes'
@@ -164,7 +165,8 @@ const TranscriptRows = memo(function TranscriptRows({ messages, agentId, agentNa
         return turns.map(turn => ({ ...turn, items: turn.items.filter(item => item.index >= firstMessage) })).filter(turn => turn.items.length > 0)
     }, [messages, timeBreaks, firstMessage])
     const runLines = useMemo(() => (routineRuns?.length ? placeRoutineRuns(messageTimes, routineRuns) : null), [messageTimes, routineRuns])
-    const paidSourcesByTurn = useMemo(() => paidDataSourcesByTurn(messages), [messages])
+    const credits = useWorkspaceFeature('credits')
+    const paidSourcesByTurn = useMemo(() => (credits ? paidDataSourcesByTurn(messages) : null), [credits, messages])
     const tablesByTurn = useTablesByTurn(messages)
     const threadOwner = useMemo(() => ({ agentId, agentName }), [agentId, agentName])
     // A thread opened while the conversation is on screen rises in where it lands; the ones already there stay still.
@@ -229,7 +231,7 @@ const TranscriptRows = memo(function TranscriptRows({ messages, agentId, agentNa
                             installing={installing}
                             mentions={mentions}
                             createdAt={messageTimes[mi]}
-                            paidSources={paidSourcesByTurn.get(message.id)}
+                            paidSources={paidSourcesByTurn?.get(message.id)}
                             turnTables={tablesByTurn.get(message.id)}
                             opensThread={mi === 0 && !olderLeft}
                             turnRunning={showLoader && isLatestUserMessage(messages, mi)}

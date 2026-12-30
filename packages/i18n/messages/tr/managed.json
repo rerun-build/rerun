@@ -40,5 +40,11 @@
             "title": "{brand} kullanılamıyor",
             "body": "Lütfen daha sonra tekrar gelin."
         }
+    },
+    "noAi": {
+        "title": "Yapay zekâ yok",
+        "contact": "Devam için {manager} ile görüşün.",
+        "ownPlan": "Zaten bağlı olan {plan} planınızla çalıştırın veya {manager} ile iletişime geçin.",
+        "ownAi": "Kendi yapay zekânızı kullanın veya {manager} ile görüşün."
     }
 }

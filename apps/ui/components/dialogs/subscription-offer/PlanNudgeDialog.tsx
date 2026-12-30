@@ -7,6 +7,7 @@ import { SplitDialogContent } from '@/components/dialogs/SplitDialogContent'
 import type { OfferedPlan } from '@/components/foreman/widgets/SubscriptionOfferCard'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
+import { useWorkspaceFeature } from '@/components/workspace/workspace-features'
 import { SUBSCRIPTION_PROVIDERS } from '@/lib/engine/subscription-providers'
 import { useTranslations } from 'next-intl'
 
@@ -30,6 +31,7 @@ type PlanNudgeProps = {
 // running on its own plans on the right.
 export function PlanNudgeDialog({ open, plans, onConnect, onApiKey, onLater }: PlanNudgeProps) {
     const t = useTranslations('dialogs.subscriptionOffer.nudge')
+    const credits = useWorkspaceFeature('credits')
     return (
         <Dialog open={open} onOpenChange={next => !next && onLater()}>
             <SplitDialogContent aside={<OfferBoardPanel className="border-s" />}>
@@ -37,7 +39,7 @@ export function PlanNudgeDialog({ open, plans, onConnect, onApiKey, onLater }: P
                     <DialogHeader className="mb-5">
                         <Orb size={40} state="speaking" facing="right" className="mb-4" />
                         <DialogTitle className="text-xl font-semibold text-balance">{t('title')}</DialogTitle>
-                        <DialogDescription>{t('description')}</DialogDescription>
+                        <DialogDescription>{t(credits ? 'description' : 'descriptionNoCredits')}</DialogDescription>
                     </DialogHeader>
                     <OfferConnect providers={SUBSCRIPTION_PROVIDERS.filter(provider => plans.includes(provider))} onPick={onConnect} onKey={onApiKey} onOpencode={plans.includes('opencode') ? () => onConnect('opencode') : undefined} />
                     <ScrollFade className="-mx-1 flex min-h-0 flex-1 flex-col px-1 [&>div]:my-auto [&>div]:py-6">

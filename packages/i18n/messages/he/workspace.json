@@ -109,7 +109,9 @@
                 "coworkersStop": "{count, plural, one {העמית הזה נעצר עד שתיתן לו מודל אחר:} two {העמיתים האלה נעצרים עד שתיתן להם מודל אחר:} other {העמיתים האלה נעצרים עד שתיתן להם מודל אחר:}}",
                 "cta": "{region, select, eu {לעבור לאירופה} other {לעבור לארצות הברית}}"
             },
-            "coworkerModel": "{name} ({model})"
+            "coworkerModel": "{name} ({model})",
+            "titleNoCredits": "מודלים של {brand}",
+            "hintNoCredits": "קריאות AI למודלים האלה עוברות רק דרך ספקים מהאזור הזה."
         },
         "region": {
             "title": "אזור",

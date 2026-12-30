@@ -40,5 +40,11 @@
             "title": "{brand} hiện không khả dụng",
             "body": "Vui lòng quay lại sau."
         }
+    },
+    "noAi": {
+        "title": "Không có AI để chạy",
+        "contact": "Liên hệ {manager} để coworker của bạn hoạt động lại.",
+        "ownPlan": "Chạy bằng gói {plan} đã kết nối, hoặc liên hệ {manager}.",
+        "ownAi": "Chạy coworker bằng AI của riêng bạn, hoặc liên hệ {manager}."
     }
 }

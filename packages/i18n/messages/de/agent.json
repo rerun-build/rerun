@@ -470,6 +470,10 @@
                 "label": "Nach Zugangsdaten fragen",
                 "blurb": "Sicher nach einem Schlüssel fragen",
                 "help": "Erlaubt dem Coworker, anzuhalten und dich in einem maskierten Formular nach einem API-Schlüssel oder Token zu fragen. Der Wert wird als Coworker-Variable gespeichert und gelangt nie in die Unterhaltung."
+            },
+            "aiProvidersNoCredits": {
+                "blurb": "Aktives Modell und Kontingente",
+                "help": "Erlaubt dem Coworker zu sehen, mit welchem KI-Anbieter und welchem Modell er läuft, welche anderen Anbieter mit dem Workspace verbunden sind und was bei einem Claude-, Codex- oder OpenCode-Abo übrig ist. Er kann nichts ändern."
             }
         },
         "paidDataAlwaysAllow": {

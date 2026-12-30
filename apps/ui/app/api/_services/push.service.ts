@@ -4,6 +4,7 @@ import { appIconUrl } from '@/lib/brand/icons'
 import { brandAppUrl, brandNotificationUrl } from '@/lib/brand/urls'
 import { workspaceBrand } from '@/lib/brand/workspace'
 import { recipientLocale } from '@/lib/i18n/recipient-locale'
+import { chatErrorCopyFor } from '@/lib/i18n/chat-error-copy.server'
 import { translatorFor } from '@/lib/i18n/server-translator'
 import { coworkerPortraitUrl, whiteLabelPortraitUrl } from '@/lib/og/coworker-portrait'
 import { warmImage } from '@/lib/og/warm'
@@ -168,7 +169,7 @@ async function pushToUser(supabase: SupabaseClient<Database>, userId: string, no
 
     const { notification } = context
     const [locale, brand] = await Promise.all([recipientLocale(supabase, userId, context.workspaceId), workspaceBrand(context.workspaceId)])
-    const [t, tErrors, tNotices] = await Promise.all([translatorFor(locale, 'push', brand.name), translatorFor(locale, 'chatErrors', brand.name), translatorFor(locale, 'notifications.notices', brand.name)])
+    const [t, tErrors, tNotices] = await Promise.all([translatorFor(locale, 'push', brand.name), chatErrorCopyFor(context.workspaceId, locale, brand.name), translatorFor(locale, 'notifications.notices', brand.name)])
     const { mention } = context
     // A notice the hub wrote itself reads in the recipient's language.
     const read = { ...notification, message: noticeText({ message: notification.message, metadata: (notification.metadata ?? null) as Json }, tNotices) }

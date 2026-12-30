@@ -339,7 +339,8 @@
             },
             "billing": {
                 "label": "결제",
-                "description": "요금제, 크레딧, 청구서예요."
+                "description": "요금제, 크레딧, 청구서예요.",
+                "descriptionNoCredits": "요금제와 청구서예요."
             },
             "usage": {
                 "label": "사용량",

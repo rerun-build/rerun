@@ -443,7 +443,8 @@
             "budget": "Seus créditos {brand} acabaram, então {name} não conseguiu responder.",
             "planLimit": "O plano deste modelo atingiu o limite de uso. Escolha outro modelo e pergunte de novo.",
             "sessionNotFound": "Esta conversa não existe mais. Abra-a de novo para perguntar de passagem.",
-            "failed": "{name} não conseguiu responder. Tente de novo."
+            "failed": "{name} não conseguiu responder. Tente de novo.",
+            "noAi": "Não há nenhuma IA disponível no momento, então {name} não conseguiu responder."
         }
     },
     "quote": {

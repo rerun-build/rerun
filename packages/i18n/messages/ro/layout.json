@@ -339,7 +339,8 @@
             },
             "billing": {
                 "label": "Facturare",
-                "description": "Plan, credit și facturi."
+                "description": "Plan, credit și facturi.",
+                "descriptionNoCredits": "Plan și facturi."
             },
             "usage": {
                 "label": "Consum",

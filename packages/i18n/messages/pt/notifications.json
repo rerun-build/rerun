@@ -167,6 +167,10 @@
                 "description": "Uma execução que falha, uma aprovação que espera: são definidos por workspace.",
                 "row": "Notificações do workspace",
                 "rowHint": "Nas configurações do workspace"
+            },
+            "billingNoCredits": {
+                "description": "Fim do teste, faturas, e quando uma conta de IA para um coworker.",
+                "off": "Desativado: você não vai mais saber quando um coworker parar."
             }
         },
         "saveFailed": "Não foi possível salvar suas configurações de notificação",

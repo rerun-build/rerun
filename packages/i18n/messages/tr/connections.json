@@ -303,7 +303,9 @@
             "usedUpNextMonthAdd": "{brand} kredileri gelecek ay yenilenene kadar tükendi, bu yüzden kendi modeli olmayan coworker'lar duraklatıldı. Devam etmeleri için bir plan veya API anahtarı ekleyin.",
             "stopped": "Kendi modeli olmayan coworker'lar durduruldu. {source} bağlantısını düzeltin veya başka bir model seçin.",
             "noOtherModel": "Hazır başka model yok. Önce bir plan veya API anahtarı ekleyin.",
-            "change": "Değiştir"
+            "change": "Değiştir",
+            "noAiPick": "Kendi modeli olmayan coworker'lar çalışamaz. Devam etmeleri için başka bir model seçin.",
+            "noAiAdd": "Kendi modeli olmayan coworker'lar çalışamaz. Devam etmeleri için bir plan veya API anahtarı ekleyin."
         },
         "routes": {
             "auto": "Akıllı yönlendirme",

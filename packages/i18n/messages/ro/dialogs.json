@@ -568,7 +568,8 @@
                 "member_removed": "Are loc când un membru pleacă sau este eliminat.",
                 "machine_alert": "Are loc când discul mașinii se umple peste 80 % sau 95 %.",
                 "machine_recovered": "Are loc când discul mașinii revine sub pragul de alertă.",
-                "member_roleChanged": "Apare când un membru primește alt rol."
+                "member_roleChanged": "Apare când un membru primește alt rol.",
+                "run_skipped_no_credits": "Are loc când o rulare programată nu pornește, spațiul de lucru neavând niciun AI disponibil sau depășind limita abonamentului."
             }
         }
     },
@@ -851,7 +852,8 @@
             "unplug": {
                 "label": "Deconectați oricând",
                 "descriptionCloud": "Deconectați cu un clic, iar coworkerii revin la creditele {brand}.",
-                "descriptionSelfHosted": "Deconectați cu un clic, iar coworkerii revin la cheia OpenRouter."
+                "descriptionSelfHosted": "Deconectați cu un clic, iar coworkerii revin la cheia OpenRouter.",
+                "descriptionNoCredits": "Deconectați cu un singur clic, din același loc."
             }
         },
         "board": {
@@ -866,7 +868,8 @@
         "nudge": {
             "title": "Dați coworkerilor dumneavoastră propriul AI",
             "description": "Conectați planul de AI pe care îl plătiți deja: coworkerii folosesc modele mai puternice și nu vă mai consumă creditele {brand}.",
-            "later": "Mai târziu"
+            "later": "Mai târziu",
+            "descriptionNoCredits": "Conectați planul de AI pe care îl plătiți deja: coworkerii rulează pe el."
         }
     },
     "boxPicker": {

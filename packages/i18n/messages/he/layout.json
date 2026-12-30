@@ -339,7 +339,8 @@
             },
             "billing": {
                 "label": "חיוב",
-                "description": "תוכנית, קרדיט וחשבוניות."
+                "description": "תוכנית, קרדיט וחשבוניות.",
+                "descriptionNoCredits": "תוכנית וחשבוניות."
             },
             "usage": {
                 "label": "שימוש",

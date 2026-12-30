@@ -40,5 +40,11 @@
             "title": "{brand} ist nicht verfügbar",
             "body": "Bitte versuche es später erneut."
         }
+    },
+    "noAi": {
+        "title": "Keine KI verfügbar",
+        "contact": "Wende dich an {manager}, damit deine Coworker wieder loslegen.",
+        "ownPlan": "Nutze deinen bereits verbundenen {plan}-Tarif oder wende dich an {manager}.",
+        "ownAi": "Lass deine Coworker mit deiner eigenen KI laufen oder wende dich an {manager}."
     }
 }

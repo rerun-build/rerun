@@ -443,7 +443,8 @@
             "budget": "你的 {brand} 點數已用完，因此 {name} 無法回答。",
             "planLimit": "這個模型的方案已達使用上限。請選擇其他模型後再問一次。",
             "sessionNotFound": "這個對話已不存在。請重新開啟後再順便提問。",
-            "failed": "{name} 無法回答。請再試一次。"
+            "failed": "{name} 無法回答。請再試一次。",
+            "noAi": "目前沒有可執行的 AI，因此 {name} 無法回答。"
         }
     },
     "quote": {

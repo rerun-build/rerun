@@ -22,7 +22,6 @@ import {
     modelName,
     offeredModels,
     planWindowView,
-    rerunCreditOf,
     modelDescription,
     sourceKind,
     sourceSummary,
@@ -32,7 +31,7 @@ import {
     type RerunCredit,
     type SourceCopy,
 } from '@/lib/engine/ai-sources'
-import { assertModelOffered, runsOnOrganizationKey, withOrganizationCatalog } from '@/ee/services/organization-workspace-models.service'
+import { assertModelOffered, withOrganizationCatalog, workspaceCreditOf } from '@/ee/services/organization-workspace-models.service'
 import { type ClaudeOAuthStart, buildClaudeAuthorize, exchangeClaudeCode } from '@/lib/engine/claude-oauth'
 import {
     EngineRequestError,
@@ -495,7 +494,7 @@ export async function readAiConnectionsView(ctx: WorkspaceContext): Promise<AiCo
     const engine = await findWorkspaceEngine(ctx.workspace.id)
     const brand = await getBrand()
     const list = engine ? await withOrganizationCatalog(brandConnections(await renameAliasedModels(engine.conn, await engineListConnections(engine.conn)), brand), ctx.workspace.id) : { connections: [], default: null, backups: NO_BOX_BACKUPS, routes: NO_BOX_ROUTES, spaceRoutes: NO_SPACE_ROUTES }
-    const credit = rerunCreditOf(ctx.workspace, { modelsOnOrganizationKey: await runsOnOrganizationKey(ctx.workspace) })
+    const credit = await workspaceCreditOf(ctx.workspace)
     const pick = effectiveDefault(list.default)
     const taken = list.connections.map(connection => connection.name)
     const locale = await recipientLocale(ctx.supabase, ctx.userId, ctx.workspace.id)

@@ -650,7 +650,8 @@
                 "member_removed": "Occurs when a member leaves or is removed.",
                 "machine_alert": "Occurs when the machine disk fills past 80 % or 95 %.",
                 "machine_recovered": "Occurs when the machine disk is back under its alert.",
-                "member_roleChanged": "Occurs when a member is given another role."
+                "member_roleChanged": "Occurs when a member is given another role.",
+                "run_skipped_no_credits": "Occurs when a scheduled run does not start, the workspace having no AI to run on or being over its subscription limit."
             }
         }
     },
@@ -933,7 +934,8 @@
             "unplug": {
                 "label": "Unplug it whenever",
                 "descriptionCloud": "Disconnect in one click and your coworkers fall back on {brand} credits.",
-                "descriptionSelfHosted": "Disconnect in one click and your coworkers fall back on your OpenRouter key."
+                "descriptionSelfHosted": "Disconnect in one click and your coworkers fall back on your OpenRouter key.",
+                "descriptionNoCredits": "Disconnect in one click, from the same place."
             }
         },
         "board": {
@@ -948,7 +950,8 @@
         "nudge": {
             "title": "Give your coworkers your own AI",
             "description": "Connect the AI plan you already pay for: your coworkers get stronger models and stop spending your {brand} credits.",
-            "later": "Later"
+            "later": "Later",
+            "descriptionNoCredits": "Connect the AI plan you already pay for: your coworkers run on it."
         }
     },
     "boxPicker": {

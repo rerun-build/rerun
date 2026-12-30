@@ -592,6 +592,10 @@
                 "label": "Ask for a credential",
                 "blurb": "Pause for a key, entered securely",
                 "help": "Lets the coworker pause and ask you for an API key or token in a masked form. The value is stored as a coworker variable and never enters the conversation."
+            },
+            "aiProvidersNoCredits": {
+                "blurb": "Model in use and quotas",
+                "help": "Lets the coworker check which AI provider and model it runs on, the other providers connected to the workspace, and what is left on a Claude, Codex or OpenCode subscription. It cannot change anything."
             }
         },
         "paidDataAlwaysAllow": {

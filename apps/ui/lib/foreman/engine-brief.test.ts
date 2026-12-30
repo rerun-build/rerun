@@ -474,3 +474,12 @@ describe('foremanEngineBrief', () => {
         expect(brief.tools.find(tool => tool.name === 'search_docs')?.description).toContain('nor invent a feature, a limit or a price')
     })
 })
+
+describe('a workspace whose organization closed the credits', () => {
+    const texts = (allowed: typeof FULL_ACCESS) => foremanEngineBrief(state, { allowed, toolRules: true }).instructions
+
+    it('never speaks of credits in its instructions', () => {
+        expect(texts(FULL_ACCESS)).toMatch(/credit/i)
+        expect(texts({ ...FULL_ACCESS, credits: false })).not.toMatch(/\bcredits?\b|paid_data/i)
+    })
+})

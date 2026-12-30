@@ -15,7 +15,11 @@ vi.mock('@/lib/i18n/recipient-locale', () => ({ recipientLocale: vi.fn(async () 
 const readModelPins = vi.hoisted(() => vi.fn())
 vi.mock('@/app/api/_services/model-pins.service', () => ({ readModelPins }))
 // A workspace no organization runs: every Rerun model is offered.
-vi.mock('@/ee/services/organization-workspace-models.service', () => ({ assertModelOffered: vi.fn(async () => {}), runsOnOrganizationKey: vi.fn(async () => false), withOrganizationCatalog: async (list: unknown) => list }))
+vi.mock('@/ee/services/organization-workspace-models.service', () => ({
+    assertModelOffered: vi.fn(async () => {}),
+    withOrganizationCatalog: async (list: unknown) => list,
+    workspaceCreditOf: async (workspace: WorkspaceContext['workspace']) => (await import('@/lib/engine/ai-sources')).rerunCreditOf(workspace),
+}))
 // Rerun Cloud's credit, whatever the build resolves @rerun/cloud/billing to.
 vi.mock('@rerun/cloud/billing', async () => ({
     ...(await vi.importActual<object>('@/cloud-oss/billing')),

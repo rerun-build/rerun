@@ -40,5 +40,11 @@
             "title": "{brand} este indisponibil",
             "body": "Reveniți mai târziu."
         }
+    },
+    "noAi": {
+        "title": "Niciun AI disponibil",
+        "contact": "Contactați {manager} pentru a reporni coworkerii.",
+        "ownPlan": "Folosiți planul {plan}, deja conectat, sau contactați {manager}.",
+        "ownAi": "Rulați coworkerii pe propriul AI sau contactați {manager}."
     }
 }

@@ -470,6 +470,10 @@
                 "label": "Om inloggegevens vragen",
                 "blurb": "Pauzeren voor een sleutel, veilig ingevuld",
                 "help": "Laat de coworker pauzeren en je via een afgeschermd formulier om een API-sleutel of token vragen. De waarde wordt opgeslagen als coworker-variabele en komt nooit in het gesprek."
+            },
+            "aiProvidersNoCredits": {
+                "blurb": "Gebruikt model en limieten",
+                "help": "Laat de coworker zien op welke AI-provider en welk model hij draait, welke andere providers aan de workspace gekoppeld zijn en wat er nog over is op een Claude-, Codex- of OpenCode-abonnement. Hij kan niets wijzigen."
             }
         },
         "paidDataAlwaysAllow": {

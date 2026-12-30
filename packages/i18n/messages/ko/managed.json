@@ -40,5 +40,11 @@
             "title": "지금은 {brand}에 접속할 수 없어요",
             "body": "나중에 다시 와 주세요."
         }
+    },
+    "noAi": {
+        "title": "실행할 AI가 없어요",
+        "contact": "동료를 다시 일하게 하려면 {manager}에 문의하세요.",
+        "ownPlan": "이미 연결된 {plan} 요금제로 실행하거나 {manager}에 문의하세요.",
+        "ownAi": "내 AI로 동료를 실행하거나 {manager}에 문의하세요."
     }
 }

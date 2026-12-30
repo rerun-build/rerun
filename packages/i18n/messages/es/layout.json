@@ -339,7 +339,8 @@
             },
             "billing": {
                 "label": "Facturación",
-                "description": "Plan, crédito y facturas."
+                "description": "Plan, crédito y facturas.",
+                "descriptionNoCredits": "Plan y facturas."
             },
             "usage": {
                 "label": "Consumo",

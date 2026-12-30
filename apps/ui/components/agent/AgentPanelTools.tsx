@@ -20,6 +20,7 @@ import { EmptyState } from '@/components/ui/empty-state'
 import { PanelGrid, PanelList, PanelListHeader, PanelScroller } from '@/components/ui/panel-list'
 import { PanelToggle } from '@/components/ui/panel-row'
 import { SkeletonCardGrid } from '@/components/ui/skeleton'
+import { useWorkspaceFeature } from '@/components/workspace/workspace-features'
 import { useAgentPresetStore } from '@/stores/agent-preset.store'
 import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useMemo, useState } from 'react'
@@ -75,12 +76,16 @@ type CapabilityFamily = keyof typeof CAPABILITY_ICONS
 
 function useCapabilityMeta(): Record<string, CapabilityMeta> {
     const t = useTranslations('agent.agentPanelTools.capabilities')
+    const credits = useWorkspaceFeature('credits')
     return useMemo(
         () =>
             Object.fromEntries(
-                (Object.keys(CAPABILITY_ICONS) as CapabilityFamily[]).map(family => [family, { icon: CAPABILITY_ICONS[family], label: t(`${family}.label`), blurb: t(`${family}.blurb`), help: t(`${family}.help`) }]),
+                (Object.keys(CAPABILITY_ICONS) as CapabilityFamily[]).map(family => {
+                    const text = family === 'aiProviders' && !credits ? 'aiProvidersNoCredits' : family
+                    return [family, { icon: CAPABILITY_ICONS[family], label: t(`${family}.label`), blurb: t(`${text}.blurb`), help: t(`${text}.help`) }]
+                }),
             ),
-        [t],
+        [t, credits],
     )
 }
 
@@ -115,6 +120,7 @@ export function AgentPanelTools({ agentId }: AgentPanelToolsProps) {
     const t = useTranslations('agent.agentPanelTools')
     const errorText = useErrorText()
     const capabilities = useCapabilityMeta()
+    const credits = useWorkspaceFeature('credits')
     const [families, setFamilies] = useState<EngineToolFamily[]>([])
     const [selfImprovement, setSelfImprovement] = useState<EngineSelfImprovement | null>(null)
     const [paidDataAlwaysAllow, setPaidDataAlwaysAllow] = useState(false)
@@ -335,7 +341,7 @@ export function AgentPanelTools({ agentId }: AgentPanelToolsProps) {
             </div>
             <PanelScroller>
                 <PanelGrid>
-                {[...families].sort((a, b) => Number(a.family === 'self') - Number(b.family === 'self')).map(family => {
+                {families.filter(family => credits || family.family !== 'paidData').sort((a, b) => Number(a.family === 'self') - Number(b.family === 'self')).map(family => {
                     // Sound is a ChatGPT app: off the plan, its switch has nothing to turn on.
                     const unavailable = family.family === 'sound' && !onChatgptPlan
                     const checked = !!family.enabled && !unavailable

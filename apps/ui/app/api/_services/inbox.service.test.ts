@@ -2,8 +2,11 @@ import type { WorkspaceContext } from '@/app/api/_auth/ownership'
 import { visibleSpaceIds } from '@/app/api/_auth/access'
 import { markSessionsHandled } from '@/app/api/_services/conversation.service'
 import { markMentionsRead } from '@/app/api/_services/mention.service'
+import { readPendingRequest } from '@/app/api/_services/pending-request.service'
 import { readNotificationPrefs } from '@/app/api/_services/notification-prefs.service'
 import { DEFAULT_NOTIFICATION_PREFS, type NotificationScope } from '@/lib/notifications/prefs'
+import { readForemanPendingRequest } from '@/lib/foreman/conversation'
+import { workspaceFeaturesOf } from '@/lib/workspace/features.server'
 import { createClient } from '@/supabase/server'
 import { selectCount, selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { fakeSupabase } from '@/test/supabase-fake'
@@ -16,6 +19,9 @@ vi.mock('@/supabase/server', () => ({ createClient: vi.fn() }))
 vi.mock('@/lib/i18n/recipient-locale', () => ({ recipientLocale: vi.fn(async () => 'en') }))
 vi.mock('@/app/api/_services/conversation.service', () => ({ markSessionsHandled: vi.fn() }))
 vi.mock('@/app/api/_services/session-history.service', () => ({ NOT_ARCHIVED: { archived_at: { isNull: true } } }))
+vi.mock('@/app/api/_services/pending-request.service', () => ({ readPendingRequest: vi.fn(async () => null) }))
+vi.mock('@/lib/foreman/conversation', () => ({ readForemanPendingRequest: vi.fn(async () => null) }))
+vi.mock('@/lib/workspace/features.server', () => ({ workspaceFeaturesOf: vi.fn(async () => ({ credits: true })) }))
 vi.mock('@/app/api/_services/mention.service', () => ({ markMentionsRead: vi.fn() }))
 vi.mock('@/app/api/_services/notification-prefs.service', async () => {
     const { DEFAULT_NOTIFICATION_PREFS } = await import('@/lib/notifications/prefs')
@@ -151,6 +157,43 @@ describe('listWorkspaceInbox', () => {
         const { items } = await listWorkspaceInbox(ctx, { foremanRuns: false })
 
         expect(items.map(item => [item.id, item.held])).toEqual([['s-held', true], ['s-plain', undefined]])
+    })
+
+    describe('a conversation waiting on a spend', () => {
+        const read = async ({ credits, stillWaiting = [], toolName = 'request_spend' }: { credits: boolean; stillWaiting?: string[]; toolName?: string }) => {
+            const asking = (id: string, agentId: string) => ({ id, agent_id: agentId, engine_session_id: `e-${id}`, title: 'Leads', status: 'awaiting_approval', updated_at: '2026-10-22T11:00:00Z' })
+            const notified = (id: string, agentId: string) => ({ agent_id: agentId, engine_session_id: `e-${id}`, kind: 'approval', message: 'Find emails', metadata: { toolName }, recipients: { me: 'mine' } })
+            callerReturning([])
+            vi.mocked(workspaceFeaturesOf).mockResolvedValue({ credits } as never)
+            vi.mocked(selectMaybeSingle).mockResolvedValueOnce({ data: { id: 'chief', name: 'Ada', kind: 'foreman' }, error: null } as never)
+            vi.mocked(selectMany)
+                .mockReset()
+                .mockResolvedValueOnce({ data: [{ id: 'a', name: 'Scout' }], error: null } as never)
+                .mockResolvedValueOnce({ data: [asking('s-ask', 'a')], error: null } as never)
+                .mockResolvedValueOnce({ data: [asking('s-chief', 'chief')], error: null } as never)
+                .mockResolvedValueOnce({ data: [notified('s-ask', 'a'), notified('s-chief', 'chief')], error: null } as never)
+                .mockResolvedValueOnce({ data: stillWaiting.map(id => ({ id })), error: null } as never)
+            vi.mocked(selectCount).mockResolvedValue({ data: 0, error: null } as never)
+            return (await listWorkspaceInbox(ctx, { foremanRuns: true })).items.map(item => item.id)
+        }
+
+        it('leaves once the organization closed the credits, the Chief of Staff included', async () => {
+            expect(await read({ credits: false })).toEqual([])
+            expect(readPendingRequest).toHaveBeenCalledWith('s-ask', expect.objectContaining({ userId: 'me' }))
+            expect(readForemanPendingRequest).toHaveBeenCalledWith(ctx, 's-chief')
+        })
+
+        it('stays when something else still waits in it, or when its machine does not answer', async () => {
+            vi.mocked(readForemanPendingRequest).mockRejectedValueOnce(new Error('engine down'))
+            expect(await read({ credits: false, stillWaiting: ['s-ask', 's-chief'] })).toEqual(['s-ask', 's-chief'])
+        })
+
+        it('is not read while the credits are open, nor when it waits on another approval', async () => {
+            expect(await read({ credits: true })).toEqual(['s-ask', 's-chief'])
+            expect(await read({ credits: false, toolName: 'request_approval' })).toEqual(['s-ask', 's-chief'])
+            expect(readPendingRequest).not.toHaveBeenCalled()
+            expect(readForemanPendingRequest).not.toHaveBeenCalled()
+        })
     })
 
     it('answers empty without reading further when the workspace has no coworker', async () => {

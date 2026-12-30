@@ -2,6 +2,7 @@
 
 import { NoticeActions, type NoticeAction } from '@/components/chat/NoticeActions'
 import { Icon } from '@/components/ui/icon'
+import { useChatErrorCopy } from '@/hooks/useChatErrorCopy'
 import { ProviderIcon } from '@/lib/engine/provider-icons'
 import { BorderBeam } from '@rerun/ui'
 import { AlertTriangleIcon, ArchiveIcon, GaugeIcon, InboxIcon, MessagePlusIcon, MessageSquareIcon, PlugIcon, RefreshCcwIcon, RotateCwIcon, ScrollTextIcon, ServerIcon, SquareIcon, UnplugIcon } from '@/lib/icons'
@@ -60,7 +61,7 @@ export function noticeHeader(kind: NoticeKind, message: string, fallbackTitle: s
 // offers the move that fixes it.
 export function ProviderErrorNotice({ kind, message, onSwitchModel, switchDisabledReason, onOpenConnections, onReconnect, onStopRun, onContinue, onRetry, onNewConversation, onRestore }: { kind: NoticeKind; message: string; onSwitchModel?: () => void; switchDisabledReason?: string; onOpenConnections?: () => void; onReconnect?: () => void; onStopRun?: () => void; onContinue?: () => void; onRetry?: () => void; onNewConversation?: () => void; onRestore?: () => void }) {
     const t = useTranslations('chat.providerError')
-    const tErrors = useTranslations('chatErrors')
+    const tErrors = useChatErrorCopy()
     const { title, icon } = noticeHeader(kind, message, t('fallbackTitle'), tErrors)
 
     const actions: NoticeAction[] = []

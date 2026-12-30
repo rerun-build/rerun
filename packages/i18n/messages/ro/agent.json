@@ -470,6 +470,10 @@
                 "label": "Cerere de date de acces",
                 "blurb": "Așteaptă o cheie, introdusă în siguranță",
                 "help": "Permite coworkerului să se oprească și să vă ceară o cheie API sau un token într-un formular mascat. Valoarea este stocată ca variabilă a coworkerului și nu ajunge niciodată în conversație."
+            },
+            "aiProvidersNoCredits": {
+                "blurb": "Modelul folosit și cotele",
+                "help": "Permite coworkerului să verifice pe ce furnizor AI și model rulează, ceilalți furnizori conectați la spațiul de lucru și ce a mai rămas la un abonament Claude, Codex sau OpenCode. Nu poate modifica nimic."
             }
         },
         "paidDataAlwaysAllow": {

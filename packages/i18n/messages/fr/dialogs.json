@@ -568,7 +568,8 @@
                 "member_removed": "Se produit quand un membre part ou est retiré.",
                 "machine_alert": "Se produit quand le disque de la machine dépasse 80 % ou 95 %.",
                 "machine_recovered": "Se produit quand le disque de la machine repasse sous son seuil d'alerte.",
-                "member_roleChanged": "Se produit quand un membre reçoit un autre rôle."
+                "member_roleChanged": "Se produit quand un membre reçoit un autre rôle.",
+                "run_skipped_no_credits": "Survient quand une exécution programmée ne démarre pas, le workspace n'ayant aucune IA disponible ou ayant dépassé la limite de son abonnement."
             }
         }
     },
@@ -851,7 +852,8 @@
             "unplug": {
                 "label": "Débranchez quand vous voulez",
                 "descriptionCloud": "Déconnectez en un clic et vos coworkers repassent sur les crédits {brand}.",
-                "descriptionSelfHosted": "Déconnectez en un clic et vos coworkers repassent sur votre clé OpenRouter."
+                "descriptionSelfHosted": "Déconnectez en un clic et vos coworkers repassent sur votre clé OpenRouter.",
+                "descriptionNoCredits": "Déconnectez en un clic, au même endroit."
             }
         },
         "board": {
@@ -866,7 +868,8 @@
         "nudge": {
             "title": "Donnez à vos coworkers votre propre IA",
             "description": "Connectez l'abonnement IA que vous payez déjà : vos coworkers passent sur des modèles plus puissants et ne consomment plus vos crédits {brand}.",
-            "later": "Plus tard"
+            "later": "Plus tard",
+            "descriptionNoCredits": "Connectez l'abonnement IA que vous payez déjà : vos coworkers tournent dessus."
         }
     },
     "boxPicker": {

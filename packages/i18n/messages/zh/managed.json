@@ -40,5 +40,11 @@
             "title": "{brand} 暂不可用",
             "body": "请稍后再来。"
         }
+    },
+    "noAi": {
+        "title": "没有可运行的 AI",
+        "contact": "请联系 {manager}，让您的同事恢复工作。",
+        "ownPlan": "使用您已连接的 {plan} 套餐运行，或联系 {manager}。",
+        "ownAi": "让您的同事使用您自己的 AI 运行，或联系 {manager}。"
     }
 }

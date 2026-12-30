@@ -109,7 +109,9 @@
                 "coworkersStop": "{count, plural, one {Acest coworker se oprește până îi dați alt model:} few {Acești coworkeri se opresc până le dați alt model:} other {Acești coworkeri se opresc până le dați alt model:}}",
                 "cta": "{region, select, eu {Treceți la Europa} other {Treceți la Statele Unite}}"
             },
-            "coworkerModel": "{name} ({model})"
+            "coworkerModel": "{name} ({model})",
+            "titleNoCredits": "Modele {brand}",
+            "hintNoCredits": "Apelurile AI pe aceste modele trec doar prin furnizori din această regiune."
         },
         "region": {
             "title": "Regiune",

@@ -568,7 +568,8 @@
                 "member_removed": "当成员离开或被移除时触发。",
                 "machine_alert": "当机器磁盘使用率超过 80% 或 95% 时触发。",
                 "machine_recovered": "当机器磁盘回落到警戒线以下时触发。",
-                "member_roleChanged": "成员被授予其他角色时触发。"
+                "member_roleChanged": "成员被授予其他角色时触发。",
+                "run_skipped_no_credits": "当计划运行因工作区没有可运行的 AI 或超出订阅限额而未启动时触发。"
             }
         }
     },
@@ -851,7 +852,8 @@
             "unplug": {
                 "label": "随时断开",
                 "descriptionCloud": "一键断开，您的同事将改用 {brand} 积分。",
-                "descriptionSelfHosted": "一键断开，您的同事将改用您的 OpenRouter 密钥。"
+                "descriptionSelfHosted": "一键断开，您的同事将改用您的 OpenRouter 密钥。",
+                "descriptionNoCredits": "在同一位置一键断开。"
             }
         },
         "board": {
@@ -866,7 +868,8 @@
         "nudge": {
             "title": "让您的同事用上您自己的 AI",
             "description": "连接您已在付费的 AI 套餐：您的同事将使用更强的模型，不再消耗您的 {brand} 积分。",
-            "later": "稍后"
+            "later": "稍后",
+            "descriptionNoCredits": "连接您已在付费的 AI 套餐：您的同事将使用它运行。"
         }
     },
     "boxPicker": {

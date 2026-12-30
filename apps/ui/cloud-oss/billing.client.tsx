@@ -58,6 +58,7 @@ export function BudgetExhaustedNotice(_props: {
     trialing?: boolean
     paused?: boolean
     noCredit?: boolean
+    closed?: boolean
     lifetime?: boolean
     claudePlanOffered?: boolean
     manager?: WorkspaceManager | null

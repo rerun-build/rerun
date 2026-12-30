@@ -470,6 +470,10 @@
                 "label": "Chiede una credenziale",
                 "blurb": "Chiede una chiave in modo sicuro",
                 "help": "Permette al coworker di fermarsi e chiederti una chiave API o un token in un campo mascherato. Il valore viene salvato come variabile del coworker e non entra mai nella conversazione."
+            },
+            "aiProvidersNoCredits": {
+                "blurb": "Modello in uso e quote",
+                "help": "Permette al coworker di controllare su quale provider AI e modello gira, gli altri provider collegati al workspace e cosa resta su un abbonamento Claude, Codex o OpenCode. Non può cambiare nulla."
             }
         },
         "paidDataAlwaysAllow": {

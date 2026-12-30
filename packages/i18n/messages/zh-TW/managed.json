@@ -40,5 +40,11 @@
             "title": "{brand} 目前無法使用",
             "body": "請稍後再回來。"
         }
+    },
+    "noAi": {
+        "title": "沒有可執行的 AI",
+        "contact": "請聯絡 {manager}，讓您的同事恢復工作。",
+        "ownPlan": "使用您已連結的 {plan} 方案執行，或聯絡 {manager}。",
+        "ownAi": "讓同事改用您自己的 AI 執行，或聯絡 {manager}。"
     }
 }

@@ -339,7 +339,8 @@
             },
             "billing": {
                 "label": "Оплата",
-                "description": "Тариф, кредиты и счета."
+                "description": "Тариф, кредиты и счета.",
+                "descriptionNoCredits": "Тариф и счета."
             },
             "usage": {
                 "label": "Использование",

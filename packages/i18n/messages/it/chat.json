@@ -443,7 +443,8 @@
             "budget": "I tuoi crediti {brand} sono esauriti, quindi {name} non ha potuto rispondere.",
             "planLimit": "Il piano di questo modello ha raggiunto il limite di utilizzo. Scegli un altro modello e chiedi di nuovo.",
             "sessionNotFound": "Questa conversazione non c'è più. Aprila di nuovo per chiedere a parte.",
-            "failed": "{name} non ha potuto rispondere. Riprova."
+            "failed": "{name} non ha potuto rispondere. Riprova.",
+            "noAi": "Al momento non c'è nessuna AI disponibile, quindi {name} non ha potuto rispondere."
         }
     },
     "quote": {

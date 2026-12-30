@@ -167,6 +167,10 @@
                 "description": "Başarısız bir çalıştırma, bekleyen bir onay: çalışma alanı başına ayarlanır.",
                 "row": "Çalışma alanı bildirimleri",
                 "rowHint": "Çalışma alanının ayarlarında"
+            },
+            "billingNoCredits": {
+                "description": "Deneme sonu, faturalar ve bir AI hesabı bir coworker'ı durdurduğunda.",
+                "off": "Kapalı: bir coworker durduğunda artık haber almayacaksınız."
             }
         },
         "saveFailed": "Bildirim ayarlarınız kaydedilemedi",

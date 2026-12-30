@@ -29,7 +29,7 @@ import { useErrorText } from '@/hooks/useErrorText'
 import type { SuccessResult } from '@/lib/i18n/action-error'
 import { pickedModelLabel, refusedModelReason } from '@/lib/engine/model-groups'
 import { useRerunCredit } from '@/hooks/useRerunCredit'
-import { creditGatesModels, pillUsage } from '@/lib/engine/ai-sources'
+import { creditGatesModels, isRerunClosed, pillUsage } from '@/lib/engine/ai-sources'
 import { ProviderIcon } from '@/lib/engine/provider-icons'
 import { CheckIcon, ChevronDownIcon, Settings2Icon, ZapIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
@@ -386,12 +386,13 @@ type ModelPickerListProps = {
 
 // The list of the model picker, controlled: the chat's picker for a coworker that exists, and the New
 // coworker dialog for one that does not yet.
-export function ModelPickerList({ groups, defaultRow, onPickDefault, smartRow, onPickSmart, isChecked, rowEffort, onPick, lockedReason, onAddProvider, onManage, pinnable = true }: ModelPickerListProps) {
+export function ModelPickerList({ groups: allGroups, defaultRow, onPickDefault, smartRow, onPickSmart, isChecked, rowEffort, onPick, lockedReason, onAddProvider, onManage, pinnable = true }: ModelPickerListProps) {
     const t = useTranslations('agent.modelSelector')
     const tShared = useTranslations('agent.modelsShared')
     const tManaged = useTranslations('managed.credit')
     const { name: brandName } = useBrand()
     const rerunCredit = useRerunCredit()
+    const groups = useMemo(() => allGroups.filter(group => !isRerunClosed(group.connectionId, rerunCredit)), [allGroups, rerunCredit])
     const claudePlanOffered = useClaudePlanOffered()
     const { grokOffered, antigravityOffered, kimiOffered, microsoftOffered, azureOffered } = useWorkspaceConnections()
     const connectedProviders = useMemo(() => new Set(groups.map(group => group.provider)), [groups])
@@ -510,7 +511,7 @@ export function ModelPickerList({ groups, defaultRow, onPickDefault, smartRow, o
                                 <LeadingCheck checked={defaultRow.checked} />
                                 <span className="flex min-w-0 flex-1 flex-col">
                                     <span className="truncate">{t('workspaceDefault')}</span>
-                                    <MarqueeText className="text-[11px] text-muted-foreground">{pickedModelLabel(groups, null, defaultRow.model, brandName)}</MarqueeText>
+                                    <MarqueeText className="text-[11px] text-muted-foreground">{pickedModelLabel(allGroups, null, defaultRow.model, brandName)}</MarqueeText>
                                 </span>
                                 <ModelRowControls />
                             </CommandItem>

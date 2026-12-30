@@ -16,6 +16,7 @@ import { Icon } from '@/components/ui/icon'
 import { ShaderBand, BRAND_BAND_COLORS } from '@/components/ui/shader-band'
 import { Skeleton } from '@/components/ui/skeleton'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
+import { useWorkspaceFeature } from '@/components/workspace/workspace-features'
 import { useLoadMoreOnScroll } from '@/hooks/useLoadMoreOnScroll'
 import { ArrowRightIcon, PlusIcon } from '@/lib/icons'
 import { serviceIconProps } from '@/lib/services/icons'
@@ -222,6 +223,7 @@ function Tiles({ apps, appear = false, scrollRef, ...props }: AppsProps & { apps
 }
 
 function CatalogTile({ app, accountsOf, onConnect, addReason }: AppsProps & { app: VaultCatalogApp }) {
+    const credits = useWorkspaceFeature('credits')
     const accounts = accountsOf.get(app.slug) ?? []
     return (
         <div className={cn(TILE, 'flex h-full min-w-0 items-center gap-3 p-3')}>
@@ -234,7 +236,7 @@ function CatalogTile({ app, accountsOf, onConnect, addReason }: AppsProps & { ap
                     {accounts.length > 0 && <StatusDot tone="success" />}
                 </span>
                 <span className="truncate text-xs text-muted-foreground">
-                    {app.usagePrice && (
+                    {app.usagePrice && credits && (
                         <>
                             <UsagePriceLabel price={app.usagePrice} />
                             {' · '}

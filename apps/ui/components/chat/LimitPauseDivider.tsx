@@ -3,6 +3,7 @@
 import { noticeHeader, type NoticeKind } from '@/components/chat/ProviderErrorNotice'
 import { ThreadDividerDot, ThreadDividerLine, ThreadDividerLink } from '@/components/chat/ThreadDividerLine'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
+import { useChatErrorCopy } from '@/hooks/useChatErrorCopy'
 import { calendarDaysBetween, messageTime, shortDate } from '@rerun/i18n/format'
 import { useLocale, useTranslations } from 'next-intl'
 import { useEffect, useState } from 'react'
@@ -13,7 +14,7 @@ import { useEffect, useState } from 'react'
 // Switching model is still one click away.
 export function LimitPauseDivider({ kind, message, resumesAt, onSwitchModel, switchDisabledReason }: { kind: NoticeKind; message: string; resumesAt: string; onSwitchModel?: () => void; switchDisabledReason?: string }) {
     const t = useTranslations('chat.limitPause')
-    const tErrors = useTranslations('chatErrors')
+    const tErrors = useChatErrorCopy()
     const tNotice = useTranslations('chat.providerError')
     const { title, icon: Glyph } = noticeHeader(kind, message, tNotice('fallbackTitle'), tErrors)
     const locale = useLocale()

@@ -303,7 +303,9 @@
             "usedUpNextMonthAdd": "Het {brand}-tegoed is op tot het volgende maand terug is, dus coworkers zonder eigen model zijn gepauzeerd. Voeg een abonnement of API-sleutel toe om ze door te laten werken.",
             "stopped": "Coworkers zonder eigen model staan stil. Herstel {source} of kies een ander model.",
             "noOtherModel": "Er is geen ander model klaar. Voeg eerst een abonnement of API-sleutel toe.",
-            "change": "Wijzigen"
+            "change": "Wijzigen",
+            "noAiPick": "Coworkers zonder eigen model kunnen niet draaien. Kies een ander model zodat ze doorgaan.",
+            "noAiAdd": "Coworkers zonder eigen model kunnen niet draaien. Voeg een abonnement of API-sleutel toe zodat ze doorgaan."
         },
         "routes": {
             "auto": "Slimme routering",

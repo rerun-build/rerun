@@ -408,7 +408,8 @@
             },
             "billing": {
                 "label": "Billing",
-                "description": "Plan, credit and invoices."
+                "description": "Plan, credit and invoices.",
+                "descriptionNoCredits": "Plan and invoices."
             },
             "usage": {
                 "label": "Usage",

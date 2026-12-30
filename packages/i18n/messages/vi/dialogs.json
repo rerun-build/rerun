@@ -568,7 +568,8 @@
                 "member_removed": "Xảy ra khi một thành viên rời đi hoặc bị xóa.",
                 "machine_alert": "Xảy ra khi ổ đĩa của máy đầy quá 80 % hoặc 95 %.",
                 "machine_recovered": "Xảy ra khi ổ đĩa của máy xuống lại dưới ngưỡng cảnh báo.",
-                "member_roleChanged": "Xảy ra khi một thành viên được gán vai trò khác."
+                "member_roleChanged": "Xảy ra khi một thành viên được gán vai trò khác.",
+                "run_skipped_no_credits": "Xảy ra khi một lượt chạy theo lịch không bắt đầu vì workspace không có AI nào để chạy hoặc đã vượt giới hạn gói đăng ký."
             }
         }
     },
@@ -851,7 +852,8 @@
             "unplug": {
                 "label": "Ngắt bất cứ lúc nào",
                 "descriptionCloud": "Ngắt kết nối bằng một cú nhấp và coworker của bạn sẽ chuyển về dùng credit {brand}.",
-                "descriptionSelfHosted": "Ngắt kết nối bằng một cú nhấp và coworker của bạn sẽ chuyển về dùng OpenRouter key của bạn."
+                "descriptionSelfHosted": "Ngắt kết nối bằng một cú nhấp và coworker của bạn sẽ chuyển về dùng OpenRouter key của bạn.",
+                "descriptionNoCredits": "Ngắt kết nối bằng một cú nhấp, ngay tại đó."
             }
         },
         "board": {
@@ -866,7 +868,8 @@
         "nudge": {
             "title": "Cho coworker của bạn dùng AI của chính bạn",
             "description": "Kết nối gói AI bạn đã trả phí: coworker dùng các mô hình mạnh hơn và không tiêu credit {brand} của bạn nữa.",
-            "later": "Để sau"
+            "later": "Để sau",
+            "descriptionNoCredits": "Kết nối gói AI bạn đã trả phí: coworker chạy trên gói đó."
         }
     },
     "boxPicker": {

@@ -109,7 +109,9 @@
                 "coworkersStop": "{count, plural, one {Bu coworker, ona başka bir model verene kadar durur:} other {Bu coworker'lar, onlara başka bir model verene kadar durur:}}",
                 "cta": "{region, select, eu {Avrupa'ya geç} other {ABD'ye geç}}"
             },
-            "coworkerModel": "{name} ({model})"
+            "coworkerModel": "{name} ({model})",
+            "titleNoCredits": "{brand} modelleri",
+            "hintNoCredits": "Bu modellerdeki yapay zekâ çağrıları yalnızca bu bölgedeki sağlayıcılardan geçer."
         },
         "region": {
             "title": "Bölge",

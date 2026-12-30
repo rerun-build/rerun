@@ -198,6 +198,10 @@
                 "description": "A run that fails, an approval that waits: they are set per workspace.",
                 "row": "Workspace notifications",
                 "rowHint": "In the workspace's settings"
+            },
+            "billingNoCredits": {
+                "description": "Trial end, invoices, and when an AI account stops a coworker.",
+                "off": "Off: you will no longer hear when a coworker stops."
             }
         },
         "saveFailed": "Could not save your notification settings",

@@ -28,6 +28,7 @@ import { stripVoiceMarker } from '@/lib/voice/marker'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMany, selectMaybeSingle, selectMaybeSingleWithJoins } from '@/supabase/supabase-helpers'
 import { ensureForemanAgentRow } from './agent-row'
+import { pendingRequestIn } from '@/app/api/_services/pending-request.service'
 import { readMembersNotificationPrefs } from '@/app/api/_services/notification-prefs.service'
 
 // A conversation with the Chief of Staff is a `sessions` row of its agent row, owned by the member who
@@ -242,8 +243,17 @@ export async function readForemanEngineMessages(ctx: WorkspaceContext, sessionId
 
 // What a conversation of the Chief of Staff waits on, read the way a coworker's is: null when it has no transcript yet.
 export async function readForemanPendingRequest(ctx: WorkspaceContext, sessionId: string): Promise<PendingRequestPeek | null> {
-    const messages = await readForemanEngineMessages(ctx, sessionId)
-    return messages.length ? pendingRequestPeek(messages) : null
+    const session = await engineSessionOf(ctx, sessionId)
+    if (!session?.engineSessionId) return null
+    const engineSessionId = session.engineSessionId
+    const conn = await getWorkspaceConnection(ctx.workspace.id)
+    const messages = await readEngineTranscript(conn, engineSessionId)
+    if (!messages.length) return null
+    // Proposals that cannot be read may still wait: the row is then left as it is.
+    const proposalWaits = () => listSkillProposals(conn, FOREMAN_AGENT_ID, engineSessionId).then(proposals => openSkillProposal(proposals) !== null).catch(() => true)
+    const { peek, settled } = await pendingRequestIn({ workspaceId: ctx.workspace.id, sessionId, messages, proposalWaits })
+    if (settled) await copyToShippedForemanRow(sessionId)
+    return peek
 }
 
 // Stop covers the whole conversation, not just the run this tab happens to be streaming: after a

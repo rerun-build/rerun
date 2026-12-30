@@ -109,7 +109,9 @@
                 "coworkersStop": "{count, plural, other {以下同事將停止運作，直到您為其指定其他模型：}}",
                 "cta": "{region, select, eu {切換到歐洲} other {切換到美國}}"
             },
-            "coworkerModel": "{name} ({model})"
+            "coworkerModel": "{name} ({model})",
+            "titleNoCredits": "{brand} 模型",
+            "hintNoCredits": "這些模型的 AI 呼叫只會經過此地區的供應商。"
         },
         "region": {
             "title": "區域",

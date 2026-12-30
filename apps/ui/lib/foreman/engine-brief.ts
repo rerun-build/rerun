@@ -256,5 +256,5 @@ export function foremanEngineBrief(state: ForemanState, options: ForemanBriefOpt
     const brand = brandOf(state)
     const allowed = options.allowed ?? FULL_ACCESS
     const tools = [...hubToolDefs(options).filter(def => toolAllowed(allowed, def.name) && drawnOn(def.name, options.surface) && installStillOwed(def.name, state)).map(def => forAChat(def, !!options.vault && !!options.variableMove)).map(def => spec(def, 'hub', brand)), ...FOREMAN_CLIENT_TOOL_DEFS.filter(def => intentSent(def.name, state, options)).map(def => spec(def, 'intent', brand))]
-    return { instructions: foremanEngineInstructions(state, options), tools, toolsOnDemand: toolsOnDemand(tools, state) }
+    return { instructions: foremanEngineInstructions(state, { ...options, credits: allowed.credits }), tools, toolsOnDemand: toolsOnDemand(tools, state) }
 }

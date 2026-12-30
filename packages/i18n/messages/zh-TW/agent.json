@@ -470,6 +470,10 @@
                 "label": "索取憑證",
                 "blurb": "暫停以安全輸入金鑰",
                 "help": "讓同事暫停，透過遮罩表單向您索取 API 金鑰或權杖。此值會儲存為同事變數，絕不會進入對話。"
+            },
+            "aiProvidersNoCredits": {
+                "blurb": "使用中的模型與配額",
+                "help": "讓同事查看自己使用的 AI 提供者和模型、工作區連結的其他提供者，以及 Claude、Codex 或 OpenCode 訂閱的剩餘額度。它無法變更任何內容。"
             }
         },
         "paidDataAlwaysAllow": {

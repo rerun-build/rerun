@@ -40,5 +40,11 @@
             "title": "{brand} is niet beschikbaar",
             "body": "Kom later terug."
         }
+    },
+    "noAi": {
+        "title": "Geen AI beschikbaar",
+        "contact": "Vraag {manager} je coworkers te herstarten.",
+        "ownPlan": "Werk met je {plan}-abonnement, al gekoppeld, of neem contact op met {manager}.",
+        "ownAi": "Laat je coworkers draaien op je eigen AI of neem contact op met {manager}."
     }
 }

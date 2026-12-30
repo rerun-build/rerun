@@ -568,7 +568,8 @@
                 "member_removed": "Tritt ein, wenn ein Mitglied austritt oder entfernt wird.",
                 "machine_alert": "Tritt ein, wenn die Festplatte der Maschine über 80 % oder 95 % voll ist.",
                 "machine_recovered": "Tritt ein, wenn die Festplatte der Maschine wieder unter ihrer Warnschwelle liegt.",
-                "member_roleChanged": "Tritt auf, wenn ein Mitglied eine andere Rolle erhält."
+                "member_roleChanged": "Tritt auf, wenn ein Mitglied eine andere Rolle erhält.",
+                "run_skipped_no_credits": "Tritt auf, wenn eine geplante Ausführung nicht startet, weil der Workspace keine KI zur Verfügung hat oder über seinem Abo-Limit liegt."
             }
         }
     },
@@ -851,7 +852,8 @@
             "unplug": {
                 "label": "Jederzeit trennbar",
                 "descriptionCloud": "Mit einem Klick trennen, und deine Coworker nutzen wieder das {brand}-Guthaben.",
-                "descriptionSelfHosted": "Mit einem Klick trennen, und deine Coworker nutzen wieder deinen OpenRouter-Schlüssel."
+                "descriptionSelfHosted": "Mit einem Klick trennen, und deine Coworker nutzen wieder deinen OpenRouter-Schlüssel.",
+                "descriptionNoCredits": "Trenne die Verbindung mit einem Klick, an derselben Stelle."
             }
         },
         "board": {
@@ -866,7 +868,8 @@
         "nudge": {
             "title": "Gib deinen Coworkern deine eigene KI",
             "description": "Verbinde den KI-Tarif, den du schon bezahlst: Deine Coworker nutzen stärkere Modelle und verbrauchen kein {brand}-Guthaben mehr.",
-            "later": "Später"
+            "later": "Später",
+            "descriptionNoCredits": "Verbinde den KI-Tarif, den du schon bezahlst: Deine Coworker laufen darüber."
         }
     },
     "boxPicker": {

@@ -443,7 +443,8 @@
             "budget": "Je {brand}-tegoed is op, dus {name} kon niet antwoorden.",
             "planLimit": "Het abonnement van dit model heeft zijn gebruikslimiet bereikt. Kies een ander model en vraag het opnieuw.",
             "sessionNotFound": "Dit gesprek bestaat niet meer. Open het opnieuw om tussendoor iets te vragen.",
-            "failed": "{name} kon niet antwoorden. Probeer het opnieuw."
+            "failed": "{name} kon niet antwoorden. Probeer het opnieuw.",
+            "noAi": "Er is nu geen AI beschikbaar, dus {name} kon niet antwoorden."
         }
     },
     "quote": {

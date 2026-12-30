@@ -19,6 +19,7 @@ export function VaultCreditBillingGroup({ price }: { price: VaultUsagePrice }) {
     const credit = useRerunCredit()
     const openBilling = useBillingStore(s => s.openBilling)
     const usedUp = !!credit.paused || !!credit.none || credit.usedMicros >= credit.budgetMicros
+    if (credit.closed) return null
 
     return (
         <Appear preset="rise">

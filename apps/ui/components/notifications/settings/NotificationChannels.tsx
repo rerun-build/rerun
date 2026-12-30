@@ -4,6 +4,7 @@ import { useBrand } from '@/components/brand/BrandProvider'
 import { Button } from '@/components/ui/button'
 import { PanelList, PanelSection } from '@/components/ui/panel-list'
 import { PanelRow, PanelToggle } from '@/components/ui/panel-row'
+import { useWorkspaceFeature } from '@/components/workspace/workspace-features'
 import { Bell, ChevronRightIcon, CreditCard, MailIcon, Package, Play, Volume2, type LucideIcon } from '@/lib/icons'
 import { playNotificationSound } from '@/lib/notifications/browser'
 import { EMAIL_CATEGORIES, type EmailCategory, type NotificationPrefs } from '@/lib/notifications/prefs'
@@ -51,6 +52,8 @@ const CATEGORY_ICONS: Record<EmailCategory, LucideIcon> = {
 
 export function AccountEmails({ email, categories, onChange }: { email: string | null; categories: NotificationPrefs['categories']; onChange: (category: EmailCategory, value: boolean) => void }) {
     const t = useTranslations('notifications.settings.accountEmails')
+    const credits = useWorkspaceFeature('credits')
+    const billing = credits ? 'billing' : 'billingNoCredits'
     // Rerun's news and its billing notices: neither is sent about a workspace an organization runs.
     if (isWhiteLabel(useBrand())) return null
     return (
@@ -65,7 +68,7 @@ export function AccountEmails({ email, categories, onChange }: { email: string |
                             title={t(`${category}.label`)}
                             description={
                                 <motion.span key={String(off)} {...MOTION.fade} className={cn('block', off && 'text-warning')}>
-                                    {off ? t('billing.off') : t(`${category}.description`)}
+                                    {off ? t(`${billing}.off`) : t(`${category === 'billing' ? billing : category}.description`)}
                                 </motion.span>
                             }
                             checked={categories[category]}

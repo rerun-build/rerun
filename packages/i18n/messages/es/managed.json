@@ -40,5 +40,11 @@
             "title": "{brand} no está disponible",
             "body": "Vuelve más tarde."
         }
+    },
+    "noAi": {
+        "title": "No hay IA disponible",
+        "contact": "Contacta a {manager} para que tus coworkers vuelvan a funcionar.",
+        "ownPlan": "Usa tu plan {plan}, ya conectado, o contacta a {manager}.",
+        "ownAi": "Ejecuta tus coworkers con tu propia IA o contacta a {manager}."
     }
 }

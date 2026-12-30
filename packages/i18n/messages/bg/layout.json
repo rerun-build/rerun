@@ -339,7 +339,8 @@
             },
             "billing": {
                 "label": "Таксуване",
-                "description": "План, кредит и фактури."
+                "description": "План, кредит и фактури.",
+                "descriptionNoCredits": "План и фактури."
             },
             "usage": {
                 "label": "Използване",

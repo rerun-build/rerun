@@ -568,7 +568,8 @@
                 "member_removed": "Treedt op wanneer een lid vertrekt of wordt verwijderd.",
                 "machine_alert": "Treedt op wanneer de schijf van de machine voller raakt dan 80 % of 95 %.",
                 "machine_recovered": "Treedt op wanneer de schijf van de machine weer onder de waarschuwingsgrens zit.",
-                "member_roleChanged": "Gebeurt wanneer een lid een andere rol krijgt."
+                "member_roleChanged": "Gebeurt wanneer een lid een andere rol krijgt.",
+                "run_skipped_no_credits": "Treedt op wanneer een geplande run niet start omdat de workspace geen AI beschikbaar heeft of over de abonnementslimiet zit."
             }
         }
     },
@@ -851,7 +852,8 @@
             "unplug": {
                 "label": "Ontkoppel wanneer je wilt",
                 "descriptionCloud": "Ontkoppel met één klik en je coworkers vallen terug op {brand}-credits.",
-                "descriptionSelfHosted": "Ontkoppel met één klik en je coworkers vallen terug op je OpenRouter-sleutel."
+                "descriptionSelfHosted": "Ontkoppel met één klik en je coworkers vallen terug op je OpenRouter-sleutel.",
+                "descriptionNoCredits": "Ontkoppel met één klik, op dezelfde plek."
             }
         },
         "board": {
@@ -866,7 +868,8 @@
         "nudge": {
             "title": "Geef je coworkers je eigen AI",
             "description": "Koppel het AI-abonnement waarvoor je al betaalt: je coworkers gebruiken sterkere modellen en verbruiken je {brand}-credits niet meer.",
-            "later": "Later"
+            "later": "Later",
+            "descriptionNoCredits": "Koppel het AI-abonnement waarvoor je al betaalt: je coworkers draaien erop."
         }
     },
     "boxPicker": {

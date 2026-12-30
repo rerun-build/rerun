@@ -303,7 +303,9 @@
             "usedUpNextMonthAdd": "Creditele {brand} sunt epuizate până revin luna viitoare, deci coworkerii fără model propriu sunt în pauză. Adăugați un plan sau o cheie API ca să continue.",
             "stopped": "Coworkerii fără model propriu sunt opriți. Reparați {source} sau alegeți alt model.",
             "noOtherModel": "Niciun alt model nu este pregătit. Adăugați mai întâi un plan sau o cheie API.",
-            "change": "Schimbați"
+            "change": "Schimbați",
+            "noAiPick": "Coworkerii fără model propriu nu pot rula. Alegeți alt model ca să continue.",
+            "noAiAdd": "Coworkerii fără model propriu nu pot rula. Adăugați un plan sau o cheie API ca să continue."
         },
         "routes": {
             "auto": "Rutare inteligentă",

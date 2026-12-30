@@ -79,7 +79,7 @@ export function CoworkerBackups({ connections, workspace, own, main, credit, onC
                     )
                 })}
                 {chain.length === 0 && <li className="ms-[13px] border-s border-dashed border-muted-foreground/40 ps-5 pb-3 text-xs text-muted-foreground">{t('path.noBackup')}</li>}
-                {workspace.rerunCreditLastResort && <PathStep provider="rerun" title={t('path.credit', { brand: brandName })} description={t('path.creditNote')} muted last />}
+                {workspace.rerunCreditLastResort && !credit.closed && <PathStep provider="rerun" title={t('path.credit', { brand: brandName })} description={t('path.creditNote')} muted last />}
             </ol>
             <div className="flex flex-wrap items-center gap-2">
                 {follows ? (

@@ -23,7 +23,7 @@ export async function foremanTurnParams(ctx: WorkspaceContext, state: ForemanSta
     return {
         ...turn,
         ...(allowed.modelPicker ? { connectionId, model, effort } : {}),
-        foreman: { ...foremanEngineBrief(state, { greeting, typed, allowed, planCard: allowed.aiProviders && drawsPlanCard(state.client, turn.source), surface: foremanTurnSurface(state, turn.source), vault: await supportsForemanVault(target.conn), brainSkills: await supportsBrainSkillAudience(target.conn), serviceTarget: await supportsServiceTarget(target.conn), toolRules: await supportsForemanToolRules(target.conn), variableMove: await supportsVaultFromAgentKeys(target.conn) }), hubToken },
+        foreman: { ...foremanEngineBrief(state, { greeting, typed, allowed, planCard: allowed.aiProviders && allowed.credits && drawsPlanCard(state.client, turn.source), surface: foremanTurnSurface(state, turn.source), vault: await supportsForemanVault(target.conn), brainSkills: await supportsBrainSkillAudience(target.conn), serviceTarget: await supportsServiceTarget(target.conn), toolRules: await supportsForemanToolRules(target.conn), variableMove: await supportsVaultFromAgentKeys(target.conn) }), hubToken },
         ...person,
     }
 }

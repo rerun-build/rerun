@@ -20,6 +20,7 @@ import { foremanPhase, type ForemanAnswers, type ForemanState } from './phase'
 import { isManagedWorkspace } from '@/lib/workspace/managed'
 import { sitsInABox } from '@/lib/agents/in-box'
 import { rerunCreditOf } from '@/lib/engine/ai-sources'
+import { workspaceFeaturesOf } from '@/lib/workspace/features.server'
 import { subscriptionRelaunchDue } from './subscription-offer'
 
 // The reads behind a phase: the profile the foreman keeps on the workspace, and the two tables the
@@ -74,7 +75,7 @@ export async function loadForemanState(ctx: WorkspaceContext, shownLanguage: str
     const items = phase === 'companion' && !reach ? await readGettingStartedItems(ctx.supabase, ctx.workspace.id).catch(() => null) : null
     const gettingStarted = items && !items.has('dismissed') ? progressOf(items, null, { sold: !managed }) : null
     // Read for an admin only, like the checklist: `items` says whether a plan of their own is plugged in.
-    const subscriptionRelaunch = !!items && subscriptionRelaunchDue(foreman.subscriptionOffer, items.has('ai_provider'), rerunCreditOf(ctx.workspace))
+    const subscriptionRelaunch = !!items && subscriptionRelaunchDue(foreman.subscriptionOffer, items.has('ai_provider'), rerunCreditOf(ctx.workspace, { closed: !(await workspaceFeaturesOf(ctx.workspace.id)).credits }))
 
     return {
         gettingStarted,

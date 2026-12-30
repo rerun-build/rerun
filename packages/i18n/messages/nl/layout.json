@@ -339,7 +339,8 @@
             },
             "billing": {
                 "label": "Facturatie",
-                "description": "Abonnement, tegoed en facturen."
+                "description": "Abonnement, tegoed en facturen.",
+                "descriptionNoCredits": "Abonnement en facturen."
             },
             "usage": {
                 "label": "Gebruik",

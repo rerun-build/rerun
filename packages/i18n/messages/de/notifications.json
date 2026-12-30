@@ -167,6 +167,10 @@
                 "description": "Eine fehlgeschlagene Ausführung, eine wartende Freigabe: Das stellst du pro Workspace ein.",
                 "row": "Workspace-Benachrichtigungen",
                 "rowHint": "In den Einstellungen des Workspace"
+            },
+            "billingNoCredits": {
+                "description": "Testende, Rechnungen und wenn ein KI-Konto einen Coworker stoppt.",
+                "off": "Aus: Du erfährst nicht mehr, wenn ein Coworker stoppt."
             }
         },
         "saveFailed": "Benachrichtigungen konnten nicht gespeichert werden",

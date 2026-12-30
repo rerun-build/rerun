@@ -12,8 +12,8 @@ import { ApiError } from '@/lib/api-error'
 import { getBrand } from '@/lib/brand/server'
 import { AppError, refusal } from '@/lib/i18n/action-error'
 import { getAgent as engineGetAgent, listConnections, patchAgent as enginePatchAgent, supportsModelRoutes } from '@/lib/engine/client'
-import { brandConnections, creditGatesModels, creditWindowView, planWindowView, rerunCreditOf } from '@/lib/engine/ai-sources'
-import { assertModelOffered, runsOnOrganizationKey, withOrganizationCatalog } from '@/ee/services/organization-workspace-models.service'
+import { brandConnections, creditGatesModels, creditWindowView, isRerunClosed, planWindowView } from '@/lib/engine/ai-sources'
+import { assertModelOffered, withOrganizationCatalog, workspaceCreditOf } from '@/ee/services/organization-workspace-models.service'
 import { boxDefaultPick, connectionGroups } from '@/lib/engine/model-groups'
 import type { EngineAgentConfigPatch, EngineAgentDetail, EngineConnection } from '@/lib/engine/types'
 import { recipientLocale } from '@/lib/i18n/recipient-locale'
@@ -48,10 +48,10 @@ export async function readAgentModels(ctx: WorkspaceContext, agentId: string): P
         coworkerSpaceId(ctx.workspace.id, engineAgentId),
     ])
     const groups = connectionGroups(brandConnections(list, brand).connections, t, brand.name)
-    const credit = rerunCreditOf(ctx.workspace, { modelsOnOrganizationKey: await runsOnOrganizationKey(ctx.workspace) })
+    const credit = await workspaceCreditOf(ctx.workspace)
     const creditWindow = creditWindowView(credit, t, locale)
     return {
-        groups: groups.map(group => ({
+        groups: groups.filter(group => !isRerunClosed(group.connectionId, credit)).map(group => ({
             connectionId: group.connectionId,
             label: group.label,
             provider: group.provider,
@@ -63,7 +63,7 @@ export async function readAgentModels(ctx: WorkspaceContext, agentId: string): P
         pinned: pinnedOf(detail.config.connectionId, detail.config.model, detail.config.effort),
         resolved: choiceOf(detail.resolvedConnectionId, detail.resolvedModel),
         boxDefault: boxDefaultPick(list.default, groups),
-        backups: { own: detail.config.backups !== null, chain: detail.config.backups ?? list.backups.backups, rerunCredit: list.backups.rerunCreditLastResort },
+        backups: { own: detail.config.backups !== null, chain: detail.config.backups ?? list.backups.backups, rerunCredit: list.backups.rerunCreditLastResort && !credit.closed },
         pinnedToTop,
         // Its own routes when it has them, else its Box's, else the workspace's; the workspace's switch decides.
         smartRouting: { on: detail.config.smartRouting === true, available: list.routes.enabled && routableRoutes(routesFor(detail.config.routes, spaceId, list.spaceRoutes, list.routes.routes)).length > 0 },

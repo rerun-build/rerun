@@ -443,7 +443,8 @@
             "budget": "Credit {brand} của bạn đã hết nên {name} không thể trả lời.",
             "planLimit": "Gói của model này đã đạt giới hạn sử dụng. Hãy chọn model khác và hỏi lại.",
             "sessionNotFound": "Cuộc trò chuyện này không còn nữa. Hãy mở lại để hỏi riêng.",
-            "failed": "{name} không thể trả lời. Hãy thử lại."
+            "failed": "{name} không thể trả lời. Hãy thử lại.",
+            "noAi": "Hiện không có AI nào để chạy, nên {name} không thể trả lời."
         }
     },
     "quote": {

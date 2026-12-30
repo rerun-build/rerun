@@ -470,6 +470,10 @@
                 "label": "Pedir una credencial",
                 "blurb": "Esperar una clave, introducida de forma segura",
                 "help": "Permite al coworker pausar y pedirte una clave API o un token en un campo oculto. El valor se guarda como variable del coworker y nunca entra en la conversación."
+            },
+            "aiProvidersNoCredits": {
+                "blurb": "Modelo en uso y cuotas",
+                "help": "Permite al coworker saber con qué proveedor de IA y qué modelo funciona, qué otros proveedores están conectados al workspace y cuánto queda en una suscripción de Claude, Codex u OpenCode. No puede cambiar nada."
             }
         },
         "paidDataAlwaysAllow": {

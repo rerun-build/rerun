@@ -339,7 +339,8 @@
             },
             "billing": {
                 "label": "Cobrança",
-                "description": "Plano, crédito e faturas."
+                "description": "Plano, crédito e faturas.",
+                "descriptionNoCredits": "Plano e faturas."
             },
             "usage": {
                 "label": "Consumo",

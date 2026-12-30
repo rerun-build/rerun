@@ -303,7 +303,9 @@
             "usedUpNextMonthAdd": "Les crédits {brand} sont épuisés jusqu’au mois prochain, donc les coworkers sans modèle propre sont en pause. Ajoutez un forfait ou une clé API pour les relancer.",
             "stopped": "Les coworkers sans modèle propre sont arrêtés. Réparez {source} ou choisissez un autre modèle.",
             "noOtherModel": "Aucun autre modèle n’est prêt. Ajoutez d’abord un forfait ou une clé API.",
-            "change": "Changer"
+            "change": "Changer",
+            "noAiPick": "Les coworkers sans modèle propre ne peuvent pas tourner. Choisissez un autre modèle pour qu'ils continuent.",
+            "noAiAdd": "Les coworkers sans modèle propre ne peuvent pas tourner. Ajoutez un abonnement ou une clé API pour qu'ils continuent."
         },
         "routes": {
             "auto": "Routage intelligent",

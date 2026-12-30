@@ -2,6 +2,7 @@
 
 import { ThreadDividerLine } from '@/components/chat/ThreadDividerLine'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
+import { useChatErrorCopy } from '@/hooks/useChatErrorCopy'
 import { CalendarClockIcon, ChevronDownIcon, TriangleAlertIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 import { friendlyError, type RoutineRunLine } from '@rerun/contracts'
@@ -49,7 +50,7 @@ function QuietRunsDivider({ runs, next }: { runs: string[]; next: string | null 
 
 function FailedRunDivider({ at, next, error }: { at: string; next: string | null; error: string | null }) {
     const t = useTranslations('chat.routineRuns')
-    const tErrors = useTranslations('chatErrors')
+    const tErrors = useChatErrorCopy()
     const locale = useLocale()
     const time = messageTime(at, locale)
     return (
