@@ -30,6 +30,7 @@ const REASON_FAILURES: Partial<Record<ErrorCode, { status: number; code: Organiz
     organizationWorkspaceLimit: { status: 409, code: 'workspace_limit_reached' },
     organizationSuspended: { status: 403, code: 'organization_suspended' },
     organizationOwnerOnly: { status: 403, code: 'forbidden' },
+    organizationSeatsBusy: { status: 409, code: 'conflict' },
     externalIdTaken: { status: 409, code: 'conflict' },
     userNotMember: { status: 404, code: 'not_found' },
     roleNotFound: { status: 404, code: 'not_found' },

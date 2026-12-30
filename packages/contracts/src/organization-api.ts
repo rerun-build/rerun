@@ -10,6 +10,7 @@ import { workspaceSettingsInputSchema, workspaceSettingsSchema } from './workspa
 
 import { captureOrganizationTemplateSchema, confirmation, createOrganizationTemplateSchema, creditChangeSchema, creditMovementSchema, emailSchema, imageUploadSchema, installedOrganizationTemplatesSchema, installOrganizationTemplatesSchema, operation, organizationTemplateSchema, organizationUsageSchema, organizationViewSchema, organizationWebhookSchema, pageQuery, teamInvitationSchema, teamMemberSchema, teamRoleSchema, toolArgumentsSchema, toolResultSchema, updateOrganizationBrandSchema, updateOrganizationTemplateSchema, templatePath, workspacePath, workspaceToolSchema, workspaceUsageSchema } from './organization-api-schemas.js'
 import { aiConnectionOperations } from './organization-ai-connections.js'
+import { billingOperations } from './organization-api-billing.js'
 import { domainOperations } from './organization-api-domains.js'
 import { workspaceOperations } from './organization-api-workspaces.js'
 import { roleOperations } from './organization-api-roles.js'
@@ -101,6 +102,7 @@ export const organizationApi = {
         body: updateOrganizationBrandSchema,
         response: organizationViewSchema,
     }),
+    ...billingOperations,
     ...domainOperations,
 
     listCoworkerImages: operation({

@@ -1,9 +1,10 @@
 import { z } from 'zod'
 
+import { operation } from './organization-api-schemas.js'
 import { AUTO_TOP_UP_MAX_BATCH, AUTO_TOP_UP_MAX_THRESHOLD, WHITE_LABEL_SELF_SERVE_MAX } from './white-label-pricing.js'
 
-// What the organization pays Rerun: how many client workspaces,
-// at what price, and the rule that buys more of them by itself.
+// The operations of the organization API on what the organization pays Rerun: how many client workspaces,
+// at what price, and the rule that buys more of them by itself. Assembled into `organizationApi`.
 
 export const autoTopUpRuleSchema = z.object({
     threshold: z.number().int().min(0).max(AUTO_TOP_UP_MAX_THRESHOLD).describe('Buys as soon as no more than this many workspaces are left.'),
@@ -31,3 +32,58 @@ const organizationBillingSchema = z.object({
     maxWorkspaces: z.number().int().describe('The most you can buy without talking to Rerun\'s team.'),
 })
 export type OrganizationBillingView = z.infer<typeof organizationBillingSchema>
+
+const paidWorkspacesQuoteSchema = z.object({
+    workspaces: z.number().int(),
+    change: z.enum(['up', 'down', 'same']),
+    dueNowCents: cents.describe('Charged to your card if you set this count now, prorated and tax included, in US cents. 0 for a lower count.'),
+    monthlyCents: cents.describe('What you would pay a month, Pro apps and larger machines included, in US cents before tax.'),
+    startsAt: z.string().nullable().describe('When a lower count starts. Null when the change is immediate.'),
+})
+
+const chargedBillingSchema = z.object({
+    chargedCents: cents.describe('What your card was charged by this call, in US cents.'),
+    billing: organizationBillingSchema,
+})
+
+const paidWorkspaces = z.number().int().min(1).max(1000).describe(`The total number of client workspaces to pay for, from your active ones up to ${WHITE_LABEL_SELF_SERVE_MAX}, not how many to add.`)
+
+export const billingOperations = {
+    getBilling: operation({
+        method: 'GET',
+        path: '/organization/billing',
+        access: 'read',
+        ownerOnly: true,
+        description: 'Read what the organization pays for: its paid client workspaces and how many are used, the lower count that is scheduled, the monthly price, the end of the month paid and the auto top-up. Owner keys only.',
+        response: organizationBillingSchema,
+    }),
+    quotePaidWorkspaces: operation({
+        method: 'GET',
+        path: '/organization/billing/quote',
+        access: 'read',
+        ownerOnly: true,
+        description: 'Read what another number of paid client workspaces costs, without changing anything: what your card would be charged now and the new monthly price. Owner keys only.',
+        query: z.object({ workspaces: z.coerce.number().pipe(paidWorkspaces) }),
+        response: paidWorkspacesQuoteSchema,
+    }),
+    setPaidWorkspaces: operation({
+        method: 'PUT',
+        path: '/organization/billing/workspaces',
+        access: 'write',
+        ownerOnly: true,
+        description:
+            'Set how many client workspaces you pay for, as a total. More of them charge your card at once, prorated; fewer start once the month you paid is over; the number you pay for today cancels a lower one that is scheduled. Sending the same total again charges nothing. Read quotePaidWorkspaces first to know the amount. Refused with `refused` and the reason `organizationTrialRunning` during the free trial (an owner pays in Billing first), `chargeRefused` when the card declines, `organizationSeatsConfirm` when the bank wants a confirmation (buy them in Billing), `organizationSeatsAboveMax` past the maximum, `organizationSeatsBelowActive` under your active workspaces. Owner keys only.',
+        body: z.object({ workspaces: paidWorkspaces }),
+        response: chargedBillingSchema,
+    }),
+    setAutoTopUp: operation({
+        method: 'PATCH',
+        path: '/organization/billing/auto-top-up',
+        access: 'write',
+        ownerOnly: true,
+        description:
+            'Turn the auto top-up on or off, or change it: when no more than `threshold` workspaces are left, it buys `batch` more on your card, never past `max` in total. A field left out keeps its value. Turned on with too few workspaces left, it buys the first batch at once and `chargedCents` says for how much. When your card is refused, it pauses until you turn it on again. Refused during the free trial, with the reason `organizationTrialRunning`. Owner keys only.',
+        body: autoTopUpRuleSchema.partial().extend({ enabled: z.boolean() }),
+        response: chargedBillingSchema,
+    }),
+}

@@ -24,6 +24,7 @@ const TAG_OF_ROOT = { usage: 'credit', regions: 'workspaces' }
 
 const TAGS = [
     { name: 'organization', label: 'Organization', description: 'The organization itself: its brand, its status, the workspaces it holds against the quantity paid for.' },
+    { name: 'billing', label: 'Billing', description: 'The client workspaces the organization pays for: read them, price another number, change it, and buy more automatically.' },
     { name: 'domains', label: 'Domains', description: 'The domains the app and the published pages answer on, and the domains the emails leave from and the coworkers\' addresses live on, with the DNS records to publish.' },
     { name: 'workspaces', label: 'Workspaces', description: 'One workspace per client: create, read, rename, archive, restore and delete them, and the regions their machines run in.' },
     { name: 'access', label: 'Access', description: 'What the clients of your workspaces may do: the defaults of the organization and the settings of each workspace.' },
@@ -43,6 +44,7 @@ const TAGS = [
 function tagOf(route) {
     const [first, second, third] = route.split('/').filter(Boolean)
     if (first === 'organization' && (second === 'domains' || second === 'email-domains')) return 'domains'
+    if (first === 'organization' && second === 'billing') return 'billing'
     if (first !== 'workspaces') return TAG_OF_ROOT[first] ?? first
     if (third === undefined || third === 'archive' || third === 'restore' || third === 'resize') return 'workspaces'
     if (third === 'invitations') return 'members'

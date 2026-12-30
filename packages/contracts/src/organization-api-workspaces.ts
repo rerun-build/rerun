@@ -27,7 +27,7 @@ export const workspaceOperations = {
         path: '/workspaces',
         access: 'write',
         description:
-            'Create a workspace for a client, with its members, and optionally its Boxes and coworkers. Refused with `workspace_limit_reached` past the quantity paid for: an owner adds workspaces in Billing. With `region`, its machine is only ever taken in that region (listRegions); a region with no machine free is refused (`refused`, reason `regionUnavailable`). With `externalId`, calling again answers the workspace already made (`replayed: true`). Members are invited at once; Boxes and coworkers are created in the background once the machine is up: read `setup` with getWorkspace, or listen to `workspace.ready`.',
+            'Create a workspace for a client, with its members, and optionally its Boxes and coworkers. Refused with `workspace_limit_reached` past the quantity paid for: an owner adds workspaces with setPaidWorkspaces or in Billing, or turns the auto top-up on (setAutoTopUp) so it never happens. With `region`, its machine is only ever taken in that region (listRegions); a region with no machine free is refused (`refused`, reason `regionUnavailable`). With `externalId`, calling again answers the workspace already made (`replayed: true`). Members are invited at once; Boxes and coworkers are created in the background once the machine is up: read `setup` with getWorkspace, or listen to `workspace.ready`.',
         body: createOrganizationWorkspaceSchema,
         response: createdOrganizationWorkspaceSchema,
         status: 201,

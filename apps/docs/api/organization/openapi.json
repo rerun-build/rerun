@@ -2062,6 +2062,815 @@
                 }
             }
         },
+        "/organization/billing": {
+            "get": {
+                "description": "Read what the organization pays for: its paid client workspaces and how many are used, the lower count that is scheduled, the monthly price, the end of the month paid and the auto top-up. Owner keys only.",
+                "operationId": "getBilling",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": false,
+                                    "properties": {
+                                        "activeWorkspaces": {
+                                            "description": "The workspaces running now, each on one paid place. An archived one takes none.",
+                                            "maximum": 9007199254740991,
+                                            "minimum": -9007199254740991,
+                                            "type": "integer"
+                                        },
+                                        "autoTopUp": {
+                                            "anyOf": [
+                                                {
+                                                    "additionalProperties": false,
+                                                    "properties": {
+                                                        "batch": {
+                                                            "description": "How many workspaces one purchase adds. The last one is cut down to `max`.",
+                                                            "maximum": 100,
+                                                            "minimum": 1,
+                                                            "type": "integer"
+                                                        },
+                                                        "enabled": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "max": {
+                                                            "description": "The total it never goes past.",
+                                                            "maximum": 100,
+                                                            "minimum": 1,
+                                                            "type": "integer"
+                                                        },
+                                                        "pausedAt": {
+                                                            "description": "Since when it buys nothing, after your card was refused. Turn it on again to resume it.",
+                                                            "type": [
+                                                                "string",
+                                                                "null"
+                                                            ]
+                                                        },
+                                                        "threshold": {
+                                                            "description": "Buys as soon as no more than this many workspaces are left.",
+                                                            "maximum": 50,
+                                                            "minimum": 0,
+                                                            "type": "integer"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "threshold",
+                                                        "batch",
+                                                        "max",
+                                                        "enabled",
+                                                        "pausedAt"
+                                                    ],
+                                                    "type": "object"
+                                                },
+                                                {
+                                                    "type": "null"
+                                                }
+                                            ]
+                                        },
+                                        "maxWorkspaces": {
+                                            "description": "The most you can buy without talking to Rerun's team.",
+                                            "maximum": 9007199254740991,
+                                            "minimum": -9007199254740991,
+                                            "type": "integer"
+                                        },
+                                        "monthlyCents": {
+                                            "anyOf": [
+                                                {
+                                                    "description": "US cents.",
+                                                    "maximum": 9007199254740991,
+                                                    "minimum": -9007199254740991,
+                                                    "type": "integer"
+                                                },
+                                                {
+                                                    "type": "null"
+                                                }
+                                            ],
+                                            "description": "What you pay a month, Pro apps and larger machines included, in US cents before tax."
+                                        },
+                                        "paidWorkspaces": {
+                                            "description": "The client workspaces you pay for: creating past it answers `workspace_limit_reached`. During the free trial, the count its first invoice bills.",
+                                            "maximum": 9007199254740991,
+                                            "minimum": -9007199254740991,
+                                            "type": "integer"
+                                        },
+                                        "periodEnd": {
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ]
+                                        },
+                                        "scheduled": {
+                                            "anyOf": [
+                                                {
+                                                    "additionalProperties": false,
+                                                    "properties": {
+                                                        "startsAt": {
+                                                            "type": "string"
+                                                        },
+                                                        "workspaces": {
+                                                            "maximum": 9007199254740991,
+                                                            "minimum": -9007199254740991,
+                                                            "type": "integer"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "workspaces",
+                                                        "startsAt"
+                                                    ],
+                                                    "type": "object"
+                                                },
+                                                {
+                                                    "type": "null"
+                                                }
+                                            ],
+                                            "description": "The lower count that starts once the month you paid is over."
+                                        },
+                                        "status": {
+                                            "description": "`manual`: Rerun's team bills you by hand, so nothing of this changes through the API.",
+                                            "enum": [
+                                                "trialing",
+                                                "active",
+                                                "past_due",
+                                                "canceling",
+                                                "ended",
+                                                "manual"
+                                            ],
+                                            "type": "string"
+                                        },
+                                        "trialEndsAt": {
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ]
+                                        },
+                                        "workspaceCents": {
+                                            "anyOf": [
+                                                {
+                                                    "description": "US cents.",
+                                                    "maximum": 9007199254740991,
+                                                    "minimum": -9007199254740991,
+                                                    "type": "integer"
+                                                },
+                                                {
+                                                    "type": "null"
+                                                }
+                                            ],
+                                            "description": "What each workspace costs a month at this count, in US cents before tax."
+                                        }
+                                    },
+                                    "required": [
+                                        "status",
+                                        "paidWorkspaces",
+                                        "activeWorkspaces",
+                                        "scheduled",
+                                        "workspaceCents",
+                                        "monthlyCents",
+                                        "periodEnd",
+                                        "trialEndsAt",
+                                        "autoTopUp",
+                                        "maxWorkspaces"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OrganizationApiError"
+                                }
+                            }
+                        },
+                        "description": "A refusal, see [Errors](/api/organization/overview#errors)."
+                    }
+                },
+                "security": [
+                    {
+                        "organizationKey": [
+                            "read",
+                            "owner"
+                        ]
+                    }
+                ],
+                "summary": "Read what the organization pays for: its paid client workspaces and how many are used, the lower count that is scheduled, the monthly price, the end of the month paid and the auto top-up.",
+                "tags": [
+                    "billing"
+                ],
+                "x-mint": {
+                    "content": "**Key**: Read only, or Read and write, owner only.\n\n**MCP tool**: `get_billing`.",
+                    "metadata": {
+                        "sidebarTitle": "Get billing",
+                        "title": "Get billing"
+                    }
+                }
+            }
+        },
+        "/organization/billing/auto-top-up": {
+            "patch": {
+                "description": "Turn the auto top-up on or off, or change it: when no more than `threshold` workspaces are left, it buys `batch` more on your card, never past `max` in total. A field left out keeps its value. Turned on with too few workspaces left, it buys the first batch at once and `chargedCents` says for how much. When your card is refused, it pauses until you turn it on again. Refused during the free trial, with the reason `organizationTrialRunning`. Owner keys only.",
+                "operationId": "setAutoTopUp",
+                "parameters": [],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "batch": {
+                                        "description": "How many workspaces one purchase adds. The last one is cut down to `max`.",
+                                        "maximum": 100,
+                                        "minimum": 1,
+                                        "type": "integer"
+                                    },
+                                    "enabled": {
+                                        "type": "boolean"
+                                    },
+                                    "max": {
+                                        "description": "The total it never goes past.",
+                                        "maximum": 100,
+                                        "minimum": 1,
+                                        "type": "integer"
+                                    },
+                                    "threshold": {
+                                        "description": "Buys as soon as no more than this many workspaces are left.",
+                                        "maximum": 50,
+                                        "minimum": 0,
+                                        "type": "integer"
+                                    }
+                                },
+                                "required": [
+                                    "enabled"
+                                ],
+                                "type": "object"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": false,
+                                    "properties": {
+                                        "billing": {
+                                            "additionalProperties": false,
+                                            "properties": {
+                                                "activeWorkspaces": {
+                                                    "description": "The workspaces running now, each on one paid place. An archived one takes none.",
+                                                    "maximum": 9007199254740991,
+                                                    "minimum": -9007199254740991,
+                                                    "type": "integer"
+                                                },
+                                                "autoTopUp": {
+                                                    "anyOf": [
+                                                        {
+                                                            "additionalProperties": false,
+                                                            "properties": {
+                                                                "batch": {
+                                                                    "description": "How many workspaces one purchase adds. The last one is cut down to `max`.",
+                                                                    "maximum": 100,
+                                                                    "minimum": 1,
+                                                                    "type": "integer"
+                                                                },
+                                                                "enabled": {
+                                                                    "type": "boolean"
+                                                                },
+                                                                "max": {
+                                                                    "description": "The total it never goes past.",
+                                                                    "maximum": 100,
+                                                                    "minimum": 1,
+                                                                    "type": "integer"
+                                                                },
+                                                                "pausedAt": {
+                                                                    "description": "Since when it buys nothing, after your card was refused. Turn it on again to resume it.",
+                                                                    "type": [
+                                                                        "string",
+                                                                        "null"
+                                                                    ]
+                                                                },
+                                                                "threshold": {
+                                                                    "description": "Buys as soon as no more than this many workspaces are left.",
+                                                                    "maximum": 50,
+                                                                    "minimum": 0,
+                                                                    "type": "integer"
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "threshold",
+                                                                "batch",
+                                                                "max",
+                                                                "enabled",
+                                                                "pausedAt"
+                                                            ],
+                                                            "type": "object"
+                                                        },
+                                                        {
+                                                            "type": "null"
+                                                        }
+                                                    ]
+                                                },
+                                                "maxWorkspaces": {
+                                                    "description": "The most you can buy without talking to Rerun's team.",
+                                                    "maximum": 9007199254740991,
+                                                    "minimum": -9007199254740991,
+                                                    "type": "integer"
+                                                },
+                                                "monthlyCents": {
+                                                    "anyOf": [
+                                                        {
+                                                            "description": "US cents.",
+                                                            "maximum": 9007199254740991,
+                                                            "minimum": -9007199254740991,
+                                                            "type": "integer"
+                                                        },
+                                                        {
+                                                            "type": "null"
+                                                        }
+                                                    ],
+                                                    "description": "What you pay a month, Pro apps and larger machines included, in US cents before tax."
+                                                },
+                                                "paidWorkspaces": {
+                                                    "description": "The client workspaces you pay for: creating past it answers `workspace_limit_reached`. During the free trial, the count its first invoice bills.",
+                                                    "maximum": 9007199254740991,
+                                                    "minimum": -9007199254740991,
+                                                    "type": "integer"
+                                                },
+                                                "periodEnd": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "scheduled": {
+                                                    "anyOf": [
+                                                        {
+                                                            "additionalProperties": false,
+                                                            "properties": {
+                                                                "startsAt": {
+                                                                    "type": "string"
+                                                                },
+                                                                "workspaces": {
+                                                                    "maximum": 9007199254740991,
+                                                                    "minimum": -9007199254740991,
+                                                                    "type": "integer"
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "workspaces",
+                                                                "startsAt"
+                                                            ],
+                                                            "type": "object"
+                                                        },
+                                                        {
+                                                            "type": "null"
+                                                        }
+                                                    ],
+                                                    "description": "The lower count that starts once the month you paid is over."
+                                                },
+                                                "status": {
+                                                    "description": "`manual`: Rerun's team bills you by hand, so nothing of this changes through the API.",
+                                                    "enum": [
+                                                        "trialing",
+                                                        "active",
+                                                        "past_due",
+                                                        "canceling",
+                                                        "ended",
+                                                        "manual"
+                                                    ],
+                                                    "type": "string"
+                                                },
+                                                "trialEndsAt": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "workspaceCents": {
+                                                    "anyOf": [
+                                                        {
+                                                            "description": "US cents.",
+                                                            "maximum": 9007199254740991,
+                                                            "minimum": -9007199254740991,
+                                                            "type": "integer"
+                                                        },
+                                                        {
+                                                            "type": "null"
+                                                        }
+                                                    ],
+                                                    "description": "What each workspace costs a month at this count, in US cents before tax."
+                                                }
+                                            },
+                                            "required": [
+                                                "status",
+                                                "paidWorkspaces",
+                                                "activeWorkspaces",
+                                                "scheduled",
+                                                "workspaceCents",
+                                                "monthlyCents",
+                                                "periodEnd",
+                                                "trialEndsAt",
+                                                "autoTopUp",
+                                                "maxWorkspaces"
+                                            ],
+                                            "type": "object"
+                                        },
+                                        "chargedCents": {
+                                            "description": "What your card was charged by this call, in US cents.",
+                                            "maximum": 9007199254740991,
+                                            "minimum": -9007199254740991,
+                                            "type": "integer"
+                                        }
+                                    },
+                                    "required": [
+                                        "chargedCents",
+                                        "billing"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OrganizationApiError"
+                                }
+                            }
+                        },
+                        "description": "A refusal, see [Errors](/api/organization/overview#errors)."
+                    }
+                },
+                "security": [
+                    {
+                        "organizationKey": [
+                            "write",
+                            "owner"
+                        ]
+                    }
+                ],
+                "summary": "Turn the auto top-up on or off, or change it: when no more than `threshold` workspaces are left, it buys `batch` more on your card, never past `max` in total.",
+                "tags": [
+                    "billing"
+                ],
+                "x-mint": {
+                    "content": "**Key**: Read and write, owner only.\n\n**MCP tool**: `set_auto_top_up`.",
+                    "metadata": {
+                        "sidebarTitle": "Set auto top up",
+                        "title": "Set auto top up"
+                    }
+                }
+            }
+        },
+        "/organization/billing/quote": {
+            "get": {
+                "description": "Read what another number of paid client workspaces costs, without changing anything: what your card would be charged now and the new monthly price. Owner keys only.",
+                "operationId": "quotePaidWorkspaces",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "workspaces",
+                        "required": true,
+                        "schema": {
+                            "type": "number"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": false,
+                                    "properties": {
+                                        "change": {
+                                            "enum": [
+                                                "up",
+                                                "down",
+                                                "same"
+                                            ],
+                                            "type": "string"
+                                        },
+                                        "dueNowCents": {
+                                            "description": "Charged to your card if you set this count now, prorated and tax included, in US cents. 0 for a lower count.",
+                                            "maximum": 9007199254740991,
+                                            "minimum": -9007199254740991,
+                                            "type": "integer"
+                                        },
+                                        "monthlyCents": {
+                                            "description": "What you would pay a month, Pro apps and larger machines included, in US cents before tax.",
+                                            "maximum": 9007199254740991,
+                                            "minimum": -9007199254740991,
+                                            "type": "integer"
+                                        },
+                                        "startsAt": {
+                                            "description": "When a lower count starts. Null when the change is immediate.",
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ]
+                                        },
+                                        "workspaces": {
+                                            "maximum": 9007199254740991,
+                                            "minimum": -9007199254740991,
+                                            "type": "integer"
+                                        }
+                                    },
+                                    "required": [
+                                        "workspaces",
+                                        "change",
+                                        "dueNowCents",
+                                        "monthlyCents",
+                                        "startsAt"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OrganizationApiError"
+                                }
+                            }
+                        },
+                        "description": "A refusal, see [Errors](/api/organization/overview#errors)."
+                    }
+                },
+                "security": [
+                    {
+                        "organizationKey": [
+                            "read",
+                            "owner"
+                        ]
+                    }
+                ],
+                "summary": "Read what another number of paid client workspaces costs, without changing anything: what your card would be charged now and the new monthly price.",
+                "tags": [
+                    "billing"
+                ],
+                "x-mint": {
+                    "content": "**Key**: Read only, or Read and write, owner only.\n\n**MCP tool**: `quote_paid_workspaces`.",
+                    "metadata": {
+                        "sidebarTitle": "Quote paid workspaces",
+                        "title": "Quote paid workspaces"
+                    }
+                }
+            }
+        },
+        "/organization/billing/workspaces": {
+            "put": {
+                "description": "Set how many client workspaces you pay for, as a total. More of them charge your card at once, prorated; fewer start once the month you paid is over; the number you pay for today cancels a lower one that is scheduled. Sending the same total again charges nothing. Read quotePaidWorkspaces first to know the amount. Refused with `refused` and the reason `organizationTrialRunning` during the free trial (an owner pays in Billing first), `chargeRefused` when the card declines, `organizationSeatsConfirm` when the bank wants a confirmation (buy them in Billing), `organizationSeatsAboveMax` past the maximum, `organizationSeatsBelowActive` under your active workspaces. Owner keys only.",
+                "operationId": "setPaidWorkspaces",
+                "parameters": [],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "workspaces": {
+                                        "description": "The total number of client workspaces to pay for, from your active ones up to 100, not how many to add.",
+                                        "maximum": 1000,
+                                        "minimum": 1,
+                                        "type": "integer"
+                                    }
+                                },
+                                "required": [
+                                    "workspaces"
+                                ],
+                                "type": "object"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": false,
+                                    "properties": {
+                                        "billing": {
+                                            "additionalProperties": false,
+                                            "properties": {
+                                                "activeWorkspaces": {
+                                                    "description": "The workspaces running now, each on one paid place. An archived one takes none.",
+                                                    "maximum": 9007199254740991,
+                                                    "minimum": -9007199254740991,
+                                                    "type": "integer"
+                                                },
+                                                "autoTopUp": {
+                                                    "anyOf": [
+                                                        {
+                                                            "additionalProperties": false,
+                                                            "properties": {
+                                                                "batch": {
+                                                                    "description": "How many workspaces one purchase adds. The last one is cut down to `max`.",
+                                                                    "maximum": 100,
+                                                                    "minimum": 1,
+                                                                    "type": "integer"
+                                                                },
+                                                                "enabled": {
+                                                                    "type": "boolean"
+                                                                },
+                                                                "max": {
+                                                                    "description": "The total it never goes past.",
+                                                                    "maximum": 100,
+                                                                    "minimum": 1,
+                                                                    "type": "integer"
+                                                                },
+                                                                "pausedAt": {
+                                                                    "description": "Since when it buys nothing, after your card was refused. Turn it on again to resume it.",
+                                                                    "type": [
+                                                                        "string",
+                                                                        "null"
+                                                                    ]
+                                                                },
+                                                                "threshold": {
+                                                                    "description": "Buys as soon as no more than this many workspaces are left.",
+                                                                    "maximum": 50,
+                                                                    "minimum": 0,
+                                                                    "type": "integer"
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "threshold",
+                                                                "batch",
+                                                                "max",
+                                                                "enabled",
+                                                                "pausedAt"
+                                                            ],
+                                                            "type": "object"
+                                                        },
+                                                        {
+                                                            "type": "null"
+                                                        }
+                                                    ]
+                                                },
+                                                "maxWorkspaces": {
+                                                    "description": "The most you can buy without talking to Rerun's team.",
+                                                    "maximum": 9007199254740991,
+                                                    "minimum": -9007199254740991,
+                                                    "type": "integer"
+                                                },
+                                                "monthlyCents": {
+                                                    "anyOf": [
+                                                        {
+                                                            "description": "US cents.",
+                                                            "maximum": 9007199254740991,
+                                                            "minimum": -9007199254740991,
+                                                            "type": "integer"
+                                                        },
+                                                        {
+                                                            "type": "null"
+                                                        }
+                                                    ],
+                                                    "description": "What you pay a month, Pro apps and larger machines included, in US cents before tax."
+                                                },
+                                                "paidWorkspaces": {
+                                                    "description": "The client workspaces you pay for: creating past it answers `workspace_limit_reached`. During the free trial, the count its first invoice bills.",
+                                                    "maximum": 9007199254740991,
+                                                    "minimum": -9007199254740991,
+                                                    "type": "integer"
+                                                },
+                                                "periodEnd": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "scheduled": {
+                                                    "anyOf": [
+                                                        {
+                                                            "additionalProperties": false,
+                                                            "properties": {
+                                                                "startsAt": {
+                                                                    "type": "string"
+                                                                },
+                                                                "workspaces": {
+                                                                    "maximum": 9007199254740991,
+                                                                    "minimum": -9007199254740991,
+                                                                    "type": "integer"
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "workspaces",
+                                                                "startsAt"
+                                                            ],
+                                                            "type": "object"
+                                                        },
+                                                        {
+                                                            "type": "null"
+                                                        }
+                                                    ],
+                                                    "description": "The lower count that starts once the month you paid is over."
+                                                },
+                                                "status": {
+                                                    "description": "`manual`: Rerun's team bills you by hand, so nothing of this changes through the API.",
+                                                    "enum": [
+                                                        "trialing",
+                                                        "active",
+                                                        "past_due",
+                                                        "canceling",
+                                                        "ended",
+                                                        "manual"
+                                                    ],
+                                                    "type": "string"
+                                                },
+                                                "trialEndsAt": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "workspaceCents": {
+                                                    "anyOf": [
+                                                        {
+                                                            "description": "US cents.",
+                                                            "maximum": 9007199254740991,
+                                                            "minimum": -9007199254740991,
+                                                            "type": "integer"
+                                                        },
+                                                        {
+                                                            "type": "null"
+                                                        }
+                                                    ],
+                                                    "description": "What each workspace costs a month at this count, in US cents before tax."
+                                                }
+                                            },
+                                            "required": [
+                                                "status",
+                                                "paidWorkspaces",
+                                                "activeWorkspaces",
+                                                "scheduled",
+                                                "workspaceCents",
+                                                "monthlyCents",
+                                                "periodEnd",
+                                                "trialEndsAt",
+                                                "autoTopUp",
+                                                "maxWorkspaces"
+                                            ],
+                                            "type": "object"
+                                        },
+                                        "chargedCents": {
+                                            "description": "What your card was charged by this call, in US cents.",
+                                            "maximum": 9007199254740991,
+                                            "minimum": -9007199254740991,
+                                            "type": "integer"
+                                        }
+                                    },
+                                    "required": [
+                                        "chargedCents",
+                                        "billing"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OrganizationApiError"
+                                }
+                            }
+                        },
+                        "description": "A refusal, see [Errors](/api/organization/overview#errors)."
+                    }
+                },
+                "security": [
+                    {
+                        "organizationKey": [
+                            "write",
+                            "owner"
+                        ]
+                    }
+                ],
+                "summary": "Set how many client workspaces you pay for, as a total.",
+                "tags": [
+                    "billing"
+                ],
+                "x-mint": {
+                    "content": "**Key**: Read and write, owner only.\n\n**MCP tool**: `set_paid_workspaces`.",
+                    "metadata": {
+                        "sidebarTitle": "Set paid workspaces",
+                        "title": "Set paid workspaces"
+                    }
+                }
+            }
+        },
         "/organization/brand": {
             "patch": {
                 "description": "Change what the clients read under the brand: the name of the product, its icon, its colour, the support address, the links to the docs, terms, privacy and billing pages, and the full theme. Only the fields sent change; null clears one. Owner keys only.",
@@ -10044,7 +10853,7 @@
                 }
             },
             "post": {
-                "description": "Create a workspace for a client, with its members, and optionally its Boxes and coworkers. Refused with `workspace_limit_reached` past the quantity paid for: an owner adds workspaces in Billing. With `region`, its machine is only ever taken in that region (listRegions); a region with no machine free is refused (`refused`, reason `regionUnavailable`). With `externalId`, calling again answers the workspace already made (`replayed: true`). Members are invited at once; Boxes and coworkers are created in the background once the machine is up: read `setup` with getWorkspace, or listen to `workspace.ready`.",
+                "description": "Create a workspace for a client, with its members, and optionally its Boxes and coworkers. Refused with `workspace_limit_reached` past the quantity paid for: an owner adds workspaces with setPaidWorkspaces or in Billing, or turns the auto top-up on (setAutoTopUp) so it never happens. With `region`, its machine is only ever taken in that region (listRegions); a region with no machine free is refused (`refused`, reason `regionUnavailable`). With `externalId`, calling again answers the workspace already made (`replayed: true`). Members are invited at once; Boxes and coworkers are created in the background once the machine is up: read `setup` with getWorkspace, or listen to `workspace.ready`.",
                 "operationId": "createWorkspace",
                 "parameters": [],
                 "requestBody": {
@@ -16079,6 +16888,11 @@
             "name": "organization",
             "description": "The organization itself: its brand, its status, the workspaces it holds against the quantity paid for.",
             "x-group": "Organization"
+        },
+        {
+            "name": "billing",
+            "description": "The client workspaces the organization pays for: read them, price another number, change it, and buy more automatically.",
+            "x-group": "Billing"
         },
         {
             "name": "domains",

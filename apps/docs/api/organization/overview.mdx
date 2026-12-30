@@ -92,7 +92,7 @@ A failure answers a JSON body with a stable `code`, a `message` in English meant
 | `organization_suspended` | `403` | A change while your organization is suspended. Reads still answer |
 | `not_found` | `404` | No such operation, or what you named is not in your organization: a workspace, a Box, a coworker, a member, an invitation or a webhook of another organization reads as missing |
 | `method_not_allowed` | `405` | The path exists, but not with this method. The `Allow` header lists the methods it takes |
-| `conflict` | `409` | Another workspace of your organization already has this `externalId` |
+| `conflict` | `409` | Another workspace of your organization already has this `externalId`, or another change to the number of workspaces you pay for is in progress (reason `organizationSeatsBusy`): try again in a moment |
 | `workspace_limit_reached` | `409` | Creating or restoring a workspace past the number your organization pays for |
 | `refused` | `422` | Any other refusal, with its `reason`: a Box that is not empty, a coworker still running, a language Rerun does not know, not enough credit in the reserve… |
 | `rate_limited` | `429` | Too many calls with this key. The answer carries `Retry-After`, in seconds |
@@ -128,7 +128,37 @@ A call that times out may have gone through. Two fields let you send it again sa
 
 `GET /organization` answers `workspaces.used` and `workspaces.max`: how many workspaces you run, and the number your organization pays for. Archived workspaces do not count.
 
-Creating a workspace, or restoring an archived one, past `workspaces.max` answers `409` with `workspace_limit_reached`. Archive a workspace to free its place, or have an owner raise the number in the console, under **Billing**: see [Change the number of workspaces](/organizations#change-the-number-of-workspaces). The API does not change your subscription.
+Creating a workspace, or restoring an archived one, past `workspaces.max` answers `409` with `workspace_limit_reached`. Archive a workspace to free its place, raise the number as below, or turn the [auto top-up](/organizations#auto-top-up) on: the API then buys the places it lacks before it refuses.
+
+### Change what you pay for
+
+Four operations, for the keys of an owner only:
+
+| Operation | What it does |
+| --- | --- |
+| `GET /organization/billing` | What you pay for: `paidWorkspaces`, `activeWorkspaces`, the lower number to come (`scheduled`), the price, the end of the month paid and the auto top-up |
+| `GET /organization/billing/quote?workspaces=15` | What another number costs: `dueNowCents` charged now, `monthlyCents` every month. Changes nothing |
+| `PUT /organization/billing/workspaces` | Sets the number, as a total: `{ "workspaces": 15 }` |
+| `PATCH /organization/billing/auto-top-up` | Turns the auto top-up on or off, or changes it: `{ "enabled": true, "threshold": 2, "batch": 5, "max": 40 }`. A field left out keeps its value |
+
+- **More workspaces** charge your card at once, prorated. `chargedCents` in the answer says how much, tax included.
+- **Fewer** start at the end of the month you paid (`scheduled.startsAt`). You keep every place until then.
+- **The number you pay for today** drops the lower one to come.
+
+The number is a total, never an addition: sending the same call again, after a timeout for example, charges nothing more.
+
+These calls change nothing and answer `422` with `refused` and one of these reasons:
+
+| Reason | What to do |
+| --- | --- |
+| `organizationTrialRunning` | The free trial is running: an owner clicks **Pay now** in **Billing** first |
+| `chargeRefused` | The card was refused: change it in **Billing** |
+| `organizationSeatsConfirm` | The bank asks to confirm the payment: buy these workspaces in **Billing**, where the confirmation opens |
+| `organizationSubscriptionNotActive` | A payment is due, or already waits on the bank: settle it in **Billing** |
+| `organizationSeatsAboveMax` | Above 100 workspaces: write to [help@rerun.build](mailto:help@rerun.build) |
+| `organizationSeatsBelowActive` | You run more workspaces than that: archive some first |
+| `organizationWorkspaceCount` | Under the minimum of 5 workspaces |
+| `organizationBillingManual` | Rerun's team bills you by hand: write to them |
 
 During the [free trial](/organizations#free-trial), `workspaces.max` is `1`, and the API never ends the trial: resizing a workspace to a Medium or Large machine is refused with the reason `organizationTrialEnds`. An owner ends the trial from **Billing** in the console.
 
@@ -220,6 +250,7 @@ Events are delivered, retried and signed as for a workspace, with the secret `PO
 | Group | Operations |
 | --- | --- |
 | Organization | [Get organization](/api/organization/reference/organization/get-organization), [Update organization brand](/api/organization/reference/organization/update-organization-brand), [list coworker images](/api/organization/reference/organization/list-coworker-images), [add](/api/organization/reference/organization/add-coworker-image), [rename](/api/organization/reference/organization/rename-coworker-image), [remove](/api/organization/reference/organization/remove-coworker-image), [set the Chief of Staff image](/api/organization/reference/organization/set-chief-of-staff-image) |
+| Billing | [Get billing](/api/organization/reference/billing/get-billing), [quote](/api/organization/reference/billing/quote-paid-workspaces), [set the paid workspaces](/api/organization/reference/billing/set-paid-workspaces), [set the auto top-up](/api/organization/reference/billing/set-auto-top-up) |
 | Workspaces | [List](/api/organization/reference/workspaces/list-workspaces), [list regions](/api/organization/reference/workspaces/list-regions), [create](/api/organization/reference/workspaces/create-workspace), [get](/api/organization/reference/workspaces/get-workspace), [update](/api/organization/reference/workspaces/update-workspace), [archive](/api/organization/reference/workspaces/archive-workspace), [restore](/api/organization/reference/workspaces/restore-workspace), [resize](/api/organization/reference/workspaces/resize-workspace), [delete](/api/organization/reference/workspaces/delete-workspace) |
 | Models | [Get](/api/organization/reference/models/get-models), [update](/api/organization/reference/models/update-models), [get those of a workspace](/api/organization/reference/models/get-workspace-models), [update them](/api/organization/reference/models/update-workspace-models), [add an AI connection](/api/organization/reference/models/add-workspace-ai-connection), [replace its key](/api/organization/reference/models/replace-workspace-ai-connection-key), [delete it](/api/organization/reference/models/delete-workspace-ai-connection) |
 | Members | [List](/api/organization/reference/members/list-workspace-members), [add](/api/organization/reference/members/add-workspace-member), [update](/api/organization/reference/members/update-workspace-member), [remove](/api/organization/reference/members/remove-workspace-member), [resend an invitation](/api/organization/reference/members/resend-workspace-invitation), [revoke an invitation](/api/organization/reference/members/revoke-workspace-invitation) |

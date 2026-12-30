@@ -90,7 +90,7 @@ The call answers `201`:
 - `creditMoved: false` means the workspace exists but the credit could not move, for example because your reserve is short. Give it again with [Allocate credit](/api/organization/reference/credit/allocate-credit).
 - A replayed call (`"replayed": true`) creates nothing, invites nobody and starts no setup: `members` is empty.
 - `GET /regions` lists every region with `available: true` while a machine is free there. A workspace created with a region keeps it: a move to another size or a restore stays in it. Without one, `region` is `null` and its machine comes from any region, each time it needs one. A self-hosted install lists no region.
-- Past the number of workspaces your organization pays for, the call answers `409` with `workspace_limit_reached` and creates nothing. See [Workspaces you pay for](/api/organization/overview#workspaces-you-pay-for).
+- Past the number of workspaces your organization pays for, the call answers `409` with `workspace_limit_reached` and creates nothing. Turn the [auto top-up](/organizations#auto-top-up) on and the places it lacks are bought first, up to your maximum. See [Workspaces you pay for](/api/organization/overview#workspaces-you-pay-for).
 
 ## Invite without an email
 

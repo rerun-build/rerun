@@ -48,6 +48,7 @@ import { AppError, type ActionFailure, type ErrorCode } from '@/lib/i18n/action-
 import { keyAllows } from '@/lib/mcp/key-access'
 import { randomUuid } from '@/lib/random-uuid'
 import { selectAll } from '@/supabase/supabase-helpers'
+import { quotePaidWorkspaces, readBillingView, setAutoTopUp, setPaidWorkspaces } from './billing'
 import { OrganizationApiFailure } from './errors'
 import { SETUP_STALE_AFTER_MS, startWorkspaceSetup, stoppedSetup } from './setup'
 import { createOrganizationTemplate, deleteOrganizationTemplate, installOrganizationTemplates, listOrganizationTemplates, loadOrganizationTemplate, recaptureOrganizationTemplate, toApiTemplate, updateOrganizationTemplate } from '@/ee/services/organization-templates.service'
@@ -169,6 +170,11 @@ function workspaceModelsView({ settings, keyHint, keyError, spentThisMonthUsd }:
 
 export const ORGANIZATION_HANDLERS: { [N in OrganizationOperationName]: Handler<N> } = {
     getOrganization: async ({ ctx }) => organizationView(ctx),
+
+    getBilling: async ({ ctx }) => readBillingView(ctx),
+    quotePaidWorkspaces: async ({ ctx }, { query }) => quotePaidWorkspaces(ctx, query.workspaces),
+    setPaidWorkspaces: async ({ ctx }, { body }) => setPaidWorkspaces(ctx, body.workspaces),
+    setAutoTopUp: async ({ ctx }, { body }) => setAutoTopUp(ctx, body),
 
     updateOrganizationBrand: async ({ ctx }, { body }) => {
         const { theme, icon, ...sent } = body
