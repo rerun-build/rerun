@@ -32,7 +32,10 @@
         "state.waiting": "Short label on a chip at the start of a coworker's line in the list: it asked the person something and waits for their answer. Two or three words at most.",
         "state.doneCount": "Short label on a chip at the start of a coworker's line in the list: it finished {count} runs the person has not opened yet. Keep the <number> tag around {count}, it is drawn in a lighter colour. One or two words besides the number.",
         "state.error": "Short label on a chip at the start of a coworker's line in the list: its last run failed. One word if possible.",
-        "list.boxWaiting": "Read by a screen reader beside a folded Box's name in the coworker list, where an orange dot and a number show: how many of its coworkers wait for the person's answer."
+        "list.boxWaiting": "Read by a screen reader beside a folded Box's name in the coworker list, where an orange dot and a number show: how many of its coworkers wait for the person's answer.",
+        "conversations.label": "Title of the classic view's list when it shows the conversations of every coworker, one per line, rather than the coworkers.",
+        "conversations.routines": "Checkbox of the list's filter menu: also list the runs of routines (scheduled tasks and webhooks), left out by default.",
+        "conversations.general": "Name of a coworker's main conversation while nothing was said in it yet. Same word as the General tab of its chat."
     },
     "switch": {
         "label": "View",
@@ -49,6 +52,15 @@
         "emptyBox": "No coworkers",
         "boxMore": "Actions for {name}",
         "boxWaiting": "{count, plural, one {# coworker waits for you} other {# coworkers wait for you}}"
+    },
+    "conversations": {
+        "label": "Conversations",
+        "filter": "Filter",
+        "routines": "Routines",
+        "empty": "No conversations yet",
+        "general": "General",
+        "loadFailed": "Couldn't load conversations",
+        "retry": "Retry"
     },
     "tile": {
         "more": "More for {name}",

@@ -9,6 +9,7 @@ import { useForemanAsAgent } from '@/components/foreman/ForemanCard'
 import type { CoworkerMenuActions } from '@/components/agent/CoworkerMenuItems'
 import { CoworkerTile } from '@/components/workspace-view/CoworkerTile'
 import { useForemanInCenter } from '@/components/workspace-view/useForemanInCenter'
+import { useForemanRowId } from '@/hooks/useForemanRowId'
 import { useCountedUnseenRuns } from '@/hooks/useUnseenGroups'
 import { fetchLiveSessions } from '@/lib/board/live-sessions'
 import { computeAgentStatus, type AgentStatus } from '@/lib/board/types'
@@ -20,25 +21,7 @@ import { useForemanVisible } from '@/components/foreman/useForemanVisible'
 import { useSimpleDetailsStore } from '@/stores/simple-details.store'
 import { createClient } from '@/supabase/client'
 import { useSession } from '@/supabase/session/SessionProvider'
-import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { useRealtimeSubscription } from '@/supabase/useRealtimeSubscription'
-
-// Its row in the database, which the line under it is read by: the app calls it by its name.
-function useForemanRowId(): string | null {
-    const workspaceId = useSession().workspace?.id
-    const [rowId, setRowId] = useState<string | null>(null)
-    useEffect(() => {
-        if (!workspaceId) return
-        let alive = true
-        void selectMaybeSingle(createClient(), 'agents', ['id'] as const, { workspace_id: workspaceId, kind: 'foreman' }).then(({ data }) => {
-            if (alive) setRowId(data?.id ?? null)
-        })
-        return () => {
-            alive = false
-        }
-    }, [workspaceId])
-    return rowId
-}
 
 // Where its own threads stand: waiting on the person, or stopped on an error. Its sessions are not on the
 // board, which only follows the coworkers of a Box, so they are read again whenever one of them changes:
@@ -89,18 +72,19 @@ const ACTIONS: CoworkerMenuActions = {
 }
 
 /** The Chief of Staff at the top of the list, in place of the orb that floats over the board: a coworker's tile, with its orb. */
-export function ForemanTile({ paused = false }: { paused?: boolean }) {
-    return useForemanVisible() ? <VisibleForemanTile paused={paused} /> : null
+export function ForemanTile({ paused = false, lit = true }: { paused?: boolean; lit?: boolean }) {
+    return useForemanVisible() ? <VisibleForemanTile paused={paused} lit={lit} /> : null
 }
 
 // Mounted only where the Chief of Staff shows, so a workspace without one reads none of its rows.
-function VisibleForemanTile({ paused }: { paused: boolean }) {
+// `lit` is off while the list lights the thread of it that is open, on a row of its own.
+function VisibleForemanTile({ paused, lit }: { paused: boolean; lit: boolean }) {
     const tView = useTranslations('workspaceView.foreman')
     const base = useForemanAsAgent()
     const open = useForemanInCenter()
     const activity = useForemanStore(s => s.activity)
     const viewerId = useSession().user?.id ?? null
-    const rowId = useForemanRowId()
+    const rowId = useForemanRowId() ?? null
     const preview = useCoworkerPreviewsStore(s => (rowId ? s.byAgent[rowId] : undefined))
     const unseenRuns = useCountedUnseenRuns(rowId)
     const unseenCount = rowId ? (unseenCountsByAgent(unseenRuns).get(rowId) ?? 0) : 0
@@ -115,7 +99,7 @@ function VisibleForemanTile({ paused }: { paused: boolean }) {
             agent={agent}
             preview={preview}
             viewerId={viewerId}
-            selected={open}
+            selected={open && lit}
             unseen={unseenCount > 0}
             unseenCount={unseenCount}
             onOpen={() => {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { coworkerDetail, coworkerNeedsYou, coworkerState, type CoworkerLineSubject, type CoworkerLineTranslator } from './coworker-line.js'
+import { conversationState, coworkerDetail, coworkerNeedsYou, coworkerState, type CoworkerLineSubject, type CoworkerLineTranslator } from './coworker-line.js'
 
 const t: CoworkerLineTranslator = (key, values) => (values ? `${key}:${Object.values(values).join(',')}` : key)
 const subject = (patch: Partial<CoworkerLineSubject> = {}): CoworkerLineSubject => ({ status: 'idle', paused: false, description: 'Books the trips', latest: { title: 'Lisbon offsite', updatedAt: '2026-12-21T10:00:00Z', lastMessage: { text: 'Booked.', mine: false } }, ...patch })
@@ -37,5 +37,19 @@ describe('the line after the chip', () => {
         expect(coworkerDetail(subject(), 'rest', t)).toBe('Booked.')
         expect(coworkerDetail(subject({ status: 'offline' }), 'asleep', t)).toBe('line.asleepAbout:Books the trips')
         expect(coworkerDetail(subject({ paused: true }), 'paused', t)).toBe('line.paused')
+    })
+})
+
+describe('where one conversation stands', () => {
+    it.each([
+        ['awaiting_question', false, 'waiting'],
+        ['awaiting_approval', false, 'waiting'],
+        ['awaiting_ack', false, 'waiting'],
+        ['error', true, 'error'],
+        ['working', false, 'working'],
+        ['idle', true, 'done'],
+        ['idle', false, 'rest'],
+    ] as const)('%s, unseen %s: %s', (status, unseen, state) => {
+        expect(conversationState(status, unseen)).toBe(state)
     })
 })

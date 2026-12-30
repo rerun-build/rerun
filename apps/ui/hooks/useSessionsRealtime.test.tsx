@@ -3,7 +3,7 @@ import { act, createElement } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-type Options = { enabled: boolean; filter: { column: string; in: readonly string[] } }
+type Options = { enabled: boolean; filter: { column: string; in: readonly string[] }; onInsert: (row: object) => void; onUpdate: (row: object) => void; onDelete: (row: { id?: string }) => void; onResync: () => void }
 const subscription = vi.hoisted(() => ({ options: null as Options | null }))
 vi.mock('@/supabase/useRealtimeSubscription', () => ({
     useRealtimeSubscription: (_table: string, options: Options) => {
@@ -15,11 +15,13 @@ vi.mock('@/supabase/client', () => ({ createClient: () => ({}) }))
 import type { IsoAgent } from '@/lib/board/types'
 import { useBoardStore } from '@/stores/board.store'
 import { useCoworkerPreviewsStore } from '@/stores/coworker-previews.store'
+import { useWorkspaceConversationsStore } from '@/stores/workspace-conversations.store'
 
 import { useSessionsRealtime } from './useSessionsRealtime'
 
 const BOARD = useBoardStore.getState()
 const PREVIEWS = useCoworkerPreviewsStore.getState()
+const CONVERSATIONS = useWorkspaceConversationsStore.getState()
 
 const agent = (id: string): IsoAgent => ({ id, name: id, handle: null, description: null, templateId: null, status: 'idle', position: { col: 0, row: 0 }, workspaceId: 7, spaceId: 's1', disabledAt: null, disabledReason: null })
 
@@ -38,6 +40,7 @@ beforeEach(() => {
     subscription.options = null
     useBoardStore.setState(BOARD, true)
     useCoworkerPreviewsStore.setState(PREVIEWS, true)
+    useWorkspaceConversationsStore.setState(CONVERSATIONS, true)
 })
 
 afterEach(() => {
@@ -74,5 +77,24 @@ describe('useSessionsRealtime', () => {
         await mount()
         act(() => useBoardStore.setState({ agents: [agent('scout'), agent('fresh')] }))
         expect([...(subscription.options?.filter.in ?? [])].sort()).toEqual(['fresh', 'scout'])
+    })
+
+    it('keeps the list of conversations in step: a row written, one deleted, a channel back', async () => {
+        const applySession = vi.fn()
+        const forget = vi.fn()
+        const reload = vi.fn(async () => {})
+        useWorkspaceConversationsStore.setState({ applySession, forget, reload })
+        useCoworkerPreviewsStore.setState({ reload: async () => {} })
+        useBoardStore.setState({ reconcileSessions: async () => {} })
+        await mount()
+        const row = { id: 'thread', agent_id: 'scout', title: 'Quote', status: 'idle', updated_at: '2026-11-19T08:00:00.000Z' }
+        act(() => subscription.options!.onInsert(row))
+        act(() => subscription.options!.onUpdate({ ...row, status: 'working' }))
+        expect(applySession.mock.calls).toEqual([[row], [{ ...row, status: 'working' }]])
+        act(() => subscription.options!.onDelete({ id: 'thread' }))
+        act(() => subscription.options!.onDelete({}))
+        expect(forget.mock.calls).toEqual([['thread']])
+        act(() => subscription.options!.onResync())
+        expect(reload).toHaveBeenCalledTimes(1)
     })
 })

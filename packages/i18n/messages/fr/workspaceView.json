@@ -15,6 +15,15 @@
         "boxMore": "Actions pour {name}",
         "boxWaiting": "{count, plural, one {# coworker vous attend} many {# coworkers vous attendent} other {# coworkers vous attendent}}"
     },
+    "conversations": {
+        "label": "Conversations",
+        "filter": "Filtrer",
+        "routines": "Routines",
+        "empty": "Aucune conversation",
+        "general": "Général",
+        "loadFailed": "Impossible de charger les conversations",
+        "retry": "Réessayer"
+    },
     "tile": {
         "more": "Plus pour {name}",
         "mute": "{name} en sourdine",

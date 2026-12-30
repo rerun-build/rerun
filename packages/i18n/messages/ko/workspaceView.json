@@ -15,6 +15,15 @@
         "boxMore": "{name} 작업",
         "boxWaiting": "{count, plural, other {동료 #명이 기다리고 있어요}}"
     },
+    "conversations": {
+        "label": "대화",
+        "filter": "필터",
+        "routines": "루틴",
+        "empty": "아직 대화가 없어요",
+        "general": "일반",
+        "loadFailed": "대화를 불러오지 못했어요",
+        "retry": "다시 시도"
+    },
     "tile": {
         "more": "{name} 더 보기",
         "mute": "{name} 알림 끄기",

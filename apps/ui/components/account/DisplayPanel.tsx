@@ -4,6 +4,7 @@ import { ThemeToggle } from '@rerun/ui/theme'
 import { PanelList, PanelSection, useClientValue } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
 
+import { SidebarListField } from '@/components/account/SidebarListField'
 import { LinkTargetField } from '@/components/desktop-shell/browser/LinkTargetField'
 import { HolidayThemeField } from '@/components/settings/HolidayThemeField'
 import { ReduceMotionField } from '@/components/settings/ReduceMotionField'
@@ -66,6 +67,7 @@ export function DisplayPanel() {
                         description={t('chatTextSizeHint')}
                         actions={<Segmented variant="compact" label={t('chatTextSize')} value={size} onChange={setChatTextSize} options={CHAT_TEXT_SIZES.map(value => ({ value, label: t(OPTION_LABEL[value]) }))} />}
                     />
+                    <SidebarListField />
                     {/* Under md the chat already takes the whole screen. */}
                     <PanelRow
                         icon={Maximize2Icon}

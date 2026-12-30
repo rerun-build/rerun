@@ -5,6 +5,7 @@ import { useMemo } from 'react'
 import type { SessionStatus } from '@/lib/board/types'
 import { useBoardStore } from '@/stores/board.store'
 import { useCoworkerPreviewsStore } from '@/stores/coworker-previews.store'
+import { useWorkspaceConversationsStore } from '@/stores/workspace-conversations.store'
 import { useRealtimeSubscription } from '@/supabase/useRealtimeSubscription'
 
 // The sessions of the coworkers this tab shows, named to Realtime: without a filter, every write to
@@ -26,9 +27,11 @@ export function useSessionsRealtime(enabled: boolean) {
         onResync: () => {
             void useBoardStore.getState().reconcileSessions()
             void useCoworkerPreviewsStore.getState().reload()
+            void useWorkspaceConversationsStore.getState().reload()
         },
         onInsert: row => {
             useCoworkerPreviewsStore.getState().applySession(row)
+            useWorkspaceConversationsStore.getState().applySession(row)
             _onSessionInsert({
                 id: row.id,
                 agentId: row.agent_id,
@@ -39,6 +42,7 @@ export function useSessionsRealtime(enabled: boolean) {
         },
         onUpdate: row => {
             useCoworkerPreviewsStore.getState().applySession(row)
+            useWorkspaceConversationsStore.getState().applySession(row)
             _onSessionUpdate({
                 id: row.id,
                 agentId: row.agent_id,
@@ -48,7 +52,9 @@ export function useSessionsRealtime(enabled: boolean) {
             })
         },
         onDelete: row => {
-            if (row.id) _onSessionDelete(row.id)
+            if (!row.id) return
+            _onSessionDelete(row.id)
+            useWorkspaceConversationsStore.getState().forget(row.id)
         },
     })
 }

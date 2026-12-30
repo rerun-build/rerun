@@ -15,6 +15,15 @@
         "boxMore": "İşlemler: {name}",
         "boxWaiting": "{count, plural, one {# coworker sizi bekliyor} other {# coworker sizi bekliyor}}"
     },
+    "conversations": {
+        "label": "Sohbetler",
+        "filter": "Filtrele",
+        "routines": "Rutinler",
+        "empty": "Henüz sohbet yok",
+        "general": "Genel",
+        "loadFailed": "Sohbetler yüklenemedi",
+        "retry": "Tekrar dene"
+    },
     "tile": {
         "more": "Diğer: {name}",
         "mute": "{name} sessize al",

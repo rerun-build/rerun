@@ -2,6 +2,7 @@
 
 import { SlackIcon, TelegramIcon } from '@rerun/ui/experts'
 import { InboxRow } from '@rerun/ui/inbox'
+import { groupByDay } from '@rerun/i18n/format'
 import { ScrambleText } from '@rerun/ui/motion'
 import { Badge, StatusDot } from '@rerun/ui/primitives'
 import { useLocale, useTranslations } from 'next-intl'
@@ -338,25 +339,12 @@ function useFinishedThreads(agentId: string, place: ThreadPlace | null, selectin
 
 function ThreadDays({ entries, rowOf }: { entries: SessionHistoryEntry[]; rowOf: (entry: SessionHistoryEntry) => ReactNode }) {
     const locale = useLocale()
-    return groupByDay(entries, locale).map(({ day, entries: ofDay }) => (
+    return groupByDay(entries, iso => messageDayLabel(iso, locale)).map(({ day, entries: ofDay }) => (
         <div key={day} className="pb-1">
             <p className="px-2.5 pb-1 pt-2 text-[11px] font-medium text-muted-foreground">{day}</p>
             {ofDay.map(rowOf)}
         </div>
     ))
-}
-
-// `history` arrives most recent first, so the days come out in order too.
-function groupByDay(entries: SessionHistoryEntry[], locale?: string) {
-    const now = new Date()
-    const days: { day: string; entries: SessionHistoryEntry[] }[] = []
-    for (const entry of entries) {
-        const day = messageDayLabel(entry.updatedAt, locale, now)
-        const last = days.at(-1)
-        if (last?.day === day) last.entries.push(entry)
-        else days.push({ day, entries: [entry] })
-    }
-    return days
 }
 
 // Where the conversation is filed, and the folders it can go to.

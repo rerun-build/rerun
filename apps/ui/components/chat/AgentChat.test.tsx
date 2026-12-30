@@ -12,6 +12,11 @@ import type { RunReconnectTarget } from '@/hooks/useRunReconnect'
 
 type Captured = Record<string, unknown>
 
+const seen = vi.hoisted(() => {
+    const leave = vi.fn()
+    return { leave, view: vi.fn((_sessionId: string) => leave) }
+})
+
 const ui = vi.hoisted(() => ({
     composer: null as Captured | null,
     composerHandle: { restore: vi.fn((_text: string) => true), sync: vi.fn(), focus: vi.fn() },
@@ -190,7 +195,7 @@ vi.mock('@/stores/model-picker.store', () => ({ useModelPickerStore: (select: (s
 vi.mock('@/stores/workspace-settings.store', () => ({ useWorkspaceSettingsStore: (select: (state: unknown) => unknown) => select(ui.settings) }))
 vi.mock('@/stores/notifications.store', () => ({ useNotificationsStore: (select: (state: unknown) => unknown) => select({ askPermission: ui.askPermission }) }))
 vi.mock('@/stores/mentions.store', () => ({ useMentionsStore: Object.assign((select: (state: unknown) => unknown) => select({ mentions: [] }), { getState: () => ({ readConversation: vi.fn() }) }) }))
-vi.mock('@/stores/unseen-runs.store', () => ({ useUnseenRunsStore: Object.assign(() => undefined, { getState: () => ({ view: () => () => {} }) }) }))
+vi.mock('@/stores/unseen-runs.store', () => ({ useUnseenRunsStore: Object.assign(() => undefined, { getState: () => ({ view: seen.view }) }) }))
 vi.mock('@/supabase/session/SessionProvider', () => ({ useSession: () => ui.session, useOptionalSession: () => ui.session }))
 vi.mock('@/app/api/_actions/routine-offer.actions', () => ({ readRoutineOfferAction: vi.fn(async () => null), decideRoutineOfferAction: vi.fn() }))
 vi.mock('@/supabase/client', () => ({ createClient: () => ({}) }))
@@ -291,6 +296,18 @@ describe('AgentChat', () => {
 
         expect(history.fetchSessionPage).toHaveBeenCalledWith('session-1', 'engine-u1')
         expect(shownIds()[0]).toBe('engine-u0')
+    })
+
+    it('reads the conversation only while it is on screen, not behind another coworker', async () => {
+        const { rerender } = await mount({ onScreen: false })
+        expect(seen.view).not.toHaveBeenCalled()
+
+        await rerender({ onScreen: true })
+        expect(seen.view).toHaveBeenCalledExactlyOnceWith('session-1')
+        expect(seen.leave).not.toHaveBeenCalled()
+
+        await rerender({ onScreen: false })
+        expect(seen.leave).toHaveBeenCalledTimes(1)
     })
 
     it("offers to start General over under its context gauge, told how full the context is; a thread's gauge offers nothing", async () => {

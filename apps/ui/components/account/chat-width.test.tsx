@@ -8,6 +8,7 @@ import { DisplayPreferencesBootstrap } from '@/components/layout/DisplayPreferen
 import { setChatWidth, useChatWidth } from '@/lib/chat/chat-width'
 import { CHAT_WIDTH_ATTRIBUTE, CHAT_WIDTH_STORAGE_KEY } from '@/lib/chat/chat-width-keys'
 
+vi.mock('@/components/workspace-view/WorkspaceViewProvider', () => ({ useWorkspaceView: () => ({ view: 'board' }) }))
 vi.mock('next-intl', async () => {
     const { createTranslator } = await import('use-intl')
     const { loadMessages } = await import('@rerun/i18n/messages')

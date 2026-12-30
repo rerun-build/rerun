@@ -20,6 +20,7 @@ import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useWorkspaceFeature } from '@/components/workspace/workspace-features'
 import { CoworkerTile } from '@/components/workspace-view/CoworkerTile'
 import { ForemanTile } from '@/components/workspace-view/ForemanTile'
+import { ConversationsList } from '@/components/workspace-view/conversations/ConversationsList'
 import { useCountedUnseenRuns } from '@/hooks/useUnseenGroups'
 import { useWorkspaceAccess } from '@/hooks/useWorkspaceAccess'
 import type { IsoAgent } from '@/lib/board/types'
@@ -27,6 +28,7 @@ import { openFromNumber } from '@/lib/notifications/open-inbox-item'
 import { unseenCountsByAgent } from '@/lib/notifications/unseen-runs'
 import { ChevronDownIcon, CirclePlusIcon, GridIcon, PlusIcon, SearchIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
+import { useSidebarList } from '@/lib/sidebar-list'
 import { loadGrouping, loadPins, saveGrouping, savePins, togglePin, type ListGrouping } from '@/lib/workspace-view'
 import { useBoardCoverStore } from '@/stores/board-cover.store'
 import { useBoardStore } from '@/stores/board.store'
@@ -61,6 +63,7 @@ export function SimplePhoneHome() {
     const [pins, setPins] = useState<string[]>([])
     const [grouping, setGrouping] = useState<ListGrouping>('recent')
     const [collapsed, setCollapsed] = useState<string[]>([])
+    const byConversation = useSidebarList() === 'conversations'
     const menu = useCoworkerMenu()
 
     useEffect(() => {
@@ -140,7 +143,7 @@ export function SimplePhoneHome() {
 
             <div className="relative flex min-h-0 flex-1 flex-col">
             <div className="min-h-0 flex-1 overflow-y-auto pb-28">
-                {pinned.length > 0 && (
+                {!byConversation && pinned.length > 0 && (
                     <ul aria-label={t('phone.pinned')} className="grid grid-cols-3 px-3 pt-2 pb-4 min-[480px]:grid-cols-4">
                         {pinned.map(({ agent }) => (
                             <li key={agent.id}>
@@ -154,20 +157,24 @@ export function SimplePhoneHome() {
                     <ForemanTile paused={covered} />
                 </div>
 
-                <div className="flex items-center justify-between gap-3 px-5 pt-3 pb-1">
-                    <span className="text-[15px] text-muted-foreground">{grouping === 'recent' ? t('phone.recent') : t('phone.byBox')}</span>
-                    <Segmented
-                        className="w-40"
-                        value={grouping}
-                        onChange={changeGrouping}
-                        options={[
-                            { value: 'recent', label: t('phone.recent') },
-                            { value: 'box', label: t('phone.byBox') },
-                        ]}
-                    />
-                </div>
+                {!byConversation && (
+                    <div className="flex items-center justify-between gap-3 px-5 pt-3 pb-1">
+                        <span className="text-[15px] text-muted-foreground">{grouping === 'recent' ? t('phone.recent') : t('phone.byBox')}</span>
+                        <Segmented
+                            className="w-40"
+                            value={grouping}
+                            onChange={changeGrouping}
+                            options={[
+                                { value: 'recent', label: t('phone.recent') },
+                                { value: 'box', label: t('phone.byBox') },
+                            ]}
+                        />
+                    </div>
+                )}
 
-                {grouping === 'recent' ? (
+                {byConversation ? (
+                    <ConversationsList routines={false} large />
+                ) : grouping === 'recent' ? (
                     <ul>{recent.map(tile)}</ul>
                 ) : (
                     sections.map(section => {

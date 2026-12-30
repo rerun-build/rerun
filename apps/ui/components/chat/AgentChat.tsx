@@ -281,9 +281,9 @@ export function AgentChat({ uid, active, onScreen = active, agentId, agentName, 
 
     // Opening a conversation reads its results, and a run finishing while it is on screen is read too.
     useEffect(() => {
-        if (!active || !sessionId) return
+        if (!onScreen || !sessionId) return
         return useUnseenRunsStore.getState().view(sessionId)
-    }, [active, sessionId])
+    }, [onScreen, sessionId])
 
     // And it reads what a teammate mentioned you for in it, including one landing while it is open.
     const mentionedHere = useMentionsStore(s => !!sessionId && s.mentions.some(mention => mention.conversationId === sessionId))

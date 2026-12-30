@@ -31,6 +31,7 @@ import { SidebarBoxList } from '@/components/workspace-view/SidebarBoxList'
 import { SidebarCreateMenu } from '@/components/workspace-view/SidebarCreateMenu'
 import { ShareTeamDialog } from '@/components/agent/share/team/ShareTeamDialog'
 import type { BoxDialogKind } from '@/components/workspace-view/SidebarBoxSection'
+import { ConversationsFilter, ConversationsList } from '@/components/workspace-view/conversations/ConversationsList'
 import { useBoxViewer, useCan } from '@/hooks/useBoxAccess'
 import { useCountedUnseenRuns } from '@/hooks/useUnseenGroups'
 import { useWorkspaceAccess } from '@/hooks/useWorkspaceAccess'
@@ -39,6 +40,7 @@ import { readProfile } from '@/lib/auth/user-profile'
 import type { IsoAgent } from '@/lib/board/types'
 import { openFromNumber } from '@/lib/notifications/open-inbox-item'
 import { unseenCountsByAgent } from '@/lib/notifications/unseen-runs'
+import { useSidebarList } from '@/lib/sidebar-list'
 import { loadCollapsedBoxes, saveCollapsedBoxes, sidebarSections } from '@/lib/workspace-view'
 import { CirclePlusIcon, GridIcon, SearchIcon, UsersIcon } from '@/lib/icons'
 import { useAccountStore } from '@/stores/account.store'
@@ -63,6 +65,9 @@ type SimpleSidebarProps = {
  */
 export const SimpleSidebar = memo(function SimpleSidebar({ onOpenCoworker, actionsFor }: SimpleSidebarProps) {
     const t = useTranslations('workspaceView.list')
+    const tConversations = useTranslations('workspaceView.conversations')
+    const byConversation = useSidebarList() === 'conversations'
+    const [routines, setRoutines] = useState(false)
     const tBuilder = useTranslations('builder.toolbar')
     const agents = useBoardStore(s => s.agents)
     const spaces = useBoardStore(s => s.spaces)
@@ -131,52 +136,57 @@ export const SimpleSidebar = memo(function SimpleSidebar({ onOpenCoworker, actio
 
             <div className="flex items-center gap-1 pt-3 pe-3 pb-1.5 ps-5">
                 <h2 className="flex min-w-0 items-baseline gap-1.5 text-sm font-medium">
-                    {t('label')}
-                    {agents.length > 0 && <span className="text-xs font-normal text-muted-foreground tabular-nums">{formatNumber(agents.length, locale)}</span>}
+                    {byConversation ? tConversations('label') : t('label')}
+                    {!byConversation && agents.length > 0 && <span className="text-xs font-normal text-muted-foreground tabular-nums">{formatNumber(agents.length, locale)}</span>}
                 </h2>
                 <span className="flex-1" />
+                {byConversation && <ConversationsFilter routines={routines} onRoutinesChange={setRoutines} />}
                 {createCoworkers && <SidebarCreateMenu newBoxReason={canCreateBox ? null : tErrors('missingPermission')} />}
             </div>
 
-            <nav ref={setListElement} aria-label={t('label')} className="me-3 min-h-0 flex-1 overflow-y-auto ps-3" style={{ maskImage: listFade, WebkitMaskImage: listFade }}>
-                <div className="relative space-y-1 pb-2">
-                    <Glide className="bg-accent" />
-                    <ForemanTile />
-                    {!previewsLoaded ? (
-                        <TileSkeletons />
-                    ) : agents.length === 0 && sections.length <= 1 ? (
-                        <EmptyState
-                            icon={UsersIcon}
-                            title={t('empty')}
-                            action={
-                                createCoworkers && (
-                                    <div className="flex flex-wrap justify-center gap-2">
-                                        <TooltipDisabledReason reason={needsMachineReason ?? undefined}>
-                                            <Button size="sm" disabled={!!needsMachineReason} onClick={openNewAgent}>
-                                                <CirclePlusIcon className="size-4" />
-                                                {tBuilder('newCoworker')}
-                                            </Button>
-                                        </TooltipDisabledReason>
-                                        <TooltipDisabledReason reason={needsMachineReason ?? undefined}>
-                                            <Button size="sm" variant="outline" disabled={!!needsMachineReason} onClick={() => openLibrary()}>
-                                                <GridIcon className="size-4" />
-                                                {tBuilder('template')}
-                                            </Button>
-                                        </TooltipDisabledReason>
-                                    </div>
-                                )
-                            }
-                        />
-                    ) : (
-                        <SidebarBoxList
-                            sections={sections}
-                            collapsed={collapsed}
-                            onToggle={toggleBox}
-                            onDialog={(kind, boxId) => setBoxDialog({ kind, boxId })}
-                            renderTile={renderTile}
-                        />
-                    )}
-                </div>
+            <nav ref={setListElement} aria-label={byConversation ? tConversations('label') : t('label')} className="me-3 min-h-0 flex-1 overflow-y-auto ps-3" style={{ maskImage: listFade, WebkitMaskImage: listFade }}>
+                {byConversation ? (
+                    <ConversationsList routines={routines} />
+                ) : (
+                    <div className="relative space-y-1 pb-2">
+                        <Glide className="bg-accent" />
+                        <ForemanTile />
+                        {!previewsLoaded ? (
+                            <TileSkeletons />
+                        ) : agents.length === 0 && sections.length <= 1 ? (
+                            <EmptyState
+                                icon={UsersIcon}
+                                title={t('empty')}
+                                action={
+                                    createCoworkers && (
+                                        <div className="flex flex-wrap justify-center gap-2">
+                                            <TooltipDisabledReason reason={needsMachineReason ?? undefined}>
+                                                <Button size="sm" disabled={!!needsMachineReason} onClick={openNewAgent}>
+                                                    <CirclePlusIcon className="size-4" />
+                                                    {tBuilder('newCoworker')}
+                                                </Button>
+                                            </TooltipDisabledReason>
+                                            <TooltipDisabledReason reason={needsMachineReason ?? undefined}>
+                                                <Button size="sm" variant="outline" disabled={!!needsMachineReason} onClick={() => openLibrary()}>
+                                                    <GridIcon className="size-4" />
+                                                    {tBuilder('template')}
+                                                </Button>
+                                            </TooltipDisabledReason>
+                                        </div>
+                                    )
+                                }
+                            />
+                        ) : (
+                            <SidebarBoxList
+                                sections={sections}
+                                collapsed={collapsed}
+                                onToggle={toggleBox}
+                                onDialog={(kind, boxId) => setBoxDialog({ kind, boxId })}
+                                renderTile={renderTile}
+                            />
+                        )}
+                    </div>
+                )}
             </nav>
 
             <SidebarFoot />

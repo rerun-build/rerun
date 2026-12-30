@@ -1,4 +1,5 @@
 import type { AgentStatus } from './board.js'
+import { needsHuman, type SessionStatus } from './conversation.js'
 
 export type CoworkerLineTone = 'muted' | 'waiting' | 'destructive'
 export type CoworkerLine = { text: string; tone: CoworkerLineTone }
@@ -49,6 +50,16 @@ export function coworkerState(status: AgentStatus, paused: boolean, unseen: bool
     if (unseen) return 'done'
     if (paused) return 'paused'
     return status === 'offline' ? 'asleep' : 'rest'
+}
+
+// What its coworker is doing in one conversation, every way of waiting on someone being the same.
+export function conversationAgentStatus(status: SessionStatus): AgentStatus {
+    return needsHuman(status) && status !== 'error' ? 'waiting_human' : (status as AgentStatus)
+}
+
+// Where one conversation stands, in the words of its coworker's chip.
+export function conversationState(status: SessionStatus, unseen: boolean): CoworkerState {
+    return coworkerState(conversationAgentStatus(status), false, unseen)
 }
 
 // What it needs from you: a question, a result not opened yet, an error.

@@ -10,7 +10,7 @@ export const historyCursorSchema = z.iso.datetime({ offset: true }).optional()
 export const historyOptionsSchema = z.object({ routine: routineRefSchema.optional(), query: z.string().max(200).optional(), folder: threadFolderFilterSchema.optional() }).optional()
 export type HistoryOptions = z.infer<typeof historyOptionsSchema>
 
-const AUTOMATED_SOURCES: readonly SessionSource[] = ['schedule', 'trigger']
+export const AUTOMATED_SOURCES: readonly SessionSource[] = ['schedule', 'trigger']
 
 export const isAutomatedSource = (source: SessionSource) => AUTOMATED_SOURCES.includes(source)
 

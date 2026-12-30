@@ -15,6 +15,15 @@
         "boxMore": "Acties voor {name}",
         "boxWaiting": "{count, plural, one {# coworker wacht op je} other {# coworkers wachten op je}}"
     },
+    "conversations": {
+        "label": "Gesprekken",
+        "filter": "Filter",
+        "routines": "Routines",
+        "empty": "Nog geen gesprekken",
+        "general": "Algemeen",
+        "loadFailed": "Gesprekken niet geladen",
+        "retry": "Opnieuw proberen"
+    },
     "tile": {
         "more": "Meer voor {name}",
         "mute": "{name} dempen",

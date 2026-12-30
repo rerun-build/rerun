@@ -15,6 +15,15 @@
         "boxMore": "{name} 的操作",
         "boxWaiting": "{count, plural, other {# 位同事在等你}}"
     },
+    "conversations": {
+        "label": "对话",
+        "filter": "筛选",
+        "routines": "例行任务",
+        "empty": "暂无对话",
+        "general": "常规",
+        "loadFailed": "无法加载对话",
+        "retry": "重试"
+    },
     "tile": {
         "more": "{name} 的更多操作",
         "mute": "将 {name} 设为免打扰",

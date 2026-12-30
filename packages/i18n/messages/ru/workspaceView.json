@@ -15,6 +15,15 @@
         "boxMore": "Действия для {name}",
         "boxWaiting": "{count, plural, one {# коллега ждёт вас} few {# коллеги ждут вас} many {# коллег ждут вас} other {# коллеги ждут вас}}"
     },
+    "conversations": {
+        "label": "Разговоры",
+        "filter": "Фильтр",
+        "routines": "Рутины",
+        "empty": "Разговоров пока нет",
+        "general": "Общий чат",
+        "loadFailed": "Не удалось загрузить разговоры",
+        "retry": "Повторить"
+    },
     "tile": {
         "more": "Ещё для {name}",
         "mute": "Заглушить {name}",

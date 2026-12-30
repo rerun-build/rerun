@@ -9,6 +9,7 @@ import { setAppFont, useAppFont } from '@/lib/app-font'
 import { APP_FONT_ATTRIBUTE, APP_FONT_STORAGE_KEY } from '@/lib/app-font-keys'
 import { CHAT_TEXT_SIZE_ATTRIBUTE, CHAT_TEXT_SIZE_STORAGE_KEY } from '@/lib/chat/chat-text-size-keys'
 
+vi.mock('@/components/workspace-view/WorkspaceViewProvider', () => ({ useWorkspaceView: () => ({ view: 'board' }) }))
 vi.mock('next-intl', async () => {
     const { createTranslator } = await import('use-intl')
     const { loadMessages } = await import('@rerun/i18n/messages')

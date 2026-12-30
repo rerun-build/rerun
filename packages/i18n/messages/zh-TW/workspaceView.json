@@ -15,6 +15,15 @@
         "boxMore": "{name} 的動作",
         "boxWaiting": "{count, plural, other {# 位同事在等你}}"
     },
+    "conversations": {
+        "label": "對話",
+        "filter": "篩選",
+        "routines": "例行工作",
+        "empty": "尚無對話",
+        "general": "一般",
+        "loadFailed": "無法載入對話",
+        "retry": "重試"
+    },
     "tile": {
         "more": "{name} 的更多選項",
         "mute": "將 {name} 設為靜音",

@@ -113,6 +113,18 @@ export function messageDayLabel(iso: string, locale: string = DEFAULT_LOCALE, no
     return date.toLocaleDateString(language, { weekday: 'short', month: 'short', day: 'numeric', ...(sameYear ? {} : { year: 'numeric' }) })
 }
 
+/** The entries under the day of each, in their order: `entries` arrives most recent first, so the days come out so too. */
+export function groupByDay<T extends { updatedAt: string }>(entries: readonly T[], dayOf: (iso: string) => string): { day: string; entries: T[] }[] {
+    const days: { day: string; entries: T[] }[] = []
+    for (const entry of entries) {
+        const day = dayOf(entry.updatedAt)
+        const last = days.at(-1)
+        if (last?.day === day) last.entries.push(entry)
+        else days.push({ day, entries: [entry] })
+    }
+    return days
+}
+
 /** "Mar 5" */
 export function shortDate(date: Date | string, locale: string = DEFAULT_LOCALE): string {
     return new Date(date).toLocaleDateString(tag(locale, 'en-US'), { month: 'short', day: 'numeric' })

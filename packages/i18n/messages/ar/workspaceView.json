@@ -15,6 +15,15 @@
         "boxMore": "إجراءات {name}",
         "boxWaiting": "{count, plural, zero {لا زملاء بانتظارك} one {زميل واحد بانتظارك} two {زميلان بانتظارك} few {# زملاء بانتظارك} many {# زميلًا بانتظارك} other {# زميل بانتظارك}}"
     },
+    "conversations": {
+        "label": "المحادثات",
+        "filter": "تصفية",
+        "routines": "الروتينات",
+        "empty": "لا توجد محادثات بعد",
+        "general": "عام",
+        "loadFailed": "تعذّر تحميل المحادثات",
+        "retry": "إعادة المحاولة"
+    },
     "tile": {
         "more": "المزيد لـ {name}",
         "mute": "كتم {name}",

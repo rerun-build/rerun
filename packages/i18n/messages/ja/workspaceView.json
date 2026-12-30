@@ -15,6 +15,15 @@
         "boxMore": "{name}の操作",
         "boxWaiting": "{count, plural, other {#人のコワーカーがあなたを待っています}}"
     },
+    "conversations": {
+        "label": "会話",
+        "filter": "フィルター",
+        "routines": "ルーティン",
+        "empty": "まだ会話はありません",
+        "general": "全般",
+        "loadFailed": "会話を読み込めませんでした",
+        "retry": "再試行"
+    },
     "tile": {
         "more": "{name}のその他の操作",
         "mute": "{name}をミュート",

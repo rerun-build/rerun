@@ -15,6 +15,15 @@
         "boxMore": "פעולות עבור {name}",
         "boxWaiting": "{count, plural, one {עמית אחד מחכה לך} two {# עמיתים מחכים לך} other {# עמיתים מחכים לך}}"
     },
+    "conversations": {
+        "label": "שיחות",
+        "filter": "סינון",
+        "routines": "שגרות",
+        "empty": "אין שיחות עדיין",
+        "general": "כללי",
+        "loadFailed": "לא ניתן לטעון את השיחות",
+        "retry": "לנסות שוב"
+    },
     "tile": {
         "more": "עוד עבור {name}",
         "mute": "להשתיק את {name}",

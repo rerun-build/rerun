@@ -15,6 +15,15 @@
         "boxMore": "Acțiuni pentru {name}",
         "boxWaiting": "{count, plural, one {# coworker vă așteaptă} few {# coworkeri vă așteaptă} other {# de coworkeri vă așteaptă}}"
     },
+    "conversations": {
+        "label": "Conversații",
+        "filter": "Filtrează",
+        "routines": "Rutine",
+        "empty": "Nicio conversație încă",
+        "general": "General",
+        "loadFailed": "Conversațiile nu s-au încărcat",
+        "retry": "Reîncercați"
+    },
     "tile": {
         "more": "Mai multe pentru {name}",
         "mute": "Amuțiți {name}",

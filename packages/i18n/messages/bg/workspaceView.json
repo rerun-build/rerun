@@ -15,6 +15,15 @@
         "boxMore": "Действия за {name}",
         "boxWaiting": "{count, plural, one {# колега те чака} other {# колеги те чакат}}"
     },
+    "conversations": {
+        "label": "Разговори",
+        "filter": "Филтър",
+        "routines": "Рутини",
+        "empty": "Още няма разговори",
+        "general": "Общ",
+        "loadFailed": "Разговорите не се заредиха",
+        "retry": "Нов опит"
+    },
     "tile": {
         "more": "Още за {name}",
         "mute": "Заглуши {name}",

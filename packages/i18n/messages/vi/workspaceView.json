@@ -15,6 +15,15 @@
         "boxMore": "Thao tác cho {name}",
         "boxWaiting": "{count, plural, other {# coworker đang chờ bạn}}"
     },
+    "conversations": {
+        "label": "Cuộc trò chuyện",
+        "filter": "Lọc",
+        "routines": "Tác vụ định kỳ",
+        "empty": "Chưa có cuộc trò chuyện nào",
+        "general": "Chung",
+        "loadFailed": "Không tải được cuộc trò chuyện",
+        "retry": "Thử lại"
+    },
     "tile": {
         "more": "Thêm cho {name}",
         "mute": "Tắt tiếng {name}",

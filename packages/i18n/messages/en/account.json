@@ -38,7 +38,8 @@
         "security.sessions.lastActive": "Under a device signed in to the account. {ago} is a relative time like \"8 hours ago\".",
         "security.backup.few": "Shown in warning colour once 3 or fewer backup codes are left.",
         "microphone.input": "Row of Preferences: the microphone the voice input of the chat and of Quick ask records from.",
-        "microphone.numbered": "A microphone whose name the browser does not give yet. {index} is its position in the list, from 1."
+        "microphone.numbered": "A microphone whose name the browser does not give yet. {index} is its position in the list, from 1.",
+        "display.sidebar": "Setting of the Preferences page: what each line of the list on the left of the classic view is. Its two options are Coworkers and Conversations."
     },
     "language": {
         "field": "Language",
@@ -63,6 +64,9 @@
         "small": "Small",
         "default": "Default",
         "large": "Large",
+        "sidebar": "Sidebar",
+        "sidebarCoworkers": "Coworkers",
+        "sidebarConversations": "Conversations",
         "chatWidth": "Chat width",
         "wide": "Wide",
         "full": "Full",
