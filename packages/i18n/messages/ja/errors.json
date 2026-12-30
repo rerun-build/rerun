@@ -593,6 +593,7 @@
     "extraScopeRefused": "{name}が、コワーカーが求めた追加の権限を拒否しました。許可されている権限でサインインするには、もう一度接続してください。",
     "noOAuthClient": "このプロバイダーで利用できるOAuthクライアントがありません",
     "signInNotOffered": "このワークスペースでは{provider}を接続できません。",
+    "appNeedsTeamActivation": "{name}は追加費用がかかるため、ご依頼に応じて当社チームが有効にします。このワークスペースで有効にするには、サポートへご連絡ください。",
     "signInRedirectNotAllowed": "{server}では{brand}からサインインできません。コワーカーは自分のブラウザで引き続き使えます。",
     "clientRegistrationRefused": "{server}がサインインを拒否しました：{reason}",
     "signInHostNotFound": "{host}が公開インターネット上に見つかりません。アドレスを確認してください。サーバーがTailscaleやVPNなどのプライベートネットワーク上にある場合は、Tailscale FunnelやCloudflare Tunnelなどで公開アドレスを付与してください：サインインは当社のサーバー上で行われます。",

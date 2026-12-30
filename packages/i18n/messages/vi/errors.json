@@ -593,6 +593,7 @@
     "extraScopeRefused": "{name} đã từ chối quyền bổ sung mà một coworker yêu cầu. Hãy kết nối lại để đăng nhập với các quyền mà nó cho phép.",
     "noOAuthClient": "Không có OAuth client nào cho nhà cung cấp này",
     "signInNotOffered": "Không thể kết nối {provider} trong workspace này.",
+    "appNeedsTeamActivation": "{name} do đội ngũ của chúng tôi kích hoạt theo yêu cầu vì có chi phí phát sinh. Hãy liên hệ bộ phận hỗ trợ để kích hoạt cho workspace này.",
     "signInRedirectNotAllowed": "{server} không cho {brand} đăng nhập. Coworker vẫn có thể dùng nó trong trình duyệt của mình.",
     "clientRegistrationRefused": "{server} đã từ chối đăng nhập: {reason}",
     "signInHostNotFound": "Không tìm thấy {host} trên internet công khai. Hãy kiểm tra địa chỉ. Nếu máy chủ nằm trên mạng riêng như Tailscale hoặc VPN, hãy cấp cho nó một địa chỉ công khai, ví dụ bằng Tailscale Funnel hoặc Cloudflare Tunnel: việc đăng nhập chạy trên máy chủ của chúng tôi.",

@@ -10,7 +10,8 @@ import { renameBox, deleteBox } from './box.service'
 import { resolveAgentTarget } from './chat.service'
 import { dispatchAccountTool } from './mcp-account.service'
 import { dispatchKnowledgeTool } from './mcp-knowledge.service'
-import { listCatalogServices, uninstallService } from './services.service'
+import { listCatalogServices } from './service-catalog.service'
+import { uninstallService } from './services.service'
 
 vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/lib/apps/slack/profile', () => ({ followCoworkerInSlack: vi.fn(async () => {}) }))
@@ -19,12 +20,11 @@ vi.mock('./workspace-engine.service', () => ({ findWorkspaceEngine: vi.fn(), get
 vi.mock('./agent.service', () => ({ changeAgentHandle: vi.fn(), createAgent: vi.fn(), deleteAgent: vi.fn(), moveAgentToBox: vi.fn(), renameAgent: vi.fn() }))
 vi.mock('./agent-setup.service', () => ({ declareService: vi.fn(), installServiceSlugs: vi.fn() }))
 vi.mock('./chat.service', () => ({ ensureSessionRow: vi.fn(), resolveAgentTarget: vi.fn() }))
+vi.mock('./service-catalog.service', () => ({ listCatalogServices: vi.fn(async () => []), searchCatalogServices: vi.fn() }))
 vi.mock('./services.service', () => ({
     allocateServiceInstance: vi.fn(),
-    listCatalogServices: vi.fn(async () => []),
     listInstalledServices: vi.fn(),
     loadManifest: vi.fn(),
-    searchCatalogServices: vi.fn(),
     toAuthMethodSummaries: vi.fn(() => []),
     uninstallService: vi.fn(),
 }))

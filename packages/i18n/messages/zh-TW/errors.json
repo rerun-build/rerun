@@ -593,6 +593,7 @@
     "extraScopeRefused": "{name} 拒絕了同事要求的額外權限。請重新連線，以它允許的權限登入。",
     "noOAuthClient": "此供應商沒有可用的 OAuth 用戶端",
     "signInNotOffered": "無法在此工作區連接 {provider}。",
+    "appNeedsTeamActivation": "{name} 會產生額外費用，由我們的團隊依需求開通。請聯絡支援團隊，為此工作區開通。",
     "signInRedirectNotAllowed": "{server} 不允許 {brand} 登入。同事仍然可以在它的瀏覽器中使用它。",
     "clientRegistrationRefused": "{server} 拒絕了登入：{reason}",
     "signInHostNotFound": "在公開網際網路上找不到 {host}。請檢查位址。如果伺服器位於 Tailscale 或 VPN 這類私人網路中，請為它提供公開位址，例如使用 Tailscale Funnel 或 Cloudflare Tunnel：登入是在我們的伺服器上執行。",

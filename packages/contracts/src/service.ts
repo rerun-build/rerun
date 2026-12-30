@@ -73,6 +73,8 @@ export const resolvedServiceSchema = z.object({
     pendingAuth: pendingAuthSchema.nullable(),
     notFound: z.boolean(),
     multiInstance: z.boolean().default(false),
+    // Only Rerun's team turns this app on, and it has not for this workspace: contact the support.
+    needsTeamActivation: z.boolean().optional(),
     featuredRank: z.number().int().nullable().optional(),
     can: z.string().optional(),
 })
@@ -130,6 +132,8 @@ export const serviceSearchResultSchema = z.object({
     installStatus: agentServiceStatusSchema.nullable(),
     verified: z.boolean(),
     multiInstance: z.boolean().default(false),
+    // Only Rerun's team turns this app on, and it has not for this workspace: contact the support.
+    needsTeamActivation: z.boolean().optional(),
     // "Featured" first, in this order; null for every other app.
     featuredRank: z.number().int().nullable().optional(),
     // What the coworkers will do with the app once connected, in the caller's language.

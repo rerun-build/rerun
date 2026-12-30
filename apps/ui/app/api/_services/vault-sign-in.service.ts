@@ -18,7 +18,7 @@ import type { ManagedOAuthConfig } from '@/lib/managed/types'
 import type { AuthMethod, ServiceManifest } from '@/lib/services/manifest'
 import { signInAccountNames } from '@/lib/vault/account-name'
 import { composioVaultUserId, revokeVaultComposioAccount } from '@/lib/vault/composio'
-import { assertSignInOffered } from '@/lib/services/editions'
+import { assertSignInOffered, type SignIn } from '@/lib/services/editions'
 import { loadManifest } from './services.service'
 import { accountSkills, assertCanAdd, readItem, recordVaultAdded, vaultContext, type VaultContext } from './vault.service'
 import { closeVaultAlert } from './vault-alert.service'
@@ -60,8 +60,21 @@ export function assertSignInConfigured(manifest: Pick<ServiceManifest, 'name'>, 
     if (method.managed) configuredProvider(method.managed.provider)
 }
 
+function vaultSignInOf(item: VaultItemSummary): SignIn | null {
+    if (item.composio) return { composio: true, app: item.slug ?? item.name }
+    if (item.managed) return { managed: true, provider: getManagedProvider(item.managed.provider)?.label ?? item.managed.provider, app: item.slug ?? item.name }
+    return item.oauth ? { mcpUrl: item.oauth.url, ownClient: item.oauth.client !== undefined } : null
+}
+
+export async function assertVaultSignInOffered(workspaceId: number, item: VaultItemSummary): Promise<void> {
+    const signIn = vaultSignInOf(item)
+    if (!signIn) throw new AppError('vaultEntryOtherServer')
+    await assertSignInOffered(workspaceId, signIn)
+}
+
 export async function beginVaultComposio(req: Request, workspaceId: number, item: VaultItemSummary, mobileGrant?: string): Promise<VaultSignInStart> {
     const app = await vaultComposioApp(item, await composioProjectOf(workspaceId))
+    await assertVaultSignInOffered(workspaceId, item)
     const authConfigId = configuredAuthConfig(app)
     const state = createComposioState()
     const userId = await composioVaultUserId(workspaceId, item)
@@ -73,7 +86,7 @@ export async function beginVaultComposio(req: Request, workspaceId: number, item
 export async function beginVaultManaged(req: Request, workspaceId: number, item: VaultItemSummary, mobileGrant?: string): Promise<VaultSignInStart> {
     if (!item.managed) throw new AppError('vaultEntryOtherServer')
     const { provider: providerId, serverName } = item.managed
-    await assertSignInOffered(workspaceId, { managed: true, provider: providerId })
+    await assertVaultSignInOffered(workspaceId, item)
     const { oauth, clientId } = configuredProvider(providerId)
     const { verifier, challenge, state } = createPkce()
     const ctx: ManagedOAuthContext = { verifier, agentId: '', key: item.id, provider: providerId, serverName, redirectUri: managedCallbackUrl(req, providerId), vault: { itemId: item.id, workspaceId }, ...(mobileGrant ? { mobileGrant } : {}) }

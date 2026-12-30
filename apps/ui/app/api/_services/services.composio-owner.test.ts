@@ -6,7 +6,7 @@ import { resetServiceConnection, uninstallService } from './services.service'
 
 // The registry of a coworker is a file its box can write, and the hub's Composio key acts for any user:
 // whatever account the file names, removing or resetting the app only revokes the coworker's own (RER-1996).
-// Everything between the two routes and Composio's API is real here, only the engine is not.
+// Everything between the two routes and Composio's API is real here, only the engine and the team's activation are not.
 vi.mock('@/app/api/_services/chat.service', () => ({ resolveAgentTarget: vi.fn(async () => ({ conn: {}, engineAgentId: 'engine-agent' })) }))
 vi.mock('@/lib/services/registry', async importOriginal => ({
     ...(await importOriginal<typeof import('@/lib/services/registry')>()),
@@ -14,6 +14,7 @@ vi.mock('@/lib/services/registry', async importOriginal => ({
     upsertRegistryEntry: vi.fn(),
     removeRegistryEntry: vi.fn(),
 }))
+vi.mock('@/lib/services/team-activation', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/services/team-activation')>()), assertAppActivated: vi.fn() }))
 vi.mock('@/lib/engine/client', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/engine/client')>()), patchMcpServers: vi.fn() }))
 
 const COWORKER = '11111111-1111-4111-8111-111111111111'

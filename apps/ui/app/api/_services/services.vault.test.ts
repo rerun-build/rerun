@@ -446,3 +446,31 @@ describe('uninstalling and resetting an entry the Vault lends', () => {
         expect(deleteConnectorToken).toHaveBeenCalledWith(expect.anything(), 'engine-agent', 'linear')
     })
 })
+
+describe('an app only the team turns on, in a workspace it was not turned on for', () => {
+    const manifest = { ...MANIFEST, authMethods: [oauthMethod, keyMethod, composioMethod] }
+    beforeEach(() => void withServiceRole(fakeSupabase((table, calls) => {
+        if (table !== 'services') return { data: [] }
+        return calls.some(call => call.args[0] === 'team_activation') ? { data: [{ slug: 'linear', name: 'Linear', manifest }] } : { data: { manifest, enabled: true } }
+    })))
+
+    it('is refused before anything is written', async () => {
+        await expect(installService('agent-1', 'linear', { TOKEN: 't' }, 'key')).rejects.toMatchObject({ code: 'appNeedsTeamActivation', params: { name: 'Linear' } })
+        await expect(installService('foreman', 'linear', {}, 'oauth')).rejects.toMatchObject({ code: 'appNeedsTeamActivation' })
+        expect(compileIntoVault).not.toHaveBeenCalled()
+        expect(createVaultItem).not.toHaveBeenCalled()
+        expect(upsertRegistryEntry).not.toHaveBeenCalled()
+    })
+
+    it('is still lent from an account the Vault already has connected', async () => {
+        vi.mocked(listVaultItems).mockResolvedValue([vaultItem({ id: 'shared', agentIds: ['other-agent'] })])
+        await expect(installService('agent-1', 'linear', {}, 'oauth')).resolves.toMatchObject({ status: 'installed' })
+        expect(compileIntoVault).not.toHaveBeenCalled()
+    })
+
+    it('keeps the token of a connected account it refuses to connect again', async () => {
+        vi.mocked(readRegistry).mockResolvedValue({ services: { linear: entry({ vaultItemId: 'item-1', oauth: { serverName: 'linear', url: 'https://mcp.linear.test' } }) } })
+        await expect(resetServiceConnection('agent-1', 'linear')).rejects.toMatchObject({ code: 'appNeedsTeamActivation' })
+        expect(deleteConnectorToken).not.toHaveBeenCalled()
+    })
+})

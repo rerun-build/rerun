@@ -27,15 +27,14 @@ vi.mock('./workspace-engine.service', () => ({ findWorkspaceEngine: vi.fn(), get
 vi.mock('./agent.service', () => ({ changeAgentHandle: vi.fn(), createAgent: vi.fn(), deleteAgent: vi.fn(), moveAgentToBox: vi.fn(), renameAgent: vi.fn() }))
 vi.mock('./agent-setup.service', () => ({ declareService: vi.fn(), installServiceSlugs: vi.fn() }))
 vi.mock('./chat.service', () => ({ ensureSessionRow: vi.fn(), resolveAgentTarget: vi.fn() }))
+vi.mock('./service-catalog.service', () => ({ listCatalogServices: vi.fn(), searchCatalogServices: vi.fn() }))
 vi.mock('./services.service', () => {
     const loadManifest = vi.fn()
     return {
         allocateServiceInstance: vi.fn(),
-        listCatalogServices: vi.fn(),
         listInstalledServices: vi.fn(),
         loadManifest,
         loadWorkspaceManifest: (slug: string) => loadManifest(slug),
-        searchCatalogServices: vi.fn(),
         toAuthMethodSummaries: vi.fn(() => []),
         uninstallService: vi.fn(),
     }

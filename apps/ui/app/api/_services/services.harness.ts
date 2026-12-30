@@ -107,6 +107,8 @@ export const catalog: SupabaseResolver = (table, calls) => {
     if (table === 'workspaces') return { data: { id: 1, plan: paidApps.plan } }
     if (table === 'workspace_apps') return { data: paidApps.given.map(app_slug => ({ app_slug })) }
     if (table !== 'services') return undefined
+    // None of these apps is kept for the team to turn on.
+    if (calls.some(call => call.args[0] === 'team_activation')) return { data: [] }
     const slug = eqSlug(calls)
     if (typeof slug === 'string') return { data: MANIFESTS[slug] ? { manifest: MANIFESTS[slug], enabled: true } : null }
     return {

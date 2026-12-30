@@ -16,7 +16,9 @@ import { searchDocs } from '@/lib/foreman/search-docs'
 import { fetchPublic } from '@/lib/net/public-fetch'
 import { RERUN_BRAND } from '@rerun/contracts'
 import { dispatchHubTool } from './hub-dispatch.service'
-import { getServiceDetails, installService, installedFromRegistry, listCatalogServices, listInstalledServices, markComposioAuthorized, markServiceAuthorized, resetServiceConnection, searchServices, uninstallService } from './services.service'
+import { NoEngineError } from './no-engine-error'
+import { listCatalogServices } from './service-catalog.service'
+import { getServiceDetails, installService, installedFromRegistry, listInstalledServices, markComposioAuthorized, markServiceAuthorized, resetServiceConnection, searchServices, uninstallService } from './services.service'
 
 const brands = vi.hoisted(() => new Map<number, string | null>())
 vi.mock('@/lib/brand/workspace', async importOriginal => {
@@ -313,6 +315,22 @@ describe('getServiceDetails', () => {
             brands.clear()
             vi.unstubAllEnvs()
         }
+    })
+
+    it('knows an app is turned on for the workspace of a coworker without a machine', async () => {
+        const details = async (activated: object[]) => {
+            withServiceRole(fakeSupabase((table, calls) => {
+                if (table === 'agents') return { data: { id: 'agent', workspace_id: 7 } }
+                if (table === 'service_activations') return { data: calls.some(call => call.method === 'eq' && call.args[0] === 'workspace_id' && call.args[1] === 7) ? activated : [] }
+                if (table === 'services' && calls.some(call => call.args[0] === 'team_activation')) return { data: [{ slug: 'gmail', name: 'Gmail', manifest: {} }] }
+                return catalog(table, calls)
+            }))
+            vi.mocked(resolveAgentTarget).mockRejectedValueOnce(new NoEngineError()).mockRejectedValueOnce(new NoEngineError())
+            return getServiceDetails('agent', 'gmail')
+        }
+
+        expect((await details([{ service_slug: 'gmail' }])).needsTeamActivation).toBeUndefined()
+        expect((await details([])).needsTeamActivation).toBe(true)
     })
 })
 

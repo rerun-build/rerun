@@ -593,6 +593,7 @@
     "extraScopeRefused": "{name} 拒绝了同事请求的额外权限。请重新连接，以它允许的权限登录。",
     "noOAuthClient": "此提供商没有可用的 OAuth 客户端",
     "signInNotOffered": "无法在此工作区连接 {provider}。",
+    "appNeedsTeamActivation": "{name} 会产生额外费用，由我们的团队按需开通。请联系支持团队，为此工作区开通。",
     "signInRedirectNotAllowed": "{server} 不允许 {brand} 登录。同事仍然可以在它的浏览器中使用它。",
     "clientRegistrationRefused": "{server} 拒绝了登录：{reason}",
     "signInHostNotFound": "在公共互联网上找不到 {host}。请检查地址。如果服务器位于 Tailscale 或 VPN 这类私有网络中，请为它提供公网地址，例如使用 Tailscale Funnel 或 Cloudflare Tunnel：登录在我们的服务器上运行。",

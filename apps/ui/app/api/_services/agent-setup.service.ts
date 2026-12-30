@@ -4,6 +4,7 @@ import { resolveAgentTarget } from '@/app/api/_services/chat.service'
 import { compileService } from '@/lib/services/compiler'
 import { type ServiceManifest, autoInstallableMethod, isPaidApp } from '@/lib/services/manifest'
 import { readRegistry } from '@/lib/services/registry'
+import { isTeamActivationRefusal } from '@/lib/services/team-activation'
 import type { ServiceChecklistItem } from '@/lib/services/types'
 import { type CoworkerLook, type PinnedModel } from '@rerun/contracts'
 import { pickedCoworkerAddress } from '@/lib/email/coworker-address'
@@ -17,7 +18,8 @@ import { installService, loadWorkspaceManifest, markServiceNeedsConfig, toAuthMe
 
 // Install each catalog service onto an agent. Services with required secrets can't be
 // auto-supplied, so they're marked needs_config and returned in the checklist for the user
-// to finish; the rest are compiled immediately. Unknown/disabled slugs are skipped.
+// to finish; the rest are compiled immediately. Unknown/disabled slugs are skipped, and so is an app
+// only the team turns on: it never stops the coworker from being created.
 export async function installServiceSlugs(agentId: string, slugs: string[], actor?: Actor): Promise<ServiceChecklistItem[]> {
     const checklist: ServiceChecklistItem[] = []
     if (slugs.length === 0) return checklist
@@ -26,7 +28,10 @@ export async function installServiceSlugs(agentId: string, slugs: string[], acto
         // An app the workspace's edition cannot connect is skipped like a disabled one.
         const manifest = await loadWorkspaceManifest(await currentServiceSlug(slug), workspaceId)
         if (!manifest) continue
-        const declared = await declareService(agentId, manifest, actor)
+        const declared = await declareService(agentId, manifest, actor).catch(err => {
+            if (isTeamActivationRefusal(err)) return 'refused' as const
+            throw err
+        })
         if (declared === 'needs_config') checklist.push({ slug: manifest.slug, name: manifest.name, authMethods: toAuthMethodSummaries(manifest) })
     }
     return checklist

@@ -57,6 +57,8 @@ export type ServiceSearchResult = {
     verified: boolean
     // An app Rerun runs itself (LinkedIn Pro, Slack), connected in its own window.
     paidApp?: boolean
+    // Only Rerun's team turns this app on, and it has not for this workspace.
+    needsTeamActivation?: boolean
     // Sold per call on the Rerun credit (X): shown with the Pro badge too.
     creditSold?: boolean
     // Every way to connect it goes through Composio, a third party the data passes through.
@@ -84,6 +86,8 @@ export type ServiceDetails = {
     // Same contract as ServiceSearchResult.installed: usable now, not merely declared.
     installed: boolean
     installStatus: AgentServiceStatus | null
+    // Only Rerun's team turns this app on, and it has not for this workspace.
+    needsTeamActivation?: boolean
     // The method the current install used (if installed), so the UI re-opens the right one.
     installedMethodId?: string
     // Pending sign-in target of an existing needs_auth entry, so the UI can jump straight to

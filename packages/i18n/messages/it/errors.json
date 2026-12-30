@@ -593,6 +593,7 @@
     "extraScopeRefused": "{name} ha rifiutato il permesso aggiuntivo richiesto da un coworker. Collega di nuovo per accedere con i permessi che consente.",
     "noOAuthClient": "Nessun client OAuth disponibile per questo provider",
     "signInNotOffered": "{provider} non può essere collegato in questo workspace.",
+    "appNeedsTeamActivation": "{name} viene attivato dal nostro team su richiesta, perché comporta costi aggiuntivi. Contatta l'assistenza per farlo attivare in questo workspace.",
     "signInRedirectNotAllowed": "{server} non permette l'accesso a {brand}. Un coworker può comunque usarlo nel suo browser.",
     "clientRegistrationRefused": "{server} ha rifiutato l'accesso: {reason}",
     "signInHostNotFound": "{host} non si trova su internet pubblico. Controlla l'indirizzo. Se il server è su una rete privata come Tailscale o una VPN, dagli un indirizzo pubblico, ad esempio con Tailscale Funnel o Cloudflare Tunnel: l'accesso passa dai nostri server.",

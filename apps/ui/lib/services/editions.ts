@@ -5,6 +5,7 @@ import { authConfigIdFor, signInProject } from '@/lib/composio/client'
 import { AppError } from '@/lib/i18n/action-error'
 import { isPreRegistered } from '@/lib/mcp-oauth'
 import type { AuthMethod, ServiceManifest } from './manifest'
+import { assertAppActivated, assertMcpServerActivated } from './team-activation'
 
 // A white label workspace never meets Rerun's name: not on a sign-in page, not on a consent screen,
 // not in an address bar. So a way of connecting an app belongs to the editions it can serve that way:
@@ -48,10 +49,20 @@ export function manifestForEdition<T extends Pick<ServiceManifest, 'authMethods'
     return { ...manifest, authMethods: authMethods.some(method => method.recommended) ? authMethods : authMethods.map((method, index) => ({ ...method, recommended: index === 0 })) }
 }
 
-// The last guard before a consent screen: an app the catalog hides still reaches here from a custom
-// server pointed at the same address, or from an entry installed before.
-export async function assertSignInOffered(workspaceId: number, signIn: { managed: true; provider: string } | { mcpUrl: string }): Promise<void> {
-    if ((await workspaceEdition(workspaceId)) === 'classic') return
+// `app`: the slug or the registry key of the catalog app that signs in. `ownClient`: the person's own
+// OAuth app, billed to them.
+export type SignIn = { managed: true; provider: string; app: string } | { composio: true; app: string } | { mcpUrl: string; ownClient: boolean }
+
+async function assertEditionOffers(workspaceId: number, signIn: SignIn): Promise<void> {
+    if ('composio' in signIn || (await workspaceEdition(workspaceId)) === 'classic') return
     if ('managed' in signIn) throw new AppError('signInNotOffered', { provider: signIn.provider })
     if (hasRerunClient(signIn.mcpUrl)) throw new AppError('signInNotOffered', { provider: new URL(signIn.mcpUrl).hostname })
+}
+
+// The last guard before a consent screen: an app the catalog hides, or one only the team turns on, still
+// reaches here from a custom server pointed at the same address, or from an entry installed before.
+export async function assertSignInOffered(workspaceId: number, signIn: SignIn): Promise<void> {
+    await assertEditionOffers(workspaceId, signIn)
+    if (!('mcpUrl' in signIn)) await assertAppActivated(workspaceId, signIn.app)
+    else if (!signIn.ownClient) await assertMcpServerActivated(workspaceId, signIn.mcpUrl)
 }

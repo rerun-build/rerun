@@ -86,6 +86,8 @@ export const vaultCatalogAppSchema = z.object({
     paidApp: paidAppSlugSchema.optional(),
     // An app Rerun pays per call (X): what one unit of it (`post`) takes off the Rerun credit.
     usagePrice: vaultUsagePriceSchema.optional(),
+    // Only Rerun's team turns this app on, and it has not for this workspace: contact the support.
+    needsTeamActivation: z.boolean().optional(),
 })
 export type VaultCatalogAppView = z.infer<typeof vaultCatalogAppSchema>
 

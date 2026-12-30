@@ -3907,6 +3907,39 @@ export type Database = {
           },
         ]
       }
+      service_activations: {
+        Row: {
+          activated_at: string
+          service_slug: string
+          workspace_id: number
+        }
+        Insert: {
+          activated_at?: string
+          service_slug: string
+          workspace_id: number
+        }
+        Update: {
+          activated_at?: string
+          service_slug?: string
+          workspace_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "service_activations_service_slug_fkey"
+            columns: ["service_slug"]
+            isOneToOne: false
+            referencedRelation: "services"
+            referencedColumns: ["slug"]
+          },
+          {
+            foreignKeyName: "service_activations_workspace_id_fkey"
+            columns: ["workspace_id"]
+            isOneToOne: false
+            referencedRelation: "workspaces"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       services: {
         Row: {
           can: string
@@ -3923,6 +3956,7 @@ export type Database = {
           slug: string
           summary: string
           summary_i18n: Json
+          team_activation: boolean
           updated_at: string
           verified: boolean
         }
@@ -3941,6 +3975,7 @@ export type Database = {
           slug: string
           summary?: string
           summary_i18n?: Json
+          team_activation?: boolean
           updated_at?: string
           verified?: boolean
         }
@@ -3959,6 +3994,7 @@ export type Database = {
           slug?: string
           summary?: string
           summary_i18n?: Json
+          team_activation?: boolean
           updated_at?: string
           verified?: boolean
         }

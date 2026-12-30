@@ -6,6 +6,7 @@ import { resolveAgentTarget } from '@/app/api/_services/chat.service'
 import { loadManifest } from '@/app/api/_services/services.service'
 import { authConfigIdFor, composioConfigured, initiateConnectedAccount } from '@/lib/composio/client'
 import { composioProjectOf } from '@/lib/composio/project'
+import { assertSignInOffered } from '@/lib/services/editions'
 import { setContextCookie } from '@/lib/oauth/context-cookie'
 import { composioUserForKey } from '@/lib/vault/composio'
 import { COMPOSIO_COOKIE_PATH, COMPOSIO_COOKIE_PREFIX, type ComposioOAuthContext, composioCallbackUrl, createComposioState, encodeComposioContext } from '@/lib/composio/oauth'
@@ -29,6 +30,7 @@ export async function POST(req: Request) {
         const agentId = body.agentId ?? ''
         const key = body.key ?? body.slug ?? ''
         const { actor } = await assertPermissionOnAgent(agentId, 'apps.connect')
+        await assertSignInOffered(actor.workspaceId, { composio: true, app: key })
 
         const project = await composioProjectOf(actor.workspaceId)
         if (!composioConfigured(project)) return NextResponse.json(refusal('composioNotConfigured'), { status: 400 })

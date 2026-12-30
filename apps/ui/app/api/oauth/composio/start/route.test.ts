@@ -9,7 +9,7 @@ import { decodeComposioContext, openComposioReturn } from '@/lib/composio/oauth'
 import { getVaultItem } from '@/lib/engine/vault-client'
 import { serviceManifestSchema } from '@/lib/services/manifest'
 import { readRegistry, type RegistryEntry, type ServiceRegistry } from '@/lib/services/registry'
-import { fakeSupabase } from '@/test/supabase-fake'
+import { fakeSupabase, tableResolver } from '@/test/supabase-fake'
 import { withServiceRole } from '@/test/service-role'
 import { POST } from './route'
 
@@ -61,6 +61,16 @@ describe('POST /api/oauth/composio/start', () => {
         expect(initiateConnectedAccount).toHaveBeenCalledWith('rerun', composioUserId(AGENT_ID), 'ac_gmail', expect.any(String))
         const back = new URL(vi.mocked(initiateConnectedAccount).mock.lastCall![3]).searchParams.get('b')
         expect(openComposioReturn(back)).toEqual({ workspaceId: expect.any(Number), userId: composioUserId(AGENT_ID), authConfigId: 'ac_gmail' })
+    })
+
+    it('refuses an app only the team turns on, before the provider hears of it', async () => {
+        withServiceRole(fakeSupabase(tableResolver({ services: [{ slug: 'gmail', name: 'Gmail', team_activation: true, manifest: MANIFEST }] })))
+        vi.mocked(readRegistry).mockResolvedValue({ services: { gmail: entry } })
+
+        const res = await start()
+
+        expect(await res.json()).toMatchObject({ code: 'appNeedsTeamActivation' })
+        expect(initiateConnectedAccount).not.toHaveBeenCalled()
     })
 
     it("names the workspace it started in, which the callback's popup cannot", async () => {

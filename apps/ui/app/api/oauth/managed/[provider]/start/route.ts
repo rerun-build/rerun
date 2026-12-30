@@ -1,7 +1,7 @@
 import { signedInUserId } from '@/app/api/_auth/access'
 import { assertPermissionOnAgent } from '@/app/api/_auth/permissions'
 import { assertCanAdd, readItem, vaultContext } from '@/app/api/_services/vault.service'
-import { beginVaultManaged } from '@/app/api/_services/vault-sign-in.service'
+import { assertVaultSignInOffered, beginVaultManaged } from '@/app/api/_services/vault-sign-in.service'
 import { resolveAgentTarget } from '@/app/api/_services/chat.service'
 import { MANAGED_COOKIE_PATH, MANAGED_COOKIE_PREFIX, type ManagedOAuthContext, buildManagedAuthorizeUrl, encodeManagedContext, managedCallbackUrl } from '@/lib/managed/oauth'
 import { createPkce } from '@/lib/oauth/pkce'
@@ -28,7 +28,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ provide
             await assertCanAdd(vault.actor)
             const item = await readItem(vault, body.vaultItemId)
             if (item.managed?.provider !== providerId) return NextResponse.json(refusal('vaultEntryOtherServer'), { status: 400 })
-            await assertSignInOffered(vault.actor.workspaceId, { managed: true, provider: provider.label })
+            await assertVaultSignInOffered(vault.actor.workspaceId, item)
             const from = await requestHostReturn(req)
             if (from) return startOnRerunHost(from, { agentId: '', workspaceId: vault.actor.workspaceId, userId: signedInUserId(vault.actor) }, { flow: 'managed', provider: providerId, key: item.id, serverName: item.managed.serverName, vaultItem: item.id })
             const { url, cookie } = await beginVaultManaged(req, vault.actor.workspaceId, item)
@@ -37,14 +37,15 @@ export async function POST(req: Request, { params }: { params: Promise<{ provide
         const agentId = body.agentId ?? ''
         const key = body.key ?? body.slug ?? ''
         const { actor } = await assertPermissionOnAgent(agentId, 'apps.connect')
-        await assertSignInOffered(actor.workspaceId, { managed: true, provider: provider.label })
+        await assertSignInOffered(actor.workspaceId, { managed: true, provider: provider.label, app: key })
 
         // The token is stored under this name and the compiled server reads it back from there, so
-        // the registry entry wins over whatever the page sent.
+        // the registry entry wins over whatever the page sent. The app checked above is the one that
+        // signs in only if its entry waits on this very provider.
         const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'apps.connect', actor)
-        const entry = resolveRegistryEntry(await readRegistry(conn, engineAgentId), key)?.entry
-        const serverName = entry?.managed?.serverName || body.serverName
-        if (!serverName) return NextResponse.json(refusal('noProviderConnectionToSetUp', { key, provider: provider.label }), { status: 400 })
+        const managed = resolveRegistryEntry(await readRegistry(conn, engineAgentId), key)?.entry.managed
+        const serverName = managed?.serverName || body.serverName
+        if (managed?.provider !== providerId || !serverName) return NextResponse.json(refusal('noProviderConnectionToSetUp', { key, provider: provider.label }), { status: 400 })
 
         const clientId = process.env[provider.oauth.clientIdEnv]
         if (!clientId) return NextResponse.json(refusal('providerNotConfigured', { provider: provider.label }), { status: 400 })

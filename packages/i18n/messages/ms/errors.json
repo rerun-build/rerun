@@ -593,6 +593,7 @@
     "extraScopeRefused": "{name} menolak kebenaran tambahan yang diminta coworker. Sambung semula untuk log masuk dengan kebenaran yang dibenarkan.",
     "noOAuthClient": "Tiada klien OAuth tersedia untuk penyedia ini",
     "signInNotOffered": "{provider} tidak boleh disambungkan dalam ruang kerja ini.",
+    "appNeedsTeamActivation": "{name} diaktifkan oleh pasukan kami atas permintaan kerana melibatkan kos tambahan. Hubungi sokongan untuk mengaktifkannya bagi ruang kerja ini.",
     "signInRedirectNotAllowed": "{server} tidak membenarkan {brand} log masuk. Coworker masih boleh menggunakannya dalam pelayarnya.",
     "clientRegistrationRefused": "{server} menolak log masuk: {reason}",
     "signInHostNotFound": "{host} tidak ditemui di internet awam. Semak alamat. Jika pelayan berada pada rangkaian peribadi seperti Tailscale atau VPN, beri alamat awam, contohnya dengan Tailscale Funnel atau Cloudflare Tunnel: log masuk berjalan pada pelayan kami.",

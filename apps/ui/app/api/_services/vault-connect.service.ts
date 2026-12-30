@@ -1,7 +1,7 @@
 import type { Actor } from '@/app/api/_auth/access'
 import { claimParkedSignIn } from '@/app/api/_services/oauth-claim.service'
 import { assertCanAdd, markVaultEntryAuthorized, readItem, vaultContext } from '@/app/api/_services/vault.service'
-import { connectVaultComposio, connectVaultManaged, discardVaultComposioAccount } from '@/app/api/_services/vault-sign-in.service'
+import { assertVaultSignInOffered, connectVaultComposio, connectVaultManaged, discardVaultComposioAccount } from '@/app/api/_services/vault-sign-in.service'
 import { requestingDesktop, vaultConnectUrl } from '@/app/api/v1/_lib/service-view'
 import { ApiError } from '@/lib/api-error'
 import { AppError, refusal } from '@/lib/i18n/action-error'
@@ -18,7 +18,7 @@ export async function startVaultSignIn(req: Request, itemId: string, actor?: Act
     const { actor: member } = ctx
     await assertCanAdd(member)
     const item = await readItem(ctx, itemId)
-    if (!item.oauth && !item.managed && !item.composio) throw new AppError('vaultEntryOtherServer')
+    await assertVaultSignInOffered(member.workspaceId, item)
     if (member.kind !== 'user') throw new AppError('authorizationFailed')
     return { url: vaultConnectUrl(req, member, item.id), returnUrl: appReturnBase(requestingDesktop(req)) }
 }

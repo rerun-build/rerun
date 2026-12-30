@@ -30,6 +30,7 @@ import { loadManifest, loadWorkspaceManifest, toAuthMethodSummaries } from './se
 import { assertSignInConfigured } from './vault-sign-in.service'
 import { composioProjectOf } from '@/lib/composio/project'
 import { type Edition, manifestForEdition, workspaceEdition } from '@/lib/services/editions'
+import { assertAppActivated, lockedSlugs } from '@/lib/services/team-activation'
 import { refuseMaskedKey, testConnection } from './connection-test.service'
 import { readAgentVariables } from '@/lib/services/agent-variables.server'
 import type { EngineConnection } from '@/lib/engine/types'
@@ -82,6 +83,7 @@ export async function addVaultService(input: AddVaultServiceInput, actor?: Actor
     const coworkers = await Promise.all((input.agentIds ?? []).map(id => assertManagesCoworker(ctx, id)))
     const manifest = await loadWorkspaceManifest(input.slug, ctx.actor.workspaceId)
     if (!manifest) throw new Error(`Service not found: ${input.slug}`)
+    await assertAppActivated(ctx.actor.workspaceId, manifest.slug)
     const method = getMethod(manifest, input.authMethodId)
     if (!VAULT_METHOD_KINDS.has(method.kind)) throw new AccessDeniedError('vaultMethodUnsupported')
     assertSignInConfigured(manifest, method, await composioProjectOf(ctx.actor.workspaceId))
@@ -149,6 +151,7 @@ export async function reconfigureVaultService(itemId: string, values: Record<str
     if (!current.slug) throw new Error('Only a catalog app is configured through its install form')
     const manifest = await loadManifest(current.slug)
     if (!manifest) throw new Error(`Service not found: ${current.slug}`)
+    await assertAppActivated(ctx.actor.workspaceId, manifest.slug)
     const method = getMethod(manifest, authMethodId ?? current.authMethodId)
     if (!VAULT_METHOD_KINDS.has(method.kind)) throw new AccessDeniedError('vaultMethodUnsupported')
     if (missingRequiredInputs(method, values).length > 0) return { status: 'needs_config', item: current, authMethods: toAuthMethodSummaries(manifest), authMethodId: method.id }
@@ -162,7 +165,7 @@ export async function reconfigureVaultService(itemId: string, values: Record<str
 
 // The catalog as the Vault offers it: no coworker to read installs from, and only the sign-in methods
 // the Vault holds, plus the paid apps the plan sells.
-function toVaultCatalogApps(rows: CatalogRow[], paidApps: Set<AppSlug>, edition: Edition): VaultCatalogApp[] {
+function toVaultCatalogApps(rows: CatalogRow[], paidApps: Set<AppSlug>, edition: Edition, locked: ReadonlySet<string>): VaultCatalogApp[] {
     return rows.flatMap((row): VaultCatalogApp[] => {
         const manifest = row.manifest && manifestForEdition(row.manifest, edition)
         if (!manifest) return []
@@ -172,7 +175,7 @@ function toVaultCatalogApps(rows: CatalogRow[], paidApps: Set<AppSlug>, edition:
         const authMethods = toAuthMethodSummaries(manifest).filter(method => VAULT_METHOD_KINDS.has(method.kind))
         if (authMethods.length === 0) return []
         const usagePrice = catalogUsagePrice(manifest)
-        return [{ ...app, authMethods, ...(usagePrice ? { usagePrice } : {}) }]
+        return [{ ...app, authMethods, ...(usagePrice ? { usagePrice } : {}), ...(locked.has(row.slug) ? { needsTeamActivation: true } : {}) }]
     })
 }
 
@@ -184,13 +187,13 @@ export async function vaultCatalog(workspaceId: number, { query, connects = () =
         const app = appOfService(slug)
         return !isAppSlug(app) || connects(app)
     }
-    const [catalog, flags, hidden, edition] = await Promise.all([catalogRows(), paidAppFlags(), hiddenSlugsOf(workspaceId, replacement => !connectsService(replacement)), workspaceEdition(workspaceId)])
+    const [catalog, flags, hidden, edition, locked] = await Promise.all([catalogRows(), paidAppFlags(), hiddenSlugsOf(workspaceId, replacement => !connectsService(replacement)), workspaceEdition(workspaceId), lockedSlugs(workspaceId)])
     const rows = catalog.filter(row => !hidden.includes(row.slug))
     const paidApps = APP_SLUGS.filter(slug => flags[slug] && connects(slug))
-    if (text) return toVaultCatalogApps(rows.filter(row => row.name.toLowerCase().includes(text) || row.slug.includes(text)), new Set(paidApps), edition)
+    if (text) return toVaultCatalogApps(rows.filter(row => row.name.toLowerCase().includes(text) || row.slug.includes(text)), new Set(paidApps), edition, locked)
     // Browsed without a query, the paid apps come first, ahead of the catalog by name.
     const pinned = new Set<string>(paidApps.map(slug => appInfo(slug).serviceSlug))
-    return toVaultCatalogApps([...rows.filter(row => pinned.has(row.slug)), ...rows.filter(row => !pinned.has(row.slug))], new Set(paidApps), edition)
+    return toVaultCatalogApps([...rows.filter(row => pinned.has(row.slug)), ...rows.filter(row => !pinned.has(row.slug))], new Set(paidApps), edition, locked)
 }
 
 // The apps of the catalog sold per call on the Rerun credit (X), listed beside the paid apps. None
@@ -198,9 +201,9 @@ export async function vaultCatalog(workspaceId: number, { query, connects = () =
 export async function creditSoldApps(workspaceId: number): Promise<VaultCatalogApp[]> {
     const slugs = creditSoldServiceSlugs()
     if (slugs.length === 0) return []
-    const [rows, edition, closed] = await Promise.all([catalogRows(), workspaceEdition(workspaceId), closedCreditApps(workspaceId)])
+    const [rows, edition, closed, locked] = await Promise.all([catalogRows(), workspaceEdition(workspaceId), closedCreditApps(workspaceId), lockedSlugs(workspaceId)])
     if (closed.length > 0) return []
-    return toVaultCatalogApps(rows.filter(row => slugs.includes(row.slug)), new Set(), edition).filter(app => app.usagePrice)
+    return toVaultCatalogApps(rows.filter(row => slugs.includes(row.slug)), new Set(), edition, locked).filter(app => app.usagePrice)
 }
 
 export type AddVaultSecretInput = { name: string; key: string; value: string; agentIds?: string[] }

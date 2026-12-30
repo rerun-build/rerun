@@ -593,6 +593,7 @@
     "extraScopeRefused": "{name} rechazó el permiso adicional que pidió un coworker. Vuelve a conectarte para iniciar sesión con los permisos que permite.",
     "noOAuthClient": "No hay ningún cliente OAuth disponible para este proveedor",
     "signInNotOffered": "{provider} no se puede conectar en este workspace.",
+    "appNeedsTeamActivation": "Nuestro equipo activa {name} a petición, porque tiene costes adicionales. Contacta con soporte para que lo activen en este workspace.",
     "signInRedirectNotAllowed": "{server} no deja que {brand} inicie sesión. Un coworker puede usarlo igualmente en su navegador.",
     "clientRegistrationRefused": "{server} rechazó el inicio de sesión: {reason}",
     "signInHostNotFound": "No se encuentra {host} en internet público. Revisa la dirección. Si el servidor está en una red privada como Tailscale o una VPN, dale una dirección pública, por ejemplo con Tailscale Funnel o Cloudflare Tunnel: el inicio de sesión se ejecuta en nuestros servidores.",

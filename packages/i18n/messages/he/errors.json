@@ -593,6 +593,7 @@
     "extraScopeRefused": "{name} דחה את ההרשאה הנוספת שעמית ביקש. יש להתחבר מחדש כדי להיכנס עם ההרשאות שהוא מאפשר.",
     "noOAuthClient": "אין לקוח OAuth זמין לספק הזה",
     "signInNotOffered": "לא ניתן לחבר את {provider} בסביבת העבודה הזו.",
+    "appNeedsTeamActivation": "{name} מופעל על ידי הצוות שלנו לפי בקשה, כי הוא כרוך בעלויות נוספות. יש לפנות לתמיכה כדי להפעיל אותו בסביבת העבודה הזו.",
     "signInRedirectNotAllowed": "{server} לא מאפשר ל-{brand} להתחבר. עמית עדיין יכול להשתמש בו בדפדפן שלו.",
     "clientRegistrationRefused": "{server} דחה את ההתחברות: {reason}",
     "signInHostNotFound": "לא ניתן למצוא את {host} באינטרנט הציבורי. יש לבדוק את הכתובת. אם השרת נמצא ברשת פרטית כמו Tailscale או VPN, יש לתת לו כתובת ציבורית, למשל באמצעות Tailscale Funnel או Cloudflare Tunnel: ההתחברות פועלת בשרתים שלנו.",

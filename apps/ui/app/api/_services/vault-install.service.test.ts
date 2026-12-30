@@ -4,6 +4,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createVaultItem, deleteVaultItem, getVaultItem, getVaultItemMcpStatuses, listVaultItems, patchVaultItem, updateVaultItemEnv } from '@/lib/engine/vault-client'
 import { serviceManifestSchema } from '@/lib/services/manifest'
 import { fetchPublic } from '@/lib/net/public-fetch'
+import { withServiceRole } from '@/test/service-role'
+import { fakeSupabase, tableResolver } from '@/test/supabase-fake'
 import { addTestedVaultMcp, addVaultApi, addVaultMcp, addVaultSecret, addVaultService, reconfigureVaultService, vaultCatalog } from './vault-install.service'
 import { vaultServerName } from '@/lib/vault/server-name'
 import { catalogRows } from './catalog-rows.service'
@@ -43,6 +45,7 @@ vi.mock('./vault.service', async () => ({
 beforeEach(() => {
     vi.clearAllMocks()
     vi.mocked(getVaultItemMcpStatuses).mockReset().mockResolvedValue(null)
+    withServiceRole(fakeSupabase())
 })
 
 const MCP_HEADERS = { 'x-rerun-key': '${RERUN_API_KEY}', 'x-rerun-agent': '${agent.id}' }
@@ -545,5 +548,40 @@ describe('Shopify with a Client ID and secret, from the Vault', () => {
         await addVaultService({ slug: 'shopify', values: CREDENTIALS, authMethodId: 'client_credentials' })
 
         expect(vi.mocked(createVaultItem).mock.calls[0][1].config).toMatchObject({ MYSHOPIFY_DOMAIN: 'walking-store.myshopify.com' })
+    })
+})
+
+describe('an app only the team turns on', () => {
+    const locked = (activatedIn: number[]) => void withServiceRole(fakeSupabase(tableResolver({ services: [{ ...GMAIL, team_activation: true }], service_activations: activatedIn.map(workspace_id => ({ service_slug: 'gmail', workspace_id })) })))
+
+    beforeEach(() => {
+        vi.stubEnv('COMPOSIO_API_KEY', 'key')
+        vi.mocked(loadManifest).mockResolvedValue(serviceManifestSchema.parse(GMAIL.manifest))
+        vi.mocked(toAuthMethodSummaries).mockImplementation(manifest => manifest.authMethods.map(method => ({ id: method.id, label: method.label, kind: method.kind, recommended: method.recommended, inputs: method.inputs, requiresSecrets: false })))
+        vi.mocked(listVaultItems).mockResolvedValue([])
+        vi.mocked(paidAppFlags).mockResolvedValue({ linkedin: true, whatsapp: true })
+        offered([GMAIL])
+    })
+
+    afterEach(() => vi.unstubAllEnvs())
+
+    it('stays in the catalogue of the Vault, marked, and adds nothing', async () => {
+        locked([])
+        expect((await vaultCatalog(7, { query: 'gmail' }))[0]).toMatchObject({ slug: 'gmail', needsTeamActivation: true })
+        await expect(addVaultService({ slug: 'gmail' })).rejects.toMatchObject({ code: 'appNeedsTeamActivation' })
+        expect(createVaultItem).not.toHaveBeenCalled()
+    })
+
+    it('leaves an entry as it is rather than configuring it again', async () => {
+        locked([])
+        vi.mocked(getVaultItem).mockResolvedValue({ id: 'item-1', kind: 'service', slug: 'gmail', authMethodId: 'composio', envKeys: [] } as never)
+        await expect(reconfigureVaultService('item-1', {}, undefined)).rejects.toMatchObject({ code: 'appNeedsTeamActivation' })
+        expect(patchVaultItem).not.toHaveBeenCalled()
+    })
+
+    it('connects as any other once the team turned it on', async () => {
+        locked([7])
+        expect((await vaultCatalog(7, { query: 'gmail' }))[0].needsTeamActivation).toBeFalsy()
+        await expect(addVaultService({ slug: 'gmail' })).resolves.toMatchObject({ status: 'needs_auth' })
     })
 })

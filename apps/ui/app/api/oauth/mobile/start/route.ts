@@ -41,7 +41,7 @@ async function dropUnclaimedSignIns(): Promise<void> {
 }
 
 async function mcpOAuthRedirect(req: Request, target: { workspaceId: number; brandName: string; agentId: string; serverName: string; url: string; mobileGrant: string; vault?: OAuthContext['vault']; extraScopes?: string[]; ownClient?: ClientInfo }): Promise<NextResponse> {
-    await assertSignInOffered(target.workspaceId, { mcpUrl: target.url })
+    await assertSignInOffered(target.workspaceId, { mcpUrl: target.url, ownClient: target.ownClient !== undefined })
     const discovered = withExtraScopes(await discoverAuthServer(target.url), target.extraScopes)
     const clientInfo = await resolveClient(discovered, target.url, req, target.brandName, target.ownClient)
     if (!clientInfo?.clientId) throw new Error('No OAuth client available for this provider')
@@ -126,7 +126,7 @@ export async function GET(req: Request) {
         if (details.managed) {
             const provider = getManagedProvider(details.managed.provider)
             if (!provider) throw new Error(`Unknown provider: ${details.managed.provider}`)
-            await assertSignInOffered(workspaceId, { managed: true, provider: provider.label })
+            await assertSignInOffered(workspaceId, { managed: true, provider: provider.label, app: key })
             const clientId = process.env[provider.oauth.clientIdEnv]
             if (!clientId) throw new Error(`${provider.label} is not configured on this server.`)
 
@@ -138,6 +138,7 @@ export async function GET(req: Request) {
         if (details.composio) {
             const project = await composioProjectOf(workspaceId)
             if (!composioConfigured(project)) throw new Error('Composio connections are not configured on this server.')
+            await assertSignInOffered(workspaceId, { composio: true, app: key })
             const manifest = await loadManifest(key)
             const method = manifest?.authMethods.find(m => m.kind === 'composio' && m.composio)
             const authConfigId = method?.composio && authConfigIdFor(method.composio, project)

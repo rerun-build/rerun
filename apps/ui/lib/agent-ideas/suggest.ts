@@ -6,6 +6,7 @@ import type { Database } from '@/app/api/database.types'
 import { workspaceBrand } from '@/lib/brand/workspace'
 import { workspaceAiDataOf } from '@/lib/workspace/ai-data.server'
 import type { CollectorCost } from '@/lib/company/explore/types'
+import { withoutLockedApps } from '@/lib/services/team-activation'
 import { selectAll } from '@/supabase/supabase-helpers'
 import { design } from './design'
 import { diagnose } from './diagnose'
@@ -24,7 +25,7 @@ const CATALOG_COLUMNS = ['slug', 'name', 'category', 'summary', 'icon'] as const
 async function loadCatalog(supabase: SupabaseClient<Database>, workspaceId: number): Promise<CatalogApp[]> {
     const { data, error } = await selectAll(supabase, 'services', CATALOG_COLUMNS, { enabled: true }, { column: 'slug' })
     if (error) throw new Error(error.message)
-    return onlyServedInWorkspace(data ?? [], workspaceId)
+    return withoutLockedApps(await onlyServedInWorkspace(data ?? [], workspaceId), workspaceId)
 }
 
 type StepResult<K extends SuggestStep> = { data: StepData[K]; highlights: string[]; cost?: CollectorCost }

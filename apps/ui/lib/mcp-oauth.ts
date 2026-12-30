@@ -33,7 +33,7 @@ import { RERUN_BRAND, signTokenRequest, type TokenAuthMethod, type VaultOAuth } 
 import { isIP } from 'node:net'
 import { discardBody } from '@/lib/net/discard-body'
 
-const trimSlash = (s: string) => s.replace(/(?<!\/)\/+$/, '')
+export const trimSlash = (s: string) => s.replace(/(?<!\/)\/+$/, '')
 
 export const OAUTH_COOKIE_PREFIX = 'mcp_oauth_'
 export const OAUTH_COOKIE_PATH = '/api/mcp/oauth'

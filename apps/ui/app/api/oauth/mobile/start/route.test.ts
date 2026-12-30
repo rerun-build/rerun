@@ -2,7 +2,7 @@ import { getServiceDetails, loadManifest } from '@/app/api/_services/services.se
 import { composioUserId, composioVaultOwnUserId, deleteConnectedAccount, initiateConnectedAccount } from '@/lib/composio/client'
 import { getVaultItem } from '@/lib/engine/vault-client'
 import { readRegistry } from '@/lib/services/registry'
-import { fakeSupabase } from '@/test/supabase-fake'
+import { fakeSupabase, tableResolver } from '@/test/supabase-fake'
 import { withServiceRole } from '@/test/service-role'
 import { decodeComposioContext, openComposioReturn } from '@/lib/composio/oauth'
 import { decodeManagedContext } from '@/lib/managed/oauth'
@@ -47,6 +47,7 @@ const serverTicket = () => mintConnectTicket({ agentId: 'agent-1', server: 'line
 beforeEach(() => {
     vi.stubEnv('MOBILE_OAUTH_TICKET_SECRET', 'test-secret')
     afterTasks = []
+    withServiceRole(fakeSupabase())
     workspaceBrand.mockReset().mockResolvedValue({ organizationId: null, name: 'Rerun' })
     hostOrganizationId.mockReset().mockResolvedValue(null)
     openPendingGrant.mockReset().mockResolvedValue(undefined)
@@ -65,6 +66,14 @@ describe('GET /api/oauth/mobile/start, for a server registered outside the catal
         expect(getCustomMcpServer).toHaveBeenCalledWith('agent-1', 'linear', { kind: 'workspace', workspaceId: 7 })
         const [cookie] = res.cookies.getAll()
         expect(decodeContext(cookie.value)).toMatchObject({ agentId: 'agent-1', serverName: 'linear', mcpUrl: 'https://mcp.linear.app/mcp', resource: 'https://mcp.linear.app/mcp', mobileGrant: expect.any(String) })
+    })
+
+    it('goes no further with the server of an app only the team turns on', async () => {
+        const manifest = { slug: 'linear', name: 'Linear', authMethods: [{ id: 'oauth', kind: 'oauth', mcpServers: [{ name: 'linear', transport: 'http', url: 'https://mcp.linear.app/mcp', oauth: {} }] }] }
+        withServiceRole(fakeSupabase(tableResolver({ services: [{ slug: 'linear', name: 'Linear', team_activation: true, manifest }] })))
+        const res = await open(serverTicket())
+        expect(res.headers.get('location') ?? '').not.toContain('linear.app/oauth')
+        expect(resolveClient).not.toHaveBeenCalled()
     })
 
     it('spends the ticket as the sign-in starts, and refuses a second start on it', async () => {

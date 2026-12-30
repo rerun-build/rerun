@@ -593,6 +593,7 @@
     "extraScopeRefused": "{name} heeft de extra toestemming geweigerd die een coworker vroeg. Koppel opnieuw om in te loggen met de toestemmingen die het toestaat.",
     "noOAuthClient": "Geen OAuth-client beschikbaar voor deze provider",
     "signInNotOffered": "{provider} kan niet worden gekoppeld in deze workspace.",
+    "appNeedsTeamActivation": "{name} wordt op aanvraag door ons team geactiveerd, omdat er extra kosten bij komen. Neem contact op met support om het voor deze workspace te laten activeren.",
     "signInRedirectNotAllowed": "{server} laat {brand} niet inloggen. Een coworker kan het nog wel in zijn browser gebruiken.",
     "clientRegistrationRefused": "{server} weigerde het inloggen: {reason}",
     "signInHostNotFound": "{host} is niet te vinden op het openbare internet. Controleer het adres. Staat de server in een privénetwerk zoals Tailscale of een VPN, geef hem dan een openbaar adres, bijvoorbeeld met Tailscale Funnel of Cloudflare Tunnel: het inloggen draait op onze servers.",

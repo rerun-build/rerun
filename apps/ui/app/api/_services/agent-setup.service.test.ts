@@ -8,8 +8,8 @@ import { pickedCoworkerAddress } from '@/lib/email/coworker-address'
 import { AppError } from '@/lib/i18n/action-error'
 import { createAgent } from './agent.service'
 import { modelPinOnMachine } from './agent-model.service'
-import { createAgentWithSetup, declareService } from './agent-setup.service'
-import { installService, markServiceNeedsConfig } from './services.service'
+import { createAgentWithSetup, declareService, installServiceSlugs } from './agent-setup.service'
+import { installService, loadWorkspaceManifest, markServiceNeedsConfig } from './services.service'
 
 const assertPermissionInSpace = vi.hoisted(() => vi.fn(async () => ({})))
 vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
@@ -21,7 +21,8 @@ vi.mock('./agent.service', () => ({ createAgent: vi.fn() }))
 vi.mock('@/lib/email/coworker-address', () => ({ pickedCoworkerAddress: vi.fn(async (_db: unknown, _workspaceId: number, localPart?: string) => localPart ?? null) }))
 vi.mock('./agent-model.service', () => ({ modelPinOnMachine: vi.fn() }))
 vi.mock('./space.service', () => ({ getSpaceConnection: vi.fn(async () => ({ baseUrl: 'https://engine.test' })) }))
-vi.mock('./services.service', () => ({ installService: vi.fn(), markServiceNeedsConfig: vi.fn(), toAuthMethodSummaries: vi.fn(() => []) }))
+vi.mock('./service-editions.service', () => ({ currentServiceSlug: async (slug: string) => slug }))
+vi.mock('./services.service', () => ({ installService: vi.fn(), loadWorkspaceManifest: vi.fn(), markServiceNeedsConfig: vi.fn(), toAuthMethodSummaries: vi.fn(() => []) }))
 
 const oauthMethod = { id: 'oauth', kind: 'oauth', mcpServers: [{ name: 'linear', transport: 'http', url: 'https://mcp.linear.test/mcp' }] }
 const keyMethod = { id: 'key', kind: 'key', inputs: [{ key: 'TOKEN', label: 'Token', secret: true, required: true }], mcpServers: [{ name: 'linear', transport: 'http', url: 'https://mcp.linear.test/mcp' }] }
@@ -69,6 +70,21 @@ describe('declareService', () => {
         await expect(declareService('foreman', severalWays, undefined, { key: 'linear@k3x9ab', instanceId: 'k3x9ab', label: 'Linear 2' })).resolves.toBe('needs_config')
         expect(installService).toHaveBeenCalledWith('foreman', 'linear@k3x9ab', {}, undefined, undefined, { pending: true })
         expect(markServiceNeedsConfig).not.toHaveBeenCalled()
+    })
+})
+
+describe('installServiceSlugs', () => {
+    beforeEach(() => void vi.mocked(loadWorkspaceManifest).mockImplementation(async slug => serviceManifestSchema.parse({ slug, name: slug, authMethods: [oauthMethod] })))
+
+    it('skips an app only the team turns on, and installs the others', async () => {
+        vi.mocked(installService).mockRejectedValueOnce(new AppError('appNeedsTeamActivation', { name: 'Ledger' }))
+        await expect(installServiceSlugs('agent-1', ['ledger', 'linear'])).resolves.toEqual([])
+        expect(vi.mocked(installService).mock.calls.map(call => call[1])).toEqual(['ledger', 'linear'])
+    })
+
+    it('still stops on any other refusal', async () => {
+        vi.mocked(installService).mockRejectedValueOnce(new AppError('coworkerAddressTaken'))
+        await expect(installServiceSlugs('agent-1', ['linear'])).rejects.toMatchObject({ code: 'coworkerAddressTaken' })
     })
 })
 

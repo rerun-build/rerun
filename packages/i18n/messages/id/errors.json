@@ -593,6 +593,7 @@
     "extraScopeRefused": "{name} menolak izin tambahan yang diminta coworker. Hubungkan lagi untuk masuk dengan izin yang diizinkannya.",
     "noOAuthClient": "Tidak ada klien OAuth untuk penyedia ini",
     "signInNotOffered": "{provider} tidak bisa dihubungkan di workspace ini.",
+    "appNeedsTeamActivation": "{name} diaktifkan oleh tim kami berdasarkan permintaan karena ada biaya tambahan. Hubungi dukungan untuk mengaktifkannya di workspace ini.",
     "signInRedirectNotAllowed": "{server} tidak mengizinkan {brand} masuk. Coworker tetap bisa memakainya di browser-nya.",
     "clientRegistrationRefused": "{server} menolak proses masuk: {reason}",
     "signInHostNotFound": "{host} tidak ditemukan di internet publik. Periksa alamatnya. Jika server ada di jaringan privat seperti Tailscale atau VPN, beri alamat publik, misalnya dengan Tailscale Funnel atau Cloudflare Tunnel: proses masuk berjalan di server kami.",

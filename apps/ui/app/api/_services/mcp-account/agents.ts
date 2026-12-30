@@ -8,6 +8,7 @@ import { assertPermissionOnAgent, spaceIdsWhereCan } from '@/app/api/_auth/permi
 import type { Database } from '@/app/api/database.types'
 import { followCoworkerInSlack } from '@/lib/apps/slack/profile'
 import { AppError } from '@/lib/i18n/action-error'
+import { lockedSlugs, TEAM_ACTIVATION_REASON } from '@/lib/services/team-activation'
 import { getAgent as engineGetAgent, listSchedules as engineListSchedules, listSkills as engineListSkills, listTriggers as engineListTriggers, patchAgent as enginePatchAgent } from '@/lib/engine/client'
 import type { EngineAgentConfigPatch, EngineAgentDetail, EngineAgentSetup } from '@/lib/engine/types'
 import { asStringList, mcpArg, parseArgs, requireConfirmation } from '@/lib/mcp/args'
@@ -236,6 +237,8 @@ export const agentTools: Record<string, AccountToolHandler> = {
         // returns holds the needs_config bucket alone, and would quietly drop a connector
         // that installed fine but still waits on a sign-in.
         const connectors = slugs.length > 0 ? (await listInstalledServices(agent.id, actor)).services : []
+        const locked = slugs.length > 0 ? await lockedSlugs(workspaceId) : new Set<string>()
+        const notAdded = slugs.filter(slug => locked.has(slug) && !connectors.some(connector => connector.slug === slug))
 
         return {
             agentId: agent.id,
@@ -248,6 +251,7 @@ export const agentTools: Record<string, AccountToolHandler> = {
             active: !agent.disabled_at,
             ...(agent.disabled_at ? { inactiveReason: 'No free coworker slot on the current plan. Start Pro for unlimited coworkers, or delete a coworker to activate it.' } : {}),
             connectors: connectors.map(connectorView),
+            ...(notAdded.length > 0 ? { connectorsNotAdded: notAdded.map(slug => ({ slug, reason: TEAM_ACTIVATION_REASON })) } : {}),
         }
     },
 

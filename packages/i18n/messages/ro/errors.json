@@ -593,6 +593,7 @@
     "extraScopeRefused": "{name} a refuzat permisiunea suplimentară cerută de un coworker. Conectați-vă din nou pentru a vă autentifica cu permisiunile pe care le permite.",
     "noOAuthClient": "Niciun client OAuth disponibil pentru acest furnizor",
     "signInNotOffered": "{provider} nu poate fi conectat în acest spațiu de lucru.",
+    "appNeedsTeamActivation": "{name} este activat de echipa noastră la cerere, deoarece implică costuri suplimentare. Contactați asistența pentru a-l activa în acest spațiu de lucru.",
     "signInRedirectNotAllowed": "{server} nu îi permite lui {brand} să se conecteze. Un coworker îl poate folosi totuși în browserul său.",
     "clientRegistrationRefused": "{server} a refuzat conectarea: {reason}",
     "signInHostNotFound": "{host} nu poate fi găsit pe internetul public. Verificați adresa. Dacă serverul se află într-o rețea privată precum Tailscale sau un VPN, dați-i o adresă publică, de exemplu cu Tailscale Funnel sau Cloudflare Tunnel: conectarea rulează pe serverele noastre.",

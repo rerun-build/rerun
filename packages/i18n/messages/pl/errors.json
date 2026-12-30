@@ -593,6 +593,7 @@
     "extraScopeRefused": "{name} odrzuca dodatkowe uprawnienie, o które prosił coworker. Połącz ponownie, aby zalogować się z dozwolonymi uprawnieniami.",
     "noOAuthClient": "Brak klienta OAuth dla tego dostawcy",
     "signInNotOffered": "{provider}: w tym workspace nie można połączyć.",
+    "appNeedsTeamActivation": "{name} włącza nasz zespół na prośbę, bo wiąże się to z dodatkowymi kosztami. Skontaktuj się z pomocą, aby włączyć tę aplikację w tym workspace.",
     "signInRedirectNotAllowed": "{server} nie pozwala {brand} się zalogować. Coworker nadal może używać tego w swojej przeglądarce.",
     "clientRegistrationRefused": "{server} odrzuca logowanie: {reason}",
     "signInHostNotFound": "Nie ma {host} w publicznym internecie. Sprawdź adres. Jeśli serwer jest w sieci prywatnej, jak Tailscale lub VPN, nadaj mu publiczny adres, np. przez Tailscale Funnel lub Cloudflare Tunnel: logowanie działa na naszych serwerach.",

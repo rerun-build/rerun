@@ -6,9 +6,11 @@ import { createAgentWithSetup } from '@/app/api/_services/agent-setup.service'
 import { readBoardAgents } from '@/app/api/_services/agent.service'
 import type { IsoAgent } from '@/lib/board/types'
 import { getServiceAlternatives } from '@/app/api/_services/service-alternatives.service'
-import { getCatalogServicesBySlugs, getServiceDetails, installService, listCatalogServices, markServiceAuthorized, resetServiceConnection, searchServices, uninstallService } from '@/app/api/_services/services.service'
+import { getCatalogServicesBySlugs, listCatalogServices } from '@/app/api/_services/service-catalog.service'
+import { getServiceDetails, installService, markServiceAuthorized, resetServiceConnection, searchServices, uninstallService } from '@/app/api/_services/services.service'
 import { onlyOfferedPaidApps } from '@/lib/apps/catalog'
 import { hiddenSlugsOf, onlyServedInWorkspace } from '@/app/api/_services/service-editions.service'
+import { markLockedApps } from '@/lib/services/team-activation'
 import { getServerSession } from '@/supabase/session/getServerSession'
 import { paidAppsOffered } from '@/ee/lib/billing/paid-apps-offered'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
@@ -53,7 +55,7 @@ export async function searchServicesAction(agentId: string, query?: string, cate
 export async function listCatalogServicesAction(opts?: { category?: string; limit?: number; offset?: number }): Promise<ServiceSearchResult[]> {
     const { workspace } = await getServerSession()
     const services = await listCatalogServices({ category: opts?.category, limit: opts?.limit, offset: opts?.offset, except: await hiddenSlugsOf(workspace?.id) })
-    return onlyOfferedPaidApps(services, await paidAppsOffered(createServiceRoleClient(), workspace))
+    return markLockedApps(onlyOfferedPaidApps(services, await paidAppsOffered(createServiceRoleClient(), workspace)), workspace?.id)
 }
 
 // Resolve full catalog metadata for specific slugs (agent-creation dialog tile cache, e.g.

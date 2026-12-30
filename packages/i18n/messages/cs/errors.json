@@ -593,6 +593,7 @@
     "extraScopeRefused": "{name} odmítl další oprávnění, o které kolega požádal. Připoj se znovu a přihlas se s povolenými oprávněními.",
     "noOAuthClient": "Pro tohoto poskytovatele není k dispozici klient OAuth",
     "signInNotOffered": "{provider} v tomto pracovním prostoru připojit nelze.",
+    "appNeedsTeamActivation": "{name} zapíná náš tým na vyžádání, protože s sebou nese další náklady. Kontaktuj podporu a nech si ho v tomto pracovním prostoru zapnout.",
     "signInRedirectNotAllowed": "{server} nedovoluje, aby se {brand} přihlásil. Kolega ho může dál používat ve svém prohlížeči.",
     "clientRegistrationRefused": "{server} odmítl přihlášení: {reason}",
     "signInHostNotFound": "{host} se na veřejném internetu nedá najít. Zkontroluj adresu. Pokud je server v privátní síti, třeba Tailscale nebo VPN, dej mu veřejnou adresu, například přes Tailscale Funnel nebo Cloudflare Tunnel: přihlášení běží na našich serverech.",

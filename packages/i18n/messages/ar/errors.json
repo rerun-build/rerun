@@ -593,6 +593,7 @@
     "extraScopeRefused": "رفض {name} الإذن الإضافي الذي طلبه زميل. اتصل مرة أخرى لتسجيل الدخول بالأذونات التي يسمح بها.",
     "noOAuthClient": "لا يتوفر عميل OAuth لهذا المزوّد",
     "signInNotOffered": "لا يمكن ربط {provider} في مساحة العمل هذه.",
+    "appNeedsTeamActivation": "يفعّل فريقنا {name} عند الطلب لأنه يترتب عليه تكاليف إضافية. تواصل مع الدعم لتفعيله في مساحة العمل هذه.",
     "signInRedirectNotAllowed": "لا يسمح {server} لـ {brand} بتسجيل الدخول. لا يزال بإمكان أحد الزملاء استخدامه في متصفحه.",
     "clientRegistrationRefused": "رفض {server} تسجيل الدخول: {reason}",
     "signInHostNotFound": "تعذّر العثور على {host} على الإنترنت العام. تحقّق من العنوان. إذا كان الخادم على شبكة خاصة مثل Tailscale أو VPN، فامنحه عنوانًا عامًا، باستخدام Tailscale Funnel أو Cloudflare Tunnel مثلًا: يعمل تسجيل الدخول على خوادمنا.",

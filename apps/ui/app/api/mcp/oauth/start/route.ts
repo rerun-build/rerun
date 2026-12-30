@@ -41,7 +41,7 @@ export async function POST(req: Request) {
             workspaceId = starter.workspaceId
         }
 
-        await assertSignInOffered(starter.workspaceId, { mcpUrl })
+        await assertSignInOffered(starter.workspaceId, { mcpUrl, ownClient: ownClient !== undefined })
         // The person's own app knows only the address it was added from: it never hops to Rerun's host.
         const from = !ownClient && isPreRegistered(mcpUrl) ? await requestHostReturn(req) : null
         if (from) return startOnRerunHost(from, { agentId: vault ? '' : agentId, workspaceId: starter.workspaceId, userId: signedInUserId(starter) }, { flow: 'mcp', serverName, mcpUrl, ...(vault ? { vaultItem: vault.itemId } : {}), ...(extraScopes?.length ? { extraScopes } : {}) })

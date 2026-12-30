@@ -1,8 +1,11 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 const brands = vi.hoisted(() => new Map<number, string | null>())
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/lib/brand/workspace', () => ({ workspaceBrand: async (workspaceId: number) => ({ organizationId: brands.get(workspaceId) ?? null }) }))
 
+import { withServiceRole } from '@/test/service-role'
+import { fakeSupabase, tableResolver } from '@/test/supabase-fake'
 import { assertSignInOffered, manifestForEdition, servesEdition, workspaceEdition } from './editions'
 import { serviceManifestSchema } from './manifest'
 
@@ -31,6 +34,7 @@ describe('editions of a connector', () => {
         vi.stubEnv('RERUN_GITHUB_MCP_CLIENT_SECRET', 'secret')
         vi.stubEnv('COMPOSIO_WHITE_LABEL_API_KEY', 'neutral-key')
         brands.clear()
+        withServiceRole(fakeSupabase())
     })
 
     it('keeps an app signing in through Rerun to the classic cloud', () => {
@@ -84,9 +88,28 @@ describe('editions of a connector', () => {
 
     it('refuses a consent in Rerun’s name in a white label workspace only', async () => {
         brands.set(7, 'org-1')
-        await expect(assertSignInOffered(7, { managed: true, provider: 'Typeform' })).rejects.toMatchObject({ code: 'signInNotOffered' })
-        await expect(assertSignInOffered(7, { mcpUrl: 'https://api.githubcopilot.com/mcp/' })).rejects.toMatchObject({ code: 'signInNotOffered' })
-        await expect(assertSignInOffered(7, { mcpUrl: 'https://mcp.notion.com/mcp' })).resolves.toBeUndefined()
-        await expect(assertSignInOffered(8, { managed: true, provider: 'Typeform' })).resolves.toBeUndefined()
+        await expect(assertSignInOffered(7, { managed: true, provider: 'Typeform', app: 'typeform' })).rejects.toMatchObject({ code: 'signInNotOffered' })
+        await expect(assertSignInOffered(7, { mcpUrl: 'https://api.githubcopilot.com/mcp/', ownClient: false })).rejects.toMatchObject({ code: 'signInNotOffered' })
+        await expect(assertSignInOffered(7, { mcpUrl: 'https://mcp.notion.com/mcp', ownClient: false })).resolves.toBeUndefined()
+        await expect(assertSignInOffered(8, { managed: true, provider: 'Typeform', app: 'typeform' })).resolves.toBeUndefined()
+    })
+
+    it('refuses every way to sign in to an app only the team turns on, until it did', async () => {
+        const apps = [typeform, gmail, notion].map(manifest => ({ slug: manifest.slug, name: manifest.name, team_activation: true, manifest }))
+        withServiceRole(fakeSupabase(tableResolver({ services: apps, service_activations: apps.map(app => ({ service_slug: app.slug, workspace_id: 9 })) })))
+        const signIns = [
+            { managed: true, provider: 'Typeform', app: 'typeform' },
+            { composio: true, app: 'gmail@k3x9ab' },
+            { mcpUrl: 'https://mcp.notion.com/mcp', ownClient: false },
+        ] as const
+        for (const signIn of signIns) {
+            await expect(assertSignInOffered(8, signIn)).rejects.toMatchObject({ code: 'appNeedsTeamActivation' })
+            await expect(assertSignInOffered(9, signIn)).resolves.toBeUndefined()
+        }
+    })
+
+    it('leaves a server signed in to with the person’s own OAuth app, which bills them', async () => {
+        withServiceRole(fakeSupabase(tableResolver({ services: [{ slug: 'notion', name: 'Notion', team_activation: true, manifest: notion }] })))
+        await expect(assertSignInOffered(8, { mcpUrl: 'https://mcp.notion.com/mcp', ownClient: true })).resolves.toBeUndefined()
     })
 })

@@ -99,6 +99,14 @@ describe("the workspace's Vault", () => {
         expect(apps).toEqual([expect.objectContaining({ slug: 'gmail', featuredRank: 1, can: 'Your coworkers will read your emails.' })])
     })
 
+    it('tells the phone which app only the team turns on', async () => {
+        install.vaultCatalog.mockResolvedValue([{ slug: 'ledger', name: 'Ledger', icon: null, category: 'payments', summary: '', multiInstance: true, thirdParty: false, authMethods: [], needsTeamActivation: true }])
+        const { GET } = await import('@/app/api/v1/vault/catalog/route')
+
+        const apps = await expectContract(mobileApi.browseVaultCatalog, await callRoute(GET, mobileApi.browseVaultCatalog))
+        expect(apps).toEqual([expect.objectContaining({ slug: 'ledger', needsTeamActivation: true })])
+    })
+
     it('adds an app that waits for its sign-in', async () => {
         install.addVaultService.mockResolvedValue({ status: 'needs_auth', item: { id: NOTION, label: undefined } as VaultItemSummary, oauth: {} })
         const { POST } = await import('@/app/api/v1/vault/services/[slug]/route')

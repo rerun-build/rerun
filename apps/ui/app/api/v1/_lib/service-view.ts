@@ -1,7 +1,8 @@
 import type { Actor } from '@/app/api/_auth/access'
 import type { WorkspaceContext } from '@/app/api/_auth/ownership'
 import { getCatalogCopy, type CatalogCopy } from '@/app/api/_services/catalog-copy.service'
-import { getCatalogServicesBySlugs, getServiceDetails } from '@/app/api/_services/services.service'
+import { getCatalogServicesBySlugs } from '@/app/api/_services/service-catalog.service'
+import { getServiceDetails } from '@/app/api/_services/services.service'
 import { localizedServiceCopy } from '@/lib/services/localized-copy'
 import { appOrigin } from '@/lib/managed/oauth'
 import { mintConnectTicket } from '@/lib/oauth/mobile-ticket'
@@ -42,6 +43,7 @@ function toResolvedService(details: ServiceDetails, catalog: ServiceSearchResult
         pendingAuth: details.installStatus === 'needs_auth' ? pendingAuthOf(details) : null,
         notFound: false,
         multiInstance: details.multiInstance,
+        ...(details.needsTeamActivation ? { needsTeamActivation: true } : {}),
     }
 }
 
@@ -98,7 +100,7 @@ export function toInstallResultView(result: InstallResult, req: Request, ctx: Wo
 }
 
 export function toSearchResultView(result: ServiceSearchResult): ServiceSearchResultView {
-    return { slug: result.slug, name: result.name, category: result.category, summary: result.summary, icon: result.icon, requiresSecrets: result.requiresSecrets, installed: result.installed, installStatus: result.installStatus, verified: result.verified, multiInstance: result.multiInstance }
+    return { slug: result.slug, name: result.name, category: result.category, summary: result.summary, icon: result.icon, requiresSecrets: result.requiresSecrets, installed: result.installed, installStatus: result.installStatus, verified: result.verified, multiInstance: result.multiInstance, ...(result.needsTeamActivation ? { needsTeamActivation: true } : {}) }
 }
 
 // A server of the coworker's own, as the app draws it: its address stays on the hub.

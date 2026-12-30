@@ -7774,6 +7774,9 @@
                                             "name": {
                                                 "type": "string"
                                             },
+                                            "needsTeamActivation": {
+                                                "type": "boolean"
+                                            },
                                             "notFound": {
                                                 "type": "boolean"
                                             },
@@ -8050,6 +8053,9 @@
                                         },
                                         "name": {
                                             "type": "string"
+                                        },
+                                        "needsTeamActivation": {
+                                            "type": "boolean"
                                         },
                                         "notFound": {
                                             "type": "boolean"
@@ -29842,6 +29848,9 @@
                                             "name": {
                                                 "type": "string"
                                             },
+                                            "needsTeamActivation": {
+                                                "type": "boolean"
+                                            },
                                             "requiresSecrets": {
                                                 "type": "boolean"
                                             },
@@ -30913,6 +30922,9 @@
                                             },
                                             "name": {
                                                 "type": "string"
+                                            },
+                                            "needsTeamActivation": {
+                                                "type": "boolean"
                                             },
                                             "paidApp": {
                                                 "enum": [

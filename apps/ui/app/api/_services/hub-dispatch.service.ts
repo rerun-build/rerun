@@ -11,6 +11,7 @@ import { isDataGrantLevel } from '@/lib/published/data-grants'
 import type { PageTableRequest } from '@/lib/published/page-tables'
 import { publishScopeOf, showPublished } from '@/lib/services/publish'
 import { listPublished, publishWithThumbnail, unpublishFile } from '@/lib/services/publish-thumbnail'
+import { TEAM_ACTIVATION_REASON } from '@/lib/services/team-activation'
 import { triggerWebhookUrl } from '@/lib/triggers/webhook'
 import { assertToolAllowed } from '@/lib/workspace/features.server'
 import { sendCoworkerEmail } from '@/app/api/_services/coworker-email-send.service'
@@ -45,8 +46,10 @@ export async function dispatchHubTool(agentId: string, name: string, args: Recor
             const [{ results }, brand] = await Promise.all([searchServices(agentId, asStringOrEmpty(args.query), asStringOrEmpty(args.category), actor), workspaceBrand(workspaceId)])
             return { results: brandStrings(results, brand) }
         }
-        case 'service_details':
-            return brandStrings(await getServiceDetails(agentId, requireString(args.slug, 'slug'), actor), await workspaceBrand(workspaceId))
+        case 'service_details': {
+            const details = await getServiceDetails(agentId, requireString(args.slug, 'slug'), actor)
+            return brandStrings(details.needsTeamActivation ? { ...details, setupReason: TEAM_ACTIVATION_REASON } : details, await workspaceBrand(workspaceId))
+        }
         case 'service_install':
             return installService(agentId, requireString(args.slug, 'slug'), asStringRecord(args.values), asStringOrEmpty(args.authMethodId), actor)
         case 'service_list_installed':

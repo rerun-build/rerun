@@ -9,7 +9,7 @@ import { getVaultItem, patchVaultItem, putVaultToken } from '@/lib/engine/vault-
 import { decodeManagedContext } from '@/lib/managed/oauth'
 import { getManagedProvider } from '@/lib/managed/registry'
 import { serviceManifestSchema } from '@/lib/services/manifest'
-import { fakeSupabase } from '@/test/supabase-fake'
+import { fakeSupabase, tableResolver } from '@/test/supabase-fake'
 import { withServiceRole } from '@/test/service-role'
 import { loadManifest } from './services.service'
 import { assertVaultComposioAccount, beginVaultComposio, beginVaultManaged, connectVaultComposio, connectVaultManaged, discardVaultComposioAccount, vaultSignInContext } from './vault-sign-in.service'
@@ -103,7 +103,7 @@ describe('beginVaultManaged', () => {
 
     it('refuses an entry with no managed sign-in, an unknown provider and one the install has no client for', async () => {
         await expect(beginVaultManaged(REQ, 7, gmailItem())).rejects.toMatchObject({ code: 'vaultEntryOtherServer' })
-        await expect(beginVaultManaged(REQ, 7, { id: 'x', managed: { provider: 'gone', serverName: 's' } } as never)).rejects.toMatchObject({ code: 'unknownOAuthProvider' })
+        await expect(beginVaultManaged(REQ, 7, { id: 'x', slug: 'gone', managed: { provider: 'gone', serverName: 's' } } as never)).rejects.toMatchObject({ code: 'unknownOAuthProvider' })
         vi.stubEnv('TYPEFORM_ID', '')
         await expect(beginVaultManaged(REQ, 7, typeformItem)).rejects.toMatchObject({ code: 'providerNotConfigured' })
     })
@@ -338,5 +338,14 @@ describe('connectVaultManaged', () => {
         await expect(connectVaultManaged(CTX, 'item-2', 'typeform', { accessToken: 'at' })).rejects.toMatchObject({ code: 'providerNotConfigured' })
         expect(putVaultToken).not.toHaveBeenCalled()
         expect(patchVaultItem).not.toHaveBeenCalled()
+    })
+})
+
+describe('an entry of an app only the team turns on', () => {
+    it('starts no sign-in, managed or through Composio', async () => {
+        withServiceRole(fakeSupabase(tableResolver({ services: ['gmail', 'typeform'].map(slug => ({ slug, name: slug, team_activation: true, manifest: {} })) })))
+        await expect(beginVaultComposio(REQ, 7, gmailItem())).rejects.toMatchObject({ code: 'appNeedsTeamActivation' })
+        await expect(beginVaultManaged(REQ, 7, typeformItem)).rejects.toMatchObject({ code: 'appNeedsTeamActivation' })
+        expect(initiateConnectedAccount).not.toHaveBeenCalled()
     })
 })
