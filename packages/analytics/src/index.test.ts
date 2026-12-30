@@ -16,6 +16,13 @@ describe('parseAttribution', () => {
         expect(parseAttribution(JSON.stringify({ fbclid: 'a'.repeat(900) })).fbclid).toHaveLength(255)
     })
 
+    it('drops what is not a source: a button of the landing, the return from a sign-in', () => {
+        expect(parseAttribution(JSON.stringify({ utm_source: 'landing_hero_cta' }))).toEqual({})
+        expect(parseAttribution(JSON.stringify({ utm_source: 'landing_hero_cta', gclid: 'g1' }))).toEqual({ gclid: 'g1' })
+        for (const host of ['accounts.google.com', 'appleid.apple.com']) expect(parseAttribution(JSON.stringify({ referrer_domain: host }))).toEqual({})
+        expect(parseAttribution(JSON.stringify({ referrer_domain: 'www.google.com' }))).toEqual({ referrer_domain: 'www.google.com' })
+    })
+
     it('drops what jsonb refuses: a control character, half of an emoji', () => {
         const attribution = toAttribution({ utm_source: 'a\u0000b\u007f', utm_content: `${'x'.repeat(254)}😀`, utm_campaign: 'spring\ud83d' })
         expect(attribution).toEqual({ utm_source: 'ab', utm_content: 'x'.repeat(254), utm_campaign: 'spring' })

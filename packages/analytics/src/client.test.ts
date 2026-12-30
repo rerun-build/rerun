@@ -266,20 +266,41 @@ describe('attribution', () => {
         expect(after.readAttribution()).toEqual({ first: { utm_source: 'meta', utm_content: 'ad_a' }, last: { utm_source: 'google', gclid: 'g1' } })
     })
 
-    it('lets a bare referrer start the first touch but never move the last one', async () => {
-        arriveOn('?utm_source=meta')
-        const before = await freshClient()
-        before.rememberAttribution()
-        before.startAnalytics({ captureAttribution: true })
-
-        arriveOn('')
-        Object.defineProperty(document, 'referrer', { value: 'https://accounts.google.com/', configurable: true })
-        const after = await freshClient()
-        after.rememberAttribution()
-        after.startAnalytics({ captureAttribution: true })
+    async function arrive(search: string, referrer = '') {
+        arriveOn(search)
+        Object.defineProperty(document, 'referrer', { value: referrer, configurable: true })
+        const client = await freshClient()
+        client.rememberAttribution()
+        client.startAnalytics({ captureAttribution: true })
         Object.defineProperty(document, 'referrer', { value: '', configurable: true })
+        return client
+    }
 
-        expect(after.readAttribution().last).toEqual({ utm_source: 'meta' })
+    it('lets a bare referrer start the first touch but never move the last one', async () => {
+        const site = await arrive('', 'https://news.ycombinator.com/')
+        expect(site.readAttribution().first).toEqual({ referrer_domain: 'news.ycombinator.com' })
+        await arrive('?utm_source=meta')
+        const after = await arrive('', 'https://www.google.com/')
+        expect(after.readAttribution()).toEqual({ first: { referrer_domain: 'news.ycombinator.com' }, last: { utm_source: 'meta' } })
+    })
+
+    it.each([
+        ['a button of the landing', '?utm_source=landing_hero_cta', ''],
+        ['the return from a Google sign-in', '', 'https://accounts.google.com/'],
+        ['the return from an Apple sign-in', '', 'https://appleid.apple.com/'],
+    ])('never takes %s for the first touch, and leaves it to the campaign that follows', async (_case, search, referrer) => {
+        const direct = await arrive(search, referrer)
+        expect(cookie('rr_attribution')).toBeUndefined()
+        expect(direct.readAttribution()).toEqual({ first: {}, last: {} })
+
+        const campaign = await arrive('?utm_source=youtube&utm_content=video-1')
+        expect(campaign.readAttribution().first).toEqual({ utm_source: 'youtube', utm_content: 'video-1' })
+    })
+
+    it('replaces the first touch an earlier version wrote for a button', async () => {
+        document.cookie = `rr_attribution=${encodeURIComponent(JSON.stringify({ utm_source: 'landing_hero_cta' }))}; path=/`
+        const client = await arrive('?utm_source=youtube')
+        expect(client.readAttribution().first).toEqual({ utm_source: 'youtube' })
     })
 
     it('never lets a button of the landing move the last touch', async () => {
@@ -456,6 +477,24 @@ describe('the source of each visit', () => {
 
         vi.setSystemTime(new Date('2026-12-17T10:42:00Z'))
         expect(send('$pageview')?.properties).toMatchObject({ visit_number: 2, visit_source: 'direct', visit_paid: false })
+    })
+
+    it.each([
+        ['https://accounts.google.com/', 'direct'],
+        ['https://www.google.com/', 'google'],
+    ])('reads a visit opened from %s as %s', async (referrer, source) => {
+        Object.defineProperty(document, 'referrer', { value: referrer, configurable: true })
+        const { startAnalytics } = await freshClient()
+        startAnalytics({ token: 't' })
+        expect(send('$pageview')?.properties).toMatchObject({ visit_source: source })
+        Object.defineProperty(document, 'referrer', { value: '', configurable: true })
+    })
+
+    it('reads a visit opened by a button of the landing as direct', async () => {
+        at('https://app.rerun.build/?utm_source=landing_hero_cta')
+        const { startAnalytics } = await freshClient()
+        startAnalytics({ token: 't' })
+        expect(send('$pageview')?.properties).toMatchObject({ visit_source: 'direct' })
     })
 
     it('opens no visit for an event the visitor did not make', async () => {

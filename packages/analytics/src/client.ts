@@ -8,6 +8,7 @@ import {
     SIGNUP_INTENT_COOKIE,
     WORKSPACE_GROUP,
     attributionTouches,
+    isSignInHost,
     parseAttribution,
     toAttribution,
     type AnalyticsEventMap,
@@ -179,7 +180,7 @@ function referrerDomain(): string | undefined {
     if (typeof document === 'undefined' || !document.referrer) return undefined
     try {
         const host = new URL(document.referrer).hostname
-        if (host.endsWith('rerun.build')) return undefined
+        if (host.endsWith('rerun.build') || isSignInHost(host)) return undefined
         return host || undefined
     } catch {
         return undefined
@@ -188,17 +189,9 @@ function referrerDomain(): string | undefined {
 
 let pendingAttribution: Attribution | undefined
 
-// The landing's own buttons send to the app with `utm_source=landing_hero_cta` and the like: a label of
-// the button, not of the campaign that brought the visitor to the landing.
-const LANDING_BUTTON_SOURCE = 'landing_'
-
-// Everything but the referrer and a landing button says a campaign or an ad brought the visit.
+// Everything but the referrer says a campaign or an ad brought the visit.
 function carriesCampaign(attribution: Attribution): boolean {
-    return ATTRIBUTION_KEYS.some(key => {
-        if (key === 'referrer_domain') return false
-        if (key === 'utm_source') return !!attribution.utm_source && !attribution.utm_source.startsWith(LANDING_BUTTON_SOURCE)
-        return !!attribution[key]
-    })
+    return ATTRIBUTION_KEYS.some(key => key !== 'referrer_domain' && !!attribution[key])
 }
 
 // A visitor sent to the sign-in carries the page they were going to, query included, in `next`.
@@ -229,12 +222,13 @@ export function rememberAttribution() {
     pendingAttribution = attribution
 }
 
-// The first touch is written once. The last one is written again by every visit a campaign or an ad
-// brings, never by a bare referrer: the return from a Google sign-in or a Stripe page carries one.
+// The first touch is written once, over nothing or over a cookie that names no source. The last one is
+// written again by every visit a campaign or an ad brings, never by a bare referrer: the return from a
+// Stripe page carries one.
 export function persistAttribution() {
     if (!pendingAttribution) return
     const arrival = JSON.stringify(pendingAttribution)
-    if (!readCookie(ATTRIBUTION_COOKIE)) setSharedCookie(ATTRIBUTION_COOKIE, arrival)
+    if (Object.keys(parseAttribution(readCookie(ATTRIBUTION_COOKIE))).length === 0) setSharedCookie(ATTRIBUTION_COOKIE, arrival)
     if (carriesCampaign(pendingAttribution)) setSharedCookie(LAST_ATTRIBUTION_COOKIE, arrival)
 }
 
@@ -303,7 +297,7 @@ function knownToPosthog(): boolean {
 function arrivalSignal(): VisitSignal & { campaign?: string } {
     const params = arrivalParams()
     return {
-        utmSource: params.utm_source,
+        utmSource: toAttribution(params).utm_source,
         utmMedium: params.utm_medium,
         clickParam: firstClickId(new URLSearchParams(params))?.param,
         referrerDomain: referrerDomain(),

@@ -113,13 +113,30 @@ function cleanAttributionValue(value: string): string {
     return cleaned.trim()
 }
 
+// The landing's own buttons send to the app with `utm_source=landing_hero_cta` and the like: a label of
+// the button, not of what brought the visitor to the landing.
+const LANDING_BUTTON_SOURCE = 'landing_'
+const SIGN_IN_HOSTS: readonly string[] = ['accounts.google.com', 'appleid.apple.com']
+
+// The page a sign-in comes back from is the referrer of the visit, never what brought it.
+export function isSignInHost(host: string): boolean {
+    return SIGN_IN_HOSTS.includes(host)
+}
+
+function namesNoSource(key: AttributionKey, value: string): boolean {
+    if (key === 'utm_source') return value.startsWith(LANDING_BUTTON_SOURCE)
+    return key === 'referrer_domain' && isSignInHost(value)
+}
+
+// Read by the browser, the server and Stripe's metadata alike, so a cookie or a row written before a
+// value was ruled out reads clean too.
 export function toAttribution(value: unknown): Attribution {
     if (!isRecord(value)) return {}
     const attribution: Attribution = {}
     for (const key of ATTRIBUTION_KEYS) {
         const field = value[key]
         const cleaned = typeof field === 'string' ? cleanAttributionValue(field) : ''
-        if (cleaned) attribution[key] = cleaned
+        if (cleaned && !namesNoSource(key, cleaned)) attribution[key] = cleaned
     }
     return attribution
 }
