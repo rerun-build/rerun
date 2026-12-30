@@ -161,13 +161,14 @@ export function foremanConversationOf(row: ListedRow): Conversation {
 }
 
 // General and its threads, the latest first.
-// `unseen`, as on a coworker's: the caller has yet to open it.
+// `withUnseen`, for the app alone: whether the caller has yet to open each one, as on a coworker's. The web
+// and the desktop keep their own (`unseen-runs.store.ts`).
 // The archived ones are left out: the web reads them apart, the app never shows them.
 // With `limit`, a page of the threads updated at or before `before`, General on the first one; without
 // it, as many as a build before paging reads.
-export async function listForemanConversations(ctx: WorkspaceContext, { before, limit, with: shown }: ConversationListPage = {}): Promise<Conversation[]> {
+export async function listForemanConversations(ctx: WorkspaceContext, { before, limit, with: shown, withUnseen = false }: ConversationListPage & { withUnseen?: boolean } = {}): Promise<Conversation[]> {
     const owner = { ...(await ownedBy(ctx)), archived_at: { isNull: true } as const }
-    const [rows, unseenIds] = await Promise.all([limit === undefined ? listedRows(owner) : pageOfRows(owner, before, limit, shown), unseenConversationIds(ctx, FOREMAN_AGENT_ID)])
+    const [rows, unseenIds] = await Promise.all([limit === undefined ? listedRows(owner) : pageOfRows(owner, before, limit, shown), withUnseen ? unseenConversationIds(ctx, FOREMAN_AGENT_ID) : null])
     return rows.map(row => ({ ...foremanConversationOf(row), ...(unseenIds && { unseen: unseenIds.has(row.id) }) }))
 }
 

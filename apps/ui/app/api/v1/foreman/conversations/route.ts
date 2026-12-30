@@ -8,5 +8,5 @@ export const dynamic = 'force-dynamic'
 
 export const GET = apiRoute(mobileApi.listForemanConversations, { auth: 'member' }, async ({ ctx, query }) => {
     await assertChiefOfStaff(ctx.workspace.id)
-    return listForemanConversations(ctx, { before: historyCursorSchema.parse(query.before), limit: conversationListLimitOf(query.limit), with: query.with || undefined })
+    return listForemanConversations(ctx, { before: historyCursorSchema.parse(query.before), limit: conversationListLimitOf(query.limit), with: query.with || undefined, withUnseen: true })
 })

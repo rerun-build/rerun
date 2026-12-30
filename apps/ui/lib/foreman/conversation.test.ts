@@ -1,16 +1,17 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { fakeSupabase } from '@/test/supabase-fake'
+import { fakeSupabase, tableResolver } from '@/test/supabase-fake'
 
-const mocks = vi.hoisted(() => ({ db: null as ReturnType<typeof import('@/test/supabase-fake').fakeSupabase> | null, findIdleSessions: vi.fn() }))
+const mocks = vi.hoisted(() => ({ db: null as ReturnType<typeof import('@/test/supabase-fake').fakeSupabase> | null, findIdleSessions: vi.fn(), unseenConversationIds: vi.fn() }))
 
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => mocks.db?.client ?? {} }))
+vi.mock('@/app/api/_services/unseen-conversations.service', () => ({ unseenConversationIds: mocks.unseenConversationIds }))
 vi.mock('@/app/api/_services/workspace-engine.service', () => ({ getWorkspaceConnection: vi.fn() }))
 vi.mock('@/lib/ai/generate-title', () => ({ generateSessionTitle: vi.fn() }))
 vi.mock('./agent-row', () => ({ ensureForemanAgentRow: async () => 'cos-1' }))
 vi.mock('@/app/api/_services/chat.service', async importOriginal => ({ ...(await importOriginal<typeof import('@/app/api/_services/chat.service')>()), findIdleSessions: mocks.findIdleSessions }))
 
-const { foremanConversationOf, sweepForemanThreads } = await import('./conversation')
+const { foremanConversationOf, listForemanConversations, sweepForemanThreads } = await import('./conversation')
 
 const row = { id: 'row-1', kind: 'thread' as const, title: 'Connect Gmail to Nora', status: 'working' as const, first_message: 'Connect Gmail to Nora', engine_session_id: 'engine-1', created_at: '2026-11-13T09:00:00.000Z', updated_at: '2026-11-13T10:00:00.000Z', archived_at: null, limit_resumes_at: null }
 
@@ -21,6 +22,35 @@ describe('foremanConversationOf', () => {
 
     it('always calls General by its name, whatever its row was titled before it became General', () => {
         expect(foremanConversationOf({ ...row, kind: 'general', title: 'Weekly revenue report', first_message: null }).title).toBe('General')
+    })
+})
+
+// RER-1957: every read of the web's list paid for the unseen runs of the workspace, which it never shows.
+describe('listForemanConversations', () => {
+    const ctx = { workspace: { id: 7 }, userId: 'u1' } as unknown as Parameters<typeof listForemanConversations>[0]
+
+    beforeEach(() => {
+        mocks.db = fakeSupabase(tableResolver({ sessions: [{ ...row, agent_id: 'cos-1', owner_user_id: 'u1', archived_at: null }] }))
+        mocks.unseenConversationIds.mockReset().mockResolvedValue(new Set(['row-1']))
+    })
+
+    it('leaves the unseen runs alone for the web and the dock, a page or the whole list', async () => {
+        for (const page of [undefined, { limit: 20 }]) {
+            const [conversation] = await listForemanConversations(ctx, page)
+            expect(conversation).toMatchObject({ id: 'row-1' })
+            expect(conversation).not.toHaveProperty('unseen')
+        }
+        expect(mocks.unseenConversationIds).not.toHaveBeenCalled()
+    })
+
+    it('says which ones are unseen to the app, which asks for it', async () => {
+        expect(await listForemanConversations(ctx, { withUnseen: true })).toEqual([expect.objectContaining({ id: 'row-1', unseen: true })])
+        expect(mocks.unseenConversationIds).toHaveBeenCalledExactlyOnceWith(ctx, 'foreman')
+    })
+
+    it('says nothing of it when the unseen runs could not be read', async () => {
+        mocks.unseenConversationIds.mockResolvedValue(null)
+        expect((await listForemanConversations(ctx, { withUnseen: true }))[0]).not.toHaveProperty('unseen')
     })
 })
 
