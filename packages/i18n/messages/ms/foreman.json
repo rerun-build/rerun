@@ -1,0 +1,187 @@
+{
+    "header": {
+        "move": "Alih",
+        "moveChat": "Alih sembang",
+        "position": {
+            "dockLeft": "Lekatkan di kiri",
+            "dockRight": "Lekatkan di kanan",
+            "float": "Terapung"
+        },
+        "newConversation": "Perbualan baharu",
+        "conversations": "Perbualan"
+    },
+    "threads": {
+        "general": "Umum",
+        "back": "Kembali ke Umum",
+        "untitled": "Perbualan baharu"
+    },
+    "history": {
+        "title": "Perbualan",
+        "moreForGeneral": "Lagi untuk Umum",
+        "resetEmpty": "Tiada apa lagi",
+        "resetBusy": "Tunggu sehingga jawapan selesai"
+    },
+    "resize": "Ubah saiz sembang",
+    "dock": {
+        "tooltip": "{named, select, yes {Cari atau tanya {name}} other {Cari atau tanya Chief of Staff anda}} <key>{shortcut}</key>",
+        "failedReply": "Ada yang tidak kena dengan yang itu."
+    },
+    "nudge": {
+        "approval": "Perlu kelulusan anda",
+        "question": "Perlu jawapan anda",
+        "more": "+{count} lagi",
+        "review": "Semak",
+        "answer": "Jawab",
+        "later": "Nanti"
+    },
+    "reply": {
+        "open": "Buka perbualan",
+        "dismiss": "Ketepikan"
+    },
+    "voice": {
+        "listening": "Sedang mendengar, lepaskan Space untuk hantar",
+        "transcribing": "Mentranskripsi...",
+        "nothingHeard": "Tiada apa dapat didengar dalam rakaman itu.",
+        "sendFailed": "Tidak dapat menghantar mesej suara."
+    },
+    "pill": {
+        "prompts": {
+            "lastNight": "Apa yang dijalankan malam tadi?",
+            "failedRun": "Kenapa pelaksanaan itu gagal?",
+            "newCoworker": "Bina coworker baharu untuk saya"
+        },
+        "ask": "{named, select, yes {Tanya {name}} other {Tanya Chief of Staff anda}}",
+        "send": "Hantar"
+    },
+    "routines": {
+        "resumeFailed": "Gagal sambung {name}",
+        "pauseFailed": "Tidak dapat menjeda {name}",
+        "renameFailed": "Gagal namakan {name}",
+        "runFailed": "Tidak dapat menjalankan {name}",
+        "started": "{name} dimulakan",
+        "emptyTitle": "Belum ada rutin",
+        "emptyDescription": "Minta coworker buat sesuatu mengikut jadual (laporan harian, ringkasan mingguan) dan ia akan muncul di sini.",
+        "unknownCoworker": "Coworker tidak diketahui",
+        "options": "Pilihan {name}",
+        "rename": "Namakan semula",
+        "edit": "Edit",
+        "runNow": "Jalankan sekarang"
+    },
+    "gettingStarted": {
+        "title": "Untuk bermula",
+        "hide": "Sembunyikan",
+        "skip": "Langkau",
+        "skipLabel": "Langkau {step}",
+        "pillLabel": "Untuk bermula: {done} daripada {total} selesai",
+        "steps": {
+            "phone": {
+                "title": "Sahkan nombor telefon anda",
+                "description": "Kami menghantar beberapa petua di WhatsApp untuk memanfaatkan percubaan anda sepenuhnya, beserta pautan ke aplikasi mudah alih.",
+                "descriptionUnblock": "Coworker anda menghantar mesej di WhatsApp apabila ia kekurangan sesuatu untuk bermula, seperti AI anda atau alat untuk disambungkan."
+            },
+            "mobile_app": {
+                "title": "Pasang aplikasi mudah alih",
+                "description": "Coworker anda dalam poket, dan permintaan mereka dalam pemberitahuan anda."
+            },
+            "ai_provider": {
+                "title": "Pasangkan langganan AI anda",
+                "description": "Claude, ChatGPT, SuperGrok, Google AI, Kimi Code atau kunci API anda sendiri."
+            },
+            "work_tool": {
+                "title": "Sambungkan alat kerja kepada coworker anda",
+                "description": "LinkedIn, WhatsApp, Gmail… supaya ia bekerja di tempat anda bekerja.",
+                "titleNamed": "Sambungkan {tool} kepada coworker anda"
+            },
+            "invite": {
+                "title": "Jemput rakan sepasukan",
+                "description": "Kongsi coworker anda dengan orang yang bekerja bersama anda."
+            }
+        },
+        "prompts": {
+            "ai_provider": "Bantu saya sambungkan langganan Claude, ChatGPT, SuperGrok, Google AI atau Kimi Code saya, atau kunci API",
+            "invite": "Bantu saya jemput rakan sepasukan ke ruang kerja saya",
+            "work_tool": "Bantu saya sambungkan alat kerja kepada coworker saya, seperti LinkedIn, WhatsApp atau Gmail"
+        },
+        "day": {
+            "available": "+{days, plural, other {# hari}} percuma daripada kami",
+            "granted": "{days, plural, other {# hari}} ditambah"
+        },
+        "done": {
+            "title": "Ruang kerja anda sudah sedia",
+            "description": "Coworker anda kini boleh berjalan sendiri."
+        }
+    },
+    "agentTabs": {
+        "chat": "Sembang",
+        "actions": "Untuk diurus",
+        "services": "Aplikasi",
+        "mcp": "MCP",
+        "skills": "Kemahiran",
+        "data": "Pangkalan data",
+        "memories": "Pengetahuan",
+        "files": "Fail",
+        "published": "Diterbitkan",
+        "scheduled": "Rutin",
+        "triggers": "Pencetus",
+        "tools": "Keupayaan",
+        "monitoring": "Pemantauan",
+        "logs": "Log",
+        "settings": "Tetapan"
+    },
+    "teamPulse": {
+        "coworkers": "{count, plural, other {# coworker}}",
+        "working": "{count} sedang bekerja"
+    },
+    "teamEmptyState": {
+        "greeting": "{named, select, yes {Hai, saya {name}} other {Hai, saya Chief of Staff anda}}",
+        "greetingNamed": "{named, select, yes {Hai {firstName}, saya {name}} other {Hai {firstName}, saya Chief of Staff anda}}",
+        "greetingWithTeam": "{greeting}. Ini pasukan anda.",
+        "emptySubtitle": "Anda belum ada coworker. Beritahu saya satu tugas yang anda mahu serahkan dan saya akan bina yang pertama.",
+        "buildPrompt": "Bina coworker untuk saya yang ",
+        "buildFirst": {
+            "title": "Bina coworker pertama saya",
+            "description": "Terangkan tugas dalam satu ayat"
+        },
+        "template": {
+            "title": "Mula daripada templat",
+            "description": "Coworker sedia guna untuk jenis perniagaan anda",
+            "send": "Tunjukkan templat yang sesuai dengan perniagaan saya"
+        },
+        "guide": {
+            "title": "Bagaimana ia berfungsi?",
+            "description": "Coworker, Boxes, rutin, dalam dua minit",
+            "send": "Bagaimana {brand} berfungsi?"
+        },
+        "checkWorking": {
+            "title": "Apa yang {name} sedang buat?",
+            "description": "Sedang bekerja",
+            "send": "Apa yang {mention} sedang buat sekarang?"
+        },
+        "checkIdle": {
+            "title": "Apa yang {name} buat hari ini?",
+            "description": "Ikuti pelaksanaan terkininya",
+            "send": "Apa yang {mention} buat hari ini?"
+        },
+        "handOff": {
+            "title": "Beri {name} satu tugas",
+            "description": "Saya terangkan dan susuli sampai selesai",
+            "prefill": "Minta {mention} untuk "
+        },
+        "build": {
+            "title": "Bina coworker baharu",
+            "description": "Untuk tugas yang belum dibuat sesiapa dalam pasukan"
+        }
+    },
+    "subscriptionCard": {
+        "title": "Jalankan coworker anda dengan pelan anda sendiri",
+        "creditLeft": "{left} daripada {total} kredit berbaki",
+        "ownPlan": "Dengan pelan anda, pelaksanaan tidak guna kredit",
+        "connect": "Sambung",
+        "apiKey": "Guna kunci API",
+        "notNow": "Bukan sekarang",
+        "connected": "{name} telah disambungkan",
+        "connectedDetail": "Coworker anda kini berjalan dengannya.",
+        "declined": "Kekal guna kredit {brand} buat masa ini",
+        "connectLater": "Sambung pelan"
+    }
+}

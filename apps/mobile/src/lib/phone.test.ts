@@ -80,6 +80,10 @@ describe('phone helpers', () => {
         expect(countryByCode('DE', 'id').name).toBe('Jerman')
         expect(countryByCode('SE', 'id').name).toBe('Swedia')
         expect(countryByCode('AC', 'id').name).toBe('Pulau Ascension')
+        expect(countryByCode('DE', 'ms').name).toBe('Jerman')
+        expect(countryByCode('MY', 'ms').name).toBe('Malaysia')
+        expect(countryByCode('HK', 'ms').name).toBe('Hong Kong')
+        expect(countryByCode('AC', 'ms').name).toBe('Pulau Ascension')
     })
 
     it('names the countries in Traditional characters, the Taiwan way, for zh-TW', () => {

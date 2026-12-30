@@ -1,0 +1,147 @@
+{
+    "menu": {
+        "app": {
+            "about": "Perihal {name}",
+            "hide": "Sembunyikan {name}",
+            "hideOthers": "Sembunyikan yang Lain",
+            "showAll": "Tunjukkan Semua",
+            "quit": "Keluar {name}",
+            "checkForUpdates": "Semak Kemas Kini…",
+            "settings": "Tetapan…",
+            "changeServer": "Tukar Pelayan…"
+        },
+        "file": {
+            "title": "Fail",
+            "closeWindow": "Tutup Tetingkap",
+            "newWindow": "Tetingkap Baharu"
+        },
+        "edit": {
+            "title": "Edit",
+            "undo": "Buat Asal",
+            "redo": "Buat Semula",
+            "cut": "Potong",
+            "copy": "Salin",
+            "paste": "Tampal",
+            "pasteAndMatchStyle": "Tampal dan Padankan Gaya",
+            "delete": "Padam",
+            "selectAll": "Pilih Semua",
+            "find": "Cari…"
+        },
+        "view": {
+            "title": "Paparan",
+            "reload": "Muat Semula",
+            "forceReload": "Muat Semula Paksa",
+            "toggleDevTools": "Togol Alat Pembangun",
+            "actualSize": "Saiz Sebenar",
+            "zoomIn": "Zum Masuk",
+            "zoomOut": "Zum Keluar",
+            "toggleFullScreen": "Togol Skrin Penuh"
+        },
+        "window": {
+            "title": "Tetingkap",
+            "minimize": "Minimumkan",
+            "zoom": "Zum",
+            "front": "Bawa Semua ke Hadapan"
+        },
+        "help": {
+            "title": "Bantuan",
+            "docs": "Dokumentasi"
+        }
+    },
+    "offline": {
+        "title": "Tidak dapat mencapai {brand}",
+        "body": "Semak sambungan anda. Aplikasi akan menyambung semula ke {host} dengan sendirinya.",
+        "unavailable": "{host} tidak memberi respons buat masa ini. Aplikasi akan mencuba lagi sendiri.",
+        "retry": "Cuba lagi"
+    },
+    "incompatible": {
+        "title": "Kemas kini {brand} untuk teruskan",
+        "body": "Versi aplikasi ini terlalu lama untuk {host}.",
+        "download": "Muat turun versi terkini",
+        "downloading": "Memuat turun kemas kini… {percent}%",
+        "restart": "Mulakan semula: kemas kini"
+    },
+    "unload": {
+        "message": "Tinggalkan halaman ini?",
+        "detail": "Coworker masih bekerja atau satu fail mempunyai perubahan belum disimpan.",
+        "leave": "Tinggalkan",
+        "stay": "Kekal"
+    },
+    "find": {
+        "placeholder": "Cari dalam halaman",
+        "matches": "{active} daripada {total}",
+        "noMatches": "Tiada hasil",
+        "previous": "Padanan sebelumnya",
+        "next": "Padanan seterusnya",
+        "close": "Tutup"
+    },
+    "server": {
+        "title": "Sambung ke pelayan anda",
+        "description": "Masukkan alamat pelayan Rerun yang anda gunakan.",
+        "label": "Alamat pelayan",
+        "connect": "Sambung",
+        "invalid": "Masukkan alamat seperti rerun.example.com.",
+        "unreachable": "Tiada respons di alamat ini.",
+        "notRerun": "Alamat ini bukan pelayan Rerun.",
+        "tooOld": "Pelayan ini memerlukan aplikasi versi {version} atau lebih baharu.",
+        "insecure": "Alamat ini tidak disulitkan. Guna https:// melainkan pelayan berjalan pada komputer ini.",
+        "useRerunCloud": "Guna Rerun Cloud",
+        "cancel": "Batal"
+    },
+    "updates": {
+        "upToDate": "Anda sudah terkini",
+        "upToDateDetail": "{brand} {version} ialah versi terkini.",
+        "failed": "Tidak dapat menyemak kemas kini",
+        "readyToInstall": "{brand} {version} sedia dipasang",
+        "readyDetail": "Aplikasi dimulakan semula untuk siap.",
+        "restartNow": "Mulakan Semula",
+        "later": "Kemudian"
+    },
+    "tray": {
+        "open": "Buka {name}",
+        "waiting": "{count, plural, other {# menunggu anda}}",
+        "openAtLogin": "Buka semasa Log Masuk",
+        "stillRunning": "{name} terus berjalan di sini. Keluar daripada ikon ini.",
+        "quickAsk": "Tanya Pantas",
+        "quickAskVoice": "Tanya Pantas Suara",
+        "notchIsland": "Pulau pada Takuk"
+    },
+    "context": {
+        "addToDictionary": "Tambah ke Kamus",
+        "openLink": "Buka Pautan dalam Pelayar",
+        "copyLink": "Salin Pautan",
+        "copyImage": "Salin Imej",
+        "saveImage": "Simpan Imej"
+    },
+    "computer": {
+        "defaultName": "Komputer saya",
+        "chooseFolder": "Pilih folder tempat coworker bekerja",
+        "trayOnline": "Komputer ini: dalam talian",
+        "trayOffline": "Komputer ini: luar talian",
+        "trayPaused": "Komputer ini: dijeda",
+        "trayJobs": "{count, plural, other {Komputer ini: # tugas berjalan}}",
+        "stopScreen": "Hentikan Kawalan Skrin",
+        "pause": "Jeda Coworker pada Komputer Ini",
+        "resume": "Sambung Semula Coworker pada Komputer Ini",
+        "quitWithJobs": "{count, plural, =1 {Satu tugas coworker sedang berjalan pada komputer ini} other {# tugas coworker sedang berjalan pada komputer ini}}",
+        "quitWithJobsDetail": "Keluar daripada {brand} akan menghentikannya. Tutup tetingkap sahaja supaya ia terus berjalan.",
+        "quitAnyway": "Keluar Juga",
+        "keepRunning": "Terus Berjalan"
+    },
+    "screen": {
+        "using": "<name>{coworker}</name> menggunakan {app}",
+        "stop": "Hentikan",
+        "takenBack": "Anda ambil semula · {coworker} berhenti",
+        "done": "{coworker} selesai · skrin milik anda",
+        "hint": "Gerakkan tetikus atau tekan <keys></keys> untuk mengambilnya semula"
+    },
+    "dock": {
+        "collapse": "Kuncupkan",
+        "expand": "Kembangkan",
+        "moveLeft": "Alih ke Tepi Kiri",
+        "moveRight": "Alih ke Tepi Kanan",
+        "hide": "Sembunyikan Dok",
+        "hideCoworker": "Sembunyikan {name} daripada Dok",
+        "showInDock": "Tunjukkan dalam Dok"
+    }
+}

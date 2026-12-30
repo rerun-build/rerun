@@ -1,0 +1,62 @@
+{
+    "title": "Muat turun aplikasi desktop Rerun",
+    "eyebrow": "Aplikasi desktop",
+    "headline": "Rerun di desktop anda",
+    "description": "Coworker anda dalam tetingkap sendiri, dengan pemberitahuan, ikon di bar menu atau dulang sistem, dan Tanya pantas.",
+    "mac": "Muat turun untuk macOS",
+    "windows": "Muat turun untuk Windows",
+    "linux": "Muat turun untuk Linux",
+    "allPlatforms": "Semua platform",
+    "alternatives": {
+        "macIntel": "Muat turun untuk Mac dengan Intel",
+        "macAppleSilicon": "Muat turun untuk Mac dengan Apple Silicon",
+        "windowsArm64": "Muat turun untuk Windows on Arm",
+        "windowsX64": "Muat turun untuk Windows x64"
+    },
+    "beta": "Beta",
+    "webApp": "Rerun juga jalan dalam pelayar anda: <link>buka aplikasi web</link>.",
+    "platforms": {
+        "label": "Muat turun",
+        "title": "macOS, Windows dan Linux",
+        "mac": {
+            "name": "macOS",
+            "requirements": "macOS 13 atau lebih baharu, Apple Silicon dan Intel.",
+            "appleSilicon": "Apple Silicon",
+            "intel": "Intel"
+        },
+        "windows": {
+            "name": "Windows",
+            "requirements": "Windows 10 atau lebih baharu, x64 dan Arm.",
+            "warning": "Aplikasi Windows belum ditandatangani. Jika Windows memaparkan \"Windows melindungi PC anda\", klik Maklumat lanjut, kemudian Jalankan juga.",
+            "x64": "x64",
+            "arm64": "Arm"
+        },
+        "linux": {
+            "name": "Linux",
+            "requirements": "x64. AppImage jalan pada kebanyakan distribusi dan mengemas kini sendiri.",
+            "appImage": "AppImage",
+            "deb": ".deb (Debian, Ubuntu)",
+            "rpm": ".rpm (Fedora, openSUSE)"
+        }
+    },
+    "features": {
+        "label": "Kelebihan aplikasi",
+        "title": "Semua dalam Rerun, satu pintasan sahaja",
+        "notifications": {
+            "title": "Pemberitahuan yang memanggil anda",
+            "body": "Coworker anda menghubungi anda walau anda di aplikasi lain, dan satu klik membuka perbualan."
+        },
+        "quickAsk": {
+            "title": "Tanya pantas",
+            "body": "⌘⇧Space di Mac, Ctrl+Shift+Space di Windows dan Linux: tanya Chief of Staff anda dari mana-mana aplikasi, jawapannya menunggu di Rerun."
+        },
+        "always": {
+            "title": "Sentiasa berjalan",
+            "body": "Tutup tetingkap, Rerun kekal di bar menu atau dulang sistem, dengan bilangan perkara yang menunggu anda pada ikonnya."
+        }
+    },
+    "section": {
+        "iphone": "iPhone",
+        "android": "Android"
+    }
+}

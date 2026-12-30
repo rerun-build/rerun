@@ -1,0 +1,50 @@
+{
+    "contact": "Hubungi {manager}",
+    "contactShort": "Hubungi",
+    "pay": "Bayar",
+    "removeAsk": "Minta {manager} keluarkan seseorang",
+    "paused": {
+        "title": "Ruang kerja ini dijeda.",
+        "body": "Hubungi {manager} untuk mengaktifkannya semula.",
+        "reason": "Ruang kerja ini dijeda. Hubungi {manager}.",
+        "coworker": "Hubungi {manager} dan {name} akan sambung tepat di tempat ia berhenti."
+    },
+    "restoring": {
+        "waiting": "Ruang kerja ini di barisan paling depan.",
+        "failed": "Kami telah dimaklumkan dan sedang memulihkannya secara manual."
+    },
+    "credit": {
+        "title": "Kredit",
+        "providedBy": "Disediakan oleh {manager}",
+        "outTitle": "Kredit habis",
+        "out": "Hubungi {manager} untuk dapatkan lagi.",
+        "outOwnPlan": "Hubungi {manager} untuk dapatkan lagi, atau jalankan pada pelan {plan} anda yang sudah disambungkan.",
+        "outOwnAi": "Hubungi {manager} untuk dapatkan lagi, atau jalankan coworker anda pada AI anda sendiri.",
+        "usedUp": "Kredit habis digunakan. Hubungi {manager}.",
+        "usage": "{percent}% kredit telah digunakan",
+        "detailUsedUp": "Coworker yang berjalan dengan kredit ini dijeda. Hubungi {manager} untuk dapatkan lagi, atau pilih model lalai lain supaya mereka terus berjalan.",
+        "detailIncluded": "Disediakan oleh {manager}. Tiada kunci, tiada persediaan.",
+        "defaultPick": "Kredit habis, jadi coworker tanpa model sendiri dijeda. Hubungi {manager}, atau pilih model lain supaya mereka terus berjalan.",
+        "defaultAdd": "Kredit habis, jadi coworker tanpa model sendiri dijeda. Hubungi {manager}, atau tambah pelan atau kunci API supaya mereka terus berjalan.",
+        "noneTitle": "Tiada kredit disertakan",
+        "noneBody": "Coworker anda berjalan pada AI yang anda sambungkan. Tanya {manager} jika anda mahu kredit.",
+        "notGiven": "{manager} tidak memberi kredit kepada ruang kerja ini. Jalankan coworker anda pada AI anda sendiri."
+    },
+    "host": {
+        "noAccess": {
+            "title": "Anda tiada akses",
+            "body": "{email} tiada ruang kerja di sini. Minta jemputan daripada {brand}.",
+            "bodyUnnamed": "Akaun ini tiada ruang kerja di sini. Minta jemputan daripada {brand}."
+        },
+        "unavailable": {
+            "title": "{brand} tidak tersedia",
+            "body": "Sila kembali kemudian."
+        }
+    },
+    "noAi": {
+        "title": "Tiada AI untuk dijalankan",
+        "contact": "Hubungi {manager} untuk menggerakkan coworker anda semula.",
+        "ownPlan": "Jalankan pada pelan {plan} anda yang sudah disambungkan, atau hubungi {manager}.",
+        "ownAi": "Jalankan coworker anda pada AI anda sendiri, atau hubungi {manager}."
+    }
+}

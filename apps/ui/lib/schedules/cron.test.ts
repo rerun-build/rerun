@@ -132,6 +132,18 @@ describe('in the reader\'s language', () => {
         expect(Object.fromEntries(Object.keys(shapes).map(expression => [expression, humanCron(expression, 'mk')]))).toEqual(shapes)
     })
 
+    it('has its own Malay for the shapes the pack does not cover', () => {
+        expect(humanCron('0 9 * * *', 'ms')).toBe('Pada 09:00 PG')
+        expect(humanCron('0 9-17 * * 1-5', 'ms')).toBe('Setiap jam, dari 09:00 PG hingga 05:00 PTG, Isnin hingga Jumaat')
+        expect(humanCron('*/10 9-11 * * *', 'ms')).toBe('Setiap 10 minit, dari 09:00 PG hingga 11:59 PG')
+        expect(humanCron('30 */2 * * *', 'ms')).toBe('Pada minit ke-30 setiap jam, setiap 2 jam')
+        expect(humanCron('0 9 1,15 * *', 'ms')).toBe('Pada 09:00 PG, pada 1 dan 15 hari bulan')
+        expect(humanCron('0 9 L * *', 'ms')).toBe('Pada 09:00 PG, pada hari terakhir setiap bulan')
+        expect(humanCron('0 14 * * 1#2', 'ms')).toBe('Pada 02:00 PTG, pada Isnin kedua setiap bulan')
+        expect(humanCron('0 9 1 1-3 *', 'ms')).toBe('Pada 09:00 PG, pada 1 hari bulan, Januari hingga Mac')
+        expect(humanCron('0 9 1 */3 *', 'ms')).toBe('Pada 09:00 PG, pada 1 hari bulan, setiap 3 bulan')
+    })
+
     it('keeps cronstrue in English for a language without a pack', () => {
         expect(humanCron('0 9 * * *', 'en-XA')).toBe('At 09:00 AM')
     })

@@ -1,0 +1,39 @@
+{
+    "time": {
+        "today": "Hari ini",
+        "yesterday": "Semalam",
+        "now": "baru",
+        "minutesAgo": "{count}m",
+        "hoursAgo": "{count}j",
+        "daysAgo": "{count}h"
+    },
+    "actions": {
+        "close": "Tutup",
+        "back": "Kembali",
+        "cancel": "Batal",
+        "done": "Selesai",
+        "share": "Kongsi",
+        "update": "Kemas kini",
+        "clear": "Kosongkan"
+    },
+    "errors": {
+        "tryAgainShortly": "Cuba lagi sebentar lagi.",
+        "generic": "Ada sesuatu yang tidak kena. Sila cuba lagi.",
+        "requestFailed": "Permintaan gagal dengan {status}",
+        "uploadFailed": "Muat naik gagal dengan {status}"
+    },
+    "unread": "Belum dibaca",
+    "viewer": {
+        "shareFailed": "Tidak dapat berkongsi fail",
+        "noPreview": "Tiada pratonton. Kongsi untuk dibuka dalam aplikasi lain.",
+        "downloadFailed": "Tidak dapat memuat turun fail ini. Semak sambungan anda dan cuba lagi.",
+        "retry": "Cuba lagi",
+        "position": "{index} / {total}"
+    },
+    "vault": {
+        "fromVault": "Sudah ada dalam Vault",
+        "useAccount": "Guna {label}",
+        "manageBox": "Anda tidak mengurus Box coworker ini",
+        "lendFailed": "Tidak dapat menggunakan akaun ini"
+    }
+}

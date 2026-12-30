@@ -27,6 +27,7 @@ export const SUPPORTED_LOCALES = {
     cs: 'stable',
     pl: 'stable',
     id: 'stable',
+    ms: 'stable',
 } as const satisfies Record<string, LocaleStatus>
 
 export type Locale = keyof typeof SUPPORTED_LOCALES
@@ -122,9 +123,10 @@ export function resolveLocale({ userLocale, cookie, acceptLanguage }: { userLoca
 }
 
 // Where the platform's own name is not the one to show: the two Chinese packs are named by their script,
-// so they read apart in a list, and Indonesian takes its full name (the platform says "Indonesia", which reads as the country). Chrome
+// so they read apart in a list, and Indonesian and Malay take their full name (the platform says
+// "Indonesia", which reads as the country, and "Melayu"). Chrome
 // has no name of its own for Macedonian.
-const GIVEN_NATIVE_NAMES: Partial<Record<Locale, string>> = { zh: '简体中文', 'zh-TW': '繁體中文 (台灣)', mk: 'Македонски', id: 'Bahasa Indonesia' }
+const GIVEN_NATIVE_NAMES: Partial<Record<Locale, string>> = { zh: '简体中文', 'zh-TW': '繁體中文 (台灣)', mk: 'Македонски', id: 'Bahasa Indonesia', ms: 'Bahasa Melayu' }
 
 // Each language is shown in its own words ("Français", "Español"), so whoever cannot read the
 // current one still finds theirs.

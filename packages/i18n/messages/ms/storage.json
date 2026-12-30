@@ -1,0 +1,108 @@
+{
+    "title": "Storan",
+    "description": "Apa yang memenuhi cakera mesin",
+    "disk": {
+        "title": "Cakera mesin",
+        "hint": "Semua yang disimpan coworker anda: fail, pangkalan data dan memori mereka."
+    },
+    "headline": {
+        "label": "Cakera digunakan",
+        "of": "daripada {total}",
+        "free": "{free} kosong",
+        "measured": "diukur {ago}",
+        "addStorage": "Tambah storan"
+    },
+    "kinds": {
+        "coworker": "Coworker",
+        "shared": "Fail dikongsi",
+        "brain": "Brain",
+        "uploads": "Muat naik sembang",
+        "caches": "Cache",
+        "logs": "Log",
+        "system": "Sistem"
+    },
+    "hints": {
+        "coworker": "Fail, pangkalan data, memori dan kemahiran mereka",
+        "shared": "Folder dan pangkalan data kongsi",
+        "brain": "Halaman syarikat dan kemahiran kongsi",
+        "uploads": "Fail yang dihantar dalam sembang",
+        "caches": "Muat turun pemasangan, diambil semula apabila perlu",
+        "logs": "Catatan enjin dan arahan",
+        "system": "Enjin dan sistem pengendalian"
+    },
+    "parts": {
+        "files": "Fail",
+        "database": "Pangkalan data",
+        "memory": "Memori",
+        "skills": "Kemahiran",
+        "browser": "Pelayar"
+    },
+    "coworkerCount": "{count, plural, other {# coworker}}",
+    "grew": "{size} minggu ini",
+    "systemLocked": "Diperlukan untuk menjalankan mesin",
+    "empty": "Tiada yang besar di sini",
+    "actions": {
+        "delete": "Padam",
+        "clear": "Kosongkan"
+    },
+    "confirm": {
+        "deleteTitle": "Padam {name}?",
+        "deleteBody": "Ini mengosongkan {size}. Tidak boleh dibuat asal.",
+        "deleteFolderBody": "Folder dan semua di dalamnya dipadam, mengosongkan {size}. Tindakan ini tidak boleh dibuat asal.",
+        "deleteManyTitle": "Padam {count, plural, other {# fail}}?",
+        "deleteManyBody": "Ini mengosongkan {size}. Tidak boleh dibuat asal.",
+        "deleteCta": "Padam",
+        "clearTitle": "Kosongkan {name}?",
+        "clearBody": "Ini mengosongkan {size}. Coworker memuat turun semula yang diperlukan pada pemasangan seterusnya.",
+        "clearCta": "Kosongkan",
+        "clearLogsBody": "Ini mengosongkan {size}."
+    },
+    "overview": {
+        "title": "Apa yang memenuhi cakera"
+    },
+    "cleanup": {
+        "freeLossless": "Bebaskan {size} tanpa kehilangan apa-apa",
+        "freeLosslessHint": "Fail yang dihasilkan semula oleh mesin sendiri apabila diperlukan.",
+        "why": {
+            "caches": "Muat turun pip, npm dan model, diambil semula apabila perlu",
+            "logs": "Log lama enjin dan arahan"
+        },
+        "largest": "Fail terbesar",
+        "filters": {
+            "all": "Semua",
+            "coworker": "Coworker",
+            "shared": "Dikongsi",
+            "uploads": "Muat naik",
+            "caches": "Cache"
+        },
+        "picked": "{count, plural, other {# fail}} · {size}",
+        "unpick": "Nyahpilih",
+        "deletePicked": "Padam"
+    },
+    "makeRoom": {
+        "title": "Lapangkan ruang",
+        "hint": "Yang perlu anda lihat, terbesar dahulu: simpan atau padam, satu fail demi satu.",
+        "grew": "Mengambil {size} minggu ini: {count, plural, =1 {fail terbesarnya} other {# fail terbesarnya}} untuk disusun.",
+        "forgotten": "Fail terlupa",
+        "forgottenHint": "{count, plural, other {# fail besar}} yang tidak diubah oleh sesiapa selama lebih sebulan.",
+        "see": "Lihat"
+    },
+    "otherCoworkers": "Coworker lain",
+    "freeAdminOnly": "Hanya pentadbir ruang kerja boleh mengosongkan ruang.",
+    "addStorageAdminOnly": "Hanya pentadbir ruang kerja boleh menambah storan.",
+    "freeFailed": "Tidak dapat mengosongkan ruang ini. Cuba lagi sebentar lagi.",
+    "error": {
+        "noEngine": {
+            "title": "Belum ada mesin",
+            "description": "Storan dipaparkan sebaik sahaja mesin ruang kerja menjalankan coworker pertamanya."
+        },
+        "unreachable": {
+            "title": "Storan tidak tersedia sekarang",
+            "description": "Mesin ruang kerja tidak menjawab. Ia dimuat semula sendiri sebaik sahaja kembali."
+        },
+        "outdated": {
+            "title": "Storan perlukan mesin yang lebih baharu",
+            "description": "Mesin ruang kerja menjalankan versi lama. Storan dipaparkan selepas ia dikemas kini."
+        }
+    }
+}

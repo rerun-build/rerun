@@ -1,0 +1,160 @@
+{
+    "start": {
+        "title": "Selamat datang ke Rerun",
+        "continueWithApple": "Teruskan dengan Apple",
+        "continueWithGoogle": "Teruskan dengan Google",
+        "continueWithPhone": "Teruskan dengan telefon",
+        "continueWithEmail": "Teruskan dengan e-mel",
+        "continueWithPasskey": "Teruskan dengan kunci laluan",
+        "or": "Atau",
+        "welcome": "Selamat datang ke Rerun",
+        "ownServer": "Guna pelayan sendiri",
+        "useCloud": "Guna Rerun Cloud"
+    },
+    "back": "Kembali",
+    "phone": {
+        "title": "Nombor telefon anda",
+        "unsupportedCountry": "Kami belum boleh menghantar kod ke negara ini.",
+        "consent": "Dengan meneruskan, anda bersetuju dihubungi oleh Rerun melalui WhatsApp atau SMS.",
+        "sendByWhatsapp": "Hantar melalui WhatsApp",
+        "sendBySms": "Hantar melalui SMS",
+        "countryLabel": "Negara, {name}",
+        "numberLabel": "Nombor telefon"
+    },
+    "email": {
+        "title": "Teruskan dengan e-mel",
+        "label": "E-mel",
+        "placeholder": "anda@syarikat.com",
+        "send": "Hantar kod"
+    },
+    "code": {
+        "title": "Masukkan kod",
+        "sentByPhone": "Dihantar melalui {channel} ke {number}",
+        "sentByEmail": "Dihantar ke {email}",
+        "fieldLabel": "Kod pengesahan",
+        "continue": "Teruskan",
+        "resendIn": "Hantar semula kod dalam {seconds}s",
+        "resend": "Hantar semula kod",
+        "switchChannel": "Hantar melalui {channel}",
+        "differentNumber": "Guna nombor lain",
+        "differentEmail": "Guna e-mel lain"
+    },
+    "password": {
+        "use": "Log masuk dengan kata laluan",
+        "label": "Kata laluan",
+        "signIn": "Log masuk",
+        "forgot": "Lupa kata laluan?",
+        "useCode": "Hantar kod ke e-mel saya",
+        "newTitle": "Pilih kata laluan baharu",
+        "new": "Kata laluan baharu",
+        "save": "Simpan dan teruskan",
+        "tooShort": "Guna sekurang-kurangnya {min} aksara",
+        "tooLong": "Guna paling banyak {max} aksara",
+        "notSaved": {
+            "title": "Kata laluan tidak disimpan",
+            "two_step": "Selesaikan pengesahan dua langkah, kemudian tetapkan kata laluan anda dalam Tetapan › Keselamatan di web.",
+            "same_password": "Ini sudah pun kata laluan anda.",
+            "weak_password": "Kata laluan ini terlalu mudah diteka. Guna Lupa kata laluan? sekali lagi untuk pilih yang lain.",
+            "unavailable": "Kata laluan tidak tersedia untuk akaun anda. Log masuk dengan kod."
+        }
+    },
+    "country": {
+        "search": "Cari",
+        "searchLabel": "Cari negara"
+    },
+    "errors": {
+        "generic": "Ada sesuatu yang tidak kena. Cuba lagi.",
+        "offline": "Kami tidak dapat menghubungi Rerun. Semak sambungan anda dan cuba lagi.",
+        "session": "Kami tidak dapat membuka sesi anda. Cuba lagi.",
+        "apple": "Kami tidak dapat log masuk dengan Apple. Cuba lagi.",
+        "google": "Kami tidak dapat log masuk dengan Google. Cuba lagi.",
+        "phone": {
+            "taken": "Nombor ini sudah digunakan untuk akaun Rerun lain.",
+            "same_number": "Ini sudah pun nombor akaun anda.",
+            "not_required": "Nombor telefon anda sudah disahkan.",
+            "too_soon": "Kod sedang dihantar. Tunggu sebentar sebelum meminta yang baharu.",
+            "too_many": "Terlalu banyak kod diminta untuk nombor ini. Cuba lagi nanti.",
+            "tooManyCodesWait": "Terlalu banyak kod diminta untuk nombor ini. Cuba lagi dalam {wait}, atau log masuk dengan cara lain.",
+            "too_many_tries": "Terlalu banyak cubaan untuk nombor ini. Tunggu beberapa minit, atau kembali dan log masuk dengan cara lain.",
+            "tooManyTriesWait": "Terlalu banyak cubaan untuk nombor ini. Tunggu sehingga {wait}, atau kembali dan log masuk dengan cara lain.",
+            "invalid_number": "Masukkan nombor telefon bimbit yang sah.",
+            "unsupported_country": "Kami belum boleh menghantar kod ke negara ini. Guna e-mel atau Google.",
+            "undeliverable": "Kami tidak dapat menghantar kod ke nombor ini. Cuba saluran lain, atau guna e-mel atau Google.",
+            "blocked": "Kami tidak boleh menghantar kod ke nombor ini. Guna e-mel atau Google.",
+            "rate_limited": "Terlalu banyak cubaan pada nombor ini. Cuba lagi nanti.",
+            "wrong_code": "Kod ini salah atau sudah tamat tempoh.",
+            "expired": "Kod ini sudah tamat tempoh. Minta yang baharu.",
+            "unavailable": "Kami tidak dapat menghubungi telefon anda. Cuba lagi, atau guna saluran lain.",
+            "busy": "Log masuk telefon sibuk sekarang. Guna e-mel atau Google.",
+            "captcha_failed": "Kami tidak dapat mengesahkan anda bukan robot. Cuba lagi.",
+            "signed_out": "Cipta akaun dahulu."
+        },
+        "email": {
+            "invalid_email": "Masukkan e-mel yang sah",
+            "captcha_failed": "Kami tidak dapat mengesahkan anda bukan robot. Cuba lagi.",
+            "blocked_domain": "Domain e-mel ini tidak diterima. Guna alamat lain.",
+            "too_many": "Terlalu banyak akaun dicipta dari rangkaian anda. Cuba lagi nanti.",
+            "too_many_codes": "Terlalu banyak kod diminta dari rangkaian anda. Cuba lagi nanti.",
+            "unavailable": "Kami tidak dapat menghantar kod. Cuba lagi.",
+            "rate_limited": "Terlalu banyak kod diminta untuk alamat ini. Cuba lagi kemudian.",
+            "wrong_code": "Kod ini salah atau sudah tamat tempoh."
+        },
+        "passkey": {
+            "refused": "Kunci laluan ini tidak boleh log masuk di sini. Guna cara lain, kemudian semak kunci laluan anda di web.",
+            "too_many": "Terlalu banyak cubaan. Tunggu beberapa minit, kemudian cuba lagi."
+        },
+        "password": {
+            "wrong_password": "E-mel atau kata laluan salah.",
+            "wrong_code": "Kod ini salah atau sudah tamat tempoh. Kembali dan minta yang baharu.",
+            "unavailable": "Log masuk kata laluan tidak tersedia di sini. E-melkan saya kod.",
+            "too_many": "Terlalu banyak percubaan. Cuba lagi dalam beberapa minit."
+        }
+    },
+    "consent": {
+        "title": "Coworker anda berjalan dengan AI",
+        "body": "Untuk menjalankan tugas anda, {brand} menghantar mesej, foto, mesej suara, fail dan laman web anda kepada penyedia AI: OpenAI, Anthropic dan Google melalui OpenRouter, serta mana-mana penyedia yang anda sambungkan sendiri.",
+        "noTraining": "Penyedia {brand} tidak melatih model dengan data anda.",
+        "privacy": "Dasar Privasi",
+        "notNow": "Bukan sekarang",
+        "agree": "Setuju"
+    },
+    "server": {
+        "title": "Pelayan Rerun anda",
+        "address": "Alamat pelayan",
+        "connect": "Sambung",
+        "problems": {
+            "invalid": "Masukkan alamat pelayan Rerun anda.",
+            "insecure": "Guna https:// di luar rangkaian tempatan anda.",
+            "unreachable": "Tidak dapat menghubungi pelayan ini.",
+            "not-rerun": "Alamat ini bukan pelayan Rerun.",
+            "outdated": "Kemas kini pelayan Rerun ini untuk menggunakannya dari aplikasi."
+        }
+    },
+    "secondStep": {
+        "code": {
+            "title": "Satu langkah lagi",
+            "subtitle": "Masukkan kod 6 digit daripada aplikasi pengesah anda.",
+            "wrong": "Kod salah. Cuba kod terkini.",
+            "verify": "Sahkan"
+        },
+        "passkey": {
+            "title": "Sahkan ini anda",
+            "subtitle": "Guna kunci laluan pada peranti ini: Face ID, Touch ID atau kunci keselamatan anda.",
+            "use": "Guna kunci laluan saya",
+            "failed": "Kunci laluan tidak memberi respons. Cuba lagi, atau guna kaedah lain."
+        },
+        "backup": {
+            "title": "Guna kod sandaran",
+            "subtitle": "Sekali guna setiap kod. Taip kod tersimpan.",
+            "placeholder": "XXXX-XXXX",
+            "verify": "Sahkan",
+            "wrong": "Kod ini tidak berfungsi. Semak semula, atau cuba kod lain.",
+            "tooMany": "Terlalu banyak cubaan. Tunggu beberapa minit, kemudian cuba lagi.",
+            "back": "Kembali ke kaedah lain"
+        },
+        "useApp": "Guna aplikasi pengesah saya",
+        "usePasskey": "Guna kunci laluan saya",
+        "useBackup": "Guna kod sandaran",
+        "otherAccount": "Log masuk dengan akaun lain"
+    }
+}

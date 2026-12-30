@@ -1,0 +1,211 @@
+{
+    "actions": {
+        "notNow": "Bukan sekarang",
+        "explain": "Terangkan",
+        "skip": "Langkau",
+        "connect": "Sambung",
+        "connectNew": "Akaun baharu",
+        "connecting": "Menyambung…",
+        "continue": "Teruskan",
+        "signInAgain": "Log masuk semula",
+        "loading": "Memuatkan…",
+        "openOnWeb": "Buka di web",
+        "back": "Kembali",
+        "confirm": "Sahkan",
+        "send": "Hantar",
+        "next": "Seterusnya",
+        "save": "Simpan",
+        "saving": "Menyimpan…"
+    },
+    "pending": {
+        "question": "{count, plural, =0 {Soalan menunggu} other {# soalan menunggu}}",
+        "approval": "{count, plural, =0 {Perlu kelulusan} =1 {Perlu kelulusan} other {# kelulusan diperlukan}}",
+        "secret": "{count, plural, =0 {Perlu bukti kelayakan} =1 {Perlu bukti kelayakan} other {# bukti kelayakan diperlukan}}",
+        "mcpNamed": "Log masuk ke {name}",
+        "mcp": "Perlu log masuk",
+        "service": "{count, plural, =0 {Aplikasi untuk disambung} =1 {Aplikasi untuk disambung} other {# aplikasi untuk disambung}}",
+        "takeover": "Giliran anda pada skrin",
+        "jumpTo": "{label}, pergi ke situ",
+        "spend": "Belanja untuk diluluskan",
+        "computer": "Luluskan arahan pada #{computer}",
+        "computerLink": "Pautkan komputer anda",
+        "feature": "Permintaan untuk dihantar ke pasukan Rerun",
+        "health": "Kongsi data kesihatan anda"
+    },
+    "alert": {
+        "label": "Pemberitahuan",
+        "heldLabel": "Mesej ditahan",
+        "runAnyway": "Jalankan juga",
+        "failed": "Tidak dapat menandakan dibaca. Cuba lagi.",
+        "marking": "Menandakan…",
+        "markAsRead": "Tandakan dibaca"
+    },
+    "approval": {
+        "label": "Kelulusan diperlukan",
+        "approved": "Diluluskan",
+        "approve": "Luluskan",
+        "waitingFor": "Menunggu {name}",
+        "onlyApprover": "Hanya {name} boleh jawab"
+    },
+    "decline": {
+        "placeholder": "Kenapa tidak? (pilihan)",
+        "reason": "Sebab"
+    },
+    "fallback": {
+        "replyBelow": "Balas di bawah, atau",
+        "typeOnWeb": "Taipkannya dari {brand} di web, jangan sekali-kali dalam sembang ini.",
+        "needsYou": "{name} perlukan anda"
+    },
+    "steps": {
+        "previous": "Langkah sebelumnya",
+        "next": "Langkah seterusnya",
+        "goTo": "Pergi ke langkah {step} daripada {count}",
+        "position": "{step} / {count}"
+    },
+    "mcp": {
+        "label": "Perlu log masuk",
+        "connected": "Disambungkan",
+        "signInNeeded": "Perlu log masuk",
+        "unreachable": "Tidak dapat dicapai",
+        "customServer": "Pelayan MCP tersuai",
+        "customServerAt": "Pelayan MCP tersuai · {host}",
+        "signInTo": "Log masuk ke {name}",
+        "loadFailed": "Pelayan ini tidak dapat dimuatkan. Sambung di web, atau langkau."
+    },
+    "question": {
+        "dismiss": "Ketepikan soalan",
+        "selectAll": "Pilih semua yang berkenaan",
+        "typeAnswer": "Taip jawapan anda…",
+        "somethingElse": "Lain-lain",
+        "yourAnswer": "Jawapan anda",
+        "record": "Jawab dengan suara",
+        "useRecording": "Guna rakaman ini",
+        "discardRecording": "Buang rakaman",
+        "retryRecording": "Cuba transkripsi semula",
+        "uploadFailed": "Tidak dapat melampirkan fail itu. Cuba lagi."
+    },
+    "secret": {
+        "labelOne": "Bukti kelayakan diperlukan",
+        "labelMany": "Bukti kelayakan diperlukan",
+        "dismiss": "Ketepikan permintaan bukti kelayakan",
+        "storedAs": "Disimpan sebagai {key}",
+        "alreadySaved": "Sudah disimpan. Taip untuk ganti",
+        "paste": "Tampal nilai",
+        "whereToFind": "Di mana mencarinya",
+        "storedNote": "Disimpan pada Box anda sebagai pemboleh ubah coworker. Tidak pernah dihantar kepada model.",
+        "vaultNote": "Disimpan dalam Vault ruang kerja anda. Tidak pernah dihantar kepada model.",
+        "saveFailed": "Tidak dapat menyimpan bukti kelayakan"
+    },
+    "service": {
+        "label": "Sambung aplikasi",
+        "loadFailed": "Aplikasi tidak dapat dimuatkan. Sambung di web, atau langkau.",
+        "loading": "Memuatkan aplikasi…",
+        "webOnly": "Aplikasi ini memilih akaun di web. Sambung di sana, atau langkau.",
+        "connectFailed": "Tidak dapat menyambung aplikasi",
+        "connected": "{name} disambungkan",
+        "notFound": "Tiada dalam katalog, dilangkau.",
+        "skipped": "Dilangkau.",
+        "orFree": "Atau secara percuma",
+        "useComputer": "Guna {site} pada komputer",
+        "onComputer": "Di komputer, dalam {site}. Saya buka dan serahkan log masuk kepada anda."
+    },
+    "receipts": {
+        "cancelled": {
+            "question": "Anda melangkau soalan",
+            "service": "Anda menutup persediaan aplikasi",
+            "secret": "Anda enggan berkongsi kunci",
+            "mcp": "Anda melangkau log masuk",
+            "takeover": "Anda serahkan pelayar kepada coworker anda",
+            "feature": "Permintaan tidak dihantar",
+            "computerLink": "Belum dipautkan buat masa ini",
+            "health": "Data kesihatan belum dikongsi"
+        },
+        "answer": "Jawapan",
+        "answers": "Jawapan",
+        "answeredCount": "{answered} daripada {total} dijawab",
+        "skipped": "Dilangkau",
+        "approval": "Kelulusan",
+        "approvals": "Kelulusan",
+        "approvalCount": "{approved} diluluskan, {declined} bukan sekarang",
+        "approved": "Diluluskan",
+        "notNow": "Bukan sekarang",
+        "quotedNote": "“{note}”",
+        "connected": "Disambungkan",
+        "notReconnected": "Tidak disambung semula",
+        "notFound": "Tidak ditemui",
+        "onComputer": "Di komputer",
+        "inSite": "{name}, dalam {site}",
+        "apps": "Aplikasi",
+        "appsConnected": "{connected} daripada {total} disambungkan",
+        "instead": "{name} (ganti {replaced})",
+        "keys": "Kunci",
+        "keysStored": "{stored} daripada {total} disimpan",
+        "stored": "Disimpan",
+        "storedOnBox": "Disimpan dalam Box. Coworker hanya nampak namanya.",
+        "storedInVault": "Disimpan dalam Vault. Chief of Staff hanya nampak namanya.",
+        "mcpServer": "Pelayan MCP",
+        "handedBackOn": "Anda pulangkan pelayar di {url}",
+        "handedBack": "Anda pulangkan pelayar",
+        "spend": "Data berbayar",
+        "approvedOnce": "Diluluskan sekali",
+        "alwaysAllowed": "Sentiasa dibenarkan",
+        "featureSent": "Dihantar ke pasukan Rerun: {title}",
+        "computerLinked": "#{handle} dipautkan"
+    },
+    "spend": {
+        "estimatedTotal": "Anggaran jumlah",
+        "creditsUnit": "{count, plural, other {kredit}}",
+        "creditsShort": "Hanya tinggal {amount} {count, plural, other {kredit}}: tambah kredit di web, atau pilih bukan sekarang.",
+        "alwaysAllow": "Sentiasa benarkan",
+        "approveOnce": "Luluskan sekali",
+        "addCredits": "Tambah kredit",
+        "alwaysAllowFailed": "Tidak dapat menghidupkan \"Belanja tanpa bertanya\". Kelulusan ini masih sah, sehingga anggarannya."
+    },
+    "computer": {
+        "runOn": "Jalankan di #{computer}",
+        "filesOn": "Guna fail di #{computer}",
+        "deny": "Tolak",
+        "allow": "Benarkan",
+        "alwaysProgram": "Sentiasa benarkan {program}",
+        "alwaysFolder": "Sentiasa benarkan folder ini",
+        "interpreterWarning": "Benarkan {program} = benarkan semua kodnya",
+        "alwaysFailed": "Tidak dapat menyimpan peraturan pada komputer: dibenarkan sekali ini sahaja.",
+        "inFolder": "Dalam {folder}",
+        "folderNote": "“Sentiasa” membenarkan setiap fail dalam {folder}",
+        "screen": {
+            "title": "Guna {app} di #{computer}",
+            "titleBy": "{coworker} mahu guna {app} di #{computer}",
+            "note": "Ia menggunakan tetikus dan papan kekunci anda sehingga selesai. Gerakkan tetikus untuk mengambilnya semula.",
+            "routinesOff": "Rutin masih tidak akan menggunakannya: komputer ini hanya berfungsi semasa ada orang dalam sembang",
+            "once": "Benarkan sekali",
+            "longer": "Benarkan lebih lama",
+            "allWindows": "Semua tetingkap {app}",
+            "hour": "Selama 1 jam",
+            "tonight": "Sehingga malam ini",
+            "always": "Sentiasa",
+            "cancel": "Batal"
+        },
+        "mcp": {
+            "title": "Mulakan {server} di #{computer}?",
+            "exact": "Arahan ini sahaja",
+            "hidden": "Nilai tersembunyi",
+            "vault": "Vault",
+            "allow": "Benarkan pelancaran ini",
+            "failed": "Tidak disimpan pada komputer. Cuba lagi."
+        }
+    },
+    "feature": {
+        "kinds": {
+            "feature": "Ciri",
+            "bug": "Pepijat",
+            "improvement": "Penambahbaikan"
+        },
+        "today": "<strong>Hari ini:</strong> {workaround}",
+        "edit": "Edit",
+        "done": "Selesai",
+        "send": "Hantar kepada pasukan",
+        "titleLabel": "Tajuk",
+        "descriptionLabel": "Penerangan",
+        "sendFailed": "Permintaan tidak dapat dihantar. Cuba lagi."
+    }
+}

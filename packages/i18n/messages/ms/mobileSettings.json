@@ -1,0 +1,423 @@
+{
+    "preferences": {
+        "title": "Keutamaan",
+        "yourAccount": "Akaun anda",
+        "workspace": "Ruang kerja",
+        "aiProviders": "Penyedia AI",
+        "appearance": "Rupa",
+        "appearanceSystem": "Sistem",
+        "appearanceLight": "Cerah",
+        "appearanceDark": "Gelap",
+        "holidayTheme": "Tema perayaan",
+        "groupRecent": "Terkini",
+        "groupByBox": "Mengikut Box",
+        "groupConversations": "Perbualan",
+        "linksBrowser": "Pelayar",
+        "linksRerun": "{brand}",
+        "language": "Bahasa",
+        "notifications": "Pemberitahuan",
+        "pushOff": "Push dimatikan",
+        "storage": "Storan",
+        "computers": "Komputer",
+        "contactSupport": "Hubungi sokongan",
+        "privacy": "Dasar Privasi",
+        "terms": "Terma Perkhidmatan",
+        "version": "Versi",
+        "environment": "Persekitaran",
+        "signOut": "Log keluar",
+        "deleteAccount": "Padam akaun",
+        "server": "Pelayan",
+        "voice": "Suara panggilan",
+        "microphone": "Mikrofon",
+        "microphoneSystem": "Automatik",
+        "appLock": "Kunci aplikasi",
+        "openLinks": "Buka pautan",
+        "coworkerList": "Senarai coworker",
+        "email": "E-mel"
+    },
+    "notifications": {
+        "title": "Pemberitahuan",
+        "saveFailed": "Tidak dapat menyimpan",
+        "tryAgainShortly": "Cuba lagi sebentar lagi.",
+        "loadFailed": "Tidak dapat memuatkan tetapan anda. Cuba lagi sebentar lagi.",
+        "push": {
+            "label": "Pemberitahuan push",
+            "off": "Mati",
+            "turnOn": "Hidupkan",
+            "openSettings": "{platform, select, android {Buka tetapan Android} other {Buka Tetapan iOS}}",
+            "footnote": "{platform, select, android {Tiada satu pun di bawah sampai ke telefon ini sehingga push dihidupkan.} other {Tiada satu pun di bawah sampai ke iPhone ini sehingga push dihidupkan.}}",
+            "workspaceOn": "{platform, select, android {Telefon ini berbunyi untuk {workspace}. Setiap ruang kerja anda ada suisnya sendiri.} other {iPhone ini berbunyi untuk {workspace}. Setiap ruang kerja anda ada suisnya sendiri.}}",
+            "workspaceOff": "{platform, select, android {Tiada apa daripada {workspace} sampai ke telefon ini sehingga push dihidupkan di sini.} other {Tiada apa daripada {workspace} sampai ke iPhone ini sehingga push dihidupkan di sini.}}"
+        },
+        "channels": {
+            "messages": {
+                "name": "Mesej coworker",
+                "description": "Apabila coworker memerlukan anda atau ada sesuatu untuk diberitahu."
+            },
+            "silent": {
+                "name": "Tugas selesai",
+                "description": "Apabila coworker menyelesaikan tugas, tanpa bunyi."
+            },
+            "crew": {
+                "name": "Pasukan sedang bekerja",
+                "description": "Siapa sedang bekerja dan siapa memerlukan anda, kekal di atas selagi berlangsung."
+            }
+        },
+        "scopeTitle": "Beritahu saya tentang",
+        "recommended": "Disyorkan",
+        "scopes": {
+            "everything": {
+                "label": "Semua",
+                "detail": "Semua pelaksanaan, oleh sesiapa."
+            },
+            "mine": {
+                "label": "Pelaksanaan saya dan yang saya ikuti",
+                "detail": "Pelaksanaan, perbualan dan coworker yang saya ikuti."
+            },
+            "needed": {
+                "label": "Hanya apabila saya diperlukan",
+                "detail": "Soalan, kelulusan dan ralat dalam pelaksanaan saya. Pelaksanaan yang selesai kekal senyap."
+            },
+            "nothing": {
+                "label": "Tiada",
+                "detail": "Saya semak peti masuk sendiri."
+            }
+        },
+        "email": {
+            "label": "E-mel",
+            "footnote": "Apabila ia memerlukan anda semasa anda tiada. Satu e-mel bagi setiap insiden, tidak lebih 3 sehari."
+        },
+        "perCoworker": {
+            "title": "Mengikut coworker",
+            "add": "Tambah coworker",
+            "pickTitle": "Setiap pelaksanaan coworker ini sampai kepada anda",
+            "cancel": "Batal",
+            "empty": "Setiap coworker mengikut peraturan di atas.",
+            "detail": "Juga di butiran coworker.",
+            "rowLabel": "{name}, {value}",
+            "followsTasks": "Ikut tugas",
+            "yourSetting": "Lalai"
+        },
+        "accountEmails": {
+            "title": "E-mel akaun",
+            "billing": "Percubaan dan pengebilan",
+            "product": "Kemas kini produk"
+        },
+        "modes": {
+            "default": {
+                "label": "Lalai",
+                "hint": "Mengikut tetapan anda."
+            },
+            "everything": {
+                "label": "Semua aktiviti",
+                "hint": "Semua pelaksanaan."
+            },
+            "muted": {
+                "label": "Disenyapkan",
+                "hint": "Tiada. Papan masih memaparkannya."
+            }
+        },
+        "coworker": {
+            "title": "Beritahu saya tentang {name}",
+            "yourSetting": "Tetapan anda",
+            "quotedScope": "“{scope}”",
+            "follow": "Ikuti tugas berjadualnya",
+            "nothingScheduled": "Belum ada yang dijadualkan.",
+            "scheduled": "{count} dijadualkan, sampai seperti pelaksanaan anda.",
+            "reachYou": "Sampai seperti pelaksanaan anda.",
+            "tasksTitle": "Tugas berjadual",
+            "tasksFailed": "Tidak dapat memuatkan tugasnya. Cuba lagi sebentar lagi.",
+            "taskSwitch": "Beritahu saya tentang {name}",
+            "muted": "{name} disenyapkan."
+        },
+        "actions": {
+            "approve": "Luluskan",
+            "deny": "Tolak",
+            "answer": "Jawab",
+            "reply": "Balas",
+            "open": "Buka",
+            "replyPlaceholder": "Jawapan anda",
+            "send": "Hantar"
+        },
+        "receipts": {
+            "approve": "Lulus. {agent} buat.",
+            "deny": "Ditolak. {agent} tidak akan melakukannya.",
+            "reply": "Dihantar. {agent} buat.",
+            "failed": "Tidak dihantar: {reason}",
+            "signedOut": "Buka {brand} untuk log masuk semula.",
+            "fallbackAgent": "Coworker anda"
+        }
+    },
+    "storage": {
+        "title": "Storan",
+        "of": "daripada {total}",
+        "free": "{percent} · {free} kosong",
+        "measured": "Diukur {ago}",
+        "measuring": "Mengukur cakera…",
+        "tabs": {
+            "overview": "Gambaran",
+            "files": "Fail terbesar"
+        },
+        "freeNow": "Kosongkan {size} sekarang",
+        "overview": "Apa yang memenuhi cakera",
+        "kinds": {
+            "coworker": "Coworker",
+            "shared": "Fail dikongsi",
+            "brain": "Brain",
+            "uploads": "Muat naik sembang",
+            "caches": "Cache",
+            "logs": "Log",
+            "system": "Sistem"
+        },
+        "hints": {
+            "coworker": "Fail, pangkalan data, memori dan kemahiran mereka",
+            "shared": "Folder dan pangkalan data kongsi",
+            "brain": "Halaman syarikat dan kemahiran kongsi",
+            "uploads": "Fail yang dihantar dalam sembang",
+            "caches": "Muat turun pemasangan, diambil semula apabila perlu",
+            "logs": "Catatan enjin dan arahan",
+            "system": "Diperlukan untuk menjalankan mesin"
+        },
+        "parts": {
+            "files": "Fail",
+            "database": "Pangkalan data",
+            "memory": "Memori",
+            "skills": "Kemahiran",
+            "browser": "Pelayar"
+        },
+        "otherCoworkers": "Coworker lain",
+        "grew": "+{size} minggu ini",
+        "empty": "Tiada yang besar di sini",
+        "clear": "Kosongkan",
+        "delete": "Padam",
+        "cancel": "Batal",
+        "confirm": {
+            "deleteTitle": "Padam {name}?",
+            "deleteBody": "Ini mengosongkan {size}. Tidak boleh dibuat asal.",
+            "deleteFolderBody": "Folder dan semua di dalamnya dipadam, mengosongkan {size}. Tindakan ini tidak boleh dibuat asal.",
+            "clearTitle": "Kosongkan {name}?",
+            "clearBody": "Ini mengosongkan {size}. Coworker memuat turun semula yang diperlukan pada pemasangan seterusnya.",
+            "clearLogsBody": "Ini mengosongkan {size}."
+        },
+        "freeAdminOnly": "Hanya pentadbir ruang kerja boleh mengosongkan ruang.",
+        "freeFailed": "Tidak dapat mengosongkan ruang ini. Cuba lagi sebentar lagi.",
+        "error": {
+            "noEngine": {
+                "title": "Belum ada mesin",
+                "description": "Storan dipaparkan sebaik sahaja mesin ruang kerja menjalankan coworker pertamanya."
+            },
+            "unreachable": {
+                "title": "Storan tidak tersedia sekarang",
+                "description": "Mesin ruang kerja tidak menjawab. Cuba lagi sebentar lagi."
+            },
+            "outdated": {
+                "title": "Storan perlukan mesin yang lebih baharu",
+                "description": "Mesin ruang kerja menjalankan versi lama. Storan dipaparkan selepas ia dikemas kini."
+            }
+        }
+    },
+    "computers": {
+        "title": "Komputer",
+        "loadFailed": "Tidak dapat memuatkan komputer",
+        "empty": "Tiada komputer dipautkan",
+        "perCoworker": "Mengikut coworker",
+        "everyoneElse": "Semua coworker lain mengikut {mode}",
+        "add": "Tambah coworker",
+        "modeOf": "Mod kelulusan {name}",
+        "durationOf": "Berapa lama {name} mengekalkan modnya",
+        "remove": "Kembali ke mod komputer",
+        "modes": {
+            "ask": {
+                "label": "Tanya setiap kali",
+                "description": "Setiap arahan menunggu kebenaran"
+            },
+            "remember": {
+                "label": "Tanya, kemudian ingat",
+                "description": "Sentiasa benarkan program sebaik anda mempercayainya"
+            },
+            "full": {
+                "label": "Akses penuh",
+                "description": "Berjalan tanpa bertanya, kecuali folder sensitif"
+            }
+        },
+        "durations": {
+            "none": "Tiada tarikh tamat",
+            "hour": "Selama 1 jam",
+            "tonight": "Sehingga malam ini",
+            "week": "Selama 7 hari"
+        },
+        "noEnd": "Tiada tarikh tamat",
+        "endsIn": "{unit, select, minute {Tamat dalam {count} min} hour {Tamat dalam {count}j} other {Tamat dalam {count}h}}",
+        "ended": "Sudah tamat",
+        "exclusions": "Sentiasa bertanya",
+        "exclusionPlaceholder": "git push, ~/.ssh…",
+        "stopAsking": "Berhenti bertanya untuk {label}",
+        "managersOnly": "Hanya pentadbir atau orang yang memautkannya boleh menukar ini",
+        "needsEngine": "Tersedia apabila mesin ruang kerja memberi respons",
+        "link": "Pautkan komputer",
+        "linkHint": "Buka pautan ini pada komputer untuk memasang {brand}"
+    },
+    "voice": {
+        "title": "Suara panggilan",
+        "phone": "Telefon",
+        "preview": "Hai, saya {name}. Boleh saya bantu?",
+        "previewPhone": "Hai, ini suara telefon anda. Boleh saya bantu?"
+    },
+    "appearance": {
+        "title": "Rupa",
+        "chatTheme": "Tema sembang",
+        "coworkerColor": "Warna coworker",
+        "brandColor": "Ungu {brand}",
+        "ink": "Dakwat",
+        "wallpaper": "Kertas dinding",
+        "wallpaperNone": "Tiada",
+        "wallpaperMine": "Foto saya",
+        "wallpaperChoose": "Pilih",
+        "wallpaperChange": "Tukar",
+        "avatar": "Avatar",
+        "avatarSize": "Saiz",
+        "avatarBackdrop": "Latar belakang",
+        "small": "Kecil",
+        "medium": "Sederhana",
+        "large": "Besar",
+        "backdropSystem": "Sistem",
+        "backdropNone": "Tiada",
+        "text": "Teks",
+        "textSize": "Saiz teks",
+        "textSmall": "Kecil",
+        "textDefault": "Lalai",
+        "textLarge": "Besar",
+        "contextGauge": "Tolok konteks",
+        "mode": "Mod",
+        "previewMine1": "Boleh buat susulan dengan Clara tentang sebut harga itu?",
+        "previewTheirs1": "Sudah. Saya e-mel dia pagi tadi, dia akan jawab sebelum malam ini.",
+        "previewMine2": "Bagus, terima kasih!"
+    },
+    "lock": {
+        "title": "Kunci aplikasi",
+        "toggle": "{biometry, select, face {Kunci dengan Face ID} touch {Kunci dengan Touch ID} fingerprint {Kunci dengan cap jari} other {Kunci dengan kod laluan}}",
+        "refused": "{brand} tiada akses ke Face ID.",
+        "refusedHint": "Benarkannya dalam Tetapan iPhone, kemudian cuba lagi.",
+        "openSettings": "Buka Tetapan",
+        "noScreenLock": "Telefon anda tiada kunci skrin.",
+        "after": "Kunci",
+        "immediately": "Serta-merta",
+        "afterMinutes": "{minutes, plural, other {Selepas # minit}}",
+        "afterHour": "Selepas 1 jam",
+        "locked": "{brand} dikunci",
+        "failed": "{biometry, select, face {Face ID tidak mengecam anda.} touch {Touch ID tidak mengecam anda.} fingerprint {Cap jari anda tidak dikecam.} other {Tidak berjaya.}} Cuba lagi.",
+        "lockout": "{biometry, select, face {Face ID} touch {Touch ID} fingerprint {Buka kunci cap jari} other {Buka kunci}} disekat selepas terlalu banyak percubaan. Buka kunci telefon anda dengan kod laluan, kemudian kembali.",
+        "unlock": "{biometry, select, face {Buka dengan Face ID} touch {Buka dengan Touch ID} fingerprint {Buka dengan cap jari} other {Buka kunci}}",
+        "retry": "{biometry, select, face {Cuba Face ID lagi} touch {Cuba Touch ID lagi} other {Cuba lagi}}",
+        "signOut": "Log keluar",
+        "prompt": "Buka kunci {brand}",
+        "cancel": "Batal"
+    },
+    "machine": {
+        "title": "Mesin",
+        "name": "{size, select, small {Mesin kecil} medium {Mesin sederhana} large {Mesin besar} other {Mesin}}",
+        "specs": "{vcpus} vCPU · {memory} GB",
+        "state": {
+            "running": "Berjalan",
+            "memory": "Memori sempit",
+            "disk": "Cakera hampir penuh",
+            "full": "Kapasiti penuh",
+            "backup": "Membuat sandaran",
+            "updating": "Mengemas kini",
+            "restarting": "Memulakan semula",
+            "archived": "Diarkibkan",
+            "restoring": "Mengaktifkan semula"
+        },
+        "meter": {
+            "disk": "Cakera",
+            "memory": "Memori",
+            "cpu": "CPU"
+        },
+        "upgrade": "Naik taraf mesin",
+        "update": {
+            "action": "Kemas kini ruang kerja",
+            "scheduled": "Kemas kini dijadualkan",
+            "available": "Kemas kini tersedia",
+            "failed": "Kemas kini tidak selesai",
+            "confirmTitle": "Kemas kini ruang kerja?",
+            "confirmDescription": "Mesin anda dimulakan semula selama beberapa saat. Kerja yang sedang berjalan terhenti.",
+            "confirm": "Kemas kini"
+        }
+    },
+    "addOns": {
+        "title": "Tambahan",
+        "name": {
+            "linkedin": "LinkedIn Pro",
+            "whatsapp": "WhatsApp Pro",
+            "email": "E-mel",
+            "meetings": "Mesyuarat",
+            "slack": "Slack",
+            "telegram": "Telegram",
+            "x": "X"
+        },
+        "hint": {
+            "linkedin": "Cari prospek di LinkedIn",
+            "whatsapp": "Balas di WhatsApp",
+            "email": "Alamat untuk setiap coworker",
+            "meetings": "Coworker sertai panggilan anda",
+            "slack": "Coworker sertai Slack anda",
+            "telegram": "Bot Telegram untuk setiap coworker",
+            "x": "Siarkan di X"
+        },
+        "accounts": "{count, plural, =0 {Tiada} other {# akaun}}",
+        "signedOut": "{count, plural, other {# dilog keluar}}",
+        "coworkers": "{count, plural, =0 {Tiada coworker} other {# coworker}}",
+        "connection": "Sambungan",
+        "usedBy": "Diguna oleh",
+        "domain": "Domain",
+        "wakes": "Bangun apabila",
+        "wakesOn": "Bangun apabila: {event}",
+        "events": {
+            "message": "Mesej baharu",
+            "invitationReceived": "Jemputan masuk",
+            "invitationAccepted": "Jemputan diterima",
+            "mail": "E-mel baharu",
+            "meetingInvite": "Jemputan mesyuarat",
+            "dm": "Mesej langsung",
+            "mention": "Sebutan",
+            "thread": "Balasan dalam bebenangnya",
+            "reply": "Balasan kepadanya",
+            "command": "Arahan"
+        },
+        "cost": {
+            "title": "Kos",
+            "free": "Percuma",
+            "included": "Disertakan",
+            "monthly": "Bulanan",
+            "credits": "Kredit setiap guna",
+            "credit": "{credits, plural, other {# kredit}}",
+            "rates": {
+                "post": "Siaran",
+                "postWithLink": "Siaran berpautan",
+                "dm": "Hantar DM",
+                "dmRead": "Baca DM",
+                "postRead": "Baca siaran",
+                "userRead": "Baca profil"
+            }
+        },
+        "mailOff": "Ruang kerja ini tidak menerima e-mel.",
+        "unreached": "Alamat e-melnya dimatikan",
+        "machineOff": "Mesin tidak menjawab",
+        "moreOnWeb": "Lagi tetapan di {host}",
+        "saveFailed": "Tidak dapat menyimpan"
+    },
+    "email": {
+        "title": "E-mel",
+        "domain": "Domain",
+        "coworkers": "Coworker",
+        "status": {
+            "pending": "Menunggu DNS",
+            "verified": "Disahkan",
+            "error": "Semakan gagal"
+        },
+        "problems": {
+            "records": "Rekod belum ada atau tidak betul. Semak melalui aplikasi web.",
+            "removed": "Domain ini tidak lagi disediakan. Alih keluar dan tambah semula melalui aplikasi web."
+        }
+    }
+}

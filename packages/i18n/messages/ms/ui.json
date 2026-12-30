@@ -1,0 +1,35 @@
+{
+    "close": "Tutup",
+    "back": "Kembali",
+    "deleteConfirmTitle": "{label}?",
+    "command": {
+        "title": "Palet arahan",
+        "description": "Cari arahan untuk dijalankan..."
+    },
+    "phone": {
+        "code": "Kod panggilan negara, taip kod atau negara",
+        "noCountry": "Tiada negara ditemui"
+    },
+    "markdown": {
+        "openEditor": "Buka editor penuh",
+        "done": "Selesai"
+    },
+    "upload": {
+        "menu": "Muat naik",
+        "files": "Muat naik fail",
+        "folder": "Muat naik folder",
+        "failed": "Muat naik gagal",
+        "finishing": "Menyelesaikan",
+        "waiting": "Menunggu · {size}",
+        "uploadingFile": "Memuat naik {name}",
+        "totalProgress": "Kemajuan muat naik keseluruhan",
+        "retry": "Cuba lagi",
+        "cancel": "Batal",
+        "cancelAll": "Batalkan semua",
+        "dismiss": "Tutup",
+        "headingFailed": "{failed} daripada {total} fail gagal dimuat naik",
+        "headingDone": "{count, plural, other {# fail dimuat naik}}",
+        "headingUploading": "Memuat naik {current} daripada {total}",
+        "more": "+ {count} lagi"
+    }
+}

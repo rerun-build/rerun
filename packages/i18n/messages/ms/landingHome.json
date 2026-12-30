@@ -1,0 +1,850 @@
+{
+    "hero": {
+        "title": {
+            "lead": "<chip>Coworker AI</chip> <nowrap>untuk perniagaan anda.</nowrap>",
+            "leadTeam": "<chip>Pasukan AI</chip> <nowrap>untuk perniagaan anda.</nowrap>",
+            "tail": "Jalan dengan mana-mana AI."
+        },
+        "subtitle": "Chatbot beritahu apa perlu dibuat. Coworker AI siapkan kerjanya. Sambungkan LLM yang anda sudah bayar ke Rerun dan beri mereka kerja.",
+        "cta": "Cuba 5 hari dengan {price}",
+        "productHuntAlt": "Sokong Rerun di Product Hunt",
+        "trust": "{count, number}+ pengguna percayakan Rerun untuk perniagaan mereka",
+        "pillLeads": {
+            "jobs": "Ambil",
+            "tasks": "Ambil Coworker untuk",
+            "sectors": "Rerun untuk"
+        },
+        "tiles": {
+            "tour-research": {
+                "job": "Wakil jualan B2B",
+                "pill": "Wakil jualan",
+                "task": "Cari pelanggan baharu"
+            },
+            "tour-social": {
+                "job": "Pengurus komuniti",
+                "pill": "Pengurus komuniti",
+                "task": "Siarkan di sosial"
+            },
+            "tour-docs": {
+                "job": "Khidmat pelanggan",
+                "pill": "Khidmat pelanggan",
+                "task": "Jawab e-mel anda"
+            },
+            "tour-invoices": {
+                "job": "Pembantu eksekutif",
+                "pill": "Pembantu eksekutif",
+                "task": "Urus kerja admin"
+            },
+            "tour-watch": {
+                "job": "Penganalisis pasaran",
+                "pill": "Penganalisis pasaran",
+                "task": "Pantau pesaing"
+            },
+            "tour-writer": {
+                "job": "Pemasar kandungan"
+            },
+            "tour-desk": {
+                "job": "Penganalisis hasil"
+            }
+        },
+        "boxes": {
+            "tour-marketing": "Pemasaran",
+            "tour-sales": "Jualan",
+            "tour-ops": "Pentadbir"
+        },
+        "handoffs": {
+            "handoff-marketing-sales": "Siaran semalam tarik 14 pertanyaan. Empat beri e-mel kerja.",
+            "handoff-marketing-ops": "Kajian kes Acme disiarkan Khamis. Invois mereka dah masuk?"
+        },
+        "sources": {
+            "lead": "Berfungsi dengan langganan yang anda sudah bayar",
+            "router": "atau model lain, melalui<router></router>",
+            "also": "Juga jalan pada",
+            "openSource": "Model sumber terbuka"
+        },
+        "tools": {
+            "title": "<chip>Coworker</chip> guna alat anda.",
+            "count": "{count, number}+ integrasi"
+        },
+        "screen": {
+            "hint": {
+                "tap": "Ketik coworker untuk lihat ia bekerja",
+                "click": "Klik coworker untuk lihat ia bekerja, atau tanya Chief of Staff anda"
+            },
+            "inboxSettings": "Keutamaan: tersedia di ruang kerja anda sendiri",
+            "useCases": {
+                "find-leads": {
+                    "label": "Cari prospek",
+                    "ask": "Cari syarikat SaaS di Perancis yang baru mula ambil staf jualan.",
+                    "request": "Tinggal 26 syarikat selepas buang yang sudah ada dalam HubSpot. Nak saya susun macam mana?"
+                },
+                "post-on-social": {
+                    "label": "Siarkan di sosial",
+                    "ask": "Jadikan artikel blog minggu ini siaran untuk X dan Instagram.",
+                    "request": "Dua pembuka untuk bebenang. Yang mana bunyi macam anda?"
+                },
+                "reply-to-customers": {
+                    "label": "Balas pelanggan",
+                    "ask": "Semak peti sokongan setiap pagi dan drafkan apa yang boleh.",
+                    "request": "Hantar 31 balasan yang didraf"
+                },
+                "handle-admin": {
+                    "label": "Urus kerja admin",
+                    "ask": "Padankan invois setiap malam. Kejutkan saya hanya kalau anda tersekat.",
+                    "request": "Tiga invois tidak sepadan semalaman, berjumlah $4,210. Kad Acme dan Northwind sudah tamat tempoh, jadi saya tak boleh cuba caj semula tanpa kaedah pembayaran baharu."
+                },
+                "track-sales": {
+                    "label": "Pantau jualan",
+                    "ask": "Semak saluran jualan setiap Isnin sebelum panggilan jualan. Beritahu kalau kita capai sasaran.",
+                    "request": "E-mel 2 peringatan"
+                },
+                "watch-competitors": {
+                    "label": "Pantau pesaing",
+                    "ask": "Beritahu saya bila tiga pesaing kita ubah apa-apa yang penting.",
+                    "request": "Nak saya maklumkan perubahan begini terus, atau kumpul dulu?"
+                },
+                "create-content": {
+                    "label": "Cipta kandungan",
+                    "ask": "Tulis artikel minggu ini tentang kata kunci yang paling hampir kita menang ranking.",
+                    "request": "“Agent orchestration” di kedudukan 11 dengan 2,400 carian sebulan. Tulis semula artikel sedia ada, atau tulis baharu?"
+                }
+            },
+            "scripts": {
+                "find-leads": {
+                    "steps": {
+                        "1": "Membaca iklan jawatan LinkedIn",
+                        "2": "Memadankan dengan ICP anda",
+                        "3": "Menyemak CRM anda"
+                    },
+                    "say": "62 iklan jawatan jadi 26 syarikat, selepas saya buang yang anda sudah hubungi.",
+                    "checks": {
+                        "linkedin": "62 iklan jawatan dibaca",
+                        "apollo": "38 syarikat diperkaya",
+                        "hubspot": "12 dibuang · sudah milik anda"
+                    },
+                    "found": "26 syarikat, 3 paling sesuai",
+                    "cards": {
+                        "forma": {
+                            "name": "Forma",
+                            "meta": "Ketua Jualan",
+                            "line": "Mencari 2 eksekutif akaun"
+                        },
+                        "northstar": {
+                            "name": "Northstar",
+                            "meta": "Pengarah Jualan",
+                            "line": "Membuka pasukan jualan di Paris"
+                        },
+                        "arc-labs": {
+                            "name": "Arc Labs",
+                            "meta": "VP Jualan",
+                            "line": "Mencari 3 SDR"
+                        }
+                    },
+                    "relay": "Northstar turunkan pelan asas ke $59 dua jam lalu. Elok mula dengan itu.",
+                    "reply": "3 teratas nampak betul. Masukkan ke HubSpot dan jalankan setiap Isnin.",
+                    "routine": "Setiap Isnin pukul 9:00, nama baharu saja"
+                },
+                "post-on-social": {
+                    "steps": {
+                        "1": "Membaca artikel minggu ini",
+                        "2": "Melukis 5 slaid karusel",
+                        "3": "Menjadualkan dua siaran"
+                    },
+                    "say": "Satu artikel, dua siaran: bebenang untuk X hari ini, karusel lima slaid esok pukul 9:00.",
+                    "checks": {
+                        "canva": "5 slaid direka",
+                        "buffer": "2 siaran dijadualkan"
+                    },
+                    "found": "2 siaran, tunggu OK anda",
+                    "cards": {
+                        "x": {
+                            "name": "Bebenang X",
+                            "meta": "Hari ini",
+                            "line": "Dibuka dengan 20 tiket yang asyik berulang"
+                        },
+                        "instagram": {
+                            "name": "Instagram",
+                            "meta": "Esok, 9:00",
+                            "line": "5 slaid, satu idea setiap satu"
+                        }
+                    },
+                    "relay": "Artikel itu terbit sejam lalu. Saya ambil karusel terus daripadanya.",
+                    "reply": "Dua-dua bagus. Buat begini selepas setiap artikel.",
+                    "routine": "Selepas setiap artikel anda terbitkan"
+                },
+                "reply-to-customers": {
+                    "steps": {
+                        "1": "Membaca 34 perbualan belum dibaca",
+                        "2": "Mencari dalam dokumen bantuan",
+                        "3": "Menyemak balasan kita sebelum ini"
+                    },
+                    "say": "31 daripada 34 didraf daripada jawapan lama kita, dan tiga ini perlukan anda.",
+                    "checks": {
+                        "gmail": "34 perbualan dibaca · 31 didraf",
+                        "notion": "19 dokumen bantuan sepadan",
+                        "intercom": "7 perbualan lama diguna semula"
+                    },
+                    "found": "3 perbualan perlukan anda",
+                    "cards": {
+                        "refund": {
+                            "name": "Bayaran balik #1042",
+                            "meta": "Menunggu 2 hari",
+                            "line": "Caj dipertikai, di luar polisi"
+                        },
+                        "renewal": {
+                            "name": "Pembaharuan kontrak",
+                            "meta": "Menunggu 1 hari",
+                            "line": "Minta SLA tersuai"
+                        },
+                        "export": {
+                            "name": "Eksport data",
+                            "meta": "Menunggu 4 jam",
+                            "line": "Bahasa undang-undang, saya tak agak"
+                        }
+                    },
+                    "relay": "Bayaran balik #1042 belum lepas di bank, jadi tahan yang itu sampai saya selesaikan.",
+                    "reply": "Hantar yang 31. Tiga ini saya uruskan sendiri.",
+                    "routine": "Setiap pagi pukul 7:30, yang sukar sahaja"
+                },
+                "handle-admin": {
+                    "steps": {
+                        "1": "Menyemak 148 invois berbayar",
+                        "2": "Memadankan dengan bank",
+                        "3": "Memfailkan setiap resit"
+                    },
+                    "say": "Semua 148 resit sudah difailkan, cuma tiga invois tak sepadan, berjumlah $4,210.",
+                    "checks": {
+                        "stripe": "148 invois dipadankan",
+                        "mercury": "141 pindahan bank sepadan",
+                        "gmail": "148 resit difailkan"
+                    },
+                    "found": "3 invois, $4,210 tersangkut",
+                    "cards": {
+                        "acme": {
+                            "name": "Acme",
+                            "meta": "#1042",
+                            "line": "Kad tamat tempoh, tak boleh cuba caj semula"
+                        },
+                        "northwind": {
+                            "name": "Northwind",
+                            "meta": "#1057",
+                            "line": "Kad tamat tempoh, perlu kad baharu"
+                        },
+                        "halden": {
+                            "name": "Halden Group",
+                            "meta": "#1061",
+                            "line": "Pindahan masuk kurang $120"
+                        }
+                    },
+                    "relay": "Beza $120 Halden itu caj bank mereka, bukan kurang bayar. Selamat ditutup.",
+                    "reply": "Tutup Halden. Kejar dua lagi setiap malam.",
+                    "routine": "Setiap malam pukul 2:00, saya kejut hanya kalau tersekat"
+                },
+                "track-sales": {
+                    "steps": {
+                        "1": "Membaca 38 urus niaga terbuka",
+                        "2": "Menyemak aktiviti terakhir setiap urus niaga",
+                        "3": "Mendraf peringatan untuk setiap pemilik"
+                    },
+                    "say": "Menang $42k, unjuran $31k: kurang $17k daripada sasaran $90k.",
+                    "checks": {
+                        "deals": "38 urus niaga dibaca",
+                        "activity": "2 senyap 14+ hari",
+                        "gmail": "2 peringatan didraf"
+                    },
+                    "found": "3 urus niaga tentukan suku ini",
+                    "cards": {
+                        "larchmont": {
+                            "name": "Larchmont Freight",
+                            "meta": "$14,000",
+                            "line": "Di peringkat Cadangan, terbesar antara tiga"
+                        },
+                        "halvorsen": {
+                            "name": "Halvorsen Dental",
+                            "meta": "$9,500",
+                            "line": "Dalam Rundingan, paling hampir ditutup"
+                        },
+                        "brightline": {
+                            "name": "Brightline Studio",
+                            "meta": "$8,000",
+                            "line": "Demo selesai, masih peringkat paling awal"
+                        }
+                    },
+                    "relay": "Brightline minta cadangan selepas demo. Saya tulis hari ini.",
+                    "reply": "Hantar dua-dua peringatan. Buat begini setiap Isnin sebelum panggilan.",
+                    "routine": "Setiap Isnin pukul 8:00, sebelum panggilan jualan"
+                },
+                "watch-competitors": {
+                    "steps": {
+                        "1": "Menyemak semula 3 halaman harga",
+                        "2": "Mencari pelancaran baharu",
+                        "3": "Membandingkan 212 jurang kata kunci"
+                    },
+                    "say": "Hanya satu daripada tiga berubah, dan itu yang merugikan anda: harga Northstar.",
+                    "checks": {
+                        "firecrawl": "3 halaman harga dirangkak",
+                        "producthunt": "1 pelancaran ditemui",
+                        "semrush": "212 jurang kata kunci dibandingkan"
+                    },
+                    "found": "3 pesaing, 1 perubahan sebenar",
+                    "cards": {
+                        "northstar": {
+                            "name": "Northstar",
+                            "meta": "2 jam lalu",
+                            "line": "Pelan asas $79 ke $59, pelan percuma ditambah"
+                        },
+                        "cobalt": {
+                            "name": "Cobalt",
+                            "meta": "Semalam",
+                            "line": "Melancarkan direktori integrasi"
+                        },
+                        "tenley": {
+                            "name": "Tenley",
+                            "meta": "Disemak hari ini",
+                            "line": "Tiada perubahan, harga kekal"
+                        }
+                    },
+                    "relay": "Saya sedang tulis semula halaman harga kita untuk lawan $59 mereka. Draf siap malam ini.",
+                    "reply": "Kalau harga berubah, beritahu dalam sejam.",
+                    "routine": "Harga dalam sejam, selebihnya hari Jumaat"
+                },
+                "create-content": {
+                    "steps": {
+                        "1": "Membaca 1,204 carian",
+                        "2": "Membuka 3 hasil teratas",
+                        "3": "Menulis semula artikel"
+                    },
+                    "say": "Saya tulis semula artikel sedia ada, bukan mula yang baharu yang akan tercorot di belakangnya.",
+                    "checks": {
+                        "searchConsole": "1,204 carian dibaca",
+                        "firecrawl": "3 hasil teratas dibuka",
+                        "notion": "1,850 patah perkataan didraf"
+                    },
+                    "found": "1 draf, 1,850 patah perkataan",
+                    "cards": {
+                        "orchestration": {
+                            "name": "Orchestration",
+                            "meta": "Kedudukan 11",
+                            "line": "2,400 carian sebulan, kini di halaman dua"
+                        },
+                        "rewrite": {
+                            "name": "Versi baharu",
+                            "meta": "1,850 perkataan",
+                            "line": "Dibina atas 3 soalan yang dijawab halaman satu"
+                        }
+                    },
+                    "relay": "Northstar mula naik untuk kata kunci itu dua hari lalu. Berbaloi ditulis semula.",
+                    "reply": "Terbitkan. Buat begitu setiap Selasa.",
+                    "routine": "Setiap Selasa pukul 10:00, kata kunci terdekat"
+                }
+            },
+            "chat": {
+                "customer": "Pelanggan",
+                "routineCreated": "Rutin dicipta · {routine}",
+                "relayFrom": "Mesej daripada {agent}",
+                "wantTitle": "Nak coworker seperti {name}?",
+                "wantBody": "Milik anda, pada aplikasi anda, cuba 5 hari {price}.",
+                "start": "Mula dengan coworker ini"
+            },
+            "panel": {
+                "chats": "Sembang",
+                "card": "Kad coworker",
+                "close": "Tutup coworker",
+                "newConversation": "Perbualan baharu"
+            },
+            "foreman": {
+                "newTask": "Tugas baharu",
+                "unknown": "Coworker tidak diketahui",
+                "running": {
+                    "prompt": "Apa yang sedang berjalan sekarang?",
+                    "tool": "Senaraikan coworker",
+                    "toolResult": "{count} coworker",
+                    "answer": "**3 coworker** sedang bekerja sekarang. {writer} sedang mendraf artikel minggu ini, {research} sedang memperkaya 40 prospek baharu, dan {invoices} sedang menyemak invois tertunggak."
+                },
+                "waiting": {
+                    "prompt": "Siapa sedang menunggu saya?",
+                    "tool": "Baca peti masuk",
+                    "toolResult": "{count} terbuka",
+                    "answer": "**{count, plural, other {# coworker}}** sedang menunggu anda. Yang paling lama ialah {name}: {message}",
+                    "empty": "Tiada buat masa ini. Peti masuk kosong dan setiap coworker sama ada bekerja atau sudah selesai."
+                },
+                "handoff": {
+                    "prompt": "Suruh {writer} beri taklimat pada {social}",
+                    "ask": "Suruh {writer} beri taklimat pada {social} tentang artikel minggu ini.",
+                    "plan": "Artikel itu kerja {writer} dan siaran pula kerja {social}. Saya serahkan, bukan tulis semula sendiri.",
+                    "tool": "Mesej {writer}",
+                    "toolResult": "dihantar",
+                    "answer": "Selesai. {writer} sedang hantar draf kepada {social}, yang akan jadikannya siaran LinkedIn dan bebenang untuk X."
+                },
+                "routines": {
+                    "chase-overdue": {
+                        "name": "Kejar invois tertunggak",
+                        "frequency": "Setiap 4 jam"
+                    },
+                    "enrich-leads": {
+                        "name": "Perkaya prospek baharu",
+                        "frequency": "Setiap jam"
+                    },
+                    "overnight-tickets": {
+                        "name": "Jawab tiket semalaman",
+                        "frequency": "Setiap hari pukul 7:00 PG"
+                    },
+                    "competitor-digest": {
+                        "name": "Ringkasan harian pesaing",
+                        "frequency": "Setiap hari pukul 8:00 PG"
+                    },
+                    "morning-thread": {
+                        "name": "Siarkan bebenang pagi",
+                        "frequency": "Setiap hari pukul 9:00 PG"
+                    },
+                    "pipeline-digest": {
+                        "name": "Ringkasan saluran jualan",
+                        "frequency": "Setiap hari pukul 5:00 PTG"
+                    },
+                    "weekly-seo": {
+                        "name": "Laporan SEO mingguan",
+                        "frequency": "Setiap minggu pukul 8:00 PG"
+                    },
+                    "churn-review": {
+                        "name": "Semakan churn bulanan",
+                        "frequency": "Setiap bulan, hari ke-1, 9:00 PG"
+                    }
+                }
+            },
+            "classic": {
+                "search": "Cari",
+                "inbox": "Peti masuk",
+                "coworkers": "Coworker",
+                "chiefOfStaff": "Chief of Staff",
+                "chiefOfStaffLine": "Tanya apa sahaja tentang pasukan anda",
+                "recent": "Terkini",
+                "byBox": "Ikut Box",
+                "back": "Kembali"
+            }
+        },
+        "lines": {
+            "plans": "Sambungkan langganan AI <keep><chatgpt>ChatGPT</chatgpt>,</keep> <keep><claude>Claude</claude>,</keep> <keep><grok>Grok</grok> atau</keep> <copilot>Microsoft 365 Copilot</copilot> anda ke Rerun.",
+            "work": "Coworker anda cari prospek, cipta kandungan, urus admin dan banyak lagi, sepanjang hari, walau laptop anda ditutup."
+        },
+        "reviews": {
+            "worthTenThousand": {
+                "value": "$10,000",
+                "label": "nilai daripada pelan Claude $120"
+            },
+            "notTechnical": {
+                "value": "2",
+                "label": "alat automasi diganti"
+            },
+            "threeTimes": {
+                "value": "3×",
+                "label": "lebih produktif"
+            }
+        },
+        "demoTitle": "Rerun, aplikasinya"
+    },
+    "cases": {
+        "title": "Ambil <keep><chip>Coworker</chip> AI</keep>",
+        "industriesLead": "Untuk",
+        "industries": {
+            "agency": "Agensi",
+            "freelancer": "Pekerja bebas",
+            "ecommerce": "E-dagang",
+            "real-estate": "Hartanah",
+            "startup": "Startup",
+            "other": "Lain-lain"
+        },
+        "create": "Cipta Coworker anda sendiri",
+        "quoteByline": "<author>{name}</author>, {role} di {company}",
+        "quoted": "“{quote}”",
+        "card": {
+            "tasks": "· {count, plural, other {# tugas}}",
+            "noApps": "Tak perlu aplikasi",
+            "apps": "Aplikasi: {list}",
+            "run": "Jalankan coworker"
+        }
+    },
+    "coworker": {
+        "label": "Apa yang buat mereka hebat",
+        "title": "<keep><chip>Coworker</chip></keep> ialah rakan sepasukan berkuasa lebih.",
+        "traits": {
+            "delivers": {
+                "title": "Mereka siapkan kerja sebenar.",
+                "body": "Disambung ke {count, number}+ alat dan data yang ChatGPT atau Claude tak boleh capai begitu saja."
+            },
+            "tools": {
+                "title": "Ia guna komputer, macam manusia",
+                "body": "Ia buka aplikasi di skrinnya sendiri dan klik sana sini, termasuk yang tiada sambungan."
+            },
+            "always": {
+                "title": "Jalan 24/7, di mesinnya sendiri",
+                "body": "Malam, hujung minggu, laptop tutup: tetap jalan. Komputer anda mati, mesinnya tidak."
+            },
+            "asks": {
+                "title": "Autonomi, sehingga perlu kata ya",
+                "body": "Ia jalan sendiri dan berhenti sebelum hal penting. Sesiapa dalam pasukan boleh luluskan."
+            },
+            "together": {
+                "title": "Coworker bekerjasama",
+                "body": "Seorang cari prospek, seorang hubungi mereka, seorang lagi rekod dalam CRM."
+            }
+        },
+        "subjectJob": "Kerani akaun",
+        "delivers": {
+            "ask": "Cari 50 prospek yang mirip pelanggan terbaik kita, dan masukkan ke HubSpot.",
+            "steps": {
+                "deals": {
+                    "label": "Baca 42 urus niaga yang dimenangi",
+                    "elapsed": "6s"
+                },
+                "screen": {
+                    "label": "Saring 312 syarikat, simpan 50 paling hampir",
+                    "elapsed": "1m 12s"
+                },
+                "verify": {
+                    "label": "Sahkan 47 e-mel kerja, tiada yang diteka",
+                    "elapsed": "48s"
+                },
+                "create": {
+                    "label": "50 prospek dicipta, pemilik: anda",
+                    "elapsed": "19s"
+                }
+            },
+            "table": {
+                "name": "Prospek",
+                "noun": "prospek",
+                "company": "Syarikat",
+                "contact": "Hubungan",
+                "fit": "Sebab sesuai",
+                "rows": {
+                    "alvera": {
+                        "company": "Alvera Logistics",
+                        "contact": "Camille Perrin · COO",
+                        "fit": "Saiz dan sistem serupa"
+                    },
+                    "northbay": {
+                        "company": "Northbay Freight",
+                        "contact": "Tom Vasquez · Ketua Operasi",
+                        "fit": "Baru pindah ke Shopify"
+                    },
+                    "kerio": {
+                        "company": "Kerio Supply",
+                        "contact": "Lena Haas · Ketua bekalan",
+                        "fit": "Kumpul €4J pada Januari"
+                    },
+                    "portside": {
+                        "company": "Portside Group",
+                        "contact": "Marc Dubreuil · CFO",
+                        "fit": "Tinggalkan pesaing"
+                    },
+                    "mairon": {
+                        "company": "Mairon & Co",
+                        "contact": "Sofia Lindqvist · CEO",
+                        "fit": "Sesuai, tiada e-mel"
+                    }
+                }
+            },
+            "reply": "50 prospek dalam HubSpot, dipilih ikut 42 urus niaga yang dimenangi. 47 ada e-mel kerja yang saya semak. Tiga yang tak dapat, saya biar kosong daripada meneka."
+        },
+        "tools": {
+            "windowTitle": "Peti masuk - Gmail - Chromium",
+            "tab": "Peti masuk (12)",
+            "available": "<strong>{count, number}</strong> aplikasi tersedia",
+            "gmail": {
+                "search": "Cari e-mel",
+                "compose": "Tulis",
+                "folders": {
+                    "inbox": "Peti masuk",
+                    "starred": "Berbintang",
+                    "snoozed": "Ditunda",
+                    "sent": "Dihantar",
+                    "drafts": "Draf"
+                },
+                "threads": {
+                    "invoice4412": {
+                        "subject": "Invois #4412",
+                        "preview": "- tamat tempoh 14 hari lalu, belum dibayar",
+                        "at": "09:12"
+                    },
+                    "payment": {
+                        "subject": "Bayaran diterima",
+                        "preview": "- terima kasih, #4408 sudah dijelaskan",
+                        "at": "08:40"
+                    },
+                    "summary": {
+                        "subject": "Ringkasan mingguan anda",
+                        "preview": "- €14,208 dikutip daripada 62 bayaran",
+                        "at": "07:55"
+                    },
+                    "statement": {
+                        "subject": "Penyata sedia",
+                        "preview": "- September 2026 boleh dimuat turun",
+                        "at": "1 Okt"
+                    },
+                    "vat": {
+                        "subject": "Draf penyata VAT",
+                        "preview": "- 3 entri perlu kategori sebelum difailkan",
+                        "at": "30 Sep"
+                    },
+                    "invoice4390": {
+                        "subject": "Invois #4390 dibayar",
+                        "preview": "- resit dilampirkan, terima kasih atas urusan anda",
+                        "at": "28 Sep"
+                    },
+                    "payout": {
+                        "subject": "Pembayaran dalam perjalanan",
+                        "preview": "- €3,912 akan sampai pada 3 Oktober",
+                        "at": "27 Sep"
+                    },
+                    "card": {
+                        "subject": "Penyata kad",
+                        "preview": "- 48 transaksi perlu dipadankan pada September",
+                        "at": "25 Sep"
+                    },
+                    "invoice4377": {
+                        "subject": "Invois #4377 selesai",
+                        "preview": "- tiada tindakan perlu, difailkan minggu lalu",
+                        "at": "24 Sep"
+                    }
+                },
+                "newMessage": "Mesej baharu",
+                "to": "Kepada",
+                "subject": "Peringatan ketiga: invois #4412",
+                "typed1": "Hai, invois #4412 sudah lewat 14 hari.",
+                "typed2": "Boleh sahkan tarikh bayaran?",
+                "send": "Hantar",
+                "sent": "Mesej dihantar",
+                "undo": "Buat asal",
+                "view": "Lihat mesej"
+            }
+        },
+        "apps": {
+            "caption": "{count, number}+ aplikasi, dan mana-mana pelayan MCP",
+            "beyond": "+{count, number}"
+        }
+    },
+    "workspaces": {
+        "your-company": {
+            "name": "Syarikat anda",
+            "crew": "6 Coworker · Pemasaran, Kewangan, Admin"
+        },
+        "your-second-company": {
+            "name": "Syarikat kedua anda",
+            "crew": "3 Coworker · Jualan, Sokongan"
+        },
+        "your-side-project": {
+            "name": "Projek sampingan anda",
+            "crew": "1 Coworker · Kandungan"
+        }
+    },
+    "jobs": {
+        "title": "Beri setiap <chip>Coworker</chip> <end>satu tugas.</end>",
+        "lead": "Coworker ialah ejen AI untuk apa-apa perniagaan. Mula dengan kerja yang anda akan beri pekerja baharu."
+    },
+    "abilities": {
+        "title": "Setiap <chip>Coworker</chip> berdikari.",
+        "items": {
+            "memory": {
+                "title": "Memori sendiri",
+                "line": "Ia ingat apa yang anda beritahu sekali: pelanggan, nada dan apa yang tak patut diulang."
+            },
+            "skills": {
+                "title": "Kemahiran sendiri",
+                "line": "Langkah kerjanya, bertulis. Ajar yang baharu dan ia buat dengan cara sama setiap kali."
+            },
+            "apps": {
+                "title": "Aplikasi sendiri",
+                "line": "Alat anda, disambung sekali: ia log masuk dan bekerja sendiri."
+            },
+            "computer": {
+                "title": "Komputer sendiri",
+                "line": "Skrin sendiri di awan, untuk buka aplikasi anda dan klik macam manusia."
+            }
+        },
+        "card": {
+            "share": "Kongsi",
+            "apps": "Aplikasi",
+            "skills": "Kemahiran",
+            "knowledge": "Pengetahuan",
+            "routines": "Rutin",
+            "files": "Fail",
+            "database": "Pangkalan data",
+            "working": "Sedang bekerja pada komputernya",
+            "activity": "Aktiviti",
+            "settings": "Tetapan",
+            "delete": "Padam coworker ini"
+        },
+        "hubspot": {
+            "contacts": "Kenalan",
+            "search": "Cari",
+            "create": "Cipta kenalan",
+            "name": "Nama",
+            "company": "Syarikat",
+            "jobTitle": "Jawatan",
+            "stage": "Peringkat",
+            "lead": "Prospek"
+        }
+    },
+    "everywhere": {
+        "title": "Syif malam yang bekerja semasa anda tidur.",
+        "line": "Berjalan di awan. Sambung di mana-mana skrin.",
+        "receivable": "Akaun Penghutang",
+        "notes": {
+            "assistant": "Hari anda sedia. Panggilan pertama pukul 10, ada nota.",
+            "sales": "12 draf e-mel siap. Boleh saya hantar?",
+            "receivable": "6 invois dituntut, $4,210 bakal masuk.",
+            "support": "31 tiket dijawab. 2 bayaran balik perlu kelulusan anda."
+        },
+        "get": "Dapatkan",
+        "getOn": "Dapatkan Rerun di {platform}",
+        "open": "Buka",
+        "web": "Web",
+        "license": "Sumber terbuka, AGPL‑3.0"
+    },
+    "tools": {
+        "title": "<keep><chip>Coworker</chip> anda</keep> buat kerja dalam alat anda.",
+        "lines": {
+            "apps": "{count, number}+ aplikasi, serta MCP atau API untuk alat anda.",
+            "noConnector": "Tiada penyambung? Mereka buka di komputer awan."
+        }
+    },
+    "useCases": {
+        "title": "Beri setiap <chip>Coworker</chip> satu tugas.",
+        "line": "Mula dengan kerja untuk pekerja baharu. Semuanya siap sedia dan bertanya dulu sebelum apa-apa dihantar.",
+        "previous": "Kegunaan sebelumnya",
+        "next": "Kegunaan seterusnya",
+        "use": "Guna Coworker ini",
+        "worksWith": "Berfungsi dengan {apps} dan {count, number}+ aplikasi lain",
+        "cases": {
+            "leads": {
+                "title": "Cari prospek yang sesuai tawaran",
+                "badge": "SDR",
+                "bubble": "Setiap Isnin saya bawa prospek yang sesuai, siap dengan e-mel pertama untuk disemak."
+            },
+            "linkedin": {
+                "title": "Cari prospek di LinkedIn",
+                "badge": "Jangkauan LinkedIn",
+                "bubble": "Saya cari pelanggan ideal di LinkedIn dan hantar mesej peribadi kepada setiap satu, selepas anda semak."
+            },
+            "social": {
+                "title": "Siarkan di media sosial",
+                "badge": "Ketua media sosial",
+                "bubble": "Saya tulis siaran minggu depan untuk setiap rangkaian dan terbitkan bila anda kata jalan."
+            },
+            "blog": {
+                "title": "Tulis artikel blog anda",
+                "badge": "Penulis editorial",
+                "bubble": "Beri saya kata kunci. Saya tulis artikel, semak setiap fakta dan tunggu kelulusan anda."
+            },
+            "assistant": {
+                "title": "Dapatkan taklimat pagi",
+                "badge": "Pembantu eksekutif",
+                "bubble": "Setiap pagi saya susun peti masuk dan beritahu tiga perkara yang perlukan anda."
+            }
+        },
+        "own": {
+            "title": "Bina untuk tugas anda",
+            "badge": "Tugas anda",
+            "bubble": "Tiada dalam senarai? Terangkan kerja itu dengan kata anda. Anda pilih aplikasi dan AI saya.",
+            "button": "Bina Coworker anda",
+            "apps": "Aplikasi anda",
+            "appsLabel": "Aplikasi anda, antara {count, number}+"
+        }
+    },
+    "ai": {
+        "title": "Guna AI yang anda sudah bayar.",
+        "tail": "Pilih model kegemaran anda.",
+        "line": "Log masuk dengan pelan anda, tiada bil AI tambahan. Tukar bila-bila masa, tanpa terikat.",
+        "plans": {
+            "label": "Log masuk dengan pelan anda",
+            "sub": "Beberapa akaun daripada penyedia sama."
+        },
+        "others": {
+            "label": "Atau bawa model dengan cara lain",
+            "sub": "Kunci, OpenRouter, sumber terbuka, kredit Rerun"
+        },
+        "caption": "Sandaran terbina: sehingga 5 model setiap Coworker.",
+        "hint": {
+            "click": "Klik AI untuk tukar",
+            "tap": "Ketik AI untuk tukar"
+        },
+        "limitReached": "Had {plan} dicapai",
+        "crew": {
+            "leadScout": "Pencari prospek",
+            "copywriter": "Penulis iklan",
+            "executiveAssistant": "Pembantu eksekutif"
+        },
+        "sources": {
+            "claude": "Claude {number, number}",
+            "apiKey": "Kunci API",
+            "openSource": "Sumber terbuka",
+            "credits": "Kredit Rerun"
+        }
+    },
+    "team": {
+        "title": "<nowrap><chip>Pasukan AI</chip></nowrap> yang terasa macam pasukan sebenar.",
+        "line": "Serahkan kerja berulang. Luangkan masa untuk kerja yang benar-benar perlukan anda.",
+        "chief": "Chief of Staff",
+        "you": "Anda",
+        "tiles": {
+            "chief": {
+                "title": "Chief of Staff, bila anda mahu.",
+                "sub": "Ia bina pasukan anda dan tanya Coworker yang tepat. Atau cakap terus dengan mereka."
+            },
+            "own": {
+                "title": "Setiap satu ada tugas dan memori."
+            },
+            "pass": {
+                "title": "Mereka serah kerja sesama sendiri."
+            },
+            "yes": {
+                "title": "Tiada hal sensitif keluar tanpa izin anda."
+            }
+        },
+        "exchanges": {
+            "build": {
+                "ask": "Bina pasukan untuk cari pelanggan.",
+                "answer": "Siap. {first}, {second}, {third}."
+            },
+            "route": {
+                "ask": "Siapa balas e-mel kita minggu ini?",
+                "answer": "Dah semak dengan {coworker}: 4 balasan, 2 nak panggilan."
+            }
+        },
+        "own": {
+            "memory": "Memori",
+            "skills": "Kemahiran",
+            "apps": "Aplikasi",
+            "computer": "Komputer"
+        },
+        "status": {
+            "waiting": "Menunggu",
+            "working": "Bekerja",
+            "done": "Selesai"
+        },
+        "approval": "Hantar 20 e-mel kepada prospek baharu?",
+        "approved": "Diluluskan. Sedang dihantar.",
+        "mates": {
+            "leadScout": {
+                "job": "Cari prospek",
+                "memory": "Sasaran: agensi, 10 hingga 50 orang",
+                "skill": "Layakkan prospek",
+                "handoff": "{count, plural, other {# prospek}}",
+                "says": "Mencari di Google Maps…"
+            },
+            "copywriter": {
+                "job": "Tulis kepada setiap satu",
+                "memory": "Nada: ringkas, mesra, tanpa jargon",
+                "skill": "Tulis e-mel perkenalan",
+                "handoff": "{count, plural, other {# panggilan untuk ditempah}}",
+                "says": "Menulis e-mel 3 daripada 20…"
+            },
+            "executiveAssistant": {
+                "job": "Tempah panggilan",
+                "memory": "Panggilan: Selasa hingga Khamis, 30 min",
+                "skill": "Tempah mesyuarat",
+                "handoff": "{count, plural, other {# panggilan ditempah}}",
+                "says": "Menempah 2 panggilan…"
+            }
+        }
+    }
+}

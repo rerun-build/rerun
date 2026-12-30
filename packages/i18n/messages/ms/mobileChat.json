@@ -1,0 +1,566 @@
+{
+    "composer": {
+        "attach": "Lampirkan",
+        "attachSelected": "Lampirkan",
+        "attachCount": "{count, plural, other {Lampirkan # item}}",
+        "allPhotos": "Semua foto",
+        "cameraOff": "Akses kamera dimatikan",
+        "flipCamera": "Terbalikkan kamera",
+        "openSettings": "Buka Tetapan",
+        "takePhoto": "Ambil foto",
+        "camera": "Kamera",
+        "coworkers": "Coworker",
+        "people": "Orang",
+        "coworkersAndPeople": "Coworker dan orang",
+        "cantSee": "Tidak nampak {box}",
+        "discardRecording": "Buang rakaman",
+        "files": "Fail",
+        "modelLabel": "Model, {model}",
+        "modelUsageLabel": "Model, {model}, {usage}",
+        "windowUsed": "{name}: {percent}% digunakan",
+        "photos": "Foto",
+        "recordVoice": "Rakam mesej suara",
+        "removeAttachment": "Alih keluar {name}",
+        "retryRecording": "Cuba hantar rakaman lagi",
+        "send": "Hantar",
+        "sendRecording": "Hantar rakaman",
+        "skills": "Kemahiran",
+        "stop": "Hentikan",
+        "tooLargeBody": "{files}: paling banyak {megabytes} MB.",
+        "tooLargeTitle": "{count, plural, other {Fail terlalu besar}}",
+        "tooManyBody": "Paling banyak {max}: {files} ditinggalkan.",
+        "tooManyTitle": "Terlalu banyak fail",
+        "computers": "Komputer",
+        "offline": "luar talian",
+        "commands": {
+            "coworker": {
+                "menuLabel": "@ Sebut coworker",
+                "description": "Bawa coworker ke dalam perbualan ini",
+                "empty": "Belum ada coworker lain dalam ruang kerja ini",
+                "descriptionWithPeople": "Bawa coworker, atau maklumkan rakan sepasukan",
+                "emptyWithPeople": "Tiada coworker atau rakan sepasukan sepadan"
+            },
+            "skill": {
+                "menuLabel": "/ Guna kemahiran",
+                "description": "Jalankan cara kerja yang coworker simpan",
+                "empty": "Coworker ini belum ada kemahiran"
+            },
+            "computer": {
+                "menuLabel": "# Guna komputer",
+                "description": "Biar coworker bekerja pada komputer terpaut",
+                "empty": "Belum ada komputer terpaut"
+            },
+            "side": {
+                "menuLabel": "/btw Tanya sampingan"
+            }
+        },
+        "defaultFor": "Lalai untuk {name}",
+        "request": "Tulis permintaan anda"
+    },
+    "context": {
+        "usedLabel": "Konteks diguna: {percent}%",
+        "percent": "{percent}%",
+        "title": "Konteks",
+        "input": "Input",
+        "cached": "Dicache",
+        "reasoning": "Penaakulan",
+        "output": "Output",
+        "total": "Jumlah",
+        "usedOfMax": "{used} / {max}",
+        "conversation": "Perbualan ini"
+    },
+    "desktop": {
+        "connecting": "Menyambung ke skrin…",
+        "dropping": "Skrin asyik terputus. Cuba lagi sebentar lagi.",
+        "handingBack": "Memulangkan…",
+        "keys": {
+            "delete": "Padam",
+            "return": "Return",
+            "tab": "Tab"
+        },
+        "retry": "Cuba lagi",
+        "screen": "Skrin",
+        "screenOf": "Skrin {name}",
+        "type": "Taip",
+        "typePlaceholder": "Taip pada skrin",
+        "unreachable": "Skrin tidak dapat dihubungi."
+    },
+    "empty": {
+        "asleep": "Tidur. Mesej akan membangunkannya.",
+        "loading": "Memuatkan",
+        "pulseCoworkers": "{count, plural, other {# coworker}}",
+        "pulseWorking": "{count} sedang bekerja",
+        "sendToCoworker": "Hantar mesej kepada coworker ini",
+        "startTitle": "Mulakan perbualan",
+        "starters": {
+            "capabilities": "Apa yang anda boleh bantu saya?",
+            "recentWork": "Ringkaskan kerja terkini anda",
+            "projectFiles": "Semak fail projek saya",
+            "tools": "Alat apa yang anda ada akses?"
+        },
+        "team": {
+            "greeting": "{named, select, yes {Hai, saya {name}} other {Hai, saya Chief of Staff anda}}",
+            "greetingNamed": "{named, select, yes {Hai {firstName}, saya {name}} other {Hai {firstName}, saya Chief of Staff anda}}",
+            "greetingWithTeam": "{greeting}. Ini pasukan anda.",
+            "emptySubtitle": "Anda belum ada coworker. Beritahu saya satu tugas yang anda mahu serahkan dan saya akan bina yang pertama.",
+            "buildPrompt": "Bina coworker untuk saya yang ",
+            "buildFirst": {
+                "title": "Bina coworker pertama saya",
+                "description": "Terangkan tugas dalam satu ayat"
+            },
+            "template": {
+                "title": "Mula daripada templat",
+                "description": "Coworker sedia guna untuk jenis perniagaan anda",
+                "send": "Tunjukkan templat yang sesuai dengan perniagaan saya"
+            },
+            "guide": {
+                "title": "Bagaimana ia berfungsi?",
+                "description": "Coworker, Boxes, rutin, dalam dua minit",
+                "send": "Bagaimana Rerun berfungsi?"
+            },
+            "checkWorking": {
+                "title": "Apa yang {name} sedang buat?",
+                "description": "Sedang bekerja",
+                "send": "Apa yang {mention} sedang buat sekarang?"
+            },
+            "checkIdle": {
+                "title": "Apa yang {name} buat hari ini?",
+                "description": "Ikuti pelaksanaan terkininya",
+                "send": "Apa yang {mention} buat hari ini?"
+            },
+            "handOff": {
+                "title": "Beri {name} satu tugas",
+                "description": "Saya terangkan dan susuli",
+                "prefill": "Minta {mention} untuk "
+            },
+            "build": {
+                "title": "Bina coworker baharu",
+                "description": "Untuk tugas yang belum dibuat sesiapa"
+            }
+        }
+    },
+    "error": {
+        "clearError": "Kosongkan ralat",
+        "connectChatGpt": "Sambung ChatGPT",
+        "connectClaude": "Sambung Claude",
+        "creditsBody": "Kredit {brand} anda untuk tempoh ini sudah habis. Sudah membayar Claude atau ChatGPT? Jalankan coworker anda pada pelan itu, tanpa kos tambahan di sini.",
+        "creditsTitle": "Kredit {brand}",
+        "fallbackTitle": "Ada sesuatu yang tidak kena",
+        "reconnect": "Sambung semula",
+        "switchModel": "Tukar model",
+        "tryAgain": "Cuba lagi"
+    },
+    "feedback": {
+        "cancel": "Batal",
+        "categories": {
+            "did_not_follow": "Tidak ikut permintaan saya",
+            "incomplete": "Respons tidak lengkap",
+            "memory": "Isu dengan memori",
+            "not_factual": "Fakta tidak tepat",
+            "other": "Lain-lain",
+            "too_slow": "Terlalu perlahan",
+            "tool_error": "Ralat alat atau sambungan",
+            "ui_bug": "Pepijat UI",
+            "wrong_tool": "Alat atau aplikasi salah diguna"
+        },
+        "categoryLabel": "Jenis isu apa yang anda mahu laporkan?",
+        "disclaimer": "Menghantar laporan ini berkongsi perbualan ini dengan pasukan Rerun supaya kami boleh menambah baik coworker anda.",
+        "negativePlaceholder": "Apa yang tidak memuaskan tentang respons ini?",
+        "negativeTitle": "Beri maklum balas negatif",
+        "positivePlaceholder": "Apa yang memuaskan tentang respons ini?",
+        "removeFailed": "Tidak dapat membuang maklum balas",
+        "saveFailed": "Tidak dapat menyimpan maklum balas",
+        "skip": "Langkau",
+        "submit": "Hantar"
+    },
+    "foreman": {
+        "away": {
+            "none": {
+                "body": "Ruang kerja ini tiada mesin sekarang. Semak di {host}.",
+                "title": "Rerun tidak berjalan"
+            },
+            "onboarding": {
+                "body": "Selesaikan persediaannya di {host}.",
+                "title": "Rerun sedang menyediakan ruang kerja anda"
+            }
+        },
+        "retry": "Cuba lagi",
+        "role": "Chief of Staff anda",
+        "unreachableBody": "Semak sambungan anda dan cuba lagi.",
+        "unreachableTitle": "Kami tidak dapat menghubungi Rerun"
+    },
+    "header": {
+        "archiveConversation": "Arkibkan",
+        "archiveFailed": "Tidak dapat mengarkibkan",
+        "back": "Kembali",
+        "copySessionId": "Salin ID sesi",
+        "coworkerDetails": "Butiran coworker",
+        "deleteConversation": "Padam",
+        "deleteFailed": "Tidak dapat memadam",
+        "deleteMessage": "Mesejnya hilang selama-lamanya. Arkibkan untuk menyimpannya.",
+        "deleteTitle": "Padam perbualan ini?",
+        "general": "Umum",
+        "generalActions": "Tindakan umum",
+        "identityLabel": "{name}, {title}",
+        "markUnread": "Tandakan belum dibaca",
+        "markUnreadFailed": "Tidak dapat menanda belum dibaca",
+        "newThread": "Perbualan baharu",
+        "rename": "Namakan semula",
+        "renameConversation": "Namakan semula perbualan",
+        "renameFailed": "Tidak dapat menamakan semula",
+        "resetConfirm": "Tetapkan semula",
+        "resetFailed": "Tidak dapat tetapkan semula",
+        "resetGeneral": "Tetapkan semula Umum",
+        "resetMessage": "Mengosongkan perbualan untuk semua orang.",
+        "resetMessageOwn": "Mengosongkan perbualan anda.",
+        "resetTitle": "Tetapkan semula Umum?",
+        "save": "Simpan",
+        "conversations": "Perbualan",
+        "conversationsWaiting": "Perbualan, {count} menunggu anda",
+        "waitingOnYou": "Menunggu anda"
+    },
+    "markdown": {
+        "code": "kod",
+        "copied": "Disalin",
+        "copy": "Salin",
+        "draft": "Draf",
+        "image": "Imej",
+        "diagram": "Gambar rajah",
+        "formula": "Formula",
+        "source": "Sumber"
+    },
+    "messages": {
+        "badResponse": "Respons buruk",
+        "compacting": "Memadatkan",
+        "copy": "Salin",
+        "goodResponse": "Respons baik",
+        "open": "Buka {name}",
+        "photo": "Foto",
+        "regenerate": "Jana semula",
+        "runningTool": "Menjalankan {tool}",
+        "scrollToLatest": "Tatal ke mesej terkini",
+        "sentBy": "Dihantar oleh {name}",
+        "relayedFor": "{named, select, yes {{name} bagi pihak {person}} other {Chief of Staff bagi pihak {person}}}",
+        "share": "Kongsi",
+        "showLess": "Tunjuk kurang",
+        "showMore": "Tunjuk lagi",
+        "thinking": "Berfikir"
+    },
+    "origins": {
+        "copied": "Disalin",
+        "copy": "Salin",
+        "installComplete": "Pemasangan selesai",
+        "installGuideOf": "Panduan pemasangan {name}",
+        "installStarted": "Pemasangan bermula",
+        "noPayload": "Tiada payload",
+        "payload": "Payload",
+        "prompt": "Prompt",
+        "promptOf": "Prompt {name}",
+        "scheduledRun": "Pelaksanaan berjadual",
+        "startedBy": "Sesi ini dimulakan oleh <strong>{name}</strong>",
+        "truncated": "dipotong",
+        "viewDetails": "Lihat butiran",
+        "viewGuide": "Lihat panduan",
+        "viewPayload": "Lihat payload",
+        "viewPrompt": "Lihat prompt",
+        "webhookReceived": "Webhook diterima",
+        "jobEnded": "Tugas tamat di #{computer}",
+        "viewReport": "Lihat laporan",
+        "reportOf": "Laporan #{computer}",
+        "callFailed": "Gagal",
+        "callAnswered": "Dijawab",
+        "smartRouting": "Penghalaan pintar",
+        "routeOtherwise": "Perkara lain",
+        "routeModelOn": "{model} pada {connection}",
+        "routeWhy": "Sebab",
+        "routeWhyTitle": "Mengapa {route}",
+        "routeBoundary": {
+            "first-message": "Penghalaan pintar membaca mesej pertama sembang ini.",
+            "compaction": "Penghalaan pintar membaca semula mesej selepas sembang diringkaskan.",
+            "idle": "Penghalaan pintar membaca semula mesej selepas jeda lebih lama daripada cache menyimpan sembang."
+        },
+        "routeMatched": "Sepadan dengan laluan:",
+        "routeMatchedSure": "Sepadan dengan laluan, {percent}% pasti:",
+        "routeUnsure": "Tiada laluan yang jelas sepadan, jadi sembang ini guna {model}, model sandarannya.",
+        "routeUnavailable": "Penghalaan pintar tidak sempat memberi respons, jadi sembang ini guna {model}, model sandarannya.",
+        "routeStays": "Sembang ini kekal pada {model} sehingga jeda atau ringkasan seterusnya, supaya cache terus berfungsi.",
+        "routineRuns": {
+            "quietSummary": "{count, plural, =1 {Disemak pada {time} · tiada yang baharu} other {Disemak # kali · tiada yang baharu · {time}}}",
+            "nextRun": "Seterusnya {time}",
+            "failedSummary": "Pelaksanaan {time} gagal · cuba lagi {next}",
+            "failedSummaryNoRetry": "Pelaksanaan {time} gagal",
+            "checking": "Menyemak…",
+            "paused": "Dijeda"
+        }
+    },
+    "newThreadPull": {
+        "hint": "Leret ke atas untuk perbualan baharu",
+        "release": "Lepaskan untuk perbualan baharu"
+    },
+    "paidSources": {
+        "count": "{count, plural, other {# sumber}}",
+        "emailsVerified": "{valid} daripada {checked, plural, other {# e-mel}} disahkan",
+        "title": "Sumber"
+    },
+    "pane": {
+        "answerPlaceholder": "Jawab {name}",
+        "attachFailed": "Tidak dapat melampirkan fail",
+        "attachConnectionLost": "Sambungan terputus semasa fail dihantar. Cuba lagi pada sambungan yang lebih stabil.",
+        "defaultModel": "Lalai · {model}",
+        "smartRouting": "Penghalaan pintar",
+        "loadFailed": "Kami tidak dapat memuatkan perbualan ini.",
+        "loading": "Memuatkan perbualan",
+        "openBrowser": "Buka pelayar",
+        "retry": "Cuba lagi",
+        "stopTaskFailed": "Tidak dapat menghentikan tugas ini",
+        "stopRunFailed": "Gagal henti pelaksanaan",
+        "takeControl": "Ambil kawalan"
+    },
+    "queued": {
+        "attachmentsOnly": "Lampiran sahaja",
+        "badge": "Dalam giliran",
+        "remove": "Alih keluar mesej dalam giliran",
+        "sendNow": "Hantar sekarang",
+        "sendNowStops": "Hantar kini, henti pelaksanaan",
+        "badgeCount": "Dalam giliran · {count}",
+        "order": "Dihantar ikut turutan",
+        "clear": "Kosongkan",
+        "clearLabel": "Alih keluar semua mesej dalam giliran",
+        "dragToReorder": "Tahan dan seret untuk susun",
+        "moveUp": "Alih ke atas",
+        "moveDown": "Alih ke bawah"
+    },
+    "side": {
+        "strip": "{name} terus bekerja · tidak ditambah ke perbualan",
+        "exit": "Kembali ke mesej biasa",
+        "placeholder": "Tanya tanpa menghentikan {name}",
+        "badge": "Sampingan",
+        "close": "Tutup",
+        "answering": "{name} sedang menjawab…",
+        "footer": "Tidak ditambah ke perbualan",
+        "errors": {
+            "engineOutdated": "Mesin ruang kerja anda belum boleh jawab secara sampingan. Ia mengemas kini sendiri, cuba lagi nanti.",
+            "budget": "Kredit {brand} anda habis, jadi {name} tidak dapat menjawab.",
+            "planLimit": "Pelan model ini telah mencapai had penggunaan. Pilih model lain dan tanya semula.",
+            "sessionNotFound": "Perbualan ini tiada lagi. Buka semula untuk tanya sampingan.",
+            "failed": "{name} tidak dapat menjawab. Cuba lagi.",
+            "noAi": "Tiada AI untuk digunakan sekarang, jadi {name} tidak dapat menjawab."
+        }
+    },
+    "runPhase": {
+        "label": "{name}: {phase}",
+        "thinking": "Berfikir",
+        "waking": "Bangun",
+        "working": "Bekerja",
+        "writing": "Menulis"
+    },
+    "resume": {
+        "continue": "<verb>Teruskan</verb> <name>{title}</name>",
+        "dismiss": "Tutup",
+        "untitled": "Perbualan baharu"
+    },
+    "screen": {
+        "disconnected": "Skrin telah hilang",
+        "error": "Skrin tidak tersedia",
+        "handBackFailed": "Tidak dapat memulangkan pelayar",
+        "resize": "Ubah saiz skrin"
+    },
+    "skillUpdateFailed": "Tidak dapat mengemas kini kemahiran",
+    "takeover": {
+        "closing": "Menutup…",
+        "done": "Selesai",
+        "openAgain": "Buka semula",
+        "openBrowser": "Buka pelayar",
+        "opened": "Pelayar terbuka pada desktop coworker anda. Kembali ke sini selepas selesai.",
+        "opensBrowser": "Membuka pelayar coworker untuk anda kawal.",
+        "opensSite": "Membuka {site} dalam pelayar coworker untuk anda kawal.",
+        "privacy": "Log masuk anda kekal dalam pelayar coworker ini pada mesin anda.",
+        "skip": "Langkau",
+        "skipTakeover": "Langkau ambil alih pelayar"
+    },
+    "threadBranch": {
+        "needs": "Perlukan anda",
+        "error": "Ralat",
+        "running": "Berjalan",
+        "open": "Buka perbualan {title}",
+        "opener": {
+            "schedule": "Pelaksanaan berjadual · {name}",
+            "trigger": "Webhook · {name}",
+            "askedBy": "Diminta oleh {name}",
+            "askedByUnknown": "Diminta oleh coworker lain",
+            "started": "Memulakan perbualan"
+        }
+    },
+    "voice": {
+        "copyTranscript": "Salin transkrip",
+        "hideTranscript": "Sembunyikan transkrip",
+        "pause": "Jeda",
+        "play": "Main mesej suara",
+        "recording": "Merakam",
+        "recordingStopped": "Rakaman dihentikan",
+        "seek": "Lompat",
+        "sendFailed": "Tidak dapat menghantar rakaman itu.",
+        "sending": "Menghantar rakaman",
+        "silent": "Tiada apa dapat didengar dalam rakaman itu.",
+        "transcript": "Transkrip",
+        "waitingForMicrophone": "Menunggu mikrofon…"
+    },
+    "browser": {
+        "close": "Tutup",
+        "reload": "Muat semula",
+        "pageActions": "Tindakan untuk {host}",
+        "share": "Kongsi",
+        "openInBrowser": "Buka dalam pelayar",
+        "copyLink": "Salin pautan",
+        "backToChat": "Kembali ke perbualan",
+        "brand": "{brand}"
+    },
+    "quote": {
+        "placeholder": "Balas petikan ini…",
+        "remove": "Buang petikan",
+        "you": "Anda",
+        "showSource": "Pergi ke mesej dipetik"
+    },
+    "messageActions": {
+        "reply": "Balas",
+        "edit": "Edit",
+        "regenerate": "Jana semula",
+        "readAloud": "Baca kuat",
+        "stopReading": "Henti baca",
+        "copy": "Salin",
+        "copyLink": "Salin pautan",
+        "fork": "Cabangkan",
+        "delete": "Padam",
+        "cancel": "Batal",
+        "editing": "Mengedit mesej",
+        "editHint": "Balasan selepasnya akan digantikan.",
+        "cancelEdit": "Batal edit",
+        "deleteTitle": "Padam mesej ini?",
+        "deleteUserDescription": "{name} juga tidak akan melihatnya lagi. Balasan kekal dalam perbualan.",
+        "deleteReplyDescription": "Ia keluar daripada perbualan, dan {name} juga tidak akan melihatnya lagi.",
+        "busy": "Tunggu balasan selesai sebelum menukar mesej.",
+        "engineOutdated": "Kemas kini mesin ruang kerja ini untuk mengedit mesej.",
+        "notReady": "Mesej ini masih disimpan. Cuba lagi sebentar nanti.",
+        "failed": "Mesej tidak dapat diubah. Cuba lagi.",
+        "select": "Pilih",
+        "share": "Kongsi"
+    },
+    "fork": {
+        "forkedNew": "Dicabangkan ke perbualan baharu",
+        "open": "Buka",
+        "dismiss": "OK",
+        "forkedFrom": "Dicabangkan daripada",
+        "failed": "Mesej tidak dapat dicabangkan."
+    },
+    "limitPause": {
+        "resumesAt": "sambung pada {time}",
+        "resumesOn": "sambung {date}, {time}",
+        "resuming": "menyambung sekarang"
+    },
+    "call": {
+        "call": "Panggil",
+        "noMachine": "Panggilan perlukan mesin ruang kerja",
+        "calling": "Memanggil…",
+        "listening": "Mendengar",
+        "thinking": "Berfikir…",
+        "speaking": "Bercakap",
+        "muted": "Disenyapkan",
+        "mute": "Senyapkan",
+        "unmute": "Nyahsenyapkan",
+        "end": "Tamatkan",
+        "showCaptions": "Tunjukkan kapsyen",
+        "hideCaptions": "Sembunyikan kapsyen",
+        "interrupt": "Sampuk",
+        "microphoneBlocked": "Benarkan mikrofon dan pengecaman suara dalam Tetapan",
+        "recognitionFailed": "Pengecaman suara berhenti",
+        "stillAnswering": "Masih menjawab. Cakap sekali lagi.",
+        "sendFailed": "Gagal dihantar. Cakap sekali lagi.",
+        "ack1": "Mm-hmm.",
+        "ack2": "Baik, saya lihat.",
+        "ack3": "Hmm, sekejap.",
+        "ack4": "Okey, saya semak.",
+        "hangingWords": "dan, tetapi, atau, jadi, kerana, bahawa, yang, itu, ke, daripada, dengan, uh, um"
+    },
+    "car": {
+        "coworkers": "Coworker",
+        "recent": "Terkini",
+        "others": "Semua orang",
+        "signedOut": "Log masuk ke {brand} di telefon anda",
+        "offline": "Tiada sambungan",
+        "microphone": "Benarkan mikrofon di telefon anda",
+        "waitingOnPhone": "{name} perlukan kelulusan anda di telefon",
+        "ok": "OK"
+    },
+    "paused": {
+        "title": "{name} dijeda",
+        "body": "Pelan anda tiada tempat coworker kosong. Tukar di rerun.build."
+    },
+    "panel": {
+        "title": "Perbualan",
+        "new": "Perbualan baharu",
+        "back": "Perbualan",
+        "search": "Cari",
+        "filters": {
+            "all": "Semua",
+            "chats": "Sembang",
+            "automatic": "Automatik"
+        },
+        "sections": {
+            "today": "Hari ini",
+            "yesterday": "Semalam",
+            "week": "7 hari lepas",
+            "older": "Lebih lama",
+            "routines": "Rutin dan pencetus",
+            "fromCoworkers": "Daripada coworker"
+        },
+        "results": "{count, plural, other {# hasil}}",
+        "noMatch": "Tiada perbualan bernama “{query}”.",
+        "emptyTitle": "Belum ada perbualan",
+        "emptyDescription": "Perbualan mengasingkan permintaan daripada Umum.",
+        "waiting": "Menunggu anda",
+        "running": "Berjalan",
+        "handedBy": "{title}, diserahkan oleh {from}",
+        "runs": "{count, plural, other {# pelaksanaan}}",
+        "showOlder": "Tunjuk perbualan lama",
+        "close": "Tutup perbualan",
+        "markAllRead": {
+            "action": "Tandakan semua dibaca",
+            "waiting": "{count, plural, other {# menunggu}}",
+            "title": "Tandakan semua sebagai dibaca?",
+            "description": "Soalan dan kelulusan yang menunggu anda dikosongkan tanpa jawapan.",
+            "confirm": "Tandakan semua dibaca",
+            "failed": "Tidak dapat menanda sebagai dibaca"
+        },
+        "folders": {
+            "title": "Folder",
+            "new": "Folder baharu",
+            "create": "Cipta",
+            "rename": "Namakan semula folder",
+            "save": "Simpan",
+            "delete": "Padam folder",
+            "moveTo": "Alih ke folder",
+            "takeOut": "Keluarkan dari folder",
+            "empty": "Folder kosong",
+            "failed": "Tidak dapat mengubah folder"
+        }
+    },
+    "reactions": {
+        "close": "Tutup",
+        "more": "Lagi emoji",
+        "chip": "{emoji}, {count, plural, other {# orang}}{mine, select, true {, termasuk anda} other {}}",
+        "names": {
+            "thumbsUp": "Suka",
+            "heart": "Hati",
+            "laugh": "Ketawa",
+            "surprise": "Terkejut",
+            "sad": "Sedih",
+            "thanks": "Terima kasih",
+            "fire": "Api",
+            "party": "Parti"
+        },
+        "react": "Tambah reaksi",
+        "recent": "Terkini",
+        "title": "Reaksi",
+        "all": "Semua"
+    }
+}

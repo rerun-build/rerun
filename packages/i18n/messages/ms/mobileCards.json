@@ -1,0 +1,157 @@
+{
+    "agentPicker": {
+        "open": "{tab, select, chat {Buka Sembang {name}} actions {Buka Perlu diurus {name}} services {Buka Aplikasi {name}} mcp {Buka MCP {name}} skills {Buka Kemahiran {name}} data {Buka Pangkalan data {name}} memories {Buka Pengetahuan {name}} files {Buka Fail {name}} scheduled {Buka Rutin {name}} triggers {Buka Pencetus {name}} other {{name}}}"
+    },
+    "meeting": {
+        "event": {
+            "joined": "Menyertai",
+            "waiting": "Menunggu untuk dibenarkan masuk",
+            "admitted": "Dibenarkan masuk",
+            "posted": "Menulis dalam sembang panggilan",
+            "left": "Keluar",
+            "recapSent": "Ringkasan dihantar",
+            "failed": "Tidak dapat menyertai"
+        },
+        "failure": {
+            "invalidLink": "Pautan ini tidak membuka panggilan",
+            "denied": "Hos tidak membenarkannya masuk",
+            "removed": "Dikeluarkan daripada panggilan",
+            "unavailable": "Tidak dapat menghubungi panggilan",
+            "cancelled": "Panggilan perlukan mesin lebih besar",
+            "busy": "Sedang dalam panggilan lain"
+        },
+        "open": "Buka panggilan",
+        "leave": "Keluar",
+        "retry": "Cuba lagi",
+        "actions": "{count, plural, =0 {Tiada tindakan} other {# tindakan}}",
+        "actionFailed": "Tidak dapat menghubungi panggilan",
+        "needsMachine": {
+            "title": "Tersedia daripada {size}",
+            "description": "Panggilan perlukan mesin lebih besar"
+        },
+        "sizes": {
+            "small": "Kecil",
+            "medium": "Sederhana",
+            "large": "Besar"
+        }
+    },
+    "connect": {
+        "added": "{name} ditambah",
+        "connectedNote": "Disambungkan, coworker boleh menggunakannya",
+        "signInNote": "Log masuk sekali supaya coworker boleh guna",
+        "connected": "Disambungkan",
+        "signingIn": "Sedang log masuk…",
+        "signIn": "Log masuk",
+        "connectNew": "Akaun baharu",
+        "signInNeeded": "Perlu log masuk",
+        "unreachable": "Tidak dapat dicapai",
+        "couldNotConnect": "Tidak dapat menyambung {name}",
+        "notAdded": "Tidak ditambah",
+        "customServer": "Pelayan MCP tersuai",
+        "customServerAt": "Pelayan MCP tersuai · {host}",
+        "connecting": "Menyambung…",
+        "connect": "Sambung",
+        "installed": "{name} dipasang",
+        "availableNextTurn": "Tersedia pada giliran seterusnya: {tools}"
+    },
+    "event": {
+        "notification": "Pemberitahuan dihantar",
+        "setUp": "{name} sudah disediakan",
+        "setupComplete": "Persediaan selesai",
+        "schedules": "{count, plural, other {# jadual aktif}}",
+        "triggers": "{count, plural, other {# pencetus aktif}}",
+        "newBrainPage": "Halaman Brain baharu: {title}",
+        "brainChange": "Perubahan pada Brain: {title}",
+        "proposedNote": "Dicadangkan untuk semakan. Tiada perubahan sehingga diterima.",
+        "undone": "Dibuat asal: {title}",
+        "undoneNote": "Versi sebelumnya dikembalikan.",
+        "undo": "Buat asal",
+        "undoFailed": "Tidak dapat membuat asal perubahan ini",
+        "tryAgainShortly": "Cuba lagi sebentar lagi."
+    },
+    "brain": {
+        "saved": "Brain dikemas kini: {title}",
+        "created": "Halaman Brain baharu: {title}",
+        "deleted": "Dialih keluar daripada Brain: {title}",
+        "accepted": "Perubahan diterima: {title}",
+        "acceptedBy": "Perubahan {name} diterima: {title}",
+        "dismissed": "Perubahan diabaikan: {title}",
+        "dismissedBy": "Perubahan {name} diabaikan: {title}",
+        "notes": {
+            "saved": "Disimpan. Semua coworker membacanya mulai pelaksanaan seterusnya.",
+            "deleted": "Dipadam kekal bersama sejarah versinya.",
+            "accepted": "Disimpan. Semua coworker membacanya mulai pelaksanaan seterusnya.",
+            "dismissed": "Halaman tidak berubah."
+        }
+    },
+    "file": {
+        "open": "Buka {name}",
+        "play": "Main {name}",
+        "pause": "Jeda {name}",
+        "seek": "Cari dalam {name}",
+        "title": "{count, plural, =0 {Fail} =1 {Fail} other {# fail}}",
+        "size": {
+            "b": "{value} B",
+            "kb": "{value} KB",
+            "mb": "{value} MB"
+        }
+    },
+    "skill": {
+        "remembering": "Sedang mengingati",
+        "remembered": "Sudah diingati",
+        "failed": "Tidak dapat mengingati ini",
+        "retry": "Cuba lagi",
+        "dismiss": "Tolak",
+        "notRemembered": "Tidak diingati",
+        "remember": "Ingat",
+        "no": "Tidak",
+        "hideDetails": "Sembunyikan butiran",
+        "showDetails": "Tunjukkan butiran"
+    },
+    "sources": {
+        "count": "{count, plural, other {# sumber}}"
+    },
+    "table": {
+        "partial": "{shown} daripada {total}",
+        "open": "Buka jadual",
+        "openTable": "Buka jadual {table}",
+        "rowsAndColumns": "{rows, plural, other {# baris}} · {columns, plural, other {# lajur}}",
+        "boxDatabase": "Pangkalan data Box",
+        "empty": "Jadual ini belum ada baris."
+    },
+    "conversationLink": {
+        "open": "Buka",
+        "archived": "Diarkibkan",
+        "withCoworker": "Dengan {name} · {when}"
+    },
+    "published": {
+        "asksPublic": "{coworker} mahu sesiapa dengan pautan dapat membukanya",
+        "keepPrivate": "Kekal peribadi",
+        "makePublic": "Jadikan awam",
+        "madePublicByYou": "Anda jadikan awam",
+        "madePublic": "Dijadikan awam",
+        "keptFor": "Kekal untuk ahli {workspace}",
+        "unpublished": "Dinyahterbitkan",
+        "copy": "Salin pautan",
+        "copied": "Disalin",
+        "open": "Buka",
+        "reload": "Muat semula",
+        "updateFailed": "Tidak dapat mengemas kini pautan",
+        "fallbackCoworker": "Coworker anda",
+        "fallbackWorkspace": "Ruang kerja",
+        "access": {
+            "public": "Sesiapa dengan pautan",
+            "workspace": "Ahli {workspace}",
+            "password": "Sesiapa dengan kata laluan",
+            "invited": "Hanya orang yang anda jemput"
+        }
+    },
+    "routineOffer": {
+        "title": "{name} selesai tugas pertamanya",
+        "text": "Mahu ia dibuat lagi setiap pagi, tanpa perlu diminta? Jadikannya rutin dengan satu klik.",
+        "accept": "Ya, setiap pagi",
+        "notNow": "Bukan sekarang",
+        "created": "Rutin dicipta: setiap pagi pukul 8",
+        "failed": "Rutin tidak dapat dicipta. Cuba lagi sebentar lagi."
+    }
+}

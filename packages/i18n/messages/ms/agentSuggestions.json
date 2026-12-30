@@ -1,0 +1,512 @@
+{
+    "default-seo": {
+        "title": "Automasikan SEO saya",
+        "description": "Pembaikan yang berbaloi, disusun, bersama taklimat.",
+        "name": "Pembantu SEO",
+        "kickoff": "Audit SEO laman web saya. Senaraikan sepuluh pembaikan berimpak tertinggi mengikut usaha, kemudian deraf taklimat kandungan untuk halaman yang memerlukannya."
+    },
+    "default-inbox": {
+        "title": "Susun peti masuk saya",
+        "description": "Perkara perlukan anda hari ini, dengan balasan sudah dideraf.",
+        "name": "Penyusun peti masuk",
+        "kickoff": "Bantu saya uruskan peti masuk saya. Tanya saya akaun mana untuk dikerjakan, kemudian susun apa yang tiba, beritahu apa yang benar-benar perlukan saya hari ini, dan deraf balasan yang boleh saya hantar terus."
+    },
+    "default-research": {
+        "title": "Selidik untuk saya",
+        "description": "Taklimat yang boleh diambil tindakan, berserta sumber.",
+        "name": "Pembantu penyelidikan",
+        "kickoff": "Saya mahu anda selidik topik untuk saya. Tanya saya apa yang perlu dikaji dahulu, kemudian baca tentangnya dan kembali dengan taklimat yang boleh saya ambil tindakan, berserta sumbernya."
+    },
+    "default-content": {
+        "title": "Tulis kandungan saya",
+        "description": "Deraf seterusnya, serta tiga lagi untuk ditulis.",
+        "name": "Penulis kandungan",
+        "kickoff": "Bantu saya menulis kandungan. Tanya saya apa yang saya terbitkan, siapa membacanya dan gaya saya, kemudian deraf yang seterusnya dan cadangkan tiga lagi yang boleh saya tulis selepasnya."
+    },
+    "default-meeting-notes": {
+        "title": "Mesyuarat jadi tugas",
+        "description": "Nota, serta siapa perlu buat apa dan bila.",
+        "name": "Nota mesyuarat",
+        "kickoff": "Jadikan mesyuarat saya nota dan tugas. Tanya saya di mana rakaman atau transkrip disimpan, kemudian ringkaskan setiap satu dan senaraikan siapa perlu buat apa dan bila."
+    },
+    "default-daily-brief": {
+        "title": "Taklimat setiap pagi",
+        "description": "Hari anda: mesyuarat, e-mel dan yang perlu disiapkan.",
+        "name": "Taklimat harian",
+        "kickoff": "Setiap pagi, beritahu saya rupa hari saya: mesyuarat saya, e-mel yang perlukan saya, dan apa yang perlu disiapkan."
+    },
+    "default-follow-ups": {
+        "title": "Kejar yang saya tunggu",
+        "description": "Siapa belum jawab anda, dan peringatan untuk dihantar.",
+        "name": "Pengejar susulan",
+        "kickoff": "Jejaki perkara yang saya tunggu. Setiap pagi, beritahu saya siapa belum menjawab dan deraf peringatan untuk setiap seorang."
+    },
+    "default-weekly-report": {
+        "title": "Bina laporan mingguan",
+        "description": "Angka diambil dan ditulis, setiap Jumaat.",
+        "name": "Pembina laporan",
+        "kickoff": "Setiap Jumaat, ambil angka minggu itu daripada hamparan saya dan tulis laporan yang saya hantar kepada pasukan."
+    },
+    "agencies-client-report": {
+        "title": "Lapor kepada pelanggan",
+        "description": "Rumusan angka mingguan, ditulis untuk pelanggan.",
+        "name": "Pelaporan pelanggan",
+        "kickoff": "Bantu saya menyediakan laporan mingguan pelanggan. Tanya saya pelanggan mana untuk dimulakan dan di mana angka mereka disimpan, kemudian ambil angkanya, tulis ringkasan dalam bahasa mudah, dan beritahu saya apa yang berubah sejak minggu lepas."
+    },
+    "agencies-proposal": {
+        "title": "Deraf cadangan saya",
+        "description": "Skop, harga dan garis masa, dalam nada biasa anda.",
+        "name": "Penulis cadangan",
+        "kickoff": "Saya mahu anda deraf cadangan untuk pelanggan baharu. Tanya saya tentang skop, julat bajet dan hasil serahan, kemudian tulis cadangan dengan harga dan garis masa, dalam nada yang biasa kami gunakan dengan pelanggan."
+    },
+    "agencies-meeting-notes": {
+        "title": "Panggilan jadi tindakan",
+        "description": "Nota dan pemilik selepas setiap panggilan pelanggan.",
+        "name": "Nota mesyuarat",
+        "kickoff": "Selepas setiap panggilan pelanggan, saya mahu nota dan tindakan susulan. Tanya saya di mana rakaman atau transkrip disimpan, kemudian ringkaskan setiap satu, senaraikan siapa perlu buat apa dan bila, dan tandakan apa-apa yang mengubah skop."
+    },
+    "agencies-seo": {
+        "title": "Automasikan SEO saya",
+        "description": "Pembaikan yang berbaloi, disusun, bersama taklimat.",
+        "name": "Pembantu SEO",
+        "kickoff": "Audit SEO laman web saya. Senaraikan sepuluh pembaikan berimpak tertinggi mengikut usaha, kemudian deraf taklimat kandungan untuk halaman yang memerlukannya."
+    },
+    "agencies-lead-responder": {
+        "title": "Jawab prospek baharu saya",
+        "description": "Setiap pertanyaan dijawab, dan dikongsi dengan pasukan.",
+        "name": "Perespons prospek",
+        "kickoff": "Jawab setiap pertanyaan baharu daripada borang hubungan kami. Tanya saya di mana ia tiba, kemudian balas dalam beberapa minit, tanya soalan kelayakan, dan siarkan prospek itu di Slack."
+    },
+    "agencies-case-studies": {
+        "title": "Tulis kajian kes saya",
+        "description": "Deraf daripada projek, sedia diterbitkan.",
+        "name": "Penulis kajian kes",
+        "kickoff": "Apabila projek selesai, deraf kajian kesnya. Tanya saya di mana nota projek disimpan, kemudian tulis ceritanya, hasilnya dan petikan menarik, dan beritahu apa yang masih kurang untuk menerbitkannya."
+    },
+    "agencies-inbox": {
+        "title": "Susun peti masuk kongsi",
+        "description": "Perkara perlukan pasukan hari ini, setiap pagi.",
+        "name": "Penyusun peti masuk",
+        "kickoff": "Setiap pagi, susun peti masuk kongsi kami dan beritahu kami di Slack apa yang perlukan kami hari ini, dengan balasan sudah dideraf untuk yang boleh saya hantar terus."
+    },
+    "agencies-invoices": {
+        "title": "Kejar invois tertunggak",
+        "description": "Siapa lewat bayar, dan peringatan untuk dihantar.",
+        "name": "Pengejar invois",
+        "kickoff": "Bantu saya mengejar invois belum dibayar. Tanya saya di mana invois saya disimpan, kemudian setiap Isnin beritahu siapa lewat dan deraf peringatan untuk setiap seorang."
+    },
+    "ecommerce-product-copy": {
+        "title": "Tulis halaman produk saya",
+        "description": "Tajuk dan penerangan yang sepadan dengan katalog anda.",
+        "name": "Teks produk",
+        "kickoff": "Saya mahu anda tulis penerangan produk untuk kedai saya. Tanya saya produk mana untuk dimulakan, kemudian tulis tajuk, penerangan dan senarai poin yang sepadan dengan gaya katalog yang lain."
+    },
+    "ecommerce-abandoned-cart": {
+        "title": "Pulihkan troli terbiar",
+        "description": "Urutan pemulihan, dan bila setiap e-mel dihantar.",
+        "name": "Pemulihan troli",
+        "kickoff": "Bantu saya memulihkan troli terbiar. Tanya saya rupa aliran semasa saya, kemudian tulis urutan e-mel, beritahu bila setiap satu patut dihantar, dan cadangkan apa yang perlu diuji dahulu."
+    },
+    "ecommerce-reviews": {
+        "title": "Rumus ulasan pelanggan",
+        "description": "Apa yang sering dirungutkan pembeli, setiap minggu.",
+        "name": "Ringkasan ulasan",
+        "kickoff": "Baca ulasan pelanggan dan mesej sokongan terkini saya, kumpulkan mengikut masalah di sebaliknya, dan berikan ringkasan mingguan tentang apa yang dirungutkan dan disukai pembeli."
+    },
+    "ecommerce-sales-report": {
+        "title": "Jejak jualan setiap pagi",
+        "description": "Hasil, pesanan dan apa-apa yang berubah pelik.",
+        "name": "Laporan jualan",
+        "kickoff": "Berikan laporan jualan harian. Tanya saya di mana data jualan disimpan, kemudian hantar hasil, pesanan dan produk terlaris setiap pagi, serta tonjolkan apa-apa perubahan luar biasa."
+    },
+    "ecommerce-support": {
+        "title": "Jawab pelanggan saya",
+        "description": "Soalan pesanan dijawab, yang pelik ditandakan.",
+        "name": "Pembantu sokongan",
+        "kickoff": "Bantu saya menjawab e-mel pelanggan. Tanya saya di mana ia tiba dan apa dasar saya, kemudian deraf balasan untuk setiap soalan pesanan dan tandakan yang perlukan saya."
+    },
+    "ecommerce-ads": {
+        "title": "Pantau perbelanjaan iklan",
+        "description": "Pulangan setiap kempen, dan yang perlu dijeda.",
+        "name": "Pemantau iklan",
+        "kickoff": "Pantau kempen iklan saya. Setiap Isnin, beritahu saya perbelanjaan dan pulangan setiap satu, serta yang mana patut saya jeda atau tingkatkan."
+    },
+    "ecommerce-newsletter": {
+        "title": "Tulis surat berita saya",
+        "description": "E-mel minggu ini, daripada perkara baharu di kedai.",
+        "name": "Penulis surat berita",
+        "kickoff": "Tulis surat berita mingguan saya. Tanya saya apa yang baharu di kedai dan gaya biasa saya, kemudian deraf e-mel itu dan cadangkan dua tajuk."
+    },
+    "ecommerce-stock": {
+        "title": "Amaran stok hampir habis",
+        "description": "Stok rendah dan jualan perlahan, setiap minggu.",
+        "name": "Pemantau stok",
+        "kickoff": "Pantau stok saya. Setiap minggu, beritahu saya produk mana yang hampir habis pada kadar semasa dan yang mana sudah berhenti terjual."
+    },
+    "saas-changelog": {
+        "title": "Tulis log perubahan saya",
+        "description": "Nota keluaran yang pelanggan benar-benar boleh baca.",
+        "name": "Penulis log perubahan",
+        "kickoff": "Saya mahu log perubahan ditulis daripada apa yang kami keluarkan. Tanya saya di mana repositori dan keluaran kami, kemudian jadikan kerja yang digabungkan sebagai nota keluaran yang boleh dibaca pelanggan, dikumpulkan mengikut apa yang berubah bagi mereka."
+    },
+    "saas-issue-triage": {
+        "title": "Susun isu saya",
+        "description": "Dilabel, dibuang pendua, disusun ikut keperluan anda.",
+        "name": "Penyusun isu",
+        "kickoff": "Bantu saya menyusun isu yang masuk. Tanya saya di mana ia tiba, kemudian labelkan setiap satu, nilai tahap kecemasannya, kesan pendua, dan beritahu saya setiap pagi apa yang patut diberi perhatian hari ini."
+    },
+    "saas-onboarding-emails": {
+        "title": "Sambut pengguna baharu",
+        "description": "Urutan pendaftaran, ditulis dan dijadualkan.",
+        "name": "E-mel orientasi",
+        "kickoff": "Reka urutan e-mel orientasi untuk pendaftar baharu. Tanya saya fungsi produk dan rupa kejayaan pertama, kemudian tulis setiap e-mel dan beritahu bila ia patut dihantar."
+    },
+    "saas-seo": {
+        "title": "Automasikan SEO saya",
+        "description": "Pembaikan yang berbaloi, disusun, bersama taklimat.",
+        "name": "Pembantu SEO",
+        "kickoff": "Audit SEO laman web saya. Senaraikan sepuluh pembaikan berimpak tertinggi mengikut usaha, kemudian deraf taklimat kandungan untuk halaman yang memerlukannya."
+    },
+    "saas-churn": {
+        "title": "Kesan akaun hampir hilang",
+        "description": "Siapa senyap, dan apa untuk dihantar kepada mereka.",
+        "name": "Pemantau churn",
+        "kickoff": "Bantu saya mengesan akaun yang hampir berhenti. Tanya saya di mana data penggunaan dan pengebilan, kemudian beritahu setiap minggu siapa yang senyap dan deraf mesej yang patut saya hantar."
+    },
+    "saas-support": {
+        "title": "Jawab tiket sokongan saya",
+        "description": "Balasan dideraf daripada dokumen, pepijat difailkan.",
+        "name": "Pembantu sokongan",
+        "kickoff": "Bantu saya dengan sokongan. Tanya saya di mana tiket tiba, kemudian deraf balasan daripada dokumen kami untuk setiap satu dan buka isu untuk pepijat sebenar."
+    },
+    "saas-errors": {
+        "title": "Susun ralat saya",
+        "description": "Ralat baharu dikumpulkan, dengan punca yang mungkin.",
+        "name": "Penyusun ralat",
+        "kickoff": "Setiap pagi, baca ralat baharu di Sentry, kumpulkan mengikut punca, dan beritahu saya di Slack yang mana berbaloi dibaiki hari ini."
+    },
+    "saas-metrics": {
+        "title": "Hantar metrik mingguan",
+        "description": "Pendaftaran, pengaktifan dan hasil, serta perubahan.",
+        "name": "Ringkasan metrik",
+        "kickoff": "Setiap Isnin, hantar angka yang penting: pendaftaran, pengaktifan, hasil dan churn, bersama perubahan sejak minggu lepas dan sebabnya."
+    },
+    "sales-prospect-research": {
+        "title": "Selidik prospek saya",
+        "description": "Taklimat tentang syarikat sebelum setiap panggilan.",
+        "name": "Penyelidikan prospek",
+        "kickoff": "Sebelum setiap panggilan, saya mahu taklimat tentang prospek. Tanya saya siapa untuk diselidik dahulu, kemudian berikan syarikat, orangnya, pengumuman terkini mereka, dan sudut yang patut saya buka."
+    },
+    "sales-follow-ups": {
+        "title": "Kejar susulan saya",
+        "description": "Siapa senyap, dan mesej untuk dihantar.",
+        "name": "Pembantu susulan",
+        "kickoff": "Bantu saya kekal di hadapan dengan susulan. Tanya saya di mana saluran jualan saya, kemudian beritahu setiap pagi siapa yang senyap, dan deraf susulan yang patut saya hantar kepada setiap seorang."
+    },
+    "sales-outreach": {
+        "title": "Tulis jangkauan sejuk",
+        "description": "E-mel pertama dan dua susulan, bagi setiap prospek.",
+        "name": "Penulis jangkauan",
+        "kickoff": "Saya mahu anda tulis e-mel jangkauan sejuk untuk saya. Tanya saya kepada siapa kami jual dan apa yang kami jual, kemudian tulis e-mel pertama dan dua susulan, disesuaikan bagi setiap prospek dan bukan templat."
+    },
+    "sales-crm-hygiene": {
+        "title": "Kemaskan CRM saya",
+        "description": "Medan kosong, peringkat lapuk dan pendua, setiap minggu.",
+        "name": "Pembantu CRM",
+        "kickoff": "Pastikan CRM saya terkini. Tanya saya CRM mana yang saya guna, kemudian cari rekod dengan medan kosong, peringkat lapuk atau pendua, dan berikan senarai mingguan perkara yang perlu dibaiki."
+    },
+    "sales-reply-sorter": {
+        "title": "Susun balasan kempen",
+        "description": "Prospek berminat ditandakan, jawapan dideraf.",
+        "name": "Penyusun balasan",
+        "kickoff": "Susun setiap balasan kepada kempen sejuk saya, deraf jawapan saya kepada yang berminat, dan maklumkan saya di Slack apabila prospek mahu berbincang."
+    },
+    "sales-lead-responder": {
+        "title": "Jawab prospek masuk saya",
+        "description": "Setiap borang dijawab dalam beberapa minit.",
+        "name": "Perespons prospek",
+        "kickoff": "Jawab setiap borang hubungan baharu dalam lima minit. Tanya saya di mana ia tiba, kemudian balas, nilai kelayakan prospek, dan siarkannya di Slack."
+    },
+    "sales-call-notes": {
+        "title": "Catat panggilan jualan",
+        "description": "Nota dan langkah seterusnya, ditulis ke CRM.",
+        "name": "Nota panggilan",
+        "kickoff": "Selepas setiap panggilan jualan, tulis nota dan langkah seterusnya, dan catatkannya pada urus niaga. Tanya saya di mana rakaman saya tiba dahulu."
+    },
+    "sales-pipeline": {
+        "title": "Semak saluran jualan saya",
+        "description": "Urus niaga berisiko dan tindakannya, setiap Isnin.",
+        "name": "Semakan saluran jualan",
+        "kickoff": "Setiap Isnin, semak saluran jualan saya dan beritahu urus niaga mana yang berisiko, yang tersekat, dan apa yang patut saya buat untuk setiap satu minggu ini."
+    },
+    "recruiting-screening": {
+        "title": "Saring pemohon saya",
+        "description": "Setiap permohonan dibaca, diringkas dan disusun.",
+        "name": "Penyaringan calon",
+        "kickoff": "Bantu saya menyaring pemohon. Tanya saya jawatan itu dan apa yang paling penting, kemudian semak setiap permohonan berdasarkannya, ringkaskan calon dalam lima baris, dan susun mereka untuk saya."
+    },
+    "recruiting-sourcing": {
+        "title": "Cari calon saya",
+        "description": "Profil yang sesuai, dan mesej pertama kepada setiap satu.",
+        "name": "Pembantu pencarian",
+        "kickoff": "Saya mahu anda cari calon untuk jawatan kosong. Tanya saya tentang jawatan, tahap kekananan dan pasaran, kemudian cari profil yang sesuai dan deraf mesej pertama kepada setiap seorang."
+    },
+    "recruiting-job-posts": {
+        "title": "Tulis iklan kerja saya",
+        "description": "Jawatan diterangkan mengikut cara anda bercakap.",
+        "name": "Penulis iklan kerja",
+        "kickoff": "Tulis iklan untuk jawatan yang saya buka. Tanya saya apa sebenarnya kerja itu dan apa yang kami tawarkan, kemudian tulis iklan mengikut cara kami bercakap, bukan cara laman kerja."
+    },
+    "recruiting-scheduling": {
+        "title": "Jadualkan temu duga",
+        "description": "Slot dicadangkan, jemputan dihantar, peringatan diurus.",
+        "name": "Penjadual temu duga",
+        "kickoff": "Uruskan penjadualan temu duga untuk saya. Tanya saya di mana kalendar dan calon saya, kemudian cadangkan slot, hantar jemputan, dan ingatkan saya sehari sebelum setiap temu duga."
+    },
+    "recruiting-updates": {
+        "title": "Maklumkan calon",
+        "description": "Tiada siapa dibiar menunggu jawapan.",
+        "name": "Kemas kini calon",
+        "kickoff": "Pastikan calon dimaklumkan. Tanya saya di mana saluran pengambilan saya, kemudian beritahu setiap minggu siapa yang menunggu jawapan dan deraf kemas kini untuk setiap seorang."
+    },
+    "recruiting-interview-prep": {
+        "title": "Sediakan temu duga saya",
+        "description": "Profil dan soalan, sebelum setiap satu.",
+        "name": "Persediaan temu duga",
+        "kickoff": "Sebelum setiap temu duga dalam kalendar saya, hantar taklimat tentang calon dan soalan yang patut saya tanya untuk jawatan ini."
+    },
+    "recruiting-references": {
+        "title": "Semak rujukan saya",
+        "description": "Perujuk dihubungi, jawapan diringkaskan.",
+        "name": "Penyemak rujukan",
+        "kickoff": "Uruskan semakan rujukan. Tanya saya calon dan perujuknya, kemudian tulis kepada setiap seorang, kejar jawapan, dan ringkaskan apa yang mereka katakan."
+    },
+    "recruiting-offers": {
+        "title": "Deraf tawaran saya",
+        "description": "Surat tawaran, sedia ditandatangani.",
+        "name": "Penulis tawaran",
+        "kickoff": "Deraf surat tawaran. Tanya saya jawatan, pakej dan tarikh mula, kemudian tulis surat daripada templat kami dan sediakannya untuk ditandatangani."
+    },
+    "real-estate-leads": {
+        "title": "Susuli prospek saya",
+        "description": "Setiap pertanyaan dijawab dan dinilai pada hari yang sama.",
+        "name": "Susulan prospek",
+        "kickoff": "Bantu saya menyusuli prospek baharu. Tanya saya di mana pertanyaan tiba, kemudian balas setiap satu dengan cepat, tanya soalan kelayakan, dan beritahu siapa yang berbaloi dihubungi hari ini."
+    },
+    "real-estate-listings": {
+        "title": "Tulis senarai hartanah",
+        "description": "Penerangan dan sorotan tanpa ayat klise.",
+        "name": "Penulis senarai",
+        "kickoff": "Saya mahu anda tulis senarai hartanah. Tanya saya butiran hartanah, kemudian tulis penerangan, sorotan dan versi ringkas untuk media sosial, tanpa ayat klise biasa."
+    },
+    "real-estate-market-watch": {
+        "title": "Pantau pasaran saya",
+        "description": "Senarai baharu, perubahan harga dan jualan, setiap minggu.",
+        "name": "Pemantau pasaran",
+        "kickoff": "Pantau pasaran saya. Tanya saya kawasan dan julat harga tempat saya bekerja, kemudian hantar nota mingguan tentang senarai baharu, perubahan harga dan apa yang terjual."
+    },
+    "real-estate-documents": {
+        "title": "Sediakan dokumen saya",
+        "description": "Dokumen diisi daripada urusan, dan yang belum ditandatangani.",
+        "name": "Pembantu dokumen",
+        "kickoff": "Bantu saya dengan dokumen setiap urusan. Tanya saya dokumen mana yang saya guna, kemudian sediakannya daripada butiran urusan, semak tiada yang tertinggal, dan jejaki yang belum ditandatangani."
+    },
+    "real-estate-viewings": {
+        "title": "Tempah lawatan saya",
+        "description": "Slot dicadangkan, disahkan dan diingatkan.",
+        "name": "Penjadual lawatan",
+        "kickoff": "Uruskan lawatan untuk saya. Tanya saya di mana kalendar saya, kemudian cadangkan slot kepada setiap pembeli, sahkannya, dan ingatkan semua orang sehari sebelumnya."
+    },
+    "real-estate-seller-updates": {
+        "title": "Lapor kepada penjual",
+        "description": "Kemas kini mingguan tentang lawatan dan maklum balas.",
+        "name": "Kemas kini penjual",
+        "kickoff": "Setiap Jumaat, tulis kemas kini kepada setiap penjual tentang hartanah mereka: lawatan, maklum balas dan cadangan saya seterusnya. Tanya saya di mana saya menjejakinya dahulu."
+    },
+    "real-estate-social": {
+        "title": "Siarkan senarai saya",
+        "description": "Setiap hartanah baharu dijadikan siaran.",
+        "name": "Siaran senarai",
+        "kickoff": "Apabila saya menambah senarai baharu, jadikannya siaran untuk akaun media sosial saya, dengan kapsyen untuk setiap platform."
+    },
+    "real-estate-nurture": {
+        "title": "Hubungi pelanggan lama",
+        "description": "Siapa dihubungi bulan ini, kenapa.",
+        "name": "Penjagaan pelanggan",
+        "kickoff": "Bantu saya kekal berhubung dengan pelanggan lama. Setiap bulan, beritahu siapa patut saya hubungi dan sebabnya, dan deraf mesejnya."
+    },
+    "legal-contract-review": {
+        "title": "Semak kontrak saya",
+        "description": "Klausa berisiko, jurang, dan apa untuk dirunding.",
+        "name": "Semakan kontrak",
+        "kickoff": "Semak kontrak untuk saya. Tanya saya apa yang perlu dilihat dahulu dan pendirian biasa kami, kemudian tandakan klausa berisiko, apa yang tiada, dan apa yang patut saya runding."
+    },
+    "legal-drafting": {
+        "title": "Deraf dokumen saya",
+        "description": "Deraf daripada templat anda, serta keputusan yang belum dibuat.",
+        "name": "Penggubalan dokumen",
+        "kickoff": "Saya mahu anda deraf dokumen undang-undang daripada templat kami. Tanya saya dokumen mana dan untuk kes mana, kemudian hasilkan deraf dan senaraikan setiap perkara yang masih perlukan keputusan saya."
+    },
+    "legal-summaries": {
+        "title": "Rumuskan fail kes saya",
+        "description": "Fakta, tarikh dan obligasi, dengan rujukan.",
+        "name": "Perumus kes",
+        "kickoff": "Ringkaskan dokumen panjang dan fail kes untuk saya. Tanya saya di mana ia disimpan, kemudian berikan fakta, tarikh, obligasi dan soalan yang belum terjawab, dengan rujukan kepada sumber."
+    },
+    "legal-deadlines": {
+        "title": "Jejaki tarikh akhir saya",
+        "description": "Senarai bertarikh, dan amaran sebelum apa-apa perlu disiapkan.",
+        "name": "Penjejak tarikh akhir",
+        "kickoff": "Jejaki tarikh akhir dan pembaharuan untuk saya. Tanya saya di mana kontrak dan kes disimpan, kemudian simpan senarai bertarikh dan beri amaran awal sebelum apa-apa tiba tarikhnya."
+    },
+    "legal-intake": {
+        "title": "Urus pelanggan baharu",
+        "description": "Pertanyaan baharu dinilai sebelum panggilan pertama.",
+        "name": "Pengambilan pelanggan",
+        "kickoff": "Uruskan pertanyaan pelanggan baharu. Tanya saya apa yang perlu saya tahu sebelum mengambil kes, kemudian kumpulkannya daripada setiap pertanyaan dan beritahu siapa yang berbaloi dihubungi."
+    },
+    "legal-signatures": {
+        "title": "Kejar tandatangan saya",
+        "description": "Apa yang belum ditandatangani, dan peringatannya.",
+        "name": "Penjejak tandatangan",
+        "kickoff": "Jejaki dokumen yang menunggu tandatangan. Setiap pagi, beritahu dokumen mana yang masih belum ditandatangani dan hantar peringatan untuk yang lewat."
+    },
+    "legal-research": {
+        "title": "Kaji isu undang-undang",
+        "description": "Apa kata sumber, dengan petikan.",
+        "name": "Penyelidikan undang-undang",
+        "kickoff": "Saya mahu anda selidik soalan undang-undang untuk saya. Tanya saya soalan dan bidang kuasa, kemudian kembali dengan apa kata sumber, dengan petikan yang boleh saya semak."
+    },
+    "legal-time-entries": {
+        "title": "Sediakan rekod masa saya",
+        "description": "Kerja minggu ini dijadikan item yang boleh dibilkan.",
+        "name": "Rekod masa",
+        "kickoff": "Setiap Jumaat, semak kalendar dan e-mel saya dan deraf rekod masa minggu itu, kes demi kes, untuk saya semak."
+    },
+    "creators-content-calendar": {
+        "title": "Rancang kandungan saya",
+        "description": "Sebulan siaran, setiap satu dengan pancing dan sudut.",
+        "name": "Kalendar kandungan",
+        "kickoff": "Bantu saya merancang kandungan. Tanya saya apa yang saya terbitkan dan untuk siapa, kemudian bina kalendar bulan depan dengan pancing dan sudut bagi setiap siaran."
+    },
+    "creators-repurpose": {
+        "title": "Guna semula siaran saya",
+        "description": "Satu karya ditulis semula untuk setiap platform anda.",
+        "name": "Pembantu guna semula",
+        "kickoff": "Saya mahu memanfaatkan lagi setiap karya yang saya terbitkan. Tanya saya satu yang terbaru, kemudian jadikannya siaran untuk setiap platform saya, ditulis semula untuk platform itu dan bukan disalin."
+    },
+    "creators-newsletter": {
+        "title": "Tulis surat berita saya",
+        "description": "Deraf dalam gaya anda, dan apa yang boleh dibuang.",
+        "name": "Penulis surat berita",
+        "kickoff": "Bantu saya menulis surat berita saya. Tanya saya apa yang patut diliputi keluaran ini dan gaya biasa saya, kemudian derafnya, dan beritahu apa yang boleh saya buang."
+    },
+    "creators-seo": {
+        "title": "Automasikan SEO saya",
+        "description": "Pembaikan yang berbaloi, disusun, bersama taklimat.",
+        "name": "Pembantu SEO",
+        "kickoff": "Audit SEO laman web saya. Senaraikan sepuluh pembaikan berimpak tertinggi mengikut usaha, kemudian deraf taklimat kandungan untuk halaman yang memerlukannya."
+    },
+    "creators-comments": {
+        "title": "Jawab komen saya",
+        "description": "Balasan dideraf, yang berbaloi ditandakan.",
+        "name": "Balasan komen",
+        "kickoff": "Bantu saya mengikuti komen. Setiap hari, baca komen baharu pada video saya, deraf balasan, dan beritahu yang mana patut saya jawab sendiri."
+    },
+    "creators-scheduler": {
+        "title": "Jadualkan siaran saya",
+        "description": "Seminggu disusun di setiap platform.",
+        "name": "Penjadual siaran",
+        "kickoff": "Setiap Isnin, ambil siaran yang saya sediakan dan jadualkannya di platform saya untuk minggu itu, pada waktu yang paling sesuai."
+    },
+    "creators-ideas": {
+        "title": "Cari idea seterusnya",
+        "description": "Apa yang khalayak anda tanya, setiap minggu.",
+        "name": "Peninjau idea",
+        "kickoff": "Setiap minggu, lihat apa yang orang dalam niche saya tanya dan bincangkan, dan berikan lima idea yang berbaloi disiarkan, dengan sudut bagi setiap satu."
+    },
+    "creators-analytics": {
+        "title": "Baca angka saya",
+        "description": "Apa yang berkesan minggu ini, dan apa untuk diulang.",
+        "name": "Laporan khalayak",
+        "kickoff": "Setiap Isnin, beritahu saya prestasi kandungan minggu lepas: apa yang berkembang, apa yang gagal, dan apa yang patut saya buat lebih banyak."
+    },
+    "productivity-inbox": {
+        "title": "Susun peti masuk saya",
+        "description": "Perkara perlukan anda hari ini, dengan balasan sudah dideraf.",
+        "name": "Penyusun peti masuk",
+        "kickoff": "Bantu saya uruskan peti masuk saya. Tanya saya akaun mana untuk dikerjakan, kemudian susun apa yang tiba, beritahu apa yang benar-benar perlukan saya hari ini, dan deraf balasan yang boleh saya hantar terus."
+    },
+    "productivity-meeting-notes": {
+        "title": "Mesyuarat jadi tugas",
+        "description": "Nota, serta siapa perlu buat apa dan bila.",
+        "name": "Nota mesyuarat",
+        "kickoff": "Jadikan mesyuarat saya nota dan tugas. Tanya saya di mana rakaman atau transkrip disimpan, kemudian ringkaskan setiap satu dan senaraikan siapa perlu buat apa dan bila."
+    },
+    "productivity-weekly-review": {
+        "title": "Sediakan semakan mingguan",
+        "description": "Apa yang bergerak dan tersekat, setiap Jumaat.",
+        "name": "Semakan mingguan",
+        "kickoff": "Sediakan semakan mingguan saya. Tanya saya di mana kerja saya dijejaki, kemudian beritahu setiap Jumaat apa yang bergerak, apa yang tersekat, dan apa yang saya janji buat tetapi tidak dibuat."
+    },
+    "productivity-research": {
+        "title": "Selidik untuk saya",
+        "description": "Taklimat yang boleh diambil tindakan, berserta sumber.",
+        "name": "Pembantu penyelidikan",
+        "kickoff": "Saya mahu anda selidik topik untuk saya. Tanya saya apa yang perlu dikaji dahulu, kemudian baca tentangnya dan kembali dengan taklimat yang boleh saya ambil tindakan, berserta sumbernya."
+    },
+    "productivity-daily-brief": {
+        "title": "Taklimat setiap pagi",
+        "description": "Hari anda: mesyuarat, e-mel dan yang perlu disiapkan.",
+        "name": "Taklimat harian",
+        "kickoff": "Setiap pagi, beritahu saya rupa hari saya: mesyuarat saya, e-mel yang perlukan saya, dan apa yang perlu disiapkan."
+    },
+    "productivity-follow-ups": {
+        "title": "Kejar yang saya tunggu",
+        "description": "Siapa belum jawab anda, dan peringatan untuk dihantar.",
+        "name": "Pengejar susulan",
+        "kickoff": "Jejaki perkara yang saya tunggu. Setiap pagi, beritahu saya siapa belum menjawab dan deraf peringatan untuk setiap seorang."
+    },
+    "productivity-weekly-report": {
+        "title": "Bina laporan mingguan",
+        "description": "Angka diambil dan ditulis, setiap Jumaat.",
+        "name": "Pembina laporan",
+        "kickoff": "Setiap Jumaat, ambil angka minggu itu daripada hamparan saya dan tulis laporan yang saya hantar kepada pasukan."
+    },
+    "productivity-docs": {
+        "title": "Kemas kini dokumen saya",
+        "description": "Halaman lapuk ditemui, kemas kini dideraf.",
+        "name": "Penjaga dokumen",
+        "kickoff": "Pastikan dokumen dalaman kami terkini. Setiap minggu, cari halaman yang sudah lapuk dan deraf kemas kini untuk setiap satu."
+    },
+    "support-help-center": {
+        "title": "Kemas kini pusat bantuan",
+        "description": "Soalan yang kerap berulang, dijadikan artikel.",
+        "name": "Penulis pusat bantuan",
+        "kickoff": "Bantu saya memastikan pusat bantuan saya terkini. Tanya saya di mana soalan sokongan tiba, kemudian beritahu setiap minggu soalan mana yang berulang dan deraf artikel yang menjawab setiap satu."
+    },
+    "support-escalations": {
+        "title": "Tandakan pelanggan kecewa",
+        "description": "Siapa kecewa hari ini, sebabnya, dan apa nak dikata.",
+        "name": "Pemantau eskalasi",
+        "kickoff": "Pantau peti masuk sokongan saya untuk pelanggan yang tidak puas hati. Setiap pagi, beritahu siapa yang kecewa dan sebabnya, dan deraf jawapan untuk setiap seorang."
+    },
+    "finance-cash-brief": {
+        "title": "Taklimat tunai mingguan",
+        "description": "Apa yang masuk, keluar, dan perlu dibayar.",
+        "name": "Taklimat tunai",
+        "kickoff": "Setiap Isnin, beritahu saya kedudukan tunai saya: apa yang masuk minggu lepas, apa yang keluar, dan pembayaran yang perlu dibuat dalam dua minggu akan datang."
+    },
+    "finance-expenses": {
+        "title": "Susun resit saya",
+        "description": "Setiap resit difailkan, bersama yang hilang.",
+        "name": "Penyusun resit",
+        "kickoff": "Bantu saya menyusun resit saya. Tanya saya di mana ia tiba, kemudian failkan setiap satu dalam hamparan saya dengan jumlah, tarikh dan kategori, dan beritahu yang mana hilang pada hujung bulan."
+    },
+    "finance-failed-payments": {
+        "title": "Pulihkan bayaran gagal",
+        "description": "Setiap caj gagal, dengan e-mel untuk memulihkannya.",
+        "name": "Pemulihan bayaran",
+        "kickoff": "Bantu saya memulihkan bayaran yang gagal. Setiap pagi, senaraikan caj yang gagal semalam dan deraf e-mel yang patut saya hantar kepada setiap pelanggan."
+    }
+}

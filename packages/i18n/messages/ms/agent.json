@@ -1,0 +1,1645 @@
+{
+    "untitledBox": "Box tanpa nama",
+    "agentCard": {
+        "destinations": {
+            "services": "Aplikasi",
+            "skills": "Kemahiran",
+            "memories": "Pengetahuan",
+            "scheduled": "Rutin",
+            "files": "Fail",
+            "data": "Pangkalan data",
+            "monitoring": "Aktiviti",
+            "settings": "Tetapan"
+        },
+        "delete": "Padam coworker ini",
+        "share": "Kongsi",
+        "close": "Tutup kad",
+        "nameField": "Nama coworker",
+        "rename": "Namakan semula {name}",
+        "customize": "Sesuaikan",
+        "customizeMe": "Sesuaikan saya!",
+        "customizeName": "Sesuaikan {name}",
+        "lookTitle": "Rupa {name}",
+        "lookDescription": "Warna, bahan dan mukanya",
+        "presets": {
+            "readOnly": "Baca sahaja",
+            "chatOnly": "Sembang sahaja"
+        }
+    },
+    "agentChatsList": {
+        "title": "Perbualan",
+        "newThread": "Perbualan baharu",
+        "close": "Tutup",
+        "places": {
+            "needsYou": "Perlukan anda",
+            "chats": "Sembang",
+            "fromCoworkers": "Daripada coworker",
+            "automations": "Automasi"
+        },
+        "search": "Cari perbualan",
+        "noMatch": "Tiada perbualan yang sepadan.",
+        "markAllRead": {
+            "title": "Tandakan semua sebagai dibaca?",
+            "description": "{count, plural, other {# perbualan}} akan keluar daripada senarai ini. Permintaan yang masih menunggu jawapan turut dikosongkan, tanpa dijawab.",
+            "confirm": "Tandakan semua dibaca"
+        },
+        "emptyNeeds": "Tiada apa yang menunggu anda.",
+        "emptyChats": "Belum ada sembang.",
+        "emptyThreads": "Belum ada perbualan.",
+        "running": "Sedang berjalan",
+        "notOpened": "Belum dibuka",
+        "startedBy": "Dimulakan oleh {name}",
+        "moreFor": "Lagi untuk {title}",
+        "loadOlderFailed": "Tidak dapat memuatkan perbualan lama. Cuba lagi",
+        "fromSlack": "Dimulakan di Slack",
+        "fromTelegram": "Dimulakan di Telegram",
+        "archive": "Arkibkan",
+        "stopAndArchive": "Hentikan dan arkibkan",
+        "archiveFor": "Arkibkan {title}",
+        "restore": "Pulihkan",
+        "delete": "Padam",
+        "archived": "Diarkibkan",
+        "toast": {
+            "archived": "Perbualan diarkibkan",
+            "restored": "Perbualan dipulihkan",
+            "deleted": "Perbualan dipadam",
+            "archivedMany": "{count, plural, other {# perbualan diarkibkan}}",
+            "deletedMany": "{count, plural, other {# perbualan dipadam}}",
+            "undo": "Buat asal",
+            "dismiss": "Ketepikan"
+        },
+        "deleteConfirm": {
+            "title": "Padam perbualan ini?",
+            "description": "Mesejnya hilang selama-lamanya. Arkibkan untuk menyimpannya.",
+            "confirm": "Padam"
+        },
+        "selection": {
+            "selectFor": "Pilih {title}",
+            "all": "Pilih semua",
+            "count": "{count, plural, =0 {Tiada yang dipilih} other {# dipilih}}",
+            "countRich": "{count, plural, other {<n>#</n> dipilih}}",
+            "clear": "Kosongkan pilihan",
+            "archive": "Arkibkan",
+            "delete": "Padam",
+            "olderThan": {
+                "7": "Lebih lama daripada 1 minggu",
+                "30": "Lebih lama daripada 1 bulan",
+                "90": "Lebih lama daripada 3 bulan",
+                "trigger": "Pilih lebih lama daripada"
+            },
+            "periods": {
+                "7": "1 minggu",
+                "30": "1 bulan",
+                "90": "3 bulan"
+            },
+            "deleteConfirm": {
+                "title": "Padam {count, plural, other {# perbualan}}?",
+                "description": "Mesejnya hilang selama-lamanya. Arkibkan untuk menyimpannya.",
+                "confirm": "Padam"
+            }
+        },
+        "folders": {
+            "title": "Folder",
+            "new": "Folder baharu",
+            "name": "Nama folder",
+            "rename": "Namakan semula",
+            "delete": "Padam folder",
+            "moreFor": "Lagi untuk {name}",
+            "moveTo": "Alih ke folder",
+            "takeOut": "Keluarkan dari folder",
+            "path": "Laluan folder",
+            "up": "Naik satu aras",
+            "empty": "Folder kosong"
+        }
+    },
+    "agentComputerThumbnail": {
+        "working": "Sedang bekerja pada komputernya",
+        "live": "Komputernya",
+        "computer": "Komputer",
+        "wentAway": "Skrin telah hilang"
+    },
+    "agentView": {
+        "closePanel": "Tutup panel",
+        "views": {
+            "apps": "Aplikasi",
+            "skills": "Kemahiran",
+            "knowledge": "Pengetahuan",
+            "files": "Fail",
+            "data": "Pangkalan data",
+            "routines": "Rutin",
+            "activity": "Aktiviti",
+            "settings": "Tetapan"
+        },
+        "tabs": {
+            "services": "Aplikasi",
+            "mcp": "MCP",
+            "skills": "Kemahiran",
+            "memories": "Pengetahuan",
+            "files": "Fail",
+            "published": "Diterbitkan",
+            "data": "Pangkalan data",
+            "scheduled": "Dijadualkan",
+            "triggers": "Pencetus",
+            "monitoring": "Pemantauan",
+            "logs": "Log",
+            "settings": "Umum",
+            "tools": "Keupayaan"
+        }
+    },
+    "openChatsTabs": {
+        "closeTab": "Tutup {title}",
+        "closeTabMenu": "Tutup tab",
+        "closeOtherTabs": "Tutup tab lain",
+        "newThread": "Perbualan baharu",
+        "general": "Umum"
+    },
+    "resumeChat": {
+        "continue": "<verb>Teruskan</verb> <name>{title}</name>",
+        "dismiss": "Ketepikan",
+        "untitled": "Perbualan baharu"
+    },
+    "sessionRename": {
+        "rename": "Namakan semula",
+        "label": "Nama perbualan",
+        "failed": "Gagal namakan semula. Cuba lagi.",
+        "copySessionId": "Salin ID sesi",
+        "sessionIdCopied": "ID sesi disalin",
+        "sessionIdCopyFailed": "Tidak dapat menyalin ID sesi",
+        "markUnread": "Tandakan belum dibaca",
+        "markUnreadFailed": "Tidak dapat menandakannya belum dibaca. Cuba lagi."
+    },
+    "threadBranch": {
+        "needs": "Perlukan anda",
+        "error": "Ralat",
+        "opener": {
+            "schedule": "Pelaksanaan berjadual · {name}",
+            "trigger": "Webhook · {name}",
+            "askedBy": "Diminta oleh {name}",
+            "askedByUnknown": "Diminta oleh coworker lain",
+            "started": "Memulakan perbualan"
+        }
+    },
+    "floating": {
+        "backToChat": "Kembali ke sembang"
+    },
+    "agentPanelServices": {
+        "uninstallFailed": "Gagal menyahpasang aplikasi",
+        "removeServerFailed": "Gagal mengalih keluar pelayan",
+        "loadServerFailed": "Tidak dapat memuatkan pelayan ini daripada enjin.",
+        "alternativeLoadFailed": "{name} tidak dapat dimuatkan.",
+        "signInHint": "Log masuk ke {host} supaya coworker boleh menggunakan alatnya.",
+        "searchPlaceholder": "Cari aplikasi…",
+        "addons": "Tambahan",
+        "installed": "Dipasang",
+        "library": "Pustaka",
+        "libraryHint": "Sambung aplikasi baharu.",
+        "vault": "Vault",
+        "noMatch": "Tiada padanan “{query}”",
+        "needsAuthHint": "Aplikasi ini memerlukan anda log masuk sebelum coworker boleh menggunakannya. Klik Sambung.",
+        "needsConfigHint": "Aplikasi ini memerlukan bukti kelayakan sebelum coworker boleh menggunakannya. Klik Konfigurasi untuk menyediakannya.",
+        "errorHint": "Aplikasi ini berhenti berfungsi. Bukanya untuk menyediakannya semula.",
+        "configure": "Konfigurasi",
+        "connect": "Sambung",
+        "account": "Akaun",
+        "reconnect": "Sambung semula",
+        "edit": "Edit",
+        "accounts": "{count, plural, other {# akaun}}",
+        "uninstallConfirm": "Nyahpasang {name}?",
+        "uninstallLabeledConfirm": "Nyahpasang {name} ({label})?",
+        "uninstallDescription": "Coworker akan kehilangan perkhidmatan ini dan alatnya. Sambungannya dibatalkan, jadi memasang semula bermakna perlu menyambung lagi.",
+        "uninstallAction": "Nyahpasang",
+        "requestHint": "Masih mencari? Kami boleh tambahkannya.",
+        "requestApp": "Minta aplikasi",
+        "vaultAdd": "Tambah",
+        "vaultShared": "Setiap coworker memperolehnya daripada Vault. Tukarnya di sana.",
+        "vaultReady": "Tersedia untuk coworker ini",
+        "vaultRemoveConfirm": "Alih keluar {name} daripada coworker ini?",
+        "vaultRemoveDescription": "Ia kekal dalam Vault, untuk coworker lain dan untuk kemudian.",
+        "vaultRemoveAction": "Alih keluar",
+        "vaultAttachFailed": "Tidak dapat menambah {name}"
+    },
+    "agentPanelMcp": {
+        "unreachableTitle": "Enjin tidak dapat dicapai",
+        "unreachableDescription": "Tidak dapat mencapai enjin untuk coworker ini.",
+        "new": "Baharu",
+        "emptyTitle": "Belum ada pelayan MCP",
+        "emptyDescription": "Pelayan MCP memberi coworker anda alat tambahan selain aplikasi terbina. Tambah satu untuk meluaskan kemampuannya.",
+        "appBadge": "Aplikasi",
+        "count": "{count, plural, other {# pelayan MCP}}",
+        "summaryOnComputer": "{command} · pada {computer}"
+    },
+    "mcpOAuthAuthorize": {
+        "discoveryFailed": "Penemuan gagal",
+        "authorizationFailed": "Kebenaran gagal",
+        "startFailed": "Gagal memulakan OAuth",
+        "discovering": "Mencari penyedia OAuth...",
+        "connected": "Disambungkan",
+        "retry": "Cuba lagi",
+        "waiting": "Menunggu kebenaran…",
+        "connect": "Sambung",
+        "askCoworker": "Tanya coworker",
+        "askNamed": "Tanya {name}",
+        "useBrowserPrompt": "{app} tidak membenarkan {brand} menyambung ke pelayan MCPnya. Buka {app} dalam pelayar anda, dan minta saya apabila anda perlu saya log masuk."
+    },
+    "mcpServerEditor": {
+        "invalidName": "Nama mestilah 1-64 aksara: huruf, digit, garis bawah atau tanda sempang.",
+        "storeCredentialsFailed": "Gagal menyimpan bukti kelayakan",
+        "saveFailed": "Gagal menyimpan",
+        "deleteFailed": "Gagal memadam",
+        "secretWarning": "Rahsia dikesan di sini. Ia dipindahkan ke enjin dan menjadi {token} apabila anda menyimpan.",
+        "titleReadOnly": "Pelayan MCP",
+        "titleEdit": "Edit pelayan MCP",
+        "titleNew": "Pelayan MCP baharu",
+        "providedByApp": "Pelayan MCP ini disediakan oleh aplikasi dan diurus secara automatik.",
+        "name": "Nama",
+        "nameHelper": "Alat digabungkan sebagai \"{prefix}_{tool}\".",
+        "namePrefixFallback": "nama",
+        "transport": "Pengangkutan",
+        "command": "Arahan",
+        "arguments": "Argumen",
+        "argumentsHelper": "Satu argumen setiap baris.",
+        "argumentsHelperEditable": "Satu argumen setiap baris. Klik {token} yang diserlahkan untuk menukar nilai di sebaliknya.",
+        "url": "URL",
+        "urlHelper": "Klik {token} yang diserlahkan untuk menukar nilai di sebaliknya.",
+        "environment": "Persekitaran",
+        "environmentHelper": "Satu KEY=value setiap baris. Nilai disimpan pada enjin.",
+        "environmentHelperEditable": "Satu KEY=value setiap baris. Nilai disimpan pada enjin; klik {token} yang diserlahkan untuk menukar nilai di sebaliknya.",
+        "headers": "Pengepala",
+        "headersHelper": "Satu Header=value setiap baris. Dihantar dengan setiap permintaan (guna untuk pengesahan).",
+        "headersHelperEditable": "Satu Header=value setiap baris. Dihantar dengan setiap permintaan (guna untuk pengesahan). Klik {token} yang diserlahkan untuk menukar nilai di sebaliknya.",
+        "deleteServer": "Padam pelayan",
+        "deleteConfirm": "Padam {name}?",
+        "deleteConfirmUnnamed": "Padam pelayan ini?",
+        "deleteDescription": "Coworker kehilangan semua alat yang didedahkan pelayan ini. Pemboleh ubah yang disimpannya turut dipadam.",
+        "saveChanges": "Simpan perubahan",
+        "createServer": "Cipta pelayan",
+        "nameProposed": "{source, select, address {Dicadangkan daripada alamat, namakan semula jika mahu} other {Dicadangkan daripada pakej, namakan semula jika mahu}}",
+        "transportGuessed": "Diteka daripada alamat",
+        "incomplete": "Berikan nama dan arahan atau alamat kepada setiap pelayan",
+        "duplicateName": "Dua pelayan bernama \"{name}\"",
+        "addServers": "Tambah {count} pelayan",
+        "runsOnHelper": "Bermula pada komputer itu selagi aplikasi {brand} berjalan di sana, jika tetapannya membenarkan program."
+    },
+    "mcpVariableToken": {
+        "editVariable": "Edit pemboleh ubah {name}",
+        "statusSaved": "Disimpan",
+        "statusEngine": "Ditetapkan pada enjin",
+        "statusUnset": "Belum ditetapkan",
+        "placeholderOverride": "Masukkan nilai untuk mengatasi",
+        "placeholderNew": "Masukkan nilai",
+        "helperSaved": "Disimpan pada enjin dan tidak dipaparkan lagi. Taip nilai baharu untuk menggantikannya.",
+        "helperEngine": "Disediakan oleh persekitaran enjin. Menyimpan nilai akan mengatasinya untuk coworker ini.",
+        "helperUnset": "Disimpan pada enjin, di luar capaian pelayar dan pangkalan data.",
+        "remove": "Alih keluar {name}",
+        "save": "Simpan",
+        "removeConfirm": "Alih keluar {name}?",
+        "removeDescription": "Nilai ini dipadam daripada enjin. Mana-mana pelayan yang menggunakan pemboleh ubah ini berhenti berfungsi sehingga anda menetapkannya semula.",
+        "removeAction": "Alih keluar"
+    },
+    "agentVariables": {
+        "title": "Pemboleh ubah",
+        "hint": "Kunci yang disimpan coworker ini pada mesinnya. Nilai tidak pernah dipaparkan.",
+        "usedBy": "Digunakan oleh {names}",
+        "unused": "Tidak digunakan",
+        "ownedByApp": "Ditetapkan oleh {app}. Tukarnya dari tab Aplikasi.",
+        "empty": "Belum ada yang disimpan. Kunci yang diminta coworker dalam sembang akan muncul di sini.",
+        "replaceLabel": "Ganti {name}",
+        "placeholder": "Tampal nilai baharu",
+        "replaceHelper": "Menulis ganti nilai pada mesin. Ia tidak pernah dipaparkan.",
+        "save": "Simpan",
+        "cancel": "Batal",
+        "removeLabel": "Padam {name}",
+        "removeConfirm": "Padam {name}?",
+        "removeDescription": "Nilai ini dipadam daripada mesin. Apa-apa yang menggunakannya berhenti berfungsi sehingga ditetapkan semula.",
+        "removeAction": "Padam"
+    },
+    "agentPanelTools": {
+        "unreachable": "Tidak dapat mencapai enjin untuk coworker ini.",
+        "updateFailed": "Gagal mengemas kini",
+        "lockedByKind": "Chief of Staff sentiasa mengekalkan yang ini.",
+        "soundNeedsChatgpt": "Tersedia dengan langganan ChatGPT",
+        "unavailableTitle": "Keupayaan tidak tersedia",
+        "intro": "Pilih keupayaan coworker ini. Digunakan pada pelaksanaan seterusnya.",
+        "about": "Perihal {capability}",
+        "includes": "Termasuk",
+        "selfImprovement": {
+            "allowToolInstall": {
+                "label": "Pasang alat & MCP",
+                "description": "Benarkan coworker memasang pakej npm dan mendaftarkan pelayan MCP."
+            },
+            "allowSoulEdit": {
+                "label": "Edit soul sendiri",
+                "description": "Benarkan coworker menulis semula identiti SOUL.md miliknya."
+            },
+            "autoMemory": {
+                "label": "Memori automatik",
+                "description": "Susun memori secara automatik selepas setiap giliran."
+            }
+        },
+        "capabilities": {
+            "filesystem": {
+                "label": "Baca & tulis fail",
+                "blurb": "Bekerja dengan fail dalam ruang kerjanya",
+                "help": "Membolehkan coworker membuka, mencipta dan mengedit fail dalam ruang kerjanya sendiri."
+            },
+            "shared": {
+                "label": "Fail dikongsi",
+                "blurb": "Bekerja dengan fail yang dikongsi semua coworker",
+                "help": "Membolehkan coworker membuka, mencipta dan mengedit fail dalam folder yang dikongsi semua coworker ruang kerja."
+            },
+            "shell": {
+                "label": "Jalankan arahan",
+                "blurb": "Laksanakan arahan pada mesinnya",
+                "help": "Membolehkan coworker menjalankan arahan terminal untuk memasang alat dan mengautomasikan tugas."
+            },
+            "web": {
+                "label": "Layari web",
+                "blurb": "Cari dan baca halaman web",
+                "help": "Membolehkan coworker mencari di internet dan membaca halaman web untuk mendapatkan maklumat."
+            },
+            "browser": {
+                "label": "Guna pelayar",
+                "blurb": "Buka tapak dalam pelayar sebenar",
+                "help": "Membolehkan coworker membuka halaman dalam pelayar Chromium sebenar, termasuk tapak yang memerlukan JavaScript atau log masuk, mengambil tangkapan skrin, dan menyerahkan pelayar kepada anda untuk log masuk atau captcha."
+            },
+            "memory": {
+                "label": "Ingat sesuatu",
+                "blurb": "Simpan dan ingat semula maklumat",
+                "help": "Membolehkan coworker menyimpan fakta merentas pelaksanaan dan mengingatnya kemudian."
+            },
+            "db": {
+                "label": "Akses data",
+                "blurb": "Tanya pangkalan datanya",
+                "help": "Membolehkan coworker membaca dan menulis data berstruktur dalam pangkalan datanya sendiri."
+            },
+            "brain": {
+                "label": "Guna Brain syarikat",
+                "blurb": "Baca apa yang disahkan syarikat",
+                "help": "Membolehkan coworker mencari dan membaca Brain, halaman tentang syarikat yang disahkan pasukan anda, serta mencadangkan perubahan yang anda semak sebelum apa-apa disimpan."
+            },
+            "sharedDb": {
+                "label": "Akses data kongsi",
+                "blurb": "Tanya pangkalan data kongsi",
+                "help": "Membolehkan coworker membaca dan menulis pangkalan data yang dikongsi semua coworker ruang kerja."
+            },
+            "skills": {
+                "label": "Guna kemahiran",
+                "blurb": "Jalankan kemahiran yang dipasang",
+                "help": "Membolehkan coworker menggunakan kemahiran yang anda pasang untuk tugas khusus."
+            },
+            "self": {
+                "label": "Perbaiki diri",
+                "blurb": "Laraskan persediaannya sendiri",
+                "help": "Membolehkan coworker memperhalus arahan dan konfigurasinya sendiri dari semasa ke semasa."
+            },
+            "schedule": {
+                "label": "Jadualkan tugas",
+                "blurb": "Rancang kerja untuk kemudian",
+                "help": "Membolehkan coworker menjadualkan tugas supaya berjalan secara automatik pada masa yang dipilih."
+            },
+            "trigger": {
+                "label": "Balas webhook",
+                "blurb": "Jalan apabila dipanggil aplikasi",
+                "help": "Membolehkan coworker mendedahkan URL awam yang memulakan pelaksanaan apabila perkhidmatan luar memanggilnya."
+            },
+            "callAgent": {
+                "label": "Bekerja dengan coworker lain",
+                "blurb": "Wakilkan kepada rakan pasukan",
+                "help": "Membolehkan coworker menyerahkan kerja kepada coworker lain dalam ruang kerja."
+            },
+            "team": {
+                "label": "Lihat coworker lain",
+                "blurb": "Baca rutin dan pelaksanaan mereka",
+                "help": "Membolehkan coworker menyemak coworker lain dalam ruang kerja: status, tugas berjadual, pencetus dan pelaksanaan terkini, bersama alat yang dipanggil setiap pelaksanaan apabila perlu memahami kegagalan. Ia tidak boleh mengubah apa-apa. Sesuatu pelaksanaan boleh mengandungi data daripada aplikasi yang disambungkan coworker lain."
+            },
+            "createAgent": {
+                "label": "Cipta coworker lain",
+                "blurb": "Tambah coworker ke Box",
+                "help": "Membolehkan coworker mencipta coworker baharu dalam mana-mana Box di ruang kerja, dengan nama, peranan dan arahan. Mereka mendapat keupayaan yang dimiliki coworker ini, kecuali yang ini. Melainkan anda yang memintanya, ia meminta kelulusan anda dahulu. Dimatikan secara lalai."
+            },
+            "aiProviders": {
+                "label": "Lihat penyedia AInya",
+                "blurb": "Model yang diguna, kredit dan kuota",
+                "help": "Membolehkan coworker menyemak penyedia AI dan model yang digunakannya, penyedia lain yang disambungkan ke ruang kerja, serta baki setiap satu: kredit {brand} dan had langganan Claude, Codex atau OpenCode. Ia tidak boleh mengubah apa-apa."
+            },
+            "askUser": {
+                "label": "Tanya anda soalan",
+                "blurb": "Jeda untuk tanya dengan pilihan",
+                "help": "Membolehkan coworker berhenti dan bertanya anda soalan dengan pilihan jawapan sebelum meneruskan."
+            },
+            "requestApproval": {
+                "label": "Minta kelulusan",
+                "blurb": "Berhenti menunggu persetujuan anda",
+                "help": "Membolehkan coworker berhenti dan meminta anda meluluskan atau menolak tindakan sebelum ia dijalankan."
+            },
+            "cards": {
+                "label": "Papar kad dalam sembang",
+                "blurb": "Pratonton jadual atau fail dalam baris",
+                "help": "Membolehkan coworker meletakkan kad pratonton dalam perbualan: baris pertama salah satu jadualnya, atau fail daripada ruang kerjanya, yang boleh anda buka dengan satu klik."
+            },
+            "quickReplies": {
+                "label": "Cadangkan balasan",
+                "blurb": "Tawarkan jawapan satu klik",
+                "help": "Membolehkan coworker menamatkan mesej dengan sehingga tiga balasan pendek yang boleh anda hantar dengan satu klik, seperti \"Cari 100 lagi\"."
+            },
+            "computer": {
+                "label": "Guna komputernya",
+                "blurb": "Lihat dan kawal skrinnya sendiri",
+                "help": "Membolehkan coworker melihat desktopnya sendiri serta mengklik, menaip dan menatal dalam pelayar, fail dan terminalnya, untuk kerja yang perlu dibuat secara manual dalam aplikasi atau tapak. Anda boleh menontonnya secara langsung, dan ia berhenti seketika semasa anda mengawal skrin itu sendiri."
+            },
+            "remoteComputers": {
+                "label": "Guna komputer yang dipautkan",
+                "blurb": "Bekerja pada PC yang dipautkan orang",
+                "help": "Membolehkan coworker menjalankan arahan, membaca dan menulis fail serta memulakan tugas panjang pada komputer yang dipautkan orang ke ruang kerja daripada aplikasi desktop {brand}, dinamakan dengan #. Setiap arahan dan setiap folder di luar yang dibenarkan menunggu persetujuan orang dalam sembang, melainkan pemilik komputer menyatakan sebaliknya."
+            },
+            "sound": {
+                "label": "Bunyi",
+                "blurb": "Muzik, kesan bunyi dan suara",
+                "help": "Membolehkan coworker membuat kesan bunyi, suasana, muzik instrumental dan suara dengan OpenAI Sound, disimpan dalam failnya dan dimainkan dalam sembang. Pelan ChatGPT berbayar sahaja, setiap penjanaan dikira dalam pelan, dan tiada lagu atau nyanyian."
+            },
+            "paidData": {
+                "label": "Prospek, data & media",
+                "blurb": "Dibayar daripada kredit {brand} anda",
+                "help": "Membolehkan coworker mencari prospek, e-mel kerja dan nombor telefon mereka serta data syarikat, menyemak volum carian, idea kata kunci dan pautan balik, membaca hasil Google dan perniagaan tempatan, serta membaca profil dan siaran awam di LinkedIn, TikTok, Instagram, X, YouTube, Facebook dan Reddit, tanpa langganan Apollo, Semrush atau pengikisan. Ia juga membuat video, trek muzik dan imej atas permintaan, tanpa akaun Pika atau fal.ai. Setiap panggilan dibayar daripada kredit {brand} anda, dan coworker meminta anda meluluskan anggaran kos dahulu."
+            },
+            "requestSecret": {
+                "label": "Minta bukti kelayakan",
+                "blurb": "Jeda untuk kunci, diisi selamat",
+                "help": "Membolehkan coworker berhenti dan meminta kunci API atau token daripada anda dalam borang bertopeng. Nilainya disimpan sebagai pemboleh ubah coworker dan tidak pernah masuk ke dalam perbualan."
+            },
+            "aiProvidersNoCredits": {
+                "blurb": "Model yang diguna dan kuota",
+                "help": "Membolehkan coworker menyemak penyedia AI dan model yang digunakannya, penyedia lain yang disambungkan ke ruang kerja, serta baki langganan Claude, Codex atau OpenCode. Ia tidak boleh mengubah apa-apa."
+            }
+        },
+        "paidDataAlwaysAllow": {
+            "label": "Belanja tanpa bertanya",
+            "description": "Langkau kelulusan kos, supaya pelaksanaan berjadual dan tugas yang diwakilkan boleh menggunakan data berbayar semasa anda tiada."
+        },
+        "skillWriting": {
+            "label": "Cipta dan edit kemahiran"
+        },
+        "keepConsentBanners": {
+            "label": "Kekalkan sepanduk kuki",
+            "description": "Biarkan sepanduk persetujuan pada halaman dan jangan terima apa-apa, untuk melihat tapak seperti pelawat kali pertama."
+        },
+        "freshSession": {
+            "label": "Mula setiap lawatan tanpa kuki",
+            "description": "Buka setiap halaman tanpa kuki dan log masuk yang disimpan pelayar, yang kekal seperti sedia ada."
+        },
+        "allowedSites": {
+            "title": "Tapak dibenarkan",
+            "subdomains": "Subdomain disertakan. Tekan Enter untuk menambah.",
+            "inputLabel": "Tapak untuk dibenarkan",
+            "placeholderEnter": "Tambah tapak, cth. yorby.ai",
+            "remove": "Alih keluar {site}",
+            "modeAny": "Mana-mana tapak",
+            "modeOnly": "Tapak ini sahaja",
+            "invalid": "Masukkan tapak seperti yorby.ai."
+        },
+        "presets": {
+            "label": "Praset",
+            "full": {
+                "label": "Akses penuh",
+                "description": "Semua keupayaan hidup: ia membaca, menulis, menjalankan dan bertindak untuk anda."
+            },
+            "readOnly": {
+                "label": "Baca sahaja",
+                "description": "Membaca fail, web dan aplikasinya. Tidak menulis, menghantar atau menjalankan apa-apa.",
+                "needsUpdate": "Mesin ruang kerja anda boleh menawarkan ini dengan kemas kini seterusnya.",
+                "notForKind": "Chief of Staff mengekalkan alatnya: ia mengurus ruang kerja untuk anda."
+            },
+            "chatOnly": {
+                "label": "Sembang sahaja",
+                "description": "Menjawab dalam perbualan dengan memori dan kemahirannya. Tiada fail, web atau arahan."
+            },
+            "custom": {
+                "label": "Tersuai",
+                "description": "Keupayaan ditetapkan satu demi satu di bawah."
+            },
+            "readsOnly": "Baca sahaja"
+        },
+        "approver": {
+            "label": "Diluluskan oleh",
+            "inChat": "Orang dalam sembang",
+            "owner": "Pemilik"
+        }
+    },
+    "agentPanelTriggers": {
+        "emptyTitle": "Belum ada pencetus",
+        "emptyDescription": "Pencetus memberi coworker anda URL awam. Setiap kali perkhidmatan lain memanggilnya, coworker berjalan dengan payload yang diterima.",
+        "summary": "{methods} · {count, plural, other {# panggilan}}",
+        "paused": "dijeda",
+        "neverCalled": "Belum pernah dipanggil"
+    },
+    "triggerEditor": {
+        "saveFailed": "Gagal menyimpan",
+        "rotateFailed": "Gagal memutar rahsia",
+        "deleteFailed": "Gagal memadam",
+        "titleEdit": "Edit pencetus",
+        "titleReadOnly": "Pencetus",
+        "titleNew": "Pencetus baharu",
+        "history": "Sejarah",
+        "name": "Nama",
+        "nameLockedHelper": "Nama tidak boleh ditukar (ia menetapkan URL).",
+        "nameHelper": "URL diambil daripada nama ini.",
+        "namePlaceholder": "Push GitHub",
+        "description": "Penerangan",
+        "descriptionPlaceholder": "Dicetuskan apabila commit masuk ke main",
+        "methods": "Kaedah diterima",
+        "methodsGetHelper": "GET untuk perkhidmatan yang hanya boleh memanggil URL biasa. Pratonton pautan dan lawatan pelayar diabaikan.",
+        "methodsHelper": "Kebanyakannya guna POST.",
+        "modelHelper": "Model yang digunakan pencetus ini apabila ia dicetuskan. Memerlukan kunci API penyedia.",
+        "enabled": "Dihidupkan",
+        "prompt": "Prompt pencetus",
+        "promptDialogTitle": "Edit prompt pencetus",
+        "promptHelper": "Apa yang dijalankan coworker apabila URL dipanggil. Payload pemanggil dilampirkan di bawahnya.",
+        "promptPlaceholder": "Commit baru sahaja masuk. Semak perbezaan dalam payload dan siarkan ringkasan ke Slack.",
+        "delete": "Padam pencetus",
+        "deleteConfirm": "Padam {name}?",
+        "deleteConfirmUnnamed": "Padam pencetus ini?",
+        "deleteDescription": "URL webhooknya berhenti bertindak balas serta-merta. Apa-apa yang masih memanggilnya akan mula gagal.",
+        "saveChanges": "Simpan perubahan",
+        "create": "Cipta pencetus",
+        "verification": "Sahkan penghantar",
+        "verificationNone": "URL sahaja",
+        "verificationHmac": "Tandatangan (HMAC-SHA256)",
+        "verificationBodyToken": "Token dalam badan",
+        "verificationNoneHelper": "Sesiapa yang memegang URL boleh memulakan pelaksanaan.",
+        "verificationHmacHelper": "Penghantar menandatangani badan mentah dengan rahsia kongsi. Panggilan dengan tandatangan salah atau tiada ditolak.",
+        "verificationBodyTokenHelper": "Penghantar meletakkan token kongsi dalam badan. Ia disemak, kemudian dibuang sebelum coworker melihat payload.",
+        "verificationJwt": "Token bertandatangan (JWT)",
+        "verificationJwtHelper": "Penghantar menandatangani token jangka pendek dengan kunci peribadinya (RS256 atau ES256). Ia mesti tamat tempoh dalam sejam dan membawa jti, dan setiap token berfungsi sekali.",
+        "publicKey": "Kunci awam daripada Vault",
+        "publicKeyHelper": "Pemboleh ubah yang menyimpan kunci awam penghantar pada satu baris: PEM dengan \\n untuk pemisah barisnya, base64nya, JWK atau JWKS.",
+        "jwtHeader": "Pengepala token",
+        "jwtHeaderHelper": "Pengepala yang membawa token. \"Bearer \" di hadapannya tidak mengapa.",
+        "jwtIssuer": "Pengeluar",
+        "jwtIssuerHelper": "Jika ditetapkan, iss token mesti sepadan.",
+        "jwtAudience": "Khalayak",
+        "jwtAudienceHelper": "Jika ditetapkan, aud token mesti mengandunginya.",
+        "trusted": "Percayai panggilan disahkan",
+        "trustedHelper": "Panggilan yang lulus semakan memulakan pelaksanaan tanpa ditapis untuk arahan yang disisipkan. Apa yang dibaca coworker melalui alatnya tetap ditapis.",
+        "secret": "Rahsia daripada Vault",
+        "secretPlaceholder": "Pilih pemboleh ubah",
+        "secretHelper": "Hanya pemboleh ubah yang dipasang pada coworker ini disenaraikan.",
+        "secretNone": "Pasang rahsia daripada Vault pada coworker ini dahulu.",
+        "secretDetached": "{name} tidak lagi dipasang pada coworker ini, jadi setiap panggilan ditolak.",
+        "signatureHeader": "Pengepala tandatangan",
+        "signatureHeaderPlaceholder": "X-Signature",
+        "signaturePrefix": "Awalan tandatangan",
+        "signaturePrefixHelper": "Teks sebelum tandatangan, seperti sha256=. Tandatangan hex dan base64 kedua-duanya berfungsi.",
+        "tokenField": "Medan token",
+        "tokenFieldHelper": "Medan dalam badan JSON atau borang yang membawa token.",
+        "deliveryHeader": "Pengepala ID penghantaran",
+        "deliveryHeaderPlaceholder": "X-Delivery-Id",
+        "deliveryHeaderHelper": "Dua penghantaran, satu pelaksanaan sahaja.",
+        "headerInvalid": "Huruf, digit, sempang dan garis bawah sahaja.",
+        "conversationKey": "Kunci perbualan",
+        "conversationKeyHelper": "Panggilan dengan kunci yang sama meneruskan satu perbualan.",
+        "conversationKeyInvalid": "Baca sekurang-kurangnya satu '{field}' daripada payload.",
+        "conversationKeyNeedsUpdate": "Enjin coworker ini terlalu lama untuk menyimpan kunci perbualan. Kemas kininya, kemudian simpan semula.",
+        "verificationNeedsUpdate": "Enjin coworker ini terlalu lama untuk mengesahkan panggilan. Kemas kininya, kemudian simpan semula.",
+        "verificationUnreadableTitle": "Semua panggilan ditolak",
+        "verificationUnreadable": "Pengesahan pencetus ini tidak dapat dibaca, jadi tiada panggilan memulakan pelaksanaan. Pilih mod di bawah dan simpan untuk menggantikannya."
+    },
+    "triggerUrlField": {
+        "label": "URL webhook",
+        "noSecretHelper": "Memutar mengeluarkan rahsia baharu dan URL yang berkaitan.",
+        "noSecret": "Pencetus ini belum ada rahsia, jadi tiada URL.",
+        "getUrl": "Dapatkan URL",
+        "helper": "Sesiapa yang memegang URL ini boleh memulakan pelaksanaan. Anggapnya sebagai rahsia. Menyalin, mempratontonnya dalam sembang atau membukanya dalam pelayar tidak memulakan apa-apa.",
+        "verifiedHelper": "Hanya panggilan yang lulus semakan di bawah memulakan pelaksanaan. Menyalin, mempratontonnya dalam sembang atau membukanya dalam pelayar tidak memulakan apa-apa.",
+        "copy": "Salin URL webhook",
+        "rotateConfirm": "Putar rahsia webhook?",
+        "rotateDescription": "URL semasa berhenti berfungsi serta-merta. Anda perlu menampal yang baharu di mana sahaja pencetus ini dipanggil.",
+        "rotateAction": "Putar",
+        "rotate": "Putar rahsia"
+    },
+    "agentPanelScheduled": {
+        "new": "Baharu",
+        "emptyTitle": "Belum ada tugas berjadual",
+        "emptyDescription": "Minta coworker anda melakukan sesuatu mengikut jadual (laporan harian, ringkasan mingguan) dan tugas berulang akan dipaparkan di sini.",
+        "paused": "dijeda",
+        "noExecutions": "Belum ada pelaksanaan",
+        "picker": {
+            "when": "Bila",
+            "notSet": "Belum ditetapkan",
+            "describe": "Terangkan jadual",
+            "describePlaceholder": "setiap hari bekerja jam 8 pagi",
+            "update": "Kemas kini jadual",
+            "once": "Sekali",
+            "repeats": "Berulang",
+            "date": "Tarikh",
+            "time": "Masa",
+            "minute": "Minit",
+            "dayOfMonth": "Hari dalam bulan",
+            "repeat": {
+                "hourly": "Setiap jam",
+                "daily": "Setiap hari",
+                "weekly": "{count, plural, =1 {Setiap minggu} other {Setiap # minggu}}",
+                "monthly": "Setiap bulan",
+                "custom": "Tersuai"
+            },
+            "nextRun": "Seterusnya <strong>{date}</strong>",
+            "past": "Masa ini sudah berlalu"
+        },
+        "editor": {
+            "saveFailed": "Gagal menyimpan",
+            "runFailed": "Gagal menjalankan tugas",
+            "deleteFailed": "Gagal memadam",
+            "titleEdit": "Edit tugas",
+            "titleReadOnly": "Tugas",
+            "titleNew": "Tugas baharu",
+            "history": "Sejarah",
+            "name": "Nama",
+            "nameLockedHelper": "Nama tidak boleh ditukar (ia menetapkan slug).",
+            "namePlaceholder": "Ringkasan harian",
+            "description": "Penerangan",
+            "descriptionPlaceholder": "Ringkasan pagi",
+            "timezone": "Zon waktu",
+            "modelHelper": "Model yang digunakan tugas ini apabila ia dicetuskan. Memerlukan kunci API penyedia.",
+            "enabled": "Dihidupkan",
+            "prompt": "Prompt tugas",
+            "promptDialogTitle": "Edit prompt tugas",
+            "promptHelper": "Prompt yang dijalankan coworker apabila tugas dicetuskan (sesi baharu setiap kali).",
+            "promptPlaceholder": "Ringkaskan nota semalam dan e-melkan ringkasannya kepada saya.",
+            "setupPendingContinue": "Jalankan ujian dibuka selepas persediaan selesai. <link>Teruskan persediaan</link>",
+            "setupPendingStart": "Jalankan ujian dibuka selepas persediaan selesai. Mulakannya dari sembang dahulu.",
+            "delete": "Padam tugas",
+            "deleteConfirm": "Padam {name}?",
+            "deleteConfirmUnnamed": "Padam tugas ini?",
+            "deleteDescription": "Tugas ini berhenti dicetuskan dan jadualnya dialih keluar. Pelaksanaan yang sudah dihasilkan dikekalkan.",
+            "testRun": "Jalankan ujian",
+            "saveChanges": "Simpan perubahan",
+            "create": "Cipta tugas"
+        },
+        "count": "{count, plural, other {# tugas berjadual}}",
+        "script": {
+            "runInstead": "Jalankan arahan, tanpa model",
+            "instructionInstead": "Tulis arahan untuk AI pula",
+            "onlineOnly": "Berjalan hanya semasa komputer ini dalam talian.",
+            "command": "Arahan",
+            "folder": "Folder",
+            "stopAfter": "Henti selepas",
+            "timeoutMinutes": "{minutes} min",
+            "timeoutHours": "{hours, plural, other {# jam}}",
+            "notifyFailures": "Maklumkan hanya apabila gagal",
+            "notifyHelper": "Setiap pelaksanaan menyimpan output dan kod keluarnya.",
+            "runNow": "Jalankan sekarang",
+            "neverRan": "Belum pernah berjalan",
+            "rowSucceeded": "Keluar 0 dalam {duration} · {time}",
+            "rowFailed": "Gagal, keluar {code} · {time}",
+            "rowFailedNoCode": "Gagal · {time}",
+            "cardSucceeded": "Berjaya",
+            "cardFailed": "Gagal, kod keluar {code}",
+            "cardFailedNoCode": "Gagal",
+            "running": "Sedang berjalan",
+            "exitCode": "keluar {code}",
+            "noExitCode": "tiada kod keluar",
+            "noOutput": "Tiada apa yang dicetak."
+        }
+    },
+    "taskNotifyField": {
+        "label": "Maklumkan saya",
+        "muted": "Coworker ini disenyapkan"
+    },
+    "taskOutcomeFooter": {
+        "lastRun": "kali akhir {time} lalu",
+        "neverRan": "Belum pernah berjalan",
+        "failed": "Gagal",
+        "done": "Selesai"
+    },
+    "modelsShared": {
+        "boxManageReason": "Hanya pentadbir atau pengurus Box ini boleh menukar ini",
+        "creditPaused": "Kredit {brand} dijeda",
+        "creditNotIncluded": "Pelan anda tiada kredit {brand}",
+        "requestQuota": "Minta kuota"
+    },
+    "modelSelector": {
+        "setUp": "Sediakan model",
+        "defaultLabel": "Lalai · {model}",
+        "select": "Pilih model",
+        "loading": "Memuatkan",
+        "empty": "Tiada model tersedia",
+        "workspaceDefault": "Lalai ruang kerja",
+        "smartRouting": "Penghalaan pintar",
+        "smartRoutingLead": "Hantar setiap sembang ke model yang sesuai",
+        "smartRoutingFallback": "Beralih ke {model} pada {connection}",
+        "smartRoutingFallbackModel": "Beralih ke {model}",
+        "smartRoutingNoRoute": "Tambah laluan dalam penyedia AI dahulu",
+        "pinned": "Disemat",
+        "pin": "Semat {model}",
+        "unpin": "Nyahsemat {model}",
+        "refused": "{model} · {reason}. Pilih model lain di bawah.",
+        "refusedLocked": "{model} · {reason}. Hanya pentadbir atau pengurus Box ini boleh memilih model lain.",
+        "pillWithEffort": "{model} · {effort}",
+        "reasoning": "Penaakulan",
+        "reasoningOf": "Penaakulan {model}",
+        "effortDefault": "Lalai",
+        "effortLow": "Rendah",
+        "effortMedium": "Sederhana",
+        "effortHigh": "Tinggi",
+        "effortXhigh": "Sangat tinggi",
+        "effortMax": "Max",
+        "effortUltra": "Ultra",
+        "effortDefaultHint": "Pilihan penyedia",
+        "effortLowHint": "Jawapan pantas",
+        "effortMediumHint": "Seimbang",
+        "effortHighHint": "Berfikir lebih lama",
+        "defaultFor": "Lalai untuk {name}",
+        "effortXhighHint": "Berfikir jauh lebih lama",
+        "effortMaxHint": "Pemikiran paling mendalam",
+        "effortUltraHint": "Paling lama, paling mahal"
+    },
+    "modelPickerProviders": {
+        "pitch": {
+            "claude": {
+                "plan": "Claude Pro atau Max",
+                "hint": "Log masuk dengan akaun Claude anda",
+                "nudge": "Ada Claude Pro atau Max?"
+            },
+            "codex": {
+                "plan": "ChatGPT Plus atau Pro",
+                "hint": "Log masuk dengan akaun ChatGPT anda",
+                "nudge": "Ada ChatGPT Plus atau Pro?"
+            },
+            "grok": {
+                "plan": "SuperGrok",
+                "hint": "Log masuk dengan akaun xAI anda",
+                "nudge": "Ada SuperGrok?"
+            },
+            "antigravity": {
+                "plan": "Google AI Pro atau Ultra",
+                "hint": "Log masuk dengan akaun Google anda",
+                "nudge": "Ada Google AI Pro?"
+            },
+            "microsoft": {
+                "plan": "Microsoft 365 Copilot",
+                "hint": "Log masuk dengan akaun kerja anda",
+                "nudge": "Ada Microsoft 365 Copilot?"
+            },
+            "kimi": {
+                "plan": "Kimi Code",
+                "hint": "Log masuk dengan akaun Kimi anda",
+                "nudge": "Ada Kimi Code?"
+            }
+        },
+        "hints": {
+            "claude": "Pro atau Max",
+            "codex": "Plus atau Pro",
+            "anthropic": "Model Claude",
+            "openai": "Model GPT",
+            "google": "Model Gemini",
+            "openrouter": "Semua model",
+            "grok": "SuperGrok",
+            "antigravity": "Pro atau Ultra",
+            "azure": "Bajet syarikat anda",
+            "microsoft": "Business atau Enterprise",
+            "kimi": "Kimi Code"
+        },
+        "pitchHeading": "Guna pelan yang sudah anda bayar",
+        "connect": "Sambung",
+        "addProvider": "Tambah penyedia",
+        "sections": {
+            "subscription": "Langganan",
+            "api": "Kunci API"
+        },
+        "connected": "Disambungkan",
+        "manage": "Urus sambungan"
+    },
+    "coworkerRoutes": {
+        "followsReason": "Sesuaikan untuk menukar laluan coworker ini",
+        "customize": "Sesuaikan",
+        "reset": "Guna laluan ruang kerja",
+        "editWorkspace": "Edit laluan ruang kerja",
+        "full": "Sehingga {max} laluan",
+        "resetToBox": "Guna laluan {box}",
+        "editBox": "Edit laluan {box}"
+    },
+    "runModelField": {
+        "label": "Model",
+        "placeholder": "Pilih model",
+        "coworkerDefault": "Lalai coworker",
+        "coworkerDefaultWithModel": "Lalai coworker · {model}",
+        "current": "Semasa",
+        "smartRouting": "Penghalaan pintar",
+        "smartRoutingHint": "Memilih laluan semasa anda simpan",
+        "smartRoutingRoute": "Penghalaan pintar → {route} ({model})",
+        "smartRoutingOther": "Penghalaan pintar → Selainnya ({model})",
+        "smartRoutingNoRoute": "Tambah laluan dalam penyedia AI dahulu"
+    },
+    "planLimitHint": {
+        "windows": {
+            "session": "Sesi",
+            "fiveHour": "5 jam",
+            "weekly": "Mingguan",
+            "monthly": "Bulanan",
+            "modelWeekly": "{label} mingguan",
+            "modelWeeklyUnnamed": "Mingguan model"
+        },
+        "windowUsed": "{name}: {percent} digunakan",
+        "windowResets": "{name}: {percent} guna, set semula {when}",
+        "paused": "Dijeda",
+        "notIncluded": "Tidak termasuk",
+        "credit": {
+            "usedUpOn": "Kredit bulanan habis, kembali pada {date}",
+            "usedUpNextMonth": "Kredit bulanan habis, kembali bulan depan",
+            "usageOn": "Kredit bulanan: {percent}% digunakan, ditetapkan semula pada {date}",
+            "usageNextMonth": "Kredit bulanan: {percent}% digunakan, ditetapkan semula bulan depan"
+        }
+    },
+    "skillEditor": {
+        "titleView": "Kemahiran",
+        "titleEdit": "Edit kemahiran",
+        "titleNew": "Kemahiran baharu",
+        "download": "Muat turun kemahiran",
+        "connectorManaged": "Kemahiran ini disediakan oleh aplikasi dan diurus secara automatik.",
+        "name": "Nama",
+        "nameLocked": "Nama tidak boleh ditukar (ia menetapkan slug).",
+        "namePlaceholder": "Penyelidikan Web",
+        "description": "Penerangan",
+        "descriptionPlaceholder": "Cara menyelidik sesuatu topik",
+        "procedure": "Prosedur",
+        "procedureDialogTitle": "Edit prosedur",
+        "procedurePlaceholder": "1. Kenal pasti sumber\n2. Ambil\n3. Ringkaskan",
+        "delete": "Padam kemahiran",
+        "deleteTitle": "Padam {name}?",
+        "deleteTitleUnnamed": "Padam kemahiran ini?",
+        "deleteDescription": "Kemahiran ini dan semua fail yang disertakan akan dialih keluar daripada coworker. Ini tidak boleh dibuat asal.",
+        "saveChanges": "Simpan perubahan",
+        "create": "Cipta kemahiran",
+        "saveFailed": "Gagal menyimpan",
+        "downloadFailed": "Gagal memuat turun kemahiran",
+        "deleteFailed": "Gagal memadam"
+    },
+    "skillFileEditor": {
+        "readFailed": "Tidak dapat membaca fail ini",
+        "saveFailed": "Gagal menyimpan",
+        "deleteFailed": "Gagal memadam",
+        "truncated": "Fail ini terlalu besar untuk diedit di sini; hanya 100 000 aksara pertama dipaparkan.",
+        "delete": "Padam fail",
+        "deleteTitle": "Padam {path}?",
+        "deleteDescription": "Fail dialih keluar daripada kemahiran. Ini tidak boleh dibuat asal.",
+        "saveChanges": "Simpan perubahan"
+    },
+    "skillFilesSection": {
+        "label": "Fail disertakan",
+        "helper": "Senarai semak panjang, bank dan korpus disimpan di sini. Coworker membacanya hanya apabila prosedur merujuknya.",
+        "empty": "Tiada fail disertakan.",
+        "pathRequired": "Masukkan laluan fail, contohnya references/checklist.md",
+        "createFailed": "Gagal mencipta fail",
+        "deleteFailed": "Gagal memadam fail",
+        "deleteLabel": "Padam {path}",
+        "deleteTitle": "Padam {path}?",
+        "deleteDescription": "Fail dialih keluar daripada kemahiran. Ini tidak boleh dibuat asal.",
+        "add": "Tambah",
+        "cancel": "Batal",
+        "addFile": "Tambah fail"
+    },
+    "agentPanelSkills": {
+        "notFound": "Kemahiran tidak ditemui",
+        "fileTooLarge": "Fail terlalu besar (maks. 10 MB)",
+        "importFailed": "Gagal mengimport kemahiran",
+        "folderImportFailed": "gagal diimport",
+        "folderFailure": "{name}: {error}",
+        "readFolderFailed": "Gagal membaca folder",
+        "imported": "{count, plural, other {# kemahiran}} diimport",
+        "importedSkipped": "{count, plural, other {# kemahiran}} diimport, {skipped, plural, other {# fail bukan teks}} dilangkau",
+        "upload": "Muat naik",
+        "markdownFile": "Fail Markdown",
+        "skillFolder": "Folder kemahiran",
+        "newSkill": "Baharu",
+        "emptyTitle": "Belum ada kemahiran",
+        "emptyDescription": "Kemahiran ialah arahan langkah demi langkah boleh guna semula yang dipelajari coworker anda, supaya tugas berulang dibuat dengan cara sama setiap kali.",
+        "appBadge": "Aplikasi",
+        "count": "{count, plural, other {# kemahiran}}",
+        "ownGroup": "Hanya {name}",
+        "brainGroup": "Daripada Brain",
+        "toBrain": "Ke Brain",
+        "toBrainHint": "Alihkannya ke Brain dan pilih siapa lagi yang menggunakannya",
+        "fromBrain": "Daripada Brain",
+        "fromBrainSearch": "Cari kemahiran Brain",
+        "fromBrainHeading": "Belum digunakan {name}",
+        "fromBrainEmpty": "{name} sudah menggunakan semua kemahiran Brain.",
+        "usedBySummary": "Digunakan oleh {summary}",
+        "reasonWorkspace": "Ruang kerja",
+        "remove": "Alih keluar",
+        "removeFromBox": "Datang bersama Box {box}. Tukarnya dalam Brain.",
+        "removeFromWorkspace": "Dikongsi dengan seluruh ruang kerja. Tukarnya dalam Brain.",
+        "addedFromBrain": "{name} kini menggunakan {skill}",
+        "removedFromBrain": "{name} tidak lagi menggunakan {skill}"
+    },
+    "shareAgentDialog": {
+        "title": "Kongsi {name}",
+        "description": "Hasil kerjanya, atau coworker itu sendiri.",
+        "choice": {
+            "copy": {
+                "title": "Hantar coworker"
+            },
+            "stats": {
+                "title": "Tunjuk statistiknya"
+            }
+        },
+        "done": "Selesai",
+        "cancel": "Batal",
+        "packing": "Membungkus coworker…",
+        "createLink": "Cipta pautan",
+        "addCoworkers": "Tambah coworker",
+        "carried": {
+            "memories": "{count, plural, other {# memori}}",
+            "database": "{count, plural, other {pangkalan datanya}} ({size}, tidak diimbas untuk rahsia)",
+            "files": "{count, plural, other {# fail ruang kerja}}"
+        },
+        "confirmTitle": "Hantar {name} bersama datanya?",
+        "confirmDescription": "{count, plural, other {Salinan}} akan membawa {items}. Sesiapa yang memegang pautan boleh membaca semuanya sehingga anda membatalkannya."
+    },
+    "shareAgentLink": {
+        "label": "Pautan kongsi",
+        "reused": "{count, plural, =1 {Pautan dengan jawapan yang sama sudah wujud untuk coworker ini, jadi ini dia, bukan salinan kedua.} other {Pautan dengan jawapan yang sama sudah wujud untuk coworker ini, jadi ini dia, bukan salinan kedua.}}",
+        "fresh": "{count, plural, =1 {Sesiapa yang memegang pautan ini boleh menambah salinan coworker ini ke papan mereka. Batalkan bila-bila masa.} other {Sesiapa yang memegang pautan ini boleh menambah salinan # coworker ini ke papan mereka. Batalkan bila-bila masa.}}",
+        "copy": "Salin pautan kongsi"
+    },
+    "shareAgentSend": {
+        "alwaysTitle": "{count, plural, other {Sentiasa bersamanya}}",
+        "always": {
+            "personality": "{count, plural, other {Personalitinya}}",
+            "skills": "{count, plural, other {Kemahirannya}}",
+            "routines": "{count, plural, other {Rutinnya}}",
+            "webhooks": "{count, plural, other {Webhooknya}}"
+        },
+        "dataTitle": "{count, plural, other {Datanya, jika anda mahu}}",
+        "memories": "Memori",
+        "memoriesCount": "{count, plural, other {# memori}} · {size}",
+        "memoriesEmpty": "Belum ada memori",
+        "database": "Pangkalan data coworker",
+        "databaseSize": "{size} · tidak diimbas untuk rahsia",
+        "databaseEmpty": "Belum ada jadual",
+        "files": "Fail ruang kerja",
+        "filesCount": "{count, plural, other {# fail}} · {size}",
+        "filesEmpty": "Belum ada fail",
+        "neverTitle": "Tidak pernah keluar",
+        "never": {
+            "keys": "{count, plural, =0 {Kunci API anda} =1 {# kunci API anda} other {# kunci API anda}}",
+            "accounts": "{count, plural, =0 {Akaun anda yang disambungkan} =1 {# akaun anda yang disambungkan} other {# akaun anda yang disambungkan}}",
+            "conversations": "Perbualan anda"
+        }
+    },
+    "shareAgentStats": {
+        "card": {
+            "portrait": "Tugasnya",
+            "start": "Baru tiba",
+            "work": "Kerjanya",
+            "apps": "Aplikasinya",
+            "hour": "Waktunya",
+            "invite": "Dapatkan milik anda"
+        },
+        "cardLabel": "{label}, kad {index} daripada {count}",
+        "format": "Format",
+        "story": "Cerita",
+        "square": "Segi empat",
+        "download": "Muat turun",
+        "copyLink": "Salin pautan",
+        "shareOn": "Kongsi di {network}",
+        "shareText": "Kenali {name}, coworker saya di {brand}.",
+        "failed": "Itu tidak berjaya. Cuba lagi.",
+        "downloadFailed": "Kad tidak dapat dimuat turun. Cuba lagi.",
+        "loadFailed": "Kadnya tidak dapat dilukis: mesin tidak menjawab. Cuba lagi sebentar lagi.",
+        "retry": "Cuba lagi",
+        "publishTitle": "Jadikan halaman {name} awam?",
+        "publishBody": "Sesiapa yang ada pautan boleh melihat kadnya: nama, muka dan angkanya. Tidak sekali-kali perbualannya.",
+        "publish": "Jadikan awam",
+        "stopSharing": "Henti berkongsi",
+        "stopTitle": "Berhenti berkongsi halaman {name}?",
+        "stopBody": "Pautannya berhenti berfungsi serta-merta: sesiapa yang membukanya, daripada siaran atau mesej, tidak menemui apa-apa. Berkongsi semula akan membuat pautan baharu.",
+        "stopped": "Halamannya peribadi semula"
+    },
+    "sharedLinksSection": {
+        "revokeFailed": "Tidak dapat membatalkan pautan ini",
+        "revoked": "Pautan dibatalkan",
+        "revokedDescription": "{count, plural, other {Salinan yang dibawanya telah dipadam. Sesiapa yang membukanya sekarang tidak mendapat apa-apa.}}",
+        "carried": {
+            "memories": "Memori",
+            "database": "Pangkalan data",
+            "files": "Fail"
+        },
+        "notUsed": "Belum digunakan",
+        "added": "Ditambah {count, plural, other {# kali}}",
+        "agentOnly": "Coworker sahaja, tanpa data",
+        "with": "Bersama {names}",
+        "copy": "Salin pautan kongsi",
+        "revokeTitle": "Batalkan pautan kongsi ini?",
+        "revokeDescription": "{count, plural, =1 {Salinan yang dibawanya dipadam serta-merta. Sesiapa yang sudah menambah coworker itu mengekalkannya.} other {# salinan yang dibawanya dipadam serta-merta. Sesiapa yang sudah menambahnya mengekalkannya.}}",
+        "revoke": "Batalkan",
+        "revokeLabel": "Batalkan pautan ini"
+    },
+    "sharedAgentContents": {
+        "memories": "{count, plural, other {# memori}}",
+        "memoriesSubtitle": "Semua yang telah dipelajarinya setakat ini",
+        "database": "Pangkalan datanya",
+        "databaseSubtitle": "Jadualnya sendiri, termasuk baris",
+        "files": "{count, plural, other {# fail ruang kerja}}",
+        "keys": "{count, plural, other {# kunci API}}",
+        "keysSubtitle": "Anda yang isi",
+        "mcpAuth": "{count, plural, other {# perkhidmatan untuk log masuk semula}}",
+        "mcpAuthSubtitle": "Pada akaun anda sendiri",
+        "agentOnly": "Coworker sahaja",
+        "agentOnlySubtitle": "Tiada data dibawa bersamanya",
+        "connectorsNote": "Anda akan menyambungkan ini dengan akaun anda sendiri.",
+        "triggersNote": "Setiap satu mendapat URL baharunya sendiri."
+    },
+    "useShareAgentFlow": {
+        "failedRequest": "Permintaan tidak berjaya. Semak sambungan anda dan cuba lagi."
+    },
+    "agentTabs": {
+        "chat": {
+            "label": "Sembang",
+            "description": "Bercakap dengan coworker ini"
+        },
+        "actions": {
+            "label": "Untuk diurus",
+            "description": "Perkara yang perlukan perhatian anda"
+        },
+        "services": {
+            "label": "Aplikasi",
+            "description": "Integrasi siap guna yang boleh digunakan coworker ini"
+        },
+        "mcp": {
+            "label": "MCP",
+            "description": "Pelayan Model Context Protocol"
+        },
+        "skills": {
+            "label": "Kemahiran",
+            "description": "Kemahiran guna semula coworker"
+        },
+        "data": {
+            "label": "Pangkalan data",
+            "description": "Data coworker ini"
+        },
+        "memories": {
+            "label": "Pengetahuan",
+            "description": "Perkara yang diingati coworker ini"
+        },
+        "files": {
+            "label": "Fail",
+            "description": "Fail coworker ini"
+        },
+        "published": {
+            "label": "Diterbitkan",
+            "description": "Apa yang diterbitkan coworker ini, dan siapa boleh membukanya"
+        },
+        "scheduled": {
+            "label": "Rutin",
+            "description": "Tugas berulang dan berjadual"
+        },
+        "triggers": {
+            "label": "Pencetus",
+            "description": "URL awam yang memulakan pelaksanaan apabila dipanggil"
+        },
+        "tools": {
+            "label": "Keupayaan",
+            "description": "Alat yang boleh digunakan coworker ini"
+        },
+        "monitoring": {
+            "label": "Pemantauan",
+            "description": "Penggunaan, kos dan aktiviti coworker ini"
+        },
+        "logs": {
+            "label": "Log",
+            "description": "Log aktiviti dan pelaksanaan"
+        },
+        "settings": {
+            "label": "Tetapan",
+            "description": "Konfigurasikan coworker ini"
+        }
+    },
+    "accessSummary": {
+        "youManage": "Anda mengurus coworker ini",
+        "youCanUse": "Anda boleh menggunakan coworker ini",
+        "everyone": "Semua orang dalam ruang kerja",
+        "adminsOnly": "Pentadbir sahaja",
+        "peopleViaBox": "{count, plural, other {# orang}}, melalui Box {box}"
+    },
+    "agentLockedOverlay": {
+        "saved": "Perbualan, memori, kemahiran, jadual dan failnya disimpan.",
+        "savedUntil": "Perbualan, memori, kemahiran, jadual dan failnya disimpan sehingga {date}.",
+        "paused": {
+            "title": "{name} dijeda bersama ruang kerja anda",
+            "subscribeToResume": "Langgan dan {name} menyambung tepat di tempat ia berhenti.",
+            "updatePaymentToResume": "Kemas kini pembayaran anda dan {name} menyambung tepat di tempat ia berhenti.",
+            "updatePayment": "Kemas kini pembayaran",
+            "subscribe": "Langgan untuk pulihkan",
+            "backOn": "{name} kembali bersama ruang kerja anda pada {date}."
+        },
+        "restoring": {
+            "title": "{name} sedang kembali",
+            "description": "Ruang kerja anda sedang dipulihkan. {name} akan bangun bersamanya dalam satu atau dua minit."
+        },
+        "switchedOff": {
+            "title": "{name} dimatikan",
+            "nothingLost": "Ia tidak berjalan dan tidak dikenakan kos. SOUL, memori, kemahiran, rutin dan failnya semua disimpan.",
+            "switchOn": "Hidupkan"
+        },
+        "slot": {
+            "activateFailed": "Tidak dapat mengaktifkan coworker ini",
+            "backOnline": "{name} kembali dalam talian",
+            "inactive": "{name} tidak aktif",
+            "templateEnded": "Langganan templat asal coworker ini telah tamat. Beli templat itu semula untuk mengembalikannya.",
+            "nothingLost": "Tiada apa yang hilang: memori, fail dan kemahirannya masih ada. Ia cuma perlukan slot coworker kosong untuk berjalan semula.",
+            "fixedLimit": "Ruang kerja ini ada had coworker tetap. Hubungi sokongan untuk menaikkannya.",
+            "upgradeToActivate": "Naik taraf untuk aktifkan",
+            "activeCount": "{active} daripada {max} coworker aktif",
+            "activating": "Mengaktifkan…",
+            "activate": "Aktifkan"
+        }
+    },
+    "panelsShared": {
+        "yourCoworker": "coworker anda",
+        "closePanel": "Tutup panel"
+    },
+    "agentPanel": {
+        "coworkerCard": "Kad coworker"
+    },
+    "agentCombobox": {
+        "unassigned": "Tidak ditugaskan",
+        "selectMany": "Pilih coworker",
+        "selectOne": "Pilih seorang coworker",
+        "search": "Cari coworker…",
+        "empty": "Tiada coworker ditemui"
+    },
+    "timezoneCombobox": {
+        "placeholder": "Pilih zon waktu",
+        "search": "Cari zon waktu…",
+        "empty": "Tiada zon waktu ditemui"
+    },
+    "agentFileNavigation": {
+        "notFound": "Fail tidak ditemui"
+    },
+    "agentSetupFields": {
+        "yes": "Ya",
+        "no": "Tidak",
+        "resetToDefault": "Tetapkan semula ke templat lalai",
+        "useDefault": "Guna templat lalai",
+        "needsSetup": {
+            "label": "Adakah coworker ini perlu dikonfigurasikan selepas dipasang?",
+            "helper": "Jawab sekali. Sesiapa yang memasang coworker ini melihat hasilnya, jadi coworker tanpa jawapan tidak boleh diterbitkan."
+        },
+        "chiefOfStaff": {
+            "label": "Patutkah Chief of Staff mengikut arahan pemasangan?",
+            "helper": "Dihantar sebagai mesej pertamanya dalam setiap ruang kerja tempat templat ini dipasang.",
+            "instructionsHelper": "Ditulis kepada Chief of Staff: ia membacanya dan menyambut orang itu langkah demi langkah."
+        },
+        "instructions": {
+            "label": "Arahan pemasangan",
+            "helper": "Ditulis kepada coworker, bukan pengguna: ia membacanya dan membimbing mereka dalam sembang.",
+            "dialogTitle": "Edit arahan pemasangan"
+        },
+        "resetConfirm": {
+            "title": "Tetapkan semula ke templat lalai?",
+            "description": "Apa yang tertulis di sini diganti dengan arahan lalai. Ini tidak boleh dibuat asal.",
+            "confirm": "Tetapkan semula"
+        }
+    },
+    "agentPanelData": {
+        "unreachable": "Tidak dapat mencapai enjin untuk coworker ini.",
+        "emptyTitle": "Belum ada jadual",
+        "emptyDescription": "Coworker anda ada pangkalan data peribadi. Apabila perlu menyimpan data berstruktur (kenalan, hasil, senarai jejakan), ia mencipta jadual di sini yang boleh anda layari pada bila-bila masa.",
+        "dialogTitle": "Pangkalan data coworker",
+        "dialogDescription": "Pangkalan data peribadi coworker ini, pada saiz penuh."
+    },
+    "agentSheetChat": {
+        "anotherCoworker": "coworker lain",
+        "replyPlaceholder": "Balas dalam {title}...",
+        "startedBy": "Sesi ini dimulakan oleh <b>{name}</b>"
+    },
+    "agentPanelChat": {
+        "notSetUp": "Coworker ini belum disediakan",
+        "setUp": "Sediakan"
+    },
+    "agentPanelSettings": {
+        "unreachable": "Tidak dapat mencapai enjin untuk coworker ini.",
+        "saveFailed": "Gagal menyimpan",
+        "name": "Nama",
+        "inactive": "Coworker ini tidak aktif, jadi konfigurasinya tidak dapat dimuatkan atau ditukar.",
+        "active": {
+            "noFreeSlot": "Tiada slot coworker kosong dalam pelan anda: matikan coworker lain atau naik taraf.",
+            "switchedOn": "{name} dihidupkan",
+            "switchedOff": "{name} dimatikan",
+            "switchOnFailed": "Tidak dapat menghidupkan coworker ini",
+            "switchOffFailed": "Tidak dapat mematikan coworker ini"
+        },
+        "verbosity": {
+            "minimal": "Minimum",
+            "concise": "Ringkas",
+            "normal": "Biasa",
+            "detailed": "Terperinci"
+        },
+        "notifications": {
+            "label": "Pemberitahuan"
+        },
+        "delete": "Padam coworker",
+        "deleteButton": "Padam",
+        "groups": {
+            "identity": "Identiti",
+            "answers": "Jawapan",
+            "access": "Akses dan pemberitahuan"
+        },
+        "rows": {
+            "active": "Aktif",
+            "instructions": "Arahan",
+            "emptyInstructions": "Tulis",
+            "replyLength": "Panjang balasan",
+            "routing": "Penghalaan pintar",
+            "routes": "{count, plural, other {# laluan}}",
+            "backups": "Model sandaran",
+            "noBackups": "Tiada",
+            "people": "Orang",
+            "links": "Pautan kongsi",
+            "variables": "Pemboleh ubah"
+        }
+    },
+    "coworkerLook": {
+        "color": "Warna",
+        "material": "Bahan",
+        "eyes": "Mata",
+        "mouth": "Mulut",
+        "face": "Muka",
+        "sticker": "Pelekat",
+        "shuffle": "Rawak",
+        "reset": "Lalai",
+        "customColor": "Warna tersuai",
+        "materialOptions": {
+            "classic": "Klasik",
+            "fluffy": "Gebu",
+            "plush": "Plush",
+            "felt": "Felt",
+            "knit": "Kait",
+            "clay": "Tanah liat",
+            "rubber": "Getah",
+            "glass": "Kaca",
+            "chrome": "Krom"
+        },
+        "colors": {
+            "sky": "Langit",
+            "blue": "Biru",
+            "indigo": "Indigo",
+            "violet": "Lembayung",
+            "purple": "Ungu",
+            "pink": "Merah jambu",
+            "rose": "Ros",
+            "orange": "Jingga",
+            "brown": "Coklat",
+            "lime": "Limau",
+            "green": "Hijau",
+            "teal": "Teal",
+            "graphite": "Grafit"
+        },
+        "eyesOptions": {
+            "pill": "Mata pil",
+            "round": "Mata bulat",
+            "happy": "Mata gembira",
+            "googly": "Mata terbeliak",
+            "visor": "Visor",
+            "sleepy": "Mata mengantuk",
+            "wink": "Kenyit",
+            "pixel": "Mata piksel",
+            "star": "Mata bintang",
+            "heart": "Mata hati",
+            "dot": "Mata titik",
+            "brows": "Mata berkening",
+            "cyclops": "Satu mata",
+            "shades": "Cermin mata hitam",
+            "glasses": "Cermin mata",
+            "sparkle": "Mata berkilau",
+            "line": "Mata tertutup"
+        },
+        "mouthOptions": {
+            "none": "Tiada mulut",
+            "smile": "Senyum",
+            "open": "Mulut terbuka",
+            "cat": "Mulut kucing",
+            "flat": "Mulut rata"
+        },
+        "tooClose": {
+            "working": "Hampir sama dengan warna coworker yang sedang bekerja. Ia masih akan melantun dan bersinar semasa bekerja.",
+            "error": "Hampir sama dengan warna coworker yang rosak: lebih sukar dikesan apabila ia berlaku.",
+            "waiting": "Hampir sama dengan warna coworker yang menunggu anda: lebih sukar dikesan apabila ia menunggu."
+        },
+        "stickerPicker": {
+            "search": "Cari pelekat",
+            "searchIcons": "Cari {count, number} ikon",
+            "searchEmoji": "Cari {count, number} emoji",
+            "picturePlaceholder": "Gambar anda sendiri",
+            "sources": {
+                "icons": "Ikon",
+                "emoji": "Emoji",
+                "picture": "Gambar"
+            },
+            "popularIcons": "Ikon popular",
+            "allIcons": "Semua ikon · {count, number}",
+            "icons": "Ikon",
+            "emoji": "Emoji",
+            "typedEmoji": "Emoji anda",
+            "categories": {
+                "people": "Senyuman & orang",
+                "nature": "Haiwan & alam",
+                "food": "Makanan & minuman",
+                "activities": "Aktiviti",
+                "travel": "Perjalanan & tempat",
+                "objects": "Objek & kerja",
+                "symbols": "Simbol",
+                "flags": "Bendera"
+            },
+            "yourPicture": "Gambar anda",
+            "nothing": "Tiada padanan “{query}”",
+            "dropTitle": "Lepaskan gambar atau semak imbas",
+            "replaceTitle": "Ganti gambar",
+            "dropHint": "PNG berlatar lutsinar paling cantik dicetak. Dikecilkan kepada {size}×{size}.",
+            "dropOverlay": "Lepaskan gambar",
+            "counts": "{icons, number} ikon · {emoji, number} emoji",
+            "remove": "Alih keluar",
+            "errors": {
+                "unreadable": "Fail ini tidak dapat dibaca sebagai gambar.",
+                "tooLarge": "Gambar ini terlalu terperinci untuk dicetak. Cuba yang lebih ringkas."
+            }
+        }
+    },
+    "coworkerImage": {
+        "initials": "Inisial",
+        "upload": "Muat naik",
+        "replaceUpload": "Ganti",
+        "uploaded": "Imej anda"
+    },
+    "agentPanelLogs": {
+        "routeOtherwise": "Selainnya",
+        "routeWhy": "Penghalaan pintar, {confidence}% pasti, pada {boundary}",
+        "routeBoundary": {
+            "first-message": "mesej pertama",
+            "compaction": "mesej pertama selepas ringkasan",
+            "idle": "mesej pertama selepas jeda"
+        },
+        "routeUnsure": "Penghalaan pintar tiada padanan jelas: model ganti",
+        "routeUnavailable": "Penghalaan pintar tidak menjawab: model ganti",
+        "empty": {
+            "title": "Belum ada pelaksanaan",
+            "description": "Setiap pelaksanaan coworker anda direkodkan di sini, supaya anda boleh memeriksa langkah demi langkah apa yang dibuat dan sebabnya."
+        },
+        "tokens": "{total} token",
+        "cacheWrite": "{total} ditulis ke cache",
+        "stepCount": "{count, plural, other {# langkah}}",
+        "step": "Langkah {number}",
+        "noSteps": "Tiada langkah untuk pelaksanaan ini.",
+        "input": "Input",
+        "output": "Output"
+    },
+    "agentRunHistory": {
+        "tokens": "{total} token",
+        "stepCount": "{count, plural, other {# langkah}}"
+    },
+    "agentPanelMemories": {
+        "dormant": "tidak aktif",
+        "delete": {
+            "label": "Padam memori",
+            "confirmTitle": "Padam memori ini?",
+            "confirmDescription": "Coworker melupakannya selama-lamanya. Ini tidak boleh dibuat asal."
+        },
+        "recallPlaceholder": "Ingat semula memori...",
+        "new": "Baharu",
+        "clearAll": "Kosongkan semua memori",
+        "searching": "Mencari…",
+        "recalled": "{count, plural, other {# diingat semula untuk \"{query}\"}}",
+        "form": {
+            "contentPlaceholder": "Pengguna lebih suka jawapan ringkas.",
+            "kindPlaceholder": "jenis (cth. keutamaan)",
+            "tagsPlaceholder": "tag, asing,koma",
+            "save": "Simpan memori",
+            "tooLong": "{count, number} / {max, number} aksara. Pecahkan teks ini kepada beberapa memori."
+        },
+        "empty": {
+            "noMatches": "Tiada padanan",
+            "title": "Belum ada memori",
+            "description": "Coworker anda menyimpan fakta jangka panjang tentang anda dan kerjanya di sini, supaya konteks kekal merentas perbualan.",
+            "add": "Tambah memori"
+        }
+    },
+    "agentPanelMonitoring": {
+        "charts": {
+            "kpiRuns": "Pelaksanaan",
+            "kpiCost": "Jumlah kos",
+            "kpiTokens": "Jumlah token",
+            "kpiErrorRate": "Kadar ralat",
+            "runsOverTime": "Pelaksanaan mengikut masa",
+            "costOverTime": "Kos mengikut masa",
+            "avgDuration": "Purata tempoh",
+            "runsByModel": "Pelaksanaan ikut model",
+            "topTools": "Panggilan alat teratas",
+            "toolErrors": "Ralat alat"
+        },
+        "tokenUsage": {
+            "title": "Penggunaan token",
+            "subtitle": "Token sehari"
+        },
+        "ranges": {
+            "24h": {
+                "short": "24j",
+                "label": "24 jam lepas"
+            },
+            "7d": {
+                "short": "7h",
+                "label": "7 hari lepas"
+            },
+            "30d": {
+                "short": "30h",
+                "label": "30 hari lepas"
+            },
+            "90d": {
+                "short": "90h",
+                "label": "90 hari lepas"
+            }
+        },
+        "empty": {
+            "title": "Belum ada aktiviti",
+            "description": "Penggunaan, kos dan analitik pelaksanaan coworker ini akan muncul di sini sebaik sahaja ia mula bekerja."
+        },
+        "expand": "Kembangkan {title}"
+    },
+    "agentPanelFiles": {
+        "publishFailed": "Tidak dapat menerbitkan {name}",
+        "dropToUpload": "Lepaskan fail atau folder untuk dimuat naik",
+        "hideHidden": "Sembunyikan fail tersembunyi",
+        "showHidden": "Papar fail tersembunyi",
+        "emptyDescription": "Ini ruang kerja coworker anda. Fail yang dimuat turun, dicipta atau diedit semasa pelaksanaannya disimpan di sini."
+    },
+    "shareCta": {
+        "placeLabel": "Letakkan coworker",
+        "placeCaption": "Lepaskannya di papan anda, sedia dijalankan.",
+        "trialAdd": "Mula percubaan percuma & tambah",
+        "planAdd": "Langgan {price}/bln & tambah",
+        "add": "Tambah ke papan saya",
+        "addAll": "{count, plural, =1 {Tambah ke papan saya} other {Tambah kesemua # ke papan saya}}"
+    },
+    "schedule": {
+        "onceOn": "Sekali, {date}",
+        "everyMinutes": "Setiap {count} minit",
+        "everyDay": "Setiap hari pada {time}",
+        "weekdays": "Hari bekerja pada {time}",
+        "everyWeekday": "Setiap {day} pada {time}",
+        "someDays": "{days} pada {time}",
+        "monthly": "Bulanan pada hari {day} pukul {time}",
+        "everyWeeksWeekday": "{count, plural, =2 {Dua minggu sekali pada {day} pukul {time}} other {Setiap # minggu pada {day} pukul {time}}}",
+        "everyWeeks": "{count, plural, =2 {Dua minggu sekali} other {Setiap # minggu}}: {schedule}"
+    },
+    "mcpJsonPaste": {
+        "link": "Tampal konfigurasi JSON",
+        "linkVault": "atau tampal konfigurasi JSON",
+        "linkAgain": "Tampal JSON lain",
+        "boxLabel": "Konfigurasi JSON pelayan MCP",
+        "placeholder": "Tampal JSON daripada README pelayan\n{example}",
+        "close": "Tutup",
+        "unnamed": "tanpa nama",
+        "keysStored": "{count, plural, other {# nilai akan disimpan sebagai kunci, bukan dalam konfigurasi}}",
+        "errors": {
+            "invalidJson": "JSON tidak sah: {detail}",
+            "notAnObject": "Tampal objek JSON: {example}",
+            "containerNotObject": "\"mcpServers\" mestilah objek pelayan",
+            "noServer": "Tiada pelayan ditemui: \"mcpServers\", pelayan bernama atau pelayan dengan \"command\" atau \"url\" dijangka",
+            "emptyContainer": "\"mcpServers\" kosong",
+            "serverNotObject": "{scope, select, named {\"{server}\" mestilah objek} other {Pelayan mestilah objek}}",
+            "invalidName": "\"{server}\": nama hanya menerima huruf, digit, - dan _",
+            "unknownField": "{scope, select, named {\"{server}\": medan {fields} tidak diketahui} other {Medan {fields} tidak diketahui}}",
+            "notText": "{scope, select, named {\"{server}\": {field} mestilah teks} other {{field} mestilah teks}}",
+            "commandAndUrl": "{scope, select, named {\"{server}\" mempunyai command dan url} other {Pelayan mempunyai command dan url}}",
+            "argsNotList": "{scope, select, named {\"{server}\": args mestilah senarai teks} other {args mestilah senarai teks}}",
+            "unknownTransport": "{scope, select, named {\"{server}\": pengangkutan \"{transport}\" tidak diketahui} other {Pengangkutan \"{transport}\" tidak diketahui}}",
+            "needsCommand": "{scope, select, named {\"{server}\": pelayan stdio perlukan command} other {Pelayan stdio perlukan command}}",
+            "needsUrl": "{scope, select, named {\"{server}\": pelayan {transport} perlukan url} other {Pelayan {transport} perlukan url}}",
+            "notMap": "{scope, select, named {\"{server}\": {field} mestilah objek nilai teks} other {{field} mestilah objek nilai teks}}",
+            "unresolvedRef": "{scope, select, named {\"{server}\": {field} menggunakan {ref}, letakkan nilai sebenar di tempatnya} other {{field} menggunakan {ref}, letakkan nilai sebenar di tempatnya}}",
+            "multiline": "{scope, select, named {\"{server}\": {field} mesti muat dalam satu baris} other {{field} mesti muat dalam satu baris}}"
+        }
+    },
+    "memberInstructions": {
+        "label": "Arahan anda",
+        "helper": "Cara Chief of Staff patut memanggil anda dan bekerja dengan anda. Hanya anda yang melihatnya, dan ia mengikutnya dalam setiap perbualan anda. Sehingga {max, number} aksara.",
+        "dialogTitle": "Arahan anda kepada Chief of Staff"
+    },
+    "coworkerBackups": {
+        "workspaceChain": "Rantaian ruang kerja",
+        "ownChain": "Rantaian sendiri",
+        "editWorkspace": "Edit rantaian ruang kerja",
+        "path": {
+            "title": "Apabila {model} habis",
+            "main": "Model utama",
+            "via": "melalui {source}",
+            "notReady": "{source} belum sedia, dilangkau",
+            "noBackup": "Tiada sandaran: pelaksanaan menunggu had ditetapkan semula",
+            "credit": "Kredit {brand}",
+            "creditNote": "Jalan terakhir, ditetapkan untuk ruang kerja",
+            "customize": "Sesuaikan",
+            "reset": "Guna rantaian ruang kerja",
+            "add": "Tambah sandaran",
+            "full": "Sehingga {max} sandaran",
+            "noneLeft": "Tiada model lain yang sedia. Tambah pelan atau kunci API dahulu.",
+            "moveUp": "Alih {model} ke atas",
+            "moveDown": "Alih {model} ke bawah",
+            "remove": "Alih keluar {model}"
+        }
+    },
+    "resetGeneral": {
+        "menu": "Tetapkan semula Umum…",
+        "title": "Tetapkan semula Umum?",
+        "description": "Mengosongkan perbualan untuk semua orang.",
+        "descriptionOwn": "Mengosongkan perbualan anda.",
+        "goes": {
+            "title": "Dibuang",
+            "messages": "{count, plural, other {# mesej}}",
+            "messagesUnknown": "Mesej",
+            "context": "Konteks, {percent}%",
+            "contextUnknown": "Konteks"
+        },
+        "stays": {
+            "title": "Kekal",
+            "memory": "Memori",
+            "skills": "Kemahiran",
+            "files": "Fail",
+            "routines": "Rutin",
+            "threads": "Perbualan lain"
+        },
+        "confirm": "Tetapkan semula",
+        "cancel": "Batal",
+        "done": "Umum ditetapkan semula",
+        "formerTitle": "Umum, {date}"
+    },
+    "coworkerEmail": {
+        "title": "E-mel",
+        "open": "E-mel {address}, siapa boleh tulis",
+        "addressLabel": "Alamat {name}",
+        "copy": "Salin alamat",
+        "senderNameLabel": "Nama penghantar",
+        "allowedLabel": "Turut dibenarkan",
+        "addSender": "Tambah penghantar",
+        "addPlaceholder": "name@company.com atau @company.com",
+        "add": "Tambah",
+        "remove": "Alih keluar {sender}",
+        "senderError": {
+            "invalid": "Masukkan alamat, atau domain seperti @company.com",
+            "duplicate": "Sudah ada dalam senarai"
+        },
+        "unknownLabel": "Orang lain",
+        "unknown": {
+            "ask": "Tanya saya dahulu",
+            "ignore": "Abaikan"
+        },
+        "addressInput": "Alamat",
+        "availability": {
+            "checking": "Menyemak",
+            "taken": "Sudah diambil",
+            "availableForGood": "Tersedia. Tidak boleh ditukar",
+            "failed": "Belum disemak. Mencuba lagi"
+        },
+        "pick": "Guna {address}",
+        "offForWorkspace": "Dimatikan untuk seluruh ruang kerja",
+        "listLabel": "Dibenarkan",
+        "newAddress": "Alamat baharu",
+        "newAddressConfirm": "Alamat lama berhenti berfungsi.",
+        "change": "Tukar",
+        "cancel": "Batal",
+        "level": {
+            "open": {
+                "title": "Terbuka",
+                "description": "Ahli dan alamat tersenarai. Bertindak sendiri."
+            },
+            "strict": {
+                "title": "Ketat",
+                "description": "Alamat tersenarai sahaja. Tanya dahulu."
+            },
+            "off": {
+                "title": "Mati",
+                "description": "Tidak menerima mel."
+            }
+        },
+        "levelLabel": "Mel"
+    },
+    "coworkerRequests": {
+        "askedBy": "{name} bertanya · {title}"
+    },
+    "shareTeam": {
+        "title": "Kongsi coworker",
+        "full": "{max} coworker, had maksimum satu pautan",
+        "confirmTitle": "{count, plural, =1 {Hantar # coworker dengan datanya?} other {Hantar # coworker dengan data mereka?}}",
+        "description": "{count, plural, =0 {Pilih siapa dihantar} other {# coworker, satu pautan}}",
+        "packing": "{count, plural, other {Membungkus # coworker…}}",
+        "selectAll": "Pilih semua",
+        "clear": "Kosongkan",
+        "search": "Cari coworker",
+        "nobody": "Belum ada sesiapa",
+        "leftBehind": "{from} menyerahkan kerja kepada {to}",
+        "add": "Tambah"
+    },
+    "sharedTeam": {
+        "names": "{names} dan {count, plural, other {# lagi}}",
+        "sentBy": "{name} menghantar {count, plural, other {# coworker}} kepada anda.",
+        "sentBySomeone": "Seseorang menghantar {count, plural, other {# coworker}} kepada anda.",
+        "apps": "Aplikasi untuk disambungkan"
+    }
+}

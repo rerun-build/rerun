@@ -1,0 +1,277 @@
+{
+    "language": {
+        "field": "Bahasa",
+        "coworkers": "Hanya untuk anda: coworker anda bercakap dalam bahasa ruang kerja.",
+        "appLanguage": "Bahasa aplikasi",
+        "automatic": "Automatik",
+        "automaticHint": "Mengikut pelayar anda: {language}.",
+        "chosen": "Pilihan anda, pada semua peranti anda.",
+        "failed": "Tidak dapat menukar bahasa. Cuba lagi."
+    },
+    "display": {
+        "title": "Paparan",
+        "thisDevice": "Hanya pada peranti ini, digunakan serta-merta.",
+        "theme": "Tema",
+        "font": "Fon",
+        "fontDefault": "Lalai",
+        "fontSystem": "Sistem",
+        "fontSerif": "Serif",
+        "themeHint": "Cerah, gelap atau ikut sistem anda.",
+        "chatTextSize": "Saiz teks sembang",
+        "chatTextSizeHint": "Hanya mesej sembang yang berubah saiz.",
+        "small": "Kecil",
+        "default": "Lalai",
+        "large": "Besar",
+        "sidebar": "Bar sisi",
+        "sidebarCoworkers": "Coworker",
+        "sidebarConversations": "Perbualan",
+        "chatWidth": "Lebar sembang",
+        "wide": "Lebar",
+        "full": "Penuh",
+        "enterKey": "Kekunci Enter",
+        "enterKeySend": "Hantar",
+        "enterKeyNewLine": "Baris baharu",
+        "enterKeySendHint": "Shift + Enter untuk baris baharu",
+        "enterKeyNewLineHint": "{mod} + Enter untuk hantar",
+        "contextGauge": "Tolok konteks",
+        "contextGaugeHint": "Tahap penuh perbualan, dalam kotak mesej.",
+        "linksHint": "Tempat pautan dalam sembang dibuka.",
+        "animations": "Animasi",
+        "reduceMotion": "Kurangkan gerakan",
+        "reduceMotionHint": "Tetingkap dan senarai muncul tanpa gerakan.",
+        "reduceMotionSystem": "Sistem anda sudah mengurangkan gerakan",
+        "holidayTheme": "Tema perayaan",
+        "holidayThemeHint": "Topi Santa dan salji, sehingga 6 Januari",
+        "voice": "Suara",
+        "readAloud": "Baca balasan dengan kuat",
+        "readAloudHint": "Setiap balasan baharu coworker dibacakan sebaik sahaja tiba."
+    },
+    "microphone": {
+        "title": "Mikrofon",
+        "input": "Input",
+        "systemDefault": "Lalai sistem",
+        "numbered": "Mikrofon {index}"
+    },
+    "profile": {
+        "photo": "Foto",
+        "photoHelp": "Dipaparkan kepada rakan pasukan, di sebelah mesej dan kursor anda.",
+        "dropPhoto": "Lepaskan foto anda",
+        "changePhoto": "Tukar foto",
+        "uploadPhoto": "Muat naik foto",
+        "removePhoto": "Alih keluar",
+        "name": "Nama",
+        "namePlaceholder": "cth. Nur Aina",
+        "notAnImage": "Sila pilih fail imej.",
+        "failed": "Ada sesuatu yang tidak kena. Sila cuba lagi."
+    },
+    "signIn": {
+        "email": {
+            "title": "E-mel",
+            "empty": "Belum disambungkan. Tambah untuk log masuk dengan kod e-mel."
+        },
+        "phone": {
+            "title": "Telefon",
+            "empty": "Belum disambungkan. Tambah nombor untuk log masuk dengan kod melalui WhatsApp atau SMS.",
+            "otherAccount": "Nombor ini digunakan untuk log masuk ke akaun {brand} lain. Tukarnya untuk log masuk di sini dengan telefon."
+        },
+        "change": "Tukar",
+        "add": "Tambah",
+        "connect": "Sambung",
+        "disconnect": "Putuskan sambungan",
+        "connected": "Disambungkan",
+        "notConnected": "Belum disambungkan.",
+        "onlyMethod": "{provider} ialah satu-satunya kaedah log masuk yang disambungkan ke akaun ini.",
+        "disconnectTitle": "Putuskan sambungan {provider}?",
+        "disconnectDescription": "Anda tidak akan dapat lagi log masuk ke akaun ini dengan {provider}. Kaedah log masuk lain anda tetap berfungsi.",
+        "linkError": {
+            "identityTaken": "Akaun {provider} ini sudah digunakan untuk log masuk ke akaun {brand} lain.",
+            "denied": "{provider} tidak disambungkan.",
+            "failed": "Tidak dapat menyambung {provider}. Cuba lagi."
+        }
+    },
+    "delete": {
+        "consequences": {
+            "shared": {
+                "title": "Ruang kerja kongsi",
+                "description": "Anda keluar daripada setiap ruang kerja yang dikongsi dengan rakan pasukan. Mereka mengekalkannya, bersama coworker dan failnya."
+            },
+            "own": {
+                "title": "Ruang kerja anda sendiri",
+                "description": "Ruang kerja yang hanya ada anda dihentikan selama-lamanya: coworkernya dimatikan dan mesinnya dipadam bersama failnya."
+            },
+            "signIn": {
+                "title": "Log masuk",
+                "description": "Anda dilog keluar di semua tempat. E-mel, akaun Google dan nombor telefon anda dibebaskan, jadi anda boleh mendaftar semula kemudian."
+            }
+        },
+        "blocker": {
+            "current": "Langganannya masih diperbaharui. Batalkannya dari Pengebilan sebelum memadam akaun anda.",
+            "other": "Langganannya masih diperbaharui. Tukar ke ruang kerja ini dan batalkannya dari Pengebilan sebelum memadam akaun anda.",
+            "openBilling": "Buka Pengebilan"
+        },
+        "submit": "Padam akaun",
+        "failed": "Tidak dapat memadam akaun anda.",
+        "store": {
+            "title": "{store, select, apple {Langganan App Store} other {Langganan Google Play}}",
+            "cancel": "{store, select, apple {Ia terus diperbaharui: batalkannya dalam tetapan iPhone anda.} other {Ia terus diperbaharui: batalkannya di Play Store.}}"
+        }
+    },
+    "security": {
+        "twoStep": "Pengesahan dua langkah",
+        "on": "Hidup",
+        "off": "Mati",
+        "onHint": "Log masuk turut meminta kod atau kunci.",
+        "offHint": "Log masuk hanya satu langkah. Tambah kaedah untuk melindungi akaun anda.",
+        "remove": "Alih keluar",
+        "app": {
+            "title": "Aplikasi pengesah",
+            "description": "Kod 6 digit daripada aplikasi anda.",
+            "added": "Ditambah {date}",
+            "setUp": "Sediakan",
+            "removeTitle": "Alih keluar aplikasi pengesah?",
+            "removeDescription": "Log masuk tidak lagi akan meminta kodnya."
+        },
+        "passkeys": {
+            "title": "Kunci laluan",
+            "description": "Touch ID, Face ID atau kunci keselamatan.",
+            "add": "Tambah",
+            "addInBrowser": "Tambah kunci laluan dari pelayar anda: aplikasi ini tidak dapat mencapai Touch ID atau Windows Hello.",
+            "notHere": "Kunci laluan tidak tersedia pada alamat ini.",
+            "rename": "Namakan semula",
+            "used": "Ditambah {added} · digunakan {used}",
+            "neverUsed": "Ditambah {added} · belum diguna",
+            "removeTitle": "Alih keluar {name}?",
+            "removeDescription": "Kunci laluan ini tidak lagi akan membuka akaun anda.",
+            "failed": "Kunci laluan tidak ditambah. Cuba lagi."
+        },
+        "lastMethod": "Ini kaedah terakhir anda: pengesahan dua langkah akan dimatikan dan kod sandaran anda berhenti berfungsi.",
+        "backup": {
+            "title": "Kod sandaran",
+            "left": "Tinggal {left, number} daripada {total, number} · untuk log masuk tanpa telefon",
+            "few": "{left, plural, =0 {Tiada kod lagi} other {Tinggal # kod daripada {total, number}}}: buat yang baharu",
+            "newCodes": "Kod baharu",
+            "newTitle": "Buat kod sandaran baharu?",
+            "newDescription": "Kod yang anda simpan akan berhenti berfungsi."
+        },
+        "sessions": {
+            "title": "Tempat anda log masuk",
+            "thisDevice": "Peranti ini",
+            "signOut": "Log keluar",
+            "signOutOthers": "Log keluar di tempat lain",
+            "signOutOthersTitle": "Log keluar di semua tempat lain?",
+            "signOutOthersDescription": "Setiap pelayar dan aplikasi lain yang log masuk ke akaun ini perlu log masuk semula.",
+            "signedOut": "Dilog keluar",
+            "activeNow": "Aktif sekarang",
+            "lastActive": "Aktif {ago}",
+            "lastActiveOn": "Kali terakhir aktif {date}",
+            "device": {
+                "browserOn": "{browser} pada {os}",
+                "browser": "{browser}",
+                "browserOnOs": "Pelayar pada {os}",
+                "desktopOn": "Desktop {brand} pada {os}",
+                "desktop": "Desktop {brand}",
+                "ios": "{brand} untuk iPhone",
+                "android": "{brand} untuk Android",
+                "unknown": "Peranti tidak diketahui"
+            }
+        },
+        "setup": {
+            "app": {
+                "title": "Sediakan aplikasi pengesah",
+                "scan": "Imbas dengan aplikasi anda, atau taip kunci.",
+                "copyKey": "Salin kunci",
+                "keyCopied": "Kunci disalin",
+                "codeLabel": "Kod 6 digit yang dipaparkan aplikasi anda",
+                "confirm": "Sahkan",
+                "wrong": "Kod ini tidak sepadan. Semak masa pada telefon anda dan cuba yang seterusnya.",
+                "qrAlt": "Kod QR untuk diimbas dengan aplikasi pengesah anda"
+            },
+            "codes": {
+                "title": "Simpan kod sandaran anda",
+                "intro": "Jika anda kehilangan telefon dan kunci laluan, setiap kod membuka akaun anda sekali. Kod ini tidak akan dipaparkan lagi.",
+                "copy": "Salin",
+                "download": "Muat turun",
+                "saved": "Sudah saya simpan",
+                "copied": "Kod disalin",
+                "fileHeading": "Kod sandaran {brand} untuk {account}. Setiap kod membuka akaun anda sekali."
+            },
+            "passkey": {
+                "title": "Namakan kunci laluan ini",
+                "renameTitle": "Namakan semula kunci laluan ini",
+                "added": "Kunci laluan ditambah",
+                "hint": "Berikan nama yang mudah anda kenali dalam senarai.",
+                "save": "Simpan"
+            }
+        },
+        "passkeyNames": {
+            "mac": "Mac (Touch ID)",
+            "iphone": "iPhone (Face ID)",
+            "ipad": "iPad",
+            "windows": "Windows Hello",
+            "android": "Android",
+            "chromebook": "Chromebook",
+            "securityKey": "Kunci keselamatan",
+            "passkey": "Kunci laluan"
+        },
+        "password": {
+            "title": "Kata laluan",
+            "notSet": "Belum ditetapkan",
+            "changed": "Ditukar {date}",
+            "set": "Tetapkan kata laluan",
+            "change": "Tukar",
+            "stepTitle": "Kata laluan",
+            "save": "Simpan kata laluan",
+            "saved": "Kata laluan disimpan"
+        }
+    },
+    "overview": {
+        "memberSince": "Ahli sejak {date}",
+        "changePhoto": "Tukar foto anda",
+        "edit": "Edit profil",
+        "graph": {
+            "title": "{count, plural, other {# pelaksanaan sepanjang tahun lalu}}",
+            "detail": "Anda berada di sini selama {days, plural, other {# hari}} · {streak, plural, =0 {tiada rentetan sekarang} =1 {# hari berturut-turut sekarang} other {# hari berturut-turut sekarang}}, rekod anda ialah {record, plural, other {# hari}}",
+            "label": "{count, plural, other {# pelaksanaan sepanjang tahun lalu}}",
+            "runs": "{count, plural, =0 {Tiada pelaksanaan} other {# pelaksanaan}}",
+            "here": "anda di sini",
+            "less": "Kurang",
+            "more": "Lebih"
+        },
+        "crew": {
+            "title": "Pasukan anda",
+            "detail": "Coworker yang paling banyak membantu anda tahun ini",
+            "runs": "{count, plural, other {# pelaksanaan}}"
+        },
+        "card": {
+            "subtitle": "Tahun {year} saya bersama coworker saya",
+            "hoursValue": "{hours} j",
+            "hoursLabel": "kerja yang diserahkan",
+            "runsLabel": "{count, plural, other {pelaksanaan}}",
+            "daysLabel": "{count, plural, other {hari aktif}}",
+            "topValue": "{percent} % teratas",
+            "topLabel": "ruang kerja {brand}"
+        },
+        "share": {
+            "title": "Kongsi kad anda",
+            "withLink": "Setiap perkongsian membawa pautan rujukan anda. Rakan yang melanggan melaluinya: anda berdua dapat sebulan.",
+            "withoutLink": "Muat turun gambar tahun anda, atau salin untuk disiarkan.",
+            "copy": "Salin",
+            "copyLink": "Salin pautan",
+            "copied": "Disalin",
+            "copyFailed": "Pautan tidak dapat disalin.",
+            "postX": "Siarkan di X",
+            "linkedin": "LinkedIn",
+            "download": "Muat turun",
+            "copyImage": "Salin imej",
+            "pictureFailed": "Gambar tidak dapat dibuat. Cuba lagi.",
+            "postText": "Tahun {year} saya bersama coworker saya di {brand}",
+            "fileName": "my-{year}-on-rerun.png"
+        },
+        "referrals": {
+            "count": "{count, plural, =0 {Belum ada sesiapa mendaftar melalui pautan anda} other {# orang mendaftar berkat anda}}",
+            "none": "Rakan yang melanggan memberi anda berdua sebulan.",
+            "statuses": "{subscribed, plural, other {# melanggan}} · {trial, plural, other {# dalam percubaan}}",
+            "months": "{count, plural, other {# bulan diperoleh}}"
+        }
+    }
+}

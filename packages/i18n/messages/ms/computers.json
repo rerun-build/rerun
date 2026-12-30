@@ -1,0 +1,216 @@
+{
+    "title": "Komputer",
+    "description": "Komputer anda sendiri, tempat coworker menjalankan arahan dan tugas panjang",
+    "thisComputer": {
+        "heading": "Komputer ini",
+        "offer": "Biar coworker jalankan arahan dan tugas panjang di sini",
+        "link": "Pautkan",
+        "pause": "Jeda",
+        "pauseHint": "Tiada yang jalan hingga disambung",
+        "folder": "Folder kerja",
+        "changeFolder": "Tukar",
+        "unlinkTitle": "Nyahpaut komputer ini?",
+        "unlinkBody": "Coworker {workspace} tidak akan menjalankan apa-apa lagi di sini. Anda boleh memautkannya semula kemudian.",
+        "unlinkConfirm": "Nyahpaut",
+        "lends": "Apa yang boleh digunakan coworker",
+        "everywhere": "Sama untuk setiap ruang kerja yang dipautkan: {workspaces}",
+        "linkedElsewhere": "Dipautkan ke {workspaces}, bukan ke ruang kerja ini",
+        "linkedTo": "Dipautkan ke",
+        "unlinkFrom": "Nyahpaut daripada {workspace}",
+        "noKeychain": "Sistem ini tiada keychain: pautan disimpan dalam fail yang hanya boleh dibaca oleh akaun anda.",
+        "screen": {
+            "label": "Kawalan skrin",
+            "hint": "Coworker boleh guna satu tetingkap pilihan anda, dengan izin anda",
+            "allowed": "Dibenarkan",
+            "openSettings": "Buka System Settings",
+            "missing": "Hidupkan {brand} dalam senarai, kemudian kembali ke sini. Coworker ditolak sehingga itu.",
+            "screenRecording": {
+                "label": "Rakaman Skrin",
+                "why": "Untuk melihat tetingkap pilihan anda"
+            },
+            "accessibility": {
+                "label": "Kebolehcapaian",
+                "why": "Untuk klik dan menaip"
+            }
+        },
+        "admin": {
+            "label": "Arahan pentadbir",
+            "hint": "sudo, kata laluan dalam keychain",
+            "password": "Kata laluan",
+            "wrong": "Kata laluan salah",
+            "save": "Simpan",
+            "cancel": "Batal",
+            "saved": "Dalam keychain",
+            "change": "Tukar",
+            "forget": "Alih keluar"
+        },
+        "macApps": {
+            "heading": "Aplikasi Mac",
+            "turnAllOn": "Hidupkan semua",
+            "allowed": "Dibenarkan",
+            "openSettings": "Buka System Settings",
+            "apps": {
+                "reminders": {
+                    "label": "Peringatan",
+                    "does": "Cipta dan tandakan selesai"
+                },
+                "notes": {
+                    "label": "Nota",
+                    "does": "Baca dan tulis"
+                },
+                "messages": {
+                    "label": "Mesej",
+                    "does": "Baca dan hantar"
+                },
+                "mail": {
+                    "label": "Mel",
+                    "does": "Baca dan draf"
+                },
+                "contacts": {
+                    "label": "Kenalan",
+                    "does": "Cari"
+                },
+                "calendar": {
+                    "label": "Kalendar",
+                    "does": "Baca dan tambah acara"
+                }
+            },
+            "permissions": {
+                "reminders": "Peringatan",
+                "calendars": "Kalendar",
+                "contacts": "Kenalan",
+                "automation": "Automasi",
+                "fullDiskAccess": "Akses Cakera Penuh"
+            }
+        }
+    },
+    "linked": "Dipautkan",
+    "otherComputers": "Komputer lain",
+    "linkFromApp": "Pautkan komputer daripada aplikasi desktop.",
+    "getTheApp": "Dapatkan aplikasi",
+    "lastSeen": "Kali terakhir dilihat {when}",
+    "neverConnected": "Belum disambungkan",
+    "engineNeedsUpdate": "Komputer akan tersedia dengan kemas kini mesin ruang kerja ini yang seterusnya. Sehingga itu, ia dipaparkan luar talian.",
+    "engineUnreachable": "Mesin ruang kerja tidak memberi respons: komputer dipaparkan luar talian buat masa ini.",
+    "managersOnly": "Hanya pentadbir atau orang yang memautkannya boleh menukar ini",
+    "settingsNeedEngine": "Tersedia apabila mesin ruang kerja memberi respons",
+    "empty": {
+        "title": "Tiada komputer dipautkan",
+        "body": "Coworker menjalankan kerja berat pada mesin anda sendiri: video, model setempat, GPU anda.",
+        "getApp": "Dapatkan aplikasi desktop"
+    },
+    "status": {
+        "online": "Dalam talian",
+        "busy": "{count, plural, other {# tugas sedang berjalan}}",
+        "paused": "Dijeda",
+        "offline": "Luar talian"
+    },
+    "modes": {
+        "ask": {
+            "label": "Tanya setiap kali",
+            "description": "Setiap arahan menunggu kebenaran"
+        },
+        "remember": {
+            "label": "Tanya, kemudian ingat",
+            "description": "Sentiasa benarkan program sebaik anda mempercayainya"
+        },
+        "full": {
+            "label": "Akses penuh",
+            "description": "Berjalan tanpa bertanya, kecuali folder sensitif"
+        }
+    },
+    "detail": {
+        "linkedBy": "Dipautkan oleh {name}",
+        "offlineSince": "Luar talian sejak {when}. Coworker akan memaklumkannya, bukan menjalankan apa-apa.",
+        "neverConnected": "Belum disambungkan. Ia dipaparkan dalam talian sebaik aplikasi {brand} berjalan padanya.",
+        "paused": "Dijeda daripada komputer itu sendiri. Tiada apa berjalan sehingga disambung semula di sana.",
+        "approvals": "Kelulusan",
+        "openSettings": "{os, select, mac {Kawalan skrin, aplikasi Mac, folder kerja} other {Kawalan skrin, folder kerja}}",
+        "openSettingsHint": "Ditetapkan dalam Akaun saya, Komputer ini",
+        "open": "Buka",
+        "commands": "Arahan",
+        "modeLabel": "Mod kelulusan",
+        "unattended": "Tanpa sesiapa dalam sembang",
+        "unattendedHint": "Jadual, pencetus, coworker lain dan penamatan tugas boleh menggunakannya",
+        "alwaysAllowed": "Sentiasa dibenarkan",
+        "nothingAllowed": "Belum ada. Pilih “Sentiasa benarkan” pada kelulusan dalam sembang.",
+        "interpreterWarning": "Benarkan penterjemah = benarkan semua kodnya",
+        "stopAllowing": "Berhenti membenarkan {label}",
+        "coworkers": {
+            "title": "Mengikut coworker",
+            "everyoneElse": "Semua coworker lain mengikut {mode}",
+            "add": "Tambah coworker",
+            "pick": "Pilih coworker",
+            "allListed": "Semua coworker sudah disenaraikan",
+            "modeFor": "Mod kelulusan {name} pada komputer ini",
+            "untilFor": "Berapa lama {name} mengekalkan modnya",
+            "remove": "Kembali ke mod komputer untuk {name}",
+            "durations": {
+                "none": "Tiada tarikh tamat",
+                "hour": "Selama 1 jam",
+                "tonight": "Sehingga malam ini",
+                "week": "Selama 7 hari"
+            },
+            "noEnd": "Tiada tarikh tamat",
+            "ends": "Tamat {when}",
+            "ended": "Sudah tamat",
+            "exclusions": "Sentiasa bertanya",
+            "exclusionPlaceholder": "git push, ~/.ssh…",
+            "exclusionLabel": "Tambah program atau folder yang sentiasa bertanya",
+            "stopAsking": "Berhenti bertanya untuk {label}"
+        },
+        "screen": "Skrin",
+        "screenOn": "Hidup. Coworker boleh menggunakan satu tetingkapnya, dengan izin anda.",
+        "screenOff": "Mati. Ia hanya boleh dihidupkan daripada aplikasi {brand} pada komputer ini.",
+        "machine": "Mesin",
+        "system": "Sistem",
+        "processor": "Pemproses",
+        "graphics": "Grafik",
+        "memory": "Memori",
+        "folder": "Folder",
+        "remove": "Alih keluar komputer",
+        "removeTitle": "Alih keluar {name}?",
+        "removeBody": "Coworker tidak akan menjalankan apa-apa lagi padanya. Peraturannya dilupakan, dan ia boleh dipautkan semula daripada aplikasi desktop.",
+        "removeConfirm": "Alih keluar",
+        "jobs": "Tugas",
+        "screenGrants": {
+            "window": "{coworker} · {app}",
+            "until": "Sehingga {time}",
+            "always": "Sentiasa",
+            "remove": "Berhenti membenarkan {app}"
+        },
+        "mcpLaunches": {
+            "title": "Pelayan MCP",
+            "remove": "Berhenti membenarkan {server}"
+        }
+    },
+    "linkDialog": {
+        "title": "Pautkan komputer ini",
+        "description": "Coworker dalam ruang kerja ini akan dapat menjalankan arahan di sini",
+        "name": "Nama",
+        "handle": "Dalam sembang: <handle></handle>",
+        "everyone": "Semua orang dalam ruang kerja ini boleh menggunakannya melalui coworker mereka",
+        "approval": "Setiap program baharu meminta kelulusan anda dahulu",
+        "pauseAnyTime": "Jeda atau nyahpaut bila-bila masa dari sini atau dulang sistem",
+        "cancel": "Batal",
+        "link": "Pautkan",
+        "linked": "Dipautkan. Coworker mencapainya sebagai #{handle}"
+    },
+    "computerSelect": {
+        "label": "Berjalan pada",
+        "workspaceMachine": "Mesin ruang kerja",
+        "linkedComputer": "{name} (komputer dipautkan)",
+        "unlinkedComputer": "Komputer yang tidak lagi dipautkan"
+    },
+    "mcpLaunch": {
+        "title": "Mulakan {server} pada <computer></computer>?",
+        "exact": "Arahan ini sahaja",
+        "hidden": "Nilai tersembunyi",
+        "vault": "Vault",
+        "deny": "Tolak",
+        "allow": "Benarkan pelancaran ini",
+        "allowed": "Dibenarkan",
+        "denied": "Ditolak",
+        "failed": "Tidak disimpan pada komputer. Cuba lagi."
+    }
+}

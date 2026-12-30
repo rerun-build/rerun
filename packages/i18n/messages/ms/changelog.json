@@ -1,0 +1,22 @@
+{
+    "eyebrow": "Apa yang baharu · {date}",
+    "seeAll": "Lihat semua kemas kini",
+    "back": "Kembali",
+    "next": "Seterusnya",
+    "done": "Selesai",
+    "corner": {
+        "dismiss": "Abaikan"
+    },
+    "page": {
+        "title": "Apa yang baharu",
+        "count": "{count, plural, other {# kemas kini}}, terbaharu dahulu",
+        "improvements": "Penambahbaikan",
+        "fixes": "Pembaikan",
+        "empty": "Belum ada yang baharu",
+        "summary": {
+            "highlights": "{count, plural, other {# pengumuman}}",
+            "improvements": "{count, plural, other {# penambahbaikan}}",
+            "fixes": "{count, plural, other {# pembaikan}}"
+        }
+    }
+}

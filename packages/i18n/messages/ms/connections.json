@@ -1,0 +1,697 @@
+{
+    "sources": {
+        "kinds": {
+            "included": "Disertakan",
+            "plan": "Pelan",
+            "key": "Kunci API"
+        },
+        "pitch": {
+            "claude": {
+                "title": "Claude Pro atau Max",
+                "hint": "Log masuk dengan akaun Claude anda"
+            },
+            "codex": {
+                "title": "ChatGPT Plus atau Pro",
+                "hint": "Log masuk dengan akaun ChatGPT anda"
+            },
+            "anthropic": {
+                "title": "Anthropic",
+                "hint": "Model Claude, dibil mengikut token"
+            },
+            "openai": {
+                "title": "OpenAI",
+                "hint": "Model GPT, dibil mengikut token"
+            },
+            "google": {
+                "title": "Google",
+                "hint": "Model Gemini, dibil mengikut token"
+            },
+            "openrouter": {
+                "title": "OpenRouter",
+                "hint": "Semua model dengan satu kunci"
+            },
+            "opencode": {
+                "title": "OpenCode Go atau Console",
+                "hint": "Tampal kunci OpenCode anda"
+            },
+            "custom": {
+                "title": "Endpoint tersuai",
+                "hint": "Ollama, LM Studio, vLLM atau mana-mana pelayan serasi OpenAI"
+            },
+            "grok": {
+                "title": "SuperGrok",
+                "hint": "Log masuk dengan akaun xAI anda"
+            },
+            "antigravity": {
+                "title": "Google AI Pro atau Ultra",
+                "hint": "Log masuk dengan akaun Google anda"
+            },
+            "azure": {
+                "title": "Microsoft Azure",
+                "hint": "Bajet Azure syarikat anda"
+            },
+            "microsoft": {
+                "title": "Microsoft 365 Copilot",
+                "hint": "Log masuk dengan akaun kerja anda"
+            },
+            "kimi": {
+                "title": "Kimi Code",
+                "hint": "Log masuk dengan akaun Kimi anda"
+            }
+        },
+        "summary": "{kind} · {count, plural, other {# model}}",
+        "summaryWindow": "{name} {percent}",
+        "creditPaused": "Kredit {brand} dijeda",
+        "creditNotIncluded": "Tidak termasuk dalam pelan anda",
+        "creditUsed": "{percent}% kredit bulan ini telah digunakan",
+        "creditUsedUpOn": "Kredit bulanan habis, kembali pada {date}",
+        "creditUsedUpNextMonth": "Kredit bulanan habis, kembali bulan depan",
+        "creditBackOn": "pada {date}",
+        "creditBackNextMonth": "bulan depan",
+        "windows": {
+            "session": "Sesi",
+            "fiveHour": "5 jam",
+            "groupFiveHour": "{label} 5 jam",
+            "weekly": "Mingguan",
+            "monthly": "Bulanan",
+            "modelWeekly": "{label} mingguan",
+            "modelWeeklyUnnamed": "Mingguan model",
+            "monthlyCredit": "Kredit bulanan",
+            "credit": "Kredit"
+        },
+        "windowResets": "diset semula {when}",
+        "tiers": {
+            "fast": "Cepat dan murah",
+            "smart": "Paling pintar"
+        },
+        "opencodePlan": {
+            "go": "Termasuk dalam Go",
+            "console": "Kredit Console",
+            "free": "Percuma"
+        },
+        "unavailable": {
+            "opencodeRetired": "Tidak lagi ditawarkan oleh OpenCode",
+            "codexOutdated": "Codex CLI usang pada box ini",
+            "notInChatgptPlan": "Tiada dalam pelan ChatGPT anda",
+            "notInGrokPlan": "Tiada dalam pelan Grok anda",
+            "notInGooglePlan": "Tiada dalam pelan Google AI anda",
+            "azureNoQuota": "Tiada kuota pada langganan Azure anda",
+            "notInCopilotLicense": "Tiada dalam lesen Copilot anda",
+            "notInKimiPlan": "Tiada dalam pelan Kimi Code anda"
+        },
+        "pricePerMillion": "{input} masuk · {output} keluar /J",
+        "guide": {
+            "anthropic": {
+                "title": "Cara mendapatkan kunci Anthropic anda",
+                "step1": "Buka [Anthropic Console](https://console.anthropic.com/settings/keys) dan log masuk.",
+                "step2": "Klik **Create Key** dan namakannya, contohnya \"{brand}\".",
+                "step3": "Salin kunci itu (bermula dengan `sk-ant-`) dan tampal di atas. Ia dipaparkan sekali sahaja."
+            },
+            "openai": {
+                "title": "Cara mendapatkan kunci OpenAI anda",
+                "step1": "Buka [OpenAI API keys](https://platform.openai.com/api-keys) dan log masuk.",
+                "step2": "Klik **Create new secret key** dan namakannya, contohnya \"{brand}\".",
+                "step3": "Salin kunci itu (bermula dengan `sk-`) dan tampal di atas. Ia dipaparkan sekali sahaja."
+            },
+            "google": {
+                "title": "Cara mendapatkan kunci Google anda",
+                "step1": "Buka [Google AI Studio](https://aistudio.google.com/apikey) dan log masuk dengan akaun Google anda.",
+                "step2": "Klik **Create API key** dan pilih projek Google Cloud.",
+                "step3": "Salin kunci itu dan tampal di atas."
+            },
+            "openrouter": {
+                "title": "Cara mendapatkan kunci OpenRouter anda",
+                "step1": "Buka [OpenRouter keys](https://openrouter.ai/keys) dan log masuk.",
+                "step2": "Klik **Create API Key**, dan tambah kredit jika baki anda kosong.",
+                "step3": "Salin kunci itu (bermula dengan `sk-or-`) dan tampal di atas. Ia dipaparkan sekali sahaja."
+            },
+            "opencode": {
+                "title": "Cara mendapatkan kunci OpenCode anda",
+                "step1": "Buka [OpenCode](https://opencode.ai/auth) dan log masuk.",
+                "step2": "Langgan **OpenCode Go**, atau tambah kredit untuk menggunakan model Console.",
+                "step3": "Cipta kunci API, salin (bermula dengan `oc_sk_`) dan tampal di atas."
+            }
+        },
+        "creditManagedUsed": "{percent}% kredit telah digunakan",
+        "creditManagedUsedUp": "Kredit habis",
+        "creditBackManaged": "sebaik ditambah semula"
+    },
+    "noPlan": {
+        "trialText": "Mulakan percubaan percuma untuk menyambungkan pelan Claude, pelan ChatGPT atau kunci API anda sendiri.",
+        "subscribeText": "Langgan untuk menyambungkan pelan Claude, pelan ChatGPT atau kunci API anda sendiri.",
+        "startTrial": "Mula percubaan percuma",
+        "subscribe": "Langgan"
+    },
+    "baseUrl": {
+        "label": "URL asas tersuai",
+        "helper": "Hantar permintaan ke penghala anda sendiri yang serasi dengan OpenRouter",
+        "inputLabel": "URL asas OpenRouter"
+    },
+    "openaiBaseUrl": {
+        "label": "Endpoint serantau",
+        "helper": "Untuk projek dengan residensi data, seperti eu.api.openai.com untuk Eropah",
+        "inputLabel": "URL asas OpenAI"
+    },
+    "planLimits": {
+        "title": "Penggunaan pelan",
+        "empty": "Penggunaan muncul selepas pelaksanaan seterusnya.",
+        "updatedJustNow": "Baru sahaja dikemas kini",
+        "updatedAgo": "Dikemas kini {age} lalu",
+        "used": "{percent} digunakan",
+        "usedWithReset": "{percent} digunakan, {reset}",
+        "resetsToday": "diset semula {time}",
+        "resetsOn": "diset semula {day}, {time}"
+    },
+    "meter": {
+        "planLimit": "Had {name} digunakan",
+        "monthlyCredits": "Kredit bulanan digunakan"
+    },
+    "status": {
+        "paused": "Dijeda",
+        "notIncluded": "Tidak termasuk",
+        "creditsUsedUp": "Kredit habis",
+        "signInAgain": "Log masuk semula",
+        "keyRejected": "Kunci ditolak",
+        "keyMissing": "Kunci tiada",
+        "ready": "Sedia"
+    },
+    "subtitle": {
+        "included": "Disertakan dengan pelan anda",
+        "notIncluded": "Tidak termasuk dalam pelan anda",
+        "apiKey": "Kunci API {provider}"
+    },
+    "key": {
+        "label": "Kunci API",
+        "placeholder": "Tampal kunci anda"
+    },
+    "name": {
+        "label": "Nama",
+        "helper": "Dipaparkan dalam pemilih model setiap coworker"
+    },
+    "becomesDefault": "Ini menjadi lalai ruang kerja: setiap coworker tanpa model sendiri akan berjalan dengannya.",
+    "connecting": "Menyambung…",
+    "errors": {
+        "nameRequired": "Beri nama kepada sambungan ini",
+        "createFailed": "Gagal mencipta sambungan",
+        "renameFailed": "Gagal menamakan semula sambungan",
+        "saveFailed": "Gagal menyimpan",
+        "startFailed": "Tidak dapat memulakan sambungan",
+        "saveTokenFailed": "Gagal menyimpan token",
+        "saveConnectionFailed": "Gagal menyimpan sambungan",
+        "codeExpired": "Kod tamat tempoh, mulakan semula",
+        "deleteFailed": "Gagal memadam sambungan",
+        "defaultFailed": "Gagal menukar model lalai",
+        "backupsFailed": "Gagal menyimpan model sandaran",
+        "routesFailed": "Gagal menyimpan laluan",
+        "smartRoutingForAllFailed": "Gagal meletakkan coworker pada Penghalaan pintar"
+    },
+    "addProvider": {
+        "addKey": "Tambah kunci"
+    },
+    "remove": {
+        "button": "Alih keluar {name}",
+        "confirmTitle": "Alih keluar {name}?",
+        "confirm": "Alih keluar",
+        "removed": "{name} dialih keluar",
+        "checking": "Menyemak apa yang masih berjalan padanya…",
+        "fallBack": {
+            "agents": "{agents} akan kembali ke model lalai ruang kerja.",
+            "automations": "{count, plural, other {# automasi}} akan kembali ke model lalai ruang kerja.",
+            "both": "{agents} dan {count, plural, other {# automasi}} akan kembali ke model lalai ruang kerja."
+        },
+        "holdsDefault": "Ia memegang model lalai ruang kerja, yang akan dikosongkan: setiap coworker yang tidak memilih model akan kembali ke {brand}.",
+        "nothingRuns": "Bukti kelayakan dialih keluar daripada Box. Tiada apa berjalan padanya.",
+        "released": {
+            "agents": "{agents} kini berjalan pada model lalai ruang kerja.",
+            "automations": "{count, plural, other {# automasi}} kini berjalan pada model lalai ruang kerja.",
+            "both": "{agents} dan {count, plural, other {# automasi}} kini berjalan pada model lalai ruang kerja."
+        },
+        "defaultCleared": "Lalai ruang kerja telah dikosongkan."
+    },
+    "customModels": {
+        "remove": "Alih keluar",
+        "add": "Tambah",
+        "addCustom": "Tambah model tersuai",
+        "openrouterHint": "Tambah mana-mana id model OpenRouter (cth. <mono>x-ai/grok-4</mono>).",
+        "serverHint": "Tambah model yang disediakan pelayan tetapi tidak disenaraikan (cth. <mono>llama3.3:70b</mono>).",
+        "idPlaceholder": "id model"
+    },
+    "models": {
+        "title": "Model",
+        "defaultModel": "Model lalai",
+        "turnOff": "Matikan {model}",
+        "turnOn": "Hidupkan {model}",
+        "lockDefault": "Ini model lalai. Pilih lalai lain dahulu.",
+        "lockLast": "Coworker perlukan sekurang-kurangnya satu model daripada sumber ini.",
+        "lockCustom": "Model tersuai. Alih keluar di bawah.",
+        "availableEmpty": "Seret model ke sini supaya coworker boleh menggunakannya.",
+        "hidden": "Dimatikan",
+        "hiddenEmpty": "Seret model ke sini supaya coworker tidak menggunakannya.",
+        "picker": {
+            "title": "Dalam pemilih model",
+            "hint": "Coworker melihatnya dalam susunan ini."
+        },
+        "hiddenHint": "Coworker tidak boleh memilih model ini."
+    },
+    "opencode": {
+        "goTitle": "Termasuk dalam OpenCode Go",
+        "goHint": "Dibayar oleh pelan Go anda. Model percuma dimatikan sehingga anda menghidupkannya.",
+        "consoleTitle": "Console, dibayar dengan kredit anda",
+        "consoleHint": "Dibil mengikut token, mati sehingga anda menghidupkannya.",
+        "included": "Disertakan",
+        "credits": "Kredit",
+        "free": "Percuma",
+        "new": "Baharu",
+        "noVision": "Tiada penglihatan",
+        "search": "Cari model",
+        "emptySection": "Tiada model OpenCode di sini buat masa ini.",
+        "noMatch": "Tiada model sepadan dengan “{query}”."
+    },
+    "detail": {
+        "readOnly": "{reason}.",
+        "keyReplaced": "Kunci diganti",
+        "signedInAgain": "Log masuk semula berjaya",
+        "creditsTitle": "Kredit bulan ini",
+        "topUp": "Tambah nilai",
+        "creditsUsedUpOn": "Coworker yang berjalan pada {brand} dijeda sehingga kredit kembali pada {date}. Tambah nilai atau pilih model lalai lain supaya mereka terus bekerja.",
+        "creditsUsedUpNextMonth": "Coworker yang berjalan pada {brand} dijeda sehingga kredit kembali bulan depan. Tambah nilai atau pilih model lalai lain supaya mereka terus bekerja.",
+        "creditsIncluded": "Disertakan dengan pelan {brand} anda. Tiada kunci, tiada apa perlu disediakan.",
+        "creditsNotIncluded": "Pelan anda tiada kredit {brand}. Tambah pelan atau kunci API dan pilih sebagai lalai supaya coworker anda terus bekerja, atau tambah nilai kredit {brand}.",
+        "signInRejected": "Log masuk ini ditolak. Coworker yang menggunakannya dihentikan sehingga anda log masuk semula.",
+        "signInExpired": "Log masuk ini tamat tempoh. Coworker yang menggunakannya dihentikan sehingga anda log masuk semula.",
+        "reconnected": "Coworker anda bermula semula",
+        "keyRejected": "Kunci ini ditolak. Coworker yang menggunakannya dihentikan sehingga anda menampal kunci baharu.",
+        "keyMissing": "Tiada kunci dalam rekod. Coworker yang menggunakannya dihentikan sehingga anda menampalnya."
+    },
+    "panel": {
+        "adminOnly": "Hanya pentadbir boleh menukar penyedia AI",
+        "groups": {
+            "default": "Model lalai",
+            "routes": "Laluan",
+            "backups": "Sandaran",
+            "lastResort": "Pilihan terakhir"
+        },
+        "default": {
+            "via": "Melalui {source}. Coworker tanpa model sendiri berjalan dengannya.",
+            "pausedPick": "Kredit {brand} dijeda, jadi coworker tanpa model sendiri turut dijeda. Pilih model lain supaya mereka terus bekerja.",
+            "pausedAdd": "Kredit {brand} dijeda, jadi coworker tanpa model sendiri turut dijeda. Tambah pelan atau kunci API supaya mereka terus bekerja.",
+            "notIncludedPick": "Pelan anda tiada kredit {brand}, jadi coworker tanpa model sendiri tidak boleh berjalan. Pilih model lain supaya mereka terus bekerja.",
+            "notIncludedAdd": "Pelan anda tiada kredit {brand}, jadi coworker tanpa model sendiri tidak boleh berjalan. Tambah pelan atau kunci API supaya mereka terus bekerja.",
+            "usedUpOnPick": "Kredit {brand} habis sehingga kembali pada {date}, jadi coworker tanpa model sendiri dijeda. Pilih model lain supaya mereka terus bekerja.",
+            "usedUpOnAdd": "Kredit {brand} habis sehingga kembali pada {date}, jadi coworker tanpa model sendiri dijeda. Tambah pelan atau kunci API supaya mereka terus bekerja.",
+            "usedUpNextMonthPick": "Kredit {brand} habis sehingga kembali bulan depan, jadi coworker tanpa model sendiri dijeda. Pilih model lain supaya mereka terus bekerja.",
+            "usedUpNextMonthAdd": "Kredit {brand} habis sehingga kembali bulan depan, jadi coworker tanpa model sendiri dijeda. Tambah pelan atau kunci API supaya mereka terus bekerja.",
+            "stopped": "Coworker tanpa model sendiri dihentikan. Baiki {source} atau pilih model lain.",
+            "noOtherModel": "Tiada model lain yang sedia. Tambah pelan atau kunci API dahulu.",
+            "change": "Tukar",
+            "noAiPick": "Coworker tanpa model sendiri tidak boleh berjalan. Pilih model lain supaya mereka terus bekerja.",
+            "noAiAdd": "Coworker tanpa model sendiri tidak boleh berjalan. Tambah pelan atau kunci API supaya mereka terus bekerja."
+        },
+        "routes": {
+            "auto": "Penghalaan pintar",
+            "otherwise": "Selain itu",
+            "followsDefault": "Model lalai ({model})",
+            "add": "Tambah laluan",
+            "full": "Sehingga {max} laluan",
+            "notReady": "{source} belum sedia: laluan ini berjalan pada model lalai",
+            "remove": "Padam laluan",
+            "done": "Selesai",
+            "removeExample": "Alih keluar “{example}”",
+            "pickTemplate": "Jenis tugas apa?",
+            "custom": {
+                "name": "Laluan tersuai",
+                "description": "Huraikan jenis tugas anda sendiri"
+            },
+            "templates": {
+                "quick": {
+                    "name": "Soalan ringkas",
+                    "description": "bertanya soalan fakta ringkas, definisi atau carian pantas",
+                    "example1": "Pukul berapa sekarang di Tokyo?",
+                    "example2": "Apa maksud EBITDA?"
+                },
+                "rewrite": {
+                    "name": "Tulis semula dan terjemah",
+                    "description": "meminta teks yang disertakan ditulis semula, dipendekkan, disemak, diterjemah atau diformat",
+                    "example1": "Pendekkan e-mel ini",
+                    "example2": "Terjemahkan ini ke bahasa Sepanyol"
+                },
+                "summaries": {
+                    "name": "Ringkasan",
+                    "description": "meminta ringkasan e-mel, dokumen, halaman web atau perbualan",
+                    "example1": "Ringkaskan perbualan ini",
+                    "example2": "Apa isi PDF ini?"
+                },
+                "digests": {
+                    "name": "Ikhtisar rutin",
+                    "description": "meminta ikhtisar berkala atau kemas kini status, seperti yang dibuat rutin",
+                    "example1": "Ringkasan harian prospek baharu",
+                    "example2": "Status mingguan tiket terbuka"
+                },
+                "inbox": {
+                    "name": "Isih peti masuk",
+                    "description": "meminta e-mel atau mesej masuk diisih, dilabel atau diarkibkan, tanpa menulis kepada sesiapa",
+                    "example1": "Isih e-mel saya yang belum dibaca",
+                    "example2": "Arkibkan surat berita"
+                },
+                "code": {
+                    "name": "Kod",
+                    "description": "meminta kod atau skrip ditulis, disemak atau dinyahpepijat",
+                    "example1": "Baiki ujian yang gagal dalam repositori ini",
+                    "example2": "Tulis skrip yang menamakan semula fail ini"
+                },
+                "planning": {
+                    "name": "Perancangan dan strategi",
+                    "description": "meminta pelan, strategi atau keputusan yang menimbang pilihan",
+                    "example1": "Rancang pelancaran tawaran baharu kami",
+                    "example2": "Patutkah kami naikkan harga?"
+                },
+                "analysis": {
+                    "name": "Analisis mendalam",
+                    "description": "meminta analisis data, angka atau dokumen dalam beberapa langkah dan membuat kesimpulan",
+                    "example1": "Mengapa jualan merosot bulan lalu?",
+                    "example2": "Bandingkan tiga kontrak ini"
+                },
+                "clients": {
+                    "name": "Mesej pelanggan",
+                    "description": "meminta sesuatu ditulis yang akan dibaca pelanggan atau prospek",
+                    "example1": "Jawab aduan pelanggan ini",
+                    "example2": "Tulis cadangan untuk prospek ini"
+                }
+            },
+            "whenPlaceholder": "bertanya soalan ringkas, carian atau ringkasan",
+            "thenRun": "Jalankan pada",
+            "exampleAdd": "Contoh",
+            "examplesFull": "Sehingga {max} contoh",
+            "name": "Nama laluan",
+            "when": "Apabila mesej pertama…",
+            "toggle": "Penghalaan auto",
+            "autoLead": "Hantar setiap sembang ke model yang sesuai",
+            "forAll": "Guna untuk semua coworker",
+            "forAllNoRoute": "Tambah laluan dahulu",
+            "forAllTitle": "Penghalaan pintar untuk semua coworker?",
+            "forAllDescription": "Model masing-masing jadi sandaran.",
+            "forAllConfirm": "Guna untuk semua",
+            "forAllDone": "{count, plural, other {# coworker}} kini pada Penghalaan pintar",
+            "forAllAlready": "Semua coworker sudah pada Penghalaan pintar",
+            "forAllFailed": "{count, plural, other {# coworker}} tidak dimasukkan ke Penghalaan pintar: {names}",
+            "groupLight": "Lebih ringan · {model}",
+            "groupStrong": "Lebih kuat · {model}"
+        },
+        "backups": {
+            "add": "Tambah sandaran",
+            "addHint": "Mengambil alih apabila pelan habis atau log keluar",
+            "rank": "{rank, selectordinal, one {ke-#} other {ke-#}} · melalui {source}",
+            "rankNotReady": "{rank, selectordinal, one {ke-#} other {ke-#}} · {source} belum sedia, dilangkau",
+            "moveUp": "Alih {model} ke atas",
+            "moveDown": "Alih {model} ke bawah",
+            "remove": "Alih keluar {model}",
+            "full": "Sehingga {max} sandaran",
+            "noneLeft": "Tiada model lain yang sedia. Tambah pelan atau kunci API dahulu.",
+            "credit": {
+                "title": "Kredit {brand} sebagai pilihan terakhir",
+                "description": "Hanya apabila tiada pelan boleh menjawab"
+            }
+        },
+        "addSubscription": "Tambah langganan",
+        "addApiKey": "Tambah kunci API",
+        "sections": {
+            "models": {
+                "label": "Penghalaan",
+                "description": "Model mana berjalan, dan apa mengambil alih"
+            },
+            "plans": {
+                "label": "Langganan",
+                "description": "Guna pelan yang anda sudah bayar"
+            },
+            "keys": {
+                "label": "Kunci API",
+                "description": "Bayar penyedia anda terus, mengikut token"
+            }
+        },
+        "boxRoutes": {
+            "menu": "Penghalaan pintar",
+            "title": "Penghalaan pintar",
+            "follow": "Laluan ruang kerja",
+            "followsReason": "Guna laluan sendiri untuk menukarnya",
+            "workspace": "Ruang kerja",
+            "scope": "Laluan untuk",
+            "done": "Selesai",
+            "followsLine": "Mengikut laluan ruang kerja",
+            "ownLine": "Laluan sendiri",
+            "customize": "Sesuaikan",
+            "reset": "Guna laluan ruang kerja",
+            "resetTitle": "Padam laluan Box ini?",
+            "ownDot": "Mempunyai laluan sendiri"
+        }
+    },
+    "chatgpt": {
+        "allowStep": "Benarkan log masuk dengan kod dalam ChatGPT",
+        "openSettings": "Buka tetapan ChatGPT",
+        "alreadyOn": "Sudah dihidupkan",
+        "codeStep": "Masukkan kod di OpenAI",
+        "remarks": {
+            "connected": "Semua sedia!",
+            "starting": "Mendapatkan kod",
+            "expired": "Kod itu sudah tamat tempoh.",
+            "stuck": "Masih tiada apa-apa daripada OpenAI.",
+            "waiting": "Menunggu OpenAI",
+            "grabCode": "Sekarang dapatkan kod.",
+            "turnOn": "Hidupkan ini sekali sahaja."
+        },
+        "setting": {
+            "path": "Di mana tetapan itu dalam ChatGPT",
+            "settings": "Tetapan",
+            "security": "Keselamatan",
+            "deviceCode": "Aktifkan pengesahan kod peranti untuk Codex"
+        },
+        "adminSwitches": "Pentadbir ChatGPT anda menghidupkannya untuk seluruh ruang kerja. <copy></copy>",
+        "plusOrPro": "Saya guna Plus atau Pro",
+        "businessQuestion": "Guna ChatGPT Business atau Enterprise?",
+        "copyCode": "Salin kod",
+        "enterCode": "Masukkannya di <link>halaman OpenAI</link> dan luluskan. Tetingkap ini akan mengesannya sendiri.",
+        "opening": "OpenAI sedang dibuka dalam tab baharu",
+        "gettingCode": "Mendapatkan kod…",
+        "newCode": "Dapatkan kod baharu",
+        "getCode": "Dapatkan kod",
+        "stuck": {
+            "expiredAdmin": "Kod tamat tempoh. Pentadbir anda mungkin belum membenarkan log masuk dengan kod. <copy></copy>",
+            "errorAdmin": "Ralat pada halaman OpenAI? Pentadbir anda mungkin belum membenarkan log masuk dengan kod. <copy></copy>",
+            "expiredSelf": "Kod tamat tempoh. Log masuk dengan kod mungkin masih dimatikan: hidupkan dalam <link>Tetapan → Keselamatan</link>, kemudian dapatkan kod baharu.",
+            "errorSelf": "Ralat pada halaman OpenAI? Log masuk dengan kod mungkin masih dimatikan: hidupkan dalam <link>Tetapan → Keselamatan</link>, kemudian masukkan kod semula."
+        },
+        "copied": "Disalin",
+        "copyMessage": "Salin mesej untuk mereka",
+        "adminMessage": "Hai! Boleh tolong hidupkan \"Aktifkan pengesahan kod peranti untuk Codex\" dalam tetapan ruang kerja ChatGPT kita? Saya perlukannya untuk menyambungkan pelan ChatGPT saya kepada {brand}."
+    },
+    "claude": {
+        "remarks": {
+            "idle": "Saya tunggu di sini.",
+            "waiting": "Tampal apa yang Claude berikan.",
+            "checking": "Menyemak",
+            "connected": "Semua sedia!"
+        },
+        "approveStep": "Luluskan {brand} di Claude",
+        "opening": "Claude sedang dibuka dalam tab baharu",
+        "openAgain": "Buka Claude semula",
+        "open": "Buka Claude",
+        "pasteStep": "Tampal kod",
+        "checkingCode": "Menyemak kod…",
+        "codeAccepted": "Kod diterima",
+        "codePlaceholder": "Kod daripada Claude",
+        "paste": "Tampal",
+        "pasteHint": "Tampal dalam medan dengan ⌘V atau Ctrl+V."
+    },
+    "nameStep": {
+        "title": "Namakannya",
+        "remark": "Terakhir sekali: nama.",
+        "fieldLabel": "Nama sambungan",
+        "saving": "Menyimpan…",
+        "done": "Selesai",
+        "helper": "Dipaparkan dalam pemilih model setiap coworker."
+    },
+    "custom": {
+        "server": "Pelayan",
+        "other": "Lain-lain",
+        "baseUrl": "URL asas",
+        "checkingAddress": "Menyemak pelayan di alamat ini…",
+        "keyOptionalPlaceholder": "Tiada untuk pelayan setempat",
+        "modelId": "Id model",
+        "connect": "Sambung",
+        "endpoint": "Endpoint",
+        "contextWindow": "Tetingkap konteks",
+        "contextWindowHelper": "Dalam token, untuk model yang saiznya tidak ditetapkan oleh pelayan",
+        "vision": "Model melihat imej",
+        "visionHelper": "Tangkapan skrin dan komputer memerlukannya",
+        "responsesApi": "Guna Responses API",
+        "responsesApiHelper": "Untuk semua model. Yang memerlukannya bertukar sendiri",
+        "retryAttempts": "Percubaan",
+        "retryAttemptsHelper": "{min} hingga {max}, apabila pelayan gagal",
+        "retryDelay": "Tunggu pertama, dalam saat",
+        "retryDelayHelper": "{min} hingga {max}, digandakan setiap kali",
+        "retryLater": "Jalankan rutin semula kemudian",
+        "retryLaterHelper": "Setiap {minutes} minit, selama {hours, plural, =1 {sejam} other {# jam}}",
+        "probe": {
+            "unreachableCloud": "Tidak dapat mencapai {host}. Ia mesti alamat awam yang memberi respons.",
+            "unreachableLocal": "Tidak dapat mencapai {host}. Pastikan pelayan berjalan dan boleh dicapai dari enjin.",
+            "unauthorized": "Pelayan menolak kunci ini. Pastikan ia disalin sepenuhnya.",
+            "forbiddenNoKey": "Pelayan menolak permintaan tanpa kunci ({status}). Di sebalik terowong, Ollama memerlukan --http-host-header localhost:11434 pada terowong. Di sebalik Cloudflare Access, tambah token perkhidmatannya sebagai pengepala. Jika tidak, tampal kunci yang dijangka oleh pelayan.",
+            "notListed": "Pelayan ini tidak menyenaraikan modelnya. Taip id model yang hendak dijalankan.",
+            "refused": "Pelayan menolak {model}: {detail}",
+            "refusedPlain": "Pelayan menolak {model}.",
+            "refusedUnnamedDetail": "Pelayan menolak model ini: {detail}",
+            "refusedUnnamed": "Pelayan menolak model ini.",
+            "unauthorizedHeaders": "Pelayan menolak permintaan ({status}). Pastikan kunci dan pengepala disalin sepenuhnya.",
+            "cloudflareAccess": "Cloudflare Access menolak permintaan ini. Tambah token perkhidmatannya sebagai pengepala: CF-Access-Client-Id dan CF-Access-Client-Secret."
+        },
+        "headers": {
+            "add": "Tambah pengepala",
+            "addOne": "Tambah pengepala",
+            "title": "Pengepala",
+            "helper": "Dihantar dengan setiap permintaan, seperti token perkhidmatan Cloudflare Access",
+            "name": "Pengepala",
+            "value": "Nilai",
+            "saved": "Disimpan, taip untuk ganti",
+            "saveFailed": "Pengepala tidak dapat disimpan.",
+            "invalid": "Semak pengepala {name}: ia memerlukan nilai daripada aksara biasa, dan nama daripada huruf, digit dan sengkang, digunakan sekali dan bukan Authorization, Host atau Content-Type.",
+            "removeTitle": "Alih keluar pengepala {name}?",
+            "removeDescription": "Permintaan kepada pelayan tidak lagi membawanya. Pelayan yang memerlukannya akan menolak.",
+            "remove": "Alih keluar"
+        }
+    },
+    "grok": {
+        "codeStep": "Dapatkan kod daripada xAI",
+        "approveStep": "Luluskannya di xAI",
+        "getCode": "Dapatkan kod",
+        "gettingCode": "Mendapatkan kod…",
+        "newCode": "Dapatkan kod baharu",
+        "copyCode": "Salin kod",
+        "enterCode": "Masukkannya di <link>halaman xAI</link> dan luluskan. Tetingkap ini akan mengesannya sendiri.",
+        "opening": "xAI sedang dibuka dalam tab baharu",
+        "plans": "Berfungsi dengan pelan Grok yang merangkumi Grok Build, seperti SuperGrok.",
+        "remarks": {
+            "connected": "Semua sedia!",
+            "starting": "Mendapatkan kod",
+            "waiting": "Menunggu xAI",
+            "expired": "Kod itu sudah tamat tempoh.",
+            "retry": "Mari cuba lagi.",
+            "grabCode": "Dapatkan kod dahulu."
+        }
+    },
+    "kimi": {
+        "codeStep": "Dapatkan kod daripada Kimi",
+        "approveStep": "Luluskannya di Kimi",
+        "getCode": "Dapatkan kod",
+        "gettingCode": "Mendapatkan kod…",
+        "newCode": "Dapatkan kod baharu",
+        "copyCode": "Salin kod",
+        "enterCode": "Masukkannya di <link>halaman Kimi</link> dan luluskan.",
+        "opening": "Kimi sedang dibuka dalam tab baharu",
+        "plans": "Perlukan pelan Kimi Code.",
+        "remarks": {
+            "connected": "Semua sedia!",
+            "starting": "Mendapatkan kod",
+            "waiting": "Menunggu Kimi",
+            "expired": "Kod itu sudah tamat tempoh.",
+            "retry": "Mari cuba lagi.",
+            "grabCode": "Dapatkan kod dahulu."
+        }
+    },
+    "antigravity": {
+        "remarks": {
+            "idle": "Saya tunggu di sini.",
+            "waiting": "Tampal apa yang Google berikan.",
+            "checking": "Menyemak",
+            "expired": "Pautan itu sudah tamat tempoh.",
+            "connected": "Semua sedia!"
+        },
+        "signInStep": "Log masuk ke Google",
+        "opening": "Google sedang dibuka dalam tab baharu",
+        "open": "Log masuk dengan Google",
+        "openAgain": "Buka Google semula",
+        "newLink": "Dapatkan pautan baharu",
+        "pasteStep": "Tampal kod",
+        "checkingCode": "Menyemak kod…",
+        "codeAccepted": "Kod diterima",
+        "codePlaceholder": "Kod daripada Google",
+        "paste": "Tampal",
+        "pasteHint": "Tampal dalam medan dengan ⌘V atau Ctrl+V.",
+        "freeTier": "Pada kuota percuma Antigravity. Google AI Pro dan Ultra disertakan dengan akaun Google peribadi."
+    },
+    "foundPlans": {
+        "onComputer": "Telah log masuk pada komputer ini",
+        "connect": "Sambung",
+        "later": "Bukan sekarang",
+        "pair": {
+            "title": "Guna {plan} dalam {brand}?",
+            "titleMany": "Guna pelan AI anda dalam {brand}?",
+            "linked": "Pelan AI anda dipautkan ke {brand}"
+        }
+    },
+    "azure": {
+        "endpoint": "Endpoint",
+        "deployments": "Deployment",
+        "connect": "Sambung",
+        "endpointInvalid": "Tampal endpoint sumber Azure AI Foundry anda.",
+        "limits": "Had",
+        "perMinute": "{requests} permintaan · {tokens} token seminit",
+        "noQuota": "Belum ada kuota",
+        "requestQuota": "Minta kuota",
+        "addHint": "Deployment yang dibuat dalam Azure AI Foundry selepas itu.",
+        "deploymentPlaceholder": "nama deployment",
+        "addDeployment": "Tambah deployment",
+        "signInStep": "Log masuk dengan Microsoft",
+        "signIn": "Log masuk dengan Microsoft",
+        "pickStep": "Langganan dan model",
+        "createStep": "Cipta",
+        "subscription": "Langganan",
+        "resource": "Sumber",
+        "newResource": "Sumber baharu, Sweden Central (EU)",
+        "models": "Model",
+        "anyRegion": "Mungkin berjalan di luar EU",
+        "alreadyDeployed": "Sudah digunakan",
+        "create": "Cipta",
+        "useKey": "Guna endpoint dan kunci",
+        "useMicrosoft": "Log masuk dengan Microsoft",
+        "signInFailed": "Log masuk Microsoft tidak selesai.",
+        "setupFailed": "Azure tidak dapat menyelesaikan persediaan.",
+        "partner": {
+            "organization": "Organisasi",
+            "country": "Negara",
+            "industry": "Industri"
+        },
+        "progress": {
+            "creating": "Mencipta {name}",
+            "reused": "Menggunakan {name}",
+            "deployed": "{model} digunakan",
+            "notDeployed": "{model} tidak digunakan: {reason}",
+            "tooSlow": "Azure mengambil masa terlalu lama. Cuba lagi dalam beberapa minit."
+        },
+        "remarks": {
+            "idle": "Log masuk dengan akaun langganan Azure anda.",
+            "signing-in": "Menunggu Microsoft…",
+            "choosing": "Pilih tempat coworker anda berjalan.",
+            "creating": "Sedang menyediakan…",
+            "connected": "Coworker anda boleh berjalan padanya.",
+            "retry": "Ada sesuatu yang tidak kena. Cuba lagi."
+        }
+    },
+    "microsoft": {
+        "codeStep": "Dapatkan kod daripada Microsoft",
+        "approveStep": "Luluskannya di Microsoft",
+        "getCode": "Dapatkan kod",
+        "gettingCode": "Mendapatkan kod…",
+        "newCode": "Dapatkan kod baharu",
+        "copyCode": "Salin kod",
+        "enterCode": "Masukkannya di <link>halaman Microsoft</link> dan log masuk dengan akaun kerja anda. Tetingkap ini akan mengesannya sendiri.",
+        "opening": "Microsoft sedang dibuka dalam tab baharu",
+        "plans": "Berfungsi dengan lesen Microsoft 365 Copilot berbayar.",
+        "remarks": {
+            "connected": "Coworker anda boleh berjalan pada Copilot.",
+            "starting": "Mendapatkan kod",
+            "waiting": "Menunggu Microsoft",
+            "expired": "Kod itu sudah tamat tempoh.",
+            "retry": "Mari cuba lagi.",
+            "grabCode": "Dapatkan kod dahulu."
+        }
+    }
+}

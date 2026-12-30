@@ -1,0 +1,22 @@
+{
+    "states": {
+        "done": "Selesai",
+        "error": "Gagal",
+        "question": "Soalan",
+        "approval": "Perlu kelulusan",
+        "connector": "Perlu aplikasi",
+        "info": "Kemas kini"
+    },
+    "subtitle": "{source} · {state}",
+    "androidTitle": "{agent} · {subtitle}",
+    "fallbackAgent": "coworker anda",
+    "mention": {
+        "title": "{name} menyebut anda",
+        "body": "Dalam {agent}: {message}"
+    },
+    "paymentFailed": {
+        "title": "Pembayaran {brand} anda tidak berjaya",
+        "body": "Kemas kini kad anda sebelum {date} supaya coworker anda terus berjalan. Pautannya ada dalam e-mel kami.",
+        "storeBody": "{store, select, apple {Kemas kini kaedah pembayaran anda di App Store sebelum {date} supaya coworker anda terus berjalan.} other {Kemas kini kaedah pembayaran anda di Google Play sebelum {date} supaya coworker anda terus berjalan.}}"
+    }
+}

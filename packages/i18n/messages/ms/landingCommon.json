@@ -1,0 +1,463 @@
+{
+    "site": {
+        "title": "Rerun: ejen AI untuk perniagaan, pada mana-mana model AI",
+        "description": "Pasukan coworker AI untuk jualan, sokongan, pemasaran dan admin. Jalan sepanjang hari, laptop tertutup, dengan pelan ChatGPT atau Claude. {trialDays} hari {free}."
+    },
+    "nav": {
+        "items": {
+            "features": "Ciri",
+            "useCases": "Kegunaan",
+            "industries": "Industri",
+            "templates": "Templat",
+            "whiteLabel": "White label",
+            "pricing": "Harga",
+            "affiliates": "Afiliat",
+            "community": "Komuniti"
+        },
+        "features": {
+            "coworkers": {
+                "label": "Coworker",
+                "description": "Serahkan tugas, ia pulangkan hasil yang siap."
+            },
+            "coworker-manager": {
+                "label": "Pengurus coworker",
+                "description": "Cakap keperluan anda, ia beritahu Coworker yang tepat."
+            },
+            "computer-use": {
+                "label": "Guna komputer",
+                "description": "Bekerja dalam aplikasi anda seperti manusia."
+            },
+            "tools": {
+                "label": "{count}+ alat disertakan",
+                "description": "Gmail, Stripe, HubSpot dan mana-mana pelayan MCP."
+            },
+            "human-in-the-loop": {
+                "label": "Kawalan di tangan anda",
+                "description": "Tanya dulu sebelum buat hal yang penting."
+            },
+            "runs-24-7": {
+                "label": "Jalan 24/7, di awan",
+                "description": "Malam, hujung minggu, laptop tutup: tetap jalan."
+            },
+            "second-brain": {
+                "label": "Otak kedua",
+                "description": "Ia tahu tawaran, pasaran dan nada anda."
+            },
+            "workspaces": {
+                "label": "Ruang kerja",
+                "description": "Satu akaun, ruang kerja bagi setiap perniagaan."
+            },
+            "invite-your-team": {
+                "label": "Jemput seluruh pasukan",
+                "description": "Semua orang, tanpa kos tambahan, di papan yang sama."
+            },
+            "coworkers-work-together": {
+                "label": "Coworker bekerjasama",
+                "description": "Seorang cari prospek, seorang lagi hubungi mereka."
+            }
+        },
+        "industries": {
+            "agencies": {
+                "label": "Agensi",
+                "description": "Pelanggan baharu, penyampaian dan laporan klien."
+            },
+            "freelancers": {
+                "label": "Kerja bebas",
+                "description": "Kerja pejabat yang anda tak pernah sempat buat."
+            },
+            "ecommerce": {
+                "label": "E-dagang",
+                "description": "Pesanan, stok, ulasan dan pesaing."
+            },
+            "real-estate": {
+                "label": "Hartanah",
+                "description": "Penjual, pertanyaan, senarai dan sewaan."
+            },
+            "startups": {
+                "label": "Startup",
+                "description": "Saluran jualan, pelancaran, metrik dan sokongan."
+            },
+            "saas": {
+                "label": "SaaS",
+                "description": "Churn, maklum balas, keluaran dan pertanyaan."
+            },
+            "legal": {
+                "label": "Undang-undang & pematuhan",
+                "description": "Kontrak, obligasi, tarikh akhir dan audit."
+            },
+            "recruiting": {
+                "label": "Pengambilan & HR",
+                "description": "Saringan, temu duga dan susulan calon."
+            }
+        },
+        "useCases": {
+            "findLeads": {
+                "label": "Cari prospek",
+                "description": "Iklan jawatan, saiz syarikat dan CRM, disilangkan."
+            },
+            "trackSales": {
+                "label": "Pantau jualan",
+                "description": "Hasil, saluran jualan dan helaian, setiap pagi."
+            },
+            "runAds": {
+                "label": "Urus iklan anda",
+                "description": "Belanja disemak harian, yang rugi dijeda."
+            },
+            "watchCompetitors": {
+                "label": "Pantau pesaing",
+                "description": "Harga mereka, pelancaran, jurang kata kunci anda."
+            },
+            "createContent": {
+                "label": "Cipta kandungan",
+                "description": "Daripada carian merosot hingga siaran diterbit semula."
+            },
+            "postSocial": {
+                "label": "Siarkan di media sosial",
+                "description": "Satu siaran setiap pagi, komen dibalas."
+            },
+            "replyCustomers": {
+                "label": "Balas pelanggan",
+                "description": "Perbualan belum dibaca disusun, dibalas ikut nada anda."
+            },
+            "triageInbox": {
+                "label": "Susun peti masuk",
+                "description": "Dilabel, balasan didraf, tinggal dua untuk anda."
+            },
+            "prepareMeetings": {
+                "label": "Sediakan mesyuarat",
+                "description": "Taklimat ringkas sebelum setiap panggilan."
+            },
+            "trackOrders": {
+                "label": "Jejak pesanan",
+                "description": "Yang lewat dikesan, pelanggan dimaklumkan dulu."
+            }
+        },
+        "community": {
+            "experts": {
+                "label": "Pakar",
+                "description": "Layari pembina coworker dan upah mereka."
+            },
+            "discord": {
+                "label": "Discord",
+                "description": "Sertai komuniti dan dapatkan bantuan secara langsung."
+            }
+        },
+        "faq": "Soalan lazim",
+        "solution": "Penyelesaian",
+        "trialCta": "Cuba {trialDays} hari dengan {free}",
+        "openMenu": "Buka menu",
+        "closeMenu": "Tutup menu",
+        "menu": "Menu",
+        "main": "Utama",
+        "login": "Log masuk",
+        "download": "Muat turun",
+        "openWebApp": "Buka aplikasi web",
+        "browseAll": {
+            "label": "Layari semua templat",
+            "description": "Seluruh pustaka, semua kategori di satu halaman."
+        },
+        "allFeatures": "Semua ciri",
+        "allUseCases": "Semua kegunaan",
+        "allIndustries": "Semua industri",
+        "becomeExpert": "Jadi pakar",
+        "startFree": "Mula percuma",
+        "goToApp": "Ke aplikasi",
+        "logo": {
+            "brandKit": "Lihat kit jenama",
+            "copy": "Salin logo (SVG)",
+            "download": "Muat turun logo"
+        },
+        "featureGroups": {
+            "team": "Pasukan anda",
+            "work": "Kerja mereka",
+            "control": "AI dan kawalan anda",
+            "everywhere": "Di mana-mana"
+        },
+        "featurePages": {
+            "coworkers": {
+                "label": "Coworker",
+                "description": "Ejen AI, satu tugas seorang, belajar cara anda bekerja."
+            },
+            "chief-of-staff": {
+                "label": "Chief of Staff",
+                "description": "Cakap apa anda perlu. Ia bina Coworker."
+            },
+            "second-brain": {
+                "label": "Otak kedua",
+                "description": "Syarikat anda, ditulis sekali, dibaca semua Coworker."
+            },
+            "computer-use": {
+                "label": "Guna komputer",
+                "description": "Komputer sendiri di awan, serta Mac atau PC anda."
+            },
+            "your-computer": {
+                "label": "Komputer anda sendiri",
+                "description": "Pautkan Mac atau PC, panggil dengan # dalam sembang."
+            },
+            "tools": {
+                "label": "{connectors}+ aplikasi",
+                "description": "Gmail, Slack, HubSpot atau pelayan MCP anda, disambung sekali."
+            },
+            "routines": {
+                "label": "Rutin",
+                "description": "Sebut bila dengan bahasa biasa, atau biar webhook mulakan."
+            },
+            "lead-data": {
+                "label": "Data prospek & SEO",
+                "description": "E-mel, nombor telefon dan ranking bila diperlukan."
+            },
+            "desktop-app": {
+                "label": "Aplikasi desktop",
+                "description": "Mac, Windows, Linux: tanya dan jawab dari mana-mana aplikasi."
+            },
+            "mobile-app": {
+                "label": "Aplikasi mudah alih",
+                "description": "iPhone, iPad dan Android. Luluskan terus dari pemberitahuan."
+            },
+            "runs-24-7": {
+                "label": "Jalan 24/7",
+                "description": "Mesin awan peribadi yang jalan walau laptop anda ditutup."
+            },
+            "human-in-the-loop": {
+                "label": "Kawalan di tangan anda",
+                "description": "Ia tanya sebelum hantar, berbelanja atau jalankan arahan."
+            },
+            "bring-your-own-ai": {
+                "label": "Bawa AI anda sendiri",
+                "description": "Jalankan dengan pelan Claude atau ChatGPT yang anda sudah bayar."
+            },
+            "security": {
+                "label": "Keselamatan",
+                "description": "Mesin sendiri, kunci di luar sembang, kod terbuka."
+            },
+            "workspaces": {
+                "label": "Ruang kerja",
+                "description": "Satu log masuk, pasukan AI berasingan tiap perniagaan."
+            },
+            "team": {
+                "label": "Pasukan",
+                "description": "Jemput semua secara percuma. Tentukan siapa boleh buat apa."
+            },
+            "channels": {
+                "label": "Saluran",
+                "description": "E-mel sendiri, dalam Slack dan panggilan Meet anda."
+            },
+            "api-and-mcp": {
+                "label": "API & MCP",
+                "description": "Kawal Rerun dari Claude, Cursor atau mana-mana ejen."
+            }
+        },
+        "industryPages": {
+            "agencies": {
+                "label": "Agensi",
+                "description": "Ruang kerja Coworker untuk setiap pelanggan."
+            },
+            "freelancers": {
+                "label": "Kerja bebas",
+                "description": "Satu pasukan penuh untuk seorang."
+            },
+            "consulting": {
+                "label": "Perundingan & bimbingan",
+                "description": "Taklimat sebelum panggilan, nota semasanya."
+            },
+            "real-estate": {
+                "label": "Hartanah",
+                "description": "Semakan pagi setiap sewaan, tawaran dinilai."
+            },
+            "saas": {
+                "label": "SaaS",
+                "description": "Prospek ditemui, tiket disusun, keluaran diumumkan."
+            },
+            "ecommerce": {
+                "label": "E-dagang",
+                "description": "Setiap pesanan: balasan, pemulangan, penghantaran."
+            },
+            "creators": {
+                "label": "Pencipta & media",
+                "description": "Klip, siaran dan balasan komen bagi setiap video."
+            },
+            "startups": {
+                "label": "Startup",
+                "description": "Coworker untuk kerja yang belum mampu anda isi."
+            },
+            "sales": {
+                "label": "Jualan",
+                "description": "Semua panggilan direkod dalam CRM, susulan didraf."
+            },
+            "marketing": {
+                "label": "Pemasaran",
+                "description": "Dari kata kunci ke siaran, untuk jenama anda."
+            },
+            "legal": {
+                "label": "Undang-undang & pematuhan",
+                "description": "Bacaan pertama setiap kontrak dan fail kes."
+            },
+            "recruiting": {
+                "label": "Pengambilan & HR",
+                "description": "Semua permohonan dibaca, senarai pendek bersebab."
+            }
+        },
+        "useCasePages": {
+            "find-leads": {
+                "label": "Cari prospek",
+                "description": "Orang yang sesuai tawaran anda, e-mel pertama didraf."
+            },
+            "seo": {
+                "label": "Ditemui di Google",
+                "description": "Pembaikan ikut impak, ranking disemak setiap Isnin."
+            },
+            "create-content": {
+                "label": "Cipta kandungan",
+                "description": "Nota anda jadi artikel, dengan suara anda."
+            },
+            "post-on-social": {
+                "label": "Siarkan di media sosial",
+                "description": "Siaran seminggu, terbit selepas anda lulus."
+            },
+            "run-ads": {
+                "label": "Urus iklan anda",
+                "description": "Belanja disemak tiap pagi, ubah bila anda setuju."
+            },
+            "triage-inbox": {
+                "label": "Dapatkan taklimat pagi",
+                "description": "Peti masuk tersusun dan balasan didraf sebelum 7:30."
+            },
+            "reply-to-customers": {
+                "label": "Balas pelanggan",
+                "description": "Balasan didraf ikut pesanan dan peraturan anda."
+            },
+            "track-sales": {
+                "label": "Pantau jualan",
+                "description": "Unjuran siap sebelum panggilan hari Isnin."
+            },
+            "watch-competitors": {
+                "label": "Pantau pesaing",
+                "description": "Perubahan harga dan halaman, sebelum dan selepas."
+            },
+            "build-software": {
+                "label": "Bina perisian",
+                "description": "Tiket jadi perubahan teruji yang anda luluskan."
+            }
+        },
+        "breadcrumb": "Jejak navigasi"
+    },
+    "github": {
+        "star": "Bintang",
+        "ariaStar": "Beri Rerun bintang di GitHub",
+        "ariaCount": "Rerun di GitHub, {count} bintang"
+    },
+    "heroCta": "Mula sekarang, percuma",
+    "finalCta": {
+        "proof": "{count, number}+ pengguna percayakan Rerun",
+        "title": "Sedia ambil <chip>Coworker</chip> pertama anda?",
+        "line": "{trialDays} hari untuk {agents} Coworker bekerja dengan AI yang anda sudah bayar. Kad anda disimpan hari ini, tiada caj sebelum hari ke-{chargeDay}.",
+        "note": "{free} hari ini · batal dengan satu klik"
+    },
+    "footer": {
+        "tagline": "Coworker AI yang jalan dengan AI yang anda sudah bayar. Sepanjang hari, walau laptop ditutup.",
+        "productHuntAlt": "Rerun - Coworker AI sumber terbuka yang benar-benar buat kerja | Product Hunt",
+        "social": "Rerun di {network}",
+        "columns": {
+            "compare": "Bandingkan",
+            "aiModels": "Model AI",
+            "resources": "Sumber",
+            "freeTools": "Alat percuma",
+            "company": "Syarikat"
+        },
+        "links": {
+            "download": "Muat turun",
+            "allComparisons": "Semua perbandingan",
+            "allModels": "Semua model",
+            "blog": "Blog",
+            "docs": "Dokumentasi",
+            "academy": "Akademi",
+            "templates": "Templat",
+            "whatsNew": "Apa yang baharu",
+            "support": "Sokongan",
+            "personalAgents": "Ejen AI peribadi",
+            "noCodeBuilders": "Pembina ejen AI tanpa kod",
+            "about": "Perihal",
+            "findExpert": "Cari pakar",
+            "becomeExpert": "Jadi pakar",
+            "brandKit": "Kit jenama",
+            "partnerBadge": "Lencana rakan kongsi",
+            "community": "Komuniti",
+            "contact": "Hubungi"
+        },
+        "legal": {
+            "terms": "Terma",
+            "privacy": "Privasi",
+            "cookies": "Kuki",
+            "refunds": "Bayaran balik",
+            "dpa": "DPA",
+            "acceptableUse": "Penggunaan wajar",
+            "partnerTerms": "Terma white label"
+        },
+        "copyright": "© {year} Rerun oleh {legalName}. Hak cipta terpelihara.",
+        "language": "Bahasa",
+        "cookieSettings": "Tetapan kuki"
+    },
+    "discord": "Sertai Discord kami",
+    "tabNudge": {
+        "firstCoworker": "3 minit ke coworker pertama anda",
+        "allDay": "Coworker yang bekerja 24/7 untuk anda",
+        "welcomeGuest": "Selamat kembali. Coworker pertama anda cuma 3 minit lagi.",
+        "welcomeMember": "Selamat kembali. Coworker anda sedang bekerja dalam aplikasi.",
+        "start": "Mula percuma",
+        "goToApp": "Ke aplikasi",
+        "dismiss": "Ketepikan"
+    },
+    "notFound": {
+        "homeAria": "Laman utama Rerun",
+        "title": "Halaman ini lari skrip.",
+        "body": "Halaman yang anda cari tidak wujud atau sudah dipindahkan. Mari kembali ke landasan.",
+        "back": "Kembali ke utama"
+    },
+    "crash": {
+        "title": "Ada yang tidak kena.",
+        "body": "Halaman ini mengalami ralat tidak dijangka. Muat semula untuk sambung semula.",
+        "reload": "Muat semula",
+        "back": "Kembali ke utama"
+    },
+    "og": {
+        "default": {
+            "line1": "Siapkan tugas",
+            "line2": "dengan AI",
+            "accent": "Walau anda sedang tidur."
+        },
+        "experts": {
+            "line1": "Upah yang terbaik:",
+            "accent": "pakar AI",
+            "cta": "Upah pakar",
+            "hire": "Upah",
+            "badges": {
+                "Studio": "Studio",
+                "Freelancer": "Pekerja bebas",
+                "Expert": "Pakar"
+            }
+        },
+        "compare": {
+            "vs": "Rerun vs",
+            "cta": "Lihat perbandingan"
+        }
+    },
+    "composerPlaceholder": "Hantar mesej...",
+    "dialog": {
+        "close": "Tutup"
+    },
+    "app": {
+        "download": "Muat turun aplikasi",
+        "appStore": "Muat turun di App Store",
+        "playStore": "Dapatkannya di Google Play",
+        "menu": "macOS, Windows dan Linux",
+        "desktop": "Aplikasi desktop",
+        "mac": "macOS",
+        "windows": "Windows",
+        "linux": "Linux",
+        "appleSilicon": "Apple Silicon",
+        "intel": "Intel",
+        "x64": "x64",
+        "arm64": "Arm",
+        "appImage": "AppImage"
+    }
+}

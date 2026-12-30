@@ -1,0 +1,79 @@
+{
+    "linkOff": {
+        "title": "Pautan ini tidak lagi berfungsi",
+        "subtitle": "Orang yang berkongsinya telah mematikannya."
+    },
+    "unsubscribe": {
+        "title": "Keutamaan e-mel",
+        "subtitle": "Kemas kini e-mel yang {brand} hantar kepada anda. Tidak perlu log masuk akaun.",
+        "subtitleRuns": "Pilih sama ada coworker anda boleh menghantar e-mel. Tidak perlu log masuk akaun.",
+        "subtitleAlerts": "Hentikan e-mel amaran yang anda tetapkan. Ia masih dipaparkan dalam aplikasi. Tidak perlu log masuk akaun.",
+        "invalid": "Pautan berhenti langgan ini tidak sah atau sudah luput.",
+        "logIn": "Log masuk untuk urus keutamaan",
+        "stopAlerts": "Hentikan e-mel amaran",
+        "alertsStopped": "Selesai. Amaran kini dipaparkan dalam aplikasi sahaja."
+    },
+    "publishedView": {
+        "protectedTitle": "Halaman dilindungi",
+        "protectedDescription": "Dikongsi oleh {workspace}. Log masuk atau sahkan e-mel untuk membukanya.",
+        "publishedBy": "Diterbitkan oleh {agent} di {workspace}",
+        "publishedByUnknown": "Diterbitkan oleh coworker di {workspace}",
+        "untitled": "Halaman diterbitkan"
+    },
+    "publishedAuth": {
+        "metaTitle": "Buka halaman",
+        "noAccess": "Anda tiada akses",
+        "signedInAs": "Log masuk sebagai {email}. Halaman ini untuk ahli {workspace}.",
+        "signedInAsOther": "Log masuk dengan akaun lain. Halaman ini untuk ahli {workspace}."
+    },
+    "gate": {
+        "open": "Buka",
+        "errors": {
+            "limited": "Terlalu banyak percubaan. Tunggu beberapa minit.",
+            "password": "Kata laluan salah",
+            "code": "Kod salah atau luput",
+            "email": "Masukkan e-mel yang sah"
+        },
+        "password": {
+            "subtitle": "{workspace} melindungi halaman ini dengan kata laluan",
+            "placeholder": "Kata laluan"
+        },
+        "code": {
+            "title": "Semak peti masuk anda",
+            "subtitle": "Jika {email} boleh membuka halaman ini, kod sedang dihantar",
+            "otherEmail": "Guna e-mel lain"
+        },
+        "email": {
+            "subtitle": "Sahkan e-mel anda untuk membukanya",
+            "submit": "Hantar kod"
+        },
+        "members": {
+            "subtitle": "Untuk ahli {workspace}",
+            "continue": "Teruskan dengan {brand}"
+        }
+    },
+    "publishedSite": {
+        "notFound": "Tidak ditemui"
+    },
+    "helpCenter": {
+        "title": "Pusat bantuan",
+        "hero": "Boleh kami bantu?",
+        "search": "Cari di pusat bantuan",
+        "clear": "Kosongkan",
+        "noResults": "Tiada padanan “{query}”",
+        "contact": "Hubungi kami",
+        "previous": "Sebelumnya",
+        "next": "Seterusnya",
+        "articles": "{count, plural, other {# artikel}}",
+        "more": "{count} lagi",
+        "inTopic": "Lagi dalam {topic}",
+        "notFound": "Halaman tidak ditemui",
+        "groups": {
+            "start": "Mulakan",
+            "workspace": "Ruang kerja anda",
+            "coworkers": "Coworker",
+            "templates": "Templat",
+            "api": "API"
+        }
+    }
+}

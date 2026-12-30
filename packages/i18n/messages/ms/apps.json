@@ -1,0 +1,251 @@
+{
+    "linkedToRerun": "{provider} dipautkan ke {brand}",
+    "slotPrice": {
+        "monthly": "{price}/bln",
+        "yearly": "{price}/thn"
+    },
+    "blocked": {
+        "notSubscribed": "Langgan {brand} dahulu",
+        "paused": "Ruang kerja anda dijeda",
+        "trialSlot": "Percubaan ada satu slot {provider}. Naik taraf pelan untuk tambah lagi.",
+        "lifetimeTrialSlot": "Percubaan percuma ada satu slot {provider}. Tambah lagi selepas tamat.",
+        "adminOnly": "Hanya pentadbir boleh urus aplikasi berbayar"
+    },
+    "slots": {
+        "footer": "<b>{used} daripada {total, plural, other {# slot}} digunakan</b>, {description}",
+        "subscriberTrial": "yang pertama percuma sehingga {date}, kemudian {price}",
+        "workspaceTrial": "$0 semasa percubaan, kemudian {price} setiap satu di atas pelan Pro ({planPrice})",
+        "paid": "{price} setiap satu, dibil bersama pelan anda",
+        "lifetime": "{price} setiap satu, dibil bulanan",
+        "lifetimeTrial": "percuma semasa percubaan, kemudian {price} setiap satu",
+        "lifetimeEnding": "ia tamat pada {date}"
+    },
+    "offer": {
+        "subscriberTrial": {
+            "headline": "Percuma selama {days} hari",
+            "detail": "Kemudian {price} setiap akaun, dibil bersama pelan anda"
+        },
+        "workspaceTrial": {
+            "headline": "$0 semasa percubaan",
+            "detail": "Kemudian {price} setiap akaun, di atas pelan Pro ({planPrice})"
+        },
+        "lifetimeTrial": {
+            "detail": "Kemudian {price} setiap akaun, dibil bulanan"
+        },
+        "freeSlot": {
+            "headline": "Ada slot menunggu",
+            "detail": "Ia sudah dalam pelan anda",
+            "detailLifetime": "Sudah dalam slot bulanan anda",
+            "detailLifetimeEnding": "Slot anda tamat pada {date}"
+        },
+        "buySlot": {
+            "headline": "{price} setiap akaun",
+            "detail": "Ditambah ke pelan anda, dibil hari ini untuk baki tempoh"
+        },
+        "lifetimeSlot": {
+            "detail": "Dibil bulanan, berasingan daripada pelan seumur hidup"
+        }
+    },
+    "connectHint": {
+        "reconnect": "Log masuk semula sebagai {label}",
+        "subscriberTrial": "Percuma {days} hari, kemudian {price}",
+        "workspaceTrial": "$0 semasa percubaan, kemudian {price} + pelan Pro ({planPrice})",
+        "lifetimeTrial": "$0 semasa percubaan, kemudian {price}",
+        "default": "Akaun yang digunakan coworker anda"
+    },
+    "addSlot": {
+        "title": "Tambah slot {provider}?",
+        "description": "{price} ditambah ke pelan anda. Anda dicaj hari ini untuk baki tempoh semasa.",
+        "descriptionLifetime": "{price} ditambah ke slot bulanan anda. Anda dicaj hari ini untuk baki bulan ini.",
+        "confirm": "Tambah slot",
+        "button": "Tambah slot",
+        "startTrial": "Mula percubaan percuma"
+    },
+    "intro": {
+        "connect": "Sambung {provider}",
+        "yourAccounts": "{count, plural, other {Akaun anda}}"
+    },
+    "presentation": {
+        "pitch": {
+            "linkedin": "Coworker anda mencari prospek daripada akaun LinkedIn anda. Mereka menulis, berhubung dan menyusuli untuk anda.",
+            "whatsapp": "Coworker anda menjawab daripada nombor WhatsApp anda. Mereka membaca perbualan, membalas dan menyusuli untuk anda.",
+            "slack": "Coworker anda menyertai Slack anda dengan nama sendiri. Sesiapa boleh menyebut mereka atau menghantar DM.",
+            "telegram": "Setiap coworker menjawab daripada bot Telegramnya sendiri, secara peribadi atau dalam kumpulan anda."
+        },
+        "capabilities": {
+            "linkedinMessages": {
+                "title": "Mesej dan jemputan",
+                "text": "Menulis kepada prospek dan menyusuli, dalam had harian LinkedIn."
+            },
+            "linkedinSearch": {
+                "title": "Cari dan baca profil",
+                "text": "Mencari orang yang sesuai dan membaca profil mereka sebelum menulis."
+            },
+            "linkedinReplies": {
+                "title": "Bangun apabila dibalas",
+                "text": "Balasan atau jemputan diterima terus memulakan coworker."
+            },
+            "whatsappReplies": {
+                "title": "Balasan dan susulan",
+                "text": "Menjawab orang yang menulis kepada anda, dengan teks, fail dan nota suara."
+            },
+            "whatsappMessages": {
+                "title": "Bangun apabila ada mesej",
+                "text": "Mesej baharu terus memulakan coworker."
+            },
+            "whatsappCareful": {
+                "title": "Berhati-hati dengan nombor anda",
+                "text": "Kekal dalam had harian WhatsApp dan tidak pernah menulis kepada orang asing."
+            },
+            "slackProfile": {
+                "title": "Profil mereka sendiri",
+                "text": "Setiap coworker ialah aplikasi Slack anda, dengan nama dan mukanya."
+            },
+            "slackThreads": {
+                "title": "Menjawab dalam bebenang",
+                "text": "Sebutan atau DM memulakan coworker, jawapannya masuk dalam bebenang yang sama."
+            },
+            "slackApprovals": {
+                "title": "Soalan sebagai butang",
+                "text": "Kelulusan dan soalan kembali sebagai butang, perbualannya juga ada dalam {brand}."
+            }
+        }
+    },
+    "accounts": {
+        "pausedAlert": "Ruang kerja anda dijeda, jadi akaun {provider} dilog keluar. Aktifkan semula ruang kerja, kemudian sambung semula.",
+        "freeSlot": "Slot kosong",
+        "freeSlotHint": {
+            "subscriberTrial": "Sambung akaun, percuma {days} hari",
+            "workspaceTrial": "Sambung akaun, $0 semasa percubaan",
+            "default": "Sambung akaun {provider} untuk mengisinya"
+        },
+        "addAnother": "Tambah akaun lain",
+        "addAnotherCoworker": "Tambah coworker lain",
+        "addAnotherHint": "Menambah slot {price} ke pelan anda",
+        "addAnotherHintLifetime": "Menambah slot {price}",
+        "status": {
+            "connected": "Sedia",
+            "needsReconnect": "Log masuk semula",
+            "paused": "Dijeda",
+            "connecting": "Menyambung",
+            "disconnected": "Terputus"
+        },
+        "summary": {
+            "signedOutWhilePaused": "Dilog keluar semasa ruang kerja dijeda",
+            "signedOut": "{provider} melog keluar akaun ini",
+            "rateLimited": "Berehat sehari, {provider} minta ia perlahan",
+            "unpaid": "Slotnya belum dibayar",
+            "unused": "Belum digunakan coworker. Pilihnya dalam Perkhidmatan coworker.",
+            "usedBy": "Digunakan oleh {names}",
+            "slackIn": "Dalam Slack",
+            "slackWaiting": "Menunggu kebenaran di Slack",
+            "slackRemoved": "Dialih keluar dari Slack, benarkan semula",
+            "telegramIn": "@{username} · {count, plural, =0 {belum ada sembang} other {# sembang}}",
+            "telegramTokenDead": "Token botnya tidak berfungsi, tampal yang baharu"
+        },
+        "defaultName": "Akaun {provider}",
+        "reconnect": "Sambung semula",
+        "resume": "Sambung semula",
+        "disconnectLabel": "Putuskan sambungan {name}",
+        "routing": "Siapa menjawab pada {name}",
+        "routingTooltip": "Siapa menjawab",
+        "disconnectTitle": "Putuskan sambungan {name}?",
+        "disconnectDescription": "Coworkernya terus kehilangan alat {provider}. Slot kekal dalam pelan anda sehingga anda alih keluar dari Pengebilan.",
+        "disconnectDescriptionLifetime": "Coworkernya terus kehilangan alat {provider}. Slot kekal milik anda sehingga anda pulangkannya di sini.",
+        "disconnect": "Putuskan sambungan",
+        "disconnectTooltip": "Putuskan sambungan akaun ini",
+        "giveBack": "Pulangkan",
+        "giveBackTitle": "Pulangkan slot {provider} ini?",
+        "giveBackDescription": "Ia tidak lagi dibil mulai pembaharuan seterusnya, dan kekal boleh digunakan sehingga itu.",
+        "openBot": "Buka @{username} di Telegram",
+        "disconnectDescriptionSlack": "Ia keluar daripada Slack anda serta-merta.",
+        "disconnectDescriptionTelegram": "Botnya berhenti menjawab serta-merta."
+    },
+    "success": {
+        "connectedIcon": "{provider} disambungkan",
+        "title": "{app} dihidupkan",
+        "body": "<b>{label}</b> disambungkan. Pilihnya dalam Perkhidmatan coworker untuk mula bekerja.",
+        "bodySlack": "<b>{label}</b> ada di Slack anda. Hantar DM kepadanya, atau jemput ke saluran dan sebutnya.",
+        "yourAccount": "Akaun anda",
+        "done": "Selesai"
+    },
+    "linkedin": {
+        "method": {
+            "password": "E-mel dan kata laluan",
+            "cookie": "Kuki sesi"
+        },
+        "cookieLabel": "Kuki sesi (li_at)",
+        "cookieHelp": "Untuk akaun yang dibuka dengan Google atau Apple. Salin kuki li_at linkedin.com daripada pelayar anda.",
+        "emailLabel": "E-mel LinkedIn",
+        "emailPlaceholder": "jane@company.com",
+        "passwordLabel": "Kata laluan LinkedIn",
+        "passwordPlaceholder": "Kata laluan LinkedIn anda",
+        "signInFrom": "Log masuk dari",
+        "signInFromHelp": "LinkedIn mempercayai log masuk dari negara tempat anda biasa bekerja.",
+        "searchCountry": "Cari negara",
+        "noCountry": "Tiada negara ditemui",
+        "neverStored": "{brand} tidak pernah menyimpan kata laluan atau kuki anda.",
+        "connect": "Sambung",
+        "approval": {
+            "figureLabel": "Telefon menunjukkan permintaan log masuk, dengan butang lulus menyala",
+            "title": "Luluskan pada telefon anda",
+            "body": "LinkedIn menghantar permintaan log masuk ke telefon anda. Buka aplikasi LinkedIn dan ketik <b>Ya</b>.",
+            "approved": "Sudah saya luluskan",
+            "polling": "Menunggu kelulusan anda",
+            "slow": "Masih tiada? Semak aplikasi LinkedIn, kemudian ketik di bawah."
+        },
+        "code": {
+            "title": "Masukkan kod",
+            "description": "Kod {length} digit {where}.",
+            "where": {
+                "authenticator": "daripada aplikasi pengesah anda",
+                "sentTo": "yang LinkedIn hantar ke {sentTo} anda",
+                "sms": "yang LinkedIn hantar melalui mesej teks",
+                "email": "yang LinkedIn hantar melalui e-mel"
+            },
+            "resend": "Hantar kod baharu",
+            "verify": "Sahkan"
+        }
+    },
+    "whatsapp": {
+        "connect": {
+            "phoneLabel": "Nombor WhatsApp",
+            "invalidPhone": "Ini tidak nampak seperti nombor telefon penuh.",
+            "linkBy": "Pautkan melalui",
+            "linkByQr": "Anda imbas kod di sini dengan telefon.",
+            "linkByCode": "Jika halaman ini dibuka pada telefon itu: taip kod dalam WhatsApp sebaliknya.",
+            "method": {
+                "qr": "Imbas kod QR",
+                "code": "Taip kod"
+            },
+            "linkedDevice": "{brand} menyertai sebagai peranti terpaut, seperti WhatsApp Web. Telefon anda terus berfungsi seperti biasa.",
+            "submit": "Dapatkan kod"
+        },
+        "link": {
+            "steps": {
+                "open": "Buka WhatsApp pada telefon",
+                "settings": "Tetapan, kemudian Peranti terpaut, kemudian Pautkan peranti",
+                "pointQr": "Halakan telefon pada kod ini",
+                "typeCode": "Ketik Pautkan dengan nombor telefon, kemudian taip kod ini"
+            },
+            "expiredTitle": "Kod ini telah tamat tempoh",
+            "scanTitle": "Imbas dengan WhatsApp",
+            "typeTitle": "Taip kod ini dalam WhatsApp",
+            "expiredBody": "Kod bertahan tiga minit. Minta yang baharu, kemudian terus pautkan telefon.",
+            "onPhone": "Pada telefon <b>{phone}</b>",
+            "waiting": "Menunggu telefon",
+            "switchToCode": "Taip kod pula",
+            "switchToQr": "Imbas kod QR pula",
+            "newCode": "Kod baharu",
+            "codeLabel": "Kod {code}",
+            "qrAlt": "Kod QR untuk memautkan WhatsApp"
+        }
+    },
+    "managed": {
+        "slots": "diberi oleh {organization}",
+        "given": "Diberi oleh {organization}",
+        "full": "Semua akaun sedang digunakan",
+        "askMore": "Minta {organization} tambah akaun",
+        "disconnectDescription": "Coworkernya terus kehilangan alat {provider}. Tempatnya kekal kosong untuk akaun lain."
+    }
+}

@@ -1,0 +1,21 @@
+{
+    "save": "Simpan",
+    "saving": "Menyimpan",
+    "cancel": "Batal",
+    "somethingWentWrong": "Ada sesuatu yang tidak kena. Sila cuba lagi.",
+    "backToDashboard": "Kembali ke papan pemuka",
+    "notFound": {
+        "title": "Halaman tidak ditemui",
+        "body": "Halaman ini tidak wujud atau telah dipindahkan. Mari kembali ke landasan."
+    },
+    "crash": {
+        "title": "Ada sesuatu yang tidak kena",
+        "body": "Halaman ini mengalami ralat tidak dijangka. Coworker anda dan kerja mereka selamat. Muat semula untuk sambung dari tempat anda berhenti.",
+        "reload": "Muat semula"
+    },
+    "readFailed": {
+        "title": "Tidak dapat memuatkan ini",
+        "description": "Semak sambungan anda, kemudian cuba lagi.",
+        "retry": "Cuba lagi"
+    }
+}

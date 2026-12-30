@@ -1,0 +1,1500 @@
+{
+    "nav": {
+        "label": "Organisasi",
+        "workspaces": "Ruang kerja",
+        "access": "Akses",
+        "models": "Model",
+        "credit": "Kredit",
+        "team": "Pasukan",
+        "brand": "Jenama",
+        "domains": "Domain",
+        "api": "API",
+        "reserve": "{amount} <hint>dalam simpanan</hint>",
+        "switch": "{name}, tukar ruang kerja",
+        "alerts": "{count, plural, other {# perlukan anda}}",
+        "billing": "Pengebilan",
+        "offer": "White label",
+        "templates": "Templat",
+        "apps": "Aplikasi",
+        "roles": "Peranan"
+    },
+    "suspended": {
+        "title": "Organisasi ini digantung",
+        "description": "Ruang kerjanya dihentikan. Hanya pemilik masih boleh membayar dan membatalkan kunci API."
+    },
+    "blocked": {
+        "suspended": "Organisasi ini digantung",
+        "ownerOnly": "Hanya pemilik boleh buat ini"
+    },
+    "roles": {
+        "owner": "Pemilik",
+        "admin": "Pentadbir",
+        "member": "Ahli"
+    },
+    "status": {
+        "active": "Aktif",
+        "archived": "Diarkibkan",
+        "archiving": "Mengarkibkan",
+        "restoring": "Memulihkan",
+        "provisioning": "Menyediakan",
+        "outOfCredit": "Kredit habis",
+        "suspended": "Digantung",
+        "waitingAdmin": "Menunggu pentadbirnya"
+    },
+    "workspaces": {
+        "title": "Ruang kerja",
+        "count": "{count} daripada {max}",
+        "new": "Ruang kerja baharu",
+        "limitReached": "{max, plural, other {Organisasi anda terhad kepada # ruang kerja}}",
+        "limitReachedTrial": "{max, plural, other {Percubaan percuma memuatkan # ruang kerja}}. Bayar sekarang dari Pengebilan untuk membuka yang lain.",
+        "search": "Cari ruang kerja",
+        "noMatch": "Tiada ruang kerja sepadan dengan “{query}”",
+        "showMore": "Tunjuk lagi",
+        "board": "{count, plural, other {Papan {name}, # coworker}}",
+        "credit": "{count, plural, other {{amount} kredit, {runway}}}",
+        "unnamed": "Ruang kerja tanpa tajuk",
+        "ownAi": "AI sendiri · tiada kredit diberi"
+    },
+    "create": {
+        "title": "Ruang kerja baharu",
+        "question": "Untuk siapa?",
+        "close": "Tutup",
+        "logo": "Muat naik logo",
+        "name": "Pelanggan",
+        "namePlaceholder": "Acme",
+        "nameTooLong": "Paling banyak {max} aksara",
+        "email": "Pentadbir mereka",
+        "emailPlaceholder": "anda@syarikat.com",
+        "emailInvalid": "Masukkan alamat e-mel yang sah",
+        "logoTooLarge": "Imej ini melebihi 8 MB",
+        "credit": "Kredit permulaan",
+        "noCredit": "Tiada",
+        "submit": "Cipta dan jemput",
+        "mailTo": "Kepada {email}",
+        "mailTitle": "E-mel jemputan",
+        "done": {
+            "title": "{name} sudah sedia.",
+            "description": "{email} sudah terima jemputan. Pautan ini sama fungsinya:",
+            "sent": "{email} sudah terima jemputan.",
+            "copyLink": "Salin pautan jemputan",
+            "creditFailed": "Kredit tidak dapat ditambah. Tambah dari ruang kerja.",
+            "open": "Lihat ruang kerja"
+        },
+        "addPlace": {
+            "title": "Anda guna {count, plural, other {# ruang kerja}}",
+            "description": "Tambah satu sekarang: dicaj hari ini mengikut prorata, dan setiap ruang kerja kekal dengan harga jumlah baharu.",
+            "add": "Tambah ruang kerja dengan {amount} lagi sebulan"
+        },
+        "noCreditHint": "Tiada: coworker mereka berjalan pada Claude atau ChatGPT sendiri.",
+        "templates": "Templat",
+        "templatesHint": "Dipasang setelah ruang kerja disediakan. Setiap satu ialah salinan.",
+        "region": "Wilayah",
+        "regionFull": "Tiada mesin kosong di sini buat masa ini",
+        "regionsFull": "Tiada wilayah ada mesin kosong buat masa ini",
+        "aiRegion": "Penyedia AI"
+    },
+    "detail": {
+        "open": "Buka",
+        "more": "Lagi",
+        "notReady": "Ruang kerja ini belum sedia",
+        "archived": "Pulihkan ruang kerja ini dahulu",
+        "people": "Orang",
+        "usage": "Penggunaan",
+        "status": "Status",
+        "machine": "Mesin",
+        "admin": "Pentadbir",
+        "noAdmin": "Belum ada",
+        "paused": "Coworker dijeda",
+        "noCredit": "Belum ada kredit",
+        "unspent": "Belum digunakan",
+        "daysLeft": "{days, plural, =0 {Kurang sehari lagi} other {Kira-kira # hari lagi}}",
+        "ownAi": "Tiada kredit diberi: coworker mereka berjalan pada AI sendiri.",
+        "installTemplate": "Pasang templat"
+    },
+    "people": {
+        "you": "Anda",
+        "unknown": "Pengguna tidak diketahui",
+        "invite": "Jemput",
+        "role": "Peranan {name}",
+        "remove": "Alih keluar {name}",
+        "pending": "Dijemput",
+        "revoke": "Batalkan jemputan {email}",
+        "lastAdmin": "Sekurang-kurangnya seorang pentadbir",
+        "lastOwner": "Organisasi mesti ada sekurang-kurangnya satu pemilik",
+        "self": "Pemilik lain boleh tukar peranan anda",
+        "empty": "Belum ada yang menyertai",
+        "removeConfirm": {
+            "title": "Alih keluar {name}?",
+            "workspace": "Mereka hilang akses ke ruang kerja ini.",
+            "team": "Mereka hilang akses ke konsol ini dan semua ruang kerja.",
+            "confirm": "Alih keluar"
+        },
+        "revokeConfirm": {
+            "title": "Batalkan jemputan?",
+            "description": "Pautan kepada {email} tidak lagi sah.",
+            "confirm": "Batalkan jemputan",
+            "keep": "Kekalkan"
+        },
+        "resent": "Jemputan dihantar kepada {email}",
+        "linkCopied": "Pautan disalin"
+    },
+    "invite": {
+        "workspaceTitle": "Jemput ke {name}",
+        "description": "Mereka menerima jemputan melalui e-mel.",
+        "email": "E-mel",
+        "emailPlaceholder": "anda@syarikat.com",
+        "role": "Peranan",
+        "submit": "Hantar jemputan",
+        "linkHint": "Hantar pautan ini kepada {email}.",
+        "copyLink": "Salin pautan jemputan",
+        "done": "Selesai",
+        "roles": {
+            "workspaceAdmin": "Mengurus ruang kerja dan ahlinya",
+            "workspaceMember": "Bekerja dengan coworker"
+        },
+        "teamPlaceholder": "rakan@syarikat.com"
+    },
+    "usage": {
+        "empty": "Belum ada perbelanjaan"
+    },
+    "machine": {
+        "states": {
+            "running": "Berjalan",
+            "stopped": "Dihentikan",
+            "error": "Ralat",
+            "archiving": "Mengarkibkan",
+            "archived": "Diarkibkan",
+            "restoring": "Memulihkan",
+            "none": "Belum dimulakan"
+        },
+        "notStarted": "Bermula dengan coworker pertamanya",
+        "restart": "Mulakan semula",
+        "restartConfirm": {
+            "title": "Mulakan semula mesin?",
+            "description": "Coworker berhenti apa yang mereka buat kira-kira seminit.",
+            "confirm": "Mulakan semula"
+        },
+        "restarting": "Mesin sedang dimulakan semula",
+        "summary": "{state}, cakera {percent}%",
+        "size": {
+            "title": "Saiz mesin",
+            "description": "Tempat {name} berjalan: memori, pemproses dan cakera.",
+            "rows": {
+                "organization": "Organisasi anda bayar",
+                "machine": "Mesin"
+            },
+            "cost": {
+                "more": "{amount} lebih sebulan, mulai hari ini",
+                "less": "{amount} kurang sebulan, mulai bil seterusnya"
+            },
+            "grows": "Mula semula sekali, kurang seminit",
+            "shrinks": "Berpindah ke mesin baharu, luar talian beberapa minit",
+            "keeps": "Fail, coworker dan sembang kekal.",
+            "move": "Pindah ke {size}",
+            "tooFull": "Ia menyimpan {used} GB, terlalu banyak untuk {disk} GB.",
+            "resizing": "Sedang diubah saiz, sedia beberapa minit lagi",
+            "changeSize": "Tukar saiz"
+        },
+        "perf": {
+            "title": "Mesin",
+            "now": "Sekarang",
+            "day": "24 jam lepas",
+            "overloaded": "Terlebih beban {duration} dalam 24 jam lepas{count, plural, =0 {} other { · # tugas gagal}}",
+            "calm": "Tiada lebihan beban dalam 24 jam lepas",
+            "notRunning": "Angka dipaparkan setelah mesin berjalan",
+            "ago": "24 j lalu",
+            "nowTick": "Sekarang"
+        }
+    },
+    "danger": {
+        "archive": "Arkibkan",
+        "archiveConfirm": {
+            "title": "Arkibkan {name}?",
+            "description": "Ahlinya hilang akses dan coworkernya berhenti sehingga anda memulihkannya.",
+            "confirm": "Arkibkan"
+        },
+        "restore": "Pulihkan",
+        "delete": "Padam",
+        "deleteConfirm": {
+            "title": "Padam ruang kerja ini?",
+            "description": "Coworker, fail dan perbualannya dipadam selama-lamanya. Kredit yang anda beri dan belum digunakan kembali ke simpanan anda.",
+            "confirm": "Padam"
+        },
+        "busy": "Tunggu sehingga selesai",
+        "deleted": "{name} telah dipadam"
+    },
+    "credit": {
+        "title": "Kredit",
+        "reserve": "Dalam simpanan",
+        "add": "Tambah kredit",
+        "takeBack": "Ambil balik",
+        "reserveEmpty": "Simpanan kosong",
+        "workspaceEmpty": "Ruang kerja ini tiada baki kredit",
+        "nothingToTakeBack": "Tiada ruang kerja ada baki kredit",
+        "noWorkspace": "Cipta ruang kerja dahulu",
+        "history": "Sejarah",
+        "loadMore": "Tunjuk lagi",
+        "kinds": {
+            "purchase": "Kredit dibeli",
+            "adjustment": "Pelarasan",
+            "allocation": "Ditambah ke {workspace}",
+            "take_back": "Diambil balik dari {workspace}"
+        },
+        "deletedWorkspace": "ruang kerja yang dipadam",
+        "reversed": "Tidak berjaya",
+        "reversal": "Kembali ke simpanan",
+        "empty": {
+            "title": "Belum ada pergerakan",
+            "description": "Kredit yang anda beli, beri dan ambil balik dipaparkan di sini."
+        },
+        "dialog": {
+            "allocateTitle": "Tambah kredit",
+            "allocateDescription": "Dari simpanan anda ke ruang kerja.",
+            "takeBackTitle": "Ambil balik kredit",
+            "takeBackDescription": "Dari ruang kerja ke simpanan anda.",
+            "workspace": "Ruang kerja",
+            "workspacePlaceholder": "Pilih ruang kerja",
+            "workspaceSearch": "Cari ruang kerja",
+            "amount": "Kredit",
+            "reserve": "Simpanan",
+            "change": "{before} → {after}",
+            "tooMuchReserve": "Simpanan anda ada {count, plural, other {# kredit}}",
+            "tooMuchWorkspace": "{count, plural, other {# kredit}} masih boleh diambil balik",
+            "allocate": "Tambah {count, plural, =0 {kredit} other {# kredit}}",
+            "takeBack": "Ambil balik {count, plural, =0 {kredit} other {# kredit}}"
+        },
+        "tookLess": "{count, plural, =0 {Tiada baki kredit untuk diambil} other {Hanya # kredit diambil balik}}",
+        "withClients": "Dengan pelanggan",
+        "inReserve": "{amount} dalam simpanan",
+        "leftInReserve": "{amount} baki dalam simpanan",
+        "becomes": "→ {amount}",
+        "amountLabel": "Kredit untuk ditambah",
+        "more": "Lagi",
+        "columns": {
+            "workspace": "Ruang kerja",
+            "lasts": "Tahan",
+            "has": "Ada",
+            "give": "Beri",
+            "then": "Kemudian"
+        },
+        "hasAndLasts": "{amount}, {runway}",
+        "give": "Kredit untuk {name}",
+        "giveAll": "{count, plural, other {Beri # kredit}}",
+        "clear": "Kosongkan",
+        "tooMuch": "Melebihi simpanan",
+        "notGiven": "{count, plural, other {# ruang kerja tidak dapat kreditnya}}",
+        "buy": {
+            "action": "Beli kredit",
+            "title": "Beli kredit",
+            "description": "Masuk ke simpanan anda, kemudian anda agihkan.",
+            "credits": "{count, plural, other {# kredit}}",
+            "other": "Lain",
+            "from": "Daripada {price}",
+            "amountLabel": "Jumlah dalam dolar",
+            "goesToReserve": "Masuk ke simpanan anda",
+            "dueToday": "Bayar hari ini, sebelum cukai",
+            "footnote": "Bayar sekali. Kredit tidak luput.",
+            "cancel": "Batal",
+            "pay": "Bayar {price} di Stripe",
+            "atLeast": "Sekurang-kurangnya {price}",
+            "atMost": "Paling banyak {price}",
+            "emptyTitle": "Simpanan anda kosong",
+            "emptyBody": "Beli kredit, kemudian beri kepada ruang kerja anda.",
+            "first": "Beli kredit dahulu",
+            "forWorkspace": "Simpanan anda kosong. Beli kredit untuk diberikan kepada {workspace}.",
+            "addedTitle": "Kredit ditambah ke simpanan anda",
+            "addedBody": "{count, plural, other {# kredit sedia untuk diberi.}}"
+        }
+    },
+    "team": {
+        "title": "Pasukan",
+        "hint": "Pelanggan tidak nampak mereka",
+        "invited": "Dijemput",
+        "members": "Ahli"
+    },
+    "brand": {
+        "title": "Jenama",
+        "name": "Nama",
+        "nameInvalid": "1 hingga 40 aksara, tanpa {list}",
+        "icon": "Ikon",
+        "iconHint": "Segi empat sama, 512 px atau lebih, dengan latar sendiri.",
+        "iconUpload": "Muat naik ikon",
+        "iconReplace": "Ganti",
+        "previewSurface": "Skrin dipaparkan",
+        "wordmark": {
+            "upload": "Muat naik",
+            "remove": "Alih keluar",
+            "uploadSide": "Muat naik versi {side, select, dark {gelap} other {cerah}}",
+            "replaceSide": "Ganti versi {side, select, dark {gelap} other {cerah}}",
+            "style": "Logo dalam aplikasi",
+            "styles": {
+                "icon": "Ikon dan nama",
+                "full": "Logo penuh"
+            }
+        },
+        "signIn": {
+            "title": "Halaman log masuk",
+            "upload": "Muat naik imej",
+            "replace": "Ganti",
+            "kinds": {
+                "none": "Borang sahaja",
+                "colors": "Warna anda",
+                "image": "Imej anda"
+            },
+            "password": {
+                "title": "Log masuk kata laluan",
+                "description": "Selain kod e-mel",
+                "off": {
+                    "title": "Matikan log masuk kata laluan?",
+                    "description": "Kata laluan setiap pelanggan dipadam.",
+                    "confirm": "Matikan"
+                }
+            }
+        },
+        "iconProblems": {
+            "type": "Guna imej PNG, JPEG, SVG atau WebP",
+            "notSquare": "Imej ini {width} × {height} px: mesti segi empat sama",
+            "tooSmall": "Imej ini lebar {width} px: perlu 512 px atau lebih",
+            "tooLarge": "Imej ini melebihi 8 MB",
+            "unreadable": "Imej ini tidak dapat dibaca"
+        },
+        "color": "Warna",
+        "colorPicker": "Pilih warna",
+        "colorClear": "Tiada warna",
+        "colorHint": "Dilaraskan supaya mudah dibaca. Tanpanya, aplikasi hitam putih.",
+        "colorInvalid": "Guna warna hex, seperti #1668E3",
+        "guarded": "Warna ini sudah bermaksud {status, select, error {ralat} waiting {coworker menunggu jawapan} other {coworker sedang bekerja}}, jadi hanya gelembung sembang memakainya.",
+        "support": "E-mel sokongan",
+        "supportPlaceholder": "sokongan@syarikat.com",
+        "supportHint": "Tempat pelanggan menulis minta bantuan.",
+        "emailInvalid": "Masukkan alamat e-mel yang sah",
+        "docs": "Pusat bantuan",
+        "terms": "Terma",
+        "privacy": "Dasar privasi",
+        "paymentPage": "Halaman pembayaran",
+        "paymentPageHint": "Portal pelanggan Stripe anda, atau halaman tempat pelanggan membayar.",
+        "urlInvalid": "Guna alamat penuh, bermula dengan https://",
+        "leave": {
+            "title": "Keluar tanpa menyimpan?",
+            "description": "Perubahan jenama anda akan hilang.",
+            "confirm": "Keluar",
+            "stay": "Kekal"
+        },
+        "identity": "Identiti",
+        "contact": "Hubungan",
+        "legal": "Undang-undang",
+        "billing": "Pengebilan",
+        "compare": {
+            "light": "Cerah",
+            "dark": "Gelap",
+            "handle": "Gerakkan pemisah antara tema cerah dan gelap",
+            "handleValue": "{light}% cerah, {dark}% gelap"
+        },
+        "images": {
+            "title": "Imej coworker",
+            "hint": "Pelanggan anda pilih satu untuk setiap coworker. Imej segi empat sama paling sesuai: kami potong dan ubah saiz.",
+            "add": "Tambah imej",
+            "drop": "Lepaskan imej untuk menambah",
+            "emptyTitle": "Belum ada imej",
+            "emptyHint": "Lepaskan fail PNG, JPEG atau WebP di sini, atau klik untuk memilih.",
+            "name": "Nama imej",
+            "namePlaceholder": "Nama",
+            "remove": "Alih keluar {name}",
+            "chiefOfStaff": "Chief of Staff",
+            "chiefOfStaffName": "Chief of Staff",
+            "chiefOfStaffHint": "Dipaparkan dalam ruang kerja yang anda berikan.",
+            "chiefOfStaffInitials": "Tanpa imej, ia memaparkan inisialnya.",
+            "upload": "Muat naik",
+            "replace": "Ganti",
+            "useInitials": "Guna inisial",
+            "problems": {
+                "type": "{name} bukan imej PNG, JPEG atau WebP.",
+                "tooLarge": "{name} melebihi {max} MB."
+            }
+        },
+        "themeLink": {
+            "title": "Tema",
+            "description": "Setiap warna, fon dan bucu aplikasi, dalam cerah dan gelap.",
+            "open": "Edit tema"
+        }
+    },
+    "domains": {
+        "title": "Domain",
+        "copyAddress": "Salin alamat",
+        "add": "Tambah domain",
+        "status": {
+            "active": "Aktif"
+        },
+        "record": {
+            "type": "Jenis",
+            "priority": "Keutamaan {priority}",
+            "name": "Nama",
+            "value": "Nilai",
+            "copyName": "Salin nama",
+            "copyValue": "Salin nilai"
+        },
+        "checkedAt": "Semakan terakhir: {time}",
+        "check": "Semak sekarang",
+        "copyPrompt": "Salin prompt",
+        "prompt": "Tambah rekod DNS ini untuk {domain} di tempat DNS-nya diurus. Cipta setiap satu tepat seperti ditulis, TTL Auto. Di Cloudflare, tetapkan setiap rekod kepada DNS only, jangan Proxied. Nama yang tidak berakhir dengan zon adalah relatif kepadanya.\n\n{records}\n\nKemudian semak setiap nama menjawab nilainya (dig +short TYPE NAME), dan beritahu saya setelah semuanya berjaya.",
+        "remove": "Alih keluar",
+        "removeConfirm": {
+            "title": "Alih keluar {hostname}?",
+            "description": "Pelanggan anda tidak boleh log masuk di sana lagi. Alamat lalai kekal berfungsi.",
+            "confirm": "Alih keluar"
+        },
+        "dialog": {
+            "title": "Tambah domain",
+            "description": "Subdomain bagi domain yang anda miliki.",
+            "hostname": "Domain",
+            "invalid": "Masukkan domain, seperti app.acme.com",
+            "apex": "Guna subdomain, seperti app.{hostname}",
+            "submit": "Tambah domain"
+        },
+        "problems": {
+            "noRecord": "Belum ada rekod menghala ke sini.",
+            "elsewhere": "Domain ini menghala ke tempat lain.",
+            "noToken": "Rekod TXT tiada.",
+            "taken": "Orang lain membuktikan domain ini dahulu.",
+            "lookupFailed": "DNS domain ini tidak menjawab. Kami akan cuba lagi."
+        },
+        "signInAt": "Pelanggan anda log masuk di",
+        "moving": "Berpindah ke {hostname}",
+        "lost": "{hostname} tidak lagi menghala ke sini",
+        "included": "Disertakan",
+        "alsoAnswers": "Turut menjawab",
+        "more": "Lagi tentang {hostname}",
+        "steps": {
+            "records": "Tambah rekod ini di tempat anda beli domain",
+            "seen": "Kami nampak ia menghala ke sini",
+            "https": "Dibuka melalui HTTPS"
+        },
+        "pages": {
+            "title": "Halaman diterbitkan",
+            "add": "Guna domain anda",
+            "address": "halaman-anda.{hostname}",
+            "shared": "Domain dikongsi",
+            "own": "Domain anda",
+            "removeDescription": "Halaman kembali ke domain dikongsi. Pautannya di bawah domain anda tidak lagi berfungsi.",
+            "dialog": {
+                "title": "Terbitkan halaman di bawah domain anda",
+                "description": "Setiap halaman yang diterbitkan pelanggan anda mendapat alamat sendiri di bawahnya.",
+                "domain": "Domain",
+                "invalid": "Masukkan domain, seperti clients.acme-sites.com",
+                "submit": "Tambah domain"
+            }
+        },
+        "email": {
+            "title": "E-mel",
+            "add": "Guna domain anda",
+            "shared": "Alamat dikongsi",
+            "own": "Domain anda",
+            "unavailable": "Domain penghantaran tidak tersedia di sini.",
+            "moving": "Menghantar daripada {domain}",
+            "steps": {
+                "verified": "E-mel anda dihantar daripada {address}"
+            },
+            "removeDescription": "E-mel anda kembali ke alamat dikongsi.",
+            "problems": {
+                "records": "Rekod belum ada atau tidak betul. Semak dan cuba lagi.",
+                "removed": "Domain ini tidak lagi disediakan untuk penghantaran. Alih keluar dan tambah semula."
+            },
+            "dialog": {
+                "title": "Hantar e-mel dari domain anda",
+                "description": "Pelanggan anda menerima kod log masuk, jemputan dan amaran dari domain ini.",
+                "domain": "Domain",
+                "invalid": "Masukkan domain, seperti mail.acme.com",
+                "apex": "Guna subdomain, seperti mail.{hostname}",
+                "submit": "Tambah domain"
+            }
+        },
+        "coworkerEmail": {
+            "title": "Alamat coworker",
+            "add": "Guna domain anda",
+            "shared": "Domain dikongsi",
+            "own": "Domain anda",
+            "unavailable": "Domain sendiri tidak tersedia di sini.",
+            "moving": "Berpindah ke {domain}",
+            "steps": {
+                "verified": "Alamat coworker anda berakhir dengan @{domain}"
+            },
+            "removeDescription": "Coworker anda kembali ke domain dikongsi.",
+            "problems": {
+                "records": "Rekod belum ada atau tidak betul. Semak dan cuba lagi.",
+                "removed": "Domain ini tidak lagi disediakan. Alih keluar dan tambah semula."
+            },
+            "dialog": {
+                "title": "Alamat coworker pada domain anda",
+                "description": "Coworker anda menerima dan menghantar mel dengannya.",
+                "domain": "Domain",
+                "invalid": "Masukkan domain, seperti agents.acme.com",
+                "apex": "Guna subdomain, seperti agents.{hostname}",
+                "submit": "Tambah domain"
+            }
+        }
+    },
+    "api": {
+        "title": "API",
+        "hint": "Urus ruang kerja pelanggan dengan kod",
+        "reference": "Rujukan API",
+        "connect": {
+            "title": "Sambung",
+            "rest": "REST API",
+            "mcp": "Pelayan MCP",
+            "claudeCode": "Claude Code",
+            "curl": "Permintaan pertama",
+            "copyRest": "Salin alamat REST API",
+            "copyMcp": "Salin alamat pelayan MCP",
+            "copyClaudeCode": "Salin arahan Claude Code",
+            "copyCurl": "Salin arahan curl"
+        },
+        "keys": {
+            "title": "Kunci",
+            "create": "Cipta kunci",
+            "empty": "Belum ada kunci. Cipta satu untuk memanggil API.",
+            "access": {
+                "read": "Baca sahaja",
+                "write": "Baca dan tulis"
+            },
+            "createdBy": "Dicipta oleh {email}",
+            "lastUsed": "Digunakan {time}",
+            "neverUsed": "Belum pernah digunakan",
+            "expires": "Luput {date}",
+            "noExpiry": "Tiada tarikh luput",
+            "revoke": "Batalkan {name}",
+            "revokeConfirm": {
+                "title": "Batalkan {name}?",
+                "description": "Apa sahaja yang memanggil API dengan kunci ini terhenti serta-merta.",
+                "confirm": "Batalkan"
+            }
+        },
+        "dialog": {
+            "title": "Cipta kunci",
+            "description": "Untuk skrip, integrasi atau ejen AI",
+            "name": "Nama",
+            "namePlaceholder": "Zapier, backend, Claude…",
+            "access": "Akses",
+            "read": {
+                "label": "Baca sahaja",
+                "summary": "Senarai dan baca"
+            },
+            "write": {
+                "label": "Baca dan tulis",
+                "summary": "Juga cipta, ubah dan padam"
+            },
+            "expiry": "Luput",
+            "never": "Tidak pernah",
+            "days": "{days, plural, other {Dalam # hari}}",
+            "submit": "Cipta kunci",
+            "created": {
+                "title": "Salin kunci anda",
+                "description": "Ia tidak akan dipaparkan lagi",
+                "warning": "Simpan di tempat selamat sekarang. Setelah tetingkap ini ditutup, tiada siapa boleh membacanya lagi.",
+                "key": "Kunci",
+                "copyKey": "Salin kunci",
+                "claudeCode": "Claude Code",
+                "copyClaudeCode": "Salin arahan Claude Code",
+                "done": "Selesai"
+            }
+        }
+    },
+    "failed": {
+        "title": "Halaman ini tidak dapat dimuatkan",
+        "retry": "Cuba lagi"
+    },
+    "missing": {
+        "title": "Ruang kerja tidak ditemui",
+        "description": "Ia sudah dipadam, atau milik orang lain.",
+        "back": "Semua ruang kerja"
+    },
+    "join": {
+        "metaTitle": "Jemputan Pasukan",
+        "title": "Anda dijemput ke pasukan {organization}",
+        "signIn": "Log masuk atau cipta akaun dengan {email} untuk menyertainya.",
+        "expired": "Jemputan ini sudah tamat tempoh. Minta pemilik pasukan menghantar yang baharu.",
+        "failed": "Tidak dapat menyertai pasukan"
+    },
+    "runway": {
+        "empty": "Kosong",
+        "unused": "Belum guna",
+        "days": "{days, plural, other {# hari}}",
+        "long": "99+ hari",
+        "ownAi": "AI sendiri"
+    },
+    "alerts": {
+        "outOfCredit": "Kredit habis, coworker dijeda",
+        "machine": "Mesin perlu diperiksa",
+        "disk": "Cakera {percent}% penuh",
+        "invite": "Menunggu {email}",
+        "inviteExpired": "Jemputan {email} sudah luput",
+        "lowCredit": "{days, plural, =0 {Kredit kurang sehari} other {Kredit # hari lagi}}",
+        "actions": {
+            "addCredit": "Tambah kredit",
+            "seeMachine": "Lihat mesin",
+            "resend": "Hantar semula jemputan"
+        }
+    },
+    "firstVisit": {
+        "title": "{name} hampir dibuka.",
+        "done": "Selesai",
+        "start": "Mula",
+        "optional": "Pilihan",
+        "steps": {
+            "brand": "Tetapkan jenama anda",
+            "domain": "Sambungkan domain anda",
+            "emailDomain": "Hantar e-mel dari domain anda",
+            "workspace": "Cipta ruang kerja pertama anda",
+            "team": "Jemput pasukan anda"
+        }
+    },
+    "agentSetup": {
+        "title": "Biar ejen anda sediakan",
+        "description": "Claude, ChatGPT, Cursor",
+        "copy": "Salin prompt",
+        "copied": "Disalin",
+        "copyFailed": "Gagal menyalin",
+        "show": "Tunjuk prompt",
+        "hide": "Sembunyikan prompt",
+        "prompt": "Sediakan organisasi white label saya {name} melalui API organisasinya.\n\nSambung dahulu. Jika anda tidak dapat menyambung sendiri, beritahu saya yang mana perlu saya buat:\n- Dalam Claude, ChatGPT atau Cursor: tambah penyambung tersuai dengan URL {mcpUrl}, dan log masuk apabila diminta.\n- Dalam Claude Code: {command}\n- Dalam Codex: {codex}\n- Di tempat lain: pelayan MCP {mcpUrl} atau REST API {restUrl}, dengan pengepala Authorization: Bearer {key}. Rujukan: {docs}\n\nKemudian minta laman web agensi saya, bacanya, tanya saya hanya apa yang tidak dinyatakan, dan sediakan:\n1. Jenama: nama, logo, warna dan tema, e-mel sokongan, pautan terma, privasi, dokumen dan pengebilan.\n2. Domain aplikasi, halaman dan e-mel. Beri saya setiap rekod DNS untuk ditambah.\n3. Pasukan: jemput orang yang saya namakan.\n4. Ruang kerja pelanggan pertama, dengan templat yang sesuai.\n\nTunjukkan apa yang anda tetapkan pada akhirnya."
+    },
+    "setup": {
+        "title": "Memulakan operasi",
+        "progress": "{done} daripada {total}",
+        "done": "Selesai",
+        "created": "Ruang kerja dicipta",
+        "credit": "{amount} kredit ditambah",
+        "creditMissing": "Kredit ditambah",
+        "adminJoins": "{email} menyertai",
+        "adminExpired": "Jemputan {email} sudah luput",
+        "adminJoined": "Pentadbirnya sudah menyertai",
+        "adminMissing": "Pentadbirnya menyertai",
+        "coworker": "Coworker pertama diambil",
+        "copyLink": "Salin pautan",
+        "resend": "Hantar semula",
+        "invite": "Jemput"
+    },
+    "preview": {
+        "titles": {
+            "app": "Pratonton aplikasi",
+            "auth": "Pratonton halaman log masuk",
+            "components": "Pratonton komponen aplikasi",
+            "dialog": "Pratonton dialog",
+            "phone": "Pratonton aplikasi mudah alih"
+        },
+        "admin": "Pentadbir",
+        "search": "Cari",
+        "inbox": "Peti masuk",
+        "chief": "Chief of Staff",
+        "credits": "Kredit",
+        "creditsLeft": "Baki {amount}",
+        "tier": "Seimbang",
+        "composer": "Hantar mesej...",
+        "attach": "Lampirkan fail",
+        "ask": "Cari 100 agensi web di Lyon, letakkan dalam `leads` dan beritahu saya apa yang menonjol. Format sama seperti https://example.com/report",
+        "tool": "Mencari di web",
+        "toolSummary": "40 halaman dibaca",
+        "answer": "Saya jumpa **100 agensi web di Lyon**, semuanya dengan e-mel hubungan awam.\n\n- 38 ada kurang 10 orang\n- 7 sedang mengambil pekerja",
+        "question": "Siapa patut saya hubungi dahulu?",
+        "optionSmall": "38 pasukan kecil",
+        "optionHiring": "7 yang mengambil pekerja",
+        "lines": {
+            "chief": "Semakan pagi selesai.",
+            "nova": "Draf sudah siap: 900 patah perkataan, tiga bahagian.",
+            "ledger": "Invois Oktober",
+            "pulse": "Luluskan prospek Lyon",
+            "echo": "Segerakkan CRM",
+            "vega": "Empat prospek baharu minggu ini."
+        },
+        "signIn": "Log masuk ke {name}",
+        "components": {
+            "title": "Laporan mingguan",
+            "subtitle": "Setiap bahagian aplikasi, dalam tema anda.",
+            "buttons": "Butang",
+            "primary": "Coworker baharu",
+            "secondary": "Sekunder",
+            "outline": "Garis luar",
+            "ghost": "Lutsinar",
+            "destructive": "Padam",
+            "disabled": "Dilumpuhkan",
+            "fields": "Medan",
+            "fieldLabel": "Nama syarikat",
+            "fieldHint": "Seperti yang dilihat pelanggan.",
+            "fieldValue": "Northwind",
+            "fieldError": "E-mel",
+            "fieldErrorText": "Masukkan alamat e-mel yang sah",
+            "choices": "Pilihan",
+            "day": "Hari",
+            "week": "Minggu",
+            "month": "Bulan",
+            "toggle": "Ringkasan harian",
+            "checkbox": "Hantar salinan kepada saya",
+            "tabAll": "Semua",
+            "tabMine": "Saya",
+            "cards": "Kad",
+            "cardTitle": "Tutup akaun bulanan",
+            "cardBody": "Ledger memadankan 214 transaksi.",
+            "credit": "Kredit digunakan",
+            "statuses": "Status",
+            "done": "Selesai",
+            "working": "Bekerja",
+            "needsYou": "Perlukan anda",
+            "failed": "Gagal",
+            "badge": "Baharu",
+            "brandText": "Teks jenama",
+            "text": "Teks",
+            "body": "Nova sudah mendraf balasan dan menunggu kebenaran anda.",
+            "muted": "Dikemas kini 3 minit lalu",
+            "code": "npm run report",
+            "alertInfo": "Menunggu enjin",
+            "alertWarning": "Perlahan sekarang",
+            "alertError": "Gmail terputus",
+            "alerts": "Amaran"
+        },
+        "dialog": {
+            "title": "Jemput rakan sepasukan",
+            "description": "Mereka menerima e-mel untuk menyertai ruang kerja.",
+            "email": "E-mel",
+            "role": "Peranan",
+            "member": "Ahli",
+            "admin": "Pentadbir",
+            "send": "Hantar jemputan"
+        }
+    },
+    "start": {
+        "title": "White label",
+        "close": "Tutup",
+        "question": "Buka organisasi anda",
+        "lead": "Jual semula coworker AI kepada pelanggan anda, di bawah jenama sendiri.",
+        "name": "Nama organisasi",
+        "namePlaceholder": "Nordlys Studio",
+        "nameInvalid": "Guna 1 hingga {max} aksara, tanpa '{' '}' < > # atau |.",
+        "workspaces": "Ruang kerja pelanggan",
+        "workspacesValue": "{count, plural, other {# ruang kerja}}",
+        "fewer": "Kurang satu ruang kerja",
+        "more": "Tambah satu ruang kerja",
+        "moreThanMax": "Perlu lebih daripada {max}? <call>Bincang dengan pasukan kami</call>.",
+        "terms": "Saya menerima <terms>Terma Perkhidmatan</terms> dan <partner>Terma Rakan White Label</partner> bagi pihak perniagaan saya.",
+        "submitTrial": "Mulakan percubaan percuma",
+        "cancelAnytime": "Batalkan bila-bila masa",
+        "noChargeToday": "Tiada caj hari ini",
+        "subscribe": "Langgan",
+        "next": "Teruskan",
+        "back": "Kembali",
+        "edit": "Edit",
+        "payment": "Bayaran",
+        "email": "E-mel pengebilan",
+        "chargeLine": "Percuma sehingga {date}, kemudian <amount></amount> sebulan.",
+        "chargeNow": "<amount></amount> hari ini, kemudian setiap bulan.",
+        "missing": {
+            "name": "Namakan organisasi anda",
+            "terms": "Terima terma",
+            "email": "Masukkan e-mel pengebilan"
+        },
+        "signedInAs": "Log masuk sebagai {email}",
+        "summary": {
+            "title": "Pelan anda",
+            "perWorkspace": "Setiap ruang kerja",
+            "perMonth": "/ bulan",
+            "save": "Diskaun <percent></percent>",
+            "saved": "Anda jimat <amount></amount> sebulan",
+            "line": "{count, plural, other {<n></n> ruang kerja}} × <price></price>",
+            "total": "Jumlah sebulan",
+            "dueToday": "Bayar hari ini",
+            "terms": "Dibil bulanan dalam dolar AS, tidak termasuk cukai. Bulan pertama dicaj hari ini, batalkan bila-bila masa.",
+            "trialTerms": "Percuma {days} hari dengan {count, plural, other {# ruang kerja pelanggan}}, kad diperlukan. Kemudian dibil bulanan dalam dolar AS mulai {date}, tidak termasuk cukai. Batalkan sebelum itu dan tiada caj.",
+            "included": {
+                "brand": "Logo, warna dan domain anda sendiri",
+                "clients": "Ruang kerja dan mesin peribadi bagi setiap pelanggan",
+                "team": "Pasukan anda di setiap ruang kerja, tersembunyi",
+                "credit": "Kredit model dibeli berasingan, dari $20"
+            }
+        },
+        "owned": {
+            "title": "Anda sudah mengendalikan {name}",
+            "description": "Kembangkan dari konsolnya: lebih ruang kerja, kredit untuk pelanggan, jenama dan pasukan anda.",
+            "open": "Buka konsol"
+        },
+        "brand": {
+            "title": "Jadikan milik anda",
+            "logo": "Logo",
+            "logoUpload": "Tambah logo anda",
+            "custom": "Warna lain",
+            "surface": "Skrin"
+        },
+        "steps": {
+            "details": "Agensi",
+            "brand": "Jenama",
+            "trial": "Percubaan percuma"
+        }
+    },
+    "startDone": {
+        "title": "Membuka organisasi anda",
+        "pending": "Semua sedia. Organisasi anda dibuka dalam beberapa saat.",
+        "slow": {
+            "title": "Ini mengambil masa lebih lama daripada biasa",
+            "description": "Tiada apa hilang dan organisasi anda akan dibuka sendiri. Kami e-mel anda apabila sedia, atau <contact>tulis kepada kami</contact>."
+        },
+        "failed": {
+            "title": "Kami tidak dapat menyemak organisasi anda buat masa ini",
+            "description": "Tiada apa hilang. Muat semula halaman ini sebentar lagi, atau <contact>tulis kepada kami</contact>."
+        },
+        "canceled": {
+            "title": "Pembayaran dibatalkan",
+            "description": "Tiada apa dicaj.",
+            "back": "Kembali ke borang"
+        },
+        "trialUsed": {
+            "title": "Kad ini sudah guna percubaan",
+            "description": "Tiada apa dicaj dan tiada organisasi dibuka. Anda boleh melanggan dengan kad yang sama, bulan pertama dibayar hari ini.",
+            "back": "Langgan"
+        }
+    },
+    "billing": {
+        "title": "Pengebilan",
+        "plan": "White label",
+        "payment": "Bayaran",
+        "status": {
+            "active": "Aktif",
+            "trialing": "Percubaan percuma",
+            "past_due": "Bayaran perlu dibuat",
+            "canceling": "Dibatalkan",
+            "ended": "Tamat"
+        },
+        "seats": "{count, plural, other {# ruang kerja pelanggan}}",
+        "running": "{count, plural, =0 {Belum ada yang berjalan} other {# berjalan}}, tidak termasuk yang diarkibkan",
+        "change": "Tukar",
+        "monthly": "{amount} sebulan",
+        "perWorkspace": "{amount} setiap ruang kerja, tidak termasuk cukai",
+        "perWorkspaceAndApps": "{workspace} setiap ruang kerja dan {apps} untuk aplikasi Pro, tidak termasuk cukai",
+        "perWorkspaceAndMachines": "{workspace} setiap ruang kerja dan {machines} untuk mesin lebih besar, tidak termasuk cukai",
+        "perWorkspaceAppsAndMachines": "{workspace} setiap ruang kerja, {apps} untuk aplikasi Pro dan {machines} untuk mesin lebih besar, tidak termasuk cukai",
+        "renews": "Diperbaharui pada {date}",
+        "trialEnds": "Percubaan percuma sehingga {date}",
+        "trialHint": "Satu ruang kerja pelanggan sehingga itu. Ruang kerja yang anda pilih dibil pada hari itu, kecuali anda batalkan dari Kad dan invois sebelumnya.",
+        "cancelingTrialHint": "Tiada apa dicaj. Ruang kerja pelanggan anda berhenti hari itu, kemudian dipadam 30 hari selepasnya.",
+        "payNowLead": "{count, plural, other {Buka # ruang kerja pelanggan anda hari ini}}, tanpa menunggu tamat percubaan.",
+        "payNow": "Bayar sekarang",
+        "pastDue": "Bayaran terakhir anda gagal",
+        "endsOn": "Berakhir pada {date}",
+        "deletedOn": "Dipadam pada {date}",
+        "cancelHint": "Untuk membatalkan, buka Kad dan invois. Pelanggan anda kekal akses sehingga hujung bulan yang dibayar.",
+        "cancelingHint": "Ruang kerja pelanggan anda berhenti hari itu, kemudian dipadam 90 hari selepasnya.",
+        "endedHint": "Ruang kerja pelanggan anda dihentikan dan diarkibkan sehingga hari itu.",
+        "pastDueHint": "Kami akan cuba lagi dalam beberapa hari. Kemas kini kad anda supaya ruang kerja pelanggan terus berjalan.",
+        "settleFirst": "Selesaikan bayaran yang gagal dahulu",
+        "endedFirst": "Langgan semula dahulu",
+        "card": "{cardBrand} berakhir dengan {last4}",
+        "noCard": "Tiada kad disimpan",
+        "portalHint": "Kad, invois, butiran pengebilan dan pembatalan anda.",
+        "portal": "Kad dan invois",
+        "keepLead": "Langganan anda berakhir pada {date}.",
+        "keep": "Kekalkan langganan saya",
+        "renewLead": "Dapatkan semula ruang kerja anda sebelum {date}: {count, plural, other {# ruang kerja}} pada {amount} sebulan.",
+        "renew": "Langgan semula",
+        "manual": {
+            "title": "Dibil oleh pasukan kami",
+            "description": "Organisasi anda diinvois oleh pasukan kami. Tulis kepada <email></email> untuk menukar pelan."
+        }
+    },
+    "seats": {
+        "trial": {
+            "title": "Bayar sekarang",
+            "description": "Tamatkan percubaan percuma dan buka semua ruang kerja pelanggan yang anda bayar.",
+            "due": "Percubaan percuma anda tamat sekarang: {amount} dicaj hari ini, termasuk cukai, kemudian setiap bulan."
+        },
+        "title": "Ruang kerja pelanggan",
+        "description": "Semua membayar harga mengikut jumlah.",
+        "count": "Ruang kerja yang anda bayar",
+        "fewer": "Kurang satu ruang kerja",
+        "more": "Tambah satu ruang kerja",
+        "floor": "{count} ruang kerja: arkibkan untuk turun lagi.",
+        "perWorkspace": "Setiap ruang kerja",
+        "monthly": "Sebulan, tidak termasuk cukai",
+        "up": "{amount} dicaj hari ini bagi baki bulan, kemudian harga baharu setiap bulan.",
+        "down": "Bilangan ruang kerja anda berkurang hari ini. Harga baharu bermula {date}: {amount} sebulan. Tiada bayaran balik untuk bulan ini.",
+        "quoting": "Mengira harga…",
+        "quoteFailed": "Harga tidak dapat dikira. Cuba lagi.",
+        "unchanged": "Pilih nombor lain",
+        "max": "Lebih daripada {max}? <call>Bincang dengan pasukan kami</call>.",
+        "pay": "Bayar {amount}",
+        "confirm": "Sahkan"
+    },
+    "trialEnd": {
+        "title": "Tamatkan percubaan percuma?",
+        "description": "Ini melebihi had percubaan percuma. Percubaan tamat sekarang dan {amount} dicaj hari ini, termasuk cukai, untuk setiap ruang kerja pelanggan yang anda pilih dan perubahan ini.",
+        "confirm": "Bayar {amount}"
+    },
+    "billingNotice": {
+        "trialing": {
+            "title": "Percubaan percuma sehingga {date}",
+            "description": "{taken} daripada {max, plural, other {# ruang kerja}} digunakan. Bayar sekarang untuk membuka semua ruang kerja yang anda pilih.",
+            "action": "Bayar sekarang"
+        },
+        "past_due": {
+            "title": "Bayaran terakhir anda gagal",
+            "description": "Kemas kini kad atau bayar invois supaya ruang kerja pelanggan terus berjalan.",
+            "action": "Baiki pembayaran"
+        },
+        "canceling": {
+            "title": "Langganan anda berakhir pada {date}",
+            "description": "Ruang kerja pelanggan anda berhenti hari itu.",
+            "action": "Kekalkan"
+        },
+        "ended": {
+            "title": "Langganan anda sudah tamat",
+            "description": "Ruang kerja pelanggan anda diarkibkan, dan dipadam pada {date}.",
+            "action": "Langgan semula"
+        }
+    },
+    "access": {
+        "title": "Akses",
+        "hint": "Apa yang boleh pelanggan buat dalam ruang kerja mereka. Setiap ruang kerja mengikut lalai ini melainkan anda ubah sendiri.",
+        "discard": "Buang",
+        "presets": {
+            "label": "Mula daripada",
+            "full": "Akses penuh",
+            "standard": "Standard",
+            "useOnly": "Guna sahaja"
+        },
+        "coworkerConfig": {
+            "title": "Coworker",
+            "label": "Persediaan coworker",
+            "description": "Arahan, kemahiran, memori dan alat",
+            "edit": "Edit",
+            "view": "Lihat",
+            "hidden": "Tersembunyi"
+        },
+        "groups": {
+            "workspace": "Ruang kerja",
+            "coworkers": "Pembinaan",
+            "sharing": "Perkongsian dan pembangun"
+        },
+        "features": {
+            "billing": {
+                "label": "Pengebilan",
+                "description": "Pautan pengebilan dan tolok kredit"
+            },
+            "credits": {
+                "label": "Kredit",
+                "description": "Model dan data berbayar. Mati, kedua-dua henti"
+            },
+            "aiProviders": {
+                "label": "Penyedia AI",
+                "description": "Model dan langganan mereka sendiri"
+            },
+            "modelPicker": {
+                "label": "Pilihan model",
+                "description": "Pilih model coworker atau sembang"
+            },
+            "inviteMembers": {
+                "label": "Jemput orang",
+                "description": "Tambah ahli ke ruang kerja"
+            },
+            "brain": {
+                "label": "Brain",
+                "description": "Pengetahuan syarikat dan fail dikongsi"
+            },
+            "vault": {
+                "label": "Vault",
+                "description": "Kunci dan aplikasi yang dikongsi coworker"
+            },
+            "usage": {
+                "label": "Penggunaan",
+                "description": "Perbelanjaan dan aktiviti"
+            },
+            "auditLog": {
+                "label": "Log audit",
+                "description": "Siapa buat apa dalam ruang kerja"
+            },
+            "chiefOfStaff": {
+                "label": "Chief of Staff",
+                "description": "Pembantu yang membina dan mengurus pasukan"
+            },
+            "createCoworkers": {
+                "label": "Cipta coworker",
+                "description": "Tambah, pasang dan padam coworker dan Boxes"
+            },
+            "computer": {
+                "label": "Komputer",
+                "description": "Skrin, fail dan terminal coworker"
+            },
+            "connectApps": {
+                "label": "Aplikasi",
+                "description": "Sambung aplikasi, perkhidmatan dan pelayan MCP"
+            },
+            "routines": {
+                "label": "Rutin",
+                "description": "Tugas berjadual"
+            },
+            "triggers": {
+                "label": "Webhook masuk",
+                "description": "Webhook yang mengejutkan coworker"
+            },
+            "shareLinks": {
+                "label": "Pautan kongsi",
+                "description": "Kongsi coworker melalui pautan"
+            },
+            "publish": {
+                "label": "Halaman diterbitkan",
+                "description": "Terbitkan fail sebagai halaman web"
+            },
+            "apiKeys": {
+                "label": "Kunci API",
+                "description": "Kunci API dan akses MCP"
+            },
+            "webhooks": {
+                "label": "Webhook",
+                "description": "Hantar acara ke alat lain"
+            },
+            "rerunTemplates": {
+                "label": "Templat Rerun",
+                "description": "Templat percuma Rerun dalam pustaka"
+            }
+        },
+        "lockedByConfig": "Mati semasa persediaan coworker tersembunyi",
+        "detail": {
+            "useDefaults": "Guna lalai anda",
+            "useDefaultsHint": "Ditetapkan di halaman <link>Akses</link>"
+        },
+        "leave": {
+            "title": "Keluar tanpa menyimpan?",
+            "description": "Perubahan akses anda akan hilang.",
+            "confirm": "Keluar",
+            "stay": "Kekal"
+        }
+    },
+    "models": {
+        "title": "Model",
+        "hint": "Tempat coworker ruang kerja anda mendapat model mereka.",
+        "leave": {
+            "title": "Keluar tanpa menyimpan?",
+            "description": "Perubahan model anda akan hilang.",
+            "confirm": "Keluar",
+            "stay": "Kekal"
+        },
+        "source": {
+            "title": "Dibayar oleh",
+            "rerunCredit": {
+                "label": "Kredit anda",
+                "summary": "Kredit yang anda agih membayar semua model"
+            },
+            "ownKey": {
+                "label": "Kunci OpenRouter anda",
+                "summary": "Kunci anda bayar model, kredit anda bayar data berbayar sahaja"
+            }
+        },
+        "key": {
+            "title": "Kunci OpenRouter",
+            "label": "Kunci",
+            "replace": "Kunci baharu",
+            "current": "Kunci berakhir dengan {hint}",
+            "save": "Simpan kunci",
+            "remove": "Alih keluar kunci",
+            "organization": {
+                "helper": "Disemak dengan OpenRouter, kemudian disimpan tersulit. Ia tidak sampai kepada pelanggan anda.",
+                "refused": "OpenRouter menolak kunci anda: coworker pelanggan anda dihentikan. Tampal yang baharu.",
+                "outOfFunds": "Kunci OpenRouter anda kehabisan dana: coworker pelanggan dihentikan sehingga anda menambah.",
+                "removeConfirm": {
+                    "title": "Alih keluar kunci OpenRouter anda?",
+                    "description": "Setiap ruang kerja tanpa kunci sendiri kembali ke kredit anda. Yang tiada kredit akan berhenti."
+                }
+            },
+            "workspace": {
+                "helper": "Perbelanjaan ruang kerja ini guna kunci ini, bukan kunci anda. Disimpan tersulit, tidak ditunjukkan kepada pelanggan.",
+                "refused": "OpenRouter menolak kunci ruang kerja ini: coworkernya dihentikan. Tampal yang baharu.",
+                "outOfFunds": "Kunci ruang kerja ini kehabisan dana: coworkernya dihentikan sehingga anda menambah.",
+                "removeConfirm": {
+                    "title": "Alih keluar kunci ruang kerja ini?",
+                    "description": "Ia kembali ke kunci anda, atau ke kredit anda jika tiada."
+                }
+            }
+        },
+        "tiers": {
+            "fast": "Pantas",
+            "balanced": "Seimbang",
+            "smart": "Pintar",
+            "descriptions": {
+                "fast": "Jawapan cepat dan tugas mudah",
+                "balanced": "Kebanyakan kerja, pada harga berpatutan",
+                "smart": "Tugas panjang dan sukar"
+            }
+        },
+        "cap": {
+            "title": "Had bulanan",
+            "none": "Tiada had",
+            "invalid": "Masukkan jumlah melebihi 0",
+            "defaultLabel": "Lalai bagi setiap ruang kerja, dalam dolar",
+            "defaultHelper": "Ruang kerja yang membelanjakan sebanyak ini dalam sebulan kalendar berhenti sehingga bulan seterusnya. Setiap ruang kerja boleh ada had sendiri."
+        },
+        "catalog": {
+            "title": "Katalog",
+            "hint": "Model yang pelanggan anda pilih. Tiga yang pertama ialah tahap terbina: alias kekal, jadi coworker yang ditetapkan padanya terus berjalan.",
+            "lockedHint": "Dengan kredit anda, pelanggan memilih daripada tiga tahap terbina.",
+            "needsKey": "Katalog anda sendiri berjalan pada kunci OpenRouter anda",
+            "add": "Tambah model",
+            "search": "Cari {count, number} model OpenRouter",
+            "searchEmpty": "Tiada model OpenRouter sepadan",
+            "facts": "{context} · {input} masuk · {output} keluar setiap 1J",
+            "context": "Konteks {context}",
+            "level": "Terbina",
+            "noDescription": "Tiada huraian",
+            "edit": "Edit {name}",
+            "remove": "Alih keluar {name}",
+            "removeShort": "Alih keluar",
+            "done": "Selesai",
+            "alias": "Alias {id}",
+            "changeModel": "Tukar model",
+            "useBuiltInModel": "Guna model terbina",
+            "name": "Nama",
+            "description": "Huraian ringkas",
+            "descriptionPlaceholder": "Kelebihannya"
+        },
+        "workspace": {
+            "title": "Model",
+            "useDefaults": "Guna lalai anda",
+            "useDefaultsHint": "Ditetapkan di halaman <link>Model</link>",
+            "discard": "Buang",
+            "allowedCount": "{count, number} daripada {total, number} dibenarkan",
+            "allow": "Benarkan {name}",
+            "default": "Lalai",
+            "makeDefault": "Jadikan lalai",
+            "cap": "Had bulanan, dalam dolar",
+            "capHelper": "Coworkernya berhenti apabila dicapai, sehingga bulan depan.",
+            "capFollows": "Had lalai anda.",
+            "capInvalid": "Masukkan jumlah melebihi 0",
+            "noCap": "Tiada had",
+            "spentLabel": "Bulan ini",
+            "spentOf": "{spent} daripada {cap}",
+            "key": {
+                "title": "Kunci OpenRouter sendiri",
+                "onOwn": "Ruang kerja ini berjalan pada kuncinya sendiri.",
+                "onOrganization": "Tanpanya, ia berjalan pada kunci atau kredit anda."
+            }
+        }
+    },
+    "theme": {
+        "title": "Tema",
+        "back": "Jenama",
+        "light": "Cerah",
+        "dark": "Gelap",
+        "changed": "Diubah",
+        "reset": "Set semula ke lalai",
+        "resetAll": "Tetapkan semula seluruh tema",
+        "resetAllConfirm": {
+            "title": "Tetapkan semula seluruh tema?",
+            "description": "Setiap warna, fon dan CSS lanjutan kembali ke lalai. Tiada apa berubah untuk pelanggan sehingga anda simpan.",
+            "confirm": "Tetapkan semula"
+        },
+        "edit": "Edit {name}",
+        "value": "Nilai",
+        "valueHint": "Warna hex, atau mana-mana warna CSS seperti oklch(0.6 0.2 260).",
+        "valueInvalid": "Nilai tidak diterima medan ini",
+        "tabs": {
+            "colors": "Warna",
+            "fonts": "Fon",
+            "shape": "Bentuk",
+            "css": "CSS lanjutan"
+        },
+        "groups": {
+            "backgrounds": "Latar belakang",
+            "text": "Teks",
+            "borders": "Sempadan",
+            "brand": "Jenama",
+            "status": "Status",
+            "chat": "Sembang",
+            "sidebar": "Bar sisi",
+            "radius": "Bucu",
+            "shadows": "Bayang"
+        },
+        "variables": {
+            "background": "Halaman",
+            "card": "Kad",
+            "popover": "Menu",
+            "primary": "Butang utama",
+            "secondary": "Butang sekunder",
+            "muted": "Permukaan senyap",
+            "accent": "Legar",
+            "frame": "Bingkai tetingkap",
+            "foreground": "Teks",
+            "card-foreground": "Teks pada kad",
+            "popover-foreground": "Teks dalam menu",
+            "primary-foreground": "Teks butang utama",
+            "secondary-foreground": "Teks butang sekunder",
+            "muted-foreground": "Teks sekunder",
+            "accent-foreground": "Teks semasa legar",
+            "border": "Sempadan",
+            "input": "Medan",
+            "ring": "Gelang fokus",
+            "brand": "Jenama",
+            "brand-text": "Teks jenama",
+            "brand-tint": "Jenama cerah",
+            "brand-ink": "Teks pada jenama",
+            "brand-chart": "Carta",
+            "success": "Selesai",
+            "warning": "Amaran",
+            "info": "Menunggu",
+            "attention": "Perlukan orang",
+            "destructive": "Ralat",
+            "destructive-foreground": "Teks pada ralat",
+            "bubble": "Mesej anda",
+            "bubble-ink": "Teks dalam mesej anda",
+            "sidebar": "Bar sisi",
+            "sidebar-foreground": "Teks bar sisi",
+            "sidebar-primary": "Pilihan bar sisi",
+            "sidebar-primary-foreground": "Teks pada pilihan",
+            "sidebar-accent": "Legar bar sisi",
+            "sidebar-accent-foreground": "Teks legar bar sisi",
+            "sidebar-border": "Sempadan bar sisi",
+            "radius": "Jejari bucu",
+            "relief-solid": "Timbul butang",
+            "relief-subtle": "Timbul medan"
+        },
+        "warnings": {
+            "title": "{count, plural, other {# perkara untuk disemak}}",
+            "contrast": "{name} sukar dibaca pada {on} ({ratio}:1, {least}:1 disyorkan)",
+            "status": "{name} kelihatan seperti warna status {status}",
+            "hint": "Masih boleh disimpan: ini nasihat sahaja."
+        },
+        "fonts": {
+            "text": "Teks",
+            "heading": "Tajuk",
+            "code": "Kod",
+            "googleHint": "Fon Google disalin ke pelayan kami apabila anda simpan: pelayar pelanggan tidak pernah memanggil Google.",
+            "googlePlaceholder": "Cari fon",
+            "file": "Muat naik fon",
+            "fileHint": "WOFF2, maksimum 2 MB.",
+            "fallback": "Arab dan Ibrani kekal dengan fon sendiri.",
+            "noResults": "Tiada fon sepadan"
+        },
+        "css": {
+            "title": "CSS lanjutan",
+            "hint": "Ditambah selepas tema, seperti adanya. @import dan pautan ke laman lain dibuang. Maksimum {max, number} aksara.",
+            "risk": "Peraturan di sini boleh merosakkan aplikasi untuk pelanggan. Konsol sentiasa boleh dibaca supaya anda boleh kembali membetulkannya."
+        },
+        "transfer": {
+            "menu": "Import atau eksport",
+            "importJson": "Import tema JSON",
+            "pasteShadcn": "Tampal tema shadcn",
+            "export": "Eksport sebagai JSON",
+            "pasteTitle": "Tampal tema shadcn",
+            "pasteDescription": "Blok :root dan .dark daripada ui.shadcn.com/themes atau tweakcn, seperti adanya.",
+            "pasteApply": "Guna",
+            "pasteInvalid": "Tiada blok :root atau .dark ditemui",
+            "importInvalid": "Fail ini bukan tema yang dieksport."
+        },
+        "surfaces": {
+            "app": "Aplikasi",
+            "auth": "Log masuk",
+            "components": "Komponen",
+            "dialog": "Dialog",
+            "phone": "Mudah alih"
+        },
+        "split": "Belah",
+        "groupHints": {
+            "backgrounds": "Halaman, kad, menu dan butang",
+            "text": "Semua teks, pada setiap latar",
+            "borders": "Garisan, medan dan gelang fokus",
+            "brand": "Warna anda: isyarat, lencana, pautan",
+            "status": "Selesai, amaran, menunggu, ralat",
+            "chat": "Gelembung mesej pelanggan anda",
+            "sidebar": "Lajur di kiri aplikasi",
+            "radius": "Sebulat mana setiap bucu",
+            "shadows": "Timbul butang dan medan"
+        },
+        "previewTitle": "Pratonton",
+        "previewMode": "Cerah atau gelap"
+    },
+    "templates": {
+        "title": "Templat",
+        "new": "Templat baharu",
+        "empty": {
+            "title": "Belum ada templat",
+            "description": "Rakam coworker yang anda sediakan sekali, kemudian pasang dalam setiap ruang kerja pelanggan."
+        },
+        "board": "{name}, {count, plural, other {# coworker}}",
+        "noDescription": "Tiada huraian",
+        "coworkers": "{count, plural, other {# coworker}}",
+        "installs": "{count, plural, =0 {Belum pernah dipasang} =1 {Dipasang sekali} other {Dipasang # kali}}",
+        "menu": "Tindakan untuk {name}",
+        "recapture": "Rakam semula",
+        "saved": "{name} disimpan. Tawarkan kepada pelanggan dari konsol.",
+        "recaptureGone": "Ruang kerja asalnya sudah dipadam",
+        "delete": "Padam",
+        "deleteConfirm": {
+            "title": "Padam {name}?",
+            "description": "Pelanggan tidak boleh memasangnya lagi. Coworker yang sudah dipasang kekal.",
+            "confirm": "Padam templat"
+        },
+        "reach": {
+            "label": "Siapa boleh pasang",
+            "internal": {
+                "label": "Dalaman",
+                "summary": "Hanya pasukan anda memasang"
+            },
+            "all": {
+                "label": "Semua ruang kerja",
+                "summary": "Dalam setiap pustaka pelanggan"
+            },
+            "chosen": {
+                "label": "Ruang kerja terpilih",
+                "summary": "Hanya yang anda pilih"
+            },
+            "chosenCount": "{count, plural, =0 {Tiada ruang kerja} other {# ruang kerja}}",
+            "search": "Cari ruang kerja",
+            "noMatch": "Tiada ruang kerja sepadan",
+            "dialogTitle": "Siapa boleh pasang {name}",
+            "dialogDescription": "Pemasangan membuat salinan: perubahan di sini tidak menyentuh coworker yang sudah dipasang."
+        },
+        "create": {
+            "title": "Templat baharu",
+            "description": "Pilih ruang kerja yang coworkernya disalin.",
+            "name": "Nama",
+            "namePlaceholder": "Kaunter depan pergigian",
+            "summary": "Penerangan",
+            "summaryPlaceholder": "Apa yang coworker ini buat untuk pelanggan",
+            "source": "Dirakam daripada",
+            "coworkers": "{count, plural, other {# coworker}}",
+            "continue": "Pilih coworker"
+        },
+        "install": {
+            "title": "Pasang dalam {name}",
+            "description": "Setiap templat menambah salinan coworkernya.",
+            "submit": "{count, plural, =0 {Pasang} other {Pasang # templat}}",
+            "started": "Memasang dalam {name}…",
+            "done": "{count, plural, other {# coworker dipasang}} dalam {name}"
+        }
+    },
+    "replays": {
+        "title": "Main semula sesi",
+        "label": "Rakam skrin"
+    },
+    "proApps": {
+        "title": "Aplikasi Pro",
+        "perMonth": "{amount} sebulan",
+        "save": "Simpan",
+        "discard": "Buang",
+        "fewer": "Kurang satu akaun untuk {app}",
+        "more": "Tambah satu akaun untuk {app}",
+        "workspace": {
+            "connected": "{accounts} daripada {slots, plural, other {# akaun}} disambungkan",
+            "none": "Belum ada akaun disambungkan",
+            "price": "{price} setiap akaun sebulan",
+            "hint": "Ditambah pada bil white label anda setiap bulan. Pelanggan menggunakan sebanyak yang anda beri, di bawah jenama anda.",
+            "hintManual": "Ditambah pada invois kontrak anda setiap bulan. Pelanggan menggunakan sebanyak yang anda beri, di bawah jenama anda."
+        }
+    },
+    "apps": {
+        "title": "Aplikasi",
+        "renews": "Diperbaharui pada {date}",
+        "ends": "Berakhir pada {date}",
+        "progress": "{done}/{total}",
+        "guide": "Buka panduan",
+        "store": "Gedung",
+        "download": "Muat turun",
+        "editBrand": "Edit dalam Jenama",
+        "sections": {
+            "setup": "Persediaan",
+            "apps": "Aplikasi anda",
+            "usage": "Penggunaan"
+        },
+        "usage": {
+            "installs": "Pemasangan",
+            "active": "Aktif, 7 hari",
+            "mobileOnly": "iPhone dan Android"
+        },
+        "platforms": {
+            "ios": "iPhone",
+            "android": "Android",
+            "mac": "Mac",
+            "windows": "Windows",
+            "linux": "Linux"
+        },
+        "status": {
+            "preparing": "Menyediakan",
+            "review": "Disemak",
+            "live": "Aktif"
+        },
+        "owner": {
+            "you": "Giliran anda",
+            "us": "Rerun",
+            "done": "Selesai"
+        },
+        "steps": {
+            "duns": "Nombor D-U-N-S",
+            "apple": "Akaun Apple Developer",
+            "google": "Akaun Google Play",
+            "azure": "Azure Artifact Signing",
+            "invite": "Jemput {email}",
+            "holder": "Langkah pemegang akaun Apple",
+            "icon": "Logo persegi 1024px di Jenama",
+            "build": "Bina aplikasi",
+            "test": "Versi ujian",
+            "submit": "Semakan gedung"
+        },
+        "offer": {
+            "title": "{name}, dalam poket pelanggan anda",
+            "lead": "Aplikasi anda di <appStore>App Store</appStore>, <googlePlay>Google Play</googlePlay>, <mac>Mac</mac> dan <windows>Windows</windows>.",
+            "packs": {
+                "mobile": "Mudah alih",
+                "desktop": "Desktop",
+                "pack": "Mudah alih + Desktop"
+            },
+            "perYear": "/ tahun",
+            "perMonth": "/ bulan",
+            "pricePerYear": "{amount} / tahun",
+            "pricePerMonth": "{amount} / bulan",
+            "save": "Jimat {amount}",
+            "savePerMonth": "Jimat {amount} / bulan",
+            "setup": "Persediaan <strike>{amount}</strike> percuma",
+            "setupOffered": "Persediaan percuma",
+            "setupOnce": "Persediaan {amount}, dibil sekali bersama bulan pertama",
+            "commitment": "Komitmen {months} bulan, kemudian bulan ke bulan",
+            "buy": "Beli",
+            "ask": "Tanya kami",
+            "asked": "Permintaan dihantar",
+            "store": {
+                "where": "App Store",
+                "get": "Dapatkan"
+            },
+            "choose": "Pilih aplikasi anda",
+            "included": {
+                "ios": "Aplikasi iPhone, di App Store",
+                "android": "Aplikasi Android, di Google Play",
+                "mac": "Aplikasi Mac",
+                "windows": "Aplikasi Windows",
+                "linux": "Aplikasi Linux"
+            }
+        }
+    },
+    "aiData": {
+        "title": "Privasi"
+    },
+    "consoleRoles": {
+        "title": "Peranan",
+        "new": "Peranan baharu",
+        "empty": {
+            "title": "Belum ada peranan",
+            "description": "Tulis satu, semua ruang kerja mendapatnya"
+        },
+        "copyName": "Salinan {name}",
+        "closed": "Mati dalam lalai Akses anda",
+        "reach": {
+            "menu": "Ruang kerja",
+            "title": "Tempat {name} berkuat kuasa",
+            "label": "Ruang kerja",
+            "all": {
+                "label": "Semua ruang kerja",
+                "summary": "Yang baharu juga"
+            },
+            "chosen": {
+                "label": "Ruang kerja terpilih",
+                "summary": "Hanya yang anda pilih"
+            }
+        },
+        "deleteConfirm": {
+            "title": "Padam {name}?",
+            "description": "Orangnya menjadi Ahli.",
+            "confirm": "Padam"
+        }
+    }
+}

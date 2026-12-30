@@ -1,0 +1,143 @@
+{
+    "contextMenu": {
+        "newCoworker": "Coworker baharu",
+        "rename": "Namakan semula",
+        "share": "Kongsi",
+        "duplicate": "Gandakan",
+        "saveAsTemplate": "Simpan sebagai templat",
+        "moveToBox": "Pindah ke Box",
+        "noOtherBox": "Tiada Box lain yang anda urus",
+        "delete": "Padam",
+        "manageAccess": "Urus akses",
+        "boxAccessAdminOnly": "Hanya pentadbir boleh menukar akses Box",
+        "untitledBox": "Box tanpa nama",
+        "thisCoworker": "coworker ini"
+    },
+    "toolbar": {
+        "placementPrompt": "Letakkan {name} dalam Box",
+        "placementPromptDefault": "Letakkan coworker anda dalam Box",
+        "placementProgress": "Coworker {current} daripada {total}",
+        "newCoworker": "Coworker baharu",
+        "template": "Templat",
+        "create": "Cipta",
+        "search": "Cari",
+        "unplaced": "{count} belum diletakkan"
+    },
+    "isoBoard": {
+        "boxCta": "Terokai templat {name}",
+        "boxCtaFallback": "Terokai templat",
+        "recruitFirst": "Klik untuk ambil coworker pertama",
+        "createBox": "Klik untuk cipta Box",
+        "settingUpTemplate": "Menyediakan {title}…",
+        "settingUpCoworker": "Menyediakan coworker anda…",
+        "installTemplate": "Klik untuk pasang {title}",
+        "addBoxOnSide": "Tambah Box di sisi ini",
+        "numberedBox": "{number} · {name}",
+        "keys": {
+            "wholeBoard": "Seluruh papan",
+            "noBox": "Tiada Box {number}"
+        }
+    },
+    "discoveries": {
+        "statusDigging": "Mengenali {name}",
+        "statusDone": "{name}, sepintas lalu",
+        "found": "{count} ditemui",
+        "sources": {
+            "website": "Laman web anda",
+            "domain": "Domain anda",
+            "registry": "Daftar awam",
+            "web": "Web"
+        },
+        "teasers": {
+            "profile": "Membaca {domain}…",
+            "stack": "Menjenguk di sebalik {domain}…",
+            "dns": "Menyemak cara anda urus e-mel…",
+            "registry": "Mencari anda dalam daftar awam…",
+            "site": "Membaca setiap halaman {domain}…",
+            "search": "Mencari {name} di web…",
+            "linkedinPerson": "Mencari anda di LinkedIn…",
+            "linkedinCompany": "Mencari {name} di LinkedIn…",
+            "googleBusiness": "Membaca ulasan Google anda…",
+            "catalog": "Melayari kedai {domain}…",
+            "synthesis": "Menyusun semuanya…"
+        },
+        "cards": {
+            "identity": {
+                "title": "Kami jumpa anda"
+            },
+            "audience": {
+                "title": "Kepada siapa anda menjual"
+            },
+            "tools": {
+                "title": "Alat yang kami kesan"
+            },
+            "mail": {
+                "title": "Peti masuk anda",
+                "runsOn": "E-mel berjalan di <b>{provider}</b>"
+            },
+            "social": {
+                "title": "Di mana anda muncul"
+            },
+            "brand": {
+                "title": "Jenama anda"
+            },
+            "registry": {
+                "title": "Di atas kertas",
+                "since": "Sejak <b>{year}</b>",
+                "people": "<b>{headcount}</b> orang"
+            },
+            "person": {
+                "title": "Adakah ini anda, {firstName}?"
+            },
+            "linkedin": {
+                "title": "Halaman LinkedIn anda",
+                "followers": "pengikut",
+                "team": "dalam pasukan"
+            },
+            "reviews": {
+                "title": "Kata pelanggan",
+                "count": "<n>{count}</n> ulasan Google"
+            },
+            "products": {
+                "title": "Apa yang anda jual"
+            },
+            "competitors": {
+                "title": "Pesaing anda"
+            },
+            "customers": {
+                "title": "Siapa sudah membeli"
+            },
+            "brain": {
+                "title": "Brain syarikat",
+                "pages": "{count, plural, other {# halaman}} dibaca ejen anda sebelum bermula",
+                "productsAndCompetitors": "+ {products, plural, other {# produk}}, {competitors, plural, other {# pesaing}}",
+                "productsOnly": "+ {products, plural, other {# produk}}",
+                "competitorsOnly": "+ {competitors, plural, other {# pesaing}}"
+            }
+        }
+    },
+    "boardToasts": {
+        "createdInactive": "\"{name}\" dicipta tetapi tidak aktif",
+        "createdInactiveHint": "Pelan anda tiada slot coworker kosong. Aktifkan dari panel coworker.",
+        "addFailed": "Tidak dapat menambah coworker ini",
+        "lookFailed": "Tidak dapat tukar rupa coworker ini",
+        "duplicateFailed": "Tidak dapat gandakan coworker ini",
+        "importFailed": "Tidak dapat mengimport templat ini",
+        "importInterrupted": "Import terganggu",
+        "importInterruptedHint": "Semak mesin anda sebelum import semula.",
+        "moveAgentFailed": "Tidak dapat memindahkan coworker ini",
+        "moveBoxFailed": "Tidak dapat memindahkan Box ini",
+        "renameAgentFailed": "Tidak dapat namakan semula coworker ini",
+        "renameBoxFailed": "Tidak dapat namakan semula Box ini",
+        "resizeBoxFailed": "Tidak dapat ubah saiz Box ini",
+        "markReadFailed": "Tidak dapat tandakan sebagai dibaca",
+        "deleteBoxFailed": "Tidak dapat memadam Box ini",
+        "checkConnection": "Semak sambungan anda dan cuba lagi.",
+        "shareLinkGone": "Pautan kongsi ini tidak lagi tersedia",
+        "prepareBoxFailed": "Tidak dapat menyediakan Box anda",
+        "startCoworkerFailed": "Tidak dapat mulakan coworker anda",
+        "placeOutsideBox": "Ketik tempat kosong dalam Box",
+        "placeOnTakenSpot": "Tempat ini sudah diisi. Ketik yang kosong.",
+        "placeInBox": "Ketik tempat kosong dalam {box}"
+    }
+}

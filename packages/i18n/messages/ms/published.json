@@ -1,0 +1,208 @@
+{
+    "access": {
+        "short": {
+            "public": "Awam",
+            "workspace": "Ruang kerja",
+            "password": "Kata laluan",
+            "invited": "Dijemput"
+        },
+        "hint": {
+            "public": "Tidak perlu log masuk",
+            "workspace": "Ahli yang log masuk sahaja",
+            "password": "Pelawat menaipnya sekali",
+            "invited": "Pelawat sahkan e-mel mereka"
+        },
+        "label": {
+            "public": "Sesiapa dengan pautan",
+            "workspace": "Ahli {workspace}",
+            "password": "Sesiapa dengan kata laluan",
+            "invited": "Hanya orang yang anda jemput"
+        },
+        "anyoneAt": "Sesiapa di {domain}",
+        "workspaceFallback": "Ruang kerja"
+    },
+    "gate": {
+        "madeWith": "Dibuat dengan {brand}",
+        "locked": "Halaman {workspace}, berkunci",
+        "code": "Kod",
+        "switchAccount": "Tukar akaun"
+    },
+    "viewer": {
+        "download": "Muat turun",
+        "report": "Laporkan",
+        "updated": "Dikemas kini {when}",
+        "slides": "{count, plural, other {# slaid}}",
+        "page": "Halaman {page}",
+        "previousSlide": "Slaid sebelumnya",
+        "nextSlide": "Slaid seterusnya"
+    },
+    "csv": {
+        "meta": "{rows, plural, other {# baris}}{truncated, select, true {+} other {}} · {columns, plural, other {# lajur}}",
+        "truncated": "Memaparkan {rows, plural, other {# baris}} pertama. Muat turun fail untuk yang selebihnya."
+    },
+    "row": {
+        "more": "Lagi",
+        "open": "Buka",
+        "copyLink": "Salin pautan",
+        "shareSettings": "Tetapan kongsi",
+        "unpublish": "Nyahterbit",
+        "unpublishFailed": "Tidak dapat menyahterbitkan"
+    },
+    "unpublishConfirm": {
+        "title": "Nyahterbit {title}?",
+        "description": "Pautan berhenti berfungsi serta-merta, untuk semua yang memilikinya.",
+        "confirm": "Nyahterbit"
+    },
+    "panel": {
+        "emptyTitle": "Belum ada yang diterbitkan",
+        "emptyDescription": "Halaman, laporan dan fail yang dikongsi {agent} dipaparkan di sini.",
+        "updated": "Dikemas kini {when}",
+        "copyLink": "Salin pautan"
+    },
+    "list": {
+        "filterAll": "Semua {count}",
+        "emptyTitle": "Belum ada yang diterbitkan",
+        "emptyDescription": "Halaman, laporan dan fail yang dikongsi coworker anda dipaparkan di sini.",
+        "fallbackCoworker": "Coworker"
+    },
+    "chat": {
+        "unpublished": "Dinyahterbitkan",
+        "updateFailed": "Tidak dapat mengemas kini pautan",
+        "copy": "Salin",
+        "open": "Buka",
+        "fallbackCoworker": "Coworker anda",
+        "asksPublic": "{coworker} mahu sesiapa dengan pautan dapat membukanya",
+        "keepPrivate": "Kekal peribadi",
+        "makePublic": "Jadikan awam",
+        "madePublicByYou": "Anda jadikan awam",
+        "madePublic": "Dijadikan awam",
+        "keptFor": "Kekal untuk ahli {workspace}"
+    },
+    "share": {
+        "title": "Kongsi",
+        "description": "Siapa boleh membuka halaman ini, dan apa yang boleh dibuatnya dengan data anda.",
+        "updateFailed": "Tidak dapat mengemas kini pautan",
+        "unpublishFailed": "Tidak dapat menyahterbitkan",
+        "unpublish": "Nyahterbit",
+        "publicOff": "Dimatikan untuk {workspace}",
+        "noEmail": "Pelayan ini tidak menghantar e-mel",
+        "passwordSet": "Kata laluan ditetapkan",
+        "setPassword": "Tetapkan kata laluan",
+        "password": "Kata laluan",
+        "invitePlaceholder": "E-mel atau @syarikat.com",
+        "invite": "Jemput e-mel atau domain",
+        "removeInvite": "Alih keluar {entry}",
+        "copyLink": "Salin pautan",
+        "copied": "Disalin",
+        "data": {
+            "title": "Data langsung",
+            "empty": "Halaman ini memaparkan kandungannya semasa diterbitkan.",
+            "addTable": "Tambah jadual",
+            "rows": "{count, plural, other {# baris}}",
+            "tableMeta": "{owner} · {rows}",
+            "workspace": "Ruang kerja",
+            "grant": {
+                "read": {
+                    "label": "Boleh lihat",
+                    "hint": "Pelawat lihat baris langsung"
+                },
+                "write": {
+                    "label": "Boleh lihat dan tambah",
+                    "hint": "Pelawat juga boleh menambah dan mengedit baris"
+                },
+                "off": {
+                    "label": "Tiada akses",
+                    "hint": "Halaman tidak dapat melihat jadual ini"
+                }
+            },
+            "publicWrite": "Sesiapa dengan pautan boleh menambah baris pada jadual halaman ini.",
+            "updateFailed": "Tidak dapat mengubah apa yang boleh dibuat halaman ini dengan data anda",
+            "loadFailed": "Tidak dapat membaca jadual ruang kerja ini"
+        }
+    },
+    "policy": {
+        "label": "Pautan awam",
+        "hint": "Bolehkah terbitan coworker anda keluar dari ruang kerja?",
+        "people": {
+            "title": "Hanya orang boleh jadikan pautan awam",
+            "hint": "Coworker menerbitkan untuk {workspace} dan bertanya sebelum dijadikan awam"
+        },
+        "anyone": {
+            "title": "Coworker boleh jadikan pautan awam",
+            "hint": "Mereka pilih sendiri aksesnya"
+        },
+        "never": {
+            "title": "Tiada yang dijadikan awam",
+            "hint": "Pautan ruang kerja, kata laluan dan jemputan sahaja"
+        },
+        "turnOffTitle": "Matikan pautan awam?",
+        "turnOffDescription": "{count, plural, other {# pautan awam akan bertukar kepada ahli {workspace} sebaik sahaja anda menyimpan.}}",
+        "turnOff": "Matikan"
+    },
+    "embed": {
+        "reload": "Muat semula",
+        "fullScreen": "Skrin penuh",
+        "openInTab": "Buka dalam tab baharu"
+    },
+    "domain": {
+        "hostname": "Domain",
+        "hint": "Subdomain bagi domain milik anda. HTTPS disediakan untuk anda.",
+        "continue": "Teruskan",
+        "check": "Semak sekarang",
+        "checkedAt": "Semakan terakhir: {time}",
+        "setup": {
+            "domain": {
+                "title": "Domain",
+                "description": "Alamat dan halaman yang dibukanya."
+            },
+            "records": {
+                "title": "Tambah rekod DNS",
+                "description": "Di tempat anda membeli domain, sama seperti di sini."
+            },
+            "verify": {
+                "title": "Sahkan",
+                "description": "Kami menyemak setiap jam, atau apabila anda minta."
+            },
+            "https": {
+                "title": "HTTPS",
+                "description": "{brand} menyediakan sijil pada lawatan pertama."
+            }
+        },
+        "status": {
+            "pending": "Menunggu DNS",
+            "active": "Aktif",
+            "lost": "Tidak lagi menghala ke sini"
+        },
+        "problems": {
+            "noRecord": "Belum ada rekod menghala ke sini.",
+            "elsewhere": "Domain ini menghala ke tempat lain.",
+            "noToken": "Rekod TXT tiada.",
+            "lookupFailed": "DNS domain ini tidak menjawab. Kami akan cuba lagi.",
+            "taken": "Ruang kerja lain sudah menggunakan domain ini."
+        },
+        "disconnect": "Putuskan sambungan",
+        "disconnectConfirm": {
+            "title": "Putuskan sambungan {hostname}?",
+            "description": "Halaman kembali ke alamat {fallback}. Pautan ke {hostname} berhenti berfungsi.",
+            "confirm": "Putuskan sambungan",
+            "descriptionNoPage": "Pautan ke {hostname} berhenti berfungsi."
+        },
+        "workspace": {
+            "title": "Domain",
+            "description": "Setiap satu membuka satu halaman terbitan.",
+            "add": "Tambah domain",
+            "empty": "Buka halaman terbitan di alamat anda sendiri.",
+            "opens": "Membuka {title}",
+            "page": "Halaman",
+            "pagePlaceholder": "Pilih halaman",
+            "addDescription": "Subdomain bagi domain milik anda, dihalakan ke satu halaman.",
+            "noPage": "Tidak membuka halaman",
+            "noPages": "Terbitkan halaman dahulu.",
+            "allPagesTaken": "Setiap halaman sudah mempunyai domain."
+        },
+        "blocked": {
+            "adminOnly": "Hanya pentadbir boleh mengurus domain.",
+            "needsPlan": "Domain sendiri memerlukan langganan aktif."
+        }
+    }
+}

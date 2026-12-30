@@ -31,6 +31,7 @@ const PACKS: Record<Locale, () => Promise<{ default: MessageTree }>> = {
     cs: () => import('../messages/cs/index'),
     pl: () => import('../messages/pl/index'),
     id: () => import('../messages/id/index'),
+    ms: () => import('../messages/ms/index'),
 }
 
 // Every key of the English source, with the pack's strings over it and then the extra namespaces

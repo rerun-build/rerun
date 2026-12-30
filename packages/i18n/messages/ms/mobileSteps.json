@@ -1,0 +1,44 @@
+{
+    "group": {
+        "steps": "{count, plural, other {# langkah}}",
+        "stepsWithFailures": "{count, plural, other {# langkah}}, {failed} gagal",
+        "failed": "{failed} gagal"
+    },
+    "tool": {
+        "input": "Input",
+        "error": "Ralat",
+        "output": "Output",
+        "completedInMs": "Selesai dalam {ms}ms",
+        "completedInSeconds": "Selesai dalam {seconds}s",
+        "tableAction": "{action, select, created {Jadual dicipta} updated {Jadual dikemas kini} other {Jadual dibaca}}"
+    },
+    "reasoning": {
+        "thinking": "Berfikir...",
+        "thought": "Pemikiran"
+    },
+    "compaction": {
+        "running": "Memadatkan konteks…",
+        "failed": "Pemadatan konteks gagal",
+        "done": "Konteks dipadatkan",
+        "summarized": "{count} mesej terdahulu diringkaskan",
+        "recovered": "~{count} token dipulihkan"
+    },
+    "subRun": {
+        "failures": "{count, plural, other {# kegagalan}}",
+        "idle": "Tidak aktif {minutes} min",
+        "stop": "Hentikan tugas ini",
+        "failed": "Gagal",
+        "stopped": "Dihentikan, hasil separa disimpan",
+        "stoppedWithRun": "Dihentikan bersama pelaksanaan",
+        "earlier": "+{count} lebih awal",
+        "verbs": {
+            "web_search": "Mencari {summary}",
+            "web_fetch": "Membaca {summary}",
+            "browser_navigate": "Melayari {summary}",
+            "shell_exec": "Menjalankan {summary}",
+            "fs_read": "Membaca {summary}",
+            "fs_write": "Menulis {summary}",
+            "fs_edit": "Mengedit {summary}"
+        }
+    }
+}

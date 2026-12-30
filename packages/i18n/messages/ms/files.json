@@ -1,0 +1,98 @@
+{
+    "detail": {
+        "readOnly": "Fail ini baca sahaja",
+        "stillLoading": "Fail ini masih dimuatkan",
+        "previousFile": "Fail sebelumnya",
+        "nextFile": "Fail seterusnya",
+        "editNotText": "Hanya fail teks boleh diedit di sini.",
+        "editTruncated": "Fail ini melebihi {limit} aksara dan tidak boleh diedit di sini. Muat turun, atau minta coworker mengeditnya.",
+        "editBinary": "Fail ini bukan teks, jadi mengeditnya di sini akan merosakkannya."
+    },
+    "actions": {
+        "truncated": "Dipotong",
+        "edit": "Edit",
+        "download": "Muat turun",
+        "deleteFile": "Padam fail"
+    },
+    "delete": {
+        "title": "Padam {name}?",
+        "file": "Fail ini dipadam daripada Box. Tindakan ini tidak boleh dibuat asal.",
+        "folder": "Folder dan semua isinya dipadam daripada Box. Tindakan ini tidak boleh dibuat asal."
+    },
+    "editor": {
+        "unsaved": "Belum disimpan",
+        "cancel": "Batal",
+        "noChanges": "Tiada perubahan",
+        "save": "Simpan perubahan",
+        "conflictTitle": "{name} berubah pada Box",
+        "conflictDescription": "Seseorang, atau coworker, menulis ke fail ini selepas anda membukanya. Menyimpan sekarang menggantikan versi mereka dengan versi anda.",
+        "overwrite": "Tulis ganti",
+        "keepTheirs": "Versi mereka",
+        "discardTitle": "Buang perubahan?",
+        "discardDescription": "Suntingan pada {name} belum disimpan. Menutup editor akan membuangnya.",
+        "discard": "Buang perubahan",
+        "keepEditing": "Terus mengedit"
+    },
+    "preview": {
+        "noPreview": "Tiada pratonton untuk jenis fail ini",
+        "download": "Muat turun",
+        "readFailed": "Fail ini tidak dapat dibaca",
+        "showSource": "Tunjuk sumber",
+        "showRendered": "Tunjuk sebagai halaman"
+    },
+    "publish": {
+        "publish": "Terbitkan",
+        "publishPublicly": "Terbitkan secara awam",
+        "publishedLink": "Pautan diterbitkan",
+        "publicLink": "Pautan awam",
+        "open": "Buka",
+        "openPublicLink": "Buka pautan awam",
+        "copyLink": "Salin pautan",
+        "copyPublicLink": "Salin pautan awam",
+        "shareSettings": "Tetapan kongsi",
+        "unpublish": "Nyahterbit",
+        "unshare": "Henti kongsi",
+        "unpublishTitle": "Nyahterbit {name}?",
+        "unshareTitle": "Henti kongsi {name}?",
+        "unpublishDescription": "Pautan berhenti berfungsi serta-merta, untuk semua yang memilikinya.",
+        "unshareDescription": "Pautan awam berhenti berfungsi serta-merta. Sesiapa yang memilikinya akan dapat 404."
+    },
+    "empty": {
+        "title": "Direktori kosong",
+        "goUp": "Naik satu aras"
+    },
+    "grid": {
+        "parentDirectory": "Direktori induk",
+        "openFolder": "Buka folder",
+        "open": "Buka",
+        "download": "Muat turun",
+        "downloadZip": "Muat turun sebagai ZIP",
+        "rename": "Namakan semula",
+        "delete": "Padam",
+        "published": "Diterbitkan"
+    },
+    "list": {
+        "newName": "Nama baharu",
+        "dropHere": "Lepaskan fail atau folder di sini",
+        "name": "Nama",
+        "size": "Saiz",
+        "type": "Jenis",
+        "empty": "Belum ada apa-apa di sini. Apa sahaja yang dimuat turun, dicipta atau diedit oleh coworker untuk seluruh ruang kerja akan masuk ke folder ini, begitu juga apa yang anda lepaskan di halaman ini.",
+        "actionsFor": "Tindakan untuk {name}",
+        "folder": "Folder",
+        "file": "Fail"
+    },
+    "uploadOutcome": {
+        "allFailed": "Muat naik gagal",
+        "someFailed": "{failed} daripada {total, plural, other {# fail}} gagal dimuat naik",
+        "uploaded": "{count, plural, other {# fail}} dimuat naik",
+        "sessionExpired": "Sesi anda telah tamat. Muat semula halaman dan cuba lagi.",
+        "tooLarge": "Fail ini terlalu besar untuk dimuat naik.",
+        "retryLater": "Muat naik gagal. Cuba lagi sebentar lagi.",
+        "networkFailed": "Muat naik gagal. Semak sambungan anda dan cuba lagi.",
+        "oversized": "{names}{more, plural, =0 {} other { dan # lagi}} {count, plural, other {melebihi}} had {limit} MB.",
+        "machineUpdating": "Mesin ruang kerja ini sedang dikemas kini. Cuba muat naik lagi.",
+        "engineUpdateNeeded": "Ruang kerja ini berjalan pada mesin yang memerlukan kemas kini enjin untuk menerima fail melebihi {limit} MB. Ia mengemas kini sendiri, jadi cuba lagi dalam beberapa minit.",
+        "machineUnreachable": "Tidak dapat memuat naik {name}. Mesin anda mungkin tidak dapat dihubungi."
+    }
+}

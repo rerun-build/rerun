@@ -1,0 +1,270 @@
+{
+    "toast": {
+        "close": "Tutup pemberitahuan",
+        "openConversation": "Buka perbualan",
+        "coworker": "Coworker",
+        "scheduledTask": "{name} · Tugas berjadual"
+    },
+    "inbox": {
+        "unknownCoworker": "Coworker",
+        "markAll": {
+            "label": "Tandakan pemberitahuan dibaca",
+            "markRead": "{count, plural, other {Tandakan # pemberitahuan dibaca}}",
+            "nothingToMark": "Tiada untuk ditandakan",
+            "clearAll": "{count, plural, other {Kosongkan semua, termasuk # permintaan}}",
+            "confirmTitle": "Kosongkan semua pemberitahuan?",
+            "confirmDescription": "{count, plural, other {# permintaan menunggu keluar dari peti masuk tanpa jawapan, dan coworker anda terus menunggunya.}}",
+            "confirm": "Kosongkan semua"
+        },
+        "detail": {
+            "close": "Tutup",
+            "back": "Kembali",
+            "seeAll": "Lihat semua",
+            "seeAllCount": "Lihat semua {count}",
+            "markRead": "Tandakan dibaca",
+            "notInList": "Kemas kini ini belum ada dalam senarai anda",
+            "openConversation": "Buka perbualan",
+            "noCoworker": "Kemas kini ini tidak dikaitkan dengan coworker",
+            "status": {
+                "error": "Ralat",
+                "awaiting_question": "Soalan",
+                "awaiting_approval": "Kelulusan",
+                "awaiting_ack": "Belum dibaca",
+                "done": "Selesai",
+                "waiting_human": "Menunggu"
+            }
+        },
+        "peek": {
+            "close": "Tutup",
+            "back": "Kembali",
+            "openConversation": "Buka perbualan",
+            "showMore": "Tunjuk lagi",
+            "showLess": "Tunjuk kurang",
+            "sent": "Dihantar kepada {agent}",
+            "stale": "Ini sudah dijawab.",
+            "openToAnswer": "Buka perbualan untuk menjawab.",
+            "answeredInConversation": "Yang ini dijawab dalam perbualan.",
+            "busy": "{agent} masih bekerja. Cuba lagi sebentar lagi.",
+            "failed": "Jawapan anda tidak dihantar. Cuba lagi."
+        },
+        "decision": {
+            "approve": "Luluskan",
+            "decline": "Tolak",
+            "approved": "Diluluskan",
+            "declined": "Ditolak",
+            "sent": "Dihantar: “{answer}”",
+            "connect": "Sambung {app}"
+        },
+        "quickReply": {
+            "start": "Balas pantas",
+            "title": "Perlukan anda",
+            "progress": "{position} / {total}",
+            "progressLabel": "Permintaan {position} daripada {total}",
+            "skip": "Langkau",
+            "waitingInConversation": "{agent} menunggu anda dalam perbualan.",
+            "allCaughtUp": "Semua sudah selesai",
+            "passDone": "Pusingan selesai",
+            "summary": "{which, select, both {{answered, plural, other {# dijawab}} · {skipped, plural, other {# dilangkau}}} answered {{answered, plural, other {# dijawab}}} skipped {{skipped, plural, other {# dilangkau}}} other {}}",
+            "stillWaiting": "Masih menunggu anda",
+            "backToInbox": "Kembali ke peti masuk",
+            "goThroughSkipped": "Semak yang dilangkau"
+        },
+        "untitledSession": "Sesi tanpa tajuk",
+        "mention": {
+            "title": "{name} menyebut anda",
+            "body": "Dalam {agent} · {message}"
+        }
+    },
+    "settings": {
+        "scopeTitle": "Apa yang memberitahu anda",
+        "recommended": "Disyorkan",
+        "notificationsFor": "Pemberitahuan untuk {name}",
+        "scopes": {
+            "everything": {
+                "label": "Semua",
+                "detail": "Semua pelaksanaan, oleh sesiapa."
+            },
+            "mine": {
+                "label": "Pelaksanaan saya dan yang saya ikuti",
+                "detail": "Pelaksanaan, perbualan dan coworker yang saya ikuti."
+            },
+            "needed": {
+                "label": "Hanya apabila saya diperlukan",
+                "detail": "Soalan, kelulusan, ralat dan sebutan dalam pelaksanaan saya. Yang selesai kekal senyap."
+            },
+            "nothing": {
+                "label": "Tiada",
+                "detail": "Saya semak peti masuk sendiri."
+            }
+        },
+        "modes": {
+            "default": {
+                "label": "Lalai",
+                "yourSetting": "Tetapan anda: “{scope}”."
+            },
+            "everything": {
+                "label": "Semua aktiviti",
+                "hint": "Semua pelaksanaan."
+            },
+            "muted": {
+                "label": "Disenyapkan",
+                "hint": "Tiada. Papan masih memaparkannya."
+            }
+        },
+        "bell": {
+            "title": "Beritahu saya tentang {name}",
+            "follow": "Ikuti tugas berjadualnya",
+            "noSchedule": "{name} belum ada tugas berjadual",
+            "nothingScheduled": "Belum ada yang dijadualkan.",
+            "scheduled": "{count} dijadualkan, sampai seperti pelaksanaan anda.",
+            "allSettings": "Semua tetapan pemberitahuan"
+        },
+        "perCoworker": {
+            "title": "Coworker diasingkan",
+            "detail": "Yang tidak mengikut tetapan di atas. Juga ditetapkan melalui loceng setiap coworker.",
+            "add": "Tambah",
+            "allListed": "Semua coworker sudah disenaraikan",
+            "empty": "Setiap satu mengikut tetapan di atas.",
+            "following": "Mengikuti tugas berjadualnya",
+            "alreadyDefault": "{name} sudah mengikut tetapan anda",
+            "reset": "Tetapkan semula {name}",
+            "emptyTitle": "Tiada coworker diasingkan"
+        },
+        "channels": {
+            "title": "Tempat anda diberitahu",
+            "toast": {
+                "label": "Dalam aplikasi",
+                "description": "Gelembung di atas peti masuk semasa {brand} dibuka."
+            },
+            "sound": {
+                "label": "Bunyi",
+                "description": "Hanya apabila coworker memerlukan anda atau ada yang rosak.",
+                "play": "Mainkan bunyi pemberitahuan"
+            },
+            "email": {
+                "label": "E-mel",
+                "description": "Apabila ia memerlukan anda semasa anda tiada. Satu e-mel bagi setiap insiden, tidak lebih 3 sehari."
+            },
+            "detail": "Apabila pelaksanaan berkaitan anda, mengikut tetapan di atas.",
+            "silentDetail": "Tiada apa dihantar kepada anda selagi “Tiada” dipilih di atas.",
+            "silentReason": "Anda memilih “Tiada” di atas"
+        },
+        "accountEmails": {
+            "title": "E-mel daripada {brand}",
+            "sentTo": "Dihantar ke {email}, sama di setiap ruang kerja.",
+            "sameEverywhere": "Sama di setiap ruang kerja.",
+            "billing": {
+                "label": "Percubaan dan pengebilan",
+                "description": "Tamat percubaan, invois, dan apabila kredit atau akaun AI menghentikan coworker.",
+                "off": "Mati: anda tidak lagi dimaklumkan apabila coworker terhenti kerana kehabisan kredit."
+            },
+            "product": {
+                "label": "Kemas kini produk",
+                "description": "Ciri baharu dan beberapa petua sekali-sekala."
+            },
+            "coworkerAlerts": {
+                "title": "Amaran coworker anda",
+                "description": "Pelaksanaan gagal, kelulusan menunggu: ditetapkan bagi setiap ruang kerja.",
+                "row": "Pemberitahuan ruang kerja",
+                "rowHint": "Dalam tetapan ruang kerja"
+            },
+            "billingNoCredits": {
+                "description": "Tamat percubaan, invois, dan apabila akaun AI menghentikan coworker.",
+                "off": "Mati: anda tidak lagi dimaklumkan apabila coworker terhenti."
+            }
+        },
+        "saveFailed": "Tidak dapat menyimpan tetapan pemberitahuan anda",
+        "networkError": "Ralat rangkaian",
+        "alerts": {
+            "title": "Maklumkan saya apabila",
+            "detail": "Milik anda. Dikira daripada yang boleh dilihat.",
+            "kinds": {
+                "failures": {
+                    "label": "Pelaksanaan gagal"
+                },
+                "routine": {
+                    "label": "Rutin tidak berjaya"
+                },
+                "approvals": {
+                    "label": "Kelulusan menunggu"
+                }
+            },
+            "windowNames": {
+                "1": "1 jam",
+                "24": "24 jam",
+                "168": "7 hari"
+            },
+            "summary": {
+                "failures": "<b>{count, plural, other {# pelaksanaan gagal}}</b> dalam <b>{window}</b>, untuk <b>{scope}</b>",
+                "routine": "<b>{count, plural, =1 {Rutin gagal} other {Rutin gagal # kali berturut-turut}}</b>, untuk <b>{scope}</b>",
+                "approvals": "Kelulusan menunggu lebih <b>{wait}</b>, untuk <b>{scope}</b>"
+            },
+            "scope": {
+                "every": "Semua coworker",
+                "inSentence": "setiap coworker",
+                "many": "{count, plural, other {# coworker}}"
+            },
+            "channel": {
+                "app": "Dalam aplikasi",
+                "email": "Aplikasi dan e-mel",
+                "appInSentence": "dalam aplikasi",
+                "emailInSentence": "dalam aplikasi dan melalui e-mel"
+            },
+            "estimate": "{count, plural, =0 {Tidak akan berbunyi dalam 7 hari lepas.} =1 {Akan berbunyi sekali dalam 7 hari lepas.} other {Akan berbunyi # kali dalam 7 hari lepas.}}",
+            "rules": {
+                "add": "Amaran baharu",
+                "fired": "{count, plural, =0 {Senyap minggu ini} =1 {Berbunyi sekali minggu ini} other {Berbunyi # kali minggu ini}}",
+                "startTitle": "Mulakan dengan satu",
+                "startDetail": "Pilih satu, kemudian laraskan.",
+                "use": "Guna amaran ini",
+                "limit": "Anda boleh tetapkan hingga {max} amaran. Padam satu untuk menambah yang lain.",
+                "off": "Mati"
+            },
+            "values": {
+                "failures": "{count, plural, other {# pelaksanaan}}",
+                "routine": "{count, plural, =1 {rutin gagal} other {rutin gagal # kali berturut-turut}}",
+                "approvals": "{count, plural, =24 {1 hari} =48 {2 hari} other {# jam}}"
+            },
+            "sentence": {
+                "failures": "Beritahu saya apabila <countToken></countToken> {count, plural, other {gagal}} dalam <windowToken></windowToken>, untuk <scopeToken></scopeToken>, <channelToken></channelToken>.",
+                "routine": "Beritahu saya apabila <countToken></countToken>, untuk <scopeToken></scopeToken>, <channelToken></channelToken>.",
+                "approvals": "Beritahu saya apabila kelulusan menunggu lebih <countToken></countToken>, untuk <scopeToken></scopeToken>, <channelToken></channelToken>."
+            },
+            "editor": {
+                "delete": "Padam amaran",
+                "confirmTitle": "Padam amaran ini?",
+                "confirmDescription": "Anda tidak lagi dimaklumkan apabila ia berlaku."
+            },
+            "loadFailed": "Tidak dapat memuatkan amaran.",
+            "retry": "Cuba lagi"
+        },
+        "scopeDetail": "Dalam ruang kerja ini sahaja: ruang kerja lain kekal dengan tetapannya sendiri."
+    },
+    "emailPreferences": {
+        "coworkerTitle": "Pemberitahuan coworker",
+        "email": {
+            "label": "E-mel",
+            "description": "Apabila coworker memerlukan anda semasa anda tiada. Satu e-mel bagi setiap insiden, tidak lebih 3 sehari."
+        },
+        "saveFailed": "Tidak dapat menyimpan keutamaan",
+        "saving": "Menyimpan…",
+        "saved": "Semua perubahan disimpan"
+    },
+    "notices": {
+        "slotsPaused": "Pelan anda kini mempunyai {slots, plural, other {# slot {provider}}}, jadi {paused, plural, other {# akaun yang disambungkan}} dijeda. Tambah slot dalam Pengebilan untuk memulihkannya.",
+        "workspaceBack": "Ruang kerja anda kembali. Sambung semula akaun {provider} anda dari Tetapan → Aplikasi supaya coworker anda boleh menggunakannya.",
+        "trialEndsSoon": "Slot {provider} percuma anda tamat pada {endsAt, date, long}. Ia kemudian menjadi slot berbayar dalam pelan anda. Putuskan sambungan akaun dari Tetapan → Aplikasi sebelum itu jika anda tidak mahu mengekalkannya.",
+        "trialEndedPlanInactive": "Slot {provider} percuma anda tamat semasa pelan anda tidak aktif, jadi {account, select, none {akaun itu} other {{account}}} dijeda. Tambah slot dalam Pengebilan dalam seminggu untuk mengekalkannya, jika tidak sambungannya diputuskan.",
+        "trialEndedDeclined": "Slot {provider} percuma anda tamat dan kad ditolak, jadi {account, select, none {akaun itu} other {{account}}} dijeda. Tambah slot dalam Pengebilan dalam seminggu untuk mengekalkannya, jika tidak sambungannya diputuskan.",
+        "rateLimited": "{provider} meminta {account, select, none {salah satu akaun anda} other {{account}}} memperlahankan penggunaan. Coworker anda tidak akan menggunakannya selama 24 jam supaya akaun kekal selamat.",
+        "signedOut": "{provider} melog keluar {account, select, none {salah satu akaun anda} other {{account}}}. Sambung semula dari Tetapan → Aplikasi supaya coworker anda boleh menggunakannya.",
+        "budgetExhausted": "Kredit {brand} anda bulan ini sudah habis. Pelaksanaan berjadual dan tercetus pada model {brand} dijeda, dan coworker tidak boleh membeli prospek, data SEO atau media sosial sehingga kredit diisi semula atau anda menambah kredit.",
+        "rerunCreditNotIncluded": "Pelan anda tidak merangkumi kredit {brand}, jadi coworker tidak boleh berjalan pada model {brand} mahupun membeli prospek, data SEO atau media sosial. Jalankan pada AI anda sendiri dalam penyedia AI, atau beli kredit {brand}.",
+        "managedCreditOut": "Ruang kerja ini kehabisan kredit. Hubungi {manager} untuk mendapatkan lagi: sementara itu, pelaksanaan berjadual dan tercetus dijeda, dan coworker tidak boleh membeli prospek, data SEO atau media sosial.",
+        "managedCreditNotGiven": "{manager} tidak memberi ruang kerja ini sebarang kredit, jadi coworker tidak boleh berjalan pada model {manager} mahupun membeli prospek, data SEO atau media sosial. Jalankan pada AI anda sendiri dalam penyedia AI.",
+        "vaultLost": "{app} berhenti berfungsi. Sambung semula dalam Vault supaya coworker anda boleh menggunakannya.",
+        "runAlertFailures": "{count, plural, other {# pelaksanaan}} gagal dalam {hours, select, 1 {sejam} 24 {24 jam} other {7 hari}} lepas{agent, select, none {} other {, pada {agent}}}.",
+        "runAlertRoutine": "{count, plural, =1 {{routine} gagal pada {agent}.} other {{routine} gagal # kali berturut-turut pada {agent}.}}",
+        "runAlertApprovals": "{count, plural, other {# permintaan}} menunggu lebih {hours, plural, =24 {1 hari} =48 {2 hari} other {# jam}}{agent, select, none {} other {, pada {agent}}}."
+    }
+}

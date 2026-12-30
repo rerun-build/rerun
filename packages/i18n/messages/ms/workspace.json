@@ -1,0 +1,162 @@
+{
+    "settings": {
+        "fallbackName": "Ruang kerja",
+        "adminOnly": "Hanya pentadbir boleh mengubah tetapan ruang kerja",
+        "identity": "Identiti",
+        "identityHint": "Cara ruang kerja dipaparkan kepada ahlinya, dalam menu dan e-mel.",
+        "changeLogo": "Tukar logo",
+        "coworkers": "Coworker",
+        "coworkersHint": "Asas setiap coworker apabila bekerja sendiri, mengikut jadual atau pencetus.",
+        "language": "Bahasa",
+        "languageHint": "Bahasa yang ditulis coworker anda apabila bekerja sendiri.",
+        "timeZone": "Zon waktu",
+        "timeZoneHint": "Tarikh dan waktu mereka, serta rutin baharu. Setiap rutin boleh memilih sendiri.",
+        "nameRequired": "Nama diperlukan",
+        "nameTooLong": "Hadkan kepada {max} aksara",
+        "uploadLogo": "Muat naik logo",
+        "name": "Nama",
+        "namePlaceholder": "cth. Acme Inc.",
+        "logoLink": "Logo daripada laman web atau pautan",
+        "noLogoFound": "Tiada logo ditemui di alamat ini",
+        "showLess": "Tunjuk kurang",
+        "showAll": "Lihat semua {count}",
+        "illustrationOption": "Ilustrasi {number}",
+        "delete": {
+            "section": "Padam ruang kerja",
+            "title": "Padam ruang kerja ini",
+            "consequence": "Coworker, Brain dan mesinnya dipadam selama-lamanya. Akaun anda dan ruang kerja lain kekal.",
+            "button": "Padam ruang kerja",
+            "openBilling": "Buka Pengebilan",
+            "blocked": {
+                "organization": "Organisasi anda mengurus ruang kerja ini.",
+                "member": "Hanya pentadbir ruang kerja ini boleh memadamnya.",
+                "only": "Satu-satunya ruang kerja anda. Padam akaun anda sebaliknya.",
+                "renews": "Langganannya masih diperbaharui. Batalkan dahulu.",
+                "busy": "Ada coworker masih berjalan. Cuba lagi selepas ia berhenti."
+            }
+        },
+        "coworkerDomain": {
+            "next": "Seterusnya",
+            "done": "Selesai",
+            "wizard": {
+                "domainTitle": "Domain anda",
+                "domainDescription": "Domain milik anda.",
+                "recordsTitle": "Rekod DNS",
+                "recordsDescription": "Tambahkannya di tempat anda membeli domain.",
+                "liveTitle": "Coworker anda telah berpindah"
+            },
+            "invalid": "Masukkan domain, seperti acme.com",
+            "domainSection": "Domain",
+            "coworkersSection": "Coworker",
+            "status": {
+                "pending": "Menunggu DNS",
+                "error": "Semakan gagal",
+                "verified": "Disahkan"
+            }
+        }
+    },
+    "access": {
+        "paused": "Langgan untuk memulihkan ruang kerja anda dahulu",
+        "restoring": "Tersedia selepas ruang kerja anda dipulihkan",
+        "paymentFailed": "Kemas kini pembayaran untuk memulihkan ruang kerja anda dahulu",
+        "adminsOnly": "Pentadbir sahaja",
+        "pausedUntil": "Dijeda sehingga {date}"
+    },
+    "aiData": {
+        "managed": "Ditetapkan oleh {organization}",
+        "saved": "Disimpan",
+        "replays": {
+            "title": "Rakaman skrin",
+            "hint": "Sesi dirakam untuk membaiki pepijat yang anda alami. Halaman yang anda buka dan ralat yang anda temui tetap dihantar apabila ia dimatikan.",
+            "label": "Rakam skrin",
+            "description": "Ulang tayang skrin, dengan teks yang ditaip dilindungi, untuk semua orang dalam ruang kerja ini.",
+            "setBy": "Dimatikan oleh {organization}"
+        },
+        "lock": {
+            "member": "Anda boleh melihat tetapan ini; pentadbir yang mengubahnya.",
+            "managed": "Organisasi memilih model dan ciri ruang kerjanya."
+        },
+        "machine": {
+            "title": "Mesin anda",
+            "hint": "Tempat fail, Brain dan pangkalan data kongsi coworker anda disimpan.",
+            "where": "{city} · {time} di sana"
+        },
+        "route": {
+            "title": "Model kredit {brand}",
+            "hint": "Panggilan AI yang dibayar dengan kredit {brand} hanya melalui penyedia di rantau ini.",
+            "options": {
+                "global": {
+                    "title": "Di mana-mana di dunia",
+                    "summary": "Semua penyedia, semua model."
+                },
+                "eu": {
+                    "title": "Di Eropah sahaja",
+                    "summary": "Penyedia Kesatuan Eropah."
+                },
+                "us": {
+                    "title": "Di Amerika Syarikat sahaja",
+                    "summary": "Penyedia Amerika Syarikat."
+                }
+            },
+            "confirm": {
+                "title": "{region, select, eu {Tukar ke Eropah? Ini yang berubah.} other {Tukar ke Amerika Syarikat? Ini yang berubah.}}",
+                "helpersOff": "Ciri ini dimatikan: ia melalui model yang disediakan di luar Eropah.",
+                "coworkersStop": "{count, plural, =1 {Coworker ini berhenti sehingga anda memberinya model lain:} other {Coworker ini berhenti sehingga anda memberi mereka model lain:}}",
+                "cta": "{region, select, eu {Tukar ke Eropah} other {Tukar ke Amerika Syarikat}}"
+            },
+            "coworkerModel": "{name} ({model})",
+            "titleNoCredits": "Model {brand}",
+            "hintNoCredits": "Panggilan AI pada model ini hanya melalui penyedia di rantau ini."
+        },
+        "region": {
+            "title": "Wilayah",
+            "options": {
+                "global": {
+                    "label": "Di mana-mana",
+                    "summary": "Semua model"
+                },
+                "eu": {
+                    "label": "Eropah",
+                    "summary": "Penyedia EU sahaja"
+                },
+                "us": {
+                    "label": "Amerika Syarikat",
+                    "summary": "Penyedia AS sahaja"
+                }
+            },
+            "missing": "{count, plural, other {# coworker menggunakan}} model yang tidak ditawarkan {region, select, eu {Eropah} other {Amerika Syarikat}}"
+        },
+        "helpers": {
+            "offInEurope": "Tidak tersedia di Eropah",
+            "uses": {
+                "screen": {
+                    "label": "Perlindungan suntikan",
+                    "hint": "Menyemak halaman web dan balasan aplikasi"
+                },
+                "routing": {
+                    "label": "Penghalaan pintar",
+                    "hint": "Memilih model untuk setiap sembang baharu"
+                },
+                "checkins": {
+                    "label": "Semakan Chief of Staff",
+                    "hint": "Memutuskan bila ia menyemak"
+                },
+                "industry": {
+                    "label": "Pengesanan industri",
+                    "hint": "Membaca syarikat anda semasa persediaan"
+                },
+                "ideas": {
+                    "label": "Cadangan coworker",
+                    "hint": "Menyusun coworker yang kami cadangkan"
+                }
+            },
+            "screenOff": "Coworker membaca kandungan luar tanpa disemak",
+            "title": "Ciri",
+            "hint": "Matikan apa yang tidak patut membaca data anda."
+        },
+        "workspacesMayChange": {
+            "label": "Ruang kerja boleh mengubahnya",
+            "hint": "Jika tidak, hanya anda menetapkannya"
+        }
+    }
+}

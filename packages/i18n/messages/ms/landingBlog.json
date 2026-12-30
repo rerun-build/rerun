@@ -1,0 +1,62 @@
+{
+    "seo": {
+        "metaTitle": "Blog Rerun: panduan ejen AI, perbandingan dan berita produk",
+        "pagedTitle": "Blog Rerun: panduan ejen AI, perbandingan dan berita produk (halaman {page})",
+        "metaDescription": "Panduan praktikal ejen AI, perbandingan jujur antara alat pilihan ramai, dan apa yang kami lancarkan, daripada pasukan di sebalik Rerun.",
+        "blogName": "Blog Rerun",
+        "home": "Utama"
+    },
+    "index": {
+        "eyebrow": "Panduan, kejuruteraan dan kemas kini produk",
+        "title": "Blog & kemas kini",
+        "lede": "Cara bina, jalankan dan pantau Coworker: panduan praktikal, kupasan teknikal dan kemas kini produk daripada pasukan di sebalik Rerun.",
+        "empty": "Belum ada artikel di sini.",
+        "latestLabel": "Terkini",
+        "latestTitle": "Terkini daripada pasukan.",
+        "latestInCategory": "Terkini dalam {category}.",
+        "moreArticles": "Lagi artikel.",
+        "categoryArticles": "Artikel {category}.",
+        "pageLabel": "Halaman {page}",
+        "all": "Semua",
+        "readArticle": "Baca artikel"
+    },
+    "categories": {
+        "Product": "Produk",
+        "Engineering": "Kejuruteraan",
+        "Tutorials": "Tutorial",
+        "Company": "Syarikat"
+    },
+    "pagination": {
+        "label": "Halaman blog",
+        "previous": "Sebelumnya",
+        "next": "Seterusnya"
+    },
+    "article": {
+        "breadcrumb": "Jejak navigasi",
+        "blog": "Blog",
+        "readingTime": "{minutes} min bacaan",
+        "faq": "Soalan lazim",
+        "writtenBy": "Ditulis oleh",
+        "backToBlog": "Kembali ke blog",
+        "ctaTitle": "Serahkan pada coworker",
+        "ctaBody": "Bina dalam minit, tengok ia bekerja secara langsung.",
+        "ctaButton": "Mula percuma",
+        "compare": "Bandingkan Rerun",
+        "compareWith": "Rerun vs {competitor}",
+        "related": "Artikel berkaitan",
+        "onThisPage": "Di halaman ini",
+        "shareX": "Rerun di X",
+        "shareLinkedIn": "Rerun di LinkedIn",
+        "copyLink": "Salin pautan",
+        "summarizeWith": "Ringkaskan dengan",
+        "summarizePrompt": "Ringkaskan dan analisis inti utama daripada {url}",
+        "copyCode": "Salin kod",
+        "prompt": "Prompt",
+        "showFullPrompt": "Lihat prompt penuh",
+        "collapse": "Kuncupkan"
+    },
+    "feed": {
+        "title": "Blog Rerun",
+        "description": "Panduan, nota kejuruteraan dan kemas kini produk daripada pasukan di sebalik Rerun."
+    }
+}

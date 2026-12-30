@@ -13,6 +13,7 @@ import italian from 'i18n-iso-countries/langs/it.json'
 import japanese from 'i18n-iso-countries/langs/ja.json'
 import korean from 'i18n-iso-countries/langs/ko.json'
 import macedonian from 'i18n-iso-countries/langs/mk.json'
+import malay from 'i18n-iso-countries/langs/ms.json'
 import dutch from 'i18n-iso-countries/langs/nl.json'
 import polish from 'i18n-iso-countries/langs/pl.json'
 import portuguese from 'i18n-iso-countries/langs/pt.json'
@@ -49,6 +50,7 @@ countries.registerLocale(macedonian)
 countries.registerLocale(czech)
 countries.registerLocale(polish)
 countries.registerLocale(indonesian)
+countries.registerLocale(malay)
 countries.registerLocale(japanese)
 // The Dutch, Vietnamese and Italian lists put the official name first ("Bondsrepubliek Duitsland", "Hợp chủng
 // quốc Hoa Kỳ", "Repubblica di Cina"): the picker shows the everyday one.
@@ -92,6 +94,7 @@ const MISSING_NAMES: Record<Locale, Partial<Record<CountryCode, string>>> = {
     cs: { AC: 'Ascension', TA: 'Tristan da Cunha' },
     pl: { AC: 'Wyspa Wniebowstąpienia', TA: 'Tristan da Cunha' },
     id: { AC: 'Pulau Ascension', TA: 'Tristan da Cunha' },
+    ms: { AC: 'Pulau Ascension', TA: 'Tristan da Cunha' },
 }
 
 // Where the i18n-iso-countries name is not the one people type: it only has European Portuguese, so
@@ -102,6 +105,7 @@ const MISSING_NAMES: Record<Locale, Partial<Record<CountryCode, string>>> = {
 // Its Macedonian one does the same for the Congos, and has the former names of Eswatini and Cape Verde.
 // Its Czech one keeps the official names of Czechia and the United States.
 // Its Indonesian one leaves some names in English or misspelt.
+// Its Malay one has former or official names.
 const REGIONAL_NAMES: Partial<Record<Locale, Partial<Record<CountryCode, string>>>> = {
     it: { MM: 'Myanmar', US: 'Stati Uniti' },
     mk: { CD: 'Демократска Република Конго', CG: 'Република Конго', CV: 'Кабо Верде', HK: 'Хонг Конг', SZ: 'Есватини', TL: 'Тимор Лесте' },
@@ -142,6 +146,7 @@ const REGIONAL_NAMES: Partial<Record<Locale, Partial<Record<CountryCode, string>
         VN: 'Vietnam',
         WF: 'Wallis dan Futuna',
     },
+    ms: { CI: 'Côte d’Ivoire', CV: 'Cabo Verde', HK: 'Hong Kong', MK: 'Macedonia Utara', MM: 'Myanmar', MO: 'Macau', TR: 'Türkiye' },
     ja: {
         BN: 'ブルネイ',
         BO: 'ボリビア',

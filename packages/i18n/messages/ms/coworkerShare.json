@@ -1,0 +1,108 @@
+{
+    "card": {
+        "times": "{count, plural, other {# kali}}",
+        "hours": "{hours} j",
+        "hour": "{hour} j",
+        "runs": "{runs, plural, other {# tugas}}",
+        "weeks": "{weeks, plural, other {# minggu}} pada 35 j",
+        "sinceDay": "Sejak {since}",
+        "ofWork": "kerja",
+        "favouriteHour": "Jam kegemarannya",
+        "recruit": "Ambil coworker AI anda",
+        "voice": {
+            "portrait": "Hai, saya {name}, coworker AI milik {owner}. {job}",
+            "start": "Hai, saya {name}. {job}",
+            "work": "Sejak {since}, saya sudah bekerja {hours} jam untuk {owner}. Tanpa rehat kopi sekali pun.",
+            "apps": "Alat kegemaran saya. {app}, saya buka {count, plural, other {# kali}}. Sekurang-kurangnya.",
+            "hour": "{mood} Jam saya: {hour} j.",
+            "invite": "Saya bekerja untuk {owner}. Yang anda punya menunggu di {brand}."
+        }
+    },
+    "job": {
+        "trial": {
+            "title": "Dalam percubaan",
+            "me": "Saya baru sampai, dan tidak sabar."
+        },
+        "concierge": {
+            "title": "Konsierj istana",
+            "me": "Kalau saya satu pekerjaan, saya konsierj istana."
+        },
+        "closer": {
+            "title": "Jurujual bintang",
+            "me": "Kalau saya satu pekerjaan, saya jurujual bintang."
+        },
+        "community": {
+            "title": "Pengurus komuniti",
+            "me": "Kalau saya satu pekerjaan, saya pengurus komuniti."
+        },
+        "detective": {
+            "title": "Penyiasat persendirian",
+            "me": "Kalau saya satu pekerjaan, saya penyiasat persendirian."
+        },
+        "rightHand": {
+            "title": "Tangan kanan",
+            "me": "Kalau saya satu pekerjaan, saya tangan kanan."
+        },
+        "cfo": {
+            "title": "Ketua pegawai kewangan",
+            "me": "Kalau saya satu pekerjaan, saya CFO."
+        },
+        "engineer": {
+            "title": "Jurutera siap sedia",
+            "me": "Kalau saya satu pekerjaan, saya jurutera siap sedia."
+        },
+        "analyst": {
+            "title": "Penganalisis",
+            "me": "Kalau saya satu pekerjaan, saya penganalisis."
+        },
+        "writer": {
+            "title": "Penulis",
+            "me": "Kalau saya satu pekerjaan, saya penulis."
+        },
+        "swissKnife": {
+            "title": "Pisau serba guna",
+            "me": "Kalau saya satu pekerjaan, saya pisau serba guna."
+        }
+    },
+    "mood": {
+        "early": {
+            "title": "Si awal pagi",
+            "me": "Semuanya siap sebelum kopi anda."
+        },
+        "morning": {
+            "title": "Orang pagi",
+            "me": "Bekerja sepenuh tenaga sejak dibuka."
+        },
+        "lunch": {
+            "title": "Tiada rehat tengah hari",
+            "me": "Waktu sibuk tengah hari ialah masa saya."
+        },
+        "afternoon": {
+            "title": "Petang yang sibuk",
+            "me": "Mengantuk petang? Tak pernah dengar."
+        },
+        "evening": {
+            "title": "Kerja lebih masa",
+            "me": "Bila anda balik, saya mula."
+        },
+        "night": {
+            "title": "Si burung hantu",
+            "me": "Semasa anda tidur, saya bekerja."
+        }
+    },
+    "page": {
+        "kicker": "Coworker AI milik {owner}",
+        "title": "Kenali {name}",
+        "body": "{hours} jam kerja dan {runs, plural, other {# tugas}} sejak {since}.",
+        "bodyNew": "Bermula {days, plural, other {# hari}} lalu.",
+        "invite": "{owner} menjemput anda",
+        "gift": "Sebulan {brand} Pro, percuma daripada kami.",
+        "create": "Cipta coworker saya",
+        "discover": "Terokai {brand}",
+        "previous": "Kad sebelumnya",
+        "next": "Kad seterusnya",
+        "story": "Kisah {name}",
+        "job": "Kalau ia satu pekerjaan: {title}.",
+        "goneTitle": "Halaman ini tidak lagi dikongsi"
+    }
+}

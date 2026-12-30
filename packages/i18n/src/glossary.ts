@@ -36,6 +36,7 @@ export const LANGUAGE_NAMES: Record<string, string> = {
     cs: 'Czech',
     pl: 'Polish',
     id: 'Indonesian',
+    ms: 'Malay (Bahasa Melayu, as written in Malaysia)',
 }
 
 // The tone, the words kept as they are, the words imposed and the rules of the glossary, for one language.

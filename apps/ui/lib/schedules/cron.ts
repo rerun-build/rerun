@@ -27,6 +27,7 @@ import 'cronstrue/locales/zh_TW'
 import type { EngineSchedule } from '@/lib/engine/types'
 import { serbianCyrillic } from '@/lib/schedules/cronstrue-sr'
 import { cronstrueMacedonian } from '@/lib/schedules/cronstrue-mk'
+import { cronstrueMalay } from '@/lib/schedules/cronstrue-ms'
 
 type ScheduleTiming = Pick<EngineSchedule, 'enabled' | 'cron' | 'runAt' | 'timezone' | 'lastRunAt'> & Partial<Pick<EngineSchedule, 'everyWeeks' | 'weeksFrom'>>
 
@@ -37,9 +38,10 @@ export type ScheduleCopy = (
 ) => string
 
 // Only the packs' languages are loaded: cronstrue/i18n would ship its 30 others to the browser.
-const CRONSTRUE_LOCALES: Record<string, string> = { fr: 'fr', es: 'es', pt: 'pt_BR', de: 'de', tr: 'tr', ar: 'ar', zh: 'zh_CN', 'zh-TW': 'zh_TW', he: 'he', ko: 'ko', ro: 'ro', uk: 'uk', nl: 'nl', vi: 'vi', ja: 'ja', it: 'it', ru: 'ru', bg: 'bg', sr: 'sr', mk: 'mk', cs: 'cs', pl: 'pl', id: 'id' }
+const CRONSTRUE_LOCALES: Record<string, string> = { fr: 'fr', es: 'es', pt: 'pt_BR', de: 'de', tr: 'tr', ar: 'ar', zh: 'zh_CN', 'zh-TW': 'zh_TW', he: 'he', ko: 'ko', ro: 'ro', uk: 'uk', nl: 'nl', vi: 'vi', ja: 'ja', it: 'it', ru: 'ru', bg: 'bg', sr: 'sr', mk: 'mk', cs: 'cs', pl: 'pl', id: 'id', ms: 'ms' }
 
 cronstrue.locales.sr = serbianCyrillic
+cronstrue.locales.ms = cronstrueMalay
 cronstrue.locales.mk = cronstrueMacedonian
 
 export function humanCron(cron: string, locale = 'en'): string | null {

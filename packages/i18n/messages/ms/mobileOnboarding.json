@@ -1,0 +1,153 @@
+{
+    "setup": {
+        "blocked": {
+            "title": "Ruang kerja tidak boleh bermula di sini",
+            "body": "Selesaikan persediaannya di {host}."
+        }
+    },
+    "waitlist": {
+        "title": "Kami penuh buat masa ini",
+        "body": "Semua mesin telah digunakan. Anda dalam senarai menunggu: jawapan anda disimpan, dan ini terbuka sendiri sebaik ada yang kosong."
+    },
+    "noPlan": {
+        "title": "Ruang kerja ini dijeda",
+        "body": "Tukar ruang kerja atau akaun daripada menu di atas."
+    },
+    "update": {
+        "title": "Perlu kemas kini",
+        "body": "Versi ini tidak lagi disokong."
+    },
+    "questions": {
+        "back": "Kembali",
+        "progress": "Soalan {current} daripada {total}",
+        "continue": "Teruskan",
+        "later": "Nanti",
+        "saveFailed": "Gagal disimpan. Cuba lagi.",
+        "name": {
+            "title": "Nama pertama anda",
+            "placeholder": "Nama pertama"
+        },
+        "sector": {
+            "title": "Bidang kerja anda",
+            "description": "Pilih yang paling hampir, atau cari bidang anda.",
+            "placeholder": "Cari bidang kerja anda",
+            "more": "Lihat semua {count} bidang kerja",
+            "use": "Guna “{words}”",
+            "siteHint": "Kami akan membaca {site} untuk memahami kerja anda."
+        },
+        "sectors": {
+            "freelance": {
+                "label": "Kerja bebas",
+                "keywords": "solo bebas bekerja sendiri kontraktor freelance freelancer seorang"
+            },
+            "agency": {
+                "label": "Agensi",
+                "keywords": "studio pemasaran reka bentuk penjenamaan web pembangunan pr komunikasi pengiklanan"
+            },
+            "consulting": {
+                "label": "Perundingan & bimbingan",
+                "keywords": "perunding jurulatih penasihat pelatih mentor"
+            },
+            "creators": {
+                "label": "Pencipta & media",
+                "keywords": "youtube podcast surat berita influencer kandungan penulis pengarang artis pemuzik jurugambar"
+            },
+            "ecommerce": {
+                "label": "Kedai dalam talian",
+                "keywords": "kedai shop shopify amazon etsy runcit d2c jenama dropshipping"
+            },
+            "saas": {
+                "label": "Perisian & teknologi",
+                "keywords": "startup perisian aplikasi saas pembangun it"
+            },
+            "sales": {
+                "label": "Jualan & B2B",
+                "keywords": "jualan pasukan jualan pembangunan perniagaan penjanaan prospek outbound"
+            },
+            "real-estate": {
+                "label": "Hartanah",
+                "keywords": "ejen broker hartanah sewa tuan rumah airbnb"
+            },
+            "legal": {
+                "label": "Undang-undang & pematuhan",
+                "keywords": "peguam firma guaman notari"
+            },
+            "finance": {
+                "label": "Perakaunan & kewangan",
+                "keywords": "akauntan simpan kira cukai cfo pelaburan bank insurans"
+            },
+            "recruiting": {
+                "label": "Pengambilan & HR",
+                "keywords": "perekrut pengambilan pekerja bakat kakitangan"
+            },
+            "health": {
+                "label": "Kesihatan & kesejahteraan",
+                "keywords": "doktor doktor gigi klinik terapis fisioterapi gim yoga kecergasan kecantikan salon spa"
+            },
+            "education": {
+                "label": "Pendidikan & latihan",
+                "keywords": "sekolah guru tutor kursus akademi"
+            },
+            "hospitality": {
+                "label": "Restoran & hospitaliti",
+                "keywords": "kafe bar kedai roti hotel katering acara perkahwinan"
+            },
+            "trades": {
+                "label": "Pertukangan & servis rumah",
+                "keywords": "tukang paip juruelektrik kontraktor pembinaan pembersihan pembaikan tukang kebun tukang cat"
+            },
+            "nonprofit": {
+                "label": "Badan bukan untung",
+                "keywords": "persatuan ngo badan amal yayasan gereja kelab"
+            },
+            "personal": {
+                "label": "Kegunaan peribadi",
+                "keywords": "sendiri saya kehidupan hobi projek sampingan keluarga rumah"
+            },
+            "student": {
+                "label": "Pelajar",
+                "keywords": "belajar pengajian sekolah universiti kolej phd tesis penyelidikan pembelajaran"
+            }
+        },
+        "notifications": {
+            "title": "Pemberitahuan",
+            "description": "Tahu bila coworker perlukan anda atau sudah siap. Itu sahaja.",
+            "allow": "Hidupkan pemberitahuan",
+            "exampleQuote": "Sebut harga untuk Acme sudah siap. Boleh saya hantar?",
+            "exampleReport": "Laporan mingguan siap: 14 pesanan, 2 pemulangan.",
+            "now": "sekarang"
+        },
+        "team": {
+            "title": "Jemput pasukan anda",
+            "description": "Coworker anda bekerja untuk anda semua. Jemputan percuma.",
+            "placeholder": "nama@syarikat.com",
+            "invite": "Jemput",
+            "invited": "Dijemput",
+            "skip": "Langkau dahulu",
+            "alreadyIn": "{email} sudah ada dalam ruang kerja.",
+            "noSeat": "Tiada tempat lagi untuk {email}.",
+            "failed": "Tidak dapat menjemput {email}."
+        },
+        "apps": {
+            "title": "Aplikasi anda",
+            "description": "Pilih yang anda sudah guna. Ia masuk ke Vault anda, untuk disambung kemudian.",
+            "search": "Cari aplikasi",
+            "forYou": "Untuk bidang kerja anda",
+            "none": "Tiada aplikasi dengan nama itu.",
+            "cta": "{count, plural, other {Tambah # aplikasi}}"
+        },
+        "setup": {
+            "title": "Menyediakan ruang kerja anda",
+            "machine": "Menempah mesin anda…",
+            "waking": "Membangunkan Chief of Staff anda…",
+            "greeting": "Hai {name}, saya Chief of Staff anda",
+            "greetingNoName": "Hai, saya Chief of Staff anda",
+            "ready": "Mari bina pasukan anda bersama.",
+            "enter": "Jom",
+            "wait": "Sebentar",
+            "slow": "Mesin anda mengambil masa lebih lama daripada biasa.",
+            "retry": "Cuba lagi",
+            "enterAnyway": "Masuk juga"
+        }
+    }
+}

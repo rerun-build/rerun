@@ -122,6 +122,11 @@
     <p style="font-size: 28px; font-weight: 600; letter-spacing: 6px">{{ .Token }}</p>
     <p>Kode ini berlaku selama 15 menit.</p>
     <p style="color: #666; font-size: 13px">Jika Anda tidak memintanya, abaikan email ini.</p>
+    {{ else if eq .Data.locale "ms" }}
+    <p>Kod Rerun anda:</p>
+    <p style="font-size: 28px; font-weight: 600; letter-spacing: 6px">{{ .Token }}</p>
+    <p>Kod ini sah selama 15 minit.</p>
+    <p style="color: #666; font-size: 13px">Jika anda tidak meminta kod ini, abaikan e-mel ini.</p>
     {{ else }}
     <p>Your Rerun code:</p>
     <p style="font-size: 28px; font-weight: 600; letter-spacing: 6px">{{ .Token }}</p>

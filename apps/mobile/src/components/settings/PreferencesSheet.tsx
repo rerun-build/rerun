@@ -50,7 +50,7 @@ const LINK_TARGETS: { value: LinkTarget; label: 'linksBrowser' | 'linksRerun' }[
 ]
 
 // Each language in its own words, whatever the current one: Hermes has no Intl.DisplayNames.
-const LANGUAGE_NAMES: Record<Locale, string> = { en: 'English', fr: 'Français', es: 'Español', pt: 'Português', de: 'Deutsch', tr: 'Türkçe', ar: 'العربية', zh: '简体中文', 'zh-TW': '繁體中文 (台灣)', he: 'עברית', ko: '한국어', ro: 'Română', uk: 'Українська', nl: 'Nederlands', vi: 'Tiếng Việt', ja: '日本語', it: 'Italiano', ru: 'Русский', bg: 'Български', sr: 'Српски', mk: 'Македонски', cs: 'Čeština', pl: 'Polski', id: 'Bahasa Indonesia' }
+const LANGUAGE_NAMES: Record<Locale, string> = { en: 'English', fr: 'Français', es: 'Español', pt: 'Português', de: 'Deutsch', tr: 'Türkçe', ar: 'العربية', zh: '简体中文', 'zh-TW': '繁體中文 (台灣)', he: 'עברית', ko: '한국어', ro: 'Română', uk: 'Українська', nl: 'Nederlands', vi: 'Tiếng Việt', ja: '日本語', it: 'Italiano', ru: 'Русский', bg: 'Български', sr: 'Српски', mk: 'Македонски', cs: 'Čeština', pl: 'Polski', id: 'Bahasa Indonesia', ms: 'Bahasa Melayu' }
 
 // The phone's own routing (AirPods, a headset, the built-in microphone) until another one is picked.
 const SYSTEM_MICROPHONE = 'system'

@@ -1,0 +1,9 @@
+{
+    "ios": {
+        "NSPhotoLibraryUsageDescription": "Rerun menggunakan pustaka foto anda untuk melampirkan imej pada mesej.",
+        "NSCameraUsageDescription": "Rerun menggunakan kamera untuk melampirkan foto pada mesej.",
+        "NSMicrophoneUsageDescription": "Rerun menggunakan mikrofon untuk merakam mesej suara.",
+        "NSFaceIDUsageDescription": "Rerun menggunakan Face ID untuk membuka kunci aplikasi apabila anda menghidupkan kunci aplikasi.",
+        "NSHealthShareUsageDescription": "Rerun membaca langkah, tidur, kadar denyutan jantung dan senaman anda supaya coworker yang anda pilih boleh membimbing anda."
+    }
+}

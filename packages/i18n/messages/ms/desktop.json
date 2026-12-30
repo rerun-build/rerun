@@ -1,0 +1,41 @@
+{
+    "session": {
+        "title": "Desktop {name}",
+        "titleFallback": "Desktop",
+        "description": "Skrin tempat coworker ini bekerja. Apa yang anda buat di sini, ia akan jumpa selepas itu.",
+        "takeoverDescription": "Anda berada dalam pelayar coworker anda. Tekan Selesai apabila ia boleh meneruskan.",
+        "takeoverHoldsBrowser": "Pelayar coworker anda sudah dibuka untuk permintaan ini.",
+        "clipboardDenied": "Pelayar anda tidak membenarkan {brand} membaca papan klip.",
+        "disconnectedDescription": "Sambungan ke mesin ditutup. Tiada apa pada mesin itu yang hilang.",
+        "reconnect": "Sambung semula",
+        "tryAgain": "Cuba lagi"
+    },
+    "screen": {
+        "connecting": "Menyambung ke skrin...",
+        "unavailable": "Skrin tidak tersedia",
+        "wentAway": "Skrin telah hilang",
+        "resize": "Ubah saiz skrin"
+    },
+    "notch": {
+        "browser": "Pelayar",
+        "closeBrowser": "Tutup pelayar",
+        "files": "Fail",
+        "terminal": "Terminal",
+        "paste": "Tampal",
+        "done": "Selesai",
+        "close": "Tutup"
+    },
+    "screenCard": {
+        "openBrowser": "Buka pelayar",
+        "takeControl": "Ambil kawalan"
+    },
+    "typing": {
+        "placeholder": "Taip pada skrin",
+        "send": "Taip",
+        "keys": {
+            "tab": "Tab",
+            "delete": "Padam",
+            "return": "Return"
+        }
+    }
+}

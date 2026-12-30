@@ -54,7 +54,7 @@ export function LanguagePanel({ value, onChange }: LanguagePanelProps) {
                     }
                     actions={
                         <Select value={shown ?? AUTOMATIC} onValueChange={pick} disabled={pending !== undefined}>
-                            <SelectTrigger id="account-language" aria-label={t('appLanguage')} className="w-36 shrink-0 sm:w-44">
+                            <SelectTrigger id="account-language" aria-label={t('appLanguage')} className="w-44 shrink-0">
                                 <SelectValue />
                             </SelectTrigger>
                             <SelectContent position="popper" align="end">

@@ -1,0 +1,286 @@
+{
+    "metaTitle": "Selamat datang",
+    "back": "Kembali",
+    "continue": "Teruskan",
+    "sector": {
+        "title": "Ceritakan kerja anda",
+        "description": "Pilih yang paling hampir, atau cari bidang anda.",
+        "search": "Cari bidang kerja anda",
+        "placeholder": "Cari, cth. pelajar, kedai roti…",
+        "more": "Lihat lagi",
+        "use": "Guna “{words}”",
+        "notListed": "Tiada dalam senarai dengan nama itu, tidak mengapa: kami guna perkataan anda.",
+        "panel": {
+            "heading": "Pasukan permulaan anda",
+            "anyone": "Mana-mana perniagaan",
+            "title": "Pasukan anda berubah mengikutnya.",
+            "line": "Agensi bermula dengan seseorang yang mencari pelanggan, kedai dengan seseorang yang membaca jualannya, firma guaman dengan seseorang yang menyemak kontrak. Anda boleh tukar setiap satu kemudian."
+        },
+        "forClients": {
+            "label": "Anda buat ini untuk pelanggan?",
+            "yes": "Ya",
+            "no": "Tidak"
+        }
+    },
+    "sectors": {
+        "freelance": {
+            "label": "Kerja bebas",
+            "keywords": "solo bebas bekerja sendiri kontraktor freelance freelancer seorang"
+        },
+        "agency": {
+            "label": "Agensi",
+            "keywords": "studio pemasaran reka bentuk penjenamaan web pembangunan pr komunikasi pengiklanan"
+        },
+        "consulting": {
+            "label": "Perundingan & bimbingan",
+            "keywords": "perunding jurulatih penasihat pelatih mentor"
+        },
+        "creators": {
+            "label": "Pencipta & media",
+            "keywords": "youtube podcast surat berita influencer kandungan penulis pengarang artis pemuzik jurugambar"
+        },
+        "ecommerce": {
+            "label": "Kedai dalam talian",
+            "keywords": "kedai shop shopify amazon etsy runcit d2c jenama dropshipping"
+        },
+        "saas": {
+            "label": "Perisian & teknologi",
+            "keywords": "startup perisian aplikasi saas pembangun it"
+        },
+        "sales": {
+            "label": "Jualan & B2B",
+            "keywords": "jualan pasukan jualan pembangunan perniagaan penjanaan prospek outbound"
+        },
+        "real-estate": {
+            "label": "Hartanah",
+            "keywords": "ejen broker hartanah sewa tuan rumah airbnb"
+        },
+        "legal": {
+            "label": "Undang-undang & pematuhan",
+            "keywords": "peguam firma guaman notari"
+        },
+        "finance": {
+            "label": "Perakaunan & kewangan",
+            "keywords": "akauntan simpan kira cukai cfo pelaburan bank insurans"
+        },
+        "recruiting": {
+            "label": "Pengambilan & HR",
+            "keywords": "perekrut pengambilan pekerja bakat kakitangan"
+        },
+        "health": {
+            "label": "Kesihatan & kesejahteraan",
+            "keywords": "doktor doktor gigi klinik terapis fisioterapi gim yoga kecergasan kecantikan salon spa"
+        },
+        "education": {
+            "label": "Pendidikan & latihan",
+            "keywords": "sekolah guru tutor kursus akademi"
+        },
+        "hospitality": {
+            "label": "Restoran & hospitaliti",
+            "keywords": "kafe bar kedai roti hotel katering acara perkahwinan"
+        },
+        "trades": {
+            "label": "Pertukangan & servis rumah",
+            "keywords": "tukang paip juruelektrik kontraktor pembinaan pembersihan pembaikan tukang kebun tukang cat"
+        },
+        "nonprofit": {
+            "label": "Badan bukan untung",
+            "keywords": "persatuan ngo badan amal yayasan gereja kelab"
+        },
+        "personal": {
+            "label": "Kegunaan peribadi",
+            "keywords": "sendiri saya kehidupan hobi projek sampingan keluarga rumah"
+        },
+        "student": {
+            "label": "Pelajar",
+            "keywords": "belajar pengajian sekolah universiti kolej phd tesis penyelidikan pembelajaran"
+        }
+    },
+    "promises": {
+        "briefMeEveryMorning": "Taklimat setiap pagi",
+        "chaseMyUnpaidInvoices": "Kejar invois tertunggak",
+        "keepMyProjectsOnTrack": "Pastikan projek saya lancar",
+        "closeMyBooksEveryMonth": "Tutup buku saya setiap bulan",
+        "findMyNextHire": "Cari pekerja baharu",
+        "findOwnersAboutToSell": "Cari pemilik yang mahu menjual",
+        "runYourRentalsWithoutTheChasing": "Urus sewaan tanpa perlu mengejar",
+        "knowIfADealIsWorthIt": "Tahu sama ada urus niaga berbaloi",
+        "findYourNextClients": "Cari pelanggan seterusnya",
+        "getFoundOnGoogle": "Ditemui di Google",
+        "deliverClientProjectsOnTime": "Serahkan projek pelanggan tepat masa",
+        "bookMoreDemos": "Tempah lebih banyak demo",
+        "saveAccountsBeforeTheyChurn": "Selamatkan akaun sebelum mereka berhenti",
+        "makeTheNextLaunchLand": "Jayakan pelancaran seterusnya",
+        "bookMoreMeetings": "Tempah lebih banyak mesyuarat",
+        "seeThePipelineBeforeYourMondayCall": "Lihat saluran jualan sebelum panggilan Isnin",
+        "walkIntoEveryMeetingPrepared": "Hadir setiap mesyuarat dengan bersedia",
+        "knowWhatYourStoreDidThisWeek": "Tahu apa kedai anda buat minggu ini",
+        "winBackTheAbandonedCarts": "Raih semula troli yang ditinggalkan",
+        "getTheOrdersOutTheDoor": "Hantar pesanan dengan segera",
+        "postEverywhereWithoutDoingItTwice": "Siar di mana-mana tanpa buat dua kali",
+        "neverRunOutOfContentIdeas": "Idea kandungan yang tidak pernah habis",
+        "turnOneIdeaIntoAFinishedArticle": "Jadikan satu idea artikel siap",
+        "reviewContractsBeforeYouSign": "Semak kontrak sebelum tandatangan",
+        "stayAuditReady": "Sedia untuk audit",
+        "buildACaseFileFromAClientMatter": "Bina fail kes daripada urusan pelanggan",
+        "findAndScreenYourNextHires": "Cari dan saring pekerja seterusnya",
+        "onboardEveryNewHireProperly": "Suai kenal pekerja baharu",
+        "runPayrollWithoutTheErrors": "Urus gaji tanpa ralat",
+        "keepMyCourseworkOnTrack": "Pastikan kerja kursus saya lancar"
+    },
+    "team": {
+        "title": "Jemput pasukan anda",
+        "description": "Coworker anda bekerja untuk anda semua.",
+        "label": "E-mel rakan sepasukan",
+        "placeholder": "nama@syarikat.com",
+        "invite": "Jemput",
+        "invited": "Dijemput",
+        "link": "Pautan jemputan",
+        "copy": "Salin",
+        "copied": "Disalin",
+        "skip": "Langkau dahulu",
+        "panel": {
+            "title": "Satu pasukan untuk anda semua.",
+            "line": "Semua yang anda jemput bekerja dengan coworker yang sama, melihat apa yang dibuat dan boleh memberi kerja. Jemput seluruh pasukan secara percuma.",
+            "shared": "Setiap coworker bekerja untuk anda semua",
+            "more": "{count, plural, other {+# lagi}}"
+        }
+    },
+    "view": {
+        "title": "Bagaimana anda mahu melihat pasukan?",
+        "description": "Pilih satu, boleh tukar bila-bila masa.",
+        "popular": "Paling popular",
+        "options": {
+            "simple": {
+                "line": "Coworker anda dalam senarai, sembang di sebelahnya."
+            },
+            "board": {
+                "line": "Pasukan anda di papan 3D, satu Box bagi setiap pasukan atau pelanggan."
+            }
+        },
+        "perks": {
+            "messaging": "Rasa seperti aplikasi mesej",
+            "smallScreen": "Bagus pada skrin kecil",
+            "glance": "Lihat semua sepintas lalu",
+            "live": "Lihat mereka bekerja"
+        },
+        "continue": {
+            "simple": "Teruskan dengan Klasik",
+            "board": "Teruskan dengan Papan"
+        },
+        "hint": "Tukar bila-bila masa dari menu ruang kerja.",
+        "panel": {
+            "simple": {
+                "title": "Berbual dengan pasukan anda.",
+                "line": "Coworker anda dalam senarai, sembang di sebelahnya, seperti aplikasi mesej yang anda guna."
+            },
+            "board": {
+                "title": "Lihat mereka bekerja.",
+                "line": "Coworker anda tinggal dalam Boxes, satu bagi setiap pasukan atau pelanggan, dan rakan sepasukan bekerja di sebelah mereka. Mereka bercahaya semasa bekerja dan mengangkat tangan apabila memerlukan anda."
+            },
+            "app": {
+                "growth": "Pertumbuhan",
+                "backOffice": "Pejabat belakang",
+                "triage": "Saringan peti masuk",
+                "report": "Laporan mingguan",
+                "now": "baru tadi",
+                "lines": {
+                    "nova": "Anda: Hantar dua itu.",
+                    "atlas": "14 prospek layak pagi ini",
+                    "iris": "Draf siap untuk Khamis",
+                    "pico": "Mengejar invois #2214"
+                },
+                "messages": {
+                    "first": "Saya sudah semak 34 e-mel yang masuk semalaman. Sembilan ialah balasan untuk perbincangan harga, jadi saya sediakan draf balasan dalam draf anda.",
+                    "second": "Hantar dua daripada Acme, tahan yang lain.",
+                    "third": "Sudah dihantar. Tujuh lagi menunggu anda di Gmail, dan saya akan jalankan pusingan seterusnya pada 9 pagi.",
+                    "fourth": "Boleh kejar juga dua sebut harga minggu lepas?",
+                    "fifth": "Siap, dan satu balasan sudah masuk. Saya letak di atas peti masuk anda dan akan susuli yang satu lagi pada Khamis jika masih senyap."
+                },
+                "foreman": "Mengurus ruang kerja anda bersama anda",
+                "workspace": "Acme"
+            }
+        }
+    },
+    "trial": {
+        "proof": {
+            "title": "Sertai {count} pasukan yang sudah ambil coworker",
+            "line": "Mereka bermula begini: percubaan beberapa hari, kemudian coworker mereka terus bekerja."
+        }
+    },
+    "engine": {
+        "title": "Menyediakan ruang kerja anda",
+        "milestones": {
+            "trial": "Mengesahkan percubaan…",
+            "machine": "Menempah mesin anda…",
+            "engine": "Membangunkan Chief of Staff anda…"
+        },
+        "ready": "Jom bina pasukan anda bersama.",
+        "greeting": "Hai, saya Chief of Staff anda",
+        "greetingNamed": "Hai {name}, saya Chief of Staff anda",
+        "failed": "Mesin anda mengambil masa lebih lama daripada biasa.",
+        "retry": "Cuba lagi",
+        "enterAnyway": "Masuk juga",
+        "enter": "Jom mula",
+        "wait": "Sebentar"
+    },
+    "showcase": {
+        "connect": {
+            "tab": "Pelan AI anda",
+            "title": "Sambungkan langganan AI anda.",
+            "line": "Coworker anda berjalan pada pelan Claude, ChatGPT, SuperGrok, Google AI atau OpenCode yang sudah anda bayar. Lebih suka bayar ikut token? Bawa kunci Anthropic, OpenAI, Google atau OpenRouter, atau model yang anda hos sendiri."
+        },
+        "create": {
+            "tab": "Coworker",
+            "title": "Cipta coworker.",
+            "line": "Sambungkan mereka ke mana-mana aplikasi yang anda guna: Gmail, Slack, Notion, HubSpot dan 200 lagi dalam katalog, serta alat lain yang ada API atau pelayan MCP, walaupun tiada dalam senarai.",
+            "job": "Balas e-mel pelanggan saya di Gmail {when} dan siarkan ringkasan di Slack",
+            "when": "tiap hari pukul 8",
+            "schedule": "Setiap hari bekerja pada 8:00"
+        },
+        "task": {
+            "tab": "Apa-apa tugas",
+            "title": "Beri mereka apa-apa tugas.",
+            "line": "Sebutkan dalam satu ayat. Sekali, atau setiap Isnin pada pukul sembilan.",
+            "conversation": "CFO Dubai",
+            "placeholder": "Tanya {name} apa sahaja…",
+            "ask": "Cari 30 CFO di firma logistik di Dubai dan tambah ke HubSpot.",
+            "answer": "30 CFO ditemui dan ditambah ke HubSpot. Saya sediakan draf e-mel pengenalan untuk setiap seorang di Gmail.",
+            "added": "Dalam HubSpot",
+            "columns": {
+                "name": "Nama",
+                "company": "Syarikat",
+                "title": "Jawatan",
+                "status": "Status"
+            }
+        },
+        "done": {
+            "tab": "Selesai",
+            "title": "Siapkan kerja.",
+            "line": "Mereka bekerja malam, hujung minggu dan semasa komputer riba anda ditutup.",
+            "routine": "Peti masuk pagi",
+            "instructions": "Baca e-mel belum dibaca, sediakan draf balasan, tandakan yang perlu saya dan siarkan ringkasan di Slack.",
+            "answer": "Siap sebelum anda bangun: 34 e-mel dibaca, 9 balasan didraf, 1 untuk anda. Ringkasannya di Slack.",
+            "draftReady": "Draf siap",
+            "needsYou": "Perlukan anda",
+            "columns": {
+                "from": "Daripada",
+                "subject": "Subjek",
+                "status": "Status"
+            },
+            "subjects": {
+                "invoice": "Invois #2214",
+                "renewal": "Harga pembaharuan",
+                "delivery": "Penghantaran ke Lyon",
+                "call": "Panggilan orientasi"
+            }
+        }
+    },
+    "trust": {
+        "users": "<b>{count}+ pengguna</b> mempercayai {brand} untuk perniagaan mereka"
+    },
+    "tools": {
+        "title": "Alat apa yang anda guna?",
+        "optional": "Pilihan, nyahtanda yang tidak diguna"
+    }
+}

@@ -1,0 +1,127 @@
+{
+    "switch": {
+        "label": "Paparan",
+        "board": "Papan",
+        "simple": "Klasik"
+    },
+    "list": {
+        "label": "Coworker",
+        "search": "Cari",
+        "templates": "Templat",
+        "fromTemplate": "Daripada templat",
+        "empty": "Belum ada coworker",
+        "newBox": "Box baharu",
+        "emptyBox": "Tiada coworker",
+        "boxMore": "Tindakan untuk {name}",
+        "boxWaiting": "{count, plural, other {# coworker menunggu anda}}"
+    },
+    "conversations": {
+        "label": "Perbualan",
+        "filter": "Tapis",
+        "routines": "Rutin",
+        "empty": "Belum ada perbualan",
+        "general": "Umum",
+        "loadFailed": "Tidak dapat memuatkan perbualan",
+        "retry": "Cuba lagi"
+    },
+    "tile": {
+        "more": "Lagi untuk {name}",
+        "mute": "Senyapkan {name}",
+        "muted": "{name} disenyapkan.",
+        "unfollow": "Berhenti mengikuti tugas berjadualnya",
+        "unfollowed": "Anda tidak lagi mengikuti tugas berjadual {name}.",
+        "undo": "Buat asal",
+        "newConversation": "Perbualan baharu",
+        "card": "Kad coworker",
+        "pin": "Semat di atas",
+        "unpin": "Nyahsemat",
+        "clearError": "Kosongkan ralat"
+    },
+    "chat": {
+        "allConversations": "Semua perbualan",
+        "pick": "Pilih coworker di sebelah kiri.",
+        "cardToggle": "{open, select, yes {Tutup kad {name}} other {Buka kad {name}}}"
+    },
+    "line": {
+        "paused": "Dijeda",
+        "waiting": "Menunggu anda",
+        "error": "Ada sesuatu yang tidak kena",
+        "working": "Bekerja",
+        "workingOn": "Bekerja · {detail}",
+        "asleep": "Tidur",
+        "asleepAbout": "Tidur · {about}",
+        "you": "Anda: {message}"
+    },
+    "state": {
+        "waiting": "Giliran anda",
+        "doneCount": "Selesai <number>{count}</number>",
+        "error": "Ralat"
+    },
+    "foreman": {
+        "name": "{named, select, yes {{name}} other {Chief of Staff}}",
+        "line": "Tanya apa-apa",
+        "card": "{named, select, yes {Kad {name}} other {Kad Chief of Staff}}",
+        "rename": "Namakan Chief of Staff anda"
+    },
+    "details": {
+        "label": "Kad {name}"
+    },
+    "phone": {
+        "pinned": "Disemat",
+        "recent": "Terkini",
+        "byBox": "Ikut Box",
+        "section": "{label}, {count}"
+    },
+    "checkins": {
+        "title": "Semakan",
+        "toggle": "Semak dengan sendiri",
+        "next": "Semakan seterusnya {when}",
+        "waiting": "Menunggu seseorang menulis dahulu",
+        "off": "Mati",
+        "unavailable": "Dimatikan pada pelayan ini",
+        "switchedOff": "Hidupkan semakan dahulu",
+        "recent": "Terkini",
+        "runNow": "Semak sekarang",
+        "started": "Sedang menyemak. Ia menulis kepada anda hanya jika ada perkara untuk disampaikan.",
+        "empty": "Belum ada semakan",
+        "clear": "Kosongkan",
+        "clearTitle": "Kosongkan semakan terkini?",
+        "clearDescription": "Ia keluar daripada senarai ini, dan semakan seterusnya tidak lagi tahu apa yang sudah diberitahunya kepada anda. Perbualannya dalam Umum kekal.",
+        "nothingToClear": "Tiada untuk dikosongkan",
+        "clearUnsupported": "Kemas kini mesin untuk mengosongkan semakan",
+        "cleared": "Semakan dikosongkan",
+        "reasons": {
+            "pulse": "Semakan harian, tiada berita",
+            "promise": "Kembali seperti dijanjikan, tiada yang baharu",
+            "manual": "Disemak, tiada berita"
+        },
+        "failed": "Semakan tidak selesai",
+        "running": "Sedang menyemak",
+        "stopped": "Semakan dihentikan"
+    },
+    "glance": {
+        "kind": {
+            "question": "Soalan",
+            "approval": "Kelulusan",
+            "connector": "Sambung aplikasi",
+            "headsUp": "Makluman",
+            "error": "Ralat",
+            "mention": "Sebutan",
+            "done": "Selesai",
+            "waiting": "Menunggu anda"
+        },
+        "action": {
+            "approve": "Luluskan",
+            "decline": "Tolak",
+            "markRead": "Tandakan dibaca"
+        },
+        "openChat": "Buka sembang",
+        "working": "Bekerja · {detail}",
+        "last": "Terakhir · {detail}",
+        "asleep": "Tidur",
+        "paused": "Dijeda",
+        "nothing": "Tiada yang menunggu anda",
+        "replyTo": "Balas {name}…",
+        "send": "Hantar"
+    }
+}

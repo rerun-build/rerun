@@ -1,0 +1,155 @@
+{
+    "live": "Langsung",
+    "truncated": "Hanya pelaksanaan terkini dalam tempoh ini dipaparkan. Pilih tempoh lebih pendek untuk melihat semuanya.",
+    "lessThan": "<{amount}",
+    "noPrice": "Tiada harga",
+    "noPriceHint": "Model ini dibilkan oleh penyedianya (langganan, kunci API anda sendiri atau titik akhir tersuai). {brand} mengira tokennya tetapi tidak dapat meletakkan harga.",
+    "runsCount": "{count, plural, other {# pelaksanaan}}",
+    "coworker": {
+        "gone": "Coworker dipadam"
+    },
+    "model": {
+        "unknown": "Model tidak diketahui",
+        "subscription": "{model} (langganan)"
+    },
+    "starter": {
+        "member": "Ahli",
+        "formerMember": "Bekas ahli",
+        "one": {
+            "coworker": "Coworker lain",
+            "schedule": "Jadual",
+            "webhook": "Webhook",
+            "checkin": "Semakan",
+            "job": "Tugas komputer",
+            "api": "API",
+            "unknown": "Tidak direkodkan"
+        },
+        "many": {
+            "coworker": "Coworker lain",
+            "schedule": "Jadual",
+            "webhook": "Webhook",
+            "checkin": "Semakan",
+            "job": "Tugas komputer",
+            "api": "API",
+            "unknown": "Tidak direkodkan"
+        },
+        "sub": {
+            "coworker": "Kerja diwakilkan",
+            "schedule": "Tiada orang di sebaliknya",
+            "webhook": "Dimulakan dari luar",
+            "checkin": "Chief of Staff dengan sendiri",
+            "job": "Tugas pada komputer tamat",
+            "api": "API atau klien MCP",
+            "unknown": "Pelaksanaan sebelum penjejakan"
+        }
+    },
+    "pricing": {
+        "priced": "Berharga",
+        "unpriced": "Tanpa harga"
+    },
+    "period": {
+        "today": "Hari ini",
+        "7d": "7 hari lepas",
+        "30d": "30 hari lepas",
+        "90d": "90 hari lepas",
+        "mtd": "Bulan ini setakat ini",
+        "range": "{from} - {to}",
+        "cancel": "Batal",
+        "apply": "Guna"
+    },
+    "filters": {
+        "coworkers": "Coworker",
+        "starters": "Dimulakan oleh",
+        "models": "Model",
+        "pricing": "Kos",
+        "export": "Eksport CSV",
+        "remove": "Alih keluar penapis",
+        "clearAll": "Kosongkan semua",
+        "shown": "{shownText} daripada {totalText} {total, plural, other {pelaksanaan}}"
+    },
+    "figures": {
+        "runs": "{count, plural, other {<n>{countText}</n> pelaksanaan}}",
+        "tokens": "<n>{tokens}</n> token",
+        "tokensSplit": "{input} dibaca · {output} ditulis",
+        "unpriced": "{count, plural, other {<n>{countText}</n> tanpa harga}}",
+        "unpricedDetail": "Langganan atau model tersuai",
+        "unattributed": "{count, plural, other {<n>{countText}</n> tanpa pemula}}",
+        "unattributedDetail": "Pemula tidak diketahui",
+        "same": "Sama seperti tempoh sebelumnya",
+        "vsBefore": "<change>{percent}%</change> berbanding tempoh sebelumnya"
+    },
+    "chart": {
+        "spend": "Perbelanjaan",
+        "tokens": "Token",
+        "total": {
+            "cost": "Jumlah perbelanjaan",
+            "tokens": "Jumlah token"
+        },
+        "average": {
+            "hour": "Purata sejam",
+            "day": "Purata sehari",
+            "week": "Purata seminggu"
+        },
+        "busiest": "{label} · paling sibuk",
+        "soFar": "{label} · setakat ini",
+        "before": "Sebelumnya <value></value>",
+        "share": "{percent}%",
+        "delta": "{percent, number, ::sign-always}%",
+        "other": "Lain-lain",
+        "by": {
+            "coworker": "Ikut coworker",
+            "starter": "Ikut pemula",
+            "model": "Ikut model"
+        },
+        "granularity": {
+            "hour": "Setiap jam",
+            "day": "Harian",
+            "week": "Mingguan"
+        }
+    },
+    "rankings": {
+        "coworker": "Ikut coworker",
+        "starter": "Dimulakan oleh",
+        "model": "Ikut model",
+        "title": "Siapa belanja apa",
+        "hint": "Klik satu baris untuk melihatnya sahaja di seluruh halaman."
+    },
+    "coverage": {
+        "unpriced": "{count, plural, other {# pelaksanaan menggunakan model yang {brand} tidak dapat letakkan harga (langganan, kunci anda sendiri atau titik akhir tersuai): tokennya dikira, kosnya tidak dimasukkan.}}",
+        "unattributed": "{count, plural, other {# pelaksanaan tiada pemula direkodkan dan tidak pernah dicaj kepada seseorang.}}"
+    },
+    "runs": {
+        "title": "Pelaksanaan",
+        "search": "Cari pelaksanaan",
+        "when": "Bila",
+        "coworker": "Coworker",
+        "startedBy": "Dimulakan oleh",
+        "model": "Model",
+        "input": "Input",
+        "cached": "Dicache",
+        "output": "Output",
+        "cost": "Kos",
+        "running": "Berjalan",
+        "inOut": "{input} masuk · {output} keluar",
+        "inCachedOut": "{input} masuk ({cached} cache) · {output} keluar",
+        "none": "Tiada pelaksanaan sepadan penapis.",
+        "more": "Tunjukkan {count} lagi"
+    },
+    "empty": {
+        "short": "Tiada pelaksanaan tempoh ini."
+    },
+    "error": {
+        "noEngine": {
+            "title": "Belum ada mesin",
+            "description": "Penggunaan dipaparkan sebaik sahaja mesin ruang kerja menjalankan coworker pertamanya."
+        },
+        "unreachable": {
+            "title": "Penggunaan tidak tersedia sekarang",
+            "description": "Mesin ruang kerja tidak menjawab. Ia dimuat semula sendiri sebaik sahaja kembali."
+        },
+        "outdated": {
+            "title": "Penggunaan perlu mesin baharu",
+            "description": "Mesin ruang kerja menjalankan versi lama. Penggunaan dipaparkan selepas ia dikemas kini."
+        }
+    }
+}

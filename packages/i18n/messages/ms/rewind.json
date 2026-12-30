@@ -1,0 +1,113 @@
+{
+    "story": {
+        "label": "Rewind {year} anda",
+        "close": "Tutup",
+        "previous": "Sebelumnya",
+        "next": "Seterusnya",
+        "soundOn": "Mainkan muzik",
+        "soundOff": "Senyapkan muzik"
+    },
+    "intro": {
+        "kicker": "Rewind {year}",
+        "title": "Setahun {workspace}",
+        "firstDays": "{days, plural, other {# hari}} pertama anda bersama {maker}",
+        "team": "{count, plural, other {# coworker}} dalam pasukan"
+    },
+    "hours": {
+        "kicker": "Masa bekerja",
+        "unit": "jam",
+        "weeks": "Bersamaan {weeks, plural, other {# minggu}} kerja sepenuh masa.",
+        "people": "Bersamaan {people} orang bekerja sepenuh masa sepanjang tahun.",
+        "runs": "Daripada {runs} pelaksanaan.",
+        "legend": "Satu figura ialah seorang bekerja sepenuh masa selama setahun"
+    },
+    "night": {
+        "kicker": "Semasa anda tidur",
+        "unit": "pelaksanaan antara 11 malam dan 7 pagi",
+        "share": "{percent}% daripada semua kerja pasukan anda.",
+        "midnight": "12 tengah malam",
+        "noon": "12 tengah hari"
+    },
+    "mvp": {
+        "kicker": "Coworker terbaik tahun ini",
+        "runs": "{runs} pelaksanaan · {hours} jam",
+        "busiest": "Paling sibuk: {date}, {runs} pelaksanaan",
+        "rest": "Ahli pasukan yang lain"
+    },
+    "marathon": {
+        "kicker": "Maraton",
+        "lead": "{coworker} menghabiskan",
+        "on": "untuk satu tugas"
+    },
+    "apps": {
+        "kicker": "Alatan anda",
+        "title": "{app} disentuh {calls} kali",
+        "calls": "{calls} panggilan"
+    },
+    "reading": {
+        "kicker": "Membaca dan menulis",
+        "pages": "halaman web dibaca",
+        "words": "perkataan ditulis",
+        "books": "Sepanjang {books, plural, other {# naskhah}} War and Peace.",
+        "files": "{files} fail dihasilkan"
+    },
+    "memory": {
+        "kicker": "Perkara yang paling mereka ingat",
+        "recalls": "Diingat semula {recalls} kali oleh {coworker}"
+    },
+    "persona": {
+        "kicker": "Pasukan anda ialah",
+        "top": "{percent}% teratas ruang kerja {maker}",
+        "night-shift": {
+            "title": "Syif Malam",
+            "line": "Kebanyakan kerja berlaku ketika lampu dipadam."
+        },
+        "lead-machine": {
+            "title": "Mesin Prospek",
+            "line": "Prospek masuk, saluran jualan keluar, setiap hari."
+        },
+        "conductor": {
+            "title": "Konduktor",
+            "line": "Coworker menghantar kerja sesama sendiri seperti sebuah orkestra."
+        },
+        "researcher": {
+            "title": "Penyelidik",
+            "line": "Baca semuanya, kemudian catatkan."
+        }
+    },
+    "share": {
+        "kicker": "Kongsi Rewind anda",
+        "download": "Muat turun",
+        "copyLink": "Salin pautan",
+        "share": "Kongsi",
+        "hours": "jam bekerja",
+        "runs": "pelaksanaan",
+        "mvp": "Coworker terbaik tahun ini",
+        "apps": "Aplikasi teratas",
+        "made": "Dibuat dengan {maker}",
+        "shareTitle": "Rewind {year} kami",
+        "copied": "Pautan disalin",
+        "copyFailed": "Pautan tidak dapat disalin.",
+        "shareFailed": "Pautan tidak dapat dikemas kini. Cuba lagi.",
+        "downloadFailed": "Kad tidak dapat dihasilkan. Cuba lagi.",
+        "stopSharing": "Henti berkongsi",
+        "stopped": "Pautan awam dimatikan",
+        "publicTitle": "Jadikan Rewind anda awam?",
+        "publicDescription": "Sesiapa dengan pautan boleh melihat kisah tahun anda: jam, pelaksanaan, coworker dan aplikasi. Memori tahun ini kekal peribadi. Anda boleh mematikan pautan pada bila-bila masa.",
+        "publicConfirm": "Jadikan awam"
+    },
+    "corner": {
+        "title": "Rewind {year} anda sudah sedia",
+        "dismiss": "Sembunyikan",
+        "menu": "Rewind {year}"
+    },
+    "publicPage": {
+        "title": "Rewind {year} {workspace}",
+        "description": "{hours, plural, other {# jam}} bekerja dan {runs, plural, other {# pelaksanaan}}, diceritakan sebagai sebuah kisah."
+    },
+    "banner": {
+        "until": "Rewind {year} · hingga {date}",
+        "title": "Imbasan tahun anda",
+        "watch": "Tonton"
+    }
+}

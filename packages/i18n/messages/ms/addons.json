@@ -1,0 +1,117 @@
+{
+    "title": "Tambahan",
+    "empty": "Tiada tambahan tersedia",
+    "name": {
+        "linkedin": "LinkedIn Pro",
+        "whatsapp": "WhatsApp Pro",
+        "email": "E-mel",
+        "meetings": "Mesyuarat",
+        "slack": "Slack",
+        "telegram": "Telegram",
+        "x": "X"
+    },
+    "pitch": {
+        "linkedin": "Cari prospek di LinkedIn",
+        "whatsapp": "Balas di WhatsApp",
+        "email": "Alamat untuk setiap coworker",
+        "meetings": "Coworker sertai panggilan anda",
+        "slack": "Coworker sertai Slack anda",
+        "telegram": "Bot Telegram untuk setiap coworker",
+        "x": "Siarkan di X"
+    },
+    "summary": {
+        "both": "{what} · {who}",
+        "accounts": "{count, plural, other {# akaun}}",
+        "numbers": "{count, plural, other {# nombor}}",
+        "coworkers": "{count, plural, =0 {tiada coworker} other {# coworker}}",
+        "everyCoworker": "semua coworker",
+        "signedOut": "{count, plural, other {# dilog keluar}}"
+    },
+    "cost": {
+        "title": "Kos",
+        "free": "Percuma",
+        "included": "Disertakan",
+        "credits": "Kredit setiap guna",
+        "monthly": {
+            "account": "{price}/bln setiap akaun",
+            "number": "{price}/bln setiap nombor"
+        },
+        "credit": "{credits, plural, other {# kredit}}",
+        "rates": {
+            "post": "Siaran",
+            "postWithLink": "Siaran berpautan",
+            "dm": "Hantar DM",
+            "dmRead": "Baca DM",
+            "postRead": "Baca siaran",
+            "userRead": "Baca profil"
+        }
+    },
+    "connect": "Sambung",
+    "connection": {
+        "title": "Sambungan",
+        "add": "Tambah",
+        "connected": "Disambungkan",
+        "signedOut": "Dilog keluar",
+        "paused": "Dijeda",
+        "connecting": "Menyambung",
+        "reconnect": "Sambung semula",
+        "disconnect": "Putuskan sambungan",
+        "openInVault": "Buka dalam Vault",
+        "options": "Pilihan untuk {name}"
+    },
+    "coworkers": {
+        "title": "Coworker"
+    },
+    "wake": {
+        "title": "Bangun apabila",
+        "label": "{event} membangunkan {name}",
+        "mailOff": "Terima e-mel dimatikan",
+        "unreached": "Alamat e-melnya dimatikan",
+        "events": {
+            "message": "Mesej baharu",
+            "invitationReceived": "Jemputan masuk",
+            "invitationAccepted": "Jemputan diterima",
+            "mail": "E-mel baharu",
+            "meetingInvite": "Jemputan mesyuarat",
+            "dm": "Mesej langsung",
+            "mention": "Sebutan",
+            "thread": "Balasan dalam bebenangnya",
+            "reply": "Balasan kepadanya",
+            "command": "Arahan"
+        }
+    },
+    "rules": {
+        "title": "Peraturan",
+        "askBeforePosting": "Tanya sebelum menyiarkan",
+        "receivesMail": "Terima e-mel",
+        "whoAnswers": "Siapa menjawab",
+        "chats": "Sembang yang boleh dibaca",
+        "callsAtOnce": "Panggilan serentak",
+        "callsAtOnceValue": "{calls} pada mesin {machine, select, small {kecil} medium {sederhana} large {besar} other {{machine}}}",
+        "channels": "Saluran",
+        "groups": "Kumpulan",
+        "everyPlace": "Semua",
+        "whoCanWrite": "Siapa boleh menulis",
+        "mail": {
+            "open": "Terbuka",
+            "strict": "Ketat"
+        },
+        "whoAnswersValue": "{senders, plural, =0 {{others, select, everyone {Semua coworkernya} nobody {Tiada siapa} other {{name}}}} other {# pengirim, kemudian {others, select, everyone {semua coworkernya} nobody {tiada siapa} other {{name}}}}}",
+        "chatsValue": "{count, plural, =0 {Semua} other {Terhad untuk # coworker}}",
+        "noPlace": "Tiada"
+    },
+    "triggers": {
+        "addons": "Tambahan",
+        "webhooks": "Webhook",
+        "new": "Baharu",
+        "newWebhook": "Webhook",
+        "newAddon": "Peristiwa tambahan",
+        "instructions": "Arahan",
+        "none": "Mati",
+        "settings": "Tetapan {name}"
+    },
+    "machineOff": "Mesin tidak menjawab",
+    "steps": {
+        "domain": "Domain e-mel"
+    }
+}

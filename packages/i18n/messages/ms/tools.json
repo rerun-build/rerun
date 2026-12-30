@@ -1,0 +1,467 @@
+{
+    "labels": {
+        "shell_exec": "Terminal",
+        "fs_read": "Baca fail",
+        "fs_write": "Tulis fail",
+        "fs_edit": "Edit fail",
+        "fs_list": "Senaraikan fail",
+        "fs_search": "Cari fail",
+        "shared_read": "Baca fail kongsi",
+        "shared_write": "Tulis fail kongsi",
+        "shared_edit": "Edit fail kongsi",
+        "shared_list": "Senaraikan fail kongsi",
+        "shared_search": "Cari fail kongsi",
+        "browser_navigate": "Layari web",
+        "computer": "Menggunakan komputernya",
+        "computer_open_app": "Membuka aplikasi",
+        "web_fetch": "Ambil halaman",
+        "api_request": "Permintaan API",
+        "read_health": "Data kesihatan",
+        "web_search": "Carian web",
+        "WebSearch": "Carian web",
+        "x_search": "Carian X",
+        "leads_people_search": "Cari orang",
+        "leads_email_find": "Cari e-mel",
+        "leads_email_verify": "Sahkan e-mel",
+        "leads_phone_find": "Cari nombor telefon",
+        "google_serp": "Hasil Google",
+        "google_maps_search": "Google Maps",
+        "paid_data": "Data berbayar",
+        "paid_data_catalog": "Katalog data berbayar",
+        "paid_data_read": "Baca data berbayar",
+        "tool_result_read": "Baca hasil penuh",
+        "download": "Muat turun",
+        "memory_write": "Simpan ke memori",
+        "memory_recall": "Ingat semula memori",
+        "conversation_search": "Cari dalam perbualan",
+        "conversation_read": "Baca perbualan",
+        "brain_search": "Cari dalam Brain",
+        "brain_read": "Baca Brain",
+        "brain_propose": "Cadangkan kepada Brain",
+        "brain_write": "Tulis ke Brain",
+        "brain_delete": "Alih keluar daripada Brain",
+        "brain_proposals": "Semak perubahan Brain",
+        "brain_decide": "Putuskan perubahan Brain",
+        "vision_analyze": "Analisis imej",
+        "delegate_tasks": "Wakilkan tugas",
+        "call_agent": "Panggil coworker",
+        "team_status": "Status pasukan",
+        "team_list_schedules": "Senaraikan jadual coworker",
+        "team_list_triggers": "Senaraikan pencetus coworker",
+        "team_list_runs": "Senaraikan pelaksanaan coworker",
+        "team_get_run": "Baca pelaksanaan coworker",
+        "ai_status": "Semak penyedia AI",
+        "set_own_model": "Tukar model",
+        "my_capabilities": "Semak keupayaan",
+        "schedule_list": "Senaraikan jadual",
+        "schedule_create": "Cipta jadual",
+        "schedule_update": "Kemas kini jadual",
+        "schedule_delete": "Padam jadual",
+        "trigger_list": "Senaraikan pencetus",
+        "trigger_create": "Cipta pencetus",
+        "trigger_get": "Baca pencetus",
+        "trigger_update": "Kemas kini pencetus",
+        "trigger_rotate_token": "Putar rahsia pencetus",
+        "trigger_delete": "Padam pencetus",
+        "skill_list": "Senaraikan kemahiran",
+        "skill_read": "Baca kemahiran",
+        "skill_read_file": "Baca fail kemahiran",
+        "skill_write_file": "Tulis fail kemahiran",
+        "skill_delete_file": "Padam fail kemahiran",
+        "skill_create": "Cipta kemahiran",
+        "skill_import": "Import kemahiran",
+        "skill_edit": "Edit kemahiran",
+        "skill_update": "Kemas kini kemahiran",
+        "skill_delete": "Padam kemahiran",
+        "skill_propose": "Cadangan kemahiran",
+        "skill_brain_list": "Senaraikan kemahiran Brain",
+        "skill_brain_join": "Guna kemahiran Brain",
+        "skill_share": "Kongsi kemahiran ke Brain",
+        "soul_update": "Kemas kini personaliti",
+        "verbosity_set": "Laraskan panjang jawapan",
+        "tool_install": "Pasang alat",
+        "mcp_register": "Sambung integrasi",
+        "mcp_login": "Log masuk ke integrasi",
+        "mcp_login_complete": "Selesaikan log masuk",
+        "mcp_status": "Status integrasi",
+        "mcp_search": "Cari alat",
+        "tool_search": "Cari alat",
+        "ToolSearch": "Cari alat",
+        "card_table": "Tunjukkan jadual",
+        "card_file": "Tunjukkan fail",
+        "image_generation": "Jana imej",
+        "sound_generation": "Jana bunyi",
+        "table_view_save": "Simpan paparan jadual",
+        "table_view_delete": "Padam paparan jadual",
+        "rerun_hub_service_search": "Cari aplikasi",
+        "rerun_hub_service_details": "Butiran aplikasi",
+        "rerun_hub_service_install": "Pasang aplikasi",
+        "rerun_hub_service_list_installed": "Senaraikan aplikasi",
+        "rerun_hub_service_uninstall": "Alih keluar aplikasi",
+        "rerun_hub_board_look": "Lihat papan",
+        "rerun_hub_board_move": "Alihkan pada papan",
+        "rerun_hub_publish_file": "Terbitkan fail",
+        "rerun_hub_unpublish_file": "Nyahterbit fail",
+        "rerun_hub_list_published": "Senaraikan fail diterbitkan",
+        "rerun_hub_show_published": "Tunjukkan halaman diterbitkan",
+        "rerun_hub_list_threads": "Cari perbualan",
+        "rerun_hub_show_conversations": "Tunjukkan perbualan",
+        "task_complete": "Tugas selesai",
+        "list_spaces": "Senaraikan Boxes",
+        "list_agents": "Senaraikan coworker",
+        "get_agent": "Baca coworker",
+        "create_agent": "Cipta coworker",
+        "update_agent": "Kemas kini coworker",
+        "update_agent_look": "Tukar rupa coworker",
+        "update_agent_capabilities": "Tukar keupayaan coworker",
+        "delete_agent": "Padam coworker",
+        "list_ai_connections": "Senaraikan penyedia AI",
+        "set_default_model": "Tetapkan model lalai",
+        "set_backup_models": "Tetapkan model sandaran",
+        "set_model_routes": "Tetapkan laluan",
+        "list_conversations": "Senaraikan perbualan",
+        "show_conversations": "Tunjukkan perbualan",
+        "archive_conversations": "Arkibkan perbualan",
+        "restore_conversations": "Pulihkan perbualan",
+        "delete_conversations": "Padam perbualan",
+        "enable_smart_routing_for_all": "Penghalaan pintar untuk semua",
+        "list_skills": "Senaraikan kemahiran",
+        "get_skill": "Baca kemahiran",
+        "upsert_skill": "Tulis kemahiran",
+        "delete_skill": "Padam kemahiran",
+        "list_brain_skills": "Senaraikan kemahiran Brain",
+        "get_brain_skill": "Baca kemahiran Brain",
+        "update_brain_skill": "Edit kemahiran Brain",
+        "share_skill_to_brain": "Kongsi kemahiran ke Brain",
+        "set_brain_skill_audience": "Pilih pengguna kemahiran",
+        "delete_brain_skill": "Padam kemahiran Brain",
+        "list_schedules": "Senaraikan tugas berjadual",
+        "upsert_schedule": "Jadualkan tugas",
+        "run_schedule_now": "Jalankan tugas sekarang",
+        "delete_schedule": "Padam tugas berjadual",
+        "list_runs": "Senarai pelaksanaan",
+        "get_run": "Baca pelaksanaan",
+        "cancel_run": "Hentikan pelaksanaan",
+        "search_connectors": "Cari aplikasi",
+        "list_agent_connectors": "Senaraikan aplikasi",
+        "attach_connector": "Tambah aplikasi",
+        "detach_connector": "Alih keluar aplikasi",
+        "list_vault": "Baca Vault",
+        "attach_vault_entry": "Pinjamkan daripada Vault",
+        "detach_vault_entry": "Ambil semula daripada Vault",
+        "share_vault_entry": "Kongsi entri Vault",
+        "rename_vault_entry": "Namakan semula entri Vault",
+        "delete_vault_entry": "Padam entri Vault",
+        "add_vault_entry": "Tambah ke Vault",
+        "move_variable_to_vault": "Alihkan ke Vault",
+        "open_vault": "Buka Vault",
+        "send_message": "Hantar mesej kepada coworker",
+        "list_pending_cards": "Baca peti masuk anda",
+        "answer_card": "Jawab kad",
+        "create_boxes": "Cipta Boxes",
+        "build_team": "Bina pasukan",
+        "write_agent": "Menulis SOUL dan pemasangannya",
+        "rename_box": "Namakan semula Box",
+        "move_box": "Alihkan Box",
+        "delete_box": "Padam Box",
+        "file_in_box": "Failkan dalam Box",
+        "focus_agent": "Buka coworker",
+        "show_agents": "Tunjukkan coworker",
+        "open_connector_setup": "Buka persediaan aplikasi",
+        "offer_subscription": "Tawarkan pelan AI anda",
+        "open_settings": "Buka Tetapan",
+        "recenter_board": "Pusatkan semula papan",
+        "open_brain_page": "Buka Brain",
+        "read_attachment": "Baca lampiran",
+        "search_docs": "Cari dokumentasi",
+        "rerun_hub_search_docs": "Cari dokumentasi",
+        "rerun_hub_email_send": "Hantar e-mel",
+        "analyze_website": "Baca laman web",
+        "save_company_website": "Simpan laman web syarikat",
+        "save_profile": "Simpan profil",
+        "save_needs": "Simpan keperluan",
+        "list_templates": "Layari templat",
+        "propose_plan": "Tulis rancangan",
+        "install_template": "Pasang templat",
+        "install_shared_agent": "Pasang coworker kongsi",
+        "open_template_card": "Buka templat",
+        "start_agent_setup": "Serahkan persediaan",
+        "open_checkout": "Mulakan percubaan",
+        "open_template_purchase": "Beli templat",
+        "ask_choice": "Bertanya kepada pengguna",
+        "ask_either": "Bertanya kepada pengguna",
+        "ask_input": "Bertanya kepada pengguna",
+        "show_templates": "Menunjukkan templat",
+        "show_plan": "Menunjukkan rancangan",
+        "show_starter_pack": "Menunjukkan pek permulaan",
+        "contact_team": "Menawarkan pasukan",
+        "ask_user": "Bertanya kepada pengguna",
+        "request_approval": "Meminta kelulusan",
+        "suggest_service": "Mencadangkan aplikasi",
+        "request_secret": "Meminta bukti kelayakan",
+        "request_mcp_sign_in": "Meminta anda log masuk ke pelayan MCP",
+        "request_takeover": "Meminta anda mengambil alih pelayar",
+        "request_spend": "Meminta untuk membelanjakan kredit",
+        "notify_user": "Memberitahu anda",
+        "install_complete": "Menyelesaikan persediaan",
+        "remote_computers": "Melihat komputer yang dipautkan",
+        "remote_exec": "{program, select, none {Menjalankan arahan} other {Menjalankan {program}}} pada #{computer}",
+        "request_computer_access": "Minta guna #{computer}",
+        "request_computer_link": "Meminta untuk memautkan komputer anda",
+        "request_health_data": "Meminta data kesihatan anda",
+        "remote_job": "Menyemak tugas pada #{computer}",
+        "join_meeting": "Menyertai panggilan",
+        "meeting_chat_send": "Menulis dalam sembang panggilan",
+        "leave_meeting": "Keluar daripada panggilan",
+        "meeting_recap": "Menulis ringkasan panggilan",
+        "remote_file_list": "Menyenaraikan fail pada #{computer}",
+        "remote_file_read": "Membaca fail pada #{computer}",
+        "remote_file_write": "Menulis fail pada #{computer}",
+        "remote_transfer": "Menyalin fail dengan #{computer}",
+        "remote_screen": "{action, select, look {Melihat #{computer}} click {Mengklik pada #{computer}} double_click {Mengklik pada #{computer}} right_click {Mengklik pada #{computer}} type {Menaip pada #{computer}} key {Menekan kekunci pada #{computer}} scroll {Menatal pada #{computer}} done {Memulangkan skrin #{computer}} other {Menggunakan skrin #{computer}}}",
+        "remote_mac_app": "Menggunakan {app, select, reminders {Peringatan} notes {Nota} messages {Mesej} mail {Mail} contacts {Kenalan} calendar {Kalendar} other {sebuah aplikasi}} pada #{computer}",
+        "request_feature": "Menulis draf permintaan untuk pasukan {brand}",
+        "routine_nothing_new": "Tiada yang baharu"
+    },
+    "activities": {
+        "shell_exec": "Menjalankan arahan",
+        "fs_read": "Membaca fail",
+        "fs_write": "Menulis fail",
+        "fs_edit": "Mengedit fail",
+        "fs_list": "Menyenaraikan fail",
+        "fs_search": "Mencari fail",
+        "shared_read": "Membaca fail kongsi",
+        "shared_write": "Menulis fail kongsi",
+        "shared_edit": "Mengedit fail kongsi",
+        "shared_list": "Menyenaraikan fail kongsi",
+        "shared_search": "Mencari fail kongsi",
+        "browser_navigate": "Melayari web",
+        "computer": "Menggunakan komputernya",
+        "computer_open_app": "Membuka aplikasi",
+        "web_fetch": "Membaca halaman",
+        "api_request": "Memanggil API",
+        "read_health": "Membaca data kesihatan",
+        "web_search": "Mencari di web",
+        "WebSearch": "Mencari di web",
+        "x_search": "Mencari di X",
+        "leads_people_search": "Mencari orang",
+        "leads_email_find": "Mencari e-mel",
+        "leads_email_verify": "Mengesahkan e-mel",
+        "leads_phone_find": "Mencari nombor telefon",
+        "google_serp": "Mencari di Google",
+        "google_maps_search": "Mencari di Google Maps",
+        "download": "Memuat turun",
+        "memory_write": "Menyimpan ke memori",
+        "memory_recall": "Mengingat semula memori",
+        "conversation_search": "Mencari dalam perbualan",
+        "conversation_read": "Membaca semula perbualan",
+        "brain_search": "Mencari dalam Brain",
+        "brain_read": "Membaca Brain",
+        "brain_propose": "Mencadangkan perubahan Brain",
+        "brain_write": "Menulis ke Brain",
+        "vision_analyze": "Melihat imej",
+        "image_generation": "Menjana imej",
+        "sound_generation": "Menjana bunyi",
+        "delegate_tasks": "Mewakilkan tugas",
+        "call_agent": "Memanggil coworker",
+        "team_status": "Menyemak pasukan",
+        "team_list_runs": "Membaca pelaksanaan coworker",
+        "team_get_run": "Membaca pelaksanaan coworker",
+        "ai_status": "Menyemak penyedia AI",
+        "set_own_model": "Menukar model",
+        "skill_read": "Membaca kemahiran",
+        "skill_read_file": "Membaca kemahiran",
+        "skill_create": "Mencipta kemahiran",
+        "skill_edit": "Mengedit kemahiran",
+        "skill_update": "Mengemas kini kemahiran",
+        "skill_brain_join": "Mengambil kemahiran daripada Brain",
+        "skill_share": "Berkongsi kemahiran ke Brain",
+        "mcp_search": "Mencari alat",
+        "tool_search": "Mencari alat",
+        "ToolSearch": "Mencari alat",
+        "rerun_hub_service_search": "Mencari aplikasi",
+        "rerun_hub_service_install": "Memasang aplikasi",
+        "rerun_hub_board_look": "Melihat papan",
+        "rerun_hub_board_move": "Mengalihkan pada papan",
+        "list_agents": "Melihat pasukan",
+        "create_agent": "Mencipta coworker",
+        "update_agent": "Mengemas kini coworker",
+        "update_agent_look": "Menukar rupa coworker",
+        "send_message": "Menghantar mesej kepada coworker",
+        "list_pending_cards": "Membaca peti masuk anda",
+        "answer_card": "Menjawab kad",
+        "build_team": "Membina pasukan",
+        "search_docs": "Mencari dalam dokumentasi",
+        "rerun_hub_search_docs": "Mencari dalam dokumentasi",
+        "rerun_hub_list_threads": "Meneliti perbualan",
+        "rerun_hub_email_send": "Menghantar e-mel",
+        "analyze_website": "Membaca laman web",
+        "save_company_website": "Membaca laman web syarikat",
+        "list_templates": "Melayari templat",
+        "propose_plan": "Menulis rancangan",
+        "install_template": "Memasang templat",
+        "remote_computers": "Melihat komputer yang dipautkan",
+        "remote_exec": "{program, select, none {Menjalankan arahan} other {Menjalankan {program}}} pada #{computer}",
+        "remote_screen": "{action, select, look {Melihat #{computer}} type {Menaip pada #{computer}} done {Memulangkan skrin #{computer}} other {Menggunakan skrin #{computer}}}",
+        "remote_mac_app": "Menggunakan {app, select, reminders {Peringatan} notes {Nota} messages {Mesej} mail {Mail} contacts {Kenalan} calendar {Kalendar} other {sebuah aplikasi}} pada #{computer}"
+    },
+    "paidData": {
+        "people": {
+            "search": "Mencari orang",
+            "email": {
+                "find": "Mencari e-mel",
+                "verify": "Mengesahkan e-mel"
+            },
+            "phone": {
+                "find": "Mencari nombor telefon"
+            },
+            "enrich": "Memperkaya data orang",
+            "identity": {
+                "resolve": "Mencari profil LinkedIn"
+            }
+        },
+        "companies": {
+            "search": "Mencari syarikat",
+            "enrich": "Memperkaya data syarikat",
+            "similar": "Mencari syarikat serupa",
+            "jobs": {
+                "search": "Membaca iklan jawatan"
+            },
+            "news": "Membaca berita syarikat"
+        },
+        "google": {
+            "serp": {
+                "organic": "Membaca hasil Google",
+                "maps": "Mencari di Google Maps",
+                "local": "Membaca kedudukan setempat",
+                "news": "Membaca Google News"
+            },
+            "keywords": {
+                "volume": "Menyemak volum carian",
+                "ideas": "Mencari idea kata kunci",
+                "trends": "Membaca Google Trends"
+            }
+        },
+        "web": {
+            "backlinks": {
+                "summary": "Membaca pautan balik",
+                "list": "Menyenaraikan pautan balik"
+            },
+            "anchors": {
+                "list": "Membaca teks anchor"
+            },
+            "url": {
+                "metrics": "Menyemak autoriti domain"
+            }
+        },
+        "linkedin": {
+            "user": {
+                "profile": "Membaca LinkedIn",
+                "posts": "Membaca hantaran LinkedIn"
+            },
+            "company": {
+                "profile": "Membaca LinkedIn"
+            },
+            "post": {
+                "detail": "Membaca hantaran LinkedIn",
+                "comments": "Membaca komen LinkedIn",
+                "reactions": "Membaca reaksi LinkedIn"
+            }
+        },
+        "tiktok": {
+            "user": {
+                "profile": "Membaca TikTok",
+                "videos": "Membaca video TikTok"
+            },
+            "search": {
+                "users": "Mencari di TikTok",
+                "videos": "Mencari di TikTok"
+            },
+            "video": {
+                "detail": "Membaca video TikTok",
+                "comments": "Membaca komen TikTok"
+            },
+            "comment": {
+                "replies": "Membaca komen TikTok"
+            }
+        },
+        "instagram": {
+            "user": {
+                "profile": "Membaca Instagram",
+                "posts": "Membaca hantaran Instagram",
+                "reels": "Membaca reels Instagram"
+            },
+            "search": {
+                "users": "Mencari di Instagram",
+                "reels": "Mencari di Instagram"
+            },
+            "hashtag": {
+                "posts": "Membaca hashtag Instagram"
+            },
+            "post": {
+                "detail": "Membaca hantaran Instagram",
+                "comments": "Membaca komen Instagram"
+            }
+        },
+        "x": {
+            "user": {
+                "profile": "Membaca X",
+                "posts": "Membaca hantaran X"
+            },
+            "search": {
+                "posts": "Mencari di X"
+            },
+            "post": {
+                "comments": "Membaca balasan X"
+            }
+        },
+        "youtube": {
+            "channel": {
+                "profile": "Membaca YouTube",
+                "videos": "Membaca video YouTube"
+            },
+            "search": {
+                "videos": "Mencari di YouTube"
+            },
+            "video": {
+                "detail": "Membaca video YouTube",
+                "comments": "Membaca komen YouTube"
+            }
+        },
+        "facebook": {
+            "user": {
+                "profile": "Membaca Facebook",
+                "posts": "Membaca hantaran Facebook"
+            },
+            "post": {
+                "comments": "Membaca komen Facebook"
+            }
+        },
+        "reddit": {
+            "subreddit": {
+                "posts": "Membaca Reddit"
+            },
+            "post": {
+                "detail": "Membaca Reddit"
+            }
+        },
+        "video": {
+            "generate": "Membuat video",
+            "sound": {
+                "generate": "Membuat video berbunyi"
+            }
+        },
+        "music": {
+            "generate": "Membuat muzik"
+        },
+        "image": {
+            "generate": "Membuat imej",
+            "gpt": {
+                "generate": "Membuat imej GPT"
+            }
+        }
+    },
+    "errors": {
+        "notFound": "Alat tidak ditemui"
+    }
+}

@@ -1,0 +1,487 @@
+{
+    "jobs": {
+        "bookkeeper": "Kerani akaun",
+        "executiveAssistant": "Pembantu eksekutif",
+        "contentMarketer": "Pemasar kandungan",
+        "outreach": "Jangkauan",
+        "sdr": "SDR",
+        "customerSupport": "Khidmat pelanggan",
+        "seoWriter": "Penulis SEO",
+        "cashController": "Pengawal tunai",
+        "officeManager": "Pengurus pejabat",
+        "salesRep": "Wakil jualan",
+        "socialManager": "Pengurus sosial",
+        "newsletterWriter": "Penulis surat berita"
+    },
+    "boards": {
+        "crew": {
+            "label": "Ruang kerja",
+            "invite": "Jemput rakan sepasukan"
+        }
+    },
+    "plan": {
+        "cards": {
+            "model": {
+                "title": "Bawa model anda sendiri",
+                "body": "Sambungkan langganan Claude atau ChatGPT anda, kunci API, atau kredit Rerun yang disertakan."
+            },
+            "team": {
+                "title": "Dibina untuk pasukan",
+                "body": "Jemput seluruh pasukan secara percuma, tiada yuran tambahan."
+            },
+            "runs": {
+                "title": "Jadualkan tugas dan pencetus",
+                "body": "Setiap pagi, setiap Isnin, atau bila aplikasi memanggil."
+            }
+        },
+        "machine": {
+            "connected": "Disambungkan",
+            "usage": "Sesi 23% diguna, set semula dalam 2j",
+            "subscriptions": "Langganan anda",
+            "keys": "Kunci API anda"
+        },
+        "sources": {
+            "claude": {
+                "name": "Claude Pro atau Max",
+                "hint": "Log masuk dengan akaun Claude anda"
+            },
+            "chatgpt": {
+                "name": "ChatGPT Plus atau Pro",
+                "hint": "Log masuk dengan akaun ChatGPT anda"
+            },
+            "anthropic": {
+                "name": "Anthropic",
+                "hint": "Model Claude, dibil mengikut token"
+            },
+            "openai": {
+                "name": "OpenAI",
+                "hint": "Model GPT, dibil mengikut token"
+            },
+            "google": {
+                "name": "Google",
+                "hint": "Model Gemini, dibil mengikut token"
+            },
+            "openrouter": {
+                "name": "OpenRouter",
+                "hint": "Semua model dengan satu kunci"
+            }
+        },
+        "composer": "Cari 30 CFO di firma logistik di Dubai.",
+        "members": {
+            "title": "Ahli",
+            "lead": "Jemput rakan sepasukan bekerjasama dalam ruang kerja ini.",
+            "field": "Jemput melalui e-mel",
+            "action": "Jemput",
+            "owner": "Pemilik",
+            "pending": "Belum selesai"
+        },
+        "routines": {
+            "title": "Rutin",
+            "action": "Baharu",
+            "items": {
+                "invoices": {
+                    "name": "Kejar invois tertunggak",
+                    "when": "Setiap hari bekerja, 07:00 · Europe/Paris",
+                    "badge": "lagi 34m"
+                },
+                "payment": {
+                    "name": "Tandakan bayaran gagal",
+                    "when": "Bila Stripe memanggil webhook",
+                    "badge": "mendengar"
+                },
+                "drafts": {
+                    "name": "Siarkan tiga draf hari ini",
+                    "when": "Setiap hari pukul 11:30",
+                    "badge": "11:30"
+                },
+                "welcome": {
+                    "name": "Alu-alukan pelanggan baharu",
+                    "when": "Bila CRM anda memanggil webhook",
+                    "badge": "mendengar"
+                },
+                "ranking": {
+                    "name": "Laporan ranking mingguan",
+                    "when": "Setiap Jumaat pukul 09:00",
+                    "badge": "Jum 09:00"
+                },
+                "close": {
+                    "name": "Tutup akaun bulan",
+                    "when": "Hari terakhir setiap bulan pukul 18:00",
+                    "badge": "31/10"
+                }
+            }
+        },
+        "schedule": {
+            "repeat": "Ulang",
+            "every": "Setiap hari bekerja",
+            "hook": "URL webhook",
+            "next": "Seterusnya hari ini pukul 07:00",
+            "save": "Simpan"
+        },
+        "bring": {
+            "title": "Bawa AI yang anda sudah bayar",
+            "body": "Pasangkan pelan <chatgpt>ChatGPT</chatgpt>, <claude>Claude</claude> atau <opencode>OpenCode</opencode> sedia ada, kunci API anda sendiri, atau kredit Rerun yang disertakan."
+        }
+    },
+    "steps": {
+        "label": "Cara bermula",
+        "title": "<keep><chip>Coworker</chip> pertama anda</keep> dalam beberapa minit.",
+        "line": "Tiada kod, tiada aliran untuk dilukis. Terangkan tugas, Coworker anda mula pada hari sama.",
+        "items": {
+            "connect": {
+                "title": "Sambungkan AI yang anda bayar",
+                "body": "Log masuk dengan Claude, ChatGPT atau Grok. Belum ada pelan?\n{credits, number} kredit percubaan cukup untuk bermula."
+            },
+            "hire": {
+                "title": "Terangkan tugas dalam satu ayat",
+                "body": "Chief of Staff bina Coworker, sambungkan aplikasinya dan tetapkan masa ia berjalan."
+            },
+            "run": {
+                "title": "Ia mula bekerja",
+                "body": "Ikut jadual, bila aplikasi memanggil, atau bila anda minta.\nAnda nampak setiap langkahnya."
+            }
+        },
+        "rail": {
+            "board": "Papan",
+            "hire": "Coworker baharu",
+            "inbox": "Peti masuk",
+            "brain": "Brain",
+            "providers": "Penyedia AI"
+        },
+        "connect": {
+            "label": "Penyedia AI",
+            "description": "Pelan dan kunci API yang menjalankan Coworker anda.",
+            "plans": "Langganan",
+            "keys": "Kunci API",
+            "included": "Disertakan",
+            "ready": "Sedia",
+            "connecting": "Menyambung…",
+            "sources": {
+                "keys": "Anthropic, OpenAI, Google",
+                "openSource": "Model sumber terbuka",
+                "openSourceShort": "Sumber terbuka",
+                "credits": "Kredit Rerun"
+            }
+        },
+        "hire": {
+            "label": "Chief of Staff",
+            "description": "Terangkan tugas. Ia sediakan Coworker.",
+            "ask": "Kejar semua invois belum dibayar, dan beritahu hasilnya hari Isnin.",
+            "tools": {
+                "creating": "Mencipta Coworker",
+                "create": "Cipta Coworker · {name}",
+                "addApp": "Tambah aplikasi · {app}",
+                "schedule": "Jadualkan tugas · {when}"
+            },
+            "coworker": {
+                "name": "Kerani akaun",
+                "job": "Kejar invois belum dibayar",
+                "when": "Setiap Isnin"
+            },
+            "signIn": "Log masuk",
+            "reply": "Kerani akaun sudah sedia. Log masuk ke Stripe dan Gmail, ia akan lapor setiap Isnin."
+        },
+        "board": {
+            "box": "Operasi",
+            "beats": {
+                "chased": "Isn 7:00. 3 invois dikejar",
+                "drafted": "E-mel Acme masuk. Balasan didraf",
+                "closed": "Acme dah bayar. Invois ditutup",
+                "followUp": "Susulan dihantar, seperti diminta"
+            }
+        }
+    },
+    "layer": {
+        "eyebrows": {
+            "live": "Ruang kerja anda",
+            "gains": "Ruang kerja anda",
+            "week": "Minggu biasa",
+            "anatomy": "Apa itu Coworker",
+            "jobs": "Masih dibuat manual",
+            "steps": "Cara bermula",
+            "cloud": "Apa yang diliputi"
+        },
+        "gainTitles": {
+            "tidy": {
+                "lead": "Seluruh syarikat anda,",
+                "mid": "tersusun."
+            },
+            "organized": {
+                "lead": "Seluruh syarikat anda,",
+                "mid": "tersusun.",
+                "tail": "Dan kekal begitu dengan sendirinya."
+            },
+            "never": {
+                "lead": "Tak perlu lagi",
+                "mid": "habiskan masa",
+                "tail": "menyusun perniagaan anda."
+            },
+            "once": {
+                "lead": "Kemaskan perniagaan",
+                "mid": "sekali.",
+                "tail": "Ia takkan berselerak lagi."
+            },
+            "board": {
+                "lead": "Perniagaan",
+                "mid": "yang anda nampak,",
+                "tail": "bukan folder yang perlu diselongkar."
+            },
+            "mess": {
+                "lead": "Dua puluh",
+                "mid": "Coworker.",
+                "tail": "Tiada sepah untuk dikemas selepas itu."
+            },
+            "files": {
+                "lead": "Semuanya",
+                "mid": "di tempatnya,",
+                "tail": "tanpa anda failkan apa-apa."
+            },
+            "brief": {
+                "lead": "Sediakan ruang",
+                "mid": "kerja sekali.",
+                "tail": "Tak perlu taklimat Coworker dua kali."
+            },
+            "workspace": {
+                "lead": "Satu",
+                "mid": "ruang kerja yang",
+                "tail": "kenal perniagaan anda."
+            },
+            "concretely": {
+                "lead": "Apa yang Rerun",
+                "mid": "sebenarnya",
+                "tail": "bawa kepada perniagaan anda?"
+            },
+            "needs": {
+                "lead": "Rerun",
+                "mid": "ialah semua yang",
+                "tail": "perniagaan anda perlukan."
+            }
+        },
+        "boxes": {
+            "marketing": "Pemasaran",
+            "sales": "Jualan",
+            "finance": "Kewangan",
+            "admin": "Pentadbir",
+            "support": "Sokongan"
+        },
+        "says": {
+            "posts": "Enam siaran beratur minggu ini",
+            "founders": "40 pengasas dihantar e-mel hari ini",
+            "invoices": "Mengejar 3 invois lewat",
+            "emails": "Menyusun 41 e-mel baharu",
+            "demos": "12 demo ditempah minggu ini",
+            "inbox": "Peti masuk kosong semula"
+        },
+        "live": {
+            "tablist": "Langkah ruang kerja",
+            "steps": {
+                "boxes": {
+                    "tab": "Boxes",
+                    "title": "Susun kerja anda dalam Boxes",
+                    "body": "Pemasaran, Jualan, Kewangan, Admin. Satu Box bagi setiap jabatan, pelanggan atau projek."
+                },
+                "coworkers": {
+                    "tab": "Coworker",
+                    "title": "Ambil Coworker yang anda perlukan",
+                    "body": "Jangkauan, akaun, sokongan: setiap satu masuk ke Box sendiri dengan memori dan aplikasi sendiri."
+                },
+                "brain": {
+                    "tab": "Otak syarikat",
+                    "title": "Satu otak untuk syarikat",
+                    "body": "Tawaran, pasaran, nada anda. Ditulis sekali, dan setiap Coworker membacanya sebelum setiap pelaksanaan."
+                },
+                "workspaces": {
+                    "tab": "Ruang kerja",
+                    "title": "Urus beberapa ruang kerja serentak",
+                    "body": "Pelanggan, jenama, kerja sampingan. Setiap satu ada Coworker dan mesin sendiri."
+                }
+            },
+            "brain": "Otak syarikat",
+            "workspaces": {
+                "company": "Syarikat anda",
+                "studio": "Syarikat kedua anda",
+                "spare": "Projek sampingan anda"
+            },
+            "plan": "{coworkers, plural, other {# coworker}} · {seats, plural, other {# tempat duduk}}",
+            "menu": {
+                "settings": "Tetapan",
+                "invite": "Jemput",
+                "brain": "Brain",
+                "aiProviders": "Penyedia AI",
+                "apiKeys": "Kunci API & MCP",
+                "pro": "PRO",
+                "billing": "Pengebilan",
+                "newWorkspace": "Ruang kerja baharu"
+            }
+        },
+        "workspaces": {
+            "new": "Ruang kerja baharu",
+            "newHint": "Coworker sendiri, mesin sendiri, ahli sendiri"
+        }
+    },
+    "testimonials": {
+        "title": "<line>Mereka sayang <keep><chip>Coworker</chip> mereka.</keep></line> <tail>Jumpa yang anda.</tail>",
+        "line": "Sertai {count, number}+ pengguna.",
+        "rated": "Dinilai {rating} daripada 5",
+        "reviews": "{count, plural, other {# ulasan}}",
+        "readOn": "Baca ulasan di {site}",
+        "role": "{role} di {company}",
+        "more": "Lihat lagi ulasan",
+        "founders": {
+            "title": "Bercakap dengan dua orang pembina Rerun.",
+            "line": "Kami berdua, Clément dan Théo, membina Rerun sendiri. Tulis kepada kami, atau tanya di Discord.",
+            "email": "E-mel pengasas",
+            "discord": "Sertai Discord",
+            "role": "Pengasas bersama"
+        }
+    },
+    "faq": {
+        "title": "Soalan sebelum percubaan.",
+        "line": "Soalan lazim sebelum ambil Coworker pertama.",
+        "categories": {
+            "start": "Sebelum mula",
+            "first": "Langkah pertama",
+            "runs": "Cara ia berjalan",
+            "plans": "Pelan & pasukan"
+        },
+        "items": {
+            "subscription": {
+                "question": "Boleh saya guna AI yang saya sudah bayar?",
+                "answer": "Boleh. Log masuk dengan pelan Claude, ChatGPT, Grok, Kimi atau Microsoft 365 Copilot, atau tambah kunci API, OpenRouter, OpenCode atau model sumber terbuka. Pelaksanaan itu tidak menyentuh kredit Rerun. Tiada apa hendak disambung? Setiap pelan ada kredit, jadi Coworker anda mula dari hari pertama."
+            },
+            "usage": {
+                "question": "Adakah ia akan habiskan kredit atau had Claude saya?",
+                "answer": "Bergantung pada tugas: tugas panjang guna jauh lebih banyak daripada tugas pendek. Untuk jimat, mula dengan satu tugas kecil berjadual, beri tugas mudah model lebih ringan, dan tambah sandaran supaya Coworker beralih ke akaun lain bila satu capai had. Kredit Rerun hanya diguna jika anda hidupkannya."
+            },
+            "trial": {
+                "question": "Bagaimana percubaan percuma berfungsi?",
+                "answer": "{trialDays} hari dengan {free}, bermula dengan {trialCredits} kredit Rerun. Di web kami minta kad tanpa caj hari ini. Kami e-mel sehari sebelum tamat: klik Batalkan percubaan dalam Pengebilan sebelum hari ke-{trialDays} dan anda tak bayar apa-apa, Coworker anda terus berjalan hingga percubaan tamat."
+            },
+            "tools": {
+                "question": "Alat apa yang Coworker saya boleh guna?",
+                "answer": "Stripe, HubSpot, Notion, Linear, Google Drive dan {connectors}+ lagi, serta mana-mana pelayan MCP. Log masuk sekali dan pilih Coworker yang guna setiap aplikasi. Alat tanpa penyambung? Ia buka dalam pelayar komputer ruang kerja anda, macam anda sendiri."
+            },
+            "whiteLabel": {
+                "question": "Saya ada agensi. Boleh jual Rerun atas jenama saya?",
+                "answer": "Boleh. Dengan white label, Rerun berjalan atas nama, logo dan domain anda, satu ruang kerja bagi setiap pelanggan. Mulakan percubaan percuma di halaman white label: {trialDays} hari dengan {clientTrial, plural, other {# ruang kerja pelanggan}}, tiada caj sebelum tamat. Selepas itu, daripada {clientMin} ruang kerja pelanggan pada {clientFrom} sebulan setiap satu, turun hingga {clientFloor} apabila anda berkembang.",
+                "link": "halaman white label"
+            },
+            "safe": {
+                "question": "Adakah data saya selamat?",
+                "answer": "Ruang kerja anda berjalan pada komputer awan sendiri, terpisah daripada pelanggan lain. Kami tidak melatih model dengan kandungan anda, dan penyedia yang kami capai melalui akaun kami juga ditetapkan tidak berbuat begitu. Jika anda guna pelan atau kunci sendiri, terma penyedia itu terpakai."
+            },
+            "flows": {
+                "question": "Apa bezanya dengan Zapier, Make atau n8n?",
+                "answer": "Alat itu ikut aliran tetap, langkah demi langkah, dan rosak bila halaman atau e-mel berubah. Coworker bekerja ikut matlamat: ia menyesuaikan diri dan tunjukkan setiap langkahnya."
+            },
+            "better": {
+                "question": "Kenapa Coworker lebih baik daripada Claude atau ChatGPT untuk tugas sama?",
+                "answer": "Kerana chatbot berhenti pada jawapan. Ia tulis e-mel, tetapi anda masih perlu buka tab, salin teks, log masuk portal lama dan hantar. Coworker ada aplikasi anda dan komputer awan ruang kerja, jadi ia buat semua langkah itu sendiri, dan mula sendiri pada pukul 7 pagi tanpa anda buka apa-apa."
+            },
+            "start": {
+                "question": "Tak tahu nak serahkan apa dulu. Mula dari mana?",
+                "answer": "Ambil kerja yang anda ulang setiap minggu dan paling malas buat: kejar invois, susun peti masuk, laporan hari Isnin. Atau pasang Coworker sedia guna daripada pustaka, dibina untuk agensi, e-dagang, SaaS, jualan atau pengambilan, dan ubah ikut cara kerja anda."
+            },
+            "code": {
+                "question": "Perlu tahu buat kod?",
+                "answer": "Tidak. Terangkan tugas dengan bahasa biasa, atau pasang Coworker sedia guna. Ia tulis kemahirannya sendiri dan sambung aplikasi yang perlu."
+            },
+            "api": {
+                "question": "Boleh saya kawal Rerun dari Claude, ChatGPT atau kod saya?",
+                "answer": "Boleh. Tambah Rerun sebagai penyambung tersuai dalam Claude, Claude Code, Codex, Cursor atau ChatGPT (pelan Business, Enterprise dan Edu), atau panggil dari kod anda dengan kunci API, semasa percubaan pun boleh. Coworker juga boleh ada URL webhook sendiri, supaya aplikasi lain memulakan pelaksanaannya."
+            },
+            "experts": {
+                "question": "Boleh orang lain sediakan Coworker untuk saya?",
+                "answer": "Boleh. Kami ada pakar Rerun, iaitu agensi dan pekerja bebas yang membina dan menjalankan Coworker untuk pelanggan, dan anda boleh layari lalu upah mereka. Kami berdua yang membina Rerun juga menjawab di Discord, percuma.",
+                "link": "pakar"
+            },
+            "together": {
+                "question": "Boleh Coworker bekerjasama?",
+                "answer": "Boleh. Mereka serah kerja sesama sendiri: seorang cari prospek, seorang hubungi mereka, seorang lagi failkan hasil. Minta sekali, rantaian itu berjalan tanpa anda di tengah."
+            },
+            "howLong": {
+                "question": "Berapa lama sebelum Coworker pertama mula bekerja?",
+                "answer": "Beberapa minit. Sambungkan AI anda, terangkan tugas dalam satu ayat atau pilih Coworker sedia guna, sambung satu dua alat, dan tetapkan bila ia jalan. Selebihnya ia uruskan."
+            },
+            "laptop": {
+                "question": "Adakah ia terus berjalan bila laptop saya ditutup?",
+                "answer": "Ya. Coworker anda berjalan pada komputer awan ruang kerja anda, yang tidak pernah tidur. Tutup laptop, pergi tidur: pelaksanaan 7 pagi tetap berlaku, dan hasilnya menunggu bila anda kembali."
+            },
+            "computer": {
+                "question": "Boleh Coworker guna komputer saya sendiri?",
+                "answer": "Boleh, jika anda pautkan. Pasang aplikasi desktop, log masuk, dan Coworker boleh jalankan arahan di situ selagi aplikasi terbuka, setiap program baharu menunggu anda tekan Benarkan. Berguna untuk suntingan video, model tempatan atau GPU. Bila komputer itu mati, mereka terus bekerja di awan."
+            },
+            "where": {
+                "question": "Di mana sebenarnya Coworker saya berjalan?",
+                "answer": "Pada komputer awan ruang kerja anda sendiri, di Eropah (Jerman, Finland, Perancis atau Poland) atau Amerika Utara (Kanada atau AS). Coworker anda berkongsinya, ia terpisah daripada pelanggan lain, dan fail, memori serta pangkalan data mereka kekal di situ."
+            },
+            "unwanted": {
+                "question": "Bagaimana kalau Coworker buat silap atau tersekat?",
+                "answer": "Secara lalai ia tanya sebelum hal penting, seperti berbelanja atau e-mel pelanggan, dan anda boleh matikannya bagi setiap Coworker. Kegagalan, soalan atau kelulusan sampai kepada anda sebagai pemberitahuan, atau e-mel jika dihidupkan. Ia menunggu, sesiapa dalam pasukan boleh jawab, dan ia sambung dari tempat ia berhenti."
+            },
+            "phone": {
+                "question": "Boleh guna Rerun di telefon?",
+                "answer": "Boleh. Rerun ada aplikasi sendiri di App Store dan Google Play: papan, perbualan dan kelulusan, dibina untuk skrin kecil. Bila Coworker perlukan persetujuan anda, luluskan terus dari pemberitahuan."
+            },
+            "watch": {
+                "question": "Boleh saya tonton mereka bekerja dan ambil alih?",
+                "answer": "Boleh. Semua Coworker berada di satu papan yang dikemas kini secara langsung, dengan sejarah penuh setiap pelaksanaan. Buka skrinnya untuk ambil tetikus, log masuk sendiri atau betulkan medan, kemudian serahkan semula: ia sambung dari halaman itu."
+            },
+            "memory": {
+                "question": "Adakah Coworker ingat perniagaan saya?",
+                "answer": "Ya, itulah nilai utamanya. Ia simpan fail, nota dan apa yang dipelajari tentang tawaran, pasaran dan pelanggan anda, jadi ia tahu Acme bayar dalam 60 hari tanpa anda ulang. Hari Isnin, chatbot bermula dari kosong; Coworker anda buka fail yang sudah diisinya berminggu-minggu."
+            },
+            "billing": {
+                "question": "Bagaimana pengebilan? Bayar ikut orang?",
+                "answer": "Tak pernah ikut orang. {price} sebulan untuk satu ruang kerja: Coworker tanpa had, komputer awan sendiri dan seramai mana rakan sepasukan. Ada perniagaan lain? Buka ruang kerja kedua dengan pelan sendiri, log masuk sama. Batal bila-bila masa dalam Pengebilan; bulan yang sudah dibayar tidak dikembalikan."
+            },
+            "team": {
+                "question": "Boleh seluruh pasukan saya guna?",
+                "answer": "Boleh, seramai mana rakan sepasukan tanpa kos tambahan. Semua berkongsi satu papan, sesiapa boleh menjawab Coworker yang menunggu, dan memori serta kemahirannya kekal dalam ruang kerja bila orang keluar."
+            },
+            "models": {
+                "question": "Model AI apa yang boleh saya guna?",
+                "answer": "Claude, ChatGPT, Grok dan banyak lagi, dan anda pilih bagi setiap Coworker: model pantas dan murah untuk susun peti masuk, yang paling kuat untuk tugas yang mesti tepat."
+            },
+            "data": {
+                "question": "Berapa kos e-mel, nombor telefon dan data lain?",
+                "answer": "Ditolak daripada kredit Rerun anda, dan e-mel atau nombor telefon hanya dicaj jika ditemui. Sebelum carian, Coworker tunjukkan kosnya dan tunggu persetujuan anda, kecuali anda tetapkan sentiasa benarkan. Tiada penyedia data perlu dilanggan."
+            },
+            "social": {
+                "question": "Adakah LinkedIn dan WhatsApp disertakan?",
+                "answer": "Ia tambahan berbayar, {addOn} sebulan setiap satu. Pengayaan prospek juga boleh guna akaun Apollo, Clay atau Prospeo anda sendiri."
+            },
+            "selfHost": {
+                "question": "Boleh saya hos Rerun sendiri?",
+                "answer": "Boleh. Rerun sumber terbuka di bawah AGPL-3.0, dan berjalan pada komputer atau pelayan anda sendiri dengan Docker."
+            },
+            "shutdown": {
+                "question": "Bagaimana kalau Rerun ditutup?",
+                "answer": "Rerun sumber terbuka di bawah AGPL-3.0. Kodnya terbuka di GitHub dan sesiapa boleh jalankannya di pelayan sendiri dengan Docker, jadi perisian ini tidak bergantung pada kelangsungan perniagaan kami."
+            }
+        },
+        "team": {
+            "role": "Pengasas bersama",
+            "title": "Masih ada soalan? <fade>Tanya pengasas.</fade>",
+            "sub": "Kami berdua membina Rerun sendiri. E-mel kami, atau datang tanya di Discord.",
+            "email": "E-mel pengasas",
+            "discord": "Sertai Discord"
+        }
+    },
+    "foreman": {
+        "voice": {
+            "listening": "Sedang mendengar, lepaskan Space untuk hantar",
+            "transcribing": "Mentranskripsi...",
+            "thinking": "Berfikir...",
+            "running": "Menjalankan Message Coworker",
+            "space": "Space",
+            "prompts": {
+                "lastNight": "Apa yang dijalankan malam tadi?",
+                "failed": "Kenapa pelaksanaan itu gagal?",
+                "build": "Bina Coworker baharu untuk saya"
+            },
+            "reply": "Baik! 🙌 Saya dah minta Wakil Jualan anda cari prospek baharu minggu ini. Ada dalam peti masuk sebelum tengah hari.",
+            "open": "Buka perbualan"
+        }
+    }
+}

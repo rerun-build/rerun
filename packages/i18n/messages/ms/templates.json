@@ -1,0 +1,316 @@
+{
+    "installFeedback": {
+        "noLongerAvailable": "\"{title}\" tidak lagi tersedia",
+        "alreadyOnBoard": "\"{title}\" sudah ada pada papan anda",
+        "alreadyOnBoardHint": "Coworkernya dibuka di tempat anda tinggalkan.",
+        "notImported": "{name} tidak dapat diimport.",
+        "inactiveCount": "{count, plural, other {# daripadanya tidak aktif: pelan anda tiada slot coworker kosong.}}",
+        "landed": "{count, plural, other {# coworker daripada \"{title}\" tiba pada papan anda}}",
+        "openOne": "Buka satu dan mulakan pemasangannya: ia menyambungkan yang diperlukan bersama anda.",
+        "landedInactive": "Ia tiba dalam keadaan tidak aktif: pelan anda tiada slot coworker kosong.",
+        "agentLanded": "\"{name}\" tiba pada papan anda",
+        "teamLanded": "{count, plural, other {# coworker tiba pada papan anda}}",
+        "openIt": "Bukanya dan mulakan pemasangannya: ia menyambungkan yang diperlukan bersama anda.",
+        "webhooksMoved": "{count, plural, other {# webhook mendapat URL baharu: halakan perkhidmatan anda ke alamat salinan itu sendiri.}}",
+        "schedulesDoubled": "{count, plural, =1 {# jadual turut berjalan pada salinan. Matikan jika kerja itu tidak patut berlaku dua kali.} other {# jadual turut berjalan pada salinan. Matikan jika kerja itu tidak patut berlaku dua kali.}}",
+        "copyReady": "Ia membawa semua yang ada pada asal dan sedia dijalankan.",
+        "prepareBoxFailed": "Tidak dapat menyediakan Box anda",
+        "settingUp": "Menyediakan \"{title}\"",
+        "settingUpHint": "Coworker anda akan muncul pada papan sebentar lagi.",
+        "setUpFailed": "Tidak dapat menyediakan \"{title}\""
+    },
+    "connectors": {
+        "none": "Tak perlu aplikasi",
+        "label": "Aplikasi: {names}"
+    },
+    "creator": {
+        "rerunTeam": "Pasukan {brand}"
+    },
+    "about": {
+        "showMore": "Tunjuk lagi",
+        "showLess": "Tunjuk kurang"
+    },
+    "agentCard": {
+        "comesWith": "Disertakan",
+        "apps": "Aplikasi",
+        "skills": "Kemahiran",
+        "schedules": "Tugas berjadual",
+        "webhooks": "Webhook",
+        "more": "+{count} lagi"
+    },
+    "detail": {
+        "coworkers": "Coworker",
+        "useCases": "Kes penggunaan",
+        "alsoDoes": "{coworker} juga melakukan",
+        "apps": "Aplikasi",
+        "setupTime": "Masa persediaan",
+        "minutes": "{minutes} min",
+        "category": "Kategori",
+        "about": "Perihal",
+        "whatYouNeed": "Apa yang anda perlukan",
+        "carousel": "coworker dalam templat ini",
+        "securityTitle": "Keselamatan",
+        "securityBody": "Bukti kelayakan dan data peribadi telah dibuang daripada templat ini. Aplikasi tiba tanpa sambungan, anda membenarkannya selepas import."
+    },
+    "library": {
+        "title": "Pustaka templat",
+        "templates": "Templat",
+        "hideDetails": "Sembunyikan butiran",
+        "newCoworker": "Coworker baharu",
+        "createCoworker": "Cipta coworker baharu",
+        "filters": {
+            "app": "Aplikasi",
+            "status": "Status"
+        },
+        "search": {
+            "placeholder": "Cari templat",
+            "describe": "Terangkan kerja yang anda perlukan",
+            "clear": "Kosongkan carian"
+        },
+        "mode": {
+            "coworkers": "Coworker",
+            "use-cases": "Kes penggunaan"
+        },
+        "nav": {
+            "discover": "Terokai",
+            "all": "Semua"
+        },
+        "heading": {
+            "coworkers": "{count, plural, other {# coworker}}",
+            "useCases": "{count, plural, other {# kes penggunaan}}",
+            "results": "Hasil untuk “{query}”",
+            "discoverEmpty": "Templat yang anda cipta akan tiba di sini.",
+            "discover": "Coworker sedia guna, dibina oleh orang yang menjalankannya."
+        },
+        "discover": {
+            "seeAll": "Lihat semua",
+            "forYou": "Untuk anda",
+            "forYouSubtitle": "Dipadankan dengan industri anda dan aplikasi yang anda gunakan.",
+            "featured": "Pilihan",
+            "featuredSubtitle": "Persediaan terpilih yang patut dilihat dahulu.",
+            "justAdded": "Baru ditambah",
+            "justAddedSubtitle": "Templat terbaharu yang diterbitkan di {brand}."
+        },
+        "empty": {
+            "filtered": "Tiada templat sepadan dengan penapis ini",
+            "none": "Belum ada templat di sini",
+            "selfHosted": "Ambil coworker, kemudian simpan sebagai templat.",
+            "cloud": "Bina sendiri, atau jual coworker di bawah jenama anda.",
+            "become": "Jadi pakar Rerun"
+        }
+    },
+    "scratch": {
+        "title": "Mulakan dari kosong",
+        "description": "Tanpa templat. Namakan coworker anda dan letakkan pada grid."
+    },
+    "section": {
+        "back": "Kembali ke semua templat",
+        "filterBy": "Tapis mengikut {title}"
+    },
+    "authoring": {
+        "prefill": "Praisi ajaib",
+        "altText": "Tulis teks alternatif",
+        "content": {
+            "title": "Kandungan",
+            "tagline": "Slogan",
+            "taglineHelp": "{count}/{limit}, satu ayat.",
+            "taglinePlaceholder": "Mencari prospek, menulis hubungan pertama dan membuat susulan sehingga mereka membalas.",
+            "longDescription": "Penerangan panjang",
+            "longDescriptionPlaceholder": "Apa yang dilakukan templat ini, untuk siapa, dan apa yang diperlukan untuk berjalan."
+        },
+        "faq": {
+            "title": "Soalan lazim",
+            "hint": "Dipaparkan pada halaman awam dan dihantar kepada enjin carian sebagai data berstruktur FAQ.",
+            "empty": "Belum ada soalan. Praisi, atau tambah sendiri.",
+            "question": "Soalan",
+            "questionPlaceholder": "Akaun mana yang perlu saya sambungkan?",
+            "answer": "Jawapan",
+            "answerPlaceholder": "Dua atau tiga ayat yang menjawabnya dengan sendiri.",
+            "remove": "Alih keluar soalan ini",
+            "add": "Tambah soalan"
+        },
+        "media": {
+            "title": "Media",
+            "videoUrl": "URL video",
+            "videoPlaceholder": "https://youtube.com/watch?v=… atau pautan Loom",
+            "ogImage": "Gantian imej OG",
+            "ogImagePlaceholder": "Biarkan kosong untuk menjananya",
+            "ogImageHelp": "Tetapkan ini hanya untuk kad sosial tersuai.",
+            "gallery": "Galeri",
+            "galleryHelp": "Pilihan: kad memaparkan papan coworker. Imej ini menghiasi halaman butiran, yang pertama di hadapan dan imej janaan diletakkan di situ. Simpan untuk mengekalkannya. Teks alternatif disyorkan: imej ini dipaparkan pada halaman yang diindeks.",
+            "altCover": "Teks alternatif (muka depan)",
+            "alt": "Teks alternatif",
+            "cover": "Muka depan",
+            "remove": "Alih keluar",
+            "dropOverlay": "Lepaskan imej",
+            "uploading": "Memuat naik…",
+            "drop": "Lepaskan imej di sini atau klik untuk memilih"
+        },
+        "meta": {
+            "title": "Metadata",
+            "titleLabel": "Tajuk",
+            "titlePlaceholder": "SDR keluar",
+            "slug": "Slug",
+            "category": "Kategori",
+            "setupTime": "Masa persediaan (minit)",
+            "setupTimeHelp": "Dipaparkan pada halaman awam. Jujur tentang persediaan aplikasi.",
+            "tags": "Tag",
+            "tagsPlaceholder": "jangkauan, jualan, automasi",
+            "tagsHelp": "Dipisahkan dengan koma. Digunakan untuk menapis di halaman awam.",
+            "metaTitle": "Tajuk meta",
+            "metaTitlePlaceholder": "{title}, templat coworker AI",
+            "metaTitleDefault": "Lalainya ialah tajuk",
+            "metaDescription": "Penerangan meta",
+            "metaDescriptionHelp": "{count}/{limit}, antara {min} dan {limit} aksara untuk diterbitkan.",
+            "metaDescriptionPlaceholder": "Satu atau dua ayat untuk hasil carian."
+        }
+    },
+    "capture": {
+        "failedRequest": "Permintaan tidak berjaya. Semak sambungan anda dan cuba lagi.",
+        "steps": {
+            "select": {
+                "title": "Tangkap coworker",
+                "description": "Pilih coworker yang foldernya akan menjadi templat ini."
+            },
+            "review": {
+                "title": "Semakan keselamatan",
+                "description": "Semak apa yang dibawa setiap coworker, kemudian sahkan sebelum menangkap."
+            },
+            "done": {
+                "title": "Ditangkap",
+                "description": "Arkib sudah disimpan dan templat kini menerangkan coworker ini."
+            }
+        },
+        "stages": {
+            "title": {
+                "title": "Namakan templat anda",
+                "description": "Draf disimpan sebaik sahaja anda mengesahkan.",
+                "points": {
+                    "private": "Peribadi sehingga diterbitkan",
+                    "signed": "Ditandatangani dengan nama anda"
+                }
+            },
+            "select": {
+                "title": "Pilih coworker anda",
+                "description": "Folder coworker dirakam seperti keadaannya sekarang.",
+                "points": {
+                    "snapshot": "Petikan, bukan pautan",
+                    "edits": "Suntingan kemudian kekal di pihak anda"
+                }
+            },
+            "review": {
+                "title": "Semakan keselamatan",
+                "description": "Rahsia dibuang sebelum apa-apa keluar daripada Box.",
+                "points": {
+                    "env": "Nilai env dikosongkan",
+                    "apps": "Set semula",
+                    "scan": "Imbasan rahsia pada fail dan laluan",
+                    "memories": "Memori ditinggalkan"
+                }
+            },
+            "done": {
+                "title": "Tangkapan",
+                "description": "Arkib disimpan secara peribadi dan menerangkan templat.",
+                "points": {
+                    "stored": "Disimpan di luar capaian",
+                    "warnings": "Amaran, bukan kejutan"
+                }
+            }
+        },
+        "select": {
+            "emptyTitle": "Tiada coworker untuk ditangkap",
+            "emptyDescription": "Cipta coworker dalam Box dahulu, kemudian kembali ke sini.",
+            "box": "Box",
+            "boxPlaceholder": "Pilih Box yang mengandungi coworker",
+            "boxFallback": "Box",
+            "coworkers": "Coworker",
+            "coworkersIn": "Coworker dalam {box}",
+            "search": "Cari mengikut nama atau pemegang",
+            "selected": "{selected} daripada {total} dipilih",
+            "clear": "Kosongkan",
+            "selectAll": "Pilih semua",
+            "noMatch": "Tiada coworker sepadan dengan carian ini."
+        },
+        "review": {
+            "reviewed": "{approved} daripada {total, plural, other {# coworker}} disemak",
+            "files": "{kept} daripada {total} fail, {size}",
+            "tools": "Alat",
+            "apps": "Aplikasi",
+            "skills": "Kemahiran",
+            "schedules": "Jadual",
+            "oneShot": "Sekali sahaja",
+            "webhooks": "Webhook",
+            "memories": "Memori",
+            "memoriesNote": "{count} direkodkan, dikecualikan daripada arkib secara lalai",
+            "removed": "Dibuang semasa keluar",
+            "toProvide": "Perlu diberikan semula pada salinan",
+            "envKeys": "Kunci env",
+            "flagged": "Fail ditandai",
+            "flaggedKept": "{kept} daripada {total} fail yang kelihatan membawa bukti kelayakan masih disertakan. Ia akan dibawa dalam arkib.",
+            "flaggedOut": "{count, plural, other {# fail}} kelihatan membawa bukti kelayakan. Ia kekal di luar arkib.",
+            "install": "Pasang",
+            "chiefOfStaff": "Chief of Staff",
+            "filesGroup": "Fail",
+            "hideFolder": "Sembunyikan folder",
+            "showFolder": "Tunjukkan folder",
+            "kept": "{kept} daripada {total} disimpan",
+            "confirm": "Saya sudah menyemak apa yang dibawa coworker ini",
+            "answerFirst": "Jawab soalan pemasangan di atas dahulu.",
+            "writeFirst": "Tulis arahan pemasangan di atas dahulu.",
+            "flaggedTravel": "{count} fail ditandai akan dibawa dalam arkib.",
+            "nothingSecret": "Tiada rahsia dalam senarai ini yang tidak patut disertakan.",
+            "more": "+{count} lagi"
+        },
+        "tree": {
+            "collapse": "Kuncupkan",
+            "expand": "Kembangkan",
+            "flagged": "{count} ditandai"
+        },
+        "done": "{count, plural, other {# coworker}} ditangkap. Kemahiran, jadual dan aplikasi mereka kini menerangkan templat ini.",
+        "panel": {
+            "inspect": "Periksa {count, plural, =0 {coworker} other {# coworker}}",
+            "reviewEach": "Semak setiap ejen untuk menghidupkan tangkapan ({approved}/{total})",
+            "back": "Kembali",
+            "capture": "Tangkap"
+        },
+        "dialog": {
+            "cancel": "Batal",
+            "done": "Selesai"
+        }
+    },
+    "categories": {
+        "agencies": "Agensi",
+        "ecommerce": "E-dagang",
+        "saas": "SaaS",
+        "sales": "Jualan",
+        "recruiting": "Pengambilan pekerja",
+        "real-estate": "Hartanah",
+        "legal": "Undang-undang & pematuhan",
+        "creators": "Pencipta",
+        "productivity": "Produktiviti",
+        "other": "Lain-lain"
+    },
+    "status": {
+        "draft": "Draf",
+        "in_review": "Dalam semakan",
+        "published": "Diterbitkan",
+        "unlisted": "Tidak tersenarai",
+        "archived": "Diarkibkan"
+    },
+    "cta": {
+        "place": "{count, plural, other {Letakkan # coworker}}",
+        "placeCaption": "{count, plural, =1 {Seretnya ke papan anda, sedia dijalankan.} other {Seretnya ke papan anda, sedia dijalankan.}}",
+        "trialInstall": "Mulakan percubaan percuma & pasang",
+        "planInstall": "Langgan {plan}/bln & pasang",
+        "useTemplate": "Guna templat ini",
+        "nothingCaptured": "Belum ada coworker ditangkap ke dalam templat ini.",
+        "open": "Buka {name}",
+        "alreadyOnBoard": "Sudah ada pada papan anda.",
+        "installAgain": "Pasang lagi"
+    },
+    "activate": {
+        "routines": "Hidupkan rutin",
+        "webhooks": "Hidupkan webhook"
+    },
+    "boardAlt": "Papan coworker {title}"
+}

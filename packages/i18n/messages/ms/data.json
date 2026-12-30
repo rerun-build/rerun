@@ -1,0 +1,129 @@
+{
+    "browser": {
+        "tableNotFound": "Jadual tidak ditemui",
+        "deleteRowsFailed": "Gagal memadam baris",
+        "saveRowFailed": "Tidak dapat menyimpan baris ini",
+        "deleteTableFailed": "Gagal memadam jadual",
+        "purgeTableFailed": "Gagal mengosongkan jadual",
+        "addViewFailed": "Tidak dapat menambah paparan ini",
+        "deleteViewFailed": "Tidak dapat memadam paparan ini",
+        "saveWidthFailed": "Tidak dapat menyimpan lebar lajur ini",
+        "unavailable": "Pangkalan data tidak tersedia",
+        "tryAgain": "Cuba lagi",
+        "rowCount": "{count, plural, other {{total} baris}}",
+        "rowCountFound": "{count, plural, other {{total} baris ditemui}}",
+        "noRows": "Tiada baris",
+        "noSearchMatch": "Tiada baris sepadan dengan carian ini.",
+        "tableEmpty": "Jadual ini kosong."
+    },
+    "pagination": {
+        "count": "Kiraan <value>{count}</value>",
+        "rowsPerPage": "Baris setiap halaman",
+        "perPage": "{size} setiap halaman",
+        "range": "{range} daripada {total}",
+        "firstPage": "Halaman pertama",
+        "previousPage": "Halaman sebelumnya",
+        "nextPage": "Halaman seterusnya",
+        "lastPage": "Halaman terakhir"
+    },
+    "toolbar": {
+        "selected": "{count, plural, other {# dipilih}}",
+        "deleteRowTitle": "Padam baris ini?",
+        "deleteRowsTitle": "Padam {count} baris?",
+        "deleteRowDescription": "Baris ini dipadam daripada jadual untuk selamanya. Ini tidak boleh dibuat asal.",
+        "deleteRowsDescription": "Baris ini dipadam daripada jadual untuk selamanya. Ini tidak boleh dibuat asal.",
+        "delete": "Padam",
+        "clearSelection": "Kosongkan pilihan",
+        "search": "Cari",
+        "searchRows": "Cari baris",
+        "clearSearch": "Kosongkan carian",
+        "tableActions": "Tindakan jadual",
+        "export": "Eksport",
+        "purgeTable": "Kosongkan jadual",
+        "deleteTable": "Padam jadual"
+    },
+    "viewBar": {
+        "allRows": "Semua baris",
+        "viewOptions": "Pilihan untuk {name}",
+        "editView": "Edit paparan",
+        "deleteView": "Padam paparan",
+        "addView": "Tambah paparan",
+        "addNewView": "Tambah paparan baharu",
+        "expand": "Kembangkan",
+        "deleteViewTitle": "Padam paparan \"{name}\"?",
+        "deleteViewDescription": "Hanya paparan yang hilang. Baris jadual tidak disentuh."
+    },
+    "layouts": {
+        "table": "Jadual",
+        "list": "Senarai",
+        "gallery": "Galeri",
+        "board": "Papan"
+    },
+    "table": {
+        "selectAllRows": "Pilih semua baris pada halaman ini",
+        "selectRow": "Pilih baris",
+        "sources": "Sumber",
+        "resizeColumn": "Ubah saiz {column}",
+        "openRow": "Buka baris ini"
+    },
+    "cell": {
+        "yes": "Ya",
+        "no": "Tidak"
+    },
+    "board": {
+        "moveFailed": "Tidak dapat mengalihkan baris ini",
+        "unavailable": "Papan tidak tersedia",
+        "showMore": "Tunjukkan {count} lagi"
+    },
+    "sources": {
+        "verdicts": {
+            "verified": {
+                "label": "Disahkan",
+                "detail": "Peti mel wujud"
+            },
+            "unconfirmed": {
+                "label": "Belum disahkan",
+                "detail": "Peti mel belum disahkan"
+            },
+            "invalid": {
+                "label": "Tidak sah",
+                "detail": "Peti mel tidak wujud"
+            }
+        },
+        "openSource": "Buka sumber",
+        "verified": "Disahkan",
+        "row": "Baris",
+        "cellLabel": "Sumber: {names}"
+    },
+    "shared": {
+        "emptyTitle": "Belum ada jadual kongsi",
+        "emptyDescription": "Setiap coworker dalam ruang kerja membaca dan menulis pangkalan data ini. Apabila mereka perlukan rekod bersama (katalog, giliran, senarai yang dikerjakan beberapa coworker), mereka mencipta jadual di sini yang boleh anda semak bila-bila masa.",
+        "unreachable": "Tidak dapat mencapai mesin ruang kerja ini."
+    },
+    "attachments": {
+        "title": "Fail",
+        "privacy": "Hanya ahli ruang kerja ini melihat fail ini",
+        "summary": "{verified} daripada {total} disahkan · ahli sahaja",
+        "request": "Minta fail",
+        "requestPlaceholder": "Namakan fail yang diminta",
+        "add": "Tambah",
+        "upload": "Muat naik",
+        "drop": "Lepaskan rakaman skrin, foto atau PDF",
+        "browse": "Semak imbas",
+        "dropOverlay": "Lepas untuk lampirkan di sini",
+        "unsupported": "Hanya rakaman skrin, foto dan PDF boleh dilampirkan pada baris.",
+        "uploadFailed": "Tidak dapat memuat naik fail ini.",
+        "waiting": "Menunggu fail",
+        "uploading": "Memuat naik · {percent}%",
+        "fileMeta": "{size} · {name}",
+        "download": "Muat turun",
+        "remove": "Alih keluar",
+        "more": "Tindakan lain",
+        "status": {
+            "requested": "Diminta",
+            "received": "Diterima",
+            "verified": "Disahkan",
+            "change": "Tukar status"
+        }
+    }
+}

@@ -1,0 +1,368 @@
+{
+    "title": "Coworker",
+    "loadFailed": "Kami tidak dapat memuatkan coworker anda.",
+    "retry": "Cuba lagi",
+    "empty": "Belum ada coworker.",
+    "loadingCoworkers": "Memuatkan coworker",
+    "newCoworker": "Coworker baharu",
+    "add": "Tambah",
+    "untitledBox": "Box tanpa nama",
+    "teammate": "Rakan pasukan",
+    "conversations": {
+        "empty": "Belum ada perbualan.",
+        "general": "Umum",
+        "loadFailed": "Kami tidak dapat memuatkan perbualan anda.",
+        "retry": "Cuba lagi"
+    },
+    "pinned": {
+        "dragToReorder": "Seret untuk susun semula",
+        "done": "Selesai",
+        "unpin": "Nyahsemat",
+        "details": "Butiran coworker",
+        "edit": "Edit semat",
+        "unreadLabel": "{name}, belum dibaca",
+        "waitingLabel": "{name}, menunggu anda",
+        "mute": "Senyapkan {name}",
+        "unfollow": "Berhenti mengikuti tugas berjadualnya"
+    },
+    "row": {
+        "label": "{name}, {line}",
+        "opensConversation": "Membuka perbualan",
+        "pin": "Semat",
+        "unpin": "Nyahsemat",
+        "pinToTop": "Semat di atas"
+    },
+    "line": {
+        "paused": "Dijeda",
+        "waiting": "Menunggu anda",
+        "error": "Ada ralat",
+        "working": "Bekerja",
+        "workingOn": "Bekerja · {detail}",
+        "asleep": "Tidur",
+        "asleepAbout": "Tidur · {about}",
+        "you": "Anda: {message}"
+    },
+    "state": {
+        "waiting": "Giliran anda",
+        "error": "Ralat",
+        "doneCount": "Selesai <number>{count}</number>",
+        "doneLabel": "{count, plural, other {# hasil belum dibuka}}"
+    },
+    "foreman": {
+        "askAnything": "Tanya apa-apa"
+    },
+    "header": {
+        "account": "Akaun"
+    },
+    "account": {
+        "contactSupport": "Hubungi sokongan",
+        "signOut": "Log keluar",
+        "subscriptionTitle": "Batalkan langganan dahulu",
+        "subscriptionMessage": "{workspaces} masih diperbaharui. Batalkan dari Pengebilan di rerun.build, kemudian padam akaun anda.",
+        "deleteTitle": "Padam akaun anda?",
+        "deleteMessage": "Anda keluar daripada ruang kerja yang dikongsi. Ruang kerja yang hanya ada anda dihentikan selama-lamanya, berserta coworker dan failnya. Ini tidak boleh dibuat asal.",
+        "delete": "Padam",
+        "cancel": "Batal",
+        "reauthTitle": "Log masuk semula untuk padam akaun",
+        "reauthMessage": "Demi keselamatan, pemadaman akaun memerlukan log masuk baharu. Log masuk semula, kemudian padam dari sini.",
+        "deleteFailedTitle": "Tidak dapat memadam akaun anda",
+        "deleteFailedMessage": "Cuba lagi sebentar lagi.",
+        "leaveServerTitle": "Tinggalkan {host}?",
+        "leaveServerMessage": "Anda akan dilog keluar, dan Rerun dibuka semula pada Rerun Cloud.",
+        "leaveServer": "Tinggalkan"
+    },
+    "workspace": {
+        "untitled": "Ruang kerja saya",
+        "menuLabel": "Ruang kerja {name}",
+        "joinFailed": "Tidak dapat menyertai ruang kerja",
+        "otherServer": "Jemputan ini untuk {host}. Log masuk ke pelayan itu untuk menyertai."
+    },
+    "section": {
+        "label": "{label}, {count}"
+    },
+    "search": {
+        "title": "Cari",
+        "back": "Kembali",
+        "placeholder": "Cari coworker dan perbualan",
+        "askRerun": "{named, select, yes {Tanya {name}} other {Tanya Chief of Staff anda}}",
+        "quotedAsk": "“{query}”",
+        "coworkers": "Coworker",
+        "conversations": "Perbualan",
+        "noCoworker": "Tiada coworker bernama itu.",
+        "newConversation": "Perbualan baharu",
+        "hitDetail": "{coworker} · {time}"
+    },
+    "inbox": {
+        "notifications": "Pemberitahuan",
+        "bellLabel": "Pemberitahuan, {count}",
+        "title": "Perlukan anda",
+        "close": "Tutup",
+        "settings": "Tetapan pemberitahuan",
+        "markLabel": "Tandakan pemberitahuan dibaca",
+        "markRead": "{count, plural, other {Tandakan # pemberitahuan dibaca}}",
+        "nothingToMark": "Tiada untuk ditandakan",
+        "clearAll": "{count, plural, other {Kosongkan semua, termasuk # permintaan}}",
+        "clearAllTitle": "Kosongkan semua pemberitahuan?",
+        "clearAllMessage": "{count, plural, other {# permintaan menunggu keluar dari peti masuk tanpa jawapan, dan coworker anda terus menunggunya.}}",
+        "clearAllConfirm": "Kosongkan semua",
+        "cancel": "Batal",
+        "loadFailed": "Kami tidak dapat memuatkan pemberitahuan anda.",
+        "retry": "Cuba lagi",
+        "settled": "Semua selesai",
+        "sentences": {
+            "awaiting_question": "{agent} bertanya soalan kepada anda",
+            "awaiting_approval": "{agent} perlukan kelulusan anda",
+            "awaiting_connector": "{agent} perlukan aplikasi disambungkan",
+            "waiting_human": "{agent} sedang menunggu anda",
+            "awaiting_ack": "{agent} menandakan sesuatu untuk anda",
+            "error": "{agent} menghadapi ralat",
+            "done": "{agent} selesai pelaksanaannya"
+        },
+        "row": {
+            "detail": "{agent} · {title}",
+            "label": "{headline}, {detail}",
+            "read": "Baca",
+            "markRead": "Tandakan dibaca",
+            "opensConversation": "Membuka perbualan"
+        },
+        "mention": {
+            "title": "{name} menyebut anda",
+            "detail": "Dalam {agent}: {message}"
+        },
+        "decision": {
+            "approve": "Luluskan",
+            "decline": "Tolak",
+            "approved": "Diluluskan",
+            "declined": "Ditolak",
+            "sent": "Dihantar: “{answer}”",
+            "failed": "Jawapan anda tidak dihantar. Cuba lagi."
+        },
+        "recap": {
+            "open": "Lihat butiran"
+        }
+    },
+    "widgets": {
+        "headline": {
+            "both": "{waiting, plural, other {# perlukan anda}} · {working} sedang bekerja",
+            "waiting": "{waiting, plural, other {# perlukan anda}}",
+            "working": "{working} sedang bekerja",
+            "none": "Semua selesai",
+            "stopped": "{done, plural, =0 {} other {# selesai · }}{stopped} terhenti"
+        },
+        "crew": "Krew",
+        "needsYou": "Perlukan anda",
+        "atWork": "bekerja",
+        "allDone": "semua siap",
+        "you": "Anda",
+        "stopped": "Terhenti",
+        "done": "Selesai",
+        "review": "Semak",
+        "minutes": "{count}m",
+        "asks": "{name} bertanya",
+        "othersAtWork": "+{count} bekerja"
+    },
+    "watch": {
+        "askChief": "{named, select, yes {Tanya {name}} other {Tanya Chief of Staff}}",
+        "atWork": "Bekerja",
+        "reply": "Balas",
+        "thinking": "Berfikir…",
+        "openOnPhone": "Sambung di iPhone anda",
+        "others": "{count, plural, other {+# lagi perlukan anda}}",
+        "failed": "Mesej anda tidak sampai. Cuba lagi."
+    },
+    "boxes": {
+        "newBox": "Box baharu",
+        "newCoworkerIn": "Coworker baharu dalam {box}",
+        "empty": "Belum ada coworker",
+        "count": "{count, plural, other {# coworker}}",
+        "openToAll": "Terbuka kepada ruang kerja",
+        "restricted": "Terhad",
+        "share": {
+            "open": "Kongsi coworker",
+            "title": "Kongsi coworker",
+            "full": "Paling banyak {max} coworker",
+            "count": "{count, plural, other {# coworker}}",
+            "all": "Pilih semua",
+            "none": "Kosongkan",
+            "leftBehind": "{from} menyerahkan kerja kepada {to}",
+            "add": "Tambah",
+            "continue": "{count, plural, =0 {Teruskan} other {Teruskan · #}}",
+            "refused": "Anda tak boleh kongsi coworker ini"
+        },
+        "create": {
+            "title": "Box baharu",
+            "stage": "Namakan Box anda",
+            "nameLabel": "Nama",
+            "placeholder": "Pemasaran",
+            "hint": "Box mengumpulkan coworker pada papan. Mereka berkongsi mesin yang sama.",
+            "submit": "Cipta Box",
+            "failed": "Tidak dapat mencipta Box"
+        },
+        "waiting": "{count, plural, other {# coworker menunggu anda}}"
+    },
+    "machine": {
+        "saturated": {
+            "title": "Mesin anda tepu",
+            "body": "Terlalu sibuk untuk menjawab: terlalu banyak berjalan serentak. Ia pulih sendiri apabila beban berkurang."
+        },
+        "memory": {
+            "title": "Memori mesin anda penuh",
+            "body": "Arahan dihentikan apabila {limit} GB yang dikongsi coworker habis. Tutup pelayar yang tidak diperlukan lagi, atau beri mereka langkah yang lebih kecil."
+        },
+        "cpu": {
+            "title": "Mesin anda berjalan pada kapasiti penuh",
+            "body": "Semua pemproses sibuk: coworker berjalan lebih perlahan, dan orang yang menulis tetap diutamakan."
+        },
+        "diskFull": {
+            "title": "Cakera mesin anda hampir penuh"
+        },
+        "diskFilling": {
+            "title": "Cakera mesin anda {percent} penuh"
+        },
+        "disk": {
+            "body": "{used} daripada {total} GB digunakan. Padam fail yang tidak lagi diperlukan coworker.",
+            "open": "Buka apa yang memenuhkan cakera"
+        }
+    },
+    "machineRecap": {
+        "title": "Mesin penuh {duration}",
+        "details": "dalam 24 jam lepas{count, plural, =0 {} other { · # tugas gagal}}",
+        "dismiss": "Tutup"
+    },
+    "rewind": {
+        "title": "Rewind {year} anda sudah sedia",
+        "body": "Kisah setahun pasukan anda, dalam kira-kira seminit.",
+        "dismiss": "Sembunyikan",
+        "failed": "Kami tidak dapat membuka Rewind anda.",
+        "publicTitle": "Jadikan Rewind anda awam?",
+        "publicBody": "Sesiapa dengan pautan boleh melihat kisah tahun anda: jam, pelaksanaan, coworker dan aplikasi. Memori tahun ini kekal peribadi. Anda boleh mematikan pautan pada bila-bila masa.",
+        "publicConfirm": "Jadikan awam",
+        "cancel": "Batal",
+        "shareFailed": "Pautan tidak dapat dikemas kini. Cuba lagi.",
+        "downloadFailed": "Kad tidak dapat dihasilkan. Cuba lagi."
+    },
+    "split": {
+        "pick": "Pilih coworker di sebelah kiri."
+    },
+    "welcomeBack": {
+        "title": "Lama tak jumpa!",
+        "titleNamed": "Lama tak jumpa, {name}!",
+        "ready": "Gembira berjumpa lagi",
+        "readyNamed": "Gembira berjumpa lagi, {name}",
+        "stage": {
+            "machine": "Menyediakan ruang kerja anda",
+            "data": "Mengembalikan semuanya ke tempatnya",
+            "agents": "Membangunkan coworker anda",
+            "ready": "Semuanya seperti yang anda tinggalkan",
+            "waiting": "Lebih lama daripada biasa, ia terbuka sendiri",
+            "failed": "Kami sedang membantunya, kembali sebentar lagi"
+        }
+    },
+    "machineState": {
+        "backup": {
+            "title": "Sandaran malam sedang berjalan",
+            "description": "Coworker anda tidur sementara data mereka disimpan."
+        },
+        "updating": {
+            "title": "Mengemas kini mesin anda",
+            "description": "Coworker anda mendapat enjin terkini."
+        },
+        "restarting": {
+            "title": "Memulakan semula mesin anda",
+            "description": "Coworker anda akan bangun sebentar lagi."
+        },
+        "archived": {
+            "title": "Mesin anda diarkibkan",
+            "description": "Coworker anda dan data mereka disimpan dengan selamat."
+        },
+        "restoring": {
+            "title": "Mengaktifkan semula mesin anda",
+            "description": "Data anda kembali, kemudian coworker anda bangun."
+        },
+        "back": {
+            "title": "Mesin anda sudah kembali",
+            "description": "Coworker anda sudah bangun semula."
+        },
+        "eta": "Kembali dalam kira-kira {minutes, plural, other {# minit}}",
+        "etaSoon": "Kembali sebentar lagi",
+        "etaUnknown": "Kembali dalam beberapa minit",
+        "tile": {
+            "backup": "Tidur semasa sandaran",
+            "updating": "Tidur semasa kemas kini",
+            "restarting": "Bangun selepas dimulakan semula",
+            "archived": "Diarkibkan bersama mesin",
+            "restoring": "Sedang bangun"
+        },
+        "composer": "Anda boleh hantar mesej apabila mesin kembali."
+    },
+    "rail": {
+        "menu": "Menu",
+        "close": "Tutup menu",
+        "workspaceSection": "Ruang kerja",
+        "moreSection": "Lagi",
+        "coworkers": "Coworker",
+        "brain": "Brain",
+        "vault": "Vault dan penyambung",
+        "settings": "Tetapan",
+        "support": "Bantuan dan sokongan",
+        "switchWorkspace": "Ruang kerja {name}, tukar ruang kerja",
+        "account": "Akaun, {name}",
+        "plan": "{plan, select, free {Percuma} lifetime {Seumur hidup} lifetime_restricted {Seumur hidup} organization {Organisasi} other {Pro}}",
+        "noPlan": "Tiada pelan",
+        "planAndCoworkers": "{plan} · {count, plural, other {# coworker}}",
+        "inviteFriends": "Jemput rakan"
+    },
+    "referral": {
+        "title": "Jemput rakan",
+        "offer": "Beri rakan sebulan {brand} Pro. Apabila mereka naik ke Pro, anda dapat sebulan juga. Hingga {cap} bulan.",
+        "scratch": "Gores untuk lihat pautan anda",
+        "reveal": "Tunjuk pautan saya",
+        "copyLink": "Salin {link}",
+        "shareMessage": "Sebulan {brand} Pro, saya belanja: {link}",
+        "follow": "Rujukan anda",
+        "monthsEarned": "Bulan diperoleh",
+        "monthsOf": "{earned} daripada {cap}",
+        "monthsLabel": "{earned} daripada {cap} bulan percuma diperoleh",
+        "capped": "Semua {cap} bulan diperoleh. Pautan anda masih memberi rakan sebulan.",
+        "empty": "Rakan yang daftar dengan pautan anda muncul di sini.",
+        "more": "{count, plural, other {+# lagi}}",
+        "status": {
+            "subscribed": "+1 bulan",
+            "trial": "Percubaan",
+            "signed_up": "Mendaftar",
+            "canceled": "Dibatalkan"
+        },
+        "loadFailed": "Tidak dapat memuatkan rujukan anda",
+        "retry": "Cuba lagi"
+    },
+    "share": {
+        "more": "Kongsi",
+        "messages": "Mesej",
+        "whatsapp": "WhatsApp",
+        "mail": "Mel",
+        "save": "Simpan",
+        "copy": "Salin",
+        "copyLink": "Salin pautan",
+        "saved": "Imej disimpan",
+        "copied": "Pautan disalin"
+    },
+    "whatsNew": {
+        "skip": "Langkau",
+        "done": "Selesai"
+    },
+    "templates": {
+        "fromTemplate": "Daripada templat",
+        "title": "Templat",
+        "empty": "Belum ada templat",
+        "install": "Pasang",
+        "installNamed": "Pasang {title}",
+        "installing": "Memasang…",
+        "failed": "Tidak dapat memasang templat",
+        "loadFailed": "Tidak dapat memuatkan templat",
+        "alreadyInstalled": "\"{title}\" sudah ada pada papan anda",
+        "open": "Buka",
+        "landed": "{count, plural, other {# coworker daripada \"{title}\" tiba pada papan anda}}",
+        "notImported": "{name} tidak dapat diimport.",
+        "inactiveCount": "{count, plural, other {# daripadanya tidak aktif: pelan anda tiada slot coworker kosong.}}"
+    }
+}

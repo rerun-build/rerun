@@ -1,0 +1,483 @@
+{
+    "loading": "Memuatkan...",
+    "signIn": "Log masuk",
+    "help": {
+        "label": "Bantuan",
+        "contactSupport": "Hubungi sokongan"
+    },
+    "menu": {
+        "whatsNew": "Apa yang baharu",
+        "whatsNewUnread": "Ada yang baharu",
+        "gettingStarted": "Untuk bermula",
+        "docs": "Dokumentasi",
+        "community": "Komuniti",
+        "shortcuts": "Pintasan",
+        "installApp": "Pasang aplikasi",
+        "desktopApp": "Dapatkan aplikasi desktop",
+        "hireExpert": "Upah pakar",
+        "mobileApp": "Aplikasi mudah alih",
+        "academy": "Akademi {brand}"
+    },
+    "providerStatus": {
+        "headline": {
+            "one": "{providers} sedang mengalami masalah.",
+            "many": "{providers} sedang mengalami masalah."
+        },
+        "headlineLong": {
+            "one": "{providers} sedang mengalami masalah. Coworker anda mungkin lebih perlahan atau gagal.",
+            "many": "{providers} sedang mengalami masalah. Coworker anda mungkin lebih perlahan atau gagal."
+        },
+        "viewStatus": "Lihat status",
+        "dismiss": "Tutup status penyedia"
+    },
+    "sidePanel": {
+        "close": "Tutup panel",
+        "resize": "Ubah saiz panel"
+    },
+    "paused": {
+        "paymentFailed": "Pembayaran gagal, ruang kerja dijeda.",
+        "savedUntil": "Coworker anda dan data mereka disimpan hingga {date}.",
+        "updatePayment": "Kemas kini pembayaran",
+        "pausedUntil": "Dijeda hingga {date}. Coworker anda dan fail mereka disimpan, dan tiada caj dikenakan sehingga itu."
+    },
+    "restoring": {
+        "waitingPaid": "Pembayaran diterima, anda di barisan paling depan.",
+        "waitingHint": "Ia akan kembali sendiri dalam beberapa minit.",
+        "failed": "Pemulihan anda perlu disemak oleh kami.",
+        "failedPaid": "Pembayaran diterima. Kami telah dimaklumkan dan sedang memulihkan ruang kerja anda secara manual.",
+        "steps": {
+            "machine": "Mesin diperuntukkan",
+            "machineActive": "Memperuntukkan mesin",
+            "data": "Memulihkan data anda",
+            "agents": "Membangunkan coworker anda"
+        }
+    },
+    "workspaceMenu": {
+        "defaultName": "Ruang kerja",
+        "rename": "Namakan semula ruang kerja",
+        "summary": {
+            "seats": "{count, plural, other {# tempat}}",
+            "unlimitedSeats": "tempat tanpa had",
+            "limits": "{agents} coworker · {seats}",
+            "trial": "Percubaan · {limits}",
+            "lifetime": "Seumur hidup · {limits}",
+            "limitsUnlimited": "coworker tanpa had · {seats}"
+        },
+        "adminOnly": {
+            "apiKeys": "Hanya pentadbir boleh mengurus kunci API",
+            "settings": "Hanya pentadbir boleh mengubah tetapan ruang kerja",
+            "servers": "Hanya pentadbir boleh mengurus pelayan",
+            "billing": "Hanya pentadbir boleh mengurus pengebilan",
+            "auditLog": "Hanya pentadbir boleh membaca log audit"
+        },
+        "needsPlan": "Tersedia sebaik percubaan percuma bermula",
+        "apiKeys": "Kunci API & MCP",
+        "webhooks": "Webhook",
+        "settings": "Tetapan",
+        "members": "Ahli",
+        "title": "Menu ruang kerja",
+        "tools": "Alat",
+        "brain": "Brain",
+        "brainProposals": "{count, plural, other {# cadangan untuk disemak}}",
+        "vaultAndApps": "Vault & Aplikasi",
+        "aiProviders": "Penyedia AI",
+        "computers": "Komputer",
+        "servers": "Pelayan",
+        "discover": "Terokai",
+        "inviteFriends": "Jemput rakan",
+        "freeMonth": "Dapat 1 bulan percuma",
+        "newWorkspace": "Ruang kerja baharu",
+        "account": "Akaun",
+        "signOut": "Log keluar",
+        "machine": {
+            "title": "Mesin",
+            "name": "{size, select, small {Mesin kecil} medium {Mesin sederhana} large {Mesin besar} other {Mesin}}",
+            "specs": "{vcpus} vCPU · {memory} GB",
+            "state": {
+                "running": "Berjalan",
+                "memory": "Memori sempit",
+                "disk": "Cakera hampir penuh",
+                "full": "Kapasiti penuh",
+                "backup": "Membuat sandaran",
+                "updating": "Mengemas kini",
+                "restarting": "Memulakan semula",
+                "archived": "Diarkibkan",
+                "restoring": "Mengaktifkan semula"
+            },
+            "upgrade": "Naik taraf mesin"
+        }
+    },
+    "update": {
+        "reload": "Muat semula",
+        "available": {
+            "title": "Versi baharu tersedia",
+            "description": "Muat semula untuk mendapatkan {brand} terkini."
+        },
+        "required": {
+            "title": "{brand} telah dikemas kini",
+            "description": "Versi baharu sudah aktif. Muat semula untuk teruskan."
+        }
+    },
+    "controlCenter": {
+        "title": "Pusat kawalan",
+        "description": "{named, select, yes {Lompat ke ejen, tetapan atau perbualan, atau tanya {name}.} other {Lompat ke ejen, tetapan atau perbualan, atau tanya Chief of Staff anda.}}",
+        "descriptionWithoutAssistant": "Lompat ke coworker, tetapan atau perbualan.",
+        "back": "Kembali",
+        "askRerun": "{named, select, yes {Tanya {name}} other {Tanya Chief of Staff anda}}",
+        "quotedQuery": "“{query}”",
+        "unnamedBox": "Box tanpa nama",
+        "pro": "Pro",
+        "boxAgents": "{count, plural, other {# ejen}}",
+        "status": {
+            "off": "Mati",
+            "waiting_human": "Perlukan anda",
+            "working": "Bekerja",
+            "error": "Ralat",
+            "offline": "Luar talian"
+        },
+        "headings": {
+            "actions": "Tindakan",
+            "settings": "Tetapan",
+            "agents": "Ejen",
+            "needsYou": "Perlukan anda",
+            "recent": "Terkini",
+            "boxes": "Boxes",
+            "conversations": "Perbualan",
+            "recentConversations": "Perbualan terkini",
+            "assistant": "{named, select, yes {{name}} other {Chief of Staff}}",
+            "open": "Buka",
+            "moveTo": "Alihkan ke",
+            "bestMatches": "Padanan terbaik"
+        },
+        "agent": {
+            "desktop": "Desktop",
+            "desktopDetail": "Ambil kawalan skrin coworker ini",
+            "move": "Alihkan ke Box lain",
+            "notifications": "Pemberitahuan",
+            "notificationsDetail": "Bila ejen ini menghubungi anda"
+        },
+        "placeholder": {
+            "rootAssistant": "{named, select, yes {Cari atau tanya {name}…} other {Cari atau tanya Chief of Staff anda…}}",
+            "root": "Cari apa sahaja dalam ruang kerja…",
+            "agent": "Cari dalam {name}…",
+            "agentUnknown": "Cari dalam ejen ini…",
+            "box": "Cari ejen dalam Box ini…",
+            "move": "Pilih Box…"
+        },
+        "empty": {
+            "box": "Belum ada ejen dalam Box ini.",
+            "noMatch": "Tiada padanan.",
+            "nothingMentions": "Tiada apa dalam ruang kerja ini yang menyebut “{query}”."
+        },
+        "notice": {
+            "unavailable": "Soul, kemahiran, fail, Brain dan jadual tidak dapat dicari.",
+            "partial": "Carian berhenti awal, sesetengah hasil mungkin tertinggal."
+        },
+        "hints": {
+            "open": "Buka",
+            "more": "Lagi",
+            "searchPage": "<keys></keys> sekali lagi untuk cari dalam halaman",
+            "nextSource": "Sumber seterusnya"
+        },
+        "commands": {
+            "new_agent": "Ejen baharu",
+            "browse_templates": "Layari templat",
+            "new_box": "Box baharu",
+            "ask_assistant": "{named, select, yes {Tanya {name}} other {Tanya Chief of Staff anda}}",
+            "contact_support": "Hubungi Sokongan",
+            "recenter_board": "Pusatkan semula papan",
+            "toggle_theme_light": "Tukar ke tema cerah",
+            "toggle_theme_dark": "Tukar ke tema gelap",
+            "workspace": "Tetapan ruang kerja",
+            "members": "Ahli",
+            "billing": "Pengebilan",
+            "ai_providers": "Penyedia AI",
+            "api_keys": "Kunci API & MCP",
+            "webhooks": "Webhook",
+            "company_brain": "Brain syarikat",
+            "shared_files": "Fail dikongsi",
+            "account": "Akaun",
+            "notifications": "Pemberitahuan",
+            "shortcuts": "Pintasan papan kekunci",
+            "whats_new": "Apa yang baharu"
+        },
+        "sources": {
+            "all": "Semua",
+            "coworker": "Coworker",
+            "skill": "Kemahiran",
+            "file": "Fail",
+            "brain": "Brain",
+            "table": "Jadual",
+            "conversation": "Perbualan"
+        },
+        "hit": {
+            "sourceWhere": "{source} · {where}",
+            "shared": "Dikongsi",
+            "soul": "{box} · Soul",
+            "skill": "{owner} · SKILL.md",
+            "brainSkill": "Brain · SKILL.md",
+            "file": "{owner}{hasFolder, select, yes { · {folder}} other {}}{hasLine, select, yes { · baris {line}} other {}}",
+            "table": "{hasOwner, select, yes {{owner} · } other {}}{table}{hasRow, select, yes { · baris {row}} other {}}",
+            "conversation": "{agent} · {when}"
+        }
+    },
+    "boxNameSuggestions": "Atau pilih nama",
+    "dashboard": {
+        "metaTitle": "Papan pemuka",
+        "metaDescription": "Boxes dan coworker anda di {brand}."
+    },
+    "site": {
+        "title": "{brand} | Selesaikan tugas dengan AI, walaupun semasa anda tidur",
+        "description": "Pilih ejen AI sedia jalan daripada pustaka atau bina sendiri, sambungkan alat anda, dan ia berjalan 24/7 pada mesin peribadi anda di awan. Percubaan percuma {trialDays} hari."
+    },
+    "machineDisk": {
+        "warn": {
+            "title": "Cakera mesin anda {percent} penuh",
+            "canAdd": "{used} daripada {total} GB digunakan. Tambah storan sebelum penuh: cakera membesar serta-merta, tiada apa dimulakan semula.",
+            "cannotAdd": "{used} daripada {total} GB digunakan. Padam fail yang coworker anda tidak perlukan lagi sebelum ia penuh."
+        },
+        "full": {
+            "title": "Cakera mesin anda hampir penuh",
+            "canAdd": "{used} daripada {total} GB digunakan. Apabila penuh, coworker anda tidak boleh menyimpan kerja mereka lagi. Tambah storan: cakera membesar serta-merta, tiada apa dimulakan semula.",
+            "cannotAdd": "{used} daripada {total} GB digunakan. Apabila penuh, coworker anda tidak boleh menyimpan kerja mereka lagi. Padam fail yang tidak mereka perlukan lagi."
+        },
+        "addStorage": "Tambah {gb} GB · {price}/bln",
+        "dismiss": "Tutup amaran cakera",
+        "seeWhat": "Lihat apa yang memenuhkannya",
+        "cleaned": "Mesin sudah mengosongkan {size} GB cache dengan sendirinya."
+    },
+    "machineHealth": {
+        "saturated": {
+            "title": "Mesin anda tepu",
+            "description": "Ia terlalu sibuk untuk menjawab: terlalu banyak berjalan serentak. Ia akan pulih sendiri apabila beban berkurang; orang yang menulis tetap diutamakan."
+        },
+        "memory": {
+            "title": "Memori mesin anda penuh",
+            "description": "Arahan dihentikan apabila {limit} GB yang dikongsi coworker habis. Tutup pelayar yang tidak diperlukan lagi, atau beri mereka langkah yang lebih kecil.",
+            "top": "{name} menggunakan paling banyak: {size} GB."
+        },
+        "cpu": {
+            "title": "Mesin anda berjalan pada kapasiti penuh",
+            "description": "Semua pemproses sibuk: coworker berjalan lebih perlahan, dan orang yang menulis kekal diutamakan berbanding rutin."
+        },
+        "upgrade": "Mesin lebih besar",
+        "noUpgrade": "Minta mesin lebih besar daripada pentadbir ruang kerja."
+    },
+    "machineRecap": {
+        "summary": "<strong>Mesin penuh {duration}</strong><extra> dalam 24 jam lepas{count, plural, =0 {} other { · # tugas gagal}}</extra>",
+        "action": "Tukar ke {size}",
+        "dismiss": "Tutup"
+    },
+    "mobileApp": {
+        "title": "Aplikasi mudah alih",
+        "description": "Coworker anda, di telefon anda",
+        "scan": "Imbas dengan kamera telefon anda",
+        "qrLabel": "Kod QR untuk memuat turun aplikasi mudah alih",
+        "appStore": "App Store",
+        "playStore": "Google Play"
+    },
+    "mobileAppNudge": {
+        "menuTitle": "Aplikasi mudah alih",
+        "cornerTitle": "Muat turun aplikasi",
+        "scanShort": "Imbas dengan telefon",
+        "action": "Dapatkan aplikasi",
+        "dismiss": "Bukan sekarang"
+    },
+    "discordCard": {
+        "title": "Sertai kami di Discord",
+        "description": "Komuniti {brand}",
+        "join": "Sertai",
+        "dismiss": "Bukan sekarang"
+    },
+    "academy": {
+        "title": "Akademi {brand}",
+        "description": "Video pendek untuk manfaatkan coworker anda dengan lebih baik.",
+        "openOnSite": "Buka Akademi",
+        "play": "Mainkan {title}",
+        "meta": "{topic} · {duration}",
+        "next": "Seterusnya",
+        "readGuide": "Baca panduan",
+        "empty": "Belum ada video.",
+        "loadFailed": "Tidak dapat memuatkan Akademi."
+    },
+    "settings": {
+        "title": "Tetapan",
+        "workspaceSettings": "Tetapan ruang kerja",
+        "breadcrumb": "Jejak navigasi",
+        "back": "Kembali ke aplikasi",
+        "escKey": "Esc",
+        "scopes": {
+            "account": "Akaun saya"
+        },
+        "groups": {
+            "workspace": "Ruang kerja",
+            "team": "Pasukan",
+            "plan": "Pelan",
+            "developers": "Pembangun",
+            "activity": "Amaran & audit"
+        },
+        "entries": {
+            "general": {
+                "label": "Umum",
+                "description": "Nama, logo, bahasa dan zon waktu."
+            },
+            "privacy": {
+                "label": "Privasi",
+                "description": "Tempat AI berjalan dan apa yang dibacanya."
+            },
+            "storage": {
+                "label": "Storan",
+                "description": "Apa yang memakan cakera mesin."
+            },
+            "members": {
+                "label": "Ahli",
+                "description": "Siapa dalam ruang kerja, dan peranan mereka."
+            },
+            "roles": {
+                "label": "Peranan",
+                "description": "Had setiap peranan"
+            },
+            "billing": {
+                "label": "Pengebilan",
+                "description": "Pelan, kredit dan invois.",
+                "descriptionNoCredits": "Pelan dan invois."
+            },
+            "usage": {
+                "label": "Penggunaan",
+                "description": "Perbelanjaan coworker, hari demi hari."
+            },
+            "apiKeys": {
+                "label": "Kunci API & MCP",
+                "description": "Kunci dan pelayan MCP untuk alat anda."
+            },
+            "webhooks": {
+                "label": "Webhook",
+                "description": "Peristiwa dihantar ke endpoint anda sendiri."
+            },
+            "coworkerNotifications": {
+                "label": "Pemberitahuan",
+                "description": "Perkara yang patut mengganggu anda. Disimpan secara automatik."
+            },
+            "alerts": {
+                "label": "Amaran",
+                "description": "Amaran bila gagal atau kelulusan bertimbun."
+            },
+            "auditLog": {
+                "label": "Log audit",
+                "description": "Siapa mengubah apa, dan bila."
+            },
+            "profile": {
+                "label": "Profil",
+                "description": "Tahun anda, kad anda, foto anda dan cara anda log masuk."
+            },
+            "invite": {
+                "label": "Jemput rakan",
+                "description": "Sebulan percuma untuk anda dan setiap rakan yang melanggan melalui pautan anda."
+            },
+            "security": {
+                "label": "Keselamatan",
+                "description": "Pengesahan dua langkah, kunci laluan dan peranti disambungkan."
+            },
+            "emails": {
+                "label": "E-mel",
+                "description": "Pilih e-mel akaun yang anda mahu terima."
+            },
+            "preferences": {
+                "label": "Keutamaan",
+                "description": "Bahasa, tema dan saiz teks."
+            },
+            "thisComputer": {
+                "label": "Komputer ini",
+                "description": "Apa yang coworker boleh guna pada mesin anda sekarang"
+            },
+            "addons": {
+                "label": "Tambahan",
+                "description": "Akaun, nombor dan alamat yang digunakan coworker anda"
+            }
+        },
+        "signOut": "Log keluar",
+        "dangerZone": "Zon bahaya",
+        "sections": {
+            "signIn": "Log masuk",
+            "desktop": "Aplikasi desktop",
+            "photo": "Foto dan nama"
+        }
+    },
+    "machineUpdate": {
+        "available": {
+            "title": "Kemas kini tersedia",
+            "short": "Kemas kini",
+            "description": "Coworker anda berehat semasa pemasangan."
+        },
+        "waiting": {
+            "title": "Kemas kini dijadualkan",
+            "short": "Dijadualkan",
+            "description": "Mesin anda akan dimulakan semula sebentar lagi."
+        },
+        "failed": {
+            "title": "Kemas kini tidak selesai",
+            "short": "Kemas kini",
+            "description": "Mesin anda masih pada versi sebelumnya."
+        },
+        "confirm": {
+            "title": "Kemas kini ruang kerja?",
+            "description": "Mesin anda dimulakan semula selama beberapa saat. Kerja yang sedang berjalan terhenti.",
+            "action": "Kemas kini"
+        },
+        "action": "Kemas kini ruang kerja",
+        "dismiss": "Sorok hingga versi baharu"
+    },
+    "welcomeBack": {
+        "title": "Lama tak jumpa!",
+        "titleNamed": "Lama tak jumpa, {name}!",
+        "ready": "Gembira berjumpa lagi",
+        "readyNamed": "Gembira berjumpa lagi, {name}",
+        "stage": {
+            "machine": "Menyediakan ruang kerja anda",
+            "data": "Mengembalikan semuanya ke tempatnya",
+            "agents": "Membangunkan coworker anda",
+            "ready": "Semuanya seperti yang anda tinggalkan",
+            "waiting": "Lebih lama sedikit daripada biasa, ia akan terbuka sendiri",
+            "failed": "Kami sedang membantunya, kembali sebentar lagi"
+        }
+    },
+    "machineState": {
+        "backup": {
+            "title": "Sandaran malam sedang berjalan",
+            "description": "Coworker anda tidur sementara data mereka disimpan."
+        },
+        "updating": {
+            "title": "Mengemas kini mesin anda",
+            "description": "Coworker anda mendapat enjin terkini."
+        },
+        "restarting": {
+            "title": "Memulakan semula mesin anda",
+            "description": "Coworker anda akan bangun sebentar lagi."
+        },
+        "archived": {
+            "title": "Mesin anda diarkibkan",
+            "description": "Coworker anda dan data mereka disimpan dengan selamat. Aktifkan semula untuk membangunkan mereka."
+        },
+        "restoring": {
+            "title": "Mengaktifkan semula mesin anda",
+            "description": "Data anda kembali, kemudian coworker anda bangun."
+        },
+        "back": {
+            "title": "Mesin anda sudah kembali",
+            "description": "Coworker anda sudah bangun semula."
+        },
+        "eta": "Kembali dalam kira-kira {minutes, plural, other {# minit}}",
+        "etaSoon": "Kembali sebentar lagi",
+        "etaUnknown": "Kembali dalam beberapa minit",
+        "reactivate": "Aktifkan semula",
+        "tile": {
+            "backup": "Tidur semasa sandaran",
+            "updating": "Tidur semasa kemas kini",
+            "restarting": "Bangun selepas dimulakan semula",
+            "archived": "Diarkibkan bersama mesin",
+            "restoring": "Sedang bangun"
+        },
+        "modelWaiting": "Menunggu mesin",
+        "composer": "Anda boleh hantar mesej apabila mesin kembali."
+    }
+}
