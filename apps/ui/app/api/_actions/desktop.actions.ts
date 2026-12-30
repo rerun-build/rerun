@@ -24,10 +24,10 @@ function failed(err: unknown): Failure {
 
 // Every member of the workspace may watch and drive the screens of its agents. A visitor who has not created an
 // account yet has a workspace too, and gets none of it.
-async function memberDesktop(): Promise<WorkspaceDesktop> {
+async function memberDesktop(): Promise<WorkspaceDesktop & { personId: string }> {
     const ctx = await requireWorkspaceContext()
     if (ctx.authUser.is_anonymous) throw new DesktopUnavailableError('desktopNeedsAccount')
-    return resolveWorkspaceDesktop(ctx.workspace.id)
+    return { ...(await resolveWorkspaceDesktop(ctx.workspace.id)), personId: ctx.userId }
 }
 
 // The screen of a coworker, the Chief of Staff's included, under its id on the machine: `computers.use`
@@ -49,7 +49,7 @@ export async function openDesktopAction(agentId: string, mode: DesktopViewMode, 
         const [desktop, engineId] = await Promise.all([memberDesktop(), engineAgentId(agentId)])
         const { screens } = await startDesktop(desktop.conn, engineId, timeZone)
         const dock = screens.find(screen => screen.agentId === engineId)?.dock ?? false
-        return { ok: true, socketUrl: desktopSocketUrl(desktop, engineId, desktopViewModeSchema.parse(mode)), dock }
+        return { ok: true, socketUrl: desktopSocketUrl(desktop, { engineAgentId: engineId, mode: desktopViewModeSchema.parse(mode), personId: desktop.personId }), dock }
     } catch (err) {
         return failed(err)
     }

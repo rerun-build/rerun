@@ -1,10 +1,10 @@
-import { DESKTOP_WS_PATH, type DesktopViewMode } from '@rerun/contracts'
+import { DESKTOP_WS_PATH } from '@rerun/contracts'
 
 import { NoEngineError } from '@/app/api/_services/workspace-engine.service'
 import { engineSocketUrl } from '@/app/api/_services/engine-socket.service'
 import { buildBaseUrl } from '@/lib/engine/base-url'
 import { supportsDesktop } from '@/lib/engine/client'
-import { mintDesktopTicket } from '@/lib/engine/engine-ticket'
+import { mintDesktopTicket, type DesktopTicketClaims } from '@/lib/engine/engine-ticket'
 import type { EngineConnection } from '@/lib/engine/types'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
@@ -37,6 +37,6 @@ export async function resolveWorkspaceDesktop(workspaceId: number): Promise<Work
 }
 
 // Every agent of a machine answers on the same address: the ticket is what picks the screen.
-export function desktopSocketUrl(desktop: WorkspaceDesktop, engineAgentId: string, mode: DesktopViewMode): string {
-    return `${desktop.socketBase}?ticket=${encodeURIComponent(mintDesktopTicket(desktop.conn.apiKey ?? '', engineAgentId, mode))}`
+export function desktopSocketUrl(desktop: WorkspaceDesktop, claims: DesktopTicketClaims): string {
+    return `${desktop.socketBase}?ticket=${encodeURIComponent(mintDesktopTicket(desktop.conn.apiKey ?? '', claims))}`
 }

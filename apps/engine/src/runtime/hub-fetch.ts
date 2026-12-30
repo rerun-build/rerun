@@ -1,4 +1,4 @@
-import { FOREMAN_HUB_TOKEN_HEADER } from '@rerun/contracts'
+import { FOREMAN_HUB_TOKEN_HEADER, RUN_PERSON_HEADER } from '@rerun/contracts'
 import type { LoadedAgent } from '../agents/types.js'
 import { env } from '../config/env.js'
 
@@ -9,6 +9,7 @@ export const HUB_ROUTES = {
     engineBrand: '/api/engines/brand',
     engineDataKey: '/api/engines/data-key',
     engineMcpRefresh: '/api/engines/mcp-refresh',
+    enginePerson: '/api/engines/person',
     checkinBrief: '/api/foreman/checkin-brief',
     checkinTriage: '/api/foreman/triage',
     paidData: '/api/paid-data',
@@ -27,7 +28,7 @@ export const HUB_ROUTES = {
 
 export type HubRoute = (typeof HUB_ROUTES)[keyof typeof HUB_ROUTES]
 
-export type HubCaller = Pick<LoadedAgent, 'id' | 'brief' | 'hubToken'>
+export type HubCaller = Pick<LoadedAgent, 'id' | 'brief' | 'hubToken' | 'personId'>
 
 // The person a run speaks for, as the hub signed it: in the foreman's brief, or handed to any agent
 // with its run.
@@ -36,10 +37,12 @@ export function runHubToken(caller: HubCaller): string | undefined {
 }
 
 // The engine key alone does not prove a call comes from the foreman, nor whom a run speaks for, so a
-// run hands back the token the hub signed for it.
+// run hands back the token the hub signed for it. One without a token names its person, unsigned: the
+// hub only narrows the run to them.
 export function hubCallerHeaders(caller: HubCaller): Record<string, string> {
     const hubToken = runHubToken(caller)
-    return hubToken ? { 'x-rerun-agent': caller.id, [FOREMAN_HUB_TOKEN_HEADER]: hubToken } : { 'x-rerun-agent': caller.id }
+    if (hubToken) return { 'x-rerun-agent': caller.id, [FOREMAN_HUB_TOKEN_HEADER]: hubToken }
+    return { 'x-rerun-agent': caller.id, ...(caller.personId ? { [RUN_PERSON_HEADER]: caller.personId } : {}) }
 }
 
 export function hubBaseUrl(): string | null {

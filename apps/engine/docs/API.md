@@ -296,11 +296,14 @@ is then true.
 
 The VNC stream of one agent's screen, as a WebSocket a noVNC client speaks to directly. It is the only route
 meant to be reached from a browser, so it does not take the bearer key: the ticket is
-`base64url(JSON { "exp": <ms epoch>, "agent": "<agent id>", "mode": "watch" | "drive" }) + "." + base64url(HMAC-SHA256(payload, RERUN_API_KEY))`,
+`base64url(JSON { "exp": <ms epoch>, "agent": "<agent id>", "mode": "watch" | "drive", "person": "<user id>" }) + "." + base64url(HMAC-SHA256(payload, RERUN_API_KEY))`,
 minted by the hub for one minute. The agent in the ticket is the screen that opens, so a ticket for
 one agent never shows another. A `drive` connection keeps the agent's own `computer` tools off the
 screen until it closes or sends no mouse or key event for two minutes; a `watch` connection does
-not. A ticket without a mode drives. A bad ticket answers `401`, any other upgrade path `404`.
+not. A ticket without a mode drives. The engine asks the hub (`POST /api/engines/person`) whether the
+person in the ticket may see that screen, as it opens and every minute after, and closes the socket when
+they may not, or when the hub has not answered for ten minutes. A ticket without a `person` opens nothing
+under a hub that answers that question. A bad ticket answers `401`, any other upgrade path `404`.
 
 ## Linked computers
 

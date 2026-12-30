@@ -19,6 +19,9 @@ import type { ScreenshotStore } from './screenshots.js'
 // `fromGeneral`: it comes from the caller's General, so the wake it may send lands there too.
 export type CalledBy = { id: string; name: string; waiting: boolean; chain: string[]; reply: boolean; memberId?: string; heldSelfImprovement?: boolean; continued?: true; fromGeneral?: true }
 
+// What the person behind a run may do, read from the hub as the run starts (`person-access.ts`).
+type PersonRights = { callableAgentIds?: string[]; permissions?: string[]; brainReader?: BrainReaderPerson }
+
 // `checkin`: the Chief of Staff woke on its own (checkins/run.ts). Its session keeps the `schedule`
 // source, which the published apps know; only the run's `trigger_source` says `checkin`. `slug` and
 // `name` are those of the routine that asked for it, or the check-in's own.
@@ -30,19 +33,22 @@ export type RunTrigger =
     | { source: 'schedule'; slug: string; name: string; inConversation?: boolean; oneOff?: true }
     // `readOnly`: the hub asked for a run that only reads and asks (a mail to an address set to Strict).
     | { source: 'trigger'; slug: string; name: string; readOnly?: true }
-    | { source: 'job'; computer: string; jobId: string }
+    | ({ source: 'job'; computer: string; jobId: string } & PersonRights)
     // A task the coworker sent another one with call_agent failed, or ended after the person answered it
     // (`call-end-wake.ts`): `coworker` is the engine id of the coworker it was sent to. `chain`: the chain
-    // of the failed call, that coworker included, so waking up does not start a fresh one. `callableAgentIds`
-    // and `permissions`: the person behind the call. Not their token: a wake may come days later, once it
-    // expired, and the run then calls the hub as its Box, like any run nobody waits on.
+    // of the failed call, that coworker included, so waking up does not start a fresh one. The rights are
+    // those of the person behind the call. Not their token: a wake may come days later, once it expired,
+    // and the run then names that person on its calls to the hub.
     | { source: 'call_end'; coworker: string; callSessionId: string; failed: boolean; endKey?: string; general?: true; chain?: string[]; callableAgentIds?: string[]; permissions?: string[]; privateSetup?: boolean; brainReader?: BrainReaderPerson }
     | { source: 'checkin'; slug: string; name: string; reason: CheckinReason }
     // A video call the coworker sits in: someone spoke to it there, or the call is over (`meetings/wake.ts`).
-    | { source: 'meeting'; meetingId: string; reason: MeetingWakeReason }
+    | ({ source: 'meeting'; meetingId: string; reason: MeetingWakeReason } & PersonRights)
 
-// The person a run works for, when there is one: who wrote in the chat, or whose call to another coworker ended.
-export const personOf = (trigger: RunTrigger): Extract<RunTrigger, { source: 'chat' | 'call_end' }> | undefined => (trigger.source === 'chat' || trigger.source === 'call_end' ? trigger : undefined)
+type PersonTrigger = Extract<RunTrigger, { source: 'chat' | 'call_end' | 'job' | 'meeting' }>
+
+// The person a run works for, when there is one: who wrote in the chat, whose call to another coworker
+// ended, who had the job started on a computer, who sent the coworker into a video call.
+export const personOf = (trigger: RunTrigger): PersonTrigger | undefined => (trigger.source === 'chat' || trigger.source === 'call_end' || trigger.source === 'job' || trigger.source === 'meeting' ? trigger : undefined)
 
 // No one is in the chat: a schedule, a trigger, a check-in, the end of a job on a linked computer or of
 // a call to another coworker, or another coworker started the run. A call that carries on a thread is a

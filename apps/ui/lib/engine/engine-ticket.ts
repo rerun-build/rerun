@@ -9,10 +9,12 @@ function signEngineTicket(engineApiKey: string, claims: Record<string, unknown>)
     return `${payload}.${createHmac('sha256', engineApiKey).update(payload).digest('base64url')}`
 }
 
-// The screen of the one agent it names. The mode tells the engine whether its holder drives the
+export type DesktopTicketClaims = { engineAgentId: string; mode: DesktopViewMode; personId: string }
+
+// The screen of the one agent it names, for the person it names. The mode tells the engine whether its holder drives the
 // screen, which keeps the agent's own hands off it, or only watches.
-export function mintDesktopTicket(engineApiKey: string, engineAgentId: string, mode: DesktopViewMode, now: number = Date.now()): string {
-    return signEngineTicket(engineApiKey, { exp: now + DESKTOP_TICKET_TTL_MS, agent: engineAgentId, mode })
+export function mintDesktopTicket(engineApiKey: string, { engineAgentId, mode, personId }: DesktopTicketClaims, now: number = Date.now()): string {
+    return signEngineTicket(engineApiKey, { exp: now + DESKTOP_TICKET_TTL_MS, agent: engineAgentId, mode, person: personId })
 }
 
 // The socket of a linked computer: the engine takes the computer to be the one named here, never

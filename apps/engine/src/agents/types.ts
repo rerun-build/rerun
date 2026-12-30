@@ -58,6 +58,9 @@ export type LoadedAgent = {
     // Signed by the hub for the person behind this run, handed back on its calls to the hub so it acts
     // as them. Set per run, never on disk.
     hubToken?: string
+    // The person this run works for, named on its calls to the hub when it has no such token. Set per run,
+    // never on disk.
+    personId?: string
     // The coworker the hub knows this agent as, when it is not itself: a delegate exists only on
     // the engine, so it calls the hub's apps as the coworker that spawned it. Set at runtime, never
     // read from the config, which the agent can edit.

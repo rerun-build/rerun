@@ -9,7 +9,7 @@ process.env.RERUN_API_KEY = 'engine-token'
 const { afterEach, describe, expect, it, vi } = await import('vitest')
 const { callHub } = await import('./hub.js')
 const { HUB_ROUTES, hubBaseUrl, hubFetch, hubLinked, hubRead } = await import('./hub-fetch.js')
-const { FOREMAN_HUB_TOKEN_HEADER } = await import('@rerun/contracts')
+const { FOREMAN_HUB_TOKEN_HEADER, RUN_PERSON_HEADER } = await import('@rerun/contracts')
 
 const originalFetch = globalThis.fetch
 
@@ -56,6 +56,17 @@ describe('callHub', () => {
 
         expect(fetchMock.mock.calls[0][1].headers).toMatchObject({ 'x-rerun-agent': 'agent-1', [FOREMAN_HUB_TOKEN_HEADER]: 'signed-for-ann' })
         expect(fetchMock.mock.calls[1][1].headers).toMatchObject({ [FOREMAN_HUB_TOKEN_HEADER]: 'from-the-call' })
+    })
+
+    it('names the person of a run that has no token to hand back, and only then', async () => {
+        const fetchMock = mockFetch(async () => Response.json({}))
+
+        await callHub({ id: 'agent-1', personId: 'member-b' }, 'search_services', {})
+        await callHub({ id: 'agent-1', personId: 'member-b', hubToken: 'signed-for-b' }, 'search_services', {})
+
+        expect(fetchMock.mock.calls[0][1].headers).toMatchObject({ [RUN_PERSON_HEADER]: 'member-b' })
+        expect(fetchMock.mock.calls[1][1].headers).toMatchObject({ [FOREMAN_HUB_TOKEN_HEADER]: 'signed-for-b' })
+        expect(fetchMock.mock.calls[1][1].headers).not.toHaveProperty(RUN_PERSON_HEADER)
     })
 
     it('includes the response body in the error of a failed call', async () => {

@@ -29,6 +29,12 @@ describe('verifyDesktopTicket', () => {
         expect(verify(ticket({ exp: 2_000, agent: 'a1', mode: 'own' }), 1_000)).toEqual({ agentId: 'a1', mode: 'drive' })
     })
 
+    it('names the person it was signed for, when it says who', async () => {
+        const verify = await verifierWith(KEY)
+        expect(verify(ticket({ exp: 2_000, agent: 'a1', mode: 'watch', person: 'member-b' }), 1_000)).toEqual({ agentId: 'a1', mode: 'watch', personId: 'member-b' })
+        expect(verify(ticket({ exp: 2_000, agent: 'a1', mode: 'watch', person: 7 }), 1_000)).toEqual({ agentId: 'a1', mode: 'watch' })
+    })
+
     it('refuses an expired ticket', async () => {
         const verify = await verifierWith(KEY)
         expect(verify(ticket({ exp: 999, agent: 'a1' }), 1_000)).toBeNull()

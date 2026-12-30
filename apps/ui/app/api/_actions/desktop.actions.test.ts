@@ -20,7 +20,7 @@ const conn = { baseUrl: 'https://engine.test', apiKey: 'box-key' }
 describe('openDesktopAction', () => {
     beforeEach(() => {
         vi.clearAllMocks()
-        vi.mocked(requireWorkspaceContext).mockResolvedValue({ authUser: { is_anonymous: false }, workspace: { id: 7 } } as never)
+        vi.mocked(requireWorkspaceContext).mockResolvedValue({ userId: 'member-b', authUser: { is_anonymous: false }, workspace: { id: 7 } } as never)
         vi.mocked(assertPermissionOnAgent).mockResolvedValue({ agent: { workspace_id: 7, space_id: null, engine_agent_id: 'engine-agent' } } as never)
         vi.mocked(resolveWorkspaceDesktop).mockResolvedValue({ conn, socketBase: 'wss://host.test/box/10/desktop/ws' })
         vi.mocked(desktopSocketUrl).mockReturnValue('wss://host.test/box/10/desktop/ws?ticket=t')
@@ -46,7 +46,7 @@ describe('openDesktopAction', () => {
         })
         await expect(openDesktopAction('agent', 'watch', 'Europe/Paris')).resolves.toEqual({ ok: true, socketUrl: 'wss://host.test/box/10/desktop/ws?ticket=t', dock: true })
         expect(engine.startDesktop).toHaveBeenCalledWith(conn, 'engine-agent', 'Europe/Paris')
-        expect(desktopSocketUrl).toHaveBeenCalledWith(expect.anything(), 'engine-agent', 'watch')
+        expect(desktopSocketUrl).toHaveBeenCalledWith(expect.anything(), { engineAgentId: 'engine-agent', mode: 'watch', personId: 'member-b' })
     })
 
     it('keeps the launchers of the app for a machine that reports no screen of its own', async () => {
@@ -58,7 +58,7 @@ describe('openDesktopAction', () => {
 describe('startTakeoverAction', () => {
     beforeEach(() => {
         vi.clearAllMocks()
-        vi.mocked(requireWorkspaceContext).mockResolvedValue({ authUser: { is_anonymous: false }, workspace: { id: 7 } } as never)
+        vi.mocked(requireWorkspaceContext).mockResolvedValue({ userId: 'member-b', authUser: { is_anonymous: false }, workspace: { id: 7 } } as never)
         vi.mocked(assertPermissionOnAgent).mockResolvedValue({ agent: { workspace_id: 7, space_id: null, engine_agent_id: 'engine-agent' } } as never)
         vi.mocked(resolveWorkspaceDesktop).mockResolvedValue({ conn, socketBase: 'wss://host.test/box/10/desktop/ws' })
         vi.mocked(engine.startTakeover).mockResolvedValue(undefined)
@@ -78,7 +78,7 @@ describe('startTakeoverAction', () => {
 describe('finishTakeoverAction', () => {
     beforeEach(() => {
         vi.clearAllMocks()
-        vi.mocked(requireWorkspaceContext).mockResolvedValue({ authUser: { is_anonymous: false }, workspace: { id: 7 } } as never)
+        vi.mocked(requireWorkspaceContext).mockResolvedValue({ userId: 'member-b', authUser: { is_anonymous: false }, workspace: { id: 7 } } as never)
         vi.mocked(assertPermissionOnAgent).mockResolvedValue({ agent: { workspace_id: 7, space_id: null, engine_agent_id: 'engine-agent' } } as never)
         vi.mocked(resolveWorkspaceDesktop).mockResolvedValue({ conn, socketBase: 'wss://host.test/box/10/desktop/ws' })
     })
