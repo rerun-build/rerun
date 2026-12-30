@@ -70,7 +70,7 @@ export const Transcript = memo(function Transcript({ messages, from, to, busy, c
     const branches = (rows: ThreadItem[] | undefined) => rows?.map(thread => <ThreadBranch key={thread.id} thread={thread} onOpen={onOpenThread} />)
     return (
         <>
-            {from === 0 && startedBy && <StartedByBanner startedBy={startedBy} />}
+            {from === 0 && !olderLeft && startedBy && <StartedByBanner startedBy={startedBy} />}
             {from === 0 && branches(threadRows.leading)}
             {from === 0 && !olderLeft && <RoutineRunLines lines={runLines?.get(-1)} />}
             <TimedTurns

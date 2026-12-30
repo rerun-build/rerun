@@ -1,31 +1,31 @@
-import { StyleSheet, View } from 'react-native'
+import { agentKindOfEngineId } from '@rerun/contracts'
 import { useTranslations } from 'use-intl'
 
-import { AgentBuddy } from '@/components/buddy/AgentBuddy'
 import { AppText } from '@/components/ui/AppText'
-import { useTheme } from '@/theme/theme'
-import { fonts, radius, spacing, withAlpha } from '@/theme/tokens'
+import { CoworkerFace } from '@/components/ui/CoworkerFace'
+import { fonts } from '@/theme/tokens'
+
+import { ThreadDivider } from './ThreadDivider'
 
 export type StartedBy = { agentId: string | null; name: string }
 
-// The web's header over a conversation another coworker opened (AgentSheetChat): who started it,
+// The web's StartedByDivider, at the head of a conversation another coworker opened: who started it,
 // so the first message does not read as the person's own.
 export function StartedByBanner({ startedBy }: { startedBy: StartedBy }) {
-    const theme = useTheme()
     const t = useTranslations('mobileChat.origins')
-    return (
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, padding: spacing.md, borderRadius: radius.md, borderCurve: 'continuous', borderWidth: StyleSheet.hairlineWidth * 2, borderColor: theme.border, backgroundColor: withAlpha(theme.muted, 0.5) }}>
-            {startedBy.agentId && <AgentBuddy agentId={startedBy.agentId} size={20} mood="idle" animated={false} facing="right" />}
-            <AppText variant="footnote" tone="muted" style={{ flex: 1 }}>
-                {t.rich('startedBy', {
-                    name: startedBy.name,
-                    strong: chunks => (
-                        <AppText variant="footnote" style={{ fontFamily: fonts.medium }}>
-                            {chunks}
-                        </AppText>
-                    ),
-                })}
+    const sentence = t.rich('startedBy', {
+        name: startedBy.name,
+        strong: chunks => (
+            <AppText key="name" variant="caption" style={{ fontFamily: fonts.medium }}>
+                {chunks}
             </AppText>
-        </View>
+        ),
+    })
+    return (
+        <ThreadDivider
+            symbol="messages-square"
+            accessory={startedBy.agentId ? <CoworkerFace coworker={{ id: startedBy.agentId, kind: agentKindOfEngineId(startedBy.agentId), status: 'idle' }} size={20} animated={false} /> : undefined}
+            pieces={[{ kind: 'text', text: sentence, shrink: true, lines: 2 }]}
+        />
     )
 }

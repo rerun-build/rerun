@@ -62,17 +62,24 @@ function WaveLine({ side, flowing }: { side: 'left' | 'right'; flowing: boolean 
 // What the divider reads, in the web's order: what happened, then names and links one dot apart.
 // `shrink`: what gives way on a narrow screen, cut short rather than pushing the rest out. A name
 // does unless told otherwise, a text or a link does not.
-export type DividerPiece = { kind: 'text'; text: string; shrink?: boolean } | { kind: 'name'; text: string; shrink?: boolean } | { kind: 'link'; text: string; onPress: () => void; shrink?: boolean }
+// `lines`: how many a text may take before it is cut.
+export type DividerPiece = { kind: 'text'; text: ReactNode; shrink?: boolean; lines?: number } | { kind: 'name'; text: string; shrink?: boolean } | { kind: 'link'; text: string; onPress: () => void; shrink?: boolean }
+
+const blankBeside = (lines: { x: number }[]) => (lines.length > 1 ? Math.max(0, Math.min(...lines.map(line => line.x))) : 0)
 
 // `onToggle`: the label folds what it sums up, under a chevron, like the web's folded routine checks.
 // `tint` colours the whole label, a failure in the destructive tone.
 export function ThreadDivider({ symbol, symbolTint, flowing = false, pieces, accessory, tint, expanded, onToggle }: { symbol: IconName; symbolTint?: string; flowing?: boolean; pieces: DividerPiece[]; accessory?: ReactNode; tint?: string; expanded?: boolean; onToggle?: () => void }) {
     const theme = useTheme()
+    // A centred text of several lines keeps the whole width, blank on both sides: what stands before it
+    // moves over that blank, against its longest line.
+    const [blank, setBlank] = useState(0)
     const label = (
         <>
-            {accessory ?? <Icon name={symbol} size={13} color={symbolTint ?? tint ?? theme.mutedForeground} />}
+            <View style={{ transform: [{ translateX: RIGHT_TO_LEFT ? -blank : blank }] }}>{accessory ?? <Icon name={symbol} size={13} color={symbolTint ?? tint ?? theme.mutedForeground} />}</View>
             {pieces.map((piece, i) => {
                 const shrinks = piece.shrink ?? piece.kind === 'name'
+                const lines = piece.kind === 'text' ? (piece.lines ?? 1) : 1
                 return (
                     <View key={i} style={{ flexDirection: 'row', alignItems: 'center', gap: 6, flexShrink: shrinks ? 1 : 0, minWidth: shrinks ? 64 : undefined }}>
                         {i > 0 && (
@@ -89,7 +96,7 @@ export function ThreadDivider({ symbol, symbolTint, flowing = false, pieces, acc
                                 )}
                             </Pressable>
                         ) : (
-                            <AppText variant="caption" tone={piece.kind === 'name' ? 'default' : 'muted'} numberOfLines={1} style={{ fontFamily: piece.kind === 'name' ? fonts.medium : undefined, flexShrink: shrinks ? 1 : 0, ...(tint ? { color: tint } : {}) }}>
+                            <AppText variant="caption" tone={piece.kind === 'name' ? 'default' : 'muted'} numberOfLines={lines} onTextLayout={lines > 1 ? event => setBlank(blankBeside(event.nativeEvent.lines)) : undefined} style={{ fontFamily: piece.kind === 'name' ? fonts.medium : undefined, textAlign: lines > 1 ? 'center' : undefined, flexShrink: shrinks ? 1 : 0, ...(tint ? { color: tint } : {}) }}>
                                 {piece.text}
                             </AppText>
                         )}
