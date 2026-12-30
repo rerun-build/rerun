@@ -36,8 +36,9 @@ export type ShellSettings = {
     notchIsland?: StoredNotchIsland
     // Where a link to another site opens; unset, the system's browser.
     linkTarget?: 'app' | 'browser'
-    // Animations stop while the computer runs on battery (battery-motion.ts). Off unless turned on.
-    reduceMotionOnBattery?: boolean
+    // Whether animations stop while the computer runs on battery (battery-motion-state.ts), once the person
+    // chose. Older shells stored `reduceMotionOnBattery: false` along with any other setting: not read.
+    batteryMotion?: 'reduce' | 'keep'
     // Animations go on while the window is on screen behind another app. On unless turned off.
     animateWhenUnfocused?: boolean
     // The app's own Reduce motion switch, as its window last published it, for the shell's own pages.

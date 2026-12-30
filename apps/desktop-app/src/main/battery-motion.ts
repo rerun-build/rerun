@@ -1,6 +1,6 @@
 import { BrowserWindow, powerMonitor } from 'electron'
 import { IPC_EVENTS } from '../shared/ipc-channels'
-import { batteryMotionTracker, type BatteryMotionTracker } from './battery-motion-state'
+import { batteryMotionTracker, reducesMotionOnBattery, type BatteryMotionTracker } from './battery-motion-state'
 import { readSettings } from './settings'
 
 // Electron tells a change of power source on macOS and Windows only.
@@ -11,7 +11,7 @@ let tracker: BatteryMotionTracker | null = null
 // Created once the app is ready: powerMonitor answers nothing before.
 function batteryMotion(): BatteryMotionTracker {
     tracker ??= batteryMotionTracker({
-        enabled: () => batteryMotionSupported && readSettings().reduceMotionOnBattery === true,
+        enabled: () => batteryMotionSupported && reducesMotionOnBattery(readSettings()),
         onBattery: () => powerMonitor.isOnBatteryPower(),
         send: (reducesMotion) => {
             // The dock, the island and Quick ask are pages of the app too, each in its own window.

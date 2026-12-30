@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { batteryMotionTracker } from '../src/main/battery-motion-state'
+import { batteryMotionChoice, batteryMotionTracker, reducesMotionOnBattery } from '../src/main/battery-motion-state'
 
 function setup(initial: { enabled: boolean; onBattery: boolean }) {
     const state = { ...initial }
@@ -43,5 +43,24 @@ describe('batteryMotionTracker', () => {
         state.enabled = false
         tracker.refresh()
         expect(sent).toEqual([true, false])
+    })
+})
+
+describe('the battery setting', () => {
+    it('stops animations on battery until the person says otherwise', () => {
+        expect(reducesMotionOnBattery({})).toBe(true)
+        expect(reducesMotionOnBattery({ batteryMotion: 'keep' })).toBe(false)
+        expect(reducesMotionOnBattery({ batteryMotion: 'reduce' })).toBe(true)
+    })
+
+    it('does not take the `false` older shells stored with every other setting for a choice', () => {
+        const stored = JSON.parse('{ "closeToTray": true, "reduceMotionOnBattery": false }')
+        expect(reducesMotionOnBattery(stored)).toBe(true)
+    })
+
+    it('stores a choice only when that switch moved', () => {
+        expect(batteryMotionChoice({ closeToTray: false })).toEqual({})
+        expect(batteryMotionChoice({ reduceMotionOnBattery: false })).toEqual({ batteryMotion: 'keep' })
+        expect(batteryMotionChoice({ reduceMotionOnBattery: true })).toEqual({ batteryMotion: 'reduce' })
     })
 })

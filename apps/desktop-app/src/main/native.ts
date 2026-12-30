@@ -9,6 +9,7 @@ import trayTemplate from '../../resources/tray/trayTemplate.png?asset'
 import trayTemplate2x from '../../resources/tray/trayTemplate@2x.png?asset'
 import { IPC_EVENTS } from '../shared/ipc-channels'
 import { batteryMotionSupported, refreshBatteryMotion } from './battery-motion'
+import { batteryMotionChoice, reducesMotionOnBattery } from './battery-motion-state'
 import { setCoworkerDockEnabled } from './coworker-dock'
 import { notchIslandSettings, setNotchIsland } from './notch-island'
 import { storedDockPlacement } from './coworker-dock-placement'
@@ -100,7 +101,7 @@ export function desktopSettings(): DesktopSettings {
         coworkerDock: storedDockPlacement(settings.coworkerDock).enabled,
         ...(process.platform === 'darwin' ? { notchIsland: notchIslandSettings().enabled, notchIslandSounds: notchIslandSettings().sounds } : {}),
         linkTarget: settings.linkTarget === 'app' ? 'app' : 'browser',
-        ...(batteryMotionSupported ? { reduceMotionOnBattery: settings.reduceMotionOnBattery === true } : {}),
+        ...(batteryMotionSupported ? { reduceMotionOnBattery: reducesMotionOnBattery(settings) } : {}),
         animateWhenUnfocused: settings.animateWhenUnfocused !== false,
     }
 }
@@ -122,9 +123,10 @@ export function changeDesktopSettings(patch: Partial<DesktopSettings>): DesktopS
         next.notchIsland = notchIslandSettings().enabled
         next.notchIslandSounds = notchIslandSettings().sounds
     }
-    if (batteryMotionSupported && typeof patch.reduceMotionOnBattery === 'boolean') next.reduceMotionOnBattery = patch.reduceMotionOnBattery
+    const batteryChoice = batteryMotionSupported ? batteryMotionChoice(patch) : {}
+    if (batteryChoice.batteryMotion) next.reduceMotionOnBattery = reducesMotionOnBattery(batteryChoice)
     if (typeof patch.animateWhenUnfocused === 'boolean') next.animateWhenUnfocused = patch.animateWhenUnfocused
-    updateSettings({ openAtLogin: next.openAtLogin, closeToTray: next.closeToTray, linkTarget: next.linkTarget, reduceMotionOnBattery: next.reduceMotionOnBattery, animateWhenUnfocused: next.animateWhenUnfocused })
+    updateSettings({ openAtLogin: next.openAtLogin, closeToTray: next.closeToTray, linkTarget: next.linkTarget, animateWhenUnfocused: next.animateWhenUnfocused, ...batteryChoice })
     refreshBatteryMotion()
     // The switch of the web apps that predate the recorder: off clears the shortcut, on restores the default.
     if (typeof patch.quickAsk === 'boolean' && patch.quickAsk !== next.quickAsk) return changeQuickAskShortcut('text', patch.quickAsk ? defaultQuickAskAccelerator(shellPlatform()) : null).settings

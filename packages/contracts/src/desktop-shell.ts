@@ -468,7 +468,7 @@ export type DesktopShellApi = {
         move?(x: number): void
     }
     // Only with the `batteryMotion` capability, in every window of the app. True while the computer runs
-    // on battery and the person asked for animations to stop then (`DesktopSettings.reduceMotionOnBattery`).
+    // on battery and animations stop then (`DesktopSettings.reduceMotionOnBattery`).
     batteryMotion?: {
         // The answer when the page loaded, read before its first render.
         reducesMotion: boolean

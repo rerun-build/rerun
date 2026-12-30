@@ -38,7 +38,7 @@ function storedSetting(): boolean {
 // Kept here as well as in storage: a device that refuses to save the choice still gets it for the page.
 let manualReduces = false
 
-// The desktop app on battery, when the person asked it to stop animations then. Never saved: the
+// The desktop app on battery, unless the person keeps its animations then. Never saved: the
 // Reduce motion switch keeps what the person set by hand.
 let batteryReduces = false
 

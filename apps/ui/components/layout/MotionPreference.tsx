@@ -14,7 +14,7 @@ if (startingShell?.batteryMotion) setBatteryReducesMotion(startingShell.batteryM
 // of the workspace menu does not go through here: setReduceMotion skips every motion animation itself,
 // mounted ones included.
 // Mounted in every window of the desktop app (the dock and the island included), which stop their
-// animations while the computer runs on battery when the person asked for it.
+// animations while the computer runs on battery unless the person turned that off.
 export function MotionPreference({ children }: { children: ReactNode }) {
     useEffect(() => {
         const shell = desktopShell('batteryMotion')
