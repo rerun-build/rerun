@@ -74,6 +74,8 @@ export type McpTokenBundle = {
     clientSecret?: string
     tokenAuthMethod?: TokenAuthMethod
     resource?: string
+    // Rerun owns this OAuth app: the hub refreshes the token for the engine.
+    hubRefresh?: boolean
     obtainedAt?: number
 }
 

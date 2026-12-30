@@ -1,5 +1,6 @@
 import { resolveAgentTarget } from '@/app/api/_services/chat.service'
 import { putMcpToken } from '@/lib/engine/client'
+import { getManagedProvider } from '@/lib/managed/registry'
 import type { ParkedSignIn } from '@/lib/oauth/pending-grant'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { markComposioAuthorized } from '@/app/api/_services/services.service'
@@ -38,24 +39,35 @@ describe('finishParkedSignIn', () => {
         vi.unstubAllEnvs()
     })
 
-    it('reads the Asana secret from the environment at the claim, the parked bundle never held it', async () => {
+    it('marks an Asana token for a refresh by the hub, without the secret', async () => {
         await finishParkedSignIn('agent-1', ACTOR, parkedMcp())
 
         expect(resolveAgentTarget).toHaveBeenCalledWith('agent-1', 'apps.connect', ACTOR)
-        expect(putMcpToken).toHaveBeenCalledWith(CONN, 'engine-agent', 'asana', { ...TOKEN, clientId: 'asana-id', clientSecret: 'asana-secret' })
+        expect(putMcpToken).toHaveBeenCalledWith(CONN, 'engine-agent', 'asana', { ...TOKEN, clientId: 'asana-id', hubRefresh: true })
     })
 
-    it('reads the GitHub secret from the environment at the claim, for the engine to refresh its 8-hour tokens', async () => {
+    it('marks an 8-hour GitHub token for a refresh by the hub, without the secret', async () => {
         await finishParkedSignIn('agent-1', ACTOR, parkedMcp({ serverName: 'github', mcpUrl: 'https://api.githubcopilot.com/mcp/', token: { ...TOKEN, clientId: 'gh-id' } }))
 
-        expect(putMcpToken).toHaveBeenCalledWith(CONN, 'engine-agent', 'github', { ...TOKEN, clientId: 'gh-id', clientSecret: 'gh-secret' })
+        expect(putMcpToken).toHaveBeenCalledWith(CONN, 'engine-agent', 'github', { ...TOKEN, clientId: 'gh-id', hubRefresh: true })
     })
 
-    it('keeps the GitHub secret on the hub for a token that cannot be refreshed', async () => {
+    it('marks nothing on a GitHub token that cannot be refreshed', async () => {
         const token = { accessToken: 'at', tokenEndpoint: TOKEN.tokenEndpoint, obtainedAt: 1, clientId: 'gh-id' }
         await finishParkedSignIn('agent-1', ACTOR, parkedMcp({ serverName: 'github', mcpUrl: 'https://api.githubcopilot.com/mcp/', token }))
 
-        expect(putMcpToken).toHaveBeenCalledWith(CONN, 'engine-agent', 'github', { ...token, clientSecret: undefined })
+        expect(putMcpToken).toHaveBeenCalledWith(CONN, 'engine-agent', 'github', token)
+    })
+
+    it('marks the token of a managed app claimed by the phone for a refresh by the hub, without the secret', async () => {
+        vi.stubEnv('ACME_ID', 'acme-id')
+        vi.stubEnv('ACME_SECRET', 'acme-secret')
+        vi.mocked(getManagedProvider).mockReturnValue({ id: 'acme', label: 'Acme', oauth: { tokenEndpoint: 'https://acme.test/token', clientIdEnv: 'ACME_ID', clientSecretEnv: 'ACME_SECRET' }, tools: [] } as never)
+
+        await finishParkedSignIn('agent-1', ACTOR, { kind: 'managed', key: 'acme', provider: 'acme', serverName: 'acme', token: { accessToken: 'at', refreshToken: 'rt' } })
+
+        expect(putMcpToken).toHaveBeenCalledWith(CONN, 'engine-agent', 'acme', expect.objectContaining({ accessToken: 'at', clientId: 'acme-id', hubRefresh: true }))
+        expect(JSON.stringify(vi.mocked(putMcpToken).mock.calls)).not.toContain('acme-secret')
     })
 
     it('writes a bundle parked by a hub that named no MCP server as it is', async () => {

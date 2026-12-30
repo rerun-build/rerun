@@ -321,7 +321,8 @@ describe('connectVaultManaged', () => {
 
     it("puts the token under the entry's server with Rerun's own client, then turns it active under its email", async () => {
         await connectVaultManaged(CTX, 'item-2', 'typeform', { accessToken: 'at', refreshToken: 'rt' }, 'ops@acme.test')
-        expect(putVaultToken).toHaveBeenCalledWith(CONN, 'item-2', 'typeform-k3x9ab', expect.objectContaining({ accessToken: 'at', refreshToken: 'rt', tokenEndpoint: 'https://tf.test/token', clientId: 'tf-id', clientSecret: 'tf-secret' }))
+        expect(putVaultToken).toHaveBeenCalledWith(CONN, 'item-2', 'typeform-k3x9ab', expect.objectContaining({ accessToken: 'at', refreshToken: 'rt', tokenEndpoint: 'https://tf.test/token', clientId: 'tf-id', hubRefresh: true }))
+        expect(JSON.stringify(vi.mocked(putVaultToken).mock.calls)).not.toContain('tf-secret')
         expect(patchVaultItem).toHaveBeenCalledWith(CONN, 'item-2', { status: 'active', managed: { provider: 'typeform', serverName: 'typeform-k3x9ab', accountEmail: 'ops@acme.test' }, label: 'ops@acme.test' })
     })
 

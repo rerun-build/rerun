@@ -112,8 +112,9 @@ describe('GET /api/oauth/managed/[provider]/callback', () => {
             { baseUrl: 'https://engine.test', apiKey: null },
             'engine-agent',
             'acme',
-            expect.objectContaining({ accessToken: 'access', tokenEndpoint: 'https://acme.test/token', clientId: 'acme-id', clientSecret: 'acme-secret' }),
+            expect.objectContaining({ accessToken: 'access', tokenEndpoint: 'https://acme.test/token', clientId: 'acme-id', hubRefresh: true }),
         )
+        expect(JSON.stringify(vi.mocked(putMcpToken).mock.calls)).not.toContain('acme-secret')
         expect(markManagedAuthorized).toHaveBeenCalledWith('agent-1', 'acme', 'me@acme.test', { kind: 'workspace', workspaceId: SESSION_WORKSPACE })
         expect(deletesStateCookie(res)).toBe(true)
     })

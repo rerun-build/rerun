@@ -83,13 +83,12 @@ export async function exchangeManagedCode(cfg: Pick<ManagedOAuthConfig, 'tokenEn
     }
 }
 
-// What the engine keeps to refresh the token by itself. The client secret is read here, at the last
-// moment, and never travels with the token before that.
+// What the engine keeps of the sign-in: the hub refreshes the token for it, with the secret it keeps.
 export function managedTokenBundle(provider: ManagedProvider, token: ManagedToken): McpTokenBundle {
     const clientId = process.env[provider.oauth.clientIdEnv]
     const clientSecret = process.env[provider.oauth.clientSecretEnv]
     if (!clientId || !clientSecret) throw new AppError('providerNotConfigured', { provider: provider.label })
-    return { ...token, tokenEndpoint: provider.oauth.tokenEndpoint, clientId, clientSecret, ...(provider.oauth.tokenAuthMethod ? { tokenAuthMethod: provider.oauth.tokenAuthMethod } : {}), obtainedAt: Date.now() }
+    return { ...token, tokenEndpoint: provider.oauth.tokenEndpoint, clientId, hubRefresh: true, ...(provider.oauth.tokenAuthMethod ? { tokenAuthMethod: provider.oauth.tokenAuthMethod } : {}), obtainedAt: Date.now() }
 }
 
 export function encodeManagedContext(ctx: ManagedOAuthContext): string {

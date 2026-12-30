@@ -39,6 +39,7 @@ const tokenSchema = z.looseObject({
     tokenEndpoint: optionalText,
     clientId: optionalText,
     clientSecret: optionalText,
+    hubRefresh: z.boolean().optional(),
     resource: optionalText,
     obtainedAt: optionalNumber,
 })

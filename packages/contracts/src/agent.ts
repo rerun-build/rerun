@@ -401,6 +401,8 @@ export const mcpTokenSchema = z.object({
     tokenAuthMethod: tokenAuthMethodSchema.optional(),
     // The RFC 8707 resource the sign-in named: some authorization servers refuse a refresh without it.
     resource: z.string().optional(),
+    // Rerun owns this OAuth app: the hub refreshes the token for the engine.
+    hubRefresh: z.boolean().optional(),
     obtainedAt: z.number().optional(),
 })
 

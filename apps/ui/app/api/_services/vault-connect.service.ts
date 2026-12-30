@@ -6,7 +6,7 @@ import { requestingDesktop, vaultConnectUrl } from '@/app/api/v1/_lib/service-vi
 import { ApiError } from '@/lib/api-error'
 import { putVaultToken } from '@/lib/engine/vault-client'
 import { AppError, refusal } from '@/lib/i18n/action-error'
-import { engineClientSecret } from '@/lib/mcp-oauth'
+import { engineRefreshFields } from '@/lib/mcp-oauth'
 import { appReturnBase } from '@/lib/oauth/app-return'
 import type { ConnectTarget } from '@rerun/contracts'
 
@@ -52,6 +52,6 @@ export async function claimVaultSignIn(itemId: string, claim: string, { actor, a
         return
     }
     if (parked.kind !== 'mcp' || !item.oauth || parked.serverName !== item.oauth.serverName || parked.mcpUrl !== item.oauth.url) throw new ApiError(409, refusal('signInForAnotherServer'))
-    await putVaultToken(conn, item.id, parked.serverName, { ...parked.token, clientSecret: engineClientSecret({ ...parked.token, mcpUrl: item.oauth.url }) })
+    await putVaultToken(conn, item.id, parked.serverName, { ...parked.token, ...engineRefreshFields({ ...parked.token, mcpUrl: item.oauth.url }) })
     if (activate) await markVaultEntryAuthorized(item.id, member)
 }

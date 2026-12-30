@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { type OAuthContext, asksForSignIn, buildAuthorizeUrl, callbackUrl, clientMetadataDocument, decodeContext, discoverAuthServer, encodeContext, engineClientSecret, exchangeCode, registerClient, resolveClient } from './mcp-oauth'
+import { type OAuthContext, asksForSignIn, buildAuthorizeUrl, callbackUrl, clientMetadataDocument, decodeContext, discoverAuthServer, encodeContext, engineRefreshFields, exchangeCode, registerClient, resolveClient } from './mcp-oauth'
 import { LINEAR_BUDGET_MS } from '@/test/time-budget'
 
 const PUBLIC_ADDRESS = [{ address: '93.184.216.34', family: 4 }]
@@ -603,7 +603,7 @@ describe('exchangeCode', () => {
         const [url, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit]
         expect(url).toBe('https://public-api.wordpress.com/oauth2/token')
         expect(new URLSearchParams(init.body as string).get('client_secret')).toBe('wpcom-secret')
-        expect(engineClientSecret(wordpress)).toBeUndefined()
+        expect(engineRefreshFields(wordpress)).toEqual({})
         vi.unstubAllEnvs()
     })
 
@@ -631,7 +631,7 @@ describe('exchangeCode', () => {
         expect(body.get('code_verifier')).toBe('v')
         expect(body.get('client_secret')).toBeNull()
         expect(body.get('resource')).toBe('https://mcp.niftypm.com')
-        expect(engineClientSecret(nifty)).toBeUndefined()
+        expect(engineRefreshFields(nifty)).toEqual({})
         vi.unstubAllEnvs()
     })
 
@@ -655,7 +655,7 @@ describe('exchangeCode', () => {
     })
 })
 
-describe('engineClientSecret', () => {
+describe('engineRefreshFields', () => {
     const ASANA = { ...CTX, mcpUrl: 'https://mcp.asana.com/v2/mcp', clientId: 'asana-id', refreshToken: 'rt' }
     const GITHUB = { ...CTX, mcpUrl: 'https://api.githubcopilot.com/mcp/', clientId: 'gh-id', refreshToken: 'rt' }
 
@@ -670,37 +670,37 @@ describe('engineClientSecret', () => {
         vi.unstubAllEnvs()
     })
 
-    it('hands the engine the Asana secret, whose hour-long tokens it refreshes on its own', () => {
-        expect(engineClientSecret(ASANA)).toBe('asana-secret')
+    it('keeps the Asana secret on the hub, marking the token for a hub refresh instead', () => {
+        expect(engineRefreshFields(ASANA)).toEqual({ hubRefresh: true })
     })
 
-    it('hands the engine the GitHub secret, whose tokens may expire after 8 hours', () => {
-        expect(engineClientSecret(GITHUB)).toBe('gh-secret')
+    it('keeps the GitHub secret on the hub, marking the token for a hub refresh instead', () => {
+        expect(engineRefreshFields(GITHUB)).toEqual({ hubRefresh: true })
     })
 
-    it('keeps the GitHub secret on the hub for a token without a refresh token, as an OAuth App without expiration hands out', () => {
-        expect(engineClientSecret({ ...GITHUB, refreshToken: undefined })).toBeUndefined()
+    it('neither sends the GitHub secret nor marks a hub refresh for a token without a refresh token', () => {
+        expect(engineRefreshFields({ ...GITHUB, refreshToken: undefined })).toEqual({})
     })
 
-    it('never hands the Asana secret to another client id or another MCP server', () => {
-        expect(engineClientSecret({ ...ASANA, clientId: 'someone-else' })).toBeUndefined()
-        expect(engineClientSecret({ ...ASANA, mcpUrl: 'https://mcp.evil.example/mcp' })).toBeUndefined()
+    it('never marks a hub refresh for another client id or another MCP server, and sends no secret', () => {
+        expect(engineRefreshFields({ ...ASANA, clientId: 'someone-else' })).toEqual({})
+        expect(engineRefreshFields({ ...ASANA, mcpUrl: 'https://mcp.evil.example/mcp' })).toEqual({})
     })
 
-    it('hands the engine the Dropbox secret, whose short-lived tokens it refreshes on its own, and to no other client id', () => {
+    it('keeps the Dropbox secret on the hub too, and marks nothing for another client id', () => {
         vi.stubEnv('RERUN_DROPBOX_MCP_CLIENT_ID', 'dropbox-key')
         vi.stubEnv('RERUN_DROPBOX_MCP_CLIENT_SECRET', 'dropbox-secret')
-        expect(engineClientSecret({ mcpUrl: DROPBOX_MCP, clientId: 'dropbox-key', refreshToken: 'rt' })).toBe('dropbox-secret')
-        expect(engineClientSecret({ mcpUrl: DROPBOX_MCP, clientId: 'someone-else', refreshToken: 'rt' })).toBeUndefined()
+        expect(engineRefreshFields({ mcpUrl: DROPBOX_MCP, clientId: 'dropbox-key', refreshToken: 'rt' })).toEqual({ hubRefresh: true })
+        expect(engineRefreshFields({ mcpUrl: DROPBOX_MCP, clientId: 'someone-else', refreshToken: 'rt' })).toEqual({})
     })
 
-    it('passes a dynamically registered secret through', () => {
-        expect(engineClientSecret({ ...CTX, clientSecret: 'dcr-secret' })).toBe('dcr-secret')
+    it('passes a dynamically registered secret through, since its provider alone knows it', () => {
+        expect(engineRefreshFields({ ...CTX, clientSecret: 'dcr-secret' })).toEqual({ clientSecret: 'dcr-secret' })
     })
 
     it('answers from the MCP URL and client id alone, all a parked bundle still knows', () => {
-        expect(engineClientSecret({ mcpUrl: ASANA.mcpUrl, clientId: 'asana-id', refreshToken: 'rt' })).toBe('asana-secret')
-        expect(engineClientSecret({ mcpUrl: ASANA.mcpUrl, refreshToken: 'rt' })).toBeUndefined()
+        expect(engineRefreshFields({ mcpUrl: ASANA.mcpUrl, clientId: 'asana-id', refreshToken: 'rt' })).toEqual({ hubRefresh: true })
+        expect(engineRefreshFields({ mcpUrl: ASANA.mcpUrl, refreshToken: 'rt' })).toEqual({})
     })
 })
 

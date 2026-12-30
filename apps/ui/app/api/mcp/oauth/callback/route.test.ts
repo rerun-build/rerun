@@ -296,12 +296,13 @@ describe('GET /api/mcp/oauth/callback', () => {
             vi.stubEnv('RERUN_ASANA_MCP_CLIENT_SECRET', 'asana-secret')
         })
 
-        it('hands the engine the secret on the web path', async () => {
+        it('marks the token for a refresh by the hub on the web path, without the secret', async () => {
             withContext(ASANA)
 
             await callback({ code: 'code-1', state: STATE })
 
-            expect(putMcpToken).toHaveBeenCalledWith(expect.anything(), 'engine-agent', 'asana', expect.objectContaining({ accessToken: 'access', clientId: 'asana-id', clientSecret: 'asana-secret' }))
+            expect(putMcpToken).toHaveBeenCalledWith(expect.anything(), 'engine-agent', 'asana', expect.objectContaining({ accessToken: 'access', clientId: 'asana-id', hubRefresh: true }))
+            expect(JSON.stringify(vi.mocked(putMcpToken).mock.calls)).not.toContain('asana-secret')
         })
 
         it('parks the mobile bundle without the secret, naming the MCP server for the claim to read it again', async () => {
@@ -420,6 +421,18 @@ describe('GET /api/mcp/oauth/callback with a Vault', () => {
             expect(putVaultToken).toHaveBeenCalledWith(expect.anything(), 'item-1', 'acme', expect.objectContaining({ accessToken: 'access', tokenEndpoint: CONTEXT.tokenEndpoint, resource: CONTEXT.mcpUrl }))
             expect(putMcpToken).not.toHaveBeenCalled()
             expect(deletesStateCookie(res)).toBe(true)
+        })
+
+        it("marks the entry's token for a refresh by the hub when the client is Rerun's, without the secret", async () => {
+            vi.stubEnv('RERUN_ASANA_MCP_CLIENT_ID', 'asana-id')
+            vi.stubEnv('RERUN_ASANA_MCP_CLIENT_SECRET', 'asana-secret')
+            signedIn('admin')
+            withContext({ ...VAULT_CONTEXT, serverName: 'asana', mcpUrl: 'https://mcp.asana.com/v2/mcp', clientId: 'asana-id' })
+
+            await callback({ code: 'code-1', state: STATE })
+
+            expect(putVaultToken).toHaveBeenCalledWith(expect.anything(), 'item-1', 'asana', expect.objectContaining({ accessToken: 'access', clientId: 'asana-id', hubRefresh: true }))
+            expect(JSON.stringify(vi.mocked(putVaultToken).mock.calls)).not.toContain('asana-secret')
         })
 
         // RER-1282: the secret of the person's own app is read from the entry for the exchange, never

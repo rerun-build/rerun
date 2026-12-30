@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { ManagedOAuthConfig } from '@/lib/managed/types'
-import { type ManagedOAuthContext, buildManagedAuthorizeUrl, decodeManagedContext, encodeManagedContext, exchangeManagedCode, managedCallbackUrl } from './oauth'
+import type { ManagedOAuthConfig, ManagedProvider } from '@/lib/managed/types'
+import { type ManagedOAuthContext, buildManagedAuthorizeUrl, decodeManagedContext, encodeManagedContext, exchangeManagedCode, managedCallbackUrl, managedTokenBundle } from './oauth'
 
 const CFG: ManagedOAuthConfig = {
     authorizationEndpoint: 'https://typeform.example/oauth/authorize',
@@ -78,6 +78,24 @@ describe('exchangeManagedCode', () => {
     it('throws when the token response has no access token', async () => {
         vi.stubGlobal('fetch', vi.fn().mockResolvedValue(Response.json({})))
         await expect(exchangeManagedCode(CFG, 'cid', 's', CTX, 'code')).rejects.toThrow('no access_token')
+    })
+})
+
+describe('managedTokenBundle', () => {
+    const provider: ManagedProvider = { id: 'p', label: 'P', oauth: { ...CFG, clientIdEnv: 'TEST_PROVIDER_ID', clientSecretEnv: 'TEST_PROVIDER_SECRET', tokenAuthMethod: 'client_secret_basic' }, tools: [] }
+    const token = { accessToken: 'at', refreshToken: 'rt', expiresAt: 10, scope: 'read' }
+
+    afterEach(() => vi.unstubAllEnvs())
+
+    it('hands the engine the access token and a hub-refresh marker, never the client secret', () => {
+        vi.stubEnv('TEST_PROVIDER_ID', 'the-id')
+        vi.stubEnv('TEST_PROVIDER_SECRET', 'the-secret')
+        const bundle = managedTokenBundle(provider, token)
+        expect(bundle.accessToken).toBe('at')
+        expect(bundle.clientId).toBe('the-id')
+        expect(bundle.tokenEndpoint).toBe(CFG.tokenEndpoint)
+        expect(bundle.hubRefresh).toBe(true)
+        expect('clientSecret' in bundle && bundle.clientSecret !== undefined).toBe(false)
     })
 })
 

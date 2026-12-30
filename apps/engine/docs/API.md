@@ -1167,7 +1167,10 @@ Both answer `{ "ok": true }`.
 
 Only `accessToken` is required; `obtainedAt` defaults to now. `resource` is the RFC 8707 resource
 indicator the sign-in sent: the engine sends it again on every refresh, and a server that matches it
-(BrowserAct) refuses a refresh without it with `invalid_target`.
+(BrowserAct) refuses a refresh without it with `invalid_target`. `hubRefresh: true` marks a token of an
+OAuth app Rerun owns: it comes without `clientSecret`, and the engine asks the app for a fresh one
+(`POST /api/engines/mcp-refresh`) instead of calling `tokenEndpoint`. Without the mark, a refresh that
+`tokenEndpoint` refuses for good is tried once through the app before the account is called signed out.
 
 ### `POST /agents/:id/automations/activate`
 

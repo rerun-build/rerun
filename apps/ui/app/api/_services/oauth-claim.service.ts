@@ -7,7 +7,7 @@ import { ApiError } from '@/lib/api-error'
 import { putConnectorToken } from '@/lib/vault/tokens'
 import { managedTokenBundle } from '@/lib/managed/oauth'
 import { getManagedProvider } from '@/lib/managed/registry'
-import { engineClientSecret } from '@/lib/mcp-oauth'
+import { engineRefreshFields } from '@/lib/mcp-oauth'
 import { claimSignIn, SIGN_IN_EXPIRED, SignInClaimError, type ParkedSignIn } from '@/lib/oauth/pending-grant'
 import { refusal } from '@/lib/i18n/action-error'
 import { discardAbandonedAccount } from './vault-sign-in.service'
@@ -40,8 +40,8 @@ async function storeParkedSignIn(agentId: string, actor: Actor, parked: ParkedSi
     }
     const { conn, engineAgentId } = await resolveAgentTarget(agentId, appConnectNeed(actor), actor)
     if (parked.kind === 'mcp') {
-        const clientSecret = parked.mcpUrl ? engineClientSecret({ ...parked.token, mcpUrl: parked.mcpUrl }) : parked.token.clientSecret
-        await putConnectorToken(conn, engineAgentId, parked.serverName, { ...parked.token, clientSecret })
+        const refresh = parked.mcpUrl ? engineRefreshFields({ ...parked.token, mcpUrl: parked.mcpUrl }) : {}
+        await putConnectorToken(conn, engineAgentId, parked.serverName, { ...parked.token, ...refresh })
         return
     }
     const provider = getManagedProvider(parked.provider)

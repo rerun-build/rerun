@@ -345,20 +345,19 @@ export async function registerClient(registrationEndpoint: string, redirectUri: 
 }
 
 // A public client has no clientSecretEnv: PKCE proves it at sign-in, and a refresh sends its id alone.
-type PreRegisteredClient = { mcpOrigin: string; clientIdEnv: string; clientSecretEnv?: string; engineRefreshes?: boolean; signIn?: SignInEndpoints }
+type PreRegisteredClient = { mcpOrigin: string; clientIdEnv: string; clientSecretEnv?: string; refreshEndpoint?: string; signIn?: SignInEndpoints }
 
 // For authorization servers offering neither DCR nor Client ID Metadata Documents, an OAuth app
 // registered by Rerun itself. Keyed on the MCP origin rather than the authorization server, so
-// another MCP server naming github.com as its issuer cannot borrow our app. Its secret never
-// reaches the browser or the context cookie, and reaches the engine token store only with a token
-// that carries a refresh token, from a provider whose token endpoint refuses a refresh without it.
-const PRE_REGISTERED_CLIENTS: PreRegisteredClient[] = [
+// another MCP server naming github.com as its issuer cannot borrow our app. Its secret
+// stays on the hub. `refreshEndpoint`: its tokens expire, so the engine asks the hub for a fresh one,
+// which the hub gets there (lib/oauth/rerun-client-refresh.ts).
+export const PRE_REGISTERED_CLIENTS: PreRegisteredClient[] = [
     // A GitHub App, or an OAuth App with token expiration on, hands out 8-hour tokens, and GitHub refuses a
-    // refresh without the secret (RER-1167). An OAuth App without expiration hands out no refresh token,
-    // so the secret stays on the hub.
-    { mcpOrigin: 'https://api.githubcopilot.com', clientIdEnv: 'RERUN_GITHUB_MCP_CLIENT_ID', clientSecretEnv: 'RERUN_GITHUB_MCP_CLIENT_SECRET', engineRefreshes: true },
+    // refresh without the secret (RER-1167). An OAuth App without expiration hands out no refresh token.
+    { mcpOrigin: 'https://api.githubcopilot.com', clientIdEnv: 'RERUN_GITHUB_MCP_CLIENT_ID', clientSecretEnv: 'RERUN_GITHUB_MCP_CLIENT_SECRET', refreshEndpoint: 'https://github.com/login/oauth/access_token' },
     // Asana access tokens last one hour and its token endpoint only takes authenticated clients.
-    { mcpOrigin: 'https://mcp.asana.com', clientIdEnv: 'RERUN_ASANA_MCP_CLIENT_ID', clientSecretEnv: 'RERUN_ASANA_MCP_CLIENT_SECRET', engineRefreshes: true },
+    { mcpOrigin: 'https://mcp.asana.com', clientIdEnv: 'RERUN_ASANA_MCP_CLIENT_ID', clientSecretEnv: 'RERUN_ASANA_MCP_CLIENT_SECRET', refreshEndpoint: 'https://app.asana.com/-/oauth_token' },
     // WordPress.com refuses to register a client from a datacenter address, the hub's included. Its OAuth 2.1
     // server only serves registered clients, so its app signs in on the OAuth 2 endpoints, whose `global`
     // token the MCP server accepts and which never expires.
@@ -378,7 +377,7 @@ const PRE_REGISTERED_CLIENTS: PreRegisteredClient[] = [
         mcpOrigin: 'https://mcp.dropbox.com',
         clientIdEnv: 'RERUN_DROPBOX_MCP_CLIENT_ID',
         clientSecretEnv: 'RERUN_DROPBOX_MCP_CLIENT_SECRET',
-        engineRefreshes: true,
+        refreshEndpoint: 'https://api.dropboxapi.com/oauth2/token',
         signIn: {
             authorizationEndpoint: 'https://www.dropbox.com/oauth2/authorize',
             tokenEndpoint: 'https://api.dropboxapi.com/oauth2/token',
@@ -394,7 +393,7 @@ const PRE_REGISTERED_CLIENTS: PreRegisteredClient[] = [
         mcpOrigin: 'https://api.xero.com',
         clientIdEnv: 'RERUN_XERO_MCP_CLIENT_ID',
         clientSecretEnv: 'RERUN_XERO_MCP_CLIENT_SECRET',
-        engineRefreshes: true,
+        refreshEndpoint: 'https://identity.xero.com/connect/token',
         signIn: {
             authorizationEndpoint: 'https://login.xero.com/identity/connect/authorize',
             tokenEndpoint: 'https://identity.xero.com/connect/token',
@@ -423,14 +422,14 @@ const PRE_REGISTERED_CLIENTS: PreRegisteredClient[] = [
 // redirect URIs, echoing ours back without registering it: HeyGen hands out "HeyGen MCP Default".
 const CLIENT_METADATA_DOCUMENT_FIRST = ['https://mcp.heygen.com']
 
-function preRegisteredClient(mcpUrl: string): { clientId: string; clientSecret?: string; engineRefreshes: boolean; signIn?: SignInEndpoints } | null {
+function preRegisteredClient(mcpUrl: string): { clientId: string; clientSecret?: string; hubRefreshes: boolean; signIn?: SignInEndpoints } | null {
     const origin = new URL(mcpUrl).origin
     const entry = PRE_REGISTERED_CLIENTS.find(client => client.mcpOrigin === origin)
     const clientId = entry && process.env[entry.clientIdEnv]
     if (!entry || !clientId) return null
     const clientSecret = entry.clientSecretEnv ? process.env[entry.clientSecretEnv] : undefined
     if (entry.clientSecretEnv && !clientSecret) return null
-    return { clientId, clientSecret, engineRefreshes: entry.engineRefreshes === true, signIn: entry.signIn }
+    return { clientId, clientSecret, hubRefreshes: entry.refreshEndpoint !== undefined, signIn: entry.signIn }
 }
 
 // Its client id is public, in every authorize URL: a registration of another server must not hand it back.
@@ -481,20 +480,22 @@ export async function resolveClient(metadata: DiscoveredMetadata, mcpUrl: string
 // the client id of the parked bundle.
 type ClientRef = { mcpUrl: string; clientId?: string; clientSecret?: string; refreshToken?: string }
 
-function clientSecret(ref: ClientRef, forEngine: boolean): string | undefined {
+// The secret the hub signs its own token exchange with.
+function clientSecretFor(ref: ClientRef): string | undefined {
     if (ref.clientSecret) return ref.clientSecret
     const preRegistered = preRegisteredClient(ref.mcpUrl)
     if (!preRegistered || preRegistered.clientId !== ref.clientId) return undefined
-    return forEngine && (!preRegistered.engineRefreshes || !ref.refreshToken) ? undefined : preRegistered.clientSecret
+    return preRegistered.clientSecret
 }
 
-function clientSecretFor(ref: ClientRef): string | undefined {
-    return clientSecret(ref, false)
-}
-
-// The secret the engine token store keeps to refresh on its own.
-export function engineClientSecret(ref: ClientRef): string | undefined {
-    return clientSecret(ref, true)
+// What the engine token store keeps to refresh later: the secret of a client that belongs to this
+// connection (registered by the server, or by the person), or the marker of a client of Rerun's, which
+// the hub refreshes.
+export function engineRefreshFields(ref: ClientRef): { clientSecret?: string; hubRefresh?: boolean } {
+    if (ref.clientSecret) return { clientSecret: ref.clientSecret }
+    const preRegistered = preRegisteredClient(ref.mcpUrl)
+    if (preRegistered && preRegistered.clientId === ref.clientId && preRegistered.hubRefreshes && ref.refreshToken) return { hubRefresh: true }
+    return {}
 }
 
 export function buildAuthorizeUrl(metadata: DiscoveredMetadata & Pick<SignInEndpoints, 'authorizeParams'>, ctx: OAuthContext, challenge: string, state: string): string {

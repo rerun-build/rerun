@@ -2,7 +2,7 @@ import { resolveAgentTarget } from '@/app/api/_services/chat.service'
 import { appConnectNeed } from '@/app/api/_auth/permissions'
 import { putConnectorToken } from '@/lib/vault/tokens'
 import { failedSignIn, oauthPopupResponse } from '@/lib/oauth/popup-result'
-import { OAUTH_COOKIE_PATH, OAUTH_COOKIE_PREFIX, type ExchangedToken, type OAuthContext, decodeContext, engineClientSecret, exchangeCode, oauthResource } from '@/lib/mcp-oauth'
+import { OAUTH_COOKIE_PATH, OAUTH_COOKIE_PREFIX, type ExchangedToken, type OAuthContext, decodeContext, engineRefreshFields, exchangeCode, oauthResource } from '@/lib/mcp-oauth'
 import type { McpTokenBundle } from '@/lib/engine/client'
 import { appReturnUrl } from '@/lib/oauth/app-return'
 import { callbackGrant, signInApp, type SignInClaim } from '@/lib/oauth/mobile-ticket'
@@ -138,7 +138,7 @@ export async function GET(req: Request) {
             }
             const vaultCtx = await vaultSignInContext(ctx.vault.workspaceId)
             const token = await exchange(ctx, code)
-            await putVaultToken(vaultCtx.conn, ctx.vault.itemId, ctx.serverName, { ...tokenBundle(ctx, token), clientSecret: engineClientSecret({ ...ctx, refreshToken: token.refreshToken }) })
+            await putVaultToken(vaultCtx.conn, ctx.vault.itemId, ctx.serverName, { ...tokenBundle(ctx, token), ...engineRefreshFields({ ...ctx, refreshToken: token.refreshToken }) })
             return finish({ ok: true })
         }
         const grant = callbackGrant(ctx)
@@ -148,7 +148,7 @@ export async function GET(req: Request) {
         const { conn, engineAgentId } = await resolveAgentTarget(ctx.agentId, appConnectNeed(actor), actor)
         const bundle = tokenBundle(ctx, await exchange(ctx, code))
         if (grant) return finish({ ok: true, claim: await parkSignIn(grant, { kind: 'mcp', serverName: ctx.serverName, mcpUrl: ctx.mcpUrl, token: bundle }) })
-        await putConnectorToken(conn, engineAgentId, ctx.serverName, { ...bundle, clientSecret: engineClientSecret({ ...ctx, refreshToken: bundle.refreshToken }) })
+        await putConnectorToken(conn, engineAgentId, ctx.serverName, { ...bundle, ...engineRefreshFields({ ...ctx, refreshToken: bundle.refreshToken }) })
         return finish({ ok: true })
     } catch (err) {
         return finish({ ok: false, ...refusalOf(err, 'authorizationFailed') })

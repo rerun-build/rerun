@@ -5,7 +5,7 @@ import { connectVaultManaged } from '@/app/api/_services/vault-sign-in.service'
 import { assertCanAdd, vaultContext } from '@/app/api/_services/vault.service'
 import { getVaultItem, putVaultToken } from '@/lib/engine/vault-client'
 import { AppError, refusal, refusalOf, type ActionRefusal } from '@/lib/i18n/action-error'
-import { engineClientSecret } from '@/lib/mcp-oauth'
+import { engineRefreshFields } from '@/lib/mcp-oauth'
 import { forgetNonce, openHostResult, type HostReturn } from '@/lib/oauth/host-sign-in'
 import type { ParkedSignIn } from '@/lib/oauth/pending-grant'
 import { failedSignIn, oauthPopupResponse } from '@/lib/oauth/popup-result'
@@ -40,7 +40,7 @@ async function finishForVault(back: HostReturn, vaultItem: string, parked: Parke
     if (parked.kind === 'managed') return connectVaultManaged(vault, vaultItem, parked.provider, parked.token, parked.email)
     const item = await getVaultItem(conn, vaultItem)
     if (parked.kind !== 'mcp' || !item.oauth || parked.serverName !== item.oauth.serverName || parked.mcpUrl !== item.oauth.url) throw new AppError('signInForAnotherServer')
-    await putVaultToken(conn, item.id, parked.serverName, { ...parked.token, clientSecret: engineClientSecret({ ...parked.token, mcpUrl: item.oauth.url }) })
+    await putVaultToken(conn, item.id, parked.serverName, { ...parked.token, ...engineRefreshFields({ ...parked.token, mcpUrl: item.oauth.url }) })
 }
 
 async function finish(back: HostReturn, claim: string): Promise<Finished> {

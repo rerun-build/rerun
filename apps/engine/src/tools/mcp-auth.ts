@@ -1,6 +1,7 @@
 import { mkdir, rm } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
 import { signTokenRequest, sleep, type TokenAuthMethod } from '@rerun/contracts'
+import { HUB_ROUTES, hubLinked, hubRead } from '../runtime/hub-fetch.js'
 import { isPathSegment, mcpDir, mcpPendingPath, mcpTokenPath } from '../config/paths.js'
 import type { McpServer } from '../agents/types.js'
 import { readSecretFile, writeSecretFile } from '../secrets/files.js'
@@ -25,6 +26,8 @@ export type StoredToken = {
     clientId?: string
     clientSecret?: string
     tokenAuthMethod?: TokenAuthMethod
+    // Rerun owns this OAuth app: the hub refreshes the token.
+    hubRefresh?: boolean
     // RFC 8707 resource indicator, sent again on every refresh: BrowserAct answers invalid_target without it.
     resource?: string
     obtainedAt: number
@@ -123,8 +126,8 @@ function logRefreshRefused(res: Response, data: Record<string, unknown>): void {
 
 // A refresh either hands back a token, is refused by the provider for good (the grant was revoked,
 // the refresh token expired: only a new sign-in helps), or did not go through (network, a 5xx), and
-// the next call simply tries again.
-type RefreshOutcome = { token: StoredToken } | { refused: true } | null
+// the next call simply tries again. `unowned`: the hub does not refresh for this client.
+type RefreshOutcome = { token: StoredToken } | { refused: true } | { unowned: true } | null
 
 // GitHub turns a refresh down with a 200 whose body holds the error (RER-1167).
 const refusedForGood = (res: Response, data: Record<string, unknown>): boolean => res.status === 400 || res.status === 401 || (res.ok && typeof data.error === 'string')
@@ -158,6 +161,54 @@ async function refreshWithEndpoint(token: StoredToken): Promise<RefreshOutcome> 
         logger.warn({ err: (e as Error).message }, 'mcp token refresh failed')
     }
     return null
+}
+
+// The hub answers 409 when the provider refused for good, 403 for a client that is not Rerun's, and 404
+// when it predates the route.
+async function refreshViaHub(token: StoredToken): Promise<RefreshOutcome> {
+    if (!token.refreshToken || !token.clientId) return null
+    try {
+        const result = await hubRead(
+            HUB_ROUTES.engineMcpRefresh,
+            { method: 'POST', body: JSON.stringify({ clientId: token.clientId, refreshToken: token.refreshToken, resource: token.resource }) },
+            { timeoutMs: 15_000 },
+            async res => ({ status: res.status, data: (await res.json().catch(() => ({}))) as Record<string, unknown> }),
+        )
+        if (!result) return null
+        const { status, data } = result.value
+        if (status === 200 && typeof data.accessToken === 'string') {
+            return {
+                token: {
+                    accessToken: data.accessToken,
+                    refreshToken: typeof data.refreshToken === 'string' ? data.refreshToken : token.refreshToken,
+                    expiresAt: typeof data.expiresAt === 'number' ? data.expiresAt : undefined,
+                    scope: typeof data.scope === 'string' ? data.scope : undefined,
+                    tokenEndpoint: token.tokenEndpoint,
+                    clientId: token.clientId,
+                    hubRefresh: true,
+                    tokenAuthMethod: token.tokenAuthMethod,
+                    resource: token.resource,
+                    obtainedAt: Date.now(),
+                },
+            }
+        }
+        logger.warn({ status }, 'mcp token refresh via hub refused')
+        if (status === 409) return { refused: true }
+        if (status === 403 || status === 404) return { unowned: true }
+    } catch (e) {
+        logger.warn({ err: (e as Error).message }, 'mcp token refresh via hub failed')
+    }
+    return null
+}
+
+// A token of an OAuth app Rerun owns may lack its marker: signed in before it existed, or stored by an
+// engine that did not know it. The provider then refuses the refresh for want of the current secret, so
+// the hub, which holds it, has its say before the account is called dead.
+async function refreshDirectOrViaHub(token: StoredToken): Promise<RefreshOutcome> {
+    const direct = await refreshWithEndpoint(token)
+    if (!direct || !('refused' in direct) || !token.clientId || !hubLinked()) return direct
+    const viaHub = await refreshViaHub(token)
+    return viaHub && 'unowned' in viaHub ? direct : viaHub
 }
 
 async function refreshToken(auth: DeviceAuth, token: StoredToken): Promise<RefreshOutcome> {
@@ -238,6 +289,8 @@ export type TokenSlot = {
     save: (token: StoredToken) => Promise<void>
     // Told when the provider refused the refresh for good: the account needs a new sign-in.
     refused?: () => Promise<void>
+    // Told when the hub refreshed the token: an account an older engine called dead works again.
+    restored?: () => Promise<void>
 }
 
 function agentTokenSlot(agentId: string, name: string): TokenSlot {
@@ -275,17 +328,20 @@ async function loadFreshAccessToken(slot: TokenSlot, server: McpServer, refused?
     const pastExpiry = stored.expiresAt !== undefined && stored.expiresAt - Date.now() < REFRESH_SKEW_MS
     if (refused === undefined && !pastExpiry) return stored.accessToken
     try {
-        const outcome = stored.tokenEndpoint
-            ? await refreshWithEndpoint(stored)
-            : server.url
-              ? await refreshToken(await discoverDeviceAuth(server.url), stored)
-              : null
+        const outcome = stored.hubRefresh
+            ? await refreshViaHub(stored)
+            : stored.tokenEndpoint
+              ? await refreshDirectOrViaHub(stored)
+              : server.url
+                ? await refreshToken(await discoverDeviceAuth(server.url), stored)
+                : null
         // A sign-in made while the refresh was out (a reconnect) wrote a new lineage: the outcome of
         // the old one is stale, and saving it or calling the account dead would undo the reconnect.
         const latest = await slot.load()
         if (latest && (latest.accessToken !== stored.accessToken || latest.refreshToken !== stored.refreshToken)) return latest.accessToken
         if (outcome && 'token' in outcome) {
             await slot.save(outcome.token)
+            if (outcome.token.hubRefresh) await slot.restored?.()
             return outcome.token.accessToken
         }
         // An expired token with nothing to refresh it with is as dead as a refused one. A 401 alone

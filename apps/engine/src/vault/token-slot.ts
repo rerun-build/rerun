@@ -33,6 +33,17 @@ export function vaultTokenSlot(itemId: string, name: string): TokenSlot {
         load: async () => withOwnClientSecret(itemId, await loadVaultToken(itemId, name)),
         save: token => saveVaultToken(itemId, name, withoutOwnClientSecret(itemId, token)),
         refused: () => markVaultItemSignedOut(itemId),
+        restored: () => markVaultItemSignedIn(itemId),
+    }
+}
+
+async function markVaultItemSignedIn(itemId: string): Promise<void> {
+    if (findVaultItem(itemId)?.config.status !== 'needs_auth') return
+    try {
+        await updateVaultItem(itemId, { status: 'active' })
+        logger.info({ item: itemId }, 'vault item signed in again: the hub refreshed its token')
+    } catch (err) {
+        logger.warn({ item: itemId, err }, 'vault item could not be marked signed in')
     }
 }
 

@@ -1,5 +1,5 @@
 import { mkdtempSync } from 'node:fs'
-import { chmod, mkdir, stat, writeFile } from 'node:fs/promises'
+import { chmod, mkdir, readFile, stat, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
 
@@ -11,6 +11,7 @@ const { afterEach, describe, expect, it, vi } = await import('vitest')
 const auth = await import('./mcp-auth.js')
 const { mcpDir, mcpPendingPath, mcpTokenPath } = await import('../config/paths.js')
 const { HttpError } = await import('../lib/errors.js')
+const { setEnv } = await import('../config/env.js')
 
 type Server = Parameters<typeof auth.withAuth>[1]
 type Call = { url: string; init?: RequestInit }
@@ -460,6 +461,111 @@ describe('withAuth', () => {
 
         mockFetch(json({ authorization_servers: ['https://auth.example.com/device'] }), json({ error: 'invalid_grant' }))
         expect((await auth.withAuth(id, server())).headers.Authorization).toBe('Bearer stale')
+    })
+})
+
+describe('withAuth for a hub-refreshed token', () => {
+    const NOW = 6_000_000
+    let agentSeq = 0
+    const freshAgent = () => `hub-agent-${++agentSeq}`
+
+    function frozenClock() {
+        vi.useFakeTimers({ toFake: ['Date'] })
+        vi.setSystemTime(NOW)
+    }
+
+    afterEach(() => setEnv({ RERUN_HUB_BASE_URL: '', RERUN_API_KEY: '' }))
+
+    it('refreshes through the hub by client id, storing a token the box never had the secret for', async () => {
+        frozenClock()
+        setEnv({ RERUN_HUB_BASE_URL: 'https://hub.example', RERUN_API_KEY: 'engine-key' })
+        const id = freshAgent()
+        await auth.saveToken(id, 'linear', { accessToken: 'old', refreshToken: 'r1', tokenEndpoint: 'https://api.x.com/2/oauth2/token', clientId: 'x-id', hubRefresh: true, expiresAt: NOW, obtainedAt: 1 })
+        mockFetch(json({ accessToken: 'new', refreshToken: 'r2', expiresAt: NOW + 3_600_000, scope: 'tweet.read' }))
+
+        expect((await auth.withAuth(id, server())).headers.Authorization).toBe('Bearer new')
+
+        expect(calls[0].url).toBe('https://hub.example/api/engines/mcp-refresh')
+        expect(calls[0].init?.method).toBe('POST')
+        expect(JSON.parse(String(calls[0].init?.body))).toEqual({ clientId: 'x-id', refreshToken: 'r1' })
+        const stored = await auth.loadToken(id, 'linear')
+        expect(stored).toEqual({ accessToken: 'new', refreshToken: 'r2', expiresAt: NOW + 3_600_000, scope: 'tweet.read', tokenEndpoint: 'https://api.x.com/2/oauth2/token', clientId: 'x-id', hubRefresh: true, obtainedAt: NOW })
+    })
+
+    it('keeps the old bearer and does not call the account dead when the hub is unreachable', async () => {
+        frozenClock()
+        setEnv({ RERUN_HUB_BASE_URL: 'https://hub.example', RERUN_API_KEY: 'engine-key' })
+        const id = freshAgent()
+        await auth.saveToken(id, 'linear', { accessToken: 'stale', refreshToken: 'r1', clientId: 'x-id', hubRefresh: true, expiresAt: NOW, obtainedAt: 1 })
+        mockFetch(new Error('socket hang up'))
+        expect((await auth.withAuth(id, server())).headers.Authorization).toBe('Bearer stale')
+        expect((await auth.loadToken(id, 'linear'))?.accessToken).toBe('stale')
+    })
+
+    it('treats a hub 409 (grant revoked) as a clean refusal, asking once and keeping the old bearer', async () => {
+        frozenClock()
+        setEnv({ RERUN_HUB_BASE_URL: 'https://hub.example', RERUN_API_KEY: 'engine-key' })
+        const id = freshAgent()
+        await auth.saveToken(id, 'linear', { accessToken: 'stale', refreshToken: 'r1', clientId: 'x-id', hubRefresh: true, expiresAt: NOW, obtainedAt: 1 })
+        mockFetch(new Response(null, { status: 409 }))
+        expect((await auth.withAuth(id, server())).headers.Authorization).toBe('Bearer stale')
+        expect(calls).toHaveLength(1)
+    })
+})
+
+describe('withAuth for a token of a Rerun app without its hub marker', () => {
+    const NOW = 7_000_000
+    const HUB = 'https://hub.example/api/engines/mcp-refresh'
+    const ENDPOINT = 'https://github.com/login/oauth/access_token'
+    let agentSeq = 0
+
+    async function expiredToken(extra: Record<string, unknown> = {}): Promise<string> {
+        vi.useFakeTimers({ toFake: ['Date'] })
+        vi.setSystemTime(NOW)
+        const id = `unmarked-agent-${++agentSeq}`
+        await auth.saveToken(id, 'linear', { accessToken: 'stale', refreshToken: 'r1', tokenEndpoint: ENDPOINT, clientId: 'gh-id', expiresAt: NOW, obtainedAt: 1, ...extra })
+        return id
+    }
+
+    const linkHub = () => setEnv({ RERUN_HUB_BASE_URL: 'https://hub.example', RERUN_API_KEY: 'engine-key' })
+    const refusal = () => json({ error: 'incorrect_client_credentials' })
+
+    afterEach(() => setEnv({ RERUN_HUB_BASE_URL: '', RERUN_API_KEY: '' }))
+
+    it('asks the hub once the provider refused, then keeps the marker and wipes the old secret off the disk', async () => {
+        linkHub()
+        const id = await expiredToken({ clientSecret: 'spent-app-secret' })
+        mockFetch(refusal(), json({ accessToken: 'new', refreshToken: 'r2', expiresAt: NOW + 3_600_000 }))
+
+        expect((await auth.withAuth(id, server())).headers.Authorization).toBe('Bearer new')
+
+        expect(calls.map(call => call.url)).toEqual([ENDPOINT, HUB])
+        expect(await auth.loadToken(id, 'linear')).toMatchObject({ accessToken: 'new', refreshToken: 'r2', clientId: 'gh-id', hubRefresh: true })
+        const raw = await readFile(mcpTokenPath(id, 'linear'), 'utf8')
+        expect(raw).not.toContain('spent-app-secret')
+        expect(raw).not.toContain('clientSecret')
+    })
+
+    it.each([403, 404, 409, 429, 502])('keeps the token as it is when the hub answers %i', async status => {
+        linkHub()
+        const id = await expiredToken()
+        mockFetch(refusal(), new Response(null, { status }))
+        expect((await auth.withAuth(id, server())).headers.Authorization).toBe('Bearer stale')
+        expect(calls.map(call => call.url)).toEqual([ENDPOINT, HUB])
+        expect(await auth.loadToken(id, 'linear')).toMatchObject({ accessToken: 'stale', refreshToken: 'r1' })
+    })
+
+    it('asks no hub when the engine is linked to none, or when the refresh only failed to go through', async () => {
+        const unlinked = await expiredToken()
+        mockFetch(refusal())
+        await auth.withAuth(unlinked, server())
+        expect(calls.map(call => call.url)).toEqual([ENDPOINT])
+
+        linkHub()
+        const transient = await expiredToken()
+        mockFetch(json({ error: 'temporarily_unavailable' }, 503))
+        await auth.withAuth(transient, server())
+        expect(calls.map(call => call.url)).toEqual([ENDPOINT])
     })
 })
 

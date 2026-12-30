@@ -22,7 +22,7 @@ const { readFile, rm, stat, writeFile, mkdir } = await import('node:fs/promises'
 const { createServer } = await import('../http/server.js')
 const { migrate } = await import('../db/migrate.js')
 const { vaultDir, vaultItemPath, vaultMcpCredentialsDir, vaultTokenPath, skillDir, skillsDir, workspaceDir, configPath } = await import('../config/paths.js')
-const { forgetVaultCache, getVaultItem } = await import('./store.js')
+const { forgetVaultCache, getVaultItem, updateVaultItem } = await import('./store.js')
 const { agentMcpServers, vaultEnvFor } = await import('./runtime.js')
 const { prepareMcpServer } = await import('../tools/mcp.js')
 const { currentBearer } = await import('../tools/mcp-auth.js')
@@ -339,6 +339,42 @@ describe('preparing a Vault server', () => {
         expect(new URLSearchParams(body).get('client_secret')).toBe('gh-secret')
         expect(prepared.headers.Authorization).toBe('Bearer ghu_fresh')
         expect((await getVaultItem(id)).config.status).toBe('active')
+    })
+
+    // What an engine that did not know `hubRefresh` left behind: no secret, no marker, an item it called dead.
+    it('brings back a GitHub item an older engine marked signed out, once the hub refreshed its token', async () => {
+        const a = await createAgent('GitHub restored')
+        const id = await createItem(githubItem([a]))
+        await saveVaultToken(id, 'github', expiredGithubToken)
+        await updateVaultItem(id, { status: 'needs_auth' })
+        globalThis.fetch = vi.fn(async (url: string | URL) =>
+            String(url).startsWith('https://hub.test') ? json({ accessToken: 'ghu_fresh', refreshToken: 'ghr_2', expiresAt: Date.now() + 28_800_000 }) : json({ error: 'incorrect_client_credentials' }),
+        ) as unknown as typeof fetch
+        setEnv({ RERUN_HUB_BASE_URL: 'https://hub.test', RERUN_API_KEY: 'engine-key' })
+        const agent = await loaded(a)
+        const prepared = await prepareMcpServer(a, agentMcpServers(agent)[0], agent.env)
+        expect(prepared.headers.Authorization).toBe('Bearer ghu_fresh')
+        expect((await getVaultItem(id)).config.status).toBe('active')
+        expect(notified).toEqual([])
+    })
+
+    it.each([
+        [403, 'needs_auth'],
+        [404, 'needs_auth'],
+        [409, 'needs_auth'],
+        [429, 'active'],
+        [502, 'active'],
+    ])('after a refresh the provider refused, a hub answering %i leaves the item %s', async (status, expected) => {
+        const a = await createAgent(`GitHub hub ${status}`)
+        const id = await createItem(githubItem([a]))
+        await saveVaultToken(id, 'github', expiredGithubToken)
+        globalThis.fetch = vi.fn(async (url: string | URL) =>
+            String(url).endsWith('/api/engines/mcp-refresh') ? new Response(null, { status }) : json({ error: 'incorrect_client_credentials' }),
+        ) as unknown as typeof fetch
+        setEnv({ RERUN_HUB_BASE_URL: 'https://hub.test', RERUN_API_KEY: 'engine-key' })
+        const agent = await loaded(a)
+        await prepareMcpServer(a, agentMcpServers(agent)[0], agent.env)
+        expect((await getVaultItem(id)).config.status).toBe(expected)
     })
 
     // RER-1282: the secret of the person's own OAuth app stays among the item's variables, read at each refresh.
