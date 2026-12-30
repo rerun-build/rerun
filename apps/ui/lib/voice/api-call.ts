@@ -1,6 +1,6 @@
 import 'server-only'
 
-import { bestEffort, CALL_PICK_UP_MARKER, CALL_SESSION_TITLE, callSpeechLanguage, callVoiceById, FOREMAN_AGENT_ID, isCallPickUp, reportBestEffortFailure, speakablePieces, spokenText, takeSentences, type VoiceCall } from '@rerun/contracts'
+import { bestEffort, CALL_PICK_UP_MARKER, CALL_SESSION_TITLE, callSpeechLanguage, callVoiceById, FOREMAN_AGENT_ID, isCallPickUp, readCapped, reportBestEffortFailure, speakablePieces, spokenText, takeSentences, type VoiceCall } from '@rerun/contracts'
 import { parseJsonEventStream, uiMessageChunkSchema } from 'ai'
 
 import { memberActor, workspaceActor, type Actor } from '@/app/api/_auth/access'
@@ -113,11 +113,11 @@ function parseJsonBody(body: Uint8Array): { text?: unknown } | null {
 // transcribed, else the recording itself, its format named by `?format=` or its Content-Type.
 export async function readTurnInput(request: Request): Promise<CallTurnInput | Response> {
     if (Number(request.headers.get('content-length')) >= MAX_TURN_AUDIO_BYTES) return refuse(413, 'turn_too_large', TOO_LARGE)
-    const body = new Uint8Array(await request.arrayBuffer())
+    // A body that reaches the limit was cut there by the middleware.
+    const body = request.body ? await readCapped(request.body, MAX_TURN_AUDIO_BYTES - 1) : new Uint8Array()
+    if (!body) return refuse(413, 'turn_too_large', TOO_LARGE)
     // Many clients name every POST JSON, an empty one too.
     if (body.byteLength === 0) return { kind: 'pickUp' }
-    // A body that reaches the limit was cut there by the middleware.
-    if (body.byteLength >= MAX_TURN_AUDIO_BYTES) return refuse(413, 'turn_too_large', TOO_LARGE)
     const type = (request.headers.get('content-type') ?? '').split(';')[0]!.trim().toLowerCase()
     if (type === 'application/json') {
         const parsed = parseJsonBody(body)

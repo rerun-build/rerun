@@ -10,7 +10,7 @@ import { changelogEnglishText, localizedChangelogText, type ChangelogText } from
 type ClientEntry = ChangelogText & { translations: Json; level: ChangelogLevel }
 
 // A call to action alone on its line, to a page of Rerun: without its address it would be words that lead nowhere.
-const RERUN_CALL_TO_ACTION = /^\[[^\]]+\]\((?:https?:\/\/(?:[\w-]+\.)*rerun\.build|\/)[^)]*\)\s*$/gim
+const RERUN_CALL_TO_ACTION = /^\[[^\]\n]+\]\((?:https?:\/\/(?:[\w-]+\.)*rerun\.build|\/)[^)\n]*\)\s*$/gim
 // The verb `rewriteDocs` reads in "Reruns" is, in another language, the name of the product with an ending.
 const MISREAD_NAME = /\bre-run/i
 

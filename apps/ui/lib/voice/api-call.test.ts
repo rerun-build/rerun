@@ -1,6 +1,8 @@
 import { CALL_PICK_UP_MARKER } from '@rerun/contracts'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
+import { countingStream, FIFTY_MB } from '@/test/oversized-body'
+
 import type { ApiCall } from './api-call-token'
 
 const coworkerTurn = vi.hoisted(() => vi.fn())
@@ -266,7 +268,7 @@ describe('who talks on a call', () => {
 })
 
 describe('what a turn carries', () => {
-    const turn = (body: BodyInit | null, headers: Record<string, string> = {}, query = '') => readTurnInput(new Request(`http://hub/api/voice/calls/call-1/turn${query}`, { method: 'POST', body, headers }))
+    const turn = (body: BodyInit | null, headers: Record<string, string> = {}, query = '') => readTurnInput(new Request(`http://hub/api/voice/calls/call-1/turn${query}`, { method: 'POST', body, headers, duplex: 'half' } as RequestInit))
 
     it('reads an empty body as the pick-up, JSON as text, anything else as a recording', async () => {
         expect(await turn(null)).toEqual({ kind: 'pickUp' })
@@ -282,6 +284,12 @@ describe('what a turn carries', () => {
     it('refuses a recording of 10 MB or more before reading it, and one the middleware cut at the limit', async () => {
         expect(((await turn(new Uint8Array([1]), { 'Content-Type': 'audio/wav', 'Content-Length': String(11 * 1024 * 1024) })) as Response).status).toBe(413)
         expect(((await turn(new Uint8Array(10 * 1024 * 1024), { 'Content-Type': 'audio/wav' })) as Response).status).toBe(413)
+    })
+
+    it('stops reading a recording past 10 MB that did not say its length', async () => {
+        const body = countingStream(FIFTY_MB)
+        expect(((await turn(body.stream, { 'Content-Type': 'audio/wav' })) as Response).status).toBe(413)
+        expect(body.pulled()).toBeLessThanOrEqual(12 * 1024 * 1024)
     })
 
     it('refuses a recording it cannot name, and JSON without text', async () => {

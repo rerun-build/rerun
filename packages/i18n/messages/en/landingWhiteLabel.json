@@ -286,7 +286,7 @@
             },
             "ai": {
                 "question": "Who pays for the AI?",
-                "answer": "You choose, per client: their own Claude or ChatGPT plan, at no cost to you; Rerun credit you hand them from your reserve; or your OpenRouter key with a monthly cap per client, which never reaches their machine. There is no option to run every client on one AI plan of yours."
+                "answer": "You choose, per client: their own Claude or ChatGPT plan, at no cost to you; Rerun credit you hand them from your reserve; or your OpenRouter key with a monthly cap per client, which never reaches their machine. Through the API, you can also connect a client to your own OpenAI-compatible server. There is no option to run every client on one AI plan of yours."
             },
             "seeFirst": {
                 "question": "Can I see it before I pay?",

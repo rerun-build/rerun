@@ -36,6 +36,7 @@ export const HELP_CENTER_GROUPS = [
             '/api/tools/template-library',
             '/api/webhooks',
             '/api/outgoing-webhooks',
+            '/api/voice-calls',
             '/api/limits',
         ],
     },
