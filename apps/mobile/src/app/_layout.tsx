@@ -28,6 +28,8 @@ import { PlanNudgeWatch } from '@/components/plan-nudge/PlanNudgeWatch'
 import { SystemDialogHost } from '@/components/ui/system-dialogs'
 import { UpdateRequired } from '@/components/update/UpdateRequired'
 import { useUpdateRequired } from '@/components/update/useUpdateRequired'
+import { useWelcomeStage } from '@/components/welcome/useWelcomeStage'
+import { WelcomeBackHost } from '@/components/welcome/WelcomeBackHost'
 import { MediaViewerHost } from '@/components/viewer/MediaViewerHost'
 import { CoworkerLooks } from '@/data/CoworkerLooks'
 import { InboxProvider } from '@/data/InboxProvider'
@@ -75,6 +77,7 @@ function App() {
     const split = useIsSplit()
     const pushTarget = usePushTarget()
     const shortcutTarget = useShortcutTarget()
+    const welcome = useWelcomeStage()
 
     useEffect(() => {
         if (!handedOver || route.kind !== 'app') return
@@ -208,9 +211,9 @@ function App() {
                                 </SplitShell>
                                 <MediaViewerHost />
                                 <SystemDialogHost />
-                                {signedIn && <AppLockGate onSignOut={() => void signOut()} />}
-                                {signedIn && <PlanNudgeWatch />}
-                                {signedIn && <WhatsNewWatch />}
+                                {signedIn && <AppLockGate onSignOut={() => void signOut()}>{welcome && <WelcomeBackHost stage={welcome} />}</AppLockGate>}
+                                {signedIn && !welcome && <PlanNudgeWatch />}
+                                {signedIn && !welcome && <WhatsNewWatch />}
                                 {signedIn && <CallHost />}
                                 {signedIn && <CarHost />}
                                 {PERF_LOG && <FrameMonitor top={4} />}

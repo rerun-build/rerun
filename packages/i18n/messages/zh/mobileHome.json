@@ -238,6 +238,20 @@
     "split": {
         "pick": "请在左侧选择一位同事。"
     },
+    "welcomeBack": {
+        "title": "好久不见！",
+        "titleNamed": "好久不见，{name}！",
+        "ready": "很高兴再次见到您",
+        "readyNamed": "很高兴再次见到您，{name}",
+        "stage": {
+            "machine": "正在准备您的工作区",
+            "data": "正在让一切恢复原位",
+            "agents": "正在唤醒您的同事",
+            "ready": "一切都和您离开时一样",
+            "waiting": "比平时稍久一些，完成后会自动打开",
+            "failed": "我们正在处理，请稍后再来"
+        }
+    },
     "machineState": {
         "backup": {
             "title": "正在进行夜间备份",

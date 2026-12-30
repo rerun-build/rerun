@@ -7,6 +7,7 @@ import { readMachine, readMachinePressure, readMachineTransition, readMachineUpd
 
 import type { WorkspaceContext } from '@/app/api/_auth/ownership'
 import { findWorkspaceEngine } from '@/app/api/_services/workspace-engine.service'
+import { readRestoreStage } from '@/app/api/_services/workspace-restore.service'
 import { getEngineHealth } from '@/lib/engine/client'
 import { pickMachineAlert } from '@/lib/machine/machine-alert'
 import { transitionView } from '@/lib/machine/machine-transition'
@@ -62,6 +63,7 @@ async function isBusy(workspaceId: number, baseUrl: string): Promise<boolean> {
 // powered off or archived answers nothing: asking it would spend the full timeout at every read. A
 // silent machine that is not saturated says what stopped it, as the web board does.
 export async function readMachineHealthView(ctx: Pick<WorkspaceContext, 'workspace'>): Promise<MachineHealthView> {
+    if (ctx.workspace.asleep_at && archivedTransition(ctx.workspace).kind === 'restoring') return { alert: null, transition: archivedTransition(ctx.workspace), welcome: await readRestoreStage(ctx.workspace.id), machine: null }
     if (ctx.workspace.boxes_archived_at) return { alert: null, transition: archivedTransition(ctx.workspace), machine: null }
     if (ctx.workspace.boxes_disabled_at) return { alert: null, transition: null, machine: null }
     const workspaceId = ctx.workspace.id

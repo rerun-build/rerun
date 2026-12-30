@@ -1,4 +1,4 @@
-import { isEngineTransition, settleMachineTransition, type EngineTransition, type MachineHealthView, type MachineTransition, type MachineTransitionView } from '@rerun/contracts'
+import { isEngineTransition, settleMachineTransition, type EngineTransition, type MachineHealthView, type MachineTransition, type MachineTransitionView, type RestoreStage } from '@rerun/contracts'
 import { useFocusEffect } from 'expo-router'
 import { useCallback } from 'react'
 
@@ -16,9 +16,10 @@ const DUPLICATE_READ_MS = 5_000
 
 // `back`: a transition just ended, for the moment the Home says the machine is back. `restartStrikes`:
 // the reads in a row that found the engine silent for no recorded reason. `readAt`: the last read kept.
-type MachineState = { workspaceId: number | null; transition: MachineTransitionView | null; back: boolean; restartStrikes: number; readAt: number }
+// `welcome`: how far a workspace waking from its sleep is, which the whole app waits behind.
+type MachineState = { workspaceId: number | null; transition: MachineTransitionView | null; back: boolean; restartStrikes: number; readAt: number; welcome: RestoreStage | null }
 
-const store = moduleStore<MachineState>(() => ({ workspaceId: null, transition: null, back: false, restartStrikes: 0, readAt: 0 }))
+const store = moduleStore<MachineState>(() => ({ workspaceId: null, transition: null, back: false, restartStrikes: 0, readAt: 0, welcome: null }))
 let backTimer: ReturnType<typeof setTimeout> | null = null
 
 // What the last read of the hub said of the workspace's machine. An older hub sends no `transition`:
@@ -27,12 +28,16 @@ export function reportMachineHealth(workspaceId: number, view: MachineHealthView
     const now = Date.now()
     const state = store.get()
     const sameWorkspace = state.workspaceId === workspaceId
-    if (sameWorkspace && now - state.readAt < DUPLICATE_READ_MS) return
+    const welcome = view.welcome ?? null
+    const woke = sameWorkspace && state.welcome !== null
+    if (sameWorkspace && now - state.readAt < DUPLICATE_READ_MS && !woke) return
     const reading = view.transition ?? null
-    const settled = settleMachineTransition(reading, sameWorkspace ? state.transition : null, sameWorkspace ? state.restartStrikes : 0)
+    // Once the welcome is over, a first silent read does not bring back the restore it covered.
+    const settled = settleMachineTransition(reading, sameWorkspace && !woke ? state.transition : null, sameWorkspace ? state.restartStrikes : 0)
     const transition = settled.transition
-    const cameBack = sameWorkspace && state.transition !== null && reading === null && view.alert?.kind !== 'saturated'
-    store.set({ workspaceId, transition, back: cameBack || (sameWorkspace && state.back && !transition), restartStrikes: settled.restartStrikes, readAt: now })
+    // The welcome says it is back in its own words.
+    const cameBack = sameWorkspace && !woke && state.transition !== null && reading === null && view.alert?.kind !== 'saturated'
+    store.set({ workspaceId, transition, back: cameBack || (sameWorkspace && state.back && !transition), restartStrikes: settled.restartStrikes, readAt: now, welcome })
     if (!cameBack) return
     if (backTimer) clearTimeout(backTimer)
     backTimer = setTimeout(() => store.set({ ...store.get(), back: false }), BACK_MS)
@@ -45,6 +50,13 @@ export function useMachineTransition(): MachineTransitionView | null {
     const { me } = useAuth()
     const current = useMachineState()
     return current.workspaceId === me?.workspace.id ? current.transition : null
+}
+
+// The stage of a workspace waking from its sleep, null on any other.
+export function useMachineWelcome(): RestoreStage | null {
+    const { me } = useAuth()
+    const current = useMachineState()
+    return current.workspaceId === me?.workspace.id ? current.welcome : null
 }
 
 export function useMachineAway(): MachineTransition | null {
@@ -83,6 +95,17 @@ export function useChatMachineNotice(): EngineTransition | 'back' | null {
     return away ?? (back ? 'back' : null)
 }
 
+// False when nothing came back, offline for a moment or a hub away: the next read tells.
+export function readMachineHealth(caller: { accessToken: string; workspaceId: number }, onView?: (view: MachineHealthView) => void): Promise<boolean> {
+    return fetchMachineHealth(caller)
+        .then(view => {
+            reportMachineHealth(caller.workspaceId, view)
+            onView?.(view)
+            return true
+        })
+        .catch(() => false)
+}
+
 // Reads the machine while a screen that needs it is in front, every `intervalMs`.
 export function useMachineHealthPoll(intervalMs: number, onView?: (view: MachineHealthView) => void) {
     const { session, me } = useAuth()
@@ -91,13 +114,7 @@ export function useMachineHealthPoll(intervalMs: number, onView?: (view: Machine
     useFocusEffect(
         useCallback(() => {
             if (!accessToken || !workspaceId) return
-            const read = () =>
-                fetchMachineHealth({ accessToken, workspaceId })
-                    .then(view => {
-                        reportMachineHealth(workspaceId, view)
-                        onView?.(view)
-                    })
-                    .catch(() => {})
+            const read = () => readMachineHealth({ accessToken, workspaceId }, onView)
             read()
             const timer = setInterval(read, intervalMs)
             return () => clearInterval(timer)

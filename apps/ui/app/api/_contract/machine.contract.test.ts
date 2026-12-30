@@ -15,6 +15,7 @@ vi.mock('@rerun/cloud/engines', () => ({
     readMachinePressure: async () => state.pressure,
     readMachineTransition: async () => state.transition,
     readMachineUpdate: async () => state.update,
+    requestWorkspaceWake: async () => {},
     requestMachineUpdate: async (workspaceId: number) => {
         state.started.push(workspaceId)
         return state.starts
@@ -137,5 +138,12 @@ describe('the machine banner of the mobile app', () => {
         state.ctx = contractContext(state.db!, { role: 'member' })
         await expectContract(mobileApi.updateMachine, await callRoute(POST, mobileApi.updateMachine), 403)
         expect(state.started).toEqual([])
+    })
+
+    it('gives the welcome of a workspace asleep its stage, beside what the older builds read', async () => {
+        const { GET } = await import('@/app/api/v1/machine/route')
+        state.db = fakeSupabase(tableResolver({ workspaces: [{ id: CONTRACT_WORKSPACE.id, asleep_at: '2026-11-29T08:00:00.000Z' }] }))
+        state.ctx = contractContext(state.db, { workspace: { ...CONTRACT_WORKSPACE, asleep_at: '2026-11-29T08:00:00.000Z', boxes_archived_at: '2026-11-29T08:05:00.000Z', subscription_status: 'active' } })
+        expect(await expectContract(mobileApi.getMachineHealth, await callRoute(GET, mobileApi.getMachineHealth))).toEqual({ alert: null, transition: { kind: 'restoring', minutesLeft: null, progress: null }, welcome: 'machine', machine: null })
     })
 })

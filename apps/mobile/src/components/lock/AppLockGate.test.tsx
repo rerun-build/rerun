@@ -1,5 +1,5 @@
 import { act, fireEvent, render, screen } from '@testing-library/react-native'
-import { AppState, type AppStateStatus } from 'react-native'
+import { AppState, Text, type AppStateStatus } from 'react-native'
 
 import type { AppLock, UnlockResult } from '@/lib/app-lock'
 
@@ -58,6 +58,21 @@ describe('AppLockGate', () => {
         await fireEvent.press(screen.getByLabelText('Try Face ID again'))
         await fireEvent.press(screen.getByText('Sign out'))
         expect(signOut).toHaveBeenCalledTimes(1)
+    })
+
+    it('draws what covers the app only once it is unlocked, never over the lock', async () => {
+        mockAuthenticate.mockResolvedValueOnce('cancelled').mockResolvedValueOnce('unlocked')
+        await render(
+            <AppLockGate onSignOut={() => {}}>
+                <Text>Welcome back</Text>
+            </AppLockGate>
+        )
+        expect(screen.getByText('Rerun is locked')).toBeTruthy()
+        expect(screen.queryByText('Welcome back')).toBeNull()
+        await fireEvent.press(screen.getByLabelText('Unlock with Face ID'))
+        expect(screen.getByText('Welcome back')).toBeTruthy()
+        await moveTo('inactive')
+        expect(screen.queryByText('Welcome back')).toBeNull()
     })
 
     it('locks again only once the app stayed away longer than the delay', async () => {

@@ -1,7 +1,7 @@
 import type { MachineHealthView } from '@rerun/contracts'
 import { act, renderHook } from '@testing-library/react-native'
 
-import { AWAY_REFRESH_MS, reportMachineHealth, useMachineBack, useMachineReadEvery, useMachineTransition } from './machine-transition'
+import { AWAY_REFRESH_MS, reportMachineHealth, useMachineBack, useMachineReadEvery, useMachineTransition, useMachineWelcome } from './machine-transition'
 
 jest.mock('@/auth/AuthProvider', () => ({ useAuth: () => ({ me: { workspace: { id: 7 } }, session: null }) }))
 jest.mock('@/api/machine', () => ({ fetchMachineHealth: jest.fn() }))
@@ -51,6 +51,27 @@ describe('the machine of the workspace on the phone', () => {
         await read({ alert: null, transition: restarting })
         await act(async () => reportMachineHealth(7, { alert: null, transition: restarting }))
         expect(result.current).toBeNull()
+    })
+
+    it('follows a workspace waking from its sleep at every read, and leaves the welcome to say it is back', async () => {
+        const restoring = { kind: 'restoring' as const, minutesLeft: null, progress: null }
+        const { result } = await renderHook(() => ({ welcome: useMachineWelcome(), transition: useMachineTransition(), back: useMachineBack() }))
+        await read({ alert: null, transition: restoring, welcome: 'machine' })
+        expect(result.current).toEqual({ welcome: 'machine', transition: restoring, back: false })
+        await act(async () => reportMachineHealth(7, { alert: null, transition: restoring, welcome: 'agents' }))
+        expect(result.current.welcome).toBe('agents')
+        await act(async () => reportMachineHealth(7, { alert: null, transition: null }))
+        expect(result.current).toEqual({ welcome: null, transition: null, back: false })
+    })
+
+    it('does not go back to the restore when the machine is slow to answer right after the welcome', async () => {
+        const restoring = { kind: 'restoring' as const, minutesLeft: null, progress: null }
+        const { result } = await renderHook(() => ({ welcome: useMachineWelcome(), transition: useMachineTransition() }))
+        await read({ alert: null, transition: restoring, welcome: 'agents' })
+        await read({ alert: null, transition: restarting })
+        expect(result.current).toEqual({ welcome: null, transition: null })
+        await read({ alert: null, transition: restarting })
+        expect(result.current.transition).toEqual(restarting)
     })
 
     it('does not say a machine that turned saturated is back', async () => {

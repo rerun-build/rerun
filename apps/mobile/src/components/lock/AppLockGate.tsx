@@ -1,28 +1,18 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { AppState, Modal, Platform, StyleSheet, View } from 'react-native'
-import { FullWindowOverlay } from 'react-native-screens'
+import { AppState } from 'react-native'
 import { useTranslations } from 'use-intl'
 
+import { AppOverlay } from '@/components/ui/AppOverlay'
 import { authenticate, isAuthenticating, locksAtLaunch, shouldLock, useAppLock, useAppLockAvailable, useBiometry, type UnlockResult } from '@/lib/app-lock'
 import { useStableCallback } from '@/lib/use-stable-callback'
 
 import { LockScreen, PrivacyCover, type LockPhase } from './LockScreen'
 
-// Over every screen, sheets and modals included: iOS draws it in a window of its own; on Android a modal is
-// a window of its own too, so only another one, opened after it, covers the viewer or a sheet left open.
-function Overlay({ children }: { children: ReactNode }) {
-    const layer = <View style={StyleSheet.absoluteFill}>{children}</View>
-    if (Platform.OS === 'ios') return <FullWindowOverlay>{layer}</FullWindowOverlay>
-    return (
-        <Modal visible transparent animationType="none" statusBarTranslucent navigationBarTranslucent onRequestClose={() => {}}>
-            {layer}
-        </Modal>
-    )
-}
-
 const PHASE_OF: Record<Exclude<UnlockResult, 'unlocked'>, LockPhase> = { cancelled: 'idle', failed: 'failed', lockout: 'lockout', refused: 'refused' }
 
-export function AppLockGate({ onSignOut }: { onSignOut: () => void }) {
+// `children`: what else covers the whole app. Of two such layers the last one opened is on top, so they are
+// drawn only once nothing here hides the app.
+export function AppLockGate({ onSignOut, children }: { onSignOut: () => void; children?: ReactNode }) {
     const t = useTranslations('mobileSettings.lock')
     const available = useAppLockAvailable()
     const lock = useAppLock()
@@ -79,21 +69,21 @@ export function AppLockGate({ onSignOut }: { onSignOut: () => void }) {
         return () => subscription.remove()
     }, [available, lock, unlock])
 
-    if (!available) return null
+    if (!available) return children
     if (locked) {
         return (
-            <Overlay>
+            <AppOverlay>
                 <LockScreen phase={phase} biometry={biometry} onUnlock={() => void unlock()} onSignOut={onSignOut} />
-            </Overlay>
+            </AppOverlay>
         )
     }
     // The cover only hides: the Face ID sheet of the lock's own page also makes the app inactive.
     if (lock.on && away) {
         return (
-            <Overlay>
+            <AppOverlay>
                 <PrivacyCover />
-            </Overlay>
+            </AppOverlay>
         )
     }
-    return null
+    return children
 }

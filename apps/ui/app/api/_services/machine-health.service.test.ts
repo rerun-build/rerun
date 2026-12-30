@@ -4,11 +4,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { EngineUnreachableError } from '@/lib/engine/client/errors'
 
-const mocks = vi.hoisted(() => ({ connect: vi.fn(), findWorkspaceEngine: vi.fn(), getEngineHealth: vi.fn(), readMachine: vi.fn(), readMachinePressure: vi.fn(), readMachineTransition: vi.fn(), readMachineUpdate: vi.fn() }))
+const mocks = vi.hoisted(() => ({ connect: vi.fn(), findWorkspaceEngine: vi.fn(), getEngineHealth: vi.fn(), readMachine: vi.fn(), readMachinePressure: vi.fn(), readMachineTransition: vi.fn(), readMachineUpdate: vi.fn(), readRestoreStage: vi.fn() }))
 
 vi.mock('node:net', () => ({ connect: mocks.connect }))
 
 vi.mock('./workspace-engine.service', () => ({ findWorkspaceEngine: mocks.findWorkspaceEngine }))
+vi.mock('./workspace-restore.service', () => ({ readRestoreStage: mocks.readRestoreStage }))
 vi.mock('@/lib/engine/client', () => ({ getEngineHealth: mocks.getEngineHealth }))
 vi.mock('@rerun/cloud/engines', () => ({ readMachine: mocks.readMachine, readMachinePressure: mocks.readMachinePressure, readMachineTransition: mocks.readMachineTransition, readMachineUpdate: mocks.readMachineUpdate }))
 vi.mock('@rerun/cloud/billing', () => ({ isMachineEntitled: () => true, isPausedAt: () => false }))
@@ -53,6 +54,14 @@ describe('readMachineHealthView', () => {
 
     afterEach(() => {
         vi.useRealTimers()
+    })
+
+    it('welcomes back whoever opens a workspace asleep, and says it is restoring to the builds before the welcome', async () => {
+        mocks.readRestoreStage.mockResolvedValue('data')
+        const asleep = { workspace: { ...ctx.workspace, asleep_at: '2026-12-01T00:00:00Z' } }
+        await expect(readMachineHealthView(asleep)).resolves.toEqual({ alert: null, transition: { kind: 'restoring', minutesLeft: null, progress: null }, welcome: 'data', machine: null })
+        expect(mocks.readRestoreStage).toHaveBeenCalledWith(ctx.workspace.id)
+        expect(mocks.findWorkspaceEngine).not.toHaveBeenCalled()
     })
 
     it('says nothing is away while a heavy read holds the engine on a VM that takes its connections', async () => {
