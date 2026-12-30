@@ -4,6 +4,7 @@ import { COWORKER_DOCK_MIN_HEIGHT, type CoworkerDockNote, type CoworkerDockRect,
 import { BuddyLooksProvider } from '@rerun/ui/iso-grid'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
 
+import { useReloadAtRest } from '@/components/deploy-update/useReloadAtRest'
 import type { DockAnchors } from '@/components/desktop-shell/coworker-dock/dock-layout'
 import { DockLayer } from '@/components/desktop-shell/coworker-dock/DockLayer'
 import { DOCK_RESIZE_HANDLE_OUTSET, DockResizeEdge } from '@/components/desktop-shell/coworker-dock/DockParts'
@@ -56,6 +57,10 @@ function rectOf(element: Element, outset = 0): CoworkerDockRect {
     return { x, y: y - outset, width, height: height + outset * 2 }
 }
 
+// The menu a right click or a Control-click opens keeps the release to itself: a drag started by one
+// would hold the clicks of the whole window.
+const opensMenu = (event: ReactPointerEvent) => event.button !== 0 || event.ctrlKey
+
 // Where each buddy and the inbox button stand, so a bubble or the card opens level with them.
 function measureAnchors(rail: HTMLElement): DockAnchors {
     const middle = (element: Element | null) => {
@@ -86,6 +91,7 @@ export function CoworkerDock() {
     const [edgeDrag, setEdgeDrag] = useState<EdgeDrag | null>(null)
     const [hoveredHalf, setHoveredHalf] = useState<EdgeSide | null>(null)
     const [droppedOrder, setDroppedOrder] = useState<string[] | null>(null)
+    const [draggingBuddy, setDraggingBuddy] = useState(false)
     const railRef = useRef<HTMLDivElement>(null)
     const hovering = useRef(false)
     const dragging = useRef(false)
@@ -235,7 +241,7 @@ export function CoworkerDock() {
         (event: ReactPointerEvent) => {
             const rail = railRef.current
             const area = rail?.parentElement
-            if (!rail || !area) return
+            if (!rail || !area || opensMenu(event)) return
             event.preventDefault()
             const railBox = rail.getBoundingClientRect()
             const areaBox = area.getBoundingClientRect()
@@ -271,7 +277,7 @@ export function CoworkerDock() {
         (side: EdgeSide, event: ReactPointerEvent<HTMLDivElement>) => {
             const rail = railRef.current
             const area = rail?.parentElement
-            if (!rail || !area) return
+            if (!rail || !area || opensMenu(event)) return
             event.preventDefault()
             event.stopPropagation()
             event.currentTarget.setPointerCapture(event.pointerId)
@@ -319,6 +325,8 @@ export function CoworkerDock() {
         [report]
     )
 
+    useReloadAtRest('coworker-dock-reloaded-at', !opened && hoveredHalf === null && dragY === null && edgeDrag === null && !draggingBuddy)
+
     if (!view?.state) return <main data-coworker-dock className="h-dvh" />
 
     const { edge, collapsed } = view
@@ -329,7 +337,8 @@ export function CoworkerDock() {
     const position = edgeDrag ? { [edgeDrag.side === 'top' ? 'bottom' : 'top']: `${edgeDrag.anchor}px` } : { top: `${y * 100}%`, transform: `translateY(-${y * 100}%)` }
     const resetSize = () => dockApi()?.resize({ y: view.y, maxHeight: null })
     const reorder = reorderApi()
-    const draggingBuddy = (active: boolean) => {
+    const dragBuddy = (active: boolean) => {
+        setDraggingBuddy(active)
         dragging.current = active
         report()
     }
@@ -376,7 +385,7 @@ export function CoworkerDock() {
                                           }
                                         : undefined
                                 }
-                                onDraggingChange={draggingBuddy}
+                                onDraggingChange={dragBuddy}
                                 inbox={withNotes ? { active: dock.panel?.filter ?? null, onOpen: () => dock.togglePanel('all') } : undefined}
                                 onCreate={() => dockApi()?.create()}
                                 onToggleCollapsed={() => dockApi()?.setCollapsed(!collapsed)}
