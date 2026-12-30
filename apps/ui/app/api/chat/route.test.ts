@@ -4,7 +4,7 @@ import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
 import { createSessionRow, findGeneralSession, GeneralAlreadyOpenError, recordMessageSent, resolveAgentTarget, getExistingSession } from '@/app/api/_services/chat.service'
 import { cardNoLongerWaits } from '@/app/api/_services/reply.service'
 import { generateSessionTitle } from '@/lib/ai/generate-title'
-import { embedTextShared } from '@/lib/services/embed'
+import { embedAhead } from '@/lib/services/embed'
 import { buildInstallMessage } from '@/lib/chat/install-marker'
 import * as engine from '@/lib/engine/client'
 import { fakeSupabase } from '@/test/supabase-fake'
@@ -18,7 +18,7 @@ vi.mock('@/lib/i18n/request-locale', () => ({ requestTimeZone: vi.fn(async () =>
 vi.mock('next-intl/server', () => ({ getTranslations: vi.fn(async () => (key: string) => `fr:${key}`) }))
 vi.mock('@/app/api/_auth/ownership', () => ({ requireWorkspaceContext: vi.fn().mockResolvedValue({ userId: 'me', workspace: { id: 7 }, authUser: { app_metadata: {}, user_metadata: {} } }) }))
 vi.mock('@/lib/brand/workspace', () => ({ workspaceBrand: async () => ({ name: 'Nordlys' }) }))
-vi.mock('@/lib/services/embed', () => ({ embedTextShared: vi.fn().mockResolvedValue(null) }))
+vi.mock('@/lib/services/embed', () => ({ embedAhead: vi.fn() }))
 vi.mock('@/app/api/_auth/permissions', async () => {
     const access = await import('@/app/api/_auth/access')
     return { personRunParams: async (actor: never) => ({ callableAgentIds: await access.callableEngineAgentIds(actor) }), personRunIn: <T,>(person: T) => person }
@@ -98,7 +98,7 @@ describe('POST /api/chat', () => {
 
         expect(response.status).toBe(404)
         expect(getExistingSession).not.toHaveBeenCalled()
-        expect(embedTextShared).not.toHaveBeenCalled()
+        expect(embedAhead).not.toHaveBeenCalled()
         expect(engine.chat).not.toHaveBeenCalled()
     })
 
@@ -117,14 +117,7 @@ describe('POST /api/chat', () => {
 
         await settle(POST(request({})))
 
-        expect(embedTextShared).toHaveBeenCalledWith(7, 'ship it')
-    })
-
-    it('sends the message even when that embedding fails', async () => {
-        vi.mocked(embedTextShared).mockRejectedValueOnce(new Error('provider away'))
-        vi.mocked(engine.chat).mockImplementation(async () => streaming('run-1'))
-
-        expect((await settle(POST(request({})))).status).toBe(200)
+        expect(embedAhead).toHaveBeenCalledWith(7, 'ship it')
     })
 
     it('hands a queued message back rather than tailing the run holding the conversation', async () => {

@@ -49,7 +49,7 @@ export function chromeUserAgent(defaultUserAgent: string): string {
             .replace(/ RerunDesktop\/\S+ \([^)]*\)/g, '')
             .replace(/ Electron\/\S+/, '')
             // Electron puts the app's own name and version between Gecko and Chrome.
-            .replace(/\(KHTML, like Gecko\) (?:\S+\/\S+ )+Chrome\//, '(KHTML, like Gecko) Chrome/')
+            .replace(/\(KHTML, like Gecko\) (?:[^\s/]+\/\S+ )+Chrome\//, '(KHTML, like Gecko) Chrome/')
     )
 }
 

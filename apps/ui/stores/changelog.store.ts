@@ -2,7 +2,7 @@ import { create } from 'zustand'
 
 import { markChangelogSeenAction } from '@/app/api/_actions/changelog.actions'
 import type { ChangelogEntryView, ChangelogFeed, ChangelogFeedSide } from '@/lib/changelog/feed.server'
-import { DAY_MS } from '@rerun/contracts'
+import { bestEffort, DAY_MS } from '@rerun/contracts'
 
 // Beyond this it is no longer news, it is catching up. The rest waits in the menu.
 const MAX_SHOWN = 3
@@ -42,7 +42,7 @@ export const useChangelogStore = create<ChangelogState>((set, get) => {
             seenAt: newest.publishedAt,
             entries: state.entries.map(entry => (Date.parse(entry.publishedAt) <= Date.parse(newest.publishedAt) ? { ...entry, unread: false } : entry)),
         }))
-        void markChangelogSeenAction(newest.publishedAt, side).catch(() => undefined)
+        bestEffort(markChangelogSeenAction(newest.publishedAt, side), 'changelog not marked as seen')
     }
 
     const empty: Pick<ChangelogState, 'entries' | 'seenAt' | 'side' | 'shown' | 'open'> = { entries: [], seenAt: null, side: null, shown: [], open: false }

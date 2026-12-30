@@ -4,6 +4,7 @@ import type { PlanSelection } from '@/ee/services/billing'
 import type { LifetimeMachineSelection } from '@/ee/services/lifetime-addons.service'
 import { stripeBrowser } from '@/ee/lib/billing/stripe-client'
 import { randomUuid } from '@/lib/random-uuid'
+import { bestEffort, reportBestEffortFailure } from '@rerun/contracts'
 
 const NOT_CONFIRMED = "Your bank didn't confirm the payment. Nothing was charged, try again."
 
@@ -62,12 +63,12 @@ export async function runCreditPurchase(packs: number): ReturnType<typeof buyCre
     try {
         await confirmPlanPayment(result.clientSecret)
     } catch (err) {
-        void abandonCreditInvoiceAction(result.invoiceId).catch(() => undefined)
+        bestEffort(abandonCreditInvoiceAction(result.invoiceId), 'credit invoice not abandoned', { invoiceId: result.invoiceId })
         const message = err instanceof Error ? err.message : NOT_CONFIRMED
         return message === NOT_CONFIRMED ? { ok: false, error: NOT_CONFIRMED, code: 'bankNotConfirmed' } : { ok: false, error: message }
     }
     // The payment went through: a settle that fails is the webhook's to catch up, not a refusal.
-    await settleCreditInvoiceAction(result.invoiceId).catch(() => undefined)
+    await settleCreditInvoiceAction(result.invoiceId).catch((error: unknown) => reportBestEffortFailure(error, 'credit invoice not settled', { invoiceId: result.invoiceId }))
     return { ok: true, kind: 'paid' }
 }
 

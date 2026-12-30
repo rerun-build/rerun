@@ -47,6 +47,10 @@ describe('parseDocsSections', () => {
         expect(sections[2].url).toBe('https://docs.rerun.build/agents/automations#webhook-triggers')
     })
 
+    it('reads the address of a page alone, whatever follows it on its line', () => {
+        expect(parseDocsSections('# Vault\r\nSource: https://docs.rerun.build/vault  (updated)\r\n\r\nKeys.').map(section => [section.page, section.url, section.body])).toEqual([['Vault', 'https://docs.rerun.build/vault', 'Keys.']])
+    })
+
     it('stops a page at the next one', () => {
         expect(sections[2].body).toContain('rotate the token')
         expect(sections[2].body).not.toContain('Billing')

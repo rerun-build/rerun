@@ -23,7 +23,6 @@ export const FROZEN = {
     'rerun/no-floating-catch': [
         'apps/desktop-app/src/main/remote-computer/screen/controller.ts',
         'apps/desktop-app/src/main/remote-computer/screen/index.ts',
-        'apps/ui/app/api/chat/foreman/engine/route.ts',
         'apps/ui/app/api/chat/route.ts',
         'apps/ui/cloud-oss/tasks.ts',
         'apps/ui/components/brand/WorkspaceBrandProvider.tsx',
@@ -35,18 +34,11 @@ export const FROZEN = {
         'apps/ui/components/pwa/RegisterSW.tsx',
         'apps/ui/components/workspace/WorkspaceFeaturesProvider.tsx',
         'apps/ui/ee/components/templates/SaveAsTemplate.tsx',
-        'apps/ui/ee/lib/billing/plan-payment.ts',
-        'apps/ui/hooks/useBrainProposalCount.ts',
-        'apps/ui/hooks/useGettingStarted.ts',
-        'apps/ui/hooks/useMessageFeedback.ts',
         'apps/ui/hooks/usePresenceHeartbeat.ts',
         'apps/ui/hooks/useTabSignals.ts',
         'apps/ui/hooks/useVisibleInterval.ts',
         'apps/ui/hooks/useVoiceRecorder.ts',
-        'apps/ui/lib/foreman/member-turn.ts',
         'apps/ui/lib/notifications/browser.ts',
-        'apps/ui/stores/brain.store.ts',
-        'apps/ui/stores/changelog.store.ts',
         'packages/ui/src/experts/HoloExpertCard.tsx',
         'packages/ui/src/primitives/live-waveform.tsx',
     ],
@@ -148,17 +140,9 @@ export const FROZEN = {
         'apps/ui/hooks/useSkillProposals.ts',
     ],
     // Frozen on 26/12/2026.
-    'rerun/no-leading-quantifier-regex': [
-        'apps/engine/bench/tokens/calibration.ts',
-        'apps/ui/lib/brand/help-center.ts',
-    ],
+    'rerun/no-leading-quantifier-regex': [],
     'rerun/no-super-linear-regex': [
-        'apps/desktop-app/src/main/identity.ts',
         'apps/engine/src/datadir/steps/06-vault-adopt.ts',
-        'apps/engine/src/desktop/control.ts',
-        'apps/ui/lib/brand/help-center.ts',
-        'apps/ui/lib/foreman/search-docs.ts',
-        'packages/contracts/src/message-preview.ts',
     ],
 }
 

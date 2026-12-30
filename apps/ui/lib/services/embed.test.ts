@@ -1,7 +1,8 @@
 import { createOpenAICompatible } from '@ai-sdk/openai-compatible'
+import { setBestEffortReporter } from '@rerun/contracts'
 import { embed } from 'ai'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { embedText, embedTextShared } from './embed'
+import { embedAhead, embedText, embedTextShared } from './embed'
 
 vi.mock('@ai-sdk/openai-compatible', () => ({
     createOpenAICompatible: vi.fn(() => ({ textEmbeddingModel: vi.fn(() => 'embedding-model') })),
@@ -131,5 +132,31 @@ describe('embedTextShared', () => {
         await embedTextShared(7, 'asked again later')
 
         expect(embed).toHaveBeenCalledTimes(2)
+    })
+})
+
+describe('embedAhead', () => {
+    beforeEach(() => {
+        process.env.RERUN_EMBED_API_KEY = 'embedding-key'
+    })
+
+    afterEach(() => {
+        setBestEffortReporter(null)
+        if (originalEmbedKey === undefined) delete process.env.RERUN_EMBED_API_KEY
+        else process.env.RERUN_EMBED_API_KEY = originalEmbedKey
+    })
+
+    it('reports a failure without the text it was about, and throws nothing at the message on its way', async () => {
+        const reporter = vi.fn()
+        setBestEffortReporter(reporter)
+        vi.mocked(embed).mockRejectedValueOnce(Object.assign(new Error('provider away'), { requestBodyValues: { input: 'a private message' } }))
+
+        embedAhead(7, 'a private message')
+
+        await vi.waitFor(() => expect(reporter).toHaveBeenCalled())
+        const [error, label, context] = reporter.mock.calls[0]
+        expect(error).toEqual(new Error('provider away'))
+        expect(error).not.toHaveProperty('requestBodyValues')
+        expect([label, context]).toEqual(['message not embedded ahead of its turn', { workspaceId: 7 }])
     })
 })

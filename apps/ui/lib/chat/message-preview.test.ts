@@ -12,6 +12,11 @@ describe('messagePreview', () => {
         expect(messagePreview('| Lead | City |\n| --- | :---: |\n| Acme | Lyon |')).toBe('Lead City Acme Lyon')
     })
 
+    it('drops the separator row of a table however it is drawn', () => {
+        for (const row of ['---|---', ' | :-- | --: | ', '\t--', '|:--:|']) expect(messagePreview(`Lead\n${row}\nAcme`)).toBe('Lead Acme')
+        for (const row of ['| - |', '--- x']) expect(messagePreview(`Lead\n${row}\nAcme`)).not.toBe('Lead Acme')
+    })
+
     it('keeps snake_case and arithmetic as they are', () => {
         expect(messagePreview('rename user_id to owner_id, 2 * 3 * 4')).toBe('rename user_id to owner_id, 2 * 3 * 4')
     })

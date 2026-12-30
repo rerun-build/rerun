@@ -1,3 +1,4 @@
+import { bestEffort } from '@rerun/contracts'
 import { create } from 'zustand'
 import { readBootPart } from '@/lib/boot/read-boot-part'
 
@@ -27,7 +28,7 @@ export const useBrainStore = create<BrainState>((set, get) => ({
         pendingChange = setTimeout(() => {
             pendingChange = null
             set(state => ({ version: state.version + 1 }))
-            get().refreshProposalCount().catch(() => {})
+            bestEffort(get().refreshProposalCount(), 'brain proposals not counted')
         }, COALESCE_MS)
     },
 }))

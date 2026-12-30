@@ -37,7 +37,7 @@ let reading: Promise<DocsCorpus> | null = null
 export type DocsPage = { title: string; url: string; body: string }
 
 export function parseDocsPages(text: string): DocsPage[] {
-    const pages = [...text.matchAll(/^# (.+)[\r\n]+Source: (\S+)[^\n]*$/gm)]
+    const pages = [...text.matchAll(/^# (.+)[\r\n]+Source: (\S+)(?:[^\S\n][^\n]*)?$/gm)]
 
     return pages.map((page, index) => {
         const start = (page.index ?? 0) + page[0].length

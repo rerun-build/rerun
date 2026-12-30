@@ -91,6 +91,16 @@ describe('the help center of an organization', () => {
         expect(markdown).not.toContain('## Plans')
     })
 
+    it('reads the asides of the documentation in place, and a name with an underscore whole', () => {
+        const read = (body: string) => {
+            const content = helpCenterContent(EXPORT.replace(BODIES['/brain'], `About it.\n\n${body}`), NORDLYS, WITHOUT_CHIEF)
+            return { content, markdown: findHelpArticle(content, 'brain', '/help')?.article.markdown }
+        }
+        expect(read('Before\n\n> [card] Active  \n>\n> It runs.\n\n> [step]').markdown).toBe('Before\n\n> **Active**\n>\n> It runs.\n\n>')
+        expect(read('Before\n\n\n> [!WARNING]\n> Mind this.\n\nAfter').markdown).toBe('Before\n>\n> Mind this.\n\nAfter')
+        expect(searchHelp(read('## __Call__ run_now\n\nText.').content, 'run_now', '/help')[0]).toMatchObject({ title: 'Call run_now' })
+    })
+
     it('sends the browser the titles alone', () => {
         const index = helpCenterIndex(helpCenterContent(EXPORT, NORDLYS, WITHOUT_CHIEF))
         expect(JSON.stringify(index)).not.toContain('Open the Brain')

@@ -3,7 +3,7 @@
 import { clearMessageFeedbackAction, fetchSessionFeedbackAction, rateMessageAction, updateMessageFeedbackAction, type FeedbackScope } from '@/app/api/_actions/message-feedback.actions'
 import type { MessageFeedbackDetails } from '@/components/chat/MessageFeedbackDialog'
 import { useBrand } from '@/components/brand/BrandProvider'
-import { isWhiteLabel, type MessageFeedbackRating } from '@rerun/contracts'
+import { bestEffort, isWhiteLabel, type MessageFeedbackRating } from '@rerun/contracts'
 import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
@@ -40,13 +40,14 @@ export function useMessageFeedback(sessionId: string | null | undefined, scope: 
     useEffect(() => {
         if (!key) return
         let cancelled = false
-        fetchSessionFeedbackAction(key, scope)
-            .then(rows => {
+        bestEffort(
+            fetchSessionFeedbackAction(key, scope).then(rows => {
                 if (cancelled) return
                 // A click that beat this read is newer than anything it returns.
                 updateVotes(current => new Map([...rows.map(row => [row.messageId, { rating: row.rating, feedbackId: Promise.resolve<string | null>(row.id) }] as const), ...current]))
-            })
-            .catch(() => {})
+            }),
+            'message feedback not read'
+        )
         return () => {
             cancelled = true
         }

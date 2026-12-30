@@ -2,6 +2,7 @@
 
 import { onPageShownOrHidden, pageAttention } from '@/lib/desktop-shell/attention'
 import { useBrainStore } from '@/stores/brain.store'
+import { bestEffort } from '@rerun/contracts'
 import { useEffect } from 'react'
 
 const POLL_MS = 2 * 60 * 1000
@@ -15,7 +16,7 @@ export function useBrainProposalCount(enabled: boolean): number {
     useEffect(() => {
         if (!enabled) return
         const tick = () => {
-            if (pageAttention() !== 'hidden') refresh().catch(() => {})
+            if (pageAttention() !== 'hidden') bestEffort(refresh(), 'brain proposals not counted')
         }
         tick()
         const timer = setInterval(tick, POLL_MS)

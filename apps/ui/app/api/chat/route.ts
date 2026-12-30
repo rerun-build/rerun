@@ -6,7 +6,7 @@ import { createSessionRow, ensureSessionRow, findGeneralSession, getExistingSess
 import { messageAuthorOf } from '@/app/api/_services/me.service'
 import { cardNoLongerWaits } from '@/app/api/_services/reply.service'
 import { requestTimeZone } from '@/lib/i18n/request-locale'
-import { embedTextShared } from '@/lib/services/embed'
+import { embedAhead } from '@/lib/services/embed'
 import { sendTurn } from '@/lib/chat/send-turn'
 import { supportsMessageEdit } from '@/lib/engine/client'
 import { stripAttachmentsRef } from '@/lib/chat/attachments-marker'
@@ -131,7 +131,7 @@ async function send(request: Request) {
 
     // The coworker will ask for the embedding of this message to recall its memories, before it calls
     // its model: asked for now, it is under way by the time the engine does.
-    embedTextShared(workspaceId, text).catch(() => {})
+    embedAhead(workspaceId, text)
 
     // The conversation the request names is looked up while the coworker is: neither read waits on
     // the other. Its failure is answered further down, where it is awaited.

@@ -16,7 +16,7 @@ type Kept = { model: string; requests: { body: Body; usage?: { prompt_tokens?: n
 // The fixture goes to a public repository: no path of the machine the bench ran on, and no address a
 // model made up that could belong to someone. Same lengths, so the counts hold.
 const scrub = (text: string): string =>
-    text.replace(/\/(?:var\/folders|private\/var|tmp)\/[^\s"'`]*/g, path => '/data'.padEnd(path.length, 'x')).replace(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g, email => `${'lead'.padEnd(Math.max(4, email.length - 12), 'x')}@example.com`)
+    text.replace(/\/(?:var\/folders|private\/var|tmp)\/[^\s"'`]*/g, path => '/data'.padEnd(path.length, 'x')).replace(/[\w.+-]{1,64}@[\w-]+(?:\.[\w-]+)+/g, email => `${'lead'.padEnd(Math.max(4, email.length - 12), 'x')}@example.com`)
 
 const textOf = (content: ChatMessage['content']): string => scrub(typeof content === 'string' ? content : (content ?? []).map(part => part.text ?? '').join(''))
 

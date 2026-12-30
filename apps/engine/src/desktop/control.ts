@@ -193,7 +193,7 @@ async function screenKeys(control: ScreenControl): Promise<ScreenKeys | null> {
     }
     const keysyms = new Map<number, number[]>()
     for (const line of keymap.split('\n')) {
-        const match = /^\s*(\d+)\s*\t(.*)$/.exec(line)
+        const match = /^\s*(\d+)[^\S\t]*\t(.*)$/.exec(line)
         if (match) keysyms.set(Number(match[1]), [...match[2]!.matchAll(/0x([0-9a-f]+) \(/gi)].map(([, hex]) => parseInt(hex!, 16)))
     }
     const given = keysOfScreens.get(screen) ?? new Set<number>()

@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto'
 import { createOpenAICompatible } from '@ai-sdk/openai-compatible'
-import { openRouterApiBase, type AiRegion } from '@rerun/contracts'
+import { bestEffort, errorMessage, openRouterApiBase, type AiRegion } from '@rerun/contracts'
 import { embed, embedMany } from 'ai'
 
 import { workspaceAiRegion } from '@/lib/workspace/ai-data.server'
@@ -85,6 +85,15 @@ export function embedTextShared(workspaceId: number, text: string): Promise<numb
     }
     vector.then(embedding => embedding === null && forget(), forget)
     return vector
+}
+
+// The same embedding asked for as a message comes in, for the engine to join. An error of the provider carries
+// the text it was sent: only its message is reported.
+export function embedAhead(workspaceId: number, text: string): void {
+    const asked = embedTextShared(workspaceId, text).catch((error: unknown) => {
+        throw new Error(errorMessage(error))
+    })
+    bestEffort(asked, 'message not embedded ahead of its turn', { workspaceId })
 }
 
 // The searchable "document" for a service: everything a natural-language capability query

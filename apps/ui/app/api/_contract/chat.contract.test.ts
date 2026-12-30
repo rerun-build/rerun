@@ -49,7 +49,7 @@ beforeEach(() => {
 vi.mock('@/lib/engine/client', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/engine/client')>()), ...engine }))
 // A workspace no organization runs, read from the fake database: its Chief of Staff is open to every member.
 vi.unmock('@/lib/workspace/features.server')
-vi.mock('@/lib/services/embed', () => ({ embedTextShared: async () => null }))
+vi.mock('@/lib/services/embed', () => ({ embedAhead: () => {} }))
 // What a route does once it answered is not part of its answer.
 vi.mock('next/server', async importOriginal => ({ ...(await importOriginal<typeof import('next/server')>()), after: () => undefined }))
 vi.mock('@/lib/ai/generate-title', () => ({ generateSessionTitle: async () => 'Bakeries to call' }))

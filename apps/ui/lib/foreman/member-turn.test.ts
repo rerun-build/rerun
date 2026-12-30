@@ -16,7 +16,7 @@ const mocks = vi.hoisted(() => ({
 vi.mock('@/app/api/_services/chat.service', () => ({ resolveAgentTarget: mocks.resolveAgentTarget }))
 vi.mock('@/app/api/_services/me.service', () => ({ messageAuthorOf: async () => ({ id: 'u-ada', name: 'Ada' }) }))
 vi.mock('@/lib/chat/send-turn', () => ({ sendTurn: mocks.sendTurn }))
-vi.mock('@/lib/services/embed', () => ({ embedTextShared: vi.fn(async () => null) }))
+vi.mock('@/lib/services/embed', () => ({ embedAhead: vi.fn() }))
 vi.mock('./checkin-context', () => ({ memberContext: mocks.memberContext }))
 vi.mock('./conversation', () => ({ copyToShippedForemanRow: vi.fn(), engineSessionOf: mocks.engineSessionOf, startEngineConversation: mocks.startEngineConversation }))
 vi.mock('./engine-turn', () => ({ foremanTurnParams: mocks.foremanTurnParams }))

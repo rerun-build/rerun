@@ -6,6 +6,7 @@ import { dismissGettingStartedAction, restoreGettingStartedAction, skipGettingSt
 import { GETTING_STARTED_STEPS, isComplete, isRewardedStep, NO_REWARDS, progressOf, type GettingStartedRewards, type GettingStartedState, type GettingStartedStepId } from '@/lib/onboarding/getting-started'
 import { isManagedWorkspace } from '@/lib/workspace/managed'
 import { isPhoneStepDone } from '@rerun/cloud/phone'
+import { bestEffort } from '@rerun/contracts'
 import { useForemanStore } from '@/stores/foreman.store'
 import { createClient } from '@/supabase/client'
 import { useSession } from '@/supabase/session/SessionProvider'
@@ -133,7 +134,7 @@ export function useGettingStarted({ enabled, onLiveStep }: { enabled: boolean; o
     const dismiss = useCallback(() => {
         setVisible(false)
         setDismissed(true)
-        void dismissGettingStartedAction().catch(() => {})
+        bestEffort(dismissGettingStartedAction(), 'getting started not dismissed')
     }, [])
 
     const restore = useCallback(async () => {

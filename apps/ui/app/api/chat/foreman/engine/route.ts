@@ -9,7 +9,7 @@ import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
 import { messageAuthorOf } from '@/app/api/_services/me.service'
 import { requestTimeZone } from '@/lib/i18n/request-locale'
 import { getWorkspaceConnection, NoEngineError } from '@/app/api/_services/workspace-engine.service'
-import { embedTextShared } from '@/lib/services/embed'
+import { embedAhead } from '@/lib/services/embed'
 import { cancelRun, getRun, supportsForemanVault } from '@/lib/engine/client'
 import { cancelForemanSessionRuns, copyToShippedForemanRow, engineSessionOf, findForemanGeneral, loadForemanConversation, loadForemanConversationById, startEngineConversation } from '@/lib/foreman/conversation'
 import { foremanTurnParams } from '@/lib/foreman/engine-turn'
@@ -65,7 +65,7 @@ export async function POST(req: Request): Promise<Response> {
     if (!sessionId || !text) return Response.json({ error: 'Missing session id or message' }, { status: 400 })
     // Like a coworker, the foreman recalls its memories with the embedding of this message before it
     // calls its model: asked for now, it is under way by the time the engine does.
-    embedTextShared(ctx.workspace.id, text).catch(() => {})
+    embedAhead(ctx.workspace.id, text)
     const connectionId = typeof body.connectionId === 'string' ? body.connectionId : undefined
     const model = typeof body.model === 'string' ? body.model : undefined
     const effort = reasoningEffortSchema.nullable().optional().catch(undefined).parse(body.effort)

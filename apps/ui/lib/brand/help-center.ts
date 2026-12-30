@@ -70,8 +70,10 @@ export const isHelpPage = (path: string, reader: DocsReader): boolean => isShare
 // the help center reads them as an aside and a shortcut as one piece of code.
 function fromMintlify(markdown: string): string {
     return markdown
-        .replace(/^(\s*>\s*)\[(?:tab|card|accordion|step|note|tip|info|warning|check)\]\s*(.*)$/gim, (_line, quote: string, title: string) => (title.trim() ? `${quote}**${title.trim()}**` : quote.trimEnd()))
-        .replace(/^\s*>\s*\[!(?:NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*$/gim, '>')
+        .replace(/^([^\S\r\n]*>\s*)\[(?:tab|card|accordion|step|note|tip|info|warning|check)\](?:\s*(\S.*)|\s*)$/gim, (_line, quote: string, title?: string) => (title ? `${quote}**${title.trim()}**` : quote.trimEnd()))
+        // The blank lines above a callout go, so two asides in a row stay one block.
+        .replace(/(?<!\s)\s+(?=>\s*\[!(?:NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*$)/gim, gap => (gap.includes('\n') ? gap.slice(0, gap.indexOf('\n') + 1) : gap))
+        .replace(/^[^\S\r\n]*>\s*\[!(?:NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*$/gim, '>')
         .replace(/<\/kbd>\s*<kbd>/g, '\u00a0')
         .replace(/<kbd>([^<]*)<\/kbd>/g, '`$1`')
         .replace(/<video[^>]*>(?:[\s\S]*?<\/video>)?/g, '')
@@ -96,7 +98,7 @@ export const helpArticlePaths = (reader: DocsReader): Set<string> => new Set<str
 const plainHeading = (heading: string): string =>
     heading
         .replace(/[*`]/g, '')
-        .replace(/(?<![\p{L}\p{N}])_+|_+(?![\p{L}\p{N}])/gu, '')
+        .replace(/(?<![\p{L}\p{N}])_|_(?![\p{L}\p{N}])/gu, '')
         .trim()
 
 function snippetOf(text: string): string {

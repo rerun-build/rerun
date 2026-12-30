@@ -7,7 +7,7 @@ import { resolveAgentTarget, type AgentChatTarget } from '@/app/api/_services/ch
 import { messageAuthorOf } from '@/app/api/_services/me.service'
 import { sendTurn } from '@/lib/chat/send-turn'
 import { randomUuid } from '@/lib/random-uuid'
-import { embedTextShared } from '@/lib/services/embed'
+import { embedAhead } from '@/lib/services/embed'
 import { memberContext } from './checkin-context'
 import { copyToShippedForemanRow, engineSessionOf, startEngineConversation } from './conversation'
 import { foremanTurnParams } from './engine-turn'
@@ -42,7 +42,7 @@ export async function startForemanTurnAsMember(actor: UserActor, message: string
     const state = await loadForemanState(ctx, null)
     if (!existing && (await resolveForemanSurface(ctx.workspace.id, state, { canClaim: true })) !== 'engine') throw new Error('The Chief of Staff of this workspace is not available yet: finish the onboarding in the Rerun app first.')
 
-    embedTextShared(ctx.workspace.id, message).catch(() => {})
+    embedAhead(ctx.workspace.id, message)
     const target = await resolveAgentTarget(FOREMAN_AGENT_ID, 'chiefOfStaff.use', actorFromContext(ctx))
     const sessionId = conversationId ?? randomUuid()
 
