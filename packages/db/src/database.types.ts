@@ -6438,6 +6438,13 @@ export type Database = {
         Args: { p_organization_id: string; p_user_id: string }
         Returns: boolean
       }
+      rerun_cost_by_tier: {
+        Args: { p_end: string; p_from: string }
+        Returns: {
+          cost_micros: number
+          tier: string
+        }[]
+      }
       rerun_credit_usage: {
         Args: {
           p_since: string
@@ -6469,6 +6476,28 @@ export type Database = {
         Returns: undefined
       }
 
+      session_counts_by_bucket: {
+        Args: {
+          p_bucket: string
+          p_end: string
+          p_from: string
+          p_since: string
+        }
+        Returns: {
+          bucket: string
+          runs: number
+          source: Database["public"]["Enums"]["session_source"]
+        }[]
+      }
+      top_workspaces_by_runs: {
+        Args: { p_limit: number; p_since: string }
+        Returns: {
+          agents: number
+          name: string
+          runs: number
+          workspace_id: number
+        }[]
+      }
       touch_sandbox_activity: { Args: { p_user_id: string }; Returns: undefined }
       unseen_runs: {
         Args: { p_workspace_id: number }
