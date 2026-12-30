@@ -34,11 +34,13 @@
         "slides": "{count, plural, one {# слайд} few {# слайди} many {# слайдів} other {# слайда}}",
         "page": "Сторінка {page}",
         "previousSlide": "Попередній слайд",
-        "nextSlide": "Наступний слайд"
+        "nextSlide": "Наступний слайд",
+        "truncated": "Показано лише початок файлу. Решта у файлі для завантаження."
     },
     "csv": {
-        "meta": "{rows, plural, one {# рядок} few {# рядки} many {# рядків} other {# рядка}}{truncated, select, true {+} other {}} · {columns, plural, one {# стовпець} few {# стовпці} many {# стовпців} other {# стовпця}}",
-        "truncated": "Показано {rows, plural, one {перший # рядок} few {перші # рядки} many {перші # рядків} other {перші # рядка}}. Решта у файлі для завантаження."
+        "meta": "{rows, plural, one {# рядок} few {# рядки} many {# рядків} other {# рядка}}{truncated, select, true {+} other {}} · {columns, plural, one {# стовпець} few {# стовпці} many {# стовпців} other {# стовпця}}{columnsTruncated, select, true {+} other {}}",
+        "truncated": "Показано {rows, plural, one {перший # рядок} few {перші # рядки} many {перші # рядків} other {перші # рядка}}. Решта у файлі для завантаження.",
+        "columnsTruncated": "Показано {columns, plural, one {# стовпець} few {# стовпці} many {# стовпців} other {# стовпця}}. Решта у файлі для завантаження."
     },
     "row": {
         "more": "Більше",

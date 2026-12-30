@@ -34,11 +34,13 @@
         "slides": "{count, plural, zero {# شريحة} one {شريحة واحدة} two {شريحتان} few {# شرائح} many {# شريحة} other {# شريحة}}",
         "page": "الصفحة {page}",
         "previousSlide": "الشريحة السابقة",
-        "nextSlide": "الشريحة التالية"
+        "nextSlide": "الشريحة التالية",
+        "truncated": "يُعرض أول الملف فقط. نزّله لرؤية الباقي."
     },
     "csv": {
-        "meta": "{rows, plural, zero {# صف} one {صف واحد} two {صفان} few {# صفوف} many {# صفًا} other {# صف}}{truncated, select, true {+} other {}} · {columns, plural, zero {# عمود} one {عمود واحد} two {عمودان} few {# أعمدة} many {# عمودًا} other {# عمود}}",
-        "truncated": "يُعرض {rows, plural, zero {# صف} one {أول صف} two {أول صفين} few {أول # صفوف} many {أول # صفًا} other {أول # صف}}. نزّل الملف لرؤية الباقي."
+        "meta": "{rows, plural, zero {# صف} one {صف واحد} two {صفان} few {# صفوف} many {# صفًا} other {# صف}}{truncated, select, true {+} other {}} · {columns, plural, zero {# عمود} one {عمود واحد} two {عمودان} few {# أعمدة} many {# عمودًا} other {# عمود}}{columnsTruncated, select, true {+} other {}}",
+        "truncated": "يُعرض {rows, plural, zero {# صف} one {أول صف} two {أول صفين} few {أول # صفوف} many {أول # صفًا} other {أول # صف}}. نزّل الملف لرؤية الباقي.",
+        "columnsTruncated": "يُعرض {columns, plural, zero {# عمود} one {عمود واحد} two {عمودان} few {# أعمدة} many {# عمودًا} other {# عمود}}. نزّل الملف لرؤية الباقي."
     },
     "row": {
         "more": "المزيد",

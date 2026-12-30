@@ -1,7 +1,7 @@
 'use client'
 
 import { DialogHeaderBar } from '@/components/dialogs/DialogHeaderBar'
-import { DOCUMENT_CLASS } from '@/components/published/viewers/MarkdownViewer'
+import { DOCUMENT_CLASS } from '@/components/published/viewers/document-class'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogFooter } from '@/components/ui/dialog'
 import { Textarea } from '@/components/ui/textarea'

@@ -34,11 +34,13 @@
         "slides": "{count, plural, one {# diapozitiv} few {# diapozitive} other {# de diapozitive}}",
         "page": "Pagina {page}",
         "previousSlide": "Diapozitivul anterior",
-        "nextSlide": "Diapozitivul următor"
+        "nextSlide": "Diapozitivul următor",
+        "truncated": "Se afișează doar începutul fișierului. Descărcați-l pentru restul."
     },
     "csv": {
-        "meta": "{rows, plural, one {# rând} few {# rânduri} other {# de rânduri}}{truncated, select, true {+} other {}} · {columns, plural, one {# coloană} few {# coloane} other {# de coloane}}",
-        "truncated": "{rows, plural, one {Se afișează primul rând} few {Se afișează primele # rânduri} other {Se afișează primele # de rânduri}}. Descărcați fișierul pentru restul."
+        "meta": "{rows, plural, one {# rând} few {# rânduri} other {# de rânduri}}{truncated, select, true {+} other {}} · {columns, plural, one {# coloană} few {# coloane} other {# de coloane}}{columnsTruncated, select, true {+} other {}}",
+        "truncated": "{rows, plural, one {Se afișează primul rând} few {Se afișează primele # rânduri} other {Se afișează primele # de rânduri}}. Descărcați fișierul pentru restul.",
+        "columnsTruncated": "{columns, plural, one {Se afișează prima coloană} few {Se afișează primele # coloane} other {Se afișează primele # de coloane}}. Descărcați fișierul pentru restul."
     },
     "row": {
         "more": "Mai multe",

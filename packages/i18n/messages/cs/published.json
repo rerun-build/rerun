@@ -34,11 +34,13 @@
         "slides": "{count, plural, one {# snímek} few {# snímky} many {# snímku} other {# snímků}}",
         "page": "Stránka {page}",
         "previousSlide": "Předchozí snímek",
-        "nextSlide": "Další snímek"
+        "nextSlide": "Další snímek",
+        "truncated": "Zobrazuje se začátek souboru. Zbytek najdeš po stažení."
     },
     "csv": {
-        "meta": "{rows, plural, one {# řádek} few {# řádky} many {# řádku} other {# řádků}}{truncated, select, true {+} other {}} · {columns, plural, one {# sloupec} few {# sloupce} many {# sloupce} other {# sloupců}}",
-        "truncated": "Zobrazuje se prvních {rows, plural, one {# řádek} few {# řádky} many {# řádku} other {# řádků}}. Zbytek je v souboru ke stažení."
+        "meta": "{rows, plural, one {# řádek} few {# řádky} many {# řádku} other {# řádků}}{truncated, select, true {+} other {}} · {columns, plural, one {# sloupec} few {# sloupce} many {# sloupce} other {# sloupců}}{columnsTruncated, select, true {+} other {}}",
+        "truncated": "Zobrazuje se prvních {rows, plural, one {# řádek} few {# řádky} many {# řádku} other {# řádků}}. Zbytek je v souboru ke stažení.",
+        "columnsTruncated": "Zobrazuje se prvních {columns, plural, one {# sloupec} few {# sloupce} many {# sloupce} other {# sloupců}}. Zbytek je v souboru ke stažení."
     },
     "row": {
         "more": "Více",

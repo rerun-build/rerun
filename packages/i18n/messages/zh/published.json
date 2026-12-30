@@ -34,11 +34,13 @@
         "slides": "{count, plural, other {# 张幻灯片}}",
         "page": "第 {page} 页",
         "previousSlide": "上一张",
-        "nextSlide": "下一张"
+        "nextSlide": "下一张",
+        "truncated": "仅显示文件开头。下载文件查看其余内容。"
     },
     "csv": {
-        "meta": "{rows, plural, other {# 行}}{truncated, select, true {+} other {}} · {columns, plural, other {# 列}}",
-        "truncated": "显示前 {rows, plural, other {# 行}}。下载文件查看其余内容。"
+        "meta": "{rows, plural, other {# 行}}{truncated, select, true {+} other {}} · {columns, plural, other {# 列}}{columnsTruncated, select, true {+} other {}}",
+        "truncated": "显示前 {rows, plural, other {# 行}}。下载文件查看其余内容。",
+        "columnsTruncated": "显示前 {columns, plural, other {# 列}}。下载文件查看其余内容。"
     },
     "row": {
         "more": "更多",

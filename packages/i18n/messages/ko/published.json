@@ -34,11 +34,13 @@
         "slides": "{count, plural, other {슬라이드 #장}}",
         "page": "{page}페이지",
         "previousSlide": "이전 슬라이드",
-        "nextSlide": "다음 슬라이드"
+        "nextSlide": "다음 슬라이드",
+        "truncated": "파일의 앞부분만 표시돼요. 나머지는 다운로드하세요."
     },
     "csv": {
-        "meta": "{rows, plural, other {#행}}{truncated, select, true {+} other {}} · {columns, plural, other {#열}}",
-        "truncated": "처음 {rows, plural, other {#행}}만 표시돼요. 나머지는 파일을 다운로드하세요."
+        "meta": "{rows, plural, other {#행}}{truncated, select, true {+} other {}} · {columns, plural, other {#열}}{columnsTruncated, select, true {+} other {}}",
+        "truncated": "처음 {rows, plural, other {#행}}만 표시돼요. 나머지는 파일을 다운로드하세요.",
+        "columnsTruncated": "처음 {columns, plural, other {#열}}만 표시돼요. 나머지는 파일을 다운로드하세요."
     },
     "row": {
         "more": "더 보기",

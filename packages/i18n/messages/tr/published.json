@@ -34,11 +34,13 @@
         "slides": "{count, plural, one {# slayt} other {# slayt}}",
         "page": "Sayfa {page}",
         "previousSlide": "Önceki slayt",
-        "nextSlide": "Sonraki slayt"
+        "nextSlide": "Sonraki slayt",
+        "truncated": "Dosyanın yalnızca başı gösteriliyor. Gerisi için dosyayı indirin."
     },
     "csv": {
-        "meta": "{rows, plural, one {# satır} other {# satır}}{truncated, select, true {+} other {}} · {columns, plural, one {# sütun} other {# sütun}}",
-        "truncated": "İlk {rows, plural, one {# satır} other {# satır}} gösteriliyor. Gerisi için dosyayı indirin."
+        "meta": "{rows, plural, one {# satır} other {# satır}}{truncated, select, true {+} other {}} · {columns, plural, one {# sütun} other {# sütun}}{columnsTruncated, select, true {+} other {}}",
+        "truncated": "İlk {rows, plural, one {# satır} other {# satır}} gösteriliyor. Gerisi için dosyayı indirin.",
+        "columnsTruncated": "İlk {columns, plural, one {# sütun} other {# sütun}} gösteriliyor. Gerisi için dosyayı indirin."
     },
     "row": {
         "more": "Daha fazla",

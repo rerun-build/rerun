@@ -34,11 +34,13 @@
         "slides": "{count, plural, one {# Folie} other {# Folien}}",
         "page": "Seite {page}",
         "previousSlide": "Vorherige Folie",
-        "nextSlide": "Nächste Folie"
+        "nextSlide": "Nächste Folie",
+        "truncated": "Es wird nur der Anfang der Datei angezeigt. Lade sie für den Rest herunter."
     },
     "csv": {
-        "meta": "{rows, plural, one {# Zeile} other {# Zeilen}}{truncated, select, true {+} other {}} · {columns, plural, one {# Spalte} other {# Spalten}}",
-        "truncated": "Es werden die ersten {rows, plural, one {# Zeile} other {# Zeilen}} angezeigt. Lade die Datei für den Rest herunter."
+        "meta": "{rows, plural, one {# Zeile} other {# Zeilen}}{truncated, select, true {+} other {}} · {columns, plural, one {# Spalte} other {# Spalten}}{columnsTruncated, select, true {+} other {}}",
+        "truncated": "Es werden die ersten {rows, plural, one {# Zeile} other {# Zeilen}} angezeigt. Lade die Datei für den Rest herunter.",
+        "columnsTruncated": "Es werden die ersten {columns, plural, one {# Spalte} other {# Spalten}} angezeigt. Lade die Datei für den Rest herunter."
     },
     "row": {
         "more": "Mehr",

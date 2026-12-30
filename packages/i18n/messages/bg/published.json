@@ -34,11 +34,13 @@
         "slides": "{count, plural, one {# слайд} other {# слайда}}",
         "page": "Страница {page}",
         "previousSlide": "Предишен слайд",
-        "nextSlide": "Следващ слайд"
+        "nextSlide": "Следващ слайд",
+        "truncated": "Показано е само началото на файла. Изтегли го за останалото."
     },
     "csv": {
-        "meta": "{rows, plural, one {# ред} other {# реда}}{truncated, select, true {+} other {}} · {columns, plural, one {# колона} other {# колони}}",
-        "truncated": "Показани са първите {rows, plural, one {# ред} other {# реда}}. Изтегли файла за останалото."
+        "meta": "{rows, plural, one {# ред} other {# реда}}{truncated, select, true {+} other {}} · {columns, plural, one {# колона} other {# колони}}{columnsTruncated, select, true {+} other {}}",
+        "truncated": "Показани са първите {rows, plural, one {# ред} other {# реда}}. Изтегли файла за останалото.",
+        "columnsTruncated": "Показани са първите {columns, plural, one {# колона} other {# колони}}. Изтегли файла за останалото."
     },
     "row": {
         "more": "Още",

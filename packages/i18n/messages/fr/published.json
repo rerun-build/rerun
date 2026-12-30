@@ -34,11 +34,13 @@
         "slides": "{count, plural, one {# diapo} other {# diapos}}",
         "page": "Page {page}",
         "previousSlide": "Diapo précédente",
-        "nextSlide": "Diapo suivante"
+        "nextSlide": "Diapo suivante",
+        "truncated": "Aperçu limité au début du fichier. Téléchargez-le pour la suite."
     },
     "csv": {
-        "meta": "{rows, plural, one {# ligne} other {# lignes}}{truncated, select, true {+} other {}} · {columns, plural, one {# colonne} other {# colonnes}}",
-        "truncated": "Aperçu limité à {rows, plural, one {# ligne} other {# lignes}}. Téléchargez le fichier pour la suite."
+        "meta": "{rows, plural, one {# ligne} other {# lignes}}{truncated, select, true {+} other {}} · {columns, plural, one {# colonne} other {# colonnes}}{columnsTruncated, select, true {+} other {}}",
+        "truncated": "Aperçu limité à {rows, plural, one {# ligne} other {# lignes}}. Téléchargez le fichier pour la suite.",
+        "columnsTruncated": "Aperçu limité à {columns, plural, one {# colonne} other {# colonnes}}. Téléchargez le fichier pour la suite."
     },
     "row": {
         "more": "Plus",

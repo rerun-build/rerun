@@ -34,11 +34,13 @@
         "slides": "{count, plural, one {# слајд} other {# слајдови}}",
         "page": "Страница {page}",
         "previousSlide": "Претходен слајд",
-        "nextSlide": "Следен слајд"
+        "nextSlide": "Следен слајд",
+        "truncated": "Се прикажува почетокот на датотеката. Преземи ја за останатото."
     },
     "csv": {
-        "meta": "{rows, plural, one {# ред} other {# редови}}{truncated, select, true {+} other {}} · {columns, plural, one {# колона} other {# колони}}",
-        "truncated": "Се прикажуваат првите {rows, plural, one {# ред} other {# редови}}. Преземи ја датотеката за останатото."
+        "meta": "{rows, plural, one {# ред} other {# редови}}{truncated, select, true {+} other {}} · {columns, plural, one {# колона} other {# колони}}{columnsTruncated, select, true {+} other {}}",
+        "truncated": "Се прикажуваат првите {rows, plural, one {# ред} other {# редови}}. Преземи ја датотеката за останатото.",
+        "columnsTruncated": "Се прикажуваат првите {columns, plural, one {# колона} other {# колони}}. Преземи ја датотеката за останатото."
     },
     "row": {
         "more": "Повеќе",

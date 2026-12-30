@@ -25,7 +25,9 @@ import { getTranslations } from 'next-intl/server'
 // visitor through; the host and the access are checked again here all the same.
 export const dynamic = 'force-dynamic'
 
-const MAX_TEXT_BYTES = 2 * 1024 * 1024
+const MAX_CSV_BYTES = 2 * 1024 * 1024
+// Past this size, reading Markdown freezes the browser that does it.
+const MAX_MARKDOWN_BYTES = 256 * 1024
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -38,10 +40,10 @@ const openableEntry = cache(async (slug: string): Promise<PublishedEntry | null>
     return (await mayOpenWithCookies(entry, requestHeaders.get('cookie'), secure)) ? entry : null
 })
 
-async function readText(entry: PublishedEntry): Promise<{ text: string; truncated: boolean } | null> {
+async function readText(entry: PublishedEntry, maxBytes: number): Promise<{ text: string; truncated: boolean } | null> {
     const { data } = await createServiceRoleClient().storage.from(PUBLISHED_BUCKET).download(entry.storage_key)
     if (!data) return null
-    return { text: await data.slice(0, MAX_TEXT_BYTES).text(), truncated: data.size > MAX_TEXT_BYTES }
+    return { text: await data.slice(0, maxBytes).text(), truncated: data.size > maxBytes }
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -75,11 +77,11 @@ export default async function PublishedViewPage({ params }: Props) {
     const kind = viewerKindOf(entry.content_type, entry.source_path)
 
     if (kind === 'markdown' || kind === 'csv') {
-        const content = await readText(entry)
+        const content = await readText(entry, kind === 'csv' ? MAX_CSV_BYTES : MAX_MARKDOWN_BYTES)
         if (!content) return <DownloadCard slug={slug} name={name} size={entry.size} />
         if (kind === 'csv') return <CsvViewer slug={slug} name={name} text={content.text} textTruncated={content.truncated} />
-        if (isMarkdownDeck(entry.source_path, content.text)) return <MarkdownSlides slug={slug} name={entry.title ?? name} markdown={content.text} />
-        return <MarkdownViewer slug={slug} name={name} markdown={content.text} updatedAt={entry.updated_at} />
+        if (isMarkdownDeck(entry.source_path, content.text)) return <MarkdownSlides slug={slug} name={entry.title ?? name} markdown={content.text} textTruncated={content.truncated} />
+        return <MarkdownViewer slug={slug} name={name} markdown={content.text} textTruncated={content.truncated} updatedAt={entry.updated_at} />
     }
     if (kind === 'pdf') return <PdfViewer slug={slug} name={name} size={entry.size} />
     if (kind === 'image') return <ImageViewer slug={slug} name={name} />

@@ -34,11 +34,13 @@
         "slides": "{count, plural, other {# slide}}",
         "page": "Trang {page}",
         "previousSlide": "Slide trước",
-        "nextSlide": "Slide tiếp theo"
+        "nextSlide": "Slide tiếp theo",
+        "truncated": "Chỉ hiển thị phần đầu của tệp. Hãy tải tệp xuống để xem phần còn lại."
     },
     "csv": {
-        "meta": "{rows, plural, other {# hàng}}{truncated, select, true {+} other {}} · {columns, plural, other {# cột}}",
-        "truncated": "Đang hiển thị {rows, plural, other {# hàng}} đầu tiên. Hãy tải tệp xuống để xem phần còn lại."
+        "meta": "{rows, plural, other {# hàng}}{truncated, select, true {+} other {}} · {columns, plural, other {# cột}}{columnsTruncated, select, true {+} other {}}",
+        "truncated": "Đang hiển thị {rows, plural, other {# hàng}} đầu tiên. Hãy tải tệp xuống để xem phần còn lại.",
+        "columnsTruncated": "Đang hiển thị {columns, plural, other {# cột}} đầu tiên. Hãy tải tệp xuống để xem phần còn lại."
     },
     "row": {
         "more": "Thêm",

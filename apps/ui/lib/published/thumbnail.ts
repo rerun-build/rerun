@@ -2,8 +2,10 @@ import 'server-only'
 import type { Database } from '@/app/api/database.types'
 import { capturePage } from '@/lib/og/shot'
 import { mintAccessTicket } from '@/lib/published/access-ticket'
-import { loadPublished } from '@/lib/published/gate'
+import { loadPublished, opensInViewer, type PublishedEntry } from '@/lib/published/gate'
+import { VIEWER_DOCUMENT_READY } from '@/lib/published/marker'
 import { publishedOriginOf } from '@/lib/published/origin'
+import { viewerKindOf } from '@/lib/published/viewer-kind'
 import { thumbnailKeyFor } from '@/lib/services/publish'
 import { PUBLISHED_BUCKET } from '@/lib/services/publish-storage'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
@@ -29,11 +31,12 @@ async function imageThumbnail(storageKey: string): Promise<Buffer | null> {
 
 // The capture service opens the link like a member would: a one-minute ticket for this access
 // version, redeemed on the page's own host, then the page itself.
-async function pageThumbnail(entry: { slug: string; workspace_id: number }, accessVersion: number, requestUrl: string): Promise<Buffer | null> {
+async function pageThumbnail(entry: PublishedEntry, requestUrl: string): Promise<Buffer | null> {
     const { slug } = entry
     const origin = await publishedOriginOf(entry)
     if (!origin) return null
-    const ticket = mintAccessTicket({ slug, v: accessVersion, grant: 'shot', sub: 'shot' })
+    const drawnInBrowser = opensInViewer(entry) && ['markdown', 'csv'].includes(viewerKindOf(entry.content_type, entry.source_path))
+    const ticket = mintAccessTicket({ slug, v: entry.access_version, grant: 'shot', sub: 'shot' })
     const capture = await capturePage(`${origin}/__rerun/auth?ticket=${encodeURIComponent(ticket)}&next=%2F`, {
         requestUrl,
         width: THUMB_WIDTH,
@@ -41,7 +44,7 @@ async function pageThumbnail(entry: { slug: string; workspace_id: number }, acce
         scale: THUMB_SCALE,
         format: 'png',
         fresh: true,
-        waitFor: null,
+        waitFor: drawnInBrowser ? `[${VIEWER_DOCUMENT_READY}]` : null,
         dark: false,
     })
     return capture.body
@@ -54,7 +57,7 @@ export async function captureThumbnail(slug: string, requestUrl: string): Promis
         if (!entry || !isCapturable(entry.content_type)) return
 
         const isImage = entry.kind === 'file' && entry.content_type.startsWith('image/')
-        const body = isImage ? await imageThumbnail(entry.storage_key) : await pageThumbnail(entry, entry.access_version, requestUrl)
+        const body = isImage ? await imageThumbnail(entry.storage_key) : await pageThumbnail(entry, requestUrl)
         if (!body || body.byteLength === 0) return
 
         const supabase = createServiceRoleClient()

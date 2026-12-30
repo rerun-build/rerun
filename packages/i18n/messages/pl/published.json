@@ -34,11 +34,13 @@
         "slides": "{count, plural, one {# slajd} few {# slajdy} many {# slajdów} other {# slajdu}}",
         "page": "Strona {page}",
         "previousSlide": "Poprzedni slajd",
-        "nextSlide": "Następny slajd"
+        "nextSlide": "Następny slajd",
+        "truncated": "Widać początek pliku. Pobierz go, aby zobaczyć resztę."
     },
     "csv": {
-        "meta": "{rows, plural, one {# wiersz} few {# wiersze} many {# wierszy} other {# wiersza}}{truncated, select, true {+} other {}} · {columns, plural, one {# kolumna} few {# kolumny} many {# kolumn} other {# kolumny}}",
-        "truncated": "Widać {rows, plural, one {pierwszy # wiersz} few {pierwsze # wiersze} many {pierwsze # wierszy} other {pierwsze # wiersza}}. Pobierz plik, aby zobaczyć resztę."
+        "meta": "{rows, plural, one {# wiersz} few {# wiersze} many {# wierszy} other {# wiersza}}{truncated, select, true {+} other {}} · {columns, plural, one {# kolumna} few {# kolumny} many {# kolumn} other {# kolumny}}{columnsTruncated, select, true {+} other {}}",
+        "truncated": "Widać {rows, plural, one {pierwszy # wiersz} few {pierwsze # wiersze} many {pierwsze # wierszy} other {pierwsze # wiersza}}. Pobierz plik, aby zobaczyć resztę.",
+        "columnsTruncated": "Widać {columns, plural, one {pierwszą # kolumnę} few {pierwsze # kolumny} many {pierwsze # kolumn} other {pierwsze # kolumny}}. Pobierz plik, aby zobaczyć resztę."
     },
     "row": {
         "more": "Więcej",

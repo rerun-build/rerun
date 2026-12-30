@@ -33,24 +33,40 @@ function firstRecord(text: string): string {
     return text
 }
 
-export type ParsedCsv = { rows: string[][]; truncated: boolean }
+export type ParsedCsv = { rows: string[][]; truncated: boolean; columnsTruncated: boolean }
 
 // RFC 4180: a quoted field may hold the delimiter, line breaks and doubled quotes; records end at
-// LF, CRLF or a lone CR. Parsing stops once `maxRows` records are read, header included.
-export function parseCsv(input: string, { delimiter, maxRows = Infinity }: { delimiter?: CsvDelimiter; maxRows?: number } = {}): ParsedCsv {
+// LF, CRLF or a lone CR. Parsing stops once `maxRows` records are read, header included, and a row
+// keeps its first `maxColumns` cells. It also stops before the row that would take the table past
+// `maxCells`, every row counted as wide as the widest one: that is how a table is drawn.
+export function parseCsv(input: string, { delimiter, maxRows = Infinity, maxColumns = Infinity, maxCells = Infinity }: { delimiter?: CsvDelimiter; maxRows?: number; maxColumns?: number; maxCells?: number } = {}): ParsedCsv {
     const text = input.charCodeAt(0) === 0xfeff ? input.slice(1) : input
     const sep = delimiter ?? sniffDelimiter(text)
     const rows: string[][] = []
     let row: string[] = []
     let field = ''
     let quoted = false
+    let width = 0
+    let rowCut = false
+    let columnsTruncated = false
     let i = 0
 
-    const endRecord = () => {
-        row.push(field)
+    const pushField = () => {
+        if (row.length >= maxColumns) rowCut = true
+        else row.push(field)
         field = ''
+    }
+
+    const keepRecord = (): boolean => {
+        pushField()
+        const widest = Math.max(width, row.length)
+        if ((rows.length + 1) * widest > maxCells) return false
         rows.push(row)
+        width = widest
+        columnsTruncated ||= rowCut
         row = []
+        rowCut = false
+        return true
     }
 
     while (i < text.length) {
@@ -72,19 +88,18 @@ export function parseCsv(input: string, { delimiter, maxRows = Infinity }: { del
         if (char === '"' && field === '') {
             quoted = true
         } else if (char === sep) {
-            row.push(field)
-            field = ''
+            pushField()
         } else if (char === '\n' || char === '\r') {
-            endRecord()
+            if (!keepRecord()) return { rows, truncated: true, columnsTruncated }
             if (char === '\r' && text[i + 1] === '\n') i++
-            if (rows.length >= maxRows) return { rows, truncated: i + 1 < text.length }
+            if (rows.length >= maxRows) return { rows, truncated: i + 1 < text.length, columnsTruncated }
         } else {
             field += char
         }
         i++
     }
-    if (field !== '' || row.length > 0) endRecord()
-    return { rows, truncated: false }
+    const truncated = (field !== '' || row.length > 0) && !keepRecord()
+    return { rows, truncated, columnsTruncated }
 }
 
 const NUMERIC = /^[-+]?[$€£¥]?\s?[-+]?(\d{1,3}([ ,.  ]\d{3})*|\d+)([.,]\d+)?\s?(%|[$€£¥]|[kKmMbB])?$/

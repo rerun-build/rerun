@@ -9,7 +9,9 @@
         "gate.madeWith": "Link to the Rerun website, at the bottom of a published page.",
         "viewer.report": "Link at the bottom of a published page to report abusive content to Rerun.",
         "viewer.updated": "{when} is a relative date already translated, such as 'yesterday' or '5 min ago'.",
-        "csv.meta": "Size of a table. {truncated} is true when the table goes on past what is shown: the row count is then followed by a plus sign.",
+        "viewer.truncated": "Note at the end of a long document or slide deck of which only the beginning is shown.",
+        "csv.meta": "Size of a table. {truncated} is true when the table goes on past the rows shown, {columnsTruncated} when it has more columns than shown: the count is then followed by a plus sign.",
+        "csv.columnsTruncated": "Note under a table whose columns were capped. {columns} is the number of columns shown.",
         "row.more": "Screen reader label of the button that opens the menu of a published link.",
         "list.filterAll": "Filter chip showing every published link, followed by their count. {count} is empty while the list loads.",
         "list.fallbackCoworker": "Stands in for the name of a coworker that no longer exists.",
@@ -68,11 +70,13 @@
         "slides": "{count, plural, one {# slide} other {# slides}}",
         "page": "Page {page}",
         "previousSlide": "Previous slide",
-        "nextSlide": "Next slide"
+        "nextSlide": "Next slide",
+        "truncated": "Showing the beginning of the file. Download it for the rest."
     },
     "csv": {
-        "meta": "{rows, plural, one {# row} other {# rows}}{truncated, select, true {+} other {}} · {columns, plural, one {# column} other {# columns}}",
-        "truncated": "Showing the first {rows, plural, one {# row} other {# rows}}. Download the file for the rest."
+        "meta": "{rows, plural, one {# row} other {# rows}}{truncated, select, true {+} other {}} · {columns, plural, one {# column} other {# columns}}{columnsTruncated, select, true {+} other {}}",
+        "truncated": "Showing the first {rows, plural, one {# row} other {# rows}}. Download the file for the rest.",
+        "columnsTruncated": "Showing the first {columns, plural, one {# column} other {# columns}}. Download the file for the rest."
     },
     "row": {
         "more": "More",

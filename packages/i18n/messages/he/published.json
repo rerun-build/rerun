@@ -34,11 +34,13 @@
         "slides": "{count, plural, one {שקופית אחת} two {שתי שקופיות} other {# שקופיות}}",
         "page": "עמוד {page}",
         "previousSlide": "השקופית הקודמת",
-        "nextSlide": "השקופית הבאה"
+        "nextSlide": "השקופית הבאה",
+        "truncated": "מוצגת רק תחילת הקובץ. להמשך יש להוריד אותו."
     },
     "csv": {
-        "meta": "{rows, plural, one {שורה אחת} two {2 שורות} other {# שורות}}{truncated, select, true {+} other {}} · {columns, plural, one {עמודה אחת} two {2 עמודות} other {# עמודות}}",
-        "truncated": "{rows, plural, one {מוצגת השורה הראשונה} two {מוצגות 2 השורות הראשונות} other {מוצגות # השורות הראשונות}}. להמשך יש להוריד את הקובץ."
+        "meta": "{rows, plural, one {שורה אחת} two {2 שורות} other {# שורות}}{truncated, select, true {+} other {}} · {columns, plural, one {עמודה אחת} two {2 עמודות} other {# עמודות}}{columnsTruncated, select, true {+} other {}}",
+        "truncated": "{rows, plural, one {מוצגת השורה הראשונה} two {מוצגות 2 השורות הראשונות} other {מוצגות # השורות הראשונות}}. להמשך יש להוריד את הקובץ.",
+        "columnsTruncated": "{columns, plural, one {מוצגת העמודה הראשונה} two {מוצגות 2 העמודות הראשונות} other {מוצגות # העמודות הראשונות}}. להמשך יש להוריד את הקובץ."
     },
     "row": {
         "more": "עוד",

@@ -3,6 +3,7 @@ import remarkGfm from 'remark-gfm'
 
 import { cn } from '../cn'
 import { richTextClassName } from '../rich-text-editor/rich-text-styles'
+import { boundedRehypeOptions, boundReferences } from './bounded'
 
 const defaultComponents: Components = {
     a: ({ children, href }) => (
@@ -18,7 +19,7 @@ export type MarkdownComponents = Components
 export function Markdown({ content, className, components }: { content: string; className?: string; components?: Components }) {
     return (
         <div className={cn(richTextClassName, className)}>
-            <ReactMarkdown remarkPlugins={[remarkGfm]} components={components ? { ...defaultComponents, ...components } : defaultComponents}>
+            <ReactMarkdown remarkPlugins={[remarkGfm, boundReferences]} remarkRehypeOptions={boundedRehypeOptions} components={components ? { ...defaultComponents, ...components } : defaultComponents}>
                 {content}
             </ReactMarkdown>
         </div>

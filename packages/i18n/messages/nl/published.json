@@ -34,11 +34,13 @@
         "slides": "{count, plural, one {# dia} other {# dia's}}",
         "page": "Pagina {page}",
         "previousSlide": "Vorige dia",
-        "nextSlide": "Volgende dia"
+        "nextSlide": "Volgende dia",
+        "truncated": "Alleen het begin van het bestand wordt getoond. Download het voor de rest."
     },
     "csv": {
-        "meta": "{rows, plural, one {# rij} other {# rijen}}{truncated, select, true {+} other {}} · {columns, plural, one {# kolom} other {# kolommen}}",
-        "truncated": "De eerste {rows, plural, one {# rij wordt} other {# rijen worden}} getoond. Download het bestand voor de rest."
+        "meta": "{rows, plural, one {# rij} other {# rijen}}{truncated, select, true {+} other {}} · {columns, plural, one {# kolom} other {# kolommen}}{columnsTruncated, select, true {+} other {}}",
+        "truncated": "De eerste {rows, plural, one {# rij wordt} other {# rijen worden}} getoond. Download het bestand voor de rest.",
+        "columnsTruncated": "De eerste {columns, plural, one {# kolom} other {# kolommen}} getoond. Download het bestand voor de rest."
     },
     "row": {
         "more": "Meer",

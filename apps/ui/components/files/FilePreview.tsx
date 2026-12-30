@@ -1,6 +1,6 @@
 'use client'
 
-import { DOCUMENT_CLASS } from '@/components/published/viewers/MarkdownViewer'
+import { DOCUMENT_CLASS } from '@/components/published/viewers/document-class'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 import { filePreviewKind, framedHtmlDocument, textPreviewFormat, type TextPreviewFormat } from '@/lib/files/preview'

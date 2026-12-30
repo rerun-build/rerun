@@ -34,11 +34,13 @@
         "slides": "{count, plural, other {# 張投影片}}",
         "page": "第 {page} 頁",
         "previousSlide": "上一張投影片",
-        "nextSlide": "下一張投影片"
+        "nextSlide": "下一張投影片",
+        "truncated": "僅顯示檔案開頭。請下載檔案檢視其餘內容。"
     },
     "csv": {
-        "meta": "{rows, plural, other {# 列}}{truncated, select, true {+} other {}} · {columns, plural, other {# 欄}}",
-        "truncated": "僅顯示前 {rows, plural, other {# 列}}。請下載檔案檢視其餘內容。"
+        "meta": "{rows, plural, other {# 列}}{truncated, select, true {+} other {}} · {columns, plural, other {# 欄}}{columnsTruncated, select, true {+} other {}}",
+        "truncated": "僅顯示前 {rows, plural, other {# 列}}。請下載檔案檢視其餘內容。",
+        "columnsTruncated": "僅顯示前 {columns, plural, other {# 欄}}。請下載檔案檢視其餘內容。"
     },
     "row": {
         "more": "更多",

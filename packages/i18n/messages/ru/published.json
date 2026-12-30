@@ -34,11 +34,13 @@
         "slides": "{count, plural, one {# слайд} few {# слайда} many {# слайдов} other {# слайда}}",
         "page": "Страница {page}",
         "previousSlide": "Предыдущий слайд",
-        "nextSlide": "Следующий слайд"
+        "nextSlide": "Следующий слайд",
+        "truncated": "Показано только начало файла. Остальное в скачанном файле."
     },
     "csv": {
-        "meta": "{rows, plural, one {# строка} few {# строки} many {# строк} other {# строки}}{truncated, select, true {+} other {}} · {columns, plural, one {# столбец} few {# столбца} many {# столбцов} other {# столбца}}",
-        "truncated": "{rows, plural, one {Показана первая # строка} few {Показаны первые # строки} many {Показаны первые # строк} other {Показаны первые # строки}}. Остальное в скачанном файле."
+        "meta": "{rows, plural, one {# строка} few {# строки} many {# строк} other {# строки}}{truncated, select, true {+} other {}} · {columns, plural, one {# столбец} few {# столбца} many {# столбцов} other {# столбца}}{columnsTruncated, select, true {+} other {}}",
+        "truncated": "{rows, plural, one {Показана первая # строка} few {Показаны первые # строки} many {Показаны первые # строк} other {Показаны первые # строки}}. Остальное в скачанном файле.",
+        "columnsTruncated": "{columns, plural, one {Показан первый # столбец} few {Показаны первые # столбца} many {Показаны первые # столбцов} other {Показаны первые # столбца}}. Остальное в скачанном файле."
     },
     "row": {
         "more": "Ещё",

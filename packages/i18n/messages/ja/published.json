@@ -34,11 +34,13 @@
         "slides": "{count, plural, other {#枚のスライド}}",
         "page": "{page}ページ",
         "previousSlide": "前のスライド",
-        "nextSlide": "次のスライド"
+        "nextSlide": "次のスライド",
+        "truncated": "ファイルの冒頭のみを表示しています。残りはダウンロードしてください。"
     },
     "csv": {
-        "meta": "{rows, plural, other {#行}}{truncated, select, true {+} other {}} · {columns, plural, other {#列}}",
-        "truncated": "最初の{rows, plural, other {#行}}を表示しています。残りはファイルをダウンロードしてください。"
+        "meta": "{rows, plural, other {#行}}{truncated, select, true {+} other {}} · {columns, plural, other {#列}}{columnsTruncated, select, true {+} other {}}",
+        "truncated": "最初の{rows, plural, other {#行}}を表示しています。残りはファイルをダウンロードしてください。",
+        "columnsTruncated": "最初の{columns, plural, other {#列}}を表示しています。残りはファイルをダウンロードしてください。"
     },
     "row": {
         "more": "その他",

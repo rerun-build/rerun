@@ -34,11 +34,13 @@
         "slides": "{count, plural, other {# slaid}}",
         "page": "Halaman {page}",
         "previousSlide": "Slaid sebelumnya",
-        "nextSlide": "Slaid seterusnya"
+        "nextSlide": "Slaid seterusnya",
+        "truncated": "Memaparkan bahagian awal fail. Muat turun untuk yang selebihnya."
     },
     "csv": {
-        "meta": "{rows, plural, other {# baris}}{truncated, select, true {+} other {}} · {columns, plural, other {# lajur}}",
-        "truncated": "Memaparkan {rows, plural, other {# baris}} pertama. Muat turun fail untuk yang selebihnya."
+        "meta": "{rows, plural, other {# baris}}{truncated, select, true {+} other {}} · {columns, plural, other {# lajur}}{columnsTruncated, select, true {+} other {}}",
+        "truncated": "Memaparkan {rows, plural, other {# baris}} pertama. Muat turun fail untuk yang selebihnya.",
+        "columnsTruncated": "Memaparkan {columns, plural, other {# lajur}} pertama. Muat turun fail untuk yang selebihnya."
     },
     "row": {
         "more": "Lagi",
