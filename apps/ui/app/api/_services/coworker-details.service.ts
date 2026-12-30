@@ -19,7 +19,7 @@ import { isSetupPending } from '@/lib/engine/setup-pending'
 import { recipientLocale } from '@/lib/i18n/recipient-locale'
 import { translatorFor } from '@/lib/i18n/server-translator'
 import { coworkerRuleOf } from '@/lib/notifications/prefs'
-import { humanCron, routineFrequency } from '@/lib/schedules/cron'
+import { routineFrequency } from '@/lib/schedules/cron'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { assertContextFeature, FeatureUnavailableError } from '@/lib/workspace/features.server'
@@ -50,11 +50,11 @@ export async function deleteCoworker(ctx: WorkspaceContext, agentId: string): Pr
 
 type CronLabeler = (schedule: EngineSchedule) => string | null
 
-// cronstrue has no "every other week": only those routines are put in words by the app's own copy.
-async function cronLabeler(ctx: WorkspaceContext, schedules: EngineSchedule[]): Promise<CronLabeler> {
+// The words of the web's routine list: cronstrue alone declines neither the days nor the counts of every language.
+async function cronLabeler(ctx: WorkspaceContext): Promise<CronLabeler> {
     const locale = await recipientLocale(ctx.supabase, ctx.userId, ctx.workspace.id)
-    const t = schedules.some(schedule => schedule.everyWeeks) ? await translatorFor(locale, 'agent') : null
-    return schedule => (!schedule.cron ? null : t && schedule.everyWeeks ? routineFrequency(schedule, t, locale) : (humanCron(schedule.cron, locale) ?? schedule.cron))
+    const t = await translatorFor(locale, 'agent')
+    return schedule => (schedule.cron ? routineFrequency(schedule, t, locale) : null)
 }
 
 const scheduleView = (schedule: EngineSchedule, label: CronLabeler) => ({ kind: 'schedule' as const, slug: schedule.slug, name: schedule.name, enabled: schedule.enabled, cronLabel: label(schedule), runAt: schedule.runAt, timezone: schedule.timezone })
@@ -83,7 +83,7 @@ export async function listCoworkerRoutines(ctx: WorkspaceContext, agentId: strin
     if (!schedulesOpen && !triggersOpen) throw new FeatureUnavailableError()
     const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'use', actorFromContext(ctx))
     const [schedules, triggers] = await Promise.all([schedulesOpen ? listSchedules(conn, engineAgentId) : [], triggersOpen ? listAgentTriggers(agentId, actorFromContext(ctx)) : []])
-    const label = await cronLabeler(ctx, schedules)
+    const label = await cronLabeler(ctx)
     return { routines: [...schedules.map(schedule => scheduleView(schedule, label)), ...triggers.map(triggerView)] }
 }
 
@@ -96,7 +96,7 @@ export async function getCoworkerRoutine(ctx: WorkspaceContext, agentId: string,
         return { ...triggerView(trigger), cron: null, everyWeeks: null, weeksFrom: null, body: trigger.body, script: false, canRename: false }
     }
     const [schedule, canRename] = await Promise.all([onRoutine(() => getSchedule(conn, engineAgentId, slug)), supportsScheduleRename(conn)])
-    return { ...scheduleView(schedule, await cronLabeler(ctx, [schedule])), cron: schedule.cron, everyWeeks: schedule.everyWeeks ?? null, weeksFrom: schedule.weeksFrom ?? null, body: schedule.kind === 'script' ? '' : schedule.body, script: schedule.kind === 'script', canRename }
+    return { ...scheduleView(schedule, await cronLabeler(ctx)), cron: schedule.cron, everyWeeks: schedule.everyWeeks ?? null, weeksFrom: schedule.weeksFrom ?? null, body: schedule.kind === 'script' ? '' : schedule.body, script: schedule.kind === 'script', canRename }
 }
 
 // A box that predates renaming drops the unknown field and still answers 200.

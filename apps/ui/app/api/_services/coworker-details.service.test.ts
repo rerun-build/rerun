@@ -111,14 +111,14 @@ describe('coworker details', () => {
         const { routines } = await listCoworkerRoutines(ctx, 'a1')
 
         expect(routines).toEqual([
-            { kind: 'schedule', slug: 'digest', name: 'Daily digest', enabled: true, cronLabel: 'At 09:00 AM', runAt: null, timezone: 'Europe/Paris' },
+            { kind: 'schedule', slug: 'digest', name: 'Daily digest', enabled: true, cronLabel: expect.stringMatching(/^Every day at 9:00\sAM$/), runAt: null, timezone: 'Europe/Paris' },
             { kind: 'schedule', slug: 'once', name: 'Reminder', enabled: false, cronLabel: null, runAt: '2026-11-01T08:00:00.000Z', timezone: null },
             { kind: 'trigger', slug: 'stripe', name: 'Stripe webhook', enabled: true, cronLabel: null, runAt: null, timezone: null, addon: null },
         ])
         expect(mocks.recipientLocale).toHaveBeenCalledWith(ctx.supabase, 'u1', 7)
 
         mocks.recipientLocale.mockResolvedValueOnce('fr')
-        expect((await listCoworkerRoutines(ctx, 'a1')).routines[0].cronLabel).toBe('À 09:00')
+        expect((await listCoworkerRoutines(ctx, 'a1')).routines[0].cronLabel).toBe('Tous les jours à 9:00')
     })
 
     it('puts a routine of every other week in words for the phone', async () => {
