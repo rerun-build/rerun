@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url'
 import { describe, expect, it, vi } from 'vitest'
 
 import { compileServiceParts } from './compiler'
-import { type ServiceManifest, isPaidApp, serviceManifestSchema, takesSeveralAccounts, usesInstances } from './manifest'
+import { type ServiceManifest, defaultMethod, isPaidApp, serviceManifestSchema, takesSeveralAccounts, usesInstances } from './manifest'
 
 vi.mock('@/app/api/_services/chat.service', () => ({ resolveAgentTarget: vi.fn() }))
 vi.mock('@/lib/composio/client', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/composio/client')>()), deleteConnectedAccount: vi.fn() }))
@@ -50,11 +50,29 @@ describe('the whole catalog', () => {
         expect(single.every(isPaidApp)).toBe(true)
     })
 
-    // Lovable only lets the clients of its own list sign in to its MCP server, and Rerun is not one.
-    it('connects Lovable with a key alone, and says what the key needs next to its field', () => {
+    // Lovable only lets the clients of its own list sign in to its MCP server, and Rerun is not one. The
+    // server takes a workspace API key instead (RER-2039).
+    it('connects Lovable to its MCP server with a key alone, and says what the key needs next to its field', () => {
         const lovable = catalog.find(manifest => manifest.slug === 'lovable')
-        expect(lovable?.authMethods).toMatchObject([{ kind: 'key', mcpServers: [], inputs: [{ key: 'LOVABLE_API_KEY', secret: true, required: true }] }])
-        expect(lovable?.authMethods[0].inputs[0].help).toMatch(/Business or Enterprise.*owner or admin.*cannot create a project/)
+        expect(lovable?.authMethods).toMatchObject([{ kind: 'key', inputs: [{ key: 'LOVABLE_API_KEY', secret: true, required: true }] }])
+        expect(lovable?.authMethods[0].inputs[0].help).toMatch(/Business or Enterprise.*owner or admin.*credits/)
+
+        const { servers, env } = compiledAs(lovable!, 'default', 'aaaaaa')
+        const variable = Object.keys(env)[0]
+        expect(servers).toMatchObject([{ transport: 'http', url: 'https://mcp.lovable.dev', headers: { 'Lovable-API-Key': `\${${variable}}` } }])
+        expect(env).toEqual({ [variable]: 'LOVABLE_API_KEY-of-aaaaaa' })
+    })
+
+    // An account installed before the sign-in existed is on the method `default`, which stays the key one.
+    it('signs in to DataForSEO by default, and still takes the API login and password', () => {
+        const dataforseo = catalog.find(manifest => manifest.slug === 'dataforseo')!
+        expect(defaultMethod(dataforseo)).toMatchObject({ id: 'oauth', kind: 'oauth', inputs: [] })
+
+        const { servers, env, status } = compiledAs(dataforseo, 'default', 'aaaaaa')
+        const variable = Object.keys(env)[0]
+        expect(status).toBe('active')
+        expect(servers).toMatchObject([{ url: 'https://mcp.dataforseo.com/v3/mcp', headers: { Authorization: `Basic \${${variable}}` } }])
+        expect(env).toEqual({ [variable]: btoa('DATAFORSEO_USERNAME-of-aaaaaa:DATAFORSEO_PASSWORD-of-aaaaaa') })
     })
 
     // Pipedrive's OAuth server only registers the redirect URIs of its own list, and Rerun's is not on it

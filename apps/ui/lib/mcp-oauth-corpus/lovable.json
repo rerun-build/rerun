@@ -1,0 +1,93 @@
+{
+    "ticket": "RER-2039",
+    "note": "Discovery is spec-compliant, but /oauth/register answers invalid_redirect_uri to a hosted redirect URI (\"limited to loopback (localhost, 127.0.0.1) or allowlisted redirect URIs\") and the Client ID Metadata Document ends on \"Client not supported\". The catalog app connects with a workspace API key (Lovable-API-Key).",
+    "readOn": "2026-12-30",
+    "mcpUrl": "https://mcp.lovable.dev",
+    "challenge": "Bearer realm=\"mcp\", resource_metadata=\"https://mcp.lovable.dev/.well-known/oauth-protected-resource\"",
+    "documents": {
+        "https://mcp.lovable.dev/.well-known/oauth-protected-resource": {
+            "resource": "https://mcp.lovable.dev",
+            "authorization_servers": [
+                "https://lovable.dev/oauth"
+            ],
+            "bearer_methods_supported": [
+                "header"
+            ],
+            "scopes_supported": [
+                "offline",
+                "projects:read",
+                "projects:write",
+                "workspaces:read",
+                "workspaces:write",
+                "lovable:mcp"
+            ],
+            "resource_name": "Lovable MCP Server",
+            "resource_documentation": "https://docs.lovable.dev/integrations/lovable-mcp-server"
+        },
+        "https://lovable.dev/.well-known/oauth-authorization-server": {
+            "authorization_grant_profiles_supported": [
+                "urn:ietf:params:oauth:grant-profile:id-jag"
+            ],
+            "issuer": "https://lovable.dev/oauth",
+            "authorization_endpoint": "https://lovable.dev/oauth/authorize",
+            "token_endpoint": "https://lovable.dev/oauth/token",
+            "registration_endpoint": "https://lovable.dev/oauth/register",
+            "jwks_uri": "https://lovable.dev/oauth/keys",
+            "response_types_supported": [
+                "code"
+            ],
+            "response_modes_supported": [
+                "query",
+                "web_message"
+            ],
+            "grant_types_supported": [
+                "authorization_code",
+                "refresh_token",
+                "urn:ietf:params:oauth:grant-type:jwt-bearer"
+            ],
+            "code_challenge_methods_supported": [
+                "S256"
+            ],
+            "token_endpoint_auth_methods_supported": [
+                "client_secret_basic",
+                "client_secret_post",
+                "none"
+            ],
+            "revocation_endpoint": "https://lovable.dev/oauth/revoke",
+            "revocation_endpoint_auth_methods_supported": [
+                "client_secret_basic",
+                "client_secret_post",
+                "none"
+            ],
+            "scopes_supported": [
+                "offline",
+                "projects:read",
+                "projects:write",
+                "projects:create",
+                "workspaces:read",
+                "workspaces:write",
+                "workspaces:create",
+                "openid",
+                "email",
+                "profile"
+            ],
+            "authorization_response_iss_parameter_supported": true,
+            "client_id_metadata_document_supported": true
+        }
+    },
+    "expected": {
+        "authorizationEndpoint": "https://lovable.dev/oauth/authorize",
+        "tokenEndpoint": "https://lovable.dev/oauth/token",
+        "registrationEndpoint": "https://lovable.dev/oauth/register",
+        "scopesSupported": [
+            "offline",
+            "projects:read",
+            "projects:write",
+            "workspaces:read",
+            "workspaces:write",
+            "lovable:mcp"
+        ],
+        "clientIdMetadataDocumentSupported": true,
+        "resource": "https://mcp.lovable.dev"
+    }
+}

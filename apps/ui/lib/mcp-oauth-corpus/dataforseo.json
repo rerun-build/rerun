@@ -1,0 +1,53 @@
+{
+    "ticket": "RER-2039",
+    "note": "Spec-compliant: the resource lists no scopes, so the ones of the authorization server are asked for. /oauth/clients/register takes a hosted redirect URI. The catalog app signs in there, or with the API login and password in Authorization: Basic.",
+    "readOn": "2026-12-30",
+    "mcpUrl": "https://mcp.dataforseo.com/v3/mcp",
+    "challenge": "Bearer error=\"invalid_token\", error_description=\"token is null or empty\", resource_metadata=\"https://mcp.dataforseo.com/.well-known/oauth-protected-resource\", scope=\"api\"",
+    "documents": {
+        "https://mcp.dataforseo.com/.well-known/oauth-protected-resource": {
+            "resource": "https://mcp.dataforseo.com",
+            "authorization_servers": [
+                "https://data.dataforseo.com"
+            ],
+            "bearer_methods_supported": [
+                "header"
+            ]
+        },
+        "https://data.dataforseo.com/.well-known/oauth-authorization-server": {
+            "issuer": "https://data.dataforseo.com",
+            "authorization_endpoint": "https://data.dataforseo.com/oauth/authorize",
+            "token_endpoint": "https://data.dataforseo.com/oauth/token",
+            "registration_endpoint": "https://data.dataforseo.com/oauth/clients/register",
+            "revocation_endpoint": "https://data.dataforseo.com/oauth/tokens/revoke",
+            "code_challenge_methods_supported": [
+                "S256"
+            ],
+            "response_types_supported": [
+                "code"
+            ],
+            "grant_types_supported": [
+                "authorization_code",
+                "refresh_token"
+            ],
+            "token_endpoint_auth_methods_supported": [
+                "none"
+            ],
+            "scopes_supported": [
+                "api",
+                "profile"
+            ]
+        }
+    },
+    "expected": {
+        "authorizationEndpoint": "https://data.dataforseo.com/oauth/authorize",
+        "tokenEndpoint": "https://data.dataforseo.com/oauth/token",
+        "registrationEndpoint": "https://data.dataforseo.com/oauth/clients/register",
+        "scopesSupported": [
+            "api",
+            "profile"
+        ],
+        "clientIdMetadataDocumentSupported": false,
+        "resource": "https://mcp.dataforseo.com"
+    }
+}
