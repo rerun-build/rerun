@@ -50,6 +50,7 @@ function hitlMessage(toolName: string, input: Record<string, unknown> | undefine
     if (toolName === 'request_spend') return typeof input?.purpose === 'string' && input.purpose.trim() ? input.purpose : 'Approve a paid data spend'
     if (toolName === 'request_computer_access') return computerAccessSummary(input)
     if (toolName === 'request_computer_link') return typeof input?.reason === 'string' && input.reason.trim() ? `Link your computer: ${input.reason.trim()}` : 'Link your computer'
+    if (toolName === 'request_health_data') return typeof input?.reason === 'string' && input.reason.trim() ? `Share your health data: ${input.reason.trim()}` : 'Share your health data'
     if (toolName === 'request_feature') return typeof input?.title === 'string' && input.title.trim() ? `Send to the Rerun team: ${input.title.trim()}` : 'Send a request to the Rerun team'
     return approvalSummary(input)
 }

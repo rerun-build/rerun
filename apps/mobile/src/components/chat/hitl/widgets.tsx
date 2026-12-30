@@ -1,9 +1,12 @@
+import { healthReader } from '@/health/reader'
+
 import { ApprovalWidget } from './ApprovalWidget'
 import { ComputerWidget } from './ComputerWidget'
 import { FeatureRequestWidget } from './FeatureRequestWidget'
+import { HealthWidget } from './HealthWidget'
 import { McpWidget } from './McpWidget'
 import { QuestionWidget } from './QuestionWidget'
-import type { HitlWidgets } from './registry'
+import type { HitlWidgetProps, HitlWidgets } from './registry'
 import { SecretWidget } from './SecretWidget'
 import { ServiceWidget } from './ServiceWidget'
 import { SpendWidget } from './SpendWidget'
@@ -20,5 +23,7 @@ export const HITL_WIDGETS: HitlWidgets = {
     mcp: { maxVersion: 1, render: props => <McpWidget {...props} /> },
     spend: { maxVersion: 1, render: props => <SpendWidget {...props} /> },
     computer: { maxVersion: 3, render: props => <ComputerWidget {...props} /> },
+    // Asked from another phone, a build that cannot read any shows what is asked instead.
+    ...(healthReader && { health: { maxVersion: 1, render: (props: HitlWidgetProps) => <HealthWidget {...props} /> } }),
     feature: { maxVersion: 1, render: props => <FeatureRequestWidget {...props} /> },
 }

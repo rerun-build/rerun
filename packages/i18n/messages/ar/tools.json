@@ -208,6 +208,7 @@
         "remote_exec": "{program, select, none {نفّذ أمرًا} other {شغّل {program}}} على #{computer}",
         "request_computer_access": "طلب استخدام #{computer}",
         "request_computer_link": "طلب ربط جهازك",
+        "request_health_data": "طلب بياناتك الصحية",
         "remote_job": "تحقق من مهمة على #{computer}",
         "join_meeting": "انضم إلى مكالمة",
         "meeting_chat_send": "كتب في دردشة المكالمة",

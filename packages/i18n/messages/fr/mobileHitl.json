@@ -29,7 +29,8 @@
         "spend": "Dépense à valider",
         "computer": "Commande à approuver sur #{computer}",
         "computerLink": "Liez votre ordinateur",
-        "feature": "Demande à envoyer à l'équipe Rerun"
+        "feature": "Demande à envoyer à l'équipe Rerun",
+        "health": "Partager vos données de santé"
     },
     "alert": {
         "label": "Notification",
@@ -116,7 +117,8 @@
             "mcp": "Vous avez passé la connexion",
             "takeover": "Vous avez laissé le navigateur à votre coworker",
             "feature": "Demande non envoyée",
-            "computerLink": "Non lié pour l'instant"
+            "computerLink": "Non lié pour l'instant",
+            "health": "Données de santé non partagées"
         },
         "answer": "Réponse",
         "answers": "Réponses",

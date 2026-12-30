@@ -7,6 +7,7 @@ import { useTranslations } from 'use-intl'
 
 import { ownedFileUrl, type FileOwner } from '@/api/files'
 import type { SkillProposals } from '@/chat/useSkillProposals'
+import { HealthSharedRow } from '@/components/health/HealthParts'
 import type { ViewerItem } from '@/components/viewer/viewer-store'
 import { noteRender } from '@/perf/renders'
 import { spacing } from '@/theme/tokens'
@@ -178,6 +179,7 @@ function MessageViewContent({ message, isLastAssistant, carriesCoworker = isLast
         if (reply?.kind === 'spend') return <SpendReceipt decision={reply} />
         if (reply?.kind === 'feature') return <FeatureRequestReceipt request={reply.request} />
         if (reply?.kind === 'computerLink') return <ComputerLinkedReceipt handle={reply.handle} />
+        if (reply?.kind === 'health') return <HealthSharedRow coworkerName={coworkerName} source={reply.source} kinds={reply.kinds} />
         if (reply?.kind === 'cancelled') return <CancelledReceipt of={reply.of} />
         // The files of a message just sent are still on the phone; once read back, the ones it
         // carried are on the Box, behind the hub.

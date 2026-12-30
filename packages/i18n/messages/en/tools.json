@@ -217,6 +217,7 @@
         "remote_exec": "{program, select, none {Ran a command} other {Ran {program}}} on #{computer}",
         "request_computer_access": "Asked to use #{computer}",
         "request_computer_link": "Asked to link your computer",
+        "request_health_data": "Asked for your health data",
         "remote_job": "Checked a job on #{computer}",
         "join_meeting": "Joined a call",
         "meeting_chat_send": "Wrote in the call chat",

@@ -194,7 +194,8 @@
         "spend": "Spesa da approvare",
         "computer": "Approva un comando su #{computer}",
         "computerLink": "Collega il tuo computer",
-        "feature": "Richiesta da inviare al team {brand}"
+        "feature": "Richiesta da inviare al team {brand}",
+        "health": "Dati sulla salute da condividere"
     },
     "pendingHitl": {
         "goTo": "{label}, vai"
@@ -644,7 +645,8 @@
             "secret": "Hai rifiutato di condividere le chiavi",
             "mcp": "Hai saltato l'accesso",
             "takeover": "Hai lasciato il browser al tuo coworker",
-            "feature": "Richiesta non inviata"
+            "feature": "Richiesta non inviata",
+            "health": "Dati sulla salute non condivisi"
         },
         "computer": {
             "status": {
@@ -738,6 +740,19 @@
         "notNow": "Non ora",
         "linked": "{coworker, select, none {Collegato come <handle></handle>} other {Collegato come <handle></handle>, {coworker} riprende}}",
         "skipped": "Non collegato per ora"
+    },
+    "health": {
+        "title": "Servono i tuoi dati sulla salute",
+        "askedBy": "{coworker} chiede i tuoi dati sulla salute",
+        "onPhone": "Rispondi dall’app {brand} sul tuo telefono.",
+        "notNow": "Non ora",
+        "shared": "{coworker, select, none {Condiviso} other {Condiviso con {coworker}}}",
+        "kinds": {
+            "steps": "Passi",
+            "sleep": "Sonno",
+            "heart": "Frequenza cardiaca",
+            "workouts": "Allenamenti"
+        }
     },
     "computerJob": {
         "state": {

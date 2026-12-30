@@ -194,7 +194,8 @@
         "spend": "Chi tiêu cần phê duyệt",
         "computer": "Phê duyệt một lệnh trên #{computer}",
         "computerLink": "Liên kết máy tính của bạn",
-        "feature": "Yêu cầu gửi đến đội ngũ {brand}"
+        "feature": "Yêu cầu gửi đến đội ngũ {brand}",
+        "health": "Dữ liệu sức khỏe cần chia sẻ"
     },
     "pendingHitl": {
         "goTo": "{label}, đi tới"
@@ -644,7 +645,8 @@
             "secret": "Bạn đã từ chối chia sẻ các khóa",
             "mcp": "Bạn đã bỏ qua việc đăng nhập",
             "takeover": "Bạn đã để trình duyệt cho coworker",
-            "feature": "Yêu cầu chưa được gửi"
+            "feature": "Yêu cầu chưa được gửi",
+            "health": "Dữ liệu sức khỏe chưa được chia sẻ"
         },
         "computer": {
             "status": {
@@ -738,6 +740,19 @@
         "notNow": "Để sau",
         "linked": "{coworker, select, none {Đã liên kết là <handle></handle>} other {Đã liên kết là <handle></handle>, {coworker} sẽ tiếp nhận}}",
         "skipped": "Chưa liên kết lúc này"
+    },
+    "health": {
+        "title": "Cần dữ liệu sức khỏe của bạn",
+        "askedBy": "{coworker} cần dữ liệu sức khỏe của bạn",
+        "onPhone": "Trả lời từ ứng dụng {brand} trên điện thoại của bạn.",
+        "notNow": "Để sau",
+        "shared": "{coworker, select, none {Đã chia sẻ} other {Đã chia sẻ với {coworker}}}",
+        "kinds": {
+            "steps": "Số bước",
+            "sleep": "Giấc ngủ",
+            "heart": "Nhịp tim",
+            "workouts": "Bài tập"
+        }
     },
     "computerJob": {
         "state": {

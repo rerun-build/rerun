@@ -194,7 +194,8 @@
         "spend": "Cheltuială de aprobat",
         "computer": "Aprobați o comandă pe #{computer}",
         "computerLink": "Conectați-vă computerul",
-        "feature": "Cerere de trimis echipei {brand}"
+        "feature": "Cerere de trimis echipei {brand}",
+        "health": "Date de sănătate de partajat"
     },
     "pendingHitl": {
         "goTo": "{label}, mergeți la ea"
@@ -644,7 +645,8 @@
             "secret": "Ați refuzat să partajați cheile",
             "mcp": "Ați omis conectarea",
             "takeover": "Ați lăsat browserul coworkerului",
-            "feature": "Cerere netrimisă"
+            "feature": "Cerere netrimisă",
+            "health": "Date de sănătate nepartajate"
         },
         "computer": {
             "status": {
@@ -738,6 +740,19 @@
         "notNow": "Nu acum",
         "linked": "{coworker, select, none {Conectat ca <handle></handle>} other {Conectat ca <handle></handle>, {coworker} continuă}}",
         "skipped": "Neconectat deocamdată"
+    },
+    "health": {
+        "title": "Sunt necesare date de sănătate",
+        "askedBy": "{coworker} vă cere datele de sănătate",
+        "onPhone": "Răspundeți din aplicația {brand} de pe telefon.",
+        "notNow": "Nu acum",
+        "shared": "{coworker, select, none {Partajat} other {Partajat cu {coworker}}}",
+        "kinds": {
+            "steps": "Pași",
+            "sleep": "Somn",
+            "heart": "Ritm cardiac",
+            "workouts": "Antrenamente"
+        }
     },
     "computerJob": {
         "state": {

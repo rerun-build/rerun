@@ -29,7 +29,8 @@
         "spend": "Khoản chi cần duyệt",
         "computer": "Duyệt một lệnh trên #{computer}",
         "computerLink": "Liên kết máy tính của bạn",
-        "feature": "Yêu cầu gửi cho đội ngũ Rerun"
+        "feature": "Yêu cầu gửi cho đội ngũ Rerun",
+        "health": "Chia sẻ dữ liệu sức khỏe của bạn"
     },
     "alert": {
         "label": "Thông báo",
@@ -116,7 +117,8 @@
             "mcp": "Bạn đã bỏ qua việc đăng nhập",
             "takeover": "Bạn đã giao lại trình duyệt cho coworker",
             "feature": "Yêu cầu chưa được gửi",
-            "computerLink": "Tạm thời chưa liên kết"
+            "computerLink": "Tạm thời chưa liên kết",
+            "health": "Tạm thời chưa chia sẻ dữ liệu sức khỏe"
         },
         "answer": "Câu trả lời",
         "answers": "Các câu trả lời",

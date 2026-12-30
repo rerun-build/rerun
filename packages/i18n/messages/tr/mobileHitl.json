@@ -29,7 +29,8 @@
         "spend": "Onay bekleyen harcama",
         "computer": "#{computer} üzerinde bir komutu onaylayın",
         "computerLink": "Bilgisayarınızı bağlayın",
-        "feature": "Rerun ekibine gönderilecek talep"
+        "feature": "Rerun ekibine gönderilecek talep",
+        "health": "Sağlık verilerinizi paylaşın"
     },
     "alert": {
         "label": "Bildirim",
@@ -116,7 +117,8 @@
             "mcp": "Girişi atladınız",
             "takeover": "Tarayıcıyı coworker'ınıza bıraktınız",
             "feature": "Talep gönderilmedi",
-            "computerLink": "Şimdilik bağlanmadı"
+            "computerLink": "Şimdilik bağlanmadı",
+            "health": "Sağlık verileri şimdilik paylaşılmadı"
         },
         "answer": "Yanıt",
         "answers": "Yanıtlar",

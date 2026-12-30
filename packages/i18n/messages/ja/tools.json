@@ -208,6 +208,7 @@
         "remote_exec": "#{computer}で{program, select, none {コマンドを実行しました} other {{program}を実行しました}}",
         "request_computer_access": "#{computer}の使用を依頼しました",
         "request_computer_link": "コンピューターの連携を依頼しました",
+        "request_health_data": "ヘルスケアデータを依頼",
         "remote_job": "#{computer}のジョブを確認しました",
         "join_meeting": "通話に参加しました",
         "meeting_chat_send": "通話のチャットに書き込みました",

@@ -8,6 +8,7 @@ import { ActionApprovalBlock } from '@/components/chat/ActionApprovalBlock'
 import { ComputerAccessBlock } from '@/components/chat/computer/ComputerAccessBlock'
 import { ComputerLinkBlock } from '@/components/chat/computer/ComputerLinkBlock'
 import { FeatureRequestBlock } from '@/components/chat/feature-request/FeatureRequestBlock'
+import { HealthRequestCard } from '@/components/chat/health/HealthRequestCard'
 import { McpSignInBlock } from '@/components/chat/McpSignInBlock'
 import { QuestionForm } from '@/components/chat/QuestionForm'
 import { SecretRequestBlock } from '@/components/chat/SecretRequestBlock'
@@ -50,6 +51,7 @@ export function AgentChatPendingHitl({ pending, agentId, agentName, sessionId, b
             {pending.kind === 'secret' && agentId && <SecretRequestBlock inline agentId={agentId} sessionId={sessionId ?? null} secrets={pendingSecrets(pending.input)} reason={typeof pending.input.reason === 'string' ? pending.input.reason : undefined} onDone={reply} onSkip={() => send({ text: HITL_CANCELLED.secret })} onDismiss={() => dismiss(pending.toolCallId)} />}
             {pending.kind === 'computer' && <ComputerAccessBlock input={pending.input} output={pending.output} coworkerName={agentName} onReply={reply} />}
             {pending.kind === 'computerLink' && <ComputerLinkBlock input={pending.input} coworkerName={agentName} onReply={reply} />}
+            {pending.kind === 'health' && <HealthRequestCard input={pending.input} coworkerName={agentName} onReply={reply} />}
             {pending.kind === 'feature' && <FeatureRequestBlock request={pendingFeatureRequest(pending.input)} toolCallId={pending.toolCallId} onSent={reply} onSkip={() => send({ text: HITL_CANCELLED.feature })} />}
             {pending.kind === 'spend' && <SpendRequestBlock input={pending.input} output={pending.output} onSubmit={decision => void submitSpend(decision, pending.toolCallId)} />}
             {pending.kind === 'mcp' && agentId && <McpSignInBlock inline agentId={agentId} {...pendingMcpSignIn(pending.input)} onDone={reply} onSkip={() => send({ text: HITL_CANCELLED.mcp })} />}

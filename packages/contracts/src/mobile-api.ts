@@ -168,6 +168,8 @@ export const hubChatRequestSchema = z.object({
     answering: z.string().optional(),
     // A turn of a voice call.
     call: voiceCallSchema.optional(),
+    // This phone can share its health data: a coworker may then show the card that asks for it.
+    healthCard: z.boolean().optional(),
 })
 
 export const chatResumeQuerySchema = z.object({ agentId: z.string(), runId: z.string() })
@@ -180,6 +182,7 @@ export const hubForemanChatRequestSchema = z.object({
     connectionId: z.string().optional(),
     model: z.string().optional(),
     call: voiceCallSchema.optional(),
+    healthCard: z.boolean().optional(),
 })
 
 // `paged=1`: only the last turns of the transcript, and the `olderCursor` of the turns above them.

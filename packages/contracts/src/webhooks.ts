@@ -121,6 +121,7 @@ export function webhookEventOfReply(reply: HitlReply): WebhookEventType | null {
         case 'mcp':
         case 'computerLink':
         case 'feature':
+        case 'health':
             return null
     }
 }

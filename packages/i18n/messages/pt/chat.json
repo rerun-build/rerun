@@ -194,7 +194,8 @@
         "spend": "Gasto para aprovar",
         "computer": "Comando para aprovar em #{computer}",
         "computerLink": "Vincule seu computador",
-        "feature": "Solicitação para enviar ao time do {brand}"
+        "feature": "Solicitação para enviar ao time do {brand}",
+        "health": "Dados de saúde para compartilhar"
     },
     "pendingHitl": {
         "goTo": "{label}, ir até lá"
@@ -644,7 +645,8 @@
             "secret": "Você recusou compartilhar as chaves",
             "mcp": "Você pulou o login",
             "takeover": "Você deixou o navegador com seu coworker",
-            "feature": "Solicitação não enviada"
+            "feature": "Solicitação não enviada",
+            "health": "Dados de saúde não compartilhados"
         },
         "computer": {
             "status": {
@@ -738,6 +740,19 @@
         "notNow": "Agora não",
         "linked": "{coworker, select, none {Vinculado como <handle></handle>} other {Vinculado como <handle></handle>, {coworker} continua}}",
         "skipped": "Não vinculado por enquanto"
+    },
+    "health": {
+        "title": "Seus dados de saúde são necessários",
+        "askedBy": "{coworker} precisa dos seus dados de saúde",
+        "onPhone": "Responda pelo app {brand} no seu celular.",
+        "notNow": "Agora não",
+        "shared": "{coworker, select, none {Compartilhado} other {Compartilhado com {coworker}}}",
+        "kinds": {
+            "steps": "Passos",
+            "sleep": "Sono",
+            "heart": "Frequência cardíaca",
+            "workouts": "Treinos"
+        }
     },
     "computerJob": {
         "state": {

@@ -29,7 +29,8 @@
         "spend": "支出の承認",
         "computer": "#{computer}でのコマンドを承認",
         "computerLink": "コンピューターをリンク",
-        "feature": "Rerunチームへ送るリクエスト"
+        "feature": "Rerunチームへ送るリクエスト",
+        "health": "ヘルスケアデータを共有"
     },
     "alert": {
         "label": "通知",
@@ -116,7 +117,8 @@
             "mcp": "サインインをスキップしました",
             "takeover": "ブラウザーをコワーカーに戻しました",
             "feature": "リクエストは送信されていません",
-            "computerLink": "今はリンクしていません"
+            "computerLink": "今はリンクしていません",
+            "health": "ヘルスケアデータは今は共有しません"
         },
         "answer": "回答",
         "answers": "回答",

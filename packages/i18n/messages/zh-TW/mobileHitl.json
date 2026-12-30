@@ -29,7 +29,8 @@
         "spend": "有花費待核准",
         "computer": "核准在 #{computer} 上執行的指令",
         "computerLink": "連結您的電腦",
-        "feature": "要傳送給 Rerun 團隊的請求"
+        "feature": "要傳送給 Rerun 團隊的請求",
+        "health": "分享您的健康資料"
     },
     "alert": {
         "label": "通知",
@@ -116,7 +117,8 @@
             "mcp": "您略過了登入",
             "takeover": "您把瀏覽器交還給同事",
             "feature": "請求未傳送",
-            "computerLink": "目前未連結"
+            "computerLink": "目前未連結",
+            "health": "暫未分享健康資料"
         },
         "answer": "回答",
         "answers": "回答",

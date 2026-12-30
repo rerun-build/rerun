@@ -194,7 +194,8 @@
         "spend": "Ausgabe freizugeben",
         "computer": "Befehl auf #{computer} freigeben",
         "computerLink": "Deinen Computer verknüpfen",
-        "feature": "Anfrage an das {brand}-Team zu senden"
+        "feature": "Anfrage an das {brand}-Team zu senden",
+        "health": "Gesundheitsdaten zum Teilen"
     },
     "pendingHitl": {
         "goTo": "{label}, dorthin springen"
@@ -644,7 +645,8 @@
             "secret": "Du hast die Schlüssel nicht geteilt",
             "mcp": "Du hast die Anmeldung übersprungen",
             "takeover": "Du hast den Browser deinem Coworker überlassen",
-            "feature": "Anfrage nicht gesendet"
+            "feature": "Anfrage nicht gesendet",
+            "health": "Gesundheitsdaten nicht geteilt"
         },
         "computer": {
             "status": {
@@ -738,6 +740,19 @@
         "notNow": "Nicht jetzt",
         "linked": "{coworker, select, none {Verknüpft als <handle></handle>} other {Verknüpft als <handle></handle>, {coworker} macht weiter}}",
         "skipped": "Vorerst nicht verknüpft"
+    },
+    "health": {
+        "title": "Gesundheitsdaten werden gebraucht",
+        "askedBy": "{coworker} braucht deine Gesundheitsdaten",
+        "onPhone": "Antworte in der {brand} App auf deinem Smartphone.",
+        "notNow": "Nicht jetzt",
+        "shared": "{coworker, select, none {Geteilt} other {Mit {coworker} geteilt}}",
+        "kinds": {
+            "steps": "Schritte",
+            "sleep": "Schlaf",
+            "heart": "Herzfrequenz",
+            "workouts": "Trainings"
+        }
     },
     "computerJob": {
         "state": {

@@ -29,7 +29,8 @@
         "spend": "待批准的支出",
         "computer": "批准在 #{computer} 上运行的命令",
         "computerLink": "关联您的电脑",
-        "feature": "待发送给 Rerun 团队的请求"
+        "feature": "待发送给 Rerun 团队的请求",
+        "health": "共享您的健康数据"
     },
     "alert": {
         "label": "通知",
@@ -116,7 +117,8 @@
             "mcp": "您跳过了登录",
             "takeover": "您把浏览器交还给了同事",
             "feature": "请求未发送",
-            "computerLink": "暂未关联"
+            "computerLink": "暂未关联",
+            "health": "暂未共享健康数据"
         },
         "answer": "回答",
         "answers": "回答",

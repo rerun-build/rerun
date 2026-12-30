@@ -109,3 +109,15 @@ describe('the receipt of a computer link', () => {
         expect(text(container)).toBe('Not linked for now')
     })
 })
+
+describe('the receipt of shared health data', () => {
+    it('says who it is shared with and what', () => {
+        act(() => root.render(createElement(HitlReceipt, { reply: { kind: 'health', source: 'apple-health', kinds: ['steps', 'heart'] }, coworkerName: 'Maya' })))
+        expect(text(container)).toBe('Shared with Maya · Steps · Heart rate')
+    })
+
+    it('says it was not shared after Not now', () => {
+        act(() => root.render(createElement(HitlReceipt, { reply: { kind: 'cancelled', of: 'health' } })))
+        expect(text(container)).toBe('Health data not shared')
+    })
+})

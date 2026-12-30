@@ -194,7 +194,8 @@
         "spend": "הוצאה לאישור",
         "computer": "לאשר פקודה ב-#{computer}",
         "computerLink": "לקשר את המחשב שלך",
-        "feature": "בקשה לשליחה לצוות {brand}"
+        "feature": "בקשה לשליחה לצוות {brand}",
+        "health": "נתוני בריאות לשיתוף"
     },
     "pendingHitl": {
         "goTo": "{label}, לעבור אליו"
@@ -644,7 +645,8 @@
             "secret": "סירבת לשתף את המפתחות",
             "mcp": "דילגת על ההתחברות",
             "takeover": "השארת את הדפדפן לעמית שלך",
-            "feature": "הבקשה לא נשלחה"
+            "feature": "הבקשה לא נשלחה",
+            "health": "נתוני הבריאות לא שותפו"
         },
         "computer": {
             "status": {
@@ -738,6 +740,19 @@
         "notNow": "לא עכשיו",
         "linked": "{coworker, select, none {מקושר בתור <handle></handle>} other {מקושר בתור <handle></handle>, {coworker} ממשיך}}",
         "skipped": "לא מקושר בינתיים"
+    },
+    "health": {
+        "title": "נדרשים נתוני הבריאות שלך",
+        "askedBy": "{coworker} צריך את נתוני הבריאות שלך",
+        "onPhone": "יש לענות מאפליקציית {brand} בטלפון שלך.",
+        "notNow": "לא עכשיו",
+        "shared": "{coworker, select, none {שותף} other {שותף עם {coworker}}}",
+        "kinds": {
+            "steps": "צעדים",
+            "sleep": "שינה",
+            "heart": "דופק",
+            "workouts": "אימונים"
+        }
     },
     "computerJob": {
         "state": {

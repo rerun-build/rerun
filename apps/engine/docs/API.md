@@ -1534,7 +1534,10 @@ the credentials of the box once it holds its key, 30 days at most (`HEALTH_DAYS_
 `@rerun/contracts`, where the schemas are: `src/health-data.ts`). Advertised by `members.health-data` on
 `GET /health`. An hourly sweep deletes the days past that limit, and the whole sharing once none is left. No route gives the days back: only the coworkers read them, with `read_health`.
 
-A coworker reads with `read_health` while someone shares with it, the Chief of Staff (`foreman`) included. Deleting a coworker takes it out of every member's `access`.
+A coworker reads with `read_health` while someone shares with it, the Chief of Staff (`foreman`) included. On a
+chat turn it can also ask with `request_health_data`, a card that pauses the run. `healthCard: true` in the
+body of `POST /agents/:id/chat` says the app the person writes from draws that card; without it, the tool
+answers where to turn sharing on. Deleting a coworker takes it out of every member's `access`.
 
 ### `GET /members/:id/health-data`
 

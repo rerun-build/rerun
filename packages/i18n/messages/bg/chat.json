@@ -194,7 +194,8 @@
         "spend": "Разход за одобрение",
         "computer": "Одобри команда на #{computer}",
         "computerLink": "Свържи компютъра си",
-        "feature": "Заявка към екипа на {brand}"
+        "feature": "Заявка към екипа на {brand}",
+        "health": "Здравни данни за споделяне"
     },
     "pendingHitl": {
         "goTo": "{label}, към него"
@@ -644,7 +645,8 @@
             "secret": "Отказа да споделиш ключовете",
             "mcp": "Входът е пропуснат",
             "takeover": "Браузърът е оставен на колегата ти",
-            "feature": "Заявката не е изпратена"
+            "feature": "Заявката не е изпратена",
+            "health": "Здравните данни не са споделени"
         },
         "computer": {
             "status": {
@@ -738,6 +740,19 @@
         "notNow": "Не сега",
         "linked": "{coworker, select, none {Свързан като <handle></handle>} other {Свързан като <handle></handle>, {coworker} продължава}}",
         "skipped": "Засега не е свързан"
+    },
+    "health": {
+        "title": "Нужни са здравните ти данни",
+        "askedBy": "{coworker} има нужда от здравните ти данни",
+        "onPhone": "Отговори от приложението {brand} на телефона си.",
+        "notNow": "Не сега",
+        "shared": "{coworker, select, none {Споделено} other {Споделено с {coworker}}}",
+        "kinds": {
+            "steps": "Стъпки",
+            "sleep": "Сън",
+            "heart": "Пулс",
+            "workouts": "Тренировки"
+        }
     },
     "computerJob": {
         "state": {

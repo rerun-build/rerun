@@ -29,7 +29,8 @@
         "spend": "Spesa da approvare",
         "computer": "Approva un comando su #{computer}",
         "computerLink": "Collega il tuo computer",
-        "feature": "Richiesta da inviare al team Rerun"
+        "feature": "Richiesta da inviare al team Rerun",
+        "health": "Condividi i tuoi dati sulla salute"
     },
     "alert": {
         "label": "Notifica",
@@ -116,7 +117,8 @@
             "mcp": "Hai saltato l'accesso",
             "takeover": "Hai lasciato il browser al tuo coworker",
             "feature": "Richiesta non inviata",
-            "computerLink": "Non collegato per ora"
+            "computerLink": "Non collegato per ora",
+            "health": "Dati sulla salute non condivisi per ora"
         },
         "answer": "Risposta",
         "answers": "Risposte",

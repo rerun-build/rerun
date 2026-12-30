@@ -29,7 +29,8 @@
         "spend": "Spend to approve",
         "computer": "Approve a command on #{computer}",
         "computerLink": "Link your computer",
-        "feature": "Request to send to the Rerun team"
+        "feature": "Request to send to the Rerun team",
+        "health": "Share your health data"
     },
     "alert": {
         "label": "Notification",
@@ -116,7 +117,8 @@
             "mcp": "You skipped signing in",
             "takeover": "You left the browser to your coworker",
             "feature": "Request not sent",
-            "computerLink": "Not linked for now"
+            "computerLink": "Not linked for now",
+            "health": "Health data not shared for now"
         },
         "answer": "Answer",
         "answers": "Answers",

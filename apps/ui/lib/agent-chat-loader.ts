@@ -1,4 +1,4 @@
-import { isToolPart, lastSpokenPart, toolNameOf } from '@rerun/contracts'
+import { hitlKindOf, isToolPart, lastSpokenPart, toolNameOf } from '@rerun/contracts'
 import { countSubRuns, isSubRunLive, pairSubRuns, subRunTroubleLabel, titledSubRun, type SubRunCopy } from '@/lib/chat/sub-run-progress'
 
 // The `chat.activity` namespace, in the reader's language.
@@ -12,7 +12,6 @@ export const LOADING_ACTIVITIES = ['thinking', 'processing', 'crafting'] as cons
 
 export type LiveActivityCopy = { t: ActivityCopy; subRuns: SubRunCopy; toolLabel: (toolName: string, input?: unknown) => string }
 
-const HITL_TOOLS = new Set(['ask_user', 'request_approval', 'suggest_service', 'request_secret', 'request_mcp_sign_in', 'request_takeover', 'request_spend', 'request_computer_access', 'request_computer_link', 'request_feature'])
 const TERMINAL_TOOL_STATES = new Set(['output-available', 'output-error', 'output-denied'])
 
 type PartLike = { type: string; id?: string; text?: string; state?: string; toolName?: string; toolCallId?: string; input?: unknown; data?: unknown }
@@ -42,7 +41,7 @@ export function stepGroupShowsActivity(message: MessageLike | undefined): boolea
     if (last.type === 'reasoning') return last.state === 'streaming'
     if (!isRunningTool(last) || last.state === 'approval-requested') return false
     const toolName = toolNameOf(last)
-    if (HITL_TOOLS.has(toolName)) return false
+    if (hitlKindOf(toolName)) return false
     const progress = last.toolCallId ? pairSubRuns(message.parts).byToolCallId.get(last.toolCallId) : undefined
     return !progress
 }
@@ -73,7 +72,7 @@ export function liveActivityLabel(message: MessageLike | undefined, { t, subRuns
     if (!last) return null
     if (isRunningTool(last)) {
         const toolName = toolNameOf(last)
-        return HITL_TOOLS.has(toolName) ? null : t('runningTool', { tool: toolLabel(toolName, last.input) })
+        return hitlKindOf(toolName) ? null : t('runningTool', { tool: toolLabel(toolName, last.input) })
     }
     if (last.type === 'reasoning' && last.state === 'streaming') return t('thinking')
     if (last.type === 'text' && last.state === 'streaming') return t('writing')

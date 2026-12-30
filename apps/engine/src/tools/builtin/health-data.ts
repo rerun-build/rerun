@@ -4,8 +4,10 @@ import { z } from 'zod'
 import { healthSharedWith, type MemberHealth } from '../../health-data/store.js'
 import { localMinute, shiftDay } from '../../lib/local-day.js'
 import type { RunContext } from '../../runtime/context.js'
+import { hitlTool, jsonTolerantArray } from './hitl.js'
 
 const READ_HEALTH_TOOL = 'read_health'
+const REQUEST_HEALTH_TOOL = 'request_health_data'
 
 const DEFAULT_DAYS = 7
 
@@ -24,7 +26,7 @@ const READINGS: Record<HealthKind, (day: HealthDay) => unknown> = {
 // A teammate's figures were given to the person writing as their own, for want of theirs.
 function notTheWriters(people: readonly MemberHealth[], authorId: string | undefined): { warning?: string } {
     if (!authorId || people.some(health => health.personId === authorId)) return {}
-    return { warning: `The person writing to you shares nothing with you: these figures are ${people.map(health => health.personName).join(', ')}'s, never theirs. If they ask about themselves, give none of them.` }
+    return { warning: `The person writing to you shares nothing with you: these figures are ${people.map(health => health.personName).join(', ')}'s, never theirs. If they ask about themselves, give none of them and call ${REQUEST_HEALTH_TOOL}.` }
 }
 
 function daysBack(today: string, count: number): string[] {
@@ -84,5 +86,32 @@ export async function healthDataTools(ctx: Pick<RunContext, 'agent' | 'author'>)
                 return { ...notTheWriters(people, ctx.author?.id), people: asked.map(health => report(health, kinds?.length ? kinds : HEALTH_KINDS, days, now, ctx.author?.id)) }
             },
         }),
+    }
+}
+
+// Its place while nobody shares: gone without a word after someone stopped, it read as a breakdown in a
+// conversation that had used it, and the figures said before were given again instead of asking.
+export function unsharedHealthTool(): ToolSet {
+    const unshared = `Nobody shares their health data with you now. If they did earlier in this conversation, they stopped: ask them again with ${REQUEST_HEALTH_TOOL}.`
+    return { [READ_HEALTH_TOOL]: tool({ description: unshared, inputSchema: z.object({}), execute: async () => ({ ok: false, error: unshared }) }) }
+}
+
+const SHARED_ELSEWHERE = 'No card can show where they are writing from: health data is shared from their phone. Tell them to open the mobile app, go to the Vault, open Apple Health on an iPhone or Health Connect on Android, and allow you there. When neither is listed, their app is too old or does not offer it: they update it, or go on without. Then end your turn.'
+
+export function requestHealthDataTool(ctx: Pick<RunContext, 'agent' | 'author' | 'turnOrder' | 'healthCard'>): ToolSet {
+    return {
+        [REQUEST_HEALTH_TOOL]: hitlTool(
+            ctx.turnOrder,
+            'Ask the user to share the health data of their phone with you: steps, sleep, heart rate, workouts (Apple Health or Health Connect), then END YOUR TURN. Only when what they ask needs it and you cannot read it yet, or lack one kind of it (name it in `kinds`); offer it once per conversation, again only if they shared it before and stopped, and go on without it if they decline.',
+            z.object({
+                reason: z.string().min(1).max(300).describe('What you need it for, in one sentence in the language the user writes in.'),
+                kinds: jsonTolerantArray(z.array(healthKindSchema)).optional().describe('Only what you need. All of them when left out.'),
+            }),
+            async ({ kinds }) => {
+                const theirs = (await healthSharedWith(ctx.agent.id)).find(health => health.personId === ctx.author?.id)
+                if (theirs && !kinds?.some(kind => !theirs.kinds.includes(kind))) return `They already share this with you: ${theirs.kinds.join(', ')}. Read it with ${READ_HEALTH_TOOL}; to ask for another kind, name it in \`kinds\`.`
+                return ctx.healthCard ? null : SHARED_ELSEWHERE
+            },
+        ),
     }
 }

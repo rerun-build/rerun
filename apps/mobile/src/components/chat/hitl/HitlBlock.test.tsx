@@ -9,6 +9,7 @@ jest.mock('react-native-webview', () => ({ WebView: () => null }))
 jest.mock('@/config/environment', () => ({ environment: { apiUrl: 'https://hub.test' } }))
 jest.mock('@/auth/AuthProvider', () => ({ useAuth: () => ({ session: { access_token: 't' }, me: { workspace: { id: 7 } } }) }))
 jest.mock('@/api/feature-requests', () => ({ sendFeatureRequest: jest.fn() }))
+jest.mock('@/components/health/useHealthSharing', () => ({ useHealthSharing: jest.fn() }))
 
 const DRAFT = {
     kind: 'feature',

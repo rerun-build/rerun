@@ -2,7 +2,7 @@ import { pendingApprovals, pendingMcpSignIn, pendingQuestions, pendingSecrets, p
 import { pendingComputerAccess } from './chat-hitl-computer.js'
 
 // The `chat.hitlCue` namespace, in the reader's language.
-export type HitlCueCopy = (key: 'question' | 'approval' | 'secret' | 'mcpNamed' | 'mcp' | 'service' | 'takeover' | 'spend' | 'computer' | 'computerLink' | 'feature', values?: Record<string, string | number>) => string
+export type HitlCueCopy = (key: 'question' | 'approval' | 'secret' | 'mcpNamed' | 'mcp' | 'service' | 'takeover' | 'spend' | 'computer' | 'computerLink' | 'feature' | 'health', values?: Record<string, string | number>) => string
 
 // What the scroll cue says is waiting at the end of the thread, once the block is out of sight. Each
 // client draws its own glyph beside it.
@@ -30,6 +30,8 @@ export function pendingHitlLabel(kind: HitlKind, input: Record<string, unknown>,
             return t('computerLink')
         case 'feature':
             return t('feature')
+        case 'health':
+            return t('health')
     }
 }
 

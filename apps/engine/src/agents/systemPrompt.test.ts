@@ -422,8 +422,9 @@ describe('buildSystemPrompt provider notes', () => {
 
     it('leaves the turn order out for an agent with nothing that closes a turn', async () => {
         const nothingCloses = { ...agent, config: agentConfigSchema.parse({ name: 'Prompt test agent', provider: 'rerun', tools: { askUser: false, requestApproval: false, suggestService: false, requestSecret: false, quickReplies: false, skills: false, paidData: false, browser: false, remoteComputers: false }, selfImprovement: { enabled: false } }) }
-        const prompt = await buildSystemPrompt(nothingCloses, { source: 'chat' }, 'codex')
-        expect(prompt).not.toContain('<turn_order>')
+        const calledBy = { id: 'scout', name: 'Scout', waiting: true, chain: [], reply: true }
+        expect(await buildSystemPrompt(nothingCloses, { source: 'chat', calledBy }, 'codex')).not.toContain('<turn_order>')
+        expect(await buildSystemPrompt(nothingCloses, { source: 'chat' }, 'codex')).toContain('at most one card that asks the user something (request_health_data)')
     })
 })
 

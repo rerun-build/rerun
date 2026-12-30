@@ -373,6 +373,8 @@ Tools are built per run and gated by `config.tools` (`src/tools/registry.ts`, th
 
 `request_feature` sits outside the families too: it is there only on a turn whose chat request carries `teamRequests: true` (an app with a team at the other end, Rerun Cloud), for a person in the chat. It shows a card with a draft feature request, improvement or bug report for the Rerun team, which the person sends, edits or skips, and pauses the run like the other cards.
 
+`read_health` and `request_health_data` are outside the families as well (`src/tools/builtin/health-data.ts`). The first reads only while a member shares the health data of their phone with the agent (before that, or once they stopped, it is held back beside the second and answers that nobody shares and that `request_health_data` asks again); it names the person, the last sync and the days with no measure, so that none of them reads as a zero. The second asks the person in the chat to share theirs, and pauses the run; it is held on demand. See Member health data in API.md.
+
 `install_complete` sits outside the families because it answers to a state rather than a setting: it only exists while the agent still has a guided setup to run (`config.setup.required` true, `completedAt` null, `INSTALL.md` present). Calling it also switches on the schedules and triggers the agent carries, because a captured template usually arrives with its crons off and this is the moment its folder is finally configured (see `POST /agents/:id/automations/activate` in API.md).
 
 ### Tools on demand

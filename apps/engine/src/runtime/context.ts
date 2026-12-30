@@ -23,7 +23,7 @@ export type CalledBy = { id: string; name: string; waiting: boolean; chain: stri
 // source, which the published apps know; only the run's `trigger_source` says `checkin`. `slug` and
 // `name` are those of the routine that asked for it, or the check-in's own.
 export type RunTrigger =
-    | { source: 'chat'; author?: MessageAuthor; userLanguage?: string; callableAgentIds?: string[]; permissions?: string[]; brainReader?: BrainReaderPerson; hubToken?: string; calledBy?: CalledBy; teamRequests?: boolean; privateSetup?: boolean; call?: VoiceCall; receivedAt?: number; withoutBackups?: true; general?: true }
+    | { source: 'chat'; author?: MessageAuthor; userLanguage?: string; callableAgentIds?: string[]; permissions?: string[]; brainReader?: BrainReaderPerson; hubToken?: string; calledBy?: CalledBy; teamRequests?: boolean; healthCard?: boolean; privateSetup?: boolean; call?: VoiceCall; receivedAt?: number; withoutBackups?: true; general?: true }
     // `inConversation`: the run carries on the conversation the routine was created from (RER-1186), the
     // thread of a routine or a check-in someone answered in included (RER-1368). `oneOff`: a one-off
     // reminder, no check, which writes whatever it finds.
@@ -58,6 +58,10 @@ export const runsUnattended = (trigger: RunTrigger): boolean => trigger.source =
 // a request for that team. A coworker another one called has nobody to send it, and an organization's
 // clients write to the organization.
 export const offersTeamRequests = (trigger: RunTrigger): boolean => trigger.source === 'chat' && trigger.teamRequests === true && trigger.calledBy === undefined && !boxBrand().whiteLabel
+
+// Someone is in the chat, on whatever app: the coworker may ask for their health data. The tool stays in
+// its list from one app to the other, so the cached prompt holds, and refuses where no card can show.
+export const mayAskForHealth = (trigger: RunTrigger): boolean => trigger.source === 'chat' && trigger.calledBy === undefined
 
 // A call that asked for its model only fails where it would move along the backups, the Rerun credit of
 // the box included, and so do the delegates of that run. Only this run: the coworker's chats keep its chain.
@@ -144,6 +148,8 @@ export type RunContext = {
     noteNothingNew?: () => void
     // See `offersTeamRequests`.
     teamRequests?: boolean
+    // The app this turn was written from can show the card that shares health data.
+    healthCard?: boolean
     // What the run has read, by tool and arguments (`withReadLedger`): a summary of the run clears it.
     readLedger?: Map<string, string>
 }

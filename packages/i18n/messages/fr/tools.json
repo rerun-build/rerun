@@ -208,6 +208,7 @@
         "remote_exec": "{program, select, none {A lancé une commande} other {A lancé {program}}} sur #{computer}",
         "request_computer_access": "A demandé à utiliser #{computer}",
         "request_computer_link": "A demandé à lier votre ordinateur",
+        "request_health_data": "A demandé vos données de santé",
         "remote_job": "A vérifié une tâche sur #{computer}",
         "join_meeting": "A rejoint un appel",
         "meeting_chat_send": "A écrit dans le chat de l'appel",

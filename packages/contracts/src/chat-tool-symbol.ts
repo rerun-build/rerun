@@ -232,6 +232,7 @@ const SYMBOL_OF_TOOL: Record<LabelledTool, ToolSymbol> = {
     request_computer_access: 'shield-alert',
     request_computer_link: 'monitor',
     request_feature: 'megaphone',
+    request_health_data: 'heart',
     routine_nothing_new: 'calendar-clock',
     remote_exec: 'terminal',
     remote_computers: 'monitor',

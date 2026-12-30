@@ -208,6 +208,7 @@
         "remote_exec": "{program, select, none {Изпълни команда} other {Изпълни {program}}} на #{computer}",
         "request_computer_access": "Поиска достъп до #{computer}",
         "request_computer_link": "Поиска да свържеш компютъра си",
+        "request_health_data": "Поиска здравните ти данни",
         "remote_job": "Провери задача на #{computer}",
         "join_meeting": "Влезе в обаждане",
         "meeting_chat_send": "Писа в чата на обаждането",

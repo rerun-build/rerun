@@ -208,6 +208,7 @@
         "remote_exec": "{program, select, none {在 #{computer} 上執行了指令} other {在 #{computer} 上執行了 {program}}}",
         "request_computer_access": "請求使用 #{computer}",
         "request_computer_link": "請求連結您的電腦",
+        "request_health_data": "要求了您的健康資料",
         "remote_job": "在 #{computer} 上檢查了工作",
         "join_meeting": "已加入通話",
         "meeting_chat_send": "已在通話聊天中發言",

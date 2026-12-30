@@ -1,4 +1,4 @@
-import { pendingApprovals, pendingComputerAccess, pendingComputerLink, pendingFeatureRequest, pendingMcpSignIn, pendingQuestions, pendingSecrets, pendingServices, pendingSpend, pendingTakeover, type HitlKind } from '@rerun/contracts'
+import { pendingApprovals, pendingComputerAccess, pendingComputerLink, pendingFeatureRequest, pendingHealthRequest, pendingMcpSignIn, pendingQuestions, pendingSecrets, pendingServices, pendingSpend, pendingTakeover, type HitlKind } from '@rerun/contracts'
 import type { useTranslations } from 'use-intl'
 
 import type { IconName } from '@/components/ui/Icon'
@@ -6,7 +6,7 @@ import type { IconName } from '@/components/ui/Icon'
 
 type HitlTranslator = ReturnType<typeof useTranslations<'mobileHitl'>>
 
-const SYMBOLS: Record<HitlKind, IconName> = { question: 'message-circle-question', approval: 'shield-check', secret: 'lock', mcp: 'link', service: 'link', takeover: 'monitor', spend: 'circle-dollar-sign', computer: 'shield-check', computerLink: 'monitor', feature: 'send' }
+const SYMBOLS: Record<HitlKind, IconName> = { question: 'message-circle-question', approval: 'shield-check', secret: 'lock', mcp: 'link', service: 'link', takeover: 'monitor', spend: 'circle-dollar-sign', computer: 'shield-check', computerLink: 'monitor', feature: 'send', health: 'heart' }
 
 // What is waiting at the end of the thread, the web's words (`pendingHitlLabel`) in the app's language.
 function pendingLabel(kind: HitlKind, input: Record<string, unknown>, t: HitlTranslator): string {
@@ -33,6 +33,8 @@ function pendingLabel(kind: HitlKind, input: Record<string, unknown>, t: HitlTra
             return t('pending.computerLink')
         case 'feature':
             return t('pending.feature')
+        case 'health':
+            return t('pending.health')
     }
 }
 
@@ -69,6 +71,8 @@ export function firstAsk(kind: HitlKind, input: Record<string, unknown>): string
             return textOf(pendingComputerLink(input).reason)
         case 'feature':
             return textOf(pendingFeatureRequest(input).title)
+        case 'health':
+            return textOf(pendingHealthRequest(input).reason)
     }
 }
 

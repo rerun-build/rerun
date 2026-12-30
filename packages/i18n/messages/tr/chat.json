@@ -194,7 +194,8 @@
         "spend": "Onaylanacak harcama",
         "computer": "#{computer} üzerinde bir komutu onaylayın",
         "computerLink": "Bilgisayarınızı bağlayın",
-        "feature": "{brand} ekibine gönderilecek talep"
+        "feature": "{brand} ekibine gönderilecek talep",
+        "health": "Paylaşılacak sağlık verileri"
     },
     "pendingHitl": {
         "goTo": "{label}, oraya git"
@@ -644,7 +645,8 @@
             "secret": "Anahtarları paylaşmayı reddettiniz",
             "mcp": "Girişi atladınız",
             "takeover": "Tarayıcıyı coworker'ınıza bıraktınız",
-            "feature": "Talep gönderilmedi"
+            "feature": "Talep gönderilmedi",
+            "health": "Sağlık verileri paylaşılmadı"
         },
         "computer": {
             "status": {
@@ -738,6 +740,19 @@
         "notNow": "Şimdi değil",
         "linked": "{coworker, select, none {<handle></handle> olarak bağlandı} other {<handle></handle> olarak bağlandı, {coworker} devam ediyor}}",
         "skipped": "Şimdilik bağlanmadı"
+    },
+    "health": {
+        "title": "Sağlık verileriniz gerekiyor",
+        "askedBy": "{coworker} sağlık verilerinize ihtiyaç duyuyor",
+        "onPhone": "Telefonunuzdaki {brand} uygulamasından yanıtlayın.",
+        "notNow": "Şimdi değil",
+        "shared": "{coworker, select, none {Paylaşıldı} other {Paylaşılan: {coworker}}}",
+        "kinds": {
+            "steps": "Adımlar",
+            "sleep": "Uyku",
+            "heart": "Nabız",
+            "workouts": "Antrenmanlar"
+        }
     },
     "computerJob": {
         "state": {

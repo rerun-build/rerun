@@ -20,6 +20,7 @@ const LEFT_TO_THE_USER: Partial<Record<HitlKind, string>> = {
     computer: 'Access to a linked computer is the user\'s own yes, given on the card.',
     computerLink: 'Only the user can link their own computer, from the card in the desktop app: tell them which coworker asks for it and why.',
     feature: 'What goes to the Rerun team in their name is the user\'s to send: tell them what the coworker drafted and to send, edit or skip it from the card.',
+    health: 'Health data is shared by the user from their own phone, on the card in the mobile app: tell them which coworker asks for it and why.',
 }
 
 const CONTEXT_MAX = 600

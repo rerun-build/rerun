@@ -35,7 +35,7 @@ import { cardTools } from './builtin/cards.js'
 import { askUserTool, isHitlToolName, offersTakeover, requestApprovalTool, requestComputerLinkTool, requestFeatureTool, requestSecretTool, requestTakeoverTool, suggestServiceTool } from './builtin/hitl.js'
 import { installTools } from './builtin/install.js'
 import { foremanToolGroups, foremanTools } from './builtin/foreman.js'
-import { healthDataTools } from './builtin/health-data.js'
+import { healthDataTools, requestHealthDataTool, unsharedHealthTool } from './builtin/health-data.js'
 import { memberInstructionsTools } from './builtin/member-instructions.js'
 import { reportToMemberTool } from './builtin/checkin.js'
 import { routineOutcomeTools } from './builtin/routine-outcome.js'
@@ -155,6 +155,10 @@ function checkinTools(ctx: RunContext): ToolSet {
 const SKILL_TOOLS_SENT = new Set(['skill_read', 'skill_read_file', 'skill_list'])
 const SKILL_WRITING_GROUP = 'skillWriting'
 const CAPABILITIES_GROUP = 'capabilities'
+const HEALTH_GROUP = 'healthData'
+const HEALTH_DESCRIPTION = 'Ask the user to share the steps, sleep, heart rate and workouts of their phone with you (Apple Health, Health Connect), when they ask for something that needs them.'
+// One small tool each: held back alone, a group would bring the search and the call tools into the list for it.
+const SMALL_GROUPS: ReadonlySet<string> = new Set([CAPABILITIES_GROUP, HEALTH_GROUP])
 const CAPABILITIES_DESCRIPTION = 'Read your own capabilities as your Capabilities settings hold them: which are on or off, whether you only read, and whether you may write your skills or only read them.'
 const SKILL_WRITING_DESCRIPTION = 'Create, change, import, share and delete skills and their files, and join the skills of the company brain. For when the user asks for a skill or tells you to go ahead.'
 
@@ -257,7 +261,13 @@ export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; hel
     // Only while an API of the Vault is attached: its credentials are added by the engine, never by a shell.
     Object.assign(tools, apiRequestTools(ctx))
     // Only while someone shares their phone's health data with this coworker.
-    Object.assign(tools, await healthDataTools(ctx))
+    const healthReading = await healthDataTools(ctx)
+    Object.assign(tools, healthReading)
+    if (!ctx.unattended && !ctx.agent.config.ephemeral) {
+        const healthAsking = { ...requestHealthDataTool(ctx), ...(Object.keys(healthReading).length > 0 ? {} : unsharedHealthTool()) }
+        Object.assign(tools, healthAsking)
+        onDemand.set(HEALTH_GROUP, { description: HEALTH_DESCRIPTION, names: Object.keys(healthAsking) })
+    }
     if (cfg.meetings && meetingsRunHere()) add('meetings', meetingTools(ctx))
     if (cfg.cards) add('cards', cardTools(ctx))
     if (cfg.askUser) add('askUser', askUserTool(ctx))
@@ -284,8 +294,7 @@ export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; hel
     if (ctx.permissions) for (const name of engineToolsDenied(ctx.permissions, { foreman: ctx.agent.config.kind === 'foreman' })) delete tools[name]
 
     const heldGroups = [...onDemand].map(([family, { description, names }]) => heldGroup(family, description, Object.fromEntries(names.filter(name => tools[name]).map(name => [name, tools[name]!])))).filter(group => group.tools.length > 0)
-    // Held back alone, it would bring the search and the call tools into the list for one small tool.
-    const heldBackTools = heldGroups.every(group => group.name === CAPABILITIES_GROUP) ? [] : heldGroups
+    const heldBackTools = heldGroups.every(group => SMALL_GROUPS.has(group.name)) ? [] : heldGroups
     const heldOwn = heldToolsOf(heldBackTools).length
     const heldLog = { logger: ctx.logger, agent: ctx.agent.id }
     // A card is left as it is: with arguments it does not take it must fail, never show.

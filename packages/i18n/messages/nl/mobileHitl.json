@@ -29,7 +29,8 @@
         "spend": "Uitgave goed te keuren",
         "computer": "Commando op #{computer} goedkeuren",
         "computerLink": "Je computer koppelen",
-        "feature": "Verzoek om naar het Rerun-team te sturen"
+        "feature": "Verzoek om naar het Rerun-team te sturen",
+        "health": "Deel je gezondheidsgegevens"
     },
     "alert": {
         "label": "Melding",
@@ -116,7 +117,8 @@
             "mcp": "Je hebt het inloggen overgeslagen",
             "takeover": "Je hebt de browser aan je coworker overgelaten",
             "feature": "Verzoek niet verstuurd",
-            "computerLink": "Voorlopig niet gekoppeld"
+            "computerLink": "Voorlopig niet gekoppeld",
+            "health": "Gezondheidsgegevens voorlopig niet gedeeld"
         },
         "answer": "Antwoord",
         "answers": "Antwoorden",

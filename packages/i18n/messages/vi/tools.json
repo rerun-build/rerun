@@ -208,6 +208,7 @@
         "remote_exec": "{program, select, none {Đã chạy một lệnh} other {Đã chạy {program}}} trên #{computer}",
         "request_computer_access": "Đã xin dùng #{computer}",
         "request_computer_link": "Đã nhờ liên kết máy tính của bạn",
+        "request_health_data": "Đã yêu cầu dữ liệu sức khỏe của bạn",
         "remote_job": "Đã kiểm tra một tác vụ trên #{computer}",
         "join_meeting": "Đã tham gia cuộc gọi",
         "meeting_chat_send": "Đã viết trong chat của cuộc gọi",

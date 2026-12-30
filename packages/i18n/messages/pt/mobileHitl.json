@@ -29,7 +29,8 @@
         "spend": "Gasto para aprovar",
         "computer": "Comando para aprovar em #{computer}",
         "computerLink": "Vincule seu computador",
-        "feature": "Solicitação para enviar ao time do Rerun"
+        "feature": "Solicitação para enviar ao time do Rerun",
+        "health": "Compartilhe seus dados de saúde"
     },
     "alert": {
         "label": "Notificação",
@@ -116,7 +117,8 @@
             "mcp": "Você pulou o login",
             "takeover": "Você deixou o navegador para o seu coworker",
             "feature": "Solicitação não enviada",
-            "computerLink": "Não vinculado por enquanto"
+            "computerLink": "Não vinculado por enquanto",
+            "health": "Dados de saúde não compartilhados"
         },
         "answer": "Resposta",
         "answers": "Respostas",

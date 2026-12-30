@@ -4,11 +4,12 @@
 import { z } from 'zod'
 
 import { appendAttachmentsRef, attachmentDisplayName, buildAttachmentsRef, parseAttachments } from './chat-attachments.js'
-import { isToolPart, stripBridgePrefix, toolNameOf } from './chat-tool-name.js'
+import { stripBridgePrefix, toolNameOf } from './chat-tool-name.js'
 import type { TakeoverResult } from './desktop.js'
 import { readSpendQuote } from './paid-data.js'
 import { pendingSecretVault } from './chat-hitl-vault.js'
 import { coerceJsonArray } from './json-input.js'
+import { parseHealthShared, type HealthDataShared } from './chat-hitl-health.js'
 import { joinLines, parseComputerAccessDecision, parseComputerLinked, pendingComputerAccess, type ComputerAccessDecision, type ComputerLinked } from './chat-hitl-computer.js'
 
 export type QuestionOption = { label: string; description?: string }
@@ -67,7 +68,7 @@ export const featureRequestSendSchema = z.object({
 // `workaround`: what the person can already do today, when there is a way around the gap.
 export type FeatureRequestDraft = { kind: FeatureRequestKind; title: string; description: string; workaround?: string }
 
-export type HitlKind = 'question' | 'approval' | 'secret' | 'service' | 'mcp' | 'takeover' | 'spend' | 'computer' | 'computerLink' | 'feature'
+export type HitlKind = 'question' | 'approval' | 'secret' | 'service' | 'mcp' | 'takeover' | 'spend' | 'computer' | 'computerLink' | 'feature' | 'health'
 
 export const HITL_TOOL_NAMES = {
     ask_user: 'question',
@@ -80,6 +81,7 @@ export const HITL_TOOL_NAMES = {
     request_computer_access: 'computer',
     request_computer_link: 'computerLink',
     request_feature: 'feature',
+    request_health_data: 'health',
 } as const satisfies Record<string, HitlKind>
 
 export function hitlKindOf(toolName: string): HitlKind | null {
@@ -96,6 +98,7 @@ export const HITL_CANCELLED = {
     takeover: '[User declined to take over the browser]',
     feature: '[User chose not to send the request to the Rerun team]',
     computerLink: '[User chose not to link a computer for now]',
+    health: '[User chose not to share their health data for now]',
 } as const
 
 const HITL_INPUT_KEYS: Record<HitlKind, string[]> = {
@@ -110,6 +113,7 @@ const HITL_INPUT_KEYS: Record<HitlKind, string[]> = {
     computer: ['computer'],
     computerLink: ['reason'],
     feature: ['title'],
+    health: ['reason'],
 }
 
 // A rejected tool call reaches the UI with its input stripped, and the forms below would then render
@@ -342,7 +346,7 @@ export function serializeMcpSignInResult(name: string): string {
     return `MCP sign-in result:\n- ${name}: connected\n\nIts tools are available now. Please continue.`
 }
 
-type HitlPart = { type: string; state?: string; toolCallId?: string; toolName?: string; input?: unknown; rawInput?: unknown; output?: unknown }
+export type HitlPart = { type: string; state?: string; toolCallId?: string; toolName?: string; input?: unknown; rawInput?: unknown; output?: unknown }
 
 export type PendingHitl = { kind: HitlKind; toolCallId: string; input: Record<string, unknown>; output: unknown }
 
@@ -380,24 +384,6 @@ export function findPendingHitl(messages: readonly { role: string; parts: readon
 export function hitlVersionOf(input: Record<string, unknown>): number {
     const version = input.v
     return typeof version === 'number' && Number.isInteger(version) && version > 0 ? version : 1
-}
-
-export type UnknownPendingCall = { toolCallId: string; toolName: string; input: Record<string, unknown> }
-
-// The tool call the closing assistant message stopped on, still without a result, when it is no HITL
-// this client knows: one an engine newer than the client pauses on. A run that died mid-call ends the
-// same way, so the caller only asks once the session says it waits on a human.
-export function findUnknownPendingCall(messages: readonly { role: string; parts: readonly unknown[] }[]): UnknownPendingCall | null {
-    const last = messages[messages.length - 1]
-    if (!last || last.role !== 'assistant') return null
-    for (let index = last.parts.length - 1; index >= 0; index--) {
-        const part = last.parts[index] as HitlPart & { state?: string }
-        if (!isToolPart(part)) continue
-        const toolName = toolNameOf(part)
-        if (!part.toolCallId || hitlKindOf(toolName) || part.output !== undefined || part.state === 'output-available' || part.state === 'output-error') return null
-        return { toolCallId: part.toolCallId, toolName, input: (part.input ?? part.rawInput ?? {}) as Record<string, unknown> }
-    }
-    return null
 }
 
 // `held`: the alert a message held by the screening raised (apps/engine/src/runtime/held-trigger.ts),
@@ -622,6 +608,7 @@ export type HitlReply =
     | ({ kind: 'computer' } & ComputerAccessDecision)
     | ({ kind: 'computerLink' } & ComputerLinked)
     | { kind: 'feature'; request: SentFeatureRequest }
+    | ({ kind: 'health' } & HealthDataShared)
     | { kind: 'cancelled'; of: keyof typeof HITL_CANCELLED }
 
 export function parseHitlReply(text: string): HitlReply | null {
@@ -648,5 +635,7 @@ export function parseHitlReply(text: string): HitlReply | null {
     if (linked) return { kind: 'computerLink', ...linked }
     const request = parseFeatureRequestSent(trimmed)
     if (request) return { kind: 'feature', request }
+    const health = parseHealthShared(trimmed)
+    if (health) return { kind: 'health', ...health }
     return null
 }

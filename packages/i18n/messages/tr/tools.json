@@ -208,6 +208,7 @@
         "remote_exec": "#{computer} üzerinde {program, select, none {bir komut çalıştırdı} other {{program} çalıştırdı}}",
         "request_computer_access": "#{computer} için izin istedi",
         "request_computer_link": "Bilgisayarınızı bağlamanızı istedi",
+        "request_health_data": "Sağlık verilerinizi istedi",
         "remote_job": "#{computer} üzerinde iş kontrol etti",
         "join_meeting": "Bir aramaya katıldı",
         "meeting_chat_send": "Arama sohbetine yazdı",

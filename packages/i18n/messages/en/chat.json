@@ -9,6 +9,7 @@
         "messageActions.copyAppLink": "Right-click menu of a chat message, only in the Rerun desktop app: copies a link that opens the desktop app itself on that message, instead of a web link. Shown right under \"Copy link\" (copyLink): start with the same verb as copyLink, an action that copies, never a noun like \"App link\".",
         "computerLink.askedBy": "Title of a card in the chat when an AI coworker ({coworker}) needs the person's own computer and none is linked to Rerun yet.",
         "computerLink.linked": "After the person linked their computer from the chat card. <handle></handle> renders as #handle (e.g. #studio-pc); keep the tag. {coworker} is the AI coworker's name.",
+        "health.askedBy": "Title of a card in the chat when an AI coworker ({coworker}) asks for the health data of the person's phone (Apple Health, Health Connect).",
         "messageActions.editHint": "Under the field where the user edits a message they sent: sending it removes every message that came after it and the coworker answers again.",
         "messageActions.deleteUserDescription": "{name} is the coworker's name. The message deleted is one the user wrote.",
         "messageActions.deleteReplyDescription": "{name} is the coworker's name. The message deleted is one of the coworker's replies.",
@@ -332,7 +333,8 @@
         "spend": "Spend to approve",
         "computer": "Approve a command on #{computer}",
         "computerLink": "Link your computer",
-        "feature": "Request to send to the {brand} team"
+        "feature": "Request to send to the {brand} team",
+        "health": "Health data to share"
     },
     "pendingHitl": {
         "goTo": "{label}, go to it"
@@ -782,7 +784,8 @@
             "secret": "You declined to share the keys",
             "mcp": "You skipped signing in",
             "takeover": "You left the browser to your coworker",
-            "feature": "Request not sent"
+            "feature": "Request not sent",
+            "health": "Health data not shared"
         },
         "computer": {
             "status": {
@@ -876,6 +879,19 @@
         "notNow": "Not now",
         "linked": "{coworker, select, none {Linked as <handle></handle>} other {Linked as <handle></handle>, {coworker} picks up}}",
         "skipped": "Not linked for now"
+    },
+    "health": {
+        "title": "Your health data is needed",
+        "askedBy": "{coworker} needs your health data",
+        "onPhone": "Answer from the {brand} app on your phone.",
+        "notNow": "Not now",
+        "shared": "{coworker, select, none {Shared} other {Shared with {coworker}}}",
+        "kinds": {
+            "steps": "Steps",
+            "sleep": "Sleep",
+            "heart": "Heart rate",
+            "workouts": "Workouts"
+        }
     },
     "computerJob": {
         "state": {

@@ -194,7 +194,8 @@
         "spend": "Dépense à valider",
         "computer": "Commande à approuver sur #{computer}",
         "computerLink": "Liez votre ordinateur",
-        "feature": "Demande à envoyer à l'équipe {brand}"
+        "feature": "Demande à envoyer à l'équipe {brand}",
+        "health": "Données de santé à partager"
     },
     "pendingHitl": {
         "goTo": "{label}, y aller"
@@ -644,7 +645,8 @@
             "secret": "Vous avez refusé de partager les clés",
             "mcp": "Vous avez passé la connexion",
             "takeover": "Vous avez laissé le navigateur à votre coworker",
-            "feature": "Demande non envoyée"
+            "feature": "Demande non envoyée",
+            "health": "Données de santé non partagées"
         },
         "computer": {
             "status": {
@@ -738,6 +740,19 @@
         "notNow": "Pas maintenant",
         "linked": "{coworker, select, none {Lié en tant que <handle></handle>} other {Lié en tant que <handle></handle>, {coworker} reprend}}",
         "skipped": "Non lié pour l'instant"
+    },
+    "health": {
+        "title": "Vos données de santé sont nécessaires",
+        "askedBy": "{coworker} a besoin de vos données de santé",
+        "onPhone": "Répondez depuis l’app {brand} sur votre téléphone.",
+        "notNow": "Pas maintenant",
+        "shared": "{coworker, select, none {Partagé} other {Partagé avec {coworker}}}",
+        "kinds": {
+            "steps": "Pas",
+            "sleep": "Sommeil",
+            "heart": "Fréquence cardiaque",
+            "workouts": "Séances"
+        }
     },
     "computerJob": {
         "state": {

@@ -11,7 +11,7 @@ import { vaultServerNote } from '../../vault/runtime.js'
 import { catalogAppSignInNote } from '../mcp-index.js'
 import { publicHttpUrl } from '../url.js'
 
-export const HITL_TOOL_NAMES = ['ask_user', 'request_approval', 'suggest_service', 'request_secret', 'request_mcp_sign_in', 'request_takeover', 'request_spend', 'request_computer_access', 'request_computer_link', 'request_feature'] as const
+export const HITL_TOOL_NAMES = ['ask_user', 'request_approval', 'suggest_service', 'request_secret', 'request_mcp_sign_in', 'request_takeover', 'request_spend', 'request_computer_access', 'request_computer_link', 'request_feature', 'request_health_data'] as const
 export type HitlToolName = (typeof HITL_TOOL_NAMES)[number]
 export const HITL_TOOL_SET = new Set<string>(HITL_TOOL_NAMES)
 
@@ -117,7 +117,7 @@ export function hitlAck(order: TurnOrder): typeof HITL_ACK | typeof HITL_ACK_CAL
 }
 
 // `refusal` names why the card would be of no use: thrown, so no card shows and the turn goes on.
-function hitlTool<S extends z.ZodTypeAny>(order: TurnOrder, description: string, inputSchema: S, refusal?: (input: z.output<S>) => string | null | Promise<string | null>) {
+export function hitlTool<S extends z.ZodTypeAny>(order: TurnOrder, description: string, inputSchema: S, refusal?: (input: z.output<S>) => string | null | Promise<string | null>) {
     return tool({
         description: `${description} ${cardCallTiming(order)}`,
         inputSchema,

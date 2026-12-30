@@ -9,6 +9,7 @@ import { ActionApprovalBlock } from '@/components/chat/ActionApprovalBlock'
 import { ComputerAccessBlock } from '@/components/chat/computer/ComputerAccessBlock'
 import { ComputerLinkBlock } from '@/components/chat/computer/ComputerLinkBlock'
 import { FeatureRequestBlock } from '@/components/chat/feature-request/FeatureRequestBlock'
+import { HealthRequestCard } from '@/components/chat/health/HealthRequestCard'
 import { McpSignInBlock } from '@/components/chat/McpSignInBlock'
 import { SecretRequestBlock } from '@/components/chat/SecretRequestBlock'
 import { SpendRequestBlock } from '@/components/chat/spend/SpendRequestBlock'
@@ -58,6 +59,8 @@ export function EngineRequestBlock({ request, answerAttachments, onAnswer, onDis
             return <ComputerAccessBlock input={input} output={request.output} onReply={onAnswer} />
         case 'request_computer_link':
             return <ComputerLinkBlock input={input} onReply={onAnswer} />
+        case 'request_health_data':
+            return <HealthRequestCard input={input} onReply={onAnswer} />
         case 'request_secret':
             return (
                 <SecretRequestBlock

@@ -5,6 +5,7 @@ import type { RefObject } from 'react'
 
 import { clientHeader, hubHeaders, type Caller } from '@/api/client'
 import { environment } from '@/config/environment'
+import { healthReader } from '@/health/reader'
 
 import type { ChatEndpoints } from './endpoints'
 
@@ -26,6 +27,9 @@ export type ChatLink = {
     // the run goes on, so the hook follows it again (RER-1648).
     streamDroppedRef: RefObject<boolean>
 }
+
+// A coworker may ask for the phone's health data only where its card can be answered.
+const HEALTH_CARD = healthReader ? { healthCard: true } : {}
 
 // The engine keeps the conversation, so a send carries only the text of the new message, as on the web.
 export function lastUserText(messages: UIMessage[]): string {
@@ -160,7 +164,7 @@ export function createChatTransport(link: ChatLink) {
         fetch: streamingFetch,
         // `queued` tells the hub the text waited behind a run: it retries the engine instead of dropping it.
         // `replaceFrom`: the message this one replaces in the engine, with everything after it (an edit, a reply asked again).
-        prepareSendMessagesRequest: ({ messages, body }) => ({ body: { ...link.endpoints.sendBody(link.sessionRef.current, lastUserText(messages)), ...(body?.queued === true && { queued: true }), ...(typeof body?.replaceFrom === 'string' && { replaceFrom: body.replaceFrom }), ...(typeof body?.answering === 'string' && { answering: body.answering }) } }),
+        prepareSendMessagesRequest: ({ messages, body }) => ({ body: { ...HEALTH_CARD, ...link.endpoints.sendBody(link.sessionRef.current, lastUserText(messages)), ...(body?.queued === true && { queued: true }), ...(typeof body?.replaceFrom === 'string' && { replaceFrom: body.replaceFrom }), ...(typeof body?.answering === 'string' && { answering: body.answering }) } }),
         prepareReconnectToStreamRequest: () => ({ api: `${environment.apiUrl}${hubPath(mobileApi.resumeChat, {}, { agentId: link.endpoints.agentId, runId: link.runRef.current ?? '' })}`, headers: headers() }),
     })
 }

@@ -11,6 +11,7 @@ import { MessageAttachments } from '@/components/chat/MessageAttachments'
 import { Button } from '@/components/ui/button'
 import { ComputerLinkReceipt } from '@/components/chat/computer/ComputerLinkCard'
 import { FeatureRequestSentRow, FeatureRequestSkippedRow } from '@/components/chat/feature-request/FeatureRequestReceipt'
+import { HealthSharedReceipt } from '@/components/chat/health/HealthRequestCard'
 import { SpendReceipt } from '@/components/chat/spend/SpendReceipt'
 import { Icon } from '@/components/ui/icon'
 import { useCatalogServices } from '@/hooks/useCatalogServices'
@@ -67,6 +68,8 @@ export function HitlReceipt({ reply, call, spentMicros = 0, spendRunning = false
             return <ComputerAccessReceipt reply={reply} request={call ? pendingComputerAccess(input) : null} />
         case 'computerLink':
             return <ComputerLinkReceipt outcome={{ step: 'linked', handle: reply.handle }} coworkerName={coworkerName} className="ms-auto" />
+        case 'health':
+            return <HealthSharedReceipt shared={reply} coworkerName={coworkerName} />
         case 'feature':
             return <FeatureRequestSentRow request={reply.request} />
         case 'cancelled':

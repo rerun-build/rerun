@@ -194,7 +194,8 @@
         "spend": "有支出待核准",
         "computer": "核准在 #{computer} 上執行指令",
         "computerLink": "連結您的電腦",
-        "feature": "要傳送給 {brand} 團隊的請求"
+        "feature": "要傳送給 {brand} 團隊的請求",
+        "health": "待分享的健康資料"
     },
     "pendingHitl": {
         "goTo": "{label}，前往查看"
@@ -644,7 +645,8 @@
             "secret": "您拒絕分享金鑰",
             "mcp": "您略過了登入",
             "takeover": "您把瀏覽器交給了同事",
-            "feature": "請求未傳送"
+            "feature": "請求未傳送",
+            "health": "健康資料未分享"
         },
         "computer": {
             "status": {
@@ -738,6 +740,19 @@
         "notNow": "先不要",
         "linked": "{coworker, select, none {已連結為 <handle></handle>} other {已連結為 <handle></handle>，{coworker} 繼續工作}}",
         "skipped": "目前未連結"
+    },
+    "health": {
+        "title": "需要您的健康資料",
+        "askedBy": "{coworker} 需要您的健康資料",
+        "onPhone": "請在手機上的 {brand} 應用程式中回答。",
+        "notNow": "暫時不要",
+        "shared": "{coworker, select, none {已分享} other {已與 {coworker} 分享}}",
+        "kinds": {
+            "steps": "步數",
+            "sleep": "睡眠",
+            "heart": "心率",
+            "workouts": "體能訓練"
+        }
     },
     "computerJob": {
         "state": {

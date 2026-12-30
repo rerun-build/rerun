@@ -194,7 +194,8 @@
         "spend": "有支出待审批",
         "computer": "审批在 #{computer} 上运行的命令",
         "computerLink": "关联您的电脑",
-        "feature": "有请求待发送给 {brand} 团队"
+        "feature": "有请求待发送给 {brand} 团队",
+        "health": "待共享的健康数据"
     },
     "pendingHitl": {
         "goTo": "{label}，前往查看"
@@ -644,7 +645,8 @@
             "secret": "您拒绝分享密钥",
             "mcp": "您跳过了登录",
             "takeover": "您把浏览器交给了同事",
-            "feature": "请求未发送"
+            "feature": "请求未发送",
+            "health": "健康数据未共享"
         },
         "computer": {
             "status": {
@@ -738,6 +740,19 @@
         "notNow": "暂不",
         "linked": "{coworker, select, none {已关联为 <handle></handle>} other {已关联为 <handle></handle>，{coworker} 继续工作}}",
         "skipped": "暂未关联"
+    },
+    "health": {
+        "title": "需要您的健康数据",
+        "askedBy": "{coworker} 需要您的健康数据",
+        "onPhone": "请在手机上的 {brand} 应用中回答。",
+        "notNow": "暂不",
+        "shared": "{coworker, select, none {已共享} other {已与 {coworker} 共享}}",
+        "kinds": {
+            "steps": "步数",
+            "sleep": "睡眠",
+            "heart": "心率",
+            "workouts": "体能训练"
+        }
     },
     "computerJob": {
         "state": {

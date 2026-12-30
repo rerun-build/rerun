@@ -194,7 +194,8 @@
         "spend": "承認待ちの支出",
         "computer": "#{computer}でのコマンドを承認",
         "computerLink": "コンピューターをリンク",
-        "feature": "{brand}チームに送るリクエスト"
+        "feature": "{brand}チームに送るリクエスト",
+        "health": "共有するヘルスケアデータ"
     },
     "pendingHitl": {
         "goTo": "{label}、移動する"
@@ -644,7 +645,8 @@
             "secret": "キーの共有を断りました",
             "mcp": "ログインをスキップしました",
             "takeover": "ブラウザをコワーカーに任せました",
-            "feature": "リクエストは送信されていません"
+            "feature": "リクエストは送信されていません",
+            "health": "ヘルスケアデータは共有されませんでした"
         },
         "computer": {
             "status": {
@@ -738,6 +740,19 @@
         "notNow": "今はしない",
         "linked": "{coworker, select, none {<handle></handle>としてリンクしました} other {<handle></handle>としてリンクしました。{coworker}が作業を続けます}}",
         "skipped": "今はリンクしていません"
+    },
+    "health": {
+        "title": "ヘルスケアデータが必要です",
+        "askedBy": "{coworker}がヘルスケアデータを必要としています",
+        "onPhone": "スマートフォンの{brand}アプリから回答してください。",
+        "notNow": "今はしない",
+        "shared": "{coworker, select, none {共有しました} other {{coworker}に共有しました}}",
+        "kinds": {
+            "steps": "歩数",
+            "sleep": "睡眠",
+            "heart": "心拍数",
+            "workouts": "ワークアウト"
+        }
     },
     "computerJob": {
         "state": {

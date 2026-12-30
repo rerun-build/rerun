@@ -9,7 +9,7 @@ const { afterEach, beforeEach, describe, expect, it, vi } = await import('vitest
 const { rm } = await import('node:fs/promises')
 const { healthDir } = await import('../../config/paths.js')
 const { addHealthDays, forgetHealthData, setHealthSharing } = await import('../../health-data/store.js')
-const { healthDataTools } = await import('./health-data.js')
+const { healthDataTools, requestHealthDataTool, unsharedHealthTool } = await import('./health-data.js')
 type RunContext = import('../../runtime/context.js').RunContext
 
 const NOW = new Date('2026-12-29T10:00:00Z')
@@ -83,6 +83,7 @@ describe('read_health', () => {
         await share('u-bo', 'Bo', 5111)
         const { warning } = await call({})
         expect(warning).toContain("Bo's, never theirs")
+        expect(warning).toContain('request_health_data')
         await share('u-ana', 'Ana')
         expect(await call({})).not.toHaveProperty('warning')
         expect(await call({ person: 'bo' })).not.toHaveProperty('warning')
@@ -93,5 +94,35 @@ describe('read_health', () => {
         const tools = await healthDataTools(ctxWith())
         await forgetHealthData('u-ana')
         expect(await runTool(tools.read_health, { days: 7 }, { toolCallId: 'c', messages: [] })).toMatchObject({ ok: false })
+    })
+
+    it('sends back to the card while nobody shares', async () => {
+        const { read_health } = unsharedHealthTool()
+        expect(read_health!.description).toContain('request_health_data')
+        expect(await runTool(read_health, { days: 7 }, { toolCallId: 'c', messages: [] })).toMatchObject({ ok: false, error: expect.stringContaining('request_health_data') })
+    })
+})
+
+describe('request_health_data', () => {
+    const ask = async (healthCard: boolean, authorId = 'u-ana', kinds?: string[]) => runTool(requestHealthDataTool({ ...ctxWith({ id: 'maya' }, authorId), healthCard }).request_health_data, { reason: 'Your training plan', kinds }, { toolCallId: 'c', messages: [] })
+
+    it('shows the card to a phone that can answer it', async () => {
+        expect(JSON.stringify(await ask(true))).toContain('end your turn')
+    })
+
+    it('says where to share from when the person writes from elsewhere', async () => {
+        await expect(ask(false)).rejects.toThrow('open the mobile app')
+    })
+
+    it('asks nothing of a person who shares already, and still asks a teammate who does not', async () => {
+        await share('u-ana', 'Ana')
+        await expect(ask(true)).rejects.toThrow('read_health')
+        expect(JSON.stringify(await ask(true, 'u-bo'))).toContain('end your turn')
+    })
+
+    it('asks for a kind the person does not share yet, never for the ones they do', async () => {
+        await share('u-ana', 'Ana')
+        await expect(ask(true, 'u-ana', ['steps', 'sleep'])).rejects.toThrow('steps, sleep')
+        expect(JSON.stringify(await ask(true, 'u-ana', ['steps', 'heart']))).toContain('end your turn')
     })
 })

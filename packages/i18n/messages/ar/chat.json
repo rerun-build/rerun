@@ -194,7 +194,8 @@
         "spend": "إنفاق بانتظار الموافقة",
         "computer": "وافق على أمر على #{computer}",
         "computerLink": "اربط جهازك",
-        "feature": "طلب لإرساله إلى فريق {brand}"
+        "feature": "طلب لإرساله إلى فريق {brand}",
+        "health": "بيانات صحية للمشاركة"
     },
     "pendingHitl": {
         "goTo": "{label}، انتقل إليه"
@@ -644,7 +645,8 @@
             "secret": "رفضت مشاركة المفاتيح",
             "mcp": "تخطيت تسجيل الدخول",
             "takeover": "تركت المتصفح لزميلك",
-            "feature": "لم يُرسل الطلب"
+            "feature": "لم يُرسل الطلب",
+            "health": "لم تتم مشاركة البيانات الصحية"
         },
         "computer": {
             "status": {
@@ -738,6 +740,19 @@
         "notNow": "ليس الآن",
         "linked": "{coworker, select, none {تم الربط باسم <handle></handle>} other {تم الربط باسم <handle></handle>، ويتابع {coworker}}}",
         "skipped": "لم يتم الربط حاليًا"
+    },
+    "health": {
+        "title": "بياناتك الصحية مطلوبة",
+        "askedBy": "يحتاج {coworker} إلى بياناتك الصحية",
+        "onPhone": "أجب من تطبيق {brand} على هاتفك.",
+        "notNow": "ليس الآن",
+        "shared": "{coworker, select, none {تمت المشاركة} other {تمت المشاركة مع {coworker}}}",
+        "kinds": {
+            "steps": "الخطوات",
+            "sleep": "النوم",
+            "heart": "معدل نبض القلب",
+            "workouts": "التمارين"
+        }
     },
     "computerJob": {
         "state": {

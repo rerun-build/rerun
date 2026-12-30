@@ -194,7 +194,8 @@
         "spend": "Подтвердите расход",
         "computer": "Подтвердите команду на #{computer}",
         "computerLink": "Привяжите компьютер",
-        "feature": "Запрос для команды {brand}"
+        "feature": "Запрос для команды {brand}",
+        "health": "Данные о здоровье для отправки"
     },
     "pendingHitl": {
         "goTo": "{label}, перейти"
@@ -644,7 +645,8 @@
             "secret": "Вы отказались делиться ключами",
             "mcp": "Вы пропустили вход",
             "takeover": "Вы оставили браузер коллеге",
-            "feature": "Запрос не отправлен"
+            "feature": "Запрос не отправлен",
+            "health": "Данные о здоровье не переданы"
         },
         "computer": {
             "status": {
@@ -738,6 +740,19 @@
         "notNow": "Не сейчас",
         "linked": "{coworker, select, none {Привязан как <handle></handle>} other {Привязан как <handle></handle>, {coworker} продолжает}}",
         "skipped": "Пока не привязан"
+    },
+    "health": {
+        "title": "Нужны ваши данные о здоровье",
+        "askedBy": "{coworker} просит ваши данные о здоровье",
+        "onPhone": "Ответьте в приложении {brand} на телефоне.",
+        "notNow": "Не сейчас",
+        "shared": "{coworker, select, none {Доступ открыт} other {Доступ есть у {coworker}}}",
+        "kinds": {
+            "steps": "Шаги",
+            "sleep": "Сон",
+            "heart": "Пульс",
+            "workouts": "Тренировки"
+        }
     },
     "computerJob": {
         "state": {

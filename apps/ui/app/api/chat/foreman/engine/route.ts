@@ -31,7 +31,7 @@ import { randomUuid } from '@/lib/random-uuid'
 // does for an agent. The model is picked as
 // for an agent, a Claude or Codex subscription included, which the hub cannot reach.
 
-type EngineForemanBody = { sessionId?: unknown; text?: unknown; connectionId?: unknown; model?: unknown; effort?: unknown; queued?: unknown; kind?: unknown; call?: unknown }
+type EngineForemanBody = { sessionId?: unknown; text?: unknown; connectionId?: unknown; model?: unknown; effort?: unknown; queued?: unknown; kind?: unknown; call?: unknown; healthCard?: unknown }
 
 function requestedKind(kind: unknown): SessionKind | null {
     return kind === 'general' || kind === 'thread' ? kind : null
@@ -127,7 +127,7 @@ export async function POST(req: Request): Promise<Response> {
         author: await messageAuthorOf(ctx, timezone),
         queued,
         signal: req.signal,
-        engine: () => foremanTurnParams(ctx, state, target, { connectionId, model, effort, source: 'dashboard', call, greeting, typed: !greeting && !parseHitlReply(text) }),
+        engine: () => foremanTurnParams(ctx, state, target, { connectionId, model, effort, source: 'dashboard', call, ...(body.healthCard === true && !ctx.organizationStaff ? { healthCard: true } : {}), greeting, typed: !greeting && !parseHitlReply(text) }),
         conversationId: sessionId,
         engineSessionId: existing?.engineSessionId ?? undefined,
         log: 'agent=foreman',

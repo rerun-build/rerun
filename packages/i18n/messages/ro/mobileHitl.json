@@ -29,7 +29,8 @@
         "spend": "Cheltuială de aprobat",
         "computer": "Aprobați o comandă pe #{computer}",
         "computerLink": "Conectați-vă computerul",
-        "feature": "Cerere de trimis echipei Rerun"
+        "feature": "Cerere de trimis echipei Rerun",
+        "health": "Partajați datele de sănătate"
     },
     "alert": {
         "label": "Notificare",
@@ -116,7 +117,8 @@
             "mcp": "Ați sărit conectarea",
             "takeover": "Ați lăsat browserul coworkerului",
             "feature": "Cerere netrimisă",
-            "computerLink": "Neconectat deocamdată"
+            "computerLink": "Neconectat deocamdată",
+            "health": "Date de sănătate nepartajate"
         },
         "answer": "Răspuns",
         "answers": "Răspunsuri",

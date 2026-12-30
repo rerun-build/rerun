@@ -34,7 +34,7 @@ export function HitlCard({ symbol, label, beam = 'brand', onClose, closeLabel, c
             {label ? (
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
                     <HitlIcon symbol={symbol} beam={beam} />
-                    <AppText variant="callout" medium numberOfLines={1} style={{ flex: 1 }}>
+                    <AppText variant="callout" medium numberOfLines={2} style={{ flex: 1 }}>
                         {label}
                     </AppText>
                     {onClose && <CloseButton onClose={onClose} closeLabel={closeLabel} />}

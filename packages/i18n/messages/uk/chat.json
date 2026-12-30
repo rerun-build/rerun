@@ -194,7 +194,8 @@
         "spend": "Витрата на схвалення",
         "computer": "Схваліть команду на #{computer}",
         "computerLink": "Підключіть свій компʼютер",
-        "feature": "Запит для команди {brand}"
+        "feature": "Запит для команди {brand}",
+        "health": "Дані про здоровʼя для надсилання"
     },
     "pendingHitl": {
         "goTo": "{label}, перейти"
@@ -644,7 +645,8 @@
             "secret": "Ви відмовилися надати ключі",
             "mcp": "Ви пропустили вхід",
             "takeover": "Ви залишили браузер колезі",
-            "feature": "Запит не надіслано"
+            "feature": "Запит не надіслано",
+            "health": "Дані про здоровʼя не надано"
         },
         "computer": {
             "status": {
@@ -738,6 +740,19 @@
         "notNow": "Не зараз",
         "linked": "{coworker, select, none {Підключено як <handle></handle>} other {Підключено як <handle></handle>, {coworker} продовжує}}",
         "skipped": "Поки не підключено"
+    },
+    "health": {
+        "title": "Потрібні ваші дані про здоровʼя",
+        "askedBy": "{coworker} потребує ваших даних про здоровʼя",
+        "onPhone": "Дайте відповідь у застосунку {brand} на телефоні.",
+        "notNow": "Не зараз",
+        "shared": "{coworker, select, none {Надано доступ} other {Доступ має {coworker}}}",
+        "kinds": {
+            "steps": "Кроки",
+            "sleep": "Сон",
+            "heart": "Пульс",
+            "workouts": "Тренування"
+        }
     },
     "computerJob": {
         "state": {

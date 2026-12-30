@@ -208,6 +208,7 @@
         "remote_exec": "{program, select, none {Voerde een opdracht uit} other {Voerde {program} uit}} op #{computer}",
         "request_computer_access": "Vroeg om #{computer} te gebruiken",
         "request_computer_link": "Vroeg om je computer te koppelen",
+        "request_health_data": "Vroeg om je gezondheidsgegevens",
         "remote_job": "Controleerde een job op #{computer}",
         "join_meeting": "Gesprek betreden",
         "meeting_chat_send": "In de gespreks-chat geschreven",

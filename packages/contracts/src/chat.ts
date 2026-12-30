@@ -74,6 +74,9 @@ export const chatRequestSchema = z.object({
     // feature request or a bug report for it. An engine that predates it drops it; a hub that predates
     // it never offers the card.
     teamRequests: z.boolean().optional(),
+    // The app the person writes from can share their phone's health data: only then does
+    // request_health_data show its card. An engine that predates it drops it.
+    healthCard: z.boolean().optional(),
     // The people of this workspace may use its coworkers but not open them (an organization's "use
     // only" workspace): the coworker keeps its instructions, skills and memory to itself. An engine
     // that predates it drops it.

@@ -7,7 +7,7 @@ import { listMembers, type Member } from '../../db/repos/members.js'
 import { readSharedDbSchema } from '../../db/sharedDb.js'
 import { buildMemoryIndex } from '../../memory/index.js'
 import { paidDataOffered } from '../../paid-data/price.js'
-import { offersTeamRequests, personOf, runsUnattended, type RunTrigger } from '../../runtime/context.js'
+import { mayAskForHealth, offersTeamRequests, personOf, runsUnattended, type RunTrigger } from '../../runtime/context.js'
 import { buildScheduleIndex } from '../../schedules/index.js'
 import { buildSkillIndex } from '../../skills/index.js'
 import { runOffersComputer } from '../../tools/builtin/computer.js'
@@ -47,6 +47,7 @@ export type PromptContext = Omit<PromptRun, 'heldBack'> & {
     computers: string | null
     computerLink: boolean
     teamRequests: boolean
+    healthAsk: boolean
     skillIndex: string
     scheduleIndex: string
     triggerIndex: string
@@ -113,6 +114,7 @@ export async function readPromptContext(kind: PromptKind, { agent, trigger, prov
         computers,
         computerLink,
         teamRequests: conversational && offersTeamRequests(trigger),
+        healthAsk: conversational && mayAskForHealth(trigger),
         skillIndex,
         scheduleIndex,
         triggerIndex,

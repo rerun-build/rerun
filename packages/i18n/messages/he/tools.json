@@ -208,6 +208,7 @@
         "remote_exec": "{program, select, none {הריץ פקודה} other {הריץ את {program}}} ב-#{computer}",
         "request_computer_access": "ביקש להשתמש ב-#{computer}",
         "request_computer_link": "ביקש לקשר את המחשב שלך",
+        "request_health_data": "ביקש את נתוני הבריאות שלך",
         "remote_job": "בדק משימה ב-#{computer}",
         "join_meeting": "הצטרף לשיחה",
         "meeting_chat_send": "כתב בצ׳אט השיחה",

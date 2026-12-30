@@ -103,7 +103,7 @@ describe('buildTools', () => {
     })
 
     describe('own tools on demand', () => {
-        const HELD_GROUPS = ['capabilities', 'skillWriting', 'self', 'schedule', 'trigger', 'delegate', 'aiProviders', 'browser', 'vision', 'notify', 'hub', 'threads']
+        const HELD_GROUPS = ['capabilities', 'skillWriting', 'self', 'schedule', 'trigger', 'delegate', 'aiProviders', 'browser', 'vision', 'notify', 'hub', 'threads', 'healthData']
         const THREAD_TOOLS = ['rerun_hub_list_threads', 'rerun_hub_show_conversations', 'rerun_hub_read_thread', 'rerun_hub_archive_thread']
         // The Chief of Staff has no thread tool of its own: it reads conversations with read_conversation.
         const FOREMAN_HELD_GROUPS = HELD_GROUPS.filter(group => group !== 'threads')
@@ -113,7 +113,7 @@ describe('buildTools', () => {
             const { tools, heldBackTools, close } = await buildTools(ctxWith())
             await close()
             expect(heldBackTools?.map(group => group.name)).toEqual(HELD_GROUPS)
-            for (const group of heldBackTools!.filter(group => group.name !== 'skillWriting' && group.name !== 'threads' && group.name !== 'capabilities')) {
+            for (const group of heldBackTools!.filter(group => group.name !== 'skillWriting' && !['threads', 'capabilities', 'healthData'].includes(group.name))) {
                 const expected = group.name === 'hub' ? familyTools.hub.filter(name => !THREAD_TOOLS.includes(name)) : familyTools[group.name]
                 expect(group.tools.map(held => held.name).sort(), group.name).toEqual([...expected].sort())
                 expect(group.description, group.name).toBe(toolCatalog().find(family => family.family === group.name)?.description)

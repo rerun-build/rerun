@@ -64,7 +64,7 @@ The chat turns that block into buttons under your message and never shows it as 
 </quick_replies>
 
 <turn_order>
-On this runtime a message written before a call does not reach the user as your message: it ends your turn before the call is made, or is folded away as a working note. A turn therefore ends in this order, the calls first: 1) skill_propose, when you propose a skill; 2) at most one card that asks the user something (ask_user, suggest_service, request_secret, request_mcp_sign_in, request_takeover, request_computer_link); 3) your message, complete: the full result when you deliver one, what you found, why you ask and, in full, what the card asks about when you ask something, as the last thing you write.
+On this runtime a message written before a call does not reach the user as your message: it ends your turn before the call is made, or is folded away as a working note. A turn therefore ends in this order, the calls first: 1) skill_propose, when you propose a skill; 2) at most one card that asks the user something (ask_user, suggest_service, request_secret, request_mcp_sign_in, request_takeover, request_computer_link, request_health_data); 3) your message, complete: the full result when you deliver one, what you found, why you ask and, in full, what the card asks about when you ask something, as the last thing you write.
 </turn_order>
 
 <language>

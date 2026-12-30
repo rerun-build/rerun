@@ -20,7 +20,7 @@ function turnOrderNote(order: TurnOrder, { cards, skillPropose }: TurnClosers): 
     return `A turn ends in this order, your message first: ${numbered([message, ...calls])}. When the turn ends on one of these calls, make it in the same reply as your message, right after it: a reply that stops at the message never sends the card you meant to send. Nothing comes after the last of them: your message has already reached the user, and writing it again shows it twice.`
 }
 
-function turnClosers(agent: LoadedAgent, tools: LoadedAgent['config']['tools'], learns: boolean, takeover: boolean, computersLinked: boolean, computerLink: boolean, teamRequests: boolean): TurnClosers {
+function turnClosers(agent: LoadedAgent, tools: LoadedAgent['config']['tools'], learns: boolean, takeover: boolean, computersLinked: boolean, computerLink: boolean, teamRequests: boolean, healthAsk: boolean): TurnClosers {
     const { selfImprovement, paidDataAlwaysAllow } = agent.config
     const offered: Record<HitlToolName, boolean> = {
         ask_user: tools.askUser,
@@ -33,6 +33,7 @@ function turnClosers(agent: LoadedAgent, tools: LoadedAgent['config']['tools'], 
         request_computer_access: computersLinked,
         request_computer_link: computerLink,
         request_feature: teamRequests,
+        request_health_data: healthAsk,
     }
     return {
         cards: HITL_TOOL_NAMES.filter(name => offered[name]),
@@ -40,8 +41,8 @@ function turnClosers(agent: LoadedAgent, tools: LoadedAgent['config']['tools'], 
     }
 }
 
-export const turnOrderSection: PromptSection = ({ agent, tools, learns, order, conversational, takeover, computers, computerLink, teamRequests }) => {
+export const turnOrderSection: PromptSection = ({ agent, tools, learns, order, conversational, takeover, computers, computerLink, teamRequests, healthAsk }) => {
     if (!conversational) return ''
-    const closers = turnClosers(agent, tools, learns, takeover, computers !== null, computerLink, teamRequests)
+    const closers = turnClosers(agent, tools, learns, takeover, computers !== null, computerLink, teamRequests, healthAsk)
     return closers.cards.length > 0 || closers.skillPropose ? section('turn_order', turnOrderNote(order, closers)) : ''
 }

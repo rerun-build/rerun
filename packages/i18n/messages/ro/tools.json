@@ -208,6 +208,7 @@
         "remote_exec": "{program, select, none {A rulat o comandă} other {A rulat {program}}} pe #{computer}",
         "request_computer_access": "A cerut să folosească #{computer}",
         "request_computer_link": "A cerut să vă conectați computerul",
+        "request_health_data": "A cerut date de sănătate",
         "remote_job": "A verificat o sarcină pe #{computer}",
         "join_meeting": "A intrat într-un apel",
         "meeting_chat_send": "A scris în chatul apelului",

@@ -40,6 +40,7 @@ type ChatRequestBody = {
     // The card this message answers, by its tool call id: refused once the conversation no longer
     // waits on it.
     answering?: unknown
+    healthCard?: unknown
 }
 
 // A code rather than the engine's sentence: the chat turns it into a notice that opens a new
@@ -218,7 +219,7 @@ async function send(request: Request) {
         signal: request.signal,
         // Only a card checked above is named to the webhook: an edit and a reset General skip the check.
         answering: isNew || replaceFrom || general ? null : answering,
-        engine: async () => ({ ...choice, ...privateSetup, ...(call && { call }), source, ...personRunIn(await personPromise, target.access), ...(replaceFrom && { replaceFrom }), install: !!install && isNew, userLanguage: install && isNew ? (preferredLanguage(request.headers.get('accept-language')) ?? undefined) : undefined }),
+        engine: async () => ({ ...choice, ...privateSetup, ...(call && { call }), ...(body.healthCard === true && !actor.organizationStaff ? { healthCard: true } : {}), source, ...personRunIn(await personPromise, target.access), ...(replaceFrom && { replaceFrom }), install: !!install && isNew, userLanguage: install && isNew ? (preferredLanguage(request.headers.get('accept-language')) ?? undefined) : undefined }),
         conversationId: sessionId,
         engineSessionId,
         log: `agent=${agentId}`,
