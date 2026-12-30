@@ -5,7 +5,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set search_path to public, extensions;
 
-select plan(11);
+select plan(20);
 
 -- An admin, a member scoped to `all`, a member scoped to `assigned` with no Box named to them.
 insert into auth.users (id, email) values
@@ -116,6 +116,132 @@ select is((select count(*)::int from public.unseen_runs(990101) where session_id
 select is((select count(*)::int from public.unseen_runs(990101)), 3, 'and only it');
 
 reset role;
+-- A conversation whose coworker moved from the open Box to the closed one: each run keeps the Box it
+-- finished in, and a member hears of the last run they may see, counted without the others.
+select pg_temp.done('ur-no-recipients', '00000000-0000-0000-0000-0000000a0e01', 990101, '00000000-0000-0000-0000-0000000f0001', '{"00000000-0000-0000-0000-00000000e001": "owner", "00000000-0000-0000-0000-00000000e002": "member"}', now() + interval '6 minutes', 'before the move');
+select pg_temp.done('ur-no-recipients', '00000000-0000-0000-0000-0000000a0e01', 990101, '00000000-0000-0000-0000-0000000f0002', '{"00000000-0000-0000-0000-00000000e001": "owner", "00000000-0000-0000-0000-00000000e002": "member"}', now() + interval '7 minutes', 'after the move');
+insert into public.space_members (space_id, user_id, workspace_id, access) values ('00000000-0000-0000-0000-0000000f0002', '00000000-0000-0000-0000-00000000e003', 990101, 'use');
+select pg_temp.done('ur-closed', '00000000-0000-0000-0000-0000000a0e02', 990101, '00000000-0000-0000-0000-0000000f0002', '{"00000000-0000-0000-0000-00000000e003": "member"}', now() + interval '8 minutes', 'for the one named on the closed Box');
+select pg_temp.done('ur-never-read', '00000000-0000-0000-0000-0000000a0e01', 990101, '00000000-0000-0000-0000-0000000f0001', '{"00000000-0000-0000-0000-00000000e003": "member"}', now() + interval '8 minutes', 'in a Box they are not named on');
+
+set local role authenticated;
+select pg_temp.act_as('00000000-0000-0000-0000-00000000e002');
+select results_eq(
+    $$ select message, run_count from public.unseen_runs(990101) where session_id = '00000000-0000-0000-0000-00000000c005' $$,
+    $$ values ('before the move', 1) $$,
+    'a last run in a Box the member cannot see: the one before it speaks, alone in the count'
+);
+select pg_temp.act_as('00000000-0000-0000-0000-00000000e001');
+select results_eq(
+    $$ select message, run_count from public.unseen_runs(990101) where session_id = '00000000-0000-0000-0000-00000000c005' $$,
+    $$ values ('after the move', 2) $$,
+    'the admin sees both runs'
+);
+select pg_temp.act_as('00000000-0000-0000-0000-00000000e003');
+select results_eq(
+    $$ select session_id, message from public.unseen_runs(990101) $$,
+    $$ values ('00000000-0000-0000-0000-00000000c004'::uuid, 'for the one named on the closed Box') $$,
+    'member (assigned): the runs of the Box they are named on, and no other'
+);
+reset role;
+
+-- A busy workspace (RER-1957): a call used to read the whole history before it kept 500 conversations.
+insert into public.workspaces (id, icon_url, name) values (990103, '', 'Busy');
+insert into public.workspace_members (user_id, workspace_id, role, box_scope) values ('00000000-0000-0000-0000-00000000e001', 990103, 'admin', 'all');
+insert into public.spaces (id, workspace_id, name, col_start, row_start, col_end, row_end, visibility) values ('00000000-0000-0000-0000-0000000f0004', 990103, 'Busy', 0, 0, 3, 3, 'workspace');
+insert into public.agents (id, workspace_id, space_id, name, col, "row") values ('00000000-0000-0000-0000-0000000a0e04', 990103, '00000000-0000-0000-0000-0000000f0004', 'busy-agent', 1, 1);
+
+-- One unread conversation per number, the higher the older.
+create function pg_temp.unread_conversations(first integer, last integer) returns void language sql as $$
+    insert into public.sessions (agent_id, engine_session_id)
+    select '00000000-0000-0000-0000-0000000a0e04', 'ur-busy-' || n from generate_series(first, last) n;
+    insert into public.notifications (workspace_id, agent_id, space_id, engine_session_id, kind, recipients, created_at, message)
+    select 990103, '00000000-0000-0000-0000-0000000a0e04', '00000000-0000-0000-0000-0000000f0004', 'ur-busy-' || n, 'done', '{"00000000-0000-0000-0000-00000000e001": "owner"}', now() + interval '1 day' - n * interval '1 second', 'run ' || n
+    from generate_series(first, last) n;
+$$;
+-- The first call also reads the catalogs: the second one is measured.
+create function pg_temp.blocks_read(workspace integer) returns bigint language plpgsql as $$
+declare
+    plan json;
+begin
+    for i in 1..2 loop
+        execute format('explain (analyze, buffers, format json) select * from public.unseen_runs(%s)', workspace) into plan;
+    end loop;
+    return (plan -> 0 -> 'Plan' ->> 'Shared Hit Blocks')::bigint + (plan -> 0 -> 'Plan' ->> 'Shared Read Blocks')::bigint;
+end;
+$$;
+-- The planner needs the statistics a live database has: without them it picks its indexes blindly.
+create function pg_temp.refresh_statistics() returns void language plpgsql as $$
+begin
+    analyze public.notifications;
+    analyze public.sessions;
+end;
+$$;
+create temp table blocks (conversations integer, read bigint);
+grant all on blocks to authenticated;
+
+select pg_temp.unread_conversations(1, 1000);
+select pg_temp.refresh_statistics();
+set local role authenticated;
+select pg_temp.act_as('00000000-0000-0000-0000-00000000e001');
+insert into blocks values (1000, pg_temp.blocks_read(990103));
+reset role;
+select pg_temp.unread_conversations(1001, 4000);
+select pg_temp.refresh_statistics();
+set local role authenticated;
+insert into blocks values (4000, pg_temp.blocks_read(990103));
+select results_eq(
+    $$ select message from public.unseen_runs(990103) $$,
+    $$ select 'run ' || n from generate_series(1, 500) n $$,
+    'past 500 unread conversations: the 500 newest, newest first'
+);
+select is((select count(*)::int from public.unseen_runs(990103) where run_count <> 1), 0, 'each counted once');
+select diag('blocks read: ' || string_agg(conversations || ' conversations, ' || read, '; ' order by conversations)) from blocks;
+select cmp_ok(
+    (select read from blocks where conversations = 4000), '<', (select read * 3 / 2 from blocks where conversations = 1000),
+    'four times the history does not cost more blocks'
+);
+reset role;
+
+-- One conversation nobody opens while its routine keeps running: looking for a later run at each run
+-- cost the square of its unread runs.
+insert into public.workspaces (id, icon_url, name) values (990104, '', 'One long conversation');
+insert into public.workspace_members (user_id, workspace_id, role, box_scope) values ('00000000-0000-0000-0000-00000000e001', 990104, 'admin', 'all');
+insert into public.spaces (id, workspace_id, name, col_start, row_start, col_end, row_end, visibility) values ('00000000-0000-0000-0000-0000000f0005', 990104, 'Long', 0, 0, 3, 3, 'workspace');
+insert into public.agents (id, workspace_id, space_id, name, col, "row") values ('00000000-0000-0000-0000-0000000a0e05', 990104, '00000000-0000-0000-0000-0000000f0005', 'long-agent', 1, 1);
+insert into public.sessions (agent_id, engine_session_id) values ('00000000-0000-0000-0000-0000000a0e05', 'ur-long');
+
+-- The higher the number, the newer the run.
+create function pg_temp.unread_runs(first integer, last integer) returns void language sql as $$
+    insert into public.notifications (workspace_id, agent_id, space_id, engine_session_id, kind, recipients, created_at, message)
+    select 990104, '00000000-0000-0000-0000-0000000a0e05', '00000000-0000-0000-0000-0000000f0005', 'ur-long', 'done', '{"00000000-0000-0000-0000-00000000e001": "owner"}', now() + n * interval '1 second', 'run ' || n
+    from generate_series(first, last) n;
+$$;
+create temp table long_blocks (runs integer, read bigint);
+grant all on long_blocks to authenticated;
+
+select pg_temp.unread_runs(1, 1000);
+select pg_temp.refresh_statistics();
+set local role authenticated;
+insert into long_blocks values (1000, pg_temp.blocks_read(990104));
+reset role;
+select pg_temp.unread_runs(1001, 4000);
+select pg_temp.refresh_statistics();
+set local role authenticated;
+insert into long_blocks values (4000, pg_temp.blocks_read(990104));
+select results_eq(
+    $$ select message from public.unseen_runs(990104) $$,
+    $$ values ('run 4000') $$,
+    'thousands of unread runs in one conversation: one row, the latest one speaks'
+);
+select is((select run_count from public.unseen_runs(990104)), 4000, 'and all of them are counted');
+select diag('blocks read: ' || string_agg(runs || ' runs, ' || read, '; ' order by runs)) from long_blocks;
+select cmp_ok(
+    (select read from long_blocks where runs = 4000), '<', (select read * 6 from long_blocks where runs = 1000),
+    'four times the runs of one conversation cost about four times the blocks, not sixteen'
+);
+reset role;
+
 select ok(not has_function_privilege('anon', 'public.unseen_runs(integer)', 'execute'), 'a visitor without an account cannot call it');
 select has_index('public', 'notifications', 'notifications_done_recipients_idx', 'finished runs are found by recipient through an index');
 
