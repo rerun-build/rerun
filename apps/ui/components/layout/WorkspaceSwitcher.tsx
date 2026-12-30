@@ -127,7 +127,7 @@ export function WorkspaceSwitcher({ placement = 'corner', accountAtFoot = false 
                         servers={<WorkspaceMenuDeveloper onOpenServers={() => setServersOpen(true)} />}
                         addOns={<WorkspaceMenuAddons workspaceId={workspace.id} needsPlan={needsPlan} needsPlanReason={needsPlanReason} />}
                     />
-                    <WorkspaceMenuDiscover canRefer={canRefer} offerWhiteLabel={!managed} nudgeMobileApp={nudgeMobileApp} />
+                    <WorkspaceMenuDiscover canRefer={canRefer} offerWhiteLabel={!managed && features.billing} nudgeMobileApp={nudgeMobileApp} />
                 </div>
             </Appear>
             <Appear delay={staggerDelay(4)} className="empty:hidden">

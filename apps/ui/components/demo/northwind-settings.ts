@@ -47,19 +47,12 @@ import { graphWindow, streaks, type AccountYearView, type ActivityDay } from '@/
 import { answering, type DemoBackend } from '@/lib/demo/backend'
 import { browserMcpAccountUrl } from '@/lib/mcp/connect'
 
-import { AGENTS, ago, FOREMAN_ID, FOREMAN_ROW, USER_EMAIL, USER_ID, USER_NAME, WORKSPACE } from './northwind'
+import { AGENTS, ago, coworkerNamed, FOREMAN_ID, FOREMAN_ROW, HOUR, TEAMMATES, USER_EMAIL, USER_ID, USER_NAME, WORKSPACE } from './northwind'
 
 const ROLES: WorkspaceRoleEntry[] = [
     { id: 'role-admin', kind: 'admin', defaultKey: null, name: null, permissions: [], templateId: null },
     ...DEFAULT_ROLE_KEYS.map(key => ({ id: `role-${key}`, kind: 'default' as const, defaultKey: key, name: null, permissions: [...DEFAULT_ROLE_PERMISSIONS[key]], templateId: null })),
 ]
-
-const TEAMMATES = [
-    { userId: USER_ID, email: USER_EMAIL, name: USER_NAME, role: 'admin', roleId: 'role-admin' },
-    { userId: '00000000-0000-4000-8000-00000000a1e2', email: 'sam@northwind.example', name: 'Sam Lee', role: 'member', roleId: 'role-manager' },
-    { userId: '00000000-0000-4000-8000-00000000a1e3', email: 'priya@northwind.example', name: 'Priya Shah', role: 'member', roleId: 'role-member' },
-    { userId: '00000000-0000-4000-8000-00000000a1e4', email: 'jordan@northwind.example', name: 'Jordan Kim', role: 'member', roleId: 'role-billing' },
-] as const
 
 const PROFILES: MemberProfile[] = TEAMMATES.map(teammate => ({ id: teammate.userId, name: teammate.name, avatarUrl: null, role: teammate.role }))
 
@@ -125,26 +118,24 @@ function accountYear(): AccountYearView {
     return { year: { days, runs, hoursWorked: Math.round(runs * 0.18), activeDays: days.filter(day => day.here).length, currentStreak: current, longestStreak: longest, crew }, referral: null, cardLink: null }
 }
 
-const HOUR_MS = 3_600_000
 const gib = (count: number) => Math.round(count * 2 ** 30)
 
 const SAM = TEAMMATES[1]
 const PRIYA = TEAMMATES[2]
 const ALEX = { kind: 'member' as const, id: USER_ID, name: USER_NAME, email: USER_EMAIL, photo: null }
-const coworkerNamed = (name: string) => AGENTS.find(agent => agent.name === name) ?? AGENTS[0]
 
 // A week of the log, newest first: who joined, what was approved, what went public.
 function auditEvents(): AuditEvent[] {
     const sales = coworkerNamed('B2B Sales Rep')
     const content = coworkerNamed('Content Marketer')
     const lines: Omit<AuditEvent, 'id'>[] = [
-        { at: ago(2 * HOUR_MS), action: 'actionApproved', actor: ALEX, target: 'the follow-up email to Brume', box: 'Sales', source: 'app' },
-        { at: ago(5 * HOUR_MS), action: 'pagePublished', actor: { kind: 'coworker', id: content.id, name: content.name }, target: 'December newsletter', box: 'Marketing', source: 'run' },
-        { at: ago(26 * HOUR_MS), action: 'actionDenied', actor: { kind: 'member', id: SAM.userId, name: SAM.name, email: SAM.email, photo: null }, target: 'a $240 refund to Brume', box: 'Support', source: 'mobile' },
+        { at: ago(2 * HOUR), action: 'actionApproved', actor: ALEX, target: 'the follow-up email to Brume', box: 'Sales', source: 'app' },
+        { at: ago(5 * HOUR), action: 'pagePublished', actor: { kind: 'coworker', id: content.id, name: content.name }, target: 'December newsletter', box: 'Marketing', source: 'run' },
+        { at: ago(26 * HOUR), action: 'actionDenied', actor: { kind: 'member', id: SAM.userId, name: SAM.name, email: SAM.email, photo: null }, target: 'a $240 refund to Brume', box: 'Support', source: 'mobile' },
         { at: ago(2 * DAY_MS), action: 'vaultAppAdded', actor: ALEX, target: 'HubSpot', source: 'app' },
         { at: ago(3 * DAY_MS), action: 'roleChanged', actor: ALEX, target: PRIYA.name, before: 'Viewer', after: 'Member', source: 'app' },
         { at: ago(4 * DAY_MS), action: 'memberJoined', actor: { kind: 'member', id: PRIYA.userId, name: PRIYA.name, email: PRIYA.email, photo: null }, target: PRIYA.name, after: 'Viewer', source: 'app' },
-        { at: ago(4 * DAY_MS + 3 * HOUR_MS), action: 'memberInvited', actor: ALEX, target: PRIYA.email, source: 'app' },
+        { at: ago(4 * DAY_MS + 3 * HOUR), action: 'memberInvited', actor: ALEX, target: PRIYA.email, source: 'app' },
         { at: ago(6 * DAY_MS), action: 'soulChanged', actor: ALEX, target: sales.name, box: 'Sales', source: 'app' },
     ]
     return lines.map((line, index) => ({ ...line, id: `audit-${index + 1}` }))
@@ -179,7 +170,7 @@ const STORAGE: MachineStorageView = {
     },
 }
 
-const DONE = { ok: true as const }
+export const DONE = { ok: true as const }
 
 const CRM_WEBHOOK: WebhookView = {
     id: 'webhook-crm',
@@ -189,7 +180,7 @@ const CRM_WEBHOOK: WebhookView = {
     agentIds: null,
     enabled: true,
     health: 'ok',
-    lastDelivery: { status: 'delivered', code: 200, attemptedAt: ago(2 * HOUR_MS), nextAttemptAt: null },
+    lastDelivery: { status: 'delivered', code: 200, attemptedAt: ago(2 * HOUR), nextAttemptAt: null },
 }
 
 function delivery(index: number, type: WebhookEventType, coworker: string, at: string, status: 'delivered' | 'failed', code: number): WebhookDeliveryView {
@@ -206,8 +197,8 @@ const CRM_WEBHOOK_DETAIL: WebhookDetail = {
     ...CRM_WEBHOOK,
     secret: CRM_SECRET,
     deliveries: [
-        delivery(3, 'run.completed', 'B2B Sales Rep', ago(2 * HOUR_MS), 'delivered', 200),
-        delivery(2, 'approval.approved', 'Customer Support', ago(26 * HOUR_MS), 'delivered', 200),
+        delivery(3, 'run.completed', 'B2B Sales Rep', ago(2 * HOUR), 'delivered', 200),
+        delivery(2, 'approval.approved', 'Customer Support', ago(26 * HOUR), 'delivered', 200),
         delivery(1, 'run.completed', 'Bookkeeper', ago(3 * DAY_MS), 'failed', 500),
     ],
 }
@@ -226,7 +217,7 @@ const PAGE_ACTIONS: DemoBackend['actions'] = [
     answering(listApiKeysAction, () => ({
         ok: true as const,
         keys: [
-            { id: 'key-zapier', name: 'Zapier', keyPrefix: 'rk_4fQ2', type: 'full' as const, createdBy: USER_NAME, lastUsedAt: ago(3 * HOUR_MS), createdAt: ago(21 * DAY_MS) },
+            { id: 'key-zapier', name: 'Zapier', keyPrefix: 'rk_4fQ2', type: 'full' as const, createdBy: USER_NAME, lastUsedAt: ago(3 * HOUR), createdAt: ago(21 * DAY_MS) },
             { id: 'key-dashboard', name: 'Reporting dashboard', keyPrefix: 'rk_9xLm', type: 'read_only' as const, createdBy: SAM.name, lastUsedAt: ago(2 * DAY_MS), createdAt: ago(35 * DAY_MS) },
         ],
         mcpUrl: browserMcpAccountUrl(),

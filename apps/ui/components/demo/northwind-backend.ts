@@ -6,7 +6,6 @@ import { loadCheckinPointsAction } from '@/app/api/_actions/foreman-checkins.act
 import { listMentionMembersAction } from '@/app/api/_actions/members.actions'
 import { fetchSessionFeedbackAction } from '@/app/api/_actions/message-feedback.actions'
 import { readRoutineOfferAction } from '@/app/api/_actions/routine-offer.actions'
-import { getCatalogServicesBySlugsAction } from '@/app/api/_actions/services.actions'
 import { listSkillProposalsAction } from '@/app/api/_actions/skill-proposal.actions'
 import { findIdleSessionsAction, listAgentSessionsAction, listArchivedAgentSessionsAction, peekPendingRequestsAction } from '@/app/api/_actions/session.actions'
 import { refreshAiConnectionsAction } from '@/app/api/_actions/workspace-connection.actions'
@@ -19,6 +18,7 @@ import { randomUuid } from '@/lib/random-uuid'
 import { ADDON_ACTIONS } from './northwind-addons'
 import { CARD_ACTIONS } from './northwind-card'
 import { SETTINGS_ACTIONS, SETTINGS_ROUTES } from './northwind-settings'
+import { VAULT_ACTIONS, VAULT_BOOT, VAULT_ROUTES } from './northwind-vault'
 import { AGENTS, conversationOf, FOREMAN_GENERAL_ID, FOREMAN_ID, FOREMAN_ROW, FOREMAN_SESSIONS, GENERALS, SESSIONS, SPACE_IDS, SPACES, sessionsOf, type DemoMessage } from './northwind'
 
 type Session = Database['public']['Tables']['sessions']['Row']
@@ -172,6 +172,7 @@ const AI_CONNECTIONS: BootParts['aiConnections'] = {
 }
 
 const BOOT: { [K in keyof BootParts]?: (id: string | null) => BootParts[K] } = {
+    ...VAULT_BOOT,
     machineDisk: () => null,
     machineSaturation: () => null,
     machine: () => null,
@@ -277,14 +278,15 @@ export const NORTHWIND_BACKEND: DemoBackend = {
         '/api/provider-status': () => ({ incidents: [] }),
         // The Rewind of the year is the visitor's own, never Northwind's.
         '/api/v1/rewind': () => new Response(null, { status: 404 }),
+        '/api/ai-connections': () => AI_CONNECTIONS,
         ...SETTINGS_ROUTES,
+        ...VAULT_ROUTES,
     },
     actions: [
         answering(findIdleSessionsAction, () => []),
         answering(listAgentSessionsAction, (agentId, _filter, _before, options) => historyPageOf(agentId, options?.query)),
         answering(listArchivedAgentSessionsAction, () => ({ entries: [], total: 0 })),
         answering(peekPendingRequestsAction, () => ({})),
-        answering(getCatalogServicesBySlugsAction, () => []),
         answering(listMentionMembersAction, () => []),
         answering(fetchSessionFeedbackAction, () => []),
         answering(readRoutineOfferAction, () => null),
@@ -295,5 +297,6 @@ export const NORTHWIND_BACKEND: DemoBackend = {
         ...ADDON_ACTIONS,
         ...CARD_ACTIONS,
         ...SETTINGS_ACTIONS,
+        ...VAULT_ACTIONS,
     ],
 }

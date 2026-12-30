@@ -13,7 +13,7 @@ type Row<T extends keyof Tables> = Tables[T]['Row']
 export type AgentRow = Pick<Row<'agents'>, (typeof BOARD_AGENT_COLUMNS)[number] | 'kind'>
 
 const MINUTE = 60_000
-const HOUR = 60 * MINUTE
+export const HOUR = 60 * MINUTE
 export const ago = (ms: number) => new Date(Date.now() - ms).toISOString()
 
 // Far above any real workspace, so nothing the browser kept for a real one ever matches it.
@@ -21,6 +21,13 @@ export const WORKSPACE_ID = 2_000_000_000
 export const USER_ID = '00000000-0000-4000-8000-00000000a1e1'
 export const USER_EMAIL = 'alex@northwind.example'
 export const USER_NAME = 'Alex Rivera'
+
+export const TEAMMATES = [
+    { userId: USER_ID, email: USER_EMAIL, name: USER_NAME, role: 'admin', roleId: 'role-admin' },
+    { userId: '00000000-0000-4000-8000-00000000a1e2', email: 'sam@northwind.example', name: 'Sam Lee', role: 'member', roleId: 'role-manager' },
+    { userId: '00000000-0000-4000-8000-00000000a1e3', email: 'priya@northwind.example', name: 'Priya Shah', role: 'member', roleId: 'role-member' },
+    { userId: '00000000-0000-4000-8000-00000000a1e4', email: 'jordan@northwind.example', name: 'Jordan Kim', role: 'member', roleId: 'role-billing' },
+] as const
 
 const MARKETING_BOX = '00000000-0000-4000-8000-0000000b0001'
 const OPERATIONS_BOX = '00000000-0000-4000-8000-0000000b0002'
@@ -117,6 +124,8 @@ export const AGENTS: AgentRow[] = SEEDS.map((seed, index) => {
         kind: 'coworker',
     }
 })
+
+export const coworkerNamed = (name: string) => AGENTS.find(agent => agent.name === name) ?? AGENTS[0]
 
 type ThreadSeed = { title: string; source: 'dashboard' | 'schedule' | 'agent'; firstMessage: string | null; automationName: string | null; hours: number; status?: Status }
 
