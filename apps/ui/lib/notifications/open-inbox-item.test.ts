@@ -4,19 +4,21 @@ const board = vi.hoisted(() => ({ markSessionsHandled: vi.fn() }))
 vi.mock('@/stores/board.store', () => ({ useBoardStore: { getState: () => board } }))
 vi.mock('@/lib/foreman-open', () => ({ rememberForemanOpen: vi.fn() }))
 vi.mock('@/lib/foreman-layout', () => ({ rememberForemanPlacement: vi.fn() }))
+vi.mock('@/app/api/_actions/system-messages.actions', () => ({ markSystemMessagesReadAction: vi.fn(async () => {}) }))
 vi.mock('@/supabase/client', () => ({ createClient: () => ({}) }))
 vi.mock('@/supabase/supabase-helpers', () => ({ selectMaybeSingle: vi.fn() }))
 
 import type { UnseenRun } from '@/lib/notifications/unseen-runs'
 import { selectForemanInThread, useForemanStore } from '@/stores/foreman.store'
 import { useMentionsStore } from '@/stores/mentions.store'
+import { useSystemMessagesStore } from '@/stores/system-messages.store'
 import { useUnseenRunsStore } from '@/stores/unseen-runs.store'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 
 import type { InboxItem } from '@/hooks/useInboxItems'
 import type { WaitingMention } from '@/stores/mentions.store'
 
-import { markInboxItemsRead, openFromNumber, showForemanConversation } from './open-inbox-item'
+import { markInboxItemsRead, openFromNumber, openInboxItem, showForemanConversation } from './open-inbox-item'
 
 const INITIAL = useForemanStore.getState()
 
@@ -128,5 +130,23 @@ describe('markInboxItemsRead', () => {
         markInboxItemsRead([item('mention:m-1', { status: 'mentioned', mention })])
         expect(board.markSessionsHandled).not.toHaveBeenCalled()
         expect(markSeen).not.toHaveBeenCalled()
+    })
+})
+
+describe('a message of the team', () => {
+    const systemMessage = { id: 'sys-1', title: 'Shipped', message: 'It is there.', action: null, createdAt: '2026-12-30T10:00:00.000Z' }
+    const row = { id: 'system:sys-1', agentId: '', systemMessage }
+
+    beforeEach(() => useSystemMessagesStore.setState({ messages: [systemMessage], opened: null }))
+
+    it('opens whole without being read', () => {
+        openInboxItem(row)
+        expect(useSystemMessagesStore.getState()).toMatchObject({ opened: systemMessage, messages: [systemMessage] })
+    })
+
+    it('leaves the list once marked read, and is never taken for a conversation', () => {
+        markInboxItemsRead([row])
+        expect(useSystemMessagesStore.getState().messages).toEqual([])
+        expect(board.markSessionsHandled).not.toHaveBeenCalled()
     })
 })

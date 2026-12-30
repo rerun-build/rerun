@@ -9,7 +9,8 @@ import { InboxDetailCard } from '@/components/notifications/InboxDetailCard'
 import { InboxMarkAllMenu } from '@/components/notifications/InboxMarkAllMenu'
 import { InboxPeekCard } from '@/components/notifications/InboxPeekCard'
 import { InboxQuickReply } from '@/components/notifications/InboxQuickReply'
-import { InboxRowDecision } from '@/components/notifications/InboxRowDecision'
+import { ActOnSystemMessageContext, InboxRowDecision } from '@/components/notifications/InboxRowDecision'
+import { SystemMessageDetail } from '@/components/notifications/SystemMessageDetail'
 import { BRAND_BAND_COLORS, ShaderBand } from '@/components/ui/shader-band'
 import { useHeldRevision } from '@/components/notifications/PendingRequestPeekBody'
 import { useWorkspaceFeature } from '@/components/workspace/workspace-features'
@@ -24,20 +25,26 @@ import { ATTENTION_STATUSES } from '@/lib/board/attention'
 import type { SessionStatus } from '@/lib/board/types'
 import { PEEK_STATUSES } from '@/lib/chat/pending-request-peek'
 import { ArrowRight } from '@/lib/icons'
-import type { AnnouncedNotification } from '@/lib/notifications/announcement'
+import { SYSTEM_STATUS, type AnnouncedNotification } from '@/lib/notifications/announcement'
 import { inboxCount } from '@/lib/notifications/inbox-count'
 import { openConversationFromNotification } from '@/lib/notifications/open-conversation'
 import { markInboxItemRead, markInboxItemsRead, openForemanConversation, openInboxItem, openMention } from '@/lib/notifications/open-inbox-item'
 import { openRunAlert } from '@/lib/notifications/open-run-alert'
+import { actOnSystemMessage } from '@/lib/notifications/system-destination'
+import { systemSenderOf } from '@/lib/notifications/system-message'
 import { useBoardStore } from '@/stores/board.store'
+import { selectHasEntries, useChangelogStore } from '@/stores/changelog.store'
 import { useForemanStore } from '@/stores/foreman.store'
 import { useNotificationsStore } from '@/stores/notifications.store'
+import { useSystemMessagesStore } from '@/stores/system-messages.store'
 import { useWorkspaceSettingsStore } from '@/stores/workspace-settings.store'
-import { firstNameOf, FOREMAN_AGENT_ID, needsYou, waitsOnYou } from '@rerun/contracts'
+import { firstNameOf, FOREMAN_AGENT_ID, needsYou, SYSTEM_SENDER_NAME, waitsOnYou, type SystemMessage } from '@rerun/contracts'
 
 // What « Mark notifications as read » takes: a conversation that started waiting on an answer since the menu opened stays.
 const INFORMATIVE_STATUSES: ReadonlySet<SessionStatus> = new Set([...ATTENTION_STATUSES].filter(status => !needsYou(status)))
 const markInformativeRead = (items: InboxItem[]) => markInboxItemsRead(items, INFORMATIVE_STATUSES)
+
+const systemEntryOf = (message: SystemMessage, hasNews: boolean): InboxEntry => ({ id: message.id, agentId: '', agentName: SYSTEM_SENDER_NAME, status: SYSTEM_STATUS, title: message.title, message: message.message, updatedAt: message.createdAt, system: systemSenderOf(message, hasNews) })
 
 type Peek = { entry: InboxEntry; target: InboxPeekTarget; engineRunId: string | null }
 
@@ -62,6 +69,10 @@ export function WorkspaceInbox({ trigger = 'pill' }: { trigger?: 'pill' | 'row' 
     useTabSignals(shown ? inboxCount(items) : 0)
 
     const [view, setView] = useState<View>(null)
+    // Kept in its store: a click on the message of the browser, or a link, opens it here too.
+    const message = useSystemMessagesStore(s => s.opened)
+    const openMessage = useSystemMessagesStore(s => s.open)
+    const hasNews = useChangelogStore(selectHasEntries)
     const [menuBusy, setMenuBusy] = useState(false)
     const rowPeeks = useInboxRowPeeks(items, view === 'hub')
     const [pulse, setPulse] = useState(0)
@@ -76,14 +87,15 @@ export function WorkspaceInbox({ trigger = 'pill' }: { trigger?: 'pill' | 'row' 
     }, [hydrated, reasonsLoaded, idKey])
 
     const arrivals = useNotificationsStore(s => s.arrivals)
-    const { current, dismiss, setHeld } = useInboxAnnouncer(arrivals, view !== null)
+    const { current, dismiss, setHeld } = useInboxAnnouncer(arrivals, view !== null || message !== null)
 
     const show = useCallback(
         (next: View) => {
             if (next !== null) dismiss()
+            openMessage(null)
             setView(next)
         },
-        [dismiss]
+        [dismiss, openMessage]
     )
 
     // The notification says what arrived; its row in the feed, once loaded, carries the session it belongs to.
@@ -103,17 +115,20 @@ export function WorkspaceInbox({ trigger = 'pill' }: { trigger?: 'pill' | 'row' 
     }, [announcedRequest, announcedWaits, dismiss])
 
     const entryOf = useCallback(
-        (notification: AnnouncedNotification): InboxEntry => ({
-            ...(notification.mention && { actor: { name: notification.mention.authorName, avatarUrl: feed.find(item => item.mention?.id === notification.mention?.id)?.actor?.avatarUrl ?? null } }),
-            id: notification.id,
-            agentId: notification.agentId ?? '',
-            agentName: notification.vaultEntry?.app ?? notification.runAlert?.name ?? agents.find(a => a.id === notification.agentId)?.name ?? t('unknownCoworker'),
-            status: notification.status,
-            title: notification.mention ? tMentionCopy('title', { name: firstNameOf(notification.mention.authorName) }) : (rowOf(notification)?.title ?? ''),
-            message: notification.headline,
-            updatedAt: notification.createdAt,
-        }),
-        [agents, rowOf, t, tMentionCopy, feed]
+        (notification: AnnouncedNotification): InboxEntry => {
+            if (notification.system) return systemEntryOf(notification.system, hasNews)
+            return {
+                ...(notification.mention && { actor: { name: notification.mention.authorName, avatarUrl: feed.find(item => item.mention?.id === notification.mention?.id)?.actor?.avatarUrl ?? null } }),
+                id: notification.id,
+                agentId: notification.agentId ?? '',
+                agentName: notification.vaultEntry?.app ?? notification.runAlert?.name ?? agents.find(a => a.id === notification.agentId)?.name ?? t('unknownCoworker'),
+                status: notification.status,
+                title: notification.mention ? tMentionCopy('title', { name: firstNameOf(notification.mention.authorName) }) : (rowOf(notification)?.title ?? ''),
+                message: notification.headline,
+                updatedAt: notification.createdAt,
+            }
+        },
+        [agents, rowOf, t, tMentionCopy, feed, hasNews]
     )
 
     const announcement = useMemo<InboxAnnouncement | null>(
@@ -124,6 +139,11 @@ export function WorkspaceInbox({ trigger = 'pill' }: { trigger?: 'pill' | 'row' 
         if (!current) return
         const { notification } = current
         if (current.bundled > 1) return show('hub')
+        if (notification.system) {
+            show(null)
+            dismiss()
+            return openMessage(notification.system)
+        }
         if (notification.mention) {
             show(null)
             return openMention(notification.mention)
@@ -140,12 +160,19 @@ export function WorkspaceInbox({ trigger = 'pill' }: { trigger?: 'pill' | 'row' 
             return show({ peek: { entry: entryOf(notification), target: { agentId: notification.agentId, sessionId: rowOf(notification)?.id ?? null, engineSessionId: notification.engineSessionId }, engineRunId: notification.engineRunId } })
         }
         show({ notification })
-    }, [current, show, entryOf, rowOf, vault])
+    }, [current, show, dismiss, openMessage, entryOf, rowOf, vault])
 
     const openItem = useCallback((item: InboxItem) => {
         setView(null)
         openInboxItem(item)
     }, [])
+    const act = useCallback(
+        (acted: SystemMessage) => {
+            show(null)
+            actOnSystemMessage(acted)
+        },
+        [show]
+    )
     // Read once opened: the Chief of Staff's conversation does not clear a heads-up on its own.
     const openRecap = useCallback((opened: ChiefOfStaffRecap) => {
         setView(null)
@@ -177,11 +204,28 @@ export function WorkspaceInbox({ trigger = 'pill' }: { trigger?: 'pill' | 'row' 
     const peeking = quickReplying || (view !== null && view !== 'hub' && 'peek' in view)
     // The peek card holds a widget and the thread around it: wider than the plain detail, never wider
     // than the board it sits on, which the chat column narrows on a tablet.
-    const detailClassName = peeking ? (trigger === 'row' ? 'w-[min(26rem,calc(100vw-1.5rem))]' : 'w-[min(420px,calc(100cqw-2rem))]') : trigger === 'row' ? 'w-[min(22rem,calc(100vw-1.5rem))]' : undefined
+    const listWidth = trigger === 'row' ? 'w-[min(24rem,calc(100vw-1.5rem))]' : 'w-[min(24rem,calc(100cqw-2rem))]'
+    const detailClassName = message ? listWidth : peeking ? (trigger === 'row' ? 'w-[min(26rem,calc(100vw-1.5rem))]' : 'w-[min(420px,calc(100cqw-2rem))]') : trigger === 'row' ? 'w-[min(22rem,calc(100vw-1.5rem))]' : undefined
 
     let detail: ReactNode = null
     let detailKey: string | undefined
-    if (view === 'quickReply') {
+    if (message) {
+        const sender = systemSenderOf(message, hasNews)
+        detailKey = message.id
+        detail = (
+            <SystemMessageDetail
+                entry={systemEntryOf(message, hasNews)}
+                sender={sender}
+                onAct={sender.action ? () => act(message) : undefined}
+                onDismiss={() => {
+                    show(items.length > 1 ? 'hub' : null)
+                    useSystemMessagesStore.getState().markRead([message.id])
+                }}
+                onBack={() => show('hub')}
+                onClose={() => show(null)}
+            />
+        )
+    } else if (view === 'quickReply') {
         detailKey = 'quick-reply'
         detail = <InboxQuickReply items={items} anchor={trigger === 'row' ? 'top' : 'bottom'} onBack={() => setView('hub')} onClose={() => setView(null)} onOpenConversation={openItemConversation} />
     } else if (view !== null && view !== 'hub' && 'peek' in view) {
@@ -233,40 +277,42 @@ export function WorkspaceInbox({ trigger = 'pill' }: { trigger?: 'pill' | 'row' 
 
     return (
         <InboxRowPeeksContext value={rowPeeks}>
-            <InboxSurface
-                items={items}
-                open={view === 'hub'}
-                onOpenChange={open => show(open ? 'hub' : null)}
-                pulse={pulse}
-                onOpenItem={openItem}
-                recap={recap}
-                onOpenRecap={openRecap}
-                recapBand={<ShaderBand colors={BRAND_BAND_COLORS} fade={false} />}
-                RowDecision={InboxRowDecision}
-                onOpenSettings={openSettings}
-                announcement={announcement}
-                onAnnouncementClick={openAnnouncement}
-                onAnnouncementHoldChange={setHeld}
-                // A half-written answer is not lost to a click elsewhere, nor to a portaled picker or tooltip, nor the mark-all menu and its confirmation.
-                keepOpen={peeking || menuBusy}
-                onMarkRead={markInboxItemRead}
-                headerAction={<InboxMarkAllMenu items={items} onMarkRead={markInformativeRead} onClearAll={markInboxItemsRead} onBusyChange={setMenuBusy} />}
-                detail={detail}
-                detailKey={detailKey}
-                trigger={trigger}
-                detailClassName={detailClassName}
-                footerAction={
-                    canQuickReply ? (
-                        <Button size="xs" variant="outline" onClick={() => setView('quickReply')} className="rounded-full">
-                            {t('quickReply.start')}
-                            <ArrowRight className="size-3" />
-                        </Button>
-                    ) : null
-                }
-                // Dropped from the top of the list, the card may reach over the chat, never past the window.
-                // Risen from the board's corner, never wider than the board, which the chat column narrows on a tablet.
-                {...(trigger === 'row' ? { resizable: false, listMaxHeight: 'min(28rem, calc(100dvh - 14rem))', cardClassName: 'w-[min(24rem,calc(100vw-1.5rem))]' } : { cardClassName: 'w-[min(24rem,calc(100cqw-2rem))]' })}
-            />
+            <ActOnSystemMessageContext value={act}>
+                <InboxSurface
+                    items={items}
+                    open={view === 'hub' && !message}
+                    onOpenChange={open => show(open ? 'hub' : null)}
+                    pulse={pulse}
+                    onOpenItem={openItem}
+                    recap={recap}
+                    onOpenRecap={openRecap}
+                    recapBand={<ShaderBand colors={BRAND_BAND_COLORS} fade={false} />}
+                    RowDecision={InboxRowDecision}
+                    onOpenSettings={openSettings}
+                    announcement={announcement}
+                    onAnnouncementClick={openAnnouncement}
+                    onAnnouncementHoldChange={setHeld}
+                    // A half-written answer is not lost to a click elsewhere, nor to a portaled picker or tooltip, nor the mark-all menu and its confirmation.
+                    keepOpen={peeking || menuBusy}
+                    onMarkRead={markInboxItemRead}
+                    headerAction={<InboxMarkAllMenu items={items} onMarkRead={markInformativeRead} onClearAll={markInboxItemsRead} onBusyChange={setMenuBusy} />}
+                    detail={detail}
+                    detailKey={detailKey}
+                    trigger={trigger}
+                    detailClassName={detailClassName}
+                    footerAction={
+                        canQuickReply ? (
+                            <Button size="xs" variant="outline" onClick={() => setView('quickReply')} className="rounded-full">
+                                {t('quickReply.start')}
+                                <ArrowRight className="size-3" />
+                            </Button>
+                        ) : null
+                    }
+                    // Dropped from the top of the list, the card may reach over the chat, never past the window.
+                    // Risen from the board's corner, never wider than the board, which the chat column narrows on a tablet.
+                    {...(trigger === 'row' ? { resizable: false, listMaxHeight: 'min(28rem, calc(100dvh - 14rem))', cardClassName: listWidth } : { cardClassName: listWidth })}
+                />
+            </ActOnSystemMessageContext>
         </InboxRowPeeksContext>
     )
 }

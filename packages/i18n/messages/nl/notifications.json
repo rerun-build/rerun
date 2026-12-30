@@ -32,7 +32,8 @@
                 "awaiting_ack": "Ongelezen",
                 "done": "Klaar",
                 "waiting_human": "Wacht"
-            }
+            },
+            "gotIt": "Begrepen"
         },
         "peek": {
             "close": "Sluiten",

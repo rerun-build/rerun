@@ -42,8 +42,10 @@ import { useSpaceAccessSync } from '@/hooks/useSpaceAccessSync'
 import { useSpacesRealtime } from '@/hooks/useSpacesRealtime'
 import { useUnseenRunsSync } from '@/hooks/useUnseenRunsSync'
 import { useWorkspaceAccess } from '@/hooks/useWorkspaceAccess'
-import { useMentionsSync } from '@/hooks/useMentionsSync'
+import { useWaitingRowsSync } from '@/hooks/useWaitingRowsSync'
 import { useAppBootStore } from '@/stores/app-boot.store'
+import { useMentionsStore } from '@/stores/mentions.store'
+import { useSystemMessagesStore } from '@/stores/system-messages.store'
 import { settleLifetimeMachineCheckoutAction } from '@/ee/actions/billing.actions'
 import { MACHINE_CHECKOUT_PARAM } from '@/ee/lib/billing/lifetime-addons'
 import { SaveAsTemplateDialog, useCanSaveAsTemplate } from '@/ee/components/templates/SaveAsTemplate'
@@ -162,7 +164,8 @@ export function HomeContent({ initialSpaces = [], initialWorkspaceId = null }: {
     useSessionsRealtime(hydrated)
     useNotificationsRealtime(hydrated ? workspace?.id : undefined)
     useUnseenRunsSync(hydrated ? workspace?.id : undefined, user?.id)
-    useMentionsSync(hydrated ? workspace?.id : undefined, user?.id)
+    useWaitingRowsSync(useMentionsStore, hydrated ? workspace?.id : undefined, user?.id)
+    useWaitingRowsSync(useSystemMessagesStore, hydrated ? workspace?.id : undefined, user?.id)
     useCoworkerPreviewsSync(hydrated ? workspace?.id : undefined)
 
     // The page load names no workspace, so the server prefetched the stored one. A tab pinned

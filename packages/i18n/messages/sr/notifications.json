@@ -32,7 +32,8 @@
                 "awaiting_ack": "Непрочитано",
                 "done": "Завршено",
                 "waiting_human": "Чека"
-            }
+            },
+            "gotIt": "Разумем"
         },
         "peek": {
             "close": "Затвори",

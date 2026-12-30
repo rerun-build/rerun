@@ -32,7 +32,8 @@
                 "awaiting_ack": "Chưa đọc",
                 "done": "Đã xong",
                 "waiting_human": "Đang chờ"
-            }
+            },
+            "gotIt": "Đã hiểu"
         },
         "peek": {
             "close": "Đóng",

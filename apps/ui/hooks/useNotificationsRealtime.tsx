@@ -1,12 +1,12 @@
 'use client'
 
-import { firstNameOf, FOREMAN_AGENT_ID, FOREMAN_DISPLAY_NAME } from '@rerun/contracts'
+import { firstNameOf, FOREMAN_AGENT_ID, FOREMAN_DISPLAY_NAME, SYSTEM_SENDER_NAME } from '@rerun/contracts'
 import { useTranslations } from 'next-intl'
 import { useEffect, useRef } from 'react'
 import type { NotificationKind } from '@/lib/engine/types'
 import { errorHeadline } from '@/lib/notifications/attention-details'
 import { noticeText } from '@/lib/notifications/notice-copy'
-import { ANNOUNCED_STATUS, FINISHED_STATUS } from '@/lib/notifications/announcement'
+import { ANNOUNCED_STATUS, FINISHED_STATUS, SYSTEM_STATUS } from '@/lib/notifications/announcement'
 import { useBrand } from '@/components/brand/BrandProvider'
 import { useWorkspaceFeature } from '@/components/workspace/workspace-features'
 import { appIconUrl } from '@/lib/brand/icons'
@@ -19,6 +19,7 @@ import { openMention } from '@/lib/notifications/open-inbox-item'
 import { lostVaultEntryOf } from '@/lib/vault/alert'
 import { openRunAlert } from '@/lib/notifications/open-run-alert'
 import { runAlertOf } from '@/lib/notifications/run-alerts'
+import { SYSTEM_MESSAGE_EVENT } from '@/lib/notifications/system-message'
 import { scriptRoutineSlugOf } from '@/lib/notifications/inbound'
 import { isScheduledSource } from '@/lib/notifications/prefs'
 import { deliveryFor, recipientReason } from '@/lib/notifications/routing'
@@ -26,6 +27,7 @@ import { useBoardStore } from '@/stores/board.store'
 import { useForemanStore } from '@/stores/foreman.store'
 import { useMentionsStore } from '@/stores/mentions.store'
 import { useNotificationsStore } from '@/stores/notifications.store'
+import { useSystemMessagesStore } from '@/stores/system-messages.store'
 import { useWorkspaceSettingsStore } from '@/stores/workspace-settings.store'
 import { useUnseenRunsStore } from '@/stores/unseen-runs.store'
 import { useSession } from '@/supabase/session/SessionProvider'
@@ -94,6 +96,14 @@ export function useNotificationsRealtime(workspaceId: number | undefined) {
                 }
                 if (delivery === 'sound') playNotificationSoundOnce(row.id)
                 showBrowserNotification({ title, body: message, tag: row.id, icon: iconUrlRef.current, onClick: () => openMention(mention), url: notificationUrl(row.id, window.location.origin) })
+                return
+            }
+            if (row.event === SYSTEM_MESSAGE_EVENT) {
+                // A message of the team behind the app: it waits in the inbox of the one it names, and never rings.
+                const system = useSystemMessagesStore.getState().arrive(row)
+                if (!system || !prefsRef.current.toast) return
+                useNotificationsStore.getState().announce({ id: row.id, agentId: null, status: SYSTEM_STATUS, headline: system.title, message: system.message, engineSessionId: null, engineRunId: null, createdAt: row.created_at, system })
+                showBrowserNotification({ title: SYSTEM_SENDER_NAME, body: system.title, tag: row.id, icon: iconUrlRef.current, onClick: () => useSystemMessagesStore.getState().open(system), url: notificationUrl(row.id, window.location.origin) })
                 return
             }
             const kind = row.kind as NotificationKind

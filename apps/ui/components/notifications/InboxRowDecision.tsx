@@ -4,24 +4,41 @@ import { pendingHitlLabel } from '@rerun/contracts'
 import type { RowDecisionProps } from '@rerun/ui/inbox'
 import { Button } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
-import { use, useEffect, useRef } from 'react'
+import { createContext, use, useEffect, useRef } from 'react'
 
 import { useGlanceRequest } from '@/components/coworker-glance/useGlanceRequest'
 import type { InboxItem } from '@/hooks/useInboxItems'
 import { useInboxPeek } from '@/hooks/useInboxPeek'
 import { connectSlugOf, InboxRowPeeksContext } from '@/hooks/useInboxRowPeeks'
-import { PlugIcon } from '@/lib/icons'
+import { ArrowRight, PlugIcon } from '@/lib/icons'
+import { actOnSystemMessage } from '@/lib/notifications/system-destination'
+
+/** What the button of a message does. The inbox around the row closes first, over what it opens. */
+export const ActOnSystemMessageContext = createContext(actOnSystemMessage)
 
 /**
  * The buttons of a « Needs you » row, only when there is a decision: the choices of a question, Approve
  * / Decline, the app to connect. A question answered in words, several questions or a request the chat
- * holds have none: the row opens the conversation. The request comes read with the other rows'.
+ * holds have none: the row opens the conversation. The request comes read with the other rows'. A message
+ * of the team has the button that opens what it is about.
  */
 export function InboxRowDecision({ item, onHold, onDecided, onGone, onOpen }: RowDecisionProps<InboxItem>) {
+    if (item.systemMessage) return <SystemAction item={item} />
     if (item.mention || item.sessionIds) return null
     if (item.status === 'awaiting_connector') return <ConnectButton item={item} onOpen={onOpen} />
     if (item.status === 'awaiting_question' || item.status === 'awaiting_approval') return <Answers item={item} onHold={onHold} onDecided={onDecided} onGone={onGone} />
     return null
+}
+
+function SystemAction({ item: { system, systemMessage } }: { item: InboxItem }) {
+    const act = use(ActOnSystemMessageContext)
+    if (!system?.action || !systemMessage) return null
+    return (
+        <Button size="xs" variant="outline" className="max-w-full" onClick={() => act(systemMessage)}>
+            <span className="truncate">{system.action}</span>
+            <ArrowRight className="size-3 rtl:-scale-x-100" />
+        </Button>
+    )
 }
 
 function Answers({ item, onHold, onDecided, onGone }: Omit<RowDecisionProps<InboxItem>, 'onOpen'>) {

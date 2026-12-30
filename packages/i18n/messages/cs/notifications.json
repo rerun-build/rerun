@@ -32,7 +32,8 @@
                 "awaiting_ack": "Nepřečtené",
                 "done": "Dokončeno",
                 "waiting_human": "Čeká"
-            }
+            },
+            "gotIt": "Rozumím"
         },
         "peek": {
             "close": "Zavřít",

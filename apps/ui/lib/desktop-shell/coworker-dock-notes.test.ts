@@ -16,6 +16,14 @@ describe('dockNotesOf', () => {
     })
 })
 
+describe('a message of the team', () => {
+    it('stays out of the dock, where only coworkers speak', () => {
+        const systemMessage = { id: 'sys-1', title: 'Shipped', message: 'It is there.', action: null, createdAt: '2026-12-30T10:00:00.000Z' }
+        const row: InboxItem = { ...question, id: 'system:sys-1', agentId: '', status: 'system', systemMessage }
+        expect(dockNotesOf([row, question]).map(note => note.id)).toEqual(['session-1'])
+    })
+})
+
 describe('freshNotes', () => {
     const since = Date.parse('2026-11-20T08:00:00.000Z')
     const [asks, done] = dockNotesOf([question, finished])

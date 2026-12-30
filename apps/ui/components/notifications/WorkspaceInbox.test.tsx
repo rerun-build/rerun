@@ -5,7 +5,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import type { InboxPeek } from '@/hooks/useInboxPeek'
 import type { InboxItem } from '@/hooks/useInboxItems'
+import type { ChangelogEntryView } from '@/lib/changelog/feed.server'
 import type { AnnouncedNotification } from '@/lib/notifications/announcement'
+import type { SystemMessage } from '@rerun/contracts'
 
 const state = vi.hoisted(() => ({
     items: [] as InboxItem[],
@@ -16,6 +18,10 @@ const state = vi.hoisted(() => ({
     markInboxItemRead: vi.fn(),
     markInboxItemsRead: vi.fn(),
     keepOpen: false as boolean | undefined,
+    detail: null as null | { onAct?: () => void; onDismiss: () => void; onBack: () => void; onClose: () => void },
+    listOpen: false,
+    actOnSystemMessage: vi.fn(),
+    markSystemMessagesRead: vi.fn(async () => {}),
     menu: null as null | { items: InboxItem[]; onMarkRead: (items: InboxItem[]) => void; onClearAll: (items: InboxItem[]) => void; onBusyChange: (busy: boolean) => void },
 }))
 
@@ -24,8 +30,9 @@ vi.mock('@rerun/ui/primitives', () => ({ Button: ({ children }: { children: Reac
 vi.mock('@rerun/ui/inbox', async () => {
     const { createElement: h } = await import('react')
     return {
-        InboxSurface: ({ items, onOpenItem, onMarkRead, headerAction, keepOpen, detail, announcement, onAnnouncementClick }: { items: InboxItem[]; onOpenItem: (item: InboxItem) => void; onMarkRead?: (item: InboxItem) => void; headerAction?: ReactNode; keepOpen?: boolean; detail: ReactNode; announcement: { item: { id: string } } | null; onAnnouncementClick: () => void }) => {
+        InboxSurface: ({ items, onOpenItem, onMarkRead, headerAction, keepOpen, detail, announcement, onAnnouncementClick, open }: { open: boolean; items: InboxItem[]; onOpenItem: (item: InboxItem) => void; onMarkRead?: (item: InboxItem) => void; headerAction?: ReactNode; keepOpen?: boolean; detail: ReactNode; announcement: { item: { id: string } } | null; onAnnouncementClick: () => void }) => {
             state.keepOpen = keepOpen
+            state.listOpen = open
             return h(
                 'div',
                 null,
@@ -52,7 +59,16 @@ vi.mock('@/components/notifications/InboxMarkAllMenu', () => ({
 }))
 vi.mock('@/components/notifications/InboxDetailCard', () => ({ InboxDetailCard: () => null }))
 vi.mock('@/components/notifications/InboxQuickReply', () => ({ InboxQuickReply: () => null }))
-vi.mock('@/components/notifications/InboxRowDecision', () => ({ InboxRowDecision: () => null }))
+vi.mock('@/components/notifications/InboxRowDecision', async () => ({ InboxRowDecision: () => null, ActOnSystemMessageContext: (await import('react')).createContext(() => {}) }))
+vi.mock('@/components/notifications/SystemMessageDetail', () => ({
+    SystemMessageDetail: (props: NonNullable<typeof state.detail> & { entry: { id: string } }) => {
+        state.detail = props
+        return `detail:${props.entry.id}`
+    },
+}))
+vi.mock('@/lib/notifications/system-destination', () => ({ actOnSystemMessage: state.actOnSystemMessage }))
+vi.mock('@/app/api/_actions/changelog.actions', () => ({ markChangelogSeenAction: vi.fn(async () => {}) }))
+vi.mock('@/app/api/_actions/system-messages.actions', () => ({ markSystemMessagesReadAction: state.markSystemMessagesRead }))
 vi.mock('@/components/workspace/workspace-features', () => ({ useWorkspaceFeature: () => false }))
 vi.mock('@/hooks/useInboxItems', () => ({ useInboxItems: () => ({ items: state.items, sessions: [] }) }))
 vi.mock('@/hooks/useQuickReplyPass', () => ({ hasQuickReply: () => false }))
@@ -67,13 +83,15 @@ vi.mock('@/stores/board.store', () => {
 vi.mock('@/stores/foreman.store', () => ({ useForemanStore: (select: (s: { surface: string }) => unknown) => select({ surface: 'engine' }) }))
 vi.mock('@/stores/notifications.store', () => ({ useNotificationsStore: Object.assign((select: (s: { arrivals: AnnouncedNotification[] }) => unknown) => select({ arrivals: state.arrivals }), { getState: () => ({ openNotifications: vi.fn() }) }) }))
 vi.mock('@/stores/workspace-settings.store', () => ({ useWorkspaceSettingsStore: { getState: () => ({ openVault: vi.fn() }) } }))
-vi.mock('@/app/api/_actions/session.actions', () => ({ peekPendingRequestAction: state.peekPendingRequestAction }))
+vi.mock('@/app/api/_actions/session.actions', () => ({ peekPendingRequestAction: state.peekPendingRequestAction, peekPendingRequestsAction: vi.fn(async () => ({})) }))
 vi.mock('@/app/api/_actions/foreman-conversation.actions', () => ({ peekForemanPendingRequestAction: vi.fn() }))
 vi.mock('@/app/api/_actions/skill-proposal.actions', () => ({ decideSkillProposalAction: vi.fn() }))
 vi.mock('@/lib/chat/send-session-message', () => ({ sendSessionMessage: vi.fn(), sendForemanThreadMessage: vi.fn() }))
 vi.mock('@/hooks/useAgentModel', () => ({ readAgentModel: () => ({}), readModelPick: () => ({}) }))
 
 const { WorkspaceInbox } = await import('./WorkspaceInbox')
+const { useSystemMessagesStore } = await import('@/stores/system-messages.store')
+const { useChangelogStore } = await import('@/stores/changelog.store')
 
 const question = { pending: { kind: 'question', toolCallId: 'call-1', input: { questions: [{ question: 'Which plan?' }] } }, ask: 'Which plan?', before: null, proposal: null }
 const answered = { pending: null, ask: '', before: null, proposal: null }
@@ -93,6 +111,10 @@ const mentionRow = (): InboxItem =>
         reason: 'mentioned',
         mention: { id: 'm-1', agentId: 'closer', engineSessionId: 'engine-1', message: 'Can you take this one?', createdAt: '2026-12-11T10:00:30.000Z', authorId: 'lena', authorName: 'Lena' },
     }) as InboxItem
+
+const systemMessage: SystemMessage = { id: 'sys-1', title: 'Your request shipped', message: 'You can now do it.', action: { label: "See what's new", destination: 'whats_new', url: null }, createdAt: '2026-12-30T10:00:00.000Z' }
+
+const news = { id: 'c-1', unread: false } as ChangelogEntryView
 
 let container: HTMLDivElement
 let root: Root
@@ -123,6 +145,9 @@ beforeEach(() => {
     state.card = null
     state.menu = null
     state.keepOpen = undefined
+    state.detail = null
+    useSystemMessagesStore.setState({ workspaceId: 1, userId: 'ada', messages: [], opened: null })
+    useChangelogStore.setState({ entries: [news] })
     state.peekPendingRequestAction.mockResolvedValue(question)
 })
 
@@ -251,5 +276,66 @@ describe('WorkspaceInbox', () => {
         await render()
         await render()
         expect(container.querySelector('[data-announcement="n-1"]')).not.toBeNull()
+    })
+
+    it('shows a message of the team whole, and keeps it until its reader closes it', async () => {
+        useSystemMessagesStore.setState({ messages: [systemMessage] })
+        await render()
+        await act(async () => useSystemMessagesStore.getState().open(systemMessage))
+        expect(container.textContent).toContain('detail:sys-1')
+        expect(state.markSystemMessagesRead).not.toHaveBeenCalled()
+
+        await act(async () => state.detail!.onClose())
+        expect(container.textContent).not.toContain('detail:sys-1')
+        expect(useSystemMessagesStore.getState().messages).toEqual([systemMessage])
+    })
+
+    it('goes back to the list from a message', async () => {
+        await render()
+        await act(async () => useSystemMessagesStore.getState().open(systemMessage))
+        await act(async () => state.detail!.onBack())
+        expect(state.listOpen).toBe(true)
+        expect(container.textContent).not.toContain('detail:sys-1')
+    })
+
+    it('reads a message once it is dismissed', async () => {
+        useSystemMessagesStore.setState({ messages: [systemMessage] })
+        await render()
+        await act(async () => useSystemMessagesStore.getState().open(systemMessage))
+        await act(async () => state.detail!.onDismiss())
+        expect(state.markSystemMessagesRead).toHaveBeenCalledWith(['sys-1'])
+        expect(useSystemMessagesStore.getState().messages).toEqual([])
+    })
+
+    it('closes the card as the button of a message opens its screen', async () => {
+        await render()
+        await act(async () => useSystemMessagesStore.getState().open(systemMessage))
+        await act(async () => state.detail!.onAct!())
+        expect(state.actOnSystemMessage).toHaveBeenCalledWith(systemMessage)
+        expect(container.textContent).not.toContain('detail:sys-1')
+    })
+
+    it('has no button on a message whose screen it does not know', async () => {
+        await render()
+        await act(async () => useSystemMessagesStore.getState().open({ ...systemMessage, action: { label: 'Open', destination: 'moon', url: null } }))
+        expect(state.detail!.onAct).toBeUndefined()
+    })
+
+    it('offers What’s new only once there are announcements to read', async () => {
+        useChangelogStore.setState({ entries: [] })
+        await render()
+        await act(async () => useSystemMessagesStore.getState().open(systemMessage))
+        expect(state.detail!.onAct).toBeUndefined()
+
+        await act(async () => useChangelogStore.setState({ entries: [news] }))
+        expect(state.detail!.onAct).toBeDefined()
+    })
+
+    it('opens an announced message rather than a conversation', async () => {
+        await render()
+        state.arrivals = [{ id: 'sys-1', agentId: null, status: 'system', headline: systemMessage.title, message: systemMessage.message, engineSessionId: null, engineRunId: null, createdAt: systemMessage.createdAt, system: systemMessage }]
+        await render()
+        await act(async () => container.querySelector<HTMLButtonElement>('[data-announcement="sys-1"]')!.click())
+        expect(container.textContent).toContain('detail:sys-1')
     })
 })

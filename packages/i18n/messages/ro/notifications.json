@@ -32,7 +32,8 @@
                 "awaiting_ack": "Necitit",
                 "done": "Finalizat",
                 "waiting_human": "În așteptare"
-            }
+            },
+            "gotIt": "Am înțeles"
         },
         "peek": {
             "close": "Închideți",

@@ -32,7 +32,8 @@
                 "awaiting_ack": "未読",
                 "done": "完了",
                 "waiting_human": "待機中"
-            }
+            },
+            "gotIt": "OK"
         },
         "peek": {
             "close": "閉じる",

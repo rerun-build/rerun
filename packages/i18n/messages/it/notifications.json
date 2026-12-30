@@ -32,7 +32,8 @@
                 "awaiting_ack": "Da leggere",
                 "done": "Completata",
                 "waiting_human": "In attesa"
-            }
+            },
+            "gotIt": "Ho capito"
         },
         "peek": {
             "close": "Chiudi",

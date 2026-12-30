@@ -32,7 +32,8 @@
                 "awaiting_ack": "읽지 않음",
                 "done": "완료",
                 "waiting_human": "대기 중"
-            }
+            },
+            "gotIt": "확인"
         },
         "peek": {
             "close": "닫기",

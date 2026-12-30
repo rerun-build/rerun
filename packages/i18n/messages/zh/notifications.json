@@ -32,7 +32,8 @@
                 "awaiting_ack": "未读",
                 "done": "已完成",
                 "waiting_human": "等待中"
-            }
+            },
+            "gotIt": "知道了"
         },
         "peek": {
             "close": "关闭",

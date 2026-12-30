@@ -32,7 +32,8 @@
                 "awaiting_ack": "Okunmamış",
                 "done": "Tamamlandı",
                 "waiting_human": "Bekliyor"
-            }
+            },
+            "gotIt": "Anladım"
         },
         "peek": {
             "close": "Kapat",

@@ -7,11 +7,14 @@ import { scriptRoutineSlugOf } from '@/lib/notifications/inbound'
 import { openConversationFromNotification } from '@/lib/notifications/open-conversation'
 import { openRunAlert } from '@/lib/notifications/open-run-alert'
 import { runAlertOf } from '@/lib/notifications/run-alerts'
+import { SYSTEM_MESSAGE_EVENT, systemMessageOf } from '@/lib/notifications/system-message'
 import { lostVaultEntryOf } from '@/lib/vault/alert'
 import { useBoardStore } from '@/stores/board.store'
+import { useSystemMessagesStore } from '@/stores/system-messages.store'
 import { useWorkspaceSettingsStore } from '@/stores/workspace-settings.store'
 import { MESSAGE_LINK_PARAM, SESSION_LINK_PARAM } from '@rerun/contracts'
 import { createClient } from '@/supabase/client'
+import { useSession } from '@/supabase/session/SessionProvider'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { useSearchParams } from 'next/navigation'
 import { useEffect, useRef } from 'react'
@@ -21,6 +24,7 @@ import { useEffect, useRef } from 'react'
 export function useAgentLinks(hydrated: boolean) {
     const searchParams = useSearchParams()
     const features = useWorkspaceFeatures()
+    const userId = useSession().user?.id
 
     // A lifecycle email points at the coworker it is about.
     const agentLinkOpened = useRef(false)
@@ -43,17 +47,18 @@ export function useAgentLinks(hydrated: boolean) {
     const notificationLinkOpened = useRef(false)
     useEffect(() => {
         const notificationId = searchParams.get('notification')
-        if (!notificationId || notificationLinkOpened.current || !hydrated) return
+        if (!notificationId || notificationLinkOpened.current || !hydrated || !userId) return
         notificationLinkOpened.current = true
         const vault = features.vault
         clearSearchParams('notification')
-        void selectMaybeSingle(createClient(), 'notifications', ['event', 'agent_id', 'engine_agent_id', 'engine_session_id', 'engine_run_id', 'metadata'] as const, { id: notificationId }).then(({ data }) => {
+        void selectMaybeSingle(createClient(), 'notifications', ['id', 'event', 'agent_id', 'engine_agent_id', 'engine_session_id', 'engine_run_id', 'message', 'metadata', 'recipients', 'created_at'] as const, { id: notificationId }).then(({ data }) => {
             if (!data) return
+            if (data.event === SYSTEM_MESSAGE_EVENT) return useSystemMessagesStore.getState().open(systemMessageOf(data, userId))
             const lostEntry = lostVaultEntryOf(data)
             if (lostEntry) return vault ? useWorkspaceSettingsStore.getState().openVault(lostEntry.itemId) : undefined
             const runAlert = runAlertOf(data)
             if (runAlert) return openRunAlert(runAlert)
             void openConversationFromNotification({ agentId: data.agent_id, engineAgentId: data.engine_agent_id, engineSessionId: data.engine_session_id, engineRunId: data.engine_run_id, scriptSlug: scriptRoutineSlugOf(data.metadata) })
         })
-    }, [searchParams, hydrated, features.vault])
+    }, [searchParams, hydrated, features.vault, userId])
 }

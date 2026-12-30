@@ -32,7 +32,8 @@
                 "awaiting_ack": "לא נקרא",
                 "done": "הסתיים",
                 "waiting_human": "ממתין"
-            }
+            },
+            "gotIt": "הבנתי"
         },
         "peek": {
             "close": "סגירה",

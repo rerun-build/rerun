@@ -3,9 +3,10 @@ import { COWORKER_DOCK_MAX_NOTES, type CoworkerDockNote } from '@rerun/contracts
 import type { InboxItem } from '@/hooks/useInboxItems'
 
 // The inbox of the app as the dock shows it, in the same order. A `done` note stands for the last run
-// it folds: that conversation is the one a reply from the dock goes to.
+// it folds: that conversation is the one a reply from the dock goes to. The dock speaks for coworkers: a
+// message of the team behind the app stays in the inbox.
 export function dockNotesOf(items: readonly InboxItem[]): CoworkerDockNote[] {
-    return items.slice(0, COWORKER_DOCK_MAX_NOTES).map(item => ({
+    return items.filter(item => !item.systemMessage).slice(0, COWORKER_DOCK_MAX_NOTES).map(item => ({
         id: item.id,
         agentId: item.agentId,
         status: item.status,

@@ -63,7 +63,8 @@
                 "awaiting_ack": "Unread",
                 "done": "Finished",
                 "waiting_human": "Waiting"
-            }
+            },
+            "gotIt": "Got it"
         },
         "peek": {
             "close": "Close",

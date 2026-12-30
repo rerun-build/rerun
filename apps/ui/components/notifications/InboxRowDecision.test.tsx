@@ -20,11 +20,12 @@ vi.mock('@/components/coworker-glance/useGlanceRequest', () => ({
         return { prompt: null, reading: false, request: state.request }
     },
 }))
+vi.mock('@/lib/notifications/system-destination', () => ({ actOnSystemMessage: vi.fn() }))
 vi.mock('@/hooks/useInboxPeek', () => ({ useInboxPeek: () => ({ peek: state.peek }) }))
 vi.mock('@/app/api/_actions/services.actions', () => ({ getCatalogServicesBySlugsAction: vi.fn() }))
 vi.mock('@/app/api/_actions/session.actions', () => ({ peekPendingRequestsAction: vi.fn() }))
 
-const { InboxRowDecision } = await import('./InboxRowDecision')
+const { ActOnSystemMessageContext, InboxRowDecision } = await import('./InboxRowDecision')
 const { InboxRowPeeksContext } = await import('@/hooks/useInboxRowPeeks')
 
 const item = (status: string): InboxItem => ({ id: 'session-1', agentId: 'scout', agentName: 'Scout', engineSessionId: 'engine-1', status, title: 'Leads', message: null, updatedAt: null, reason: 'mine' }) as InboxItem
@@ -108,6 +109,18 @@ describe('the buttons of a Needs you row', () => {
 
     it('has no button for an error', async () => {
         await render('error')
+        expect(container.querySelector('button')).toBeNull()
+    })
+
+    it('carries the button of a message of the team, and nothing when it opens no screen', async () => {
+        const onAct = vi.fn()
+        const systemMessage = { id: 'sys-1', title: 'Shipped', message: 'It is there.', action: null, createdAt: '2026-12-30T10:00:00.000Z' }
+        const show = (action?: string) =>
+            act(async () => root.render(createElement(ActOnSystemMessageContext, { value: onAct }, createElement(InboxRowDecision, { item: { ...item('system'), systemMessage, system: { name: 'Rerun', action } }, onHold, onDecided, onGone, onOpen }))))
+        await show("See what's new")
+        await act(async () => button("See what's new")!.click())
+        expect(onAct).toHaveBeenCalledWith(systemMessage)
+        await show()
         expect(container.querySelector('button')).toBeNull()
     })
 })

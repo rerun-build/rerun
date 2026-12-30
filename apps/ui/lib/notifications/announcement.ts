@@ -1,3 +1,5 @@
+import type { SystemMessage } from '@rerun/contracts'
+
 import type { NotificationKind } from '@/lib/engine/types'
 import type { RunAlertFiring } from '@/lib/notifications/run-alerts'
 import type { LostVaultEntry } from '@/lib/vault/alert'
@@ -31,11 +33,17 @@ export type AnnouncedNotification = {
     vaultEntry?: LostVaultEntry
     /** An alert the member set: named after its coworker or its kind, it opens what it is about. */
     runAlert?: RunAlertFiring & { name: string }
+    /** A message of the team behind the app: no coworker's, it opens whole in the inbox. */
+    system?: SystemMessage
 }
 
 export const FINISHED_STATUS = 'done'
 
-export const isLoud = (status: string) => status !== 'awaiting_ack' && status !== FINISHED_STATUS
+export const SYSTEM_STATUS = 'system' as const
+
+const QUIET_STATUSES: ReadonlySet<string> = new Set(['awaiting_ack', FINISHED_STATUS, SYSTEM_STATUS])
+
+export const isLoud = (status: string) => !QUIET_STATUSES.has(status)
 
 export const LOUD_DWELL_MS = 4500
 export const SOFT_DWELL_MS = 3000

@@ -32,7 +32,8 @@
                 "awaiting_ack": "Nieprzeczytane",
                 "done": "Zakończono",
                 "waiting_human": "Czeka"
-            }
+            },
+            "gotIt": "Rozumiem"
         },
         "peek": {
             "close": "Zamknij",
