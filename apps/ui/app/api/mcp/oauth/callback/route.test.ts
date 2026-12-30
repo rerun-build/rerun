@@ -2,6 +2,7 @@ import { findWorkspaceEngine, getWorkspaceConnection } from '@/app/api/_services
 import { putMcpToken, supportsVault } from '@/lib/engine/client'
 import { getVaultItem, getVaultOAuthClient, listVaultItems, patchVaultItem, putVaultToken } from '@/lib/engine/vault-client'
 import { type OAuthContext, encodeContext, exchangeCode } from '@/lib/mcp-oauth'
+import { appReturnBase } from '@/lib/oauth/app-return'
 import { mintCallbackGrant } from '@/lib/oauth/mobile-ticket'
 import { parkSignIn } from '@/lib/oauth/pending-grant'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
@@ -10,6 +11,7 @@ import { fakeSupabase } from '@/test/supabase-fake'
 import { withServiceRole } from '@/test/service-role'
 import { refused } from '@/test/sign-in-page'
 import { agentAccessDb } from '@/test/agent-access-db'
+import type { DesktopShellChannel } from '@rerun/contracts'
 import { cookies } from 'next/headers'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { GET } from './route'
@@ -46,7 +48,7 @@ let memberOfAgentWorkspace = true
 let role: 'admin' | 'member' = 'admin'
 let jar: Record<string, string> = {}
 
-const GRANT = (patch: { agentId?: string } = {}) => mintCallbackGrant({ agentId: CONTEXT.agentId, workspaceId: SESSION_WORKSPACE, userId: 'user-1', jti: 'row-1', ...patch })
+const GRANT = (patch: { agentId?: string; desktop?: DesktopShellChannel } = {}) => mintCallbackGrant({ agentId: CONTEXT.agentId, workspaceId: SESSION_WORKSPACE, userId: 'user-1', jti: 'row-1', ...patch })
 
 function callback(params: Record<string, string>) {
     return GET(new Request(`https://rerun.test/api/mcp/oauth/callback?${new URLSearchParams(params)}`))
@@ -238,6 +240,19 @@ describe('GET /api/mcp/oauth/callback', () => {
         expect(exchangeCode).not.toHaveBeenCalled()
         expect(putMcpToken).not.toHaveBeenCalled()
         expect(deletesStateCookie(res)).toBe(true)
+    })
+
+    it('ends in the app, on the desktop too, when the provider refused the sign-in', async () => {
+        withContext({ ...CONTEXT, mobileGrant: GRANT() })
+        const phone = await callback({ error: 'access_denied', state: STATE })
+        expect(phone.status).toBe(302)
+        expect(phone.headers.get('location')).toBe('rerun://oauth/callback?status=error&message=access_denied')
+        expect(deletesStateCookie(phone)).toBe(true)
+
+        withContext({ ...CONTEXT, mobileGrant: GRANT({ desktop: 'stable' }) })
+        const computer = await callback({ error: 'access_denied', state: STATE })
+        expect(computer.headers.get('location')).toBe(`${appReturnBase('stable')}?status=error&message=access_denied`)
+        expect(exchangeCode).not.toHaveBeenCalled()
     })
 
     it('refuses a mobile grant signed for a different agent', async () => {

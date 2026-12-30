@@ -197,3 +197,6 @@ export type CustomMcpServer = {
 export type CustomMcpLiveStatus = 'connected' | 'needs_auth' | 'error' | 'unknown'
 
 export type CustomMcpStatus = { name: string; status: CustomMcpLiveStatus; toolCount: number; error?: string }
+
+// The server a sign-in card names; `vaultItemId` when it is an entry of the workspace's Vault.
+export type McpSignInServer = { server: CustomMcpServer; status: CustomMcpLiveStatus; toolCount?: number; vaultItemId?: string }

@@ -11,12 +11,11 @@ import { COMPOSIO_COOKIE_PATH, COMPOSIO_COOKIE_PREFIX, type ComposioOAuthContext
 import { failedSignIn, oauthPopupResponse } from '@/lib/oauth/popup-result'
 import { refusal, refusalOf, type ActionRefusal } from '@/lib/i18n/action-error'
 import { appReturnUrl } from '@/lib/oauth/app-return'
-import { callbackGrant, type CallbackGrant, type SignInClaim } from '@/lib/oauth/mobile-ticket'
+import { callbackGrant, signInApp, type CallbackGrant, type SignInClaim } from '@/lib/oauth/mobile-ticket'
 import { holdsParkedSignIn, parkSignIn } from '@/lib/oauth/pending-grant'
 import { requireAgentWorkspaceId, workspaceActor } from '@/app/api/_auth/access'
 import { cookies } from 'next/headers'
 import { NextResponse } from 'next/server'
-import type { DesktopShellChannel } from '@rerun/contracts'
 
 type CallbackResult = { ok: true; accountLabel?: string; claim?: SignInClaim } | ({ ok: false } & ActionRefusal)
 
@@ -35,6 +34,14 @@ async function htmlResult(result: CallbackResult, key?: string): Promise<NextRes
     return oauthPopupResponse({ channel: 'composio-oauth', message: { type: 'composio-oauth-error', ...target, ...failure }, outcome: await failedSignIn(failure) })
 }
 
+function readableContext(raw: string): ComposioOAuthContext | undefined {
+    try {
+        return decodeComposioContext(raw)
+    } catch {
+        return undefined
+    }
+}
+
 // Composio redirect target after the user completes the hosted sign-in. The query params are
 // NOT trusted for authorization: the account id comes from the /start cookie, and the server
 // re-fetches it from Composio to prove it belongs to the expected user_id + auth config and
@@ -47,14 +54,12 @@ export async function GET(req: Request) {
     const cookieName = COMPOSIO_COOKIE_PREFIX + state
     const raw = (await cookies()).get(cookieName)?.value
 
-    // Only known once the context is decoded, and `finish` is what every exit path goes through.
-    let mobile = false
-    // The desktop app's channel, when it started the sign-in: where the browser goes back to.
-    let desktop: DesktopShellChannel | undefined
-    let key: string | undefined
+    const ctx = raw ? readableContext(raw) : undefined
+    const key = ctx?.key
+    const app = ctx && signInApp(ctx)
 
     const finish = async (result: CallbackResult): Promise<NextResponse> => {
-        const res = mobile ? new NextResponse(null, { status: 302, headers: { Location: appReturnUrl(result, desktop) } }) : await htmlResult(result, key)
+        const res = app ? new NextResponse(null, { status: 302, headers: { Location: appReturnUrl(result, app.desktop) } }) : await htmlResult(result, key)
         res.cookies.delete({ name: cookieName, path: COMPOSIO_COOKIE_PATH })
         return res
     }
@@ -66,15 +71,7 @@ export async function GET(req: Request) {
         return finish({ ok: false, ...refusal('oauthSessionExpired') })
     }
 
-    // Decoded before the status check below so a refused sign-in also lands back in the app.
-    let ctx: ComposioOAuthContext
-    try {
-        ctx = decodeComposioContext(raw)
-        key = ctx.key
-    } catch {
-        return finish({ ok: false, ...refusal('oauthSessionExpired') })
-    }
-    mobile = ctx.mobileGrant !== undefined
+    if (!ctx) return finish({ ok: false, ...refusal('oauthSessionExpired') })
 
     const status = url.searchParams.get('status')
     if (status && status !== 'success') {
@@ -86,7 +83,6 @@ export async function GET(req: Request) {
     let grant: CallbackGrant | undefined
     try {
         grant = callbackGrant(ctx)
-        desktop = grant?.desktop
         if (ctx.vault) {
             // From the desktop app, the sign-in ends in the system browser, which has no session: the
             // checked account waits under the grant for the app to claim it with its own.

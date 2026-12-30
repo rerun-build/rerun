@@ -5,7 +5,7 @@ import { failedSignIn, oauthPopupResponse } from '@/lib/oauth/popup-result'
 import { OAUTH_COOKIE_PATH, OAUTH_COOKIE_PREFIX, type ExchangedToken, type OAuthContext, decodeContext, engineClientSecret, exchangeCode, oauthResource } from '@/lib/mcp-oauth'
 import type { McpTokenBundle } from '@/lib/engine/client'
 import { appReturnUrl } from '@/lib/oauth/app-return'
-import { callbackGrant, type SignInClaim } from '@/lib/oauth/mobile-ticket'
+import { callbackGrant, signInApp, type SignInClaim } from '@/lib/oauth/mobile-ticket'
 import { returnToHost, type HostReturn } from '@/lib/oauth/host-sign-in'
 import { parkForHost, parkSignIn } from '@/lib/oauth/pending-grant'
 import { requireAgentWorkspaceId, requireLightSessionActor, workspaceActor } from '@/app/api/_auth/access'
@@ -14,7 +14,6 @@ import { getVaultItem, getVaultOAuthClient, patchVaultItem, putVaultToken } from
 import { AppError, refusal, refusalOf, type ActionRefusal } from '@/lib/i18n/action-error'
 import { cookies } from 'next/headers'
 import { NextResponse } from 'next/server'
-import type { DesktopShellChannel } from '@rerun/contracts'
 
 type CallbackResult = { ok: true; claim?: SignInClaim } | ({ ok: false } & ActionRefusal)
 
@@ -81,9 +80,9 @@ async function forgetRefusedScopes(target: { itemId: string; workspaceId: number
     }
 }
 
-function hostReturnOf(raw: string): HostReturn | undefined {
+function readableContext(raw: string): OAuthContext | undefined {
     try {
-        return decodeContext(raw).host
+        return decodeContext(raw)
     } catch {
         return undefined
     }
@@ -99,19 +98,16 @@ export async function GET(req: Request) {
     const state = url.searchParams.get('state')
     const providerError = url.searchParams.get('error')
 
-    // Only known once the context is decoded, and `finish` is what every exit path goes through.
-    let mobile = false
-    // The desktop app's channel, when it started the sign-in: where the browser goes back to.
-    let desktop: DesktopShellChannel | undefined
-    let serverName: string | undefined
     const raw = state ? (await cookies()).get(OAUTH_COOKIE_PREFIX + state)?.value : undefined
-    const host = raw ? hostReturnOf(raw) : undefined
+    const started = raw ? readableContext(raw) : undefined
+    const { host, serverName } = started ?? {}
+    const app = started && signInApp(started)
 
     const finish = async (result: CallbackResult): Promise<NextResponse> => {
         const res = host
             ? await returnToHost(host, result.ok ? { ok: true, claim: result.claim ?? '' } : result).catch(() => htmlResult({ ok: false, ...refusal('oauthSessionExpired') }, serverName))
-            : mobile
-              ? new NextResponse(null, { status: 302, headers: { Location: appReturnUrl(result, desktop) } })
+            : app
+              ? new NextResponse(null, { status: 302, headers: { Location: appReturnUrl(result, app.desktop) } })
               : await htmlResult(result, serverName)
         if (state) res.cookies.delete({ name: OAUTH_COOKIE_PREFIX + state, path: OAUTH_COOKIE_PATH })
         return res
@@ -128,8 +124,6 @@ export async function GET(req: Request) {
 
     try {
         const ctx = decodeContext(raw)
-        mobile = ctx.mobileGrant !== undefined
-        serverName = ctx.serverName
         if (host) {
             const token = tokenBundle(ctx, await exchange(ctx, code))
             return finish({ ok: true, claim: await parkForHost(host, { kind: 'mcp', serverName: ctx.serverName, mcpUrl: ctx.mcpUrl, token }) })
@@ -139,7 +133,6 @@ export async function GET(req: Request) {
             // token waits under the grant for the app to claim it with its own.
             const vaultGrant = callbackGrant(ctx)
             if (vaultGrant) {
-                desktop = vaultGrant.desktop
                 return finish({ ok: true, claim: await parkSignIn(vaultGrant, { kind: 'mcp', serverName: ctx.serverName, mcpUrl: ctx.mcpUrl, token: tokenBundle(ctx, await exchange(ctx, code)) }) })
             }
             // The member who started it, still allowed to add to this workspace's Vault.
@@ -152,7 +145,6 @@ export async function GET(req: Request) {
             return finish({ ok: true })
         }
         const grant = callbackGrant(ctx)
-        desktop = grant?.desktop
         const workspaceId = grant?.workspaceId ?? (await requireAgentWorkspaceId(ctx.agentId, 'apps.connect', ctx.workspaceId))
         // The session passed `manage` on the coworker's Box just above, or the grant was minted for someone who did.
         const actor = workspaceActor(workspaceId)

@@ -1,6 +1,6 @@
 'use client'
 
-import { readSpendQuote, type ComputerAccessRequest } from '@rerun/contracts'
+import { FOREMAN_AGENT_ID, readSpendQuote, type ComputerAccessRequest } from '@rerun/contracts'
 import { Badge, GlassStatus, PANEL_CARD, type BadgeTone } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
 import { Children, useEffect, useState, type ComponentType, type ReactNode } from 'react'
@@ -16,6 +16,7 @@ import { SpendReceipt } from '@/components/chat/spend/SpendReceipt'
 import { Icon } from '@/components/ui/icon'
 import { useCatalogServices } from '@/hooks/useCatalogServices'
 import { useConnectorServices } from '@/hooks/useConnectorServices'
+import { useVaultSignIn } from '@/hooks/useVaultSignIn'
 import { pendingApprovals, pendingComputerAccess, pendingQuestions, pendingSecrets, pendingSecretVault, pendingServices, type HitlReply, type QuestionAnswer, type ServiceSetupEntry, type ServiceSetupOutcome } from '@/lib/chat-hitl'
 import { humanizeToolSegment } from '@/lib/chat/connector-tools'
 import { hitlCallInput, type HitlCallPart, type ScreenSessionState } from '@/lib/chat/hitl-receipts'
@@ -329,9 +330,13 @@ function ApprovalsReceipt({ decisions, details }: { decisions: Extract<HitlReply
     )
 }
 
-function McpSignInReceipt({ agentId, name }: { agentId?: string; name: string }) {
+// The Chief of Staff's chat names no coworker (FloatingMessage): its receipts are the ones without an `agentId`.
+function McpSignInReceipt({ agentId = FOREMAN_AGENT_ID, name }: { agentId?: string; name: string }) {
     const t = useTranslations('chat.receipt')
-    const server = useConnectorServices(agentId).custom.find(s => s.name === name)
+    const connectors = useConnectorServices(agentId)
+    const own = connectors.custom.find(s => s.name === name)
+    const vault = useVaultSignIn(connectors.loaded && !own ? agentId : undefined, name, { probe: false })
+    const server = own ?? vault.entry?.server
     return (
         <ReceiptCard icon={PlugIcon} title={t('mcp.title')}>
             <div className="flex items-center gap-3 px-3 py-2.5">

@@ -35,6 +35,10 @@ async function lookOf(server: EngineMcpServer, catalog: Map<string, CatalogLook>
     return { icon: domain ? await verifiedFaviconUrl(domain) : null }
 }
 
+export async function mcpServerLook(server: EngineMcpServer): Promise<{ displayName?: string; icon: string | null }> {
+    return lookOf(server, await catalogLooks([server]))
+}
+
 export async function customMcpServersOf(conn: EngineConnection, engineAgentId: string, reg: ServiceRegistry): Promise<CustomMcpServer[]> {
     const detail = await getAgent(conn, engineAgentId)
     const servers = unclaimedMcpServers(detail.config.mcpServers ?? [], reg)

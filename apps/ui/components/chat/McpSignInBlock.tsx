@@ -3,7 +3,9 @@
 import { BorderBeam } from '@rerun/ui'
 import { useTranslations } from 'next-intl'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { toast } from 'sonner'
 
+import { markVaultEntryAuthorizedAction } from '@/app/api/_actions/vault.actions'
 import { McpOAuthAuthorize } from '@/components/agent/McpOAuthAuthorize'
 import { CustomMcpStatusBadge } from '@/components/services/CustomMcpStatusBadge'
 import { openPendingSignInPopup } from '@/components/services/sign-in-popup'
@@ -11,7 +13,9 @@ import { Button } from '@/components/ui/button'
 import { Icon } from '@/components/ui/icon'
 import { Separator } from '@/components/ui/separator'
 import { invalidateConnectorServices, useConnectorServices } from '@/hooks/useConnectorServices'
+import { useErrorText } from '@/hooks/useErrorText'
 import { refreshMcpServerStatuses, useMcpServerStatuses } from '@/hooks/useMcpServerStatuses'
+import { useVaultSignIn } from '@/hooks/useVaultSignIn'
 import { humanizeToolSegment } from '@/lib/chat/connector-tools'
 import { serializeMcpSignInResult, type McpSignInRequest } from '@/lib/chat-hitl'
 import { serviceIconProps } from '@/lib/services/icons'
@@ -26,12 +30,14 @@ type McpSignInBlockProps = McpSignInRequest & {
     inline?: boolean
 }
 
-// The sign-in an agent asks for after registering a server that answered 401: the user connects
-// here and the agent picks up on its own, the way a suggested app does.
+// The sign-in an agent asks for, for a server it registered that answered 401 or one the workspace keeps in
+// its Vault: the user connects here and the agent picks up on its own, the way a suggested app does.
 export function McpSignInBlock({ agentId, name, reason, onDone, onSkip, inline }: McpSignInBlockProps) {
     const t = useTranslations('chat')
+    const errorText = useErrorText()
     const connectors = useConnectorServices(agentId)
-    const { statuses, loading } = useMcpServerStatuses(agentId)
+    const { statuses, loading: probing } = useMcpServerStatuses(agentId)
+    const vault = useVaultSignIn(agentId, name)
     const [signIn, setSignIn] = useState<{ popup: Window | null } | null>(null)
     const [submitted, setSubmitted] = useState(false)
     // An OAuth result can be delivered twice within one render, so the latch answering the agent is a ref.
@@ -40,8 +46,11 @@ export function McpSignInBlock({ agentId, name, reason, onDone, onSkip, inline }
     const opened = useRef(false)
     const probedOnOpen = useRef(false)
 
-    const server = connectors.custom.find(s => s.name === name)
-    const status = statuses.get(name)
+    const vaultItemId = vault.entry?.vaultItemId
+    const server = vault.entry?.server ?? connectors.custom.find(s => s.name === name)
+    const status = vault.entry ? { name, status: vault.entry.status, toolCount: vault.entry.toolCount ?? 0 } : statuses.get(name)
+    const known = !!server && !!status
+    const loading = !vault.loaded || (!vault.entry && probing)
     const connected = !loading && status?.status === 'connected'
 
     // The statuses are probed once per page: a read made before a token expired still says connected,
@@ -50,18 +59,18 @@ export function McpSignInBlock({ agentId, name, reason, onDone, onSkip, inline }
     useLayoutEffect(() => {
         if (opened.current) return
         opened.current = true
-        if (loading) return
+        if (probing) return
         probedOnOpen.current = true
         refreshMcpServerStatuses(agentId)
-    }, [agentId, loading])
+    }, [agentId, probing])
 
     // The agent registered the server moments ago, so both stores can predate it.
     useEffect(() => {
-        if (refetched.current || !connectors.loaded || loading || (server && status)) return
+        if (refetched.current || !connectors.loaded || loading || known) return
         refetched.current = true
         invalidateConnectorServices(agentId)
         if (!probedOnOpen.current) refreshMcpServerStatuses(agentId)
-    }, [agentId, connectors.loaded, loading, server, status])
+    }, [agentId, connectors.loaded, loading, known])
 
     const answer = (send: () => void) => {
         if (submittedRef.current) return
@@ -74,6 +83,18 @@ export function McpSignInBlock({ agentId, name, reason, onDone, onSkip, inline }
     const service = { name: displayName, icon: server?.icon ?? null }
     const subtitle = reason ?? (server?.host ? t('mcpServer.customWithHost', { host: server.host }) : t('mcpServer.custom'))
     const startSignIn = () => setSignIn({ popup: openPendingSignInPopup(service) })
+
+    const finishSignIn = async () => {
+        if (vaultItemId) {
+            const marked = await markVaultEntryAuthorizedAction(vaultItemId)
+            if (!marked.ok) {
+                setSignIn(null)
+                toast.error(errorText(marked))
+                return
+            }
+        } else refreshMcpServerStatuses(agentId)
+        answer(() => onDone(serializeMcpSignInResult(name)))
+    }
 
     return (
         <div className={cn('relative space-y-3 overflow-hidden rounded-lg border border-border bg-muted/30 p-3', !inline && 'mb-2')}>
@@ -110,7 +131,9 @@ export function McpSignInBlock({ agentId, name, reason, onDone, onSkip, inline }
                     </div>
                 )}
                 {signIn && (
-                    <Button size="sm" variant="ghost" disabled={submitted} onClick={() => {
+                    <Button size="sm" variant="ghost" disabled={submitted} onClick={event => {
+                            // Cancel takes the place of Connect: the second half of a double click there is not a change of mind.
+                            if (event.detail > 1) return
                             signIn.popup?.close()
                             setSignIn(null)
                         }}
@@ -125,15 +148,13 @@ export function McpSignInBlock({ agentId, name, reason, onDone, onSkip, inline }
                     <McpOAuthAuthorize
                         url={server.signInUrl}
                         agentId={agentId}
+                        vaultItemId={vaultItemId}
                         serverName={name}
                         service={service}
                         autoStart
                         pendingPopup={signIn.popup}
                         askCoworker={{ app: displayName, send: prompt => answer(() => onDone(prompt)) }}
-                        onAuthorized={() => {
-                            refreshMcpServerStatuses(agentId)
-                            answer(() => onDone(serializeMcpSignInResult(name)))
-                        }}
+                        onAuthorized={finishSignIn}
                     />
                 </>
             )}

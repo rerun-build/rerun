@@ -6,6 +6,7 @@ import { ComposioApiError, type ComposioConnectedAccount, deleteConnectedAccount
 import { getVaultItem } from '@/lib/engine/vault-client'
 import { readRegistry } from '@/lib/services/registry'
 import { type ComposioOAuthContext, type ComposioReturn, composioCallbackUrl, encodeComposioContext } from '@/lib/composio/oauth'
+import { appReturnBase } from '@/lib/oauth/app-return'
 import { mintCallbackGrant } from '@/lib/oauth/mobile-ticket'
 import { holdsParkedSignIn, parkSignIn } from '@/lib/oauth/pending-grant'
 import { serviceManifestSchema } from '@/lib/services/manifest'
@@ -246,6 +247,15 @@ describe('GET /api/oauth/composio/callback', () => {
         expect(getConnectedAccount).not.toHaveBeenCalled()
         expect(markComposioAuthorized).not.toHaveBeenCalled()
         expect(deletesStateCookie(res)).toBe(true)
+    })
+
+    it('goes back to the app that asked, on the desktop too, when the sign-in was refused', async () => {
+        vi.spyOn(console, 'warn').mockImplementation(() => {})
+        withContext({ ...CONTEXT, mobileGrant: mintCallbackGrant({ agentId: CONTEXT.agentId, workspaceId: 7, userId: 'user-1', jti: 'row-1', desktop: 'stable' }) })
+
+        const res = await callback({ state: STATE, status: 'failed', error: 'user_cancelled' })
+
+        expect(res.headers.get('location')).toBe(`${appReturnBase('stable')}?status=error&message=user_cancelled`)
     })
 
     it('renders a hostile status as text', async () => {

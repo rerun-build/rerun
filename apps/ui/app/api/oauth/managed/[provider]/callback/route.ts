@@ -3,19 +3,18 @@ import { appConnectNeed } from '@/app/api/_auth/permissions'
 import { markManagedAuthorized } from '@/app/api/_services/services.service'
 import { connectVaultManaged, vaultSignInContext } from '@/app/api/_services/vault-sign-in.service'
 import { putConnectorToken } from '@/lib/vault/tokens'
-import { MANAGED_COOKIE_PATH, MANAGED_COOKIE_PREFIX, decodeManagedContext, exchangeManagedCode, managedTokenBundle } from '@/lib/managed/oauth'
+import { MANAGED_COOKIE_PATH, MANAGED_COOKIE_PREFIX, type ManagedOAuthContext, decodeManagedContext, exchangeManagedCode, managedTokenBundle } from '@/lib/managed/oauth'
 import { getManagedProvider } from '@/lib/managed/registry'
 import type { ManagedProvider } from '@/lib/managed/types'
 import { failedSignIn, oauthPopupResponse } from '@/lib/oauth/popup-result'
 import { refusal, refusalOf, type ActionRefusal } from '@/lib/i18n/action-error'
 import { appReturnUrl } from '@/lib/oauth/app-return'
-import { callbackGrant, type CallbackGrant, type SignInClaim } from '@/lib/oauth/mobile-ticket'
-import { returnToHost, type HostReturn } from '@/lib/oauth/host-sign-in'
+import { callbackGrant, signInApp, type CallbackGrant, type SignInClaim } from '@/lib/oauth/mobile-ticket'
+import { returnToHost } from '@/lib/oauth/host-sign-in'
 import { parkForHost, parkSignIn } from '@/lib/oauth/pending-grant'
 import { requireAgentWorkspaceId, workspaceActor } from '@/app/api/_auth/access'
 import { cookies } from 'next/headers'
 import { NextResponse } from 'next/server'
-import type { DesktopShellChannel } from '@rerun/contracts'
 
 type CallbackResult = { ok: true; email?: string; claim?: SignInClaim } | ({ ok: false } & ActionRefusal)
 
@@ -38,9 +37,9 @@ async function accountEmailOf(provider: ManagedProvider, accessToken: string): P
     return provider.oauth.accountEmail?.(accessToken).catch(() => undefined)
 }
 
-function hostReturnOf(raw: string): HostReturn | undefined {
+function readableContext(raw: string): ManagedOAuthContext | undefined {
     try {
-        return decodeManagedContext(raw).host
+        return decodeManagedContext(raw)
     } catch {
         return undefined
     }
@@ -56,19 +55,16 @@ export async function GET(req: Request, { params }: { params: Promise<{ provider
     const state = url.searchParams.get('state')
     const providerError = url.searchParams.get('error')
 
-    // Only known once the context is decoded, and `finish` is what every exit path goes through.
-    let mobile = false
-    // The desktop app's channel, when it started the sign-in: where the browser goes back to.
-    let desktop: DesktopShellChannel | undefined
-    let key: string | undefined
     const raw = state ? (await cookies()).get(MANAGED_COOKIE_PREFIX + state)?.value : undefined
-    const host = raw ? hostReturnOf(raw) : undefined
+    const started = raw ? readableContext(raw) : undefined
+    const { host, key } = started ?? {}
+    const app = started && signInApp(started)
 
     const finish = async (result: CallbackResult): Promise<NextResponse> => {
         const res = host
             ? await returnToHost(host, result.ok ? { ok: true, claim: result.claim ?? '' } : result).catch(() => htmlResult({ ok: false, ...refusal('oauthSessionExpired') }, key))
-            : mobile
-              ? new NextResponse(null, { status: 302, headers: { Location: appReturnUrl(result, desktop) } })
+            : app
+              ? new NextResponse(null, { status: 302, headers: { Location: appReturnUrl(result, app.desktop) } })
               : await htmlResult(result, key)
         if (state) res.cookies.delete({ name: MANAGED_COOKIE_PREFIX + state, path: MANAGED_COOKIE_PATH })
         return res
@@ -92,11 +88,8 @@ export async function GET(req: Request, { params }: { params: Promise<{ provider
         if (!clientId || !clientSecret) return finish({ ok: false, ...refusal('providerNotConfigured', { provider: provider.label }) })
 
         const ctx = decodeManagedContext(raw)
-        mobile = ctx.mobileGrant !== undefined
-        key = ctx.key
         if (ctx.provider !== providerId) return finish({ ok: false, ...refusal('providerMismatch') })
         const grant = callbackGrant(ctx)
-        desktop = grant?.desktop
         const exchange = async () => {
             const token = await exchangeManagedCode(provider.oauth, clientId, clientSecret, ctx, code)
             return { token, email: await accountEmailOf(provider, token.accessToken) }

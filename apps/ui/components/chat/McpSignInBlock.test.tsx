@@ -8,7 +8,11 @@ import type { CustomMcpLiveStatus } from '@/lib/services/types'
 // went straight back to "needs sign-in". It now offers Continue only on a probe made since it opened.
 
 vi.mock('@rerun/ui', () => ({ BorderBeam: () => null }))
-vi.mock('@/components/agent/McpOAuthAuthorize', () => ({ McpOAuthAuthorize: ({ serverName }: { serverName: string }) => createElement('div', { 'data-authorizing': serverName }) }))
+vi.mock('@/components/agent/McpOAuthAuthorize', () => ({ McpOAuthAuthorize: ({ serverName, vaultItemId, onAuthorized }: { serverName: string; vaultItemId?: string; onAuthorized: () => void }) => createElement('button', { 'data-authorizing': serverName, 'data-vault': vaultItemId, onClick: onAuthorized }) }))
+const markVaultEntryAuthorizedAction = vi.hoisted(() => vi.fn(async (_id: string): Promise<{ ok: boolean; error?: string }> => ({ ok: true })))
+const toastError = vi.hoisted(() => vi.fn())
+vi.mock('sonner', () => ({ toast: { error: toastError } }))
+vi.mock('@/app/api/_actions/vault.actions', () => ({ markVaultEntryAuthorizedAction }))
 vi.mock('@/components/services/sign-in-popup', () => ({ openPendingSignInPopup: () => null }))
 vi.mock('@/components/services/CustomMcpStatusBadge', () => ({ CustomMcpStatusBadge: () => null }))
 vi.mock('@/components/ui/icon', () => ({ Icon: () => null }))
@@ -23,17 +27,20 @@ const { refreshMcpServerStatuses } = await import('@/hooks/useMcpServerStatuses'
 const originalFetch = globalThis.fetch
 let liveStatus: CustomMcpLiveStatus
 let probes = 0
+let vaultEntry: unknown = null
 let container: HTMLDivElement
 let root: Root
 
 const flush = () => act(async () => {
-    for (let i = 0; i < 5; i++) await Promise.resolve()
+    for (let i = 0; i < 12; i++) await Promise.resolve()
 })
 
 beforeEach(() => {
     ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
     probes = 0
-    globalThis.fetch = vi.fn(async () => {
+    vaultEntry = null
+    globalThis.fetch = vi.fn(async (input: string) => {
+        if (input.includes('/mcp-sign-in?')) return Response.json({ entry: vaultEntry })
         probes++
         return Response.json({ servers: [{ name: 'BrowserAct', status: liveStatus, toolCount: liveStatus === 'connected' ? 3 : 0 }] })
     }) as unknown as typeof fetch
@@ -52,6 +59,16 @@ async function openCard(agentId: string, onDone = vi.fn()) {
     act(() => root.render(createElement(McpSignInBlock, { agentId, name: 'BrowserAct', onDone, onSkip: vi.fn() })))
     await flush()
     return onDone
+}
+
+const VAULT_ENTRY = { server: { name: 'BrowserAct', displayName: 'Browser Act', transport: 'http', host: 'mcp.browseract.test', icon: null, signInUrl: 'https://mcp.browseract.test/mcp' }, status: 'needs_auth', vaultItemId: 'vlt_1' }
+
+async function signInFromTheVault() {
+    const connect = [...container.querySelectorAll('button')].find(button => button.textContent === 'Connect')
+    act(() => connect?.click())
+    const authorize = container.querySelector<HTMLButtonElement>('[data-vault="vlt_1"]')
+    expect(authorize).not.toBeNull()
+    await act(async () => authorize?.click())
 }
 
 const buttonLabels = () => [...container.querySelectorAll('button')].map(button => button.textContent)
@@ -91,5 +108,50 @@ describe('McpSignInBlock', () => {
 
         expect(container.querySelector('[data-authorizing="BrowserAct"]')).not.toBeNull()
         expect(onDone).not.toHaveBeenCalled()
+    })
+
+    // RER-1954: a server kept in the Vault was unknown to the card, whose Connect stayed disabled.
+    it('signs in an entry of the Vault, records it there, then answers the coworker', async () => {
+        liveStatus = 'needs_auth'
+        vaultEntry = VAULT_ENTRY
+        const onDone = await openCard('agent-vault')
+        expect(container.textContent).toContain('Browser Act')
+
+        await signInFromTheVault()
+
+        expect(markVaultEntryAuthorizedAction).toHaveBeenCalledWith('vlt_1')
+        expect(onDone).toHaveBeenCalledTimes(1)
+    })
+
+    // The verification of RER-1954: Cancel shows up under the pointer, and closed the window just opened.
+    it('keeps the sign-in open on a double click on Connect, and still cancels on a click of its own', async () => {
+        liveStatus = 'needs_auth'
+        vaultEntry = VAULT_ENTRY
+        await openCard('agent-double-click')
+        const press = (label: string, detail: number) => act(() => {
+            const button = [...container.querySelectorAll('button')].find(candidate => candidate.textContent === label)
+            button?.dispatchEvent(new MouseEvent('click', { bubbles: true, detail }))
+        })
+
+        press('Connect', 1)
+        press('Cancel', 2)
+        expect(container.querySelector('[data-vault="vlt_1"]')).not.toBeNull()
+
+        press('Cancel', 1)
+        expect(container.querySelector('[data-vault="vlt_1"]')).toBeNull()
+        expect(buttonLabels()).toContain('Connect')
+    })
+
+    it('says why the Vault refused the sign-in and offers Connect again, without telling the coworker it is signed in', async () => {
+        liveStatus = 'needs_auth'
+        vaultEntry = VAULT_ENTRY
+        markVaultEntryAuthorizedAction.mockResolvedValueOnce({ ok: false, error: 'The machine did not answer' })
+        const onDone = await openCard('agent-vault-refused')
+
+        await signInFromTheVault()
+
+        expect(toastError).toHaveBeenCalledWith('The machine did not answer')
+        expect(onDone).not.toHaveBeenCalled()
+        expect(buttonLabels()).toContain('Connect')
     })
 })

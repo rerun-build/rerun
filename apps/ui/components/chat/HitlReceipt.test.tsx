@@ -14,7 +14,7 @@ vi.mock('next-intl', async () => {
 
 vi.mock('@/app/api/_actions/services.actions', () => ({ getServiceAlternativesAction: async () => ({}) }))
 vi.mock('@/hooks/useCatalogServices', () => ({ useCatalogServices: () => ({ resolved: new Map(), loading: false }) }))
-vi.mock('@/hooks/useConnectorServices', () => ({ useConnectorServices: () => ({ custom: [] }) }))
+vi.mock('@/hooks/useConnectorServices', () => ({ useConnectorServices: () => ({ custom: [{ name: 'own', displayName: 'Own server', host: 'mcp.own.test', icon: null }], loaded: true }) }))
 vi.mock('@/components/chat/MessageAttachments', () => ({ MessageAttachments: () => null }))
 vi.mock('@/components/chat/spend/SpendReceipt', () => ({ SpendReceipt: () => null }))
 
@@ -119,5 +119,30 @@ describe('the receipt of shared health data', () => {
     it('says it was not shared after Not now', () => {
         act(() => root.render(createElement(HitlReceipt, { reply: { kind: 'cancelled', of: 'health' } })))
         expect(text(container)).toBe('Health data not shared')
+    })
+})
+
+// RER-1954: a server of the Vault is none of the coworker's own, so its receipt fell back on its technical name.
+describe('the receipt of a signed-in MCP server', () => {
+    const fetched = vi.fn(async (_url: string) => Response.json({ entry: { server: { name: 'linear-docs', displayName: 'Docs of Linear', host: 'mcp.linear.test', icon: null }, status: 'unknown', vaultItemId: 'vlt_1' } }))
+    beforeEach(() => void vi.stubGlobal('fetch', fetched.mockClear()))
+    afterEach(() => void vi.unstubAllGlobals())
+
+    const show = (name: string, agentId?: string) => act(async () => root.render(createElement(HitlReceipt, { reply: { kind: 'mcp', name }, agentId })))
+
+    it.each([
+        ['a coworker', 'agent-1', 'agent-1'],
+        ['the Chief of Staff, whose chat names no coworker', undefined, 'foreman'],
+    ])('names the entry of the Vault as its card did, without dialing it, for %s', async (_who, agentId, asked) => {
+        await show('linear-docs', agentId)
+        expect(text(container)).toContain('Docs of Linear')
+        expect(text(container)).toContain('mcp.linear.test')
+        expect(fetched.mock.calls).toEqual([[`/api/agents/${asked}/mcp-sign-in?name=linear-docs&probe=off`]])
+    })
+
+    it('reads nothing more for a server of the coworker', async () => {
+        await show('own', 'agent-1')
+        expect(text(container)).toContain('Own server')
+        expect(fetched).not.toHaveBeenCalled()
     })
 })

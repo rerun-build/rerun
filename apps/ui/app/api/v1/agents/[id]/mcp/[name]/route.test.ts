@@ -3,6 +3,10 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 const getCustomMcpServer = vi.fn()
 const assertAgentAccess = vi.fn()
 vi.mock('@/app/api/_services/custom-mcp.service', () => ({ getCustomMcpServer: (...args: unknown[]) => getCustomMcpServer(...args) }))
+const vaultSignInEntry = vi.fn()
+const startVaultSignIn = vi.fn()
+vi.mock('@/app/api/_services/mcp-sign-in.service', () => ({ vaultSignInEntry: (...args: unknown[]) => vaultSignInEntry(...args), mcpSignInServer: (...args: unknown[]) => getCustomMcpServer(...args) }))
+vi.mock('@/app/api/_services/vault-connect.service', () => ({ startVaultSignIn: (...args: unknown[]) => startVaultSignIn(...args) }))
 vi.mock('@/app/api/_auth/ownership', async importOriginal => ({
     ...(await importOriginal<typeof import('@/app/api/_auth/ownership')>()),
     requireWorkspaceContext: async () => ({ userId: 'user-1', authUser: { id: 'user-1' }, workspace: { id: 7 }, role: 'member', boxScope: 'all', supabase: {} }),
@@ -27,6 +31,7 @@ describe('/api/v1/agents/:id/mcp/:name', () => {
     beforeEach(() => {
         vi.stubEnv('MOBILE_OAUTH_TICKET_SECRET', 'test-secret')
         getCustomMcpServer.mockReset().mockResolvedValue({ server: LINEAR, status: 'needs_auth' })
+        vaultSignInEntry.mockReset().mockResolvedValue(null)
         assertAgentAccess.mockReset().mockImplementation(async (_id: string, _need: string, actor: unknown) => ({ actor }))
     })
 
@@ -53,6 +58,14 @@ describe('/api/v1/agents/:id/mcp/:name', () => {
         const res = await connect.POST(request('POST'), segment)
         expect(res.status).toBe(403)
         expect(getCustomMcpServer).not.toHaveBeenCalled()
+    })
+
+    it('signs an entry of the Vault in under the rule of the Vault, not the one of the coworker', async () => {
+        vaultSignInEntry.mockResolvedValue({ id: 'item-1' })
+        startVaultSignIn.mockResolvedValue({ url: 'https://app.rerun.build/api/oauth/mobile/start?t=vault', returnUrl: 'rerun://oauth/callback' })
+        expect((await (await connect.POST(request('POST'), segment)).json()).url).toContain('t=vault')
+        expect(startVaultSignIn).toHaveBeenCalledWith(expect.anything(), 'item-1', ACTOR)
+        expect(assertAgentAccess).not.toHaveBeenCalled()
     })
 
     it('refuses a server whose url cannot go through the browser', async () => {

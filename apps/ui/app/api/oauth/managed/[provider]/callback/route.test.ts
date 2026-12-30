@@ -6,6 +6,7 @@ import { putMcpToken } from '@/lib/engine/client'
 import { type ManagedOAuthContext, encodeManagedContext, exchangeManagedCode } from '@/lib/managed/oauth'
 import { getManagedProvider } from '@/lib/managed/registry'
 import type { ManagedProvider } from '@/lib/managed/types'
+import { appReturnBase } from '@/lib/oauth/app-return'
 import { mintCallbackGrant } from '@/lib/oauth/mobile-ticket'
 import { parkSignIn } from '@/lib/oauth/pending-grant'
 import { getServerSession } from '@/supabase/session/getServerSession'
@@ -148,6 +149,20 @@ describe('GET /api/oauth/managed/[provider]/callback', () => {
         expect(exchangeManagedCode).not.toHaveBeenCalled()
         expect(putMcpToken).not.toHaveBeenCalled()
         expect(markManagedAuthorized).not.toHaveBeenCalled()
+    })
+
+    it('ends in the app, on the desktop too, when the provider refused the sign-in', async () => {
+        vi.spyOn(console, 'warn').mockImplementation(() => {})
+        const grant = { agentId: CONTEXT.agentId, workspaceId: SESSION_WORKSPACE, userId: 'user-1', jti: 'row-1' }
+
+        withContext({ ...CONTEXT, mobileGrant: mintCallbackGrant(grant) })
+        const phone = await callback({ error: 'access_denied', state: STATE })
+        expect(phone.headers.get('location')).toBe('rerun://oauth/callback?status=error&message=access_denied')
+        expect(deletesStateCookie(phone)).toBe(true)
+
+        withContext({ ...CONTEXT, mobileGrant: mintCallbackGrant({ ...grant, desktop: 'stable' }) })
+        const computer = await callback({ error: 'access_denied', state: STATE })
+        expect(computer.headers.get('location')).toBe(`${appReturnBase('stable')}?status=error&message=access_denied`)
     })
 
     it('renders a hostile provider error as text, before any cookie is read', async () => {

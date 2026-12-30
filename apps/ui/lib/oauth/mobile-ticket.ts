@@ -136,3 +136,14 @@ export function callbackGrant(ctx: { agentId: string; mobileGrant?: string; vaul
     if (grant.kind !== 'grant' || grant.agentId !== ctx.agentId || grant.vaultItem !== ctx.vault?.itemId) throw new Error('Invalid sign-in grant')
     return grant
 }
+
+// The app a sign-in goes back to, `undefined` for the web. Read before anything is checked, so a sign-in
+// the provider refused ends in the app too, and not on a page its browser cannot close (RER-1954).
+export function signInApp(ctx: Parameters<typeof callbackGrant>[0]): { desktop?: DesktopShellChannel } | undefined {
+    if (ctx.mobileGrant === undefined) return undefined
+    try {
+        return { desktop: callbackGrant(ctx)?.desktop }
+    } catch {
+        return {}
+    }
+}

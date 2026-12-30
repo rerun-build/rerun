@@ -1,4 +1,4 @@
-import { agentDetailSchema, mobileApi, type McpServerStatus, type RemoteComputerView } from '@rerun/contracts'
+import { agentDetailSchema, FOREMAN_AGENT_ID, mobileApi, vaultItemSummarySchema, type McpServerStatus, type RemoteComputerView, type VaultItemSummary } from '@rerun/contracts'
 import type { z } from 'zod'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
@@ -26,11 +26,20 @@ const engine = vi.hoisted(() => ({
     writeFileText: vi.fn<typeof import('@/lib/engine/client').writeFileText>(),
     makeDir: vi.fn<typeof import('@/lib/engine/client').makeDir>(),
     supportsVault: vi.fn<typeof import('@/lib/engine/client').supportsVault>(),
+    supportsForemanCoworker: vi.fn<typeof import('@/lib/engine/client').supportsForemanCoworker>(),
     putMcpToken: vi.fn<typeof import('@/lib/engine/client').putMcpToken>(),
     updateAgentKeys: vi.fn<typeof import('@/lib/engine/client').updateAgentKeys>(),
     patchMcpServers: vi.fn<typeof import('@/lib/engine/client').patchMcpServers>(),
     createSkill: vi.fn<typeof import('@/lib/engine/client').createSkill>(),
     supportsRemoteComputers: vi.fn<typeof import('@/lib/engine/client').supportsRemoteComputers>(),
+}))
+
+const vault = vi.hoisted(() => ({
+    listVaultItems: vi.fn<typeof import('@/lib/engine/vault-client').listVaultItems>(),
+    getVaultItem: vi.fn<typeof import('@/lib/engine/vault-client').getVaultItem>(),
+    getVaultItemMcpStatuses: vi.fn<typeof import('@/lib/engine/vault-client').getVaultItemMcpStatuses>(),
+    putVaultToken: vi.fn<typeof import('@/lib/engine/vault-client').putVaultToken>(),
+    patchVaultItem: vi.fn<typeof import('@/lib/engine/vault-client').patchVaultItem>(),
 }))
 
 const remote = vi.hoisted(() => ({
@@ -44,6 +53,7 @@ vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => state.
 vi.mock('@/supabase/server', async () => (await import('@/test/mobile-contract')).serverClientMock(state))
 vi.mock('@/supabase/session/getServerSession', async importOriginal => ({ ...(await importOriginal<typeof import('@/supabase/session/getServerSession')>()), getAuthUser: async () => state.ctx?.authUser }))
 vi.mock('@/lib/engine/client', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/engine/client')>()), ...engine }))
+vi.mock('@/lib/engine/vault-client', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/engine/vault-client')>()), ...vault }))
 vi.mock('@/lib/engine/remote-client', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/engine/remote-client')>()), ...remote }))
 
 const AGENT_ID = '5b0f8f7e-3c1d-4b8a-9f62-0d7c1e4a2b91'
@@ -107,15 +117,24 @@ const remoteComputers: Rows<'remote_computers'> = [
 const parkedMcp: ParkedSignIn = { kind: 'mcp', serverName: 'notion', token: { accessToken: 'ntn_at_9f2c', refreshToken: 'ntn_rt_41ab', expiresAt: 1795000000000 } }
 const parkedLinear: ParkedSignIn = { kind: 'mcp', serverName: 'linear', token: { accessToken: 'lin_oauth_7d1e', refreshToken: 'lin_rt_0b3a' } }
 
+const ROMA_URL = 'https://mcp.roma.test/mcp'
+const parkedRoma: ParkedSignIn = { kind: 'mcp', serverName: 'roma', mcpUrl: ROMA_URL, token: { accessToken: 'roma_at_5c1f', refreshToken: 'roma_rt_77de' } }
+
+// A custom server of the workspace's Vault, waiting on its first sign-in.
+const romaEntry = (over: Partial<VaultItemSummary> = {}): VaultItemSummary => vaultItemSummarySchema.parse({ id: 'vlt_roma', kind: 'mcp', slug: null, name: 'Roma', status: 'needs_auth', agentIds: [ENGINE_AGENT_ID], sharedWithAll: false, tokens: [], envKeys: [], mcpServers: [{ name: 'roma', url: ROMA_URL }], oauth: { serverName: 'roma', url: ROMA_URL }, createdBy: null, createdAt: '2026-11-19T09:00:00.000Z', updatedAt: '2026-11-19T09:00:00.000Z', ...over })
+
 const inTenMinutes = () => new Date(Date.now() + 600_000).toISOString()
 
 const NOTION_CLAIM = drawSignInClaim('claim-notion')
 const LINEAR_CLAIM = drawSignInClaim('claim-linear')
+const ROMA_CLAIM = drawSignInClaim('claim-roma')
 const GONE_CLAIM = drawSignInClaim('claim-gone')
 
 const pendingGrants = (): Rows<'oauth_pending_grants'> => [
     { jti: 'claim-notion', agent_id: AGENT_ID, workspace_id: 7, user_id: 'user-ada', kind: 'mcp', payload: { ...parkedMcp, claimHash: NOTION_CLAIM.claimHash }, expires_at: inTenMinutes(), created_at: '2026-11-19T09:00:00.000Z' },
     { jti: 'claim-linear', agent_id: AGENT_ID, workspace_id: 7, user_id: 'user-ada', kind: 'mcp', payload: { ...parkedLinear, claimHash: LINEAR_CLAIM.claimHash }, expires_at: inTenMinutes(), created_at: '2026-11-19T09:00:00.000Z' },
+    // The sign-in of an entry of the Vault is parked for no coworker.
+    { jti: 'claim-roma', agent_id: '', workspace_id: 7, user_id: 'user-ada', kind: 'mcp', payload: { ...parkedRoma, claimHash: ROMA_CLAIM.claimHash }, expires_at: inTenMinutes(), created_at: '2026-11-19T09:00:00.000Z' },
 ]
 
 // A claim spends its row with an update that reads back the rows it changed, as PostgREST answers it.
@@ -181,7 +200,7 @@ beforeEach(() => {
     state.db = db
     state.ctx = contractContext(db)
 
-    for (const fn of [...Object.values(engine), ...Object.values(remote)]) fn.mockReset()
+    for (const fn of [...Object.values(engine), ...Object.values(vault), ...Object.values(remote)]) fn.mockReset()
     engine.getAgent.mockResolvedValue(scout)
     engine.getMcpServerStatuses.mockImplementation(async (_conn, _agent, names) => statuses({ stripe: 'connected', linear: 'needs_auth', notion: 'needs_auth' }).filter(entry => names.includes(entry.name)))
     engine.readFileText.mockImplementation(async (_conn, _base, path) => ({ path, content: JSON.stringify(registry()) }))
@@ -195,6 +214,64 @@ beforeEach(() => {
     remote.listRemoteComputers.mockResolvedValue([studioView, officeView])
     remote.upsertRemoteComputer.mockImplementation(async (_conn, id) => (id === OFFICE_PC ? officeView : studioView))
     remote.addRemoteComputerRule.mockImplementation(async (_conn, _id, rule) => ({ ...studioView, settings: { ...settings, allowedPrograms: rule.kind === 'program' ? [...settings.allowedPrograms, rule.program] : settings.allowedPrograms } }))
+})
+
+// RER-1954: the card of a server kept in the Vault answered 404, so only the web could sign it in.
+describe('a custom server of the Vault', { timeout: 30_000 }, () => {
+    const holdEntries = (...entries: VaultItemSummary[]) => {
+        engine.supportsVault.mockResolvedValue(true)
+        engine.supportsForemanCoworker.mockResolvedValue(true)
+        vault.listVaultItems.mockResolvedValue(entries)
+        vault.getVaultItem.mockImplementation(async (_conn, id) => entries.find(entry => entry.id === id) as VaultItemSummary)
+        vault.getVaultItemMcpStatuses.mockResolvedValue(null)
+        vault.putVaultToken.mockResolvedValue(undefined as never)
+        vault.patchVaultItem.mockResolvedValue(romaEntry({ status: 'active', tokens: ['roma'] }))
+    }
+    const read = async (id: string) => {
+        const { GET } = await import('@/app/api/v1/agents/[id]/mcp/[name]/route')
+        return callRoute(GET, mobileApi.getMcpServer, { params: { id, name: 'roma' } })
+    }
+
+    it('is described to the coworker it is lent to and to the Chief of Staff', async () => {
+        holdEntries(romaEntry())
+        for (const id of [AGENT_ID, FOREMAN_AGENT_ID]) expect(await expectContract(mobileApi.getMcpServer, await read(id))).toMatchObject({ name: 'roma', displayName: 'Roma', host: 'mcp.roma.test', status: 'needs_auth', canSignIn: true })
+    })
+
+    it('stays unknown to a coworker it is not lent to', async () => {
+        holdEntries(romaEntry({ agentIds: [] }))
+        expect((await read(AGENT_ID)).status).toBe(404)
+        expect((await read(FOREMAN_AGENT_ID)).status).toBe(200)
+    })
+
+    it('opens its sign-in through a ticket that ends in the app', async () => {
+        holdEntries(romaEntry())
+        const { POST } = await import('@/app/api/v1/agents/[id]/mcp/[name]/connect/route')
+        for (const id of [AGENT_ID, FOREMAN_AGENT_ID]) {
+            const target = (await expectContract(mobileApi.connectMcpServer, await callRoute(POST, mobileApi.connectMcpServer, { params: { id, name: 'roma' } }))) as { url: string; returnUrl: string }
+            expect(target.url).toMatch(/\/api\/oauth\/mobile\/start\?t=/)
+            expect(target.returnUrl).toBe('rerun://oauth/callback')
+        }
+    })
+
+    it('tells a member who may not add to the Vault why, from a Connect that stays in reach', async () => {
+        holdEntries(romaEntry())
+        state.ctx = contractContext(state.db!, { role: 'member' })
+        expect(await expectContract(mobileApi.getMcpServer, await read(AGENT_ID))).toMatchObject({ canSignIn: true })
+        const { POST } = await import('@/app/api/v1/agents/[id]/mcp/[name]/connect/route')
+        const refused = await callRoute(POST, mobileApi.connectMcpServer, { params: { id: AGENT_ID, name: 'roma' } })
+        expect(refused.status).toBe(403)
+        expect(await refused.json()).toMatchObject({ code: 'vaultManageOnly' })
+    })
+
+    it('claims the parked sign-in for the entry and turns it active', async () => {
+        holdEntries(romaEntry())
+        vault.putVaultToken.mockImplementation(async () => void vault.getVaultItem.mockResolvedValue(romaEntry({ tokens: ['roma'] })) as never)
+        const { POST } = await import('@/app/api/v1/agents/[id]/mcp/[name]/authorized/route')
+        await expectContract(mobileApi.claimMcpSignIn, await callRoute(POST, mobileApi.claimMcpSignIn, { params: { id: AGENT_ID, name: 'roma' }, body: { claim: ROMA_CLAIM.claim } }))
+        expect(vault.putVaultToken).toHaveBeenCalledWith(expect.anything(), 'vlt_roma', 'roma', expect.objectContaining({ accessToken: 'roma_at_5c1f' }))
+        expect(vault.patchVaultItem).toHaveBeenCalledWith(expect.anything(), 'vlt_roma', expect.objectContaining({ status: 'active' }))
+        expect(engine.putMcpToken).not.toHaveBeenCalled()
+    })
 })
 
 describe('a server the coworker registered outside the catalog', { timeout: 30_000 }, () => {
