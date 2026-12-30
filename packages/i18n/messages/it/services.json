@@ -234,5 +234,13 @@
         "premiumHint": "App a pagamento come LinkedIn Pro o X",
         "hiddenByFilter": "{count, plural, one {# app è nascosta dal filtro} other {# app sono nascoste dal filtro}}",
         "clearFilters": "Azzera filtri"
+    },
+    "teamActivation": {
+        "title": "Attivato dal nostro team",
+        "body": "{name} comporta costi aggiuntivi.",
+        "short": "Attivato dal nostro team, costi extra",
+        "badge": "Su richiesta",
+        "contact": "Contatta l'assistenza",
+        "message": "Ciao, potete attivare {name} per il mio workspace?"
     }
 }

@@ -234,5 +234,13 @@
         "premiumHint": "Aplicații plătite precum LinkedIn Pro sau X",
         "hiddenByFilter": "{count, plural, one {# aplicație este ascunsă de filtru} few {# aplicații sunt ascunse de filtru} other {# de aplicații sunt ascunse de filtru}}",
         "clearFilters": "Șterge filtrele"
+    },
+    "teamActivation": {
+        "title": "Activat de echipa noastră",
+        "body": "{name} implică costuri suplimentare.",
+        "short": "Activat de echipa noastră, costuri în plus",
+        "badge": "La cerere",
+        "contact": "Contactați asistența",
+        "message": "Bună ziua, puteți activa {name} pentru spațiul meu de lucru?"
     }
 }

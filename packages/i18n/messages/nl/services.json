@@ -234,5 +234,13 @@
         "premiumHint": "Betaalde apps zoals LinkedIn Pro of X",
         "hiddenByFilter": "{count, plural, one {# app wordt verborgen door het filter} other {# apps worden verborgen door het filter}}",
         "clearFilters": "Filters wissen"
+    },
+    "teamActivation": {
+        "title": "Geactiveerd door ons team",
+        "body": "{name} brengt extra kosten met zich mee.",
+        "short": "Geactiveerd door ons team, extra kosten",
+        "badge": "Op aanvraag",
+        "contact": "Contact met support",
+        "message": "Hoi, kunnen jullie {name} activeren voor mijn workspace?"
     }
 }

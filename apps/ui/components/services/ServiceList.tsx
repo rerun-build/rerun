@@ -29,7 +29,7 @@ export function ServiceList({ services, onInstall, disabledReason }: ServiceList
                 <PanelRow
                     key={s.slug}
                     leading={<Icon {...serviceIconProps(s.icon, s.category)} size="sm" />}
-                    title={<CatalogAppTitle name={s.name} thirdParty={s.thirdParty} premium={isPremiumApp(s)} />}
+                    title={<CatalogAppTitle name={s.name} thirdParty={s.thirdParty} premium={isPremiumApp(s)} onRequest={s.needsTeamActivation} />}
                     description={s.summary}
                     actions={
                         onInstall && (

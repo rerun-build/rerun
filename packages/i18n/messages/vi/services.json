@@ -234,5 +234,13 @@
         "premiumHint": "Ứng dụng trả phí như LinkedIn Pro hoặc X",
         "hiddenByFilter": "{count, plural, other {# ứng dụng bị bộ lọc ẩn}}",
         "clearFilters": "Xóa bộ lọc"
+    },
+    "teamActivation": {
+        "title": "Do đội ngũ chúng tôi kích hoạt",
+        "body": "{name} có chi phí phát sinh.",
+        "short": "Đội ngũ chúng tôi kích hoạt, có phụ phí",
+        "badge": "Theo yêu cầu",
+        "contact": "Liên hệ hỗ trợ",
+        "message": "Chào bạn, kích hoạt {name} cho workspace của tôi nhé?"
     }
 }

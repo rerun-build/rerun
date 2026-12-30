@@ -234,5 +234,13 @@
         "premiumHint": "Płatne aplikacje, np. LinkedIn Pro lub X",
         "hiddenByFilter": "{count, plural, one {Filtr ukrywa # aplikację} few {Filtr ukrywa # aplikacje} many {Filtr ukrywa # aplikacji} other {Filtr ukrywa # aplikacji}}",
         "clearFilters": "Wyczyść filtry"
+    },
+    "teamActivation": {
+        "title": "Włącza nasz zespół",
+        "body": "{name} wiąże się z dodatkowymi kosztami.",
+        "short": "Włącza nasz zespół, dodatkowe koszty",
+        "badge": "Na prośbę",
+        "contact": "Skontaktuj się z pomocą",
+        "message": "Cześć, czy możecie włączyć {name} w moim workspace?"
     }
 }

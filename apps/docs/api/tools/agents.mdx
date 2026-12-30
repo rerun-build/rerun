@@ -208,6 +208,8 @@ Creates a coworker and places it on the board. It is visible in the app immediat
 
 Each entry of `connectors` carries the `key` of the account it declared and, for a second account of the same app, its `label`. See [Apps](/api/tools/connectors#list_agent_connectors).
 
+An app [activated on request](/agents/apps#apps-activated-on-request) never stops the creation: the coworker is created without it, and `connectorsNotAdded` lists its `slug` and the `reason`.
+
 On Rerun Cloud, `active: false` means the creation succeeded but the plan has no free coworker slot, so the coworker will not run until one frees up. An `inactiveReason` explains it.
 
 ## update_agent

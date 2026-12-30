@@ -98,9 +98,19 @@ function ThirdPartyMark() {
     )
 }
 
-// The name of an app in a catalog row, with the Pro badge of a paid app and the mark of a third party.
-export function CatalogAppTitle({ name, thirdParty, premium }: { name: string; thirdParty: boolean; premium: boolean }) {
-    if (!thirdParty && !premium) return name
+function OnRequestBadge() {
+    const t = useTranslations('services.teamActivation')
+    return (
+        <Badge size="xs" tone="neutral" glow={false}>
+            {t('badge')}
+        </Badge>
+    )
+}
+
+// The name of an app in a catalog row, with the Pro badge of a paid app, the mark of a third party and the
+// badge of an app only the team turns on.
+export function CatalogAppTitle({ name, thirdParty, premium, onRequest = false }: { name: string; thirdParty: boolean; premium: boolean; onRequest?: boolean }) {
+    if (!thirdParty && !premium && !onRequest) return name
     return (
         <span className="flex min-w-0 items-center gap-1.5">
             <span className="truncate">{name}</span>
@@ -110,6 +120,7 @@ export function CatalogAppTitle({ name, thirdParty, premium }: { name: string; t
                 </Badge>
             )}
             {thirdParty && <ThirdPartyMark />}
+            {onRequest && <OnRequestBadge />}
         </span>
     )
 }

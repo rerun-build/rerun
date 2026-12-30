@@ -234,5 +234,13 @@
         "premiumHint": "LinkedIn Pro veya X gibi ücretli uygulamalar",
         "hiddenByFilter": "{count, plural, one {Filtre # uygulamayı gizliyor} other {Filtre # uygulamayı gizliyor}}",
         "clearFilters": "Filtreleri temizle"
+    },
+    "teamActivation": {
+        "title": "Ekibimiz etkinleştirir",
+        "body": "{name} ek maliyet getirir.",
+        "short": "Ekibimiz etkinleştirir, ek maliyetli",
+        "badge": "Talep üzerine",
+        "contact": "Destekle iletişime geçin",
+        "message": "Merhaba, {name} çalışma alanımda etkinleşebilir mi?"
     }
 }

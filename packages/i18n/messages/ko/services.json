@@ -234,5 +234,13 @@
         "premiumHint": "LinkedIn Pro나 X 같은 유료 앱",
         "hiddenByFilter": "{count, plural, other {필터로 앱 #개가 숨겨짐}}",
         "clearFilters": "필터 지우기"
+    },
+    "teamActivation": {
+        "title": "저희 팀이 활성화해요",
+        "body": "{name}은(는) 추가 비용이 들어요.",
+        "short": "저희 팀이 활성화, 추가 비용",
+        "badge": "요청 시",
+        "contact": "고객 지원 문의",
+        "message": "안녕하세요, 제 워크스페이스에 {name}을(를) 활성화해 주실 수 있나요?"
     }
 }

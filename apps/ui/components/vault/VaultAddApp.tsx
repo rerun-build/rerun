@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl'
 import type { VaultListing } from '@rerun/contracts'
 
 import type { VaultCatalogApp } from '@/lib/vault/types'
+import { TeamActivationRow } from '@/components/services/TeamActivation'
 import { ServiceConfigForm } from '@/components/services/ServiceConfigForm'
 import type { ConnectionTestState } from '@/components/services/ConnectionTestSteps'
 import { ServiceSetupDriverProvider } from '@/components/services/service-setup-driver'
@@ -62,6 +63,13 @@ export function VaultAppSetup({ app, setup, onAdded, onTestChange }: { app: Vaul
     const driver = useMemo(() => vaultSetupDriver(setup, app.name), [setup, app.name])
     // Not in the Vault yet, so no coworker uses it: the Chief of Staff is the one asked.
     const askCoworker = useAskCoworkerInBrowser(app.name, null)
+
+    if (app.needsTeamActivation)
+        return (
+            <PanelScroller className="p-4">
+                <TeamActivationRow name={app.name} />
+            </PanelScroller>
+        )
 
     return (
         <PanelScroller className="space-y-6 p-4">

@@ -234,5 +234,13 @@
         "premiumHint": "LinkedIn Pro 或 X 等付費應用程式",
         "hiddenByFilter": "{count, plural, other {篩選隱藏了 # 個應用程式}}",
         "clearFilters": "清除篩選"
+    },
+    "teamActivation": {
+        "title": "由我們的團隊開通",
+        "body": "{name} 會產生額外費用。",
+        "short": "由我們的團隊開通，有額外費用",
+        "badge": "依需求開通",
+        "contact": "聯絡客服",
+        "message": "您好，可以為我的工作區開通 {name} 嗎？"
     }
 }

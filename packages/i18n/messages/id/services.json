@@ -234,5 +234,13 @@
         "premiumHint": "Aplikasi berbayar: LinkedIn Pro, X",
         "hiddenByFilter": "{count, plural, other {# aplikasi disembunyikan oleh filter}}",
         "clearFilters": "Hapus filter"
+    },
+    "teamActivation": {
+        "title": "Diaktifkan oleh tim kami",
+        "body": "{name} memerlukan biaya tambahan.",
+        "short": "Diaktifkan oleh tim kami, biaya tambahan",
+        "badge": "Sesuai permintaan",
+        "contact": "Hubungi dukungan",
+        "message": "Halo, bisakah {name} diaktifkan untuk workspace saya?"
     }
 }

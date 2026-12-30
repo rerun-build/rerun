@@ -35,6 +35,8 @@ Each result carries `slug`, `name`, `category`, `summary`, `setup` and `setupRea
 | `needs_auth` | Waiting for a sign-in |
 | `needs_config` | Waiting for a credential, or for the owner to pick between several ways to connect |
 
+An app that carries `needsTeamActivation: true` is only activated by our team, on request, because it comes with extra costs: `attach_connector` refuses it until then, and `setupReason` says to contact support. See [Apps activated on request](/agents/apps#apps-activated-on-request).
+
 This search returns the best matches only. Use `list_connectors` when you need to know whether something exists at all.
 
 ## list_connectors
@@ -51,7 +53,7 @@ Walks the whole library page by page, in a stable order.
   Default `0`.
 </ParamField>
 
-Returns `total` alongside the page, so you know when you are done. Use it to prove an app is absent, which a semantic search can never do.
+Returns `total` alongside the page, so you know when you are done. An app activated on request carries `needsTeamActivation` and `setupReason` here too. Use it to prove an app is absent, which a semantic search can never do.
 
 ## list_agent_connectors
 

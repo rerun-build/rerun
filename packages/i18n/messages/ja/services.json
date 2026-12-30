@@ -234,5 +234,13 @@
         "premiumHint": "LinkedIn Pro や X などの有料アプリ",
         "hiddenByFilter": "{count, plural, other {#個のアプリがフィルターで非表示になっています}}",
         "clearFilters": "フィルターをクリア"
+    },
+    "teamActivation": {
+        "title": "当社チームが有効にします",
+        "body": "{name}には追加費用がかかります。",
+        "short": "当社チームが有効化、追加費用あり",
+        "badge": "要リクエスト",
+        "contact": "サポートに問い合わせる",
+        "message": "こんにちは。私のワークスペースで{name}を有効にしていただけますか？"
     }
 }

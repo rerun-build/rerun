@@ -234,5 +234,13 @@
         "premiumHint": "Placené aplikace jako LinkedIn Pro nebo X",
         "hiddenByFilter": "{count, plural, one {# aplikaci skrývá filtr} few {# aplikace skrývá filtr} many {# aplikace skrývá filtr} other {# aplikací skrývá filtr}}",
         "clearFilters": "Zrušit filtry"
+    },
+    "teamActivation": {
+        "title": "Zapíná náš tým",
+        "body": "{name} s sebou nese další náklady.",
+        "short": "Zapíná náš tým, další náklady",
+        "badge": "Na vyžádání",
+        "contact": "Kontaktovat podporu",
+        "message": "Dobrý den, můžete zapnout {name} pro můj pracovní prostor?"
     }
 }

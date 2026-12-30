@@ -234,5 +234,13 @@
         "premiumHint": "LinkedIn Pro 或 X 等付费应用",
         "hiddenByFilter": "{count, plural, other {筛选隐藏了 # 个应用}}",
         "clearFilters": "清除筛选"
+    },
+    "teamActivation": {
+        "title": "由我们的团队开通",
+        "body": "{name} 会产生额外费用。",
+        "short": "由我们的团队开通，有额外费用",
+        "badge": "按需开通",
+        "contact": "联系支持",
+        "message": "您好，可以为我的工作区开通 {name} 吗？"
     }
 }

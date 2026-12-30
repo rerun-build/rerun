@@ -231,7 +231,7 @@ function CatalogTile({ app, accountsOf, onConnect, addReason }: AppsProps & { ap
             <div className="flex min-w-0 flex-1 flex-col">
                 <span className="flex min-w-0 items-center gap-1.5 text-sm font-medium text-foreground">
                     <span className="min-w-0 truncate">
-                        <CatalogAppTitle name={app.name} thirdParty={app.thirdParty} premium={isPremiumApp(app)} />
+                        <CatalogAppTitle name={app.name} thirdParty={app.thirdParty} premium={isPremiumApp(app)} onRequest={app.needsTeamActivation && accounts.length === 0} />
                     </span>
                     {accounts.length > 0 && <StatusDot tone="success" />}
                 </span>

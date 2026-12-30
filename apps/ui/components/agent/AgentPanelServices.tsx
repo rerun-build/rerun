@@ -21,6 +21,7 @@ import { ServiceConfigForm } from '@/components/services/ServiceConfigForm'
 import { useAskCoworkerInBrowser } from '@/components/services/useAskCoworkerInBrowser'
 import { ConnectionTestBadge, type ConnectionTestState } from '@/components/services/ConnectionTestSteps'
 import { ServiceList } from '@/components/services/ServiceList'
+import { TeamActivationRow } from '@/components/services/TeamActivation'
 import { CatalogSearchBar, FilteredOutNotice, usePremiumFilterOffered } from '@/components/services/ThirdPartyFilter'
 import { NO_CATALOG_FILTERS, isPremiumApp, passesCatalogFilters } from '@/lib/services/catalog-filters'
 import { Button } from '@/components/ui/button'
@@ -70,6 +71,8 @@ type SetupTarget = {
     authMethods: AuthMethodSummary[]
     initialMethodId?: string
     initialAuthTarget?: AuthTargets
+    // Only Rerun's team turns it on: its screen opens the support instead of a sign-in.
+    needsTeamActivation?: boolean
     alternatives: ServiceAlternative[]
 }
 
@@ -91,6 +94,7 @@ function toSetupTarget(details: ServiceDetails, icon: string | null, alternative
         authMethods: details.authMethods,
         initialMethodId: details.installedMethodId,
         initialAuthTarget: details.installStatus === 'needs_auth' ? pendingAuthTarget(details) : undefined,
+        needsTeamActivation: details.needsTeamActivation,
         alternatives,
     }
 }
@@ -171,7 +175,7 @@ export function AgentPanelServices({ agentId, agentName }: AgentPanelServicesPro
             setSwapError(null)
             // Already compiled and only waiting on the sign-in → the form opens straight on
             // Connect rather than recompiling the service to rediscover a target we already hold.
-            if (target.initialAuthTarget) {
+            if (target.initialAuthTarget || target.needsTeamActivation) {
                 setSetupTarget(target)
                 return
             }
@@ -410,25 +414,29 @@ export function AgentPanelServices({ agentId, agentName }: AgentPanelServicesPro
                         {setupTest && <ConnectionTestBadge state={setupTest} />}
                     </PanelEditorHeader>
                     <PanelEditorBody>
-                        <ServiceConfigForm
-                            key={setupKey}
-                            agentId={agentId}
-                            slug={setupTarget.slug}
-                            instanceKey={setupTarget.key}
-                            newInstance={setupTarget.newInstance}
-                            name={setupTarget.name}
-                            icon={setupTarget.icon}
-                            authMethods={setupTarget.authMethods}
-                            initialMethodId={setupTarget.initialMethodId}
-                            initialAuthTarget={setupTarget.initialAuthTarget}
-                            askCoworker={askCoworker}
-                            onTestChange={setSetupTest}
-                            onInstalled={async () => {
-                                setSetupTest(null)
-                                setSetupTarget(null)
-                                await load()
-                            }}
-                        />
+                        {setupTarget.needsTeamActivation ? (
+                            <TeamActivationRow name={setupTarget.name} />
+                        ) : (
+                            <ServiceConfigForm
+                                key={setupKey}
+                                agentId={agentId}
+                                slug={setupTarget.slug}
+                                instanceKey={setupTarget.key}
+                                newInstance={setupTarget.newInstance}
+                                name={setupTarget.name}
+                                icon={setupTarget.icon}
+                                authMethods={setupTarget.authMethods}
+                                initialMethodId={setupTarget.initialMethodId}
+                                initialAuthTarget={setupTarget.initialAuthTarget}
+                                askCoworker={askCoworker}
+                                onTestChange={setSetupTest}
+                                onInstalled={async () => {
+                                    setSetupTest(null)
+                                    setSetupTarget(null)
+                                    await load()
+                                }}
+                            />
+                        )}
                         <ServiceAlternatives alternatives={alternatives} swapping={swapping} error={swapError} onPick={swapTo} />
                     </PanelEditorBody>
                 </PanelEditorShell>

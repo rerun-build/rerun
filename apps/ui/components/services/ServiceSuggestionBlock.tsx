@@ -3,6 +3,7 @@
 import { GlassStatus } from '@rerun/ui/primitives'
 import { useErrorText } from '@/hooks/useErrorText'
 import { coworkerReachableAction, getCatalogServicesBySlugsAction, getServiceAlternativesAction, getServiceDetailsAction } from '@/app/api/_actions/services.actions'
+import { ContactSupportButton } from '@/components/services/TeamActivation'
 import { VaultAccountChoice } from '@/components/services/VaultAccountChoice'
 import { ServiceAlternatives } from '@/components/services/ServiceAlternatives'
 import { connectsInOneClick, ServiceConfigForm } from '@/components/services/ServiceConfigForm'
@@ -54,6 +55,8 @@ export type ResolvedService = {
     computer?: { site: string }
     // The coworker may hold a second account of the app next to the first.
     multiInstance?: boolean
+    // Only Rerun's team turns this app on: the card opens the support instead of a sign-in.
+    needsTeamActivation?: boolean
 }
 
 
@@ -85,6 +88,7 @@ function toResolved(suggested: ServiceSuggestionItem, details: ServiceDetails | 
         alternatives,
         computer: suggested.computer,
         multiInstance: details.multiInstance,
+        needsTeamActivation: details.needsTeamActivation,
     }
 }
 
@@ -413,7 +417,7 @@ export function ServiceSuggestionCard({ agentId, services, onDone, inline, defau
                         <Icon {...serviceIconProps(s.icon, s.category)} size="sm" />
                         <div className="min-w-32 flex-1">
                             <span className="block truncate font-medium leading-snug">{s.name}</span>
-                            {s.notFound ? <p className="text-xs text-muted-foreground">{t('suggestion.notFoundSkipped')}</p> : s.reason && <p className="text-xs text-muted-foreground">{s.reason}</p>}
+                            {s.notFound ? <p className="text-xs text-muted-foreground">{t('suggestion.notFoundSkipped')}</p> : s.needsTeamActivation && status === 'pending' ? <p className="text-xs text-muted-foreground">{t('teamActivation.short')}</p> : s.reason && <p className="text-xs text-muted-foreground">{s.reason}</p>}
                         </div>
                         {folded && (
                             <div className="flex items-center gap-1">
@@ -422,9 +426,13 @@ export function ServiceSuggestionCard({ agentId, services, onDone, inline, defau
                                         {t('suggestion.notNow')}
                                     </Button>
                                 )}
-                                <Button size="sm" variant={vaultAccounts.length > 0 ? 'outline' : 'default'} disabled={locked || swapping !== null || attaching !== null} onClick={connect}>
-                                    {vaultAccounts.length > 0 ? t('suggestion.connectNew') : t('suggestion.connect')}
-                                </Button>
+                                {s.needsTeamActivation ? (
+                                    <ContactSupportButton name={s.name} />
+                                ) : (
+                                    <Button size="sm" variant={vaultAccounts.length > 0 ? 'outline' : 'default'} disabled={locked || swapping !== null || attaching !== null} onClick={connect}>
+                                        {vaultAccounts.length > 0 ? t('suggestion.connectNew') : t('suggestion.connect')}
+                                    </Button>
+                                )}
                             </div>
                         )}
                         {showForm && test?.slug === s.slug && <ConnectionTestBadge state={test.state} />}
