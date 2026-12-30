@@ -7,7 +7,7 @@ import { notifyWorkspace } from './notify'
 import { appDefinition } from './registry'
 import { connectionsToPause, heldSlots } from './slots'
 import { activeStoreOptions, storeSlotsOfAddon } from './slots-store'
-import { targetAppStatus } from './status'
+import { targetAppStatus, WORKSPACE_BOX_COLUMNS } from './status'
 import { APP_CONNECTION_COLUMNS, APP_SLUGS, SLOT_HOLDING_STATUSES, type AppSlug } from './types'
 
 type Client = SupabaseClient<Database>
@@ -29,7 +29,7 @@ async function syncAppSlots(supabase: Client, workspaceId: number, slug: AppSlug
 
     const now = new Date().toISOString()
     if (!existing) {
-        const { data: workspace } = await selectMaybeSingle(supabase, 'workspaces', ['boxes_archived_at', 'boxes_deleted_at'] as const, { id: workspaceId })
+        const { data: workspace } = await selectMaybeSingle(supabase, 'workspaces', WORKSPACE_BOX_COLUMNS, { id: workspaceId })
         const { error } = await supabase
             .from('workspace_apps')
             .insert<WorkspaceAppInsert>({ workspace_id: workspaceId, app_slug: slug, slots: stripeSlots, status: workspace ? targetAppStatus(workspace) : 'active' })

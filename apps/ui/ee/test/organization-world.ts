@@ -78,6 +78,7 @@ export function workspaceRow(id: number, overrides: MemoryRow = {}): MemoryRow {
         organization_id: NORDLYS,
         organization_archived_at: null,
         boxes_archived_at: null,
+        asleep_at: null,
         boxes_disabled_at: null,
         stripe_customer_id: null,
         rerun_budget_micros: 0,

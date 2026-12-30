@@ -6,7 +6,7 @@ import type { Database } from '@/app/api/database.types'
 import { assertSubscriptionEditable, organizationSubscription, runningWorkspaces, setOrganizationAddOns, type WantedItem } from '@/ee/lib/billing/organization-items'
 import { addonForPriceId, priceIdForAddon } from '@/ee/lib/billing/stripe'
 import { PRO_APP_ITEM_KIND } from '@/ee/lib/billing/white-label'
-import { targetAppStatus } from '@/lib/apps/status'
+import { targetAppStatus, WORKSPACE_BOX_COLUMNS } from '@/lib/apps/status'
 import { APP_ADDON_KEYS, ORGANIZATION_APP_SLUGS, SLOT_HOLDING_STATUSES, type OrganizationAppSlug } from '@/lib/apps/types'
 import { AppError } from '@/lib/i18n/action-error'
 import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
@@ -97,7 +97,7 @@ export function proAppItemsFor(slots: ProAppSlots): WantedItem[] {
 async function writeSlots(supabase: Client, workspaceId: number, slots: ProAppSlots): Promise<void> {
     const [{ data: existing, error: appsError }, { data: workspace, error: workspaceError }] = await Promise.all([
         selectMany(supabase, 'workspace_apps', ['app_slug'] as const, { workspace_id: workspaceId, app_slug: [...ORGANIZATION_APP_SLUGS] }),
-        selectMaybeSingle(supabase, 'workspaces', ['boxes_archived_at', 'boxes_deleted_at'] as const, { id: workspaceId }),
+        selectMaybeSingle(supabase, 'workspaces', WORKSPACE_BOX_COLUMNS, { id: workspaceId }),
     ])
     if (appsError || workspaceError) throw new Error((appsError ?? workspaceError)?.message)
     const now = new Date().toISOString()

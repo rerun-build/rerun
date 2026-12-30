@@ -235,6 +235,7 @@ export const WORKSPACE = {
     rerun_credit_paused_at: null,
     onboarded_at: ago(40 * 24 * HOUR),
     boxes_archived_at: null,
+    asleep_at: null,
     pause_starts_at: null,
     pause_ends_at: null,
     locale: 'en',

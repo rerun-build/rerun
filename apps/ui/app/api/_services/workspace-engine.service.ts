@@ -55,7 +55,7 @@ export async function getWorkspaceConnection(workspaceId: number): Promise<Engin
 // start a trial. It is called at the end of the onboarding, or the first time the workspace needs a
 // machine to put an agent on.
 //
-// An archived workspace only ever gets its machine back through the restore (`forRestore`): a box
+// An archived workspace, or one falling asleep, only ever gets its machine back through the restore (`forRestore`): a box
 // claimed by anything else would come up empty, and the restore would then set aside whatever had
 // been put on it in the meantime.
 export async function ensureWorkspaceEngine(workspaceId: number, { forRestore = false }: { forRestore?: boolean } = {}): Promise<{ ok: true; instanceId: string } | ActionFailure> {
@@ -63,8 +63,8 @@ export async function ensureWorkspaceEngine(workspaceId: number, { forRestore = 
     if (existing) return { ok: true, instanceId: existing.instanceId }
 
     if (!forRestore) {
-        const { data: workspace } = await selectMaybeSingle(createServiceRoleClient(), 'workspaces', ['boxes_archived_at'] as const, { id: workspaceId })
-        if (workspace?.boxes_archived_at) return failure('workspaceRestoring')
+        const { data: workspace } = await selectMaybeSingle(createServiceRoleClient(), 'workspaces', ['boxes_archived_at', 'asleep_at'] as const, { id: workspaceId })
+        if (workspace?.boxes_archived_at || workspace?.asleep_at) return failure('workspaceRestoring')
     }
 
     await assertEngineEntitlement(workspaceId)

@@ -7,7 +7,7 @@ import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { notifyWorkspace } from './notify'
 import { SLOT_PAUSE_REASONS } from './slots-sync'
 import { appDefinition } from './registry'
-import { appTransition, targetAppStatus } from './status'
+import { appTransition, targetAppStatus, WORKSPACE_BOX_COLUMNS } from './status'
 import { APP_CONNECTION_COLUMNS, SLOT_HOLDING_STATUSES, isAppSlug, type AppSlug, type AppStatus } from './types'
 
 type Client = SupabaseClient<Database>
@@ -139,7 +139,7 @@ export async function syncWorkspaceApps(supabase: Client, workspaceId: number, {
     const { data: apps } = await selectMany(supabase, 'workspace_apps', ['app_slug', 'status'] as const, { workspace_id: workspaceId })
     if (!apps?.length) return
 
-    const { data: workspace } = await selectMaybeSingle(supabase, 'workspaces', ['boxes_archived_at', 'boxes_deleted_at'] as const, { id: workspaceId })
+    const { data: workspace } = await selectMaybeSingle(supabase, 'workspaces', WORKSPACE_BOX_COLUMNS, { id: workspaceId })
     const target: AppStatus = forceUninstall || !workspace ? 'uninstalled' : targetAppStatus(workspace)
 
     for (const app of apps) {

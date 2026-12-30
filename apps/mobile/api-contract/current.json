@@ -24782,6 +24782,17 @@
                                                 "version"
                                             ],
                                             "type": "object"
+                                        },
+                                        "welcome": {
+                                            "enum": [
+                                                "machine",
+                                                "data",
+                                                "agents",
+                                                "waiting",
+                                                "failed"
+                                            ],
+                                            "nullable": true,
+                                            "type": "string"
                                         }
                                     },
                                     "required": [

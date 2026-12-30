@@ -55,6 +55,9 @@ export const SLOT_HOLDING_STATUSES: readonly AppConnectionStatus[] = ['connectin
 
 export const WORKSPACE_APP_COLUMNS = ['workspace_id', 'app_slug', 'status', 'slots', 'trial_ends_at', 'trial_reminder_sent_at', 'trial_settled_at', 'frozen_at'] as const
 
+// What handling a message of a coworker's Slack app or Telegram bot needs of its connection.
+export const CHANNEL_CONNECTION_COLUMNS = ['id', 'workspace_id', 'label', 'status', 'pause_reason', 'provider_account_id', 'provider_member_id', 'provider_credentials'] as const
+
 export const APP_CONNECTION_COLUMNS = [
     'id',
     'workspace_id',

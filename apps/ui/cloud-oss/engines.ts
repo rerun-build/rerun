@@ -59,6 +59,9 @@ export const DESKTOP_DIRECT = true
 // A self-hosted server is never archived for an unpaid plan, so a paid one has nothing to restore.
 export async function requestBoxRestore(_workspaceId: number): Promise<void> {}
 
+// Nor is it put to sleep when nobody uses it: it runs for as long as its owner keeps it on.
+export async function requestWorkspaceWake(_workspaceId: number): Promise<void> {}
+
 export async function restartManagedEngine(_instanceId: string): Promise<void> {
     throw new Error('Restart this server from the machine it runs on.')
 }

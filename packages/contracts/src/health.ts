@@ -386,9 +386,33 @@ export type MachineUpdateState = (typeof MACHINE_UPDATE_STATES)[number]
 export const machineUpdateSchema = z.object({ state: z.enum(MACHINE_UPDATE_STATES), version: z.string() })
 export type MachineUpdate = z.infer<typeof machineUpdateSchema>
 
+// Where the return of a workspace's archived machine stands. `waiting`: no machine could take it yet, it
+// is tried again on its own; `failed`: it landed and does not answer, a person is on it.
+export const RESTORE_STAGES = ['machine', 'data', 'agents', 'waiting', 'failed'] as const
+export type RestoreStage = (typeof RESTORE_STAGES)[number]
+
+// The welcome over the app while a workspace nobody used for a while wakes. `ready`: the machine
+// answers, the moment before the app is handed back.
+export type WelcomeStage = RestoreStage | 'ready'
+
+// `waiting` and `failed` have no share of their own: the bar turns indeterminate or goes away.
+const WELCOME_SHARE: Record<WelcomeStage, number | null> = { machine: 0.15, data: 0.5, agents: 0.85, ready: 1, waiting: null, failed: null }
+
+export function welcomeProgress(stage: WelcomeStage): number | null {
+    return WELCOME_SHARE[stage]
+}
+
+// How many of the coworkers shown are awake at that stage.
+export function welcomeAwake(stage: WelcomeStage, total: number): number {
+    return Math.floor((welcomeProgress(stage) ?? 0) * total)
+}
+
 export const machineHealthViewSchema = z.object({
     // What stopped the machine, while it is away. Optional for the builds of the hub before it.
     transition: machineTransitionViewSchema.nullable().optional(),
+    // Set while the workspace wakes from its sleep, beside a `transition` of `restoring` for the builds
+    // before it. Left out otherwise.
+    welcome: z.enum(RESTORE_STAGES).nullable().optional(),
     alert: z
         .object({
             kind: z.enum(MACHINE_ALERT_KINDS),

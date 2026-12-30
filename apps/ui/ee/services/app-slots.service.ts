@@ -52,7 +52,7 @@ export type SlotState = {
 
 export async function readSlotState(supabase: Client, workspaceId: number, slug: AppSlug): Promise<SlotState> {
     const [{ data: workspace }, { data: app }, { data: holding }, { data: claim }, storeOptions] = await Promise.all([
-        selectMaybeSingle(supabase, 'workspaces', [...SLOT_SUBSCRIPTION_COLUMNS, 'subscription_status', 'boxes_archived_at', 'pause_ends_at', 'billing_provider'] as const, { id: workspaceId }),
+        selectMaybeSingle(supabase, 'workspaces', [...SLOT_SUBSCRIPTION_COLUMNS, 'subscription_status', 'boxes_archived_at', 'asleep_at', 'pause_ends_at', 'billing_provider'] as const, { id: workspaceId }),
         selectMaybeSingle(supabase, 'workspace_apps', ['slots', 'status', 'trial_ends_at', 'trial_settled_at'] as const, { workspace_id: workspaceId, app_slug: slug }),
         selectMany(supabase, 'app_connections', ['id', 'status', 'pause_reason'] as const, { workspace_id: workspaceId, app_slug: slug, status: [...SLOT_HOLDING_STATUSES] }),
         selectMaybeSingle(supabase, 'app_trial_claims', ['id'] as const, { workspace_id: workspaceId, app_slug: slug }),
@@ -66,7 +66,7 @@ export async function readSlotState(supabase: Client, workspaceId: number, slug:
         app: app ?? null,
         holding: holding ?? [],
         trialClaimed: !!claim,
-        boxesArchived: !!workspace?.boxes_archived_at,
+        boxesArchived: !!workspace?.boxes_archived_at && !workspace.asleep_at,
         paused: !!workspace?.pause_ends_at && Date.parse(workspace.pause_ends_at) > Date.now(),
         subscriptionStatus: workspace?.subscription_status ?? null,
         storeSlots: storeSlotsOfAddon(storeOptions, appDefinition(slug).addonKey),

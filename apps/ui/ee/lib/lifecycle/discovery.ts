@@ -235,13 +235,13 @@ async function loadCalendarFacts(supabase: Client, userIds: string[], workspaceI
 }
 
 // The workspaces a declined payment has just paused: still past due, since `payment_failed_at` stays
-// after a payment that went through.
+// after a payment that went through. One asleep when its payment failed is paused later, and told then.
 async function findPausedAfterDecline(supabase: Client, now: Date): Promise<Set<number>> {
     const data = rowsOrThrow('workspaces', await selectMany(
         supabase,
         'workspaces',
         ['id'] as const,
-        { boxes_archived_at: { gte: since(now, LIFECYCLE_SEQUENCES.workspace_paused.maxAgeMs, lifecycleFloor()) }, payment_failed_at: { notNull: true }, subscription_status: 'past_due' },
+        { boxes_archived_at: { gte: since(now, LIFECYCLE_SEQUENCES.workspace_paused.maxAgeMs, lifecycleFloor()) }, asleep_at: { isNull: true }, payment_failed_at: { notNull: true }, subscription_status: 'past_due' },
         { column: 'boxes_archived_at', ascending: false },
         CANDIDATE_LIMIT,
     ))
