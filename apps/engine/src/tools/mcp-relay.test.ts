@@ -215,20 +215,22 @@ describe('relayMcpServer with untrusted text', () => {
 })
 
 describe('withPooledRelays', () => {
-    it('relays the servers the pool reaches and leaves the others as declared', async () => {
+    it('relays the servers the pool reaches, leaves the others as declared, and names the remote ones that never answered', async () => {
         pool.reachable.add('discord')
         const agent = { id: 'relay-agent', env: {}, config: { tools: {} } } as never
         const servers = [
             { name: 'discord', command: 'npx', args: [], env: {}, headers: {} },
             { name: 'down', url: 'https://down.example/mcp', args: [], env: {}, headers: {} },
+            { name: 'local', command: 'npx', args: [], env: {}, headers: {} },
         ]
         const { servers: relayed, leftOut } = await withPooledRelays(agent, servers)
         expect(relayed[0]!.relay?.name).toBe('discord')
-        expect(relayed[1]).toEqual(servers[1])
-        expect(leftOut).toEqual([])
+        expect(relayed.slice(1)).toEqual(servers.slice(1))
+        expect(leftOut).toEqual(['down'])
         expect(pool.acquired).toEqual([
             { agentId: 'relay-agent', name: 'discord', cwd: workspaceDir('relay-agent') },
             { agentId: 'relay-agent', name: 'down', cwd: workspaceDir('relay-agent') },
+            { agentId: 'relay-agent', name: 'local', cwd: workspaceDir('relay-agent') },
         ])
     })
 
@@ -246,7 +248,7 @@ describe('withPooledRelays', () => {
         ]
         const { servers: relayed, leftOut } = await withPooledRelays(agent, servers, undefined, declared)
         expect(relayed.map(server => server.name)).toEqual(['app', 'own'])
-        expect(leftOut).toEqual(['cms'])
+        expect(leftOut).toEqual(['cms', 'app', 'own'])
     })
 
     it('leaves out a custom server of the Vault that refused the run without telling it unreachable', async () => {

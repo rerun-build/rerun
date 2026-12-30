@@ -12,7 +12,7 @@ import { acquireMcp, agentMcpSpawn, mcpBearerFor, type PooledMcp } from './mcp-p
 import { agentConnectorStates } from './mcp-index.js'
 import type { AgentMcpServer } from '../vault/runtime.js'
 import { findVaultItem } from '../vault/store.js'
-import { mcpToolNameFor, modelReadyMcpTool, type McpCallResult, type McpTool } from './mcp.js'
+import { mcpToolNameFor, modelReadyMcpTool, resolveTransport, type McpCallResult, type McpTool } from './mcp.js'
 import { capToolResult, TOOL_RESULT_CHAR_LIMIT } from './builtin/tool-result-file.js'
 import { logger } from '../lib/logger.js'
 import type { GuardText } from '../security/guard.js'
@@ -121,8 +121,10 @@ export async function serveRelaysOverHttp(servers: RunMcpServer[], callOptions: 
 }
 
 // Each server the pool can hold carries its relay; one it cannot reach stays as declared, and the CLI
-// dials it itself as it always did. `declared` are the servers as the agent declares them, before they
-// were prepared: the relay reads its OAuth bearer from them on every call.
+// dials it itself as it always did. A remote one that never answered is named in `leftOut` all the same:
+// the CLI may well give up on it too, and the coworker would be told it is connected (RER-2016).
+// `declared` are the servers as the agent declares them, before they were prepared: the relay reads its
+// OAuth bearer from them on every call.
 //
 // A custom server of the Vault the pool cannot reach is left out of the run instead: handed to the CLI,
 // its keys would sit in the CLI's arguments, which any process of the coworker reads (RER-1627). When it
@@ -141,11 +143,11 @@ export async function withPooledRelays(agent: Pick<LoadedAgent, 'id' | 'env' | '
                 logger.warn({ agent: agent.id, server: server.name }, 'mcp: a custom server of the Vault the pool could not reach is left out of the run')
                 return { server: null, unreachable }
             }
-            return { server, unreachable: false }
+            return { server, unreachable: unreachable && resolveTransport(server) !== 'stdio' }
         })
     )
     return {
         servers: held.flatMap(entry => (entry.server ? [entry.server] : [])),
-        leftOut: held.flatMap((entry, index) => (entry.server === null && entry.unreachable ? [servers[index]!.name] : [])),
+        leftOut: held.flatMap((entry, index) => (entry.unreachable ? [servers[index]!.name] : [])),
     }
 }

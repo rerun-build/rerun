@@ -26,10 +26,11 @@ function hasOtherInstances(state: ConnectorServerState, states: Map<string, Conn
 
 // A catalog app's server reaches the hub with request headers whether or not the user connected
 // the account behind it, so for those the registry status is the only truthful answer.
-function connectorAuth(state: ConnectorServerState, states: Map<string, ConnectorServerState>): string {
+function connectorAuth(state: ConnectorServerState, states: Map<string, ConnectorServerState>, silent: boolean): string {
     const app = describeConnectorState(state, states)
     if (state.status === 'needs_auth') return `not connected yet (${app})`
     if (state.status === 'needs_config') return `not set up yet (${app})`
+    if (silent) return `${MCP_LEFT_OUT_NOTE} (${app})`
     return `connected (${app})`
 }
 
@@ -64,7 +65,7 @@ export async function catalogAppSignInNote(agent: Pick<LoadedAgent, 'id' | 'conf
 }
 
 // Never the dial's own error: it can carry the server's address and the keys in it (RER-1627).
-export const MCP_LEFT_OUT_NOTE = 'did not answer when this run started, so its tools are not in this run; it is dialed again on the next run, tell the user if the task needs it'
+export const MCP_LEFT_OUT_NOTE = 'did not answer when this run started, so its tools may be missing from this run; it is dialed again on the next run, tell the user if the task needs a tool you cannot find'
 
 // `heldBack` is the catalog of a run that does not send its MCP tools to the model: it is told how
 // many each server holds, and how to find and run them.
@@ -89,9 +90,10 @@ export async function buildMcpIndex(agent: LoadedAgent, provider?: Provider, hel
             const state = states.get(server.name)
             const signInStep = mcpSignInStep(agent, server, state)
             let auth = transport === 'stdio' ? commandWhere(server) : serverCarriesCredential(server) ? 'authenticated with a key in its url' : `not signed in — if its tools answer that sign-in is required, ${signInStep}`
-            if (state) auth = connectorAuth(state, states)
+            const silent = unreachable.includes(server.name)
+            if (state) auth = connectorAuth(state, states, silent)
             else if (server.vaultItemId && vaultServerSignedOut(server.name, agent)) auth = `not signed in yet — ${signInStep}; every call to its tools fails until then`
-            else if (unreachable.includes(server.name)) auth = MCP_LEFT_OUT_NOTE
+            else if (silent) auth = MCP_LEFT_OUT_NOTE
             else if (Object.keys(server.headers).length > 0) auth = 'authenticated via request headers'
             else if (await tokenSlotFor(agent.id, server).load().catch(() => null)) auth = 'authenticated (OAuth)'
             return `- ${server.name} (${transport}): ${auth}${toolCounts ? `, ${toolCounts.get(server.name) ?? 0} tools` : ''}`

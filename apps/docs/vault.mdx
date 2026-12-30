@@ -186,7 +186,7 @@ The API key, the headers and the key in the address of an MCP server you added a
 
 A value the server's command also reads, or reads as a file, stays a variable of the coworkers, as does every **Secret** and the key of an app of the library.
 
-Since only Rerun dials the server, a remote server that does not answer when a coworker starts a task is called up to three times, a few seconds apart. If it still does not answer, the coworker does that task without it and knows it is out of reach: it tells you when the task needs it, and the server is called again on its next task.
+Since only Rerun dials the server, a remote server that does not answer when a coworker starts a task is called up to three times, a few seconds apart. If it still does not answer, or answers that it is down (a 5xx error), the coworker starts with the tools the server listed last time, and the server is called again as soon as the coworker uses one. A server that never listed its tools to this coworker is out of reach for that task: the coworker knows it, tells you when the task needs it, and the server is called again on its next task. The apps of the library work the same way.
 
 To check it before going live, ask the coworker to run `env` in its shell: the key is not there. Then ask it to use one of the server's tools: the call goes through.
 

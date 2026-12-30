@@ -7,7 +7,7 @@ process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-mcp-index-'))
 process.env.RERUN_API_KEY = ''
 
 const { describe, expect, it } = await import('vitest')
-const { buildMcpIndex, describeConnectorState, mcpSignInStep } = await import('./mcp-index.js')
+const { MCP_LEFT_OUT_NOTE, buildMcpIndex, describeConnectorState, mcpSignInStep } = await import('./mcp-index.js')
 const { saveToken } = await import('./mcp-auth.js')
 const { createVaultItem } = await import('../vault/store.js')
 const { saveVaultToken } = await import('../vault/tokens.js')
@@ -48,6 +48,17 @@ describe('buildMcpIndex', () => {
             '- oauthed (sse): authenticated (OAuth)',
             '- local (stdio): local command',
         ])
+    })
+
+    // RER-2016: told "connected", the coworker hunted for the Sheets tools its run never had.
+    it('says a catalog app that did not answer is out of reach, and one to connect is still to connect', async () => {
+        await writeRegistry('idx-silent', {
+            'google-sheets': { status: 'active', mcpServers: ['google-sheets'], installedAt: '2026-12-01T00:00:00.000Z' },
+            gmail: { status: 'needs_auth', mcpServers: ['gmail'], installedAt: '2026-12-01T00:00:00.000Z' },
+        })
+        const hosted = (name: string) => ({ name, url: `https://hub.example/api/mcp/composio/${name}`, headers: HUB_HEADERS })
+        const index = await buildMcpIndex(agentWith('idx-silent', [hosted('google-sheets'), hosted('gmail')]), undefined, undefined, ['google-sheets', 'gmail'])
+        expect(index.split('\n\n')[1].split('\n')).toEqual([`- google-sheets (http): ${MCP_LEFT_OUT_NOTE} (app "google-sheets")`, '- gmail (http): not connected yet (app "gmail")'])
     })
 
     it('sends a server without a sign-in to the Connect card, or to the Apps panel when the agent has no card', async () => {
