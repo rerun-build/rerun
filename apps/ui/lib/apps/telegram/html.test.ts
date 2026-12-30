@@ -58,4 +58,11 @@ describe('markdownToTelegramHtml on long lines', () => {
         expect(markdownToTelegramHtml('### Next steps ###')).toBe('<b>Next steps</b>')
         expect(markdownToTelegramHtml('![chart](https://acme.test/c.png)')).toBe('<a href="https://acme.test/c.png">chart</a>')
     })
+
+    it('keeps reserved control characters out of the output', () => {
+        const input = '`real`' + '\u00000\u0000'.repeat(100)
+        const out = markdownToTelegramHtml(input)
+        expect(out.match(/<code>/g) ?? []).toHaveLength(1)
+        expect(out.length).toBeLessThan(input.length)
+    })
 })

@@ -1,6 +1,6 @@
 import { stripAttachmentsRef } from '@rerun/contracts'
 
-import { atxHeading, replaceEmphasis, replaceMarkdownLinks } from '@/lib/markdown-line'
+import { atxHeading, replaceEmphasis, replaceMarkdownLinks, stripControlSentinels } from '@/lib/markdown-line'
 
 // A coworker writes Markdown; Slack reads its own mrkdwn (https://docs.slack.dev/messaging/formatting-message-text):
 // *bold*, _italic_, ~strike~, <url|label>, no headings, no tables, and &, <, > escaped.
@@ -32,7 +32,7 @@ function withoutBroadcastTokens(markdown: string): string {
 }
 
 export function stripBroadcasts(markdown: string): string {
-    return withoutBroadcastTokens(markdown).replace(/(^|\s)@(channel|here|everyone)\b/g, '$1$2')
+    return withoutBroadcastTokens(stripControlSentinels(markdown)).replace(/(^|\s)@(channel|here|everyone)\b/g, '$1$2')
 }
 
 function escapeText(text: string): string {
@@ -77,7 +77,7 @@ function isTableLine(line: string): boolean {
 }
 
 export function markdownToMrkdwn(markdown: string): string {
-    const lines = stripAttachmentsRef(markdown).replace(/\r\n/g, '\n').split('\n')
+    const lines = stripControlSentinels(stripAttachmentsRef(markdown)).replace(/\r\n/g, '\n').split('\n')
     const out: string[] = []
     let inFence = false
     let inTable = false

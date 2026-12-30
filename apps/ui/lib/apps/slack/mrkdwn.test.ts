@@ -78,6 +78,22 @@ describe('markdownToMrkdwn on long lines', () => {
         expect(markdownToMrkdwn('### Next steps ###')).toBe('*Next steps*')
         expect(markdownToMrkdwn('![chart](https://acme.test/c.png) [a [b](https://acme.test)')).toBe('<https://acme.test/c.png|chart> <https://acme.test|a [b>')
     })
+
+    it('keeps reserved control characters out of the output', () => {
+        const input = '`real`' + '\u00000\u0000'.repeat(100)
+        const out = markdownToMrkdwn(input)
+        expect(out.match(/`real`/g) ?? []).toHaveLength(1)
+        expect(out.length).toBeLessThan(input.length)
+    })
+
+    it.each([
+        ['a link', '[site](https://acme.test)', '\u00010\u0001', '<https://acme.test|site>'],
+        ['a mention', '<#C123|sales>', '\u00030\u0003', '<#C123|sales>'],
+    ])('writes %s once when reserved control characters follow it', (_name, source, reserved, written) => {
+        const out = markdownToMrkdwn(source + reserved.repeat(100))
+        expect(out.split(written)).toHaveLength(2)
+        expect(out).not.toMatch(/[\u0000-\u0003]/)
+    })
 })
 
 describe('stripBroadcasts', () => {
@@ -89,5 +105,9 @@ describe('stripBroadcasts', () => {
             expect(stripBroadcasts(text), text).toBe(before(text))
         }
         expect(stripBroadcasts('Hi <!here|team<b> and <!channel>')).toBe('Hi here and channel')
+    })
+
+    it('reads a broadcast written around a reserved control character', () => {
+        for (const text of ['Hi @chan\u0000nel', 'Hi <!chan\u0001nel>', 'Hi \u0003@channel']) expect(markdownToMrkdwn(stripBroadcasts(text))).toBe('Hi channel')
     })
 })

@@ -6,6 +6,13 @@ const LINK_TARGET_STOP = /[\s)]/g
 
 const isSpace = (char: string) => SPACE.test(char)
 
+// Reserved by the Telegram and Slack converters for their own placeholders: never part of their input.
+const CONTROL_SENTINELS = /[\u0000-\u0003]/g
+
+export function stripControlSentinels(text: string): string {
+    return text.replace(CONTROL_SENTINELS, '')
+}
+
 export type AtxHeading = { level: number; text: string }
 
 // `## Title ##` read as `/^(#{1,6})\s+(.+?)\s*#*$/` reads it (`\s*#*\s*$` with `spacesAfterHashes`):

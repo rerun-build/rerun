@@ -1,6 +1,6 @@
 import { stripAttachmentsRef } from '@rerun/contracts'
 import { splitForSlack } from '@/lib/apps/slack/mrkdwn'
-import { atxHeading, replaceEmphasis, replaceMarkdownLinks } from '@/lib/markdown-line'
+import { atxHeading, replaceEmphasis, replaceMarkdownLinks, stripControlSentinels } from '@/lib/markdown-line'
 
 // A coworker writes Markdown; Telegram reads a small HTML (https://core.telegram.org/bots/api#html-style):
 // <b>, <i>, <s>, <code>, <pre>, <a href>, <blockquote>, no headings, no lists, no tables, and &, <, >
@@ -44,7 +44,7 @@ function isTableLine(line: string): boolean {
 }
 
 export function markdownToTelegramHtml(markdown: string): string {
-    const lines = stripAttachmentsRef(markdown).replace(/\r\n/g, '\n').split('\n')
+    const lines = stripControlSentinels(stripAttachmentsRef(markdown)).replace(/\r\n/g, '\n').split('\n')
     const out: string[] = []
     let block: string[] | null = null
     let inTable = false
