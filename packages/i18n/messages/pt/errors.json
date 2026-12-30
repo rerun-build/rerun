@@ -60,6 +60,7 @@
     "conversationNotArchivable": "Geral não pode ser arquivado nem excluído.",
     "conversationDeleteEngineOutdated": "Atualize a máquina deste workspace para excluir conversas. Enquanto isso, você pode arquivá-las.",
     "threadFoldersEngineOutdated": "Atualize a máquina deste workspace para organizar as conversas em pastas.",
+    "healthDataUnavailable": "Atualize a máquina deste workspace para compartilhar seus dados de saúde.",
     "threadFolderNotFound": "Esta pasta não existe mais. Atualize a lista para ver as pastas atuais.",
     "threadFolderTooDeep": "Uma subpasta não pode conter outra pasta.",
     "generalNotResettable": "Este Geral não pode ser redefinido.",

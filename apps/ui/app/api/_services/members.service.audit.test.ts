@@ -9,6 +9,7 @@ vi.mock('@/supabase/session/getServerSession', () => ({ getSessionIdentity: vi.f
 vi.mock('@rerun/cloud/email', () => ({ EMAIL_DELIVERY: false, sendWorkspaceInviteEmail: vi.fn(), BANNER_WARM_BACKGROUND_MS: 0, emailBoardBanner: vi.fn() }))
 vi.mock('next/server', () => ({ after: vi.fn() }))
 vi.mock('@/app/api/_services/remote-computers.service', () => ({ revokeMemberComputers: vi.fn(async () => {}) }))
+vi.mock('@/app/api/_services/health-data.service', () => ({ forgetMemberHealthData: vi.fn(async () => {}) }))
 vi.mock('@/app/api/_services/audit.service', () => ({ recordAudit: mocks.recordAudit }))
 
 const { removeMember } = await import('./members.service')

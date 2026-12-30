@@ -10,6 +10,7 @@ import { agentViewSchema, boardAgentSchema, boxSchema, coworkerEmailLevelPatchSc
 import { coworkerAddressAvailabilitySchema, coworkerAddressQuerySchema } from './coworker-address.js'
 import { clientConfigSchema } from './client.js'
 import { machineHealthViewSchema, machineSaturationViewSchema } from './health.js'
+import { healthDataViewSchema, sendHealthDaysSchema, setHealthSharingSchema } from './health-data.js'
 import { planNudgeRecordSchema, planNudgeStateSchema } from './plan-nudge.js'
 import { markWhatsNewSeenSchema, whatsNewFeedSchema, whatsNewQuerySchema } from './whats-new.js'
 import { referralViewSchema } from './referral.js'
@@ -265,6 +266,11 @@ export const mobileApi = {
     deleteAccount: hubEndpoint({ method: 'DELETE', path: '/api/v1/me/account', body: deleteAccountRequestSchema, response: 'none', errors: { 403: accountDeletionRefusalSchema, 409: accountDeletionRefusalSchema } }),
     getNotificationPrefs: hubEndpoint({ method: 'GET', path: '/api/v1/me/notifications', response: notificationPrefsSchema }),
     updateNotificationPrefs: hubEndpoint({ method: 'PATCH', path: '/api/v1/me/notifications', body: notificationPrefsPatchSchema, response: notificationPrefsSchema }),
+    // The health data of the person's phone their coworkers read (`HealthDataView`). 409 where `available` is false.
+    getHealthData: hubEndpoint({ method: 'GET', path: '/api/v1/me/health-data', response: healthDataViewSchema }),
+    shareHealthData: hubEndpoint({ method: 'PUT', path: '/api/v1/me/health-data', body: setHealthSharingSchema, response: healthDataViewSchema, errors: { 409: hubErrorSchema } }),
+    stopSharingHealthData: hubEndpoint({ method: 'DELETE', path: '/api/v1/me/health-data', response: healthDataViewSchema, errors: { 409: hubErrorSchema } }),
+    sendHealthDays: hubEndpoint({ method: 'POST', path: '/api/v1/me/health-data/days', body: sendHealthDaysSchema, response: healthDataViewSchema, errors: { 409: hubErrorSchema } }),
     registerDevice: hubEndpoint({ method: 'POST', path: '/api/v1/me/devices', body: deviceTokenSchema, response: 'none' }),
     unregisterDevice: hubEndpoint({ method: 'DELETE', path: '/api/v1/me/devices', body: deviceTokenSchema, response: 'none' }),
     // The builds that turn push on one workspace at a time: the older ones keep `registerDevice`, every workspace.

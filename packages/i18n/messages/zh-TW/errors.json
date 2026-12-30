@@ -60,6 +60,7 @@
     "conversationNotArchivable": "一般對話無法封存或刪除。",
     "conversationDeleteEngineOutdated": "請更新此工作區的機器以刪除對話。在此之前可以先封存。",
     "threadFoldersEngineOutdated": "請更新此工作區的機器，才能將對話分類到資料夾。",
+    "healthDataUnavailable": "請更新此工作區的機器，以分享您的健康資料。",
     "threadFolderNotFound": "此資料夾已不存在。請重新整理清單以查看目前的資料夾。",
     "threadFolderTooDeep": "子資料夾中不能再放資料夾。",
     "generalNotResettable": "無法重設此一般對話。",

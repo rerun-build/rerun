@@ -1,9 +1,10 @@
 import 'server-only'
 import { createHash, randomBytes } from 'node:crypto'
 
-import { FOREMAN_AGENT_ID, REMOTE_COMPUTER_TOKEN_PREFIX, REMOTE_WS_PATH, computerHandleOf, remoteHandleFromName, type RemoteComputerIdentity, type RemoteComputerRule, type RemoteComputerSettingsPatch, type RemoteComputerView, type RemoteJob, type RemoteJobLogs, type RemoteOs } from '@rerun/contracts'
+import { REMOTE_COMPUTER_TOKEN_PREFIX, REMOTE_WS_PATH, computerHandleOf, remoteHandleFromName, type RemoteComputerIdentity, type RemoteComputerRule, type RemoteComputerSettingsPatch, type RemoteComputerView, type RemoteJob, type RemoteJobLogs, type RemoteOs } from '@rerun/contracts'
 
 import type { Database } from '@/app/api/database.types'
+import { agentIdMaps } from '@/app/api/_services/agent-id-maps'
 import { engineSocketUrl } from '@/app/api/_services/engine-socket.service'
 import { buildBaseUrl } from '@/lib/engine/base-url'
 import { getEngineHealth, supportsRemoteComputers } from '@/lib/engine/client'
@@ -14,7 +15,7 @@ import { EngineRequestError } from '@/lib/engine/client'
 import type { EngineConnection } from '@/lib/engine/types'
 import { AppError } from '@/lib/i18n/action-error'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
-import { selectAll, selectCount, selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
+import { selectAll, selectCount, selectMaybeSingle } from '@/supabase/supabase-helpers'
 
 // The computers people link to a workspace from the desktop app. The hub holds who they are and the
 // token each app keeps (its hash only); the workspace's engine holds the socket, the rules and the
@@ -216,13 +217,6 @@ type CoworkerApprovals = RemoteComputerView['settings']['coworkers']
 // The engine knows a coworker by its own id, the apps by the hub's. The Chief of Staff is `foreman` on
 // both, though its row of `agents` has an id of its own. An id with no match (a coworker deleted
 // since) is kept as it is.
-async function agentIdMaps(workspaceId: number): Promise<{ toEngine: Map<string, string>; toHub: Map<string, string> }> {
-    const { data, error } = await selectMany(createServiceRoleClient(), 'agents', ['id', 'engine_agent_id'] as const, { workspace_id: workspaceId })
-    if (error) throw new Error(error.message)
-    const pairs = (data ?? []).flatMap(agent => (agent.engine_agent_id && agent.engine_agent_id !== FOREMAN_AGENT_ID ? [[agent.id, agent.engine_agent_id] as const] : []))
-    return { toEngine: new Map(pairs), toHub: new Map(pairs.map(([hub, engine]) => [engine, hub])) }
-}
-
 const renamed = (coworkers: CoworkerApprovals, ids: Map<string, string>): CoworkerApprovals => coworkers.map(approval => ({ ...approval, agentId: ids.get(approval.agentId) ?? approval.agentId }))
 
 async function withHubAgentIds(workspaceId: number, views: RemoteComputerView[]): Promise<RemoteComputerView[]> {

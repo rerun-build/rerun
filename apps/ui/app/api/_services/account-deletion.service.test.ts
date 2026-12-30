@@ -9,10 +9,12 @@ const mocks = vi.hoisted(() => ({
     listAvatars: vi.fn(),
     removeAvatars: vi.fn(),
     revokeMemberComputers: vi.fn(async () => {}),
+    forgetMemberHealthData: vi.fn(async () => {}),
     leaveOrganizations: vi.fn(async () => {}),
 }))
 
 vi.mock('@/app/api/_services/remote-computers.service', () => ({ revokeMemberComputers: mocks.revokeMemberComputers }))
+vi.mock('@/app/api/_services/health-data.service', () => ({ forgetMemberHealthData: mocks.forgetMemberHealthData }))
 vi.mock('@rerun/cloud/organizations.server', () => ({ leaveOrganizations: mocks.leaveOrganizations }))
 vi.mock('@rerun/cloud/account', () => ({ subscriptionStillCharges: mocks.subscriptionStillCharges, stopWorkspaceCharges: mocks.stopWorkspaceCharges, uninstallWorkspaceApps: mocks.uninstallWorkspaceApps }))
 
@@ -178,6 +180,7 @@ describe('anonymizeAccount', () => {
         ])
         expect(leave.method).toBe('delete')
         expect(mocks.revokeMemberComputers).toHaveBeenCalledWith(SHARED.id, USER)
+        expect(mocks.forgetMemberHealthData).toHaveBeenCalledWith(SHARED.id, USER)
     })
 
     it('promotes no one when another admin stays', async () => {

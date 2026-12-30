@@ -60,6 +60,7 @@
     "conversationNotArchivable": "Allgemein kann weder archiviert noch gelöscht werden.",
     "conversationDeleteEngineOutdated": "Aktualisiere die Maschine dieses Workspace, um Unterhaltungen zu löschen. Bis dahin kannst du sie archivieren.",
     "threadFoldersEngineOutdated": "Aktualisiere die Maschine dieses Workspace, um Unterhaltungen in Ordner zu sortieren.",
+    "healthDataUnavailable": "Aktualisiere die Maschine dieses Workspace, um deine Gesundheitsdaten zu teilen.",
     "threadFolderNotFound": "Diesen Ordner gibt es nicht mehr. Lade die Liste neu, um die aktuellen Ordner zu sehen.",
     "threadFolderTooDeep": "Ein Unterordner kann keinen weiteren Ordner enthalten.",
     "generalNotResettable": "Dieses Allgemein lässt sich nicht zurücksetzen.",

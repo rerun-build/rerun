@@ -60,6 +60,7 @@
     "conversationNotArchivable": "General no se puede archivar ni eliminar.",
     "conversationDeleteEngineOutdated": "Actualiza la máquina de este workspace para eliminar conversaciones. Mientras tanto, puedes archivarlas.",
     "threadFoldersEngineOutdated": "Actualiza la máquina de este workspace para ordenar las conversaciones en carpetas.",
+    "healthDataUnavailable": "Actualiza la máquina de este workspace para compartir tus datos de salud.",
     "threadFolderNotFound": "Esta carpeta ya no existe. Actualiza la lista para ver las carpetas actuales.",
     "threadFolderTooDeep": "Una subcarpeta no puede contener otra carpeta.",
     "generalNotResettable": "Este General no se puede restablecer.",

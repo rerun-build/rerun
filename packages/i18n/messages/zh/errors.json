@@ -60,6 +60,7 @@
     "conversationNotArchivable": "常规对话无法归档或删除。",
     "conversationDeleteEngineOutdated": "请更新此工作区的机器以删除对话。在此之前可以先归档。",
     "threadFoldersEngineOutdated": "请更新此工作区的机器，以便将对话归类到文件夹。",
+    "healthDataUnavailable": "请更新此工作区的机器，以共享您的健康数据。",
     "threadFolderNotFound": "此文件夹已不存在。请刷新列表查看当前文件夹。",
     "threadFolderTooDeep": "子文件夹中不能再放文件夹。",
     "generalNotResettable": "无法重置此常规对话。",

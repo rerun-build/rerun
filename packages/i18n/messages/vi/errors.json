@@ -60,6 +60,7 @@
     "conversationNotArchivable": "Không thể lưu trữ hoặc xóa General.",
     "conversationDeleteEngineOutdated": "Hãy cập nhật máy của workspace này để xóa cuộc trò chuyện. Trong lúc đó bạn có thể lưu trữ chúng.",
     "threadFoldersEngineOutdated": "Hãy cập nhật máy của workspace này để sắp xếp các cuộc trò chuyện vào thư mục.",
+    "healthDataUnavailable": "Hãy cập nhật máy của workspace này để chia sẻ dữ liệu sức khỏe của bạn.",
     "threadFolderNotFound": "Thư mục này không còn nữa. Hãy làm mới danh sách để xem các thư mục hiện tại.",
     "threadFolderTooDeep": "Thư mục con không thể chứa thư mục khác.",
     "generalNotResettable": "Không thể đặt lại Chung này.",

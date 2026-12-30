@@ -9,6 +9,7 @@ import { recordAudit, type AuditBy } from '@/app/api/_services/audit.service'
 import { moveToOtherWorkspace } from '@/app/api/_services/default-workspace.service'
 import { markTeammateInvited } from '@/app/api/_services/getting-started.service'
 import { displayNameOf, readProfile } from '@/app/api/_services/me.service'
+import { forgetMemberHealthData } from '@/app/api/_services/health-data.service'
 import { revokeMemberComputers } from '@/app/api/_services/remote-computers.service'
 import { BANNER_WARM_BACKGROUND_MS, EMAIL_DELIVERY, emailBoardBanner, sendWorkspaceInviteEmail } from '@rerun/cloud/email'
 import { failure, type ActionFailure, type ErrorCode } from '@/lib/i18n/action-error'
@@ -158,6 +159,7 @@ export async function removeMember(supabase: SupabaseClient<Database>, workspace
     void emitMemberEvent(workspaceId, 'member.removed', { id: targetUserId, email: identity?.email, name: identity?.name })
     void recordAudit(workspaceId, by, { action: 'memberRemoved', target: identity?.name ?? identity?.email ?? targetUserId })
     await revokeMemberComputers(workspaceId, targetUserId).catch(err => console.warn('[members] computers of a removed member left linked until they reconnect', err))
+    await forgetMemberHealthData(workspaceId, targetUserId)
     return { ok: true }
 }
 

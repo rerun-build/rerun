@@ -60,6 +60,7 @@
     "conversationNotArchivable": "General kan niet worden gearchiveerd of verwijderd.",
     "conversationDeleteEngineOutdated": "Werk de machine van deze workspace bij om gesprekken te verwijderen. Archiveren kan intussen wel.",
     "threadFoldersEngineOutdated": "Werk de machine van deze workspace bij om gesprekken in mappen te ordenen.",
+    "healthDataUnavailable": "Werk de machine van deze workspace bij om je gezondheidsgegevens te delen.",
     "threadFolderNotFound": "Deze map bestaat niet meer. Vernieuw de lijst om de huidige mappen te zien.",
     "threadFolderTooDeep": "Een submap kan geen andere map bevatten.",
     "generalNotResettable": "Deze General kan niet opnieuw worden ingesteld.",

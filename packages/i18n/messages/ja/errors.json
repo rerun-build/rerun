@@ -60,6 +60,7 @@
     "conversationNotArchivable": "「全般」はアーカイブも削除もできません。",
     "conversationDeleteEngineOutdated": "会話を削除するには、このワークスペースのマシンを更新してください。それまではアーカイブできます。",
     "threadFoldersEngineOutdated": "会話をフォルダに分けるには、このワークスペースのマシンを更新してください。",
+    "healthDataUnavailable": "ヘルスケアデータを共有するには、このワークスペースのマシンを更新してください。",
     "threadFolderNotFound": "このフォルダはもうありません。一覧を再読み込みして現在のフォルダを確認してください。",
     "threadFolderTooDeep": "サブフォルダの中にフォルダは作れません。",
     "generalNotResettable": "この全般はリセットできません。",

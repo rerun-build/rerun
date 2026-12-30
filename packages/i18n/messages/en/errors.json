@@ -167,6 +167,7 @@
     "conversationNotArchivable": "General can't be archived or deleted.",
     "conversationDeleteEngineOutdated": "Update the machine of this workspace to delete conversations. You can archive them meanwhile.",
     "threadFoldersEngineOutdated": "Update the machine of this workspace to sort conversations into folders.",
+    "healthDataUnavailable": "Update the machine of this workspace to share your health data.",
     "threadFolderNotFound": "This folder is gone. Refresh the list to see the current folders.",
     "threadFolderTooDeep": "A sub-folder can't hold another folder.",
     "generalNotResettable": "This General can't be reset.",

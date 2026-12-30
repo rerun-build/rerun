@@ -5,10 +5,11 @@ import { withServiceRole } from '@/test/service-role'
 import { sessionWithMembership } from '@/test/session-membership'
 import { DAY_MS } from '@rerun/contracts'
 
-const mocks = vi.hoisted(() => ({ revokeMemberComputers: vi.fn(async () => {}), getServerSession: vi.fn(), getAuthUser: vi.fn(), sendWorkspaceInviteEmail: vi.fn(), afterTasks: [] as Promise<unknown>[], emailDelivery: true, scope: null as { organizationId: string | null } | null }))
+const mocks = vi.hoisted(() => ({ revokeMemberComputers: vi.fn(async () => {}), forgetMemberHealthData: vi.fn(async () => {}), getServerSession: vi.fn(), getAuthUser: vi.fn(), sendWorkspaceInviteEmail: vi.fn(), afterTasks: [] as Promise<unknown>[], emailDelivery: true, scope: null as { organizationId: string | null } | null }))
 
 vi.mock('@/supabase/session/getServerSession', () => ({ getServerSession: mocks.getServerSession, getSessionWorkspace: mocks.getServerSession, getAuthUser: mocks.getAuthUser }))
 vi.mock('@/app/api/_services/remote-computers.service', () => ({ revokeMemberComputers: mocks.revokeMemberComputers }))
+vi.mock('@/app/api/_services/health-data.service', () => ({ forgetMemberHealthData: mocks.forgetMemberHealthData }))
 vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@rerun/cloud/email', () => ({ get EMAIL_DELIVERY() { return mocks.emailDelivery }, sendWorkspaceInviteEmail: mocks.sendWorkspaceInviteEmail, BANNER_WARM_BACKGROUND_MS: 0, emailBoardBanner: vi.fn(async () => 'https://app.rerun.build/og/board?sig=x') }))
 vi.mock('@/lib/brand/host-scope', () => ({ requestHostScope: async () => mocks.scope }))
@@ -339,6 +340,7 @@ describe('removeMemberAction', () => {
         const writeOrder = db.chains.filter(chain => writeMethodOf(chain)).map(chain => chain[0].table)
         expect(writeOrder).toEqual(['users', 'workspace_members'])
         expect(mocks.revokeMemberComputers).toHaveBeenCalledWith(WORKSPACE_ID, 'user-2')
+        expect(mocks.forgetMemberHealthData).toHaveBeenCalledWith(WORKSPACE_ID, 'user-2')
     })
 
     it('leaves the active workspace alone when the member is elsewhere', async () => {

@@ -2,6 +2,7 @@ import 'server-only'
 import type { SupabaseClient } from '@supabase/supabase-js'
 
 import type { Database } from '@/app/api/database.types'
+import { forgetMemberHealthData } from '@/app/api/_services/health-data.service'
 import { revokeMemberComputers } from '@/app/api/_services/remote-computers.service'
 import { stopWorkspaceCharges, subscriptionStillCharges, uninstallWorkspaceApps } from '@rerun/cloud/account'
 import type { AccountDeletionBlocker } from '@/lib/auth/account-deletion'
@@ -88,6 +89,7 @@ async function leaveSharedWorkspace(admin: Client, userId: string, workspace: Ow
     const { error } = await admin.from('workspace_members').delete().eq('workspace_id', workspace.id).eq('user_id', userId)
     if (error) throw new Error(error.message)
     await revokeMemberComputers(workspace.id, userId).catch(err => console.warn('[account] computers of a departing member left linked until they reconnect', err))
+    await forgetMemberHealthData(workspace.id, userId)
 }
 
 // The workspace, its agents and its Boxes stay, with the membership that ties them to the
@@ -145,7 +147,10 @@ export async function anonymizeAccount(admin: Client, userId: string): Promise<{
     await leaveOrganizations(userId)
     for (const workspace of workspaces) {
         if (workspace.shared) await leaveSharedWorkspace(admin, userId, workspace)
-        else await shutDownOwnWorkspace(admin, workspace)
+        else {
+            await forgetMemberHealthData(workspace.id, userId)
+            await shutDownOwnWorkspace(admin, workspace)
+        }
     }
 
     await erasePersonalData(admin, userId)

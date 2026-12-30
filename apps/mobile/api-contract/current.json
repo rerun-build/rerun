@@ -26266,6 +26266,652 @@
                 "x-mobile-api": "syncDevicePush"
             }
         },
+        "/api/v1/me/health-data": {
+            "delete": {
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "available": {
+                                            "type": "boolean"
+                                        },
+                                        "sharing": {
+                                            "nullable": true,
+                                            "properties": {
+                                                "access": {
+                                                    "properties": {
+                                                        "agentIds": {
+                                                            "items": {
+                                                                "maxLength": 100,
+                                                                "minLength": 1,
+                                                                "type": "string"
+                                                            },
+                                                            "maxItems": 500,
+                                                            "type": "array"
+                                                        },
+                                                        "everyone": {
+                                                            "type": "boolean"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "everyone",
+                                                        "agentIds"
+                                                    ],
+                                                    "type": "object"
+                                                },
+                                                "deviceId": {
+                                                    "type": "string"
+                                                },
+                                                "kinds": {
+                                                    "items": {
+                                                        "enum": [
+                                                            "steps",
+                                                            "sleep",
+                                                            "heart",
+                                                            "workouts"
+                                                        ],
+                                                        "type": "string"
+                                                    },
+                                                    "type": "array"
+                                                },
+                                                "source": {
+                                                    "enum": [
+                                                        "health-connect",
+                                                        "apple-health"
+                                                    ],
+                                                    "type": "string"
+                                                },
+                                                "syncedAt": {
+                                                    "nullable": true,
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "required": [
+                                                "source",
+                                                "deviceId",
+                                                "kinds",
+                                                "access",
+                                                "syncedAt"
+                                            ],
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "sharing",
+                                        "available"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "409": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": {},
+                                    "properties": {
+                                        "error": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "error"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "A failure the app tells apart"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "stopSharingHealthData"
+            },
+            "get": {
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "available": {
+                                            "type": "boolean"
+                                        },
+                                        "sharing": {
+                                            "nullable": true,
+                                            "properties": {
+                                                "access": {
+                                                    "properties": {
+                                                        "agentIds": {
+                                                            "items": {
+                                                                "maxLength": 100,
+                                                                "minLength": 1,
+                                                                "type": "string"
+                                                            },
+                                                            "maxItems": 500,
+                                                            "type": "array"
+                                                        },
+                                                        "everyone": {
+                                                            "type": "boolean"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "everyone",
+                                                        "agentIds"
+                                                    ],
+                                                    "type": "object"
+                                                },
+                                                "deviceId": {
+                                                    "type": "string"
+                                                },
+                                                "kinds": {
+                                                    "items": {
+                                                        "enum": [
+                                                            "steps",
+                                                            "sleep",
+                                                            "heart",
+                                                            "workouts"
+                                                        ],
+                                                        "type": "string"
+                                                    },
+                                                    "type": "array"
+                                                },
+                                                "source": {
+                                                    "enum": [
+                                                        "health-connect",
+                                                        "apple-health"
+                                                    ],
+                                                    "type": "string"
+                                                },
+                                                "syncedAt": {
+                                                    "nullable": true,
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "required": [
+                                                "source",
+                                                "deviceId",
+                                                "kinds",
+                                                "access",
+                                                "syncedAt"
+                                            ],
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "sharing",
+                                        "available"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "getHealthData"
+            },
+            "put": {
+                "parameters": [],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "access": {
+                                        "properties": {
+                                            "agentIds": {
+                                                "items": {
+                                                    "maxLength": 100,
+                                                    "minLength": 1,
+                                                    "type": "string"
+                                                },
+                                                "maxItems": 500,
+                                                "type": "array"
+                                            },
+                                            "everyone": {
+                                                "type": "boolean"
+                                            }
+                                        },
+                                        "required": [
+                                            "everyone",
+                                            "agentIds"
+                                        ],
+                                        "type": "object"
+                                    },
+                                    "deviceId": {
+                                        "maxLength": 100,
+                                        "minLength": 1,
+                                        "type": "string"
+                                    },
+                                    "kinds": {
+                                        "items": {
+                                            "enum": [
+                                                "steps",
+                                                "sleep",
+                                                "heart",
+                                                "workouts"
+                                            ],
+                                            "type": "string"
+                                        },
+                                        "minItems": 1,
+                                        "type": "array"
+                                    },
+                                    "source": {
+                                        "enum": [
+                                            "health-connect",
+                                            "apple-health"
+                                        ],
+                                        "type": "string"
+                                    }
+                                },
+                                "required": [
+                                    "source",
+                                    "deviceId",
+                                    "kinds",
+                                    "access"
+                                ],
+                                "type": "object"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "available": {
+                                            "type": "boolean"
+                                        },
+                                        "sharing": {
+                                            "nullable": true,
+                                            "properties": {
+                                                "access": {
+                                                    "properties": {
+                                                        "agentIds": {
+                                                            "items": {
+                                                                "maxLength": 100,
+                                                                "minLength": 1,
+                                                                "type": "string"
+                                                            },
+                                                            "maxItems": 500,
+                                                            "type": "array"
+                                                        },
+                                                        "everyone": {
+                                                            "type": "boolean"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "everyone",
+                                                        "agentIds"
+                                                    ],
+                                                    "type": "object"
+                                                },
+                                                "deviceId": {
+                                                    "type": "string"
+                                                },
+                                                "kinds": {
+                                                    "items": {
+                                                        "enum": [
+                                                            "steps",
+                                                            "sleep",
+                                                            "heart",
+                                                            "workouts"
+                                                        ],
+                                                        "type": "string"
+                                                    },
+                                                    "type": "array"
+                                                },
+                                                "source": {
+                                                    "enum": [
+                                                        "health-connect",
+                                                        "apple-health"
+                                                    ],
+                                                    "type": "string"
+                                                },
+                                                "syncedAt": {
+                                                    "nullable": true,
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "required": [
+                                                "source",
+                                                "deviceId",
+                                                "kinds",
+                                                "access",
+                                                "syncedAt"
+                                            ],
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "sharing",
+                                        "available"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "409": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": {},
+                                    "properties": {
+                                        "error": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "error"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "A failure the app tells apart"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "shareHealthData"
+            }
+        },
+        "/api/v1/me/health-data/days": {
+            "post": {
+                "parameters": [],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "days": {
+                                        "items": {
+                                            "properties": {
+                                                "date": {
+                                                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                                                    "type": "string"
+                                                },
+                                                "heart": {
+                                                    "nullable": true,
+                                                    "properties": {
+                                                        "average": {
+                                                            "maximum": 400,
+                                                            "minimum": 0,
+                                                            "nullable": true,
+                                                            "type": "integer"
+                                                        },
+                                                        "max": {
+                                                            "maximum": 400,
+                                                            "minimum": 0,
+                                                            "nullable": true,
+                                                            "type": "integer"
+                                                        },
+                                                        "min": {
+                                                            "maximum": 400,
+                                                            "minimum": 0,
+                                                            "nullable": true,
+                                                            "type": "integer"
+                                                        },
+                                                        "resting": {
+                                                            "maximum": 400,
+                                                            "minimum": 0,
+                                                            "nullable": true,
+                                                            "type": "integer"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "resting",
+                                                        "average",
+                                                        "min",
+                                                        "max"
+                                                    ],
+                                                    "type": "object"
+                                                },
+                                                "sleep": {
+                                                    "nullable": true,
+                                                    "properties": {
+                                                        "end": {
+                                                            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}$",
+                                                            "type": "string"
+                                                        },
+                                                        "minutes": {
+                                                            "maximum": 2880,
+                                                            "minimum": 0,
+                                                            "type": "integer"
+                                                        },
+                                                        "start": {
+                                                            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}$",
+                                                            "type": "string"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "minutes",
+                                                        "start",
+                                                        "end"
+                                                    ],
+                                                    "type": "object"
+                                                },
+                                                "steps": {
+                                                    "maximum": 1000000,
+                                                    "minimum": 0,
+                                                    "nullable": true,
+                                                    "type": "integer"
+                                                },
+                                                "workouts": {
+                                                    "items": {
+                                                        "properties": {
+                                                            "minutes": {
+                                                                "maximum": 2880,
+                                                                "minimum": 0,
+                                                                "type": "integer"
+                                                            },
+                                                            "start": {
+                                                                "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}$",
+                                                                "type": "string"
+                                                            },
+                                                            "type": {
+                                                                "maxLength": 40,
+                                                                "minLength": 1,
+                                                                "type": "string"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "type",
+                                                            "start",
+                                                            "minutes"
+                                                        ],
+                                                        "type": "object"
+                                                    },
+                                                    "maxItems": 20,
+                                                    "type": "array"
+                                                }
+                                            },
+                                            "required": [
+                                                "date",
+                                                "steps",
+                                                "sleep",
+                                                "heart",
+                                                "workouts"
+                                            ],
+                                            "type": "object"
+                                        },
+                                        "maxItems": 31,
+                                        "type": "array"
+                                    },
+                                    "deviceId": {
+                                        "maxLength": 100,
+                                        "minLength": 1,
+                                        "type": "string"
+                                    },
+                                    "timezone": {
+                                        "maxLength": 64,
+                                        "minLength": 1,
+                                        "type": "string"
+                                    }
+                                },
+                                "required": [
+                                    "deviceId",
+                                    "timezone",
+                                    "days"
+                                ],
+                                "type": "object"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "available": {
+                                            "type": "boolean"
+                                        },
+                                        "sharing": {
+                                            "nullable": true,
+                                            "properties": {
+                                                "access": {
+                                                    "properties": {
+                                                        "agentIds": {
+                                                            "items": {
+                                                                "maxLength": 100,
+                                                                "minLength": 1,
+                                                                "type": "string"
+                                                            },
+                                                            "maxItems": 500,
+                                                            "type": "array"
+                                                        },
+                                                        "everyone": {
+                                                            "type": "boolean"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "everyone",
+                                                        "agentIds"
+                                                    ],
+                                                    "type": "object"
+                                                },
+                                                "deviceId": {
+                                                    "type": "string"
+                                                },
+                                                "kinds": {
+                                                    "items": {
+                                                        "enum": [
+                                                            "steps",
+                                                            "sleep",
+                                                            "heart",
+                                                            "workouts"
+                                                        ],
+                                                        "type": "string"
+                                                    },
+                                                    "type": "array"
+                                                },
+                                                "source": {
+                                                    "enum": [
+                                                        "health-connect",
+                                                        "apple-health"
+                                                    ],
+                                                    "type": "string"
+                                                },
+                                                "syncedAt": {
+                                                    "nullable": true,
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "required": [
+                                                "source",
+                                                "deviceId",
+                                                "kinds",
+                                                "access",
+                                                "syncedAt"
+                                            ],
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "sharing",
+                                        "available"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "409": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": {},
+                                    "properties": {
+                                        "error": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "error"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "A failure the app tells apart"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "sendHealthDays"
+            }
+        },
         "/api/v1/me/notifications": {
             "get": {
                 "parameters": [],

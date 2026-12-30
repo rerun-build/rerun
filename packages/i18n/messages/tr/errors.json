@@ -60,6 +60,7 @@
     "conversationNotArchivable": "Genel arşivlenemez veya silinemez.",
     "conversationDeleteEngineOutdated": "Konuşmaları silmek için bu çalışma alanının makinesini güncelleyin. Bu arada arşivleyebilirsiniz.",
     "threadFoldersEngineOutdated": "Konuşmaları klasörlere ayırmak için bu çalışma alanının makinesini güncelleyin.",
+    "healthDataUnavailable": "Sağlık verilerinizi paylaşmak için bu çalışma alanının makinesini güncelleyin.",
     "threadFolderNotFound": "Bu klasör artık yok. Güncel klasörleri görmek için listeyi yenileyin.",
     "threadFolderTooDeep": "Alt klasör başka bir klasör içeremez.",
     "generalNotResettable": "Bu Genel sıfırlanamaz.",

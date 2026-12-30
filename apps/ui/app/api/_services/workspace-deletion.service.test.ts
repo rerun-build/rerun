@@ -15,6 +15,7 @@ vi.mock('@rerun/cloud/organizations.server', () => ({ leaveOrganizations: vi.fn(
 vi.mock('@rerun/cloud/coworker-domain.server', () => ({ releaseWorkspaceCoworkerDomain: mocks.releaseDomain }))
 vi.mock('@rerun/cloud/billing', async importOriginal => ({ ...(await importOriginal<object>()), ...(await import('@/test/cloud-fakes')).CLOUD_ENTITLEMENTS }))
 vi.mock('@/app/api/_services/remote-computers.service', () => ({ revokeMemberComputers: vi.fn(async () => {}) }))
+vi.mock('@/app/api/_services/health-data.service', () => ({ forgetMemberHealthData: vi.fn(async () => {}) }))
 vi.mock('@/lib/apps/lifecycle', () => ({ syncWorkspaceAppsSafely: mocks.uninstallApps }))
 vi.mock('@/ee/lib/billing/stop-billing', () => ({ stopBilling: mocks.stopBilling }))
 

@@ -60,6 +60,7 @@
     "conversationNotArchivable": "لا يمكن أرشفة محادثة عام أو حذفها.",
     "conversationDeleteEngineOutdated": "حدّث جهاز مساحة العمل هذه لحذف المحادثات. يمكنك أرشفتها في الأثناء.",
     "threadFoldersEngineOutdated": "حدّث جهاز مساحة العمل هذه لفرز المحادثات في مجلدات.",
+    "healthDataUnavailable": "حدّث جهاز مساحة العمل هذه لمشاركة بياناتك الصحية.",
     "threadFolderNotFound": "لم يعد هذا المجلد موجودًا. حدّث القائمة لرؤية المجلدات الحالية.",
     "threadFolderTooDeep": "لا يمكن أن يحتوي المجلد الفرعي على مجلد آخر.",
     "generalNotResettable": "لا يمكن إعادة تعيين هذه المحادثة العامة.",
