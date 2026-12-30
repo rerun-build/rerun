@@ -184,7 +184,7 @@
     "loadApiKeysFailed": "Cheile API nu au putut fi încărcate",
     "apiNeedsSubscription": "API-ul {brand} necesită un abonament activ. Activați abonamentul pentru a crea o cheie.",
     "keyNameRequired": "Dați un nume cheii, ca să o puteți recunoaște mai târziu.",
-    "keyNeedsAccess": "Acordați cheii acces la cel puțin un grup de instrumente.",
+    "keyNeedsAccess": "Acordați cheii cel puțin un instrument.",
     "nameTooLongDot": "Folosiți mai puțin de {max} caractere pentru nume.",
     "tooManyActiveKeys": "Acest spațiu de lucru are deja {max} chei active. Revocați una pentru a crea alta.",
     "createKeyFailed": "Cheia nu a putut fi creată",

@@ -364,7 +364,7 @@
             "namePlaceholder": "Claude Code, MacBook",
             "type": "Type",
             "create": "Sleutel aanmaken",
-            "grantsNothing": "Geef de sleutel Lezen of Schrijven op minstens één groep."
+            "grantsNothing": "Geef de sleutel minstens één tool."
         },
         "types": {
             "read_only": {
@@ -377,7 +377,7 @@
             },
             "custom": {
                 "label": "Aangepast",
-                "summary": "Jij kiest, per groep."
+                "summary": "Jij kiest, per tool."
             },
             "import": {
                 "label": "Importeren"
@@ -395,6 +395,11 @@
             "none": "Geen",
             "read": "Lezen",
             "write": "Schrijven"
+        },
+        "tools": {
+            "all": "Alle tools",
+            "search": "Zoek een tool",
+            "noMatch": "Geen tool gevonden."
         },
         "revoked": "{name} ingetrokken",
         "adminOnly": "Alleen een admin kan API-sleutels beheren",

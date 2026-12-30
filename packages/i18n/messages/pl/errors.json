@@ -184,7 +184,7 @@
     "loadApiKeysFailed": "Nie udało się wczytać kluczy API",
     "apiNeedsSubscription": "API {brand} wymaga aktywnej subskrypcji. Wykup ją, aby utworzyć klucz.",
     "keyNameRequired": "Nazwij klucz, aby później go rozpoznać.",
-    "keyNeedsAccess": "Daj kluczowi dostęp do co najmniej jednej grupy narzędzi.",
+    "keyNeedsAccess": "Daj kluczowi co najmniej jedno narzędzie.",
     "nameTooLongDot": "Maksymalna długość nazwy w znakach: {max}.",
     "tooManyActiveKeys": "Limit aktywnych kluczy w tym workspace: {max}. Unieważnij jeden, aby utworzyć kolejny.",
     "createKeyFailed": "Nie udało się utworzyć klucza",

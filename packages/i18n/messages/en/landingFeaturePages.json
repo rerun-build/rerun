@@ -2050,7 +2050,7 @@
                     },
                     "access": {
                         "title": "Choose what it can touch",
-                        "line": "Full access, read only, or group by group."
+                        "line": "Full access, read only, or tool by tool."
                     },
                     "ask": {
                         "title": "Ask what it can do",
@@ -2063,7 +2063,7 @@
                     "1": "Your agent changes",
                     "2": "only what you allow."
                 },
-                "line": "Each connection is read only, full access or set group by group. Deletes need a confirm, and you can cut one off at once."
+                "line": "Each connection is read only, full access or set tool by tool. Deletes need a confirm, and you can cut one off at once."
             },
             "scenes": {
                 "runCompleted": "Run completed",

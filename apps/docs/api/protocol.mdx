@@ -111,7 +111,7 @@ Returned for a malformed request. HTTP status is still `200`.
 | `-32700` | The body is not valid JSON |
 | `-32601` | Unknown method |
 | `-32001` | On `tools/call`: the member who created the key has left the workspace. Create a new key |
-| `-32002` | On `tools/call`: the key's type does not allow this tool. The message says which group it needs. See [Key types](/api/authentication#key-types) |
+| `-32002` | On `tools/call`: the key's type does not allow this tool. The message says why, and what the key would need. See [Key types](/api/authentication#key-types) |
 
 ```json
 { "jsonrpc": "2.0", "id": null, "error": { "code": -32700, "message": "Parse error" } }

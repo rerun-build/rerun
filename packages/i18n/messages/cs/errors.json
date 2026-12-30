@@ -184,7 +184,7 @@
     "loadApiKeysFailed": "Nepodařilo se načíst klíče API",
     "apiNeedsSubscription": "API {brand} vyžaduje aktivní předplatné. Chceš-li vytvořit klíč, spusť předplatné.",
     "keyNameRequired": "Pojmenuj klíč, ať ho později poznáš.",
-    "keyNeedsAccess": "Dej klíči přístup aspoň k jedné skupině nástrojů.",
+    "keyNeedsAccess": "Dej klíči aspoň jeden nástroj.",
     "nameTooLongDot": "Název musí být kratší než {max} znaků.",
     "tooManyActiveKeys": "Aktivních klíčů je tu už {max}. Jeden zneplatni a vytvoř nový.",
     "createKeyFailed": "Nepodařilo se vytvořit klíč",

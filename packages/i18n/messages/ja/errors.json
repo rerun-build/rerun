@@ -184,7 +184,7 @@
     "loadApiKeysFailed": "APIキーを読み込めませんでした",
     "apiNeedsSubscription": "{brand} APIには有効なサブスクリプションが必要です。キーを作成するにはサブスクリプションを開始してください。",
     "keyNameRequired": "あとで見分けられるよう、キーに名前を付けてください。",
-    "keyNeedsAccess": "キーに少なくとも1つのツールグループへのアクセス権を付与してください。",
+    "keyNeedsAccess": "キーに少なくとも1つのツールを許可してください。",
     "nameTooLongDot": "名前は{max}文字以内にしてください。",
     "tooManyActiveKeys": "このワークスペースにはすでに{max}個の有効なキーがあります。新しく作成するには1つ取り消してください。",
     "createKeyFailed": "キーを作成できませんでした",

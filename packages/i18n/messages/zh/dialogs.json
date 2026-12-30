@@ -364,7 +364,7 @@
             "namePlaceholder": "Claude Code, MacBook",
             "type": "类型",
             "create": "创建密钥",
-            "grantsNothing": "请至少为一个分组授予读取或写入权限。"
+            "grantsNothing": "请至少为密钥授予一个工具。"
         },
         "types": {
             "read_only": {
@@ -377,7 +377,7 @@
             },
             "custom": {
                 "label": "自定义",
-                "summary": "由你逐组选择。"
+                "summary": "由你逐个工具选择。"
             },
             "import": {
                 "label": "导入"
@@ -395,6 +395,11 @@
             "none": "无",
             "read": "读取",
             "write": "写入"
+        },
+        "tools": {
+            "all": "所有工具",
+            "search": "查找工具",
+            "noMatch": "没有匹配的工具。"
         },
         "revoked": "已撤销 {name}",
         "adminOnly": "只有管理员可以管理 API 密钥",

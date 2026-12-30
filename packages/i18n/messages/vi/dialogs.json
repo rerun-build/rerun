@@ -364,7 +364,7 @@
             "namePlaceholder": "Claude Code trên MacBook",
             "type": "Loại",
             "create": "Tạo khóa",
-            "grantsNothing": "Hãy cấp cho khóa quyền Đọc hoặc Ghi trên ít nhất một nhóm."
+            "grantsNothing": "Hãy cấp cho khóa ít nhất một công cụ."
         },
         "types": {
             "read_only": {
@@ -377,7 +377,7 @@
             },
             "custom": {
                 "label": "Tùy chỉnh",
-                "summary": "Bạn chọn, từng nhóm một."
+                "summary": "Bạn chọn, từng công cụ một."
             },
             "import": {
                 "label": "Nhập"
@@ -395,6 +395,11 @@
             "none": "Không",
             "read": "Đọc",
             "write": "Ghi"
+        },
+        "tools": {
+            "all": "Tất cả công cụ",
+            "search": "Tìm công cụ",
+            "noMatch": "Không có công cụ nào khớp."
         },
         "revoked": "Đã thu hồi {name}",
         "adminOnly": "Chỉ quản trị viên mới quản lý được khóa API",

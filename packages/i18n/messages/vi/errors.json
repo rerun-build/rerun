@@ -184,7 +184,7 @@
     "loadApiKeysFailed": "Không thể tải các khóa API",
     "apiNeedsSubscription": "API {brand} cần một gói đăng ký đang hoạt động. Hãy bắt đầu đăng ký để tạo khóa.",
     "keyNameRequired": "Hãy đặt tên cho khóa để sau này bạn dễ phân biệt.",
-    "keyNeedsAccess": "Hãy cấp cho khóa quyền truy cập ít nhất một nhóm công cụ.",
+    "keyNeedsAccess": "Hãy cấp cho khóa ít nhất một công cụ.",
     "nameTooLongDot": "Vui lòng giữ tên dưới {max} ký tự.",
     "tooManyActiveKeys": "Workspace này đã có {max} khóa đang hoạt động. Hãy thu hồi một khóa để tạo khóa khác.",
     "createKeyFailed": "Không thể tạo khóa",

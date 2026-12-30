@@ -184,7 +184,7 @@
     "loadApiKeysFailed": "Kan de API-sleutels niet laden",
     "apiNeedsSubscription": "Voor de {brand}-API heb je een actief abonnement nodig. Start je abonnement om een sleutel te maken.",
     "keyNameRequired": "Geef de sleutel een naam, zodat je hem later herkent.",
-    "keyNeedsAccess": "Geef de sleutel toegang tot minstens één groep tools.",
+    "keyNeedsAccess": "Geef de sleutel minstens één tool.",
     "nameTooLongDot": "Houd de naam onder {max} tekens.",
     "tooManyActiveKeys": "Deze workspace heeft al {max} actieve sleutels. Trek er een in om een nieuwe te maken.",
     "createKeyFailed": "Kan de sleutel niet maken",

@@ -364,7 +364,7 @@
             "namePlaceholder": "Claude Code, MacBook",
             "type": "유형",
             "create": "키 만들기",
-            "grantsNothing": "키에 하나 이상의 그룹에 대한 읽기 또는 쓰기 권한을 주세요."
+            "grantsNothing": "키에 도구를 하나 이상 허용해 주세요."
         },
         "types": {
             "read_only": {
@@ -377,7 +377,7 @@
             },
             "custom": {
                 "label": "사용자 지정",
-                "summary": "그룹별로 직접 선택해요."
+                "summary": "도구별로 직접 선택해요."
             },
             "import": {
                 "label": "가져오기"
@@ -395,6 +395,11 @@
             "none": "없음",
             "read": "읽기",
             "write": "쓰기"
+        },
+        "tools": {
+            "all": "모든 도구",
+            "search": "도구 찾기",
+            "noMatch": "일치하는 도구가 없어요."
         },
         "revoked": "{name} 키 해지됨",
         "adminOnly": "관리자만 API 키를 관리할 수 있어요",

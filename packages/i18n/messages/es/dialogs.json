@@ -364,7 +364,7 @@
             "namePlaceholder": "Claude Code, MacBook",
             "type": "Tipo",
             "create": "Crear clave",
-            "grantsNothing": "Dale a la clave Lectura o Escritura en al menos un grupo."
+            "grantsNothing": "Dale a la clave al menos una herramienta."
         },
         "types": {
             "read_only": {
@@ -377,7 +377,7 @@
             },
             "custom": {
                 "label": "Personalizada",
-                "summary": "Tú eliges, grupo por grupo."
+                "summary": "Tú eliges cada herramienta."
             },
             "import": {
                 "label": "Importación"
@@ -395,6 +395,11 @@
             "none": "Ninguno",
             "read": "Lectura",
             "write": "Escritura"
+        },
+        "tools": {
+            "all": "Todo",
+            "search": "Buscar una herramienta",
+            "noMatch": "Sin coincidencias."
         },
         "revoked": "{name} revocada",
         "adminOnly": "Solo un admin puede gestionar las claves API",

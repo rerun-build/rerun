@@ -184,7 +184,7 @@
     "loadApiKeysFailed": "טעינת מפתחות ה-API נכשלה",
     "apiNeedsSubscription": "ה-API של {brand} דורש מינוי פעיל. יש להתחיל מינוי כדי ליצור מפתח.",
     "keyNameRequired": "יש לתת למפתח שם, כדי שתוכל לזהות אותו בהמשך.",
-    "keyNeedsAccess": "יש לתת למפתח גישה לקבוצת כלים אחת לפחות.",
+    "keyNeedsAccess": "יש לתת למפתח כלי אחד לפחות.",
     "nameTooLongDot": "השם צריך להיות קצר מ-{max} תווים.",
     "tooManyActiveKeys": "בסביבת העבודה הזו כבר יש {max} מפתחות פעילים. יש לבטל אחד כדי ליצור מפתח נוסף.",
     "createKeyFailed": "יצירת המפתח נכשלה",

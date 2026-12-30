@@ -184,7 +184,7 @@
     "loadApiKeysFailed": "Impossibile caricare le chiavi API",
     "apiNeedsSubscription": "L'API di {brand} richiede un abbonamento attivo. Avvia il tuo abbonamento per creare una chiave.",
     "keyNameRequired": "Dai un nome alla chiave, così potrai distinguerla in seguito.",
-    "keyNeedsAccess": "Dai alla chiave accesso ad almeno un gruppo di strumenti.",
+    "keyNeedsAccess": "Dai alla chiave almeno uno strumento.",
     "nameTooLongDot": "Usa un nome di massimo {max} caratteri.",
     "tooManyActiveKeys": "Questo workspace ha già {max} chiavi attive. Revocane una per crearne un'altra.",
     "createKeyFailed": "Impossibile creare la chiave",

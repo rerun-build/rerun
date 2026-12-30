@@ -364,7 +364,7 @@
             "namePlaceholder": "Claude Code, MacBook",
             "type": "Jenis",
             "create": "Cipta kunci",
-            "grantsNothing": "Beri Baca atau Tulis pada satu kumpulan."
+            "grantsNothing": "Beri kunci sekurang-kurangnya satu alat."
         },
         "types": {
             "read_only": {
@@ -377,7 +377,7 @@
             },
             "custom": {
                 "label": "Tersuai",
-                "summary": "Anda pilih, kumpulan demi kumpulan."
+                "summary": "Anda pilih, alat demi alat."
             },
             "import": {
                 "label": "Import"
@@ -395,6 +395,11 @@
             "none": "Tiada",
             "read": "Baca",
             "write": "Tulis"
+        },
+        "tools": {
+            "all": "Semua alat",
+            "search": "Cari alat",
+            "noMatch": "Tiada alat yang sepadan."
         },
         "revoked": "{name} dibatalkan",
         "adminOnly": "Hanya pentadbir boleh mengurus kunci API",

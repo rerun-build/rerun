@@ -184,7 +184,7 @@
     "loadApiKeysFailed": "Gagal memuat kunci API",
     "apiNeedsSubscription": "API {brand} memerlukan langganan aktif. Mulai langganan untuk membuat kunci.",
     "keyNameRequired": "Beri nama kunci agar mudah dibedakan nanti.",
-    "keyNeedsAccess": "Beri kunci akses ke setidaknya satu grup alat.",
+    "keyNeedsAccess": "Beri kunci minimal satu alat.",
     "nameTooLongDot": "Nama harus kurang dari {max} karakter.",
     "tooManyActiveKeys": "Workspace ini sudah punya {max} kunci aktif. Cabut satu untuk membuat yang baru.",
     "createKeyFailed": "Gagal membuat kunci",

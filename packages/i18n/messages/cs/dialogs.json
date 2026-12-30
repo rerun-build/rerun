@@ -364,7 +364,7 @@
             "namePlaceholder": "Claude Code, MacBook",
             "type": "Typ",
             "create": "Vytvořit klíč",
-            "grantsNothing": "Dej klíči čtení nebo zápis aspoň u jedné skupiny."
+            "grantsNothing": "Dej klíči aspoň jeden nástroj."
         },
         "types": {
             "read_only": {
@@ -377,7 +377,7 @@
             },
             "custom": {
                 "label": "Vlastní",
-                "summary": "Vybíráš po skupinách."
+                "summary": "Vybíráš po nástrojích."
             },
             "import": {
                 "label": "Import"
@@ -395,6 +395,11 @@
             "none": "Žádný",
             "read": "Čtení",
             "write": "Zápis"
+        },
+        "tools": {
+            "all": "Všechny nástroje",
+            "search": "Najít nástroj",
+            "noMatch": "Žádný nástroj neodpovídá."
         },
         "revoked": "Klíč {name} zrušen",
         "adminOnly": "Klíče API může spravovat jen správce",

@@ -184,7 +184,7 @@
     "loadApiKeysFailed": "No se pudieron cargar las claves API",
     "apiNeedsSubscription": "La API de {brand} necesita una suscripción activa. Empieza tu suscripción para crear una clave.",
     "keyNameRequired": "Ponle un nombre a la clave para reconocerla más tarde.",
-    "keyNeedsAccess": "Dale a la clave acceso a al menos un grupo de herramientas.",
+    "keyNeedsAccess": "Dale a la clave al menos una herramienta.",
     "nameTooLongDot": "El nombre debe tener menos de {max} caracteres.",
     "tooManyActiveKeys": "Este workspace ya tiene {max} claves activas. Revoca una para crear otra.",
     "createKeyFailed": "No se pudo crear la clave",

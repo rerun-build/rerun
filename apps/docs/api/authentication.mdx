@@ -88,11 +88,22 @@ The type is chosen when the key is created and cannot be changed afterwards: cre
 | --- | --- |
 | **Read only** (the default) | Only the tools that list, read and search. Every change is refused |
 | **Full access** | Every tool, deleting coworkers included |
-| **Custom** | Each group of tools set to **None**, **Read** or **Write**. Write includes Read |
+| **Custom** | What you choose, group by group or tool by tool |
 
 A tool the key may not call is left out of `tools/list`. Called anyway, it answers the JSON-RPC error `-32002` with the reason, for example "This key is read only: "delete_agent" makes a change. Ask an admin for a key with Write on Coworkers." The tool does not run.
 
-The groups of a custom key, and which of their tools read:
+### Choose the tools of a custom key
+
+A custom key starts with every group on **Read**. Set a group to **None**, **Read** or **Write** (Write includes Read), or open it and choose its tools one by one. **Find a tool** searches them by name.
+
+- **A group on a level** also gets the tools Rerun adds to that group later.
+- **A group where you picked tools** only ever gets those tools. Picking exactly the tools of a level puts the group back on that level.
+
+For a key that only sends messages, set **All tools** to **None**, open **Conversations** and set `send_message` to **Write**. The key cannot read, delete or cancel anything, nor answer a card. It still talks to a coworker, which works with its own tools and apps: limit those on the coworker itself.
+
+`send_message` waits up to 150 seconds for the answer. For a coworker that works longer, also set `get_run` to **Read**: the key can then collect the answer with the `runId` it got back. See [send_message](/api/tools/runs#send_message).
+
+The groups, and which of their tools read:
 
 | Group | Read | Write adds |
 | --- | --- | --- |
@@ -103,7 +114,7 @@ The groups of a custom key, and which of their tools read:
 | Automations | `list_schedules`, `list_triggers` | `upsert_schedule`, `run_schedule_now`, `delete_schedule`, `upsert_trigger`, `test_trigger`, `rotate_trigger_token`, `delete_trigger` |
 | Vault and apps | `search_connectors`, `list_connectors`, `list_agent_connectors`, `list_vault` | `attach_connector`, `detach_connector`, `add_vault_entry`, `attach_vault_entry`, `detach_vault_entry`, `share_vault_entry`, `rename_vault_entry`, `set_vault_entry_approval`, `delete_vault_entry` |
 
-`db_query` and `space_db_query` only read: the engine refuses a statement that writes. A trigger URL starts a run for whoever holds it, so a key without **Write** on Automations gets `list_triggers` with `url: null`. A share link installs a copy of the coworker with the memories, database or files it carries, so a key without **Write** on Coworkers gets `list_agent_shares` with `url: null`.
+`db_query` and `space_db_query` only read: the engine refuses a statement that writes. A trigger URL starts a run for whoever holds it, so a key without **Write** on Automations gets `list_triggers` with `url: null`. A share link installs a copy of the coworker with the memories, database or files it carries, so a key without **Write** on Coworkers gets `list_agent_shares` with `url: null`. A group where you picked tools counts as without Write, whichever tools you picked.
 
 A read only key still reads what its creator reaches: conversations, memory, files and databases included. Give it to what needs to read, and keep it as secret as any other key.
 

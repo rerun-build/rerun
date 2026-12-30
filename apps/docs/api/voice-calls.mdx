@@ -124,6 +124,6 @@ curl -X POST "$INTERRUPT_URL" -H "Authorization: Bearer $CALL_TOKEN"
 | Recording | Under 10 MB per turn |
 | Text turn | 4,000 characters |
 
-A call needs a key that may send messages: a read only key, or a custom key without **Write** on Conversations, does not get `start_call`. A call to the Chief of Staff needs a key created by a member, and happens in that member's own conversations. The call stops working as soon as its key is revoked, or its member leaves the workspace.
+A call needs a key that may send messages: a read only key, or a custom key with neither **Write** on Conversations nor `start_call` picked in it, does not get `start_call`. A call to the Chief of Staff needs a key created by a member, and happens in that member's own conversations. The call stops working as soon as its key is revoked, or its member leaves the workspace.
 
 A call runs the coworker's model like any message: its turns count in [Usage](/usage).

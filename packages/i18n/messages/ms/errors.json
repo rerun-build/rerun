@@ -184,7 +184,7 @@
     "loadApiKeysFailed": "Gagal memuatkan kunci API",
     "apiNeedsSubscription": "API {brand} memerlukan langganan aktif. Mulakan langganan untuk mencipta kunci.",
     "keyNameRequired": "Beri nama kepada kunci supaya boleh dikenali kemudian.",
-    "keyNeedsAccess": "Beri kunci akses kepada sekurang-kurangnya satu kumpulan alat.",
+    "keyNeedsAccess": "Beri kunci sekurang-kurangnya satu alat.",
     "nameTooLongDot": "Pastikan nama kurang daripada {max} aksara.",
     "tooManyActiveKeys": "Ruang kerja ini sudah ada {max} kunci aktif. Batalkan satu untuk mencipta lagi.",
     "createKeyFailed": "Gagal mencipta kunci",

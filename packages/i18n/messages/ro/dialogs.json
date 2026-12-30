@@ -364,7 +364,7 @@
             "namePlaceholder": "Claude Code, MacBook",
             "type": "Tip",
             "create": "Creați cheia",
-            "grantsNothing": "Acordați cheii Citire sau Scriere pe cel puțin un grup."
+            "grantsNothing": "Acordați cheii cel puțin un instrument."
         },
         "types": {
             "read_only": {
@@ -377,7 +377,7 @@
             },
             "custom": {
                 "label": "Personalizat",
-                "summary": "Alegeți dumneavoastră, grup cu grup."
+                "summary": "Alegeți fiecare instrument."
             },
             "import": {
                 "label": "Import"
@@ -395,6 +395,11 @@
             "none": "Niciunul",
             "read": "Citire",
             "write": "Scriere"
+        },
+        "tools": {
+            "all": "Toate instrumentele",
+            "search": "Căutați un instrument",
+            "noMatch": "Niciun rezultat."
         },
         "revoked": "Cheia {name} a fost revocată",
         "adminOnly": "Doar un administrator poate gestiona cheile API",

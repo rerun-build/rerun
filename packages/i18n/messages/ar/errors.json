@@ -184,7 +184,7 @@
     "loadApiKeysFailed": "تعذّر تحميل مفاتيح API",
     "apiNeedsSubscription": "تحتاج واجهة {brand} API إلى اشتراك نشط. ابدأ اشتراكك لإنشاء مفتاح.",
     "keyNameRequired": "أعطِ المفتاح اسمًا لتميّزه لاحقًا.",
-    "keyNeedsAccess": "امنح المفتاح الوصول إلى مجموعة أدوات واحدة على الأقل.",
+    "keyNeedsAccess": "امنح المفتاح أداة واحدة على الأقل.",
     "nameTooLongDot": "اجعل الاسم أقل من {max} حرفًا.",
     "tooManyActiveKeys": "لدى مساحة العمل هذه {max} مفاتيح نشطة بالفعل. ألغِ أحدها لإنشاء مفتاح آخر.",
     "createKeyFailed": "تعذّر إنشاء المفتاح",

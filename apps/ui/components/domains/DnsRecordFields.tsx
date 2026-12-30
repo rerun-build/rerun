@@ -2,10 +2,10 @@
 
 import { GlassStatus } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
-import { Fragment } from 'react'
 
 import { Button } from '@/components/ui/button'
 import { CopyIconButton } from '@/components/ui/copy-icon-button'
+import { breakableAfter } from '@/lib/breakable-text'
 import { CopyIcon } from '@/lib/icons'
 import { useCopy } from '@/lib/use-copy'
 
@@ -77,15 +77,7 @@ export function DnsRecordTable({ records }: { records: DnsRecord[] }) {
 function RecordCell({ value, copy }: { value: string; copy: string }) {
     return (
         <span className="flex min-w-0 items-center gap-1">
-            <span className="min-w-0 [overflow-wrap:anywhere]">
-                {value.split('.').map((label, index) => (
-                    <Fragment key={index}>
-                        {index > 0 && '.'}
-                        {index > 0 && <wbr />}
-                        {label}
-                    </Fragment>
-                ))}
-            </span>
+            <span className="min-w-0 [overflow-wrap:anywhere]">{breakableAfter('.', value)}</span>
             <CopyIconButton value={value} label={copy} />
         </span>
     )

@@ -364,7 +364,7 @@
             "namePlaceholder": "Claude Code, MacBook",
             "type": "Tür",
             "create": "Anahtar oluştur",
-            "grantsNothing": "Anahtara en az bir grupta Okuma veya Yazma verin."
+            "grantsNothing": "Anahtara en az bir araç verin."
         },
         "types": {
             "read_only": {
@@ -377,7 +377,7 @@
             },
             "custom": {
                 "label": "Özel",
-                "summary": "Grup grup siz seçersiniz."
+                "summary": "Araç araç siz seçersiniz."
             },
             "import": {
                 "label": "İçe aktarma"
@@ -395,6 +395,11 @@
             "none": "Yok",
             "read": "Okuma",
             "write": "Yazma"
+        },
+        "tools": {
+            "all": "Tüm araçlar",
+            "search": "Araç bul",
+            "noMatch": "Eşleşen araç yok."
         },
         "revoked": "{name} iptal edildi",
         "adminOnly": "API anahtarlarını yalnızca bir yönetici yönetebilir",

@@ -364,7 +364,7 @@
             "namePlaceholder": "Claude Code, MacBook",
             "type": "סוג",
             "create": "ליצור מפתח",
-            "grantsNothing": "יש לתת למפתח קריאה או כתיבה בקבוצה אחת לפחות."
+            "grantsNothing": "יש לתת למפתח כלי אחד לפחות."
         },
         "types": {
             "read_only": {
@@ -377,7 +377,7 @@
             },
             "custom": {
                 "label": "מותאם אישית",
-                "summary": "הבחירה שלך, קבוצה אחר קבוצה."
+                "summary": "הבחירה שלך, כלי אחר כלי."
             },
             "import": {
                 "label": "ייבוא"
@@ -395,6 +395,11 @@
             "none": "ללא",
             "read": "קריאה",
             "write": "כתיבה"
+        },
+        "tools": {
+            "all": "כל הכלים",
+            "search": "חיפוש כלי",
+            "noMatch": "אין כלי תואם."
         },
         "revoked": "{name} בוטל",
         "adminOnly": "רק מנהל יכול לנהל מפתחות API",

@@ -364,7 +364,7 @@
             "namePlaceholder": "Claude Code, MacBook",
             "type": "Typ",
             "create": "Schlüssel erstellen",
-            "grantsNothing": "Gib dem Schlüssel Lesen oder Schreiben für mindestens eine Gruppe."
+            "grantsNothing": "Gib dem Schlüssel mindestens ein Tool."
         },
         "types": {
             "read_only": {
@@ -377,7 +377,7 @@
             },
             "custom": {
                 "label": "Benutzerdefiniert",
-                "summary": "Du wählst, Gruppe für Gruppe."
+                "summary": "Du wählst, Tool für Tool."
             },
             "import": {
                 "label": "Import"
@@ -395,6 +395,11 @@
             "none": "Keiner",
             "read": "Lesen",
             "write": "Schreiben"
+        },
+        "tools": {
+            "all": "Alle Tools",
+            "search": "Tool suchen",
+            "noMatch": "Kein passendes Tool."
         },
         "revoked": "{name} widerrufen",
         "adminOnly": "Nur Admins können API-Schlüssel verwalten",

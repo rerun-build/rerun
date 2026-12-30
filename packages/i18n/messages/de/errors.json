@@ -184,7 +184,7 @@
     "loadApiKeysFailed": "API-Schlüssel konnten nicht geladen werden",
     "apiNeedsSubscription": "Die {brand}-API braucht ein aktives Abo. Starte dein Abo, um einen Schlüssel zu erstellen.",
     "keyNameRequired": "Gib dem Schlüssel einen Namen, damit du ihn später unterscheiden kannst.",
-    "keyNeedsAccess": "Gib dem Schlüssel Zugriff auf mindestens eine Gruppe von Tools.",
+    "keyNeedsAccess": "Gib dem Schlüssel mindestens ein Tool.",
     "nameTooLongDot": "Der Name darf höchstens {max} Zeichen haben.",
     "tooManyActiveKeys": "Dieser Workspace hat bereits {max} aktive Schlüssel. Widerrufe einen, um einen neuen zu erstellen.",
     "createKeyFailed": "Schlüssel konnte nicht erstellt werden",

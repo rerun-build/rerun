@@ -446,7 +446,7 @@
             "namePlaceholder": "Claude Code, MacBook",
             "type": "Type",
             "create": "Create key",
-            "grantsNothing": "Give the key Read or Write on at least one group."
+            "grantsNothing": "Give the key at least one tool."
         },
         "types": {
             "read_only": {
@@ -459,7 +459,7 @@
             },
             "custom": {
                 "label": "Custom",
-                "summary": "You choose, group by group."
+                "summary": "You choose, tool by tool."
             },
             "import": {
                 "label": "Import"
@@ -477,6 +477,11 @@
             "none": "None",
             "read": "Read",
             "write": "Write"
+        },
+        "tools": {
+            "all": "All tools",
+            "search": "Find a tool",
+            "noMatch": "No tool matches."
         },
         "revoked": "{name} revoked",
         "adminOnly": "Only an admin can manage API keys",

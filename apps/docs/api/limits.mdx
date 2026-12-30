@@ -58,7 +58,7 @@ A key reaches one workspace, with the access of the member who created it. Every
 - `set_default_model` is for admins only: "Only an admin can change the default model of the workspace." So is `set_backup_models`: "Only an admin can change the backup models of the workspace." And `set_model_routes` and `enable_smart_routing_for_all`: "Only an admin can manage AI providers".
 - The shared database belongs to the workspace, not to a Box: the `space_db_*` tools only check that the `spaceId` is one of the workspace.
 
-A key can be read only, or set group by group to None, Read or Write: see [Key types](/api/authentication#key-types). It cannot be limited to some coworkers or Boxes; for that, use a separate workspace.
+A key can be read only, or limited to some groups of tools or some tools: see [Key types](/api/authentication#key-types). It cannot be limited to some coworkers or Boxes; for that, use a separate workspace.
 
 ## What the API refuses to do
 

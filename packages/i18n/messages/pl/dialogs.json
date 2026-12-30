@@ -364,7 +364,7 @@
             "namePlaceholder": "Claude Code, MacBook",
             "type": "Typ",
             "create": "Utwórz klucz",
-            "grantsNothing": "Daj kluczowi odczyt lub zapis w co najmniej jednej grupie."
+            "grantsNothing": "Daj kluczowi co najmniej jedno narzędzie."
         },
         "types": {
             "read_only": {
@@ -377,7 +377,7 @@
             },
             "custom": {
                 "label": "Własne",
-                "summary": "Wybierasz grupa po grupie."
+                "summary": "Wybierasz narzędzie po narzędziu."
             },
             "import": {
                 "label": "Import"
@@ -395,6 +395,11 @@
             "none": "Brak",
             "read": "Odczyt",
             "write": "Zapis"
+        },
+        "tools": {
+            "all": "Wszystkie narzędzia",
+            "search": "Znajdź narzędzie",
+            "noMatch": "Brak pasującego narzędzia."
         },
         "revoked": "Unieważniono: {name}",
         "adminOnly": "Kluczami API zarządza tylko administrator",

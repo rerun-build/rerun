@@ -364,7 +364,7 @@
             "namePlaceholder": "Claude Code、MacBook",
             "type": "種類",
             "create": "キーを作成",
-            "grantsNothing": "少なくとも1つのグループに、読み取りまたは書き込みの権限を付与してください。"
+            "grantsNothing": "キーに少なくとも1つのツールを許可してください。"
         },
         "types": {
             "read_only": {
@@ -377,7 +377,7 @@
             },
             "custom": {
                 "label": "カスタム",
-                "summary": "グループごとに選択します。"
+                "summary": "ツールごとに選択します。"
             },
             "import": {
                 "label": "インポート"
@@ -395,6 +395,11 @@
             "none": "なし",
             "read": "読み取り",
             "write": "書き込み"
+        },
+        "tools": {
+            "all": "すべてのツール",
+            "search": "ツールを検索",
+            "noMatch": "一致するツールはありません。"
         },
         "revoked": "{name}を無効にしました",
         "adminOnly": "APIキーを管理できるのは管理者のみです",
