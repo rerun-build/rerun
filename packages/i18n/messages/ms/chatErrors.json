@@ -83,6 +83,7 @@
             "anthropicSpend": "Had perbelanjaan API Anthropic dicapai",
             "grokNoSubscription": "Tiada langganan Grok",
             "kimiNoPlan": "Tiada pelan Kimi Code",
+            "claudeNoPlan": "Tiada pelan Claude yang aktif",
             "googleFreeTier": "{model} tiada dalam peringkat percuma Google",
             "antigravityVerify": "Google perlu mengesahkan akaun ini",
             "antigravitySuspended": "Google menggantung akses Antigravity anda"
@@ -93,6 +94,7 @@
             "anthropicSpend": "Kunci API Anthropic anda mencapai had perbelanjaan yang ditetapkan di Anthropic Console. Naikkan had di bawah Limits, atau tukar coworker ini ke model lain.",
             "grokNoSubscription": "Akaun xAI ini tiada langganan Grok yang merangkumi Grok Build. Langgan di grok.com, atau tukar coworker ini ke penyedia lain.",
             "kimiNoPlan": "Akaun Kimi ini tiada pelan yang merangkumi Kimi Code. Langgan Plus atau lebih tinggi di kimi.com, atau tukar coworker ini ke penyedia lain.",
+            "claudeNoPlan": "Akaun Claude ini tiada pelan aktif yang merangkumi Claude Code. Perbaharui di claude.ai, atau tukar coworker ini ke penyedia lain.",
             "googleFreeTier": "Peringkat percuma Google tidak merangkumi {model}. Hidupkan pengebilan untuk kunci AI Studio anda, atau pilih model lain.",
             "chatgptCredits": "Ruang kerja ChatGPT anda tiada baki kredit. Tambah kredit di ChatGPT atau minta pemiliknya berbuat demikian, atau tukar coworker ini ke model lain.",
             "chatgptSpend": "Ruang kerja ChatGPT anda telah mencapai siling perbelanjaan. Pemiliknya boleh menaikkannya; sementara itu, tukar coworker ini ke model lain.",

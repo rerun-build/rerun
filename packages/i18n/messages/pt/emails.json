@@ -176,6 +176,14 @@
             "bodyBackedUp": "Seus modelos de reserva mantêm os coworkers de {workspace} rodando até você entrar.",
             "button": "Entrar no {account}"
         },
+        "plan": {
+            "subject": "Seu plano do {account} está inativo: {count, plural, one {# coworker parado} other {# coworkers parados}}",
+            "heading": "Seu plano do {account} está inativo",
+            "body": "{count, plural, one {{coworkers} de {workspace} volta a rodar assim que você renovar o plano.} other {{coworkers} de {workspace} voltam a rodar assim que você renovar o plano.}}",
+            "bodyUnnamed": "Os coworkers de {workspace} que rodam no {account} voltam a rodar assim que você renovar o plano.",
+            "bodyBackedUp": "Seus modelos de reserva mantêm os coworkers de {workspace} rodando até você renovar o plano.",
+            "button": "Renovar seu plano"
+        },
         "key": {
             "subject": "{account} recusou sua chave: {count, plural, one {# coworker parado} other {# coworkers parados}}",
             "heading": "{account} recusou sua chave",

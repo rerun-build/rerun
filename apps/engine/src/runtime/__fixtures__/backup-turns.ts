@@ -16,6 +16,7 @@ export type BackupAnswer =
     | 'cut-after-text'
     | 'refused'
     | 'unauthorized'
+    | 'plan-ended'
     | 'ok'
 
 export function createBackupTurns() {
@@ -57,7 +58,7 @@ const finish = { type: 'finish', finishReason: { unified: 'stop' }, usage: { inp
 
 export async function providersMock<Actual extends object>(actual: Actual, turns: BackupTurns) {
     const { MockLanguageModelV3 } = await import('ai/test')
-    const { APICallError } = await import('ai')
+    const { APICallError, LoadAPIKeyError } = await import('ai')
     return {
         ...actual,
         resolveModel: (agent: { resolved: { connection: { id: string } | null; model: string } }, _override: unknown, _tools: unknown, _mcp: unknown, options: { effort?: unknown } = {}) => {
@@ -74,6 +75,7 @@ export async function providersMock<Actual extends object>(actual: Actual, turns
                 refused: apiError(400, 'Invalid tool schema'),
                 'api-spend-limit': apiError(400, 'You have reached your specified API usage limits. You will regain access on 2027-01-01 at 00:00 UTC.'),
                 unauthorized: apiError(401, 'Invalid API key'),
+                'plan-ended': new LoadAPIKeyError({ message: "Claude Code can't use your Claude subscription, usually because your plan has ended or a payment is past due · Pay or renew at https://claude.ai/settings/billing (if you just paid, try again shortly)" }),
             }
             const parts: unknown[] = [{ type: 'stream-start', warnings: [] }]
             if (answer === 'limit-after-text' || answer === 'cut-after-text') parts.push({ type: 'text-start', id: '0' }, { type: 'text-delta', id: '0', delta: 'Pulling the deals.' }, { type: 'text-end', id: '0' })

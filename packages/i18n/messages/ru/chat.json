@@ -260,7 +260,8 @@
         "backSignedIn": "{plan}: снова подключён. Снова на {model}.",
         "failed": "{plan}: недоступен · {model}",
         "signedOut": "{plan}: выполнен выход · {model}",
-        "suspended": "{plan}: доступ приостановлен · {model}"
+        "suspended": "{plan}: доступ приостановлен · {model}",
+        "noActivePlan": "{plan}: нет активного плана · {model}"
     },
     "limitPause": {
         "resumesAt": "продолжим в {time}",

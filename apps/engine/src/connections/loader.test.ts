@@ -61,6 +61,14 @@ describe('toSummary', () => {
         recordCredentialRejected('cnx-rejected')
         expect(toSummary(loaded('claude', { CLAUDE_CODE_OAUTH_TOKEN: 'sk-ant-oat-dead' }, 'cnx-rejected'))).toMatchObject({ connected: true, credentialRejected: true })
     })
+
+    it('says when it is the plan that ended, until the sign-in itself is turned away', () => {
+        const claude = loaded('claude', { CLAUDE_CODE_OAUTH_TOKEN: 'sk-ant-oat-live' }, 'cnx-plan-ended')
+        recordCredentialRejected('cnx-plan-ended', Date.now(), { planEnded: true })
+        expect(toSummary(claude)).toMatchObject({ connected: true, credentialRejected: true, planEnded: true })
+        recordCredentialRejected('cnx-plan-ended')
+        expect(toSummary(claude)).not.toHaveProperty('planEnded')
+    })
 })
 
 describe('reading from disk', () => {

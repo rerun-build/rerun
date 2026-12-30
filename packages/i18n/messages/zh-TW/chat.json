@@ -260,7 +260,8 @@
         "backSignedIn": "{plan} 已重新連線。已切回 {model}。",
         "failed": "{plan} 無法使用 · {model}",
         "signedOut": "{plan} 已登出 · {model}",
-        "suspended": "{plan} 已遭停權 · {model}"
+        "suspended": "{plan} 已遭停權 · {model}",
+        "noActivePlan": "{plan} 沒有有效方案 · {model}"
     },
     "limitPause": {
         "resumesAt": "{time} 恢復",

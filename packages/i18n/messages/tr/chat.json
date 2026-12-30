@@ -260,7 +260,8 @@
         "backSignedIn": "{plan} yeniden bağlandı. Yine {model}.",
         "failed": "{plan} kullanılamıyor · {model}",
         "signedOut": "{plan} oturumu kapandı · {model}",
-        "suspended": "{plan} askıya alındı · {model}"
+        "suspended": "{plan} askıya alındı · {model}",
+        "noActivePlan": "{plan} için etkin plan yok · {model}"
     },
     "limitPause": {
         "resumesAt": "{time} saatinde devam eder",

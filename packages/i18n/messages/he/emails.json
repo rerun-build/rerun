@@ -176,6 +176,14 @@
             "bodyBackedUp": "מודלי הגיבוי שלך מפעילים את העמיתים של {workspace} עד שתתחבר.",
             "button": "להתחבר ל-{account}"
         },
+        "plan": {
+            "subject": "תוכנית {account} שלך לא פעילה: {count, plural, one {עמית אחד נעצר} two {שני עמיתים נעצרו} other {# עמיתים נעצרו}}",
+            "heading": "תוכנית {account} שלך לא פעילה",
+            "body": "{count, plural, one {{coworkers} מ-{workspace} יחזור לפעול ברגע שתחדש אותה.} other {{coworkers} מ-{workspace} יחזרו לפעול ברגע שתחדש אותה.}}",
+            "bodyUnnamed": "העמיתים של {workspace} שפועלים על {account} יחזרו לפעול ברגע שתחדש אותה.",
+            "bodyBackedUp": "מודלי הגיבוי שלך מפעילים את העמיתים של {workspace} עד שתחדש אותה.",
+            "button": "לחדש את התוכנית"
+        },
         "key": {
             "subject": "{account} דחה את המפתח שלך: {count, plural, one {עמית אחד נעצר} two {שני עמיתים נעצרו} other {# עמיתים נעצרו}}",
             "heading": "{account} דחה את המפתח שלך",

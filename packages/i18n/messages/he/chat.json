@@ -260,7 +260,8 @@
         "backSignedIn": "{plan} התחבר מחדש. חזרה ל-{model}.",
         "failed": "{plan} לא זמין · {model}",
         "signedOut": "{plan} מנותק · {model}",
-        "suspended": "{plan} הושעה · {model}"
+        "suspended": "{plan} הושעה · {model}",
+        "noActivePlan": "ל-{plan} אין תוכנית פעילה · {model}"
     },
     "limitPause": {
         "resumesAt": "ימשיך ב-{time}",

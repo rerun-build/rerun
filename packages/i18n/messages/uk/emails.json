@@ -176,6 +176,14 @@
             "bodyBackedUp": "Резервні моделі ведуть колег з {workspace}, доки ви не увійдете.",
             "button": "Увійти в {account}"
         },
+        "plan": {
+            "subject": "Ваш план {account} неактивний: {count, plural, one {# колега зупинився} few {# колеги зупинилися} many {# колег зупинилися} other {# колеги зупинилися}}",
+            "heading": "Ваш план {account} неактивний",
+            "body": "{count, plural, one {{coworkers} з {workspace} знову запрацює, щойно ви його поновите.} few {{coworkers} з {workspace} знову запрацюють, щойно ви його поновите.} many {{coworkers} з {workspace} знову запрацюють, щойно ви його поновите.} other {{coworkers} з {workspace} знову запрацюють, щойно ви його поновите.}}",
+            "bodyUnnamed": "Колеги з {workspace}, що працюють на {account}, знову запрацюють, щойно ви його поновите.",
+            "bodyBackedUp": "Резервні моделі ведуть колег з {workspace}, доки ви його не поновите.",
+            "button": "Поновити план"
+        },
         "key": {
             "subject": "{account} відхилив ваш ключ: {count, plural, one {# колега зупинився} few {# колеги зупинилися} many {# колег зупинилися} other {# колеги зупинилися}}",
             "heading": "{account} відхилив ваш ключ",

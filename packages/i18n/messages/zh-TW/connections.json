@@ -171,6 +171,7 @@
         "notIncluded": "未包含",
         "creditsUsedUp": "點數已用完",
         "signInAgain": "重新登入",
+        "noActivePlan": "沒有有效方案",
         "keyRejected": "金鑰遭拒",
         "keyMissing": "缺少金鑰",
         "ready": "就緒"
@@ -278,6 +279,8 @@
         "creditsIncluded": "隨附於您的 {brand} 方案。不需要金鑰，也不用設定。",
         "creditsNotIncluded": "您的方案不含 {brand} 點數。請新增方案或 API 金鑰並設為預設，讓同事繼續工作，或儲值 {brand} 點數。",
         "signInRejected": "此登入遭到拒絕。使用它的同事已停止，直到您重新登入。",
+        "planEnded": "此 Claude 帳號沒有有效方案。使用它的同事已停止，直到您續訂或使用其他帳號登入。",
+        "renewPlan": "在 claude.ai 續訂",
         "signInExpired": "此登入已過期。使用它的同事已停止，直到您重新登入。",
         "reconnected": "您的同事已重新開始工作",
         "keyRejected": "此金鑰遭到拒絕。使用它的同事已停止，直到您貼上新的金鑰。",

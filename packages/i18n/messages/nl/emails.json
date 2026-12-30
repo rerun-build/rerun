@@ -176,6 +176,14 @@
             "bodyBackedUp": "Je back-upmodellen houden de coworkers van {workspace} draaiende tot je inlogt.",
             "button": "Inloggen bij {account}"
         },
+        "plan": {
+            "subject": "Je {account}-abonnement is niet actief: {count, plural, one {# coworker gestopt} other {# coworkers gestopt}}",
+            "heading": "Je {account}-abonnement is niet actief",
+            "body": "{count, plural, one {{coworkers} van {workspace} start weer zodra je het verlengt.} other {{coworkers} van {workspace} starten weer zodra je het verlengt.}}",
+            "bodyUnnamed": "De coworkers van {workspace} die op {account} draaien, starten weer zodra je het verlengt.",
+            "bodyBackedUp": "Je back-upmodellen houden de coworkers van {workspace} draaiende tot je het verlengt.",
+            "button": "Je abonnement verlengen"
+        },
         "key": {
             "subject": "{account} heeft je sleutel geweigerd: {count, plural, one {# coworker gestopt} other {# coworkers gestopt}}",
             "heading": "{account} heeft je sleutel geweigerd",

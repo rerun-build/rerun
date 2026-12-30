@@ -83,6 +83,7 @@
             "anthropicSpend": "Anthropic API-uitgavenlimiet bereikt",
             "grokNoSubscription": "Geen Grok-abonnement",
             "kimiNoPlan": "Geen Kimi Code-abonnement",
+            "claudeNoPlan": "Geen actief Claude-abonnement",
             "googleFreeTier": "{model} zit niet in de gratis laag van Google",
             "antigravityVerify": "Google moet dit account verifiëren",
             "antigravitySuspended": "Google heeft je toegang tot Antigravity opgeschort"
@@ -93,6 +94,7 @@
             "anthropicSpend": "Je Anthropic API-sleutel heeft de uitgavenlimiet uit de Anthropic Console bereikt. Verhoog die onder Limits, of zet deze coworker op een ander model.",
             "grokNoSubscription": "Dit xAI-account heeft geen Grok-abonnement met Grok Build. Neem een abonnement op grok.com, of zet deze coworker op een andere provider.",
             "kimiNoPlan": "Dit Kimi-account heeft geen abonnement met Kimi Code. Neem Plus of hoger op kimi.com, of zet deze coworker op een andere provider.",
+            "claudeNoPlan": "Dit Claude-account heeft geen actief abonnement met Claude Code. Verleng het op claude.ai, of zet deze coworker op een andere provider.",
             "googleFreeTier": "De gratis laag van Google bevat {model} niet. Zet facturering aan voor je AI Studio-sleutel, of kies een ander model.",
             "chatgptCredits": "Je ChatGPT-workspace heeft geen tegoed meer. Voeg credits toe in ChatGPT of vraag de eigenaar dat te doen, of zet deze coworker op een ander model.",
             "chatgptSpend": "Je ChatGPT-workspace heeft zijn uitgavenlimiet bereikt. De eigenaar kan die verhogen; zet deze coworker in de tussentijd op een ander model.",

@@ -171,6 +171,7 @@
         "notIncluded": "Neinclus",
         "creditsUsedUp": "Credite epuizate",
         "signInAgain": "Reconectați-vă",
+        "noActivePlan": "Niciun plan activ",
         "keyRejected": "Cheie respinsă",
         "keyMissing": "Cheie lipsă",
         "ready": "Pregătit"
@@ -278,6 +279,8 @@
         "creditsIncluded": "Inclus în planul {brand}. Fără cheie, nimic de configurat.",
         "creditsNotIncluded": "Planul dumneavoastră nu include credite {brand}. Adăugați un plan sau o cheie API și alegeți-l ca implicit pentru ca coworkerii să lucreze în continuare, sau reîncărcați creditele {brand}.",
         "signInRejected": "Această conectare a fost respinsă. Coworkerii care o folosesc sunt opriți până vă reconectați.",
+        "planEnded": "Acest cont Claude nu are un plan activ. Coworkerii care îl folosesc sunt opriți până îl reînnoiți sau vă conectați cu alt cont.",
+        "renewPlan": "Reînnoiți pe claude.ai",
         "signInExpired": "Această conectare a expirat. Coworkerii care o folosesc sunt opriți până vă reconectați.",
         "reconnected": "Coworkerii pornesc din nou",
         "keyRejected": "Această cheie a fost respinsă. Coworkerii care o folosesc sunt opriți până lipiți una nouă.",

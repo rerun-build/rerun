@@ -40,6 +40,8 @@ const SCHEMA_REFUSAL = 'tools.0.custom.input_schema: input_schema does not suppo
 const openRouterRefusal = (raw: unknown) =>
     apiError({ statusCode: 400, message: 'Provider returned error', responseBody: JSON.stringify({ error: { message: 'Provider returned error', code: 400, metadata: { raw, provider_name: 'Anthropic' } } }) })
 
+const CLAUDE_PLAN_ENDED = "Claude Code can't use your Claude subscription, usually because your plan has ended or a payment is past due · Pay or renew at https://claude.ai/settings/billing (if you just paid, try again shortly)"
+
 describe('classifyFinishReason', () => {
     it('reads a spent subscription off the raw finish reason', () => {
         expect(classifyFinishReason('length', 'usage_limit_exceeded')).toBe(RUN_ERROR_CODES.usageLimit)
@@ -120,6 +122,17 @@ describe('classifyProviderError', () => {
         // A ChatGPT workspace whose plan ended (RER-1137).
         const deactivated = 'unexpected status 402 Payment Required: Payment Required, url: https://chatgpt.com/backend-api/codex/responses, cf-ray: a69c042a493234ac-FRA, auth error: 402, auth error code: deactivated_workspace'
         expect(classifyProviderError('codex', new Error(deactivated))).toBe(RUN_ERROR_CODES.unauthorized)
+    })
+
+    // RER-2009: the sign-in works, the plan behind it does not. Not a spent quota: nothing refills, and the
+    // admins hear of an account only through this code.
+    it('keeps a Claude account with no active plan among the accounts turned away', () => {
+        for (const message of [CLAUDE_PLAN_ENDED, "Claude Code isn't included in your plan · Upgrade to Pro to keep going: https://claude.ai/upgrade (if you just paid, try again shortly)"]) {
+            for (const error of [new LoadAPIKeyError({ message }), new Error(message)]) {
+                expect(classifyProviderError('claude', error)).toBe(RUN_ERROR_CODES.unauthorized)
+                expect(switchReasonOf(classifyProviderError('claude', error))).toBe('signedOut')
+            }
+        }
     })
 
     it('matches an overloaded upstream', () => {

@@ -5,7 +5,7 @@ import { existsSync } from 'node:fs'
 import { CONNECTION_TOKEN_KEY, RERUN_CONNECTION_ID, connectionConfigSchema, customHeaderNames, type ConnectionConfig, type ConnectionSummary } from '@rerun/contracts'
 import { connectionConfigPath, connectionEnvPath, connectionsDir } from '../config/paths.js'
 import { readEnvFile } from '../lib/env-file.js'
-import { isCredentialRejected } from './credential-rejections.js'
+import { isCredentialRejected, isPlanEnded } from './credential-rejections.js'
 import { readCliModels } from './cli-models.js'
 import { readPlanLimits } from './plan-limits.js'
 import { opencodeProviderModels } from './opencode-catalog.js'
@@ -56,6 +56,7 @@ export function toSummary(connection: LoadedConnection): ConnectionSummary {
         extraModels: connection.id === RERUN_CONNECTION_ID ? [...new Set([...connection.config.extraModels, ...knownRerunCatalog().map(entry => entry.id)])] : connection.config.extraModels,
         connected: isConnected(connection),
         credentialRejected: isCredentialRejected(connection.id),
+        ...(isPlanEnded(connection.id) ? { planEnded: true } : {}),
         planLimits: readPlanLimits(connection.id),
         cliModels: readCliModels(connection.id),
         providerModels: connection.config.provider === 'opencode' ? opencodeProviderModels() : null,

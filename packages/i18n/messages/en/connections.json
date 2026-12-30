@@ -258,6 +258,7 @@
         "notIncluded": "Not included",
         "creditsUsedUp": "Credits used up",
         "signInAgain": "Sign in again",
+        "noActivePlan": "No active plan",
         "keyRejected": "Key rejected",
         "keyMissing": "Key missing",
         "ready": "Ready"
@@ -365,6 +366,8 @@
         "creditsIncluded": "Comes with your {brand} plan. No key, nothing to set up.",
         "creditsNotIncluded": "Your plan includes no {brand} credits. Add a plan or an API key and pick it as the default to keep your coworkers working, or top up {brand} credits.",
         "signInRejected": "This sign-in was rejected. Coworkers using it are stopped until you sign in again.",
+        "planEnded": "This Claude account has no active plan. Coworkers using it are stopped until you renew it or sign in with another account.",
+        "renewPlan": "Renew on claude.ai",
         "signInExpired": "This sign-in expired. Coworkers using it are stopped until you sign in again.",
         "reconnected": "Your coworkers start again",
         "keyRejected": "This key was rejected. Coworkers using it are stopped until you paste a new one.",

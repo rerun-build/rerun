@@ -29,6 +29,9 @@ export const providerSwitchSchema = z.object({
   // With `signedOut`, an account its provider suspended. Apart from `reason`, whose values the builds of
   // the app already installed know by heart.
   suspended: z.boolean().optional(),
+  // With `signedOut`: the account was turned away because its plan ended or is unpaid. Beside the reason
+  // rather than one more of its values, which a reader older than it would drop the whole line for.
+  planEnded: z.boolean().optional(),
 });
 export type ProviderSwitch = z.infer<typeof providerSwitchSchema>;
 

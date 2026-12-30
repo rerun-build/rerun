@@ -176,6 +176,9 @@ export const connectionSummarySchema = connectionConfigSchema.extend({
     // answered with a 401): `connected` cannot tell, and the user has to sign in again. Defaulted
     // for an engine older than it.
     credentialRejected: z.boolean().default(false),
+    // The credential was turned away because the plan behind it ended or is unpaid: the sign-in still
+    // works, so the plan has to be renewed. Absent otherwise, and from an engine older than it.
+    planEnded: z.boolean().optional(),
     // Defaulted rather than required: an engine older than plan limits answers without it.
     planLimits: planLimitsSchema.nullable().default(null),
     cliModels: cliModelsSchema.nullable().default(null),

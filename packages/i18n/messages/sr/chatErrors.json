@@ -83,6 +83,7 @@
             "anthropicSpend": "Достигнут лимит трошкова: Anthropic API",
             "grokNoSubscription": "Нема Grok претплате",
             "kimiNoPlan": "Нема Kimi Code плана",
+            "claudeNoPlan": "Нема активног Claude плана",
             "googleFreeTier": "{model} није у бесплатном Google нивоу",
             "antigravityVerify": "Google треба да верификује овај налог",
             "antigravitySuspended": "Google је суспендовао твој приступ услузи Antigravity"
@@ -93,6 +94,7 @@
             "anthropicSpend": "Твој Anthropic API кључ је достигао лимит трошкова подешен у Anthropic Console. Повећај га у одељку Limits или пребаци овог колегу на други модел.",
             "grokNoSubscription": "Овај xAI налог нема Grok претплату која укључује Grok Build. Претплати се на grok.com или пребаци овог колегу на другог провајдера.",
             "kimiNoPlan": "Овај Kimi налог нема план који укључује Kimi Code. Претплати се на Plus или виши план на kimi.com или пребаци овог колегу на другог провајдера.",
+            "claudeNoPlan": "Овај Claude налог нема активан план који укључује Claude Code. Обнови га на claude.ai или пребаци овог колегу на другог провајдера.",
             "googleFreeTier": "Бесплатни Google ниво не укључује {model}. Укључи наплату за свој AI Studio кључ или изабери други модел.",
             "chatgptCredits": "Твој ChatGPT радни простор више нема кредита. Додај кредите у апликацији ChatGPT или замоли власника да то уради, или пребаци овог колегу на други модел.",
             "chatgptSpend": "Твој ChatGPT радни простор је достигао лимит трошкова. Власник може да га повећа; у међувремену пребаци овог колегу на други модел.",

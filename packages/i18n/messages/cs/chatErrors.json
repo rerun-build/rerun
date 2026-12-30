@@ -83,6 +83,7 @@
             "anthropicSpend": "Dosažen limit útraty Anthropic API",
             "grokNoSubscription": "Chybí předplatné Grok",
             "kimiNoPlan": "Chybí tarif Kimi Code",
+            "claudeNoPlan": "Chybí aktivní tarif Claude",
             "googleFreeTier": "{model} není v bezplatné úrovni Google",
             "antigravityVerify": "Google potřebuje tento účet ověřit",
             "antigravitySuspended": "Google pozastavil tvůj přístup k Antigravity"
@@ -93,6 +94,7 @@
             "anthropicSpend": "Tvůj klíč Anthropic API dosáhl limitu útraty nastaveného v Anthropic Console. Zvyš ho v části Limits, nebo přepni tohoto kolegu na jiný model.",
             "grokNoSubscription": "Tento účet xAI nemá předplatné Grok, které zahrnuje Grok Build. Předplať si ho na grok.com, nebo přepni tohoto kolegu na jiného poskytovatele.",
             "kimiNoPlan": "Tento účet Kimi nemá tarif, který zahrnuje Kimi Code. Předplať si Plus nebo vyšší na kimi.com, nebo přepni tohoto kolegu na jiného poskytovatele.",
+            "claudeNoPlan": "Tento účet Claude nemá aktivní tarif, který zahrnuje Claude Code. Obnov ho na claude.ai, nebo přepni tohoto kolegu na jiného poskytovatele.",
             "googleFreeTier": "Bezplatná úroveň Google nezahrnuje {model}. Zapni fakturaci u svého klíče AI Studio, nebo vyber jiný model.",
             "chatgptCredits": "V tvém pracovním prostoru ChatGPT nezbývají žádné kredity. Přidej kredity v ChatGPT nebo o to požádej vlastníka, případně přepni tohoto kolegu na jiný model.",
             "chatgptSpend": "Tvůj pracovní prostor ChatGPT dosáhl limitu útraty. Zvýšit ho může vlastník; mezitím přepni tohoto kolegu na jiný model.",

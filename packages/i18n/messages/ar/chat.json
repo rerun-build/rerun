@@ -260,7 +260,8 @@
         "backSignedIn": "تمت إعادة الاتصال بـ {plan}. العودة إلى {model}.",
         "failed": "{plan} غير متاح · {model}",
         "signedOut": "تم تسجيل الخروج من {plan} · {model}",
-        "suspended": "تم تعليق {plan} · {model}"
+        "suspended": "تم تعليق {plan} · {model}",
+        "noActivePlan": "لا توجد خطة نشطة في {plan} · {model}"
     },
     "limitPause": {
         "resumesAt": "يستأنف في {time}",

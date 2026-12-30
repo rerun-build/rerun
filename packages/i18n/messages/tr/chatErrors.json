@@ -83,6 +83,7 @@
             "anthropicSpend": "Anthropic API harcama sınırına ulaşıldı",
             "grokNoSubscription": "Grok aboneliği yok",
             "kimiNoPlan": "Kimi Code planı yok",
+            "claudeNoPlan": "Etkin Claude planı yok",
             "googleFreeTier": "{model}, Google'ın ücretsiz katmanında yok",
             "antigravityVerify": "Google bu hesabı doğrulamalı",
             "antigravitySuspended": "Google, Antigravity erişiminizi askıya aldı"
@@ -93,6 +94,7 @@
             "anthropicSpend": "Anthropic API anahtarınız, Anthropic Console'da belirlenen harcama sınırına ulaştı. Sınırı Limits bölümünden artırın veya bu coworker'ı başka bir modele geçirin.",
             "grokNoSubscription": "Bu xAI hesabının Grok Build'i içeren bir Grok aboneliği yok. grok.com üzerinden abone olun veya bu coworker'ı başka bir sağlayıcıya geçirin.",
             "kimiNoPlan": "Bu Kimi hesabının Kimi Code içeren bir planı yok. kimi.com üzerinden Plus veya üstüne abone olun ya da bu coworker'ı başka bir sağlayıcıya geçirin.",
+            "claudeNoPlan": "Bu Claude hesabının Claude Code içeren etkin bir planı yok. claude.ai üzerinden yenileyin ya da bu coworker'ı başka bir sağlayıcıya geçirin.",
             "googleFreeTier": "Google'ın ücretsiz katmanı {model} modelini içermiyor. AI Studio anahtarın için faturalandırmayı aç veya başka bir model seç.",
             "chatgptCredits": "ChatGPT çalışma alanınızda kredi kalmadı. ChatGPT'den kredi ekleyin, sahibinden isteyin veya bu coworker'ı başka bir modele geçirin.",
             "chatgptSpend": "ChatGPT çalışma alanınız harcama sınırına ulaştı. Sahibi sınırı yükseltebilir; bu arada bu coworker'ı başka bir modele geçirin.",

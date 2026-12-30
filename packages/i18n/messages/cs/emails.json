@@ -176,6 +176,14 @@
             "bodyBackedUp": "Dokud se nepřihlásíš, kolegy z {workspace} drží v chodu tvoje záložní modely.",
             "button": "Přihlásit se k {account}"
         },
+        "plan": {
+            "subject": "Tvůj tarif {account} není aktivní: {count, plural, one {# kolega stojí} few {# kolegové stojí} many {# kolegy stojí} other {# kolegů stojí}}",
+            "heading": "Tvůj tarif {account} není aktivní",
+            "body": "{count, plural, one {Jakmile ho obnovíš, {coworkers} z {workspace} zase začne pracovat.} few {Jakmile ho obnovíš, {coworkers} z {workspace} zase začnou pracovat.} many {Jakmile ho obnovíš, {coworkers} z {workspace} zase začnou pracovat.} other {Jakmile ho obnovíš, {coworkers} z {workspace} zase začnou pracovat.}}",
+            "bodyUnnamed": "Kolegové z {workspace}, kteří běží na účtu {account}, zase začnou pracovat, jakmile ho obnovíš.",
+            "bodyBackedUp": "Dokud ho neobnovíš, kolegy z {workspace} drží v chodu tvoje záložní modely.",
+            "button": "Obnovit tarif"
+        },
         "key": {
             "subject": "{account}: klíč odmítnut, {count, plural, one {# kolega stojí} few {# kolegové stojí} many {# kolegy stojí} other {# kolegů stojí}}",
             "heading": "{account}: klíč odmítnut",

@@ -83,6 +83,7 @@
             "anthropicSpend": "Osiągnięto limit wydatków Anthropic API",
             "grokNoSubscription": "Brak subskrypcji Grok",
             "kimiNoPlan": "Brak planu Kimi Code",
+            "claudeNoPlan": "Brak aktywnego planu Claude",
             "googleFreeTier": "{model} poza darmowym progiem Google",
             "antigravityVerify": "Google musi zweryfikować to konto",
             "antigravitySuspended": "Google zawiesił twój dostęp do Antigravity"
@@ -93,6 +94,7 @@
             "anthropicSpend": "Klucz Anthropic API osiągnął limit wydatków ustawiony w Anthropic Console. Podnieś go w Limits lub przełącz tego coworkera na inny model.",
             "grokNoSubscription": "To konto xAI nie ma subskrypcji Grok obejmującej Grok Build. Wykup ją na grok.com lub przełącz tego coworkera na innego dostawcę.",
             "kimiNoPlan": "To konto Kimi nie ma planu obejmującego Kimi Code. Wykup Plus lub wyższy na kimi.com albo przełącz tego coworkera na innego dostawcę.",
+            "claudeNoPlan": "To konto Claude nie ma aktywnego planu obejmującego Claude Code. Odnów go na claude.ai albo przełącz tego coworkera na innego dostawcę.",
             "googleFreeTier": "Darmowy próg Google nie obejmuje modelu {model}. Włącz płatności dla klucza AI Studio lub wybierz inny model.",
             "chatgptCredits": "W twoim workspace ChatGPT nie ma już kredytów. Dodaj je w ChatGPT lub poproś o to właściciela albo przełącz tego coworkera na inny model.",
             "chatgptSpend": "Twój workspace ChatGPT osiągnął limit wydatków. Właściciel może go podnieść; tymczasem przełącz tego coworkera na inny model.",

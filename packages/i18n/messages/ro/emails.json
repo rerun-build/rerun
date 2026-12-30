@@ -176,6 +176,14 @@
             "bodyBackedUp": "Modelele de rezervă duc coworkerii din {workspace} până vă conectați.",
             "button": "Conectați-vă la {account}"
         },
+        "plan": {
+            "subject": "Planul dvs. {account} este inactiv: {count, plural, one {# coworker oprit} few {# coworkeri opriți} other {# de coworkeri opriți}}",
+            "heading": "Planul dvs. {account} este inactiv",
+            "body": "{count, plural, one {{coworkers} din {workspace} repornește imediat ce îl reînnoiți.} few {{coworkers} din {workspace} repornesc imediat ce îl reînnoiți.} other {{coworkers} din {workspace} repornesc imediat ce îl reînnoiți.}}",
+            "bodyUnnamed": "Coworkerii din {workspace} care rulează pe {account} repornesc imediat ce îl reînnoiți.",
+            "bodyBackedUp": "Modelele de rezervă duc coworkerii din {workspace} până îl reînnoiți.",
+            "button": "Reînnoiți planul"
+        },
         "key": {
             "subject": "{account} v-a refuzat cheia: {count, plural, one {# coworker oprit} few {# coworkeri opriți} other {# de coworkeri opriți}}",
             "heading": "{account} v-a refuzat cheia",

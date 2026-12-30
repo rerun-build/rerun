@@ -13,6 +13,7 @@ import {
     CHATGPT_SPEND_CAP,
     CHATGPT_WORKSPACE_CREDITS,
     CHATGPT_WORKSPACE_LIMIT,
+    CLAUDE_NO_SUBSCRIPTION,
     GROK_MODEL_NOT_IN_PLAN,
     GROK_NO_SUBSCRIPTION,
     GROK_WEEKLY_LIMIT,
@@ -183,6 +184,7 @@ export function describeSubscriptionLimit(raw: string): SubscriptionLimit {
     if (azure) return azure
     const microsoft = microsoftLimit(message, m)
     if (microsoft) return microsoft
+    if (CLAUDE_NO_SUBSCRIPTION.test(message)) return { plan: 'claude', scope: 'no_subscription' }
     if (isOpenaiApiCredits(message)) return { plan: 'openai', scope: 'credits' }
     if (ANTHROPIC_API_CREDITS.test(message)) return { plan: 'anthropic', scope: 'credits' }
     if (ANTHROPIC_API_SPEND_LIMIT.test(message)) return { plan: 'anthropic', scope: 'spend' }
@@ -217,8 +219,8 @@ type ExplainedKind = Exclude<TitledKind, 'run_in_flight'>
 
 const EXPLAINED_KINDS: readonly ExplainedKind[] = ['budget', 'unauthorized', 'overloaded', 'context_window', 'provider_error', 'thinking_replay', 'interrupted', 'session_gone', 'session_archived', 'machine_memory', 'machine_disk', 'machine_busy', 'machine_starting', 'tool_loop', 'connection_lost']
 
-type LimitTitleKey = 'usageLimit' | 'modelUnavailable' | 'anyModelUnavailable' | 'modelNotInPlan' | 'anyModelNotInPlan' | 'credits' | 'spend' | 'window' | 'model' | 'claudeSession' | 'usage' | 'opencodeCredits' | 'opencodeNoGo' | 'opencodeWindow' | 'opencode' | 'openaiCredits' | 'anthropicCredits' | 'anthropicSpend' | 'grokNoSubscription' | 'kimiNoPlan' | 'googleFreeTier' | 'antigravityVerify' | 'antigravitySuspended'
-type LimitMessageKey = 'googleFreeTier' | 'grokNoSubscription' | 'kimiNoPlan' | 'monthlyResets' | 'monthly' | 'antigravityVerify' | 'antigravityVerifyLink' | 'antigravitySuspended' | 'openaiCredits' | 'anthropicCredits' | 'anthropicSpend' | 'chatgptCredits' | 'chatgptSpend' | 'opencodeCredits' | 'opencodeNoGo' | 'opencodeWindowResets' | 'opencodeWindow' | 'modelUnavailable' | 'anyModelUnavailable' | 'modelNotInPlan' | 'anyModelNotInPlan' | 'usageLimit' | 'credits' | 'spend' | 'weeklyResets' | 'weekly' | 'model' | 'sessionResets' | 'session'
+type LimitTitleKey = 'usageLimit' | 'modelUnavailable' | 'anyModelUnavailable' | 'modelNotInPlan' | 'anyModelNotInPlan' | 'credits' | 'spend' | 'window' | 'model' | 'claudeSession' | 'usage' | 'opencodeCredits' | 'opencodeNoGo' | 'opencodeWindow' | 'opencode' | 'openaiCredits' | 'anthropicCredits' | 'anthropicSpend' | 'grokNoSubscription' | 'kimiNoPlan' | 'claudeNoPlan' | 'googleFreeTier' | 'antigravityVerify' | 'antigravitySuspended'
+type LimitMessageKey = 'googleFreeTier' | 'grokNoSubscription' | 'kimiNoPlan' | 'claudeNoPlan' | 'monthlyResets' | 'monthly' | 'antigravityVerify' | 'antigravityVerifyLink' | 'antigravitySuspended' | 'openaiCredits' | 'anthropicCredits' | 'anthropicSpend' | 'chatgptCredits' | 'chatgptSpend' | 'opencodeCredits' | 'opencodeNoGo' | 'opencodeWindowResets' | 'opencodeWindow' | 'modelUnavailable' | 'anyModelUnavailable' | 'modelNotInPlan' | 'anyModelNotInPlan' | 'usageLimit' | 'credits' | 'spend' | 'weeklyResets' | 'weekly' | 'model' | 'sessionResets' | 'session'
 
 // The `chatErrors` namespace: next-intl's, use-intl's or the server's `t` of it fits as is.
 export type ChatErrorCopy = (key: 'generic' | 'modelAtCapacity.title' | 'modelAtCapacity.message' | 'providerRefusal.message' | 'anthropicKeyNotScoped.title' | 'anthropicKeyNotScoped.message' | `kimi.${KimiNotice}.title` | `kimi.${KimiNotice}.message` | 'noAi.title' | 'noAi.message' | 'opencodePrivacy.title' | 'opencodePrivacy.region' | 'opencodePrivacy.training' | `titles.${TitledKind}` | `messages.${ExplainedKind}` | `limits.titles.${LimitTitleKey}` | `limits.messages.${LimitMessageKey}`, values?: Record<string, string>) => string
@@ -227,6 +229,11 @@ export type ChatErrorCopy = (key: 'generic' | 'modelAtCapacity.title' | 'modelAt
 // on, and nothing says what used to pay for it.
 export function withoutCreditWords(t: ChatErrorCopy): ChatErrorCopy {
     return (key, values) => t(key === 'titles.budget' ? 'noAi.title' : key === 'messages.budget' ? 'noAi.message' : key, values)
+}
+
+function noPlanKey(limit: SubscriptionLimit): 'claudeNoPlan' | 'kimiNoPlan' | 'grokNoSubscription' {
+    if (limit.plan === 'claude') return 'claudeNoPlan'
+    return limit.plan === 'kimi' ? 'kimiNoPlan' : 'grokNoSubscription'
 }
 
 function opencodeLimitMessage(limit: SubscriptionLimit, t: ChatErrorCopy): string {
@@ -246,7 +253,7 @@ function opencodeLimitTitle(limit: SubscriptionLimit, t: ChatErrorCopy): string 
 // "the provider", because a Box can hold both and only one of them is out.
 export function subscriptionLimitMessage(limit: SubscriptionLimit, t: ChatErrorCopy): string {
     if (limit.plan === 'opencode') return opencodeLimitMessage(limit, t)
-    if (limit.scope === 'no_subscription') return limit.plan === 'kimi' ? t('limits.messages.kimiNoPlan') : t('limits.messages.grokNoSubscription')
+    if (limit.scope === 'no_subscription') return t(`limits.messages.${noPlanKey(limit)}`)
     if (limit.scope === 'suspended') return t('limits.messages.antigravitySuspended')
     if (limit.scope === 'verify') return limit.verifyUrl ? t('limits.messages.antigravityVerifyLink', { url: limit.verifyUrl }) : t('limits.messages.antigravityVerify', { url: GOOGLE_AGE_VERIFICATION_URL })
     if (limit.plan === 'openai') return t('limits.messages.openaiCredits')
@@ -272,7 +279,7 @@ export function subscriptionLimitMessage(limit: SubscriptionLimit, t: ChatErrorC
 
 export function subscriptionLimitTitle(limit: SubscriptionLimit, t: ChatErrorCopy): string {
     if (limit.plan === 'opencode') return opencodeLimitTitle(limit, t)
-    if (limit.scope === 'no_subscription') return limit.plan === 'kimi' ? t('limits.titles.kimiNoPlan') : t('limits.titles.grokNoSubscription')
+    if (limit.scope === 'no_subscription') return t(`limits.titles.${noPlanKey(limit)}`)
     if (limit.scope === 'suspended') return t('limits.titles.antigravitySuspended')
     if (limit.scope === 'verify') return t('limits.titles.antigravityVerify')
     if (limit.plan === 'openai') return t('limits.titles.openaiCredits')

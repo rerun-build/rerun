@@ -171,6 +171,7 @@
         "notIncluded": "Poza planem",
         "creditsUsedUp": "Kredyty zużyte",
         "signInAgain": "Zaloguj się ponownie",
+        "noActivePlan": "Brak aktywnego planu",
         "keyRejected": "Klucz odrzucony",
         "keyMissing": "Brak klucza",
         "ready": "Gotowe"
@@ -278,6 +279,8 @@
         "creditsIncluded": "W cenie planu {brand}. Bez klucza i konfiguracji.",
         "creditsNotIncluded": "Twój plan nie obejmuje kredytów {brand}. Aby coworkerzy pracowali dalej, dodaj plan lub klucz API i ustaw go jako domyślny albo doładuj kredyty {brand}.",
         "signInRejected": "To logowanie odrzucono. Coworkerzy, którzy z niego korzystają, stoją, dopóki nie zalogujesz się ponownie.",
+        "planEnded": "To konto Claude nie ma aktywnego planu. Coworkerzy, którzy z niego korzystają, stoją, dopóki nie odnowisz planu lub nie zalogujesz się na inne konto.",
+        "renewPlan": "Odnów na claude.ai",
         "signInExpired": "To logowanie wygasło. Coworkerzy, którzy z niego korzystają, stoją, dopóki nie zalogujesz się ponownie.",
         "reconnected": "Coworkerzy ruszają ponownie",
         "keyRejected": "Ten klucz odrzucono. Coworkerzy, którzy z niego korzystają, stoją, dopóki nie wkleisz nowego.",

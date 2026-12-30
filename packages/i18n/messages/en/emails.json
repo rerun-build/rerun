@@ -10,6 +10,7 @@
         "agentIdle.createdDaysAgo": "Value of the \"Created\" row of a table: how long ago a coworker was created. Never 1, which reads createdYesterday.",
         "trialStarted.perMonth": "{price} is an amount with its currency (\"$29\").",
         "accountSignedOut": "Email to the admins of a workspace when the AI account its coworkers run on stopped working. {account} is a provider (\"Claude\", \"ChatGPT\", \"OpenAI\"), {coworkers} an already formatted list of names, {workspace} the workspace's name.",
+        "accountSignedOut.plan": "The same email when the paid plan of the account ended or a payment is past due: the plan has to be renewed at the provider, signing in again changes nothing. The button opens the page of the account in the app, where the link to renew it is.",
         "accountSignedOut.app": "The same email for an app of the Vault (HubSpot, a custom MCP server) whose sign-in was lost or whose server refused a test. {account} is the app's name.",
         "accountSignedOut.more": "Last item of the list of coworkers: \"Lead Scout, Blog Writer and 2 more\".",
         "paymentFailed": "{pausedAt} is a day and an hour in UTC (\"25 November, 16:00 UTC\"), {amount} an amount with its currency.",
@@ -200,6 +201,14 @@
             "bodyUnnamed": "The coworkers of {workspace} that run on {account} start again as soon as you sign in.",
             "bodyBackedUp": "Your backup models carry the coworkers of {workspace} until you sign in.",
             "button": "Sign in to {account}"
+        },
+        "plan": {
+            "subject": "Your {account} plan is inactive: {count, plural, one {# coworker stopped} other {# coworkers stopped}}",
+            "heading": "Your {account} plan is inactive",
+            "body": "{count, plural, one {{coworkers} of {workspace} starts again as soon as you renew it.} other {{coworkers} of {workspace} start again as soon as you renew it.}}",
+            "bodyUnnamed": "The coworkers of {workspace} that run on {account} start again as soon as you renew it.",
+            "bodyBackedUp": "Your backup models carry the coworkers of {workspace} until you renew it.",
+            "button": "Renew your plan"
         },
         "key": {
             "subject": "{account} refused your key: {count, plural, one {# coworker stopped} other {# coworkers stopped}}",

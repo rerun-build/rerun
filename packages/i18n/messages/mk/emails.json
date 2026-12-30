@@ -176,6 +176,14 @@
             "bodyBackedUp": "Колегите од {workspace} работат на твоите резервни модели додека не се најавиш.",
             "button": "Најави се на {account}"
         },
+        "plan": {
+            "subject": "Твојот план за {account} е неактивен: {count, plural, one {запре # колега} other {запреа # колеги}}",
+            "heading": "Твојот план за {account} е неактивен",
+            "body": "{count, plural, =1 {{coworkers} од {workspace} продолжува штом ќе го обновиш.} one {{coworkers} од {workspace} продолжуваат штом ќе го обновиш.} other {{coworkers} од {workspace} продолжуваат штом ќе го обновиш.}}",
+            "bodyUnnamed": "Колегите од {workspace} што работат на {account} продолжуваат штом ќе го обновиш.",
+            "bodyBackedUp": "Колегите од {workspace} работат на твоите резервни модели додека не го обновиш.",
+            "button": "Обнови го планот"
+        },
         "key": {
             "subject": "{account} го одби твојот клуч: {count, plural, one {запре # колега} other {запреа # колеги}}",
             "heading": "{account} го одби твојот клуч",

@@ -176,6 +176,14 @@
             "bodyBackedUp": "ログインするまで、{workspace}のコワーカーはバックアップモデルで動きます。",
             "button": "{account}にログイン"
         },
+        "plan": {
+            "subject": "{account}のプランが無効です：{count, plural, other {#人のコワーカーが停止}}",
+            "heading": "{account}のプランが無効です",
+            "body": "{count, plural, other {プランを更新するとすぐに、{workspace}の{coworkers}が再開します。}}",
+            "bodyUnnamed": "プランを更新するとすぐに、{account}で動く{workspace}のコワーカーが再開します。",
+            "bodyBackedUp": "プランを更新するまで、{workspace}のコワーカーはバックアップモデルで動きます。",
+            "button": "プランを更新"
+        },
         "key": {
             "subject": "{account}がキーを拒否しました：{count, plural, other {#人のコワーカーが停止}}",
             "heading": "{account}がキーを拒否しました",

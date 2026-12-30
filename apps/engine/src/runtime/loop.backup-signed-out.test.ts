@@ -17,7 +17,7 @@ const { afterEach, beforeAll, beforeEach, describe, expect, it } = await import(
 const { getRun } = await import('../db/repos/runs.js')
 const { listMessages } = await import('../db/repos/messages.js')
 const { clearBoxBackups } = await import('../connections/backups.js')
-const { forgetCredentialRejected, isCredentialRejected, recordCredentialRejected, SIGNED_OUT_RETRY_MS } = await import('../connections/credential-rejections.js')
+const { forgetCredentialRejected, isCredentialRejected, isPlanEnded, recordCredentialRejected, SIGNED_OUT_RETRY_MS } = await import('../connections/credential-rejections.js')
 const { BACKUP_AGENT_ID: id, chain, forgetBackupTurns, listTwoBackups, send, setUpBackupAgent, storedSwitches } = await import('./__fixtures__/backup-agent.js')
 
 let connections: BackupConnections
@@ -51,6 +51,30 @@ describe('a turn whose account was signed out moves to a backup', () => {
         expect(isCredentialRejected(primary)).toBe(true)
         // The run ends without an error: the hub hears of the account it must ask to sign in again.
         expect(sent.filter(n => n.event === 'box.connection.signed_out')).toEqual([expect.objectContaining({ message: 'anthropic' })])
+    })
+
+    // RER-2009: signing in again changes nothing for a plan that ended, so the line and the account say which it is.
+    it('says the plan ended when that is why the account was turned away, and still tells the hub', async () => {
+        answers.set(primary, 'plan-ended')
+
+        const { outcome, run, sessionId } = await send('draft the report')
+
+        expect(outcome.kind).toBe('done')
+        expect((await chain(run))[1]).toMatchObject({ providerSwitch: { reason: 'signedOut', planEnded: true, to: { connectionId: backup } } })
+        expect(storedSwitches(await listMessages(id, sessionId))).toEqual([expect.objectContaining({ reason: 'signedOut', planEnded: true })])
+        expect(isCredentialRejected(primary)).toBe(true)
+        expect(isPlanEnded(primary)).toBe(true)
+        expect(sent.filter(n => n.event === 'box.connection.signed_out')).toHaveLength(1)
+
+        const other = await send('a new conversation')
+        expect(other.run.providerSwitch).toMatchObject({ reason: 'signedOut', planEnded: true })
+    })
+
+    it('says nothing of the plan when the sign-in itself was turned away', async () => {
+        answers.set(primary, 'unauthorized')
+        const { run } = await send('draft the report')
+        expect((await chain(run))[1].providerSwitch).not.toHaveProperty('planEnded')
+        expect(isPlanEnded(primary)).toBe(false)
     })
 
     it('sends the next turns straight to the backup until the account signs in again, then says it is back', async () => {

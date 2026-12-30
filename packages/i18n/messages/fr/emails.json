@@ -176,6 +176,14 @@
             "bodyBackedUp": "Vos secours font tourner les coworkers de {workspace} d'ici votre reconnexion.",
             "button": "Se connecter à {account}"
         },
+        "plan": {
+            "subject": "Votre forfait {account} est inactif : {count, plural, one {# coworker arrêté} other {# coworkers arrêtés}}",
+            "heading": "Votre forfait {account} est inactif",
+            "body": "{count, plural, one {{coworkers} de {workspace} reprend dès que vous le renouvelez.} other {{coworkers} de {workspace} reprennent dès que vous le renouvelez.}}",
+            "bodyUnnamed": "Les coworkers de {workspace} qui tournent sur {account} reprennent dès que vous le renouvelez.",
+            "bodyBackedUp": "Vos secours font tourner les coworkers de {workspace} jusqu'à son renouvellement.",
+            "button": "Renouveler votre forfait"
+        },
         "key": {
             "subject": "{account} a refusé votre clé : {count, plural, one {# coworker arrêté} other {# coworkers arrêtés}}",
             "heading": "{account} a refusé votre clé",

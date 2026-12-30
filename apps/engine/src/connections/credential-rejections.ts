@@ -4,15 +4,16 @@
 // fails raises it again, so nothing here is worth a file a restored data-dir would have to carry.
 // `at`: when it was last turned away. `announced`: the hub already heard a backup took over from it.
 // `suspended`: the provider turned the account off, until a new sign-in or a run that goes through.
-const rejected = new Map<string, { at: number; announced: boolean; suspended: boolean }>()
+// `planEnded`: the sign-in works, the plan behind it ended or is unpaid.
+const rejected = new Map<string, { at: number; announced: boolean; suspended: boolean; planEnded: boolean }>()
 
 // A backup serves a signed-out account's runs: one of them tries the account again this often, since
 // nothing else would bring it back when it signs in again outside Rerun (a key turned on again).
 export const SIGNED_OUT_RETRY_MS = 30 * 60_000
 
-export function recordCredentialRejected(connectionId: string, now = Date.now(), { suspended = false } = {}): void {
+export function recordCredentialRejected(connectionId: string, now = Date.now(), { suspended = false, planEnded = false } = {}): void {
     const known = rejected.get(connectionId)
-    rejected.set(connectionId, { at: now, announced: known?.announced ?? false, suspended: suspended || (known?.suspended ?? false) })
+    rejected.set(connectionId, { at: now, announced: known?.announced ?? false, suspended: suspended || (known?.suspended ?? false), planEnded })
 }
 
 export function isCredentialRejected(connectionId: string): boolean {
@@ -21,6 +22,10 @@ export function isCredentialRejected(connectionId: string): boolean {
 
 export function isAccountSuspended(connectionId: string): boolean {
     return rejected.get(connectionId)?.suspended ?? false
+}
+
+export function isPlanEnded(connectionId: string): boolean {
+    return rejected.get(connectionId)?.planEnded ?? false
 }
 
 export function forgetCredentialRejected(connectionId: string): void {

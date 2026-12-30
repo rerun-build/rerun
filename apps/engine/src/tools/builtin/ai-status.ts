@@ -46,6 +46,7 @@ function describeConnection(connection: LoadedConnection) {
         billing: billing(connection.config.provider),
         connected: summary.connected,
         credentialRejected: summary.credentialRejected,
+        ...(summary.planEnded ? { planEnded: true } : {}),
         models: [...new Set([...connection.config.models, ...connection.config.extraModels])].filter(model => isUsable(connection, model)),
         ...(off ? { availableButOff: off } : {}),
         planLimits: summary.planLimits ? { windows: summary.planLimits.windows, readAt: summary.planLimits.capturedAt } : null,

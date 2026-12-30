@@ -16,7 +16,7 @@ import type { RunMcpServer } from '../tools/mcp-relay.js'
 import { claudeMcpConfig, codexDirectNamespaces, codexMcpConfig, codexRelayOverrides, type CodexConfigOverrides, type ScreenshotLookup } from './cli-mcp-config.js'
 import { claudeContextCapture, type ClaudeCompaction, type ClaudeContextCapture } from './claude-context.js'
 import type { CallSession } from '../runtime/call/call-session.js'
-import { claudeScreenshotMiddleware } from './claude-stream.js'
+import { claudeErrorTextMiddleware, claudeScreenshotMiddleware } from './claude-stream.js'
 import { codexContextCapture, codexMcpCompatibilityMiddleware } from './codex-stream.js'
 import { createCodexImageMiddleware } from './codex-images.js'
 import { CODEX_APPS_NAMESPACE, CODEX_SOUND_OVERRIDES, codexRunsSound, createCodexSoundMiddleware } from './codex-sound.js'
@@ -523,7 +523,7 @@ export function resolveModel(agent: LoadedAgent, override?: ModelOverride, tools
         const claudeEffort = effort === 'ultra' ? null : effort
         const bridged = call && tools ? call.routedTools(tools) : tools
         const claude = claudeProvider(agent, bridged, mcpServers, capture, { system, screenshots, claudeTools: [CLAUDE_TOOL_SEARCH, ...(agent.config.tools.web ? CLAUDE_RUN_TOOLS : [])], historyAsBlocks: true, liveTurn: call?.liveTurn }).languageModel(model, claudeEffort ? { effort: claudeEffort } : undefined)
-        return { model: wrapLanguageModel({ model: claude, middleware: [claudeScreenshotMiddleware, replies.middleware, cardTags, guard] }), close: noClose, contextUsage: capture.read, quickReplies: replies.read }
+        return { model: wrapLanguageModel({ model: claude, middleware: [claudeScreenshotMiddleware, replies.middleware, cardTags, guard, claudeErrorTextMiddleware] }), close: noClose, contextUsage: capture.read, quickReplies: replies.read }
     }
     // OpenCode runs in Rerun's own loop, on the SDK of whichever format the model is served on.
     if (provider === 'opencode') {

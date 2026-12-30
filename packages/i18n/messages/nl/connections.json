@@ -171,6 +171,7 @@
         "notIncluded": "Niet inbegrepen",
         "creditsUsedUp": "Tegoed op",
         "signInAgain": "Opnieuw inloggen",
+        "noActivePlan": "Geen actief abonnement",
         "keyRejected": "Sleutel geweigerd",
         "keyMissing": "Sleutel ontbreekt",
         "ready": "Klaar"
@@ -278,6 +279,8 @@
         "creditsIncluded": "Inbegrepen in je {brand}-abonnement. Geen sleutel, niets in te stellen.",
         "creditsNotIncluded": "Je abonnement bevat geen {brand}-tegoed. Voeg een abonnement of API-sleutel toe en kies die als standaard om je coworkers aan het werk te houden, of waardeer {brand}-tegoed op.",
         "signInRejected": "Deze login is geweigerd. Coworkers die hem gebruiken, staan stil tot je opnieuw inlogt.",
+        "planEnded": "Dit Claude-account heeft geen actief abonnement. Coworkers die het gebruiken, staan stil tot je het verlengt of met een ander account inlogt.",
+        "renewPlan": "Verlengen op claude.ai",
         "signInExpired": "Deze login is verlopen. Coworkers die hem gebruiken, staan stil tot je opnieuw inlogt.",
         "reconnected": "Je coworkers gaan weer aan de slag",
         "keyRejected": "Deze sleutel is geweigerd. Coworkers die hem gebruiken, staan stil tot je een nieuwe plakt.",

@@ -171,6 +171,7 @@
         "notIncluded": "Non incluso",
         "creditsUsedUp": "Crediti esauriti",
         "signInAgain": "Accedi di nuovo",
+        "noActivePlan": "Nessun piano attivo",
         "keyRejected": "Chiave rifiutata",
         "keyMissing": "Chiave mancante",
         "ready": "Pronto"
@@ -278,6 +279,8 @@
         "creditsIncluded": "Incluso nel tuo piano {brand}. Nessuna chiave, nulla da configurare.",
         "creditsNotIncluded": "Il tuo piano non include crediti {brand}. Aggiungi un piano o una chiave API e sceglilo come predefinito per far lavorare i tuoi coworker, oppure ricarica i crediti {brand}.",
         "signInRejected": "Questo accesso è stato rifiutato. I coworker che lo usano sono fermi finché non accedi di nuovo.",
+        "planEnded": "Questo account Claude non ha un piano attivo. I coworker che lo usano sono fermi finché non lo rinnovi o accedi con un altro account.",
+        "renewPlan": "Rinnova su claude.ai",
         "signInExpired": "Questo accesso è scaduto. I coworker che lo usano sono fermi finché non accedi di nuovo.",
         "reconnected": "I tuoi coworker ripartono",
         "keyRejected": "Questa chiave è stata rifiutata. I coworker che la usano sono fermi finché non ne incolli una nuova.",

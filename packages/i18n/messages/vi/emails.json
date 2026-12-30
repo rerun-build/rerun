@@ -176,6 +176,14 @@
             "bodyBackedUp": "Các mô hình dự phòng chạy thay các coworker của {workspace} cho đến khi bạn đăng nhập.",
             "button": "Đăng nhập vào {account}"
         },
+        "plan": {
+            "subject": "Gói {account} của bạn không hoạt động: {count, plural, other {# coworker đã dừng}}",
+            "heading": "Gói {account} của bạn không hoạt động",
+            "body": "{count, plural, other {{coworkers} của {workspace} sẽ chạy lại ngay khi bạn gia hạn.}}",
+            "bodyUnnamed": "Các coworker của {workspace} chạy trên {account} sẽ chạy lại ngay khi bạn gia hạn.",
+            "bodyBackedUp": "Các mô hình dự phòng chạy thay các coworker của {workspace} cho đến khi bạn gia hạn.",
+            "button": "Gia hạn gói"
+        },
         "key": {
             "subject": "{account} đã từ chối khóa của bạn: {count, plural, other {# coworker đã dừng}}",
             "heading": "{account} đã từ chối khóa của bạn",

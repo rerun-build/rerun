@@ -176,6 +176,14 @@
             "bodyBackedUp": "Tus modelos de respaldo llevan a los coworkers de {workspace} hasta que inicies sesión.",
             "button": "Iniciar sesión en {account}"
         },
+        "plan": {
+            "subject": "Tu plan de {account} está inactivo: {count, plural, one {# coworker detenido} other {# coworkers detenidos}}",
+            "heading": "Tu plan de {account} está inactivo",
+            "body": "{count, plural, one {{coworkers} de {workspace} vuelve a funcionar en cuanto lo renueves.} other {{coworkers} de {workspace} vuelven a funcionar en cuanto lo renueves.}}",
+            "bodyUnnamed": "Los coworkers de {workspace} que usan {account} vuelven a funcionar en cuanto lo renueves.",
+            "bodyBackedUp": "Tus modelos de respaldo llevan a los coworkers de {workspace} hasta que lo renueves.",
+            "button": "Renovar tu plan"
+        },
         "key": {
             "subject": "{account} rechazó tu clave: {count, plural, one {# coworker detenido} other {# coworkers detenidos}}",
             "heading": "{account} rechazó tu clave",

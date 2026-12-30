@@ -260,7 +260,8 @@
         "backSignedIn": "{plan} disambung semula. Kembali ke {model}.",
         "failed": "{plan} tidak tersedia · {model}",
         "signedOut": "{plan} log keluar · {model}",
-        "suspended": "{plan} digantung · {model}"
+        "suspended": "{plan} digantung · {model}",
+        "noActivePlan": "{plan} tiada pelan aktif · {model}"
     },
     "limitPause": {
         "resumesAt": "sambung pada {time}",

@@ -260,7 +260,8 @@
         "backSignedIn": "{plan} 다시 연결됨. 다시 {model} 사용.",
         "failed": "{plan} 사용 불가 · {model}",
         "signedOut": "{plan} 로그아웃됨 · {model}",
-        "suspended": "{plan} 정지됨 · {model}"
+        "suspended": "{plan} 정지됨 · {model}",
+        "noActivePlan": "{plan} 활성 요금제 없음 · {model}"
     },
     "limitPause": {
         "resumesAt": "{time}에 재개",

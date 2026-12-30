@@ -83,6 +83,7 @@
             "anthropicSpend": "הגעת למגבלת ההוצאה של Anthropic API",
             "grokNoSubscription": "אין מינוי ל-Grok",
             "kimiNoPlan": "אין תוכנית Kimi Code",
+            "claudeNoPlan": "אין תוכנית Claude פעילה",
             "googleFreeTier": "{model} לא כלול בשכבה החינמית של Google",
             "antigravityVerify": "Google צריכה לאמת את החשבון הזה",
             "antigravitySuspended": "Google השעתה את הגישה שלך ל-Antigravity"
@@ -93,6 +94,7 @@
             "anthropicSpend": "מפתח Anthropic API שלך הגיע למגבלת ההוצאה שהוגדרה ב-Anthropic Console. אפשר להעלות אותה תחת Limits, או להעביר את העמית הזה למודל אחר.",
             "grokNoSubscription": "לחשבון xAI הזה אין מינוי ל-Grok שכולל את Grok Build. הירשמו למינוי ב-grok.com, או העבירו את העמית הזה לספק אחר.",
             "kimiNoPlan": "בחשבון Kimi הזה אין תוכנית שכוללת את Kimi Code. הירשמו ל-Plus או לתוכנית גבוהה יותר ב-kimi.com, או העבירו את העמית הזה לספק אחר.",
+            "claudeNoPlan": "בחשבון Claude הזה אין תוכנית פעילה שכוללת את Claude Code. חדשו אותה ב-claude.ai, או העבירו את העמית הזה לספק אחר.",
             "googleFreeTier": "השכבה החינמית של Google לא כוללת את {model}. הפעילו חיוב עבור מפתח ה-AI Studio שלכם, או בחרו מודל אחר.",
             "chatgptCredits": "לא נשארו קרדיטים בסביבת העבודה של ChatGPT שלך. אפשר להוסיף קרדיטים ב-ChatGPT או לבקש מהבעלים לעשות זאת, או להעביר את העמית הזה למודל אחר.",
             "chatgptSpend": "סביבת העבודה של ChatGPT שלך הגיעה לתקרת ההוצאה. הבעלים יכולים להעלות אותה; בינתיים אפשר להעביר את העמית הזה למודל אחר.",

@@ -146,6 +146,17 @@ describe('refreshing around the CLIs holding the token', () => {
         expect(fetchMock).toHaveBeenCalledTimes(2)
     })
 
+    // RER-2009: the sign-in of a plan that ended renews as well as any other.
+    it('keeps a plan that ended as ended when its token renews', async () => {
+        const cnx = await connection(expiring(3 * 60), 'plan-ended')
+        recordCredentialRejected(cnx.id, Date.now(), { planEnded: true })
+        answer({ access_token: 'new-access-token', refresh_token: 'new-refresh-token', expires_in: 28_800 })
+        await ensureFreshClaudeToken(cnx)
+        expect(cnx.env.CLAUDE_CODE_OAUTH_TOKEN).toBe('new-access-token')
+        expect(isCredentialRejected(cnx.id)).toBe(true)
+        forgetCredentialRejected(cnx.id)
+    })
+
     it('waits before trying an ahead-of-time refresh again after a failure', async () => {
         const cnx = await connection(expiring(3 * 60), 'backoff')
         answer({ error: 'server_error' }, false, 400)

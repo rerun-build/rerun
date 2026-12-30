@@ -176,6 +176,14 @@
             "bodyBackedUp": "在您登录之前，{workspace} 的同事由备用模型继续运行。",
             "button": "登录 {account}"
         },
+        "plan": {
+            "subject": "您的 {account} 套餐已失效：{count, plural, other {# 位同事已停止}}",
+            "heading": "您的 {account} 套餐已失效",
+            "body": "{count, plural, other {您续订后，{workspace} 的 {coworkers} 会立即恢复运行。}}",
+            "bodyUnnamed": "您续订后，{workspace} 中使用 {account} 的同事会立即恢复运行。",
+            "bodyBackedUp": "在您续订之前，{workspace} 的同事由备用模型继续运行。",
+            "button": "续订套餐"
+        },
         "key": {
             "subject": "{account} 拒绝了您的密钥：{count, plural, other {# 位同事已停止}}",
             "heading": "{account} 拒绝了您的密钥",

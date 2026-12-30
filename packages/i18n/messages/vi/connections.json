@@ -171,6 +171,7 @@
         "notIncluded": "Không bao gồm",
         "creditsUsedUp": "Đã hết credit",
         "signInAgain": "Đăng nhập lại",
+        "noActivePlan": "Không có gói hoạt động",
         "keyRejected": "Khóa bị từ chối",
         "keyMissing": "Thiếu khóa",
         "ready": "Sẵn sàng"
@@ -278,6 +279,8 @@
         "creditsIncluded": "Đi kèm gói {brand} của bạn. Không cần khóa, không cần thiết lập.",
         "creditsNotIncluded": "Gói của bạn không bao gồm credit {brand}. Hãy thêm một gói hoặc một API key và chọn làm mặc định để các coworker tiếp tục làm việc, hoặc nạp thêm credit {brand}.",
         "signInRejected": "Lần đăng nhập này bị từ chối. Các coworker dùng nó sẽ dừng cho đến khi bạn đăng nhập lại.",
+        "planEnded": "Tài khoản Claude này không có gói đang hoạt động. Các coworker dùng nó sẽ dừng cho đến khi bạn gia hạn hoặc đăng nhập bằng tài khoản khác.",
+        "renewPlan": "Gia hạn tại claude.ai",
         "signInExpired": "Lần đăng nhập này đã hết hạn. Các coworker dùng nó sẽ dừng cho đến khi bạn đăng nhập lại.",
         "reconnected": "Các coworker của bạn đã chạy lại",
         "keyRejected": "Key này bị từ chối. Các coworker dùng nó sẽ dừng cho đến khi bạn dán một key mới.",

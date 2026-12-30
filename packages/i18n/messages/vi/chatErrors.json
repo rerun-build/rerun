@@ -83,6 +83,7 @@
             "anthropicSpend": "Đã đạt giới hạn chi tiêu Anthropic API",
             "grokNoSubscription": "Chưa đăng ký Grok",
             "kimiNoPlan": "Chưa có gói Kimi Code",
+            "claudeNoPlan": "Không có gói Claude hoạt động",
             "googleFreeTier": "{model} không có trong gói miễn phí của Google",
             "antigravityVerify": "Google cần xác minh tài khoản này",
             "antigravitySuspended": "Google đã tạm ngưng quyền truy cập Antigravity của bạn"
@@ -93,6 +94,7 @@
             "anthropicSpend": "Khóa Anthropic API của bạn đã đạt giới hạn chi tiêu đặt trong Anthropic Console. Hãy nâng giới hạn ở mục Limits, hoặc chuyển coworker này sang model khác.",
             "grokNoSubscription": "Tài khoản xAI này không có gói đăng ký Grok nào bao gồm Grok Build. Hãy đăng ký tại grok.com, hoặc chuyển coworker này sang nhà cung cấp khác.",
             "kimiNoPlan": "Tài khoản Kimi này không có gói nào bao gồm Kimi Code. Hãy đăng ký Plus trở lên tại kimi.com, hoặc chuyển coworker này sang nhà cung cấp khác.",
+            "claudeNoPlan": "Tài khoản Claude này không có gói đang hoạt động nào bao gồm Claude Code. Hãy gia hạn tại claude.ai, hoặc chuyển coworker này sang nhà cung cấp khác.",
             "googleFreeTier": "Gói miễn phí của Google không bao gồm {model}. Hãy bật thanh toán cho khóa AI Studio của bạn, hoặc chọn mô hình khác.",
             "chatgptCredits": "Workspace ChatGPT của bạn đã hết credit. Hãy thêm credit trong ChatGPT hoặc nhờ chủ sở hữu thêm, hoặc chuyển coworker này sang model khác.",
             "chatgptSpend": "Workspace ChatGPT của bạn đã đạt mức chi tiêu tối đa. Chủ sở hữu có thể nâng mức này; trong lúc đó hãy chuyển coworker này sang model khác.",

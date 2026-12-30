@@ -176,6 +176,14 @@
             "bodyBackedUp": "I tuoi modelli di riserva fanno lavorare i coworker di {workspace} finché non accedi.",
             "button": "Accedi a {account}"
         },
+        "plan": {
+            "subject": "Il tuo piano {account} non è attivo: {count, plural, one {# coworker fermo} other {# coworker fermi}}",
+            "heading": "Il tuo piano {account} non è attivo",
+            "body": "{count, plural, one {{coworkers} di {workspace} riparte appena lo rinnovi.} other {{coworkers} di {workspace} ripartono appena lo rinnovi.}}",
+            "bodyUnnamed": "I coworker di {workspace} che usano {account} ripartono appena lo rinnovi.",
+            "bodyBackedUp": "I tuoi modelli di riserva fanno lavorare i coworker di {workspace} finché non lo rinnovi.",
+            "button": "Rinnova il tuo piano"
+        },
         "key": {
             "subject": "{account} ha rifiutato la tua chiave: {count, plural, one {# coworker fermo} other {# coworker fermi}}",
             "heading": "{account} ha rifiutato la tua chiave",

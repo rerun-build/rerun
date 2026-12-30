@@ -176,6 +176,14 @@
             "bodyBackedUp": "Do czasu zalogowania coworkerzy z {workspace} działają na twoich modelach zapasowych.",
             "button": "Zaloguj się do {account}"
         },
+        "plan": {
+            "subject": "Twój plan {account} jest nieaktywny: {count, plural, one {# coworker stoi} few {# coworkerzy stoją} many {# coworkerów stoi} other {# coworkera stoi}}",
+            "heading": "Twój plan {account} jest nieaktywny",
+            "body": "{count, plural, one {{coworkers} ({workspace}) wznowi pracę, gdy tylko go odnowisz.} few {{coworkers} ({workspace}) wznowią pracę, gdy tylko go odnowisz.} many {{coworkers} ({workspace}) wznowią pracę, gdy tylko go odnowisz.} other {{coworkers} ({workspace}) wznowią pracę, gdy tylko go odnowisz.}}",
+            "bodyUnnamed": "Coworkerzy z {workspace}, którzy działają na {account}, wznowią pracę, gdy tylko go odnowisz.",
+            "bodyBackedUp": "Do czasu odnowienia coworkerzy z {workspace} działają na twoich modelach zapasowych.",
+            "button": "Odnów plan"
+        },
         "key": {
             "subject": "{account}: klucz odrzucony, {count, plural, one {# coworker stoi} few {# coworkerzy stoją} many {# coworkerów stoi} other {# coworkera stoi}}",
             "heading": "{account}: twój klucz został odrzucony",

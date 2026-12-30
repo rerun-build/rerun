@@ -260,7 +260,8 @@
         "backSignedIn": "Ponownie połączono {plan}. Znów {model}.",
         "failed": "{plan} niedostępne · {model}",
         "signedOut": "Wylogowano z {plan} · {model}",
-        "suspended": "{plan}: zawieszono · {model}"
+        "suspended": "{plan}: zawieszono · {model}",
+        "noActivePlan": "{plan} nie ma aktywnego planu · {model}"
     },
     "limitPause": {
         "resumesAt": "wznowienie o {time}",

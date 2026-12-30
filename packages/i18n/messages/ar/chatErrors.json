@@ -83,6 +83,7 @@
             "anthropicSpend": "تم بلوغ حد الإنفاق في Anthropic API",
             "grokNoSubscription": "لا يوجد اشتراك Grok",
             "kimiNoPlan": "لا توجد خطة Kimi Code",
+            "claudeNoPlan": "لا توجد خطة Claude نشطة",
             "googleFreeTier": "{model} غير متاح في المستوى المجاني من Google",
             "antigravityVerify": "يجب أن تتحقق Google من هذا الحساب",
             "antigravitySuspended": "علّقت Google وصولك إلى Antigravity"
@@ -93,6 +94,7 @@
             "anthropicSpend": "بلغ مفتاحك في Anthropic API حد الإنفاق المحدد في Anthropic Console. ارفعه ضمن Limits، أو انقل هذا الزميل إلى نموذج آخر.",
             "grokNoSubscription": "لا يملك حساب xAI هذا اشتراك Grok يشمل Grok Build. اشترك عبر grok.com، أو انقل هذا الزميل إلى مزوّد آخر.",
             "kimiNoPlan": "لا يملك حساب Kimi هذا خطة تشمل Kimi Code. اشترك في Plus أو أعلى عبر kimi.com، أو انقل هذا الزميل إلى مزوّد آخر.",
+            "claudeNoPlan": "لا يملك حساب Claude هذا خطة نشطة تشمل Claude Code. جدّدها على claude.ai، أو انقل هذا الزميل إلى مزوّد آخر.",
             "googleFreeTier": "لا يتضمن المستوى المجاني من Google النموذج {model}. فعّل الفوترة لمفتاح AI Studio الخاص بك، أو اختر نموذجًا آخر.",
             "chatgptCredits": "لم يتبقَّ أي رصيد في مساحة عملك على ChatGPT. أضف رصيدًا في ChatGPT أو اطلب ذلك من مالكها، أو انقل هذا الزميل إلى نموذج آخر.",
             "chatgptSpend": "بلغت مساحة عملك على ChatGPT حد الإنفاق. يمكن لمالكها رفعه؛ انقل هذا الزميل إلى نموذج آخر في الأثناء.",

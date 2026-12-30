@@ -176,6 +176,14 @@
             "bodyBackedUp": "Model sandaran anda menampung coworker {workspace} sehingga anda log masuk.",
             "button": "Log masuk ke {account}"
         },
+        "plan": {
+            "subject": "Pelan {account} anda tidak aktif: {count, plural, other {# coworker terhenti}}",
+            "heading": "Pelan {account} anda tidak aktif",
+            "body": "{count, plural, other {{coworkers} dari {workspace} akan bermula semula sebaik sahaja anda memperbaharuinya.}}",
+            "bodyUnnamed": "Coworker {workspace} yang berjalan dengan {account} akan bermula semula sebaik sahaja anda memperbaharuinya.",
+            "bodyBackedUp": "Model sandaran anda menampung coworker {workspace} sehingga anda memperbaharuinya.",
+            "button": "Perbaharui pelan anda"
+        },
         "key": {
             "subject": "{account} menolak kunci anda: {count, plural, other {# coworker terhenti}}",
             "heading": "{account} menolak kunci anda",

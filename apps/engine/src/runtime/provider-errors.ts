@@ -1,5 +1,5 @@
 import { APICallError, LoadAPIKeyError, RetryError } from 'ai'
-import { ANTHROPIC_KEY_NOT_SCOPED, ANTIGRAVITY_SUSPENDED, ANTIGRAVITY_VERIFY_ACCOUNT, CHATGPT_SPEND_CAP, CHATGPT_WORKSPACE_CREDITS, CHATGPT_WORKSPACE_LIMIT, CONTEXT_WINDOW, googleQuotaOf, MODEL_NOT_IN_PLAN, OPENAI_API_CREDITS_USED_UP, PROVIDER_OVERLOADED, PROVIDER_UNAUTHORIZED, RERUN_BUDGET_ERROR_CODE, RUN_ERROR_CODES, stripErrorPrefix, SUBSCRIPTION_LIMIT, urlHost, type Provider, type RunErrorCode } from '@rerun/contracts'
+import { ANTHROPIC_KEY_NOT_SCOPED, ANTIGRAVITY_SUSPENDED, ANTIGRAVITY_VERIFY_ACCOUNT, CHATGPT_SPEND_CAP, CHATGPT_WORKSPACE_CREDITS, CHATGPT_WORKSPACE_LIMIT, CLAUDE_NO_SUBSCRIPTION, CONTEXT_WINDOW, googleQuotaOf, MODEL_NOT_IN_PLAN, OPENAI_API_CREDITS_USED_UP, PROVIDER_OVERLOADED, PROVIDER_UNAUTHORIZED, RERUN_BUDGET_ERROR_CODE, RUN_ERROR_CODES, stripErrorPrefix, SUBSCRIPTION_LIMIT, urlHost, type Provider, type RunErrorCode } from '@rerun/contracts'
 import type { SwitchReason } from '../agents/backups.js'
 import { parseJsonOr } from '../lib/json.js'
 import { isRerunBudgetError } from './budget-latch.js'
@@ -209,6 +209,8 @@ export function paymentRequired(provider: Provider, error: unknown): boolean {
     return APICallError.isInstance(cause) && cause.statusCode === 402
 }
 
+export const isClaudePlanEnded = (error: unknown): boolean => CLAUDE_NO_SUBSCRIPTION.test(errorText(error))
+
 function isServerError(error: unknown): boolean {
     const cause = RetryError.isInstance(error) ? error.lastError : error
     return APICallError.isInstance(cause) && cause.statusCode !== undefined && cause.statusCode >= 500
@@ -259,6 +261,7 @@ export function classifyProviderError(provider: Provider, error: unknown): RunEr
     // The chat words it like a plan limit, but no window brings the account back: only its owner can,
     // at Google. Neither waited for nor handed to a backup, and not a sign-in to renew either.
     if (text.toLowerCase().includes(ANTIGRAVITY_VERIFY_ACCOUNT.toLowerCase())) return null
+    if (isClaudePlanEnded(error)) return RUN_ERROR_CODES.unauthorized
     if (SUBSCRIPTION_LIMIT.test(text)) return RUN_ERROR_CODES.usageLimit
     if (LoadAPIKeyError.isInstance(error)) return RUN_ERROR_CODES.unauthorized
     // The AI SDK gives up on a retryable status after its own attempts and wraps the last one.

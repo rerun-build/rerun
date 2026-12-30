@@ -126,6 +126,11 @@ export const CUSTOM_ENDPOINT_REFUSED = 'Custom endpoint refused the request'
 export const SUBSCRIPTION_LIMIT =
     /hit your (?:session|weekly|opus|sonnet|usage) limit|usage limit reached|usage_limit_exceeded|5-hour limit|quota exceeded|monthly spend limit|usage credits|not supported when using codex with a chatgpt account|does not exist or you do not have access|opencode console credits used up|opencode go limit reached|active opencode go subscription is required|openai api credits used up|no credits remaining|insufficient_quota|credit balance is too low|reached your specified (?:workspace )?api usage limits|workspace is out of credits\. (?:add credits to continue|ask your workspace owner)|hit your spend cap set (?:in|by)|grok weekly limit reached|no grok subscription on this xai account|grok plan does not include|google ai plan limit reached|google ai plan does not include|google needs to verify this account|google suspended this account's antigravity access|kimi code limit reached|no kimi code plan on this kimi account|kimi code plan does not include|azure resource has no deployment|microsoft 365 copilot limit reached|microsoft 365 copilot does not serve|no microsoft 365 copilot licence on this account/i
 
+// Claude Code turned away by the account's plan, not by its sign-in: the plan ended, a payment is past
+// due, or the account never had one that includes Claude Code. Kept out of `SUBSCRIPTION_LIMIT`: nothing
+// refills, and the engine reports it as an account turned away, which is what tells the admins.
+export const CLAUDE_NO_SUBSCRIPTION = /can['’]t use your claude subscription|claude code isn['’]t included in your plan/i
+
 // The subset of `SUBSCRIPTION_LIMIT` that names OpenAI: the engine's sentence, or OpenAI's own one,
 // which points at platform.openai.com. An OpenAI-compatible gateway answering `insufficient_quota`
 // or "no credits remaining" is out of credits too, but OpenAI is not where the user tops it up.
@@ -299,7 +304,7 @@ export function classifyChatError(message: string): ChatErrorKind {
     if (m.includes(SESSION_ARCHIVED)) return 'session_archived'
     if (m.includes(SESSION_NOT_FOUND) || m.includes(ENGINE_SESSION_NOT_FOUND)) return 'session_gone'
     if (googleQuotaOf(m)?.kind === 'per_minute') return 'overloaded'
-    if (SUBSCRIPTION_LIMIT.test(m)) return 'usage_limit'
+    if (CLAUDE_NO_SUBSCRIPTION.test(m) || SUBSCRIPTION_LIMIT.test(m)) return 'usage_limit'
     if (m.includes('interrupted: engine restarted') || m.includes('interrupted: claude sign-in renewed') || m.includes('ended the turn without a result')) return 'interrupted'
     if (PROVIDER_UNAUTHORIZED.test(m) || ANTHROPIC_KEY_NOT_SCOPED.test(m)) return 'unauthorized'
     if (MACHINE_DISK.test(m)) return 'machine_disk'

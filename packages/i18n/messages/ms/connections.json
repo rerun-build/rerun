@@ -171,6 +171,7 @@
         "notIncluded": "Tidak termasuk",
         "creditsUsedUp": "Kredit habis",
         "signInAgain": "Log masuk semula",
+        "noActivePlan": "Tiada pelan aktif",
         "keyRejected": "Kunci ditolak",
         "keyMissing": "Kunci tiada",
         "ready": "Sedia"
@@ -278,6 +279,8 @@
         "creditsIncluded": "Disertakan dengan pelan {brand} anda. Tiada kunci, tiada apa perlu disediakan.",
         "creditsNotIncluded": "Pelan anda tiada kredit {brand}. Tambah pelan atau kunci API dan pilih sebagai lalai supaya coworker anda terus bekerja, atau tambah nilai kredit {brand}.",
         "signInRejected": "Log masuk ini ditolak. Coworker yang menggunakannya dihentikan sehingga anda log masuk semula.",
+        "planEnded": "Akaun Claude ini tiada pelan aktif. Coworker yang menggunakannya dihentikan sehingga anda memperbaharuinya atau log masuk dengan akaun lain.",
+        "renewPlan": "Perbaharui di claude.ai",
         "signInExpired": "Log masuk ini tamat tempoh. Coworker yang menggunakannya dihentikan sehingga anda log masuk semula.",
         "reconnected": "Coworker anda bermula semula",
         "keyRejected": "Kunci ini ditolak. Coworker yang menggunakannya dihentikan sehingga anda menampal kunci baharu.",

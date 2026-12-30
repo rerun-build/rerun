@@ -21,6 +21,7 @@
         "opencodePrivacy.region": "OpenCode is an AI provider; the OpenCode console is its site. Privacy and Global are the names of a settings page and an option there, keep them in English.",
         "opencodePrivacy.training": "OpenCode is an AI provider; the OpenCode console is its site. Privacy is the name of a settings page there, keep it in English.",
         "limits.messages.grokNoSubscription": "Grok is xAI's assistant, Grok Build its coding agent: both are product names. An xAI account is the person's account at xAI. Keep grok.com as it is.",
+        "limits.messages.claudeNoPlan": "The paid Claude plan of the account ended or a payment is past due. Claude Code is a product name. Keep claude.ai as it is.",
         "limits.messages.opencodeNoGo": "OpenCode Go is the name of a paid plan, Console the pay-as-you-go side of OpenCode. Both are product names.",
         "limits.titles.googleFreeTier": "{model} is a Gemini model (e.g. Gemini 4 Carbon). Google's free tier is the free use of the Gemini API that a key without billing gets.",
         "limits.messages.googleFreeTier": "{model} is a Gemini model (e.g. Gemini 4 Carbon). An AI Studio key is a Gemini API key made on Google AI Studio; turning on billing makes it a paid key. Keep AI Studio as it is.",
@@ -118,6 +119,7 @@
             "anthropicSpend": "Anthropic API spend limit reached",
             "grokNoSubscription": "No Grok subscription",
             "kimiNoPlan": "No Kimi Code plan",
+            "claudeNoPlan": "No active Claude plan",
             "googleFreeTier": "{model} isn't in Google's free tier",
             "antigravityVerify": "Google needs to verify this account",
             "antigravitySuspended": "Google suspended your Antigravity access"
@@ -128,6 +130,7 @@
             "anthropicSpend": "Your Anthropic API key reached the spend limit set in the Anthropic Console. Raise it under Limits, or switch this coworker to another model.",
             "grokNoSubscription": "This xAI account has no Grok subscription that includes Grok Build. Subscribe on grok.com, or switch this coworker to another provider.",
             "kimiNoPlan": "This Kimi account has no plan that includes Kimi Code. Subscribe to Plus or above on kimi.com, or switch this coworker to another provider.",
+            "claudeNoPlan": "This Claude account has no active plan that includes Claude Code. Renew it on claude.ai, or switch this coworker to another provider.",
             "googleFreeTier": "Google's free tier doesn't include {model}. Turn on billing for your AI Studio key, or pick another model.",
             "chatgptCredits": "Your ChatGPT workspace has no credits left. Add credits in ChatGPT or ask its owner to, or switch this coworker to another model.",
             "chatgptSpend": "Your ChatGPT workspace has reached its spend cap. Its owner can raise it; switch this coworker to another model in the meantime.",

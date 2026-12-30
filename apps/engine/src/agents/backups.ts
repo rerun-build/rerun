@@ -1,7 +1,7 @@
 import { RERUN_CONNECTION_ID, type BoxDefaultModel, type ProviderSwitch } from '@rerun/contracts'
 import { boxHasCredits } from '../brand/brand.js'
 import { readBoxBackups } from '../connections/backups.js'
-import { claimCredentialRetry, claimSignedOutAnnouncement, isAccountSuspended, isCredentialRejected } from '../connections/credential-rejections.js'
+import { claimCredentialRetry, claimSignedOutAnnouncement, isAccountSuspended, isCredentialRejected, isPlanEnded } from '../connections/credential-rejections.js'
 import { isPlanLimitLatched, spentPlanWindow } from '../connections/plan-limits.js'
 import { findConnection } from '../connections/registry.js'
 import { isBudgetLatched } from '../runtime/budget-latch.js'
@@ -95,9 +95,13 @@ const samePair = (end: ProviderSwitch['to'], run: RunModel): boolean => end.conn
 // A limit is the reason a line states by saying none, as every line did before there was another.
 export type SwitchReason = NonNullable<ProviderSwitch['reason']>
 
+function turnedAwayFor(connectionId: string): Pick<ProviderSwitch, 'suspended' | 'planEnded'> {
+    if (isAccountSuspended(connectionId)) return { suspended: true }
+    return isPlanEnded(connectionId) ? { planEnded: true } : {}
+}
+
 export function switchedTo(from: RunModel, to: RunModel, reason: SwitchReason = 'limit'): ProviderSwitch {
-    const suspended = reason === 'signedOut' && from.connection !== null && isAccountSuspended(from.connection.id)
-    if (reason !== 'limit') return { kind: 'switch', from: endOf(from), to: endOf(to), resetsAt: null, reason, ...(suspended ? { suspended } : {}) }
+    if (reason !== 'limit') return { kind: 'switch', from: endOf(from), to: endOf(to), resetsAt: null, reason, ...(reason === 'signedOut' && from.connection ? turnedAwayFor(from.connection.id) : {}) }
     const resetsAt = from.connection ? (spentPlanWindow(from.connection.id, from.model)?.resetsAt ?? null) : null
     return { kind: 'switch', from: endOf(from), to: endOf(to), resetsAt }
 }

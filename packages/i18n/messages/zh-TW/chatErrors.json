@@ -83,6 +83,7 @@
             "anthropicSpend": "已達 Anthropic API 支出上限",
             "grokNoSubscription": "沒有 Grok 訂閱",
             "kimiNoPlan": "沒有 Kimi Code 方案",
+            "claudeNoPlan": "沒有有效的 Claude 方案",
             "googleFreeTier": "{model} 不在 Google 的免費方案中",
             "antigravityVerify": "Google 需要驗證此帳號",
             "antigravitySuspended": "Google 已停用您的 Antigravity 存取權"
@@ -93,6 +94,7 @@
             "anthropicSpend": "您的 Anthropic API 金鑰已達到在 Anthropic Console 設定的支出上限。請在 Limits 中調高上限，或將這位同事切換到其他模型。",
             "grokNoSubscription": "此 xAI 帳號沒有包含 Grok Build 的 Grok 訂閱。請在 grok.com 訂閱，或將這位同事切換到其他供應商。",
             "kimiNoPlan": "此 Kimi 帳號沒有包含 Kimi Code 的方案。請在 kimi.com 訂閱 Plus 或更高方案，或將這位同事切換到其他供應商。",
+            "claudeNoPlan": "此 Claude 帳號沒有包含 Claude Code 的有效方案。請在 claude.ai 續訂，或將這位同事切換到其他供應商。",
             "googleFreeTier": "Google 的免費方案不包含 {model}。請為你的 AI Studio 金鑰啟用計費，或選擇其他模型。",
             "chatgptCredits": "您的 ChatGPT 工作區已沒有點數。請在 ChatGPT 中加值或請擁有者加值，或將這位同事切換到其他模型。",
             "chatgptSpend": "您的 ChatGPT 工作區已達支出上限。擁有者可以調高上限；在此期間，請將這位同事切換到其他模型。",

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { claudeScreenshotMiddleware, withoutPictures } from './claude-stream.js'
+import { claudeErrorTextMiddleware, claudeScreenshotMiddleware, withoutPictures } from './claude-stream.js'
 
 const picture = { type: 'image', data: 'QUJD', mimeType: 'image/jpeg' }
 const text = (value: string) => ({ type: 'text', text: value })
@@ -50,5 +50,50 @@ describe('claudeScreenshotMiddleware', () => {
     it('strips pictures from a one-shot answer', async () => {
         const wrapped = await claudeScreenshotMiddleware.wrapGenerate!({ doGenerate: async () => ({ content: [result([text('"ok"'), picture])] }) } as any)
         expect((wrapped.content[0] as any).result).toBe('ok')
+    })
+})
+
+describe('claudeErrorTextMiddleware', () => {
+    const ENDED = "Claude Code can't use your Claude subscription, usually because your plan has ended or a payment is past due"
+    const start = (id: string) => ({ type: 'text-start', id })
+    const delta = (id: string, value: string) => ({ type: 'text-delta', id, delta: value })
+    const failed = (message: string) => ({ type: 'error', error: new Error(message) })
+
+    type WrapStream = NonNullable<typeof claudeErrorTextMiddleware.wrapStream>
+
+    async function through(parts: unknown[]) {
+        const stream = new ReadableStream({
+            start(controller) {
+                for (const part of parts) controller.enqueue(part)
+                controller.close()
+            },
+        })
+        const wrapped = await claudeErrorTextMiddleware.wrapStream!({ doStream: async () => ({ stream }) } as unknown as Parameters<WrapStream>[0])
+        const seen: unknown[] = []
+        for await (const part of wrapped.stream as unknown as AsyncIterable<unknown>) seen.push(part)
+        return seen
+    }
+
+    it('drops the error Claude Code wrote as its answer, and the text it opened for it', async () => {
+        for (const message of [ENDED, `${ENDED} | stderr (tail): warning`]) {
+            const error = failed(message)
+            expect(await through([start('t'), delta('t', ENDED), error])).toEqual([error])
+        }
+    })
+
+    it('keeps what the coworker had said before it', async () => {
+        const said = [start('t'), delta('t', 'Two leads'), delta('t', ' so far.')]
+        const error = failed(ENDED)
+        expect(await through([...said, delta('t', ENDED), error])).toEqual([...said, error])
+    })
+
+    it('leaves an answer cut by another error, and one that ends well, as they are', async () => {
+        for (const parts of [
+            [start('t'), delta('t', 'Two leads so far.'), failed('Overloaded')],
+            [start('t'), delta('t', 'Claude'), failed(ENDED)],
+            [start('t'), delta('t', ENDED), { type: 'text-end', id: 't' }, { type: 'finish' }],
+            [start('t'), delta('t', 'cut with no end')],
+        ])
+            expect(await through(parts)).toEqual(parts)
     })
 })

@@ -171,6 +171,7 @@
         "notIncluded": "Nicht enthalten",
         "creditsUsedUp": "Guthaben aufgebraucht",
         "signInAgain": "Neu anmelden",
+        "noActivePlan": "Kein aktiver Tarif",
         "keyRejected": "Schlüssel abgelehnt",
         "keyMissing": "Schlüssel fehlt",
         "ready": "Bereit"
@@ -278,6 +279,8 @@
         "creditsIncluded": "In deinem {brand}-Tarif enthalten. Kein Schlüssel, nichts einzurichten.",
         "creditsNotIncluded": "Dein Tarif enthält kein {brand}-Guthaben. Füge einen Tarif oder einen API-Schlüssel hinzu und wähle ihn als Standard, damit deine Coworker weiterarbeiten, oder lade {brand}-Guthaben auf.",
         "signInRejected": "Diese Anmeldung wurde abgelehnt. Coworker, die sie nutzen, sind gestoppt, bis du dich neu anmeldest.",
+        "planEnded": "Dieses Claude-Konto hat keinen aktiven Tarif. Coworker, die es nutzen, sind gestoppt, bis du ihn verlängerst oder dich mit einem anderen Konto anmeldest.",
+        "renewPlan": "Auf claude.ai verlängern",
         "signInExpired": "Diese Anmeldung ist abgelaufen. Coworker, die sie nutzen, sind gestoppt, bis du dich neu anmeldest.",
         "reconnected": "Deine Coworker legen wieder los",
         "keyRejected": "Dieser Schlüssel wurde abgelehnt. Coworker, die ihn nutzen, sind gestoppt, bis du einen neuen einfügst.",

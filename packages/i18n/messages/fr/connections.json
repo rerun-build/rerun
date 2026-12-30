@@ -171,6 +171,7 @@
         "notIncluded": "Non inclus",
         "creditsUsedUp": "Crédits épuisés",
         "signInAgain": "Se reconnecter",
+        "noActivePlan": "Aucun forfait actif",
         "keyRejected": "Clé refusée",
         "keyMissing": "Clé manquante",
         "ready": "Prêt"
@@ -278,6 +279,8 @@
         "creditsIncluded": "Inclus dans votre forfait {brand}. Pas de clé, rien à configurer.",
         "creditsNotIncluded": "Votre forfait n’inclut aucun crédit {brand}. Ajoutez un forfait ou une clé API et choisissez-le par défaut pour que vos coworkers continuent, ou rechargez des crédits {brand}.",
         "signInRejected": "Cette connexion a été refusée. Les coworkers qui l’utilisent sont arrêtés jusqu’à ce que vous vous reconnectiez.",
+        "planEnded": "Ce compte Claude n'a pas de forfait actif. Les coworkers qui l'utilisent sont arrêtés jusqu'à ce que vous le renouveliez ou vous connectiez avec un autre compte.",
+        "renewPlan": "Renouveler sur claude.ai",
         "signInExpired": "Cette connexion a expiré. Les coworkers qui l’utilisent sont arrêtés jusqu’à ce que vous vous reconnectiez.",
         "reconnected": "Vos coworkers redémarrent",
         "keyRejected": "Cette clé a été refusée. Les coworkers qui l’utilisent sont arrêtés jusqu’à ce que vous en colliez une nouvelle.",

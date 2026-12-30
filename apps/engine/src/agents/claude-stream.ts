@@ -1,3 +1,4 @@
+import { errorMessage } from '@rerun/contracts'
 import type { LanguageModelMiddleware } from 'ai'
 
 type WrapStream = NonNullable<LanguageModelMiddleware['wrapStream']>
@@ -64,5 +65,43 @@ export const claudeScreenshotMiddleware: LanguageModelMiddleware = {
     async wrapGenerate({ doGenerate }) {
         const result = await doGenerate()
         return { ...result, content: result.content.map(withoutPictures) }
+    },
+}
+
+// Several words that open the error's own message: the words of an answer never do.
+const saysTheError = (text: string, error: unknown): boolean => /\s/.test(text) && errorMessage(error).startsWith(text)
+
+// Claude Code writes the error that ends a turn as an answer of its own, then fails the turn with the
+// same sentence. Left in, the raw sentence is shown and stored above the notice that explains it. The
+// last piece of text waits for the part that follows it, and goes away when that part is the error it
+// spells out.
+export const claudeErrorTextMiddleware: LanguageModelMiddleware = {
+    specificationVersion: 'v3',
+    async wrapStream({ doStream }) {
+        const result = await doStream()
+        let held: StreamPart[] = []
+        const release = (controller: TransformStreamDefaultController<StreamPart>): void => {
+            for (const part of held) controller.enqueue(part)
+            held = []
+        }
+        return {
+            ...result,
+            stream: result.stream.pipeThrough(
+                new TransformStream<StreamPart, StreamPart>({
+                    transform(part, controller) {
+                        const last = held.at(-1)
+                        if (part.type === 'text-delta' && last?.type === 'text-start' && last.id === part.id) {
+                            held.push(part)
+                            return
+                        }
+                        if (part.type === 'error' && last?.type === 'text-delta' && saysTheError(last.delta.trim(), part.error)) held = []
+                        release(controller)
+                        if (part.type === 'text-start' || part.type === 'text-delta') held = [part]
+                        else controller.enqueue(part)
+                    },
+                    flush: release,
+                }),
+            ),
+        }
     },
 }

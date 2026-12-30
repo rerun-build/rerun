@@ -83,6 +83,7 @@
             "anthropicSpend": "Anthropic APIの支出上限に達しました",
             "grokNoSubscription": "Grokのサブスクリプションがありません",
             "kimiNoPlan": "Kimi Codeのプランがありません",
+            "claudeNoPlan": "有効なClaudeプランがありません",
             "googleFreeTier": "{model}はGoogleの無料枠に含まれていません",
             "antigravityVerify": "Googleでこのアカウントの確認が必要です",
             "antigravitySuspended": "GoogleがAntigravityの利用を停止しました"
@@ -93,6 +94,7 @@
             "anthropicSpend": "Anthropic APIキーが、Anthropic Consoleで設定した支出上限に達しました。Limitsで上限を引き上げるか、このコワーカーを別のモデルに切り替えてください。",
             "grokNoSubscription": "このxAIアカウントには、Grok Buildを含むGrokのサブスクリプションがありません。grok.comで登録するか、このコワーカーを別のプロバイダーに切り替えてください。",
             "kimiNoPlan": "このKimiアカウントには、Kimi Codeを含むプランがありません。kimi.comでPlus以上に登録するか、このコワーカーを別のプロバイダーに切り替えてください。",
+            "claudeNoPlan": "このClaudeアカウントには、Claude Codeを含む有効なプランがありません。claude.aiで更新するか、このコワーカーを別のプロバイダーに切り替えてください。",
             "googleFreeTier": "Googleの無料枠には{model}が含まれていません。AI Studioキーの課金を有効にするか、別のモデルを選択してください。",
             "chatgptCredits": "ChatGPTワークスペースのクレジットが残っていません。ChatGPTでクレジットを追加するかオーナーに依頼するか、このコワーカーを別のモデルに切り替えてください。",
             "chatgptSpend": "ChatGPTワークスペースが支出上限に達しました。オーナーが上限を引き上げられます。それまでは、このコワーカーを別のモデルに切り替えてください。",

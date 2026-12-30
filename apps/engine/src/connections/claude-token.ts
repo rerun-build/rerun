@@ -2,7 +2,7 @@ import { connectionEnvPath } from '../config/paths.js'
 import { readEnvFile, writeEnvFile } from '../lib/env-file.js'
 import { logger } from '../lib/logger.js'
 import { withRetry } from '../lib/retry.js'
-import { forgetCredentialRejected, isCredentialRejected, recordCredentialRejected } from './credential-rejections.js'
+import { forgetCredentialRejected, isCredentialRejected, isPlanEnded, recordCredentialRejected } from './credential-rejections.js'
 import { withConnectionLock } from './lock.js'
 import type { LoadedConnection } from './types.js'
 
@@ -84,7 +84,8 @@ async function refresh(connection: LoadedConnection, refreshToken: string): Prom
         else delete connection.env[EXPIRES_KEY]
     })
 
-    forgetCredentialRejected(connection.id)
+    // The sign-in of a plan that ended renews as well as any other: only a run tells that it is back.
+    if (!isPlanEnded(connection.id)) forgetCredentialRejected(connection.id)
     lastFailedAt.delete(connection.id)
     refreshedAt.set(connection.id, Date.now())
     logger.info({ connection: connection.id, expiresAt }, 'claude token refreshed')

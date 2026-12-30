@@ -176,6 +176,14 @@
             "bodyBackedUp": "Deine Ersatzmodelle übernehmen die Coworker von {workspace}, bis du dich anmeldest.",
             "button": "Bei {account} anmelden"
         },
+        "plan": {
+            "subject": "Dein {account}-Tarif ist inaktiv: {count, plural, one {# Coworker gestoppt} other {# Coworker gestoppt}}",
+            "heading": "Dein {account}-Tarif ist inaktiv",
+            "body": "{count, plural, one {{coworkers} von {workspace} läuft wieder, sobald du ihn verlängerst.} other {{coworkers} von {workspace} laufen wieder, sobald du ihn verlängerst.}}",
+            "bodyUnnamed": "Die Coworker von {workspace}, die {account} nutzen, laufen wieder, sobald du ihn verlängerst.",
+            "bodyBackedUp": "Deine Ersatzmodelle übernehmen die Coworker von {workspace}, bis du ihn verlängerst.",
+            "button": "Tarif verlängern"
+        },
         "key": {
             "subject": "{account} hat deinen Schlüssel abgelehnt: {count, plural, one {# Coworker gestoppt} other {# Coworker gestoppt}}",
             "heading": "{account} hat deinen Schlüssel abgelehnt",

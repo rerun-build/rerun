@@ -176,6 +176,14 @@
             "bodyBackedUp": "Model cadangan Anda menopang coworker di {workspace} sampai Anda masuk.",
             "button": "Masuk ke {account}"
         },
+        "plan": {
+            "subject": "Paket {account} Anda tidak aktif: {count, plural, other {# coworker berhenti}}",
+            "heading": "Paket {account} Anda tidak aktif",
+            "body": "{count, plural, other {{coworkers} di {workspace} berjalan lagi begitu Anda memperpanjangnya.}}",
+            "bodyUnnamed": "Coworker di {workspace} yang berjalan dengan {account} mulai lagi begitu Anda memperpanjangnya.",
+            "bodyBackedUp": "Model cadangan Anda menopang coworker di {workspace} sampai Anda memperpanjangnya.",
+            "button": "Perpanjang paket Anda"
+        },
         "key": {
             "subject": "{account} menolak kunci Anda: {count, plural, other {# coworker berhenti}}",
             "heading": "{account} menolak kunci Anda",

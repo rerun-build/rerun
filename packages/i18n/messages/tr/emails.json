@@ -176,6 +176,14 @@
             "bodyBackedUp": "Oturum açana kadar {workspace} çalışma alanındaki coworker'lar yedek modellerinizle çalışır.",
             "button": "{account} oturumu aç"
         },
+        "plan": {
+            "subject": "{account} planınız etkin değil: {count, plural, one {# coworker durdu} other {# coworker durdu}}",
+            "heading": "{account} planınız etkin değil",
+            "body": "{count, plural, one {{workspace} çalışma alanından {coworkers}, planı yenilediğiniz anda yeniden çalışır.} other {{workspace} çalışma alanından {coworkers}, planı yenilediğiniz anda yeniden çalışır.}}",
+            "bodyUnnamed": "{workspace} çalışma alanında {account} ile çalışan coworker'lar, planı yenilediğiniz anda yeniden çalışır.",
+            "bodyBackedUp": "Planı yenileyene kadar {workspace} çalışma alanındaki coworker'lar yedek modellerinizle çalışır.",
+            "button": "Planınızı yenileyin"
+        },
         "key": {
             "subject": "{account} anahtarınızı reddetti: {count, plural, one {# coworker durdu} other {# coworker durdu}}",
             "heading": "{account} anahtarınızı reddetti",

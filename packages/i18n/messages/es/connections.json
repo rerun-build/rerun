@@ -171,6 +171,7 @@
         "notIncluded": "No incluido",
         "creditsUsedUp": "Créditos agotados",
         "signInAgain": "Volver a iniciar sesión",
+        "noActivePlan": "Sin plan activo",
         "keyRejected": "Clave rechazada",
         "keyMissing": "Falta la clave",
         "ready": "Listo"
@@ -278,6 +279,8 @@
         "creditsIncluded": "Viene con tu plan de {brand}. Sin clave, nada que configurar.",
         "creditsNotIncluded": "Tu plan no incluye créditos de {brand}. Añade un plan o una clave API y elígelo como predeterminado para que tus coworkers sigan trabajando, o recarga créditos de {brand}.",
         "signInRejected": "Este inicio de sesión fue rechazado. Los coworkers que lo usan están detenidos hasta que vuelvas a iniciar sesión.",
+        "planEnded": "Esta cuenta de Claude no tiene un plan activo. Los coworkers que la usan están detenidos hasta que lo renueves o inicies sesión con otra cuenta.",
+        "renewPlan": "Renovar en claude.ai",
         "signInExpired": "Este inicio de sesión caducó. Los coworkers que lo usan están detenidos hasta que vuelvas a iniciar sesión.",
         "reconnected": "Tus coworkers vuelven a funcionar",
         "keyRejected": "Esta clave fue rechazada. Los coworkers que la usan están detenidos hasta que pegues una nueva.",

@@ -176,6 +176,14 @@
             "bodyBackedUp": "Резервните ти модели поддържат колегите от {workspace}, докато не влезеш отново.",
             "button": "Вход в {account}"
         },
+        "plan": {
+            "subject": "Планът ти в {account} е неактивен: {count, plural, one {спря # колега} other {спряха # колеги}}",
+            "heading": "Планът ти в {account} е неактивен",
+            "body": "{count, plural, one {{coworkers} от {workspace} продължава работа, щом го подновиш.} other {{coworkers} от {workspace} продължават работа, щом го подновиш.}}",
+            "bodyUnnamed": "Колегите от {workspace}, които работят с {account}, продължават, щом го подновиш.",
+            "bodyBackedUp": "Резервните ти модели поддържат колегите от {workspace}, докато не го подновиш.",
+            "button": "Поднови плана си"
+        },
         "key": {
             "subject": "{account} отхвърли ключа ти: {count, plural, one {спря # колега} other {спряха # колеги}}",
             "heading": "{account} отхвърли ключа ти",

@@ -176,6 +176,14 @@
             "bodyBackedUp": "تعمل نماذجك الاحتياطية بدلاً من زملاء {workspace} حتى تسجّل الدخول.",
             "button": "سجّل الدخول إلى {account}"
         },
+        "plan": {
+            "subject": "خطتك في {account} غير نشطة: {count, plural, one {توقف زميل واحد} two {توقف زميلان} few {توقف # زملاء} many {توقف # زميلًا} other {توقف # زميلًا}}",
+            "heading": "خطتك في {account} غير نشطة",
+            "body": "{count, plural, one {يعود {coworkers} في {workspace} إلى العمل فور تجديدها.} other {يعود {coworkers} في {workspace} إلى العمل فور تجديدها.}}",
+            "bodyUnnamed": "يعود الزملاء الذين يعملون على {account} في {workspace} إلى العمل فور تجديدها.",
+            "bodyBackedUp": "تعمل نماذجك الاحتياطية بدلاً من زملاء {workspace} حتى تجدّدها.",
+            "button": "جدّد خطتك"
+        },
         "key": {
             "subject": "رفض {account} مفتاحك: {count, plural, one {توقف زميل واحد} two {توقف زميلان} few {توقف # زملاء} many {توقف # زميلًا} other {توقف # زميلًا}}",
             "heading": "رفض {account} مفتاحك",

@@ -260,7 +260,8 @@
         "backSignedIn": "{plan} đã kết nối lại. Quay về {model}.",
         "failed": "{plan} không khả dụng · {model}",
         "signedOut": "{plan} đã đăng xuất · {model}",
-        "suspended": "{plan} bị tạm ngưng · {model}"
+        "suspended": "{plan} bị tạm ngưng · {model}",
+        "noActivePlan": "{plan} không có gói đang hoạt động · {model}"
     },
     "limitPause": {
         "resumesAt": "tiếp tục lúc {time}",

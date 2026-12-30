@@ -176,6 +176,14 @@
             "bodyBackedUp": "Резервни модели замењују главни у радном простору {workspace} док се не пријавиш.",
             "button": "Пријави се на {account}"
         },
+        "plan": {
+            "subject": "Твој {account} план није активан: {count, plural, one {# колега не ради} few {# колеге не раде} other {# колега не ради}}",
+            "heading": "Твој {account} план није активан",
+            "body": "{count, plural, one {{coworkers} (радни простор {workspace}) наставља с радом чим га обновиш.} few {{coworkers} (радни простор {workspace}) настављају с радом чим га обновиш.} other {{coworkers} (радни простор {workspace}) настављају с радом чим га обновиш.}}",
+            "bodyUnnamed": "Колеге из радног простора {workspace} које користе {account} настављају с радом чим га обновиш.",
+            "bodyBackedUp": "Резервни модели замењују главни у радном простору {workspace} док га не обновиш.",
+            "button": "Обнови план"
+        },
         "key": {
             "subject": "{account} одбија твој кључ: {count, plural, one {# колега не ради} few {# колеге не раде} other {# колега не ради}}",
             "heading": "{account} одбија твој кључ",

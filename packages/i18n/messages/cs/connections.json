@@ -171,6 +171,7 @@
         "notIncluded": "Není v ceně",
         "creditsUsedUp": "Kredity vyčerpány",
         "signInAgain": "Přihlas se znovu",
+        "noActivePlan": "Žádný aktivní tarif",
         "keyRejected": "Klíč odmítnut",
         "keyMissing": "Chybí klíč",
         "ready": "Připraveno"
@@ -278,6 +279,8 @@
         "creditsIncluded": "V ceně tvého tarifu {brand}. Bez klíče, bez nastavování.",
         "creditsNotIncluded": "Tvůj tarif neobsahuje žádné kredity {brand}. Přidej tarif nebo klíč API a nastav ho jako výchozí, ať tvoji kolegové pracují dál, nebo si dobij kredity {brand}.",
         "signInRejected": "Toto přihlášení bylo odmítnuto. Kolegové, kteří ho používají, stojí, dokud se nepřihlásíš znovu.",
+        "planEnded": "Tento účet Claude nemá aktivní tarif. Kolegové, kteří ho používají, stojí, dokud tarif neobnovíš nebo se nepřihlásíš jiným účtem.",
+        "renewPlan": "Obnovit na claude.ai",
         "signInExpired": "Platnost tohoto přihlášení vypršela. Kolegové, kteří ho používají, stojí, dokud se nepřihlásíš znovu.",
         "reconnected": "Tvoji kolegové zase běží",
         "keyRejected": "Tento klíč byl odmítnut. Kolegové, kteří ho používají, stojí, dokud nevložíš nový.",

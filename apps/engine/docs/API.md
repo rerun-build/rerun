@@ -553,7 +553,9 @@ connected again, new runs on it start on that backup (kept in memory: after a re
 that fails on it again moves on), except one run every 30 minutes that tries the account again. The
 first time a backup serves it, at a failed run or at the start of one, the engine sends
 `box.connection.signed_out` so the app asks for a new sign-in. The run back on it says so with a
-`back` marker whose `reason` is `signedOut`.
+`back` marker whose `reason` is `signedOut`. When Claude turns the account away because its plan ended or
+is unpaid, the marker and the connection also carry `planEnded: true`: the plan has to be renewed, a new
+sign-in on the same account changes nothing. A run that goes through, or a refused sign-in, clears it.
 
 An account Google suspended from Antigravity (the run's `error` is `Google suspended this account's
 Antigravity access`) moves the same way. Its marker keeps `reason: "signedOut"` and adds `suspended: true`,
