@@ -1,6 +1,6 @@
 // Must stay the first import: it registers the mocks the modules imported below are bound to.
-import { AGENT, BAKERIES, CHIEF, CHIEF_MINE, DIGEST, FOR_GRACE, MORNING_RUN_1, MORNING_RUN_2, PRICING, notifications, resetConversationsContract, state, tables, unseenRuns } from './conversations-contract.harness'
-import { mobileApi } from '@rerun/contracts'
+import { AGENT, BAKERIES, CHIEF, CHIEF_GRACE, CHIEF_MINE, DIGEST, ELSEWHERE, FOR_GRACE, MORNING_RUN_1, MORNING_RUN_2, PRICING, notifications, resetConversationsContract, state, tables, unseenRuns } from './conversations-contract.harness'
+import { mobileApi, type WorkspaceConversations } from '@rerun/contracts'
 import { beforeEach, describe, expect, it } from 'vitest'
 
 import { callRoute, contractContext, expectContract } from '@/test/mobile-contract'
@@ -19,6 +19,73 @@ describe('a conversation in the mobile app', () => {
             const { GET } = await import('@/app/api/v1/conversations/search/route')
             const hits = (await expectContract(mobileApi.searchConversations, await callRoute(GET, mobileApi.searchConversations, { query: { agentId: AGENT } }))) as { id: string }[]
             expect(hits.map(hit => hit.id)).toEqual([BAKERIES, PRICING, DIGEST, FOR_GRACE])
+        })
+    })
+
+    describe('the list of the workspace', () => {
+        const row = (id: string, agentId: string, minute: number, more: object = {}) => ({
+            id,
+            agent_id: agentId,
+            engine_session_id: `eng-${id}`,
+            title: `Title of ${id}`,
+            status: 'idle',
+            source: 'dashboard',
+            kind: 'thread',
+            last_message: null,
+            last_message_from: null,
+            last_message_author_id: null,
+            created_at: '2026-11-19T06:00:00.000Z',
+            updated_at: `2026-11-19T08:${minute}:00.000Z`,
+            ...more,
+        })
+
+        function listing(sessions: object[]) {
+            const db = fakeSupabase(tableResolver({ ...tables, sessions }))
+            state.db = db
+            state.ctx = contractContext(db)
+        }
+
+        const read = async (query: Record<string, string> = {}) => {
+            const { GET } = await import('@/app/api/v1/conversations/route')
+            return (await expectContract(mobileApi.listWorkspaceConversations, await callRoute(GET, mobileApi.listWorkspaceConversations, { query }))) as WorkspaceConversations
+        }
+
+        it('lists every coworker and the caller’s threads with the Chief of Staff, newest first', async () => {
+            listing([
+                row(PRICING, AGENT, 10, { status: 'awaiting_question', last_message: 'Send me the price list', last_message_from: 'user', last_message_author_id: 'user-ada' }),
+                row(CHIEF_MINE, CHIEF, 30, { owner_user_id: 'user-ada' }),
+                row(CHIEF_GRACE, CHIEF, 40, { owner_user_id: 'user-grace' }),
+                row('chief-general', CHIEF, 50, { owner_user_id: 'user-ada', kind: 'general' }),
+                row(ELSEWHERE, 'agent-other-workspace', 55),
+                row('seen-run', AGENT, 45, { source: 'schedule' }),
+                row(MORNING_RUN_2, AGENT, 11, { source: 'schedule' }),
+            ])
+            const { conversations, before } = await read()
+            expect(before).toBeNull()
+            expect(conversations.map(({ id, agentId, unseen }) => ({ id, agentId, unseen }))).toEqual([
+                { id: CHIEF_MINE, agentId: 'foreman', unseen: false },
+                { id: MORNING_RUN_2, agentId: AGENT, unseen: true },
+                { id: PRICING, agentId: AGENT, unseen: false },
+            ])
+            expect(conversations.at(-1)).toMatchObject({ title: `Title of ${PRICING}`, status: 'awaiting_question', kind: 'thread', lastMessage: { text: 'Send me the price list', mine: true } })
+        })
+
+        it('says nothing of what was read when the unseen runs cannot be, rather than reading it all as seen', async () => {
+            const answers = tableResolver({ ...tables, sessions: [row(PRICING, AGENT, 10)] })
+            const db = fakeSupabase((table, calls) => (table === 'rpc:unseen_runs' ? { data: null, error: { message: 'timeout' } } : answers(table, calls)))
+            state.db = db
+            state.ctx = contractContext(db)
+            const { conversations } = await read()
+            expect(conversations.map(conversation => conversation.id)).toEqual([PRICING])
+            expect(conversations[0]).not.toHaveProperty('unseen')
+        })
+
+        it('reads on from the page before', async () => {
+            listing([row('c', AGENT, 30), row('b', AGENT, 20), row('a', AGENT, 10)])
+            const first = await read({ limit: '2' })
+            expect(first.conversations.map(conversation => conversation.id)).toEqual(['c', 'b'])
+            const next = await read({ limit: '2', before: first.before! })
+            expect(next.conversations.map(conversation => conversation.id)).toEqual(['b', 'a'])
         })
     })
 

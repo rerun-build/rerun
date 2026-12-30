@@ -82,7 +82,7 @@ export const conversationSchema = z.object({
     // Optional for a hub older than it. What a thread opened with, when a person typed it; null
     // for a run the engine started.
     firstMessage: z.string().nullable().optional(),
-    // Sent by the overview alone, optional for a hub older than it. The last thing said, as one line;
+    // Sent by the overview and the list of the workspace, optional for a hub older than it. The last thing said, as one line;
     // `mine` when the caller wrote it. Null in a conversation older than the hub's record of it.
     lastMessage: z.object({ text: z.string(), mine: z.boolean() }).nullable().optional(),
     // Optional for a hub older than it. When the conversation was archived: the lists the app reads
@@ -249,6 +249,13 @@ export function conversationListLimitOf(limit: string | undefined): number | und
     const asked = Number(limit)
     return limit && Number.isInteger(asked) && asked >= 1 && asked <= CONVERSATION_LIST_MAX ? asked : undefined
 }
+
+// The conversations of every coworker the caller reaches and their own with the Chief of Staff (`agentId`
+// `FOREMAN_AGENT_ID`), newest first. A routine's runs are left out, unless one waits on the person or was
+// not opened yet. `before` is set while older ones are left past `limit`.
+export const workspaceConversationsSchema = z.object({ conversations: z.array(conversationSchema), before: z.string().nullable() })
+export type WorkspaceConversations = z.infer<typeof workspaceConversationsSchema>
+export const workspaceConversationsQuerySchema = conversationListQuerySchema.omit({ with: true })
 
 // `origin` keeps the threads one kind of event started; a hub older than it lists them all.
 // `routine` keeps the runs of one routine (`routineByTitle` when it is named by their title); a hub

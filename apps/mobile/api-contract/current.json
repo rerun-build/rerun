@@ -21064,6 +21064,186 @@
                 "x-mobile-api": "allowOnComputer"
             }
         },
+        "/api/v1/conversations": {
+            "get": {
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "before",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "limit",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "before": {
+                                            "nullable": true,
+                                            "type": "string"
+                                        },
+                                        "conversations": {
+                                            "items": {
+                                                "properties": {
+                                                    "agentId": {
+                                                        "type": "string"
+                                                    },
+                                                    "archivedAt": {
+                                                        "nullable": true,
+                                                        "type": "string"
+                                                    },
+                                                    "ask": {
+                                                        "nullable": true,
+                                                        "type": "string"
+                                                    },
+                                                    "automationName": {
+                                                        "nullable": true,
+                                                        "type": "string"
+                                                    },
+                                                    "createdAt": {
+                                                        "type": "string"
+                                                    },
+                                                    "engineSessionId": {
+                                                        "type": "string"
+                                                    },
+                                                    "firstMessage": {
+                                                        "nullable": true,
+                                                        "type": "string"
+                                                    },
+                                                    "id": {
+                                                        "nullable": true,
+                                                        "type": "string"
+                                                    },
+                                                    "kind": {
+                                                        "enum": [
+                                                            "general",
+                                                            "thread"
+                                                        ],
+                                                        "type": "string"
+                                                    },
+                                                    "lastMessage": {
+                                                        "nullable": true,
+                                                        "properties": {
+                                                            "mine": {
+                                                                "type": "boolean"
+                                                            },
+                                                            "text": {
+                                                                "type": "string"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "text",
+                                                            "mine"
+                                                        ],
+                                                        "type": "object"
+                                                    },
+                                                    "limitResumesAt": {
+                                                        "nullable": true,
+                                                        "type": "string"
+                                                    },
+                                                    "originAgentId": {
+                                                        "nullable": true,
+                                                        "type": "string"
+                                                    },
+                                                    "originAgentName": {
+                                                        "nullable": true,
+                                                        "type": "string"
+                                                    },
+                                                    "outcome": {
+                                                        "enum": [
+                                                            "done",
+                                                            "nothing",
+                                                            "failed"
+                                                        ],
+                                                        "nullable": true,
+                                                        "type": "string"
+                                                    },
+                                                    "source": {
+                                                        "enum": [
+                                                            "dashboard",
+                                                            "builder",
+                                                            "schedule",
+                                                            "agent",
+                                                            "delegate",
+                                                            "api",
+                                                            "trigger"
+                                                        ],
+                                                        "type": "string"
+                                                    },
+                                                    "status": {
+                                                        "enum": [
+                                                            "idle",
+                                                            "working",
+                                                            "error",
+                                                            "waiting_human",
+                                                            "awaiting_question",
+                                                            "awaiting_approval",
+                                                            "awaiting_connector",
+                                                            "awaiting_ack"
+                                                        ],
+                                                        "type": "string"
+                                                    },
+                                                    "title": {
+                                                        "type": "string"
+                                                    },
+                                                    "unseen": {
+                                                        "type": "boolean"
+                                                    },
+                                                    "updatedAt": {
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "id",
+                                                    "agentId",
+                                                    "engineSessionId",
+                                                    "title",
+                                                    "status",
+                                                    "source",
+                                                    "updatedAt",
+                                                    "originAgentName"
+                                                ],
+                                                "type": "object"
+                                            },
+                                            "type": "array"
+                                        }
+                                    },
+                                    "required": [
+                                        "conversations",
+                                        "before"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "listWorkspaceConversations"
+            }
+        },
         "/api/v1/conversations/search": {
             "get": {
                 "parameters": [

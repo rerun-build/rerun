@@ -65,7 +65,7 @@ export async function listAgentConversations(ctx: WorkspaceContext, agentId: str
 }
 
 // The workspace's coworkers whose Box the caller reaches: every list of conversations stops there.
-function reachableAgents(ctx: WorkspaceContext): Promise<{ id: string; name: string }[]> {
+export function reachableAgents(ctx: WorkspaceContext): Promise<{ id: string; name: string }[]> {
     return agentsReachedBy(actorFromContext(ctx), ctx.supabase)
 }
 
@@ -85,7 +85,7 @@ const pendingStatuses: ReadonlySet<string> = new Set(PENDING_STATUSES)
 
 type CoworkerPreviewRow = Database['public']['Functions']['coworker_previews']['Returns'][number]
 
-function lastMessageOf(row: CoworkerPreviewRow, userId: string): Conversation['lastMessage'] {
+export function lastMessageOf(row: Pick<CoworkerPreviewRow, 'last_message' | 'last_message_from' | 'last_message_author_id'>, userId: string): Conversation['lastMessage'] {
     if (!row.last_message || (row.last_message_from !== 'user' && row.last_message_from !== 'agent')) return null
     return { text: row.last_message, mine: row.last_message_from === 'user' && row.last_message_author_id === userId }
 }
