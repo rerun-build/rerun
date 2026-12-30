@@ -21,7 +21,9 @@ import { useErrorText } from '@/hooks/useErrorText'
 import { useForemanName } from '@/hooks/useForemanName'
 import type { AgentViewTab } from '@/lib/board/agent-sheet-views'
 import type { IsoAgent } from '@/lib/board/types'
+import { useHolidayTheme } from '@/lib/festive/holiday-theme'
 import { FOREMAN_NAME_MAX } from '@/lib/foreman/name'
+import { cn } from '@/lib/utils'
 import { useDesktopStore } from '@/stores/desktop.store'
 import { FOREMAN_AGENT_SCREENS, foremanOrbState, selectForemanOpen, useForemanStore } from '@/stores/foreman.store'
 import { useSession } from '@/supabase/session/SessionProvider'
@@ -46,6 +48,7 @@ export function ForemanIdentity() {
     const activity = useForemanStore(state => state.activity)
     const canConfigure = useCan('chiefOfStaff.configure')
     const errorText = useErrorText()
+    const santa = useHolidayTheme()
 
     const rename = async (next: string) => {
         const result = await renameForemanAction(next)
@@ -54,7 +57,8 @@ export function ForemanIdentity() {
     }
 
     return (
-        <div className="flex shrink-0 flex-col items-center px-4 pt-4 pb-3">
+        // Santa's hat stands above the orb, which bounces while it works: the card would cut it.
+        <div className={cn('flex shrink-0 flex-col items-center px-4 pb-3', santa ? 'pt-9' : 'pt-4')}>
             <Orb size={WELCOME_ORB_SIZE} state={foremanOrbState({ open, activity })} />
             {canConfigure ? (
                 <div className="mt-2 flex max-w-full justify-center">

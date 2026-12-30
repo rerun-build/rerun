@@ -92,6 +92,7 @@ export function AgentCard({ agent, onOpen, onClose, onShare, onDelete, onOpenCom
     const deleteDisabledReason = needsMachineReason ?? (canDelete ? null : deleteReason)
     const allowed = useAgentTabAllowed()
     const features = useWorkspaceFeatures()
+    const [scrolled, setScrolled] = useState(false)
     // The Routines tile also leads to the triggers, which an organization may leave open on their own.
     const shown = (tab: CardDestination) => !withoutDestinations?.includes(tab) && (allowed(tab) || (tab === 'scheduled' && allowed('triggers')))
     const footer = FOOTER.filter(shown)
@@ -102,13 +103,22 @@ export function AgentCard({ agent, onOpen, onClose, onShare, onDelete, onOpenCom
             <XIcon className="size-4" />
         </Button>
     )
+    const floating = presentation === 'floating'
     const body = (
-        <>
-            {presentation === 'floating' && (
-                <>
-                    <div className="absolute start-3 top-3 z-10">{actions}</div>
-                    <div className="absolute end-3 top-3 z-10">{close}</div>
-                </>
+        <div onScroll={floating ? event => setScrolled(event.currentTarget.scrollTop > 0) : undefined} className={cn('relative flex min-h-0 flex-col overflow-y-auto', floating && 'scroll-pt-14')}>
+            {floating && (
+                // Takes no room, so the identity stands between the two at rest, and is part of what scrolls, so the wheel works over it.
+                <div className="sticky top-0 z-20 h-0 shrink-0">
+                    <div
+                        className={cn(
+                            'flex items-center justify-between gap-2 border-b p-3 transition-colors ease-standard duration-(--motion-fast)',
+                            scrolled ? 'border-border bg-background' : 'pointer-events-none border-transparent *:pointer-events-auto'
+                        )}
+                    >
+                        <div>{actions}</div>
+                        {close}
+                    </div>
+                </div>
             )}
             {identity ?? <CardIdentity agent={agent} canRename={canRename} />}
             <div className="grid shrink-0 grid-cols-4 gap-1.5 px-3 pb-3">
@@ -155,18 +165,18 @@ export function AgentCard({ agent, onOpen, onClose, onShare, onDelete, onOpenCom
                     )}
                 </div>
             )}
-            {children}
-        </>
+            {children && <div className="shrink-0">{children}</div>}
+        </div>
     )
 
-    if (presentation === 'floating') return <div className="relative flex min-h-0 flex-col overflow-y-auto">{body}</div>
+    if (floating) return body
     return (
         <div className="flex min-h-0 flex-1 flex-col">
             <div className="flex h-12 shrink-0 items-center justify-between gap-2 border-b border-border px-3">
                 {actions}
                 {close}
             </div>
-            <div className="flex min-h-0 flex-col overflow-y-auto">{body}</div>
+            {body}
         </div>
     )
 }
