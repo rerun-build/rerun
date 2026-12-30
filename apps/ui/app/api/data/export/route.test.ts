@@ -1,10 +1,12 @@
 import { resolveAgentTarget } from '@/app/api/_services/chat.service'
+import { requirePermission } from '@/app/api/_auth/permissions'
 import { requireWorkspaceConnection } from '@/app/api/_auth/workspace-target'
 import * as engine from '@/lib/engine/client'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { GET } from './route'
 
 vi.mock('@/app/api/_services/chat.service', () => ({ resolveAgentTarget: vi.fn() }))
+vi.mock('@/app/api/_auth/permissions', () => ({ requirePermission: vi.fn() }))
 vi.mock('@/app/api/_auth/workspace-target', () => ({ requireWorkspaceConnection: vi.fn() }))
 vi.mock('@/lib/engine/client', () => ({
     exportDbTable: vi.fn(),
@@ -42,6 +44,7 @@ describe('GET /api/data/export', () => {
 
         expectDownload(response, 'text/csv; charset=utf-8', 'leads.csv')
         expect(await response.text()).toBe(csv)
+        expect(requirePermission).toHaveBeenCalledWith('brain.read')
         expect(engine.exportDbTable).toHaveBeenCalledWith(conn, '/shared/data', 'leads', { format: 'csv', sort: undefined, dir: undefined, q: undefined, where: undefined })
     })
 

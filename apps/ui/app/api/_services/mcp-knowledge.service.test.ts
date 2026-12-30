@@ -29,6 +29,7 @@ const mocks = vi.hoisted(() => ({
     setBrainFileMeta: vi.fn(),
     deleteBrainPage: vi.fn(),
     brainReaderOf: vi.fn(),
+    assertPermission: vi.fn(),
 }))
 
 class EngineRequestError extends Error {
@@ -44,6 +45,7 @@ vi.mock('./chat.service', () => ({ resolveAgentTarget: mocks.resolveAgentTarget 
 vi.mock('./workspace-engine.service', async () => ({ getWorkspaceConnection: mocks.getWorkspaceConnection, ...(await import('./no-engine-error')) }))
 vi.mock('./mcp-conversations.service', () => ({ dispatchConversationTool: mocks.dispatchConversationTool }))
 vi.mock('@/app/api/_auth/access', () => ({ visibleSpaceIds: mocks.visibleSpaceIds, assertSpaceAccess: mocks.assertSpaceAccess }))
+vi.mock('@/app/api/_auth/permissions', () => ({ assertPermission: mocks.assertPermission }))
 vi.mock('@/app/api/_auth/brain-reader', () => ({ brainReaderOf: mocks.brainReaderOf }))
 vi.mock('@/lib/mcp/member', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/mcp/member')>()), memberEmailOf: mocks.memberEmailOf }))
 vi.mock('@/lib/brand/workspace', () => ({ workspaceBrand: vi.fn(async () => ({ name: 'Nordlys' })) }))
@@ -180,6 +182,15 @@ describe('files', () => {
         expect(performance.now() - started).toBeLessThan(LINEAR_BUDGET_MS)
         await dispatchKnowledgeTool(MEMBER, 'list_files', { shared: true, path: '//reports//' })
         expect(mocks.listFiles).toHaveBeenLastCalledWith(conn, '/shared/files', 'reports')
+    })
+
+    it('keeps the shared folder to a role that reads the Brain', async () => {
+        mocks.assertPermission.mockRejectedValueOnce(new Error('missingPermission')).mockRejectedValueOnce(new Error('missingPermission'))
+        await expect(dispatchKnowledgeTool(MEMBER, 'list_files', { shared: true })).rejects.toThrow('missingPermission')
+        await expect(dispatchKnowledgeTool(MEMBER, 'read_file', { shared: true, path: 'notes.md' })).rejects.toThrow('missingPermission')
+        expect(mocks.assertPermission).toHaveBeenCalledWith(MEMBER, 'brain.read')
+        expect(mocks.listFiles).not.toHaveBeenCalled()
+        expect(mocks.readFileText).not.toHaveBeenCalled()
     })
 
     it('asks where to read, and never both', async () => {

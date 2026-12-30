@@ -1,11 +1,13 @@
 import { AuthorizationError, UnauthenticatedError } from '@/app/api/_auth/errors'
 import { resolveRunTarget } from '@/app/api/_services/chat.service'
+import { requirePermission } from '@/app/api/_auth/permissions'
 import { requireWorkspaceConnection } from '@/app/api/_auth/workspace-target'
 import * as engine from '@/lib/engine/client'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { GET } from './route'
 
 vi.mock('@/app/api/_services/chat.service', () => ({ resolveRunTarget: vi.fn() }))
+vi.mock('@/app/api/_auth/permissions', () => ({ requirePermission: vi.fn() }))
 vi.mock('@/app/api/_auth/workspace-target', () => ({ requireWorkspaceConnection: vi.fn() }))
 vi.mock('@/lib/engine/client', () => ({ fetchFolderZip: vi.fn(), supportsFolderZip: vi.fn() }))
 
@@ -44,6 +46,7 @@ describe('GET /api/files/zip', () => {
 
         expect(response.status).toBe(200)
         expect(resolveRunTarget).not.toHaveBeenCalled()
+        expect(requirePermission).toHaveBeenCalledWith('brain.read')
         expect(engine.fetchFolderZip).toHaveBeenCalledWith({ baseUrl: 'https://engine.test', apiKey: 'k' }, '/shared/files', 'handoff', expect.any(AbortSignal))
     })
 

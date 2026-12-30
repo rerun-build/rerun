@@ -16,7 +16,7 @@ import { useState } from 'react'
 type DataViewBarProps = {
     views: TableView[]
     activeId: string
-    /** Why views cannot be added here, e.g. an engine that predates them. */
+    /** Why views cannot be added nor changed here, e.g. an engine that predates them, or a role that only reads. */
     unavailableReason?: string
     onSelect: (id: string) => void
     onAdd: (layout: CardLayout) => void
@@ -40,24 +40,26 @@ export function DataViewBar({ views, activeId, unavailableReason, onSelect, onAd
                 <ViewTab label={t('allRows')} icon={TableIcon} active={activeId === ALL_ROWS} onSelect={() => onSelect(ALL_ROWS)} />
                 {views.map(view => (
                     <ViewTab key={view.id} label={view.name} icon={LAYOUT_ICONS[view.layout]} active={activeId === view.id} onSelect={() => onSelect(view.id)}>
-                        <DropdownMenu>
-                            <DropdownMenuTrigger asChild>
-                                <button type="button" aria-label={t('viewOptions', { name: view.name })} className="-me-1 rounded p-0.5 text-muted-foreground hover:bg-accent hover:text-foreground">
-                                    <EllipsisIcon className="size-3.5" />
-                                </button>
-                            </DropdownMenuTrigger>
-                            <DropdownMenuContent align="start">
-                                <DropdownMenuItem onSelect={() => onEdit(view)}>
-                                    <PencilIcon />
-                                    {t('editView')}
-                                </DropdownMenuItem>
-                                <DropdownMenuSeparator />
-                                <DropdownMenuItem variant="destructive" onSelect={() => setPendingDelete(view)}>
-                                    <Trash2Icon />
-                                    {t('deleteView')}
-                                </DropdownMenuItem>
-                            </DropdownMenuContent>
-                        </DropdownMenu>
+                        {!unavailableReason && (
+                            <DropdownMenu>
+                                <DropdownMenuTrigger asChild>
+                                    <button type="button" aria-label={t('viewOptions', { name: view.name })} className="-me-1 rounded p-0.5 text-muted-foreground hover:bg-accent hover:text-foreground">
+                                        <EllipsisIcon className="size-3.5" />
+                                    </button>
+                                </DropdownMenuTrigger>
+                                <DropdownMenuContent align="start">
+                                    <DropdownMenuItem onSelect={() => onEdit(view)}>
+                                        <PencilIcon />
+                                        {t('editView')}
+                                    </DropdownMenuItem>
+                                    <DropdownMenuSeparator />
+                                    <DropdownMenuItem variant="destructive" onSelect={() => setPendingDelete(view)}>
+                                        <Trash2Icon />
+                                        {t('deleteView')}
+                                    </DropdownMenuItem>
+                                </DropdownMenuContent>
+                            </DropdownMenu>
+                        )}
                     </ViewTab>
                 ))}
                 <Popover open={pickerOpen} onOpenChange={setPickerOpen}>

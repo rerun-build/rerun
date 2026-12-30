@@ -76,12 +76,14 @@ async function readBrain(kind: PromptKind, agent: LoadedAgent, trigger: RunTrigg
 export async function readPromptContext(kind: PromptKind, { agent, trigger, provider, order, heldBack }: PromptRun): Promise<PromptContext> {
     // What the run holds to: a read-only coworker is never told of a tool it does not get.
     const config = runToolsConfig(agent.config)
-    const tools = config.tools
     const checkin = kind === 'checkin'
     const calledByCoworker = trigger.source === 'chat' && trigger.calledBy !== undefined
     const conversational = kind !== 'coworker' || !agent.config.ephemeral
-    // A person whose role, or whose organization, keeps the Brain from them gets nothing of it, not even its index.
-    const brainRead = tools.brain && (personOf(trigger)?.permissions?.includes('brain.read') ?? true)
+    // A person whose role, or whose organization, keeps the Brain from them gets nothing of it, not even its
+    // index, nor the schema of the shared database that opens with it.
+    const readsBrain = personOf(trigger)?.permissions?.includes('brain.read') ?? true
+    const tools = { ...config.tools, sharedDb: config.tools.sharedDb && readsBrain }
+    const brainRead = tools.brain && readsBrain
     const read = <T>(sectionName: string, wanted: boolean, work: () => Promise<T>, fallback: T): Promise<T> => (wanted ? readOrLeaveOut(sectionName, agent.id, work(), fallback) : Promise.resolve(fallback))
 
     const [skillIndex, scheduleIndex, triggerIndex, memoryIndex, mcpIndex, dbSchema, sharedDbSchema, brain, held, paidDataShown, computers, computerLink, members] = await Promise.all([

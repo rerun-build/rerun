@@ -212,6 +212,10 @@ describe('buildTools', () => {
         expect(all).toEqual(expect.arrayContaining(['brain_write', 'brain_propose', 'schedule_create', 'trigger_create']))
         expect(reader).toEqual(expect.arrayContaining(['brain_search', 'brain_read', 'schedule_list', 'trigger_list']))
         for (const name of ['brain_write', 'brain_propose', 'schedule_create', 'schedule_delete', 'trigger_create', 'trigger_delete']) expect(reader, name).not.toContain(name)
+        expect(all).toEqual(expect.arrayContaining(['shared_db_query', 'shared_db_execute']))
+        expect(reader).toContain('shared_db_query')
+        expect(reader).not.toContain('shared_db_execute')
+        expect(await namesOf(ctxWith({}, { permissions: new Set(['coworkers.use']) }))).not.toContain('shared_db_query')
         const readerKeeps = (name: string) => ENGINE_TOOL_PERMISSIONS[name as keyof typeof ENGINE_TOOL_PERMISSIONS] === 'brain.read'
         expect(all.filter(name => !reader.includes(name)).sort()).toEqual(all.filter(name => name in ENGINE_TOOL_PERMISSIONS && !readerKeeps(name)).sort())
 

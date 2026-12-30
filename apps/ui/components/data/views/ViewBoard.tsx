@@ -148,7 +148,7 @@ export function ViewBoard({ source, table, view, query, refreshKey, context, onO
                 {lanes.map(lane => (
                     <BoardLane key={lane.key} lane={lane} valueFormat={valueFormat} context={context} onShowMore={() => showMore(lane)}>
                         {lane.rows.map((row, i) => (
-                            <BoardCard key={rowKey(row) ?? i} row={row} from={lane.key} onOpen={onOpenRow && (() => onOpenRow(row))}>
+                            <BoardCard key={rowKey(row) ?? i} row={row} from={lane.key} readOnly={!!source.readOnlyReason} onOpen={onOpenRow && (() => onOpenRow(row))}>
                                 <BoardItem row={row} fields={fields} formats={formats} context={context} />
                             </BoardCard>
                         ))}
@@ -178,12 +178,13 @@ function BoardLane({ lane, valueFormat, context, onShowMore, children }: { lane:
     )
 }
 
-function BoardCard({ row, from, onOpen, children }: { row: DbRow; from: string; onOpen?: () => void; children: React.ReactNode }) {
+function BoardCard({ row, from, readOnly, onOpen, children }: { row: DbRow; from: string; readOnly: boolean; onOpen?: () => void; children: React.ReactNode }) {
     const id = rowKey(row)
-    const { setNodeRef, listeners, attributes, isDragging } = useDraggable({ id: `${from}:${id}`, data: { row, from } satisfies DragData, disabled: id === null })
+    const movable = id !== null && !readOnly
+    const { setNodeRef, listeners, attributes, isDragging } = useDraggable({ id: `${from}:${id}`, data: { row, from } satisfies DragData, disabled: !movable })
 
     return (
-        <div ref={setNodeRef} {...listeners} {...attributes} onClick={onOpen} className={cn(onOpen ? 'cursor-pointer' : 'cursor-grab', 'rounded-md outline-none focus-visible:ring-3 focus-visible:ring-ring/50', isDragging && 'opacity-40')}>
+        <div ref={setNodeRef} {...listeners} {...(movable && attributes)} onClick={onOpen} className={cn(onOpen ? 'cursor-pointer' : movable && 'cursor-grab', 'rounded-md outline-none focus-visible:ring-3 focus-visible:ring-ring/50', isDragging && 'opacity-40')}>
             {children}
         </div>
     )

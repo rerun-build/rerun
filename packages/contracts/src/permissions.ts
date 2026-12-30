@@ -247,6 +247,9 @@ export function grantsWithin(held: ReadonlySet<PermissionKey>, wanted: Iterable<
 // routine, a trigger) keeps them, with the rights of its Box. The other coworkers' files are their
 // make-up, read or written.
 export const ENGINE_TOOL_PERMISSIONS = {
+    shared_db_query: 'brain.read',
+    shared_db_schema: 'brain.read',
+    shared_db_execute: 'brain.edit',
     brain_search: 'brain.read',
     brain_read: 'brain.read',
     brain_proposals: 'brain.read',

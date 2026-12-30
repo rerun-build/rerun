@@ -518,7 +518,7 @@ export function DataBrowser({ source, initial, onInitialConsumed, onExpand, tabl
                         <DataViewBar
                             views={views}
                             activeId={activeId}
-                            unavailableReason={viewsError ?? undefined}
+                            unavailableReason={viewsError ?? source.readOnlyReason}
                             onSelect={selectView}
                             onAdd={addView}
                             adding={addingView}
@@ -573,7 +573,7 @@ export function DataBrowser({ source, initial, onInitialConsumed, onExpand, tabl
                         onToggleAllPage={toggleAllPage}
                         formats={activeView?.formats}
                         cellContext={cellContext}
-                        onEditCell={editCell}
+                        onEditCell={source.readOnlyReason ? undefined : editCell}
                         sourcesOf={sourcesOf}
                         showSources={showSources}
                         onOpenSources={setOpenRow}

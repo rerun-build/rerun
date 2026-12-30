@@ -1,4 +1,6 @@
 import { resolveAgentTarget } from '@/app/api/_services/chat.service'
+import { AccessDeniedError } from '@/app/api/_auth/access'
+import { requirePermission } from '@/app/api/_auth/permissions'
 import { requireWorkspaceConnection } from '@/app/api/_auth/workspace-target'
 import * as engine from '@/lib/engine/client'
 import { attachmentHeaders } from '@/lib/files/content-type'
@@ -23,6 +25,7 @@ async function read(req: Request) {
             return Response.json({ error: 'Missing agentId or scope=shared, or missing table' }, { status: 400 })
         }
 
+        if (shared) await requirePermission('brain.read')
         const { conn, base } = shared
             ? { conn: await requireWorkspaceConnection(), base: engine.SPACE_DATA_BASE }
             : await resolveAgentTarget(agentId!).then(t => ({ conn: t.conn, base: engine.agentDataBase(t.engineAgentId) }))
@@ -36,6 +39,7 @@ async function read(req: Request) {
             headers: attachmentHeaders(format === 'json' ? 'application/json' : 'text/csv', `${table}.${format}`),
         })
     } catch (err) {
+        if (err instanceof AccessDeniedError) return Response.json({ error: err.message, code: err.code }, { status: 403 })
         return Response.json({ error: err instanceof Error ? err.message : 'Failed to export table' }, { status: 500 })
     }
 }

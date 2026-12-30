@@ -87,6 +87,8 @@ Every coworker of the workspace sees the same tables, so a few rules keep it usa
 
 Rerun records which coworker created each table of the shared database, and the coworkers see it, so ownership is never a guess.
 
+The shared database opens with the [Brain](/brain): a role that reads the Brain reads and exports its tables, a role that edits the Brain changes them, in the app and through a coworker's database tools alike.
+
 ## Files
 
 Files are for deliverables and scratch: a report, a chart, a PDF, an export, a page, some code. Anything with rows belongs in a database instead.
@@ -201,7 +203,7 @@ A published page or site can read the workspace's database live, and add rows to
 | **Can view and add** | Visitors can also add rows and edit them. They can never delete a row or change the table |
 | **No access** | Takes the table off the page |
 
-**Add a table** opens one more table to the page, from the workspace's database or from a coworker's own, and starts it at **Can view**. Nothing else of the database is reachable from the page, and the page's data opens to the same people as the page itself: a visitor who may not open the link reads nothing. When the link is open to anyone and a table takes rows, the dialog says so: **Anyone with the link can add rows to this page's tables.**
+**Add a table** opens one more table to the page, from the workspace's database or from a coworker's own, and starts it at **Can view**. A table of the shared database is offered to a role that reads the Brain, and set to add rows by a role that edits it. Nothing else of the database is reachable from the page, and the page's data opens to the same people as the page itself: a visitor who may not open the link reads nothing. When the link is open to anyone and a table takes rows, the dialog says so: **Anyone with the link can add rows to this page's tables.**
 
 Limits worth knowing:
 

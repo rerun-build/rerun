@@ -16,8 +16,8 @@ const AGENT = 'agent-cards'
 const tools = cardTools({ agent: { id: AGENT } } as any)
 
 // Through the input schema, as the AI SDK does, so its defaults apply.
-async function run(name: string, args: Record<string, unknown>): Promise<string> {
-    const tool = tools[name] as any
+async function run(name: string, args: Record<string, unknown>, set = tools): Promise<string> {
+    const tool = set[name] as any
     return (await tool.execute(tool.inputSchema.parse(args), {} as any)) as string
 }
 
@@ -94,6 +94,24 @@ describe('card_table', () => {
         const shown = await card({ scope: 'shared', table: 'leads', limit: 5 })
         expect(shown.scope).toBe('shared')
         expect(shown.total).toBe(1)
+    })
+
+    it('keeps the shared tables to what the role of the person behind the run holds', async () => {
+        const as = (...permissions: string[]) => cardTools({ agent: { id: AGENT }, permissions: new Set(permissions) } as any)
+        await run('table_view_save', { scope: 'shared', table: 'leads', name: 'Kept' })
+        const calls = [
+            ['card_table', { scope: 'shared', table: 'leads', view: 'Kept' }],
+            ['table_view_save', { scope: 'shared', table: 'leads', name: 'Added' }],
+            ['table_view_delete', { scope: 'shared', table: 'leads', name: 'Kept' }],
+        ] as const
+        const refused = async (set: ReturnType<typeof as>) => {
+            const answers = await Promise.all(calls.map(([name, args]) => run(name, args, set)))
+            return calls.filter((_, i) => answers[i]!.includes('the shared database')).map(([name]) => name)
+        }
+        expect(await refused(as('coworkers.use'))).toEqual(['card_table', 'table_view_save', 'table_view_delete'])
+        expect(await refused(as('coworkers.use', 'brain.read'))).toEqual(['table_view_save', 'table_view_delete'])
+        expect(await run('table_view_save', { scope: 'agent', table: 'contacts', name: 'Own' }, as('coworkers.use'))).toContain('Saved')
+        expect(await run('table_view_delete', { scope: 'shared', table: 'leads', name: 'Kept' }, as('coworkers.use', 'brain.edit'))).toContain('Deleted')
     })
 
     it('hides the shared bookkeeping table', async () => {

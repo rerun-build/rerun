@@ -117,10 +117,10 @@ describe('update_published_page', () => {
                 { database: 'agent-max', table: 'payroll', grant: 'read' },
             ],
         })) as { refused?: unknown[] }
-        expect(mocks.updatePageData).toHaveBeenCalledWith(7, 'q1-k3m9', [
+        expect(mocks.updatePageData).toHaveBeenCalledWith(MEMBER, 'q1-k3m9', [
             { database: 'shared', table: 'leads', grant: 'write' },
             { database: 'agent-max', table: 'payroll', grant: 'read' },
-        ], new Set(['agent-lea']))
+        ])
         expect(out.refused).toEqual([{ database: 'agent-max', table: 'payroll', grant: 'read' }])
     })
 

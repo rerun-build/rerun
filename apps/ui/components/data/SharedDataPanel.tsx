@@ -7,6 +7,7 @@ import { tablesOrThrow, viewActions, type DataFocus, type DataSource } from '@/l
 import { readFromHub } from '@/lib/reads/read-from-hub'
 import { useTranslations } from 'next-intl'
 import { useMemo } from 'react'
+import { useCan } from '@/hooks/useCan'
 import { withTabWorkspace } from '@/lib/workspace/tab-workspace'
 
 export function useSharedTablesEmpty() {
@@ -25,8 +26,11 @@ type SharedDataPanelProps = {
 // agent keeps to itself.
 export function SharedDataPanel({ initial, onInitialConsumed, table, onTableDropped }: SharedDataPanelProps) {
     const t = useTranslations('data.shared')
+    const tDialogs = useTranslations('dialogs')
     const { title: emptyTitle, description: emptyDescription } = useSharedTablesEmpty()
     const unreachableMessage = t('unreachable')
+    const canEdit = useCan('brain.edit')
+    const readOnlyReason = canEdit ? undefined : tDialogs('roles.readOnly')
     const source = useMemo<DataSource>(
         () => ({
             scope: 'shared',
@@ -45,11 +49,14 @@ export function SharedDataPanel({ initial, onInitialConsumed, table, onTableDrop
                 return withTabWorkspace(`/api/data/export?${qs.toString()}`)
             },
             ...viewActions({ kind: 'shared' }),
+            ...(readOnlyReason && { setViewWidth: undefined }),
             unreachableMessage,
             emptyTitle,
             emptyDescription,
+            tableActionsReason: readOnlyReason,
+            readOnlyReason,
         }),
-        [unreachableMessage, emptyTitle, emptyDescription]
+        [unreachableMessage, emptyTitle, emptyDescription, readOnlyReason]
     )
 
     return <DataBrowser source={source} initial={initial} onInitialConsumed={onInitialConsumed} table={table} onTableDropped={onTableDropped} />

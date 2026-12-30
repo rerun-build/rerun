@@ -5,6 +5,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { attachRowFileAction, readTableSourcesAction, requestRowFileAction, setRowFileStatusAction } from './data-views.actions'
 
 vi.mock('@/app/api/_auth/workspace-target', () => ({ requireWorkspaceConnection: vi.fn() }))
+vi.mock('@/app/api/_auth/permissions', () => ({ requirePermission: vi.fn().mockResolvedValue({}) }))
 vi.mock('@/app/api/_auth/ownership', () => ({ requireWorkspaceContext: vi.fn().mockResolvedValue({}) }))
 vi.mock('@/app/api/_services/me.service', () => ({ messageAuthorOf: vi.fn().mockResolvedValue({ id: 'user-sarah', name: 'Sarah' }) }))
 vi.mock('@/app/api/_services/chat.service', () => ({ resolveAgentTarget: vi.fn() }))

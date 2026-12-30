@@ -1,9 +1,10 @@
 import 'server-only'
+import { can, visibleAgentIds, type Actor } from '@/app/api/_auth/access'
 import { getWorkspaceConnection } from '@/app/api/_services/workspace-engine.service'
 import type { Database } from '@/app/api/database.types'
 import { agentDataBase, listDbTables, SPACE_DATA_BASE } from '@/lib/engine/client'
 import { AppError } from '@/lib/i18n/action-error'
-import { parseDataGrants, SHARED_DATABASE, type DataGrant } from '@/lib/published/data-grants'
+import { parseDataGrants, SHARED_DATABASE, type DataGrant, type DataGrantLevel } from '@/lib/published/data-grants'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectAll, selectMaybeSingle } from '@/supabase/supabase-helpers'
 
@@ -27,11 +28,13 @@ type UnlistedDatabase = { owner: string; visible: boolean }
 
 type Machine = { tables: MachineTable[]; unlisted: Map<string, UnlistedDatabase> }
 
-async function machineTables(workspaceId: number, visibleAgents: 'all' | Set<string>): Promise<Machine> {
-    const conn = await getWorkspaceConnection(workspaceId)
+// The shared database opens with the Brain, as everywhere else in the app.
+async function machineTables(actor: Actor): Promise<Machine> {
+    const { workspaceId } = actor
+    const [conn, visibleAgents] = await Promise.all([getWorkspaceConnection(workspaceId), visibleAgentIds(actor)])
     const { data } = await selectAll(createServiceRoleClient(), 'agents', ['id', 'name', 'engine_agent_id'] as const, { workspace_id: workspaceId }, { column: 'name', ascending: true })
     const databases = [
-        { id: SHARED_DATABASE, owner: null, base: SPACE_DATA_BASE, visible: true },
+        { id: SHARED_DATABASE, owner: null, base: SPACE_DATA_BASE, visible: can(actor, 'brain.read') },
         ...(data ?? []).flatMap(agent => (agent.engine_agent_id ? [{ id: agent.id, owner: agent.name, base: agentDataBase(agent.engine_agent_id), visible: visibleAgents === 'all' || visibleAgents.has(agent.id) }] : [])),
     ]
     const unlisted = new Map<string, UnlistedDatabase>()
@@ -74,19 +77,24 @@ function pageDataOf(grants: readonly DataGrant[], { tables, unlisted }: Machine)
     return { listed, others }
 }
 
-export async function getPageData(workspaceId: number, slug: string, visibleAgents: 'all' | Set<string>): Promise<PageData> {
-    const [grants, machine] = await Promise.all([storedGrants(workspaceId, slug), machineTables(workspaceId, visibleAgents)])
+export async function getPageData(actor: Actor, slug: string): Promise<PageData> {
+    const [grants, machine] = await Promise.all([storedGrants(actor.workspaceId, slug), machineTables(actor)])
     return pageDataOf(grants, machine)
+}
+
+// A page that writes to the shared database changes it for everyone: giving that takes the right to edit it.
+function mayGive(actor: Actor, table: MachineTable, level: DataGrantLevel): boolean {
+    return table.visible && (table.database !== SHARED_DATABASE || level === 'read' || can(actor, 'brain.edit'))
 }
 
 // A person grants any table they reach. A grant already on the page that reaches a coworker they do
 // not see, or a database the machine could not list, stays: they may lower it or take it away, never
 // raise it nor add one there.
-export async function updatePageData(workspaceId: number, slug: string, next: readonly DataGrant[], visibleAgents: 'all' | Set<string>): Promise<PageData> {
-    const [current, machine] = await Promise.all([storedGrants(workspaceId, slug), machineTables(workspaceId, visibleAgents)])
+export async function updatePageData(actor: Actor, slug: string, next: readonly DataGrant[]): Promise<PageData> {
+    const [current, machine] = await Promise.all([storedGrants(actor.workspaceId, slug), machineTables(actor)])
     const grants = parseDataGrants(next).filter(grant => {
         const table = machine.tables.find(candidate => sameTable(candidate, grant))
-        if (table?.visible) return true
+        if (table && mayGive(actor, table, grant.grant)) return true
         if (!table && !machine.unlisted.has(grant.database)) return false
         const before = current.find(existing => sameTable(existing, grant))
         return !!before && (before.grant === 'write' || grant.grant === 'read')
@@ -94,7 +102,7 @@ export async function updatePageData(workspaceId: number, slug: string, next: re
     const { error } = await createServiceRoleClient()
         .from('published_files')
         .update<Database['public']['Tables']['published_files']['Update']>({ data_tables: grants })
-        .eq('workspace_id', workspaceId)
+        .eq('workspace_id', actor.workspaceId)
         .eq('slug', slug)
     if (error) throw new Error(`Failed to update the tables of the page: ${error.message}`)
     return pageDataOf(grants, machine)

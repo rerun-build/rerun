@@ -161,6 +161,13 @@ describe('the engine tools of a person behind a run', () => {
         expect(engineToolsDenied(new Set(DEFAULT_ROLE_PERMISSIONS.member))).toEqual([])
     })
 
+    it('opens the shared database to who reads the Brain, and its changes to who edits it', () => {
+        const denied = (...permissions: PermissionKey[]) => engineToolsDenied(new Set(permissions)).filter(tool => tool.startsWith('shared_db_'))
+        expect(denied('coworkers.use')).toEqual(['shared_db_query', 'shared_db_schema', 'shared_db_execute'])
+        expect(denied('coworkers.use', 'brain.read')).toEqual(['shared_db_execute'])
+        expect(denied('coworkers.use', 'brain.read', 'brain.edit')).toEqual([])
+    })
+
     it("keeps the Chief of Staff's own routines and triggers to whoever may configure it, and the coworkers' files to a Member", () => {
         const member = engineToolsDenied(new Set(DEFAULT_ROLE_PERMISSIONS.member), { foreman: true })
         expect(member).toEqual(expect.arrayContaining(['schedule_create', 'schedule_delete', 'trigger_create', 'trigger_rotate_token']))

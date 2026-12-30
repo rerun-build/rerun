@@ -1,10 +1,10 @@
 // Must stay the first import: it registers the mocks the modules imported below are bound to.
 import { COS, CREATED, GENERAL, SCOUT, STRANGER, THREAD, engine, resetCoworkerContract, restoreCoworkerContract, routineRuns, schedules, scoutDetail, state } from './coworker-contract.harness'
-import { FOREMAN_AGENT_ID, mobileApi } from '@rerun/contracts'
+import { DEFAULT_ROLE_PERMISSIONS, FOREMAN_AGENT_ID, mobileApi } from '@rerun/contracts'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 
 import { EngineRequestError } from '@/lib/engine/client'
-import { callRoute, expectContract } from '@/test/mobile-contract'
+import { callRoute, contractContext, expectContract } from '@/test/mobile-contract'
 
 describe('a coworker in the mobile app', () => {
     beforeEach(resetCoworkerContract)
@@ -89,6 +89,18 @@ describe('a coworker in the mobile app', () => {
         const res = await callRoute(GET, mobileApi.readAgentTable, { params: { id: SCOUT, table: 'deals' }, query: { scope: 'shared' } })
         expect(await expectContract(mobileApi.readAgentTable, res)).toMatchObject({ table: 'deals', scope: 'shared' })
         expect(engine.readDbTableRows).toHaveBeenCalledWith(expect.anything(), '/shared/data', 'deals', expect.anything())
+    })
+
+    it('keeps the shared database to a role that reads the Brain, and leaves the tables of the coworker open', async () => {
+        const { GET } = await import('@/app/api/v1/agents/[id]/tables/[table]/route')
+        const readAs = (role: 'billing' | 'viewer', table: string, scope: 'agent' | 'shared') => {
+            state.ctx = contractContext(state.db!, { role: 'member', permissions: new Set(DEFAULT_ROLE_PERMISSIONS[role]) })
+            return callRoute(GET, mobileApi.readAgentTable, { params: { id: SCOUT, table }, query: { scope } })
+        }
+        expect((await readAs('billing', 'deals', 'shared')).status).toBe(403)
+        expect(engine.readDbTableRows).not.toHaveBeenCalled()
+        expect((await readAs('viewer', 'deals', 'shared')).status).toBe(200)
+        expect((await readAs('billing', 'leads', 'agent')).status).toBe(200)
     })
 
     it('answers a table the database no longer has, or a coworker of another workspace, as missing', async () => {

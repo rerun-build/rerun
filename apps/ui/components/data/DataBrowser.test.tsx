@@ -3,6 +3,7 @@ import { act, createElement } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { DataSource } from '@/lib/data/source'
+import type { TableView } from '@rerun/contracts'
 import type { EngineDbTable } from '@/lib/engine/types'
 
 // A table card in chat opens its coworker's database on that table. A read of the table list that
@@ -174,5 +175,36 @@ describe('the files of a row', () => {
         expect(list).toHaveBeenCalledWith('reels', '1')
         expect(document.body.textContent).toContain('Raw screen recording')
         expect(document.body.textContent).toContain('1 of 1 verified · members only')
+    })
+})
+
+describe('a database its viewer only reads', () => {
+    const VIEW: TableView = { id: 'v1', table: 'leads', name: 'Pipeline', layout: 'table', position: 0 }
+    const withRows = (over: Partial<DataSource> = {}): DataSource => ({
+        ...source(async () => [{ name: 'leads', columns: [{ name: 'title', type: 'TEXT', pk: false, notnull: false }] }]),
+        readRows: async () => ({ columns: ['title'], rows: [{ __rowid: 1, title: 'Morning routine' }], total: 1 }),
+        listViews: async () => ({ success: true, views: [VIEW] }),
+        ...over,
+    })
+    const editable = async () => {
+        const cell = container.querySelector('tbody [title="Morning routine"]')
+        expect(cell).not.toBeNull()
+        await act(async () => cell!.dispatchEvent(new MouseEvent('dblclick', { bubbles: true })))
+        return {
+            cell: container.querySelector('tbody input') !== null,
+            addView: !container.querySelector<HTMLButtonElement>('button[aria-label="Add view"]')?.disabled,
+            viewOptions: container.querySelector('button[aria-label*="Pipeline"]') !== null,
+        }
+    }
+
+    it('offers the edit of a cell and of a view to who may change it', async () => {
+        await mount(withRows(), { table: 'leads', view: 'Pipeline' })
+        expect(await editable()).toEqual({ cell: true, addView: true, viewOptions: true })
+    })
+
+    it('offers none of them once it is read only, and still shows the view', async () => {
+        await mount(withRows({ readOnlyReason: 'Your role reads only' }), { table: 'leads', view: 'Pipeline' })
+        expect(container.textContent).toContain('Pipeline')
+        expect(await editable()).toEqual({ cell: false, addView: false, viewOptions: false })
     })
 })

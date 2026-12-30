@@ -34,7 +34,8 @@ type DataBrowserTableProps = {
     /** Column name to display format, from the active view. */
     formats?: Record<string, string>
     cellContext: CellContext
-    onEditCell: (row: DbRow, column: string, text: string) => Promise<boolean>
+    /** Absent when the viewer only reads. */
+    onEditCell?: (row: DbRow, column: string, text: string) => Promise<boolean>
     /** Where each row's paid data came from, when the database can tell. */
     sourcesOf?: (row: DbRow) => RowSources | null
     /** Adds the Sources column at the end. It is not a column of the table: never sorted, never saved in a view. */
@@ -187,7 +188,7 @@ export function DataBrowserTable({
                                             width === undefined && (index === 0 ? 'max-w-64' : 'max-w-72'),
                                         )}
                                     >
-                                        <EditableCell {...shared} fillsWidth={width !== undefined} onCommit={key !== null ? text => onEditCell(row.original, column.key, text) : undefined} />
+                                        <EditableCell {...shared} fillsWidth={width !== undefined} onCommit={key !== null && onEditCell ? text => onEditCell(row.original, column.key, text) : undefined} />
                                         {index === 0 && key !== null && onOpenRow && (
                                             <button
                                                 type="button"

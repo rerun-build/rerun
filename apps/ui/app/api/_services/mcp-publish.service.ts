@@ -79,9 +79,8 @@ async function updateLink(actor: Actor, args: Record<string, unknown>) {
     const grants = grantsOf(args)
     let file = await reachableLink(actor, slug)
     await assertPermission(actor, 'publishing.workspace')
-    const visible = await visibleAgentIds(actor)
 
-    const data = grants ? await updatePageData(actor.workspaceId, slug, grants, visible) : null
+    const data = grants ? await updatePageData(actor, slug, grants) : null
     if (access) file = await updatePublishedAccess(actor.workspaceId, slug, access)
 
     if (grants && data) {
@@ -89,7 +88,7 @@ async function updateLink(actor: Actor, args: Record<string, unknown>) {
         return { ...linkView(file), tables: data, ...(refused.length > 0 ? { refused, note: 'These tables were not given: a table you do not reach can only be lowered or taken away. The others in `tables.others` are the ones you may give.' } : {}) }
     }
     if (access) return linkView(file)
-    return { ...linkView(file), tables: await getPageData(actor.workspaceId, slug, visible) }
+    return { ...linkView(file), tables: await getPageData(actor, slug) }
 }
 
 async function unpublish(actor: Actor, args: Record<string, unknown>) {

@@ -1,4 +1,4 @@
-import { FULL_ACCESS } from '@rerun/contracts'
+import { DEFAULT_ROLE_PERMISSIONS, FULL_ACCESS } from '@rerun/contracts'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import type { WorkspaceContext } from '@/app/api/_auth/ownership'
@@ -74,6 +74,21 @@ describe('searchWorkspaceContent', () => {
         })
         const answer = await searchWorkspaceContent(ctx, 'boost')
         expect(answer.hits).toEqual([{ kind: 'table', agentId: 'ada', table: 'leads', rowId: 1, title: 'x', snippet: 'boost' }])
+    })
+
+    it('keeps what the workspace shares from a role that does not read the Brain', async () => {
+        mocks.searchWorkspace.mockResolvedValue({
+            truncated: false,
+            hits: [
+                { kind: 'table', agentId: null, table: 'deals', rowId: 1, title: 'x', snippet: 'boost' },
+                { kind: 'file', agentId: null, path: 'plan.md', line: 1, snippet: 'boost' },
+                { kind: 'brain', slug: 'ads', title: 'Ads', snippet: 'boost' },
+                { kind: 'table', agentId: 'eng-ada', table: 'leads', rowId: 1, title: 'x', snippet: 'boost' },
+            ],
+        })
+        const search = async (role: 'billing' | 'viewer') => (await searchWorkspaceContent({ ...ctx, permissions: new Set(DEFAULT_ROLE_PERMISSIONS[role]) }, 'boost')).hits.map(hit => hit.kind)
+        expect(await search('billing')).toEqual(['table'])
+        expect(await search('viewer')).toEqual(['table', 'file', 'brain', 'table'])
     })
 
     it('does not reach the machine for less than two characters', async () => {

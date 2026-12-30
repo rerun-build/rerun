@@ -1,6 +1,7 @@
 'use server'
 
 import { requireWorkspaceConnection } from '@/app/api/_auth/workspace-target'
+import { requirePermission } from '@/app/api/_auth/permissions'
 import { NoEngineError } from '@/app/api/_services/workspace-engine.service'
 import * as engine from '@/lib/engine/client'
 import type { ReadDbTableRowsParams } from '@/lib/engine/client'
@@ -19,6 +20,7 @@ function describe(err: unknown, fallback: ErrorCode): ActionRefusal {
 // Resolving the workspace fails with messages written for the user (not a member, signed out); the
 // engine call fails with transport details that are not.
 export async function listWorkspaceTablesAction(): Promise<TableListResult> {
+    await requirePermission('brain.read')
     let conn: Awaited<ReturnType<typeof requireWorkspaceConnection>>
     try {
         conn = await requireWorkspaceConnection()
@@ -35,12 +37,14 @@ export async function listWorkspaceTablesAction(): Promise<TableListResult> {
 }
 
 export async function readWorkspaceTableRowsAction(table: string, params: ReadDbTableRowsParams): Promise<EngineDbRows> {
+    await requirePermission('brain.read')
     const conn = await requireWorkspaceConnection()
     return engine.readDbTableRows(conn, engine.SPACE_DATA_BASE, table, params)
 }
 
 export async function deleteWorkspaceTableRowsAction(table: string, rowids: (number | string)[]): Promise<SuccessResult & { deleted?: number }> {
     try {
+        await requirePermission('brain.edit')
         const conn = await requireWorkspaceConnection()
         const { deleted } = await engine.deleteDbTableRows(conn, engine.SPACE_DATA_BASE, table, rowids)
         return { success: true, deleted }
@@ -51,6 +55,7 @@ export async function deleteWorkspaceTableRowsAction(table: string, rowids: (num
 
 export async function dropWorkspaceTableAction(table: string): Promise<SuccessResult> {
     try {
+        await requirePermission('brain.edit')
         const conn = await requireWorkspaceConnection()
         await engine.dropDbTable(conn, engine.SPACE_DATA_BASE, table)
         return { success: true }
@@ -61,6 +66,7 @@ export async function dropWorkspaceTableAction(table: string): Promise<SuccessRe
 
 export async function purgeWorkspaceTableAction(table: string): Promise<SuccessResult & { deleted?: number }> {
     try {
+        await requirePermission('brain.edit')
         const conn = await requireWorkspaceConnection()
         const { deleted } = await engine.purgeDbTable(conn, engine.SPACE_DATA_BASE, table)
         return { success: true, deleted }

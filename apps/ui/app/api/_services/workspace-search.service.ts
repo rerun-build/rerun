@@ -1,4 +1,4 @@
-import { actorFromContext, keepVisible, visibleSpaceIds } from '@/app/api/_auth/access'
+import { actorFromContext, can, keepVisible, visibleSpaceIds } from '@/app/api/_auth/access'
 import { brainReaderOf } from '@/app/api/_auth/brain-reader'
 import type { WorkspaceContext } from '@/app/api/_auth/ownership'
 import { getWorkspaceConnection } from '@/app/api/_services/workspace-engine.service'
@@ -14,7 +14,7 @@ export type WorkspaceSearchAnswer = { hits: WorkspaceSearchHit[]; truncated: boo
 const NOTHING: WorkspaceSearchAnswer = { hits: [], truncated: false, unavailable: false }
 
 // Every mention of a word on the workspace's machine that the caller may read: what the workspace
-// shares, plus the soul, skills, files and tables of the coworkers whose Box they reach, less what the
+// shares when their role reads the Brain, plus the soul, skills, files and tables of the coworkers whose Box they reach, less what the
 // organization running the workspace closed to its client.
 export async function searchWorkspaceContent(ctx: WorkspaceContext, query: string, signal?: AbortSignal): Promise<WorkspaceSearchAnswer> {
     const q = query.trim()
@@ -23,6 +23,7 @@ export async function searchWorkspaceContent(ctx: WorkspaceContext, query: strin
     const actor = actorFromContext(ctx)
     const [{ data, error }, spaces, features, brainReader] = await Promise.all([selectMany(ctx.supabase, 'agents', ['id', 'engine_agent_id', 'space_id'] as const, { workspace_id: ctx.workspace.id, kind: 'coworker' }), visibleSpaceIds(actor), featuresForActor(actor), brainReaderOf(actor)])
     if (error) throw error
+    const readable = can(actor, 'brain.read') ? features : { ...features, brain: false }
     const appIdOf = new Map(keepVisible(data ?? [], spaces, agent => agent.space_id).flatMap(agent => (agent.engine_agent_id ? [[agent.engine_agent_id, agent.id] as const] : [])))
     try {
         const conn = { ...(await getWorkspaceConnection(ctx.workspace.id)), brainReader }
@@ -32,7 +33,7 @@ export async function searchWorkspaceContent(ctx: WorkspaceContext, query: strin
             const agentId = appIdOf.get(hit.agentId)
             return agentId ? [{ ...hit, agentId }] : []
         })
-        return { hits: hits.filter(hit => searchHitAllowed(features, hit)), truncated: result.truncated, unavailable: false }
+        return { hits: hits.filter(hit => searchHitAllowed(readable, hit)), truncated: result.truncated, unavailable: false }
     } catch {
         // No machine, a machine that predates the route, or one that did not answer in time.
         return { ...NOTHING, unavailable: true }

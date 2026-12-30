@@ -2,7 +2,7 @@ import { tool, type ToolSet } from 'ai'
 import { basename, relative } from 'node:path'
 import { stat } from 'node:fs/promises'
 import { z } from 'zod'
-import { CARD_MAX_FILES, type FileCard, type FileCardEntry } from '@rerun/contracts'
+import { CARD_MAX_FILES, type FileCard, type FileCardEntry, type PermissionKey } from '@rerun/contracts'
 import { AGENT_HIDDEN_TABLES, getAgentDb } from '../../db/agentDb.js'
 import { getSharedDb, SHARED_HIDDEN_TABLES } from '../../db/sharedDb.js'
 import { deleteView, findView, listViews, saveView } from '../../db/tableViews.js'
@@ -14,8 +14,13 @@ import { jsonTolerantArray } from './hitl.js'
 
 export function cardTools(ctx: RunContext): ToolSet {
     const agentId = ctx.agent.id
-    const database = async (scope: 'agent' | 'shared') =>
-        scope === 'shared' ? { client: await getSharedDb(), hidden: SHARED_HIDDEN_TABLES } : { client: await getAgentDb(agentId), hidden: AGENT_HIDDEN_TABLES }
+    // These tools also serve the private database, so the role of the person behind the run is read here
+    // rather than taking them away as the shared_db_ tools are.
+    const database = async (scope: 'agent' | 'shared', shared: Extract<PermissionKey, 'brain.read' | 'brain.edit'>) => {
+        if (scope === 'agent') return { client: await getAgentDb(agentId), hidden: AGENT_HIDDEN_TABLES }
+        if (ctx.permissions && !ctx.permissions.has(shared)) throw new Error(`the role of the person you are working for does not let them ${shared === 'brain.read' ? 'read' : 'change'} the shared database`)
+        return { client: await getSharedDb(), hidden: SHARED_HIDDEN_TABLES }
+    }
 
     return {
         card_table: tool({
@@ -24,7 +29,7 @@ export function cardTools(ctx: RunContext): ToolSet {
             inputSchema: tableCardInput,
             execute: async ({ scope, table, view: viewName, limit }) => {
                 try {
-                    const { client, hidden } = await database(scope)
+                    const { client, hidden } = await database(scope, 'brain.read')
                     const view = await findView(client, table, viewName, hidden)
                     if (!view) {
                         const names = (await listViews(client, table, hidden)).map(v => v.name)
@@ -51,7 +56,7 @@ export function cardTools(ctx: RunContext): ToolSet {
             }),
             execute: async ({ scope, table, ...input }) => {
                 try {
-                    const { client, hidden } = await database(scope)
+                    const { client, hidden } = await database(scope, 'brain.edit')
                     const view = await saveView(client, table, { ...input, layout: input.layout ?? 'table' }, { hidden, replaceByName: true })
                     return `Saved the ${view.layout} view "${view.name}" on ${table}. The user sees it as a tab of the table in the app; show it in the chat with card_table and view "${view.name}".`
                 } catch (e) {
@@ -64,7 +69,7 @@ export function cardTools(ctx: RunContext): ToolSet {
             inputSchema: z.object({ ...tableTargetInput, name: z.string().describe('Name of the view to delete') }),
             execute: async ({ scope, table, name }) => {
                 try {
-                    const { client } = await database(scope)
+                    const { client } = await database(scope, 'brain.edit')
                     return (await deleteView(client, table, name)) ? `Deleted the view "${name}" of ${table}.` : `${table} has no view named "${name}".`
                 } catch (e) {
                     return `Could not delete that view: ${(e as Error).message}`

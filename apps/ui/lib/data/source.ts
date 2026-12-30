@@ -62,6 +62,8 @@ export type DataSource = {
     purgeTable: (table: string) => Promise<{ success: boolean; error?: string; deleted?: number }>
     /** Why emptying or deleting a table, or deleting its rows, is out of reach for this viewer, who may still read and export. */
     tableActionsReason?: string
+    /** Why this viewer changes nothing here at all: no cell, no view, no card of a board. */
+    readOnlyReason?: string
     exportUrl: (table: string, params: DataExportParams) => string
     listViews: (table: string) => Promise<Result<{ views: TableView[] }>>
     saveView: (table: string, input: TableViewInput, id?: string) => Promise<Result<{ view: TableView }>>

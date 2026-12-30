@@ -1,5 +1,6 @@
 import { AccessDeniedError } from '@/app/api/_auth/access'
 import { AuthorizationError, UnauthenticatedError } from '@/app/api/_auth/errors'
+import { requirePermission } from '@/app/api/_auth/permissions'
 import { resolveFilesBase } from '@/app/api/files/_lib/files-base'
 import * as engine from '@/lib/engine/client'
 import { attachmentHeaders } from '@/lib/files/content-type'
@@ -17,7 +18,9 @@ async function zip(req: Request) {
     try {
         const url = new URL(req.url)
         // A whole folder is the files screen's to take: a coworker's with its computer, the shared one with the Brain.
-        await requireFeatureContext(url.searchParams.get('agentId') ? 'computer' : 'brain')
+        const sharedFolder = !url.searchParams.get('agentId')
+        await requireFeatureContext(sharedFolder ? 'brain' : 'computer')
+        if (sharedFolder) await requirePermission('brain.read')
         const target = await resolveFilesBase(url)
         if (target instanceof Response) return target
         const { conn, base, path } = target

@@ -1,6 +1,6 @@
 import 'server-only'
 import { actorFromContext, agentRowIdOf, assertAgentAccess, COWORKER_NOT_FOUND } from '@/app/api/_auth/access'
-import { assertPermissionOnAgent } from '@/app/api/_auth/permissions'
+import { assertPermission, assertPermissionOnAgent } from '@/app/api/_auth/permissions'
 import { AuthorizationError } from '@/app/api/_auth/errors'
 import { addonSlugSchema, agentKindOfEngineId, agentKindPolicy } from '@rerun/contracts'
 import { FOREMAN_NAME_MAX, sanitizeForemanName } from '@/lib/foreman/name'
@@ -234,7 +234,9 @@ const TABLE_ROWS_READ = 50
 
 // The first rows of one of its tables, or of the Box database, for the sheet the app opens from a chat.
 export async function readCoworkerTable(ctx: WorkspaceContext, agentId: string, table: string, scope: CoworkerTable['scope']): Promise<CoworkerTable> {
-    const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'use', actorFromContext(ctx))
+    const actor = actorFromContext(ctx)
+    const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'use', actor)
+    if (scope === 'shared') await assertPermission(actor, 'brain.read')
     const base = scope === 'shared' ? SPACE_DATA_BASE : agentDataBase(engineAgentId)
     try {
         const { columns, rows, total } = await readDbTableRows(conn, base, table, { limit: TABLE_ROWS_READ, offset: 0 })

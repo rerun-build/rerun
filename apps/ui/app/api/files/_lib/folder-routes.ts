@@ -1,5 +1,6 @@
 import { LEGACY_UPLOAD_MAX_BYTES, MAX_UPLOAD_FILE_BYTES, readCapped } from '@rerun/contracts'
 import { AuthorizationError, UnauthenticatedError } from '@/app/api/_auth/errors'
+import { requirePermission } from '@/app/api/_auth/permissions'
 import { requireWorkspaceConnection } from '@/app/api/_auth/workspace-target'
 import { resolveRunTarget } from '@/app/api/_services/chat.service'
 import { resolveFilesBase } from '@/app/api/files/_lib/files-base'
@@ -26,6 +27,7 @@ async function resolveUploadTarget(agentId: string | null, shared: boolean): Pro
         return { conn: target.conn, base: engine.agentFilesBase(target.engineAgentId) }
     }
     if (shared) {
+        await requirePermission('brain.edit')
         return { conn: await requireWorkspaceConnection(), base: '/shared/files' }
     }
     throw new AuthorizationError('missingFileTarget')

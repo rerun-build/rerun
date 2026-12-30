@@ -3,9 +3,11 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { FIFTY_MB, OVERSIZED_CHUNK_BYTES, oversizedRequest } from '@/test/oversized-body'
 
+const requirePermission = vi.hoisted(() => vi.fn())
 const engine = vi.hoisted(() => ({ streamed: false, uploaded: [] as File[] }))
 
 vi.mock('@/app/api/_auth/ownership', () => ({ AuthorizationError: class AuthorizationError extends Error {} }))
+vi.mock('@/app/api/_auth/permissions', () => ({ requirePermission }))
 vi.mock('@/app/api/_services/chat.service', () => ({ resolveRunTarget: vi.fn() }))
 vi.mock('@/app/api/_auth/workspace-target', () => ({ requireWorkspaceConnection: async () => ({ baseUrl: 'http://engine', apiKey: 'k' }) }))
 vi.mock('@/lib/engine/client', () => ({
@@ -44,6 +46,7 @@ describe('POST /api/files/stream to a machine without the streamed route', () =>
         const response = await POST(request)
 
         expect(response.status).toBe(201)
+        expect(requirePermission).toHaveBeenCalledWith('brain.edit')
         expect(await response.json()).toEqual({ path: 'reports/q3.csv', bytes: 8 })
         expect(engine.uploaded.map(file => file.name)).toEqual(['q3.csv'])
     })

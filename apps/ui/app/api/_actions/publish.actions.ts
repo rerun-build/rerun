@@ -150,8 +150,8 @@ export async function updatePublishedAccessAction(slug: string, change: AccessCh
 export async function getPublishedDataAction(slug: string): Promise<ActionResult<{ data: PageData }>> {
     try {
         await requireFeatureContext('publish')
-        const { workspaceId, actor } = await reachablePublishedLink(slug)
-        return { ok: true, data: await getPageData(workspaceId, slug, await visibleAgentIds(actor)) }
+        const { actor } = await reachablePublishedLink(slug)
+        return { ok: true, data: await getPageData(actor, slug) }
     } catch (err) {
         return failureOf(err, 'workspaceMachineUnreachable')
     }
@@ -160,8 +160,8 @@ export async function getPublishedDataAction(slug: string): Promise<ActionResult
 export async function updatePublishedDataAction(slug: string, grants: DataGrant[]): Promise<ActionResult<{ data: PageData }>> {
     try {
         await requireFeatureContext('publish')
-        const { workspaceId, actor } = await writablePublishedLink(slug)
-        return { ok: true, data: await updatePageData(workspaceId, slug, grants, await visibleAgentIds(actor)) }
+        const { actor } = await writablePublishedLink(slug)
+        return { ok: true, data: await updatePageData(actor, slug, grants) }
     } catch (err) {
         return failureOf(err, 'updateLinkFailed')
     }

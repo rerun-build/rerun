@@ -4,6 +4,7 @@ import { BRAIN_SEARCH_MAX_HITS, brainPageTypeSchema, ENGINE_CAPABILITY_BRAIN_SEA
 
 import { assertSpaceAccess, visibleSpaceIds, type Actor } from '@/app/api/_auth/access'
 import { brainReaderOf } from '@/app/api/_auth/brain-reader'
+import { assertPermission } from '@/app/api/_auth/permissions'
 import { memberBrainAuthor } from '@/app/api/_auth/signature'
 import { agentFilesBase, deleteBrainPage, deleteMemory, EngineRequestError, getEngineHealth, listBrainPages, listFiles, listMemories, readBrainPage, recallMemories, searchBrain, setBrainFileMeta, setBrainPageMeta, SHARED_FILES_BASE, supportsBrainSearch, supportsMemoryUpdate, updateMemory, writeBrainPage } from '@/lib/engine/client'
 import type { EngineConnection } from '@/lib/engine/types'
@@ -99,7 +100,7 @@ async function deleteAgentMemory(actor: Actor, args: Record<string, unknown>) {
 }
 
 // A coworker folder is read by whoever may use the coworker, as in its Files tab; the shared folder
-// by any member, as in the Files of the Brain.
+// by whoever reads the Brain, as in its Files.
 async function fileLocation(actor: Actor, args: Record<string, unknown>): Promise<{ conn: EngineConnection; base: string; where: string }> {
     const agentId = asString(args.agentId)
     if (agentId && args.shared === true) throw new Error('Pass agentId for a coworker folder or shared: true for the shared folder, not both.')
@@ -108,6 +109,7 @@ async function fileLocation(actor: Actor, args: Record<string, unknown>): Promis
         return { conn, base: agentFilesBase(engineAgentId), where: 'this coworker folder' }
     }
     if (args.shared !== true) throw new Error('Pass agentId to read a coworker folder, or shared: true for the folder the whole workspace shares.')
+    await assertPermission(actor, 'brain.read')
     return { conn: await workspaceMachine(actor.workspaceId), base: SHARED_FILES_BASE, where: 'the shared folder' }
 }
 

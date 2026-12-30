@@ -47,6 +47,10 @@ const TOOL_NEEDS: Readonly<Record<string, FeatureNeed>> = {
 
     invite_members: feature('inviteMembers'),
 
+    list_space_tables: feature('brain'),
+    space_db_query: feature('brain'),
+    space_db_execute: feature('brain'),
+
     list_brain_pages: feature('brain'),
     get_brain_page: feature('brain'),
     search_brain: feature('brain'),
@@ -136,6 +140,10 @@ const TOOL_PERMISSIONS: Readonly<Record<string, PermissionKey>> = {
     test_trigger: 'coworkers.edit',
     rotate_trigger_token: 'coworkers.edit',
     delete_trigger: 'coworkers.edit',
+
+    list_space_tables: 'brain.read',
+    space_db_query: 'brain.read',
+    space_db_execute: 'brain.edit',
 
     list_brain_pages: 'brain.read',
     get_brain_page: 'brain.read',
