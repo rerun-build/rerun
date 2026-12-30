@@ -212,7 +212,7 @@ function countryName(code: CountryCode, locale: Locale): string {
 }
 
 // The countries named in the app's language, in that language's alphabetical order.
-export function phoneCountries(locale: Locale = DEFAULT_LOCALE): PhoneCountry[] {
+function phoneCountries(locale: Locale = DEFAULT_LOCALE): PhoneCountry[] {
     let list = countriesByLocale.get(locale)
     if (!list) {
         list = getCountries()

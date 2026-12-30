@@ -96,5 +96,4 @@ function Calendar({
 }
 
 export { Calendar };
-export type { DateRange } from "react-day-picker";
 export { fr as calendarLocaleFr } from "react-day-picker/locale/fr";

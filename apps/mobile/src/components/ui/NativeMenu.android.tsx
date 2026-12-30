@@ -13,8 +13,6 @@ import { useSystemBack } from '@/lib/system-back'
 import { useTheme } from '@/theme/theme'
 import { fonts, radius, spacing, withAlpha } from '@/theme/tokens'
 
-export type { MenuBadge, MenuIcon } from '@/components/ui/menu-types'
-
 const GLYPH = 18
 const BADGE = 22
 // A Compose host clips to its bounds: the trigger sits inset by this much so its shadow is not cut,

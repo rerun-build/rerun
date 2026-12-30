@@ -12,7 +12,7 @@ const sharp = createRequire(join(UI_DIR, 'package.json'))('sharp')
 // libvips caches a file by its path: a file rewritten during the run would read back stale.
 sharp.cache(false)
 
-export const IMAGES_DIR = join(REPO_ROOT, 'apps/docs/images')
+const IMAGES_DIR = join(REPO_ROOT, 'apps/docs/images')
 export const THEMES = ['light', 'dark']
 const VIEWPORT = { width: 1440, height: 900 }
 const MAX_WIDTH = 1600

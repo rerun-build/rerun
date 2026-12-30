@@ -94,33 +94,9 @@
         }
     },
     "apps": {
-        "title": "Застосунки",
-        "description": "Додаткові суперсили для ваших колег, в одному рахунку з вашим планом.",
         "unit": {
-            "monthly": "/міс.",
-            "yearly": "/рік"
-        },
-        "lessReason": {
-            "freeUntil": "Безкоштовно до {date}",
-            "loading": "Завантаження акаунтів",
-            "disconnectFirst": "Спершу відключіть акаунт у {app}"
-        },
-        "free": "Безкоштовно",
-        "slots": {
-            "none": "Слотів ще немає",
-            "used": "{total, plural, one {Використано <used></used> з <n></n> слота} few {Використано <used></used> з <n></n> слотів} many {Використано <used></used> з <n></n> слотів} other {Використано <used></used> з <n></n> слота}}",
-            "count": "{total, plural, one {<n></n> слот} few {<n></n> слоти} many {<n></n> слотів} other {<n></n> слота}}",
-            "lineMonthly": "<slots></slots>, {price}/міс. кожен",
-            "lineYearly": "<slots></slots>, {price}/рік кожен"
-        },
-        "trial": {
-            "free": "<b>1 слот безкоштовно до {date}</b>, потім {price}",
-            "withPaid": "{count, plural, one {<trial></trial>, плюс <n></n> платний слот} few {<trial></trial>, плюс <n></n> платні слоти} many {<trial></trial>, плюс <n></n> платних слотів} other {<trial></trial>, плюс <n></n> платного слота}}",
-            "withPaidInUse": "{count, plural, one {<trial></trial>, плюс <n></n> платний слот (<inUse></inUse> використано)} few {<trial></trial>, плюс <n></n> платні слоти (<inUse></inUse> використано)} many {<trial></trial>, плюс <n></n> платних слотів (<inUse></inUse> використано)} other {<trial></trial>, плюс <n></n> платного слота (<inUse></inUse> використано)}}"
-        },
-        "lessAria": "На один слот {provider} менше",
-        "moreAria": "На один слот {provider} більше",
-        "leaving": "{count, plural, one {# слот зникне {date}} few {# слоти зникнуть {date}} many {# слотів зникнуть {date}} other {# слота зникнуть {date}}}"
+            "monthly": "/міс."
+        }
     },
     "business": {
         "noAddress": "Спершу додайте картку",

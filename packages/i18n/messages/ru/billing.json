@@ -94,33 +94,9 @@
         }
     },
     "apps": {
-        "title": "Приложения",
-        "description": "Дополнительные суперсилы для ваших коллег, в одном счёте с тарифом.",
         "unit": {
-            "monthly": "/мес.",
-            "yearly": "/год"
-        },
-        "lessReason": {
-            "freeUntil": "Бесплатно до {date}",
-            "loading": "Загружаем ваши аккаунты",
-            "disconnectFirst": "Сначала отключите аккаунт в {app}"
-        },
-        "free": "Бесплатно",
-        "slots": {
-            "none": "Слотов пока нет",
-            "used": "{total, plural, one {Занято <used></used> из <n></n> слота} few {Занято <used></used> из <n></n> слотов} many {Занято <used></used> из <n></n> слотов} other {Занято <used></used> из <n></n> слота}}",
-            "count": "{total, plural, one {<n></n> слот} few {<n></n> слота} many {<n></n> слотов} other {<n></n> слота}}",
-            "lineMonthly": "<slots></slots>, по {price}/мес. за каждый",
-            "lineYearly": "<slots></slots>, по {price}/год за каждый"
-        },
-        "trial": {
-            "free": "<b>1 слот бесплатно до {date}</b>, затем {price}",
-            "withPaid": "{count, plural, one {<trial></trial>, плюс <n></n> платный слот} few {<trial></trial>, плюс <n></n> платных слота} many {<trial></trial>, плюс <n></n> платных слотов} other {<trial></trial>, плюс <n></n> платных слота}}",
-            "withPaidInUse": "{count, plural, one {<trial></trial>, плюс <n></n> платный слот (используется: <inUse></inUse>)} few {<trial></trial>, плюс <n></n> платных слота (используется: <inUse></inUse>)} many {<trial></trial>, плюс <n></n> платных слотов (используется: <inUse></inUse>)} other {<trial></trial>, плюс <n></n> платных слота (используется: <inUse></inUse>)}}"
-        },
-        "lessAria": "На один слот {provider} меньше",
-        "moreAria": "На один слот {provider} больше",
-        "leaving": "{count, plural, one {# слот уйдёт {date}} few {# слота уйдут {date}} many {# слотов уйдут {date}} other {# слота уйдут {date}}}"
+            "monthly": "/мес."
+        }
     },
     "business": {
         "noAddress": "Сначала добавьте карту",

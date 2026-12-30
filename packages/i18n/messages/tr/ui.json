@@ -2,10 +2,6 @@
     "close": "Kapat",
     "back": "Geri",
     "deleteConfirmTitle": "{label}?",
-    "command": {
-        "title": "Komut paleti",
-        "description": "Çalıştırılacak bir komut arayın..."
-    },
     "phone": {
         "code": "Ülke telefon kodu, bir kod ya da ülke yazın",
         "noCountry": "Ülke bulunamadı"

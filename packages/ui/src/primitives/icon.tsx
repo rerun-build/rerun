@@ -95,4 +95,4 @@ function Icon({ size = 'md', tone = 'neutral', className, glyphClassName, loadin
     )
 }
 
-export { Icon, iconVariants }
+export { Icon }

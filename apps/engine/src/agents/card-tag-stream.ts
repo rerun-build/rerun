@@ -7,7 +7,7 @@ import { CLI_PROVIDERS } from './types.js'
 // A model that closes its message with a <quick_replies> block learns that a tag in its text turns
 // into an element of the chat, and writes a card the same way: `<ask_user>` as text, no tool call.
 // The prompt forbids it and Opus writes it anyway, so the tag is cut out of the text on its way.
-export const CARD_TAG_NAMES = Object.keys(HITL_TOOL_NAMES)
+const CARD_TAG_NAMES = Object.keys(HITL_TOOL_NAMES)
 
 // The Claude CLI reads the history as one text where each earlier call is a `[Tool call: x({...})]`
 // line at the end of its own turn, so on a long session the model writes the next call that way

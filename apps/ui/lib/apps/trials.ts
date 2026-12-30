@@ -14,7 +14,7 @@ import { APP_ADDON_KEYS, APP_CONNECTION_COLUMNS, SLOT_HOLDING_STATUSES } from '.
 type Client = SupabaseClient<Database>
 type WorkspaceAppUpdate = Database['public']['Tables']['workspace_apps']['Update']
 
-export const TRIAL_REMINDER_LEAD_MS = 2 * 86_400_000
+const TRIAL_REMINDER_LEAD_MS = 2 * 86_400_000
 
 export type TrialStep = 'remind' | 'convert' | null
 

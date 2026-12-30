@@ -3,7 +3,7 @@ import type { ReactElement, ReactNode } from 'react'
 import type { SystemSymbolIcon } from '@/components/ui/system-symbols'
 
 // The icon of a menu row: drawn by `Icon` on Android, by its SF Symbol in an iOS system menu.
-export type MenuIcon = SystemSymbolIcon
+type MenuIcon = SystemSymbolIcon
 
 export type NativeMenuProps = {
     trigger: ReactElement

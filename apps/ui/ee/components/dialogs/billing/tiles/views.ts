@@ -1,7 +1,7 @@
 import type { InvoiceSummary, SubscriptionState } from '@/ee/services/billing'
 import type { SlotAppSlug } from '@rerun/contracts'
 
-import type { AppSlotsState } from '../AppsSection'
+import type { AppSlotsState } from '../app-slots'
 import type { CreditUsageState } from '../credit-usage/useCreditUsage'
 import type { Referrals } from '../referrals/useReferrals'
 import type { SummaryRow } from '../parts'

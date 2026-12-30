@@ -12,7 +12,7 @@ export const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..
 export const UI_DIR = join(REPO_ROOT, 'apps/ui')
 export const PORT = Number(process.env.CONDUCTOR_PORT ?? 3050)
 export const ENGINE_PORT = PORT + 1
-export const WORKSPACE_NAME = (process.env.CONDUCTOR_WORKSPACE_NAME || basename(REPO_ROOT)).toLowerCase().replace(/[^a-z0-9-]/g, '-')
+const WORKSPACE_NAME = (process.env.CONDUCTOR_WORKSPACE_NAME || basename(REPO_ROOT)).toLowerCase().replace(/[^a-z0-9-]/g, '-')
 export const VIEWPORTS = { 375: { width: 375, height: 812 }, 768: { width: 768, height: 1024 }, 1440: { width: 1440, height: 900 } }
 export const SHORT_VIEWPORT = { width: 1440, height: 700 }
 const SERVER_READY_TIMEOUT_MS = 180_000
@@ -26,7 +26,7 @@ const { createClient } = fromUi('@supabase/supabase-js')
 
 // Exit code of a run stopped by the machine (its database, a port, a hub left behind), not by the change:
 // the run goes again on another machine, or waits for one, and never counts as checked.
-export const ENVIRONMENT_FAILURE = 3
+const ENVIRONMENT_FAILURE = 3
 
 export function fail(message, code = 1) {
     console.error(`\n[verify] ${message}\n`)
@@ -91,7 +91,7 @@ export function migrateLocalStack() {
 const SCHEMA_CACHE_ERROR = /PGRST20[0-9]|schema cache/
 
 // What the hub logged when something broke on its side: the cause of a sign-in that never ends.
-export function hubErrors(outDir) {
+function hubErrors(outDir) {
     const path = join(outDir, 'hub.log')
     if (!existsSync(path)) return { text: '\nThe hub was reused from an earlier run: its log is not in this run.', schemaCache: false }
     const lines = readFileSync(path, 'utf8').split('\n')
@@ -101,7 +101,7 @@ export function hubErrors(outDir) {
 
 // A workspace the hub could not create is the machine's fault when the database lacks the branch's
 // schema, and the change's otherwise.
-export function failHub(message, outDir) {
+function failHub(message, outDir) {
     const hub = hubErrors(outDir)
     if (hub.schemaCache) failEnvironment(`${message} The database lacks a column or a table of the branch.${hub.text}`)
     fail(`${message}${hub.text}`)
@@ -226,7 +226,7 @@ export async function ensureServer(base, outDir, { restart = false, keep = false
     return server
 }
 
-export function stopGroup(child) {
+function stopGroup(child) {
     try {
         process.kill(-child.pid)
     } catch {}
@@ -271,7 +271,7 @@ export async function testAccount(stack, { fresh, email = `verify-${WORKSPACE_NA
     return { admin, email, userId: link.data.user.id, tokenHash: link.data.properties.hashed_token }
 }
 
-export async function deleteTestAccount(admin, email) {
+async function deleteTestAccount(admin, email) {
     const { data: listed, error: listError } = await admin.auth.admin.listUsers({ perPage: 1000 })
     if (listError) fail(`Could not list the local accounts for --fresh: ${listError.message}`)
     const account = listed.users.find((user) => user.email === email)
@@ -356,7 +356,7 @@ export async function timings(page) {
     )
 }
 
-export const SETTLE_TIMEOUT_MS = 20_000
+const SETTLE_TIMEOUT_MS = 20_000
 
 // Waits for the network to calm down and for every loading state (a "Loading…" label, a pulsing
 // skeleton) to leave the screen. Answers false when one is still there at the deadline: a page stuck

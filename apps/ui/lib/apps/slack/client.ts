@@ -23,7 +23,7 @@ export class SlackApiError extends Error {
 }
 
 // The answers that mean the token behind the call is gone for good, not a passing failure.
-export const DEAD_TOKEN_CODES = ['invalid_auth', 'not_authed', 'account_inactive', 'token_revoked', 'token_expired', 'app_deleted', 'team_access_not_granted', 'invalid_refresh_token'] as const
+const DEAD_TOKEN_CODES = ['invalid_auth', 'not_authed', 'account_inactive', 'token_revoked', 'token_expired', 'app_deleted', 'team_access_not_granted', 'invalid_refresh_token'] as const
 
 export function isDeadToken(err: unknown): boolean {
     return err instanceof SlackApiError && (DEAD_TOKEN_CODES as readonly string[]).includes(err.code)

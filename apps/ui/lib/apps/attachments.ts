@@ -18,7 +18,7 @@ export const ATTACHMENT_URL_TTL_MS = 24 * 60 * 60_000
 export const WORKSPACE_FILE_URL_TTL_MS = 60 * 60_000
 
 // The request bodies the transcription API takes; a voice note runs about 2 KB a second.
-export const TRANSCRIBE_MAX_BYTES = 10 * 1024 * 1024
+const TRANSCRIBE_MAX_BYTES = 10 * 1024 * 1024
 
 // Which attachment the coworker means, from the `download_url` Linkup gave it or from the ids
 // themselves. The account in that URL is never used: the call acts with the coworker's own.
@@ -229,7 +229,7 @@ export type AttachmentSummary = {
 
 // `base` carries the ids that live on the message rather than on each file: the WhatsApp message,
 // the LinkedIn conversation.
-export function attachmentRefOf(attachment: LinkupAttachment, base: AttachmentRef): AttachmentRef | null {
+function attachmentRefOf(attachment: LinkupAttachment, base: AttachmentRef): AttachmentRef | null {
     return parseAttachmentRef({ ...base, download_url: attachment.download_url, message_id: attachment.message_id ?? base.message_id, asset_urn: attachment.asset_urn, attachment_id: attachment.attachment_id })
 }
 

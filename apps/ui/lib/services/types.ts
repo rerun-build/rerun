@@ -71,7 +71,7 @@ export type ServiceSearchResult = {
 }
 
 // One account of an app on the coworker, `key` addresses it in every per-entry call.
-export type ServiceInstanceSummary = { key: string; label?: string; status: AgentServiceStatus }
+type ServiceInstanceSummary = { key: string; label?: string; status: AgentServiceStatus }
 
 export type ServiceDetails = {
     // The registry entry these details describe: the bare slug for the base account.

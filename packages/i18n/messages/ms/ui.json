@@ -2,10 +2,6 @@
     "close": "Tutup",
     "back": "Kembali",
     "deleteConfirmTitle": "{label}?",
-    "command": {
-        "title": "Palet arahan",
-        "description": "Cari arahan untuk dijalankan..."
-    },
     "phone": {
         "code": "Kod panggilan negara, taip kod atau negara",
         "noCountry": "Tiada negara ditemui"

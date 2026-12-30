@@ -94,33 +94,9 @@
         }
     },
     "apps": {
-        "title": "Aplikacje",
-        "description": "Dodatkowe supermoce dla coworkerów, na tej samej fakturze co plan.",
         "unit": {
-            "monthly": "/mies.",
-            "yearly": "/rok"
-        },
-        "lessReason": {
-            "freeUntil": "Za darmo do {date}",
-            "loading": "Wczytywanie kont",
-            "disconnectFirst": "Najpierw odłącz konto w {app}"
-        },
-        "free": "Za darmo",
-        "slots": {
-            "none": "Nie masz jeszcze miejsc",
-            "used": "{total, plural, one {Wykorzystano <used></used> z <n></n> miejsca} few {Wykorzystano <used></used> z <n></n> miejsc} many {Wykorzystano <used></used> z <n></n> miejsc} other {Wykorzystano <used></used> z <n></n> miejsca}}",
-            "count": "{total, plural, one {<n></n> miejsce} few {<n></n> miejsca} many {<n></n> miejsc} other {<n></n> miejsca}}",
-            "lineMonthly": "<slots></slots>, po {price}/mies.",
-            "lineYearly": "<slots></slots>, po {price}/rok"
-        },
-        "trial": {
-            "free": "<b>1 miejsce za darmo do {date}</b>, potem {price}",
-            "withPaid": "{count, plural, one {<trial></trial>, plus <n></n> płatne miejsce} few {<trial></trial>, plus <n></n> płatne miejsca} many {<trial></trial>, plus <n></n> płatnych miejsc} other {<trial></trial>, plus <n></n> płatnego miejsca}}",
-            "withPaidInUse": "{count, plural, one {<trial></trial>, plus <n></n> płatne miejsce (w użyciu: <inUse></inUse>)} few {<trial></trial>, plus <n></n> płatne miejsca (w użyciu: <inUse></inUse>)} many {<trial></trial>, plus <n></n> płatnych miejsc (w użyciu: <inUse></inUse>)} other {<trial></trial>, plus <n></n> płatnego miejsca (w użyciu: <inUse></inUse>)}}"
-        },
-        "lessAria": "O jedno miejsce {provider} mniej",
-        "moreAria": "O jedno miejsce {provider} więcej",
-        "leaving": "{count, plural, one {# miejsce znika z dniem {date}} few {# miejsca znikają z dniem {date}} many {# miejsc znika z dniem {date}} other {# miejsca znika z dniem {date}}}"
+            "monthly": "/mies."
+        }
     },
     "business": {
         "noAddress": "Najpierw dodaj kartę",

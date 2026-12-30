@@ -4,7 +4,7 @@ import { View } from 'react-native'
 import { opaqueSurface } from '@/components/ui/surface'
 import { useTheme } from '@/theme/theme'
 
-export type GlassSurfaceProps = GlassViewProps
+type GlassSurfaceProps = GlassViewProps
 
 // Android has no glass: the same pill, strip or header on an opaque surface. The glass-only props are
 // ignored; a style given by the caller (its own border or shadow) wins over the surface's.

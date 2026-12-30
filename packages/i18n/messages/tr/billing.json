@@ -94,33 +94,9 @@
         }
     },
     "apps": {
-        "title": "Uygulamalar",
-        "description": "Coworker'larınız için ek süper güçler, planınızla aynı faturada.",
         "unit": {
-            "monthly": "/ay",
-            "yearly": "/yıl"
-        },
-        "lessReason": {
-            "freeUntil": "{date} tarihine kadar ücretsiz",
-            "loading": "Hesaplarınız yükleniyor",
-            "disconnectFirst": "Önce {app} uygulamasında bir hesabın bağlantısını kesin"
-        },
-        "free": "Ücretsiz",
-        "slots": {
-            "none": "Henüz yer yok",
-            "used": "{total, plural, one {<used></used> / <n></n> yer kullanılıyor} other {<used></used> / <n></n> yer kullanılıyor}}",
-            "count": "{total, plural, one {<n></n> yer} other {<n></n> yer}}",
-            "lineMonthly": "<slots></slots>, her biri {price}/ay",
-            "lineYearly": "<slots></slots>, her biri {price}/yıl"
-        },
-        "trial": {
-            "free": "<b>{date} tarihine kadar 1 yer ücretsiz</b>, ardından {price}",
-            "withPaid": "{count, plural, one {<trial></trial>, artı <n></n> ücretli yer} other {<trial></trial>, artı <n></n> ücretli yer}}",
-            "withPaidInUse": "{count, plural, one {<trial></trial>, artı <n></n> ücretli yer (<inUse></inUse> kullanımda)} other {<trial></trial>, artı <n></n> ücretli yer (<inUse></inUse> kullanımda)}}"
-        },
-        "lessAria": "Bir {provider} yeri eksik",
-        "moreAria": "Bir {provider} yeri fazla",
-        "leaving": "{count, plural, one {{date} tarihinde # yer ayrılıyor} other {{date} tarihinde # yer ayrılıyor}}"
+            "monthly": "/ay"
+        }
     },
     "business": {
         "noAddress": "Önce bir kart ekleyin",

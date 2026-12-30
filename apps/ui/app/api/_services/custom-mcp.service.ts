@@ -39,7 +39,7 @@ export async function mcpServerLook(server: EngineMcpServer): Promise<{ displayN
     return lookOf(server, await catalogLooks([server]))
 }
 
-export async function customMcpServersOf(conn: EngineConnection, engineAgentId: string, reg: ServiceRegistry): Promise<CustomMcpServer[]> {
+async function customMcpServersOf(conn: EngineConnection, engineAgentId: string, reg: ServiceRegistry): Promise<CustomMcpServer[]> {
     const detail = await getAgent(conn, engineAgentId)
     const servers = unclaimedMcpServers(detail.config.mcpServers ?? [], reg)
     if (servers.length === 0) return []

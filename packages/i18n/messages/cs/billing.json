@@ -94,33 +94,9 @@
         }
     },
     "apps": {
-        "title": "Aplikace",
-        "description": "Další superschopnosti pro tvé kolegy na stejné faktuře jako tarif.",
         "unit": {
-            "monthly": "/měs.",
-            "yearly": "/rok"
-        },
-        "lessReason": {
-            "freeUntil": "Zdarma do {date}",
-            "loading": "Načítají se tvoje účty",
-            "disconnectFirst": "Nejdřív odpoj účet v aplikaci {app}"
-        },
-        "free": "Zdarma",
-        "slots": {
-            "none": "Zatím žádný slot",
-            "used": "{total, plural, one {Využito <used></used> z <n></n> slotu} few {Využito <used></used> z <n></n> slotů} many {Využito <used></used> z <n></n> slotu} other {Využito <used></used> z <n></n> slotů}}",
-            "count": "{total, plural, one {<n></n> slot} few {<n></n> sloty} many {<n></n> slotu} other {<n></n> slotů}}",
-            "lineMonthly": "<slots></slots>, {price}/měs. za každý",
-            "lineYearly": "<slots></slots>, {price}/rok za každý"
-        },
-        "trial": {
-            "free": "<b>1 slot zdarma do {date}</b>, pak {price}",
-            "withPaid": "{count, plural, one {<trial></trial> a <n></n> placený slot} few {<trial></trial> a <n></n> placené sloty} many {<trial></trial> a <n></n> placeného slotu} other {<trial></trial> a <n></n> placených slotů}}",
-            "withPaidInUse": "{count, plural, one {<trial></trial> a <n></n> placený slot (využito: <inUse></inUse>)} few {<trial></trial> a <n></n> placené sloty (využito: <inUse></inUse>)} many {<trial></trial> a <n></n> placeného slotu (využito: <inUse></inUse>)} other {<trial></trial> a <n></n> placených slotů (využito: <inUse></inUse>)}}"
-        },
-        "lessAria": "O jeden slot {provider} méně",
-        "moreAria": "O jeden slot {provider} více",
-        "leaving": "{count, plural, one {# slot končí: {date}} few {# sloty končí: {date}} many {# slotu končí: {date}} other {# slotů končí: {date}}}"
+            "monthly": "/měs."
+        }
     },
     "business": {
         "noAddress": "Nejdřív přidej kartu",

@@ -70,7 +70,7 @@ export function isSafeSlug(slug: string): boolean {
     return SLUG_RE.test(slug)
 }
 
-export function newTriggerToken(): string {
+function newTriggerToken(): string {
     return newId()
 }
 

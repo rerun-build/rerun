@@ -1,1 +1,1 @@
-export { Sheet, SheetTrigger, SheetClose, SheetContent, SheetHeader, SheetFooter, SheetTitle, SheetDescription } from '@rerun/ui/primitives'
+export { Sheet, SheetTrigger, SheetContent, SheetHeader, SheetTitle, SheetDescription } from '@rerun/ui/primitives'

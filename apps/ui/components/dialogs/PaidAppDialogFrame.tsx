@@ -14,7 +14,7 @@ import { cn } from '@/lib/utils'
 const CLOSE_OVER_HERO =
     '[&:has([data-paid-app-hero])_[data-slot=dialog-close]]:top-5 [&:has([data-paid-app-hero])_[data-slot=dialog-close]]:end-5 [&:has([data-paid-app-hero])_[data-slot=dialog-close]]:rounded-full [&:has([data-paid-app-hero])_[data-slot=dialog-close]]:bg-black/25 [&:has([data-paid-app-hero])_[data-slot=dialog-close]]:text-white [&:has([data-paid-app-hero])_[data-slot=dialog-close]]:hover:bg-black/40 [&:has([data-paid-app-hero])_[data-slot=dialog-close]]:hover:text-white'
 
-export type PaidAppHeader = { title: ReactNode; description?: ReactNode; onBack?: () => void; backLabel?: string }
+type PaidAppHeader = { title: ReactNode; description?: ReactNode; onBack?: () => void; backLabel?: string }
 
 type PaidAppDialogFrameProps = {
     slug: AppSlug

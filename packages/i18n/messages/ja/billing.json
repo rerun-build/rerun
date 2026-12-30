@@ -94,33 +94,9 @@
         }
     },
     "apps": {
-        "title": "アプリ",
-        "description": "コワーカーをさらに強化する追加機能。プランと同じ請求書に記載されます。",
         "unit": {
-            "monthly": "/月",
-            "yearly": "/年"
-        },
-        "lessReason": {
-            "freeUntil": "{date}まで無料",
-            "loading": "アカウントを読み込み中",
-            "disconnectFirst": "先に{app}でアカウントを切断してください"
-        },
-        "free": "無料",
-        "slots": {
-            "none": "まだ枠はありません",
-            "used": "{total, plural, other {<n></n>枠中<used></used>枠を使用}}",
-            "count": "{total, plural, other {<n></n>枠}}",
-            "lineMonthly": "<slots></slots>、1枠{price}/月",
-            "lineYearly": "<slots></slots>、1枠{price}/年"
-        },
-        "trial": {
-            "free": "<b>{date}まで1枠無料</b>、その後{price}",
-            "withPaid": "{count, plural, other {<trial></trial>、さらに有料枠<n></n>枠}}",
-            "withPaidInUse": "{count, plural, other {<trial></trial>、さらに有料枠<n></n>枠（<inUse></inUse>枠を使用中）}}"
-        },
-        "lessAria": "{provider}の枠を1つ減らす",
-        "moreAria": "{provider}の枠を1つ増やす",
-        "leaving": "{count, plural, other {#枠が{date}に終了}}"
+            "monthly": "/月"
+        }
     },
     "business": {
         "noAddress": "先にカードを追加してください",

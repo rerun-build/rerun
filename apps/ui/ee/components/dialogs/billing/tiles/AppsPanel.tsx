@@ -24,7 +24,7 @@ import { serviceIconProps } from '@/lib/services/icons'
 import { UsagePriceLabel } from '@/components/vault/UsagePriceLabel'
 import { openCreditSoldApp, useCreditSoldApps } from '@/components/vault/useCreditSoldApps'
 
-import { appSlotsOf, withAppSlots, type AppSlots } from '../AppsSection'
+import { appSlotsOf, withAppSlots, type AppSlots } from '../app-slots'
 import { BilledFlow, PayFooter, SummaryRows, TermsConsent, UsdFlow, usd } from '../parts'
 import { usePlanQuote } from '../usePlanQuote'
 import { planBillCents } from './account'

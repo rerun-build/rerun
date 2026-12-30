@@ -94,33 +94,9 @@
         }
     },
     "apps": {
-        "title": "앱",
-        "description": "동료를 위한 추가 기능이에요. 요금제와 같은 청구서에 포함돼요.",
         "unit": {
-            "monthly": "/월",
-            "yearly": "/년"
-        },
-        "lessReason": {
-            "freeUntil": "{date}까지 무료",
-            "loading": "계정을 불러오는 중",
-            "disconnectFirst": "먼저 {app}에서 계정 연결을 해제하세요"
-        },
-        "free": "무료",
-        "slots": {
-            "none": "아직 슬롯 없음",
-            "used": "{total, plural, other {슬롯 <n></n>개 중 <used></used>개 사용 중}}",
-            "count": "{total, plural, other {슬롯 <n></n>개}}",
-            "lineMonthly": "<slots></slots>, 개당 {price}/월",
-            "lineYearly": "<slots></slots>, 개당 {price}/년"
-        },
-        "trial": {
-            "free": "<b>{date}까지 슬롯 1개 무료</b>, 이후 {price}",
-            "withPaid": "{count, plural, other {<trial></trial>, 유료 슬롯 <n></n>개 추가}}",
-            "withPaidInUse": "{count, plural, other {<trial></trial>, 유료 슬롯 <n></n>개 추가 (<inUse></inUse>개 사용 중)}}"
-        },
-        "lessAria": "{provider} 슬롯 하나 빼기",
-        "moreAria": "{provider} 슬롯 하나 추가",
-        "leaving": "{count, plural, other {{date}에 슬롯 #개 제거 예정}}"
+            "monthly": "/월"
+        }
     },
     "business": {
         "noAddress": "먼저 카드를 추가하세요",

@@ -409,7 +409,7 @@ export function mcpSignInTool(ctx: Pick<RunContext, 'turnOrder' | 'agent'>): Too
     }
 }
 
-export const REQUEST_FEATURE_DESCRIPTION =
+const REQUEST_FEATURE_DESCRIPTION =
     "Draft a request for the Rerun team, then END YOUR TURN: a feature Rerun lacks, an improvement to something it already does, or a bug of Rerun itself (a Rerun screen, button or tool that misbehaves, not the user's data, a third-party app or a mistake of yours). The user gets a card with your draft and sends it, edits it first, or skips it: nothing leaves before they click, and the team receives it with their account and a copy of this conversation. Until their reply says it was sent, the team has nothing: never tell the user it was sent or reported before that. Only once you are sure Rerun cannot do it today: look it up in the Rerun documentation (rerun_hub_search_docs or search_docs, whichever you have), then say in your message what is possible today, if anything, and that you drafted a request they can send. Never for a plain question, for something you can do yourself, or for what a catalog app or a setting already covers as the user asked for it; when they asked for Rerun to do it itself and only an app gets close, name that app as the workaround. Offer it once per request: when the user sent it, skipped it, or wrote about something else instead, do not offer the same request again in this conversation unless they ask for it. When they sent it, say so in one line and go on with what can be done meanwhile."
 
 export function requestFeatureTool(ctx: Pick<RunContext, 'turnOrder'>): ToolSet {
@@ -427,7 +427,7 @@ export function requestFeatureTool(ctx: Pick<RunContext, 'turnOrder'>): ToolSet 
     }
 }
 
-export const REQUEST_COMPUTER_LINK_DESCRIPTION =
+const REQUEST_COMPUTER_LINK_DESCRIPTION =
     'Ask the user to link their own computer to the workspace, then END YOUR TURN; none is linked yet. The card links the computer they read it on from the Rerun desktop app in one click, or offers to install the app. Only when the work truly needs their computer (files or a program that live there), never for what your own tools do, and never send them to the settings instead. Offer it once per conversation and go on without it if they skip; once linked, work through your remote_ tools, each new program asking their approval.'
 
 export function requestComputerLinkTool(ctx: Pick<RunContext, 'turnOrder'>): ToolSet {

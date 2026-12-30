@@ -94,33 +94,9 @@
         }
     },
     "apps": {
-        "title": "应用",
-        "description": "为您的同事提供额外超能力，与您的套餐合并在同一张发票上。",
         "unit": {
-            "monthly": "/月",
-            "yearly": "/年"
-        },
-        "lessReason": {
-            "freeUntil": "{date} 前免费",
-            "loading": "正在加载您的账号",
-            "disconnectFirst": "请先在 {app} 中断开一个账号"
-        },
-        "free": "免费",
-        "slots": {
-            "none": "暂无席位",
-            "used": "{total, plural, other {已使用 <used></used> / <n></n> 个席位}}",
-            "count": "{total, plural, other {<n></n> 个席位}}",
-            "lineMonthly": "<slots></slots>，每个 {price}/月",
-            "lineYearly": "<slots></slots>，每个 {price}/年"
-        },
-        "trial": {
-            "free": "<b>{date} 前免费 1 个席位</b>，之后 {price}",
-            "withPaid": "{count, plural, other {<trial></trial>，另加 <n></n> 个付费席位}}",
-            "withPaidInUse": "{count, plural, other {<trial></trial>，另加 <n></n> 个付费席位（<inUse></inUse> 个使用中）}}"
-        },
-        "lessAria": "减少一个 {provider} 席位",
-        "moreAria": "增加一个 {provider} 席位",
-        "leaving": "{count, plural, other {# 个席位将于 {date} 移除}}"
+            "monthly": "/月"
+        }
     },
     "business": {
         "noAddress": "请先添加银行卡",

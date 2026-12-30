@@ -111,7 +111,7 @@ async function configTokenOrRefusal(supabase: Client, workspaceId: number): Prom
     }
 }
 
-export type SlackCoworkerConnection = { connectionId: string; status: string }
+type SlackCoworkerConnection = { connectionId: string; status: string }
 
 async function coworkerConnection(supabase: Client, workspaceId: number, agentId: string): Promise<SlackCoworkerConnection | null> {
     const { data: bindings } = await selectMany(supabase, 'app_connection_agents', ['connection_id'] as const, { agent_id: agentId, app_slug: SLUG })

@@ -33,7 +33,7 @@ const CHECK_PACE_MS = 5_000
 const PENDING_CHECKED_FOR_MS = 7 * 24 * 60 * 60 * 1000
 
 export type DomainKind = 'app' | 'pages'
-export type DomainRecord = { type: 'CNAME' | 'TXT'; name: string; value: string }
+type DomainRecord = { type: 'CNAME' | 'TXT'; name: string; value: string }
 export type OrganizationDomain = { id: string; hostname: string; status: DomainStatus; problem: DomainProblem | null; records: DomainRecord[]; lastCheckedAt: string | null }
 // `pages`: the domain the workspaces' published pages go under, one label below it, and
 // `pagesDefaultHostname` the shared one they use until then (null where pages have no host).

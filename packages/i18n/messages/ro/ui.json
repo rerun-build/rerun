@@ -2,10 +2,6 @@
     "close": "Închideți",
     "back": "Înapoi",
     "deleteConfirmTitle": "{label}?",
-    "command": {
-        "title": "Paleta de comenzi",
-        "description": "Căutați o comandă de executat..."
-    },
     "phone": {
         "code": "Prefix de țară, introduceți un prefix sau o țară",
         "noCountry": "Nicio țară găsită"

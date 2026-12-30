@@ -94,33 +94,9 @@
         }
     },
     "apps": {
-        "title": "التطبيقات",
-        "description": "قدرات إضافية لزملائك، على الفاتورة نفسها مع خطتك.",
         "unit": {
-            "monthly": "/شهريًا",
-            "yearly": "/سنويًا"
-        },
-        "lessReason": {
-            "freeUntil": "مجاني حتى {date}",
-            "loading": "جارٍ تحميل حساباتك",
-            "disconnectFirst": "افصل حسابًا في {app} أولًا"
-        },
-        "free": "مجاني",
-        "slots": {
-            "none": "لا خانات بعد",
-            "used": "{total, plural, zero {<used></used> مستخدمة من <n></n> خانة} one {<used></used> مستخدمة من <n></n> خانة} two {<used></used> مستخدمة من <n></n> خانتين} few {<used></used> مستخدمة من <n></n> خانات} many {<used></used> مستخدمة من <n></n> خانة} other {<used></used> مستخدمة من <n></n> خانة}}",
-            "count": "{total, plural, zero {<n></n> خانة} one {<n></n> خانة} two {<n></n> خانتان} few {<n></n> خانات} many {<n></n> خانة} other {<n></n> خانة}}",
-            "lineMonthly": "<slots></slots>، {price}/شهريًا لكل خانة",
-            "lineYearly": "<slots></slots>، {price}/سنويًا لكل خانة"
-        },
-        "trial": {
-            "free": "<b>خانة واحدة مجانًا حتى {date}</b>، ثم {price}",
-            "withPaid": "{count, plural, zero {<trial></trial>، إضافةً إلى <n></n> خانة مدفوعة} one {<trial></trial>، إضافةً إلى <n></n> خانة مدفوعة} two {<trial></trial>، إضافةً إلى <n></n> خانتين مدفوعتين} few {<trial></trial>، إضافةً إلى <n></n> خانات مدفوعة} many {<trial></trial>، إضافةً إلى <n></n> خانة مدفوعة} other {<trial></trial>، إضافةً إلى <n></n> خانة مدفوعة}}",
-            "withPaidInUse": "{count, plural, zero {<trial></trial>، إضافةً إلى <n></n> خانة مدفوعة (<inUse></inUse> قيد الاستخدام)} one {<trial></trial>، إضافةً إلى <n></n> خانة مدفوعة (<inUse></inUse> قيد الاستخدام)} two {<trial></trial>، إضافةً إلى <n></n> خانتين مدفوعتين (<inUse></inUse> قيد الاستخدام)} few {<trial></trial>، إضافةً إلى <n></n> خانات مدفوعة (<inUse></inUse> قيد الاستخدام)} many {<trial></trial>، إضافةً إلى <n></n> خانة مدفوعة (<inUse></inUse> قيد الاستخدام)} other {<trial></trial>، إضافةً إلى <n></n> خانة مدفوعة (<inUse></inUse> قيد الاستخدام)}}"
-        },
-        "lessAria": "خانة {provider} أقل",
-        "moreAria": "خانة {provider} أخرى",
-        "leaving": "{count, plural, zero {لا خانات تُزال في {date}} one {خانة واحدة تُزال في {date}} two {خانتان تُزالان في {date}} few {# خانات تُزال في {date}} many {# خانة تُزال في {date}} other {# خانة تُزال في {date}}}"
+            "monthly": "/شهريًا"
+        }
     },
     "business": {
         "noAddress": "أضف بطاقة أولًا",

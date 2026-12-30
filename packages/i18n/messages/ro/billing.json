@@ -94,33 +94,9 @@
         }
     },
     "apps": {
-        "title": "Aplicații",
-        "description": "Superputeri în plus pentru coworkerii dvs., pe aceeași factură cu planul.",
         "unit": {
-            "monthly": "/lună",
-            "yearly": "/an"
-        },
-        "lessReason": {
-            "freeUntil": "Gratuit până la {date}",
-            "loading": "Se încarcă conturile",
-            "disconnectFirst": "Deconectați mai întâi un cont din {app}"
-        },
-        "free": "Gratuit",
-        "slots": {
-            "none": "Niciun loc încă",
-            "used": "{total, plural, one {<used></used> din <n></n> loc folosit} few {<used></used> din <n></n> locuri folosite} other {<used></used> din <n></n> de locuri folosite}}",
-            "count": "{total, plural, one {<n></n> loc} few {<n></n> locuri} other {<n></n> de locuri}}",
-            "lineMonthly": "<slots></slots>, {price}/lună fiecare",
-            "lineYearly": "<slots></slots>, {price}/an fiecare"
-        },
-        "trial": {
-            "free": "<b>1 loc gratuit până la {date}</b>, apoi {price}",
-            "withPaid": "{count, plural, one {<trial></trial>, plus <n></n> loc plătit} few {<trial></trial>, plus <n></n> locuri plătite} other {<trial></trial>, plus <n></n> de locuri plătite}}",
-            "withPaidInUse": "{count, plural, one {<trial></trial>, plus <n></n> loc plătit (<inUse></inUse> în uz)} few {<trial></trial>, plus <n></n> locuri plătite (<inUse></inUse> în uz)} other {<trial></trial>, plus <n></n> de locuri plătite (<inUse></inUse> în uz)}}"
-        },
-        "lessAria": "Un loc {provider} mai puțin",
-        "moreAria": "Un loc {provider} în plus",
-        "leaving": "{count, plural, one {# loc eliminat la {date}} few {# locuri eliminate la {date}} other {# de locuri eliminate la {date}}}"
+            "monthly": "/lună"
+        }
     },
     "business": {
         "noAddress": "Adăugați mai întâi un card",

@@ -2,10 +2,6 @@
     "close": "Zavřít",
     "back": "Zpět",
     "deleteConfirmTitle": "{label}?",
-    "command": {
-        "title": "Paleta příkazů",
-        "description": "Najdi příkaz, který chceš spustit..."
-    },
     "phone": {
         "code": "Telefonní předvolba země, napiš kód nebo zemi",
         "noCountry": "Žádná země nenalezena"

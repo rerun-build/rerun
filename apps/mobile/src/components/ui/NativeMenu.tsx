@@ -10,8 +10,6 @@ import { initialSymbol, systemSymbolOf } from '@/components/ui/system-symbols'
 import { useTheme } from '@/theme/theme'
 import { fonts } from '@/theme/tokens'
 
-export type { MenuBadge, MenuIcon } from '@/components/ui/menu-types'
-
 // A tap on `trigger` opens the system menu (UIMenu, in glass on iOS 26). Its rows are the
 // platform-neutral MenuItem, MenuToggle, MenuSection and SubMenu below; Android draws its own.
 export function NativeMenu({ trigger, children, glass, label }: NativeMenuProps) {

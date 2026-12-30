@@ -94,33 +94,9 @@
         }
     },
     "apps": {
-        "title": "אפליקציות",
-        "description": "כוחות־על נוספים לעמיתים שלך, באותה חשבונית של התוכנית.",
         "unit": {
-            "monthly": "/חודש",
-            "yearly": "/שנה"
-        },
-        "lessReason": {
-            "freeUntil": "חינם עד {date}",
-            "loading": "טוען את החשבונות שלך",
-            "disconnectFirst": "יש לנתק קודם חשבון ב-{app}"
-        },
-        "free": "חינם",
-        "slots": {
-            "none": "אין עדיין משבצות",
-            "used": "{total, plural, one {<used></used> מתוך <n></n> משבצת בשימוש} two {<used></used> מתוך <n></n> משבצות בשימוש} other {<used></used> מתוך <n></n> משבצות בשימוש}}",
-            "count": "{total, plural, one {<n></n> משבצת} two {<n></n> משבצות} other {<n></n> משבצות}}",
-            "lineMonthly": "<slots></slots>, {price}/חודש לכל אחת",
-            "lineYearly": "<slots></slots>, {price}/שנה לכל אחת"
-        },
-        "trial": {
-            "free": "<b>משבצת אחת חינם עד {date}</b>, ואז {price}",
-            "withPaid": "{count, plural, one {<trial></trial>, ועוד <n></n> משבצת בתשלום} two {<trial></trial>, ועוד <n></n> משבצות בתשלום} other {<trial></trial>, ועוד <n></n> משבצות בתשלום}}",
-            "withPaidInUse": "{count, plural, one {<trial></trial>, ועוד <n></n> משבצת בתשלום (<inUse></inUse> בשימוש)} two {<trial></trial>, ועוד <n></n> משבצות בתשלום (<inUse></inUse> בשימוש)} other {<trial></trial>, ועוד <n></n> משבצות בתשלום (<inUse></inUse> בשימוש)}}"
-        },
-        "lessAria": "משבצת {provider} אחת פחות",
-        "moreAria": "משבצת {provider} אחת יותר",
-        "leaving": "{count, plural, one {משבצת אחת יוצאת ב-{date}} two {# משבצות יוצאות ב-{date}} other {# משבצות יוצאות ב-{date}}}"
+            "monthly": "/חודש"
+        }
     },
     "business": {
         "noAddress": "יש להוסיף קודם כרטיס",

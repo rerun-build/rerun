@@ -2,10 +2,6 @@
     "close": "סגירה",
     "back": "חזרה",
     "deleteConfirmTitle": "{label}?",
-    "command": {
-        "title": "לוח פקודות",
-        "description": "לחפש פקודה להרצה..."
-    },
     "phone": {
         "code": "קידומת מדינה, להקליד קידומת או מדינה",
         "noCountry": "לא נמצאה מדינה"

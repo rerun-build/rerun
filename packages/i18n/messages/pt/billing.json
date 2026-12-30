@@ -94,33 +94,9 @@
         }
     },
     "apps": {
-        "title": "Apps",
-        "description": "Superpoderes extras para seus coworkers, na mesma fatura do seu plano.",
         "unit": {
-            "monthly": "/mês",
-            "yearly": "/ano"
-        },
-        "lessReason": {
-            "freeUntil": "Grátis até {date}",
-            "loading": "Carregando suas contas",
-            "disconnectFirst": "Desconecte uma conta em {app} primeiro"
-        },
-        "free": "Grátis",
-        "slots": {
-            "none": "Nenhuma vaga ainda",
-            "used": "{total, plural, one {<used></used> de <n></n> vaga em uso} other {<used></used> de <n></n> vagas em uso}}",
-            "count": "{total, plural, one {<n></n> vaga} other {<n></n> vagas}}",
-            "lineMonthly": "<slots></slots>, {price}/mês cada",
-            "lineYearly": "<slots></slots>, {price}/ano cada"
-        },
-        "trial": {
-            "free": "<b>1 vaga grátis até {date}</b>, depois {price}",
-            "withPaid": "{count, plural, one {<trial></trial>, mais <n></n> vaga paga} other {<trial></trial>, mais <n></n> vagas pagas}}",
-            "withPaidInUse": "{count, plural, one {<trial></trial>, mais <n></n> vaga paga (<inUse></inUse> em uso)} other {<trial></trial>, mais <n></n> vagas pagas (<inUse></inUse> em uso)}}"
-        },
-        "lessAria": "Uma vaga de {provider} a menos",
-        "moreAria": "Uma vaga de {provider} a mais",
-        "leaving": "{count, plural, one {# vaga sai em {date}} other {# vagas saem em {date}}}"
+            "monthly": "/mês"
+        }
     },
     "business": {
         "noAddress": "Adicione um cartão primeiro",

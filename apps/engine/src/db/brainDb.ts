@@ -1,6 +1,6 @@
 import type { Client } from '@libsql/client'
 import { brainDbDir, brainDbPath } from '../config/paths.js'
-import { latestVersion, migrateSqlite, type SqliteMigration } from './ladder.js'
+import { migrateSqlite, type SqliteMigration } from './ladder.js'
 import { openStore } from './sqlStore.js'
 import * as frozen from './frozen/brain-db.js'
 
@@ -54,8 +54,6 @@ export const BRAIN_DB_MIGRATIONS: SqliteMigration[] = [
         up: frozen.brainPageAccess,
     },
 ]
-
-export const BRAIN_DB_VERSION = latestVersion(BRAIN_DB_MIGRATIONS)
 
 let ready: Promise<Client> | null = null
 

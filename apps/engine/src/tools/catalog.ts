@@ -87,7 +87,7 @@ const FAMILIES: FamilyDef[] = [
 
 const introspectionCtx = { agent: { id: '_catalog', env: {}, soul: '', config: agentConfigSchema.parse({ name: '_catalog' }) }, turnOrder: 'message-first' } as unknown as RunContext
 
-export type ToolInfo = { name: string; description: string }
+type ToolInfo = { name: string; description: string }
 // A family is sent on demand when fewer than one run in twenty calls it (prod, 06/12/2026: vision 2.9 %,
 // notify 2.5 %, browser 1.2 %, delegate 0.9 %, aiProviders 0.2 %): its schemas cost every call and
 // every new session, a search costs only the runs that need it.

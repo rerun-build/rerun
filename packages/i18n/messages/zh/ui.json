@@ -2,10 +2,6 @@
     "close": "关闭",
     "back": "返回",
     "deleteConfirmTitle": "{label}？",
-    "command": {
-        "title": "命令面板",
-        "description": "搜索要运行的命令..."
-    },
     "phone": {
         "code": "国际区号，输入区号或国家/地区",
         "noCountry": "未找到国家/地区"

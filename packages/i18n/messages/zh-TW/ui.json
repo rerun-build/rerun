@@ -2,10 +2,6 @@
     "close": "關閉",
     "back": "返回",
     "deleteConfirmTitle": "{label}？",
-    "command": {
-        "title": "指令面板",
-        "description": "搜尋要執行的指令..."
-    },
     "phone": {
         "code": "國碼，請輸入代碼或國家",
         "noCountry": "找不到國家"

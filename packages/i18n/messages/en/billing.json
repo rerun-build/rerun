@@ -5,12 +5,6 @@
         "trialOffer.limitsDuringTrial": "{agents} is how many coworkers can run during the trial, {credits} the credit it comes with.",
         "trialOffer.chargeLine": "{price} is the monthly plan price like \"$49\", {date} a short date.",
         "trialOffer.cardlessLine": "{price} is the monthly plan price like \"$49\", {date} a short date.",
-        "apps.leaving": "Slots removed at the next renewal. {date} is a short date or \"your renewal\".",
-        "apps.lessReason.disconnectFirst": "Tooltip of a disabled minus button. {app} is the name of the app.",
-        "apps.slots.lineMonthly": "The <slots> tag is replaced by the slot count sentence. {price} is a dollar amount.",
-        "apps.slots.used": "The <used> tag is replaced by the number of slots in use, <n> by the number of slots bought ({total}).",
-        "apps.trial.free": "{date} is a long date like \"November 12\". {price} is a price with its period, like \"$9/mo\".",
-        "apps.trial.withPaid": "The <trial> tag is replaced by the free slot sentence, <n> by the number of paid slots.",
         "business.add": "Shown when no tax number is saved: opens the form to add one.",
         "business.status.pending": "Badge: Stripe is still checking the tax number.",
         "business.typeLabel": "Field label: the kind of tax number.",
@@ -221,33 +215,9 @@
         }
     },
     "apps": {
-        "title": "Apps",
-        "description": "Extra superpowers for your coworkers, on the same invoice as your plan.",
         "unit": {
-            "monthly": "/mo",
-            "yearly": "/yr"
-        },
-        "lessReason": {
-            "freeUntil": "Free until {date}",
-            "loading": "Loading your accounts",
-            "disconnectFirst": "Disconnect an account in {app} first"
-        },
-        "free": "Free",
-        "slots": {
-            "none": "No slot yet",
-            "used": "{total, plural, one {<used></used> of <n></n> slot used} other {<used></used> of <n></n> slots used}}",
-            "count": "{total, plural, one {<n></n> slot} other {<n></n> slots}}",
-            "lineMonthly": "<slots></slots>, {price}/mo each",
-            "lineYearly": "<slots></slots>, {price}/yr each"
-        },
-        "trial": {
-            "free": "<b>1 slot free until {date}</b>, then {price}",
-            "withPaid": "{count, plural, one {<trial></trial>, plus <n></n> paid slot} other {<trial></trial>, plus <n></n> paid slots}}",
-            "withPaidInUse": "{count, plural, one {<trial></trial>, plus <n></n> paid slot (<inUse></inUse> in use)} other {<trial></trial>, plus <n></n> paid slots (<inUse></inUse> in use)}}"
-        },
-        "lessAria": "One {provider} slot less",
-        "moreAria": "One {provider} slot more",
-        "leaving": "{count, plural, one {# slot leaving on {date}} other {# slots leaving on {date}}}"
+            "monthly": "/mo"
+        }
     },
     "business": {
         "noAddress": "Add a card first",

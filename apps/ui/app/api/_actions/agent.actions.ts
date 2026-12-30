@@ -247,7 +247,7 @@ export type ModelSelectorContext = { connectionId: string | null; model: string 
 // install button. An engine that cannot be reached, or one too old to know about INSTALL.md,
 // answers null: no gate rather than a chat nobody can type in. `sessionId` is the conversation the
 // install was started in, as the row the agent panel opens.
-export type AgentSetupInfo = { required: boolean | null; completedAt: string | null; prompt: string; sessionId: string | null }
+type AgentSetupInfo = { required: boolean | null; completedAt: string | null; prompt: string; sessionId: string | null }
 
 // What a conversation needs about the agent itself, from the one read of it both the in-chat
 // ModelSelector and the setup gate draw on. The connections are a machine-level fetch (see

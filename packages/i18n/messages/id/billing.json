@@ -94,33 +94,9 @@
         }
     },
     "apps": {
-        "title": "Aplikasi",
-        "description": "Kemampuan ekstra untuk coworker Anda, di faktur yang sama dengan paket Anda.",
         "unit": {
-            "monthly": "/bln",
-            "yearly": "/thn"
-        },
-        "lessReason": {
-            "freeUntil": "Gratis sampai {date}",
-            "loading": "Memuat akun Anda",
-            "disconnectFirst": "Putuskan dulu satu akun di {app}"
-        },
-        "free": "Gratis",
-        "slots": {
-            "none": "Belum ada slot",
-            "used": "{total, plural, other {<used></used> dari <n></n> slot terpakai}}",
-            "count": "{total, plural, other {<n></n> slot}}",
-            "lineMonthly": "<slots></slots>, masing-masing {price}/bln",
-            "lineYearly": "<slots></slots>, masing-masing {price}/thn"
-        },
-        "trial": {
-            "free": "<b>1 slot gratis sampai {date}</b>, lalu {price}",
-            "withPaid": "{count, plural, other {<trial></trial>, plus <n></n> slot berbayar}}",
-            "withPaidInUse": "{count, plural, other {<trial></trial>, plus <n></n> slot berbayar (<inUse></inUse> terpakai)}}"
-        },
-        "lessAria": "Kurangi satu slot {provider}",
-        "moreAria": "Tambah satu slot {provider}",
-        "leaving": "{count, plural, other {# slot dilepas pada {date}}}"
+            "monthly": "/bln"
+        }
     },
     "business": {
         "noAddress": "Tambahkan kartu dulu",

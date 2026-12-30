@@ -10,10 +10,6 @@
     "close": "Close",
     "back": "Back",
     "deleteConfirmTitle": "{label}?",
-    "command": {
-        "title": "Command Palette",
-        "description": "Search for a command to run..."
-    },
     "phone": {
         "code": "Country calling code, type a code or a country",
         "noCountry": "No country found"

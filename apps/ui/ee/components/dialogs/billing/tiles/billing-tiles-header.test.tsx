@@ -16,7 +16,7 @@ vi.mock('@/ee/actions/billing.actions', () => ({ resumeSubscriptionAction: vi.fn
 vi.mock('../invoices', () => ({ useInvoices: () => [] }))
 vi.mock('../credit-usage/useCreditUsage', () => ({ useCreditUsage: () => ({ status: 'loading' }) }))
 vi.mock('../referrals/useReferrals', () => ({ useReferrals: () => ({ overview: null, error: null, retry: () => {} }) }))
-vi.mock('../AppsSection', () => ({ appSlotsOf: () => ({}), useAppSlots: () => ({}) }))
+vi.mock('../app-slots', () => ({ appSlotsOf: () => ({}), useAppSlots: () => ({}) }))
 vi.mock('./CreditsPanels', () => ({ creditsLeftOf: () => ({ left: 100, whole: 100 }), creditsPercent: () => 100, CreditsPanel: () => null, UsagePanel: () => null }))
 vi.mock('./MachineUsage', () => ({ MachineUsage: () => null }))
 

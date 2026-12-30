@@ -94,33 +94,9 @@
         }
     },
     "apps": {
-        "title": "Apps",
-        "description": "Superpoderes extra para tus coworkers, en la misma factura que tu plan.",
         "unit": {
-            "monthly": "/mes",
-            "yearly": "/año"
-        },
-        "lessReason": {
-            "freeUntil": "Gratis hasta el {date}",
-            "loading": "Cargando tus cuentas",
-            "disconnectFirst": "Primero desconecta una cuenta en {app}"
-        },
-        "free": "Gratis",
-        "slots": {
-            "none": "Aún no hay plazas",
-            "used": "{total, plural, one {<used></used> de <n></n> plaza en uso} other {<used></used> de <n></n> plazas en uso}}",
-            "count": "{total, plural, one {<n></n> plaza} other {<n></n> plazas}}",
-            "lineMonthly": "<slots></slots>, {price}/mes cada una",
-            "lineYearly": "<slots></slots>, {price}/año cada una"
-        },
-        "trial": {
-            "free": "<b>1 plaza gratis hasta el {date}</b>, luego {price}",
-            "withPaid": "{count, plural, one {<trial></trial>, más <n></n> plaza de pago} other {<trial></trial>, más <n></n> plazas de pago}}",
-            "withPaidInUse": "{count, plural, one {<trial></trial>, más <n></n> plaza de pago (<inUse></inUse> en uso)} other {<trial></trial>, más <n></n> plazas de pago (<inUse></inUse> en uso)}}"
-        },
-        "lessAria": "Una plaza de {provider} menos",
-        "moreAria": "Una plaza de {provider} más",
-        "leaving": "{count, plural, one {# plaza se retira el {date}} other {# plazas se retiran el {date}}}"
+            "monthly": "/mes"
+        }
     },
     "business": {
         "noAddress": "Primero añade una tarjeta",

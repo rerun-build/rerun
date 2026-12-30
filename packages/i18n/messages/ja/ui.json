@@ -2,10 +2,6 @@
     "close": "閉じる",
     "back": "戻る",
     "deleteConfirmTitle": "{label}しますか？",
-    "command": {
-        "title": "コマンドパレット",
-        "description": "実行するコマンドを検索..."
-    },
     "phone": {
         "code": "国番号。番号か国名を入力してください",
         "noCountry": "国が見つかりません"

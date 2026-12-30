@@ -94,33 +94,9 @@
         }
     },
     "apps": {
-        "title": "Апликации",
-        "description": "Дополнителни суперсили за твоите колеги, на истата фактура со планот.",
         "unit": {
-            "monthly": "/мес.",
-            "yearly": "/год."
-        },
-        "lessReason": {
-            "freeUntil": "Бесплатно до {date}",
-            "loading": "Се вчитуваат твоите сметки",
-            "disconnectFirst": "Прво исклучи сметка во {app}"
-        },
-        "free": "Бесплатно",
-        "slots": {
-            "none": "Сѐ уште нема места",
-            "used": "{total, plural, one {Искористени <used></used> од <n></n> место} other {Искористени <used></used> од <n></n> места}}",
-            "count": "{total, plural, one {<n></n> место} other {<n></n> места}}",
-            "lineMonthly": "<slots></slots>, {price}/мес. по место",
-            "lineYearly": "<slots></slots>, {price}/год. по место"
-        },
-        "trial": {
-            "free": "<b>1 бесплатно место до {date}</b>, потоа {price}",
-            "withPaid": "{count, plural, one {<trial></trial>, плус <n></n> платено место} other {<trial></trial>, плус <n></n> платени места}}",
-            "withPaidInUse": "{count, plural, one {<trial></trial>, плус <n></n> платено место (<inUse></inUse> во употреба)} other {<trial></trial>, плус <n></n> платени места (<inUse></inUse> во употреба)}}"
-        },
-        "lessAria": "Едно место помалку за {provider}",
-        "moreAria": "Едно место повеќе за {provider}",
-        "leaving": "{count, plural, one {# место се укинува на {date}} other {# места се укинуваат на {date}}}"
+            "monthly": "/мес."
+        }
     },
     "business": {
         "noAddress": "Прво додај картичка",

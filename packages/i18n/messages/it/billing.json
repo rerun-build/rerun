@@ -94,33 +94,9 @@
         }
     },
     "apps": {
-        "title": "App",
-        "description": "Superpoteri in più per i tuoi coworker, sulla stessa fattura del tuo piano.",
         "unit": {
-            "monthly": "/mese",
-            "yearly": "/anno"
-        },
-        "lessReason": {
-            "freeUntil": "Gratis fino al {date}",
-            "loading": "Caricamento dei tuoi account",
-            "disconnectFirst": "Scollega prima un account in {app}"
-        },
-        "free": "Gratis",
-        "slots": {
-            "none": "Ancora nessuno slot",
-            "used": "{total, plural, one {<used></used> slot usato su <n></n>} other {<used></used> slot usati su <n></n>}}",
-            "count": "{total, plural, one {<n></n> slot} other {<n></n> slot}}",
-            "lineMonthly": "<slots></slots>, {price}/mese ciascuno",
-            "lineYearly": "<slots></slots>, {price}/anno ciascuno"
-        },
-        "trial": {
-            "free": "<b>1 slot gratis fino al {date}</b>, poi {price}",
-            "withPaid": "{count, plural, one {<trial></trial>, più <n></n> slot a pagamento} other {<trial></trial>, più <n></n> slot a pagamento}}",
-            "withPaidInUse": "{count, plural, one {<trial></trial>, più <n></n> slot a pagamento (<inUse></inUse> in uso)} other {<trial></trial>, più <n></n> slot a pagamento (<inUse></inUse> in uso)}}"
-        },
-        "lessAria": "Uno slot {provider} in meno",
-        "moreAria": "Uno slot {provider} in più",
-        "leaving": "{count, plural, one {# slot in uscita il {date}} other {# slot in uscita il {date}}}"
+            "monthly": "/mese"
+        }
     },
     "business": {
         "noAddress": "Aggiungi prima una carta",

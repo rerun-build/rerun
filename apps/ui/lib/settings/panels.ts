@@ -26,9 +26,7 @@ export type WorkspaceDialogPanel = Extract<SettingsPanel, 'workspace' | 'members
 // The tabs of the Brain dialog: the company pages every agent reads, the changes agents propose to
 // them, the links they published, the shared folder and the shared database. The panel id keeps its
 // older name.
-export const KNOWLEDGE_BASE_TABS = ['company', 'proposals', 'published', 'files', 'database'] as const
-
-export type KnowledgeBaseTab = (typeof KNOWLEDGE_BASE_TABS)[number]
+export type KnowledgeBaseTab = 'company' | 'proposals' | 'published' | 'files' | 'database'
 
 // The pages of Settings: the workspace's on one side, the person's on the other, each its own place
 // with its own navigation. Billing is where every openBilling() of an admin lands, except in a

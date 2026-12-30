@@ -94,33 +94,9 @@
         }
     },
     "apps": {
-        "title": "Apps",
-        "description": "Extra superkrachten voor je coworkers, op dezelfde factuur als je abonnement.",
         "unit": {
-            "monthly": "/mnd",
-            "yearly": "/jr"
-        },
-        "lessReason": {
-            "freeUntil": "Gratis tot {date}",
-            "loading": "Je accounts laden",
-            "disconnectFirst": "Ontkoppel eerst een account in {app}"
-        },
-        "free": "Gratis",
-        "slots": {
-            "none": "Nog geen plek",
-            "used": "{total, plural, one {<used></used> van <n></n> plek in gebruik} other {<used></used> van <n></n> plekken in gebruik}}",
-            "count": "{total, plural, one {<n></n> plek} other {<n></n> plekken}}",
-            "lineMonthly": "<slots></slots>, {price}/mnd per stuk",
-            "lineYearly": "<slots></slots>, {price}/jr per stuk"
-        },
-        "trial": {
-            "free": "<b>1 plek gratis tot {date}</b>, daarna {price}",
-            "withPaid": "{count, plural, one {<trial></trial>, plus <n></n> betaalde plek} other {<trial></trial>, plus <n></n> betaalde plekken}}",
-            "withPaidInUse": "{count, plural, one {<trial></trial>, plus <n></n> betaalde plek (<inUse></inUse> in gebruik)} other {<trial></trial>, plus <n></n> betaalde plekken (<inUse></inUse> in gebruik)}}"
-        },
-        "lessAria": "Eén {provider}-plek minder",
-        "moreAria": "Eén {provider}-plek meer",
-        "leaving": "{count, plural, one {# plek vervalt op {date}} other {# plekken vervallen op {date}}}"
+            "monthly": "/mnd"
+        }
     },
     "business": {
         "noAddress": "Voeg eerst een kaart toe",

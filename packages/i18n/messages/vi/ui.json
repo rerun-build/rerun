@@ -2,10 +2,6 @@
     "close": "Đóng",
     "back": "Quay lại",
     "deleteConfirmTitle": "{label}?",
-    "command": {
-        "title": "Bảng lệnh",
-        "description": "Tìm một lệnh để chạy..."
-    },
     "phone": {
         "code": "Mã gọi quốc gia, nhập mã hoặc tên quốc gia",
         "noCountry": "Không tìm thấy quốc gia"

@@ -2,10 +2,6 @@
     "close": "Cerrar",
     "back": "Atrás",
     "deleteConfirmTitle": "¿{label}?",
-    "command": {
-        "title": "Paleta de comandos",
-        "description": "Busca un comando para ejecutar..."
-    },
     "phone": {
         "code": "Prefijo del país, escribe un prefijo o un país",
         "noCountry": "No se encontró ningún país"

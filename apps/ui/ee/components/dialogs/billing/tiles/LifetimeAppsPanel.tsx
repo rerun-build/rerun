@@ -14,7 +14,7 @@ import { APP_ADDON_KEYS } from '@/lib/apps/types'
 import { SLOT_APP_SLUGS, type SlotAppSlug } from '@rerun/contracts'
 import { randomUuid } from '@/lib/random-uuid'
 
-import { appSlotsOf, type AppSlots } from '../AppsSection'
+import { appSlotsOf, type AppSlots } from '../app-slots'
 import { BilledFlow, PayFooter, SummaryRows, TermsConsent, usd } from '../parts'
 import { AppSlotRows, type SlotLimits } from './AppsPanel'
 import { billingDate, Explain, Note, Panel } from './bits'

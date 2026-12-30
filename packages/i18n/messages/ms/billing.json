@@ -94,33 +94,9 @@
         }
     },
     "apps": {
-        "title": "Aplikasi",
-        "description": "Kuasa tambahan untuk coworker anda, pada invois yang sama dengan pelan anda.",
         "unit": {
-            "monthly": "/bln",
-            "yearly": "/thn"
-        },
-        "lessReason": {
-            "freeUntil": "Percuma sehingga {date}",
-            "loading": "Memuatkan akaun anda",
-            "disconnectFirst": "Putuskan sambungan akaun dalam {app} dahulu"
-        },
-        "free": "Percuma",
-        "slots": {
-            "none": "Belum ada slot",
-            "used": "{total, plural, other {<used></used> daripada <n></n> slot digunakan}}",
-            "count": "{total, plural, other {<n></n> slot}}",
-            "lineMonthly": "<slots></slots>, {price}/bln setiap satu",
-            "lineYearly": "<slots></slots>, {price}/thn setiap satu"
-        },
-        "trial": {
-            "free": "<b>1 slot percuma sehingga {date}</b>, kemudian {price}",
-            "withPaid": "{count, plural, other {<trial></trial>, serta <n></n> slot berbayar}}",
-            "withPaidInUse": "{count, plural, other {<trial></trial>, serta <n></n> slot berbayar (<inUse></inUse> digunakan)}}"
-        },
-        "lessAria": "Kurangkan satu slot {provider}",
-        "moreAria": "Tambah satu slot {provider}",
-        "leaving": "{count, plural, other {# slot akan dikeluarkan pada {date}}}"
+            "monthly": "/bln"
+        }
     },
     "business": {
         "noAddress": "Tambah kad dahulu",

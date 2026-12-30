@@ -94,33 +94,9 @@
         }
     },
     "apps": {
-        "title": "Ứng dụng",
-        "description": "Thêm sức mạnh cho các coworker của bạn, trên cùng hóa đơn với gói của bạn.",
         "unit": {
-            "monthly": "/tháng",
-            "yearly": "/năm"
-        },
-        "lessReason": {
-            "freeUntil": "Miễn phí đến {date}",
-            "loading": "Đang tải các tài khoản của bạn",
-            "disconnectFirst": "Hãy ngắt kết nối một tài khoản trong {app} trước"
-        },
-        "free": "Miễn phí",
-        "slots": {
-            "none": "Chưa có slot",
-            "used": "{total, plural, other {Đã dùng <used></used>/<n></n> slot}}",
-            "count": "{total, plural, other {<n></n> slot}}",
-            "lineMonthly": "<slots></slots>, {price}/tháng mỗi slot",
-            "lineYearly": "<slots></slots>, {price}/năm mỗi slot"
-        },
-        "trial": {
-            "free": "<b>1 slot miễn phí đến {date}</b>, sau đó {price}",
-            "withPaid": "{count, plural, other {<trial></trial>, cộng <n></n> slot trả phí}}",
-            "withPaidInUse": "{count, plural, other {<trial></trial>, cộng <n></n> slot trả phí (<inUse></inUse> đang dùng)}}"
-        },
-        "lessAria": "Bớt một slot {provider}",
-        "moreAria": "Thêm một slot {provider}",
-        "leaving": "{count, plural, other {# slot sẽ rời đi vào {date}}}"
+            "monthly": "/tháng"
+        }
     },
     "business": {
         "noAddress": "Hãy thêm thẻ trước",

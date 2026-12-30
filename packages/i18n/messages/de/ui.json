@@ -2,10 +2,6 @@
     "close": "Schließen",
     "back": "Zurück",
     "deleteConfirmTitle": "{label}?",
-    "command": {
-        "title": "Befehlspalette",
-        "description": "Suche nach einem Befehl..."
-    },
     "phone": {
         "code": "Ländervorwahl, gib eine Vorwahl oder ein Land ein",
         "noCountry": "Kein Land gefunden"

@@ -2,10 +2,6 @@
     "close": "Sluiten",
     "back": "Terug",
     "deleteConfirmTitle": "{label}?",
-    "command": {
-        "title": "Opdrachtenpalet",
-        "description": "Zoek een opdracht om uit te voeren..."
-    },
     "phone": {
         "code": "Landcode, typ een code of een land",
         "noCountry": "Geen land gevonden"

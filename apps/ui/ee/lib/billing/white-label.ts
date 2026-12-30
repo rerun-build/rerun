@@ -4,7 +4,7 @@ import type Stripe from 'stripe'
 // What Stripe carries for an organization billed on its own: the subscription whose quantity is how
 // many workspaces it may hold. It is told apart from a workspace's plan by `metadata.kind`, which every
 // webhook branch reads before anything else.
-export const ORGANIZATION_SUBSCRIPTION_KIND = 'organization_subscription'
+const ORGANIZATION_SUBSCRIPTION_KIND = 'organization_subscription'
 
 const PRICE_ENV = 'STRIPE_PRICE_WHITE_LABEL_MONTHLY'
 

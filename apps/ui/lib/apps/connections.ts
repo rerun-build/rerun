@@ -9,9 +9,9 @@ import { emitConnectionEvent } from '@/lib/webhooks/hub-events'
 type Client = SupabaseClient<Database>
 type ConnectionUpdate = Database['public']['Tables']['app_connections']['Update']
 
-export type AppConnectionRow = Database['public']['Tables']['app_connections']['Row']
+type AppConnectionRow = Database['public']['Tables']['app_connections']['Row']
 
-export const RATE_LIMIT_PAUSE_MS = 24 * 60 * 60_000
+const RATE_LIMIT_PAUSE_MS = 24 * 60 * 60_000
 
 // Atomic and all-or-nothing across the windows: an invitation is refused without eating its day
 // when its week is full. See claim_app_quota.

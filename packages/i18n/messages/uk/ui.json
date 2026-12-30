@@ -2,10 +2,6 @@
     "close": "Закрити",
     "back": "Назад",
     "deleteConfirmTitle": "{label}?",
-    "command": {
-        "title": "Палітра команд",
-        "description": "Знайдіть команду для запуску..."
-    },
     "phone": {
         "code": "Код країни, введіть код або країну",
         "noCountry": "Країну не знайдено"

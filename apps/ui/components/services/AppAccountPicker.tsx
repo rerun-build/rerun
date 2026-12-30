@@ -34,7 +34,7 @@ const WAKE_ROWS: Record<AppSlug, { event: WakeEvent; icon: typeof MessageSquareI
     telegram: [],
 }
 
-export type AppAccountPickerViewProps = {
+type AppAccountPickerViewProps = {
     slug: AppSlug
     title: string
     overview: AppsOverview | null

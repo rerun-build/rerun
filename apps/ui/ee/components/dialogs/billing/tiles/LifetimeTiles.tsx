@@ -15,7 +15,7 @@ import { cn } from '@/lib/utils'
 import type { BillingHighlight } from '@/stores/billing.store'
 import { useSession } from '@/supabase/session/SessionProvider'
 
-import { appSlotsOf, useAppSlots, type AppSlotsState } from '../AppsSection'
+import { appSlotsOf, useAppSlots, type AppSlotsState } from '../app-slots'
 import { useCreditUsage } from '../credit-usage/useCreditUsage'
 import { useInvoices } from '../invoices'
 import { SuccessPanel } from '../parts'

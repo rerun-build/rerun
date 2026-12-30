@@ -94,33 +94,9 @@
         }
     },
     "apps": {
-        "title": "Апликације",
-        "description": "Додатне супермоћи за твоје колеге, на истом рачуну као и твој план.",
         "unit": {
-            "monthly": "/мес.",
-            "yearly": "/год."
-        },
-        "lessReason": {
-            "freeUntil": "Бесплатно до {date}",
-            "loading": "Учитавање твојих налога",
-            "disconnectFirst": "Прво прекини везу налога: {app}"
-        },
-        "free": "Бесплатно",
-        "slots": {
-            "none": "Још нема слотова",
-            "used": "{total, plural, one {Користи се <used></used> од <n></n> слота} few {Користи се <used></used> од <n></n> слота} other {Користи се <used></used> од <n></n> слотова}}",
-            "count": "{total, plural, one {<n></n> слот} few {<n></n> слота} other {<n></n> слотова}}",
-            "lineMonthly": "<slots></slots>, {price}/мес. по слоту",
-            "lineYearly": "<slots></slots>, {price}/год. по слоту"
-        },
-        "trial": {
-            "free": "<b>1 слот бесплатно до {date}</b>, затим {price}",
-            "withPaid": "{count, plural, one {<trial></trial>, плус <n></n> плаћени слот} few {<trial></trial>, плус <n></n> плаћена слота} other {<trial></trial>, плус <n></n> плаћених слотова}}",
-            "withPaidInUse": "{count, plural, one {<trial></trial>, плус <n></n> плаћени слот (у употреби: <inUse></inUse>)} few {<trial></trial>, плус <n></n> плаћена слота (у употреби: <inUse></inUse>)} other {<trial></trial>, плус <n></n> плаћених слотова (у употреби: <inUse></inUse>)}}"
-        },
-        "lessAria": "Један слот мање за {provider}",
-        "moreAria": "Један слот више за {provider}",
-        "leaving": "{count, plural, one {# слот важи само до {date}} few {# слота важе само до {date}} other {# слотова важи само до {date}}}"
+            "monthly": "/мес."
+        }
     },
     "business": {
         "noAddress": "Прво додај картицу",

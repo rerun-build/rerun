@@ -94,33 +94,9 @@
         }
     },
     "apps": {
-        "title": "應用程式",
-        "description": "為您的同事加上額外的超能力，與您的方案列在同一張帳單上。",
         "unit": {
-            "monthly": "/月",
-            "yearly": "/年"
-        },
-        "lessReason": {
-            "freeUntil": "{date} 前免費",
-            "loading": "正在載入您的帳號",
-            "disconnectFirst": "請先在 {app} 中中斷連結一個帳號"
-        },
-        "free": "免費",
-        "slots": {
-            "none": "尚無名額",
-            "used": "{total, plural, other {已使用 <used></used> / <n></n> 個名額}}",
-            "count": "{total, plural, other {<n></n> 個名額}}",
-            "lineMonthly": "<slots></slots>，每個 {price}/月",
-            "lineYearly": "<slots></slots>，每個 {price}/年"
-        },
-        "trial": {
-            "free": "<b>1 個名額在 {date} 前免費</b>，之後為 {price}",
-            "withPaid": "{count, plural, other {<trial></trial>，另加 <n></n> 個付費名額}}",
-            "withPaidInUse": "{count, plural, other {<trial></trial>，另加 <n></n> 個付費名額（<inUse></inUse> 個使用中）}}"
-        },
-        "lessAria": "減少一個 {provider} 名額",
-        "moreAria": "增加一個 {provider} 名額",
-        "leaving": "{count, plural, other {# 個名額將於 {date} 移除}}"
+            "monthly": "/月"
+        }
     },
     "business": {
         "noAddress": "請先新增信用卡",

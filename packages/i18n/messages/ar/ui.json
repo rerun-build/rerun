@@ -2,10 +2,6 @@
     "close": "إغلاق",
     "back": "رجوع",
     "deleteConfirmTitle": "{label}؟",
-    "command": {
-        "title": "لوحة الأوامر",
-        "description": "ابحث عن أمر لتشغيله..."
-    },
     "phone": {
         "code": "رمز الاتصال الدولي، اكتب رمزًا أو اسم دولة",
         "noCountry": "لم يتم العثور على أي دولة"

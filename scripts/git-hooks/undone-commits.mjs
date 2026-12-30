@@ -51,7 +51,7 @@ function recentCommits(repo, base) {
 
 // The recent commits of `base` that `tip` takes back: at least half of their files are, byte for byte, what
 // they were before them. A file several commits changed counts for each commit the push goes back over.
-export function undoneCommits(repo, base, tip) {
+function undoneCommits(repo, base, tip) {
     const pushed = new Map(changedFiles(git(repo, 'diff', '--raw', '--no-abbrev', '--no-renames', base, tip)).map((file) => [file.path, file.after]))
     if (pushed.size === 0) return []
 

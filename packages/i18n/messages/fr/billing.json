@@ -94,33 +94,9 @@
         }
     },
     "apps": {
-        "title": "Apps",
-        "description": "Des super-pouvoirs en plus pour vos coworkers, sur la même facture que votre abonnement.",
         "unit": {
-            "monthly": "/mois",
-            "yearly": "/an"
-        },
-        "lessReason": {
-            "freeUntil": "Gratuit jusqu'au {date}",
-            "loading": "Chargement de vos comptes",
-            "disconnectFirst": "Déconnectez d'abord un compte dans {app}"
-        },
-        "free": "Gratuit",
-        "slots": {
-            "none": "Aucune place pour l'instant",
-            "used": "{total, plural, one {<used></used> place utilisée sur <n></n>} other {<used></used> places utilisées sur <n></n>}}",
-            "count": "{total, plural, one {<n></n> place} other {<n></n> places}}",
-            "lineMonthly": "<slots></slots>, {price}/mois chacune",
-            "lineYearly": "<slots></slots>, {price}/an chacune"
-        },
-        "trial": {
-            "free": "<b>1 place gratuite jusqu'au {date}</b>, puis {price}",
-            "withPaid": "{count, plural, one {<trial></trial>, plus <n></n> place payante} other {<trial></trial>, plus <n></n> places payantes}}",
-            "withPaidInUse": "{count, plural, one {<trial></trial>, plus <n></n> place payante (<inUse></inUse> utilisée)} other {<trial></trial>, plus <n></n> places payantes (<inUse></inUse> utilisées)}}"
-        },
-        "lessAria": "Une place {provider} de moins",
-        "moreAria": "Une place {provider} de plus",
-        "leaving": "{count, plural, one {# place retirée le {date}} other {# places retirées le {date}}}"
+            "monthly": "/mois"
+        }
     },
     "business": {
         "noAddress": "Ajoutez d'abord une carte",

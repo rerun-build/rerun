@@ -13,7 +13,7 @@ import { BarChart3, Building2, CoinsIcon, CreditCardIcon, FileTextIcon, Grid2x2I
 import { useSession } from '@/supabase/session/SessionProvider'
 
 import type { CancelFlowHeader } from '../../cancel-subscription/CancelFlow'
-import { appSlotsOf, useAppSlots } from '../AppsSection'
+import { appSlotsOf, useAppSlots } from '../app-slots'
 import { useCreditUsage } from '../credit-usage/useCreditUsage'
 import { useInvoices } from '../invoices'
 import { SuccessPanel } from '../parts'

@@ -34,7 +34,7 @@ export type AppPresentation = {
     capabilities: { icon: ComponentType<{ className?: string }>; key: AppCapability }[]
 }
 
-export type AppCapability = 'linkedinMessages' | 'linkedinSearch' | 'linkedinReplies' | 'whatsappReplies' | 'whatsappMessages' | 'whatsappCareful' | 'slackProfile' | 'slackThreads' | 'slackApprovals'
+type AppCapability = 'linkedinMessages' | 'linkedinSearch' | 'linkedinReplies' | 'whatsappReplies' | 'whatsappMessages' | 'whatsappCareful' | 'slackProfile' | 'slackThreads' | 'slackApprovals'
 
 // The app's logo from the services catalog, drawn like every other app of the library. The plain
 // provider row lends its logo while the app's own row has none.
