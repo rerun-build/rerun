@@ -1,4 +1,4 @@
-import { queuedPreview, type QueuedMessage } from '@rerun/contracts'
+import { editableText, queuedPreview, type QueuedMessage } from '@rerun/contracts'
 import { useEffect, useState, type ReactElement, type ReactNode } from 'react'
 import { Pressable, ScrollView, StyleSheet, View, type AccessibilityActionEvent, type LayoutChangeEvent, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native'
 import { Gesture, GestureDetector } from 'react-native-gesture-handler'
@@ -24,7 +24,7 @@ const LIST_MAX_HEIGHT = ROW_HEIGHT * 3.5
 const LIST_FADE = 28
 
 // Borderless: the strip is glass already, a glass button on it would be glass on glass.
-function StripButton({ symbol, label, disabled, onPress }: { symbol: 'arrow-up' | 'x'; label: string; disabled: boolean; onPress: () => void }) {
+function StripButton({ symbol, label, disabled, onPress }: { symbol: 'arrow-up' | 'pencil' | 'x'; label: string; disabled: boolean; onPress: () => void }) {
     const theme = useTheme()
     return (
         <Pressable
@@ -52,17 +52,19 @@ function QueuedBadge({ label }: { label: string }) {
     )
 }
 
-type RowProps = { item: QueuedMessage; busy: boolean; pending: boolean; onSendNow: (id: string) => void; onRemove: (id: string) => void }
+// `editingId`: the message the composer holds to be rewritten. Its line keeps its place, and is left from the composer; no other can be opened meanwhile, which would drop its words.
+type RowProps = { item: QueuedMessage; busy: boolean; pending: boolean; onSendNow: (id: string) => void; onRemove: (id: string) => void; editingId: string | null; onEdit: (id: string) => void }
 
 // `handle` wraps what a finger holds to drag the row: its text, never its buttons.
-function QueuedRow({ item, busy, pending, onSendNow, onRemove, handle = text => text }: RowProps & { handle?: (text: ReactElement) => ReactElement }) {
+function QueuedRow({ item, busy, pending, onSendNow, onRemove, editingId, onEdit, handle = text => text }: RowProps & { handle?: (text: ReactElement) => ReactElement }) {
     const theme = useTheme()
     const t = useTranslations('mobileChat.queued')
     const preview = queuedPreview(item.text)
+    const editing = item.id === editingId
     return (
         <>
             {handle(
-                <View style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: spacing.sm, height: ROW_HEIGHT }}>
+                <View style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: spacing.sm, height: ROW_HEIGHT, paddingRight: editing ? spacing.sm : 0 }}>
                     <AppText variant="footnote" tone="muted" numberOfLines={1} style={{ flex: 1 }}>
                         {preview.text || t('attachmentsOnly')}
                     </AppText>
@@ -76,8 +78,13 @@ function QueuedRow({ item, busy, pending, onSendNow, onRemove, handle = text => 
                     )}
                 </View>
             )}
-            <StripButton symbol="arrow-up" label={busy ? t('sendNowStops') : t('sendNow')} disabled={pending} onPress={() => onSendNow(item.id)} />
-            <StripButton symbol="x" label={t('remove')} disabled={pending} onPress={() => onRemove(item.id)} />
+            {!editing && (
+                <>
+                    {!editingId && editableText(item.text) && <StripButton symbol="pencil" label={t('edit')} disabled={pending} onPress={() => onEdit(item.id)} />}
+                    <StripButton symbol="arrow-up" label={busy ? t('sendNowStops') : t('sendNow')} disabled={pending} onPress={() => onSendNow(item.id)} />
+                    <StripButton symbol="x" label={t('remove')} disabled={pending} onPress={() => onRemove(item.id)} />
+                </>
+            )}
         </>
     )
 }
@@ -220,7 +227,7 @@ function FadingList({ scrollEnabled, children }: { scrollEnabled: boolean; child
     const onScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => setOffset(event.nativeEvent.contentOffset.y)
     const onLayout = (event: LayoutChangeEvent) => setViewport(event.nativeEvent.layout.height)
     const list = (
-        <ScrollView style={{ maxHeight: LIST_MAX_HEIGHT }} onLayout={onLayout} onContentSizeChange={(_width, height) => setContent(height)} onScroll={onScroll} scrollEventThrottle={16} showsVerticalScrollIndicator={false} nestedScrollEnabled scrollEnabled={scrollEnabled}>
+        <ScrollView style={{ maxHeight: LIST_MAX_HEIGHT }} keyboardShouldPersistTaps="handled" onLayout={onLayout} onContentSizeChange={(_width, height) => setContent(height)} onScroll={onScroll} scrollEventThrottle={16} showsVerticalScrollIndicator={false} nestedScrollEnabled scrollEnabled={scrollEnabled}>
             {children}
         </ScrollView>
     )
@@ -249,15 +256,15 @@ function FadingList({ scrollEnabled, children }: { scrollEnabled: boolean; child
 /**
  * The web's `QueuedMessagePill`: the messages waiting behind the run in flight, on a strip over the
  * composer. They leave on their own, one per run, in order; « Send now » stops the run and sends that
- * one, ✕ drops it. One message keeps the single line; more get a header and a row each, held then
+ * one, ✕ drops it, the pencil opens it in the composer. One message keeps the single line; more get a header and a row each, held then
  * dragged to change their order.
  */
-export function QueuedMessagePill({ items, busy, pending, onSendNow, onRemove, onMove, onClear }: { items: QueuedMessage[]; busy: boolean; pending: boolean; onSendNow: (id: string) => void; onRemove: (id: string) => void; onMove: (id: string, toId: string) => void; onClear: () => void }) {
+export function QueuedMessagePill({ items, busy, pending, onSendNow, onRemove, onMove, onClear, editingId, onEdit }: Omit<RowProps, 'item'> & { items: QueuedMessage[]; onMove: (id: string, toId: string) => void; onClear: () => void }) {
     const theme = useTheme()
     const glass = useGlassStyle()
     const t = useTranslations('mobileChat.queued')
     const [dragging, setDragging] = useState(false)
-    const rowProps = { busy, pending, onSendNow, onRemove }
+    const rowProps = { busy, pending, onSendNow, onRemove, editingId, onEdit }
     const surface = { paddingLeft: spacing.md, paddingRight: spacing.xs, paddingVertical: 4, borderRadius: radius.lg, borderCurve: 'continuous' as const, borderWidth: StyleSheet.hairlineWidth, borderColor: theme.border, boxShadow: GLASS_SHADOW[theme.scheme] }
     const first = items[0]
     if (!first) return null
@@ -276,7 +283,7 @@ export function QueuedMessagePill({ items, busy, pending, onSendNow, onRemove, o
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, height: ROW_HEIGHT }}>
                 <QueuedBadge label={t('badgeCount', { count: items.length })} />
                 <AppText variant="footnote" tone="muted" numberOfLines={1} style={{ flex: 1 }}>
-                    {t('order')}
+                    {t(first.id === editingId ? 'held' : 'order')}
                 </AppText>
                 <Pressable onPress={onClear} disabled={pending} accessibilityRole="button" accessibilityLabel={t('clearLabel')} accessibilityState={{ disabled: pending }} hitSlop={6} style={({ pressed }) => ({ paddingHorizontal: spacing.sm, height: ROW_HEIGHT, justifyContent: 'center', opacity: pending ? 0.4 : pressed ? 0.5 : 1 })}>
                     <AppText variant="footnote" tone="muted">

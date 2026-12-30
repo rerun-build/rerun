@@ -319,6 +319,8 @@
     "queued": {
         "attachmentsOnly": "Lampiran sahaja",
         "badge": "Dalam giliran",
+        "edit": "Edit mesej dalam giliran",
+        "held": "Menunggu suntingan anda",
         "remove": "Alih keluar mesej dalam giliran",
         "sendNow": "Hantar sekarang",
         "sendNowStops": "Hantar kini, henti pelaksanaan",

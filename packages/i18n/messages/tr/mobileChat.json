@@ -319,6 +319,8 @@
     "queued": {
         "attachmentsOnly": "Yalnızca ekler",
         "badge": "Sırada",
+        "edit": "Sıradaki mesajı düzenle",
+        "held": "Düzenlemenizi bekliyor",
         "remove": "Sıradaki mesajı kaldır",
         "sendNow": "Şimdi gönder",
         "sendNowStops": "Şimdi gönder, mevcut çalıştırmayı durdurur",

@@ -319,6 +319,8 @@
     "queued": {
         "attachmentsOnly": "Solo allegati",
         "badge": "In coda",
+        "edit": "Modifica il messaggio in coda",
+        "held": "In attesa della tua modifica",
         "remove": "Rimuovi messaggio in coda",
         "sendNow": "Invia ora",
         "sendNowStops": "Invia ora, ferma l'esecuzione in corso",

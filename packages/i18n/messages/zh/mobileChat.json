@@ -319,6 +319,8 @@
     "queued": {
         "attachmentsOnly": "仅附件",
         "badge": "排队中",
+        "edit": "编辑排队的消息",
+        "held": "等待您完成编辑",
         "remove": "移除排队消息",
         "sendNow": "立即发送",
         "sendNowStops": "立即发送，将停止当前运行",

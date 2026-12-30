@@ -319,6 +319,8 @@
     "queued": {
         "attachmentsOnly": "첨부 파일만",
         "badge": "대기 중",
+        "edit": "대기 중인 메시지 편집",
+        "held": "편집이 끝나길 기다리는 중",
         "remove": "대기 중인 메시지 삭제",
         "sendNow": "지금 보내기",
         "sendNowStops": "지금 보내기, 현재 실행이 중지돼요",

@@ -319,6 +319,8 @@
     "queued": {
         "attachmentsOnly": "Doar atașamente",
         "badge": "În așteptare",
+        "edit": "Editați mesajul din coadă",
+        "held": "Așteaptă modificarea dvs.",
         "remove": "Eliminați mesajul din așteptare",
         "sendNow": "Trimiteți acum",
         "sendNowStops": "Trimiteți acum, oprește rularea curentă",

@@ -319,6 +319,8 @@
     "queued": {
         "attachmentsOnly": "Alleen bijlagen",
         "badge": "In de wachtrij",
+        "edit": "Bericht in de wachtrij bewerken",
+        "held": "Wacht op je wijziging",
         "remove": "Bericht uit wachtrij halen",
         "sendNow": "Nu versturen",
         "sendNowStops": "Nu versturen, stopt de huidige run",

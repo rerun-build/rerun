@@ -6,7 +6,7 @@ import type { useQueuedMessage } from './useQueuedMessage'
 
 type QueueFlushOptions = {
     queue: ReturnType<typeof useQueuedMessage>
-    chat: Pick<ReturnType<typeof useCoworkerChat>, 'fresh' | 'busy' | 'status' | 'error' | 'activeRunId' | 'send'>
+    chat: Pick<ReturnType<typeof useCoworkerChat>, 'fresh' | 'busy' | 'status' | 'error' | 'activeRunId' | 'send' | 'clearError'>
     // What the hub says the conversation is doing.
     status: SessionStatus | null
     draft: string
@@ -25,7 +25,7 @@ type QueueFlushOptions = {
  * found waiting when the conversation opened only keeps waiting while a run still holds it; otherwise
  * it goes back to the composer as one draft rather than leaving days later on its own. Judged once,
  * before anything of it may leave. A draft already written keeps the queue on screen, for the person
- * to decide.
+ * to decide. A message being rewritten holds itself and what waits behind it.
  */
 export function useQueueFlush({ queue, chat, status, draft, setDraft, uploading, queuedSendRef, onFlush, stopRun }: QueueFlushOptions) {
     const queued = queue.queue[0] ?? null
@@ -34,7 +34,7 @@ export function useQueueFlush({ queue, chat, status, draft, setDraft, uploading,
     const restoredQueue = queue.queue.some(item => queue.restoredIds.includes(item.id))
     const restoredJudged = useRef<{ key: string; kept: boolean } | null>(null)
     useEffect(() => {
-        if (!restoredQueue || restoredJudged.current?.key === restoredKey || !chat.fresh || chat.busy || status === 'working') return
+        if (queue.editingId || !restoredQueue || restoredJudged.current?.key === restoredKey || !chat.fresh || chat.busy || status === 'working') return
         if (shouldKeepQueue(queue.queue, chat.activeRunId())) {
             restoredJudged.current = { key: restoredKey, kept: true }
             return
@@ -64,7 +64,7 @@ export function useQueueFlush({ queue, chat, status, draft, setDraft, uploading,
         if (leavingId !== null) stayed()
     }, [chat.status, leavingId, stayed])
     useEffect(() => {
-        if (!canFlush || !queued || flushing.current || leavingId) return
+        if (!canFlush || !queued || queued.id === queue.editingId || flushing.current || leavingId) return
         if (restoredQueue && !(restoredJudged.current?.key === restoredKey && restoredJudged.current.kept)) return
         flushing.current = queued.id
         onFlush()
@@ -75,13 +75,20 @@ export function useQueueFlush({ queue, chat, status, draft, setDraft, uploading,
 
     // A queue found at load and not judged yet (another run held the conversation, or a draft was
     // written) is the person's to send: the tap decides, or the stop would leave nothing behind it.
-    const sendNow = async (id: string) => {
+    const keepRestored = () => {
         if (restoredQueue) restoredJudged.current = { key: restoredKey, kept: true }
+    }
+    const release = () => {
+        keepRestored()
+        chat.clearError()
+    }
+    const sendNow = async (id: string) => {
+        keepRestored()
         queue.promote(id)
         setStopping(true)
         await stopRun()
         setStopping(false)
     }
 
-    return { queued, stopping, sendNow }
+    return { queued, stopping, sendNow, release }
 }

@@ -6,6 +6,7 @@ import Animated, { SlideOutDown } from 'react-native-reanimated'
 import type { SideQuestionController } from '@/chat/useSideQuestion'
 import type { RoutineOffer } from '@/chat/useRoutineOffer'
 import type { SkillProposals } from '@/chat/useSkillProposals'
+import type { useQueuedEdit } from '@/chat/useQueuedEdit'
 import type { useQueuedMessage } from '@/chat/useQueuedMessage'
 import { CHAT_COLUMN_MAX_WIDTH } from '@/components/layout/split'
 import { MOTION, RISE_IN_BLOCK, SINK_OUT_BLOCK } from '@/theme/motion'
@@ -40,15 +41,16 @@ type ConversationFooterProps = {
     busy: boolean
     stopping: boolean
     onSendQueuedNow: (id: string) => void
-    editing: boolean
-    onCancelEdit: () => void
+    queuedEdit: Pick<ReturnType<typeof useQueuedEdit>, 'editingId' | 'start' | 'clear'>
+    // The message the composer holds to be rewritten, sent or still waiting.
+    editing: { detail?: string; onCancel: () => void } | null
     sessionId: string | null
     mentionsShown: boolean
     composer: ReactNode
 }
 
 // Everything under the transcript: what waits on the person, what they are about to send, and the composer.
-export function ConversationFooter({ onHeight, coworkerName, composerReplaced, alert, onAcknowledgeAlert, onRunHeldMessage, skillProposals, routineOffer, aboveComposer, machineNotice, replies, onPickReply, side, queue, busy, stopping, onSendQueuedNow, editing, onCancelEdit, sessionId, mentionsShown, composer }: ConversationFooterProps) {
+export function ConversationFooter({ onHeight, coworkerName, composerReplaced, alert, onAcknowledgeAlert, onRunHeldMessage, skillProposals, routineOffer, aboveComposer, machineNotice, replies, onPickReply, side, queue, busy, stopping, onSendQueuedNow, queuedEdit, editing, sessionId, mentionsShown, composer }: ConversationFooterProps) {
     // The message on its way already shows as its bubble in the transcript.
     const waiting = queue.queue.filter(item => item.id !== queue.leavingId)
     return (
@@ -78,12 +80,12 @@ export function ConversationFooter({ onHeight, coworkerName, composerReplaced, a
             )}
             {waiting.length > 0 && (
                 <Animated.View entering={RISE_IN_BLOCK} exiting={SINK_OUT_BLOCK} style={{ paddingHorizontal: spacing.md }}>
-                    <QueuedMessagePill items={waiting} busy={busy} pending={stopping} onSendNow={onSendQueuedNow} onRemove={queue.remove} onMove={queue.move} onClear={queue.clear} />
+                    <QueuedMessagePill items={waiting} busy={busy} pending={stopping} onSendNow={onSendQueuedNow} onRemove={queue.remove} onMove={queue.move} onClear={queuedEdit.clear} editingId={queuedEdit.editingId} onEdit={queuedEdit.start} />
                 </Animated.View>
             )}
             {/* The composer's glass goes blank under a parent below full opacity, and when it is laid while
                 moving: it comes back in place once a block is answered, and only leaves with a slide. */}
-            {editing && <EditingBanner onCancel={onCancelEdit} />}
+            {editing && <EditingBanner {...editing} />}
             {side.mode && !composerReplaced && (
                 <Animated.View entering={RISE_IN_BLOCK} exiting={SINK_OUT_BLOCK} style={{ paddingHorizontal: spacing.md }}>
                     <SideQuestionStrip name={coworkerName} onExit={side.exit} />

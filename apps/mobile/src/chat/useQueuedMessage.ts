@@ -1,4 +1,4 @@
-import { enqueueQueued, moveQueued, parseQueue, promoteQueued, rebindQueue, type QueuedMessage } from '@rerun/contracts'
+import { enqueueQueued, moveQueued, parseQueue, promoteQueued, rebindQueue, rewriteQueued, type QueuedMessage } from '@rerun/contracts'
 import { randomUUID } from 'expo-crypto'
 import { Directory, File, Paths } from 'expo-file-system'
 import { useCallback, useEffect, useRef, useState } from 'react'
@@ -24,7 +24,8 @@ function write(key: string, queue: QueuedMessage[]) {
             return
         }
         folder().create({ intermediates: true, idempotent: true })
-        file.write(JSON.stringify(queue))
+        // Every change reads the file again: `write` fills it later, and a message sent came back or the next one was lost.
+        file.writeSync(JSON.stringify(queue))
     } catch {}
 }
 
@@ -44,6 +45,7 @@ const restoredFrom = (queue: QueuedMessage[]): QueueState => ({ queue, restoredI
 export function useQueuedMessage(key: string) {
     const [{ queue, restoredIds, leavingId }, setState] = useState<QueueState>(() => restoredFrom(read(key)))
     const leavingRef = useRef<string | null>(null)
+    const [editing, setEditing] = useState<string | null>(null)
     const markLeaving = useCallback((id: string | null) => {
         leavingRef.current = id
         setState(prev => ({ ...prev, leavingId: id }))
@@ -51,6 +53,8 @@ export function useQueuedMessage(key: string) {
 
     useEffect(() => {
         leavingRef.current = null
+        // eslint-disable-next-line react-hooks/set-state-in-effect -- the edit is left and the stored queue read as the conversation changes
+        setEditing(null)
         setState(restoredFrom(read(key)))
     }, [key])
 
@@ -90,10 +94,25 @@ export function useQueuedMessage(key: string) {
 
     const move = useCallback((id: string, toId: string) => update(queue => moveQueued(queue, id, toId)), [update])
 
+    const startEdit = useCallback((id: string) => setEditing(id), [])
+
+    const cancelEdit = useCallback(() => setEditing(null), [])
+
+    const saveEdit = useCallback(
+        (id: string, text: string) => {
+            update(queue => rewriteQueued(queue, id, text))
+            setEditing(null)
+        },
+        [update]
+    )
+
     const rebind = useCallback((behindRunId: string) => update(queue => rebindQueue(queue, behindRunId)), [update])
 
     // The message on its way is not on the strip any more: clearing what waits leaves it to its send.
     const clear = useCallback(() => update(queue => queue.filter(item => item.id === leavingRef.current)), [update])
 
-    return { queue, restoredIds, leavingId, enqueue, remove, leave, accepted, stayed, promote, move, rebind, clear }
+    // A message removed or sent since is not being rewritten any more.
+    const editingId = queue.some(item => item.id === editing && item.id !== leavingId) ? editing : null
+
+    return { queue, restoredIds, leavingId, editingId, startEdit, cancelEdit, saveEdit, enqueue, remove, leave, accepted, stayed, promote, move, rebind, clear }
 }

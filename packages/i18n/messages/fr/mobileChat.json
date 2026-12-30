@@ -319,6 +319,8 @@
     "queued": {
         "attachmentsOnly": "Pièces jointes seules",
         "badge": "En attente",
+        "edit": "Modifier le message en attente",
+        "held": "Attend votre modification",
         "remove": "Retirer le message en attente",
         "sendNow": "Envoyer maintenant",
         "sendNowStops": "Envoyer maintenant, arrête l'exécution en cours",

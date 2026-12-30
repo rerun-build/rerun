@@ -319,6 +319,8 @@
     "queued": {
         "attachmentsOnly": "Hanya lampiran",
         "badge": "Antre",
+        "edit": "Edit pesan antrean",
+        "held": "Menunggu editan Anda",
         "remove": "Hapus pesan antrean",
         "sendNow": "Kirim sekarang",
         "sendNowStops": "Kirim kini, hentikan eksekusi",

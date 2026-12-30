@@ -23,7 +23,11 @@ import { VoiceRecorderBar } from './VoiceRecorderBar'
 
 const LINE_HEIGHT = 21
 
-export type ComposerHandle = { focus: () => void }
+export type ComposerHandle = {
+    focus: () => void
+    // Called as the app is about to put `next` in place of what was typed: the correction waiting on it goes with it.
+    dropCorrection: (next: string) => void
+}
 
 type ComposerProps = {
     value: string
@@ -68,15 +72,22 @@ const SIDE_QUESTION_PREFIX = new RegExp(`^/${SIDE_QUESTION_COMMAND}\\s`)
 
 // The tap on Send makes iOS apply the correction waiting on the last word: the whole text, corrected,
 // comes back in the same instant, after the send emptied the draft, and would fill it again (RER-1825).
+// So does the tap that opens a message to rewrite, or closes it: the draft it brings back was lost (RER-1947).
 // Gboard sends no such echo, so Android takes every change as typed.
 const AUTOCORRECT_ECHO_MS = 300
-const KEYBOARD_ECHOES_SENT_TEXT = Platform.OS === 'ios'
+const KEYBOARD_ECHOES_TEXT_LEFT = Platform.OS === 'ios'
 
-// The correction may split the last word or expand a text replacement ("omw"), so only what comes before it is
-// compared. A one-word message leaves nothing to compare: only the echo comes back before the emptied field is drawn.
-function isAutocorrectEcho(sent: string, text: string, stillShown: boolean): boolean {
-    const beforeLastWord = sent.trimEnd().replace(/\S+$/, '')
-    return beforeLastWord ? text.startsWith(beforeLastWord) : stillShown
+type Replaced = { text: string; next: string; at: number }
+
+// What comes before the correction comes back as it was: it may cover the last two words ("india changed"), split one or
+// expand a text replacement ("omw"). Over a text the app wrote, typing goes on from that text, which the echo does not.
+// A one-word message leaves nothing to compare: over an emptied field, only the echo comes back before it is drawn.
+function isAutocorrectEcho({ text: left, next }: Replaced, text: string, stillShown: boolean): boolean {
+    const beforeLastWord = left.trimEnd().replace(/\S+$/, '')
+    const kept = beforeLastWord.trimEnd().replace(/\S+$/, '') || beforeLastWord
+    if (!text.startsWith(kept)) return false
+    if (next.length > 1) return !text.startsWith(next.slice(0, -1))
+    return kept !== '' || stillShown
 }
 
 // A pill at rest, a card once in use (focused, holding text or attachments, or listening).
@@ -86,7 +97,6 @@ export function Composer({ value, onChangeText, attachments = [], onAttachmentsC
     const glass = useGlassStyle()
     const [focused, setFocused] = useState(Boolean(autoFocus))
     const input = useRef<TextInputInstance>(null)
-    useImperativeHandle(ref, () => ({ focus: () => input.current?.focus() }), [])
     const [caret, setCaret] = useState(value.length)
     // Where the caret goes once the text a menu just wrote is on screen.
     const pendingCaret = useRef<number | null>(null)
@@ -116,17 +126,21 @@ export function Composer({ value, onChangeText, attachments = [], onAttachmentsC
         pendingCaret.current = null
     }, [value])
 
-    const lastSent = useRef<{ text: string; at: number } | null>(null)
+    const replaced = useRef<Replaced | null>(null)
+    const dropCorrection = (next: string) => {
+        if (KEYBOARD_ECHOES_TEXT_LEFT) replaced.current = { text: value, next, at: Date.now() }
+    }
+    useImperativeHandle(ref, () => ({ focus: () => input.current?.focus(), dropCorrection }))
     const send = () => {
-        if (KEYBOARD_ECHOES_SENT_TEXT) lastSent.current = { text: value, at: Date.now() }
+        dropCorrection('')
         if (panel.shown) panel.close({ toKeyboard: false })
         onSend()
     }
 
     const changeText = (text: string) => {
-        const sent = lastSent.current
-        lastSent.current = null
-        if (sent && Date.now() - sent.at < AUTOCORRECT_ECHO_MS && isAutocorrectEcho(sent.text, text, value === sent.text)) return
+        const left = replaced.current
+        replaced.current = null
+        if (left && Date.now() - left.at < AUTOCORRECT_ECHO_MS && isAutocorrectEcho(left, text, value === left.text)) return
         if (side && !side.mode && SIDE_QUESTION_PREFIX.test(text)) {
             side.enter()
             onChangeText(text.replace(SIDE_QUESTION_PREFIX, ''))

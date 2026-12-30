@@ -28,6 +28,7 @@ import { useMessageTimes } from '@/chat/useMessageTimes'
 import { useMessageFeedback } from '@/chat/useMessageFeedback'
 import { usePendingAlert } from '@/chat/usePendingAlert'
 import { useQueueFlush } from '@/chat/useQueueFlush'
+import { useQueuedEdit } from '@/chat/useQueuedEdit'
 import { useQueuedMessage } from '@/chat/useQueuedMessage'
 import { useSideQuestion } from '@/chat/useSideQuestion'
 import { useRoutineOffer } from '@/chat/useRoutineOffer'
@@ -149,6 +150,7 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
     const tComposer = useTranslations('mobileChat.composer')
     const tQuote = useTranslations('mobileChat.quote')
     const tSide = useTranslations('mobileChat.side')
+    const tActions = useTranslations('mobileChat.messageActions')
     // Covered by another screen (a thread pushed on its General, a sheet, the coworker's screen opened
     // full size), the conversation is off screen: it lets go of the live screen, as the web hides its
     // thumbnail, marks nothing as seen, and reads its transcript again on the way back if it moved.
@@ -317,7 +319,7 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
         if (!(await chat.stop())) Alert.alert(t('stopRunFailed'), tc('tryAgainShortly'))
     }
     const followQueued = useStableCallback(() => stick(true))
-    const { queued, stopping, sendNow: sendQueuedNow } = useQueueFlush({ queue, chat, status, draft, setDraft, uploading, queuedSendRef, onFlush: followQueued, stopRun })
+    const { queued, stopping, sendNow: sendQueuedNow, release: releaseQueued } = useQueueFlush({ queue, chat, status, draft, setDraft, uploading, queuedSendRef, onFlush: followQueued, stopRun })
 
     const askedRef = useRef(false)
     useEffect(() => {
@@ -349,8 +351,9 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
 
     const submit = async (text: string) => {
         const message = text.trim()
+        if (queuedEdit.editingId) return queuedEdit.save(message)
         if (messageActions.editingId) {
-            if (message && (await messageActions.sendEdit(message))) setDraft(keptDraft?.read() ?? '')
+            if (message && (await messageActions.sendEdit(message))) restoreDraft()
             return
         }
         if (side.mode) {
@@ -447,16 +450,32 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
         return authorShortName(authorOf(authorId) ?? FORMER_MEMBER)
     }
     const { quote, setQuote, showSource: showQuoteSource, replyTo, context: quoteReply } = useQuoteReply({ sessionId: chat.sessionId, authorOf: quotedAuthorOf, scroll, scrollOffset: thread.scrollOffset, onLeaveEnd: () => stick(false), focusComposer: () => composer.current?.focus() })
-    const editInComposer = (text: string) => {
+    const replaceDraft = useStableCallback((text: string) => {
+        composer.current?.dropCorrection(text)
         setDraft(text)
+    })
+    const editInComposer = (text: string) => {
+        replaceDraft(text)
         composer.current?.focus()
     }
-    const { actions: messageActions, ...press } = useMessagePress({ chat, caller, endpoints, agentId: coworker.id, coworkerName: coworker.name, onEdit: editInComposer, replyTo, onOpenThread: openThread, foreman: isForeman, memberId: me?.user.id ?? null })
+    const restoreDraft = () => replaceDraft(keptDraft?.read() ?? '')
+    // The composer holds one message to rewrite at a time: opening one, sent or waiting, lets go of the other.
+    const editSent = (text: string) => {
+        queue.cancelEdit()
+        editInComposer(text)
+    }
+    const { actions: messageActions, ...press } = useMessagePress({ chat, caller, endpoints, agentId: coworker.id, coworkerName: coworker.name, onEdit: editSent, replyTo, onOpenThread: openThread, foreman: isForeman, memberId: me?.user.id ?? null })
     const cancelEdit = () => {
         messageActions.cancelEdit()
-        setDraft(keptDraft?.read() ?? '')
+        restoreDraft()
     }
-    useKeepDraft(keptDraft, draft, messageActions.editingId !== null)
+    const editQueued = (text: string) => {
+        messageActions.cancelEdit()
+        editInComposer(text)
+    }
+    const queuedEdit = useQueuedEdit({ queue, busy: chat.busy, openInComposer: editQueued, restoreDraft, release: releaseQueued })
+    const editing = queuedEdit.editingId ? { detail: queuedEdit.files.join(', '), onCancel: queuedEdit.cancel } : messageActions.editingId ? { detail: tActions('editHint'), onCancel: cancelEdit } : null
+    useKeepDraft(keptDraft, draft, editing !== null)
     // A coworker's reply asked again replaces it in the engine; the Chief of Staff's route only appends.
     const regenerate = useStableCallback(() => {
         const lastReply = chat.messages.findLast(message => message.role === 'assistant')
@@ -535,9 +554,9 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
                             onHeight={setFooterHeight} coworkerName={coworker.name} composerReplaced={composerReplaced} alert={alert} onAcknowledgeAlert={acknowledge} onRunHeldMessage={runHeld}
                             skillProposals={skillProposals} routineOffer={routineOffer} aboveComposer={aboveComposer} machineNotice={machine.notice} replies={draft || queued ? [] : replies} onPickReply={pickReply}
                             side={side} queue={queue} busy={chat.busy} stopping={stopping} onSendQueuedNow={sendQueuedNow}
-                            editing={!!messageActions.editingId} onCancelEdit={cancelEdit}
+                            queuedEdit={queuedEdit} editing={editing}
                             sessionId={chat.sessionId} mentionsShown={focused && chat.history === 'ready'}
-                            composer={<Composer ref={composer} value={draft} onChangeText={setDraft} attachments={attachments} onAttachmentsChange={setAttachments} skills={skills} mentionAgents={mentionAgents} mentionComputers={mentionComputers} mentionPeople={mentionPeople} triggers={isForeman ? FOREMAN_MENTION_TRIGGERS : undefined} onSend={() => submit(draft)} onStop={stopRun} running={chat.busy} sending={uploading} placeholder={placeholder} model={model} onOpenModel={openModel} modelOf={{ agentId: coworker.id, name: coworker.name }} context={contextFigures && <ContextRing figures={contextFigures} />} canAttach={canAttach && !answersBlock} voice={voice} autoFocus={!initialSessionId} side={messageActions.editingId ? undefined : side} sendDisabled={machine.sendBlocked || awaitedApprover !== null} header={quote && !messageActions.editingId ? <QuoteBanner quote={quote} onShowSource={() => showQuoteSource(quote)} onRemove={() => setQuote(null)} /> : undefined} />}
+                            composer={<Composer ref={composer} value={draft} onChangeText={setDraft} attachments={attachments} onAttachmentsChange={setAttachments} skills={skills} mentionAgents={mentionAgents} mentionComputers={mentionComputers} mentionPeople={mentionPeople} triggers={isForeman ? FOREMAN_MENTION_TRIGGERS : undefined} onSend={() => submit(draft)} onStop={stopRun} running={chat.busy} sending={uploading} placeholder={placeholder} model={model} onOpenModel={openModel} modelOf={{ agentId: coworker.id, name: coworker.name }} context={contextFigures && <ContextRing figures={contextFigures} />} canAttach={canAttach && !answersBlock} voice={voice} autoFocus={!initialSessionId} side={editing ? undefined : side} sendDisabled={machine.sendBlocked || awaitedApprover !== null} header={quote && !editing ? <QuoteBanner quote={quote} onShowSource={() => showQuoteSource(quote)} onRemove={() => setQuote(null)} /> : undefined} />}
                         />
                     </View>
                     {press.overlay}

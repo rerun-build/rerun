@@ -319,6 +319,8 @@
     "queued": {
         "attachmentsOnly": "Solo adjuntos",
         "badge": "En cola",
+        "edit": "Editar el mensaje en cola",
+        "held": "Espera a que termines de editar",
         "remove": "Quitar el mensaje en cola",
         "sendNow": "Enviar ahora",
         "sendNowStops": "Enviar ahora, detiene la ejecución en curso",

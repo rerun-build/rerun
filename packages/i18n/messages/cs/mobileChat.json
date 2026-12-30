@@ -319,6 +319,8 @@
     "queued": {
         "attachmentsOnly": "Jen přílohy",
         "badge": "Ve frontě",
+        "edit": "Upravit zprávu ve frontě",
+        "held": "Čeká na tvou úpravu",
         "remove": "Odebrat zprávu z fronty",
         "sendNow": "Odeslat hned",
         "sendNowStops": "Odeslat hned, zastaví aktuální běh",

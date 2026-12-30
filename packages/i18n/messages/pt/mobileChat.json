@@ -319,6 +319,8 @@
     "queued": {
         "attachmentsOnly": "Só anexos",
         "badge": "Na fila",
+        "edit": "Editar a mensagem da fila",
+        "held": "Esperando sua edição",
         "remove": "Remover mensagem da fila",
         "sendNow": "Enviar agora",
         "sendNowStops": "Enviar agora, interrompe a execução atual",

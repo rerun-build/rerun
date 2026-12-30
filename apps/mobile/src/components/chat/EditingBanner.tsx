@@ -7,8 +7,8 @@ import { Icon } from '@/components/ui/Icon'
 import { useTheme } from '@/theme/theme'
 import { radius, spacing } from '@/theme/tokens'
 
-// Above the composer while it holds a message being edited: sending replaces that message.
-export function EditingBanner({ onCancel }: { onCancel: () => void }) {
+// Above the composer while it holds a message being edited, sent or still waiting: sending replaces that message.
+export function EditingBanner({ detail, onCancel }: { detail?: string; onCancel: () => void }) {
     const t = useTranslations('mobileChat.messageActions')
     const theme = useTheme()
     return (
@@ -18,9 +18,11 @@ export function EditingBanner({ onCancel }: { onCancel: () => void }) {
                     <AppText variant="footnote" medium>
                         {t('editing')}
                     </AppText>
-                    <AppText variant="caption" tone="muted" numberOfLines={2}>
-                        {t('editHint')}
-                    </AppText>
+                    {detail ? (
+                        <AppText variant="caption" tone="muted" numberOfLines={2}>
+                            {detail}
+                        </AppText>
+                    ) : null}
                 </View>
                 <Pressable onPress={onCancel} accessibilityRole="button" accessibilityLabel={t('cancelEdit')} hitSlop={4} style={({ pressed }) => ({ width: 44, height: 44, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.5 : 1 })}>
                     <Icon name="x" size={14} bold color={theme.mutedForeground} />

@@ -319,6 +319,8 @@
     "queued": {
         "attachmentsOnly": "添付ファイルのみ",
         "badge": "送信待ち",
+        "edit": "送信待ちのメッセージを編集",
+        "held": "編集が終わるまで待機中",
         "remove": "送信待ちのメッセージを削除",
         "sendNow": "今すぐ送信",
         "sendNowStops": "今すぐ送信（現在の実行を停止）",

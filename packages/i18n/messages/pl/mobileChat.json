@@ -319,6 +319,8 @@
     "queued": {
         "attachmentsOnly": "Tylko załączniki",
         "badge": "W kolejce",
+        "edit": "Edytuj wiadomość z kolejki",
+        "held": "Czeka na twoją edycję",
         "remove": "Usuń wiadomość z kolejki",
         "sendNow": "Wyślij teraz",
         "sendNowStops": "Wyślij teraz, przerywa bieżące uruchomienie",

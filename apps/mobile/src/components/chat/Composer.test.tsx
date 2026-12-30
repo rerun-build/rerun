@@ -1,10 +1,10 @@
 import { MAX_RECORDING_MS } from '@rerun/contracts'
-import { act, fireEvent, render as renderBare, screen } from '@testing-library/react-native'
-import type { ComponentProps, ReactElement } from 'react'
+import { act, cleanup, fireEvent, render as renderBare, screen } from '@testing-library/react-native'
+import { createRef, type ComponentProps, type ReactElement } from 'react'
 import { Platform, StyleSheet } from 'react-native'
 
 import { AttachPanelProvider } from './attach/AttachPanelProvider'
-import { Composer } from './Composer'
+import { Composer, type ComposerHandle } from './Composer'
 
 type Listener = () => void
 type FakeComposerModule = { listeners: Set<Listener>; addListener: (name: string, listener: Listener) => { remove: () => void } }
@@ -143,6 +143,7 @@ describeOnIos('the correction iOS applies after a send', () => {
         ['I think alot', 'I think a lot'],
         ['see you omw', 'see you On my way!'],
         ['teh', 'the'],
+        ['Sorrel india changed', 'Sorrel India changed'],
     ])('keeps the field empty when "%s" comes back as "%s"', async (sent, corrected) => {
         const { onSend, onChangeText } = await sendThenType(sent, corrected)
         expect(onSend).toHaveBeenCalledTimes(1)
@@ -170,6 +171,33 @@ describeOnIos('the correction iOS applies after a send', () => {
     it('keeps the same text typed again once the moment has passed', async () => {
         const { onChangeText } = await sendThenType('I think teh', 'I think the', { afterMs: 1500 })
         expect(onChangeText).toHaveBeenCalledWith('I think the')
+    })
+
+    // The app puts another text in the field: the draft held while a message was rewritten, or that message (RER-1947).
+    const replaceThenType = async (left: string, next: string, written: string, { drawn }: { drawn: boolean }) => {
+        const onChangeText = jest.fn()
+        const handle = createRef<ComposerHandle>()
+        const composer = (value: string) => <Composer ref={handle} value={value} onChangeText={onChangeText} onSend={() => {}} onStop={() => {}} running={false} placeholder="Message Pulse" />
+        jest.spyOn(Date, 'now').mockReturnValue(1_000_000)
+        const { rerender } = await render(composer(left))
+        await act(async () => handle.current?.dropCorrection(next))
+        if (drawn) await rerender(composer(next))
+        await fireEvent.changeText(screen.getByTestId('composer-input'), written)
+        return onChangeText
+    }
+
+    it.each([
+        ['Sorrel india changed', 'my draft kilo', 'Sorrel India changed'],
+        ['teh', 'my draft', 'the'],
+        ['Sorrel india changed', '', 'Sorrel India changed'],
+    ])('keeps the text put in place of "%s" (%s) when it comes back as "%s"', async (left, next, corrected) => {
+        expect(await replaceThenType(left, next, corrected, { drawn: false })).not.toHaveBeenCalled()
+        await cleanup()
+        expect(await replaceThenType(left, next, corrected, { drawn: next !== '' })).not.toHaveBeenCalled()
+    })
+
+    it.each(['my draft kilos', 'my draft kil'])('keeps what the person types at once over the text put in place: "%s"', async typed => {
+        expect(await replaceThenType('Sorrel india changed', 'my draft kilo', typed, { drawn: true })).toHaveBeenCalledWith(typed)
     })
 
     it.each(['button', 'return'] as const)('keeps the first letter typed right after a one-word message sent with the %s', async via => {

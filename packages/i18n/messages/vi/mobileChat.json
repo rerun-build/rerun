@@ -319,6 +319,8 @@
     "queued": {
         "attachmentsOnly": "Chỉ có đính kèm",
         "badge": "Đang xếp hàng",
+        "edit": "Sửa tin nhắn đang chờ",
+        "held": "Đang chờ bạn sửa xong",
         "remove": "Xóa tin nhắn đang xếp hàng",
         "sendNow": "Gửi ngay",
         "sendNowStops": "Gửi ngay, dừng lượt chạy hiện tại",

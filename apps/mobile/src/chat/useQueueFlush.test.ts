@@ -7,11 +7,11 @@ import { useQueuedMessage } from './useQueuedMessage'
 
 const waiting: QueuedMessage = { id: 'q1', text: 'Queued hello', createdAt: 0, behindRunId: 'run-1' }
 
-type Setup = { queue?: QueuedMessage[]; restoredIds?: string[]; busy?: boolean; activeRunId?: string | null; status?: SessionStatus | null; draft?: string; stopped?: boolean }
+type Setup = { queue?: QueuedMessage[]; restoredIds?: string[]; busy?: boolean; activeRunId?: string | null; status?: SessionStatus | null; draft?: string; stopped?: boolean; editingId?: string | null }
 
-async function flushWith({ queue = [waiting], restoredIds = [], busy = false, activeRunId = null, status = 'idle', draft = '', stopped = true }: Setup = {}) {
-    const queued = { queue, restoredIds, leavingId: null, enqueue: jest.fn(), remove: jest.fn(), leave: jest.fn(), accepted: jest.fn(), stayed: jest.fn(), promote: jest.fn(), move: jest.fn(), rebind: jest.fn(), clear: jest.fn() }
-    const chat = { fresh: true, busy, status: busy ? ('streaming' as const) : ('ready' as const), error: undefined, activeRunId: () => activeRunId, send: jest.fn(async () => {}) }
+async function flushWith({ queue = [waiting], restoredIds = [], busy = false, activeRunId = null, status = 'idle', draft = '', stopped = true, editingId = null }: Setup = {}) {
+    const queued = { queue, restoredIds, leavingId: null, editingId, startEdit: jest.fn(), cancelEdit: jest.fn(), saveEdit: jest.fn(), enqueue: jest.fn(), remove: jest.fn(), leave: jest.fn(), accepted: jest.fn(), stayed: jest.fn(), promote: jest.fn(), move: jest.fn(), rebind: jest.fn(), clear: jest.fn() }
+    const chat = { fresh: true, busy, status: busy ? ('streaming' as const) : ('ready' as const), error: undefined, activeRunId: () => activeRunId, send: jest.fn(async () => {}), clearError: jest.fn() }
     const setDraft = jest.fn()
     const onFlush = jest.fn()
     const stopRun = jest.fn(async () => stopped)
@@ -34,6 +34,17 @@ describe('useQueueFlush', () => {
     it('holds what waits while a run holds the conversation', async () => {
         const { chat } = await flushWith({ busy: true, status: 'working' })
         expect(chat.send).not.toHaveBeenCalled()
+    })
+
+    it('holds the message being rewritten and what waits behind it', async () => {
+        const { chat } = await flushWith({ editingId: 'q1', queue: [waiting, { ...waiting, id: 'q2' }] })
+        expect(chat.send).not.toHaveBeenCalled()
+    })
+
+    it('leaves a queue found at opening in line while one of its messages is rewritten', async () => {
+        const { queued, setDraft } = await flushWith({ restoredIds: ['q1'], editingId: 'q1' })
+        expect(setDraft).not.toHaveBeenCalled()
+        expect(queued.clear).not.toHaveBeenCalled()
     })
 
     it('gives a queue found at opening back as one draft once its run is over', async () => {
@@ -86,7 +97,13 @@ jest.mock('expo-file-system', () => ({
         textSync() {
             return mockFiles.get(this.name) ?? ''
         }
-        write(text: string) {
+        // As on a phone: `write` empties the file at once and fills it later, only `writeSync` is done on return.
+        async write(text: string) {
+            mockFiles.set(this.name, '')
+            await new Promise(resolve => setTimeout(resolve, 0))
+            mockFiles.set(this.name, text)
+        }
+        writeSync(text: string) {
             mockFiles.set(this.name, text)
         }
         delete() {
@@ -131,7 +148,11 @@ function useLongRun() {
         // letGo(): the app left the screen and dropped the request, with no error. The hub stops retrying a
         // queued send once its client is gone, so nothing was delivered and the message leaves again.
         appLeft: () => setChatStatus('ready'),
-        runStarted: () => queue.accepted(),
+        // The pane's own order: the message sent goes, then what is left waits behind its run.
+        runStarted: () => {
+            queue.accepted()
+            queue.rebind('run-76')
+        },
     }
 }
 
@@ -172,6 +193,27 @@ describe('useQueueFlush behind a long run (RER-1768)', () => {
         expect(texts(result.current.queue.queue)).toEqual(['Second'])
         expect(result.current.queue.leavingId).toBeNull()
         expect(result.current.sends.current).toEqual(['First'])
+    })
+
+    // RER-1947: the file was written behind the app's back, so the next read brought back the message just
+    // sent, or nothing at all.
+    it('sends each message once when the first one, rewritten after the run ended, starts a run', async () => {
+        const { result } = await renderHook(useLongRun)
+        await act(async () => result.current.queue.enqueue('First', 'run-75'))
+        await act(async () => result.current.queue.enqueue('Second', 'run-75'))
+        const [first] = result.current.queue.queue
+        await act(async () => result.current.queue.startEdit(first.id))
+        await act(async () => result.current.streamClosed())
+        expect(result.current.sends.current).toEqual([])
+        await act(async () => result.current.queue.saveEdit(first.id, 'First, rewritten'))
+        await act(async () => result.current.runStarted())
+        expect(texts(result.current.queue.queue)).toEqual(['Second'])
+        expect(texts(JSON.parse(mockFiles.get('agent-1-s1.json') ?? '[]'))).toEqual(['Second'])
+        await act(async () => result.current.streamClosed())
+        await act(async () => result.current.runStarted())
+        await act(async () => result.current.streamClosed())
+        expect(result.current.sends.current).toEqual(['First, rewritten', 'Second'])
+        expect(result.current.queue.queue).toEqual([])
     })
 
     it('keeps the message on its way when what waits is cleared, back first in line if its send is refused', async () => {
