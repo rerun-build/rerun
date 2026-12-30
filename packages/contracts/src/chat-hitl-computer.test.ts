@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
 
 import { LINEAR_BUDGET_MS, elapsedMs } from '../test/time-budget'
-import { pendingFeatureRequest, serializeSpendDecision } from './chat-hitl.js'
+import { pendingFeatureRequest } from './chat-hitl-feature.js'
+import { serializeSpendDecision } from './chat-hitl-spend.js'
 import { joinLines, parseComputerAccessDecision, serializeComputerAccessDecision } from './chat-hitl-computer.js'
 
 describe('joinLines', () => {

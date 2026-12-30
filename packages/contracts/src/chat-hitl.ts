@@ -1,8 +1,6 @@
 // The shape of every human-in-the-loop tool call the engine can pause on, read back from the raw
 // tool input. Lives here because the web chat and the iOS one both parse it, and because the
 // strings sent back are a protocol the agent reads: two wordings would be two protocols.
-import { z } from 'zod'
-
 import { appendAttachmentsRef, attachmentDisplayName, buildAttachmentsRef, parseAttachments } from './chat-attachments.js'
 import { stripBridgePrefix, toolNameOf } from './chat-tool-name.js'
 import type { TakeoverResult } from './desktop.js'
@@ -10,7 +8,9 @@ import { readSpendQuote } from './paid-data.js'
 import { pendingSecretVault } from './chat-hitl-vault.js'
 import { coerceJsonArray } from './json-input.js'
 import { parseHealthShared, type HealthDataShared } from './chat-hitl-health.js'
-import { joinLines, parseComputerAccessDecision, parseComputerLinked, pendingComputerAccess, type ComputerAccessDecision, type ComputerLinked } from './chat-hitl-computer.js'
+import { parseFeatureRequestSent, type SentFeatureRequest } from './chat-hitl-feature.js'
+import { parseSpendDecision, type SpendDecision } from './chat-hitl-spend.js'
+import { parseComputerAccessDecision, parseComputerLinked, pendingComputerAccess, type ComputerAccessDecision, type ComputerLinked } from './chat-hitl-computer.js'
 
 export type QuestionOption = { label: string; description?: string }
 
@@ -40,41 +40,14 @@ export type TakeoverRequest = { url: string; reason: string }
 
 export type McpSignInRequest = { name: string; reason?: string }
 
-// A spend request is the coworker asking to spend Rerun credit on paid data, priced by the hub.
-export type SpendRequest = { purpose: string; soFar?: string }
-
-export type SpendDecision = { purpose: string; decision: 'approved' | 'declined'; always?: boolean }
-
-// Something Rerun cannot do yet, or a bug of Rerun itself, drafted by the coworker for the Rerun
-// team. Nothing leaves before the person sends it, after editing it if they want.
-export type FeatureRequestKind = 'feature' | 'bug' | 'improvement'
-
-export const FEATURE_REQUEST_KINDS = ['feature', 'bug', 'improvement'] as const satisfies readonly FeatureRequestKind[]
-
-// What the hub accepts once the person has edited the draft: the card's fields stop there too.
-export const FEATURE_REQUEST_LIMITS = { title: 200, description: 5_000, workaround: 1_000 } as const
-
-// What a card sends, from the web or the app. The conversation it came from is named apart: `scope`
-// says whether it is a coworker's session or one of the Chief of Staff's.
-export const featureRequestSendSchema = z.object({
-    scope: z.enum(['agent', 'foreman']).default('agent'),
-    toolCallId: z.string().min(1).max(200),
-    kind: z.enum(FEATURE_REQUEST_KINDS),
-    title: z.string().trim().min(1).max(FEATURE_REQUEST_LIMITS.title),
-    description: z.string().trim().max(FEATURE_REQUEST_LIMITS.description),
-    workaround: z.string().trim().max(FEATURE_REQUEST_LIMITS.workaround).optional(),
-})
-
-// `workaround`: what the person can already do today, when there is a way around the gap.
-export type FeatureRequestDraft = { kind: FeatureRequestKind; title: string; description: string; workaround?: string }
-
 export type HitlKind = 'question' | 'approval' | 'secret' | 'service' | 'mcp' | 'takeover' | 'spend' | 'computer' | 'computerLink' | 'feature' | 'health'
 
+// The engine names the cards in this order in its prompt: moving a line changes the prompt, so its cache.
 export const HITL_TOOL_NAMES = {
     ask_user: 'question',
     request_approval: 'approval',
-    request_secret: 'secret',
     suggest_service: 'service',
+    request_secret: 'secret',
     request_mcp_sign_in: 'mcp',
     request_takeover: 'takeover',
     request_spend: 'spend',
@@ -84,8 +57,10 @@ export const HITL_TOOL_NAMES = {
     request_health_data: 'health',
 } as const satisfies Record<string, HitlKind>
 
+export type HitlToolName = keyof typeof HITL_TOOL_NAMES
+
 export function hitlKindOf(toolName: string): HitlKind | null {
-    return HITL_TOOL_NAMES[stripBridgePrefix(toolName) as keyof typeof HITL_TOOL_NAMES] ?? null
+    return HITL_TOOL_NAMES[stripBridgePrefix(toolName) as HitlToolName] ?? null
 }
 
 // What the run is resumed with when the user closes a block instead of answering it. The agent
@@ -503,66 +478,6 @@ export function parseApprovalDecisions(text: string): Omit<ApprovalDecision, 'de
     const blocks = match[1].split(APPROVAL_BLOCK_START).map(block => APPROVAL_BLOCK.exec(block))
     if (!blocks.every(block => block !== null)) return null
     return (blocks as RegExpExecArray[]).map(([, status, action, note]): Omit<ApprovalDecision, 'detail'> => (note === undefined ? { action, decision: status === 'APPROVED' ? 'approved' : 'declined' } : { action, decision: 'declined', note }))
-}
-
-export function pendingSpend(input: Record<string, unknown>): SpendRequest {
-    const purpose = typeof input.purpose === 'string' && input.purpose.trim() ? input.purpose : 'Use paid data'
-    return typeof input.soFar === 'string' && input.soFar.trim() ? { purpose, soFar: input.soFar } : { purpose }
-}
-
-const isFeatureRequestKind = (value: unknown): value is FeatureRequestKind => FEATURE_REQUEST_KINDS.includes(value as FeatureRequestKind)
-
-const oneLine = (value: string): string => joinLines(value).trim()
-
-export function pendingFeatureRequest(input: Record<string, unknown>): FeatureRequestDraft {
-    const workaround = typeof input.workaround === 'string' ? input.workaround.trim() : ''
-    return {
-        kind: isFeatureRequestKind(input.kind) ? input.kind : 'feature',
-        title: typeof input.title === 'string' ? oneLine(input.title) : '',
-        description: typeof input.description === 'string' ? input.description.trim() : '',
-        ...(workaround ? { workaround } : {}),
-    }
-}
-
-export type SentFeatureRequest = Pick<FeatureRequestDraft, 'kind' | 'title' | 'description'>
-
-const FEATURE_REQUEST_SENT_NEXT = 'The Rerun team has it now. Say so in one line, offer what can be done meanwhile if anything, and do not offer this request again in this conversation.'
-
-// The text as it left, edited or not, so the coworker knows what the team received.
-export function serializeFeatureRequestSent({ kind, title, description }: SentFeatureRequest): string {
-    const body = description.trim()
-    return `Sent to the Rerun team (${kind}): **${oneLine(title)}**${body ? `\n\n${body}` : ''}\n\n${FEATURE_REQUEST_SENT_NEXT}`
-}
-
-const FEATURE_REQUEST_RESULT = /^Sent to the Rerun team \((feature|bug|improvement)\): \*\*([^\n]+)\*\*(?:\n\n([\s\S]*?))?\n\nThe Rerun team has it now\./
-
-export function parseFeatureRequestSent(text: string): SentFeatureRequest | null {
-    const match = FEATURE_REQUEST_RESULT.exec(text.trim())
-    if (!match) return null
-    const [, kind, title, description] = match
-    return { kind: kind as FeatureRequestKind, title, description: description ?? '' }
-}
-
-const SPEND_ALWAYS_LINE = 'Always allowed: paid data tools no longer ask for this coworker.'
-const SPEND_APPROVED_NEXT = 'Go on with the paid calls you planned, and stay close to the estimate.'
-const SPEND_DECLINED_NEXT = 'Do not call any paid data tool for this. Go on with the free tools if they can do part of it, or ask me what to change.'
-
-export function serializeSpendDecision({ purpose, decision, always }: SpendDecision): string {
-    const head = `Spend decision: **${decision === 'approved' ? 'APPROVED' : 'DECLINED'}** — ${joinLines(purpose)}`
-    if (decision === 'declined') return `${head}\n\n${SPEND_DECLINED_NEXT}`
-    return `${head}${always ? `\n${SPEND_ALWAYS_LINE}` : ''}\n\n${SPEND_APPROVED_NEXT}`
-}
-
-// A decline written between 14 and 22 October 2026 could carry a reason, up to the blank line before
-// the closing instruction: still read as a decline, the reason left out.
-const SPEND_RESULT = /^Spend decision: \*\*(APPROVED|DECLINED)\*\* — ([^\n]*)(?:\nReason: [\s\S]*?)?(\nAlways allowed: paid data tools no longer ask for this coworker\.)?\n\n(?:Go on with the paid calls|Do not call any paid data tool)/
-
-export function parseSpendDecision(text: string): SpendDecision | null {
-    const match = SPEND_RESULT.exec(text.trim())
-    if (!match) return null
-    const [, status, purpose, always] = match
-    if (status === 'DECLINED') return { purpose, decision: 'declined' }
-    return always ? { purpose, decision: 'approved', always: true } : { purpose, decision: 'approved' }
 }
 
 const ANSWERS_HEADER = 'Here are my answers:\n\n'

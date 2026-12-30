@@ -1,7 +1,7 @@
 import { z } from 'zod'
 
 import { addonsAnswerSchema, addonsQuerySchema, setAddonCoworkerSchema, setAddonEventsSchema } from './addons.js'
-import { featureRequestSendSchema } from './chat-hitl.js'
+import { featureRequestSendSchema } from './chat-hitl-feature.js'
 import { hubForemanSideQuestionRequestSchema, hubSideQuestionRequestSchema, sideQuestionErrorSchema, sideQuestionReplySchema } from './chat-side-question.js'
 import { antigravitySignInFinishInputSchema, antigravitySignInStartSchema } from './antigravity.js'
 import { microsoftSignInPollInputSchema, microsoftSignInStartInputSchema, microsoftSignInStartSchema, microsoftSignInStatusSchema } from './microsoft.js'

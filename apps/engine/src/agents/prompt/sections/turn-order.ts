@@ -1,4 +1,6 @@
-import { HITL_TOOL_NAMES, type HitlToolName } from '../../../tools/builtin/hitl.js'
+import type { HitlToolName } from '@rerun/contracts'
+
+import { HITL_TOOL_NAMES } from '../../../tools/builtin/hitl.js'
 import type { TurnOrder } from '../../turn-order.js'
 import type { LoadedAgent } from '../../types.js'
 import type { PromptSection } from '../context.js'

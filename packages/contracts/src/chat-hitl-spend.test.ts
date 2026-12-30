@@ -1,8 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { chatErrorTitle, friendlyError, withoutCreditWords, type ChatErrorCopy } from './chat-error-copy.js'
-import { withoutSpending } from './chat-hitl-spend.js'
-import { serializeSpendDecision } from './chat-hitl.js'
+import { serializeSpendDecision, withoutSpending } from './chat-hitl-spend.js'
 
 describe('a workspace without credits', () => {
     const said = (role: string, text: string) => ({ role, parts: [{ type: 'text', text }] })

@@ -1,4 +1,4 @@
-import { isRecord, isUuid } from '@rerun/contracts'
+import { HITL_TOOL_NAMES as HITL_KIND_OF_TOOL, isRecord, isUuid, type HitlToolName } from '@rerun/contracts'
 import { tool, type ModelMessage, type ToolSet } from 'ai'
 import { z } from 'zod'
 import { productText } from '../../brand/brand.js'
@@ -11,8 +11,7 @@ import { vaultServerNote } from '../../vault/runtime.js'
 import { catalogAppSignInNote } from '../mcp-index.js'
 import { publicHttpUrl } from '../url.js'
 
-export const HITL_TOOL_NAMES = ['ask_user', 'request_approval', 'suggest_service', 'request_secret', 'request_mcp_sign_in', 'request_takeover', 'request_spend', 'request_computer_access', 'request_computer_link', 'request_feature', 'request_health_data'] as const
-export type HitlToolName = (typeof HITL_TOOL_NAMES)[number]
+export const HITL_TOOL_NAMES = Object.keys(HITL_KIND_OF_TOOL) as HitlToolName[]
 export const HITL_TOOL_SET = new Set<string>(HITL_TOOL_NAMES)
 
 // Both CLI providers surface Rerun's builtin tools through the bridged `rerun` MCP server, which

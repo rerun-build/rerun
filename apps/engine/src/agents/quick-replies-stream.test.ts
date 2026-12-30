@@ -165,6 +165,12 @@ describe('createQuickRepliesCapture', () => {
         ])
         expect(capture.read()?.replies).toEqual(['Find 100 more', 'Export them as CSV'])
     })
+
+    it('keeps a one-shot text that held only the block, emptied', async () => {
+        const capture = createQuickRepliesCapture()
+        const wrapped = await capture.middleware.wrapGenerate!({ doGenerate: async () => ({ content: [{ type: 'text', text: BLOCK }] }) } as never)
+        expect(wrapped.content).toEqual([{ type: 'text', text: '' }])
+    })
 })
 
 describe('quickRepliesCall', () => {

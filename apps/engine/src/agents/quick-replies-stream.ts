@@ -1,6 +1,7 @@
 import type { LanguageModelMiddleware, ModelMessage } from 'ai'
 import { QUICK_REPLIES_MAX, QUICK_REPLIES_TOOL, QUICK_REPLY_MAX_LENGTH, parseQuickReplies, stripBridgePrefix, type AgentConfig } from '@rerun/contracts'
 import { newId } from '../lib/ids.js'
+import { textSplitterMiddleware } from './text-splitter-middleware.js'
 
 const QUICK_REPLIES_OPEN = '<quick_replies>'
 const QUICK_REPLIES_CLOSE = '</quick_replies>'
@@ -125,49 +126,10 @@ export class QuickRepliesSplitter {
     }
 }
 
-type StreamPart = { type: string; id?: string; delta?: string; text?: string }
-
 export function createQuickRepliesCapture(): QuickRepliesCaptureHandle {
     const toolCallId = newId()
     let replies: string[] | undefined
-    const splitter = () => new QuickRepliesSplitter(found => (replies = found))
-
-    const middleware: LanguageModelMiddleware = {
-        specificationVersion: 'v3',
-        async wrapStream({ doStream }) {
-            const result = await doStream()
-            const split = splitter()
-            return {
-                ...result,
-                stream: result.stream.pipeThrough(
-                    new TransformStream<StreamPart, StreamPart>({
-                        transform(part, controller) {
-                            if (part.type === 'text-delta' && typeof part.id === 'string' && typeof part.delta === 'string') {
-                                for (const delta of split.delta(part.id, part.delta)) controller.enqueue({ ...part, delta })
-                                return
-                            }
-                            if (part.type === 'text-end' && typeof part.id === 'string') {
-                                for (const delta of split.end(part.id)) controller.enqueue({ type: 'text-delta', id: part.id, delta })
-                            }
-                            controller.enqueue(part)
-                        },
-                    }) as TransformStream,
-                ),
-            }
-        },
-        async wrapGenerate({ doGenerate }) {
-            const result = await doGenerate()
-            const split = splitter()
-            const content = result.content.map((part, index) => {
-                if (part.type !== 'text') return part
-                const id = String(index)
-                const text = [...split.delta(id, part.text), ...split.end(id)].join('')
-                return text === part.text ? part : { ...part, text }
-            })
-            return { ...result, content }
-        },
-    }
-
+    const middleware = textSplitterMiddleware(() => new QuickRepliesSplitter(found => (replies = found)), { dropEmptied: false })
     return { middleware, read: () => (replies ? { toolCallId, replies } : undefined) }
 }
 

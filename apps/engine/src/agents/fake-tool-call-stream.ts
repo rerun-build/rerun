@@ -1,5 +1,6 @@
 import type { LanguageModelMiddleware } from 'ai'
 import { logger } from '../lib/logger.js'
+import { textSplitterMiddleware } from './text-splitter-middleware.js'
 
 // A model sometimes types a tool call as text in the legacy XML format instead of making it, then
 // goes on to write its result, the user's answers included. Nothing reached the user, and the
@@ -77,45 +78,6 @@ export class FakeToolCallSplitter {
     }
 }
 
-type StreamPart = { type: string; id?: string; delta?: string; text?: string }
-
 export function createFakeToolCallGuard(agentId: string): LanguageModelMiddleware {
-    const splitter = () => new FakeToolCallSplitter(() => logger.warn({ agentId }, 'fake tool call cut from model text'))
-
-    return {
-        specificationVersion: 'v3',
-        async wrapStream({ doStream }) {
-            const result = await doStream()
-            const split = splitter()
-            return {
-                ...result,
-                stream: result.stream.pipeThrough(
-                    new TransformStream<StreamPart, StreamPart>({
-                        transform(part, controller) {
-                            if (part.type === 'text-delta' && typeof part.id === 'string' && typeof part.delta === 'string') {
-                                for (const delta of split.delta(part.id, part.delta)) controller.enqueue({ ...part, delta })
-                                return
-                            }
-                            if (part.type === 'text-end' && typeof part.id === 'string') {
-                                for (const delta of split.end(part.id)) controller.enqueue({ type: 'text-delta', id: part.id, delta })
-                            }
-                            controller.enqueue(part)
-                        },
-                    }) as TransformStream,
-                ),
-            }
-        },
-        async wrapGenerate({ doGenerate }) {
-            const result = await doGenerate()
-            const split = splitter()
-            const content = result.content.flatMap((part, index): (typeof result.content)[number][] => {
-                if (part.type !== 'text') return [part]
-                const id = String(index)
-                const text = [...split.delta(id, part.text), ...split.end(id)].join('')
-                if (text === part.text) return [part]
-                return text ? [{ ...part, text }] : []
-            })
-            return { ...result, content }
-        },
-    }
+    return textSplitterMiddleware(() => new FakeToolCallSplitter(() => logger.warn({ agentId }, 'fake tool call cut from model text')), { dropEmptied: true })
 }

@@ -1,19 +1,17 @@
-import { findPendingHitl, HITL_TOOL_NAMES, type HitlKind } from '@rerun/contracts'
+import { findPendingHitl, HITL_TOOL_NAMES, type HitlKind, type HitlToolName } from '@rerun/contracts'
 import type { ChatStatus, UIMessage } from 'ai'
 
 // The requests the engine foreman can stop on: every one a coworker can, each answered by a user
 // message rather than a tool result.
-export type EngineHitlToolName = keyof typeof HITL_TOOL_NAMES
-
 const ENGINE_HITL_TOOLS = new Set<string>(Object.keys(HITL_TOOL_NAMES))
 
-const TOOL_NAME_OF_KIND = Object.fromEntries(Object.entries(HITL_TOOL_NAMES).map(([toolName, kind]) => [kind, toolName])) as Record<HitlKind, EngineHitlToolName>
+const TOOL_NAME_OF_KIND = Object.fromEntries(Object.entries(HITL_TOOL_NAMES).map(([toolName, kind]) => [kind, toolName])) as Record<HitlKind, HitlToolName>
 
 /** `output` is what the engine added to the card it delivered (the computer card reads its rule from it). */
-export type PendingWidget = { toolName: EngineHitlToolName; toolCallId: string; input: unknown; output?: unknown }
+export type PendingWidget = { toolName: HitlToolName; toolCallId: string; input: unknown; output?: unknown }
 
 // An engine question is drawn after the last message, the way an agent's chat draws its own.
-export function isEngineHitl(toolName: string): toolName is EngineHitlToolName {
+export function isEngineHitl(toolName: string): toolName is HitlToolName {
     return ENGINE_HITL_TOOLS.has(toolName)
 }
 
