@@ -14,7 +14,7 @@ type SendNowKeyOptions = {
 /**
  * ⌘↵ (Ctrl+↵ elsewhere) during a run sends now, as the arrow of the queued strip does: what is written
  * goes first in line and the run stops for it, and with nothing written the first message in line
- * leaves. Enter alone still queues. Outside a run, ⌘↵ stays Enter. Where Enter starts a new line, ⌘↵ is
+ * leaves, unless it is being rewritten. Enter alone still queues. Outside a run, ⌘↵ stays Enter. Where Enter starts a new line, ⌘↵ is
  * the one key that sends, so it queues like Enter would, and sending now is left to the queued strip.
  */
 export function useSendNowKey({ busy, queue, sideMode }: SendNowKeyOptions) {
@@ -33,7 +33,7 @@ export function useSendNowKey({ busy, queue, sideMode }: SendNowKeyOptions) {
         }
         event.preventDefault()
         const first = queue.items[0]
-        if (first && !queue.pending) queue.onSendNow(first.id)
+        if (first && first.id !== queue.editingId && !queue.pending) queue.onSendNow(first.id)
     }
 
     const take = useCallback(() => {

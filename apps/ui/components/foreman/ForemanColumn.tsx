@@ -134,7 +134,7 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
     // server, which swaps the one it opened on once its first read is back.
     const inThread = useForemanStore(selectForemanInThread)
     const composerUid = inThread ? `foreman:${sessionId}` : 'foreman'
-    const { queue: queuedItems, restoredIds: restoredQueuedIds, enqueue: enqueueMessage, remove: removeQueued, promote: promoteQueued, move: moveQueued, rebind: rebindQueue, clear: clearQueued, claimFlush } = useQueuedMessage(composerUid)
+    const { queue: queuedItems, restoredIds: restoredQueuedIds, enqueue: enqueueMessage, remove: removeQueued, promote: promoteQueued, move: moveQueued, rebind: rebindQueue, clear: clearQueued, claimFlush, isEditedElsewhere, editingId, editDraftRef, startEdit, saveEdit, cancelEdit } = useQueuedMessage(composerUid)
     const queued = queuedItems[0] ?? null
     // The queue waits behind each run a send of this tab starts while that run holds the thread, as in a
     // coworker's chat: what was queued before the run had an id, and what waited behind the one before.
@@ -303,16 +303,17 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
     // in a coworker's chat. Otherwise that run is over: it goes back to the composer as one draft rather
     // than surfacing days later. Judged once the thread is read, when the chat knows its run.
     useEffect(() => {
-        if (!open || !restoredQueue || restoredJudgedRef.current?.key === restoredKey || releasedRef.current === restoredKey || flushingRef.current || stopping || !restoreDone) return
-        if (activeRunId === null && busy) return
-        if (shouldKeepQueue(queuedItems, activeRunId)) {
+        if (!open || !restoredQueue || restoredJudgedRef.current?.key === restoredKey || releasedRef.current === restoredKey || flushingRef.current || stopping || editingId !== null || !restoreDone) return
+        const editedElsewhere = isEditedElsewhere()
+        if (activeRunId === null && busy && !editedElsewhere) return
+        if (editedElsewhere || shouldKeepQueue(queuedItems, activeRunId)) {
             restoredJudgedRef.current = { key: restoredKey, kept: true }
             return
         }
         if (!composerRef.current?.restore(mergeQueued(queuedItems))) return
         restoredJudgedRef.current = { key: restoredKey, kept: false }
         clearQueued()
-    }, [open, queuedItems, restoredQueue, restoredKey, busy, stopping, restoreDone, activeRunId, clearQueued])
+    }, [open, queuedItems, restoredQueue, restoredKey, busy, stopping, editingId, isEditedElsewhere, restoreDone, activeRunId, clearQueued])
 
     // The message first in line leaves once the turn is over, as in a coworker's chat. `stopping` holds
     // it until the stop has answered, whichever button asked for it, and a run a refused stop left going
@@ -323,6 +324,7 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
         flushingRef,
         queued,
         canFlush: shouldFlush({ queued, busy: busy || stopping || runLeftGoing, uploading, status, hasError: displayedError !== null }),
+        editingId,
         status,
         mayLeave: () => {
             if (!restoredQueue || releasedRef.current === restoredKey) return true
@@ -334,7 +336,7 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
         onSent: removeQueued,
     })
 
-    const queue = useForemanComposerQueue({ queue: queuedItems, enqueue: enqueueMessage, promote: promoteQueued, remove: removeQueued, move: moveQueued, clear: clearQueued, activeRunId, stopping, stop, restoredQueue, restoredKey, releasedRef })
+    const queue = useForemanComposerQueue({ queue: queuedItems, enqueue: enqueueMessage, promote: promoteQueued, remove: removeQueued, move: moveQueued, clear: clearQueued, editingId, editDraftRef, startEdit, saveEdit, cancelEdit, activeRunId, busy, stopping, stop, dismissError, restoredQueue, restoredKey, releasedRef })
 
     const { filesOnEngine, rawUrlFor, readFile, sharedFiles, answerAttachments } = useForemanFiles({ open, sessionId })
     const routineOfferSessionId = hasCard ? sessionId : null

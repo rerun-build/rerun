@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { nanoid } from 'nanoid'
-import { enqueueQueued, moveQueued, parseQueue, promoteQueued, rebindQueue, type QueuedMessage } from '@rerun/contracts'
+import { enqueueQueued, moveQueued, parseQueue, promoteQueued, rebindQueue, rewriteQueued, type QueuedMessage } from '@rerun/contracts'
+import { setLocalValue } from '@/lib/local-flag'
 
 function getStorageKey(uid: string) {
     return `composer-queued-${uid}`
@@ -13,6 +14,39 @@ function getStorageKey(uid: string) {
 // hub's ~26 s of retries on a queued send, during which the message stays stored (RER-1768).
 const TAB_ID = nanoid(8)
 const FLUSH_HOLD_MS = 30_000
+
+// The message a tab is rewriting, which no other tab may send. Said again while the edit lasts, for a tab
+// that died without letting go; a browser slows the timers of a hidden tab to one a minute.
+const EDIT_HOLD_MS = 90_000
+const EDIT_BEAT_MS = 20_000
+const EDIT_RETRY_MS = 5_000
+
+const editingKeyOf = (uid: string) => `${getStorageKey(uid)}:editing`
+
+function readEditing(uid: string): { tab?: string; id?: string; at?: number } | null {
+    try {
+        return JSON.parse(localStorage.getItem(editingKeyOf(uid)) ?? 'null')
+    } catch {
+        return null
+    }
+}
+
+function holdForEdit(uid: string, id: string) {
+    setLocalValue(editingKeyOf(uid), JSON.stringify({ tab: TAB_ID, id, at: Date.now() }))
+}
+
+function releaseEdit(uid: string) {
+    if (readEditing(uid)?.tab === TAB_ID) localStorage.removeItem(editingKeyOf(uid))
+}
+
+/** The waiting message another tab is rewriting, and how long, in ms, that tab still holds it. */
+function editElsewhere(uid: string): { first: boolean; heldFor: number } | null {
+    const held = readEditing(uid)
+    if (!held || held.tab === TAB_ID || typeof held.at !== 'number') return null
+    const place = read(uid).findIndex(item => item.id === held.id)
+    const heldFor = EDIT_HOLD_MS - (Date.now() - held.at)
+    return place === -1 || heldFor <= 0 ? null : { first: place === 0, heldFor }
+}
 
 function read(uid: string): QueuedMessage[] {
     try {
@@ -47,11 +81,16 @@ const NOTHING_QUEUED: QueueState = { uid: null, queue: [], restoredIds: [], leav
 export function useQueuedMessage(uid: string) {
     const [state, setState] = useState<QueueState>(NOTHING_QUEUED)
     const leavingRef = useRef<string | null>(null)
+    // The message being rewritten, and its words so far: kept here, as the composer that shows the field
+    // gives its place to a question the coworker asks meanwhile.
+    const [editing, setEditing] = useState<string | null>(null)
+    const editDraftRef = useRef<string | null>(null)
 
     useEffect(() => {
         const found = read(uid)
         leavingRef.current = null
-        // eslint-disable-next-line react-hooks/set-state-in-effect -- reads the stored queue as the conversation changes
+        // eslint-disable-next-line react-hooks/set-state-in-effect -- the edit is left and the stored queue read as the conversation changes
+        setEditing(null)
         setState({ uid, queue: found, restoredIds: found.map(item => item.id), leavingId: null })
     }, [uid])
 
@@ -119,6 +158,21 @@ export function useQueuedMessage(uid: string) {
 
     const move = useCallback((id: string, toId: string) => update(queue => moveQueued(queue, id, toId)), [update])
 
+    const startEdit = useCallback((id: string) => {
+        editDraftRef.current = null
+        setEditing(id)
+    }, [])
+
+    const cancelEdit = useCallback(() => setEditing(null), [])
+
+    const saveEdit = useCallback(
+        (id: string, text: string) => {
+            update(queue => rewriteQueued(queue, id, text))
+            setEditing(null)
+        },
+        [update]
+    )
+
     const rebind = useCallback((behindRunId: string) => update(queue => rebindQueue(queue, behindRunId)), [update])
 
     // The message on its way is not on the strip any more: clearing what waits leaves it to its send.
@@ -128,6 +182,8 @@ export function useQueuedMessage(uid: string) {
     // this conversation in the last few seconds. Otherwise how long, in ms, until it may ask again:
     // the tab holding the hand may have been closed or reloaded since, and nobody would let go.
     const claimFlush = useCallback((): number => {
+        const edited = editElsewhere(uid)
+        if (edited?.first) return Math.min(edited.heldFor, EDIT_RETRY_MS)
         const key = `${getStorageKey(uid)}:flushing`
         try {
             const held = JSON.parse(localStorage.getItem(key) ?? 'null') as { tab?: string; at?: number } | null
@@ -138,6 +194,25 @@ export function useQueuedMessage(uid: string) {
         return 0
     }, [uid])
 
+    // Someone is at work on this queue in another tab: found waiting at load, it was not left behind.
+    const isEditedElsewhere = useCallback(() => editElsewhere(uid) !== null, [uid])
+
     const { queue, restoredIds, leavingId } = state.uid === uid ? state : NOTHING_QUEUED
-    return { queue, restoredIds, leavingId, enqueue, remove, leave, accepted, stayed, promote, move, rebind, clear, claimFlush }
+    // A message removed or sent since, from here or from another tab, is not being rewritten any more.
+    const editingId = queue.some(item => item.id === editing && item.id !== leavingId) ? editing : null
+    useEffect(() => {
+        if (editingId === null) return
+        const hold = () => holdForEdit(uid, editingId)
+        const release = () => releaseEdit(uid)
+        hold()
+        const beat = setInterval(hold, EDIT_BEAT_MS)
+        window.addEventListener('pagehide', release)
+        return () => {
+            clearInterval(beat)
+            window.removeEventListener('pagehide', release)
+            release()
+        }
+    }, [uid, editingId])
+
+    return { queue, restoredIds, leavingId, editingId, editDraftRef, startEdit, cancelEdit, saveEdit, enqueue, remove, leave, accepted, stayed, promote, move, rebind, clear, claimFlush, isEditedElsewhere }
 }

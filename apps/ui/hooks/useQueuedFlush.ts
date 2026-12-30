@@ -11,6 +11,8 @@ type QueuedFlushOptions = {
     flushingRef: RefObject<string | null>
     queued: QueuedMessage | null
     canFlush: boolean
+    // The message being rewritten: first in line, it holds itself and everything behind it.
+    editingId: string | null
     status: string
     // Whether the message first in line may leave now. Read when the flush runs rather than when the
     // chat renders: what was found waiting at load is judged by an effect that runs just before.
@@ -31,7 +33,7 @@ type QueuedFlushOptions = {
  * would leave into the run the first one just started. It is asked again once its hold runs out, in
  * case that tab is gone.
  */
-export function useQueuedFlush({ flushingRef, queued, canFlush, status, mayLeave, claimFlush, send, onSent, leavingId = null, onStayed }: QueuedFlushOptions) {
+export function useQueuedFlush({ flushingRef, queued, canFlush, editingId, status, mayLeave, claimFlush, send, onSent, leavingId = null, onStayed }: QueuedFlushOptions) {
     const sendEndedRef = useRef(false)
     useEffect(() => {
         if (status !== 'ready') {
@@ -46,7 +48,7 @@ export function useQueuedFlush({ flushingRef, queued, canFlush, status, mayLeave
 
     const [flushRetry, setFlushRetry] = useState(0)
     useEffect(() => {
-        if (!canFlush || !queued || flushingRef.current || leavingId !== null || !mayLeave()) return
+        if (!canFlush || !queued || queued.id === editingId || flushingRef.current || leavingId !== null || !mayLeave()) return
         const wait = claimFlush()
         if (wait > 0) {
             const timer = setTimeout(() => setFlushRetry(count => count + 1), wait)
@@ -59,5 +61,5 @@ export function useQueuedFlush({ flushingRef, queued, canFlush, status, mayLeave
             return
         }
         onSent(queued.id)
-    }, [canFlush, queued, flushingRef, leavingId, mayLeave, claimFlush, send, onSent, flushRetry])
+    }, [canFlush, queued, editingId, flushingRef, leavingId, mayLeave, claimFlush, send, onSent, flushRetry])
 }

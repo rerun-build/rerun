@@ -4,17 +4,20 @@ import { closestCenter, DndContext, KeyboardSensor, MouseSensor, TouchSensor, us
 import { SortableContext, sortableKeyboardCoordinates, useSortable, verticalListSortingStrategy } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
 import { PromptInputButton } from '@/components/ai-elements/prompt-input'
+import { QueuedMessageEditor } from '@/components/chat/QueuedMessageEditor'
 import { TooltipDisabledReason, TooltipProvider } from '@/components/ui/tooltip'
 import { useModKeyLabel } from '@/hooks/useModKeyLabel'
 import { useEnterKey } from '@/lib/chat/enter-key'
 import { queuedPreview, type QueuedMessage } from '@/lib/chat/queued-message'
 import { alongTheAxis } from '@/lib/dnd'
-import { ClockIcon, CornerDownLeftIcon, GripVerticalIcon, PaperclipIcon, XIcon } from '@/lib/icons'
+import { ClockIcon, CornerDownLeftIcon, GripVerticalIcon, PaperclipIcon, PencilIcon, XIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
-import { cssBezier, DURATION, EASE } from '@rerun/ui/motion'
+import { editableText } from '@rerun/contracts'
+import { clippedWhileMoving, cssBezier, DURATION, EASE, MOTION } from '@rerun/ui/motion'
 import { Badge, ScrollFade, Stripes } from '@rerun/ui/primitives'
+import { AnimatePresence, motion } from 'motion/react'
 import { useTranslations } from 'next-intl'
-import { useId, useMemo, useState, type SyntheticEvent } from 'react'
+import { useId, useMemo, useState, type RefObject, type SyntheticEvent } from 'react'
 
 // A Tailwind `mask-[…]` class did not apply to the separator, hence the inline style.
 const SEPARATOR_FADE = 'linear-gradient(to right, transparent, black 45%, black 55%, transparent)'
@@ -37,18 +40,37 @@ export type QueuedMessagePillProps = {
     /** A line dragged up or down: `id` takes the place `toId` held. */
     onMove: (id: string, toId: string) => void
     onClear: () => void
+    /** The message being rewritten: it keeps its place, and nothing behind it leaves before it does. */
+    editingId?: string | null
+    /** The words of that edit so far (see QueuedMessageEditor). */
+    editDraftRef?: RefObject<string | null>
+    onEdit?: (id: string) => void
+    onSaveEdit?: (id: string, text: string) => void
+    onCancelEdit?: () => void
+    /** The field has closed, saved or not: the focus it held has to go somewhere. */
+    onEditClosed?: () => void
 }
 
-/** `first`: the message ⌘↵ sends from an empty composer during a run, whose tooltip then shows the shortcut (unless Enter starts a new line, where ⌘↵ queues). */
-type RowProps = { item: QueuedMessage; first: boolean } & Pick<QueuedMessagePillProps, 'busy' | 'pending' | 'onSendNow' | 'onRemove'>
+type RowActions = Pick<QueuedMessagePillProps, 'busy' | 'pending' | 'onSendNow' | 'onRemove' | 'editingId' | 'editDraftRef' | 'onEdit' | 'onSaveEdit' | 'onCancelEdit' | 'onEditClosed'>
 
-function QueuedRow({ item, first, busy, pending, onSendNow, onRemove }: RowProps) {
+// A line at rest stays light: what it reveals takes no room until the pointer or the keyboard is on it.
+// A finger has no hover, so a touch screen always shows it.
+const REVEALED = 'flex shrink-0 items-center overflow-hidden transition-[max-width,margin,opacity] ease-standard duration-(--motion-fast) -ms-2 max-w-0 opacity-0 group-hover/queued:ms-0 group-hover/queued:max-w-8 group-hover/queued:opacity-100 group-focus-visible/queued:ms-0 group-focus-visible/queued:max-w-8 group-focus-visible/queued:opacity-100 focus-within:ms-0 focus-within:max-w-8 focus-within:opacity-100 pointer-coarse:ms-0 pointer-coarse:max-w-8 pointer-coarse:opacity-100'
+
+const UNFOLD = clippedWhileMoving(MOTION.collapse)
+
+/** `first`: the message ⌘↵ sends from an empty composer during a run, whose tooltip then shows the shortcut (unless Enter starts a new line, where ⌘↵ queues). */
+type RowProps = { item: QueuedMessage; first: boolean } & RowActions
+
+function QueuedRow({ item, first, busy, pending, onSendNow, onRemove, editingId, onEdit }: RowProps) {
     const t = useTranslations('chat.queued')
+    const tActions = useTranslations('chat.messageActions')
     const mod = useModKeyLabel()
     const enterKey = useEnterKey()
     const preview = queuedPreview(item.text)
     // A disabled button emits no hover of its own, so the reason has to come from the wrapper.
     const waiting = pending ? t('stopping') : undefined
+    const uneditable = waiting ?? (editableText(item.text) ? undefined : tActions('voiceNotEditable'))
     return (
         <>
             <span className="relative min-w-0 flex-1 truncate text-muted-foreground text-xs" title={preview.text || undefined}>
@@ -58,6 +80,16 @@ function QueuedRow({ item, first, busy, pending, onSendNow, onRemove }: RowProps
                 <span className="relative flex shrink-0 items-center gap-1 text-muted-foreground text-xs" title={preview.attachments.join(', ')}>
                     <PaperclipIcon className="size-3" />
                     {preview.attachments.length}
+                </span>
+            )}
+            {/* One edit at a time: opening another would drop the words of the one under way. */}
+            {onEdit && !editingId && (
+                <span className={REVEALED} onMouseDown={keepToButton} onTouchStart={keepToButton} onKeyDown={keepToButton}>
+                    <TooltipDisabledReason reason={uneditable} className="relative shrink-0">
+                        <PromptInputButton className="relative" tooltip={uneditable ? undefined : t('edit')} aria-label={t('editLabel')} disabled={!!uneditable} onClick={() => onEdit(item.id)}>
+                            <PencilIcon className="size-3.5" />
+                        </PromptInputButton>
+                    </TooltipDisabledReason>
                 </span>
             )}
             <span className="contents" onMouseDown={keepToButton} onTouchStart={keepToButton} onKeyDown={keepToButton}>
@@ -77,28 +109,73 @@ function QueuedRow({ item, first, busy, pending, onSendNow, onRemove }: RowProps
     )
 }
 
+function QueuedBadge({ label }: { label: string }) {
+    return (
+        <Badge className="relative shrink-0" tone="brand" size="xs" leading={<ClockIcon className="size-3" />}>
+            {label}
+        </Badge>
+    )
+}
+
+// The line and its field share one cell, so the height follows from one to the other both ways.
+function QueuedLine(props: RowProps & { alone: boolean }) {
+    const t = useTranslations('chat.queued')
+    const { item, first, busy, editingId, editDraftRef, onSaveEdit, onCancelEdit, onEditClosed, alone } = props
+    const editing = editingId === item.id
+    return (
+        <div className="grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)] items-start">
+            <AnimatePresence initial={false}>
+                {editing ? (
+                    <motion.div key="editor" {...UNFOLD} className="relative col-start-1 row-start-1 min-w-0" onMouseDown={keepToButton} onTouchStart={keepToButton} onKeyDown={keepToButton}>
+                        <QueuedMessageEditor
+                            text={item.text}
+                            leavesOnSave={first && !busy}
+                            draftRef={editDraftRef}
+                            onSave={text => {
+                                onSaveEdit?.(item.id, text)
+                                onEditClosed?.()
+                            }}
+                            onCancel={() => {
+                                onCancelEdit?.()
+                                onEditClosed?.()
+                            }}
+                        />
+                    </motion.div>
+                ) : (
+                    <motion.div key="line" {...MOTION.fade} className="relative col-start-1 row-start-1 flex h-7 min-w-0 items-center gap-2">
+                        {alone ? <QueuedBadge label={t('badge')} /> : <GripVerticalIcon aria-hidden className="relative size-3 shrink-0 text-muted-foreground/60" />}
+                        <QueuedRow {...props} />
+                    </motion.div>
+                )}
+            </AnimatePresence>
+        </div>
+    )
+}
+
 // A line of a queue of two or more, dragged up or down to change the order they leave in: from its
 // grip or anywhere on its text, with the mouse once it has moved a few pixels, a finger once it has
-// held the line a moment (so a swipe still scrolls the list), or the keyboard.
-function SortableQueuedRow({ item, index, ...rowProps }: { item: QueuedMessage; index: number } & Pick<QueuedMessagePillProps, 'busy' | 'pending' | 'onSendNow' | 'onRemove'>) {
+// held the line a moment (so a swipe still scrolls the list), or the keyboard. Alone, it has nowhere to go.
+function SortableQueuedRow({ item, index, alone, ...rowProps }: { item: QueuedMessage; index: number; alone: boolean } & RowActions) {
     const t = useTranslations('chat.queued')
-    const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: item.id, disabled: rowProps.pending, transition: SORT_TRANSITION, attributes: { roleDescription: t('reorderRole') } })
+    // While a message is rewritten its line is taller than the others, and the order holds still. The lines
+    // then drop the attributes of a drag: `aria-disabled` would turn the field off for a screen reader.
+    const fixed = alone || !!rowProps.editingId
+    const still = fixed || rowProps.pending
+    const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: item.id, disabled: still, transition: SORT_TRANSITION, attributes: { roleDescription: t('reorderRole') } })
     return (
         <li
             ref={setNodeRef}
             style={{ transform: CSS.Translate.toString(transform), transition }}
-            {...attributes}
-            {...listeners}
-            className={cn('relative flex h-7 touch-manipulation items-center gap-2 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring', rowProps.pending ? 'cursor-default' : 'cursor-grab', isDragging && 'z-10 cursor-grabbing bg-background/90 [&_*]:cursor-grabbing')}
+            {...(fixed ? undefined : { ...attributes, ...listeners })}
+            className={cn('group/queued relative flex min-h-7 touch-manipulation items-center gap-2 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring', still ? 'cursor-default' : 'cursor-grab', isDragging && 'z-10 cursor-grabbing bg-background/90 [&_*]:cursor-grabbing')}
         >
             {index > 0 && !isDragging && <span aria-hidden className="absolute inset-x-0 top-0 h-px bg-border/70" style={{ maskImage: SEPARATOR_FADE, WebkitMaskImage: SEPARATOR_FADE }} />}
-            <GripVerticalIcon aria-hidden className="relative size-3 shrink-0 text-muted-foreground/60" />
-            <QueuedRow item={item} first={index === 0} {...rowProps} />
+            <QueuedLine item={item} first={index === 0} alone={alone} {...rowProps} />
         </li>
     )
 }
 
-function SortableQueue({ items, onMove, ...rowProps }: Pick<QueuedMessagePillProps, 'items' | 'busy' | 'pending' | 'onSendNow' | 'onRemove' | 'onMove'>) {
+function SortableQueue({ items, onMove, ...rowProps }: Pick<QueuedMessagePillProps, 'items' | 'onMove'> & RowActions) {
     const t = useTranslations('chat.queued')
     const sensors = useSensors(useSensor(MouseSensor, { activationConstraint: { distance: 3 } }), useSensor(TouchSensor, { activationConstraint: { delay: 250, tolerance: 5 } }), useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }))
     // The same id on the server and in the browser: dnd-kit counts its own otherwise, and they differ.
@@ -124,7 +201,7 @@ function SortableQueue({ items, onMove, ...rowProps }: Pick<QueuedMessagePillPro
             <SortableContext items={ids} strategy={verticalListSortingStrategy}>
                 <ul className="flex flex-col">
                     {items.map((item, index) => (
-                        <SortableQueuedRow key={item.id} item={item} index={index} {...rowProps} />
+                        <SortableQueuedRow key={item.id} item={item} index={index} alone={items.length === 1} {...rowProps} />
                     ))}
                 </ul>
             </SortableContext>
@@ -136,9 +213,10 @@ function SortableQueue({ items, onMove, ...rowProps }: Pick<QueuedMessagePillPro
 // subscription CTA clipped under it, mirrored: stripes densest on the outer edge, and opening
 // through grid rows rather than height so nothing has to be measured. One message keeps the single
 // line; more get a header and a row each, in sending order, dragged to change it, and past three
-// rows the list scrolls with the row cut by the max height under the fade. It sits outside PromptInput, so it carries the
+// rows the list scrolls with the row cut by the max height under the fade. It is one list from the first
+// message on: a line being rewritten keeps its field, and the caret in it, as the others come and go. It sits outside PromptInput, so it carries the
 // tooltip provider its buttons used to inherit.
-export function QueuedMessagePill({ items, busy, pending, onSendNow, onRemove, onMove, onClear }: QueuedMessagePillProps) {
+export function QueuedMessagePill({ items, busy, pending, onSendNow, onRemove, onMove, onClear, editingId = null, editDraftRef, onEdit, onSaveEdit, onCancelEdit, onEditClosed }: QueuedMessagePillProps) {
     const t = useTranslations('chat.queued')
     // The strip keeps rendering its last messages while it collapses, otherwise removing the last one
     // empties the line before the row has finished closing.
@@ -146,7 +224,9 @@ export function QueuedMessagePill({ items, busy, pending, onSendNow, onRemove, o
     if (items.length > 0 && items !== lastItems) setLastItems(items)
 
     const shown = items.length > 0 ? items : lastItems
-    const rowProps = { busy, pending, onSendNow, onRemove }
+    const rowProps = { busy, pending, onSendNow, onRemove, editingId, editDraftRef, onEdit, onSaveEdit, onCancelEdit, onEditClosed }
+    const several = shown.length > 1
+    const held = !!editingId && shown[0]?.id === editingId
 
     return (
         <TooltipProvider>
@@ -154,32 +234,27 @@ export function QueuedMessagePill({ items, busy, pending, onSendNow, onRemove, o
                 <div className="overflow-hidden">
                     <div className="relative mx-2 rounded-t-lg border-x border-t border-input bg-input/30 px-2 pt-1 pb-1.5">
                         <Stripes className="rounded-t-lg" />
-                        {shown.length <= 1 ? (
-                            shown[0] && (
-                                <div className="relative flex items-center gap-2">
-                                    <Badge className="relative shrink-0" tone="brand" size="xs" leading={<ClockIcon className="size-3" />}>
-                                        {t('badge')}
-                                    </Badge>
-                                    <QueuedRow item={shown[0]} first {...rowProps} />
-                                </div>
-                            )
-                        ) : (
-                            <div className="relative flex flex-col">
-                                <div className="flex h-7 items-center gap-2">
-                                    <Badge className="shrink-0" tone="brand" size="xs" leading={<ClockIcon className="size-3" />}>
-                                        {t('badgeCount', { count: shown.length })}
-                                    </Badge>
-                                    <span className="min-w-0 flex-1 truncate text-muted-foreground text-xs">{t('order')}</span>
-                                    <TooltipDisabledReason reason={pending ? t('stopping') : undefined} className="shrink-0">
-                                        <button type="button" aria-label={t('clearLabel')} disabled={pending} onClick={onClear} className="rounded px-1.5 py-0.5 text-muted-foreground text-xs hover:bg-accent hover:text-foreground disabled:pointer-events-none disabled:opacity-50">
-                                            {t('clear')}
-                                        </button>
-                                    </TooltipDisabledReason>
-                                </div>
-                                <ScrollFade className="max-h-[6.75rem]" fadeSize={28}>
-                                    <SortableQueue items={shown} onMove={onMove} {...rowProps} />
-                                </ScrollFade>
-                            </div>
+                        <AnimatePresence initial={false}>
+                            {(several || !!editingId) && (
+                                <motion.div key="header" {...UNFOLD} className="relative">
+                                    <div className="flex h-7 items-center gap-2">
+                                        <QueuedBadge label={several ? t('badgeCount', { count: shown.length }) : t('badge')} />
+                                        <span className="min-w-0 flex-1 truncate text-muted-foreground text-xs">{held ? t('held') : several ? t('order') : null}</span>
+                                        {several && (
+                                            <TooltipDisabledReason reason={pending ? t('stopping') : undefined} className="shrink-0">
+                                                <button type="button" aria-label={t('clearLabel')} disabled={pending} onClick={onClear} className="rounded px-1.5 py-0.5 text-muted-foreground text-xs hover:bg-accent hover:text-foreground disabled:pointer-events-none disabled:opacity-50">
+                                                    {t('clear')}
+                                                </button>
+                                            </TooltipDisabledReason>
+                                        )}
+                                    </div>
+                                </motion.div>
+                            )}
+                        </AnimatePresence>
+                        {shown.length > 0 && (
+                            <ScrollFade className={cn('relative transition-[max-height] ease-standard duration-(--motion-slow)', editingId ? 'max-h-80' : 'max-h-[6.75rem]')} fadeSize={editingId ? 0 : 28}>
+                                <SortableQueue items={shown} onMove={onMove} {...rowProps} />
+                            </ScrollFade>
                         )}
                     </div>
                 </div>

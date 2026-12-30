@@ -8,14 +8,16 @@ import type { useQueuedMessage } from '@/hooks/useQueuedMessage'
 
 type QueuedMessageState = ReturnType<typeof useQueuedMessage>
 
-type ForemanComposerQueueOptions = Pick<QueuedMessageState, 'queue' | 'enqueue' | 'promote' | 'remove' | 'move' | 'clear'> & Pick<ReturnType<typeof useForemanChat>, 'activeRunId' | 'stopping' | 'stop'> & {
-    restoredQueue: boolean
-    restoredKey: string
-    releasedRef: RefObject<string | null>
-}
+type ForemanComposerQueueOptions = Pick<QueuedMessageState, 'queue' | 'enqueue' | 'promote' | 'remove' | 'move' | 'clear' | 'editingId' | 'editDraftRef' | 'startEdit' | 'saveEdit' | 'cancelEdit'> &
+    Pick<ReturnType<typeof useForemanChat>, 'activeRunId' | 'stopping' | 'stop' | 'dismissError'> & {
+        busy: boolean
+        restoredQueue: boolean
+        restoredKey: string
+        releasedRef: RefObject<string | null>
+    }
 
 /** The queue the Chief of Staff's composer shows, as `useCoworkerQueue` gives a coworker's. */
-export function useForemanComposerQueue({ queue: items, enqueue, promote, remove, move, clear, activeRunId, stopping, stop, restoredQueue, restoredKey, releasedRef }: ForemanComposerQueueOptions): ComposerQueue {
+export function useForemanComposerQueue({ queue: items, enqueue, promote, remove, move, clear, editingId, editDraftRef, startEdit, saveEdit, cancelEdit, activeRunId, busy, stopping, stop, dismissError, restoredQueue, restoredKey, releasedRef }: ForemanComposerQueueOptions): ComposerQueue {
     const tChat = useTranslations('chat.agentChat')
     const queued = items[0] ?? null
 
@@ -31,6 +33,17 @@ export function useForemanComposerQueue({ queue: items, enqueue, promote, remove
         [queued, activeRunId, restoredQueue, restoredKey, releasedRef, enqueue, promote, stop, tChat]
     )
 
+    // With no run to wait for, saving the message first in line sends it.
+    const onSaveEdit = useCallback(
+        (id: string, text: string) => {
+            saveEdit(id, text)
+            if (id !== queued?.id || busy) return
+            if (restoredQueue) releasedRef.current = restoredKey
+            dismissError()
+        },
+        [saveEdit, queued, busy, restoredQueue, restoredKey, releasedRef, dismissError]
+    )
+
     return useMemo(
         () => ({
             items,
@@ -40,7 +53,12 @@ export function useForemanComposerQueue({ queue: items, enqueue, promote, remove
             onRemove: remove,
             onMove: move,
             onClear: clear,
+            editingId,
+            editDraftRef,
+            onEdit: startEdit,
+            onSaveEdit,
+            onCancelEdit: cancelEdit,
         }),
-        [items, stopping, activeRunId, enqueue, sendNow, remove, move, clear]
+        [items, stopping, activeRunId, enqueue, sendNow, remove, move, clear, editingId, editDraftRef, startEdit, onSaveEdit, cancelEdit]
     )
 }

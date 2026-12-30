@@ -1,5 +1,8 @@
 {
     "_context": {
+        "queued.held": "Header over the messages waiting to be sent, while the person edits the first one: it is not sent until they are done.",
+        "queued.save": "Button, keeps the edited message in the waiting line.",
+        "queued.send": "Button, saves the edited message and sends it at once.",
         "routeDivider.modelOn": "The model a chat runs on, then the name of the AI connection it runs through, as the user named it in AI providers (e.g. \"GPT-6 Astra on OpenAI\"). Keep {connection} as it is.",
         "limitPause.resumesAt": "Part of a thin line across the chat after '<plan> usage limit reached ·': the AI subscription ran out and the coworker carries on by itself at {time} (e.g. 4:40 PM). Lowercase, no final period.",
         "limitPause.resumesOn": "Same as limitPause.resumesAt when the reset is on another day: {date} is a short date (e.g. Dec 6).",
@@ -556,6 +559,12 @@
         "sendNowLabel": "Send queued message now",
         "remove": "Remove",
         "removeLabel": "Remove queued message",
+        "edit": "Edit",
+        "editLabel": "Edit queued message",
+        "held": "Waits for your edit",
+        "save": "Save",
+        "send": "Send",
+        "cancel": "Cancel",
         "badgeCount": "Queued · {count}",
         "order": "Sent one by one, in order",
         "clear": "Clear",

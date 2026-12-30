@@ -20,17 +20,22 @@ export const MESSAGE_NOT_FOUND = 'message_not_found'
 type PartLike = { type: string; text?: string }
 type MessageLike = { id: string; role: string; parts: readonly PartLike[] }
 
-// The words of a message of the user as an editor shows them, and how an edit is sent back with the
-// passage it quoted and the files it carried. A voice message is a recording: there is nothing to edit.
-export function editableTextOf(message: MessageLike): { text: string; rebuild: (edited: string) => string } | null {
-    if (message.role !== 'user') return null
-    const quoted = parseQuote(messageText(message))
-    const full = quoted?.text ?? messageText(message)
+type EditableText = { text: string; rebuild: (edited: string) => string }
+
+// The words of a message, sent or still waiting, as an editor shows them, and how an edit is sent back
+// with the passage it quoted and the files it carried. A voice message is a recording: there is nothing to edit.
+export function editableText(sent: string): EditableText | null {
+    const quoted = parseQuote(sent)
+    const full = quoted?.text ?? sent
     const attachments = parseAttachments(full)
     const text = attachments?.text ?? full
     if (parseVoiceMessage(text)) return null
     const withFiles = (edited: string) => (attachments ? appendAttachmentsRef(edited, buildAttachmentsRef(attachments.paths)) : edited.trim())
     return { text, rebuild: edited => prependQuote(withFiles(edited), quoted?.quote) }
+}
+
+export function editableTextOf(message: MessageLike): EditableText | null {
+    return message.role === 'user' ? editableText(messageText(message)) : null
 }
 
 export function userIndexBefore(messages: readonly MessageLike[], index: number): number {

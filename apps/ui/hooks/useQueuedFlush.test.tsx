@@ -22,6 +22,7 @@ function Chat({ status, free, onRender }: { status: string; free: boolean; onRen
         flushingRef,
         queued,
         canFlush: free && status === 'ready' && queued !== null,
+        editingId: seen.editingId,
         status,
         mayLeave: () => true,
         claimFlush: seen.claimFlush,
@@ -128,5 +129,40 @@ describe('useQueuedFlush behind a long run', () => {
         await act(async () => queue.accepted('Something typed meanwhile'))
         expect(stored()).toEqual(['A'])
         expect(queue.leavingId).toBe(queue.queue[0].id)
+    })
+})
+
+// RER-1947: a message being rewritten must not leave under the person's hands.
+describe('useQueuedFlush while a message is rewritten', () => {
+    it('holds the first message and those behind it, then sends the new words once', async () => {
+        await queueBehindRun('A', 'B')
+        const { id } = queue.queue[0]
+        await act(async () => queue.startEdit(id))
+        await show('ready')
+        expect(sends).toEqual([])
+        await act(async () => queue.saveEdit(id, 'A, corrected'))
+        expect(sends).toEqual(['A, corrected'])
+        await show('ready')
+        expect(sends).toEqual(['A, corrected'])
+        expect(stored()).toEqual(['A, corrected', 'B'])
+    })
+
+    it('sends the original words once the edit is given up', async () => {
+        await queueBehindRun('A')
+        await act(async () => queue.startEdit(queue.queue[0].id))
+        await show('ready')
+        await act(async () => queue.cancelEdit())
+        expect(sends).toEqual(['A'])
+    })
+
+    it('lets the message ahead leave while one behind it is rewritten', async () => {
+        await queueBehindRun('A', 'B')
+        await act(async () => queue.startEdit(queue.queue[1].id))
+        await show('ready')
+        expect(sends).toEqual(['A'])
+        await show('streaming')
+        await act(async () => queue.accepted('A'))
+        await show('ready')
+        expect(sends).toEqual(['A'])
     })
 })

@@ -30,8 +30,8 @@ type CoworkerQueueOptions = {
     conversationRef: RefObject<ConversationHandle | null>
     send: (message: { text: string }, options?: { body?: Record<string, unknown> }) => boolean
     stopRun: () => Promise<boolean>
-    // The banner of a run that already failed would otherwise keep the flush from firing.
-    clearRunError: () => void
+    // A run that already failed, in this tab or before it, would otherwise keep the flush from firing.
+    clearFailure: () => void
     askNotificationPermission: () => void
     onMessageSent?: () => void
 }
@@ -41,9 +41,9 @@ type CoworkerQueueOptions = {
  * the chat opened, judged once, the message first in line let go once the conversation is free, and
  * Send now, which ends the run holding it.
  */
-export function useCoworkerQueue({ active, sessionId, queue: queueState, status, busy, stopping, uploading, hasError, attachRunId, activeRunIdRef, snapshotRun, composerRef, conversationRef, send, stopRun, clearRunError, askNotificationPermission, onMessageSent }: CoworkerQueueOptions) {
+export function useCoworkerQueue({ active, sessionId, queue: queueState, status, busy, stopping, uploading, hasError, attachRunId, activeRunIdRef, snapshotRun, composerRef, conversationRef, send, stopRun, clearFailure, askNotificationPermission, onMessageSent }: CoworkerQueueOptions) {
     const t = useTranslations('chat.agentChat')
-    const { queue, restoredIds, leavingId, enqueue, remove, leave, stayed, promote, move, clear, claimFlush } = queueState
+    const { queue, restoredIds, leavingId, editingId, editDraftRef, startEdit, cancelEdit, saveEdit, enqueue, remove, leave, stayed, promote, move, clear, claimFlush, isEditedElsewhere } = queueState
     const queued = queue[0] ?? null
     const onMessageSentRef = useRef(onMessageSent)
     onMessageSentRef.current = onMessageSent
@@ -60,7 +60,11 @@ export function useCoworkerQueue({ active, sessionId, queue: queueState, status,
     // Judged once, before anything of it may leave: kept, it then leaves one message per run, while
     // `attachRunId` still names the first run long after the next ones have started.
     useEffect(() => {
-        if (!active || !restoredQueue || restoredJudgedRef.current?.key === restoredKey || flushingRef.current || stopping) return
+        if (!active || !restoredQueue || restoredJudgedRef.current?.key === restoredKey || flushingRef.current || stopping || editingId !== null) return
+        if (isEditedElsewhere()) {
+            restoredJudgedRef.current = { key: restoredKey, kept: true }
+            return
+        }
         const engineRunId = snapshotRun && snapshotRun.sessionId === sessionId ? snapshotRun.runId : undefined
         const activeRunId = attachRunId ?? activeRunIdRef.current ?? engineRunId ?? null
         // A reload reads the conversation as busy before it knows which run is holding it, and knows
@@ -74,7 +78,7 @@ export function useCoworkerQueue({ active, sessionId, queue: queueState, status,
         if (!composerRef.current?.restore(mergeQueued(queue))) return
         restoredJudgedRef.current = { key: restoredKey, kept: false }
         clear()
-    }, [queue, restoredQueue, restoredKey, active, sessionId, attachRunId, snapshotRun, busy, stopping, clear, activeRunIdRef, composerRef])
+    }, [queue, restoredQueue, restoredKey, active, sessionId, attachRunId, snapshotRun, busy, stopping, editingId, isEditedElsewhere, clear, activeRunIdRef, composerRef])
 
     // The queued message leaves as soon as the conversation is free again. The engine only drops
     // its session claim once the run has torn its provider down, well after this stream closed, so
@@ -87,6 +91,7 @@ export function useCoworkerQueue({ active, sessionId, queue: queueState, status,
         flushingRef,
         queued,
         canFlush: shouldFlush({ queued, busy: busy || stopping, uploading, status, hasError }),
+        editingId,
         status,
         mayLeave: () => !restoredQueue || (restoredJudgedRef.current?.key === restoredKey && restoredJudgedRef.current.kept),
         claimFlush,
@@ -99,23 +104,35 @@ export function useCoworkerQueue({ active, sessionId, queue: queueState, status,
         onStayed: stayed,
     })
 
+    // The person asks for a message to leave: neither a queue found at load and not judged yet (a draft
+    // kept it out of the composer) nor a run that failed holds it any longer.
+    const letGo = useCallback(() => {
+        if (restoredQueue) restoredJudgedRef.current = { key: restoredKey, kept: true }
+        clearFailure()
+    }, [restoredQueue, restoredKey, clearFailure])
+
     // Sending a queued message right away means ending the run holding the conversation. The send
     // itself is left to the flush: starting a request in the same tick as `stopStream()` would leave
     // two streams writing into the same transcript. `null`: the message ⌘↵ just put first in line.
     const sendQueuedNow = useCallback(
         async (id: string | null) => {
             if (id !== null && !queued) return
-            // A queue found at load and not judged yet (a draft kept it out of the composer) is the
-            // user's to send: the click decides, or the stop would leave nothing behind it.
-            if (restoredQueue) restoredJudgedRef.current = { key: restoredKey, kept: true }
+            letGo()
             // Only the message picked leaves: it goes first in line, the others keep waiting behind it.
             if (id !== null) promote(id)
-            // This click is the user saying they want the message out regardless of a failed run.
-            clearRunError()
             const stopped = await stopRun()
             if (!stopped) toast.error(t('stopFailed'))
         },
-        [queued, restoredQueue, restoredKey, promote, stopRun, clearRunError, t]
+        [queued, letGo, promote, stopRun, t]
+    )
+
+    // With no run to wait for, saving the message first in line sends it.
+    const saveQueuedEdit = useCallback(
+        (id: string, text: string) => {
+            saveEdit(id, text)
+            if (id === queued?.id && !busy) letGo()
+        },
+        [saveEdit, queued, busy, letGo]
     )
 
     const enqueueFromComposer = useCallback(
@@ -132,5 +149,5 @@ export function useCoworkerQueue({ active, sessionId, queue: queueState, status,
 
     // The message on its way already shows as its bubble in the transcript.
     const waiting = leavingId === null ? queue : queue.filter(item => item.id !== leavingId)
-    return { items: waiting, pending: stopping, enqueue: enqueueFromComposer, onSendNow: (id: string) => void sendQueuedNow(id), onRemove: remove, onMove: move, onClear: clear }
+    return { items: waiting, pending: stopping, enqueue: enqueueFromComposer, onSendNow: (id: string) => void sendQueuedNow(id), onRemove: remove, onMove: move, onClear: clear, editingId, editDraftRef, onEdit: startEdit, onSaveEdit: saveQueuedEdit, onCancelEdit: cancelEdit }
 }

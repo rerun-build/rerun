@@ -118,6 +118,71 @@ describe('useQueuedMessage', () => {
     })
 })
 
+describe('useQueuedMessage rewriting a message', () => {
+    const EDITING = `${KEY}:editing`
+    const heldBy = () => JSON.parse(localStorage.getItem(EDITING) ?? 'null') as { id: string } | null
+
+    it('keeps the place and the id of the message, where a reload finds the new words', async () => {
+        await mount()
+        for (const text of ['A', 'B']) await act(async () => queue.enqueue(text, 'run-1'))
+        const before = queue.queue.map(item => item.id)
+        await act(async () => queue.startEdit(before[0]))
+        await act(async () => queue.saveEdit(before[0], 'A, corrected'))
+        expect(texts()).toEqual(['A, corrected', 'B'])
+        expect(stored()).toEqual(['A, corrected', 'B'])
+        expect(queue.queue.map(item => item.id)).toEqual(before)
+        expect(queue.editingId).toBeNull()
+    })
+
+    it('leaves the words as they were when the edit is given up', async () => {
+        await mount()
+        await act(async () => queue.enqueue('A', 'run-1'))
+        await act(async () => queue.startEdit(queue.queue[0].id))
+        await act(async () => queue.cancelEdit())
+        expect(texts()).toEqual(['A'])
+        expect(queue.editingId).toBeNull()
+    })
+
+    it('ends the edit when the queue is cleared', async () => {
+        await mount()
+        await act(async () => queue.enqueue('A', 'run-1'))
+        await act(async () => queue.startEdit(queue.queue[0].id))
+        await act(async () => queue.clear())
+        expect(queue.editingId).toBeNull()
+        expect(heldBy()).toBeNull()
+    })
+
+    it('tells the other tabs while it lasts, and lets go with the page', async () => {
+        await mount()
+        await act(async () => queue.enqueue('A', 'run-1'))
+        const { id } = queue.queue[0]
+        await act(async () => queue.startEdit(id))
+        expect(heldBy()?.id).toBe(id)
+        expect(queue.claimFlush()).toBe(0)
+        window.dispatchEvent(new Event('pagehide'))
+        expect(heldBy()).toBeNull()
+    })
+
+    it('waits for the tab rewriting the first message, unless that tab is long gone', async () => {
+        await mount()
+        for (const text of ['A', 'B']) await act(async () => queue.enqueue(text, 'run-1'))
+        const [a, b] = queue.queue
+        const heldElsewhere = (id: string, age: number) => localStorage.setItem(EDITING, JSON.stringify({ tab: 'other-tab', id, at: Date.now() - age }))
+        heldElsewhere(a.id, 1_000)
+        expect(queue.claimFlush()).toBe(5_000)
+        expect(queue.isEditedElsewhere()).toBe(true)
+        expect(localStorage.getItem(`${KEY}:flushing`)).toBeNull()
+        heldElsewhere(b.id, 1_000)
+        expect(queue.claimFlush()).toBe(0)
+        expect(queue.isEditedElsewhere()).toBe(true)
+        heldElsewhere(a.id, 91_000)
+        expect(queue.claimFlush()).toBe(0)
+        expect(queue.isEditedElsewhere()).toBe(false)
+        heldElsewhere('gone', 1_000)
+        expect(queue.isEditedElsewhere()).toBe(false)
+    })
+})
+
 // RER-654: the Chief of Staff keeps one queue per conversation. The messages waiting in the thread just
 // left must never be handed to the thread taking the screen, not even for the render the switch takes
 // before the queue of the new one is read: that render is enough for them to be sent there.

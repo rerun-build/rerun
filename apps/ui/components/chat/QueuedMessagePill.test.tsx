@@ -87,7 +87,94 @@ describe('QueuedMessagePill', () => {
 
     it('keeps a single message as one line, with nothing to drag', () => {
         show([line('a')])
-        expect(lines()).toHaveLength(0)
-        expect(container.textContent).toContain('Message a')
+        const [only] = lines()
+        expect(lines()).toHaveLength(1)
+        expect(only!.hasAttribute('aria-roledescription')).toBe(false)
+        expect(only!.hasAttribute('tabindex')).toBe(false)
+        expect(only!.textContent).toContain('QueuedMessage a')
+        expect(container.querySelector('[aria-label="Remove all queued messages"]')).toBeNull()
+    })
+
+    describe('rewriting a line', () => {
+        const REF = '[Attachments added to your workspace: chat-uploads/leads.csv]'
+        const edits = () => ({ onEdit: vi.fn(), onSaveEdit: vi.fn(), onCancelEdit: vi.fn() })
+
+        function open(items: QueuedMessage[], editingId: string | null, { busy = true } = {}) {
+            const calls = edits()
+            act(() => root.render(<QueuedMessagePill items={items} busy={busy} pending={false} onSendNow={() => {}} onRemove={() => {}} onMove={() => {}} onClear={() => {}} editingId={editingId} {...calls} />))
+            return calls
+        }
+
+        const field = () => container.querySelector('textarea')!
+        const button = (name: string) => Array.from(container.querySelectorAll('button')).find(item => item.textContent === name)
+        const pencils = () => Array.from(container.querySelectorAll<HTMLButtonElement>('[aria-label="Edit queued message"]'))
+
+        async function write(text: string) {
+            await act(async () => {
+                Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value')!.set!.call(field(), text)
+                field().dispatchEvent(new Event('input', { bubbles: true }))
+            })
+        }
+
+        it('opens from the pencil of the line', () => {
+            const { onEdit } = open(three, null)
+            act(() => pencils()[1].click())
+            expect(onEdit).toHaveBeenCalledWith('b')
+        })
+
+        it('saves on Enter with the files the message carried', async () => {
+            const { onSaveEdit } = open([{ ...line('a'), text: `Clean this\n\n${REF}` }, line('b')], 'a')
+            expect(field().value).toBe('Clean this')
+            expect(container.textContent).toContain('leads.csv')
+            await write('Clean that')
+            await press(field(), 'Enter')
+            expect(onSaveEdit).toHaveBeenCalledWith('a', `Clean that\n\n${REF}`)
+        })
+
+        it('gives up on Escape', async () => {
+            const { onSaveEdit, onCancelEdit } = open(three, 'a')
+            await write('Something else')
+            await press(field(), 'Escape')
+            expect(onCancelEdit).toHaveBeenCalledTimes(1)
+            expect(onSaveEdit).not.toHaveBeenCalled()
+        })
+
+        it('says the queue waits for the first message, which leaves on saving once no run holds it', () => {
+            open(three, 'a')
+            expect(container.textContent).toContain('Waits for your edit')
+            expect(button('Save')).toBeTruthy()
+            open(three, 'a', { busy: false })
+            expect(button('Send')).toBeTruthy()
+        })
+
+        it('offers no other edit while one is open, whose words it would drop', () => {
+            open(three, 'b')
+            expect(lines().map(item => item.querySelector('[aria-label="Edit queued message"]')?.tagName)).toEqual([undefined, 'TEXTAREA', undefined])
+        })
+
+        it('opens the field in the line of a message alone, which stays in place', () => {
+            open([line('a')], null)
+            const [only] = lines()
+            open([line('a')], 'a')
+            expect(lines()[0]).toBe(only)
+            expect(only!.contains(field())).toBe(true)
+            expect(container.textContent).toContain('Waits for your edit')
+            open([line('a')], null)
+            expect(lines()[0]).toBe(only)
+        })
+
+        it('keeps the field, and the caret in it, when the message before it leaves', async () => {
+            open([line('a'), line('b')], 'b')
+            const before = field()
+            await write('Message b, corrected')
+            open([line('b')], 'b')
+            expect(field()).toBe(before)
+            expect(field().value).toBe('Message b, corrected')
+        })
+
+        it('offers no edit on a voice message', () => {
+            open([{ ...line('a'), text: 'hello\n\n<voice src="voice/a.webm" ms="1000" peaks="09">' }, line('b')], null)
+            expect(pencils().map(item => item.disabled)).toEqual([true, false])
+        })
     })
 })

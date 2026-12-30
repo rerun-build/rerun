@@ -347,7 +347,6 @@ export function AgentChat({ uid, active, onScreen = active, agentId, agentName, 
         onOpenInstall?.(inFlight.sessionId)
     }, [error, forgetLastSent, setMessages, clearError, onOpenInstall])
 
-    const clearRunError = useCallback(() => setRunError(null), [setRunError])
     const clearFailure = useCallback(() => {
         setRunError(null)
         clearError()
@@ -417,7 +416,7 @@ export function AgentChat({ uid, active, onScreen = active, agentId, agentName, 
     })
     const outOfPaidCredit = useMemo(() => turnRanOutOfPaidCredit(messages), [messages])
 
-    const queue = useCoworkerQueue({ active, sessionId, queue: queueState, status, busy: showLoader, stopping, uploading, hasError: displayedError !== null, attachRunId, activeRunIdRef, snapshotRun, composerRef, conversationRef, send: sendMessage, stopRun, clearRunError, askNotificationPermission, onMessageSent })
+    const queue = useCoworkerQueue({ active, sessionId, queue: queueState, status, busy: showLoader, stopping, uploading, hasError: displayedError !== null, attachRunId, activeRunIdRef, snapshotRun, composerRef, conversationRef, send: sendMessage, stopRun, clearFailure, askNotificationPermission, onMessageSent })
 
     // A request for the Rerun team leaves the composer in place: the person may skip it by just
     // going on with the conversation, and an approval another member answers keeps it, held.

@@ -94,6 +94,11 @@ export function moveQueued<T extends { id: string }>(queue: readonly T[], id: st
     return next
 }
 
+/** The queue with other words in `id`, which keeps its place. Unchanged when it is no longer there. */
+export function rewriteQueued<T extends { id: string; text: string }>(queue: readonly T[], id: string, text: string): T[] {
+    return queue.map(item => (item.id === id ? { ...item, text } : item))
+}
+
 /** The queue with one more message: last in line, or first when it has to leave next. */
 export function enqueueQueued<T>(queue: readonly T[], item: T, front = false): T[] {
     return front ? [item, ...queue] : [...queue, item]

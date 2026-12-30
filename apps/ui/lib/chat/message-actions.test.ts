@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { describe, expect, it } from 'vitest'
 
-import { buildAttachmentsRef, buildForkedFromMessage, counterpartIn, editableTextOf, messageEditRefusalOf, messageLinkOf, replyBounds, userIndexBefore } from '@rerun/contracts'
+import { buildAttachmentsRef, buildForkedFromMessage, counterpartIn, editableText, editableTextOf, messageEditRefusalOf, messageLinkOf, prependQuote, replyBounds, userIndexBefore } from '@rerun/contracts'
 
 import { actionForKey, isSelectableMessage, selectedTextIn } from './message-actions'
 import { buildInstallMessage } from './install-marker'
@@ -81,6 +81,17 @@ describe('editableTextOf', () => {
     it('offers nothing to edit on a voice message or a reply', () => {
         expect(editableTextOf(say('u', 'user', appendVoiceMarker('hello', buildVoiceMarker({ src: 'voice/a.webm', durationMs: 1000, levels: [0.2, 0.5] }))))).toBeNull()
         expect(editableTextOf(say('a', 'assistant', 'hi'))).toBeNull()
+    })
+})
+
+describe('editableText', () => {
+    it('keeps the files and the quoted passage of a message still waiting', () => {
+        const ref = buildAttachmentsRef(['uploads/leads.csv'])
+        const quote = { from: 'Nora', messageId: 'm1', text: 'The list has 40 rows' }
+        const waiting = prependQuote(`Clean this\n\n${ref}`, quote)
+        const editable = editableText(waiting)
+        expect(editable?.text).toBe('Clean this')
+        expect(editable?.rebuild('Clean that')).toBe(prependQuote(`Clean that\n\n${ref}`, quote))
     })
 })
 

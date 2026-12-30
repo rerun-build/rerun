@@ -56,7 +56,7 @@ export type ComposerQueue = {
     /** A stop is under way: the strip waits rather than firing twice. */
     pending: boolean
     enqueue: (text: string, options?: { sendNow?: boolean }) => void
-} & Pick<QueuedMessagePillProps, 'onSendNow' | 'onRemove' | 'onMove' | 'onClear'>
+} & Pick<QueuedMessagePillProps, 'onSendNow' | 'onRemove' | 'onMove' | 'onClear' | 'editingId' | 'editDraftRef' | 'onEdit' | 'onSaveEdit' | 'onCancelEdit'>
 
 /** A composer that may refuse to send: the agent chat does, until a usable model is picked. */
 export type ComposerGate = {
@@ -120,6 +120,11 @@ export type ChatComposerProps = {
     /** `/btw`: a quick question answered over the field, while the run goes on and outside the conversation. */
     side?: SideQuestionController
     ref?: Ref<ChatComposerHandle>
+}
+
+// preventScroll keeps off-screen sheet panels where they are. Never on a touch screen: the virtual keyboard resizes the page.
+function focusUnlessTouch(field: HTMLTextAreaElement | null) {
+    if (window.matchMedia('(pointer: fine)').matches) field?.focus({ preventScroll: true })
 }
 
 /**
@@ -188,10 +193,8 @@ export function ChatComposer({
     const syncComposer = useCallback(() => applyComposerText(inputRef.current?.value ?? ''), [applyComposerText, inputRef])
 
     // Autofocus the composer when the chat mounts (new conversation / tab switch).
-    // preventScroll avoids the browser scrolling off-screen sheet panels into view.
-    // Never on a touch screen: the focus opens the virtual keyboard, which resizes the whole page.
     useEffect(() => {
-        if (active && window.matchMedia('(pointer: fine)').matches) inputRef.current?.focus({ preventScroll: true })
+        if (active) focusUnlessTouch(inputRef.current)
     }, [active, inputRef])
 
     // Restore the persisted draft into the uncontrolled textarea. `active` is a dep so it
@@ -431,7 +434,7 @@ export function ChatComposer({
         <>
             {side?.current && <SideQuestionCard side={side.current} name={side.name} active={active} onClose={side.close} />}
             {gate?.hint && <div className="mb-2">{gate.hint}</div>}
-            <QueuedMessagePill items={queue?.items ?? []} busy={busy} pending={queue?.pending ?? false} onSendNow={id => queue?.onSendNow(id)} onRemove={id => queue?.onRemove(id)} onMove={(id, toId) => queue?.onMove(id, toId)} onClear={() => queue?.onClear()} />
+            <QueuedMessagePill items={queue?.items ?? []} busy={busy} pending={queue?.pending ?? false} onSendNow={id => queue?.onSendNow(id)} onRemove={id => queue?.onRemove(id)} onMove={(id, toId) => queue?.onMove(id, toId)} onClear={() => queue?.onClear()} editingId={queue?.editingId} onEdit={queue?.onEdit} editDraftRef={queue?.editDraftRef} onSaveEdit={queue?.onSaveEdit} onCancelEdit={queue?.onCancelEdit} onEditClosed={() => focusUnlessTouch(inputRef.current)} />
             {side && <SideQuestionStrip visible={sideMode} name={side.name} onExit={side.exit} />}
             {onClearQuote && <QuoteStrip quote={quote} onRemove={onClearQuote} onShowSource={source => onShowQuoteSource?.(source)} />}
             <PromptInput

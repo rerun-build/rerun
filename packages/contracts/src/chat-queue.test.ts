@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { enqueueQueued, promoteQueued, rebindQueue, type QueuedMessage } from './chat-queue.js'
+import { enqueueQueued, promoteQueued, rebindQueue, rewriteQueued, type QueuedMessage } from './chat-queue.js'
 
 const message = (id: string, behindRunId: string | null = 'run-1'): QueuedMessage => ({ id, text: id, createdAt: 1, behindRunId })
 const ids = (queue: QueuedMessage[]) => queue.map(item => item.id)
@@ -22,6 +22,17 @@ describe('promoteQueued', () => {
     it('leaves the queue as it is when the message is no longer there', () => {
         const queue = [message('a')]
         expect(promoteQueued(queue, 'gone')).toBe(queue)
+    })
+})
+
+describe('rewriteQueued', () => {
+    it('changes the words of a message where it stands', () => {
+        const queue = [message('a'), message('b'), message('c')]
+        expect(rewriteQueued(queue, 'b', 'other words')).toEqual([message('a'), { ...message('b'), text: 'other words' }, message('c')])
+    })
+
+    it('never brings back a message that has left', () => {
+        expect(ids(rewriteQueued([message('a')], 'gone', 'other words'))).toEqual(['a'])
     })
 })
 
