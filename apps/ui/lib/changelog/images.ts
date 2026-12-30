@@ -3,7 +3,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import { uploadPublicImage } from '@/lib/images/upload'
 import { randomUuid } from '@/lib/random-uuid'
 
-export const CHANGELOG_BUCKET = 'changelog-images'
+const CHANGELOG_BUCKET = 'changelog-images'
 
 const FOLDER = 'entries'
 const MAX_WIDTH = 1600

@@ -24,7 +24,7 @@ import { emailTranslator } from '@rerun/emails/i18n'
 import { emitMemberEvent } from '@/lib/webhooks/hub-events'
 import { ROLE_OF_MEMBERSHIP, isAdminMembership, permissionsOfMembership, roleLabelOf } from '@/lib/auth/role-permissions'
 
-export const BOX_SCOPE_LABELS: Record<BoxScope, string> = { all: 'Every Box', assigned: 'Assigned Boxes' }
+const BOX_SCOPE_LABELS: Record<BoxScope, string> = { all: 'Every Box', assigned: 'Assigned Boxes' }
 export const INVITE_TTL_MS = 7 * 24 * 60 * 60 * 1000
 
 export function isEmailAddress(value: string): boolean {

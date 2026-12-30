@@ -6,7 +6,7 @@ export async function fetchBoardAgents(caller: Caller): Promise<BoardAgent[]> {
     return hub(mobileApi.listAgents, caller)
 }
 
-export async function fetchConversationsOverview(caller: Caller): Promise<AgentConversationsOverview> {
+async function fetchConversationsOverview(caller: Caller): Promise<AgentConversationsOverview> {
     return hub(mobileApi.getConversationsOverview, caller)
 }
 

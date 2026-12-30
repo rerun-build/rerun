@@ -14,8 +14,8 @@ import { open, seal } from './mobile-ticket'
 // which talks to the provider and parks what it answered; the claim, drawn only then, takes it back to
 // the one browser that holds the nonce, where the person has their session.
 
-export const HOST_START_PATH = '/api/oauth/host/start'
-export const HOST_CLAIM_PATH = '/api/oauth/claim'
+const HOST_START_PATH = '/api/oauth/host/start'
+const HOST_CLAIM_PATH = '/api/oauth/claim'
 
 const TICKET_TTL_MS = 120_000
 const RESULT_TTL_MS = 120_000

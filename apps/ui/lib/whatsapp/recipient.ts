@@ -7,7 +7,7 @@ import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 
 type UserPhoneUpdate = Database['public']['Tables']['user_phones']['Update']
 
-export type WhatsAppRefusal = 'no_phone' | 'unverified' | 'no_consent' | 'opted_out' | 'unreachable' | 'unsupported_country' | 'marketing_paused'
+type WhatsAppRefusal = 'no_phone' | 'unverified' | 'no_consent' | 'opted_out' | 'unreachable' | 'unsupported_country' | 'marketing_paused'
 export type WhatsAppRecipient = { ok: true; phone: string } | { ok: false; reason: WhatsAppRefusal }
 
 export const RECIPIENT_COLUMNS = ['phone', 'verified_at', 'contact_consent_at', 'whatsapp_opted_out_at', 'whatsapp_unreachable_at'] as const

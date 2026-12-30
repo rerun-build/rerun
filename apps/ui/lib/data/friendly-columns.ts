@@ -90,7 +90,7 @@ function inferKind(column: EngineDbColumn, values: unknown[]): ColumnKind {
 }
 
 // An INTEGER primary key is the rowid under another name: a counter, never something a person reads.
-export function isRowidAlias(column: EngineDbColumn) {
+function isRowidAlias(column: EngineDbColumn) {
     return column.pk && /INT/i.test(column.type) && /^(id|rowid)$/i.test(column.name)
 }
 

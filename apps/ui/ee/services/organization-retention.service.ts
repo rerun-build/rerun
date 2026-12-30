@@ -65,7 +65,7 @@ async function sendDeletionNotice(supabase: Client, organizationId: string, now:
 // so no workspace hands its credit back to a reserve about to vanish; then each workspace with its
 // machine and its archives, then the organization, its team, its invitations and its domains with it.
 // Whatever resists stops the deletion there, to be tried tomorrow.
-export async function deleteEndedOrganization(supabase: Client, organizationId: string, now: Date = new Date()): Promise<void> {
+async function deleteEndedOrganization(supabase: Client, organizationId: string, now: Date = new Date()): Promise<void> {
     const { data: organization, error } = await readOrganization(supabase, organizationId)
     if (error) throw new Error(error.message)
     if (!organization || organization.status === 'active') return

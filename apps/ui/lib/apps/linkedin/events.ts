@@ -3,7 +3,7 @@ import type { AttachmentRef } from '@/lib/apps/linkup/client'
 import { WAKE_ACCOUNT_HINT, type EnvelopeKind, type LinkupEnvelope, type LinkupPerson, type WakeAccount } from '@/lib/apps/linkup/envelope'
 import { WAKE_EVENT_LABELS, isWakeEvent, type WakeEvent } from './wake-events'
 
-export { WAKE_EVENTS, WAKE_EVENT_LABELS, isWakeEvent, type WakeEvent } from './wake-events'
+export { WAKE_EVENT_LABELS, isWakeEvent, type WakeEvent } from './wake-events'
 
 // What a LinkedIn delivery means to the coworkers woken by it.
 

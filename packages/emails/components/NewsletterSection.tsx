@@ -3,7 +3,7 @@ import { Img, Link, Section, Text } from "@react-email/components";
 import { Button } from "./Button";
 import { theme, text } from "../theme";
 
-export interface NewsletterSectionImage {
+interface NewsletterSectionImage {
   /** Built with newsletterMediaUrl(slug, file). A GIF plays in every client but Outlook desktop,
    *  which freezes it on its first frame, so that frame has to read on its own. */
   src: string;

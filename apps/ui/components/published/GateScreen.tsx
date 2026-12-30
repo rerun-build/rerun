@@ -10,7 +10,7 @@ const BADGE_URL = 'https://rerun.build/?utm_source=published&utm_medium=gate'
 
 export type GateBrand = { name: string; iconUrl: string | null }
 
-export function WorkspaceTile({ brand }: { brand: GateBrand }) {
+function WorkspaceTile({ brand }: { brand: GateBrand }) {
     if (brand.iconUrl) return <Icon src={brand.iconUrl} size="lg" />
     return (
         <span aria-hidden className="flex size-12 shrink-0 items-center justify-center rounded-lg bg-primary/5 text-lg font-semibold text-foreground">

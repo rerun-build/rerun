@@ -76,7 +76,7 @@ export const facePathOf = (facesDirectory: string | null, agentId: string, state
 // The app's icon, copied next to the faces once.
 export const LOGO_FILE_NAME = 'rerun-logo-48.png'
 
-export const logoPathOf = (facesDirectory: string | null) => (facesDirectory ? `${facesDirectory}/${LOGO_FILE_NAME}` : '')
+const logoPathOf = (facesDirectory: string | null) => (facesDirectory ? `${facesDirectory}/${LOGO_FILE_NAME}` : '')
 
 // A face saved by an older version of the app: an older drawing, another size (or no size in its name).
 export const isStaleFace = (fileName: string) => /^buddy-.*\.png$/.test(fileName) && !fileName.endsWith(FACE_FILE_END)

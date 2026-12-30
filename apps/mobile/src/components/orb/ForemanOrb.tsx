@@ -20,7 +20,7 @@ import { ORB_CENTER as CENTER, ORB_RADIUS as RADIUS, advance, layerTransform, re
 // moved by its transform. Moved inside one drawing instead, every frame committed the whole screen's
 // tree and painted the ball again, which held the main thread of an iPhone at 95%.
 
-export type OrbState = 'idle' | 'thinking'
+type OrbState = 'idle' | 'thinking'
 
 const FLOOR = CENTER.y + RADIUS
 const MARGIN = 2

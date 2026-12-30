@@ -60,7 +60,7 @@ export function withBusyRetry<T>(fn: () => Promise<T>): Promise<T> {
     return withRetry(fn, { delaysMs: RETRY_DELAYS, retryOnError: e => BUSY.test((e as Error).message ?? ''), wait: delay => sleep(delay * (1 + Math.random())) })
 }
 
-export function serializeValue(value: unknown): unknown {
+function serializeValue(value: unknown): unknown {
     if (typeof value === 'bigint') return value.toString()
     if (value instanceof Uint8Array) return `<blob ${value.length} bytes>`
     if (value instanceof ArrayBuffer) return `<blob ${value.byteLength} bytes>`
@@ -360,7 +360,7 @@ function blankSqlStringsAndComments(sql: string): string {
     return blankSqlTokens(sql, true)
 }
 
-export function blankSqlLiterals(sql: string): string {
+function blankSqlLiterals(sql: string): string {
     return blankSqlTokens(sql, false)
 }
 

@@ -93,7 +93,7 @@ export function usageOf(value: unknown): OpenRouterUsage | undefined {
 // On a call served with a provider key of the account (`is_byok`), `cost` is OpenRouter's fee alone
 // and what the provider billed comes apart in `upstream_inference_cost`. On any other call
 // `upstream_inference_cost` repeats `cost`, so it is counted once.
-export function usageCost(usage: OpenRouterUsage): number | undefined {
+function usageCost(usage: OpenRouterUsage): number | undefined {
     if (typeof usage.cost !== 'number') return undefined
     const upstream = usage.cost_details?.upstream_inference_cost
     if (typeof upstream !== 'number') return usage.cost

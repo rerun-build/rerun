@@ -17,7 +17,7 @@ type MovementInsert = Database['public']['Tables']['organization_credit_movement
 type MovementUpdate = Database['public']['Tables']['organization_credit_movements']['Update']
 type WorkspaceUpdate = Database['public']['Tables']['workspaces']['Update']
 
-export type CreditMovementKind = 'purchase' | 'adjustment' | 'allocation' | 'take_back'
+type CreditMovementKind = 'purchase' | 'adjustment' | 'allocation' | 'take_back'
 
 const MOVEMENT_COLUMNS = ['id', 'organization_id', 'seq', 'kind', 'micros', 'balance_after', 'workspace_id', 'workspace_name', 'actor_user_id', 'note', 'request_id', 'applied_at', 'reversal_of', 'created_at'] as const
 

@@ -26,7 +26,7 @@ export function WhatsNewCornerCard({ className }: { className?: string }) {
 
 // The announcement waits in a corner instead of opening a dialog over the app: it is read when the
 // person chooses to, and closing it marks it read like the dialog does.
-export function WhatsNewCorner({ entries, onOpen, onDismiss, className }: WhatsNewCornerProps) {
+function WhatsNewCorner({ entries, onOpen, onDismiss, className }: WhatsNewCornerProps) {
     const t = useTranslations('changelog.corner')
     const entry = entries[0]
     if (!entry) return null

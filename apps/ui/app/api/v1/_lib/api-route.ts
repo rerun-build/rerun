@@ -22,7 +22,7 @@ import { featureNeedsOf } from './feature-needs'
 // member whose role holds it (billing, AI providers); any other member gets a 403.
 type AuthLevel = 'public' | 'user' | 'member' | { permission: PermissionKey }
 
-export type UserContext = { user: User; supabase: SupabaseClient<Database> }
+type UserContext = { user: User; supabase: SupabaseClient<Database> }
 
 type ContextFor<A extends AuthLevel> = A extends 'public' ? null : A extends 'user' ? UserContext : WorkspaceContext
 

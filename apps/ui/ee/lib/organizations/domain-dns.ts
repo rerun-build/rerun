@@ -2,8 +2,8 @@ import { Resolver } from 'node:dns/promises'
 
 export type DnsResolver = { cname(name: string): Promise<string[]>; a(name: string): Promise<string[]>; txt(name: string): Promise<string[]> }
 
-export type Routing = 'here' | 'elsewhere' | 'none' | 'unknown'
-export type Ownership = 'proven' | 'missing' | 'unknown'
+type Routing = 'here' | 'elsewhere' | 'none' | 'unknown'
+type Ownership = 'proven' | 'missing' | 'unknown'
 export type DomainReading = { routing: Routing; ownership: Ownership }
 
 const NO_SUCH_RECORD = new Set(['ENOTFOUND', 'ENODATA', 'NXDOMAIN', 'NOTFOUND'])

@@ -3,7 +3,7 @@ import { screenAppName } from '@rerun/contracts'
 // One step of a coworker on a window of a linked computer, as the thread names it: what it did, in
 // which app, or why it was refused. Read from the call and its answer (`remote_screen`).
 
-export type ScreenStepKey =
+type ScreenStepKey =
     | 'look'
     | 'click'
     | 'clickOn'
@@ -32,7 +32,7 @@ export type ScreenStepKey =
     | 'notDone'
 
 // The refusals that carry a second line saying what to do (`why.*`).
-export type ScreenStepWhy = 'outsideWindow' | 'locked' | 'asleep' | 'paused' | 'offline' | 'screenRecordingOff' | 'notShared' | 'refused'
+type ScreenStepWhy = 'outsideWindow' | 'locked' | 'asleep' | 'paused' | 'offline' | 'screenRecordingOff' | 'notShared' | 'refused'
 
 export type ScreenStepIcon = 'monitor' | 'pointer' | 'hand' | 'ban' | 'lock' | 'moon' | 'pause' | 'shield'
 

@@ -1,6 +1,6 @@
 import { z } from 'zod'
 
-export const CAPTCHA_PROVIDERS = ['turnstile', 'hcaptcha'] as const
+const CAPTCHA_PROVIDERS = ['turnstile', 'hcaptcha'] as const
 export type CaptchaProvider = (typeof CAPTCHA_PROVIDERS)[number]
 
 // What a browser hands the server as proof it is not a script: the token, and which service minted it.

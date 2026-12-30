@@ -9,7 +9,7 @@ export type Evidence = { id: string; source: string; topic: string; text: string
 
 export type EvidenceDraft = Omit<Evidence, 'id'>
 
-export type ExistingAgent = { name: string; description: string }
+type ExistingAgent = { name: string; description: string }
 
 export type CompanyDossier = {
     workspaceId: number
@@ -91,7 +91,7 @@ export type StepData = {
     select: Selection
 }
 
-export type StepOutput<K extends SuggestStep = SuggestStep> = { data: StepData[K]; highlights: string[]; cost?: CollectorCost }
+type StepOutput<K extends SuggestStep = SuggestStep> = { data: StepData[K]; highlights: string[]; cost?: CollectorCost }
 
 export type SuggestEvent = { type: 'running'; step: SuggestStep } | { [K in SuggestStep]: { type: 'done'; step: K; durationMs: number; output: StepOutput<K> } }[SuggestStep] | { type: 'error'; step: SuggestStep; durationMs: number; error: string } | { type: 'end'; durationMs: number }
 

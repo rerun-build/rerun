@@ -20,7 +20,7 @@ type SlackRelay = { botToken: string; botUserId: string | null; address: SlackAd
 
 // The Slack thread a conversation answers in, with what posting there takes. Null for a conversation
 // that did not start in Slack, or whose coworker is no longer in it.
-export async function slackRelayOf(supabase: Client, workspaceId: number, agentId: string, conversationId: string): Promise<SlackRelay | null> {
+async function slackRelayOf(supabase: Client, workspaceId: number, agentId: string, conversationId: string): Promise<SlackRelay | null> {
     const { data: session } = await selectMaybeSingle(supabase, 'sessions', ['channel', 'channel_run_id'] as const, { id: conversationId, agent_id: agentId })
     const address = parseChannelKey(session?.channel)
     if (!address) return null

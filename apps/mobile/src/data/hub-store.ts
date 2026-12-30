@@ -16,7 +16,7 @@ export type HubState<T> = { value: T | null; fresh: boolean; failed: boolean }
 // `again`: a read asked for while another was on its way, which may predate what it was asked to catch.
 type Slot<T> = { state: HubState<T>; listeners: Set<() => void>; loading: Promise<T> | null; again: Promise<T> | null; readAt: number; persisted?: Persisted<T> }
 
-export const FRESH_FOR_MS = 30_000
+const FRESH_FOR_MS = 30_000
 
 const EMPTY: HubState<never> = { value: null, fresh: false, failed: false }
 const slots = new Map<string, Slot<unknown>>()

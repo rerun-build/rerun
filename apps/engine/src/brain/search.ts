@@ -4,8 +4,8 @@ import { embedText } from '../memory/embed.js'
 import { toMatchQuery } from '../lib/fts.js'
 import { parseTags } from './pages.js'
 
-export type BrainPassage = { heading: string; content: string }
-export type BrainHit = { slug: string; title: string; type: BrainPageType; passages: BrainPassage[]; score: number; tags: string[]; spaceId: string | null }
+type BrainPassage = { heading: string; content: string }
+type BrainHit = { slug: string; title: string; type: BrainPageType; passages: BrainPassage[]; score: number; tags: string[]; spaceId: string | null }
 
 export type BrainSearchOptions = {
     limit?: number

@@ -90,7 +90,3 @@ export function closeFindBar(): void {
     }
     current.view.webContents.close()
 }
-
-export function isFindBarContents(id: number): boolean {
-    return bar?.view.webContents.id === id
-}

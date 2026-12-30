@@ -11,7 +11,7 @@ import { holdOnBoard } from '@/lib/foreman/push-to-talk'
 import { transcribeVoiceRecording } from '@/lib/voice/client'
 import { useForemanStore } from '@/stores/foreman.store'
 
-export type ForemanVoiceStatus = 'idle' | 'listening' | 'transcribing'
+type ForemanVoiceStatus = 'idle' | 'listening' | 'transcribing'
 
 /**
  * Space held on the board records, letting go transcribes and hands the words to the Foreman as if

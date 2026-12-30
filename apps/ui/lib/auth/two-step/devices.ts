@@ -1,7 +1,7 @@
 import { parseDesktopShellUserAgent } from '@rerun/contracts'
 
 export type DeviceOs = 'macOS' | 'Windows' | 'Linux' | 'iOS' | 'Android' | 'ChromeOS'
-export type DeviceBrowser = 'Chrome' | 'Safari' | 'Firefox' | 'Edge' | 'Opera' | 'Brave' | 'Arc'
+type DeviceBrowser = 'Chrome' | 'Safari' | 'Firefox' | 'Edge' | 'Opera' | 'Brave' | 'Arc'
 
 // What "Where you're signed in" says of a session, from the user agent its sign-in came from.
 export type SessionDevice =

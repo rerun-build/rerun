@@ -4,7 +4,7 @@
 import { AGENT_SPAN, CONTAINER_SIDES, containerCellRange, containerFaceCenter, type ContainerSide } from '@/lib/board/iso'
 
 export const SPACE_SIZE = 8
-export const SPACE_GAP = 1
+const SPACE_GAP = 1
 
 // One face of a Box's diamond. Each looks along a grid direction: 'top-right' → decreasing row,
 // 'bottom-right' → increasing col, 'bottom-left' → increasing row, 'top-left' → decreasing col.

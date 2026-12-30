@@ -56,7 +56,7 @@ const MAX_REASON_REFUSALS = 2
 
 export type CancelInput = { comeback: CancelComeback; comment: string }
 
-export type CancelReasonCheckResult = { genuine: boolean; reason: CancelReason }
+type CancelReasonCheckResult = { genuine: boolean; reason: CancelReason }
 
 export type CancelFlowProps = {
     state: CancelFlowState

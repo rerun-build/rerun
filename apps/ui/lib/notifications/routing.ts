@@ -5,7 +5,7 @@ import { coworkerRuleOf, isScheduledSource, normalizeNotificationPrefs, taskRule
 // Why a notification reaches someone, stored per recipient in `notifications.recipients` and shown
 // under the inbox row. `workspace` is news for every member, like a budget running out. `mentioned` is
 // a teammate calling them into a conversation with `@`.
-export const NOTIFICATION_REASONS = ['mine', 'participant', 'followed', 'all_activity', 'everything', 'workspace', 'mentioned'] as const
+const NOTIFICATION_REASONS = ['mine', 'participant', 'followed', 'all_activity', 'everything', 'workspace', 'mentioned'] as const
 
 export type NotificationReason = (typeof NOTIFICATION_REASONS)[number]
 
@@ -47,7 +47,7 @@ export type RoutedMember = { id: string; prefs: unknown }
 
 // Nobody is watching a run that nobody started from a message: a cron, a webhook, one coworker
 // calling another. It reaches whoever follows the coworker.
-export function isUnattended(event: Pick<RoutedEvent, 'source' | 'authorId' | 'participantIds'>): boolean {
+function isUnattended(event: Pick<RoutedEvent, 'source' | 'authorId' | 'participantIds'>): boolean {
     return isScheduledSource(event.source) || (!event.authorId && event.participantIds.length === 0)
 }
 

@@ -16,7 +16,7 @@ const LAST_USED_STAMP_INTERVAL_MS = 5 * 60_000
 
 const API_KEY_AUTH_COLUMNS = ['id', 'name', 'workspace_id', 'revoked_at', 'created_by_user_id', 'expires_at', 'scope', 'bound_agent_id', 'tool_access'] as const
 
-export type ApiKeyScope = 'account' | 'agent_import' | 'read_only' | 'custom'
+type ApiKeyScope = 'account' | 'agent_import' | 'read_only' | 'custom'
 
 const API_KEY_SCOPES: readonly ApiKeyScope[] = ['account', 'agent_import', 'read_only', 'custom']
 

@@ -39,4 +39,3 @@ export const buttonVariants = cva("group/button inline-flex shrink-0 items-cente
 })
 
 export type ButtonVariantProps = VariantProps<typeof buttonVariants>
-export type ButtonVariant = NonNullable<ButtonVariantProps['variant']>

@@ -17,7 +17,7 @@ export type BrainPageFile = BrainPageSummary & { content: string; sources: strin
 
 export const SEED_AUTHOR = 'seed'
 
-export type PageInput = { title: string; type: BrainPageType; content: string; sources: string[] }
+type PageInput = { title: string; type: BrainPageType; content: string; sources: string[] }
 
 export type WritePageInput = PageInput & {
     author: string

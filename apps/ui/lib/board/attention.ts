@@ -1,8 +1,6 @@
 import { ATTENTION_STATUSES as ATTENTION_STATUS_LIST } from '@rerun/contracts'
 import type { SessionEntry, SessionStatus } from '@/lib/board/types'
 
-export { ATTENTION_STATUS_META as STATUS_META } from '@rerun/ui/inbox'
-
 export const ATTENTION_STATUSES = new Set<SessionStatus>(ATTENTION_STATUS_LIST)
 
 // For setting aside the conversations in error alone, once the error has been seen or cleared.

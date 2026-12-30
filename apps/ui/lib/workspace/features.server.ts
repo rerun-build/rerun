@@ -68,10 +68,6 @@ export function assertActorFeature(actor: Actor, feature: WorkspaceFeature): Pro
     return assertActorNeeds(actor, [{ feature }])
 }
 
-export function assertActorCoworkerConfig(actor: Actor, level: 'view' | 'edit'): Promise<void> {
-    return assertActorNeeds(actor, [{ coworkerConfig: level }])
-}
-
 // A tool of the account server, the Chief of Staff or a coworker's hub, with the arguments it came with:
 // the organization leaves it open and the caller's role holds what it needs.
 export async function assertToolAllowed(actor: Actor, tool: string, args?: Record<string, unknown>): Promise<void> {

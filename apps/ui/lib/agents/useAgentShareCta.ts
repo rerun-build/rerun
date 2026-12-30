@@ -17,9 +17,9 @@ import { useSession } from '@/supabase/session/SessionProvider'
 // Adding a shared agent is two doors rather than the template's three: have a plan, place the
 // agent. There is nothing to buy, so nothing sits between them. Same ladder, same parking on the
 // way to Stripe, one rung shorter.
-export type ShareGate = 'plan' | 'place'
+type ShareGate = 'plan' | 'place'
 
-export type ShareStep = { label: string; caption: string; icon: LucideIcon }
+type ShareStep = { label: string; caption: string; icon: LucideIcon }
 
 export type AgentShareCta = {
     gate: ShareGate

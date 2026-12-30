@@ -122,7 +122,7 @@ function suggestedName(): string {
     return (name || t('computer.defaultName')).slice(0, 100)
 }
 
-export function remoteComputerState(): DesktopRemoteComputerState {
+function remoteComputerState(): DesktopRemoteComputerState {
     const settings = localSettings()
     const links = readLinks()
     return {
@@ -236,7 +236,7 @@ function setLocal(patch: { paused?: boolean; workDir?: string; screen?: boolean;
     return remoteComputerState()
 }
 
-export function setComputerPaused(paused: boolean): DesktopRemoteComputerState {
+function setComputerPaused(paused: boolean): DesktopRemoteComputerState {
     if (paused && screenSupported()) screen().end('paused')
     return setLocal({ paused })
 }

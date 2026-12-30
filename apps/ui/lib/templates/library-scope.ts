@@ -19,7 +19,7 @@ import { ORGANIZATION_REACH_COLUMNS, templateReaches, type OrganizationReachRow,
 export type LibraryScope = TemplateViewer & { rerunTemplates: boolean }
 
 // A visitor with no workspace: Rerun's templates only.
-export const OUTSIDE_SCOPE: LibraryScope = { workspaceId: 0, organizationId: null, organizationStaff: false, rerunTemplates: true }
+const OUTSIDE_SCOPE: LibraryScope = { workspaceId: 0, organizationId: null, organizationStaff: false, rerunTemplates: true }
 
 // Of the team: staff in a client's workspace, or a member of the organization in one of its own.
 export async function libraryScopeOf(supabase: SupabaseClient<Database>, viewer: { workspaceId: number; organizationStaff?: boolean; userId?: string | null }): Promise<LibraryScope> {
@@ -43,7 +43,7 @@ export function libraryStatusesFor(isAdmin: boolean): TemplateStatus[] {
 }
 
 // The organization's templates this scope reaches, with `columns` and the reach.
-export async function organizationTemplatesInScope<K extends keyof TemplateRow>(supabase: SupabaseClient<Database>, scope: LibraryScope, columns: readonly K[]): Promise<Pick<TemplateRow, K | ReachColumn>[]> {
+async function organizationTemplatesInScope<K extends keyof TemplateRow>(supabase: SupabaseClient<Database>, scope: LibraryScope, columns: readonly K[]): Promise<Pick<TemplateRow, K | ReachColumn>[]> {
     if (!scope.organizationId) return []
     const { data } = await selectMany(supabase, 'templates', [...new Set<keyof TemplateRow>([...columns, ...ORGANIZATION_REACH_COLUMNS])], { organization_id: scope.organizationId }, { column: 'title' })
     return ((data ?? []) as unknown as Pick<TemplateRow, K | ReachColumn>[]).filter(row => templateReaches(row, scope))

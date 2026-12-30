@@ -4,7 +4,7 @@ import { liveActivityLabel, type LiveActivityCopy } from '@/lib/agent-chat-loade
 
 import { isEngineHitl, type PendingWidget } from './pending-widget'
 
-export type ForemanDockReply = { id: string; text: string }
+type ForemanDockReply = { id: string; text: string }
 
 /** What the parked Foreman shows of a conversation whose column is closed. */
 export type ForemanDockFeed = {

@@ -5,7 +5,7 @@ import { CollectorSkipped, type Collector } from './types'
 
 const DEFAULT_ACTOR = 'compass/crawler-google-places'
 
-export type GooglePlace = {
+type GooglePlace = {
     title?: string
     categoryName?: string
     categories?: string[]

@@ -17,9 +17,9 @@ export type ComputerGrant = { computer: string; commands: Set<string>; cwd: stri
 type StoredMessage = { role: string; contentJson: string; createdAt?: string }
 type ContentPart = { type?: string; toolCallId?: string; toolName?: string; input?: unknown; output?: { type?: string; value?: unknown } }
 
-export const SCREEN_TOOL = 'remote_screen'
+const SCREEN_TOOL = 'remote_screen'
 // What `remote_screen` answers once the session is over: given back, taken back or stopped.
-export const SCREEN_SESSION_OVER = new Set(['ended', 'gave_back'])
+const SCREEN_SESSION_OVER = new Set(['ended', 'gave_back'])
 
 // The same command, whatever the spaces around and between its words.
 export const normalizeCommand = (command: string): string => command.trim().replace(/\s+/g, ' ')

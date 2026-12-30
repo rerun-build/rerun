@@ -9,7 +9,7 @@ export function isSharedConversation(authorIds: Iterable<string>): boolean {
     return new Set(authorIds).size > 1
 }
 
-export function senderTag(name: string): string {
+function senderTag(name: string): string {
     return `<sender>${name.replace(/[<>]/g, '')}</sender>`
 }
 

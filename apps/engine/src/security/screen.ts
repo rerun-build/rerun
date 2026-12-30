@@ -5,7 +5,7 @@ import { HUB_ROUTES, hubLinked, hubRead, type HubCaller } from '../runtime/hub-f
 
 // How long a text waits on the hub's screening before it goes through as it is: a piece takes ~210 ms
 // and the pieces are asked together, so this only bites when the hub or the model is in trouble.
-export const SCREEN_TIMEOUT_MS = 2000
+const SCREEN_TIMEOUT_MS = 2000
 
 const UNAVAILABLE: ScreenResponse = { verdict: 'unavailable', confidence: null, withheld: [] }
 

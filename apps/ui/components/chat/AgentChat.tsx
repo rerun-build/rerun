@@ -75,8 +75,6 @@ import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode, type RefObject } from 'react'
 import { toast } from 'sonner'
 
-export type { AgentChatSessionInsert } from '@/components/chat/agent-chat/useCoworkerConversation'
-
 const SCROLL_FADE = 32
 
 type AgentChatProps = {

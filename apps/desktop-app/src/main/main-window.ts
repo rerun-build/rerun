@@ -189,7 +189,7 @@ function hostOf(origin: string): string {
     return parseUrl(origin)?.host ?? origin
 }
 
-export function showOfflinePage(reason: 'offline' | 'unavailable'): void {
+function showOfflinePage(reason: 'offline' | 'unavailable'): void {
     const window = getMainWindow()
     if (!window || !currentOrigin) return
     void window.loadURL(localPageUrl('offline', { host: hostOf(currentOrigin), reason, theme: currentTheme() }))

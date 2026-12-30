@@ -6,7 +6,7 @@ import { ChevronFirstIcon, ChevronLastIcon, ChevronLeftIcon, ChevronRightIcon } 
 import { formatNumber } from '@rerun/i18n/format'
 import { useLocale, useTranslations } from 'next-intl'
 
-export const PAGE_SIZES = [25, 50, 100, 250]
+const PAGE_SIZES = [25, 50, 100, 250]
 
 type DataBrowserPaginationProps = {
     pageIndex: number

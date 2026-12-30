@@ -7,7 +7,7 @@ import { discardBody } from './discard-body'
 
 const FETCH_TIMEOUT_MS = 10_000
 // A public address answers whatever it likes, for as long as it likes: past this, reading its answer fails.
-export const PUBLIC_FETCH_MAX_BYTES = 10 * 1024 * 1024
+const PUBLIC_FETCH_MAX_BYTES = 10 * 1024 * 1024
 const MAX_REDIRECTS = 3
 
 const NON_PUBLIC = new BlockList()

@@ -6,7 +6,7 @@ export const HALF_LIFE_HOURS: Record<string, number> = {
     task: 72,
 }
 
-export const DEFAULT_HALF_LIFE_HOURS = 504
+const DEFAULT_HALF_LIFE_HOURS = 504
 export const DORMANT_THRESHOLD = 0.15
 export const ARCHIVE_THRESHOLD = 0.05
 

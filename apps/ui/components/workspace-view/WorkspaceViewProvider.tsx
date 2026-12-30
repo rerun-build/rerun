@@ -19,7 +19,7 @@ export function WorkspaceViewProvider({ initialView, children }: { initialView: 
     return <InitialViewContext.Provider value={initialView}>{children}</InitialViewContext.Provider>
 }
 
-export function useWorkspaceViewPreference(): WorkspaceView | null {
+function useWorkspaceViewPreference(): WorkspaceView | null {
     const chosen = useWorkspaceViewStore(s => s.preference)
     const initial = useContext(InitialViewContext)
     return chosen ?? initial

@@ -8,7 +8,7 @@ export const DOCK_WINDOW_WIDTH = 440
 
 // The rail never sits flush against the top or the bottom of the screen: the same margin the page
 // keeps when it follows the pointer.
-export const DOCK_DRAG_MARGIN = 40
+const DOCK_DRAG_MARGIN = 40
 
 const DOCK_MAX_HEIGHT = 10_000
 

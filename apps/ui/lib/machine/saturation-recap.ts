@@ -3,7 +3,7 @@ import type { MachineSaturationRecap, MachineSaturationSamples } from '@rerun/co
 const MINUTE_MS = 60_000
 const HOUR_MS = 60 * MINUTE_MS
 
-export const SATURATION_RECAP_HOURS = 24
+const SATURATION_RECAP_HOURS = 24
 export const SATURATION_RECAP_WINDOW_MS = SATURATION_RECAP_HOURS * HOUR_MS
 
 // A burst of work saturates a machine for a minute or two and passes: only a stretch of at least this

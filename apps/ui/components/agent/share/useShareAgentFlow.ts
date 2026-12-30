@@ -9,7 +9,7 @@ import type { AgentSharePlan } from '@/lib/agents/share-create'
 
 export type ShareRefusal = { ok: false; error: string } & Pick<Refusal, 'code' | 'params'>
 
-export type SharePlanResult = { ok: true; plan: AgentSharePlan } | ShareRefusal
+type SharePlanResult = { ok: true; plan: AgentSharePlan } | ShareRefusal
 export type ShareCreateResult = { ok: true; url: string; warnings: string[]; reused: boolean } | ShareRefusal
 
 // One action per prop, each answering a discriminated result rather than throwing, so the same flow
@@ -25,7 +25,7 @@ export type ShareActions = {
 // agent wants a colleague, not the archives of a client. Turning one on is a deliberate act.
 const DEFAULT_INCLUDE: AgentShareInclude = { memories: false, database: false, files: false }
 
-export type ShareStep = 'configure' | 'link'
+type ShareStep = 'configure' | 'link'
 
 export type ShareFlow = {
     step: ShareStep

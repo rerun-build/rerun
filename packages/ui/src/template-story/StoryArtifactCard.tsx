@@ -22,7 +22,7 @@ const TICK = { duration: 0.42, ease: [0.22, 1, 0.36, 1] as const }
 // card floats higher to clear the raised hand, which a stem down to the tile would cross.
 const STEM_PX = 38
 
-export type StoryCardHeader = { name: string; icon: string | null }
+type StoryCardHeader = { name: string; icon: string | null }
 
 export type StoryArtifactPlacement = {
     key: string

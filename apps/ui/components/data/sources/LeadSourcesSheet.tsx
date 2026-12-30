@@ -15,7 +15,7 @@ import type { CellSource, RowSources } from './table-sources'
 
 export type LeadField = { key: string; label: string; value: ReactNode; source?: CellSource }
 
-export function FieldSourceDetails({ cell }: { cell: CellSource }) {
+function FieldSourceDetails({ cell }: { cell: CellSource }) {
     const locale = useLocale()
     const t = useTranslations('data.sources')
     return (
@@ -61,7 +61,7 @@ function FieldRowContent({ field }: { field: LeadField }) {
 }
 
 /** Every field of a row, each traced one with the logo of where it came from; a tap tells the rest. */
-export function LeadFieldList({ fields, className }: { fields: readonly LeadField[]; className?: string }) {
+function LeadFieldList({ fields, className }: { fields: readonly LeadField[]; className?: string }) {
     return (
         <div className={cn('flex flex-col rounded-xl border border-border bg-background', className)}>
             {fields.map(field =>
@@ -88,7 +88,7 @@ export function LeadFieldList({ fields, className }: { fields: readonly LeadFiel
 
 type Row = Record<string, unknown>
 
-export function leadFields(row: Row, columns: readonly FriendlyColumn[], sources: RowSources | null, tones?: Record<string, BadgeTone>): LeadField[] {
+function leadFields(row: Row, columns: readonly FriendlyColumn[], sources: RowSources | null, tones?: Record<string, BadgeTone>): LeadField[] {
     const currency = rowCurrency(row)
     return columns
         .filter(column => column.kind === 'boolean' || !isEmpty(row[column.key]))

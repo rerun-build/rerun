@@ -136,7 +136,7 @@ async function grantOf(actor: Actor, spaceId: string): Promise<AccessLevel | nul
     return toAccessLevel(data?.access)
 }
 
-export async function spaceAccessFor(actor: Actor, space: { id: string; workspace_id: number; visibility: string | null }): Promise<BoxAccess> {
+async function spaceAccessFor(actor: Actor, space: { id: string; workspace_id: number; visibility: string | null }): Promise<BoxAccess> {
     if (space.workspace_id !== actor.workspaceId) return 'none'
     return boxAccessOf(actor, space, await grantOf(actor, space.id))
 }

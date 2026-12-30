@@ -3,7 +3,7 @@ import type { TemplateCategory } from '@rerun/contracts'
 // The job function the survey asked before the company website replaced it. Nothing writes these
 // any more: they are kept so a user row from that version still promotes the right template
 // category when the library opens.
-export const WORK_TYPES = [
+const WORK_TYPES = [
     'business-owner',
     'software-engineering',
     'finance',
@@ -47,6 +47,6 @@ export function workTypeTemplateCategory(workType: string | null | undefined): T
     return TEMPLATE_CATEGORY_BY_WORK_TYPE[workType]
 }
 
-export function isWorkType(value: string): value is WorkType {
+function isWorkType(value: string): value is WorkType {
     return (WORK_TYPES as readonly string[]).includes(value)
 }

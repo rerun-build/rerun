@@ -17,7 +17,7 @@ import { sessionWebCache } from './web-cache.js'
 import { productName, productText } from '../../brand/brand.js'
 import { paidDataOfferedSoFar } from '../../paid-data/price.js'
 
-export const FETCH_TIMEOUT_MS = 30_000
+const FETCH_TIMEOUT_MS = 30_000
 const SEARCH_TIMEOUT_MS = 15_000
 const HUB_FETCH_TIMEOUT_MS = 60_000
 const MAX_REDIRECTS = 10

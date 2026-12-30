@@ -5,7 +5,7 @@ import { useClientValue } from '@rerun/ui/primitives'
 
 export type LastSignInMethod = OAuthProvider | AuthMethod | 'passkey'
 
-export function isLastSignInMethod(value: unknown): value is LastSignInMethod {
+function isLastSignInMethod(value: unknown): value is LastSignInMethod {
     return value === 'email' || value === 'phone' || value === 'passkey' || isOAuthProvider(value)
 }
 

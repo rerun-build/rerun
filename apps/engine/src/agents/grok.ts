@@ -109,7 +109,7 @@ const grokResponsesMiddleware: LanguageModelMiddleware = {
     transformParams: async ({ params }) => ({ ...params, providerOptions: { ...params.providerOptions, openai: { ...params.providerOptions?.openai, store: false, forceReasoning: true } } }),
 }
 
-export class GrokModelError extends Error {
+class GrokModelError extends Error {
     constructor(message: string) {
         super(message)
         this.name = 'GrokModelError'

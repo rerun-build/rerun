@@ -3,7 +3,7 @@ import * as React from 'react'
 import { cn } from '../cn'
 import { OptionalMark } from './optional-mark'
 
-export interface FieldProps {
+interface FieldProps {
     label?: string
     /** Rendered right after the title, in the column layout only (a badge, a dot). */
     labelTrailing?: React.ReactNode

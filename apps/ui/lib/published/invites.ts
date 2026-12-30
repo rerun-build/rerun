@@ -5,7 +5,7 @@ import { AppError } from '@/lib/i18n/action-error'
 // Kept apart from access.ts, which the share dialog imports in the browser: its refusals carry codes
 // whose English pack has no business in the client bundle.
 const DOMAIN = /^@[a-z0-9-]+(\.[a-z0-9-]+)+$/
-export const MAX_INVITES = 50
+const MAX_INVITES = 50
 
 // Emails and whole domains (`@client.com`), trimmed, lowercased and deduplicated. A bare
 // `client.com` reads as the domain.

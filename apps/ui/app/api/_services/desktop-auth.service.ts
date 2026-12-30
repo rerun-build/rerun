@@ -21,7 +21,7 @@ const VERIFIER_PATTERN = /^[A-Za-z0-9\-._~]{43,128}$/
 const CHALLENGE_PATTERN = /^[A-Za-z0-9_-]{43}$/
 const CODE_PATTERN = /^[A-Za-z0-9_-]{43}$/
 
-export type DesktopAuthRefusal = 'invalid' | 'expired' | 'unavailable'
+type DesktopAuthRefusal = 'invalid' | 'expired' | 'unavailable'
 export type DesktopAuthRedemption = { ok: true; userId: string } | { ok: false; reason: DesktopAuthRefusal }
 
 function sha256(value: string): Buffer {

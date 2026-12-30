@@ -46,7 +46,7 @@ export function isLatestUserMessage(messages: readonly MessageLike[], index: num
 // Where a session on a window of a linked computer stands, read from the thread after the yes:
 // still driving while the run it started streams, or over (given back, taken back, stopped, or the
 // computer could not go on).
-export type ScreenSessionEnd = 'done' | 'taken_back' | 'stopped' | 'other'
+type ScreenSessionEnd = 'done' | 'taken_back' | 'stopped' | 'other'
 export type ScreenSessionState = { window: string; running: boolean; ended: ScreenSessionEnd | null }
 
 const END_OF: Record<string, ScreenSessionEnd> = { taken_back: 'taken_back', stopped: 'stopped', done: 'done' }

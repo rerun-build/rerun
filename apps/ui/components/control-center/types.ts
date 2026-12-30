@@ -2,7 +2,7 @@ import type { SearchFilter, SearchSource } from '@/lib/control-center/global-sea
 import type { BadgeTone } from '@rerun/ui/primitives'
 import type { ComponentType } from 'react'
 
-export type ControlRowLeading = { kind: 'agent'; agentId: string } | { kind: 'assistant' } | { kind: 'icon'; icon: ComponentType<{ className?: string }> }
+type ControlRowLeading = { kind: 'agent'; agentId: string } | { kind: 'assistant' } | { kind: 'icon'; icon: ComponentType<{ className?: string }> }
 
 export type ControlRow = {
     // Lowercase and free of spaces: cmdk uses it as the row's selection value.

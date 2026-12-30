@@ -114,7 +114,7 @@ async function trimTransparentPng(bytes: Uint8Array): Promise<Uint8Array> {
     }
 }
 
-export type BrandIconResult = {
+type BrandIconResult = {
     source: 'simple-icons' | 'logo.dev'
     matched: string // the Simple Icons slug or the logo.dev domain that produced the icon
     domain: string
@@ -151,7 +151,7 @@ export async function buildBrandIcon(slug: string, website: string): Promise<Bra
     return { source: 'logo.dev', matched: domain, domain, tone, iconUrl, sourceUrl, cutoutUrl }
 }
 
-export type ReclassifyBrandIconsResult = {
+type ReclassifyBrandIconsResult = {
     updated: Array<{ slug: string; before: string; after: string; tone: BrandIconTone }>
     failed: Array<{ slug: string; error: string }>
     templatesUpdated: string[]

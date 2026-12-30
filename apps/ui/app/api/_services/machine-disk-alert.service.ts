@@ -21,10 +21,10 @@ type Client = SupabaseClient<Database>
 // The webhooks hear of a disk at two thresholds, 80 % then 95 %, each once per crossing: what they
 // are told is part of the public API (`threshold_percent`). The admins get one email, at 90 %, and
 // one per 30 days at most whatever the disk does: an email at every crossing taught them to ignore it.
-export const DISK_WEBHOOK_TIERS = [80, 95] as const
+const DISK_WEBHOOK_TIERS = [80, 95] as const
 export type DiskWebhookTier = (typeof DISK_WEBHOOK_TIERS)[number]
 
-export const DISK_EMAIL_PERCENT = 90
+const DISK_EMAIL_PERCENT = 90
 const DISK_EMAIL_EVERY_MS = 30 * 24 * 60 * 60_000
 
 // A threshold is closed once the disk has gone back this far under it, so a disk hovering on it

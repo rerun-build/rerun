@@ -6,7 +6,7 @@ import { createHmac, timingSafeEqual } from 'node:crypto'
 
 // A delivery older than this is refused even with a valid signature: a captured request replayed
 // later must not wake a coworker again.
-export const SIGNATURE_TOLERANCE_SECONDS = 5 * 60
+const SIGNATURE_TOLERANCE_SECONDS = 5 * 60
 
 export function verifyLinkupSignature(secret: string, timestamp: string, signature: string, rawBody: string, nowSeconds: number): boolean {
     if (!signature.startsWith('v1=') || !/^\d+$/.test(timestamp)) return false

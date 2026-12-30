@@ -4,7 +4,7 @@ import { TableIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 import { ViewerPage, ViewerTopBar } from './ViewerChrome'
 
-export const MAX_CSV_ROWS = 5000
+const MAX_CSV_ROWS = 5000
 
 export function CsvViewer({ slug, name, text, textTruncated }: { slug: string; name: string; text: string; textTruncated: boolean }) {
     const t = useTranslations('published.csv')

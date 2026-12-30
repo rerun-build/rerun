@@ -19,7 +19,7 @@ export function transcriptRanges(messages: readonly Identified[], starts: readon
     return indices.map((from, k) => ({ key: starts[k], from, to: indices[k + 1] ?? messages.length }))
 }
 
-export function openingStart(messages: readonly Identified[]): string {
+function openingStart(messages: readonly Identified[]): string {
     return messages[Math.max(0, messages.length - OPENING_MESSAGES)].id
 }
 

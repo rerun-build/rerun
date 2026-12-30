@@ -43,7 +43,7 @@ export function BrainChangeBlock({ change }: { change: BrainChange }) {
 
 export type BrainChangeUndo = 'idle' | 'pending' | 'done'
 
-export function BrainChangeCard({ change, undo, onUndo, onOpen }: { change: BrainChange; undo: BrainChangeUndo; onUndo?: () => void; onOpen: () => void }) {
+function BrainChangeCard({ change, undo, onUndo, onOpen }: { change: BrainChange; undo: BrainChangeUndo; onUndo?: () => void; onOpen: () => void }) {
     const t = useTranslations('chat.brainChange')
     const tHeadline = useTranslations('chat.brainChange.headline')
     return (

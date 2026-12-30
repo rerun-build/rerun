@@ -23,6 +23,6 @@ export type ComputerItem = {
     canManage: boolean
 }
 
-export type ComputersEngineState = 'ok' | 'unreachable' | 'needs-update' | 'none'
+type ComputersEngineState = 'ok' | 'unreachable' | 'needs-update' | 'none'
 
 export type ComputersList = { computers: ComputerItem[]; engine: ComputersEngineState }

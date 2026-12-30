@@ -8,7 +8,7 @@ import { Field } from './field'
 import { FIELD_HEIGHT, useFieldSurface } from './field-surface'
 import { useKitTranslations } from '../locale'
 
-export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
+interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
     label?: string
     optional?: boolean
     children?: React.ReactNode

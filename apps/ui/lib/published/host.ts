@@ -22,7 +22,7 @@ function publishHost(): string | null {
 }
 
 // Null where white label pages share Rerun's host (self-hosted, staging, before the domain is set up).
-export function whiteLabelPublishHost(): string | null {
+function whiteLabelPublishHost(): string | null {
     return process.env.WHITE_LABEL_PUBLISH_HOST?.trim().toLowerCase() || null
 }
 
@@ -44,7 +44,7 @@ export function sharedPublishHostnames(): string[] {
     return sharedPublishHosts().map(hostname)
 }
 
-export function isReservedSlug(slug: string): boolean {
+function isReservedSlug(slug: string): boolean {
     return RESERVED_SLUGS.has(slug) || slug.startsWith('xn--')
 }
 
@@ -75,7 +75,7 @@ export function suffixedSlug(customSlug: string, suffix: string): string {
     return slug
 }
 
-export function slugUnder(host: string, base: string): string | null {
+function slugUnder(host: string, base: string): string | null {
     const suffix = `.${hostname(base)}`
     const h = hostname(host)
     if (!h.endsWith(suffix)) return null

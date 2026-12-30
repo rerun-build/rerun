@@ -40,7 +40,7 @@ const CROWN_HAT = { cx: CENTER.x, cy: CENTER.y - RADIUS + 9, rx: 24, ry: 7, heig
 
 const REST_PITCH = Math.asin((CENTER.y - FACE_AT.y) / RADIUS)
 // Where the ball is turned when nothing moves it, in radians: the pose that puts the face on `FACE_AT`.
-export const FOREMAN_FACE_REST = { yaw: Math.asin((FACE_AT.x - CENTER.x) / (RADIUS * Math.cos(REST_PITCH))), pitch: REST_PITCH }
+const FOREMAN_FACE_REST = { yaw: Math.asin((FACE_AT.x - CENTER.x) / (RADIUS * Math.cos(REST_PITCH))), pitch: REST_PITCH }
 
 // The face carried by a ball turned by `yaw` (to the right) and `pitch` (upwards): it slides over the
 // sphere, flattens as it nears the rim and is gone once it has turned to the far side.

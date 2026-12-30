@@ -64,7 +64,7 @@ export function slotOpensAt(slot: TrialSlot): Date {
 }
 
 // The interval of the sweep's cron (trigger/whatsapp-trial-sequence.ts).
-export const SWEEP_TICK_MS = 15 * 60_000
+const SWEEP_TICK_MS = 15 * 60_000
 
 // Only one sweep of a slot falls in its first interval: what has to be said once per slot is said there.
 export function isFirstSweepOfSlot(slot: TrialSlot, now: Date): boolean {

@@ -43,15 +43,15 @@ export function claudeMcpAddCommand(url: string, key: string, serverName: string
 }
 
 // For a client that only speaks stdio.
-export function mcpRemoteCommand(url: string, key: string): string {
+function mcpRemoteCommand(url: string, key: string): string {
     return `npx -y mcp-remote ${url} --header "Authorization: ${authorizationHeader(key)}"`
 }
 
 export type McpClientId = 'claude-code' | 'claude-app' | 'chatgpt' | 'cursor' | 'rerun' | 'other'
 
-export type McpSnippetLabel = 'terminal' | 'shellProfile' | 'coworkerPanel' | 'serverUrl' | 'header' | 'stdioClients'
+type McpSnippetLabel = 'terminal' | 'shellProfile' | 'coworkerPanel' | 'serverUrl' | 'header' | 'stdioClients'
 
-export type McpSnippetHint = 'codexCliOnly' | 'coworkerReach' | 'urlOnly'
+type McpSnippetHint = 'codexCliOnly' | 'coworkerReach' | 'urlOnly'
 
 // `label` is a key of the `dialogs.mcpConnect.labels` messages, or a file path shown as it is.
 // `block` marks a snippet that is a config to paste rather than a command to run, so it renders

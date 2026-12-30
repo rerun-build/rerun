@@ -5,7 +5,7 @@ import { domainLabel } from './social'
 import type { Collector } from './types'
 
 export type SearchResult = { url: string; title: string; description: string }
-export type SearchQueryKind = 'person' | 'press' | 'alternatives'
+type SearchQueryKind = 'person' | 'press' | 'alternatives'
 export type SearchFindings = { queries: { kind: SearchQueryKind; query: string; results: SearchResult[]; error?: string }[] }
 
 type SearchResponse = { data?: { web?: { url: string; title?: string; description?: string }[] }; creditsUsed?: number }

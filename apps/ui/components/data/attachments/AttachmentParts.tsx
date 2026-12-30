@@ -14,7 +14,7 @@ import { ATTACHMENT_ACCEPT, ATTACHMENT_STATUS_TONES, ATTACHMENT_STATUSES, isUplo
 
 const KIND_ICON = { video: FilmIcon, image: ImageIcon, pdf: FileTextIcon } as const
 
-export function AttachmentKindIcon({ kind, className }: { kind: AttachmentKind; className?: string }) {
+function AttachmentKindIcon({ kind, className }: { kind: AttachmentKind; className?: string }) {
     const Icon = KIND_ICON[kind]
     return <Icon className={cn('size-4 text-muted-foreground', className)} />
 }

@@ -3,7 +3,7 @@ import { firecrawl } from '../firecrawl'
 import { linkedinPeople, socialProfiles, type SocialProfiles } from './social'
 import type { Collector } from './types'
 
-export const PAGE_CATEGORIES = ['about', 'team', 'pricing', 'customers', 'product', 'legal', 'careers', 'contact', 'privacy', 'blog'] as const
+const PAGE_CATEGORIES = ['about', 'team', 'pricing', 'customers', 'product', 'legal', 'careers', 'contact', 'privacy', 'blog'] as const
 export type PageCategory = (typeof PAGE_CATEGORIES)[number]
 
 // In priority order: when a site has more than MAX_PAGES of them, the last ones are dropped.
@@ -28,7 +28,7 @@ const SCRAPE_CONCURRENCY = 4
 const MAX_PAGE_MARKDOWN = 12_000
 const PAGE_TIMEOUT_MS = 45_000
 
-export type SitePage = { category: PageCategory | 'home'; url: string; title: string | null; markdown: string }
+type SitePage = { category: PageCategory | 'home'; url: string; title: string | null; markdown: string }
 
 export type SiteFindings = {
     mappedUrls: number
@@ -42,7 +42,7 @@ export type SiteFindings = {
     branding: SiteBranding | null
 }
 
-export type SiteBranding = {
+type SiteBranding = {
     colorScheme: string | null
     colors: Record<string, string>
     fonts: string[]

@@ -100,7 +100,7 @@ type TilesT = ReturnType<typeof useTranslations<'billing.tiles'>>
 type MachineSizeT = ReturnType<typeof useTranslations<'billing.machine.sizes'>>
 
 // "Pro + LinkedIn Pro", "2 credit packs", "LinkedIn Pro (prorated)": what an invoice charged for.
-export function invoiceLabel(invoice: Pick<InvoiceSummary, 'items' | 'prorated'>, t: TilesT, tSize: MachineSizeT): string {
+function invoiceLabel(invoice: Pick<InvoiceSummary, 'items' | 'prorated'>, t: TilesT, tSize: MachineSizeT): string {
     const names = invoice.items.map(item => {
         if (item.kind === 'plan') return t('invoice.plan')
         if (item.kind === 'machine') return t('invoice.machine', { size: tSize(item.size) })
@@ -113,7 +113,7 @@ export function invoiceLabel(invoice: Pick<InvoiceSummary, 'items' | 'prorated'>
     return invoice.prorated ? t('invoice.prorated', { items: joined }) : joined
 }
 
-export function InvoiceBadge({ status }: { status: string }) {
+function InvoiceBadge({ status }: { status: string }) {
     const t = useTranslations('billing.tiles.invoice')
     const tStatus = useTranslations('billing.plan.invoices')
     if (status === 'paid')

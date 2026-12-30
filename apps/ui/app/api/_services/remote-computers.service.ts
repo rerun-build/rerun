@@ -25,7 +25,7 @@ import { selectAll, selectCount, selectMaybeSingle } from '@/supabase/supabase-h
 type ComputerInsert = Database['public']['Tables']['remote_computers']['Insert']
 type ComputerUpdate = Database['public']['Tables']['remote_computers']['Update']
 
-export const REMOTE_COMPUTER_COLUMNS = ['id', 'workspace_id', 'name', 'handle', 'os', 'arch', 'hostname', 'app_version', 'linked_by', 'last_seen_at', 'revoked_at', 'created_at'] as const
+const REMOTE_COMPUTER_COLUMNS = ['id', 'workspace_id', 'name', 'handle', 'os', 'arch', 'hostname', 'app_version', 'linked_by', 'last_seen_at', 'revoked_at', 'created_at'] as const
 
 export type RemoteComputerRow = Pick<Database['public']['Tables']['remote_computers']['Row'], (typeof REMOTE_COMPUTER_COLUMNS)[number]>
 

@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState, useSyncExternalStore } from 'react'
 
 import { LOUD_DWELL_MS, SOFT_DWELL_MS, advance, isLoud, type AnnouncedNotification, type AnnouncerState } from '@/lib/notifications/announcement'
 
-export type InboxAnnouncerCurrent = { notification: AnnouncedNotification; bundled: number; loud: boolean }
+type InboxAnnouncerCurrent = { notification: AnnouncedNotification; bundled: number; loud: boolean }
 
 const subscribeToVisibility = (onChange: () => void) => {
     document.addEventListener('visibilitychange', onChange)

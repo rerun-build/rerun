@@ -9,7 +9,7 @@ import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMany } from '@/supabase/supabase-helpers'
 import { FOREMAN_AGENT_ID, FOREMAN_DISPLAY_NAME, type BrainCoworker, type BrainSkill } from '@rerun/contracts'
 
-export type AudienceCoworker = { id: string; name: string; handle: string | null; spaceId: string; engineAgentId: string }
+type AudienceCoworker = { id: string; name: string; handle: string | null; spaceId: string; engineAgentId: string }
 export type AudienceDirectory = { coworkers: AudienceCoworker[]; boxes: { id: string; name: string | null }[] }
 
 // Every coworker and Box of the workspace, whoever asks: an audience names ids the person may not see,

@@ -14,7 +14,7 @@ export const ATTACHMENT_STATUS_TONES: Record<AttachmentStatus, BadgeTone> = {
     verified: 'green',
 }
 
-export type AttachmentFile = {
+type AttachmentFile = {
     name: string
     size: number
     kind: AttachmentKind

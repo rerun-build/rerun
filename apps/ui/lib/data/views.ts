@@ -59,7 +59,7 @@ export function coerceCellInput(text: string, column: EngineDbColumn | undefined
 
 export type BoardColumn = { key: string; value: SqlValue; label: string; total: number; sum?: number }
 
-export const groupKey = (value: SqlValue) => JSON.stringify(value)
+const groupKey = (value: SqlValue) => JSON.stringify(value)
 
 // Columns named in `tones` come first and in that order, the way a card orders them, and keep their
 // place even when empty so a row can still be dragged into them.

@@ -39,7 +39,7 @@ type RowFileRecord = { [K in 'id' | 'table_name' | 'row_key' | 'label' | 'status
     [K in 'path' | 'file_name' | 'mime' | 'requested_by' | 'uploaded_by_id' | 'uploaded_by_name' | 'uploaded_at']: string | null
 } & { size: number | null }
 
-export class RowFileError extends Error {}
+class RowFileError extends Error {}
 
 async function ensureTable(client: Client): Promise<void> {
     for (const sql of ROW_FILES_DDL) await withBusyRetry(() => client.execute(sql))
@@ -73,7 +73,7 @@ function toRowFile(record: RowFileRecord): RowFile {
 }
 
 /** The folder a row's files go to, relative to the files next to its database. */
-export function rowFilesDir(table: string, rowKey: string): string {
+function rowFilesDir(table: string, rowKey: string): string {
     return `${ROW_FILES_DIR}/${table}/${rowKey}`
 }
 

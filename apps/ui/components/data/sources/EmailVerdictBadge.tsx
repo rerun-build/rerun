@@ -4,7 +4,7 @@ import type { EmailVerdictStatus } from '@rerun/contracts'
 import { Badge, type BadgeTone } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
 
-export const EMAIL_VERDICT_TONES: Record<EmailVerdictStatus, BadgeTone> = {
+const EMAIL_VERDICT_TONES: Record<EmailVerdictStatus, BadgeTone> = {
     verified: 'green',
     unconfirmed: 'orange',
     invalid: 'red',

@@ -2,7 +2,7 @@ import { resolveMx, resolveTxt } from 'node:dns/promises'
 
 import type { Collector } from './types'
 
-export type DetectedService = { name: string; evidence: string }
+type DetectedService = { name: string; evidence: string }
 
 export type DnsFindings = {
     mailProvider: string | null

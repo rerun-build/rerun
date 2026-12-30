@@ -32,12 +32,12 @@ export function Fibres({ source }: { source: ImageSourcePropType }) {
     return <Image href={source} {...FIBRES_FRAME} preserveAspectRatio="none" />
 }
 
-export function rightWallPlane({ base, halfW, halfH, depth }: BoxGeometry): Matrix {
+function rightWallPlane({ base, halfW, halfH, depth }: BoxGeometry): Matrix {
     return [1, -halfH / halfW, 0, 1, base.x, base.y - depth + halfH]
 }
 
 // The top's plane: a square of side halfW whose corners land on the diamond's.
-export function topPlane({ base, halfW, halfH, depth }: BoxGeometry): Matrix {
+function topPlane({ base, halfW, halfH, depth }: BoxGeometry): Matrix {
     return [1, -halfH / halfW, 1, halfH / halfW, base.x - halfW, base.y - depth]
 }
 

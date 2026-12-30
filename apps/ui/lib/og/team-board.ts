@@ -13,7 +13,7 @@ const BOARD_NAME_LIMIT = 40
 const NAMELESS_COWORKER = 'Your coworker'
 
 export type TeamMember = { id: string; name: string }
-export type BoardStatus = NonNullable<BoardScene['agents'][number]['status']>
+type BoardStatus = NonNullable<BoardScene['agents'][number]['status']>
 
 // One status for the whole team, or one per agent id for a message about some of them only: the
 // others stand on the board without one.

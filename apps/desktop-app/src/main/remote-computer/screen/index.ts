@@ -12,7 +12,7 @@ import { bannerIds, hideOverlay, passThroughIds, showOverlay } from './overlay'
 // Screen control on this computer, put together from the controller, the native helper, the system's
 // permissions and the overlay. On macOS, Windows and Linux, once the helper ships with the app.
 
-export const STOP_SHORTCUT = 'Control+Alt+Escape'
+const STOP_SHORTCUT = 'Control+Alt+Escape'
 const JPEG_QUALITY = 75
 
 const SETTINGS_PANES: Record<DesktopScreenPermission, string> = {

@@ -42,7 +42,7 @@ type ControlCenterPanelProps = {
     onAsk?: () => void
 }
 
-export const HINT_KEY = 'min-w-5 px-1 py-0 text-[10px] shadow-none'
+const HINT_KEY = 'min-w-5 px-1 py-0 text-[10px] shadow-none'
 
 function caretAtEnd(input: EventTarget): boolean {
     return input instanceof HTMLInputElement && input.selectionStart === input.value.length && input.selectionEnd === input.value.length
@@ -266,7 +266,7 @@ function RowLeading({ leading }: { leading: ControlRow['leading'] }) {
     return <leading.icon className="size-4" />
 }
 
-export function ControlRowItem({ row }: { row: ControlRow }) {
+function ControlRowItem({ row }: { row: ControlRow }) {
     const mod = useModKeyLabel()
     // The assistant's row quotes what was typed: the quote gives way, not the label.
     const asking = row.leading.kind === 'assistant'

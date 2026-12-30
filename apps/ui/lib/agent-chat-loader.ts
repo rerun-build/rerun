@@ -2,7 +2,7 @@ import { hitlKindOf, isToolPart, lastSpokenPart, toolNameOf } from '@rerun/contr
 import { countSubRuns, isSubRunLive, pairSubRuns, subRunTroubleLabel, titledSubRun, type SubRunCopy } from '@/lib/chat/sub-run-progress'
 
 // The `chat.activity` namespace, in the reader's language.
-export type ActivityCopy = (
+type ActivityCopy = (
     key: 'thinking' | 'processing' | 'crafting' | 'writing' | 'runningTool' | 'waitingOn' | 'building' | 'buildingCoworkers' | 'waitingOnSubCoworkers',
     values?: Record<string, string | number>
 ) => string

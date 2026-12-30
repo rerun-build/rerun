@@ -174,7 +174,7 @@ function oneShotSessionId(agent: LoadedAgent, options?: { sessionId?: string }):
 
 // The subscription pays for the CLI's own web search, where Rerun's web_search would bill its search provider to
 // Rerun. Its WebFetch stays closed: it hands back a summary of the page, web_fetch the page itself.
-export const CLAUDE_RUN_TOOLS = ['WebSearch'] as const
+const CLAUDE_RUN_TOOLS = ['WebSearch'] as const
 
 // A token handed over by environment variable is read by the CLI as inference-only whatever it was
 // issued with, and the plan limits are only read with the profile scope. Only the sign-in flow asks

@@ -23,7 +23,7 @@ export const MEMORY_SHARE: Thresholds = { tight: 0.85, full: 0.95, margin: 0.05 
 // PSI cpu `some avg10`: the share of the last 10 s some task waited for a processor.
 export const CPU_PRESSURE: Thresholds = { tight: 60, full: 90, margin: 15 }
 // Free bytes of the data-dir's filesystem: lower is worse.
-export const DISK_FREE_BYTES = { tight: 2 * 1024 ** 3, full: 500 * MIB, margin: 256 * MIB }
+const DISK_FREE_BYTES = { tight: 2 * 1024 ** 3, full: 500 * MIB, margin: 256 * MIB }
 
 export function nextState(previous: ResourceState, value: number, { tight, full, margin }: Thresholds): ResourceState {
     if (value >= full) return 'full'
@@ -103,7 +103,7 @@ export function memoryStatBytes(stat: string | null, key: string): number | null
 // kernel gives back the moment they need the memory: a box that only copied files would read as full.
 // What is in use is what it cannot reclaim. `shmem` is part of `file` and stays counted: a tmpfs
 // (/tmp on a box) lives in memory.
-export function workMemoryUsed(source: ProcSource, cgroup: WorkCgroup): number | null {
+function workMemoryUsed(source: ProcSource, cgroup: WorkCgroup): number | null {
     const current = source.read(join(cgroup.work, 'memory.current'))
     if (current === null || !Number.isFinite(Number(current))) return null
     const stat = source.read(join(cgroup.work, 'memory.stat'))

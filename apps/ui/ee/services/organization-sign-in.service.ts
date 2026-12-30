@@ -29,7 +29,7 @@ export async function askInvitedSignInCode(ask: InvitedSignIn): Promise<InvitedS
     return 'asked'
 }
 
-export async function mailCode({ organizationId, brand, email, locale }: InvitedSignIn): Promise<void> {
+async function mailCode({ organizationId, brand, email, locale }: InvitedSignIn): Promise<void> {
     const supabase = createServiceRoleClient()
     // Settled before anything touches the account: minting a code voids the last one, and a stranger's
     // sign-in elsewhere is nobody's here to break.

@@ -61,7 +61,7 @@ export type VoiceRecorderStatus = 'idle' | 'starting' | 'recording'
 export type VoiceLiveState = { durationMs: number }
 
 /** Why there is no recording: `denied` is the person or the system refusing the microphone. */
-export type VoiceRecorderError = 'unsupported' | 'denied' | 'noMicrophone' | 'startFailed'
+type VoiceRecorderError = 'unsupported' | 'denied' | 'noMicrophone' | 'startFailed'
 
 type Options = {
     onError: (message: string, reason: VoiceRecorderError) => void

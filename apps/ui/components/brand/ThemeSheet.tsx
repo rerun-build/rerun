@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation'
 
 import { CONSOLE_HOME } from '@/ee/lib/organizations/console-routes'
 
-export function themeSheetHref({ organizationId, appUrl, theme }: Brand): string | null {
+function themeSheetHref({ organizationId, appUrl, theme }: Brand): string | null {
     return organizationId && theme ? `${appUrl ?? ''}/api/brand/theme?o=${organizationId}&v=${theme.version}` : null
 }
 

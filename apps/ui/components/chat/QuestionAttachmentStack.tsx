@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils'
 import type { FileUIPart } from 'ai'
 import { useLocale, useTranslations } from 'next-intl'
 
-export type StackedAttachment = { file: FileUIPart & { id: string }; upload: UploadItem | undefined }
+type StackedAttachment = { file: FileUIPart & { id: string }; upload: UploadItem | undefined }
 
 type QuestionAttachmentStackProps = {
     items: StackedAttachment[]

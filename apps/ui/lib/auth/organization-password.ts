@@ -7,7 +7,7 @@ import type { Database } from '@/app/api/database.types'
 export type OrganizationPassword = { setAt: string | null }
 // What Supabase turns down in a password it is asked to write: the one already set, one it judges weak
 // (leaked-password protection), or one it wants a recent sign-in for ("Secure password change").
-export type PasswordWriteRefusal = 'same' | 'weak' | 'reauthenticate'
+type PasswordWriteRefusal = 'same' | 'weak' | 'reauthenticate'
 export type PasswordSave = 'saved' | 'unavailable' | 'invalid' | PasswordWriteRefusal
 export type PasswordSignIn = 'signed_in' | 'wrong' | 'too_many'
 export type PasswordSignInAsk = { organizationId: string; email: string; ip: string }

@@ -25,7 +25,7 @@ import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 type Client = SupabaseClient<Database>
 type NotificationInsert = Database['public']['Tables']['notifications']['Insert']
 
-export const APP_NOTICE_EVENT = 'app_notice'
+const APP_NOTICE_EVENT = 'app_notice'
 
 export type AppNotice = {
     app: AppSlug

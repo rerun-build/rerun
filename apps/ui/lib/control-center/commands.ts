@@ -1,31 +1,28 @@
 import { BILLING_ENABLED } from '@rerun/cloud/billing'
 import { FULL_ACCESS, type WorkspaceFeature, type WorkspaceFeatures } from '@rerun/contracts'
 
-export const CONTROL_COMMAND_IDS = [
-    'new_agent',
-    'browse_templates',
-    'new_box',
-    'ask_assistant',
-    'contact_support',
-    'recenter_board',
-    'toggle_theme',
-    'workspace',
-    'members',
-    'billing',
-    'ai_providers',
-    'api_keys',
-    'webhooks',
-    'company_brain',
-    'shared_files',
-    'account',
-    'notifications',
-    'shortcuts',
-    'whats_new',
-] as const
+export type ControlCommandId =
+    | 'new_agent'
+    | 'browse_templates'
+    | 'new_box'
+    | 'ask_assistant'
+    | 'contact_support'
+    | 'recenter_board'
+    | 'toggle_theme'
+    | 'workspace'
+    | 'members'
+    | 'billing'
+    | 'ai_providers'
+    | 'api_keys'
+    | 'webhooks'
+    | 'company_brain'
+    | 'shared_files'
+    | 'account'
+    | 'notifications'
+    | 'shortcuts'
+    | 'whats_new'
 
-export type ControlCommandId = (typeof CONTROL_COMMAND_IDS)[number]
-
-export type ControlCommandGroup = 'actions' | 'settings'
+type ControlCommandGroup = 'actions' | 'settings'
 
 export type ControlCommand = {
     id: ControlCommandId

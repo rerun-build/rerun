@@ -16,7 +16,7 @@ const WEIGHTS: Record<Criterion, number> = { specificity: 0.3, evidence: 0.25, f
 // specific to the company. What the floor turns down is the card any business could be handed.
 const FLOORS: Record<Criterion, number> = { specificity: 0.3, evidence: 0.4, feasibility: 0.5, value: 0.4, novelty: 0.5 }
 
-export function totalScore(scores: JudgedCandidate['scores']): number {
+function totalScore(scores: JudgedCandidate['scores']): number {
     return CRITERIA.reduce((sum, criterion) => sum + scores[criterion].score * WEIGHTS[criterion], 0)
 }
 

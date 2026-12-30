@@ -76,7 +76,7 @@ export function wakeMessage(handle: string, job: RemoteJob, tail: string): strin
     return buildJobEndMessage({ computer: handle, jobId: job.id, state: job.state, label: job.label ?? null, report })
 }
 
-export type ScriptJobSettler = (context: JobContext & { runId: string }, job: RemoteJob, connection: RemoteConnection) => Promise<void>
+type ScriptJobSettler = (context: JobContext & { runId: string }, job: RemoteJob, connection: RemoteConnection) => Promise<void>
 
 export type WakeDeps = { pollMs?: number; giveUpMs?: number; start?: typeof startHeadlessRun; settleScript?: ScriptJobSettler }
 
@@ -94,7 +94,7 @@ async function wakeWhenFree(context: JobContext, message: string, trigger: { com
 // The ends being delivered: the computer tells each one again every half minute meanwhile.
 const delivering = new Set<string>()
 
-export async function handleJobFinished(computerId: string, job: RemoteJob, connection: RemoteConnection, deps: WakeDeps = {}): Promise<void> {
+async function handleJobFinished(computerId: string, job: RemoteJob, connection: RemoteConnection, deps: WakeDeps = {}): Promise<void> {
     const context = readJobContext(job.context, computerId)
     if (!context || !agentExists(context.agentId)) {
         connection.acknowledgeJob(job.id)

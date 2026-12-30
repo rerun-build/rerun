@@ -9,7 +9,7 @@ const DEV = process.env.NODE_ENV === 'development'
 const SHOT_URL = process.env.RERUN_SHOT_URL ?? (DEV ? 'http://localhost:4600' : 'https://shot.rerun.build')
 const SHOT_API_KEY = process.env.RERUN_SHOT_API_KEY
 
-export const OG_READY_SELECTOR = '[data-og-ready="true"]'
+const OG_READY_SELECTOR = '[data-og-ready="true"]'
 
 const CAPTURE_TIMEOUT_MS = 30_000
 

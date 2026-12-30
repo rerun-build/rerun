@@ -150,7 +150,7 @@ export async function assertCanChangeItem(actor: Actor, item: VaultItemSummary, 
 }
 
 // The engine answers a refused attachment with the coworker and the item it clashes with.
-export function conflictOf(err: unknown, ctx: Pick<VaultContext, 'byEngineId'>): VaultConflictError | null {
+function conflictOf(err: unknown, ctx: Pick<VaultContext, 'byEngineId'>): VaultConflictError | null {
     if (!(err instanceof EngineRequestError) || err.status !== 409) return null
     const body = err.message.slice(err.message.indexOf('{'))
     try {

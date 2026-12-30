@@ -9,7 +9,7 @@ const MAX_LINKS_LISTED = 30
 
 // Where the HTML came from decides what the facts prove: the HTML a site serves is what a crawler
 // reads first, the HTML after JavaScript is what a browser ends up showing.
-export type PageSource = 'served' | 'rendered'
+type PageSource = 'served' | 'rendered'
 
 type PageFactsOptions = { url: string; source: PageSource; xRobotsTag?: string | null; redirectedTo?: string | null }
 

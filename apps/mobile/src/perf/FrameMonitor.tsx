@@ -71,7 +71,7 @@ export function missedFrames(gaps: number[]): FrameWindow {
 }
 
 // The last second of both threads, refreshed every second while `enabled`.
-export function useFrameReport(enabled: boolean): FrameReport {
+function useFrameReport(enabled: boolean): FrameReport {
     const [report, setReport] = useState<FrameReport>({ js: { drawn: 0, missed: 0 }, ui: { drawn: 0, missed: 0 } })
     const [onJs] = useState(() => (js: FrameWindow) => setReport(current => ({ ...current, js })))
     const [onUi] = useState(() => (ui: FrameWindow) => setReport(current => ({ ...current, ui })))

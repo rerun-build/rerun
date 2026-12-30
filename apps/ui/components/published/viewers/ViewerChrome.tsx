@@ -25,7 +25,7 @@ export function ViewerPage({ slug, bar, children, className }: { slug: string; b
     )
 }
 
-export function DownloadButton({ className }: { className?: string }) {
+function DownloadButton({ className }: { className?: string }) {
     const t = useTranslations('published.viewer')
     return (
         <Button variant="ghost" size="sm" className={cn('shrink-0', className)} asChild>
@@ -50,7 +50,7 @@ export function ViewerTopBar({ icon: FormatIcon, name, meta, children }: { icon:
 }
 
 // The same pill lib/published/badge.ts injects into a published HTML page, drawn as React here.
-export function MadeWithRerun({ slug, className }: { slug: string; className?: string }) {
+function MadeWithRerun({ slug, className }: { slug: string; className?: string }) {
     const t = useTranslations('published')
     const landing = `${LANDING_URL}/?utm_source=published&utm_medium=badge&utm_content=${slug}`
     const report = `mailto:${REPORT_EMAIL}?subject=${encodeURIComponent(`Report published page ${slug}`)}`

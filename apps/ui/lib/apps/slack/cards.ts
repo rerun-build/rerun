@@ -5,7 +5,7 @@ import { markdownToMrkdwn } from './mrkdwn'
 // answered with a click (an approval, a spend, a question with one choice) gets buttons, anything
 // else a link to the conversation in the app, named after the workspace's brand. Pure.
 
-export type CardKind = 'approval' | 'spend' | 'question'
+type CardKind = 'approval' | 'spend' | 'question'
 
 // What a button carries back to the interactions route. Slack signs the click, and the route checks
 // the conversation against the coworker and the card against the transcript before answering.

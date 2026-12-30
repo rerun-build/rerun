@@ -21,7 +21,7 @@ import type { WorkspaceDomain } from '@/lib/published/page-domain'
 
 import { DomainNameField, PageDomainStatusText, PageDomainTimeline } from './PageDomainSetup'
 
-export type PublishedPageOption = { slug: string; title: string }
+type PublishedPageOption = { slug: string; title: string }
 
 type Page = { kind: 'list' } | { kind: 'add' } | { kind: 'domain'; hostname: string }
 

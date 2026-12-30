@@ -10,7 +10,7 @@ export type CheckoutVariant = 'start_trial' | 'trial_cardless' | 'trial_card' | 
 // - `subscribe`: the plan Checkout, card form included, a trial when the workspace still has one;
 // - `card_form`: a trial without a card, which needs one to pay now or at the end of the trial;
 // - `card_on_file`: a trial with a card, where paying now is one click.
-export type CheckoutPayment = 'subscribe' | 'card_form' | 'card_on_file'
+type CheckoutPayment = 'subscribe' | 'card_form' | 'card_on_file'
 
 // What starting the plan will ask for: the trial without a card or behind the card form, by the arm
 // of the trial test, or the plan billed today once the trial is spent. Copy and routing only:

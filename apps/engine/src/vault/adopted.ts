@@ -30,7 +30,7 @@ export async function writeAdopted(adopted: Adopted): Promise<void> {
 }
 
 // The coworkers an adopted item came from, which still hold their own copy of its tokens.
-export function adoptedFrom(itemId: string): string[] {
+function adoptedFrom(itemId: string): string[] {
     return Object.entries(readAdopted().agents).flatMap(([agentId, keys]) => (Object.values(keys).some(record => record.itemId === itemId) ? [agentId] : []))
 }
 

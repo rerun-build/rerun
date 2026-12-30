@@ -79,7 +79,7 @@ function block(tag: string, value: unknown): string {
 }
 
 // Every collector's raw output, cut to what a model can use, each in a tagged block the brief cites.
-export function sourcesForPrompt(sources: Sources): string {
+function sourcesForPrompt(sources: Sources): string {
     const blocks: string[] = []
     const { dns, stack, site, search, registry, linkedinPerson, linkedinCompany, googleBusiness, catalog } = sources
     if (dns) blocks.push(block('dns', { mailProvider: dns.mailProvider, services: dns.services }))

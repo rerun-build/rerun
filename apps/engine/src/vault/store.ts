@@ -46,7 +46,7 @@ import { productName } from '../brand/brand.js'
 // at once must not both pass it. Tokens have locks of their own, per item and server.
 const VAULT_LOCK = 'vault'
 
-export function withVaultLock<T>(fn: () => Promise<T>): Promise<T> {
+function withVaultLock<T>(fn: () => Promise<T>): Promise<T> {
     return withKeyedLock(VAULT_LOCK, fn)
 }
 

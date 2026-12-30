@@ -3,14 +3,13 @@
 import { useIsMobile } from '@rerun/ui/primitives/use-is-mobile'
 
 import { SidePanelResizeHandle } from '@/components/layout/SidePanelResizeHandle'
-import { TooltipDisabledReason, TooltipLabeled } from '@/components/ui/tooltip'
 import { SHEET_TRANSITION_MS, useSheetResize } from '@/components/layout/useSheetResize'
 import { FOREMAN_COLUMN_QUERY } from '@/lib/foreman-open'
 import { SIDE_PANEL_DEFAULT_WIDTH, loadSidePanelSheetDetent, rememberSidePanelSheetDetent } from '@/lib/side-panel-width'
 import { cn } from '@/lib/utils'
 import { useBoardCoverStore } from '@/stores/board-cover.store'
 import { useTranslations } from 'next-intl'
-import { type ComponentProps, type CSSProperties, type ReactNode, useEffect, useRef } from 'react'
+import { type CSSProperties, type ReactNode, useEffect, useRef } from 'react'
 
 /**
  * From `md`, a panel that slides in from the right of the board. Below, a sheet that rises from the
@@ -110,33 +109,4 @@ export function SidePanel({
             </div>
         </div>
     )
-}
-
-type SidePanelRailButtonProps = ComponentProps<'button'> & { label: string; isActive: boolean; disabledReason?: string | null }
-
-export function SidePanelRailButton({ label, isActive, disabledReason, className, children, ...props }: SidePanelRailButtonProps) {
-    if (disabledReason) {
-        return (
-            <TooltipDisabledReason reason={disabledReason} side="left">
-                <button aria-label={label} disabled className={cn('relative p-2 rounded-md shrink-0 text-muted-foreground opacity-50', className)}>
-                    {children}
-                </button>
-            </TooltipDisabledReason>
-        )
-    }
-    return (
-        <TooltipLabeled label={label} side="left">
-            <button
-                aria-label={label}
-                className={cn('relative p-2 rounded-md transition-colors shrink-0', isActive ? 'bg-accent text-foreground' : 'text-muted-foreground hover:text-foreground hover:bg-accent/50', className)}
-                {...props}
-            >
-                {children}
-            </button>
-        </TooltipLabeled>
-    )
-}
-
-export function SidePanelRailDivider({ pinBottom = false }: { pinBottom?: boolean }) {
-    return <div className={cn('my-1 h-px w-full shrink-0 bg-border', pinBottom && 'mt-auto')} />
 }

@@ -135,7 +135,7 @@ async function writeStatus(supabase: Client, workspaceId: number, slug: string, 
  * twice changes nothing the second time. `uninstall` forces the end whatever the box says, for the
  * paths that delete the workspace row itself.
  */
-export async function syncWorkspaceApps(supabase: Client, workspaceId: number, { uninstall: forceUninstall = false }: { uninstall?: boolean } = {}): Promise<void> {
+async function syncWorkspaceApps(supabase: Client, workspaceId: number, { uninstall: forceUninstall = false }: { uninstall?: boolean } = {}): Promise<void> {
     const { data: apps } = await selectMany(supabase, 'workspace_apps', ['app_slug', 'status'] as const, { workspace_id: workspaceId })
     if (!apps?.length) return
 

@@ -57,7 +57,7 @@ function draftOf(settings: WorkspaceModelSettings | null, catalog: CatalogEntry[
 
 // The models of one workspace: the organization's defaults, or a list, a default model and a cap of its
 // own. Its own OpenRouter key stands apart: a workspace may follow the defaults and pay with its key.
-export function WorkspaceModelsView({ catalog, rerunModels, defaultCapUsd, settings, keyState, spentThisMonthUsd, onKey, saving, error, blockReason, onSave, onSaveKey, onRemoveKey }: WorkspaceModelsViewProps) {
+function WorkspaceModelsView({ catalog, rerunModels, defaultCapUsd, settings, keyState, spentThisMonthUsd, onKey, saving, error, blockReason, onSave, onSaveKey, onRemoveKey }: WorkspaceModelsViewProps) {
     const t = useTranslations('organization.models.workspace')
     const tCommon = useTranslations('common')
     const locale = useLocale()

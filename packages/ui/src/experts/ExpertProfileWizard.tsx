@@ -55,7 +55,7 @@ interface ExpertProfileWizardProps {
     renderHeader: (step: ExpertWizardStepHeader) => React.ReactNode
 }
 
-export type ExpertWizardStepHeader = { count: number; index: number; direction: number; title: string; description: string }
+type ExpertWizardStepHeader = { count: number; index: number; direction: number; title: string; description: string }
 
 function toDefaults(expert: OwnerExpert): EditExpertValues {
     return {

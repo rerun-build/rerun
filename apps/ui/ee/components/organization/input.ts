@@ -39,7 +39,7 @@ export function readHostname(value: string, { apex = false }: { apex?: boolean }
     return { hostname: name, problem: !apex && name.split('.').length < 3 ? 'apex' : null }
 }
 
-export const BRAND_NAME_MAX = 40
+const BRAND_NAME_MAX = 40
 export const BRAND_NAME_REFUSED = '{ } < > # |'
 
 export type BrandProblem = 'nameInvalid' | 'colorInvalid' | 'emailInvalid' | 'urlInvalid'

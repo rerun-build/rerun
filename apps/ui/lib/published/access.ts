@@ -3,10 +3,10 @@ import { publishedAccessModeSchema } from '@rerun/contracts'
 export const PUBLISHED_ACCESS_MODES = publishedAccessModeSchema.options
 export type PublishedAccess = (typeof PUBLISHED_ACCESS_MODES)[number]
 
-export const PUBLISH_POLICIES = ['people', 'anyone', 'never'] as const
+const PUBLISH_POLICIES = ['people', 'anyone', 'never'] as const
 export type PublishPolicy = (typeof PUBLISH_POLICIES)[number]
 
-export const DEFAULT_PUBLISH_POLICY: PublishPolicy = 'people'
+const DEFAULT_PUBLISH_POLICY: PublishPolicy = 'people'
 
 export function isPublishedAccess(value: unknown): value is PublishedAccess {
     return typeof value === 'string' && (PUBLISHED_ACCESS_MODES as readonly string[]).includes(value)

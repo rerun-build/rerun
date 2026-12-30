@@ -82,7 +82,7 @@ type RenderStep =
 
 // One assistant turn as a caller's own layout receives it: the words, the traces of the work
 // (tool rows, reasoning, sub-runs) and the blocks the agent shows (cards, notices).
-export type AssistantStep =
+type AssistantStep =
     | { kind: 'text'; key: string; node: ReactNode; markdown: string; streaming: boolean }
     | { kind: 'trace'; key: string; node: ReactNode }
     | { kind: 'block'; key: string; node: ReactNode }

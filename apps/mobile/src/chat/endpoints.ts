@@ -8,7 +8,7 @@ import type { FileOwner } from '@/api/files'
 import { stopForeman } from '@/api/foreman'
 
 // The transcript, or null `messages` when it is still the one named by the `etag` sent.
-export type TranscriptRead = { messages: UIMessage[] | null; etag: string | null; updatedAt: string | null }
+type TranscriptRead = { messages: UIMessage[] | null; etag: string | null; updatedAt: string | null }
 
 // A page of the conversation, as `fetchConversationPage` reads it.
 export type TranscriptPageRead = { messages: UIMessage[]; olderCursor: string | null; from: string | null; updatedAt: string | null; reactions?: Record<string, MessageReaction[]>; usage?: UsageSeed | null }

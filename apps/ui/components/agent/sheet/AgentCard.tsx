@@ -261,7 +261,7 @@ function CardIdentity({ agent, canRename }: { agent: IsoAgent; canRename: boolea
     )
 }
 
-export function DestinationTile({ tab, dot = false, onClick }: { tab: CardDestination; dot?: boolean; onClick: (event: MouseEvent<HTMLButtonElement>) => void }) {
+function DestinationTile({ tab, dot = false, onClick }: { tab: CardDestination; dot?: boolean; onClick: (event: MouseEvent<HTMLButtonElement>) => void }) {
     const { label, icon: Glyph } = useDestination(tab)
     return (
         <Button variant="outline" onClick={onClick} className="relative h-auto flex-col gap-1 py-2 text-[11px]">

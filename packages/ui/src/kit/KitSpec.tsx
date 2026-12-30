@@ -1,4 +1,4 @@
-export type KitSpecRow = { key: string; value: string; note?: string }
+type KitSpecRow = { key: string; value: string; note?: string }
 
 export function KitSpec({ rows }: { rows: KitSpecRow[] }) {
     const hasNotes = rows.some(row => row.note)

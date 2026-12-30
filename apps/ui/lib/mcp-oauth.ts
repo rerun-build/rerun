@@ -284,7 +284,7 @@ export function withExtraScopes<T extends Pick<DiscoveredMetadata, 'scopesSuppor
 // registration. Used instead of Dynamic Client Registration for servers that advertise
 // client_id_metadata_document_supported and reject DCR for non-loopback (hosted) redirect URIs,
 // as Indeed's secure.indeed.com does.
-export function clientMetadataDocumentUrl(req: Request): string {
+function clientMetadataDocumentUrl(req: Request): string {
     return `${appOrigin(req)}${OAUTH_COOKIE_PATH}/client-metadata`
 }
 

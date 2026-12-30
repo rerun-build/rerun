@@ -24,7 +24,7 @@ export const IN_RUN_SUMMARY_PREAMBLE =
 
 type StepUsage = { usage?: { inputTokens?: number; outputTokens?: number } }
 
-export type InRunCompactionInput = { messages: ModelMessage[]; steps: ReadonlyArray<StepUsage>; stepNumber: number }
+type InRunCompactionInput = { messages: ModelMessage[]; steps: ReadonlyArray<StepUsage>; stepNumber: number }
 
 /** Returns the messages the next step is sent, or `undefined` when they go as they are. */
 export type InRunCompactor = (input: InRunCompactionInput) => Promise<ModelMessage[] | undefined>

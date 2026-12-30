@@ -76,7 +76,7 @@ const insertWikilink = (attrs: WikilinkAttrs): MenuItem['run'] => (editor, range
         ])
         .run()
 
-export const insertFileLink = (attrs: FileLinkAttrs): MenuItem['run'] => (editor, range) =>
+const insertFileLink = (attrs: FileLinkAttrs): MenuItem['run'] => (editor, range) =>
     editor
         .chain()
         .focus()

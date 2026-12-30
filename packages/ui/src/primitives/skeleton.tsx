@@ -131,7 +131,7 @@ export function SkeletonFileGrid({ tiles = 10, className, ...props }: ComponentP
   )
 }
 
-export function SkeletonChatMessage({ role }: { role: "user" | "assistant" }) {
+function SkeletonChatMessage({ role }: { role: "user" | "assistant" }) {
   if (role === "user") {
     return (
       <div className="ms-auto flex w-fit max-w-[95%] flex-col gap-2 rounded-lg bg-secondary px-4 py-3">

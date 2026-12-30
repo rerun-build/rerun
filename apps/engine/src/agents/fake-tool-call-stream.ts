@@ -5,7 +5,7 @@ import { textSplitterMiddleware } from './text-splitter-middleware.js'
 // A model sometimes types a tool call as text in the legacy XML format instead of making it, then
 // goes on to write its result, the user's answers included. Nothing reached the user, and the
 // history replayed on the next turn would hold answers they never gave.
-export const FAKE_TOOL_CALL_MARKERS = ['<function_calls>', '<function_results>'] as const
+const FAKE_TOOL_CALL_MARKERS = ['<function_calls>', '<function_results>'] as const
 
 const FENCE = /^\s*```/
 

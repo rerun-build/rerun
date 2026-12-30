@@ -12,7 +12,7 @@ import { ORGANIZATION_AUDIT_CALL } from './workspace-tools'
 
 export type OperationParts = { params: Record<string, unknown>; query: Record<string, unknown>; body: unknown }
 
-export const READ_ONLY_REFUSAL = 'This API key is read only. Ask an owner of the organization for a key with write access.'
+const READ_ONLY_REFUSAL = 'This API key is read only. Ask an owner of the organization for a key with write access.'
 
 // Outside production, an answer that strays from the registry is a 500 with the reason in the log: the
 // tests and a local run catch it before an integration meets it.

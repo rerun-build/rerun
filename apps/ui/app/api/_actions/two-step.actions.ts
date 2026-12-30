@@ -28,7 +28,7 @@ import { WEB_PUSH_PLATFORM } from '@/lib/notifications/web-push-config'
 
 type DeviceTokenUpdate = Database['public']['Tables']['device_tokens']['Update']
 
-export type SecurityMethod = { id: string; createdAt: string; lastUsedAt: string | null }
+type SecurityMethod = { id: string; createdAt: string; lastUsedAt: string | null }
 export type SecurityPasskey = SecurityMethod & { name: string }
 export type SecuritySession = { id: string; device: SessionDevice; signedInAt: string | null; lastActiveAt: string | null; activeNow: boolean; current: boolean }
 export type SecurityState = { app: SecurityMethod | null; passkeys: SecurityPasskey[]; backupCodesLeft: number | null; sessions: SecuritySession[] }

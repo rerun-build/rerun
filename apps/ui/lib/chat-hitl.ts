@@ -36,7 +36,6 @@ export {
     type HitlKind,
     type HitlReply,
     type McpSignInRequest,
-    type PendingAlert,
     type PendingHitl,
     type QuestionAnswer,
     type ServiceSetupEntry,

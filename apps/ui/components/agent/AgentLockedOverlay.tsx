@@ -34,7 +34,7 @@ export function AgentLockedOverlay({ agent }: { agent: IsoAgent }) {
 }
 
 // The whole workspace is off, its machine archived: nothing here is about a slot.
-export function WorkspacePausedOverlay({ name, keptUntil, paymentFailed = false }: { name: string; keptUntil: Date | null; paymentFailed?: boolean }) {
+function WorkspacePausedOverlay({ name, keptUntil, paymentFailed = false }: { name: string; keptUntil: Date | null; paymentFailed?: boolean }) {
     const t = useTranslations('agent.agentLockedOverlay')
     const locale = useLocale()
     return (
@@ -71,7 +71,7 @@ function WorkspacePauseOverlay({ name, pausedUntil }: { name: string; pausedUnti
     )
 }
 
-export function ManagedPausedOverlay({ name, manager }: { name: string; manager: WorkspaceManager }) {
+function ManagedPausedOverlay({ name, manager }: { name: string; manager: WorkspaceManager }) {
     const t = useTranslations('agent.agentLockedOverlay')
     const tManaged = useTranslations('managed.paused')
     return (
@@ -88,7 +88,7 @@ export function ManagedPausedOverlay({ name, manager }: { name: string; manager:
     )
 }
 
-export function WorkspaceRestoringOverlay({ name }: { name: string }) {
+function WorkspaceRestoringOverlay({ name }: { name: string }) {
     const t = useTranslations('agent.agentLockedOverlay')
     return (
         <div className="flex h-full flex-col items-center justify-center gap-4 px-8 text-center">

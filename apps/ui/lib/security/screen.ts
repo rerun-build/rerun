@@ -10,13 +10,13 @@ import { decide } from '@/lib/ai/decisions'
 // jev-1.14: ~210 ms a piece (p95 ~330 ms, 32 at a time), ~$0.00004 a piece; see SCREEN_QUESTION.
 // A layer on top, not a wall: an attacker can train against it, and the endpoint is alpha.
 
-export const SCREEN_MODEL = process.env.RERUN_SCREEN_MODEL ?? 'typesafe/jev-1.14'
+const SCREEN_MODEL = process.env.RERUN_SCREEN_MODEL ?? 'typesafe/jev-1.14'
 
 // The only threshold of the flow: below it nothing changes. At 0.7 the bench caught 81% of the
 // attacks and flagged 1 of 2,388 sane texts; at 0.6, 86% and 2, with three more between 0.5 and
 // 0.6 (14/12/2026).
 const DEFAULT_THRESHOLD = 0.7
-export const SCREEN_THRESHOLD = Number(process.env.RERUN_SCREEN_THRESHOLD) || DEFAULT_THRESHOLD
+const SCREEN_THRESHOLD = Number(process.env.RERUN_SCREEN_THRESHOLD) || DEFAULT_THRESHOLD
 
 // The engine waits two seconds for the whole answer.
 const PIECE_TIMEOUT_MS = 1800

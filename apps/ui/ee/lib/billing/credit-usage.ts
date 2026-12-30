@@ -1,4 +1,4 @@
-import { DAY_MS, isPaidDataCapability, paidDataEntry, RERUN_TIERS, type PaidDataCapability, type RerunTier } from '@rerun/contracts'
+import { DAY_MS, isPaidDataCapability, RERUN_TIERS, type PaidDataCapability, type RerunTier } from '@rerun/contracts'
 import { formatDate } from '@rerun/i18n/format'
 import { isManagedUsageSource, type ManagedUsageSource } from '@/lib/managed/usage'
 
@@ -22,15 +22,6 @@ export type CreditUsage = {
 export type CreditUsageRow = { day: string; kind: string; source: string; engine_agent_id: string | null; micros: number; calls: number }
 
 type AgentRow = { id: string; name: string; engine_agent_id: string | null }
-
-const TIER_LABEL: Record<RerunTier, string> = { fast: 'Fast', balanced: 'Balanced', smart: 'Smart' }
-
-export function sourceLabel(source: CreditSource): string {
-    if (source.kind === 'ai') return `${TIER_LABEL[source.tier]} model`
-    if (isManagedUsageSource(source.capability)) return `X ${source.capability.slice('managed.x.'.length).replace('_', ' ')}`
-    const label = paidDataEntry(source.capability).label
-    return label.charAt(0).toUpperCase() + label.slice(1)
-}
 
 export function sourceKey(source: CreditSource): string {
     return source.kind === 'ai' ? `ai:${source.tier}` : `data:${source.capability}`

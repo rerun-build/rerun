@@ -75,7 +75,7 @@ const AVATAR_COLORS = [
     'bg-teal-100 text-teal-700 dark:bg-teal-950 dark:text-teal-300',
 ]
 
-export function LetterAvatar({ name, shape = 'circle', className }: { name: string; shape?: 'circle' | 'square'; className?: string }) {
+function LetterAvatar({ name, shape = 'circle', className }: { name: string; shape?: 'circle' | 'square'; className?: string }) {
     let hash = 0
     for (const char of name) hash = (hash * 31 + char.charCodeAt(0)) | 0
     const initials = initialsOf(name)

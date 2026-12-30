@@ -23,7 +23,7 @@ export { FOREMAN_PHASES, type ForemanPhase }
 // keeps one line of it, and the agent needs the rest. `gets` and `delivered` are what the card
 // promised it hands over, the shape its work has to come back in. `focus` on a template is the skill
 // its install starts on: the use case of the starter card it was picked from.
-export type ForemanPlanItem =
+type ForemanPlanItem =
     | { kind: 'template'; slug: string; title?: string; focus?: string; box?: string }
     | { kind: 'agent'; name: string; role: string; need?: string; asked?: string; gets?: string[]; delivered?: string; box?: string }
     | { kind: 'share'; token: string; name?: string; box?: string }
@@ -31,7 +31,7 @@ export type ForemanPlanItem =
 // A division of the company, which becomes a Box on the board. Kept beside the items rather than
 // derived from them, because the divisions that hold no agent yet are the whole point: they are what
 // shows someone their company can be laid out here, while the trial only runs four agents.
-export type ForemanPlanBox = { name: string; role?: string }
+type ForemanPlanBox = { name: string; role?: string }
 
 export type ForemanPlan = { title: string; items: ForemanPlanItem[]; boxes?: ForemanPlanBox[] }
 

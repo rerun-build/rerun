@@ -11,7 +11,7 @@ function whatsappSender(): string | null {
     return process.env.BIRD_WHATSAPP_FROM || DEFAULT_WHATSAPP_FROM
 }
 
-export type WhatsAppSendFailure = 'rate_limited' | 'rejected' | 'unavailable'
+type WhatsAppSendFailure = 'rate_limited' | 'rejected' | 'unavailable'
 
 export type SendWhatsAppResult = { ok: true; id: string } | { ok: true; id: null; skipped: true } | { ok: false; error: WhatsAppSendFailure; detail: string }
 

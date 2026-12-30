@@ -63,7 +63,7 @@ async function resolveAgent(agentId: string): Promise<AgentContext> {
     return { engineAgentId: agent.engine_agent_id, spaceId: agent.space_id, workspaceId: agent.workspace_id, conn }
 }
 
-export async function workspacePublishPolicy(workspaceId: number): Promise<PublishPolicy> {
+async function workspacePublishPolicy(workspaceId: number): Promise<PublishPolicy> {
     const { data } = await selectMaybeSingle(createServiceRoleClient(), 'workspaces', ['publish_policy'] as const, { id: workspaceId })
     return effectivePolicy(data?.publish_policy)
 }

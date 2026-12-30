@@ -6,7 +6,7 @@ export const AGENT_ARCHIVE_BUCKET = 'agent-archives'
 
 // One captured agent folder. Written only by the capture action: it is not part of the
 // editorial document, so saving the admin form can never clobber it.
-export const templateAgentArchiveSchema = z.object({
+const templateAgentArchiveSchema = z.object({
     // Ties the archive to its entry in the editorial `agents` list.
     agentKey: z.string(),
     // The agent this was captured from, so re-capturing it updates its entry in place instead

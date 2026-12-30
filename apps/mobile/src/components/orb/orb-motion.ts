@@ -60,7 +60,7 @@ const DEGREES = Math.PI / 180
 const SPIN_SECONDS = 0.7
 const SPIN_EVERY = 5
 // How far the band of light travels, and the share of its period spent crossing; it rests the rest.
-export const SHEEN_TRAVEL = 170
+const SHEEN_TRAVEL = 170
 const SHEEN_CROSSING = 0.55
 
 export type OrbClock = {

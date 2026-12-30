@@ -20,7 +20,7 @@ type CodeUpdate = Database['public']['Tables']['invitation_codes']['Update']
 
 // The lifetime plan sold on an unlisted page of the landing, without AppSumo in between. The payment buys the
 // same one-use code AppSumo hands out, redeemed on the same /redeem page.
-export const LIFETIME_DEAL_KIND = 'lifetime_deal'
+const LIFETIME_DEAL_KIND = 'lifetime_deal'
 
 export async function createLifetimeCheckoutUrl(cancelUrl: string): Promise<string> {
     const origin = await getAppOrigin()

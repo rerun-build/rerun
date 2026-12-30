@@ -27,7 +27,7 @@ const GOOGLE_FONTS_USER_AGENT = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)
 const COPIED_SUBSETS = new Set(['latin', 'latin-ext', 'cyrillic', 'cyrillic-ext', 'greek', 'greek-ext', 'vietnamese'])
 const FETCH_TIMEOUT_MS = 15_000
 
-export const allowedThemeUrl = storageUrlCheck(process.env.NEXT_PUBLIC_SUPABASE_URL)
+const allowedThemeUrl = storageUrlCheck(process.env.NEXT_PUBLIC_SUPABASE_URL)
 
 export function loadOrganizationTheme({ organization }: OrganizationContext): OrganizationTheme {
     return storedTheme(organization.theme) ?? EMPTY_THEME

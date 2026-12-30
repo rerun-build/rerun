@@ -2,7 +2,7 @@ import type { SheetDetent } from '@/components/layout/useSheetResize'
 
 export const FOREMAN_OPEN_STORAGE_KEY = 'rerun:foreman-open'
 export const FOREMAN_OPEN_COOKIE = 'rerun-foreman-open'
-export const FOREMAN_OPEN_COOKIE_MAX_AGE = 365 * 24 * 60 * 60
+const FOREMAN_OPEN_COOKIE_MAX_AGE = 365 * 24 * 60 * 60
 
 /**
  * The column's breakpoint, `md:`. Below it, it is no longer a grid track but a sheet over the
@@ -51,7 +51,7 @@ export function rememberForemanOpen(open: boolean): void {
     document.cookie = parts.join('; ')
 }
 
-export const FOREMAN_SHEET_DETENT_STORAGE_KEY = 'rerun:foreman-sheet-detent'
+const FOREMAN_SHEET_DETENT_STORAGE_KEY = 'rerun:foreman-sheet-detent'
 
 /** With no detent remembered, the mobile sheet is as tall as its content. */
 export type ForemanSheetDetent = SheetDetent

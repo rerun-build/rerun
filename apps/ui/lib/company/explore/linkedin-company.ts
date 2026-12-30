@@ -5,7 +5,7 @@ import { CollectorSkipped, type Collector } from './types'
 
 const DEFAULT_ACTOR = 'harvestapi/linkedin-company'
 
-export type RawLinkedinCompany = Record<string, unknown> & {
+type RawLinkedinCompany = Record<string, unknown> & {
     name?: string
     linkedinUrl?: string
     website?: string
@@ -20,7 +20,7 @@ export type RawLinkedinCompany = Record<string, unknown> & {
 
 // `web` is a page that came up when searching for the exact domain, so it cites the site; `name` is
 // LinkedIn's own search by company name, the one that finds namesakes.
-export type LinkedinCompanySource = 'site' | 'web' | 'name'
+type LinkedinCompanySource = 'site' | 'web' | 'name'
 
 export type LinkedinCompanyFindings = { source: LinkedinCompanySource; query: string; matchesWebsite: boolean; company: RawLinkedinCompany }
 

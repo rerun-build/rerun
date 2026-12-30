@@ -4,11 +4,11 @@ import { BIRD_RESEND_COOLDOWN_MS, type VerificationFailure } from '@/lib/sms/bir
 
 // Bird holds a resend on the same verification for this long, so a code asked for sooner would
 // not leave anyway.
-export const MIN_RESEND_INTERVAL_MS = BIRD_RESEND_COOLDOWN_MS
+const MIN_RESEND_INTERVAL_MS = BIRD_RESEND_COOLDOWN_MS
 // Moving to the other channel is the answer to a code that never came: it waits less than a resend.
-export const MIN_SWITCH_INTERVAL_MS = 20_000
+const MIN_SWITCH_INTERVAL_MS = 20_000
 export const SEND_WINDOW_MS = 60 * 60_000
-export const MAX_SENDS_PER_WINDOW = 5
+const MAX_SENDS_PER_WINDOW = 5
 
 export type PhoneVerificationFailure = VerificationFailure | 'not_required' | 'taken' | 'too_soon' | 'too_many'
 export type PhoneRefusal<Failure extends string> = { ok: false; error: Failure; retryAfterSeconds?: number }

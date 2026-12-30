@@ -191,7 +191,7 @@ export function sweepIntoWork(cgroup: WorkCgroup, enginePid: number = process.pi
 
 const SWEEP_INTERVAL_MS = 1000
 
-export function startWorkCgroupSweep(cgroup: WorkCgroup, io: CgroupIo = nodeCgroupIo): () => void {
+function startWorkCgroupSweep(cgroup: WorkCgroup, io: CgroupIo = nodeCgroupIo): () => void {
     const timer = setInterval(() => sweepIntoWork(cgroup, process.pid, io), SWEEP_INTERVAL_MS)
     timer.unref()
     return () => clearInterval(timer)

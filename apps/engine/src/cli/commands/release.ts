@@ -36,7 +36,7 @@ export function artifactArgs(artifact: Artifact): string[] {
     return ['--artifact', artifact.url, '--sha256', artifact.sha256, '--commit', artifact.commit, ...(artifact.bytes ? ['--bytes', String(artifact.bytes)] : [])]
 }
 
-export const releasesDir = (root: string): string => resolve(root, 'releases')
+const releasesDir = (root: string): string => resolve(root, 'releases')
 export const releaseDir = (root: string, commit: string): string => resolve(releasesDir(root), commit)
 export const currentLink = (root: string): string => resolve(root, 'current')
 export const previousLink = (root: string): string => resolve(root, 'previous')

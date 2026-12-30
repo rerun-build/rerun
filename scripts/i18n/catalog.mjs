@@ -9,7 +9,7 @@ export const PACKAGE_DIR = path.join(ROOT, 'packages/i18n')
 export const MESSAGES_DIR = path.join(PACKAGE_DIR, 'messages')
 export const LOCK_FILE = path.join(MESSAGES_DIR, '.i18n-lock.json')
 export const SOURCE_LOCALE = 'en'
-export const CONTEXT_KEY = '_context'
+const CONTEXT_KEY = '_context'
 
 export function supportedLocales() {
     const source = readFileSync(path.join(PACKAGE_DIR, 'src/locales.ts'), 'utf8')

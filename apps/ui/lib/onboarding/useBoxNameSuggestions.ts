@@ -10,7 +10,7 @@ import { useCallback } from 'react'
 const nameKey = (name: string) => name.split(' ').map((word, index) => (index === 0 ? word.toLowerCase() : word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())).join('')
 
 // Writes one of the English division names of box-name-suggestions.ts in the reader's language.
-export function useBoxNameLocalizer(): (name: string) => string {
+function useBoxNameLocalizer(): (name: string) => string {
     const t = useTranslations('dialogs.newBox.suggestedNames')
     return useCallback((name: string) => (t.has(nameKey(name) as never) ? t(nameKey(name) as never) : name), [t])
 }

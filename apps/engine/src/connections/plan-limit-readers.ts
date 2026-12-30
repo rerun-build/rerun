@@ -8,7 +8,7 @@ import { opencodePlanLimits } from './opencode-plan-limits.js'
 import type { PlanLimitsReader } from './plan-limits-reader.js'
 import type { LoadedConnection } from './types.js'
 
-export const PLAN_LIMIT_READERS = {
+const PLAN_LIMIT_READERS = {
     claude: claudePlanLimits,
     codex: codexPlanLimits,
     opencode: opencodePlanLimits,

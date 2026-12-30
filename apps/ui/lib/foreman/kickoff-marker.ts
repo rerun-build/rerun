@@ -11,7 +11,7 @@ export const KICKOFF_MARKER = FOREMAN_KICKOFF_MARKER
 
 // A prompt comes with what the landing composer read in it, when it read anything: the name it gave
 // the agent and the catalogue slugs of its apps.
-export type PromptIntent = { kind: 'prompt'; text: string; name?: string; apps?: string[] }
+type PromptIntent = { kind: 'prompt'; text: string; name?: string; apps?: string[] }
 
 export type KickoffIntent = { kind: 'template'; slug: string } | { kind: 'share'; token: string } | PromptIntent
 

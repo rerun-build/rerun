@@ -32,11 +32,11 @@ export function useVariableLabel() {
     return (name: string) => t(name as Parameters<typeof t>[0])
 }
 
-export function warningsOf(warnings: ThemeWarning[], name: string) {
+function warningsOf(warnings: ThemeWarning[], name: string) {
     return warnings.filter(warning => warning.variable === name)
 }
 
-export function useWarningText() {
+function useWarningText() {
     const t = useTranslations('organization.theme.warnings')
     const label = useVariableLabel()
     return (warning: ThemeWarning) => (warning.kind === 'contrast' ? t('contrast', { name: label(warning.variable), on: label(warning.on), ratio: warning.ratio.toFixed(1), least: warning.least }) : t('status', { name: label(warning.variable), status: label(warning.status) }))
@@ -70,7 +70,7 @@ export function ValueCell({ state, mode, variable, compact = false }: { state: T
 }
 
 // What changes one value of one side: a picker for a color, the raw value, its warnings, a way back.
-export function ValueEditor({ state, mode, variable, showTitle = true }: { state: ThemeDraftState; mode: ThemeMode; variable: ThemeVariable; showTitle?: boolean }) {
+function ValueEditor({ state, mode, variable, showTitle = true }: { state: ThemeDraftState; mode: ThemeMode; variable: ThemeVariable; showTitle?: boolean }) {
     const t = useTranslations('organization.theme')
     const label = useVariableLabel()
     const warningText = useWarningText()

@@ -10,7 +10,7 @@ const DEFAULT_TWEETS_ACTOR = 'apidojo/tweet-scraper'
 const MAX_TWEETS = 30
 const MAX_TWEET_LENGTH = 400
 
-export type RawXUser = Record<string, unknown> & {
+type RawXUser = Record<string, unknown> & {
     id?: string
     userName?: string
     name?: string
@@ -29,7 +29,7 @@ export type RawXUser = Record<string, unknown> & {
     entities?: { url?: { urls?: unknown[] }; description?: { urls?: unknown[] } }
 }
 
-export type XTweet = {
+type XTweet = {
     text: string
     createdAt?: string
     likeCount?: number

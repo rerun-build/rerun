@@ -4,7 +4,7 @@ import type { SignInClaim } from './mobile-ticket'
 // Where an in-app sign-in ends: the iOS app, or the desktop app of a channel. A constant per app,
 // never a URL the caller supplied: the callback routes redirect to it, so anything read from the
 // request would be an open redirect. The desktop channel rides signed in the ticket and the grant.
-export const APP_RETURN_URL = 'rerun://oauth/callback'
+const APP_RETURN_URL = 'rerun://oauth/callback'
 
 export function appReturnBase(desktop?: DesktopShellChannel): string {
     return desktop ? `${desktopShellScheme(desktop)}://oauth/callback` : APP_RETURN_URL

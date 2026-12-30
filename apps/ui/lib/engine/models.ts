@@ -10,7 +10,7 @@ import { AGY_DEFAULT_MODEL, COPILOT_DEFAULT_MODEL, DEFAULT_CONNECTION_MODELS, KI
 
 import { RERUN_DEMO_MODEL_IDS } from './constants'
 
-export { modelContextWindow, modelLabel } from '@rerun/contracts'
+export { modelLabel } from '@rerun/contracts'
 
 // `power` is a 1-6 capability rating on a single global scale (comparable across
 // providers), surfaced as the intelligence brain in the model picker (`IntelligenceLevel`). Optional:
@@ -25,7 +25,7 @@ export type CatalogModel = { id: string; label: string; power?: number; isNew?: 
 // cannot import from here, names the same models the same way.
 const model = (id: string, power?: number): CatalogModel => ({ id, label: modelLabel(id), power })
 
-export type ProviderSection = 'free' | 'subscription' | 'api'
+type ProviderSection = 'free' | 'subscription' | 'api'
 export type CatalogProvider = { provider: string; label: string; keyName: string; section: ProviderSection; apiKeyUrl?: string; models: CatalogModel[] }
 
 // The `rerun` provider has no per-agent key (keyName: ''): requests are routed

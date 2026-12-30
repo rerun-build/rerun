@@ -43,10 +43,10 @@ type CatalogService = { slug: string; name: string; category: string; summary: s
 
 type ScoreAnswer = { type: 'score'; score: number; probabilities: Record<string, number>; confidence: number }
 
-export type RatedCandidate = { slug: string; sameJob: number; partial: number; score: number; confidence: number }
+type RatedCandidate = { slug: string; sameJob: number; partial: number; score: number; confidence: number }
 export type ServiceReport = { slug: string; alternatives: RatedCandidate[]; rejected: RatedCandidate[]; cost: number; tokens: number }
 // `alternativeSlug`, an added service, rated as a replacement for `serviceSlug`, one already there.
-export type IncomingPair = { serviceSlug: string; alternativeSlug: string; sameJob: number; confidence: number }
+type IncomingPair = { serviceSlug: string; alternativeSlug: string; sameJob: number; confidence: number }
 export type NewServicesRating = { outgoing: ServiceReport[]; incoming: IncomingPair[]; cost: number }
 
 type ServiceAlternativeInsert = Database['public']['Tables']['service_alternatives']['Insert']

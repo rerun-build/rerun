@@ -14,7 +14,7 @@ All of Rerun's pills come out of **a single component**: `Badge` (`packages/ui/s
 - Wrappers that are already official, to reuse rather than redoing a mapping:
   - `apps/ui/app/admin/_badges.tsx` → `StatusBadge` / `StatusBadgeButton` (all the admin tables).
   - `packages/ui/src/monitoring/AgentRunLogs.tsx` → `RunStatusBadge` + `RUN_STATUS_META`.
-  - `apps/ui/lib/board/attention.ts` → `STATUS_META`: the status of a waiting conversation.
+  - `packages/ui/src/inbox/attention.ts` → `ATTENTION_STATUS_META`: the status of a waiting conversation.
   - `apps/ui/lib/templates/status.ts` → `templateStatusTone` / `templateStatusLabel`: a template's status (`draft`, `in_review`, `published`, `unlisted`, `archived`) everywhere in the app. Never remap a template status by hand, and above all never display it through `titleCase` alone (`in_review` would come out as "In_review").
 - `packages/ui/src/primitives/icon-badge.tsx` → `IconBadge`: **round, icon-only** pill (pricing checkmarks, chat tool statuses). Not for text.
 
@@ -64,7 +64,7 @@ const STATUS_CLASS: Record<string, string> = { published: 'bg-emerald-500/15 tex
 ## Detail rules
 
 1. **Status convention**: `size="xs"`, `glow={false}`, `className="font-medium"`. The glow is reserved for highlighted pills (hero, pricing); in a dense list it bleeds onto the neighboring rows. Uppercase (`uppercase tracking-wide`) only if the surface already does it everywhere.
-2. **Same status = same tone everywhere.** Before inventing a mapping, check whether the status already exists (`STATUS_TONES` in `TemplatesAdmin.tsx`, `RUN_STATUS_META`, `STATUS_META`) and reuse the same tone. A status that reads orange in the admin does not read amber in the dialog.
+2. **Same status = same tone everywhere.** Before inventing a mapping, check whether the status already exists (`STATUS_TONES` in `TemplatesAdmin.tsx`, `RUN_STATUS_META`, `ATTENTION_STATUS_META`) and reuse the same tone. A status that reads orange in the admin does not read amber in the dialog.
 3. **An unknown status falls back to `'neutral'`**, never to a hardcoded gray: `STATUS_TONES[status] ?? 'neutral'`.
 4. **`Badge` is a `<span>`**: no `onClick` on it. A clickable pill = a `<button>` around it (see `StatusBadgeButton`).
 5. **`className` is for layout, not for color**: `shrink-0`, `absolute`, `font-medium`, `uppercase` yes; `text-*`, `bg-*`, `border-*` no.

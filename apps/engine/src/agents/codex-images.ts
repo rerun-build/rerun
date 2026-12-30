@@ -10,8 +10,8 @@ import { partRewriteMiddleware } from './part-rewrite-middleware.js'
 // connection's CODEX_HOME, a folder the chat cannot reach, and tells the model it is "already
 // displayed to the user": the only way it shows is to copy it into the coworker's workspace and hand
 // the chat the same card card_file would.
-export const IMAGE_GENERATION_TOOL = 'image_generation'
-export const GENERATED_IMAGES_DIR = 'generated-images'
+const IMAGE_GENERATION_TOOL = 'image_generation'
+const GENERATED_IMAGES_DIR = 'generated-images'
 
 type ImageGenerationItem = {
     id: string
@@ -66,7 +66,7 @@ const fileSafe = (id: string) => id.replace(/[^a-zA-Z0-9._-]/g, '_') || 'generat
 // Copies the picture into the workspace, from the file Codex saved when it is readable, from the
 // inline bytes otherwise. The original stays where Codex put it: the model refers to that path for
 // a later edit.
-export async function saveGeneratedImage(agentId: string, item: ImageGenerationItem): Promise<FileCard> {
+async function saveGeneratedImage(agentId: string, item: ImageGenerationItem): Promise<FileCard> {
     const name = `${fileSafe(item.id)}.${extensionOf(item)}`
     const dir = resolve(workspaceDir(agentId), GENERATED_IMAGES_DIR)
     await mkdir(dir, { recursive: true })

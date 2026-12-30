@@ -117,11 +117,11 @@ export type TileStatus = {
     pinned?: TilePinnedStatus
 }
 
-export type TileStatusIcon = 'hand' | 'warning'
+type TileStatusIcon = 'hand' | 'warning'
 
 // The second line under the label, on the tile's face. It does not always repeat the hover word:
 // there is little room, and a pictogram followed by a number says more than a truncated phrase.
-export type TilePinnedStatus = {
+type TilePinnedStatus = {
     label?: string
     labelKey?: TileStatusLabelKey
     icon?: TileStatusIcon
@@ -161,7 +161,7 @@ export type Tile = {
 // exist yet. 'loading' = the same ghost while it is being created (spinner, not clickable), until the real
 // space is inserted. Default: 'default'.
 export type ContainerVariant = 'default' | 'placeholder' | 'loading'
-export type ContainerDropStyle = 'fade' | 'draw'
+type ContainerDropStyle = 'fade' | 'draw'
 
 export type Container = {
     id: string

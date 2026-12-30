@@ -9,7 +9,7 @@ import { claudeTokenIssue, sleep } from '@rerun/contracts'
 import { useTranslations } from 'next-intl'
 import { useCallback, useRef, useState } from 'react'
 
-export type ClaudeOAuthPhase = 'idle' | 'waiting' | 'checking' | 'connected'
+type ClaudeOAuthPhase = 'idle' | 'waiting' | 'checking' | 'connected'
 
 export type ClaudeOAuth = {
     phase: ClaudeOAuthPhase

@@ -4,7 +4,7 @@ import type { Messages } from '@rerun/i18n/messages'
 // A notice the hub writes itself (an app slot paused, the credits used up) carries its sentence as a
 // key of `notifications.notices` with its values, so each member reads it in their own language.
 // `message` keeps the English, for the screens that predate the key.
-export type NoticeKey = keyof Messages['notifications']['notices']
+type NoticeKey = keyof Messages['notifications']['notices']
 export type NoticeCopy = { key: NoticeKey; values?: Record<string, string | number> }
 
 type NoticeTranslator = { (key: NoticeKey, values?: Record<string, string | number | Date>): string; has(key: string): boolean }

@@ -24,7 +24,7 @@ const MODEL_COLUMNS = ['model_source', 'model_key_hint', 'model_key_error', 'mod
 
 type ModelRow = Pick<Database['public']['Tables']['organizations']['Row'], (typeof MODEL_COLUMNS)[number]>
 
-export function tiersOf(value: unknown): OrganizationModelTiers {
+function tiersOf(value: unknown): OrganizationModelTiers {
     const parsed = organizationModelTiersSchema.safeParse(value ?? {})
     return parsed.success ? parsed.data : {}
 }

@@ -36,7 +36,7 @@ const RowContext = createContext<{ look: TabsLook; fillId: string }>({ look: 'ch
 // resolve, and a widening cut short by the next render never does, leaving them cut for good.
 const TAB_ROOM = MOTION.widen
 
-export function tabStateOf(status: SessionStatus | undefined): TabState {
+function tabStateOf(status: SessionStatus | undefined): TabState {
     if (status === 'working') return 'live'
     if (status && ATTENTION_STATUSES.has(status)) return 'needs'
     return 'quiet'

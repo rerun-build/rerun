@@ -5,7 +5,7 @@ import { readSignedTicket } from '../lib/signed-ticket.js'
 // (`lib/signed-ticket.ts`). It names the computer the hub vouches for: the engine never takes the
 // computer's word for who it is. `aud` keeps a screen ticket from opening this socket and the other
 // way round, and `jti` makes it good for one handshake only.
-export const REMOTE_TICKET_AUDIENCE = 'remote'
+const REMOTE_TICKET_AUDIENCE = 'remote'
 
 export type RemoteTicket = { computer: RemoteComputerIdentity; jti: string }
 

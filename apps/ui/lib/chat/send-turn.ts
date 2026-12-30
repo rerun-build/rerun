@@ -11,7 +11,7 @@ import { QUEUED_RETRY_DELAYS_MS, startChat, type ChatParams } from '@/lib/chat/s
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { discardBody } from '@/lib/net/discard-body'
 
-export type EngineBusy = { code?: string; sessionId?: string; runId?: string; startedAt?: string | null; authorId?: string | null }
+type EngineBusy = { code?: string; sessionId?: string; runId?: string; startedAt?: string | null; authorId?: string | null }
 
 // One message sent to a coworker, the Chief of Staff included: the steps every kind takes, with the
 // few that differ handed in by its route (the Chief of Staff's brief rides in `engine`).

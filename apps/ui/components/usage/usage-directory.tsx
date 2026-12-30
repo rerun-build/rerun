@@ -66,7 +66,7 @@ const MODEL_LOGO_PREFIXES: [RegExp, ModelLogoSlug][] = [
     [/perplexity|sonar/, 'perplexity'],
 ]
 
-export function modelLogoSlug(model: string): ModelLogoSlug | null {
+function modelLogoSlug(model: string): ModelLogoSlug | null {
     const id = model.toLowerCase()
     return MODEL_LOGO_PREFIXES.find(([pattern]) => pattern.test(id))?.[1] ?? null
 }
@@ -81,11 +81,11 @@ export function ModelLogo({ model, provider, small }: { model: string; provider?
     )
 }
 
-export function PersonAvatar({ name, photo, small }: { name: string; photo?: string | null; small?: boolean }) {
+function PersonAvatar({ name, photo, small }: { name: string; photo?: string | null; small?: boolean }) {
     return <MemberAvatar name={name} photo={photo} size={small ? 20 : 28} className="bg-brand/15 text-brand dark:text-brand" />
 }
 
-export function GlyphTile({ icon: Glyph, warn, small }: { icon: ComponentType<{ className?: string }>; warn?: boolean; small?: boolean }) {
+function GlyphTile({ icon: Glyph, warn, small }: { icon: ComponentType<{ className?: string }>; warn?: boolean; small?: boolean }) {
     return (
         <span className={cn('flex shrink-0 items-center justify-center rounded-full', small ? 'size-5' : 'size-7', warn ? 'bg-warning/15 text-warning' : 'bg-muted text-muted-foreground')}>
             <Glyph className={small ? 'size-3' : 'size-3.5'} />

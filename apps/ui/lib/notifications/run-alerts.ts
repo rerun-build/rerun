@@ -21,7 +21,7 @@ export const FAILURE_WINDOWS = [1, 24, 168] as const
 
 export type FailureWindow = (typeof FAILURE_WINDOWS)[number]
 
-export const ALERT_DEFAULTS: Record<RunAlertKind, number> = { failures: 3, routine: 1, approvals: 4 }
+const ALERT_DEFAULTS: Record<RunAlertKind, number> = { failures: 3, routine: 1, approvals: 4 }
 
 export const RUN_ALERTS_MAX = 20
 
@@ -122,7 +122,7 @@ export function routineFirings(alert: RunAlert, ends: RunEnd[]): number[] {
     return firings
 }
 
-export const waitedTooLong = (alert: RunAlert, request: WaitingRequest, now: number) => (request.answeredAt ?? now) - request.askedAt > alert.threshold * HOUR_MS
+const waitedTooLong = (alert: RunAlert, request: WaitingRequest, now: number) => (request.answeredAt ?? now) - request.askedAt > alert.threshold * HOUR_MS
 
 // The requests still waiting past the threshold that this alert has not told about yet.
 export function overdueRequests(alert: RunAlert, requests: WaitingRequest[], alreadyTold: ReadonlySet<string>, now: number): WaitingRequest[] {

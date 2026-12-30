@@ -64,7 +64,7 @@ function toRow(r: Record<string, unknown>): ProposalRow {
     }
 }
 
-export function toBrainProposal(row: ProposalRow, current: BrainPageFile | null): BrainProposal {
+function toBrainProposal(row: ProposalRow, current: BrainPageFile | null): BrainProposal {
     const outdated = row.status === 'proposed' && (row.mode === 'edit' ? current?.hash !== row.baseHash : current !== null)
     const { fingerprint: _fingerprint, spaceId: _spaceId, ...rest } = row
     return { ...rest, outdated, currentContent: current?.content ?? null }

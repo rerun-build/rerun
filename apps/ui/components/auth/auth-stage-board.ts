@@ -596,7 +596,7 @@ export type StageStatus = 'working' | 'waiting_human' | 'idle'
 // The links the agent lights at this instant, not just one: during a collaboration it holds both the
 // call to its tool and the beam to its partner. Status and links are independent: an agent keeps the
 // same status while it changes tool.
-export type StageChange = { agent: string; status?: StageStatus; links?: string[] }
+type StageChange = { agent: string; status?: StageStatus; links?: string[] }
 export type StageFrame = { at: number; changes: StageChange[] }
 export type StageScript = {
     frames: StageFrame[]

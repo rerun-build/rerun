@@ -6,7 +6,7 @@ export type SearchSource = WorkspaceSearchKind | 'conversation'
 
 export type SearchFilter = SearchSource | 'all'
 
-export const SEARCH_SOURCES: readonly SearchSource[] = ['coworker', 'skill', 'file', 'brain', 'table', 'conversation']
+const SEARCH_SOURCES: readonly SearchSource[] = ['coworker', 'skill', 'file', 'brain', 'table', 'conversation']
 
 export const SEARCH_FILTERS: readonly SearchFilter[] = ['all', ...SEARCH_SOURCES]
 

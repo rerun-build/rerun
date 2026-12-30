@@ -5,7 +5,7 @@ export type FileLinkAttrs = { path: string; name: string }
 
 type FileLinkOptions = { onOpen: (path: string) => void }
 
-export const SHARED_FILE_SCHEME = 'shared:'
+const SHARED_FILE_SCHEME = 'shared:'
 
 // Dragged from the Files tree of the sidebar onto a page.
 export const SHARED_FILE_DRAG_TYPE = 'application/x-rerun-shared-file'
@@ -14,7 +14,7 @@ const fileName = (path: string) => path.split('/').filter(Boolean).pop() ?? path
 
 // Angle brackets keep a path with spaces or parentheses in one destination, and leave it readable
 // to an agent reading the raw page.
-export function fileLinkMarkdown({ path, name }: FileLinkAttrs): string {
+function fileLinkMarkdown({ path, name }: FileLinkAttrs): string {
     const label = name.replace(/([\\[\]])/g, '\\$1')
     const destination = /[\s()<>]/.test(path) ? `<${SHARED_FILE_SCHEME}${path.replace(/>/g, '%3E')}>` : `${SHARED_FILE_SCHEME}${path}`
     return `[${label}](${destination})`

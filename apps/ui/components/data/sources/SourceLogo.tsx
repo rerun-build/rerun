@@ -7,7 +7,7 @@ import type { PaidSource } from '@rerun/contracts'
 
 const SIZE = { xs: 'size-3.5', sm: 'size-4', md: 'size-5' } as const
 
-export type SourceLogoSize = keyof typeof SIZE
+type SourceLogoSize = keyof typeof SIZE
 
 type SourceLogoProps = { source: Pick<PaidSource, 'name' | 'domain'>; size?: SourceLogoSize; className?: string }
 

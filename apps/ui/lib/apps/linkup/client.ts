@@ -79,7 +79,7 @@ async function call<T>(method: 'GET' | 'POST' | 'DELETE', path: string, body?: u
 
 export type LinkupPlatform = 'linkedin' | 'whatsapp'
 
-export type LinkupCheckpointType = 'email' | 'sms' | 'authenticator_app' | 'app_approval' | 'code' | 'whatsapp_qr'
+type LinkupCheckpointType = 'email' | 'sms' | 'authenticator_app' | 'app_approval' | 'code' | 'whatsapp_qr'
 
 // What WhatsApp hands back while its number is not linked yet: a QR code that renews every ~20 s,
 // or the code to type on the phone when the QR would be on the phone itself.

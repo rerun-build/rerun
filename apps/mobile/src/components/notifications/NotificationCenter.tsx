@@ -15,7 +15,7 @@ import { spacing } from '@/theme/tokens'
 
 type CoworkerOption = { id: string; name: string }
 
-export const SCOPE_SYMBOLS: Record<NotificationScope, IconName> = {
+const SCOPE_SYMBOLS: Record<NotificationScope, IconName> = {
     everything: 'users',
     mine: 'user-check',
     needed: 'bell',

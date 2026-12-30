@@ -9,12 +9,12 @@ export const CONNECTING_GRACE_MS = 60 * 60_000
 
 // An account paused for want of a paid slot is kept a week for its owner to buy one back, then
 // deleted: it costs Rerun every day it stays connected.
-export const UNPAID_PAUSE_GRACE_MS = 7 * 86_400_000
+const UNPAID_PAUSE_GRACE_MS = 7 * 86_400_000
 
 // Linkup answers ACCOUNT_INACTIVE through a passing outage too (01/12/2026: six WhatsApp numbers signed
 // out in one night, two of them seen back within hours), and deleting the account unlinks the device for
 // good. Such an account is kept a day for the hourly resume to bring back, whatever Linkup lists.
-export const ACCOUNT_INACTIVE_GRACE_MS = 24 * 60 * 60_000
+const ACCOUNT_INACTIVE_GRACE_MS = 24 * 60 * 60_000
 
 export type LinkupAccountRef = { account_id: string; platform: string; account_name: string | null; status: string; is_active: boolean; created_at: string }
 

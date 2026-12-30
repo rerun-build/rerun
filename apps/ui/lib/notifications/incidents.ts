@@ -17,7 +17,7 @@ function slugFrom(metadata: Record<string, unknown> | null | undefined, key: str
 // Schedules and triggers are keyed by their own slug so one broken cron never silences the others on
 // the same agent. Read from the event and the metadata rather than the top-level `source`, which
 // older engines never sent for run completions.
-export function sourceKeyFor({ event, kind, agentId, source, metadata }: SourceKeyInput): string {
+function sourceKeyFor({ event, kind, agentId, source, metadata }: SourceKeyInput): string {
     if (event === 'agent.schedule.completed') return `${agentId}:schedule:${slugFrom(metadata, 'scheduleSlug')}`
     if (event === 'agent.trigger.completed') return `${agentId}:trigger:${slugFrom(metadata, 'triggerSlug')}`
     if (event === 'agent.notification') return `${agentId}:notify:${kind}`

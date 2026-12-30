@@ -14,11 +14,11 @@ import { ScreenAccessActions } from './ScreenAccessActions'
 
 // What "Always allow" would keep, when the card offers it: a program or a folder; never the screen,
 // whose card keeps a window for longer instead. `warning` says what keeping it gives away (an interpreter runs any code).
-export type ComputerAccessAlways = { rule: string; label: string; warning?: string }
+type ComputerAccessAlways = { rule: string; label: string; warning?: string }
 
 // The window a request for the screen is about: the one the engine found open, else the one the
 // coworker named.
-export type ScreenWindowShown = { app: string; title: string }
+type ScreenWindowShown = { app: string; title: string }
 
 type ComputerAccessCardProps = {
     request: ComputerAccessRequest

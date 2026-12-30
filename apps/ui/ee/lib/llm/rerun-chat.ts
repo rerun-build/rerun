@@ -23,7 +23,7 @@ const completionsUrl = (region: AiRegion) => `${openRouterApiBase(region)}/chat/
 const ANTHROPIC_PROVIDER = { provider: { order: ['anthropic'] } }
 
 // A model the workspace's organization does not offer it: refused, never swapped for another.
-export const MODEL_NOT_ALLOWED_ERROR = 'rerun_model_not_allowed'
+const MODEL_NOT_ALLOWED_ERROR = 'rerun_model_not_allowed'
 
 // The OpenRouter model a coworker on the Rerun connection runs, as this proxy would send it: the
 // organization's catalogue first, Rerun's tiers otherwise. Null for a model the organization refuses.

@@ -149,7 +149,7 @@ function RemoveX({ label, onRemove }: { label: string; onRemove: () => void }) {
     )
 }
 
-export function WholeWorkspaceBadge() {
+function WholeWorkspaceBadge() {
     const t = useTranslations('brain.skills.audience')
     return (
         <Badge size="xs" tone="brand" glow={false} leading={<GlobeIcon className="size-2.5" />}>

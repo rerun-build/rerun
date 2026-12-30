@@ -13,7 +13,7 @@ function holdsServer(item: VaultItemSummary, serverName: string): boolean {
 // The Vault item a coworker draws this server from, or null when the server is the coworker's own
 // (or the box keeps no Vault). The run dials the item's server and reads the item's token, so a
 // sign-in made from the coworker has to land there.
-export async function vaultItemHoldingServer(conn: EngineConnection, engineAgentId: string, serverName: string): Promise<VaultItemSummary | null> {
+async function vaultItemHoldingServer(conn: EngineConnection, engineAgentId: string, serverName: string): Promise<VaultItemSummary | null> {
     if (!(await supportsVault(conn))) return null
     const items = await listVaultItems(conn, engineAgentId)
     return items.find(item => holdsServer(item, serverName)) ?? null

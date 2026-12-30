@@ -8,7 +8,7 @@ import { SpendCount } from '@/components/chat/spend/SpendCount'
 import { CoinsIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 
-export type SpendProgress = { spentMicros: number; running: boolean }
+type SpendProgress = { spentMicros: number; running: boolean }
 
 type SpendReceiptProps = {
     decision: SpendDecision

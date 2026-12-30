@@ -5,7 +5,7 @@ export const TOOL_GROUPS = ['coworkers', 'conversations', 'memory', 'databases',
 type ToolGroup = (typeof TOOL_GROUPS)[number]
 
 export const TOOL_LEVELS = ['none', 'read', 'write'] as const
-export type ToolLevel = (typeof TOOL_LEVELS)[number]
+type ToolLevel = (typeof TOOL_LEVELS)[number]
 
 export type ToolAccess = Record<ToolGroup, ToolLevel>
 

@@ -7,7 +7,7 @@ import { BLOCKED_SOURCE_PREFIX, isFailureStatus } from '../host-breaker.js'
 import { canonicalBridgeName } from './hitl.js'
 
 export const SUB_RUN_IDLE_TIMEOUT_MS = 15 * 60_000
-export const SUB_RUN_HEARTBEAT_MS = 30_000
+const SUB_RUN_HEARTBEAT_MS = 30_000
 export const SUB_RUN_STOPPED_WITH_CALLER = 'stopped along with the calling run'
 
 const PREVIEW_LENGTH = 600

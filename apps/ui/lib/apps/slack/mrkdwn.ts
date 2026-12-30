@@ -6,7 +6,7 @@ import { atxHeading, replaceEmphasis, replaceMarkdownLinks } from '@/lib/markdow
 // *bold*, _italic_, ~strike~, <url|label>, no headings, no tables, and &, <, > escaped.
 
 // One Slack message stays readable and under every Slack limit below this length.
-export const SLACK_CHUNK_MAX = 3500
+const SLACK_CHUNK_MAX = 3500
 
 const FENCE = /^```/
 

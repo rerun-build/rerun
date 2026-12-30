@@ -6,7 +6,7 @@ import { useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { cn } from '../cn'
 import { TRANSITION } from '../motion/tokens'
 
-export const SIZE_TRANSITION: Transition = TRANSITION.slow
+const SIZE_TRANSITION: Transition = TRANSITION.slow
 
 type Size = { width: number; height: number }
 

@@ -29,7 +29,7 @@ import { offsetFromStart, offsetOfPage } from '@/lib/reading-direction'
 import { useTheme } from '@/theme/theme'
 import { spacing } from '@/theme/tokens'
 
-export type BrainTab = 'pages' | 'skills' | 'files' | 'data'
+type BrainTab = 'pages' | 'skills' | 'files' | 'data'
 
 const TABS: { id: BrainTab; icon: IconName }[] = [
     { id: 'pages', icon: 'file-text' },

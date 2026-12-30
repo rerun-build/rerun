@@ -3,7 +3,7 @@
 // the coworker tells the user the risk, and the user decides. Each app writes its own table; every
 // pace can be changed from the env without a deploy of code, e.g. LINKEDIN_QUOTA_INVITATION_DAY=40.
 
-export type QuotaWindow = 'day' | 'week'
+type QuotaWindow = 'day' | 'week'
 
 export type QuotaLimit = { window: QuotaWindow; max: number }
 
@@ -23,7 +23,7 @@ export function isoWeekKey(at: Date): string {
     return `${day.getUTCFullYear()}-W${String(week).padStart(2, '0')}`
 }
 
-export function periodKey(window: QuotaWindow, at: Date): string {
+function periodKey(window: QuotaWindow, at: Date): string {
     return window === 'day' ? dayKey(at) : isoWeekKey(at)
 }
 

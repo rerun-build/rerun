@@ -4,7 +4,7 @@ export { MAX_SKILL_FILE_BYTES, MAX_SKILL_FOLDER_BYTES, MAX_SKILL_REFERENCE_FILES
 
 export const SKILL_ENTRY = 'SKILL.md'
 const IGNORED_NAMES = new Set(['.DS_Store', 'Thumbs.db'])
-export const SKILL_TEXT_EXTENSIONS = new Set(['md', 'markdown', 'txt', 'json', 'yaml', 'yml', 'csv', 'tsv', 'js', 'mjs', 'ts', 'py', 'rb', 'sh', 'sql', 'html', 'css', 'xml', 'toml', 'ini', 'env'])
+const SKILL_TEXT_EXTENSIONS = new Set(['md', 'markdown', 'txt', 'json', 'yaml', 'yml', 'csv', 'tsv', 'js', 'mjs', 'ts', 'py', 'rb', 'sh', 'sql', 'html', 'css', 'xml', 'toml', 'ini', 'env'])
 
 export type SkillFolderImport = {
     name: string

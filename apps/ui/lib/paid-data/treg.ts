@@ -5,7 +5,7 @@ const TREG_BASE_URL = 'https://treg.to'
 // seconds before answering 202, so it needs well over a plain API call.
 const TIMEOUT_MS = 90_000
 
-export type TregOutcome = 'ok' | 'miss' | 'pending' | 'error'
+type TregOutcome = 'ok' | 'miss' | 'pending' | 'error'
 
 export type TregCall = {
     // Null when Treg could not be reached at all.
@@ -163,7 +163,7 @@ export async function callTregCapability(capability: PaidDataCapability, params:
 
 // A generated file: a link to download it before it expires (a day for Replicate), or the file
 // itself when the provider answers with it inline (Lyria's MP3).
-export type TregMedia = { url: string } | { base64: string; mimeType: string }
+type TregMedia = { url: string } | { base64: string; mimeType: string }
 
 export type TregGeneration = {
     status: number | null

@@ -15,7 +15,7 @@ type PillButtonProps = {
     disabled?: boolean
 }
 
-export const PILL_BUTTON_HEIGHT = 52
+const PILL_BUTTON_HEIGHT = 52
 
 export function PillButton({ label, onPress, variant = 'primary', icon, loading, disabled }: PillButtonProps) {
     const theme = useTheme()

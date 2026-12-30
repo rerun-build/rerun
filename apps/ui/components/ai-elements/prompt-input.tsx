@@ -28,7 +28,7 @@ import {
 } from "@/lib/files/upload";
 import { isComposerSendKey, useEnterKey } from "@/lib/chat/enter-key";
 import { cn } from "@/lib/utils";
-import type { ChatStatus, FileUIPart, SourceDocumentUIPart } from "ai";
+import type { ChatStatus, FileUIPart } from "ai";
 import {
   CornerDownLeftIcon,
   PlusIcon,
@@ -110,7 +110,7 @@ const LocalAttachmentsContext = createContext<AttachmentsContext | null>(null);
 
 const DragOverContext = createContext(false);
 
-export const usePromptInputDragOver = () => useContext(DragOverContext);
+const usePromptInputDragOver = () => useContext(DragOverContext);
 
 export const usePromptInputAttachments = () => {
   const context = useContext(LocalAttachmentsContext);
@@ -122,31 +122,7 @@ export const usePromptInputAttachments = () => {
   return context;
 };
 
-// ============================================================================
-// Referenced Sources (Local to PromptInput)
-// ============================================================================
-
-export interface ReferencedSourcesContext {
-  sources: (SourceDocumentUIPart & { id: string })[];
-  add: (sources: SourceDocumentUIPart[] | SourceDocumentUIPart) => void;
-  remove: (id: string) => void;
-  clear: () => void;
-}
-
-export const LocalReferencedSourcesContext =
-  createContext<ReferencedSourcesContext | null>(null);
-
-export const usePromptInputReferencedSources = () => {
-  const ctx = useContext(LocalReferencedSourcesContext);
-  if (!ctx) {
-    throw new Error(
-      "usePromptInputReferencedSources must be used within a LocalReferencedSourcesContext.Provider"
-    );
-  }
-  return ctx;
-};
-
-export interface PromptInputMessage {
+interface PromptInputMessage {
   text: string;
   files: FileUIPart[];
 }
@@ -207,11 +183,6 @@ export const PromptInput = ({
 
   const [files, setFiles] = useState<(FileUIPart & { id: string })[]>([]);
   const [dragOver, setDragOver] = useState(false);
-
-  // ----- Local referenced sources (always local to PromptInput)
-  const [referencedSources, setReferencedSources] = useState<
-    (SourceDocumentUIPart & { id: string })[]
-  >([]);
 
   // Keep a ref to files for cleanup on unmount (avoids stale closure)
   const filesRef = useRef(files);
@@ -336,16 +307,6 @@ export const PromptInput = ({
       }),
     []
   );
-
-  const clearReferencedSources = useCallback(
-    () => setReferencedSources([]),
-    []
-  );
-
-  const clear = useCallback(() => {
-    clearAttachments();
-    clearReferencedSources();
-  }, [clearAttachments, clearReferencedSources]);
 
   // Note: File input cannot be programmatically set for security reasons
   // The syncHiddenInput prop is no longer functional
@@ -483,24 +444,6 @@ export const PromptInput = ({
     [files, add, remove, clearAttachments, openFileDialog]
   );
 
-  const refsCtx = useMemo<ReferencedSourcesContext>(
-    () => ({
-      add: (incoming: SourceDocumentUIPart[] | SourceDocumentUIPart) => {
-        const array = Array.isArray(incoming) ? incoming : [incoming];
-        setReferencedSources((prev) => [
-          ...prev,
-          ...array.map((s) => ({ ...s, id: nanoid() })),
-        ]);
-      },
-      clear: clearReferencedSources,
-      remove: (id: string) => {
-        setReferencedSources((prev) => prev.filter((s) => s.id !== id));
-      },
-      sources: referencedSources,
-    }),
-    [referencedSources, clearReferencedSources]
-  );
-
   const handleSubmit: FormEventHandler<HTMLFormElement> = useCallback(
     async (event) => {
       event.preventDefault();
@@ -524,21 +467,21 @@ export const PromptInput = ({
         if (result instanceof Promise) {
           try {
             await result;
-            clear();
+            clearAttachments();
           } catch (error) {
             // Don't clear on error - user may want to retry
             onSubmitError?.(error);
           }
         } else {
           // Sync function completed without throwing, clear inputs
-          clear();
+          clearAttachments();
         }
       } catch (error) {
         // Don't clear on error - user may want to retry
         onSubmitError?.(error);
       }
     },
-    [files, onSubmit, onSubmitError, clear]
+    [files, onSubmit, onSubmitError, clearAttachments]
   );
 
   const inner = (
@@ -566,17 +509,11 @@ export const PromptInput = ({
     </TooltipProvider>
   );
 
-  const withReferencedSources = (
-    <LocalReferencedSourcesContext.Provider value={refsCtx}>
-      {inner}
-    </LocalReferencedSourcesContext.Provider>
-  );
-
   // Always provide LocalAttachmentsContext so children get validated add function
   return (
     <LocalAttachmentsContext.Provider value={attachmentsCtx}>
       <DragOverContext.Provider value={dragOver}>
-        {withReferencedSources}
+        {inner}
       </DragOverContext.Provider>
     </LocalAttachmentsContext.Provider>
   );
@@ -743,7 +680,7 @@ export const PromptInputFooter = ({
   />
 );
 
-export type PromptInputToolsProps = HTMLAttributes<HTMLDivElement>;
+type PromptInputToolsProps = HTMLAttributes<HTMLDivElement>;
 
 export const PromptInputTools = ({
   className,
@@ -755,7 +692,7 @@ export const PromptInputTools = ({
   />
 );
 
-export type PromptInputButtonTooltip =
+type PromptInputButtonTooltip =
   | string
   | {
       content: ReactNode;
@@ -809,12 +746,12 @@ export const PromptInputButton = ({
   );
 };
 
-export type PromptInputActionMenuProps = ComponentProps<typeof DropdownMenu>;
+type PromptInputActionMenuProps = ComponentProps<typeof DropdownMenu>;
 export const PromptInputActionMenu = (props: PromptInputActionMenuProps) => (
   <DropdownMenu {...props} />
 );
 
-export type PromptInputActionMenuTriggerProps = PromptInputButtonProps;
+type PromptInputActionMenuTriggerProps = PromptInputButtonProps;
 
 export const PromptInputActionMenuTrigger = ({
   className,
@@ -828,7 +765,7 @@ export const PromptInputActionMenuTrigger = ({
   </DropdownMenuTrigger>
 );
 
-export type PromptInputActionMenuContentProps = ComponentProps<
+type PromptInputActionMenuContentProps = ComponentProps<
   typeof DropdownMenuContent
 >;
 export const PromptInputActionMenuContent = ({
@@ -838,7 +775,7 @@ export const PromptInputActionMenuContent = ({
   <DropdownMenuContent align="start" className={cn(className)} {...props} />
 );
 
-export type PromptInputActionMenuItemProps = ComponentProps<
+type PromptInputActionMenuItemProps = ComponentProps<
   typeof DropdownMenuItem
 >;
 export const PromptInputActionMenuItem = ({

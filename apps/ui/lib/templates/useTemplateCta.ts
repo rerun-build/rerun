@@ -16,7 +16,7 @@ import { useTemplateImportFlow } from './useTemplateImportFlow'
 // The door this click is about to go through. `blocked` = nothing to go through, the template
 // cannot be installed. `installed` = its coworkers are already on the board: the click opens them
 // instead of placing others.
-export type TemplateGate = 'plan' | 'place' | 'installed' | 'blocked'
+type TemplateGate = 'plan' | 'place' | 'installed' | 'blocked'
 
 export type TemplateStep = { label: string; caption: string; icon: LucideIcon }
 

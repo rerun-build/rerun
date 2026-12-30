@@ -33,9 +33,9 @@ const withinBounds = (a: AxisPoint, b: AxisPoint, p: AxisPoint) =>
 // 'proper': the two segments cross at a point interior to both. 'contact': they touch or overlap, and
 // the contact points are then necessarily input endpoints, so exact. The point of a proper crossing is
 // never computed: it would need a division, and no caller needs it.
-export type SegmentHit = { kind: 'none' } | { kind: 'proper' } | { kind: 'contact'; points: AxisPoint[] }
+type SegmentHit = { kind: 'none' } | { kind: 'proper' } | { kind: 'contact'; points: AxisPoint[] }
 
-export function segmentHit(a0: AxisPoint, a1: AxisPoint, b0: AxisPoint, b1: AxisPoint): SegmentHit {
+function segmentHit(a0: AxisPoint, a1: AxisPoint, b0: AxisPoint, b1: AxisPoint): SegmentHit {
     const d0 = cross(b0, b1, a0)
     const d1 = cross(b0, b1, a1)
     const d2 = cross(a0, a1, b0)

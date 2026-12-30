@@ -1,7 +1,7 @@
 // The JSON-RPC envelope of the MCP servers the hub hosts itself. The composio and managed routes
 // still carry their own copies, to be moved here in a follow-up.
 
-export const SUPPORTED_PROTOCOL_VERSIONS = ['2025-06-18', '2025-03-26', '2024-11-05', '2024-10-07']
+const SUPPORTED_PROTOCOL_VERSIONS = ['2025-06-18', '2025-03-26', '2024-11-05', '2024-10-07']
 
 export const DEFAULT_PROTOCOL_VERSION = '2025-06-18'
 

@@ -9,7 +9,7 @@ import { runs } from '../db/schema.js'
 // and with which points, and when the hub was told. `clearedAt`: when someone cleared it from the card's Recent list; it then
 // leaves that list and what the next check-ins know, but still counts against the promise cap, and
 // one the hub never heard is still announced.
-export const checkinLogSchema = z.object({
+const checkinLogSchema = z.object({
     reason: checkinReasonSchema,
     note: z.string().optional(),
     reportedTo: z.string().optional(),

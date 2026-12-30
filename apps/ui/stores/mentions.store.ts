@@ -7,7 +7,7 @@ import { recipientReason } from '@/lib/notifications/routing'
 import { createClient } from '@/supabase/client'
 import { selectMany } from '@/supabase/supabase-helpers'
 
-export const MENTION_COLUMNS = ['id', 'agent_id', 'engine_session_id', 'message', 'metadata', 'recipients', 'created_at'] as const
+const MENTION_COLUMNS = ['id', 'agent_id', 'engine_session_id', 'message', 'metadata', 'recipients', 'created_at'] as const
 
 type MentionRowFields = { id: string; agent_id: string | null; engine_session_id: string | null; message: string; metadata: Json | null; recipients: Json | null; created_at: string }
 
@@ -17,7 +17,7 @@ export type WaitingMention = { id: string; agentId: string; engineSessionId: str
 const MENTIONS_SHOWN = 50
 
 // Every member who sees the coworker can read the row; only the one it names keeps it.
-export function inboxMentionOf(row: MentionRowFields, userId: string): WaitingMention | null {
+function inboxMentionOf(row: MentionRowFields, userId: string): WaitingMention | null {
     const metadata = mentionMetadataOf(row.metadata)
     if (!metadata || !row.agent_id || recipientReason(row.recipients, userId) !== 'mentioned') return null
     return { id: row.id, agentId: row.agent_id, engineSessionId: row.engine_session_id, message: row.message, createdAt: row.created_at, ...metadata }

@@ -8,7 +8,7 @@ import { listRunsByAgent } from '../db/repos/runs.js'
 
 const FINAL_TEXT_MAX = 2000
 
-export type RunTerminalKind = Extract<NotificationKind, 'done' | 'error'>
+type RunTerminalKind = Extract<NotificationKind, 'done' | 'error'>
 
 export type RunTerminal = {
     agentId: string

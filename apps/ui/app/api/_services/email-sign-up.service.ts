@@ -8,7 +8,7 @@ export const MAX_SIGN_UPS_PER_IP = 10
 const SIGN_UP_WINDOW_SECONDS = 60 * 60
 // Every ask for a code counts too, not only the creations: the route is public and answers whether a
 // code is on its way, so a loop over addresses runs out here first.
-export const MAX_CODE_ASKS_PER_IP = 30
+const MAX_CODE_ASKS_PER_IP = 30
 // Every auth email counts against its address too, whichever path asked for it: an attacker who talks
 // to Supabase directly skips the captcha and the per-network pace, not the hook that mails the code.
 export const MAX_AUTH_EMAILS_PER_ADDRESS = 10

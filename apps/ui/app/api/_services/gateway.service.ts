@@ -11,7 +11,7 @@ import { transitionView } from '@/lib/machine/machine-transition'
 
 // Result of verifying that a Space points at a real, reachable rerun-engine whose
 // RERUN_API_KEY we hold. Used at Space creation time to block invalid Spaces.
-export type EngineCheck =
+type EngineCheck =
     | { ok: true; activeAgents: number }
     | { ok: false; reason: 'unreachable' | 'not-rerun' | 'unauthorized' }
 

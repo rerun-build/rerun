@@ -15,7 +15,6 @@ vi.mock('@/lib/workspace/features.server', () => {
         staffFeaturesOf: async () => DEFAULT_WORKSPACE_SETTINGS.features,
         turnRulesFor: async () => ({ modelChoice: true, privateSetup: false }),
         assertActorFeature: open,
-        assertActorCoworkerConfig: open,
         assertToolAllowed: open,
         assertContextNeeds: open,
         assertContextFeature: open,

@@ -96,7 +96,7 @@ function killedForMemory(err: ShellError, oomKillsBefore: number | null): boolea
     return (workOomKills() ?? 0) > oomKillsBefore
 }
 
-export function memoryFullMessage(): string {
+function memoryFullMessage(): string {
     const limit = activeWorkCgroup()?.memoryMax
     const gb = limit ? ` (limit ${(limit / 1024 ** 3).toFixed(1)} GB)` : ''
     return `Command stopped: the memory of the machine is full${gb}. Free some memory (close a browser, stop a long-running process) or split the work into smaller steps.`

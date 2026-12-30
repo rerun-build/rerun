@@ -10,7 +10,7 @@ import { walkFiles } from './store.js'
 
 // fflate writes no ZIP64 records, so one archive stays inside the classic format: 65,535 entries,
 // and offsets under 4 GiB (4 GB of files leaves room for the headers).
-export const ZIP_LIMITS = { maxEntries: 65_535, maxBytes: 4_000_000_000 }
+const ZIP_LIMITS = { maxEntries: 65_535, maxBytes: 4_000_000_000 }
 export type ZipLimits = typeof ZIP_LIMITS
 
 // Deflating these again costs the engine CPU and saves nothing.

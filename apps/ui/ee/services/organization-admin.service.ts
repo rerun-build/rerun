@@ -55,7 +55,7 @@ export async function rerunOrganizationContext(supabase: Client, admin: RerunAdm
     return { organization, role: 'owner', userId: admin.userId, userEmail: admin.email, supabase }
 }
 
-export type OrganizationOwner = { userId: string; email: string | null }
+type OrganizationOwner = { userId: string; email: string | null }
 
 export type OrganizationOverview = {
     id: string

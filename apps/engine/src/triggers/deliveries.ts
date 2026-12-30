@@ -2,7 +2,7 @@ import { getSystemDb } from '../db/systemDb.js'
 
 // Senders retry for hours, some for days; a week covers every retry policy we know of.
 export const DELIVERY_RETENTION_MS = 7 * 24 * 60 * 60 * 1000
-export const MAX_DELIVERY_ID_LENGTH = 200
+const MAX_DELIVERY_ID_LENGTH = 200
 
 // True when this delivery is new and now taken by this call. Two copies arriving together race on
 // the primary key, so exactly one of them wins.

@@ -94,7 +94,7 @@ function showTokenPipes(tokens: Token[] | null) {
 }
 
 // `[[slug#heading]]` still points at the page `slug`, as the engine reads it.
-export const wikilinkSlug = (target: string) => target.split('#')[0].trim().toLowerCase()
+const wikilinkSlug = (target: string) => target.split('#')[0].trim().toLowerCase()
 
 const wikilinkMarkdown = ({ target, label }: WikilinkAttrs) => `[[${target}${label ? `|${label}` : ''}]]`
 

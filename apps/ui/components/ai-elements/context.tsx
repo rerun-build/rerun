@@ -8,7 +8,7 @@ import { formatNumber } from '@rerun/i18n/format'
 import { useLocale, useTranslations } from 'next-intl'
 import type { ReactNode } from 'react'
 
-export type ContextUsage = {
+type ContextUsage = {
     inputTokens?: number
     outputTokens?: number
     reasoningTokens?: number

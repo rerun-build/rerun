@@ -26,11 +26,11 @@ import { selectSingle } from '@/supabase/supabase-helpers'
 
 type OrganizationUpdate = Database['public']['Tables']['organizations']['Update']
 
-export const ORGANIZATION_CREDIT_PURCHASE_KIND = 'organization_credit_purchase'
+const ORGANIZATION_CREDIT_PURCHASE_KIND = 'organization_credit_purchase'
 
 const CENTS_PER_USD = 100
 
-export function assertOrganizationCreditDollars(dollars: number): void {
+function assertOrganizationCreditDollars(dollars: number): void {
     if (!Number.isInteger(dollars) || dollars < ORGANIZATION_CREDIT_MIN_USD || dollars > ORGANIZATION_CREDIT_MAX_USD) throw new AppError('invalidRequest')
 }
 

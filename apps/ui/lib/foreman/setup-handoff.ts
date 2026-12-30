@@ -31,7 +31,7 @@ import { discardBody } from '@/lib/net/discard-body'
 
 type Handoff = { agentId: string; message: string }
 
-export type HandoffResult = { agentId: string; started: boolean; inactive?: boolean; conversationId?: string | null; runId?: string | null; ranItsOwnInstall?: boolean; error?: string; code?: ErrorCode; params?: ErrorParams }
+type HandoffResult = { agentId: string; started: boolean; inactive?: boolean; conversationId?: string | null; runId?: string | null; ranItsOwnInstall?: boolean; error?: string; code?: ErrorCode; params?: ErrorParams }
 
 function handoff(raw: unknown): Handoff {
     const value = (raw ?? {}) as Record<string, unknown>

@@ -41,7 +41,7 @@ type RunEnd = { exitCode: number | null; status: EngineRun['status'] }
 const failed = (run: RunEnd) => run.status === 'error' || run.status === 'cancelled' || (run.exitCode !== null && run.exitCode !== 0)
 const timedOut = (run: RunEnd) => run.exitCode === SCRIPT_TIMEOUT_EXIT_CODE
 
-export function RunStatusIcon({ run }: { run: RunEnd }) {
+function RunStatusIcon({ run }: { run: RunEnd }) {
     if (timedOut(run)) return <TimerIcon className="size-3.5 shrink-0 text-warning" />
     if (failed(run)) return <GlassStatus tone="destructive" />
     return <GlassStatus tone="success" />

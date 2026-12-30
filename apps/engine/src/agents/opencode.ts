@@ -22,11 +22,11 @@ type FetchFunction = typeof globalThis.fetch
 // What an OpenCode model behaves like everywhere a provider is switched on (caching, reasoning,
 // screenshots): the provider whose wire format it is served on. `openrouter` stands for the OpenAI
 // chat format, which is what OpenRouter speaks.
-export type OpencodeBehaviour = 'anthropic' | 'openai' | 'openrouter' | 'google'
+type OpencodeBehaviour = 'anthropic' | 'openai' | 'openrouter' | 'google'
 
 const BEHAVIOUR_OF_WIRE: Record<OpencodeWire, OpencodeBehaviour> = { anthropic: 'anthropic', responses: 'openai', chat: 'openrouter', google: 'google' }
 
-export function opencodeBehaviour(model: string): OpencodeBehaviour | undefined {
+function opencodeBehaviour(model: string): OpencodeBehaviour | undefined {
     const entry = opencodeModel(model)
     return entry && BEHAVIOUR_OF_WIRE[entry.wire]
 }
@@ -146,7 +146,7 @@ export type LanguageModelV3 = Parameters<typeof wrapLanguageModel>[0]['model']
 
 export type OpencodeLanguageModel = { model: LanguageModelV3; entry: OpencodeModel; middleware: LanguageModelMiddleware[] }
 
-export class OpencodeModelError extends Error {
+class OpencodeModelError extends Error {
     constructor(message: string) {
         super(message)
         this.name = 'OpencodeModelError'

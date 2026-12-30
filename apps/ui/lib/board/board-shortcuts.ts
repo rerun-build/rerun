@@ -4,7 +4,7 @@ type BoxRect = { col_start: number; col_end: number; row_start: number; row_end:
 
 export type BoardShortcut = { kind: 'zoomIn' } | { kind: 'zoomOut' } | { kind: 'fitAll' } | { kind: 'fitBox'; index: number }
 
-export const MAX_BOX_SHORTCUTS = 9
+const MAX_BOX_SHORTCUTS = 9
 
 // Reading order of the board, top to bottom then left to right: the north corner of each diamond
 // sits higher the smaller col + row is, and further left the smaller col - row is.

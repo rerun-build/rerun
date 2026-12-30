@@ -25,8 +25,7 @@ export const CANCEL_REASON_GLOSS: Record<CancelReason, string> = {
 
 // How the customer's own words were read: `rejected` went through on the last try allowed,
 // `unchecked` means the model did not answer.
-export const CANCEL_REASON_CHECKS = ['genuine', 'rejected', 'unchecked'] as const
-export type CancelReasonCheck = (typeof CANCEL_REASON_CHECKS)[number]
+export type CancelReasonCheck = 'genuine' | 'rejected' | 'unchecked'
 
 export const CANCEL_COMEBACKS = ['coming_back', 'maybe', 'not_coming_back'] as const
 export type CancelComeback = (typeof CANCEL_COMEBACKS)[number]

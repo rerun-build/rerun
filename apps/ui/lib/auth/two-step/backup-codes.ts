@@ -9,11 +9,11 @@ function randomHalf(): string {
     return Array.from({ length: HALF }, () => ALPHABET[randomInt(ALPHABET.length)]).join('')
 }
 
-export function normalizeBackupCode(code: string): string {
+function normalizeBackupCode(code: string): string {
     return code.toUpperCase().replace(/[^0-9A-Z]/g, '')
 }
 
-export function hashBackupCode(code: string, salt: string): string {
+function hashBackupCode(code: string, salt: string): string {
     return createHash('sha256').update(`${salt}:${normalizeBackupCode(code)}`).digest('hex')
 }
 

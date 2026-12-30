@@ -22,7 +22,7 @@ const DOCS_URL = 'https://docs.rerun.build'
 // itself: ⌘K, ⌘F, ⌘P, ⌘S, ⌘Enter, ⌘Backspace stay with the page. ⌘, belongs to Settings, but the page
 // is handed it first and the menu only gets what the page left. Edit is what makes copy and paste
 // work at all on macOS.
-export function buildMenu(actions: MenuActions): Menu {
+function buildMenu(actions: MenuActions): Menu {
     const mac = process.platform === 'darwin'
     const name = brandName()
     const appMenu: MenuItemConstructorOptions = {

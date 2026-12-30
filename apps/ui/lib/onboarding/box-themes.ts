@@ -80,7 +80,7 @@ export function boxTheme(name: string | null | undefined): BoxTheme | null {
 }
 
 // The functions of the made-to-measure ideas (`Lens`) that belong in a Box of each theme.
-export const THEME_LENSES: Record<BoxTheme, Lens[]> = {
+const THEME_LENSES: Record<BoxTheme, Lens[]> = {
     marketing: ['acquisition', 'content', 'watch'],
     sales: ['sales', 'acquisition'],
     support: ['support'],

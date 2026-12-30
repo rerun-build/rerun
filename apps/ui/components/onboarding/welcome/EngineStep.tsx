@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button'
 import { AnimatePresence, motion } from 'motion/react'
 import { useTranslations } from 'next-intl'
 
-export type EngineMilestone = 'trial' | 'machine' | 'engine'
+type EngineMilestone = 'trial' | 'machine' | 'engine'
 
 export type EngineProgress = { done: EngineMilestone[]; ready: boolean; failed: boolean }
 

@@ -12,7 +12,7 @@ export type OnboardingRoute = { kind: 'loading' } | { kind: 'onboarding'; state:
 
 // The questions are asked whatever the pool holds, as the welcome page asks them: the wall only stands
 // before the start it cannot make.
-export function routeOf(state: OnboardingState): OnboardingRoute {
+function routeOf(state: OnboardingState): OnboardingRoute {
     if (!state.needed) return { kind: 'app' }
     return state.waitlisted && state.stage === 'setup' ? { kind: 'waitlist' } : { kind: 'onboarding', state }
 }

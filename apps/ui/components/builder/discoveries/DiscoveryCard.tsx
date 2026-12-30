@@ -60,7 +60,7 @@ export function useDiscoverySourceLabel() {
     }
 }
 
-export function DiscoveryCardShell({ icon, label, source, beam, children }: { icon: LucideIcon; label: string; source: DiscoverySource; beam?: boolean; children: ReactNode }) {
+function DiscoveryCardShell({ icon, label, source, beam, children }: { icon: LucideIcon; label: string; source: DiscoverySource; beam?: boolean; children: ReactNode }) {
     const sourceLabel = useDiscoverySourceLabel()
     return (
         <div className={DISCOVERY_CARD_CLASS}>

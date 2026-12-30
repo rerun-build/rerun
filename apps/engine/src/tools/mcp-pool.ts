@@ -27,7 +27,7 @@ export const MCP_CONNECT_TIMEOUT_MS = 20_000
 // out of the run. A server that answered (401, 403, 5xx), a command that would not start, or a dial that
 // waited for long is not dialed again.
 export const MCP_DIAL_RETRY_PAUSES_MS = [1_000, 3_000]
-export const MCP_FAST_FAILURE_MS = 2_000
+const MCP_FAST_FAILURE_MS = 2_000
 // How long a call waits on someone else's server without a word from it, whichever provider made it.
 // A server that stalls (Apify's call-actor did, RER-243) then hands the model an error it can act on
 // within the minute, rather than holding the whole run, the chat on "Thinking…", for an hour.

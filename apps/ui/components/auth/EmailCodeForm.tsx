@@ -27,7 +27,7 @@ export type EmailCodeStep = 'email' | 'code'
 // address: nothing of it is a signup, and the button its email would carry leads nowhere.
 export type EmailCodePurpose = 'sign-in' | 'change'
 
-export const SIGN_IN_CODE_LENGTH = 6
+const SIGN_IN_CODE_LENGTH = 6
 // Supabase refuses a second code for the same address within a minute (auth.email.max_frequency).
 const RESEND_COOLDOWN_SECONDS = 60
 

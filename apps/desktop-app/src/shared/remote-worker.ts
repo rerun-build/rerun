@@ -25,7 +25,7 @@ export type MainToWorker =
     | { type: 'screen.ended'; computerId: string; session: string; reason: RemoteScreenEndReason }
     | { type: 'shutdown' }
 
-export type WorkerLinkStatus = 'connecting' | 'online' | 'offline' | 'revoked'
+type WorkerLinkStatus = 'connecting' | 'online' | 'offline' | 'revoked'
 
 export type WorkerLinkState = { computerId: string; status: WorkerLinkStatus; since: string; error?: string; retryAt?: string }
 

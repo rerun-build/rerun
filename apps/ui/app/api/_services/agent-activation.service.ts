@@ -179,7 +179,7 @@ async function attempt(what: string, run: () => Promise<void>): Promise<boolean>
     }
 }
 
-export async function setEngineAgentEnabled(agentId: string, enabled: boolean): Promise<void> {
+async function setEngineAgentEnabled(agentId: string, enabled: boolean): Promise<void> {
     const supabase = createServiceRoleClient()
     const { data: agent } = await selectSingle(supabase, 'agents', ['engine_agent_id', 'workspace_id'] as const, { id: agentId })
     if (!agent?.engine_agent_id) return

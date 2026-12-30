@@ -14,7 +14,7 @@ import { AppError, type ErrorCode, type ErrorParams } from '@/lib/i18n/action-er
 // The servers of a self-hosted install: an engine somebody runs on a machine of their own, attached
 // to one workspace. The pool of Rerun Cloud never shows here (see SERVERS_ENABLED).
 
-export const PAIRING_TOKEN_PREFIX = 'rrn_pair_'
+const PAIRING_TOKEN_PREFIX = 'rrn_pair_'
 const PAIRING_TTL_MS = 15 * 60_000
 
 type TokenUpdate = Database['public']['Tables']['engine_pairing_tokens']['Update']

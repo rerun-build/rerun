@@ -61,4 +61,3 @@ export function viewerCanInSpaces(viewer: BoxViewer, key: PermissionKey, spaces:
 }
 
 export const BOX_MANAGE_ACTION_REASON = 'Only an admin or a manager of this Box can do this'
-export const ACCESS_LOST_MESSAGE = 'You no longer have access to this Box'

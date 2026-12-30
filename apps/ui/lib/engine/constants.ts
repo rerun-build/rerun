@@ -18,7 +18,7 @@ export const RERUN_TIER_REASONING: Partial<Record<RerunTier, { effort: 'low' }>>
     fast: { effort: 'low' },
 }
 
-// The boolean switches in an agent's config.tools / config.selfImprovement. Derived from
+// The boolean switches in an agent's config.selfImprovement. Derived from
 // the engine schemas in @rerun/contracts, so they cannot drift from what the engine
 // actually accepts (this list used to be hand-maintained and had gone stale at 6 of 17).
-export { SELF_IMPROVEMENT_KEYS as ENGINE_SELF_IMPROVEMENT_KEYS, TOOL_KEYS as ENGINE_TOOL_KEYS } from '@rerun/contracts'
+export { SELF_IMPROVEMENT_KEYS as ENGINE_SELF_IMPROVEMENT_KEYS } from '@rerun/contracts'

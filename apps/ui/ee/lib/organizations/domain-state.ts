@@ -4,7 +4,7 @@ import type { DomainReading } from './domain-dns'
 
 export type DomainStatus = 'pending' | 'active' | 'error'
 
-export const DOMAIN_PROBLEMS = ['noRecord', 'elsewhere', 'noToken', 'taken', 'lookupFailed'] as const
+const DOMAIN_PROBLEMS = ['noRecord', 'elsewhere', 'noToken', 'taken', 'lookupFailed'] as const
 export type DomainProblem = (typeof DOMAIN_PROBLEMS)[number]
 
 export type DomainState = { status: DomainStatus; problem: DomainProblem | null; failing_since: string | null }

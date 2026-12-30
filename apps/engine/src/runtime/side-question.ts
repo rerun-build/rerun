@@ -21,17 +21,17 @@ const SIDE_QUESTION_MAX_OUTPUT_TOKENS = 1_500
 // the newest turns, what the coworker is in the middle of, are what it is mostly about.
 const SIDE_QUESTION_TRANSCRIPT_CHARS = 120_000
 
-export function sideQuestionSystem(name: string): string {
+function sideQuestionSystem(name: string): string {
     return `You are ${name}, a coworker. While you keep working on the conversation below, the user asks you a quick question on the side. Answer it in a few sentences, from the conversation and from what you have done so far in it. Do not carry on the task, call no tool and promise no action: your work goes on without this answer, which is not added to the conversation. If the conversation does not tell, say so plainly. Answer in the language of the question.`
 }
 
-export function sideQuestionPrompt(transcript: string, question: string): string {
+function sideQuestionPrompt(transcript: string, question: string): string {
     return `<conversation>\n${transcript || '(nothing has been said yet)'}\n</conversation>\n\n<question>\n${question}\n</question>`
 }
 
 // What the coworker would read if it answered now: the summary of the compacted turns, the messages
 // after it, then what its live run has done in its turn so far.
-export async function conversationSoFar(agentId: string, sessionId: string): Promise<ModelMessage[]> {
+async function conversationSoFar(agentId: string, sessionId: string): Promise<ModelMessage[]> {
     const checkpoint = await getLatestCheckpoint(agentId, sessionId)
     const rows = await listMessagesAfter(agentId, sessionId, checkpoint ? { id: checkpoint.throughMessageId, createdAt: checkpoint.throughCreatedAt } : undefined)
     const stored = rows.map(row => voiceMessageForModel({ role: row.role, content: JSON.parse(row.contentJson) } as ModelMessage))

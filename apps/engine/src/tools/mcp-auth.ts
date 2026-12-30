@@ -124,7 +124,7 @@ function logRefreshRefused(res: Response, data: Record<string, unknown>): void {
 // A refresh either hands back a token, is refused by the provider for good (the grant was revoked,
 // the refresh token expired: only a new sign-in helps), or did not go through (network, a 5xx), and
 // the next call simply tries again.
-export type RefreshOutcome = { token: StoredToken } | { refused: true } | null
+type RefreshOutcome = { token: StoredToken } | { refused: true } | null
 
 // GitHub turns a refresh down with a 200 whose body holds the error (RER-1167).
 const refusedForGood = (res: Response, data: Record<string, unknown>): boolean => res.status === 400 || res.status === 401 || (res.ok && typeof data.error === 'string')
@@ -240,7 +240,7 @@ export type TokenSlot = {
     refused?: () => Promise<void>
 }
 
-export function agentTokenSlot(agentId: string, name: string): TokenSlot {
+function agentTokenSlot(agentId: string, name: string): TokenSlot {
     return { key: `agent:${agentId}/${name}`, load: () => loadToken(agentId, name), save: token => saveToken(agentId, name, token) }
 }
 

@@ -5,7 +5,7 @@ import { mentionsName } from './social'
 // The French public company search (recherche-entreprises.api.gouv.fr): free, no key, and it
 // carries officers and revenue where they are published.
 
-export type RegistryCompany = {
+type RegistryCompany = {
     siren: string
     name: string
     naf: string | null
@@ -67,7 +67,7 @@ type ApiResult = {
     finances?: Record<string, { ca?: number | null; resultat_net?: number | null }> | null
 }
 
-export function readRegistryResult(result: ApiResult): RegistryCompany {
+function readRegistryResult(result: ApiResult): RegistryCompany {
     const years = Object.keys(result.finances ?? {}).sort()
     const lastYear = years.at(-1)
     return {

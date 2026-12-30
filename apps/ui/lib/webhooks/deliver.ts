@@ -16,7 +16,7 @@ export type AttemptOutcome = { status: Exclude<WebhookDeliveryStatus, 'pending'>
 
 const USER_AGENT = 'Rerun-Webhooks/1.0'
 
-export function webhookRequestHeaders({ type, deliveryId, signature }: { type: string; deliveryId: string; signature: string }): Record<string, string> {
+function webhookRequestHeaders({ type, deliveryId, signature }: { type: string; deliveryId: string; signature: string }): Record<string, string> {
     return {
         'Content-Type': 'application/json',
         'User-Agent': USER_AGENT,

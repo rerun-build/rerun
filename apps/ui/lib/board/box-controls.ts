@@ -20,8 +20,6 @@ export function boxTileFor(tile: Tile, movable: boolean): Tile {
     return movable ? tile : { ...tile, draggable: false }
 }
 
-export const MEMBER_EMPTY_BOARD_LABEL = 'Click to create a Box'
-
 function holdsEveryBox(viewer: Pick<BoxViewer, 'role' | 'permissions'>): boolean {
     return viewerPermissions(viewer).has('boxes.manageAll')
 }

@@ -83,7 +83,7 @@ export function mayOpenWithCookies(entry: Pick<PublishedEntry, 'slug' | 'access'
     return readAccessCookies(cookieHeader, secure).some(cookie => mayOpen(entry, cookie))
 }
 
-export function grantFor(entry: Pick<PublishedEntry, 'slug' | 'access' | 'access_version'>, cookie: string | null): AccessClaims | null {
+function grantFor(entry: Pick<PublishedEntry, 'slug' | 'access' | 'access_version'>, cookie: string | null): AccessClaims | null {
     const claims = openAccessCookie(cookie, entry.slug)
     return claims && claims.v === entry.access_version ? claims : null
 }
@@ -161,8 +161,6 @@ export function siteFileExists(entry: Pick<PublishedEntry, 'kind' | 'files'>, pa
         .map(segment => decodeURIComponent(segment))
     return resolveSitePath(segments, entry.files ?? []) !== null
 }
-
-export type GateKind = 'password' | 'invited' | 'workspace'
 
 // The preview card's address names the state it was drawn for, so a crawler that cached the card of
 // a public link fetches a fresh one once the link is protected, and the other way round.

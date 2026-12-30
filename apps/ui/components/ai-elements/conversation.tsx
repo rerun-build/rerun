@@ -110,7 +110,7 @@ export const ConversationEmptyState = ({
   );
 };
 
-export type PendingHitlCue = {
+type PendingHitlCue = {
   key: string;
   summary: PendingHitlSummary;
   blockRef: RefObject<HTMLElement | null>;

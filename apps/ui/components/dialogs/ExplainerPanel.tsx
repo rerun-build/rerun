@@ -2,7 +2,7 @@
 
 import { GlassStatus } from '@rerun/ui/primitives'
 
-export type ExplainerPoint = {
+type ExplainerPoint = {
     label: string
     description: string
 }

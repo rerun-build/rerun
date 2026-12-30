@@ -8,7 +8,7 @@ export type PaidScalar = string | number | boolean
 export type PaidItem = { fields: Record<string, PaidScalar>; href?: string }
 export type PaidItemKey = { key: string; field: string }
 
-export const MAX_PAID_ITEMS = 500
+const MAX_PAID_ITEMS = 500
 const MAX_ITEM_FIELDS = 12
 const MAX_FIELD_CHARS = 500
 
@@ -21,7 +21,7 @@ function isGenericHost(host: string): boolean {
     return GENERIC_HOSTS.some(generic => host === generic || host.endsWith(`.${generic}`))
 }
 
-export function normalizeText(value: string): string {
+function normalizeText(value: string): string {
     return value
         .normalize('NFKD')
         .replace(/\p{M}+/gu, '')

@@ -4,7 +4,7 @@ import { z } from 'zod'
 import { writeCheckinLog } from '../../checkins/log.js'
 import type { RunContext } from '../../runtime/context.js'
 
-export const REPORT_TITLE_MAX = 80
+const REPORT_TITLE_MAX = 80
 
 // The one thing a check-in may do beyond reading: decide to speak. The message is the final text of
 // the run; this only says to whom and under which title, and the engine announces it once the run is

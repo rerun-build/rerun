@@ -30,7 +30,7 @@ const TRIGGER_STARTER: Record<string, RunStarterKind> = { schedule: 'schedule', 
 // A run from before system.db v9 has no starter of its own. Its trigger says it for a schedule, a
 // webhook, a check-in or a job, and its session for a call from another coworker. A chat says
 // nothing about the person who wrote it: that run stays not recorded, never guessed.
-export function recordedStarter(row: Pick<Row, 'starter_kind' | 'starter_id' | 'trigger_source' | 'trigger_slug' | 'session_source' | 'origin_agent_id'>): { kind: RunStarterKind | null; id: string | null } {
+function recordedStarter(row: Pick<Row, 'starter_kind' | 'starter_id' | 'trigger_source' | 'trigger_slug' | 'session_source' | 'origin_agent_id'>): { kind: RunStarterKind | null; id: string | null } {
     if (row.starter_kind) return { kind: row.starter_kind as RunStarterKind, id: row.starter_id }
     const fromTrigger = row.trigger_source ? TRIGGER_STARTER[row.trigger_source] : undefined
     if (fromTrigger) return { kind: fromTrigger, id: row.trigger_slug }

@@ -5,7 +5,7 @@ import { probeMcp, type McpProbe, type McpProbedTool, type McpSpawn } from './mc
 import { mcpToolReads } from './read-only.js'
 
 // Long enough for an `npx` stdio server already in the npm cache, short enough for a panel waiting on it.
-export const MCP_STATUS_TIMEOUT_MS = 15_000
+const MCP_STATUS_TIMEOUT_MS = 15_000
 
 export function classifyProbe(name: string, probe: McpProbe): McpServerStatus {
     if (probe.ok) return { name, status: 'connected', transport: probe.transport, toolCount: probe.toolNames.length, tools: probe.tools.slice(0, MCP_TOOLS_KEPT).map(toolSummary) }

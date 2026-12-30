@@ -69,7 +69,7 @@ const PENDING_COLUMNS = ['jti', 'agent_id', 'workspace_id', 'user_id', 'kind', '
 
 const HOST_CLAIM_TTL_MS = 120_000
 
-export const SIGN_IN_ALREADY_USED = 'This sign-in link was already used, please retry'
+const SIGN_IN_ALREADY_USED = 'This sign-in link was already used, please retry'
 export const SIGN_IN_EXPIRED = 'Sign-in expired, please retry'
 
 // The Composio account of a Vault entry whose sign-in nobody can finish any more.

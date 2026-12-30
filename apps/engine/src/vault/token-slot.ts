@@ -38,7 +38,7 @@ export function vaultTokenSlot(itemId: string, name: string): TokenSlot {
 
 // A refresh refused for good leaves the account unusable until someone signs in again: the item says
 // so, which is what the Vault and every coworker using it show, and the hub hears about it at once.
-export async function markVaultItemSignedOut(itemId: string): Promise<void> {
+async function markVaultItemSignedOut(itemId: string): Promise<void> {
     const item = findVaultItem(itemId)
     if (!item || item.config.status === 'needs_auth') return
     try {

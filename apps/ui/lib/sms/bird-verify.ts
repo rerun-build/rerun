@@ -8,13 +8,13 @@ import { isVerificationChannel, VERIFICATION_CODE_LENGTH, type VerificationChann
 
 // `channel_unavailable`: the channel asked for is not in the plan Bird keeps for the number's country.
 export type VerificationFailure = 'invalid_number' | 'unsupported_country' | 'undeliverable' | 'blocked' | 'rate_limited' | 'too_soon' | 'channel_unavailable' | 'wrong_code' | 'expired' | 'unavailable'
-export type VerificationRefusal = { ok: false; error: VerificationFailure; retryAfterSeconds?: number }
+type VerificationRefusal = { ok: false; error: VerificationFailure; retryAfterSeconds?: number }
 export type VerificationResult = { ok: true } | VerificationRefusal
 // `channel` is where Bird says the code went, which is not always where it was asked to go.
 export type VerificationSendResult = { ok: true; channel: VerificationChannel } | VerificationRefusal
 
 // What the webhook needs to put a delivery event on the right person.
-export type VerificationMetadata = { context: string; user_id?: string }
+type VerificationMetadata = { context: string; user_id?: string }
 
 export type VerificationSendOptions = {
     language?: string | null

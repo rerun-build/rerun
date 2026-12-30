@@ -52,7 +52,7 @@ export function TrialMoreTimeBanner() {
     )
 }
 
-export function TrialMoreTimeView({ days, onHide }: { days: number; onHide: () => void }) {
+function TrialMoreTimeView({ days, onHide }: { days: number; onHide: () => void }) {
     const t = useTranslations('billing.moreTime')
     const locale = useLocale()
     const errorText = useErrorText()
