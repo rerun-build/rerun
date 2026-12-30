@@ -32,6 +32,7 @@ const engine = vi.hoisted(() => ({
     supportsForemanVault: vi.fn(async () => false),
     supportsBrainSkillAudience: vi.fn(async () => false),
     supportsServiceTarget: vi.fn(async () => false),
+    supportsMcpSignInVault: vi.fn(async () => false),
     supportsForemanToolRules: vi.fn(async () => false),
     supportsVaultFromAgentKeys: vi.fn(async () => false),
 }))

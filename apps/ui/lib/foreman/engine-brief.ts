@@ -76,6 +76,17 @@ const VARIABLE_MOVED_BY_THE_FOREMAN = 'A key the user already gave as a variable
 const PENDING_CARDS_ANSWERED =
     'Asked to clear their inbox, to answer what waits on them or to tell a coworker yes: read the cards, answer the ones the user gave you the answer to or plainly decided already, and ask them with ask_user about the rest instead of guessing. Then tell them, card by card, what you answered.'
 
+// A box with ENGINE_CAPABILITY_MCP_SIGN_IN_VAULT signs a custom MCP server of the Vault in from a card of the
+// chat, the phone's included. An app keeps the Vault, and so does every entry of an older box.
+const SIGN_IN_FROM_THE_VAULT = 'and open_vault on one that waits on a sign-in.'
+const SIGN_IN_FROM_A_CARD = 'request_mcp_sign_in with its `server` on a custom MCP server that waits on a sign-in, and open_vault on an app that does.'
+const ADDED_THEN_THE_VAULT = 'waits on the user, so call open_vault on it and they finish it there;'
+const ADDED_THEN_A_CARD = 'waits on the user: call request_mcp_sign_in for a custom MCP server that waits on a sign-in, open_vault for the rest, and they finish it there;'
+
+function withMcpSignInCard(def: ForemanToolDef): ForemanToolDef {
+    return { ...def, description: def.description.replace(SIGN_IN_FROM_THE_VAULT, SIGN_IN_FROM_A_CARD).replace(ADDED_THEN_THE_VAULT, ADDED_THEN_A_CARD) }
+}
+
 // What to do with what list_vault and list_pending_cards find goes to a chat only: a check-in reads, and
 // holds none of the tools these rules send it to.
 function forAChat(def: ForemanToolDef, variableMove: boolean): ForemanToolDef {
@@ -111,8 +122,8 @@ type ForemanBriefOptions = { greeting?: boolean; typed?: boolean; allowed?: Work
 // What the box can take beyond the belt every box takes: `vault` is a box with ENGINE_CAPABILITY_FOREMAN_VAULT,
 // `brainSkills` one with ENGINE_CAPABILITY_BRAIN_SKILL_AUDIENCE,
 // `serviceTarget` one with ENGINE_CAPABILITY_SERVICE_TARGET, `toolRules` one with ENGINE_CAPABILITY_FOREMAN_TOOL_RULES,
-// `variableMove` one with ENGINE_CAPABILITY_VAULT_FROM_AGENT_KEYS.
-export type ForemanBoxFeatures = { vault?: boolean; brainSkills?: boolean; serviceTarget?: boolean; toolRules?: boolean; variableMove?: boolean }
+// `variableMove` one with ENGINE_CAPABILITY_VAULT_FROM_AGENT_KEYS, `mcpSignIn` one with ENGINE_CAPABILITY_MCP_SIGN_IN_VAULT.
+export type ForemanBoxFeatures = { vault?: boolean; brainSkills?: boolean; serviceTarget?: boolean; toolRules?: boolean; variableMove?: boolean; mcpSignIn?: boolean }
 
 function hubToolDefs({ vault = false, brainSkills = false, serviceTarget = false, variableMove = false }: ForemanBoxFeatures): ForemanToolDef[] {
     const defs = [...HUB_TOOL_DEFS, ...(brainSkills ? BRAIN_SKILL_HUB_TOOL_DEFS : []), ...(vault ? [...VAULT_HUB_TOOL_DEFS, ...(variableMove ? VARIABLE_MOVE_HUB_TOOL_DEFS : []), ...FOREMAN_BOX_MOVE_TOOL_DEFS, ...ROUTE_HUB_TOOL_DEFS, ...CONVERSATION_HUB_TOOL_DEFS, ...BRAIN_FILING_HUB_TOOL_DEFS, ...INSTALL_HUB_TOOL_DEFS] : [])]
@@ -255,6 +266,7 @@ function installStillOwed(name: string, state: ForemanState): boolean {
 export function foremanEngineBrief(state: ForemanState, options: ForemanBriefOptions & ForemanBoxFeatures = {}): ForemanBrief {
     const brand = brandOf(state)
     const allowed = options.allowed ?? FULL_ACCESS
-    const tools = [...hubToolDefs(options).filter(def => toolAllowed(allowed, def.name) && drawnOn(def.name, options.surface) && installStillOwed(def.name, state)).map(def => forAChat(def, !!options.vault && !!options.variableMove)).map(def => spec(def, 'hub', brand)), ...FOREMAN_CLIENT_TOOL_DEFS.filter(def => intentSent(def.name, state, options)).map(def => spec(def, 'intent', brand))]
+    const mcpSignIn = !!options.mcpSignIn && options.surface !== 'api'
+    const tools = [...hubToolDefs(options).filter(def => toolAllowed(allowed, def.name) && drawnOn(def.name, options.surface) && installStillOwed(def.name, state)).map(def => forAChat(def, !!options.vault && !!options.variableMove)).map(def => (mcpSignIn ? withMcpSignInCard(def) : def)).map(def => spec(def, 'hub', brand)), ...FOREMAN_CLIENT_TOOL_DEFS.filter(def => intentSent(def.name, state, options)).map(def => spec(def, 'intent', brand))]
     return { instructions: foremanEngineInstructions(state, { ...options, credits: allowed.credits }), tools, toolsOnDemand: toolsOnDemand(tools, state) }
 }

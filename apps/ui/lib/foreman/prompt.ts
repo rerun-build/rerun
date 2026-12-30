@@ -178,8 +178,14 @@ const VAULT_OUTSIDE_THE_APP_NOTE = 'They are writing from an assistant outside R
 
 // The app shipped before the Vault form draws it as a question to answer in the composer, which would
 // put the key in the chat.
-const VAULT_ON_PHONE_NOTE = 'They are in the mobile app, which cannot show a form that sends a key to the Vault: never call request_secret with its vault option here. Say in one line that they type the key from Rerun on the web, where this conversation is too, and never ask for it in this chat. open_vault does not open anything here either: an entry that waits on a sign-in is finished in the Vault, from Rerun on the web.'
+const VAULT_ON_PHONE_NOTE = 'They are in the mobile app, which cannot show a form that sends a key to the Vault: never call request_secret with its vault option here. Say in one line that they type the key from Rerun on the web, where this conversation is too, and never ask for it in this chat.'
 const SIGN_IN_ON_PHONE_NOTE = 'They are in the mobile app: open_vault does not open anything here, so an entry that waits on a sign-in is finished in the Vault, from Rerun on the web.'
+const SIGN_IN_CARD_ON_PHONE_NOTE = 'They are in the mobile app: open_vault does not open anything here. A custom MCP server that waits on a sign-in is signed in from this chat, with request_mcp_sign_in; an app that waits on one is finished in the Vault, from Rerun on the web.'
+
+function phoneVaultNote(state: ForemanState, mcpSignIn: boolean): string {
+    const signIn = mcpSignIn ? SIGN_IN_CARD_ON_PHONE_NOTE : SIGN_IN_ON_PHONE_NOTE
+    return state.drawsVaultForm ? signIn : `${VAULT_ON_PHONE_NOTE} ${signIn}`
+}
 
 function openingBlock(state: ForemanState, { greeting, completable }: { greeting: boolean; completable: boolean }): string | null {
     const install = pendingForemanInstall(state.foreman)
@@ -191,11 +197,12 @@ function openingBlock(state: ForemanState, { greeting, completable }: { greeting
 // the charter, who they are, and the board. `greeting` is the turn the welcome page leaves owed,
 // `typed` a turn whose message they wrote themselves rather than the app, `planCard` a turn read where
 // the plan card is drawn (drawsPlanCard), `toolRules` a box whose own texts carry the rules of its tools,
-// `credits` off where the organization closed them.
-export function foremanEngineInstructions(state: ForemanState, { greeting = false, vault = false, typed = false, serviceTarget = false, toolRules = false, planCard = false, credits = true, surface = 'board' }: { greeting?: boolean; vault?: boolean; typed?: boolean; serviceTarget?: boolean; toolRules?: boolean; planCard?: boolean; credits?: boolean; surface?: ForemanTurnSurface } = {}): string {
+// `credits` off where the organization closed them, `mcpSignIn` a box whose sign-in card takes a custom MCP
+// server of the Vault.
+export function foremanEngineInstructions(state: ForemanState, { greeting = false, vault = false, typed = false, serviceTarget = false, toolRules = false, planCard = false, credits = true, mcpSignIn = false, surface = 'board' }: { greeting?: boolean; vault?: boolean; typed?: boolean; serviceTarget?: boolean; toolRules?: boolean; planCard?: boolean; credits?: boolean; mcpSignIn?: boolean; surface?: ForemanTurnSurface } = {}): string {
     const board = surface === 'board'
     const brand = brandOf(state)
     const branded = (text: string | null) => (text ? brandText(text, brand) : null)
-    const blocks = [brandText(engineCharter(state.foreman.name, credits), brand), toolRules ? null : brandText(legacyEngineRules(brand, serviceTarget, board), brand), `${workspaceLine(state)} You are talking to ${state.userEmail ?? 'its owner'}.`, state.entitled ? null : noPlanNote(brand, board), languageBlock(state, { typed }), foremanProfileBlock(state), agreedPlanBlock(state), openingBlock(state, { greeting, completable: vault }), asksForAName(state) ? ASK_FOR_A_NAME_NOTE : null, vault && !toolRules ? LEGACY_VAULT_NOTE : null, vault && isMobileApp(state) ? brandText(state.drawsVaultForm ? SIGN_IN_ON_PHONE_NOTE : VAULT_ON_PHONE_NOTE, brand) : null, vault && surface === 'api' ? brandText(VAULT_OUTSIDE_THE_APP_NOTE, brand) : null, branded(checklistBlock(state.gettingStarted, { planCard, panels: board, firstCoworker: state.firstCoworker, offerDeclined: offerDeclined(state.foreman.subscriptionOffer, 'first_coworker') })), branded(subscriptionRelaunchBlock(planCard && state.subscriptionRelaunch)), `The board right now:\n\n${renderBoardMap(state.spaces, state.agents, { canCreateBox: true, hiddenBoxes: state.hiddenBoxes })}`, reachNote({ boxesLimited: !!state.isMember, held: new Set(state.permissions ?? PERMISSION_KEYS) })].filter(Boolean)
+    const blocks = [brandText(engineCharter(state.foreman.name, credits), brand), toolRules ? null : brandText(legacyEngineRules(brand, serviceTarget, board), brand), `${workspaceLine(state)} You are talking to ${state.userEmail ?? 'its owner'}.`, state.entitled ? null : noPlanNote(brand, board), languageBlock(state, { typed }), foremanProfileBlock(state), agreedPlanBlock(state), openingBlock(state, { greeting, completable: vault }), asksForAName(state) ? ASK_FOR_A_NAME_NOTE : null, vault && !toolRules ? LEGACY_VAULT_NOTE : null, vault && isMobileApp(state) ? brandText(phoneVaultNote(state, mcpSignIn), brand) : null, vault && surface === 'api' ? brandText(VAULT_OUTSIDE_THE_APP_NOTE, brand) : null, branded(checklistBlock(state.gettingStarted, { planCard, panels: board, firstCoworker: state.firstCoworker, offerDeclined: offerDeclined(state.foreman.subscriptionOffer, 'first_coworker') })), branded(subscriptionRelaunchBlock(planCard && state.subscriptionRelaunch)), `The board right now:\n\n${renderBoardMap(state.spaces, state.agents, { canCreateBox: true, hiddenBoxes: state.hiddenBoxes })}`, reachNote({ boxesLimited: !!state.isMember, held: new Set(state.permissions ?? PERMISSION_KEYS) })].filter(Boolean)
     return blocks.join('\n\n')
 }

@@ -20,7 +20,7 @@ const UNAVAILABLE = {
 const coworkerView = (coworker: Pick<VaultCoworker, 'id' | 'name'>) => ({ id: coworker.id, name: coworker.name })
 
 // What the caller reads of an entry: enough to name it, tell whether it works, who holds it and whether it asks before posting.
-// Variable names, token servers, settings, Composio ids and who added it stay out.
+// Variable names, token servers of an app, settings, Composio ids and who added it stay out.
 function entryView(entry: VaultEntryView, isAdmin: boolean) {
     const account = vaultAccountLabel(entry)
     return {
@@ -29,6 +29,7 @@ function entryView(entry: VaultEntryView, isAdmin: boolean) {
         kind: entry.kind,
         ...(entry.slug ? { slug: entry.slug } : {}),
         ...(account ? { account } : {}),
+        ...(entry.kind === 'mcp' && entry.oauth ? { server: entry.oauth.serverName } : {}),
         status: entry.status,
         ...askBeforeWritingOf(entry),
         sharedWithAll: entry.sharedWithAll,

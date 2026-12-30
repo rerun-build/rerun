@@ -5,7 +5,7 @@ import { personRunParams } from '@/app/api/_auth/permissions'
 import type { WorkspaceContext } from '@/app/api/_auth/ownership'
 import type { AgentChatTarget } from '@/app/api/_services/chat.service'
 import type { ChatParams } from '@/lib/chat/start-chat'
-import { supportsBrainSkillAudience, supportsForemanToolRules, supportsForemanVault, supportsServiceTarget, supportsVaultFromAgentKeys } from '@/lib/engine/client'
+import { supportsBrainSkillAudience, supportsForemanToolRules, supportsForemanVault, supportsMcpSignInVault, supportsServiceTarget, supportsVaultFromAgentKeys } from '@/lib/engine/client'
 import { featuresForActor } from '@/lib/workspace/features.server'
 import { foremanEngineBrief, foremanTurnSurface } from './engine-brief'
 import type { ForemanState } from './phase'
@@ -23,7 +23,7 @@ export async function foremanTurnParams(ctx: WorkspaceContext, state: ForemanSta
     return {
         ...turn,
         ...(allowed.modelPicker ? { connectionId, model, effort } : {}),
-        foreman: { ...foremanEngineBrief(state, { greeting, typed, allowed, planCard: allowed.aiProviders && allowed.credits && drawsPlanCard(state.client, turn.source), surface: foremanTurnSurface(state, turn.source), vault: await supportsForemanVault(target.conn), brainSkills: await supportsBrainSkillAudience(target.conn), serviceTarget: await supportsServiceTarget(target.conn), toolRules: await supportsForemanToolRules(target.conn), variableMove: await supportsVaultFromAgentKeys(target.conn) }), hubToken },
+        foreman: { ...foremanEngineBrief(state, { greeting, typed, allowed, planCard: allowed.aiProviders && allowed.credits && drawsPlanCard(state.client, turn.source), surface: foremanTurnSurface(state, turn.source), vault: await supportsForemanVault(target.conn), brainSkills: await supportsBrainSkillAudience(target.conn), serviceTarget: await supportsServiceTarget(target.conn), toolRules: await supportsForemanToolRules(target.conn), variableMove: await supportsVaultFromAgentKeys(target.conn), mcpSignIn: await supportsMcpSignInVault(target.conn) }), hubToken },
         ...person,
     }
 }

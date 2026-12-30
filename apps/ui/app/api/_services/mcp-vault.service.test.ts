@@ -123,6 +123,18 @@ describe('list_vault', () => {
         for (const stored of ['GMAIL_TOKEN', 'ca_secret', 'composio-user', 'mcp.gmail.test', 'region', 'engine-scout', 'admin-1']) expect(text).not.toContain(stored)
     })
 
+    // The Chief of Staff names it in request_mcp_sign_in (RER-1954).
+    it('gives the exact server name of a custom MCP server that signs in through the browser, and of no other entry', async () => {
+        const roma = item({ id: 'item-roma', kind: 'mcp', slug: undefined, name: 'Roma docs', label: undefined, status: 'needs_auth', oauth: { serverName: 'roma', url: 'https://roma.test/mcp' } })
+        const keyed = item({ id: 'item-keyed', kind: 'mcp', slug: undefined, name: 'Keyed', label: undefined, oauth: undefined })
+        mocks.listVault.mockResolvedValue({ entries: [roma, keyed, item()].map(entry => ({ ...entry, coworkers: [], hiddenCoworkers: 0, canChange: true })), coworkers: [], canAdd: true, isAdmin: true })
+
+        const out = (await dispatchVaultTool(ADMIN, 'list_vault', {})) as { entries: Array<{ id: string; server?: string }> }
+
+        expect(out.entries.map(entry => [entry.id, entry.server])).toEqual([['item-roma', 'roma'], ['item-keyed', undefined], ['item-gmail', undefined]])
+        expect(JSON.stringify(out)).not.toContain('roma.test')
+    })
+
     it('tells a key that acts as the workspace, an admin, that it may change every entry', async () => {
         mocks.listVault.mockResolvedValue({ entries: [{ ...item(), coworkers: [SCOUT], hiddenCoworkers: 0, canChange: false }], coworkers: [{ ...SCOUT, canManage: true }], canAdd: true, isAdmin: true })
 

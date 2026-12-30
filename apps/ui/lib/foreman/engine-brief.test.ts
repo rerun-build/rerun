@@ -262,6 +262,34 @@ describe('foremanEngineBrief', () => {
         expect(instructions).toContain('open_vault does not open anything here')
     })
 
+    // RER-1954: a person on the phone was sent to the web to finish a sign-in the chat can carry.
+    describe('a custom MCP server of the Vault waiting on its sign-in', () => {
+        const PHONE = { ...state, client: 'ios', drawsVaultForm: true } as ForemanState
+        const vaultTexts = (sent: ReturnType<typeof foremanEngineBrief>) => sent.tools.filter(tool => ['list_vault', 'add_vault_entry'].includes(tool.name)).map(tool => tool.description)
+
+        it.each([
+            ['a build that draws the Vault form', PHONE],
+            ['an older build', { ...PHONE, drawsVaultForm: false } as ForemanState],
+        ])('is signed in from the chat of the phone, on %s', (_build, phone) => {
+            const { instructions } = foremanEngineBrief(phone, { vault: true, mcpSignIn: true, surface: 'app' })
+            expect(instructions).toContain('signed in from this chat, with request_mcp_sign_in')
+            expect(instructions).not.toContain('an entry that waits on a sign-in is finished in the Vault')
+        })
+
+        it('is signed in from the chat of the web too, while an app keeps the Vault', () => {
+            for (const text of vaultTexts(foremanEngineBrief(state, { vault: true, mcpSignIn: true, surface: 'board' }))) {
+                expect(text).toContain('request_mcp_sign_in')
+                expect(text).toContain('open_vault')
+            }
+        })
+
+        it('stays in the Vault on a box whose card does not take it, and from an outside assistant', () => {
+            const older = foremanEngineBrief(PHONE, { vault: true, surface: 'app' })
+            const outside = foremanEngineBrief(state, { vault: true, mcpSignIn: true, surface: 'api' })
+            for (const sent of [older, outside]) expect(JSON.stringify(sent)).not.toContain('request_mcp_sign_in')
+        })
+    })
+
     it('leaves open_vault off the phone, which cannot open the Vault', () => {
         const names = (client: string) => foremanEngineBrief({ ...state, client } as ForemanState, { vault: true }).tools.map(tool => tool.name)
         expect(names('ios')).not.toContain('open_vault')

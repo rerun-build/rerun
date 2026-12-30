@@ -1911,7 +1911,7 @@
                         "items": {
                             "type": "string"
                         },
-                        "description": "Ids of other coworkers (list_agents) who use it."
+                        "description": "Ids of other coworkers (list_agents) who use it; `foreman` is the Chief of Staff."
                     },
                     "wholeWorkspace": {
                         "type": "boolean",
@@ -1928,7 +1928,7 @@
         },
         {
             "name": "set_brain_skill_audience",
-            "description": "Change who uses a skill of the Brain (list_brain_skills). `add` and `remove` take Box ids and coworker ids; `wholeWorkspace` true gives it to every coworker, false keeps only the Boxes and coworkers listed; without false, `add` on a skill the whole workspace uses changes nothing. A coworker that gets it through a Box keeps it until that Box is removed.",
+            "description": "Change who uses a skill of the Brain (list_brain_skills). `add` and `remove` take Box ids and coworker ids (list_agents; `foreman` is the Chief of Staff); `wholeWorkspace` true gives it to every coworker, false keeps only the Boxes and coworkers listed; without false, `add` on a skill the whole workspace uses changes nothing. A coworker that gets it through a Box keeps it until that Box is removed.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -2003,7 +2003,7 @@
         },
         {
             "name": "list_vault",
-            "description": "The workspace's Vault: the app accounts, custom MCP servers and secrets it keeps once for its coworkers, and the paid app accounts (LinkedIn Pro, WhatsApp Pro). A key whose member is limited to some Boxes only gets those used in its Boxes, by the Chief of Staff or by no coworker yet. Each entry says whether it works (`status`: \"active\", \"needs_auth\" waiting for a sign-in, \"needs_config\" waiting for a credential), which coworkers hold it, or `sharedWithAll` when every coworker does, and `canChange` when this key may change it. Coworkers this key cannot see are only counted in `hiddenCoworkers`. `coworkers` lists the ones it can see, with `canManage` when it may lend them an entry. No value, variable name or token ever comes out. Nothing is ever typed here: add an entry with add_vault_entry, a key with request_secret and its vault option, and open_vault on one that waits on a sign-in. Read it before plugging an app into a coworker, and when a coworker says it cannot reach an app: an entry waiting on a sign-in is the usual cause. You act with the rights of the person you are talking to: when a Vault tool refuses, say what it takes (an admin, or Can manage on the coworker's Box) rather than trying again. A key the user already gave as a variable, yours or a coworker's, reaches other coworkers with move_variable_to_vault, never by asking for it again. A workspace whose machine keeps no Vault answers available: false; its apps are then connected coworker by coworker with attach_connector.",
+            "description": "The workspace's Vault: the app accounts, custom MCP servers and secrets it keeps once for its coworkers, and the paid app accounts (LinkedIn Pro, WhatsApp Pro). A key whose member is limited to some Boxes only gets those used in its Boxes, by the Chief of Staff or by no coworker yet. Each entry says whether it works (`status`: \"active\", \"needs_auth\" waiting for a sign-in, \"needs_config\" waiting for a credential), which coworkers hold it, or `sharedWithAll` when every coworker does, and `canChange` when this key may change it; `server` is the exact name of a custom MCP server that signs in through the browser. Coworkers this key cannot see are only counted in `hiddenCoworkers`. `coworkers` lists the ones it can see, with `canManage` when it may lend them an entry. No value, variable name or token ever comes out. Nothing is ever typed here: add an entry with add_vault_entry, a key with request_secret and its vault option, and open_vault on one that waits on a sign-in. Read it before plugging an app into a coworker, and when a coworker says it cannot reach an app: an entry waiting on a sign-in is the usual cause. You act with the rights of the person you are talking to: when a Vault tool refuses, say what it takes (an admin, or Can manage on the coworker's Box) rather than trying again. A key the user already gave as a variable, yours or a coworker's, reaches other coworkers with move_variable_to_vault, never by asking for it again. A workspace whose machine keeps no Vault answers available: false; its apps are then connected coworker by coworker with attach_connector.",
             "inputSchema": {
                 "type": "object",
                 "properties": {}
