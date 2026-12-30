@@ -1,0 +1,108 @@
+{
+    "title": "Penyimpanan",
+    "description": "Yang memakai disk mesin",
+    "disk": {
+        "title": "Disk mesin",
+        "hint": "Semua yang disimpan coworker Anda: file, database, dan memorinya."
+    },
+    "headline": {
+        "label": "Disk terpakai",
+        "of": "dari {total}",
+        "free": "{free} kosong",
+        "measured": "diukur {ago}",
+        "addStorage": "Tambah penyimpanan"
+    },
+    "kinds": {
+        "coworker": "Coworker",
+        "shared": "File bersama",
+        "brain": "Brain",
+        "uploads": "Unggahan chat",
+        "caches": "Cache",
+        "logs": "Log",
+        "system": "Sistem"
+    },
+    "hints": {
+        "coworker": "File, database, memori, dan skill mereka",
+        "shared": "Folder dan database bersama",
+        "brain": "Halaman perusahaan dan skill bersama",
+        "uploads": "File yang dikirim di chat",
+        "caches": "Unduhan instalasi, diambil lagi saat perlu",
+        "logs": "Yang ditulis engine dan perintah",
+        "system": "Engine dan sistem operasi"
+    },
+    "parts": {
+        "files": "File",
+        "database": "Database",
+        "memory": "Memori",
+        "skills": "Skill",
+        "browser": "Browser"
+    },
+    "coworkerCount": "{count, plural, other {# coworker}}",
+    "grew": "{size} minggu ini",
+    "systemLocked": "Diperlukan untuk menjalankan mesin",
+    "empty": "Tidak ada yang besar di sini",
+    "actions": {
+        "delete": "Hapus",
+        "clear": "Bersihkan"
+    },
+    "confirm": {
+        "deleteTitle": "Hapus {name}?",
+        "deleteBody": "Ini mengosongkan {size}. Tidak bisa dibatalkan.",
+        "deleteFolderBody": "Folder beserta semua isinya hilang, mengosongkan {size}. Tidak bisa dibatalkan.",
+        "deleteManyTitle": "Hapus {count, plural, other {# file}}?",
+        "deleteManyBody": "Ini mengosongkan {size}. Tidak bisa dibatalkan.",
+        "deleteCta": "Hapus",
+        "clearTitle": "Bersihkan {name}?",
+        "clearBody": "Ini mengosongkan {size}. Coworker mengunduh lagi yang dibutuhkan pada instalasi berikutnya.",
+        "clearCta": "Bersihkan",
+        "clearLogsBody": "Ini mengosongkan {size}."
+    },
+    "overview": {
+        "title": "Yang mengisi disk"
+    },
+    "cleanup": {
+        "freeLossless": "Kosongkan {size} tanpa kehilangan apa pun",
+        "freeLosslessHint": "File yang dibuat ulang sendiri oleh mesin saat perlu.",
+        "why": {
+            "caches": "Unduhan pip, npm, dan model, diambil lagi saat perlu",
+            "logs": "Log lama engine dan perintah"
+        },
+        "largest": "File terbesar",
+        "filters": {
+            "all": "Semua",
+            "coworker": "Coworker",
+            "shared": "Bersama",
+            "uploads": "Unggahan",
+            "caches": "Cache"
+        },
+        "picked": "{count, plural, other {# file}} · {size}",
+        "unpick": "Batal pilih",
+        "deletePicked": "Hapus"
+    },
+    "makeRoom": {
+        "title": "Kosongkan ruang",
+        "hint": "Yang perlu Anda cek, terbesar dulu: simpan atau hapus, satu per satu.",
+        "grew": "Bertambah {size} minggu ini: {count, plural, =1 {file terbesarnya} other {# file terbesar}} untuk disortir.",
+        "forgotten": "File terlupakan",
+        "forgottenHint": "{count, plural, other {# file besar}} tidak diubah selama lebih dari sebulan.",
+        "see": "Lihat"
+    },
+    "otherCoworkers": "Coworker lain",
+    "freeAdminOnly": "Hanya admin workspace yang bisa mengosongkan ruang.",
+    "addStorageAdminOnly": "Hanya admin workspace yang bisa menambah penyimpanan.",
+    "freeFailed": "Tidak dapat mengosongkan ruang ini. Coba lagi sebentar lagi.",
+    "error": {
+        "noEngine": {
+            "title": "Belum ada mesin",
+            "description": "Penyimpanan muncul setelah mesin workspace menjalankan coworker pertamanya."
+        },
+        "unreachable": {
+            "title": "Penyimpanan belum tersedia",
+            "description": "Mesin workspace tidak menjawab. Halaman diperbarui sendiri begitu mesin kembali."
+        },
+        "outdated": {
+            "title": "Penyimpanan perlu mesin lebih baru",
+            "description": "Mesin workspace menjalankan versi lama. Penyimpanan muncul setelah diperbarui."
+        }
+    }
+}

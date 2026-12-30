@@ -117,6 +117,11 @@
     <p style="font-size: 28px; font-weight: 600; letter-spacing: 6px">{{ .Token }}</p>
     <p>Kod jest ważny przez 15 minut. Możesz też otworzyć ten link na tym samym urządzeniu: <a href="{{ .ConfirmationURL }}">zaloguj się do Rerun</a>.</p>
     <p style="color: #666; font-size: 13px">Jeśli to nie twoja prośba, zignoruj tę wiadomość.</p>
+    {{ else if eq .Data.locale "id" }}
+    <p>Kode Rerun Anda:</p>
+    <p style="font-size: 28px; font-weight: 600; letter-spacing: 6px">{{ .Token }}</p>
+    <p>Kode ini berlaku selama 15 menit. Anda juga dapat membuka link ini di perangkat yang sama: <a href="{{ .ConfirmationURL }}">masuk ke Rerun</a>.</p>
+    <p style="color: #666; font-size: 13px">Jika Anda tidak memintanya, abaikan email ini.</p>
     {{ else }}
     <p>Your Rerun code:</p>
     <p style="font-size: 28px; font-weight: 600; letter-spacing: 6px">{{ .Token }}</p>

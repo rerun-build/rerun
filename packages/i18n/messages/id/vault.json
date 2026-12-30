@@ -1,0 +1,305 @@
+{
+    "title": "Vault",
+    "description": "Masuk ke aplikasi sekali, lalu pilih coworker yang memakainya.",
+    "row": {
+        "everyone": "Semua coworker",
+        "everyoneShort": "Semua",
+        "unused": "Belum ada coworker",
+        "usedBy": "{names}",
+        "usedByMore": "{names} dan {count, plural, other {# lainnya}}"
+    },
+    "status": {
+        "connected": "Terhubung",
+        "needsAuth": "Sudah keluar",
+        "signInRequired": "Perlu masuk",
+        "needsConfig": "Belum disiapkan"
+    },
+    "health": {
+        "title": "Koneksi",
+        "test": "Tes koneksi",
+        "testAgain": "Tes lagi",
+        "testing": "Menguji…",
+        "stage": {
+            "saved": "Disimpan",
+            "authorized": "Diotorisasi",
+            "connected": "Terhubung",
+            "operational": "Siap pakai"
+        },
+        "running": {
+            "authorized": "Memeriksa kunci…",
+            "connected": "Menghubungi server…",
+            "operational": "Mendata alat…"
+        },
+        "badge": {
+            "operational": "Siap pakai",
+            "connected": "Terhubung",
+            "noTools": "Tanpa alat",
+            "notTested": "Belum diuji",
+            "noAnswer": "Tanpa jawaban",
+            "failing": "Gagal"
+        },
+        "key": "Kunci",
+        "tools": "{count, plural, other {# alat}}",
+        "coworkers": "{count, plural, =0 {tanpa coworker} other {# coworker}}",
+        "block": {
+            "notSetUp": "Belum disiapkan.",
+            "signedOut": "Keluar {when}. Coworker tidak bisa memakainya sampai seseorang masuk lagi.",
+            "neverTested": "Belum pernah diuji. Jalankan tes untuk melihat apakah coworker bisa memakainya.",
+            "noTools": "Servernya menjawab tetapi tidak mendata alat: coworker tidak punya apa pun untuk dipanggil.",
+            "noCoworker": "Berfungsi, tapi belum dipegang siapa pun."
+        },
+        "rawError": "Kata server",
+        "testedAgo": "Diuji {when}",
+        "passedAgo": "Lulus {when}",
+        "signIn": {
+            "rejected": {
+                "title": "{name} menolak proses masuk.",
+                "detail": "Hubungkan ulang untuk masuk lagi."
+            },
+            "forbidden": {
+                "detail": "Proses masuk ini tidak bisa membaca akun {name} Anda."
+            },
+            "outage": {
+                "detail": "Status masuk disimpan. Coba lagi sebentar lagi."
+            }
+        }
+    },
+    "detail": {
+        "signedOut": "Sudah keluar: coworker tidak bisa memakai {name} sampai ada yang masuk lagi.",
+        "moreScopes": "Ada coworker yang perlu {count, plural, =1 {satu izin} other {# izin}} yang tidak diberikan {name}. Hubungkan lagi untuk mengizinkan {count, plural, other {izin itu}}.",
+        "notSetUp": "{name} belum disiapkan.",
+        "reconnect": "Hubungkan ulang",
+        "changeCredentials": "Ubah kredensial",
+        "replaceValue": "Ganti nilai",
+        "replace": "Ganti",
+        "valueReplaced": "Nilai diganti",
+        "everyone": "Semua coworker",
+        "everyoneHint": "Coworker baru juga mendapatnya.",
+        "coworkers": "Coworker",
+        "noCoworkers": "Belum ada coworker di workspace ini.",
+        "hiddenCoworkers": "{count, plural, other {# coworker}} di Boxes yang tidak bisa Anda lihat",
+        "variables": "Variabel",
+        "rename": "Ganti nama akun",
+        "accountName": "Nama akun",
+        "namePlaceholder": "Beri nama akun ini",
+        "renameSecret": "Ganti nama rahasia",
+        "secretName": "Nama rahasia",
+        "boxHolders": "{count, plural, =0 {Tak ada coworker di Box ini yang punya} other {{count} dari {total} punya}}",
+        "wholeBox": "Semua coworker di {box}"
+    },
+    "delete": {
+        "button": "Hapus",
+        "title": "Hapus {name}?",
+        "loses": "Coworker ini kehilangannya: {names}.",
+        "nobody": "Belum ada pemakainya.",
+        "confirm": "Hapus",
+        "deleted": "{name} dihapus"
+    },
+    "reasons": {
+        "adminOnly": "Hanya admin yang bisa",
+        "manageBox": "Anda tidak mengelola Box coworker ini",
+        "manageAny": "Kelola sebuah Box untuk menambah ke Vault",
+        "paidAppEveryone": "Aplikasi berbayar dipasang per coworker",
+        "updateBox": "Mesin workspace bisa mengganti nama akun setelah pembaruan berikutnya"
+    },
+    "addPage": {
+        "title": "Tambah ke Vault",
+        "mcp": "Server MCP",
+        "secret": "Rahasia",
+        "api": "API"
+    },
+    "errors": {
+        "changeFailed": "Gagal menyimpan perubahan"
+    },
+    "addSecret": {
+        "name": "Nama",
+        "namePlaceholder": "Kunci live Stripe",
+        "variable": "Variabel",
+        "variableHint": "Coworker membacanya dengan nama ini.",
+        "variableInvalid": "Huruf, angka, dan garis bawah, tidak diawali angka",
+        "value": "Nilai",
+        "valueHint": "Tidak pernah ditampilkan lagi.",
+        "add": "Tambah rahasia"
+    },
+    "addApi": {
+        "name": "Nama",
+        "namePlaceholder": "API perencanaan",
+        "url": "Alamat",
+        "urlHint": "Permintaan tetap di bawah alamat ini.",
+        "urlInvalid": "Alamat https://",
+        "methods": "Metode yang diizinkan",
+        "auth": "Autentikasi",
+        "authBasic": "Basic",
+        "authBearer": "Token bearer",
+        "authNone": "Tidak ada",
+        "username": "Nama pengguna",
+        "password": "Kata sandi",
+        "token": "Token",
+        "add": "Tambah API"
+    },
+    "addMcp": {
+        "name": "Nama",
+        "namePlaceholder": "Dokumen perusahaan",
+        "target": "Alamat atau perintah",
+        "targetHint": "Alamat https, atau perintah yang dijalankan mesin.",
+        "header": "Header",
+        "headerValue": "Nilai",
+        "variable": "Variabel",
+        "add": "Tambah server",
+        "addServers": "Tambah {count} server",
+        "incomplete": "Beri tiap server nama dan alamat atau perintah",
+        "partlyAdded": "{count, plural, other {# server ditambahkan, berikutnya gagal: {reason}}}",
+        "addHeader": "Tambah header",
+        "auth": {
+            "key": "Kunci API",
+            "keyPlaceholder": "Tempel kuncinya",
+            "keyHint": "Dikirim di setiap panggilan. Tanpa masuk lewat browser.",
+            "emptyKeyHint": "Kosongkan untuk masuk lewat browser jika server memintanya.",
+            "places": {
+                "bearer": "Authorization: Bearer",
+                "query": "Di alamat",
+                "bearerShort": "Bearer",
+                "queryShort": "Di URL"
+            },
+            "param": "Nama parameter",
+            "tabs": {
+                "label": "Cara menghubungkan",
+                "key": "Kunci API",
+                "client": "Aplikasi OAuth",
+                "headers": "Header"
+            },
+            "client": {
+                "redirect": "URI pengalihan",
+                "redirectHint": "Tambahkan ke aplikasi OAuth yang Anda buat di penyedia.",
+                "copy": "Salin URI pengalihan",
+                "id": "Client ID",
+                "secret": "Client secret",
+                "methods": {
+                    "post": "Dikirim di isi permintaan",
+                    "basic": "Header HTTP Basic",
+                    "postShort": "Isi",
+                    "basicShort": "Basic"
+                }
+            }
+        }
+    },
+    "editMcp": {
+        "title": "Server",
+        "edit": "Edit",
+        "save": "Simpan",
+        "cancel": "Batal",
+        "unchanged": "Tidak berubah",
+        "incomplete": "Beri server nama dan alamat atau perintah"
+    },
+    "paid": {
+        "openInAddons": "Kelola di Add-on",
+        "paused": "Dijeda",
+        "connecting": "Menghubungkan",
+        "disconnectDescription": "Coworker langsung kehilangan alat {provider}. Slotnya tetap di paket Anda, siap untuk akun lain.",
+        "disconnected": "{name} diputuskan"
+    },
+    "list": {
+        "unnamed": "Akun tanpa nama"
+    },
+    "naming": {
+        "title": "Beri nama akun ini",
+        "label": "Nama akun",
+        "hint": "Anda dan coworker melihat nama ini di mana pun {app} muncul, jadi pilih yang membedakannya.",
+        "work": "Kerja",
+        "personal": "Pribadi",
+        "others": "Akun {app} Anda lainnya",
+        "required": "Beri nama akun ini.",
+        "taken": "Akun {app} lain sudah memakai nama ini.",
+        "save": "Simpan"
+    },
+    "apps": {
+        "search": "Cari aplikasi",
+        "searchTitle": "Cari",
+        "custom": "Kustom",
+        "featured": "Unggulan",
+        "seeAll": "Lihat semua",
+        "connect": "Hubungkan",
+        "manage": "Kelola",
+        "noMatch": "“{query}” tidak ditemukan",
+        "signInFirst": "Masuk",
+        "signIn": "Masuk lagi",
+        "accounts": "Akun",
+        "addAccount": "Tambah akun",
+        "coworkers": "Coworker",
+        "whoUses": "Coworker yang bisa memakai {app}",
+        "moreApps": "{count, plural, other {# aplikasi lagi}}",
+        "categoryHeads": {
+            "productivity": {
+                "title": "Tempat kerja berlangsung",
+                "line": "Email, kalender, dokumen, dan chat."
+            },
+            "payments": {
+                "title": "Ikuti uangnya",
+                "line": "Pembayaran, faktur, dan rekening bank."
+            },
+            "ecommerce": {
+                "title": "Jalankan toko",
+                "line": "Pesanan, produk, dan etalase."
+            },
+            "crm": {
+                "title": "Kenali setiap pelanggan",
+                "line": "Kontak, transaksi, dan percakapan."
+            },
+            "marketing": {
+                "title": "Sebarkan kabar",
+                "line": "Postingan, kampanye, dan iklan."
+            },
+            "seo": {
+                "title": "Naikkan peringkat",
+                "line": "Kata kunci, audit, dan posisi."
+            },
+            "analytics": {
+                "title": "Baca angkanya",
+                "line": "Trafik, funnel, dan penggunaan."
+            },
+            "dev": {
+                "title": "Rilis",
+                "line": "Kode, issue, deploy, dan kesalahan."
+            },
+            "other": {
+                "title": "Yang lainnya",
+                "line": "Aplikasi lain untuk coworker."
+            }
+        },
+        "toolCount": "{count, plural, other {# alat}}",
+        "toolsChange": "{count, plural, =0 {Semuanya hanya membaca} other {# di antaranya mengubah data}}",
+        "installed": "Terinstal",
+        "categories": "Kategori",
+        "appCount": "{count, plural, other {# aplikasi}}",
+        "results": "{count, plural, =0 {Tanpa aplikasi} other {# aplikasi}}",
+        "discover": "Temukan"
+    },
+    "approval": {
+        "title": "Memposting",
+        "askBeforePosting": "Tanya sebelum posting",
+        "askBeforePostingHint": "Coworker menunjukkan tulisannya lewat aplikasi ini dan menunggu persetujuan Anda. Membaca tetap jalan."
+    },
+    "usagePrice": {
+        "post": "{count, plural, other {# kredit}} per postingan"
+    },
+    "creditBilling": {
+        "title": "Penagihan",
+        "paidWith": "Dibayar dengan kredit {brand} Anda",
+        "usedUp": "Kredit habis",
+        "buy": "Beli kredit",
+        "billing": "Penagihan"
+    },
+    "folderScope": {
+        "title": "Akses",
+        "wholeDrive": "Seluruh Drive",
+        "someFolders": "Sebagian folder",
+        "folderCount": "{count, plural, other {# folder}}",
+        "search": "Cari folder",
+        "myDrive": "Drive Saya",
+        "myFiles": "File saya",
+        "empty": "Tidak ada folder",
+        "noResults": "Folder tidak ditemukan",
+        "pickOne": "Pilih folder",
+        "failed": "Gagal memuat folder"
+    }
+}

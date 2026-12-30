@@ -96,6 +96,7 @@ describe('in the reader\'s language', () => {
         expect(humanCron('0 9 * * *', 'cs')).not.toBe(humanCron('0 9 * * *', 'en'))
         expect(humanCron('0 9 * * *', 'pl')).toMatch(/09:00/)
         expect(humanCron('0 9 * * *', 'pl')).not.toBe(humanCron('0 9 * * *', 'en'))
+        expect(humanCron('0 9 * * 1-5', 'id')).toBe('Pada 09:00, Senin sampai Jumat')
     })
 
     it('writes Serbian in Cyrillic, its days and months declined', () => {

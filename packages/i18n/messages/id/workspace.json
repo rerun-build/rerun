@@ -1,0 +1,162 @@
+{
+    "settings": {
+        "fallbackName": "Workspace",
+        "adminOnly": "Hanya admin yang bisa mengubah pengaturan workspace",
+        "identity": "Identitas",
+        "identityHint": "Cara workspace tampil bagi anggotanya, di menu dan di email.",
+        "changeLogo": "Ubah logo",
+        "coworkers": "Coworker",
+        "coworkersHint": "Titik awal tiap coworker saat bekerja sendiri, sesuai jadwal atau pemicu.",
+        "language": "Bahasa",
+        "languageHint": "Bahasa tulisan coworker saat bekerja sendiri.",
+        "timeZone": "Zona waktu",
+        "timeZoneHint": "Tanggal dan jam mereka, serta tugas rutin baru. Tiap tugas rutin bisa memilih sendiri.",
+        "nameRequired": "Nama wajib diisi",
+        "nameTooLong": "Maksimal {max} karakter",
+        "uploadLogo": "Unggah logo",
+        "name": "Nama",
+        "namePlaceholder": "mis. Acme Inc.",
+        "logoLink": "Logo dari situs web atau link",
+        "noLogoFound": "Tidak ada logo di alamat ini",
+        "showLess": "Ciutkan",
+        "showAll": "Tampilkan semua {count}",
+        "illustrationOption": "Ilustrasi {number}",
+        "delete": {
+            "section": "Hapus workspace",
+            "title": "Hapus workspace ini",
+            "consequence": "Coworker, Brain, dan mesinnya hilang selamanya. Akun dan workspace lain tetap ada.",
+            "button": "Hapus workspace",
+            "openBilling": "Buka penagihan",
+            "blocked": {
+                "organization": "Organisasi Anda mengelola workspace ini.",
+                "member": "Hanya admin workspace ini yang bisa menghapusnya.",
+                "only": "Ini satu-satunya workspace Anda. Hapus akun saja.",
+                "renews": "Langganannya masih diperpanjang. Batalkan dulu.",
+                "busy": "Coworker masih berjalan. Coba lagi setelah berhenti."
+            }
+        },
+        "coworkerDomain": {
+            "next": "Berikutnya",
+            "done": "Selesai",
+            "wizard": {
+                "domainTitle": "Domain Anda",
+                "domainDescription": "Domain milik Anda.",
+                "recordsTitle": "Record DNS",
+                "recordsDescription": "Tambahkan di tempat Anda membeli domain.",
+                "liveTitle": "Coworker Anda sudah pindah"
+            },
+            "invalid": "Masukkan domain, seperti acme.com",
+            "domainSection": "Domain",
+            "coworkersSection": "Coworker",
+            "status": {
+                "pending": "Menunggu DNS",
+                "error": "Pemeriksaan gagal",
+                "verified": "Terverifikasi"
+            }
+        }
+    },
+    "access": {
+        "paused": "Berlangganan dulu untuk memulihkan workspace",
+        "restoring": "Tersedia setelah workspace dipulihkan",
+        "paymentFailed": "Perbarui pembayaran dulu untuk memulihkan workspace",
+        "adminsOnly": "Khusus admin",
+        "pausedUntil": "Dijeda hingga {date}"
+    },
+    "aiData": {
+        "managed": "Diatur oleh {organization}",
+        "saved": "Disimpan",
+        "replays": {
+            "title": "Rekaman layar",
+            "hint": "Sesi direkam untuk memperbaiki bug yang Anda temui. Halaman yang dibuka dan kesalahan tetap dikirim saat nonaktif.",
+            "label": "Rekam layar",
+            "description": "Putar ulang layar, dengan ketikan disamarkan, untuk semua orang di workspace ini.",
+            "setBy": "Dinonaktifkan oleh {organization}"
+        },
+        "lock": {
+            "member": "Anda bisa melihat pengaturan ini; admin yang mengubahnya.",
+            "managed": "Organisasi memilih model dan fitur untuk workspace-nya."
+        },
+        "machine": {
+            "title": "Mesin Anda",
+            "hint": "Tempat file, Brain, dan database bersama coworker disimpan.",
+            "where": "{city} · {time} di sana"
+        },
+        "route": {
+            "title": "Model kredit {brand}",
+            "hint": "Panggilan AI yang dibayar kredit {brand} hanya lewat penyedia di wilayah ini.",
+            "options": {
+                "global": {
+                    "title": "Di mana saja di dunia",
+                    "summary": "Semua penyedia, semua model."
+                },
+                "eu": {
+                    "title": "Hanya di Eropa",
+                    "summary": "Penyedia di Uni Eropa."
+                },
+                "us": {
+                    "title": "Hanya di Amerika Serikat",
+                    "summary": "Penyedia di Amerika Serikat."
+                }
+            },
+            "confirm": {
+                "title": "{region, select, eu {Beralih ke Eropa? Ini yang berubah.} other {Beralih ke Amerika Serikat? Ini yang berubah.}}",
+                "helpersOff": "Fitur ini dinonaktifkan: berjalan lewat model di luar Eropa.",
+                "coworkersStop": "{count, plural, other {Coworker ini berhenti sampai Anda memberinya model lain:}}",
+                "cta": "{region, select, eu {Beralih ke Eropa} other {Beralih ke Amerika Serikat}}"
+            },
+            "coworkerModel": "{name} ({model})",
+            "titleNoCredits": "Model {brand}",
+            "hintNoCredits": "Panggilan AI pada model ini hanya lewat penyedia di wilayah ini."
+        },
+        "region": {
+            "title": "Wilayah",
+            "options": {
+                "global": {
+                    "label": "Mana saja",
+                    "summary": "Semua model"
+                },
+                "eu": {
+                    "label": "Eropa",
+                    "summary": "Hanya penyedia UE"
+                },
+                "us": {
+                    "label": "Amerika Serikat",
+                    "summary": "Hanya penyedia AS"
+                }
+            },
+            "missing": "{count, plural, other {# coworker memakai}} model yang tidak tersedia di {region, select, eu {Eropa} other {Amerika Serikat}}"
+        },
+        "helpers": {
+            "offInEurope": "Tidak tersedia di Eropa",
+            "uses": {
+                "screen": {
+                    "label": "Perlindungan injeksi",
+                    "hint": "Memeriksa halaman web dan balasan aplikasi"
+                },
+                "routing": {
+                    "label": "Perutean pintar",
+                    "hint": "Memilih model untuk tiap chat baru"
+                },
+                "checkins": {
+                    "label": "Check-in Chief of Staff",
+                    "hint": "Menentukan kapan ia check-in"
+                },
+                "industry": {
+                    "label": "Deteksi industri",
+                    "hint": "Membaca perusahaan Anda saat penyiapan"
+                },
+                "ideas": {
+                    "label": "Saran coworker",
+                    "hint": "Mengurutkan coworker yang kami sarankan"
+                }
+            },
+            "screenOff": "Coworker membaca konten luar tanpa diperiksa",
+            "title": "Fitur",
+            "hint": "Nonaktifkan yang tidak boleh membaca data Anda."
+        },
+        "workspacesMayChange": {
+            "label": "Workspace boleh mengubah ini",
+            "hint": "Jika tidak, hanya Anda yang mengatur"
+        }
+    }
+}

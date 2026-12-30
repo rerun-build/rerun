@@ -1,0 +1,1439 @@
+{
+    "credits": "{count, plural, other {# kredit}}",
+    "plan": {
+        "billed": {
+            "monthly": "{price}/bln",
+            "yearly": "{price}/thn"
+        },
+        "yourRenewal": "perpanjangan Anda",
+        "status": {
+            "ends": "Berakhir {date}"
+        },
+        "success": {
+            "done": "Selesai",
+            "backOnTitle": "Pro aktif lagi",
+            "backOnBody": "Paket Anda diperpanjang pada {date}."
+        },
+        "acceptTerms": "Setujui ketentuan dulu",
+        "pleaseWait": "Harap tunggu",
+        "nextInvoice": "Faktur berikutnya",
+        "overview": {
+            "title": "Penagihan",
+            "invoices": "Faktur",
+            "viewAll": "Lihat semua",
+            "creditUsage": "Penggunaan kredit",
+            "creditsLeft": "Sisa {credits}"
+        },
+        "change": {
+            "changeScheduledTitle": "Perubahan dijadwalkan",
+            "changeToSlots": "Ubah menjadi {count, plural, other {<n></n> slot {provider}}}",
+            "changeAppSlots": "Ubah slot aplikasi",
+            "dueTodayTaxIncluded": "Dibayar hari ini, termasuk pajak",
+            "from": "Mulai {date}",
+            "until": "Sampai {date}",
+            "keepMyPlan": "Pertahankan paket",
+            "confirmAndPay": "Konfirmasi dan bayar",
+            "scheduleFor": "Jadwalkan untuk {date}",
+            "nothingToday": "Tidak ada tagihan hari ini."
+        },
+        "cancelPending": {
+            "endOfPeriod": "akhir periode Anda",
+            "resumeFailed": "Tidak dapat melanjutkan paket"
+        },
+        "card": {
+            "notSaved": "Kartu Anda tidak dapat disimpan"
+        },
+        "pastDue": {
+            "declinedOn": "Pembayaran {amount} pada {date} ditolak.",
+            "lastDeclined": "Pembayaran terakhir Anda ditolak.",
+            "paused": "Workspace Anda dijeda dan aktif lagi begitu pembayaran berhasil.",
+            "keepRunning": "Bayar sekarang agar workspace tetap berjalan.",
+            "cta": "Perbarui kartu dan bayar"
+        },
+        "invoices": {
+            "loadFailed": "Tidak dapat memuat faktur",
+            "status": {
+                "draft": "Draf",
+                "open": "Belum dibayar",
+                "uncollectible": "Tak tertagih",
+                "void": "Dibatalkan"
+            }
+        },
+        "credit": {
+            "addedTitle": "Kredit ditambahkan",
+            "addedBody": "{count, plural, other {# kredit}} ada di workspace Anda. Kredit tidak pernah hangus, dan coworker melanjutkan dari tempat mereka berhenti.",
+            "title": "Beli kredit {brand}",
+            "checkoutFootnote": "Anda membayar di halaman Stripe yang aman, lalu kembali ke sini."
+        }
+    },
+    "lifetime": {
+        "badge": "Seumur hidup",
+        "title": "Rerun Lifetime",
+        "subtitle": "Coworker tanpa batas · bayar sekali, milik Anda selamanya",
+        "appsDescription": "Kemampuan ekstra untuk coworker Anda, ditagih bulanan terpisah dari paket seumur hidup.",
+        "overview": {
+            "deal": "Penawaran seumur hidup",
+            "paidOnce": "Dibayar sekali",
+            "apps": "Aplikasi",
+            "aiProviders": "Penyedia AI",
+            "machine": "Mesin"
+        },
+        "slots": {
+            "oneOnCheckout": "Satu slot pada pembayaran pertama, tambah lagi setelahnya",
+            "oneDuringTrial": "Satu slot per aplikasi selama uji coba gratis",
+            "slotLine": "{count, plural, other {# slot {provider}}}",
+            "freeThen": "Gratis selama {days} hari, lalu {price}",
+            "monthlyBill": "Aplikasi, bulanan",
+            "billedToday": "Ditagih hari ini untuk sisa bulan ini, lalu bulanan bersama slot lainnya.",
+            "freeDuringTrial": "Gratis sampai uji coba berakhir, lalu ditagih bulanan.",
+            "continueToPayment": "Lanjut ke pembayaran",
+            "confirm": "Konfirmasi",
+            "addedTitle": "Slot ditambahkan",
+            "addedBody": "Hubungkan akun di aplikasi agar slot mulai dipakai.",
+            "scheduledBody": "Slot yang Anda lepas tetap bisa dipakai sampai {date}, lalu keluar dari tagihan."
+        }
+    },
+    "apps": {
+        "title": "Aplikasi",
+        "description": "Kemampuan ekstra untuk coworker Anda, di faktur yang sama dengan paket Anda.",
+        "unit": {
+            "monthly": "/bln",
+            "yearly": "/thn"
+        },
+        "lessReason": {
+            "freeUntil": "Gratis sampai {date}",
+            "loading": "Memuat akun Anda",
+            "disconnectFirst": "Putuskan dulu satu akun di {app}"
+        },
+        "free": "Gratis",
+        "slots": {
+            "none": "Belum ada slot",
+            "used": "{total, plural, other {<used></used> dari <n></n> slot terpakai}}",
+            "count": "{total, plural, other {<n></n> slot}}",
+            "lineMonthly": "<slots></slots>, masing-masing {price}/bln",
+            "lineYearly": "<slots></slots>, masing-masing {price}/thn"
+        },
+        "trial": {
+            "free": "<b>1 slot gratis sampai {date}</b>, lalu {price}",
+            "withPaid": "{count, plural, other {<trial></trial>, plus <n></n> slot berbayar}}",
+            "withPaidInUse": "{count, plural, other {<trial></trial>, plus <n></n> slot berbayar (<inUse></inUse> terpakai)}}"
+        },
+        "lessAria": "Kurangi satu slot {provider}",
+        "moreAria": "Tambah satu slot {provider}",
+        "leaving": "{count, plural, other {# slot dilepas pada {date}}}"
+    },
+    "business": {
+        "noAddress": "Tambahkan kartu dulu",
+        "title": "Detail bisnis",
+        "add": "Tambah",
+        "saved": "Detail bisnis disimpan",
+        "removeFailed": "Tidak dapat menghapus nomor",
+        "removed": "Nomor dihapus",
+        "noTaxId": "Stripe tidak menerima ID pajak untuk {country}.",
+        "nameLabel": "Nama bisnis",
+        "typeLabel": "Jenis",
+        "euVat": "PPN UE",
+        "field": {
+            "vat": "Nomor PPN",
+            "taxId": "ID pajak"
+        },
+        "confirm": {
+            "title": "Hapus nomor ini?",
+            "description": "Faktur berikutnya tidak akan menampilkannya.",
+            "confirm": "Hapus"
+        },
+        "removeNumber": "Hapus nomor",
+        "footnote": "Ditampilkan di faktur berikutnya.",
+        "status": {
+            "verified": "Terverifikasi",
+            "pending": "Diperiksa",
+            "unverified": "Belum terverifikasi"
+        }
+    },
+    "dialog": {
+        "title": "Penagihan",
+        "adminOnly": {
+            "title": "Penagihan dikelola oleh admin",
+            "description": "Minta admin workspace ini untuk mengubah paket atau menambah kredit.",
+            "gotIt": "Mengerti"
+        },
+        "error": {
+            "title": "Paket Anda tidak dapat dimuat",
+            "description": "Stripe tidak merespons. Langganan Anda tidak berubah, coba lagi sebentar lagi.",
+            "retry": "Coba lagi"
+        }
+    },
+    "postPayment": {
+        "title": "Semua sudah siap",
+        "ready": {
+            "place": "Paket Anda aktif. Tempatkan \"{title}\" di papan.",
+            "setUp": "Paket Anda aktif. Siap menyiapkan \"{title}\"?",
+            "first": "Paket Anda aktif. Siap menghidupkan coworker pertama Anda?"
+        },
+        "finalizing": "Menyelesaikan langganan Anda, hanya sebentar.",
+        "button": {
+            "placeOne": "Tempatkan coworker",
+            "placeMany": "Tempatkan {count} coworker",
+            "placingOne": "Menempatkan coworker",
+            "placingMany": "Menempatkan {count} coworker",
+            "startOne": "Mulai coworker",
+            "startMany": "Mulai {count} coworker",
+            "startingOne": "Memulai coworker",
+            "startingMany": "Memulai {count} coworker",
+            "finalizing": "Menyelesaikan langganan"
+        }
+    },
+    "checkout": {
+        "trialEndFallback": "akhir uji coba",
+        "badge": {
+            "freeTrial": "Uji coba gratis",
+            "freeTrialEndsToday": "Uji coba gratis · berakhir hari ini",
+            "freeTrialDaysLeft": "Uji coba gratis · {count, plural, other {sisa # hari}}",
+            "trialDays": "Uji coba gratis {days} hari",
+            "complimentary": "Akses gratis",
+            "paused": "Dijeda",
+            "pausedUntil": "Dijeda · disimpan sampai {date}",
+            "yourCoworker": "Coworker Anda",
+            "parkedMany": "{title} · {count} coworker"
+        },
+        "timeline": {
+            "today": "Hari ini",
+            "anytime": "Kapan saja",
+            "cancelTitle": "Batalkan sekali klik",
+            "noNotice": "Tanpa masa pemberitahuan",
+            "reminderDayBefore": "Pengingat sehari sebelumnya",
+            "proStarts": "Pro dimulai",
+            "unlimitedCoworkers": "Coworker tanpa batas",
+            "nextInvoice": "Faktur berikutnya",
+            "billedExclVat": "<billed></billed>, belum termasuk PPN",
+            "trialEndsProStarts": "Uji coba berakhir, Pro dimulai",
+            "chargedToday": "<billed></billed> ditagih hari ini, coworker tanpa batas",
+            "trialRunning": "Uji coba berjalan",
+            "zeroToday": "$0 hari ini",
+            "trialEnds": "Uji coba berakhir",
+            "nothingCharged": "Tidak ada tagihan",
+            "reminder": "Pengingat lewat email",
+            "reminderDetail": "Sehari sebelumnya, putuskan dengan tenang",
+            "firstCharge": "{charge}, batalkan sebelumnya dan tidak membayar",
+            "trialStarts": "Uji coba dimulai",
+            "trialStartsDetail": "$0 hari ini, {agents} coworker dan {credits, plural, other {# kredit}} penggunaan AI",
+            "proStartsDetail": "{charge} ditagih, coworker tanpa batas dan {credits, plural, other {# kredit}} per bulan",
+            "restoreStarts": "Pemulihan dimulai",
+            "restoreDetail": "Coworker kembali dalam semenit",
+            "installs": "Terinstal",
+            "placedCount": "{count, plural, other {# coworker ditempatkan}}",
+            "placedOnBoard": "Ditempatkan di papan Anda"
+        },
+        "variants": {
+            "startTrial": {
+                "title": "Mulai uji coba gratis",
+                "subtitle": "Perlu kartu, $0 hari ini. {price} ditagih pada {date} kecuali dibatalkan sebelumnya.",
+                "cta": "Mulai uji coba gratis",
+                "footnote": "$0 hari ini. Kami mengirim email sehari sebelum tagihan pertama pada {date}, dan Anda bisa membatalkan sekali klik."
+            },
+            "trialCardless": {
+                "title": "Upgrade ke Pro",
+                "subtitle": "Semua yang dibuat selama uji coba tetap ada dan terus berjalan.",
+                "cta": "Akhiri uji coba & berlangganan"
+            },
+            "trialCard": {
+                "title": "Uji coba gratis Anda",
+                "subtitle": "Tidak ada yang dibayar hari ini. Pro dimulai otomatis pada {date}.",
+                "subtitleWithReminder": "Tidak ada yang dibayar hari ini. Pro dimulai otomatis pada {date}, dan kami mengirim email sehari sebelumnya.",
+                "subtitleCancelled": "Uji coba dibatalkan. Coworker tetap berjalan sampai {date}, tanpa tagihan.",
+                "cta": "Upgrade ke Pro sekarang"
+            },
+            "trialCardPayNow": {
+                "title": "Upgrade ke Pro",
+                "subtitle": "Uji coba menjalankan {agents} coworker. Mulai Pro sekarang untuk coworker tanpa batas, atau biarkan uji coba berlanjut ke Pro pada {date}.",
+                "cta": "Akhiri uji coba & mulai Pro",
+                "footnote": "Ini mengakhiri uji coba gratis hari ini. Agar tidak membayar hari ini, pertahankan uji coba: Pro dimulai otomatis pada {date}."
+            },
+            "creditLocked": {
+                "title": "Kredit {brand} tersedia dengan Pro",
+                "titleCoworker": "Terus lanjut dengan Pro",
+                "subtitle": "{trialCredits, number} kredit uji coba sudah habis. Pro mencakup {credits, plural, other {# kredit}} setiap bulan, dan bisa ditambah kapan saja.",
+                "subtitleCoworker": "{coworker} melanjutkan dari tempat ia berhenti.",
+                "cta": "Akhiri uji coba & berlangganan",
+                "ctaCoworker": "Bayar & lanjutkan",
+                "payCta": "Bayar {amount} & lanjutkan",
+                "footnote": "Tutup ini dan tidak ada tagihan. Uji coba Anda tetap seperti semula."
+            },
+            "noPlan": {
+                "title": "Berlangganan Pro",
+                "subtitle": "Coworker tanpa batas, satu harga. Batalkan kapan saja.",
+                "cta": "Berlangganan"
+            },
+            "complimentary": {
+                "title": "Berlangganan Pro",
+                "subtitle": "Workspace Anda punya akses gratis. Berlangganan untuk menambah kredit di atasnya.",
+                "cta": "Berlangganan"
+            },
+            "paused": {
+                "title": "Mulai lagi Pro",
+                "subtitle": "Coworker, memori, dan file Anda diarsipkan. Semuanya kembali persis seperti semula.",
+                "cta": "Mulai lagi Pro"
+            },
+            "template": {
+                "title": "Dapatkan Pro untuk menginstalnya",
+                "subtitle": "Sudah siap. Langsung muncul di papan begitu Anda berlangganan.",
+                "cta": "Berlangganan"
+            }
+        },
+        "refusal": {
+            "unchanged": "{message} Uji coba Anda tidak berubah.",
+            "nothingCharged": "{message} Tidak ada tagihan dan uji coba Anda tidak berubah."
+        },
+        "usageBack": {
+            "trial": "Uji coba",
+            "back": "Kembali"
+        },
+        "pastInvoices": "Faktur sebelumnya",
+        "success": {
+            "plan": "Paket",
+            "planValue": "Pro · Coworker tanpa batas",
+            "nextInvoice": "Faktur berikutnya",
+            "backToBoard": "Kembali ke papan saya",
+            "lastDayFallback": "hari terakhir uji coba",
+            "placeCoworkers": "Tempatkan {count} coworker",
+            "placeOnBoard": "Tempatkan di papan saya",
+            "startCoworker": "Mulai coworker saya",
+            "paid": {
+                "title": "Anda sekarang di Pro",
+                "body": "Tanda terima sedang dikirim lewat email."
+            },
+            "cardSaved": {
+                "title": "Kartu disimpan",
+                "body": "Uji coba tetap berjalan. Pro dimulai pada {date}, {charge} ditagih ke kartu ini."
+            },
+            "trialStarted": {
+                "title": "Uji coba aktif",
+                "body": "Tidak ada tagihan hari ini. {charge} pada {date} kecuali dibatalkan sebelumnya.",
+                "cta": "Buat coworker saya"
+            },
+            "restoring": {
+                "title": "Selamat datang kembali",
+                "body": "Workspace Anda sedang dipulihkan. Coworker bangun dalam sekitar semenit."
+            },
+            "creditUnlocked": {
+                "body": "{coworker} siap melanjutkan tugas. Tanda terima sedang dikirim lewat email.",
+                "bodyNoCoworker": "Coworker Anda siap melanjutkan tugas. Tanda terima sedang dikirim lewat email.",
+                "credits": "Kredit",
+                "creditsValue": "{credits, plural, other {# kredit}} per bulan",
+                "coworkers": "Coworker",
+                "coworkersValue": "Tanpa batas",
+                "resume": "Lanjutkan tugas"
+            }
+        },
+        "pay": {
+            "tryAgain": "Coba lagi",
+            "trialRefused": "Kartu ini sudah dapat uji coba gratis",
+            "trialRefusedDescription": "Anda tetap bisa berlangganan, ditagih hari ini.",
+            "genericError": "Terjadi kesalahan",
+            "acceptTerms": "Setujui ketentuan dulu",
+            "updateFailed": "Paket Anda tidak dapat diperbarui",
+            "stillUpdating": "Paket Anda masih diperbarui",
+            "pleaseWait": "Harap tunggu",
+            "freeFor": "{brand} Pro, gratis {days} hari",
+            "subscribe": "Berlangganan {brand} Pro",
+            "dueToday": "dibayar hari ini",
+            "perYear": "per tahun",
+            "perMonth": "per bulan",
+            "thenPerMonth": "Lalu <amount></amount> per bulan, belum termasuk PPN.",
+            "authorize": "Dengan berlangganan, Anda mengizinkan Rerun menagih Anda sampai Anda membatalkan."
+        },
+        "card": {
+            "exclVat": "Belum termasuk PPN, dihitung dari alamat Anda.",
+            "payLaterFootnote": "Membayar sekarang mengakhiri uji coba gratis hari ini, dan Anda mengizinkan Rerun menagih Anda sampai Anda membatalkan. Ingin menyelesaikan uji coba dulu? <later></later>",
+            "saving": "Menyimpan…",
+            "payOn": "Bayar pada {date}",
+            "payOnLastDay": "Bayar di hari terakhir"
+        },
+        "cardOnFile": {
+            "back": "Uji coba Anda",
+            "title": "Mulai Pro hari ini",
+            "header": "Akhiri uji coba, mulai {brand} Pro",
+            "tax": "Pajak",
+            "taxFromAddress": "Pajak, dari alamat Anda",
+            "dueToday": "Dibayar hari ini",
+            "change": "Ubah"
+        },
+        "cancelTrial": "Batalkan uji coba",
+        "referral": {
+            "trial": "Uji coba",
+            "trialValue": "{days, plural, other {gratis # hari}}",
+            "invitedBy": "Diundang oleh {name}",
+            "invitedByFriend": "Diundang oleh teman",
+            "secondMonthFree": "Bulan ke-2 gratis"
+        },
+        "trial": {
+            "title": "Uji coba gratis Anda",
+            "included": "Termasuk",
+            "includedValue": "{agents} coworker dan {credits, plural, other {# kredit}}",
+            "slots": "{count, plural, other {slot {provider} × #}}",
+            "slotPriceMonthly": "$0 sekarang, {amount}/bln mulai {date}",
+            "slotPriceYearly": "$0 sekarang, {amount}/thn mulai {date}",
+            "ends": "Uji coba berakhir",
+            "reminder": "Pengingat lewat email",
+            "firstCharge": "Tagihan pertama",
+            "firstChargeValue": "<charge></charge> pada {date}",
+            "cancelBefore": "Batalkan sebelum {date} dan tidak ada tagihan. Coworker tetap berjalan sampai saat itu.",
+            "continue": "Lanjutkan uji coba"
+        },
+        "trialCancelled": {
+            "resumeFailed": "Tidak dapat melanjutkan uji coba",
+            "title": "Uji coba berakhir",
+            "unit": "tanpa tagihan",
+            "body": "Uji coba dibatalkan. Coworker tetap berjalan sampai saat itu, tanpa tagihan.",
+            "resume": "Lanjutkan uji coba"
+        },
+        "paneError": "Formulir pembayaran tidak dapat dibuka"
+    },
+    "parts": {
+        "interval": {
+            "monthly": "Bulanan",
+            "yearly": "Tahunan",
+            "perYear": "<amount></amount>/thn",
+            "perMonth": "<amount></amount>/bln"
+        },
+        "features": {
+            "runs": "<b>Eksekusi tanpa batas</b>, 24/7",
+            "models": "<b>Model pintar</b> termasuk",
+            "autopilot": "<b>Autopilot</b> untuk bisnis Anda",
+            "trial": {
+                "agents": "<b>{count} coworker</b> selama uji coba, tanpa batas di Pro",
+                "teammates": "Undang <b>tim Anda</b> sejak hari pertama",
+                "credit": "<b>{credits, plural, other {# kredit}} penggunaan AI</b>, lalu {monthly, number} per bulan"
+            },
+            "pro": {
+                "agents": "<b>Coworker tanpa batas</b> bekerja",
+                "teammates": "Undang <b>semua rekan tim</b>",
+                "credit": "<b>{credits, plural, other {# kredit}} penggunaan AI</b> per bulan"
+            },
+            "lifetime": {
+                "ownAi": "Berjalan dengan <b>AI Anda sendiri</b>",
+                "credit": "<b>Kredit {brand}</b> saat dibutuhkan"
+            }
+        },
+        "plan": {
+            "title": "Paket Pro",
+            "freeTrialLine": "Uji coba gratis, lalu coworker tanpa batas",
+            "freeTrialShort": "Uji coba gratis",
+            "unlimited": "Coworker tanpa batas",
+            "billedYearly": "ditagih <amount></amount> per tahun",
+            "billedMonthly": "ditagih bulanan",
+            "forDays": "selama {days} hari",
+            "perMonth": "per bulan"
+        },
+        "showTestimonial": "Tampilkan {company}",
+        "quoted": "“{quote}”",
+        "cardOnFile": "Kartu tersimpan",
+        "promo": {
+            "add": "Tambah kode promo",
+            "label": "Kode promo",
+            "apply": "Terapkan",
+            "remove": "Hapus kode promo"
+        },
+        "backToPlan": "Paket",
+        "terms": "Saya menyetujui <terms>Ketentuan</terms> dan meminta Rerun langsung memulai. Jika saya konsumen, hak pembatalan saya berakhir setelah layanan dimulai.",
+        "lifetime": {
+            "title": "Penawaran seumur hidup",
+            "line": "Coworker tanpa batas · bayar sekali",
+            "paidOnce": "Dibayar sekali",
+            "forGood": "milik Anda selamanya"
+        },
+        "included": "Yang termasuk ({count})"
+    },
+    "stripe": {
+        "orPayWithCard": "atau bayar dengan kartu",
+        "percentOff": "Diskon {percent}%",
+        "amountOff": "Diskon {amount}"
+    },
+    "perks": {
+        "feature": "Fitur",
+        "trial": "Uji coba",
+        "pro": "Pro",
+        "rows": {
+            "credits": {
+                "title": "Penggunaan AI",
+                "trial": "{credits, plural, other {# kredit}}, sekali",
+                "pro": "{credits, plural, other {# kredit}} setiap bulan"
+            },
+            "coworkers": {
+                "title": "Coworker",
+                "trial": "{count} aktif",
+                "pro": "Tanpa batas"
+            },
+            "team": {
+                "title": "Rekan tim",
+                "trial": "Hanya Anda",
+                "pro": "Undang seluruh tim"
+            }
+        },
+        "headlines": {
+            "credits": "{credits, plural, other {# kredit/bln}}",
+            "coworkers": "Coworker tanpa batas",
+            "team": "Undang tim Anda"
+        }
+    },
+    "cancel": {
+        "toasts": {
+            "openFailed": "Tidak dapat membuka pembatalan",
+            "remindFailed": "Tidak dapat memasang pengingat",
+            "claimFailed": "Tidak dapat menerapkan penawaran",
+            "cancelFailed": "Tidak dapat membatalkan langganan",
+            "resumeFailed": "Tidak dapat melanjutkan langganan",
+            "trialResumed": "Uji coba aktif lagi",
+            "subscriptionResumed": "Langganan aktif lagi"
+        },
+        "header": {
+            "goodbyeTitle": "Belum yakin? Putuskan pada {date}",
+            "goodbyeTrialDescription": "Biarkan uji coba berjalan. Kami kirim email sehari sebelum tagihan pertama.",
+            "goodbyePaidDescription": "Biarkan coworker tetap berjalan. Kami kirim email seminggu sebelum ditagih, agar Anda masih bisa membatalkan.",
+            "sunkTrialTitle": "Coworker Anda sudah disiapkan",
+            "sunkTrialDescription": "Bagian tersulit sudah selesai. Jika pergi sekarang, mereka berhenti bekerja.",
+            "sunkPaidTitle": "Anda sudah membayarnya",
+            "sunkPaidDescription": "Tetap milik Anda sampai {date}. Kredit yang tidak dipakai ikut hangus.",
+            "reasonTitle": "Mengapa Anda pergi?",
+            "reasonDescription": "Dengan kata Anda sendiri. Agar kami tahu yang perlu dibenahi.",
+            "offerDescription": "Tidak ada tagihan selama tidur, dan tidak ada yang hilang.",
+            "farewellTitle": "Coworker Anda akan diam pada {date}",
+            "farewellDescription": "Jadwal berhenti berjalan dan workspace dijeda.",
+            "claimedTitle": "Terima kasih sudah bertahan",
+            "claimedDescription": "Coworker Anda tidak pernah berhenti bekerja.",
+            "remindedTitle": "Kami ingatkan pada {date}",
+            "remindedDescription": "Tidak ada yang berubah sampai saat itu. Coworker tetap bekerja.",
+            "cancelledTitle": "Pembatalan dikonfirmasi",
+            "cancelledDescription": "Anda tidak akan ditagih lagi. Coworker bekerja sampai {date}.",
+            "offerTrialDescription": "Uji coba dan coworker Anda tetap persis seperti sekarang.",
+            "pausedTitle": "Workspace Anda akan beristirahat",
+            "pausedDescription": "Tidak ada tagihan selama jeda."
+        },
+        "offerTitle": {
+            "too_expensive": "Jeda saja daripada membayar",
+            "unused": "Jeda sampai dibutuhkan",
+            "too_complex": "Jeda dan kembali lagi nanti",
+            "low_quality": "Maaf sudah mengecewakan",
+            "missing_features": "Kami rilis setiap minggu",
+            "switched_service": "Sebelum beralih",
+            "other": "Sebelum pergi"
+        },
+        "comeback": {
+            "coming_back": "Saya akan kembali!",
+            "maybe": "Mungkin saya kembali.",
+            "not_coming_back": "Sepertinya tidak."
+        },
+        "reason": {
+            "field": "Apa yang membuat Anda memutuskan pergi?",
+            "placeholder": "Satu kalimat sudah cukup",
+            "comebackField": "Apakah Anda akan memakai {brand} lagi?",
+            "missingComment": "Ceritakan singkat alasan Anda pergi",
+            "missingComeback": "Beri tahu apakah Anda akan kembali",
+            "required": "Ceritakan singkat alasan Anda pergi.",
+            "tooLong": "Maksimal {max, number} karakter.",
+            "notAReason": "Itu tidak terdengar seperti alasan. Apa yang membuat Anda memutuskan pergi?"
+        },
+        "milestones": {
+            "youStay": "Bertahan",
+            "email": "Email",
+            "reminder": "Pengingat",
+            "firstCharge": "Tagihan pertama",
+            "renewal": "Perpanjangan"
+        },
+        "daysLeft": {
+            "trial": "Uji coba masih <days>{count, plural, other {# hari}}</days>",
+            "paid": "Paket Anda masih tersisa <days>{count, plural, other {# hari}}</days>",
+            "runsSoFar": "{count, plural, other {<figure>#</figure> eksekusi sejauh ini}}",
+            "runsThisWeek": "{count, plural, other {<figure>#</figure> eksekusi minggu ini}}"
+        },
+        "offer": {
+            "pause": {
+                "headline": "Jeda saja, jangan pergi",
+                "terms": "Tidak ada tagihan selama jeda. Workspace berjalan sampai {startsOn}, lalu tidur dengan coworker dan file mereka tetap tersimpan, dan aktif lagi sendiri saat jeda berakhir.",
+                "claim": "{count, plural, other {Jeda # bulan, aktif lagi {date}}}",
+                "claimedTitle": "Dijeda sampai {date}",
+                "claimed": "Workspace berjalan sampai {startsOn}, lalu tidur sampai {date}, saat penagihan dimulai lagi. Tidak ada tagihan sebelum itu, dan Anda bisa melanjutkan lebih cepat dari papan."
+            },
+            "trialDays": {
+                "headline": "{count, plural, other {# hari uji coba tambahan}}",
+                "terms": "Uji coba kini berakhir pada {date}, bukan {endsOn}. Tidak ada tagihan sebelum itu, dan Anda tetap bisa membatalkan sekali klik.",
+                "claim": "{count, plural, other {Ambil # hari lagi}}",
+                "claimedTitle": "{count, plural, other {# hari ditambahkan}}",
+                "claimed": "Uji coba kini berakhir pada {date}. Kami kirim email sehari sebelumnya."
+            }
+        },
+        "sunk": {
+            "paidCaption": "dari bulan ini, sudah dibayar",
+            "creditsLeft": "Sisa kredit",
+            "runsThisMonth": "Eksekusi bulan ini",
+            "agents": "{count, plural, other {# agen}}",
+            "agentsCaption": "disiapkan, terhubung, dan bekerja",
+            "creditsCaption": "sisa kredit {brand}",
+            "runsSoFar": "Eksekusi sejauh ini",
+            "schedules": "Jadwal"
+        },
+        "remindMe": "Ingatkan saya pada {date}",
+        "keepRunning": "Tetap jalankan coworker saya",
+        "keepCoworkers": "Pertahankan coworker",
+        "saved": {
+            "title": "Disimpan sampai {date}",
+            "description": "Memori, file, dan skill disimpan. Berlangganan lagi sebelum itu dan semuanya kembali."
+        },
+        "done": {
+            "emailTitle": "Email pada {date}",
+            "emailTrialDescription": "Sehari sebelum tagihan pertama. Batalkan dari email itu jika mau.",
+            "emailPaidDescription": "Seminggu sebelum paket diperpanjang pada {date}.",
+            "changedMindTitle": "Berubah pikiran?",
+            "changedMindDescription": "Lanjutkan sebelum {endsOn} dan tidak ada yang berhenti. Setelah itu, workspace disimpan sampai {keptUntil}."
+        },
+        "buttons": {
+            "resumeTrial": "Lanjutkan uji coba",
+            "resumeSubscription": "Lanjutkan langganan",
+            "done": "Selesai",
+            "goBack": "Kembali",
+            "continueToCancel": "Lanjut membatalkan",
+            "continue": "Lanjutkan",
+            "noThanks": "Tidak, terima kasih",
+            "cancelTrial": "Batalkan uji coba",
+            "cancelSubscription": "Batalkan langganan"
+        },
+        "trialOfferTitle": {
+            "too_expensive": "Anda bisa memakai AI sendiri",
+            "unused": "Coba beberapa hari lagi",
+            "too_complex": "Siapkan dalam beberapa hari lagi",
+            "low_quality": "Maaf sudah mengecewakan",
+            "missing_features": "Kami rilis setiap minggu",
+            "switched_service": "Sebelum beralih",
+            "other": "Sebelum pergi"
+        },
+        "ownAi": {
+            "title": "Tanpa tagihan AI di luar paket",
+            "description": "Pasang langganan Claude atau ChatGPT, atau kunci API: coworker berjalan dengannya, jadi AI tidak menambah biaya di luar paket.",
+            "button": "Pasang AI saya"
+        }
+    },
+    "usage": {
+        "card": {
+            "title": "Kredit {brand}",
+            "subtitle": "Dipakai coworker untuk model {brand} dan data berbayar",
+            "addCredits": "Tambah kredit",
+            "startProNow": "Mulai Pro sekarang",
+            "usedTrial": "Terpakai · kredit uji coba",
+            "used": "Terpakai",
+            "usedResets": "Terpakai · reset {date}",
+            "usedOf": "{used} dari {whole} kredit",
+            "seeUsage": "Lihat penggunaan"
+        },
+        "outOfCredits": {
+            "trialTitle": "Kredit uji coba habis",
+            "title": "Kredit habis",
+            "trialDescription": "Coworker tidak bisa memakai model {brand} atau data berbayar. Pro memberi {count, plural, other {# kredit}} setiap bulan.",
+            "description": "Coworker tidak bisa memakai model {brand} atau data berbayar.",
+            "descriptionUntil": "Coworker tidak bisa memakai model {brand} atau data berbayar sampai {date}."
+        },
+        "switch": {
+            "label": "Izinkan pengeluaran",
+            "on": "Coworker bisa memakai model {brand} dan data berbayar.",
+            "off": "Dijeda. Coworker tidak bisa memakai model {brand} atau data berbayar."
+        },
+        "kind": {
+            "ai": "Model AI",
+            "data": "Data berbayar"
+        },
+        "tier": {
+            "fast": "Model cepat",
+            "balanced": "Model seimbang",
+            "smart": "Model pintar"
+        },
+        "bar": {
+            "aiSpent": "Model AI · {figure} kredit",
+            "dataSpent": "Data berbayar · {figure} kredit",
+            "leftThisMonth": "Sisa bulan ini · {figure} kredit",
+            "left": "Sisa · {figure} kredit",
+            "topup": "Isi ulang, tidak hangus · {figure} kredit"
+        },
+        "legendLeft": "Sisa",
+        "calls": "{count, plural, other {# panggilan}}",
+        "otherCoworker": "Lainnya",
+        "pace": {
+            "onTopup": "Kredit bulan ini sudah habis. Coworker kini memakai isi ulang, sisa {figure}.",
+            "runsOutBeforeTrialEnds": "Dengan laju ini, kredit habis sekitar {date}, {days, plural, other {# hari}} sebelum uji coba berakhir.",
+            "runsOutBeforeReset": "Dengan laju ini, kredit habis sekitar {date}, {days, plural, other {# hari}} sebelum reset."
+        },
+        "pane": {
+            "title": "Penggunaan kredit",
+            "loadFailed": "Penggunaan kredit tidak dapat dimuat. Coba lagi sebentar lagi.",
+            "creditsUsed": "{figure} <muted>kredit terpakai</muted>",
+            "periodLeft": "{start} sampai {end} · sisa {left}",
+            "perDay": "Per hari",
+            "pace": "Laju",
+            "nothingSpentTrial": "Belum ada pemakaian di uji coba ini.",
+            "nothingSpentPeriod": "Belum ada pemakaian periode ini.",
+            "bySource": "Per sumber",
+            "byCoworker": "Per coworker",
+            "latestCharges": "Tagihan terbaru"
+        },
+        "chart": {
+            "spentSoFar": "<value>{figure}</value> terpakai sejauh ini",
+            "ai": "AI <value>{figure}</value>",
+            "data": "Data <value>{figure}</value>",
+            "perDay": "Kredit per hari",
+            "paceCaption": "Terpakai sejauh ini, dan perkiraan akhirnya",
+            "monthly": "Bulanan {figure}",
+            "trialCredits": "Kredit uji coba {figure}",
+            "topup": "+ isi ulang {figure}",
+            "credits": "Kredit {figure}",
+            "today": "Hari ini",
+            "trialEnds": "Uji coba berakhir {date}",
+            "resets": "Reset {date}"
+        },
+        "paidData": {
+            "people": {
+                "search": "Profil",
+                "email": {
+                    "find": "Email kerja",
+                    "verify": "Cek email"
+                },
+                "phone": {
+                    "find": "Nomor telepon"
+                },
+                "enrich": "Profil orang",
+                "identity": {
+                    "resolve": "Pencarian LinkedIn"
+                }
+            },
+            "companies": {
+                "search": "Perusahaan",
+                "enrich": "Profil perusahaan",
+                "similar": "Pencarian serupa",
+                "jobs": {
+                    "search": "Pencarian lowongan"
+                },
+                "news": "Berita perusahaan"
+            },
+            "google": {
+                "serp": {
+                    "organic": "Peringkat Google",
+                    "maps": "Pencarian Google Maps",
+                    "local": "Peringkat lokal",
+                    "news": "Pencarian Google News"
+                },
+                "keywords": {
+                    "volume": "Cek volume kata kunci",
+                    "ideas": "Daftar ide kata kunci",
+                    "trends": "Grafik tren"
+                }
+            },
+            "web": {
+                "backlinks": {
+                    "summary": "Laporan backlink",
+                    "list": "Daftar backlink"
+                },
+                "anchors": {
+                    "list": "Daftar teks jangkar"
+                },
+                "url": {
+                    "metrics": "Cek otoritas"
+                }
+            },
+            "linkedin": {
+                "user": {
+                    "profile": "Profil LinkedIn",
+                    "posts": "Daftar postingan LinkedIn"
+                },
+                "company": {
+                    "profile": "Halaman perusahaan LinkedIn"
+                },
+                "post": {
+                    "detail": "Postingan LinkedIn",
+                    "comments": "Daftar komentar LinkedIn",
+                    "reactions": "Daftar reaksi LinkedIn"
+                }
+            },
+            "tiktok": {
+                "user": {
+                    "profile": "Profil TikTok",
+                    "videos": "Daftar video TikTok"
+                },
+                "search": {
+                    "users": "Pencarian akun TikTok",
+                    "videos": "Pencarian video TikTok"
+                },
+                "video": {
+                    "detail": "Video TikTok",
+                    "comments": "Daftar komentar TikTok"
+                },
+                "comment": {
+                    "replies": "Daftar balasan TikTok"
+                }
+            },
+            "instagram": {
+                "user": {
+                    "profile": "Profil Instagram",
+                    "posts": "Daftar postingan Instagram",
+                    "reels": "Daftar reel Instagram"
+                },
+                "search": {
+                    "users": "Pencarian akun Instagram",
+                    "reels": "Pencarian reel Instagram"
+                },
+                "hashtag": {
+                    "posts": "Pencarian hashtag Instagram"
+                },
+                "post": {
+                    "detail": "Postingan Instagram",
+                    "comments": "Daftar komentar Instagram"
+                }
+            },
+            "x": {
+                "user": {
+                    "profile": "Profil X",
+                    "posts": "Daftar postingan X"
+                },
+                "search": {
+                    "posts": "Pencarian X"
+                },
+                "post": {
+                    "comments": "Daftar balasan X"
+                }
+            },
+            "youtube": {
+                "channel": {
+                    "profile": "Kanal YouTube",
+                    "videos": "Daftar video YouTube"
+                },
+                "search": {
+                    "videos": "Pencarian YouTube"
+                },
+                "video": {
+                    "detail": "Video YouTube",
+                    "comments": "Daftar komentar YouTube"
+                }
+            },
+            "facebook": {
+                "user": {
+                    "profile": "Halaman Facebook",
+                    "posts": "Daftar postingan Facebook"
+                },
+                "post": {
+                    "comments": "Daftar komentar Facebook"
+                }
+            },
+            "reddit": {
+                "subreddit": {
+                    "posts": "Umpan subreddit"
+                },
+                "post": {
+                    "detail": "Postingan Reddit"
+                }
+            },
+            "video": {
+                "generate": "Detik video",
+                "sound": {
+                    "generate": "Detik video bersuara"
+                }
+            },
+            "music": {
+                "generate": "Trek musik"
+            },
+            "image": {
+                "generate": "Gambar",
+                "gpt": {
+                    "generate": "Gambar GPT"
+                }
+            },
+            "managed": {
+                "x": {
+                    "post": "Postingan di X",
+                    "post_read": "Postingan X dibaca",
+                    "user_read": "Profil X dibaca",
+                    "dm": "Pesan dikirim di X",
+                    "dm_read": "Pesan X dibaca",
+                    "delete": "Postingan dihapus di X"
+                }
+            }
+        }
+    },
+    "layout": {
+        "pill": {
+            "updatePayment": "Perbarui pembayaran",
+            "freeTrial": "Uji coba gratis",
+            "upgrade": "Upgrade",
+            "daysLeft": "Sisa {count} hr",
+            "underADayLeft": "Sisa '<'1 hr"
+        },
+        "meter": {
+            "trialCredits": "Kredit uji coba",
+            "credits": "Kredit",
+            "noTrialCreditsLeft": "Kredit uji coba habis",
+            "outOfCredits": "Kredit habis",
+            "left": "Sisa {figure}",
+            "ariaUsed": "Kredit {brand} terpakai",
+            "info": {
+                "open": "Kegunaan kredit",
+                "title": "Kredit bersifat opsional",
+                "subtitle": "Coworker tetap bekerja tanpanya.",
+                "ownAi": "AI milik {brand}",
+                "bestModel": "Model terbaik untuk tiap tugas",
+                "paidData": "Data berbayar",
+                "paidDataDetail": "Email, telepon, perusahaan…",
+                "spends": "Kredit",
+                "docs": "Cara kerja kredit"
+            }
+        }
+    },
+    "creditsBar": {
+        "used": "Kredit terpakai",
+        "resetsOn": "Reset pada {date}"
+    },
+    "trialOffer": {
+        "limitsDuringTrial": "{agents} coworker dan {credits, plural, other {# kredit}} selama uji coba.",
+        "chargeLine": "Perlu kartu, $0 hari ini. {price} ditagih pada {date} kecuali dibatalkan sebelumnya.",
+        "cardlessLine": "Tanpa kartu, $0 hari ini. Tambahkan sebelum {date} untuk lanjut dengan {price}/bulan.",
+        "startTrial": "Mulai uji coba gratis {days} hari",
+        "subscribe": "Berlangganan {price}/bln",
+        "billedToday": "Ditagih hari ini. Batalkan kapan saja.",
+        "trialUsed": "Uji coba gratis sudah dipakai. Ditagih hari ini, batalkan kapan saja."
+    },
+    "startPlan": {
+        "trialFailed": "Tidak dapat memulai uji coba",
+        "trialStarted": "Uji coba dimulai"
+    },
+    "tiles": {
+        "pages": {
+            "billing": "Penagihan",
+            "home": {
+                "title": "Penagihan",
+                "description": "Paket, kredit, mesin, dan faktur Anda."
+            },
+            "plan": {
+                "title": "Kelola paket",
+                "description": "Cara Anda ditagih, dan isi paket Pro.",
+                "trialTitle": "Mulai {brand} Pro",
+                "trialDescription": "Akhiri uji coba hari ini dan semua pengaturan Anda tetap ada."
+            },
+            "credits": {
+                "title": "Kredit {brand}",
+                "description": "Untuk membayar model {brand} dan data berbayar.",
+                "trialDescription": "Kredit uji coba terbawa saat Pro dimulai."
+            },
+            "usage": {
+                "title": "Penggunaan kredit",
+                "description": "Berapa yang dipakai coworker, dan untuk apa."
+            },
+            "machine": {
+                "title": "Mesin",
+                "description": "Satu mesin untuk workspace, dipakai bersama semua coworker."
+            },
+            "apps": {
+                "title": "Aplikasi berbayar",
+                "description": "Satu slot per akun yang dipakai coworker."
+            },
+            "payment": {
+                "title": "Pembayaran",
+                "description": "Kartu yang kami tagih, dan isi faktur Anda."
+            },
+            "card": {
+                "replaceTitle": "Ganti kartu",
+                "addTitle": "Tambah kartu",
+                "payTitle": "Perbarui kartu dan bayar",
+                "description": "Diamankan oleh Stripe. {brand} tidak pernah melihat kartu Anda."
+            },
+            "business": {
+                "title": "Detail bisnis",
+                "description": "Tercetak di setiap faktur mulai sekarang."
+            },
+            "invoices": {
+                "title": "Faktur",
+                "description": "Semua tagihan, siap diunduh."
+            },
+            "cancel": {
+                "title": "Batalkan {brand} Pro",
+                "trialTitle": "Batalkan uji coba",
+                "description": "Inilah yang terjadi selanjutnya."
+            }
+        },
+        "card": {
+            "number": "{network} •••• {last4}",
+            "expires": "Kedaluwarsa {date}",
+            "none": "Belum ada kartu"
+        },
+        "home": {
+            "notice": {
+                "lowTitle": "Sisa {count, plural, other {# kredit}} saja.",
+                "lowBody": "Coworker dengan model {brand} berhenti saat nol.",
+                "addCredits": "Tambah kredit",
+                "endsTitle": "Paket berakhir pada {date}.",
+                "trialEndsTitle": "Uji coba berakhir pada {date}.",
+                "endsBody": "Lalu workspace dijeda, disimpan selama {days} hari.",
+                "pauseTitle": "Dijeda dari {start} sampai {end}",
+                "resumePro": "Lanjutkan Pro",
+                "resumeTrial": "Lanjutkan uji coba",
+                "trialResumedTitle": "Uji coba dilanjutkan",
+                "trialResumedBody": "Pro dimulai otomatis pada {date}.",
+                "trialTitle": "{amount} pada {date}, gratis sebelumnya.",
+                "trialBody": "Kami kirim email sehari sebelumnya."
+            },
+            "plan": {
+                "name": "{brand} Pro",
+                "manage": "Kelola paket",
+                "startPro": "Mulai Pro sekarang",
+                "badge": {
+                    "monthly": "Bulanan",
+                    "yearly": "Tahunan",
+                    "trial": "Uji coba",
+                    "declined": "Pembayaran ditolak",
+                    "ends": "Berakhir {date}",
+                    "monthlyFrom": "Bulanan mulai {date}"
+                },
+                "trialLine": "Gratis sampai {date}, lalu {amount} per bulan",
+                "offerLine": "Penawaran {offer} sampai {date}, lalu {amount} per bulan",
+                "lines": {
+                    "planDetail": "Workspace, coworker, dan Brain",
+                    "slots": "{count, plural, other {# slot}}",
+                    "discount": "Diskon",
+                    "adjustment": "Pajak dan kredit"
+                },
+                "sheet": {
+                    "title": "Faktur berikutnya",
+                    "firstTitle": "Faktur pertama",
+                    "lastTitle": "Tidak ada faktur setelah periode ini",
+                    "on": "Pada {date}",
+                    "onCard": "Pada {date}, dengan {card}",
+                    "ends": "Paket berakhir pada {date}: tidak ada tagihan lagi.",
+                    "totalMonth": "Total per bulan",
+                    "totalYear": "Total per tahun"
+                }
+            },
+            "credits": {
+                "title": "Kredit {brand}",
+                "add": "Tambah kredit",
+                "seeUsage": "Lihat penggunaan",
+                "details": "Detail",
+                "leftLabel": "Sisa kredit",
+                "trialLine": "Kredit uji coba, terbawa saat Pro dimulai",
+                "locked": {
+                    "pastDue": "Bayar dulu faktur yang ditolak.",
+                    "canceling": "Lanjutkan Pro untuk menambah kredit."
+                },
+                "left": "{count, plural, other {<n>{countText}</n> kredit tersisa}}",
+                "monthOf": "{month} dari {total} bulan ini",
+                "monthOfAndPacks": "{month} dari {total} bulan ini · {packs} dari paket",
+                "resets": "Kuota bulanan kembali ke {total} pada {date}."
+            },
+            "machine": {
+                "title": "Mesin",
+                "change": "Ubah ukuran",
+                "locked": {
+                    "pastDue": "Bayar dulu faktur yang ditolak.",
+                    "canceling": "Lanjutkan Pro untuk mengubah mesin.",
+                    "paused": "Lanjutkan Pro untuk mengubah mesin."
+                },
+                "from": "{size} mulai {date}",
+                "usage": {
+                    "disk": "Disk",
+                    "memory": "Memori",
+                    "cpu": "CPU",
+                    "used": "{used} dari {total} GB",
+                    "total": "{total} GB",
+                    "vcpus": "{count} vCPU",
+                    "gauge": "{label}: {percent}"
+                }
+            },
+            "apps": {
+                "title": "Aplikasi berbayar",
+                "manage": "Kelola slot",
+                "notOn": "Tidak aktif",
+                "slotsMonthly": "{count, plural, other {# slot}} · {amount}/bln",
+                "slotsYearly": "{count, plural, other {# slot}} · {amount}/thn"
+            },
+            "payment": {
+                "title": "Pembayaran",
+                "update": "Perbarui",
+                "add": "Tambah kartu",
+                "noCard": "Belum ada kartu",
+                "change": "Ganti kartu",
+                "declinedOn": "Ditolak pada {date}",
+                "billedTo": "Ditagih ke {name}"
+            },
+            "history": "Riwayat",
+            "allInvoices": "Semua faktur",
+            "noInvoice": "Belum ada faktur.",
+            "noInvoiceTrial": "Belum ada faktur. Yang pertama terbit saat Pro dimulai.",
+            "refer": "Ajak teman",
+            "referEarned": "Ajak teman · {count, plural, other {# bulan diperoleh}}",
+            "cancelPlan": "Batalkan paket",
+            "cancelTrial": "Batalkan uji coba"
+        },
+        "plan": {
+            "name": "{brand} Pro",
+            "billedMonthly": "Ditagih setiap bulan",
+            "billedYearly": "Ditagih <amount></amount> per tahun",
+            "perMonth": "<amount></amount><unit> / bulan</unit>",
+            "included": {
+                "coworkers": "Coworker dan kursi tanpa batas",
+                "machine": "Mesin privat milik Anda",
+                "credits": "{credits} kredit {brand} setiap bulan",
+                "apps": "Semua aplikasi pustaka, AI Anda atau AI kami",
+                "api": "API {brand}, eksekusi tanpa batas"
+            },
+            "yearlySaves": "Tagihan tahunan menghemat {amount} per tahun untuk paket. Harga slot aplikasi tetap.",
+            "proMonthly": "{brand} Pro, bulanan",
+            "proYearly": "{brand} Pro, tahunan",
+            "appLine": "{app} × {count}",
+            "unusedMonth": "Sisa periode yang belum dipakai",
+            "dueToday": "Dibayar hari ini, termasuk pajak",
+            "startPro": "Akhiri uji coba & mulai Pro",
+            "switchYearly": "Beralih ke tahunan",
+            "keepTrial": "Atau lanjutkan uji coba: Pro dimulai otomatis pada {date}.",
+            "yearStartsToday": "Tahun Anda dimulai hari ini. Sisa periode ini yang belum dipakai dipotong.",
+            "acceptTerms": "Setujui ketentuan dulu",
+            "until": "Sampai {date}",
+            "from": "Mulai {date}",
+            "yearlyAt": "Tahunan · {amount}",
+            "monthlyAt": "{amount} per bulan",
+            "switchOn": "Beralih pada {date}",
+            "nothingToday": "Tidak ada yang dibayar hari ini. Tahun berbayar berjalan sampai selesai.",
+            "pendingSwitch": "Tagihan menjadi bulanan pada {date}.",
+            "keepYearly": "Tetap tahunan",
+            "yourRenewal": "perpanjangan Anda",
+            "locked": {
+                "pastDue": "Bayar faktur yang ditolak sebelum mengubah tagihan.",
+                "canceling": "Lanjutkan Pro sebelum mengubah tagihan.",
+                "paused": "Lanjutkan Pro sebelum mengubah tagihan."
+            },
+            "success": {
+                "proTitle": "Selamat datang di Pro",
+                "proBody": "Uji coba berakhir dan Pro dimulai hari ini. Coworker yang dimatikan aktif lagi.",
+                "yearlyTitle": "Anda memakai tagihan tahunan",
+                "yearlyBody": "Tahun Anda dimulai hari ini dan diperpanjang pada {date}.",
+                "monthlyTitle": "Bulanan mulai {date}",
+                "monthlyBody": "Paket tahunan berjalan sampai selesai, lalu tagihan menjadi bulanan.",
+                "keptYearlyTitle": "Anda tetap di tagihan tahunan",
+                "keptYearlyBody": "Paket diperpanjang tahunan pada {date}."
+            }
+        },
+        "credits": {
+            "leftLabel": "Sisa kredit",
+            "ownAi": "Coworker dengan AI sendiri tidak memakai kredit.",
+            "thisMonth": "Bulan ini",
+            "thisMonthResets": "Bulan ini, reset {date}",
+            "monthOf": "{left} dari {total}",
+            "fromPacks": "Dari paket, tidak hangus",
+            "seeUsage": "Lihat penggunaan",
+            "acceptTerms": "Setujui ketentuan dulu",
+            "trialLeft": "Sisa kredit uji coba, dari {trial}. Pro menambah {monthly} lagi setiap bulan.",
+            "packsAfterTrial": "Paket kredit dibuka saat Pro dimulai.",
+            "startPro": "Mulai Pro sekarang",
+            "locked": {
+                "pastDue": "Bayar dulu faktur yang ditolak.",
+                "canceling": "Lanjutkan Pro untuk menambah kredit."
+            },
+            "success": {
+                "title": "{count, plural, other {# kredit ditambahkan}}",
+                "body": "Sekarang Anda punya {count, plural, other {# kredit}}.",
+                "chargedTo": "Ditagih ke {card}"
+            },
+            "popular": "Terpopuler",
+            "creditsWord": "{count, plural, other {kredit}}",
+            "payAmount": "Bayar {amount}"
+        },
+        "usage": {
+            "lastDays": "{count, plural, =1 {Hari} other {# hari}} terakhir · {credits} kredit",
+            "byCoworker": "Per coworker",
+            "empty": "Belum ada pemakaian periode ini."
+        },
+        "apps": {
+            "inUse": "{used} dari {count, plural, other {# slot}} terpakai",
+            "noSlotMonthly": "Tanpa slot · {price} per bulan",
+            "noSlotYearly": "Tanpa slot · {price} per tahun",
+            "freeUntil": "Satu slot gratis sampai {date}",
+            "lessAria": "Kurangi satu slot {app}",
+            "moreAria": "Tambah satu slot {app}",
+            "loading": "Memeriksa akun yang dipakai…",
+            "disconnectFirst": "Putuskan dulu satu akun {app}.",
+            "trialOneSlot": "Uji coba hanya satu slot. Mulai Pro untuk menambah.",
+            "trialKeepsSlot": "Slot uji coba tetap ada sampai Pro dimulai.",
+            "connectHint": "Hubungkan akun dari aplikasinya: tiap akun mengisi satu slot.",
+            "cantRemoveUsed": "Slot yang berisi akun tidak bisa dihapus: putuskan akunnya dulu.",
+            "addedLine": "{app}, +{count, plural, other {# slot}}",
+            "removedLine": "{app}, -{count, plural, other {# slot}}",
+            "newTotal": "Total baru",
+            "dueToday": "Dibayar hari ini, untuk sisa periode",
+            "dueTodayTrial": "Dibayar hari ini, selama uji coba",
+            "removedNote": "Slot yang dihapus tetap ada di paket sampai {date}.",
+            "addAndPay": "Tambah {count, plural, other {# slot}} · bayar <amount></amount>",
+            "save": "Simpan",
+            "acceptTerms": "Setujui ketentuan dulu",
+            "yourRenewal": "perpanjangan Anda",
+            "locked": {
+                "pastDue": "Bayar faktur yang ditolak sebelum mengubah slot.",
+                "canceling": "Lanjutkan Pro sebelum mengubah slot.",
+                "paused": "Lanjutkan Pro sebelum mengubah slot."
+            },
+            "success": {
+                "title": "Slot diperbarui",
+                "addedBody": "Hubungkan akun baru dari aplikasi agar slot mulai dipakai.",
+                "removedBody": "Slot keluar dari paket pada {date}."
+            },
+            "creditSold": {
+                "paidWith": "Dibayar dengan kredit {brand}",
+                "open": "Buka"
+            }
+        },
+        "payment": {
+            "card": "Kartu",
+            "replace": "Ganti",
+            "add": "Tambah",
+            "everyCharge": "Semua tagihan masuk ke kartu ini.",
+            "onInvoices": "Di faktur Anda",
+            "edit": "Edit",
+            "company": "Perusahaan",
+            "country": "Negara",
+            "taxId": "Nomor PPN atau ID pajak",
+            "saveCard": "Simpan kartu",
+            "saveAndPay": "Simpan kartu dan bayar {amount}",
+            "cardFootnote": "Faktur berikutnya ditagih ke kartu ini.",
+            "invoiceOf": "Faktur {date}",
+            "success": {
+                "cardTitle": "Kartu disimpan",
+                "cardBody": "Tagihan berikutnya masuk ke kartu ini.",
+                "paidTitle": "Pembayaran diterima",
+                "paidBody": "Workspace Anda kembali normal.",
+                "detailsTitle": "Detail disimpan",
+                "numberRemovedTitle": "Nomor dihapus",
+                "detailsBody": "Faktur berikutnya memuatnya."
+            }
+        },
+        "invoice": {
+            "plan": "{brand} Pro",
+            "machine": "Mesin {size}",
+            "storage": "{count, plural, =1 {Paket penyimpanan} other {Paket penyimpanan × #}}",
+            "appSlots": "{count, plural, =1 {{app}} other {{app} × #}}",
+            "creditPacks": "{count, plural, =1 {Paket kredit} other {Paket kredit × #}}",
+            "prorated": "{items} (prorata)",
+            "other": "Faktur",
+            "paid": "Lunas",
+            "unpaid": "Belum dibayar",
+            "download": "Unduh faktur"
+        },
+        "invoices": {
+            "empty": "Belum ada faktur.",
+            "emptyTrial": "Belum ada faktur. Yang pertama terbit saat Pro dimulai."
+        },
+        "cancel": {
+            "periodEnd": "akhir periode Anda",
+            "trial": {
+                "nothingCharged": "Tidak ada tagihan.",
+                "keepRunning": "Coworker tetap berjalan sampai uji coba berakhir, dalam {count, plural, other {# hari}}.",
+                "saved": "Lalu workspace dijeda dan disimpan selama {days} hari."
+            },
+            "paid": {
+                "keepRunning": "Coworker tetap berjalan sampai {date}.",
+                "pauses": "Lalu jadwal berhenti dan workspace dijeda.",
+                "saved": "Coworker, memori, skill, dan file disimpan selama {days} hari.",
+                "restart": "Mulai lagi Pro kapan saja untuk melanjutkan."
+            },
+            "keep": "Pertahankan paket",
+            "cancelPlan": "Batalkan paket",
+            "cancelTrial": "Batalkan uji coba"
+        }
+    },
+    "onboardingTrial": {
+        "addCardFree": "Tambah kartu, {amount} hari ini",
+        "addCard": "Tambah kartu"
+    },
+    "machine": {
+        "sizes": {
+            "small": "Kecil",
+            "medium": "Sedang",
+            "large": "Besar"
+        },
+        "current": "Saat ini",
+        "included": "Termasuk",
+        "extraMonthly": "+{amount} / bulan",
+        "extraYearly": "+{amount} / bulan, ditagih tahunan",
+        "specs": {
+            "disk": "Penyimpanan {gb} GB",
+            "memory": "Memori {gb} GB",
+            "vcpus": "{count} vCPU",
+            "backups": "{days, plural, =0 {Tanpa cadangan} other {# hari cadangan}}"
+        },
+        "storage": {
+            "title": "Penyimpanan tambahan",
+            "line": "+{gb} GB seharga {amount} per bulan per paket",
+            "less": "Kurangi satu paket penyimpanan",
+            "more": "Tambah satu paket penyimpanan",
+            "max": "Maksimal {count} paket."
+        },
+        "lifetimeTrialReason": "Uji coba aplikasi masih berjalan. Pilih ukuran mesin setelah berakhir.",
+        "locked": {
+            "pastDue": "Bayar dulu faktur yang ditolak.",
+            "canceling": "Lanjutkan Pro untuk mengubah mesin.",
+            "paused": "Lanjutkan Pro untuk mengubah mesin."
+        },
+        "yourRenewal": "perpanjangan Anda",
+        "tooFull": "Mesin berisi {used} GB, terlalu banyak untuk {size} GB.",
+        "acceptTerms": "Setujui ketentuan dulu",
+        "nothingToday": "Tidak ada yang dibayar hari ini.",
+        "rows": {
+            "storage": "Penyimpanan",
+            "change": "{from} → {to} {unit}",
+            "dueToday": "Dibayar hari ini",
+            "until": "Sampai {date}",
+            "from": "Mulai {date}",
+            "machine": "{size}, {disk} GB",
+            "monthly": "Setiap bulan",
+            "perMonth": "{amount} per bulan"
+        },
+        "notes": {
+            "diskLive": "Disk bertambah di tempat. Tidak ada yang dimulai ulang.",
+            "partLater": "Yang dikembalikan tetap ada sampai {date}.",
+            "move": "Pada {date} workspace pindah ke mesin baru seukuran itu: offline beberapa menit, dan semuanya ikut pindah.",
+            "pending": "Mesin menjadi {size} dengan {disk} GB pada {date}. Pilih ukuran saat ini untuk mempertahankannya.",
+            "resizing": "Ukuran mesin sedang diubah. Siap dalam beberapa menit.",
+            "diskUsed": "Disk terpakai {used} dari {total} GB. Mesin lebih besar memberi ruang lebih untuk file dan lebih banyak coworker sekaligus.",
+            "lifetimeCheckout": "Ditagih setiap bulan bersama slot aplikasi, mulai hari ini.",
+            "lifetimeProrated": "Ditagih hari ini untuk sisa bulan, lalu setiap bulan bersama slot aplikasi.",
+            "restartShort": "Mesin dimulai ulang sekali, kurang dari semenit. File, coworker, dan chat tetap ada."
+        },
+        "cta": {
+            "upgrade": "Upgrade · bayar <amount></amount>",
+            "upgradePlain": "Upgrade",
+            "keep": "Pertahankan {size}",
+            "switchOn": "Beralih pada {date}",
+            "subscribe": "Berlangganan · {amount} per bulan",
+            "startPro": "Mulai Pro · bayar <amount></amount>",
+            "startProPlain": "Mulai Pro"
+        },
+        "success": {
+            "upTitle": "Mesin {size} sedang disiapkan",
+            "upBody": "Mesin Anda membesar dalam beberapa menit.",
+            "keptTitle": "Mesin {size} dipertahankan",
+            "keptBody": "Tagihan Anda tidak berubah.",
+            "downTitle": "Mesin {size} mulai {date}",
+            "downBody": "Mesin yang lebih besar tetap dipakai sampai saat itu.",
+            "proTitle": "Pro dimulai, mesin {size} disiapkan"
+        },
+        "lifetimeTitle": "Mesin",
+        "trial": {
+            "body": "Pilih ukuran lebih besar untuk mulai Pro hari ini, ditagih sekaligus."
+        },
+        "total": {
+            "then": "Lalu <amount></amount>",
+            "startsProBadge": "Pro mulai hari ini"
+        },
+        "payment": {
+            "needed": "Tambahkan metode pembayaran dulu.",
+            "add": "Tambah metode pembayaran",
+            "change": "Ubah"
+        }
+    },
+    "actionLink": {
+        "pageTitle": "Workspace Anda",
+        "yourWorkspace": "workspace Anda",
+        "openApp": "Buka {brand}",
+        "invalid": {
+            "title": "Link ini tidak berfungsi lagi",
+            "subtitle": "Sudah kedaluwarsa, atau ditujukan untuk akun lain. Buka aplikasi untuk melanjutkan."
+        },
+        "checkout": {
+            "title": "Biarkan coworker tetap berjalan",
+            "subtitle": "Tambahkan kartu untuk {workspace} di halaman aman Stripe. Paket berlanjut dengan semuanya seperti semula.",
+            "button": "Lanjut ke pembayaran",
+            "doneTitle": "Paket Anda sudah aktif",
+            "doneSubtitle": "Tidak perlu apa-apa: coworker tetap berjalan."
+        },
+        "trial": {
+            "title": "Mulai uji coba gratis",
+            "subtitle": "Mulai uji coba {workspace} sekarang, tanpa kartu.",
+            "button": "Mulai uji coba gratis",
+            "doneTitle": "Uji coba sudah dimulai",
+            "doneSubtitle": "Buka aplikasi untuk melihat coworker Anda."
+        },
+        "more_time": {
+            "title": "Tambah 3 hari uji coba",
+            "subtitle": "Anda terus kembali ke {workspace}: uji coba mendapat 3 hari lagi, gratis. Kartu baru ditagih saat uji coba berakhir.",
+            "button": "Tambah 3 hari uji coba",
+            "doneTitle": "3 hari tambahan sudah masuk",
+            "doneSubtitle": "Uji coba berjalan 3 hari lebih lama. Buka aplikasi untuk lanjut bersama coworker.",
+            "subtitleLight": "Uji coba {workspace} mendapat 3 hari lagi, gratis. Kartu baru ditagih saat uji coba berakhir."
+        },
+        "credit": {
+            "title": "Beli kredit",
+            "subtitle": "Pilih jumlah untuk {workspace}. Stripe memproses pembayaran.",
+            "button": "Lanjut ke pembayaran",
+            "pack": "{amount} · {credits} kredit",
+            "doneTitle": "Kredit sudah ditambahkan",
+            "doneSubtitle": "Buka aplikasi untuk lanjut bersama coworker."
+        }
+    },
+    "moreTime": {
+        "title": "Perlu waktu lebih?",
+        "description": "{count, plural, other {Uji coba berakhir kurang dari sehari lagi. Ambil # hari tambahan, gratis.}}",
+        "claim": "{count, plural, other {Tambah # hari}}",
+        "notNow": "Nanti saja",
+        "addedTitle": "{count, plural, other {# hari ditambahkan}}",
+        "addedDescription": "Uji coba kini berakhir pada {date}.",
+        "close": "Tutup",
+        "failed": "Hari tidak dapat ditambahkan"
+    },
+    "pause": {
+        "resumeNow": "Lanjutkan sekarang",
+        "resumed": "Workspace Anda sedang kembali",
+        "resumeFailed": "Tidak dapat melanjutkan workspace"
+    },
+    "store": {
+        "billedBy": "{store, select, apple {Ditagih oleh App Store} other {Ditagih oleh Google Play}}",
+        "trialing": "Gratis sampai {date}",
+        "renews": "Diperpanjang {date}",
+        "ending": "Berakhir {date}",
+        "pastDue": "Pembayaran ditolak",
+        "manage": "Kelola di ponsel Anda."
+    },
+    "referralPreview": {
+        "title": "Seorang teman mengundang Anda ke {brand}",
+        "titleNamed": "{name} mengundang Anda ke {brand}",
+        "description": "Coworker AI yang bekerja untuk Anda. Berlangganan lewat link ini dan Anda berdua masing-masing mendapat sebulan {brand} gratis."
+    },
+    "invite": {
+        "title": "Teman berlangganan, masing-masing dapat sebulan",
+        "rule": "Saat teman membayar bulan pertama lewat link Anda, satu bulan dipotong dari faktur berikutnya milik mereka dan milik Anda. Ajak beberapa teman: bulan gratis Anda terkumpul.",
+        "postX": "Posting di X",
+        "linkedin": "Di LinkedIn",
+        "email": "Lewat email",
+        "copy": "Salin",
+        "copied": "Disalin",
+        "copyLink": "Salin link",
+        "tagMe": "+1 bulan untuk Anda",
+        "tagFriend": "+1 bulan untuk teman Anda",
+        "postText": "Coworker AI saya berjalan di {brand}. Berlangganan lewat link saya dan kita masing-masing dapat sebulan gratis.",
+        "mailSubject": "Sebulan {brand} gratis",
+        "mailBody": "Halo,\n\nSaya memakai {brand} untuk coworker AI saya. Daftar lewat link saya: saat Anda berlangganan, kita masing-masing dapat sebulan gratis.\n\n{link}",
+        "months": {
+            "title": "{count, plural, other {# bulan diperoleh}} dari {cap}",
+            "none": "Bulan pertama datang saat seorang teman membayar paketnya.",
+            "earned": "Setiap bulan yang diperoleh dipotong dari satu faktur.",
+            "nextInvoice": "Setiap bulan yang diperoleh dipotong dari satu faktur. Faktur berikutnya {date}: {amount}",
+            "capped": "Semua {cap} bulan sudah diperoleh. Link Anda tetap memberi teman sebulan."
+        },
+        "friends": {
+            "title": "{count, plural, other {# teman mendaftar lewat link Anda}}",
+            "emptyTitle": "Teman Anda",
+            "empty": "Belum ada. Teman yang mendaftar lewat link Anda muncul di sini.",
+            "more": "+{count} lagi",
+            "line": {
+                "subscribed": "Berlangganan pada {date} · sebulan gratis untuk Anda berdua",
+                "trial": "Uji coba sampai {date} · jika berlangganan, masing-masing dapat sebulan",
+                "signed_up": "Mendaftar pada {date} · belum memulai uji coba",
+                "canceled": "Keluar pada {date} · tanpa berlangganan"
+            },
+            "badge": {
+                "subscribed": "+1 bulan",
+                "trial": "Uji coba",
+                "signed_up": "Terdaftar",
+                "canceled": "Keluar"
+            }
+        }
+    }
+}

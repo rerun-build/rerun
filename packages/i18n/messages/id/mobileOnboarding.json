@@ -1,0 +1,153 @@
+{
+    "setup": {
+        "blocked": {
+            "title": "Workspace ini tidak bisa dimulai di sini",
+            "body": "Selesaikan penyiapannya di {host}."
+        }
+    },
+    "waitlist": {
+        "title": "Kapasitas kami sedang penuh",
+        "body": "Semua mesin terpakai. Anda ada di daftar tunggu: jawaban Anda disimpan, dan terbuka sendiri begitu ada mesin kosong."
+    },
+    "noPlan": {
+        "title": "Workspace ini dijeda",
+        "body": "Ganti workspace atau akun dari menu di atas."
+    },
+    "update": {
+        "title": "Perlu diperbarui",
+        "body": "Versi ini tidak lagi didukung."
+    },
+    "questions": {
+        "back": "Kembali",
+        "progress": "Pertanyaan {current} dari {total}",
+        "continue": "Lanjutkan",
+        "later": "Nanti",
+        "saveFailed": "Tidak dapat menyimpan. Coba lagi.",
+        "name": {
+            "title": "Nama depan Anda",
+            "placeholder": "Nama depan"
+        },
+        "sector": {
+            "title": "Bidang pekerjaan Anda",
+            "description": "Pilih yang paling dekat, atau cari milik Anda.",
+            "placeholder": "Cari bidang pekerjaan",
+            "more": "Lihat semua {count} bidang",
+            "use": "Gunakan “{words}”",
+            "siteHint": "Kami akan membaca {site} untuk memahami pekerjaan Anda."
+        },
+        "sectors": {
+            "freelance": {
+                "label": "Freelance",
+                "keywords": "solo mandiri wiraswasta kontraktor freelancer pekerja lepas sendiri"
+            },
+            "agency": {
+                "label": "Agensi",
+                "keywords": "studio pemasaran desain branding web dev humas komunikasi iklan"
+            },
+            "consulting": {
+                "label": "Konsultasi & coaching",
+                "keywords": "konsultan coach penasihat pelatih mentor"
+            },
+            "creators": {
+                "label": "Kreator & media",
+                "keywords": "youtube podcast newsletter influencer konten penulis pengarang seniman musisi fotografer"
+            },
+            "ecommerce": {
+                "label": "Toko online",
+                "keywords": "toko shop shopify amazon etsy ritel d2c merek dropshipping"
+            },
+            "saas": {
+                "label": "Software & teknologi",
+                "keywords": "startup software aplikasi saas developer it platform"
+            },
+            "sales": {
+                "label": "Penjualan & B2B",
+                "keywords": "tim sales penjualan pengembangan bisnis prospek outbound"
+            },
+            "real-estate": {
+                "label": "Properti",
+                "keywords": "agen properti broker sewa pemilik airbnb"
+            },
+            "legal": {
+                "label": "Hukum & kepatuhan",
+                "keywords": "pengacara advokat firma hukum notaris"
+            },
+            "finance": {
+                "label": "Akuntansi & keuangan",
+                "keywords": "akuntan pembukuan pajak cfo investasi bank asuransi"
+            },
+            "recruiting": {
+                "label": "Rekrutmen & HR",
+                "keywords": "perekrut rekrutmen staf talenta sdm"
+            },
+            "health": {
+                "label": "Kesehatan & kebugaran",
+                "keywords": "dokter gigi klinik terapis fisio gym yoga fitness kecantikan salon spa"
+            },
+            "education": {
+                "label": "Pendidikan & pelatihan",
+                "keywords": "sekolah guru tutor kursus akademi"
+            },
+            "hospitality": {
+                "label": "Restoran & perhotelan",
+                "keywords": "kafe bar toko roti hotel katering acara pernikahan"
+            },
+            "trades": {
+                "label": "Tukang & jasa rumah",
+                "keywords": "ledeng listrik kontraktor konstruksi bersih-bersih servis tukang kebun cat"
+            },
+            "nonprofit": {
+                "label": "Nirlaba",
+                "keywords": "asosiasi lsm amal yayasan gereja klub"
+            },
+            "personal": {
+                "label": "Pemakaian pribadi",
+                "keywords": "diri sendiri saya hidup hobi proyek sampingan keluarga rumah"
+            },
+            "student": {
+                "label": "Mahasiswa",
+                "keywords": "belajar studi sekolah universitas kampus s3 tesis riset pelajar"
+            }
+        },
+        "notifications": {
+            "title": "Notifikasi",
+            "description": "Tahu saat coworker butuh Anda atau selesai. Itu saja.",
+            "allow": "Aktifkan notifikasi",
+            "exampleQuote": "Penawaran untuk Acme sudah siap. Saya kirim?",
+            "exampleReport": "Laporan mingguan siap: 14 pesanan, 2 retur.",
+            "now": "baru"
+        },
+        "team": {
+            "title": "Undang tim Anda",
+            "description": "Coworker bekerja untuk Anda semua. Mengundang gratis.",
+            "placeholder": "nama@perusahaan.com",
+            "invite": "Undang",
+            "invited": "Diundang",
+            "skip": "Lewati dulu",
+            "alreadyIn": "{email} sudah ada di workspace.",
+            "noSeat": "Kursi penuh untuk {email}.",
+            "failed": "Tidak dapat mengundang {email}."
+        },
+        "apps": {
+            "title": "Aplikasi Anda",
+            "description": "Pilih yang sudah Anda pakai. Disimpan di Vault, dihubungkan nanti.",
+            "search": "Cari aplikasi",
+            "forYou": "Untuk bidang Anda",
+            "none": "Tidak ada aplikasi bernama itu.",
+            "cta": "{count, plural, other {Tambah # aplikasi}}"
+        },
+        "setup": {
+            "title": "Menyiapkan workspace Anda",
+            "machine": "Memesan mesin Anda…",
+            "waking": "Membangunkan Chief of Staff…",
+            "greeting": "Hai {name}, saya Chief of Staff Anda",
+            "greetingNoName": "Hai, saya Chief of Staff Anda",
+            "ready": "Mari bangun tim Anda bersama.",
+            "enter": "Mulai",
+            "wait": "Sebentar",
+            "slow": "Mesin Anda butuh waktu lebih lama dari biasanya.",
+            "retry": "Coba lagi",
+            "enterAnyway": "Tetap masuk"
+        }
+    }
+}

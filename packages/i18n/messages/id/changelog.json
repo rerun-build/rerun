@@ -1,0 +1,22 @@
+{
+    "eyebrow": "Yang baru · {date}",
+    "seeAll": "Lihat semua pembaruan",
+    "back": "Kembali",
+    "next": "Berikutnya",
+    "done": "Selesai",
+    "corner": {
+        "dismiss": "Tutup"
+    },
+    "page": {
+        "title": "Yang baru",
+        "count": "{count, plural, other {# pembaruan}}, terbaru dulu",
+        "improvements": "Peningkatan",
+        "fixes": "Perbaikan",
+        "empty": "Belum ada yang baru",
+        "summary": {
+            "highlights": "{count, plural, other {# pengumuman}}",
+            "improvements": "{count, plural, other {# peningkatan}}",
+            "fixes": "{count, plural, other {# perbaikan}}"
+        }
+    }
+}

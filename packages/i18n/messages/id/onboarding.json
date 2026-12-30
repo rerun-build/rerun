@@ -1,0 +1,286 @@
+{
+    "metaTitle": "Selamat datang",
+    "back": "Kembali",
+    "continue": "Lanjutkan",
+    "sector": {
+        "title": "Ceritakan pekerjaan Anda",
+        "description": "Pilih yang paling mirip, atau cari milik Anda.",
+        "search": "Cari bidang pekerjaan Anda",
+        "placeholder": "Cari, misalnya mahasiswa, toko roti…",
+        "more": "Lihat lainnya",
+        "use": "Pakai “{words}”",
+        "notListed": "Tidak ada yang bernama itu, tidak apa-apa: kami pakai kata-kata Anda.",
+        "panel": {
+            "heading": "Tim awal Anda",
+            "anyone": "Bisnis apa pun",
+            "title": "Tim Anda menyesuaikan.",
+            "line": "Agensi mulai dengan pencari klien, toko dengan pembaca penjualan, firma hukum dengan peninjau kontrak. Semuanya bisa diubah nanti."
+        },
+        "forClients": {
+            "label": "Apakah ini untuk klien?",
+            "yes": "Ya",
+            "no": "Tidak"
+        }
+    },
+    "sectors": {
+        "freelance": {
+            "label": "Freelance",
+            "keywords": "solo mandiri wiraswasta kontraktor freelancer satu orang"
+        },
+        "agency": {
+            "label": "Agensi",
+            "keywords": "studio pemasaran desain branding web dev humas komunikasi iklan"
+        },
+        "consulting": {
+            "label": "Konsultasi & coaching",
+            "keywords": "konsultan coach penasihat trainer mentor"
+        },
+        "creators": {
+            "label": "Kreator & media",
+            "keywords": "youtube podcast newsletter influencer konten penulis seniman musisi fotografer"
+        },
+        "ecommerce": {
+            "label": "Toko online",
+            "keywords": "toko shopify amazon etsy ritel d2c merek dropshipping"
+        },
+        "saas": {
+            "label": "Software & teknologi",
+            "keywords": "startup software aplikasi saas developer it platform"
+        },
+        "sales": {
+            "label": "Penjualan & B2B",
+            "keywords": "penjualan tim sales pengembangan bisnis prospek outbound"
+        },
+        "real-estate": {
+            "label": "Properti",
+            "keywords": "agen broker properti sewa pemilik kos airbnb"
+        },
+        "legal": {
+            "label": "Hukum & kepatuhan",
+            "keywords": "pengacara advokat firma hukum notaris"
+        },
+        "finance": {
+            "label": "Akuntansi & keuangan",
+            "keywords": "akuntan pembukuan pajak cfo investasi bank asuransi"
+        },
+        "recruiting": {
+            "label": "Rekrutmen & HR",
+            "keywords": "perekrut rekrutmen staffing talenta hrd karyawan"
+        },
+        "health": {
+            "label": "Kesehatan & kebugaran",
+            "keywords": "dokter dokter gigi klinik terapis fisio gym yoga fitness kecantikan salon spa"
+        },
+        "education": {
+            "label": "Pendidikan & pelatihan",
+            "keywords": "sekolah guru tutor kursus akademi"
+        },
+        "hospitality": {
+            "label": "Restoran & perhotelan",
+            "keywords": "kafe bar toko roti hotel katering acara pernikahan"
+        },
+        "trades": {
+            "label": "Teknisi & jasa rumah",
+            "keywords": "tukang ledeng listrik kontraktor konstruksi kebersihan perbaikan tukang kebun tukang cat"
+        },
+        "nonprofit": {
+            "label": "Nirlaba",
+            "keywords": "asosiasi lsm yayasan amal gereja masjid klub"
+        },
+        "personal": {
+            "label": "Penggunaan pribadi",
+            "keywords": "saya pribadi hidup hobi proyek sampingan keluarga rumah"
+        },
+        "student": {
+            "label": "Mahasiswa",
+            "keywords": "belajar kuliah sekolah universitas kampus s3 skripsi tesis riset"
+        }
+    },
+    "promises": {
+        "briefMeEveryMorning": "Beri saya ringkasan tiap pagi",
+        "chaseMyUnpaidInvoices": "Tagih faktur yang belum dibayar",
+        "keepMyProjectsOnTrack": "Jaga proyek tetap sesuai jalur",
+        "closeMyBooksEveryMonth": "Tutup buku tiap bulan",
+        "findMyNextHire": "Temukan karyawan baru",
+        "findOwnersAboutToSell": "Temukan pemilik yang akan menjual",
+        "runYourRentalsWithoutTheChasing": "Kelola sewaan tanpa repot menagih",
+        "knowIfADealIsWorthIt": "Tahu apakah sebuah deal layak",
+        "findYourNextClients": "Temukan klien berikutnya",
+        "getFoundOnGoogle": "Mudah ditemukan di Google",
+        "deliverClientProjectsOnTime": "Serahkan proyek klien tepat waktu",
+        "bookMoreDemos": "Dapatkan lebih banyak demo",
+        "saveAccountsBeforeTheyChurn": "Selamatkan akun sebelum pergi",
+        "makeTheNextLaunchLand": "Sukseskan peluncuran berikutnya",
+        "bookMoreMeetings": "Dapatkan lebih banyak rapat",
+        "seeThePipelineBeforeYourMondayCall": "Lihat pipeline sebelum rapat Senin",
+        "walkIntoEveryMeetingPrepared": "Datang ke setiap rapat dengan siap",
+        "knowWhatYourStoreDidThisWeek": "Tahu kinerja toko minggu ini",
+        "winBackTheAbandonedCarts": "Rebut keranjang terlantar",
+        "getTheOrdersOutTheDoor": "Kirim pesanan tepat waktu",
+        "postEverywhereWithoutDoingItTwice": "Posting di mana saja tanpa kerja dua kali",
+        "neverRunOutOfContentIdeas": "Tidak pernah kehabisan ide konten",
+        "turnOneIdeaIntoAFinishedArticle": "Ubah satu ide jadi artikel jadi",
+        "reviewContractsBeforeYouSign": "Tinjau kontrak sebelum tanda tangan",
+        "stayAuditReady": "Selalu siap diaudit",
+        "buildACaseFileFromAClientMatter": "Susun berkas perkara dari kasus klien",
+        "findAndScreenYourNextHires": "Temukan dan saring karyawan baru",
+        "onboardEveryNewHireProperly": "Sambut karyawan baru dengan baik",
+        "runPayrollWithoutTheErrors": "Gaji tanpa kesalahan",
+        "keepMyCourseworkOnTrack": "Jaga tugas kuliah tetap terkendali"
+    },
+    "team": {
+        "title": "Undang tim Anda",
+        "description": "Coworker Anda bekerja untuk seluruh tim.",
+        "label": "Email rekan tim",
+        "placeholder": "nama@perusahaan.com",
+        "invite": "Undang",
+        "invited": "Diundang",
+        "link": "Link undangan",
+        "copy": "Salin",
+        "copied": "Disalin",
+        "skip": "Lewati dulu",
+        "panel": {
+            "title": "Satu tim, untuk semua orang.",
+            "line": "Semua yang diundang bekerja dengan coworker yang sama, melihat hasilnya, dan bisa memberi tugas. Undang seluruh tim gratis.",
+            "shared": "Setiap coworker bekerja untuk semua orang",
+            "more": "{count, plural, other {+# lagi}}"
+        }
+    },
+    "view": {
+        "title": "Bagaimana Anda ingin melihat tim?",
+        "description": "Pilih satu, bisa diganti kapan saja.",
+        "popular": "Terpopuler",
+        "options": {
+            "simple": {
+                "line": "Coworker dalam daftar, chat di sampingnya."
+            },
+            "board": {
+                "line": "Tim di papan 3D, satu Box per tim atau klien."
+            }
+        },
+        "perks": {
+            "messaging": "Terasa seperti aplikasi pesan",
+            "smallScreen": "Nyaman di layar kecil",
+            "glance": "Lihat semua sekilas",
+            "live": "Pantau kerja langsung"
+        },
+        "continue": {
+            "simple": "Lanjutkan dengan Klasik",
+            "board": "Lanjutkan dengan Papan"
+        },
+        "hint": "Ganti kapan saja dari menu workspace.",
+        "panel": {
+            "simple": {
+                "title": "Bicara dengan tim.",
+                "line": "Coworker dalam daftar, chat di sampingnya, seperti aplikasi pesan yang sudah Anda pakai."
+            },
+            "board": {
+                "title": "Lihat mereka bekerja.",
+                "line": "Coworker tinggal di Boxes, satu per tim atau klien, dan rekan tim bekerja di sampingnya. Mereka menyala saat bekerja dan angkat tangan saat butuh Anda."
+            },
+            "app": {
+                "growth": "Pertumbuhan",
+                "backOffice": "Back office",
+                "triage": "Sortir inbox",
+                "report": "Laporan mingguan",
+                "now": "baru saja",
+                "lines": {
+                    "nova": "Anda: Kirim yang dua itu.",
+                    "atlas": "14 prospek terkualifikasi pagi ini",
+                    "iris": "Draf siap untuk Kamis",
+                    "pico": "Menagih faktur #2214"
+                },
+                "messages": {
+                    "first": "Saya sudah membaca 34 email yang masuk semalam. Sembilan menjawab thread harga, jadi saya buat draf balasan di folder draf Anda.",
+                    "second": "Kirim dua yang dari Acme, tahan sisanya.",
+                    "third": "Terkirim. Tujuh lainnya menunggu Anda di Gmail, dan saya cek lagi pukul 9.",
+                    "fourth": "Bisa juga tagih dua penawaran minggu lalu?",
+                    "fifth": "Sudah, satu balasan sudah masuk. Saya taruh di atas inbox, dan yang lain saya tindak lanjuti Kamis jika masih diam."
+                },
+                "foreman": "Mengelola workspace bersama Anda",
+                "workspace": "Acme"
+            }
+        }
+    },
+    "trial": {
+        "proof": {
+            "title": "Gabung dengan {count} tim yang merekrut coworker",
+            "line": "Mereka mulai dengan cara yang sama: uji coba beberapa hari, lalu coworker terus bekerja."
+        }
+    },
+    "engine": {
+        "title": "Menyiapkan workspace Anda",
+        "milestones": {
+            "trial": "Mengonfirmasi uji coba…",
+            "machine": "Menyiapkan mesin Anda…",
+            "engine": "Membangunkan Chief of Staff…"
+        },
+        "ready": "Ayo bangun tim Anda bersama.",
+        "greeting": "Hai, saya Chief of Staff Anda",
+        "greetingNamed": "Hai {name}, saya Chief of Staff Anda",
+        "failed": "Mesin Anda lebih lama dari biasanya.",
+        "retry": "Coba lagi",
+        "enterAnyway": "Tetap masuk",
+        "enter": "Ayo mulai",
+        "wait": "Sebentar"
+    },
+    "showcase": {
+        "connect": {
+            "tab": "Paket AI Anda",
+            "title": "Hubungkan langganan AI Anda.",
+            "line": "Coworker berjalan dengan paket Claude, ChatGPT, SuperGrok, Google AI, atau OpenCode yang sudah Anda bayar. Lebih suka bayar per token? Bawa kunci Anthropic, OpenAI, Google, atau OpenRouter, atau model yang Anda host sendiri."
+        },
+        "create": {
+            "tab": "Coworker",
+            "title": "Buat coworker.",
+            "line": "Hubungkan ke aplikasi apa pun yang Anda pakai: Gmail, Slack, Notion, HubSpot, dan 200 lagi di katalog, serta alat lain dengan API atau server MCP, bahkan yang tidak terdaftar.",
+            "job": "Balas email pelanggan saya di Gmail {when} dan kirim rangkuman di Slack",
+            "when": "setiap hari kerja pukul 8",
+            "schedule": "Setiap hari kerja pukul 08.00"
+        },
+        "task": {
+            "tab": "Tugas apa saja",
+            "title": "Beri mereka tugas apa saja.",
+            "line": "Ucapkan dalam satu kalimat. Sekali, atau tiap Senin pukul 9.",
+            "conversation": "CFO Dubai",
+            "placeholder": "Tanya {name} apa saja…",
+            "ask": "Cari 30 CFO di perusahaan logistik di Dubai dan tambahkan ke HubSpot.",
+            "answer": "30 CFO ditemukan dan ditambahkan ke HubSpot. Saya buat draf email perkenalan untuk tiap orang di Gmail.",
+            "added": "Di HubSpot",
+            "columns": {
+                "name": "Nama",
+                "company": "Perusahaan",
+                "title": "Jabatan",
+                "status": "Status"
+            }
+        },
+        "done": {
+            "tab": "Selesai",
+            "title": "Tuntaskan pekerjaan.",
+            "line": "Mereka bekerja malam, akhir pekan, dan saat laptop Anda ditutup.",
+            "routine": "Inbox pagi",
+            "instructions": "Baca email yang belum dibaca, buat draf balasan, tandai yang butuh saya, dan kirim rangkuman di Slack.",
+            "answer": "Selesai sebelum Anda bangun: 34 email dibaca, 9 balasan dibuat drafnya, 1 untuk Anda. Rangkumannya ada di Slack.",
+            "draftReady": "Draf siap",
+            "needsYou": "Perlu Anda",
+            "columns": {
+                "from": "Dari",
+                "subject": "Subjek",
+                "status": "Status"
+            },
+            "subjects": {
+                "invoice": "Faktur #2214",
+                "renewal": "Harga perpanjangan",
+                "delivery": "Pengiriman ke Lyon",
+                "call": "Panggilan onboarding"
+            }
+        }
+    },
+    "trust": {
+        "users": "<b>{count}+ pengguna</b> memercayakan bisnisnya pada {brand}"
+    },
+    "tools": {
+        "title": "Alat apa yang Anda pakai?",
+        "optional": "Opsional, hapus centang yang tidak dipakai"
+    }
+}

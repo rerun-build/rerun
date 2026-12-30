@@ -1,0 +1,175 @@
+{
+    "paywall": {
+        "title": "Upgrade ke {brand} Pro",
+        "trialEnded": {
+            "title": "Uji coba Anda berakhir",
+            "subtitle": "Coworker Anda dijeda."
+        },
+        "close": "Tutup",
+        "perks": {
+            "subscriptions": "Hubungkan <b>langganan AI</b> pilihan Anda",
+            "coworkers": "<b>Coworker tanpa batas</b> yang bekerja",
+            "team": "Undang <b>seluruh tim Anda</b>",
+            "runs": "<b>Eksekusi tanpa batas</b>, 24/7",
+            "models": "Termasuk <b>model pintar</b>",
+            "apps": "Hubungkan <b>{count}+ aplikasi</b>",
+            "logos": "Claude, ChatGPT, dan Grok",
+            "modelsInfo": "Lihat model yang kompatibel"
+        },
+        "plan": {
+            "monthly": "Bulanan",
+            "yearly": "Tahunan",
+            "popular": "Populer",
+            "save": "−{percent}%",
+            "trial": "{days, plural, other {# hari gratis}}",
+            "perMonthHint": "{price}/bln",
+            "priceMonthly": "{price}/bln",
+            "priceYearly": "{price}/thn",
+            "perMonth": "/bln",
+            "perYear": "/thn"
+        },
+        "renew": {
+            "afterTrial": "{days, plural, other {# hari gratis}}, lalu {price}/bulan. Batalkan kapan saja.",
+            "monthly": "Bulanan. Batalkan kapan saja.",
+            "yearly": "Tahunan. Batalkan kapan saja."
+        },
+        "cta": {
+            "startTrial": "Mulai uji coba",
+            "subscribe": "Berlangganan"
+        },
+        "links": {
+            "terms": "Ketentuan",
+            "privacy": "Privasi",
+            "restore": "Pulihkan"
+        },
+        "web": "Langganan di web",
+        "failed": "Pembelian tidak berhasil. Anda tidak ditagih.",
+        "unapplied": "Sudah dibayar, belum diterapkan. Coba Pulihkan sebentar lagi.",
+        "nothingToRestore": {
+            "title": "Tidak ada yang dipulihkan",
+            "message": "Tidak ada langganan {brand} Pro yang terhubung ke akun ini."
+        },
+        "pro": {
+            "title": "Anda memakai {brand} Pro",
+            "manage": "Kelola langganan",
+            "web": "Berlangganan lewat web: kelola dari akun {brand} Anda.",
+            "otherStore": "{store, select, apple {Berlangganan lewat App Store} other {Berlangganan lewat Google Play}}: kelola di sana."
+        }
+    },
+    "welcome": {
+        "badge": "{brand} Pro",
+        "title": "Selamat datang di {brand} Pro",
+        "body": "Coworker Anda siap bekerja.",
+        "cta": "Lanjutkan"
+    },
+    "noPlan": {
+        "title": "Coworker Anda menunggu",
+        "body": "{days, plural, other {# hari gratis}}, lalu {price}/bulan.",
+        "cta": "Mulai uji coba",
+        "bodyNoTrial": "{price}/bulan. Batalkan kapan saja.",
+        "upgrade": "Upgrade"
+    },
+    "subscription": {
+        "title": "Langganan",
+        "plan": "Paket",
+        "pro": "{brand} Pro",
+        "monthly": "Bulanan",
+        "yearly": "Tahunan",
+        "renews": "Diperpanjang {date}",
+        "ends": "Berakhir {date}",
+        "trialEnds": "Uji coba berakhir {date}",
+        "trial": "Uji coba",
+        "source": {
+            "apple": "App Store",
+            "google": "Google Play",
+            "web": "Web"
+        },
+        "manage": {
+            "apple": "Kelola di App Store",
+            "google": "Kelola di Google Play"
+        },
+        "restore": "Pulihkan pembelian",
+        "web": "Kelola di web",
+        "credit": "Kredit",
+        "balance": "{amount} kredit",
+        "addCredit": "Tambah kredit",
+        "options": "Opsi",
+        "off": "Nonaktif",
+        "addon": {
+            "machine": "Mesin",
+            "storage": "Penyimpanan",
+            "linkedin": "LinkedIn Pro",
+            "whatsapp": "WhatsApp Pro"
+        },
+        "storageValue": "+{gb} GB",
+        "accounts": "{count, plural, other {# akun}}",
+        "size": {
+            "small": "Kecil",
+            "medium": "Sedang",
+            "large": "Besar"
+        },
+        "upgrade": "Upgrade ke Pro"
+    },
+    "sheet": {
+        "credit": {
+            "title": "Tambah kredit",
+            "reason": "Kredit habis",
+            "pack": "{count} kredit"
+        },
+        "machine": {
+            "title": "Mesin lebih besar",
+            "reason": "Mesin Anda penuh",
+            "specs": "{cpu} vCPU · {ram} GB"
+        },
+        "storage": {
+            "title": "Tambah penyimpanan",
+            "reason": "Penyimpanan hampir penuh",
+            "level": "+{gb} GB"
+        },
+        "slot": {
+            "title": "{app}",
+            "reason": "Akun gratis Anda sudah terpakai"
+        },
+        "current": "Saat ini",
+        "perMonth": "{price}/bln",
+        "buy": "Beli · {price}",
+        "subscribe": "Langganan · {price}/bln",
+        "choose": "Beli",
+        "web": "Beli di web",
+        "notSold": "Tambahkan di {host}",
+        "held": {
+            "storage": "+{gb} GB di web",
+            "slot": "{count, plural, other {+# akun}} di web",
+            "machine": "{size} di web"
+        }
+    },
+    "trialNotice": {
+        "line": "Uji coba gratis · {days, plural, other {sisa # hari}}",
+        "cta": "Upgrade ke Pro"
+    },
+    "models": {
+        "title": "Hubungkan AI pilihan Anda",
+        "subtitle": "Coworker Anda memakai langganan atau kunci API Anda. Model {brand} tetap termasuk.",
+        "subscriptions": "Langganan Anda",
+        "apiKeys": "Kunci API Anda",
+        "included": "Termasuk dalam Pro",
+        "line": "{models} dan {count, plural, other {# lainnya}}",
+        "openrouter": "dan ratusan lainnya",
+        "custom": {
+            "name": "Server Anda",
+            "line": "Server kompatibel OpenAI"
+        },
+        "ok": "Mengerti"
+    },
+    "paused": {
+        "body": "Paket Anda tidak punya slot coworker yang kosong.",
+        "cta": "Upgrade ke Pro"
+    },
+    "spend": {
+        "creditsShort": "Hanya tersisa {amount} {count, plural, other {kredit}}."
+    },
+    "unpriced": {
+        "title": "Tidak dapat memuat harga",
+        "retry": "Coba lagi"
+    }
+}

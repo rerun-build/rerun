@@ -1,0 +1,547 @@
+{
+    "common": {
+        "footer": {
+            "tagline": "Jalankan pekerjaan Anda dengan coworker. Bangun mereka, lihat mereka bekerja, dan pantau semuanya.",
+            "copyright": "© 2026 {brand}",
+            "unsubscribe": "Berhenti berlangganan"
+        },
+        "openConversation": "Buka percakapan",
+        "openRerun": "Buka {brand}",
+        "useThisCoworker": "Gunakan coworker ini",
+        "yourWorkspace": "workspace Anda",
+        "dateAtTime": "{date}, {time} UTC",
+        "meta": {
+            "accessEnds": "Akses berakhir",
+            "amount": "Jumlah",
+            "archivedOn": "Diarsipkan pada",
+            "backOn": "Kembali pada",
+            "coworker": "Coworker",
+            "coworkers": "Coworker",
+            "coworkersSaved": "Coworker tersimpan",
+            "created": "Dibuat",
+            "deletedOn": "Dihapus pada",
+            "included": "Termasuk",
+            "lastOpened": "Terakhir dibuka",
+            "pausedSince": "Dijeda sejak",
+            "renewsOn": "Diperpanjang pada",
+            "runs": "Eksekusi",
+            "runsLast90Days": "Eksekusi, 90 hari terakhir",
+            "savedUntil": "Disimpan hingga",
+            "then": "Lalu",
+            "trialEnded": "Uji coba berakhir",
+            "trialEnds": "Uji coba berakhir",
+            "workspace": "Workspace",
+            "workspacePaused": "Workspace dijeda"
+        }
+    },
+    "subjects": {
+        "signInCode": "Kode {brand} Anda: {code}",
+        "publishedAccessCode": "Kode Anda untuk membuka {pageTitle}: {code}",
+        "lifetimeCode": "Kode Rerun seumur hidup Anda: {code}",
+        "partnerOffer": "Penawaran {partner} Anda di {brand} sudah dibayar",
+        "workspaceInvite": "Anda diundang ke {workspaceName} di {brand}",
+        "appNotice": "{appName}: perlu tindakan",
+        "budgetExhausted": "Kredit {brand} untuk {workspace} habis",
+        "onboardingResume": "Selesaikan penyiapan {brand} Anda, kami sudah menunggu",
+        "agentRecommendations": "{count, plural, other {# coworker {brand} yang cocok untuk {company}}}",
+        "agentIdle": "{agentName} sudah siap, tetapi belum pernah berjalan",
+        "teamInvite": "Undang rekan Anda ke {workspaceName} secara gratis ({brand})",
+        "automateAgent": "Biarkan coworker Anda bekerja otomatis, tanpa Anda",
+        "trialStarted": "Uji coba {brand} {trialDays} hari Anda aktif",
+        "trialEnding": "{daysLeft, plural, =1 {Uji coba {brand} Anda berakhir besok} other {Uji coba {brand} Anda berakhir dalam # hari}}",
+        "trialFinalNoticeNoCard": "Uji coba {brand} Anda berakhir dalam 2 jam, tambahkan kartu agar coworker tetap berjalan",
+        "trialEndedPaymentFailed": "Pembayaran pertama {brand} gagal, workspace Anda dijeda dalam 24 jam",
+        "trialEndedNoCard": "Uji coba {brand} Anda berakhir, workspace Anda dijeda dalam 2 jam",
+        "paymentFailed": "Pembayaran ditolak: workspace Anda dijeda dalam {days, plural, =1 {sehari} other {# hari}}",
+        "subscriptionEnding": "{daysLeft, plural, =1 {Langganan {brand} Anda berakhir besok} other {Langganan {brand} Anda berakhir dalam # hari}}",
+        "archiveExpiring": "Workspace {brand} Anda yang dijeda dihapus pada {date}",
+        "renewalReminder": "{daysLeft, plural, =1 {Paket {brand} Anda diperpanjang besok} other {Paket {brand} Anda diperpanjang dalam # hari}}",
+        "organizationCreditOut": "Kredit {workspaceName} habis",
+        "expertHireRequest": "{visitor} ingin bekerja sama dengan {expert}",
+        "organizationBillingWelcome": "{organization} sudah siap di {brand}",
+        "organizationBillingTrialStarted": "Uji coba gratis {organization} Anda sudah dimulai",
+        "organizationBillingTrialEnding": "Uji coba gratis {organization} Anda berakhir besok",
+        "organizationBillingPaymentFailed": "Pembayaran {organization} ditolak",
+        "organizationBillingSuspended": "{organization} ditangguhkan",
+        "organizationBillingDeletion": "{organization} dan workspace-nya dihapus pada {date}",
+        "organizationBillingAppsPack": "Aplikasi {organization} Anda sedang disiapkan",
+        "machineDisk": "Disk {workspace} sudah terisi {percent}",
+        "runAlert": "Peringatan: {sentence}",
+        "workspacePaused": "Workspace {brand} Anda dijeda, semua disimpan hingga {keptUntil}",
+        "connectAi": "Hubungkan AI Anda ke {brand} (Claude, ChatGPT...)",
+        "connectTool": "Hubungkan {tool} ke {brand} agar coworker bisa bekerja di dalamnya",
+        "moreTime": "Perlu waktu lagi? Ambil {count} hari tambahan",
+        "cardAbandonedReminder": "Belum selesai? Ada hadiah untuk Anda",
+        "cardAbandonedCardless": "Uji coba gratis {brand} {days} hari Anda, tanpa kartu",
+        "organizationCheckoutReminder": "{organization} tinggal selangkah lagi",
+        "organizationCheckoutLastCall": "Uji coba gratis {organization} {days} hari Anda masih menunggu",
+        "pauseResuming": "{daysLeft, plural, =1 {Workspace {brand} Anda kembali besok} other {Workspace {brand} Anda kembali pada {date}}}",
+        "switchToYearly": "Hemat {percent}% untuk {brand} dengan paket tahunan",
+        "referralInvite": "Beri teman satu bulan {brand}, dapatkan juga satu",
+        "usageReview": "{months} bulan bersama {brand}: hasil kerja coworker Anda",
+        "usageDrop": "Apa yang dikerjakan coworker {brand} Anda bulan ini",
+        "agencyWhiteLabelIntro": "Kenali {brand} White Label: jual agen AI ke klien Anda",
+        "agencyWhiteLabelCancelled": "Sebelum pergi: apakah {brand} White Label cocok untuk Anda?",
+        "trustpilotInvite": "Masukan Anda tentang {brand} sangat membantu kami",
+        "connectToolAny": "Hubungkan LinkedIn dan WhatsApp ke {brand} agar coworker bisa bekerja di dalamnya",
+        "moreTimeLight": "Perlu waktu lagi? Ambil {count} hari uji coba tambahan"
+    },
+    "reasons": {
+        "mine": "Anda yang memulai eksekusi ini.",
+        "participant": "Anda ada di percakapan ini.",
+        "followed": "Anda mengikuti tugas terjadwal {agentName}.",
+        "allActivity": "Anda menerima semua aktivitas {agentName}.",
+        "everything": "Anda menerima semua eksekusi di workspace.",
+        "workspace": "Ini tentang workspace Anda.",
+        "mentioned": "Rekan tim menyebut Anda di sebuah percakapan."
+    },
+    "signInCode": {
+        "preview": "Kode {brand} Anda adalah {code}",
+        "headingSignIn": "Masuk ke {brand}",
+        "headingConfirm": "Konfirmasi email baru Anda",
+        "bodySignIn": "Masukkan kode ini di tab tempat Anda memintanya, atau pakai tombol di bawah untuk langsung masuk.",
+        "bodyConfirm": "Masukkan kode ini di pengaturan akun {brand} Anda untuk menjadikan ini email akun Anda.",
+        "button": "Masuk ke {brand}",
+        "footnoteSignIn": "Kode dan tombol ini kedaluwarsa dalam {minutes, plural, other {# menit}} dan hanya bisa dipakai sekali. Jika bukan Anda yang memintanya, abaikan saja email ini.",
+        "footnoteConfirm": "Kode ini kedaluwarsa dalam {minutes, plural, other {# menit}} dan hanya bisa dipakai sekali. Jika bukan Anda yang memintanya, abaikan saja email ini."
+    },
+    "publishedAccessCode": {
+        "preview": "Kode Anda untuk membuka {pageTitle}: {code}",
+        "heading": "Buka {pageTitle}",
+        "body": "{workspaceName} membagikan halaman ini kepada Anda. Masukkan kode ini di halaman untuk membukanya.",
+        "footnote": "Kode ini kedaluwarsa dalam {minutes, plural, other {# menit}} dan hanya bisa dipakai sekali. Jika bukan Anda yang memintanya, abaikan saja email ini.",
+        "untitledPage": "sebuah halaman"
+    },
+    "lifetimeCode": {
+        "preview": "Kode Rerun seumur hidup Anda adalah {code}",
+        "heading": "Akses seumur hidup Anda sudah siap",
+        "body": "Terima kasih atas pembelian Anda. Ini kode Anda: tukarkan di workspace Rerun untuk beralih ke paket seumur hidup.",
+        "button": "Tukarkan kode saya",
+        "footnote": "Kode berlaku sekali, di satu workspace. Simpan email ini sebagai bukti pembelian. Ada pertanyaan? Balas email ini."
+    },
+    "partnerOffer": {
+        "preview": "Penawaran {partner} Anda sudah dibayar, aktifkan di workspace Anda",
+        "heading": "Penawaran Anda sudah dibayar",
+        "body": "Terima kasih atas pembelian Anda. {months, plural, =1 {Bulan} other {# bulan}} pertama {brand} sudah ditanggung. Masuk atau buat akun untuk memulai paket Anda.",
+        "button": "Aktifkan penawaran saya",
+        "footnote": "Penawaran berlaku sekali, di satu workspace. Setelah itu, paket diperpanjang tiap bulan dengan harga normal sampai Anda membatalkan. Ada pertanyaan? Balas email ini."
+    },
+    "workspaceInvite": {
+        "preview": "Anda diundang ke {workspaceName} di {brand}",
+        "heading": "Anda diundang",
+        "bodyWithInviter": "<strong>{inviter}</strong> mengundang Anda bergabung ke <strong>{workspaceName}</strong> di {brand}.",
+        "bodyAnonymous": "Anda diundang bergabung ke <strong>{workspaceName}</strong> di {brand}.",
+        "pitch": "{brand} menjalankan bisnis Anda dengan coworker AI otonom. Terima undangan untuk mulai berkolaborasi di workspace ini.",
+        "button": "Gabung ke {workspaceName}",
+        "footnote": "Undangan ini kedaluwarsa dalam 7 hari. Jika Anda tidak mengharapkannya, abaikan saja email ini."
+    },
+    "teamInvite": {
+        "preview": "Ajak tim Anda ke {workspaceName}",
+        "heading": "Ajak tim Anda ke {workspaceName}",
+        "button": "Undang tim Anda",
+        "footnote": "Anda yang menentukan siapa bergabung. Tidak ada yang dibagikan sebelum Anda mengirim undangan.",
+        "fallbackAgent": "Coworker Anda",
+        "alone": "Anda masih satu-satunya orang di workspace ini, dan <strong>{agentName}</strong> hanya bekerja untuk Anda.",
+        "free": "Anggota yang diundang gratis: mereka bicara dengan coworker yang sama, memberi tugas, dan menyetujui apa yang akan dilakukan coworker.",
+        "dayOnUs": "Mengundang rekan tim menambah satu hari gratis ke uji coba Anda."
+    },
+    "budgetExhausted": {
+        "heading": "Kredit {brand} Anda habis",
+        "body": "Eksekusi terjadwal dan terpicu pada model {brand} dijeda hingga {date}, atau sampai Anda menambah kredit. Coworker yang memakai kunci API sendiri tetap berjalan.",
+        "bodyNoReset": "Eksekusi terjadwal dan terpicu pada model {brand} dijeda sampai Anda menambah kredit. Coworker yang memakai kunci API sendiri tetap berjalan.",
+        "button": "Tambah kredit"
+    },
+    "agentNotification": {
+        "question": {
+            "heading": "{agentName} punya pertanyaan",
+            "button": "Jawab"
+        },
+        "approval": {
+            "heading": "{agentName} perlu persetujuan Anda",
+            "button": "Setujui atau tolak"
+        },
+        "connector": {
+            "heading": "{agentName} memerlukan {app}",
+            "headingUnnamed": "{agentName} memerlukan aplikasi",
+            "button": "Hubungkan {app}"
+        }
+    },
+    "accountSignedOut": {
+        "more": "{count, plural, other {# lainnya}}",
+        "subscription": {
+            "subject": "{account} telah keluar: {count, plural, other {# coworker berhenti}}",
+            "heading": "{account} telah keluar",
+            "body": "{count, plural, other {{coworkers} di {workspace} berjalan lagi begitu Anda masuk.}}",
+            "bodyUnnamed": "Coworker di {workspace} yang berjalan dengan {account} mulai lagi begitu Anda masuk.",
+            "bodyBackedUp": "Model cadangan Anda menopang coworker di {workspace} sampai Anda masuk.",
+            "button": "Masuk ke {account}"
+        },
+        "key": {
+            "subject": "{account} menolak kunci Anda: {count, plural, other {# coworker berhenti}}",
+            "heading": "{account} menolak kunci Anda",
+            "body": "{count, plural, other {{coworkers} di {workspace} berjalan lagi begitu Anda memperbaruinya.}}",
+            "bodyUnnamed": "Coworker di {workspace} yang berjalan dengan {account} mulai lagi begitu Anda memperbaruinya.",
+            "bodyBackedUp": "Model cadangan Anda menopang coworker di {workspace} sampai Anda memperbaruinya.",
+            "button": "Perbarui kunci"
+        },
+        "app": {
+            "subject": "{account} berhenti berfungsi: {count, plural, other {# coworker tidak bisa memakainya}}",
+            "heading": "{account} berhenti berfungsi",
+            "body": "{count, plural, other {{coworkers} di {workspace} tidak bisa memakainya sampai Anda menghubungkannya ulang di Vault.}}",
+            "bodyUnnamed": "Coworker di {workspace} yang memakai {account} tidak bisa memakainya sampai Anda menghubungkannya ulang di Vault.",
+            "button": "Buka Vault"
+        }
+    },
+    "agentIdle": {
+        "preview": "{agentName} sudah siap, tetapi belum pernah berjalan",
+        "heading": "{agentName} belum pernah berjalan",
+        "body": "Anda membuat <strong>{agentName}</strong> dan ia belum pernah dijalankan. Beri satu tugas kecil dulu: hasil yang bisa dibaca dalam semenit akan menunjukkan apakah penyiapannya sudah benar sebelum Anda menjadwalkannya.",
+        "button": "Buka {agentName}",
+        "footnote": "Membuka halaman ini tidak memulai eksekusi.",
+        "createdHoursAgo": "{count, plural, other {# jam lalu}}",
+        "createdYesterday": "kemarin",
+        "createdDaysAgo": "{count, plural, other {# hari lalu}}"
+    },
+    "agentRecommendations": {
+        "preview": "{count, plural, other {# coworker {brand} yang cocok untuk {company}}}",
+        "yourCompany": "perusahaan Anda",
+        "heading": "Mulai dari mana di {company}",
+        "bodyWithSite": "Anda membagikan <strong>{domain}</strong> saat penyiapan. Dari pekerjaan rutin yang dijelaskan di sana dan alat yang Anda pakai, ini penyiapan paling jelas untuk memulai.",
+        "bodyWithoutSite": "Dari alat yang Anda pakai, ini penyiapan paling jelas untuk memulai.",
+        "button": "Jelajahi pustaka",
+        "footnote": "Tidak ada yang berjalan sebelum Anda memilih."
+    },
+    "automateAgent": {
+        "preview": "{agentName} bisa bekerja sendiri, setiap hari",
+        "heading": "Biarkan {agentName} bekerja tanpa Anda",
+        "body": "Saat ini <strong>{agentName}</strong> hanya bekerja saat diminta. Beri tugas yang berjalan sendiri setiap hari, bahkan saat Anda tidak ada.",
+        "examples": "Ringkasan tiap pagi, laporan mingguan, tindak lanjut prospek yang diam: cukup atur sekali.",
+        "button": "Beri tugas harian",
+        "footnote": "Anda meninjau jadwal sebelum disimpan, dan bisa menjedanya kapan saja."
+    },
+    "onboardingResume": {
+        "preview": "Penyiapan {brand} Anda belum selesai",
+        "headingNamed": "{firstName}, penyiapan Anda belum selesai",
+        "heading": "Penyiapan Anda belum selesai",
+        "leftEarly": "Workspace Anda sudah dibuat, tetapi Anda keluar sebelum penyiapan selesai. Semua jawaban tersimpan: lanjutkan dari tempat terakhir.",
+        "whyItMatters": "Setelah selesai, Chief of Staff Anda membangun coworker pertama bersama Anda, untuk pekerjaan yang ingin Anda lepas.",
+        "button": "Selesaikan penyiapan",
+        "stoppedAt": "Anda berhenti di <strong>{step}</strong>. Semua jawaban tersimpan: lanjutkan dari situ.",
+        "steps": {
+            "industry": "menjelaskan usaha Anda",
+            "team": "mengundang tim Anda",
+            "view": "memilih tampilan workspace Anda",
+            "engine": "memulai workspace Anda"
+        },
+        "video": "Baru di {brand}? <video>Lihat cara membangun coworker pertama dalam 5 menit</video>."
+    },
+    "archiveExpiring": {
+        "preview": "Workspace {brand} Anda yang dijeda dihapus pada {date}",
+        "heading": "Workspace Anda yang dijeda dihapus pada {date}",
+        "statusNamed": "<strong>{workspaceName}</strong> dijeda sejak <strong>{pausedOn}</strong>. Coworker dan semua yang mereka ketahui masih tersimpan, dan ini minggu terakhirnya.",
+        "statusUnnamed": "Workspace Anda dijeda sejak <strong>{pausedOn}</strong>. Coworker dan semua yang mereka ketahui masih tersimpan, dan ini minggu terakhirnya.",
+        "deletion": "Pada <strong>{date}</strong>, salinan yang tersimpan dihapus permanen dan tidak bisa dipulihkan. Berlangganan sebelumnya dan workspace Anda kembali persis seperti saat ditinggalkan.",
+        "button": "Pulihkan workspace saya",
+        "footnote": "Ini email terakhir tentang workspace ini."
+    },
+    "paymentFailed": {
+        "heading": "Pembayaran Anda ditolak",
+        "renewal": {
+            "bodyWithAmount": "Perpanjangan {workspace}, {amount}, tidak berhasil. Coworker Anda berhenti pada {pausedAt}. Tidak ada yang dihapus. Bayar dengan kartu lain dan mereka tetap berjalan.",
+            "body": "Perpanjangan {workspace} tidak berhasil. Coworker Anda berhenti pada {pausedAt}. Tidak ada yang dihapus. Bayar dengan kartu lain dan mereka tetap berjalan."
+        },
+        "first": {
+            "bodyWithAmount": "Pembayaran pertama {workspace}, {amount}, tidak berhasil. Coworker Anda berhenti pada {pausedAt}. Tidak ada yang dihapus. Bayar dengan kartu lain dan mereka tetap berjalan.",
+            "body": "Pembayaran pertama {workspace} tidak berhasil. Coworker Anda berhenti pada {pausedAt}. Tidak ada yang dihapus. Bayar dengan kartu lain dan mereka tetap berjalan."
+        },
+        "button": "Bayar dengan kartu lain"
+    },
+    "renewalReminder": {
+        "preview": "Paket {brand} Anda diperpanjang pada {date}",
+        "heading": "Paket Anda diperpanjang dalam {daysLeft, plural, =1 {sehari} other {# hari}}",
+        "body": "Anda meminta diingatkan sebelum paket <strong>{workspace}</strong> diperpanjang. Perpanjangan pada <strong>{date}</strong>, dan kartu yang tersimpan ditagih saat itu. Sampai tanggal itu coworker Anda tetap berjalan.",
+        "button": "Tinjau paket saya",
+        "footnote": "Ingin membatalkan? Lakukan sebelum {date} dari Penagihan, di menu workspace, dan kartu Anda tidak ditagih lagi."
+    },
+    "subscriptionEnding": {
+        "preview": "Langganan {brand} Anda berakhir pada {date}",
+        "heading": "{daysLeft, plural, =1 {Langganan Anda berakhir besok} other {Langganan Anda berakhir dalam # hari}}",
+        "cancelled": "Langganan <strong>{workspace}</strong> dibatalkan dan berakhir pada <strong>{date}</strong>. Pada tanggal itu coworker berhenti dan workspace Anda dijeda.",
+        "nothingDeleted": "Tidak ada yang dihapus. Coworker, memori, file, dan riwayatnya disimpan hingga <strong>{keptUntil}</strong>, dan berlangganan lagi mengembalikan semuanya persis seperti semula.",
+        "button": "Pertahankan langganan saya",
+        "footnote": "Berubah pikiran? Mengaktifkan lagi sebelum {date} membuat semuanya tetap berjalan, tanpa perlu memulihkan apa pun."
+    },
+    "trialEnded": {
+        "preview": "{reason, select, payment_failed {Pembayaran pertama {brand} gagal, workspace Anda dijeda pada {pausedAt}} other {Uji coba {brand} Anda berakhir, workspace Anda dijeda pada {pausedAt}}}",
+        "heading": "{reason, select, payment_failed {Pembayaran pertama Anda gagal} other {Uji coba Anda sudah berakhir}}",
+        "ended": "{reason, select, payment_failed {Uji coba <strong>{workspace}</strong> berakhir pada <strong>{date}</strong>, dan tagihan pertama ke kartu Anda tidak berhasil. Mungkin bank Anda hanya meminta konfirmasi.} other {Uji coba <strong>{workspace}</strong> berakhir pada <strong>{date}</strong>, dan coworker Anda sudah berhenti.}}",
+        "paused": "{reason, select, payment_failed {Workspace Anda <strong>dijeda pada {pausedAt}</strong>. Tidak ada yang dihapus: coworker dan semua yang mereka ketahui disimpan hingga <strong>{keptUntil}</strong>. Bayar faktur sebelum dijeda agar tetap berjalan, atau berlangganan kapan saja sebelum itu dan semuanya kembali persis seperti semula.} other {Workspace Anda <strong>dijeda pada {pausedAt}</strong>. Tidak ada yang dihapus: coworker dan semua yang mereka ketahui disimpan hingga <strong>{keptUntil}</strong>. Berlangganan kapan saja sebelum itu dan semuanya kembali persis seperti semula.}}",
+        "button": "{reason, select, payment_failed {Bayar faktur} other {Aktifkan langganan saya}}",
+        "footnote": "Belum saatnya? Biarkan saja, tidak ada tagihan lagi. Workspace Anda tetap disimpan hingga {keptUntil}."
+    },
+    "trialEnding": {
+        "preview": "Uji coba {brand} Anda berakhir pada {date}",
+        "heading": "Uji coba Anda berakhir dalam {daysLeft, plural, =1 {sehari} other {# hari}}",
+        "endsOn": "Uji coba <strong>{workspace}</strong> berakhir pada <strong>{date}</strong>. Agar coworker tetap berjalan, aktifkan langganan di sini: hanya semenit, di halaman aman Stripe. Tanpa itu, workspace dijeda 2 jam setelah uji coba berakhir.",
+        "nothingDeleted": "Tidak ada yang dihapus: coworker dan semua yang mereka ketahui disimpan hingga {keptUntil}, dan berlangganan mengembalikan semuanya persis seperti semula.",
+        "button": "Aktifkan langganan saya",
+        "card": {
+            "heading": "Paket Anda mulai besok",
+            "chargeWithAmount": "Uji coba <strong>{workspace}</strong> berakhir pada <strong>{when}</strong>. Paket Anda mulai saat itu: <strong>{amount}</strong> ditagih ke kartu tersimpan, lalu tiap bulan.",
+            "charge": "Uji coba <strong>{workspace}</strong> berakhir pada <strong>{when}</strong>. Paket Anda mulai saat itu dan kartu tersimpan ditagih, lalu tiap bulan.",
+            "promise": "Seperti dijanjikan, ini pengingat sehari sebelumnya. Anda tidak perlu melakukan apa pun agar coworker tetap berjalan.",
+            "button": "Kelola langganan saya",
+            "footnote": "Tidak ingin melanjutkan? Batalkan sebelum {when} dari Penagihan, di menu workspace, dan tidak ada yang ditagih."
+        }
+    },
+    "trialFinalNotice": {
+        "previewNoCard": "Tambahkan kartu sebelum {date} agar coworker {brand} tetap berjalan",
+        "heading": "Uji coba Anda berakhir dalam 2 jam",
+        "noCard": "Uji coba <strong>{workspace}</strong> berakhir pada <strong>{date}</strong>, dan tidak ada kartu tersimpan.",
+        "noCardPause": "Tanpa paket, coworker berhenti di akhir uji coba dan workspace Anda <strong>dijeda pada {pausedAt}</strong>. Tidak ada yang dihapus: coworker dan semua yang mereka ketahui disimpan hingga {keptUntil}, dan berlangganan mengembalikan semuanya persis seperti semula.",
+        "buttonNoCard": "Mulai paket saya"
+    },
+    "trialStarted": {
+        "preview": "Uji coba {brand} {trialDays} hari Anda aktif",
+        "heading": "Uji coba Anda aktif",
+        "body": "<strong>{workspace}</strong> sedang dalam uji coba gratis {trialDays} hari. Coworker berjalan, jadwal aktif, dan hari ini tidak ada tagihan.",
+        "included": "{coworkers, plural, other {# coworker}} dan {credits, plural, other {# kredit}}",
+        "perMonth": "{price}/bulan",
+        "button": "Buka workspace",
+        "footnoteCard": "Paket Anda mulai otomatis pada {date}: {price} ditagih ke kartu yang Anda tambahkan, lalu tiap bulan. Kami mengirim email sehari sebelum tagihan pertama, dan Anda bisa membatalkan sekali klik dari Penagihan, di menu workspace.",
+        "footnoteNoCard": "Uji coba tidak perlu kartu. Untuk lanjut setelah {date}, tambahkan kartu dari Penagihan, di menu workspace, dan paket mulai dari {price}/bulan. Tanpa kartu, coworker berhenti dan tidak ada tagihan."
+    },
+    "organizationCreditOut": {
+        "preview": "Salah satu workspace Anda kehabisan kredit",
+        "heading": "Ada workspace kehabisan kredit",
+        "bodyNamed": "<strong>{workspaceName}</strong> sudah menghabiskan kredit yang Anda berikan. Eksekusi terjadwal dan terpicunya dijeda sampai Anda menambahnya.",
+        "bodyUnnamed": "Salah satu workspace Anda sudah menghabiskan kredit yang Anda berikan. Eksekusi terjadwal dan terpicunya dijeda sampai Anda menambahnya.",
+        "members": "Anggotanya melihat bahwa kredit habis, dan diminta menghubungi Anda.",
+        "button": "Tambah kredit"
+    },
+    "expertHireRequest": {
+        "heading": "{visitor} ingin bekerja sama dengan Anda",
+        "body": "Mereka mengirim ini dari profil <strong>{expert}</strong> di halaman Pakar {brand}.",
+        "email": "Email",
+        "website": "Situs web",
+        "reply": "Balas email ini: jawaban Anda langsung sampai ke mereka."
+    },
+    "organizationBilling": {
+        "welcome": {
+            "heading": "Selamat datang di {brand}, {organization}",
+            "body": "Organisasi Anda sudah dibuka, dengan tempat untuk {count, plural, other {# workspace klien}}. Tambahkan logo dan warna, hubungkan domain, undang tim, lalu buka klien pertama Anda.",
+            "button": "Buka konsol Anda"
+        },
+        "trialStarted": {
+            "heading": "Uji coba gratis Anda sudah dimulai, {organization}",
+            "body": "{organization} dibuka selama {days} hari dengan satu workspace klien, gratis. Pada {date} kartu Anda ditagih {amount} per bulan untuk {count, plural, other {# workspace klien}}, belum termasuk pajak, lalu tiap bulan sampai Anda membatalkan. Untuk berhenti sebelumnya, batalkan dari Penagihan di konsol: tidak ada tagihan.",
+            "button": "Buka konsol Anda"
+        },
+        "trialEnding": {
+            "heading": "Uji coba gratis Anda berakhir besok",
+            "body": "Pada {date} kartu Anda ditagih {amount} untuk {count, plural, other {# workspace klien}} milik {organization}, belum termasuk pajak, lalu tiap bulan sampai Anda membatalkan. Untuk berhenti, batalkan dari Penagihan di konsol sebelum itu.",
+            "button": "Kelola penagihan"
+        },
+        "paymentFailed": {
+            "heading": "Pembayaran Anda ditolak",
+            "bodyWithAmount": "Kami tidak dapat menagih {amount} untuk {organization}. Kami akan mencoba lagi dalam beberapa hari: bayar faktur atau ganti kartu agar workspace klien tetap berjalan.",
+            "body": "Kami tidak dapat menagih langganan {organization}. Kami akan mencoba lagi dalam beberapa hari: bayar faktur atau ganti kartu agar workspace klien tetap berjalan.",
+            "button": "Bayar faktur"
+        },
+        "suspended": {
+            "heading": "{organization} ditangguhkan",
+            "body": "Langganan Anda berakhir, sehingga workspace klien dihentikan dan mesinnya diarsipkan. Berlangganan lagi sebelum {date} untuk memulihkan semuanya. Setelah hari itu, organisasi, workspace, dan arsipnya dihapus.",
+            "button": "Berlangganan lagi"
+        },
+        "deletion": {
+            "heading": "{organization} dihapus pada {date}",
+            "body": "Langganan Anda berakhir dan workspace klien diarsipkan. Pada {date}, organisasi, workspace, dan arsipnya dihapus permanen. Berlangganan lagi sebelum itu untuk mempertahankannya.",
+            "button": "Berlangganan lagi"
+        },
+        "appsPack": {
+            "heading": "Aplikasi Anda sedang disiapkan, {organization}",
+            "body": "{organization} kini punya aplikasi sendiri dengan mereknya. Panduan memuat akun yang perlu dibuka dan siapa yang diundang; kami membangun, menguji, dan menerbitkan aplikasi setelah bagian Anda selesai. Pantau tiap langkah di tab Aplikasi di konsol Anda.",
+            "button": "Buka panduan"
+        }
+    },
+    "machineDisk": {
+        "heading": "Disk mesin Anda sudah terisi {percent}",
+        "usage": "{used} dari {total} GB terpakai. Setelah penuh, coworker Anda tidak bisa lagi menyimpan pekerjaannya.",
+        "free": "Untuk mengosongkan ruang, minta salah satu coworker menghapus file lama yang tidak diperlukan.",
+        "grow": "Atau beri ruang lebih, file Anda tetap tersimpan:",
+        "storageOption": "{gb} GB penyimpanan tambahan seharga {price} per bulan",
+        "machineOption": "{size, select, medium {Mesin Medium} large {Mesin Large} other {Mesin lebih besar}} dengan tambahan {price} per bulan",
+        "openBilling": "Lihat opsinya"
+    },
+    "runAlert": {
+        "body": "Anda memasang peringatan ini di Notifikasi, Peringatan. Ubah atau nonaktifkan di sana.",
+        "openRuns": "Lihat eksekusi",
+        "openRequests": "Lihat yang menunggu"
+    },
+    "workspacePaused": {
+        "preview": "Workspace Anda dijeda, semua disimpan hingga {keptUntil}",
+        "heading": "Workspace Anda dijeda",
+        "body": "Pembayaran <strong>{workspace}</strong> tidak berhasil, jadi coworker-nya dijeda. Tidak ada yang dihapus: mereka dan semua yang mereka ketahui disimpan hingga <strong>{keptUntil}</strong>. Tambahkan kartu lain dan semuanya kembali sekali klik, persis seperti semula.",
+        "button": "Pakai kartu lain",
+        "footnote": "Belum saatnya? Tidak ada tagihan lagi selama dijeda."
+    },
+    "connectAi": {
+        "preview": "Coworker Anda berjalan dengan AI Anda sendiri, tanpa takut kredit habis",
+        "heading": "Hubungkan langganan AI Anda (Claude, ChatGPT...)",
+        "body": "Tanpa AI Anda sendiri, <strong>{agentName}</strong> dan coworker lain berjalan dengan kredit {brand} Anda, dan berhenti saat habis.",
+        "how": "Hubungkan langganan Claude, ChatGPT, atau Grok, atau kunci API: hanya 2 menit, dan tidak ada tagihan.",
+        "button": "Hubungkan AI saya",
+        "dayOnUs": "Menghubungkan AI Anda menambah satu hari gratis ke uji coba."
+    },
+    "founderNote": {
+        "subject": "Pertanyaan singkat",
+        "greetingNamed": "Hai {firstName},",
+        "greeting": "Hai,",
+        "intro": "Saya Théo, co-founder {brand}. Terima kasih sudah memulai uji coba.",
+        "question": "Satu pertanyaan saja: apa yang ingin Anda serahkan ke {brand}?",
+        "templates": "Jika belum punya ide, klik \"Template\" di aplikasi (kolom kiri, atau tombol Template di papan Anda). Ada coworker siap pakai yang bisa langsung diinstal.",
+        "video": "Dan untuk melihat cara membangun coworker pertama dalam 5 menit: {url}",
+        "reply": "Cukup balas email ini, saya membaca semuanya.",
+        "signature": "Théo",
+        "unsubscribe": "Berhenti berlangganan email ini: {url}"
+    },
+    "connectTool": {
+        "preview": "Coworker Anda bekerja di alat Anda sendiri, bahkan saat komputer mati",
+        "headingNamed": "Hubungkan {tool} ke workspace Anda",
+        "heading": "Hubungkan alat kerja ke {agentName}",
+        "bodyNamed": "Setelah {tool} terhubung, <strong>{agentName}</strong> bekerja di dalamnya untuk Anda: memilah, menjawab, dan menindaklanjuti, bahkan saat komputer mati.",
+        "body": "Hubungkan LinkedIn atau WhatsApp dan <strong>{agentName}</strong> bisa mencari prospek atau menjawab pesan Anda, bahkan saat komputer mati.",
+        "button": "Hubungkan alat",
+        "video": "<video>Lihat cara membangun coworker penjangkauan</video>.",
+        "dayOnUs": "Menghubungkan alat menambah 1 hari ke uji coba gratis Anda."
+    },
+    "moreTime": {
+        "preview": "{count} hari uji coba tambahan, sekali klik",
+        "heading": "Perlu waktu lagi?",
+        "body": "Anda terus kembali beberapa hari ini, dan <strong>{agentName}</strong> masih punya banyak hal untuk ditunjukkan. Ambil {count, plural, other {# hari lagi}} uji coba, tanpa biaya.",
+        "button": "{count, plural, other {Tambah # hari ke uji coba saya}}",
+        "footnote": "Kartu Anda baru ditagih saat uji coba berakhir. Anda tetap bisa membatalkan sekali klik sebelum itu."
+    },
+    "cardAbandoned": {
+        "reminder": {
+            "preview": "Coworker Anda tinggal selangkah lagi",
+            "heading": "Uji coba {brand} {days} hari Anda sedang menunggu",
+            "body": "Jawaban Anda tersimpan dan workspace sudah siap: mulai uji coba {days} hari dan Chief of Staff membangun coworker pertama bersama Anda.",
+            "button": "Mulai uji coba gratis",
+            "footnote": "Kami mengirim email sehari sebelum tagihan pertama, dan Anda bisa membatalkan sekali klik dari Penagihan."
+        },
+        "cardless": {
+            "preview": "{days} hari untuk mencoba, tanpa kartu",
+            "heading": "Coba {brand} selama {days} hari, tanpa kartu",
+            "body": "Mulai uji coba {days} hari sekarang, tanpa kartu: Chief of Staff membangun coworker pertama bersama Anda, dan tidak ada tagihan.",
+            "button": "Mulai uji coba tanpa kartu",
+            "footnote": "Link berlaku 7 hari, hanya untuk workspace Anda. Di akhir uji coba, tambahkan kartu agar coworker tetap berjalan."
+        }
+    },
+    "organizationCheckoutAbandoned": {
+        "reminder": {
+            "preview": "{count, plural, other {# workspace klien}}, siap dibuka",
+            "heading": "{organization} tinggal selangkah lagi",
+            "body": "Anda memilih {count, plural, other {# workspace klien}} untuk {organization}. Mulai uji coba gratis {days} hari: hari ini tidak ada tagihan.",
+            "button": "Buka {organization}",
+            "footnote": "Formulir sudah terisi, seperti saat Anda tinggalkan."
+        },
+        "lastCall": {
+            "preview": "Tidak ada tagihan sebelum uji coba berakhir",
+            "heading": "Uji coba gratis Anda masih menunggu",
+            "body": "{organization} dan {count, plural, other {# workspace klien}} sudah siap. Mulai hari ini, gratis selama {days} hari: tidak ada tagihan sebelum uji coba berakhir.",
+            "button": "Mulai uji coba gratis",
+            "footnote": "Kami mengirim email sebelum uji coba berakhir."
+        }
+    },
+    "pauseResuming": {
+        "preview": "Workspace {brand} Anda kembali pada {date}",
+        "heading": "Workspace Anda kembali dalam {daysLeft, plural, =1 {sehari} other {# hari}}",
+        "body": "Jeda <strong>{workspace}</strong> berakhir pada <strong>{date}</strong>. Coworker kembali hari itu dengan memori dan file mereka, dan paket Anda ditagih lagi sejak saat itu.",
+        "button": "Tinjau paket saya",
+        "footnote": "Belum siap kembali? Batalkan sebelum {date} dari Penagihan, di menu workspace, dan kartu Anda tidak ditagih lagi."
+    },
+    "switchToYearly": {
+        "preview": "Paket yang sama, {percent}% lebih murah, ditagih sekali setahun",
+        "heading": "Hemat {percent}% dengan paket tahunan",
+        "headingNamed": "{firstName}, hemat {percent}% dengan paket tahunan",
+        "body": "Anda memakai {brand} pada <strong>{days, plural, other {# hari}}</strong> dari 30 hari terakhir. Jika ditagih setahun sekali, paket yang sama <strong>{percent}% lebih murah</strong> daripada bulanan.",
+        "button": "Beralih ke tahunan",
+        "footnote": "Tahun dimulai pada hari Anda beralih, dan sisa bulan ini yang belum dipakai dikreditkan."
+    },
+    "referral": {
+        "rule": "Teman Anda mendapat satu bulan gratis, dan Anda mendapat satu bulan gratis untuk tiap teman yang berlangganan, maksimal {cap}."
+    },
+    "referralInvite": {
+        "preview": "Link Anda untuk memberi teman satu bulan gratis",
+        "heading": "Beri teman satu bulan {brand}",
+        "headingNamed": "{firstName}, beri teman satu bulan {brand}",
+        "body": "Ada kenalan yang juga butuh coworker? Kirimkan link Anda.",
+        "button": "Undang teman",
+        "footnote": "Hanya akun baru yang bisa memakai link Anda. Bulan gratisnya dipotong dari faktur berikutnya."
+    },
+    "usageReview": {
+        "preview": "{months} bulan berjalan, ini hasil kerja coworker Anda",
+        "heading": "{months} bulan bersama {brand}",
+        "headingNamed": "{firstName}, {months} bulan bersama {brand}",
+        "body": "Ini yang dikerjakan coworker untuk Anda.",
+        "coworkers": "{count, plural, other {# coworker}}",
+        "runs": "{count, plural, other {# eksekusi berhasil}}",
+        "highlight": {
+            "storage": "Disk mesin Anda terisi {percent}%. Tambahan {gb} GB seharga {price} per {period, select, year {tahun} other {bulan}}, dan semua file tetap di tempatnya.",
+            "linkedin": "Beri coworker akun LinkedIn untuk mencari prospek, dengan pesan, undangan, dan pencarian profil, seharga {price} per {period, select, year {tahun} other {bulan}}.",
+            "whatsapp": "Beri coworker nomor WhatsApp untuk menjawab, dengan teks, file, dan pesan suara, seharga {price} per {period, select, year {tahun} other {bulan}}."
+        },
+        "button": {
+            "storage": "Tambah penyimpanan",
+            "linkedin": "Tambah LinkedIn Pro",
+            "whatsapp": "Tambah WhatsApp Pro",
+            "open": "Buka {brand}"
+        },
+        "referralIntro": "Kenal orang yang butuh coworker?"
+    },
+    "usageDrop": {
+        "preview": "Hasil kerja coworker bulan ini, dan satu lagi untuk dicoba",
+        "heading": "Satu coworker lagi untuk dicoba",
+        "headingNamed": "{firstName}, satu coworker lagi untuk dicoba",
+        "headingRuns": "{count, plural, other {# eksekusi untuk Anda bulan ini}}",
+        "runs": "Selama 30 hari terakhir coworker Anda menyelesaikan <strong>{count, plural, other {# eksekusi}}</strong>, saat Anda sibuk dengan hal lain.",
+        "idea": "Ide untuk berikutnya: <strong>{title}</strong>. {line}.",
+        "button": {
+            "idea": "Siapkan di aplikasi",
+            "open": "Buka {brand}"
+        }
+    },
+    "agencyWhiteLabel": {
+        "intro": {
+            "preview": "White label: workspace untuk tiap klien, dengan merek Anda",
+            "heading": "Coworker Anda, untuk klien Anda, dengan merek Anda",
+            "headingNamed": "{firstName}, coworker untuk klien Anda, dengan merek Anda",
+            "body": "Dengan white label, tiap klien mendapat workspace sendiri, dengan coworker-nya, atas nama dan logo Anda. Mulai dari 5 workspace klien, dengan uji coba gratis.",
+            "video": "<video>Tonton: Agen AI white label dengan merek Anda</video>"
+        },
+        "cancelled": {
+            "preview": "Jika Anda membangun coworker untuk klien",
+            "heading": "Sebelum pergi: {brand} dengan merek Anda",
+            "headingNamed": "{firstName}, sebelum pergi: {brand} dengan merek Anda",
+            "body": "Jika Anda menjual AI ke klien, white label memberi tiap klien workspace sendiri, atas nama dan logo Anda. Mulai dari 5 workspace klien, dengan uji coba gratis.",
+            "video": "<video>Tonton: Agen AI white label dengan merek Anda</video>"
+        },
+        "button": "Lihat {brand} White Label",
+        "footnote": "Ingin membahasnya dulu? <call>Jadwalkan panggilan</call>, tidak wajib."
+    },
+    "trustpilotInvite": {
+        "preview": "Dua menit di Trustpilot, apa pun pendapat Anda",
+        "heading": "Bagaimana {brand} bekerja untuk Anda?",
+        "headingNamed": "{firstName}, bagaimana {brand} bekerja untuk Anda?",
+        "body": "Apa pun pendapat Anda, ulasan di Trustpilot memberi tahu tim berikutnya apa yang bisa diharapkan, dan memberi tahu kami apa yang perlu diperbaiki. Hanya dua menit.",
+        "button": "Tulis ulasan",
+        "footnote": "Hanya dua menit, dan kami membaca setiap ulasan."
+    },
+    "moreTimeLight": {
+        "preview": "{count} hari uji coba gratis tambahan untuk Anda",
+        "heading": "{count} hari uji coba gratis tambahan untuk Anda",
+        "body": "Sepertinya Anda belum menjelajahi semua potensi {brand}. Karena itu kami memberi {count} hari tambahan gratis, agar Anda bisa mencoba {brand} lebih lama.",
+        "button": "{count, plural, other {Tambah # hari ke uji coba saya}}"
+    }
+}

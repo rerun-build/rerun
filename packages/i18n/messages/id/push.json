@@ -1,0 +1,22 @@
+{
+    "states": {
+        "done": "Selesai",
+        "error": "Gagal",
+        "question": "Pertanyaan",
+        "approval": "Perlu persetujuan",
+        "connector": "Perlu aplikasi",
+        "info": "Pembaruan"
+    },
+    "subtitle": "{source} · {state}",
+    "androidTitle": "{agent} · {subtitle}",
+    "fallbackAgent": "coworker Anda",
+    "mention": {
+        "title": "{name} menyebut Anda",
+        "body": "Di {agent}: {message}"
+    },
+    "paymentFailed": {
+        "title": "Pembayaran {brand} Anda tidak berhasil",
+        "body": "Perbarui kartu sebelum {date} agar coworker Anda tetap berjalan. Link ada di email kami.",
+        "storeBody": "{store, select, apple {Perbarui metode pembayaran di App Store sebelum {date} agar coworker Anda tetap berjalan.} other {Perbarui metode pembayaran di Google Play sebelum {date} agar coworker Anda tetap berjalan.}}"
+    }
+}

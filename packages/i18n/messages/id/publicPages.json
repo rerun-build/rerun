@@ -1,0 +1,79 @@
+{
+    "linkOff": {
+        "title": "Link ini tidak berlaku lagi",
+        "subtitle": "Yang membagikannya sudah menonaktifkannya."
+    },
+    "unsubscribe": {
+        "title": "Preferensi email",
+        "subtitle": "Atur email yang dikirim {brand}. Tanpa perlu masuk akun.",
+        "subtitleRuns": "Pilih apakah coworker boleh mengirimi Anda email. Tanpa perlu masuk akun.",
+        "subtitleAlerts": "Hentikan email peringatan Anda. Tetap muncul di aplikasi. Tanpa perlu masuk akun.",
+        "invalid": "Link berhenti langganan ini tidak valid atau kedaluwarsa.",
+        "logIn": "Masuk untuk mengelola preferensi",
+        "stopAlerts": "Hentikan email peringatan",
+        "alertsStopped": "Selesai. Peringatan kini hanya muncul di aplikasi."
+    },
+    "publishedView": {
+        "protectedTitle": "Halaman terlindungi",
+        "protectedDescription": "Dibagikan oleh {workspace}. Masuk atau konfirmasi email untuk membukanya.",
+        "publishedBy": "Dipublikasikan oleh {agent} di {workspace}",
+        "publishedByUnknown": "Dipublikasikan oleh coworker di {workspace}",
+        "untitled": "Halaman terbit"
+    },
+    "publishedAuth": {
+        "metaTitle": "Buka halaman",
+        "noAccess": "Anda tidak punya akses",
+        "signedInAs": "Masuk sebagai {email}. Halaman ini untuk anggota {workspace}.",
+        "signedInAsOther": "Masuk dengan akun lain. Halaman ini untuk anggota {workspace}."
+    },
+    "gate": {
+        "open": "Buka",
+        "errors": {
+            "limited": "Terlalu banyak percobaan. Tunggu beberapa menit.",
+            "password": "Kata sandi salah",
+            "code": "Kode salah atau kedaluwarsa",
+            "email": "Masukkan email yang valid"
+        },
+        "password": {
+            "subtitle": "{workspace} melindungi halaman ini dengan kata sandi",
+            "placeholder": "Kata sandi"
+        },
+        "code": {
+            "title": "Cek inbox",
+            "subtitle": "Jika {email} bisa membuka halaman ini, kode sedang dikirim",
+            "otherEmail": "Pakai email lain"
+        },
+        "email": {
+            "subtitle": "Konfirmasi email untuk membukanya",
+            "submit": "Kirim kode"
+        },
+        "members": {
+            "subtitle": "Untuk anggota {workspace}",
+            "continue": "Lanjutkan dengan {brand}"
+        }
+    },
+    "publishedSite": {
+        "notFound": "Tidak ditemukan"
+    },
+    "helpCenter": {
+        "title": "Pusat bantuan",
+        "hero": "Ada yang bisa dibantu?",
+        "search": "Cari di pusat bantuan",
+        "clear": "Kosongkan",
+        "noResults": "Tidak ada yang cocok dengan “{query}”",
+        "contact": "Hubungi kami",
+        "previous": "Sebelumnya",
+        "next": "Berikutnya",
+        "articles": "{count, plural, other {# artikel}}",
+        "more": "{count} lagi",
+        "inTopic": "Lainnya di {topic}",
+        "notFound": "Halaman tidak ditemukan",
+        "groups": {
+            "start": "Mulai di sini",
+            "workspace": "Workspace Anda",
+            "coworkers": "Coworker",
+            "templates": "Template",
+            "api": "API"
+        }
+    }
+}

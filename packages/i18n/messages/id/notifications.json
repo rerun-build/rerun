@@ -1,0 +1,270 @@
+{
+    "toast": {
+        "close": "Tutup notifikasi",
+        "openConversation": "Buka percakapan",
+        "coworker": "Coworker",
+        "scheduledTask": "{name} · Tugas terjadwal"
+    },
+    "inbox": {
+        "unknownCoworker": "Coworker",
+        "markAll": {
+            "label": "Tandai notifikasi dibaca",
+            "markRead": "{count, plural, other {Tandai # notifikasi dibaca}}",
+            "nothingToMark": "Tidak ada notifikasi untuk ditandai",
+            "clearAll": "{count, plural, other {Bersihkan semua, termasuk # permintaan}}",
+            "confirmTitle": "Bersihkan semua notifikasi?",
+            "confirmDescription": "{count, plural, other {# permintaan menunggu keluar dari inbox tanpa jawaban, dan coworker tetap menunggunya.}}",
+            "confirm": "Bersihkan semua"
+        },
+        "detail": {
+            "close": "Tutup",
+            "back": "Kembali",
+            "seeAll": "Lihat semua",
+            "seeAllCount": "Lihat semua {count}",
+            "markRead": "Tandai dibaca",
+            "notInList": "Pembaruan ini belum ada di daftar Anda",
+            "openConversation": "Buka percakapan",
+            "noCoworker": "Pembaruan ini tidak terkait coworker",
+            "status": {
+                "error": "Kesalahan",
+                "awaiting_question": "Pertanyaan",
+                "awaiting_approval": "Persetujuan",
+                "awaiting_ack": "Belum dibaca",
+                "done": "Selesai",
+                "waiting_human": "Menunggu"
+            }
+        },
+        "peek": {
+            "close": "Tutup",
+            "back": "Kembali",
+            "openConversation": "Buka percakapan",
+            "showMore": "Selengkapnya",
+            "showLess": "Ciutkan",
+            "sent": "Dikirim ke {agent}",
+            "stale": "Ini sudah dijawab.",
+            "openToAnswer": "Buka percakapan untuk menjawab.",
+            "answeredInConversation": "Yang ini dijawab di percakapan.",
+            "busy": "{agent} masih bekerja. Coba lagi sebentar.",
+            "failed": "Jawaban tidak terkirim. Coba lagi."
+        },
+        "decision": {
+            "approve": "Setujui",
+            "decline": "Tolak",
+            "approved": "Disetujui",
+            "declined": "Ditolak",
+            "sent": "Terkirim: “{answer}”",
+            "connect": "Hubungkan {app}"
+        },
+        "quickReply": {
+            "start": "Balas cepat",
+            "title": "Perlu Anda",
+            "progress": "{position} / {total}",
+            "progressLabel": "Permintaan {position} dari {total}",
+            "skip": "Lewati",
+            "waitingInConversation": "{agent} menunggu Anda di percakapan.",
+            "allCaughtUp": "Semua sudah beres",
+            "passDone": "Putaran selesai",
+            "summary": "{which, select, both {{answered, plural, other {# dijawab}} · {skipped, plural, other {# dilewati}}} answered {{answered, plural, other {# dijawab}}} skipped {{skipped, plural, other {# dilewati}}} other {}}",
+            "stillWaiting": "Masih menunggu Anda",
+            "backToInbox": "Kembali ke inbox",
+            "goThroughSkipped": "Lihat yang dilewati"
+        },
+        "untitledSession": "Sesi tanpa judul",
+        "mention": {
+            "title": "{name} menyebut Anda",
+            "body": "Di {agent} · {message}"
+        }
+    },
+    "settings": {
+        "scopeTitle": "Apa yang memberi tahu Anda",
+        "recommended": "Disarankan",
+        "notificationsFor": "Notifikasi untuk {name}",
+        "scopes": {
+            "everything": {
+                "label": "Semuanya",
+                "detail": "Setiap eksekusi di workspace, siapa pun yang memulai."
+            },
+            "mine": {
+                "label": "Eksekusi saya dan yang saya ikuti",
+                "detail": "Eksekusi dan percakapan saya, serta coworker yang diikuti."
+            },
+            "needed": {
+                "label": "Hanya saat saya dibutuhkan",
+                "detail": "Pertanyaan, persetujuan, kesalahan, dan sebutan di eksekusi saya. Yang selesai tidak berbunyi."
+            },
+            "nothing": {
+                "label": "Tidak ada",
+                "detail": "Saya periksa inbox sendiri."
+            }
+        },
+        "modes": {
+            "default": {
+                "label": "Default",
+                "yourSetting": "Pengaturan Anda: “{scope}”."
+            },
+            "everything": {
+                "label": "Semua aktivitas",
+                "hint": "Setiap eksekusi, siapa pun yang memulai."
+            },
+            "muted": {
+                "label": "Dibisukan",
+                "hint": "Tidak ada. Papan tetap menampilkannya."
+            }
+        },
+        "bell": {
+            "title": "Notifikasi tentang {name}",
+            "follow": "Ikuti tugas terjadwalnya",
+            "noSchedule": "{name} belum punya tugas terjadwal",
+            "nothingScheduled": "Belum ada yang dijadwalkan.",
+            "scheduled": "{count} terjadwal, sampai ke Anda seperti eksekusi Anda sendiri.",
+            "allSettings": "Semua pengaturan notifikasi"
+        },
+        "perCoworker": {
+            "title": "Coworker yang diatur terpisah",
+            "detail": "Yang tidak mengikuti pengaturan di atas. Juga diatur dari ikon lonceng tiap coworker.",
+            "add": "Tambah",
+            "allListed": "Semua coworker sudah ada di daftar",
+            "empty": "Semua mengikuti pengaturan di atas.",
+            "following": "Mengikuti tugas terjadwalnya",
+            "alreadyDefault": "{name} sudah mengikuti pengaturan Anda",
+            "reset": "Atur ulang {name}",
+            "emptyTitle": "Belum ada coworker yang terpisah"
+        },
+        "channels": {
+            "title": "Di mana Anda diberi tahu",
+            "toast": {
+                "label": "Di aplikasi",
+                "description": "Gelembung di atas inbox saat {brand} terbuka."
+            },
+            "sound": {
+                "label": "Suara",
+                "description": "Hanya saat coworker butuh Anda atau ada yang rusak.",
+                "play": "Putar suara notifikasi"
+            },
+            "email": {
+                "label": "Email",
+                "description": "Saat Anda dibutuhkan ketika tidak ada. Satu email per insiden, maksimal 3 per hari."
+            },
+            "detail": "Saat eksekusi menyangkut Anda, sesuai pengaturan di atas.",
+            "silentDetail": "Tidak ada yang dikirim selama “Tidak ada” dipilih di atas.",
+            "silentReason": "Anda memilih “Tidak ada” di atas"
+        },
+        "accountEmails": {
+            "title": "Email dari {brand}",
+            "sentTo": "Dikirim ke {email}, sama di semua workspace.",
+            "sameEverywhere": "Sama di semua workspace.",
+            "billing": {
+                "label": "Uji coba & penagihan",
+                "description": "Akhir uji coba, faktur, dan saat kredit atau akun AI menghentikan coworker.",
+                "off": "Nonaktif: Anda tidak diberi tahu lagi saat coworker berhenti karena kredit habis."
+            },
+            "product": {
+                "label": "Pembaruan produk",
+                "description": "Fitur baru dan sedikit tips, sesekali."
+            },
+            "coworkerAlerts": {
+                "title": "Peringatan coworker Anda",
+                "description": "Eksekusi gagal, persetujuan menunggu: diatur per workspace.",
+                "row": "Notifikasi workspace",
+                "rowHint": "Di pengaturan workspace"
+            },
+            "billingNoCredits": {
+                "description": "Akhir uji coba, faktur, dan saat akun AI menghentikan coworker.",
+                "off": "Nonaktif: Anda tidak diberi tahu lagi saat coworker berhenti."
+            }
+        },
+        "saveFailed": "Tidak dapat menyimpan pengaturan notifikasi",
+        "networkError": "Kesalahan jaringan",
+        "alerts": {
+            "title": "Ingatkan saya saat",
+            "detail": "Milik Anda. Dari eksekusi yang Anda lihat.",
+            "kinds": {
+                "failures": {
+                    "label": "Eksekusi gagal"
+                },
+                "routine": {
+                    "label": "Tugas rutin tidak berhasil"
+                },
+                "approvals": {
+                    "label": "Persetujuan menunggu"
+                }
+            },
+            "windowNames": {
+                "1": "1 jam",
+                "24": "24 jam",
+                "168": "7 hari"
+            },
+            "summary": {
+                "failures": "<b>{count, plural, other {# eksekusi gagal}}</b> dalam <b>{window}</b>, untuk <b>{scope}</b>",
+                "routine": "<b>{count, plural, =1 {Tugas rutin gagal} other {Tugas rutin gagal # kali berturut-turut}}</b>, untuk <b>{scope}</b>",
+                "approvals": "Persetujuan menunggu lebih dari <b>{wait}</b>, untuk <b>{scope}</b>"
+            },
+            "scope": {
+                "every": "Semua coworker",
+                "inSentence": "semua coworker",
+                "many": "{count, plural, other {# coworker}}"
+            },
+            "channel": {
+                "app": "Di aplikasi",
+                "email": "Aplikasi dan email",
+                "appInSentence": "di aplikasi",
+                "emailInSentence": "di aplikasi dan lewat email"
+            },
+            "estimate": "{count, plural, =0 {Tidak akan berbunyi dalam 7 hari terakhir.} other {Akan berbunyi # kali dalam 7 hari terakhir.}}",
+            "rules": {
+                "add": "Peringatan baru",
+                "fired": "{count, plural, =0 {Tenang minggu ini} other {Berbunyi # kali minggu ini}}",
+                "startTitle": "Mulai dengan satu",
+                "startDetail": "Pilih satu, lalu sesuaikan.",
+                "use": "Pakai peringatan ini",
+                "limit": "Anda bisa membuat hingga {max} peringatan. Hapus satu untuk menambah.",
+                "off": "Nonaktif"
+            },
+            "values": {
+                "failures": "{count, plural, other {# eksekusi}}",
+                "routine": "{count, plural, =1 {tugas rutin gagal} other {tugas rutin gagal # kali berturut-turut}}",
+                "approvals": "{count, plural, =24 {1 hari} =48 {2 hari} other {# jam}}"
+            },
+            "sentence": {
+                "failures": "Beri tahu saya saat <countToken></countToken> {count, plural, other {gagal}} dalam <windowToken></windowToken>, untuk <scopeToken></scopeToken>, <channelToken></channelToken>.",
+                "routine": "Beri tahu saya saat <countToken></countToken>, untuk <scopeToken></scopeToken>, <channelToken></channelToken>.",
+                "approvals": "Beri tahu saya saat persetujuan menunggu lebih dari <countToken></countToken>, untuk <scopeToken></scopeToken>, <channelToken></channelToken>."
+            },
+            "editor": {
+                "delete": "Hapus peringatan",
+                "confirmTitle": "Hapus peringatan ini?",
+                "confirmDescription": "Anda tidak akan diberi tahu lagi saat itu terjadi."
+            },
+            "loadFailed": "Tidak dapat memuat peringatan.",
+            "retry": "Coba lagi"
+        },
+        "scopeDetail": "Hanya di workspace ini: workspace lain tetap dengan pengaturannya sendiri."
+    },
+    "emailPreferences": {
+        "coworkerTitle": "Notifikasi coworker",
+        "email": {
+            "label": "Email",
+            "description": "Saat coworker butuh Anda ketika tidak ada. Satu email per insiden, maksimal 3 per hari."
+        },
+        "saveFailed": "Tidak dapat menyimpan preferensi",
+        "saving": "Menyimpan…",
+        "saved": "Semua perubahan disimpan"
+    },
+    "notices": {
+        "slotsPaused": "Paket Anda sekarang punya {slots, plural, other {# slot {provider}}}, jadi {paused, plural, other {# akun terhubung}} dijeda. Tambah slot di Penagihan untuk mengaktifkannya lagi.",
+        "workspaceBack": "Workspace Anda sudah kembali. Hubungkan ulang akun {provider} dari Pengaturan → Aplikasi agar coworker bisa memakainya lagi.",
+        "trialEndsSoon": "Slot {provider} gratis Anda berakhir pada {endsAt, date, long}. Setelah itu menjadi slot berbayar di paket Anda. Putuskan akun dari Pengaturan → Aplikasi sebelum itu jika tidak ingin mempertahankannya.",
+        "trialEndedPlanInactive": "Slot {provider} gratis Anda berakhir saat paket tidak aktif, jadi {account, select, none {akun tersebut} other {{account}}} dijeda. Tambah slot di Penagihan dalam seminggu untuk mempertahankannya, jika tidak akan diputuskan.",
+        "trialEndedDeclined": "Slot {provider} gratis Anda berakhir dan kartu ditolak, jadi {account, select, none {akun tersebut} other {{account}}} dijeda. Tambah slot di Penagihan dalam seminggu untuk mempertahankannya, jika tidak akan diputuskan.",
+        "rateLimited": "{provider} meminta {account, select, none {salah satu akun Anda} other {{account}}} untuk memperlambat. Coworker tidak akan memakainya selama 24 jam agar akun tetap aman.",
+        "signedOut": "{provider} mengeluarkan {account, select, none {salah satu akun Anda} other {{account}}}. Hubungkan ulang dari Pengaturan → Aplikasi agar coworker bisa memakainya lagi.",
+        "budgetExhausted": "Kredit {brand} bulan ini sudah habis. Eksekusi terjadwal dan terpicu dengan model {brand} dijeda, dan coworker tidak bisa membeli prospek, data SEO, atau data sosial sampai kredit direset atau Anda menambah kredit.",
+        "rerunCreditNotIncluded": "Paket Anda tidak mencakup kredit {brand}, jadi coworker tidak bisa berjalan dengan model {brand} maupun membeli prospek, data SEO, atau data sosial. Jalankan dengan AI Anda sendiri di Penyedia AI, atau beli kredit {brand}.",
+        "managedCreditOut": "Kredit workspace ini habis. Hubungi {manager} untuk menambahnya: sementara itu, eksekusi terjadwal dan terpicu dijeda, dan coworker tidak bisa membeli prospek, data SEO, atau data sosial.",
+        "managedCreditNotGiven": "{manager} tidak memberi kredit ke workspace ini, jadi coworker tidak bisa berjalan dengan model {manager} maupun membeli prospek, data SEO, atau data sosial. Jalankan dengan AI Anda sendiri di Penyedia AI.",
+        "vaultLost": "{app} berhenti berfungsi. Hubungkan ulang di Vault agar coworker bisa memakainya lagi.",
+        "runAlertFailures": "{count, plural, other {# eksekusi}} gagal dalam {hours, select, 1 {1 jam} 24 {24 jam} other {7 hari}} terakhir{agent, select, none {} other {, di {agent}}}.",
+        "runAlertRoutine": "{count, plural, =1 {{routine} gagal di {agent}.} other {{routine} gagal # kali berturut-turut di {agent}.}}",
+        "runAlertApprovals": "{count, plural, =1 {Satu permintaan} other {# permintaan}} sudah menunggu lebih dari {hours, plural, =24 {1 hari} =48 {2 hari} other {# jam}}{agent, select, none {} other {, di {agent}}}."
+    }
+}

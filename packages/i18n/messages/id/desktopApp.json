@@ -1,0 +1,147 @@
+{
+    "menu": {
+        "app": {
+            "about": "Tentang {name}",
+            "hide": "Sembunyikan {name}",
+            "hideOthers": "Sembunyikan lainnya",
+            "showAll": "Tampilkan semua",
+            "quit": "Keluar dari {name}",
+            "checkForUpdates": "Periksa pembaruan…",
+            "settings": "Pengaturan…",
+            "changeServer": "Ganti server…"
+        },
+        "file": {
+            "title": "File",
+            "closeWindow": "Tutup jendela",
+            "newWindow": "Jendela baru"
+        },
+        "edit": {
+            "title": "Edit",
+            "undo": "Urungkan",
+            "redo": "Ulangi",
+            "cut": "Potong",
+            "copy": "Salin",
+            "paste": "Tempel",
+            "pasteAndMatchStyle": "Tempel dan samakan gaya",
+            "delete": "Hapus",
+            "selectAll": "Pilih semua",
+            "find": "Cari…"
+        },
+        "view": {
+            "title": "Tampilan",
+            "reload": "Muat ulang",
+            "forceReload": "Paksa muat ulang",
+            "toggleDevTools": "Alat developer",
+            "actualSize": "Ukuran asli",
+            "zoomIn": "Perbesar",
+            "zoomOut": "Perkecil",
+            "toggleFullScreen": "Layar penuh"
+        },
+        "window": {
+            "title": "Jendela",
+            "minimize": "Kecilkan",
+            "zoom": "Zoom",
+            "front": "Semua ke depan"
+        },
+        "help": {
+            "title": "Bantuan",
+            "docs": "Dokumentasi"
+        }
+    },
+    "offline": {
+        "title": "Tidak dapat menjangkau {brand}",
+        "body": "Periksa koneksi Anda. Aplikasi akan terhubung ulang ke {host} dengan sendirinya.",
+        "unavailable": "{host} sedang tidak merespons. Aplikasi akan mencoba lagi sendiri.",
+        "retry": "Coba lagi"
+    },
+    "incompatible": {
+        "title": "Perbarui {brand} untuk melanjutkan",
+        "body": "Versi aplikasi ini terlalu lama untuk {host}.",
+        "download": "Unduh versi terbaru",
+        "downloading": "Mengunduh pembaruan… {percent}%",
+        "restart": "Mulai ulang untuk memperbarui"
+    },
+    "unload": {
+        "message": "Tinggalkan halaman ini?",
+        "detail": "Coworker masih bekerja atau ada file dengan perubahan belum disimpan.",
+        "leave": "Tinggalkan",
+        "stay": "Tetap di sini"
+    },
+    "find": {
+        "placeholder": "Cari di halaman",
+        "matches": "{active} dari {total}",
+        "noMatches": "Tidak ada hasil",
+        "previous": "Temuan sebelumnya",
+        "next": "Temuan berikutnya",
+        "close": "Tutup"
+    },
+    "server": {
+        "title": "Hubungkan ke server Anda",
+        "description": "Masukkan alamat server Rerun yang Anda pakai.",
+        "label": "Alamat server",
+        "connect": "Hubungkan",
+        "invalid": "Masukkan alamat seperti rerun.example.com.",
+        "unreachable": "Tidak ada respons di alamat ini.",
+        "notRerun": "Alamat ini bukan server Rerun.",
+        "tooOld": "Server ini memerlukan aplikasi versi {version} atau lebih baru.",
+        "insecure": "Alamat ini tidak terenkripsi. Gunakan https:// kecuali server berjalan di komputer ini.",
+        "useRerunCloud": "Gunakan Rerun Cloud",
+        "cancel": "Batal"
+    },
+    "updates": {
+        "upToDate": "Sudah versi terbaru",
+        "upToDateDetail": "{brand} {version} adalah versi terbaru.",
+        "failed": "Tidak dapat memeriksa pembaruan",
+        "readyToInstall": "{brand} {version} siap diinstal",
+        "readyDetail": "Aplikasi dimulai ulang untuk menyelesaikan pembaruan.",
+        "restartNow": "Mulai ulang sekarang",
+        "later": "Nanti"
+    },
+    "tray": {
+        "open": "Buka {name}",
+        "waiting": "{count, plural, =1 {# menunggu Anda} other {# menunggu Anda}}",
+        "openAtLogin": "Buka saat masuk",
+        "stillRunning": "{name} tetap berjalan di sini. Keluar lewat ikon ini.",
+        "quickAsk": "Tanya cepat",
+        "quickAskVoice": "Tanya cepat suara",
+        "notchIsland": "Island di notch"
+    },
+    "context": {
+        "addToDictionary": "Tambah ke kamus",
+        "openLink": "Buka link di browser",
+        "copyLink": "Salin link",
+        "copyImage": "Salin gambar",
+        "saveImage": "Simpan gambar"
+    },
+    "computer": {
+        "defaultName": "Komputer saya",
+        "chooseFolder": "Pilih folder tempat coworker bekerja",
+        "trayOnline": "Komputer ini: online",
+        "trayOffline": "Komputer ini: offline",
+        "trayPaused": "Komputer ini: dijeda",
+        "trayJobs": "{count, plural, =1 {Komputer ini: # tugas berjalan} other {Komputer ini: # tugas berjalan}}",
+        "stopScreen": "Hentikan kendali layar",
+        "pause": "Jeda coworker di komputer ini",
+        "resume": "Lanjutkan coworker di komputer ini",
+        "quitWithJobs": "{count, plural, =1 {Tugas coworker sedang berjalan di komputer ini} other {# tugas coworker sedang berjalan di komputer ini}}",
+        "quitWithJobsDetail": "Keluar dari {brand} akan menghentikannya. Tutup jendelanya saja agar tetap berjalan.",
+        "quitAnyway": "Tetap keluar",
+        "keepRunning": "Biarkan berjalan"
+    },
+    "screen": {
+        "using": "<name>{coworker}</name> menggunakan {app}",
+        "stop": "Hentikan",
+        "takenBack": "Anda mengambilnya kembali · {coworker} berhenti",
+        "done": "{coworker} selesai · layar milik Anda",
+        "hint": "Gerakkan mouse atau tekan <keys></keys> untuk mengambilnya kembali"
+    },
+    "dock": {
+        "collapse": "Ciutkan",
+        "expand": "Perluas",
+        "moveLeft": "Pindah ke tepi kiri",
+        "moveRight": "Pindah ke tepi kanan",
+        "hide": "Sembunyikan Dock",
+        "hideCoworker": "Sembunyikan {name} dari Dock",
+        "showInDock": "Tampilkan di Dock"
+    }
+}

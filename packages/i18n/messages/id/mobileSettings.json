@@ -1,0 +1,423 @@
+{
+    "preferences": {
+        "title": "Preferensi",
+        "yourAccount": "Akun Anda",
+        "workspace": "Workspace",
+        "aiProviders": "Penyedia AI",
+        "appearance": "Tampilan",
+        "appearanceSystem": "Sistem",
+        "appearanceLight": "Terang",
+        "appearanceDark": "Gelap",
+        "holidayTheme": "Tema liburan",
+        "groupRecent": "Terbaru",
+        "groupByBox": "Per Box",
+        "groupConversations": "Percakapan",
+        "linksBrowser": "Browser",
+        "linksRerun": "{brand}",
+        "language": "Bahasa",
+        "notifications": "Notifikasi",
+        "pushOff": "Push nonaktif",
+        "storage": "Penyimpanan",
+        "computers": "Komputer",
+        "contactSupport": "Hubungi dukungan",
+        "privacy": "Kebijakan Privasi",
+        "terms": "Ketentuan Layanan",
+        "version": "Versi",
+        "environment": "Lingkungan",
+        "signOut": "Keluar",
+        "deleteAccount": "Hapus akun",
+        "server": "Server",
+        "voice": "Suara panggilan",
+        "microphone": "Mikrofon",
+        "microphoneSystem": "Otomatis",
+        "appLock": "Kunci aplikasi",
+        "openLinks": "Buka link",
+        "coworkerList": "Daftar coworker",
+        "email": "Email"
+    },
+    "notifications": {
+        "title": "Notifikasi",
+        "saveFailed": "Tidak dapat menyimpan",
+        "tryAgainShortly": "Coba lagi sebentar.",
+        "loadFailed": "Tidak dapat memuat pengaturan. Coba lagi sebentar.",
+        "push": {
+            "label": "Notifikasi push",
+            "off": "Nonaktif",
+            "turnOn": "Aktifkan",
+            "openSettings": "{platform, select, android {Buka pengaturan Android} other {Buka Pengaturan iOS}}",
+            "footnote": "{platform, select, android {Tidak ada yang sampai ke ponsel ini sampai push aktif.} other {Tidak ada yang sampai ke iPhone ini sampai push aktif.}}",
+            "workspaceOn": "{platform, select, android {Ponsel ini berdering untuk {workspace}. Tiap workspace punya sakelar sendiri.} other {iPhone ini berdering untuk {workspace}. Tiap workspace punya sakelar sendiri.}}",
+            "workspaceOff": "{platform, select, android {Tidak ada dari {workspace} yang sampai ke ponsel ini sampai push aktif di sini.} other {Tidak ada dari {workspace} yang sampai ke iPhone ini sampai push aktif di sini.}}"
+        },
+        "channels": {
+            "messages": {
+                "name": "Pesan coworker",
+                "description": "Saat coworker membutuhkan Anda atau ingin menyampaikan sesuatu."
+            },
+            "silent": {
+                "name": "Tugas selesai",
+                "description": "Saat coworker menyelesaikan tugas, tanpa suara."
+            },
+            "crew": {
+                "name": "Tim sedang bekerja",
+                "description": "Siapa yang bekerja dan siapa yang butuh Anda, tetap di atas selama berlangsung."
+            }
+        },
+        "scopeTitle": "Beri tahu saya tentang",
+        "recommended": "Disarankan",
+        "scopes": {
+            "everything": {
+                "label": "Semuanya",
+                "detail": "Setiap eksekusi di workspace, siapa pun yang memulai."
+            },
+            "mine": {
+                "label": "Eksekusi saya dan yang saya ikuti",
+                "detail": "Eksekusi dan percakapan saya, serta coworker yang diikuti."
+            },
+            "needed": {
+                "label": "Hanya saat saya dibutuhkan",
+                "detail": "Pertanyaan, persetujuan, dan kesalahan di eksekusi saya. Eksekusi yang selesai tidak berbunyi."
+            },
+            "nothing": {
+                "label": "Tidak ada",
+                "detail": "Saya periksa inbox sendiri."
+            }
+        },
+        "email": {
+            "label": "Email",
+            "footnote": "Saat Anda dibutuhkan ketika tidak ada. Satu email per insiden, maksimal 3 per hari."
+        },
+        "perCoworker": {
+            "title": "Per coworker",
+            "add": "Tambah coworker",
+            "pickTitle": "Setiap eksekusi coworker ini sampai ke Anda",
+            "cancel": "Batal",
+            "empty": "Semua coworker mengikuti aturan di atas.",
+            "detail": "Juga bisa diatur dari detail tiap coworker.",
+            "rowLabel": "{name}, {value}",
+            "followsTasks": "Ikuti tugas",
+            "yourSetting": "Pengaturan Anda"
+        },
+        "accountEmails": {
+            "title": "Email akun",
+            "billing": "Uji coba & penagihan",
+            "product": "Pembaruan produk"
+        },
+        "modes": {
+            "default": {
+                "label": "Default",
+                "hint": "Mengikuti pengaturan Anda."
+            },
+            "everything": {
+                "label": "Semua aktivitas",
+                "hint": "Setiap eksekusi, siapa pun yang memulai."
+            },
+            "muted": {
+                "label": "Dibisukan",
+                "hint": "Tidak ada. Papan tetap menampilkannya."
+            }
+        },
+        "coworker": {
+            "title": "Notifikasi tentang {name}",
+            "yourSetting": "Pengaturan Anda",
+            "quotedScope": "“{scope}”",
+            "follow": "Ikuti tugas terjadwalnya",
+            "nothingScheduled": "Belum ada yang dijadwalkan.",
+            "scheduled": "{count} terjadwal, sampai ke Anda seperti eksekusi Anda sendiri.",
+            "reachYou": "Sampai ke Anda seperti eksekusi Anda sendiri.",
+            "tasksTitle": "Tugas terjadwal",
+            "tasksFailed": "Tidak dapat memuat tugasnya. Coba lagi sebentar.",
+            "taskSwitch": "Notifikasi tentang {name}",
+            "muted": "{name} dibisukan."
+        },
+        "actions": {
+            "approve": "Setujui",
+            "deny": "Tolak",
+            "answer": "Jawab",
+            "reply": "Balas",
+            "open": "Buka",
+            "replyPlaceholder": "Jawaban Anda",
+            "send": "Kirim"
+        },
+        "receipts": {
+            "approve": "Disetujui. {agent} mengerjakannya.",
+            "deny": "Ditolak. {agent} tidak akan melakukannya.",
+            "reply": "Terkirim. {agent} mengerjakannya.",
+            "failed": "Tidak terkirim: {reason}",
+            "signedOut": "Buka {brand} untuk masuk lagi.",
+            "fallbackAgent": "Coworker Anda"
+        }
+    },
+    "storage": {
+        "title": "Penyimpanan",
+        "of": "dari {total}",
+        "free": "{percent} · {free} kosong",
+        "measured": "Diukur {ago}",
+        "measuring": "Mengukur disk…",
+        "tabs": {
+            "overview": "Ringkasan",
+            "files": "File terbesar"
+        },
+        "freeNow": "Kosongkan {size}",
+        "overview": "Isi disk",
+        "kinds": {
+            "coworker": "Coworker",
+            "shared": "File bersama",
+            "brain": "Brain",
+            "uploads": "Unggahan chat",
+            "caches": "Cache",
+            "logs": "Log",
+            "system": "Sistem"
+        },
+        "hints": {
+            "coworker": "File, database, memori, dan skill mereka",
+            "shared": "Folder dan database bersama",
+            "brain": "Halaman perusahaan dan skill bersama",
+            "uploads": "File yang dikirim di chat",
+            "caches": "Unduhan instalasi, diunduh lagi bila perlu",
+            "logs": "Catatan dari engine dan perintah",
+            "system": "Diperlukan untuk menjalankan mesin"
+        },
+        "parts": {
+            "files": "File",
+            "database": "Database",
+            "memory": "Memori",
+            "skills": "Skill",
+            "browser": "Browser"
+        },
+        "otherCoworkers": "Coworker lain",
+        "grew": "+{size} minggu ini",
+        "empty": "Tidak ada yang besar",
+        "clear": "Kosongkan",
+        "delete": "Hapus",
+        "cancel": "Batal",
+        "confirm": {
+            "deleteTitle": "Hapus {name}?",
+            "deleteBody": "Ini membebaskan {size}. Tidak bisa dibatalkan.",
+            "deleteFolderBody": "Folder beserta isinya dihapus, membebaskan {size}. Tidak bisa dibatalkan.",
+            "clearTitle": "Kosongkan {name}?",
+            "clearBody": "Ini membebaskan {size}. Coworker mengunduh lagi yang dibutuhkan saat instalasi berikutnya.",
+            "clearLogsBody": "Ini membebaskan {size}."
+        },
+        "freeAdminOnly": "Hanya admin workspace yang bisa mengosongkan ruang.",
+        "freeFailed": "Tidak dapat mengosongkan ruang ini. Coba lagi sebentar.",
+        "error": {
+            "noEngine": {
+                "title": "Belum ada mesin",
+                "description": "Penyimpanan muncul setelah mesin workspace menjalankan coworker pertamanya."
+            },
+            "unreachable": {
+                "title": "Penyimpanan belum tersedia",
+                "description": "Mesin workspace tidak merespons. Coba lagi sebentar."
+            },
+            "outdated": {
+                "title": "Perlu mesin lebih baru",
+                "description": "Mesin workspace memakai versi lama. Penyimpanan muncul setelah diperbarui."
+            }
+        }
+    },
+    "computers": {
+        "title": "Komputer",
+        "loadFailed": "Tidak dapat memuat komputer",
+        "empty": "Belum ada komputer",
+        "perCoworker": "Per coworker",
+        "everyoneElse": "Coworker lain mengikuti {mode}",
+        "add": "Tambah coworker",
+        "modeOf": "Mode persetujuan {name}",
+        "durationOf": "Berapa lama {name} mempertahankan modenya",
+        "remove": "Mode komputer",
+        "modes": {
+            "ask": {
+                "label": "Selalu tanya",
+                "description": "Tiap perintah menunggu persetujuan"
+            },
+            "remember": {
+                "label": "Tanya, lalu ingat",
+                "description": "Selalu izinkan program yang Anda percaya"
+            },
+            "full": {
+                "label": "Akses penuh",
+                "description": "Berjalan tanpa bertanya, kecuali folder sensitif"
+            }
+        },
+        "durations": {
+            "none": "Tanpa batas waktu",
+            "hour": "Selama 1 jam",
+            "tonight": "Sampai malam ini",
+            "week": "Selama 7 hari"
+        },
+        "noEnd": "Tanpa batas waktu",
+        "endsIn": "{unit, select, minute {Berakhir dalam {count} mnt} hour {Berakhir dalam {count} j} other {Berakhir dalam {count} h}}",
+        "ended": "Berakhir",
+        "exclusions": "Selalu bertanya",
+        "exclusionPlaceholder": "git push, ~/.ssh…",
+        "stopAsking": "Jangan tanya lagi untuk {label}",
+        "managersOnly": "Hanya admin atau orang yang menautkannya yang bisa mengubah ini",
+        "needsEngine": "Tersedia setelah mesin workspace merespons",
+        "link": "Tautkan komputer",
+        "linkHint": "Buka link ini di komputer untuk menginstal {brand}"
+    },
+    "voice": {
+        "title": "Suara panggilan",
+        "phone": "Ponsel",
+        "preview": "Hai, ini {name}. Ada yang bisa dibantu?",
+        "previewPhone": "Hai, ini suara ponsel Anda. Ada yang bisa dibantu?"
+    },
+    "appearance": {
+        "title": "Tampilan",
+        "chatTheme": "Tema chat",
+        "coworkerColor": "Warna coworker",
+        "brandColor": "Ungu {brand}",
+        "ink": "Tinta",
+        "wallpaper": "Wallpaper",
+        "wallpaperNone": "Tidak ada",
+        "wallpaperMine": "Foto saya",
+        "wallpaperChoose": "Pilih",
+        "wallpaperChange": "Ubah",
+        "avatar": "Avatar",
+        "avatarSize": "Ukuran",
+        "avatarBackdrop": "Latar",
+        "small": "Kecil",
+        "medium": "Sedang",
+        "large": "Besar",
+        "backdropSystem": "Sistem",
+        "backdropNone": "Tanpa",
+        "text": "Teks",
+        "textSize": "Ukuran teks",
+        "textSmall": "Kecil",
+        "textDefault": "Default",
+        "textLarge": "Besar",
+        "contextGauge": "Pengukur konteks",
+        "mode": "Mode",
+        "previewMine1": "Bisa tindak lanjuti Clara soal penawaran itu?",
+        "previewTheirs1": "Sudah. Saya mengirimi dia pesan pagi ini, dia akan membalas sebelum malam.",
+        "previewMine2": "Sip, terima kasih!"
+    },
+    "lock": {
+        "title": "Kunci aplikasi",
+        "toggle": "{biometry, select, face {Kunci dengan Face ID} touch {Kunci dengan Touch ID} fingerprint {Kunci dengan sidik jari} other {Kunci dengan kode sandi}}",
+        "refused": "{brand} tidak punya akses ke Face ID.",
+        "refusedHint": "Izinkan di Pengaturan iPhone, lalu coba lagi.",
+        "openSettings": "Buka Pengaturan",
+        "noScreenLock": "Ponsel Anda belum punya kunci layar.",
+        "after": "Kunci",
+        "immediately": "Segera",
+        "afterMinutes": "{minutes, plural, other {Setelah # menit}}",
+        "afterHour": "Setelah 1 jam",
+        "locked": "{brand} terkunci",
+        "failed": "{biometry, select, face {Face ID tidak mengenali Anda.} touch {Touch ID tidak mengenali Anda.} fingerprint {Sidik jari tidak dikenali.} other {Tidak berhasil.}} Coba lagi.",
+        "lockout": "{biometry, select, face {Face ID} touch {Touch ID} fingerprint {Buka kunci sidik jari} other {Buka kunci}} diblokir setelah terlalu banyak percobaan. Buka kunci ponsel dengan kode sandi, lalu kembali.",
+        "unlock": "{biometry, select, face {Buka dengan Face ID} touch {Buka dengan Touch ID} fingerprint {Buka dengan sidik jari} other {Buka kunci}}",
+        "retry": "{biometry, select, face {Coba Face ID lagi} touch {Coba Touch ID lagi} other {Coba lagi}}",
+        "signOut": "Keluar",
+        "prompt": "Buka kunci {brand}",
+        "cancel": "Batal"
+    },
+    "machine": {
+        "title": "Mesin",
+        "name": "{size, select, small {Mesin kecil} medium {Mesin sedang} large {Mesin besar} other {Mesin}}",
+        "specs": "{vcpus} vCPU · {memory} GB",
+        "state": {
+            "running": "Berjalan",
+            "memory": "Memori menipis",
+            "disk": "Disk hampir penuh",
+            "full": "Kapasitas penuh",
+            "backup": "Mencadangkan",
+            "updating": "Memperbarui",
+            "restarting": "Memulai ulang",
+            "archived": "Diarsipkan",
+            "restoring": "Mengaktifkan"
+        },
+        "meter": {
+            "disk": "Disk",
+            "memory": "Memori",
+            "cpu": "CPU"
+        },
+        "upgrade": "Upgrade mesin",
+        "update": {
+            "action": "Perbarui workspace",
+            "scheduled": "Pembaruan terjadwal",
+            "available": "Pembaruan tersedia",
+            "failed": "Pembaruan tidak selesai",
+            "confirmTitle": "Perbarui workspace?",
+            "confirmDescription": "Mesin dimulai ulang beberapa detik. Pekerjaan berjalan terhenti.",
+            "confirm": "Perbarui"
+        }
+    },
+    "addOns": {
+        "title": "Add-on",
+        "name": {
+            "linkedin": "LinkedIn Pro",
+            "whatsapp": "WhatsApp Pro",
+            "email": "Email",
+            "meetings": "Rapat",
+            "slack": "Slack",
+            "telegram": "Telegram",
+            "x": "X"
+        },
+        "hint": {
+            "linkedin": "Cari prospek di LinkedIn",
+            "whatsapp": "Balas di WhatsApp",
+            "email": "Alamat untuk tiap coworker",
+            "meetings": "Coworker ikut panggilan Anda",
+            "slack": "Coworker bergabung ke Slack Anda",
+            "telegram": "Bot Telegram untuk tiap coworker",
+            "x": "Posting di X"
+        },
+        "accounts": "{count, plural, =0 {Tidak ada} other {# akun}}",
+        "signedOut": "{count, plural, other {# keluar}}",
+        "coworkers": "{count, plural, =0 {Tanpa coworker} other {# coworker}}",
+        "connection": "Koneksi",
+        "usedBy": "Dipakai oleh",
+        "domain": "Domain",
+        "wakes": "Aktif saat",
+        "wakesOn": "Aktif saat: {event}",
+        "events": {
+            "message": "Pesan baru",
+            "invitationReceived": "Undangan diterima",
+            "invitationAccepted": "Undangan disetujui",
+            "mail": "Email baru",
+            "meetingInvite": "Undangan rapat",
+            "dm": "Pesan langsung",
+            "mention": "Sebutan",
+            "thread": "Balasan di thread-nya",
+            "reply": "Balasan untuknya",
+            "command": "Perintah"
+        },
+        "cost": {
+            "title": "Biaya",
+            "free": "Gratis",
+            "included": "Termasuk",
+            "monthly": "Bulanan",
+            "credits": "Kredit per pemakaian",
+            "credit": "{credits, plural, other {# kredit}}",
+            "rates": {
+                "post": "Postingan",
+                "postWithLink": "Postingan dengan link",
+                "dm": "Kirim DM",
+                "dmRead": "Baca DM",
+                "postRead": "Baca postingan",
+                "userRead": "Baca profil"
+            }
+        },
+        "mailOff": "Workspace ini tidak menerima email.",
+        "unreached": "Alamat emailnya nonaktif",
+        "machineOff": "Mesin tidak merespons",
+        "moreOnWeb": "Pengaturan lain di {host}",
+        "saveFailed": "Tidak dapat menyimpan"
+    },
+    "email": {
+        "title": "Email",
+        "domain": "Domain",
+        "coworkers": "Coworker",
+        "status": {
+            "pending": "Menunggu DNS",
+            "verified": "Terverifikasi",
+            "error": "Pemeriksaan gagal"
+        },
+        "problems": {
+            "records": "Record belum ada atau belum benar. Periksa dari aplikasi web.",
+            "removed": "Domain ini tidak lagi disiapkan. Hapus lalu tambahkan lagi dari aplikasi web."
+        }
+    }
+}

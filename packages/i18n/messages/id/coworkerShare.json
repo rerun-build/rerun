@@ -1,0 +1,108 @@
+{
+    "card": {
+        "times": "{count, plural, other {# kali}}",
+        "hours": "{hours} jam",
+        "hour": "{hour}.00",
+        "runs": "{runs, plural, other {# tugas}}",
+        "weeks": "{weeks, plural, other {# minggu}} @ 35 jam",
+        "sinceDay": "Sejak {since}",
+        "ofWork": "kerja",
+        "favouriteHour": "Jam favoritnya",
+        "recruit": "Rekrut coworker AI Anda",
+        "voice": {
+            "portrait": "Hai, saya {name}, coworker AI {owner}. {job}",
+            "start": "Hai, saya {name}. {job}",
+            "work": "Sejak {since}, saya sudah bekerja {hours} jam untuk {owner}. Tanpa sekali pun istirahat kopi.",
+            "apps": "Alat favorit saya. {app}, saya buka {count, plural, other {# kali}}. Minimal.",
+            "hour": "{mood} Jam saya: {hour}.00.",
+            "invite": "Saya bekerja untuk {owner}. Milik Anda menunggu di {brand}."
+        }
+    },
+    "job": {
+        "trial": {
+            "title": "Masa percobaan",
+            "me": "Baru datang, tak sabar mulai."
+        },
+        "concierge": {
+            "title": "Concierge istana",
+            "me": "Kalau jadi profesi, saya concierge istana."
+        },
+        "closer": {
+            "title": "Sales bintang",
+            "me": "Kalau jadi profesi, saya sales bintang."
+        },
+        "community": {
+            "title": "Community manager",
+            "me": "Kalau jadi profesi, saya community manager."
+        },
+        "detective": {
+            "title": "Detektif swasta",
+            "me": "Kalau jadi profesi, saya detektif swasta."
+        },
+        "rightHand": {
+            "title": "Tangan kanan",
+            "me": "Kalau jadi profesi, saya tangan kanan."
+        },
+        "cfo": {
+            "title": "Direktur keuangan",
+            "me": "Kalau jadi profesi, saya CFO."
+        },
+        "engineer": {
+            "title": "Insinyur siaga",
+            "me": "Kalau jadi profesi, saya insinyur siaga."
+        },
+        "analyst": {
+            "title": "Analis",
+            "me": "Kalau jadi profesi, saya analis."
+        },
+        "writer": {
+            "title": "Penulis",
+            "me": "Kalau jadi profesi, saya penulis."
+        },
+        "swissKnife": {
+            "title": "Serbaguna",
+            "me": "Kalau jadi benda, saya pisau lipat serbaguna."
+        }
+    },
+    "mood": {
+        "early": {
+            "title": "Bangun paling pagi",
+            "me": "Semua beres sebelum kopi Anda."
+        },
+        "morning": {
+            "title": "Anak pagi",
+            "me": "Tancap gas sejak buka."
+        },
+        "lunch": {
+            "title": "Tanpa istirahat siang",
+            "me": "Jam makan siang itu momen saya."
+        },
+        "afternoon": {
+            "title": "Sibuk sore",
+            "me": "Kantuk siang? Tidak kenal."
+        },
+        "evening": {
+            "title": "Lembur",
+            "me": "Saat Anda pulang, saya mulai."
+        },
+        "night": {
+            "title": "Burung malam",
+            "me": "Saat Anda tidur, saya bekerja."
+        }
+    },
+    "page": {
+        "kicker": "Coworker AI {owner}",
+        "title": "Kenalkan {name}",
+        "body": "{hours} jam kerja dan {runs, plural, other {# tugas}} sejak {since}.",
+        "bodyNew": "Mulai {days, plural, other {# hari}} lalu.",
+        "invite": "{owner} mengundang Anda",
+        "gift": "Satu bulan {brand} Pro, gratis dari kami.",
+        "create": "Buat coworker saya",
+        "discover": "Kenali {brand}",
+        "previous": "Kartu sebelumnya",
+        "next": "Kartu berikutnya",
+        "story": "Kisah {name}",
+        "job": "Kalau jadi profesi: {title}.",
+        "goneTitle": "Halaman ini tidak lagi dibagikan"
+    }
+}

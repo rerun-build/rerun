@@ -1,0 +1,50 @@
+{
+    "contact": "Hubungi {manager}",
+    "contactShort": "Hubungi",
+    "pay": "Bayar",
+    "removeAsk": "Minta {manager} mengeluarkan seseorang",
+    "paused": {
+        "title": "Workspace ini dijeda.",
+        "body": "Hubungi {manager} untuk mengaktifkannya lagi.",
+        "reason": "Workspace ini dijeda. Hubungi {manager}.",
+        "coworker": "Hubungi {manager} dan {name} melanjutkan tepat dari tempat ia berhenti."
+    },
+    "restoring": {
+        "waiting": "Workspace ini ada di antrean pertama.",
+        "failed": "Kami sudah diberi tahu dan sedang memulihkannya secara manual."
+    },
+    "credit": {
+        "title": "Kredit",
+        "providedBy": "Disediakan oleh {manager}",
+        "outTitle": "Kredit habis",
+        "out": "Hubungi {manager} untuk menambah.",
+        "outOwnPlan": "Hubungi {manager} untuk menambah, atau gunakan paket {plan} Anda yang sudah terhubung.",
+        "outOwnAi": "Hubungi {manager} untuk menambah, atau jalankan coworker dengan AI Anda sendiri.",
+        "usedUp": "Kredit habis. Hubungi {manager}.",
+        "usage": "{percent}% kredit terpakai",
+        "detailUsedUp": "Coworker yang memakai kredit ini dijeda. Hubungi {manager} untuk menambah, atau pilih model default lain agar tetap berjalan.",
+        "detailIncluded": "Disediakan oleh {manager}. Tanpa kunci, tanpa pengaturan.",
+        "defaultPick": "Kredit habis, jadi coworker tanpa model sendiri dijeda. Hubungi {manager}, atau pilih model lain agar tetap berjalan.",
+        "defaultAdd": "Kredit habis, jadi coworker tanpa model sendiri dijeda. Hubungi {manager}, atau tambahkan paket atau kunci API agar tetap berjalan.",
+        "noneTitle": "Tidak termasuk kredit",
+        "noneBody": "Coworker Anda memakai AI yang Anda hubungkan. Minta {manager} jika Anda ingin kredit.",
+        "notGiven": "{manager} tidak memberikan kredit ke workspace ini. Jalankan coworker dengan AI Anda sendiri."
+    },
+    "host": {
+        "noAccess": {
+            "title": "Anda tidak memiliki akses",
+            "body": "{email} tidak memiliki workspace di sini. Minta undangan kepada {brand}.",
+            "bodyUnnamed": "Akun ini tidak memiliki workspace di sini. Minta undangan kepada {brand}."
+        },
+        "unavailable": {
+            "title": "{brand} tidak tersedia",
+            "body": "Coba lagi nanti."
+        }
+    },
+    "noAi": {
+        "title": "Tanpa AI aktif",
+        "contact": "Hubungi {manager} agar coworker Anda bisa berjalan lagi.",
+        "ownPlan": "Gunakan paket {plan} Anda yang sudah terhubung, atau hubungi {manager}.",
+        "ownAi": "Jalankan coworker dengan AI Anda sendiri, atau hubungi {manager}."
+    }
+}

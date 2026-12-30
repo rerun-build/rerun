@@ -1,0 +1,925 @@
+{
+    "actions": {
+        "copy": "Salin",
+        "copied": "Disalin",
+        "connect": "Hubungkan",
+        "cancel": "Batal",
+        "continue": "Lanjutkan",
+        "notNow": "Nanti saja",
+        "copiedExclaim": "Disalin!"
+    },
+    "messageActions": {
+        "edit": "Edit",
+        "regenerate": "Buat ulang",
+        "copy": "Salin",
+        "copyLink": "Salin link",
+        "copyAppLink": "Salin link aplikasi",
+        "link": "Link",
+        "fork": "Cabangkan",
+        "delete": "Hapus",
+        "editHint": "Balasan setelah pesan ini akan diganti.",
+        "cancel": "Batal",
+        "send": "Kirim",
+        "copied": "Pesan disalin",
+        "selectionCopied": "Pilihan disalin",
+        "linkCopied": "Link disalin",
+        "deleted": "Pesan dihapus",
+        "deleteTitle": "Hapus pesan ini?",
+        "deleteUserDescription": "{name} juga tidak akan melihatnya lagi. Balasan tetap ada di percakapan.",
+        "deleteReplyDescription": "Pesan keluar dari percakapan, dan {name} tidak akan melihatnya lagi.",
+        "voiceNotEditable": "Pesan suara tidak bisa diedit.",
+        "busy": "Tunggu balasan selesai sebelum mengubah pesan.",
+        "engineOutdated": "Perbarui mesin workspace ini untuk mengedit pesan.",
+        "notReady": "Pesan ini masih disimpan. Coba lagi sebentar lagi.",
+        "failed": "Pesan tidak dapat diubah. Coba lagi.",
+        "readAloud": "Bacakan",
+        "stopReading": "Berhenti membacakan"
+    },
+    "sources": {
+        "used": "Memakai {count, plural, other {# sumber}}"
+    },
+    "draft": {
+        "label": "Draf"
+    },
+    "mcpServer": {
+        "failed": "Tidak dapat menghubungkan {name}",
+        "notAdded": "Tidak ditambahkan",
+        "added": "{name} ditambahkan",
+        "custom": "Server MCP kustom",
+        "customWithHost": "Server MCP kustom · {host}"
+    },
+    "mcpSignIn": {
+        "title": "Masuk ke {name}",
+        "signInAgain": "Masuk lagi"
+    },
+    "mentions": {
+        "coworkers": "Coworker",
+        "people": "Orang",
+        "coworkersAndPeople": "Coworker dan orang",
+        "commands": "Perintah",
+        "skills": "Skill",
+        "computers": "Komputer",
+        "button": "Sebut coworker, skill, atau komputer",
+        "coworker": {
+            "action": "Sebut coworker",
+            "description": "Ajak coworker ke percakapan ini",
+            "empty": "Belum ada coworker lain di workspace ini",
+            "descriptionWithPeople": "Ajak coworker, atau beri tahu rekan tim",
+            "emptyWithPeople": "Tak ada coworker atau rekan tim cocok"
+        },
+        "skill": {
+            "action": "Pakai skill",
+            "description": "Jalankan panduan yang dikuasai coworker",
+            "empty": "Coworker ini belum punya skill"
+        },
+        "computer": {
+            "action": "Pakai komputer",
+            "description": "Biarkan coworker bekerja di komputer tertaut",
+            "empty": "Belum ada komputer tertaut"
+        },
+        "cantSee": "Tak bisa lihat {box}",
+        "cantSeeReason": "{name} tidak bisa melihat Box {box}, jadi tidak akan menerimanya"
+    },
+    "paidSources": {
+        "count": "{count, plural, other {# sumber}}",
+        "emailsVerified": "{valid} dari {checked} email terverifikasi"
+    },
+    "tableCard": {
+        "openDisabledReason": "Buka coworker ini dari papan untuk menjelajahi databasenya."
+    },
+    "tableLinks": {
+        "action": "{action, select, created {Tabel dibuat} updated {Tabel diperbarui} other {Tabel dibaca}}",
+        "openTable": "Buka tabel {table}"
+    },
+    "conversation": {
+        "emptyTitle": "Belum ada pesan",
+        "emptyDescription": "Mulai percakapan untuk melihat pesan di sini",
+        "scrollToLatest": "Gulir ke pesan terbaru",
+        "loadOlderFailed": "Tidak dapat memuat pesan lama. Coba lagi"
+    },
+    "brainProposal": {
+        "create": "Halaman Brain baru: {title}",
+        "edit": "Perubahan di Brain: {title}",
+        "description": "Diusulkan untuk ditinjau. Tidak ada yang berubah sampai diterima.",
+        "review": "Tinjau"
+    },
+    "attachments": {
+        "attach": "Lampirkan file",
+        "open": "Buka {name}",
+        "position": "{current} / {total}",
+        "previous": "Lampiran sebelumnya",
+        "next": "Lampiran berikutnya",
+        "download": "Unduh",
+        "waiting": "Menunggu",
+        "finishing": "Menyelesaikan",
+        "progress": "{percent}%",
+        "progressWithEta": "{percent}% · {eta}",
+        "fileFallback": "file",
+        "uploading": "Mengunggah {name}",
+        "retryUpload": "Unggah ulang",
+        "cancelUpload": "Batalkan unggah",
+        "remove": "Hapus lampiran",
+        "openMore": "Buka {count} lagi",
+        "uploadFailed": "Gagal mengunggah",
+        "uploadingProgress": "Mengunggah · {percent}%",
+        "retryUploading": "Coba unggah lagi {name}",
+        "removeNamed": "Hapus {name}"
+    },
+    "screen": {
+        "openBrowser": "Buka browser",
+        "takeControl": "Ambil kendali"
+    },
+    "composer": {
+        "link": {
+            "open": "Buka",
+            "unlink": "Hapus link"
+        },
+        "subscriptionCta": "Sudah berlangganan AI? Jalankan coworker ini dengannya.",
+        "placeholder": "Ketik @ untuk coworker, / untuk skill, # untuk komputer",
+        "placeholderNoSkill": "Ketik @ untuk coworker, # untuk komputer",
+        "attachmentsMissing": "Sebagian lampiran tidak terunggah. Hapus dan lampirkan lagi sebelum mengirim.",
+        "attachmentsFailed": "{count, plural, other {# lampiran gagal diunggah. Coba lagi atau hapus sebelum mengirim.}}",
+        "noFiles": "Chat ini belum bisa menerima file.",
+        "sendFailed": "Tidak dapat mengirim pesan",
+        "openEditor": "Buka editor lengkap",
+        "stop": "Hentikan eksekusi saat ini",
+        "editor": {
+            "title": "Tulis pesan",
+            "description": "Ruang untuk menyusun pesan panjang. Enter membuat baris baru.",
+            "hint": "Kirim dengan Cmd + Enter",
+            "cancel": "Batal",
+            "send": "Kirim"
+        },
+        "sidePlaceholder": "Tanya tanpa menghentikan {name}"
+    },
+    "message": {
+        "showLess": "Ciutkan",
+        "showMore": "Selengkapnya",
+        "openFile": "Buka {path}",
+        "goodResponse": "Respons bagus",
+        "badResponse": "Respons buruk",
+        "regenerate": "Buat ulang",
+        "relayedFor": "{named, select, yes {{name} untuk {person}} other {Chief of Staff untuk {person}}}",
+        "notified": "{count, plural, other {{names} diberi tahu}}"
+    },
+    "installGate": {
+        "title": "Siapkan {name}",
+        "inProgressTitle": "{name} sedang disiapkan",
+        "inProgressHint": "Di percakapan lain",
+        "facts": "{apps, plural, =0 {~{minutes} mnt} other {# aplikasi · ~{minutes} mnt}}",
+        "continue": "Lanjutkan penyiapan",
+        "installing": "Menginstal",
+        "install": "Instal {name}",
+        "skip": "Lewati dulu"
+    },
+    "activity": {
+        "thinking": "Berpikir...",
+        "processing": "Memproses permintaan...",
+        "crafting": "Menyusun respons...",
+        "writing": "Menulis...",
+        "runningTool": "Menjalankan {tool}",
+        "waitingOn": "Menunggu {name}",
+        "building": "Membuat {name}",
+        "buildingCoworkers": "Membuat {count, plural, other {# coworker}} · {done} selesai",
+        "waitingOnSubCoworkers": "Menunggu {count, plural, other {# sub-coworker}} · {done} selesai"
+    },
+    "hitlCue": {
+        "question": "{count, plural, =0 {Pertanyaan menunggu} =1 {Pertanyaan menunggu} other {# pertanyaan menunggu}}",
+        "approval": "{count, plural, =0 {Perlu persetujuan} =1 {Perlu persetujuan} other {# persetujuan diperlukan}}",
+        "secret": "{count, plural, =0 {Perlu kredensial} =1 {Perlu kredensial} other {# kredensial diperlukan}}",
+        "mcpNamed": "Masuk ke {name}",
+        "mcp": "Perlu masuk",
+        "service": "{count, plural, =0 {Hubungkan aplikasi} =1 {Hubungkan aplikasi} other {# aplikasi perlu dihubungkan}}",
+        "takeover": "Giliran Anda di layar",
+        "spend": "Setujui pengeluaran",
+        "computer": "Setujui perintah di #{computer}",
+        "computerLink": "Tautkan komputer",
+        "feature": "Permintaan untuk tim {brand}",
+        "health": "Data kesehatan diminta"
+    },
+    "pendingHitl": {
+        "goTo": "{label}, buka"
+    },
+    "reasoning": {
+        "thinking": "Berpikir...",
+        "thought": "Pemikiran"
+    },
+    "secretRequest": {
+        "saveFailed": "Tidak dapat menyimpan kredensial"
+    },
+    "brainChange": {
+        "headline": {
+            "saved": "Brain diperbarui: {title}",
+            "created": "Halaman Brain baru: {title}",
+            "deleted": "Dihapus dari Brain: {title}",
+            "accepted": "Perubahan diterima: {title}",
+            "acceptedBy": "Perubahan {name} diterima: {title}",
+            "dismissed": "Perubahan diabaikan: {title}",
+            "dismissedBy": "Perubahan {name} diabaikan: {title}"
+        },
+        "notes": {
+            "saved": "Disimpan. Coworker membacanya mulai eksekusi berikutnya.",
+            "deleted": "Dihapus permanen beserta riwayat versinya.",
+            "accepted": "Disimpan. Coworker membacanya mulai eksekusi berikutnya.",
+            "dismissed": "Halaman tidak berubah."
+        },
+        "undone": "Diurungkan: {title}",
+        "undoneNote": "Versi sebelumnya dipulihkan.",
+        "undo": "Urungkan",
+        "open": "Buka"
+    },
+    "compaction": {
+        "running": "Memadatkan konteks…",
+        "failed": "Gagal memadatkan konteks",
+        "done": "Konteks dipadatkan",
+        "summarized": "{count, plural, other {# pesan lama dirangkum}}",
+        "recovered": "~{tokens} token dipulihkan"
+    },
+    "routeDivider": {
+        "label": "Perutean pintar",
+        "otherwise": "Lainnya",
+        "modelOn": "{model} di {connection}",
+        "why": "Mengapa",
+        "whyTitle": "Mengapa {route}",
+        "boundary": {
+            "first-message": "Perutean pintar membaca pesan pertama chat ini.",
+            "compaction": "Perutean pintar membaca pesan lagi setelah chat ini dirangkum.",
+            "idle": "Perutean pintar membaca pesan lagi setelah jeda lebih lama dari masa simpan cache."
+        },
+        "matched": "Cocok dengan rute:",
+        "matchedSure": "Cocok dengan rute, {percent}% yakin:",
+        "unsure": "Tidak ada rute yang jelas cocok, jadi chat ini memakai {model}, model cadangannya.",
+        "unavailable": "Perutean pintar tidak menjawab tepat waktu, jadi chat ini memakai {model}, model cadangannya.",
+        "stays": "Chat ini tetap di {model} sampai jeda atau rangkuman berikutnya, agar cache tetap bekerja."
+    },
+    "providerSwitch": {
+        "limit": "Batas {plan} tercapai · {model}",
+        "limitUntil": "Batas {plan} tercapai · {model} sampai {time}",
+        "limitUntilDate": "Batas {plan} tercapai · {model} sampai {date}, {time}",
+        "back": "{plan} sudah reset. Kembali ke {model}.",
+        "backSignedIn": "{plan} terhubung lagi. Kembali ke {model}.",
+        "failed": "{plan} tidak tersedia · {model}",
+        "signedOut": "{plan} sudah keluar · {model}"
+    },
+    "limitPause": {
+        "resumesAt": "lanjut pukul {time}",
+        "resumesOn": "lanjut {date}, {time}",
+        "resuming": "melanjutkan sekarang",
+        "switch": "Ganti model"
+    },
+    "scheduledRun": {
+        "label": "Eksekusi terjadwal",
+        "viewPrompt": "Lihat prompt",
+        "promptTitle": "Prompt {name}"
+    },
+    "routineRuns": {
+        "quietSummary": "{count, plural, =1 {Diperiksa pukul {time} · tidak ada yang baru} other {Diperiksa # kali · tidak ada yang baru · {time}}}",
+        "nextRun": "Berikutnya pukul {time}",
+        "failedSummary": "Eksekusi pukul {time} gagal · dicoba lagi {next}",
+        "checking": "Memeriksa…",
+        "paused": "Dijeda",
+        "failedSummaryNoRetry": "Eksekusi pukul {time} gagal"
+    },
+    "steps": {
+        "count": "{count, plural, other {# langkah}}",
+        "countWithFailures": "{count, plural, other {# langkah}}, {failed} gagal",
+        "failed": "{failed} gagal",
+        "thinking": "Berpikir",
+        "compacting": "Meringkas"
+    },
+    "subRun": {
+        "failuresInARow": "{count} kegagalan beruntun",
+        "idle": "Diam {minutes} mnt",
+        "stopTask": "Hentikan tugas ini",
+        "stopped": "Dihentikan, hasil sebagian disimpan",
+        "stoppedWithRun": "Berhenti bersama eksekusi",
+        "failed": "Gagal",
+        "earlier": "+{count} sebelumnya",
+        "verbs": {
+            "search": "Mencari {summary}",
+            "read": "Membaca {summary}",
+            "browse": "Menjelajahi {summary}",
+            "run": "Menjalankan {summary}",
+            "write": "Menulis {summary}",
+            "edit": "Mengedit {summary}"
+        }
+    },
+    "triggerPayload": {
+        "truncated": "terpotong",
+        "empty": "Tanpa payload",
+        "payload": "Payload"
+    },
+    "voice": {
+        "sendFailed": "Tidak dapat mengirim rekaman itu.",
+        "sendFailedHint": "Coba lagi, atau buang.",
+        "waitingForMicrophone": "Menunggu mikrofon...",
+        "microphone": "Mikrofon...",
+        "transcribing": "Mentranskripsi...",
+        "hideTranscript": "Sembunyikan transkrip",
+        "transcript": "Transkrip",
+        "copyTranscript": "Salin transkrip",
+        "pause": "Jeda",
+        "play": "Putar pesan suara",
+        "seek": "Geser",
+        "record": "Rekam pesan suara",
+        "discard": "Buang",
+        "discardLabel": "Buang rekaman",
+        "retry": "Coba lagi",
+        "send": "Kirim",
+        "retryLabel": "Coba kirim rekaman lagi",
+        "sendLabel": "Kirim rekaman",
+        "unsupported": "Pesan suara tidak didukung di browser ini.",
+        "microphoneBlocked": "Akses mikrofon diblokir. Izinkan di pengaturan browser untuk merekam.",
+        "noMicrophone": "Tidak ada mikrofon.",
+        "startFailed": "Tidak dapat mulai merekam.",
+        "nothingHeard": "Tidak terdengar apa pun di rekaman itu.",
+        "voiceMessageFailed": "Tidak dapat mengirim pesan suara.",
+        "nothingRecorded": "Tidak ada yang terekam."
+    },
+    "agentInstall": {
+        "started": "Instalasi dimulai",
+        "complete": "Instalasi selesai",
+        "viewGuide": "Lihat panduan",
+        "guideTitle": "Panduan instalasi {name}"
+    },
+    "setupEvents": {
+        "notificationSent": "Mengirimi Anda notifikasi",
+        "read": "Dibaca",
+        "schedulesOn": "{count, plural, other {# jadwal aktif}}",
+        "triggersOn": "{count, plural, other {# pemicu aktif}}",
+        "setUp": "{name} sudah disiapkan",
+        "setupComplete": "Penyiapan selesai",
+        "connectedHint": "Terhubung, coworker bisa memakainya",
+        "signInHint": "Masuk sekali agar coworker bisa memakainya",
+        "connected": "Terhubung",
+        "signIn": "Masuk"
+    },
+    "takeover": {
+        "opened": "Browser terbuka di desktop coworker Anda. Kembali ke sini setelah selesai.",
+        "opensSite": "Membuka {site} di browser coworker, untuk Anda kendalikan.",
+        "opens": "Membuka browser coworker, untuk Anda kendalikan.",
+        "skipLabel": "Lewati pengambilalihan browser",
+        "privacy": "Akun yang Anda masuki tetap di browser coworker ini di mesin Anda.",
+        "openAgain": "Buka lagi",
+        "closing": "Menutup…",
+        "done": "Selesai",
+        "skip": "Lewati",
+        "openBrowser": "Buka browser"
+    },
+    "video": {
+        "play": "Putar {name}",
+        "pause": "Jeda {name}",
+        "previewUnavailable": "Pratinjau tidak tersedia",
+        "openFullScreen": "Buka {name} layar penuh"
+    },
+    "tool": {
+        "error": "Kesalahan",
+        "output": "Output",
+        "input": "Input",
+        "completedIn": "Selesai dalam {duration}"
+    },
+    "webhookRun": {
+        "label": "Webhook diterima",
+        "viewPrompt": "Lihat prompt",
+        "viewPayload": "Lihat payload",
+        "promptTitle": "Prompt {name}",
+        "payloadTitle": "Payload {name}"
+    },
+    "triggerOrigin": {
+        "active": "Aktif",
+        "paused": "Dijeda",
+        "url": "URL",
+        "copyUrl": "Salin URL",
+        "calls": "Panggilan",
+        "callsValue": "{count, plural, other {# panggilan}}, terakhir {when}",
+        "callsNever": "Belum pernah dipanggil",
+        "when": "Kapan",
+        "lastRun": "Eksekusi terakhir",
+        "lastRunNever": "Belum pernah berjalan",
+        "instruction": "Instruksi",
+        "openInTriggers": "Buka di Pemicu",
+        "openInScheduled": "Buka di Terjadwal",
+        "webhookDeleted": "Webhook ini sudah tidak ada",
+        "routineDeleted": "Tugas rutin ini sudah tidak ada",
+        "webhookDeletedDescription": "Dihapus setelah eksekusi ini.",
+        "routineDeletedDescription": "Dihapus setelah eksekusi ini."
+    },
+    "question": {
+        "tooManyFiles": "Maksimal {max} file yang bisa dilampirkan. {rejected} tidak ditambahkan.",
+        "uploadsFailed": "{count, plural, other {# lampiran tidak dapat diunggah. Coba lagi atau hapus sebelum menjawab.}}"
+    },
+    "queued": {
+        "stopping": "Menghentikan eksekusi saat ini",
+        "badge": "Antre",
+        "attachmentsOnly": "Hanya lampiran",
+        "sendNowStops": "Kirim sekarang, hentikan eksekusi saat ini",
+        "sendNow": "Kirim sekarang",
+        "sendNowLabel": "Kirim pesan antrean sekarang",
+        "remove": "Hapus",
+        "removeLabel": "Hapus pesan dari antrean",
+        "badgeCount": "Antre · {count}",
+        "order": "Dikirim satu per satu, berurutan",
+        "clear": "Kosongkan",
+        "clearLabel": "Hapus semua pesan antrean",
+        "reorderRole": "pesan antrean",
+        "reorderInstructions": "Tekan Spasi untuk mengangkat pesan, tombol panah untuk memindahkan, Spasi lagi untuk meletakkan, Escape untuk mengembalikan.",
+        "reorderPicked": "Pesan {position} dari {count} diangkat",
+        "reorderMoved": "Kini di posisi {position} dari {count}",
+        "reorderDropped": "Diletakkan di posisi {position} dari {count}",
+        "reorderCancelled": "Dikembalikan ke posisi semula"
+    },
+    "side": {
+        "command": "Tanya sampingan",
+        "commandDescription": "Pertanyaan singkat, {name} tetap bekerja",
+        "strip": "{name} tetap bekerja · tidak masuk percakapan",
+        "exit": "Kembali ke pesan biasa",
+        "badge": "Sampingan",
+        "close": "Tutup (Esc)",
+        "closeLabel": "Tutup",
+        "answering": "{name} sedang menjawab…",
+        "footer": "Tidak masuk percakapan · Esc untuk menutup",
+        "errors": {
+            "engineOutdated": "Mesin workspace belum bisa menjawab sampingan. Mesin diperbarui sendiri, coba lagi nanti.",
+            "budget": "Kredit {brand} sudah habis, jadi {name} tidak bisa menjawab.",
+            "planLimit": "Paket model ini mencapai batas penggunaan. Pilih model lain dan tanya lagi.",
+            "sessionNotFound": "Percakapan ini sudah tidak ada. Buka lagi untuk bertanya sampingan.",
+            "failed": "{name} tidak bisa menjawab. Coba lagi.",
+            "noAi": "Saat ini tidak ada AI yang bisa dipakai, jadi {name} tidak bisa menjawab."
+        }
+    },
+    "quote": {
+        "reply": "Balas",
+        "replyToBubble": "Balas gelembung ini",
+        "placeholder": "Balas bagian ini…",
+        "remove": "Hapus kutipan",
+        "you": "Anda",
+        "showSource": "Buka pesan yang dikutip"
+    },
+    "context": {
+        "usedLabel": "Konteks terpakai: {percent}%",
+        "title": "Konteks",
+        "input": "Input",
+        "cached": "Dari cache",
+        "reasoning": "Penalaran",
+        "output": "Output",
+        "total": "Total",
+        "conversation": "Percakapan ini"
+    },
+    "feedback": {
+        "negativeTitle": "Beri masukan negatif",
+        "positiveTitle": "Beri masukan positif",
+        "categoryLabel": "Masalah jenis apa yang ingin Anda laporkan?",
+        "categoryPlaceholder": "Pilih…",
+        "detailsLabel": "Berikan detail",
+        "negativePlaceholder": "Apa yang tidak memuaskan dari respons ini?",
+        "positivePlaceholder": "Apa yang memuaskan dari respons ini?",
+        "disclaimer": "Mengirim laporan ini membagikan percakapan ini ke tim {brand} agar kami bisa menyempurnakan coworker Anda.",
+        "cancel": "Batal",
+        "submit": "Kirim",
+        "categories": {
+            "ui_bug": "Bug tampilan",
+            "did_not_follow": "Tidak mengikuti permintaan",
+            "not_factual": "Tidak sesuai fakta",
+            "incomplete": "Respons tidak lengkap",
+            "wrong_tool": "Salah alat atau aplikasi",
+            "tool_error": "Kesalahan alat atau koneksi",
+            "too_slow": "Terlalu lambat",
+            "memory": "Masalah memori",
+            "other": "Lainnya"
+        },
+        "removeFailed": "Tidak dapat menghapus masukan",
+        "saveFailed": "Tidak dapat menyimpan masukan",
+        "thanks": "Terima kasih atas masukannya"
+    },
+    "providerError": {
+        "fallbackTitle": "Terjadi kesalahan",
+        "runInFlight": "Eksekusi sebelumnya masih menahan percakapan ini. Hentikan untuk mengirim pesan.",
+        "stop": {
+            "title": "Hentikan eksekusi ini",
+            "cta": "Hentikan",
+            "description": "Membebaskan percakapan untuk pesan Anda."
+        },
+        "newConversation": {
+            "title": "Mulai percakapan baru",
+            "cta": "Percakapan baru",
+            "description": "Membuka percakapan baru dengan coworker ini."
+        },
+        "restore": {
+            "title": "Pulihkan percakapan ini",
+            "cta": "Pulihkan",
+            "description": "Mengembalikannya ke daftar dan mengirim pesan lagi."
+        },
+        "continue": {
+            "title": "Lanjutkan eksekusi",
+            "cta": "Lanjutkan",
+            "description": "Melanjutkan dari titik eksekusi terputus."
+        },
+        "retry": {
+            "title": "Coba lagi",
+            "cta": "Coba lagi",
+            "description": "Mengirim pesan terakhir lagi."
+        },
+        "switch": {
+            "title": "Ganti ke model lain",
+            "cta": "Ganti",
+            "descriptionModel": "Pilih model lain untuk coworker ini.",
+            "descriptionConnection": "Pilih koneksi lain di workspace ini."
+        },
+        "reconnect": {
+            "title": "Hubungkan ulang",
+            "cta": "Hubungkan ulang",
+            "description": "Masuk lagi di koneksi yang dipakai coworker ini.",
+            "descriptionReplaceKey": "Tempel kunci baru di koneksi yang dipakai coworker ini."
+        }
+    },
+    "budget": {
+        "title": "Kredit {brand}",
+        "paused": {
+            "title": "Kredit {brand} dijeda",
+            "body": "Coworker tidak bisa memakai model {brand} atau data berbayar sampai seseorang melanjutkannya.",
+            "actionTitle": "Lanjutkan kredit {brand}",
+            "actionDescription": "Pengeluaran langsung berjalan lagi.",
+            "cta": "Lanjutkan"
+        },
+        "preTrial": {
+            "body": "{credits, plural, other {# kredit}} dari akun baru sudah habis. Berlangganan untuk membuka sisanya.",
+            "actionDescription": "Coworker tetap bekerja, batalkan kapan saja."
+        },
+        "subscribe": {
+            "title": "Berlangganan sekarang",
+            "cta": "Berlangganan",
+            "descriptionTrial": "Mengakhiri uji coba hari ini. {credits, plural, other {# kredit}} termasuk setiap bulan.",
+            "description": "{credits, plural, other {# kredit}} termasuk setiap bulan."
+        },
+        "topUp": {
+            "title": "Isi ulang kredit {brand}",
+            "cta": "Isi ulang",
+            "description": "Atau tunggu, direset bulan depan."
+        },
+        "usedUp": {
+            "noCredit": "Workspace ini belum punya kredit {brand}.",
+            "trial": "{credits, plural, other {# kredit}} uji coba gratis sudah habis.",
+            "period": "Kredit {brand} untuk periode ini sudah habis."
+        },
+        "ownConnection": {
+            "body": "Percakapan ini berjalan di {brand}, padahal paket {plan} Anda terhubung."
+        },
+        "runOn": "Jalankan di {plan}",
+        "or": "Atau",
+        "connectProvider": {
+            "body": "Sudah membayar Claude atau ChatGPT? Jalankan coworker dengan paket itu, tanpa biaya tambahan di sini.",
+            "claude": "Hubungkan Claude",
+            "chatgpt": "Hubungkan ChatGPT"
+        },
+        "subscribeToKeepWorking": "Berlangganan agar coworker tetap bekerja.",
+        "resetsNextMonth": "Direset bulan depan.",
+        "lifetime": {
+            "ownConnection": "Paket seumur hidup berjalan dengan AI Anda sendiri, dan paket {plan} terhubung.",
+            "connectProvider": "Paket seumur hidup berjalan dengan AI Anda sendiri. Tambahkan kunci API, atau hubungkan ChatGPT, agar coworker tetap bekerja.",
+            "connectProviderWithClaude": "Paket seumur hidup berjalan dengan AI Anda sendiri. Tambahkan kunci API, atau hubungkan Claude atau ChatGPT, agar coworker tetap bekerja.",
+            "apiKeyTitle": "Gunakan kunci API",
+            "apiKeyDescription": "Anthropic, OpenAI, Google, OpenRouter, atau endpoint kustom.",
+            "apiKeyCta": "Tambah kunci",
+            "body": "Paket seumur hidup memakai AI Anda sendiri.",
+            "connectTitle": "Hubungkan AI Anda",
+            "connectDescription": "Kunci API atau ChatGPT.",
+            "connectDescriptionWithClaude": "Kunci API, Claude, atau ChatGPT.",
+            "connectCta": "Hubungkan"
+        },
+        "trial": {
+            "onPro": "Anda memakai Pro.",
+            "resuming": "Coworker Anda melanjutkan tugasnya.",
+            "resumingNamed": "{name} melanjutkan tugasnya.",
+            "title": "Kredit uji coba habis",
+            "stopped": "{name} berhenti.",
+            "continueWithPro": "Lanjutkan dengan Pro · {price}/bln",
+            "useMyPlan": "Atau gunakan paket saya:"
+        }
+    },
+    "receipt": {
+        "status": {
+            "connected": "Terhubung",
+            "skipped": "Dilewati",
+            "notReconnected": "Belum terhubung ulang",
+            "notFound": "Tidak ditemukan",
+            "stored": "Tersimpan",
+            "approved": "Disetujui",
+            "notNow": "Nanti saja"
+        },
+        "apps": {
+            "title": "Aplikasi",
+            "meta": "{connected} dari {total} terhubung",
+            "insteadOf": "Sebagai ganti {name}"
+        },
+        "answers": {
+            "title": {
+                "one": "Jawaban",
+                "other": "Jawaban"
+            },
+            "meta": "{answered} dari {total} dijawab"
+        },
+        "keys": {
+            "title": "Kunci",
+            "meta": "{stored} dari {total} tersimpan",
+            "note": "Disimpan di Box. Coworker hanya melihat namanya.",
+            "vaultNote": "Disimpan di Vault. Chief of Staff hanya melihat namanya."
+        },
+        "approvals": {
+            "title": {
+                "one": "Persetujuan",
+                "other": "Persetujuan"
+            },
+            "metaBoth": "{approved} disetujui, {declined} nanti saja",
+            "metaApproved": "{approved} disetujui",
+            "metaDeclined": "{declined} nanti saja"
+        },
+        "mcp": {
+            "title": "Server MCP"
+        },
+        "takeover": {
+            "handedBackOn": "Anda menyerahkan kembali browser di {url}",
+            "handedBack": "Anda menyerahkan kembali browser"
+        },
+        "dismissed": {
+            "service": "Anda menutup penyiapan aplikasi",
+            "question": "Anda melewati pertanyaan",
+            "secret": "Anda menolak membagikan kunci",
+            "mcp": "Anda melewati proses masuk",
+            "takeover": "Anda menyerahkan browser ke coworker Anda",
+            "feature": "Permintaan tidak dikirim",
+            "health": "Data kesehatan tidak dibagikan"
+        },
+        "computer": {
+            "status": {
+                "allowed": "Diizinkan",
+                "always": "Selalu diizinkan",
+                "denied": "Ditolak"
+            },
+            "screen": "Layar, mouse, dan keyboard"
+        },
+        "screen": {
+            "using": "{coworker} sedang menggunakan {window}",
+            "used": "{end, select, taken_back {{coworker} menggunakan {window}, Anda mengambilnya kembali} stopped {{coworker} menggunakan {window}, dihentikan dari chat} done {{coworker} menggunakan {window}, lalu mengembalikannya} other {{coworker} menggunakan {window}}}",
+            "stop": "Hentikan",
+            "denied": "Menolak akses layar <computer></computer>"
+        }
+    },
+    "agentChat": {
+        "stopFailed": "Tidak dapat menghentikan eksekusi saat ini. Pesan Anda akan dikirim setelah eksekusi selesai.",
+        "stopRunFailed": "Gagal menghentikan eksekusi",
+        "selectModel": "Pilih model untuk memulai: buka menu model di bawah.",
+        "emptyTitle": "Mulai percakapan",
+        "emptyDescription": "Kirim pesan ke coworker ini",
+        "runStoppedResponding": "Eksekusi berhenti merespons. Hentikan untuk mengirim pesan lain.",
+        "continueWhereLeftOff": "Lanjutkan dari bagian terakhir.",
+        "alwaysAllowFailed": "Tidak dapat mengaktifkan \"Belanja tanpa bertanya\". Persetujuan ini tetap berlaku, hingga sebesar perkiraannya."
+    },
+    "promptInput": {
+        "tooLarge": "{count, plural, =1 {{names} terlalu besar untuk dilampirkan.} =2 {{names} terlalu besar untuk dilampirkan.} other {{names} dan {more} lainnya terlalu besar untuk dilampirkan.}}",
+        "noMatchingFiles": "Tidak ada file berjenis sesuai.",
+        "tooManyFiles": "Anda dapat melampirkan hingga {max} file. {rejected} tidak ditambahkan.",
+        "uploadFiles": "Unggah file",
+        "dropFiles": "Lepaskan file untuk melampirkan",
+        "placeholder": "Apa yang ingin Anda ketahui?",
+        "stop": "Hentikan",
+        "submit": "Kirim"
+    },
+    "spend": {
+        "estimatedTotal": "Perkiraan total",
+        "creditsUnit": "{count, plural, other {kredit}}",
+        "creditsLeft": "Sisa {amount} {count, plural, other {kredit}}",
+        "creditsMissing": "Kurang {amount}",
+        "notNow": "Nanti saja",
+        "alwaysAllow": "Selalu izinkan",
+        "approveOnce": "Setujui sekali",
+        "addCredits": "Tambah kredit",
+        "receipt": {
+            "approvedOnce": "Disetujui sekali",
+            "alwaysAllowed": "Selalu diizinkan",
+            "notNow": "Nanti saja",
+            "ofTotal": "/ {amount} {count, plural, other {kredit}}"
+        }
+    },
+    "computerAccess": {
+        "titleCommand": "Jalankan perintah di <computer></computer>",
+        "titleCommands": "Jalankan {count} perintah di <computer></computer>",
+        "titleScreen": "Gunakan layar <computer></computer>",
+        "deny": "Tolak",
+        "allow": "Izinkan",
+        "alwaysAllow": "Selalu izinkan {program}",
+        "interpreterWarning": "Ini mengizinkan semua kode yang dijalankan {program}",
+        "alwaysFailed": "Tidak dapat menyimpan aturan di komputer: diizinkan sekali ini saja.",
+        "titleFiles": "{count, plural, =1 {Gunakan file di <computer></computer>} other {Gunakan # file di <computer></computer>}}",
+        "alwaysAllowFolder": "Selalu izinkan folder ini",
+        "folderNote": "“Selalu” mengizinkan semua file di {folder}",
+        "inFolder": "Di {folder}",
+        "titleWindow": "{coworker, select, none {Gunakan {app} di <computer></computer>} other {{coworker} ingin menggunakan {app} di <computer></computer>}}",
+        "onlyThisWindow": "Hanya jendela ini",
+        "screenNote": "Mouse dan keyboard Anda dipakai sampai selesai. Gerakkan mouse untuk mengambilnya kembali.",
+        "screenGrant": {
+            "allowOnce": "Izinkan sekali",
+            "moreDurations": "Izinkan lebih lama",
+            "allWindows": "Semua jendela {app}",
+            "routinesOff": "Tugas rutin tetap tidak akan menggunakannya: komputer ini hanya bekerja saat ada orang di chat",
+            "menu": {
+                "hour": "Selama 1 jam",
+                "tonight": "Sampai malam ini",
+                "always": "Selalu"
+            }
+        }
+    },
+    "computerLink": {
+        "title": "Tautkan komputer Anda",
+        "askedBy": "{coworker} memerlukan komputer Anda",
+        "name": "Nama",
+        "handle": "Di chat: <handle></handle>",
+        "guarded": "Setiap program baru meminta persetujuan Anda terlebih dahulu. Jeda atau putuskan tautan kapan saja.",
+        "webHint": "Instal aplikasi desktop {brand} dan buka chat ini di sana: tertaut dengan satu klik.",
+        "link": "Tautkan komputer ini",
+        "linking": "Menautkan…",
+        "getApp": "Dapatkan aplikasi desktop",
+        "notNow": "Nanti saja",
+        "linked": "{coworker, select, none {Tertaut sebagai <handle></handle>} other {Tertaut sebagai <handle></handle>, {coworker} melanjutkan}}",
+        "skipped": "Belum ditautkan untuk saat ini"
+    },
+    "health": {
+        "title": "Data kesehatan Anda diperlukan",
+        "askedBy": "{coworker} memerlukan data kesehatan Anda",
+        "onPhone": "Jawab dari aplikasi {brand} di ponsel Anda.",
+        "notNow": "Nanti saja",
+        "shared": "{coworker, select, none {Dibagikan} other {Dibagikan dengan {coworker}}}",
+        "kinds": {
+            "steps": "Langkah",
+            "sleep": "Tidur",
+            "heart": "Detak jantung",
+            "workouts": "Olahraga"
+        }
+    },
+    "computerJob": {
+        "state": {
+            "running": "Berjalan",
+            "succeeded": "Selesai",
+            "failed": "Gagal",
+            "stopped": "Dihentikan",
+            "lost": "Terputus",
+            "offline": "Komputer offline",
+            "gone": "Tidak tersedia"
+        },
+        "stop": "Hentikan",
+        "offlineNote": "Tugas tetap berjalan di sana. Coworker akan mendapat kabar saat komputer kembali.",
+        "lostNote": "{brand} ditutup di komputer saat tugas berjalan.",
+        "goneNote": "Tugas ini tidak dapat dibaca lagi: komputer telah dihapus, atau tidak lagi mengenali tugasnya."
+    },
+    "jobEnd": {
+        "label": "Tugas berakhir di <computer>#{handle}</computer>",
+        "viewReport": "Lihat laporan",
+        "reportTitle": "Laporan dari #{computer}"
+    },
+    "callEnd": {
+        "failed": "Gagal",
+        "answered": "Dijawab",
+        "viewReport": "Lihat laporan"
+    },
+    "meeting": {
+        "event": {
+            "joined": "Bergabung",
+            "waiting": "Menunggu diizinkan masuk",
+            "admitted": "Diizinkan masuk",
+            "posted": "Menulis di chat panggilan",
+            "left": "Keluar",
+            "recapSent": "Ringkasan terkirim",
+            "failed": "Tidak dapat bergabung"
+        },
+        "failure": {
+            "invalidLink": "Link ini tidak membuka panggilan",
+            "denied": "Penyelenggara menolaknya",
+            "removed": "Dikeluarkan dari panggilan",
+            "unavailable": "Tidak dapat menjangkau panggilan",
+            "cancelled": "Panggilan perlu mesin lebih besar",
+            "busy": "Sudah berada di panggilan lain"
+        },
+        "open": "Buka panggilan",
+        "leave": "Tinggalkan",
+        "retry": "Coba lagi",
+        "actions": "{count, plural, =0 {Tidak ada tindakan} other {# tindakan}}",
+        "needsMachine": {
+            "title": "Tersedia mulai {size}",
+            "description": "Panggilan perlu mesin lebih besar",
+            "upgrade": "Beralih ke {size}"
+        }
+    },
+    "featureRequest": {
+        "kinds": {
+            "feature": "Fitur",
+            "bug": "Bug",
+            "improvement": "Peningkatan"
+        },
+        "today": "<strong>Saat ini:</strong> {workaround}",
+        "notNow": "Nanti saja",
+        "edit": "Edit",
+        "done": "Selesai",
+        "send": "Kirim ke tim",
+        "titleLabel": "Judul",
+        "descriptionLabel": "Deskripsi",
+        "sent": "Dikirim ke tim {brand}: <muted>{title}</muted>",
+        "reviewIt": "Tinjau",
+        "sendFailed": "Tidak dapat mengirim permintaan. Coba lagi."
+    },
+    "screenStep": {
+        "label": {
+            "look": "Melihat {app} di #{computer}",
+            "click": "Mengeklik di {app}",
+            "clickOn": "Mengeklik “{target}” di {app}",
+            "doubleClick": "Mengeklik dua kali di {app}",
+            "rightClick": "Mengeklik kanan di {app}",
+            "move": "Menunjuk di {app}",
+            "drag": "Menyeret di {app}",
+            "type": "Mengetik di {app}",
+            "typing": "Sedang mengetik di {app}",
+            "key": "Menekan {keys} di {app}",
+            "scroll": "Menggulir {direction, select, up {ke atas} left {ke kiri} right {ke kanan} other {ke bawah}} di {app}",
+            "gaveBack": "Mengembalikan layar",
+            "takenBack": "Layar diambil kembali",
+            "stopped": "Kendali layar dihentikan",
+            "ended": "Kendali layar berakhir",
+            "needsYes": "Meminta akses layar #{computer}",
+            "outsideWindow": "Klik di luar {app} ditolak",
+            "locked": "#{computer} terkunci",
+            "asleep": "Layar #{computer} mati",
+            "paused": "#{computer} dijeda",
+            "offline": "#{computer} offline",
+            "screenRecordingOff": "Perekaman Layar nonaktif di #{computer}",
+            "accessibilityOff": "Aksesibilitas nonaktif di #{computer}",
+            "notShared": "#{computer} tidak membagikan layarnya",
+            "refused": "Ditolak di #{computer}",
+            "notDone": "Langkah tidak dilakukan di {app}"
+        },
+        "why": {
+            "outsideWindow": "Hanya jendela yang dipilih: {title}",
+            "locked": "Buka kuncinya, lalu minta lagi",
+            "asleep": "Gerakkan mouse di sana, lalu minta lagi",
+            "paused": "Seseorang menjedanya dari komputer",
+            "offline": "Aplikasi {brand} tidak berjalan di komputer itu",
+            "screenRecordingOff": "Aktifkan di Akun saya, Komputer ini",
+            "notShared": "Aktifkan Kendali layar di aplikasi desktop {brand}",
+            "refused": "Coworker berhenti di situ"
+        },
+        "captureGone": "Tangkapan ini sudah tidak disimpan",
+        "captureAlt": "Jendela yang dilihat coworker"
+    },
+    "audio": {
+        "play": "Putar {name}",
+        "pause": "Jeda {name}",
+        "seek": "Cari posisi di {name}",
+        "download": "Unduh {name}"
+    },
+    "fork": {
+        "forkedNew": "Dicabangkan ke percakapan baru",
+        "open": "Buka",
+        "forkedFrom": "Dicabangkan dari"
+    },
+    "conversationLink": {
+        "open": "Buka",
+        "openTitle": "Buka {title}",
+        "archived": "Diarsipkan",
+        "withCoworker": "Dengan {name} · {when}",
+        "found": "Percakapan ditemukan"
+    },
+    "reactions": {
+        "chip": "{emoji}, {count, plural, other {# orang}}{mine, select, true {, termasuk Anda} other {}}",
+        "names": {
+            "thumbsUp": "Jempol",
+            "heart": "Hati",
+            "laugh": "Tertawa",
+            "surprise": "Terkejut",
+            "sad": "Sedih",
+            "thanks": "Terima kasih",
+            "fire": "Api",
+            "party": "Pesta"
+        }
+    },
+    "call": {
+        "callName": "Panggil {name}",
+        "calling": "Memanggil…",
+        "listening": "Mendengarkan",
+        "thinking": "Berpikir…",
+        "speaking": "Berbicara",
+        "muted": "Dibisukan",
+        "mute": "Bisukan",
+        "unmute": "Bunyikan",
+        "end": "Akhiri panggilan",
+        "showCaptions": "Tampilkan teks",
+        "hideCaptions": "Sembunyikan teks",
+        "interrupt": "Sela",
+        "microphoneBlocked": "Izinkan mikrofon di browser untuk berbicara dengan {name}.",
+        "transcriptionFailed": "Ucapan tidak tertangkap. Ucapkan lagi.",
+        "sendFailed": "Jawaban terhenti. Ucapkan lagi.",
+        "pill": {
+            "back": "Kembali ke panggilan dengan {name}"
+        }
+    },
+    "readAloud": {
+        "reading": "Membacakan",
+        "stop": "Hentikan"
+    }
+}

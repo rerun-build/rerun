@@ -1,0 +1,277 @@
+{
+    "language": {
+        "field": "Bahasa",
+        "coworkers": "Hanya untuk Anda: coworker memakai bahasa workspace.",
+        "appLanguage": "Bahasa aplikasi",
+        "automatic": "Otomatis",
+        "automaticHint": "Mengikuti browser Anda: {language}.",
+        "chosen": "Pilihan Anda, di semua perangkat Anda.",
+        "failed": "Tidak dapat mengganti bahasa. Coba lagi."
+    },
+    "display": {
+        "title": "Tampilan",
+        "thisDevice": "Hanya di perangkat ini, langsung diterapkan.",
+        "theme": "Tema",
+        "font": "Font",
+        "fontDefault": "Default",
+        "fontSystem": "Sistem",
+        "fontSerif": "Serif",
+        "themeHint": "Terang, gelap, atau ikuti sistem.",
+        "chatTextSize": "Ukuran teks chat",
+        "chatTextSizeHint": "Hanya ukuran pesan chat yang berubah.",
+        "small": "Kecil",
+        "default": "Default",
+        "large": "Besar",
+        "sidebar": "Bilah samping",
+        "sidebarCoworkers": "Coworker",
+        "sidebarConversations": "Percakapan",
+        "chatWidth": "Lebar chat",
+        "wide": "Lebar",
+        "full": "Penuh",
+        "enterKey": "Tombol Enter",
+        "enterKeySend": "Kirim",
+        "enterKeyNewLine": "Baris baru",
+        "enterKeySendHint": "Shift + Enter untuk baris baru",
+        "enterKeyNewLineHint": "{mod} + Enter untuk mengirim",
+        "contextGauge": "Pengukur konteks",
+        "contextGaugeHint": "Seberapa penuh percakapan, di kotak pesan.",
+        "linksHint": "Tempat link di chat dibuka.",
+        "animations": "Animasi",
+        "reduceMotion": "Kurangi gerakan",
+        "reduceMotionHint": "Jendela dan daftar muncul tanpa gerakan.",
+        "reduceMotionSystem": "Sistem Anda sudah mengurangi gerakan",
+        "holidayTheme": "Tema liburan",
+        "holidayThemeHint": "Topi Santa dan salju, sampai 6 Januari",
+        "voice": "Suara",
+        "readAloud": "Bacakan balasan",
+        "readAloudHint": "Setiap balasan baru dari coworker dibacakan begitu tiba."
+    },
+    "microphone": {
+        "title": "Mikrofon",
+        "input": "Input",
+        "systemDefault": "Default sistem",
+        "numbered": "Mikrofon {index}"
+    },
+    "profile": {
+        "photo": "Foto",
+        "photoHelp": "Terlihat oleh rekan tim, di samping pesan dan kursor Anda.",
+        "dropPhoto": "Letakkan foto Anda",
+        "changePhoto": "Ganti foto",
+        "uploadPhoto": "Unggah foto",
+        "removePhoto": "Hapus",
+        "name": "Nama",
+        "namePlaceholder": "mis. Ada Lovelace",
+        "notAnImage": "Pilih file gambar.",
+        "failed": "Terjadi kesalahan. Coba lagi."
+    },
+    "signIn": {
+        "email": {
+            "title": "Email",
+            "empty": "Belum terhubung. Tambahkan untuk masuk dengan kode yang dikirim ke inbox Anda."
+        },
+        "phone": {
+            "title": "Telepon",
+            "empty": "Belum terhubung. Tambahkan nomor untuk masuk dengan kode lewat WhatsApp atau SMS.",
+            "otherAccount": "Nomor ini dipakai masuk ke akun {brand} lain. Ganti nomor di sana agar bisa masuk di sini lewat telepon."
+        },
+        "change": "Ganti",
+        "add": "Tambah",
+        "connect": "Hubungkan",
+        "disconnect": "Putuskan",
+        "connected": "Terhubung",
+        "notConnected": "Belum terhubung.",
+        "onlyMethod": "{provider} adalah satu-satunya metode masuk yang terhubung ke akun ini.",
+        "disconnectTitle": "Putuskan {provider}?",
+        "disconnectDescription": "Anda tidak akan bisa lagi masuk ke akun ini dengan {provider}. Metode masuk lainnya tetap berfungsi.",
+        "linkError": {
+            "identityTaken": "Akun {provider} ini sudah dipakai masuk ke akun {brand} lain.",
+            "denied": "{provider} tidak terhubung.",
+            "failed": "Tidak dapat menghubungkan {provider}. Coba lagi."
+        }
+    },
+    "delete": {
+        "consequences": {
+            "shared": {
+                "title": "Workspace bersama",
+                "description": "Anda keluar dari setiap workspace yang dipakai bersama tim. Tim tetap memilikinya, beserta coworker dan file-nya."
+            },
+            "own": {
+                "title": "Workspace milik Anda sendiri",
+                "description": "Workspace yang isinya hanya Anda berhenti selamanya: coworker dimatikan dan mesinnya dihapus beserta file-nya."
+            },
+            "signIn": {
+                "title": "Proses masuk",
+                "description": "Anda dikeluarkan dari semua perangkat. Email, akun Google, dan nomor telepon Anda dilepas, sehingga Anda bisa mendaftar lagi nanti."
+            }
+        },
+        "blocker": {
+            "current": "Langganannya masih diperpanjang. Batalkan di Penagihan sebelum menghapus akun.",
+            "other": "Langganannya masih diperpanjang. Beralih ke workspace ini lalu batalkan di Penagihan sebelum menghapus akun.",
+            "openBilling": "Buka penagihan"
+        },
+        "submit": "Hapus akun",
+        "failed": "Tidak dapat menghapus akun.",
+        "store": {
+            "title": "{store, select, apple {Langganan App Store} other {Langganan Google Play}}",
+            "cancel": "{store, select, apple {Langganan ini terus diperpanjang: batalkan di pengaturan iPhone Anda.} other {Langganan ini terus diperpanjang: batalkan di Play Store.}}"
+        }
+    },
+    "security": {
+        "twoStep": "Verifikasi dua langkah",
+        "on": "Aktif",
+        "off": "Nonaktif",
+        "onHint": "Saat masuk juga diminta kode atau kunci.",
+        "offHint": "Masuk hanya satu langkah. Tambahkan metode untuk melindungi akun.",
+        "remove": "Hapus",
+        "app": {
+            "title": "Aplikasi autentikator",
+            "description": "Kode 6 digit dari aplikasi Anda.",
+            "added": "Ditambahkan {date}",
+            "setUp": "Siapkan",
+            "removeTitle": "Hapus aplikasi autentikator?",
+            "removeDescription": "Kodenya tidak akan diminta lagi saat masuk."
+        },
+        "passkeys": {
+            "title": "Passkey",
+            "description": "Touch ID, Face ID, atau kunci keamanan.",
+            "add": "Tambah",
+            "addInBrowser": "Tambahkan passkey dari browser: aplikasi ini tidak bisa mengakses Touch ID atau Windows Hello.",
+            "notHere": "Passkey tidak tersedia di alamat ini.",
+            "rename": "Ganti nama",
+            "used": "Ditambahkan {added} · dipakai {used}",
+            "neverUsed": "{added} · belum dipakai",
+            "removeTitle": "Hapus {name}?",
+            "removeDescription": "Passkey ini tidak bisa lagi membuka akun Anda.",
+            "failed": "Passkey tidak ditambahkan. Coba lagi."
+        },
+        "lastMethod": "Ini metode terakhir Anda: verifikasi dua langkah akan nonaktif, dan kode cadangan tidak berlaku lagi.",
+        "backup": {
+            "title": "Kode cadangan",
+            "left": "Sisa {left, number} dari {total, number} · untuk masuk tanpa ponsel",
+            "few": "{left, plural, =0 {Kode habis} other {Tinggal # kode dari {total, number}}}: buat yang baru",
+            "newCodes": "Kode baru",
+            "newTitle": "Buat kode cadangan baru?",
+            "newDescription": "Kode lama tidak berlaku."
+        },
+        "sessions": {
+            "title": "Tempat Anda masuk",
+            "thisDevice": "Perangkat ini",
+            "signOut": "Keluar",
+            "signOutOthers": "Keluar di semua tempat lain",
+            "signOutOthersTitle": "Keluar di semua tempat lain?",
+            "signOutOthersDescription": "Semua browser dan aplikasi lain yang masuk ke akun ini harus masuk lagi.",
+            "signedOut": "Sudah keluar",
+            "activeNow": "Aktif sekarang",
+            "lastActive": "Aktif {ago}",
+            "lastActiveOn": "Terakhir aktif {date}",
+            "device": {
+                "browserOn": "{browser} di {os}",
+                "browser": "{browser}",
+                "browserOnOs": "Browser di {os}",
+                "desktopOn": "{brand} desktop di {os}",
+                "desktop": "{brand} desktop",
+                "ios": "{brand} untuk iPhone",
+                "android": "{brand} untuk Android",
+                "unknown": "Perangkat tidak dikenal"
+            }
+        },
+        "setup": {
+            "app": {
+                "title": "Siapkan aplikasi autentikator",
+                "scan": "Pindai dengan aplikasi Anda, atau ketik kuncinya.",
+                "copyKey": "Salin kunci",
+                "keyCopied": "Kunci disalin",
+                "codeLabel": "Kode 6 digit dari aplikasi Anda",
+                "confirm": "Konfirmasi",
+                "wrong": "Kode tidak cocok. Periksa jam di ponsel dan coba kode berikutnya.",
+                "qrAlt": "Kode QR untuk dipindai dengan aplikasi autentikator"
+            },
+            "codes": {
+                "title": "Simpan kode cadangan Anda",
+                "intro": "Jika ponsel dan passkey hilang, setiap kode bisa membuka akun satu kali. Kode tidak akan ditampilkan lagi.",
+                "copy": "Salin",
+                "download": "Unduh",
+                "saved": "Sudah saya simpan",
+                "copied": "Kode disalin",
+                "fileHeading": "Kode cadangan {brand} untuk {account}. Setiap kode membuka akun satu kali."
+            },
+            "passkey": {
+                "title": "Beri nama passkey ini",
+                "renameTitle": "Ganti nama passkey ini",
+                "added": "Passkey ditambahkan",
+                "hint": "Beri nama yang mudah dikenali di daftar.",
+                "save": "Simpan"
+            }
+        },
+        "passkeyNames": {
+            "mac": "Mac (Touch ID)",
+            "iphone": "iPhone (Face ID)",
+            "ipad": "iPad",
+            "windows": "Windows Hello",
+            "android": "Android",
+            "chromebook": "Chromebook",
+            "securityKey": "Kunci keamanan",
+            "passkey": "Passkey"
+        },
+        "password": {
+            "title": "Kata sandi",
+            "notSet": "Belum diatur",
+            "changed": "Diubah {date}",
+            "set": "Atur kata sandi",
+            "change": "Ubah",
+            "stepTitle": "Kata sandi",
+            "save": "Simpan kata sandi",
+            "saved": "Kata sandi disimpan"
+        }
+    },
+    "overview": {
+        "memberSince": "Anggota sejak {date}",
+        "changePhoto": "Ganti foto Anda",
+        "edit": "Edit profil",
+        "graph": {
+            "title": "{count, plural, other {# eksekusi dalam setahun terakhir}}",
+            "detail": "Anda hadir {days, plural, other {# hari}} · {streak, plural, =0 {belum ada rentetan saat ini} other {# hari berturut-turut saat ini}}, rekor Anda {record, plural, other {# hari}}",
+            "label": "{count, plural, other {# eksekusi dalam setahun terakhir}}",
+            "runs": "{count, plural, =0 {Tidak ada eksekusi} other {# eksekusi}}",
+            "here": "Anda hadir",
+            "less": "Sedikit",
+            "more": "Banyak"
+        },
+        "crew": {
+            "title": "Tim Anda",
+            "detail": "Coworker yang paling banyak membantu Anda tahun ini",
+            "runs": "{count, plural, other {# eksekusi}}"
+        },
+        "card": {
+            "subtitle": "Tahun {year} saya bersama coworker",
+            "hoursValue": "{hours} j",
+            "hoursLabel": "pekerjaan yang diserahkan",
+            "runsLabel": "{count, plural, other {eksekusi}}",
+            "daysLabel": "{count, plural, other {hari aktif}}",
+            "topValue": "Top {percent} %",
+            "topLabel": "workspace {brand}"
+        },
+        "share": {
+            "title": "Bagikan kartu Anda",
+            "withLink": "Setiap yang dibagikan membawa link referral Anda. Teman berlangganan lewat link itu: masing-masing dapat satu bulan.",
+            "withoutLink": "Unduh gambar tahun Anda, atau salin untuk diposting.",
+            "copy": "Salin",
+            "copyLink": "Salin link",
+            "copied": "Disalin",
+            "copyFailed": "Link tidak dapat disalin.",
+            "postX": "Posting di X",
+            "linkedin": "LinkedIn",
+            "download": "Unduh",
+            "copyImage": "Salin gambar",
+            "pictureFailed": "Gambar tidak dapat dibuat. Coba lagi.",
+            "postText": "Tahun {year} saya bersama coworker di {brand}",
+            "fileName": "{year}-saya-di-rerun.png"
+        },
+        "referrals": {
+            "count": "{count, plural, =0 {Belum ada yang mendaftar lewat link Anda} other {# orang mendaftar berkat Anda}}",
+            "none": "Teman yang berlangganan membuat Anda berdua dapat satu bulan.",
+            "statuses": "{subscribed, plural, other {# berlangganan}} · {trial, plural, other {# uji coba}}",
+            "months": "{count, plural, other {# bulan didapat}}"
+        }
+    }
+}

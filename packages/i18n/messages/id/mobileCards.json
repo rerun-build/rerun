@@ -1,0 +1,157 @@
+{
+    "agentPicker": {
+        "open": "{tab, select, chat {Buka Chat untuk {name}} actions {Buka Perlu ditangani untuk {name}} services {Buka Aplikasi untuk {name}} mcp {Buka MCP untuk {name}} skills {Buka Skill untuk {name}} data {Buka Database untuk {name}} memories {Buka Pengetahuan untuk {name}} files {Buka File untuk {name}} scheduled {Buka Tugas rutin untuk {name}} triggers {Buka Pemicu untuk {name}} other {{name}}}"
+    },
+    "meeting": {
+        "event": {
+            "joined": "Bergabung",
+            "waiting": "Menunggu diizinkan masuk",
+            "admitted": "Diizinkan masuk",
+            "posted": "Menulis di chat panggilan",
+            "left": "Keluar",
+            "recapSent": "Ringkasan terkirim",
+            "failed": "Tidak dapat bergabung"
+        },
+        "failure": {
+            "invalidLink": "Link ini tidak membuka panggilan",
+            "denied": "Host tidak mengizinkannya masuk",
+            "removed": "Dikeluarkan dari panggilan",
+            "unavailable": "Tidak dapat menghubungi panggilan",
+            "cancelled": "Panggilan butuh mesin lebih besar",
+            "busy": "Sedang di panggilan lain"
+        },
+        "open": "Buka panggilan",
+        "leave": "Keluar",
+        "retry": "Coba lagi",
+        "actions": "{count, plural, =0 {Tanpa tindakan} other {# tindakan}}",
+        "actionFailed": "Tidak dapat menghubungi panggilan",
+        "needsMachine": {
+            "title": "Tersedia mulai {size}",
+            "description": "Panggilan butuh mesin lebih besar"
+        },
+        "sizes": {
+            "small": "Kecil",
+            "medium": "Sedang",
+            "large": "Besar"
+        }
+    },
+    "connect": {
+        "added": "{name} ditambahkan",
+        "connectedNote": "Terhubung, coworker bisa memakainya",
+        "signInNote": "Masuk sekali agar coworker bisa memakainya",
+        "connected": "Terhubung",
+        "signingIn": "Sedang masuk…",
+        "signIn": "Masuk",
+        "connectNew": "Akun baru",
+        "signInNeeded": "Perlu masuk",
+        "unreachable": "Tidak terjangkau",
+        "couldNotConnect": "Tidak dapat menghubungkan {name}",
+        "notAdded": "Tidak ditambahkan",
+        "customServer": "Server MCP kustom",
+        "customServerAt": "Server MCP kustom · {host}",
+        "connecting": "Menghubungkan…",
+        "connect": "Hubungkan",
+        "installed": "{name} terinstal",
+        "availableNextTurn": "Tersedia di giliran berikutnya: {tools}"
+    },
+    "event": {
+        "notification": "Mengirim notifikasi kepada Anda",
+        "setUp": "{name} sudah disiapkan",
+        "setupComplete": "Penyiapan selesai",
+        "schedules": "{count, plural, other {# jadwal aktif}}",
+        "triggers": "{count, plural, other {# pemicu aktif}}",
+        "newBrainPage": "Halaman Brain baru: {title}",
+        "brainChange": "Perubahan pada Brain: {title}",
+        "proposedNote": "Diusulkan untuk ditinjau. Tidak ada yang berubah sampai seseorang menerimanya.",
+        "undone": "Diurungkan: {title}",
+        "undoneNote": "Versi sebelumnya sudah kembali.",
+        "undo": "Urungkan",
+        "undoFailed": "Tidak dapat mengurungkan perubahan ini",
+        "tryAgainShortly": "Coba lagi sebentar lagi."
+    },
+    "brain": {
+        "saved": "Brain diperbarui: {title}",
+        "created": "Halaman Brain baru: {title}",
+        "deleted": "Dihapus dari Brain: {title}",
+        "accepted": "Perubahan diterima: {title}",
+        "acceptedBy": "Perubahan {name} diterima: {title}",
+        "dismissed": "Perubahan diabaikan: {title}",
+        "dismissedBy": "Perubahan {name} diabaikan: {title}",
+        "notes": {
+            "saved": "Disimpan. Semua coworker membacanya mulai eksekusi berikutnya.",
+            "deleted": "Dihapus permanen beserta riwayat versinya.",
+            "accepted": "Disimpan. Semua coworker membacanya mulai eksekusi berikutnya.",
+            "dismissed": "Halaman tidak berubah."
+        }
+    },
+    "file": {
+        "open": "Buka {name}",
+        "play": "Putar {name}",
+        "pause": "Jeda {name}",
+        "seek": "Geser posisi di {name}",
+        "title": "{count, plural, =0 {File} =1 {File} other {# file}}",
+        "size": {
+            "b": "{value} B",
+            "kb": "{value} KB",
+            "mb": "{value} MB"
+        }
+    },
+    "skill": {
+        "remembering": "Mengingat",
+        "remembered": "Diingat",
+        "failed": "Tidak dapat mengingat ini",
+        "retry": "Coba lagi",
+        "dismiss": "Abaikan",
+        "notRemembered": "Tidak diingat",
+        "remember": "Ingat",
+        "no": "Tidak",
+        "hideDetails": "Sembunyikan detail",
+        "showDetails": "Tampilkan detail"
+    },
+    "sources": {
+        "count": "{count, plural, other {# sumber}}"
+    },
+    "table": {
+        "partial": "{shown} dari {total}",
+        "open": "Buka tabel",
+        "openTable": "Buka tabel {table}",
+        "rowsAndColumns": "{rows, plural, other {# baris}} · {columns, plural, other {# kolom}}",
+        "boxDatabase": "Database Box",
+        "empty": "Tabel ini belum punya baris."
+    },
+    "conversationLink": {
+        "open": "Buka",
+        "archived": "Diarsipkan",
+        "withCoworker": "Dengan {name} · {when}"
+    },
+    "published": {
+        "asksPublic": "{coworker} ingin siapa saja yang punya link bisa membukanya",
+        "keepPrivate": "Tetap privat",
+        "makePublic": "Jadikan publik",
+        "madePublicByYou": "Anda jadikan publik",
+        "madePublic": "Sudah publik",
+        "keptFor": "Khusus anggota {workspace}",
+        "unpublished": "Publikasi dibatalkan",
+        "copy": "Salin link",
+        "copied": "Disalin",
+        "open": "Buka",
+        "reload": "Muat ulang",
+        "updateFailed": "Tidak dapat memperbarui link",
+        "fallbackCoworker": "Coworker Anda",
+        "fallbackWorkspace": "Workspace",
+        "access": {
+            "public": "Siapa saja yang punya link",
+            "workspace": "Anggota {workspace}",
+            "password": "Siapa saja yang punya kata sandi",
+            "invited": "Hanya orang yang Anda undang"
+        }
+    },
+    "routineOffer": {
+        "title": "{name} menyelesaikan tugas pertamanya",
+        "text": "Ingin dikerjakan lagi tiap pagi tanpa perlu diminta? Jadikan tugas rutin dalam satu klik.",
+        "accept": "Ya, tiap pagi",
+        "notNow": "Nanti saja",
+        "created": "Tugas rutin dibuat: tiap pagi pukul 8",
+        "failed": "Tugas rutin tidak dapat dibuat. Coba lagi sebentar lagi."
+    }
+}

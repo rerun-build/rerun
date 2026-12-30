@@ -1,0 +1,21 @@
+{
+    "save": "Simpan",
+    "saving": "Menyimpan",
+    "cancel": "Batal",
+    "somethingWentWrong": "Terjadi kesalahan. Coba lagi.",
+    "backToDashboard": "Kembali ke dasbor",
+    "notFound": {
+        "title": "Halaman tidak ditemukan",
+        "body": "Halaman ini tidak ada atau sudah dipindahkan. Mari kembali ke jalur yang benar."
+    },
+    "crash": {
+        "title": "Terjadi kesalahan",
+        "body": "Halaman ini mengalami kesalahan tak terduga. Para coworker dan pekerjaan mereka aman. Muat ulang untuk melanjutkan.",
+        "reload": "Muat ulang"
+    },
+    "readFailed": {
+        "title": "Tidak dapat memuat ini",
+        "description": "Periksa koneksi Anda, lalu coba lagi.",
+        "retry": "Coba lagi"
+    }
+}

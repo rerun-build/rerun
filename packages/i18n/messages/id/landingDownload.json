@@ -1,0 +1,62 @@
+{
+    "title": "Unduh aplikasi desktop Rerun",
+    "eyebrow": "Aplikasi desktop",
+    "headline": "Rerun di desktop Anda",
+    "description": "Coworker Anda di jendela sendiri, dengan notifikasi, ikon di bilah menu atau system tray, dan Tanya cepat.",
+    "mac": "Unduh untuk macOS",
+    "windows": "Unduh untuk Windows",
+    "linux": "Unduh untuk Linux",
+    "allPlatforms": "Semua platform",
+    "alternatives": {
+        "macIntel": "Unduh untuk Mac dengan Intel",
+        "macAppleSilicon": "Unduh untuk Mac dengan Apple Silicon",
+        "windowsArm64": "Unduh untuk Windows di Arm",
+        "windowsX64": "Unduh untuk Windows x64"
+    },
+    "beta": "Beta",
+    "webApp": "Rerun juga berjalan di browser: <link>buka aplikasi web</link>.",
+    "platforms": {
+        "label": "Unduh",
+        "title": "macOS, Windows, dan Linux",
+        "mac": {
+            "name": "macOS",
+            "requirements": "macOS 13 atau lebih baru, Apple Silicon dan Intel.",
+            "appleSilicon": "Apple Silicon",
+            "intel": "Intel"
+        },
+        "windows": {
+            "name": "Windows",
+            "requirements": "Windows 10 atau lebih baru, x64 dan Arm.",
+            "warning": "Aplikasi Windows belum ditandatangani. Jika muncul \"Windows melindungi PC Anda\", klik Info selengkapnya, lalu Tetap jalankan.",
+            "x64": "x64",
+            "arm64": "Arm"
+        },
+        "linux": {
+            "name": "Linux",
+            "requirements": "x64. AppImage berjalan di sebagian besar distro dan memperbarui diri.",
+            "appImage": "AppImage",
+            "deb": ".deb (Debian, Ubuntu)",
+            "rpm": ".rpm (Fedora, openSUSE)"
+        }
+    },
+    "features": {
+        "label": "Nilai tambah aplikasi",
+        "title": "Semua isi Rerun, cukup satu pintasan",
+        "notifications": {
+            "title": "Notifikasi yang memanggil Anda kembali",
+            "body": "Coworker menghubungi Anda saat Anda di aplikasi lain, dan satu klik membuka percakapannya."
+        },
+        "quickAsk": {
+            "title": "Tanya cepat",
+            "body": "⌘⇧Space di Mac, Ctrl+Shift+Space di Windows dan Linux: tanya Chief of Staff dari aplikasi mana pun, jawabannya menunggu di Rerun."
+        },
+        "always": {
+            "title": "Selalu berjalan",
+            "body": "Jendela ditutup, Rerun tetap ada di bilah menu atau system tray, dengan jumlah hal yang menunggu Anda pada ikonnya."
+        }
+    },
+    "section": {
+        "iphone": "iPhone",
+        "android": "Android"
+    }
+}

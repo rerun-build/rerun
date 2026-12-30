@@ -1,0 +1,124 @@
+{
+    "generic": "Terjadi kesalahan. Coba kirim pesan Anda lagi.",
+    "modelAtCapacity": {
+        "title": "Model sedang penuh",
+        "message": "Model ini sedang tidak punya kapasitas. Coba lagi sebentar lagi atau pilih model lain."
+    },
+    "providerRefusal": {
+        "message": "Penyedia model menolak permintaan ini: “{reason}” Mengirimnya lagi akan menghasilkan jawaban yang sama, jadi beralihlah ke model lain untuk melanjutkan."
+    },
+    "opencodePrivacy": {
+        "title": "Diblokir oleh pengaturan OpenCode Anda",
+        "region": "Akun OpenCode Anda hanya mengizinkan model yang di-hosting di Eropa dan Amerika Serikat. Pilih Global di bagian Privacy di konsol OpenCode, atau pilih model lain.",
+        "training": "Akun OpenCode Anda menolak model yang dilatih dengan data yang dikirim kepadanya. Izinkan model tersebut di bagian Privacy di konsol OpenCode, atau pilih model lain."
+    },
+    "anthropicKeyNotScoped": {
+        "title": "Kunci Anthropic tidak terikat ke workspace",
+        "message": "Kunci ini berlaku di semua workspace dalam organisasi Anthropic-nya. Buat kunci di dalam satu workspace di Anthropic Console, lalu hubungkan ulang."
+    },
+    "kimi": {
+        "concurrency": {
+            "title": "Akun Kimi sedang sibuk",
+            "message": "Akun Kimi ini sedang menjawab permintaan lain. Kirim pesan Anda lagi setelah selesai."
+        },
+        "clientRefused": {
+            "title": "Kimi Code perlu diperbarui",
+            "message": "Kimi tidak lagi melayani versi Kimi Code ini. Perbarui engine, lalu coba lagi."
+        }
+    },
+    "titles": {
+        "budget": "Kredit {brand} habis",
+        "unauthorized": "Koneksi telah keluar",
+        "overloaded": "Penyedia kelebihan beban",
+        "context_window": "Percakapan terlalu panjang",
+        "provider_error": "Model tidak dapat menjawab",
+        "thinking_replay": "Eksekusi tidak dapat dilanjutkan",
+        "interrupted": "Eksekusi terputus",
+        "run_in_flight": "Percakapan ini masih sibuk",
+        "session_gone": "Percakapan tidak tersedia",
+        "session_archived": "Percakapan diarsipkan",
+        "machine_memory": "Memori mesin penuh",
+        "machine_disk": "Disk mesin penuh",
+        "machine_busy": "Mesin terlalu sibuk",
+        "machine_starting": "Mesin sedang menyala",
+        "tool_loop": "Coworker terjebak dalam pengulangan",
+        "connection_lost": "Koneksi terputus"
+    },
+    "messages": {
+        "budget": "Kredit {brand} untuk periode ini habis. Tambah kredit atau tunggu reset bulanan.",
+        "unauthorized": "Koneksi ini perlu masuk lagi sebelum coworker bisa berjalan.",
+        "overloaded": "Penyedia sedang kelebihan beban. Coba lagi sebentar lagi.",
+        "context_window": "Percakapan ini sudah tidak muat di model, dan mengirimnya lagi akan mengalami kendala yang sama. Beralih ke model dengan jendela konteks lebih besar, atau mulai percakapan baru.",
+        "provider_error": "Penyedia model menolak permintaan ini, dan mengirimnya lagi akan menghasilkan jawaban yang sama. Beralih ke model lain untuk melanjutkan.",
+        "thinking_replay": "Engine memutar ulang giliran ini dengan cara yang ditolak penyedia model. Ini bug engine, bukan model: mengganti model tidak akan membantu. Coba lagi, dan perbarui engine jika terus terjadi.",
+        "interrupted": "Eksekusi terputus sebelum sempat selesai.",
+        "session_gone": "Coworker ini tidak bisa lagi menjangkau percakapan ini, jadi pesan tidak dikirim. Mulai percakapan baru untuk melanjutkan.",
+        "session_archived": "Percakapan ini diarsipkan, jadi pesan tidak dikirim. Pulihkan untuk melanjutkan di sini.",
+        "machine_memory": "Memori mesin Anda penuh dan sebuah perintah dihentikan. Tutup browser yang tidak lagi diperlukan coworker, beri langkah yang lebih kecil, atau beralih ke mesin yang lebih besar.",
+        "machine_disk": "Disk mesin Anda penuh, jadi tidak ada lagi yang bisa disimpan. Hapus file yang tidak lagi diperlukan coworker, atau tambah penyimpanan.",
+        "machine_busy": "Mesin Anda terlalu sibuk untuk menjawab tepat waktu: terlalu banyak yang berjalan sekaligus. Coba lagi sebentar lagi, atau beralih ke mesin yang lebih besar.",
+        "machine_starting": "Mesin Anda sedang dimulai ulang dan belum siap. Coba lagi sebentar lagi.",
+        "tool_loop": "Coworker terus melakukan panggilan yang sama dan mendapat jawaban yang sama, jadi eksekusi dihentikan. Beralih ke model yang lebih kuat, atau ubah susunan permintaan Anda.",
+        "connection_lost": "Periksa koneksi Anda, lalu coba lagi."
+    },
+    "limits": {
+        "titles": {
+            "usageLimit": "Batas penggunaan tercapai",
+            "modelUnavailable": "{model} tidak tersedia",
+            "anyModelUnavailable": "Model tidak tersedia",
+            "modelNotInPlan": "{model} tidak termasuk dalam paket {plan} Anda",
+            "anyModelNotInPlan": "Model di luar paket {plan} Anda",
+            "credits": "Kredit penggunaan {plan} habis",
+            "spend": "Batas belanja {plan} tercapai",
+            "window": "Batas {window, select, weekly {mingguan} other {bulanan}} {plan} tercapai",
+            "model": "Batas {model} {plan} tercapai",
+            "claudeSession": "Batas sesi {plan} tercapai",
+            "usage": "Batas penggunaan {plan} tercapai",
+            "opencodeCredits": "Kredit OpenCode habis",
+            "opencodeNoGo": "Tidak ada langganan OpenCode Go",
+            "opencodeWindow": "Batas {window, select, weekly {mingguan} other {bulanan}} OpenCode Go tercapai",
+            "opencode": "Batas OpenCode Go tercapai",
+            "openaiCredits": "Kredit OpenAI API habis",
+            "anthropicCredits": "Kredit Anthropic API habis",
+            "anthropicSpend": "Batas belanja Anthropic API tercapai",
+            "grokNoSubscription": "Tidak ada langganan Grok",
+            "kimiNoPlan": "Tidak ada paket Kimi Code",
+            "googleFreeTier": "{model} tidak termasuk paket gratis Google",
+            "antigravityVerify": "Google perlu memverifikasi akun ini"
+        },
+        "messages": {
+            "openaiCredits": "Akun OpenAI API Anda tidak punya kredit tersisa. Tambah kredit di platform.openai.com, atau alihkan coworker ini ke model lain.",
+            "anthropicCredits": "Akun Anthropic API Anda tidak punya kredit tersisa. Tambah kredit di Anthropic Console pada bagian Billing, atau alihkan coworker ini ke model lain.",
+            "anthropicSpend": "Kunci Anthropic API Anda mencapai batas belanja yang ditetapkan di Anthropic Console. Naikkan batasnya di bagian Limits, atau alihkan coworker ini ke model lain.",
+            "grokNoSubscription": "Akun xAI ini tidak punya langganan Grok yang mencakup Grok Build. Berlangganan di grok.com, atau alihkan coworker ini ke penyedia lain.",
+            "kimiNoPlan": "Akun Kimi ini tidak punya paket yang mencakup Kimi Code. Berlangganan Plus atau lebih tinggi di kimi.com, atau alihkan coworker ini ke penyedia lain.",
+            "googleFreeTier": "Paket gratis Google tidak mencakup {model}. Aktifkan penagihan untuk kunci AI Studio Anda, atau pilih model lain.",
+            "chatgptCredits": "Workspace ChatGPT Anda tidak punya kredit tersisa. Tambah kredit di ChatGPT atau minta pemiliknya melakukannya, atau alihkan coworker ini ke model lain.",
+            "chatgptSpend": "Workspace ChatGPT Anda telah mencapai batas belanjanya. Pemiliknya bisa menaikkannya; sementara itu, alihkan coworker ini ke model lain.",
+            "opencodeCredits": "Tidak ada kredit Console tersisa. Tambah kredit di opencode.ai, atau pilih model Go untuk melanjutkan.",
+            "opencodeNoGo": "Kunci OpenCode ini tidak punya langganan Go aktif, jadi semua model Go ditolak, termasuk yang gratis. Berlangganan OpenCode Go, atau pilih model Console atau penyedia lain.",
+            "opencodeWindowResets": "Paket OpenCode Go Anda telah mencapai batas {window, select, weekly {mingguan} monthly {bulanan} other {5 jam}}. Batas direset {resetsAt}; sementara itu, beralih ke model Console atau penyedia lain.",
+            "opencodeWindow": "Paket OpenCode Go Anda telah mencapai batas {window, select, weekly {mingguan} monthly {bulanan} other {5 jam}}. Beralih ke model Console atau penyedia lain sampai batasnya direset.",
+            "modelUnavailable": "Koneksi ini tidak dapat menjalankan {model}. Pilih model lain untuk melanjutkan.",
+            "anyModelUnavailable": "Koneksi ini tidak dapat menjalankan model ini. Pilih model lain untuk melanjutkan.",
+            "modelNotInPlan": "Paket {plan} Anda tidak mencakup {model}. Pilih model lain untuk melanjutkan.",
+            "anyModelNotInPlan": "Paket {plan} Anda tidak mencakup model ini. Pilih model lain untuk melanjutkan.",
+            "usageLimit": "Langganan ini telah mencapai batas penggunaannya. Beralih ke model lain, atau tunggu batasnya direset.",
+            "credits": "Kredit penggunaan paket {plan} Anda sudah habis. Pilih model yang termasuk dalam paket Anda untuk melanjutkan.",
+            "spend": "Organisasi Anda telah mencapai batas belanja bulanan {plan}. Admin bisa menaikkannya; sementara itu, alihkan coworker ini ke model lain.",
+            "weeklyResets": "Paket {plan} Anda telah mencapai batas mingguan. Batas direset {resetsAt}; sementara itu, alihkan coworker ini ke model lain.",
+            "weekly": "Paket {plan} Anda telah mencapai batas mingguan. Alihkan coworker ini ke model lain sampai minggu berganti.",
+            "monthlyResets": "Paket {plan} Anda telah mencapai batas bulanan. Batas direset {resetsAt}; sementara itu, alihkan coworker ini ke model lain.",
+            "monthly": "Paket {plan} Anda telah mencapai batas bulanan. Alihkan coworker ini ke model lain sampai bulan berganti.",
+            "model": "Paket {plan} Anda telah mencapai batas {model}. Model {plan} lainnya tetap berjalan: beralih ke salah satunya.",
+            "sessionResets": "Paket {plan} Anda sudah menghabiskan jendela penggunaan saat ini. Jendela terisi lagi pukul {resetsAt}; sementara itu, alihkan coworker ini ke model lain.",
+            "session": "Paket {plan} Anda sudah menghabiskan jendela penggunaan saat ini. Jendela akan terisi sendiri; sementara itu, alihkan coworker ini ke model lain.",
+            "antigravityVerify": "Google menahan akun ini sampai diverifikasi. Buka Antigravity dengan akun ini dan kirim pesan, misalnya \"halo\": Google lalu memulai pemeriksaannya. Selesaikan, lalu kirim lagi pesan Anda di sini. Jika pemeriksaan tidak dimulai, konfirmasi usia Anda di {url} dan tunggu beberapa menit tanpa VPN atau proxy.",
+            "antigravityVerifyLink": "Google menahan akun ini sampai Anda memverifikasinya. Buka {url}, ikuti langkah dari Google, lalu kirim pesan Anda lagi."
+        }
+    },
+    "noAi": {
+        "title": "Tidak ada AI",
+        "message": "Saat ini tidak ada AI untuk dijalankan di sini. Hubungi pengelola workspace ini."
+    }
+}

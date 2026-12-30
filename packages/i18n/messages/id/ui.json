@@ -1,0 +1,35 @@
+{
+    "close": "Tutup",
+    "back": "Kembali",
+    "deleteConfirmTitle": "{label}?",
+    "command": {
+        "title": "Palet perintah",
+        "description": "Cari perintah untuk dijalankan..."
+    },
+    "phone": {
+        "code": "Kode telepon negara, ketik kode atau negara",
+        "noCountry": "Negara tidak ditemukan"
+    },
+    "markdown": {
+        "openEditor": "Buka editor lengkap",
+        "done": "Selesai"
+    },
+    "upload": {
+        "menu": "Unggah",
+        "files": "Unggah file",
+        "folder": "Unggah folder",
+        "failed": "Gagal mengunggah",
+        "finishing": "Menyelesaikan",
+        "waiting": "Menunggu · {size}",
+        "uploadingFile": "Mengunggah {name}",
+        "totalProgress": "Total progres unggahan",
+        "retry": "Coba lagi",
+        "cancel": "Batal",
+        "cancelAll": "Batalkan semua",
+        "dismiss": "Tutup",
+        "headingFailed": "{failed} dari {total} file gagal diunggah",
+        "headingDone": "{count, plural, other {# file diunggah}}",
+        "headingUploading": "Mengunggah {current} dari {total}",
+        "more": "+ {count} lagi"
+    }
+}

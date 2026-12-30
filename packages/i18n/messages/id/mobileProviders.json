@@ -1,0 +1,254 @@
+{
+    "badge": {
+        "creditsUsedUp": "Kredit habis",
+        "signInAgain": "Masuk lagi",
+        "keyRejected": "Kunci ditolak",
+        "keyMissing": "Kunci tidak ada",
+        "ready": "Siap"
+    },
+    "usage": {
+        "agentsFallBack": "{agents} akan beralih ke model default workspace.",
+        "automationsFallBack": "{count, plural, other {# otomatisasi}} akan beralih ke model default workspace.",
+        "agentsAndAutomationsFallBack": "{agents} dan {count, plural, other {# otomatisasi}} akan beralih ke model default workspace.",
+        "holdsDefault": "Ini memegang model default workspace, yang akan dikosongkan: setiap coworker tanpa pilihan beralih ke {brand}.",
+        "nothingRuns": "Kredensial dihapus. Tidak ada yang memakainya."
+    },
+    "list": {
+        "title": "Penyedia AI",
+        "notAnswering": "Mesin workspace ini tidak merespons. Coba lagi sebentar lagi.",
+        "defaultModel": "Model default",
+        "included": "Termasuk",
+        "subscriptions": "Langganan Anda",
+        "subscriptionsPitch": "Sudah pakai Claude Code atau Codex? Coworker Anda bisa memakai paket Anda.",
+        "addSubscription": "Tambah langganan",
+        "apiKeys": "Kunci API Anda",
+        "apiKeysPitch": "Bayar penyedia langsung, per token.",
+        "addApiKey": "Tambah kunci API",
+        "via": "Via {name}",
+        "creditsUsedUpPickModel": "Kredit {brand} habis sampai tersedia lagi {backOn}, jadi coworker tanpa model sendiri dijeda. Pilih model lain agar tetap berjalan.",
+        "creditsUsedUpAddSource": "Kredit {brand} habis sampai tersedia lagi {backOn}, jadi coworker tanpa model sendiri dijeda. Tambahkan paket atau kunci API agar tetap berjalan.",
+        "defaultBroken": "Coworker tanpa model sendiri dihentikan. Perbaiki {name} atau pilih model lain.",
+        "noAiPick": "Coworker tanpa model sendiri tidak bisa berjalan. Pilih model lain agar tetap berjalan.",
+        "noAiAdd": "Coworker tanpa model sendiri tidak bisa berjalan. Tambahkan paket atau kunci API agar tetap berjalan.",
+        "signInAgain": "Masuk lagi",
+        "addKey": "Tambah kunci"
+    },
+    "add": {
+        "addSubscription": "Tambah langganan",
+        "addApiKey": "Tambah kunci API",
+        "addProvider": "Tambah penyedia",
+        "subscriptions": "Langganan",
+        "apiKeys": "Kunci API"
+    },
+    "defaultModel": {
+        "title": "Model default",
+        "changeFailed": "Tidak dapat mengubah model default"
+    },
+    "detail": {
+        "name": "Nama",
+        "removeButton": "Hapus {name}",
+        "saveFailed": "Gagal menyimpan",
+        "renameTitle": "Ganti nama",
+        "renameMessage": "Tampil di pemilih model setiap coworker.",
+        "keySaveFailed": "Gagal menyimpan kredensial",
+        "removeTitle": "Hapus {name}?",
+        "removeConfirm": "Hapus",
+        "deleteFailed": "Gagal menghapus koneksi"
+    },
+    "credit": {
+        "title": "Kredit bulan ini",
+        "percent": "{percent}%",
+        "usedUp": "Coworker yang berjalan dengan {brand} dijeda sampai kredit tersedia lagi {backOn}. Pilih model default lain agar tetap berjalan.",
+        "included": "Termasuk dalam paket {brand} Anda. Tanpa kunci, tanpa pengaturan."
+    },
+    "reconnect": {
+        "signInRejected": "Sesi masuk ini ditolak. Coworker yang memakainya dihentikan sampai Anda masuk lagi.",
+        "signInExpired": "Sesi masuk ini kedaluwarsa. Coworker yang memakainya dihentikan sampai Anda masuk lagi.",
+        "signInAgain": "Masuk lagi",
+        "keyRejected": "Kunci ini ditolak. Coworker yang memakainya dihentikan sampai Anda menempelkan kunci baru.",
+        "keyMissing": "Belum ada kunci. Coworker yang memakainya dihentikan sampai Anda menempelkan kunci.",
+        "keyLabel": "Kunci API",
+        "keyPlaceholder": "Tempel kunci",
+        "save": "Simpan"
+    },
+    "planUsage": {
+        "title": "Penggunaan paket",
+        "empty": "Penggunaan muncul di sini setelah eksekusi berikutnya di paket ini.",
+        "percent": "{percent}%"
+    },
+    "models": {
+        "title": "Bisa dipakai coworker",
+        "enabledCount": "{enabled} dari {total}",
+        "lockDefault": "Model default",
+        "lockCustom": "Model kustom. Hapus di bawah.",
+        "lockLast": "Coworker butuh minimal satu model dari sumber ini."
+    },
+    "baseUrl": {
+        "label": "URL dasar kustom",
+        "help": "Kirim permintaan ke router kompatibel OpenRouter Anda",
+        "customLabel": "URL dasar",
+        "customHelp": "Alamat server kompatibel OpenAI Anda",
+        "save": "Simpan"
+    },
+    "customModels": {
+        "title": "Model kustom",
+        "remove": "Hapus",
+        "addLabel": "Tambah model",
+        "addHelp": "ID model OpenRouter apa pun, misalnya x-ai/grok-4.",
+        "addHelpCustom": "ID model apa pun yang disediakan server Anda, misalnya llama3.3:70b.",
+        "add": "Tambah"
+    },
+    "retry": {
+        "title": "Saat server gagal",
+        "attempts": "Percobaan",
+        "attemptsHelp": "{min} sampai {max}",
+        "delay": "Jeda pertama, dalam detik",
+        "delayHelp": "{min} sampai {max}, digandakan tiap kali",
+        "save": "Simpan",
+        "later": "Jalankan ulang tugas rutin nanti",
+        "laterHelp": "Tiap {minutes} menit, selama {hours, plural, =1 {satu jam} other {# jam}}"
+    },
+    "apiKey": {
+        "name": "Nama",
+        "keyLabel": "Kunci API",
+        "keyOptional": "Kunci API (opsional)",
+        "modelLabel": "ID model",
+        "keyPlaceholder": "Tempel kunci",
+        "connect": "Hubungkan",
+        "azureEndpoint": "Endpoint",
+        "azureDeployments": "Deployment"
+    },
+    "modelSheet": {
+        "title": "Pilih model",
+        "notAnswering": "Mesin workspace ini tidak merespons. Coba lagi sebentar.",
+        "workspaceDefault": "Default workspace",
+        "smartRouting": "Perutean pintar",
+        "smartRoutingLead": "Mengirim tiap chat ke model yang tepat",
+        "smartRoutingFallback": "Beralih ke {model} di {connection}",
+        "smartRoutingFallbackModel": "Beralih ke {model}",
+        "smartRoutingNoRoute": "Tambahkan rute di Penyedia AI di web dulu",
+        "addProvider": "Tambah penyedia",
+        "reasoning": "Penalaran",
+        "pinned": "Disematkan",
+        "pinToTop": "Sematkan",
+        "unpin": "Lepas sematan",
+        "rowMenu": "Opsi untuk {model}",
+        "effortDefault": "Default",
+        "effortLow": "Rendah",
+        "effortMedium": "Sedang",
+        "effortHigh": "Tinggi",
+        "effortXhigh": "Sangat tinggi",
+        "effortMax": "Max",
+        "effortUltra": "Ultra",
+        "withEffort": "{description} · {effort}"
+    },
+    "ending": {
+        "coworkersStart": "Coworker Anda berjalan lagi",
+        "nameIt": "Beri nama",
+        "connectionName": "Nama koneksi",
+        "nameHelp": "Tampil di pemilih model setiap coworker.",
+        "saving": "Menyimpan…",
+        "done": "Selesai"
+    },
+    "claude": {
+        "claudeTokenIsApiKey": "Ini kunci API Anthropic. Tambahkan sebagai koneksi Anthropic (API).",
+        "claudeTokenIsCode": "Itu kode dari Claude. Klik Ambil token dulu, lalu tempel kodenya di sini.",
+        "approve": "Setujui {brand} di Claude",
+        "open": "Buka Claude",
+        "openAgain": "Buka lagi",
+        "pasteStep": "Tempel kode",
+        "codeLabel": "Kode dari Claude",
+        "checking": "Memeriksa kode…",
+        "paste": "Tempel",
+        "connect": "Hubungkan"
+    },
+    "chatgpt": {
+        "allowStep": "Izinkan masuk dengan kode di ChatGPT",
+        "openSettings": "Buka ChatGPT",
+        "alreadyOn": "Sudah aktif",
+        "adminSwitches": "Admin ChatGPT Anda mengaktifkannya untuk seluruh workspace.",
+        "onPlusOrPro": "Saya pakai Plus atau Pro",
+        "onBusiness": "Pakai ChatGPT Business atau Enterprise?",
+        "enterStep": "Masukkan kode di OpenAI",
+        "copied": "Disalin",
+        "copyAdminMessage": "Salin pesan",
+        "adminMessage": "Halo! Bisa aktifkan \"Device code authorization for Codex\" di pengaturan workspace ChatGPT kita? Saya membutuhkannya untuk menghubungkan paket ChatGPT saya ke {brand}.",
+        "copyCode": "Salin kode",
+        "openOpenAI": "Buka OpenAI",
+        "enterHint": "Masukkan di halaman OpenAI lalu setujui. Layar ini akan mendeteksinya sendiri.",
+        "gettingCode": "Mengambil kode…",
+        "getNewCode": "Kode baru",
+        "getCode": "Ambil kode",
+        "stuck": {
+            "expiredAdmin": "Kode kedaluwarsa. Mungkin admin Anda belum mengizinkan masuk dengan kode.",
+            "errorAdmin": "Kesalahan di halaman OpenAI? Mungkin admin Anda belum mengizinkan masuk dengan kode.",
+            "expiredSetting": "Kode kedaluwarsa. Masuk dengan kode mungkin masih nonaktif: aktifkan di <link>Settings → Security</link>, lalu ambil kode baru.",
+            "errorSetting": "Kesalahan di halaman OpenAI? Masuk dengan kode mungkin masih nonaktif: aktifkan di <link>Settings → Security</link>, lalu masukkan kode lagi."
+        }
+    },
+    "connect": {
+        "renameFailed": "Gagal mengganti nama koneksi",
+        "startFailed": "Tidak dapat memulai koneksi",
+        "notSignedIn": "Belum masuk",
+        "createFailed": "Gagal membuat koneksi"
+    },
+    "oauth": {
+        "unfinished": "Proses masuk tidak selesai. Coba lagi.",
+        "authorizationFailed": "Otorisasi gagal",
+        "startFailed": "Tidak dapat memulai proses masuk"
+    },
+    "grok": {
+        "codeStep": "Ambil kode dari xAI",
+        "approveStep": "Setujui di xAI",
+        "getCode": "Ambil kode",
+        "gettingCode": "Mengambil kode…",
+        "getNewCode": "Kode baru",
+        "copyCode": "Salin kode",
+        "openXai": "Buka xAI",
+        "enterHint": "Tempel kode di halaman xAI lalu setujui. Layar ini akan mendeteksinya sendiri.",
+        "plans": "Berfungsi dengan paket Grok yang mencakup Grok Build, seperti SuperGrok.",
+        "expired": "Kode itu kedaluwarsa. Ambil yang baru."
+    },
+    "kimi": {
+        "codeStep": "Ambil kode dari Kimi",
+        "approveStep": "Setujui di Kimi",
+        "getCode": "Ambil kode",
+        "gettingCode": "Mengambil kode…",
+        "getNewCode": "Kode baru",
+        "copyCode": "Salin kode",
+        "openKimi": "Buka Kimi",
+        "enterHint": "Tempel kode di halaman Kimi lalu setujui. Layar ini akan mendeteksinya sendiri.",
+        "plans": "Berfungsi dengan paket Kimi yang mencakup Kimi Code, seperti Plus.",
+        "expired": "Kode itu kedaluwarsa. Ambil yang baru."
+    },
+    "nudge": {
+        "heading": "Beri coworker AI Anda sendiri",
+        "description": "Hubungkan paket AI yang sudah Anda bayar: coworker mendapat model lebih kuat dan berhenti memakai kredit {brand} Anda.",
+        "descriptionNoCredits": "Hubungkan paket AI yang sudah Anda bayar: coworker mendapat model lebih kuat.",
+        "apiKey": "Kunci API",
+        "later": "Nanti"
+    },
+    "antigravity": {
+        "signInStep": "Masuk ke Google",
+        "open": "Masuk dengan Google",
+        "openAgain": "Buka Google",
+        "newLink": "Link baru",
+        "pasteStep": "Tempel kode",
+        "codeLabel": "Kode dari Google",
+        "checking": "Memeriksa kode…",
+        "paste": "Tempel",
+        "connect": "Hubungkan"
+    },
+    "microsoft": {
+        "codeStep": "Ambil kode dari Microsoft",
+        "approveStep": "Setujui di Microsoft",
+        "getCode": "Ambil kode",
+        "gettingCode": "Mengambil kode…",
+        "getNewCode": "Kode baru",
+        "copyCode": "Salin kode",
+        "openMicrosoft": "Buka Microsoft",
+        "enterHint": "Tempel kode di halaman Microsoft lalu masuk dengan akun kerja Anda. Layar ini akan mendeteksinya sendiri.",
+        "plans": "Berfungsi dengan lisensi Microsoft 365 Copilot berbayar.",
+        "expired": "Kode itu kedaluwarsa. Ambil yang baru."
+    }
+}

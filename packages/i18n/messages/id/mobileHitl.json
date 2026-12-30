@@ -1,0 +1,211 @@
+{
+    "actions": {
+        "notNow": "Nanti saja",
+        "explain": "Jelaskan",
+        "skip": "Lewati",
+        "connect": "Hubungkan",
+        "connectNew": "Akun baru",
+        "connecting": "Menghubungkan…",
+        "continue": "Lanjutkan",
+        "signInAgain": "Masuk lagi",
+        "loading": "Memuat…",
+        "openOnWeb": "Buka di web",
+        "back": "Kembali",
+        "confirm": "Konfirmasi",
+        "send": "Kirim",
+        "next": "Berikutnya",
+        "save": "Simpan",
+        "saving": "Menyimpan…"
+    },
+    "pending": {
+        "question": "{count, plural, =0 {Pertanyaan menunggu} =1 {Pertanyaan menunggu} other {# pertanyaan menunggu}}",
+        "approval": "{count, plural, =0 {Perlu persetujuan} =1 {Perlu persetujuan} other {# persetujuan diperlukan}}",
+        "secret": "{count, plural, =0 {Perlu kredensial} =1 {Perlu kredensial} other {# kredensial diperlukan}}",
+        "mcpNamed": "Masuk ke {name}",
+        "mcp": "Perlu masuk",
+        "service": "{count, plural, =0 {Aplikasi perlu dihubungkan} =1 {Aplikasi perlu dihubungkan} other {# aplikasi perlu dihubungkan}}",
+        "takeover": "Giliran Anda di layar",
+        "jumpTo": "{label}, buka",
+        "spend": "Setujui pengeluaran",
+        "computer": "Setujui perintah di #{computer}",
+        "computerLink": "Tautkan komputer Anda",
+        "feature": "Permintaan untuk tim Rerun",
+        "health": "Bagikan data kesehatan"
+    },
+    "alert": {
+        "label": "Notifikasi",
+        "heldLabel": "Pesan ditahan",
+        "runAnyway": "Tetap jalankan",
+        "failed": "Tidak dapat menandai sudah dibaca. Coba lagi.",
+        "marking": "Menandai…",
+        "markAsRead": "Tandai dibaca"
+    },
+    "approval": {
+        "label": "Perlu persetujuan",
+        "approved": "Disetujui",
+        "approve": "Setujui",
+        "waitingFor": "Menunggu {name}",
+        "onlyApprover": "Hanya {name} yang bisa menjawab"
+    },
+    "decline": {
+        "placeholder": "Mengapa tidak? (opsional)",
+        "reason": "Alasan"
+    },
+    "fallback": {
+        "replyBelow": "Balas di bawah, atau",
+        "typeOnWeb": "Ketik dari {brand} di web, jangan di chat ini.",
+        "needsYou": "{name} membutuhkan Anda"
+    },
+    "steps": {
+        "previous": "Langkah sebelumnya",
+        "next": "Langkah berikutnya",
+        "goTo": "Ke langkah {step} dari {count}",
+        "position": "{step} / {count}"
+    },
+    "mcp": {
+        "label": "Perlu masuk",
+        "connected": "Terhubung",
+        "signInNeeded": "Perlu masuk",
+        "unreachable": "Tidak terjangkau",
+        "customServer": "Server MCP kustom",
+        "customServerAt": "Server MCP kustom · {host}",
+        "signInTo": "Masuk ke {name}",
+        "loadFailed": "Server ini tidak dapat dimuat. Hubungkan di web, atau lewati."
+    },
+    "question": {
+        "dismiss": "Tutup pertanyaan",
+        "selectAll": "Pilih semua yang sesuai",
+        "typeAnswer": "Ketik jawaban…",
+        "somethingElse": "Lainnya",
+        "yourAnswer": "Jawaban Anda",
+        "record": "Jawab dengan suara",
+        "useRecording": "Gunakan rekaman ini",
+        "discardRecording": "Buang rekaman",
+        "retryRecording": "Coba transkripsi lagi",
+        "uploadFailed": "Tidak dapat melampirkan file. Coba lagi."
+    },
+    "secret": {
+        "labelOne": "Perlu kredensial",
+        "labelMany": "Perlu kredensial",
+        "dismiss": "Tutup permintaan kredensial",
+        "storedAs": "Disimpan sebagai {key}",
+        "alreadySaved": "Sudah disimpan. Ketik untuk menggantinya",
+        "paste": "Tempel nilainya",
+        "whereToFind": "Cara mendapatkannya",
+        "storedNote": "Disimpan di Box Anda sebagai variabel coworker. Tidak pernah dikirim ke model.",
+        "vaultNote": "Disimpan di Vault workspace Anda. Tidak pernah dikirim ke model.",
+        "saveFailed": "Tidak dapat menyimpan kredensial"
+    },
+    "service": {
+        "label": "Aplikasi perlu dihubungkan",
+        "loadFailed": "Aplikasi tidak dapat dimuat. Hubungkan di web, atau lewati.",
+        "loading": "Memuat aplikasi…",
+        "webOnly": "Aplikasi ini memilih akunnya di web. Hubungkan di sana, atau lewati.",
+        "connectFailed": "Tidak dapat menghubungkan aplikasi",
+        "connected": "{name} terhubung",
+        "notFound": "Tidak ada di katalog, dilewati.",
+        "skipped": "Dilewati.",
+        "orFree": "Atau gratis",
+        "useComputer": "Gunakan {site} di komputer",
+        "onComputer": "Di komputer, di {site}. Saya membukanya dan menyerahkan proses masuk kepada Anda."
+    },
+    "receipts": {
+        "cancelled": {
+            "question": "Anda melewati pertanyaan",
+            "service": "Anda menutup penyiapan aplikasi",
+            "secret": "Anda menolak membagikan kunci",
+            "mcp": "Anda melewati proses masuk",
+            "takeover": "Anda menyerahkan browser ke coworker",
+            "feature": "Permintaan tidak dikirim",
+            "computerLink": "Belum ditautkan",
+            "health": "Data kesehatan belum dibagikan"
+        },
+        "answer": "Jawaban",
+        "answers": "Jawaban",
+        "answeredCount": "{answered} dari {total} dijawab",
+        "skipped": "Dilewati",
+        "approval": "Persetujuan",
+        "approvals": "Persetujuan",
+        "approvalCount": "{approved} disetujui, {declined} nanti saja",
+        "approved": "Disetujui",
+        "notNow": "Nanti saja",
+        "quotedNote": "“{note}”",
+        "connected": "Terhubung",
+        "notReconnected": "Belum terhubung ulang",
+        "notFound": "Tidak ditemukan",
+        "onComputer": "Di komputer",
+        "inSite": "{name}, di {site}",
+        "apps": "Aplikasi",
+        "appsConnected": "{connected} dari {total} terhubung",
+        "instead": "{name} (pengganti {replaced})",
+        "keys": "Kunci",
+        "keysStored": "{stored} dari {total} disimpan",
+        "stored": "Disimpan",
+        "storedOnBox": "Disimpan di Box. Coworker hanya melihat namanya.",
+        "storedInVault": "Disimpan di Vault. Chief of Staff hanya melihat namanya.",
+        "mcpServer": "Server MCP",
+        "handedBackOn": "Anda menyerahkan browser kembali di {url}",
+        "handedBack": "Anda menyerahkan browser kembali",
+        "spend": "Data berbayar",
+        "approvedOnce": "Disetujui sekali",
+        "alwaysAllowed": "Selalu diizinkan",
+        "featureSent": "Dikirim ke tim Rerun: {title}",
+        "computerLinked": "#{handle} ditautkan"
+    },
+    "spend": {
+        "estimatedTotal": "Perkiraan total",
+        "creditsUnit": "{count, plural, other {kredit}}",
+        "creditsShort": "Hanya tersisa {amount} {count, plural, other {kredit}}: tambah kredit di web, atau pilih nanti saja.",
+        "alwaysAllow": "Selalu izinkan",
+        "approveOnce": "Setujui sekali",
+        "addCredits": "Tambah kredit",
+        "alwaysAllowFailed": "Tidak dapat mengaktifkan \"Belanja tanpa bertanya\". Persetujuan ini tetap berlaku, hingga perkiraannya."
+    },
+    "computer": {
+        "runOn": "Jalankan di #{computer}",
+        "filesOn": "Gunakan file di #{computer}",
+        "deny": "Tolak",
+        "allow": "Izinkan",
+        "alwaysProgram": "Selalu izinkan {program}",
+        "alwaysFolder": "Selalu izinkan folder ini",
+        "interpreterWarning": "Izin {program} mencakup semua kodenya",
+        "alwaysFailed": "Aturan tidak bisa disimpan di komputer: diizinkan sekali ini.",
+        "inFolder": "Di {folder}",
+        "folderNote": "“Selalu” mengizinkan semua file di {folder}",
+        "screen": {
+            "title": "Gunakan {app} di #{computer}",
+            "titleBy": "{coworker} ingin memakai {app} di #{computer}",
+            "note": "Ia memakai mouse dan keyboard Anda sampai selesai. Gerakkan mouse untuk mengambilnya kembali.",
+            "routinesOff": "Tugas rutin tetap tidak memakainya: komputer ini hanya bekerja saat ada orang di chat",
+            "once": "Izinkan sekali",
+            "longer": "Izinkan lebih lama",
+            "allWindows": "Semua jendela {app}",
+            "hour": "Selama 1 jam",
+            "tonight": "Sampai malam ini",
+            "always": "Selalu",
+            "cancel": "Batal"
+        },
+        "mcp": {
+            "title": "Mulai {server} di #{computer}?",
+            "exact": "Hanya perintah ini persis",
+            "hidden": "Nilai tersembunyi",
+            "vault": "Vault",
+            "allow": "Izinkan kali ini",
+            "failed": "Tidak tersimpan di komputer. Coba lagi."
+        }
+    },
+    "feature": {
+        "kinds": {
+            "feature": "Fitur",
+            "bug": "Bug",
+            "improvement": "Penyempurnaan"
+        },
+        "today": "<strong>Saat ini:</strong> {workaround}",
+        "edit": "Edit",
+        "done": "Selesai",
+        "send": "Kirim ke tim",
+        "titleLabel": "Judul",
+        "descriptionLabel": "Deskripsi",
+        "sendFailed": "Permintaan tidak dapat dikirim. Coba lagi."
+    }
+}

@@ -1,0 +1,216 @@
+{
+    "title": "Komputer",
+    "description": "Komputer Anda sendiri, tempat coworker menjalankan perintah dan tugas panjang",
+    "thisComputer": {
+        "heading": "Komputer ini",
+        "offer": "Coworker bisa jalankan perintah dan tugas di sini",
+        "link": "Tautkan",
+        "pause": "Jeda",
+        "pauseHint": "Tidak ada yang berjalan sampai dilanjutkan",
+        "folder": "Folder kerja",
+        "changeFolder": "Ubah",
+        "unlinkTitle": "Putuskan tautan komputer ini?",
+        "unlinkBody": "Coworker di {workspace} tidak akan menjalankan apa pun di sini lagi. Anda bisa menautkannya lagi nanti.",
+        "unlinkConfirm": "Putuskan tautan",
+        "lends": "Yang bisa digunakan coworker",
+        "everywhere": "Sama untuk setiap workspace yang tertaut: {workspaces}",
+        "linkedElsewhere": "Tertaut ke {workspaces}, tidak ke workspace ini",
+        "linkedTo": "Tertaut ke",
+        "unlinkFrom": "Putuskan tautan dari {workspace}",
+        "noKeychain": "Sistem ini tidak memiliki keychain: tautan disimpan dalam file yang hanya bisa dibaca akun Anda.",
+        "screen": {
+            "label": "Kendali layar",
+            "hint": "Coworker boleh menggunakan satu jendela yang Anda pilih, dengan izin Anda",
+            "allowed": "Diizinkan",
+            "openSettings": "Buka Pengaturan Sistem",
+            "missing": "Aktifkan {brand} di daftar, lalu kembali ke sini. Sampai saat itu coworker ditolak.",
+            "screenRecording": {
+                "label": "Perekaman Layar",
+                "why": "Untuk melihat jendela yang Anda pilih"
+            },
+            "accessibility": {
+                "label": "Aksesibilitas",
+                "why": "Untuk klik dan mengetik"
+            }
+        },
+        "admin": {
+            "label": "Perintah admin",
+            "hint": "sudo, kata sandi di keychain",
+            "password": "Kata sandi",
+            "wrong": "Kata sandi salah",
+            "save": "Simpan",
+            "cancel": "Batal",
+            "saved": "Di keychain",
+            "change": "Ubah",
+            "forget": "Hapus"
+        },
+        "macApps": {
+            "heading": "Aplikasi Mac",
+            "turnAllOn": "Aktifkan semua",
+            "allowed": "Diizinkan",
+            "openSettings": "Buka Pengaturan Sistem",
+            "apps": {
+                "reminders": {
+                    "label": "Pengingat",
+                    "does": "Buat dan centang"
+                },
+                "notes": {
+                    "label": "Catatan",
+                    "does": "Baca dan tulis"
+                },
+                "messages": {
+                    "label": "Pesan",
+                    "does": "Baca dan kirim"
+                },
+                "mail": {
+                    "label": "Mail",
+                    "does": "Baca dan buat draf"
+                },
+                "contacts": {
+                    "label": "Kontak",
+                    "does": "Cari"
+                },
+                "calendar": {
+                    "label": "Kalender",
+                    "does": "Baca dan tambah acara"
+                }
+            },
+            "permissions": {
+                "reminders": "Pengingat",
+                "calendars": "Kalender",
+                "contacts": "Kontak",
+                "automation": "Otomatisasi",
+                "fullDiskAccess": "Akses Disk Penuh"
+            }
+        }
+    },
+    "linked": "Tertaut",
+    "otherComputers": "Komputer lain",
+    "linkFromApp": "Tautkan komputer dari aplikasi desktop.",
+    "getTheApp": "Dapatkan aplikasi",
+    "lastSeen": "Terakhir terlihat {when}",
+    "neverConnected": "Belum terhubung",
+    "engineNeedsUpdate": "Komputer hadir lewat pembaruan berikutnya pada mesin workspace ini. Sampai saat itu tampil offline.",
+    "engineUnreachable": "Mesin workspace tidak merespons: komputer tampil offline untuk saat ini.",
+    "managersOnly": "Hanya admin atau orang yang menautkannya yang bisa mengubah ini",
+    "settingsNeedEngine": "Tersedia setelah mesin workspace merespons",
+    "empty": {
+        "title": "Belum ada komputer tertaut",
+        "body": "Coworker menjalankan pekerjaan berat di mesin Anda sendiri: video, model lokal, GPU Anda.",
+        "getApp": "Dapatkan aplikasi desktop"
+    },
+    "status": {
+        "online": "Online",
+        "busy": "{count, plural, =1 {Menjalankan tugas} other {# tugas berjalan}}",
+        "paused": "Dijeda",
+        "offline": "Offline"
+    },
+    "modes": {
+        "ask": {
+            "label": "Selalu tanya",
+            "description": "Setiap perintah menunggu izin"
+        },
+        "remember": {
+            "label": "Tanya, lalu ingat",
+            "description": "Selalu izinkan program setelah Anda percaya"
+        },
+        "full": {
+            "label": "Akses penuh",
+            "description": "Berjalan tanpa bertanya, kecuali folder sensitif"
+        }
+    },
+    "detail": {
+        "linkedBy": "Ditautkan oleh {name}",
+        "offlineSince": "Offline sejak {when}. Coworker akan memberi tahu, bukan menjalankan apa pun.",
+        "neverConnected": "Belum terhubung. Akan tampil online setelah aplikasi {brand} berjalan di komputer itu.",
+        "paused": "Dijeda dari komputer itu sendiri. Tidak ada yang berjalan sampai dilanjutkan di sana.",
+        "approvals": "Persetujuan",
+        "openSettings": "{os, select, mac {Kendali layar, aplikasi Mac, folder kerja} other {Kendali layar, folder kerja}}",
+        "openSettingsHint": "Diatur di Akun saya, Komputer ini",
+        "open": "Buka",
+        "commands": "Perintah",
+        "modeLabel": "Mode persetujuan",
+        "unattended": "Tanpa ada orang di chat",
+        "unattendedHint": "Jadwal, pemicu, coworker lain, dan akhir tugas bisa memakainya",
+        "alwaysAllowed": "Selalu diizinkan",
+        "nothingAllowed": "Belum ada. Pilih “Selalu izinkan” pada persetujuan di chat.",
+        "interpreterWarning": "Mengizinkan interpreter berarti mengizinkan semua kodenya",
+        "stopAllowing": "Berhenti izinkan {label}",
+        "coworkers": {
+            "title": "Per coworker",
+            "everyoneElse": "Coworker lainnya mengikuti {mode}",
+            "add": "Tambah coworker",
+            "pick": "Pilih coworker",
+            "allListed": "Semua coworker tercantum",
+            "modeFor": "Mode persetujuan {name} di komputer ini",
+            "untilFor": "Berapa lama {name} memakai modenya",
+            "remove": "Kembali ke mode komputer untuk {name}",
+            "durations": {
+                "none": "Tanpa batas waktu",
+                "hour": "Selama 1 jam",
+                "tonight": "Sampai malam ini",
+                "week": "Selama 7 hari"
+            },
+            "noEnd": "Tanpa batas waktu",
+            "ends": "Berakhir {when}",
+            "ended": "Berakhir",
+            "exclusions": "Selalu bertanya",
+            "exclusionPlaceholder": "git push, ~/.ssh…",
+            "exclusionLabel": "Tambah program atau folder yang selalu bertanya",
+            "stopAsking": "Berhenti tanya untuk {label}"
+        },
+        "screen": "Layar",
+        "screenOn": "Aktif. Coworker boleh memakai satu jendelanya, dengan izin Anda.",
+        "screenOff": "Nonaktif. Hanya bisa diaktifkan dari aplikasi {brand} di komputer ini.",
+        "machine": "Mesin",
+        "system": "Sistem",
+        "processor": "Prosesor",
+        "graphics": "Grafis",
+        "memory": "Memori",
+        "folder": "Folder",
+        "remove": "Hapus komputer",
+        "removeTitle": "Hapus {name}?",
+        "removeBody": "Coworker tidak akan menjalankan apa pun di komputer ini lagi. Aturannya dilupakan, dan bisa ditautkan lagi dari aplikasi desktop.",
+        "removeConfirm": "Hapus",
+        "jobs": "Tugas",
+        "screenGrants": {
+            "window": "{coworker} · {app}",
+            "until": "Sampai {time}",
+            "always": "Selalu",
+            "remove": "Berhenti izinkan {app}"
+        },
+        "mcpLaunches": {
+            "title": "Server MCP",
+            "remove": "Berhenti izinkan {server}"
+        }
+    },
+    "linkDialog": {
+        "title": "Tautkan komputer ini",
+        "description": "Coworker di workspace ini akan bisa menjalankan perintah di sini",
+        "name": "Nama",
+        "handle": "Di chat: <handle></handle>",
+        "everyone": "Semua orang di workspace ini bisa memakainya lewat coworker mereka",
+        "approval": "Setiap program baru meminta persetujuan Anda dahulu",
+        "pauseAnyTime": "Jeda atau putuskan kapan saja dari sini atau tray",
+        "cancel": "Batal",
+        "link": "Tautkan",
+        "linked": "Tertaut. Coworker menjangkaunya sebagai #{handle}"
+    },
+    "computerSelect": {
+        "label": "Berjalan di",
+        "workspaceMachine": "Mesin workspace",
+        "linkedComputer": "{name} (komputer tertaut)",
+        "unlinkedComputer": "Komputer yang sudah tidak tertaut"
+    },
+    "mcpLaunch": {
+        "title": "Mulai {server} di <computer></computer>?",
+        "exact": "Hanya perintah ini persis",
+        "hidden": "Nilai tersembunyi",
+        "vault": "Vault",
+        "deny": "Tolak",
+        "allow": "Izinkan peluncuran ini",
+        "allowed": "Diizinkan",
+        "denied": "Ditolak",
+        "failed": "Tidak tersimpan di komputer. Coba lagi."
+    }
+}

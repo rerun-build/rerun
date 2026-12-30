@@ -8,6 +8,7 @@ import english from 'i18n-iso-countries/langs/en.json'
 import spanish from 'i18n-iso-countries/langs/es.json'
 import french from 'i18n-iso-countries/langs/fr.json'
 import hebrew from 'i18n-iso-countries/langs/he.json'
+import indonesian from 'i18n-iso-countries/langs/id.json'
 import italian from 'i18n-iso-countries/langs/it.json'
 import japanese from 'i18n-iso-countries/langs/ja.json'
 import korean from 'i18n-iso-countries/langs/ko.json'
@@ -47,6 +48,7 @@ countries.registerLocale(serbian)
 countries.registerLocale(macedonian)
 countries.registerLocale(czech)
 countries.registerLocale(polish)
+countries.registerLocale(indonesian)
 countries.registerLocale(japanese)
 // The Dutch, Vietnamese and Italian lists put the official name first ("Bondsrepubliek Duitsland", "Hợp chủng
 // quốc Hoa Kỳ", "Repubblica di Cina"): the picker shows the everyday one.
@@ -89,6 +91,7 @@ const MISSING_NAMES: Record<Locale, Partial<Record<CountryCode, string>>> = {
     mk: { AC: 'Остров Асенсион', TA: 'Тристан да Куња' },
     cs: { AC: 'Ascension', TA: 'Tristan da Cunha' },
     pl: { AC: 'Wyspa Wniebowstąpienia', TA: 'Tristan da Cunha' },
+    id: { AC: 'Pulau Ascension', TA: 'Tristan da Cunha' },
 }
 
 // Where the i18n-iso-countries name is not the one people type: it only has European Portuguese, so
@@ -98,12 +101,47 @@ const MISSING_NAMES: Record<Locale, Partial<Record<CountryCode, string>>> = {
 // Its Serbian one has the former name of Eswatini and tells the two Congos apart by their capital.
 // Its Macedonian one does the same for the Congos, and has the former names of Eswatini and Cape Verde.
 // Its Czech one keeps the official names of Czechia and the United States.
+// Its Indonesian one leaves some names in English or misspelt.
 const REGIONAL_NAMES: Partial<Record<Locale, Partial<Record<CountryCode, string>>>> = {
     it: { MM: 'Myanmar', US: 'Stati Uniti' },
     mk: { CD: 'Демократска Република Конго', CG: 'Република Конго', CV: 'Кабо Верде', HK: 'Хонг Конг', SZ: 'Есватини', TL: 'Тимор Лесте' },
     cs: { CZ: 'Česko', US: 'Spojené státy' },
     ru: { CN: 'Китай', KP: 'Северная Корея', KR: 'Южная Корея', RU: 'Россия' },
     sr: { CD: 'Демократска Република Конго', CG: 'Република Конго', SZ: 'Есватини' },
+    id: {
+        AF: 'Afganistan',
+        AX: 'Kepulauan Aland',
+        BN: 'Brunei',
+        BQ: 'Belanda Karibia',
+        BY: 'Belarus',
+        CF: 'Republik Afrika Tengah',
+        CG: 'Republik Kongo',
+        DZ: 'Aljazair',
+        ET: 'Etiopia',
+        FK: 'Kepulauan Falkland',
+        FM: 'Mikronesia',
+        FR: 'Prancis',
+        GB: 'Inggris Raya',
+        GF: 'Guyana Prancis',
+        GT: 'Guatemala',
+        IM: 'Pulau Man',
+        IO: 'Wilayah Inggris di Samudra Hindia',
+        LT: 'Lituania',
+        LU: 'Luksemburg',
+        MA: 'Maroko',
+        MF: 'Saint Martin',
+        MV: 'Maladewa',
+        PF: 'Polinesia Prancis',
+        SE: 'Swedia',
+        SX: 'Sint Maarten',
+        TC: 'Kepulauan Turks dan Caicos',
+        TL: 'Timor Leste',
+        VC: 'Saint Vincent dan Grenadine',
+        VG: 'Kepulauan Virgin Britania Raya',
+        VI: 'Kepulauan Virgin Amerika Serikat',
+        VN: 'Vietnam',
+        WF: 'Wallis dan Futuna',
+    },
     ja: {
         BN: 'ブルネイ',
         BO: 'ボリビア',

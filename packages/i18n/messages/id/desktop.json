@@ -1,0 +1,41 @@
+{
+    "session": {
+        "title": "Desktop {name}",
+        "titleFallback": "Desktop",
+        "description": "Layar tempat coworker ini bekerja. Apa yang Anda lakukan di sini akan ia temukan nanti.",
+        "takeoverDescription": "Anda berada di browser coworker Anda. Tekan Selesai saat ia bisa melanjutkan.",
+        "takeoverHoldsBrowser": "Browser coworker Anda sudah terbuka untuk permintaan ini.",
+        "clipboardDenied": "Browser Anda tidak mengizinkan {brand} membaca clipboard.",
+        "disconnectedDescription": "Koneksi ke mesin terputus. Tidak ada yang hilang.",
+        "reconnect": "Hubungkan ulang",
+        "tryAgain": "Coba lagi"
+    },
+    "screen": {
+        "connecting": "Menghubungkan ke layar...",
+        "unavailable": "Layar tidak tersedia",
+        "wentAway": "Layar menghilang",
+        "resize": "Ubah ukuran layar"
+    },
+    "notch": {
+        "browser": "Browser",
+        "closeBrowser": "Tutup browser",
+        "files": "File",
+        "terminal": "Terminal",
+        "paste": "Tempel",
+        "done": "Selesai",
+        "close": "Tutup"
+    },
+    "screenCard": {
+        "openBrowser": "Buka browser",
+        "takeControl": "Ambil kendali"
+    },
+    "typing": {
+        "placeholder": "Ketik di layar",
+        "send": "Ketik",
+        "keys": {
+            "tab": "Tab",
+            "delete": "Hapus",
+            "return": "Enter"
+        }
+    }
+}

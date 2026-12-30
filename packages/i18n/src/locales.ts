@@ -26,6 +26,7 @@ export const SUPPORTED_LOCALES = {
     mk: 'stable',
     cs: 'stable',
     pl: 'stable',
+    id: 'stable',
 } as const satisfies Record<string, LocaleStatus>
 
 export type Locale = keyof typeof SUPPORTED_LOCALES
@@ -69,8 +70,8 @@ export function stableLocales(): Locale[] {
     return LOCALES.filter(locale => SUPPORTED_LOCALES[locale] === 'stable')
 }
 
-// Older Android and Java systems still report Hebrew under its withdrawn code.
-const LEGACY_LANGUAGE_CODES: Record<string, Locale> = { iw: 'he' }
+// Older Android and Java systems still report Hebrew and Indonesian under their withdrawn codes.
+const LEGACY_LANGUAGE_CODES: Record<string, Locale> = { iw: 'he', in: 'id' }
 
 const TRADITIONAL_CHINESE_REGIONS = ['tw', 'hk', 'mo']
 
@@ -120,9 +121,10 @@ export function resolveLocale({ userLocale, cookie, acceptLanguage }: { userLoca
     return parseAcceptLanguage(acceptLanguage) ?? DEFAULT_LOCALE
 }
 
-// The two Chinese packs are named by their script, so they read apart in a list. Chrome
+// Where the platform's own name is not the one to show: the two Chinese packs are named by their script,
+// so they read apart in a list, and Indonesian takes its full name (the platform says "Indonesia", which reads as the country). Chrome
 // has no name of its own for Macedonian.
-const GIVEN_NATIVE_NAMES: Partial<Record<Locale, string>> = { zh: '简体中文', 'zh-TW': '繁體中文 (台灣)', mk: 'Македонски' }
+const GIVEN_NATIVE_NAMES: Partial<Record<Locale, string>> = { zh: '简体中文', 'zh-TW': '繁體中文 (台灣)', mk: 'Македонски', id: 'Bahasa Indonesia' }
 
 // Each language is shown in its own words ("Français", "Español"), so whoever cannot read the
 // current one still finds theirs.

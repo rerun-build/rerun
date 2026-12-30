@@ -1,0 +1,208 @@
+{
+    "access": {
+        "short": {
+            "public": "Publik",
+            "workspace": "Workspace",
+            "password": "Kata sandi",
+            "invited": "Diundang"
+        },
+        "hint": {
+            "public": "Tidak perlu masuk",
+            "workspace": "Hanya anggota yang sudah masuk",
+            "password": "Pengunjung mengetiknya sekali",
+            "invited": "Pengunjung mengonfirmasi email"
+        },
+        "label": {
+            "public": "Siapa saja yang punya link",
+            "workspace": "Anggota {workspace}",
+            "password": "Siapa saja yang punya kata sandi",
+            "invited": "Hanya orang yang Anda undang"
+        },
+        "anyoneAt": "Siapa saja di {domain}",
+        "workspaceFallback": "Workspace"
+    },
+    "gate": {
+        "madeWith": "Dibuat dengan {brand}",
+        "locked": "Halaman {workspace}, terkunci",
+        "code": "Kode",
+        "switchAccount": "Ganti akun"
+    },
+    "viewer": {
+        "download": "Unduh",
+        "report": "Laporkan",
+        "updated": "Diperbarui {when}",
+        "slides": "{count, plural, other {# slide}}",
+        "page": "Halaman {page}",
+        "previousSlide": "Slide sebelumnya",
+        "nextSlide": "Slide berikutnya"
+    },
+    "csv": {
+        "meta": "{rows, plural, other {# baris}}{truncated, select, true {+} other {}} · {columns, plural, other {# kolom}}",
+        "truncated": "Menampilkan {rows, plural, other {# baris}} pertama. Unduh file untuk melihat sisanya."
+    },
+    "row": {
+        "more": "Lainnya",
+        "open": "Buka",
+        "copyLink": "Salin link",
+        "shareSettings": "Pengaturan berbagi",
+        "unpublish": "Batalkan penerbitan",
+        "unpublishFailed": "Gagal batal publikasi"
+    },
+    "unpublishConfirm": {
+        "title": "Batalkan publikasi {title}?",
+        "description": "Link langsung berhenti berfungsi, bagi semua yang memilikinya.",
+        "confirm": "Batalkan penerbitan"
+    },
+    "panel": {
+        "emptyTitle": "Belum ada yang dipublikasikan",
+        "emptyDescription": "Halaman, laporan, dan file yang dibagikan {agent} muncul di sini.",
+        "updated": "Diperbarui {when}",
+        "copyLink": "Salin link"
+    },
+    "list": {
+        "filterAll": "Semua {count}",
+        "emptyTitle": "Belum ada yang dipublikasikan",
+        "emptyDescription": "Halaman, laporan, dan file yang dibagikan coworker Anda muncul di sini.",
+        "fallbackCoworker": "Coworker"
+    },
+    "chat": {
+        "unpublished": "Publikasi dibatalkan",
+        "updateFailed": "Tidak dapat memperbarui link",
+        "copy": "Salin",
+        "open": "Buka",
+        "fallbackCoworker": "Coworker Anda",
+        "asksPublic": "{coworker} ingin siapa saja yang punya link bisa membukanya",
+        "keepPrivate": "Tetap privat",
+        "makePublic": "Jadikan publik",
+        "madePublicByYou": "Anda jadikan publik",
+        "madePublic": "Dijadikan publik",
+        "keptFor": "Tetap untuk anggota {workspace}"
+    },
+    "share": {
+        "title": "Bagikan",
+        "description": "Siapa yang bisa membuka halaman ini dan aksesnya ke data Anda.",
+        "updateFailed": "Tidak dapat memperbarui link",
+        "unpublishFailed": "Gagal batal publikasi",
+        "unpublish": "Batalkan penerbitan",
+        "publicOff": "Dinonaktifkan untuk {workspace}",
+        "noEmail": "Server ini tidak mengirim email",
+        "passwordSet": "Kata sandi sudah diatur",
+        "setPassword": "Atur kata sandi",
+        "password": "Kata sandi",
+        "invitePlaceholder": "Email atau @company.com",
+        "invite": "Undang email atau domain",
+        "removeInvite": "Hapus {entry}",
+        "copyLink": "Salin link",
+        "copied": "Disalin",
+        "data": {
+            "title": "Data langsung",
+            "empty": "Halaman ini menampilkan isinya saat dipublikasikan.",
+            "addTable": "Tambah tabel",
+            "rows": "{count, plural, other {# baris}}",
+            "tableMeta": "{owner} · {rows}",
+            "workspace": "Workspace",
+            "grant": {
+                "read": {
+                    "label": "Bisa melihat",
+                    "hint": "Pengunjung melihat barisnya"
+                },
+                "write": {
+                    "label": "Bisa melihat dan menambah",
+                    "hint": "Pengunjung juga bisa menambah dan mengedit baris"
+                },
+                "off": {
+                    "label": "Tanpa akses",
+                    "hint": "Halaman tidak bisa melihat tabel ini"
+                }
+            },
+            "publicWrite": "Siapa saja yang punya link bisa menambahkan baris ke tabel halaman ini.",
+            "updateFailed": "Tidak dapat mengubah apa yang bisa dilakukan halaman ini dengan data Anda",
+            "loadFailed": "Tidak dapat membaca tabel workspace ini"
+        }
+    },
+    "policy": {
+        "label": "Link publik",
+        "hint": "Bolehkah yang dipublikasikan coworker Anda keluar dari workspace?",
+        "people": {
+            "title": "Hanya orang yang bisa menjadikan link publik",
+            "hint": "Coworker memublikasikan untuk {workspace} dan bertanya sebelum dijadikan publik"
+        },
+        "anyone": {
+            "title": "Coworker bisa menjadikan link publik",
+            "hint": "Mereka memilih aksesnya sendiri"
+        },
+        "never": {
+            "title": "Tidak ada yang publik",
+            "hint": "Hanya link workspace, kata sandi, dan undangan"
+        },
+        "turnOffTitle": "Nonaktifkan link publik?",
+        "turnOffDescription": "{count, plural, other {# link publik akan beralih ke anggota {workspace} setelah Anda menyimpan.}}",
+        "turnOff": "Nonaktifkan"
+    },
+    "embed": {
+        "reload": "Muat ulang",
+        "fullScreen": "Layar penuh",
+        "openInTab": "Buka di tab baru"
+    },
+    "domain": {
+        "hostname": "Domain",
+        "hint": "Subdomain dari domain milik Anda. HTTPS disiapkan untuk Anda.",
+        "continue": "Lanjutkan",
+        "check": "Periksa sekarang",
+        "checkedAt": "Pemeriksaan terakhir: {time}",
+        "setup": {
+            "domain": {
+                "title": "Domain",
+                "description": "Alamat dan halaman yang dibukanya."
+            },
+            "records": {
+                "title": "Tambahkan record DNS",
+                "description": "Di tempat Anda membeli domain, persis seperti di sini."
+            },
+            "verify": {
+                "title": "Verifikasi",
+                "description": "Kami memeriksa setiap jam, atau saat Anda meminta."
+            },
+            "https": {
+                "title": "HTTPS",
+                "description": "{brand} menyiapkan sertifikat pada kunjungan pertama."
+            }
+        },
+        "status": {
+            "pending": "Menunggu DNS",
+            "active": "Aktif",
+            "lost": "Tidak lagi mengarah ke sini"
+        },
+        "problems": {
+            "noRecord": "Belum ada record ke sini.",
+            "elsewhere": "Domain ini mengarah ke tempat lain.",
+            "noToken": "Record TXT tidak ada.",
+            "lookupFailed": "DNS domain ini tidak menjawab. Kami akan mencoba lagi.",
+            "taken": "Workspace lain sudah menayangkan domain ini."
+        },
+        "disconnect": "Putuskan",
+        "disconnectConfirm": {
+            "title": "Putuskan {hostname}?",
+            "description": "Halaman kembali ke alamat {fallback}. Link ke {hostname} berhenti berfungsi.",
+            "confirm": "Putuskan",
+            "descriptionNoPage": "Link ke {hostname} berhenti berfungsi."
+        },
+        "workspace": {
+            "title": "Domain",
+            "description": "Masing-masing membuka satu halaman.",
+            "add": "Tambah domain",
+            "empty": "Buka halaman yang dipublikasikan di alamat Anda sendiri.",
+            "opens": "Membuka {title}",
+            "page": "Halaman",
+            "pagePlaceholder": "Pilih halaman",
+            "addDescription": "Subdomain dari domain milik Anda, diarahkan ke satu halaman.",
+            "noPage": "Tidak membuka halaman",
+            "noPages": "Publikasikan halaman dulu.",
+            "allPagesTaken": "Setiap halaman sudah punya domain."
+        },
+        "blocked": {
+            "adminOnly": "Hanya admin yang bisa mengelola domain.",
+            "needsPlan": "Domain milik sendiri memerlukan langganan aktif."
+        }
+    }
+}

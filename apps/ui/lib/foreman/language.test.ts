@@ -21,6 +21,7 @@ describe('shownLanguage', () => {
         expect(shownLanguage(request({ cookie: 'NEXT_LOCALE=mk' }))).toBe('Macedonian')
         expect(shownLanguage(request({ cookie: 'NEXT_LOCALE=cs' }))).toBe('Czech')
         expect(shownLanguage(request({ cookie: 'NEXT_LOCALE=pl' }))).toBe('Polish')
+        expect(shownLanguage(request({ cookie: 'NEXT_LOCALE=id' }))).toBe('Indonesian')
     })
 
     it('falls back on the browser when the device chose nothing it has a pack for', () => {
@@ -65,6 +66,7 @@ describe('preferredLanguage', () => {
         expect(preferredLanguage('mk-MK,mk;q=0.9')).toBe('Macedonian')
         expect(preferredLanguage('cs-CZ,cs;q=0.9')).toBe('Czech')
         expect(preferredLanguage('pl-PL,pl;q=0.9')).toBe('Polish')
+        expect(preferredLanguage('id-ID,id;q=0.9')).toBe('Indonesian')
     })
 
     it('skips empty entries', () => {

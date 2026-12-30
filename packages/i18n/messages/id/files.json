@@ -1,0 +1,98 @@
+{
+    "detail": {
+        "readOnly": "File ini hanya bisa dibaca",
+        "stillLoading": "File ini masih dimuat",
+        "previousFile": "File sebelumnya",
+        "nextFile": "File berikutnya",
+        "editNotText": "Hanya file teks yang bisa diedit di sini.",
+        "editTruncated": "File ini melebihi {limit} karakter dan tidak bisa diedit di sini. Unduh, atau minta coworker mengeditnya.",
+        "editBinary": "File ini bukan teks, jadi mengeditnya di sini akan merusaknya."
+    },
+    "actions": {
+        "truncated": "Terpotong",
+        "edit": "Edit",
+        "download": "Unduh",
+        "deleteFile": "Hapus file"
+    },
+    "delete": {
+        "title": "Hapus {name}?",
+        "file": "File dihapus dari box. Tindakan ini tidak dapat dibatalkan.",
+        "folder": "Folder beserta isinya dihapus dari box. Tindakan ini tidak dapat dibatalkan."
+    },
+    "editor": {
+        "unsaved": "Belum disimpan",
+        "cancel": "Batal",
+        "noChanges": "Tidak ada perubahan",
+        "save": "Simpan perubahan",
+        "conflictTitle": "{name} berubah di Box",
+        "conflictDescription": "Seseorang, atau coworker, menulis file ini setelah Anda membukanya. Menyimpan sekarang mengganti versi mereka dengan versi Anda.",
+        "overwrite": "Timpa",
+        "keepTheirs": "Pakai versi itu",
+        "discardTitle": "Buang perubahan Anda?",
+        "discardDescription": "Perubahan pada {name} belum disimpan. Menutup editor akan membuangnya.",
+        "discard": "Buang perubahan",
+        "keepEditing": "Lanjut mengedit"
+    },
+    "preview": {
+        "noPreview": "Tidak ada pratinjau untuk jenis file ini",
+        "download": "Unduh",
+        "readFailed": "File ini tidak dapat dibaca",
+        "showSource": "Tampilkan sumber",
+        "showRendered": "Tampilkan halaman"
+    },
+    "publish": {
+        "publish": "Publikasikan",
+        "publishPublicly": "Publikasikan publik",
+        "publishedLink": "Link terbit",
+        "publicLink": "Link publik",
+        "open": "Buka",
+        "openPublicLink": "Buka link publik",
+        "copyLink": "Salin link",
+        "copyPublicLink": "Salin link publik",
+        "shareSettings": "Pengaturan berbagi",
+        "unpublish": "Batalkan penerbitan",
+        "unshare": "Berhenti berbagi",
+        "unpublishTitle": "Batalkan terbit {name}?",
+        "unshareTitle": "Berhenti berbagi {name}?",
+        "unpublishDescription": "Link langsung berhenti berfungsi, untuk semua yang memilikinya.",
+        "unshareDescription": "Link publik langsung berhenti berfungsi. Siapa pun yang memilikinya mendapat 404."
+    },
+    "empty": {
+        "title": "Folder kosong",
+        "goUp": "Naik satu tingkat"
+    },
+    "grid": {
+        "parentDirectory": "Folder induk",
+        "openFolder": "Buka folder",
+        "open": "Buka",
+        "download": "Unduh",
+        "downloadZip": "Unduh sebagai ZIP",
+        "rename": "Ganti nama",
+        "delete": "Hapus",
+        "published": "Dipublikasikan"
+    },
+    "list": {
+        "newName": "Nama baru",
+        "dropHere": "Letakkan file atau folder di sini untuk mengunggah",
+        "name": "Nama",
+        "size": "Ukuran",
+        "type": "Jenis",
+        "empty": "Belum ada apa pun di sini. Semua yang diunduh, dibuat, atau diedit coworker untuk seluruh workspace masuk ke folder ini, begitu juga yang Anda taruh di halaman ini.",
+        "actionsFor": "Tindakan untuk {name}",
+        "folder": "Folder",
+        "file": "File"
+    },
+    "uploadOutcome": {
+        "allFailed": "Gagal mengunggah",
+        "someFailed": "{failed} dari {total, plural, other {# file}} gagal diunggah",
+        "uploaded": "{count, plural, other {# file}} diunggah",
+        "sessionExpired": "Sesi Anda berakhir. Muat ulang halaman, lalu coba lagi.",
+        "tooLarge": "File ini terlalu besar untuk diunggah.",
+        "retryLater": "Unggahan gagal. Coba lagi sebentar lagi.",
+        "networkFailed": "Unggahan gagal. Periksa koneksi, lalu coba lagi.",
+        "oversized": "{names}{more, plural, =0 {} other { dan # lagi}} {count, plural, other {melebihi}} batas {limit} MB.",
+        "machineUpdating": "Mesin workspace ini sedang diperbarui. Coba unggah lagi.",
+        "engineUpdateNeeded": "Workspace ini berjalan di mesin yang memerlukan pembaruan engine untuk menerima file di atas {limit} MB. Pembaruan berlangsung otomatis, jadi coba lagi beberapa menit lagi.",
+        "machineUnreachable": "Tidak dapat mengunggah {name}. Mesin Anda mungkin tidak dapat dijangkau."
+    }
+}

@@ -1,0 +1,240 @@
+{
+    "appAccount": {
+        "addAccount": "Tambah akun",
+        "connectTitle": "Hubungkan akun {provider}",
+        "connectHint": "Cukup dihubungkan sekali untuk workspace, lalu coworker mana pun bisa bertindak dengannya.",
+        "connect": "Hubungkan {provider}",
+        "actsAs": "Bertindak sebagai",
+        "accountName": "Akun {provider}",
+        "selected": "Coworker ini bertindak sebagai akun ini",
+        "lastAccount": "Hapus instalan {app} untuk menghapus akun terakhir coworker ini",
+        "appAccount": "Akun {app}",
+        "needsAttention": "Perlu perhatian di {app}",
+        "wakeWhen": "Bangunkan coworker ini saat",
+        "wakeWhenAccount": "Bangunkan coworker ini dari {account} saat",
+        "done": "Selesai",
+        "timing": {
+            "rightAway": "Langsung",
+            "everyFewHours": "Diperiksa setiap beberapa jam"
+        },
+        "unavailable": "{app} belum tersedia di workspace ini.",
+        "wakeEvents": {
+            "message_received": "Ada pesan masuk",
+            "accepted_invitation": "Undangan diterima",
+            "invitation_received": "Undangan masuk"
+        },
+        "slackOwnApp": "Di Slack, coworker adalah aplikasi tersendiri, dengan namanya sendiri.",
+        "slackOpen": "Siapkan Slack",
+        "telegramOwnApp": "Di Telegram, coworker adalah bot tersendiri, dengan namanya sendiri.",
+        "telegramOpen": "Siapkan Telegram"
+    },
+    "authMethod": {
+        "label": {
+            "oauth": "Masuk",
+            "key": "Kunci API",
+            "stdio": "Lokal",
+            "app": "Akun workspace",
+            "other": "Hubungkan"
+        },
+        "description": {
+            "oauth": "Masuk lewat popup yang aman.",
+            "key": "Tempel kunci API dari layanan.",
+            "stdio": "Berjalan secara lokal di engine Anda.",
+            "app": "Pilih akun yang terhubung ke workspace.",
+            "other": "Tidak perlu kredensial."
+        }
+    },
+    "connect": {
+        "authorizationFailed": "Otorisasi gagal",
+        "startFailed": "Gagal memulai koneksi",
+        "startOAuthFailed": "Gagal memulai OAuth",
+        "connectedAs": "Terhubung sebagai {account}",
+        "connected": "Terhubung",
+        "retry": "Coba lagi",
+        "secureTitle": "Koneksi aman",
+        "secureBody": "Koneksi ini ditangani oleh salah satu mitra tepercaya kami.",
+        "waiting": "Menunggu otorisasi…",
+        "connect": "Hubungkan"
+    },
+    "credentialGuide": {
+        "title": "Cara mendapatkan {label} Anda"
+    },
+    "customMcp": {
+        "custom": "Kustom",
+        "connect": "Hubungkan",
+        "edit": "Edit {name}",
+        "remove": "Hapus {name}",
+        "removeTitle": "Hapus {name}?",
+        "removeDescription": "Coworker kehilangan semua alat yang disediakan server ini, dan status masuknya dihapus.",
+        "removeConfirm": "Hapus",
+        "status": {
+            "connected": "Terhubung · {count, plural, other {# alat}}",
+            "needsAuth": "Perlu masuk",
+            "unreachable": "Tidak terjangkau",
+            "noAnswer": "Server tidak menjawab."
+        }
+    },
+    "requestApp": {
+        "required": "Harap jelaskan aplikasi yang Anda butuhkan",
+        "sent": "Permintaan terkirim. Terima kasih, akan kami tinjau.",
+        "title": "Minta aplikasi",
+        "description": "Beri tahu kami aplikasi apa yang Anda butuhkan dan cara Anda akan memakainya. Selanjutnya kami yang urus.",
+        "placeholder": "Jelaskan aplikasi yang Anda butuhkan…",
+        "cancel": "Batal",
+        "send": "Kirim permintaan"
+    },
+    "alternatives": {
+        "label": "Bisa juga dengan"
+    },
+    "configForm": {
+        "configured": "{name} dikonfigurasi",
+        "connectTitle": "Hubungkan {name}",
+        "signInOAuth": "Masuk ke {name} agar agen Anda bisa memakainya.",
+        "signInManaged": "Masuk dengan {name} agar agen Anda bisa memakainya. {brand} menangani koneksinya untuk Anda.",
+        "setUp": "Siapkan {name}",
+        "authentication": "Autentikasi",
+        "backToMethods": "Kembali ke metode",
+        "connecting": "Menghubungkan…",
+        "connect": "Hubungkan",
+        "installing": "Menginstal…",
+        "chooseAccount": "Pilih akun",
+        "install": "Instal",
+        "noTarget": "Layanan ini perlu masuk, tetapi tidak memberikan tujuan koneksi.",
+        "missingFields": "Beberapa kolom wajib masih kosong."
+    },
+    "fields": {
+        "selectPlaceholder": "Pilih…",
+        "chooseFile": "atau pilih file",
+        "dropFile": "Letakkan file untuk mengisi kolom ini",
+        "fileTooLarge": "File ini terlalu besar untuk sebuah kredensial."
+    },
+    "installed": {
+        "title": "{name} terinstal",
+        "nextTurn": "Tersedia pada giliran berikutnya: {tools}"
+    },
+    "list": {
+        "addAccount": "Tambah akun",
+        "needsSignIn": "Perlu masuk",
+        "needsSetup": "Perlu disiapkan",
+        "add": "Tambah"
+    },
+    "suggestion": {
+        "loading": "Memuat aplikasi yang disarankan…",
+        "loadFailed": "{name} tidak dapat dimuat.",
+        "notFoundSkipped": "Tidak ada di katalog, dilewati.",
+        "notNow": "Nanti saja",
+        "unreachable": "Coworker ini tidak bisa dijangkau dari chat ini.",
+        "connect": "Hubungkan",
+        "cancel": "Batal",
+        "connected": "{name} terhubung",
+        "reconnect": "Hubungkan ulang",
+        "notFound": "Tidak ada di katalog.",
+        "skipped": "Dilewati.",
+        "skip": "Lewati",
+        "finish": "Selesai",
+        "nextApp": "Aplikasi berikutnya",
+        "fromVault": "Sudah ada di Vault",
+        "useAccount": "Pakai {label}",
+        "connectNew": "Akun baru",
+        "otherAccountHint": "Keluar dulu dari {name} di browser Anda, atau pilih akun lain jika {name} menanyakannya.",
+        "computer": {
+            "divider": "Atau gratis",
+            "or": "Atau",
+            "use": "Pakai {site} di komputer",
+            "chosenTitle": "Di komputer, di {site}",
+            "chosenHint": "Saya buka, Anda yang masuk."
+        }
+    },
+    "signInPopup": {
+        "title": "Hubungkan {brand} ke {name}",
+        "opening": "Membuka…",
+        "connectedTitle": "{name} terhubung",
+        "failedTitle": "{name} tidak terhubung",
+        "connectedUnnamed": "Terhubung",
+        "failedUnnamed": "Tidak terhubung",
+        "close": "Tutup"
+    },
+    "categories": {
+        "payments": "Pembayaran",
+        "ecommerce": "E-commerce",
+        "crm": "CRM",
+        "marketing": "Pemasaran",
+        "seo": "SEO",
+        "analytics": "Analitik",
+        "dev": "Developer",
+        "productivity": "Produktivitas",
+        "other": "Lainnya"
+    },
+    "connectionTest": {
+        "title": {
+            "testing": "Menguji",
+            "success": "Lulus",
+            "danger": "Gagal",
+            "warning": "Tidak ada jawaban"
+        },
+        "step": {
+            "key": "Kunci",
+            "server": "Server",
+            "tools": "Alat"
+        },
+        "running": {
+            "key": "Memeriksa kunci…",
+            "server": "Menghubungi server…",
+            "tools": "Mendata alat…"
+        },
+        "value": {
+            "key": "Kunci lengkap"
+        },
+        "problem": {
+            "masked": {
+                "title": "Kunci ini tampaknya disamarkan.",
+                "detail": "Salin kunci lengkap dari {name}."
+            },
+            "rejected": {
+                "title": "{name} menolak kunci ini.",
+                "detail": "Pastikan kuncinya benar."
+            },
+            "forbidden": {
+                "title": "Izin kurang.",
+                "detail": "Kunci ini tidak bisa membaca akun {name} Anda."
+            },
+            "unreachable": {
+                "title": "Server tidak terjangkau.",
+                "detail": "Tidak ada jawaban di {host}."
+            },
+            "blocked": {
+                "title": "{name} memblokir {brand}.",
+                "detail": "Perlindungan bot-nya menolak server {brand}. Minta pemiliknya mengizinkan, atau jalankan dari komputer yang ditautkan."
+            },
+            "outage": {
+                "title": "{name} tidak menjawab.",
+                "detail": "Kunci disimpan. Coba lagi sebentar lagi."
+            },
+            "failed": {
+                "title": "{name} tidak lulus tes.",
+                "detail": "{reason}"
+            }
+        },
+        "passed": "Tes koneksi lulus.",
+        "connected": "{name} terhubung",
+        "tools": "{count, plural, other {# alat}}",
+        "badge": {
+            "testing": "Menguji",
+            "connected": "Terhubung",
+            "notTested": "Belum diuji",
+            "notConnected": "Tidak terhubung"
+        },
+        "close": "Tutup",
+        "tryAgain": "Coba lagi"
+    },
+    "thirdParty": {
+        "filter": "Filter",
+        "direct": "Langsung",
+        "premium": "Premium",
+        "through": "Melewati {name}",
+        "directHint": "Tanpa pihak ketiga",
+        "premiumHint": "Aplikasi berbayar: LinkedIn Pro, X",
+        "hiddenByFilter": "{count, plural, other {# aplikasi disembunyikan oleh filter}}",
+        "clearFilters": "Hapus filter"
+    }
+}

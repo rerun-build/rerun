@@ -1,0 +1,30 @@
+{
+    "untitledTask": "Sub-coworker {index}",
+    "untitledAgent": "Coworker",
+    "trouble": {
+        "stalled": "{count} macet",
+        "failing": "{count} gagal terus"
+    },
+    "progress": {
+        "step": "Langkah {steps}",
+        "calls": "{count, plural, =0 {# panggilan} other {# panggilan}}"
+    },
+    "headline": {
+        "messageSent": "Pesan terkirim ke {name}",
+        "calling": "Memanggil {name}",
+        "callFailed": "{name} gagal",
+        "callStopped": "{name} dihentikan",
+        "callAnswered": "{name} menjawab",
+        "building": "Membuat {name}",
+        "buildFailed": "{name} tidak dapat dibangun",
+        "built": "{name} dibangun",
+        "buildingTeam": "Membangun tim Anda · {count, plural, =0 {# coworker} other {# coworker}}",
+        "delegating": "Mendelegasikan · {count, plural, =0 {# tugas} other {# tugas}}",
+        "doneOfTotal": "{done}/{total} selesai",
+        "coworkersBuilt": "{count, plural, =0 {# coworker} other {# coworker}} dibangun",
+        "openFromBoard": "Buka salah satu dari papan",
+        "tasksDone": "{count, plural, =0 {# tugas} other {# tugas}} selesai",
+        "doneAndFailed": "{done} selesai · {failed} gagal",
+        "doneAndStopped": "{done} selesai · {stopped} dihentikan"
+    }
+}

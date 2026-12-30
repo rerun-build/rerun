@@ -1,0 +1,117 @@
+{
+    "title": "Add-on",
+    "empty": "Tidak ada add-on tersedia",
+    "name": {
+        "linkedin": "LinkedIn Pro",
+        "whatsapp": "WhatsApp Pro",
+        "email": "Email",
+        "meetings": "Rapat",
+        "slack": "Slack",
+        "telegram": "Telegram",
+        "x": "X"
+    },
+    "pitch": {
+        "linkedin": "Cari prospek di LinkedIn",
+        "whatsapp": "Balas di WhatsApp",
+        "email": "Alamat untuk tiap coworker",
+        "meetings": "Coworker ikut panggilan Anda",
+        "slack": "Coworker bergabung ke Slack Anda",
+        "telegram": "Bot Telegram untuk tiap coworker",
+        "x": "Posting di X"
+    },
+    "summary": {
+        "both": "{what} · {who}",
+        "accounts": "{count, plural, other {# akun}}",
+        "numbers": "{count, plural, other {# nomor}}",
+        "coworkers": "{count, plural, =0 {tanpa coworker} other {# coworker}}",
+        "everyCoworker": "semua coworker",
+        "signedOut": "{count, plural, other {# keluar}}"
+    },
+    "cost": {
+        "title": "Biaya",
+        "free": "Gratis",
+        "included": "Termasuk",
+        "credits": "Kredit per pemakaian",
+        "monthly": {
+            "account": "{price}/bln per akun",
+            "number": "{price}/bln per nomor"
+        },
+        "credit": "{credits, plural, other {# kredit}}",
+        "rates": {
+            "post": "Postingan",
+            "postWithLink": "Postingan dengan link",
+            "dm": "Kirim DM",
+            "dmRead": "Baca DM",
+            "postRead": "Baca postingan",
+            "userRead": "Baca profil"
+        }
+    },
+    "connect": "Hubungkan",
+    "connection": {
+        "title": "Koneksi",
+        "add": "Tambah",
+        "connected": "Terhubung",
+        "signedOut": "Sudah keluar",
+        "paused": "Dijeda",
+        "connecting": "Menghubungkan",
+        "reconnect": "Hubungkan ulang",
+        "disconnect": "Putuskan",
+        "openInVault": "Buka di Vault",
+        "options": "Opsi {name}"
+    },
+    "coworkers": {
+        "title": "Coworker"
+    },
+    "wake": {
+        "title": "Aktif saat",
+        "label": "{event} mengaktifkan {name}",
+        "mailOff": "Terima email nonaktif",
+        "unreached": "Alamat emailnya nonaktif",
+        "events": {
+            "message": "Pesan baru",
+            "invitationReceived": "Undangan diterima",
+            "invitationAccepted": "Undangan disetujui",
+            "mail": "Email baru",
+            "meetingInvite": "Undangan rapat",
+            "dm": "Pesan langsung",
+            "mention": "Sebutan",
+            "thread": "Balasan di thread-nya",
+            "reply": "Balasan untuknya",
+            "command": "Perintah"
+        }
+    },
+    "rules": {
+        "title": "Aturan",
+        "askBeforePosting": "Tanya sebelum posting",
+        "receivesMail": "Terima email",
+        "whoAnswers": "Siapa yang menjawab",
+        "chats": "Chat yang bisa dibaca",
+        "callsAtOnce": "Panggilan bersamaan",
+        "callsAtOnceValue": "{calls} di mesin {machine, select, small {Small} medium {Medium} large {Large} other {{machine}}}",
+        "channels": "Kanal",
+        "groups": "Grup",
+        "everyPlace": "Semua",
+        "whoCanWrite": "Siapa yang bisa menulis",
+        "mail": {
+            "open": "Terbuka",
+            "strict": "Ketat"
+        },
+        "whoAnswersValue": "{senders, plural, =0 {{others, select, everyone {Semua coworker-nya} nobody {Tidak ada} other {{name}}}} other {# pengirim, lalu {others, select, everyone {semua coworker-nya} nobody {tidak ada} other {{name}}}}}",
+        "chatsValue": "{count, plural, =0 {Semua} other {Terbatas untuk # coworker}}",
+        "noPlace": "Tidak ada"
+    },
+    "triggers": {
+        "addons": "Add-on",
+        "webhooks": "Webhook",
+        "new": "Baru",
+        "newWebhook": "Webhook",
+        "newAddon": "Peristiwa add-on",
+        "instructions": "Instruksi",
+        "none": "Nonaktif",
+        "settings": "Pengaturan {name}"
+    },
+    "machineOff": "Mesin tidak merespons",
+    "steps": {
+        "domain": "Domain email"
+    }
+}

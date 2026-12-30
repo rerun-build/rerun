@@ -1,0 +1,129 @@
+{
+    "browser": {
+        "tableNotFound": "Tabel tidak ditemukan",
+        "deleteRowsFailed": "Gagal menghapus baris",
+        "saveRowFailed": "Tidak dapat menyimpan baris ini",
+        "deleteTableFailed": "Gagal menghapus tabel",
+        "purgeTableFailed": "Gagal mengosongkan tabel",
+        "addViewFailed": "Tidak dapat menambah tampilan ini",
+        "deleteViewFailed": "Tidak dapat menghapus tampilan ini",
+        "saveWidthFailed": "Tidak dapat menyimpan lebar kolom ini",
+        "unavailable": "Database tidak tersedia",
+        "tryAgain": "Coba lagi",
+        "rowCount": "{count, plural, =1 {{total} baris} other {{total} baris}}",
+        "rowCountFound": "{count, plural, =1 {{total} baris ditemukan} other {{total} baris ditemukan}}",
+        "noRows": "Tidak ada baris",
+        "noSearchMatch": "Tak ada baris yang cocok.",
+        "tableEmpty": "Tabel ini kosong."
+    },
+    "pagination": {
+        "count": "Jumlah <value>{count}</value>",
+        "rowsPerPage": "Baris per halaman",
+        "perPage": "{size} per halaman",
+        "range": "{range} dari {total}",
+        "firstPage": "Halaman pertama",
+        "previousPage": "Halaman sebelumnya",
+        "nextPage": "Halaman berikutnya",
+        "lastPage": "Halaman terakhir"
+    },
+    "toolbar": {
+        "selected": "{count, plural, other {# dipilih}}",
+        "deleteRowTitle": "Hapus baris ini?",
+        "deleteRowsTitle": "Hapus {count} baris?",
+        "deleteRowDescription": "Baris ini dihapus permanen dari tabel. Tindakan ini tidak bisa dibatalkan.",
+        "deleteRowsDescription": "Baris ini dihapus permanen dari tabel. Tindakan ini tidak bisa dibatalkan.",
+        "delete": "Hapus",
+        "clearSelection": "Batalkan pilihan",
+        "search": "Cari",
+        "searchRows": "Cari baris",
+        "clearSearch": "Hapus pencarian",
+        "tableActions": "Tindakan tabel",
+        "export": "Ekspor",
+        "purgeTable": "Kosongkan tabel",
+        "deleteTable": "Hapus tabel"
+    },
+    "viewBar": {
+        "allRows": "Semua baris",
+        "viewOptions": "Opsi {name}",
+        "editView": "Edit tampilan",
+        "deleteView": "Hapus tampilan",
+        "addView": "Tambah tampilan",
+        "addNewView": "Tambah tampilan baru",
+        "expand": "Perluas",
+        "deleteViewTitle": "Hapus tampilan \"{name}\"?",
+        "deleteViewDescription": "Hanya tampilannya yang hilang. Baris tabel tidak berubah."
+    },
+    "layouts": {
+        "table": "Tabel",
+        "list": "Daftar",
+        "gallery": "Galeri",
+        "board": "Papan"
+    },
+    "table": {
+        "selectAllRows": "Pilih semua baris di halaman ini",
+        "selectRow": "Pilih baris",
+        "sources": "Sumber",
+        "resizeColumn": "Ubah lebar {column}",
+        "openRow": "Buka baris ini"
+    },
+    "cell": {
+        "yes": "Ya",
+        "no": "Tidak"
+    },
+    "board": {
+        "moveFailed": "Tidak dapat memindahkan baris ini",
+        "unavailable": "Papan tidak tersedia",
+        "showMore": "Tampilkan {count} lagi"
+    },
+    "sources": {
+        "verdicts": {
+            "verified": {
+                "label": "Terverifikasi",
+                "detail": "Kotak surat ada"
+            },
+            "unconfirmed": {
+                "label": "Belum dikonfirmasi",
+                "detail": "Kotak surat belum dipastikan"
+            },
+            "invalid": {
+                "label": "Tidak valid",
+                "detail": "Kotak surat tidak ada"
+            }
+        },
+        "openSource": "Buka sumber",
+        "verified": "Terverifikasi",
+        "row": "Baris",
+        "cellLabel": "Sumber: {names}"
+    },
+    "shared": {
+        "emptyTitle": "Belum ada tabel bersama",
+        "emptyDescription": "Semua coworker di workspace membaca dan menulis database ini. Saat memerlukan catatan bersama (katalog, antrean, daftar yang dikerjakan beberapa coworker), mereka membuat tabel di sini yang bisa Anda telusuri kapan saja.",
+        "unreachable": "Tidak dapat menjangkau mesin workspace ini."
+    },
+    "attachments": {
+        "title": "File",
+        "privacy": "Hanya anggota workspace ini yang melihat file ini",
+        "summary": "{verified} dari {total} terverifikasi · khusus anggota",
+        "request": "Minta file",
+        "requestPlaceholder": "Sebutkan file yang diminta",
+        "add": "Tambah",
+        "upload": "Unggah",
+        "drop": "Letakkan rekaman layar, foto, atau PDF",
+        "browse": "Telusuri",
+        "dropOverlay": "Lepas untuk lampirkan",
+        "unsupported": "Hanya rekaman layar, foto, dan PDF yang bisa dilampirkan ke baris.",
+        "uploadFailed": "Tidak dapat mengunggah file ini.",
+        "waiting": "Menunggu file",
+        "uploading": "Mengunggah · {percent}%",
+        "fileMeta": "{size} · {name}",
+        "download": "Unduh",
+        "remove": "Hapus",
+        "more": "Tindakan lain",
+        "status": {
+            "requested": "Diminta",
+            "received": "Diterima",
+            "verified": "Terverifikasi",
+            "change": "Ubah status"
+        }
+    }
+}

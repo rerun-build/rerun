@@ -1,0 +1,21 @@
+{
+    "price": {
+        "useForFree": "Pakai gratis"
+    },
+    "categories": {
+        "agencies": "Agensi",
+        "ecommerce": "E-commerce",
+        "saas": "SaaS",
+        "sales": "Penjualan",
+        "recruiting": "Rekrutmen",
+        "real-estate": "Properti",
+        "legal": "Hukum & kepatuhan",
+        "creators": "Kreator",
+        "productivity": "Produktivitas",
+        "other": "Lainnya"
+    },
+    "connectors": {
+        "none": "Tanpa aplikasi",
+        "label": "Aplikasi: {apps}"
+    }
+}

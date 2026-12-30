@@ -1,0 +1,160 @@
+{
+    "start": {
+        "title": "Selamat datang di Rerun",
+        "continueWithApple": "Lanjutkan dengan Apple",
+        "continueWithGoogle": "Lanjutkan dengan Google",
+        "continueWithPhone": "Lanjutkan dengan ponsel",
+        "continueWithEmail": "Lanjutkan dengan email",
+        "continueWithPasskey": "Lanjutkan dengan passkey",
+        "or": "Atau",
+        "welcome": "Selamat datang di Rerun",
+        "ownServer": "Gunakan server Anda sendiri",
+        "useCloud": "Gunakan Rerun Cloud"
+    },
+    "back": "Kembali",
+    "phone": {
+        "title": "Nomor ponsel Anda",
+        "unsupportedCountry": "Kami belum dapat mengirim kode ke negara ini.",
+        "consent": "Dengan melanjutkan, Anda setuju dihubungi Rerun lewat WhatsApp atau SMS.",
+        "sendByWhatsapp": "Kirim via WhatsApp",
+        "sendBySms": "Kirim via SMS",
+        "countryLabel": "Negara, {name}",
+        "numberLabel": "Nomor ponsel"
+    },
+    "email": {
+        "title": "Lanjutkan dengan email",
+        "label": "Email",
+        "placeholder": "anda@perusahaan.com",
+        "send": "Kirim kode"
+    },
+    "code": {
+        "title": "Masukkan kode",
+        "sentByPhone": "Dikirim via {channel} ke {number}",
+        "sentByEmail": "Dikirim ke {email}",
+        "fieldLabel": "Kode verifikasi",
+        "continue": "Lanjutkan",
+        "resendIn": "Kirim ulang kode dalam {seconds} dtk",
+        "resend": "Kirim ulang kode",
+        "switchChannel": "Kirim via {channel} saja",
+        "differentNumber": "Gunakan nomor lain",
+        "differentEmail": "Gunakan email lain"
+    },
+    "password": {
+        "use": "Masuk dengan kata sandi",
+        "label": "Kata sandi",
+        "signIn": "Masuk",
+        "forgot": "Lupa kata sandi?",
+        "useCode": "Kirimi saya kode lewat email",
+        "newTitle": "Pilih kata sandi baru",
+        "new": "Kata sandi baru",
+        "save": "Simpan dan lanjutkan",
+        "tooShort": "Gunakan minimal {min} karakter",
+        "tooLong": "Gunakan maksimal {max} karakter",
+        "notSaved": {
+            "title": "Kata sandi tidak disimpan",
+            "two_step": "Selesaikan verifikasi dua langkah, lalu atur kata sandi di Pengaturan › Keamanan di web.",
+            "same_password": "Ini sudah menjadi kata sandi Anda.",
+            "weak_password": "Kata sandi ini terlalu mudah ditebak. Gunakan Lupa kata sandi? lagi untuk memilih yang lain.",
+            "unavailable": "Kata sandi tidak tersedia untuk akun Anda. Masuk dengan kode."
+        }
+    },
+    "country": {
+        "search": "Cari",
+        "searchLabel": "Cari negara"
+    },
+    "errors": {
+        "generic": "Terjadi kesalahan. Coba lagi.",
+        "offline": "Tidak dapat menghubungi Rerun. Periksa koneksi lalu coba lagi.",
+        "session": "Tidak dapat membuka sesi Anda. Coba lagi.",
+        "apple": "Tidak dapat masuk dengan Apple. Coba lagi.",
+        "google": "Tidak dapat masuk dengan Google. Coba lagi.",
+        "phone": {
+            "taken": "Nomor ini sudah dipakai untuk masuk ke akun Rerun lain.",
+            "same_number": "Ini sudah menjadi nomor akun Anda.",
+            "not_required": "Nomor ponsel Anda sudah terverifikasi.",
+            "too_soon": "Kode sedang dikirim. Tunggu sebentar sebelum meminta yang baru.",
+            "too_many": "Terlalu banyak permintaan kode untuk nomor ini. Coba lagi nanti.",
+            "tooManyCodesWait": "Terlalu banyak permintaan kode untuk nomor ini. Coba lagi dalam {wait}, atau masuk dengan cara lain.",
+            "too_many_tries": "Terlalu banyak percobaan untuk nomor ini. Tunggu beberapa menit, atau kembali dan masuk dengan cara lain.",
+            "tooManyTriesWait": "Terlalu banyak percobaan untuk nomor ini. Tunggu hingga {wait}, atau kembali dan masuk dengan cara lain.",
+            "invalid_number": "Masukkan nomor ponsel yang valid.",
+            "unsupported_country": "Kami belum dapat mengirim kode ke negara ini. Gunakan email atau Google.",
+            "undeliverable": "Tidak dapat mengirim kode ke nomor ini. Coba saluran lain, atau gunakan email atau Google.",
+            "blocked": "Kami tidak dapat mengirim kode ke nomor ini. Gunakan email atau Google.",
+            "rate_limited": "Terlalu banyak percobaan pada nomor ini. Coba lagi nanti.",
+            "wrong_code": "Kode ini salah atau sudah kedaluwarsa.",
+            "expired": "Kode ini sudah kedaluwarsa. Minta yang baru.",
+            "unavailable": "Tidak dapat menghubungi ponsel Anda. Coba lagi, atau gunakan saluran lain.",
+            "busy": "Masuk lewat ponsel sedang sibuk. Gunakan email atau Google.",
+            "captcha_failed": "Tidak dapat memastikan Anda bukan robot. Coba lagi.",
+            "signed_out": "Buat akun terlebih dahulu."
+        },
+        "email": {
+            "invalid_email": "Masukkan email yang valid",
+            "captcha_failed": "Tidak dapat memastikan Anda bukan robot. Coba lagi.",
+            "blocked_domain": "Domain email ini tidak diterima. Gunakan alamat lain.",
+            "too_many": "Terlalu banyak akun dibuat dari jaringan Anda. Coba lagi nanti.",
+            "too_many_codes": "Terlalu banyak kode diminta dari jaringan Anda. Coba lagi nanti.",
+            "unavailable": "Tidak dapat mengirim kode Anda. Coba lagi.",
+            "rate_limited": "Terlalu banyak kode diminta untuk alamat ini. Coba lagi nanti.",
+            "wrong_code": "Kode ini salah atau sudah kedaluwarsa."
+        },
+        "passkey": {
+            "refused": "Passkey ini tidak bisa dipakai untuk masuk di sini. Masuk dengan cara lain, lalu periksa passkey Anda di web.",
+            "too_many": "Terlalu banyak percobaan. Tunggu beberapa menit, lalu coba lagi."
+        },
+        "password": {
+            "wrong_password": "Email atau kata sandi salah.",
+            "wrong_code": "Kode ini salah atau sudah kedaluwarsa. Kembali dan minta yang baru.",
+            "unavailable": "Masuk dengan kata sandi tidak tersedia di sini. Gunakan kode lewat email.",
+            "too_many": "Terlalu banyak percobaan. Coba lagi dalam beberapa menit."
+        }
+    },
+    "consent": {
+        "title": "Coworker Anda memakai AI",
+        "body": "Untuk mengerjakan tugas, {brand} mengirim pesan, foto, pesan suara, file, dan situs web Anda ke penyedia AI: OpenAI, Anthropic, dan Google melalui OpenRouter, serta penyedia yang Anda hubungkan sendiri.",
+        "noTraining": "Penyedia {brand} tidak melatih model dengan data Anda.",
+        "privacy": "Kebijakan privasi",
+        "notNow": "Nanti saja",
+        "agree": "Setuju"
+    },
+    "server": {
+        "title": "Server Rerun Anda",
+        "address": "Alamat server",
+        "connect": "Hubungkan",
+        "problems": {
+            "invalid": "Masukkan alamat server Rerun Anda.",
+            "insecure": "Gunakan https:// di luar jaringan lokal.",
+            "unreachable": "Tidak dapat menghubungi server ini.",
+            "not-rerun": "Alamat ini bukan server Rerun.",
+            "outdated": "Perbarui server Rerun ini agar bisa dipakai dari aplikasi."
+        }
+    },
+    "secondStep": {
+        "code": {
+            "title": "Satu langkah lagi",
+            "subtitle": "Masukkan kode 6 digit dari aplikasi autentikator.",
+            "wrong": "Kode salah. Coba kode yang ditampilkan aplikasi sekarang.",
+            "verify": "Verifikasi"
+        },
+        "passkey": {
+            "title": "Konfirmasi identitas Anda",
+            "subtitle": "Gunakan passkey di perangkat ini: Face ID, Touch ID, atau kunci keamanan.",
+            "use": "Gunakan passkey saya",
+            "failed": "Passkey tidak merespons. Coba lagi, atau gunakan cara lain."
+        },
+        "backup": {
+            "title": "Gunakan kode cadangan",
+            "subtitle": "Setiap kode sekali pakai. Ketik salah satu kode Anda.",
+            "placeholder": "XXXX-XXXX",
+            "verify": "Verifikasi",
+            "wrong": "Kode ini tidak berfungsi. Periksa, atau coba kode lain.",
+            "tooMany": "Terlalu banyak percobaan. Tunggu beberapa menit, lalu coba lagi.",
+            "back": "Kembali ke cara lain"
+        },
+        "useApp": "Gunakan autentikator",
+        "usePasskey": "Gunakan passkey saya",
+        "useBackup": "Gunakan kode cadangan",
+        "otherAccount": "Masuk dengan akun lain"
+    }
+}

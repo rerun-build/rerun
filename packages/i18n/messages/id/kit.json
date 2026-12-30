@@ -1,0 +1,570 @@
+{
+    "close": "Tutup",
+    "chat": {
+        "actionApproval": {
+            "title": "Perlu persetujuan",
+            "decline": "Nanti saja",
+            "explain": "Jelaskan",
+            "approve": "Setujui",
+            "approved": "Disetujui",
+            "waitingFor": "Menunggu {name}",
+            "onlyApprover": "Hanya {name} yang bisa menjawab"
+        },
+        "alert": {
+            "title": "Notifikasi",
+            "markAsRead": "Tandai dibaca",
+            "heldTitle": "Pesan ditahan",
+            "heldMessage": "Pesan ini terbaca seperti perintah yang disisipkan untuk coworker, sehingga tidak dijalankan. Baca di atas, dan jalankan hanya jika Anda percaya pada pengirimnya.",
+            "runAnyway": "Tetap jalankan"
+        },
+        "approval": {
+            "title": "Perlu persetujuan: {label}",
+            "responded": "Dijawab: <b>{choice}</b>",
+            "choices": {
+                "once": "Izinkan sekali",
+                "session": "Sesi ini",
+                "always": "Selalu",
+                "deny": "Tolak"
+            }
+        },
+        "decline": {
+            "placeholder": "Kenapa tidak? (opsional)",
+            "back": "Kembali",
+            "confirm": "Konfirmasi"
+        },
+        "question": {
+            "typeAnswer": "Ketik jawaban Anda…",
+            "somethingElse": "Lainnya",
+            "attachFiles": "Lampirkan file",
+            "dropFiles": "Letakkan file untuk melampirkannya",
+            "record": "Jawab dengan suara",
+            "useRecording": "Gunakan rekaman ini",
+            "discardRecording": "Buang rekaman",
+            "selectAll": "Pilih semua yang sesuai",
+            "dismiss": "Abaikan pertanyaan",
+            "skip": "Lewati",
+            "submit": "Kirim jawaban",
+            "next": "Pertanyaan berikutnya"
+        },
+        "reasoning": {
+            "thinking": "Berpikir...",
+            "thoughtFor": "Berpikir selama {duration}",
+            "thought": "Selesai berpikir"
+        },
+        "secret": {
+            "saveFailed": "Tidak dapat menyimpan kredensial",
+            "titleOne": "Perlu kredensial",
+            "titleMany": "Perlu kredensial",
+            "dismiss": "Abaikan permintaan kredensial",
+            "storedAs": "Disimpan sebagai {key}",
+            "replacePlaceholder": "Sudah tersimpan. Masukkan nilai untuk menggantinya",
+            "placeholder": "Tempel nilainya",
+            "whereToFind": "Di mana menemukannya",
+            "storageNote": "Disimpan di engine Anda sebagai variabel coworker. Tidak pernah dikirim ke model.",
+            "vaultNote": "Disimpan di Vault workspace Anda. Tidak pernah dikirim ke model.",
+            "skip": "Lewati",
+            "saving": "Menyimpan…",
+            "save": "Simpan"
+        },
+        "skillProposal": {
+            "remembering": "Mengingat",
+            "remembered": "Diingat",
+            "failed": "Tidak dapat mengingat ini",
+            "retry": "Coba lagi",
+            "dismiss": "Abaikan",
+            "notRemembered": "Tidak diingat",
+            "remember": "Ingat",
+            "no": "Tidak",
+            "view": "Lihat",
+            "hideDetails": "Sembunyikan detail",
+            "showDetails": "Tampilkan detail"
+        },
+        "steps": {
+            "previous": "Langkah sebelumnya",
+            "next": "Langkah berikutnya",
+            "goTo": "Buka langkah {step}"
+        },
+        "table": {
+            "boxDatabase": "Database Box",
+            "coworkerDatabase": "Database coworker",
+            "rows": "{count, plural, other {# baris}}",
+            "columnsHidden": "beberapa kolom disembunyikan",
+            "groupedBy": "dikelompokkan menurut {column}",
+            "open": "Buka database",
+            "empty": "Belum ada baris.",
+            "more": "+ {count} lagi",
+            "rating": "{value} dari 5"
+        },
+        "routineOffer": {
+            "title": "{name} menyelesaikan pekerjaan pertamanya",
+            "text": "Mau dikerjakan lagi setiap pagi tanpa diminta? Jadikan tugas rutin dengan satu klik.",
+            "accept": "Ya, setiap pagi",
+            "notNow": "Nanti saja",
+            "created": "Tugas rutin dibuat: setiap pagi pukul 8",
+            "view": "Lihat"
+        }
+    },
+    "canvas": {
+        "zoomIn": "Perbesar",
+        "zoomOut": "Perkecil",
+        "recenter": "Pusatkan ulang",
+        "recenterView": "Pusatkan ulang tampilan"
+    },
+    "consent": {
+        "rejectAll": "Tolak semua",
+        "acceptAll": "Terima semua",
+        "region": "Persetujuan cookie",
+        "title": "Cookie",
+        "short": "Kami menggunakan {ads, select, true {cookie analitik dan iklan} other {cookie analitik}}. <policy>Kebijakan cookie</policy>",
+        "long": "{ads, select, true {Kami menggunakan cookie analitik dan iklan untuk memahami penggunaan {brand} dan mengukur iklan kami.} other {Kami menggunakan cookie analitik untuk memahami penggunaan {brand}.}} Cookie yang diperlukan untuk masuk, menjalankan chat dukungan, dan mengingat preferensi Anda selalu aktif. <policy>Kebijakan cookie</policy>"
+    },
+    "experts": {
+        "wizard": {
+            "steps": {
+                "identity": {
+                    "title": "Identitas Anda",
+                    "description": "Foto, banner, nama, dan cara Anda bekerja."
+                },
+                "about": {
+                    "title": "Tentang Anda",
+                    "description": "Lokasi dan pekerjaan Anda."
+                },
+                "pricing": {
+                    "title": "Tarif & ketersediaan",
+                    "description": "Ketersediaan dan gambaran tarif Anda."
+                },
+                "expertise": {
+                    "title": "Keahlian Anda",
+                    "description": "Skill dan bahasa yang Anda pakai. Opsional."
+                },
+                "links": {
+                    "title": "Link & publikasi",
+                    "description": "Tambahkan link, lalu publikasikan profil Anda."
+                }
+            },
+            "name": "Nama",
+            "namePlaceholder": "mis. Mira Labs",
+            "email": "Email",
+            "emailHelper": "Privat. Hanya tim Rerun yang bisa melihatnya.",
+            "type": "Jenis",
+            "location": "Lokasi",
+            "locationPlaceholder": "mis. Paris",
+            "bio": "Bio",
+            "bioPlaceholder": "Karya Anda dan siapa dibantu.",
+            "availability": "Ketersediaan",
+            "budget": "Anggaran",
+            "budgetPlaceholder": "Pilih rentang",
+            "skills": "Skill",
+            "skillsPlaceholder": "Pilih skill",
+            "languages": "Bahasa",
+            "languagesPlaceholder": "Pilih bahasa",
+            "website": "Situs web",
+            "back": "Kembali",
+            "continue": "Lanjutkan"
+        },
+        "types": {
+            "studio": {
+                "title": "Studio",
+                "description": "Agensi atau tim yang membangun untuk klien"
+            },
+            "freelancer": {
+                "title": "Freelancer",
+                "description": "Berkarya secara mandiri"
+            },
+            "expert": {
+                "title": "Pakar",
+                "description": "Spesialis yang memberi saran dan bimbingan"
+            }
+        },
+        "availability": {
+            "tooltip": "{label}: {hint}",
+            "available": {
+                "label": "Tersedia",
+                "hint": "Menerima pekerjaan baru sekarang"
+            },
+            "soon": {
+                "label": "Segera tersedia",
+                "hint": "Sebentar lagi terbuka"
+            },
+            "unavailable": {
+                "label": "Tidak tersedia",
+                "hint": "Jadwal penuh untuk saat ini"
+            }
+        },
+        "validation": {
+            "nameRequired": "Nama wajib diisi",
+            "nameTooLong": "Nama terlalu panjang",
+            "nameInvalid": "Nama tidak boleh berisi < atau >",
+            "emailRequired": "Email wajib diisi",
+            "emailInvalid": "Email tidak valid",
+            "bioTooLong": "Bio terlalu panjang",
+            "budgetInvalid": "Anggaran tidak valid",
+            "skillInvalid": "Skill tidak valid",
+            "languageInvalid": "Bahasa tidak valid"
+        },
+        "images": {
+            "title": "Foto & banner",
+            "drop": "Letakkan",
+            "dropBanner": "Letakkan banner Anda",
+            "dropPhoto": "Letakkan foto Anda",
+            "upload": "Unggah",
+            "uploading": "Mengunggah…",
+            "changeBanner": "Ganti banner",
+            "uploadPhoto": "Unggah foto",
+            "remove": "Hapus",
+            "notAnImage": "Pilih file gambar."
+        },
+        "card": {
+            "location": "Lokasi",
+            "status": "Status",
+            "links": "Link",
+            "namePlaceholder": "Nama Anda",
+            "rolePlaceholder": "Pakar Rerun"
+        },
+        "preview": {
+            "hire": "Rekrut"
+        },
+        "skills": {
+            "agentDesign": "Desain agen",
+            "workflowAutomation": "Otomatisasi alur kerja",
+            "ragKnowledgeBases": "RAG & basis pengetahuan",
+            "integrationsApis": "Integrasi & API",
+            "mcpServers": "Server MCP",
+            "promptEngineering": "Rekayasa prompt",
+            "dataPipelines": "Pipeline data",
+            "chatbotsSupport": "Chatbot & dukungan",
+            "voiceAgents": "Agen suara",
+            "leadGenOutreach": "Pencarian prospek & outreach",
+            "crmAutomation": "Otomatisasi CRM",
+            "webScraping": "Web scraping",
+            "ecommerceAutomation": "Otomatisasi e-commerce",
+            "analyticsReporting": "Analitik & pelaporan",
+            "fineTuning": "Fine-tuning",
+            "noCodeAutomation": "Otomatisasi tanpa kode"
+        }
+    },
+    "foreman": {
+        "orbLabel": "Tanya Chief of Staff Anda",
+        "tabsLabel": "Chief of Staff",
+        "empty": {
+            "title": "Tanyakan apa saja tentang workspace Anda",
+            "description": "Chief of Staff membangun dan menjalankan coworker bersama Anda"
+        },
+        "header": {
+            "closeChat": "Tutup chat",
+            "resize": "Ubah ukuran chat"
+        },
+        "tabs": {
+            "assistant": "Tanya",
+            "tasks": "Tugas",
+            "routines": "Tugas rutin",
+            "card": "Kartu"
+        },
+        "periods": {
+            "running": "Berjalan",
+            "morning": "Pagi ini",
+            "afternoon": "Siang ini",
+            "tonight": "Malam ini",
+            "tomorrow": "Besok",
+            "week": "Minggu ini",
+            "later": "Nanti",
+            "paused": "Dijeda"
+        },
+        "routines": {
+            "setupFirst": "Selesaikan penyiapan dulu",
+            "pause": "Jeda {name}",
+            "resume": "Lanjutkan {name}",
+            "nameLabel": "Nama tugas rutin",
+            "runningJustNow": "Berjalan · <1 mnt",
+            "runningMinutes": "Berjalan · {minutes} mnt",
+            "runningHours": "Berjalan · {hours} j",
+            "startsNow": "Mulai sekarang",
+            "startsInMinutes": "Mulai dalam {minutes} mnt",
+            "startsInHours": "Mulai dalam {hours} j"
+        },
+        "agentPicker": {
+            "openTab": "Buka {tab} untuk {name}"
+        }
+    },
+    "forms": {
+        "optional": "Opsional",
+        "hidePassword": "Sembunyikan kata sandi",
+        "showPassword": "Tampilkan kata sandi",
+        "select": "Pilih…",
+        "search": "Ketik untuk mencari…",
+        "noResults": "Tidak ada hasil",
+        "dropFile": "Letakkan file Anda di sini",
+        "remove": "Hapus {item}",
+        "colorPicker": {
+            "hex": "Warna hex",
+            "wheel": "Rona dan saturasi",
+            "wheelValue": "Rona {hue}°, saturasi {saturation}%",
+            "lightness": "Kecerahan",
+            "open": "Pilih warna"
+        },
+        "combobox": {
+            "placeholder": "Pilih opsi",
+            "placeholderMultiple": "Pilih opsi",
+            "search": "Cari…",
+            "empty": "Tidak ada hasil",
+            "selected": "Dipilih",
+            "remove": "Hapus {option}",
+            "reorder": "Ubah urutan {option}"
+        },
+        "filter": {
+            "search": "Cari {label}…",
+            "empty": "Tidak ada yang cocok",
+            "clear": "Kosongkan"
+        },
+        "createBar": {
+            "cancel": "Batal",
+            "missing": "Masih diperlukan: {fields}",
+            "ready": "Siap dibuat"
+        },
+        "unsavedChanges": {
+            "unsaved": "Perubahan belum disimpan",
+            "discard": "Buang",
+            "save": "Simpan",
+            "saved": "Disimpan"
+        }
+    },
+    "primitives": {
+        "loading": "Memuat",
+        "scrollLeft": "Gulir ke kiri",
+        "scrollRight": "Gulir ke kanan",
+        "carousel": {
+            "previous": "{label} sebelumnya",
+            "next": "{label} berikutnya",
+            "goTo": "Buka {label} {index}"
+        },
+        "intelligence": "Kecerdasan: {tier, select, light {Ringan} balanced {Seimbang} smart {Pintar} other {Paling pintar}} ({power} dari {max})",
+        "waveform": {
+            "live": "Gelombang audio langsung",
+            "processing": "Memproses audio",
+            "idle": "Gelombang audio diam"
+        },
+        "uploadProgress": "Progres unggahan"
+    },
+    "monitoring": {
+        "metrics": {
+            "count": "Jumlah",
+            "totalTokens": "Total token",
+            "inputTokens": "Token input",
+            "outputTokens": "Token output",
+            "cachedInputTokens": "Token cache",
+            "reasoningTokens": "Token penalaran",
+            "cost": "Biaya",
+            "avgDurationMs": "Durasi rata-rata",
+            "errorCount": "Kesalahan",
+            "errorRate": "Tingkat kesalahan"
+        },
+        "live": "Langsung",
+        "runStatus": {
+            "running": "Berjalan",
+            "done": "Selesai",
+            "error": "Kesalahan",
+            "cancelled": "Dibatalkan"
+        },
+        "runs": {
+            "emptyTitle": "Belum ada eksekusi",
+            "emptyDescription": "Setiap eksekusi coworker dicatat di sini",
+            "steps": "{count, plural, other {# langkah}}",
+            "tokens": "{tokens} token"
+        },
+        "agentStatus": {
+            "idle": "Menganggur",
+            "working": "Bekerja",
+            "error": "Kesalahan",
+            "waiting_human": "Menunggu orang",
+            "offline": "Offline",
+            "empty": "Tidak ada coworker."
+        },
+        "chart": {
+            "rowCount": {
+                "runs": "{count} eksekusi",
+                "runSteps": "{count} langkah eksekusi",
+                "toolCalls": "{count} panggilan alat",
+                "sessions": "{count} sesi"
+            },
+            "other": "Lainnya",
+            "loading": "Memuat...",
+            "noData": "Tidak ada data di periode ini."
+        },
+        "usage": {
+            "input": "Input",
+            "output": "Output",
+            "cached": "Dari cache",
+            "cost": "Biaya",
+            "tokens": "Token",
+            "totalCost": "Total biaya",
+            "totalTokens": "Total token",
+            "runs": "{count, plural, other {# eksekusi}}",
+            "noUsage": "Tidak ada penggunaan di periode ini."
+        }
+    },
+    "inbox": {
+        "resize": "Ubah ukuran notifikasi",
+        "close": "Tutup notifikasi",
+        "preferences": "Preferensi",
+        "preferencesUnavailable": "Preferensi tidak tersedia di sini",
+        "markRead": "Tandai dibaca",
+        "noUpdates": "Tidak ada kabar",
+        "pillLabel": "Notifikasi: {summary}",
+        "pillLabelEmpty": "Notifikasi: tidak ada kabar",
+        "needsYouRow": "Perlu Anda",
+        "settled": "Semua beres",
+        "inPlace": "di {place}",
+        "recap": {
+            "open": "Lihat detail"
+        },
+        "needsYouCount": "{count, plural, other {# perlu Anda}}",
+        "doneCount": "{count, plural, other {# selesai}}",
+        "needsYouRich": "{count, plural, other {<b>#</b> perlu Anda}}",
+        "doneRich": "{count, plural, other {<b>#</b> selesai}}",
+        "newUpdates": "{count, plural, other {<b>#</b> kabar baru}}",
+        "sentences": {
+            "awaiting_question": "{agent} mengajukan pertanyaan",
+            "awaiting_approval": "{agent} perlu persetujuan Anda",
+            "awaiting_connector": "{agent} perlu aplikasi terhubung",
+            "waiting_human": "{agent} menunggu Anda",
+            "awaiting_ack": "{agent} menandai sesuatu untuk Anda",
+            "error": "{agent} mengalami kesalahan",
+            "done": "{agent} menyelesaikan eksekusinya"
+        }
+    },
+    "richText": {
+        "bold": "Tebal",
+        "italic": "Miring",
+        "heading": "Judul",
+        "subheading": "Subjudul",
+        "bulletList": "Daftar berpoin",
+        "numberedList": "Daftar bernomor",
+        "quote": "Kutipan",
+        "inlineCode": "Kode sebaris",
+        "codeBlock": "Blok kode",
+        "link": "Link",
+        "linkPrompt": "URL link"
+    },
+    "theme": {
+        "label": "Tema",
+        "options": {
+            "system": "Sistem",
+            "light": "Terang",
+            "dark": "Gelap"
+        }
+    },
+    "newAgent": {
+        "create": "Buat {name}",
+        "createCoworker": "Buat coworker",
+        "createShort": "Buat",
+        "apps": "Aplikasi",
+        "pickedApps": "Aplikasi: {apps}",
+        "or": "Atau",
+        "browseTemplates": "Jelajahi template",
+        "job": {
+            "placeholder": "Jelaskan tugasnya seperti memberi arahan ke rekan tim.",
+            "label": "Apa tugas coworker baru Anda?"
+        },
+        "name": {
+            "placeholder": "Beri nama coworker",
+            "label": "Nama coworker"
+        },
+        "forYou": {
+            "heading": "Atau mulai dari pilihan untuk Anda",
+            "closeToIdea": "Mirip ide Anda",
+            "otherIdeas": "Ide lain"
+        },
+        "appsPicker": {
+            "search": "Cari aplikasi",
+            "all": "Semua",
+            "empty": "Tidak ada aplikasi bernama itu.",
+            "limit": "Maksimal {max} aplikasi untuk memulai. Agen Anda bisa menghubungkan lagi nanti.",
+            "categories": {
+                "payments": "Pembayaran",
+                "ecommerce": "E-commerce",
+                "crm": "CRM",
+                "marketing": "Pemasaran",
+                "seo": "SEO",
+                "analytics": "Analitik",
+                "dev": "Developer",
+                "productivity": "Produktivitas",
+                "other": "Lainnya"
+            }
+        },
+        "schedule": {
+            "button": "Jadwalkan",
+            "readFromDescription": "Terbaca dari deskripsi Anda",
+            "onASchedule": "Sesuai jadwal",
+            "custom": "Kustom",
+            "noSchedule": "Tanpa jadwal",
+            "onDemand": "Hanya jika saya minta",
+            "timeOfDay": "Waktu",
+            "presets": {
+                "weekday": {
+                    "label": "Setiap hari kerja pukul 9.00",
+                    "detail": "Senin sampai Jumat"
+                },
+                "monday": {
+                    "label": "Setiap Senin pukul 9.00",
+                    "detail": "Seminggu sekali"
+                }
+            },
+            "everyDay": "Setiap hari pukul {time}",
+            "everyWeekday": "Setiap hari kerja pukul {time}",
+            "everyDays": "Setiap {days} pukul {time}"
+        }
+    },
+    "isoGrid": {
+        "board": "Papan coworker",
+        "addBlock": "Tambah blok di sisi ini",
+        "status": {
+            "idle": "Menganggur",
+            "working": "Bekerja",
+            "error": "Kesalahan",
+            "offline": "Offline",
+            "waiting_human": "Menunggu Anda",
+            "disabled": "Tidak aktif",
+            "paused": "Dijeda",
+            "restoring": "Memulihkan"
+        },
+        "countdown": {
+            "seconds": "{count}dtk",
+            "minutes": "{count}mnt",
+            "hours": "{count}jam",
+            "days": "{count}hr"
+        },
+        "untitledBox": "Box tanpa judul",
+        "boxAria": "Box: {name}",
+        "tileAria": "{name}, {state}{toHandle, plural, =0 {} other {, # perlu ditangani}}{results, plural, =0 {} other {, # hasil baru}}"
+    },
+    "templateStory": {
+        "states": {
+            "running": "Berjalan",
+            "approval": "Perlu Anda",
+            "success": "Selesai",
+            "done": "Selesai"
+        },
+        "approve": "Setujui",
+        "edit": "Edit"
+    },
+    "tour": {
+        "boxes": {
+            "marketing": "Pemasaran",
+            "sales": "Penjualan",
+            "ops": "Ops"
+        },
+        "roles": {
+            "headOfGrowth": "Kepala growth",
+            "accountExecutive": "Account executive",
+            "operationsSpecialist": "Spesialis operasional"
+        }
+    },
+    "mobileApp": {
+        "installBanner": {
+            "region": "Dapatkan aplikasi {brand}",
+            "title": "{brand}",
+            "line": "Lebih baik di aplikasi",
+            "install": "Dapatkan"
+        }
+    }
+}

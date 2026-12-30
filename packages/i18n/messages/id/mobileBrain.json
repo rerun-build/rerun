@@ -1,0 +1,163 @@
+{
+    "title": "Brain",
+    "search": "Cari",
+    "compose": "Baru",
+    "newPage": "Halaman baru",
+    "createSkill": "Skill baru",
+    "newSkill": {
+        "title": "Skill baru",
+        "name": "Nama",
+        "description": "Kapan digunakan",
+        "body": "Instruksi",
+        "add": "Tambah ke Brain"
+    },
+    "importFiles": "Impor file",
+    "downloadAllPages": "Unduh semua halaman",
+    "proposals": "Usulan",
+    "proposalsEmpty": "Semua sudah terbaru",
+    "everyone": "Semua orang",
+    "products": "Produk",
+    "boxes": "Boxes",
+    "untitledBox": "Box tanpa judul",
+    "sharedOutside": "Dibagikan ke luar",
+    "published": "Dipublikasikan",
+    "publishedEmpty": "Belum ada yang dipublikasikan",
+    "shareSkill": "Bagikan skill coworker",
+    "noResults": "Tidak ada hasil",
+    "noFiles": "Belum ada file",
+    "noTables": "Belum ada tabel",
+    "loadFailed": "Tidak dapat memuat",
+    "noMachine": "Brain Anda hadir bersama coworker pertama",
+    "outdated": "Perbarui mesin untuk membuka Brain di sini",
+    "seeding": "{brand} sedang membaca situs web Anda",
+    "fold": "Ciutkan",
+    "unfold": "Bentangkan",
+    "tabs": {
+        "pages": "Halaman",
+        "skills": "Skill",
+        "files": "File",
+        "data": "Data"
+    },
+    "empty": {
+        "title": "Brain Anda kosong",
+        "body": "{brand} mengisinya dari situs web Anda.",
+        "website": "Situs web",
+        "fill": "Isi dari situs web",
+        "write": "Tulis halaman"
+    },
+    "types": {
+        "company": "Perusahaan",
+        "offering": "Penawaran",
+        "market": "Pasar",
+        "team": "Tim",
+        "voice": "Gaya bahasa",
+        "stack": "Alat",
+        "priorities": "Prioritas",
+        "customer": "Pelanggan",
+        "competitor": "Pesaing",
+        "person": "Orang",
+        "product": "Produk",
+        "decision": "Keputusan",
+        "note": "Catatan"
+    },
+    "authors": {
+        "website": "Situs web Anda"
+    },
+    "page": {
+        "untitled": "Tanpa judul",
+        "box": "Box",
+        "tags": "Tag",
+        "addTag": "Tambah tag",
+        "addedBy": "Ditambahkan oleh",
+        "type": "Jenis",
+        "sources": "Sumber",
+        "toVerify": "Perlu diverifikasi",
+        "confirm": "Konfirmasi",
+        "modified": "Diubah",
+        "emptyBody": "Ketuk untuk menulis",
+        "saving": "Menyimpan…",
+        "done": "Selesai",
+        "history": "Riwayat versi",
+        "download": "Unduh",
+        "more": "Lainnya",
+        "delete": "Hapus",
+        "cancel": "Batal",
+        "deleteTitle": "Hapus “{title}”?",
+        "deleteBody": "Akan dihapus permanen beserta riwayat versinya.",
+        "conflict": "Halaman ini diubah di tempat lain. Ketuk untuk memuat ulang.",
+        "proposalBanner": "{name} mengusulkan perubahan",
+        "backlinks": "{count, plural, other {# halaman menautkan ke sini}}",
+        "access": {
+            "label": "Akses",
+            "everyone": "Seluruh workspace",
+            "members": "Anggota",
+            "coworkers": "Coworker",
+            "viaBox": "lewat Box",
+            "readsAll": "Semua halaman",
+            "nobody": "Belum ada",
+            "restricted": "Dibatasi"
+        }
+    },
+    "editor": {
+        "placeholder": "Tulis, atau ketuk + untuk blok",
+        "insert": "Sisipkan blok",
+        "linkPage": "Tautkan halaman",
+        "hideKeyboard": "Sembunyikan keyboard",
+        "divider": "Pembatas, tekan lama untuk menghapus",
+        "kinds": {
+            "text": "Teks",
+            "heading": "Judul",
+            "subheading": "Subjudul",
+            "bullet": "Daftar berpoin",
+            "number": "Daftar bernomor",
+            "todo": "Daftar tugas",
+            "quote": "Kutipan",
+            "divider": "Pemisah",
+            "code": "Kode"
+        }
+    },
+    "proposal": {
+        "headlineCreate": "Halaman baru: {title}",
+        "headlineEdit": "Pembaruan untuk {title}",
+        "details": "Detail",
+        "before": "Sebelum",
+        "after": "Sesudah",
+        "nothingYet": "Belum ada",
+        "removed": "Dihapus",
+        "accept": "Terima",
+        "dismiss": "Abaikan"
+    },
+    "history": {
+        "title": "Riwayat versi",
+        "current": "Versi saat ini",
+        "empty": "Tidak ada versi sebelumnya",
+        "restore": "Pulihkan",
+        "restoreTitle": "Pulihkan versi ini?",
+        "cancel": "Batal",
+        "outside": "Di luar Brain",
+        "undone": "Diurungkan",
+        "removed": "Skill dihapus"
+    },
+    "box": {
+        "readBy": "Dibaca oleh",
+        "empty": "Box ini kosong"
+    },
+    "skill": {
+        "usedBy": "Dipakai oleh",
+        "everyone": "Semua orang",
+        "nobody": "Tidak ada",
+        "edit": "Edit",
+        "deleteTitle": "Hapus “{name}”?",
+        "selfJoin": "Gabung sendiri"
+    },
+    "share": {
+        "empty": "Tak ada skill",
+        "inBrain": "Di Brain"
+    },
+    "table": {
+        "empty": "Tidak ada baris",
+        "range": "{from} sampai {to} dari {total}",
+        "previous": "Sebelumnya",
+        "next": "Berikutnya"
+    }
+}

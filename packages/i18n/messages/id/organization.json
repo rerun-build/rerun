@@ -1,0 +1,1500 @@
+{
+    "nav": {
+        "label": "Organisasi",
+        "workspaces": "Workspace",
+        "access": "Akses",
+        "models": "Model",
+        "credit": "Kredit",
+        "team": "Tim",
+        "brand": "Merek",
+        "domains": "Domain",
+        "api": "API",
+        "reserve": "{amount} <hint>di cadangan</hint>",
+        "switch": "{name}, ganti workspace",
+        "alerts": "{count, plural, other {# butuh Anda}}",
+        "billing": "Penagihan",
+        "offer": "White label",
+        "templates": "Template",
+        "apps": "Aplikasi",
+        "roles": "Peran"
+    },
+    "suspended": {
+        "title": "Organisasi ini ditangguhkan",
+        "description": "Workspace-nya dihentikan. Hanya pemilik yang masih bisa membayar dan mencabut kunci API."
+    },
+    "blocked": {
+        "suspended": "Organisasi ini ditangguhkan",
+        "ownerOnly": "Hanya pemilik yang bisa melakukan ini"
+    },
+    "roles": {
+        "owner": "Pemilik",
+        "admin": "Admin",
+        "member": "Anggota"
+    },
+    "status": {
+        "active": "Aktif",
+        "archived": "Diarsipkan",
+        "archiving": "Mengarsipkan",
+        "restoring": "Memulihkan",
+        "provisioning": "Menyiapkan",
+        "outOfCredit": "Kredit habis",
+        "suspended": "Ditangguhkan",
+        "waitingAdmin": "Menunggu admin"
+    },
+    "workspaces": {
+        "title": "Workspace",
+        "count": "{count} dari {max}",
+        "new": "Workspace baru",
+        "limitReached": "{max, plural, other {Organisasi Anda dibatasi # workspace}}",
+        "limitReachedTrial": "{max, plural, other {Uji coba gratis memuat # workspace}}. Bayar sekarang di Penagihan untuk membuka yang lain.",
+        "search": "Cari workspace",
+        "noMatch": "Tidak cocok: “{query}”",
+        "showMore": "Selengkapnya",
+        "board": "{count, plural, other {Papan {name}, # coworker}}",
+        "credit": "{count, plural, other {{amount} kredit, {runway}}}",
+        "unnamed": "Workspace tanpa nama",
+        "ownAi": "AI sendiri · tanpa kredit"
+    },
+    "create": {
+        "title": "Workspace baru",
+        "question": "Untuk siapa?",
+        "close": "Tutup",
+        "logo": "Unggah logo",
+        "name": "Klien",
+        "namePlaceholder": "Acme",
+        "nameTooLong": "Maksimal {max} karakter",
+        "email": "Admin mereka",
+        "emailPlaceholder": "anda@perusahaan.com",
+        "emailInvalid": "Masukkan alamat email yang valid",
+        "logoTooLarge": "Gambar ini lebih dari 8 MB",
+        "credit": "Kredit awal",
+        "noCredit": "Tidak ada",
+        "submit": "Buat dan undang",
+        "mailTo": "Ke {email}",
+        "mailTitle": "Email undangan",
+        "done": {
+            "title": "{name} sudah siap.",
+            "description": "{email} sudah menerima undangan. Link ini sama:",
+            "sent": "{email} sudah menerima undangan.",
+            "copyLink": "Salin link undangan",
+            "creditFailed": "Kredit tidak bisa ditambahkan. Tambahkan dari workspace.",
+            "open": "Lihat workspace"
+        },
+        "addPlace": {
+            "title": "{count, plural, other {Anda memakai # workspace Anda}}",
+            "description": "Tambah satu sekarang: ditagih hari ini secara prorata, dan tiap workspace mengikuti harga total baru.",
+            "add": "Tambah workspace seharga {amount} lebih per bulan"
+        },
+        "noCreditHint": "Tidak ada: coworker berjalan dengan Claude atau ChatGPT mereka sendiri.",
+        "templates": "Template",
+        "templatesHint": "Diinstal setelah workspace siap. Masing-masing berupa salinan.",
+        "region": "Wilayah",
+        "regionFull": "Tidak ada mesin kosong di sini",
+        "regionsFull": "Belum ada wilayah dengan mesin kosong",
+        "aiRegion": "Penyedia AI"
+    },
+    "detail": {
+        "open": "Buka",
+        "more": "Lainnya",
+        "notReady": "Workspace ini belum siap",
+        "archived": "Pulihkan workspace ini dulu",
+        "people": "Orang",
+        "usage": "Penggunaan",
+        "status": "Status",
+        "machine": "Mesin",
+        "admin": "Admin",
+        "noAdmin": "Belum ada",
+        "paused": "Coworker dijeda",
+        "noCredit": "Belum ada kredit",
+        "unspent": "Belum terpakai",
+        "daysLeft": "{days, plural, =0 {Tersisa kurang dari sehari} other {Tersisa sekitar # hari}}",
+        "ownAi": "Tanpa kredit: coworker berjalan dengan AI mereka sendiri.",
+        "installTemplate": "Instal template"
+    },
+    "people": {
+        "you": "Anda",
+        "unknown": "Pengguna tidak dikenal",
+        "invite": "Undang",
+        "role": "Peran {name}",
+        "remove": "Keluarkan {name}",
+        "pending": "Diundang",
+        "revoke": "Batalkan undangan {email}",
+        "lastAdmin": "Workspace harus punya minimal satu admin",
+        "lastOwner": "Organisasi harus punya minimal satu pemilik",
+        "self": "Pemilik lain bisa mengubah peran Anda",
+        "empty": "Belum ada yang bergabung",
+        "removeConfirm": {
+            "title": "Keluarkan {name}?",
+            "workspace": "Mereka kehilangan akses ke workspace ini.",
+            "team": "Mereka kehilangan akses ke konsol ini dan semua workspace.",
+            "confirm": "Keluarkan"
+        },
+        "revokeConfirm": {
+            "title": "Batalkan undangan?",
+            "description": "Link yang dikirim ke {email} tidak berlaku lagi.",
+            "confirm": "Batalkan undangan",
+            "keep": "Pertahankan"
+        },
+        "resent": "Undangan dikirim ke {email}",
+        "linkCopied": "Link disalin"
+    },
+    "invite": {
+        "workspaceTitle": "Undang ke {name}",
+        "description": "Mereka menerima undangan lewat email.",
+        "email": "Email",
+        "emailPlaceholder": "anda@perusahaan.com",
+        "role": "Peran",
+        "submit": "Kirim undangan",
+        "linkHint": "Kirim link ini ke {email}.",
+        "copyLink": "Salin link undangan",
+        "done": "Selesai",
+        "roles": {
+            "workspaceAdmin": "Mengelola workspace dan anggotanya",
+            "workspaceMember": "Bekerja dengan coworker"
+        },
+        "teamPlaceholder": "rekan@perusahaan.com"
+    },
+    "usage": {
+        "empty": "Belum ada pemakaian"
+    },
+    "machine": {
+        "states": {
+            "running": "Berjalan",
+            "stopped": "Berhenti",
+            "error": "Kesalahan",
+            "archiving": "Mengarsipkan",
+            "archived": "Diarsipkan",
+            "restoring": "Memulihkan",
+            "none": "Belum mulai"
+        },
+        "notStarted": "Mulai bersama coworker pertama",
+        "restart": "Mulai ulang",
+        "restartConfirm": {
+            "title": "Mulai ulang mesin?",
+            "description": "Coworker berhenti sekitar satu menit.",
+            "confirm": "Mulai ulang"
+        },
+        "restarting": "Mesin sedang dimulai ulang",
+        "summary": "{state}, disk {percent}%",
+        "size": {
+            "title": "Ukuran mesin",
+            "description": "Tempat {name} berjalan: memori, prosesor, dan disk.",
+            "rows": {
+                "organization": "Organisasi Anda membayar",
+                "machine": "Mesin"
+            },
+            "cost": {
+                "more": "{amount} lebih per bulan, mulai hari ini",
+                "less": "{amount} lebih murah per bulan, mulai tagihan berikutnya"
+            },
+            "grows": "Mulai ulang sekali, di bawah semenit",
+            "shrinks": "Pindah ke mesin baru, offline beberapa menit",
+            "keeps": "File, coworker, dan chat tetap ada.",
+            "move": "Pindah ke {size}",
+            "tooFull": "Berisi {used} GB, terlalu banyak untuk {disk} GB.",
+            "resizing": "Sedang diubah, siap beberapa menit lagi",
+            "changeSize": "Ubah ukuran"
+        },
+        "perf": {
+            "title": "Mesin",
+            "now": "Saat ini",
+            "day": "24 jam terakhir",
+            "overloaded": "Kelebihan beban {duration} dalam 24 jam terakhir{count, plural, =0 {} other { · # tugas gagal}}",
+            "calm": "Tanpa kelebihan beban dalam 24 jam terakhir",
+            "notRunning": "Angka muncul saat mesin berjalan",
+            "ago": "24 j lalu",
+            "nowTick": "Kini"
+        }
+    },
+    "danger": {
+        "archive": "Arsipkan",
+        "archiveConfirm": {
+            "title": "Arsipkan {name}?",
+            "description": "Anggotanya kehilangan akses dan coworker berhenti sampai dipulihkan.",
+            "confirm": "Arsipkan"
+        },
+        "restore": "Pulihkan",
+        "delete": "Hapus",
+        "deleteConfirm": {
+            "title": "Hapus workspace ini?",
+            "description": "Coworker, file, dan percakapan dihapus permanen. Kredit yang belum terpakai kembali ke cadangan Anda.",
+            "confirm": "Hapus"
+        },
+        "busy": "Tunggu sampai selesai",
+        "deleted": "{name} dihapus"
+    },
+    "credit": {
+        "title": "Kredit",
+        "reserve": "Di cadangan",
+        "add": "Tambah kredit",
+        "takeBack": "Tarik kembali",
+        "reserveEmpty": "Cadangan kosong",
+        "workspaceEmpty": "Kredit workspace ini habis",
+        "nothingToTakeBack": "Semua workspace habis",
+        "noWorkspace": "Buat workspace dulu",
+        "history": "Riwayat",
+        "loadMore": "Selengkapnya",
+        "kinds": {
+            "purchase": "Kredit dibeli",
+            "adjustment": "Penyesuaian",
+            "allocation": "Ditambahkan ke {workspace}",
+            "take_back": "Ditarik dari {workspace}"
+        },
+        "deletedWorkspace": "workspace yang dihapus",
+        "reversed": "Tidak berhasil",
+        "reversal": "Kembali ke cadangan",
+        "empty": {
+            "title": "Belum ada pergerakan",
+            "description": "Kredit yang dibeli, diberikan, dan ditarik muncul di sini."
+        },
+        "dialog": {
+            "allocateTitle": "Tambah kredit",
+            "allocateDescription": "Dari cadangan ke workspace.",
+            "takeBackTitle": "Tarik kembali kredit",
+            "takeBackDescription": "Dari workspace ke cadangan.",
+            "workspace": "Workspace",
+            "workspacePlaceholder": "Pilih workspace",
+            "workspaceSearch": "Cari workspace",
+            "amount": "Kredit",
+            "reserve": "Cadangan",
+            "change": "{before} → {after}",
+            "tooMuchReserve": "{count, plural, other {Cadangan Anda berisi # kredit}}",
+            "tooMuchWorkspace": "{count, plural, other {# kredit}} masih bisa ditarik",
+            "allocate": "Tambah {count, plural, =0 {kredit} other {# kredit}}",
+            "takeBack": "Tarik {count, plural, =0 {kredit} other {# kredit}}"
+        },
+        "tookLess": "{count, plural, =0 {Tidak ada kredit untuk ditarik} other {Hanya # kredit yang bisa ditarik}}",
+        "withClients": "Di klien",
+        "inReserve": "{amount} di cadangan",
+        "leftInReserve": "{amount} tersisa di cadangan",
+        "becomes": "→ {amount}",
+        "amountLabel": "Kredit yang ditambahkan",
+        "more": "Lainnya",
+        "columns": {
+            "workspace": "Workspace",
+            "lasts": "Cukup untuk",
+            "has": "Punya",
+            "give": "Beri",
+            "then": "Lalu"
+        },
+        "hasAndLasts": "{amount}, {runway}",
+        "give": "Kredit untuk {name}",
+        "giveAll": "{count, plural, other {Beri # kredit}}",
+        "clear": "Kosongkan",
+        "tooMuch": "Melebihi cadangan",
+        "notGiven": "{count, plural, other {# workspace tidak menerima kreditnya}}",
+        "buy": {
+            "action": "Beli kredit",
+            "title": "Beli kredit",
+            "description": "Masuk ke cadangan, lalu Anda bagikan.",
+            "credits": "{count, plural, other {# kredit}}",
+            "other": "Lainnya",
+            "from": "Mulai {price}",
+            "amountLabel": "Jumlah dalam dolar",
+            "goesToReserve": "Masuk ke cadangan",
+            "dueToday": "Tagihan hari ini, sebelum pajak",
+            "footnote": "Bayar sekali. Kredit tidak kedaluwarsa.",
+            "cancel": "Batal",
+            "pay": "Bayar {price} di Stripe",
+            "atLeast": "Minimal {price}",
+            "atMost": "Maksimal {price}",
+            "emptyTitle": "Cadangan Anda kosong",
+            "emptyBody": "Beli kredit, lalu bagikan ke workspace.",
+            "first": "Beli kredit dulu",
+            "forWorkspace": "Cadangan kosong. Beli kredit untuk diberikan ke {workspace}.",
+            "addedTitle": "Kredit masuk ke cadangan",
+            "addedBody": "{count, plural, other {# kredit siap diberikan.}}"
+        }
+    },
+    "team": {
+        "title": "Tim",
+        "hint": "Klien tidak melihat mereka",
+        "invited": "Diundang",
+        "members": "Anggota"
+    },
+    "brand": {
+        "title": "Merek",
+        "name": "Nama",
+        "nameInvalid": "1 sampai 40 karakter, tanpa {list}",
+        "icon": "Ikon",
+        "iconHint": "Persegi, minimal 512 px, dengan latar sendiri.",
+        "iconUpload": "Unggah ikon",
+        "iconReplace": "Ganti",
+        "previewSurface": "Layar ditampilkan",
+        "wordmark": {
+            "upload": "Unggah",
+            "remove": "Hapus",
+            "uploadSide": "Unggah versi {side, select, dark {gelap} other {terang}}",
+            "replaceSide": "Ganti versi {side, select, dark {gelap} other {terang}}",
+            "style": "Logo di aplikasi",
+            "styles": {
+                "icon": "Ikon dan nama",
+                "full": "Logo lengkap"
+            }
+        },
+        "signIn": {
+            "title": "Halaman masuk",
+            "upload": "Unggah gambar",
+            "replace": "Ganti",
+            "kinds": {
+                "none": "Hanya form",
+                "colors": "Warna Anda",
+                "image": "Gambar Anda"
+            },
+            "password": {
+                "title": "Masuk dengan kata sandi",
+                "description": "Selain kode email",
+                "off": {
+                    "title": "Matikan masuk dengan kata sandi?",
+                    "description": "Kata sandi semua klien dihapus.",
+                    "confirm": "Nonaktifkan"
+                }
+            }
+        },
+        "iconProblems": {
+            "type": "Pakai gambar PNG, JPEG, SVG, atau WebP",
+            "notSquare": "Gambar {width} × {height} px: harus persegi",
+            "tooSmall": "Lebar gambar {width} px: minimal 512 px",
+            "tooLarge": "Gambar ini lebih dari 8 MB",
+            "unreadable": "Gambar ini tidak bisa dibaca"
+        },
+        "color": "Warna",
+        "colorPicker": "Pilih warna",
+        "colorClear": "Tanpa warna",
+        "colorHint": "Disesuaikan agar tetap terbaca. Tanpa warna, aplikasi hitam putih.",
+        "colorInvalid": "Pakai warna hex, seperti #1668E3",
+        "guarded": "Warna ini sudah berarti {status, select, error {kesalahan} waiting {coworker yang menunggu jawaban} other {coworker sedang bekerja}}, jadi hanya gelembung chat yang memakainya.",
+        "support": "Email dukungan",
+        "supportPlaceholder": "support@perusahaan.com",
+        "supportHint": "Tempat klien meminta bantuan.",
+        "emailInvalid": "Masukkan alamat email yang valid",
+        "docs": "Pusat bantuan",
+        "terms": "Ketentuan",
+        "privacy": "Kebijakan privasi",
+        "paymentPage": "Halaman pembayaran",
+        "paymentPageHint": "Portal pelanggan Stripe Anda, atau halaman mana pun tempat klien membayar.",
+        "urlInvalid": "Pakai alamat lengkap, diawali https://",
+        "leave": {
+            "title": "Keluar tanpa menyimpan?",
+            "description": "Perubahan pada merek akan hilang.",
+            "confirm": "Keluar",
+            "stay": "Tetap di sini"
+        },
+        "identity": "Identitas",
+        "contact": "Kontak",
+        "legal": "Legal",
+        "billing": "Penagihan",
+        "compare": {
+            "light": "Terang",
+            "dark": "Gelap",
+            "handle": "Geser pembatas tema terang dan gelap",
+            "handleValue": "{light}% terang, {dark}% gelap"
+        },
+        "images": {
+            "title": "Gambar coworker",
+            "hint": "Klien memilih salah satu untuk tiap coworker. Gambar persegi paling pas: kami pangkas dan ubah ukurannya.",
+            "add": "Tambah gambar",
+            "drop": "Lepas gambar untuk menambahkan",
+            "emptyTitle": "Belum ada gambar",
+            "emptyHint": "Lepas file PNG, JPEG, atau WebP di sini, atau klik untuk memilih.",
+            "name": "Nama gambar",
+            "namePlaceholder": "Nama",
+            "remove": "Hapus {name}",
+            "chiefOfStaff": "Chief of Staff",
+            "chiefOfStaffName": "Chief of Staff",
+            "chiefOfStaffHint": "Tampil di workspace yang Anda beri.",
+            "chiefOfStaffInitials": "Tanpa gambar, inisialnya yang tampil.",
+            "upload": "Unggah",
+            "replace": "Ganti",
+            "useInitials": "Pakai inisial",
+            "problems": {
+                "type": "{name} bukan gambar PNG, JPEG, atau WebP.",
+                "tooLarge": "{name} lebih dari {max} MB."
+            }
+        },
+        "themeLink": {
+            "title": "Tema",
+            "description": "Semua warna, font, dan sudut aplikasi, terang dan gelap.",
+            "open": "Edit tema"
+        }
+    },
+    "domains": {
+        "title": "Domain",
+        "copyAddress": "Salin alamat",
+        "add": "Tambah domain",
+        "status": {
+            "active": "Aktif"
+        },
+        "record": {
+            "type": "Tipe",
+            "priority": "Prioritas {priority}",
+            "name": "Nama",
+            "value": "Nilai",
+            "copyName": "Salin nama",
+            "copyValue": "Salin nilai"
+        },
+        "checkedAt": "Terakhir dicek: {time}",
+        "check": "Cek sekarang",
+        "copyPrompt": "Salin prompt",
+        "prompt": "Tambahkan record DNS ini untuk {domain} di tempat DNS-nya dikelola. Buat masing-masing persis seperti tertulis, TTL Auto. Di Cloudflare, atur setiap record ke DNS only, jangan Proxied. Nama yang tidak diakhiri zona bersifat relatif terhadapnya.\n\n{records}\n\nLalu cek bahwa tiap nama menjawab nilainya (dig +short TYPE NAME), dan beri tahu saya setelah semuanya benar.",
+        "remove": "Hapus",
+        "removeConfirm": {
+            "title": "Hapus {hostname}?",
+            "description": "Klien tidak bisa lagi masuk di sana. Alamat default tetap berfungsi.",
+            "confirm": "Hapus"
+        },
+        "dialog": {
+            "title": "Tambah domain",
+            "description": "Subdomain dari domain milik Anda.",
+            "hostname": "Domain",
+            "invalid": "Masukkan domain, seperti app.acme.com",
+            "apex": "Pakai subdomain, seperti app.{hostname}",
+            "submit": "Tambah domain"
+        },
+        "problems": {
+            "noRecord": "Belum ada record ke sini.",
+            "elsewhere": "Domain ini mengarah ke tempat lain.",
+            "noToken": "Record TXT tidak ada.",
+            "taken": "Orang lain lebih dulu membuktikan domain ini.",
+            "lookupFailed": "DNS domain ini tidak merespons. Kami akan mencoba lagi."
+        },
+        "signInAt": "Klien Anda masuk di",
+        "moving": "Pindah ke {hostname}",
+        "lost": "{hostname} tidak lagi mengarah ke sini",
+        "included": "Termasuk",
+        "alsoAnswers": "Juga merespons",
+        "more": "Selengkapnya tentang {hostname}",
+        "steps": {
+            "records": "Tambahkan record ini di tempat Anda membeli domain",
+            "seen": "Sudah mengarah ke sini",
+            "https": "Terbuka lewat HTTPS"
+        },
+        "pages": {
+            "title": "Halaman terbit",
+            "add": "Pakai domain Anda",
+            "address": "halaman-anda.{hostname}",
+            "shared": "Domain bersama",
+            "own": "Domain Anda",
+            "removeDescription": "Halaman kembali ke domain bersama. Link di domain Anda tidak berfungsi lagi.",
+            "dialog": {
+                "title": "Publikasikan halaman di domain Anda",
+                "description": "Setiap halaman terbit klien mendapat alamat sendiri di bawahnya.",
+                "domain": "Domain",
+                "invalid": "Masukkan domain, seperti clients.acme-sites.com",
+                "submit": "Tambah domain"
+            }
+        },
+        "email": {
+            "title": "Email",
+            "add": "Pakai domain Anda",
+            "shared": "Alamat bersama",
+            "own": "Domain Anda",
+            "unavailable": "Domain pengirim tidak tersedia di sini.",
+            "moving": "Mengirim dari {domain}",
+            "steps": {
+                "verified": "Email Anda dikirim dari {address}"
+            },
+            "removeDescription": "Email Anda kembali ke alamat bersama.",
+            "problems": {
+                "records": "Record belum ada atau belum benar. Periksa lalu coba lagi.",
+                "removed": "Domain ini tidak lagi disiapkan untuk mengirim. Hapus lalu tambahkan lagi."
+            },
+            "dialog": {
+                "title": "Kirim email dari domain Anda",
+                "description": "Klien menerima kode masuk, undangan, dan peringatan dari domain ini.",
+                "domain": "Domain",
+                "invalid": "Masukkan domain, seperti mail.acme.com",
+                "apex": "Pakai subdomain, seperti mail.{hostname}",
+                "submit": "Tambah domain"
+            }
+        },
+        "coworkerEmail": {
+            "title": "Alamat coworker",
+            "add": "Pakai domain Anda",
+            "shared": "Domain bersama",
+            "own": "Domain Anda",
+            "unavailable": "Domain sendiri tidak tersedia di sini.",
+            "moving": "Pindah ke {domain}",
+            "steps": {
+                "verified": "Alamat coworker berakhiran @{domain}"
+            },
+            "removeDescription": "Coworker kembali ke domain bersama.",
+            "problems": {
+                "records": "Record belum ada atau belum benar. Periksa lalu coba lagi.",
+                "removed": "Domain ini tidak lagi disiapkan. Hapus lalu tambahkan lagi."
+            },
+            "dialog": {
+                "title": "Alamat coworker di domain Anda",
+                "description": "Coworker menerima dan mengirim email di sana.",
+                "domain": "Domain",
+                "invalid": "Masukkan domain, seperti agents.acme.com",
+                "apex": "Pakai subdomain, seperti agents.{hostname}",
+                "submit": "Tambah domain"
+            }
+        }
+    },
+    "api": {
+        "title": "API",
+        "hint": "Jalankan workspace klien lewat kode",
+        "reference": "Referensi API",
+        "connect": {
+            "title": "Hubungkan",
+            "rest": "REST API",
+            "mcp": "Server MCP",
+            "claudeCode": "Claude Code",
+            "curl": "Permintaan pertama",
+            "copyRest": "Salin alamat REST API",
+            "copyMcp": "Salin alamat server MCP",
+            "copyClaudeCode": "Salin perintah Claude Code",
+            "copyCurl": "Salin perintah curl"
+        },
+        "keys": {
+            "title": "Kunci",
+            "create": "Buat kunci",
+            "empty": "Belum ada kunci. Buat satu untuk memanggil API.",
+            "access": {
+                "read": "Hanya baca",
+                "write": "Baca dan tulis"
+            },
+            "createdBy": "Dibuat oleh {email}",
+            "lastUsed": "Dipakai {time}",
+            "neverUsed": "Belum pernah dipakai",
+            "expires": "Berakhir {date}",
+            "noExpiry": "Tanpa kedaluwarsa",
+            "revoke": "Cabut {name}",
+            "revokeConfirm": {
+                "title": "Cabut {name}?",
+                "description": "Apa pun yang memanggil API dengan kunci ini langsung berhenti berfungsi.",
+                "confirm": "Cabut"
+            }
+        },
+        "dialog": {
+            "title": "Buat kunci",
+            "description": "Untuk skrip, integrasi, atau agen AI",
+            "name": "Nama",
+            "namePlaceholder": "Zapier, backend, Claude…",
+            "access": "Akses",
+            "read": {
+                "label": "Hanya baca",
+                "summary": "Melihat daftar dan membaca"
+            },
+            "write": {
+                "label": "Baca dan tulis",
+                "summary": "Juga membuat, mengubah, menghapus"
+            },
+            "expiry": "Berakhir",
+            "never": "Tidak pernah",
+            "days": "{days, plural, other {Dalam # hari}}",
+            "submit": "Buat kunci",
+            "created": {
+                "title": "Salin kunci Anda",
+                "description": "Tidak akan ditampilkan lagi",
+                "warning": "Simpan di tempat aman sekarang. Setelah jendela ini ditutup, tidak ada yang bisa membacanya lagi.",
+                "key": "Kunci",
+                "copyKey": "Salin kunci",
+                "claudeCode": "Claude Code",
+                "copyClaudeCode": "Salin perintah Claude Code",
+                "done": "Selesai"
+            }
+        }
+    },
+    "failed": {
+        "title": "Halaman ini tidak bisa dimuat",
+        "retry": "Coba lagi"
+    },
+    "missing": {
+        "title": "Workspace tidak ditemukan",
+        "description": "Sudah dihapus, atau milik orang lain.",
+        "back": "Semua workspace"
+    },
+    "join": {
+        "metaTitle": "Undangan Tim",
+        "title": "Anda diundang ke tim {organization}",
+        "signIn": "Masuk atau buat akun dengan {email} untuk bergabung.",
+        "expired": "Undangan ini kedaluwarsa. Minta pemilik tim mengirim yang baru.",
+        "failed": "Tidak dapat bergabung dengan tim"
+    },
+    "runway": {
+        "empty": "Habis",
+        "unused": "Belum dipakai",
+        "days": "{days, plural, other {# hari}}",
+        "long": "99+ hari",
+        "ownAi": "AI sendiri"
+    },
+    "alerts": {
+        "outOfCredit": "Kredit habis, coworker dijeda",
+        "machine": "Mesin perlu diperiksa",
+        "disk": "Disk {percent}% penuh",
+        "invite": "Menunggu {email}",
+        "inviteExpired": "Undangan {email} kedaluwarsa",
+        "lowCredit": "{days, plural, =0 {Kredit kurang dari sehari} other {Kredit untuk # hari lagi}}",
+        "actions": {
+            "addCredit": "Tambah kredit",
+            "seeMachine": "Lihat mesin",
+            "resend": "Kirim ulang"
+        }
+    },
+    "firstVisit": {
+        "title": "{name} hampir buka.",
+        "done": "Selesai",
+        "start": "Mulai",
+        "optional": "Opsional",
+        "steps": {
+            "brand": "Atur merek",
+            "domain": "Hubungkan domain",
+            "emailDomain": "Kirim email dari domain Anda",
+            "workspace": "Buat workspace pertama",
+            "team": "Undang tim"
+        }
+    },
+    "agentSetup": {
+        "title": "Biarkan agen Anda menyiapkannya",
+        "description": "Claude, ChatGPT, Cursor",
+        "copy": "Salin prompt",
+        "copied": "Disalin",
+        "copyFailed": "Gagal menyalin",
+        "show": "Lihat prompt",
+        "hide": "Sembunyikan prompt",
+        "prompt": "Siapkan organisasi white label saya {name} lewat API organisasinya.\n\nHubungkan dulu. Jika Anda tidak bisa menghubungkan sendiri, beri tahu saya mana yang harus dilakukan:\n- Di Claude, ChatGPT, atau Cursor: tambahkan konektor kustom dengan URL {mcpUrl}, lalu masuk saat diminta.\n- Di Claude Code: {command}\n- Di Codex: {codex}\n- Di tempat lain: server MCP {mcpUrl} atau REST API {restUrl}, dengan header Authorization: Bearer {key}. Referensi: {docs}\n\nLalu tanyakan situs web agensi saya, baca, tanyakan hanya yang tidak disebut di sana, dan siapkan:\n1. Merek: nama, logo, warna dan tema, email dukungan, link ketentuan, privasi, dokumentasi, dan penagihan.\n2. Domain aplikasi, halaman, dan email. Beri saya semua record DNS yang harus ditambahkan.\n3. Tim: undang orang yang saya sebutkan.\n4. Workspace klien pertama, dengan template yang cocok.\n\nTunjukkan yang Anda atur di akhir."
+    },
+    "setup": {
+        "title": "Menuju peluncuran",
+        "progress": "{done} dari {total}",
+        "done": "Selesai",
+        "created": "Workspace dibuat",
+        "credit": "{amount} kredit ditambahkan",
+        "creditMissing": "Kredit ditambahkan",
+        "adminJoins": "{email} bergabung",
+        "adminExpired": "Undangan {email} kedaluwarsa",
+        "adminJoined": "Admin bergabung",
+        "adminMissing": "Admin bergabung",
+        "coworker": "Coworker pertama direkrut",
+        "copyLink": "Salin link",
+        "resend": "Kirim ulang",
+        "invite": "Undang"
+    },
+    "preview": {
+        "titles": {
+            "app": "Pratinjau aplikasi",
+            "auth": "Pratinjau halaman masuk",
+            "components": "Pratinjau komponen aplikasi",
+            "dialog": "Pratinjau dialog",
+            "phone": "Pratinjau aplikasi seluler"
+        },
+        "admin": "Admin",
+        "search": "Cari",
+        "inbox": "Inbox",
+        "chief": "Chief of Staff",
+        "credits": "Kredit",
+        "creditsLeft": "{amount} tersisa",
+        "tier": "Seimbang",
+        "composer": "Kirim pesan...",
+        "attach": "Lampirkan file",
+        "ask": "Cari 100 agensi web di Lyon, masukkan ke `leads` dan beri tahu yang menonjol. Format sama seperti https://example.com/report",
+        "tool": "Mencari di web",
+        "toolSummary": "40 halaman dibaca",
+        "answer": "Saya menemukan **100 agensi web di Lyon**, semuanya dengan email kontak publik.\n\n- 38 beranggotakan kurang dari 10 orang\n- 7 sedang merekrut",
+        "question": "Siapa yang saya hubungi dulu?",
+        "optionSmall": "38 tim kecil",
+        "optionHiring": "7 yang merekrut",
+        "lines": {
+            "chief": "Pengecekan pagi selesai.",
+            "nova": "Draf siap: 900 kata, tiga bagian.",
+            "ledger": "Faktur Oktober",
+            "pulse": "Setujui prospek Lyon",
+            "echo": "Sinkronkan CRM",
+            "vega": "Empat prospek baru minggu ini."
+        },
+        "signIn": "Masuk ke {name}",
+        "components": {
+            "title": "Laporan mingguan",
+            "subtitle": "Semua bagian aplikasi, dalam tema Anda.",
+            "buttons": "Tombol",
+            "primary": "Coworker baru",
+            "secondary": "Sekunder",
+            "outline": "Outline",
+            "ghost": "Ghost",
+            "destructive": "Hapus",
+            "disabled": "Nonaktif",
+            "fields": "Kolom isian",
+            "fieldLabel": "Nama perusahaan",
+            "fieldHint": "Seperti yang dilihat klien.",
+            "fieldValue": "Northwind",
+            "fieldError": "Email",
+            "fieldErrorText": "Masukkan alamat email yang valid",
+            "choices": "Pilihan",
+            "day": "Hari",
+            "week": "Minggu",
+            "month": "Bulan",
+            "toggle": "Ringkasan harian",
+            "checkbox": "Kirimi saya salinan",
+            "tabAll": "Semua",
+            "tabMine": "Milik saya",
+            "cards": "Kartu",
+            "cardTitle": "Tutup buku bulanan",
+            "cardBody": "Buku besar mencocokkan 214 transaksi.",
+            "credit": "Kredit terpakai",
+            "statuses": "Status",
+            "done": "Selesai",
+            "working": "Bekerja",
+            "needsYou": "Perlu Anda",
+            "failed": "Gagal",
+            "badge": "Baru",
+            "brandText": "Teks merek",
+            "text": "Teks",
+            "body": "Nova sudah membuat draf balasan dan menunggu persetujuan Anda.",
+            "muted": "Diperbarui 3 menit lalu",
+            "code": "npm run report",
+            "alertInfo": "Menunggu engine",
+            "alertWarning": "Sedang lambat",
+            "alertError": "Gmail terputus",
+            "alerts": "Peringatan"
+        },
+        "dialog": {
+            "title": "Undang rekan tim",
+            "description": "Mereka menerima email untuk bergabung ke workspace.",
+            "email": "Email",
+            "role": "Peran",
+            "member": "Anggota",
+            "admin": "Admin",
+            "send": "Kirim undangan"
+        }
+    },
+    "start": {
+        "title": "White label",
+        "close": "Tutup",
+        "question": "Buka organisasi Anda",
+        "lead": "Jual coworker AI ke klien dengan merek Anda sendiri.",
+        "name": "Nama organisasi",
+        "namePlaceholder": "Nordlys Studio",
+        "nameInvalid": "Gunakan 1 sampai {max} karakter, tanpa '{' '}' < > # atau |.",
+        "workspaces": "Workspace klien",
+        "workspacesValue": "{count, plural, other {# workspace}}",
+        "fewer": "Kurangi satu workspace",
+        "more": "Tambah satu workspace",
+        "moreThanMax": "Butuh lebih dari {max}? <call>Hubungi tim kami</call>.",
+        "terms": "Saya menerima <terms>Ketentuan Layanan</terms> dan <partner>Ketentuan Partner White Label</partner> atas nama bisnis saya.",
+        "submitTrial": "Mulai uji coba gratis",
+        "cancelAnytime": "Batalkan kapan saja",
+        "noChargeToday": "Tidak ditagih hari ini",
+        "subscribe": "Berlangganan",
+        "next": "Lanjutkan",
+        "back": "Kembali",
+        "edit": "Edit",
+        "payment": "Pembayaran",
+        "email": "Email penagihan",
+        "chargeLine": "Gratis sampai {date}, lalu <amount></amount> per bulan.",
+        "chargeNow": "<amount></amount> hari ini, lalu tiap bulan.",
+        "missing": {
+            "name": "Beri nama organisasi",
+            "terms": "Setujui ketentuan",
+            "email": "Masukkan email penagihan"
+        },
+        "signedInAs": "Masuk sebagai {email}",
+        "summary": {
+            "title": "Paket Anda",
+            "perWorkspace": "Per workspace",
+            "perMonth": "/ bulan",
+            "save": "Hemat <percent></percent>",
+            "saved": "Anda hemat <amount></amount> per bulan",
+            "line": "{count, plural, other {<n></n> workspace}} × <price></price>",
+            "total": "Total per bulan",
+            "dueToday": "Dibayar hari ini",
+            "terms": "Ditagih bulanan dalam dolar AS, belum termasuk pajak. Bulan pertama ditagih hari ini, batalkan kapan saja.",
+            "trialTerms": "Gratis {days} hari dengan {count, plural, other {# workspace klien}}, perlu kartu. Lalu ditagih bulanan dalam dolar AS mulai {date}, belum termasuk pajak. Batalkan sebelumnya dan tidak ada tagihan.",
+            "included": {
+                "brand": "Logo, warna, dan domain Anda sendiri",
+                "clients": "Workspace dan mesin pribadi per klien",
+                "team": "Tim Anda di setiap workspace klien, tak terlihat oleh mereka",
+                "credit": "Kredit model dibeli terpisah, mulai $20"
+            }
+        },
+        "owned": {
+            "title": "Anda sudah mengelola {name}",
+            "description": "Kembangkan dari konsolnya: lebih banyak workspace, kredit untuk klien, merek, dan tim Anda.",
+            "open": "Buka konsol"
+        },
+        "brand": {
+            "title": "Jadikan milik Anda",
+            "logo": "Logo",
+            "logoUpload": "Tambah logo",
+            "custom": "Warna lain",
+            "surface": "Layar"
+        },
+        "steps": {
+            "details": "Agensi",
+            "brand": "Merek",
+            "trial": "Uji coba gratis"
+        }
+    },
+    "startDone": {
+        "title": "Membuka organisasi Anda",
+        "pending": "Sudah beres. Organisasi Anda terbuka dalam beberapa detik.",
+        "slow": {
+            "title": "Ini lebih lama dari biasanya",
+            "description": "Tidak ada yang hilang dan organisasi Anda akan terbuka sendiri. Kami kirim email saat siap, atau <contact>tulis ke kami</contact>."
+        },
+        "failed": {
+            "title": "Organisasi belum bisa diperiksa",
+            "description": "Tidak ada yang hilang. Muat ulang halaman ini sebentar lagi, atau <contact>tulis ke kami</contact>."
+        },
+        "canceled": {
+            "title": "Pembayaran dibatalkan",
+            "description": "Tidak ada tagihan.",
+            "back": "Kembali ke form"
+        },
+        "trialUsed": {
+            "title": "Kartu ini sudah pernah uji coba gratis",
+            "description": "Tidak ada tagihan dan tidak ada organisasi yang dibuka. Anda bisa berlangganan dengan kartu yang sama, bulan pertama dibayar hari ini.",
+            "back": "Berlangganan"
+        }
+    },
+    "billing": {
+        "title": "Penagihan",
+        "plan": "White label",
+        "payment": "Pembayaran",
+        "status": {
+            "active": "Aktif",
+            "trialing": "Uji coba gratis",
+            "past_due": "Perlu dibayar",
+            "canceling": "Dibatalkan",
+            "ended": "Berakhir"
+        },
+        "seats": "{count, plural, other {# workspace klien}}",
+        "running": "{count, plural, =0 {Belum ada yang berjalan} other {# berjalan}}, di luar yang diarsipkan",
+        "change": "Ubah",
+        "monthly": "{amount} per bulan",
+        "perWorkspace": "{amount} per workspace, belum termasuk pajak",
+        "perWorkspaceAndApps": "{workspace} per workspace dan {apps} untuk aplikasi Pro, belum termasuk pajak",
+        "perWorkspaceAndMachines": "{workspace} per workspace dan {machines} untuk mesin lebih besar, belum termasuk pajak",
+        "perWorkspaceAppsAndMachines": "{workspace} per workspace, {apps} untuk aplikasi Pro, dan {machines} untuk mesin lebih besar, belum termasuk pajak",
+        "renews": "Diperpanjang pada {date}",
+        "trialEnds": "Uji coba gratis sampai {date}",
+        "trialHint": "Satu workspace klien sampai saat itu. Workspace pilihan Anda ditagih pada hari itu, kecuali Anda batalkan dari Kartu dan faktur sebelumnya.",
+        "cancelingTrialHint": "Tidak ada tagihan. Workspace klien berhenti hari itu, lalu dihapus 30 hari kemudian.",
+        "payNowLead": "{count, plural, other {Buka # workspace klien Anda hari ini}}, tanpa menunggu akhir uji coba.",
+        "payNow": "Bayar sekarang",
+        "pastDue": "Pembayaran terakhir gagal",
+        "endsOn": "Berakhir pada {date}",
+        "deletedOn": "Dihapus pada {date}",
+        "cancelHint": "Untuk membatalkan, buka Kartu dan faktur. Klien tetap punya akses sampai akhir bulan yang dibayar.",
+        "cancelingHint": "Workspace klien berhenti hari itu, lalu dihapus 90 hari kemudian.",
+        "endedHint": "Workspace klien dihentikan dan diarsipkan sampai hari itu.",
+        "pastDueHint": "Kami coba lagi dalam beberapa hari. Perbarui kartu agar workspace klien tetap berjalan.",
+        "settleFirst": "Selesaikan dulu pembayaran yang gagal",
+        "endedFirst": "Berlangganan lagi dulu",
+        "card": "{cardBrand} berakhiran {last4}",
+        "noCard": "Belum ada kartu tersimpan",
+        "portalHint": "Kartu, faktur, data penagihan, dan pembatalan Anda.",
+        "portal": "Kartu dan faktur",
+        "keepLead": "Langganan Anda berakhir pada {date}.",
+        "keep": "Pertahankan langganan",
+        "renewLead": "Dapatkan workspace Anda kembali sebelum {date}: {count, plural, other {# workspace}} seharga {amount} per bulan.",
+        "renew": "Berlangganan lagi",
+        "manual": {
+            "title": "Ditagih oleh tim kami",
+            "description": "Organisasi Anda ditagih lewat faktur dari tim kami. Tulis ke <email></email> untuk mengubah paket."
+        }
+    },
+    "seats": {
+        "trial": {
+            "title": "Bayar sekarang",
+            "description": "Akhiri uji coba gratis dan buka semua workspace klien yang Anda bayar.",
+            "due": "Uji coba gratis berakhir sekarang: {amount} ditagih hari ini, termasuk pajak, lalu tiap bulan."
+        },
+        "title": "Workspace klien",
+        "description": "Semua membayar harga sesuai total.",
+        "count": "Workspace yang Anda bayar",
+        "fewer": "Kurangi satu workspace",
+        "more": "Tambah satu workspace",
+        "floor": "Anda menjalankan {count} workspace: arsipkan beberapa untuk mengurangi.",
+        "perWorkspace": "Per workspace",
+        "monthly": "Per bulan, belum termasuk pajak",
+        "up": "{amount} ditagih hari ini untuk sisa bulan, lalu harga baru tiap bulan.",
+        "down": "Jumlah workspace turun hari ini. Harga baru mulai {date}: {amount} per bulan. Bulan ini tidak dikembalikan.",
+        "quoting": "Menghitung harga…",
+        "quoteFailed": "Harga tidak bisa dihitung. Coba lagi.",
+        "unchanged": "Pilih angka lain",
+        "max": "Lebih dari {max}? <call>Hubungi tim kami</call>.",
+        "pay": "Bayar {amount}",
+        "confirm": "Konfirmasi"
+    },
+    "trialEnd": {
+        "title": "Akhiri uji coba gratis?",
+        "description": "Ini melebihi cakupan uji coba. Uji coba berakhir sekarang dan {amount} ditagih hari ini, termasuk pajak, untuk semua workspace klien pilihan Anda dan perubahan ini.",
+        "confirm": "Bayar {amount}"
+    },
+    "billingNotice": {
+        "trialing": {
+            "title": "Uji coba gratis sampai {date}",
+            "description": "{taken} dari {max, plural, other {# workspace}} dipakai. Bayar sekarang untuk membuka semua workspace pilihan Anda.",
+            "action": "Bayar sekarang"
+        },
+        "past_due": {
+            "title": "Pembayaran terakhir gagal",
+            "description": "Perbarui kartu atau bayar faktur agar workspace klien tetap berjalan.",
+            "action": "Bereskan pembayaran"
+        },
+        "canceling": {
+            "title": "Langganan berakhir pada {date}",
+            "description": "Workspace klien berhenti hari itu.",
+            "action": "Pertahankan"
+        },
+        "ended": {
+            "title": "Langganan Anda berakhir",
+            "description": "Workspace klien diarsipkan, dan dihapus pada {date}.",
+            "action": "Berlangganan lagi"
+        }
+    },
+    "access": {
+        "title": "Akses",
+        "hint": "Yang bisa dilakukan klien di workspace. Tiap workspace mengikuti default ini kecuali Anda ubah sendiri.",
+        "discard": "Buang",
+        "presets": {
+            "label": "Mulai dari",
+            "full": "Akses penuh",
+            "standard": "Standar",
+            "useOnly": "Hanya pakai"
+        },
+        "coworkerConfig": {
+            "title": "Coworker",
+            "label": "Penyiapan coworker",
+            "description": "Instruksi, skill, memori, dan alat",
+            "edit": "Edit",
+            "view": "Lihat",
+            "hidden": "Disembunyikan"
+        },
+        "groups": {
+            "workspace": "Workspace",
+            "coworkers": "Membangun",
+            "sharing": "Berbagi dan developer"
+        },
+        "features": {
+            "billing": {
+                "label": "Penagihan",
+                "description": "Link penagihan dan pengukur kredit"
+            },
+            "credits": {
+                "label": "Kredit",
+                "description": "Model bawaan dan data berbayar. Jika mati, keduanya berhenti"
+            },
+            "aiProviders": {
+                "label": "Penyedia AI",
+                "description": "Model dan langganan mereka sendiri"
+            },
+            "modelPicker": {
+                "label": "Pilihan model",
+                "description": "Pilih model coworker atau chat"
+            },
+            "inviteMembers": {
+                "label": "Undang orang",
+                "description": "Tambah anggota ke workspace"
+            },
+            "brain": {
+                "label": "Brain",
+                "description": "Pengetahuan perusahaan dan file bersama"
+            },
+            "vault": {
+                "label": "Vault",
+                "description": "Kunci dan aplikasi bersama coworker"
+            },
+            "usage": {
+                "label": "Penggunaan",
+                "description": "Pengeluaran dan aktivitas"
+            },
+            "auditLog": {
+                "label": "Log audit",
+                "description": "Siapa melakukan apa di workspace"
+            },
+            "chiefOfStaff": {
+                "label": "Chief of Staff",
+                "description": "Asisten yang membangun dan mengelola tim"
+            },
+            "createCoworkers": {
+                "label": "Buat coworker",
+                "description": "Tambah, instal, dan hapus coworker dan Boxes"
+            },
+            "computer": {
+                "label": "Komputer",
+                "description": "Layar, file, dan terminal coworker"
+            },
+            "connectApps": {
+                "label": "Aplikasi",
+                "description": "Hubungkan aplikasi, layanan, dan server MCP"
+            },
+            "routines": {
+                "label": "Tugas rutin",
+                "description": "Tugas terjadwal"
+            },
+            "triggers": {
+                "label": "Webhook masuk",
+                "description": "Webhook yang membangunkan coworker"
+            },
+            "shareLinks": {
+                "label": "Link berbagi",
+                "description": "Bagikan coworker lewat link"
+            },
+            "publish": {
+                "label": "Halaman terbit",
+                "description": "Publikasikan file sebagai halaman web"
+            },
+            "apiKeys": {
+                "label": "Kunci API",
+                "description": "Kunci API dan akses MCP"
+            },
+            "webhooks": {
+                "label": "Webhook",
+                "description": "Kirim peristiwa ke alat lain"
+            },
+            "rerunTemplates": {
+                "label": "Template Rerun",
+                "description": "Template gratis Rerun di pustaka"
+            }
+        },
+        "lockedByConfig": "Mati jika penyiapan disembunyikan",
+        "detail": {
+            "useDefaults": "Pakai default Anda",
+            "useDefaultsHint": "Diatur di halaman <link>Akses</link>"
+        },
+        "leave": {
+            "title": "Keluar tanpa menyimpan?",
+            "description": "Perubahan akses akan hilang.",
+            "confirm": "Keluar",
+            "stay": "Tetap di sini"
+        }
+    },
+    "models": {
+        "title": "Model",
+        "hint": "Asal model coworker di workspace Anda.",
+        "leave": {
+            "title": "Keluar tanpa menyimpan?",
+            "description": "Perubahan model akan hilang.",
+            "confirm": "Keluar",
+            "stay": "Tetap di sini"
+        },
+        "source": {
+            "title": "Dibayar oleh",
+            "rerunCredit": {
+                "label": "Kredit Anda",
+                "summary": "Kredit yang Anda bagikan membayar semua model"
+            },
+            "ownKey": {
+                "label": "Kunci OpenRouter Anda",
+                "summary": "Kunci Anda membayar model, kredit hanya untuk data berbayar"
+            }
+        },
+        "key": {
+            "title": "Kunci OpenRouter",
+            "label": "Kunci",
+            "replace": "Kunci baru",
+            "current": "Kunci berakhiran {hint}",
+            "save": "Simpan kunci",
+            "remove": "Hapus kunci",
+            "organization": {
+                "helper": "Dicek ke OpenRouter, lalu disimpan terenkripsi. Tidak pernah sampai ke klien Anda.",
+                "refused": "OpenRouter menolak kunci Anda: coworker klien dihentikan. Tempel yang baru.",
+                "outOfFunds": "Dana kunci OpenRouter Anda habis: coworker klien dihentikan sampai Anda menambahnya.",
+                "removeConfirm": {
+                    "title": "Hapus kunci OpenRouter Anda?",
+                    "description": "Workspace tanpa kunci sendiri kembali ke kredit Anda. Yang tanpa kredit berhenti."
+                }
+            },
+            "workspace": {
+                "helper": "Pengeluaran workspace ini memakai kunci ini, bukan kunci Anda. Disimpan terenkripsi, tidak pernah ditampilkan ke klien.",
+                "refused": "OpenRouter menolak kunci workspace ini: coworker-nya dihentikan. Tempel yang baru.",
+                "outOfFunds": "Dana kunci workspace ini habis: coworker-nya dihentikan sampai Anda menambahnya.",
+                "removeConfirm": {
+                    "title": "Hapus kunci workspace ini?",
+                    "description": "Kembali ke kunci Anda, atau ke kredit Anda jika tidak ada kunci."
+                }
+            }
+        },
+        "tiers": {
+            "fast": "Cepat",
+            "balanced": "Seimbang",
+            "smart": "Pintar",
+            "descriptions": {
+                "fast": "Jawaban cepat dan tugas sederhana",
+                "balanced": "Sebagian besar kerja, harga wajar",
+                "smart": "Tugas panjang dan sulit"
+            }
+        },
+        "cap": {
+            "title": "Batas bulanan",
+            "none": "Tanpa batas",
+            "invalid": "Masukkan jumlah di atas 0",
+            "defaultLabel": "Default per workspace, dalam dolar",
+            "defaultHelper": "Workspace yang mengeluarkan sebanyak ini dalam sebulan berhenti sampai bulan berikutnya. Tiap workspace bisa punya sendiri."
+        },
+        "catalog": {
+            "title": "Katalog",
+            "hint": "Model pilihan klien. Tiga pertama adalah level bawaan: aliasnya tetap, jadi coworker yang memakainya terus berjalan.",
+            "lockedHint": "Dengan kredit Anda, klien memilih dari tiga level bawaan.",
+            "needsKey": "Katalog sendiri memakai kunci OpenRouter Anda",
+            "add": "Tambah model",
+            "search": "Cari {count, number} model OpenRouter",
+            "searchEmpty": "Tidak ada model OpenRouter yang cocok",
+            "facts": "{context} · {input} masuk · {output} keluar per 1 jt",
+            "context": "Konteks {context}",
+            "level": "Bawaan",
+            "noDescription": "Tanpa deskripsi",
+            "edit": "Edit {name}",
+            "remove": "Hapus {name}",
+            "removeShort": "Hapus",
+            "done": "Selesai",
+            "alias": "Alias {id}",
+            "changeModel": "Ganti model",
+            "useBuiltInModel": "Pakai model bawaan",
+            "name": "Nama",
+            "description": "Deskripsi singkat",
+            "descriptionPlaceholder": "Keunggulannya"
+        },
+        "workspace": {
+            "title": "Model",
+            "useDefaults": "Pakai default Anda",
+            "useDefaultsHint": "Diatur di halaman <link>Model</link>",
+            "discard": "Buang",
+            "allowedCount": "{count, number} dari {total, number} diizinkan",
+            "allow": "Izinkan {name}",
+            "default": "Default",
+            "makeDefault": "Jadikan default",
+            "cap": "Batas bulanan, dalam dolar",
+            "capHelper": "Coworker-nya berhenti saat batas tercapai, sampai bulan depan.",
+            "capFollows": "Batas default Anda.",
+            "capInvalid": "Masukkan jumlah di atas 0",
+            "noCap": "Tanpa batas",
+            "spentLabel": "Bulan ini",
+            "spentOf": "{spent} dari {cap}",
+            "key": {
+                "title": "Kunci OpenRouter sendiri",
+                "onOwn": "Workspace ini memakai kuncinya sendiri.",
+                "onOrganization": "Tanpanya, memakai kunci atau kredit Anda."
+            }
+        }
+    },
+    "theme": {
+        "title": "Tema",
+        "back": "Merek",
+        "light": "Terang",
+        "dark": "Gelap",
+        "changed": "Diubah",
+        "reset": "Atur ulang ke default",
+        "resetAll": "Atur ulang seluruh tema",
+        "resetAllConfirm": {
+            "title": "Atur ulang seluruh tema?",
+            "description": "Semua warna, font, dan CSS lanjutan kembali ke default. Klien tidak melihat perubahan sampai Anda menyimpan.",
+            "confirm": "Atur ulang"
+        },
+        "edit": "Edit {name}",
+        "value": "Nilai",
+        "valueHint": "Warna hex, atau warna CSS apa pun seperti oklch(0.6 0.2 260).",
+        "valueInvalid": "Nilai ini tidak diterima",
+        "tabs": {
+            "colors": "Warna",
+            "fonts": "Font",
+            "shape": "Bentuk",
+            "css": "CSS lanjutan"
+        },
+        "groups": {
+            "backgrounds": "Latar",
+            "text": "Teks",
+            "borders": "Garis tepi",
+            "brand": "Merek",
+            "status": "Status",
+            "chat": "Chat",
+            "sidebar": "Bilah samping",
+            "radius": "Sudut",
+            "shadows": "Bayangan"
+        },
+        "variables": {
+            "background": "Halaman",
+            "card": "Kartu",
+            "popover": "Menu",
+            "primary": "Tombol utama",
+            "secondary": "Tombol sekunder",
+            "muted": "Area tenang",
+            "accent": "Hover",
+            "frame": "Bingkai jendela",
+            "foreground": "Teks",
+            "card-foreground": "Teks di kartu",
+            "popover-foreground": "Teks di menu",
+            "primary-foreground": "Teks di tombol utama",
+            "secondary-foreground": "Teks di tombol sekunder",
+            "muted-foreground": "Teks sekunder",
+            "accent-foreground": "Teks saat hover",
+            "border": "Garis tepi",
+            "input": "Kolom isian",
+            "ring": "Cincin fokus",
+            "brand": "Merek",
+            "brand-text": "Teks merek",
+            "brand-tint": "Merek muda",
+            "brand-ink": "Teks di merek",
+            "brand-chart": "Grafik",
+            "success": "Selesai",
+            "warning": "Peringatan",
+            "info": "Menunggu",
+            "attention": "Perlu orang",
+            "destructive": "Kesalahan",
+            "destructive-foreground": "Teks di kesalahan",
+            "bubble": "Pesan Anda",
+            "bubble-ink": "Teks di pesan Anda",
+            "sidebar": "Bilah samping",
+            "sidebar-foreground": "Teks sidebar",
+            "sidebar-primary": "Pilihan sidebar",
+            "sidebar-primary-foreground": "Teks di pilihan",
+            "sidebar-accent": "Hover sidebar",
+            "sidebar-accent-foreground": "Teks saat hover sidebar",
+            "sidebar-border": "Garis sidebar",
+            "radius": "Radius sudut",
+            "relief-solid": "Relief tombol",
+            "relief-subtle": "Relief kolom"
+        },
+        "warnings": {
+            "title": "{count, plural, other {# hal perlu dicek}}",
+            "contrast": "{name} sulit dibaca di {on} ({ratio}:1, disarankan {least}:1)",
+            "status": "{name} mirip warna status {status}",
+            "hint": "Tetap bisa disimpan: ini hanya saran."
+        },
+        "fonts": {
+            "text": "Teks",
+            "heading": "Judul",
+            "code": "Kode",
+            "googleHint": "Font Google disalin ke server kami saat disimpan: browser klien tidak pernah memanggil Google.",
+            "googlePlaceholder": "Cari font",
+            "file": "Unggah font",
+            "fileHint": "WOFF2, maksimal 2 MB.",
+            "fallback": "Arab dan Ibrani tetap memakai font sendiri.",
+            "noResults": "Tidak ada font yang cocok"
+        },
+        "css": {
+            "title": "CSS lanjutan",
+            "hint": "Ditambahkan setelah tema, apa adanya. @import dan link ke situs lain dihapus. Maksimal {max, number} karakter.",
+            "risk": "Aturan di sini bisa merusak aplikasi bagi klien. Konsol tetap terbaca, jadi Anda bisa kembali memperbaikinya."
+        },
+        "transfer": {
+            "menu": "Impor atau ekspor",
+            "importJson": "Impor tema JSON",
+            "pasteShadcn": "Tempel tema shadcn",
+            "export": "Ekspor sebagai JSON",
+            "pasteTitle": "Tempel tema shadcn",
+            "pasteDescription": "Blok :root dan .dark dari ui.shadcn.com/themes atau tweakcn, apa adanya.",
+            "pasteApply": "Terapkan",
+            "pasteInvalid": "Blok :root atau .dark tidak ditemukan",
+            "importInvalid": "File ini bukan tema hasil ekspor."
+        },
+        "surfaces": {
+            "app": "Aplikasi",
+            "auth": "Masuk",
+            "components": "Komponen",
+            "dialog": "Dialog",
+            "phone": "Seluler"
+        },
+        "split": "Terbagi",
+        "groupHints": {
+            "backgrounds": "Halaman, kartu, menu, dan tombol",
+            "text": "Semua teks, di tiap latar",
+            "borders": "Garis, kolom isian, dan cincin fokus",
+            "brand": "Warna Anda: sinyal, lencana, link",
+            "status": "Selesai, peringatan, menunggu, kesalahan",
+            "chat": "Gelembung pesan klien",
+            "sidebar": "Kolom di kiri aplikasi",
+            "radius": "Seberapa bulat tiap sudut",
+            "shadows": "Relief tombol dan kolom isian"
+        },
+        "previewTitle": "Pratinjau",
+        "previewMode": "Terang atau gelap"
+    },
+    "templates": {
+        "title": "Template",
+        "new": "Template baru",
+        "empty": {
+            "title": "Belum ada template",
+            "description": "Rekam coworker yang sudah Anda siapkan, lalu instal di setiap workspace klien."
+        },
+        "board": "{name}, {count, plural, other {# coworker}}",
+        "noDescription": "Tanpa deskripsi",
+        "coworkers": "{count, plural, other {# coworker}}",
+        "installs": "{count, plural, =0 {Belum diinstal} other {Diinstal # kali}}",
+        "menu": "Tindakan untuk {name}",
+        "recapture": "Rekam ulang",
+        "saved": "{name} disimpan. Tawarkan ke klien dari konsol.",
+        "recaptureGone": "Workspace asalnya sudah dihapus",
+        "delete": "Hapus",
+        "deleteConfirm": {
+            "title": "Hapus {name}?",
+            "description": "Klien tidak bisa menginstalnya lagi. Coworker yang sudah diinstal tetap ada.",
+            "confirm": "Hapus template"
+        },
+        "reach": {
+            "label": "Siapa yang bisa menginstal",
+            "internal": {
+                "label": "Internal",
+                "summary": "Hanya tim Anda yang menginstal"
+            },
+            "all": {
+                "label": "Semua workspace",
+                "summary": "Di setiap pustaka klien"
+            },
+            "chosen": {
+                "label": "Workspace terpilih",
+                "summary": "Hanya yang Anda pilih"
+            },
+            "chosenCount": "{count, plural, =0 {Tanpa workspace} other {# workspace}}",
+            "search": "Cari workspace",
+            "noMatch": "Tidak ada workspace cocok",
+            "dialogTitle": "Siapa yang bisa menginstal {name}",
+            "dialogDescription": "Menginstal membuat salinan: perubahan di sini tidak menyentuh coworker yang sudah diinstal."
+        },
+        "create": {
+            "title": "Template baru",
+            "description": "Pilih workspace yang coworker-nya akan disalin.",
+            "name": "Nama",
+            "namePlaceholder": "Resepsionis klinik gigi",
+            "summary": "Deskripsi",
+            "summaryPlaceholder": "Apa yang dilakukan coworker ini untuk klien",
+            "source": "Direkam dari",
+            "coworkers": "{count, plural, other {# coworker}}",
+            "continue": "Pilih coworker"
+        },
+        "install": {
+            "title": "Instal di {name}",
+            "description": "Tiap template menambah salinan coworker-nya.",
+            "submit": "{count, plural, =0 {Instal} other {Instal # template}}",
+            "started": "Menginstal di {name}…",
+            "done": "{count, plural, other {# coworker diinstal}} di {name}"
+        }
+    },
+    "replays": {
+        "title": "Rekaman sesi",
+        "label": "Rekam layar"
+    },
+    "proApps": {
+        "title": "Aplikasi Pro",
+        "perMonth": "{amount} per bulan",
+        "save": "Simpan",
+        "discard": "Buang",
+        "fewer": "Kurangi satu akun {app}",
+        "more": "Tambah satu akun {app}",
+        "workspace": {
+            "connected": "{accounts} dari {slots, plural, other {# akun}} terhubung",
+            "none": "Belum ada akun terhubung",
+            "price": "{price} per akun per bulan",
+            "hint": "Ditambahkan ke tagihan white label tiap bulan. Klien memakai hingga yang Anda beri, dengan merek Anda.",
+            "hintManual": "Ditambahkan ke faktur kontrak tiap bulan. Klien memakai hingga yang Anda beri, dengan merek Anda."
+        }
+    },
+    "apps": {
+        "title": "Aplikasi",
+        "renews": "Diperpanjang pada {date}",
+        "ends": "Berakhir pada {date}",
+        "progress": "{done}/{total}",
+        "guide": "Buka panduan",
+        "store": "Toko",
+        "download": "Unduh",
+        "editBrand": "Edit di Merek",
+        "sections": {
+            "setup": "Penyiapan",
+            "apps": "Aplikasi Anda",
+            "usage": "Penggunaan"
+        },
+        "usage": {
+            "installs": "Instalasi",
+            "active": "Aktif, 7 hari",
+            "mobileOnly": "iPhone dan Android"
+        },
+        "platforms": {
+            "ios": "iPhone",
+            "android": "Android",
+            "mac": "Mac",
+            "windows": "Windows",
+            "linux": "Linux"
+        },
+        "status": {
+            "preparing": "Disiapkan",
+            "review": "Ditinjau",
+            "live": "Aktif"
+        },
+        "owner": {
+            "you": "Giliran Anda",
+            "us": "Rerun",
+            "done": "Selesai"
+        },
+        "steps": {
+            "duns": "Nomor D-U-N-S",
+            "apple": "Akun Apple Developer",
+            "google": "Akun Google Play",
+            "azure": "Azure Artifact Signing",
+            "invite": "Undang {email}",
+            "holder": "Langkah pemegang akun Apple",
+            "icon": "Logo persegi, 1024 px, di Merek",
+            "build": "Build aplikasi",
+            "test": "Versi uji",
+            "submit": "Peninjauan toko"
+        },
+        "offer": {
+            "title": "{name}, di saku klien Anda",
+            "lead": "Aplikasi Anda di <appStore>App Store</appStore>, <googlePlay>Google Play</googlePlay>, <mac>Mac</mac>, dan <windows>Windows</windows>.",
+            "packs": {
+                "mobile": "Seluler",
+                "desktop": "Desktop",
+                "pack": "Seluler + Desktop"
+            },
+            "perYear": "/ tahun",
+            "perMonth": "/ bulan",
+            "pricePerYear": "{amount} / tahun",
+            "pricePerMonth": "{amount} / bulan",
+            "save": "Hemat {amount}",
+            "savePerMonth": "Hemat {amount} / bulan",
+            "setup": "Penyiapan <strike>{amount}</strike> gratis",
+            "setupOffered": "Penyiapan gratis",
+            "setupOnce": "Penyiapan {amount}, ditagih sekali bersama bulan pertama",
+            "commitment": "Komitmen {months} bulan, lalu bulanan",
+            "buy": "Beli",
+            "ask": "Tanya kami",
+            "asked": "Permintaan terkirim",
+            "store": {
+                "where": "App Store",
+                "get": "Dapatkan"
+            },
+            "choose": "Pilih aplikasi",
+            "included": {
+                "ios": "Aplikasi iPhone, di App Store",
+                "android": "Aplikasi Android, di Google Play",
+                "mac": "Aplikasi Mac",
+                "windows": "Aplikasi Windows",
+                "linux": "Aplikasi Linux"
+            }
+        }
+    },
+    "aiData": {
+        "title": "Privasi"
+    },
+    "consoleRoles": {
+        "title": "Peran",
+        "new": "Peran baru",
+        "empty": {
+            "title": "Belum ada peran",
+            "description": "Buat satu, semua workspace mendapatkannya"
+        },
+        "copyName": "Salinan {name}",
+        "closed": "Nonaktif di default Akses",
+        "reach": {
+            "menu": "Workspace",
+            "title": "Tempat {name} berlaku",
+            "label": "Workspace",
+            "all": {
+                "label": "Semua workspace",
+                "summary": "Termasuk yang baru"
+            },
+            "chosen": {
+                "label": "Workspace terpilih",
+                "summary": "Hanya yang Anda pilih"
+            }
+        },
+        "deleteConfirm": {
+            "title": "Hapus {name}?",
+            "description": "Orangnya menjadi Anggota.",
+            "confirm": "Hapus"
+        }
+    }
+}
