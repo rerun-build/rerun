@@ -244,15 +244,24 @@ export function TriggerEditor({ agentId, slug, onDone, onBack, onShowHistory }: 
         })
     }, [])
 
+    // The trigger of an add-on: its setting switches it, and only the hub calls it. What it does stays to write.
+    const managed = !!trigger?.managedBy
+
     const handleSave = useCallback(async () => {
         setSaving(true)
         setError(null)
         const provider = providerFor(pick)
+        const runs = { body, connectionId: pick.connectionId, provider, model: pick.model, smartRouting: !!pick.smartRoute }
+        if (slug && managed) {
+            const saved = await updateTriggerAction(agentId, slug, runs)
+            setSaving(false)
+            return saved.success ? onDone() : setError(errorText(saved, t('saveFailed')))
+        }
         const verified = verificationOf(verification)
         const checks = { verification: verified, trusted: !!verified && verification.trusted, deliveryHeader: deliveryHeader.trim() || null, conversationKey: conversationKey.trim() || null }
         const result = isEdit
-            ? await updateTriggerAction(agentId, slug!, { description, body, methods, enabled, connectionId: pick.connectionId, provider, model: pick.model, smartRouting: !!pick.smartRoute, ...checks })
-            : await createTriggerAction(agentId, { name, description, body, methods, connectionId: pick.connectionId, provider, model: pick.model, smartRouting: !!pick.smartRoute, ...checks })
+            ? await updateTriggerAction(agentId, slug!, { description, methods, enabled, ...runs, ...checks })
+            : await createTriggerAction(agentId, { name, description, methods, ...runs, ...checks })
         setSaving(false)
         if (!result.success) return setError(result.engineTooOld ? t('verificationNeedsUpdate') : errorText(result, t('saveFailed')))
         // An engine older than the fields drops them without a word: saying nothing would leave the
@@ -260,7 +269,7 @@ export function TriggerEditor({ agentId, slug, onDone, onBack, onShowHistory }: 
         if ((checks.verification && !result.trigger?.verification) || (checks.trusted && !result.trigger?.trusted) || (checks.deliveryHeader && !result.trigger?.deliveryHeader)) return setError(t('verificationNeedsUpdate'))
         if (checks.conversationKey && !result.trigger?.conversationKey) return setError(t('conversationKeyNeedsUpdate'))
         onDone()
-    }, [agentId, slug, isEdit, name, description, methods, enabled, pick, body, verification, deliveryHeader, conversationKey, onDone, providerFor, t, errorText])
+    }, [agentId, slug, isEdit, managed, name, description, methods, enabled, pick, body, verification, deliveryHeader, conversationKey, onDone, providerFor, t, errorText])
 
     const handleRotate = useCallback(async () => {
         if (!slug) return
@@ -295,7 +304,7 @@ export function TriggerEditor({ agentId, slug, onDone, onBack, onShowHistory }: 
 
     return (
         <PanelEditorShell>
-            <PanelEditorHeader title={isEdit ? (canManage ? t('titleEdit') : t('titleReadOnly')) : t('titleNew')} onBack={onBack}>
+            <PanelEditorHeader title={managed ? name : isEdit ? (canManage ? t('titleEdit') : t('titleReadOnly')) : t('titleNew')} onBack={onBack}>
                 {isEdit && onShowHistory && (
                     <Button size="sm" variant="ghost" onClick={onShowHistory}>
                         <HistoryIcon className="size-3.5 me-1" /> {t('history')}
@@ -304,49 +313,53 @@ export function TriggerEditor({ agentId, slug, onDone, onBack, onShowHistory }: 
             </PanelEditorHeader>
             <PanelEditorBody>
                 {error && <p className="text-xs text-destructive">{error}</p>}
-                <Input label={t('name')} helperText={isEdit ? t('nameLockedHelper') : t('nameHelper')} hideRequired value={name} onChange={e => setName(e.target.value)} disabled={isEdit} placeholder={t('namePlaceholder')} className="h-8 text-sm" />
-                <Input label={t('description')} hideRequired value={description} onChange={e => setDescription(e.target.value)} disabled={!canManage} placeholder={t('descriptionPlaceholder')} className="h-8 text-sm" />
+                {!managed && (
+                    <>
+                        <Input label={t('name')} helperText={isEdit ? t('nameLockedHelper') : t('nameHelper')} hideRequired value={name} onChange={e => setName(e.target.value)} disabled={isEdit} placeholder={t('namePlaceholder')} className="h-8 text-sm" />
+                        <Input label={t('description')} hideRequired value={description} onChange={e => setDescription(e.target.value)} disabled={!canManage} placeholder={t('descriptionPlaceholder')} className="h-8 text-sm" />
 
-                {isEdit && trigger && <TriggerUrlField agentId={agentId} slug={trigger.slug} token={trigger.token} verified={verification.mode !== 'none' || !!trigger.unreadableVerification} rotating={rotating} onRotate={handleRotate} rotateDisabledReason={manageReason} />}
+                        {isEdit && trigger && <TriggerUrlField agentId={agentId} slug={trigger.slug} token={trigger.token} verified={verification.mode !== 'none' || !!trigger.unreadableVerification} rotating={rotating} onRotate={handleRotate} rotateDisabledReason={manageReason} />}
 
-                <Field label={t('methods')} helperText={methods.includes('GET') ? t('methodsGetHelper') : t('methodsHelper')}>
-                    <div className="flex flex-wrap gap-3">
-                        {ALL_METHODS.map(method => (
-                            <label key={method} className="flex items-center gap-1.5 text-xs cursor-pointer">
-                                <Checkbox size="sm" checked={methods.includes(method)} disabled={!canManage} onCheckedChange={checked => toggleMethod(method, checked === true)} />
-                                {method}
-                            </label>
-                        ))}
-                    </div>
-                </Field>
+                        <Field label={t('methods')} helperText={methods.includes('GET') ? t('methodsGetHelper') : t('methodsHelper')}>
+                            <div className="flex flex-wrap gap-3">
+                                {ALL_METHODS.map(method => (
+                                    <label key={method} className="flex items-center gap-1.5 text-xs cursor-pointer">
+                                        <Checkbox size="sm" checked={methods.includes(method)} disabled={!canManage} onCheckedChange={checked => toggleMethod(method, checked === true)} />
+                                        {method}
+                                    </label>
+                                ))}
+                            </div>
+                        </Field>
 
-                {trigger?.unreadableVerification && (
-                    <Alert variant="warning">
-                        <TriangleAlertIcon />
-                        <AlertTitle>{t('verificationUnreadableTitle')}</AlertTitle>
-                        <AlertDescription>{t('verificationUnreadable')}</AlertDescription>
-                    </Alert>
+                        {trigger?.unreadableVerification && (
+                            <Alert variant="warning">
+                                <TriangleAlertIcon />
+                                <AlertTitle>{t('verificationUnreadableTitle')}</AlertTitle>
+                                <AlertDescription>{t('verificationUnreadable')}</AlertDescription>
+                            </Alert>
+                        )}
+
+                        <TriggerVerificationFields agentId={agentId} draft={verification} onChange={setVerification} deliveryHeader={deliveryHeader} onDeliveryHeader={setDeliveryHeader} disabled={!canManage} />
+
+                        <Input
+                            label={t('conversationKey')}
+                            optional
+                            value={conversationKey}
+                            onChange={e => setConversationKey(e.target.value)}
+                            disabled={!canManage}
+                            placeholder={CONVERSATION_KEY_EXAMPLE}
+                            aria-invalid={invalidConversationKey(conversationKey) || undefined}
+                            helperText={invalidConversationKey(conversationKey) ? t('conversationKeyInvalid') : t('conversationKeyHelper')}
+                            className="h-8 text-sm font-mono"
+                        />
+                    </>
                 )}
-
-                <TriggerVerificationFields agentId={agentId} draft={verification} onChange={setVerification} deliveryHeader={deliveryHeader} onDeliveryHeader={setDeliveryHeader} disabled={!canManage} />
-
-                <Input
-                    label={t('conversationKey')}
-                    optional
-                    value={conversationKey}
-                    onChange={e => setConversationKey(e.target.value)}
-                    disabled={!canManage}
-                    placeholder={CONVERSATION_KEY_EXAMPLE}
-                    aria-invalid={invalidConversationKey(conversationKey) || undefined}
-                    helperText={invalidConversationKey(conversationKey) ? t('conversationKeyInvalid') : t('conversationKeyHelper')}
-                    className="h-8 text-sm font-mono"
-                />
 
                 <RunModelField id="trigger-model" value={pick} onChange={setPick} availableGroups={availableGroups} agentModel={agentModel} disabled={!canManage} helperText={t('modelHelper')} smartRoutingAvailable={smartRoutingAvailable} />
 
                 {(isEdit || slug) && (
                     <PanelList>
-                        {isEdit && <PanelToggle title={t('enabled')} checked={enabled} disabled={!canManage} onCheckedChange={setEnabled} />}
+                        {isEdit && !managed && <PanelToggle title={t('enabled')} checked={enabled} disabled={!canManage} onCheckedChange={setEnabled} />}
                         {slug && <TaskNotifyField agentId={agentId} source="trigger" slug={slug} />}
                     </PanelList>
                 )}
@@ -364,7 +377,7 @@ export function TriggerEditor({ agentId, slug, onDone, onBack, onShowHistory }: 
 
             </PanelEditorBody>
             <PanelEditorFooter>
-                {isEdit && (
+                {isEdit && !managed && (
                     <TooltipDisabledReason reason={manageReason}>
                         <PanelDeleteButton
                             label={t('delete')}

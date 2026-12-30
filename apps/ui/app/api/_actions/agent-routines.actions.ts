@@ -4,6 +4,7 @@ import { keepVisible, requireLightSessionActor, visibleAgentIds } from '@/app/ap
 import { requireWorkspaceId } from '@/app/api/_auth/ownership'
 import { workspaceAiRegion } from '@/lib/workspace/ai-data.server'
 import { withAutomationRoute, type SmartRoutingAsk } from '@/app/api/_services/automation-route.service'
+import { createAgentTrigger, deleteAgentTrigger, listAgentTriggers, readAgentTrigger, rotateAgentTriggerToken, updateAgentTrigger } from '@/app/api/_services/agent-triggers.service'
 import { resolveAgentTarget } from '@/app/api/_services/chat.service'
 import { renameDropped } from '@/app/api/_services/coworker-details.service'
 import { getWorkspaceConnection } from '@/app/api/_services/workspace-engine.service'
@@ -14,12 +15,6 @@ import {
     type ScheduleUpdateParams,
     type TriggerCreateParams,
     type TriggerUpdateParams,
-    listTriggers as engineListTriggers,
-    getTrigger as engineGetTrigger,
-    createTrigger as engineCreateTrigger,
-    updateTrigger as engineUpdateTrigger,
-    deleteTrigger as engineDeleteTrigger,
-    rotateTriggerToken as engineRotateTriggerToken,
     createSchedule as engineCreateSchedule,
     deleteSchedule as engineDeleteSchedule,
     getAgent as engineGetAgent,
@@ -238,8 +233,7 @@ export async function deleteScheduleAction(agentId: string, slug: string): Promi
 export async function listTriggersAction(agentId: string): Promise<EngineTrigger[]> {
     try {
         await requireFeatureContext('triggers')
-        const { conn, engineAgentId } = await resolveAgentTarget(agentId)
-        return await engineListTriggers(conn, engineAgentId)
+        return await listAgentTriggers(agentId)
     } catch {
         return []
     }
@@ -260,8 +254,7 @@ export async function listTaskOutcomesAction(agentId: string): Promise<Record<st
 export async function getTriggerAction(agentId: string, slug: string): Promise<EngineTrigger | null> {
     try {
         await requireFeatureContext('triggers')
-        const { conn, engineAgentId } = await resolveAgentTarget(agentId)
-        return await engineGetTrigger(conn, engineAgentId, slug)
+        return await readAgentTrigger(agentId, slug)
     } catch {
         return null
     }
@@ -277,7 +270,7 @@ export async function createTriggerAction(agentId: string, input: TriggerCreateP
         await requireFeatureContext('triggers')
         const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'coworkers.edit')
         if (await refusesJwt(conn, input)) return { success: false, engineTooOld: true }
-        const trigger = await engineCreateTrigger(conn, engineAgentId, await withAutomationRoute(conn, engineAgentId, input))
+        const trigger = await createAgentTrigger(agentId, await withAutomationRoute(conn, engineAgentId, input))
         await followAsCaller(agentId)
         return { success: true, trigger }
     } catch (err) {
@@ -290,7 +283,7 @@ export async function updateTriggerAction(agentId: string, slug: string, input: 
         await requireFeatureContext('triggers')
         const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'coworkers.edit')
         if (await refusesJwt(conn, input)) return { success: false, engineTooOld: true }
-        const trigger = await engineUpdateTrigger(conn, engineAgentId, slug, await withAutomationRoute(conn, engineAgentId, input))
+        const trigger = await updateAgentTrigger(agentId, slug, await withAutomationRoute(conn, engineAgentId, input))
         return { success: true, trigger }
     } catch (err) {
         return { success: false, ...refusalOf(err, 'updateTriggerFailed') }
@@ -300,9 +293,7 @@ export async function updateTriggerAction(agentId: string, slug: string, input: 
 export async function rotateTriggerTokenAction(agentId: string, slug: string): Promise<SuccessResult & { trigger?: EngineTrigger }> {
     try {
         await requireFeatureContext('triggers')
-        const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'coworkers.edit')
-        const trigger = await engineRotateTriggerToken(conn, engineAgentId, slug)
-        return { success: true, trigger }
+        return { success: true, trigger: await rotateAgentTriggerToken(agentId, slug) }
     } catch (err) {
         return { success: false, ...refusalOf(err, 'rotateTriggerSecretFailed') }
     }
@@ -311,8 +302,7 @@ export async function rotateTriggerTokenAction(agentId: string, slug: string): P
 export async function deleteTriggerAction(agentId: string, slug: string): Promise<SuccessResult> {
     try {
         await requireFeatureContext('triggers')
-        const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'coworkers.edit')
-        await engineDeleteTrigger(conn, engineAgentId, slug)
+        await deleteAgentTrigger(agentId, slug)
         return { success: true }
     } catch (err) {
         return { success: false, ...refusalOf(err, 'deleteTriggerFailed') }

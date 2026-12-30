@@ -38,7 +38,7 @@ export function AgentViewBody({ agent, tab, onOpenSession }: AgentViewBodyProps)
 
     switch (tab) {
         case 'services':
-            return <AgentPanelServices agentId={agent.id} />
+            return <AgentPanelServices agentId={agent.id} agentName={agent.name} />
         case 'mcp':
             return <AgentPanelMcp agentId={agent.id} />
         case 'skills':
@@ -74,6 +74,7 @@ export function AgentViewBody({ agent, tab, onOpenSession }: AgentViewBodyProps)
                 <AgentPanelTriggers
                     key={agent.id}
                     agentId={agent.id}
+                    agentName={agent.name}
                     onOpenSession={onOpenSession}
                     focusSlug={agentTriggerFocus?.agentId === agent.id ? agentTriggerFocus.slug : null}
                     onFocusConsumed={clearAgentTriggerFocus}

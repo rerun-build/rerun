@@ -4,44 +4,60 @@ import { listTaskOutcomesAction, listTriggerRunsAction, listTriggersAction } fro
 import { adoptRunSession, RunHistoryList } from '@/components/agent/AgentRunHistory'
 import { TaskOutcomeFooter } from '@/components/agent/TaskOutcomeFooter'
 import { TriggerEditor } from '@/components/agent/TriggerEditor'
-import { Button } from '@/components/ui/button'
-import { TooltipDisabledReason } from '@/components/ui/tooltip'
+import { addonsOf, addonsWaking, type AddonSlug } from '@/components/addons/addon'
+import { RowChevron } from '@/components/addons/AddonConnection'
+import { CoworkerAddonScreen } from '@/components/addons/CoworkerAddonScreen'
+import { AddonEventPicker, CoworkerAddonTriggers, NewTriggerMenu } from '@/components/addons/CoworkerAddonTriggers'
+import { useAddons } from '@/components/addons/useAddons'
 import { useCanOnAgent } from '@/hooks/useBoxAccess'
 import { useAgentPermissionReason } from '@/hooks/useBoxManageReason'
 import { usePanelFocusRequest } from '@/hooks/usePanelFocusRequest'
 import { EmptyState } from '@/components/ui/empty-state'
-import { PanelList, PanelListHeader, PanelScroller } from '@/components/ui/panel-list'
+import { ReadError } from '@/components/ui/read-error'
+import { RefusalError } from '@/hooks/useErrorText'
+import { PanelEditorBody, PanelEditorHeader, PanelEditorShell } from '@/components/ui/panel-editor'
+import { PanelList, PanelListHeader, PanelScroller, PanelSection } from '@/components/ui/panel-list'
 import { PanelRow } from '@/components/ui/panel-row'
 import { PanelSteps } from '@/components/ui/panel-steps'
 import { SkeletonPanelRows } from '@/components/ui/skeleton'
 import { Badge } from '@rerun/ui/primitives'
 import type { EngineRun, EngineTrigger } from '@/lib/engine/types'
-import { PauseIcon, PlusIcon, WebhookIcon } from '@/lib/icons'
+import { FileTextIcon, PauseIcon, WebhookIcon } from '@/lib/icons'
 import { outcomeKey, type TaskOutcome } from '@/lib/schedules/outcomes'
 import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useState } from 'react'
 
 type AgentPanelTriggersProps = {
     agentId: string
+    agentName: string
     onOpenSession: (sessionId: string, title: string, runId: string | null) => void
     focusSlug?: string | null
     onFocusConsumed?: () => void
 }
 
-type View = { mode: 'list' } | { mode: 'create' } | { mode: 'edit'; slug: string } | { mode: 'runs'; slug: string }
+// `addon`: the add-on a trigger was opened from, where its screens lead back.
+type View = { mode: 'list' } | { mode: 'create' } | { mode: 'pick' } | { mode: 'addon'; addon: AddonSlug } | { mode: 'edit' | 'runs'; slug: string; addon?: AddonSlug }
 
-export function AgentPanelTriggers({ agentId, onOpenSession, focusSlug, onFocusConsumed }: AgentPanelTriggersProps) {
+const LIST: View = { mode: 'list' }
+
+function stepOf(view: View): { stepKey: string; depth: number } {
+    if (view.mode === 'edit' || view.mode === 'runs') return { stepKey: `${view.mode}:${view.slug}`, depth: view.mode === 'edit' ? 3 : 4 }
+    if (view.mode === 'addon') return { stepKey: `addon:${view.addon}`, depth: 2 }
+    return { stepKey: view.mode, depth: view.mode === 'list' ? 0 : 1 }
+}
+
+export function AgentPanelTriggers({ agentId, agentName, onOpenSession, focusSlug, onFocusConsumed }: AgentPanelTriggersProps) {
     const boxManageReason = useAgentPermissionReason('coworkers.edit', agentId)
     const t = useTranslations('agent.agentPanelTriggers')
+    const tAddons = useTranslations('addons')
     const [triggers, setTriggers] = useState<EngineTrigger[]>([])
     const [outcomes, setOutcomes] = useState<Record<string, TaskOutcome>>({})
     const [loading, setLoading] = useState(true)
-    const [view, setView] = useState<View>({ mode: 'list' })
+    const [view, setView] = useState<View>(LIST)
     const canManage = useCanOnAgent('coworkers.edit', agentId)
     usePanelFocusRequest(focusSlug, onFocusConsumed, slug => setView({ mode: 'edit', slug }))
 
     const load = useCallback(async () => {
-        setLoading(true)
         const [nextTriggers, nextOutcomes] = await Promise.all([listTriggersAction(agentId), listTaskOutcomesAction(agentId)])
         setTriggers(nextTriggers)
         setOutcomes(nextOutcomes)
@@ -51,104 +67,119 @@ export function AgentPanelTriggers({ agentId, onOpenSession, focusSlug, onFocusC
     useEffect(() => {
         load()
     }, [load])
+    // An event switched on or off makes or pauses the trigger behind it.
+    const source = useAddons({ onSaved: load })
 
-    const stepKey = view.mode === 'edit' || view.mode === 'runs' ? `${view.mode}:${view.slug}` : view.mode
-    const stepDepth = view.mode === 'list' ? 0 : view.mode === 'runs' ? 2 : 1
+    const backToList = () => {
+        setView(LIST)
+        void load()
+    }
+    const addons = source.addons ?? []
+    const webhooks = triggers.filter(trigger => !trigger.managedBy)
 
-    if (view.mode === 'create') {
-        return (
-            <PanelSteps stepKey={stepKey} depth={stepDepth}>
+    const screen = () => {
+        if (view.mode === 'create') return <TriggerEditor agentId={agentId} onDone={backToList} onBack={() => setView(LIST)} />
+
+        if (view.mode === 'pick')
+            return (
+                <PanelEditorShell>
+                    <PanelEditorHeader title={tAddons('triggers.newAddon')} onBack={() => setView(LIST)} />
+                    <PanelEditorBody>
+                        <AddonEventPicker addons={addons} coworkerId={agentId} onOpen={addon => setView({ mode: 'addon', addon })} />
+                    </PanelEditorBody>
+                </PanelEditorShell>
+            )
+
+        if (view.mode === 'addon')
+            return (
+                <CoworkerAddonScreen source={source} slug={view.addon} coworker={{ id: agentId, name: agentName }} onBack={() => setView(LIST)}>
+                    <AddonInstructions triggers={triggers.filter(trigger => trigger.managedBy === view.addon && trigger.enabled)} outcomes={outcomes} onOpen={slug => setView({ mode: 'edit', slug, addon: view.addon })} />
+                </CoworkerAddonScreen>
+            )
+
+        if (view.mode === 'edit') {
+            const { slug, addon } = view
+            const leave = () => setView(addon ? { mode: 'addon', addon } : LIST)
+            return (
                 <TriggerEditor
                     agentId={agentId}
+                    slug={slug}
                     onDone={() => {
-                        setView({ mode: 'list' })
-                        load()
+                        leave()
+                        void load()
                     }}
-                    onBack={() => setView({ mode: 'list' })}
+                    onBack={leave}
+                    onShowHistory={() => setView({ mode: 'runs', slug, addon })}
                 />
-            </PanelSteps>
-        )
-    }
+            )
+        }
 
-    if (view.mode === 'edit') {
+        if (view.mode === 'runs') return <TriggerRuns agentId={agentId} trigger={triggers.find(trigger => trigger.slug === view.slug)} slug={view.slug} onBack={() => setView({ ...view, mode: 'edit' })} onOpenSession={onOpenSession} />
+
+        const unread = source.addons ? null : source.refusal
+        if (loading || (!source.addons && !unread)) return <SkeletonPanelRows rows={5} lines={3} badge />
+
+        const newButton = <NewTriggerMenu onWebhook={() => setView({ mode: 'create' })} onAddon={addonsWaking(addons, agentId).length > 0 ? () => setView({ mode: 'pick' }) : undefined} disabledReason={canManage ? undefined : boxManageReason} />
+        const woken = addonsWaking(addonsOf(addons, agentId), agentId).length > 0
+
         return (
-            <PanelSteps stepKey={stepKey} depth={stepDepth}>
-                <TriggerEditor
-                    agentId={agentId}
-                    slug={view.slug}
-                    onDone={() => {
-                        setView({ mode: 'list' })
-                        load()
-                    }}
-                    onBack={() => setView({ mode: 'list' })}
-                    onShowHistory={() => setView({ mode: 'runs', slug: view.slug })}
-                />
-            </PanelSteps>
-        )
-    }
-
-    if (view.mode === 'runs') {
-        return (
-            <PanelSteps stepKey={stepKey} depth={stepDepth}>
-                <TriggerRuns agentId={agentId} trigger={triggers.find(trigger => trigger.slug === view.slug)} slug={view.slug} onBack={() => setView({ mode: 'edit', slug: view.slug })} onOpenSession={onOpenSession} />
-            </PanelSteps>
-        )
-    }
-
-    if (loading) {
-        return (
-            <PanelSteps stepKey={stepKey} depth={stepDepth}>
-                <SkeletonPanelRows rows={5} lines={3} badge />
-            </PanelSteps>
-        )
-    }
-
-    const newButton = (
-        <TooltipDisabledReason reason={canManage ? undefined : boxManageReason}>
-            <Button size="sm" variant="outline" disabled={!canManage} onClick={() => setView({ mode: 'create' })}>
-                <PlusIcon className="size-3.5 me-1" /> {t('new')}
-            </Button>
-        </TooltipDisabledReason>
-    )
-
-    return (
-        <PanelSteps stepKey={stepKey} depth={stepDepth}>
-            <div className="flex flex-col h-full">
-                <PanelListHeader countLabel={t('count', { count: triggers.length })}>
-                    {newButton}
-                </PanelListHeader>
-
-                {triggers.length === 0 ? (
-                    <EmptyState
-                        icon={WebhookIcon}
-                        title={t('emptyTitle')}
-                        description={t('emptyDescription')}
-                        action={newButton}
-                    />
+            <div className="flex h-full flex-col">
+                <PanelListHeader className="justify-end">{newButton}</PanelListHeader>
+                {!woken && !unread && webhooks.length === 0 ? (
+                    <EmptyState icon={WebhookIcon} title={t('emptyTitle')} description={t('emptyDescription')} action={newButton} />
                 ) : (
-                    <PanelScroller>
-                        <PanelList>
-                            {triggers.map(trigger => (
-                                <PanelRow
-                                    key={trigger.slug}
-                                    onClick={() => setView({ mode: 'edit', slug: trigger.slug })}
-                                    title={trigger.name}
-                                    description={t('summary', { methods: trigger.methods.join('/'), count: trigger.fireCount })}
-                                    footer={<TaskOutcomeFooter outcome={outcomes[outcomeKey('trigger', trigger.slug)]} lastStartedAt={trigger.lastFiredAt} />}
-                                    meta={
-                                        !trigger.enabled && (
-                                            <Badge size="xs" tone="neutral" glow={false} leading={<PauseIcon className="size-3" />}>
-                                                {t('paused')}
-                                            </Badge>
-                                        )
-                                    }
-                                />
-                            ))}
-                        </PanelList>
+                    <PanelScroller className="space-y-6">
+                        {unread && <ReadError error={new RefusalError(unread)} onRetry={source.reload} />}
+                        {woken && <CoworkerAddonTriggers addons={addons} coworkerId={agentId} onOpen={addon => setView({ mode: 'addon', addon })} onChange={source.onChange} />}
+                        {webhooks.length > 0 && (
+                            <PanelSection label={tAddons('triggers.webhooks')}>
+                                <PanelList>
+                                    {webhooks.map(trigger => (
+                                        <PanelRow
+                                            key={trigger.slug}
+                                            onClick={() => setView({ mode: 'edit', slug: trigger.slug })}
+                                            title={trigger.name}
+                                            description={t('summary', { methods: trigger.methods.join('/'), count: trigger.fireCount })}
+                                            footer={<TaskOutcomeFooter outcome={outcomes[outcomeKey('trigger', trigger.slug)]} lastStartedAt={trigger.lastFiredAt} />}
+                                            meta={
+                                                !trigger.enabled && (
+                                                    <Badge size="xs" tone="neutral" glow={false} leading={<PauseIcon className="size-3" />}>
+                                                        {t('paused')}
+                                                    </Badge>
+                                                )
+                                            }
+                                        />
+                                    ))}
+                                </PanelList>
+                            </PanelSection>
+                        )}
                     </PanelScroller>
                 )}
             </div>
-        </PanelSteps>
+        )
+    }
+
+    return <PanelSteps {...stepOf(view)}>{screen()}</PanelSteps>
+}
+
+// What the coworker does once one of the add-on's events wakes it, and how it last went: a line per account.
+function AddonInstructions({ triggers, outcomes, onOpen }: { triggers: EngineTrigger[]; outcomes: Record<string, TaskOutcome>; onOpen: (slug: string) => void }) {
+    const t = useTranslations('addons')
+    if (triggers.length === 0) return null
+    return (
+        <PanelList>
+            {triggers.map(trigger => (
+                <PanelRow
+                    key={trigger.slug}
+                    icon={FileTextIcon}
+                    onClick={() => onOpen(trigger.slug)}
+                    title={t('triggers.instructions')}
+                    description={triggers.length > 1 ? trigger.name : undefined}
+                    footer={<TaskOutcomeFooter outcome={outcomes[outcomeKey('trigger', trigger.slug)]} lastStartedAt={trigger.lastFiredAt} />}
+                    actions={<RowChevron />}
+                />
+            ))}
+        </PanelList>
     )
 }
 

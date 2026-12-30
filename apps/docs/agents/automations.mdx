@@ -141,7 +141,7 @@ What carries over is [memory](/concepts#memory) and the [database](/agents/data)
 
 A trigger gives the coworker a public URL. Whoever calls it starts a run, with the caller payload attached.
 
-Click **New** on the **Triggers** tab. Give it a **Name** (the URL is derived from it, so it cannot be changed afterwards), a **Description**, the **Accepted methods**, a **Model** and the **Trigger prompt**, then **Create trigger**. Open it again to copy the **Webhook URL** and paste it into the other service.
+Click **New** on the **Triggers** tab, then **Webhook**. Give it a **Name** (the URL is derived from it, so it cannot be changed afterwards), a **Description**, the **Accepted methods**, a **Model** and the **Trigger prompt**, then **Create trigger**. Open it again to copy the **Webhook URL** and paste it into the other service.
 
 Write the **Trigger prompt** as if the event had already happened:
 
@@ -167,18 +167,22 @@ Like a scheduled task, a trigger has **Enabled**, **Notify me** and **History**,
 
 ### Wake on a reply
 
-On Rerun Cloud, a coworker that uses [LinkedIn Pro or WhatsApp Pro](/agents/apps#paid-apps) can start on its own when someone answers. Open the app in the coworker's **Apps**, switch on the account and choose under **Wake this coworker when**. A coworker that uses several accounts has its own choices for each one, and each run says which account it comes from:
+A coworker can start on its own when something happens in one of its [add-ons](/agents/add-ons#what-can-wake-a-coworker): a LinkedIn or WhatsApp message, an email, a meeting invitation, a Slack or Telegram mention. On the **Triggers** tab, click **New**, then **Add-on event**, pick the add-on and choose under **Wakes up on**. They are listed under **Add-ons**, above the webhooks. The same choices are in **Settings > Add-ons**.
+
+With [LinkedIn Pro or WhatsApp Pro](/agents/apps#paid-apps), a coworker that uses several accounts has its own choices for each one, and each run says which account it comes from:
 
 | App | Event | When it fires |
 | --- | --- | --- |
-| **LinkedIn Pro** | **A message arrives** | Right away |
-| **LinkedIn Pro** | **An invitation is accepted** | Checked every few hours |
-| **LinkedIn Pro** | **An invitation is received** | Checked every few hours |
-| **WhatsApp Pro** | **A message arrives** | Right away |
+| **LinkedIn Pro** | **New message** | Right away |
+| **LinkedIn Pro** | **Invitation accepted** | Checked every few hours |
+| **LinkedIn Pro** | **Invitation received** | Checked every few hours |
+| **WhatsApp Pro** | **New message** | Right away |
 
-Rerun manages the trigger behind it (**LinkedIn events** or **WhatsApp messages**) on the **Triggers** tab, one per account: the next ones carry the account after that name, like **LinkedIn events (jane-doe)**. Turning every event of an account off removes its trigger and leaves the others.
+Rerun manages the trigger behind it (**LinkedIn events** or **WhatsApp messages**) on the **Triggers** tab, one per account: the next ones carry the account after that name, like **LinkedIn events (jane-doe)**. The trigger follows the choices you make on the app: turning every event of an account off pauses its trigger and leaves the others, and turning one on again starts it, with the prompt as you left it. It works the other way too: pausing or deleting the trigger turns the events of its account off.
 
-On a WhatsApp number the team shares, **Who answers** can send each sender to one coworker: a message then wakes only the coworker of the person who wrote, instead of every coworker with **A message arrives** on. Each coworker can also be woken only by the chats it reads, by keywords or by kinds of message. See [One WhatsApp number for the team](/agents/apps#one-whatsapp-number-for-the-team).
+A coworker can rewrite the prompt of such a trigger, but not pause, delete or change how it is called: it tells you where the setting is.
+
+On a WhatsApp number the team shares, **Who answers** can send each sender to one coworker: a message then wakes only the coworker of the person who wrote, instead of every coworker with **New message** on. Each coworker can also be woken only by the chats it reads, by keywords or by kinds of message. See [One WhatsApp number for the team](/agents/apps#one-whatsapp-number-for-the-team).
 
 ### Which one to use
 

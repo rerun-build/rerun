@@ -2,18 +2,14 @@ import { triggerMethodSchema } from '@rerun/contracts'
 import { z } from 'zod'
 
 import {
-    createTrigger as engineCreateTrigger,
-    deleteTrigger as engineDeleteTrigger,
     fireTrigger as engineFireTrigger,
     getTrigger as engineGetTrigger,
-    listTriggers as engineListTriggers,
-    rotateTriggerToken as engineRotateTriggerToken,
-    updateTrigger as engineUpdateTrigger,
 } from '@/lib/engine/client'
 import type { EngineTrigger, EngineTriggerMethod } from '@/lib/engine/types'
 import { asString, mcpArg, parseArgs, requireConfirmation, requireString } from '@/lib/mcp/args'
 import { MAX_TRIGGER_BODY_BYTES, triggerWebhookUrl } from '@/lib/triggers/webhook'
 
+import { createAgentTrigger, deleteAgentTrigger, listAgentTriggers, rotateAgentTriggerToken, updateAgentTrigger } from '../agent-triggers.service'
 import { resolveAgentTarget } from '../chat.service'
 import { followCoworker } from '../notification-audience.service'
 import { agentIdArgs, agentSlugArgs, type AccountToolHandler } from './context'
@@ -90,8 +86,7 @@ const testTriggerArgs = z.object({
 export const triggerTools: Record<string, AccountToolHandler> = {
     list_triggers: async ({ actor, workspaceId, args }) => {
         const { agentId } = parseArgs(agentIdArgs, args)
-        const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'use', actor)
-        const triggers = await engineListTriggers(conn, engineAgentId)
+        const triggers = await listAgentTriggers(agentId, actor)
         return { triggers: await Promise.all(triggers.map(trigger => projectTrigger(agentId, workspaceId, trigger))) }
     },
 
@@ -104,10 +99,10 @@ export const triggerTools: Record<string, AccountToolHandler> = {
         const shared = { ...checked?.pin, ...(effort !== undefined ? { effort } : {}), description, body, methods, enabled }
 
         if (slug) {
-            return await projectTrigger(agentId, workspaceId, await engineUpdateTrigger(conn, engineAgentId, slug, shared))
+            return await projectTrigger(agentId, workspaceId, await updateAgentTrigger(agentId, slug, shared, actor))
         }
 
-        const trigger = await engineCreateTrigger(conn, engineAgentId, {
+        const created = {
             ...checked?.pin,
             ...(effort !== undefined ? { effort } : {}),
             name: requireString(name, 'name'),
@@ -115,7 +110,8 @@ export const triggerTools: Record<string, AccountToolHandler> = {
             body: requireString(body, 'body'),
             methods,
             enabled,
-        })
+        }
+        const trigger = await createAgentTrigger(agentId, created, actor)
         await followCoworker(followerId, workspaceId, agentId)
 
         return await projectTrigger(agentId, workspaceId, trigger)
@@ -153,16 +149,14 @@ export const triggerTools: Record<string, AccountToolHandler> = {
 
     rotate_trigger_token: async ({ actor, workspaceId, args }) => {
         const { agentId, slug } = parseArgs(agentSlugArgs, args)
-        const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'coworkers.edit', actor)
-        const trigger = await engineRotateTriggerToken(conn, engineAgentId, slug)
+        const trigger = await rotateAgentTriggerToken(agentId, slug, actor)
         return { ...(await projectTrigger(agentId, workspaceId, trigger)), note: 'The previous URL no longer fires. Update every service configured with it.' }
     },
 
     delete_trigger: async ({ actor, args }) => {
         requireConfirmation(args, 'the webhook trigger and its URL')
         const { agentId, slug } = parseArgs(agentSlugArgs, args)
-        const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'coworkers.edit', actor)
-        await engineDeleteTrigger(conn, engineAgentId, slug)
+        await deleteAgentTrigger(agentId, slug, actor)
         return { slug, deleted: true }
     },
 }
