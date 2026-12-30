@@ -65,6 +65,9 @@
         "organizationBillingSuspended": "{organization}は停止されました",
         "organizationBillingDeletion": "{organization}とそのワークスペースは{date}に削除されます",
         "organizationBillingAppsPack": "{organization}のアプリをまもなくお届けします",
+        "organizationBillingTopUpBought": "自動追加で{organization}のクライアントワークスペースを購入しました",
+        "organizationBillingTopUpRefused": "{organization}の自動追加は一時停止中です",
+        "organizationBillingTopUpLimit": "{organization}が自動追加の上限に達しました",
         "machineDisk": "{workspace}のディスクが{percent}まで使われています",
         "runAlert": "アラート：{sentence}",
         "workspacePaused": "{brand}のワークスペースを一時停止しました。すべて{keptUntil}まで保存されます",
@@ -370,6 +373,22 @@
             "heading": "アプリをまもなくお届けします、{organization}",
             "body": "{organization}に、ブランド名の専用アプリができました。ガイドには、開設するアカウントと招待する相手が載っています。お客様の作業が終わり次第、アプリのビルド、テスト、公開は私たちが行います。各ステップの進み具合は、コンソールのアプリタブで確認できます。",
             "button": "ガイドを開く"
+        },
+        "topUpBought": {
+            "heading": "{organization}の枠が増えました",
+            "body": "自動追加で{organization}のクライアントワークスペースを{added, plural, other {#件}}購入し、合計{count, plural, other {#件}}になりました。今月の残り期間分として{amount}をカードに請求しました。",
+            "bodyWithMonthly": "自動追加で{organization}のクライアントワークスペースを{added, plural, other {#件}}購入し、合計{count, plural, other {#件}}になりました。今月の残り期間分として{amount}をカードに請求しました。翌月からは月額{monthly}（税抜）です。",
+            "button": "請求を管理"
+        },
+        "topUpRefused": {
+            "heading": "自動追加は一時停止中です",
+            "body": "{organization}のクライアントワークスペースを追加するための請求がカードでできなかったため、何も購入していません。「請求」でカードを確認してから、自動追加を再開してください。",
+            "button": "請求を開く"
+        },
+        "topUpLimit": {
+            "heading": "自動追加が上限に達しました",
+            "body": "{organization}は{count, plural, other {#件のクライアントワークスペース}}分を支払っており、自動追加で購入できる上限です。クライアントワークスペースを引き続き開くには、「請求」で上限を引き上げてください。",
+            "button": "請求を開く"
         }
     },
     "machineDisk": {

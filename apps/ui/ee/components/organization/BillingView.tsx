@@ -12,14 +12,16 @@ import { PanelList } from '@/components/ui/panel-list'
 import { PanelRow } from '@/components/ui/panel-row'
 import { Skeleton } from '@/components/ui/skeleton'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
+import type { AutoTopUp, AutoTopUpChange } from '@/ee/lib/billing/auto-top-up'
 import type { OrganizationBillingStatus } from '@/ee/lib/billing/white-label'
 import type { OrganizationBilling } from '@/ee/services/organization-billing.service'
 import type { SeatsQuote } from '@/ee/services/organization-seats.service'
 import { useErrorText } from '@/hooks/useErrorText'
 import { CreditCardIcon, ExternalLinkIcon } from '@/lib/icons'
 
+import { useAutoTopUpSummary } from './auto-top-up/parts'
 import { Heading, Page, Section } from './parts'
-import { SeatsDialog } from './SeatsDialog'
+import { SeatsDialog, type SeatsDialogTab } from './SeatsDialog'
 import type { ConsoleResult, WriteBlock } from './types'
 import { useBlockReason } from './useBlockReason'
 import { useMoney } from './useMoney'
@@ -38,6 +40,7 @@ type BillingViewProps = {
     onKeep: () => Promise<ConsoleResult>
     onRenew: (seats: number) => Promise<ConsoleResult>
     onKeepSeats: () => Promise<ConsoleResult>
+    onAutoTopUp: (change: AutoTopUpChange) => Promise<ConsoleResult>
 }
 
 export function BillingView({ billing, ...props }: BillingViewProps) {
@@ -73,18 +76,25 @@ type Pending = 'portal' | 'keep' | 'renew' | 'keepSeats' | null
 
 type Hints = Record<OrganizationBillingStatus, string>
 
-function StripeBilling({ billing, block, onQuote, onChangeSeats, onPortal, onKeep, onRenew, onKeepSeats }: Omit<BillingViewProps, 'billing'> & { billing: Extract<OrganizationBilling, { mode: 'stripe' }> }) {
+function StripeBilling({ billing, block, onQuote, onChangeSeats, onPortal, onKeep, onRenew, onKeepSeats, onAutoTopUp }: Omit<BillingViewProps, 'billing'> & { billing: Extract<OrganizationBilling, { mode: 'stripe' }> }) {
     const t = useTranslations('organization.billing')
+    const tTopUp = useTranslations('organization.autoTopUp')
     const locale = useLocale()
     const errorText = useErrorText()
     const blockReason = useBlockReason(block)
     const heldReason = useBlockReason(billing.heldByRerun ? 'suspended' : null)
-    const [changing, setChanging] = useState(false)
+    const [changing, setChanging] = useState<SeatsDialogTab | null>(null)
+    // Kept while the dialog leaves, so it does not change tab on its way out.
+    const [lastTab, setLastTab] = useState<SeatsDialogTab>('once')
+    const openSeats = (tab: SeatsDialogTab) => {
+        setLastTab(tab)
+        setChanging(tab)
+    }
     const [pending, setPending] = useState<Pending>(null)
     const [error, setError] = useState<string | null>(null)
     const money = useMoney()
     const date = (iso: string | null) => (iso ? longDate(iso, locale) : '')
-    const { status, seats, activeWorkspaces, workspaceCents, proAppsCents, machinesCents, monthlyCents, periodEnd, trialEndsAt, cancelAt, deletionAt, card, scheduledSeats } = billing
+    const { status, seats, activeWorkspaces, workspaceCents, proAppsCents, machinesCents, monthlyCents, periodEnd, trialEndsAt, cancelAt, deletionAt, card, scheduledSeats, autoTopUp } = billing
     const addOnsCents = proAppsCents + machinesCents
     const monthlyDetail = (perWorkspaceCents: number) => {
         const parts = { workspace: money(perWorkspaceCents), apps: money(proAppsCents), machines: money(machinesCents) }
@@ -118,7 +128,7 @@ function StripeBilling({ billing, block, onQuote, onChangeSeats, onPortal, onKee
                         detail={t('places', { running: activeWorkspaces, left: Math.max(seats - activeWorkspaces, 0) })}
                         action={
                             <TooltipDisabledReason reason={changeReason}>
-                                <Button variant="outline" size="sm" disabled={!!changeReason} onClick={() => setChanging(true)}>
+                                <Button variant="outline" size="sm" disabled={!!changeReason} onClick={() => openSeats('once')}>
                                     {t('change')}
                                 </Button>
                             </TooltipDisabledReason>
@@ -140,6 +150,7 @@ function StripeBilling({ billing, block, onQuote, onChangeSeats, onPortal, onKee
                             />
                         )}
                     </Appear>
+                    <AutoTopUpRow saved={autoTopUp} seats={seats} blockReason={status === 'trialing' ? tTopUp('afterTrial') : changeReason} onOpen={() => openSeats('automatic')} />
                     {monthlyCents !== null && workspaceCents !== null && <Row label={t('monthly', { amount: money(monthlyCents) })} detail={monthlyDetail(workspaceCents)} />}
                     <Row label={when[status]} detail={hint[status]} />
                 </PanelList>
@@ -163,7 +174,7 @@ function StripeBilling({ billing, block, onQuote, onChangeSeats, onPortal, onKee
                 <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border p-4">
                     <p className="min-w-0 text-sm text-pretty">{t('payNowLead', { count: seats })}</p>
                     <TooltipDisabledReason reason={blockReason}>
-                        <Button disabled={!!blockReason} onClick={() => setChanging(true)}>
+                        <Button disabled={!!blockReason} onClick={() => openSeats('once')}>
                             {t('payNow')}
                         </Button>
                     </TooltipDisabledReason>
@@ -188,7 +199,20 @@ function StripeBilling({ billing, block, onQuote, onChangeSeats, onPortal, onKee
                 </div>
             )}
             {error && <p className="text-sm text-destructive">{error}</p>}
-            <SeatsDialog open={changing} onOpenChange={setChanging} seats={seats} floor={activeWorkspaces} tiers={billing.priceTiers} addOnsCents={addOnsCents} endsTrial={status === 'trialing'} onQuote={onQuote} onChange={onChangeSeats} />
+            <SeatsDialog
+                open={changing !== null}
+                onOpenChange={open => !open && setChanging(null)}
+                startsOn={lastTab}
+                automatic={status !== 'trialing' ? { saved: autoTopUp, onSave: onAutoTopUp } : undefined}
+                topUpThreshold={autoTopUp.enabled ? autoTopUp.threshold : undefined}
+                seats={seats}
+                floor={activeWorkspaces}
+                tiers={billing.priceTiers}
+                addOnsCents={addOnsCents}
+                endsTrial={status === 'trialing'}
+                onQuote={onQuote}
+                onChange={onChangeSeats}
+            />
         </>
     )
 }
@@ -202,13 +226,42 @@ function Row({ label, detail, icon, action, separated = false }: { label: string
     )
 }
 
+function AutoTopUpRow({ saved, seats, blockReason, onOpen }: { saved: AutoTopUp; seats: number; blockReason?: string; onOpen: () => void }) {
+    const t = useTranslations('organization.autoTopUp')
+    const summary = useAutoTopUpSummary()
+    const state = !saved.enabled ? null : saved.pausedAt ? ({ tone: 'red', label: t('pausedBadge') } as const) : seats >= saved.max ? ({ tone: 'orange', label: t('limitBadge') } as const) : ({ tone: 'green', label: t('onBadge') } as const)
+    return (
+        <PanelRow
+            title={
+                <span className="flex items-center gap-2">
+                    {t('title')}
+                    {state && (
+                        <Badge size="xs" tone={state.tone}>
+                            {state.label}
+                        </Badge>
+                    )}
+                </span>
+            }
+            actions={
+                <TooltipDisabledReason reason={blockReason}>
+                    <Button variant="outline" size="sm" disabled={!!blockReason} onClick={onOpen}>
+                        {t(saved.enabled ? 'edit' : 'setUp')}
+                    </Button>
+                </TooltipDisabledReason>
+            }
+        >
+            <span className="text-xs text-pretty text-muted-foreground">{summary(saved)}</span>
+        </PanelRow>
+    )
+}
+
 export function BillingSkeleton() {
     const t = useTranslations('organization.billing')
     return (
         <Page width={WIDTH}>
             <div className="space-y-10">
                 <Heading title={t('title')} />
-                {[3, 1].map((rows, index) => (
+                {[4, 1].map((rows, index) => (
                     <Section key={index} title={index === 0 ? t('plan') : t('payment')}>
                         <PanelList>
                             {Array.from({ length: rows }, (_, row) => (

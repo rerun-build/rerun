@@ -559,9 +559,25 @@ One free trial per card: a card that already opened a trial is not charged and n
 Click **Change**, pick a number and confirm. During the [free trial](#free-trial), this ends the trial and charges the first month today.
 
 - **Raising** it is charged today for the rest of the month, prorated, then at the new price every month. If your bank asks to confirm the payment, it opens over the page; until you confirm, nothing changes.
-- **Lowering** it waits for the end of the month you paid: you keep every place until then, and the new number and its price start with your next invoice. **Billing** shows the number to come, and **Keep** drops it, at no charge. Raising the number before that date drops it too. You cannot go under 5, nor under the number of workspaces you run: archive some first.
+- **Lowering** it waits for the end of the month you paid: you keep every place until then, and the new number and its price start with your next invoice. **Billing** shows the number to come, and **Keep** drops it, at no charge. Raising the number before that date drops it too. You cannot go under 5, nor under the number of workspaces you run: archive some first. If you open more workspaces than the number to come, it follows them up.
 
 Above 100, write to [help@rerun.build](mailto:help@rerun.build).
+
+### Auto top-up
+
+The auto top-up buys workspaces before you run out, so a new client never waits. In **Billing**, click **Set up** on the **Auto top-up** line and choose:
+
+- **When this many are left**: it buys as soon as no more than this number of places are free, from 0 to 50.
+- **Buy**: how many workspaces each purchase adds, from 1 to 100.
+- **Never above**: the total it never goes past, up to 100. The last purchase is reduced to stop there.
+
+The dialog says what you would pay each month after the next purchase, and at most. Turned on with too few places left, it buys at once: the button says the amount.
+
+Each purchase is charged to your card for the rest of the month, prorated, like a raise you make yourself, and your owners get an email with the amount. It runs when a workspace is created, restored or attached, from the console as from the API. It never lowers your number: do it yourself with **Change**.
+
+- **Card refused**, or a bank that asks to confirm: nothing is charged, the auto top-up pauses and your owners get an email. Click **Edit**, then **Resume**, once the card is settled.
+- **Maximum reached**: your owners get one email, and a new workspace is refused until you raise the maximum or free a place.
+- It is available after your first payment, and buys nothing while a payment is due or a cancellation is scheduled.
 
 ### Card, invoices and cancellation
 

@@ -65,6 +65,9 @@
         "organizationBillingSuspended": "{organization} è sospesa",
         "organizationBillingDeletion": "{organization} e i suoi workspace vengono eliminati il {date}",
         "organizationBillingAppsPack": "Le app di {organization} stanno arrivando",
+        "organizationBillingTopUpBought": "L’acquisto automatico ha aggiunto workspace cliente a {organization}",
+        "organizationBillingTopUpRefused": "L’acquisto automatico è in pausa per {organization}",
+        "organizationBillingTopUpLimit": "{organization} ha raggiunto il limite di acquisto automatico",
         "machineDisk": "Il disco di {workspace} è pieno al {percent}",
         "runAlert": "Avviso: {sentence}",
         "workspacePaused": "Il tuo workspace {brand} è in pausa, tutto resta salvato fino al {keptUntil}",
@@ -370,6 +373,22 @@
             "heading": "Le tue app stanno arrivando, {organization}",
             "body": "{organization} ha ora le sue app con il suo brand. La guida elenca gli account da aprire e chi invitare; noi creiamo, testiamo e pubblichiamo le app appena hai finito la tua parte. Segui a che punto è ogni passaggio nella scheda App della tua console.",
             "button": "Apri la guida"
+        },
+        "topUpBought": {
+            "heading": "Più spazio per {organization}",
+            "body": "L’acquisto automatico ha aggiunto {added, plural, one {# workspace cliente} other {# workspace cliente}} a {organization}, che ora ha {count, plural, one {# workspace cliente} other {# workspace cliente}}. Sulla tua carta sono stati addebitati {amount} per il resto del mese.",
+            "bodyWithMonthly": "L’acquisto automatico ha aggiunto {added, plural, one {# workspace cliente} other {# workspace cliente}} a {organization}, che ora ha {count, plural, one {# workspace cliente} other {# workspace cliente}}. Sulla tua carta sono stati addebitati {amount} per il resto del mese. Dal prossimo paghi {monthly} al mese, tasse escluse.",
+            "button": "Gestisci la fatturazione"
+        },
+        "topUpRefused": {
+            "heading": "L’acquisto automatico è in pausa",
+            "body": "Non è stato possibile addebitare la tua carta per altri workspace cliente di {organization}, quindi non è stato acquistato nulla. Controlla la carta in Fatturazione, poi riprendi l’acquisto automatico.",
+            "button": "Apri Fatturazione"
+        },
+        "topUpLimit": {
+            "heading": "Limite di acquisto raggiunto",
+            "body": "{organization} paga {count, plural, one {# workspace cliente} other {# workspace cliente}}, il massimo che l’acquisto automatico può comprare. Alza il limite in Fatturazione per continuare ad aprire workspace cliente.",
+            "button": "Apri Fatturazione"
         }
     },
     "machineDisk": {

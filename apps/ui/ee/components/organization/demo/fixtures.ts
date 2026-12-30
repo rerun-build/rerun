@@ -191,6 +191,7 @@ export const BILLING: OrganizationBilling = {
     endedAt: null,
     deletionAt: null,
     scheduledSeats: null,
+    autoTopUp: { enabled: true, pausedAt: null, threshold: 2, batch: 5, max: 40 },
     card: { brand: 'visa', last4: '4242', expMonth: 8, expYear: 2028 },
 }
 

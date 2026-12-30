@@ -10,6 +10,10 @@ export const WHITE_LABEL_MIN_WORKSPACES = 5
 // Bought alone up to here; beyond it, the agency talks to the team first.
 export const WHITE_LABEL_SELF_SERVE_MAX = 100
 
+// What a rule that buys workspaces by itself may be set to, its ceiling aside (WHITE_LABEL_SELF_SERVE_MAX).
+export const AUTO_TOP_UP_MAX_THRESHOLD = 50
+export const AUTO_TOP_UP_MAX_BATCH = 100
+
 const FROM_CENTS = 2000
 const FIRST_STEP_CENTS = 20
 const BREAK_AT = 10

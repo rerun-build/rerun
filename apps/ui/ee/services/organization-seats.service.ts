@@ -17,8 +17,8 @@ import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 
 // How many client workspaces an organization pays for: the price of another count, a raise charged at
-// once, a cut that waits for the end of the month paid. Every
-// change goes through here, one at a time per organization.
+// once, a cut that waits for the end of the month paid. The console, the API and the auto top-up all
+// change it here, one at a time per organization.
 
 type Client = SupabaseClient<Database>
 type OrganizationUpdate = Database['public']['Tables']['organizations']['Update']
@@ -40,6 +40,12 @@ const BILLING_COLUMNS = [
     'suspended_by',
     'trial_ends_at',
     'trial_converted_at',
+    'auto_top_up_enabled',
+    'auto_top_up_threshold',
+    'auto_top_up_batch',
+    'auto_top_up_max',
+    'auto_top_up_paused_at',
+    'auto_top_up_limit_noticed_at',
 ] as const
 
 export type BillingRow = Pick<Database['public']['Tables']['organizations']['Row'], (typeof BILLING_COLUMNS)[number]>
@@ -57,8 +63,8 @@ export async function organizationOfSubscription(supabase: Client, subscriptionI
     return data
 }
 
-// The row brought to what the subscription says now. `trial`: what
-// this very event settled about its free trial.
+// The row brought to what the subscription says now. A new count lets the auto top-up tell its owners
+// again when it reaches its ceiling. `trial`: what this very event settled about its free trial.
 export async function writeSubscription(supabase: Client, row: BillingRow, subscription: Stripe.Subscription, trial: Partial<Pick<BillingRow, 'trial_ends_at' | 'trial_converted_at'>> = {}): Promise<void> {
     const settled = { ...row, ...trial }
     const { seats, scheduled } = heldSeats(settled, subscription)
@@ -67,7 +73,7 @@ export async function writeSubscription(supabase: Client, row: BillingRow, subsc
     const maxWorkspaces = isUnpaidTrial(settled) ? Math.min(seats, WHITE_LABEL_TRIAL_WORKSPACES) : seats
     const { error } = await supabase
         .from('organizations')
-        .update<OrganizationUpdate>({ ...subscriptionColumns(subscription), ...trial, max_workspaces: maxWorkspaces, scheduled_seats: scheduled })
+        .update<OrganizationUpdate>({ ...subscriptionColumns(subscription), ...trial, max_workspaces: maxWorkspaces, scheduled_seats: scheduled, ...(maxWorkspaces === row.max_workspaces ? {} : { auto_top_up_limit_noticed_at: null }) })
         .eq('id', row.id)
     if (error) throw new Error(error.message)
 }
@@ -301,6 +307,19 @@ export async function keepPaidSeats(supabase: Client, organizationId: string): P
     await withSeatsLock(supabase, organizationId, async () => {
         const editable = await requireEditableSeats(supabase, organizationId)
         if (editable.scheduled !== null) await setQuantity(editable, editable.seats)
+        await refreshSeats(supabase, editable)
+    })
+}
+
+// A workspace opened after a cut was asked for: the cut stops at the workspaces that run, so the next
+// month never starts with more of them than it pays for.
+export async function fitScheduledCut(supabase: Client, organizationId: string): Promise<void> {
+    const before = await readBillingRow(supabase, organizationId)
+    if (before.scheduled_seats === null || (await countActiveWorkspaces(supabase, organizationId)) <= before.scheduled_seats) return
+    await withSeatsLock(supabase, organizationId, async () => {
+        const editable = await requireEditableSeats(supabase, organizationId)
+        if (editable.scheduled === null || editable.activeWorkspaces <= editable.scheduled) return
+        await setQuantity(editable, Math.min(editable.activeWorkspaces, editable.seats))
         await refreshSeats(supabase, editable)
     })
 }

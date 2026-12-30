@@ -65,6 +65,9 @@
         "organizationBillingSuspended": "{organization} este suspendată",
         "organizationBillingDeletion": "{organization} și spațiile sale de lucru vor fi șterse pe {date}",
         "organizationBillingAppsPack": "Aplicațiile {organization} sunt pe drum",
+        "organizationBillingTopUpBought": "Cumpărare automată pentru {organization}",
+        "organizationBillingTopUpRefused": "Cumpărarea automată este în pauză pentru {organization}",
+        "organizationBillingTopUpLimit": "{organization} a atins limita de cumpărare automată",
         "machineDisk": "Discul pentru {workspace} este plin în proporție de {percent}",
         "runAlert": "Alertă: {sentence}",
         "workspacePaused": "Spațiul dumneavoastră de lucru {brand} este pus pe pauză, totul este păstrat până pe {keptUntil}",
@@ -370,6 +373,22 @@
             "heading": "Aplicațiile dumneavoastră sunt pe drum, {organization}",
             "body": "{organization} are acum aplicații proprii, sub brandul său. Ghidul enumeră conturile de deschis și persoanele de invitat. Noi construim, testăm și publicăm aplicațiile după ce partea dumneavoastră este gata. Urmăriți stadiul fiecărui pas în fila Aplicații din consolă.",
             "button": "Deschideți ghidul"
+        },
+        "topUpBought": {
+            "heading": "Mai mult loc pentru {organization}",
+            "body": "Cumpărarea automată a adăugat {added, plural, one {# spațiu de lucru pentru clienți} few {# spații de lucru pentru clienți} other {# de spații de lucru pentru clienți}} la {organization}, care are acum {count, plural, one {# spațiu de lucru pentru clienți} few {# spații de lucru pentru clienți} other {# de spații de lucru pentru clienți}}. Pe card s-au debitat {amount} pentru restul lunii.",
+            "bodyWithMonthly": "Cumpărarea automată a adăugat {added, plural, one {# spațiu de lucru pentru clienți} few {# spații de lucru pentru clienți} other {# de spații de lucru pentru clienți}} la {organization}, care are acum {count, plural, one {# spațiu de lucru pentru clienți} few {# spații de lucru pentru clienți} other {# de spații de lucru pentru clienți}}. Pe card s-au debitat {amount} pentru restul lunii. Din luna următoare plătiți {monthly} pe lună, fără taxe.",
+            "button": "Gestionați facturarea"
+        },
+        "topUpRefused": {
+            "heading": "Cumpărarea automată este în pauză",
+            "body": "Cardul nu a putut fi debitat pentru mai multe spații de lucru pentru clienți ale {organization}, așa că nu s-a cumpărat nimic. Verificați cardul în Facturare, apoi reluați cumpărarea automată.",
+            "button": "Deschideți Facturare"
+        },
+        "topUpLimit": {
+            "heading": "Cumpărarea automată a atins limita",
+            "body": "{organization} plătește pentru {count, plural, one {# spațiu de lucru pentru clienți} few {# spații de lucru pentru clienți} other {# de spații de lucru pentru clienți}}, maximul permis cumpărării automate. Măriți limita în Facturare ca să deschideți în continuare spații de lucru pentru clienți.",
+            "button": "Deschideți Facturare"
         }
     },
     "machineDisk": {

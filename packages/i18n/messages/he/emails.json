@@ -65,6 +65,9 @@
         "organizationBillingSuspended": "{organization} מושעה",
         "organizationBillingDeletion": "{organization} וסביבות העבודה שלו יימחקו ב-{date}",
         "organizationBillingAppsPack": "האפליקציות של {organization} בדרך אליכם",
+        "organizationBillingTopUpBought": "הרכישה האוטומטית קנתה סביבות עבודה של לקוחות עבור {organization}",
+        "organizationBillingTopUpRefused": "הרכישה האוטומטית מושהית עבור {organization}",
+        "organizationBillingTopUpLimit": "{organization} הגיעה למגבלת הרכישה האוטומטית",
         "machineDisk": "הדיסק של {workspace} מלא ב-{percent}",
         "runAlert": "התרעה: {sentence}",
         "workspacePaused": "סביבת העבודה שלך ב-{brand} מושהית, הכול נשמר עד {keptUntil}",
@@ -370,6 +373,22 @@
             "heading": "האפליקציות שלכם בדרך, {organization}",
             "body": "ל-{organization} יש עכשיו אפליקציות משלה תחת המותג שלה. המדריך מפרט את החשבונות לפתוח ואת מי להזמין. אנחנו בונים, בודקים ומפרסמים את האפליקציות ברגע שהחלק שלכם הושלם. אפשר לעקוב אחרי כל שלב בלשונית האפליקציות של הקונסולה.",
             "button": "לפתוח את המדריך"
+        },
+        "topUpBought": {
+            "heading": "יותר מקום עבור {organization}",
+            "body": "הרכישה האוטומטית קנתה עבור {organization} {added, plural, one {סביבת עבודה אחת של לקוח} two {# סביבות עבודה של לקוחות} other {# סביבות עבודה של לקוחות}}, וכעת יש לה {count, plural, one {סביבת עבודה אחת של לקוח} two {# סביבות עבודה של לקוחות} other {# סביבות עבודה של לקוחות}}. הכרטיס שלך חויב ב-{amount} עבור שאר החודש.",
+            "bodyWithMonthly": "הרכישה האוטומטית קנתה עבור {organization} {added, plural, one {סביבת עבודה אחת של לקוח} two {# סביבות עבודה של לקוחות} other {# סביבות עבודה של לקוחות}}, וכעת יש לה {count, plural, one {סביבת עבודה אחת של לקוח} two {# סביבות עבודה של לקוחות} other {# סביבות עבודה של לקוחות}}. הכרטיס שלך חויב ב-{amount} עבור שאר החודש. החל מהחודש הבא תשלם {monthly} לחודש, לא כולל מסים.",
+            "button": "לניהול החיובים"
+        },
+        "topUpRefused": {
+            "heading": "הרכישה האוטומטית מושהית",
+            "body": "לא ניתן היה לחייב את הכרטיס שלך עבור סביבות עבודה נוספות של לקוחות ב-{organization}, ולכן לא נרכש דבר. כדאי לבדוק את הכרטיס בחיובים ואז לחדש את הרכישה האוטומטית.",
+            "button": "לפתוח חיובים"
+        },
+        "topUpLimit": {
+            "heading": "הרכישה האוטומטית הגיעה למגבלה",
+            "body": "{organization} משלמת על {count, plural, one {סביבת עבודה אחת של לקוח} two {# סביבות עבודה של לקוחות} other {# סביבות עבודה של לקוחות}}, המקסימום שהרכישה האוטומטית רשאית לקנות. כדי להמשיך לפתוח סביבות עבודה של לקוחות, יש להעלות את המגבלה בחיובים.",
+            "button": "לפתוח חיובים"
         }
     },
     "machineDisk": {

@@ -91,6 +91,9 @@
         "organizationBillingSuspended": "{organization} is suspended",
         "organizationBillingDeletion": "{organization} and its workspaces are deleted on {date}",
         "organizationBillingAppsPack": "Your {organization} apps are on their way",
+        "organizationBillingTopUpBought": "Auto top-up bought client workspaces for {organization}",
+        "organizationBillingTopUpRefused": "Auto top-up is paused for {organization}",
+        "organizationBillingTopUpLimit": "{organization} reached its auto top-up limit",
         "machineDisk": "The disk of {workspace} is {percent} full",
         "runAlert": "Alert: {sentence}",
         "workspacePaused": "Your {brand} workspace is paused, everything is kept until {keptUntil}",
@@ -396,6 +399,22 @@
             "heading": "Your apps are on their way, {organization}",
             "body": "{organization} now has its own apps under its brand. The guide lists the accounts to open and who to invite; we build, test and publish the apps once your part is done. Follow where each step stands in the Apps tab of your console.",
             "button": "Open the guide"
+        },
+        "topUpBought": {
+            "heading": "More room for {organization}",
+            "body": "Auto top-up bought {added, plural, one {# client workspace} other {# client workspaces}} for {organization}, which now has {count, plural, one {# client workspace} other {# client workspaces}}. {amount} was charged to your card for the rest of the month.",
+            "bodyWithMonthly": "Auto top-up bought {added, plural, one {# client workspace} other {# client workspaces}} for {organization}, which now has {count, plural, one {# client workspace} other {# client workspaces}}. {amount} was charged to your card for the rest of the month. From the next one, you pay {monthly} per month, taxes excluded.",
+            "button": "Manage billing"
+        },
+        "topUpRefused": {
+            "heading": "Auto top-up is paused",
+            "body": "Your card could not be charged for more client workspaces of {organization}, so nothing was bought. Check your card in Billing, then resume auto top-up.",
+            "button": "Open Billing"
+        },
+        "topUpLimit": {
+            "heading": "Auto top-up reached its limit",
+            "body": "{organization} pays for {count, plural, one {# client workspace} other {# client workspaces}}, the most auto top-up may buy. Raise the limit in Billing to keep opening client workspaces.",
+            "button": "Open Billing"
         }
     },
     "machineDisk": {

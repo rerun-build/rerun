@@ -4,6 +4,7 @@ import { tieredMonthlyCents, tieredWorkspaceCents, WHITE_LABEL_MIN_WORKSPACES, W
 import type Stripe from 'stripe'
 
 import type { Database } from '@/app/api/database.types'
+import { autoTopUpOf, type AutoTopUp } from '@/ee/lib/billing/auto-top-up'
 import { WHITE_LABEL_TERMS_VERSION, whiteLabelSubscriptionConsent } from '@/ee/lib/billing/consent'
 import { subscriptionColumns } from '@/ee/lib/billing/organization-seats'
 import { idOf, stripe, subscriptionOfInvoice } from '@/ee/lib/billing/stripe'
@@ -184,6 +185,7 @@ export type OrganizationBilling =
           deletionAt: string | null
           // A lower count asked for, in force once the month paid is over.
           scheduledSeats: { seats: number; date: string } | null
+          autoTopUp: AutoTopUp
           // Rerun's team suspended it: subscribing again would not bring it back.
           heldByRerun?: boolean
           card: SavedCard | null
@@ -240,6 +242,7 @@ export async function loadOrganizationBilling({ supabase, organization }: Organi
         endedAt: row.ended_at,
         deletionAt: row.ended_at ? deletionDayOf(row.ended_at, row.deletion_notice_at, retentionDaysOf(row)).toISOString() : null,
         scheduledSeats: row.scheduled_seats !== null && row.current_period_end ? { seats: row.scheduled_seats, date: row.current_period_end } : null,
+        autoTopUp: autoTopUpOf(row, seats),
         heldByRerun: isHeldByRerun(row),
         card,
     }

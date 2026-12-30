@@ -65,6 +65,9 @@
         "organizationBillingSuspended": "{organization} ist gesperrt",
         "organizationBillingDeletion": "{organization} und seine Workspaces werden am {date} gelöscht",
         "organizationBillingAppsPack": "Deine {organization}-Apps sind unterwegs",
+        "organizationBillingTopUpBought": "Auto-Aufstockung: neue Kunden-Workspaces für {organization}",
+        "organizationBillingTopUpRefused": "Auto-Aufstockung für {organization} ist pausiert",
+        "organizationBillingTopUpLimit": "{organization} hat das Limit der Auto-Aufstockung erreicht",
         "machineDisk": "Die Festplatte von {workspace} ist zu {percent} voll",
         "runAlert": "Warnung: {sentence}",
         "workspacePaused": "Dein {brand}-Workspace ist pausiert, alles bleibt bis zum {keptUntil} erhalten",
@@ -370,6 +373,22 @@
             "heading": "Deine Apps sind unterwegs, {organization}",
             "body": "{organization} hat jetzt eigene Apps unter eigener Marke. Die Anleitung listet die Konten, die du eröffnen musst, und wen du einladen sollst; wir erstellen, testen und veröffentlichen die Apps, sobald dein Teil erledigt ist. Den Stand jedes Schritts siehst du im Tab Apps deiner Konsole.",
             "button": "Anleitung öffnen"
+        },
+        "topUpBought": {
+            "heading": "Mehr Platz für {organization}",
+            "body": "Die Auto-Aufstockung hat {added, plural, one {# Kunden-Workspace} other {# Kunden-Workspaces}} für {organization} gekauft. Jetzt sind es {count, plural, one {# Kunden-Workspace} other {# Kunden-Workspaces}}. {amount} für den Rest des Monats wurden von deiner Karte abgebucht.",
+            "bodyWithMonthly": "Die Auto-Aufstockung hat {added, plural, one {# Kunden-Workspace} other {# Kunden-Workspaces}} für {organization} gekauft. Jetzt sind es {count, plural, one {# Kunden-Workspace} other {# Kunden-Workspaces}}. {amount} für den Rest des Monats wurden von deiner Karte abgebucht. Ab dem nächsten zahlst du {monthly} pro Monat, zzgl. Steuern.",
+            "button": "Abrechnung verwalten"
+        },
+        "topUpRefused": {
+            "heading": "Auto-Aufstockung ist pausiert",
+            "body": "Deine Karte konnte für weitere Kunden-Workspaces von {organization} nicht belastet werden, es wurde also nichts gekauft. Prüfe deine Karte unter Abrechnung und setze dann die Auto-Aufstockung fort.",
+            "button": "Abrechnung öffnen"
+        },
+        "topUpLimit": {
+            "heading": "Auto-Aufstockung hat ihr Limit erreicht",
+            "body": "{organization} zahlt für {count, plural, one {# Kunden-Workspace} other {# Kunden-Workspaces}}, mehr darf die Auto-Aufstockung nicht kaufen. Erhöhe das Limit unter Abrechnung, um weiter Kunden-Workspaces zu öffnen.",
+            "button": "Abrechnung öffnen"
         }
     },
     "machineDisk": {

@@ -65,6 +65,9 @@
         "organizationBillingSuspended": "{organization}: pozastaveno",
         "organizationBillingDeletion": "{organization} a její pracovní prostory se smažou {date}",
         "organizationBillingAppsPack": "Aplikace pro {organization} jsou na cestě",
+        "organizationBillingTopUpBought": "Automatické dokupování: nové prostory klientů pro {organization}",
+        "organizationBillingTopUpRefused": "Automatické dokupování pro {organization} je pozastavené",
+        "organizationBillingTopUpLimit": "{organization}: dosažen limit automatického dokupování",
         "machineDisk": "Disk {workspace}: zaplněno {percent}",
         "runAlert": "Upozornění: {sentence}",
         "workspacePaused": "Tvůj pracovní prostor {brand} je pozastavený, vše zůstane uložené do {keptUntil}",
@@ -370,6 +373,22 @@
             "heading": "Tvoje aplikace jsou na cestě, {organization}",
             "body": "{organization} teď má vlastní aplikace pod svou značkou. Průvodce uvádí, jaké účty založit a koho pozvat; jakmile bude tvoje část hotová, aplikace sestavíme, otestujeme a zveřejníme. Jak jednotlivé kroky pokračují, sleduj na kartě Aplikace v konzoli.",
             "button": "Otevřít průvodce"
+        },
+        "topUpBought": {
+            "heading": "Více místa pro {organization}",
+            "body": "Automatické dokupování pro {organization}: nově {added, plural, one {# prostor klienta} few {# prostory klientů} many {# prostoru klientů} other {# prostorů klientů}}, celkem teď {count, plural, one {# prostor klienta} few {# prostory klientů} many {# prostoru klientů} other {# prostorů klientů}}. Z tvé karty se za zbytek měsíce strhlo {amount}.",
+            "bodyWithMonthly": "Automatické dokupování pro {organization}: nově {added, plural, one {# prostor klienta} few {# prostory klientů} many {# prostoru klientů} other {# prostorů klientů}}, celkem teď {count, plural, one {# prostor klienta} few {# prostory klientů} many {# prostoru klientů} other {# prostorů klientů}}. Z tvé karty se za zbytek měsíce strhlo {amount}. Od dalšího měsíce platíš {monthly} měsíčně, bez daní.",
+            "button": "Spravovat fakturaci"
+        },
+        "topUpRefused": {
+            "heading": "Dokupování stojí",
+            "body": "Z tvé karty se nepodařilo strhnout platbu za další prostory klientů pro {organization}, takže se nic nekoupilo. Zkontroluj kartu v sekci Fakturace a pak automatické dokupování obnov.",
+            "button": "Otevřít Fakturaci"
+        },
+        "topUpLimit": {
+            "heading": "Automatické dokupování dosáhlo limitu",
+            "body": "{organization} platí za {count, plural, one {# prostor klienta} few {# prostory klientů} many {# prostoru klientů} other {# prostorů klientů}}, víc automatické dokupování nekoupí. Chceš-li otevírat další prostory klientů, zvyš limit v sekci Fakturace.",
+            "button": "Otevřít Fakturaci"
         }
     },
     "machineDisk": {

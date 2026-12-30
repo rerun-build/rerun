@@ -65,6 +65,9 @@
         "organizationBillingSuspended": "{organization} 일시 중지됨",
         "organizationBillingDeletion": "{date}에 {organization}과 워크스페이스가 삭제돼요",
         "organizationBillingAppsPack": "{organization}의 앱이 준비되고 있어요",
+        "organizationBillingTopUpBought": "자동 추가 구매로 {organization}의 고객 워크스페이스를 샀어요",
+        "organizationBillingTopUpRefused": "{organization}의 자동 추가 구매가 일시중지됐어요",
+        "organizationBillingTopUpLimit": "{organization}의 자동 추가 구매가 한도에 도달했어요",
         "machineDisk": "{workspace}의 디스크가 {percent} 찼어요",
         "runAlert": "알림: {sentence}",
         "workspacePaused": "{brand} 워크스페이스가 일시 중지됐어요. 모든 것이 {keptUntil}까지 보관돼요",
@@ -370,6 +373,22 @@
             "heading": "앱이 준비되고 있어요, {organization}",
             "body": "{organization}에 이제 브랜드를 담은 자체 앱이 생겼어요. 가이드에서 만들어야 할 계정과 초대할 사람을 확인하세요. 고객님 단계가 끝나면 저희가 앱을 빌드, 테스트, 게시해요. 각 단계의 진행 상황은 콘솔의 앱 탭에서 볼 수 있어요.",
             "button": "가이드 열기"
+        },
+        "topUpBought": {
+            "heading": "{organization}에 여유가 늘었어요",
+            "body": "자동 추가 구매로 {organization}의 고객 워크스페이스 {added, plural, other {#개}}를 구매해 총 {count, plural, other {#개}}가 됐어요. 이번 달 남은 기간분으로 카드에서 {amount}의 금액이 결제됐어요.",
+            "bodyWithMonthly": "자동 추가 구매로 {organization}의 고객 워크스페이스 {added, plural, other {#개}}를 구매해 총 {count, plural, other {#개}}가 됐어요. 이번 달 남은 기간분으로 카드에서 {amount}의 금액이 결제됐어요. 다음 달부터는 월 {monthly}, 세금 별도예요.",
+            "button": "결제 관리"
+        },
+        "topUpRefused": {
+            "heading": "자동 추가 구매가 일시중지됐어요",
+            "body": "{organization}의 고객 워크스페이스를 추가하기 위한 카드 결제에 실패해 아무것도 구매하지 않았어요. 결제에서 카드를 확인한 뒤 자동 추가 구매를 재개하세요.",
+            "button": "결제 열기"
+        },
+        "topUpLimit": {
+            "heading": "자동 추가 구매가 한도에 도달했어요",
+            "body": "{organization}에서 결제 중인 고객 워크스페이스는 {count, plural, other {#개}}로, 자동 추가 구매 한도예요. 고객 워크스페이스를 계속 열려면 결제에서 한도를 올리세요.",
+            "button": "결제 열기"
         }
     },
     "machineDisk": {

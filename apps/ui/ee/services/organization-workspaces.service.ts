@@ -12,8 +12,9 @@ import { spentPerDay } from '@/ee/lib/billing/credit-usage'
 import { addOneMonth } from '@/ee/lib/billing/cancel-flow'
 import { ORGANIZATION_PLAN_SLUG, organizationLimitsToColumns } from '@/ee/lib/billing/plans'
 import { organizationMachineState, organizationWorkspaceStatus, type OrganizationMachineState, type OrganizationWorkspaceStatus } from '@/ee/lib/organizations/workspace-state'
-import { countActiveWorkspaces, readOrganization, readOrganizationWorkspaces, requireOrganizationWorkspace, type OrganizationContext, type OrganizationWorkspaceRow } from '@/ee/services/organization-context.service'
+import { readOrganization, readOrganizationWorkspaces, requireOrganizationWorkspace, type OrganizationContext, type OrganizationWorkspaceRow } from '@/ee/services/organization-context.service'
 import { batchesOf } from '@/ee/lib/organizations/batches'
+import { assertRoomForWorkspace, settlePlacesLater } from '@/ee/services/organization-auto-top-up.service'
 import { allocateOrganizationCredit, allocatedMicrosByWorkspace, returnAllocatedCredit } from '@/ee/services/organization-credit.service'
 import { inviteWithRole, pendingInvitationUrl } from '@/ee/services/organization-members.service'
 import { assertOrganizationKeyReaches } from '@/ee/services/organization-ai-data.service'
@@ -190,8 +191,6 @@ function workspaceLocaleOf(raw: string | null | undefined): string | undefined {
     return raw
 }
 
-export const limitReached = (max: number) => new AppError('organizationWorkspaceLimit', { max })
-
 export type StartingCredit = { credits: number; requestId: string }
 export type CreatedWorkspace = { workspaceId: number; inviteUrl?: string; creditFailed?: true }
 
@@ -264,10 +263,11 @@ export async function createOrganizationWorkspaceFor(ctx: OrganizationContext, i
         const existing = await workspaceOfExternalId(supabase, organization.id, externalId)
         if (existing !== null) return replay(existing)
     }
-    if ((await countActiveWorkspaces(supabase, organization.id)) >= organization.max_workspaces) throw limitReached(organization.max_workspaces)
     const region = await workspaceRegionOf(input.region)
     const aiData = input.aiData ? aiDataSchema.parse(input.aiData) : null
     if (aiData) await assertOrganizationKeyReaches(ctx, aiData.region)
+    // Last: it may buy the places it lacks, never for a request refused anyway.
+    await assertRoomForWorkspace(supabase, organization.id)
 
     const { data: created, error } = await supabase
         .from('workspaces')
@@ -318,6 +318,7 @@ export async function createOrganizationWorkspaceFor(ctx: OrganizationContext, i
         throw err
     }
 
+    settlePlacesLater(supabase, organization.id)
     const creditFailed = starting !== null && !(await startsWith(ctx, workspaceId, starting))
     return { workspaceId, replayed: false, invited, creditFailed }
 }
@@ -351,9 +352,9 @@ async function startsWith(ctx: OrganizationContext, workspaceId: number, startin
 // Two tabs, or two people, counted before either wrote: read again once the row is in, along with a
 // suspension that landed in between.
 export async function assertStillAllowed(supabase: Client, organizationId: string): Promise<void> {
-    const [{ data: organization }, count] = await Promise.all([readOrganization(supabase, organizationId), countActiveWorkspaces(supabase, organizationId)])
+    const { data: organization } = await readOrganization(supabase, organizationId)
     if (organization?.status !== 'active') throw new AppError('organizationSuspended')
-    if (count > organization.max_workspaces) throw limitReached(organization.max_workspaces)
+    await assertRoomForWorkspace(supabase, organizationId, { counted: true })
 }
 
 async function updateWorkspace(supabase: Client, workspaceId: number, update: WorkspaceUpdate): Promise<void> {
@@ -373,7 +374,7 @@ export async function archiveOrganizationWorkspace(ctx: OrganizationContext, wor
 export async function restoreOrganizationWorkspace(ctx: OrganizationContext, workspaceId: number): Promise<void> {
     const { supabase, organization } = ctx
     const workspace = await requireOrganizationWorkspace(ctx, workspaceId)
-    if (workspace.organization_archived_at && (await countActiveWorkspaces(supabase, organization.id)) >= organization.max_workspaces) throw limitReached(organization.max_workspaces)
+    if (workspace.organization_archived_at) await assertRoomForWorkspace(supabase, organization.id)
     await updateWorkspace(supabase, workspaceId, { subscription_status: 'active', organization_archived_at: null })
 
     // A suspension, or another restore, that landed in between.
@@ -383,6 +384,7 @@ export async function restoreOrganizationWorkspace(ctx: OrganizationContext, wor
         await updateWorkspace(supabase, workspaceId, { subscription_status: 'canceled', organization_archived_at: workspace.organization_archived_at })
         throw err
     }
+    settlePlacesLater(supabase, organization.id)
     await resyncOrganizationItems(supabase, organization.id)
     await startRunning(workspace)
 }

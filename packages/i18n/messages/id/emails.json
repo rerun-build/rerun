@@ -65,6 +65,9 @@
         "organizationBillingSuspended": "{organization} ditangguhkan",
         "organizationBillingDeletion": "{organization} dan workspace-nya dihapus pada {date}",
         "organizationBillingAppsPack": "Aplikasi {organization} Anda sedang disiapkan",
+        "organizationBillingTopUpBought": "Penambahan otomatis membeli workspace klien untuk {organization}",
+        "organizationBillingTopUpRefused": "Penambahan otomatis dijeda untuk {organization}",
+        "organizationBillingTopUpLimit": "{organization} mencapai batas penambahan otomatis",
         "machineDisk": "Disk {workspace} sudah terisi {percent}",
         "runAlert": "Peringatan: {sentence}",
         "workspacePaused": "Workspace {brand} Anda dijeda, semua disimpan hingga {keptUntil}",
@@ -370,6 +373,22 @@
             "heading": "Aplikasi Anda sedang disiapkan, {organization}",
             "body": "{organization} kini punya aplikasi sendiri dengan mereknya. Panduan memuat akun yang perlu dibuka dan siapa yang diundang; kami membangun, menguji, dan menerbitkan aplikasi setelah bagian Anda selesai. Pantau tiap langkah di tab Aplikasi di konsol Anda.",
             "button": "Buka panduan"
+        },
+        "topUpBought": {
+            "heading": "Ruang lebih untuk {organization}",
+            "body": "Penambahan otomatis membeli {added, plural, other {# workspace klien}} untuk {organization}, yang kini memiliki {count, plural, other {# workspace klien}}. {amount} ditagihkan ke kartu Anda untuk sisa bulan ini.",
+            "bodyWithMonthly": "Penambahan otomatis membeli {added, plural, other {# workspace klien}} untuk {organization}, yang kini memiliki {count, plural, other {# workspace klien}}. {amount} ditagihkan ke kartu Anda untuk sisa bulan ini. Mulai bulan berikutnya, Anda membayar {monthly} per bulan, belum termasuk pajak.",
+            "button": "Kelola penagihan"
+        },
+        "topUpRefused": {
+            "heading": "Penambahan otomatis dijeda",
+            "body": "Kartu Anda tidak bisa ditagih untuk workspace klien tambahan bagi {organization}, jadi tidak ada yang dibeli. Periksa kartu di Penagihan, lalu lanjutkan penambahan otomatis.",
+            "button": "Buka Penagihan"
+        },
+        "topUpLimit": {
+            "heading": "Penambahan otomatis mencapai batas",
+            "body": "{organization} membayar {count, plural, other {# workspace klien}}, jumlah maksimum yang boleh dibeli penambahan otomatis. Naikkan batas di Penagihan untuk terus membuka workspace klien.",
+            "button": "Buka Penagihan"
         }
     },
     "machineDisk": {

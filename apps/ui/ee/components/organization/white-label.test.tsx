@@ -28,10 +28,11 @@ describe('the console’s Billing', () => {
         endedAt: null,
         deletionAt: null,
         scheduledSeats: null,
+        autoTopUp: { enabled: false, pausedAt: null, threshold: 2, batch: 5, max: 30 },
         card: { brand: 'visa', last4: '4242', expMonth: 1, expYear: 2030 },
         ...overrides,
     })
-    const handlers = () => ({ onQuote: vi.fn(), onChangeSeats: vi.fn(), onPortal: vi.fn(async () => ({ ok: true as const })), onKeep: vi.fn(async () => ({ ok: true as const })), onRenew: vi.fn(async () => ({ ok: true as const })), onKeepSeats: vi.fn(async () => ({ ok: true as const })) })
+    const handlers = () => ({ onQuote: vi.fn(), onChangeSeats: vi.fn(), onPortal: vi.fn(async () => ({ ok: true as const })), onKeep: vi.fn(async () => ({ ok: true as const })), onRenew: vi.fn(async () => ({ ok: true as const })), onKeepSeats: vi.fn(async () => ({ ok: true as const })), onAutoTopUp: vi.fn(async () => ({ ok: true as const })) })
 
     it('shows what it pays, when it renews and the card', async () => {
         await render(<BillingView billing={stripe()} block={null} {...handlers()} />)
@@ -99,6 +100,32 @@ describe('the console’s Billing', () => {
     it('keeps the cut to come out of reach while a payment is due', async () => {
         await render(<BillingView billing={stripe({ status: 'past_due', scheduledSeats: { seats: 7, date: '2027-01-01T00:00:00.000Z' } })} block={null} {...handlers()} />)
         expect(button('Keep 10')!.disabled).toBe(true)
+    })
+
+    it('turns the auto top-up off on the rule it had, not on what was typed', async () => {
+        const actions = handlers()
+        await render(<BillingView billing={stripe({ activeWorkspaces: 5, autoTopUp: { enabled: true, pausedAt: null, threshold: 2, batch: 5, max: 30 } })} block={null} {...actions} />)
+        await act(async () => button('Edit')!.click())
+        await act(async () => document.querySelector<HTMLButtonElement>('button[aria-label="Buy: one more"]')!.click())
+        await act(async () => button('Turn off')!.click())
+        expect(actions.onAutoTopUp).toHaveBeenCalledExactlyOnceWith({ enabled: false, threshold: 2, batch: 5, max: 30 })
+    })
+
+    it('turns the auto top-up on, saying what it buys at once', async () => {
+        const actions = { ...handlers(), onQuote: vi.fn(async () => ({ ok: true as const, quote: { seats: 15, direction: 'up' as const, endsTrial: false, dueNowCents: 4_000, nextMonthlyCents: 22_500, periodEnd: null } })) }
+        await render(<BillingView billing={stripe({ activeWorkspaces: 9 })} block={null} {...actions} />)
+        await act(async () => button('Set up')!.click())
+        await act(async () => new Promise(resolve => setTimeout(resolve, 400)))
+        expect(actions.onQuote).toHaveBeenCalledWith(15)
+        await act(async () => button('Turn on and pay $40')!.click())
+        expect(actions.onAutoTopUp).toHaveBeenCalledExactlyOnceWith({ enabled: true, threshold: 2, batch: 5, max: 30 })
+    })
+
+    it('says when the auto top-up is paused, and keeps it closed during the trial', async () => {
+        await render(<BillingView billing={stripe({ autoTopUp: { enabled: true, pausedAt: '2026-12-20T00:00:00.000Z', threshold: 2, batch: 5, max: 30 } })} block={null} {...handlers()} />)
+        expect(text()).toContain('Paused')
+        await render(<BillingView billing={stripe({ status: 'trialing', trialEndsAt: '2026-12-19T00:00:00.000Z' })} block={null} {...handlers()} />)
+        expect(button('Set up')!.disabled).toBe(true)
     })
 
     it('takes a cancellation back', async () => {

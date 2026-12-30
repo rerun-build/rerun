@@ -3065,6 +3065,12 @@ export type Database = {
           apps_pack_period_end: string | null
           apps_pack_subscription_id: string | null
           apps_setup: Json
+          auto_top_up_batch: number | null
+          auto_top_up_enabled: boolean
+          auto_top_up_limit_noticed_at: string | null
+          auto_top_up_max: number | null
+          auto_top_up_paused_at: string | null
+          auto_top_up_threshold: number | null
           billing: string
           billing_url: string | null
           cancel_at: string | null
@@ -3120,6 +3126,12 @@ export type Database = {
           apps_pack_period_end?: string | null
           apps_pack_subscription_id?: string | null
           apps_setup?: Json
+          auto_top_up_batch?: number | null
+          auto_top_up_enabled?: boolean
+          auto_top_up_limit_noticed_at?: string | null
+          auto_top_up_max?: number | null
+          auto_top_up_paused_at?: string | null
+          auto_top_up_threshold?: number | null
           billing?: string
           billing_url?: string | null
           cancel_at?: string | null
@@ -3175,6 +3187,12 @@ export type Database = {
           apps_pack_period_end?: string | null
           apps_pack_subscription_id?: string | null
           apps_setup?: Json
+          auto_top_up_batch?: number | null
+          auto_top_up_enabled?: boolean
+          auto_top_up_limit_noticed_at?: string | null
+          auto_top_up_max?: number | null
+          auto_top_up_paused_at?: string | null
+          auto_top_up_threshold?: number | null
           billing?: string
           billing_url?: string | null
           cancel_at?: string | null

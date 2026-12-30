@@ -18,8 +18,8 @@ import { removeStaffFromWorkspace } from '@/ee/services/organization-staff.servi
 import { inviteTeamMember, revokeTeamInvitation, setTeamMemberRole } from '@/ee/services/organization-team.service'
 import { releaseWorkspaceCoworkerDomain } from '@/ee/services/workspace-email-domain.service'
 import { assertMachineIdle } from '@/app/api/_services/workspace-deletion.service'
-import { countActiveWorkspaces } from '@/ee/services/organization-context.service'
-import { assertStillAllowed, limitReached, startRunning } from '@/ee/services/organization-workspaces.service'
+import { assertRoomForWorkspace, settlePlacesLater } from '@/ee/services/organization-auto-top-up.service'
+import { assertStillAllowed, startRunning } from '@/ee/services/organization-workspaces.service'
 import { ownsEmail } from '@/lib/auth/account-emails'
 import { AppError } from '@/lib/i18n/action-error'
 import { selectAll, selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
@@ -285,8 +285,8 @@ export async function attachWorkspace(ctx: OrganizationContext, workspaceId: num
     const refusal = attachRefusal(before)
     if (refusal) throw new OrganizationAdminError(refusal)
     if (await hasLiveSubscription(before.stripe_customer_id)) throw new OrganizationAdminError('subscription')
-    if ((await countActiveWorkspaces(supabase, organization.id)) >= organization.max_workspaces) throw limitReached(organization.max_workspaces)
     await assertMachineIdle(supabase, workspaceId)
+    await assertRoomForWorkspace(supabase, organization.id)
 
     const update = {
         organization_id: organization.id,
@@ -324,6 +324,7 @@ export async function attachWorkspace(ctx: OrganizationContext, workspaceId: num
         if (restoreError) console.error('[organizations] a refused workspace stayed in the organization', { workspaceId, restoreError })
         throw err
     }
+    settlePlacesLater(supabase, organization.id)
     await clearGivenSlots(supabase, workspaceId)
     // Its coworkers now take the organization's domain, which may be this very one: left in place, it
     // would stay on Resend with nothing to remove it from.

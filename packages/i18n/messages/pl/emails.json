@@ -65,6 +65,9 @@
         "organizationBillingSuspended": "{organization}: konto zawieszone",
         "organizationBillingDeletion": "{organization} i jej workspace’y usuniemy {date}",
         "organizationBillingAppsPack": "Aplikacje {organization} są już w drodze",
+        "organizationBillingTopUpBought": "Autodokupowanie: nowe workspace’y klientów dla {organization}",
+        "organizationBillingTopUpRefused": "Autodokupowanie wstrzymane dla {organization}",
+        "organizationBillingTopUpLimit": "{organization}: osiągnięto limit autodokupowania",
         "machineDisk": "Dysk {workspace} jest zapełniony w {percent}",
         "runAlert": "Alert: {sentence}",
         "workspacePaused": "Twój workspace {brand} jest wstrzymany, wszystko przechowamy do {keptUntil}",
@@ -370,6 +373,22 @@
             "heading": "Twoje aplikacje są w drodze, {organization}",
             "body": "{organization} ma teraz własne aplikacje pod swoją marką. Przewodnik wymienia konta do otwarcia i osoby do zaproszenia; aplikacje zbudujemy, przetestujemy i opublikujemy, gdy twoja część będzie gotowa. Postęp każdego kroku śledzisz w karcie Aplikacje w konsoli.",
             "button": "Otwórz przewodnik"
+        },
+        "topUpBought": {
+            "heading": "Więcej miejsca dla {organization}",
+            "body": "Autodokupowanie dla {organization}: nowe to {added, plural, one {# workspace klienta} few {# workspace’y klientów} many {# workspace’ów klientów} other {# workspace’u klientów}}, łącznie jest teraz {count, plural, one {# workspace klienta} few {# workspace’y klientów} many {# workspace’ów klientów} other {# workspace’u klientów}}. Za resztę miesiąca pobraliśmy z twojej karty {amount}.",
+            "bodyWithMonthly": "Autodokupowanie dla {organization}: nowe to {added, plural, one {# workspace klienta} few {# workspace’y klientów} many {# workspace’ów klientów} other {# workspace’u klientów}}, łącznie jest teraz {count, plural, one {# workspace klienta} few {# workspace’y klientów} many {# workspace’ów klientów} other {# workspace’u klientów}}. Za resztę miesiąca pobraliśmy z twojej karty {amount}. Od następnego miesiąca płacisz {monthly} miesięcznie, bez podatków.",
+            "button": "Zarządzaj płatnościami"
+        },
+        "topUpRefused": {
+            "heading": "Zakupy wstrzymane",
+            "body": "Nie udało się obciążyć twojej karty za kolejne workspace’y klientów dla {organization}, więc nic nie kupiono. Sprawdź kartę w sekcji Płatności, a potem wznów autodokupowanie.",
+            "button": "Otwórz Płatności"
+        },
+        "topUpLimit": {
+            "heading": "Autodokupowanie osiągnęło limit",
+            "body": "{organization} płaci za {count, plural, one {# workspace klienta} few {# workspace’y klientów} many {# workspace’ów klientów} other {# workspace’u klientów}}, to maksimum dla autodokupowania. Zwiększ limit w sekcji Płatności, aby dalej otwierać workspace’y klientów.",
+            "button": "Otwórz Płatności"
         }
     },
     "machineDisk": {

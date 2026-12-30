@@ -76,6 +76,8 @@ export type {
     CreateOrganizationTemplateInput,
     CreateOrganizationWorkspaceInput,
 } from './organization-api-schemas.js'
+export { autoTopUpRuleSchema } from './organization-api-billing.js'
+export type { OrganizationBillingView } from './organization-api-billing.js'
 export { permissionKeySchema, organizationRoleReachSchema, organizationRoleTemplateSchema, organizationRoleTemplateInputSchema, workspaceRoleViewSchema } from './organization-api-roles.js'
 export type { OrganizationRoleReach, OrganizationRoleTemplate, OrganizationRoleTemplateInput } from './organization-api-roles.js'
 

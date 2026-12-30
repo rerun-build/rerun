@@ -9,6 +9,7 @@ import { withServiceRole } from '@/test/service-role'
 const mocks = vi.hoisted(() => ({
     stripe: null as unknown as FakeStripe,
     updateWithPayment: vi.fn(),
+    sendEmail: vi.fn(async (_email: { kind: string }) => ({ ok: true, id: 'email' })),
 }))
 vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/supabase/session/getServerSession', () => ({ getSessionIdentity: vi.fn() }))
@@ -19,9 +20,17 @@ vi.mock('@/ee/lib/billing/stripe', async importOriginal => ({
     },
 }))
 vi.mock('@/ee/services/billing', () => ({ updateWithPayment: mocks.updateWithPayment, savedCard: () => null }))
+vi.mock('@/app/api/_services/email.service', () => ({ sendOrganizationBillingEmail: mocks.sendEmail }))
+vi.mock('@/lib/email/recipient', async () => {
+    const { EMAILS } = await import('@/ee/test/organization-world')
+    return { loadEmailRecipient: async (_supabase: unknown, userId: string) => (EMAILS[userId] ? { email: EMAILS[userId] } : null) }
+})
+vi.mock('@/lib/i18n/recipient-locale', () => ({ recipientLocale: async () => 'en' }))
+vi.mock('next/server', () => ({ after: (task: () => unknown) => void task() }))
 vi.mock('@rerun/cloud/organizations', () => ({ ORGANIZATIONS_ENABLED: true }))
 
 const seats = await import('./organization-seats.service')
+const topUps = await import('./organization-auto-top-up.service')
 const { fakeStripe } = await import('@/ee/test/stripe-fake')
 
 const PRICE = 'price_white_label'
@@ -69,6 +78,8 @@ const refuseCharges = (error: Error) =>
         return subscription()
     })
 
+const RULE = { auto_top_up_enabled: true, auto_top_up_threshold: 2, auto_top_up_batch: 5, auto_top_up_max: 20 }
+
 function open({ row = {}, running = 1 }: { row?: Record<string, unknown>; running?: number } = {}) {
     world = organizationWorld({
         organizations: [organizationRow({ billing: 'stripe', stripe_customer_id: 'cus_1', stripe_subscription_id: 'sub_1', subscription_status: 'active', max_workspaces: 10, current_period_end: isoOf(PERIOD_END), ...row })],
@@ -81,6 +92,7 @@ const organization = () => world.rows('organizations')[0]!
 const db = () => organizationContext(world).supabase
 const set = (count: number, paidBy: 'browser' | 'offSession' = 'offSession') => seats.setPaidSeats(db(), NORDLYS, count, paidBy)
 const inStep = async () => seats.writeSubscription(db(), await seats.readBillingRow(db(), NORDLYS), subscription())
+const emails = () => mocks.sendEmail.mock.calls.map(([email]) => email.kind)
 
 beforeEach(() => {
     vi.clearAllMocks()
@@ -119,6 +131,13 @@ describe('a lower count', () => {
         expect(organization()).toMatchObject({ max_workspaces: 10, scheduled_seats: null })
         expect(live.quantity).toBe(10)
         expect(charges).toEqual([])
+    })
+
+    it('follows the workspaces opened since it was asked for', async () => {
+        await set(6)
+        world.rows('workspaces').push(...Array.from({ length: 7 }, (_, index) => workspaceRow(50 + index)))
+        await seats.fitScheduledCut(db(), NORDLYS)
+        expect(organization()).toMatchObject({ max_workspaces: 10, scheduled_seats: 8 })
     })
 })
 
@@ -261,6 +280,109 @@ describe('between the end of the trial and its first payment', () => {
         const refused = { code: 'organizationSubscriptionNotActive' }
         await expect(set(12)).rejects.toMatchObject(refused)
         await expect(seats.quoteSeats(db(), NORDLYS, 12, { trial: 'quote' })).rejects.toMatchObject(refused)
+        await expect(topUps.saveAutoTopUp(db(), NORDLYS, { enabled: true, threshold: 2, batch: 5, max: 20 })).rejects.toMatchObject(refused)
         expect(charges).toEqual([])
+    })
+})
+
+describe('the auto top-up', () => {
+    const settle = async () => {
+        topUps.settlePlacesLater(db(), NORDLYS)
+        await vi.waitFor(() => expect(Date.parse(String(organization().seats_locked_until))).toBe(0))
+        await new Promise(resolve => setTimeout(resolve, 20))
+    }
+
+    it('buys one batch when no more than the threshold are left, and tells the owners', async () => {
+        open({ row: RULE, running: 7 })
+        await settle()
+        expect(charges).toEqual([])
+
+        world.rows('workspaces').push(workspaceRow(60))
+        await settle()
+        expect(charges).toEqual([5_000])
+        expect(organization()).toMatchObject({ max_workspaces: 15 })
+        expect(mocks.sendEmail).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ kind: 'topUpBought', workspaces: 15, addedWorkspaces: 5, amountLabel: '$50' }))
+    })
+
+    it('makes the room ten creations at once need with one purchase', async () => {
+        open({ row: { ...RULE, auto_top_up_batch: 10, auto_top_up_max: 40 }, running: 10 })
+        await Promise.all(Array.from({ length: 10 }, () => topUps.assertRoomForWorkspace(db(), NORDLYS)))
+        expect(charges).toEqual([10_000])
+        expect(organization()).toMatchObject({ max_workspaces: 20 })
+    })
+
+    it('stops at its ceiling with a smaller last batch, then says so once', async () => {
+        open({ row: { ...RULE, auto_top_up_max: 12 }, running: 10 })
+        await topUps.assertRoomForWorkspace(db(), NORDLYS)
+        expect(organization()).toMatchObject({ max_workspaces: 12 })
+
+        world.rows('workspaces').push(workspaceRow(60), workspaceRow(61))
+        await expect(topUps.assertRoomForWorkspace(db(), NORDLYS)).rejects.toMatchObject({ code: 'organizationWorkspaceLimit', params: { max: 12 } })
+        await expect(topUps.assertRoomForWorkspace(db(), NORDLYS)).rejects.toMatchObject({ code: 'organizationWorkspaceLimit' })
+        expect(charges).toEqual([2_000])
+        expect(emails()).toEqual(['topUpBought', 'topUpLimit'])
+    })
+
+    it('pauses on a refused card, tells the owners once and waits for one of them', async () => {
+        open({ row: RULE, running: 10 })
+        refuseCharges(declined())
+        await expect(topUps.assertRoomForWorkspace(db(), NORDLYS)).rejects.toMatchObject({ code: 'organizationWorkspaceLimit' })
+        await expect(topUps.assertRoomForWorkspace(db(), NORDLYS)).rejects.toMatchObject({ code: 'organizationWorkspaceLimit' })
+        expect(organization()).toMatchObject({ max_workspaces: 10, auto_top_up_paused_at: expect.any(String) })
+        expect(mocks.stripe.subscriptions.update).toHaveBeenCalledTimes(1)
+        expect(emails()).toEqual(['topUpRefused'])
+    })
+
+    it.each([
+        ['off', { auto_top_up_enabled: false }],
+        ['on a payment to settle', { subscription_status: 'past_due' }],
+        ['on its free trial', { subscription_status: 'trialing', trial_ends_at: '2027-01-01T00:00:00.000Z' }],
+        ['about to leave', { cancel_at: '2027-01-01T00:00:00.000Z' }],
+        ['billed by hand', { billing: 'manual' }],
+    ])('buys nothing for an organization %s', async (_case, row) => {
+        open({ row: { ...RULE, ...row }, running: 10 })
+        await expect(topUps.assertRoomForWorkspace(db(), NORDLYS)).rejects.toMatchObject({ code: 'organizationWorkspaceLimit' })
+        expect(mocks.stripe.subscriptions.update).not.toHaveBeenCalled()
+    })
+})
+
+describe('saving the auto top-up', () => {
+    const rule = { enabled: true, threshold: 2, batch: 5, max: 20 }
+
+    it('only writes the rule while enough places are left', async () => {
+        await expect(topUps.saveAutoTopUp(db(), NORDLYS, rule)).resolves.toBe(0)
+        expect(organization()).toMatchObject({ ...RULE, auto_top_up_paused_at: null })
+        expect(charges).toEqual([])
+        expect(emails()).toEqual([])
+    })
+
+    it('buys the first batch at once when too few are left, and tells the owners', async () => {
+        open({ running: 9 })
+        await expect(topUps.saveAutoTopUp(db(), NORDLYS, rule)).resolves.toBe(5_000)
+        expect(organization()).toMatchObject({ max_workspaces: 15, auto_top_up_enabled: true })
+        expect(mocks.sendEmail).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ kind: 'topUpBought', workspaces: 15, addedWorkspaces: 5, amountLabel: '$50' }))
+    })
+
+    it('answers what it charged even when the email does not leave', async () => {
+        open({ running: 9 })
+        mocks.sendEmail.mockRejectedValueOnce(new Error('down'))
+        await expect(topUps.saveAutoTopUp(db(), NORDLYS, rule)).resolves.toBe(5_000)
+        expect(organization()).toMatchObject({ max_workspaces: 15, auto_top_up_enabled: true })
+    })
+
+    it('keeps the rule as it was when the card is refused', async () => {
+        open({ row: { ...RULE, auto_top_up_paused_at: '2026-12-20T00:00:00.000Z' }, running: 9 })
+        refuseCharges(declined())
+        await expect(topUps.saveAutoTopUp(db(), NORDLYS, { ...rule, max: 30 })).rejects.toMatchObject({ code: 'chargeRefused' })
+        expect(organization()).toMatchObject({ auto_top_up_max: 20, auto_top_up_paused_at: '2026-12-20T00:00:00.000Z' })
+    })
+
+    it('waits for the first payment, and turns off without asking Stripe, keeping what was sent', async () => {
+        live.status = 'trialing'
+        await expect(topUps.saveAutoTopUp(db(), NORDLYS, rule)).rejects.toMatchObject({ code: 'organizationTrialRunning' })
+        mocks.stripe.subscriptions.retrieve.mockClear()
+        await topUps.saveAutoTopUp(db(), NORDLYS, { ...rule, enabled: false, max: 40 })
+        expect(organization()).toMatchObject({ auto_top_up_enabled: false, auto_top_up_max: 40 })
+        expect(mocks.stripe.subscriptions.retrieve).not.toHaveBeenCalled()
     })
 })

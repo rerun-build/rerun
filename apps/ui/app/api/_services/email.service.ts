@@ -172,7 +172,9 @@ type OrganizationBillingEmailInput = {
     kind: OrganizationBillingKind
     organizationName: string
     workspaces?: number
+    addedWorkspaces?: number
     amountLabel?: string
+    monthlyLabel?: string
     trialEndLabel?: string
     trialDays?: number
     deletionLabel?: string

@@ -65,6 +65,9 @@
         "organizationBillingSuspended": "{organization} đã bị đình chỉ",
         "organizationBillingDeletion": "{organization} và các workspace của nó sẽ bị xóa vào {date}",
         "organizationBillingAppsPack": "Ứng dụng {organization} của bạn sắp có mặt",
+        "organizationBillingTopUpBought": "Tự động mua thêm đã mua workspace khách hàng cho {organization}",
+        "organizationBillingTopUpRefused": "Tự động mua thêm đang tạm dừng cho {organization}",
+        "organizationBillingTopUpLimit": "{organization} đã đạt giới hạn tự động mua thêm",
         "machineDisk": "Ổ đĩa của {workspace} đã đầy {percent}",
         "runAlert": "Cảnh báo: {sentence}",
         "workspacePaused": "Workspace {brand} của bạn đã tạm dừng, mọi thứ được giữ lại đến {keptUntil}",
@@ -370,6 +373,22 @@
             "heading": "Ứng dụng của bạn sắp có mặt, {organization}",
             "body": "{organization} giờ đã có ứng dụng riêng mang thương hiệu của mình. Hướng dẫn liệt kê các tài khoản cần mở và người cần mời; chúng tôi sẽ xây dựng, thử nghiệm và xuất bản ứng dụng khi phần việc của bạn hoàn tất. Theo dõi tiến độ từng bước trong tab Ứng dụng của console.",
             "button": "Mở hướng dẫn"
+        },
+        "topUpBought": {
+            "heading": "Thêm chỗ cho {organization}",
+            "body": "Tự động mua thêm đã mua {added, plural, other {# workspace khách hàng}} cho {organization}, hiện có {count, plural, other {# workspace khách hàng}}. Thẻ của bạn đã bị tính {amount} cho phần còn lại của tháng.",
+            "bodyWithMonthly": "Tự động mua thêm đã mua {added, plural, other {# workspace khách hàng}} cho {organization}, hiện có {count, plural, other {# workspace khách hàng}}. Thẻ của bạn đã bị tính {amount} cho phần còn lại của tháng. Từ tháng sau, bạn trả {monthly} mỗi tháng, chưa gồm thuế.",
+            "button": "Quản lý thanh toán"
+        },
+        "topUpRefused": {
+            "heading": "Tự động mua thêm đang tạm dừng",
+            "body": "Không thể tính phí thẻ của bạn để mua thêm workspace khách hàng cho {organization}, nên chưa mua gì. Hãy kiểm tra thẻ trong Thanh toán, rồi tiếp tục tự động mua thêm.",
+            "button": "Mở Thanh toán"
+        },
+        "topUpLimit": {
+            "heading": "Tự động mua thêm đã đạt giới hạn",
+            "body": "{organization} đang trả cho {count, plural, other {# workspace khách hàng}}, mức tối đa mà tự động mua thêm được mua. Hãy tăng giới hạn trong Thanh toán để tiếp tục mở workspace khách hàng.",
+            "button": "Mở Thanh toán"
         }
     },
     "machineDisk": {

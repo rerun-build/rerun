@@ -1,8 +1,10 @@
 'use server'
 
-import { MACHINE_SIZES, type MachineSize } from '@rerun/contracts'
+import { autoTopUpRuleSchema, MACHINE_SIZES, type MachineSize } from '@rerun/contracts'
 import { z } from 'zod'
 
+import type { AutoTopUpChange } from '@/ee/lib/billing/auto-top-up'
+import { saveAutoTopUp } from '@/ee/services/organization-auto-top-up.service'
 import {
     abandonOrganizationSeatsChange,
     changeOrganizationSeats,
@@ -25,6 +27,7 @@ import { AppError, failure, type ActionFailure, type ErrorCode } from '@/lib/i18
 type Result<T = unknown> = ({ ok: true } & T) | ActionFailure
 
 const seatsSchema = z.number().int().min(1).max(1000)
+const autoTopUpChangeSchema = autoTopUpRuleSchema.extend({ enabled: z.boolean() })
 const sessionIdSchema = z.string().min(3).max(200)
 const workspaceIdSchema = z.number().int().positive().max(Number.MAX_SAFE_INTEGER)
 const startSchema = z.object({
@@ -96,6 +99,14 @@ export async function abandonOrganizationSeatsAction(): Promise<Result> {
 export async function keepOrganizationSeatsAction(): Promise<Result> {
     return attempt(async () => {
         await keepOrganizationSeats(await requireActiveOrganization('owner'))
+        return {}
+    })
+}
+
+export async function saveAutoTopUpAction(change: AutoTopUpChange): Promise<Result> {
+    return attempt(async () => {
+        const { supabase, organization } = await requireActiveOrganization('owner')
+        await saveAutoTopUp(supabase, organization.id, autoTopUpChangeSchema.parse(change))
         return {}
     })
 }

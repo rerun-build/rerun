@@ -158,6 +158,38 @@ export async function noticeOrganizationPaymentFailed(supabase: Client, organiza
     return tellOwners(supabase, organizationId, owner => sendOrganizationBillingEmail({ to: owner.email, kind: 'paymentFailed', organizationName: organization.name, amountLabel, actionUrl: invoice.hostedUrl ?? BILLING_URL, locale: owner.locale }))
 }
 
+// What the auto top-up just did, or could not do: the only charges made while nobody was looking.
+export async function noticeAutoTopUpBought(supabase: Client, organizationId: string, purchase: { seats: number; added: number; chargedCents: number; monthlyCents: number | null }): Promise<boolean> {
+    const organization = await organizationOf(supabase, organizationId)
+    if (!organization) return false
+    return tellOwners(supabase, organizationId, owner => {
+        const money = (cents: number) => formatAmount(cents, PLAN_CURRENCY, owner.locale)
+        return sendOrganizationBillingEmail({
+            to: owner.email,
+            kind: 'topUpBought',
+            organizationName: organization.name,
+            workspaces: purchase.seats,
+            addedWorkspaces: purchase.added,
+            amountLabel: money(purchase.chargedCents),
+            ...(purchase.monthlyCents === null ? {} : { monthlyLabel: money(purchase.monthlyCents) }),
+            actionUrl: BILLING_URL,
+            locale: owner.locale,
+        })
+    })
+}
+
+export async function noticeAutoTopUpRefused(supabase: Client, organizationId: string): Promise<boolean> {
+    const organization = await organizationOf(supabase, organizationId)
+    if (!organization) return false
+    return tellOwners(supabase, organizationId, owner => sendOrganizationBillingEmail({ to: owner.email, kind: 'topUpRefused', organizationName: organization.name, actionUrl: BILLING_URL, locale: owner.locale }))
+}
+
+export async function noticeAutoTopUpLimit(supabase: Client, organizationId: string, max: number): Promise<boolean> {
+    const organization = await organizationOf(supabase, organizationId)
+    if (!organization) return false
+    return tellOwners(supabase, organizationId, owner => sendOrganizationBillingEmail({ to: owner.email, kind: 'topUpLimit', organizationName: organization.name, workspaces: max, actionUrl: BILLING_URL, locale: owner.locale }))
+}
+
 async function noticeDeletion(supabase: Client, organizationId: string, kind: 'suspended' | 'deletion'): Promise<boolean> {
     const organization = await organizationOf(supabase, organizationId)
     if (!organization?.ended_at) return false

@@ -101,4 +101,22 @@ export const ORGANIZATION_PREVIEWS: EmailPreview[] = [
     label: "Apps pack bought",
     element: <OrganizationBilling kind="appsPack" organizationName="Nordlys" actionUrl={`${APP_URL}/organization/apps`} appUrl={APP_URL} />,
   },
+  {
+    id: "organization-billing/top-up-bought",
+    group: "Organization billing",
+    label: "Auto top-up: workspaces bought",
+    element: <OrganizationBilling kind="topUpBought" organizationName="Nordlys" workspaces={20} addedWorkspaces={10} amountLabel="$54.84" monthlyLabel="$360.00" actionUrl={`${APP_URL}/organization/billing`} appUrl={APP_URL} />,
+  },
+  {
+    id: "organization-billing/top-up-refused",
+    group: "Organization billing",
+    label: "Auto top-up: card refused",
+    element: <OrganizationBilling kind="topUpRefused" organizationName="Nordlys" actionUrl={`${APP_URL}/organization/billing`} appUrl={APP_URL} />,
+  },
+  {
+    id: "organization-billing/top-up-limit",
+    group: "Organization billing",
+    label: "Auto top-up: limit reached",
+    element: <OrganizationBilling kind="topUpLimit" organizationName="Nordlys" workspaces={100} actionUrl={`${APP_URL}/organization/billing`} appUrl={APP_URL} />,
+  },
 ];

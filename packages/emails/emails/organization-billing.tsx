@@ -3,15 +3,19 @@ import { AlertMessage } from "../components/AlertMessage";
 import type { HeroScene } from "../assets";
 import { emailTranslator, type EmailLocale } from "../i18n";
 
-export type OrganizationBillingKind = "welcome" | "trialStarted" | "trialEnding" | "paymentFailed" | "suspended" | "deletion" | "appsPack";
+export type OrganizationBillingKind = "welcome" | "trialStarted" | "trialEnding" | "paymentFailed" | "suspended" | "deletion" | "appsPack" | "topUpBought" | "topUpRefused" | "topUpLimit";
 
 export interface OrganizationBillingProps {
   kind: OrganizationBillingKind;
   organizationName: string;
-  /** How many client workspaces it pays for, for the welcome, or will pay for at the end of its trial. */
+  /** How many client workspaces it pays for (the welcome, the auto top-up), or will pay for at the end of its trial. */
   workspaces?: number;
-  /** "$150.00", preformatted: a declined payment, or what the end of the trial charges every month. */
+  /** How many of them the auto top-up just bought. */
+  addedWorkspaces?: number;
+  /** "$150.00", preformatted: a declined payment, what the auto top-up just charged, or what the end of the trial charges every month. */
   amountLabel?: string;
+  /** "$360.00", preformatted: the new monthly price, taxes excluded, after an auto top-up. */
+  monthlyLabel?: string;
   /** "19 December 2026", preformatted: when the free trial ends and the card is first charged. */
   trialEndLabel?: string;
   /** How many days the free trial lasts. */
@@ -33,10 +37,13 @@ const SCENES: Record<OrganizationBillingKind, HeroScene> = {
   suspended: "subscription-ending",
   deletion: "trial-ended",
   appsPack: "trial-started",
+  topUpBought: "trial-started",
+  topUpRefused: "trial-ended",
+  topUpLimit: "trial-ending",
 };
 
 /** To the owners of an organization (an agency reselling Rerun), about what it pays Rerun. */
-export default function OrganizationBilling({ kind, organizationName, workspaces = 0, amountLabel = "", trialEndLabel = "", trialDays = 0, deletionLabel = "", actionUrl, appUrl, locale, brand }: OrganizationBillingProps) {
+export default function OrganizationBilling({ kind, organizationName, workspaces = 0, addedWorkspaces = 0, amountLabel = "", monthlyLabel = "", trialEndLabel = "", trialDays = 0, deletionLabel = "", actionUrl, appUrl, locale, brand }: OrganizationBillingProps) {
   const t = emailTranslator(locale, brand?.name);
   const body = {
     welcome: () => t("organizationBilling.welcome.body", { organization: organizationName, count: workspaces }),
@@ -46,6 +53,12 @@ export default function OrganizationBilling({ kind, organizationName, workspaces
     suspended: () => t("organizationBilling.suspended.body", { organization: organizationName, date: deletionLabel }),
     deletion: () => t("organizationBilling.deletion.body", { organization: organizationName, date: deletionLabel }),
     appsPack: () => t("organizationBilling.appsPack.body", { organization: organizationName }),
+    topUpBought: () => {
+      const bought = { organization: organizationName, added: addedWorkspaces, count: workspaces, amount: amountLabel };
+      return monthlyLabel ? t("organizationBilling.topUpBought.bodyWithMonthly", { ...bought, monthly: monthlyLabel }) : t("organizationBilling.topUpBought.body", bought);
+    },
+    topUpRefused: () => t("organizationBilling.topUpRefused.body", { organization: organizationName }),
+    topUpLimit: () => t("organizationBilling.topUpLimit.body", { organization: organizationName, count: workspaces }),
   }[kind]();
   return (
     <AlertMessage

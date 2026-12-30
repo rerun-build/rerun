@@ -333,7 +333,7 @@ describe('attaching a workspace', () => {
         await expect(attachWorkspace(await nordlys(), DIRECT)).rejects.toMatchObject({ code: 'organizationWorkspaceLimit' })
         open()
         await expect(attachWorkspace(await nordlys(), 999)).rejects.toMatchObject({ reason: 'workspaceNotFound' })
-        open({ tables: { workspace_archives: [{ workspace_id: DIRECT, status: 'archiving' }] } })
+        open({ tables: { organizations: [organizationRow({ max_workspaces: 1 })], workspace_archives: [{ workspace_id: DIRECT, status: 'archiving' }] } })
         await expect(attachWorkspace(await nordlys(), DIRECT)).rejects.toMatchObject({ code: 'workspaceMachineBusy' })
         open({ tables: { organizations: [organizationRow({ status: 'suspended' })] } })
         await expect(attachWorkspace(await nordlys(), DIRECT)).rejects.toMatchObject({ code: 'organizationSuspended' })

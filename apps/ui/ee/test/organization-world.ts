@@ -61,6 +61,12 @@ export function organizationRow(overrides: MemoryRow = {}): MemoryRow {
         apps_setup: {},
         scheduled_seats: null,
         seats_locked_until: '1970-01-01T00:00:00.000Z',
+        auto_top_up_enabled: false,
+        auto_top_up_threshold: null,
+        auto_top_up_batch: null,
+        auto_top_up_max: null,
+        auto_top_up_paused_at: null,
+        auto_top_up_limit_noticed_at: null,
         ...overrides,
     }
 }

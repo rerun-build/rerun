@@ -65,6 +65,9 @@
         "organizationBillingSuspended": "{organization} is opgeschort",
         "organizationBillingDeletion": "{organization} en zijn workspaces worden verwijderd op {date}",
         "organizationBillingAppsPack": "Je apps van {organization} komen eraan",
+        "organizationBillingTopUpBought": "Automatisch bijkopen heeft klantworkspaces toegevoegd aan {organization}",
+        "organizationBillingTopUpRefused": "Automatisch bijkopen is gepauzeerd voor {organization}",
+        "organizationBillingTopUpLimit": "{organization}: bijkooplimiet bereikt",
         "machineDisk": "De schijf van {workspace} is voor {percent} vol",
         "runAlert": "Waarschuwing: {sentence}",
         "workspacePaused": "Je {brand}-workspace is gepauzeerd, alles blijft bewaard tot {keptUntil}",
@@ -370,6 +373,22 @@
             "heading": "Je apps komen eraan, {organization}",
             "body": "{organization} heeft nu eigen apps onder het eigen merk. In de gids staan de accounts die je opent en wie je uitnodigt; wij bouwen, testen en publiceren de apps zodra jouw deel klaar is. In het tabblad Apps van je console zie je hoe ver elke stap is.",
             "button": "Open de gids"
+        },
+        "topUpBought": {
+            "heading": "Meer ruimte voor {organization}",
+            "body": "Automatisch bijkopen heeft {added, plural, one {# klantworkspace} other {# klantworkspaces}} gekocht voor {organization}, dat er nu {count, plural, one {# klantworkspace} other {# klantworkspaces}} heeft. {amount} is van je kaart afgeschreven voor de rest van de maand.",
+            "bodyWithMonthly": "Automatisch bijkopen heeft {added, plural, one {# klantworkspace} other {# klantworkspaces}} gekocht voor {organization}, dat er nu {count, plural, one {# klantworkspace} other {# klantworkspaces}} heeft. {amount} is van je kaart afgeschreven voor de rest van de maand. Vanaf de volgende betaal je {monthly} per maand, excl. btw.",
+            "button": "Facturatie beheren"
+        },
+        "topUpRefused": {
+            "heading": "Bijkopen gepauzeerd",
+            "body": "Je kaart kon niet worden belast voor meer klantworkspaces van {organization}, dus er is niets gekocht. Controleer je kaart in Facturatie en hervat daarna automatisch bijkopen.",
+            "button": "Facturatie openen"
+        },
+        "topUpLimit": {
+            "heading": "Bijkooplimiet bereikt",
+            "body": "{organization} betaalt voor {count, plural, one {# klantworkspace} other {# klantworkspaces}}, het maximum dat automatisch bijkopen mag kopen. Verhoog de limiet in Facturatie om klantworkspaces te blijven openen.",
+            "button": "Facturatie openen"
         }
     },
     "machineDisk": {

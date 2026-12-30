@@ -65,6 +65,9 @@
         "organizationBillingSuspended": "{organization} digantung",
         "organizationBillingDeletion": "{organization} dan ruang kerjanya dipadam pada {date}",
         "organizationBillingAppsPack": "Aplikasi {organization} anda sedang disediakan",
+        "organizationBillingTopUpBought": "Tambahan automatik membeli ruang kerja pelanggan untuk {organization}",
+        "organizationBillingTopUpRefused": "Tambahan automatik dijeda untuk {organization}",
+        "organizationBillingTopUpLimit": "{organization} mencapai had tambahan automatik",
         "machineDisk": "Cakera {workspace} sudah {percent} penuh",
         "runAlert": "Amaran: {sentence}",
         "workspacePaused": "Ruang kerja {brand} anda dijeda, semuanya disimpan sehingga {keptUntil}",
@@ -370,6 +373,22 @@
             "heading": "Aplikasi anda sedang disediakan, {organization}",
             "body": "{organization} kini mempunyai aplikasi sendiri di bawah jenamanya. Panduan menyenaraikan akaun yang perlu dibuka dan siapa yang perlu dijemput; kami membina, menguji dan menerbitkan aplikasi setelah bahagian anda selesai. Ikuti status setiap langkah dalam tab Aplikasi di konsol anda.",
             "button": "Buka panduan"
+        },
+        "topUpBought": {
+            "heading": "Lebih ruang untuk {organization}",
+            "body": "Tambahan automatik membeli {added, plural, other {# ruang kerja pelanggan}} untuk {organization}, yang kini mempunyai {count, plural, other {# ruang kerja pelanggan}}. {amount} dicaj pada kad anda bagi baki bulan ini.",
+            "bodyWithMonthly": "Tambahan automatik membeli {added, plural, other {# ruang kerja pelanggan}} untuk {organization}, yang kini mempunyai {count, plural, other {# ruang kerja pelanggan}}. {amount} dicaj pada kad anda bagi baki bulan ini. Mulai bulan hadapan, anda membayar {monthly} sebulan, tidak termasuk cukai.",
+            "button": "Urus pengebilan"
+        },
+        "topUpRefused": {
+            "heading": "Tambahan automatik dijeda",
+            "body": "Kad anda tidak dapat dicaj untuk ruang kerja pelanggan tambahan bagi {organization}, jadi tiada apa-apa dibeli. Semak kad anda di Pengebilan, kemudian sambung semula tambahan automatik.",
+            "button": "Buka Pengebilan"
+        },
+        "topUpLimit": {
+            "heading": "Tambahan automatik mencapai had",
+            "body": "{organization} membayar untuk {count, plural, other {# ruang kerja pelanggan}}, jumlah paling banyak yang boleh dibeli oleh tambahan automatik. Naikkan had di Pengebilan untuk terus membuka ruang kerja pelanggan.",
+            "button": "Buka Pengebilan"
         }
     },
     "machineDisk": {

@@ -65,6 +65,9 @@
         "organizationBillingSuspended": "{organization} 已被暂停",
         "organizationBillingDeletion": "{organization} 及其工作区将于 {date} 删除",
         "organizationBillingAppsPack": "您的 {organization} 应用正在路上",
+        "organizationBillingTopUpBought": "自动增购已为 {organization} 购买客户工作区",
+        "organizationBillingTopUpRefused": "{organization} 的自动增购已暂停",
+        "organizationBillingTopUpLimit": "{organization} 已达到自动增购上限",
         "machineDisk": "{workspace} 的磁盘已使用 {percent}",
         "runAlert": "提醒：{sentence}",
         "workspacePaused": "您的 {brand} 工作区已暂停，所有内容将保留至 {keptUntil}",
@@ -370,6 +373,22 @@
             "heading": "您的应用正在路上，{organization}",
             "body": "{organization} 现已拥有以自己品牌命名的应用。指南列出了要开通的账号和要邀请的人。您完成自己的部分后，我们会构建、测试并发布应用。可在控制台的“应用”标签页查看每一步的进度。",
             "button": "打开指南"
+        },
+        "topUpBought": {
+            "heading": "{organization} 有更多空间了",
+            "body": "自动增购为 {organization} 购买了 {added, plural, other {# 个客户工作区}}，现在共有 {count, plural, other {# 个客户工作区}}。您的银行卡已扣款 {amount}，用于本月剩余时间。",
+            "bodyWithMonthly": "自动增购为 {organization} 购买了 {added, plural, other {# 个客户工作区}}，现在共有 {count, plural, other {# 个客户工作区}}。您的银行卡已扣款 {amount}，用于本月剩余时间。从下个月起，您每月支付 {monthly}，不含税。",
+            "button": "管理账单"
+        },
+        "topUpRefused": {
+            "heading": "自动增购已暂停",
+            "body": "无法从您的银行卡扣款为 {organization} 增购客户工作区，因此未购买任何内容。请在“账单”中检查银行卡，然后恢复自动增购。",
+            "button": "打开账单"
+        },
+        "topUpLimit": {
+            "heading": "自动增购已达上限",
+            "body": "{organization} 正在为 {count, plural, other {# 个客户工作区}}付费，这是自动增购可购买的最大数量。请在“账单”中提高上限，以继续开通客户工作区。",
+            "button": "打开账单"
         }
     },
     "machineDisk": {

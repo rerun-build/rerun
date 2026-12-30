@@ -2,8 +2,9 @@
 
 import { tieredMonthlyCents, tieredWorkspaceCents, WHITE_LABEL_MIN_WORKSPACES, WHITE_LABEL_SELF_SERVE_MAX, type WhiteLabelStripeTier } from '@rerun/contracts'
 import { longDate } from '@rerun/i18n/format'
+import { Segmented } from '@rerun/ui/primitives'
 import { useLocale, useTranslations } from 'next-intl'
-import { useRef, useState, type FormEvent } from 'react'
+import { useRef, useState, type FormEvent, type ReactNode } from 'react'
 
 import { DialogHeaderBar } from '@/components/dialogs/DialogHeaderBar'
 import { Button } from '@/components/ui/button'
@@ -12,11 +13,13 @@ import { Field } from '@/components/ui/field'
 import { PANEL_CARD } from '@/components/ui/panel-row'
 import { Skeleton } from '@/components/ui/skeleton'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
+import type { AutoTopUp, AutoTopUpChange } from '@/ee/lib/billing/auto-top-up'
 import { useErrorText } from '@/hooks/useErrorText'
 import { LayoutGridIcon } from '@/lib/icons'
 import { landingUrl } from '@/lib/site'
 import { cn } from '@/lib/utils'
 
+import { AutoTopUpForm } from './auto-top-up/AutoTopUpForm'
 import { CountStepper } from './CountStepper'
 import { AmountLine } from './parts'
 import type { ConsoleResult } from './types'
@@ -37,18 +40,25 @@ type SeatsFormProps = {
     addOnsCents?: number
     // On the free trial: paying ends it, on the count it chose or another one.
     endsTrial?: boolean
+    // The workspaces left the auto top-up buys at: a lower count that leaves no more would be bought back.
+    topUpThreshold?: number
+    tabs?: ReactNode
     onQuote: QuoteSeats
     onChange: (seats: number) => Promise<ConsoleResult>
 }
 
-type SeatsDialogProps = SeatsFormProps & { open: boolean; onOpenChange: (open: boolean) => void }
+export type SeatsDialogTab = 'once' | 'automatic'
 
-export function SeatsDialog({ open, onOpenChange, ...form }: SeatsDialogProps) {
+type AutomaticTab = { saved: AutoTopUp; onSave: (change: AutoTopUpChange) => Promise<ConsoleResult> }
+
+type SeatsDialogProps = Omit<SeatsFormProps, 'tabs'> & { open: boolean; onOpenChange: (open: boolean) => void; automatic?: AutomaticTab; startsOn?: SeatsDialogTab }
+
+export function SeatsDialog({ open, onOpenChange, automatic, startsOn = 'once', ...form }: SeatsDialogProps) {
     const dialog = useHeldDialog(onOpenChange)
     return (
         <Dialog open={open} onOpenChange={dialog.onOpenChange}>
             <DialogContent className="sm:max-w-md">
-                {open && <SeatsForm {...form} hold={dialog.hold} onClose={dialog.close} />}
+                {open && (automatic ? <SeatsTabs {...form} automatic={automatic} startsOn={startsOn} hold={dialog.hold} onClose={dialog.close} /> : <SeatsForm {...form} hold={dialog.hold} onClose={dialog.close} />)}
             </DialogContent>
         </Dialog>
     )
@@ -56,15 +66,35 @@ export function SeatsDialog({ open, onOpenChange, ...form }: SeatsDialogProps) {
 
 type FrameProps = { hold: Hold; onClose: () => void }
 
+function SeatsTabs({ automatic, startsOn, hold, onClose, ...form }: SeatsFormProps & FrameProps & { automatic: AutomaticTab; startsOn: SeatsDialogTab }) {
+    const t = useTranslations('organization.autoTopUp')
+    const [tab, setTab] = useState(startsOn)
+    const tabs = (
+        <Segmented
+            label={t('title')}
+            value={tab}
+            onChange={setTab}
+            options={[
+                { value: 'once', label: t('once') },
+                { value: 'automatic', label: t('automatic') },
+            ]}
+        />
+    )
+    if (tab === 'once') return <SeatsForm {...form} tabs={tabs} hold={hold} onClose={onClose} />
+    return <AutoTopUpForm {...automatic} seats={form.seats} activeWorkspaces={form.floor} tiers={form.tiers} addOnsCents={form.addOnsCents ?? 0} tabs={tabs} onQuote={form.onQuote} hold={hold} onClose={onClose} />
+}
+
 // How many client workspaces the organization pays for. A raise is charged today, prorated; a cut
 // starts at the end of the month paid. Everyone pays the price the total reaches. On the free trial, paying
 // ends it: the first invoice is charged today.
-function SeatsForm({ seats, floor, initial, tiers, addOnsCents = 0, endsTrial = false, onQuote, onChange, hold, onClose }: SeatsFormProps & FrameProps) {
+function SeatsForm({ seats, floor, initial, tiers, addOnsCents = 0, endsTrial = false, topUpThreshold, tabs, onQuote, onChange, hold, onClose }: SeatsFormProps & FrameProps) {
     const t = useTranslations('organization.seats')
     const tCommon = useTranslations('common')
     const locale = useLocale()
     const errorText = useErrorText()
-    const min = Math.max(WHITE_LABEL_MIN_WORKSPACES, floor)
+    const topUpFloor = topUpThreshold === undefined ? 0 : Math.min(seats, floor + topUpThreshold + 1)
+    const min = Math.max(WHITE_LABEL_MIN_WORKSPACES, floor, topUpFloor)
+    const floorHint = (target: number) => (target > min ? undefined : topUpFloor === min ? t('topUpFloor', { count: min }) : floor > WHITE_LABEL_MIN_WORKSPACES ? t('floor', { count: floor }) : undefined)
     const [target, setTarget] = useState(Math.min(WHITE_LABEL_SELF_SERVE_MAX, Math.max(min, initial ?? seats)))
     const [sending, setSending] = useState(false)
     const sendingNow = useRef(false)
@@ -92,7 +122,8 @@ function SeatsForm({ seats, floor, initial, tiers, addOnsCents = 0, endsTrial = 
         <form onSubmit={submit} className="contents">
             <DialogHeaderBar icon={LayoutGridIcon} title={t(endsTrial ? 'trial.title' : 'title')} description={t(endsTrial ? 'trial.description' : 'description')} />
             <div className="space-y-4">
-                <Field label={t('count')} htmlFor="seats-count" error={error ?? undefined} helperText={floor > WHITE_LABEL_MIN_WORKSPACES && target <= min ? t('floor', { count: floor }) : undefined}>
+                {tabs}
+                <Field label={t('count')} htmlFor="seats-count" error={error ?? undefined} helperText={floorHint(target)}>
                     <CountStepper id="seats-count" value={target} min={min} max={WHITE_LABEL_SELF_SERVE_MAX} labels={{ fewer: t('fewer'), more: t('more') }} onChange={next => (setTarget(next), setError(null))} />
                 </Field>
                 {(tiers || !unchanged) && (

@@ -65,6 +65,9 @@
         "organizationBillingSuspended": "{organization} est suspendue",
         "organizationBillingDeletion": "{organization} et ses workspaces seront supprimés le {date}",
         "organizationBillingAppsPack": "Vos apps {organization} arrivent",
+        "organizationBillingTopUpBought": "L’achat automatique a ajouté des workspaces clients à {organization}",
+        "organizationBillingTopUpRefused": "L’achat automatique est en pause pour {organization}",
+        "organizationBillingTopUpLimit": "{organization} a atteint la limite d’achat automatique",
         "machineDisk": "Le disque de {workspace} est plein à {percent}",
         "runAlert": "Alerte : {sentence}",
         "workspacePaused": "Votre workspace {brand} est en pause, tout est conservé jusqu'au {keptUntil}",
@@ -370,6 +373,22 @@
             "heading": "Vos apps arrivent, {organization}",
             "body": "{organization} a maintenant ses propres apps à sa marque. Le guide liste les comptes à ouvrir et les personnes à inviter ; nous créons, testons et publions les apps une fois votre part terminée. Suivez l'avancement de chaque étape dans l'onglet Apps de votre console.",
             "button": "Ouvrir le guide"
+        },
+        "topUpBought": {
+            "heading": "Plus de place pour {organization}",
+            "body": "L’achat automatique a ajouté {added, plural, one {# workspace client} other {# workspaces clients}} à {organization}, qui a maintenant {count, plural, one {# workspace client} other {# workspaces clients}}. {amount} ont été débités de votre carte pour le reste du mois.",
+            "bodyWithMonthly": "L’achat automatique a ajouté {added, plural, one {# workspace client} other {# workspaces clients}} à {organization}, qui a maintenant {count, plural, one {# workspace client} other {# workspaces clients}}. {amount} ont été débités de votre carte pour le reste du mois. Dès le mois suivant, vous payez {monthly} par mois, hors taxes.",
+            "button": "Gérer la facturation"
+        },
+        "topUpRefused": {
+            "heading": "L’achat automatique est en pause",
+            "body": "Votre carte n’a pas pu être débitée pour d’autres workspaces clients de {organization}, rien n’a donc été acheté. Vérifiez votre carte dans Facturation, puis reprenez l’achat automatique.",
+            "button": "Ouvrir Facturation"
+        },
+        "topUpLimit": {
+            "heading": "L’achat automatique a atteint sa limite",
+            "body": "{organization} paie {count, plural, one {# workspace client} other {# workspaces clients}}, le maximum que l’achat automatique peut atteindre. Relevez la limite dans Facturation pour continuer à ouvrir des workspaces clients.",
+            "button": "Ouvrir Facturation"
         }
     },
     "machineDisk": {

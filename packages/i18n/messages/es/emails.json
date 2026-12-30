@@ -65,6 +65,9 @@
         "organizationBillingSuspended": "{organization} está suspendida",
         "organizationBillingDeletion": "{organization} y sus workspaces se eliminan el {date}",
         "organizationBillingAppsPack": "Tus apps de {organization} están en camino",
+        "organizationBillingTopUpBought": "La compra automática añadió workspaces de clientes a {organization}",
+        "organizationBillingTopUpRefused": "La compra automática está en pausa para {organization}",
+        "organizationBillingTopUpLimit": "{organization} llegó al límite de compra automática",
         "machineDisk": "El disco de {workspace} está lleno al {percent}",
         "runAlert": "Alerta: {sentence}",
         "workspacePaused": "Tu workspace de {brand} está en pausa, todo se conserva hasta el {keptUntil}",
@@ -370,6 +373,22 @@
             "heading": "Tus apps están en camino, {organization}",
             "body": "{organization} ya tiene sus propias apps con su marca. La guía enumera las cuentas que debes abrir y a quién invitar; nosotros creamos, probamos y publicamos las apps cuando termines tu parte. Sigue el estado de cada paso en la pestaña Apps de tu consola.",
             "button": "Abrir la guía"
+        },
+        "topUpBought": {
+            "heading": "Más espacio para {organization}",
+            "body": "La compra automática añadió {added, plural, one {# workspace de cliente} other {# workspaces de clientes}} a {organization}, que ahora tiene {count, plural, one {# workspace de cliente} other {# workspaces de clientes}}. Se cobraron {amount} en tu tarjeta por el resto del mes.",
+            "bodyWithMonthly": "La compra automática añadió {added, plural, one {# workspace de cliente} other {# workspaces de clientes}} a {organization}, que ahora tiene {count, plural, one {# workspace de cliente} other {# workspaces de clientes}}. Se cobraron {amount} en tu tarjeta por el resto del mes. Desde el mes siguiente, pagas {monthly} al mes, sin impuestos.",
+            "button": "Gestionar facturación"
+        },
+        "topUpRefused": {
+            "heading": "Compra automática en pausa",
+            "body": "No se pudo cobrar en tu tarjeta más workspaces de clientes de {organization}, así que no se compró nada. Revisa tu tarjeta en Facturación y reanuda la compra automática.",
+            "button": "Abrir Facturación"
+        },
+        "topUpLimit": {
+            "heading": "La compra automática llegó a su límite",
+            "body": "{organization} paga {count, plural, one {# workspace de cliente} other {# workspaces de clientes}}, el máximo que puede comprar la compra automática. Sube el límite en Facturación para seguir abriendo workspaces de clientes.",
+            "button": "Abrir Facturación"
         }
     },
     "machineDisk": {

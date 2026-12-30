@@ -158,6 +158,12 @@ describe('creating a workspace', () => {
         expect(world.writes('workspaces')).toEqual([])
     })
 
+    it('checks the request before looking for room, which may buy some', async () => {
+        world.rows('organizations')[0].max_workspaces = 1
+        mocks.regions.mockResolvedValue([REGION('ca', false)])
+        await expect(createOrganizationWorkspace(ctx(), form({ region: 'ca' }))).rejects.toMatchObject({ code: 'regionUnavailable' })
+    })
+
     it('keeps the logo of the form', async () => {
         mocks.readLogo.mockResolvedValue({ ok: true, iconUrl: 'https://cdn.test/globex.webp' })
         const { workspaceId } = await createOrganizationWorkspace(ctx(), form())

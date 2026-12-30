@@ -65,6 +65,9 @@
         "organizationBillingSuspended": "{organization} askıya alındı",
         "organizationBillingDeletion": "{organization} ve çalışma alanları {date} tarihinde silinecek",
         "organizationBillingAppsPack": "{organization} uygulamalarınız yolda",
+        "organizationBillingTopUpBought": "Otomatik ekleme {organization} için müşteri çalışma alanı aldı",
+        "organizationBillingTopUpRefused": "{organization} için otomatik ekleme duraklatıldı",
+        "organizationBillingTopUpLimit": "{organization} otomatik ekleme sınırına ulaştı",
         "machineDisk": "{workspace} çalışma alanının diski {percent} oranında dolu",
         "runAlert": "Uyarı: {sentence}",
         "workspacePaused": "{brand} çalışma alanınız duraklatıldı, her şey {keptUntil} tarihine kadar saklanır",
@@ -370,6 +373,22 @@
             "heading": "Uygulamalarınız yolda, {organization}",
             "body": "{organization} artık markası altında kendi uygulamalarına sahip. Kılavuz, açılacak hesapları ve davet edilecek kişileri listeler. Sizin payınıza düşenler bitince uygulamaları biz derler, test eder ve yayınlarız. Her adımın durumunu konsolunuzun Uygulamalar sekmesinden izleyin.",
             "button": "Kılavuzu aç"
+        },
+        "topUpBought": {
+            "heading": "{organization} için daha fazla yer",
+            "body": "Otomatik ekleme, {organization} için {added, plural, one {# müşteri çalışma alanı} other {# müşteri çalışma alanı}} satın aldı; toplam artık {count, plural, one {# müşteri çalışma alanı} other {# müşteri çalışma alanı}}. Ayın geri kalanı için kartınızdan {amount} tahsil edildi.",
+            "bodyWithMonthly": "Otomatik ekleme, {organization} için {added, plural, one {# müşteri çalışma alanı} other {# müşteri çalışma alanı}} satın aldı; toplam artık {count, plural, one {# müşteri çalışma alanı} other {# müşteri çalışma alanı}}. Ayın geri kalanı için kartınızdan {amount} tahsil edildi. Gelecek aydan itibaren vergiler hariç aylık {monthly} ödersiniz.",
+            "button": "Faturalandırmayı yönet"
+        },
+        "topUpRefused": {
+            "heading": "Otomatik ekleme duraklatıldı",
+            "body": "{organization} için yeni müşteri çalışma alanları kartınızdan tahsil edilemedi, bu yüzden hiçbir şey satın alınmadı. Faturalandırma bölümünde kartınızı kontrol edin, ardından otomatik eklemeyi sürdürün.",
+            "button": "Faturalandırmayı aç"
+        },
+        "topUpLimit": {
+            "heading": "Otomatik ekleme sınırına ulaştı",
+            "body": "{organization} {count, plural, one {# müşteri çalışma alanı} other {# müşteri çalışma alanı}} için ödeme yapıyor; otomatik ekleme en fazla bu kadar alabilir. Müşteri çalışma alanı açmaya devam etmek için Faturalandırma bölümünde sınırı yükseltin.",
+            "button": "Faturalandırmayı aç"
         }
     },
     "machineDisk": {
