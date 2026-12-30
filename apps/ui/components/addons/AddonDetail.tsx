@@ -6,12 +6,14 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { isAppSlug } from '@/lib/apps/types'
 import { cn } from '@/lib/utils'
+import { isLentAddon } from '@rerun/contracts'
 import { useAddonActions } from './addon-actions'
 import { ADDON_EVENTS, COWORKER_IS_ACCOUNT, rowKey, type AddonBlockProps, type AddonChange, type AddonMember, type AddonView } from './addon'
 import { CostBlock, CoworkersBlock } from './AddonBlocks'
 import { ConnectionBlock, ConnectionOfOne, useLockReason } from './AddonConnection'
 import { AddonIcon } from './AddonIcon'
 import { CoworkerAddonRules, RulesBlock } from './AddonRules'
+import { CoworkerAccounts } from './CoworkerAccounts'
 import { useAddonText } from './useAddonText'
 import { WakeMatrix, WakeOfOne } from './WakeBlocks'
 
@@ -103,10 +105,18 @@ export function CoworkerAddonDetail({ addon, coworker, onChange }: AddonBlockPro
     // The workspace's own switches and the shared numbers stay on the page of the add-on.
     const own: AddonView = { ...addon, everyCoworker: false, coworkers: held, rules: { receivesMail: addon.rules.receivesMail } }
     const change: AddonChange = next => onChange({ ...addon, coworkers: addon.coworkers.map(row => next.coworkers.find(item => rowKey(item) === rowKey(row)) ?? row) })
+    const connection = { addon, coworker: addon.team.find(ownRow) ?? held[0] ?? coworker, onChange }
+    const accountsWake = isLentAddon(addon.slug) && ADDON_EVENTS[addon.slug].length > 0
     return (
         <div className={FRAME}>
-            <ConnectionOfOne addon={addon} coworker={addon.team.find(ownRow) ?? held[0] ?? coworker} onChange={onChange} />
-            <WakeOfOne addon={own} onChange={change} />
+            {accountsWake ? (
+                <CoworkerAccounts {...connection} />
+            ) : (
+                <>
+                    <ConnectionOfOne {...connection} />
+                    <WakeOfOne addon={own} onChange={change} />
+                </>
+            )}
             <CoworkerAddonRules addon={own} onChange={change} />
             <CostBlock addon={addon} />
         </div>

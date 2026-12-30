@@ -65,6 +65,7 @@
     "wake": {
         "title": "Si sveglia con",
         "label": "{event} sveglia {name}",
+        "ofAccount": "{account}, si sveglia con",
         "mailOff": "La ricezione email è disattivata",
         "unreached": "Il suo indirizzo email è disattivato",
         "events": {

@@ -65,6 +65,7 @@
     "wake": {
         "title": "É acionado por",
         "label": "{event} aciona {name}",
+        "ofAccount": "{account}, é acionado por",
         "mailOff": "Recebimento desativado",
         "unreached": "O endereço de e-mail está desativado",
         "events": {

@@ -65,6 +65,7 @@
     "wake": {
         "title": "Wordt wakker bij",
         "label": "{event} maakt {name} wakker",
+        "ofAccount": "{account}, wordt wakker bij",
         "mailOff": "E-mails ontvangen staat uit",
         "unreached": "Zijn e-mailadres staat uit",
         "events": {

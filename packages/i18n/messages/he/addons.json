@@ -65,6 +65,7 @@
     "wake": {
         "title": "מה מעיר אותו",
         "label": "{event}: להעיר את {name}",
+        "ofAccount": "{account}: מה מעיר אותו",
         "mailOff": "קבלת אימיילים כבויה",
         "unreached": "כתובת האימייל שלו כבויה",
         "events": {

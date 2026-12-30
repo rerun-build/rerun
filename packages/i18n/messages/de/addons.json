@@ -65,6 +65,7 @@
     "wake": {
         "title": "Wacht auf bei",
         "label": "{event} weckt {name}",
+        "ofAccount": "{account}, wacht auf bei",
         "mailOff": "E-Mail-Empfang ist aus",
         "unreached": "Die E-Mail-Adresse ist aus",
         "events": {

@@ -65,6 +65,7 @@
     "wake": {
         "title": "يستيقظ عند",
         "label": "{event} يوقظ {name}",
+        "ofAccount": "{account}، يستيقظ عند",
         "mailOff": "استقبال الرسائل متوقف",
         "unreached": "عنوان بريده متوقف",
         "events": {

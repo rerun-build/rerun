@@ -2,6 +2,7 @@
     "_context": {
         "summary.both": "One line under an add-on's name: what it runs on, then who uses it. Example: 1 account · 3 coworkers.",
         "wake.title": "Title of the block that lists the events (a message, a mention) that wake a coworker up and start its work.",
+        "wake.ofAccount": "Read by a screen reader only: names the group of events (wake.title) of one account. {account} is a person's name or a phone number.",
         "cost.monthly.account": "Price of an add-on, very short. {price} is like $9.",
         "machineOff": "Shown in place of an add-on's settings when the workspace's machine (the server its AI coworkers run on) did not answer.",
         "wake.mailOff": "Why the checkbox that lets an email wake a coworker is greyed: the switch 'Receive emails' is off for the whole workspace.",
@@ -79,6 +80,7 @@
     "wake": {
         "title": "Wakes up on",
         "label": "{event} wakes up {name}",
+        "ofAccount": "{account}, Wakes up on",
         "mailOff": "Receive emails is off",
         "unreached": "Its email address is off",
         "events": {

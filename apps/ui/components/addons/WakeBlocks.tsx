@@ -94,15 +94,15 @@ export function WakeMatrix({ addon, onChange }: AddonBlockProps) {
     )
 }
 
-// The same events, for the one coworker whose settings are open: a list per account it acts with.
+// The same events, for the one coworker whose settings are open. The accounts lent to it carry their own,
+// in `CoworkerAccounts`.
 export function WakeOfOne({ addon, onChange }: AddonBlockProps) {
     const { t } = useAddonText()
-    const accountOf = useAccountOfRow(addon)
     const lockOf = useWakeLock()
     const events = ADDON_EVENTS[addon.slug]
     if (events.length === 0) return null
     return addon.coworkers.map(coworker => (
-        <PanelSection key={rowKey(coworker)} label={t('wake.title')} description={accountOf(coworker.accountId) ?? (coworker.unreached ? t('wake.unreached') : undefined)}>
+        <PanelSection key={rowKey(coworker)} label={t('wake.title')} description={coworker.unreached ? t('wake.unreached') : undefined}>
             <PanelList>
                 {events.map(event => (
                     <PanelToggle key={event.key} icon={event.icon} title={t(`wake.events.${event.key}`)} checked={coworker.events.includes(event.key)} onCheckedChange={on => onChange(withEvent(addon, coworker, event.key, on))} disabledReason={lockOf(addon, coworker)} />

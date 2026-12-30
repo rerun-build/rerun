@@ -65,6 +65,7 @@
     "wake": {
         "title": "Просыпается на",
         "label": "{name} просыпается: {event}",
+        "ofAccount": "{account}, просыпается на",
         "mailOff": "Получение писем выключено",
         "unreached": "Адрес почты выключен",
         "events": {

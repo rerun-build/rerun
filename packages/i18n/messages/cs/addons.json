@@ -65,6 +65,7 @@
     "wake": {
         "title": "Probudí se při",
         "label": "{event}: probudí se {name}",
+        "ofAccount": "{account}, probudí se při",
         "mailOff": "Přijímání e-mailů je vypnuté",
         "unreached": "Jeho e-mailová adresa je vypnutá",
         "events": {

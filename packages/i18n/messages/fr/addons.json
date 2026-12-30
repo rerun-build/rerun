@@ -65,6 +65,7 @@
     "wake": {
         "title": "Réveillé par",
         "label": "{event} réveille {name}",
+        "ofAccount": "{account}, réveillé par",
         "mailOff": "Réception des e-mails coupée",
         "unreached": "Son adresse e-mail est désactivée",
         "events": {

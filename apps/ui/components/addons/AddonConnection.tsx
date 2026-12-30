@@ -37,7 +37,7 @@ function AccountStatus({ status }: { status: AddonAccountStatus }) {
     )
 }
 
-function ReconnectButton({ addon, account }: { addon: AddonView; account: AddonAccount }) {
+export function ReconnectButton({ addon, account }: { addon: AddonView; account: AddonAccount }) {
     const { t } = useAddonText()
     const { reconnect } = useAddonActions()
     const locked = addon.locked?.connection || account.locked
@@ -82,7 +82,7 @@ function AccountRow({ addon, account }: { addon: AddonView; account: AddonAccoun
     )
 }
 
-function AddAccount({ addon }: { addon: AddonView }) {
+export function AddAccount({ addon }: { addon: AddonView }) {
     const { t } = useAddonText()
     const { connect } = useAddonActions()
     const locked = addon.locked?.connection

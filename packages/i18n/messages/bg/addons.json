@@ -65,6 +65,7 @@
     "wake": {
         "title": "Събужда се при",
         "label": "{event} събужда {name}",
+        "ofAccount": "{account}, събужда се при",
         "mailOff": "Имейлите са изключени",
         "unreached": "Имейл адресът е изключен",
         "events": {

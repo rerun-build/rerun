@@ -65,6 +65,7 @@
     "wake": {
         "title": "Se trezește la",
         "label": "{event} trezește {name}",
+        "ofAccount": "{account}, se trezește la",
         "mailOff": "Primirea e oprită",
         "unreached": "Adresa de e-mail este dezactivată",
         "events": {

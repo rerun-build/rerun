@@ -65,6 +65,7 @@
     "wake": {
         "title": "Se despierta con",
         "label": "{event} despierta a {name}",
+        "ofAccount": "{account}, se despierta con",
         "mailOff": "Recepción desactivada",
         "unreached": "Su dirección está desactivada",
         "events": {

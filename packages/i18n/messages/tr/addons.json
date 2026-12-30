@@ -65,6 +65,7 @@
     "wake": {
         "title": "Şunlarla uyanır",
         "label": "{event} olunca {name} uyanır",
+        "ofAccount": "{account}, şunlarla uyanır",
         "mailOff": "E-posta alma kapalı",
         "unreached": "E-posta adresi kapalı",
         "events": {

@@ -65,6 +65,7 @@
     "wake": {
         "title": "Bangun apabila",
         "label": "{event} membangunkan {name}",
+        "ofAccount": "{account}, bangun apabila",
         "mailOff": "Terima e-mel dimatikan",
         "unreached": "Alamat e-melnya dimatikan",
         "events": {

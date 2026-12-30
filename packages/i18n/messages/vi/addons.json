@@ -65,6 +65,7 @@
     "wake": {
         "title": "Thức dậy khi có",
         "label": "{event} đánh thức {name}",
+        "ofAccount": "{account}, thức dậy khi có",
         "mailOff": "Nhận email đang tắt",
         "unreached": "Địa chỉ email đang tắt",
         "events": {

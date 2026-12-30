@@ -65,6 +65,7 @@
     "wake": {
         "title": "Budzi się przy",
         "label": "{event} budzi: {name}",
+        "ofAccount": "{account}, budzi się przy",
         "mailOff": "Odbieranie e-maili wyłączone",
         "unreached": "Adres e-mail wyłączony",
         "events": {

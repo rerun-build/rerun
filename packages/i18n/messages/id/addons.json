@@ -65,6 +65,7 @@
     "wake": {
         "title": "Aktif saat",
         "label": "{event} mengaktifkan {name}",
+        "ofAccount": "{account}, aktif saat",
         "mailOff": "Terima email nonaktif",
         "unreached": "Alamat emailnya nonaktif",
         "events": {

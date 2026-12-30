@@ -65,6 +65,7 @@
     "wake": {
         "title": "起動条件",
         "label": "{event}で{name}を起動",
+        "ofAccount": "{account}の起動条件",
         "mailOff": "メール受信はオフ",
         "unreached": "メールアドレスがオフ",
         "events": {

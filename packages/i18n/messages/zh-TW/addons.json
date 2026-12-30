@@ -65,6 +65,7 @@
     "wake": {
         "title": "喚醒條件",
         "label": "{event}時喚醒 {name}",
+        "ofAccount": "{account} 的喚醒條件",
         "mailOff": "接收郵件已關閉",
         "unreached": "其信箱地址已關閉",
         "events": {

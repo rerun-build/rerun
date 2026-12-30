@@ -65,6 +65,7 @@
     "wake": {
         "title": "Буди се на",
         "label": "{event}: буди се {name}",
+        "ofAccount": "{account}, буди се на",
         "mailOff": "Пријем имејлова је искључен",
         "unreached": "Имејл адреса је искључена",
         "events": {
