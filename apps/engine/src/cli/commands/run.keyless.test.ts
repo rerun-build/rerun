@@ -85,3 +85,39 @@ describe('rerun run without a key', () => {
         expect(existsSync(resolve(outcome.dataDir, 'engine.key'))).toBe(true)
     }, 50_000)
 })
+
+// Throws once the engine survives an uncaught error, then says it is still there.
+const THROWS_ONCE_ARMED = `
+const timer = setInterval(() => {
+    if (!process.listenerCount('uncaughtException')) return
+    clearInterval(timer)
+    setTimeout(() => console.log('outlived the error'), 200)
+    throw new Error('thrown by the test')
+}, 50)
+timer.unref()`
+
+describe('an error nobody catches', () => {
+    it('ends a start whose port is taken, so systemd sees it fail', async () => {
+        const holder = createServer()
+        await new Promise<void>(done => holder.listen(0, '127.0.0.1', done))
+        const { port } = holder.address() as { port: number }
+        try {
+            const outcome = await startEngine({ RERUN_HOST: '127.0.0.1', RERUN_PORT: String(port) }, { graceMs: 40_000 })
+            expect(outcome.stillRunning).toBe(false)
+            expect(outcome.code).not.toBe(0)
+            expect(outcome.output).toContain('EADDRINUSE')
+            expect(outcome.output).not.toContain(LISTENING)
+        } finally {
+            holder.close()
+        }
+    }, 50_000)
+
+    it('is logged once the engine listens, and the engine goes on', async () => {
+        const NODE_OPTIONS = `--import=data:text/javascript,${encodeURIComponent(THROWS_ONCE_ARMED)}`
+        const outcome = await startEngine({ RERUN_HOST: '127.0.0.1', NODE_OPTIONS }, { graceMs: 40_000, until: 'outlived the error' })
+        expect(outcome.output).toContain('outlived the error')
+        expect(outcome.output).toContain('thrown by the test')
+        expect(outcome.output.indexOf(LISTENING)).toBeGreaterThan(-1)
+        expect(outcome.output.indexOf(LISTENING)).toBeLessThan(outcome.output.indexOf('thrown by the test'))
+    }, 50_000)
+})

@@ -28,6 +28,7 @@ import { refreshOpencodeCatalog } from '../../connections/opencode-catalog.js'
 import { refreshStaleGrokModels } from '../../connections/grok-models.js'
 import { env, remoteComputersEnabled } from '../../config/env.js'
 import { logger } from '../../lib/logger.js'
+import { surviveUncaughtErrors } from '../../lib/process-safety.js'
 import { closeAllMcp } from '../../tools/mcp-pool.js'
 import { clearAbandonedAgySignIns, closeAgySignIns } from '../../connections/agy-sign-in.js'
 import { clearAbandonedKimiSignIns, closeKimiSignIns } from '../../connections/kimi-sign-in.js'
@@ -157,6 +158,7 @@ export async function runCommand(): Promise<void> {
     // instead of a new TCP handshake per call. The hub reads the `Keep-Alive: timeout` this sends.
     const serverOptions = { requestTimeout: 30 * 60 * 1000, headersTimeout: 66_000, keepAliveTimeout: 65_000 }
     const server = serve({ fetch: createServer().fetch, port: RERUN_PORT, hostname: RERUN_HOST, serverOptions }, info => {
+        surviveUncaughtErrors()
         logger.info({ port: info.port, host: RERUN_HOST, authenticated: Boolean(RERUN_API_KEY) }, 'rerun-engine listening')
         void pairWithHub()
     })
