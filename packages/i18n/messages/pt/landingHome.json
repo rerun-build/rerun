@@ -686,16 +686,19 @@
     },
     "everywhere": {
         "title": "Um turno da noite que trabalha enquanto você dorme.",
-        "line": {
-            "lead": "Cada workspace tem seu próprio computador na nuvem.",
-            "rest": "Nenhum servidor para gerenciar, nenhum Mac ligado."
+        "line": "Roda na nuvem. Acompanhe em qualquer tela.",
+        "receivable": "Contas a receber",
+        "notes": {
+            "assistant": "Seu dia está pronto. Primeira reunião às 10h, notas anexas.",
+            "sales": "12 e-mails escritos. Posso enviar?",
+            "receivable": "6 faturas cobradas, US$ 4.210 a caminho.",
+            "support": "31 tickets respondidos. 2 reembolsos esperam seu sim."
         },
+        "get": "Obter",
+        "getOn": "Obter o Rerun no {platform}",
+        "open": "Abrir",
         "web": "Web",
-        "openSource": {
-            "title": "Open source, do seu jeito.",
-            "lead": "O código é público sob a AGPL‑3.0.",
-            "rest": "Leia, ou rode o Rerun no seu próprio servidor."
-        }
+        "license": "Open source, AGPL‑3.0"
     },
     "tools": {
         "title": "<keep>Seus <chip>Coworkers</chip></keep> fazem o trabalho nas suas ferramentas.",

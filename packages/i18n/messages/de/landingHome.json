@@ -686,16 +686,19 @@
     },
     "everywhere": {
         "title": "Eine Nachtschicht, die arbeitet, während du schläfst.",
-        "line": {
-            "lead": "Jeder Workspace hat seinen eigenen Cloud-Computer.",
-            "rest": "Kein Server zu verwalten, kein Mac, der laufen muss."
+        "line": "Läuft in der Cloud. Mach auf jedem Bildschirm weiter.",
+        "receivable": "Forderungen",
+        "notes": {
+            "assistant": "Dein Tag steht. Erster Call um 10 Uhr, Notizen anbei.",
+            "sales": "12 E-Mails entworfen. Darf ich sie senden?",
+            "receivable": "6 Rechnungen angemahnt, 4.210 $ unterwegs.",
+            "support": "31 Tickets beantwortet. 2 Erstattungen warten auf dein Ja."
         },
+        "get": "Laden",
+        "getOn": "Rerun für {platform} laden",
+        "open": "Öffnen",
         "web": "Web",
-        "openSource": {
-            "title": "Open Source, ganz nach deinen Regeln.",
-            "lead": "Der Code ist öffentlich unter AGPL‑3.0.",
-            "rest": "Lies ihn, oder betreibe Rerun auf deinem Server."
-        }
+        "license": "Open Source, AGPL‑3.0"
     },
     "tools": {
         "title": "<keep>Deine <chip>Coworker</chip></keep> erledigen die Arbeit in deinen Tools.",

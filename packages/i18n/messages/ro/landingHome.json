@@ -686,16 +686,19 @@
     },
     "everywhere": {
         "title": "O tură de noapte care lucrează cât dormiți.",
-        "line": {
-            "lead": "Fiecare spațiu de lucru are propriul computer în cloud.",
-            "rest": "Niciun server de gestionat, niciun Mac lăsat pornit."
+        "line": "Rulează în cloud. Continuați de pe orice ecran.",
+        "receivable": "Încasări",
+        "notes": {
+            "assistant": "Ziua e pregătită. Primul apel la 10, notițe atașate.",
+            "sales": "12 e-mailuri redactate. Le trimit?",
+            "receivable": "6 facturi urmărite, 4.210 $ pe drum.",
+            "support": "31 de tichete rezolvate. 2 rambursări așteaptă acordul."
         },
+        "get": "Obțineți",
+        "getOn": "Obțineți Rerun pentru {platform}",
+        "open": "Deschideți",
         "web": "Web",
-        "openSource": {
-            "title": "Open source, în condițiile dumneavoastră.",
-            "lead": "Codul este public, sub licența AGPL‑3.0.",
-            "rest": "Citiți-l sau rulați Rerun pe propriul server."
-        }
+        "license": "Open source, AGPL‑3.0"
     },
     "tools": {
         "title": "<keep><chip>Coworkerii</chip> dvs.</keep> lucrează în instrumentele pe care le folosiți.",

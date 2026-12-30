@@ -686,16 +686,19 @@
     },
     "everywhere": {
         "title": "Siz uyurken çalışan bir gece vardiyası.",
-        "line": {
-            "lead": "Her çalışma alanının kendi bulut bilgisayarı var.",
-            "rest": "Yönetilecek sunucu yok, açık bırakılan Mac yok."
+        "line": "Bulutta çalışır. Dilediğiniz ekrandan devam edin.",
+        "receivable": "Alacak takibi",
+        "notes": {
+            "assistant": "Gününüz hazır. İlk görüşme 10.00'da, notlar ekte.",
+            "sales": "12 e-posta taslağı hazır. Göndereyim mi?",
+            "receivable": "6 fatura takip edildi, 4.210 $ yolda.",
+            "support": "31 talep yanıtlandı. 2 iade onayınızı bekliyor."
         },
+        "get": "Al",
+        "getOn": "Rerun'ı edinin: {platform}",
+        "open": "Aç",
         "web": "Web",
-        "openSource": {
-            "title": "Açık kaynak, sizin koşullarınızla.",
-            "lead": "Kod, AGPL‑3.0 lisansıyla herkese açık.",
-            "rest": "Okuyun ya da Rerun'ı kendi sunucunuzda çalıştırın."
-        }
+        "license": "Açık kaynak, AGPL‑3.0"
     },
     "tools": {
         "title": "<keep><chip>Coworker</chip>'larınız</keep> işi araçlarınızda yapar.",

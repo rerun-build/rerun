@@ -686,16 +686,19 @@
     },
     "everywhere": {
         "title": "Một ca đêm làm việc trong lúc bạn ngủ.",
-        "line": {
-            "lead": "Mỗi workspace có máy tính đám mây riêng.",
-            "rest": "Không máy chủ phải quản lý, không Mac phải để bật."
+        "line": "Chạy trên đám mây. Theo dõi trên mọi màn hình.",
+        "receivable": "Thu hồi công nợ",
+        "notes": {
+            "assistant": "Lịch hôm nay đã sẵn sàng. Cuộc gọi đầu lúc 10 giờ, kèm ghi chú.",
+            "sales": "Đã soạn 12 email. Tôi gửi nhé?",
+            "receivable": "Đã nhắc 6 hóa đơn, 4.210 $ sắp về.",
+            "support": "Đã trả lời 31 yêu cầu. 2 khoản hoàn tiền chờ bạn duyệt."
         },
+        "get": "Nhận",
+        "getOn": "Tải Rerun cho {platform}",
+        "open": "Mở",
         "web": "Web",
-        "openSource": {
-            "title": "Mã nguồn mở, theo cách của bạn.",
-            "lead": "Mã nguồn công khai theo giấy phép AGPL‑3.0.",
-            "rest": "Đọc mã, hoặc chạy Rerun trên máy chủ của bạn."
-        }
+        "license": "Mã nguồn mở, AGPL‑3.0"
     },
     "tools": {
         "title": "<keep><chip>Coworker</chip> của bạn</keep> làm việc ngay trong công cụ của bạn.",

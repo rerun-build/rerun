@@ -686,16 +686,19 @@
     },
     "everywhere": {
         "title": "您睡觉时，夜班照常工作。",
-        "line": {
-            "lead": "每个工作区都有自己的云端电脑。",
-            "rest": "无需管理服务器，无需让 Mac 开着。"
+        "line": "在云端运行，任何屏幕都能接着看。",
+        "receivable": "应收账款专员",
+        "notes": {
+            "assistant": "您的一天已安排好。10 点首个会议，附笔记。",
+            "sales": "12 封邮件已写好，可以发送吗？",
+            "receivable": "已催 6 张发票，$4,210 即将到账。",
+            "support": "已回复 31 个工单，2 笔退款待您同意。"
         },
+        "get": "获取",
+        "getOn": "获取 {platform} 版 Rerun",
+        "open": "打开",
         "web": "网页版",
-        "openSource": {
-            "title": "开源，由您做主。",
-            "lead": "代码以 AGPL‑3.0 公开。",
-            "rest": "可阅读，或在自有服务器运行 Rerun。"
-        }
+        "license": "开源，AGPL‑3.0"
     },
     "tools": {
         "title": "<keep>您的<chip>同事</chip></keep>在您的工具里完成工作。",

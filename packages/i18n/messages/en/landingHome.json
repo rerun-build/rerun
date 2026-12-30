@@ -22,6 +22,13 @@
         "abilities.card": "Labels of a Coworker's card in a picture of the app. Use the words the app uses. Keep them short.",
         "abilities.hubspot": "HubSpot's contacts page in a picture. Use the labels HubSpot shows in this language.",
         "abilities.hubspot.lead": "A stage of a contact in a CRM: a prospect. Very short.",
+        "everywhere.line": "Under the section title. \"It\" is the work of the Coworkers: it goes on in the cloud, and the visitor follows it from any device.",
+        "everywhere.receivable": "Job title of a demo Coworker that chases unpaid invoices: 20 characters at most.",
+        "everywhere.notes": "Messages four Coworkers left on a phone's lock screen during the night, in the first person. Two short lines on the phone: 55 characters at most. $4,210 is a demo amount in US dollars.",
+        "everywhere.notes.assistant": "\"at 10\" is ten in the morning: write the time the way this language does.",
+        "everywhere.get": "Button that opens an app store, the way the App Store labels its own button in this language. Very short.",
+        "everywhere.getOn": "Read by screen readers in place of \"Get\" or \"Download\". {platform} is a system: macOS, Windows, Linux, iPhone or Android.",
+        "everywhere.open": "Button that opens the web app. Very short.",
         "tools.title": "<chip> wraps the word drawn as a rotating avatar pill. <keep> holds it and the words before it on one line.",
         "tools.lines.apps": "{count} is the number of apps Coworkers connect to, shown as 3,000+.",
         "hero.reviews": "The figure a customer review quotes (value), and what it measures (label), at the foot of the review card. The value stays a figure.",
@@ -728,16 +735,19 @@
     },
     "everywhere": {
         "title": "A night shift that works while you sleep.",
-        "line": {
-            "lead": "Each workspace gets its own cloud computer.",
-            "rest": "No server to manage, no Mac left running."
+        "line": "It runs in the cloud. Pick it up on any screen.",
+        "receivable": "Accounts Receivable",
+        "notes": {
+            "assistant": "Your day is ready. First call at 10, notes attached.",
+            "sales": "12 emails drafted. Can I send them?",
+            "receivable": "6 invoices chased, $4,210 on its way.",
+            "support": "31 tickets answered. 2 refunds need your yes."
         },
+        "get": "Get",
+        "getOn": "Get Rerun on {platform}",
+        "open": "Open",
         "web": "Web",
-        "openSource": {
-            "title": "Open source, on your own terms.",
-            "lead": "The code is public under AGPL‑3.0.",
-            "rest": "Read it, or run Rerun on your own server."
-        }
+        "license": "Open source, AGPL‑3.0"
     },
     "tools": {
         "title": "<keep>Your <chip>Coworkers</chip></keep> do the work in your tools.",

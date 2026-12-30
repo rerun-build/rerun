@@ -686,16 +686,19 @@
     },
     "everywhere": {
         "title": "Een nachtploeg die werkt terwijl jij slaapt.",
-        "line": {
-            "lead": "Elke workspace krijgt een eigen cloudcomputer.",
-            "rest": "Geen server om te beheren, geen Mac die aan moet."
+        "line": "Het draait in de cloud. Volg het op elk scherm.",
+        "receivable": "Debiteurenbeheer",
+        "notes": {
+            "assistant": "Je dag staat klaar. Eerste call om 10 uur, notities erbij.",
+            "sales": "12 e-mails geschreven. Mag ik ze versturen?",
+            "receivable": "6 facturen opgevolgd, $ 4.210 onderweg.",
+            "support": "31 tickets beantwoord. 2 terugbetalingen wachten op je ja."
         },
+        "get": "Download",
+        "getOn": "Rerun downloaden voor {platform}",
+        "open": "Openen",
         "web": "Web",
-        "openSource": {
-            "title": "Open source, op jouw voorwaarden.",
-            "lead": "De code is openbaar onder AGPL‑3.0.",
-            "rest": "Lees hem, of draai Rerun op je eigen server."
-        }
+        "license": "Open source, AGPL‑3.0"
     },
     "tools": {
         "title": "<keep>Je <chip>coworkers</chip></keep> doen het werk in je eigen tools.",
