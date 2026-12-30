@@ -19,7 +19,7 @@ import { useReloadOnReturn } from '@/lib/reload-on-return'
 export function VaultScreen() {
     const t = useTranslations('mobileConnectors.sheet')
     const inTab = useInTab()
-    const door = useConnectors(null)
+    const door = useConnectors(null, { health: true })
     const ask = useAskForApp()
     const [reconnecting, setReconnecting] = useState<string | null>(null)
     useReloadOnReturn(door.reload)
@@ -60,6 +60,8 @@ export function VaultScreen() {
                     <VaultConnected
                         vault={door.vault}
                         catalog={catalog}
+                        health={door.health?.shared ? door.health : null}
+                        onHealth={() => router.push('/connectors/health')}
                         reconnecting={reconnecting}
                         onEntry={openEntry}
                         onReconnect={entry => void reconnect(entry)}

@@ -14,7 +14,7 @@ import { useVaultAccounts } from '@/data/useVaultAccounts'
 import { runConnect, runMcpConnect } from '@/lib/oauth-connect'
 import { hostOf } from '@/lib/url'
 
-import { EventRow } from './EventCardView'
+import { EventRow } from './EventRow'
 
 // The app's logo in the card's tile, or nothing and the tile keeps its glyph.
 function logoOf(uri: string | null | undefined) {

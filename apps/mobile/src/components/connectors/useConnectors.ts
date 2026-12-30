@@ -6,6 +6,7 @@ import type { Caller } from '@/api/client'
 import { browseServices } from '@/api/services'
 import { readVaultCatalog, readWorkspaceVault } from '@/api/vault'
 import { useAuth } from '@/auth/AuthProvider'
+import { useVaultHealth, type VaultHealth } from '@/components/health/useVaultHealth'
 import { loadHub, useHub } from '@/data/hub-store'
 
 import { coworkerRowState, fromSearchResult, fromVaultCatalog, vaultRowState, type Connector, type RowState } from './connectors-model'
@@ -45,12 +46,15 @@ export type ConnectorsDoor = {
     vault: WorkspaceVault | null
     entriesOf: (slug: string) => WorkspaceVaultEntry[]
     rowStateOf: (connector: Connector) => RowState
+    // The phone's own health data, where it was asked for and can be shared.
+    health: VaultHealth | null
     // Read again after a change: the catalog marks, the Vault's entries.
     reload: () => void
 }
 
 // `vault: false` reads the catalog alone: the onboarding's apps question, before the workspace has a machine.
-export function useConnectors(agentId: string | null, { vault: withVault = true }: { vault?: boolean } = {}): ConnectorsDoor {
+// `health: true` lists the phone's health data with the apps, in the pages of the Vault.
+export function useConnectors(agentId: string | null, { vault: withVault = true, health: withHealth = false }: { vault?: boolean; health?: boolean } = {}): ConnectorsDoor {
     const t = useTranslations('mobileConnectors.row')
     const { session, me } = useAuth()
     const accessToken = session?.access_token
@@ -61,8 +65,11 @@ export function useConnectors(agentId: string | null, { vault: withVault = true 
     const vault = useHub(caller && readsVault ? vaultKey(caller.workspaceId) : null, () => readWorkspaceVault(caller!))
 
     const entriesOf = useCallback((slug: string) => (vault.value?.entries ?? []).filter(entry => entry.slug === slug), [vault.value])
+    const vaultHealth = useVaultHealth()
+    const health = withHealth && !agentId ? vaultHealth : null
+    const connectors = useMemo(() => (health && catalog.value ? [health.connector, ...catalog.value] : catalog.value), [health, catalog.value])
     const words = useMemo(() => ({ disconnected: t('disconnected'), toConnect: t('toConnect') }), [t])
-    const rowStateOf = useCallback((connector: Connector) => (agentId ? coworkerRowState(connector, words) : vaultRowState(entriesOf(connector.slug), words)), [agentId, entriesOf, words])
+    const rowStateOf = useCallback((connector: Connector): RowState => (connector.slug === health?.connector.slug ? { action: health.shared ? 'open' : 'add', detail: null } : agentId ? coworkerRowState(connector, words) : vaultRowState(entriesOf(connector.slug), words)), [agentId, entriesOf, health, words])
 
     const reload = useCallback(() => {
         if (!caller) return
@@ -70,5 +77,5 @@ export function useConnectors(agentId: string | null, { vault: withVault = true 
         if (readsVault) reloadWorkspaceVault(caller)
     }, [caller, agentId, readsVault])
 
-    return { caller, connectors: catalog.value, failed: catalog.failed && !catalog.value, vault: vault.value, entriesOf, rowStateOf, reload }
+    return { caller, connectors, health, failed: catalog.failed && !catalog.value, vault: vault.value, entriesOf, rowStateOf, reload }
 }

@@ -260,5 +260,43 @@
     },
     "usagePrice": {
         "post": "{count, plural, one {קרדיט #} two {# קרדיטים} other {# קרדיטים}} לכל פוסט"
+    },
+    "health": {
+        "summary": "צעדים, שינה, דופק ואימונים",
+        "kinds": {
+            "steps": "צעדים",
+            "sleep": "שינה",
+            "heart": "דופק",
+            "workouts": "אימונים"
+        },
+        "when": {
+            "steps": "אתמול",
+            "sleep": "הלילה האחרון",
+            "heart": "במנוחה",
+            "workouts": "7 ימים"
+        },
+        "disclosure": "{brand} שולח את הנתונים לסביבת העבודה שלך, גם כשהאפליקציה סגורה, כדי שהעמיתים שלך יוכלו לאמן אותך. אלה שתאשר קוראים אותם עם מודל ה-AI שלהם, וכל אחד בסביבת העבודה יכול לשאול אותם על כך.",
+        "disclosureTo": "{brand} שולח את הנתונים לסביבת העבודה שלך, גם כשהאפליקציה סגורה, כדי שיהיה אפשר לקבל אימון מ-{coworker}. הקריאה של {coworker} נעשית עם מודל AI, וכל אחד בסביבת העבודה יכול לשאול על כך.",
+        "privacy": "מדיניות פרטיות",
+        "connected": "{source} משותף",
+        "synced": "{unit, select, now {סונכרן הרגע} minutes {{count, plural, one {סונכרן לפני דקה} two {סונכרן לפני # דקות} other {סונכרן לפני # דקות}}} hours {{count, plural, one {סונכרן לפני שעה} two {סונכרן לפני שעתיים} other {סונכרן לפני # שעות}}} other {{count, plural, one {סונכרן לפני יום} two {סונכרן לפני יומיים} other {סונכרן לפני # ימים}}}}",
+        "notAllowed": "לא מאושר",
+        "stop": "להפסיק לשתף",
+        "missingTitle": "{source} חסר",
+        "missingBody": "יש להתקין מ-Google Play.",
+        "missingAction": "להוריד את {source}",
+        "refusedTitle": "שום דבר לא משותף",
+        "refusedBody": "יש לאשר את {brand} ב-{source}.",
+        "refusedAction": "לפתוח את {source}",
+        "background": "מסתנכרן רק כשהאפליקציה פתוחה",
+        "backgroundAction": "לאשר",
+        "ask": "{coworker} צריך את נתוני הבריאות שלך",
+        "askShare": "לשתף",
+        "askLater": "לא עכשיו",
+        "shared": "שותף עם {coworker}",
+        "bpm": "{value} bpm",
+        "noData": "אין נתונים עדיין",
+        "noDataAction": "לפתוח את {source}",
+        "failed": "נתוני הבריאות שלך לא שותפו"
     }
 }

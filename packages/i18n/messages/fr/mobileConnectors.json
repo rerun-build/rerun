@@ -260,5 +260,43 @@
     },
     "usagePrice": {
         "post": "{count, plural, one {# crédit} other {# crédits}} par post"
+    },
+    "health": {
+        "summary": "Pas, sommeil, fréquence cardiaque et séances",
+        "kinds": {
+            "steps": "Pas",
+            "sleep": "Sommeil",
+            "heart": "Fréquence cardiaque",
+            "workouts": "Séances"
+        },
+        "when": {
+            "steps": "Hier",
+            "sleep": "Cette nuit",
+            "heart": "Au repos",
+            "workouts": "7 jours"
+        },
+        "disclosure": "{brand} les envoie à votre workspace, même quand l’app est fermée, pour que vos coworkers puissent vous coacher. Ceux que vous autorisez les lisent avec leur modèle d’IA, et tout membre du workspace peut les interroger à ce sujet.",
+        "disclosureTo": "{brand} les envoie à votre workspace, même quand l’app est fermée, pour que {coworker} puisse vous coacher. {coworker} les lit avec un modèle d’IA, et tout membre du workspace peut poser des questions à ce sujet.",
+        "privacy": "Confidentialité",
+        "connected": "{source} est partagé",
+        "synced": "{unit, select, now {Synchronisé à l’instant} minutes {{count, plural, one {Synchronisé il y a # min} other {Synchronisé il y a # min}}} hours {{count, plural, one {Synchronisé il y a # heure} other {Synchronisé il y a # heures}}} other {{count, plural, one {Synchronisé il y a # jour} other {Synchronisé il y a # jours}}}}",
+        "notAllowed": "Non autorisé",
+        "stop": "Arrêter le partage",
+        "missingTitle": "{source} est introuvable",
+        "missingBody": "Installez-le depuis Google Play.",
+        "missingAction": "Obtenir {source}",
+        "refusedTitle": "Rien n’est partagé",
+        "refusedBody": "Autorisez {brand} dans {source}.",
+        "refusedAction": "Ouvrir {source}",
+        "background": "Synchro seulement quand l’app est ouverte",
+        "backgroundAction": "Autoriser",
+        "ask": "{coworker} a besoin de vos données de santé",
+        "askShare": "Partager",
+        "askLater": "Pas maintenant",
+        "shared": "Partagé avec {coworker}",
+        "bpm": "{value} bpm",
+        "noData": "Pas encore de données",
+        "noDataAction": "Ouvrir {source}",
+        "failed": "Vos données de santé ne sont pas partagées"
     }
 }

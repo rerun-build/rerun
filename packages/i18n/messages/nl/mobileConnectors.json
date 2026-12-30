@@ -260,5 +260,43 @@
     },
     "usagePrice": {
         "post": "{count, plural, one {# credit} other {# credits}} per post"
+    },
+    "health": {
+        "summary": "Stappen, slaap, hartslag en trainingen",
+        "kinds": {
+            "steps": "Stappen",
+            "sleep": "Slaap",
+            "heart": "Hartslag",
+            "workouts": "Trainingen"
+        },
+        "when": {
+            "steps": "Gisteren",
+            "sleep": "Afgelopen nacht",
+            "heart": "In rust",
+            "workouts": "7 dagen"
+        },
+        "disclosure": "{brand} stuurt dit naar je workspace, ook als de app gesloten is, zodat je coworkers je kunnen coachen. Wie je toestaat, leest het met het eigen AI-model, en iedereen in de workspace kan ernaar vragen.",
+        "disclosureTo": "{brand} stuurt dit naar je workspace, ook als de app gesloten is, zodat {coworker} je kan coachen. {coworker} leest het met een AI-model, en iedereen in de workspace kan ernaar vragen.",
+        "privacy": "Privacybeleid",
+        "connected": "{source} wordt gedeeld",
+        "synced": "{unit, select, now {Zojuist gesynchroniseerd} minutes {{count, plural, one {# min geleden gesynchroniseerd} other {# min geleden gesynchroniseerd}}} hours {{count, plural, one {# uur geleden gesynchroniseerd} other {# uur geleden gesynchroniseerd}}} other {{count, plural, one {# dag geleden gesynchroniseerd} other {# dagen geleden gesynchroniseerd}}}}",
+        "notAllowed": "Niet toegestaan",
+        "stop": "Stoppen met delen",
+        "missingTitle": "{source} ontbreekt",
+        "missingBody": "Installeer het via Google Play.",
+        "missingAction": "{source} downloaden",
+        "refusedTitle": "Er wordt niets gedeeld",
+        "refusedBody": "Sta {brand} toe in {source}.",
+        "refusedAction": "{source} openen",
+        "background": "Synchroniseert alleen als de app open is",
+        "backgroundAction": "Toestaan",
+        "ask": "{coworker} heeft je gezondheidsgegevens nodig",
+        "askShare": "Delen",
+        "askLater": "Niet nu",
+        "shared": "Gedeeld met {coworker}",
+        "bpm": "{value} bpm",
+        "noData": "Nog geen gegevens",
+        "noDataAction": "{source} openen",
+        "failed": "Je gezondheidsgegevens zijn niet gedeeld"
     }
 }

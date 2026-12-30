@@ -13,7 +13,7 @@ import { layoutTransition } from '@/theme/motion'
 import { useTheme } from '@/theme/theme'
 import { radius, spacing } from '@/theme/tokens'
 
-import { EventRow } from './EventCardView'
+import { EventRow } from './EventRow'
 
 type Copy = { headline: string; detail: string; accept?: string; dismiss?: string }
 

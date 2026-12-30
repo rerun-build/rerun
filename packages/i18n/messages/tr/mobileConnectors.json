@@ -260,5 +260,43 @@
     },
     "usagePrice": {
         "post": "{count, plural, one {# kredi} other {# kredi}} gönderi başına"
+    },
+    "health": {
+        "summary": "Adımlar, uyku, nabız ve antrenmanlar",
+        "kinds": {
+            "steps": "Adımlar",
+            "sleep": "Uyku",
+            "heart": "Nabız",
+            "workouts": "Antrenmanlar"
+        },
+        "when": {
+            "steps": "Dün",
+            "sleep": "Dün gece",
+            "heart": "Dinlenirken",
+            "workouts": "7 gün"
+        },
+        "disclosure": "{brand}, coworker'larınız size koçluk yapabilsin diye bunları uygulama kapalıyken bile çalışma alanınıza gönderir. İzin verdikleriniz bunları yapay zeka modelleriyle okur ve çalışma alanındaki herkes onlara bu konuda soru sorabilir.",
+        "disclosureTo": "{brand}, {coworker} size koçluk yapabilsin diye bunları uygulama kapalıyken bile çalışma alanınıza gönderir. {coworker} bunları bir yapay zeka modeliyle okur ve çalışma alanındaki herkes bu konuda soru sorabilir.",
+        "privacy": "Gizlilik Politikası",
+        "connected": "{source} paylaşılıyor",
+        "synced": "{unit, select, now {Az önce eşitlendi} minutes {{count, plural, one {# dk önce eşitlendi} other {# dk önce eşitlendi}}} hours {{count, plural, one {# saat önce eşitlendi} other {# saat önce eşitlendi}}} other {{count, plural, one {# gün önce eşitlendi} other {# gün önce eşitlendi}}}}",
+        "notAllowed": "İzin verilmedi",
+        "stop": "Paylaşımı durdur",
+        "missingTitle": "{source} yüklü değil",
+        "missingBody": "Google Play'den yükleyin.",
+        "missingAction": "{source} yükle",
+        "refusedTitle": "Hiçbir şey paylaşılmıyor",
+        "refusedBody": "{source} içinde izin verin: {brand}",
+        "refusedAction": "{source} uygulamasını aç",
+        "background": "Yalnızca uygulama açıkken eşitlenir",
+        "backgroundAction": "İzin ver",
+        "ask": "{coworker} sağlık verilerinize ihtiyaç duyuyor",
+        "askShare": "Paylaş",
+        "askLater": "Şimdi değil",
+        "shared": "Paylaşılan: {coworker}",
+        "bpm": "{value} bpm",
+        "noData": "Henüz veri yok",
+        "noDataAction": "{source} uygulamasını aç",
+        "failed": "Sağlık verileriniz paylaşılmadı"
     }
 }

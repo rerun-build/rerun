@@ -157,6 +157,8 @@ function App() {
                                             <Stack.Screen name="connectors/[category]" />
                                             <Stack.Screen name="connectors/connect" options={sheetOptions(scheme, 'fitToContents')} />
                                             <Stack.Screen name="connectors/entry" options={sheetOptions(scheme, 'fitToContents')} />
+                                            {/* Android fits a sheet without letting it scroll, and a single detent closes it at the first pull down. */}
+                                            <Stack.Screen name="connectors/health" options={Platform.OS === 'android' ? { ...sheetOptions(scheme, [0.9, 1]), sheetInitialDetentIndex: 'last' } : sheetOptions(scheme, 'fitToContents')} />
                                             <Stack.Screen name="connectors/drive-folders" options={sheetOptions(scheme, [1])} />
                                             {/* A sheet fitted to its form has nothing to scroll on Android, where the keyboard covers it. */}
                                             <Stack.Screen name="connectors/own" options={sheetOptions(scheme, Platform.OS === 'android' ? [1] : 'fitToContents')} />

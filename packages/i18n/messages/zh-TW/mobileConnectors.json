@@ -260,5 +260,43 @@
     },
     "usagePrice": {
         "post": "{count, plural, other {# 點數}} / 則貼文"
+    },
+    "health": {
+        "summary": "步數、睡眠、心率和體能訓練",
+        "kinds": {
+            "steps": "步數",
+            "sleep": "睡眠",
+            "heart": "心率",
+            "workouts": "體能訓練"
+        },
+        "when": {
+            "steps": "昨天",
+            "sleep": "昨晚",
+            "heart": "靜止",
+            "workouts": "7 天"
+        },
+        "disclosure": "即使應用程式已關閉，{brand} 也會將這些資料傳送到您的工作區，讓您的同事為您提供指導。您允許的同事會用其 AI 模型讀取，工作區中的任何人都可以向他們詢問。",
+        "disclosureTo": "即使應用程式已關閉，{brand} 也會將這些資料傳送到您的工作區，讓 {coworker} 為您提供指導。{coworker} 會用 AI 模型讀取，工作區中的任何人都可以詢問。",
+        "privacy": "隱私權政策",
+        "connected": "{source} 已分享",
+        "synced": "{unit, select, now {剛剛同步} minutes {{count, plural, other {# 分鐘前同步}}} hours {{count, plural, other {# 小時前同步}}} other {{count, plural, other {# 天前同步}}}}",
+        "notAllowed": "未允許",
+        "stop": "停止分享",
+        "missingTitle": "未安裝 {source}",
+        "missingBody": "請從 Google Play 安裝。",
+        "missingAction": "取得 {source}",
+        "refusedTitle": "未分享任何內容",
+        "refusedBody": "請在 {source} 中允許 {brand}。",
+        "refusedAction": "開啟 {source}",
+        "background": "僅在應用程式開啟時同步",
+        "backgroundAction": "允許",
+        "ask": "{coworker} 需要您的健康資料",
+        "askShare": "分享",
+        "askLater": "暫時不要",
+        "shared": "已與 {coworker} 分享",
+        "bpm": "{value} bpm",
+        "noData": "尚無資料",
+        "noDataAction": "開啟 {source}",
+        "failed": "您的健康資料未能分享"
     }
 }

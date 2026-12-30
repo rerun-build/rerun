@@ -267,5 +267,43 @@
         "naming.work": "A suggested name for a connected account, such as a work Gmail. One short word.",
         "naming.personal": "A suggested name for a connected account, such as a personal Gmail. One short word.",
         "naming.taken": "{app} is the name of an app, such as Instagram."
+    },
+    "health": {
+        "summary": "Steps, sleep, heart rate and workouts",
+        "kinds": {
+            "steps": "Steps",
+            "sleep": "Sleep",
+            "heart": "Heart rate",
+            "workouts": "Workouts"
+        },
+        "when": {
+            "steps": "Yesterday",
+            "sleep": "Last night",
+            "heart": "At rest",
+            "workouts": "7 days"
+        },
+        "disclosure": "{brand} sends this to your workspace, even when the app is closed, so your coworkers can coach you. The ones you allow read it with their AI model, and anyone in the workspace can ask them about it.",
+        "disclosureTo": "{brand} sends this to your workspace, even when the app is closed, so {coworker} can coach you. {coworker} reads it with an AI model, and anyone in the workspace can ask about it.",
+        "privacy": "Privacy Policy",
+        "connected": "{source} is shared",
+        "synced": "{unit, select, now {Synced just now} minutes {{count, plural, one {Synced # min ago} other {Synced # min ago}}} hours {{count, plural, one {Synced # hour ago} other {Synced # hours ago}}} other {{count, plural, one {Synced # day ago} other {Synced # days ago}}}}",
+        "notAllowed": "Not allowed",
+        "stop": "Stop sharing",
+        "missingTitle": "{source} is missing",
+        "missingBody": "Install it from Google Play.",
+        "missingAction": "Get {source}",
+        "refusedTitle": "Nothing is shared",
+        "refusedBody": "Allow {brand} in {source}.",
+        "refusedAction": "Open {source}",
+        "background": "Only syncs while the app is open",
+        "backgroundAction": "Allow",
+        "ask": "{coworker} needs your health data",
+        "askShare": "Share",
+        "askLater": "Not now",
+        "shared": "Shared with {coworker}",
+        "bpm": "{value} bpm",
+        "noData": "No data yet",
+        "noDataAction": "Open {source}",
+        "failed": "Your health data was not shared"
     }
 }

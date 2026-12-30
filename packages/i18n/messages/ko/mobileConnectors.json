@@ -260,5 +260,43 @@
     },
     "usagePrice": {
         "post": "{count, plural, other {# 크레딧}} / 게시물"
+    },
+    "health": {
+        "summary": "걸음 수, 수면, 심박수, 운동",
+        "kinds": {
+            "steps": "걸음 수",
+            "sleep": "수면",
+            "heart": "심박수",
+            "workouts": "운동"
+        },
+        "when": {
+            "steps": "어제",
+            "sleep": "어젯밤",
+            "heart": "안정 시",
+            "workouts": "7일"
+        },
+        "disclosure": "앱이 닫혀 있어도 {brand}에서 이 데이터를 워크스페이스로 보내 동료가 코칭할 수 있게 해요. 허용한 동료는 자신의 AI 모델로 데이터를 읽고, 워크스페이스의 누구나 동료에게 물어볼 수 있어요.",
+        "disclosureTo": "앱이 닫혀 있어도 {brand}에서 이 데이터를 워크스페이스로 보내 {coworker}에게 코칭을 받을 수 있게 해요. {coworker}에서 AI 모델로 데이터를 읽고, 워크스페이스의 누구나 물어볼 수 있어요.",
+        "privacy": "개인정보 처리방침",
+        "connected": "{source} 공유 중",
+        "synced": "{unit, select, now {방금 동기화됨} minutes {{count, plural, other {#분 전에 동기화됨}}} hours {{count, plural, other {#시간 전에 동기화됨}}} other {{count, plural, other {#일 전에 동기화됨}}}}",
+        "notAllowed": "허용되지 않음",
+        "stop": "공유 중지",
+        "missingTitle": "{source} 없음",
+        "missingBody": "Google Play에서 설치하세요.",
+        "missingAction": "{source} 받기",
+        "refusedTitle": "공유 중인 항목이 없어요",
+        "refusedBody": "{source}에서 {brand} 앱을 허용하세요.",
+        "refusedAction": "{source} 열기",
+        "background": "앱이 열려 있을 때만 동기화돼요",
+        "backgroundAction": "허용",
+        "ask": "{coworker}에게 건강 데이터가 필요해요",
+        "askShare": "공유",
+        "askLater": "나중에",
+        "shared": "공유 대상: {coworker}",
+        "bpm": "{value} bpm",
+        "noData": "아직 데이터가 없어요",
+        "noDataAction": "{source} 열기",
+        "failed": "건강 데이터를 공유하지 못했어요"
     }
 }

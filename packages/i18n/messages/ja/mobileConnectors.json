@@ -260,5 +260,43 @@
     },
     "usagePrice": {
         "post": "{count, plural, other {#クレジット}} / 投稿"
+    },
+    "health": {
+        "summary": "歩数、睡眠、心拍数、ワークアウト",
+        "kinds": {
+            "steps": "歩数",
+            "sleep": "睡眠",
+            "heart": "心拍数",
+            "workouts": "ワークアウト"
+        },
+        "when": {
+            "steps": "昨日",
+            "sleep": "昨夜",
+            "heart": "安静時",
+            "workouts": "7日間"
+        },
+        "disclosure": "コワーカーがアドバイスできるように、{brand}はアプリを閉じていてもこのデータをワークスペースに送信します。許可したコワーカーは自分のAIモデルでデータを読み取り、ワークスペースの誰でもその内容を質問できます。",
+        "disclosureTo": "{coworker}がアドバイスできるように、{brand}はアプリを閉じていてもこのデータをワークスペースに送信します。{coworker}はAIモデルでデータを読み取り、ワークスペースの誰でもその内容を質問できます。",
+        "privacy": "プライバシーポリシー",
+        "connected": "{source}を共有中",
+        "synced": "{unit, select, now {たった今同期しました} minutes {{count, plural, other {#分前に同期}}} hours {{count, plural, other {#時間前に同期}}} other {{count, plural, other {#日前に同期}}}}",
+        "notAllowed": "許可されていません",
+        "stop": "共有を停止",
+        "missingTitle": "{source}がありません",
+        "missingBody": "Google Playからインストールしてください。",
+        "missingAction": "{source}を入手",
+        "refusedTitle": "何も共有されていません",
+        "refusedBody": "{source}で{brand}を許可してください。",
+        "refusedAction": "{source}を開く",
+        "background": "アプリを開いている間だけ同期します",
+        "backgroundAction": "許可",
+        "ask": "{coworker}がヘルスケアデータを必要としています",
+        "askShare": "共有",
+        "askLater": "今はしない",
+        "shared": "{coworker}に共有しました",
+        "bpm": "{value} bpm",
+        "noData": "データはまだありません",
+        "noDataAction": "{source}を開く",
+        "failed": "ヘルスケアデータを共有できませんでした"
     }
 }

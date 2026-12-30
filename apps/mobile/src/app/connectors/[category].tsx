@@ -19,7 +19,7 @@ export default function ConnectorCategoryScreen() {
     const insets = useSafeAreaInsets()
     const tCategory = useTranslations('mobileConnectors.categories')
     const agentId = agent ?? null
-    const door = useConnectors(agentId)
+    const door = useConnectors(agentId, { health: true })
     useReloadOnReturn(door.reload)
     // Greyed as on the screen it was opened from (a coworker whose Box the member does not manage, a Vault
     // they may not add to), which knows it already.

@@ -25,7 +25,7 @@ export type ConnectPhase = 'intro' | 'key' | 'connecting' | 'name' | 'success' |
 
 const SHEET_GUTTER = 20
 
-function SheetHead({ connector, title, body, badge, coworker }: { connector: Connector; title: string; body?: string; badge?: 'success' | 'failed'; coworker?: ConnectorsCoworker | null }) {
+export function SheetHead({ connector, title, body, badge, coworker }: { connector: Connector; title: string; body?: string; badge?: 'success' | 'failed'; coworker?: ConnectorsCoworker | null }) {
     return (
         <View style={{ alignItems: 'center', gap: 6, paddingHorizontal: 24, paddingTop: spacing.sm }}>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>

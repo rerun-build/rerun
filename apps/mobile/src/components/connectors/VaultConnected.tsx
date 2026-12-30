@@ -6,6 +6,7 @@ import { useTranslations } from 'use-intl'
 import { AppText } from '@/components/ui/AppText'
 import { Card, Separator } from '@/components/ui/GroupedList'
 import { Icon } from '@/components/ui/Icon'
+import type { VaultHealth } from '@/components/health/useVaultHealth'
 import { webHost } from '@/config/environment'
 import { useTheme } from '@/theme/theme'
 import { radius, spacing } from '@/theme/tokens'
@@ -20,7 +21,7 @@ import type { Connector } from './connectors-model'
 function useUsedBy(vault: WorkspaceVault) {
     const t = useTranslations('mobileConnectors.connected')
     const names = new Map(vault.coworkers.map(coworker => [coworker.id, coworker.name]))
-    return (entry: WorkspaceVaultEntry) => {
+    return (entry: Pick<WorkspaceVaultEntry, 'sharedWithAll' | 'coworkerIds'>) => {
         if (entry.sharedWithAll) return t('everyone')
         const held = entry.coworkerIds.flatMap(id => names.get(id) ?? [])
         return held.length ? held.join(', ') : t('nobody')
@@ -99,6 +100,9 @@ function OtherRow({ entry, usedBy, onOpen }: { entry: WorkspaceVaultEntry; usedB
 type VaultConnectedProps = {
     vault: WorkspaceVault
     catalog: Map<string, Connector>
+    // The health data this phone shares: the person's own, never an entry of the Vault.
+    health: VaultHealth | null
+    onHealth: () => void
     reconnecting: string | null
     onEntry: (entry: WorkspaceVaultEntry) => void
     onReconnect: (entry: WorkspaceVaultEntry) => void
@@ -109,11 +113,11 @@ type VaultConnectedProps = {
 
 // "Connected" from the menu: the whole Vault. What lost its sign-in first, then the apps (the ones
 // waiting for their first sign-in say so), then the servers and keys, added on the web: a key opens its entry.
-export function VaultConnected({ vault, catalog, reconnecting, onEntry, onReconnect, onConnect, onWeb, onBrowse }: VaultConnectedProps) {
+export function VaultConnected({ vault, catalog, health, onHealth, reconnecting, onEntry, onReconnect, onConnect, onWeb, onBrowse }: VaultConnectedProps) {
     const theme = useTheme()
     const t = useTranslations('mobileConnectors')
     const usedBy = useUsedBy(vault)
-    if (vault.entries.length === 0) return <EmptyConnected title={t('connected.emptyVault')} body={t('connected.emptyVaultBody')} onBrowse={onBrowse} />
+    if (vault.entries.length === 0 && !health) return <EmptyConnected title={t('connected.emptyVault')} body={t('connected.emptyVaultBody')} onBrowse={onBrowse} />
     const broken = vault.entries.filter(entry => entry.kind === 'service' && entry.state === 'signedOut')
     const apps = vault.entries.filter(entry => entry.kind === 'service' && entry.state !== 'signedOut')
     const others = vault.entries.filter(entry => entry.kind !== 'service')
@@ -129,13 +133,14 @@ export function VaultConnected({ vault, catalog, reconnecting, onEntry, onReconn
                     </View>
                 </View>
             )}
-            {apps.length > 0 && (
+            {(apps.length > 0 || health) && (
                 <View>
                     <SectionHeading title={t('connected.apps')} />
                     <Card>
+                        {health && <ConnectorRow connector={health.connector} state={{ action: 'open', detail: { text: usedBy(health.access), tone: 'muted' } }} onPress={onHealth} />}
                         {apps.map((entry, index) => (
                             <Fragment key={entry.id}>
-                                {index > 0 && <Separator inset={ROW_INSET} />}
+                                {(index > 0 || health) && <Separator inset={ROW_INSET} />}
                                 <ConnectorRow
                                     connector={asConnector(entry, catalog)}
                                     busy={reconnecting === entry.id}

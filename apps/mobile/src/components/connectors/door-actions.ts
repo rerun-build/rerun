@@ -37,7 +37,8 @@ export function useAskForApp(): { askRerun: (() => void) | null; askChief: (() =
 
 // A row of the catalog opened, from either door. A paid app opens its own screen, with its accounts. From the Vault, what it holds of the app opens that
 // entry; from a coworker, an app it has opens its apps. The rest opens the app's "Connect" sheet.
-export function openConnector(door: Pick<ConnectorsDoor, 'entriesOf'>, agentId: string | null, connector: Connector, coworkerName = '') {
+export function openConnector(door: Pick<ConnectorsDoor, 'entriesOf' | 'health'>, agentId: string | null, connector: Connector, coworkerName = '') {
+    if (connector.slug === door.health?.connector.slug) return router.push('/connectors/health')
     if (connector.paidApp) return router.push(paidAppScreen(connector.paidApp, { agentId, icon: connector.icon }))
     if (agentId) {
         if (connector.installStatus === 'active') return router.dismissTo({ pathname: '/coworker/[id]', params: { id: agentId } })

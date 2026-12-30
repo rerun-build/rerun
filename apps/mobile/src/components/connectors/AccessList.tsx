@@ -14,12 +14,12 @@ import { Switch } from '@/components/ui/Switch'
 import { useTheme } from '@/theme/theme'
 import { spacing } from '@/theme/tokens'
 
-type Access = { everyone: boolean; ids: string[] }
+export type Access = { everyone: boolean; ids: string[] }
 
 const accessOf = (entry: Pick<WorkspaceVaultEntry, 'sharedWithAll' | 'coworkerIds'>): Access => ({ everyone: entry.sharedWithAll, ids: entry.coworkerIds })
 
 // One change the person made, as the hub takes it: every coworker, or some switched on or off.
-type AccessChange = { everyone: boolean } | { agentIds: string[]; on: boolean }
+export type AccessChange = { everyone: boolean } | { agentIds: string[]; on: boolean }
 
 const AVATAR = 32
 const INSET = spacing.lg + AVATAR + spacing.md
@@ -113,7 +113,7 @@ export function AccessList({ vault, access, onChange }: { vault: Pick<WorkspaceV
     )
 }
 
-function applyAccessChange(access: Access, change: AccessChange): Access {
+export function applyAccessChange(access: Access, change: AccessChange): Access {
     if ('everyone' in change) return { everyone: change.everyone, ids: access.ids }
     const ids = change.on ? [...new Set([...access.ids, ...change.agentIds])] : access.ids.filter(id => !change.agentIds.includes(id))
     return { everyone: false, ids }

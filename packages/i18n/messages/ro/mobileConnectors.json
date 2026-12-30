@@ -260,5 +260,43 @@
     },
     "usagePrice": {
         "post": "{count, plural, one {# credit} few {# credite} other {# de credite}} per postare"
+    },
+    "health": {
+        "summary": "Pași, somn, ritm cardiac și antrenamente",
+        "kinds": {
+            "steps": "Pași",
+            "sleep": "Somn",
+            "heart": "Ritm cardiac",
+            "workouts": "Antrenamente"
+        },
+        "when": {
+            "steps": "Ieri",
+            "sleep": "Noaptea trecută",
+            "heart": "În repaus",
+            "workouts": "7 zile"
+        },
+        "disclosure": "{brand} trimite aceste date în spațiul de lucru, chiar și când aplicația este închisă, pentru ca toți coworkerii dumneavoastră să vă poată îndruma. Cei cărora le permiteți le citesc cu modelul lor AI și oricine din spațiul de lucru îi poate întreba despre ele.",
+        "disclosureTo": "{brand} trimite aceste date în spațiul de lucru, chiar și când aplicația este închisă, pentru ca {coworker} să vă poată îndruma. {coworker} le citește cu un model AI și oricine din spațiul de lucru poate întreba despre ele.",
+        "privacy": "Confidențialitate",
+        "connected": "{source} este partajat",
+        "synced": "{unit, select, now {Sincronizat chiar acum} minutes {{count, plural, one {Sincronizat acum # min} few {Sincronizat acum # min} other {Sincronizat acum # min}}} hours {{count, plural, one {Sincronizat acum # oră} few {Sincronizat acum # ore} other {Sincronizat acum # de ore}}} other {{count, plural, one {Sincronizat acum # zi} few {Sincronizat acum # zile} other {Sincronizat acum # de zile}}}}",
+        "notAllowed": "Nepermis",
+        "stop": "Opriți partajarea",
+        "missingTitle": "{source} lipsește",
+        "missingBody": "Instalați-l din Google Play.",
+        "missingAction": "Obțineți {source}",
+        "refusedTitle": "Nu se partajează nimic",
+        "refusedBody": "Permiteți {brand} în {source}.",
+        "refusedAction": "Deschideți {source}",
+        "background": "Se sincronizează doar cu aplicația deschisă",
+        "backgroundAction": "Permiteți",
+        "ask": "{coworker} vă cere datele de sănătate",
+        "askShare": "Partajați",
+        "askLater": "Nu acum",
+        "shared": "Partajat cu {coworker}",
+        "bpm": "{value} bpm",
+        "noData": "Încă nu există date",
+        "noDataAction": "Deschideți {source}",
+        "failed": "Datele de sănătate nu s-au partajat"
     }
 }

@@ -260,5 +260,43 @@
     },
     "usagePrice": {
         "post": "{count, plural, other {# credit}} mỗi bài đăng"
+    },
+    "health": {
+        "summary": "Số bước, giấc ngủ, nhịp tim và bài tập",
+        "kinds": {
+            "steps": "Số bước",
+            "sleep": "Giấc ngủ",
+            "heart": "Nhịp tim",
+            "workouts": "Bài tập"
+        },
+        "when": {
+            "steps": "Hôm qua",
+            "sleep": "Đêm qua",
+            "heart": "Khi nghỉ",
+            "workouts": "7 ngày"
+        },
+        "disclosure": "{brand} gửi dữ liệu này đến workspace của bạn, kể cả khi ứng dụng đã đóng, để các coworker có thể hướng dẫn bạn. Những coworker bạn cho phép sẽ đọc bằng model AI của họ, và mọi người trong workspace đều có thể hỏi họ về dữ liệu này.",
+        "disclosureTo": "{brand} gửi dữ liệu này đến workspace của bạn, kể cả khi ứng dụng đã đóng, để {coworker} có thể hướng dẫn bạn. {coworker} đọc bằng một model AI, và mọi người trong workspace đều có thể hỏi về dữ liệu này.",
+        "privacy": "Chính sách quyền riêng tư",
+        "connected": "Đang chia sẻ {source}",
+        "synced": "{unit, select, now {Vừa đồng bộ} minutes {{count, plural, other {Đồng bộ # phút trước}}} hours {{count, plural, other {Đồng bộ # giờ trước}}} other {{count, plural, other {Đồng bộ # ngày trước}}}}",
+        "notAllowed": "Chưa được phép",
+        "stop": "Ngừng chia sẻ",
+        "missingTitle": "Thiếu {source}",
+        "missingBody": "Cài đặt từ Google Play.",
+        "missingAction": "Tải {source}",
+        "refusedTitle": "Chưa chia sẻ gì",
+        "refusedBody": "Cho phép {brand} trong {source}.",
+        "refusedAction": "Mở {source}",
+        "background": "Chỉ đồng bộ khi ứng dụng đang mở",
+        "backgroundAction": "Cho phép",
+        "ask": "{coworker} cần dữ liệu sức khỏe của bạn",
+        "askShare": "Chia sẻ",
+        "askLater": "Để sau",
+        "shared": "Đã chia sẻ với {coworker}",
+        "bpm": "{value} bpm",
+        "noData": "Chưa có dữ liệu",
+        "noDataAction": "Mở {source}",
+        "failed": "Dữ liệu sức khỏe của bạn chưa được chia sẻ"
     }
 }
