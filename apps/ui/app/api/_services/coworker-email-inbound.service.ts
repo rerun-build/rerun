@@ -7,6 +7,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import type { Database } from '@/app/api/database.types'
 import { memberIdsByEmail } from '@/app/api/_services/member-emails.service'
 import { getWorkspaceConnection } from '@/app/api/_services/workspace-engine.service'
+import { wakeIfAsleep } from '@/app/api/_services/workspace-sleep.service'
 import { copyToFiles } from '@/lib/apps/attachment-tool'
 import { safeFileName } from '@/lib/apps/attachments'
 import { claimQuota } from '@/lib/apps/connections'
@@ -194,6 +195,8 @@ async function deliverTo(supabase: Client, agent: Recipient, ownAddress: string,
     })
     if (decision.action === 'drop') return
 
+    // Resend keeps the mail and brings it again a few minutes later, once the machine is back.
+    if (await wakeIfAsleep(agent.workspace_id)) throw new Error(`Workspace ${agent.workspace_id} is waking up, its mail comes again`)
     const conn = await getWorkspaceConnection(agent.workspace_id)
     // An older box would run with every tool a call asked to only read: the mail waits for a person
     // there instead, or for nobody on a box older still.

@@ -3,6 +3,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import { agentKindPolicy, reportBestEffortFailure } from '@rerun/contracts'
 import type { Database } from '@/app/api/database.types'
 import { recentConversation, startChannelTurn, type ChannelTurnOutcome } from '@/app/api/_services/channel-turn.service'
+import { holdWhileAsleep } from '@/app/api/_services/held-signals.service'
 import { getWorkspaceConnection } from '@/app/api/_services/workspace-engine.service'
 import { channelAnswers, conversationTitle } from '@/lib/apps/channel-conversation'
 import { claimQuota, connectionScope } from '@/lib/apps/connections'
@@ -97,9 +98,10 @@ function wakingItemOf(items: TelegramMessage[], self: TelegramSelf): { message: 
 /**
  * Acts on one verified, deduplicated update of a coworker's bot: a message meant for it starts or
  * continues its conversation in that chat and topic, with 👀 on the message and the bot typing. Its
- * answer is sent by the engine webhook once the run ends.
+ * answer is sent by the engine webhook once the run ends. `album`: the update waited for a workspace
+ * asleep, its photos already gathered.
  */
-export async function handleTelegramUpdate(supabase: Client, connection: TelegramConnection, update: TelegramUpdate, now = new Date()): Promise<void> {
+export async function handleTelegramUpdate(supabase: Client, connection: TelegramConnection, update: TelegramUpdate, { now = new Date(), album }: { now?: Date; album?: TelegramMessage[] } = {}): Promise<void> {
     if (update.my_chat_member) return keepMembership(supabase, connection.id, update.my_chat_member)
     if (update.callback_query) return handleTelegramCallback(supabase, connection, update.callback_query)
     const incoming = update.message
@@ -109,7 +111,7 @@ export async function handleTelegramUpdate(supabase: Client, connection: Telegra
     await keepChat(supabase, connection.id, incoming, now)
 
     // An album is one turn: its photos without a caption follow the one that mentions the bot.
-    const items = incoming.media_group_id ? await gatherAlbum(`${connection.id}:${incoming.media_group_id}`, incoming) : [incoming]
+    const items = album ?? (incoming.media_group_id ? await gatherAlbum(`${connection.id}:${incoming.media_group_id}`, incoming) : [incoming])
     if (!items) return
     const woken = wakingItemOf(items, self)
     if (!woken) return
@@ -135,13 +137,18 @@ export async function handleTelegramUpdate(supabase: Client, connection: Telegra
         await say(answers.switchedOff)
         return
     }
+    const seen = () => setMessageReaction(token, place.chatId, message.message_id, '👀').catch(err => reportBestEffortFailure(err, 'telegram reaction not set'))
+    if (await holdWhileAsleep(connection.workspace_id, { kind: 'telegram', connectionId: connection.id, update, album: items })) {
+        await seen()
+        return
+    }
     const conversation = await recentConversation(supabase, agent.id, conversationPrefix(self.botId, place), conversationKey(self.botId, place, message.message_id), now)
     if (!(await claimQuota(supabase, connectionScope(connection.id), 'wake', [dayKey(now)], [DAILY_WAKE_LIMIT]))) {
         await say(answers.limitReached)
         return
     }
 
-    await setMessageReaction(token, place.chatId, message.message_id, '👀').catch(err => reportBestEffortFailure(err, 'telegram reaction not set'))
+    await seen()
     await sendChatAction(token, place, 'typing').catch(err => reportBestEffortFailure(err, 'telegram typing not shown'))
 
     const region = await workspaceAiRegion(connection.workspace_id)

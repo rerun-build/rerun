@@ -89,6 +89,14 @@ With that key, every call about issue 123 of `acme/api` lands in the conversatio
 - Archive or delete the conversation, and the next call with that key opens a new one.
 - A payload [held as planted orders](/prompt-injection#held-messages) still opens a conversation of its own.
 
+## When the workspace is asleep
+
+A Rerun Cloud workspace [nobody used for 30 days](/concepts#a-workspace-nobody-uses) has no machine until something wakes it, and a webhook does. The call answers `200` at once with `"queued": true` and no `runId`, and its run starts once the machine is back, usually in a minute or two.
+
+- Only an address that worked when the workspace fell asleep wakes it. Any other answers `404`.
+- The verification of the trigger runs when the call is delivered: one that fails it starts nothing. A short-lived JWT may have expired by then.
+- Up to 100 calls are kept, for 7 days at most. Past that, a call answers `503` with a `Retry-After` header: send it again.
+
 ## Methods
 
 A trigger declares which HTTP methods it accepts. The default is `POST` alone.

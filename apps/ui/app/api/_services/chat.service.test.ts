@@ -246,6 +246,12 @@ describe('resolveAgentTargetForTrigger', () => {
         expect(mocks.findWorkspaceEngine).toHaveBeenCalledWith(42)
         expect(mocks.selectMaybeSingleWithJoins).not.toHaveBeenCalled()
     })
+
+    it.each([null, { instanceId: 'i1', conn, managed: true }])('gives only the workspace while it sleeps, the machine its data comes back to included', async engine => {
+        mocks.selectMaybeSingle.mockResolvedValue({ data: { asleep_at: '2026-12-01T00:00:00Z' }, error: null })
+        mocks.findWorkspaceEngine.mockResolvedValue(engine)
+        await expect(resolveAgentTargetForTrigger('a1')).resolves.toEqual({ engineAgentId: 'e1', asleepWorkspaceId: 1 })
+    })
 })
 
 type Tokens = { totalTokens?: number; inputTokens?: number; outputTokens?: number }

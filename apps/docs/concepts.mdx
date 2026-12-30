@@ -49,6 +49,17 @@ Rerun backs up the machine of every paid workspace each night: the coworkers, th
 
 A self-hosted Rerun backs up nothing on its own: see [Backups](/self-host/servers#backups).
 
+## A workspace nobody uses
+
+On Rerun Cloud, a paid workspace with no activity for 30 days falls asleep: its machine is given back and its data is kept, for as long as your plan is active. Nothing is lost and nothing changes on your plan.
+
+- Anything counts as activity: someone opening the app, a coworker running, a scheduled task still to come, a webhook, an API key used, a linked computer.
+- It wakes on its own. Open Rerun on the web, on your computer or on your phone, and your coworkers, conversations, files and scheduled tasks come back as you left them, usually in a minute or two. There is nothing to click.
+- What reaches it from outside wakes it too: a webhook, a Slack or Telegram message and an email to a coworker are kept, then handled once the machine is back. A call to the [API](/api/introduction) is asked to try again in a minute.
+- A trial, a workspace run by an organization and a workspace with a paid app connected never fall asleep.
+
+A self-hosted Rerun never sleeps.
+
 ## Chief of Staff
 
 The assistant every workspace comes with. It works like a coworker, with skills, knowledge, routines and apps of its own, and it reaches further than one: it works on the whole workspace. It builds your first team with you, creates and briefs coworkers, follows their runs, keeps the Brain with you and answers your questions about Rerun. It also checks in on its own, and writes to you when something is worth your time. You can give it a name. See [Chief of Staff](/chief-of-staff).

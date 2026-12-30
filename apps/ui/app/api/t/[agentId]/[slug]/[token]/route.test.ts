@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { resolveAgentTargetForTrigger } from '@/app/api/_services/chat.service'
+import { answeredBeforeSleep, holdSignal } from '@/app/api/_services/held-signals.service'
 import { fireTrigger } from '@/lib/engine/client'
 import { emitCoworkerEvent } from '@/lib/webhooks/hub-events'
 import { MAX_TRIGGER_BODY_BYTES } from '@/lib/triggers/webhook'
@@ -9,6 +10,7 @@ import { FULL_ACCESS } from '@rerun/contracts'
 import { GET, HEAD, OPTIONS, POST } from './route'
 
 vi.mock('@/app/api/_services/chat.service', () => ({ resolveAgentTargetForTrigger: vi.fn() }))
+vi.mock('@/app/api/_services/held-signals.service', () => ({ answeredBeforeSleep: vi.fn(), holdSignal: vi.fn() }))
 vi.mock('@/lib/engine/client', () => ({ fireTrigger: vi.fn() }))
 vi.mock('@/lib/webhooks/hub-events', () => ({ emitCoworkerEvent: vi.fn() }))
 vi.mock('next/server', () => ({ after: (task: () => unknown) => task() }))
@@ -261,5 +263,47 @@ describe('/api/t/[agentId]/[slug]/[token]', () => {
         expect(response.status).toBe(204)
         expect(resolveAgentTargetForTrigger).not.toHaveBeenCalled()
         expect(fireTrigger).not.toHaveBeenCalled()
+    })
+
+    describe('while the workspace sleeps', () => {
+        beforeEach(() => {
+            vi.mocked(resolveAgentTargetForTrigger).mockResolvedValue({ engineAgentId: 'engine-agent', asleepWorkspaceId: 1 })
+            vi.mocked(answeredBeforeSleep).mockResolvedValue(true)
+            vi.mocked(holdSignal).mockResolvedValue()
+        })
+
+        it('keeps the call whole and answers that it is queued', async () => {
+            const response = await POST(request({ body: '{"email":"a@b.c"}', headers: { 'content-type': 'application/json' } }, '?source=form'), context())
+
+            expect(response.status).toBe(200)
+            expect(await response.json()).toEqual({ runId: null, sessionId: null, trigger: 'new-lead', queued: true })
+            const call = { token: 'secret-token', method: 'POST', query: 'source=form', contentType: 'application/json', body: '{"email":"a@b.c"}', bodyBytes: 17, headers: { 'content-type': 'application/json' } }
+            expect(holdSignal).toHaveBeenCalledWith(1, { kind: 'trigger', engineAgentId: 'engine-agent', slug: 'new-lead', call })
+            expect(fireTrigger).not.toHaveBeenCalled()
+            expect(emitCoworkerEvent).not.toHaveBeenCalled()
+        })
+
+        it('answers 404 to an address its machine never answered at, and wakes nobody', async () => {
+            vi.mocked(answeredBeforeSleep).mockResolvedValue(false)
+            const response = await POST(request({ body: '{}' }), context())
+
+            expect(response.status).toBe(404)
+            expect(answeredBeforeSleep).toHaveBeenCalledWith(1, 'engine-agent', 'new-lead', 'secret-token')
+            expect(holdSignal).not.toHaveBeenCalled()
+        })
+
+        it('answers 404 when its organization closed incoming webhooks', async () => {
+            vi.mocked(workspaceFeaturesOf).mockResolvedValue({ ...FULL_ACCESS, triggers: false })
+            expect((await POST(request({ body: '{}' }), context())).status).toBe(404)
+            expect(holdSignal).not.toHaveBeenCalled()
+        })
+
+        it('asks the caller to come back when the call could not be kept', async () => {
+            vi.mocked(holdSignal).mockRejectedValue(new Error('full'))
+            const response = await POST(request({ body: '{}' }), context())
+
+            expect(response.status).toBe(503)
+            expect(response.headers.get('Retry-After')).toBe('60')
+        })
     })
 })

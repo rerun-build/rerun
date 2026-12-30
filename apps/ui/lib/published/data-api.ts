@@ -1,5 +1,6 @@
 import 'server-only'
 import { getWorkspaceConnection, NoEngineError } from '@/app/api/_services/workspace-engine.service'
+import { wakeIfAsleep } from '@/app/api/_services/workspace-sleep.service'
 import { callerIp } from '@/lib/auth/caller-ip'
 import { agentDataBase, EngineRequestError, EngineUnreachableError, engineRefusal, insertDbTableRow, listDbTables, readDbTableRows, SPACE_DATA_BASE, updateDbTableRow } from '@/lib/engine/client'
 import type { EngineConnection } from '@/lib/engine/types'
@@ -57,6 +58,12 @@ async function databaseBases(grants: readonly DataGrant[], workspaceId: number):
     const { data } = await selectMany(createServiceRoleClient(), 'agents', ['id', 'engine_agent_id'] as const, { id: agentIds, workspace_id: workspaceId })
     for (const agent of data ?? []) if (agent.engine_agent_id) bases.set(agent.id, agentDataBase(agent.engine_agent_id))
     return bases
+}
+
+// A visitor is someone who wants the workspace: asleep, it wakes, and the page is told to try again.
+async function machineOf(entry: DataEntry): Promise<EngineConnection> {
+    if (await wakeIfAsleep(entry.workspace_id)) throw new NoEngineError()
+    return getWorkspaceConnection(entry.workspace_id)
 }
 
 function engineFailure(err: unknown): Response {
@@ -170,7 +177,7 @@ export async function answerDataRequest(entry: DataEntry, request: Request, path
         if (!table) {
             if (method !== 'GET') return refuse(405, 'Method not allowed.')
             if (grants.length === 0) return json({ tables: [] })
-            return await listGranted(entry, grants, await getWorkspaceConnection(entry.workspace_id))
+            return await listGranted(entry, grants, await machineOf(entry))
         }
 
         const grant = findDataGrant(grants, table)
@@ -178,13 +185,13 @@ export async function answerDataRequest(entry: DataEntry, request: Request, path
         const base = await databaseBase(grant.database, entry.workspace_id)
         if (!base) return refuse(404, 'Not found.')
 
-        if (rowid === undefined && method === 'GET') return await readRows(new URL(request.url), await getWorkspaceConnection(entry.workspace_id), base, table)
+        if (rowid === undefined && method === 'GET') return await readRows(new URL(request.url), await machineOf(entry), base, table)
         if (rowid === undefined && method !== 'POST') return refuse(405, 'Method not allowed.')
         if (rowid !== undefined && method !== 'PATCH') return refuse(405, 'Method not allowed.')
         if (grant.grant !== 'write') return refuse(403, 'This page may only read this table.')
         if (rowid !== undefined && !/^\d+$/.test(rowid)) return refuse(404, 'Not found.')
 
-        const conn = await getWorkspaceConnection(entry.workspace_id)
+        const conn = await machineOf(entry)
         if (rowid === undefined) return await writeRow(entry, request, origin, values => insertDbTableRow(conn, base, table, values), 201)
         return await writeRow(entry, request, origin, values => updateDbTableRow(conn, base, table, rowid, values), 200)
     } catch (err) {

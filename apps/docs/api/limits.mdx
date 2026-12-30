@@ -40,8 +40,11 @@ description: "What the API caps, what it refuses, and what it promises."
 | Webhook request body | 1 MB |
 | Payload handed to a coworker by a webhook | 64 KB |
 | Time a webhook call waits for the machine to acknowledge | 15 seconds, then `404` |
+| Webhook calls, Slack and Telegram messages kept while the workspace is [asleep](/concepts#a-workspace-nobody-uses) | 100 per workspace, 7 days |
 
 On Rerun Cloud, plan quotas still apply. `create_agent` succeeds when the workspace has no free coworker slot, but the coworker comes back with `active: false` and does not run until a slot frees up. See [Plans and billing](/billing). A self-hosted install has no coworker limit.
+
+A workspace nobody used for 30 days is [asleep](/concepts#a-workspace-nobody-uses): the first tool call wakes it and comes back with the error "Your workspace is getting ready, try again in a minute."
 
 ## Scope
 

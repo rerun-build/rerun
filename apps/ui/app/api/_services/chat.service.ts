@@ -17,6 +17,7 @@ import { SWITCHED_OFF_BY_HAND } from '@/lib/board/types'
 import { participantIdOf, recordSessionParticipant, recordSessionRead, type MessageSender } from './notification-audience.service'
 import { recordSentMessage } from './session-preview.service'
 import { findWorkspaceEngine, NoEngineError, type WorkspaceEngine } from './workspace-engine.service'
+import { isWorkspaceAsleep } from './workspace-sleep.service'
 import { workspaceHasChiefOfStaff } from '@/lib/foreman/availability.server'
 import { MEMBER_MENTIONED_EVENT } from '@/lib/notifications/mention'
 import { emitCoworkerEvent } from '@/lib/webhooks/hub-events'
@@ -106,18 +107,23 @@ function buildTarget(row: NonNullable<Awaited<ReturnType<typeof fetchAgentRow>>>
 // public URL, which the engine verifies against the trigger file. So this skips the workspace
 // comparison on purpose, and answers null rather than throwing, because every failure on that
 // route has to come back as the same opaque 404.
-export async function resolveAgentTargetForTrigger(segment: string): Promise<AgentChatTarget | null> {
+//
+// A workspace asleep has no engine to ask, or one its data is still coming back to: only its id is given.
+export async function resolveAgentTargetForTrigger(segment: string): Promise<AgentChatTarget | { engineAgentId: string; asleepWorkspaceId: number } | null> {
     const target = parseTriggerTarget(segment)
     if (target.kind === 'foreman') {
         if (!(await workspaceHasChiefOfStaff(target.workspaceId))) return null
-        const engine = await findWorkspaceEngine(target.workspaceId)
-        return engine ? { engineAgentId: FOREMAN_AGENT_ID, conn: engine.conn } : null
+        return triggerTargetIn(target.workspaceId, FOREMAN_AGENT_ID)
     }
     const row = await fetchAgentRow(target.agentId)
     if (!row || row.disabled_at || !row.engine_agent_id) return null
-    const engine = await findWorkspaceEngine(row.workspace_id)
-    if (!engine) return null
-    return { engineAgentId: row.engine_agent_id, conn: engine.conn }
+    return triggerTargetIn(row.workspace_id, row.engine_agent_id)
+}
+
+async function triggerTargetIn(workspaceId: number, engineAgentId: string) {
+    const [asleep, engine] = await Promise.all([isWorkspaceAsleep(workspaceId), findWorkspaceEngine(workspaceId)])
+    if (asleep) return { engineAgentId, asleepWorkspaceId: workspaceId }
+    return engine ? { engineAgentId, conn: engine.conn } : null
 }
 
 // Resolve an existing Supabase session row to its engine session id.

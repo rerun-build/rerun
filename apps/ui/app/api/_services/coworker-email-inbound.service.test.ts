@@ -19,6 +19,7 @@ vi.mock('server-only', () => ({}))
 vi.mock('@rerun/cloud/organizations.server', () => ({ organizationsOfCoworkerDomains: async (domains: string[]) => new Map([...organizations.ofDomain].filter(([domain]) => domains.includes(domain))) }))
 vi.mock('@rerun/cloud/coworker-domain.server', () => ({ workspacesOfCoworkerDomains: async (domains: string[]) => new Map([...workspaceDomains.ofDomain].filter(([domain]) => domains.includes(domain))) }))
 vi.mock('@/app/api/_services/workspace-engine.service', () => ({ getWorkspaceConnection: async () => ({ baseUrl: 'http://engine', apiKey: 'k' }) }))
+vi.mock('@/app/api/_services/workspace-sleep.service', () => ({ wakeIfAsleep: vi.fn(async () => false) }))
 vi.mock('@/app/api/_services/member-emails.service', () => ({ memberIdsByEmail: async () => new Map([['jane@acme.com', 'user-jane']]) }))
 vi.mock('@/lib/apps/connections', () => ({ claimQuota: async () => true }))
 vi.mock('@/lib/apps/attachment-tool', () => ({ copyToFiles: async (_target: unknown, _body: unknown, name: string) => ({ path: `attachments/email/${name}`, size: 3 }) }))
@@ -41,6 +42,7 @@ vi.mock('@/lib/engine/client', () => ({
 }))
 
 const { handleReceivedEmail } = await import('./coworker-email-inbound.service')
+const { wakeIfAsleep } = await import('@/app/api/_services/workspace-sleep.service')
 const { openForemanRoutineThread } = await import('@/lib/foreman/conversation')
 
 const ICS = 'BEGIN:VCALENDAR\nBEGIN:VEVENT\nDTSTART:20261216T130000Z\nSUMMARY:Pipeline review\nX-GOOGLE-CONFERENCE:https://meet.google.com/abc-defg-hij\nEND:VEVENT\nEND:VCALENDAR'
@@ -255,6 +257,16 @@ describe('a mail to a coworker’s address', () => {
         engine.outcomes.push({ fired: false, status: 500 })
         const db = world([nora()])
         expect(await handleReceivedEmail(db.client, EVENT)).toEqual({ failed: true })
+        expect(db.writes('app_webhook_events').map(write => write.method)).toEqual(['insert', 'delete'])
+    })
+
+    it('lets Resend deliver again to a workspace asleep, which wakes', async () => {
+        vi.mocked(wakeIfAsleep).mockResolvedValueOnce(true)
+        const deliveries = new Set<string>()
+        const db = world([nora()], deliveries)
+        expect(await handleReceivedEmail(db.client, EVENT)).toEqual({ failed: true })
+        expect(wakeIfAsleep).toHaveBeenCalledWith(7)
+        expect(engine.fires).toHaveLength(0)
         expect(db.writes('app_webhook_events').map(write => write.method)).toEqual(['insert', 'delete'])
     })
 

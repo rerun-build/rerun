@@ -3,6 +3,7 @@ import 'server-only'
 import { memberActor, workspaceActor, type Actor } from '@/app/api/_auth/access'
 import { withAuditCall } from '@/app/api/_services/audit.service'
 import { dispatchAccountTool } from '@/app/api/_services/mcp-account.service'
+import { wakeIfAsleep, WORKSPACE_WAKING } from '@/app/api/_services/workspace-sleep.service'
 import { brandText, brandTools } from '@/lib/brand/text'
 import { workspaceBrand } from '@/lib/brand/workspace'
 import { deleteAgent } from '@/app/api/_services/agent.service'
@@ -119,6 +120,7 @@ export async function handleAccountMcp(req: Request, token: string, { importOnly
         // Answered as a tool that failed, like any other refusal the client's model has to read.
         const retryAfter = workspaceCalls.retryAfterSeconds(String(key.workspaceId))
         if (retryAfter !== null) return rpcResult(id, { content: [{ type: 'text', text: JSON.stringify({ error: tooManyCalls(retryAfter) }) }], isError: true })
+        if (await wakeIfAsleep(key.workspaceId)) return rpcResult(id, { content: [{ type: 'text', text: JSON.stringify({ error: WORKSPACE_WAKING }) }], isError: true })
         try {
             if (isImportKey(key)) assertImportCall(key, name, args)
             const out = withoutCredentialUrls(key, name, await withAuditCall({ source: 'api', ...(key.createdByUserId ? {} : { by: { kind: 'apiKey', keyId: key.keyId, name: key.name } }) }, () => dispatchAccountTool(actor, name, args, { actorUserId: key.createdByUserId, apiKeyId: key.keyId })))

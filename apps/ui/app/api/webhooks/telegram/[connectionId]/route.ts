@@ -2,6 +2,7 @@ import { after } from 'next/server'
 import { handleTelegramUpdate } from '@/app/api/_services/telegram-inbound.service'
 import { TELEGRAM_APP_SLUG } from '@/lib/apps/telegram/connections'
 import type { TelegramUpdate } from '@/lib/apps/telegram/events'
+import { CHANNEL_CONNECTION_COLUMNS } from '@/lib/apps/types'
 import { claimNewDelivery, markDeliveryProcessed, releaseDelivery } from '@/lib/apps/webhook-deliveries'
 import { secretMatches } from '@/lib/secure-compare'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
@@ -20,7 +21,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ connect
     if (!UUID.test(connectionId)) return new Response('Not found', { status: 404 })
 
     const supabase = createServiceRoleClient()
-    const { data: connection } = await selectMaybeSingle(supabase, 'app_connections', ['id', 'workspace_id', 'label', 'status', 'pause_reason', 'provider_account_id', 'provider_member_id', 'provider_credentials', 'provider_webhook_secret', 'connected_by'] as const, { id: connectionId, app_slug: TELEGRAM_APP_SLUG })
+    const { data: connection } = await selectMaybeSingle(supabase, 'app_connections', [...CHANNEL_CONNECTION_COLUMNS, 'provider_webhook_secret', 'connected_by'] as const, { id: connectionId, app_slug: TELEGRAM_APP_SLUG })
     if (!connection?.provider_webhook_secret) return new Response('Not found', { status: 404 })
     if (!secretMatches(req.headers.get('x-telegram-bot-api-secret-token'), connection.provider_webhook_secret)) return Response.json({ error: 'Invalid secret' }, { status: 401 })
 

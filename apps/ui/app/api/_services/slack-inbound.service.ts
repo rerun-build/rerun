@@ -5,6 +5,8 @@ import type { Database } from '@/app/api/database.types'
 import { memberActor } from '@/app/api/_auth/access'
 import { ApiError } from '@/lib/api-error'
 import { conversationAt, recentConversation, startChannelTurn, type ChannelConversation, type ChannelTurnOutcome } from '@/app/api/_services/channel-turn.service'
+import { holdWhileAsleep } from '@/app/api/_services/held-signals.service'
+import { wakeIfAsleep, WORKSPACE_WAKING } from '@/app/api/_services/workspace-sleep.service'
 import { replyAs } from '@/app/api/_services/reply.service'
 import { memberIdsByEmail } from '@/app/api/_services/member-emails.service'
 import { channelAnswers, conversationTitle } from '@/lib/apps/channel-conversation'
@@ -163,6 +165,8 @@ export async function handleSlackEvent(supabase: Client, connection: SlackConnec
         if (asked) await say(answers.archived)
         return
     }
+    // Kept until the machine is back, then handled as if it had just come in: the 👀 says it was seen.
+    if (await holdWhileAsleep(connection.workspace_id, { kind: 'slack', connectionId: connection.id, envelope })) return react(botToken, event.channel, event.ts, 'eyes')
     if (!(await claimQuota(supabase, connectionScope(connection.id), 'wake', [dayKey(now)], [DAILY_WAKE_LIMIT]))) {
         if (asked) await say(answers.limitReached)
         return
@@ -248,6 +252,7 @@ export async function handleSlackInteraction(supabase: Client, connection: Slack
     const author: MessageAuthor = { id: actor.userId, name: (sender.memberId ? sender.name : `${sender.name} (Slack)`).slice(0, 80), ...(sender.timezone ? { timezone: sender.timezone } : {}) }
     const reply = action.decision === 'answer' ? { action: 'reply' as const, toolCallId: action.toolCallId, text: action.answer ?? '' } : { action: action.decision, toolCallId: action.toolCallId }
 
+    if (await wakeIfAsleep(connection.workspace_id)) return ephemeral(botToken, channel, clicker, WORKSPACE_WAKING)
     try {
         const { runId } = await replyAs(actor, author, session.id, reply)
         await supabase.from('sessions').update<SessionUpdate>({ channel_run_id: runId }).eq('id', session.id)

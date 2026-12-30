@@ -1,5 +1,7 @@
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import { ensureSessionRow } from '@/app/api/_services/chat.service'
+import { holdWhileAsleep } from '@/app/api/_services/held-signals.service'
+import { wakeIfAsleep } from '@/app/api/_services/workspace-sleep.service'
 import { claimQuota, markNeedsReconnect } from '@/lib/apps/connections'
 import { slackApi } from '@/lib/apps/slack/client'
 import { sealAppSecrets } from '@/lib/apps/slack/connections'
@@ -16,6 +18,8 @@ import { handleSlackEvent, handleSlackInteraction, type SlackConnection } from '
 vi.mock('@/app/api/_services/chat.service', () => ({ ensureSessionRow: vi.fn(async () => 'row-new') }))
 vi.mock('@/app/api/_services/notification-audience.service', () => ({ recordSessionParticipant: vi.fn() }))
 vi.mock('@/app/api/_services/workspace-engine.service', () => ({ getWorkspaceConnection: vi.fn(async () => ({ baseUrl: 'http://engine', apiKey: 'k' })) }))
+vi.mock('@/app/api/_services/held-signals.service', () => ({ holdWhileAsleep: vi.fn(async () => false) }))
+vi.mock('@/app/api/_services/workspace-sleep.service', () => ({ wakeIfAsleep: vi.fn(async () => false), WORKSPACE_WAKING: 'getting ready' }))
 vi.mock('@/lib/apps/analytics', () => ({ reportWorkspaceEvent: vi.fn() }))
 vi.mock('@/lib/apps/connections', () => ({ claimQuota: vi.fn(async () => true), connectionScope: (id: string) => `connection:${id}`, markNeedsReconnect: vi.fn() }))
 vi.mock('@/lib/apps/slack/client', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/apps/slack/client')>()), slackApi: vi.fn() }))
@@ -284,6 +288,15 @@ describe('handleSlackEvent', () => {
         expect(startChat).not.toHaveBeenCalled()
         expect(slackApi).not.toHaveBeenCalled()
     })
+
+    it('keeps a message for a workspace asleep, seen but not answered yet', async () => {
+        vi.mocked(holdWhileAsleep).mockResolvedValueOnce(true)
+        await handleSlackEvent(database(), connection(), mention)
+        expect(holdWhileAsleep).toHaveBeenCalledWith(7, { kind: 'slack', connectionId: 'c1', envelope: mention })
+        expect(calls('reactions.add')[0]).toEqual({ channel: 'C1', timestamp: '1765000000.000100', name: 'eyes' })
+        expect(claimQuota).not.toHaveBeenCalled()
+        expect(startChat).not.toHaveBeenCalled()
+    })
 })
 
 describe('handleSlackInteraction', () => {
@@ -369,5 +382,14 @@ describe('handleSlackInteraction', () => {
         tables.sessions.push({ id: 'row-9', agent_id: 'agent-1', channel: 'slack:T1:C9:1765000000.000100' })
         await handleSlackInteraction(database(), clicking(), click('approval', 'approve', undefined, 'row-9'))
         expect(replyAs).not.toHaveBeenCalled()
+    })
+
+    it('wakes a workspace asleep and asks to click again', async () => {
+        withSession()
+        vi.mocked(wakeIfAsleep).mockResolvedValueOnce(true)
+        await handleSlackInteraction(database(), clicking(), click('approval', 'approve'))
+        expect(wakeIfAsleep).toHaveBeenCalledWith(7)
+        expect(replyAs).not.toHaveBeenCalled()
+        expect(calls('chat.postEphemeral')[0]).toMatchObject({ text: 'getting ready' })
     })
 })

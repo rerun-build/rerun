@@ -5,6 +5,7 @@ import type { Database } from '@/app/api/database.types'
 import { memberActor } from '@/app/api/_auth/access'
 import { callableFromChannel } from '@/app/api/_services/channel-turn.service'
 import { replyAs } from '@/app/api/_services/reply.service'
+import { wakeIfAsleep, WORKSPACE_WAKING } from '@/app/api/_services/workspace-sleep.service'
 import { ApiError } from '@/lib/api-error'
 import { answerIndexOf, type PendingQuestion } from '@/lib/apps/telegram/cards'
 import { answerCallbackQuery, editMessageReplyMarkup } from '@/lib/apps/telegram/client'
@@ -68,6 +69,10 @@ export async function handleTelegramCallback(supabase: Client, connection: Callb
     }
 
     const author: MessageAuthor = { id: actor.userId, name: `${senderName(query.from)} (Telegram)`.slice(0, 80) }
+    if (await wakeIfAsleep(connection.workspace_id)) {
+        await toast(WORKSPACE_WAKING)
+        return
+    }
     try {
         const boxRun = { person: { callableAgentIds: await callableFromChannel(supabase, connection.workspace_id, agent.space_id) }, privateSetup: true }
         const { runId } = await replyAs(actor, author, session.id, { action: 'reply', toolCallId: pending.toolCallId, text: option }, boxRun)

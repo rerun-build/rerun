@@ -2,6 +2,8 @@ import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import { memberActor } from '@/app/api/_auth/access'
 import { callableFromChannel } from '@/app/api/_services/channel-turn.service'
 import { replyAs } from '@/app/api/_services/reply.service'
+import { wakeIfAsleep } from '@/app/api/_services/workspace-sleep.service'
+import { answerCallbackQuery } from '@/lib/apps/telegram/client'
 import { sealBotToken } from '@/lib/apps/telegram/connections'
 import { fakeSupabase, keeps } from '@/test/supabase-fake'
 import { handleTelegramCallback } from './telegram-callback.service'
@@ -9,6 +11,7 @@ import { handleTelegramCallback } from './telegram-callback.service'
 vi.mock('@/app/api/_auth/access', () => ({ memberActor: vi.fn() }))
 vi.mock('@/app/api/_services/reply.service', () => ({ replyAs: vi.fn(async () => ({ runId: 'run-2' })) }))
 vi.mock('@/app/api/_services/channel-turn.service', () => ({ callableFromChannel: vi.fn(async () => ['eng-lea', 'foreman']) }))
+vi.mock('@/app/api/_services/workspace-sleep.service', () => ({ wakeIfAsleep: vi.fn(async () => false), WORKSPACE_WAKING: 'getting ready' }))
 vi.mock('@/lib/brand/workspace', () => ({ workspaceBrand: vi.fn(async () => ({ name: 'Rerun' })) }))
 vi.mock('@/lib/apps/telegram/client', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/apps/telegram/client')>()), answerCallbackQuery: vi.fn(async () => true), editMessageReplyMarkup: vi.fn(async () => true) }))
 
@@ -59,5 +62,12 @@ describe('handleTelegramCallback', () => {
         tables.app_connection_chats[0].pending_question = null
         await handleTelegramCallback(database(), connection(), click)
         expect(replyAs).not.toHaveBeenCalled()
+    })
+
+    it('wakes a workspace asleep and leaves the question open', async () => {
+        vi.mocked(wakeIfAsleep).mockResolvedValueOnce(true)
+        await handleTelegramCallback(database(), connection(), click)
+        expect(replyAs).not.toHaveBeenCalled()
+        expect(vi.mocked(answerCallbackQuery).mock.calls[0]).toContain('getting ready')
     })
 })

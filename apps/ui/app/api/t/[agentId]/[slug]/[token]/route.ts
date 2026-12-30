@@ -1,13 +1,13 @@
 import { after } from 'next/server'
 
 import { resolveAgentTargetForTrigger } from '@/app/api/_services/chat.service'
-import { fireTrigger } from '@/lib/engine/client'
+import { answeredBeforeSleep, holdSignal } from '@/app/api/_services/held-signals.service'
+import { fireTrigger, type TriggerFirePayload } from '@/lib/engine/client'
 import type { EngineTriggerMethod } from '@/lib/engine/types'
 import { isPassiveVisit } from '@/lib/triggers/passive-visit'
+import { emitTriggerReceived } from '@/lib/triggers/received'
 import { workspaceFeaturesOf } from '@/lib/workspace/features.server'
 import { forwardedHeaders, MAX_TRIGGER_BODY_BYTES, readBodyCapped } from '@/lib/triggers/webhook'
-import { emitCoworkerEvent } from '@/lib/webhooks/hub-events'
-import { conversationUrl } from '@/lib/webhooks/payload'
 
 // Public webhook endpoint. It is the front door of a trigger: it resolves the agent, forwards the
 // caller's payload to the space's engine, and answers immediately with the run id. The engine owns
@@ -23,6 +23,19 @@ type Params = { params: Promise<{ agentId: string; slug: string; token: string }
 
 function notFound(): Response {
     return Response.json({ error: 'Not found' }, { status: 404 })
+}
+
+// The workspace sleeps: the call is kept and wakes it, for an address its engine answered at. Its
+// method, its signature and its delivery id are checked by the engine once it is back.
+async function holdCall(workspaceId: number, engineAgentId: string, slug: string, call: TriggerFirePayload): Promise<Response> {
+    if (!(await answeredBeforeSleep(workspaceId, engineAgentId, slug, call.token))) return notFound()
+    try {
+        await holdSignal(workspaceId, { kind: 'trigger', engineAgentId, slug, call })
+    } catch (err) {
+        console.error(`[trigger] ${slug} not kept for a workspace asleep:`, err instanceof Error ? err.message : err)
+        return Response.json({ error: 'Try again in a minute' }, { status: 503, headers: { 'Retry-After': '60' } })
+    }
+    return Response.json({ runId: null, sessionId: null, trigger: slug, queued: true }, { status: 200 })
 }
 
 async function handle(req: Request, ctx: Params): Promise<Response> {
@@ -42,28 +55,25 @@ async function handle(req: Request, ctx: Params): Promise<Response> {
     const target = await resolveAgentTargetForTrigger(agentId)
     if (!target) return notFound()
     // The organization closed incoming webhooks for its client: the address is gone, as if it never was.
-    if (target.conn.workspaceId && !(await workspaceFeaturesOf(target.conn.workspaceId)).triggers) {
-        console.info(`[trigger] ${agentId}/${slug} not fired: incoming webhooks are off for workspace ${target.conn.workspaceId}`)
+    const workspaceId = 'asleepWorkspaceId' in target ? target.asleepWorkspaceId : target.conn.workspaceId
+    if (workspaceId && !(await workspaceFeaturesOf(workspaceId)).triggers) {
+        console.info(`[trigger] ${agentId}/${slug} not fired: incoming webhooks are off for workspace ${workspaceId}`)
         return notFound()
     }
 
-    const url = new URL(req.url)
+    const call: TriggerFirePayload = {
+        token,
+        method: req.method as EngineTriggerMethod,
+        query: new URL(req.url).search.replace(/^\?/, ''),
+        contentType: req.headers.get('content-type') ?? '',
+        body: raw,
+        bodyBytes,
+        headers: forwardedHeaders(req.headers),
+    }
+    if ('asleepWorkspaceId' in target) return holdCall(target.asleepWorkspaceId, target.engineAgentId, slug, call)
+
     try {
-        const outcome = await fireTrigger(
-            target.conn,
-            target.engineAgentId,
-            slug,
-            {
-                token,
-                method: req.method as EngineTriggerMethod,
-                query: url.search.replace(/^\?/, ''),
-                contentType: req.headers.get('content-type') ?? '',
-                body: raw,
-                bodyBytes,
-                headers: forwardedHeaders(req.headers),
-            },
-            AbortSignal.timeout(FIRE_TIMEOUT_MS),
-        )
+        const outcome = await fireTrigger(target.conn, target.engineAgentId, slug, call, AbortSignal.timeout(FIRE_TIMEOUT_MS))
         if (!outcome.fired) {
             // A held message, or a delivery already taken in, answers like any accepted one, without
             // the ids of its conversation. A caller the trigger verified knows the secret already: it
@@ -74,20 +84,7 @@ async function handle(req: Request, ctx: Params): Promise<Response> {
             const allow = outcome.allow ?? []
             return Response.json({ error: 'Method not allowed' }, { status: 405, headers: allow.length ? { Allow: allow.join(', ') } : undefined })
         }
-        const { runId, sessionId } = outcome
-        const { workspaceId } = target.conn
-        // Once fired: the engine verified the token, so this call really reached the trigger.
-        if (workspaceId)
-            after(() =>
-                emitCoworkerEvent(
-                    { workspaceId, engineAgentId: target.engineAgentId },
-                    {
-                        type: 'trigger.received',
-                        dedupKey: `trig:${runId}`,
-                        data: (origin, rowId) => ({ trigger: { slug, method: req.method, body_bytes: bodyBytes, run_id: runId, conversation_id: sessionId ?? null, url: sessionId ? conversationUrl(origin, rowId, sessionId) : null } }),
-                    },
-                ),
-            )
+        if (workspaceId) after(() => emitTriggerReceived({ workspaceId, engineAgentId: target.engineAgentId, slug, method: req.method, bodyBytes, outcome }))
         return Response.json({ runId: outcome.runId, sessionId: outcome.sessionId, trigger: slug, ...(outcome.queued ? { queued: true } : {}) }, { status: 200 })
     } catch (err) {
         console.error(`[trigger] ${agentId}/${slug} failed:`, err instanceof Error ? err.message : err)

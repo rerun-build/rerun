@@ -2,6 +2,7 @@ import { after } from 'next/server'
 import { handleSlackInteraction, type SlackInteraction } from '@/app/api/_services/slack-inbound.service'
 import { SLACK_APP_SLUG } from '@/lib/apps/slack/config-token'
 import { verifySlackSignature } from '@/lib/apps/slack/signature'
+import { CHANNEL_CONNECTION_COLUMNS } from '@/lib/apps/types'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 
@@ -18,7 +19,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ connect
     const rawBody = await req.text()
 
     const supabase = createServiceRoleClient()
-    const { data: connection } = await selectMaybeSingle(supabase, 'app_connections', ['id', 'workspace_id', 'label', 'status', 'pause_reason', 'provider_account_id', 'provider_member_id', 'provider_credentials', 'provider_webhook_secret', 'connected_by'] as const, { id: connectionId, app_slug: SLACK_APP_SLUG })
+    const { data: connection } = await selectMaybeSingle(supabase, 'app_connections', [...CHANNEL_CONNECTION_COLUMNS, 'provider_webhook_secret', 'connected_by'] as const, { id: connectionId, app_slug: SLACK_APP_SLUG })
     if (!connection?.provider_webhook_secret) return new Response('Not found', { status: 404 })
 
     const verdict = verifySlackSignature({ signingSecret: connection.provider_webhook_secret, timestamp: req.headers.get('x-slack-request-timestamp'), signature: req.headers.get('x-slack-signature'), rawBody })

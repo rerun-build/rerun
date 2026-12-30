@@ -1,5 +1,6 @@
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import { ensureSessionRow } from '@/app/api/_services/chat.service'
+import { holdWhileAsleep } from '@/app/api/_services/held-signals.service'
 import { claimQuota } from '@/lib/apps/connections'
 import { readTelegramAttachment } from '@/lib/apps/telegram/attachments'
 import { sendMessage, setMessageReaction } from '@/lib/apps/telegram/client'
@@ -13,6 +14,7 @@ vi.mock('@/app/api/_services/chat.service', () => ({ ensureSessionRow: vi.fn(asy
 vi.mock('@/app/api/_services/notification-audience.service', () => ({ recordSessionParticipant: vi.fn() }))
 vi.mock('@/app/api/_services/workspace-engine.service', () => ({ getWorkspaceConnection: vi.fn(async () => ({ baseUrl: 'http://engine', apiKey: 'k' })) }))
 vi.mock('@/app/api/_services/telegram-callback.service', () => ({ handleTelegramCallback: vi.fn() }))
+vi.mock('@/app/api/_services/held-signals.service', () => ({ holdWhileAsleep: vi.fn(async () => false) }))
 vi.mock('@/lib/apps/analytics', () => ({ reportWorkspaceEvent: vi.fn() }))
 vi.mock('@/lib/apps/connections', () => ({ claimQuota: vi.fn(async () => true), connectionScope: (id: string) => `connection:${id}` }))
 vi.mock('@/lib/apps/telegram/attachments', () => ({ readTelegramAttachment: vi.fn(async () => []) }))
@@ -80,7 +82,7 @@ beforeEach(() => {
 
 describe('handleTelegramUpdate', () => {
     it('starts a conversation on a private message, as someone outside the workspace, tied to the chat', async () => {
-        await handleTelegramUpdate(database(), connection(), { update_id: 1, message: dm() }, new Date('2026-12-24T10:00:00Z'))
+        await handleTelegramUpdate(database(), connection(), { update_id: 1, message: dm() }, { now: new Date('2026-12-24T10:00:00Z') })
 
         const [, engineAgentId, body] = vi.mocked(startChat).mock.calls[0]
         expect(engineAgentId).toBe('eng-lea')
@@ -94,14 +96,14 @@ describe('handleTelegramUpdate', () => {
 
     it('continues the last conversation of the chat within two hours', async () => {
         tables.sessions = [{ id: 'row-1', agent_id: 'agent-1', engine_session_id: 'eng-session-0', channel: 'telegram:555:42:0:5', last_message_at: '2026-12-24T09:30:00Z', updated_at: '2026-12-24T09:30:00Z', archived_at: null }]
-        await handleTelegramUpdate(database(), connection(), { update_id: 2, message: dm() }, new Date('2026-12-24T10:00:00Z'))
+        await handleTelegramUpdate(database(), connection(), { update_id: 2, message: dm() }, { now: new Date('2026-12-24T10:00:00Z') })
         expect(vi.mocked(startChat).mock.calls[0][2]).toMatchObject({ sessionId: 'eng-session-0' })
         expect(tables.sessions[0]).toMatchObject({ channel: 'telegram:555:42:0:5', channel_run_id: 'run-1' })
     })
 
     it('answers in the topic it was mentioned in, and keeps the topic’s name', async () => {
         const mention = dm({ chat: group, is_topic_message: true, message_thread_id: 77, text: '@lea_acme_bot status?', entities: [{ type: 'mention', offset: 0, length: 13 }], reply_to_message: { message_id: 77, chat: group, date: 1, forum_topic_created: { name: 'Leads' } } })
-        await handleTelegramUpdate(database(), connection(), { update_id: 3, message: mention }, new Date('2026-12-24T10:00:00Z'))
+        await handleTelegramUpdate(database(), connection(), { update_id: 3, message: mention }, { now: new Date('2026-12-24T10:00:00Z') })
         expect(vi.mocked(startChat).mock.calls[0][2].message).toContain('where="a mention in the group Acme sales, topic Leads"')
         expect(tables.sessions).toEqual([])
         expect(tables.app_connection_chats[0]).toMatchObject({ chat_id: '-1001234', topic_id: 77, kind: 'topic', topic_title: 'Leads' })
@@ -137,7 +139,7 @@ describe('handleTelegramUpdate', () => {
         try {
             vi.mocked(readTelegramAttachment).mockImplementation(async ({ message }) => [`[photo: photo-${message.message_id}.jpg]`])
             const item = (messageId: number, caption?: string): TelegramMessage => ({ ...dm({ message_id: messageId, chat: group, text: undefined, media_group_id: 'album-1', photo: [{ file_id: `p${messageId}`, file_unique_id: `u${messageId}`, width: 1, height: 1 }] }), ...(caption ? { caption, caption_entities: [{ type: 'mention', offset: 0, length: 13 }] } : {}) })
-            const handled = [item(21, '@lea_acme_bot which one?'), item(22), item(23)].map((message, index) => handleTelegramUpdate(database(), connection(), { update_id: 20 + index, message }, new Date('2026-12-24T10:00:00Z')))
+            const handled = [item(21, '@lea_acme_bot which one?'), item(22), item(23)].map((message, index) => handleTelegramUpdate(database(), connection(), { update_id: 20 + index, message }, { now: new Date('2026-12-24T10:00:00Z') }))
             await vi.runAllTimersAsync()
             await Promise.all(handled)
 
@@ -170,5 +172,22 @@ describe('handleTelegramUpdate', () => {
         tables.app_connection_chats = [{ connection_id: 'c1', chat_id: '-1001234', topic_id: 0, left_at: null }]
         await handleTelegramUpdate(database(), connection(), { update_id: 9, my_chat_member: { chat: group, from: paul, date: 1765000000, new_chat_member: { status: 'kicked', user: { id: 555, is_bot: true, first_name: 'Léa' } } } })
         expect(tables.app_connection_chats[0].left_at).toBe('2025-12-06T05:46:40.000Z')
+    })
+
+    it('keeps a message for a workspace asleep with the photos sent beside it, seen but not answered yet', async () => {
+        vi.mocked(holdWhileAsleep).mockResolvedValueOnce(true)
+        const update = { update_id: 40, message: dm() }
+        await handleTelegramUpdate(database(), connection(), update)
+        expect(holdWhileAsleep).toHaveBeenCalledWith(7, { kind: 'telegram', connectionId: 'c1', update, album: [update.message] })
+        expect(setMessageReaction).toHaveBeenCalledOnce()
+        expect(claimQuota).not.toHaveBeenCalled()
+        expect(startChat).not.toHaveBeenCalled()
+    })
+
+    it('answers a kept album at once, without waiting for its photos again', async () => {
+        const photos = [dm({ message_id: 50, media_group_id: 'g1', text: undefined, caption: 'which one?' }), dm({ message_id: 51, media_group_id: 'g1', text: undefined })]
+        await handleTelegramUpdate(database(), connection(), { update_id: 41, message: photos[0] }, { album: photos })
+        expect(startChat).toHaveBeenCalledOnce()
+        expect(readTelegramAttachment).toHaveBeenCalledTimes(2)
     })
 })

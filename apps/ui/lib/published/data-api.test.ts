@@ -2,18 +2,20 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn(() => ({})) }))
 
-const { selectMaybeSingle, selectMany, claimDataRead, claimDataWrite, getWorkspaceConnection, engine } = vi.hoisted(() => ({
+const { selectMaybeSingle, selectMany, claimDataRead, claimDataWrite, getWorkspaceConnection, wakeIfAsleep, engine } = vi.hoisted(() => ({
     selectMaybeSingle: vi.fn(),
     selectMany: vi.fn(),
     claimDataRead: vi.fn(),
     claimDataWrite: vi.fn(),
     getWorkspaceConnection: vi.fn(),
+    wakeIfAsleep: vi.fn(),
     engine: { listDbTables: vi.fn(), readDbTableRows: vi.fn(), insertDbTableRow: vi.fn(), updateDbTableRow: vi.fn() },
 }))
 
 vi.mock('@/supabase/supabase-helpers', () => ({ selectMaybeSingle, selectMany }))
 vi.mock('@/lib/published/codes', () => ({ claimDataRead, claimDataWrite }))
 vi.mock('@/app/api/_services/workspace-engine.service', async () => ({ getWorkspaceConnection, ...(await import('@/app/api/_services/no-engine-error')) }))
+vi.mock('@/app/api/_services/workspace-sleep.service', () => ({ wakeIfAsleep }))
 vi.mock('@/lib/engine/client', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/engine/client')>()), ...engine }))
 
 const { answerDataRequest } = await import('./data-api')
@@ -38,6 +40,7 @@ function call(method: string, path: string, body?: unknown, headers: Record<stri
 beforeEach(() => {
     vi.clearAllMocks()
     getWorkspaceConnection.mockResolvedValue({ baseUrl: 'http://engine', apiKey: 'k' })
+    wakeIfAsleep.mockResolvedValue(false)
     selectMaybeSingle.mockResolvedValue({ data: { engine_agent_id: 'ana' } })
     selectMany.mockResolvedValue({ data: [{ id: COWORKER, engine_agent_id: 'ana' }] })
     claimDataRead.mockResolvedValue(true)
@@ -93,6 +96,13 @@ describe('reading', () => {
         const refused = await call('GET', 'tables/clients/rows')
         expect(refused.status).toBe(400)
         expect(await refused.json()).toEqual({ error: 'Column not found: ghost' })
+    })
+
+    it('wakes a workspace asleep for its visitor, and asks the page to try again', async () => {
+        wakeIfAsleep.mockResolvedValue(true)
+        expect((await call('GET', 'tables/clients/rows')).status).toBe(503)
+        expect(wakeIfAsleep).toHaveBeenCalledWith(12)
+        expect(getWorkspaceConnection).not.toHaveBeenCalled()
     })
 
     it('refuses a coworker database outside the workspace of the page', async () => {
