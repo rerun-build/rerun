@@ -1,12 +1,12 @@
 import 'server-only'
 import { markWorkToolConnected } from '@/app/api/_services/getting-started.service'
-import { agentKindPolicy, reportBestEffortFailure } from '@rerun/contracts'
+import { ADDON_EVENTS, agentKindPolicy, reportBestEffortFailure } from '@rerun/contracts'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { assertPermissionOnAgent } from '@/app/api/_auth/permissions'
 import { AuthorizationError, requireWorkspaceContext } from '@/app/api/_auth/ownership'
 import type { Database } from '@/app/api/database.types'
-import { AppActionError, assertCanConnect, claimLoginAttempt, claimSubscriberTrial, ensureWorkspaceApp, openConnection } from '@/app/api/_services/apps.service'
-import { allowanceOf, readSlotState, slotsToKeep } from '@/ee/services/app-slots.service'
+import { AppActionError, assertCanConnect, claimLoginAttempt, ensureWorkspaceApp, openConnection } from '@/app/api/_services/apps.service'
+import { readCoworkerAppAccess } from '@/app/api/_services/coworker-app-access.service'
 import { reportWorkspaceEvent } from '@/lib/apps/analytics'
 import { syncAppConnector, unbindConnection } from '@/lib/apps/bindings'
 import { updateConnection } from '@/lib/apps/connections'
@@ -17,8 +17,6 @@ import { requestSlackIcon } from '@/lib/apps/slack/icon-request'
 import { SLACK_BOT_SCOPES, coworkerManifest, slackPaths } from '@/lib/apps/slack/manifest'
 import { slackHubUrl } from '@/lib/apps/slack/profile'
 import { openOAuthState, sealOAuthState, type SlackOAuthState } from '@/lib/apps/slack/oauth-state'
-import { addTrialSlot } from '@/lib/apps/stripe-slots'
-import { resumeLifetimeAddons } from '@/ee/services/lifetime-addons.service'
 import { workspaceBrand } from '@/lib/brand/workspace'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
@@ -54,8 +52,7 @@ async function liveSlackConnections(supabase: Client, workspaceId: number) {
  */
 export async function connectSlackWorkspace(refreshToken: string): Promise<{ teamId: string }> {
     const { workspace, supabase } = await requireWorkspaceContext()
-    const state = await readSlotState(supabase, workspace.id, SLUG)
-    assertCanConnect(state, SLUG)
+    assertCanConnect(await readCoworkerAppAccess(supabase, workspace.id, SLUG), SLUG)
 
     let adopted: Awaited<ReturnType<typeof adoptConfigToken>>
     try {
@@ -126,10 +123,9 @@ async function coworkerConnection(supabase: Client, workspaceId: number, agentId
 export type AddToSlackOutcome = { connectionId: string; authorizeUrl: string }
 
 /**
- * Creates the coworker's own app in the workspace's Slack and answers the link that allows it. The
- * row holds a slot from here on, as a LinkedIn account being connected does; the free trial and the
- * slot added to the bill wait for the app to be allowed. A coworker already on its way (waiting to
- * be allowed, or to be allowed again) gets a fresh link to the same app.
+ * Creates the coworker's own app in the workspace's Slack and answers the link that allows it. A
+ * coworker already on its way (waiting to be allowed, or to be allowed again) gets a fresh link to
+ * the same app.
  */
 export async function addCoworkerToSlack(agentId: string): Promise<AddToSlackOutcome> {
     const { agent: owned } = await assertPermissionOnAgent(agentId, 'apps.connect')
@@ -146,13 +142,7 @@ export async function addCoworkerToSlack(agentId: string): Promise<AddToSlackOut
     }
     if (current) throw new AppActionError('duplicate', 'slackAlreadyInSlack', { name: coworker.name })
 
-    const state = await readSlotState(supabase, workspace.id, SLUG)
-    assertCanConnect(state, SLUG)
-    if (allowanceOf(state) === 'buy_slot') {
-        // A client workspace never buys a slot: the organization that runs it gives them.
-        if (state.organization) throw new AppActionError('needs_slot', 'slackSlotsTakenManaged', { organization: (await workspaceBrand(workspace.id)).name })
-        throw new AppActionError('needs_slot', 'slackSlotsTaken')
-    }
+    assertCanConnect(await readCoworkerAppAccess(supabase, workspace.id, SLUG), SLUG)
     const configToken = await configTokenOrRefusal(supabase, workspace.id)
     await claimLoginAttempt(supabase, workspace.id, SLUG)
 
@@ -175,11 +165,11 @@ export async function addCoworkerToSlack(agentId: string): Promise<AddToSlackOut
         provider_webhook_secret: created.signingSecret,
         provider_credentials: sealAppSecrets({ clientId: created.clientId, clientSecret: created.clientSecret }),
     })
-    const { error } = await supabase.from('app_connection_agents').insert<BindingInsert>({ agent_id: coworker.id, app_slug: SLUG, connection_id: connectionId })
+    const { error } = await supabase.from('app_connection_agents').insert<BindingInsert>({ agent_id: coworker.id, app_slug: SLUG, connection_id: connectionId, wake_on_events: [...ADDON_EVENTS.slack] })
     if (error) throw new Error(error.message)
 
     await requestSlackIcon(connectionId)
-    await reportWorkspaceEvent(supabase, workspace.id, 'app_slack_coworker_added', { allowance: allowanceOf(state) })
+    await reportWorkspaceEvent(supabase, workspace.id, 'app_slack_coworker_added', {})
     return { connectionId, authorizeUrl: authorizeUrlOf(created.authorizeUrl, sealOAuthState({ connectionId, workspaceId: workspace.id, userId })) }
 }
 
@@ -191,7 +181,7 @@ function authorizeBaseUrl(clientId: string): string {
     return url.toString()
 }
 
-type SlackAuthorizationOutcome = { status: 'connected'; agentName: string; trialEndsAt: string | null } | { status: 'refused' | 'invalid'; code: 'slackNotAllowed' | 'slackLinkExpired' | 'slackAllowedInOtherSlack' | 'slackSlotsTaken' | 'appTrialUsed' | 'connectionFailedRetry'; agentName: string | null }
+type SlackAuthorizationOutcome = { status: 'connected'; agentName: string } | { status: 'refused' | 'invalid'; code: 'slackNotAllowed' | 'slackLinkExpired' | 'slackAllowedInOtherSlack' | 'connectionFailedRetry'; agentName: string | null }
 
 // `workspaceId` says which app the person goes back to, the workspace's own brand. Null when the
 // state names none.
@@ -199,9 +189,8 @@ export type SlackAuthorization = SlackAuthorizationOutcome & { workspaceId: numb
 
 /**
  * Slack's answer once someone allowed (or refused) a coworker's app: the code is traded for the bot
- * token, the app checked to be the one this row created and to sit in the workspace's Slack, then
- * the slot settled the way a LinkedIn account's is. Runs from the callback route with the sealed
- * state as its only authority.
+ * token, the app checked to be the one this row created and to sit in the workspace's Slack. Runs
+ * from the callback route with the sealed state as its only authority.
  */
 // `origin` is where Slack sent the browser back: the code is only traded against that same address,
 // Rerun's or an agency's, whichever the app's manifest named when it was created.
@@ -235,29 +224,7 @@ async function settleSlackAuthorization(state: SlackOAuthState, code: string | n
     }
 
     const reconnecting = row.status === 'needs_reconnect'
-    let trialEndsAt: string | null = null
-    let allowance = 'reconnect'
-    if (!reconnecting) {
-        const slots = await readSlotState(supabase, state.workspaceId, SLUG)
-        allowance = allowanceOf(slots, row.id)
-        if (allowance === 'buy_slot') {
-            await revokeToken(grant.botToken).catch(err => reportBestEffortFailure(err, 'slack token not revoked'))
-            return { status: 'refused', code: 'slackSlotsTaken', agentName: row.label }
-        }
-        try {
-            if (allowance === 'subscriber_trial') trialEndsAt = await claimSubscriberTrial(supabase, SLUG, state.workspaceId, grant.teamId)
-        } catch (err) {
-            if (err instanceof AppActionError && err.reason === 'trial_used') {
-                await revokeToken(grant.botToken).catch(err => reportBestEffortFailure(err, 'slack token not revoked'))
-                return { status: 'refused', code: 'appTrialUsed', agentName: row.label }
-            }
-            throw err
-        }
-        if (allowance === 'workspace_trial_slot' && slots.subscription) await addTrialSlot(slots.subscription, 'slack_slot', `trial-slot-${row.id}`)
-        const kept = slotsToKeep(slots, row.id)
-        if (kept) await resumeLifetimeAddons(kept)
-        await ensureWorkspaceApp(supabase, SLUG, state.workspaceId, trialEndsAt)
-    }
+    if (!reconnecting) await ensureWorkspaceApp(supabase, SLUG, state.workspaceId, null)
 
     await supabase.from('workspace_apps').update<WorkspaceAppUpdate>({ provider_team_id: grant.teamId, provider_team_name: grant.teamName, updated_at: new Date().toISOString() }).eq('workspace_id', state.workspaceId).eq('app_slug', SLUG)
     await updateConnection(supabase, row.id, {
@@ -271,20 +238,18 @@ async function settleSlackAuthorization(state: SlackOAuthState, code: string | n
 
     const { data: binding } = await selectMaybeSingle(supabase, 'app_connection_agents', ['agent_id'] as const, { connection_id: row.id })
     if (binding) {
-        await installService(binding.agent_id, SERVICE_SLUG, {}, undefined, { kind: 'workspace', workspaceId: state.workspaceId }).catch(err => console.warn('[apps:slack] the Slack Pro service was not installed', err))
+        await installService(binding.agent_id, SERVICE_SLUG, {}, undefined, { kind: 'workspace', workspaceId: state.workspaceId }).catch(err => console.warn('[apps:slack] the Slack service was not installed', err))
         await syncAppConnector(supabase, binding.agent_id, SLUG).catch(err => console.warn('[apps:slack] connector left as it was', err))
     }
     markWorkToolConnected(state.workspaceId)
-    await reportWorkspaceEvent(supabase, state.workspaceId, 'app_connected', { workspace_id: state.workspaceId, app: SLUG, allowance, reconnect: reconnecting })
-    if (trialEndsAt) await reportWorkspaceEvent(supabase, state.workspaceId, 'app_trial_started', { app: SLUG })
-    return { status: 'connected', agentName: row.label ?? '', trialEndsAt }
+    await reportWorkspaceEvent(supabase, state.workspaceId, 'app_connected', { workspace_id: state.workspaceId, app: SLUG, reconnect: reconnecting })
+    return { status: 'connected', agentName: row.label ?? '' }
 }
 
 /**
- * Takes the coworker out of Slack: its app is revoked and deleted there, its row deleted here and
- * its slot freed for another coworker (it stays on the bill until removed from Billing, as for any
- * app). When the Slack app cannot be deleted now (no configuration token), the row still goes and
- * the daily task deletes the app once a token is back.
+ * Takes the coworker out of Slack: its app is revoked and deleted there, its row deleted here. When the
+ * Slack app cannot be deleted now (no configuration token), the row still goes and the daily task
+ * deletes the app once a token is back.
  */
 export async function removeCoworkerFromSlack(connectionId: string): Promise<void> {
     const { workspace, supabase } = await requireWorkspaceContext()

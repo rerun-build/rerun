@@ -9,7 +9,7 @@
         "cards.pro.yearlyTerms": "Under the trial button: \"free\" a zero price, \"total\" the yearly price with the add-ons picked.",
         "cards.pro.rows.apps": "\"connectors\" is a number of apps followed by a plus, e.g. \"3,000+\".",
         "cards.machineSpec": "The size of the machine included: \"vcpus\" processors, \"memory\" and \"disk\" in gigabytes.",
-        "cards.addOnPrice": "Price of an add-on: \"price\" e.g. \"$10\", \"interval\" is yearly or monthly, \"per\" is account, number or coworker.",
+        "cards.addOnPrice": "Price of an add-on: \"price\" e.g. \"$10\", \"interval\" is yearly or monthly, \"per\" is account or number.",
         "cards.whiteLabel.note": "\"min\" client workspaces at \"start\" each, down to \"floor\" each from \"floorFrom\" workspaces.",
         "cards.whiteLabel.addOns.note": "\"both\" is the yearly price of the two apps together and \"bothMonthly\" their monthly price, \"setup\" the setup fee, offered yearly and billed once monthly; \"commitmentMonths\" is a number of months, e.g. 12.",
         "grid.rows.brand.apps.info": "Yearly then monthly prices of the apps; \"setup\" is the setup fee of the mobile apps and of both, \"desktopSetup\" the one of the desktop app alone; \"commitmentMonths\" is a number of months, e.g. 12.",
@@ -45,7 +45,7 @@
         "included": "Included",
         "addOnsTitle": "Optional add-ons",
         "machineSpec": "{vcpus} vCPU, {memory} GB, {disk} GB",
-        "addOnPrice": "{price}/{interval, select, yearly {year} other {month}} per {per, select, number {number} coworker {Coworker} other {account}}",
+        "addOnPrice": "{price}/{interval, select, yearly {year} other {month}} per {per, select, number {number} other {account}}",
         "pro": {
             "name": "Pro",
             "line": "For your business: your team and your Coworkers, together.",
@@ -59,6 +59,7 @@
                 "unlimited": "Unlimited Coworkers, runs and seats",
                 "machine": "Your own private machine, on 24/7",
                 "apps": "{connectors} apps, plus MCP and API",
+                "chat": "Coworkers in your Slack and Telegram",
                 "devices": "Mac, Windows, iPhone and Android apps",
                 "credits": "{credits} Rerun credits a month"
             },
@@ -78,6 +79,13 @@
                         "1": "A cloud computer for your workspace only ({machine}), on day and night, even with your laptop closed.",
                         "2": "Bigger sizes below."
                     }
+                },
+                "chat": {
+                    "open": "How Coworkers join Slack and Telegram",
+                    "lines": {
+                        "1": "A Coworker joins your Slack as its own app. Mention it or DM it, it answers in the thread.",
+                        "2": "A Coworker gets its own Telegram bot. Write or send a voice note, in private or in a group, it answers in the same chat."
+                    }
                 }
             },
             "addOns": {
@@ -88,14 +96,6 @@
                 "whatsapp_slot": {
                     "label": "WhatsApp Pro",
                     "info": "Your Coworkers answer from your WhatsApp number: text, files, voice notes. A new message wakes them up."
-                },
-                "slack_slot": {
-                    "label": "Slack Pro",
-                    "info": "A Coworker joins your Slack as its own app. Mention it or DM it, it answers in the thread."
-                },
-                "telegram_slot": {
-                    "label": "Telegram Pro",
-                    "info": "A Coworker gets its own Telegram bot. Write or send a voice note, in private or in a group, it answers in the same chat."
                 }
             }
         },
@@ -270,6 +270,10 @@
                     "info": "{count}+ apps included, and any other tool through MCP or API.",
                     "cell": "{count}+"
                 },
+                "chat": {
+                    "label": "Slack and Telegram",
+                    "info": "A Coworker joins your Slack as its own app, or gets its own Telegram bot. No extra fee."
+                },
                 "nativeApps": {
                     "label": "Mac, Windows, iPhone and Android apps",
                     "info": "Work with your Coworkers from your computer or your phone."
@@ -335,11 +339,6 @@
                     "label": "WhatsApp Pro",
                     "info": "Lets a Coworker talk to people from your own WhatsApp number. Per number.",
                     "cell": "{price}/month per number"
-                },
-                "slack": {
-                    "label": "Slack Pro",
-                    "info": "Puts a Coworker in your Slack, where your team talks to it. Per Coworker.",
-                    "cell": "{price}/month per Coworker"
                 },
                 "storage": {
                     "label": "Extra storage",
@@ -418,7 +417,7 @@
             },
             "extras": {
                 "question": "What costs extra?",
-                "answer": "Only what you add: LinkedIn Pro {linkedinPrice} a month per account, WhatsApp Pro {whatsappPrice} per number, Slack Pro {slackPrice} per Coworker, Telegram Pro {telegramPrice} per Coworker. A Medium machine is +{medium} a month, Large +{large}, storage {storage} per {storageSize} GB. Data and media use credits."
+                "answer": "Only what you add: LinkedIn Pro {linkedinPrice} a month per account and WhatsApp Pro {whatsappPrice} per number. A Medium machine is +{medium} a month, Large +{large}, storage {storage} per {storageSize} GB. Data and media use credits."
             },
             "taxes": {
                 "question": "Are taxes included in the price?",

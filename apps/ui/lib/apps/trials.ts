@@ -1,5 +1,5 @@
 // No 'server-only': swept hourly from Trigger.dev.
-import { errorMessage } from '@rerun/contracts'
+import { SLOT_APP_SLUGS, errorMessage, type SlotAppSlug } from '@rerun/contracts'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import type { Database } from '@/app/api/database.types'
 import { stripe } from '@/ee/lib/billing/stripe'
@@ -9,7 +9,7 @@ import { updateConnection } from './connections'
 import { notifyWorkspace } from './notify'
 import { appDefinition } from './registry'
 import { SLOT_SUBSCRIPTION_COLUMNS, addPaidSlot, slotQuantity, slotSubscriptionId } from './stripe-slots'
-import { APP_CONNECTION_COLUMNS, SLOT_HOLDING_STATUSES, isAppSlug, type AppSlug } from './types'
+import { APP_ADDON_KEYS, APP_CONNECTION_COLUMNS, SLOT_HOLDING_STATUSES } from './types'
 
 type Client = SupabaseClient<Database>
 type WorkspaceAppUpdate = Database['public']['Tables']['workspace_apps']['Update']
@@ -30,7 +30,7 @@ function dateLabel(iso: string): string {
     return new Date(iso).toLocaleDateString('en-US', { month: 'long', day: 'numeric', timeZone: 'UTC' })
 }
 
-async function settle(supabase: Client, workspaceId: number, slug: AppSlug, update: WorkspaceAppUpdate): Promise<void> {
+async function settle(supabase: Client, workspaceId: number, slug: SlotAppSlug, update: WorkspaceAppUpdate): Promise<void> {
     const { error } = await supabase
         .from('workspace_apps')
         .update<WorkspaceAppUpdate>({ ...update, updated_at: new Date().toISOString() })
@@ -49,7 +49,7 @@ function isPaymentRefusal(err: unknown): boolean {
 // Settled before Stripe is called: a crash between the two must not charge the slot twice on the
 // next tick. The idempotency key covers a retry of the very same call, and an error that is not a
 // refusal unsettles the trial so the next tick tries again.
-async function convert(supabase: Client, workspaceId: number, slug: AppSlug): Promise<'charged' | 'nothing_to_charge' | 'declined'> {
+async function convert(supabase: Client, workspaceId: number, slug: SlotAppSlug): Promise<'charged' | 'nothing_to_charge' | 'declined'> {
     const app = appDefinition(slug)
     await settle(supabase, workspaceId, slug, { trial_settled_at: new Date().toISOString() })
 
@@ -58,7 +58,7 @@ async function convert(supabase: Client, workspaceId: number, slug: AppSlug): Pr
     const holding = connections ?? []
     const subscriptionId = workspace ? slotSubscriptionId(workspace) : null
     const subscription = subscriptionId ? await stripe.subscriptions.retrieve(subscriptionId) : null
-    const paidSlots = subscription ? slotQuantity(subscription, app.addonKey) : 0
+    const paidSlots = subscription ? slotQuantity(subscription, APP_ADDON_KEYS[slug]) : 0
     // Disconnected during the trial: the user said no, and nothing is charged.
     if (holding.length <= paidSlots) return 'nothing_to_charge'
 
@@ -75,7 +75,7 @@ async function convert(supabase: Client, workspaceId: number, slug: AppSlug): Pr
         return 'declined'
     }
     try {
-        await addPaidSlot(subscription, app.addonKey, `trial-convert-${workspaceId}-${slug}`)
+        await addPaidSlot(subscription, APP_ADDON_KEYS[slug], `trial-convert-${workspaceId}-${slug}`)
         return 'charged'
     } catch (err) {
         if (!isPaymentRefusal(err)) {
@@ -89,15 +89,16 @@ async function convert(supabase: Client, workspaceId: number, slug: AppSlug): Pr
 }
 
 export async function sweepSubscriberTrials(supabase: Client, now: Date): Promise<{ reminded: number; charged: number; declined: number; free: number; failed: string[] }> {
-    const { data: apps } = await selectMany(supabase, 'workspace_apps', ['workspace_id', 'app_slug', 'trial_ends_at', 'trial_settled_at', 'trial_reminder_sent_at', 'status'] as const, { trial_ends_at: { notNull: true }, trial_settled_at: { isNull: true } })
+    const { data: apps } = await selectMany(supabase, 'workspace_apps', ['workspace_id', 'app_slug', 'trial_ends_at', 'trial_settled_at', 'trial_reminder_sent_at', 'status'] as const, { app_slug: [...SLOT_APP_SLUGS], trial_ends_at: { notNull: true }, trial_settled_at: { isNull: true } })
     const report = { reminded: 0, charged: 0, declined: 0, free: 0, failed: [] as string[] }
 
     for (const row of apps ?? []) {
-        if (!isAppSlug(row.app_slug)) continue
+        const slug = SLOT_APP_SLUGS.find(candidate => candidate === row.app_slug)
+        if (!slug) continue
         const step = trialStep(row, now)
         try {
             if (step === 'remind' && row.status === 'active') {
-                const app = appDefinition(row.app_slug)
+                const app = appDefinition(slug)
                 await notifyWorkspace(supabase, row.workspace_id, {
                     app: app.slug,
                     appName: app.name,
@@ -105,15 +106,15 @@ export async function sweepSubscriberTrials(supabase: Client, now: Date): Promis
                     copy: { key: 'trialEndsSoon', values: { provider: app.providerLabel, endsAt: row.trial_ends_at as string } },
                     email: true,
                 })
-                await settle(supabase, row.workspace_id, row.app_slug, { trial_reminder_sent_at: now.toISOString() })
+                await settle(supabase, row.workspace_id, slug, { trial_reminder_sent_at: now.toISOString() })
                 report.reminded++
             }
             if (step === 'convert' && row.status !== 'active') {
                 // A paused or removed workspace has no account left to bill: its trial simply ends.
-                await settle(supabase, row.workspace_id, row.app_slug, { trial_settled_at: now.toISOString() })
+                await settle(supabase, row.workspace_id, slug, { trial_settled_at: now.toISOString() })
                 report.free++
             } else if (step === 'convert') {
-                const outcome = await convert(supabase, row.workspace_id, row.app_slug)
+                const outcome = await convert(supabase, row.workspace_id, slug)
                 await reportWorkspaceEvent(supabase, row.workspace_id, 'app_trial_converted', { app: row.app_slug, outcome })
                 if (outcome === 'charged') report.charged++
                 if (outcome === 'declined') report.declined++

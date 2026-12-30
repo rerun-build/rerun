@@ -1,6 +1,6 @@
 // No 'server-only': the subscriber trial sweep reaches this from Trigger.dev.
 import type { SupabaseClient } from '@supabase/supabase-js'
-import type { AddonQuantities } from '@rerun/contracts'
+import { SLOT_APP_SLUGS, type AddonQuantities, type SlotAppSlug } from '@rerun/contracts'
 import type { Database } from '@/app/api/database.types'
 import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { notifyWorkspace } from './notify'
@@ -8,7 +8,7 @@ import { appDefinition } from './registry'
 import { connectionsToPause, heldSlots } from './slots'
 import { activeStoreOptions, storeSlotsOfAddon } from './slots-store'
 import { targetAppStatus, WORKSPACE_BOX_COLUMNS } from './status'
-import { APP_CONNECTION_COLUMNS, APP_SLUGS, SLOT_HOLDING_STATUSES, type AppSlug } from './types'
+import { APP_ADDON_KEYS, APP_CONNECTION_COLUMNS, SLOT_HOLDING_STATUSES } from './types'
 
 type Client = SupabaseClient<Database>
 type WorkspaceAppInsert = Database['public']['Tables']['workspace_apps']['Insert']
@@ -23,7 +23,7 @@ export function subscriberTrialOpen(app: { trial_ends_at: string | null; trial_s
     return !!app?.trial_ends_at && !app.trial_settled_at
 }
 
-async function syncAppSlots(supabase: Client, workspaceId: number, slug: AppSlug, stripeSlots: number, periodAdvanced: boolean): Promise<void> {
+async function syncAppSlots(supabase: Client, workspaceId: number, slug: SlotAppSlug, stripeSlots: number, periodAdvanced: boolean): Promise<void> {
     const { data: existing } = await selectMaybeSingle(supabase, 'workspace_apps', ['slots', 'trial_ends_at', 'trial_settled_at'] as const, { workspace_id: workspaceId, app_slug: slug })
     if (!existing && stripeSlots === 0) return
 
@@ -86,8 +86,8 @@ async function syncAppSlots(supabase: Client, workspaceId: number, slug: AppSlug
  */
 export async function syncWorkspaceAppSlots(supabase: Client, workspaceId: number, quantities: AddonQuantities, { periodAdvanced }: { periodAdvanced: boolean }): Promise<void> {
     const storeOptions = await activeStoreOptions(supabase, workspaceId, new Date())
-    for (const slug of APP_SLUGS) {
-        const addonKey = appDefinition(slug).addonKey
+    for (const slug of SLOT_APP_SLUGS) {
+        const addonKey = APP_ADDON_KEYS[slug]
         await syncAppSlots(supabase, workspaceId, slug, quantities[addonKey] + storeSlotsOfAddon(storeOptions, addonKey), periodAdvanced)
     }
 }

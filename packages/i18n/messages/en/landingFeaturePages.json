@@ -44,7 +44,7 @@
         "items.api-and-mcp.top.title.1": "The first half of the page's title; it reads with the second half as one sentence: « Drive Rerun from any agent you already use. »",
         "items.api-and-mcp.top.title.2": "The second half of the page's title. <chip>…</chip> wraps the words drawn in a pill where the logos of Claude, ChatGPT, Cursor and other agents take turns: keep the tags around the words that mean « any agent ».",
         "items.bring-your-own-ai.backups.line": "{maxBackups} is how many backup models a workspace can list.",
-        "items.channels.email.caption": "Medium is the name of a machine size as the app shows it, Slack Pro the name of a paid app of Rerun: keep both as the app writes them.",
+        "items.channels.email.caption": "Medium is the name of a machine size as the app shows it: keep it as the app writes it.",
         "items.channels.email.doing.assistant": "What the Executive Assistant is seen doing. Google Meet is a product name; write the time the way your language writes 3 in the afternoon.",
         "items.channels.email.tiles.meet": "A product name, keep it as is.",
         "items.channels.email.tiles.slack": "A product name, keep it as is.",
@@ -74,7 +74,6 @@
         "items.channels.scenes.thread.to": "The recipient line of an email in a mail app. {to} is an email address, or the word for « me ».",
         "items.channels.scenes.thread.writing": "Shown while the Coworker writes its answer. {name} is the Coworker's name (« Executive Assistant »).",
         "items.channels.scenes.thread.you.time": "The time the email was sent, written the way your language writes 8:02 in the morning.",
-        "items.channels.slack.line": "Slack Pro is the name of a paid app of Rerun, keep it. {slackPrice} is its monthly price per Coworker, already written with its currency.",
         "items.channels.slack.tiles.itself.line": "« Apps » is the heading of Slack's sidebar where apps are listed: write it as Slack writes it in your language.",
         "items.channels.top.label": "Slack and Google Meet are product names, keep them.",
         "items.chief-of-staff.build.stat": "A measured share of trials: read it again before the page ships.",
@@ -2164,14 +2163,14 @@
                     "scout": "Reading the mail you forwarded…",
                     "writer": "Rewriting the draft you cc’d…"
                 },
-                "caption": "Email on every plan. Meet on a Medium machine, Slack with Slack Pro."
+                "caption": "Email and Slack on every plan. Meet on a Medium machine."
             },
             "slack": {
                 "title": {
                     "1": "Mention your Coworker in Slack.",
                     "2": "It answers in the thread."
                 },
-                "line": "Slack Pro adds a Coworker to your Slack as its own app, with its name and face. {slackPrice} a month per Coworker.",
+                "line": "A Coworker joins your Slack as its own app, with its name and face. Included in every plan.",
                 "tiles": {
                     "itself": {
                         "title": "It joins as its own app",

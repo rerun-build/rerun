@@ -2,7 +2,8 @@
 
 import { useErrorText } from '@/hooks/useErrorText'
 import { APP_INFO } from '@/lib/apps/catalog'
-import { APP_ADDON_KEYS, APP_SLUGS } from '@/lib/apps/types'
+import { APP_ADDON_KEYS } from '@/lib/apps/types'
+import { SLOT_APP_SLUGS } from '@rerun/contracts'
 import { DAY_MS, errorMessage } from '@rerun/contracts'
 import { useCheckout } from '@stripe/react-stripe-js/checkout'
 import type { StripeExpressCheckoutElementConfirmEvent } from '@stripe/stripe-js'
@@ -478,7 +479,7 @@ function TrialPane({
                 <SummaryRows
                     rows={[
                         { label: t('checkout.trial.included'), value: t('checkout.trial.includedValue', { agents: TRIAL_ACTIVE_AGENTS, credits: TRIAL_CREDITS }) },
-                        ...APP_SLUGS.flatMap(slug => {
+                        ...SLOT_APP_SLUGS.flatMap(slug => {
                             const count = state?.quantities[APP_ADDON_KEYS[slug]] ?? 0
                             if (!state || count === 0) return []
                             const cents = count * PLAN_PRICES_CENTS[state.interval][APP_ADDON_KEYS[slug]]

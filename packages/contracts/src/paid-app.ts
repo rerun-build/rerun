@@ -2,11 +2,20 @@ import { z } from 'zod'
 
 import { hubErrorSchema } from './hub-endpoint.js'
 
-// The paid apps (LinkedIn Pro, WhatsApp Pro, Slack Pro, Telegram Pro): accounts of the workspace, each one in a slot
-// the plan bills, lent to the coworkers that act with them.
+// The apps whose accounts the workspace holds itself (LinkedIn Pro, WhatsApp Pro, Slack, Telegram), lent
+// to the coworkers that act with them.
 export const PAID_APP_SLUGS = ['linkedin', 'whatsapp', 'slack', 'telegram'] as const
 export const paidAppSlugSchema = z.enum(PAID_APP_SLUGS)
 export type PaidAppSlug = z.infer<typeof paidAppSlugSchema>
+
+// The ones sold: each account sits in a slot the plan bills. A coworker's own Slack app or Telegram bot
+// comes with every plan, and answers `free_slot` for as many as the workspace adds.
+export const SLOT_APP_SLUGS = ['linkedin', 'whatsapp'] as const satisfies readonly PaidAppSlug[]
+export type SlotAppSlug = (typeof SLOT_APP_SLUGS)[number]
+
+export function appNeedsSlot(slug: PaidAppSlug): slug is SlotAppSlug {
+    return (SLOT_APP_SLUGS as readonly PaidAppSlug[]).includes(slug)
+}
 
 // The catalogue row a coworker installs each paid app from.
 export const PAID_APP_SERVICE_SLUGS: Record<PaidAppSlug, string> = { linkedin: 'linkedin-pro', whatsapp: 'whatsapp-pro', slack: 'slack-pro', telegram: 'telegram-pro' }
@@ -27,7 +36,7 @@ export const paidAppConnectionSchema = z.object({
     // The profile's name or the number, once the sign-in went through.
     label: z.string().nullable(),
     status: z.enum(PAID_APP_CONNECTION_STATUSES),
-    // The coworkers that act with it; for Slack Pro and Telegram Pro, the coworker it is.
+    // The coworkers that act with it; for Slack and Telegram, the coworker it is.
     agents: z.array(z.object({ id: z.string(), name: z.string() })),
 })
 export type PaidAppConnection = z.infer<typeof paidAppConnectionSchema>
@@ -48,7 +57,7 @@ export const paidAppViewSchema = z.object({
     // The caller's role connects and removes the workspace's accounts.
     canConnect: z.boolean(),
     connections: z.array(paidAppConnectionSchema),
-    // Slack Pro only: the customer's Slack, set up once with a configuration token.
+    // Slack only: the customer's Slack, set up once with a configuration token.
     slack: z.object({ teamName: z.string().nullable(), tokenReady: z.boolean() }).nullable(),
 })
 export type PaidAppView = z.infer<typeof paidAppViewSchema>
@@ -120,7 +129,7 @@ export const slackWorkspaceSchema = z.object({ teamId: z.string() })
 // The coworker's own app, created in the customer's Slack: the page that allows it in.
 export const slackCoworkerAddedSchema = z.object({ connectionId: z.string(), authorizeUrl: z.string() })
 
-// Telegram Pro: the token @BotFather gave for the coworker's bot, alone or with the whole message around it, as on the web.
+// Telegram: the token @BotFather gave for the coworker's bot, alone or with the whole message around it, as on the web.
 export const telegramBotRequestSchema = z.object({ token: z.string().trim().min(1).max(4000) })
 export const telegramBotAddedSchema = z.object({ connectionId: z.string(), username: z.string(), trialEndsAt: z.string().nullable() })
 export type TelegramBotAdded = z.infer<typeof telegramBotAddedSchema>

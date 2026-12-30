@@ -12,7 +12,6 @@ describe('paid app registry', () => {
         for (const slug of APP_SLUGS) {
             const app = appDefinition(slug)
             expect(app.slug).toBe(slug)
-            expect(app.addonKey).toMatch(/_slot$/)
             expect(typeof app.deleteProviderAccount).toBe('function')
         }
     })

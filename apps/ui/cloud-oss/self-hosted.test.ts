@@ -42,6 +42,25 @@ describe('the self-hosted side of @rerun/cloud', () => {
     })
 })
 
+describe('Slack and Telegram on a self-hosted install', () => {
+    afterEach(() => {
+        vi.unstubAllEnvs()
+        vi.resetModules()
+    })
+
+    it.each([
+        ['https://rerun.example.com', ['slack', 'telegram']],
+        ['http://localhost:3000', []],
+    ])('at %s: %j', async (address, apps) => {
+        vi.stubEnv('NEXT_PUBLIC_APP_URL', address)
+        vi.resetModules()
+        const { APP_SLUGS, isAppSlug } = await import('./apps')
+        expect(APP_SLUGS).toEqual(apps)
+        expect(isAppSlug('slack')).toBe(apps.length > 0)
+        expect(isAppSlug('linkedin')).toBe(false)
+    })
+})
+
 describe('the email of a self-hosted install', () => {
     afterEach(() => {
         vi.unstubAllEnvs()

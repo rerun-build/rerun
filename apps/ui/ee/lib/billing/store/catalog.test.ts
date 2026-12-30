@@ -59,7 +59,7 @@ describe('storeProductIds', () => {
         expect(storeProductIds({ withPlan: false })).toContain('rerun.credit.1000')
     })
 
-    it('leaves out Slack Pro and Telegram Pro, which the stores do not sell', () => {
+    it('leaves out Slack and Telegram, which are free', () => {
         const ids = storeProductIds({ withPlan: true })
         expect(ids.filter(id => /slack|telegram/.test(id))).toEqual([])
         expect(ids).toContain('rerun.linkedin.1')

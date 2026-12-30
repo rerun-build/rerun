@@ -3,7 +3,7 @@ import { INCLUDED_MACHINE_SIZE, PLAN_CURRENCY, ZERO_QUANTITIES, baseLimitsToColu
 import { cancelFlowPhase, retentionOfferOfCoupon, type CancelPhase, type RetentionCouponKind } from '@/ee/lib/billing/cancel-flow'
 import { isTemplateSubscription, stripeTimestampIso } from '@/ee/lib/billing/marketplace'
 import { invoiceItemsOf, type InvoiceItems } from '@/ee/lib/billing/invoice-items'
-import { addonForPriceId, intervalOfItems, isBasePriceId, isYearlyBasePriceId, legacyBaseDiscountCents, machineOfItems, machineSizeForPriceId, quantitiesFromItems, stripe } from '@/ee/lib/billing/stripe'
+import { addonForPriceId, intervalOfItems, isBasePriceId, isYearlyBasePriceId, legacyBaseDiscountCents, legacySlotAppForPriceId, machineOfItems, machineSizeForPriceId, quantitiesFromItems, stripe } from '@/ee/lib/billing/stripe'
 import { isStoreBilled } from '@/ee/lib/billing/ownership'
 import { PARTNER_OFFERS, isPartnerOfferSlug, type MachineReading } from '@rerun/contracts'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
@@ -232,7 +232,7 @@ export async function listInvoices(): Promise<InvoiceSummary[]> {
             status: invoice.status ?? 'open',
             pdfUrl: invoice.invoice_pdf ?? null,
             hostedUrl: invoice.hosted_invoice_url ?? null,
-            ...invoiceItemsOf(invoice, { isBasePriceId, addonForPriceId, machineSizeForPriceId }),
+            ...invoiceItemsOf(invoice, { isBasePriceId, addonForPriceId, machineSizeForPriceId, legacySlotAppForPriceId }),
         }))
 }
 

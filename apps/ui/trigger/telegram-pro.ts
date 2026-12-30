@@ -1,6 +1,7 @@
 import { errorMessage } from '@rerun/contracts'
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { logger, queue, schedules } from '@trigger.dev/sdk/v3'
+import { taskLogger as logger } from '@rerun/cloud/tasks'
+import { queue, schedules } from '@trigger.dev/sdk/v3'
 import type { Database } from '@/app/api/database.types'
 import { unbindConnection } from '@/lib/apps/bindings'
 import { markNeedsReconnect, updateConnection } from '@/lib/apps/connections'
@@ -95,6 +96,20 @@ async function purgeDeliveries(supabase: Client, now: Date): Promise<number> {
     return count ?? 0
 }
 
+export async function telegramProDailyRun() {
+    const supabase = createServiceRoleClient()
+    const now = new Date()
+    const bots = await checkBots(supabase)
+    const cleanup = await cleanUp(supabase, now)
+    const purgedDeliveries = await purgeDeliveries(supabase, now).catch(err => {
+        logger.warn('telegram pro: the old deliveries were not purged', { error: errorMessage(err) })
+        return 0
+    })
+    const report = { bots, cleanup, purgedDeliveries }
+    logger.log('telegram pro daily', report)
+    return report
+}
+
 export const telegramProDailySchedule = schedules.task({
     id: 'telegram-pro-daily',
     cron: '47 3 * * *',
@@ -107,16 +122,6 @@ export const telegramProDailySchedule = schedules.task({
             logger.log('telegram pro daily: skipped, not production')
             return null
         }
-        const supabase = createServiceRoleClient()
-        const now = new Date()
-        const bots = await checkBots(supabase)
-        const cleanup = await cleanUp(supabase, now)
-        const purgedDeliveries = await purgeDeliveries(supabase, now).catch(err => {
-            logger.warn('telegram pro: the old deliveries were not purged', { error: errorMessage(err) })
-            return 0
-        })
-        const report = { bots, cleanup, purgedDeliveries }
-        logger.log('telegram pro daily', report)
-        return report
+        return telegramProDailyRun()
     },
 })

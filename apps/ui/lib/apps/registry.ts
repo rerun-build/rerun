@@ -1,4 +1,4 @@
-import type { AddonKey } from '@rerun/contracts'
+import type { SlotAppSlug } from '@rerun/contracts'
 import type { ErrorCode, ErrorParams } from '@/lib/i18n/action-error'
 import { APP_INFO, type AppInfo } from './catalog'
 import { LINKEDIN_WEBHOOK_EVENTS, linkedinProfile, linkedinSignInRefusal } from './linkedin/connect'
@@ -21,14 +21,13 @@ import type { AttachmentSummary } from './attachments'
 import type { AttachmentRef } from './linkup/client'
 import type { EnvelopeKind, LinkupEnvelope, WakeAccount } from './linkup/envelope'
 import type { AppScope, AppTool } from './tools'
-import { APP_ADDON_KEYS, APP_SLUGS, type AppSlug } from './types'
+import { APP_SLUGS, type AppSlug } from './types'
 
-// What every paid app shares, whoever provides it: what is sold, the tools a coworker calls and how
+// What every paid app shares, whoever provides it: the tools a coworker calls and how
 // fast. Adding an app is one entry here, its row in catalog.ts, and its folder of tools, quotas and
 // events. Methods rather than function properties: each app narrows its own actions and events,
 // which a method signature accepts.
 type PaidApp = AppInfo & {
-    addonKey: AddonKey
     tools: AppTool[]
     scopes: Record<string, AppScope>
     quotaClaim(action: string, at: Date): { periods: string[]; maxes: number[] }
@@ -85,7 +84,6 @@ const APPS: Record<AppSlug, AppDefinition> = {
     linkedin: {
         ...APP_INFO.linkedin,
         provider: 'linkup',
-        addonKey: APP_ADDON_KEYS.linkedin,
         platform: 'linkedin',
         webhookEvents: LINKEDIN_WEBHOOK_EVENTS,
         tools: LINKEDIN_TOOLS,
@@ -106,7 +104,6 @@ const APPS: Record<AppSlug, AppDefinition> = {
     whatsapp: {
         ...APP_INFO.whatsapp,
         provider: 'linkup',
-        addonKey: APP_ADDON_KEYS.whatsapp,
         platform: 'whatsapp',
         webhookEvents: WHATSAPP_WEBHOOK_EVENTS,
         tools: WHATSAPP_TOOLS,
@@ -129,7 +126,6 @@ const APPS: Record<AppSlug, AppDefinition> = {
     slack: {
         ...APP_INFO.slack,
         provider: 'slack',
-        addonKey: APP_ADDON_KEYS.slack,
         tools: SLACK_TOOLS,
         scopes: SLACK_SCOPES,
         quotaClaim: slackQuotas.quotaClaim,
@@ -141,7 +137,6 @@ const APPS: Record<AppSlug, AppDefinition> = {
     telegram: {
         ...APP_INFO.telegram,
         provider: 'telegram',
-        addonKey: APP_ADDON_KEYS.telegram,
         tools: TELEGRAM_TOOLS,
         scopes: TELEGRAM_SCOPES,
         quotaClaim: telegramQuotas.quotaClaim,
@@ -156,6 +151,9 @@ export function appDefinition(slug: AppSlug): AppDefinition {
     return APPS[slug]
 }
 
+// Linkup bills every account it holds, which is what a slot pays for: its apps are the ones sold by the slot.
+type LinkupAppSlug = SlotAppSlug
+
 // For what only a Linkup app has: its sign-in, its envelopes, its wake-up trigger.
 export function linkupApp(slug: AppSlug): LinkupApp {
     const app = APPS[slug]
@@ -163,11 +161,11 @@ export function linkupApp(slug: AppSlug): LinkupApp {
     return app
 }
 
-export function isLinkupSlug(slug: AppSlug): boolean {
+export function isLinkupSlug(slug: AppSlug): slug is LinkupAppSlug {
     return APPS[slug].provider === 'linkup'
 }
 
-export function linkupSlugs(): AppSlug[] {
+export function linkupSlugs(): LinkupAppSlug[] {
     return APP_SLUGS.filter(isLinkupSlug)
 }
 

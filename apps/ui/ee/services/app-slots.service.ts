@@ -6,14 +6,13 @@ import { connectAllowance, type ConnectAllowance } from '@/lib/apps/slots'
 import { subscriberTrialOpen } from '@/lib/apps/slots-sync'
 import { SLOT_SUBSCRIPTION_COLUMNS, slotQuantity, slotSubscriptionId } from '@/lib/apps/stripe-slots'
 import { activeStoreOptions, storeSlotsOfAddon } from '@/lib/apps/slots-store'
-import { appDefinition } from '@/lib/apps/registry'
-import { SLOT_HOLDING_STATUSES, type AppSlug } from '@/lib/apps/types'
+import { APP_ADDON_KEYS, SLOT_HOLDING_STATUSES } from '@/lib/apps/types'
 import { isMachineEntitled, isSubscriptionEntitled } from '@/ee/lib/billing/entitlement'
 import { isStoreBilled } from '@/ee/lib/billing/ownership'
 import { arePaidAppsOffered, isLifetimePlan, isOrganizationPlan } from '@/ee/lib/billing/plans'
 import { stripe } from '@/ee/lib/billing/stripe'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
-import { isStoreProvider, type StoreProvider } from '@rerun/contracts'
+import { isStoreProvider, type SlotAppSlug, type StoreProvider } from '@rerun/contracts'
 import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 
 // What a workspace may do with the accounts of a paid app: its plan, its slots subscription on Stripe,
@@ -42,7 +41,7 @@ export type SlotState = {
     storeProvider: StoreProvider | null
     workspaceTrialing: boolean
     app: { slots: number; status: string; trial_ends_at: string | null; trial_settled_at: string | null } | null
-    holding: { id: string; status: string; pause_reason: string | null }[]
+    holding: { id: string; status: string; pause_reason: string | null; ask_before_posting: boolean }[]
     trialClaimed: boolean
     boxesArchived: boolean
     // A pause taken from the cancel flow: Stripe voids every invoice until it ends, a slot bought would be free.
@@ -50,11 +49,11 @@ export type SlotState = {
     subscriptionStatus: string | null
 }
 
-export async function readSlotState(supabase: Client, workspaceId: number, slug: AppSlug): Promise<SlotState> {
+export async function readSlotState(supabase: Client, workspaceId: number, slug: SlotAppSlug): Promise<SlotState> {
     const [{ data: workspace }, { data: app }, { data: holding }, { data: claim }, storeOptions] = await Promise.all([
         selectMaybeSingle(supabase, 'workspaces', [...SLOT_SUBSCRIPTION_COLUMNS, 'subscription_status', 'boxes_archived_at', 'asleep_at', 'pause_ends_at', 'billing_provider'] as const, { id: workspaceId }),
         selectMaybeSingle(supabase, 'workspace_apps', ['slots', 'status', 'trial_ends_at', 'trial_settled_at'] as const, { workspace_id: workspaceId, app_slug: slug }),
-        selectMany(supabase, 'app_connections', ['id', 'status', 'pause_reason'] as const, { workspace_id: workspaceId, app_slug: slug, status: [...SLOT_HOLDING_STATUSES] }),
+        selectMany(supabase, 'app_connections', ['id', 'status', 'pause_reason', 'ask_before_posting'] as const, { workspace_id: workspaceId, app_slug: slug, status: [...SLOT_HOLDING_STATUSES] }),
         selectMaybeSingle(supabase, 'app_trial_claims', ['id'] as const, { workspace_id: workspaceId, app_slug: slug }),
         activeStoreOptions(createServiceRoleClient(), workspaceId, new Date()),
     ])
@@ -69,7 +68,7 @@ export async function readSlotState(supabase: Client, workspaceId: number, slug:
         boxesArchived: !!workspace?.boxes_archived_at && !workspace.asleep_at,
         paused: !!workspace?.pause_ends_at && Date.parse(workspace.pause_ends_at) > Date.now(),
         subscriptionStatus: workspace?.subscription_status ?? null,
-        storeSlots: storeSlotsOfAddon(storeOptions, appDefinition(slug).addonKey),
+        storeSlots: storeSlotsOfAddon(storeOptions, APP_ADDON_KEYS[slug]),
         storeBilled,
         storeProvider: storeBilled && isStoreProvider(billingProvider) ? billingProvider : null,
     }
@@ -89,7 +88,7 @@ export async function readSlotState(supabase: Client, workspaceId: number, slug:
         lifetime,
         lifetimeTrialAvailable: lifetime && !workspace?.stripe_addons_subscription_id,
         organization: false,
-        stripeSlots: subscription ? slotQuantity(subscription, appDefinition(slug).addonKey) : 0,
+        stripeSlots: subscription ? slotQuantity(subscription, APP_ADDON_KEYS[slug]) : 0,
         workspaceTrialing: subscription?.status === 'trialing',
     }
 }

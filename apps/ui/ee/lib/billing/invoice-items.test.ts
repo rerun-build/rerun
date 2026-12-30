@@ -18,6 +18,7 @@ const prices = {
     isBasePriceId: (priceId: string) => priceId === 'price_base',
     addonForPriceId: (priceId: string) => (priceId === 'price_linkedin' ? ('linkedin_slot' as const) : priceId === 'price_whatsapp' ? ('whatsapp_slot' as const) : priceId === 'price_storage' ? ('storage_pack' as const) : undefined),
     machineSizeForPriceId: (priceId: string) => (priceId === 'price_machine_large' ? ('large' as const) : undefined),
+    legacySlotAppForPriceId: (priceId: string) => (priceId === 'price_slack' ? ('slack' as const) : undefined),
 }
 
 function line(price: string, amount: number, { quantity = 1, proration = false } = {}): Stripe.InvoiceLineItem {
@@ -32,6 +33,13 @@ describe('invoiceItemsOf', () => {
     it('names the plan first, then each app with its slots', () => {
         expect(invoiceItemsOf(invoice([line('price_linkedin', 900, { quantity: 2 }), line('price_base', 2900)]), prices)).toEqual({
             items: [{ kind: 'plan' }, { kind: 'app', app: 'linkedin', quantity: 2 }],
+            prorated: false,
+        })
+    })
+
+    it('still names Slack on an invoice from when it had slots', () => {
+        expect(invoiceItemsOf(invoice([line('price_base', 2900), line('price_slack', 600, { quantity: 2 })]), prices)).toEqual({
+            items: [{ kind: 'plan' }, { kind: 'app', app: 'slack', quantity: 2 }],
             prorated: false,
         })
     })

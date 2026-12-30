@@ -13,6 +13,7 @@ export const POST = apiRoute(mobileApi.addTelegramBot, { auth: { permission: 'ap
         await paidAppOf(params, isTelegram)
         // The Chief of Staff, named by its address, is talked to in the app, never in Telegram.
         if (params.id === FOREMAN_AGENT_ID) throw new AppActionError('refused', 'telegramCoworkersOnly')
-        return addCoworkerToTelegram(rowId(params.id), body.token)
+        // A shipped build reads when the trial ends: Telegram has none.
+        return { ...(await addCoworkerToTelegram(rowId(params.id), body.token)), trialEndsAt: null }
     })
 )

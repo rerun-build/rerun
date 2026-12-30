@@ -10,7 +10,7 @@ export const HELP_CENTER_GROUPS = [
     { key: 'workspace', pages: ['/chief-of-staff', '/brain', '/vault', '/teams'] },
     {
         key: 'coworkers',
-        pages: ['/agents/configure', '/agents/skills', '/agents/apps', '/agents/slack', '/agents/email', '/agents/meetings', '/agents/automations', '/agents/human-in-the-loop', '/agents/data'],
+        pages: ['/agents/configure', '/agents/skills', '/agents/apps', '/agents/add-ons', '/agents/slack', '/agents/telegram', '/agents/email', '/agents/meetings', '/agents/automations', '/agents/human-in-the-loop', '/agents/data'],
     },
     { key: 'templates', pages: ['/templates/install'] },
     {

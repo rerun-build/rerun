@@ -2,7 +2,7 @@ import { appleIapConfig } from '@/ee/lib/billing/apple/config'
 import { googlePlayConfig } from '@/ee/lib/billing/google/config'
 import { MICROS_PER_USD } from '@/ee/lib/billing/plans'
 import { BILLING_ENABLED } from '@rerun/cloud/billing'
-import { CREDITS_PER_PACK, CREDIT_USD_PER_PACK, STORE_PRODUCTS, storeProduct, type BillingInterval, type StoreProduct, type StoreProductKind, type StoreProvider } from '@rerun/contracts'
+import { CREDITS_PER_PACK, CREDIT_USD_PER_PACK, STORE_PRODUCTS, storeProduct, type BillingInterval, type StoreProduct, type StoreProvider } from '@rerun/contracts'
 
 // What the stores sell and what each product grants. The ids, levels and credits are the contract's
 // catalogue (STORE_PRODUCTS), the prices the store's own, read on the phone.
@@ -21,12 +21,9 @@ export function isStoreOption(product: StoreProduct): product is StoreOptionProd
     return product.kind !== 'plan' && product.kind !== 'credit'
 }
 
-// Slack Pro and Telegram Pro are becoming free: the stores hold no product for them.
-const UNSOLD_KINDS: ReadonlySet<StoreProductKind> = new Set(['slack_slot', 'telegram_slot'])
-
 // The ids the app asks its store for: the plan's only when it may be bought.
 export function storeProductIds({ withPlan }: { withPlan: boolean }): string[] {
-    return STORE_PRODUCTS.filter(product => !UNSOLD_KINDS.has(product.kind) && (withPlan || product.kind !== 'plan')).map(product => product.id)
+    return STORE_PRODUCTS.filter(product => withPlan || product.kind !== 'plan').map(product => product.id)
 }
 
 export function storePlanInterval(productId: string | null | undefined): BillingInterval | null {

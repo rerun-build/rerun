@@ -12,15 +12,14 @@ import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useErrorText } from '@/hooks/useErrorText'
 import type { ProAppSlots, WorkspaceProAppLine } from '@/ee/services/organization-pro-apps.service'
 import { appInfo } from '@/lib/apps/catalog'
-import { APP_ADDON_KEYS, isCoworkerAppSlug, type OrganizationAppSlug } from '@/lib/apps/types'
+import { APP_ADDON_KEYS, type OrganizationAppSlug } from '@/lib/apps/types'
 
 import { CountStepper } from './CountStepper'
 import { Section } from './parts'
 import type { ConsoleResult } from './types'
 
-// WhatsApp Pro, LinkedIn Pro and Slack Pro for the clients of an agency: each account a client
-// connects, or each coworker it adds to its Slack, holds a slot, and every slot is billed to the agency
-// with its white label subscription.
+// WhatsApp Pro and LinkedIn Pro for the clients of an agency: each account a client connects holds a
+// slot, and every slot is billed to the agency with its white label subscription.
 
 function maxSlotsOf(slug: OrganizationAppSlug): number {
     return ADDON_MAX_QUANTITIES[APP_ADDON_KEYS[slug]]
@@ -69,16 +68,8 @@ function useDraft<Value>(saved: Value, onSave: (draft: Value) => Promise<Console
 
 type ProAppsTranslator = ReturnType<typeof useTranslations<'organization.proApps'>>
 
-// A Slack Pro or Telegram Pro slot holds a coworker, not an account of someone's.
 function appCopy(t: ProAppsTranslator, app: WorkspaceProAppLine, slots: number, price: string) {
     const name = appInfo(app.slug).name
-    if (isCoworkerAppSlug(app.slug)) {
-        return {
-            used: app.accounts > 0 ? t('workspace.coworkers', { coworkers: app.accounts, slots }) : t('workspace.noCoworker'),
-            price: t('workspace.pricePerCoworker', { price }),
-            stepper: { fewer: t('fewerCoworker', { app: name }), more: t('moreCoworker', { app: name }) },
-        }
-    }
     return {
         used: app.accounts > 0 ? t('workspace.connected', { accounts: app.accounts, slots }) : t('workspace.none'),
         price: t('workspace.price', { price }),

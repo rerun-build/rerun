@@ -10,7 +10,8 @@ import { PLAN_PRICES_CENTS } from '@/ee/lib/billing/plans'
 import type { LifetimeBillingState } from '@/ee/services/lifetime-addons.service'
 import { useErrorText } from '@/hooks/useErrorText'
 import { appInfo } from '@/lib/apps/catalog'
-import { APP_ADDON_KEYS, APP_SLUGS, type AppSlug } from '@/lib/apps/types'
+import { APP_ADDON_KEYS } from '@/lib/apps/types'
+import { SLOT_APP_SLUGS, type SlotAppSlug } from '@rerun/contracts'
 import { randomUuid } from '@/lib/random-uuid'
 
 import { appSlotsOf, type AppSlots } from '../AppsSection'
@@ -20,7 +21,7 @@ import { billingDate, Explain, Note, Panel } from './bits'
 import type { Success, TilesData } from './views'
 
 function monthlyBillCents(slots: AppSlots): number {
-    return APP_SLUGS.reduce((sum, slug) => sum + slots[slug] * PLAN_PRICES_CENTS.monthly[APP_ADDON_KEYS[slug]], 0)
+    return SLOT_APP_SLUGS.reduce((sum, slug) => sum + slots[slug] * PLAN_PRICES_CENTS.monthly[APP_ADDON_KEYS[slug]], 0)
 }
 
 // The app slots of a lifetime workspace, billed monthly on a subscription of their own: the first one
@@ -62,7 +63,7 @@ export function LifetimeAppsPanel({
     const lockedReason = state.cancelAtPeriodEnd ? t('plan.status.ends', { date: renewal }) : paysApps ? undefined : tPaid('adminOnly')
 
     // Stripe's Checkout sells the first slot alone, and a running trial holds one slot per app.
-    const limitsOf = (slug: AppSlug, inUse: number | null): SlotLimits => {
+    const limitsOf = (slug: SlotAppSlug, inUse: number | null): SlotLimits => {
         if (lockedReason) return { min: slots[slug], max: slots[slug], lessReason: lockedReason, moreReason: lockedReason }
         const moreReason = checkout && adding ? t('lifetime.slots.oneOnCheckout') : state.trialing && slots[slug] > 0 ? t('lifetime.slots.oneDuringTrial') : undefined
         return {

@@ -118,7 +118,7 @@ const CONSOLE: Record<string, { args: Call; reads?: true; min: 'admin' | 'owner'
     loadWorkspaceModelsAction: { args: id => [id], reads: true, min: 'admin', workspace: true },
     saveWorkspaceModelsAction: { args: id => [id, { settings: null }], min: 'owner', workspace: true },
     loadWorkspaceProAppsAction: { args: id => [id], reads: true, min: 'admin', workspace: true },
-    saveWorkspaceProAppsAction: { args: id => [id, { whatsapp: 0, linkedin: 0, slack: 0, telegram: 0 }, REQUEST], min: 'owner', workspace: true },
+    saveWorkspaceProAppsAction: { args: id => [id, { whatsapp: 0, linkedin: 0 }, REQUEST], min: 'owner', workspace: true },
     loadWorkspaceReplaysAction: { args: id => [id], reads: true, min: 'admin', workspace: true },
     saveWorkspaceReplaysAction: { args: id => [id, false], min: 'admin', workspace: true },
 }

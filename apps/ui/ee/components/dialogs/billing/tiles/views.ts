@@ -1,5 +1,5 @@
 import type { InvoiceSummary, SubscriptionState } from '@/ee/services/billing'
-import type { AppSlug } from '@/lib/apps/types'
+import type { SlotAppSlug } from '@rerun/contracts'
 
 import type { AppSlotsState } from '../AppsSection'
 import type { CreditUsageState } from '../credit-usage/useCreditUsage'
@@ -15,8 +15,8 @@ export type TilesData = {
     credit: CreditUsageState
     invoices: InvoiceSummary[] | null
     referrals: Referrals
-    apps: AppSlug[]
-    appSlots: Partial<Record<AppSlug, AppSlotsState>>
+    apps: SlotAppSlug[]
+    appSlots: Partial<Record<SlotAppSlug, AppSlotsState>>
     // The trial's end, read off the workspace, and the days left to it when the dialog opened: null
     // outside a trial.
     trialEndsAt: string | null

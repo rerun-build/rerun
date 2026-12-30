@@ -9,7 +9,8 @@ import { useEnabledPaidApps } from '@/components/layout/FeatureFlagsProvider'
 import { Button } from '@/components/ui/button'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { appInfo } from '@/lib/apps/catalog'
-import { APP_ADDON_KEYS, APP_SLUGS, type AppSlug, type AppsOverview } from '@/lib/apps/types'
+import { APP_ADDON_KEYS, type AppsOverview } from '@/lib/apps/types'
+import { SLOT_APP_SLUGS, type SlotAppSlug } from '@rerun/contracts'
 import { PLAN_PRICES_CENTS, type AddonQuantities, type BillingInterval } from '@/ee/lib/billing/plans'
 import { AnimatePresence, motion } from 'motion/react'
 import { ChevronRightIcon, MinusIcon, PlusIcon } from '@/lib/icons'
@@ -17,26 +18,26 @@ import { CountFlow, UsdFlow, usd } from './parts'
 
 export type AppSlotsState = { overview: AppsOverview | null; loaded: boolean }
 
-export type AppSlots = Record<AppSlug, number>
+export type AppSlots = Record<SlotAppSlug, number>
 
 export function appSlotsOf(quantities: AddonQuantities): AppSlots {
-    return Object.fromEntries(APP_SLUGS.map(slug => [slug, quantities[APP_ADDON_KEYS[slug]]])) as AppSlots
+    return Object.fromEntries(SLOT_APP_SLUGS.map(slug => [slug, quantities[APP_ADDON_KEYS[slug]]])) as AppSlots
 }
 
 export function withAppSlots(quantities: AddonQuantities, slots: AppSlots): AddonQuantities {
-    return { ...quantities, ...Object.fromEntries(APP_SLUGS.map(slug => [APP_ADDON_KEYS[slug], slots[slug]])) }
+    return { ...quantities, ...Object.fromEntries(SLOT_APP_SLUGS.map(slug => [APP_ADDON_KEYS[slug], slots[slug]])) }
 }
 
 // The accounts behind each app's slots: a slot only goes back once nothing fills it.
-export function useAppSlots(slugs: AppSlug[], skip = false): Partial<Record<AppSlug, AppSlotsState>> {
+export function useAppSlots(slugs: SlotAppSlug[], skip = false): Partial<Record<SlotAppSlug, AppSlotsState>> {
     const enabled = useEnabledPaidApps()
     const wanted = skip ? [] : slugs.filter(slug => enabled.includes(slug))
     const key = wanted.join(',')
-    const [state, setState] = useState<Partial<Record<AppSlug, AppSlotsState>>>({})
+    const [state, setState] = useState<Partial<Record<SlotAppSlug, AppSlotsState>>>({})
     useEffect(() => {
         if (!key) return
         let active = true
-        for (const slug of key.split(',') as AppSlug[]) {
+        for (const slug of key.split(',') as SlotAppSlug[]) {
             void getAppsOverviewAction(slug).then(result => {
                 if (active) setState(current => ({ ...current, [slug]: { overview: result.ok ? result.value : null, loaded: true } }))
             })
@@ -50,7 +51,7 @@ export function useAppSlots(slugs: AppSlug[], skip = false): Partial<Record<AppS
 
 // `moreReason` keeps the + button off and says why, when one more slot cannot be bought from here.
 // `lockedReason` does it for both buttons, when the slots cannot be changed at all.
-export type AppSlotsRow = { slug: AppSlug; value: number; current: number; slotsState: AppSlotsState; moreReason?: string; lockedReason?: string; onOpen?: () => void }
+type AppSlotsRow = { slug: SlotAppSlug; value: number; current: number; slotsState: AppSlotsState; moreReason?: string; lockedReason?: string; onOpen?: () => void }
 
 type AppsSectionProps = {
     rows: AppSlotsRow[]
@@ -59,7 +60,7 @@ type AppsSectionProps = {
     interval: BillingInterval
     renewal: string
     disabled?: boolean
-    onChange: (slug: AppSlug, value: number) => void
+    onChange: (slug: SlotAppSlug, value: number) => void
 }
 
 // The paid apps of the workspace, billed on the plan but each shown as its own app: plain lines

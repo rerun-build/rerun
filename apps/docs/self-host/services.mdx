@@ -88,6 +88,15 @@ Without them, GitHub and Asana still connect with a personal access token, their
 
 The other OAuth services of the catalog register Rerun with the service on their own, at the first sign-in, and need nothing more than `MOBILE_OAUTH_TICKET_SECRET`.
 
+## Slack and Telegram
+
+A coworker joins your [Slack](/agents/slack) as an app of its own, or answers from a [Telegram](/agents/telegram) bot of its own, with nothing to pay and no OAuth app to register.
+
+- **Your install needs an `https://` address.** Slack and Telegram call it back, so `NEXT_PUBLIC_APP_URL` must start with `https://` and be reachable from the internet. It is baked in by the build: rebuild after changing it. On an `http://` install, the two are not offered, and the catalog keeps the older **Slack** and **Telegram** apps instead, which take a bot token and use it as a tool.
+- **The app looks after them once a day.** It renews the Slack configuration token and checks that each bot still answers, in its own process: keep it running.
+- **The tokens are sealed** in your database with `TWO_STEP_SEAL_KEY`, or with `SUPABASE_SECRET_KEY` when it is empty. See [Sign-in](/self-host/configuration#sign-in) before you rotate either.
+- **A coworker's face is not its Slack icon** here, unlike on Rerun Cloud. Set the icon by hand in the settings of its app, at [api.slack.com/apps](https://api.slack.com/apps).
+
 ## Paid apps
 
-LinkedIn Pro, WhatsApp Pro, Slack Pro and Telegram Pro are paid apps of Rerun Cloud. Their rows come with the database migrations, switched off, and a paid app never installs on this build. For the same jobs, connect an MCP server or a Composio app. See [Open source and Cloud](/self-host/open-source-vs-cloud).
+LinkedIn Pro and WhatsApp Pro are paid apps of Rerun Cloud. Their rows come with the database migrations, switched off, and a paid app never installs on this build. For the same jobs, connect an MCP server or a Composio app. See [Open source and Cloud](/self-host/open-source-vs-cloud).

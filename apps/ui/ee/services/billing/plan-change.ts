@@ -9,7 +9,8 @@ import { createServiceRoleClient } from '@/supabase/serviceRole'
 import type { Database } from '@/app/api/database.types'
 import { grantableTrialDays } from '@/lib/onboarding/trial-extension'
 import { SLOT_PAUSE_REASONS, subscriberTrialOpen } from '@/lib/apps/slots-sync'
-import { APP_ADDON_KEYS, APP_SLUGS, SLOT_HOLDING_STATUSES } from '@/lib/apps/types'
+import { APP_ADDON_KEYS, SLOT_HOLDING_STATUSES } from '@/lib/apps/types'
+import { SLOT_APP_SLUGS } from '@rerun/contracts'
 import { APP_INFO } from '@/lib/apps/catalog'
 import { AppError } from '@/lib/i18n/action-error'
 import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
@@ -274,7 +275,7 @@ export async function assertPaymentAwaitsConfirmation(clientSecret: string): Pro
 async function assertSlotRemovalLeavesConnections(workspaceId: number, subscription: Stripe.Subscription, target: AddonQuantities): Promise<void> {
     const { quantities: current } = quantitiesFromItems(subscription.items.data)
     const supabase = createServiceRoleClient()
-    for (const slug of APP_SLUGS) {
+    for (const slug of SLOT_APP_SLUGS) {
         const addonKey = APP_ADDON_KEYS[slug]
         if (target[addonKey] >= current[addonKey]) continue
         const [{ data: connections }, { data: app }] = await Promise.all([

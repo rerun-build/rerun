@@ -183,7 +183,7 @@ export type OrganizationBilling =
           workspaceCents: number | null
           // The tiers of the price it subscribed on, which a change of its count keeps.
           priceTiers: WhiteLabelStripeTier[] | null
-          // The WhatsApp Pro, LinkedIn Pro and Slack Pro slots it gives its workspaces, inside `monthlyCents`.
+          // The WhatsApp Pro and LinkedIn Pro slots it gives its workspaces, inside `monthlyCents`.
           proAppsCents: number
           // The Medium and Large machines its workspaces run on, inside `monthlyCents`.
           machinesCents: number

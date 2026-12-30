@@ -1,5 +1,5 @@
 import type Stripe from 'stripe'
-import { ADDON_MAX_QUANTITIES, INCLUDED_MACHINE_SIZE, PLAN_CURRENCY, TRIAL_DAYS, ZERO_QUANTITIES, isMachineSize, parseMachineSize, type AddonKey, type AddonQuantities, type MachineReading, type MachineSize } from '@rerun/contracts'
+import { ADDON_MAX_QUANTITIES, INCLUDED_MACHINE_SIZE, PLAN_CURRENCY, TRIAL_DAYS, ZERO_QUANTITIES, isMachineSize, parseMachineSize, type SlotAppSlug, type AddonKey, type AddonQuantities, type MachineReading, type MachineSize } from '@rerun/contracts'
 import type { Database } from '@/app/api/database.types'
 import { requireWorkspaceId } from '@/app/api/_auth/ownership'
 import { LIFETIME_ADDONS_CONSENT, LIFETIME_MACHINE_CONSENT } from '@/ee/lib/billing/consent'
@@ -14,7 +14,7 @@ import { AppError } from '@/lib/i18n/action-error'
 import { getAppOrigin } from '@/lib/app-origin'
 import { syncWorkspaceAppSlots } from '@/lib/apps/slots-sync'
 import { slotItem } from '@/lib/apps/stripe-slots'
-import { PAID_APP_PARAM, SLOTS_CHECKOUT_PARAM, type AppSlug } from '@/lib/apps/types'
+import { PAID_APP_PARAM, SLOTS_CHECKOUT_PARAM } from '@/lib/apps/types'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { machineColumns, planItemChanges, withinHeldMachine } from '@/ee/lib/billing/plan-items'
@@ -79,7 +79,7 @@ export async function adoptPendingLifetimeAddonsSubscription(): Promise<boolean>
 // The first slot of a lifetime workspace: a subscription made of that slot alone, sold through
 // Checkout because there is no card on file. Monthly only. The free trial comes with the first one
 // the workspace ever starts.
-export async function createLifetimeAddonsCheckout(slug: AppSlug, addonKey: AddonKey, requestId: string, { trial }: { trial: boolean }): Promise<string> {
+export async function createLifetimeAddonsCheckout(slug: SlotAppSlug, addonKey: AddonKey, requestId: string, { trial }: { trial: boolean }): Promise<string> {
     const { workspaceId, customerId } = await ensureStripeCustomer()
     const origin = await getAppOrigin()
     const metadata: Stripe.MetadataParam = { kind: LIFETIME_ADDONS_KIND, workspace_id: String(workspaceId) }

@@ -25,13 +25,12 @@ describe('WorkspaceDetailScreen', () => {
         expect(button('One more account for WhatsApp Pro').disabled).toBe(true)
     })
 
-    it('prices each Pro app on its own row, Slack Pro per coworker, and totals the month as the owner raises them', async () => {
+    it('prices each Pro app on its own row and totals the month as the owner raises them', async () => {
         await detail()
         expect(container.textContent).toContain('$9 per account per month')
-        expect(container.textContent).toContain('$3 per coworker per month')
-        await click(button('One more coworker for Slack Pro'))
+        await click(button('One more account for LinkedIn Pro'))
         await click(button('One more account for WhatsApp Pro'))
-        expect(container.textContent).toContain('$12 per month')
+        expect(container.textContent).toContain('$18 per month')
     })
 
     it('gives credit once however fast it is clicked, then shows both balances', async () => {

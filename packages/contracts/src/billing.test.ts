@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { BASE_PLAN_CREDITS, basePriceCents, CREDITS_PER_PACK, machinePriceCents, monthlyTotalCents, perMonthCents, planPriceCents, PLAN_PRICES_CENTS, TRIAL_CREDITS, trialEndDate, yearlyDiscountPercent, yearlySavingPercent, ZERO_QUANTITIES } from './billing.js'
 
-const quantities = { linkedin_slot: 2, whatsapp_slot: 1, slack_slot: 3, telegram_slot: 0, storage_pack: 1 }
+const quantities = { linkedin_slot: 2, whatsapp_slot: 1, storage_pack: 1 }
 
 describe('plan prices', () => {
     it('bills the base plan alone with no add-on and the included machine', () => {
@@ -13,7 +13,7 @@ describe('plan prices', () => {
 
     it('adds every add-on at its quantity and the machine above the included size', () => {
         const monthly = PLAN_PRICES_CENTS.monthly
-        expect(planPriceCents(quantities, 'monthly', 'medium')).toBe(monthly.base + machinePriceCents('medium') + 2 * monthly.linkedin_slot + monthly.whatsapp_slot + 3 * monthly.slack_slot + monthly.storage_pack)
+        expect(planPriceCents(quantities, 'monthly', 'medium')).toBe(monthly.base + machinePriceCents('medium') + 2 * monthly.linkedin_slot + monthly.whatsapp_slot + monthly.storage_pack)
         expect(monthlyTotalCents(quantities)).toBe(planPriceCents(quantities, 'monthly'))
     })
 

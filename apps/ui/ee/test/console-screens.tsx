@@ -60,7 +60,6 @@ beforeEach(() => {
             apps: [
                 { slug: 'whatsapp', slots: 0, accounts: 0, slotCents: 900 },
                 { slug: 'linkedin', slots: 0, accounts: 0, slotCents: 900 },
-                { slug: 'slack', slots: 0, accounts: 0, slotCents: 300 },
             ],
             manual: false,
         },

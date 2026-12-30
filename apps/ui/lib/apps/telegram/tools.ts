@@ -2,7 +2,7 @@ import { fetchRawFile } from '@/lib/engine/client'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { AppToolRefusal, type AppScope, type AppTool, type AppToolContext } from '../tools'
-import { TelegramApiError, isUnreachableChat, sendDocument, sendMessage, type TelegramPlace } from './client'
+import { TelegramApiError, isUnreachableChat, sendFile, sendMessage, type TelegramPlace } from './client'
 import { openBotToken } from './connections'
 import { telegramMessages } from './html'
 import type { QuotaAction } from './quotas'
@@ -17,10 +17,12 @@ export const TELEGRAM_SCOPES = {
 
 export type TelegramTool = AppTool<QuotaAction, keyof typeof TELEGRAM_SCOPES>
 
-// What a bot may send as a document.
+// What a bot may send as a document, and as a picture shown in the chat.
 const MAX_FILE_BYTES = 50 * 1024 * 1024
+const MAX_PHOTO_BYTES = 10 * 1024 * 1024
+const PHOTO_NAME = /\.(jpe?g|png|webp)$/i
 
-const chat = { type: 'string', description: 'The chat: its id or its name, as list_chats gives them. You only reach chats that wrote to you or added you.' }
+const chat = { type: 'string', description: 'The chat: its id or its name, as list_chats gives them. You only reach chats that wrote to you or added you, and channels that made you an administrator.' }
 const topic = { type: 'string', description: 'In a group with topics, the topic’s name or id, as list_chats gives them' }
 
 type ChatRow = { chat_id: string; topic_id: number; kind: string; title: string; topic_title: string | null; left_at: string | null; last_message_at: string }
@@ -47,7 +49,7 @@ async function placeOf(context: AppToolContext, params: Record<string, unknown>)
     const askedTopic = params.topic === undefined ? null : plain(String(params.topic))
     const chats = (await chatsOf(context)).filter(row => !row.left_at)
     const inChat = chats.filter(row => row.chat_id === asked || plain(row.title) === asked)
-    if (inChat.length === 0) throw new AppToolRefusal('You are not in a Telegram chat by that name. Call list_chats: you can only write to a chat that wrote to you first or added you. Nothing was sent.')
+    if (inChat.length === 0) throw new AppToolRefusal('You are not in a Telegram chat by that name. Call list_chats: you can only write to a chat that wrote to you first or added you, or to a channel that made you an administrator. Nothing was sent.')
     // Two people with the same name each have a private chat by that name.
     if (new Set(inChat.map(row => row.chat_id)).size > 1) throw new AppToolRefusal('Several of your Telegram chats have that name. Call list_chats and use the chat_id of the one you mean. Nothing was sent.')
     if (askedTopic === null) return { chatId: inChat[0].chat_id, topicId: inChat.find(row => row.topic_id === 0) ? 0 : inChat[0].topic_id }
@@ -63,10 +65,23 @@ function refusalOf(err: unknown): never {
     throw err
 }
 
+// Telegram refuses as a picture one that is very long or very large: it still goes as a file.
+async function sendAsSeen(token: string, place: TelegramPlace, blob: Blob, name: string, caption?: string): Promise<void> {
+    if (PHOTO_NAME.test(name) && blob.size <= MAX_PHOTO_BYTES) {
+        try {
+            await sendFile(token, place, blob, name, { asPhoto: true, caption })
+            return
+        } catch (err) {
+            if (!(err instanceof TelegramApiError) || err.status !== 400 || isUnreachableChat(err)) throw err
+        }
+    }
+    await sendFile(token, place, blob, name, { asPhoto: false, caption })
+}
+
 export const TELEGRAM_TOOLS: TelegramTool[] = [
     {
         name: 'list_chats',
-        description: 'The Telegram chats you were written in or added to, newest first: private chats, groups and their topics. Use their names with send_message and send_file.',
+        description: 'The Telegram chats you were written in or added to, newest first: private chats, groups and their topics, channels you administer. Use their names with send_message and send_file.',
         inputSchema: { type: 'object', properties: {} },
         reads: true,
         run: async context =>
@@ -104,7 +119,7 @@ export const TELEGRAM_TOOLS: TelegramTool[] = [
     {
         name: 'send_file',
         scope: 'files',
-        description: 'Send a file of your own folder to a Telegram chat you are in, or to one topic of a group.',
+        description: 'Send a file of your own folder to a Telegram chat you are in, or to one topic of a group. A picture shows in the chat.',
         inputSchema: {
             type: 'object',
             properties: {
@@ -126,7 +141,7 @@ export const TELEGRAM_TOOLS: TelegramTool[] = [
             if (blob.size > MAX_FILE_BYTES) throw new AppToolRefusal('That file is over 50 MB, more than a Telegram bot sends. Share a link to it instead. Nothing was sent.')
             const name = path.split('/').pop() || 'file'
             try {
-                await sendDocument(token, place, blob, name, params.caption ? String(params.caption) : undefined)
+                await sendAsSeen(token, place, blob, name, params.caption ? String(params.caption) : undefined)
                 return { sent: true, file: name }
             } catch (err) {
                 refusalOf(err)

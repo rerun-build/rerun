@@ -281,10 +281,9 @@ describe('attaching a workspace', () => {
         world.rows('workspace_apps').push(
             { workspace_id: DIRECT, app_slug: 'whatsapp', slots: 2, status: 'active' },
             { workspace_id: DIRECT, app_slug: 'linkedin', slots: 1, status: 'active' },
-            { workspace_id: DIRECT, app_slug: 'slack', slots: 1, status: 'active' },
         )
         await attachWorkspace(await nordlys(), DIRECT)
-        expect(Object.fromEntries(world.rows('workspace_apps').map(row => [row.app_slug, row.slots]))).toEqual({ whatsapp: 0, linkedin: 0, slack: 0 })
+        expect(Object.fromEntries(world.rows('workspace_apps').map(row => [row.app_slug, row.slots]))).toEqual({ whatsapp: 0, linkedin: 0 })
     })
 
     it('puts the larger machine it brings on the bill of the organization, from the next invoice', async () => {

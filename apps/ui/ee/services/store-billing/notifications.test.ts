@@ -77,9 +77,9 @@ describe('handleAppleNotification · the options and packs', () => {
 
     it('stamps a refunded option and takes its accounts back at once (REFUND)', async () => {
         useStoreDb(mine(onPlan))
-        await recordStorePurchase(adminOf(1), { store: 'apple', jws: signAppleJws(appleOption('rerun.slack.2', {}, NOW.getTime())) }, NOW)
-        expect(await notify('REFUND', appleOption('rerun.slack.2', { revocationDate: NOW.getTime() }, NOW.getTime()))).toBe('applied')
-        expect(purchases()[0]).toMatchObject({ product_id: 'rerun.slack.2', revoked_at: NOW.toISOString() })
+        await recordStorePurchase(adminOf(1), { store: 'apple', jws: signAppleJws(appleOption('rerun.whatsapp.2', {}, NOW.getTime())) }, NOW)
+        expect(await notify('REFUND', appleOption('rerun.whatsapp.2', { revocationDate: NOW.getTime() }, NOW.getTime()))).toBe('applied')
+        expect(purchases()[0]).toMatchObject({ product_id: 'rerun.whatsapp.2', revoked_at: NOW.toISOString() })
         expect(m.syncWorkspaceAppSlots).toHaveBeenLastCalledWith(expect.anything(), 1, expect.anything(), { periodAdvanced: true })
     })
 

@@ -69,6 +69,8 @@ export async function globalIdempotencyKey(key: string): Promise<string> {
 
 const SCHEDULES: { pattern: string; run: () => Promise<unknown> }[] = [
     { pattern: '40 3 * * *', run: async () => (await import('@/trigger/purge-web-search-cache')).purgeWebSearchCache() },
+    { pattern: '41 3 * * *', run: async () => (await import('@/trigger/slack-pro')).slackProDailyRun() },
+    { pattern: '47 3 * * *', run: async () => (await import('@/trigger/telegram-pro')).telegramProDailyRun() },
     { pattern: '*/15 * * * *', run: async () => (await import('@/trigger/webhooks')).sweepWebhookDeliveries() },
 ]
 

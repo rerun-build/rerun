@@ -1,7 +1,7 @@
 import type Stripe from 'stripe'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { BASE_PLAN, PLAN_PRICES_CENTS } from './plans'
-import { addonForPriceId, basePriceId, intervalOfItems, isBasePriceId, isLegacyAgentPackPriceId, isLegacyCreditPackPriceId, isLegacyPlanItemPriceId, isPlanPriceId, isLegacyBasePriceId, isYearlyBasePriceId, baseItemCents, legacyBaseDiscountCents, priceIdForAddon, quantitiesFromItems, stripe, subscriptionIdOfInvoice, subscriptionOfInvoice } from './stripe'
+import { addonForPriceId, basePriceId, intervalOfItems, isBasePriceId, isLegacyAgentPackPriceId, isLegacyCreditPackPriceId, isLegacyPlanItemPriceId, isPlanPriceId, isLegacyBasePriceId, isYearlyBasePriceId, baseItemCents, legacyBaseDiscountCents, legacySlotAppForPriceId, priceIdForAddon, quantitiesFromItems, stripe, subscriptionIdOfInvoice, subscriptionOfInvoice } from './stripe'
 
 function item(priceId: string | null, quantity?: number, price: Partial<Stripe.Price> = {}): Stripe.SubscriptionItem {
     return { id: `si_${priceId}`, quantity, price: priceId === null ? null : { id: priceId, currency: 'usd', unit_amount: BASE_PLAN.priceCents, ...price } } as unknown as Stripe.SubscriptionItem
@@ -20,19 +20,19 @@ describe('quantitiesFromItems', () => {
     it('adds up the quantities of duplicate add-on items and counts nothing for a legacy seat or agent pack', () => {
         const { hasBase, quantities } = quantitiesFromItems([item('price_base', 1), item('price_whatsapp_slot', 2), item('price_whatsapp_slot', 3), item('price_agent_pack', 2), item('price_agent_pack_yearly', 1), item('price_seat', 1)])
         expect(hasBase).toBe(true)
-        expect(quantities).toEqual({ linkedin_slot: 0, whatsapp_slot: 5, slack_slot: 0, telegram_slot: 0, storage_pack: 0 })
+        expect(quantities).toEqual({ linkedin_slot: 0, whatsapp_slot: 5, storage_pack: 0 })
     })
 
     it('counts nothing for a legacy recurring credit pack, in either interval', () => {
-        expect(quantitiesFromItems([item('price_base', 1), item('price_credit_pack', 3), item('price_credit_pack_yearly', 1)])).toEqual({ hasBase: true, quantities: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, telegram_slot: 0, storage_pack: 0 } })
+        expect(quantitiesFromItems([item('price_base', 1), item('price_credit_pack', 3), item('price_credit_pack_yearly', 1)])).toEqual({ hasBase: true, quantities: { linkedin_slot: 0, whatsapp_slot: 0, storage_pack: 0 } })
     })
 
     it('reads a yearly plan like a monthly one', () => {
-        expect(quantitiesFromItems([item('price_base_yearly', 1), item('price_agent_pack_yearly', 2), item('price_whatsapp_slot_yearly', 1)])).toEqual({ hasBase: true, quantities: { linkedin_slot: 0, whatsapp_slot: 1, slack_slot: 0, telegram_slot: 0, storage_pack: 0 } })
+        expect(quantitiesFromItems([item('price_base_yearly', 1), item('price_agent_pack_yearly', 2), item('price_whatsapp_slot_yearly', 1)])).toEqual({ hasBase: true, quantities: { linkedin_slot: 0, whatsapp_slot: 1, storage_pack: 0 } })
     })
 
     it('ignores an item on a price that is not part of the plan', () => {
-        expect(quantitiesFromItems([item('price_template', 4), item(null, 2)])).toEqual({ hasBase: false, quantities: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, telegram_slot: 0, storage_pack: 0 } })
+        expect(quantitiesFromItems([item('price_template', 4), item(null, 2)])).toEqual({ hasBase: false, quantities: { linkedin_slot: 0, whatsapp_slot: 0, storage_pack: 0 } })
     })
 
     it('counts an add-on item without a quantity as zero', () => {
@@ -82,7 +82,7 @@ describe('baseItemCents', () => {
 
 describe('the LinkedIn slot', () => {
     it('reads as a plan add-on, never as a template purchase', () => {
-        expect(quantitiesFromItems([item('price_base', 1), item('price_linkedin_slot', 2)])).toEqual({ hasBase: true, quantities: { linkedin_slot: 2, whatsapp_slot: 0, slack_slot: 0, telegram_slot: 0, storage_pack: 0 } })
+        expect(quantitiesFromItems([item('price_base', 1), item('price_linkedin_slot', 2)])).toEqual({ hasBase: true, quantities: { linkedin_slot: 2, whatsapp_slot: 0, storage_pack: 0 } })
         expect(isPlanPriceId('price_linkedin_slot_yearly')).toBe(true)
     })
 })
@@ -94,7 +94,7 @@ describe('the legacy base prices', () => {
             expect(isBasePriceId(id)).toBe(true)
             expect(isPlanPriceId(id)).toBe(true)
         }
-        expect(quantitiesFromItems([item('price_base_49', 1), item('price_whatsapp_slot', 1)])).toEqual({ hasBase: true, quantities: { linkedin_slot: 0, whatsapp_slot: 1, slack_slot: 0, telegram_slot: 0, storage_pack: 0 } })
+        expect(quantitiesFromItems([item('price_base_49', 1), item('price_whatsapp_slot', 1)])).toEqual({ hasBase: true, quantities: { linkedin_slot: 0, whatsapp_slot: 1, storage_pack: 0 } })
     })
 
     it('never counts the current base price as legacy', () => {
@@ -185,6 +185,20 @@ describe('price id lookups', () => {
         expect(isLegacyCreditPackPriceId('price_credit_once')).toBe(false)
         expect(isLegacyCreditPackPriceId('price_agent_pack')).toBe(false)
         expect(isLegacyCreditPackPriceId(null)).toBe(false)
+    })
+
+    it('knows the slot price Slack and Telegram had as a legacy item of the plan, never as an add-on', () => {
+        vi.stubEnv('STRIPE_PRICE_SLACK_SLOT', 'price_slack_slot')
+        vi.stubEnv('STRIPE_PRICE_TELEGRAM_SLOT_YEARLY', 'price_telegram_slot_yearly')
+        expect(legacySlotAppForPriceId('price_slack_slot')).toBe('slack')
+        expect(legacySlotAppForPriceId('price_telegram_slot_yearly')).toBe('telegram')
+        for (const id of ['price_slack_slot', 'price_telegram_slot_yearly']) {
+            expect(addonForPriceId(id)).toBeUndefined()
+            expect(isLegacyPlanItemPriceId(id)).toBe(true)
+            expect(isPlanPriceId(id)).toBe(true)
+        }
+        expect(legacySlotAppForPriceId('price_whatsapp_slot')).toBeUndefined()
+        expect(legacySlotAppForPriceId(null)).toBeUndefined()
     })
 
     it('recognises no agent pack once its variables are gone', () => {

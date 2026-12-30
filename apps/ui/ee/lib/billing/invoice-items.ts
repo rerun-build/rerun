@@ -1,6 +1,7 @@
 import type Stripe from 'stripe'
 
-import { APP_ADDON_KEYS, APP_SLUGS, type AppSlug } from '@/lib/apps/types'
+import { APP_ADDON_KEYS, type AppSlug } from '@/lib/apps/types'
+import { SLOT_APP_SLUGS } from '@rerun/contracts'
 import type { AddonKey, PaidMachineSize } from '@/ee/lib/billing/plans'
 
 export const CREDIT_PURCHASE_KIND = 'credit_purchase'
@@ -26,6 +27,7 @@ type PriceReaders = {
     isBasePriceId: (priceId: string) => boolean
     addonForPriceId: (priceId: string) => AddonKey | undefined
     machineSizeForPriceId: (priceId: string) => PaidMachineSize | undefined
+    legacySlotAppForPriceId: (priceId: string) => AppSlug | undefined
 }
 
 function linePriceId(line: Stripe.InvoiceLineItem): string | null {
@@ -39,7 +41,7 @@ function isProration(line: Stripe.InvoiceLineItem): boolean {
 }
 
 function appOfAddon(addon: AddonKey | undefined): AppSlug | undefined {
-    return APP_SLUGS.find(slug => APP_ADDON_KEYS[slug] === addon)
+    return SLOT_APP_SLUGS.find(slug => APP_ADDON_KEYS[slug] === addon)
 }
 
 export function invoiceItemsOf(invoice: Pick<Stripe.Invoice, 'metadata' | 'lines'>, prices: PriceReaders): InvoiceItems {
@@ -71,7 +73,7 @@ export function invoiceItemsOf(invoice: Pick<Stripe.Invoice, 'metadata' | 'lines
             else items.push({ kind: 'storage', quantity: line.quantity ?? 1 })
             continue
         }
-        const app = appOfAddon(addon)
+        const app = appOfAddon(addon) ?? prices.legacySlotAppForPriceId(priceId)
         if (!app) continue
         const quantity = line.quantity ?? 1
         const existing = items.find(item => item.kind === 'app' && item.app === app)

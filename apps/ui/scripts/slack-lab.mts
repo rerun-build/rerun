@@ -1,4 +1,4 @@
-// Slack Pro prototype and test bench: one Slack app per coworker, created in a test Slack through the
+// Slack prototype and test bench: one Slack app per coworker, created in a test Slack through the
 // App Manifest API with the hub's own client, manifest, signature check and icon (lib/apps/slack), to
 // answer the go / no-go questions of the plan and to replay them later. It talks to a test Slack only
 // ("Rerun Lab"), never to a customer's, and never touches the database.

@@ -17,7 +17,8 @@ import { runPlanChange } from '@/ee/lib/billing/plan-payment'
 import { PLAN_PRICES_CENTS, type BillingInterval } from '@/ee/lib/billing/plans'
 import { useErrorText } from '@/hooks/useErrorText'
 import { appInfo } from '@/lib/apps/catalog'
-import { APP_ADDON_KEYS, type AppSlug } from '@/lib/apps/types'
+import { APP_ADDON_KEYS } from '@/lib/apps/types'
+import type { SlotAppSlug } from '@rerun/contracts'
 import { randomUuid } from '@/lib/random-uuid'
 import { serviceIconProps } from '@/lib/services/icons'
 import { UsagePriceLabel } from '@/components/vault/UsagePriceLabel'
@@ -46,12 +47,12 @@ export function AppSlotRows({
     limitsOf,
     onChange,
 }: {
-    apps: AppSlug[]
+    apps: SlotAppSlug[]
     appSlots: TilesData['appSlots']
     slots: AppSlots
     interval: BillingInterval
-    limitsOf: (slug: AppSlug, inUse: number | null) => SlotLimits
-    onChange: (slug: AppSlug, next: number) => void
+    limitsOf: (slug: SlotAppSlug, inUse: number | null) => SlotLimits
+    onChange: (slug: SlotAppSlug, next: number) => void
 }) {
     const t = useTranslations('billing.tiles.apps')
     const locale = useLocale()
@@ -132,10 +133,10 @@ export function AppsPanel({ state, data, onDone }: PanelProps) {
     const selection = { quantities: withAppSlots(state.quantities, slots), interval }
     const quote = usePlanQuote(selection, added > 0 && !trial)
     const changed = data.apps.filter(slug => slots[slug] !== current[slug])
-    const slotPrice = (slug: AppSlug) => PLAN_PRICES_CENTS[interval][APP_ADDON_KEYS[slug]]
+    const slotPrice = (slug: SlotAppSlug) => PLAN_PRICES_CENTS[interval][APP_ADDON_KEYS[slug]]
     const dueTodayCents = trial ? 0 : quote && quote !== 'loading' ? quote.dueTodayCents : null
 
-    const limitsOf = (slug: AppSlug, inUse: number | null): SlotLimits => ({
+    const limitsOf = (slug: SlotAppSlug, inUse: number | null): SlotLimits => ({
         min: lockedReason ? slots[slug] : trial ? current[slug] : (inUse ?? current[slug]),
         max: lockedReason ? slots[slug] : trial ? TRIAL_MAX_SLOTS : Number.MAX_SAFE_INTEGER,
         lessReason: lockedReason ?? (trial && slots[slug] > 0 ? t('trialKeepsSlot') : inUse === null ? t('loading') : slots[slug] > 0 ? t('disconnectFirst', { app: appInfo(slug).name }) : undefined),

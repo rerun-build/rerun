@@ -1,4 +1,4 @@
-import { errorMessage } from '@rerun/contracts'
+import { SLOT_APP_SLUGS, errorMessage } from '@rerun/contracts'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { logger, queue, schedules, task } from '@trigger.dev/sdk/v3'
 import { updateConnection } from '@/lib/apps/connections'
@@ -7,10 +7,10 @@ import { deleteAccount, listAccounts, type LinkupAccount } from '@/lib/apps/link
 import { linkupNamespace } from '@/lib/apps/linkup/namespace'
 import { LINKUP_ACCOUNT_MONTHLY_USD } from '@rerun/cloud/supplier-costs'
 import { CONNECTING_GRACE_MS, accountsToDelete, resumeCandidates, type ConnectionRef } from '@/lib/apps/reconcile'
-import { appDefinition, linkupApp, linkupPlatforms, linkupSlugs } from '@/lib/apps/registry'
+import { linkupApp, linkupPlatforms, linkupSlugs } from '@/lib/apps/registry'
 import { SLOT_SUBSCRIPTION_COLUMNS, slotQuantity, slotSubscriptionId } from '@/lib/apps/stripe-slots'
 import { sweepSubscriberTrials } from '@/lib/apps/trials'
-import { APP_SLUGS, SLOT_HOLDING_STATUSES, isAppSlug } from '@/lib/apps/types'
+import { APP_ADDON_KEYS, SLOT_HOLDING_STATUSES, isAppSlug } from '@/lib/apps/types'
 import { stripe } from '@/ee/lib/billing/stripe'
 import type { Database } from '@/app/api/database.types'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
@@ -110,8 +110,8 @@ async function reconcile({ dryRun = false }: ReconcilePayload) {
     // What Stripe bills against what the app counts. Logged for a human, never corrected on an
     // invoice from here.
     const drift: string[] = []
-    for (const slug of APP_SLUGS) {
-        const addonKey = appDefinition(slug).addonKey
+    for (const slug of SLOT_APP_SLUGS) {
+        const addonKey = APP_ADDON_KEYS[slug]
         const { data: apps } = await selectMany(supabase, 'workspace_apps', ['workspace_id', 'slots'] as const, { app_slug: slug, status: 'active' })
         for (const app of apps ?? []) {
             const { data: workspace } = await selectMany(supabase, 'workspaces', SLOT_SUBSCRIPTION_COLUMNS, { id: app.workspace_id }, undefined, 1)

@@ -94,18 +94,6 @@
                 "send": "Send messages, files, voice notes",
                 "reply": "Read and reply to every chat",
                 "check": "Check numbers on WhatsApp"
-            },
-            "slack_slot": {
-                "answer": "Take work from a DM or a mention",
-                "post": "Post in channels, send DMs",
-                "read": "Read channels and threads",
-                "share": "Share files and react"
-            },
-            "telegram_slot": {
-                "answer": "Take work from a message, in private or in a group",
-                "voice": "Read voice notes, photos and files",
-                "post": "Write in its chats and topics",
-                "share": "Send files"
             }
         }
     },

@@ -9,6 +9,8 @@ import { z } from 'zod'
 
 // The paid app a path names, open on this server; any other reads as missing. `only` narrows it to the
 // apps a step exists for (a sign-in for the apps signed in at Linkup, routing for WhatsApp, Slack's own).
+export async function paidAppOf<S extends AppSlug>(params: { app: string }, only: (slug: AppSlug) => slug is S): Promise<S>
+export async function paidAppOf(params: { app: string }, only?: (slug: AppSlug) => boolean): Promise<AppSlug>
 export async function paidAppOf(params: { app: string }, only?: (slug: AppSlug) => boolean): Promise<AppSlug> {
     const slug = params.app
     if (!isAppSlug(slug) || (only && !only(slug))) throw new ApiError(404, refusal('notFound'))

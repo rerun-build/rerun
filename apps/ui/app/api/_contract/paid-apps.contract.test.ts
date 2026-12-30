@@ -6,7 +6,7 @@ import type { AppsOverview } from '@/lib/apps/types'
 import { callRoute, contractContext, expectContract } from '@/test/mobile-contract'
 import { fakeSupabase } from '@/test/supabase-fake'
 
-// The paid apps as the phone connects them (LinkedIn Pro, WhatsApp Pro, Slack Pro), and the entries the
+// The paid apps as the phone connects them (LinkedIn Pro, WhatsApp Pro, Slack), and the entries the
 // Vault adds outside the catalog. The services the web's dialogs call are replaced: what is checked is
 // what the routes answer the app.
 const apps = vi.hoisted(() => {
@@ -80,7 +80,7 @@ const senderRouting = {
     label: '+33 6 12 34 56 78',
     senders: [{ id: ROUTE, name: 'Léa', number: '+33611223344', agentId: COWORKER }],
     unlisted: { kind: 'everyone' as const },
-    coworkers: [{ id: COWORKER, name: 'Rerun Socials' }],
+    coworkers: [{ id: COWORKER, address: COWORKER, name: 'Rerun Socials' }],
     access: { [COWORKER]: { chats: null, hidden: [], keywords: [], types: [], readOnly: false } },
 }
 
@@ -120,8 +120,8 @@ describe('a paid app on the phone', { timeout: 30_000 }, () => {
         expect(view.connections[0].agents.map(agent => agent.id)).toEqual([COWORKER, 'foreman'])
     })
 
-    it("reads the customer's Slack beside Slack Pro's coworkers, and that a member does not connect", async () => {
-        apps.getAppsOverview.mockResolvedValue(overview({ slug: 'slack', name: 'Slack Pro', allowance: 'subscriber_trial', connections: [] }))
+    it("reads the customer's Slack beside Slack's coworkers, and that a member does not connect", async () => {
+        apps.getAppsOverview.mockResolvedValue(overview({ slug: 'slack', name: 'Slack', allowance: 'subscriber_trial', connections: [] }))
         state.ctx = contractContext(fakeSupabase(), { role: 'member' })
         const { GET } = await import('@/app/api/v1/apps/[app]/route')
         const view = (await expectContract(mobileApi.getPaidApp, await callRoute(GET, mobileApi.getPaidApp, { params: { app: 'slack' } }))) as PaidAppView
@@ -159,7 +159,7 @@ describe('a paid app on the phone', { timeout: 30_000 }, () => {
         expect(refused).toMatchObject({ reason: 'needs_slot', code: 'appSlotsTaken' })
     })
 
-    it('has no sign-in for Slack Pro, whose coworkers are allowed in on Slack', async () => {
+    it('has no sign-in for Slack, whose coworkers are allowed in on Slack', async () => {
         const { POST } = await import('@/app/api/v1/apps/[app]/connections/route')
         await expectContract(mobileApi.connectPaidAppAccount, await callRoute(POST, mobileApi.connectPaidAppAccount, { params: { app: 'slack' }, body: { phoneNumber: '+33612345678', pairingCode: true } }), 404)
         expect(apps.connectWhatsapp).not.toHaveBeenCalled()
@@ -181,7 +181,7 @@ describe('a paid app on the phone', { timeout: 30_000 }, () => {
         expect(apps.cancelAppConnect).toHaveBeenCalledWith('linkedin', CONNECTION)
     })
 
-    it('disconnects an account, and takes a coworker out of Slack the way Slack Pro does', async () => {
+    it('disconnects an account, and takes a coworker out of Slack the way Slack does', async () => {
         const { DELETE } = await import('@/app/api/v1/apps/[app]/connections/[id]/route')
         await expectContract(mobileApi.disconnectPaidAppAccount, await callRoute(DELETE, mobileApi.disconnectPaidAppAccount, { params: { app: 'whatsapp', id: CONNECTION } }))
         await expectContract(mobileApi.disconnectPaidAppAccount, await callRoute(DELETE, mobileApi.disconnectPaidAppAccount, { params: { app: 'slack', id: CONNECTION } }))
@@ -229,7 +229,7 @@ describe('who answers on a WhatsApp number', () => {
     })
 })
 
-describe('Slack Pro and the coworkers an account is lent to', () => {
+describe('Slack and the coworkers an account is lent to', () => {
     it("keeps the customer's Slack from the token pasted, and refuses a paste that holds none", async () => {
         slack.connectSlackWorkspace.mockResolvedValue({ teamId: 'T01' })
         const { POST } = await import('@/app/api/v1/apps/[app]/workspace/route')
@@ -293,11 +293,14 @@ describe('the Vault outside the catalog', () => {
         expect(install.addVaultApi).toHaveBeenCalledWith(body, expect.objectContaining({ workspaceId: 7 }))
     })
 
+    const catalogOf = (apps: VaultCatalogAppView[]) =>
+        install.vaultCatalog.mockImplementation(async (_workspaceId: number, { connects }: { connects: (app: string) => boolean }) => apps.filter(app => !app.paidApp || connects(app.paidApp)))
+
     it('lists the paid apps in the catalog only to the builds that connect them', async () => {
         vi.stubEnv('MOBILE_IOS_PAID_APPS_BUILD', '130')
-        install.vaultCatalog.mockResolvedValue([
-            { slug: 'linkedin-pro', name: 'LinkedIn Pro', icon: null, category: 'marketing', summary: 'Your LinkedIn account', multiInstance: false, thirdParty: false, authMethods: [], paidApp: 'linkedin' },
-            { slug: 'notion', name: 'Notion', icon: null, category: 'productivity', summary: 'Docs', multiInstance: false, thirdParty: false, authMethods: [] },
+        catalogOf([
+            { slug: 'linkedin-pro', name: 'LinkedIn Pro', icon: null, category: 'marketing', summary: 'Your LinkedIn account', can: 'Your LinkedIn account', featuredRank: null, multiInstance: false, thirdParty: false, authMethods: [], paidApp: 'linkedin' },
+            { slug: 'notion', name: 'Notion', icon: null, category: 'productivity', summary: 'Docs', can: 'Docs', featuredRank: null, multiInstance: false, thirdParty: false, authMethods: [] },
         ])
         const { GET } = await import('@/app/api/v1/vault/catalog/route')
         const older = (await expectContract(mobileApi.browseVaultCatalog, await callRoute(GET, mobileApi.browseVaultCatalog, { client: 'ios/1.4.0 (129)' }))) as VaultCatalogAppView[]
@@ -309,12 +312,12 @@ describe('the Vault outside the catalog', () => {
         ])
     })
 
-    it('lists Telegram Pro only to the builds that know it', async () => {
+    it('lists Telegram only to the builds that know it', async () => {
         vi.stubEnv('MOBILE_IOS_PAID_APPS_BUILD', '130')
         vi.stubEnv('MOBILE_IOS_TELEGRAM_PRO_BUILD', '140')
-        install.vaultCatalog.mockResolvedValue([
-            { slug: 'slack-pro', name: 'Slack Pro', icon: null, category: 'communication', summary: 'Your Slack', multiInstance: false, thirdParty: false, authMethods: [], paidApp: 'slack' },
-            { slug: 'telegram-pro', name: 'Telegram Pro', icon: null, category: 'communication', summary: 'A bot per coworker', multiInstance: false, thirdParty: false, authMethods: [], paidApp: 'telegram' },
+        catalogOf([
+            { slug: 'slack-pro', name: 'Slack', icon: null, category: 'communication', summary: 'Your Slack', can: 'Your Slack', featuredRank: null, multiInstance: false, thirdParty: false, authMethods: [], paidApp: 'slack' },
+            { slug: 'telegram-pro', name: 'Telegram', icon: null, category: 'communication', summary: 'A bot per coworker', can: 'A bot per coworker', featuredRank: null, multiInstance: false, thirdParty: false, authMethods: [], paidApp: 'telegram' },
         ])
         const { GET } = await import('@/app/api/v1/vault/catalog/route')
         const older = (await expectContract(mobileApi.browseVaultCatalog, await callRoute(GET, mobileApi.browseVaultCatalog, { client: 'ios/1.5.0 (139)' }))) as VaultCatalogAppView[]

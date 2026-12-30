@@ -14,7 +14,8 @@ import { runPlanChange } from '@/ee/lib/billing/plan-payment'
 import { INCLUDED_MACHINE_SIZE, PLAN_PRICES_CENTS, ZERO_QUANTITIES, machinePriceCents, type BillingInterval } from '@/ee/lib/billing/plans'
 import { useErrorText } from '@/hooks/useErrorText'
 import { appInfo } from '@/lib/apps/catalog'
-import { APP_ADDON_KEYS, APP_SLUGS } from '@/lib/apps/types'
+import { APP_ADDON_KEYS } from '@/lib/apps/types'
+import { SLOT_APP_SLUGS } from '@rerun/contracts'
 import { useBillingStore } from '@/stores/billing.store'
 
 import { IntervalToggle, PayFooter, SummaryRows, TermsConsent, UsdFlow, usd, type SummaryRow } from '../parts'
@@ -81,7 +82,7 @@ export function PlanPanel({ state, data, go, onDone }: PanelProps) {
         onDone({ title: t('success.keptYearlyTitle'), body: t('success.keptYearlyBody', { date: renewal }) })
     }
 
-    const appRows: SummaryRow[] = APP_SLUGS.flatMap(slug => {
+    const appRows: SummaryRow[] = SLOT_APP_SLUGS.flatMap(slug => {
         const count = state.quantities[APP_ADDON_KEYS[slug]]
         if (!count) return []
         return [{ label: t('appLine', { app: appInfo(slug).name, count }), value: <UsdFlow cents={count * PLAN_PRICES_CENTS[interval][APP_ADDON_KEYS[slug]]} /> }]

@@ -1,4 +1,4 @@
-// The Telegram Bot API, the way Telegram Pro talks to it: one bot token per coworker, one method per
+// The Telegram Bot API, the way Telegram talks to it: one bot token per coworker, one method per
 // call. No 'server-only': the daily task calls it from Trigger.dev.
 //
 // Reference: https://core.telegram.org/bots/api. Every answer is `{ ok, result }` or
@@ -100,13 +100,14 @@ export function sendMessage(token: string, place: TelegramPlace, text: string, o
     })
 }
 
-export function sendDocument(token: string, place: TelegramPlace, file: Blob, name: string, caption?: string): Promise<TelegramSentMessage> {
+// A picture shows in the chat itself, anything else as a file to open.
+export function sendFile(token: string, place: TelegramPlace, file: Blob, name: string, options: { asPhoto: boolean; caption?: string }): Promise<TelegramSentMessage> {
     const form = new FormData()
     form.set('chat_id', place.chatId)
     if (place.topicId) form.set('message_thread_id', String(place.topicId))
-    if (caption) form.set('caption', caption.slice(0, 1024))
-    form.set('document', file, name)
-    return call<TelegramSentMessage>(token, 'sendDocument', form)
+    if (options.caption) form.set('caption', options.caption.slice(0, 1024))
+    form.set(options.asPhoto ? 'photo' : 'document', file, name)
+    return call<TelegramSentMessage>(token, options.asPhoto ? 'sendPhoto' : 'sendDocument', form)
 }
 
 export function sendChatAction(token: string, place: TelegramPlace, action: 'typing' | 'upload_document'): Promise<true> {

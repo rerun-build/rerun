@@ -1,4 +1,5 @@
 import Stripe from 'stripe'
+import { COWORKER_APP_SLUGS, type CoworkerAppSlug } from '@/lib/apps/types'
 import { ADDON_KEYS, BILLING_INTERVALS, INCLUDED_MACHINE_SIZE, PAID_MACHINE_SIZES, PLAN_CURRENCY, ZERO_QUANTITIES, basePriceCents, compareMachineSizes, type AddonKey, type AddonQuantities, type BillingInterval, type MachineSize, type PaidMachineSize } from './plans'
 
 // A deployment that sells nothing has no key. The client still builds, so the routes that import it
@@ -14,13 +15,11 @@ type PlanPriceKey = 'base' | AddonKey
 // products/prices and prints these values). The prices carry metadata in Stripe; the
 // env mapping keeps the lookup cheap and avoids a round-trip on every checkout.
 const PRICE_ENV_NAMES: Record<BillingInterval, Record<PlanPriceKey, string>> = {
-    monthly: { base: 'STRIPE_PRICE_BASE', linkedin_slot: 'STRIPE_PRICE_LINKEDIN_SLOT', whatsapp_slot: 'STRIPE_PRICE_WHATSAPP_SLOT', slack_slot: 'STRIPE_PRICE_SLACK_SLOT', telegram_slot: 'STRIPE_PRICE_TELEGRAM_SLOT', storage_pack: 'STRIPE_PRICE_STORAGE_PACK' },
+    monthly: { base: 'STRIPE_PRICE_BASE', linkedin_slot: 'STRIPE_PRICE_LINKEDIN_SLOT', whatsapp_slot: 'STRIPE_PRICE_WHATSAPP_SLOT', storage_pack: 'STRIPE_PRICE_STORAGE_PACK' },
     yearly: {
         base: 'STRIPE_PRICE_BASE_YEARLY',
         linkedin_slot: 'STRIPE_PRICE_LINKEDIN_SLOT_YEARLY',
         whatsapp_slot: 'STRIPE_PRICE_WHATSAPP_SLOT_YEARLY',
-        slack_slot: 'STRIPE_PRICE_SLACK_SLOT_YEARLY',
-        telegram_slot: 'STRIPE_PRICE_TELEGRAM_SLOT_YEARLY',
         storage_pack: 'STRIPE_PRICE_STORAGE_PACK_YEARLY',
     },
 }
@@ -95,7 +94,7 @@ export function addonForPriceId(priceId?: string | null): AddonKey | undefined {
 // The seat add-on is no longer sold: a paid plan has unlimited seats. Subscriptions from before
 // still carry its item until it is removed, and it must keep reading as part of the plan meanwhile,
 // or a subscription holding it would be routed to the marketplace.
-export function isLegacySeatPriceId(priceId?: string | null): boolean {
+function isLegacySeatPriceId(priceId?: string | null): boolean {
     return !!priceId && priceId === process.env.STRIPE_PRICE_SEAT
 }
 
@@ -116,9 +115,21 @@ export function isLegacyCreditPackPriceId(priceId?: string | null): boolean {
     return !!priceId && LEGACY_CREDIT_PACK_ENV_NAMES.some(name => process.env[name] === priceId)
 }
 
+// Slack and Telegram come with every plan now. A subscription that still carries one of their slots
+// keeps reading as a plan until the item is removed, and its past invoices still name the app.
+const LEGACY_APP_SLOT_ENV_NAMES: Record<CoworkerAppSlug, readonly string[]> = {
+    slack: ['STRIPE_PRICE_SLACK_SLOT', 'STRIPE_PRICE_SLACK_SLOT_YEARLY'],
+    telegram: ['STRIPE_PRICE_TELEGRAM_SLOT', 'STRIPE_PRICE_TELEGRAM_SLOT_YEARLY'],
+}
+
+export function legacySlotAppForPriceId(priceId?: string | null): CoworkerAppSlug | undefined {
+    if (!priceId) return undefined
+    return COWORKER_APP_SLUGS.find(slug => LEGACY_APP_SLOT_ENV_NAMES[slug].some(name => process.env[name] === priceId))
+}
+
 // An item the plan no longer sells, deleted by any change made to the plan.
 export function isLegacyPlanItemPriceId(priceId?: string | null): boolean {
-    return isLegacySeatPriceId(priceId) || isLegacyAgentPackPriceId(priceId) || isLegacyCreditPackPriceId(priceId)
+    return isLegacySeatPriceId(priceId) || isLegacyAgentPackPriceId(priceId) || isLegacyCreditPackPriceId(priceId) || !!legacySlotAppForPriceId(priceId)
 }
 
 // The base plan's price. Read straight from the env rather than through basePriceId(): asking
@@ -207,7 +218,7 @@ export function subscriptionOfInvoice(invoice: Stripe.Invoice): Promise<Stripe.S
 }
 
 // Read the plan state off a subscription's items: whether the base plan is present, and
-// each add-on's quantity. A legacy seat or agent pack item counts for nothing: neither is sold.
+// each add-on's quantity. A legacy item (a seat, an agent pack, a Slack slot) counts for nothing: none is sold.
 export function quantitiesFromItems(items: Stripe.SubscriptionItem[]): { hasBase: boolean; quantities: AddonQuantities } {
     let hasBase = false
     const quantities: AddonQuantities = { ...ZERO_QUANTITIES }

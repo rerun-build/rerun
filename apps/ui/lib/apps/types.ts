@@ -1,4 +1,4 @@
-import { PAID_APP_SLUGS, type AddonKey } from '@rerun/contracts'
+import { PAID_APP_SLUGS, type AddonKey, type SlotAppSlug } from '@rerun/contracts'
 import type { LinkupLinkCode } from './linkup/client'
 import type { ConnectAllowance } from './slots'
 
@@ -12,12 +12,11 @@ export const APP_SLUGS = PAID_APP_SLUGS
 
 export type AppSlug = (typeof APP_SLUGS)[number]
 
-export const APP_ADDON_KEYS: Record<AppSlug, AddonKey> = { linkedin: 'linkedin_slot', whatsapp: 'whatsapp_slot', slack: 'slack_slot', telegram: 'telegram_slot' }
+export const APP_ADDON_KEYS: Record<SlotAppSlug, AddonKey> = { linkedin: 'linkedin_slot', whatsapp: 'whatsapp_slot' }
 
-// The paid apps an organization may hand its client workspaces. It gives each one a number of slots
-// (accounts, or coworkers in the client's Slack) from its console, held in `workspace_apps.slots` and
-// billed to the organization.
-export const ORGANIZATION_APP_SLUGS = ['whatsapp', 'linkedin', 'slack', 'telegram'] as const satisfies readonly AppSlug[]
+// The paid apps an organization may hand its client workspaces. It gives each one a number of accounts
+// from its console, held in `workspace_apps.slots` and billed to the organization.
+export const ORGANIZATION_APP_SLUGS = ['whatsapp', 'linkedin'] as const satisfies readonly SlotAppSlug[]
 
 export type OrganizationAppSlug = (typeof ORGANIZATION_APP_SLUGS)[number]
 
@@ -29,10 +28,6 @@ export type CoworkerAppSlug = (typeof COWORKER_APP_SLUGS)[number]
 
 export function isCoworkerAppSlug(slug: AppSlug): slug is CoworkerAppSlug {
     return (COWORKER_APP_SLUGS as readonly AppSlug[]).includes(slug)
-}
-
-export function isOrganizationAppSlug(slug: AppSlug): slug is OrganizationAppSlug {
-    return (ORGANIZATION_APP_SLUGS as readonly AppSlug[]).includes(slug)
 }
 
 export function isAppSlug(value: string | null | undefined): value is AppSlug {
@@ -65,6 +60,7 @@ export const APP_CONNECTION_COLUMNS = [
     'provider_account_id',
     'provider_member_id',
     'label',
+    'ask_before_posting',
     'connected_by',
     'status',
     'paused_until',
@@ -81,7 +77,7 @@ export type AppConnectionView = {
     pausedUntil: string | null
     createdAt: string
     agents: { id: string; name: string }[]
-    // Telegram Pro: how many chats the coworker's bot is in.
+    // Telegram: how many chats the coworker's bot is in.
     chats?: number
 }
 

@@ -9,7 +9,7 @@ import { useEnabledPaidApps } from '@/components/layout/FeatureFlagsProvider'
 import { Button } from '@/components/ui/button'
 import { arePaidAppsOffered, compareMachineSizes, LIFETIME_PLAN_SLUG, machineDiskGib } from '@/ee/lib/billing/plans'
 import type { LifetimeBillingState } from '@/ee/services/lifetime-addons.service'
-import { APP_SLUGS, type AppSlug } from '@/lib/apps/types'
+import { SLOT_APP_SLUGS, type SlotAppSlug } from '@rerun/contracts'
 import { CreditCardIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 import type { BillingHighlight } from '@/stores/billing.store'
@@ -55,7 +55,7 @@ export function LifetimeTiles({
     highlightAddon: BillingHighlight | null
     onChanged: () => Promise<void>
     onConnectAi: () => void
-    appSlots?: Partial<Record<AppSlug, AppSlotsState>>
+    appSlots?: Partial<Record<SlotAppSlug, AppSlotsState>>
 }) {
     const t = useTranslations('billing')
     const tPages = useTranslations('billing.tiles.pages')
@@ -68,7 +68,7 @@ export function LifetimeTiles({
 
     const enabledApps = useEnabledPaidApps()
     const currentSlots = appSlotsOf(state.quantities)
-    const apps = arePaidAppsOffered(workspace) ? APP_SLUGS.filter(slug => enabledApps.includes(slug) || currentSlots[slug] > 0) : []
+    const apps = arePaidAppsOffered(workspace) ? SLOT_APP_SLUGS.filter(slug => enabledApps.includes(slug) || currentSlots[slug] > 0) : []
     const fetchedSlots = useAppSlots(apps, !!appSlots)
     const data: LifetimeData = {
         // A lifetime deal comes with no monthly credit: what it holds is bought, and never resets.

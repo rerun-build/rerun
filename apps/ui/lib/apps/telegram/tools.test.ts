@@ -2,12 +2,13 @@ import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import { fakeSupabase } from '@/test/supabase-fake'
 import { withServiceRole } from '@/test/service-role'
 import { AppToolRefusal, type AppToolContext } from '../tools'
-import { sendMessage } from './client'
+import { TelegramApiError, sendFile, sendMessage } from './client'
 import { sealBotToken } from './connections'
 import { TELEGRAM_TOOLS } from './tools'
 
 vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
-vi.mock('./client', async importOriginal => ({ ...(await importOriginal<typeof import('./client')>()), sendMessage: vi.fn(async () => ({ message_id: 1 })) }))
+vi.mock('./client', async importOriginal => ({ ...(await importOriginal<typeof import('./client')>()), sendMessage: vi.fn(async () => ({ message_id: 1 })), sendFile: vi.fn(async () => ({ message_id: 2 })) }))
+vi.mock('@/lib/engine/client', () => ({ fetchRawFile: vi.fn(async () => new Response('bytes')) }))
 
 beforeAll(() => {
     vi.stubEnv('TWO_STEP_SEAL_KEY', 'telegram-tools-test-key')
@@ -16,6 +17,7 @@ beforeAll(() => {
 const TOKEN = '123456789:AAHdqTcvCH1vGWJxfSeofSAs0K5PALDsaw0'
 const context = { slug: 'telegram', accountId: '555', connectionId: 'c1', engineAgentId: 'eng-lea', engine: async () => ({}) } as unknown as AppToolContext
 const chat = (chatId: string, title: string) => ({ chat_id: chatId, topic_id: 0, kind: 'private', title, topic_title: null, left_at: null, last_message_at: '2026-12-24T10:00:00Z' })
+const sendFileTool = (path: string) => TELEGRAM_TOOLS.find(tool => tool.name === 'send_file')!.run!(context, { path, chat: 'sam', caption: 'Here' })
 const send = (params: Record<string, unknown>) => TELEGRAM_TOOLS.find(tool => tool.name === 'send_message')!.run!(context, params)
 
 beforeEach(() => {
@@ -42,5 +44,30 @@ describe('send_message', () => {
             { chatId: '102', topicId: 0 },
             { chatId: '103', topicId: 0 },
         ])
+    })
+})
+
+describe('send_file', () => {
+    const sentAs = () => vi.mocked(sendFile).mock.calls.map(call => [call[3], call[4]])
+
+    it('shows a picture in the chat, and sends anything else as a file', async () => {
+        await sendFileTool('photos/launch.PNG')
+        await sendFileTool('reports/q4.pdf')
+        expect(sentAs()).toEqual([
+            ['launch.PNG', { asPhoto: true, caption: 'Here' }],
+            ['q4.pdf', { asPhoto: false, caption: 'Here' }],
+        ])
+    })
+
+    it('sends as a file a picture Telegram refuses to show', async () => {
+        vi.mocked(sendFile).mockRejectedValueOnce(new TelegramApiError('sendPhoto', 400, 'Bad Request: PHOTO_INVALID_DIMENSIONS'))
+        await sendFileTool('banner.jpg')
+        expect(sentAs().map(([, options]) => options)).toEqual([{ asPhoto: true, caption: 'Here' }, { asPhoto: false, caption: 'Here' }])
+    })
+
+    it('says the bot was removed rather than trying twice', async () => {
+        vi.mocked(sendFile).mockRejectedValueOnce(new TelegramApiError('sendPhoto', 403, 'Forbidden: bot was kicked'))
+        await expect(sendFileTool('banner.jpg')).rejects.toBeInstanceOf(AppToolRefusal)
+        expect(sendFile).toHaveBeenCalledTimes(1)
     })
 })

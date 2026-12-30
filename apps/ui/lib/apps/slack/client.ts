@@ -1,4 +1,4 @@
-// Slack's Web API, the way Slack Pro talks to it: one method per call, a token per call. The
+// Slack's Web API, the way Slack talks to it: one method per call, a token per call. The
 // configuration token of the customer's Slack creates, updates and deletes the coworkers' apps; the
 // bot token of each coworker does everything else. No 'server-only': the daily task and the icon
 // task call it from Trigger.dev.

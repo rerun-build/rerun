@@ -8,7 +8,7 @@ import { useEnabledPaidApps } from '@/components/layout/FeatureFlagsProvider'
 import { Skeleton } from '@/components/ui/skeleton'
 import { isChargedInvoice } from '@/ee/lib/billing/invoice-items'
 import type { SubscriptionState } from '@/ee/services/billing'
-import { APP_SLUGS } from '@/lib/apps/types'
+import { SLOT_APP_SLUGS } from '@rerun/contracts'
 import { BarChart3, Building2, CoinsIcon, CreditCardIcon, FileTextIcon, Grid2x2Icon, ServerIcon, TriangleAlertIcon } from '@/lib/icons'
 import { useSession } from '@/supabase/session/SessionProvider'
 
@@ -98,7 +98,7 @@ export function BillingTiles({ state, initialView = 'home', onChanged }: { state
 
     const enabledApps = useEnabledPaidApps()
     const currentSlots = appSlotsOf(state.quantities)
-    const apps = APP_SLUGS.filter(slug => enabledApps.includes(slug) || currentSlots[slug] > 0)
+    const apps = SLOT_APP_SLUGS.filter(slug => enabledApps.includes(slug) || currentSlots[slug] > 0)
     const invoices = useInvoices(reloads)
     const data: TilesData = {
         credit: useCreditUsage(),

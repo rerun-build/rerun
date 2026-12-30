@@ -1,18 +1,18 @@
 import 'server-only'
 import { randomBytes } from 'node:crypto'
 import { markWorkToolConnected } from '@/app/api/_services/getting-started.service'
-import { agentKindPolicy, reportBestEffortFailure } from '@rerun/contracts'
+import { ADDON_EVENTS, agentKindPolicy, reportBestEffortFailure } from '@rerun/contracts'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { assertPermissionOnAgent } from '@/app/api/_auth/permissions'
 import { AuthorizationError, requireWorkspaceContext } from '@/app/api/_auth/ownership'
 import type { Database } from '@/app/api/database.types'
-import { AppActionError, assertCanConnect, claimLoginAttempt, openConnection, readSlotClaim, takeSlot } from '@/app/api/_services/apps.service'
+import { AppActionError, assertCanConnect, claimLoginAttempt, ensureWorkspaceApp, openConnection } from '@/app/api/_services/apps.service'
+import { readCoworkerAppAccess } from '@/app/api/_services/coworker-app-access.service'
 import { reportWorkspaceEvent } from '@/lib/apps/analytics'
 import { syncAppConnector, unbindConnection } from '@/lib/apps/bindings'
 import { updateConnection } from '@/lib/apps/connections'
-import { TelegramApiError, deleteWebhook, getMe, setMyName, setWebhook, tokenIn, type TelegramBotUser } from '@/lib/apps/telegram/client'
+import { TelegramApiError, getMe, setMyName, setWebhook, tokenIn, type TelegramBotUser } from '@/lib/apps/telegram/client'
 import { TELEGRAM_APP_SLUG, removeTelegramBot, sealBotToken, telegramWebhookUrl } from '@/lib/apps/telegram/connections'
-import { workspaceBrand } from '@/lib/brand/workspace'
 import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { installService } from './services.service'
 
@@ -51,12 +51,12 @@ async function assertBotFree(supabase: Client, botId: string, keepConnectionId: 
     if ((data ?? []).some(row => row.id !== keepConnectionId)) throw new AppActionError('duplicate', 'telegramBotTaken')
 }
 
-export type AddToTelegramOutcome = { connectionId: string; username: string; trialEndsAt: string | null }
+export type AddToTelegramOutcome = { connectionId: string; username: string }
 
 /**
  * Gives the coworker the bot whose token was pasted from @BotFather: the token is checked with
  * Telegram, the bot's updates pointed at the hub, its display name set to the coworker's. A coworker
- * whose bot stopped answering (token revoked) takes a new token the same way, on the same row and slot.
+ * whose bot stopped answering (token revoked) takes a new token the same way, on the same row.
  */
 export async function addCoworkerToTelegram(agentId: string, pastedToken: string): Promise<AddToTelegramOutcome> {
     const { agent: owned } = await assertPermissionOnAgent(agentId, 'apps.connect')
@@ -70,14 +70,7 @@ export async function addCoworkerToTelegram(agentId: string, pastedToken: string
     if (current && current.status !== 'needs_reconnect') throw new AppActionError('duplicate', 'telegramAlreadyOnTelegram', { name: coworker.name })
     const reconnecting = !!current
 
-    const slot = await readSlotClaim(supabase, workspace.id, SLUG)
-    assertCanConnect(slot.state, SLUG)
-    const allowance = reconnecting ? 'reconnect' : slot.allowance
-    if (allowance === 'buy_slot') {
-        // A client workspace never buys a slot: the organization that runs it gives them.
-        if (slot.state.organization) throw new AppActionError('needs_slot', 'telegramSlotsTakenManaged', { organization: (await workspaceBrand(workspace.id)).name })
-        throw new AppActionError('needs_slot', 'telegramSlotsTaken')
-    }
+    assertCanConnect(await readCoworkerAppAccess(supabase, workspace.id, SLUG), SLUG)
     await claimLoginAttempt(supabase, workspace.id, SLUG)
 
     const { token, bot } = await botOf(pastedToken)
@@ -89,7 +82,7 @@ export async function addCoworkerToTelegram(agentId: string, pastedToken: string
     try {
         await updateConnection(supabase, connectionId, { label: `@${bot.username}`, provider_account_id: botId, provider_member_id: bot.username, provider_credentials: sealBotToken(token), provider_webhook_secret: secret })
         if (!current) {
-            const { error } = await supabase.from('app_connection_agents').insert<BindingInsert>({ agent_id: coworker.id, app_slug: SLUG, connection_id: connectionId })
+            const { error } = await supabase.from('app_connection_agents').insert<BindingInsert>({ agent_id: coworker.id, app_slug: SLUG, connection_id: connectionId, wake_on_events: [...ADDON_EVENTS.telegram] })
             if (error) throw new Error(error.message)
         }
         await setWebhook(token, await telegramWebhookUrl(workspace.id, connectionId), secret)
@@ -104,31 +97,19 @@ export async function addCoworkerToTelegram(agentId: string, pastedToken: string
         throw err
     }
 
-    let trialEndsAt: string | null = null
-    if (!reconnecting) {
-        try {
-            trialEndsAt = await takeSlot(supabase, SLUG, slot, connectionId, botId)
-        } catch (err) {
-            await deleteWebhook(token).catch(err => reportBestEffortFailure(err, 'telegram webhook not deleted'))
-            await updateConnection(supabase, connectionId, { status: 'deleted', provider_account_id: null, provider_credentials: null })
-            throw err
-        }
-    }
-
+    if (!reconnecting) await ensureWorkspaceApp(supabase, SLUG, workspace.id, null)
     await updateConnection(supabase, connectionId, { status: 'connected', connected_by: userId, pause_reason: null, paused_until: null })
     await setMyName(token, coworker.name).catch(err => reportBestEffortFailure(err, 'telegram bot name left as it was'))
-    await installService(coworker.id, SERVICE_SLUG, {}, undefined, { kind: 'workspace', workspaceId: workspace.id }).catch(err => console.warn('[apps:telegram] the Telegram Pro service was not installed', err))
+    await installService(coworker.id, SERVICE_SLUG, {}, undefined, { kind: 'workspace', workspaceId: workspace.id }).catch(err => console.warn('[apps:telegram] the Telegram service was not installed', err))
     await syncAppConnector(supabase, coworker.id, SLUG).catch(err => console.warn('[apps:telegram] connector left as it was', err))
     markWorkToolConnected(workspace.id)
-    await reportWorkspaceEvent(supabase, workspace.id, 'app_connected', { workspace_id: workspace.id, app: SLUG, allowance, reconnect: reconnecting })
-    if (trialEndsAt) await reportWorkspaceEvent(supabase, workspace.id, 'app_trial_started', { app: SLUG })
-    return { connectionId, username: bot.username, trialEndsAt }
+    await reportWorkspaceEvent(supabase, workspace.id, 'app_connected', { workspace_id: workspace.id, app: SLUG, reconnect: reconnecting })
+    return { connectionId, username: bot.username }
 }
 
 /**
- * Takes the coworker off Telegram: the bot's webhook deleted, its row deleted here and its slot freed
- * for another coworker (it stays on the bill until removed from Billing, as for any app). The bot stays
- * the person's in @BotFather. When Telegram cannot be reached now, the daily task deletes the webhook.
+ * Takes the coworker off Telegram: the bot's webhook deleted, its row deleted here. The bot stays the
+ * person's in @BotFather. When Telegram cannot be reached now, the daily task deletes the webhook.
  */
 export async function removeCoworkerFromTelegram(connectionId: string): Promise<void> {
     const { workspace, supabase } = await requireWorkspaceContext()

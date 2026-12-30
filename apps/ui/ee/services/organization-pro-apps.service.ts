@@ -13,7 +13,7 @@ import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 
 import { requireOrganizationWorkspace, type OrganizationContext } from './organization-context.service'
 
-// The WhatsApp Pro, LinkedIn Pro and Slack Pro places an organization gives each of its workspaces, from the
+// The WhatsApp Pro and LinkedIn Pro places an organization gives each of its workspaces, from the
 // workspace's page of its console. The workspace connects up to what it was given
 // (`workspace_apps.slots`, read by readSlotState); the organization pays for what it gives, one item
 // per app on its white label subscription whose quantity is the sum over its running workspaces. An

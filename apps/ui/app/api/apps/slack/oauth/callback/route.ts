@@ -11,7 +11,7 @@ export const dynamic = 'force-dynamic'
 // Where Slack sends whoever allowed (or refused) a coworker's app. The sealed state is the only
 // authority, so the browser that lands here needs no session of ours: an admin of the customer's Slack
 // who is not a member of the workspace may be the one who allowed it. The answer goes back to the
-// app of the workspace's brand, which reopens Slack Pro on it.
+// app of the workspace's brand, which reopens Slack on it.
 export async function GET(req: NextRequest): Promise<NextResponse> {
     const params = req.nextUrl.searchParams
     const outcome = await finishSlackAuthorization({ state: params.get('state'), code: params.get('code'), error: params.get('error'), origin: requestOrigin(req.headers) }).catch(err => {

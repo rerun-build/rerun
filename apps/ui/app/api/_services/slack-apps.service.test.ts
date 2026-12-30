@@ -1,7 +1,8 @@
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import { assertPermissionOnAgent } from '@/app/api/_auth/permissions'
 import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
-import { claimSubscriberTrial } from '@/app/api/_services/apps.service'
+import { ensureWorkspaceApp } from '@/app/api/_services/apps.service'
+import { readCoworkerAppAccess } from '@/app/api/_services/coworker-app-access.service'
 import { installService } from '@/app/api/_services/services.service'
 import { unbindConnection } from '@/lib/apps/bindings'
 import { SlackApiError, createApp, exchangeOAuthCode, revokeToken } from '@/lib/apps/slack/client'
@@ -15,25 +16,19 @@ import { withServiceRole } from '@/test/service-role'
 import { addCoworkerToSlack, connectSlackWorkspace, finishSlackAuthorization, removeCoworkerFromSlack } from './slack-apps.service'
 
 vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
-// The state of the paid slots lives under ee/, which this public test does not import: its mocks are held here.
-const slots = vi.hoisted(() => ({ readSlotState: vi.fn(), allowanceOf: vi.fn(), slotsToKeep: vi.fn() }))
-vi.mock('@/ee/services/app-slots.service', () => slots)
-const lifetimeAddons = vi.hoisted(() => ({ resumeLifetimeAddons: vi.fn() }))
-vi.mock('@/ee/services/lifetime-addons.service', () => lifetimeAddons)
+vi.mock('@/app/api/_services/coworker-app-access.service', () => ({ readCoworkerAppAccess: vi.fn() }))
 vi.mock('@/app/api/_auth/permissions', () => ({ assertPermissionOnAgent: vi.fn() }))
 vi.mock('@/app/api/_auth/ownership', () => ({ AuthorizationError: class AuthorizationError extends Error {}, requireWorkspaceContext: vi.fn() }))
 vi.mock('@/app/api/_services/apps.service', async importOriginal => ({
     AppActionError: (await importOriginal<typeof import('@/app/api/_services/apps.service')>()).AppActionError,
-    assertCanConnect: vi.fn(),
+    assertCanConnect: (await importOriginal<typeof import('@/app/api/_services/apps.service')>()).assertCanConnect,
     claimLoginAttempt: vi.fn(),
-    claimSubscriberTrial: vi.fn(),
     ensureWorkspaceApp: vi.fn(),
     openConnection: vi.fn(async () => 'conn-new'),
 }))
 vi.mock('@/app/api/_services/services.service', () => ({ installService: vi.fn(async () => ({})) }))
 vi.mock('@/lib/apps/bindings', () => ({ syncAppConnector: vi.fn(async () => 1), unbindConnection: vi.fn() }))
 vi.mock('@/lib/apps/analytics', () => ({ reportWorkspaceEvent: vi.fn() }))
-vi.mock('@/lib/apps/stripe-slots', () => ({ addTrialSlot: vi.fn() }))
 vi.mock('@/lib/brand/workspace', () => ({ workspaceBrand: vi.fn(async () => ({ name: 'Rerun' })), workspaceStableUrl: vi.fn(async () => null) }))
 vi.mock('@/lib/apps/slack/icon-request', () => ({ requestSlackIcon: vi.fn() }))
 vi.mock('@/lib/apps/slack/client', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/apps/slack/client')>()), createApp: vi.fn(), exchangeOAuthCode: vi.fn(), revokeToken: vi.fn(async () => {}), updateApp: vi.fn() }))
@@ -60,9 +55,7 @@ function workspace(rows: Record<string, Row[]>) {
 beforeEach(() => {
     vi.clearAllMocks()
     vi.mocked(assertPermissionOnAgent).mockImplementation(async agentId => ({ agent: { id: agentId, kind: 'coworker', engine_agent_id: 'eng-1' } }) as never)
-    slots.readSlotState.mockResolvedValue({ subscription: null, lifetime: false } as never)
-    slots.allowanceOf.mockReturnValue('free_slot')
-    slots.slotsToKeep.mockReturnValue(null)
+    vi.mocked(readCoworkerAppAccess).mockResolvedValue({ entitled: true, boxesArchived: false, app: null })
     vi.mocked(freshConfigToken).mockResolvedValue('xoxe.xoxp-config')
 })
 
@@ -116,7 +109,7 @@ describe('addCoworkerToSlack', () => {
         const row = tables.app_connections[0]
         expect(row).toMatchObject({ label: 'Léa', provider_account_id: 'A1', provider_webhook_secret: 'signing' })
         expect(openAppSecrets(row.provider_credentials as string)).toEqual({ clientId: '111.222', clientSecret: 'secret' })
-        expect(tables.app_connection_agents).toEqual([{ agent_id: 'agent-1', app_slug: 'slack', connection_id: 'conn-new' }])
+        expect(tables.app_connection_agents).toEqual([{ agent_id: 'agent-1', app_slug: 'slack', connection_id: 'conn-new', wake_on_events: ['dm', 'mention', 'thread'] }])
         const url = new URL(outcome.authorizeUrl)
         expect(url.searchParams.get('client_id')).toBe('111.222')
         expect(openOAuthState(url.searchParams.get('state'))).toEqual({ connectionId: 'conn-new', workspaceId: 7, userId: 'user-1' })
@@ -135,18 +128,10 @@ describe('addCoworkerToSlack', () => {
         expect(manifest.oauth_config.redirect_urls).toEqual(['https://nordlys.teamhq.test/api/apps/slack/oauth/callback'])
     })
 
-    it('asks for a slot when every slot is taken, before anything is created', async () => {
+    it('refuses a workspace whose machine is paused, before anything is created', async () => {
         workspace({})
-        slots.allowanceOf.mockReturnValue('buy_slot')
-        await expect(addCoworkerToSlack('agent-1')).rejects.toMatchObject({ reason: 'needs_slot', code: 'slackSlotsTaken' })
-        expect(createApp).not.toHaveBeenCalled()
-    })
-
-    it('sends a client workspace to the organization that runs it when every slot it gave is taken', async () => {
-        workspace({})
-        slots.readSlotState.mockResolvedValue({ subscription: null, lifetime: false, organization: true } as never)
-        slots.allowanceOf.mockReturnValue('buy_slot')
-        await expect(addCoworkerToSlack('agent-1')).rejects.toMatchObject({ reason: 'needs_slot', code: 'slackSlotsTakenManaged', params: { organization: 'Rerun' } })
+        vi.mocked(readCoworkerAppAccess).mockResolvedValue({ entitled: true, boxesArchived: true, app: null })
+        await expect(addCoworkerToSlack('agent-1')).rejects.toMatchObject({ reason: 'paused' })
         expect(createApp).not.toHaveBeenCalled()
     })
 
@@ -157,7 +142,7 @@ describe('addCoworkerToSlack', () => {
         expect(createApp).not.toHaveBeenCalled()
     })
 
-    it('gives back the slot of an app Slack refused to create', async () => {
+    it('leaves nothing behind when Slack refuses to create the app', async () => {
         workspace({ app_connections: [{ id: 'conn-new', workspace_id: 7, app_slug: 'slack', status: 'connecting' }] })
         vi.mocked(createApp).mockRejectedValue(new SlackApiError('apps.manifest.create', 'invalid_manifest'))
         await expect(addCoworkerToSlack('agent-1')).rejects.toMatchObject({ code: 'slackAppRefused' })
@@ -199,16 +184,14 @@ describe('finishSlackAuthorization', () => {
         return sealOAuthState({ connectionId: 'c1', workspaceId: 7, userId: 'user-1' })
     }
 
-    it('connects the coworker, keeps its bot token sealed and installs Slack Pro on it', async () => {
+    it('connects the coworker, keeps its bot token sealed and installs Slack on it, with no slot nor trial', async () => {
         const state = allowing()
         vi.mocked(exchangeOAuthCode).mockResolvedValue(grant)
-        slots.allowanceOf.mockReturnValue('subscriber_trial')
-        vi.mocked(claimSubscriberTrial).mockResolvedValue('2026-12-07T00:00:00.000Z')
 
-        await expect(finishSlackAuthorization({ state, code: 'code-1', error: null, origin: RERUN })).resolves.toEqual({ status: 'connected', agentName: 'Léa', trialEndsAt: '2026-12-07T00:00:00.000Z', workspaceId: 7 })
+        await expect(finishSlackAuthorization({ state, code: 'code-1', error: null, origin: RERUN })).resolves.toEqual({ status: 'connected', agentName: 'Léa', workspaceId: 7 })
 
         expect(exchangeOAuthCode).toHaveBeenCalledWith('1.2', 's', 'code-1', 'https://app.rerun.test/api/apps/slack/oauth/callback')
-        expect(claimSubscriberTrial).toHaveBeenCalledWith(db.client, 'slack', 7, 'T1')
+        expect(ensureWorkspaceApp).toHaveBeenCalledWith(db.client, 'slack', 7, null)
         const row = tables.app_connections[0]
         expect(row).toMatchObject({ status: 'connected', provider_member_id: 'U1', connected_by: 'user-1' })
         expect(openAppSecrets(row.provider_credentials as string)?.botToken).toBe('xoxb-1')
@@ -239,32 +222,9 @@ describe('finishSlackAuthorization', () => {
         expect(exchangeOAuthCode).not.toHaveBeenCalled()
     })
 
-    it('gives the slot back when another coworker took it in the meantime', async () => {
-        const state = allowing()
-        vi.mocked(exchangeOAuthCode).mockResolvedValue(grant)
-        slots.allowanceOf.mockReturnValue('buy_slot')
-        await expect(finishSlackAuthorization({ state, code: 'code-1', error: null, origin: RERUN })).resolves.toMatchObject({ status: 'refused', code: 'slackSlotsTaken' })
-        expect(revokeToken).toHaveBeenCalledWith('xoxb-1')
-    })
-
-    it('runs the slots subscription set to end on only when the coworker needs it', async () => {
-        const ending = { id: 'sub_addons', cancel_at_period_end: true }
-        vi.mocked(exchangeOAuthCode).mockResolvedValue(grant)
-        slots.readSlotState.mockResolvedValue({ subscription: ending, lifetime: true } as never)
-
-        await finishSlackAuthorization({ state: allowing(), code: 'code-1', error: null, origin: RERUN })
-        expect(slots.slotsToKeep).toHaveBeenCalledWith(expect.objectContaining({ subscription: ending }), 'c1')
-        expect(lifetimeAddons.resumeLifetimeAddons).not.toHaveBeenCalled()
-
-        slots.slotsToKeep.mockReturnValue(ending)
-        await finishSlackAuthorization({ state: allowing(), code: 'code-1', error: null, origin: RERUN })
-        expect(lifetimeAddons.resumeLifetimeAddons).toHaveBeenCalledExactlyOnceWith(ending)
-    })
-
     it('trades the code on the address Slack came back to, the default one of an agency included', async () => {
         const state = allowing()
         vi.mocked(exchangeOAuthCode).mockResolvedValue(grant)
-        slots.allowanceOf.mockReturnValue('free_slot')
         await expect(finishSlackAuthorization({ state, code: 'code-1', error: null, origin: 'https://nordlys.teamhq.test' })).resolves.toMatchObject({ status: 'connected' })
         expect(exchangeOAuthCode).toHaveBeenCalledWith('1.2', 's', 'code-1', 'https://nordlys.teamhq.test/api/apps/slack/oauth/callback')
     })

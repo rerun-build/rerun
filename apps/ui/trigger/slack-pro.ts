@@ -1,6 +1,7 @@
 import { errorMessage } from '@rerun/contracts'
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { logger, queue, schedules } from '@trigger.dev/sdk/v3'
+import { taskLogger as logger } from '@rerun/cloud/tasks'
+import { queue, schedules } from '@trigger.dev/sdk/v3'
 import type { Database } from '@/app/api/database.types'
 import { markNeedsReconnect, updateConnection } from '@/lib/apps/connections'
 import { unbindConnection } from '@/lib/apps/bindings'
@@ -102,6 +103,21 @@ async function purgeDeliveries(supabase: Client, now: Date): Promise<number> {
     return count ?? 0
 }
 
+export async function slackProDailyRun() {
+    const supabase = createServiceRoleClient()
+    const now = new Date()
+    const tokens = await rotateTokens(supabase)
+    const signedOut = await checkBots(supabase)
+    const cleanup = await cleanUp(supabase, now)
+    const purgedDeliveries = await purgeDeliveries(supabase, now).catch(err => {
+        logger.warn('slack pro: the old deliveries were not purged', { error: errorMessage(err) })
+        return 0
+    })
+    const report = { tokens, signedOut, cleanup, purgedDeliveries }
+    logger.log('slack pro daily', report)
+    return report
+}
+
 export const slackProDailySchedule = schedules.task({
     id: 'slack-pro-daily',
     cron: '41 3 * * *',
@@ -114,17 +130,6 @@ export const slackProDailySchedule = schedules.task({
             logger.log('slack pro daily: skipped, not production')
             return null
         }
-        const supabase = createServiceRoleClient()
-        const now = new Date()
-        const tokens = await rotateTokens(supabase)
-        const signedOut = await checkBots(supabase)
-        const cleanup = await cleanUp(supabase, now)
-        const purgedDeliveries = await purgeDeliveries(supabase, now).catch(err => {
-            logger.warn('slack pro: the old deliveries were not purged', { error: errorMessage(err) })
-            return 0
-        })
-        const report = { tokens, signedOut, cleanup, purgedDeliveries }
-        logger.log('slack pro daily', report)
-        return report
+        return slackProDailyRun()
     },
 })

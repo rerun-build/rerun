@@ -14,12 +14,12 @@ describe('the accounts bought in the store', () => {
                 option('rerun.linkedin.2', 'linkedin_slot'),
                 option('rerun.linkedin.1', 'linkedin_slot', { provider: 'google' }),
                 option('rerun.whatsapp.3', 'whatsapp_slot', { expires_at: '2026-12-19T10:00:00.000Z' }),
-                option('rerun.slack.1', 'slack_slot', { revoked_at: '2026-12-19T10:00:00.000Z' }),
+                option('rerun.whatsapp.1', 'whatsapp_slot', { revoked_at: '2026-12-19T10:00:00.000Z' }),
                 option('rerun.credit.1000', 'credit', { expires_at: null }),
             ],
         }))
         const products = await activeStoreOptions(db.client, 7, NOW)
-        expect(storeSlotsOf(products)).toEqual({ linkedin_slot: 3, whatsapp_slot: 0, slack_slot: 0, telegram_slot: 0 })
+        expect(storeSlotsOf(products)).toEqual({ linkedin_slot: 3, whatsapp_slot: 0 })
         expect(storeSlotsOfAddon(products, 'linkedin_slot')).toBe(3)
         expect(storeSlotsOfAddon(products, 'storage_pack')).toBe(0)
     })

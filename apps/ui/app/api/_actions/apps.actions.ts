@@ -1,6 +1,6 @@
 'use server'
 
-import { FOREMAN_AGENT_ID, linkedinConnectRequestSchema, whatsappConnectRequestSchema, whatsappSenderRouteRequestSchema, whatsappUnlistedRouteSchema } from '@rerun/contracts'
+import { FOREMAN_AGENT_ID, SLOT_APP_SLUGS, linkedinConnectRequestSchema, whatsappConnectRequestSchema, whatsappSenderRouteRequestSchema, whatsappUnlistedRouteSchema, type SlotAppSlug } from '@rerun/contracts'
 import { z } from 'zod'
 import { refuseManagedSession } from '@/app/api/_auth/managed-workspace'
 import { assertPaidAppOffered } from '@/app/api/_services/paid-app-view.service'
@@ -25,7 +25,6 @@ import {
 import { addSenderRoute, getSenderRouting, getWhatsappChats, removeSenderRoute, setChatAccess, setSenderRouteAgent, setUnlistedRoute, type SenderRoutingView, type UnlistedRoute } from '@/app/api/_services/sender-routes.service'
 import { MAX_ALLOWED_CHATS, MAX_KEYWORD_LENGTH, MAX_KEYWORDS, MESSAGE_TYPES, type WhatsappChatAccess } from '@/lib/apps/whatsapp/chat-access'
 import type { WhatsappChat } from '@/lib/apps/whatsapp/inbox'
-import { isLinkupSlug } from '@/lib/apps/registry'
 import { refreshTokenIn } from '@/lib/apps/slack/token-input'
 import { addCoworkerToSlack, connectSlackWorkspace, getSlackWorkspace, removeCoworkerFromSlack, type AddToSlackOutcome, type SlackWorkspaceView } from '@/app/api/_services/slack-apps.service'
 import { addCoworkerToTelegram, type AddToTelegramOutcome } from '@/app/api/_services/telegram-apps.service'
@@ -60,16 +59,16 @@ async function runWithPaidApps<T>(slug: AppSlug, fallback: ErrorCode, body: () =
 }
 
 // A client workspace's accounts are given by its organization, from its console.
-async function runBuyingSlots<T>(slug: AppSlug, fallback: ErrorCode, body: () => Promise<T>): Promise<Result<T>> {
+async function runBuyingSlots<T>(slug: SlotAppSlug, fallback: ErrorCode, body: (slug: SlotAppSlug) => Promise<T>): Promise<Result<T>> {
     return runWithPaidApps(slug, fallback, async () => {
         await refuseManagedSession()
-        return body()
+        return body(slotAppSlug.parse(slug))
     })
 }
 
 const appSlug = z.enum(APP_SLUGS)
-// The sign-in, its codes and the wake-up events are Linkup's: a Slack coworker has none of them.
-const linkupAppSlug = appSlug.refine(isLinkupSlug)
+// Slots, the sign-in and its codes belong to the apps sold by the account: Slack and Telegram have none.
+const slotAppSlug = z.enum(SLOT_APP_SLUGS)
 const id = z.string().uuid()
 // A coworker by its row, or the Chief of Staff by its address.
 const agentRef = z.union([z.literal(FOREMAN_AGENT_ID), id])
@@ -80,17 +79,17 @@ export async function getAppsOverviewAction(slug: AppSlug): Promise<Result<AppsO
 
 // `requestId` is minted by the button, once per click: a retry of the same click is folded into one
 // charge, a new click is a new slot.
-export async function addAppSlotAction(slug: AppSlug, requestId: string): Promise<Result<AddSlotOutcome>> {
-    return runBuyingSlots(slug, 'addSlotFailed', () => addAppSlot(slug, id.parse(requestId)))
+export async function addAppSlotAction(slug: SlotAppSlug, requestId: string): Promise<Result<AddSlotOutcome>> {
+    return runBuyingSlots(slug, 'addSlotFailed', app => addAppSlot(app, id.parse(requestId)))
 }
 
-export async function removeAppSlotAction(slug: AppSlug): Promise<Result<void>> {
-    return runBuyingSlots(slug, 'removeSlotFailed', () => removeAppSlot(slug))
+export async function removeAppSlotAction(slug: SlotAppSlug): Promise<Result<void>> {
+    return runBuyingSlots(slug, 'removeSlotFailed', app => removeAppSlot(app))
 }
 
 const checkoutSessionId = z.string().regex(/^cs_[A-Za-z0-9_]+$/)
 
-export async function settleSlotsCheckoutAction(slug: AppSlug, sessionId: string): Promise<Result<void>> {
+export async function settleSlotsCheckoutAction(slug: SlotAppSlug, sessionId: string): Promise<Result<void>> {
     return runBuyingSlots(slug, 'addSlotFailed', () => settleSlotsCheckout(checkoutSessionId.parse(sessionId)))
 }
 
@@ -105,16 +104,16 @@ export async function connectWhatsappAction(input: z.input<typeof whatsappConnec
 }
 
 export async function submitAppCheckpointAction(slug: AppSlug, connectionId: string, code?: string): Promise<Result<ConnectOutcome>> {
-    return runWithPaidApps(slug, 'verifyCodeFailed', () => submitAppCheckpoint(linkupAppSlug.parse(slug), id.parse(connectionId), z.string().trim().max(20).optional().parse(code)))
+    return runWithPaidApps(slug, 'verifyCodeFailed', () => submitAppCheckpoint(slotAppSlug.parse(slug), id.parse(connectionId), z.string().trim().max(20).optional().parse(code)))
 }
 
 export async function resendAppCodeAction(slug: AppSlug, connectionId: string): Promise<Result<LinkupLinkCode | null>> {
-    return runWithPaidApps(slug, 'sendNewCodeFailed', () => resendAppCode(linkupAppSlug.parse(slug), id.parse(connectionId)))
+    return runWithPaidApps(slug, 'sendNewCodeFailed', () => resendAppCode(slotAppSlug.parse(slug), id.parse(connectionId)))
 }
 
 export async function cancelAppConnectAction(slug: AppSlug, connectionId: string): Promise<Result<null>> {
     return runWithPaidApps(slug, 'cancelFailed', async () => {
-        await cancelAppConnect(linkupAppSlug.parse(slug), id.parse(connectionId))
+        await cancelAppConnect(slotAppSlug.parse(slug), id.parse(connectionId))
         return null
     })
 }
@@ -133,26 +132,26 @@ export async function getAgentAppAccountsAction(slug: AppSlug, agentId: string):
 // Picking an account is the coworker's whole sign-in for a paid app: its service goes active here.
 export async function attachAgentToConnectionAction(slug: AppSlug, agentId: string, connectionId: string): Promise<Result<null>> {
     return run(slug, 'attachAccountFailed', async () => {
-        await attachAgentToConnection(linkupAppSlug.parse(slug), agentRef.parse(agentId), id.parse(connectionId))
+        await attachAgentToConnection(slotAppSlug.parse(slug), agentRef.parse(agentId), id.parse(connectionId))
         return null
     })
 }
 
 export async function detachAgentFromConnectionAction(slug: AppSlug, agentId: string, connectionId: string): Promise<Result<null>> {
     return run(slug, 'detachAccountFailed', async () => {
-        await detachAgentFromConnection(linkupAppSlug.parse(slug), agentRef.parse(agentId), id.parse(connectionId))
+        await detachAgentFromConnection(slotAppSlug.parse(slug), agentRef.parse(agentId), id.parse(connectionId))
         return null
     })
 }
 
 export async function setAgentWakeEventsAction(slug: AppSlug, agentId: string, connectionId: string, events: string[]): Promise<Result<null>> {
     return run(slug, 'saveEventsFailed', async () => {
-        await setAgentWakeEvents(linkupAppSlug.parse(slug), agentRef.parse(agentId), id.parse(connectionId), z.array(z.string()).max(10).parse(events))
+        await setAgentWakeEvents(appSlug.parse(slug), agentRef.parse(agentId), id.parse(connectionId), z.array(z.string()).max(10).parse(events))
         return null
     })
 }
 
-// --- Slack Pro ---
+// --- Slack ---
 
 export async function getSlackWorkspaceAction(): Promise<Result<SlackWorkspaceView>> {
     return run('slack', 'loadAppsFailed', getSlackWorkspace)
@@ -171,7 +170,7 @@ export async function addCoworkerToSlackAction(agentId: string): Promise<Result<
     return runWithPaidApps('slack', 'connectionFailedRetry', () => addCoworkerToSlack(id.parse(agentId)))
 }
 
-// --- Telegram Pro ---
+// --- Telegram ---
 
 // The person pastes what @BotFather showed: the token alone, or the whole message around it.
 export async function addCoworkerToTelegramAction(agentId: string, pasted: string): Promise<Result<AddToTelegramOutcome>> {

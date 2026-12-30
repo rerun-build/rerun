@@ -13,7 +13,8 @@ import { cardBrandName } from '@/ee/lib/billing/card-brand'
 import { INCLUDED_MACHINE_SIZE, PLAN_PRICES_CENTS, ZERO_QUANTITIES, machinePriceCents } from '@/ee/lib/billing/plans'
 import type { SubscriptionState } from '@/ee/services/billing'
 import { appInfo } from '@/lib/apps/catalog'
-import { APP_ADDON_KEYS, APP_SLUGS } from '@/lib/apps/types'
+import { APP_ADDON_KEYS } from '@/lib/apps/types'
+import { SLOT_APP_SLUGS } from '@rerun/contracts'
 import { DatabaseIcon, Receipt, ServerIcon, TagIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 import { useSession } from '@/supabase/session/SessionProvider'
@@ -53,7 +54,7 @@ function useBillLines(state: Pick<SubscriptionState, 'interval' | 'quantities' |
             cents: machineSize === INCLUDED_MACHINE_SIZE ? 0 : machinePriceCents(machineSize, interval),
         },
         { key: 'storage', icon: <DatabaseIcon className="size-4 text-muted-foreground" />, label: tInvoice('storage', { count: packs }), cents: packs * prices.storage_pack },
-        ...APP_SLUGS.map(slug => {
+        ...SLOT_APP_SLUGS.map(slug => {
             const count = quantities[APP_ADDON_KEYS[slug]]
             return { key: slug, icon: <AppIcon slug={slug} size="xs" />, label: appInfo(slug).name, detail: t('slots', { count }), cents: count * prices[APP_ADDON_KEYS[slug]] }
         }),
