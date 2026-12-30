@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from 'react'
 import { useTranslations } from 'next-intl'
-import { AgentBuddy } from '@rerun/ui/iso-grid'
+import { CoworkerFace } from '@rerun/ui/inbox'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { Field } from '@/components/ui/field'
@@ -95,7 +95,7 @@ export function SlackPickScreen({ candidates, pending, error, onPick }: { candid
                                 onClick={() => onPick(candidate.id)}
                                 className="flex w-full items-center gap-3 rounded-md border p-3 text-start transition-colors hover:bg-accent/30 disabled:opacity-60"
                             >
-                                <AgentBuddy agentId={candidate.id} size={32} animated={false} facing="right" />
+                                <CoworkerFace agentId={candidate.id} size={32} />
                                 <span className="min-w-0 flex-1 truncate text-sm font-medium">{candidate.name}</span>
                                 {pending === candidate.id ? <span className="text-xs text-muted-foreground">{t('creating')}</span> : <ArrowRightIcon className="size-4 shrink-0 text-muted-foreground" />}
                             </button>
@@ -113,7 +113,7 @@ export function SlackAllowScreen({ agentId, name, authorizeUrl }: { agentId: str
     const t = useTranslations('dialogs.slackPro.allow')
     return (
         <PanelScroller className="px-5 pb-6 sm:px-8">
-            <StepHero visual={<AgentBuddy agentId={agentId} size={72} animated={false} />} title={t('title', { name })}>
+            <StepHero visual={<CoworkerFace agentId={agentId} size={72} />} title={t('title', { name })}>
                 <p>{t('hint', { name })}</p>
                 <Button asChild className="mt-4 max-sm:w-full">
                     <a href={authorizeUrl} target="_blank" rel="noreferrer">

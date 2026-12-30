@@ -4,7 +4,6 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { agentKindPolicy } from '@rerun/contracts'
 import { addCoworkerToTelegramAction, disconnectAppConnectionAction, getAppsOverviewAction } from '@/app/api/_actions/apps.actions'
 import type { TelegramCoworker } from '@/components/apps/TelegramViews'
-import { usePaidAppSlots } from '@/components/apps/usePaidAppSlots'
 import { TelegramDialogView, type TelegramScreen } from '@/components/dialogs/TelegramDialogView'
 import { useErrorText } from '@/hooks/useErrorText'
 import type { AppConnectionView, AppsOverview } from '@/lib/apps/types'
@@ -82,7 +81,7 @@ export function TelegramDialog() {
         setPending(null)
         if (!result.ok) {
             setError(errorText(result))
-            if (result.reason === 'needs_slot' || result.reason === 'not_entitled' || result.reason === 'paused') setScreen(ACCOUNTS)
+            if (result.reason === 'not_entitled' || result.reason === 'paused') setScreen(ACCOUNTS)
             return
         }
         bumpRevision()
@@ -115,8 +114,6 @@ export function TelegramDialog() {
         }
     }, [open, reconnectId, errorText, reconnect])
 
-    const { addSlot, removeSlot } = usePaidAppSlots(SLUG, { load, setPending, setError })
-
     return (
         <TelegramDialogView
             open={open}
@@ -132,8 +129,6 @@ export function TelegramDialog() {
             onSubmitToken={pasted => void submitToken(pasted)}
             onReconnect={reconnect}
             onDisconnect={connection => void remove(connection)}
-            onAddSlot={addSlot}
-            onRemoveSlot={removeSlot}
             onBack={() => {
                 setError(null)
                 setScreen(screen.kind === 'token' && !screen.reconnect ? { kind: 'pick' } : ACCOUNTS)

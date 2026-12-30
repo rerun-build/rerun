@@ -30,8 +30,6 @@ export type TelegramDialogViewProps = {
     onSubmitToken: (token: string) => void
     onReconnect: (connection: AppConnectionView) => void
     onDisconnect: (connection: AppConnectionView) => void
-    onAddSlot: () => void
-    onRemoveSlot: () => void
     onBack: () => void
     onDone: () => void
 }
@@ -41,23 +39,23 @@ export function TelegramDialogView(props: TelegramDialogViewProps) {
     const { open, onOpenChange, overview, screen, pending, error } = props
     const look = useTelegramAccountLook()
     const intro = screen.kind === 'accounts' && isPaidAppIntro(overview, props.intro)
-    const back = { onBack: props.onBack, backLabel: 'Telegram Pro' }
+    const back = { onBack: props.onBack, backLabel: 'Telegram' }
     const header =
         screen.kind === 'pick'
             ? { title: t('pick.title'), description: t('pick.description'), ...back }
             : screen.kind === 'token'
               ? { title: t('token.title', { name: screen.coworker.name }), description: t('token.description'), ...back }
               : screen.kind === 'accounts' && !intro
-                ? { title: 'Telegram Pro', description: t('description') }
+                ? { title: 'Telegram', description: t('description') }
                 : null
 
     return (
-        <PaidAppDialogFrame slug="telegram" name="Telegram Pro" hiddenDescription={t('description')} open={open} onOpenChange={onOpenChange} header={header} stepKey={screen.kind} depth={DEPTH[screen.kind]}>
+        <PaidAppDialogFrame slug="telegram" name="Telegram" hiddenDescription={t('description')} open={open} onOpenChange={onOpenChange} header={header} stepKey={screen.kind} depth={DEPTH[screen.kind]}>
             {screen.kind === 'accounts' &&
                 (!overview ? (
                     <AccountsSkeleton />
                 ) : intro ? (
-                    <TelegramIntroScreen overview={overview} pending={pending} onConnectStart={props.onConnectStart} onAddSlot={props.onAddSlot} onRemoveSlot={props.onRemoveSlot} />
+                    <TelegramIntroScreen overview={overview} pending={pending} onConnectStart={props.onConnectStart} />
                 ) : (
                     <>
                         {error && <p className="px-4 pt-3 text-[11px] text-destructive">{error}</p>}
@@ -68,8 +66,6 @@ export function TelegramDialogView(props: TelegramDialogViewProps) {
                             onConnectStart={props.onConnectStart}
                             onReconnect={props.onReconnect}
                             onDisconnect={props.onDisconnect}
-                            onAddSlot={props.onAddSlot}
-                            onRemoveSlot={props.onRemoveSlot}
                         />
                     </>
                 ))}

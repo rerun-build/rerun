@@ -6,7 +6,6 @@ import { toast } from 'sonner'
 import { addCoworkerToSlackAction, connectSlackWorkspaceAction, getAppsOverviewAction, getSlackWorkspaceAction, removeCoworkerFromSlackAction } from '@/app/api/_actions/apps.actions'
 import type { SlackWorkspaceView } from '@/app/api/_services/slack-apps.service'
 import { usePaidAppPoll } from '@/components/apps/usePaidAppPoll'
-import { usePaidAppSlots } from '@/components/apps/usePaidAppSlots'
 import { SlackProDialogView, type SlackProScreen } from '@/components/dialogs/SlackProDialogView'
 import { useErrorText } from '@/hooks/useErrorText'
 import { SLACK_ALLOW_LINK_TTL_MS, SLACK_COWORKER_PARAM, SLACK_RESULT_PARAM, type AppConnectionView, type AppsOverview } from '@/lib/apps/types'
@@ -90,7 +89,7 @@ export function SlackProDialog() {
 
     const fail = (message: string, reason?: string) => {
         setError(message)
-        if (reason === 'needs_slot' || reason === 'not_entitled' || reason === 'paused') setScreen(ACCOUNTS)
+        if (reason === 'not_entitled' || reason === 'paused') setScreen(ACCOUNTS)
     }
 
     const startConnect = () => {
@@ -156,8 +155,6 @@ export function SlackProDialog() {
         }
     }, [open, reconnectId, errorText, reconnect])
 
-    const { addSlot, removeSlot } = usePaidAppSlots(SLUG, { load, setPending, setError })
-
     return (
         <SlackProDialogView
             open={open}
@@ -176,8 +173,6 @@ export function SlackProDialog() {
             onPick={agentId => void allow(agentId, candidates.find(candidate => candidate.id === agentId)?.name ?? '')}
             onReconnect={reconnect}
             onDisconnect={connection => void remove(connection)}
-            onAddSlot={addSlot}
-            onRemoveSlot={removeSlot}
             onBack={() => {
                 setError(null)
                 setScreen(ACCOUNTS)

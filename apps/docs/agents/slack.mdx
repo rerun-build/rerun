@@ -1,17 +1,19 @@
 ---
-title: "Slack Pro"
+title: "Slack"
 description: "Put a coworker in your Slack under its own name: anyone can mention it or send it a DM."
 ---
 
-On Rerun Cloud, Slack Pro puts a coworker in your company's Slack as an app of its own, with its name, its face and its profile. People talk to it the way they talk to a teammate: a direct message, or `@Léa` in a channel. It answers in the thread, asks its questions and approvals with buttons, and the same conversation is in Rerun.
+The Slack app puts a coworker in your company's Slack as an app of its own, with its name, its face and its profile. People talk to it the way they talk to a teammate: a direct message, or `@Léa` in a channel. It answers in the thread, asks its questions and approvals with buttons, and the same conversation is in Rerun.
 
-Slack Pro is a [paid app](/billing#paid-apps): each coworker in Slack takes one slot, \$3 a month (\$36 a year). Only an admin of the workspace manages it. In a workspace run by an agency, the agency gives the slots and pays for them: there is no price to see, and when every slot is in use, ask it for another (see [Pro apps](/organizations#pro-apps)). The free **Slack** app of the library, which connects a Slack bot token to read and post as a tool, does not change.
+Slack is free and included in every plan, the trial, the lifetime plans and the workspaces an agency runs too, for as many coworkers as your Slack takes. Only an admin of the workspace manages it.
+
+An older **Slack** app of the library connected a Slack bot token, to read and post as a tool. It is no longer in the library. A coworker that already holds it keeps it working, and you still manage it from its **Apps**.
 
 ## Connect your Slack
 
 Once per Slack, an admin of that Slack gives Rerun a configuration token, which lets Rerun create, update and remove your coworkers' apps there.
 
-1. Open the workspace menu, then **Add-ons**, then **Slack Pro**, and click **Connect Slack**.
+1. Open the workspace menu, then **Add-ons**, then **Slack**, and click **Connect**.
 2. Open [api.slack.com/apps](https://api.slack.com/apps), signed in to your Slack. At the bottom of the page, under **Your App Configuration Tokens**, click **Generate Token** and pick your Slack.
 3. Copy the **Refresh Token** (or both tokens) and paste it in Rerun, then click **Connect Slack**.
 
@@ -23,13 +25,17 @@ A free Slack holds 10 apps, Slack's own included. Each coworker in Slack is one 
 
 ## Add a coworker
 
-1. In **Slack Pro**, click a **Free slot**, or **Add another coworker** when every slot holds a coworker.
+1. Right after **Connect Slack**, Rerun asks for the first coworker. For the next ones, open **Slack** again and click **Add**.
 2. Pick the coworker. Rerun creates its app in your Slack.
 3. Click **Open Slack**, then **Allow** on Slack's page. The dialog follows on its own and says when the coworker is in.
 
-Until then the coworker reads **Connecting**. If your Slack asks an admin to approve new apps, it waits for that approval. A coworker nobody allows within a day is taken back out, and its slot is free again.
+Until then the coworker reads **Connecting**. If your Slack asks an admin to approve new apps, it waits for that approval. A coworker nobody allows within a day is taken back out.
 
-The coworker's Slack app follows it: rename the coworker or change its look in Rerun, and its name, description and face change in Slack too. Click **Disconnect** on it in **Slack Pro**, uninstall Slack Pro from the coworker, or delete the coworker, and its app leaves your Slack and its slot is free again. The [Chief of Staff](/chief-of-staff) does not join Slack: its conversations are each member's own.
+The coworker's Slack app follows it: rename the coworker or change its look in Rerun, and its name, description and face change in Slack too. Click **Disconnect** on it in **Slack**, uninstall Slack from the coworker, or delete the coworker, and its app leaves your Slack. The [Chief of Staff](/chief-of-staff) does not join Slack: its conversations are each member's own.
+
+## Choose what wakes it
+
+On the [page of Slack](/agents/add-ons), under **Wakes up on**, tick what starts each coworker's work: **Direct message**, **Mention** or **Reply in its thread**. What you untick gets no answer at all. **Channels** picks the channels it answers in, all of them at first. The same settings are in the coworker's **Apps** and **Triggers**.
 
 ## Talk to it in Slack
 
@@ -73,7 +79,7 @@ It mentions a person by their Slack id, which notifies them. It never calls out 
 
 - A coworker in Slack is woken 200 times a day at most. Past that, it says so when you send it a DM or mention it.
 - It does not wake on its own messages, on edits or deletions, or on other bots. Another Rerun coworker that mentions it does, and an exchange between coworkers stops at its third message.
-- While the slot is not paid, or the workspace is paused, the coworker says so when you send it a DM or mention it, instead of working, and comes back once the slot is paid or the workspace is back. In a thread it only follows, it stays quiet.
-- If someone uninstalls its app in Slack, the coworker reads **Sign in again** in **Slack Pro**: click **Reconnect**, then **Allow** in Slack.
+- While the workspace is paused, the coworker says so when you send it a DM or mention it, instead of working, and comes back once the workspace is back. In a thread it only follows, it stays quiet.
+- If someone uninstalls its app in Slack, the coworker reads **Sign in again** in **Slack**: click **Reconnect**, then **Allow** in Slack.
 
-A self-hosted install does not offer Slack Pro. See [Open source and Cloud](/self-host/open-source-vs-cloud#linkedin-pro-whatsapp-pro-slack-pro-and-telegram-pro).
+A self-hosted install offers Slack when its address starts with `https://`. See [Slack and Telegram](/self-host/services#slack-and-telegram).

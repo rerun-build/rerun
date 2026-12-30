@@ -3,7 +3,7 @@
 import { useState, type FormEvent, type ReactNode } from 'react'
 import { useTranslations } from 'next-intl'
 import { GlassStatus } from '@rerun/ui/primitives'
-import { AgentBuddy } from '@rerun/ui/iso-grid'
+import { CoworkerFace } from '@rerun/ui/inbox'
 import { Button } from '@/components/ui/button'
 import { Field } from '@/components/ui/field'
 import { Icon } from '@/components/ui/icon'
@@ -30,10 +30,10 @@ const CAPABILITIES = [
     { icon: ImageIcon, key: 'files' },
 ] as const
 
-type IntroProps = { overview: AppsOverview; pending: string | null; onConnectStart: () => void; onAddSlot: () => void; onRemoveSlot: () => void }
+type IntroProps = { overview: AppsOverview; pending: string | null; onConnectStart: () => void }
 
-// The first time: what Telegram brings, under the hero every paid app shares, and what a bot costs.
-export function TelegramIntroScreen({ overview, pending, onConnectStart, onAddSlot, onRemoveSlot }: IntroProps) {
+// The first time: what Telegram brings, under the hero every app shares.
+export function TelegramIntroScreen({ overview, pending, onConnectStart }: IntroProps) {
     const t = useTranslations('dialogs.telegram.intro')
     return (
         <>
@@ -41,7 +41,7 @@ export function TelegramIntroScreen({ overview, pending, onConnectStart, onAddSl
                 <PaidAppHero slug="telegram" icon={<TelegramLogo size="lg" />} pitch={t('pitch')} />
                 <PaidAppCapabilities items={CAPABILITIES.map(({ icon, key }) => ({ key, icon, title: t(`${key}.title`), text: t(`${key}.text`) }))} />
             </PanelScroller>
-            <PaidAppIntroFooter overview={overview} pending={pending} connectLabel={t('start')} onConnectStart={onConnectStart} onAddSlot={onAddSlot} onRemoveSlot={onRemoveSlot} />
+            <PaidAppIntroFooter overview={overview} pending={pending} connectLabel={t('start')} onConnectStart={onConnectStart} />
         </>
     )
 }
@@ -56,7 +56,7 @@ export function useTelegramAccountLook(): (connection: AppConnectionView) => Acc
         const username = botUsername(connection)
         const tokenDead = connection.status === 'needs_reconnect' && connection.pauseReason !== 'workspace_paused'
         return {
-            leading: agent ? <AgentBuddy agentId={agent.id} size={32} animated={false} facing="right" /> : undefined,
+            leading: agent ? <CoworkerFace agentId={agent.id} size={32} /> : undefined,
             title: agent?.name,
             description: connection.status === 'connected' ? t('summary.telegramIn', { username, count: connection.chats ?? 0 }) : tokenDead ? t('summary.telegramTokenDead') : undefined,
             actions: connection.status === 'connected' && username && (
@@ -83,7 +83,7 @@ export function TelegramPickScreen({ coworkers, onPick }: { coworkers: TelegramC
                         <PanelRow
                             key={coworker.id}
                             onClick={() => onPick(coworker)}
-                            leading={<AgentBuddy agentId={coworker.id} size={32} animated={false} facing="right" />}
+                            leading={<CoworkerFace agentId={coworker.id} size={32} />}
                             title={coworker.name}
                             actions={<ArrowRightIcon className="size-4 shrink-0 text-muted-foreground rtl:rotate-180" />}
                         />
@@ -150,7 +150,7 @@ export function TelegramReadyScreen({ agentId, name, username, onDone }: { agent
                 <StepHero
                     visual={
                         <span className="relative mb-5">
-                            <AgentBuddy agentId={agentId} size={72} animated={false} />
+                            <CoworkerFace agentId={agentId} size={72} />
                             <GlassStatus size="md" animated className="absolute -end-1 -bottom-1" />
                         </span>
                     }

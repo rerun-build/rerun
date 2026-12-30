@@ -32,6 +32,12 @@ function atMultiplier(costMicros: number, multiplier: number): number {
     return Math.round(costMicros * multiplier)
 }
 
+/** What a call costing Rerun `costMicros` takes off the credit, in credits. Null where nothing is sold. */
+export function managedCredits(costMicros: number): number | null {
+    const multiplier = managedPriceMultiplier()
+    return multiplier === null ? null : atMultiplier(costMicros, multiplier) / MICROS_PER_CREDIT
+}
+
 // Every tool of a priced provider says what it costs, so the coworker weighs it before calling. Where the
 // credit is closed the call is refused, and its price would only have the coworker speak of credits.
 export async function pricedToolDefs(provider: ManagedProvider, defs: ManagedToolDef[], workspaceId: number): Promise<ManagedToolDef[]> {
