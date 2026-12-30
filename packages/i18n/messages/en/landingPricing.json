@@ -263,7 +263,7 @@
                     "coworkers": "<b>Unlimited Coworkers</b> working for you, side by side",
                     "seats": "<b>Unlimited seats</b>, no per-user fees",
                     "machine": "Your own <b>private machine</b>, running around the clock",
-                    "ownAi": "Your own AI: <b>an API key</b> or <b>your ChatGPT subscription</b>",
+                    "ownAi": "Your own AI: <b>an API key</b>, or <b>your Claude or ChatGPT subscription</b>",
                     "noCredits": "Rerun credit <b>not included</b>"
                 }
             }
@@ -301,11 +301,11 @@
             },
             "ownAi": {
                 "question": "Which AI do my coworkers run on?",
-                "answer": "Your own: an API key from the provider you choose, or your ChatGPT subscription. Rerun credit is not part of the deal."
+                "answer": "Your own: your Claude or ChatGPT subscription, or an API key from the provider you choose. Rerun credit is not part of the deal."
             },
             "notIncluded": {
                 "question": "What is not included?",
-                "answer": "Rerun credit, the AI we bill by usage. Your coworkers run on your own API key or ChatGPT subscription instead."
+                "answer": "Rerun credit, the AI we bill by usage. Your coworkers run on your own Claude or ChatGPT subscription, or your own API key, instead."
             },
             "updates": {
                 "question": "Do I get new features?",
