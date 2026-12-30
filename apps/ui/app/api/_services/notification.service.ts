@@ -26,7 +26,7 @@ import { loadEmailRecipient } from '@/lib/email/recipient'
 import { coworkerAlertBoard } from '@/lib/og/alert-crew'
 import { loadServiceCatalog } from '@/lib/templates/catalog'
 import { copyToShippedForemanRow, openForemanRoutineThread } from '@/lib/foreman/conversation'
-import { isCheckinAnnouncement, openCheckinThread } from '@/lib/foreman/checkin-thread'
+import { CHECKIN_ROUTINE_NAME, isCheckinAnnouncement, openCheckinThread } from '@/lib/foreman/checkin-thread'
 import { generateRunTitle } from '@/lib/ai/generate-run-title'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
@@ -35,6 +35,7 @@ import { alertSignedOutAccounts, closeReconnectedAccounts } from './ai-account-a
 import { ensureSessionRow } from './chat.service'
 import { attempted, sendWithinCap } from './email-cap.service'
 import { recordAgentReply } from './session-preview.service'
+import { setAsideEarlierRequests } from './superseded-request.service'
 import { alertOnRunEnd } from './run-alert.service'
 import { participantIdOf, recordSessionParticipant } from './notification-audience.service'
 import { readMembersNotificationPrefs, writeNotificationPrefs } from './notification-prefs.service'
@@ -327,6 +328,11 @@ async function applySessionStatus(supabase: ServiceRoleClient, agent: { id: stri
         // silently keep whatever status it ends up with.
         else if (count === 0 && status !== 'idle') console.warn('[notification] no session row for', { agentId, engineSessionId: notification.sessionId, status })
         if (agent.kind !== 'foreman' && endsWell(notification)) await releaseEarlierErrors(supabase, agentId)
+        for (const row of updated ?? []) {
+            // Every check-in of the Chief of Staff bears the same name, each about something else.
+            const replaced = await setAsideEarlierRequests(supabase, row.id, status, agent.kind === 'foreman' ? CHECKIN_ROUTINE_NAME : undefined)
+            if (agent.kind === 'foreman') for (const id of replaced) await copyToShippedForemanRow(id)
+        }
     } catch (err) {
         console.error('[notification] failed to update session status', err)
     }

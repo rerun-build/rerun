@@ -16,7 +16,7 @@ import { readMembersNotificationPrefs } from '@/app/api/_services/notification-p
 
 // The routine every check-in thread sits under, as the engine names a check-in (`CHECKIN_NAME`): its
 // title is what it found, a new one each time.
-const CHECKIN_ROUTINE_NAME = 'Check-in'
+export const CHECKIN_ROUTINE_NAME = 'Check-in'
 
 // A check-in of the Chief of Staff that decided to speak, as the engine announces it: the session it
 // ran in, opened as a thread of the member it is for. Every other session the engine opens on its
