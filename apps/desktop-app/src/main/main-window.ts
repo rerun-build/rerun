@@ -12,6 +12,7 @@ import { restoredBounds, trackBounds } from './window-state'
 import { attachContextMenu, desktopSettings, explainBackgroundOnce, hasTray } from './native'
 import { attachPageZoom } from './page-zoom'
 import { showInAppBrowser } from './in-app-browser'
+import { windowCameForward } from './panel-focus'
 
 export const PRELOAD_PATH = join(import.meta.dirname, '../preload/index.cjs')
 
@@ -74,6 +75,7 @@ export function showMainWindow(): void {
     if (window.isMinimized()) window.restore()
     window.show()
     window.focus()
+    windowCameForward(window)
 }
 
 // Always the system's browser: sign-ins (Rerun's, a service's) need the person's own sessions there.

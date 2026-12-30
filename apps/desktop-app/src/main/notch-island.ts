@@ -2,10 +2,12 @@ import { BrowserWindow, screen, type IpcMainInvokeEvent } from 'electron'
 import { NOTCH_ISLAND_PATH, type CoworkerDockState, type NotchIslandNotch, type NotchIslandView } from '@rerun/contracts'
 import { IPC_EVENTS } from '../shared/ipc-channels'
 import { clamp01 } from './coworker-dock-placement'
-import { coworkerDockState, onCoworkerDockState, setPanelFocusable, toMainWindow } from './coworker-dock'
+import { coworkerDockState, onCoworkerDockState, toMainWindow } from './coworker-dock'
+import { createPageWatch, loadedOwnPage } from './floating-page'
 import { currentServer, getMainWindow, openExternal, PRELOAD_PATH } from './main-window'
 import { keepOutOfMissionControl } from './mission-control'
 import { islandBounds, islandDisplay, notchesOf, storedNotchIsland, type NotchIslandSettings } from './notch-island-placement'
+import { borrowFrontOnPress, handFrontBack, setPanelFocusable } from './panel-focus'
 import { onQuickAskShortcutChange, quickAskShortcut, toggleQuickAsk } from './quick-ask'
 import { helperAvailable, ScreenHelper } from './remote-computer/screen/helper'
 import { partitionFor } from './server'
@@ -21,6 +23,7 @@ let islandWindow: BrowserWindow | null = null
 let notches = new Map<number, NotchIslandNotch | null>()
 let notch: NotchIslandNotch | null = null
 let interactive = false
+let pageWantsInput = false
 let started = false
 // The island's own page asked for its view: a page the server sent instead (a 404 on a server that
 // predates the island, a sign-in, the offline page) never does, and is never spread over the menu bar.
@@ -77,9 +80,17 @@ function setInteractive(next: boolean): void {
     const window = liveWindow()
     if (!window || next === interactive) return
     interactive = next
-    if (next) window.setIgnoreMouseEvents(false)
-    else window.setIgnoreMouseEvents(true, { forward: true })
+    if (next) return window.setIgnoreMouseEvents(false)
+    window.setIgnoreMouseEvents(true, { forward: true })
+    handFrontBack()
 }
+
+const watchPage = createPageWatch({
+    path: NOTCH_ISLAND_PATH,
+    release: () => setInteractive(false),
+    resume: () => setInteractive(pageWantsInput),
+    show: showIsland,
+})
 
 function createIslandWindow(origin: string): BrowserWindow {
     const window = new BrowserWindow({
@@ -106,18 +117,23 @@ function createIslandWindow(origin: string): BrowserWindow {
     window.setAlwaysOnTop(true, 'status')
     window.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true, skipTransformProcessType: true })
     keepOutOfMissionControl(window)
+    borrowFrontOnPress(window)
     window.setIgnoreMouseEvents(true, { forward: true })
     interactive = false
+    pageWantsInput = false
     pageReady = false
     place(window)
     const contents = window.webContents
     contents.setZoomMode('isolated')
+    watchPage(window, origin)
     // Whatever the window loads stays out of sight until it proves to be the island's page by asking
     // for its view: a sign-in or an error page is never spread over the menu bar.
-    contents.on('did-navigate', () => {
+    contents.on('did-navigate', (_event, url, status) => {
         if (islandWindow !== window) return
-        pageReady = false
+        pageWantsInput = false
         setInteractive(false)
+        if (loadedOwnPage(url, status, origin, NOTCH_ISLAND_PATH)) return
+        pageReady = false
         window.hide()
     })
     contents.on('will-navigate', (event, url) => {
@@ -214,7 +230,9 @@ export const notchIslandHandlers = {
         return view()
     },
     setInteractive: (event: IpcMainInvokeEvent, wanted: unknown) => {
-        if (fromIsland(event)) setInteractive(wanted === true)
+        if (!fromIsland(event)) return
+        pageWantsInput = wanted === true
+        setInteractive(pageWantsInput)
     },
     setFocusable: (event: IpcMainInvokeEvent, focusable: unknown) => {
         const window = fromIsland(event)

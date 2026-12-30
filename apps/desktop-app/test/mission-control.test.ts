@@ -32,7 +32,7 @@ const shell = await vi.hoisted(async () => {
 
 vi.mock('electron', () => {
     const display = { id: 1, bounds: { x: 0, y: 0, width: 1512, height: 982 }, workArea: { x: 0, y: 38, width: 1512, height: 944 } }
-    return { BrowserWindow: shell.FakeWindow, Menu: {}, screen: { getAllDisplays: () => [display], getPrimaryDisplay: () => display, on: () => {} } }
+    return { app: { on: () => {} }, BrowserWindow: shell.FakeWindow, Menu: {}, screen: { getAllDisplays: () => [display], getPrimaryDisplay: () => display, on: () => {} } }
 })
 vi.mock('../src/main/main-window', () => ({ PRELOAD_PATH: '/preload.cjs', currentServer: () => 'https://hub.test', getMainWindow: () => ({ webContents: shell.mainContents }), openExternal: vi.fn(), showMainWindow: vi.fn() }))
 vi.mock('../src/main/settings', () => ({ readSettings: () => ({}), updateSettings: vi.fn() }))

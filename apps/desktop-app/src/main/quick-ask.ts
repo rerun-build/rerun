@@ -4,6 +4,7 @@ import { IPC_EVENTS } from '../shared/ipc-channels'
 import { createDoubleControl } from './double-control'
 import { boundsUnder, centeredBounds } from './quick-ask-placement'
 import { appPageHasKeyboard, currentServer, getMainWindow, loadAppPath, openExternal, PRELOAD_PATH, showMainWindow } from './main-window'
+import { windowCameForward } from './panel-focus'
 import { helperHearsEveryKey, ScreenHelper } from './remote-computer/screen/helper'
 import { partitionFor } from './server'
 import { decideNavigation } from './url-policy'
@@ -89,6 +90,7 @@ function showQuickAsk(origin: string, anchor?: Rectangle): BrowserWindow {
     if (fresh) quickWindow = createQuickWindow(origin)
     const window = quickWindow as BrowserWindow
     place(window, anchor)
+    windowCameForward(window)
     const reveal = () => {
         shownAt = Date.now()
         window.show()

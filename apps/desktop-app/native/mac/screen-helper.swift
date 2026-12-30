@@ -360,6 +360,10 @@ func handle(_ request: [String: Any]) throws -> [String: Any] {
         guard let pid = number(request["pid"]) else { throw Failure(message: "raise needs pid") }
         raise(pid: Int32(pid), title: (request["title"] as? String) ?? "", x: number(request["x"]) ?? 0, y: number(request["y"]) ?? 0)
         return [:]
+    case "activate":
+        guard let pid = number(request["pid"]) else { throw Failure(message: "activate needs pid") }
+        NSRunningApplication(processIdentifier: Int32(pid))?.activate(options: [])
+        return [:]
     case "click":
         guard let x = number(request["x"]), let y = number(request["y"]) else { throw Failure(message: "click needs x and y") }
         click(CGPoint(x: x, y: y), button: (request["button"] as? String) ?? "left", double: (request["double"] as? Bool) ?? false)
