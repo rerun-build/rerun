@@ -3,6 +3,7 @@
         "NSPhotoLibraryUsageDescription": "Rerun 需要存取您的相簿，才能在訊息中附加照片。",
         "NSCameraUsageDescription": "Rerun 需要使用相機，才能在訊息中附加照片。",
         "NSMicrophoneUsageDescription": "Rerun 需要使用麥克風來錄製語音訊息。",
-        "NSFaceIDUsageDescription": "當你開啟 App 鎖定時，Rerun 會使用 Face ID 解鎖 App。"
+        "NSFaceIDUsageDescription": "當你開啟 App 鎖定時，Rerun 會使用 Face ID 解鎖 App。",
+        "NSHealthShareUsageDescription": "Rerun 會讀取你的步數、睡眠、心率和體能訓練，讓你選擇的 coworker 為你提供指導。"
     }
 }

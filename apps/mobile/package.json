@@ -1,10 +1,11 @@
 {
     "name": "rerun-mobile",
-    "main": "expo-router/entry",
+    "main": "index.ts",
     "version": "1.0.0",
     "dependencies": {
         "@ai-sdk/react": "3.0.307",
         "@expo/ui": "~58.0.29",
+        "@kingstinct/react-native-healthkit": "16.2.0",
         "@posthog/react-native-plugin": "^2.12.7",
         "@react-native-google-signin/google-signin": "^16.1.5",
         "@react-native-masked-view/masked-view": "0.3.2",
@@ -19,6 +20,7 @@
         "expo-apple-authentication": "~58.0.2",
         "expo-application": "~58.1.2",
         "expo-audio": "~58.0.11",
+        "expo-background-task": "~58.0.16",
         "expo-blur": "~58.0.5",
         "expo-build-properties": "~58.0.12",
         "expo-camera": "~58.0.15",
@@ -62,6 +64,8 @@
         "react-native": "0.88.1",
         "react-native-crisp-chat-sdk": "0.23.1",
         "react-native-gesture-handler": "~3.3.0",
+        "react-native-health-connect": "5.2.0",
+        "react-native-nitro-modules": "^0.37.2",
         "react-native-passkeys": "0.4.2",
         "react-native-reanimated": "4.7.1",
         "react-native-safe-area-context": "~5.11.1",
@@ -88,6 +92,15 @@
         "ts-check": "tsc --noEmit",
         "test": "jest",
         "eas-build-post-install": "pnpm --filter @rerun/contracts build"
+    },
+    "expo": {
+        "autolinking": {
+            "ios": {
+                "exclude": [
+                    "expo-background-task"
+                ]
+            }
+        }
     },
     "reanimated": {
         "staticFeatureFlags": {

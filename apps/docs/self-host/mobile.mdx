@@ -66,6 +66,10 @@ What **Connect** says when it refuses an address:
 
 Before you raise a minimum build, check who still runs an older one: your server counts, in the `app_build_days` table of its database, one row per person, build and day the app called it.
 
+## Build the app without health data
+
+The app reads [Apple Health and Health Connect](/iphone-app#share-your-health-data). Apple and Google each review the health permissions of an app: they ask for a declaration of what it does with them, and can refuse it. If you build and publish the app yourself and do not want to go through that, set `RERUN_MOBILE_HEALTH=off` in the environment of the build. The app then asks for no health permission and does not offer the feature. On Android, the code of the Health Connect library stays in the app, unused. If you send updates to that app with `eas update`, set the variable for them too. It is on by default, and changes nothing on an app already built.
+
 ## What is different from Rerun Cloud
 
 - Sign-in is by email code only: phone codes go out through Rerun Cloud, and the Apple and Google buttons answer for Rerun Cloud, not for your install.

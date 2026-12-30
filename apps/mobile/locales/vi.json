@@ -3,6 +3,7 @@
         "NSPhotoLibraryUsageDescription": "Rerun dùng thư viện ảnh của bạn để đính kèm ảnh vào tin nhắn.",
         "NSCameraUsageDescription": "Rerun dùng camera để đính kèm ảnh vào tin nhắn.",
         "NSMicrophoneUsageDescription": "Rerun dùng micrô để ghi âm tin nhắn thoại.",
-        "NSFaceIDUsageDescription": "Rerun dùng Face ID để mở khóa ứng dụng khi bạn bật khóa ứng dụng."
+        "NSFaceIDUsageDescription": "Rerun dùng Face ID để mở khóa ứng dụng khi bạn bật khóa ứng dụng.",
+        "NSHealthShareUsageDescription": "Rerun đọc số bước, giấc ngủ, nhịp tim và bài tập của bạn để các coworker bạn chọn có thể huấn luyện bạn."
     }
 }

@@ -69,6 +69,10 @@ Without the private `cloud/` folder it resolves to `src/cloud-oss/` (`paths` in 
 environment sets `EXPO_PUBLIC_API_URL`, `EXPO_PUBLIC_SUPABASE_URL` and
 `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (`app.config.ts`).
 
+`RERUN_MOBILE_HEALTH=off` in the environment of a build leaves out Apple Health and Health Connect with their
+permissions (`plugins/with-health.js`), which each store reviews on their own. It is on by default. Set it for
+the `eas update` of such a build too. On Android the library's code stays in the app, unused.
+
 ## Scripts
 
 Run from `apps/mobile`, or from the root with `pnpm --filter rerun-mobile <script>`:

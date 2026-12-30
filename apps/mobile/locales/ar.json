@@ -3,6 +3,7 @@
         "NSPhotoLibraryUsageDescription": "يستخدم Rerun مكتبة الصور لإرفاق صور برسالة.",
         "NSCameraUsageDescription": "يستخدم Rerun الكاميرا لإرفاق صورة برسالة.",
         "NSMicrophoneUsageDescription": "يستخدم Rerun الميكروفون لتسجيل الرسائل الصوتية.",
-        "NSFaceIDUsageDescription": "يستخدم Rerun بصمة الوجه Face ID لفتح التطبيق عند تفعيل قفل التطبيق."
+        "NSFaceIDUsageDescription": "يستخدم Rerun بصمة الوجه Face ID لفتح التطبيق عند تفعيل قفل التطبيق.",
+        "NSHealthShareUsageDescription": "يقرأ Rerun خطواتك ونومك ومعدل ضربات قلبك وتمارينك ليتمكن زملاء العمل الذين تختارهم من تدريبك."
     }
 }

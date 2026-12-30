@@ -3,6 +3,7 @@
         "NSPhotoLibraryUsageDescription": "Rerun, bir mesaja fotoğraf eklemek için fotoğraf arşivinizi kullanır.",
         "NSCameraUsageDescription": "Rerun, bir mesaja fotoğraf eklemek için kamerayı kullanır.",
         "NSMicrophoneUsageDescription": "Rerun, sesli mesaj kaydetmek için mikrofonu kullanır.",
-        "NSFaceIDUsageDescription": "Rerun, uygulama kilidini açtığınızda uygulamanın kilidini Face ID ile açar."
+        "NSFaceIDUsageDescription": "Rerun, uygulama kilidini açtığınızda uygulamanın kilidini Face ID ile açar.",
+        "NSHealthShareUsageDescription": "Rerun, seçtiğiniz coworker'ların size koçluk yapabilmesi için adımlarınızı, uykunuzu, nabzınızı ve antrenmanlarınızı okur."
     }
 }

@@ -136,7 +136,8 @@
             "deploymentTarget": "26.0"
           },
           "android": {
-            "usesCleartextTraffic": true
+            "usesCleartextTraffic": true,
+            "minSdkVersion": 26
           }
         }
       ],

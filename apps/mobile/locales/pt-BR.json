@@ -3,6 +3,7 @@
         "NSPhotoLibraryUsageDescription": "O Rerun usa sua biblioteca de fotos para anexar fotos a uma mensagem.",
         "NSCameraUsageDescription": "O Rerun usa a câmera para anexar uma foto a uma mensagem.",
         "NSMicrophoneUsageDescription": "O Rerun usa o microfone para gravar mensagens de voz.",
-        "NSFaceIDUsageDescription": "O Rerun usa o Face ID para desbloquear o app quando você ativa o bloqueio."
+        "NSFaceIDUsageDescription": "O Rerun usa o Face ID para desbloquear o app quando você ativa o bloqueio.",
+        "NSHealthShareUsageDescription": "O Rerun lê seus passos, sono, frequência cardíaca e treinos para que os coworkers que você escolher possam orientar você."
     }
 }

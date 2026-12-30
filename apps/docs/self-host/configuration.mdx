@@ -282,6 +282,12 @@ Coworkers can publish a file or a folder and share its link.
 | `MOBILE_IOS_VAULT_FORM_BUILD` | Optional | empty | The first iPhone app build that fills the masked form in which your Chief of Staff asks for a key for the [Vault](/vault). Older builds, and every build while it is empty, are told to type that key from Rerun on the web. |
 | `MOBILE_ANDROID_VAULT_FORM_BUILD` | Optional | empty | The same for the Android build of the app. |
 
+One variable is read when you build the mobile app yourself, not by your install:
+
+| Variable | Required | Default | What it does |
+| --- | --- | --- | --- |
+| `RERUN_MOBILE_HEALTH` | Optional | on | `off` builds the app without [Apple Health and Health Connect](/self-host/mobile#build-the-app-without-health-data), nor their permissions. |
+
 See [Mobile app](/self-host/mobile).
 
 ## Tuning

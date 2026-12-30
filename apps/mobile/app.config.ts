@@ -98,13 +98,23 @@ function withPasskeyDomains(config: ConfigContext['config']): ConfigContext['con
     return { ...config, ios: { ...config.ios, associatedDomains } }
 }
 
+const HEALTH = './plugins/with-health'
+
+// Health Connect and Apple Health, on unless the build turns them off: each store reviews the health
+// permissions of an app on their own, so a fork or a white label app may ship without them.
+function withHealth(config: ConfigContext['config']): ConfigContext['config'] {
+    // Android keeps the library's code, which cannot be left out on its own: src/health/reader.android.ts reads this.
+    if (process.env.RERUN_MOBILE_HEALTH === 'off') return { ...config, extra: { ...config.extra, healthData: false } }
+    return { ...config, plugins: [...(config.plugins ?? []), HEALTH] }
+}
+
 const PERSONAL_TEAM_DROPS: ReadonlySet<string | undefined> = new Set(['expo-notifications', 'expo-widgets', './plugins/with-notification-service', './plugins/with-watch'])
 // Apple grants CarPlay to the app's own team only: no personal profile carries it, a paid one neither.
 const CAR_PLAY = './plugins/with-carplay'
 
 export default ({ config: base }: ConfigContext): ExpoConfig => {
     assertStoreBuildHasHub()
-    const config = withPasskeyDomains(withGoogleServices(withAndroidDevClient(withLanguages(withEasProject(base)))))
+    const config = withPasskeyDomains(withGoogleServices(withAndroidDevClient(withHealth(withLanguages(withEasProject(base))))))
     if (!personalTeam) return config as ExpoConfig
 
     return {

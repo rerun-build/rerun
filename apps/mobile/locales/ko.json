@@ -3,6 +3,7 @@
         "NSPhotoLibraryUsageDescription": "Rerun은 메시지에 사진을 첨부할 때 사진 보관함을 사용해요.",
         "NSCameraUsageDescription": "Rerun은 메시지에 사진을 첨부할 때 카메라를 사용해요.",
         "NSMicrophoneUsageDescription": "Rerun은 음성 메시지를 녹음할 때 마이크를 사용해요.",
-        "NSFaceIDUsageDescription": "앱 잠금을 켜면 Rerun이 Face ID로 앱 잠금을 해제합니다."
+        "NSFaceIDUsageDescription": "앱 잠금을 켜면 Rerun이 Face ID로 앱 잠금을 해제합니다.",
+        "NSHealthShareUsageDescription": "선택한 coworker가 코칭할 수 있도록 Rerun이 걸음 수, 수면, 심박수, 운동을 읽습니다."
     }
 }

@@ -3,6 +3,7 @@
         "NSPhotoLibraryUsageDescription": "Rerunはメッセージに写真を添付するために写真ライブラリを使用します。",
         "NSCameraUsageDescription": "Rerunはメッセージに写真を添付するためにカメラを使用します。",
         "NSMicrophoneUsageDescription": "Rerunはボイスメッセージを録音するためにマイクを使用します。",
-        "NSFaceIDUsageDescription": "アプリのロックをオンにすると、RerunはFace IDでアプリのロックを解除します。"
+        "NSFaceIDUsageDescription": "アプリのロックをオンにすると、RerunはFace IDでアプリのロックを解除します。",
+        "NSHealthShareUsageDescription": "選んだ coworker がコーチできるように、Rerun は歩数、睡眠、心拍数、ワークアウトを読み取ります。"
     }
 }

@@ -3,6 +3,7 @@
         "NSPhotoLibraryUsageDescription": "Rerun folosește biblioteca foto pentru a atașa fotografii la un mesaj.",
         "NSCameraUsageDescription": "Rerun folosește camera pentru a atașa o fotografie la un mesaj.",
         "NSMicrophoneUsageDescription": "Rerun folosește microfonul pentru a înregistra mesaje vocale.",
-        "NSFaceIDUsageDescription": "Rerun folosește Face ID pentru a debloca aplicația când activezi blocarea aplicației."
+        "NSFaceIDUsageDescription": "Rerun folosește Face ID pentru a debloca aplicația când activezi blocarea aplicației.",
+        "NSHealthShareUsageDescription": "Rerun citește pașii, somnul, pulsul și antrenamentele tale pentru ca acei coworkeri pe care îi alegi să te poată antrena."
     }
 }
