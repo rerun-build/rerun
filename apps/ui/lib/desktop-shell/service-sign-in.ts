@@ -53,24 +53,32 @@ async function refusalOf(response: Response, fallback: string): Promise<{ error:
     return { error: body?.error ?? body?.message ?? fallback, code: body?.code, params: body?.params }
 }
 
+// The attempt each target waits on. A return names no sign-in and its claim is spent once: starting
+// again replaces the attempt before, which would otherwise claim in its place. It outlives the page
+// that started it, so leaving that page while the browser signs in still connects the account.
+const attempts = new Map<string, AbortController>()
+
 export async function signInThroughBrowser(target: DesktopServiceTarget, fallbackError: string): Promise<DesktopServiceSignIn> {
     const shell = desktopShell('oauth')
     if (!shell) return { ok: false, error: fallbackError }
     const route = routeOf(target)
+    const attempt = new AbortController()
+    attempts.get(route)?.abort()
+    attempts.set(route, attempt)
     const connect = await fetch(`${route}/connect`, { method: 'POST' })
     if (!connect.ok) return { ok: false, ...(await refusalOf(connect, fallbackError)) }
     const { url } = (await connect.json()) as { url: string }
+    if (attempt.signal.aborted) return { ok: false, error: fallbackError }
 
     const returned = new Promise<Parameters<Parameters<typeof shell.oauth.onReturn>[0]>[0] | null>((resolve) => {
-        const timer = setTimeout(() => {
-            off()
-            resolve(null)
-        }, RETURN_TIMEOUT_MS)
-        const off = shell.oauth.onReturn((result) => {
+        const settle = (result: Parameters<typeof resolve>[0]) => {
             clearTimeout(timer)
             off()
             resolve(result)
-        })
+        }
+        const timer = setTimeout(() => settle(null), RETURN_TIMEOUT_MS)
+        const off = shell.oauth.onReturn(settle)
+        attempt.signal.addEventListener('abort', () => settle(null), { once: true })
     })
     await shell.links.openExternal(url)
     const result = await returned

@@ -7,25 +7,24 @@ vi.mock('./client', () => ({ desktopShell: vi.fn() }))
 
 const START_URL = 'https://app.rerun.build/api/oauth/mobile/start?t=ticket'
 
-let returnTo: ((result: DesktopOAuthReturn) => void) | null = null
+const listeners = new Set<(result: DesktopOAuthReturn) => void>()
+const comeBack = () => [...listeners].forEach(listener => listener({ status: 'success', claim: 'row-1-claim-0000' }))
 const openExternal = vi.fn(async () => {
-    returnTo?.({ status: 'success', claim: 'row-1-claim-0000' })
+    comeBack()
     return true
 })
 const fetchMock = vi.fn(async (url: string) => (url.endsWith('/connect') ? Response.json({ url: START_URL, returnUrl: 'rerun-desktop://oauth/callback' }) : new Response(null, { status: 204 })))
 
 beforeEach(() => {
     vi.clearAllMocks()
-    returnTo = null
+    listeners.clear()
     vi.stubGlobal('fetch', fetchMock)
     vi.mocked(desktopShell).mockReturnValue({
         links: { openExternal },
         oauth: {
             onReturn: (cb: (result: DesktopOAuthReturn) => void) => {
-                returnTo = cb
-                return () => {
-                    returnTo = null
-                }
+                listeners.add(cb)
+                return () => void listeners.delete(cb)
             },
         },
     } as never)
@@ -47,6 +46,43 @@ describe('signInThroughBrowser', () => {
         await signInThroughBrowser({ agentId: 'agent-1', server: 'notion' }, 'failed')
 
         expect(fetchMock).toHaveBeenNthCalledWith(1, '/api/v1/agents/agent-1/mcp/notion/connect', { method: 'POST' })
+    })
+
+    it('leaves the return to the last attempt when the one before was abandoned in the browser', async () => {
+        openExternal.mockResolvedValueOnce(true)
+        const abandoned = signInThroughBrowser({ vaultItemId: 'item-1' }, 'failed')
+        await vi.waitFor(() => expect(listeners.size).toBe(1))
+
+        const again = signInThroughBrowser({ vaultItemId: 'item-1' }, 'failed')
+
+        expect(await again).toEqual({ ok: true })
+        expect(await abandoned).toEqual({ ok: false, error: 'failed' })
+        expect(fetchMock.mock.calls.filter(([url]) => url === '/api/vault/item-1/authorized')).toHaveLength(1)
+    })
+
+    it('opens no page for an attempt replaced before its link came', async () => {
+        let answerFirst: (response: Response) => void = () => {}
+        fetchMock.mockImplementationOnce(() => new Promise(resolve => (answerFirst = resolve)))
+        openExternal.mockResolvedValueOnce(true)
+        const replaced = signInThroughBrowser({ vaultItemId: 'item-1' }, 'failed')
+        const last = signInThroughBrowser({ vaultItemId: 'item-1' }, 'failed')
+        await vi.waitFor(() => expect(listeners.size).toBe(1))
+
+        answerFirst(Response.json({ url: START_URL }))
+
+        expect(await replaced).toEqual({ ok: false, error: 'failed' })
+        expect(openExternal).toHaveBeenCalledOnce()
+        comeBack()
+        expect(await last).toEqual({ ok: true })
+    })
+
+    it('keeps waiting for one app while another is signed in to', async () => {
+        openExternal.mockResolvedValueOnce(true).mockResolvedValueOnce(true)
+        const both = Promise.all([signInThroughBrowser({ vaultItemId: 'item-1' }, 'failed'), signInThroughBrowser({ vaultItemId: 'item-2' }, 'failed')])
+
+        await vi.waitFor(() => expect(listeners.size).toBe(2))
+        comeBack()
+        expect(await both).toEqual([{ ok: true }, { ok: true }])
     })
 })
 

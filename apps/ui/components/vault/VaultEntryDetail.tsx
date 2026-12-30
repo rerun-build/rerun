@@ -256,8 +256,9 @@ function EntryNameField({ name, label, placeholder, maxLength, allowEmpty = fals
 }
 
 type SignInKind = 'oauth' | 'brokered'
-// The sign-in under way, and the window its click opened when Rerun brokers it.
-export type SignInAttempt = { popup: Window | null }
+// The sign-in under way, and the window its click opened. `startedAt` tells two clicks apart: the
+// browser hands the second one the same window while the first is still open.
+export type SignInAttempt = { popup: Window | null; startedAt: number }
 
 const isNotSetUp = (entry: VaultEntryView) => entry.status === 'needs_config' && !!entry.slug
 
@@ -289,7 +290,7 @@ function ReconnectButton({ entry, kind, canAdd, onSignIn }: { entry: VaultEntryV
                 variant="outline"
                 className="shrink-0"
                 disabled={!!reason}
-                onClick={() => onSignIn({ popup: kind === 'brokered' ? openPendingSignInPopup(service) : null })}
+                onClick={() => onSignIn({ popup: kind === 'brokered' ? openPendingSignInPopup(service) : null, startedAt: Date.now() })}
             >
                 {t('detail.reconnect')}
             </Button>
@@ -304,7 +305,7 @@ function SignInAgainButton({ entry, canAdd, onSignIn }: { entry: VaultEntryView;
     const reason = signInKindOf(entry) === 'brokered' && !canAdd ? t('reasons.manageAny') : undefined
     return (
         <TooltipDisabledReason reason={reason} className="shrink-0">
-            <Button size="xs" variant="outline" disabled={!!reason} onClick={() => onSignIn({ popup: openPendingSignInPopup(service) })}>
+            <Button size="xs" variant="outline" disabled={!!reason} onClick={() => onSignIn({ popup: openPendingSignInPopup(service), startedAt: Date.now() })}>
                 {t(neverSignedIn(entry) ? 'apps.signInFirst' : 'apps.signIn')}
             </Button>
         </TooltipDisabledReason>
@@ -334,10 +335,11 @@ function SignInSection({ entry, kind, canAdd, signIn, onSignIn, onChanged, onTes
 
     const moreScopes = asksMoreScopes(entry) ? (entry.oauth?.missingScopes ?? []) : []
     if (!kind) return null
-    if (kind === 'brokered' && signIn) return <BrokeredSignIn entry={entry} popup={signIn.popup} onSignIn={onSignIn} onChanged={onChanged} />
+    if (kind === 'brokered' && signIn) return <BrokeredSignIn key={signIn.startedAt} entry={entry} popup={signIn.popup} onSignIn={onSignIn} onChanged={onChanged} />
     const authorize = (autoStart: boolean) =>
         entry.oauth && (
             <McpOAuthAuthorize
+                key={signIn?.startedAt}
                 url={entry.oauth.url}
                 agentId=""
                 vaultItemId={entry.id}
