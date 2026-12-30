@@ -1,18 +1,4 @@
 {
-    "menu": {
-        "title": "附加應用",
-        "heading": "你的同事可以使用這些應用程式",
-        "connected": "{count, plural, other {已連結 # 個}}",
-        "signedOut": "{count, plural, other {已登出 # 個}}",
-        "add": "新增",
-        "hint": {
-            "linkedin": "在 LinkedIn 上開發客戶",
-            "whatsapp": "在 WhatsApp 上回覆",
-            "slack": "加入你的 Slack",
-            "telegram": "在 Telegram 對話",
-            "x": "在 X 發文，按篇計費"
-        }
-    },
     "linkedToRerun": "{provider} 已連結至 {brand}",
     "slotPrice": {
         "monthly": "{price}/月",
@@ -58,12 +44,6 @@
         },
         "lifetimeSlot": {
             "detail": "按月計費，與您的終身方案分開"
-        },
-        "perCoworker": {
-            "subscriberTrial": "之後每位同事 {price}，隨您的方案計費",
-            "workspaceTrial": "之後每位同事 {price}，另加您的 Pro 方案（{planPrice}）",
-            "lifetimeTrial": "之後每位同事 {price}，按月計費",
-            "buySlot": "每位同事 {price}"
         }
     },
     "connectHint": {
@@ -137,9 +117,7 @@
         "freeSlotHint": {
             "subscriberTrial": "連結一個帳號，免費 {days} 天",
             "workspaceTrial": "連結一個帳號，試用期間 $0",
-            "default": "連結一個 {provider} 帳號以使用此名額",
-            "slack": "將同事加入 Slack 以使用此名額",
-            "telegram": "將一位同事新增到 Telegram 即可使用"
+            "default": "連結一個 {provider} 帳號以使用此名額"
         },
         "addAnother": "新增其他帳號",
         "addAnotherCoworker": "新增另一位同事",
@@ -179,7 +157,9 @@
         "giveBack": "歸還",
         "giveBackTitle": "要歸還這個 {provider} 名額嗎？",
         "giveBackDescription": "從下次續訂起將不再計費，在此之前仍可使用。",
-        "openBot": "在 Telegram 中開啟 @{username}"
+        "openBot": "在 Telegram 中開啟 @{username}",
+        "disconnectDescriptionSlack": "它會立即離開您的 Slack。",
+        "disconnectDescriptionTelegram": "它的機器人會立即停止回覆。"
     },
     "success": {
         "connectedIcon": "{provider} 已連結",
@@ -265,13 +245,7 @@
         "slots": "由 {organization} 提供",
         "given": "由 {organization} 提供",
         "full": "所有帳號皆已使用",
-        "fullCoworkers": "所有 Slack 名額皆已使用",
         "askMore": "請 {organization} 新增一個帳號",
-        "askMoreCoworker": "請 {organization} 再新增一個 Slack 名額",
-        "disconnectDescription": "其 coworker 會立即失去 {provider} 工具。名額將空出給其他帳號。",
-        "disconnectDescriptionCoworker": "它會立即離開你的 Slack。它的名額會空出來，留給另一位同事。",
-        "fullTelegram": "Telegram 名額已全部使用中",
-        "askMoreTelegram": "請 {organization} 再增加一個 Telegram 名額",
-        "disconnectDescriptionTelegram": "其機器人會立即停止回覆。名額保留，可供其他同事使用。"
+        "disconnectDescription": "其 coworker 會立即失去 {provider} 工具。名額將空出給其他帳號。"
     }
 }

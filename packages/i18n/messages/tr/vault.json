@@ -192,7 +192,7 @@
         "incomplete": "Sunucuya bir ad ve bir adres ya da komut verin"
     },
     "paid": {
-        "managedInApp": "Yer ve faturalandırma, Uygulamalar menüsündeki {provider} penceresinde yönetilir.",
+        "openInAddons": "Eklentilerde yönet",
         "paused": "Duraklatıldı",
         "connecting": "Bağlanıyor",
         "disconnectDescription": "Coworker'ları {provider} araçlarını hemen kaybeder. Yer planınızda kalır, başka bir hesaba hazır.",

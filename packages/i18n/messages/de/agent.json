@@ -189,6 +189,7 @@
         "alternativeLoadFailed": "{name} konnte nicht geladen werden.",
         "signInHint": "Melde dich bei {host} an, damit der Coworker die Tools nutzen kann.",
         "searchPlaceholder": "Apps suchen…",
+        "addons": "Add-ons",
         "installed": "Installiert",
         "library": "Bibliothek",
         "libraryHint": "Verbinde eine neue App.",
@@ -456,11 +457,6 @@
                 "blurb": "Musik, Effekte und Stimmen",
                 "help": "Lässt den Coworker mit OpenAI Sound Soundeffekte, Atmosphären, Instrumentalmusik und Stimmen erstellen, in seinen Dateien gespeichert und im Chat abgespielt. Nur bezahlte ChatGPT-Pläne, jede Generierung zählt zum Plan, keine Songs und kein Gesang."
             },
-            "meetings": {
-                "label": "Anrufen beitreten",
-                "blurb": "Google Meet",
-                "help": "Lässt den Coworker einem Google-Meet-Anruf als Teilnehmer beitreten, unter eigenem Namen, über einen Link oder eine Einladung. Er antwortet im Anruf-Chat, wenn ihn jemand anspricht, und schreibt danach die Zusammenfassung und die vereinbarten Aufgaben. Anrufe brauchen eine Medium-Maschine oder größer."
-            },
             "paidData": {
                 "label": "Leads, Daten & Medien",
                 "blurb": "Bezahlt aus deinem {brand}-Guthaben",
@@ -530,13 +526,11 @@
         }
     },
     "agentPanelTriggers": {
-        "new": "Neu",
         "emptyTitle": "Noch keine Auslöser",
         "emptyDescription": "Ein Auslöser gibt deinem Coworker eine öffentliche URL. Ruft ein anderer Dienst sie auf, läuft der Coworker mit den empfangenen Nutzdaten.",
         "summary": "{methods} · {count, plural, one {# Aufruf} other {# Aufrufe}}",
         "paused": "pausiert",
-        "neverCalled": "Noch nie aufgerufen",
-        "count": "{count, plural, one {# Auslöser} other {# Auslöser}}"
+        "neverCalled": "Noch nie aufgerufen"
     },
     "triggerEditor": {
         "saveFailed": "Speichern fehlgeschlagen",

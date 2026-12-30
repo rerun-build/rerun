@@ -346,15 +346,65 @@
     },
     "addOns": {
         "title": "תוספים",
-        "connected": "{count, plural, one {חשבון אחד מחובר} two {# חשבונות מחוברים} other {# חשבונות מחוברים}}",
-        "signedOut": "{count, plural, one {חשבון אחד מנותק} two {# חשבונות מנותקים} other {# חשבונות מנותקים}}",
+        "name": {
+            "linkedin": "LinkedIn Pro",
+            "whatsapp": "WhatsApp Pro",
+            "email": "אימייל",
+            "meetings": "פגישות",
+            "slack": "Slack",
+            "telegram": "Telegram",
+            "x": "X"
+        },
         "hint": {
             "linkedin": "איתור לקוחות ב-LinkedIn",
             "whatsapp": "מענה ב-WhatsApp",
-            "slack": "הצטרפות ל-Slack שלך",
+            "email": "כתובת לכל עמית",
+            "meetings": "עמיתים מצטרפים לשיחות שלך",
+            "slack": "עמיתים מצטרפים ל-Slack שלך",
             "telegram": "בוט Telegram לכל עמית",
-            "x": "פרסום ב-X, תשלום לפי פוסט"
-        }
+            "x": "לפרסם ב-X"
+        },
+        "accounts": "{count, plural, =0 {ללא} one {חשבון אחד} two {שני חשבונות} other {# חשבונות}}",
+        "signedOut": "{count, plural, one {חשבון אחד מנותק} two {# חשבונות מנותקים} other {# חשבונות מנותקים}}",
+        "coworkers": "{count, plural, =0 {אין עמיתים} one {עמית אחד} two {שני עמיתים} other {# עמיתים}}",
+        "connection": "חיבור",
+        "usedBy": "בשימוש של",
+        "domain": "דומיין",
+        "wakes": "מה מעיר אותו",
+        "wakesOn": "מה מעיר אותו: {event}",
+        "events": {
+            "message": "הודעה חדשה",
+            "invitationReceived": "הזמנה התקבלה",
+            "invitationAccepted": "הזמנה אושרה",
+            "mail": "אימייל חדש",
+            "meetingInvite": "הזמנה לפגישה",
+            "dm": "הודעה ישירה",
+            "mention": "אזכור",
+            "thread": "תגובה בשרשור שלו",
+            "reply": "תגובה אליו",
+            "command": "פקודה"
+        },
+        "cost": {
+            "title": "עלות",
+            "free": "חינם",
+            "included": "כלול",
+            "monthly": "חודשי",
+            "credits": "קרדיטים לפי שימוש",
+            "credit": "{credits, plural, one {קרדיט אחד} two {# קרדיטים} other {# קרדיטים}}",
+            "rates": {
+                "post": "פרסום פוסט",
+                "postWithLink": "פוסט עם קישור",
+                "dm": "שליחת הודעה פרטית",
+                "dmRead": "קריאת הודעה פרטית",
+                "postRead": "קריאת פוסט",
+                "userRead": "קריאת פרופיל"
+            }
+        },
+        "mailOff": "סביבת העבודה הזו לא מקבלת אימיילים.",
+        "unreached": "כתובת האימייל שלו כבויה",
+        "machineOff": "המכונה לא מגיבה",
+        "moreOnWeb": "הגדרות נוספות ב-{host}",
+        "saveFailed": "לא ניתן היה לשמור"
     },
     "email": {
         "title": "אימייל",

@@ -346,15 +346,65 @@
     },
     "addOns": {
         "title": "Add-ons",
-        "connected": "{count, plural, one {# verbunden} other {# verbunden}}",
-        "signedOut": "{count, plural, one {# abgemeldet} other {# abgemeldet}}",
+        "name": {
+            "linkedin": "LinkedIn Pro",
+            "whatsapp": "WhatsApp Pro",
+            "email": "E-Mail",
+            "meetings": "Meetings",
+            "slack": "Slack",
+            "telegram": "Telegram",
+            "x": "X"
+        },
         "hint": {
             "linkedin": "Auf LinkedIn akquirieren",
             "whatsapp": "Auf WhatsApp antworten",
-            "slack": "Deinem Slack beitreten",
+            "email": "Eine Adresse pro Coworker",
+            "meetings": "Coworker in deinen Calls",
+            "slack": "Coworker in deinem Slack",
             "telegram": "Ein Telegram-Bot pro Coworker",
-            "x": "Auf X posten, pro Post bezahlt"
-        }
+            "x": "Auf X posten"
+        },
+        "accounts": "{count, plural, =0 {Keine} one {# Konto} other {# Konten}}",
+        "signedOut": "{count, plural, one {# abgemeldet} other {# abgemeldet}}",
+        "coworkers": "{count, plural, =0 {Kein Coworker} one {# Coworker} other {# Coworker}}",
+        "connection": "Verbindung",
+        "usedBy": "Genutzt von",
+        "domain": "Domain",
+        "wakes": "Wacht auf bei",
+        "wakesOn": "Wacht auf bei: {event}",
+        "events": {
+            "message": "Neue Nachricht",
+            "invitationReceived": "Einladung erhalten",
+            "invitationAccepted": "Einladung angenommen",
+            "mail": "Neue E-Mail",
+            "meetingInvite": "Meeting-Einladung",
+            "dm": "Direktnachricht",
+            "mention": "Erwähnung",
+            "thread": "Antwort im eigenen Thread",
+            "reply": "Antwort darauf",
+            "command": "Befehl"
+        },
+        "cost": {
+            "title": "Kosten",
+            "free": "Kostenlos",
+            "included": "Inklusive",
+            "monthly": "Monatlich",
+            "credits": "Credits pro Nutzung",
+            "credit": "{credits, plural, one {# Credit} other {# Credits}}",
+            "rates": {
+                "post": "Posten",
+                "postWithLink": "Posten mit Link",
+                "dm": "DM senden",
+                "dmRead": "DM lesen",
+                "postRead": "Post lesen",
+                "userRead": "Profil lesen"
+            }
+        },
+        "mailOff": "Dieser Workspace empfängt keine E-Mails.",
+        "unreached": "Die E-Mail-Adresse ist aus",
+        "machineOff": "Die Maschine antwortet nicht",
+        "moreOnWeb": "Mehr Einstellungen auf {host}",
+        "saveFailed": "Speichern fehlgeschlagen"
     },
     "email": {
         "title": "E-Mail",

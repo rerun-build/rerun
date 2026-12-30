@@ -1,0 +1,117 @@
+{
+    "title": "الإضافات",
+    "empty": "لا توجد إضافات متاحة",
+    "name": {
+        "linkedin": "LinkedIn Pro",
+        "whatsapp": "WhatsApp Pro",
+        "email": "البريد الإلكتروني",
+        "meetings": "الاجتماعات",
+        "slack": "Slack",
+        "telegram": "Telegram",
+        "x": "X"
+    },
+    "pitch": {
+        "linkedin": "البحث عن عملاء على LinkedIn",
+        "whatsapp": "الرد على WhatsApp",
+        "email": "عنوان لكل زميل",
+        "meetings": "الزملاء ينضمون إلى مكالماتك",
+        "slack": "الزملاء ينضمون إلى Slack",
+        "telegram": "بوت Telegram لكل زميل",
+        "x": "النشر على X"
+    },
+    "summary": {
+        "both": "{what} · {who}",
+        "accounts": "{count, plural, zero {# حساب} one {حساب واحد} two {حسابان} few {# حسابات} many {# حسابًا} other {# حساب}}",
+        "numbers": "{count, plural, zero {# رقم} one {رقم واحد} two {رقمان} few {# أرقام} many {# رقمًا} other {# رقم}}",
+        "coworkers": "{count, plural, =0 {لا زملاء} zero {# زميل} one {زميل واحد} two {زميلان} few {# زملاء} many {# زميلًا} other {# زميل}}",
+        "everyCoworker": "كل الزملاء",
+        "signedOut": "{count, plural, zero {# مسجَّل الخروج} one {# مسجَّل الخروج} two {# مسجَّلا الخروج} few {# مسجَّلة الخروج} many {# مسجَّلًا خروجه} other {# مسجَّل الخروج}}"
+    },
+    "cost": {
+        "title": "التكلفة",
+        "free": "مجاني",
+        "included": "مضمَّن",
+        "credits": "رصيد لكل استخدام",
+        "monthly": {
+            "account": "{price}/شهر لكل حساب",
+            "number": "{price}/شهر لكل رقم"
+        },
+        "credit": "{credits, plural, zero {لا أرصدة} one {رصيد واحد} two {رصيدان} few {# أرصدة} many {# رصيدًا} other {# رصيد}}",
+        "rates": {
+            "post": "نشر منشور",
+            "postWithLink": "منشور برابط",
+            "dm": "إرسال رسالة خاصة",
+            "dmRead": "قراءة رسالة خاصة",
+            "postRead": "قراءة منشور",
+            "userRead": "قراءة ملف شخصي"
+        }
+    },
+    "connect": "ربط",
+    "connection": {
+        "title": "الاتصال",
+        "add": "إضافة",
+        "connected": "متصل",
+        "signedOut": "تم تسجيل الخروج",
+        "paused": "متوقف مؤقتًا",
+        "connecting": "جارٍ الربط",
+        "reconnect": "إعادة الربط",
+        "disconnect": "فصل",
+        "openInVault": "فتح في Vault",
+        "options": "خيارات {name}"
+    },
+    "coworkers": {
+        "title": "الزملاء"
+    },
+    "wake": {
+        "title": "يستيقظ عند",
+        "label": "{event} يوقظ {name}",
+        "mailOff": "استقبال الرسائل متوقف",
+        "unreached": "عنوان بريده متوقف",
+        "events": {
+            "message": "رسالة جديدة",
+            "invitationReceived": "استلام دعوة",
+            "invitationAccepted": "قبول الدعوة",
+            "mail": "بريد إلكتروني جديد",
+            "meetingInvite": "دعوة إلى اجتماع",
+            "dm": "رسالة مباشرة",
+            "mention": "إشارة",
+            "thread": "رد في سلسلته",
+            "reply": "رد عليه",
+            "command": "الأمر"
+        }
+    },
+    "rules": {
+        "title": "القواعد",
+        "askBeforePosting": "اسأل قبل النشر",
+        "receivesMail": "استقبال الرسائل",
+        "whoAnswers": "من يرد",
+        "chats": "المحادثات التي يمكنه قراءتها",
+        "callsAtOnce": "المكالمات المتزامنة",
+        "callsAtOnceValue": "{calls} على جهاز {machine, select, small {صغير} medium {متوسط} large {كبير} other {{machine}}}",
+        "channels": "القنوات",
+        "groups": "المجموعات",
+        "everyPlace": "الكل",
+        "whoCanWrite": "من يمكنه المراسلة",
+        "mail": {
+            "open": "مفتوح",
+            "strict": "صارم"
+        },
+        "whoAnswersValue": "{senders, plural, =0 {{others, select, everyone {كل زملائه} nobody {لا أحد} other {{name}}}} zero {# مرسل، ثم {others, select, everyone {كل زملائه} nobody {لا أحد} other {{name}}}} one {مرسل واحد، ثم {others, select, everyone {كل زملائه} nobody {لا أحد} other {{name}}}} two {مرسلان، ثم {others, select, everyone {كل زملائه} nobody {لا أحد} other {{name}}}} few {# مرسلين، ثم {others, select, everyone {كل زملائه} nobody {لا أحد} other {{name}}}} many {# مرسلًا، ثم {others, select, everyone {كل زملائه} nobody {لا أحد} other {{name}}}} other {# مرسل، ثم {others, select, everyone {كل زملائه} nobody {لا أحد} other {{name}}}}}",
+        "chatsValue": "{count, plural, =0 {الكل} zero {مقيّدة لـ # زميل} one {مقيّدة لزميل واحد} two {مقيّدة لزميلين} few {مقيّدة لـ # زملاء} many {مقيّدة لـ # زميلًا} other {مقيّدة لـ # زميل}}",
+        "noPlace": "لا شيء"
+    },
+    "triggers": {
+        "addons": "الإضافات",
+        "webhooks": "Webhooks",
+        "new": "جديد",
+        "newWebhook": "Webhook",
+        "newAddon": "حدث إضافة",
+        "instructions": "التعليمات",
+        "none": "متوقف",
+        "settings": "إعدادات {name}"
+    },
+    "machineOff": "الجهاز لا يستجيب",
+    "steps": {
+        "domain": "نطاق البريد"
+    }
+}

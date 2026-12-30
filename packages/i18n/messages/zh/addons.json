@@ -1,0 +1,117 @@
+{
+    "title": "附加应用",
+    "empty": "没有可用的附加应用",
+    "name": {
+        "linkedin": "LinkedIn Pro",
+        "whatsapp": "WhatsApp Pro",
+        "email": "邮件",
+        "meetings": "会议",
+        "slack": "Slack",
+        "telegram": "Telegram",
+        "x": "X"
+    },
+    "pitch": {
+        "linkedin": "在 LinkedIn 上开发客户",
+        "whatsapp": "在 WhatsApp 上回复",
+        "email": "每位同事一个邮箱地址",
+        "meetings": "同事加入您的通话",
+        "slack": "同事加入您的 Slack",
+        "telegram": "每位同事一个 Telegram 机器人",
+        "x": "在 X 上发帖"
+    },
+    "summary": {
+        "both": "{what} · {who}",
+        "accounts": "{count, plural, other {# 个账号}}",
+        "numbers": "{count, plural, other {# 个号码}}",
+        "coworkers": "{count, plural, =0 {没有同事} other {# 位同事}}",
+        "everyCoworker": "所有同事",
+        "signedOut": "{count, plural, other {# 个已退出登录}}"
+    },
+    "cost": {
+        "title": "费用",
+        "free": "免费",
+        "included": "已包含",
+        "credits": "按使用量扣积分",
+        "monthly": {
+            "account": "每个账号 {price}/月",
+            "number": "每个号码 {price}/月"
+        },
+        "credit": "{credits, plural, other {# 积分}}",
+        "rates": {
+            "post": "发帖",
+            "postWithLink": "带链接发帖",
+            "dm": "发送私信",
+            "dmRead": "读取私信",
+            "postRead": "读取帖子",
+            "userRead": "读取个人资料"
+        }
+    },
+    "connect": "连接",
+    "connection": {
+        "title": "连接",
+        "add": "添加",
+        "connected": "已连接",
+        "signedOut": "已退出登录",
+        "paused": "已暂停",
+        "connecting": "正在连接",
+        "reconnect": "重新连接",
+        "disconnect": "断开连接",
+        "openInVault": "在 Vault 中打开",
+        "options": "{name} 的选项"
+    },
+    "coworkers": {
+        "title": "同事"
+    },
+    "wake": {
+        "title": "唤醒条件",
+        "label": "{event}时唤醒 {name}",
+        "mailOff": "接收邮件已关闭",
+        "unreached": "其邮箱地址已关闭",
+        "events": {
+            "message": "新消息",
+            "invitationReceived": "收到邀请",
+            "invitationAccepted": "邀请已接受",
+            "mail": "新邮件",
+            "meetingInvite": "会议邀请",
+            "dm": "私信",
+            "mention": "提及",
+            "thread": "在其话题中回复",
+            "reply": "回复它",
+            "command": "命令"
+        }
+    },
+    "rules": {
+        "title": "规则",
+        "askBeforePosting": "发帖前询问",
+        "receivesMail": "接收邮件",
+        "whoAnswers": "谁来回复",
+        "chats": "可读取的聊天",
+        "callsAtOnce": "同时通话数",
+        "callsAtOnceValue": "{machine, select, small {小型} medium {中型} large {大型} other {{machine}}}机器：{calls}",
+        "channels": "频道",
+        "groups": "群组",
+        "everyPlace": "全部",
+        "whoCanWrite": "谁可以发消息",
+        "mail": {
+            "open": "开放",
+            "strict": "严格"
+        },
+        "whoAnswersValue": "{senders, plural, =0 {{others, select, everyone {其全部同事} nobody {无人} other {{name}}}} other {# 位发件人，其余：{others, select, everyone {其全部同事} nobody {无人} other {{name}}}}}",
+        "chatsValue": "{count, plural, =0 {全部} other {# 位同事受限}}",
+        "noPlace": "无"
+    },
+    "triggers": {
+        "addons": "附加应用",
+        "webhooks": "Webhook",
+        "new": "新建",
+        "newWebhook": "Webhook",
+        "newAddon": "附加应用事件",
+        "instructions": "指令说明",
+        "none": "关闭",
+        "settings": "{name} 设置"
+    },
+    "machineOff": "机器无响应",
+    "steps": {
+        "domain": "邮件域名"
+    }
+}

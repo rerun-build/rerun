@@ -346,15 +346,65 @@
     },
     "addOns": {
         "title": "Tiện ích bổ sung",
-        "connected": "{count, plural, other {# đã kết nối}}",
-        "signedOut": "{count, plural, other {# đã đăng xuất}}",
+        "name": {
+            "linkedin": "LinkedIn Pro",
+            "whatsapp": "WhatsApp Pro",
+            "email": "Email",
+            "meetings": "Cuộc họp",
+            "slack": "Slack",
+            "telegram": "Telegram",
+            "x": "X"
+        },
         "hint": {
             "linkedin": "Tìm khách trên LinkedIn",
             "whatsapp": "Trả lời trên WhatsApp",
-            "slack": "Tham gia Slack của bạn",
+            "email": "Mỗi coworker một địa chỉ",
+            "meetings": "Coworker vào cuộc gọi của bạn",
+            "slack": "Coworker vào Slack của bạn",
             "telegram": "Mỗi coworker một bot Telegram",
-            "x": "Đăng lên X, trả theo bài"
-        }
+            "x": "Đăng lên X"
+        },
+        "accounts": "{count, plural, =0 {Không có} other {# tài khoản}}",
+        "signedOut": "{count, plural, other {# đã đăng xuất}}",
+        "coworkers": "{count, plural, =0 {Chưa có coworker} other {# coworker}}",
+        "connection": "Kết nối",
+        "usedBy": "Dùng bởi",
+        "domain": "Tên miền",
+        "wakes": "Thức dậy khi có",
+        "wakesOn": "Thức dậy khi có: {event}",
+        "events": {
+            "message": "Tin nhắn mới",
+            "invitationReceived": "Nhận được lời mời",
+            "invitationAccepted": "Lời mời được chấp nhận",
+            "mail": "Email mới",
+            "meetingInvite": "Lời mời họp",
+            "dm": "Tin nhắn trực tiếp",
+            "mention": "Nhắc đến",
+            "thread": "Trả lời trong luồng của nó",
+            "reply": "Trả lời nó",
+            "command": "Lệnh"
+        },
+        "cost": {
+            "title": "Chi phí",
+            "free": "Miễn phí",
+            "included": "Đã bao gồm",
+            "monthly": "Hàng tháng",
+            "credits": "Credit mỗi lần dùng",
+            "credit": "{credits, plural, other {# credit}}",
+            "rates": {
+                "post": "Đăng bài",
+                "postWithLink": "Đăng bài kèm liên kết",
+                "dm": "Gửi DM",
+                "dmRead": "Đọc DM",
+                "postRead": "Đọc bài đăng",
+                "userRead": "Đọc hồ sơ"
+            }
+        },
+        "mailOff": "Workspace này không nhận email.",
+        "unreached": "Địa chỉ email đang tắt",
+        "machineOff": "Máy không phản hồi",
+        "moreOnWeb": "Thêm cài đặt trên {host}",
+        "saveFailed": "Không thể lưu"
     },
     "email": {
         "title": "Email",

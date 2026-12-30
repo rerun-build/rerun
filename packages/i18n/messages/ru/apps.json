@@ -1,18 +1,4 @@
 {
-    "menu": {
-        "title": "Дополнения",
-        "heading": "Эти приложения доступны коллегам",
-        "connected": "{count, plural, one {# подключён} few {# подключено} many {# подключено} other {# подключено}}",
-        "signedOut": "{count, plural, one {# отключён} few {# отключено} many {# отключено} other {# отключено}}",
-        "add": "Добавить",
-        "hint": {
-            "linkedin": "Поиск клиентов в LinkedIn",
-            "whatsapp": "Ответы в WhatsApp",
-            "slack": "Работа в вашем Slack",
-            "telegram": "Общение в Telegram",
-            "x": "Посты в X, оплата за пост"
-        }
-    },
     "linkedToRerun": "{provider} связан с {brand}",
     "slotPrice": {
         "monthly": "{price}/мес.",
@@ -58,12 +44,6 @@
         },
         "lifetimeSlot": {
             "detail": "Оплата помесячно, отдельно от пожизненного тарифа"
-        },
-        "perCoworker": {
-            "subscriberTrial": "Затем {price} за коллегу, оплата вместе с тарифом",
-            "workspaceTrial": "Затем {price} за коллегу, сверх тарифа Pro ({planPrice})",
-            "lifetimeTrial": "Затем {price} за коллегу, оплата помесячно",
-            "buySlot": "{price} за коллегу"
         }
     },
     "connectHint": {
@@ -137,9 +117,7 @@
         "freeSlotHint": {
             "subscriberTrial": "Подключите аккаунт, бесплатно на {days, plural, one {# день} few {# дня} many {# дней} other {# дня}}",
             "workspaceTrial": "Подключите аккаунт, 0 $ в пробный период",
-            "default": "Подключите аккаунт {provider}, чтобы занять слот",
-            "slack": "Добавьте коллегу в Slack, чтобы занять слот",
-            "telegram": "Добавьте коллегу в Telegram, чтобы занять слот"
+            "default": "Подключите аккаунт {provider}, чтобы занять слот"
         },
         "addAnother": "Добавить ещё аккаунт",
         "addAnotherCoworker": "Добавить ещё коллегу",
@@ -179,7 +157,9 @@
         "giveBack": "Вернуть",
         "giveBackTitle": "Вернуть этот слот {provider}?",
         "giveBackDescription": "Со следующего продления он не оплачивается, а до тех пор остаётся доступным.",
-        "openBot": "Открыть @{username} в Telegram"
+        "openBot": "Открыть @{username} в Telegram",
+        "disconnectDescriptionSlack": "Коллега сразу покинет ваш Slack.",
+        "disconnectDescriptionTelegram": "Его бот сразу перестанет отвечать."
     },
     "success": {
         "connectedIcon": "{provider} подключён",
@@ -265,13 +245,7 @@
         "slots": "предоставлено: {organization}",
         "given": "Предоставлено: {organization}",
         "full": "Все аккаунты используются",
-        "fullCoworkers": "Все слоты Slack заняты",
         "askMore": "Попросите {organization} добавить аккаунт",
-        "askMoreCoworker": "Попросите {organization} добавить ещё слот Slack",
-        "disconnectDescription": "Его коллеги сразу потеряют инструменты {provider}. Место останется свободным для другого аккаунта.",
-        "disconnectDescriptionCoworker": "Он сразу покинет ваш Slack. Его слот останется свободным для другого коллеги.",
-        "fullTelegram": "Все слоты Telegram заняты",
-        "askMoreTelegram": "Попросите у {organization} ещё один слот Telegram",
-        "disconnectDescriptionTelegram": "Его бот сразу перестанет отвечать. Слот останется свободным для другого коллеги."
+        "disconnectDescription": "Его коллеги сразу потеряют инструменты {provider}. Место останется свободным для другого аккаунта."
     }
 }

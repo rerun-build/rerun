@@ -390,9 +390,9 @@
                 "label": "Esta computadora",
                 "description": "Lo que los coworkers pueden usar en el equipo en el que estás"
             },
-            "email": {
-                "label": "Correo",
-                "description": "Direcciones de tus coworkers."
+            "addons": {
+                "label": "Complementos",
+                "description": "Las cuentas, números y direcciones que usan tus coworkers"
             }
         },
         "signOut": "Cerrar sesión",

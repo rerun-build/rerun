@@ -53,11 +53,6 @@
                 "error": "הבדיקה נכשלה",
                 "verified": "מאומת"
             }
-        },
-        "inboundMail": {
-            "label": "אימייל",
-            "title": "עמיתים מקבלים דואר",
-            "description": "כולל Chief of Staff"
         }
     },
     "access": {

@@ -390,9 +390,9 @@
                 "label": "Dieser Computer",
                 "description": "Was Coworker auf dem Gerät nutzen dürfen, an dem du sitzt"
             },
-            "email": {
-                "label": "E-Mail",
-                "description": "Adressen deiner Coworker."
+            "addons": {
+                "label": "Add-ons",
+                "description": "Konten, Nummern und Adressen, mit denen deine Coworker arbeiten"
             }
         },
         "signOut": "Abmelden",

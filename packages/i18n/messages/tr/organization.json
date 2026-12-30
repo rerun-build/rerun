@@ -1375,15 +1375,10 @@
         "discard": "Vazgeç",
         "fewer": "{app} için bir hesap az",
         "more": "{app} için bir hesap fazla",
-        "fewerCoworker": "{app} için bir coworker daha az",
-        "moreCoworker": "{app} için bir coworker daha fazla",
         "workspace": {
             "connected": "{slots, plural, one {# hesabın} other {# hesabın}} {accounts} tanesi bağlı",
             "none": "Henüz bağlı hesap yok",
-            "coworkers": "{slots, plural, one {# coworker'ın} other {# coworker'ın}} {coworkers} tanesi Slack'te",
-            "noCoworker": "Slack'te henüz coworker yok",
             "price": "Hesap başına ayda {price}",
-            "pricePerCoworker": "Coworker başına ayda {price}",
             "hint": "Her ay white label faturanıza eklenir. Müşteriniz verdiğiniz sayıya kadar kullanır, markanız altında.",
             "hintManual": "Her ay sözleşme faturanıza eklenir. Müşteriniz verdiğiniz sayıya kadar kullanır, markanız altında."
         }

@@ -1,0 +1,117 @@
+{
+    "title": "Доповнення",
+    "empty": "Немає доступних доповнень",
+    "name": {
+        "linkedin": "LinkedIn Pro",
+        "whatsapp": "WhatsApp Pro",
+        "email": "Ел. пошта",
+        "meetings": "Зустрічі",
+        "slack": "Slack",
+        "telegram": "Telegram",
+        "x": "X"
+    },
+    "pitch": {
+        "linkedin": "Пошук клієнтів у LinkedIn",
+        "whatsapp": "Відповіді у WhatsApp",
+        "email": "Адреса у кожного колеги",
+        "meetings": "Колеги на ваших дзвінках",
+        "slack": "Колеги у вашому Slack",
+        "telegram": "Бот Telegram у кожного колеги",
+        "x": "Опублікувати в X"
+    },
+    "summary": {
+        "both": "{what} · {who}",
+        "accounts": "{count, plural, one {# акаунт} few {# акаунти} many {# акаунтів} other {# акаунта}}",
+        "numbers": "{count, plural, one {# номер} few {# номери} many {# номерів} other {# номера}}",
+        "coworkers": "{count, plural, =0 {немає колег} one {# колега} few {# колеги} many {# колег} other {# колеги}}",
+        "everyCoworker": "усі колеги",
+        "signedOut": "{count, plural, one {# вийшов} few {# вийшли} many {# вийшли} other {# вийшли}}"
+    },
+    "cost": {
+        "title": "Вартість",
+        "free": "Безкоштовно",
+        "included": "Включено",
+        "credits": "Кредити за використання",
+        "monthly": {
+            "account": "{price}/міс. за акаунт",
+            "number": "{price}/міс. за номер"
+        },
+        "credit": "{credits, plural, one {# кредит} few {# кредити} many {# кредитів} other {# кредиту}}",
+        "rates": {
+            "post": "Публікація",
+            "postWithLink": "Публікація з посиланням",
+            "dm": "Надсилання DM",
+            "dmRead": "Читання DM",
+            "postRead": "Читання поста",
+            "userRead": "Читання профілю"
+        }
+    },
+    "connect": "Підключити",
+    "connection": {
+        "title": "Підключення",
+        "add": "Додати",
+        "connected": "Підключено",
+        "signedOut": "Вихід виконано",
+        "paused": "На паузі",
+        "connecting": "Підключення",
+        "reconnect": "Підключити знову",
+        "disconnect": "Відключити",
+        "openInVault": "Відкрити у Vault",
+        "options": "Параметри: {name}"
+    },
+    "coworkers": {
+        "title": "Колеги"
+    },
+    "wake": {
+        "title": "Прокидається від",
+        "label": "{name} прокидається: {event}",
+        "mailOff": "Отримання листів вимкнено",
+        "unreached": "Поштову адресу вимкнено",
+        "events": {
+            "message": "Нове повідомлення",
+            "invitationReceived": "Отримано запрошення",
+            "invitationAccepted": "Запрошення прийнято",
+            "mail": "Новий лист",
+            "meetingInvite": "Запрошення на зустріч",
+            "dm": "Особисте повідомлення",
+            "mention": "Згадка",
+            "thread": "Відповідь у його гілці",
+            "reply": "Відповідь йому",
+            "command": "Команда"
+        }
+    },
+    "rules": {
+        "title": "Правила",
+        "askBeforePosting": "Питати перед публікацією",
+        "receivesMail": "Отримувати листи",
+        "whoAnswers": "Хто відповідає",
+        "chats": "Чати, доступні для читання",
+        "callsAtOnce": "Дзвінків одночасно",
+        "callsAtOnceValue": "{calls} на {machine, select, small {малій} medium {середній} large {великій} other {{machine}}} машині",
+        "channels": "Канали",
+        "groups": "Групи",
+        "everyPlace": "Усі",
+        "whoCanWrite": "Хто може писати",
+        "mail": {
+            "open": "Відкритий",
+            "strict": "Суворий"
+        },
+        "whoAnswersValue": "{senders, plural, =0 {{others, select, everyone {Усі колеги номера} nobody {Ніхто} other {{name}}}} one {# відправник, потім {others, select, everyone {усі колеги номера} nobody {ніхто} other {{name}}}} few {# відправники, потім {others, select, everyone {усі колеги номера} nobody {ніхто} other {{name}}}} many {# відправників, потім {others, select, everyone {усі колеги номера} nobody {ніхто} other {{name}}}} other {# відправника, потім {others, select, everyone {усі колеги номера} nobody {ніхто} other {{name}}}}}",
+        "chatsValue": "{count, plural, =0 {Усі} one {Обмежено для # колеги} few {Обмежено для # колег} many {Обмежено для # колег} other {Обмежено для # колеги}}",
+        "noPlace": "Немає"
+    },
+    "triggers": {
+        "addons": "Доповнення",
+        "webhooks": "Вебхуки",
+        "new": "Створити",
+        "newWebhook": "Webhook",
+        "newAddon": "Подія доповнення",
+        "instructions": "Інструкції",
+        "none": "Вимкнено",
+        "settings": "Налаштування: {name}"
+    },
+    "machineOff": "Машина не відповідає",
+    "steps": {
+        "domain": "Поштовий домен"
+    }
+}

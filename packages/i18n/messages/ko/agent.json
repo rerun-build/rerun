@@ -189,6 +189,7 @@
         "alternativeLoadFailed": "{name} 항목을 불러올 수 없어요.",
         "signInHint": "동료가 도구를 쓸 수 있게 {host}에 로그인하세요.",
         "searchPlaceholder": "앱 검색…",
+        "addons": "애드온",
         "installed": "설치됨",
         "library": "라이브러리",
         "libraryHint": "새 앱을 연결하세요.",
@@ -456,11 +457,6 @@
                 "blurb": "음악, 효과음, 목소리",
                 "help": "동료가 OpenAI Sound로 효과음, 배경음, 연주곡, 목소리를 만들 수 있어요. 파일에 저장되고 채팅에서 재생돼요. ChatGPT 유료 요금제에서만 가능하고, 생성할 때마다 요금제 사용량이 차감되며, 노래나 보컬은 만들 수 없어요."
             },
-            "meetings": {
-                "label": "통화 참여",
-                "blurb": "Google Meet",
-                "help": "동료가 링크나 초대로 자기 이름의 참가자로 Google Meet 통화에 참여할 수 있어요. 누군가 말을 걸면 통화 채팅으로 답하고, 이후 요약과 합의한 액션을 작성해요. 통화에는 Medium 이상의 머신이 필요해요."
-            },
             "paidData": {
                 "label": "리드, 데이터, 미디어",
                 "blurb": "{brand} 크레딧으로 결제",
@@ -530,13 +526,11 @@
         }
     },
     "agentPanelTriggers": {
-        "new": "새로 만들기",
         "emptyTitle": "아직 트리거가 없어요",
         "emptyDescription": "트리거는 동료에게 공개 URL을 줘요. 다른 서비스가 호출할 때마다 받은 페이로드로 동료가 실행돼요.",
         "summary": "{methods} · {count, plural, other {호출 #회}}",
         "paused": "일시 중지됨",
-        "neverCalled": "아직 호출된 적 없음",
-        "count": "{count, plural, other {트리거 #개}}"
+        "neverCalled": "아직 호출된 적 없음"
     },
     "triggerEditor": {
         "saveFailed": "저장하지 못했어요",

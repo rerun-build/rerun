@@ -346,15 +346,65 @@
     },
     "addOns": {
         "title": "Дополнения",
-        "connected": "{count, plural, one {# подключён} few {# подключено} many {# подключено} other {# подключено}}",
-        "signedOut": "{count, plural, one {# отключён} few {# отключено} many {# отключено} other {# отключено}}",
+        "name": {
+            "linkedin": "LinkedIn Pro",
+            "whatsapp": "WhatsApp Pro",
+            "email": "Почта",
+            "meetings": "Встречи",
+            "slack": "Slack",
+            "telegram": "Telegram",
+            "x": "X"
+        },
         "hint": {
             "linkedin": "Поиск клиентов в LinkedIn",
             "whatsapp": "Ответы в WhatsApp",
-            "slack": "Работа в вашем Slack",
+            "email": "Адрес у каждого коллеги",
+            "meetings": "Коллеги на ваших звонках",
+            "slack": "Коллеги в вашем Slack",
             "telegram": "Бот Telegram у каждого коллеги",
-            "x": "Посты в X, оплата за пост"
-        }
+            "x": "Опубликовать в X"
+        },
+        "accounts": "{count, plural, =0 {Нет} one {# аккаунт} few {# аккаунта} many {# аккаунтов} other {# аккаунта}}",
+        "signedOut": "{count, plural, one {# отключён} few {# отключено} many {# отключено} other {# отключено}}",
+        "coworkers": "{count, plural, =0 {Нет коллег} one {# коллега} few {# коллеги} many {# коллег} other {# коллеги}}",
+        "connection": "Подключение",
+        "usedBy": "Используют",
+        "domain": "Домен",
+        "wakes": "Просыпается на",
+        "wakesOn": "Просыпается на: {event}",
+        "events": {
+            "message": "Новое сообщение",
+            "invitationReceived": "Получено приглашение",
+            "invitationAccepted": "Приглашение принято",
+            "mail": "Новое письмо",
+            "meetingInvite": "Приглашение на встречу",
+            "dm": "Личное сообщение",
+            "mention": "Упоминание",
+            "thread": "Ответ в его ветке",
+            "reply": "Ответ ему",
+            "command": "Команда"
+        },
+        "cost": {
+            "title": "Стоимость",
+            "free": "Бесплатно",
+            "included": "Включено",
+            "monthly": "Ежемесячно",
+            "credits": "Кредиты за использование",
+            "credit": "{credits, plural, one {# кредит} few {# кредита} many {# кредитов} other {# кредита}}",
+            "rates": {
+                "post": "Публикация",
+                "postWithLink": "Публикация со ссылкой",
+                "dm": "Отправка DM",
+                "dmRead": "Чтение DM",
+                "postRead": "Чтение поста",
+                "userRead": "Чтение профиля"
+            }
+        },
+        "mailOff": "Это рабочее пространство не получает писем.",
+        "unreached": "Адрес почты выключен",
+        "machineOff": "Машина не отвечает",
+        "moreOnWeb": "Другие настройки: {host}",
+        "saveFailed": "Не удалось сохранить"
     },
     "email": {
         "title": "Эл. почта",

@@ -23,10 +23,10 @@
             "accepted_invitation": "Bir davet kabul edildiğinde",
             "invitation_received": "Bir davet alındığında"
         },
-        "slackOwnApp": "Slack'te coworker, kendi adıyla ayrı bir uygulamadır. Onu Slack Pro'dan ekleyin.",
-        "slackOpen": "Slack Pro'yu aç",
-        "telegramOwnApp": "Telegram'da coworker, kendi adıyla ayrı bir bot olur. Telegram Pro'dan ona bir bot verin.",
-        "telegramOpen": "Telegram Pro'yu açın"
+        "slackOwnApp": "Slack'te coworker, kendi adıyla ayrı bir uygulamadır.",
+        "slackOpen": "Slack'i kurun",
+        "telegramOwnApp": "Telegram'da coworker, kendi adıyla ayrı bir bot olur.",
+        "telegramOpen": "Telegram'ı kurun"
     },
     "authMethod": {
         "label": {

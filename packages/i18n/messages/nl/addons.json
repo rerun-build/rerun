@@ -1,0 +1,117 @@
+{
+    "title": "Add-ons",
+    "empty": "Geen add-ons beschikbaar",
+    "name": {
+        "linkedin": "LinkedIn Pro",
+        "whatsapp": "WhatsApp Pro",
+        "email": "E-mail",
+        "meetings": "Vergaderingen",
+        "slack": "Slack",
+        "telegram": "Telegram",
+        "x": "X"
+    },
+    "pitch": {
+        "linkedin": "Prospecteren via LinkedIn",
+        "whatsapp": "Antwoorden op WhatsApp",
+        "email": "Een adres voor elke coworker",
+        "meetings": "Coworkers doen mee aan je calls",
+        "slack": "Coworkers komen in je Slack",
+        "telegram": "Een Telegram-bot voor elke coworker",
+        "x": "Posten op X"
+    },
+    "summary": {
+        "both": "{what} · {who}",
+        "accounts": "{count, plural, one {# account} other {# accounts}}",
+        "numbers": "{count, plural, one {# nummer} other {# nummers}}",
+        "coworkers": "{count, plural, =0 {geen coworker} one {# coworker} other {# coworkers}}",
+        "everyCoworker": "alle coworkers",
+        "signedOut": "{count, plural, one {# uitgelogd} other {# uitgelogd}}"
+    },
+    "cost": {
+        "title": "Kosten",
+        "free": "Gratis",
+        "included": "Inbegrepen",
+        "credits": "Credits per gebruik",
+        "monthly": {
+            "account": "{price}/mnd per account",
+            "number": "{price}/mnd per nummer"
+        },
+        "credit": "{credits, plural, one {# credit} other {# credits}}",
+        "rates": {
+            "post": "Posten",
+            "postWithLink": "Posten met link",
+            "dm": "DM sturen",
+            "dmRead": "DM lezen",
+            "postRead": "Post lezen",
+            "userRead": "Profiel lezen"
+        }
+    },
+    "connect": "Koppelen",
+    "connection": {
+        "title": "Verbinding",
+        "add": "Toevoegen",
+        "connected": "Gekoppeld",
+        "signedOut": "Uitgelogd",
+        "paused": "Gepauzeerd",
+        "connecting": "Koppelen…",
+        "reconnect": "Opnieuw koppelen",
+        "disconnect": "Ontkoppelen",
+        "openInVault": "Openen in de Vault",
+        "options": "Opties van {name}"
+    },
+    "coworkers": {
+        "title": "Coworkers"
+    },
+    "wake": {
+        "title": "Wordt wakker bij",
+        "label": "{event} maakt {name} wakker",
+        "mailOff": "E-mails ontvangen staat uit",
+        "unreached": "Zijn e-mailadres staat uit",
+        "events": {
+            "message": "Nieuw bericht",
+            "invitationReceived": "Uitnodiging ontvangen",
+            "invitationAccepted": "Uitnodiging geaccepteerd",
+            "mail": "Nieuwe e-mail",
+            "meetingInvite": "Vergaderuitnodiging",
+            "dm": "Direct bericht",
+            "mention": "Vermelding",
+            "thread": "Antwoord in zijn thread",
+            "reply": "Antwoord aan hem",
+            "command": "Commando"
+        }
+    },
+    "rules": {
+        "title": "Regels",
+        "askBeforePosting": "Vraag voor het posten",
+        "receivesMail": "E-mails ontvangen",
+        "whoAnswers": "Wie antwoordt",
+        "chats": "Leesbare chats",
+        "callsAtOnce": "Gelijktijdige calls",
+        "callsAtOnceValue": "{calls} op een {machine, select, small {kleine} medium {middelgrote} large {grote} other {{machine}}} machine",
+        "channels": "Kanalen",
+        "groups": "Groepen",
+        "everyPlace": "Alle",
+        "whoCanWrite": "Wie kan schrijven",
+        "mail": {
+            "open": "Open",
+            "strict": "Streng"
+        },
+        "whoAnswersValue": "{senders, plural, =0 {{others, select, everyone {Alle coworkers ervan} nobody {Niemand} other {{name}}}} one {# afzender, daarna {others, select, everyone {alle coworkers ervan} nobody {niemand} other {{name}}}} other {# afzenders, daarna {others, select, everyone {alle coworkers ervan} nobody {niemand} other {{name}}}}}",
+        "chatsValue": "{count, plural, =0 {Alle} one {Beperkt voor # coworker} other {Beperkt voor # coworkers}}",
+        "noPlace": "Geen"
+    },
+    "triggers": {
+        "addons": "Add-ons",
+        "webhooks": "Webhooks",
+        "new": "Nieuw",
+        "newWebhook": "Webhook",
+        "newAddon": "Add-on-gebeurtenis",
+        "instructions": "Instructies",
+        "none": "Uit",
+        "settings": "Instellingen van {name}"
+    },
+    "machineOff": "De machine reageert niet",
+    "steps": {
+        "domain": "E-maildomein"
+    }
+}

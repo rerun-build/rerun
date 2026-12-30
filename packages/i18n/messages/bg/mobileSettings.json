@@ -346,15 +346,65 @@
     },
     "addOns": {
         "title": "Добавки",
-        "connected": "{count, plural, one {# свързан} other {# свързани}}",
-        "signedOut": "{count, plural, one {# излязъл} other {# излезли}}",
+        "name": {
+            "linkedin": "LinkedIn Pro",
+            "whatsapp": "WhatsApp Pro",
+            "email": "Имейл",
+            "meetings": "Срещи",
+            "slack": "Slack",
+            "telegram": "Telegram",
+            "x": "X"
+        },
         "hint": {
             "linkedin": "Търсене на клиенти в LinkedIn",
             "whatsapp": "Отговори в WhatsApp",
-            "slack": "Включване в Slack",
+            "email": "Адрес за всеки колега",
+            "meetings": "Колегите в разговорите ти",
+            "slack": "Колегите в твоя Slack",
             "telegram": "Бот в Telegram за всеки колега",
-            "x": "Публикации в X, платени поотделно"
-        }
+            "x": "Публикуване в X"
+        },
+        "accounts": "{count, plural, =0 {Няма} one {# акаунт} other {# акаунта}}",
+        "signedOut": "{count, plural, one {# излязъл} other {# излезли}}",
+        "coworkers": "{count, plural, =0 {Без колега} one {# колега} other {# колеги}}",
+        "connection": "Връзка",
+        "usedBy": "Използва се от",
+        "domain": "Домейн",
+        "wakes": "Събужда се при",
+        "wakesOn": "Събужда се при: {event}",
+        "events": {
+            "message": "Ново съобщение",
+            "invitationReceived": "Получена покана",
+            "invitationAccepted": "Приета покана",
+            "mail": "Нов имейл",
+            "meetingInvite": "Покана за среща",
+            "dm": "Лично съобщение",
+            "mention": "Споменаване",
+            "thread": "Отговор в неговата нишка",
+            "reply": "Отговор до него",
+            "command": "Команда"
+        },
+        "cost": {
+            "title": "Цена",
+            "free": "Безплатно",
+            "included": "Включено",
+            "monthly": "Месечно",
+            "credits": "Кредити на използване",
+            "credit": "{credits, plural, one {# кредит} other {# кредита}}",
+            "rates": {
+                "post": "Публикация",
+                "postWithLink": "Публикация с връзка",
+                "dm": "Изпращане на DM",
+                "dmRead": "Четене на DM",
+                "postRead": "Четене на публикация",
+                "userRead": "Четене на профил"
+            }
+        },
+        "mailOff": "Това пространство не получава имейли.",
+        "unreached": "Имейл адресът е изключен",
+        "machineOff": "Машината не отговаря",
+        "moreOnWeb": "Още настройки на {host}",
+        "saveFailed": "Неуспешно запазване"
     },
     "email": {
         "title": "Имейл",

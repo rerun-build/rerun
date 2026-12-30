@@ -346,15 +346,65 @@
     },
     "addOns": {
         "title": "Доповнення",
-        "connected": "{count, plural, one {# підключено} few {# підключено} many {# підключено} other {# підключено}}",
-        "signedOut": "{count, plural, one {# відключено} few {# відключено} many {# відключено} other {# відключено}}",
+        "name": {
+            "linkedin": "LinkedIn Pro",
+            "whatsapp": "WhatsApp Pro",
+            "email": "Ел. пошта",
+            "meetings": "Зустрічі",
+            "slack": "Slack",
+            "telegram": "Telegram",
+            "x": "X"
+        },
         "hint": {
             "linkedin": "Пошук клієнтів у LinkedIn",
             "whatsapp": "Відповіді у WhatsApp",
-            "slack": "Робота у вашому Slack",
+            "email": "Адреса у кожного колеги",
+            "meetings": "Колеги на ваших дзвінках",
+            "slack": "Колеги у вашому Slack",
             "telegram": "Бот Telegram у кожного колеги",
-            "x": "Пости в X, оплата за пост"
-        }
+            "x": "Опублікувати в X"
+        },
+        "accounts": "{count, plural, =0 {Немає} one {# акаунт} few {# акаунти} many {# акаунтів} other {# акаунта}}",
+        "signedOut": "{count, plural, one {# відключено} few {# відключено} many {# відключено} other {# відключено}}",
+        "coworkers": "{count, plural, =0 {Немає колег} one {# колега} few {# колеги} many {# колег} other {# колеги}}",
+        "connection": "Підключення",
+        "usedBy": "Використовують",
+        "domain": "Домен",
+        "wakes": "Прокидається від",
+        "wakesOn": "Прокидається від: {event}",
+        "events": {
+            "message": "Нове повідомлення",
+            "invitationReceived": "Отримано запрошення",
+            "invitationAccepted": "Запрошення прийнято",
+            "mail": "Новий лист",
+            "meetingInvite": "Запрошення на зустріч",
+            "dm": "Особисте повідомлення",
+            "mention": "Згадка",
+            "thread": "Відповідь у його гілці",
+            "reply": "Відповідь йому",
+            "command": "Команда"
+        },
+        "cost": {
+            "title": "Вартість",
+            "free": "Безкоштовно",
+            "included": "Включено",
+            "monthly": "Щомісяця",
+            "credits": "Кредити за використання",
+            "credit": "{credits, plural, one {# кредит} few {# кредити} many {# кредитів} other {# кредиту}}",
+            "rates": {
+                "post": "Публікація",
+                "postWithLink": "Публікація з посиланням",
+                "dm": "Надсилання DM",
+                "dmRead": "Читання DM",
+                "postRead": "Читання поста",
+                "userRead": "Читання профілю"
+            }
+        },
+        "mailOff": "Цей робочий простір не отримує листів.",
+        "unreached": "Поштову адресу вимкнено",
+        "machineOff": "Машина не відповідає",
+        "moreOnWeb": "Більше налаштувань: {host}",
+        "saveFailed": "Не вдалося зберегти"
     },
     "email": {
         "title": "Ел. пошта",

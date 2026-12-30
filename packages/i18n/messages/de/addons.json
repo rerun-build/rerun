@@ -1,0 +1,117 @@
+{
+    "title": "Add-ons",
+    "empty": "Keine Add-ons verfügbar",
+    "name": {
+        "linkedin": "LinkedIn Pro",
+        "whatsapp": "WhatsApp Pro",
+        "email": "E-Mail",
+        "meetings": "Meetings",
+        "slack": "Slack",
+        "telegram": "Telegram",
+        "x": "X"
+    },
+    "pitch": {
+        "linkedin": "Auf LinkedIn akquirieren",
+        "whatsapp": "Auf WhatsApp antworten",
+        "email": "Eine Adresse pro Coworker",
+        "meetings": "Coworker in deinen Calls",
+        "slack": "Coworker in deinem Slack",
+        "telegram": "Ein Telegram-Bot pro Coworker",
+        "x": "Auf X posten"
+    },
+    "summary": {
+        "both": "{what} · {who}",
+        "accounts": "{count, plural, one {# Konto} other {# Konten}}",
+        "numbers": "{count, plural, one {# Nummer} other {# Nummern}}",
+        "coworkers": "{count, plural, =0 {kein Coworker} one {# Coworker} other {# Coworker}}",
+        "everyCoworker": "alle Coworker",
+        "signedOut": "{count, plural, one {# abgemeldet} other {# abgemeldet}}"
+    },
+    "cost": {
+        "title": "Kosten",
+        "free": "Kostenlos",
+        "included": "Inklusive",
+        "credits": "Credits pro Nutzung",
+        "monthly": {
+            "account": "{price}/Monat pro Konto",
+            "number": "{price}/Monat pro Nummer"
+        },
+        "credit": "{credits, plural, one {# Credit} other {# Credits}}",
+        "rates": {
+            "post": "Posten",
+            "postWithLink": "Posten mit Link",
+            "dm": "DM senden",
+            "dmRead": "DM lesen",
+            "postRead": "Post lesen",
+            "userRead": "Profil lesen"
+        }
+    },
+    "connect": "Verbinden",
+    "connection": {
+        "title": "Verbindung",
+        "add": "Hinzufügen",
+        "connected": "Verbunden",
+        "signedOut": "Abgemeldet",
+        "paused": "Pausiert",
+        "connecting": "Verbindet",
+        "reconnect": "Neu verbinden",
+        "disconnect": "Trennen",
+        "openInVault": "Im Vault öffnen",
+        "options": "Optionen von {name}"
+    },
+    "coworkers": {
+        "title": "Coworker"
+    },
+    "wake": {
+        "title": "Wacht auf bei",
+        "label": "{event} weckt {name}",
+        "mailOff": "E-Mail-Empfang ist aus",
+        "unreached": "Die E-Mail-Adresse ist aus",
+        "events": {
+            "message": "Neue Nachricht",
+            "invitationReceived": "Einladung erhalten",
+            "invitationAccepted": "Einladung angenommen",
+            "mail": "Neue E-Mail",
+            "meetingInvite": "Meeting-Einladung",
+            "dm": "Direktnachricht",
+            "mention": "Erwähnung",
+            "thread": "Antwort im eigenen Thread",
+            "reply": "Antwort darauf",
+            "command": "Befehl"
+        }
+    },
+    "rules": {
+        "title": "Regeln",
+        "askBeforePosting": "Vor dem Posten fragen",
+        "receivesMail": "E-Mails empfangen",
+        "whoAnswers": "Wer antwortet",
+        "chats": "Lesbare Chats",
+        "callsAtOnce": "Gleichzeitige Calls",
+        "callsAtOnceValue": "{calls} auf einer {machine, select, small {kleinen} medium {mittleren} large {großen} other {{machine}}} Maschine",
+        "channels": "Channels",
+        "groups": "Gruppen",
+        "everyPlace": "Alle",
+        "whoCanWrite": "Wer schreiben darf",
+        "mail": {
+            "open": "Offen",
+            "strict": "Streng"
+        },
+        "whoAnswersValue": "{senders, plural, =0 {{others, select, everyone {Alle ihre Coworker} nobody {Niemand} other {{name}}}} one {# Absender, dann {others, select, everyone {alle ihre Coworker} nobody {niemand} other {{name}}}} other {# Absender, dann {others, select, everyone {alle ihre Coworker} nobody {niemand} other {{name}}}}}",
+        "chatsValue": "{count, plural, =0 {Alle} one {Für # Coworker begrenzt} other {Für # Coworker begrenzt}}",
+        "noPlace": "Keine"
+    },
+    "triggers": {
+        "addons": "Add-ons",
+        "webhooks": "Webhooks",
+        "new": "Neu",
+        "newWebhook": "Webhook",
+        "newAddon": "Add-on-Ereignis",
+        "instructions": "Anweisungen",
+        "none": "Aus",
+        "settings": "Einstellungen für {name}"
+    },
+    "machineOff": "Die Maschine antwortet nicht",
+    "steps": {
+        "domain": "E-Mail-Domain"
+    }
+}

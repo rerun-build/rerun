@@ -1,0 +1,117 @@
+{
+    "title": "Дополнения",
+    "empty": "Нет доступных дополнений",
+    "name": {
+        "linkedin": "LinkedIn Pro",
+        "whatsapp": "WhatsApp Pro",
+        "email": "Почта",
+        "meetings": "Встречи",
+        "slack": "Slack",
+        "telegram": "Telegram",
+        "x": "X"
+    },
+    "pitch": {
+        "linkedin": "Поиск клиентов в LinkedIn",
+        "whatsapp": "Ответы в WhatsApp",
+        "email": "Адрес у каждого коллеги",
+        "meetings": "Коллеги на ваших звонках",
+        "slack": "Коллеги в вашем Slack",
+        "telegram": "Бот Telegram у каждого коллеги",
+        "x": "Опубликовать в X"
+    },
+    "summary": {
+        "both": "{what} · {who}",
+        "accounts": "{count, plural, one {# аккаунт} few {# аккаунта} many {# аккаунтов} other {# аккаунта}}",
+        "numbers": "{count, plural, one {# номер} few {# номера} many {# номеров} other {# номера}}",
+        "coworkers": "{count, plural, =0 {нет коллег} one {# коллега} few {# коллеги} many {# коллег} other {# коллеги}}",
+        "everyCoworker": "все коллеги",
+        "signedOut": "{count, plural, one {# вышел} few {# вышли} many {# вышли} other {# вышли}}"
+    },
+    "cost": {
+        "title": "Стоимость",
+        "free": "Бесплатно",
+        "included": "Включено",
+        "credits": "Кредиты за использование",
+        "monthly": {
+            "account": "{price}/мес. за аккаунт",
+            "number": "{price}/мес. за номер"
+        },
+        "credit": "{credits, plural, one {# кредит} few {# кредита} many {# кредитов} other {# кредита}}",
+        "rates": {
+            "post": "Публикация",
+            "postWithLink": "Публикация со ссылкой",
+            "dm": "Отправка DM",
+            "dmRead": "Чтение DM",
+            "postRead": "Чтение поста",
+            "userRead": "Чтение профиля"
+        }
+    },
+    "connect": "Подключить",
+    "connection": {
+        "title": "Подключение",
+        "add": "Добавить",
+        "connected": "Подключено",
+        "signedOut": "Выход выполнен",
+        "paused": "На паузе",
+        "connecting": "Подключение",
+        "reconnect": "Подключить заново",
+        "disconnect": "Отключить",
+        "openInVault": "Открыть в Vault",
+        "options": "Параметры: {name}"
+    },
+    "coworkers": {
+        "title": "Коллеги"
+    },
+    "wake": {
+        "title": "Просыпается на",
+        "label": "{name} просыпается: {event}",
+        "mailOff": "Получение писем выключено",
+        "unreached": "Адрес почты выключен",
+        "events": {
+            "message": "Новое сообщение",
+            "invitationReceived": "Получено приглашение",
+            "invitationAccepted": "Приглашение принято",
+            "mail": "Новое письмо",
+            "meetingInvite": "Приглашение на встречу",
+            "dm": "Личное сообщение",
+            "mention": "Упоминание",
+            "thread": "Ответ в его ветке",
+            "reply": "Ответ ему",
+            "command": "Команда"
+        }
+    },
+    "rules": {
+        "title": "Правила",
+        "askBeforePosting": "Спрашивать перед публикацией",
+        "receivesMail": "Получать письма",
+        "whoAnswers": "Кто отвечает",
+        "chats": "Чаты, доступные для чтения",
+        "callsAtOnce": "Звонков одновременно",
+        "callsAtOnceValue": "{calls} на {machine, select, small {малой} medium {средней} large {большой} other {{machine}}} машине",
+        "channels": "Каналы",
+        "groups": "Группы",
+        "everyPlace": "Все",
+        "whoCanWrite": "Кто может писать",
+        "mail": {
+            "open": "Открытый",
+            "strict": "Строгий"
+        },
+        "whoAnswersValue": "{senders, plural, =0 {{others, select, everyone {Все коллеги номера} nobody {Никто} other {{name}}}} one {# отправитель, затем {others, select, everyone {все коллеги номера} nobody {никто} other {{name}}}} few {# отправителя, затем {others, select, everyone {все коллеги номера} nobody {никто} other {{name}}}} many {# отправителей, затем {others, select, everyone {все коллеги номера} nobody {никто} other {{name}}}} other {# отправителя, затем {others, select, everyone {все коллеги номера} nobody {никто} other {{name}}}}}",
+        "chatsValue": "{count, plural, =0 {Все} one {Ограничено для # коллеги} few {Ограничено для # коллег} many {Ограничено для # коллег} other {Ограничено для # коллеги}}",
+        "noPlace": "Нет"
+    },
+    "triggers": {
+        "addons": "Дополнения",
+        "webhooks": "Вебхуки",
+        "new": "Создать",
+        "newWebhook": "Вебхук",
+        "newAddon": "Событие дополнения",
+        "instructions": "Инструкции",
+        "none": "Выкл.",
+        "settings": "Настройки: {name}"
+    },
+    "machineOff": "Машина не отвечает",
+    "steps": {
+        "domain": "Почтовый домен"
+    }
+}

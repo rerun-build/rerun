@@ -1,0 +1,117 @@
+{
+    "title": "アドオン",
+    "empty": "利用できるアドオンはありません",
+    "name": {
+        "linkedin": "LinkedIn Pro",
+        "whatsapp": "WhatsApp Pro",
+        "email": "メール",
+        "meetings": "ミーティング",
+        "slack": "Slack",
+        "telegram": "Telegram",
+        "x": "X"
+    },
+    "pitch": {
+        "linkedin": "LinkedInで見込み客探し",
+        "whatsapp": "WhatsAppで返信",
+        "email": "コワーカーごとのアドレス",
+        "meetings": "コワーカーが通話に参加",
+        "slack": "コワーカーがSlackに参加",
+        "telegram": "コワーカーごとのTelegramボット",
+        "x": "Xに投稿"
+    },
+    "summary": {
+        "both": "{what} · {who}",
+        "accounts": "{count, plural, other {#アカウント}}",
+        "numbers": "{count, plural, other {#件の番号}}",
+        "coworkers": "{count, plural, =0 {コワーカーなし} other {#人のコワーカー}}",
+        "everyCoworker": "すべてのコワーカー",
+        "signedOut": "{count, plural, other {#件がサインアウト済み}}"
+    },
+    "cost": {
+        "title": "費用",
+        "free": "無料",
+        "included": "プランに含まれる",
+        "credits": "利用ごとにクレジット",
+        "monthly": {
+            "account": "{price}/月（1アカウント）",
+            "number": "{price}/月（1番号）"
+        },
+        "credit": "{credits, plural, other {#クレジット}}",
+        "rates": {
+            "post": "投稿",
+            "postWithLink": "リンク付き投稿",
+            "dm": "DMを送信",
+            "dmRead": "DMを読む",
+            "postRead": "投稿を読む",
+            "userRead": "プロフィールを読む"
+        }
+    },
+    "connect": "接続",
+    "connection": {
+        "title": "接続",
+        "add": "追加",
+        "connected": "接続済み",
+        "signedOut": "サインアウト済み",
+        "paused": "一時停止中",
+        "connecting": "接続中",
+        "reconnect": "再接続",
+        "disconnect": "接続解除",
+        "openInVault": "Vaultで開く",
+        "options": "{name}のオプション"
+    },
+    "coworkers": {
+        "title": "コワーカー"
+    },
+    "wake": {
+        "title": "起動条件",
+        "label": "{event}で{name}を起動",
+        "mailOff": "メール受信はオフ",
+        "unreached": "メールアドレスがオフ",
+        "events": {
+            "message": "新着メッセージ",
+            "invitationReceived": "招待の受信",
+            "invitationAccepted": "招待の承認",
+            "mail": "新着メール",
+            "meetingInvite": "ミーティングの招待",
+            "dm": "ダイレクトメッセージ",
+            "mention": "メンション",
+            "thread": "そのスレッドへの返信",
+            "reply": "本人への返信",
+            "command": "コマンド"
+        }
+    },
+    "rules": {
+        "title": "ルール",
+        "askBeforePosting": "投稿前に確認",
+        "receivesMail": "メール受信",
+        "whoAnswers": "返信する人",
+        "chats": "読めるチャット",
+        "callsAtOnce": "同時通話数",
+        "callsAtOnceValue": "{machine, select, small {小型} medium {中型} large {大型} other {{machine}}}マシンで{calls}",
+        "channels": "チャンネル",
+        "groups": "グループ",
+        "everyPlace": "すべて",
+        "whoCanWrite": "メッセージを送れる人",
+        "mail": {
+            "open": "オープン",
+            "strict": "厳格"
+        },
+        "whoAnswersValue": "{senders, plural, =0 {{others, select, everyone {すべてのコワーカー} nobody {なし} other {{name}}}} other {送信者#人、その他：{others, select, everyone {すべてのコワーカー} nobody {なし} other {{name}}}}}",
+        "chatsValue": "{count, plural, =0 {すべて} other {#人のコワーカーは制限あり}}",
+        "noPlace": "なし"
+    },
+    "triggers": {
+        "addons": "アドオン",
+        "webhooks": "Webhook",
+        "new": "新規",
+        "newWebhook": "Webhook",
+        "newAddon": "アドオンのイベント",
+        "instructions": "指示",
+        "none": "オフ",
+        "settings": "{name}の設定"
+    },
+    "machineOff": "マシンが応答していません",
+    "steps": {
+        "domain": "メールドメイン"
+    }
+}

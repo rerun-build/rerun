@@ -1,18 +1,4 @@
 {
-    "menu": {
-        "title": "Eklentiler",
-        "heading": "Coworker'larınız bu uygulamaları kullanabilir",
-        "connected": "{count, plural, one {# bağlı} other {# bağlı}}",
-        "signedOut": "{count, plural, one {# oturum kapandı} other {# oturum kapandı}}",
-        "add": "Ekle",
-        "hint": {
-            "linkedin": "LinkedIn'de müşteri bulun",
-            "whatsapp": "WhatsApp'ta yanıtlayın",
-            "slack": "Slack'inize katılın",
-            "telegram": "Telegram'dan konuşun",
-            "x": "X'te paylaş, gönderi başına"
-        }
-    },
     "linkedToRerun": "{provider}, {brand}'a bağlı",
     "slotPrice": {
         "monthly": "{price}/ay",
@@ -58,12 +44,6 @@
         },
         "lifetimeSlot": {
             "detail": "Ömür boyu planınızdan ayrı olarak aylık faturalandırılır"
-        },
-        "perCoworker": {
-            "subscriberTrial": "Sonra coworker başına {price}, planınızla faturalandırılır",
-            "workspaceTrial": "Sonra coworker başına {price}, Pro planınıza ({planPrice}) ek olarak",
-            "lifetimeTrial": "Sonra coworker başına {price}, aylık faturalandırılır",
-            "buySlot": "Coworker başına {price}"
         }
     },
     "connectHint": {
@@ -137,9 +117,7 @@
         "freeSlotHint": {
             "subscriberTrial": "Bir hesap bağlayın, {days} gün ücretsiz",
             "workspaceTrial": "Bir hesap bağlayın, denemeniz boyunca $0",
-            "default": "Doldurmak için bir {provider} hesabı bağlayın",
-            "slack": "Doldurmak için Slack'e bir coworker ekleyin",
-            "telegram": "Doldurmak için Telegram'a bir coworker ekleyin"
+            "default": "Doldurmak için bir {provider} hesabı bağlayın"
         },
         "addAnother": "Başka bir hesap ekle",
         "addAnotherCoworker": "Başka bir coworker ekle",
@@ -179,7 +157,9 @@
         "giveBack": "İade et",
         "giveBackTitle": "Bu {provider} yeri iade edilsin mi?",
         "giveBackDescription": "Bir sonraki yenilemenizden itibaren faturalandırılmaz ve o zamana kadar kullanılabilir kalır.",
-        "openBot": "Telegram'da aç: @{username}"
+        "openBot": "Telegram'da aç: @{username}",
+        "disconnectDescriptionSlack": "Slack'inizden hemen ayrılır.",
+        "disconnectDescriptionTelegram": "Botu hemen yanıt vermeyi bırakır."
     },
     "success": {
         "connectedIcon": "{provider} bağlandı",
@@ -265,13 +245,7 @@
         "slots": "{organization} tarafından verildi",
         "given": "{organization} tarafından verildi",
         "full": "Tüm hesaplar kullanımda",
-        "fullCoworkers": "Tüm Slack yerleri kullanımda",
         "askMore": "{organization} kuruluşundan hesap eklemesini isteyin",
-        "askMoreCoworker": "{organization} kuruluşundan bir Slack yeri daha isteyin",
-        "disconnectDescription": "Coworker'ları {provider} araçlarını hemen kaybeder. Yeri başka bir hesap için boş kalır.",
-        "disconnectDescriptionCoworker": "Slack'inizden hemen ayrılır. Yeri başka bir coworker için boş kalır.",
-        "fullTelegram": "Tüm Telegram yerleri kullanımda",
-        "askMoreTelegram": "{organization} kuruluşundan bir Telegram yeri daha isteyin",
-        "disconnectDescriptionTelegram": "Botu hemen yanıt vermeyi bırakır. Yeri başka bir coworker için boş kalır."
+        "disconnectDescription": "Coworker'ları {provider} araçlarını hemen kaybeder. Yeri başka bir hesap için boş kalır."
     }
 }

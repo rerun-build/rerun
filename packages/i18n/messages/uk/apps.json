@@ -1,18 +1,4 @@
 {
-    "menu": {
-        "title": "Доповнення",
-        "heading": "Ці застосунки доступні колегам",
-        "connected": "{count, plural, one {# підключено} few {# підключено} many {# підключено} other {# підключено}}",
-        "signedOut": "{count, plural, one {# відключено} few {# відключено} many {# відключено} other {# відключено}}",
-        "add": "Додати",
-        "hint": {
-            "linkedin": "Пошук клієнтів у LinkedIn",
-            "whatsapp": "Відповіді у WhatsApp",
-            "slack": "Робота у вашому Slack",
-            "telegram": "Спілкування в Telegram",
-            "x": "Пости в X, оплата за пост"
-        }
-    },
     "linkedToRerun": "{provider} повʼязано з {brand}",
     "slotPrice": {
         "monthly": "{price}/міс",
@@ -58,12 +44,6 @@
         },
         "lifetimeSlot": {
             "detail": "Оплата щомісяця, окремо від довічного плану"
-        },
-        "perCoworker": {
-            "subscriberTrial": "Потім {price} за колегу, оплата разом із вашим планом",
-            "workspaceTrial": "Потім {price} за колегу, на додачу до плану Pro ({planPrice})",
-            "lifetimeTrial": "Потім {price} за колегу, щомісячна оплата",
-            "buySlot": "{price} за колегу"
         }
     },
     "connectHint": {
@@ -137,9 +117,7 @@
         "freeSlotHint": {
             "subscriberTrial": "Підключіть акаунт, безкоштовно {days, plural, one {# день} few {# дні} many {# днів} other {# дня}}",
             "workspaceTrial": "Підключіть акаунт, $0 під час пробного періоду",
-            "default": "Підключіть акаунт {provider}, щоб заповнити його",
-            "slack": "Додайте колегу до Slack, щоб зайняти слот",
-            "telegram": "Додайте колегу в Telegram, щоб зайняти слот"
+            "default": "Підключіть акаунт {provider}, щоб заповнити його"
         },
         "addAnother": "Додати ще акаунт",
         "addAnotherCoworker": "Додати ще колегу",
@@ -179,7 +157,9 @@
         "giveBack": "Повернути",
         "giveBackTitle": "Повернути цей слот {provider}?",
         "giveBackDescription": "З наступного продовження за нього не стягуватиметься оплата, а до того часу ним можна користуватися.",
-        "openBot": "Відкрити @{username} у Telegram"
+        "openBot": "Відкрити @{username} у Telegram",
+        "disconnectDescriptionSlack": "Колега одразу залишить ваш Slack.",
+        "disconnectDescriptionTelegram": "Його бот одразу перестане відповідати."
     },
     "success": {
         "connectedIcon": "{provider} підключено",
@@ -265,13 +245,7 @@
         "slots": "надано {organization}",
         "given": "Надано {organization}",
         "full": "Усі облікові записи використано",
-        "fullCoworkers": "Усі слоти Slack зайнято",
         "askMore": "Попросіть {organization} додати обліковий запис",
-        "askMoreCoworker": "Попросіть {organization} додати ще один слот Slack",
-        "disconnectDescription": "Його coworker-и одразу втрачають інструменти {provider}. Місце залишається вільним для іншого облікового запису.",
-        "disconnectDescriptionCoworker": "Він одразу залишає ваш Slack. Його місце лишається вільним для іншого колеги.",
-        "fullTelegram": "Усі слоти Telegram зайнято",
-        "askMoreTelegram": "Попросіть у {organization} ще один слот Telegram",
-        "disconnectDescriptionTelegram": "Його бот одразу перестане відповідати. Слот залишиться вільним для іншого колеги."
+        "disconnectDescription": "Його coworker-и одразу втрачають інструменти {provider}. Місце залишається вільним для іншого облікового запису."
     }
 }

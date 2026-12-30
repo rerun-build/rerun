@@ -192,7 +192,7 @@
         "incomplete": "Dê ao servidor um nome e um endereço ou um comando"
     },
     "paid": {
-        "managedInApp": "O slot e a cobrança ficam na janela {provider} do menu Apps.",
+        "openInAddons": "Gerenciar em Complementos",
         "paused": "Pausado",
         "connecting": "Conectando",
         "disconnectDescription": "Os coworkers dela perdem as ferramentas {provider} na hora. O slot continua no seu plano, pronto para outra conta.",

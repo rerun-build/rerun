@@ -346,15 +346,65 @@
     },
     "addOns": {
         "title": "附加應用",
-        "connected": "{count, plural, other {已連結 # 個}}",
-        "signedOut": "{count, plural, other {已登出 # 個}}",
+        "name": {
+            "linkedin": "LinkedIn Pro",
+            "whatsapp": "WhatsApp Pro",
+            "email": "電子郵件",
+            "meetings": "會議",
+            "slack": "Slack",
+            "telegram": "Telegram",
+            "x": "X"
+        },
         "hint": {
             "linkedin": "在 LinkedIn 上開發客戶",
             "whatsapp": "在 WhatsApp 上回覆",
-            "slack": "加入你的 Slack",
+            "email": "每位同事一個信箱地址",
+            "meetings": "同事加入您的通話",
+            "slack": "同事加入您的 Slack",
             "telegram": "每位同事一個 Telegram 機器人",
-            "x": "在 X 發文，按篇計費"
-        }
+            "x": "在 X 上發文"
+        },
+        "accounts": "{count, plural, =0 {無} other {# 個帳號}}",
+        "signedOut": "{count, plural, other {已登出 # 個}}",
+        "coworkers": "{count, plural, =0 {沒有同事} other {# 位同事}}",
+        "connection": "連線",
+        "usedBy": "使用者",
+        "domain": "網域",
+        "wakes": "喚醒條件",
+        "wakesOn": "喚醒條件：{event}",
+        "events": {
+            "message": "新訊息",
+            "invitationReceived": "收到邀請",
+            "invitationAccepted": "邀請已接受",
+            "mail": "新郵件",
+            "meetingInvite": "會議邀請",
+            "dm": "私訊",
+            "mention": "提及",
+            "thread": "在其討論串中回覆",
+            "reply": "回覆它",
+            "command": "指令"
+        },
+        "cost": {
+            "title": "費用",
+            "free": "免費",
+            "included": "已包含",
+            "monthly": "每月",
+            "credits": "依使用量扣點",
+            "credit": "{credits, plural, other {# 點數}}",
+            "rates": {
+                "post": "發文",
+                "postWithLink": "附連結發文",
+                "dm": "傳送私訊",
+                "dmRead": "讀取私訊",
+                "postRead": "讀取貼文",
+                "userRead": "讀取個人檔案"
+            }
+        },
+        "mailOff": "此工作區不接收郵件。",
+        "unreached": "其信箱地址已關閉",
+        "machineOff": "機器沒有回應",
+        "moreOnWeb": "更多設定請前往 {host}",
+        "saveFailed": "無法儲存"
     },
     "email": {
         "title": "電子郵件",

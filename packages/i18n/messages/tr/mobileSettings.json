@@ -346,15 +346,65 @@
     },
     "addOns": {
         "title": "Eklentiler",
-        "connected": "{count, plural, one {# bağlı} other {# bağlı}}",
-        "signedOut": "{count, plural, one {# oturum kapandı} other {# oturum kapandı}}",
+        "name": {
+            "linkedin": "LinkedIn Pro",
+            "whatsapp": "WhatsApp Pro",
+            "email": "E-posta",
+            "meetings": "Toplantılar",
+            "slack": "Slack",
+            "telegram": "Telegram",
+            "x": "X"
+        },
         "hint": {
             "linkedin": "LinkedIn'de müşteri bulun",
             "whatsapp": "WhatsApp'ta yanıtlayın",
-            "slack": "Slack'inize katılın",
+            "email": "Her coworker'a bir adres",
+            "meetings": "Coworker'lar görüşmelerinize katılır",
+            "slack": "Coworker'lar Slack'inize katılır",
             "telegram": "Her coworker'a bir Telegram botu",
-            "x": "X'te paylaş, gönderi başına"
-        }
+            "x": "X'te paylaş"
+        },
+        "accounts": "{count, plural, =0 {Yok} one {# hesap} other {# hesap}}",
+        "signedOut": "{count, plural, one {# oturum kapandı} other {# oturum kapandı}}",
+        "coworkers": "{count, plural, =0 {Coworker yok} one {# coworker} other {# coworker}}",
+        "connection": "Bağlantı",
+        "usedBy": "Kullananlar",
+        "domain": "Alan adı",
+        "wakes": "Şunlarla uyanır",
+        "wakesOn": "Şunlarla uyanır: {event}",
+        "events": {
+            "message": "Yeni mesaj",
+            "invitationReceived": "Davet alındı",
+            "invitationAccepted": "Davet kabul edildi",
+            "mail": "Yeni e-posta",
+            "meetingInvite": "Toplantı daveti",
+            "dm": "Doğrudan mesaj",
+            "mention": "Bahsetme",
+            "thread": "Kendi ileti dizisinde yanıt",
+            "reply": "Ona verilen yanıt",
+            "command": "Komut"
+        },
+        "cost": {
+            "title": "Maliyet",
+            "free": "Ücretsiz",
+            "included": "Dahil",
+            "monthly": "Aylık",
+            "credits": "Kullanım başına kredi",
+            "credit": "{credits, plural, one {# kredi} other {# kredi}}",
+            "rates": {
+                "post": "Paylaşım",
+                "postWithLink": "Bağlantılı paylaşım",
+                "dm": "DM gönderme",
+                "dmRead": "DM okuma",
+                "postRead": "Gönderi okuma",
+                "userRead": "Profil okuma"
+            }
+        },
+        "mailOff": "Bu çalışma alanı e-posta almıyor.",
+        "unreached": "E-posta adresi kapalı",
+        "machineOff": "Makine yanıt vermiyor",
+        "moreOnWeb": "Diğer ayarlar: {host}",
+        "saveFailed": "Kaydedilemedi"
     },
     "email": {
         "title": "E-posta",

@@ -1,18 +1,4 @@
 {
-    "menu": {
-        "title": "الإضافات",
-        "heading": "يمكن لزملائك استخدام هذه التطبيقات",
-        "connected": "{count, plural, zero {لا حسابات متصلة} one {حساب واحد متصل} two {حسابان متصلان} few {# حسابات متصلة} many {# حسابًا متصلًا} other {# حساب متصل}}",
-        "signedOut": "{count, plural, zero {لا حسابات مفصولة} one {حساب واحد مفصول} two {حسابان مفصولان} few {# حسابات مفصولة} many {# حسابًا مفصولًا} other {# حساب مفصول}}",
-        "add": "إضافة",
-        "hint": {
-            "linkedin": "البحث عن عملاء على LinkedIn",
-            "whatsapp": "الرد على WhatsApp",
-            "slack": "الانضمام إلى Slack",
-            "telegram": "تحدث على Telegram",
-            "x": "انشر على X، بسعر لكل منشور"
-        }
-    },
     "linkedToRerun": "{provider} مربوط بـ {brand}",
     "slotPrice": {
         "monthly": "{price}/شهريًا",
@@ -58,12 +44,6 @@
         },
         "lifetimeSlot": {
             "detail": "تُفوتر شهريًا، بمعزل عن خطتك مدى الحياة"
-        },
-        "perCoworker": {
-            "subscriberTrial": "ثم {price} لكل زميل، تُفوتر مع خطتك",
-            "workspaceTrial": "ثم {price} لكل زميل، إضافةً إلى خطة Pro الخاصة بك ({planPrice})",
-            "lifetimeTrial": "ثم {price} لكل زميل، تُفوتر شهريًا",
-            "buySlot": "{price} لكل زميل"
         }
     },
     "connectHint": {
@@ -137,9 +117,7 @@
         "freeSlotHint": {
             "subscriberTrial": "اربط حسابًا، مجانًا لمدة {days, plural, zero {# يوم} one {يوم واحد} two {يومين} few {# أيام} many {# يومًا} other {# يوم}}",
             "workspaceTrial": "اربط حسابًا، $0 خلال فترتك التجريبية",
-            "default": "اربط حساب {provider} لملئها",
-            "slack": "أضف زميلًا إلى Slack لملء هذه الخانة",
-            "telegram": "أضف زميلًا إلى Telegram لملء هذه الخانة"
+            "default": "اربط حساب {provider} لملئها"
         },
         "addAnother": "إضافة حساب آخر",
         "addAnotherCoworker": "إضافة زميل آخر",
@@ -179,7 +157,9 @@
         "giveBack": "إعادة",
         "giveBackTitle": "إعادة خانة {provider} هذه؟",
         "giveBackDescription": "لن تُفوتر اعتبارًا من التجديد القادم، وتبقى قابلة للاستخدام حتى ذلك الحين.",
-        "openBot": "فتح @{username} في Telegram"
+        "openBot": "فتح @{username} في Telegram",
+        "disconnectDescriptionSlack": "سيغادر Slack فورًا.",
+        "disconnectDescriptionTelegram": "سيتوقف البوت الخاص به عن الرد فورًا."
     },
     "success": {
         "connectedIcon": "{provider} مربوط",
@@ -265,13 +245,7 @@
         "slots": "قدّمتها {organization}",
         "given": "قدّمتها {organization}",
         "full": "كل الحسابات قيد الاستخدام",
-        "fullCoworkers": "كل خانات Slack قيد الاستخدام",
         "askMore": "اطلب من {organization} إضافة حساب",
-        "askMoreCoworker": "اطلب من {organization} خانة Slack أخرى",
-        "disconnectDescription": "يفقد الـ coworkers أدوات {provider} فورًا. ويبقى مكانه شاغرًا لحساب آخر.",
-        "disconnectDescriptionCoworker": "يغادر Slack الخاص بك فورًا. يبقى مكانه متاحًا لزميل عمل آخر.",
-        "fullTelegram": "كل خانات Telegram مستخدمة",
-        "askMoreTelegram": "اطلب من {organization} خانة Telegram أخرى",
-        "disconnectDescriptionTelegram": "سيتوقف البوت عن الرد فورًا. تبقى خانته متاحة لزميل آخر."
+        "disconnectDescription": "يفقد الـ coworkers أدوات {provider} فورًا. ويبقى مكانه شاغرًا لحساب آخر."
     }
 }

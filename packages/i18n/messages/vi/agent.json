@@ -189,6 +189,7 @@
         "alternativeLoadFailed": "Không tải được {name}.",
         "signInHint": "Hãy đăng nhập vào {host} để coworker dùng được các công cụ của nó.",
         "searchPlaceholder": "Tìm ứng dụng…",
+        "addons": "Tiện ích bổ sung",
         "installed": "Đã cài đặt",
         "library": "Thư viện",
         "libraryHint": "Kết nối một ứng dụng mới.",
@@ -456,11 +457,6 @@
                 "blurb": "Nhạc, hiệu ứng và giọng nói",
                 "help": "Cho phép coworker tạo hiệu ứng âm thanh, âm thanh nền, nhạc không lời và giọng nói bằng OpenAI Sound, được lưu trong tệp của coworker và phát ngay trong chat. Chỉ dành cho gói ChatGPT trả phí, mỗi lần tạo được trừ vào gói, không có bài hát hay giọng hát."
             },
-            "meetings": {
-                "label": "Tham gia cuộc gọi",
-                "blurb": "Google Meet",
-                "help": "Cho phép coworker tham gia cuộc gọi Google Meet với tư cách người tham dự, dưới tên riêng, từ một liên kết hoặc lời mời. Coworker trả lời trong chat của cuộc gọi khi có người nói với nó, rồi viết bản tóm tắt và các việc đã thống nhất. Cuộc gọi cần máy từ Medium trở lên."
-            },
             "paidData": {
                 "label": "Lead, dữ liệu và media",
                 "blurb": "Trả bằng credit {brand} của bạn",
@@ -530,13 +526,11 @@
         }
     },
     "agentPanelTriggers": {
-        "new": "Mới",
         "emptyTitle": "Chưa có trigger nào",
         "emptyDescription": "Trigger cấp cho coworker một URL công khai. Mỗi khi một dịch vụ khác gọi đến, coworker sẽ chạy với payload nhận được.",
         "summary": "{methods} · {count, plural, other {# lượt gọi}}",
         "paused": "tạm dừng",
-        "neverCalled": "Chưa được gọi lần nào",
-        "count": "{count, plural, other {# trigger}}"
+        "neverCalled": "Chưa được gọi lần nào"
     },
     "triggerEditor": {
         "saveFailed": "Không lưu được",

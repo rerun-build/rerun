@@ -346,15 +346,65 @@
     },
     "addOns": {
         "title": "애드온",
-        "connected": "{count, plural, other {#개 연결됨}}",
-        "signedOut": "{count, plural, other {#개 로그아웃됨}}",
+        "name": {
+            "linkedin": "LinkedIn Pro",
+            "whatsapp": "WhatsApp Pro",
+            "email": "이메일",
+            "meetings": "회의",
+            "slack": "Slack",
+            "telegram": "Telegram",
+            "x": "X"
+        },
         "hint": {
             "linkedin": "LinkedIn에서 잠재 고객 찾기",
             "whatsapp": "WhatsApp에서 답장",
-            "slack": "Slack에 참여",
+            "email": "동료마다 이메일 주소",
+            "meetings": "동료가 통화에 참여",
+            "slack": "동료가 Slack에 참여",
             "telegram": "동료마다 Telegram 봇",
-            "x": "X에 게시, 게시물당 결제"
-        }
+            "x": "X에 게시"
+        },
+        "accounts": "{count, plural, =0 {없음} other {계정 #개}}",
+        "signedOut": "{count, plural, other {#개 로그아웃됨}}",
+        "coworkers": "{count, plural, =0 {동료 없음} other {동료 #명}}",
+        "connection": "연결",
+        "usedBy": "사용하는 동료",
+        "domain": "도메인",
+        "wakes": "깨우는 조건",
+        "wakesOn": "깨우는 조건: {event}",
+        "events": {
+            "message": "새 메시지",
+            "invitationReceived": "초대 받음",
+            "invitationAccepted": "초대 수락됨",
+            "mail": "새 이메일",
+            "meetingInvite": "회의 초대",
+            "dm": "다이렉트 메시지",
+            "mention": "멘션",
+            "thread": "해당 스레드의 답글",
+            "reply": "받은 답글",
+            "command": "명령"
+        },
+        "cost": {
+            "title": "비용",
+            "free": "무료",
+            "included": "포함",
+            "monthly": "월간",
+            "credits": "사용할 때마다 크레딧",
+            "credit": "{credits, plural, other {#크레딧}}",
+            "rates": {
+                "post": "게시",
+                "postWithLink": "링크 포함 게시",
+                "dm": "DM 보내기",
+                "dmRead": "DM 읽기",
+                "postRead": "게시물 읽기",
+                "userRead": "프로필 읽기"
+            }
+        },
+        "mailOff": "이 워크스페이스는 이메일을 받지 않아요.",
+        "unreached": "이메일 주소 꺼짐",
+        "machineOff": "머신이 응답하지 않아요",
+        "moreOnWeb": "추가 설정: {host}",
+        "saveFailed": "저장하지 못했어요"
     },
     "email": {
         "title": "이메일",

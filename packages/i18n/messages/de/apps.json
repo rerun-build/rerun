@@ -1,18 +1,4 @@
 {
-    "menu": {
-        "title": "Add-ons",
-        "heading": "Deine Coworker können diese Apps nutzen",
-        "connected": "{count, plural, one {# verbunden} other {# verbunden}}",
-        "signedOut": "{count, plural, one {# abgemeldet} other {# abgemeldet}}",
-        "add": "Hinzufügen",
-        "hint": {
-            "linkedin": "Auf LinkedIn akquirieren",
-            "whatsapp": "Auf WhatsApp antworten",
-            "slack": "Deinem Slack beitreten",
-            "telegram": "Auf Telegram schreiben",
-            "x": "Auf X posten, pro Post bezahlt"
-        }
-    },
     "linkedToRerun": "{provider} mit {brand} verbunden",
     "slotPrice": {
         "monthly": "{price}/Monat",
@@ -58,12 +44,6 @@
         },
         "lifetimeSlot": {
             "detail": "Monatlich abgerechnet, getrennt von deinem Lifetime-Plan"
-        },
-        "perCoworker": {
-            "subscriberTrial": "Danach {price} pro Coworker, mit deinem Plan abgerechnet",
-            "workspaceTrial": "Danach {price} pro Coworker, zusätzlich zu deinem Pro-Plan ({planPrice})",
-            "lifetimeTrial": "Danach {price} pro Coworker, monatlich abgerechnet",
-            "buySlot": "{price} pro Coworker"
         }
     },
     "connectHint": {
@@ -137,9 +117,7 @@
         "freeSlotHint": {
             "subscriberTrial": "Verbinde ein Konto, {days} Tage kostenlos",
             "workspaceTrial": "Verbinde ein Konto, 0 $ während deiner Testphase",
-            "default": "Verbinde ein {provider}-Konto, um ihn zu belegen",
-            "slack": "Füge einen Coworker zu Slack hinzu, um ihn zu belegen",
-            "telegram": "Coworker zu Telegram hinzufügen"
+            "default": "Verbinde ein {provider}-Konto, um ihn zu belegen"
         },
         "addAnother": "Weiteres Konto hinzufügen",
         "addAnotherCoworker": "Weiteren Coworker hinzufügen",
@@ -179,7 +157,9 @@
         "giveBack": "Zurückgeben",
         "giveBackTitle": "Diesen {provider}-Platz zurückgeben?",
         "giveBackDescription": "Ab deiner nächsten Verlängerung wird er nicht mehr berechnet und bleibt bis dahin nutzbar.",
-        "openBot": "@{username} in Telegram öffnen"
+        "openBot": "@{username} in Telegram öffnen",
+        "disconnectDescriptionSlack": "Er verlässt dein Slack sofort.",
+        "disconnectDescriptionTelegram": "Sein Bot antwortet sofort nicht mehr."
     },
     "success": {
         "connectedIcon": "{provider} verbunden",
@@ -265,13 +245,7 @@
         "slots": "vergeben von {organization}",
         "given": "Vergeben von {organization}",
         "full": "Alle Konten sind belegt",
-        "fullCoworkers": "Alle Slack-Slots sind belegt",
         "askMore": "Bitte {organization}, ein Konto hinzuzufügen",
-        "askMoreCoworker": "Bitte {organization} um einen weiteren Slack-Slot",
-        "disconnectDescription": "Die Coworker verlieren sofort ihre {provider}-Tools. Der Platz bleibt für ein anderes Konto frei.",
-        "disconnectDescriptionCoworker": "Er verlässt dein Slack sofort. Sein Slot bleibt für einen anderen Coworker frei.",
-        "fullTelegram": "Alle Telegram-Slots sind belegt",
-        "askMoreTelegram": "Bitte {organization} um einen weiteren Telegram-Slot",
-        "disconnectDescriptionTelegram": "Sein Bot antwortet ab sofort nicht mehr. Sein Slot bleibt für einen anderen Coworker frei."
+        "disconnectDescription": "Die Coworker verlieren sofort ihre {provider}-Tools. Der Platz bleibt für ein anderes Konto frei."
     }
 }

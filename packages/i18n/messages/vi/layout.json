@@ -390,9 +390,9 @@
                 "label": "Máy tính này",
                 "description": "Những gì coworker được dùng trên máy tính bạn đang ngồi"
             },
-            "email": {
-                "label": "Email",
-                "description": "Địa chỉ của các coworker."
+            "addons": {
+                "label": "Tiện ích bổ sung",
+                "description": "Tài khoản, số và địa chỉ mà coworker của bạn dùng để làm việc"
             }
         },
         "signOut": "Đăng xuất",

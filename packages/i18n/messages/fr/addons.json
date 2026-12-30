@@ -1,0 +1,117 @@
+{
+    "title": "Add-ons",
+    "empty": "Aucun add-on disponible",
+    "name": {
+        "linkedin": "LinkedIn Pro",
+        "whatsapp": "WhatsApp Pro",
+        "email": "E-mail",
+        "meetings": "Réunions",
+        "slack": "Slack",
+        "telegram": "Telegram",
+        "x": "X"
+    },
+    "pitch": {
+        "linkedin": "Prospecter sur LinkedIn",
+        "whatsapp": "Répondre sur WhatsApp",
+        "email": "Une adresse par coworker",
+        "meetings": "Les coworkers rejoignent vos appels",
+        "slack": "Les coworkers rejoignent votre Slack",
+        "telegram": "Un bot Telegram par coworker",
+        "x": "Publier sur X"
+    },
+    "summary": {
+        "both": "{what} · {who}",
+        "accounts": "{count, plural, one {# compte} many {# comptes} other {# comptes}}",
+        "numbers": "{count, plural, one {# numéro} many {# numéros} other {# numéros}}",
+        "coworkers": "{count, plural, =0 {aucun coworker} one {# coworker} many {# coworkers} other {# coworkers}}",
+        "everyCoworker": "tous les coworkers",
+        "signedOut": "{count, plural, one {# déconnecté} many {# déconnectés} other {# déconnectés}}"
+    },
+    "cost": {
+        "title": "Coût",
+        "free": "Gratuit",
+        "included": "Inclus",
+        "credits": "Crédits à l’usage",
+        "monthly": {
+            "account": "{price}/mois par compte",
+            "number": "{price}/mois par numéro"
+        },
+        "credit": "{credits, plural, one {# crédit} other {# crédits}}",
+        "rates": {
+            "post": "Publier",
+            "postWithLink": "Publier avec un lien",
+            "dm": "Envoyer un DM",
+            "dmRead": "Lire un DM",
+            "postRead": "Lire un post",
+            "userRead": "Lire un profil"
+        }
+    },
+    "connect": "Connecter",
+    "connection": {
+        "title": "Connexion",
+        "add": "Ajouter",
+        "connected": "Connecté",
+        "signedOut": "Déconnecté",
+        "paused": "En pause",
+        "connecting": "Connexion…",
+        "reconnect": "Reconnecter",
+        "disconnect": "Déconnecter",
+        "openInVault": "Ouvrir dans le Vault",
+        "options": "Options de {name}"
+    },
+    "coworkers": {
+        "title": "Coworkers"
+    },
+    "wake": {
+        "title": "Réveillé par",
+        "label": "{event} réveille {name}",
+        "mailOff": "Réception des e-mails coupée",
+        "unreached": "Son adresse e-mail est désactivée",
+        "events": {
+            "message": "Nouveau message",
+            "invitationReceived": "Invitation reçue",
+            "invitationAccepted": "Invitation acceptée",
+            "mail": "Nouvel e-mail",
+            "meetingInvite": "Invitation à une réunion",
+            "dm": "Message direct",
+            "mention": "Mention",
+            "thread": "Réponse dans son fil",
+            "reply": "Réponse à son message",
+            "command": "Commande"
+        }
+    },
+    "rules": {
+        "title": "Règles",
+        "askBeforePosting": "Demander avant de publier",
+        "receivesMail": "Recevoir des e-mails",
+        "whoAnswers": "Qui répond",
+        "chats": "Discussions lisibles",
+        "callsAtOnce": "Appels simultanés",
+        "callsAtOnceValue": "{calls} sur une machine {machine, select, small {petite} medium {moyenne} large {grande} other {{machine}}}",
+        "channels": "Canaux",
+        "groups": "Groupes",
+        "everyPlace": "Tous",
+        "whoCanWrite": "Qui peut écrire",
+        "mail": {
+            "open": "Ouvert",
+            "strict": "Strict"
+        },
+        "whoAnswersValue": "{senders, plural, =0 {{others, select, everyone {Tous ses coworkers} nobody {Personne} other {{name}}}} one {# expéditeur, puis {others, select, everyone {tous ses coworkers} nobody {personne} other {{name}}}} many {# expéditeurs, puis {others, select, everyone {tous ses coworkers} nobody {personne} other {{name}}}} other {# expéditeurs, puis {others, select, everyone {tous ses coworkers} nobody {personne} other {{name}}}}}",
+        "chatsValue": "{count, plural, =0 {Toutes} one {Limité pour # coworker} many {Limité pour # coworkers} other {Limité pour # coworkers}}",
+        "noPlace": "Aucun"
+    },
+    "triggers": {
+        "addons": "Add-ons",
+        "webhooks": "Webhooks",
+        "new": "Nouveau",
+        "newWebhook": "Webhook",
+        "newAddon": "Événement d’add-on",
+        "instructions": "Instructions",
+        "none": "Désactivé",
+        "settings": "Réglages de {name}"
+    },
+    "machineOff": "La machine ne répond pas",
+    "steps": {
+        "domain": "Domaine e-mail"
+    }
+}

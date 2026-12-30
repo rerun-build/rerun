@@ -99,9 +99,7 @@
             "machine": "Машина",
             "storage": "Сховище",
             "linkedin": "LinkedIn Pro",
-            "whatsapp": "WhatsApp Pro",
-            "slack": "Slack Pro",
-            "telegram": "Telegram Pro"
+            "whatsapp": "WhatsApp Pro"
         },
         "storageValue": "+{gb} ГБ",
         "accounts": "{count, plural, one {# обліковий запис} few {# облікові записи} many {# облікових записів} other {# облікового запису}}",

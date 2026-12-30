@@ -1,18 +1,4 @@
 {
-    "menu": {
-        "title": "Add-on",
-        "heading": "I tuoi coworker possono usare queste app",
-        "connected": "{count, plural, one {# collegato} many {# collegati} other {# collegati}}",
-        "signedOut": "{count, plural, one {# disconnesso} many {# disconnessi} other {# disconnessi}}",
-        "add": "Aggiungi",
-        "hint": {
-            "linkedin": "Fare prospecting su LinkedIn",
-            "whatsapp": "Rispondere su WhatsApp",
-            "slack": "Entrare nel tuo Slack",
-            "telegram": "Parlare su Telegram",
-            "x": "Pubblica su X, a post"
-        }
-    },
     "linkedToRerun": "{provider} collegato a {brand}",
     "slotPrice": {
         "monthly": "{price}/mese",
@@ -58,12 +44,6 @@
         },
         "lifetimeSlot": {
             "detail": "Fatturato ogni mese, a parte il tuo piano lifetime"
-        },
-        "perCoworker": {
-            "subscriberTrial": "Poi {price} per coworker, fatturato con il tuo piano",
-            "workspaceTrial": "Poi {price} per coworker, in aggiunta al tuo piano Pro ({planPrice})",
-            "lifetimeTrial": "Poi {price} per coworker, fatturato ogni mese",
-            "buySlot": "{price} per coworker"
         }
     },
     "connectHint": {
@@ -137,9 +117,7 @@
         "freeSlotHint": {
             "subscriberTrial": "Collega un account, gratis per {days} giorni",
             "workspaceTrial": "Collega un account, 0 $ durante la prova",
-            "default": "Collega un account {provider} per occuparlo",
-            "slack": "Aggiungi un coworker a Slack per occuparlo",
-            "telegram": "Aggiungi un coworker a Telegram per occuparlo"
+            "default": "Collega un account {provider} per occuparlo"
         },
         "addAnother": "Aggiungi un altro account",
         "addAnotherCoworker": "Aggiungi un altro coworker",
@@ -179,7 +157,9 @@
         "giveBack": "Restituisci",
         "giveBackTitle": "Restituire questo slot {provider}?",
         "giveBackDescription": "Non viene più fatturato dal prossimo rinnovo e resta utilizzabile fino ad allora.",
-        "openBot": "Apri @{username} in Telegram"
+        "openBot": "Apri @{username} in Telegram",
+        "disconnectDescriptionSlack": "Lascia subito il tuo Slack.",
+        "disconnectDescriptionTelegram": "Il suo bot smette subito di rispondere."
     },
     "success": {
         "connectedIcon": "{provider} connesso",
@@ -265,13 +245,7 @@
         "slots": "offerti da {organization}",
         "given": "Offerto da {organization}",
         "full": "Tutti gli account sono in uso",
-        "fullCoworkers": "Tutti gli slot Slack sono in uso",
         "askMore": "Chiedi a {organization} di aggiungere un account",
-        "askMoreCoworker": "Chiedi a {organization} un altro slot Slack",
-        "disconnectDescription": "I suoi coworker perdono subito i loro strumenti {provider}. Il suo posto resta libero per un altro account.",
-        "disconnectDescriptionCoworker": "Lascia subito il tuo Slack. Il suo slot resta libero per un altro coworker.",
-        "fullTelegram": "Tutti gli slot Telegram sono in uso",
-        "askMoreTelegram": "Chiedi a {organization} un altro slot Telegram",
-        "disconnectDescriptionTelegram": "Il suo bot smette subito di rispondere. Il suo slot resta libero per un altro coworker."
+        "disconnectDescription": "I suoi coworker perdono subito i loro strumenti {provider}. Il suo posto resta libero per un altro account."
     }
 }

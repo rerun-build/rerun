@@ -1,18 +1,4 @@
 {
-    "menu": {
-        "title": "アドオン",
-        "heading": "コワーカーはこれらのアプリを使えます",
-        "connected": "{count, plural, other {#件接続済み}}",
-        "signedOut": "{count, plural, other {#件ログアウト}}",
-        "add": "追加",
-        "hint": {
-            "linkedin": "LinkedInで見込み客探し",
-            "whatsapp": "WhatsAppで返信",
-            "slack": "Slackに参加",
-            "telegram": "Telegramで会話",
-            "x": "Xに投稿、1件ごとに課金"
-        }
-    },
     "linkedToRerun": "{provider}と{brand}の連携",
     "slotPrice": {
         "monthly": "{price}/月",
@@ -58,12 +44,6 @@
         },
         "lifetimeSlot": {
             "detail": "ライフタイムプランとは別に毎月請求"
-        },
-        "perCoworker": {
-            "subscriberTrial": "その後コワーカー1人につき{price}、プランと一緒に請求",
-            "workspaceTrial": "その後コワーカー1人につき{price}、Proプラン（{planPrice}）に追加",
-            "lifetimeTrial": "その後コワーカー1人につき{price}、毎月請求",
-            "buySlot": "コワーカー1人につき{price}"
         }
     },
     "connectHint": {
@@ -137,9 +117,7 @@
         "freeSlotHint": {
             "subscriberTrial": "アカウントを接続、{days}日間無料",
             "workspaceTrial": "アカウントを接続、トライアル中は$0",
-            "default": "{provider}アカウントを接続して使用",
-            "slack": "コワーカーをSlackに追加して使用",
-            "telegram": "コワーカーをTelegramに追加して使います"
+            "default": "{provider}アカウントを接続して使用"
         },
         "addAnother": "別のアカウントを追加",
         "addAnotherCoworker": "別のコワーカーを追加",
@@ -179,7 +157,9 @@
         "giveBack": "返却",
         "giveBackTitle": "この{provider}の枠を返却しますか？",
         "giveBackDescription": "次回の更新から請求されなくなり、それまでは引き続き使用できます。",
-        "openBot": "Telegramで@{username}を開く"
+        "openBot": "Telegramで@{username}を開く",
+        "disconnectDescriptionSlack": "すぐにSlackから退出します。",
+        "disconnectDescriptionTelegram": "ボットはすぐに返信を停止します。"
     },
     "success": {
         "connectedIcon": "{provider}を接続しました",
@@ -265,13 +245,7 @@
         "slots": "{organization}から提供",
         "given": "{organization}から提供",
         "full": "すべてのアカウントが使用中",
-        "fullCoworkers": "Slackの枠はすべて使用中",
         "askMore": "{organization}にアカウントの追加を依頼してください",
-        "askMoreCoworker": "{organization}にSlackの枠の追加を依頼してください",
-        "disconnectDescription": "そのコワーカーは{provider}のツールをすぐに使えなくなります。枠は別のアカウント用に空きます。",
-        "disconnectDescriptionCoworker": "すぐにSlackから外れます。その枠は別のコワーカー用に空きます。",
-        "fullTelegram": "Telegramの枠はすべて使用中です",
-        "askMoreTelegram": "{organization}にTelegramの枠の追加を依頼してください",
-        "disconnectDescriptionTelegram": "ボットはすぐに返信を停止します。枠は別のコワーカー用に空いたままになります。"
+        "disconnectDescription": "そのコワーカーは{provider}のツールをすぐに使えなくなります。枠は別のアカウント用に空きます。"
     }
 }

@@ -99,9 +99,7 @@
             "machine": "Machine",
             "storage": "Stockage",
             "linkedin": "LinkedIn Pro",
-            "whatsapp": "WhatsApp Pro",
-            "slack": "Slack Pro",
-            "telegram": "Telegram Pro"
+            "whatsapp": "WhatsApp Pro"
         },
         "storageValue": "+{gb} Go",
         "accounts": "{count, plural, one {# compte} other {# comptes}}",

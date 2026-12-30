@@ -53,11 +53,6 @@
                 "error": "Проверка не пройдена",
                 "verified": "Подтверждён"
             }
-        },
-        "inboundMail": {
-            "label": "Почта",
-            "title": "Коллеги получают письма",
-            "description": "Включая Chief of Staff"
         }
     },
     "access": {

@@ -189,6 +189,7 @@
         "alternativeLoadFailed": "{name} kon niet worden geladen.",
         "signInHint": "Log in bij {host} zodat de coworker de tools kan gebruiken.",
         "searchPlaceholder": "Apps zoeken…",
+        "addons": "Add-ons",
         "installed": "Geïnstalleerd",
         "library": "Bibliotheek",
         "libraryHint": "Koppel een nieuwe app.",
@@ -456,11 +457,6 @@
                 "blurb": "Muziek, effecten en stemmen",
                 "help": "Laat de coworker met OpenAI Sound geluidseffecten, sferen, instrumentale muziek en stemmen maken, opgeslagen in zijn bestanden en afgespeeld in de chat. Alleen betaalde ChatGPT-abonnementen, elke generatie telt mee in het abonnement, en geen liedjes of zang."
             },
-            "meetings": {
-                "label": "Gesprekken joinen",
-                "blurb": "Google Meet",
-                "help": "Laat de coworker als deelnemer aan een Google Meet-gesprek meedoen, onder zijn eigen naam, via een link of een uitnodiging. Hij antwoordt in de gespreks-chat als iemand hem aanspreekt en schrijft daarna de samenvatting en de afgesproken acties. Gesprekken hebben een Medium-machine of groter nodig."
-            },
             "paidData": {
                 "label": "Leads, data & media",
                 "blurb": "Betaald met je {brand}-credits",
@@ -530,13 +526,11 @@
         }
     },
     "agentPanelTriggers": {
-        "new": "Nieuw",
         "emptyTitle": "Nog geen triggers",
         "emptyDescription": "Een trigger geeft je coworker een openbare URL. Zodra een andere dienst die aanroept, draait de coworker met de payload die hij ontving.",
         "summary": "{methods} · {count, plural, one {# aanroep} other {# aanroepen}}",
         "paused": "gepauzeerd",
-        "neverCalled": "Nog nooit aangeroepen",
-        "count": "{count, plural, one {# trigger} other {# triggers}}"
+        "neverCalled": "Nog nooit aangeroepen"
     },
     "triggerEditor": {
         "saveFailed": "Opslaan mislukt",

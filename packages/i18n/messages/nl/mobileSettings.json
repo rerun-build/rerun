@@ -346,15 +346,65 @@
     },
     "addOns": {
         "title": "Add-ons",
-        "connected": "{count, plural, one {# gekoppeld} other {# gekoppeld}}",
-        "signedOut": "{count, plural, one {# afgemeld} other {# afgemeld}}",
+        "name": {
+            "linkedin": "LinkedIn Pro",
+            "whatsapp": "WhatsApp Pro",
+            "email": "E-mail",
+            "meetings": "Vergaderingen",
+            "slack": "Slack",
+            "telegram": "Telegram",
+            "x": "X"
+        },
         "hint": {
             "linkedin": "Prospecteren op LinkedIn",
             "whatsapp": "Antwoorden op WhatsApp",
-            "slack": "Je Slack in",
-            "telegram": "Een Telegram-bot per coworker",
-            "x": "Posten op X, per post betaald"
-        }
+            "email": "Een adres voor elke coworker",
+            "meetings": "Coworkers doen mee aan je calls",
+            "slack": "Coworkers komen in je Slack",
+            "telegram": "Een Telegram-bot voor elke coworker",
+            "x": "Posten op X"
+        },
+        "accounts": "{count, plural, =0 {Geen} one {# account} other {# accounts}}",
+        "signedOut": "{count, plural, one {# afgemeld} other {# afgemeld}}",
+        "coworkers": "{count, plural, =0 {Geen coworker} one {# coworker} other {# coworkers}}",
+        "connection": "Verbinding",
+        "usedBy": "Gebruikt door",
+        "domain": "Domein",
+        "wakes": "Wordt wakker bij",
+        "wakesOn": "Wordt wakker bij: {event}",
+        "events": {
+            "message": "Nieuw bericht",
+            "invitationReceived": "Uitnodiging ontvangen",
+            "invitationAccepted": "Uitnodiging geaccepteerd",
+            "mail": "Nieuwe e-mail",
+            "meetingInvite": "Vergaderuitnodiging",
+            "dm": "Direct bericht",
+            "mention": "Vermelding",
+            "thread": "Antwoord in zijn thread",
+            "reply": "Antwoord aan hem",
+            "command": "Commando"
+        },
+        "cost": {
+            "title": "Kosten",
+            "free": "Gratis",
+            "included": "Inbegrepen",
+            "monthly": "Maandelijks",
+            "credits": "Credits per gebruik",
+            "credit": "{credits, plural, one {# credit} other {# credits}}",
+            "rates": {
+                "post": "Posten",
+                "postWithLink": "Posten met link",
+                "dm": "DM sturen",
+                "dmRead": "DM lezen",
+                "postRead": "Post lezen",
+                "userRead": "Profiel lezen"
+            }
+        },
+        "mailOff": "Deze workspace ontvangt geen e-mail.",
+        "unreached": "Zijn e-mailadres staat uit",
+        "machineOff": "De machine reageert niet",
+        "moreOnWeb": "Meer instellingen op {host}",
+        "saveFailed": "Opslaan mislukt"
     },
     "email": {
         "title": "E-mail",

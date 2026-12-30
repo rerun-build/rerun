@@ -346,15 +346,65 @@
     },
     "addOns": {
         "title": "Complementos",
-        "connected": "{count, plural, one {# conectada} many {# conectadas} other {# conectadas}}",
-        "signedOut": "{count, plural, one {# desconectada} many {# desconectadas} other {# desconectadas}}",
+        "name": {
+            "linkedin": "LinkedIn Pro",
+            "whatsapp": "WhatsApp Pro",
+            "email": "Correo",
+            "meetings": "Reuniones",
+            "slack": "Slack",
+            "telegram": "Telegram",
+            "x": "X"
+        },
         "hint": {
             "linkedin": "Prospectar en LinkedIn",
             "whatsapp": "Responder en WhatsApp",
-            "slack": "Unirse a tu Slack",
-            "telegram": "Un bot de Telegram por coworker",
-            "x": "Publica en X, pago por post"
-        }
+            "email": "Una dirección para cada coworker",
+            "meetings": "Los coworkers se unen a tus llamadas",
+            "slack": "Los coworkers se unen a tu Slack",
+            "telegram": "Un bot de Telegram para cada coworker",
+            "x": "Publica en X"
+        },
+        "accounts": "{count, plural, =0 {Ninguna} one {# cuenta} many {# cuentas} other {# cuentas}}",
+        "signedOut": "{count, plural, one {# desconectada} many {# desconectadas} other {# desconectadas}}",
+        "coworkers": "{count, plural, =0 {Ningún coworker} one {# coworker} many {# coworkers} other {# coworkers}}",
+        "connection": "Conexión",
+        "usedBy": "Usado por",
+        "domain": "Dominio",
+        "wakes": "Se despierta con",
+        "wakesOn": "Se despierta con: {event}",
+        "events": {
+            "message": "Mensaje nuevo",
+            "invitationReceived": "Invitación recibida",
+            "invitationAccepted": "Invitación aceptada",
+            "mail": "Correo nuevo",
+            "meetingInvite": "Invitación a una reunión",
+            "dm": "Mensaje directo",
+            "mention": "Mención",
+            "thread": "Respuesta en su hilo",
+            "reply": "Respuesta a su mensaje",
+            "command": "Comando"
+        },
+        "cost": {
+            "title": "Coste",
+            "free": "Gratis",
+            "included": "Incluido",
+            "monthly": "Mensual",
+            "credits": "Créditos por uso",
+            "credit": "{credits, plural, one {# crédito} other {# créditos}}",
+            "rates": {
+                "post": "Publicar",
+                "postWithLink": "Publicar con enlace",
+                "dm": "Enviar un DM",
+                "dmRead": "Leer un DM",
+                "postRead": "Leer un post",
+                "userRead": "Leer un perfil"
+            }
+        },
+        "mailOff": "Este workspace no recibe correos.",
+        "unreached": "Su dirección está desactivada",
+        "machineOff": "La máquina no responde",
+        "moreOnWeb": "Más ajustes en {host}",
+        "saveFailed": "No se pudo guardar"
     },
     "email": {
         "title": "Correo",

@@ -1,0 +1,117 @@
+{
+    "title": "애드온",
+    "empty": "사용할 수 있는 애드온이 없어요",
+    "name": {
+        "linkedin": "LinkedIn Pro",
+        "whatsapp": "WhatsApp Pro",
+        "email": "이메일",
+        "meetings": "회의",
+        "slack": "Slack",
+        "telegram": "Telegram",
+        "x": "X"
+    },
+    "pitch": {
+        "linkedin": "LinkedIn에서 잠재 고객 찾기",
+        "whatsapp": "WhatsApp에서 답장",
+        "email": "동료마다 이메일 주소",
+        "meetings": "동료가 통화에 참여",
+        "slack": "동료가 Slack에 참여",
+        "telegram": "동료마다 Telegram 봇",
+        "x": "X에 게시"
+    },
+    "summary": {
+        "both": "{what} · {who}",
+        "accounts": "{count, plural, other {계정 #개}}",
+        "numbers": "{count, plural, other {번호 #개}}",
+        "coworkers": "{count, plural, =0 {동료 없음} other {동료 #명}}",
+        "everyCoworker": "모든 동료",
+        "signedOut": "{count, plural, other {#개 로그아웃됨}}"
+    },
+    "cost": {
+        "title": "비용",
+        "free": "무료",
+        "included": "포함",
+        "credits": "사용할 때마다 크레딧",
+        "monthly": {
+            "account": "계정당 월 {price}",
+            "number": "번호당 월 {price}"
+        },
+        "credit": "{credits, plural, other {#크레딧}}",
+        "rates": {
+            "post": "게시",
+            "postWithLink": "링크 포함 게시",
+            "dm": "DM 보내기",
+            "dmRead": "DM 읽기",
+            "postRead": "게시물 읽기",
+            "userRead": "프로필 읽기"
+        }
+    },
+    "connect": "연결",
+    "connection": {
+        "title": "연결",
+        "add": "추가",
+        "connected": "연결됨",
+        "signedOut": "로그아웃됨",
+        "paused": "일시 중지됨",
+        "connecting": "연결 중",
+        "reconnect": "다시 연결",
+        "disconnect": "연결 해제",
+        "openInVault": "Vault에서 열기",
+        "options": "{name} 옵션"
+    },
+    "coworkers": {
+        "title": "동료"
+    },
+    "wake": {
+        "title": "깨우는 조건",
+        "label": "{name} 깨우기: {event}",
+        "mailOff": "이메일 받기 꺼짐",
+        "unreached": "이메일 주소 꺼짐",
+        "events": {
+            "message": "새 메시지",
+            "invitationReceived": "초대 받음",
+            "invitationAccepted": "초대 수락됨",
+            "mail": "새 이메일",
+            "meetingInvite": "회의 초대",
+            "dm": "다이렉트 메시지",
+            "mention": "멘션",
+            "thread": "해당 스레드의 답글",
+            "reply": "받은 답글",
+            "command": "명령"
+        }
+    },
+    "rules": {
+        "title": "규칙",
+        "askBeforePosting": "게시 전에 확인",
+        "receivesMail": "이메일 받기",
+        "whoAnswers": "답변 담당",
+        "chats": "읽을 수 있는 채팅",
+        "callsAtOnce": "동시 통화",
+        "callsAtOnceValue": "{machine, select, small {소형} medium {중형} large {대형} other {{machine}}} 머신에서 {calls}",
+        "channels": "채널",
+        "groups": "그룹",
+        "everyPlace": "전체",
+        "whoCanWrite": "메시지를 보낼 수 있는 사람",
+        "mail": {
+            "open": "개방",
+            "strict": "엄격"
+        },
+        "whoAnswersValue": "{senders, plural, =0 {{others, select, everyone {모든 동료} nobody {없음} other {{name}}}} other {발신자 #명, 그 외: {others, select, everyone {모든 동료} nobody {없음} other {{name}}}}}",
+        "chatsValue": "{count, plural, =0 {전체} other {동료 #명 제한}}",
+        "noPlace": "없음"
+    },
+    "triggers": {
+        "addons": "애드온",
+        "webhooks": "웹훅",
+        "new": "새로 만들기",
+        "newWebhook": "웹훅",
+        "newAddon": "애드온 이벤트",
+        "instructions": "지침",
+        "none": "꺼짐",
+        "settings": "{name} 설정"
+    },
+    "machineOff": "머신이 응답하지 않아요",
+    "steps": {
+        "domain": "이메일 도메인"
+    }
+}

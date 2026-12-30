@@ -1,0 +1,117 @@
+{
+    "title": "Tiện ích bổ sung",
+    "empty": "Không có tiện ích bổ sung nào",
+    "name": {
+        "linkedin": "LinkedIn Pro",
+        "whatsapp": "WhatsApp Pro",
+        "email": "Email",
+        "meetings": "Cuộc họp",
+        "slack": "Slack",
+        "telegram": "Telegram",
+        "x": "X"
+    },
+    "pitch": {
+        "linkedin": "Tìm khách trên LinkedIn",
+        "whatsapp": "Trả lời trên WhatsApp",
+        "email": "Mỗi coworker một địa chỉ",
+        "meetings": "Coworker vào cuộc gọi của bạn",
+        "slack": "Coworker vào Slack của bạn",
+        "telegram": "Mỗi coworker một bot Telegram",
+        "x": "Đăng lên X"
+    },
+    "summary": {
+        "both": "{what} · {who}",
+        "accounts": "{count, plural, other {# tài khoản}}",
+        "numbers": "{count, plural, other {# số}}",
+        "coworkers": "{count, plural, =0 {chưa có coworker} other {# coworker}}",
+        "everyCoworker": "mọi coworker",
+        "signedOut": "{count, plural, other {# đã đăng xuất}}"
+    },
+    "cost": {
+        "title": "Chi phí",
+        "free": "Miễn phí",
+        "included": "Đã bao gồm",
+        "credits": "Credit mỗi lần dùng",
+        "monthly": {
+            "account": "{price}/tháng mỗi tài khoản",
+            "number": "{price}/tháng mỗi số"
+        },
+        "credit": "{credits, plural, other {# credit}}",
+        "rates": {
+            "post": "Đăng bài",
+            "postWithLink": "Đăng bài kèm liên kết",
+            "dm": "Gửi DM",
+            "dmRead": "Đọc DM",
+            "postRead": "Đọc bài đăng",
+            "userRead": "Đọc hồ sơ"
+        }
+    },
+    "connect": "Kết nối",
+    "connection": {
+        "title": "Kết nối",
+        "add": "Thêm",
+        "connected": "Đã kết nối",
+        "signedOut": "Đã đăng xuất",
+        "paused": "Tạm dừng",
+        "connecting": "Đang kết nối",
+        "reconnect": "Kết nối lại",
+        "disconnect": "Ngắt kết nối",
+        "openInVault": "Mở trong Vault",
+        "options": "Tùy chọn của {name}"
+    },
+    "coworkers": {
+        "title": "Coworker"
+    },
+    "wake": {
+        "title": "Thức dậy khi có",
+        "label": "{event} đánh thức {name}",
+        "mailOff": "Nhận email đang tắt",
+        "unreached": "Địa chỉ email đang tắt",
+        "events": {
+            "message": "Tin nhắn mới",
+            "invitationReceived": "Nhận được lời mời",
+            "invitationAccepted": "Lời mời được chấp nhận",
+            "mail": "Email mới",
+            "meetingInvite": "Lời mời họp",
+            "dm": "Tin nhắn trực tiếp",
+            "mention": "Nhắc đến",
+            "thread": "Trả lời trong luồng của nó",
+            "reply": "Trả lời nó",
+            "command": "Lệnh"
+        }
+    },
+    "rules": {
+        "title": "Quy tắc",
+        "askBeforePosting": "Hỏi trước khi đăng",
+        "receivesMail": "Nhận email",
+        "whoAnswers": "Ai trả lời",
+        "chats": "Chat được phép đọc",
+        "callsAtOnce": "Cuộc gọi cùng lúc",
+        "callsAtOnceValue": "{calls} trên máy {machine, select, small {nhỏ} medium {vừa} large {lớn} other {{machine}}}",
+        "channels": "Kênh",
+        "groups": "Nhóm",
+        "everyPlace": "Tất cả",
+        "whoCanWrite": "Ai được nhắn",
+        "mail": {
+            "open": "Mở",
+            "strict": "Nghiêm ngặt"
+        },
+        "whoAnswersValue": "{senders, plural, =0 {{others, select, everyone {Mọi coworker của số} nobody {Không ai} other {{name}}}} other {# người gửi, sau đó {others, select, everyone {mọi coworker của số} nobody {không ai} other {{name}}}}}",
+        "chatsValue": "{count, plural, =0 {Tất cả} other {Giới hạn với # coworker}}",
+        "noPlace": "Không"
+    },
+    "triggers": {
+        "addons": "Tiện ích bổ sung",
+        "webhooks": "Webhook",
+        "new": "Mới",
+        "newWebhook": "Webhook",
+        "newAddon": "Sự kiện tiện ích",
+        "instructions": "Hướng dẫn",
+        "none": "Tắt",
+        "settings": "Cài đặt {name}"
+    },
+    "machineOff": "Máy không phản hồi",
+    "steps": {
+        "domain": "Tên miền email"
+    }
+}

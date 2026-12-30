@@ -1,0 +1,117 @@
+{
+    "title": "תוספים",
+    "empty": "אין תוספים זמינים",
+    "name": {
+        "linkedin": "LinkedIn Pro",
+        "whatsapp": "WhatsApp Pro",
+        "email": "אימייל",
+        "meetings": "פגישות",
+        "slack": "Slack",
+        "telegram": "Telegram",
+        "x": "X"
+    },
+    "pitch": {
+        "linkedin": "איתור לקוחות ב-LinkedIn",
+        "whatsapp": "מענה ב-WhatsApp",
+        "email": "כתובת לכל עמית",
+        "meetings": "עמיתים מצטרפים לשיחות שלך",
+        "slack": "עמיתים מצטרפים ל-Slack שלך",
+        "telegram": "בוט Telegram לכל עמית",
+        "x": "לפרסם ב-X"
+    },
+    "summary": {
+        "both": "{what} · {who}",
+        "accounts": "{count, plural, one {חשבון אחד} two {שני חשבונות} other {# חשבונות}}",
+        "numbers": "{count, plural, one {מספר אחד} two {שני מספרים} other {# מספרים}}",
+        "coworkers": "{count, plural, =0 {אין עמיתים} one {עמית אחד} two {שני עמיתים} other {# עמיתים}}",
+        "everyCoworker": "כל העמיתים",
+        "signedOut": "{count, plural, one {# מנותק} two {# מנותקים} other {# מנותקים}}"
+    },
+    "cost": {
+        "title": "עלות",
+        "free": "חינם",
+        "included": "כלול",
+        "credits": "קרדיטים לפי שימוש",
+        "monthly": {
+            "account": "{price} לחודש לחשבון",
+            "number": "{price} לחודש למספר"
+        },
+        "credit": "{credits, plural, one {קרדיט אחד} two {# קרדיטים} other {# קרדיטים}}",
+        "rates": {
+            "post": "פרסום פוסט",
+            "postWithLink": "פוסט עם קישור",
+            "dm": "שליחת הודעה פרטית",
+            "dmRead": "קריאת הודעה פרטית",
+            "postRead": "קריאת פוסט",
+            "userRead": "קריאת פרופיל"
+        }
+    },
+    "connect": "לחבר",
+    "connection": {
+        "title": "חיבור",
+        "add": "להוסיף",
+        "connected": "מחובר",
+        "signedOut": "מנותק",
+        "paused": "מושהה",
+        "connecting": "מתחבר",
+        "reconnect": "לחבר מחדש",
+        "disconnect": "לנתק",
+        "openInVault": "לפתוח ב-Vault",
+        "options": "אפשרויות של {name}"
+    },
+    "coworkers": {
+        "title": "עמיתים"
+    },
+    "wake": {
+        "title": "מה מעיר אותו",
+        "label": "{event}: להעיר את {name}",
+        "mailOff": "קבלת אימיילים כבויה",
+        "unreached": "כתובת האימייל שלו כבויה",
+        "events": {
+            "message": "הודעה חדשה",
+            "invitationReceived": "הזמנה התקבלה",
+            "invitationAccepted": "הזמנה אושרה",
+            "mail": "אימייל חדש",
+            "meetingInvite": "הזמנה לפגישה",
+            "dm": "הודעה ישירה",
+            "mention": "אזכור",
+            "thread": "תגובה בשרשור שלו",
+            "reply": "תגובה אליו",
+            "command": "פקודה"
+        }
+    },
+    "rules": {
+        "title": "כללים",
+        "askBeforePosting": "לשאול לפני פרסום",
+        "receivesMail": "קבלת אימיילים",
+        "whoAnswers": "מי עונה",
+        "chats": "צ׳אטים שאפשר לקרוא",
+        "callsAtOnce": "שיחות בו-זמנית",
+        "callsAtOnceValue": "{calls} במכונה {machine, select, small {קטנה} medium {בינונית} large {גדולה} other {{machine}}}",
+        "channels": "ערוצים",
+        "groups": "קבוצות",
+        "everyPlace": "הכול",
+        "whoCanWrite": "מי יכול לכתוב",
+        "mail": {
+            "open": "פתוח",
+            "strict": "קפדני"
+        },
+        "whoAnswersValue": "{senders, plural, =0 {{others, select, everyone {כל העמיתים שלו} nobody {אף אחד} other {{name}}}} one {שולח אחד, ואז {others, select, everyone {כל העמיתים שלו} nobody {אף אחד} other {{name}}}} two {שני שולחים, ואז {others, select, everyone {כל העמיתים שלו} nobody {אף אחד} other {{name}}}} other {# שולחים, ואז {others, select, everyone {כל העמיתים שלו} nobody {אף אחד} other {{name}}}}}",
+        "chatsValue": "{count, plural, =0 {הכול} one {מוגבל לעמית אחד} two {מוגבל לשני עמיתים} other {מוגבל ל-# עמיתים}}",
+        "noPlace": "ללא"
+    },
+    "triggers": {
+        "addons": "תוספים",
+        "webhooks": "Webhooks",
+        "new": "חדש",
+        "newWebhook": "Webhook",
+        "newAddon": "אירוע תוסף",
+        "instructions": "הוראות",
+        "none": "כבוי",
+        "settings": "הגדרות {name}"
+    },
+    "machineOff": "המכונה לא מגיבה",
+    "steps": {
+        "domain": "דומיין אימייל"
+    }
+}

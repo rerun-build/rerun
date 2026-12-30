@@ -390,9 +390,9 @@
                 "label": "Bu bilgisayar",
                 "description": "Coworker'ların şu an kullandığınız bilgisayarda kullanabilecekleri"
             },
-            "email": {
-                "label": "E-posta",
-                "description": "Coworker'larınızın adresleri."
+            "addons": {
+                "label": "Eklentiler",
+                "description": "Coworker'larınızın çalıştığı hesaplar, numaralar ve adresler"
             }
         },
         "signOut": "Oturumu kapat",

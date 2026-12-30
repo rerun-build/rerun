@@ -99,9 +99,7 @@
             "machine": "머신",
             "storage": "저장 공간",
             "linkedin": "LinkedIn Pro",
-            "whatsapp": "WhatsApp Pro",
-            "slack": "Slack Pro",
-            "telegram": "Telegram Pro"
+            "whatsapp": "WhatsApp Pro"
         },
         "storageValue": "+{gb} GB",
         "accounts": "{count, plural, other {계정 #개}}",

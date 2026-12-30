@@ -189,6 +189,7 @@
         "alternativeLoadFailed": "No se pudo cargar {name}.",
         "signInHint": "Inicia sesión en {host} para que el coworker pueda usar sus herramientas.",
         "searchPlaceholder": "Buscar apps…",
+        "addons": "Complementos",
         "installed": "Instaladas",
         "library": "Biblioteca",
         "libraryHint": "Conecta una nueva app.",
@@ -456,11 +457,6 @@
                 "blurb": "Música, efectos y voces",
                 "help": "Permite al coworker crear efectos de sonido, ambientes, música instrumental y voces con OpenAI Sound, guardados en sus archivos y reproducidos en el chat. Solo planes de pago de ChatGPT, cada generación se descuenta del plan, y sin canciones ni canto."
             },
-            "meetings": {
-                "label": "Unirse a llamadas",
-                "blurb": "Google Meet",
-                "help": "Permite que el coworker se una a una llamada de Google Meet como participante, con su propio nombre, desde un enlace o una invitación. Responde en el chat de la llamada cuando alguien le habla y después escribe el resumen y las acciones acordadas. Las llamadas necesitan una máquina Medium o más grande."
-            },
             "paidData": {
                 "label": "Leads, datos y medios",
                 "blurb": "Se paga con tus créditos de {brand}",
@@ -530,13 +526,11 @@
         }
     },
     "agentPanelTriggers": {
-        "new": "Nuevo",
         "emptyTitle": "Aún no hay triggers",
         "emptyDescription": "Un trigger da a tu coworker una URL pública. Cada vez que otro servicio la llama, el coworker se ejecuta con los datos recibidos.",
         "summary": "{methods} · {count, plural, one {# llamada} other {# llamadas}}",
         "paused": "en pausa",
-        "neverCalled": "Nunca llamado",
-        "count": "{count, plural, one {# trigger} other {# triggers}}"
+        "neverCalled": "Nunca llamado"
     },
     "triggerEditor": {
         "saveFailed": "No se pudo guardar",

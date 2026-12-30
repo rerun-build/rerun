@@ -23,10 +23,10 @@
             "accepted_invitation": "O invitație este acceptată",
             "invitation_received": "Se primește o invitație"
         },
-        "slackOwnApp": "În Slack, coworkerul este o aplicație proprie, cu numele lui. Adăugați-l din Slack Pro.",
-        "slackOpen": "Deschideți Slack Pro",
-        "telegramOwnApp": "În Telegram, coworkerul este un bot de sine stătător, sub numele său. Atribuiți-i unul din Telegram Pro.",
-        "telegramOpen": "Deschideți Telegram Pro"
+        "slackOwnApp": "În Slack, coworkerul este o aplicație proprie, cu numele lui.",
+        "slackOpen": "Configurați Slack",
+        "telegramOwnApp": "În Telegram, coworkerul este un bot propriu, cu numele lui.",
+        "telegramOpen": "Configurați Telegram"
     },
     "authMethod": {
         "label": {

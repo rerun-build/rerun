@@ -346,15 +346,65 @@
     },
     "addOns": {
         "title": "Suplimente",
-        "connected": "{count, plural, one {# conectat} few {# conectate} other {# conectate}}",
-        "signedOut": "{count, plural, one {# deconectat} few {# deconectate} other {# deconectate}}",
+        "name": {
+            "linkedin": "LinkedIn Pro",
+            "whatsapp": "WhatsApp Pro",
+            "email": "E-mail",
+            "meetings": "Întâlniri",
+            "slack": "Slack",
+            "telegram": "Telegram",
+            "x": "X"
+        },
         "hint": {
             "linkedin": "Prospectare pe LinkedIn",
             "whatsapp": "Răspunsuri pe WhatsApp",
-            "slack": "Intrare în Slack-ul dvs.",
-            "telegram": "Un bot Telegram per coworker",
-            "x": "Postări pe X, plătite per post"
-        }
+            "email": "O adresă pentru fiecare coworker",
+            "meetings": "Coworkerii intră în apelurile dvs.",
+            "slack": "Coworkerii intră în Slack-ul dvs.",
+            "telegram": "Un bot Telegram pentru fiecare coworker",
+            "x": "Publicați pe X"
+        },
+        "accounts": "{count, plural, =0 {Niciunul} one {# cont} few {# conturi} other {# de conturi}}",
+        "signedOut": "{count, plural, one {# deconectat} few {# deconectate} other {# deconectate}}",
+        "coworkers": "{count, plural, =0 {Niciun coworker} one {# coworker} few {# coworkeri} other {# de coworkeri}}",
+        "connection": "Conexiune",
+        "usedBy": "Folosit de",
+        "domain": "Domeniu",
+        "wakes": "Se trezește la",
+        "wakesOn": "Se trezește la: {event}",
+        "events": {
+            "message": "Mesaj nou",
+            "invitationReceived": "Invitație primită",
+            "invitationAccepted": "Invitație acceptată",
+            "mail": "E-mail nou",
+            "meetingInvite": "Invitație la întâlnire",
+            "dm": "Mesaj direct",
+            "mention": "Mențiune",
+            "thread": "Răspuns în firul său",
+            "reply": "Răspuns adresat lui",
+            "command": "Comandă"
+        },
+        "cost": {
+            "title": "Cost",
+            "free": "Gratuit",
+            "included": "Inclus",
+            "monthly": "Lunar",
+            "credits": "Credite per utilizare",
+            "credit": "{credits, plural, one {# credit} few {# credite} other {# de credite}}",
+            "rates": {
+                "post": "Publicare",
+                "postWithLink": "Publicare cu link",
+                "dm": "Trimitere DM",
+                "dmRead": "Citire DM",
+                "postRead": "Citire postare",
+                "userRead": "Citire profil"
+            }
+        },
+        "mailOff": "Acest spațiu de lucru nu primește e-mailuri.",
+        "unreached": "Adresa de e-mail este dezactivată",
+        "machineOff": "Mașina nu răspunde",
+        "moreOnWeb": "Mai multe setări pe {host}",
+        "saveFailed": "Salvarea nu a reușit"
     },
     "email": {
         "title": "E-mail",

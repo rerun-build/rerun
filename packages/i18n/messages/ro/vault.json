@@ -192,7 +192,7 @@
         "incomplete": "Dați serverului un nume și o adresă sau o comandă"
     },
     "paid": {
-        "managedInApp": "Locul și facturarea sa se gestionează în fereastra {provider} din meniul Aplicații.",
+        "openInAddons": "Gestionați în Suplimente",
         "paused": "În pauză",
         "connecting": "Se conectează",
         "disconnectDescription": "Coworkerii săi pierd imediat instrumentele {provider}. Locul rămâne în planul dumneavoastră, pregătit pentru alt cont.",

@@ -1,0 +1,117 @@
+{
+    "title": "Eklentiler",
+    "empty": "Kullanılabilir eklenti yok",
+    "name": {
+        "linkedin": "LinkedIn Pro",
+        "whatsapp": "WhatsApp Pro",
+        "email": "E-posta",
+        "meetings": "Toplantılar",
+        "slack": "Slack",
+        "telegram": "Telegram",
+        "x": "X"
+    },
+    "pitch": {
+        "linkedin": "LinkedIn'de müşteri bulun",
+        "whatsapp": "WhatsApp'ta yanıtlayın",
+        "email": "Her coworker'a bir adres",
+        "meetings": "Coworker'lar görüşmelerinize katılır",
+        "slack": "Coworker'lar Slack'inize katılır",
+        "telegram": "Her coworker'a bir Telegram botu",
+        "x": "X'te paylaş"
+    },
+    "summary": {
+        "both": "{what} · {who}",
+        "accounts": "{count, plural, one {# hesap} other {# hesap}}",
+        "numbers": "{count, plural, one {# numara} other {# numara}}",
+        "coworkers": "{count, plural, =0 {coworker yok} one {# coworker} other {# coworker}}",
+        "everyCoworker": "tüm coworker'lar",
+        "signedOut": "{count, plural, one {# oturum kapalı} other {# oturum kapalı}}"
+    },
+    "cost": {
+        "title": "Maliyet",
+        "free": "Ücretsiz",
+        "included": "Dahil",
+        "credits": "Kullanım başına kredi",
+        "monthly": {
+            "account": "Hesap başına {price}/ay",
+            "number": "Numara başına {price}/ay"
+        },
+        "credit": "{credits, plural, one {# kredi} other {# kredi}}",
+        "rates": {
+            "post": "Paylaşım",
+            "postWithLink": "Bağlantılı paylaşım",
+            "dm": "DM gönderme",
+            "dmRead": "DM okuma",
+            "postRead": "Gönderi okuma",
+            "userRead": "Profil okuma"
+        }
+    },
+    "connect": "Bağla",
+    "connection": {
+        "title": "Bağlantı",
+        "add": "Ekle",
+        "connected": "Bağlı",
+        "signedOut": "Oturum kapalı",
+        "paused": "Duraklatıldı",
+        "connecting": "Bağlanıyor",
+        "reconnect": "Yeniden bağla",
+        "disconnect": "Bağlantıyı kes",
+        "openInVault": "Vault'ta aç",
+        "options": "Seçenekler: {name}"
+    },
+    "coworkers": {
+        "title": "Coworker'lar"
+    },
+    "wake": {
+        "title": "Şunlarla uyanır",
+        "label": "{event} olunca {name} uyanır",
+        "mailOff": "E-posta alma kapalı",
+        "unreached": "E-posta adresi kapalı",
+        "events": {
+            "message": "Yeni mesaj",
+            "invitationReceived": "Davet alındı",
+            "invitationAccepted": "Davet kabul edildi",
+            "mail": "Yeni e-posta",
+            "meetingInvite": "Toplantı daveti",
+            "dm": "Doğrudan mesaj",
+            "mention": "Bahsetme",
+            "thread": "Kendi ileti dizisinde yanıt",
+            "reply": "Ona verilen yanıt",
+            "command": "Komut"
+        }
+    },
+    "rules": {
+        "title": "Kurallar",
+        "askBeforePosting": "Paylaşmadan önce sor",
+        "receivesMail": "E-posta al",
+        "whoAnswers": "Kim yanıtlar",
+        "chats": "Okuyabildiği sohbetler",
+        "callsAtOnce": "Aynı anda görüşme",
+        "callsAtOnceValue": "{machine, select, small {Küçük} medium {Orta} large {Büyük} other {{machine}}} makinede {calls}",
+        "channels": "Kanallar",
+        "groups": "Gruplar",
+        "everyPlace": "Tümü",
+        "whoCanWrite": "Kimler yazabilir",
+        "mail": {
+            "open": "Açık",
+            "strict": "Sıkı"
+        },
+        "whoAnswersValue": "{senders, plural, =0 {{others, select, everyone {Numaranın tüm coworker'ları} nobody {Hiç kimse} other {{name}}}} one {# gönderen, ardından {others, select, everyone {numaranın tüm coworker'ları} nobody {hiç kimse} other {{name}}}} other {# gönderen, ardından {others, select, everyone {numaranın tüm coworker'ları} nobody {hiç kimse} other {{name}}}}}",
+        "chatsValue": "{count, plural, =0 {Tümü} one {# coworker için sınırlı} other {# coworker için sınırlı}}",
+        "noPlace": "Yok"
+    },
+    "triggers": {
+        "addons": "Eklentiler",
+        "webhooks": "Webhook'lar",
+        "new": "Yeni",
+        "newWebhook": "Webhook",
+        "newAddon": "Eklenti olayı",
+        "instructions": "Talimatlar",
+        "none": "Kapalı",
+        "settings": "Ayarlar: {name}"
+    },
+    "machineOff": "Makine yanıt vermiyor",
+    "steps": {
+        "domain": "E-posta alan adı"
+    }
+}

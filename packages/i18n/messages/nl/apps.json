@@ -1,18 +1,4 @@
 {
-    "menu": {
-        "title": "Add-ons",
-        "heading": "Je coworkers kunnen deze apps gebruiken",
-        "connected": "{count, plural, one {# gekoppeld} other {# gekoppeld}}",
-        "signedOut": "{count, plural, one {# afgemeld} other {# afgemeld}}",
-        "add": "Toevoegen",
-        "hint": {
-            "linkedin": "Prospecteren op LinkedIn",
-            "whatsapp": "Antwoorden op WhatsApp",
-            "slack": "Je Slack in",
-            "telegram": "Praat via Telegram",
-            "x": "Posten op X, per post betaald"
-        }
-    },
     "linkedToRerun": "{provider} gekoppeld aan {brand}",
     "slotPrice": {
         "monthly": "{price}/mnd",
@@ -58,12 +44,6 @@
         },
         "lifetimeSlot": {
             "detail": "Maandelijks gefactureerd, los van je lifetime-abonnement"
-        },
-        "perCoworker": {
-            "subscriberTrial": "Daarna {price} per coworker, gefactureerd met je abonnement",
-            "workspaceTrial": "Daarna {price} per coworker, bovenop je Pro-abonnement ({planPrice})",
-            "lifetimeTrial": "Daarna {price} per coworker, maandelijks gefactureerd",
-            "buySlot": "{price} per coworker"
         }
     },
     "connectHint": {
@@ -137,9 +117,7 @@
         "freeSlotHint": {
             "subscriberTrial": "Koppel een account, {days} dagen gratis",
             "workspaceTrial": "Koppel een account, $0 tijdens je proefperiode",
-            "default": "Koppel een {provider}-account om hem te vullen",
-            "slack": "Voeg een coworker toe aan Slack om hem te vullen",
-            "telegram": "Voeg een coworker toe aan Telegram om hem te vullen"
+            "default": "Koppel een {provider}-account om hem te vullen"
         },
         "addAnother": "Nog een account toevoegen",
         "addAnotherCoworker": "Nog een coworker toevoegen",
@@ -179,7 +157,9 @@
         "giveBack": "Teruggeven",
         "giveBackTitle": "Deze {provider}-plek teruggeven?",
         "giveBackDescription": "Vanaf je volgende verlenging wordt hij niet meer gefactureerd, en tot dan kun je hem gewoon gebruiken.",
-        "openBot": "@{username} openen in Telegram"
+        "openBot": "@{username} openen in Telegram",
+        "disconnectDescriptionSlack": "Hij verlaat je Slack meteen.",
+        "disconnectDescriptionTelegram": "Zijn bot antwoordt meteen niet meer."
     },
     "success": {
         "connectedIcon": "{provider} gekoppeld",
@@ -265,13 +245,7 @@
         "slots": "gegeven door {organization}",
         "given": "Gegeven door {organization}",
         "full": "Alle accounts zijn in gebruik",
-        "fullCoworkers": "Alle Slack-slots zijn in gebruik",
         "askMore": "Vraag {organization} om een account toe te voegen",
-        "askMoreCoworker": "Vraag {organization} om nog een Slack-slot",
-        "disconnectDescription": "De coworkers verliezen meteen hun {provider}-tools. De plek blijft vrij voor een ander account.",
-        "disconnectDescriptionCoworker": "Hij verlaat je Slack meteen. Zijn plek blijft vrij voor een andere coworker.",
-        "fullTelegram": "Elk Telegram-slot is in gebruik",
-        "askMoreTelegram": "Vraag {organization} om nog een Telegram-slot",
-        "disconnectDescriptionTelegram": "Zijn bot antwoordt meteen niet meer. Zijn slot blijft vrij voor een andere coworker."
+        "disconnectDescription": "De coworkers verliezen meteen hun {provider}-tools. De plek blijft vrij voor een ander account."
     }
 }

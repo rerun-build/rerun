@@ -1,0 +1,117 @@
+{
+    "title": "Suplimente",
+    "empty": "Niciun supliment disponibil",
+    "name": {
+        "linkedin": "LinkedIn Pro",
+        "whatsapp": "WhatsApp Pro",
+        "email": "E-mail",
+        "meetings": "Întâlniri",
+        "slack": "Slack",
+        "telegram": "Telegram",
+        "x": "X"
+    },
+    "pitch": {
+        "linkedin": "Prospectare din LinkedIn",
+        "whatsapp": "Răspundeți pe WhatsApp",
+        "email": "O adresă pentru fiecare coworker",
+        "meetings": "Coworkerii intră în apelurile dvs.",
+        "slack": "Coworkerii intră în Slack-ul dvs.",
+        "telegram": "Un bot Telegram pentru fiecare coworker",
+        "x": "Publicați pe X"
+    },
+    "summary": {
+        "both": "{what} · {who}",
+        "accounts": "{count, plural, one {# cont} few {# conturi} other {# de conturi}}",
+        "numbers": "{count, plural, one {# număr} few {# numere} other {# de numere}}",
+        "coworkers": "{count, plural, =0 {niciun coworker} one {# coworker} few {# coworkeri} other {# de coworkeri}}",
+        "everyCoworker": "toți coworkerii",
+        "signedOut": "{count, plural, one {# deconectat} few {# deconectate} other {# de deconectate}}"
+    },
+    "cost": {
+        "title": "Cost",
+        "free": "Gratuit",
+        "included": "Inclus",
+        "credits": "Credite per utilizare",
+        "monthly": {
+            "account": "{price}/lună per cont",
+            "number": "{price}/lună per număr"
+        },
+        "credit": "{credits, plural, one {# credit} few {# credite} other {# de credite}}",
+        "rates": {
+            "post": "Publicare",
+            "postWithLink": "Publicare cu link",
+            "dm": "Trimitere DM",
+            "dmRead": "Citire DM",
+            "postRead": "Citire postare",
+            "userRead": "Citire profil"
+        }
+    },
+    "connect": "Conectați",
+    "connection": {
+        "title": "Conexiune",
+        "add": "Adăugați",
+        "connected": "Conectat",
+        "signedOut": "Deconectat",
+        "paused": "În pauză",
+        "connecting": "Se conectează",
+        "reconnect": "Reconectați",
+        "disconnect": "Deconectați",
+        "openInVault": "Deschideți în Vault",
+        "options": "Opțiuni: {name}"
+    },
+    "coworkers": {
+        "title": "Coworkeri"
+    },
+    "wake": {
+        "title": "Se trezește la",
+        "label": "{event} trezește {name}",
+        "mailOff": "Primirea e oprită",
+        "unreached": "Adresa de e-mail este dezactivată",
+        "events": {
+            "message": "Mesaj nou",
+            "invitationReceived": "Invitație primită",
+            "invitationAccepted": "Invitație acceptată",
+            "mail": "E-mail nou",
+            "meetingInvite": "Invitație la întâlnire",
+            "dm": "Mesaj direct",
+            "mention": "Mențiune",
+            "thread": "Răspuns în firul său",
+            "reply": "Răspuns adresat lui",
+            "command": "Comandă"
+        }
+    },
+    "rules": {
+        "title": "Reguli",
+        "askBeforePosting": "Întrebați înainte",
+        "receivesMail": "Primire e-mailuri",
+        "whoAnswers": "Cine răspunde",
+        "chats": "Chaturi accesibile",
+        "callsAtOnce": "Apeluri simultane",
+        "callsAtOnceValue": "{calls} pe o mașină {machine, select, small {mică} medium {medie} large {mare} other {{machine}}}",
+        "channels": "Canale",
+        "groups": "Grupuri",
+        "everyPlace": "Toate",
+        "whoCanWrite": "Cine poate scrie",
+        "mail": {
+            "open": "Deschis",
+            "strict": "Strict"
+        },
+        "whoAnswersValue": "{senders, plural, =0 {{others, select, everyone {Toți coworkerii săi} nobody {Nimeni} other {{name}}}} one {# expeditor, apoi {others, select, everyone {toți coworkerii săi} nobody {nimeni} other {{name}}}} few {# expeditori, apoi {others, select, everyone {toți coworkerii săi} nobody {nimeni} other {{name}}}} other {# de expeditori, apoi {others, select, everyone {toți coworkerii săi} nobody {nimeni} other {{name}}}}}",
+        "chatsValue": "{count, plural, =0 {Toate} one {Limitat pentru # coworker} few {Limitat pentru # coworkeri} other {Limitat pentru # de coworkeri}}",
+        "noPlace": "Niciunul"
+    },
+    "triggers": {
+        "addons": "Suplimente",
+        "webhooks": "Webhook-uri",
+        "new": "Nou",
+        "newWebhook": "Webhook",
+        "newAddon": "Eveniment de supliment",
+        "instructions": "Instrucțiuni",
+        "none": "Dezactivat",
+        "settings": "Setări: {name}"
+    },
+    "machineOff": "Mașina nu răspunde",
+    "steps": {
+        "domain": "Domeniu de e-mail"
+    }
+}

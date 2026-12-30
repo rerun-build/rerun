@@ -346,15 +346,65 @@
     },
     "addOns": {
         "title": "アドオン",
-        "connected": "{count, plural, other {#件接続済み}}",
-        "signedOut": "{count, plural, other {#件ログアウト}}",
+        "name": {
+            "linkedin": "LinkedIn Pro",
+            "whatsapp": "WhatsApp Pro",
+            "email": "メール",
+            "meetings": "ミーティング",
+            "slack": "Slack",
+            "telegram": "Telegram",
+            "x": "X"
+        },
         "hint": {
             "linkedin": "LinkedInで見込み客探し",
             "whatsapp": "WhatsAppで返信",
-            "slack": "Slackに参加",
+            "email": "コワーカーごとのアドレス",
+            "meetings": "コワーカーが通話に参加",
+            "slack": "コワーカーがSlackに参加",
             "telegram": "コワーカーごとのTelegramボット",
-            "x": "Xに投稿、1件ごとに課金"
-        }
+            "x": "Xに投稿"
+        },
+        "accounts": "{count, plural, =0 {なし} other {#アカウント}}",
+        "signedOut": "{count, plural, other {#件ログアウト}}",
+        "coworkers": "{count, plural, =0 {コワーカーなし} other {#人のコワーカー}}",
+        "connection": "接続",
+        "usedBy": "使用中のコワーカー",
+        "domain": "ドメイン",
+        "wakes": "起動条件",
+        "wakesOn": "起動条件：{event}",
+        "events": {
+            "message": "新着メッセージ",
+            "invitationReceived": "招待の受信",
+            "invitationAccepted": "招待の承認",
+            "mail": "新着メール",
+            "meetingInvite": "ミーティングの招待",
+            "dm": "ダイレクトメッセージ",
+            "mention": "メンション",
+            "thread": "そのスレッドへの返信",
+            "reply": "本人への返信",
+            "command": "コマンド"
+        },
+        "cost": {
+            "title": "費用",
+            "free": "無料",
+            "included": "プランに含まれる",
+            "monthly": "月額",
+            "credits": "利用ごとにクレジット",
+            "credit": "{credits, plural, other {#クレジット}}",
+            "rates": {
+                "post": "投稿",
+                "postWithLink": "リンク付き投稿",
+                "dm": "DMを送信",
+                "dmRead": "DMを読む",
+                "postRead": "投稿を読む",
+                "userRead": "プロフィールを読む"
+            }
+        },
+        "mailOff": "このワークスペースはメールを受信しません。",
+        "unreached": "メールアドレスがオフ",
+        "machineOff": "マシンが応答していません",
+        "moreOnWeb": "その他の設定は{host}で",
+        "saveFailed": "保存できませんでした"
     },
     "email": {
         "title": "メール",

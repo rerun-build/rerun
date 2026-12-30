@@ -1,18 +1,4 @@
 {
-    "menu": {
-        "title": "Tiện ích bổ sung",
-        "heading": "Coworker của bạn có thể dùng các ứng dụng này",
-        "connected": "{count, plural, other {# đã kết nối}}",
-        "signedOut": "{count, plural, other {# đã đăng xuất}}",
-        "add": "Thêm",
-        "hint": {
-            "linkedin": "Tìm khách trên LinkedIn",
-            "whatsapp": "Trả lời trên WhatsApp",
-            "slack": "Tham gia Slack của bạn",
-            "telegram": "Trò chuyện trên Telegram",
-            "x": "Đăng lên X, trả theo bài"
-        }
-    },
     "linkedToRerun": "{provider} được liên kết với {brand}",
     "slotPrice": {
         "monthly": "{price}/tháng",
@@ -58,12 +44,6 @@
         },
         "lifetimeSlot": {
             "detail": "Tính theo tháng, tách biệt với gói trọn đời của bạn"
-        },
-        "perCoworker": {
-            "subscriberTrial": "Sau đó {price} mỗi coworker, tính cùng gói của bạn",
-            "workspaceTrial": "Sau đó {price} mỗi coworker, cộng thêm vào gói Pro của bạn ({planPrice})",
-            "lifetimeTrial": "Sau đó {price} mỗi coworker, tính theo tháng",
-            "buySlot": "{price} mỗi coworker"
         }
     },
     "connectHint": {
@@ -137,9 +117,7 @@
         "freeSlotHint": {
             "subscriberTrial": "Kết nối một tài khoản, miễn phí {days} ngày",
             "workspaceTrial": "Kết nối một tài khoản, 0 $ trong thời gian dùng thử",
-            "default": "Kết nối một tài khoản {provider} để dùng slot này",
-            "slack": "Thêm một coworker vào Slack để dùng slot này",
-            "telegram": "Thêm một coworker vào Telegram để lấp chỗ"
+            "default": "Kết nối một tài khoản {provider} để dùng slot này"
         },
         "addAnother": "Thêm tài khoản khác",
         "addAnotherCoworker": "Thêm coworker khác",
@@ -179,7 +157,9 @@
         "giveBack": "Trả lại",
         "giveBackTitle": "Trả lại slot {provider} này?",
         "giveBackDescription": "Slot sẽ không bị tính phí từ kỳ gia hạn tiếp theo và vẫn dùng được đến lúc đó.",
-        "openBot": "Mở @{username} trong Telegram"
+        "openBot": "Mở @{username} trong Telegram",
+        "disconnectDescriptionSlack": "Coworker rời Slack của bạn ngay.",
+        "disconnectDescriptionTelegram": "Bot của coworker ngừng trả lời ngay."
     },
     "success": {
         "connectedIcon": "Đã kết nối {provider}",
@@ -265,13 +245,7 @@
         "slots": "do {organization} cấp",
         "given": "Do {organization} cấp",
         "full": "Tất cả tài khoản đang được dùng",
-        "fullCoworkers": "Mọi chỗ Slack đều đã được dùng",
         "askMore": "Nhờ {organization} thêm một tài khoản",
-        "askMoreCoworker": "Nhờ {organization} thêm một chỗ Slack",
-        "disconnectDescription": "Các coworker của tài khoản này mất công cụ {provider} ngay lập tức. Chỗ của nó được để trống cho tài khoản khác.",
-        "disconnectDescriptionCoworker": "Coworker rời Slack của bạn ngay lập tức. Chỗ của nó vẫn trống cho một coworker khác.",
-        "fullTelegram": "Mọi chỗ Telegram đều đã được dùng",
-        "askMoreTelegram": "Nhờ {organization} thêm một chỗ Telegram",
-        "disconnectDescriptionTelegram": "Bot của coworker này ngừng trả lời ngay. Chỗ của nó vẫn trống cho coworker khác."
+        "disconnectDescription": "Các coworker của tài khoản này mất công cụ {provider} ngay lập tức. Chỗ của nó được để trống cho tài khoản khác."
     }
 }

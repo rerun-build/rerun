@@ -192,7 +192,7 @@
         "incomplete": "서버에 이름과 주소 또는 명령을 지정하세요"
     },
     "paid": {
-        "managedInApp": "슬롯과 결제는 앱 메뉴의 {provider} 창에서 관리해요.",
+        "openInAddons": "애드온에서 관리",
         "paused": "일시 중지됨",
         "connecting": "연결 중",
         "disconnectDescription": "이 계정을 쓰는 동료는 바로 {provider} 도구를 잃어요. 슬롯은 요금제에 남아 다른 계정에 쓸 수 있어요.",

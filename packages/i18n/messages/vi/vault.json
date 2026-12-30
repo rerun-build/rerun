@@ -192,7 +192,7 @@
         "incomplete": "Hãy đặt tên và nhập địa chỉ hoặc lệnh cho máy chủ"
     },
     "paid": {
-        "managedInApp": "Slot và thanh toán của nó nằm trong cửa sổ {provider} ở menu Ứng dụng.",
+        "openInAddons": "Mở Tiện ích bổ sung",
         "paused": "Đã tạm dừng",
         "connecting": "Đang kết nối",
         "disconnectDescription": "Các coworker sẽ mất ngay công cụ {provider}. Slot vẫn nằm trong gói của bạn, sẵn sàng cho tài khoản khác.",

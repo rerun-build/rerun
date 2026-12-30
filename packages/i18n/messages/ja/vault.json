@@ -192,7 +192,7 @@
         "incomplete": "サーバーに名前と、アドレスまたはコマンドを入力してください"
     },
     "paid": {
-        "managedInApp": "枠と請求は、アプリメニューの{provider}ウィンドウで管理します。",
+        "openInAddons": "アドオンで管理",
         "paused": "一時停止中",
         "connecting": "接続中",
         "disconnectDescription": "コワーカーは{provider}のツールをすぐに使えなくなります。枠はプランに残り、別のアカウントで使用できます。",

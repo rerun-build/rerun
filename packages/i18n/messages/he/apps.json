@@ -1,18 +1,4 @@
 {
-    "menu": {
-        "title": "תוספים",
-        "heading": "העמיתים שלך יכולים להשתמש באפליקציות האלה",
-        "connected": "{count, plural, one {חשבון אחד מחובר} two {# חשבונות מחוברים} other {# חשבונות מחוברים}}",
-        "signedOut": "{count, plural, one {חשבון אחד מנותק} two {# חשבונות מנותקים} other {# חשבונות מנותקים}}",
-        "add": "הוספה",
-        "hint": {
-            "linkedin": "איתור לקוחות ב-LinkedIn",
-            "whatsapp": "מענה ב-WhatsApp",
-            "slack": "הצטרפות ל-Slack שלך",
-            "telegram": "לדבר ב-Telegram",
-            "x": "פרסום ב-X, תשלום לפי פוסט"
-        }
-    },
     "linkedToRerun": "{provider} מקושר ל-{brand}",
     "slotPrice": {
         "monthly": "{price}/חודש",
@@ -58,12 +44,6 @@
         },
         "lifetimeSlot": {
             "detail": "בחיוב חודשי, בנפרד מתוכנית ה-lifetime שלך"
-        },
-        "perCoworker": {
-            "subscriberTrial": "לאחר מכן {price} לכל עמית, בחיוב יחד עם התוכנית שלך",
-            "workspaceTrial": "לאחר מכן {price} לכל עמית, בנוסף לתוכנית Pro שלך ({planPrice})",
-            "lifetimeTrial": "לאחר מכן {price} לכל עמית, בחיוב חודשי",
-            "buySlot": "{price} לכל עמית"
         }
     },
     "connectHint": {
@@ -137,9 +117,7 @@
         "freeSlotHint": {
             "subscriberTrial": "לחבר חשבון, בחינם למשך {days} ימים",
             "workspaceTrial": "לחבר חשבון, $0 בתקופת הניסיון",
-            "default": "לחבר חשבון {provider} כדי למלא אותה",
-            "slack": "אפשר להוסיף עמית ל-Slack כדי למלא את המשבצת",
-            "telegram": "אפשר להוסיף עמית ל-Telegram כדי למלא את המשבצת"
+            "default": "לחבר חשבון {provider} כדי למלא אותה"
         },
         "addAnother": "להוסיף חשבון נוסף",
         "addAnotherCoworker": "להוסיף עמית נוסף",
@@ -179,7 +157,9 @@
         "giveBack": "להחזיר",
         "giveBackTitle": "להחזיר את משבצת ה-{provider} הזו?",
         "giveBackDescription": "היא לא תחויב עוד החל מהחידוש הבא, ונשארת זמינה עד אז.",
-        "openBot": "לפתוח את @{username} ב-Telegram"
+        "openBot": "לפתוח את @{username} ב-Telegram",
+        "disconnectDescriptionSlack": "הוא יוצא מה-Slack שלך מיד.",
+        "disconnectDescriptionTelegram": "הבוט שלו מפסיק לענות מיד."
     },
     "success": {
         "connectedIcon": "{provider} מחובר",
@@ -265,13 +245,7 @@
         "slots": "ניתן על ידי {organization}",
         "given": "ניתן על ידי {organization}",
         "full": "כל החשבונות בשימוש",
-        "fullCoworkers": "כל משבצות Slack בשימוש",
         "askMore": "בקשו מ-{organization} להוסיף חשבון",
-        "askMoreCoworker": "בקשו מ-{organization} משבצת Slack נוספת",
-        "disconnectDescription": "ה-coworkers שלו מאבדים מיד את הכלים של {provider}. המקום שלו נשאר פנוי לחשבון אחר.",
-        "disconnectDescriptionCoworker": "הוא עוזב את ה-Slack שלך מיד. המקום שלו נשאר פנוי לעמית אחר.",
-        "fullTelegram": "כל משבצות Telegram בשימוש",
-        "askMoreTelegram": "לבקש מ-{organization} משבצת Telegram נוספת",
-        "disconnectDescriptionTelegram": "הבוט שלו מפסיק לענות מיד. המשבצת נשארת פנויה לעמית אחר."
+        "disconnectDescription": "ה-coworkers שלו מאבדים מיד את הכלים של {provider}. המקום שלו נשאר פנוי לחשבון אחר."
     }
 }

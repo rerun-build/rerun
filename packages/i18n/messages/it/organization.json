@@ -1375,15 +1375,10 @@
         "discard": "Scarta",
         "fewer": "Un account in meno per {app}",
         "more": "Un account in più per {app}",
-        "fewerCoworker": "Un coworker in meno per {app}",
-        "moreCoworker": "Un coworker in più per {app}",
         "workspace": {
             "connected": "{accounts} di {slots, plural, one {# account} other {# account}} collegati",
             "none": "Ancora nessun account collegato",
-            "coworkers": "{coworkers} di {slots, plural, one {# coworker} other {# coworker}} in Slack",
-            "noCoworker": "Ancora nessun coworker in Slack",
             "price": "{price} per account al mese",
-            "pricePerCoworker": "{price} per coworker al mese",
             "hint": "Aggiunto ogni mese alla tua fattura white label. Il tuo cliente usa fino a quanto gli assegni, con il tuo brand.",
             "hintManual": "Aggiunto ogni mese alla fattura del tuo contratto. Il tuo cliente usa fino a quanto gli assegni, con il tuo brand."
         }

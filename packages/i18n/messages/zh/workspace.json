@@ -53,11 +53,6 @@
                 "error": "验证失败",
                 "verified": "已验证"
             }
-        },
-        "inboundMail": {
-            "label": "邮箱",
-            "title": "同事接收邮件",
-            "description": "包括 Chief of Staff"
         }
     },
     "access": {

@@ -346,15 +346,65 @@
     },
     "addOns": {
         "title": "附加应用",
-        "connected": "{count, plural, other {已连接 # 个}}",
-        "signedOut": "{count, plural, other {已退出 # 个}}",
+        "name": {
+            "linkedin": "LinkedIn Pro",
+            "whatsapp": "WhatsApp Pro",
+            "email": "邮件",
+            "meetings": "会议",
+            "slack": "Slack",
+            "telegram": "Telegram",
+            "x": "X"
+        },
         "hint": {
             "linkedin": "在 LinkedIn 上开发客户",
             "whatsapp": "在 WhatsApp 上回复",
-            "slack": "加入你的 Slack",
+            "email": "每位同事一个邮箱地址",
+            "meetings": "同事加入您的通话",
+            "slack": "同事加入您的 Slack",
             "telegram": "每位同事一个 Telegram 机器人",
-            "x": "在 X 发帖，按帖计费"
-        }
+            "x": "在 X 上发帖"
+        },
+        "accounts": "{count, plural, =0 {无} other {# 个账号}}",
+        "signedOut": "{count, plural, other {已退出 # 个}}",
+        "coworkers": "{count, plural, =0 {没有同事} other {# 位同事}}",
+        "connection": "连接",
+        "usedBy": "使用者",
+        "domain": "域名",
+        "wakes": "唤醒条件",
+        "wakesOn": "唤醒条件：{event}",
+        "events": {
+            "message": "新消息",
+            "invitationReceived": "收到邀请",
+            "invitationAccepted": "邀请已接受",
+            "mail": "新邮件",
+            "meetingInvite": "会议邀请",
+            "dm": "私信",
+            "mention": "提及",
+            "thread": "在其话题中回复",
+            "reply": "回复它",
+            "command": "命令"
+        },
+        "cost": {
+            "title": "费用",
+            "free": "免费",
+            "included": "已包含",
+            "monthly": "按月",
+            "credits": "按使用量扣积分",
+            "credit": "{credits, plural, other {# 积分}}",
+            "rates": {
+                "post": "发帖",
+                "postWithLink": "带链接发帖",
+                "dm": "发送私信",
+                "dmRead": "读取私信",
+                "postRead": "读取帖子",
+                "userRead": "读取个人资料"
+            }
+        },
+        "mailOff": "此工作区不接收邮件。",
+        "unreached": "其邮箱地址已关闭",
+        "machineOff": "机器无响应",
+        "moreOnWeb": "更多设置请前往 {host}",
+        "saveFailed": "无法保存"
     },
     "email": {
         "title": "邮箱",

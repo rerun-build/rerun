@@ -53,11 +53,6 @@
                 "error": "Kiểm tra thất bại",
                 "verified": "Đã xác minh"
             }
-        },
-        "inboundMail": {
-            "label": "Email",
-            "title": "Coworker nhận thư",
-            "description": "Gồm cả Chief of Staff"
         }
     },
     "access": {

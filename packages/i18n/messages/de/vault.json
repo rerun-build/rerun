@@ -192,7 +192,7 @@
         "incomplete": "Gib dem Server einen Namen und eine Adresse oder einen Befehl"
     },
     "paid": {
-        "managedInApp": "Slot und Abrechnung verwaltest du im Fenster {provider} des Apps-Menüs.",
+        "openInAddons": "In Add-ons verwalten",
         "paused": "Pausiert",
         "connecting": "Verbindet",
         "disconnectDescription": "Seine Coworker verlieren sofort ihre {provider}-Tools. Der Slot bleibt in deinem Plan, bereit für ein anderes Konto.",

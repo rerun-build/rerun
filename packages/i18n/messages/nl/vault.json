@@ -192,7 +192,7 @@
         "incomplete": "Geef de server een naam en een adres of commando"
     },
     "paid": {
-        "managedInApp": "Het slot en de facturering staan in het {provider}-venster van het menu Apps.",
+        "openInAddons": "Beheren in Add-ons",
         "paused": "Gepauzeerd",
         "connecting": "Verbinden…",
         "disconnectDescription": "De coworkers verliezen meteen hun {provider}-tools. Het slot blijft in je abonnement, klaar voor een ander account.",

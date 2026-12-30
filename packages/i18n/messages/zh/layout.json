@@ -390,9 +390,9 @@
                 "label": "这台电脑",
                 "description": "同事可以在您当前使用的电脑上使用的内容"
             },
-            "email": {
-                "label": "邮箱",
-                "description": "同事的邮箱地址。"
+            "addons": {
+                "label": "附加应用",
+                "description": "同事工作所用的账号、号码和地址"
             }
         },
         "signOut": "退出登录",

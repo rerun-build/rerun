@@ -1,18 +1,4 @@
 {
-    "menu": {
-        "title": "Добавки",
-        "heading": "Твоите колеги могат да ползват тези приложения",
-        "connected": "{count, plural, one {# свързан} other {# свързани}}",
-        "signedOut": "{count, plural, one {# излязъл} other {# излезли}}",
-        "add": "Добавяне",
-        "hint": {
-            "linkedin": "Търсене на клиенти в LinkedIn",
-            "whatsapp": "Отговори в WhatsApp",
-            "slack": "Включване в Slack",
-            "telegram": "Разговори в Telegram",
-            "x": "Публикации в X, платени поотделно"
-        }
-    },
     "linkedToRerun": "{provider} е свързан с {brand}",
     "slotPrice": {
         "monthly": "{price}/мес.",
@@ -58,12 +44,6 @@
         },
         "lifetimeSlot": {
             "detail": "Фактурира се месечно, отделно от доживотния ти план"
-        },
-        "perCoworker": {
-            "subscriberTrial": "После {price} на колега, фактурирани с плана ти",
-            "workspaceTrial": "После {price} на колега, върху плана ти Pro ({planPrice})",
-            "lifetimeTrial": "После {price} на колега, фактурирани месечно",
-            "buySlot": "{price} на колега"
         }
     },
     "connectHint": {
@@ -137,9 +117,7 @@
         "freeSlotHint": {
             "subscriberTrial": "Свържи акаунт, безплатно за {days} дни",
             "workspaceTrial": "Свържи акаунт, 0 $ по време на пробния период",
-            "default": "Свържи акаунт в {provider}, за да го заемеш",
-            "slack": "Добави колега в Slack, за да го заемеш",
-            "telegram": "Добави колега в Telegram, за да го заемеш"
+            "default": "Свържи акаунт в {provider}, за да го заемеш"
         },
         "addAnother": "Добавяне на още един акаунт",
         "addAnotherCoworker": "Добавяне на още един колега",
@@ -179,7 +157,9 @@
         "giveBack": "Връщане",
         "giveBackTitle": "Да се върне ли това място за {provider}?",
         "giveBackDescription": "Не се фактурира от следващото подновяване и остава използваемо дотогава.",
-        "openBot": "Отваряне на @{username} в Telegram"
+        "openBot": "Отваряне на @{username} в Telegram",
+        "disconnectDescriptionSlack": "Напуска твоя Slack веднага.",
+        "disconnectDescriptionTelegram": "Ботът му веднага спира да отговаря."
     },
     "success": {
         "connectedIcon": "{provider} е свързан",
@@ -265,13 +245,7 @@
         "slots": "дадени от {organization}",
         "given": "Дадено от {organization}",
         "full": "Всички акаунти са заети",
-        "fullCoworkers": "Всички места в Slack са заети",
         "askMore": "Помоли {organization} да добави акаунт",
-        "askMoreCoworker": "Помоли {organization} за още едно място в Slack",
-        "disconnectDescription": "Колегите му губят инструментите за {provider} веднага. Мястото му остава свободно за друг акаунт.",
-        "disconnectDescriptionCoworker": "Напуска твоя Slack веднага. Мястото му остава свободно за друг колега.",
-        "fullTelegram": "Всички места за Telegram са заети",
-        "askMoreTelegram": "Поискай от {organization} още едно място за Telegram",
-        "disconnectDescriptionTelegram": "Ботът му спира да отговаря веднага. Мястото остава свободно за друг колега."
+        "disconnectDescription": "Колегите му губят инструментите за {provider} веднага. Мястото му остава свободно за друг акаунт."
     }
 }

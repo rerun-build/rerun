@@ -390,9 +390,9 @@
                 "label": "Acest computer",
                 "description": "Ce pot folosi coworkerii pe computerul la care sunteți"
             },
-            "email": {
-                "label": "E-mail",
-                "description": "Adresele coworkerilor."
+            "addons": {
+                "label": "Suplimente",
+                "description": "Conturile, numerele și adresele folosite de coworkerii dvs."
             }
         },
         "signOut": "Deconectați-vă",

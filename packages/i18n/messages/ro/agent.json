@@ -189,6 +189,7 @@
         "alternativeLoadFailed": "{name} nu a putut fi încărcat.",
         "signInHint": "Conectați-vă la {host} pentru ca coworkerul să-i poată folosi instrumentele.",
         "searchPlaceholder": "Căutați aplicații…",
+        "addons": "Suplimente",
         "installed": "Instalate",
         "library": "Bibliotecă",
         "libraryHint": "Conectați o aplicație nouă.",
@@ -456,11 +457,6 @@
                 "blurb": "Muzică, efecte și voci",
                 "help": "Permite coworkerului să creeze efecte sonore, ambianțe, muzică instrumentală și voci cu OpenAI Sound, salvate în fișierele sale și redate în chat. Doar planuri ChatGPT plătite, fiecare generare se scade din plan, fără cântece și fără voce cântată."
             },
-            "meetings": {
-                "label": "Intrare în apeluri",
-                "blurb": "Google Meet",
-                "help": "Permite coworkerului să intre într-un apel Google Meet ca participant, sub propriul nume, dintr-un link sau o invitație. Răspunde în chatul apelului când i se vorbește, apoi scrie rezumatul și acțiunile stabilite. Apelurile necesită o mașină medie sau mai mare."
-            },
             "paidData": {
                 "label": "Lead-uri, date și media",
                 "blurb": "Plătite din creditele {brand}",
@@ -530,13 +526,11 @@
         }
     },
     "agentPanelTriggers": {
-        "new": "Nou",
         "emptyTitle": "Niciun declanșator încă",
         "emptyDescription": "Un declanșator îi oferă coworkerului un URL public. De fiecare dată când un alt serviciu îl apelează, coworkerul rulează cu datele primite.",
         "summary": "{methods} · {count, plural, one {# apel} few {# apeluri} other {# de apeluri}}",
         "paused": "în pauză",
-        "neverCalled": "Încă neapelat",
-        "count": "{count, plural, one {# declanșator} few {# declanșatoare} other {# de declanșatoare}}"
+        "neverCalled": "Încă neapelat"
     },
     "triggerEditor": {
         "saveFailed": "Salvarea a eșuat",

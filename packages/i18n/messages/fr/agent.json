@@ -189,6 +189,7 @@
         "alternativeLoadFailed": "Impossible de charger {name}.",
         "signInHint": "Connectez-vous à {host} pour que le coworker puisse utiliser ses outils.",
         "searchPlaceholder": "Rechercher des apps…",
+        "addons": "Add-ons",
         "installed": "Installées",
         "library": "Bibliothèque",
         "libraryHint": "Connectez une nouvelle app.",
@@ -456,11 +457,6 @@
                 "blurb": "Musique, effets et voix",
                 "help": "Permet au coworker de créer des effets sonores, des ambiances, de la musique instrumentale et des voix avec OpenAI Sound, enregistrés dans ses fichiers et lus dans le chat. Offres ChatGPT payantes seulement, chaque génération est décomptée du forfait, et ni chansons ni chant."
             },
-            "meetings": {
-                "label": "Rejoindre des appels",
-                "blurb": "Google Meet",
-                "help": "Permet au coworker de rejoindre un appel Google Meet comme participant, sous son propre nom, à partir d'un lien ou d'une invitation. Il répond dans le chat de l'appel quand on s'adresse à lui, puis rédige le résumé et les actions convenues. Les appels nécessitent une machine Medium ou plus grande."
-            },
             "paidData": {
                 "label": "Leads, données et médias",
                 "blurb": "Payé avec vos crédits {brand}",
@@ -530,13 +526,11 @@
         }
     },
     "agentPanelTriggers": {
-        "new": "Nouveau",
         "emptyTitle": "Aucun trigger pour l'instant",
         "emptyDescription": "Un trigger donne à votre coworker une URL publique. Chaque fois qu'un autre service l'appelle, le coworker se lance avec les données reçues.",
         "summary": "{methods} · {count, plural, one {# appel} other {# appels}}",
         "paused": "en pause",
-        "neverCalled": "Jamais appelé",
-        "count": "{count, plural, one {# trigger} other {# triggers}}"
+        "neverCalled": "Jamais appelé"
     },
     "triggerEditor": {
         "saveFailed": "Échec de l'enregistrement",

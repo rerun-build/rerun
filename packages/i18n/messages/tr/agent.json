@@ -189,6 +189,7 @@
         "alternativeLoadFailed": "{name} yüklenemedi.",
         "signInHint": "Coworker'ın araçlarını kullanabilmesi için oturum açın: {host}.",
         "searchPlaceholder": "Uygulama ara…",
+        "addons": "Eklentiler",
         "installed": "Kurulu",
         "library": "Kitaplık",
         "libraryHint": "Yeni bir uygulama bağlayın.",
@@ -456,11 +457,6 @@
                 "blurb": "Müzik, efektler ve sesler",
                 "help": "Coworker'ın OpenAI Sound ile ses efektleri, ortam sesleri, enstrümantal müzik ve sesler oluşturmasını sağlar; bunlar dosyalarına kaydedilir ve sohbette çalınır. Yalnızca ücretli ChatGPT planları, her üretim plandan düşülür, şarkı ve vokal yoktur."
             },
-            "meetings": {
-                "label": "Aramalara katıl",
-                "blurb": "Google Meet",
-                "help": "Coworker'ın bir Google Meet aramasına bağlantı veya davet üzerinden kendi adıyla katılımcı olarak katılmasını sağlar. Aramada biri ona seslendiğinde arama sohbetinden yanıt verir, ardından özeti ve kararlaştırılan eylemleri yazar. Aramalar Orta veya daha büyük bir makine gerektirir."
-            },
             "paidData": {
                 "label": "Müşteri adayı, veri, medya",
                 "blurb": "{brand} kredilerinizden ödenir",
@@ -530,13 +526,11 @@
         }
     },
     "agentPanelTriggers": {
-        "new": "Yeni",
         "emptyTitle": "Henüz tetikleyici yok",
         "emptyDescription": "Tetikleyici, coworker'ınıza herkese açık bir URL verir. Başka bir servis bu URL'yi çağırdığında coworker, aldığı verilerle çalışır.",
         "summary": "{methods} · {count, plural, one {# çağrı} other {# çağrı}}",
         "paused": "duraklatıldı",
-        "neverCalled": "Henüz hiç çağrılmadı",
-        "count": "{count, plural, one {# tetikleyici} other {# tetikleyici}}"
+        "neverCalled": "Henüz hiç çağrılmadı"
     },
     "triggerEditor": {
         "saveFailed": "Kaydedilemedi",

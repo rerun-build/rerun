@@ -23,10 +23,10 @@
             "accepted_invitation": "Eine Einladung angenommen wird",
             "invitation_received": "Eine Einladung eingeht"
         },
-        "slackOwnApp": "In Slack ist der Coworker eine eigene App unter seinem Namen. Füge ihn über Slack Pro hinzu.",
-        "slackOpen": "Slack Pro öffnen",
-        "telegramOwnApp": "In Telegram ist der Coworker ein eigener Bot unter seinem Namen. Hol dir dafür einen über Telegram Pro.",
-        "telegramOpen": "Telegram Pro öffnen"
+        "slackOwnApp": "In Slack ist der Coworker eine eigene App unter seinem Namen.",
+        "slackOpen": "Slack einrichten",
+        "telegramOwnApp": "In Telegram ist der Coworker ein eigener Bot unter seinem Namen.",
+        "telegramOpen": "Telegram einrichten"
     },
     "authMethod": {
         "label": {

@@ -192,7 +192,7 @@
         "incomplete": "Dai al server un nome e un indirizzo o un comando"
     },
     "paid": {
-        "managedInApp": "Il suo slot e la fatturazione si trovano nella finestra {provider} del menu App.",
+        "openInAddons": "Gestisci negli Add-on",
         "paused": "In pausa",
         "connecting": "Connessione",
         "disconnectDescription": "I suoi coworker perdono subito i loro strumenti {provider}. Il suo slot resta nel tuo piano, pronto per un altro account.",

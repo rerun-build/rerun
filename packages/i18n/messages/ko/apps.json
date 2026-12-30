@@ -1,18 +1,4 @@
 {
-    "menu": {
-        "title": "애드온",
-        "heading": "동료가 이 앱들을 사용할 수 있어요",
-        "connected": "{count, plural, other {#개 연결됨}}",
-        "signedOut": "{count, plural, other {#개 로그아웃됨}}",
-        "add": "추가",
-        "hint": {
-            "linkedin": "LinkedIn에서 잠재 고객 찾기",
-            "whatsapp": "WhatsApp에서 답장",
-            "slack": "Slack에 참여",
-            "telegram": "Telegram에서 대화",
-            "x": "X에 게시, 게시물당 결제"
-        }
-    },
     "linkedToRerun": "{brand}에 연결된 {provider}",
     "slotPrice": {
         "monthly": "{price}/월",
@@ -58,12 +44,6 @@
         },
         "lifetimeSlot": {
             "detail": "평생 요금제와 별도로 매달 청구"
-        },
-        "perCoworker": {
-            "subscriberTrial": "이후 동료당 {price}, 플랜과 함께 청구",
-            "workspaceTrial": "이후 동료당 {price}, Pro 요금제({planPrice})에 추가",
-            "lifetimeTrial": "이후 동료당 {price}, 매월 청구",
-            "buySlot": "동료당 {price}"
         }
     },
     "connectHint": {
@@ -137,9 +117,7 @@
         "freeSlotHint": {
             "subscriberTrial": "계정을 연결하세요, {days}일 무료",
             "workspaceTrial": "계정을 연결하세요, 체험 중 $0",
-            "default": "{provider} 계정을 연결해 채우세요",
-            "slack": "Slack에 동료를 추가해 이 슬롯을 채우세요",
-            "telegram": "Telegram에 동료를 추가해 채우세요"
+            "default": "{provider} 계정을 연결해 채우세요"
         },
         "addAnother": "다른 계정 추가",
         "addAnotherCoworker": "다른 동료 추가",
@@ -179,7 +157,9 @@
         "giveBack": "반납",
         "giveBackTitle": "이 {provider} 슬롯을 반납할까요?",
         "giveBackDescription": "다음 갱신부터 청구되지 않고, 그때까지는 계속 쓸 수 있어요.",
-        "openBot": "Telegram에서 @{username} 열기"
+        "openBot": "Telegram에서 @{username} 열기",
+        "disconnectDescriptionSlack": "Slack에서 바로 나가요.",
+        "disconnectDescriptionTelegram": "봇이 바로 답장을 멈춰요."
     },
     "success": {
         "connectedIcon": "{provider} 연결됨",
@@ -265,13 +245,7 @@
         "slots": "{organization} 제공",
         "given": "{organization} 제공",
         "full": "모든 계정이 사용 중입니다",
-        "fullCoworkers": "모든 Slack 슬롯이 사용 중입니다",
         "askMore": "{organization}에 계정 추가를 요청하세요",
-        "askMoreCoworker": "{organization}에 Slack 슬롯 추가를 요청하세요",
-        "disconnectDescription": "해당 코워커는 {provider} 도구를 즉시 잃습니다. 자리는 다른 계정을 위해 비워집니다.",
-        "disconnectDescriptionCoworker": "바로 Slack에서 나갑니다. 그 자리는 다른 동료를 위해 비어 있게 됩니다.",
-        "fullTelegram": "Telegram 자리를 모두 사용 중이에요",
-        "askMoreTelegram": "{organization}에 Telegram 자리를 더 요청하세요",
-        "disconnectDescriptionTelegram": "봇이 바로 답변을 멈춰요. 자리는 다른 동료를 위해 비어 있어요."
+        "disconnectDescription": "해당 코워커는 {provider} 도구를 즉시 잃습니다. 자리는 다른 계정을 위해 비워집니다."
     }
 }

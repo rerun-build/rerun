@@ -390,9 +390,9 @@
                 "label": "이 컴퓨터",
                 "description": "지금 쓰는 컴퓨터에서 동료가 사용할 수 있는 항목"
             },
-            "email": {
-                "label": "이메일",
-                "description": "동료의 주소예요."
+            "addons": {
+                "label": "애드온",
+                "description": "동료가 일할 때 쓰는 계정, 번호, 주소"
             }
         },
         "signOut": "로그아웃",

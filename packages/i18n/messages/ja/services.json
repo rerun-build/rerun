@@ -23,10 +23,10 @@
             "accepted_invitation": "招待が承認されたとき",
             "invitation_received": "招待を受け取ったとき"
         },
-        "slackOwnApp": "Slackでは、コワーカーはその名前の独立したアプリになります。Slack Proから追加してください。",
-        "slackOpen": "Slack Proを開く",
-        "telegramOwnApp": "Telegramでは、コワーカーは専用のボットとして、独自の名前で動作します。Telegram Proで作成してください。",
-        "telegramOpen": "Telegram Proを開く"
+        "slackOwnApp": "Slackでは、コワーカーはその名前の独立したアプリになります。",
+        "slackOpen": "Slackを設定",
+        "telegramOwnApp": "Telegramでは、コワーカーはその名前の専用ボットになります。",
+        "telegramOpen": "Telegramを設定"
     },
     "authMethod": {
         "label": {

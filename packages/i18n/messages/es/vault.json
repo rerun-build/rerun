@@ -192,7 +192,7 @@
         "incomplete": "Dale al servidor un nombre y una dirección o un comando"
     },
     "paid": {
-        "managedInApp": "Su slot y su factura se gestionan en la ventana {provider} del menú Apps.",
+        "openInAddons": "Gestionar en Complementos",
         "paused": "En pausa",
         "connecting": "Conectando",
         "disconnectDescription": "Sus coworkers pierden sus herramientas de {provider} al instante. Su slot sigue en tu plan, listo para otra cuenta.",
