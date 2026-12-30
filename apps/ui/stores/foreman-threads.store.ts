@@ -7,6 +7,8 @@ import type { SessionHistoryEntry } from '@rerun/contracts'
 
 // A run that ends writes its status, then its title: one read covers both.
 const REFRESH_DEBOUNCE_MS = 500
+// The first list, once its read failed: nothing is in hand to wait with until the next realtime event.
+const FIRST_READ_RETRY_MS = 5_000
 
 type ForemanThreadsState = {
     // Whose list this is: another account or workspace starts from an empty one.
@@ -59,6 +61,14 @@ function withNewestConversations(held: readonly Conversation[], page: readonly C
 
 let refreshTimer: ReturnType<typeof setTimeout> | null = null
 
+function loadIn(delayMs: number) {
+    if (refreshTimer) clearTimeout(refreshTimer)
+    refreshTimer = setTimeout(() => {
+        refreshTimer = null
+        void useForemanThreadsStore.getState().load()
+    }, delayMs)
+}
+
 const EMPTY_LIST = { conversations: [], archived: [], gone: new Set<string>(), revision: 0 }
 
 export const useForemanThreadsStore = create<ForemanThreadsState>()((set, get) => ({
@@ -98,16 +108,11 @@ export const useForemanThreadsStore = create<ForemanThreadsState>()((set, get) =
         const { owner, onScreen } = get()
         const [rows, archived] = await Promise.all([(onScreen ? readBootPartFor('foremanConversations', onScreen) : readBootPart('foremanConversations')).catch(() => null), readBootPartFor('agentArchived', FOREMAN_AGENT_ID).catch(() => null)])
         if (get().owner !== owner) return
+        if (!rows && !get().revision) loadIn(FIRST_READ_RETRY_MS)
         if (rows) set(state => ({ conversations: withNewestConversations(state.conversations, rows), revision: state.revision + 1 }))
         if (archived) set({ archived: archived.entries })
     },
-    refresh: () => {
-        if (refreshTimer) clearTimeout(refreshTimer)
-        refreshTimer = setTimeout(() => {
-            refreshTimer = null
-            void get().load()
-        }, REFRESH_DEBOUNCE_MS)
-    },
+    refresh: () => loadIn(REFRESH_DEBOUNCE_MS),
     holds: sessionId => get().conversations.some(conversation => conversation.id === sessionId) || get().archived.some(entry => entry.id === sessionId),
 }))
 

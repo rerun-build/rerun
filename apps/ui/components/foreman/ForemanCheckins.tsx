@@ -7,13 +7,14 @@ import { useLocale, useTranslations } from 'next-intl'
 import { type ReactNode, useCallback, useEffect, useState } from 'react'
 import { toast } from 'sonner'
 
-import { clearForemanCheckinsAction, loadForemanCheckinsAction, runForemanCheckinAction, updateForemanCheckinsAction, type LoadedForemanCheckins } from '@/app/api/_actions/foreman-checkins.actions'
+import { clearForemanCheckinsAction, runForemanCheckinAction, updateForemanCheckinsAction, type LoadedForemanCheckins } from '@/app/api/_actions/foreman-checkins.actions'
 import { CardRowButton } from '@/components/agent/sheet/AgentCard'
 import { AgentViewHeader } from '@/components/agent/sheet/AgentView'
 import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
 import { Button } from '@/components/ui/button'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useErrorText } from '@/hooks/useErrorText'
+import { readBootPart } from '@/lib/boot/read-boot-part'
 import { Play, Sunrise, Trash2Icon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 
@@ -39,7 +40,7 @@ function useForemanCheckins(active: boolean): CheckinsControls {
 
     // A reload that fails keeps what is on screen: only a first load says there is nothing to show.
     const reload = useCallback(() => {
-        void loadForemanCheckinsAction().then(next => setCheckins(current => next ?? current ?? null))
+        void readBootPart('foremanCheckins').then(next => setCheckins(current => next ?? current ?? null))
     }, [])
 
     useEffect(() => {

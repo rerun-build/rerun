@@ -9,7 +9,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 const mocks = vi.hoisted(() => ({ listAgentConnectorsAction: vi.fn() }))
 
-vi.mock('@/app/api/_actions/custom-mcp.actions', () => ({ listAgentConnectorsAction: mocks.listAgentConnectorsAction }))
+vi.mock('@/lib/boot/read-boot-part', () => ({ readBootPartFor: (_part: string, id: string) => mocks.listAgentConnectorsAction(id) }))
 
 let root: Root | null = null
 let container: HTMLElement | null = null

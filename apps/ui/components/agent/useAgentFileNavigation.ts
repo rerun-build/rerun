@@ -1,7 +1,8 @@
 'use client'
 
-import { listFilesAction, type FileEntry } from '@/app/api/_actions/file.actions'
+import type { FileEntry } from '@/app/api/_actions/file.actions'
 import { useFileNavigation } from '@/components/files/useFileNavigation'
+import { readFromHub } from '@/lib/reads/read-from-hub'
 import { useTranslations } from 'next-intl'
 import { useCallback, useRef, useState } from 'react'
 import { toast } from 'sonner'
@@ -31,7 +32,7 @@ export function useAgentFileNavigation({ agentId, focusPath, onFocusConsumed, on
     const [initialFocus] = useState(() => focusedFile(focusPath))
     const initialFocusRef = useRef<FocusedFile | null>(initialFocus)
 
-    const list = useCallback(async (path: string, showHidden: boolean) => (await listFilesAction(agentId, path, showHidden)).entries, [agentId])
+    const list = useCallback(async (path: string, showHidden: boolean) => (await readFromHub('agentFiles', agentId, path, showHidden)).entries, [agentId])
 
     const consumeFocusedFile = useCallback((path: string, entries: FileEntry[]) => {
         const focused = initialFocusRef.current

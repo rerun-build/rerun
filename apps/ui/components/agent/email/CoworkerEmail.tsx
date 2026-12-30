@@ -4,10 +4,11 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
 
-import { getCoworkerEmailAction, newCoworkerAddressAction, updateCoworkerEmailAction } from '@/app/api/_actions/coworker-email.actions'
+import { newCoworkerAddressAction, updateCoworkerEmailAction } from '@/app/api/_actions/coworker-email.actions'
 import { useCanOnAgent } from '@/hooks/useBoxAccess'
 import { useAgentPermissionReason } from '@/hooks/useBoxManageReason'
 import { useErrorText } from '@/hooks/useErrorText'
+import { readBootPartFor } from '@/lib/boot/read-boot-part'
 import type { CoworkerEmailSettings, CoworkerEmailState } from '@/lib/email/coworker-senders'
 import type { SuccessResult } from '@/lib/i18n/action-error'
 
@@ -28,7 +29,7 @@ function useCoworkerEmail(agentId: string) {
 
     useEffect(() => {
         let live = true
-        void getCoworkerEmailAction(agentId).then(read => {
+        void readBootPartFor('agentEmail', agentId).then(read => {
             if (!live) return
             if (read) {
                 known.set(agentId, read)

@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useTranslations } from 'next-intl'
 
 import { AppsHeading } from '@/components/agent/AppTiles'
-import { attachVaultEntryAction, coworkerVaultAction, detachVaultEntryAction } from '@/app/api/_actions/vault.actions'
+import { attachVaultEntryAction, detachVaultEntryAction } from '@/app/api/_actions/vault.actions'
 import { Button } from '@/components/ui/button'
 import { Icon } from '@/components/ui/icon'
 import { PanelList } from '@/components/ui/panel-list'
@@ -13,6 +13,7 @@ import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useCatalogServices } from '@/hooks/useCatalogServices'
 import { useErrorText } from '@/hooks/useErrorText'
 import { useWorkspaceSettingsStore } from '@/stores/workspace-settings.store'
+import { readBootPartFor } from '@/lib/boot/read-boot-part'
 import { serviceIconProps } from '@/lib/services/icons'
 import { type CoworkerVault, vaultAccountLabel, type VaultItemSummary } from '@rerun/contracts'
 import { customEntryDetail, customEntryIcon } from './vault-text'
@@ -31,7 +32,7 @@ export function useCoworkerVault(agentId: string, revision: number, onChanged: (
     const vaultOpen = useWorkspaceSettingsStore(s => s.panel === 'vault')
 
     const read = useCallback(async () => {
-        setVault(await coworkerVaultAction(agentId))
+        setVault(await readBootPartFor('agentVault', agentId))
         setLoaded(true)
     }, [agentId])
     useEffect(() => {

@@ -27,11 +27,12 @@ vi.mock('@novnc/novnc/lib/rfb', () => ({
 }))
 
 vi.mock('@/app/api/_actions/desktop.actions', () => ({
-    openDesktopAction: async () => ({ ok: true, socketUrl: 'wss://hub.test/desktop', dock: true }),
     startTakeoverAction: async () => ({ ok: true }),
     finishTakeoverAction: async () => ({ ok: true, url: null }),
     launchDesktopAppAction: async () => ({ ok: true }),
 }))
+
+vi.mock('@/lib/desktop/open-desktop', () => ({ openDesktop: async () => ({ ok: true, socketUrl: 'wss://hub.test/desktop', dock: true }) }))
 
 vi.mock('@/supabase/client', () => ({ createClient: () => ({}) }))
 

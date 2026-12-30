@@ -42,9 +42,6 @@ import { requestConnectorAction } from '@/app/api/_actions/connector-requests.ac
 import {
     attachRowFileAction,
     deleteTableViewAction,
-    listRowFilesAction,
-    listTableViewsAction,
-    readTableGroupsAction,
     removeRowFileAction,
     requestRowFileAction,
     saveTableViewAction,
@@ -75,9 +72,10 @@ import {
     vaultCatalogAction,
     vaultEntryUsageAction,
 } from '@/app/api/_actions/vault.actions'
-import { deleteWorkspaceTableRowsAction, dropWorkspaceTableAction, listWorkspaceTablesAction, purgeWorkspaceTableAction, readWorkspaceTableRowsAction } from '@/app/api/_actions/workspace-db.actions'
-import { deleteWorkspaceFileAction, listWorkspaceFilesAction, readWorkspaceFileAction, renameWorkspaceFileAction, writeWorkspaceFileAction } from '@/app/api/_actions/workspace-file.actions'
+import { deleteWorkspaceTableRowsAction, dropWorkspaceTableAction, purgeWorkspaceTableAction } from '@/app/api/_actions/workspace-db.actions'
+import { deleteWorkspaceFileAction, readWorkspaceFileAction, renameWorkspaceFileAction, writeWorkspaceFileAction } from '@/app/api/_actions/workspace-file.actions'
 import type { BootParts } from '@/app/api/bootstrap/parts'
+import { parseHubRead, type HubReadAnswer, type HubReadArgs, type HubReadName } from '@/app/api/reads/reads'
 
 import { NORTHWIND_BACKEND } from './northwind-backend'
 
@@ -87,6 +85,14 @@ async function answerOf<A extends Action>(action: A, ...args: Parameters<A>): Pr
     const answer = NORTHWIND_BACKEND.actions.find(([answered]) => answered === action)?.[1]
     if (!answer) throw new Error(`the demo answers nothing to ${action.name}`)
     return (await answer(...args)) as Awaited<ReturnType<A>>
+}
+
+async function readOf<K extends HubReadName>(name: K, ...args: HubReadArgs<K>): Promise<HubReadAnswer<K>> {
+    const body = { name, args }
+    expect(parseHubRead(body), name).not.toBeNull()
+    const line = await NORTHWIND_BACKEND.routes['POST /api/reads']({ url: new URL('http://demo.test/api/reads'), method: 'POST', params: {}, body })
+    expect(line, name).toHaveProperty('data')
+    return (line as { data: HubReadAnswer<K> }).data
 }
 
 async function bootLine(key: string): Promise<unknown> {
@@ -416,7 +422,7 @@ describe('the shared folder and the database of the demo', () => {
         const filed = new Map((await overview()).files.map(file => [file.path, file.kind]))
         const seen: string[] = []
         const walk = async (dir: string) => {
-            const { entries } = sharedFilesSchema.parse(dir ? await answerOf(listWorkspaceFilesAction, dir) : await bootPart('sharedFiles'))
+            const { entries } = sharedFilesSchema.parse(dir ? await readOf('sharedFiles', dir) : await bootPart('sharedFiles'))
             expect(entries.length, dir).toBeGreaterThan(0)
             for (const entry of entries) {
                 const path = dir ? `${dir}/${entry.name}` : entry.name
@@ -439,18 +445,17 @@ describe('the shared folder and the database of the demo', () => {
     it('reads the rows of every table it lists', async () => {
         const read = await bootPart('sharedTables')
         if (!read.success) throw new Error('refused')
-        expect(await answerOf(listWorkspaceTablesAction)).toEqual(read)
         const { tables } = sharedTablesSchema.parse(read)
         expect(tables.length).toBeGreaterThan(0)
         for (const table of tables) {
             const first = table.columns[0].name
-            const page = await answerOf(readWorkspaceTableRowsAction, table.name, { limit: 2, offset: 1, sort: first, dir: 'desc' })
+            const page = await readOf('sharedTableRows', table.name, { limit: 2, offset: 1, sort: first, dir: 'desc' })
             expect(page).toMatchObject({ total: table.rows, columns: table.columns.map(column => column.name) })
             expect(page!.rows).toHaveLength(2)
             const value = page!.rows[0][first] as string
-            const found = await answerOf(readWorkspaceTableRowsAction, table.name, { limit: 50, offset: 0, where: [{ column: first, equals: value }] })
+            const found = await readOf('sharedTableRows', table.name, { limit: 50, offset: 0, where: [{ column: first, equals: value }] })
             expect(found!.rows).toContainEqual(page!.rows[0])
-            expect(await answerOf(readWorkspaceTableRowsAction, table.name, { limit: 50, offset: 0, q: 'nothing matches this' })).toMatchObject({ rows: [], total: 0 })
+            expect(await readOf('sharedTableRows', table.name, { limit: 50, offset: 0, q: 'nothing matches this' })).toMatchObject({ rows: [], total: 0 })
         }
     })
 
@@ -463,7 +468,7 @@ describe('the shared folder and the database of the demo', () => {
         }
         const views = [await saved('By stage'), await saved('Pipeline')]
         const listed = async (table: string) => {
-            const answer = await answerOf(listTableViewsAction, shared, table)
+            const answer = await readOf('tableViews', shared, table)
             if (!answer.success) throw new Error('refused')
             return answer.views
         }
@@ -488,13 +493,13 @@ describe('the shared folder and the database of the demo', () => {
         const view = { name: 'By owner', layout: 'table' as const }
         const upload = { path: 'a.md', name: 'a.md', size: 1, mime: 'text/markdown' }
         const answers = [
-            await answerOf(listTableViewsAction, shared, 'leads'),
+            await readOf('tableViews', shared, 'leads'),
             await answerOf(saveTableViewAction, shared, 'leads', view, 'view'),
             await answerOf(setTableViewWidthAction, shared, 'leads', 'view', 'company', 120),
             await answerOf(deleteTableViewAction, shared, 'leads', 'view'),
-            await answerOf(readTableGroupsAction, shared, 'leads', { groupBy: 'stage' }),
+            await readOf('tableGroups', shared, 'leads', { groupBy: 'stage' }),
             await answerOf(updateTableRowAction, shared, 'leads', 1, { stage: 'Won' }),
-            await answerOf(listRowFilesAction, shared, 'leads', 1),
+            await readOf('rowFiles', shared, 'leads', 1),
             await answerOf(requestRowFileAction, shared, 'leads', 1, 'Contract'),
             await answerOf(attachRowFileAction, shared, 'leads', 1, upload),
             await answerOf(setRowFileStatusAction, shared, 'leads', 'file', 'verified'),

@@ -2,14 +2,19 @@
 
 import { useMemo, useRef, useState } from 'react'
 
-import { addSenderRouteAction, getSenderRoutingAction, getWhatsappChatsAction, removeSenderRouteAction, setChatAccessAction, setSenderRouteAgentAction, setUnlistedRouteAction } from '@/app/api/_actions/apps.actions'
+import { addSenderRouteAction, removeSenderRouteAction, setChatAccessAction, setSenderRouteAgentAction, setUnlistedRouteAction } from '@/app/api/_actions/apps.actions'
 import type { SenderRoute, SenderRoutingView, UnlistedRoute } from '@/app/api/_services/sender-routes.service'
 import type { NewSender } from '@/components/apps/WhatsappRoutingScreen'
-import { useErrorText } from '@/hooks/useErrorText'
+import { useErrorText, type Refusal } from '@/hooks/useErrorText'
 import { readsChat, type WhatsappChatAccess } from '@/lib/apps/whatsapp/chat-access'
 import type { WhatsappChat } from '@/lib/apps/whatsapp/inbox'
+import { readBootPartFor } from '@/lib/boot/read-boot-part'
 
-type RoutingResult = Awaited<ReturnType<typeof getSenderRoutingAction>>
+type RoutingResult = Awaited<ReturnType<typeof addSenderRouteAction>>
+
+// Without a code: the hub did not answer, and the screen says so in general terms.
+const unread = (): Refusal & { ok: false } => ({ ok: false })
+const readRouting = (id: string) => readBootPartFor('whatsappRouting', id).catch(unread)
 
 /** Who answers on a WhatsApp number and what each coworker reads on it, read when it opens and saved click by click. */
 export function useWhatsappRouting({ setPending, setError }: { setPending: (key: string | null) => void; setError: (error: string | null) => void }) {
@@ -36,7 +41,7 @@ export function useWhatsappRouting({ setPending, setError }: { setPending: (key:
     }
 
     const loadChats = async (id: string) => {
-        const result = await getWhatsappChatsAction(id)
+        const result = await readBootPartFor('whatsappChats', id).catch(unread)
         if (shown.current !== id) return
         if (result.ok) return setChats(result.value)
         setChats([])
@@ -49,7 +54,7 @@ export function useWhatsappRouting({ setPending, setError }: { setPending: (key:
         setConnectionId(id)
         setError(null)
         void loadChats(id)
-        const result = await getSenderRoutingAction(id)
+        const result = await readRouting(id)
         if (shown.current !== id) return
         if (result.ok) setRouting(result.value)
         else setError(errorText(result))
@@ -72,7 +77,7 @@ export function useWhatsappRouting({ setPending, setError }: { setPending: (key:
         setAccessDrafts(current => Object.fromEntries(Object.entries(current).filter(([other]) => other !== agentId)))
         if (!result.ok) {
             setError(errorText(result))
-            const fresh = await getSenderRoutingAction(id)
+            const fresh = await readRouting(id)
             if (fresh.ok && shown.current === id) setRouting(fresh.value)
             return
         }

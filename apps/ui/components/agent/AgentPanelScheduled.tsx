@@ -1,7 +1,7 @@
 'use client'
 
 import { useErrorText } from '@/hooks/useErrorText'
-import { createScheduleAction, deleteScheduleAction, getScheduleAction, listAgentRoutinesAction, listScheduleRunsAction, listTaskOutcomesAction, parseScheduleAction, supportsScriptRoutinesAction, testScheduleAction, updateScheduleAction, type WorkspaceRoutine } from '@/app/api/_actions/agent-routines.actions'
+import { createScheduleAction, deleteScheduleAction, getScheduleAction, listScheduleRunsAction, parseScheduleAction, supportsScriptRoutinesAction, testScheduleAction, updateScheduleAction, type WorkspaceRoutine } from '@/app/api/_actions/agent-routines.actions'
 import { adoptRunSession, RunHistoryList } from '@/components/agent/AgentRunHistory'
 import { PanelDeleteButton, PanelEditorBody, PanelEditorFooter, PanelEditorHeader, PanelEditorShell } from '@/components/ui/panel-editor'
 import { RunModelField, useRunModel } from '@/components/agent/RunModelField'
@@ -20,6 +20,7 @@ import { useSession } from '@/supabase/session/SessionProvider'
 import { useAgentPermissionReason } from '@/hooks/useBoxManageReason'
 import { useNow } from '@/hooks/useNow'
 import { usePanelFocusRequest } from '@/hooks/usePanelFocusRequest'
+import { readBootPartFor } from '@/lib/boot/read-boot-part'
 import type { EngineRun, EngineSchedule } from '@/lib/engine/types'
 import { outcomeKey, type TaskOutcome } from '@/lib/schedules/outcomes'
 import { CalendarClockIcon, HistoryIcon, PlusIcon } from '@/lib/icons'
@@ -57,7 +58,7 @@ export function AgentPanelScheduled({ agentId, agentName, onOpenSession, focusSl
     const [outcomes, setOutcomes] = useState<Record<string, TaskOutcome>>({})
     const [view, setView] = useState<View>({ mode: 'list' })
     const canManage = useCanOnAgent('coworkers.edit', agentId)
-    const loadRoutines = useCallback(() => listAgentRoutinesAction(agentId), [agentId])
+    const loadRoutines = useCallback(() => readBootPartFor('agentRoutines', agentId), [agentId])
     const list = useRoutines({ load: loadRoutines, agentId, onRunStarted: (routine, sessionId, runId) => onOpenSession(sessionId, routine.name, runId) })
     const schedulesRefreshKey = useBoardStore(s => s.schedulesRefreshKey)
     const { computers } = useMentionComputers()
@@ -67,7 +68,7 @@ export function AgentPanelScheduled({ agentId, agentName, onOpenSession, focusSl
 
     useEffect(() => {
         let cancelled = false
-        void listTaskOutcomesAction(agentId).then(next => !cancelled && setOutcomes(next))
+        void readBootPartFor('agentOutcomes', agentId).then(next => !cancelled && setOutcomes(next))
         return () => {
             cancelled = true
         }

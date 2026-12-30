@@ -71,12 +71,22 @@ function fetchList({ fresh = false }: { fresh?: boolean } = {}): Promise<void> {
             lastLanded = asked
             setState(stateOf(list))
         })
-        .catch(() => {})
+        .catch(askListAgain)
         .finally(() => {
             if (inflight === task) inflight = null
         })
     inflight = task
     return task
+}
+
+// A list already in hand stays; a first one is asked again while a picker or the panel waits for it.
+const FAILED_LIST_RETRY_MS = 5_000
+
+function askListAgain() {
+    if (snapshot.loaded) return
+    setTimeout(() => {
+        if (listeners.size && !snapshot.loaded) void fetchList()
+    }, FAILED_LIST_RETRY_MS)
 }
 
 let refreshing: Promise<void> | null = null

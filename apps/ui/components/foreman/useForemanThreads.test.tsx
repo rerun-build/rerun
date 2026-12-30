@@ -79,6 +79,15 @@ describe("the Chief of Staff's list, shown in several places of a tab", () => {
         expect(seen.column.read).toBe(false)
     })
 
+    it('reads its first list again when the hub did not answer', async () => {
+        vi.mocked(listForemanConversationsAction).mockRejectedValueOnce(new Error('no answer'))
+        await mount({ column: true })
+        expect(seen.column.read).toBe(false)
+
+        await act(async () => void (await vi.advanceTimersByTimeAsync(5_000)))
+        expect(seen.column.threads.map(thread => thread.id)).toEqual(['thread-open'])
+    })
+
     it('is neither read nor followed while nothing shows it', async () => {
         await mount({ column: false })
         expect(seen.column.read).toBe(false)

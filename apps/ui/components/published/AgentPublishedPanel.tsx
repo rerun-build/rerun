@@ -3,12 +3,12 @@
 import { useLocale, useTranslations } from 'next-intl'
 import { useCallback, useEffect, useState } from 'react'
 
-import { listPublishedAction } from '@/app/api/_actions/publish.actions'
 import { Button } from '@/components/ui/button'
 import { EmptyState } from '@/components/ui/empty-state'
 import { PanelList } from '@/components/ui/panel-list'
 import { PanelRow } from '@/components/ui/panel-row'
 import { Skeleton } from '@/components/ui/skeleton'
+import { readBootPartFor } from '@/lib/boot/read-boot-part'
 import { relativeDate } from '@/lib/data/friendly-columns'
 import { publishedHostOf } from '@rerun/contracts'
 import type { PublishedFile } from '@/lib/services/types'
@@ -30,7 +30,7 @@ export function AgentPublishedPanel({ agentId, agentName }: { agentId: string; a
 
     useEffect(() => {
         let cancelled = false
-        void listPublishedAction(agentId).then(list => {
+        void readBootPartFor('agentPublished', agentId).then(list => {
             if (!cancelled) setFiles(list)
         })
         return () => {

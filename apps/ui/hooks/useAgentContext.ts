@@ -1,6 +1,6 @@
 'use client'
 
-import { isRecord, isToolPart, stripBridgePrefix, toolNameOf } from '@rerun/contracts'
+import { bestEffort, isRecord, isToolPart, stripBridgePrefix, toolNameOf } from '@rerun/contracts'
 import { useCallback, useSyncExternalStore } from 'react'
 import type { AgentContext, ModelSelectorContext } from '@/app/api/_actions/agent.actions'
 import { readBootPartFor } from '@/lib/boot/read-boot-part'
@@ -42,15 +42,25 @@ async function readAgent(agentId: string, attempt: number) {
     try {
         context = await readBootPartFor('agentContext', agentId)
         snapshots.set(agentId, { context, loaded: true })
+    } catch (error) {
+        askAgain(agentId, attempt)
+        throw error
     } finally {
         inflight.delete(agentId)
     }
     emit(agentId)
-    if (!context.model.loaded && attempt < FAILED_READ_RETRIES) {
-        setTimeout(() => {
-            if (listeners.get(agentId)?.size && !snapshots.get(agentId)?.context?.model.loaded) void load(agentId, attempt + 1)
-        }, FAILED_READ_RETRY_MS)
-    }
+    if (!context.model.loaded) askAgain(agentId, attempt)
+}
+
+function read(agentId: string, attempt = 0) {
+    bestEffort(load(agentId, attempt), 'agent context not read')
+}
+
+function askAgain(agentId: string, attempt: number) {
+    if (attempt >= FAILED_READ_RETRIES) return
+    setTimeout(() => {
+        if (listeners.get(agentId)?.size && !snapshots.get(agentId)?.context?.model.loaded) read(agentId, attempt + 1)
+    }, FAILED_READ_RETRY_MS)
 }
 
 function subscribe(agentId: string, listener: () => void) {
@@ -61,7 +71,7 @@ function subscribe(agentId: string, listener: () => void) {
     }
     set.add(listener)
     const current = snapshots.get(agentId)
-    if (!current || !current.context?.model.loaded) void load(agentId)
+    if (!current || !current.context?.model.loaded) read(agentId)
     return () => {
         set.delete(listener)
     }
@@ -69,19 +79,19 @@ function subscribe(agentId: string, listener: () => void) {
 
 // Re-reads the agent while what is known keeps showing.
 export function invalidateAgentContext(agentId: string) {
-    void load(agentId)
+    read(agentId)
 }
 
 // Every agent read so far resolves its model against the box's connections: plugging one in, pulling
 // one out or moving the box default changes what each of them runs, pin or not.
 export function invalidateLoadedAgentContexts() {
-    for (const agentId of snapshots.keys()) void load(agentId)
+    for (const agentId of snapshots.keys()) read(agentId)
 }
 
 // The machine came back: every picker still showing an agent whose model it could not read asks again,
 // instead of waiting on its spinner for the next mount.
 export function reloadUnreadAgentContexts() {
-    for (const [agentId, set] of listeners) if (set.size && !snapshots.get(agentId)?.context?.model.loaded) void load(agentId)
+    for (const [agentId, set] of listeners) if (set.size && !snapshots.get(agentId)?.context?.model.loaded) read(agentId)
 }
 
 function isOwnModelSwitch(part: { input?: unknown; output?: unknown }, tool: string): boolean {

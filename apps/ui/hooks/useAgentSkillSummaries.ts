@@ -1,5 +1,6 @@
 'use client'
 
+import { bestEffort } from '@rerun/contracts'
 import { useCallback, useSyncExternalStore } from 'react'
 import { readBootPartFor } from '@/lib/boot/read-boot-part'
 import type { EngineSkillSummary } from '@/lib/engine/types'
@@ -43,14 +44,14 @@ function listen(agentId: string, listener: () => void) {
 
 function subscribe(agentId: string, listener: () => void) {
     const unsubscribe = listen(agentId, listener)
-    if (!snapshots.has(agentId)) void load(agentId)
+    if (!snapshots.has(agentId)) bestEffort(load(agentId), 'agent skills not read')
     return unsubscribe
 }
 
 export function invalidateAgentSkillSummaries(agentId: string) {
     revisions.set(agentId, (revisions.get(agentId) ?? 0) + 1)
     emit(agentId)
-    if (snapshots.has(agentId) || listeners.get(agentId)?.size) void load(agentId)
+    if (snapshots.has(agentId) || listeners.get(agentId)?.size) bestEffort(load(agentId), 'agent skills not read')
 }
 
 // A skill of the Brain is in every agent's menu: changing one reads every menu again.

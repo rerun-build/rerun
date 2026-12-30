@@ -2,7 +2,6 @@
 
 import { useErrorText } from '@/hooks/useErrorText'
 import { createTriggerAction, deleteTriggerAction, getTriggerAction, rotateTriggerTokenAction, updateTriggerAction } from '@/app/api/_actions/agent-routines.actions'
-import { coworkerVaultAction } from '@/app/api/_actions/vault.actions'
 import { PanelDeleteButton, PanelEditorBody, PanelEditorFooter, PanelEditorHeader, PanelEditorShell } from '@/components/ui/panel-editor'
 import { TaskNotifyField } from '@/components/agent/TaskNotifyField'
 import { RunModelField, useRunModel } from '@/components/agent/RunModelField'
@@ -20,6 +19,7 @@ import { MarkdownTextarea } from '@/components/ui/markdown-textarea'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useCanOnAgent } from '@/hooks/useBoxAccess'
 import { useAgentPermissionReason } from '@/hooks/useBoxManageReason'
+import { readBootPartFor } from '@/lib/boot/read-boot-part'
 import type { EngineTrigger, EngineTriggerMethod } from '@/lib/engine/types'
 import { HistoryIcon, ShieldCheckIcon, TriangleAlertIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
@@ -72,7 +72,7 @@ const invalidConversationKey = (value: string) => value.trim() !== '' && !conver
 function useCoworkerVaultVariables(agentId: string): string[] | null {
     const [variables, setVariables] = useState<string[] | null>(null)
     useEffect(() => {
-        coworkerVaultAction(agentId).then(vault => setVariables([...new Set((vault?.attached ?? []).flatMap(item => item.envKeys))].sort()))
+        void readBootPartFor('agentVault', agentId).catch(() => null).then(vault => setVariables([...new Set((vault?.attached ?? []).flatMap(item => item.envKeys))].sort()))
     }, [agentId])
     return variables
 }

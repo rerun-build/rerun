@@ -4,10 +4,6 @@ import { listBrainFileMetaAction, setBrainFilesMetaAction } from '@/app/api/_act
 import {
     attachRowFileAction,
     deleteTableViewAction,
-    listRowFilesAction,
-    listTableViewsAction,
-    readTableGroupsAction,
-    readTableSourcesAction,
     removeRowFileAction,
     requestRowFileAction,
     saveTableViewAction,
@@ -16,9 +12,10 @@ import {
     updateTableRowAction,
 } from '@/app/api/_actions/data-views.actions'
 import { getPublishedAction, getPublishedDataAction, listPageDomainsAction, listWorkspacePublishedAction, unpublishLinkAction, updatePublishedAccessAction, updatePublishedDataAction } from '@/app/api/_actions/publish.actions'
-import { deleteWorkspaceTableRowsAction, dropWorkspaceTableAction, listWorkspaceTablesAction, purgeWorkspaceTableAction, readWorkspaceTableRowsAction } from '@/app/api/_actions/workspace-db.actions'
-import { deleteWorkspaceFileAction, listWorkspaceFilesAction, readWorkspaceFileAction, renameWorkspaceFileAction, writeWorkspaceFileAction, type FileEntry } from '@/app/api/_actions/workspace-file.actions'
+import { deleteWorkspaceTableRowsAction, dropWorkspaceTableAction, purgeWorkspaceTableAction } from '@/app/api/_actions/workspace-db.actions'
+import { deleteWorkspaceFileAction, readWorkspaceFileAction, renameWorkspaceFileAction, writeWorkspaceFileAction, type FileEntry } from '@/app/api/_actions/workspace-file.actions'
 import type { BootParts } from '@/app/api/bootstrap/parts'
+import type { HubReadAnswer, HubReadArgs, HubReadName } from '@/app/api/reads/reads'
 import { answering, type DemoBackend } from '@/lib/demo/backend'
 import { randomUuid } from '@/lib/random-uuid'
 import type { PublishedFile } from '@/lib/services/types'
@@ -282,30 +279,32 @@ export const SHARED_BOOT = {
     sharedFiles: () => listFolder(),
 } satisfies Partial<{ [K in keyof BootParts]: () => BootParts[K] }>
 
+export const SHARED_READS = {
+    sharedFiles: listFolder,
+    sharedTableRows: (table, params) => {
+        const rows = sorted(rowsOf(table, params), params.sort, params.dir)
+        return { columns: TABLES.find(known => known.name === table)?.columns.map(column => column.name) ?? [], rows: rows.slice(params.offset, params.offset + params.limit), total: rows.length }
+    },
+    tableViews: (_scope, table) => ({ ...CHANGED, views: views.filter(view => view.table === table) }),
+    tableGroups: (_scope, table, params) => ({ ...CHANGED, groups: groupsOf(rowsOf(table, params), params.groupBy, params.sum) }),
+    tableSources: () => null,
+    rowFiles: () => ({ ...CHANGED, files: [] }),
+} satisfies Partial<{ [K in HubReadName]: (...args: HubReadArgs<K>) => HubReadAnswer<K> }>
+
 export const SHARED_ACTIONS: DemoBackend['actions'] = [
     answering(listBrainFileMetaAction, filesMeta),
     answering(setBrainFilesMetaAction, fileItems),
-    answering(listWorkspaceFilesAction, listFolder),
     answering(readWorkspaceFileAction, path => ({ content: FILES.find(file => file.path === path)?.content ?? '', truncated: false })),
     answering(writeWorkspaceFileAction, () => CHANGED),
     answering(renameWorkspaceFileAction, () => undefined),
     answering(deleteWorkspaceFileAction, () => undefined),
-    answering(listWorkspaceTablesAction, listTables),
-    answering(readWorkspaceTableRowsAction, (table, params) => {
-        const rows = sorted(rowsOf(table, params), params.sort, params.dir)
-        return { columns: TABLES.find(known => known.name === table)?.columns.map(column => column.name) ?? [], rows: rows.slice(params.offset, params.offset + params.limit), total: rows.length }
-    }),
     answering(deleteWorkspaceTableRowsAction, (_table, rowids) => ({ ...CHANGED, deleted: rowids.length })),
     answering(dropWorkspaceTableAction, () => CHANGED),
     answering(purgeWorkspaceTableAction, table => ({ ...CHANGED, deleted: ROWS[table]?.length ?? 0 })),
-    answering(listTableViewsAction, (_scope, table) => ({ ...CHANGED, views: views.filter(view => view.table === table) })),
     answering(saveTableViewAction, (_scope, table, input, id) => saveView(table, input, id)),
     answering(setTableViewWidthAction, (_scope, _table, id, column, width) => setViewWidth(id, column, width)),
     answering(deleteTableViewAction, (_scope, _table, id) => deleteView(id)),
-    answering(readTableGroupsAction, (_scope, table, params) => ({ ...CHANGED, groups: groupsOf(rowsOf(table, params), params.groupBy, params.sum) })),
     answering(updateTableRowAction, (_scope, table, rowid, values) => ({ ...CHANGED, row: { ...rowsOf(table, {}).find(row => String(row.__rowid) === String(rowid)), ...values } })),
-    answering(readTableSourcesAction, () => null),
-    answering(listRowFilesAction, () => ({ ...CHANGED, files: [] })),
     answering(requestRowFileAction, (_scope, table, rowid, label) => rowFile(table, rowid, { label })),
     answering(attachRowFileAction, (_scope, table, rowid, upload) => rowFile(table, rowid, { label: upload.name, status: 'received', file: upload })),
     answering(setRowFileStatusAction, (_scope, table, id, status) => rowFile(table, 1, { id, status })),

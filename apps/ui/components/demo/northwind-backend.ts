@@ -9,17 +9,19 @@ import { readRoutineOfferAction } from '@/app/api/_actions/routine-offer.actions
 import { listSkillProposalsAction } from '@/app/api/_actions/skill-proposal.actions'
 import { findIdleSessionsAction, listAgentSessionsAction, listArchivedAgentSessionsAction, peekPendingRequestsAction } from '@/app/api/_actions/session.actions'
 import { refreshAiConnectionsAction } from '@/app/api/_actions/workspace-connection.actions'
+import type { DesktopSocket } from '@/app/api/_actions/desktop.actions'
 import type { BootLine, BootParts } from '@/app/api/bootstrap/parts'
+import type { HubReadAnswer, HubReadArgs, HubReadLine, HubReadName } from '@/app/api/reads/reads'
 import type { HistoryMessage } from '@/lib/chat/engine-history'
 import type { SessionSnapshot, TranscriptTail } from '@/lib/chat/session-snapshot'
 import { answering, unanswered, type DemoBackend, type DemoRow } from '@/lib/demo/backend'
 import { randomUuid } from '@/lib/random-uuid'
 
-import { ADDON_ACTIONS } from './northwind-addons'
+import { ADDON_ACTIONS, ADDON_PARTS } from './northwind-addons'
 import { BRAIN_ACTIONS, BRAIN_BOOT } from './northwind-brain'
-import { CARD_ACTIONS } from './northwind-card'
+import { CARD_ACTIONS, emailOf } from './northwind-card'
 import { SETTINGS_ACTIONS, SETTINGS_ROUTES } from './northwind-settings'
-import { SHARED_ACTIONS, SHARED_BOOT } from './northwind-shared'
+import { SHARED_ACTIONS, SHARED_BOOT, SHARED_READS } from './northwind-shared'
 import { VAULT_ACTIONS, VAULT_BOOT, VAULT_ROUTES } from './northwind-vault'
 import { AGENTS, conversationOf, FOREMAN_GENERAL_ID, FOREMAN_ID, FOREMAN_ROW, FOREMAN_SESSIONS, GENERALS, SESSIONS, SPACE_IDS, SPACES, sessionsOf, type DemoMessage } from './northwind'
 
@@ -200,8 +202,17 @@ const BOOT: { [K in keyof BootParts]: (id: string | null) => BootParts[K] } = {
     agentVariables: () => null,
     agentRoutesSupport: () => false,
     agentBackupsSupport: () => false,
+    agentEmail: id => emailOf(id ?? ''),
+    agentRoutines: () => ({ routines: [], canRename: false }),
+    agentOutcomes: () => ({}),
+    agentTables: () => ({ success: true, tables: [] }),
+    agentPublished: () => [],
+    agentVault: () => null,
+    workspaceRoutines: () => ({ routines: [], canRename: false }),
+    foremanCheckins: () => null,
     agentShares: () => ({ ok: true, shares: [] }),
     memberInstructions: () => null,
+    ...ADDON_PARTS,
 }
 
 function bootstrap(parts: string): Response {
@@ -216,6 +227,27 @@ function bootstrap(parts: string): Response {
     })
     return new Response(lines.map(line => JSON.stringify(line)).join('\n') + '\n', { headers: { 'content-type': 'application/x-ndjson' } })
 }
+
+// The panels of a coworker opened by hand: its files, its tables and the app library, all empty. The shared
+// folder and database are the ones of the Brain.
+const READS: { [K in HubReadName]: (...args: HubReadArgs<K>) => HubReadAnswer<K> } = {
+    ...SHARED_READS,
+    agentFiles: () => ({ entries: [], path: '' }),
+    agentFile: () => ({ content: '', truncated: false }),
+    agentFileHead: () => '',
+    agentTableRows: () => ({ columns: [], rows: [], total: 0 }),
+    catalogPage: () => [],
+    catalogSearch: () => [],
+}
+
+function hubRead(body: unknown): HubReadLine {
+    const { name, args = [] } = (body ?? {}) as { name?: HubReadName; args?: unknown[] }
+    if (name && Object.hasOwn(READS, name)) return { data: (READS[name] as (...args: unknown[]) => unknown)(...args) }
+    unanswered({ kind: 'route', what: `reads ${name}` })
+    return { error: 'generic' }
+}
+
+const NO_SCREEN: DesktopSocket = { ok: false, error: '', code: 'desktopNeedsAccount' }
 
 const NO_OPEN_CHATS: OpenChats = { chats: [], last: null }
 
@@ -262,6 +294,8 @@ export const NORTHWIND_BACKEND: DemoBackend = {
     },
     routes: {
         '/api/bootstrap': ({ url }) => bootstrap(url.searchParams.get('parts') ?? ''),
+        'POST /api/reads': ({ body }) => hubRead(body),
+        'POST /api/agents/:id/desktop': () => NO_SCREEN,
         '/api/agents/health': () => HEALTH,
         '/api/agents/schedules': () => [],
         '/api/chat/foreman/state': () => ({ phase: 'companion', surface: 'engine' }),

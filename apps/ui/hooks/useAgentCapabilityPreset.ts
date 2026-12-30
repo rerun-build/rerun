@@ -3,8 +3,8 @@
 import { useEffect } from 'react'
 import { bestEffort } from '@rerun/contracts'
 
-import { getAgentDetailAction } from '@/app/api/_actions/agent.actions'
 import { type CapabilityPreset, capabilityLockedBy, matchingPreset, switchesOf } from '@/components/agent/capability-presets'
+import { readBootPartFor } from '@/lib/boot/read-boot-part'
 import { useAgentPresetStore } from '@/stores/agent-preset.store'
 
 export function useAgentCapabilityPreset(agentId: string): CapabilityPreset | null {
@@ -15,7 +15,7 @@ export function useAgentCapabilityPreset(agentId: string): CapabilityPreset | nu
         if (known) return
         let live = true
         bestEffort(
-            getAgentDetailAction(agentId).then(detail => live && detail && setPreset(agentId, matchingPreset(switchesOf(detail.config), capabilityLockedBy(agentId), detail.config.readOnly))),
+            readBootPartFor('agentDetail', agentId).then(detail => live && detail && setPreset(agentId, matchingPreset(switchesOf(detail.config), capabilityLockedBy(agentId), detail.config.readOnly))),
             'coworker card preset'
         )
         return () => {

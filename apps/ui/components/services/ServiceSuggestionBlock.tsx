@@ -3,7 +3,6 @@
 import { GlassStatus } from '@rerun/ui/primitives'
 import { useErrorText } from '@/hooks/useErrorText'
 import { coworkerReachableAction, getCatalogServicesBySlugsAction, getServiceAlternativesAction, getServiceDetailsAction } from '@/app/api/_actions/services.actions'
-import { coworkerVaultAction } from '@/app/api/_actions/vault.actions'
 import { VaultAccountChoice } from '@/components/services/VaultAccountChoice'
 import { ServiceAlternatives } from '@/components/services/ServiceAlternatives'
 import { connectsInOneClick, ServiceConfigForm } from '@/components/services/ServiceConfigForm'
@@ -17,6 +16,7 @@ import { Separator } from '@/components/ui/separator'
 import { StepDots } from '@/components/ui/step-dots'
 import { HITL_CANCELLED, serializeServiceSetupResult, type ServiceSetupOutcome, type ServiceSuggestionItem } from '@/lib/chat-hitl'
 import { ComputerChosen, ComputerRoute } from '@/components/services/ComputerRoute'
+import { readBootPartFor } from '@/lib/boot/read-boot-part'
 import { serviceIconProps } from '@/lib/services/icons'
 import { cn } from '@/lib/utils'
 import { MAX_OFFERED_ALTERNATIVES } from '@/lib/services/alternatives'
@@ -127,7 +127,7 @@ export function ServiceSuggestionBlock({ agentId, services, onDone, inline }: Se
                 Promise.all(slugs.map(slug => getServiceDetailsAction(agentId, slug))),
                 getCatalogServicesBySlugsAction(slugs),
                 getServiceAlternativesAction(slugs),
-                coworkerVaultAction(agentId),
+                readBootPartFor('agentVault', agentId).catch(() => null),
             ])
             if (cancelled) return
             setUnreachable(!reachable)

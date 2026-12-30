@@ -1,10 +1,6 @@
 import {
     attachRowFileAction,
     deleteTableViewAction,
-    listRowFilesAction,
-    listTableViewsAction,
-    readTableGroupsAction,
-    readTableSourcesAction,
     removeRowFileAction,
     requestRowFileAction,
     saveTableViewAction,
@@ -13,6 +9,7 @@ import {
     updateTableRowAction,
 } from '@/app/api/_actions/data-views.actions'
 import { agentFileRawUrl, sharedFileRawUrl } from '@/lib/files/raw-url'
+import { readFromHub } from '@/lib/reads/read-from-hub'
 import type { UploadTarget } from '@/lib/files/upload-url'
 import type { EngineDbRows, EngineDbTable } from '@/lib/engine/types'
 import type { ActionRefusal } from '@/lib/i18n/action-error'
@@ -20,7 +17,7 @@ import type { EngineDbGroup, RowFile, RowFileStatus, RowFileUpload, RowFilter, T
 
 export type DataScope = { kind: 'agent'; agentId: string } | { kind: 'shared' }
 
-export type DataReadParams = { limit: number; offset: number; sort?: string; dir?: 'asc' | 'desc'; q?: string; where?: RowFilter[] }
+type DataReadParams = { limit: number; offset: number; sort?: string; dir?: 'asc' | 'desc'; q?: string; where?: RowFilter[] }
 export type DataExportParams = { format: 'csv' | 'json'; sort?: string; dir?: 'asc' | 'desc'; q?: string; where?: RowFilter[] }
 export type DataGroupParams = { groupBy: string; sum?: string; q?: string; where?: RowFilter[] }
 export type SqlValue = string | number | boolean | null
@@ -85,15 +82,15 @@ export type DataSource = {
 
 export function viewActions(scope: DataScope): Pick<DataSource, 'listViews' | 'saveView' | 'setViewWidth' | 'deleteView' | 'readGroups' | 'updateRow' | 'readSources' | 'rowFiles'> {
     return {
-        listViews: table => listTableViewsAction(scope, table),
+        listViews: table => readFromHub('tableViews', scope, table),
         saveView: (table, input, id) => saveTableViewAction(scope, table, input, id),
         setViewWidth: (table, id, column, width) => setTableViewWidthAction(scope, table, id, column, width),
         deleteView: (table, id) => deleteTableViewAction(scope, table, id),
-        readGroups: (table, params) => readTableGroupsAction(scope, table, params),
+        readGroups: (table, params) => readFromHub('tableGroups', scope, table, params),
         updateRow: (table, rowid, values) => updateTableRowAction(scope, table, rowid, values),
-        readSources: (_table, rows) => readTableSourcesAction(scope, rows),
+        readSources: (_table, rows) => readFromHub('tableSources', scope, rows),
         rowFiles: {
-            list: (table, rowid) => listRowFilesAction(scope, table, rowid),
+            list: (table, rowid) => readFromHub('rowFiles', scope, table, rowid),
             request: (table, rowid, label) => requestRowFileAction(scope, table, rowid, label),
             attach: (table, rowid, upload, requestId) => attachRowFileAction(scope, table, rowid, upload, requestId),
             setStatus: (table, id, status) => setRowFileStatusAction(scope, table, id, status),

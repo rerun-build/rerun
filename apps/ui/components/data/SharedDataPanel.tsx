@@ -1,8 +1,10 @@
 'use client'
 
-import { deleteWorkspaceTableRowsAction, dropWorkspaceTableAction, listWorkspaceTablesAction, purgeWorkspaceTableAction, readWorkspaceTableRowsAction } from '@/app/api/_actions/workspace-db.actions'
+import { deleteWorkspaceTableRowsAction, dropWorkspaceTableAction, purgeWorkspaceTableAction } from '@/app/api/_actions/workspace-db.actions'
 import { DataBrowser } from '@/components/data/DataBrowser'
+import { readBootPart } from '@/lib/boot/read-boot-part'
 import { tablesOrThrow, viewActions, type DataFocus, type DataSource } from '@/lib/data/source'
+import { readFromHub } from '@/lib/reads/read-from-hub'
 import { useTranslations } from 'next-intl'
 import { useMemo } from 'react'
 import { withTabWorkspace } from '@/lib/workspace/tab-workspace'
@@ -29,8 +31,8 @@ export function SharedDataPanel({ initial, onInitialConsumed, table, onTableDrop
         () => ({
             scope: 'shared',
             storageKey: 'shared',
-            listTables: () => listWorkspaceTablesAction().then(tablesOrThrow),
-            readRows: (table, params) => readWorkspaceTableRowsAction(table, params),
+            listTables: () => readBootPart('sharedTables').then(tablesOrThrow),
+            readRows: (table, params) => readFromHub('sharedTableRows', table, params),
             deleteRows: (table, rowids) => deleteWorkspaceTableRowsAction(table, rowids),
             dropTable: table => dropWorkspaceTableAction(table),
             purgeTable: table => purgeWorkspaceTableAction(table),

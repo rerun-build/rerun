@@ -7,6 +7,7 @@ import { readWorkspaceFileAction } from '@/app/api/_actions/workspace-file.actio
 import { readForemanFileAction } from '@/app/api/_actions/foreman-file.actions'
 import { readBootPart } from '@/lib/boot/read-boot-part'
 import { agentFileRawUrl, foremanFileRawUrl, sharedFileRawUrl } from '@/lib/files/raw-url'
+import { readUntilAnswered } from '@/lib/reads/read-until-answered'
 import { useForemanStore } from '@/stores/foreman.store'
 
 // The Foreman's files live in its own folder on the workspace's machine. Its older routes, keyed by
@@ -21,15 +22,15 @@ export function useForemanFiles({ open, sessionId }: { open: boolean | null; ses
     const [filesOnEngine, setFilesOnEngine] = useState(false)
     useEffect(() => {
         if (!readsEngine) return
-        let cancelled = false
-        void readBootPart('foremanFiles').then(supported => {
-            if (!cancelled) setFilesOnEngine(supported)
-        })
-        void readBootPart('foremanCoworker').then(capabilities => {
-            if (!cancelled) useForemanStore.getState().setCardCapabilities(capabilities)
-        })
+        const stopFiles = readUntilAnswered(() => readBootPart('foremanFiles'), 'foreman files not read', setFilesOnEngine)
+        const stopCard = readUntilAnswered(
+            () => readBootPart('foremanCoworker'),
+            'foreman card not read',
+            capabilities => useForemanStore.getState().setCardCapabilities(capabilities),
+        )
         return () => {
-            cancelled = true
+            stopFiles()
+            stopCard()
         }
     }, [readsEngine])
     const rawUrlFor = useCallback((path: string) => (filesOnEngine ? agentFileRawUrl(FOREMAN_AGENT_ID, path) : foremanFileRawUrl(sessionId, path)), [filesOnEngine, sessionId])

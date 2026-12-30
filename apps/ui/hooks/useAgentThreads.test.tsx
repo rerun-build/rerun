@@ -92,6 +92,15 @@ describe('useAgentThreads on a network failure', () => {
         expect(unhandled).toEqual([])
         expect(seen.threads).toEqual([])
     })
+
+    it('reads the threads again after a first read that did not answer', async () => {
+        vi.useFakeTimers()
+        mocks.listAgentThreadsAction.mockRejectedValueOnce(new Error('no answer')).mockResolvedValue({ threads: [thread], before: null })
+        await mount()
+
+        await act(async () => void (await vi.advanceTimersByTimeAsync(3_000)))
+        expect(seen.threads.map(row => row.id)).toEqual(['session-1'])
+    })
 })
 
 const at = (minutes: number) => new Date(Date.UTC(2026, 10, 12, 12, 0, 0) - minutes * 60_000).toISOString()

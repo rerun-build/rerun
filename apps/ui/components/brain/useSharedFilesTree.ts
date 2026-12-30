@@ -1,7 +1,8 @@
 'use client'
 
-import { listWorkspaceFilesAction, type FileEntry } from '@/app/api/_actions/workspace-file.actions'
+import type { FileEntry } from '@/app/api/_actions/workspace-file.actions'
 import { readBootPart } from '@/lib/boot/read-boot-part'
+import { readFromHub } from '@/lib/reads/read-from-hub'
 import { sortFileEntries } from '@/components/files/sort-file-entries'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
@@ -32,7 +33,7 @@ export function useSharedFilesTree(): SharedFilesTree {
         requested.current.add(dir)
         let entries: FileEntry[] = []
         try {
-            entries = (await (dir ? listWorkspaceFilesAction(dir) : readBootPart('sharedFiles'))).entries
+            entries = (await (dir ? readFromHub('sharedFiles', dir) : readBootPart('sharedFiles'))).entries
         } catch {
             entries = []
         }

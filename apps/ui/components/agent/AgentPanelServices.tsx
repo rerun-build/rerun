@@ -4,13 +4,14 @@ import { useErrorText } from '@/hooks/useErrorText'
 import { parseServiceRegistryKey } from '@rerun/contracts'
 
 import { getServiceAlternativesAction, getServiceDetailsAction, installServiceAction, resetServiceConnectionAction, uninstallServiceAction } from '@/app/api/_actions/services.actions'
-import { getAgentDetailAction, patchAgentMcpServersAction } from '@/app/api/_actions/agent.actions'
-import { listAgentConnectorsAction, removeCustomMcpServerAction } from '@/app/api/_actions/custom-mcp.actions'
+import { patchAgentMcpServersAction } from '@/app/api/_actions/agent.actions'
+import { removeCustomMcpServerAction } from '@/app/api/_actions/custom-mcp.actions'
 import { McpOAuthAuthorize } from '@/components/agent/McpOAuthAuthorize'
 import { McpServerEditor } from '@/components/agent/McpServerEditor'
 import { openPendingSignInPopup } from '@/components/services/sign-in-popup'
 import { setConnectorServices } from '@/hooks/useConnectorServices'
 import { refreshMcpServerStatuses, useMcpServerStatuses } from '@/hooks/useMcpServerStatuses'
+import { readBootPartFor } from '@/lib/boot/read-boot-part'
 import type { EngineMcpServer } from '@/lib/engine/types'
 import { PanelEditorBody, PanelEditorHeader, PanelEditorShell } from '@/components/ui/panel-editor'
 import { PanelSteps } from '@/components/ui/panel-steps'
@@ -129,7 +130,7 @@ export function AgentPanelServices({ agentId, agentName }: AgentPanelServicesPro
     // any (un)install, so an app that was just added leaves the library.
     const load = useCallback(async () => {
         setLoading(true)
-        const { services, custom: customServers } = await listAgentConnectorsAction(agentId)
+        const { services, custom: customServers } = await readBootPartFor('agentConnectors', agentId)
         setInstalled(services)
         setCustom(customServers)
         resetBrowse()
@@ -253,7 +254,7 @@ export function AgentPanelServices({ agentId, agentName }: AgentPanelServicesPro
     const onEditCustom = useCallback(
         async (name: string) => {
             setError(null)
-            const server = (await getAgentDetailAction(agentId))?.config.mcpServers?.find(s => s.name === name)
+            const server = (await readBootPartFor('agentDetail', agentId))?.config.mcpServers?.find(s => s.name === name)
             if (server) setCustomStep({ kind: 'edit', server: server as EngineMcpServer })
             else setError(t('loadServerFailed'))
         },

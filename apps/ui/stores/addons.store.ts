@@ -1,10 +1,11 @@
 import { create } from 'zustand'
 
-import { readAddonsAction, readMachineAddonsAction, readSlackChannelsAction, saveAddonAction } from '@/app/api/_actions/addons.actions'
+import { saveAddonAction } from '@/app/api/_actions/addons.actions'
 import { saveWorkspaceInboundMailAction } from '@/app/api/_actions/coworker-email.actions'
 import { byAddonOrder, type AddonPlace, type AddonView } from '@/components/addons/addon'
 import type { Refusal } from '@/hooks/useErrorText'
 import { addonChanges, type AddonChanges } from '@/lib/addons/saves'
+import { readBootPart } from '@/lib/boot/read-boot-part'
 import { usePaidAppsStore } from '@/stores/paid-apps.store'
 
 // The add-ons of the workspace, read once and shared by Settings › Add-ons and the coworkers' own
@@ -71,8 +72,8 @@ export const useAddonsStore = create<AddonsState>((set, get) => {
             if (waiting > 0) outdated = true
             reading += 1
             try {
-                const machine = readMachineAddonsAction().catch(() => null)
-                const read = await readAddonsAction().catch(() => null)
+                const machine = readBootPart('machineAddons').catch(() => null)
+                const read = await readBootPart('addons').catch(() => null)
                 if (!current()) return
                 if (!read?.ok) return set({ refusal: read ?? unreachable() })
                 show(read.value)
@@ -95,13 +96,13 @@ export const useAddonsStore = create<AddonsState>((set, get) => {
             if (reading > 0) return
             if (get().workspaceId !== workspaceId) set({ workspaceId, addons: null, refusal: null })
             const asked = version
-            const read = await readAddonsAction().catch(() => null)
+            const read = await readBootPart('addons').catch(() => null)
             if (read?.ok && asked === version && waiting === 0 && get().workspaceId === workspaceId) show(read.value)
         },
 
         loadChannels: async () => {
             const { workspaceId } = get()
-            const read = await readSlackChannelsAction().catch(() => null)
+            const read = await readBootPart('slackChannels').catch(() => null)
             if (get().workspaceId !== workspaceId) return
             set(state => ({ addons: state.addons && withChannels(state.addons, read?.ok ? read.value : (state.addons.find(addon => addon.slug === 'slack')?.places ?? [])) }))
         },

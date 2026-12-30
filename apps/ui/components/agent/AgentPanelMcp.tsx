@@ -1,7 +1,7 @@
 'use client'
 
 import { useErrorText, type Refusal } from '@/hooks/useErrorText'
-import { getAgentDetailAction, patchAgentMcpServersAction } from '@/app/api/_actions/agent.actions'
+import { patchAgentMcpServersAction } from '@/app/api/_actions/agent.actions'
 import { addVaultMcpAction } from '@/app/api/_actions/vault.actions'
 import type { AddVaultMcpInput } from '@/lib/vault/types'
 import { McpOAuthAuthorize } from '@/components/agent/McpOAuthAuthorize'
@@ -18,6 +18,7 @@ import { useCanOnAgent } from '@/hooks/useBoxAccess'
 import { useAgentPermissionReason } from '@/hooks/useBoxManageReason'
 import { invalidateConnectorServices, useConnectorServices } from '@/hooks/useConnectorServices'
 import { refreshMcpServerStatuses, useMcpServerStatuses } from '@/hooks/useMcpServerStatuses'
+import { readBootPartFor } from '@/lib/boot/read-boot-part'
 import type { EngineMcpServer } from '@/lib/engine/types'
 import { customMcpSignIn } from '@/lib/services/custom-mcp'
 import type { CustomMcpServer } from '@/lib/services/types'
@@ -75,7 +76,7 @@ export function AgentPanelMcp({ agentId }: AgentPanelMcpProps) {
     const load = useCallback(async () => {
         setLoading(true)
         invalidateConnectorServices(agentId)
-        const detail = await getAgentDetailAction(agentId)
+        const detail = await readBootPartFor('agentDetail', agentId)
         if (!detail) {
             setUnreachable(true)
         } else {

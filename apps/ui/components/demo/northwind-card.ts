@@ -1,8 +1,8 @@
 import { getAgentDetailAction } from '@/app/api/_actions/agent.actions'
 import { listTriggersAction } from '@/app/api/_actions/agent-routines.actions'
 import { planAgentShareAction } from '@/app/api/_actions/agent-share.actions'
-import { getCoworkerEmailAction } from '@/app/api/_actions/coworker-email.actions'
 import { readCoworkerShareAction } from '@/app/api/_actions/coworker-share.actions'
+import type { BootParts } from '@/app/api/bootstrap/parts'
 import type { CoworkerShareApp, CoworkerShareStats } from '@/lib/coworker-share/stats'
 import { answering, type DemoBackend } from '@/lib/demo/backend'
 
@@ -45,13 +45,14 @@ function statsOf(agentId: string): CoworkerShareStats {
 
 const nameOf = (agentId: string) => AGENTS.find(agent => agent.id === agentId)?.name ?? 'Coworker'
 
+export function emailOf(agentId: string): BootParts['agentEmail'] {
+    const agent = AGENTS.find(candidate => candidate.id === agentId)
+    return agent ? { address: `${agent.handle}@northwind.example`, senderName: agent.name, allowedSenders: [], unknownSenders: 'ask', level: 'open', workspaceReceives: true } : null
+}
+
 export const CARD_ACTIONS: DemoBackend['actions'] = [
     answering(getAgentDetailAction, () => null),
     answering(listTriggersAction, () => []),
-    answering(getCoworkerEmailAction, agentId => {
-        const agent = AGENTS.find(candidate => candidate.id === agentId)
-        return agent ? { address: `${agent.handle}@northwind.example`, senderName: agent.name, allowedSenders: [], unknownSenders: 'ask' as const, level: 'open' as const, workspaceReceives: true } : null
-    }),
     answering(planAgentShareAction, agentId => ({
         ok: true as const,
         plan: {

@@ -73,6 +73,36 @@ describe('readBootPart', () => {
         }
     })
 
+    it('gives up after 15 s on the parts still out, keeps the ones that came, and asks again afresh', async () => {
+        const signals: (AbortSignal | null | undefined)[] = []
+        const fetch = vi.spyOn(globalThis, 'fetch').mockImplementationOnce(async (_input, init) => {
+            signals.push(init?.signal)
+            const body = new ReadableStream<Uint8Array>({
+                start(controller) {
+                    controller.enqueue(new TextEncoder().encode(`${JSON.stringify({ key: 'machineDisk', data: null })}\n`))
+                    init?.signal?.addEventListener('abort', () => controller.error(init.signal?.reason))
+                },
+            })
+            return new Response(body)
+        })
+        const disk = readBootPart('machineDisk')
+        const stuck = readBootPart('agentIdeas').catch((err: unknown) => err)
+        let settled = false
+        void stuck.then(() => (settled = true))
+        await vi.advanceTimersByTimeAsync(14_000)
+        await expect(disk).resolves.toBeNull()
+        expect(settled).toBe(false)
+        await vi.advanceTimersByTimeAsync(1_100)
+        expect(await stuck).toMatchObject({ refusal: {}, message: 'agentIdeas: no answer after 15 s' })
+        expect(signals[0]?.aborted).toBe(true)
+
+        fetch.mockResolvedValueOnce(ndjson([{ key: 'agentIdeas', data: null }]))
+        const again = readBootPart('agentIdeas')
+        await vi.advanceTimersByTimeAsync(20)
+        await expect(again).resolves.toBeNull()
+        expect(fetch).toHaveBeenCalledTimes(2)
+    })
+
     it('splits a list too long for one GET, and refuses an id of another shape on its own', async () => {
         const fetch = vi.spyOn(globalThis, 'fetch').mockImplementation(async input => {
             const keys = new URL(String(input), 'http://hub.test').searchParams.get('parts')!.split(',')

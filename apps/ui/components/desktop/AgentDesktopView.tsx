@@ -1,13 +1,13 @@
 'use client'
 
 import { useErrorText, type Refusal } from '@/hooks/useErrorText'
-import { FOREMAN_AGENT_ID, type DesktopApp, type DesktopViewMode } from '@rerun/contracts'
+import { FOREMAN_AGENT_ID, type DesktopApp } from '@rerun/contracts'
 import { useIsMobile } from '@rerun/ui/primitives/use-is-mobile'
 import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
 
-import { finishTakeoverAction, launchDesktopAppAction, openDesktopAction, startTakeoverAction } from '@/app/api/_actions/desktop.actions'
+import { finishTakeoverAction, launchDesktopAppAction, startTakeoverAction } from '@/app/api/_actions/desktop.actions'
 import { DesktopNotch } from '@/components/desktop/DesktopNotch'
 import { DesktopScreenLoader } from '@/components/desktop/DesktopScreenLoader'
 import { DesktopTypingBar } from '@/components/desktop/DesktopTypingBar'
@@ -15,6 +15,7 @@ import { DesktopViewer, type DesktopViewerHandle } from '@/components/desktop/De
 import { DesktopDialog } from '@/components/dialogs/DesktopDialog'
 import { Button } from '@/components/ui/button'
 import { EmptyState } from '@/components/ui/empty-state'
+import { openDesktop } from '@/lib/desktop/open-desktop'
 import { MonitorIcon } from '@/lib/icons'
 import { useForemanName } from '@/hooks/useForemanName'
 import { useBoardStore } from '@/stores/board.store'
@@ -25,14 +26,12 @@ const TOUCH_QUERY = '(pointer: coarse)'
 
 type Screen = { status: 'loading' } | { status: 'live'; socketUrl: string; dock: boolean } | { status: 'error'; refusal: Refusal } | { status: 'disconnected' }
 
-const openScreen = (agentId: string, mode: DesktopViewMode) => openDesktopAction(agentId, mode, Intl.DateTimeFormat().resolvedOptions().timeZone)
-
 async function connect(agentId: string, takeover: TakeoverTarget | null): Promise<Screen> {
     if (takeover) {
         const started = await startTakeoverAction(agentId, takeover.url)
         if (!started.ok) return { status: 'error', refusal: started }
     }
-    const opened = await openScreen(agentId, 'drive')
+    const opened = await openDesktop(agentId, 'drive')
     return opened.ok ? { status: 'live', socketUrl: opened.socketUrl, dock: opened.dock } : { status: 'error', refusal: opened }
 }
 

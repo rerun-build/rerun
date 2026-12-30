@@ -1,20 +1,26 @@
-import { getAgentContextAction, getAgentDetailAction, listAgentVariablesAction } from '@/app/api/_actions/agent.actions'
+import { readAddonsAction, readMachineAddonsAction, readSlackChannelsAction } from '@/app/api/_actions/addons.actions'
+import { getAgentContextAction, getAgentDetailAction, listAgentTablesAction, listAgentVariablesAction } from '@/app/api/_actions/agent.actions'
 import { getAgentBackupsSupportAction } from '@/app/api/_actions/agent-backups.actions'
 import { loadAgentIdeasAction } from '@/app/api/_actions/agent-ideas.actions'
 import { getAgentRoutesSupportAction } from '@/app/api/_actions/agent-routes.actions'
+import { listAgentRoutinesAction, listTaskOutcomesAction, listWorkspaceRoutinesAction } from '@/app/api/_actions/agent-routines.actions'
 import { listAgentSharesAction } from '@/app/api/_actions/agent-share.actions'
 import { listSkillSummariesAction } from '@/app/api/_actions/agent-skills.actions'
+import { getSenderRoutingAction, getWhatsappChatsAction } from '@/app/api/_actions/apps.actions'
 import { countBrainProposalsAction, listBrainProposalsAction, loadBrainAccessDirectoryAction, loadBrainAction, readBrainPageAction } from '@/app/api/_actions/brain.actions'
 import { listChangelogAction } from '@/app/api/_actions/changelog.actions'
+import { getCoworkerEmailAction } from '@/app/api/_actions/coworker-email.actions'
 import { listAgentConnectorsAction } from '@/app/api/_actions/custom-mcp.actions'
+import { loadForemanCheckinsAction } from '@/app/api/_actions/foreman-checkins.actions'
 import { listForemanConversationsAction } from '@/app/api/_actions/foreman-conversation.actions'
 import { foremanCoworkerAction, foremanEngineFilesAction } from '@/app/api/_actions/foreman-file.actions'
 import { getMachineDiskAlertAction, getMachineSaturationRecapAction, getWorkspaceMachineAction } from '@/app/api/_actions/machine.actions'
 import { loadMemberInstructionsAction } from '@/app/api/_actions/member-instructions.actions'
 import { readMobileAppNudgeAction } from '@/app/api/_actions/mobile-app-nudge.actions'
+import { listPublishedAction } from '@/app/api/_actions/publish.actions'
 import { listMentionComputersAction } from '@/app/api/_actions/remote-computers.actions'
 import { listAgentThreadsAction, listArchivedAgentSessionsAction } from '@/app/api/_actions/session.actions'
-import { listVaultAction, vaultCatalogAction, vaultPaidAccountsAction } from '@/app/api/_actions/vault.actions'
+import { coworkerVaultAction, listVaultAction, vaultCatalogAction, vaultPaidAccountsAction } from '@/app/api/_actions/vault.actions'
 import { listAiConnectionsAction } from '@/app/api/_actions/workspace-connection.actions'
 import { listWorkspaceTablesAction } from '@/app/api/_actions/workspace-db.actions'
 import { listWorkspaceFilesAction } from '@/app/api/_actions/workspace-file.actions'
@@ -47,7 +53,20 @@ const BOOT_PARTS = {
     agentVariables: (agentId: string) => listAgentVariablesAction(agentId),
     agentRoutesSupport: (agentId: string) => getAgentRoutesSupportAction(agentId),
     agentBackupsSupport: (agentId: string) => getAgentBackupsSupportAction(agentId),
+    agentEmail: (agentId: string) => getCoworkerEmailAction(agentId),
+    agentRoutines: (agentId: string) => listAgentRoutinesAction(agentId),
+    agentOutcomes: (agentId: string) => listTaskOutcomesAction(agentId),
+    agentTables: (agentId: string) => listAgentTablesAction(agentId),
+    agentPublished: (agentId: string) => listPublishedAction(agentId),
+    agentVault: (agentId: string) => coworkerVaultAction(agentId),
+    workspaceRoutines: () => listWorkspaceRoutinesAction(),
+    foremanCheckins: () => loadForemanCheckinsAction(),
     agentShares: () => listAgentSharesAction(),
+    addons: () => readAddonsAction(),
+    machineAddons: () => readMachineAddonsAction(),
+    slackChannels: () => readSlackChannelsAction(),
+    whatsappRouting: (connectionId: string) => getSenderRoutingAction(connectionId),
+    whatsappChats: (connectionId: string) => getWhatsappChatsAction(connectionId),
     memberInstructions: () => loadMemberInstructionsAction(),
     vaultListing: () => listVaultAction(),
     vaultPaidAccounts: () => vaultPaidAccountsAction(),

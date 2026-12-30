@@ -1,7 +1,7 @@
 import { DAY_MS } from '@rerun/contracts'
 import { describe, expect, it } from 'vitest'
 
-import { readAddonsAction, readMachineAddonsAction, readSlackChannelsAction, saveAddonAction } from '@/app/api/_actions/addons.actions'
+import { saveAddonAction } from '@/app/api/_actions/addons.actions'
 import { saveWorkspaceInboundMailAction } from '@/app/api/_actions/coworker-email.actions'
 import { getSecurityAction } from '@/app/api/_actions/two-step.actions'
 import { getPublishSettingsAction, updatePublishPolicyAction } from '@/app/api/_actions/publish.actions'
@@ -12,16 +12,23 @@ import { loadAiDataAction, loadOffRegionAction, saveAiDataAction } from '@/app/a
 import { loadRunAlertsAction, saveRunAlertsAction } from '@/app/api/_actions/run-alerts.actions'
 import { readMachineStorageAction } from '@/app/api/_actions/storage.actions'
 import { readWorkspaceAuditAction } from '@/app/api/_actions/audit.actions'
+import { HUB_READS } from '@/app/api/reads/reads'
 
 import { NORTHWIND_BACKEND } from './northwind-backend'
 
 type Action = (...args: never[]) => Promise<unknown>
 
+const READ_ARGS: Record<string, unknown[]> = {
+    sharedFiles: ['Clients'],
+    sharedTableRows: ['leads', { limit: 50, offset: 0 }],
+    tableViews: [{ kind: 'shared' }, 'leads'],
+    tableGroups: [{ kind: 'shared' }, 'leads', { groupBy: 'stage' }],
+}
+
 // What each place of the demo reads as it opens. An action the demo does not answer gets `null`, and the
 // page that reads `.ok` on it takes the whole demo down (RER-1820).
 const READ_ON_OPEN: Record<string, Action[]> = {
     general: [getPublishSettingsAction, getWorkspaceDeletionStatusAction],
-    'add-ons': [readAddonsAction, readMachineAddonsAction, readSlackChannelsAction],
     privacy: [loadAiDataAction, loadOffRegionAction],
     storage: [readMachineStorageAction],
     api_keys: [listApiKeysAction],
@@ -30,7 +37,6 @@ const READ_ON_OPEN: Record<string, Action[]> = {
     alerts: [loadRunAlertsAction],
     audit_log: [readWorkspaceAuditAction],
     security: [getSecurityAction],
-    'workspace menu': [readAddonsAction],
 }
 
 // What a visitor can click on those places: each write answers that it went through.
@@ -57,16 +63,32 @@ async function expectAnswered(actions: Action[]) {
 
 // The settings of a coworker, read through `/api/bootstrap`.
 const COWORKER_PARTS = ['agentDetail:lead', 'agentVariables:lead', 'agentRoutesSupport:lead', 'agentBackupsSupport:lead', 'agentShares', 'memberInstructions']
+const ADDON_PARTS = ['addons', 'machineAddons', 'slackChannels']
 
 describe('the settings of the Northwind demo', () => {
     it.each(Object.entries(READ_ON_OPEN))('answers what %s reads as it opens', async (_place, actions) => expectAnswered(actions))
     it.each(Object.entries(WRITES))('answers what %s writes', async (_place, actions) => expectAnswered(actions))
 
-    it('answers what the settings of a coworker read', async () => {
-        const url = new URL(`http://demo.test/api/bootstrap?parts=${COWORKER_PARTS.join(',')}`)
+    it.each([
+        ['the settings of a coworker', COWORKER_PARTS],
+        ['the add-ons', ADDON_PARTS],
+    ])('answers what %s read', async (_place, parts) => {
+        const url = new URL(`http://demo.test/api/bootstrap?parts=${parts.join(',')}`)
         const answer = (await NORTHWIND_BACKEND.routes['/api/bootstrap']({ url, method: 'GET', params: {}, body: null })) as Response
         const lines = (await answer.text()).trim().split('\n').map(line => JSON.parse(line))
-        expect(lines.map(line => line.key)).toEqual(COWORKER_PARTS)
+        expect(lines.map(line => line.key)).toEqual(parts)
         expect(lines.filter(line => 'error' in line)).toEqual([])
+    })
+
+    it('answers what the card of a coworker and its panels read', async () => {
+        const parts = ['agentEmail:lead', 'agentRoutines:lead', 'agentOutcomes:lead', 'agentTables:lead', 'agentPublished:lead', 'agentVault:lead', 'workspaceRoutines', 'foremanCheckins']
+        const url = new URL(`http://demo.test/api/bootstrap?parts=${parts.join(',')}`)
+        const answer = (await NORTHWIND_BACKEND.routes['/api/bootstrap']({ url, method: 'GET', params: {}, body: null })) as Response
+        const lines = (await answer.text()).trim().split('\n').map(line => JSON.parse(line))
+        expect(lines.map(line => line.key)).toEqual(parts)
+        expect(lines.filter(line => 'error' in line)).toEqual([])
+        for (const name of Object.keys(HUB_READS)) {
+            expect(await NORTHWIND_BACKEND.routes['POST /api/reads']({ url, method: 'POST', params: {}, body: { name, args: READ_ARGS[name] ?? [] } }), name).toHaveProperty('data')
+        }
     })
 })

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 
-import { listCatalogServicesAction, searchServicesAction } from '@/app/api/_actions/services.actions'
 import { useLoadMoreOnScroll } from '@/hooks/useLoadMoreOnScroll'
+import { readFromHub } from '@/lib/reads/read-from-hub'
 import type { ServiceSearchResult } from '@/lib/services/types'
 
 // Matches the server's default: a full page back means there may be more.
@@ -42,7 +42,7 @@ export function useAppsCatalog(agentId: string) {
         browseLoadingRef.current = true
         setBrowseLoading(true)
         const offset = browseOffsetRef.current
-        const page = await listCatalogServicesAction({ limit: BROWSE_PAGE_SIZE, offset })
+        const page = await readFromHub('catalogPage', { limit: BROWSE_PAGE_SIZE, offset })
         browseOffsetRef.current = offset + page.length
         setBrowseServices(prev => {
             const seen = new Set(prev.map(s => s.slug))
@@ -77,7 +77,7 @@ export function useAppsCatalog(agentId: string) {
         }
         let active = true
         setSearching(true)
-        searchServicesAction(agentId, q).then(results => {
+        readFromHub('catalogSearch', agentId, q).then(results => {
             if (!active) return
             setSearchResults(results)
             setSearching(false)

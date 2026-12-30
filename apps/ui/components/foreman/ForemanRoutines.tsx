@@ -4,12 +4,13 @@ import { FOREMAN_AGENT_ID, sleep } from '@rerun/contracts'
 import { useTranslations } from 'next-intl'
 import { toast } from 'sonner'
 
-import { listWorkspaceRoutinesAction, type WorkspaceRoutine } from '@/app/api/_actions/agent-routines.actions'
+import type { WorkspaceRoutine } from '@/app/api/_actions/agent-routines.actions'
 import { findForemanThreadAction } from '@/app/api/_actions/foreman-conversation.actions'
 import { EmptyState } from '@/components/ui/empty-state'
 import { RoutineMenu } from '@/components/routines/RoutineMenu'
 import { RoutinesSkeleton } from '@/components/routines/RoutinesSkeleton'
 import { useRoutines } from '@/components/routines/useRoutines'
+import { readBootPart } from '@/lib/boot/read-boot-part'
 import { coversTheBoard } from '@/lib/foreman-open'
 import { CalendarClockIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
@@ -17,6 +18,8 @@ import { useBoardStore } from '@/stores/board.store'
 import { useForemanStore } from '@/stores/foreman.store'
 import { useForemanName } from '@/hooks/useForemanName'
 import { RoutineList } from '@rerun/ui/foreman'
+
+const readWorkspaceRoutines = () => readBootPart('workspaceRoutines')
 
 function leaveForTheBoard() {
     // In a sheet, the Foreman covers the board: the agent's panel would open underneath.
@@ -71,7 +74,7 @@ export function ForemanRoutines({ docked, active = true, className }: { docked: 
         if (routine.agentId !== FOREMAN_AGENT_ID) return openCoworkerRun(routine, sessionId, runId)
         void openForemanRun(sessionId).then(opened => opened || toast.success(t('started', { name: routine.name })))
     }
-    const list = useRoutines({ load: listWorkspaceRoutinesAction, enabled: active, onRunStarted: openRun })
+    const list = useRoutines({ load: readWorkspaceRoutines, enabled: active, onRunStarted: openRun })
 
     if (!list.routines) {
         return <RoutinesSkeleton className={className} />

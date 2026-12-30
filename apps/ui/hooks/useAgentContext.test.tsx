@@ -42,6 +42,21 @@ describe('reReadAgentsChangedBy', () => {
     afterEach(() => {
         for (const root of roots) act(() => root.unmount())
         roots = []
+        vi.useRealTimers()
+    })
+
+    it('reads the model again when the hub did not answer', async () => {
+        const unhandled = vi.fn()
+        process.on('unhandledRejection', unhandled)
+        mocks.getAgentContextAction.mockRejectedValueOnce(new Error('no answer')).mockResolvedValue(pinned('claude-sonnet-5-5'))
+        vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'], shouldAdvanceTime: true })
+        const modelOfScout = await showModelOf('scout')
+        expect(modelOfScout()).toBeUndefined()
+
+        await act(async () => void (await vi.advanceTimersByTimeAsync(3_000)))
+        process.off('unhandledRejection', unhandled)
+        expect(modelOfScout()).toBe('claude-sonnet-5-5')
+        expect(unhandled).not.toHaveBeenCalled()
     })
 
     it("shows the model the Chief of Staff gave a coworker without a reload", async () => {

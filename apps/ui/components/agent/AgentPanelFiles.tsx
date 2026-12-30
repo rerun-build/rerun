@@ -2,8 +2,10 @@
 
 
 import { useErrorText } from '@/hooks/useErrorText'
-import { deleteFileAction, readFileAction, readFileHeadAction, renameFileAction, writeFileAction } from '@/app/api/_actions/file.actions'
-import { listPublishedAction, publishFileAction, unpublishFileAction } from '@/app/api/_actions/publish.actions'
+import { deleteFileAction, renameFileAction, writeFileAction } from '@/app/api/_actions/file.actions'
+import { publishFileAction, unpublishFileAction } from '@/app/api/_actions/publish.actions'
+import { readBootPartFor } from '@/lib/boot/read-boot-part'
+import { readFromHub } from '@/lib/reads/read-from-hub'
 import { agentFileRawUrl, agentFolderZipUrl, downloadFromUrl } from '@/lib/files/raw-url'
 import { entriesFromDataTransfer } from '@/lib/files/upload'
 import type { PublishedFile } from '@/lib/services/types'
@@ -43,9 +45,9 @@ export function AgentPanelFiles({ agentId, focusPath, onFocusConsumed }: AgentPa
 
     const rawUrlFor = useCallback((filePath: string) => agentFileRawUrl(agentId, filePath), [agentId])
 
-    const readTextHead = useCallback((filePath: string) => readFileHeadAction(agentId, filePath), [agentId])
+    const readTextHead = useCallback((filePath: string) => readFromHub('agentFileHead', agentId, filePath), [agentId])
 
-    const readFile = useCallback((filePath: string) => readFileAction(agentId, filePath), [agentId])
+    const readFile = useCallback((filePath: string) => readFromHub('agentFile', agentId, filePath), [agentId])
 
     const writeFile = useCallback((filePath: string, content: string, baseHash: string | null) => writeFileAction(agentId, filePath, content, baseHash), [agentId])
 
@@ -65,12 +67,12 @@ export function AgentPanelFiles({ agentId, focusPath, onFocusConsumed }: AgentPa
     })
 
     const loadPublished = useCallback(async () => {
-        setPublished(await listPublishedAction(agentId))
+        setPublished(await readBootPartFor('agentPublished', agentId))
     }, [agentId])
 
     useEffect(() => {
         let cancelled = false
-        void listPublishedAction(agentId).then(files => {
+        void readBootPartFor('agentPublished', agentId).then(files => {
             if (!cancelled) setPublished(files)
         })
         return () => {

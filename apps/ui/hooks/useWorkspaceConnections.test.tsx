@@ -73,6 +73,17 @@ describe('refreshWorkspaceConnections', () => {
         act(() => root?.unmount())
         root = null
         container?.remove()
+        vi.useRealTimers()
+    })
+
+    it('asks for the first list again when the hub did not answer', async () => {
+        vi.useFakeTimers()
+        mocks.listAiConnectionsAction.mockRejectedValueOnce(new Error('no answer'))
+        await mount()
+        expect(seen).toEqual([])
+
+        await act(async () => void (await vi.advanceTimersByTimeAsync(5_000)))
+        expect(seen.map(c => c.id)).toEqual(['c1'])
     })
 
     it('takes the fresh list when the engine answers', async () => {

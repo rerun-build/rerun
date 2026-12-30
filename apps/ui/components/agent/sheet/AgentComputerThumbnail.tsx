@@ -4,9 +4,9 @@ import { useErrorText } from '@/hooks/useErrorText'
 import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useState } from 'react'
 
-import { openDesktopAction } from '@/app/api/_actions/desktop.actions'
 import { DesktopScreenLoader } from '@/components/desktop/DesktopScreenLoader'
 import { DesktopViewer } from '@/components/desktop/DesktopViewer'
+import { openDesktop } from '@/lib/desktop/open-desktop'
 import { ChevronRightIcon, MonitorIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 
@@ -31,13 +31,11 @@ export function AgentComputerThumbnail({ agentId, working, disabledReason, onOpe
 
     useEffect(() => {
         if (disabledReason) return
-        let alive = true
-        void openDesktopAction(agentId, 'watch', Intl.DateTimeFormat().resolvedOptions().timeZone).then(opened => {
-            if (alive) setScreen(opened.ok ? { status: 'live', socketUrl: opened.socketUrl } : { status: 'unavailable', reason: errorText(opened) })
+        const opening = new AbortController()
+        void openDesktop(agentId, 'watch', opening.signal).then(opened => {
+            if (!opening.signal.aborted) setScreen(opened.ok ? { status: 'live', socketUrl: opened.socketUrl } : { status: 'unavailable', reason: errorText(opened) })
         })
-        return () => {
-            alive = false
-        }
+        return () => opening.abort()
     }, [agentId, disabledReason, errorText])
 
     const onDisconnect = useCallback(() => setScreen({ status: 'unavailable', reason: t('wentAway') }), [t])

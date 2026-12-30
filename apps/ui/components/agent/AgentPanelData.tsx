@@ -2,14 +2,16 @@
 
 import { DialogHeaderBar } from '@/components/dialogs/DialogHeaderBar'
 import { TableIcon } from '@/lib/icons'
-import { deleteAgentTableRowsAction, dropAgentTableAction, listAgentTablesAction, purgeAgentTableAction, readAgentTableRowsAction } from '@/app/api/_actions/agent.actions'
+import { deleteAgentTableRowsAction, dropAgentTableAction, purgeAgentTableAction } from '@/app/api/_actions/agent.actions'
 import { DataBrowser } from '@/components/data/DataBrowser'
 import { PanelDialogContent } from '@/components/dialogs/PanelDialogContent'
 import { Dialog } from '@/components/ui/dialog'
 import { useCanOnAgent } from '@/hooks/useBoxAccess'
 import { useAgentPermissionReason } from '@/hooks/useBoxManageReason'
+import { readBootPartFor } from '@/lib/boot/read-boot-part'
 import { tablesOrThrow, viewActions, type DataFocus, type DataSource } from '@/lib/data/source'
 import { agentFileRawUrl } from '@/lib/files/raw-url'
+import { readFromHub } from '@/lib/reads/read-from-hub'
 import { useTranslations } from 'next-intl'
 import { useMemo, useState } from 'react'
 import { withTabWorkspace } from '@/lib/workspace/tab-workspace'
@@ -29,8 +31,8 @@ export function AgentPanelData({ agentId, initial, onInitialConsumed }: AgentPan
         () => ({
             scope: 'agent',
             storageKey: `agent:${agentId}`,
-            listTables: () => listAgentTablesAction(agentId).then(tablesOrThrow),
-            readRows: (table, params) => readAgentTableRowsAction(agentId, table, params),
+            listTables: () => readBootPartFor('agentTables', agentId).then(tablesOrThrow),
+            readRows: (table, params) => readFromHub('agentTableRows', agentId, table, params),
             deleteRows: (table, rowids) => deleteAgentTableRowsAction(agentId, table, rowids),
             dropTable: table => dropAgentTableAction(agentId, table),
             purgeTable: table => purgeAgentTableAction(agentId, table),

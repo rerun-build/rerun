@@ -1,9 +1,10 @@
 import { PLAN_PRICES_CENTS } from '@rerun/contracts'
 
-import { readAddonsAction, readMachineAddonsAction, readSlackChannelsAction, saveAddonAction } from '@/app/api/_actions/addons.actions'
+import { saveAddonAction } from '@/app/api/_actions/addons.actions'
 import { disconnectAppConnectionAction } from '@/app/api/_actions/apps.actions'
 import { saveWorkspaceInboundMailAction } from '@/app/api/_actions/coworker-email.actions'
 import { withCoworker, withMember, type AddonView } from '@/components/addons/addon'
+import type { BootParts } from '@/app/api/bootstrap/parts'
 import type { AddonSave } from '@/lib/addons/saves'
 import { answering, type DemoBackend } from '@/lib/demo/backend'
 
@@ -67,10 +68,15 @@ function withoutAccount(addon: AddonView, accountId: string): AddonView {
     return { ...addon, accounts, connected: accounts.length > 0, coworkers: addon.coworkers.filter(coworker => coworker.accountId !== accountId) }
 }
 
+export const ADDON_PARTS: { [K in 'addons' | 'machineAddons' | 'slackChannels' | 'whatsappRouting' | 'whatsappChats']: () => BootParts[K] } = {
+    addons: () => ({ ok: true, value: onTheHub }),
+    machineAddons: () => ({ ok: true, value: onTheMachine }),
+    slackChannels: () => ({ ok: true, value: [] }),
+    whatsappRouting: () => ({ ok: true, value: { connectionId: '', label: null, senders: [], unlisted: { kind: 'everyone' }, coworkers: [], access: {} } }),
+    whatsappChats: () => ({ ok: true, value: [] }),
+}
+
 export const ADDON_ACTIONS: DemoBackend['actions'] = [
-    answering(readAddonsAction, () => ({ ok: true as const, value: onTheHub })),
-    answering(readMachineAddonsAction, () => ({ ok: true as const, value: onTheMachine })),
-    answering(readSlackChannelsAction, () => ({ ok: true as const, value: [] })),
     answering(saveAddonAction, save => {
         onTheHub = onTheHub.map(addon => withSave(addon, save))
         onTheMachine = onTheMachine.map(addon => withSave(addon, save))

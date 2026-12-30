@@ -5,6 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 import { listAgentThreadsAction } from '@/app/api/_actions/session.actions'
 import { readBootPartFor } from '@/lib/boot/read-boot-part'
+import { readUntilAnswered } from '@/lib/reads/read-until-answered'
 import { bestEffort } from '@rerun/contracts'
 import type { ThreadPage, ThreadRow } from '@rerun/contracts'
 import type { Database } from '@/app/api/database.types'
@@ -81,11 +82,13 @@ export function useAgentThreads(agentId: string, enabled = true): { feed: Thread
         setRows([])
         setCursor(null)
         setOlderFailed(false)
-        bestEffort(
-            readBootPartFor('agentThreads', agentId).then(page => takeNewest(agentId, page)),
+        const stop = readUntilAnswered(
+            () => readBootPartFor('agentThreads', agentId),
             'threads not read',
+            page => takeNewest(agentId, page),
         )
         return () => {
+            stop()
             if (timer.current) clearTimeout(timer.current)
         }
     }, [agentId, enabled, takeNewest])
