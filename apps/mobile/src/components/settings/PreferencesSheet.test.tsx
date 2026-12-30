@@ -1,6 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react-native'
 import { router } from 'expo-router'
-import type { ReactNode } from 'react'
 
 import { InTab } from '@/components/layout/InTab'
 import { PreferencesSheet } from '@/components/settings/PreferencesSheet'
@@ -10,10 +9,7 @@ jest.mock('@/components/ui/GlassButton', () => {
     const { Pressable } = jest.requireActual('react-native')
     return { ...jest.requireActual('@/components/ui/GlassButton'), GlassButton: ({ label, onPress }: { label: string; onPress: () => void }) => <Pressable accessibilityLabel={label} onPress={onPress} /> }
 })
-jest.mock('@/components/ui/NativeMenu', () => {
-    const Pass = ({ children }: { children?: ReactNode }) => children ?? null
-    return { NativeMenu: Pass, ValueMenu: () => null, MenuItem: () => null, MenuToggle: () => null, MenuSection: Pass, SubMenu: Pass, CircleTrigger: () => null }
-})
+jest.mock('@/components/ui/NativeMenu', () => jest.requireActual('@/test/native-menu').openNativeMenu())
 // Jest's window is as wide as an iPad's: a phone unless a test says otherwise.
 let mockSplit = false
 jest.mock('@/components/layout/PaneSize', () => ({ ...jest.requireActual('@/components/layout/PaneSize'), useIsSplit: () => mockSplit }))

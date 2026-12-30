@@ -1,3 +1,4 @@
+import { setBestEffortReporter } from '@rerun/contracts'
 import { act, renderHook, waitFor } from '@testing-library/react-native'
 import * as SecureStore from 'expo-secure-store'
 import { Appearance, AppState, type AppStateStatus } from 'react-native'
@@ -31,6 +32,8 @@ function setAppState(state: AppStateStatus) {
 
 describe('appearance', () => {
     let setColorScheme: jest.SpyInstance
+
+    afterEach(() => setBestEffortReporter(null))
 
     beforeEach(() => {
         store.clear()
@@ -71,6 +74,17 @@ describe('appearance', () => {
         expect(setItemAsync).toHaveBeenLastCalledWith('rerun.appearance', 'light', AFTER_FIRST_UNLOCK)
     })
 
+    it('shows the choice on every screen that reads it, and reports one it could not save', async () => {
+        const reporter = jest.fn()
+        setBestEffortReporter(reporter)
+        const refused = new Error('The keychain is full')
+        setItemAsync.mockRejectedValueOnce(refused)
+        const [settings, other] = [await renderHook(() => useAppearancePreference()), await renderHook(() => useAppearancePreference())]
+        await act(async () => settings.result.current[1]('dark'))
+        expect([settings.result.current[0], other.result.current[0]]).toEqual(['dark', 'dark'])
+        expect(reporter).toHaveBeenCalledWith(refused, 'mobile.appearance.save', undefined)
+    })
+
     it('rewrites a choice an older build saved, so the next locked launch reads it too', async () => {
         store.set('rerun.appearance', 'light')
         await loadAppearance()
@@ -82,11 +96,14 @@ describe('appearance', () => {
         store.set('rerun.appearance', 'light')
         keychain.locked = true
         setAppState('background')
+        const reporter = jest.fn()
+        setBestEffortReporter(reporter)
 
         const { result } = await renderHook(() => useAppearanceLoaded())
         await act(async () => {})
         expect(result.current).toBe(false)
         expect(setColorScheme).not.toHaveBeenCalled()
+        expect(reporter).not.toHaveBeenCalled()
 
         keychain.locked = false
         setAppState('active')
@@ -98,9 +115,12 @@ describe('appearance', () => {
     it('follows the system when the choice cannot be read with the app in front', async () => {
         store.set('rerun.appearance', 'light')
         keychain.locked = true
+        const reporter = jest.fn()
+        setBestEffortReporter(reporter)
 
         const { result } = await renderHook(() => useAppearanceLoaded())
         await waitFor(() => expect(result.current).toBe(true))
         expect(setColorScheme).toHaveBeenLastCalledWith('unspecified')
+        expect(reporter).toHaveBeenCalledWith(expect.any(Error), 'mobile.appearance.read', undefined)
     })
 })

@@ -1,7 +1,6 @@
 import { PERMISSION_KEYS, type AgentModels, type PermissionKey } from '@rerun/contracts'
 import { act, fireEvent, render, screen, within } from '@testing-library/react-native'
 import { router } from 'expo-router'
-import type { ReactElement, ReactNode } from 'react'
 import { Text } from 'react-native'
 
 import type { CoworkerAccess } from '@/auth/access'
@@ -17,33 +16,7 @@ jest.mock('react-native-svg', () => ({ __esModule: true, default: () => null, Pa
 jest.mock('@/api/models', () => ({ fetchAgentModels: (...args: unknown[]) => mocks.fetchAgentModels(...args), setAgentModel: (...args: unknown[]) => mocks.setAgentModel(...args), setModelPin: (...args: unknown[]) => mocks.setModelPin(...args) }))
 jest.mock('@/auth/AuthProvider', () => ({ useAuth: () => ({ session: { access_token: 'token' }, me: { workspace: { id: 7, role: 'admin' } } }), useWorkspacePermissions: () => mocks.permissions }))
 jest.mock('@/data/useCoworkerAccess', () => ({ useCoworkerAccess: () => mocks.access }))
-jest.mock('@/components/ui/NativeMenu', () => {
-    const { Pressable, Text, View } = jest.requireActual('react-native')
-    const Section = ({ title, children }: { title?: string; children?: ReactNode }) => (
-        <>
-            {title ? <Text>{title}</Text> : null}
-            {children}
-        </>
-    )
-    // The rows of a menu sit under `<trigger id>-items`, so a test reaches the menu of one row.
-    const Menu = ({ trigger, children }: { trigger: ReactElement<{ testID?: string }>; children?: ReactNode }) => (
-        <>
-            {trigger}
-            <View testID={`${trigger.props.testID}-items`}>{children}</View>
-        </>
-    )
-    const Item = ({ label, onPress }: { label: string; onPress: () => void }) => (
-        <Pressable onPress={onPress}>
-            <Text>{label}</Text>
-        </Pressable>
-    )
-    const Toggle = ({ label, isOn, onChange }: { label: string; isOn: boolean; onChange: () => void }) => (
-        <Pressable onPress={onChange} accessibilityState={{ checked: isOn }}>
-            <Text>{label}</Text>
-        </Pressable>
-    )
-    return { NativeMenu: Menu, MenuToggle: Toggle, MenuSection: Section, MenuItem: Item }
-})
+jest.mock('@/components/ui/NativeMenu', () => jest.requireActual('@/test/native-menu').openNativeMenu())
 
 const CLAUDE = 'cnx-claude'
 const models = (pinned: AgentModels['pinned'], pinnedToTop?: AgentModels['pinnedToTop']): AgentModels => ({

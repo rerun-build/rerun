@@ -1,4 +1,4 @@
-import { bestEffort } from '@rerun/contracts'
+import { bestEffort, reportBestEffortFailure } from '@rerun/contracts'
 import * as SecureStore from 'expo-secure-store'
 
 import { moduleStore } from '@/lib/module-store'
@@ -15,7 +15,10 @@ export function storedChoice<T extends string | null>(key: string, parse: (store
                 store.set(parse(stored))
                 return store.get()
             })
-            .catch(() => store.get())
+            .catch(error => {
+                reportBestEffortFailure(error, `mobile.${key}.read`)
+                return store.get()
+            })
         return loading
     }
 

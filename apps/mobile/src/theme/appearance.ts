@@ -1,9 +1,10 @@
-import { bestEffort } from '@rerun/contracts'
+import { bestEffort, reportBestEffortFailure } from '@rerun/contracts'
 import * as SecureStore from 'expo-secure-store'
 import { useEffect, useState } from 'react'
 import { Appearance, AppState } from 'react-native'
 
 import { READABLE_WHEN_LOCKED } from '@/lib/keychain-read'
+import { moduleStore } from '@/lib/module-store'
 
 export type AppearancePreference = 'system' | 'light' | 'dark'
 
@@ -11,7 +12,7 @@ export const APPEARANCE_LABELS: Record<AppearancePreference, 'appearanceSystem' 
 
 const APPEARANCE_KEY = 'rerun.appearance'
 
-let current: AppearancePreference = 'system'
+const applied = moduleStore<AppearancePreference>(() => 'system')
 
 export function parseAppearance(stored: string | null): AppearancePreference {
     return stored === 'light' || stored === 'dark' ? stored : 'system'
@@ -20,7 +21,7 @@ export function parseAppearance(stored: string | null): AppearancePreference {
 // Overriding the scheme app-wide, rather than in the theme context, is what makes the glass, the
 // native menus and the SwiftUI views follow too.
 export function applyAppearance(preference: AppearancePreference) {
-    current = preference
+    applied.set(preference)
     Appearance.setColorScheme(preference === 'system' ? 'unspecified' : preference)
 }
 
@@ -30,8 +31,9 @@ export async function loadAppearance(): Promise<AppearancePreference | null> {
     let stored: string | null
     try {
         stored = await SecureStore.getItemAsync(APPEARANCE_KEY)
-    } catch {
+    } catch (error) {
         if (AppState.currentState !== 'active') return null
+        reportBestEffortFailure(error, 'mobile.appearance.read')
         stored = null
     }
     const preference = parseAppearance(stored)
@@ -42,15 +44,12 @@ export async function loadAppearance(): Promise<AppearancePreference | null> {
 }
 
 export function useAppearancePreference(): [AppearancePreference, (preference: AppearancePreference) => void] {
-    const [preference, setPreference] = useState(current)
+    return [applied.useValue(), chooseAppearance]
+}
 
-    const choose = (next: AppearancePreference) => {
-        setPreference(next)
-        applyAppearance(next)
-        SecureStore.setItemAsync(APPEARANCE_KEY, next, READABLE_WHEN_LOCKED)
-    }
-
-    return [preference, choose]
+function chooseAppearance(next: AppearancePreference) {
+    applyAppearance(next)
+    bestEffort(SecureStore.setItemAsync(APPEARANCE_KEY, next, READABLE_WHEN_LOCKED), 'mobile.appearance.save')
 }
 
 export function useAppearanceLoaded(): boolean {

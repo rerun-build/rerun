@@ -1,20 +1,10 @@
 import { render, screen } from '@testing-library/react-native'
-import type { ReactNode } from 'react'
 
 import { NoPlan } from '@/components/home/NoPlan'
 import { OnboardingShell } from '@/components/onboarding/OnboardingShell'
 
 jest.mock('react-native-safe-area-context', () => jest.requireActual('react-native-safe-area-context/jest/mock').default)
-jest.mock('@/components/ui/NativeMenu', () => {
-    const { Pressable, Text } = jest.requireActual('react-native')
-    const Pass = ({ children }: { children?: ReactNode }) => children ?? null
-    const Item = ({ label, onPress }: { label: string; onPress: () => void }) => (
-        <Pressable onPress={onPress}>
-            <Text>{label}</Text>
-        </Pressable>
-    )
-    return { NativeMenu: Pass, MenuItem: Item, MenuToggle: () => null, MenuSection: Pass, SubMenu: Pass, CircleTrigger: () => null }
-})
+jest.mock('@/components/ui/NativeMenu', () => jest.requireActual('@/test/native-menu').openNativeMenu())
 jest.mock('@/components/home/WorkspaceMenu', () => ({ WorkspaceMenu: () => null, WorkspaceSubmenu: () => null }))
 jest.mock('@/components/orb/ForemanOrb', () => ({ ForemanOrb: () => null }))
 // A hub that sells nothing through the store: the plan-less screen as it was before the app sold.

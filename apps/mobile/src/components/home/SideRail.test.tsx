@@ -1,6 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react-native'
 import { router } from 'expo-router'
-import type { ReactNode } from 'react'
 
 import { planLabel, SideRail } from '@/components/home/SideRail'
 import { ProvideSide } from '@/components/layout/SideShell'
@@ -18,21 +17,7 @@ const mockWorkspaces = [
 let mockReferral: { link: string } | null = null
 jest.mock('@/data/useReferral', () => ({ useReferral: () => ({ value: mockReferral }) }))
 jest.mock('react-native-safe-area-context', () => jest.requireActual('react-native-safe-area-context/jest/mock').default)
-jest.mock('@/components/ui/NativeMenu', () => {
-    const { Pressable, Text } = jest.requireActual('react-native')
-    const Menu = ({ trigger, children }: { trigger: ReactNode; children?: ReactNode }) => (
-        <>
-            {trigger}
-            {children}
-        </>
-    )
-    const Item = ({ label, subtitle, onPress, onChange }: { label: string; subtitle?: string; onPress?: () => void; onChange?: () => void }) => (
-        <Pressable onPress={onPress ?? onChange}>
-            <Text>{subtitle ? `${label} · ${subtitle}` : label}</Text>
-        </Pressable>
-    )
-    return { NativeMenu: Menu, MenuItem: Item, MenuToggle: Item }
-})
+jest.mock('@/components/ui/NativeMenu', () => jest.requireActual('@/test/native-menu').openNativeMenu())
 jest.mock('@/components/home/WorkspaceMenu', () => ({ useWorkspaces: () => mockWorkspaces }))
 jest.mock('@/components/home/workspace-logos', () => ({ ...jest.requireActual('@/components/home/workspace-logos'), useWorkspaceLogoFiles: () => new Map() }))
 const mockSwitchWorkspace = jest.fn()

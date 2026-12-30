@@ -1,7 +1,6 @@
 import { FOREMAN_AGENT_ID, type InboxItem } from '@rerun/contracts'
 import { act, fireEvent, render, screen } from '@testing-library/react-native'
 import { router } from 'expo-router'
-import type { ReactNode } from 'react'
 import { Alert } from 'react-native'
 
 import { mentionRowOf, type InboxRowItem } from './inbox'
@@ -18,16 +17,7 @@ jest.mock('@/components/ui/GlassButton', () => {
     const { Text } = jest.requireActual('react-native')
     return { GlassButton: ({ label, disabled }: { label: string; disabled?: boolean }) => <Text>{`${label}${disabled ? ' (disabled)' : ''}`}</Text>, GLASS_BUTTON_SIZE: 44 }
 })
-jest.mock('@/components/ui/NativeMenu', () => {
-    const { Text } = jest.requireActual('react-native')
-    const Pass = ({ children }: { children?: ReactNode }) => children ?? null
-    return {
-        NativeMenu: Pass,
-        MenuSection: Pass,
-        CircleTrigger: () => null,
-        MenuItem: ({ label, disabled, onPress }: { label: string; disabled?: boolean; onPress: () => void }) => <Text onPress={onPress}>{`${label}${disabled ? ' (disabled)' : ''}`}</Text>,
-    }
-})
+jest.mock('@/components/ui/NativeMenu', () => jest.requireActual('@/test/native-menu').openNativeMenu())
 jest.mock('@/components/inbox/ChiefOfStaffCard', () => {
     const { Text } = jest.requireActual('react-native')
     return { ChiefOfStaffCard: ({ recap, onOpen }: { recap: InboxRowItem; onOpen: (recap: InboxRowItem) => void }) => <Text onPress={() => onOpen(recap)}>{`card ${recap.title}`}</Text> }
@@ -227,7 +217,7 @@ describe('Mark as read and Clear all on the phone', () => {
     it('has nothing to mark when only requests are left', async () => {
         mockInbox.items = [approval]
         await render(<InboxSheet />)
-        expect(screen.getByText('No notification to mark (disabled)')).toBeTruthy()
+        expect(screen.getByRole('menuitem', { name: 'No notification to mark' })).toBeDisabled()
         expect(screen.getByText('Clear all, including 1 request')).toBeTruthy()
     })
 

@@ -6,21 +6,7 @@ import { useBlockEditor } from '@/components/brain/BlockEditor'
 
 jest.mock('@/components/brain/BrainParts', () => ({ KeyboardDock: ({ children }: { children: ReactNode }) => children }))
 jest.mock('@/components/ui/GlassSurface', () => ({ GlassSurface: ({ children }: { children: ReactNode }) => children }))
-jest.mock('@/components/ui/NativeMenu', () => {
-    const { Pressable, Text } = jest.requireActual('react-native')
-    const Menu = ({ trigger, children }: { trigger: ReactNode; children?: ReactNode }) => (
-        <>
-            {trigger}
-            {children}
-        </>
-    )
-    const Item = ({ label, onPress }: { label: string; onPress?: () => void }) => (
-        <Pressable onPress={onPress}>
-            <Text>{label}</Text>
-        </Pressable>
-    )
-    return { NativeMenu: Menu, MenuItem: Item, MenuSection: ({ children }: { children: ReactNode }) => children }
-})
+jest.mock('@/components/ui/NativeMenu', () => jest.requireActual('@/test/native-menu').openNativeMenu())
 
 const changes: Block[][] = []
 

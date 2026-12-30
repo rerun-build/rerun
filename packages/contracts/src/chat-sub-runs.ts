@@ -193,6 +193,12 @@ export function subRunOutcome(preview?: string): string | undefined {
     return plainLine(line).split(/(?<=[.!?])\s/)[0] || undefined
 }
 
+/** Seconds since `start`, in tenths under 10s and whole beyond: what a stopwatch shows. */
+export function elapsedSince(start: number): number {
+    const seconds = (Date.now() - start) / 1000
+    return seconds < 10 ? Math.floor(seconds * 10) / 10 : Math.floor(seconds)
+}
+
 /** Seconds as `3.4s` under 10s, `12s` under a minute, `1m 05s` beyond. */
 export function formatElapsed(seconds: number): string {
     if (seconds < 10) return `${seconds.toFixed(1)}s`

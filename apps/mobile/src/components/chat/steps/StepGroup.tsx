@@ -1,4 +1,4 @@
-import { agentIdOf, argsOf, humanizeTableName, readableToolError, stripUntrusted, tableRefsOf, toolHeadline, toolImagePathOf, toolLabelOf, type CompactionData, type CoworkerAct, type TableRef } from '@rerun/contracts'
+import { agentIdOf, argsOf, formatElapsed, humanizeTableName, readableToolError, stripUntrusted, tableRefsOf, toolHeadline, toolImagePathOf, toolLabelOf, type CompactionData, type CoworkerAct, type TableRef } from '@rerun/contracts'
 import { formatNumber } from '@rerun/i18n/format'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { I18nManager, Pressable, ScrollView, StyleSheet, Text, View, type NativeScrollEvent, type NativeSyntheticEvent, type ScrollViewInstance } from 'react-native'
@@ -17,7 +17,7 @@ import { fonts, radius, spacing, withAlpha } from '@/theme/tokens'
 
 import { ToolImageThumb } from './ToolImageThumb'
 import { toolIconOf } from './toolSymbols'
-import { formatElapsed, useElapsed } from './useElapsed'
+import { useElapsed } from './useElapsed'
 
 // A mirrored chevron turns the other way to point down.
 const OPEN_ROTATION = I18nManager.isRTL ? '-90deg' : '90deg'
