@@ -5,7 +5,7 @@ export type CapabilityPreset = 'full' | 'readOnly' | 'chatOnly'
 export const CAPABILITY_PRESETS: readonly CapabilityPreset[] = ['full', 'readOnly', 'chatOnly']
 
 // A capability as the panel shows it: a family of tools, or `self`, switched through `selfImprovement`.
-type CapabilitySwitch ={ family: string; enabled?: boolean }
+type CapabilitySwitch = { family: string; enabled?: boolean }
 
 // What its kind keeps on whatever a person says: its learning settings are the engine's when its soul
 // is, and the capabilities its kind locks.
@@ -29,6 +29,10 @@ function setByPreset(preset: CapabilityPreset, family: string): boolean {
     return !(preset === 'full' && SWITCHED_ON_BY_HAND.includes(family))
 }
 
+// Switched on Settings › Add-ons rather than with the capabilities. A preset still sets it, and a
+// coworker kept out of calls there has full access all the same.
+export const SET_ON_ADDONS: readonly string[] = ['meetings']
+
 // Kept by read only, but only to read.
 export const READ_ONLY_NARROWED = ['filesystem', 'shared']
 
@@ -50,7 +54,7 @@ export function leavesReadOnly(family: string, enabled: boolean): boolean {
 export function matchingPreset(switches: readonly CapabilitySwitch[], locked: (family: string) => boolean, readOnly: boolean): CapabilityPreset | null {
     if (readOnly) return 'readOnly'
     const free = switches.filter(entry => !locked(entry.family))
-    return (['full', 'chatOnly'] as const).find(preset => free.every(entry => !setByPreset(preset, entry.family) || !!entry.enabled === !offInPreset(preset, entry.family))) ?? null
+    return (['full', 'chatOnly'] as const).find(preset => free.every(entry => !setByPreset(preset, entry.family) || (preset === 'full' && SET_ON_ADDONS.includes(entry.family)) || !!entry.enabled === !offInPreset(preset, entry.family))) ?? null
 }
 
 // Every switch of a coworker's config, the families the engine does not show included, so the card

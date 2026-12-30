@@ -38,6 +38,13 @@ describe('capability presets', () => {
         expect(matchingPreset(switches, unlocked, true)).toBe('readOnly')
     })
 
+    it('still has full access once kept out of calls on Settings › Add-ons', () => {
+        const without = (family: string) => switchesAfter(presetPatch('full', unlocked)).map(entry => (entry.family === family ? { ...entry, enabled: false } : entry))
+        expect(matchingPreset(without('meetings'), unlocked, false)).toBe('full')
+        expect(presetPatch('full', unlocked).tools.meetings).toBe(true)
+        expect(presetPatch('chatOnly', unlocked).tools.meetings).toBe(false)
+    })
+
     it('leaves read only when a capability it turns off is turned on', () => {
         expect(leavesReadOnly('shell', true)).toBe(true)
         expect(leavesReadOnly('self', true)).toBe(true)

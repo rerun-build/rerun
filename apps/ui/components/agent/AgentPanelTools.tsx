@@ -2,7 +2,7 @@
 
 import { useErrorText } from '@/hooks/useErrorText'
 import { BrowserAllowedSites } from '@/components/agent/BrowserAllowedSites'
-import { type CapabilityPreset, READ_ONLY_NARROWED, capabilityLockedBy, leavesReadOnly, matchingPreset, presetPatch, readOnlyOfferedTo } from '@/components/agent/capability-presets'
+import { type CapabilityPreset, READ_ONLY_NARROWED, SET_ON_ADDONS, capabilityLockedBy, leavesReadOnly, matchingPreset, presetPatch, readOnlyOfferedTo } from '@/components/agent/capability-presets'
 import { CapabilityPresetSelect } from '@/components/agent/CapabilityPresetSelect'
 import { getAgentDetailAction, listAgentToolsAction, updateAgentConfigAction } from '@/app/api/_actions/agent.actions'
 import { getBrowserSettingsSupportAction, updateBrowserAllowedSitesAction, updateBrowserSettingAction, type BrowserSetting, type BrowserSettingsSupport } from '@/app/api/_actions/browser-sites.actions'
@@ -15,7 +15,7 @@ import { useAgentPermissionReason } from '@/hooks/useBoxManageReason'
 import { ENGINE_SELF_IMPROVEMENT_KEYS } from '@/lib/engine/constants'
 import type { EngineSelfImprovement, EngineToolFamily } from '@/lib/engine/types'
 import type { SuccessResult } from '@/lib/i18n/action-error'
-import { ActivityIcon, AudioWaveformIcon, BrainIcon, CalendarClockIcon, CameraIcon, CardsIcon, CircleCheckIcon, CoinsIcon, CompassIcon, DatabaseIcon, FolderIcon, GaugeIcon, GlobeIcon, InfoIcon, LayersIcon, Loader2Icon, LockIcon, type LucideIcon, MessageCircleQuestionIcon, MonitorIcon, QuickReplyIcon, TerminalIcon, UserPlus, UsersIcon, WandSparklesIcon, WebhookIcon, WrenchIcon } from '@/lib/icons'
+import { ActivityIcon, AudioWaveformIcon, BrainIcon, CalendarClockIcon, CardsIcon, CircleCheckIcon, CoinsIcon, CompassIcon, DatabaseIcon, FolderIcon, GaugeIcon, GlobeIcon, InfoIcon, LayersIcon, Loader2Icon, LockIcon, type LucideIcon, MessageCircleQuestionIcon, MonitorIcon, QuickReplyIcon, TerminalIcon, UserPlus, UsersIcon, WandSparklesIcon, WebhookIcon, WrenchIcon } from '@/lib/icons'
 import { EmptyState } from '@/components/ui/empty-state'
 import { PanelGrid, PanelList, PanelListHeader, PanelScroller } from '@/components/ui/panel-list'
 import { PanelToggle } from '@/components/ui/panel-row'
@@ -67,7 +67,6 @@ const CAPABILITY_ICONS = {
     computer: MonitorIcon,
     remoteComputers: MonitorIcon,
     paidData: CoinsIcon,
-    meetings: CameraIcon,
     sound: AudioWaveformIcon,
     requestSecret: LockIcon,
 } satisfies Record<string, LucideIcon>
@@ -341,7 +340,7 @@ export function AgentPanelTools({ agentId }: AgentPanelToolsProps) {
             </div>
             <PanelScroller>
                 <PanelGrid>
-                {families.filter(family => credits || family.family !== 'paidData').sort((a, b) => Number(a.family === 'self') - Number(b.family === 'self')).map(family => {
+                {families.filter(({ family }) => (credits || family !== 'paidData') && !SET_ON_ADDONS.includes(family)).sort((a, b) => Number(a.family === 'self') - Number(b.family === 'self')).map(family => {
                     // Sound is a ChatGPT app: off the plan, its switch has nothing to turn on.
                     const unavailable = family.family === 'sound' && !onChatgptPlan
                     const checked = !!family.enabled && !unavailable
