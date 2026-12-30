@@ -342,7 +342,9 @@ of `apps/ui/vitest.config.ts` for the tests. A checkout without `cloud/` builds 
   (`vi.mock`), so it passes with and without `cloud/`.
 - The typecheck of the app (`pnpm --filter rerun ts-check`, also run by `pnpm typecheck`) typechecks
   `cloud/` too when it is there (`cloud/scripts/check.sh`). Run it, never a bare `tsc --noEmit`: a
-  public change that breaks the code built on top of it fails there, not on a production build.
+  public change that breaks the code built on top of it fails there, not on a production build. It first
+  moves a late, untouched `cloud/` to the commit that goes with the branch, or says why it did not
+  (`scripts/install/cloud-fresh.mjs`): read that line before chasing an error in `cloud/`.
 
 `ee/` and `app/(ee)/` are compiled into every build, the open source one included. Nothing switches
 them on by importing them: `@rerun/cloud/billing` does, at run time (`BILLING_ENABLED`), and its
