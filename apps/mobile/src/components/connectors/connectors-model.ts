@@ -16,7 +16,7 @@ export type Connector = {
     authMethods: AuthMethodSummary[] | null
     // From a coworker's door: what it holds of the app.
     installStatus: AgentServiceStatus | null
-    // A paid app (LinkedIn Pro, WhatsApp Pro, Slack Pro): connected on its own screen.
+    // A paid app (LinkedIn Pro, WhatsApp Pro, Slack): connected on its own screen.
     paidApp?: PaidAppSlug | null
     // An app Rerun pays per call (X), from the Vault's catalog: what one post costs on the credit.
     usagePrice: VaultUsagePriceView | null

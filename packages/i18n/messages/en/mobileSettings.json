@@ -182,11 +182,13 @@
         "machine.update.scheduled": "The update was asked for and has not started yet.",
         "machine.update.confirm": "Button that confirms the update. A verb.",
         "machine.upgrade": "Row that opens the purchase of a larger machine.",
-        "addOns.title": "Settings row and screen listing the workspace add-ons: paid apps (LinkedIn Pro, WhatsApp Pro, Slack Pro) and X, paid per post",
-        "addOns.connected": "Under a paid app: how many of its accounts are connected",
-        "addOns.hint.x": "Under X: posts are charged one by one on the Rerun credit",
-        "addOns.signedOut": "Under a paid app: how many of its accounts the provider signed out, to reconnect",
-        "preferences.microphoneSystem": "Option of the Microphone menu: the phone picks the microphone itself (AirPods, a headset, the built-in one)."
+        "addOns.title": "Settings row and screen listing the add-ons of the workspace: LinkedIn Pro, WhatsApp Pro, Email, Meetings, Slack, Telegram and X",
+        "addOns.signedOut": "How many accounts of an add-on the provider signed out, to reconnect",
+        "preferences.microphoneSystem": "Option of the Microphone menu: the phone picks the microphone itself (AirPods, a headset, the built-in one).",
+        "addOns.wakes": "Title of the list of events (a message, a mention) that wake an AI coworker up and start its work, each with a switch.",
+        "addOns.wakesOn": "Same title when there is only one event: the list below is the coworkers, each with a switch. {event} is like New email.",
+        "addOns.machineOff": "The workspace's machine (the server its AI coworkers run on) did not answer.",
+        "addOns.usedBy": "Row label: which AI coworkers use the add-on's account. Its value is a number of coworkers."
     },
     "storage": {
         "title": "Storage",
@@ -386,15 +388,65 @@
     },
     "addOns": {
         "title": "Add-ons",
-        "connected": "{count, plural, other {# connected}}",
-        "signedOut": "{count, plural, other {# signed out}}",
+        "name": {
+            "linkedin": "LinkedIn Pro",
+            "whatsapp": "WhatsApp Pro",
+            "email": "Email",
+            "meetings": "Meetings",
+            "slack": "Slack",
+            "telegram": "Telegram",
+            "x": "X"
+        },
         "hint": {
             "linkedin": "Prospect from LinkedIn",
             "whatsapp": "Answer on WhatsApp",
-            "slack": "Join your Slack",
-            "telegram": "A Telegram bot per coworker",
-            "x": "Post on X, paid per post"
-        }
+            "email": "An address for each coworker",
+            "meetings": "Coworkers join your calls",
+            "slack": "Coworkers join your Slack",
+            "telegram": "A Telegram bot for each coworker",
+            "x": "Post on X"
+        },
+        "accounts": "{count, plural, =0 {None} one {# account} other {# accounts}}",
+        "signedOut": "{count, plural, other {# signed out}}",
+        "coworkers": "{count, plural, =0 {No coworker} one {# coworker} other {# coworkers}}",
+        "connection": "Connection",
+        "usedBy": "Used by",
+        "domain": "Domain",
+        "wakes": "Wakes up on",
+        "wakesOn": "Wakes up on: {event}",
+        "events": {
+            "message": "New message",
+            "invitationReceived": "Invitation received",
+            "invitationAccepted": "Invitation accepted",
+            "mail": "New email",
+            "meetingInvite": "Meeting invitation",
+            "dm": "Direct message",
+            "mention": "Mention",
+            "thread": "Reply in its thread",
+            "reply": "Reply to it",
+            "command": "Command"
+        },
+        "cost": {
+            "title": "Cost",
+            "free": "Free",
+            "included": "Included",
+            "monthly": "Monthly",
+            "credits": "Credits per use",
+            "credit": "{credits, plural, one {# credit} other {# credits}}",
+            "rates": {
+                "post": "Post",
+                "postWithLink": "Post with a link",
+                "dm": "Send a DM",
+                "dmRead": "Read a DM",
+                "postRead": "Read a post",
+                "userRead": "Read a profile"
+            }
+        },
+        "mailOff": "This workspace receives no email.",
+        "unreached": "Its email address is off",
+        "machineOff": "The machine is not answering",
+        "moreOnWeb": "More settings on {host}",
+        "saveFailed": "Could not save"
     },
     "email": {
         "title": "Email",

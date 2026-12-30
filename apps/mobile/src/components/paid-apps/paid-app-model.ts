@@ -1,4 +1,4 @@
-import { isStoreProvider, PAID_APP_SLUGS, type PaidAppConnection, type PaidAppSlug, type PaidAppView, type StoreBilling, type StoreSlotKind } from '@rerun/contracts'
+import { isStoreProvider, PAID_APP_SLUGS, type PaidAppConnection, type PaidAppSlug, type PaidAppView, type SlotAppSlug, type StoreBilling, type StoreSlotKind } from '@rerun/contracts'
 import type { Href } from 'expo-router'
 
 import { sellsKind, sheetSellsMore } from '@/store/offers'
@@ -22,7 +22,7 @@ export function nextStep(view: PaidAppView): PaidAppStep {
 // Null while the hub has not said what the store sells.
 export type SlotOffer = 'store' | 'web' | 'askAdminToBuy' | 'managedFull'
 
-export function slotOffer(app: PaidAppSlug, billing: StoreBilling | null, { failed, canBuy }: { failed: boolean; canBuy: boolean }): SlotOffer | null {
+export function slotOffer(app: SlotAppSlug, billing: StoreBilling | null, { failed, canBuy }: { failed: boolean; canBuy: boolean }): SlotOffer | null {
     if (!canBuy) return 'askAdminToBuy'
     if (!billing) return failed ? 'web' : null
     const kind: StoreSlotKind = `${app}_slot`
@@ -31,7 +31,7 @@ export function slotOffer(app: PaidAppSlug, billing: StoreBilling | null, { fail
 }
 
 // The store's sheet for one more account: it opens on the level above the one the workspace holds.
-export function slotPurchase(app: PaidAppSlug): Href {
+export function slotPurchase(app: SlotAppSlug): Href {
     return { pathname: '/purchase', params: { kind: 'slot', app } }
 }
 
@@ -42,7 +42,7 @@ export function paidAppScreen(app: PaidAppSlug, { agentId = null, icon = null }:
 
 export const isPaidAppSlug = (value: string | undefined): value is PaidAppSlug => (PAID_APP_SLUGS as readonly (string | undefined)[]).includes(value)
 
-// Slack Pro and Telegram Pro: the account is the coworker itself (its Slack app, its bot), never
+// Slack and Telegram: the account is the coworker itself (its Slack app, its bot), never
 // another's to borrow.
 export const isCoworkerApp = (app: PaidAppSlug): boolean => app === 'slack' || app === 'telegram'
 
@@ -56,7 +56,7 @@ export function holds(connection: PaidAppConnection, agentId: string): boolean {
     return connection.agents.some(agent => agent.id === agentId)
 }
 
-// The coworker's own account of Slack Pro or Telegram Pro: connected, waiting, or to set up again.
+// The coworker's own account of Slack or Telegram: connected, waiting, or to set up again.
 export function coworkerConnectionOf(view: PaidAppView, agentId: string): PaidAppConnection | null {
     return view.connections.find(connection => holds(connection, agentId)) ?? null
 }

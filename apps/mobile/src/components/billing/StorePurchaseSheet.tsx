@@ -1,4 +1,4 @@
-import type { StoreProductKind, StoreSlotKind } from '@rerun/contracts'
+import type { SlotAppSlug, StoreProductKind, StoreSlotKind } from '@rerun/contracts'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslations } from 'use-intl'
 
@@ -8,7 +8,7 @@ import { webHost } from '@/config/environment'
 import { defaultOption, purchaseOptions, sellsKind, webHeld } from '@/store/offers'
 import { useStorePurchase } from '@/store/useStorePurchase'
 
-const SLOT_ADDONS: Record<StoreSlotKind, 'linkedin' | 'whatsapp' | 'slack' | 'telegram'> = { linkedin_slot: 'linkedin', whatsapp_slot: 'whatsapp', slack_slot: 'slack', telegram_slot: 'telegram' }
+const SLOT_ADDONS: Record<StoreSlotKind, SlotAppSlug> = { linkedin_slot: 'linkedin', whatsapp_slot: 'whatsapp' }
 
 const KINDS: Record<Exclude<PurchaseKind, 'slot'> | StoreSlotKind, readonly StoreProductKind[]> = {
     credit: ['credit'],
@@ -16,8 +16,6 @@ const KINDS: Record<Exclude<PurchaseKind, 'slot'> | StoreSlotKind, readonly Stor
     storage: ['storage'],
     linkedin_slot: ['linkedin_slot'],
     whatsapp_slot: ['whatsapp_slot'],
-    slack_slot: ['slack_slot'],
-    telegram_slot: ['telegram_slot'],
 }
 
 // The purchase sheet with the store's options and what the workspace already holds. `onDone` once the

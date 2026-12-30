@@ -78,8 +78,9 @@ type SettingsRowProps = {
     accessory?: 'external' | 'chevron'
     // A control drawn in the place of the value.
     trailing?: ReactNode
-    // A choice of two or three values: its value and ⌃⌄ open the system menu in place.
-    menu?: { options: MenuOption<string>[]; selected: string; onPick: (value: string) => void }
+    // A choice of two or three values: its value and ⌃⌄ open the system menu in place. Several may be ticked
+    // when `selected` is a list: `value` then sums them up.
+    menu?: { options: MenuOption<string>[]; selected: string | readonly string[]; onPick: (value: string) => void }
     tone?: 'default' | 'warning' | 'destructive'
     disabled?: boolean
     onPress?: () => void
@@ -109,15 +110,16 @@ export function SettingsRow({ label, value, valueLines = 1, valueIcon, loading, 
         </AppText>
     )
     if (menu) {
-        const chosen = menu.options.find(option => option.value === menu.selected)
+        const ticked = typeof menu.selected === 'string' ? [menu.selected] : menu.selected
+        const chosen = menu.options.find(option => ticked.includes(option.value))
         return (
             <View testID={testID} style={ROW_STYLE}>
                 {icon && <RowIcon name={icon} color={tone === 'destructive' ? theme.destructive : tone === 'warning' ? theme.warning : theme.foreground} />}
                 {label17}
                 <View style={{ flex: 1 }} />
-                <ValueMenu label={label} value={chosen?.label ?? ''}>
+                <ValueMenu label={label} value={value ?? chosen?.label ?? ''}>
                     {menu.options.map(option => (
-                        <MenuToggle key={option.value} label={option.label} isOn={option.value === menu.selected} onChange={() => menu.onPick(option.value)} />
+                        <MenuToggle key={option.value} label={option.label} isOn={ticked.includes(option.value)} onChange={() => menu.onPick(option.value)} />
                     ))}
                 </ValueMenu>
             </View>

@@ -60,7 +60,7 @@ function storeMachine(billing: StoreBilling): MachineSize | null {
 
 function heldTotal(billing: StoreBilling, kind: LevelKind): number {
     if (kind === 'storage') return billing.options.storagePacks
-    const held: Record<StoreSlotKind, number> = { linkedin_slot: billing.options.linkedinSlots, whatsapp_slot: billing.options.whatsappSlots, slack_slot: billing.options.slackSlots, telegram_slot: billing.options.telegramSlots ?? 0 }
+    const held: Record<StoreSlotKind, number> = { linkedin_slot: billing.options.linkedinSlots, whatsapp_slot: billing.options.whatsappSlots }
     return held[kind]
 }
 

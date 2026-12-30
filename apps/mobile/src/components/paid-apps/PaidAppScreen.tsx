@@ -1,4 +1,4 @@
-import { FOREMAN_AGENT_ID, TRIAL_DAYS, type BoardAgent, type PaidAppConnection, type PaidAppLinkCode } from '@rerun/contracts'
+import { appNeedsSlot, FOREMAN_AGENT_ID, TRIAL_DAYS, type BoardAgent, type PaidAppConnection, type PaidAppLinkCode } from '@rerun/contracts'
 import { router } from 'expo-router'
 import * as WebBrowser from 'expo-web-browser'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
@@ -411,15 +411,17 @@ function Accounts({ view, agentId, coworkerName, coworkers, busy, reading, readF
             return botLink ? <TelegramOpenButton link={botLink} /> : null
         }
         if (view.app === 'telegram' && own?.status === 'needs_reconnect' && view.canConnect) return <Button label={t('telegram.newToken')} size="lg" onPress={() => onReconnect(own)} disabled={busy !== null} />
-        if (next === 'buy') {
-            const offer = slotOffer(view.app, billing, { failed: billingFailed, canBuy })
+        if (next === 'buy' && appNeedsSlot(view.app)) {
+            const { app } = view
+            const offer = slotOffer(app, billing, { failed: billingFailed, canBuy })
             if (offer === null) return null
             if (offer === 'web') return <Hint text={t('addSlotOnWeb', { host: webHost })} />
             if (offer !== 'store') return <Hint text={t(offer)} />
             // Back from the store, this view predates the purchase: a second one is not sold on it.
             if (readFailure !== null && !reading) return <FailureLine text={readFailure || t('loadFailed')} onRetry={onReload} />
-            return <Button label={t('addSlot')} size="lg" symbol="user-plus" loading={reading} disabled={reading} onPress={() => router.push(slotPurchase(view.app))} />
+            return <Button label={t('addSlot')} size="lg" symbol="user-plus" loading={reading} disabled={reading} onPress={() => router.push(slotPurchase(app))} />
         }
+        if (next === 'buy') return null
         if (next === 'subscribe') return <Button label={t('subscribe')} size="lg" onPress={() => router.push('/paywall')} />
         if (next !== 'connect') return <Hint text={t(next)} />
         if (view.app === 'slack' && agentId && view.slack?.tokenReady) return <Button label={t('slack.add', { coworker: coworkerName })} size="lg" onPress={onSlack} loading={busy === 'slack'} disabled={busy !== null} />

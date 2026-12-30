@@ -13,7 +13,7 @@ import type { IconName } from '@/components/ui/Icon'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { fonts, spacing } from '@/theme/tokens'
 
-export type SubscriptionAddon = 'machine' | 'storage' | 'linkedin' | 'whatsapp' | 'slack' | 'telegram'
+export type SubscriptionAddon = 'machine' | 'storage' | 'linkedin' | 'whatsapp'
 
 export type SubscriptionView = PlanDates & {
     // Who bills the plan: a store, Stripe from the web, or nobody yet (a trial without a card).
@@ -24,7 +24,7 @@ export type SubscriptionView = PlanDates & {
     creditTotal: number | null
     machine: MachineSize
     storageGb: number
-    accounts: { linkedin: number; whatsapp: number; slack: number; telegram: number }
+    accounts: { linkedin: number; whatsapp: number }
 }
 
 type SubscriptionScreenProps = {
@@ -43,8 +43,8 @@ type SubscriptionScreenProps = {
     onAddon: (addon: SubscriptionAddon) => void
 }
 
-const ADDON_ICONS: Record<SubscriptionAddon, IconName> = { machine: 'cpu', storage: 'database', linkedin: 'user', whatsapp: 'message-circle', slack: 'messages-square', telegram: 'send' }
-export const ADDONS: readonly SubscriptionAddon[] = ['machine', 'storage', 'linkedin', 'whatsapp', 'slack', 'telegram']
+const ADDON_ICONS: Record<SubscriptionAddon, IconName> = { machine: 'cpu', storage: 'database', linkedin: 'user', whatsapp: 'message-circle' }
+export const ADDONS: readonly SubscriptionAddon[] = ['machine', 'storage', 'linkedin', 'whatsapp']
 
 // Orange under a quarter of the credit left, red under a tenth, as in the workspace menu of the web.
 const BALANCE_TONES: Record<CreditTone, 'default' | 'warning' | 'destructive'> = { ok: 'default', low: 'warning', critical: 'destructive', out: 'destructive' }

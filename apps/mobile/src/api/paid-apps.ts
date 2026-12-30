@@ -4,7 +4,7 @@ import { ApiError, hub, type Caller } from '@/api/client'
 
 export type { PaidAppConnectOutcome, PaidAppSlug, PaidAppView, WhatsappRouting }
 
-// The paid apps (LinkedIn Pro, WhatsApp Pro, Slack Pro, Telegram Pro): the workspace's accounts, a
+// The paid apps (LinkedIn Pro, WhatsApp Pro, Slack, Telegram): the workspace's accounts, a
 // sign-in and its steps, who answers on a WhatsApp number, the customer's Slack, a coworker's Telegram
 // bot, the coworkers an account is lent to.
 export function readPaidApp(caller: Caller, app: PaidAppSlug): Promise<PaidAppView> {

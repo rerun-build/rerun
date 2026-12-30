@@ -191,7 +191,7 @@ describe('the plan-less screen that sells', () => {
     })
 })
 
-const VIEW: SubscriptionView = { source: 'apple', interval: 'monthly', trialEndsAt: null, renewsAt: new Date('2027-01-06T10:00:00Z'), endsAt: null, credits: 1250, creditTotal: 3000, machine: 'small', storageGb: 0, accounts: { linkedin: 0, whatsapp: 1, slack: 0, telegram: 0 } }
+const VIEW: SubscriptionView = { source: 'apple', interval: 'monthly', trialEndsAt: null, renewsAt: new Date('2027-01-06T10:00:00Z'), endsAt: null, credits: 1250, creditTotal: 3000, machine: 'small', storageGb: 0, accounts: { linkedin: 0, whatsapp: 1 } }
 
 describe('the Subscription page', () => {
     const handlers = () => ({ onUpgrade: null, onManage: jest.fn(), onRestore: jest.fn(), onWeb: jest.fn(), onAddCredit: jest.fn(), onAddon: jest.fn() })
@@ -241,14 +241,21 @@ describe('the Subscription page', () => {
         expect(onUpgrade).toHaveBeenCalled()
     })
 
-    it('leaves out the accounts the store does not sell, but for those the workspace holds', async () => {
-        const productIds = SELLING.productIds.filter(id => !/slack|telegram/.test(id))
-        mockStoreBilling = { ...SELLING, productIds, options: { ...SELLING.options, telegramSlots: 1 } }
+    it('leaves out the accounts the store does not sell', async () => {
+        mockStoreBilling = { ...SELLING, productIds: SELLING.productIds.filter(id => !id.includes('whatsapp')), options: { ...SELLING.options, whatsappSlots: 0 } }
+        await render(<SubscriptionSettings />)
+        expect(screen.getByText('LinkedIn Pro')).toBeTruthy()
+        expect(screen.queryByText('WhatsApp Pro')).toBeNull()
+        mockStoreBilling = null
+    })
+
+    it('keeps the accounts the workspace holds, sold by the store or not', async () => {
+        const productIds = SELLING.productIds.filter(id => !id.includes('whatsapp'))
+        mockStoreBilling = { ...SELLING, productIds, options: { ...SELLING.options, whatsappSlots: 1 } }
         await render(<SubscriptionSettings />)
         expect(screen.getByText('LinkedIn Pro')).toBeTruthy()
         expect(screen.getByText('Machine')).toBeTruthy()
-        expect(screen.getByText('Telegram Pro')).toBeTruthy()
-        expect(screen.queryByText('Slack Pro')).toBeNull()
+        expect(screen.getByText('WhatsApp Pro')).toBeTruthy()
         mockStoreBilling = null
     })
 })

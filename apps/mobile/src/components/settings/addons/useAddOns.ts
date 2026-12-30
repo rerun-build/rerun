@@ -1,59 +1,74 @@
-import { bestEffort, PAID_APP_SLUGS, type PaidAppConnection, type PaidAppSlug } from '@rerun/contracts'
-import { useFocusEffect } from 'expo-router'
-import { useCallback, useMemo, useState } from 'react'
+import type { AddonsPart, AddonSummary } from '@rerun/contracts'
+import { router, useFocusEffect } from 'expo-router'
+import { useCallback, useMemo, useRef } from 'react'
+import { Alert } from 'react-native'
+import { useTranslations } from 'use-intl'
 
-import { readPaidApp } from '@/api/paid-apps'
-import type { Connector } from '@/components/connectors/connectors-model'
-import { useConnectors, type ConnectorsDoor } from '@/components/connectors/useConnectors'
+import { fetchAddOns } from '@/api/addons'
+import type { Caller } from '@/api/client'
+import { useCaller } from '@/auth/useCaller'
+import { isPaidAppSlug, paidAppScreen } from '@/components/paid-apps/paid-app-model'
+import { putHub, useHub } from '@/data/hub-store'
+import * as Haptics from '@/lib/haptics'
 
-// The workspace's add-ons, as the workspace menu of the web lists them: the paid apps it is offered
-// (LinkedIn Pro, WhatsApp Pro, Slack Pro), then the apps sold per call on the Rerun credit (X).
-export function addOnsOf(connectors: readonly Connector[] | null): Connector[] {
-    if (!connectors) return []
-    const paid = PAID_APP_SLUGS.flatMap(app => connectors.filter(connector => connector.paidApp === app))
-    return [...paid, ...connectors.filter(connector => !connector.paidApp && connector.usagePrice)]
-}
+import { addOnLogoPath } from './AddOnLogo'
+import { mergeAddOns } from './add-ons'
 
-export function useAddOns({ vault = true }: { vault?: boolean } = {}): { door: ConnectorsDoor; addOns: Connector[] | null } {
-    const door = useConnectors(null, { vault })
-    const addOns = useMemo(() => (door.connectors ? addOnsOf(door.connectors) : null), [door.connectors])
-    return { door, addOns }
-}
+const keyOf = (workspaceId: number, part: AddonsPart) => `add-ons:${workspaceId}:${part}`
 
-// `running` counts the accounts holding a slot, paused ones included; `signedOut` those the provider
-// signed out, to reconnect.
-export type AddOnAccounts = { running: number; signedOut: number }
+// One change at a time: each sends every event of a coworker, so a late answer must not undo the next.
+let saving: Promise<unknown> = Promise.resolve()
+let waiting = 0
 
-function accountsOf(connections: readonly Pick<PaidAppConnection, 'status'>[]): AddOnAccounts {
-    return {
-        running: connections.filter(connection => connection.status === 'connected' || connection.status === 'paused').length,
-        signedOut: connections.filter(connection => connection.status === 'needs_reconnect').length,
-    }
-}
+// The seven add-ons of the workspace, read again each time a screen that shows them comes back on top.
+// `unknown`: the hub could not say, one older than this page included.
+export function useAddOns() {
+    const t = useTranslations('mobileSettings.addOns')
+    const tCommon = useTranslations('mobileCommon')
+    const caller = useCaller()
+    const hub = useHub(caller && keyOf(caller.workspaceId, 'hub'), () => fetchAddOns(caller!, 'hub'))
+    const readsMachine = !!hub.value?.some(addOn => addOn.machine === 'loading')
+    const machine = useHub(caller && readsMachine ? keyOf(caller.workspaceId, 'machine') : null, () => fetchAddOns(caller!, 'machine'))
 
-// The accounts of each paid app, read again each time the screen comes back on top.
-export function useAddOnAccounts(door: ConnectorsDoor, addOns: readonly Connector[] | null): Partial<Record<PaidAppSlug, AddOnAccounts>> {
-    const [counts, setCounts] = useState<Partial<Record<PaidAppSlug, AddOnAccounts>>>({})
-    const { caller } = door
-    const apps = useMemo(() => (addOns ?? []).flatMap(connector => (connector.paidApp ? [connector.paidApp] : [])), [addOns])
-    const key = apps.join(',')
-
+    const { reload: reloadHub } = hub
+    const { reload: reloadMachine } = machine
+    const opened = useRef(false)
     useFocusEffect(
         useCallback(() => {
-            if (!caller || !key) return
-            let alive = true
-            for (const app of key.split(',') as PaidAppSlug[]) {
-                bestEffort(
-                    readPaidApp(caller, app).then(view => {
-                        if (alive) setCounts(previous => ({ ...previous, [app]: accountsOf(view.connections) }))
-                    }),
-                    'mobile.addOns.readPaidApp'
-                )
+            if (opened.current) {
+                void reloadHub()
+                void reloadMachine()
             }
-            return () => {
-                alive = false
-            }
-        }, [caller, key])
+            opened.current = true
+        }, [reloadHub, reloadMachine])
     )
-    return counts
+
+    const addOns = useMemo(() => (hub.value ? mergeAddOns(hub.value, machine.value, machine.failed) : null), [hub.value, machine.value, machine.failed])
+
+    // Shown at once, then read again once the last save has answered: a refused change is taken back, and
+    // what the hub settled along with one shows.
+    const change = (next: AddonSummary, save: (caller: Caller) => Promise<void>) => {
+        if (!caller) return
+        const part: AddonsPart = machine.value?.some(addOn => addOn.slug === next.slug) ? 'machine' : 'hub'
+        const held = part === 'machine' ? machine : hub
+        putHub(keyOf(caller.workspaceId, part), (held.value ?? []).map(addOn => (addOn.slug === next.slug ? next : addOn)))
+        void Haptics.selectionAsync()
+        waiting += 1
+        saving = saving
+            .then(() => save(caller))
+            .catch((err: unknown) => Alert.alert(t('saveFailed'), err instanceof Error ? err.message : tCommon('errors.tryAgainShortly')))
+            .then(() => {
+                waiting -= 1
+                if (waiting === 0) void held.reload()
+            })
+    }
+
+    return { addOns, unknown: hub.failed && !hub.value, change }
+}
+
+// Where the account of an add-on is connected, signed in again or removed.
+export function openAddOnAccount({ slug, accounts }: AddonSummary) {
+    if (isPaidAppSlug(slug)) return router.push(paidAppScreen(slug, { agentId: null, icon: addOnLogoPath(slug) }))
+    if (accounts.length > 0) return router.push({ pathname: '/connectors/entry', params: { id: accounts[0].id } })
+    router.push({ pathname: '/connectors/connect', params: { slug } })
 }

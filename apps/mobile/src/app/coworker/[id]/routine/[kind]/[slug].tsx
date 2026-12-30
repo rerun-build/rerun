@@ -122,6 +122,9 @@ export default function EditRoutineScreen() {
         ])
     }
 
+    // The trigger of an add-on goes with its setting: it is not deleted on its own.
+    const addon = routine?.addon ?? null
+
     // A form sheet lays out its scroll view itself: wrapped in a view, it is laid out at no height.
     return (
         <>
@@ -151,7 +154,11 @@ export default function EditRoutineScreen() {
                     <>
                         {routine.canRename ? <TextField id="routine-name" label={t('name')} value={draft.name} onChangeText={name => patch({ name })} maxLength={NAME_MAX} disabled={saving} /> : null}
 
-                        {manual ? (
+                        {addon ? (
+                            <Card>
+                                <SettingsRow icon="puzzle" label={t('runsOn')} value={whenOf(routine)} accessory="chevron" disabled={saving} onPress={() => router.push({ pathname: '/settings/add-ons/[slug]', params: { slug: addon } })} />
+                            </Card>
+                        ) : manual ? (
                             <RoutineTimingCard manual={manual} timezone={routine.timezone} now={now} nextRun={nextRun} customLabel={whenOf(routine)} disabled={saving} onChange={next => patch({ manual: next })} />
                         ) : (
                             <Card>{routine.kind === 'trigger' ? <SettingsRow icon="zap" label={t('runsOn')} value={tRoutines('webhook')} /> : <SettingsRow icon="clock" label={t('rhythm')} value={whenOf(routine) || undefined} />}</Card>
@@ -165,9 +172,11 @@ export default function EditRoutineScreen() {
                             <TextField id="routine-body" label={t('body')} value={draft.body} onChangeText={body => patch({ body })} multiline disabled={saving} />
                         )}
 
-                        <Card>
-                            <SettingsRow icon="trash" label={t('delete')} tone="destructive" disabled={saving} onPress={remove} />
-                        </Card>
+                        {addon ? null : (
+                            <Card>
+                                <SettingsRow icon="trash" label={t('delete')} tone="destructive" disabled={saving} onPress={remove} />
+                            </Card>
+                        )}
                     </>
                 )}
             </ScrollView>

@@ -5,6 +5,7 @@ import { View } from 'react-native'
 import { useTranslations } from 'use-intl'
 
 import { OPEN_LOCK, type ManageLock } from '@/auth/access'
+import { AddOnLogo } from '@/components/settings/addons/AddOnLogo'
 import { AppText } from '@/components/ui/AppText'
 import { Button } from '@/components/ui/Button'
 import { Card, GROUPED_ROW_HEIGHT, Separator } from '@/components/ui/GroupedList'
@@ -16,11 +17,14 @@ import { webHost } from '@/config/environment'
 
 import { CoworkerPage, LoadFailed } from './CoworkerPage'
 
+const LOGO = 32
+
 export const routineKey = (routine: Pick<RoutineView, 'kind' | 'slug'>) => `${routine.kind}:${routine.slug}`
 
 // The cron's own words come from the hub, in English.
 export function whenOf(routine: RoutineView): string {
     if (routine.cronLabel) return routine.cronLabel
+    if (routine.addon) return translatorFor('mobileSettings')(`addOns.name.${routine.addon}`)
     const t = translatorFor('mobileCoworker')
     if (routine.runAt) return t('routines.once', { date: fullDateTime(routine.runAt, currentLocale(), validTimeZone(routine.timezone)) })
     return routine.kind === 'trigger' ? t('routines.webhook') : ''
@@ -35,6 +39,7 @@ function RoutineRow({ routine, saving, running, readOnly, onToggle, onRunNow, on
     const when = whenOf(routine)
     return (
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: GROUPED_ROW_HEIGHT + 8, paddingHorizontal: spacing.lg, paddingVertical: spacing.sm }}>
+            {routine.addon ? <AddOnLogo slug={routine.addon} size={LOGO} /> : null}
             <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
                 <AppText variant="body" medium numberOfLines={1}>
                     {routine.name}

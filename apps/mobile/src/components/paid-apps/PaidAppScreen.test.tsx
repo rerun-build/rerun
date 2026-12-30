@@ -171,7 +171,7 @@ describe('a paid app on the phone', () => {
     })
 
     it('picks a coworker without a bot from the Vault, then asks for its token at once', async () => {
-        jest.mocked(readPaidApp).mockResolvedValue(view({ app: 'telegram', name: 'Telegram Pro', connections: [{ id: 'c1', label: '@scout_bot', status: 'connected', agents: [{ id: 'a1', name: 'Scout' }] }] }))
+        jest.mocked(readPaidApp).mockResolvedValue(view({ app: 'telegram', name: 'Telegram', connections: [{ id: 'c1', label: '@scout_bot', status: 'connected', agents: [{ id: 'a1', name: 'Scout' }] }] }))
         jest.mocked(showActionSheet).mockImplementation((_request, onSelect) => onSelect(0))
         await render(<PaidAppScreen app="telegram" agentId={null} icon={null} onClose={jest.fn()} />)
         await fireEvent.press(await screen.findByLabelText('Give a coworker a bot'))

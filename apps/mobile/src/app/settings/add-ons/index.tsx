@@ -1,5 +1,5 @@
 import { AddOnsScreen } from '@/components/settings/addons/AddOnsScreen'
 
-export default function AddOnsSettings() {
+export default function AddOnsPage() {
     return <AddOnsScreen />
 }

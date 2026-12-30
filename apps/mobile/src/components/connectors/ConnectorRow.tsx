@@ -1,4 +1,4 @@
-import { Fragment } from 'react'
+import { Fragment, type ReactNode } from 'react'
 import { ActivityIndicator, Pressable, View } from 'react-native'
 import { useTranslations } from 'use-intl'
 
@@ -39,21 +39,29 @@ function RowEnd({ state, busy }: { state: RowState; busy: boolean }) {
     )
 }
 
-export function ConnectorRow({ connector, state, busy = false, disabled = false, onPress }: { connector: Connector; state: RowState; busy?: boolean; disabled?: boolean; onPress: () => void }) {
+// `logo` stands in for the catalog's. `aside` is a word at the end of the name's line, what it costs.
+export function ConnectorRow({ connector, logo, aside, state, busy = false, disabled = false, onPress }: { connector: Pick<Connector, 'name' | 'icon'>; logo?: ReactNode; aside?: string; state: RowState; busy?: boolean; disabled?: boolean; onPress: () => void }) {
     const theme = useTheme()
     return (
         <Pressable
             onPress={onPress}
             disabled={disabled || busy}
             accessibilityRole="button"
-            accessibilityLabel={[connector.name, state.detail?.text].filter(Boolean).join(', ')}
+            accessibilityLabel={[connector.name, state.detail?.text, aside].filter(Boolean).join(', ')}
             style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: ROW_GAP, minHeight: 64, paddingHorizontal: spacing.lg, paddingVertical: spacing.md, backgroundColor: pressed ? theme.muted : 'transparent', opacity: disabled ? 0.45 : 1 })}
         >
-            <ConnectorLogo app={connector} size={ROW_LOGO} />
+            {logo ?? <ConnectorLogo app={connector} size={ROW_LOGO} />}
             <View style={{ flex: 1, minWidth: 0 }}>
-                <AppText numberOfLines={1} style={{ fontSize: 17, lineHeight: 22, letterSpacing: -0.2 }}>
-                    {connector.name}
-                </AppText>
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
+                    <AppText numberOfLines={1} style={{ flex: 1, fontSize: 17, lineHeight: 22, letterSpacing: -0.2 }}>
+                        {connector.name}
+                    </AppText>
+                    {aside && (
+                        <AppText variant="footnote" tone="muted" numberOfLines={1}>
+                            {aside}
+                        </AppText>
+                    )}
+                </View>
                 {state.detail && (
                     <AppText variant="footnote" tone={state.detail.tone} numberOfLines={1}>
                         {state.detail.text}
