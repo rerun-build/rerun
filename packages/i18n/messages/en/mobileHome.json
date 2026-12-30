@@ -8,6 +8,12 @@
     "add": "Add",
     "untitledBox": "Untitled Box",
     "teammate": "Teammate",
+    "conversations": {
+        "empty": "No conversations yet.",
+        "general": "General",
+        "loadFailed": "We could not load your conversations.",
+        "retry": "Retry"
+    },
     "pinned": {
         "dragToReorder": "Drag to reorder",
         "done": "Done",
@@ -207,6 +213,7 @@
         "search.hitDetail": "Under a conversation found by the search: the coworker's name and how long ago it was active (\"5m\").",
         "inbox.row.detail": "Under an inbox row: the coworker's name and the conversation's title.",
         "inbox.row.read": "Very short label of the swipe action that marks a row as read.",
+        "conversations.general": "Name of a coworker's main conversation, when nothing was said in it yet.",
         "section.label": "VoiceOver label of a collapsible section header: its name and how many rows it holds.",
         "account.leaveServerTitle": "{host} is the web address of the Rerun server the app is connected to.",
         "account.leaveServer": "Destructive button of the dialog that leaves a self-hosted server.",

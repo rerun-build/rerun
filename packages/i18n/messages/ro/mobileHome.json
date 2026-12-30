@@ -8,6 +8,12 @@
     "add": "Adaugă",
     "untitledBox": "Box fără nume",
     "teammate": "Coleg",
+    "conversations": {
+        "empty": "Nicio conversație încă.",
+        "general": "General",
+        "loadFailed": "Nu am putut încărca conversațiile.",
+        "retry": "Reîncercați"
+    },
     "pinned": {
         "dragToReorder": "Trageți pentru a reordona",
         "done": "Gata",

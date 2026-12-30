@@ -8,6 +8,12 @@
     "add": "Thêm",
     "untitledBox": "Box chưa đặt tên",
     "teammate": "Đồng đội",
+    "conversations": {
+        "empty": "Chưa có cuộc trò chuyện nào.",
+        "general": "Chung",
+        "loadFailed": "Chúng tôi không tải được cuộc trò chuyện của bạn.",
+        "retry": "Thử lại"
+    },
     "pinned": {
         "dragToReorder": "Kéo để sắp xếp lại",
         "done": "Xong",

@@ -8,6 +8,12 @@
     "add": "追加",
     "untitledBox": "無題のBox",
     "teammate": "チームメイト",
+    "conversations": {
+        "empty": "まだ会話はありません。",
+        "general": "全般",
+        "loadFailed": "会話を読み込めませんでした。",
+        "retry": "再試行"
+    },
     "pinned": {
         "dragToReorder": "ドラッグして並べ替え",
         "done": "完了",

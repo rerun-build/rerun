@@ -8,6 +8,12 @@
     "add": "Добавяне",
     "untitledBox": "Box без име",
     "teammate": "Колега от екипа",
+    "conversations": {
+        "empty": "Още няма разговори.",
+        "general": "Общ",
+        "loadFailed": "Не можахме да заредим разговорите ти.",
+        "retry": "Нов опит"
+    },
     "pinned": {
         "dragToReorder": "Влачи за пренареждане",
         "done": "Готово",

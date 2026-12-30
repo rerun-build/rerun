@@ -1,6 +1,6 @@
 import { byRecency, coworkerDetail, coworkerState, FOREMAN_AGENT_ID, FOREMAN_DISPLAY_NAME, sectionsByBox, type AgentConversationsOverview, type AgentStatus, type BoardAgent, type Box, type CoworkerSection, type CoworkerState } from '@rerun/contracts'
 
-import type { GroupMode } from '@/components/home/useGroupMode'
+import type { SuggestedGroup } from '@/components/home/useGroupMode'
 import { translatorFor } from '@/i18n/translator'
 
 export type HomeTranslator = ReturnType<typeof translatorFor<'mobileHome'>>
@@ -71,7 +71,7 @@ export function recentCoworkers(coworkers: HomeCoworker[]): HomeCoworker[] {
 
 // How the Home lists the coworkers until the person picks a way in Preferences: by Box once the caller
 // reaches two Boxes or more, an empty one included so a Box just made shows, else in one list.
-export function suggestedGroup(boxes: readonly { id: string }[]): GroupMode {
+export function suggestedGroup(boxes: readonly { id: string }[]): SuggestedGroup {
     return boxes.length > 1 ? 'box' : 'recent'
 }
 

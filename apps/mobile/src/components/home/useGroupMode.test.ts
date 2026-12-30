@@ -1,7 +1,7 @@
 import { act, renderHook } from '@testing-library/react-native'
 import * as React from 'react'
 
-import type { GroupMode } from './useGroupMode'
+import type { SuggestedGroup } from './useGroupMode'
 
 jest.mock('expo-secure-store', () => ({ getItem: jest.fn(), setItemAsync: jest.fn(async () => {}) }))
 
@@ -19,8 +19,8 @@ function freshLaunch(read: () => string | null) {
         store.setItemAsync.mockClear()
         ;({ useGroupMode } = jest.requireActual<typeof import('./useGroupMode')>('./useGroupMode'))
     })
-    const mount = (suggestion?: GroupMode) => renderHook(() => useGroupMode(suggestion))
-    const shown = async (suggestion?: GroupMode) => (await mount(suggestion)).result.current[0]
+    const mount = (suggestion?: SuggestedGroup) => renderHook(() => useGroupMode(suggestion))
+    const shown = async (suggestion?: SuggestedGroup) => (await mount(suggestion)).result.current[0]
     return { mount, shown, store }
 }
 
@@ -41,6 +41,10 @@ describe('useGroupMode', () => {
 
     it('keeps By box chosen on a workspace with a single Box', async () => {
         expect(await freshLaunch(() => 'box').shown('recent')).toBe('box')
+    })
+
+    it('keeps Conversations chosen, whatever the Boxes suggest', async () => {
+        expect(await freshLaunch(() => 'conversations').shown('box')).toBe('conversations')
     })
 
     it('falls back to the suggestion when the stored value is unknown or the device cannot be read', async () => {

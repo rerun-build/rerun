@@ -8,6 +8,12 @@
     "add": "إضافة",
     "untitledBox": "Box بلا اسم",
     "teammate": "عضو في الفريق",
+    "conversations": {
+        "empty": "لا توجد محادثات بعد.",
+        "general": "عام",
+        "loadFailed": "تعذّر تحميل محادثاتك.",
+        "retry": "إعادة المحاولة"
+    },
     "pinned": {
         "dragToReorder": "اسحب لإعادة الترتيب",
         "done": "تم",

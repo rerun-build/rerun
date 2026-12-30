@@ -8,6 +8,12 @@
     "add": "Ajouter",
     "untitledBox": "Box sans nom",
     "teammate": "Coéquipier",
+    "conversations": {
+        "empty": "Aucune conversation.",
+        "general": "Général",
+        "loadFailed": "Impossible de charger vos conversations.",
+        "retry": "Réessayer"
+    },
     "pinned": {
         "dragToReorder": "Faites glisser pour réorganiser",
         "done": "OK",

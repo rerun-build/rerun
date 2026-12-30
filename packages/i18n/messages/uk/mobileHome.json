@@ -8,6 +8,12 @@
     "add": "Додати",
     "untitledBox": "Box без назви",
     "teammate": "Колега по команді",
+    "conversations": {
+        "empty": "Розмов поки немає.",
+        "general": "Загальна",
+        "loadFailed": "Не вдалося завантажити розмови.",
+        "retry": "Повторити"
+    },
     "pinned": {
         "dragToReorder": "Змінити порядок",
         "done": "Готово",

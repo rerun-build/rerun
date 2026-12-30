@@ -8,6 +8,12 @@
     "add": "Hinzufügen",
     "untitledBox": "Box ohne Namen",
     "teammate": "Teammitglied",
+    "conversations": {
+        "empty": "Noch keine Unterhaltungen.",
+        "general": "Allgemein",
+        "loadFailed": "Wir konnten deine Unterhaltungen nicht laden.",
+        "retry": "Erneut versuchen"
+    },
     "pinned": {
         "dragToReorder": "Zum Sortieren ziehen",
         "done": "Fertig",

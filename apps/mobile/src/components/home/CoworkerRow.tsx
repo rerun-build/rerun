@@ -26,6 +26,8 @@ export type PinControl = { pinned: boolean; onToggle: () => void }
 
 type CoworkerRowProps = {
     coworker: Coworker
+    // What the row is named by when it is not the coworker: a conversation of it.
+    title?: string
     // Where it stands, said by the chip at the start of the line; `count`: its results nobody opened yet.
     state: CoworkerState
     count: number
@@ -51,7 +53,7 @@ export function PinSwipe({ pin, children }: { pin: PinControl; children: ReactNo
     )
 }
 
-export function CoworkerRow({ coworker, state, count, line, minutesAgo, selected = false, onPress, onPressIn, pin }: CoworkerRowProps) {
+export function CoworkerRow({ coworker, title = coworker.name, state, count, line, minutesAgo, selected = false, onPress, onPressIn, pin }: CoworkerRowProps) {
     const theme = useTheme()
     const timeAgo = useTimeAgo()
     const t = useTranslations('mobileHome')
@@ -62,7 +64,7 @@ export function CoworkerRow({ coworker, state, count, line, minutesAgo, selected
             onPressIn={onPressIn}
             unstable_pressDelay={80}
             accessibilityRole="button"
-            accessibilityLabel={line ? t('row.label', { name: coworker.name, line }) : coworker.name}
+            accessibilityLabel={line ? t('row.label', { name: title, line }) : title}
             accessibilityValue={stateLabel ? { text: stateLabel } : undefined}
             accessibilityHint={t('row.opensConversation')}
             accessibilityActions={pin ? [{ name: 'togglePin', label: pin.pinned ? t('row.unpin') : t('row.pinToTop') }] : undefined}
@@ -77,7 +79,7 @@ export function CoworkerRow({ coworker, state, count, line, minutesAgo, selected
                     <View style={{ flex: 1, gap: ROW_LINE_GAP }}>
                         <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: spacing.sm }}>
                             <AppText variant="headline" numberOfLines={1} maxFontSizeMultiplier={1.4} style={[ROW_TITLE, { flex: 1 }]}>
-                                {coworker.name}
+                                {title}
                             </AppText>
                             {minutesAgo !== null && (
                                 <AppText variant="callout" maxFontSizeMultiplier={1.4} style={{ color: withAlpha(theme.mutedForeground, 0.6) }}>

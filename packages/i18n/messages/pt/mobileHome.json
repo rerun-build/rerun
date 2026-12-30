@@ -8,6 +8,12 @@
     "add": "Adicionar",
     "untitledBox": "Box sem nome",
     "teammate": "Colega",
+    "conversations": {
+        "empty": "Nenhuma conversa ainda.",
+        "general": "Geral",
+        "loadFailed": "Não conseguimos carregar suas conversas.",
+        "retry": "Tentar de novo"
+    },
     "pinned": {
         "dragToReorder": "Arraste para reordenar",
         "done": "Concluído",

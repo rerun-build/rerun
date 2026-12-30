@@ -39,9 +39,10 @@ import { APPEARANCE_LABELS, useAppearancePreference } from '@/theme/appearance'
 import { useTheme } from '@/theme/theme'
 import { radius, spacing } from '@/theme/tokens'
 
-const GROUPINGS: { value: GroupMode; label: 'groupRecent' | 'groupByBox' }[] = [
+const GROUPINGS: { value: GroupMode; label: 'groupRecent' | 'groupByBox' | 'groupConversations' }[] = [
     { value: 'recent', label: 'groupRecent' },
     { value: 'box', label: 'groupByBox' },
+    { value: 'conversations', label: 'groupConversations' },
 ]
 
 const LINK_TARGETS: { value: LinkTarget; label: 'linksBrowser' | 'linksRerun' }[] = [

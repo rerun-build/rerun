@@ -8,6 +8,12 @@
     "add": "添加",
     "untitledBox": "未命名 Box",
     "teammate": "团队成员",
+    "conversations": {
+        "empty": "暂无对话。",
+        "general": "常规",
+        "loadFailed": "无法加载您的对话。",
+        "retry": "重试"
+    },
     "pinned": {
         "dragToReorder": "拖动以排序",
         "done": "完成",

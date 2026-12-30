@@ -8,6 +8,12 @@
     "add": "新增",
     "untitledBox": "未命名的 Box",
     "teammate": "隊友",
+    "conversations": {
+        "empty": "尚無對話。",
+        "general": "一般",
+        "loadFailed": "無法載入您的對話。",
+        "retry": "重試"
+    },
     "pinned": {
         "dragToReorder": "拖曳以重新排序",
         "done": "完成",

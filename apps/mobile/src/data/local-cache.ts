@@ -1,4 +1,4 @@
-import { agentConversationsOverviewSchema, lastEngineUserId, lastTurns, MESSAGE_PAGE_TURNS, withConversationReactions, withTail, agentViewSchema, aiConnectionsViewSchema, boardAgentSchema, boxSchema, coworkerFilesSchema, foremanSurfaceSchema, inboxSchema, installedServiceSchema, memberProfileSchema, meSchema, notificationPrefsSchema, routineViewSchema, workspaceSummarySchema, type AgentModels, type AgentView, type AiConnectionsView, type Box, type Conversation, type CoworkerFiles, type ForemanSurface, type Inbox, type InstalledServiceView, type Me, type MemberProfile, type MessageReaction, type NotificationPrefs, type RoutineView, type UsageSeed, type WorkspaceSummary } from '@rerun/contracts'
+import { agentConversationsOverviewSchema, lastEngineUserId, lastTurns, MESSAGE_PAGE_TURNS, withConversationReactions, withTail, agentViewSchema, aiConnectionsViewSchema, boardAgentSchema, boxSchema, coworkerFilesSchema, foremanSurfaceSchema, inboxSchema, installedServiceSchema, memberProfileSchema, meSchema, notificationPrefsSchema, routineViewSchema, workspaceConversationsSchema, workspaceSummarySchema, type AgentModels, type AgentView, type AiConnectionsView, type Box, type Conversation, type CoworkerFiles, type ForemanSurface, type Inbox, type InstalledServiceView, type Me, type MemberProfile, type MessageReaction, type NotificationPrefs, type RoutineView, type UsageSeed, type WorkspaceConversations, type WorkspaceSummary } from '@rerun/contracts'
 import type { UIMessage } from 'ai'
 import { Directory, File, Paths } from 'expo-file-system'
 
@@ -159,6 +159,16 @@ export const cachedOnboardingProgress = (workspaceId: number): CacheEntry<Onboar
     })
 
 export const cachedInbox = (workspaceId: number): CacheEntry<Inbox> => entry(`inbox-${workspaceId}`, value => inboxSchema.parse(value))
+
+// `limit`: how many were asked for. `served`: false when the hub is older than the list.
+export type WorkspaceConversationsRead = WorkspaceConversations & { limit: number; served: boolean }
+
+export const cachedWorkspaceConversations = (workspaceId: number): CacheEntry<WorkspaceConversationsRead> =>
+    entry<WorkspaceConversationsRead>(`conversations-${workspaceId}`, value => {
+        const { limit, served } = fieldsOf(value)
+        if (typeof limit !== 'number' || served !== true) throw new Error('not a list of conversations')
+        return { ...workspaceConversationsSchema.parse(value), limit, served: true }
+    })
 
 export type MembersRead = { members: MemberProfile[]; readAt: number }
 

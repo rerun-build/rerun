@@ -8,6 +8,12 @@
     "add": "Toevoegen",
     "untitledBox": "Naamloze Box",
     "teammate": "Teamgenoot",
+    "conversations": {
+        "empty": "Nog geen gesprekken.",
+        "general": "Algemeen",
+        "loadFailed": "We konden je gesprekken niet laden.",
+        "retry": "Opnieuw proberen"
+    },
     "pinned": {
         "dragToReorder": "Sleep om te ordenen",
         "done": "Klaar",

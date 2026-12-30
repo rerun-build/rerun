@@ -8,6 +8,12 @@
     "add": "Ekle",
     "untitledBox": "Adsız Box",
     "teammate": "Ekip arkadaşı",
+    "conversations": {
+        "empty": "Henüz sohbet yok.",
+        "general": "Genel",
+        "loadFailed": "Sohbetlerinizi yükleyemedik.",
+        "retry": "Tekrar dene"
+    },
     "pinned": {
         "dragToReorder": "Sıralamak için sürükleyin",
         "done": "Bitti",

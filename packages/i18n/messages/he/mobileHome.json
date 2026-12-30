@@ -8,6 +8,12 @@
     "add": "הוספה",
     "untitledBox": "Box ללא שם",
     "teammate": "חבר צוות",
+    "conversations": {
+        "empty": "אין שיחות עדיין.",
+        "general": "כללי",
+        "loadFailed": "לא הצלחנו לטעון את השיחות שלך.",
+        "retry": "לנסות שוב"
+    },
     "pinned": {
         "dragToReorder": "לגרור כדי לשנות סדר",
         "done": "סיום",
