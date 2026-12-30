@@ -6,8 +6,7 @@ import { commandGranted } from '../../remote/access.js'
 import { commandVerdict, coworkerView } from '../../remote/policy.js'
 import { liveConnection } from '../../remote/registry.js'
 import type { RunContext } from '../../runtime/context.js'
-import { productName } from '../../brand/brand.js'
-import { callFailure, findComputer, unavailable, unknownComputer } from './remote-common.js'
+import { callFailure, findComputer, thisComputerPage, unavailable, unknownComputer } from './remote-common.js'
 
 // The apps of a linked Mac (Reminders, Notes, Messages, Mail, Contacts, Calendar) its owner switched
 // on there. Reading is the owner's yes already; each write is approved like a command, by the
@@ -122,8 +121,8 @@ export function remoteMacAppTools(ctx: RunContext): ToolSet {
                 const { call } = built
                 const app = macAppOfAction(call.action)
                 const label = MAC_APP_LABELS[app]
-                if (!view.capabilities.includes('apps')) return `#${view.handle} does not lend its apps: its owner turns them on in ${productName()} › Preferences › Desktop app on that Mac (an up-to-date app).`
-                if (!offeredMacApps(view).includes(app)) return `${label} is off on #${view.handle}: its owner turns it on in ${productName()} › Preferences › Desktop app on that Mac. Tell the user.`
+                if (!view.capabilities.includes('apps')) return `#${view.handle} does not lend its apps: its owner turns them on in ${thisComputerPage()} on that Mac (an up-to-date app).`
+                if (!offeredMacApps(view).includes(app)) return `${label} is off on #${view.handle}: its owner turns it on in ${thisComputerPage()} on that Mac. Tell the user.`
                 if (MAC_APP_WRITES.has(call.action)) {
                     // Never `refusedCommand`: the line runs in no shell, and a message that says "sudo"
                     // or "reboot" is text to send, not a command.

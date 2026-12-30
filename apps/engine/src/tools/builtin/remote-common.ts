@@ -1,7 +1,7 @@
 import { computerHandleOf, type RemoteComputerView } from '@rerun/contracts'
 import { RemoteCallError } from '../../remote/connection.js'
 import { listComputerViews } from '../../remote/registry.js'
-import { productName, productText } from '../../brand/brand.js'
+import { productName } from '../../brand/brand.js'
 
 // What every tool of a linked computer says the same way: which computer, whether it can answer,
 // and what went wrong on its side.
@@ -13,8 +13,11 @@ export async function findComputer(handle: string): Promise<{ view: RemoteComput
     return { view, known }
 }
 
+// Where the owner of a computer sets what it lends: a page the desktop app shows only on that computer.
+export const thisComputerPage = () => `the ${productName()} desktop app (My account › This computer)`
+
 export const unknownComputer = (handle: string, known: RemoteComputerView[]) =>
-    known.length === 0 ? productText('No computer is linked to this workspace. A person links one from the Rerun desktop app (account, Desktop tab).') : `No computer is called ${handle}. The linked ones: ${known.map(computer => `#${computer.handle}`).join(', ')}.`
+    known.length === 0 ? `No computer is linked to this workspace. A person links one from ${thisComputerPage()}.` : `No computer is called ${handle}. The linked ones: ${known.map(computer => `#${computer.handle}`).join(', ')}.`
 
 // The refusal `asleep` of the screen: the computer itself is on (it answered), only its display went
 // dark. Said so, or a person away from it reads "asleep" as the computer asleep (RER-1133).

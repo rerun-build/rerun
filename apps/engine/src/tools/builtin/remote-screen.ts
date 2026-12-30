@@ -17,7 +17,7 @@ import { cardSpent, forgetScreenSession, keepScreenCapture, keptCovers, keptScre
 import type { RunContext } from '../../runtime/context.js'
 import { createScreenBudget, noScreenshotLeft } from '../../runtime/screen-budget.js'
 import { createScreenshotStore } from '../../runtime/screenshots.js'
-import { displayOff, findComputer, unknownComputer } from './remote-common.js'
+import { displayOff, findComputer, thisComputerPage, unknownComputer } from './remote-common.js'
 
 // One window of a linked computer's screen, driven the way a person would: a look, a click, some
 // typing, each answered with a fresh capture of that window only. The person said yes to that window
@@ -110,13 +110,13 @@ function refusalOf(view: RemoteComputerView, err: RemoteCallError, window?: Remo
         case 'asleep':
             return refusal(view, 'asleep', `${displayOff(name)}, then the user asks you again`, window)
         case 'permission':
-            return refusal(view, 'permission', `${err.message} The user turns it on in the ${productName()} desktop app on ${name} (account, Desktop app tab)`, window)
+            return refusal(view, 'permission', `${err.message} The user turns it on in ${thisComputerPage()} on ${name}`, window)
         case 'paused':
             return refusal(view, 'paused', `${name} was paused from the computer`, window)
         case 'disconnected':
             return refusal(view, 'offline', `${name} went offline`, window)
         case 'capability_off':
-            return refusal(view, 'capability_off', `${name} does not let coworkers use its screen: its owner turns Screen control on in the ${productName()} desktop app (account, Desktop app tab)`, window)
+            return refusal(view, 'capability_off', `${name} does not let coworkers use its screen: its owner turns Screen control on in ${thisComputerPage()}`, window)
         case 'unsupported':
             return refusal(view, 'capability_off', `${name} runs a ${productName()} desktop app that cannot share its screen yet: the user updates it`, window)
         case 'outside_window':
@@ -257,7 +257,7 @@ export function remoteScreenTools(ctx: RunContext): ToolSet {
         if (view.paused) return block(refusal(view, 'paused', `#${view.handle} is paused by its owner`))
         const connection = liveConnection(view.id)
         if (!connection) return block(refusal(view, 'offline', `#${view.handle} is offline`))
-        if (!connection.offers('screen')) return block(refusal(view, 'capability_off', `#${view.handle} does not let coworkers use its screen: its owner turns Screen control on in the ${productName()} desktop app (account, Desktop app tab), on a Mac, a Windows PC or a Linux desktop`))
+        if (!connection.offers('screen')) return block(refusal(view, 'capability_off', `#${view.handle} does not let coworkers use its screen: its owner turns Screen control on in ${thisComputerPage()}, on a Mac, a Windows PC or a Linux desktop`))
 
         let session = screenSessionOf(ctx, view.id)
         const keptNow = keptScreenGrant(ctx, view.handle)

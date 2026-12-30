@@ -118,10 +118,10 @@ describe('remote_mac_app', () => {
 
     it('says which app is off, and that a Mac without the apps needs its owner', async () => {
         await connect(['reminders'])
-        expect(await run({ computer: '#studio-mac', action: 'notes.search' })).toMatch(/^Notes is off on #studio-mac/)
+        expect(await run({ computer: '#studio-mac', action: 'notes.search' })).toMatch(/^Notes is off on #studio-mac: its owner turns it on in the Rerun desktop app \(My account › This computer\)/)
         await fake!.close()
         await connect([])
-        expect(await run({ computer: '#studio-mac', action: 'reminders.lists' })).toMatch(/^#studio-mac does not lend its apps/)
+        expect(await run({ computer: '#studio-mac', action: 'reminders.lists' })).toMatch(/^#studio-mac does not lend its apps: its owner turns them on in the Rerun desktop app \(My account › This computer\)/)
     })
 
     it('keeps out of routines a Mac that only works while someone is in the chat', async () => {

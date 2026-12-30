@@ -147,7 +147,7 @@ describe('remote_screen', () => {
         const answer = (await run(newCtx(), 'remote_screen', { computer: '#studio-pc', action: 'look' })) as { reason: string; message: string }
         expect(answer.reason).toBe('permission')
         expect(answer.message).toContain('Screen Recording is off for Rerun.')
-        expect(answer.message).toContain('desktop app on #studio-pc (account, Desktop app tab)')
+        expect(answer.message).toContain('desktop app (My account › This computer) on #studio-pc')
     })
 
     it('opens the session on the window the card showed, even once another one of the app is in front', async () => {

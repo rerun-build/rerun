@@ -1,7 +1,7 @@
 import { z } from 'zod'
 
 // The apps of a linked Mac a coworker may use, each one switched on by the person on the Mac itself
-// (Preferences › Desktop app): the desktop app reaches them through its native helper
+// (My account › This computer): the desktop app reaches them through its native helper
 // (`apps/desktop-app/native/mac/apps-helper.swift`) and answers the engine's `apps.call`.
 
 export const MAC_APPS = ['reminders', 'notes', 'messages', 'mail', 'contacts', 'calendar'] as const

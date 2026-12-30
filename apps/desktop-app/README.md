@@ -196,7 +196,7 @@ CI and need a real machine for the last look.
 
 ## Linked computer
 
-A person links this computer to a workspace from the Desktop tab of their account (`remoteComputer`
+A person links this computer to a workspace from **My account** > **This computer** (`remoteComputer`
 capability). The coworkers of that workspace then run commands, jobs and file operations on it: the
 coworker stays on the workspace's box, the computer only does what it is asked.
 

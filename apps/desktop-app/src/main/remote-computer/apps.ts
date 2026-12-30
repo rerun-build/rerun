@@ -128,7 +128,7 @@ export class MacApps {
         const parsed = macAppCallSchema.safeParse(params.call)
         if (!parsed.success) throw new MacAppsFailure('invalid', 'Invalid apps.call request.')
         const app = macAppOfAction(parsed.data.action)
-        if (!this.deps.enabled().includes(app)) throw new MacAppsFailure('capability_off', `${MAC_APP_LABELS[app]} is off on this Mac: its owner turns it on in Rerun › Preferences › Desktop app.`)
+        if (!this.deps.enabled().includes(app)) throw new MacAppsFailure('capability_off', `${MAC_APP_LABELS[app]} is off on this Mac: its owner turns it on in Rerun › My account › This computer.`)
         await this.refresh()
         const granted = this.granted(app)
         const missing = MAC_APP_PERMISSIONS[app].filter(permission => !granted[permission])
