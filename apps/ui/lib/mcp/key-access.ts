@@ -2,12 +2,16 @@ import type { Database } from '@/app/api/database.types'
 import type { AuthenticatedApiKey } from './api-keys'
 
 export const TOOL_GROUPS = ['coworkers', 'conversations', 'memory', 'databases', 'automations', 'vault'] as const
-type ToolGroup = (typeof TOOL_GROUPS)[number]
+export type ToolGroup = (typeof TOOL_GROUPS)[number]
 
 export const TOOL_LEVELS = ['none', 'read', 'write'] as const
-type ToolLevel = (typeof TOOL_LEVELS)[number]
+export type ToolLevel = (typeof TOOL_LEVELS)[number]
 
-export type ToolAccess = Record<ToolGroup, ToolLevel>
+// What a custom key gets of a group: a level, which also covers the tools added to the group later, or the
+// very tools picked by name, and only them.
+export type ToolGrant = ToolLevel | string[]
+
+export type ToolAccess = Record<ToolGroup, ToolGrant>
 
 const GROUP_TITLE: Record<ToolGroup, string> = {
     coworkers: 'Coworkers',
@@ -133,6 +137,22 @@ export const TOOL_ACCESS: Readonly<Record<string, ToolClass>> = {
     delete_vault_entry: destroy('vault'),
 }
 
+export function toolsOfGroup(group: ToolGroup): { read: string[]; write: string[] } {
+    const names = Object.keys(TOOL_ACCESS).filter(name => TOOL_ACCESS[name].group === group)
+    return { read: names.filter(name => !TOOL_ACCESS[name].write), write: names.filter(name => TOOL_ACCESS[name].write) }
+}
+
+// The tools a grant opens today.
+export function toolsOfGrant(group: ToolGroup, grant: ToolGrant): string[] {
+    if (typeof grant !== 'string') return grant
+    const { read, write } = toolsOfGroup(group)
+    return grant === 'none' ? [] : grant === 'read' ? read : [...read, ...write]
+}
+
+export const everyGroupOn = (level: ToolLevel) => Object.fromEntries(TOOL_GROUPS.map(group => [group, level])) as ToolAccess
+
+export const opensNothing = (access: ToolAccess) => TOOL_GROUPS.every(group => toolsOfGrant(group, access[group]).length === 0)
+
 type ToolAnnotations = { readOnlyHint: boolean; destructiveHint: boolean; openWorldHint: boolean }
 
 // The MCP hints a client reads before it calls (ChatGPT asks for all three, as explicit booleans).
@@ -152,34 +172,52 @@ function isScopedKey(key: Pick<AuthenticatedApiKey, 'scope'>): boolean {
     return key.scope === 'read_only' || key.scope === 'custom'
 }
 
-// A missing group is none: a custom key only reaches what was granted to it.
+const isToolLevel = (value: unknown): value is ToolLevel => (TOOL_LEVELS as readonly unknown[]).includes(value)
+const isToolList = (value: unknown): value is string[] => Array.isArray(value) && value.every(name => typeof name === 'string')
+
+// A missing group is none: a custom key only reaches what was granted to it. A picked name that is no
+// longer a tool opens nothing, and the key keeps the rest: a tool renamed here never cuts it off.
 export function parseToolAccess(value: unknown): ToolAccess | null {
     if (!value || typeof value !== 'object' || Array.isArray(value)) return null
     const entries = value as Record<string, unknown>
     if (Object.keys(entries).some(group => !(TOOL_GROUPS as readonly string[]).includes(group))) return null
     const access = {} as ToolAccess
     for (const group of TOOL_GROUPS) {
-        const level = entries[group] ?? 'none'
-        if (!(TOOL_LEVELS as readonly unknown[]).includes(level)) return null
-        access[group] = level as ToolLevel
+        const grant = entries[group] ?? 'none'
+        if (!isToolLevel(grant) && !isToolList(grant)) return null
+        access[group] = grant
     }
     return access
+}
+
+// The tools picked in a group, each once and in the order of the group, or null when one is not a tool of it.
+function pickedTools(group: ToolGroup, picked: readonly string[]): string[] | null {
+    const tools = toolsOfGrant(group, 'write')
+    return picked.every(name => tools.includes(name)) ? tools.filter(name => picked.includes(name)) : null
 }
 
 export type ApiKeyAccess = { type: 'read_only' } | { type: 'full' } | { type: 'custom'; levels: ToolAccess }
 
 // The row the access chosen for a key writes, or null when it cannot be honoured. Read again on the
-// server: the levels come from the client.
+// server: the levels and the tools come from the client. A list stays a list, even one that holds the whole group.
 export function scopeOfAccess(access: ApiKeyAccess): Pick<Database['public']['Tables']['api_keys']['Insert'], 'scope' | 'tool_access'> | null {
     if (access?.type === 'read_only') return { scope: 'read_only', tool_access: null }
     if (access?.type === 'full') return { scope: 'account', tool_access: null }
     if (access?.type !== 'custom') return null
     const levels = parseToolAccess(access.levels)
-    if (!levels || TOOL_GROUPS.every(group => levels[group] === 'none')) return null
+    if (!levels) return null
+    for (const group of TOOL_GROUPS) {
+        const grant = levels[group]
+        if (typeof grant === 'string') continue
+        const tools = pickedTools(group, grant)
+        if (!tools) return null
+        levels[group] = tools
+    }
+    if (opensNothing(levels)) return null
     return { scope: 'custom', tool_access: levels }
 }
 
-function groupLevel(key: KeyReach, group: ToolGroup): ToolLevel {
+function groupGrant(key: KeyReach, group: ToolGroup): ToolGrant {
     if (key.scope === 'read_only') return 'read'
     if (key.scope === 'custom') return key.toolAccess?.[group] ?? 'none'
     return 'write'
@@ -189,8 +227,9 @@ export function keyAllows(key: KeyReach, name: string): boolean {
     if (!isScopedKey(key)) return true
     const tool = TOOL_ACCESS[name]
     if (!tool) return false
-    const level = groupLevel(key, tool.group)
-    return level === 'write' || (level === 'read' && !tool.write)
+    const grant = groupGrant(key, tool.group)
+    if (typeof grant !== 'string') return grant.includes(name)
+    return grant === 'write' || (grant === 'read' && !tool.write)
 }
 
 export function scopedToolDefs<T extends { name: string }>(key: KeyReach, defs: readonly T[]): T[] {
@@ -205,13 +244,15 @@ export function scopeRefusal(key: KeyReach, name: string): string | null {
     if (!tool) return `"${name}" is not available to this key.`
     const title = GROUP_TITLE[tool.group]
     if (key.scope === 'read_only') return `This key is read only: "${name}" makes a change. Ask an admin for a key with Write on ${title}.`
-    if (groupLevel(key, tool.group) === 'none') return `This key has no access to ${title}, so "${name}" is refused.`
+    const grant = groupGrant(key, tool.group)
+    if (grant === 'none' || grant.length === 0) return `This key has no access to ${title}, so "${name}" is refused.`
+    if (typeof grant !== 'string') return `This key only has the tools picked for it in ${title}: "${name}" is not one of them. Ask an admin for a key that has it.`
     return `This key can only read ${title}: "${name}" makes a change. Ask an admin for a key with Write on ${title}.`
 }
 
 // Each of these URLs is a credential of its own: a trigger URL starts a run, a share URL installs a
 // copy of the coworker with the memories, database or files it carries. A key that may not change
-// the group reads the list without them, or read only would still start runs and hand data out.
+// the whole group reads the list without them, or read only would still start runs and hand data out.
 const CREDENTIAL_URLS: Readonly<Record<string, { group: ToolGroup; list: string }>> = {
     list_triggers: { group: 'automations', list: 'triggers' },
     list_agent_shares: { group: 'coworkers', list: 'shares' },
@@ -219,7 +260,7 @@ const CREDENTIAL_URLS: Readonly<Record<string, { group: ToolGroup; list: string 
 
 export function withoutCredentialUrls(key: KeyReach, name: string, out: unknown): unknown {
     const credential = CREDENTIAL_URLS[name]
-    if (!credential || !isScopedKey(key) || groupLevel(key, credential.group) === 'write') return out
+    if (!credential || !isScopedKey(key) || groupGrant(key, credential.group) === 'write') return out
     const entries = (out as Record<string, unknown>)[credential.list]
     if (!Array.isArray(entries)) return out
     return { ...(out as object), [credential.list]: entries.map(entry => (entry && typeof entry === 'object' ? { ...entry, url: null } : entry)) }

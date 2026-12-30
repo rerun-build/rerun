@@ -28,7 +28,7 @@ const API_KEY_SCOPES: readonly ApiKeyScope[] = ['account', 'agent_import', 'read
 // Boxes), and signs what goes through it, who sent a message, who wrote a schedule. Null for a key
 // from before it was recorded, or one the back-office created: that key acts as the workspace.
 // `boundAgentId` is the coworker an import key has created, and the only one it may touch after.
-// `toolAccess` is the level of each tool group of a custom key, null for every other scope.
+// `toolAccess` is what a custom key gets of each tool group, a level or the tools picked, null for every other scope.
 // `name` is the one the key was given, which the audit log signs with when no member is behind it.
 export type AuthenticatedApiKey = {
     keyId: string

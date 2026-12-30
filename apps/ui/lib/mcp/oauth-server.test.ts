@@ -232,6 +232,16 @@ describe('the OAuth server of the account MCP', () => {
             await expect(authenticateApiKey(key)).resolves.toMatchObject({ workspaceId: WORKSPACE_ID, scope: 'read_only', createdByUserId: 'user-1' })
         })
 
+        it('hands over a key limited to the tools picked at consent', async () => {
+            memoryKeys()
+            const nothing = { coworkers: 'none', conversations: 'none', memory: 'none', databases: 'none', automations: 'none', vault: 'none' } as const
+            const { id, key, code } = await consent({ type: 'custom', levels: { ...nothing, conversations: ['send_message'] } })
+
+            await exchangeAuthorizationCode(tokenForm({ code, client_id: id }))
+
+            await expect(authenticateApiKey(key)).resolves.toMatchObject({ scope: 'custom', toolAccess: { ...nothing, conversations: ['send_message'] } })
+        })
+
         it('takes a code once', async () => {
             memoryKeys()
             const { id, code } = await consent()

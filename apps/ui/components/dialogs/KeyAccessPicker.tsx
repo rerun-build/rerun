@@ -4,7 +4,7 @@ import { ChoiceCards } from '@/components/ui/choice-cards'
 import { PanelList } from '@/components/ui/panel-list'
 import { PanelRow } from '@/components/ui/panel-row'
 import { Segmented } from '@/components/ui/segmented'
-import { TOOL_GROUPS, TOOL_LEVELS, type ApiKeyAccess, type ToolAccess } from '@/lib/mcp/key-access'
+import { everyGroupOn, opensNothing, TOOL_GROUPS, TOOL_LEVELS, type ApiKeyAccess, type ToolAccess } from '@/lib/mcp/key-access'
 import { useTranslations } from 'next-intl'
 
 export type KeyAccessType = ApiKeyAccess['type']
@@ -12,10 +12,10 @@ export type KeyAccessType = ApiKeyAccess['type']
 const KEY_TYPES: readonly KeyAccessType[] = ['read_only', 'full', 'custom']
 
 // A custom key starts where a read only key stands: the safe choice is the one made by doing nothing.
-export const CUSTOM_KEY_START = Object.fromEntries(TOOL_GROUPS.map(group => [group, 'read'])) as ToolAccess
+export const CUSTOM_KEY_START = everyGroupOn('read')
 
 export function grantsNothing(type: KeyAccessType, levels: ToolAccess): boolean {
-    return type === 'custom' && TOOL_GROUPS.every(group => levels[group] === 'none')
+    return type === 'custom' && opensNothing(levels)
 }
 
 export function accessOf(type: KeyAccessType, levels: ToolAccess): ApiKeyAccess {
@@ -36,9 +36,10 @@ export function KeyAccessPicker({ type, onTypeChange, levels, onLevelsChange }: 
 
             {type === 'custom' && (
                 <PanelList>
-                    {TOOL_GROUPS.map(group => (
-                        <PanelRow key={group} title={t(`groups.${group}`)} actions={<Segmented variant="compact" label={t(`groups.${group}`)} value={levels[group]} onChange={level => onLevelsChange({ ...levels, [group]: level })} options={TOOL_LEVELS.map(level => ({ value: level, label: tLevel(level) }))} />} />
-                    ))}
+                    {TOOL_GROUPS.map(group => {
+                        const grant = levels[group]
+                        return <PanelRow key={group} title={t(`groups.${group}`)} actions={<Segmented variant="compact" label={t(`groups.${group}`)} value={typeof grant === 'string' ? grant : null} onChange={level => onLevelsChange({ ...levels, [group]: level })} options={TOOL_LEVELS.map(level => ({ value: level, label: tLevel(level) }))} />} />
+                    })}
                 </PanelList>
             )}
         </div>

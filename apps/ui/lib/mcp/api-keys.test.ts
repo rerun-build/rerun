@@ -152,6 +152,13 @@ describe('authenticateApiKey', () => {
         })
     })
 
+    it('keeps a custom key working on the tools picked for it once one of them is gone', async () => {
+        keyRow = { ...(keyRow as object), scope: 'custom', tool_access: { conversations: ['send_message', 'a_removed_tool'] } }
+        const key = await authenticateApiKey(generateApiKey())
+
+        expect(key?.toolAccess).toEqual({ coworkers: 'none', conversations: ['send_message', 'a_removed_tool'], memory: 'none', databases: 'none', automations: 'none', vault: 'none' })
+    })
+
     it('never lets an unknown scope or an unreadable custom key act with full rights', async () => {
         keyRow = { ...(keyRow as object), scope: 'admin' }
         await expect(authenticateApiKey(generateApiKey())).resolves.toBeNull()

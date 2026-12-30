@@ -36,6 +36,7 @@ const MEMBER_KEY = 'rk_member-key'
 const ORPHAN_KEY = 'rk_orphan-key'
 const READ_ONLY_KEY = 'rk_read-only-key'
 const CUSTOM_KEY = 'rk_custom-key'
+const SEND_ONLY_KEY = 'rk_send-only-key'
 const LOOPING_KEY = 'rk_looping-key'
 const LOOPING_WORKSPACE_ID = 4242
 const MEMBER_ID = 'user-member'
@@ -50,6 +51,7 @@ const API_KEYS: Record<string, KeyRow> = {
     [hashApiKey(ORPHAN_KEY)]: { id: 'key-4', workspace_id: WORKSPACE_ID, revoked_at: null, created_by_user_id: GONE_ID, scope: 'account' },
     [hashApiKey(READ_ONLY_KEY)]: { id: 'key-5', workspace_id: WORKSPACE_ID, revoked_at: null, created_by_user_id: null, scope: 'read_only' },
     [hashApiKey(CUSTOM_KEY)]: { id: 'key-6', workspace_id: WORKSPACE_ID, revoked_at: null, created_by_user_id: null, scope: 'custom', tool_access: { databases: 'write', coworkers: 'read' } },
+    [hashApiKey(SEND_ONLY_KEY)]: { id: 'key-send-only', workspace_id: WORKSPACE_ID, revoked_at: null, created_by_user_id: null, scope: 'custom', tool_access: { conversations: ['send_message'] } },
     [hashApiKey(LOOPING_KEY)]: { id: 'key-7', workspace_id: LOOPING_WORKSPACE_ID, revoked_at: null, created_by_user_id: null, scope: 'account' },
 }
 
@@ -271,6 +273,18 @@ describe('POST /api/mcp/account', () => {
         const refused = await POST(mcpRequest(CUSTOM_KEY, toolCall('list_vault', {})))
         expect(((await refused.json()) as { error: { code: number; message: string } }).error).toEqual({ code: -32002, message: 'This key has no access to Vault and apps, so "list_vault" is refused.' })
         expect(dispatchAccountTool).not.toHaveBeenCalled()
+    })
+
+    it('lets a key made for one tool list and call that tool alone', async () => {
+        const listed = await POST(mcpRequest(SEND_ONLY_KEY, { jsonrpc: '2.0', id: 1, method: 'tools/list' }))
+        expect(((await listed.json()) as { result: { tools: { name: string }[] } }).result.tools.map(tool => tool.name)).toEqual(['send_message'])
+
+        const refused = await POST(mcpRequest(SEND_ONLY_KEY, toolCall('delete_conversation', { agentId: 'agent-1', sessionId: 'conv-1', confirm: true })))
+        expect(((await refused.json()) as { error: { code: number; message: string } }).error).toEqual({ code: -32002, message: 'This key only has the tools picked for it in Conversations: "delete_conversation" is not one of them. Ask an admin for a key that has it.' })
+        expect(dispatchAccountTool).not.toHaveBeenCalled()
+
+        await POST(mcpRequest(SEND_ONLY_KEY, toolCall('send_message', { agentId: 'agent-1', message: 'Hi' })))
+        expect(dispatchAccountTool).toHaveBeenCalledWith(expect.anything(), 'send_message', expect.anything(), expect.anything())
     })
 
     it('hands a key that may not change automations its triggers without their URL', async () => {

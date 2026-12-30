@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { ACCOUNT_TOOL_DEFS, ACCOUNT_TOOL_NAMES } from './account-tools'
-import { keyAllows, parseToolAccess, scopeRefusal, scopedToolDefs, TOOL_ACCESS, toolAnnotations, withoutCredentialUrls, type ToolAccess } from './key-access'
+import { keyAllows, parseToolAccess, scopeOfAccess, scopeRefusal, scopedToolDefs, TOOL_ACCESS, toolAnnotations, withoutCredentialUrls, type ToolAccess } from './key-access'
 
 const READ_ONLY = { scope: 'read_only', toolAccess: null } as const
 const FULL = { scope: 'account', toolAccess: null } as const
@@ -50,11 +50,27 @@ describe('the tool groups of a key', () => {
         expect(keyAllows(key, 'an_unknown_tool')).toBe(false)
     })
 
+    it('opens only the tools picked in a group', () => {
+        const key = custom({ conversations: ['send_message'] })
+        expect(scopedToolDefs(key, ACCOUNT_TOOL_DEFS).map(tool => tool.name)).toEqual(['send_message'])
+        expect(['delete_conversation', 'delete_conversations', 'cancel_run', 'answer_card', 'list_runs', 'list_agents'].filter(name => keyAllows(key, name))).toEqual([])
+    })
+
+    it('opens nothing by a name filed under another group, or one that is no longer a tool', () => {
+        const key = custom({ conversations: ['delete_agent', 'a_removed_tool', 'send_message'] })
+        expect(keyAllows(key, 'delete_agent')).toBe(false)
+        expect(keyAllows(key, 'a_removed_tool')).toBe(false)
+        expect(keyAllows(key, 'send_message')).toBe(true)
+    })
+
     it('says why a call is refused, in words the calling model can act on', () => {
         expect(scopeRefusal(READ_ONLY, 'list_agents')).toBeNull()
         expect(scopeRefusal(READ_ONLY, 'space_db_execute')).toBe('This key is read only: "space_db_execute" makes a change. Ask an admin for a key with Write on Databases.')
         expect(scopeRefusal(custom({ coworkers: 'read' }), 'delete_agent')).toBe('This key can only read Coworkers: "delete_agent" makes a change. Ask an admin for a key with Write on Coworkers.')
         expect(scopeRefusal(custom({}), 'list_vault')).toBe('This key has no access to Vault and apps, so "list_vault" is refused.')
+        expect(scopeRefusal(custom({ vault: [] }), 'list_vault')).toBe('This key has no access to Vault and apps, so "list_vault" is refused.')
+        expect(scopeRefusal(custom({ conversations: ['send_message'] }), 'send_message')).toBeNull()
+        expect(scopeRefusal(custom({ conversations: ['send_message'] }), 'delete_conversation')).toBe('This key only has the tools picked for it in Conversations: "delete_conversation" is not one of them. Ask an admin for a key that has it.')
     })
 
     it('reads stored levels strictly, a missing group being none', () => {
@@ -63,11 +79,20 @@ describe('the tool groups of a key', () => {
         expect(parseToolAccess({ billing: 'read' })).toBeNull()
         expect(parseToolAccess(null)).toBeNull()
         expect(parseToolAccess(['read'])).toBeNull()
+        expect(parseToolAccess({ conversations: ['send_message', 'a_removed_tool'] })).toEqual({ ...NOTHING, conversations: ['send_message', 'a_removed_tool'] })
+        expect(parseToolAccess({ conversations: ['send_message', 1] })).toBeNull()
+        expect(parseToolAccess({ conversations: { send_message: true } })).toBeNull()
+    })
+
+    it('writes the tools picked once each, in the order of their group, and never as a level', () => {
+        expect(scopeOfAccess({ type: 'custom', levels: { ...NOTHING, conversations: ['send_message', 'list_runs', 'send_message'] } })).toEqual({ scope: 'custom', tool_access: { ...NOTHING, conversations: ['list_runs', 'send_message'] } })
+        expect(scopeOfAccess({ type: 'custom', levels: { ...NOTHING, automations: ['list_schedules', 'list_triggers'] } })?.tool_access).toEqual({ ...NOTHING, automations: ['list_schedules', 'list_triggers'] })
     })
 
     it('drops trigger URLs for a key that may not change automations', () => {
         const out = { triggers: [{ slug: 'inbound', url: 'https://rerun.test/hook/secret' }] }
         expect(withoutCredentialUrls(READ_ONLY, 'list_triggers', out)).toEqual({ triggers: [{ slug: 'inbound', url: null }] })
+        expect(withoutCredentialUrls(custom({ automations: ['list_triggers', 'upsert_trigger'] }), 'list_triggers', out)).toEqual({ triggers: [{ slug: 'inbound', url: null }] })
         expect(withoutCredentialUrls(custom({ automations: 'write' }), 'list_triggers', out)).toBe(out)
         expect(withoutCredentialUrls(FULL, 'list_triggers', out)).toBe(out)
     })
@@ -77,6 +102,7 @@ describe('the tool groups of a key', () => {
         const stripped = { shares: [{ shareId: 'share-1', url: null, include: { memories: true, database: true, files: false } }], activeCount: 1 }
         expect(withoutCredentialUrls(READ_ONLY, 'list_agent_shares', out)).toEqual(stripped)
         expect(withoutCredentialUrls(custom({ coworkers: 'read' }), 'list_agent_shares', out)).toEqual(stripped)
+        expect(withoutCredentialUrls(custom({ coworkers: ['list_agent_shares', 'create_agent_share'] }), 'list_agent_shares', out)).toEqual(stripped)
         expect(withoutCredentialUrls(custom({ coworkers: 'write' }), 'list_agent_shares', out)).toBe(out)
         expect(withoutCredentialUrls(FULL, 'list_agent_shares', out)).toBe(out)
     })

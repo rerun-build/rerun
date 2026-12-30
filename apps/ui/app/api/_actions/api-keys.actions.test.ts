@@ -113,18 +113,23 @@ describe('createApiKeyAction', () => {
 
         await createApiKeyAction('Laptop', { type: 'full' })
         await createApiKeyAction('Sales dashboard', { type: 'custom', levels: { ...NOTHING, databases: 'write', coworkers: 'read' } })
+        await createApiKeyAction('Activepieces', { type: 'custom', levels: { ...NOTHING, conversations: ['send_message'] } })
 
         expect(db.writes('api_keys').map(write => write.payload)).toMatchObject([
             { scope: 'account', tool_access: null },
             { scope: 'custom', tool_access: { ...NOTHING, databases: 'write', coworkers: 'read' } },
+            { scope: 'custom', tool_access: { ...NOTHING, conversations: ['send_message'] } },
         ])
     })
 
-    it('refuses a custom key that reaches nothing, or levels it does not know', async () => {
+    it('refuses a custom key that reaches nothing, or levels and tools it does not know', async () => {
         const db = database(() => ({ count: 0 }))
 
         await expect(createApiKeyAction('Nothing', { type: 'custom', levels: NOTHING })).resolves.toMatchObject({ ok: false, code: 'keyNeedsAccess' })
         await expect(createApiKeyAction('Admin', { type: 'custom', levels: { ...NOTHING, databases: 'admin' } as never })).resolves.toMatchObject({ ok: false, code: 'keyNeedsAccess' })
+        await expect(createApiKeyAction('Empty', { type: 'custom', levels: { ...NOTHING, conversations: [] } })).resolves.toMatchObject({ ok: false, code: 'keyNeedsAccess' })
+        await expect(createApiKeyAction('Made up', { type: 'custom', levels: { ...NOTHING, conversations: ['send_message', 'made_up'] } })).resolves.toMatchObject({ ok: false, code: 'keyNeedsAccess' })
+        await expect(createApiKeyAction('Misfiled', { type: 'custom', levels: { ...NOTHING, conversations: ['delete_agent'] } })).resolves.toMatchObject({ ok: false, code: 'keyNeedsAccess' })
         await expect(createApiKeyAction('Unknown', { type: 'owner' } as never)).resolves.toMatchObject({ ok: false, code: 'keyNeedsAccess' })
         expect(db.writes('api_keys')).toHaveLength(0)
     })
