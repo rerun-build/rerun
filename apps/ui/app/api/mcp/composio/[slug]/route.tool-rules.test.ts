@@ -101,4 +101,22 @@ describe('POST /api/mcp/composio/[slug]: the rule a tool carries for every cowor
         expect(keyEvents.description).toContain('Key Events are read-only')
         expect(keyEvents.description).toContain('this replaces any line of your Google Analytics skill')
     })
+
+    // A coworker that installed Canva before RER-1942 keeps a skill that only imports from a public URL.
+    it('tells every coworker, with the tools, to send a workspace file to Canva by its path', async () => {
+        const allowedTools = ['CANVA_CREATE_DESIGN_IMPORT_JOB', 'CANVA_CREATE_ASSET_UPLOAD_JOB', 'CANVA_POST_URL_IMPORTS', 'CANVA_CREATE_URL_ASSET_UPLOAD_JOB']
+        vi.mocked(loadManifest).mockResolvedValue(serviceManifestSchema.parse({ slug: 'canva', name: 'Canva', authMethods: [{ id: 'composio', kind: 'composio', composio: { toolkit: 'canva', authConfigId: 'ac_1', allowedTools } }] }))
+        const file = { type: 'object', properties: { name: { type: 'string' }, s3key: { type: 'string' }, mimetype: { type: 'string' } }, file_uploadable: true }
+        vi.mocked(listToolkitTools).mockResolvedValue(allowedTools.map(slug => ({ slug, name: slug, description: 'Starts a job.', inputParameters: slug.includes('URL') ? {} : { type: 'object', properties: { file } } })))
+
+        const body = await (await POST(request({ jsonrpc: '2.0', id: 2, method: 'tools/list' }), context('canva'))).json()
+
+        const [importFile, uploadAsset, importUrl, uploadUrl] = body.result.tools
+        for (const tool of [importFile, uploadAsset]) {
+            expect(tool.inputSchema.properties.file.type).toBe('string')
+            expect(tool.description).toContain('this replaces any line of your Canva skill about importing from a public URL')
+        }
+        expect(importUrl.description).toContain('goes through CANVA_CREATE_DESIGN_IMPORT_JOB, never through a public link')
+        expect(uploadUrl.description).toContain('goes through CANVA_CREATE_ASSET_UPLOAD_JOB, never through a public link')
+    })
 })

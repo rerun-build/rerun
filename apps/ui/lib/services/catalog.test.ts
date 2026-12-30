@@ -193,6 +193,21 @@ describe('the whole catalog', () => {
         expect(namedTools.filter(tool => !allowedTools.includes(tool))).toEqual([])
     })
 
+    // A customer had to publish a PowerPoint of the workspace for Canva to import it by its URL (RER-1942).
+    it('sends a file of the workspace to Canva directly, by a URL only when it is online already', () => {
+        const canva = catalog.find(manifest => manifest.slug === 'canva')
+        const allowedTools = canva?.authMethods[0].composio?.allowedTools ?? []
+        const body = canva?.skills[0]?.body ?? ''
+        for (const tool of ['CANVA_CREATE_DESIGN_IMPORT_JOB', 'CANVA_RETRIEVE_DESIGN_IMPORT_JOB_STATUS', 'CANVA_CREATE_ASSET_UPLOAD_JOB', 'CANVA_FETCH_ASSET_UPLOAD_JOB_STATUS']) {
+            expect(allowedTools).toContain(tool)
+            expect(body).toContain(tool)
+        }
+        expect(body).toContain('never publish it nor ask for a public link')
+        expect(body).toContain('Only a file that is already online, or one over 25 MB, goes by its URL')
+        const namedTools = body.match(/CANVA_[A-Z0-9_]+/g) ?? []
+        expect(namedTools.filter(tool => !allowedTools.includes(tool))).toEqual([])
+    })
+
     // cob-shopify-mcp ships a whole fulfillment order at a time; Rerun's fork takes the lines to ship (RER-981).
     it('lets a coworker ship a Shopify order, whole or line by line, with the scopes it needs asked at connection', () => {
         const shopify = catalog.find(manifest => manifest.slug === 'shopify')
