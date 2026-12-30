@@ -2,6 +2,7 @@ import * as Clipboard from 'expo-clipboard'
 import * as WebBrowser from 'expo-web-browser'
 import { useState, type ReactNode } from 'react'
 import { ActivityIndicator, Pressable, View } from 'react-native'
+import Animated from 'react-native-reanimated'
 import { useTranslations } from 'use-intl'
 
 import { AppText } from '@/components/ui/AppText'
@@ -11,9 +12,11 @@ import { GlassStatus } from '@/components/ui/GlassStatus'
 import { Icon } from '@/components/ui/Icon'
 import { ProviderLogo } from '@/components/ui/ProviderLogo'
 import { TextField } from '@/components/ui/TextField'
+import { FADE_IN, FADE_OUT, layoutTransition } from '@/theme/motion'
 import { useTheme } from '@/theme/theme'
 import { fonts, radius, spacing } from '@/theme/tokens'
 
+import { AntigravityRisk } from './AntigravityRisk'
 import { ErrorLine, SheetFrame, StepTrack, type TrackStep } from './bits'
 
 // Same constants as apps/ui/components/connections/plan-connect/chatgpt-setup.ts.
@@ -101,11 +104,11 @@ export function ClaudeSignIn({ phase, error, code, onCode, onOpenClaude, onPaste
 
 export type AntigravityPhase = 'idle' | 'waiting' | 'checking' | 'expired' | 'connected'
 
-type AntigravitySignInProps = Omit<ClaudeSignInProps, 'phase' | 'onOpenClaude'> & { phase: AntigravityPhase; onOpenGoogle: () => void }
+type AntigravitySignInProps = Omit<ClaudeSignInProps, 'phase' | 'onOpenClaude'> & { phase: AntigravityPhase; onOpenGoogle: () => void; onUseKey?: () => void }
 
 // The web's AntigravityPlanSteps: sign in on Google's page, paste back the code Google shows. A link
 // lives ten minutes on the machine; past that, or after a refused code, the first step makes a new one.
-export function AntigravitySignIn({ phase, error, code, onCode, onOpenGoogle, onPaste, onSubmit, ending, onBack }: AntigravitySignInProps) {
+export function AntigravitySignIn({ phase, error, code, onCode, onOpenGoogle, onUseKey, onPaste, onSubmit, ending, onBack }: AntigravitySignInProps) {
     const opened = phase === 'waiting' || phase === 'checking' || phase === 'connected'
     const busy = phase === 'checking'
     const linked = phase === 'connected'
@@ -113,37 +116,44 @@ export function AntigravitySignIn({ phase, error, code, onCode, onOpenGoogle, on
     const tEnding = useTranslations('mobileProviders.ending')
     return (
         <SheetFrame title="Google AI" onBack={onBack}>
-            <StepTrack
-                at={linked ? 2 : opened ? 1 : 0}
-                done={linked ? 3 : opened ? 1 : 0}
-                steps={[
-                    {
-                        title: t('signInStep'),
-                        body: (
-                            <View style={{ gap: spacing.sm }}>
-                                <View style={{ alignSelf: 'flex-start' }}>
-                                    <Button label={phase === 'expired' ? t('newLink') : opened ? t('openAgain') : t('open')} variant={opened ? 'outline' : 'default'} icon={<ProviderLogo provider="google" size={16} />} onPress={onOpenGoogle} disabled={busy || linked} />
+            {!opened && (
+                <Animated.View entering={FADE_IN} exiting={FADE_OUT}>
+                    <AntigravityRisk onUseKey={onUseKey} />
+                </Animated.View>
+            )}
+            <Animated.View layout={layoutTransition}>
+                <StepTrack
+                    at={linked ? 2 : opened ? 1 : 0}
+                    done={linked ? 3 : opened ? 1 : 0}
+                    steps={[
+                        {
+                            title: t('signInStep'),
+                            body: (
+                                <View style={{ gap: spacing.sm }}>
+                                    <View style={{ alignSelf: 'flex-start' }}>
+                                        <Button label={phase === 'expired' ? t('newLink') : opened ? t('openAgain') : t('open')} variant={opened ? 'outline' : 'default'} icon={<ProviderLogo provider="google" size={16} />} onPress={onOpenGoogle} disabled={busy || linked} />
+                                    </View>
+                                    {!opened && <ErrorLine error={error} />}
                                 </View>
-                                {!opened && <ErrorLine error={error} />}
-                            </View>
-                        ),
-                    },
-                    {
-                        title: t('pasteStep'),
-                        body: (
-                            <View style={{ gap: spacing.sm }}>
-                                <TextField id="google-code" label={t('codeLabel')} value={code} onChangeText={onCode} placeholder={busy ? t('checking') : t('codeLabel')} secret />
-                                <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
-                                    <Button label={t('paste')} symbol="clipboard-paste" variant={code.trim() ? 'outline' : 'default'} onPress={onPaste} disabled={busy || !opened} />
-                                    {code.trim() !== '' && <Button label={t('connect')} onPress={onSubmit} loading={busy} disabled={!opened} />}
+                            ),
+                        },
+                        {
+                            title: t('pasteStep'),
+                            body: (
+                                <View style={{ gap: spacing.sm }}>
+                                    <TextField id="google-code" label={t('codeLabel')} value={code} onChangeText={onCode} placeholder={busy ? t('checking') : t('codeLabel')} secret />
+                                    <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
+                                        <Button label={t('paste')} symbol="clipboard-paste" variant={code.trim() ? 'outline' : 'default'} onPress={onPaste} disabled={busy || !opened} />
+                                        {code.trim() !== '' && <Button label={t('connect')} onPress={onSubmit} loading={busy} disabled={!opened} />}
+                                    </View>
+                                    {opened && <ErrorLine error={error} />}
                                 </View>
-                                {opened && <ErrorLine error={error} />}
-                            </View>
-                        ),
-                    },
-                    lastStep(ending, linked, tEnding),
-                ]}
-            />
+                            ),
+                        },
+                        lastStep(ending, linked, tEnding),
+                    ]}
+                />
+            </Animated.View>
         </SheetFrame>
     )
 }

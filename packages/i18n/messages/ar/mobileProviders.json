@@ -237,7 +237,12 @@
         "codeLabel": "الرمز من Google",
         "checking": "جارٍ التحقق من الرمز…",
         "paste": "لصق",
-        "connect": "ربط"
+        "connect": "ربط",
+        "risk": {
+            "title": "قد تعلّق Google وصولك إلى Antigravity",
+            "description": "تقيّد شروط Google استخدام هذه الخطة في تطبيقات أخرى. مفتاح Google API مسموح به.",
+            "useKey": "استخدام مفتاح API"
+        }
     },
     "microsoft": {
         "codeStep": "احصل على رمز من Microsoft",

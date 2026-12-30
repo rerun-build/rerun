@@ -237,7 +237,12 @@
         "codeLabel": "Código de Google",
         "checking": "Comprobando el código…",
         "paste": "Pegar",
-        "connect": "Conectar"
+        "connect": "Conectar",
+        "risk": {
+            "title": "Google puede suspender tu acceso a Antigravity",
+            "description": "Sus condiciones restringen este plan en otras apps. Una clave API de Google sí está permitida.",
+            "useKey": "Usar una clave API"
+        }
     },
     "microsoft": {
         "codeStep": "Obtén un código de Microsoft",

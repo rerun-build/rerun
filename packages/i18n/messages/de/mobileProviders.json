@@ -237,7 +237,12 @@
         "codeLabel": "Code von Google",
         "checking": "Code wird geprüft…",
         "paste": "Einfügen",
-        "connect": "Verbinden"
+        "connect": "Verbinden",
+        "risk": {
+            "title": "Google kann deinen Antigravity-Zugang sperren",
+            "description": "Googles Bedingungen beschränken diesen Tarif in anderen Apps. Google-API-Schlüssel sind erlaubt.",
+            "useKey": "API-Schlüssel nutzen"
+        }
     },
     "microsoft": {
         "codeStep": "Hol dir einen Code von Microsoft",

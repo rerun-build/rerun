@@ -237,7 +237,12 @@
         "codeLabel": "Mã từ Google",
         "checking": "Đang kiểm tra mã…",
         "paste": "Dán",
-        "connect": "Kết nối"
+        "connect": "Kết nối",
+        "risk": {
+            "title": "Google có thể tạm ngưng quyền truy cập Antigravity của bạn",
+            "description": "Điều khoản của Google hạn chế dùng gói này trong ứng dụng khác. API key của Google thì được phép.",
+            "useKey": "Dùng API key"
+        }
     },
     "microsoft": {
         "codeStep": "Lấy mã từ Microsoft",

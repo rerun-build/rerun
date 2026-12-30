@@ -32,6 +32,12 @@ export function SheetFrame({ title, onBack, onClose, children }: { title: string
     )
 }
 
+export function Notice({ tone, children }: { tone: 'orange' | 'red' | 'yellow'; children: ReactNode }) {
+    const theme = useTheme()
+    const color = TONES[tone][theme.scheme]
+    return <View style={{ gap: spacing.md, padding: spacing.lg, borderRadius: radius.lg, borderCurve: 'continuous', borderWidth: 1, borderColor: withAlpha(color, 0.3), backgroundColor: withAlpha(color, theme.scheme === 'dark' ? 0.1 : 0.06) }}>{children}</View>
+}
+
 export function LogoTile({ provider, size = LOGO_TILE }: { provider: Provider; size?: number }) {
     const theme = useTheme()
     return (

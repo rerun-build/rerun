@@ -237,7 +237,12 @@
         "codeLabel": "來自 Google 的代碼",
         "checking": "正在檢查代碼…",
         "paste": "貼上",
-        "connect": "連線"
+        "connect": "連線",
+        "risk": {
+            "title": "Google 可能會停用您的 Antigravity 存取權",
+            "description": "Google 的條款限制在其他應用程式中使用此方案。可以使用 Google API 金鑰。",
+            "useKey": "使用 API 金鑰"
+        }
     },
     "microsoft": {
         "codeStep": "從 Microsoft 取得代碼",

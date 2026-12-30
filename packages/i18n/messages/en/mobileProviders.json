@@ -208,6 +208,9 @@
         "models.enabledCount": "How many of the source's models are switched on, out of all of them.",
         "grok.plans": "Grok Build is xAI's coding agent, SuperGrok a paid Grok plan: product names, keep them as they are.",
         "kimi.plans": "Kimi is Moonshot AI's product, Kimi Code its paid coding plan, Plus a Kimi plan: product names, keep them as they are.",
+        "antigravity.risk.title": "Warning shown before a Google AI plan is connected. Antigravity is Google's coding agent, a product name: Google suspends that access, not the Google account.",
+        "antigravity.risk.description": "\"Its terms\" are Google's terms for Antigravity; \"this plan\" is the Google AI Pro or Ultra plan. \"Other apps\" are apps not made by Google, this one included.",
+        "antigravity.risk.useKey": "Button: connect with a Google API key instead of the plan.",
         "retry.attempts": "Field on a custom AI endpoint: how many times a request is sent before Rerun gives up, when the server is down or busy.",
         "retry.delay": "Field on a custom AI endpoint: how long Rerun waits before trying the server again; the wait doubles after each attempt.",
         "retry.later": "Switch on a custom AI endpoint: a scheduled routine that still fails after every attempt waits and runs again later, instead of ending in an error."
@@ -252,7 +255,12 @@
         "codeLabel": "Code from Google",
         "checking": "Checking the code…",
         "paste": "Paste",
-        "connect": "Connect"
+        "connect": "Connect",
+        "risk": {
+            "title": "Google can suspend your Antigravity access",
+            "description": "Its terms restrict this plan in other apps. A Google API key is allowed.",
+            "useKey": "Use an API key"
+        }
     },
     "microsoft": {
         "codeStep": "Get a code from Microsoft",

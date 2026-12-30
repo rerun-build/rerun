@@ -237,7 +237,12 @@
         "codeLabel": "Codul de la Google",
         "checking": "Se verifică codul…",
         "paste": "Lipiți",
-        "connect": "Conectați"
+        "connect": "Conectați",
+        "risk": {
+            "title": "Google vă poate suspenda accesul la Antigravity",
+            "description": "Termenii Google restricționează acest plan în alte aplicații. O cheie API Google este permisă.",
+            "useKey": "Folosiți o cheie API"
+        }
     },
     "microsoft": {
         "codeStep": "Obțineți un cod de la Microsoft",

@@ -237,7 +237,12 @@
         "codeLabel": "Kód od Google",
         "checking": "Ověřuje se kód…",
         "paste": "Vložit",
-        "connect": "Připojit"
+        "connect": "Připojit",
+        "risk": {
+            "title": "Google může pozastavit tvůj přístup k Antigravity",
+            "description": "Podmínky omezují tento tarif v jiných aplikacích. Klíč API Google je povolený.",
+            "useKey": "Použít klíč API"
+        }
     },
     "microsoft": {
         "codeStep": "Získej kód od Microsoft",

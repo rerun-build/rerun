@@ -237,7 +237,12 @@
         "codeLabel": "来自 Google 的代码",
         "checking": "正在检查代码…",
         "paste": "粘贴",
-        "connect": "连接"
+        "connect": "连接",
+        "risk": {
+            "title": "Google 可能会停用您的 Antigravity 访问权限",
+            "description": "Google 的条款限制在其他应用中使用此套餐。可以使用 Google API 密钥。",
+            "useKey": "使用 API 密钥"
+        }
     },
     "microsoft": {
         "codeStep": "从 Microsoft 获取代码",

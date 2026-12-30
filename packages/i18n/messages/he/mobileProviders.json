@@ -237,7 +237,12 @@
         "codeLabel": "קוד מ-Google",
         "checking": "בודק את הקוד…",
         "paste": "להדביק",
-        "connect": "לחבר"
+        "connect": "לחבר",
+        "risk": {
+            "title": "Google עלולה להשעות את הגישה שלך ל-Antigravity",
+            "description": "התנאים של Google מגבילים את התוכנית הזו באפליקציות אחרות. מפתח API של Google מותר.",
+            "useKey": "להשתמש במפתח API"
+        }
     },
     "microsoft": {
         "codeStep": "קבלו קוד מ-Microsoft",

@@ -19,7 +19,7 @@ import { usePurchaseSheet } from '@/store/useStoreBilling'
 import { ConnectionDetail } from './ConnectionDetail'
 import { DefaultModelPicker } from './DefaultModelPicker'
 import { ProvidersList } from './ProvidersList'
-import { connectHref, leave } from './routes'
+import { connectHref, googleKeyAction, leave } from './routes'
 
 // The providers are the workspace's: every member reads them, a role that holds `ai.providers` changes
 // them, and the default model is `ai.routing`'s.
@@ -173,6 +173,7 @@ export function ConnectionDetailScreen({ connectionId }: { connectionId: string 
             onExtraModels={extraModels => patch({ extraModels }, { extraModels })}
             onRetry={body => patch(body, connection.retry && body.retryLater !== undefined ? { retry: { ...connection.retry, later: body.retryLater } } : {})}
             onSignInAgain={() => connection.provider !== 'rerun' && router.push(connectHref(connection.provider, connectionId))}
+            onUseGoogleKey={readOnlyReason ? undefined : googleKeyAction(view)}
             replacement={{ key, onKey: setKey, busy: keyBusy, error: keyError, onSave: saveKey }}
             onRemove={remove}
             readOnlyReason={readOnlyReason}

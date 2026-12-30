@@ -237,7 +237,12 @@
         "codeLabel": "Kode dari Google",
         "checking": "Memeriksa kode…",
         "paste": "Tempel",
-        "connect": "Hubungkan"
+        "connect": "Hubungkan",
+        "risk": {
+            "title": "Google dapat menangguhkan akses Antigravity Anda",
+            "description": "Ketentuannya membatasi paket ini di aplikasi lain. Kunci API Google diizinkan.",
+            "useKey": "Gunakan kunci API"
+        }
     },
     "microsoft": {
         "codeStep": "Ambil kode dari Microsoft",

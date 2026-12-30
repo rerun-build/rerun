@@ -237,7 +237,12 @@
         "codeLabel": "Code van Google",
         "checking": "Code controleren…",
         "paste": "Plakken",
-        "connect": "Verbinden"
+        "connect": "Verbinden",
+        "risk": {
+            "title": "Google kan je toegang tot Antigravity opschorten",
+            "description": "De voorwaarden van Google beperken dit abonnement in andere apps. Een Google API-sleutel mag wel.",
+            "useKey": "API-sleutel gebruiken"
+        }
     },
     "microsoft": {
         "codeStep": "Haal een code op bij Microsoft",

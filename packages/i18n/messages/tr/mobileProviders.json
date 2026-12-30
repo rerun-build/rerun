@@ -237,7 +237,12 @@
         "codeLabel": "Google'dan gelen kod",
         "checking": "Kod kontrol ediliyor…",
         "paste": "Yapıştır",
-        "connect": "Bağla"
+        "connect": "Bağla",
+        "risk": {
+            "title": "Google, Antigravity erişiminizi askıya alabilir",
+            "description": "Google'ın şartları bu planı diğer uygulamalarda kısıtlar. Google API anahtarına izin verilir.",
+            "useKey": "API anahtarı kullan"
+        }
     },
     "microsoft": {
         "codeStep": "Microsoft'tan bir kod alın",

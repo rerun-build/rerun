@@ -1,9 +1,33 @@
+import type { AiConnectionsView } from '@rerun/contracts'
+import { router } from 'expo-router'
+
 import { logoOf } from '@/api/models'
 
-import { signsIn } from './routes'
+import { googleKeyAction, signsIn } from './routes'
 
-jest.mock('expo-router', () => ({ router: {} }))
+jest.mock('expo-router', () => ({ router: { push: jest.fn(), replace: jest.fn() } }))
 jest.mock('@/api/client', () => ({ hub: jest.fn() }))
+
+describe('the Google API key offered in place of a Google AI plan', () => {
+    const adding = (...providers: string[]) => ({ addable: providers.map(provider => ({ provider })) }) as unknown as AiConnectionsView
+    const KEY_PAGE = { pathname: '/providers/connect/[provider]', params: { provider: 'google' } }
+
+    beforeEach(() => jest.clearAllMocks())
+
+    it('opens over the page of a connection, and takes the place of the sign-in it is chosen over', () => {
+        googleKeyAction(adding('google'))!()
+        expect(router.push).toHaveBeenCalledWith(KEY_PAGE)
+        expect(router.replace).not.toHaveBeenCalled()
+        googleKeyAction(adding('google'), 'replace')!()
+        expect(router.replace).toHaveBeenCalledWith(KEY_PAGE)
+        expect(router.push).toHaveBeenCalledTimes(1)
+    })
+
+    it('leads nowhere where no Google key can be added', () => {
+        expect(googleKeyAction(adding('anthropic'), 'replace')).toBeUndefined()
+        expect(googleKeyAction(null)).toBeUndefined()
+    })
+})
 
 describe('how a connection is put back on its feet', () => {
     // OpenCode is listed with the plans, but it is a key: "Sign in again" would add a second connection.

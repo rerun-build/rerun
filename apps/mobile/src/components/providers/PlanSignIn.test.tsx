@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react-native'
+import { fireEvent, render, screen } from '@testing-library/react-native'
 
 import { AntigravitySignIn, DeviceCodeSignIn } from './PlanSignIn'
 
@@ -20,6 +20,26 @@ describe('the Google AI sign-in of the app', () => {
     it('says why the link could not be had', async () => {
         await render(<AntigravitySignIn {...props} phase="idle" error="This machine could not start Google's sign-in." />)
         expect(screen.getByText("This machine could not start Google's sign-in.")).toBeTruthy()
+    })
+})
+
+describe('the warning about a Google AI plan', () => {
+    const RISK = 'Google can suspend your Antigravity access'
+
+    it('shows until Google is open, and leads to an API key instead', async () => {
+        const onUseKey = jest.fn()
+        const { rerender } = await render(<AntigravitySignIn {...props} phase="idle" error={null} onUseKey={onUseKey} />)
+        expect(screen.getByText(RISK)).toBeTruthy()
+        await fireEvent.press(screen.getByText('Use an API key'))
+        expect(onUseKey).toHaveBeenCalledTimes(1)
+        await rerender(<AntigravitySignIn {...props} phase="waiting" error={null} onUseKey={onUseKey} />)
+        expect(screen.queryByText(RISK)).toBeNull()
+    })
+
+    it('offers no key where none can be added', async () => {
+        await render(<AntigravitySignIn {...props} phase="idle" error={null} />)
+        expect(screen.getByText(RISK)).toBeTruthy()
+        expect(screen.queryByText('Use an API key')).toBeNull()
     })
 })
 

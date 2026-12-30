@@ -237,7 +237,12 @@
         "codeLabel": "Googleのコード",
         "checking": "コードを確認中…",
         "paste": "貼り付け",
-        "connect": "接続"
+        "connect": "接続",
+        "risk": {
+            "title": "GoogleがAntigravityの利用を停止することがあります",
+            "description": "Googleの規約では、他のアプリでのこのプランの利用が制限されています。GoogleのAPIキーは利用できます。",
+            "useKey": "APIキーを使用"
+        }
     },
     "microsoft": {
         "codeStep": "Microsoftからコードを取得",

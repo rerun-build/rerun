@@ -237,7 +237,12 @@
         "codeLabel": "Код від Google",
         "checking": "Перевіряємо код…",
         "paste": "Вставити",
-        "connect": "Підключити"
+        "connect": "Підключити",
+        "risk": {
+            "title": "Google може призупинити ваш доступ до Antigravity",
+            "description": "Умови Google обмежують цей план в інших застосунках. API-ключ Google дозволено.",
+            "useKey": "Використати API-ключ"
+        }
     },
     "microsoft": {
         "codeStep": "Отримайте код від Microsoft",

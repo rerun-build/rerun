@@ -12,7 +12,7 @@ import { track } from '@/lib/analytics'
 import * as Haptics from '@/lib/haptics'
 
 import { ApiKeyForm } from './ApiKeyForm'
-import { leave } from './routes'
+import { googleKeyAction, leave } from './routes'
 import { AntigravitySignIn, ChatGptSignIn, ClaudeSignIn, DeviceCodeSignIn, type AntigravityPhase, type ChatGptPhase, type ClaudePhase, type DeviceCodePhase, type DeviceCodeProvider, type SignInEnding } from './PlanSignIn'
 
 // OpenAI refuses the code on its own page while the setting is off, and the app only ever sees the
@@ -389,7 +389,7 @@ export function AntigravityConnect({ reconnectId }: { reconnectId: string | null
         submit(text)
     }
 
-    return <AntigravitySignIn phase={phase} error={error} code={code} onCode={setCode} onOpenGoogle={open} onPaste={paste} onSubmit={() => submit(code)} ending={ending} onBack={() => leave()} />
+    return <AntigravitySignIn phase={phase} error={error} code={code} onCode={setCode} onOpenGoogle={open} onUseKey={googleKeyAction(view, 'replace')} onPaste={paste} onSubmit={() => submit(code)} ending={ending} onBack={() => leave()} />
 }
 
 // A Microsoft sign-in Microsoft or the hub refused, after which only a new code helps.

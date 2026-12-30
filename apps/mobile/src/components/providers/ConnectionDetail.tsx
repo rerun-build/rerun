@@ -1,5 +1,5 @@
 import type { AiConnectionView, AiConnectionsView, UpdateConnectionInput } from '@rerun/contracts'
-import { Fragment, useState, type ReactNode } from 'react'
+import { Fragment, useState } from 'react'
 import { View } from 'react-native'
 import { useTranslations } from 'use-intl'
 
@@ -13,11 +13,12 @@ import { Card, GROUPED_ROW_HEIGHT, Section, SectionTitle, Separator, SettingsRow
 import { Switch } from '@/components/ui/Switch'
 import { TextField } from '@/components/ui/TextField'
 import { useTheme } from '@/theme/theme'
-import { fonts, radius, spacing, withAlpha } from '@/theme/tokens'
+import { fonts, spacing } from '@/theme/tokens'
 
 import { CUSTOM_BASE_URL_PLACEHOLDER } from './ApiKeyForm'
 import { CustomRetrySettings } from './CustomRetrySettings'
-import { ConnectionBadge, ErrorLine, LogoTile, PlanWindowRow, ReadOnlyNote, SheetFrame, UsageBar } from './bits'
+import { AntigravityRisk } from './AntigravityRisk'
+import { ConnectionBadge, ErrorLine, LogoTile, Notice, PlanWindowRow, ReadOnlyNote, SheetFrame, UsageBar } from './bits'
 import { signsIn } from './routes'
 
 type ConnectionDetailProps = {
@@ -33,6 +34,8 @@ type ConnectionDetailProps = {
     // The attempts of a custom endpoint whose server fails.
     onRetry: (patch: UpdateConnectionInput) => Promise<void>
     onSignInAgain: () => void
+    // Where the warning about a Google AI plan leads instead, when a Google key can be added here.
+    onUseGoogleKey?: () => void
     replacement: { key: string; onKey: (key: string) => void; busy: boolean; error: string | null; onSave: () => void }
     onRemove: () => void
     // Why the caller can only read the connection (a member), or null when they run it.
@@ -43,7 +46,7 @@ type ConnectionDetailProps = {
 
 // The web's ConnectionDetail: what is wrong first, then the plan's usage, the models, the address of
 // an OpenRouter router or a custom endpoint, and the delete at the very bottom. Every edit persists at once.
-export function ConnectionDetail({ connection, view, error, onBack, onRename, onModels, onBaseUrl, onExtraModels, onRetry, onSignInAgain, replacement, onRemove, readOnlyReason, onAddCredit }: ConnectionDetailProps) {
+export function ConnectionDetail({ connection, view, error, onBack, onRename, onModels, onBaseUrl, onExtraModels, onRetry, onSignInAgain, onUseGoogleKey, replacement, onRemove, readOnlyReason, onAddCredit }: ConnectionDetailProps) {
     const t = useTranslations('mobileProviders.detail')
     const credits = useCreditsOpen()
     const readOnly = !!readOnlyReason
@@ -67,6 +70,8 @@ export function ConnectionDetail({ connection, view, error, onBack, onRename, on
 
             {isRerun ? credits && <CreditBlock view={view} onAddCredit={onAddCredit ?? null} /> : connection.status === 'reconnect' && <ReconnectBlock connection={connection} readOnly={readOnly} onSignInAgain={onSignInAgain} replacement={replacement} />}
 
+            {connection.provider === 'antigravity' && connection.status === 'connected' && <AntigravityRisk onUseKey={onUseGoogleKey} />}
+
             {connection.kind === 'plan' && connection.status === 'connected' && <PlanUsage connection={connection} />}
 
             {!isRerun && (
@@ -84,12 +89,6 @@ export function ConnectionDetail({ connection, view, error, onBack, onRename, on
             {!isRerun && <Button label={t('removeButton', { name: connection.name })} symbol="trash" variant="destructive" disabled={readOnly} onPress={onRemove} />}
         </SheetFrame>
     )
-}
-
-function Notice({ tone, children }: { tone: 'orange' | 'red'; children: ReactNode }) {
-    const theme = useTheme()
-    const color = TONES[tone][theme.scheme]
-    return <View style={{ gap: spacing.md, padding: spacing.lg, borderRadius: radius.lg, borderCurve: 'continuous', borderWidth: 1, borderColor: withAlpha(color, 0.3), backgroundColor: withAlpha(color, theme.scheme === 'dark' ? 0.1 : 0.06) }}>{children}</View>
 }
 
 // Top up only where the store sells the credit here.
