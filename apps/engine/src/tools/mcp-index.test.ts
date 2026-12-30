@@ -56,7 +56,7 @@ describe('buildMcpIndex', () => {
         expect(await buildMcpIndex(agentWith('idx-signin-off', servers, true, false))).toContain('- getmcp (http): not signed in — if its tools answer that sign-in is required, ask the user to connect it from the Apps panel of this coworker')
     })
 
-    it('sends a Vault server without a sign-in to the Vault, whose sign-in the Connect card cannot run', async () => {
+    it('sends a Vault server that signs in through the browser to the Connect card', async () => {
         const url = 'https://v.example/mcp'
         await mkdir(agentDir('idx-vault'), { recursive: true })
         await writeFile(configPath('idx-vault'), JSON.stringify({ name: 'idx-vault' }), 'utf8')
@@ -64,7 +64,7 @@ describe('buildMcpIndex', () => {
         const agent = agentWith('idx-vault', [{ name: 'own', url: 'https://o.example/mcp' }])
         const lines = (await buildMcpIndex(agent)).split('\n\n')[1].split('\n')
         expect(lines).toEqual([
-            "- docs (http): not signed in — if its tools answer that sign-in is required, ask the user to sign in to it from the workspace's Vault (workspace menu, Vault)",
+            '- docs (http): not signed in — if its tools answer that sign-in is required, call request_mcp_sign_in with name "docs" and end your turn',
             '- own (http): not signed in — if its tools answer that sign-in is required, call request_mcp_sign_in with its name and end your turn',
         ])
 

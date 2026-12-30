@@ -48,6 +48,7 @@ export {
     supportsImportDropCommands,
     supportsImportRenameMentions,
     supportsMcpFileSecrets,
+    supportsMcpSignInVault,
     supportsMemberInstructions,
     supportsHealthData,
     supportsMemoryUpdate,

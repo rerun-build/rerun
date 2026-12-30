@@ -98,6 +98,7 @@ const REFUSED_IN_A_CHECKIN = new Set([
     'notify_user',
     'suggest_service',
     'request_secret',
+    'request_mcp_sign_in',
     'rerun_hub_service_search',
     'rerun_hub_service_details',
     'rerun_hub_service_install',

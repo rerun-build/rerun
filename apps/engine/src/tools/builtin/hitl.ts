@@ -7,7 +7,7 @@ import type { RunContext } from '../../runtime/context.js'
 import { cardCallTiming, type TurnOrder } from '../../agents/turn-order.js'
 import type { AgentConfig } from '../../agents/types.js'
 import { desktopAvailable } from '../../desktop/session.js'
-import { vaultServerNote } from '../../vault/runtime.js'
+import { agentMcpServers, vaultServerNote, vaultSignInItems, vaultSignInServerCalled } from '../../vault/runtime.js'
 import { catalogAppSignInNote } from '../mcp-index.js'
 import { publicHttpUrl } from '../url.js'
 
@@ -380,18 +380,32 @@ function secretInputSchema(foreman: boolean) {
     })
 }
 
-// Registered alongside mcp_register rather than through the tool catalog: it only makes sense to an
-// agent that can add MCP servers to itself.
+// Why the Connect card cannot sign this server in, null when it can.
+async function mcpSignInRefusal(name: string, agent: RunContext['agent']): Promise<string | null> {
+    const entries = vaultSignInItems(name, agent)
+    if (entries.length > 1) return `${entries.length} entries of the workspace's Vault are named "${name}", and the card cannot tell which one to sign in: ask the user to sign in from the Vault (workspace menu, Vault).`
+    if (entries.length === 1 && !agent.config.ephemeral) return null
+    const elsewhere = vaultServerNote(name, agent) ?? (await catalogAppSignInNote(agent, name))
+    if (elsewhere) return elsewhere
+    if (agentMcpServers(agent).some(server => server.name === name)) return null
+    const exact = vaultSignInServerCalled(name, agent)
+    if (exact) return `"${name}" is the name of the entry in the Vault, and the card takes the name of its server: call request_mcp_sign_in again with name "${exact}".`
+    if (agent.config.kind === 'foreman') return `No custom MCP server of the Vault that signs in through the browser is named "${name}": pass the \`server\` list_vault gives for the entry. An app of the catalog is connected with suggest_service.`
+    return null
+}
+
+// Registered alongside mcp_register for an agent that can add MCP servers to itself, and on its own for
+// one that was lent a server of the Vault to sign in.
 export function mcpSignInTool(ctx: Pick<RunContext, 'turnOrder' | 'agent'>): ToolSet {
     return {
         request_mcp_sign_in: hitlTool(
             ctx.turnOrder,
-            "Ask the user to sign in to an MCP server of your own (not the Vault's) that requires sign-in, then END YOUR TURN. The user gets a card with a Connect button that runs the OAuth sign-in in a popup; you never see a token. Do not explain the sign-in steps, the card does. Its tools load once connected.",
+            "Ask the user to sign in to a custom MCP server that requires sign-in, yours or one of the workspace's Vault, then END YOUR TURN. The user gets a card with a Connect button that runs the OAuth sign-in in a popup; you never see a token. Do not explain the sign-in steps, the card does. Its tools load once connected.",
             z.object({
-                name: z.string().min(1).describe('The exact name of the server.'),
+                name: z.string().min(1).describe(ctx.agent.config.kind === 'foreman' ? 'The exact name of the server: the `server` list_vault gives for the entry.' : 'The exact name of the server.'),
                 reason: nullTolerantOptional(z.string().max(300)).describe('One short line shown on the card telling the user what signing in unlocks.'),
             }),
-            async ({ name }) => vaultServerNote(name, ctx.agent) ?? (await catalogAppSignInNote(ctx.agent, name)),
+            ({ name }) => mcpSignInRefusal(name, ctx.agent),
         ),
     }
 }

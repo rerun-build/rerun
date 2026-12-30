@@ -262,7 +262,8 @@ describe('mcp_login_complete', () => {
     })
 })
 
-const VAULT_NOTE = (name: string) => `"${name}" comes from the workspace's Vault and is shared with other coworkers. Ask the user to sign in to it from the Vault (workspace menu, Vault); you cannot sign it in yourself.`
+const VAULT_NOTE = (name: string, step = "ask the user to sign in to it from the workspace's Vault (workspace menu, Vault)") => `"${name}" comes from the workspace's Vault and is shared with other coworkers. You cannot sign it in yourself: ${step}.`
+const CARD_NOTE = (name: string) => VAULT_NOTE(name, `call request_mcp_sign_in with name "${name}" and end your turn`)
 
 describe('request_mcp_sign_in', () => {
     it('shows its card for a server of the coworker', async () => {
@@ -270,7 +271,7 @@ describe('request_mcp_sign_in', () => {
         expect(await call('request_mcp_sign_in', { name: 'getmcp' })).toMatchObject({ status: 'delivered' })
     })
 
-    it('refuses a server of the Vault, which its card could not sign in', async () => {
+    it('refuses a server of the Vault without a browser sign-in, which its card could not sign in', async () => {
         const item = await createVaultItem({ kind: 'mcp', name: 'Docs', agentIds: [id], mcpServers: [{ name: 'docs', url: 'https://d.example/mcp' }] })
         try {
             await expect(call('request_mcp_sign_in', { name: 'docs' })).rejects.toThrow(VAULT_NOTE('docs'))
@@ -279,6 +280,29 @@ describe('request_mcp_sign_in', () => {
             await deleteVaultItem(item.id)
         }
         expect(await call('request_mcp_sign_in', { name: 'docs' })).toMatchObject({ status: 'delivered' })
+    })
+
+    // RER-1954: the hub signs a custom server of the Vault in from the same card.
+    it('shows its card for a server of the Vault that signs in through the browser', async () => {
+        const item = await createVaultItem({ kind: 'mcp', name: 'Roma', status: 'needs_auth', agentIds: [id], oauth: { serverName: 'roma', url: 'https://r.example/mcp' }, mcpServers: [{ name: 'roma', url: 'https://r.example/mcp' }] })
+        try {
+            expect(await call('request_mcp_sign_in', { name: 'roma' })).toMatchObject({ status: 'delivered' })
+            expect(await call('mcp_login', { name: 'roma' })).toBe(CARD_NOTE('roma'))
+        } finally {
+            await deleteVaultItem(item.id)
+        }
+    })
+
+    it('gives the exact name when it is asked by the name of the entry, and keeps a server of the coworker by that name', async () => {
+        const item = await createVaultItem({ kind: 'mcp', name: 'Linear docs', status: 'needs_auth', agentIds: [id], oauth: { serverName: 'linear-docs', url: 'https://l.example/mcp' }, mcpServers: [{ name: 'linear-docs', url: 'https://l.example/mcp' }] })
+        try {
+            await expect(call('request_mcp_sign_in', { name: 'linear Docs' })).rejects.toThrow('call request_mcp_sign_in again with name "linear-docs"')
+            const own = ctxWith()
+            own.agent.config.mcpServers = [{ name: 'Linear docs', url: 'https://own.example/mcp', headers: {}, env: {}, args: [] }]
+            expect(await call('request_mcp_sign_in', { name: 'Linear docs' }, own)).toMatchObject({ status: 'delivered' })
+        } finally {
+            await deleteVaultItem(item.id)
+        }
     })
 
     // RER-1206: the card only signs in a server of the coworker's own, so for an app of the catalog
@@ -360,10 +384,10 @@ describe('mcp_status', () => {
         }
     })
 
-    it('sends a custom server of the Vault waiting on its sign-in to the Vault without dialing it', async () => {
+    it('sends a custom server of the Vault waiting on its sign-in to the Connect card without dialing it', async () => {
         const waiting = await createVaultItem({ kind: 'mcp', name: 'Canva', status: 'needs_auth', agentIds: [id], oauth: { serverName: 'canva', url: 'https://c.example/mcp' }, mcpServers: [{ name: 'canva', url: 'https://c.example/mcp' }] })
         try {
-            expect(await call('mcp_status', {})).toBe(`needs sign-in canva (http): ${VAULT_NOTE('canva')}`)
+            expect(await call('mcp_status', {})).toBe(`needs sign-in canva (http): ${CARD_NOTE('canva')}`)
             expect(mocks.probed).toHaveLength(0)
         } finally {
             await deleteVaultItem(waiting.id)

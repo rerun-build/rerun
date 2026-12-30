@@ -256,7 +256,8 @@ describe('request_approval input schema', () => {
 })
 
 describe('request_mcp_sign_in', () => {
-    const schema = () => (mcpSignInTool({ turnOrder: 'message-first' } as any).request_mcp_sign_in as any).inputSchema as z.ZodTypeAny
+    const ctx = { turnOrder: 'message-first', agent: { config: { kind: 'user' } } } as unknown as Parameters<typeof mcpSignInTool>[0]
+    const schema = () => mcpSignInTool(ctx).request_mcp_sign_in.inputSchema as z.ZodTypeAny
 
     it('accepts a server name with an optional reason', () => {
         expect(schema().safeParse({ name: 'mobbin', reason: 'Search real app screens' }).success).toBe(true)

@@ -331,6 +331,10 @@ export const ENGINE_CAPABILITY_BRAIN_SKILL_HISTORY = 'brain.skills.history'
 // connects the apps to the Chief of Staff itself.
 export const ENGINE_CAPABILITY_SERVICE_TARGET = 'hitl.service.target'
 
+// The sign-in card (request_mcp_sign_in) takes a custom MCP server of the Vault, and the Chief of Staff holds
+// it. An older box refuses the first and has not the second: the sign-in is finished in the Vault.
+export const ENGINE_CAPABILITY_MCP_SIGN_IN_VAULT = 'hitl.mcp.vault'
+
 // The Chief of Staff's prompt and tools carry the rules the hub's instructions used to say for them.
 export const ENGINE_CAPABILITY_FOREMAN_TOOL_RULES = 'foreman.tool-rules'
 

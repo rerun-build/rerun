@@ -32,7 +32,7 @@ import { paidDataOffered } from '../paid-data/price.js'
 import { meetingTools } from './builtin/meetings.js'
 import { meetingsRunHere } from '../meetings/bot.js'
 import { cardTools } from './builtin/cards.js'
-import { askUserTool, isHitlToolName, offersTakeover, requestApprovalTool, requestComputerLinkTool, requestFeatureTool, requestSecretTool, requestTakeoverTool, suggestServiceTool } from './builtin/hitl.js'
+import { askUserTool, isHitlToolName, mcpSignInTool, offersTakeover, requestApprovalTool, requestComputerLinkTool, requestFeatureTool, requestSecretTool, requestTakeoverTool, suggestServiceTool } from './builtin/hitl.js'
 import { installTools } from './builtin/install.js'
 import { foremanToolGroups, foremanTools } from './builtin/foreman.js'
 import { healthDataTools, requestHealthDataTool, unsharedHealthTool } from './builtin/health-data.js'
@@ -58,7 +58,7 @@ import { providerRuntime } from '../agents/provider-registry.js'
 import { closeAgentDb } from '../db/agentDb.js'
 import type { RunContext } from '../runtime/context.js'
 import { noComputerLinked } from '../agents/remote-computers-note.js'
-import { agentMcpServers } from '../vault/runtime.js'
+import { agentMcpServers, offersVaultSignIn } from '../vault/runtime.js'
 import { remoteComputerTools } from './builtin/remote.js'
 import { offeredMacApps, remoteMacAppTools } from './builtin/remote-mac-apps.js'
 import { remoteComputersEnabled } from '../config/env.js'
@@ -172,6 +172,7 @@ const THREADS_DESCRIPTION = 'Your other conversations: find one and show it as a
 const FOREMAN_ENGINE_GROUPS:Readonly<Record<string, { description: string; names: string[] }>> = {
     tableViews: { description: 'Save or delete a view of one of your tables: how it is drawn and which rows it shows, the tab the user opens and what card_table shows. For a table the user will browse.', names: ['table_view_save', 'table_view_delete'] },
     computerLink: { description: 'Offer the user to link a computer of their own to the workspace, for work that needs it.', names: ['request_computer_link'] },
+    vaultSignIn: { description: 'Show the user a card that signs in a custom MCP server of the Vault waiting on its sign-in, here in the chat. It takes the `server` list_vault gives for the entry, not its name.', names: ['request_mcp_sign_in'] },
     conversations: { description: 'Search and read word for word the earlier messages of this conversation, once a summary replaced them.', names: ['conversation_search', 'conversation_read'] },
 }
 
@@ -228,6 +229,7 @@ export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; hel
     }
     if (cfg.skills && config.skillWriting && config.selfImprovement.enabled) add('skills', skillProposeTool(ctx))
     if (config.selfImprovement.enabled) add('self', selfTools(ctx))
+    if (!tools.request_mcp_sign_in && offersVaultSignIn(ctx.agent, { inChat: !ctx.unattended && !ctx.called })) Object.assign(tools, mcpSignInTool(ctx))
     if (cfg.schedule) add('schedule', routineTools(ctx))
     if (cfg.trigger && boxHasTriggers()) add('trigger', triggerTools(ctx))
     if (cfg.delegate) add('delegate', delegateTools(ctx, await delegationRoutes(ctx.agent)))

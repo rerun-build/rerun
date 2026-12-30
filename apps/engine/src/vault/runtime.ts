@@ -3,7 +3,7 @@ import { vaultAccountLabel } from '@rerun/contracts'
 import type { LoadedAgent, McpServer } from '../agents/types.js'
 import type { ConnectorServerState } from '../services/registry.js'
 import { logger } from '../lib/logger.js'
-import { updateVaultOAuth, vaultItemsForAgent } from './store.js'
+import { listVaultItemsSync, updateVaultOAuth, vaultItemsForAgent } from './store.js'
 import { transportOnlyVariables } from './transport-only.js'
 import type { LoadedVaultItem } from './types.js'
 
@@ -58,12 +58,47 @@ export function agentMcpServers(agent: VaultHolder): AgentMcpServer[] {
     return [...fromVault, ...agent.config.mcpServers.filter(server => !taken.has(server.name))]
 }
 
-// A server of the workspace's Vault is signed in from the Vault, once for every coworker using it: a
-// device sign-in would land in this coworker's folder, where nothing reads it, and the Connect card
-// of the chat only knows the coworker's own servers.
+// A custom server of the Vault that signs in through the browser: the Connect card of request_mcp_sign_in
+// signs it in, once for every coworker using it. An app of the catalog and a server that carries its own
+// key are not the card's.
+const signsInFromCard = (item: LoadedVaultItem) => item.config.kind === 'mcp' && item.config.oauth !== undefined
+
+// The Chief of Staff looks after the whole Vault, a coworker only names what it was lent.
+function signInCandidates(agent: VaultHolder): LoadedVaultItem[] {
+    return (agent.config.kind === 'foreman' ? listVaultItemsSync() : attachedVaultItems(agent)).filter(signsInFromCard)
+}
+
+// The entries the card could mean by this name. Two may share it across the workspace, never on one coworker.
+export function vaultSignInItems(name: string, agent: VaultHolder): LoadedVaultItem[] {
+    return signInCandidates(agent).filter(item => item.config.oauth?.serverName === name)
+}
+
+// The exact server name behind the name an entry goes by ("Linear docs" for `linear-docs`), which is what
+// people say and what a model passes first. Null when no entry, or more than one, goes by it.
+export function vaultSignInServerCalled(label: string, agent: VaultHolder): string | null {
+    const wanted = label.trim().toLowerCase()
+    const called = signInCandidates(agent).filter(item => item.config.name.trim().toLowerCase() === wanted)
+    return called.length === 1 ? (called[0]!.config.oauth?.serverName ?? null) : null
+}
+
+// Whether an agent that installs no server of its own still needs that card: it holds a server the card
+// signs in, or it is the Chief of Staff talking to someone, who may ask for any of them. A delegate has
+// nobody to show it to.
+export function offersVaultSignIn(agent: VaultHolder, { inChat }: { inChat: boolean }): boolean {
+    if (agent.config.ephemeral) return false
+    return (inChat && agent.config.kind === 'foreman') || attachedVaultItems(agent).some(signsInFromCard)
+}
+
+export function vaultSignInStep(name: string, agent: VaultHolder): string {
+    const fromCard = !agent.config.ephemeral && vaultSignInItems(name, agent).length === 1
+    return fromCard ? `call request_mcp_sign_in with name "${name}" and end your turn` : "ask the user to sign in to it from the workspace's Vault (workspace menu, Vault)"
+}
+
+// A server of the workspace's Vault never takes a device sign-in: its token would land in this coworker's
+// folder, where nothing reads it.
 export function vaultServerNote(name: string, agent: VaultHolder): string | null {
     const server = agentMcpServers(agent).find(candidate => candidate.name === name && candidate.vaultItemId)
-    return server ? `"${name}" comes from the workspace's Vault and is shared with other coworkers. Ask the user to sign in to it from the Vault (workspace menu, Vault); you cannot sign it in yourself.` : null
+    return server ? `"${name}" comes from the workspace's Vault and is shared with other coworkers. You cannot sign it in yourself: ${vaultSignInStep(name, agent)}.` : null
 }
 
 // A custom server of the Vault waiting on its sign-in, never made or refused since: no catalog app

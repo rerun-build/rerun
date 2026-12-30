@@ -8,7 +8,7 @@ import { listComputerViews } from '../remote/registry.js'
 import { providerRuntime } from '../agents/provider-registry.js'
 import { TOOL_CALL_TOOL, TOOL_SEARCH_TOOL, cliSearchNamedAlone } from './tool-search.js'
 import { askForMcpLaunch, mcpServerWaitsForYes } from '../remote/mcp-launch.js'
-import { agentMcpServers, vaultServerSignedOut, vaultServerStates, type AgentMcpServer } from '../vault/runtime.js'
+import { agentMcpServers, vaultServerSignedOut, vaultServerStates, vaultSignInStep, type AgentMcpServer } from '../vault/runtime.js'
 
 // Names the app behind a server, and which of its accounts when the agent holds several or the
 // account has a label, so the model can pick the right server for "the support inbox".
@@ -39,12 +39,12 @@ export async function agentConnectorStates(agent: Pick<LoadedAgent, 'id' | 'conf
     return new Map([...(await connectorServerStates(agent.id)), ...vaultServerStates(agent)])
 }
 
-// How a server gets signed in again. A server of the Vault only from the Vault, the server of a
-// catalog app (`state`) from its setup card; most others only through the browser, which the Connect
-// card of request_mcp_sign_in runs, and an agent without that tool sends the user to the panel that
+// How a server gets signed in again. The server of a catalog app (`state`) from its setup card; most
+// others only through the browser, which the Connect card of request_mcp_sign_in runs, for a custom server
+// of the Vault too, and an agent without that tool sends the user to the panel that
 // has the same button.
-export function mcpSignInStep(agent: Pick<LoadedAgent, 'config'>, server: AgentMcpServer, state?: ConnectorServerState): string {
-    if (server.vaultItemId) return "ask the user to sign in to it from the workspace's Vault (workspace menu, Vault)"
+export function mcpSignInStep(agent: Pick<LoadedAgent, 'id' | 'config' | 'hubAgentId'>, server: AgentMcpServer, state?: ConnectorServerState): string {
+    if (server.vaultItemId) return vaultSignInStep(server.name, agent)
     if (state) return catalogConnectStep(agent, state.slug)
     const { enabled, allowToolInstall } = agent.config.selfImprovement
     return enabled && allowToolInstall ? 'call request_mcp_sign_in with its name and end your turn' : 'ask the user to connect it from the Apps panel of this coworker'
@@ -56,7 +56,7 @@ export function catalogConnectStep(agent: Pick<LoadedAgent, 'config'>, slug?: st
     return `call suggest_service with ${slug ? `slug "${slug}"` : 'its app slug'} and end your turn`
 }
 
-// The sign-in card of request_mcp_sign_in only knows the coworker's own servers: for the server of a
+// The sign-in card of request_mcp_sign_in only knows the custom servers: for the server of a
 // catalog app its Connect could never be clicked (RER-1206).
 export async function catalogAppSignInNote(agent: Pick<LoadedAgent, 'id' | 'config' | 'hubAgentId'>, name: string): Promise<string | null> {
     const state = (await agentConnectorStates(agent)).get(name)

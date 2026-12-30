@@ -199,6 +199,19 @@ describe('foreman', () => {
         expect(names).not.toContain('request_computer_access')
     })
 
+    // RER-1954
+    it('signs a custom server of the Vault in from a card of the chat, held on demand, and never when a coworker called it', async () => {
+        const { tools, heldBackTools, close } = await foremanToolSet()
+        await close()
+        expect(Object.keys(tools)).toContain('request_mcp_sign_in')
+        expect(heldBackTools?.find(group => group.name === 'vaultSignIn')?.tools.map(held => held.name)).toEqual(['request_mcp_sign_in'])
+        await expect(run(tools.request_mcp_sign_in, { name: 'nowhere' })).rejects.toThrow('No custom MCP server of the Vault that signs in through the browser is named "nowhere"')
+
+        const called = await buildTools({ agent: await foremanWithBrief(), sessionId: 's1', logger, provider: 'rerun', model: 'rerun-max', turnOrder: 'message-first', called: true })
+        await called.close()
+        expect(Object.keys(called.tools)).not.toContain('request_mcp_sign_in')
+    })
+
     it('never asks for a computer from a delegate nobody reads', async () => {
         const agent = await foremanWithBrief()
         const { tools, close } = await buildTools({ agent: { ...agent, config: { ...agent.config, ephemeral: true } }, sessionId: 's1', logger, provider: 'rerun', model: 'rerun-max', turnOrder: 'message-first' })
@@ -275,7 +288,7 @@ describe('foreman', () => {
         expect(prompt).toContain('skill_propose')
         expect(prompt).toContain('memory_write is the fallback for what no skill governs')
         expect(prompt).toContain('<verbosity>')
-        expect(prompt).not.toContain('request_mcp_sign_in')
+        expect(prompt).toContain('request_mcp_sign_in')
         expect(prompt).not.toContain('<unattended_run>')
     })
 
