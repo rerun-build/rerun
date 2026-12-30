@@ -8,6 +8,7 @@ process.env.RERUN_API_KEY = ''
 process.env.RERUN_REMOTE_COMPUTERS = 'on'
 
 vi.mock('../tools/mcp-pool.js', async importOriginal => ({ ...(await importOriginal<typeof import('../tools/mcp-pool.js')>()), pooledMcpServers: async () => [] }))
+vi.mock('../paid-data/price.js', async importOriginal => ({ ...(await importOriginal<typeof import('../paid-data/price.js')>()), paidDataOffered: async () => true }))
 vi.mock('../desktop/session.js', async importOriginal => ({
     ...(await importOriginal<typeof import('../desktop/session.js')>()),
     desktopAvailable: () => true,

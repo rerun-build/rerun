@@ -7,7 +7,10 @@ const state = vi.hoisted(() => ({
     connections: new Map<string, { id: string; usable: boolean; provider: string }>(),
     resetsAt: null as string | null,
     asked: null as unknown,
+    credits: true,
 }))
+
+vi.mock('../brand/brand.js', async importOriginal => ({ ...(await importOriginal<typeof import('../brand/brand.js')>()), boxHasCredits: () => state.credits }))
 
 vi.mock('../connections/backups.js', () => ({ readBoxBackups: async () => state.backups }))
 vi.mock('../connections/plan-limits.js', () => ({
@@ -55,6 +58,18 @@ describe('pickBackup', () => {
 
         forgetCredentialRejected('refused')
         expect(await pickBackup(new Set(), null)).toMatchObject({ connection: { id: 'refused' } })
+    })
+
+    it('never falls back on the Rerun credit where the organization closed it', async () => {
+        connect('rerun')
+        state.latched = new Set()
+        state.budgetLatched = false
+        state.backups = { backups: [], rerunCreditLastResort: true }
+        expect(await pickBackup(new Set(), null)).not.toBeNull()
+        state.credits = false
+        expect(await pickBackup(new Set(), null)).toBeNull()
+        expect(await hasBackups(null)).toBe(false)
+        state.credits = true
     })
 
     it('falls back on the Rerun credit only when it is switched on and the budget is not spent', async () => {

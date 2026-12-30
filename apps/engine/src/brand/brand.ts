@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { mkdir, rename, writeFile } from 'node:fs/promises'
-import { brandedText, brandDiscretionNote, engineBrandSchema, engineHasChiefOfStaff, engineHasRoutines, engineHasTriggers, RERUN_ENGINE_BRAND, type EngineBrand } from '@rerun/contracts'
+import { brandedText, brandDiscretionNote, engineBrandSchema, engineHasChiefOfStaff, engineHasCredits, engineHasRoutines, engineHasTriggers, NO_CREDITS_NOTE, RERUN_ENGINE_BRAND, type EngineBrand } from '@rerun/contracts'
 import { boxBrandPath, dataDir } from '../config/paths.js'
 import { logger } from '../lib/logger.js'
 import { HUB_ROUTES, hubRead } from '../runtime/hub-fetch.js'
@@ -37,7 +37,7 @@ export const productName = (): string => boxBrand().name
 // The product, in a text of the engine, under the name of the brand.
 export const productText = (text: string): string => brandedText(text, boxBrand())
 
-export const brandNote = (): string => brandDiscretionNote(boxBrand())
+export const brandNote = (): string => [brandDiscretionNote(boxBrand()), boxHasCredits() ? '' : NO_CREDITS_NOTE].filter(Boolean).join('\n\n')
 
 // Every machine of Rerun has its Chief of Staff; an organization's once the organization gave it one.
 export const boxHasChiefOfStaff = (): boolean => engineHasChiefOfStaff(boxBrand())
@@ -48,7 +48,10 @@ export const boxHasRoutines = (): boolean => engineHasRoutines(boxBrand())
 
 export const boxHasTriggers = (): boolean => engineHasTriggers(boxBrand())
 
-const sameBrand = (a: EngineBrand, b: EngineBrand): boolean => a.name === b.name && a.whiteLabel === b.whiteLabel && a.supportEmail === b.supportEmail && a.color === b.color && a.iconUrl === b.iconUrl && a.chiefOfStaff === b.chiefOfStaff && a.privateSetup === b.privateSetup && a.routines === b.routines && a.triggers === b.triggers
+// With the credits closed, no coworker reads or says a word about them.
+export const boxHasCredits = (): boolean => engineHasCredits(boxBrand())
+
+const sameBrand = (a: EngineBrand, b: EngineBrand): boolean => a.name === b.name && a.whiteLabel === b.whiteLabel && a.supportEmail === b.supportEmail && a.color === b.color && a.iconUrl === b.iconUrl && a.chiefOfStaff === b.chiefOfStaff && a.privateSetup === b.privateSetup && a.routines === b.routines && a.triggers === b.triggers && a.credits === b.credits
 
 const brandListeners = new Set<(brand: EngineBrand) => void>()
 

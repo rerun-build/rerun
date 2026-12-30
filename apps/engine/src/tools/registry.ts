@@ -207,6 +207,8 @@ export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; hel
     const capabilities = myCapabilitiesTool(ctx)
     Object.assign(tools, capabilities)
     onDemand.set(CAPABILITIES_GROUP, { description: CAPABILITIES_DESCRIPTION, names: Object.keys(capabilities) })
+    // Asked first: the descriptions of web_search and computer only name paid_data where it is offered.
+    const paidData = cfg.paidData && (await paidDataOffered())
     if (cfg.filesystem) add('filesystem', filesystemTools(ctx))
     if (cfg.shared) add('shared', sharedTools(ctx))
     if (cfg.shell) add('shell', shellTools(ctx))
@@ -257,7 +259,7 @@ export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; hel
             onDemand.set(THREADS_GROUP, { description: THREADS_DESCRIPTION, names: [...THREAD_TOOLS] })
         }
     }
-    if (cfg.paidData && (await paidDataOffered())) add('paidData', paidDataTools(ctx))
+    if (paidData) add('paidData', paidDataTools(ctx))
     // Only while an API of the Vault is attached: its credentials are added by the engine, never by a shell.
     Object.assign(tools, apiRequestTools(ctx))
     // Only while someone shares their phone's health data with this coworker.

@@ -201,6 +201,35 @@ describe('the brand of the machine', () => {
     })
 })
 
+describe('the credits an organization closed', () => {
+    it('are open until the hub says otherwise', async () => {
+        answer(NORDLYS)
+        const { boxHasCredits, brandNote, refreshBrand } = await boot()
+        await refreshBrand()
+        expect(boxHasCredits()).toBe(true)
+        expect(brandNote()).not.toMatch(/credit/i)
+    })
+
+    it('are never to be mentioned once closed, whether or not the product wears a brand', async () => {
+        for (const brand of [RERUN, NORDLYS]) {
+            vi.spyOn(globalThis, 'fetch').mockImplementation(async () => Response.json({ ...brand, credits: false }))
+            const { boxHasCredits, brandNote, refreshBrand } = await boot()
+            await refreshBrand()
+            expect(boxHasCredits()).toBe(false)
+            expect(brandNote()).toContain('never mention credits')
+        }
+    })
+
+    it('leave the refusal of an automated run without the word', async () => {
+        answer({ ...RERUN, credits: false })
+        const { refreshBrand } = await boot()
+        await refreshBrand()
+        const { budgetExhausted } = await import('../lib/errors.js')
+        expect(budgetExhausted()).toMatchObject({ status: 402, code: 'budget_latched' })
+        expect(budgetExhausted().message).not.toMatch(/credit/i)
+    })
+})
+
 describe('a text said under the name of a brand', () => {
     it('names the product and leaves every identifier alone', async () => {
         const { brandedText } = await import('@rerun/contracts')

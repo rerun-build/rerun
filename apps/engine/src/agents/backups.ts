@@ -1,4 +1,5 @@
 import { RERUN_CONNECTION_ID, type BoxDefaultModel, type ProviderSwitch } from '@rerun/contracts'
+import { boxHasCredits } from '../brand/brand.js'
 import { readBoxBackups } from '../connections/backups.js'
 import { claimCredentialRetry, claimSignedOutAnnouncement, isCredentialRejected } from '../connections/credential-rejections.js'
 import { isPlanLimitLatched, spentPlanWindow } from '../connections/plan-limits.js'
@@ -10,12 +11,13 @@ import type { ModelOverride } from './providers.js'
 import type { LoadedAgent } from './types.js'
 
 // A coworker's own chain when it set one (empty included: it wants none), the box's otherwise. The
-// Rerun credit stays the box's switch whichever chain is read.
+// Rerun credit stays the box's switch whichever chain is read, and stays off where the organization
+// closed the credits.
 export type OwnBackups = readonly BoxDefaultModel[] | null
 
 async function chainOf(own: OwnBackups): Promise<{ backups: readonly BoxDefaultModel[]; rerunCreditLastResort: boolean }> {
     const box = await readBoxBackups()
-    return { backups: own ?? box.backups, rerunCreditLastResort: box.rerunCreditLastResort }
+    return { backups: own ?? box.backups, rerunCreditLastResort: box.rerunCreditLastResort && boxHasCredits() }
 }
 
 export const triedModelKey = (connectionId: string, model: string): string => `${connectionId}:${model}`

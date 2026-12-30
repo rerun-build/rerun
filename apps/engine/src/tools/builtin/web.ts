@@ -15,6 +15,7 @@ import { savePage, textExtension } from './page-file.js'
 import { pageExcerpt } from './page-excerpt.js'
 import { sessionWebCache } from './web-cache.js'
 import { productName, productText } from '../../brand/brand.js'
+import { paidDataOfferedSoFar } from '../../paid-data/price.js'
 
 export const FETCH_TIMEOUT_MS = 30_000
 const SEARCH_TIMEOUT_MS = 15_000
@@ -159,7 +160,7 @@ export function webTools(ctx: RunContext, fetchTimeoutMs = FETCH_TIMEOUT_MS): To
                 })),
         }),
         web_search: tool({
-            description: webSearchDescription(ctx.agent.config.tools.paidData),
+            description: webSearchDescription(ctx.agent.config.tools.paidData && paidDataOfferedSoFar()),
             inputSchema: z.object({ query: z.string(), maxResults: z.number().int().positive().max(20).default(5) }),
             execute: async ({ query, maxResults }) =>
                 cache.read(`search ${maxResults} ${query.trim().replace(/\s+/g, ' ').toLowerCase()}`, answersASearch, async () => {

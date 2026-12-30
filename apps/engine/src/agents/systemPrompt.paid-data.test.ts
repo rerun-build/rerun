@@ -23,7 +23,10 @@ describe('paid data section', () => {
     it('is left out when the hub offers no paid data', async () => {
         paidData.offered = false
         try {
-            expect(await buildSystemPrompt(agentWith({ paidData: true }), { source: 'chat' })).not.toContain('<paid_data>')
+            const prompt = await buildSystemPrompt(agentWith({ paidData: true, askUser: true, requestApproval: true }), { source: 'chat' })
+            expect(prompt).not.toContain('<paid_data>')
+            expect(prompt).toContain('request_approval')
+            expect(prompt).not.toContain('request_spend')
         } finally {
             paidData.offered = true
         }

@@ -23,6 +23,8 @@ vi.mock('../../runtime/hub.js', async importOriginal => ({
     },
 }))
 vi.mock('../../connections/opencode-catalog.js', async importOriginal => ({ ...(await importOriginal<object>()), liveOpencodeProviderModels: () => opencodeLive.models }))
+const brand = vi.hoisted(() => ({ credits: true }))
+vi.mock('../../brand/brand.js', async importOriginal => ({ ...(await importOriginal<typeof import('../../brand/brand.js')>()), boxHasCredits: () => brand.credits }))
 vi.mock('../../connections/registry.js', () => ({ listConnections: async () => connections.list }))
 vi.mock('../../connections/default.js', () => ({ readBoxDefault: async () => ({ connectionId: 'claude-1', model: 'claude-sonnet-4-5' }) }))
 vi.mock('../../agents/rerun-upstream.js', () => ({ answeringModel: async (provider: string, model: string) => (provider === 'rerun' ? 'upstream/balanced-model' : model), knownRerunCatalog: () => [] }))
@@ -50,6 +52,7 @@ beforeEach(() => {
     hub.answer = { credit: { remainingMicros: 12_340_000, usedMicros: 7_660_000, totalMicros: 20_000_000, paused: false, resetsAt: '2026-12-01T00:00:00Z' } }
     connections.list = [rerun, claude, openai]
     opencodeLive.models = null
+    brand.credits = true
 })
 
 describe('ai_status', () => {
@@ -116,6 +119,17 @@ describe('ai_status', () => {
         opencodeLive.models = Array.from({ length: 90 }, (_, index) => ({ id: `console/model-${index}` }))
         const [whole] = (await status('claude', 'claude-sonnet-4-5', claude)).connections
         expect(whole?.availableButOff).toHaveLength(90)
+    })
+})
+
+describe('ai_status without credits', () => {
+    it('neither asks the hub for the credit nor speaks of it', async () => {
+        brand.credits = false
+        const out = await status('rerun', 'rerun-balanced', rerun)
+        expect(hub.calls).toEqual([])
+        expect(JSON.stringify(out)).not.toMatch(/credit(?!ential)/i)
+        const { description } = aiStatusTools({ agent: { id: 'scout', resolved: {} }, provider: 'rerun', model: 'rerun-max' } as unknown as RunContext).ai_status as { description: string }
+        expect(description).not.toMatch(/credit/i)
     })
 })
 

@@ -8,6 +8,7 @@ import {
     PAID_DATA_FULL_ANSWER_HEADER,
     PAID_DATA_GROUPS,
     PAID_DATA_OUT_OF_CREDIT,
+    PAID_DATA_READ_TOOL,
     PAID_DATA_TOOL,
     paidDataCallSchema,
     paidDataCapabilityDoc,
@@ -46,7 +47,6 @@ const ESTIMATE_TIMEOUT_MS = 15_000
 // The 402 body the hub answers while a member keeps the credit paused (`RERUN_CREDIT_PAUSED_ERROR`).
 const CREDIT_PAUSED_ERROR = 'rerun_credit_paused'
 const MAX_RESULT_CHARS = 40_000
-const PAID_DATA_READ_TOOL = 'paid_data_read'
 
 // Both descriptions stay short on purpose: the Claude Code bridge truncates a tool description past
 // 2,048 characters and OpenAI's chat API refuses one past 1,024, so the catalog is read through its

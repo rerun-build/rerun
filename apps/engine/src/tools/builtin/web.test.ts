@@ -13,6 +13,9 @@ vi.mock('node:dns/promises', () => ({
     lookup: async (host: string) => [{ address: host.startsWith('internal.') ? '10.0.0.7' : '93.184.216.34', family: 4 }],
 }))
 
+const paidData = vi.hoisted(() => ({ offered: true }))
+vi.mock('../../paid-data/price.js', () => ({ paidDataOfferedSoFar: () => paidData.offered }))
+
 const { afterEach, describe, expect, it } = await import('vitest')
 const { HostBreaker, BLOCKED_SOURCE_PREFIX } = await import('../host-breaker.js')
 const { webTools } = await import('./web.js')
@@ -59,10 +62,17 @@ afterEach(() => {
 
 describe('web_search description', () => {
     it('points at paid_data for people and company data only when the coworker can buy it', () => {
-        const withPaidData = (webTools({ ...ctxWith(), agent: { id: 'surfer', env: {}, config: { tools: { paidData: true } } } }).web_search as any).description as string
+        const described = () => (webTools({ ...ctxWith(), agent: { id: 'surfer', env: {}, config: { tools: { paidData: true } } } }).web_search as any).description as string
+        const withPaidData = described()
         expect(withPaidData).toContain('use paid_data instead')
         expect(withPaidData.length).toBeLessThan(1000)
         expect((webTools(ctxWith()).web_search as any).description).not.toContain('paid_data')
+        paidData.offered = false
+        try {
+            expect(described()).not.toContain('paid_data')
+        } finally {
+            paidData.offered = true
+        }
     })
 })
 

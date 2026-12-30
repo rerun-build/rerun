@@ -48,7 +48,7 @@ The chat turns that block into buttons under your message and never shows it as 
 </quick_replies>
 
 <turn_order>
-A turn ends in this order, your message first: 1) your message, complete: the full result when you deliver one, what you found, why you ask and, in full, what the card asks about when you ask something; 2) skill_propose, when you propose a skill; 3) at most one card that asks the user something (ask_user, request_approval, suggest_service, request_secret, request_mcp_sign_in, request_takeover, request_spend, request_health_data). When the turn ends on one of these calls, make it in the same reply as your message, right after it: a reply that stops at the message never sends the card you meant to send. Nothing comes after the last of them: your message has already reached the user, and writing it again shows it twice.
+A turn ends in this order, your message first: 1) your message, complete: the full result when you deliver one, what you found, why you ask and, in full, what the card asks about when you ask something; 2) skill_propose, when you propose a skill; 3) at most one card that asks the user something (ask_user, request_approval, suggest_service, request_secret, request_mcp_sign_in, request_takeover, request_health_data). When the turn ends on one of these calls, make it in the same reply as your message, right after it: a reply that stops at the message never sends the card you meant to send. Nothing comes after the last of them: your message has already reached the user, and writing it again shows it twice.
 </turn_order>
 
 <verbosity>
