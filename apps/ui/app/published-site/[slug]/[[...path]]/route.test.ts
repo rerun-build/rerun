@@ -4,12 +4,19 @@ import type { PublishedEntry } from '@/lib/published/gate'
 
 const published = vi.hoisted(() => ({ entry: null as unknown }))
 const storage = vi.hoisted(() => ({ asStream: vi.fn(), whole: vi.fn() }))
+const members = vi.hoisted(() => ({ rows: [] as { user_id: string; workspace_id: number }[] }))
+const answerDataRequest = vi.hoisted(() => vi.fn(async () => Response.json({ rows: [] })))
 
 vi.mock('next-intl/server', () => ({ getTranslations: async () => (key: string) => key }))
 vi.mock('@/lib/brand/root-domain', () => ({ organizationRootDomain: () => null }))
 vi.mock('@/lib/published/gate', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/published/gate')>()), loadPublished: async () => published.entry }))
-vi.mock('@/supabase/serviceRole', () => ({
+vi.mock('@/lib/published/data-api', () => ({ answerDataRequest }))
+vi.mock('@/supabase/serviceRole', async () => {
+    const { fakeSupabase, tableResolver } = await import('@/test/supabase-fake')
+    const { client } = fakeSupabase((table, calls) => tableResolver({ workspace_members: members.rows })(table, calls))
+    return {
     createServiceRoleClient: () => ({
+        from: client.from,
         storage: {
             from: () => ({
                 // As the storage client does it: awaited, the whole file; `asStream()`, its bytes as they come.
@@ -17,11 +24,12 @@ vi.mock('@/supabase/serviceRole', () => ({
             }),
         },
     }),
-}))
+    }
+})
 
-import { mintAccessTicket } from '@/lib/published/access-ticket'
+import { mintAccessCookie, mintAccessTicket } from '@/lib/published/access-ticket'
 
-import { GET } from './route'
+import { GET, PATCH, POST } from './route'
 
 const entry = (extra: Partial<PublishedEntry> = {}): PublishedEntry =>
     ({ id: 'p1', slug: 'demo', workspace_id: 7, agent_id: 'a1', source_path: 'reports/q3.pdf', kind: 'file', content_type: 'application/pdf', size: 3, storage_key: 'k/q3.pdf', files: null, title: 'Q3', access: 'public', invited: null, password_hash: null, access_version: 1, thumbnail_key: null, updated_at: '2026-12-07T09:00:00Z', data_tables: null, ...extra }) as PublishedEntry
@@ -70,6 +78,44 @@ describe('a published file', () => {
 
         expect((await open([])).status).toBe(404)
         expect(storage.asStream).not.toHaveBeenCalled()
+    })
+})
+
+describe('a page kept for the members of its workspace', () => {
+    const visit = (path: string[], grant: 'member' | 'password' = 'member', call = GET, method = 'GET') => {
+        const cookie = `__Host-rr_access=${mintAccessCookie({ slug: 'demo', v: 1, grant, sub: 'u1' })}`
+        return call(new Request(`https://demo.rerun.site/${path.join('/')}`, { method, headers: { host: 'demo.rerun.site', cookie } }), { params: Promise.resolve({ slug: 'demo', path }) })
+    }
+    const data = ['__rerun', 'data', 'orders']
+
+    beforeEach(() => {
+        vi.stubEnv('PUBLISHED_ACCESS_SECRET', 'test-secret')
+        answerDataRequest.mockClear()
+        members.rows = [{ user_id: 'u1', workspace_id: 7 }]
+        storage.whole.mockReturnValue({ data: new Blob(['<p>Orders</p>']), error: null })
+        published.entry = entry({ access: 'workspace', kind: 'page', content_type: 'text/html', files: null })
+    })
+
+    it('opens to a member, with its data', async () => {
+        expect((await visit([])).status).toBe(200)
+        expect((await visit(data)).status).toBe(200)
+        expect(answerDataRequest).toHaveBeenCalledTimes(1)
+    })
+
+    it('closes with their membership: the page, its data, what they would write in it', async () => {
+        members.rows = []
+        expect((await visit([])).status).toBe(404)
+        expect((await visit(data)).status).toBe(404)
+        expect((await visit(data, 'member', POST, 'POST')).status).toBe(404)
+        expect((await visit(data, 'member', PATCH, 'PATCH')).status).toBe(404)
+        expect(answerDataRequest).not.toHaveBeenCalled()
+        expect(storage.whole).not.toHaveBeenCalled()
+    })
+
+    it('stays open to who came in with its password, a member or not', async () => {
+        members.rows = []
+        published.entry = entry({ access: 'password', kind: 'page', content_type: 'text/html' })
+        expect((await visit([], 'password')).status).toBe(200)
     })
 })
 

@@ -78,9 +78,14 @@ function readAccessCookies(cookieHeader: string | null, secure: boolean): string
     return values
 }
 
-export function mayOpenWithCookies(entry: Pick<PublishedEntry, 'slug' | 'access' | 'access_version'>, cookieHeader: string | null, secure: boolean): boolean {
+type GatedEntry = Pick<PublishedEntry, 'slug' | 'access' | 'access_version' | 'workspace_id'>
+
+export async function mayOpenWithCookies(entry: GatedEntry, cookieHeader: string | null, secure: boolean): Promise<boolean> {
     if (entry.access === 'public') return true
-    return readAccessCookies(cookieHeader, secure).some(cookie => mayOpen(entry, cookie))
+    for (const cookie of readAccessCookies(cookieHeader, secure)) {
+        if (await mayOpen(entry, cookie)) return true
+    }
+    return false
 }
 
 function grantFor(entry: Pick<PublishedEntry, 'slug' | 'access' | 'access_version'>, cookie: string | null): AccessClaims | null {
@@ -88,12 +93,17 @@ function grantFor(entry: Pick<PublishedEntry, 'slug' | 'access' | 'access_versio
     return claims && claims.v === entry.access_version ? claims : null
 }
 
+async function isMember(workspaceId: number, userId: string): Promise<boolean> {
+    const { data } = await selectMaybeSingle(createServiceRoleClient(), 'workspace_members', ['user_id'] as const, { user_id: userId, workspace_id: workspaceId })
+    return data !== null
+}
+
 // Members pass whatever the mode: a link is always open to the workspace that published it.
-function mayOpen(entry: Pick<PublishedEntry, 'slug' | 'access' | 'access_version'>, cookie: string | null): boolean {
-    if (entry.access === 'public') return true
+async function mayOpen(entry: GatedEntry, cookie: string): Promise<boolean> {
     const grant = grantFor(entry, cookie)
     if (!grant) return false
-    if (grant.grant === 'member' || grant.grant === 'shot') return true
+    if (grant.grant === 'member') return isMember(entry.workspace_id, grant.sub)
+    if (grant.grant === 'shot') return true
     if (entry.access === 'password') return grant.grant === 'password'
     if (entry.access === 'invited') return grant.grant === 'invite'
     return false

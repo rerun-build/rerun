@@ -35,7 +35,7 @@ const openableEntry = cache(async (slug: string): Promise<PublishedEntry | null>
     const entry = await loadPublished(slug)
     if (!entry || !opensInViewer(entry)) return null
     const secure = requestHeaders.get('x-forwarded-proto')?.split(',')[0].trim() === 'https'
-    return mayOpenWithCookies(entry, requestHeaders.get('cookie'), secure) ? entry : null
+    return (await mayOpenWithCookies(entry, requestHeaders.get('cookie'), secure)) ? entry : null
 })
 
 async function readText(entry: PublishedEntry): Promise<{ text: string; truncated: boolean } | null> {

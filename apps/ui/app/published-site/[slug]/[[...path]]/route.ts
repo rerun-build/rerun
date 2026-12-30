@@ -330,13 +330,13 @@ function isDataPath(path: string[]): boolean {
     return path[0] === '__rerun' && path[1] === 'data'
 }
 
-function mayOpenRequest(entry: PublishedEntry, request: Request): boolean {
-    return mayOpenWithCookies(entry, request.headers.get('cookie'), isSecureRequest(request))
+async function mayOpenRequest(entry: PublishedEntry, request: Request): Promise<boolean> {
+    return await mayOpenWithCookies(entry, request.headers.get('cookie'), isSecureRequest(request))
 }
 
 // Only a page or a site runs the script that reads its tables: any other file has no data to serve.
 async function answerData(entry: PublishedEntry, request: Request, path: string[]): Promise<Response> {
-    if (!rendersAsPage(entry.kind, entry.content_type) || !mayOpenRequest(entry, request)) return notFound()
+    if (!rendersAsPage(entry.kind, entry.content_type) || !(await mayOpenRequest(entry, request))) return notFound()
     return answerDataRequest(entry, request, path.slice(2), originOf(request))
 }
 
@@ -352,7 +352,7 @@ export async function GET(request: Request, context: Params): Promise<Response> 
     if (action === 'auth') return redeemTicket(entry, request)
 
     if (isDataPath(path)) return answerData(entry, request, path)
-    if (!mayOpenRequest(entry, request)) return notFound()
+    if (!(await mayOpenRequest(entry, request))) return notFound()
     if (action === 'raw') return serveRaw(entry, request)
     if (action !== null) return notFound()
     return serveContent(entry, request, path)

@@ -108,7 +108,7 @@ async function publishedHost(request: NextRequest, site: { slug: string; organiz
         if (framing) response.headers.set('Content-Security-Policy', framing)
         return response
     }
-    if (!mayOpenWithCookies(entry, request.headers.get('cookie'), isSecureRequest(request))) {
+    if (!(await mayOpenWithCookies(entry, request.headers.get('cookie'), isSecureRequest(request)))) {
         const next = new URL(request.nextUrl)
         next.searchParams.delete(GATE_ERROR_PARAM)
         next.searchParams.delete(GATE_EMAIL_PARAM)
