@@ -7,7 +7,7 @@ vi.mock('@rerun/cloud/billing', async importOriginal => ({ ...(await importOrigi
 vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 
 const { createServiceRoleClient } = await import('@/supabase/serviceRole')
-const { authenticateApiKey, bindImportKey, generateApiKey, hashApiKey } = await import('./api-keys')
+const { apiKeyStillActive, authenticateApiKey, bindImportKey, generateApiKey, hashApiKey } = await import('./api-keys')
 const { forgetStamps } = await import('@/lib/server/stamp-memory')
 
 const LIVE = { keyId: 'k1', name: 'Zapier', workspaceId: 5, createdByUserId: 'u1', scope: 'account', boundAgentId: null, toolAccess: null }
@@ -121,6 +121,20 @@ describe('authenticateApiKey', () => {
         await expect(authenticateApiKey(generateApiKey())).resolves.toEqual(LIVE)
     })
 
+    it('refuses a key whose author deleted their account, even one made after the deletion', async () => {
+        keyRow = { ...(keyRow as object), author: { deleted_at: '2026-12-30T00:00:00Z' } }
+        await expect(authenticateApiKey(generateApiKey())).resolves.toBeNull()
+        expect(db.writes('api_keys')).toEqual([])
+    })
+
+    it('answers a key whose author is there, and one made for the workspace itself', async () => {
+        keyRow = { ...(keyRow as object), author: { deleted_at: null } }
+        await expect(authenticateApiKey(generateApiKey())).resolves.toEqual(LIVE)
+
+        keyRow = { ...(keyRow as object), created_by_user_id: null, author: null }
+        await expect(authenticateApiKey(generateApiKey())).resolves.toEqual({ ...LIVE, createdByUserId: null })
+    })
+
     it('answers the scope of an import key and the coworker it is bound to', async () => {
         keyRow = { ...(keyRow as object), scope: 'agent_import', bound_agent_id: 'agent-1' }
         await expect(authenticateApiKey(generateApiKey())).resolves.toEqual({ ...LIVE, scope: 'agent_import', boundAgentId: 'agent-1' })
@@ -147,6 +161,21 @@ describe('authenticateApiKey', () => {
 
         keyRow = { ...(keyRow as object), scope: 'custom', tool_access: { databases: 'admin' } }
         await expect(authenticateApiKey(generateApiKey())).resolves.toBeNull()
+    })
+})
+
+describe('apiKeyStillActive', () => {
+    it('closes what a key opened once its author deleted their account', async () => {
+        keyRow = { ...(keyRow as object), author: { deleted_at: null } }
+        await expect(apiKeyStillActive('k1', 5)).resolves.toBe(true)
+
+        keyRow = { ...(keyRow as object), author: { deleted_at: '2026-12-30T00:00:00Z' } }
+        await expect(apiKeyStillActive('k1', 5)).resolves.toBe(false)
+    })
+
+    it('keeps what a key made for the workspace itself opened', async () => {
+        keyRow = { ...(keyRow as object), created_by_user_id: null, author: null }
+        await expect(apiKeyStillActive('k1', 5)).resolves.toBe(true)
     })
 })
 

@@ -213,6 +213,26 @@ describe('anonymizeAccount', () => {
         expect(last[0]).toEqual({ table: 'rpc:anonymize_auth_user', method: 'rpc', args: ['anonymize_auth_user', { p_user_id: USER, p_email: `${USER}@deleted.rerun.build` }] })
     })
 
+    it('revokes the API keys the person created, in every workspace, and no one else’s', async () => {
+        const db = world(
+            [SHARED, OWN],
+            [
+                { workspace_id: SHARED.id, user_id: USER },
+                { workspace_id: SHARED.id, user_id: TEAMMATE },
+                { workspace_id: OWN.id, user_id: USER },
+            ]
+        )
+
+        await expect(anonymizeAccount(db.client, USER)).resolves.toEqual({ ok: true })
+
+        const writes = db.writes('api_keys')
+        expect(writes).toEqual([expect.objectContaining({ method: 'update', payload: { revoked_at: expect.any(String) } })])
+        expect(writes[0].filters.map(call => [call.method, ...call.args])).toEqual([
+            ['eq', 'created_by_user_id', USER],
+            ['is', 'revoked_at', null],
+        ])
+    })
+
     it('stops before the auth row when billing could not be stopped', async () => {
         mocks.stopWorkspaceCharges.mockRejectedValue(new Error('Stripe is down'))
         const db = world([OWN], [{ workspace_id: OWN.id, user_id: USER }])

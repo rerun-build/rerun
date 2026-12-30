@@ -65,7 +65,7 @@ A key never expires, so rotate deliberately: create the replacement, update what
 
 ## Scope
 
-A key belongs to one workspace and acts with the access of the member who created it: the Boxes that member reaches, at the level they reach them. Since only an admin creates a key, it normally reaches every Box. If its creator later loses the admin role, the key loses the Boxes they no longer reach. If its creator leaves the workspace, the key stops working: every tool call answers the JSON-RPC error `-32001`, "The member who created this key has left the workspace". A key made before Rerun recorded who created keys acts as the whole workspace.
+A key belongs to one workspace and acts with the access of the member who created it: the Boxes that member reaches, at the level they reach them. Since only an admin creates a key, it normally reaches every Box. If its creator later loses the admin role, the key loses the Boxes they no longer reach. If its creator leaves the workspace, the key stops working: every tool call answers the JSON-RPC error `-32001`, "The member who created this key has left the workspace". If its creator's account is deleted, the key is revoked and every request answers `401`. A key made before Rerun recorded who created keys acts as the whole workspace.
 
 Within that reach, a **Full access** key can:
 

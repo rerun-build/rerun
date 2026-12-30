@@ -5,7 +5,7 @@ import { isWorkspaceApiEntitled } from '@rerun/cloud/billing'
 import { shouldStamp } from '@/lib/server/stamp-memory'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { AppError } from '@/lib/i18n/action-error'
-import { selectCount, selectMaybeSingle } from '@/supabase/supabase-helpers'
+import { selectCount, selectMaybeSingle, selectMaybeSingleWithJoins } from '@/supabase/supabase-helpers'
 import { createHash, randomBytes, randomUUID } from 'node:crypto'
 import { parseToolAccess, scopeOfAccess, type ApiKeyAccess, type ToolAccess } from './key-access'
 
@@ -15,6 +15,10 @@ const DISPLAY_PREFIX_LENGTH = 12
 const LAST_USED_STAMP_INTERVAL_MS = 5 * 60_000
 
 const API_KEY_AUTH_COLUMNS = ['id', 'name', 'workspace_id', 'revoked_at', 'created_by_user_id', 'expires_at', 'scope', 'bound_agent_id', 'tool_access'] as const
+
+// A person who deletes their account keeps their row, and their access token opens the hub until it
+// expires: a key they made meanwhile is refused here, whenever it was written.
+const AUTHOR_OF_KEY = { author: { table: 'users', foreignKey: 'users!api_keys_created_by_user_id_fkey', columns: ['deleted_at'] } } as const
 
 type ApiKeyScope = 'account' | 'agent_import' | 'read_only' | 'custom'
 
@@ -55,8 +59,8 @@ export async function authenticateApiKey(token: string): Promise<AuthenticatedAp
     if (!token.startsWith(KEY_PREFIX)) return null
 
     const supabase = createServiceRoleClient()
-    const { data } = await selectMaybeSingle(supabase, 'api_keys', API_KEY_AUTH_COLUMNS, { key_hash: hashApiKey(token) })
-    if (!data || data.revoked_at) return null
+    const { data } = await selectMaybeSingleWithJoins(supabase, 'api_keys', API_KEY_AUTH_COLUMNS, AUTHOR_OF_KEY, { key_hash: hashApiKey(token) })
+    if (!data || data.revoked_at || data.author?.deleted_at) return null
     if (data.expires_at && Date.parse(data.expires_at) <= Date.now()) return null
 
     // A scope this code does not know, or a custom key whose groups do not read, never falls back
@@ -93,11 +97,11 @@ export async function authenticateApiKey(token: string): Promise<AuthenticatedAp
     }
 }
 
-// A key that still opens what it opened: not revoked nor expired, in the same workspace. Read again
-// by what a key started and keeps going without it, a voice call.
+// A key that still opens what it opened: not revoked nor expired, its author's account not deleted, in
+// the same workspace. Read again by what a key started and keeps going without it, a voice call.
 export async function apiKeyStillActive(keyId: string, workspaceId: number): Promise<boolean> {
-    const { data } = await selectMaybeSingle(createServiceRoleClient(), 'api_keys', ['workspace_id', 'revoked_at', 'expires_at'] as const, { id: keyId })
-    if (!data || data.revoked_at || data.workspace_id !== workspaceId) return false
+    const { data } = await selectMaybeSingleWithJoins(createServiceRoleClient(), 'api_keys', ['workspace_id', 'revoked_at', 'expires_at'] as const, AUTHOR_OF_KEY, { id: keyId })
+    if (!data || data.revoked_at || data.author?.deleted_at || data.workspace_id !== workspaceId) return false
     return !data.expires_at || Date.parse(data.expires_at) > Date.now()
 }
 

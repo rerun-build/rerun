@@ -19,6 +19,7 @@ type Client = SupabaseClient<Database>
 type AgentUpdate = Database['public']['Tables']['agents']['Update']
 type WorkspaceUpdate = Database['public']['Tables']['workspaces']['Update']
 type UserUpdate = Database['public']['Tables']['users']['Update']
+type ApiKeyUpdate = Database['public']['Tables']['api_keys']['Update']
 type NewsletterRecipientUpdate = Database['public']['Tables']['newsletter_recipients']['Update']
 
 export const ACCOUNT_DELETED_REASON = 'account_deleted'
@@ -115,6 +116,7 @@ async function erasePersonalData(admin: Client, userId: string) {
         admin.from('ad_click_contexts').delete().eq('user_id', userId),
         admin.from('open_chats').delete().eq('user_id', userId),
         admin.from('open_chat_states').delete().eq('user_id', userId),
+        admin.from('api_keys').update<ApiKeyUpdate>({ revoked_at: new Date().toISOString() }).eq('created_by_user_id', userId).is('revoked_at', null),
         admin
             .from('newsletter_recipients')
             .update<NewsletterRecipientUpdate>({ email: deletedAccountEmailFor(userId) })
