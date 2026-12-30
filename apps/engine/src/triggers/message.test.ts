@@ -21,6 +21,7 @@ const trigger: Trigger = {
     trusted: false,
     deliveryHeader: null,
     conversationKey: null,
+    managedBy: null,
     body: 'Review the incoming commit.',
     createdAt: '2026-08-10T09:00:00.000Z',
 }

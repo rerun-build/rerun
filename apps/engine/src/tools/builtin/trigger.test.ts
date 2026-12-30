@@ -40,6 +40,39 @@ describe('trigger_get', () => {
     })
 })
 
+describe('a trigger an add-on manages', () => {
+    const wake = 'linkedin-events'
+    beforeEach(() => writeTrigger(id, { name: 'LinkedIn events', body: 'Read the message.', methods: ['POST'], enabled: true, managedBy: 'linkedin' }))
+
+    it('is never paused, deleted, re-keyed or written over by the coworker, which says where its setting is', async () => {
+        const before = await readTrigger(id, wake)
+        for (const [name, args] of [
+            ['trigger_update', { slug: wake, enabled: false }],
+            ['trigger_delete', { slug: wake }],
+            ['trigger_rotate_token', { slug: wake }],
+            ['trigger_create', { name: 'LinkedIn events', description: '', body: 'Mine now.' }],
+        ] as const) {
+            expect(await run(name, args)).toContain('Settings › Add-ons › LinkedIn Pro')
+        }
+        expect(await readTrigger(id, wake)).toEqual(before)
+    })
+
+    it('keeps its instruction open to the coworker', async () => {
+        await run('trigger_edit', { slug: wake, oldString: 'Read the message.', newString: 'Read the message, then answer.' })
+        await expect(readTrigger(id, wake)).resolves.toMatchObject({ body: 'Read the message, then answer.', managedBy: 'linkedin', enabled: true })
+    })
+
+    it('takes a new instruction sent with the switch and the methods it already has', async () => {
+        expect(await run('trigger_update', { slug: wake, body: 'Answer recruiters.', enabled: true, methods: ['POST'] })).toContain('Updated trigger')
+        await expect(readTrigger(id, wake)).resolves.toMatchObject({ body: 'Answer recruiters.', managedBy: 'linkedin', enabled: true })
+    })
+
+    it('gives no public URL for it', async () => {
+        expect(await run('trigger_get', { slug: wake })).toContain('it has no URL to give')
+        expect(await run('trigger_list', {})).toContain('LinkedIn events (linkedin-events): wakes you for LinkedIn Pro')
+    })
+})
+
 describe('trigger_edit', () => {
     it('replaces one excerpt and preserves the rest', async () => {
         const res = await run('trigger_edit', { slug, oldString: '2. Create the CRM record.', newString: '2. Create the CRM record and notify sales.' })

@@ -57,6 +57,8 @@ The caller HTTP payload is appended to `body` automatically inside a `<trigger_p
 
 The response carries the full `url`, which is a secret: anyone holding it can fire the coworker.
 
+Some triggers belong to an app the coworker uses (**LinkedIn events**, **WhatsApp messages**) or to its email address (**Email to your address**). Setting `enabled` on one of them changes the setting behind it: `false` turns the events of the account, or the address, off, and `true` turns them back on as they were. Their `methods` stay as Rerun set them.
+
 <Warning>
   A trigger cannot be renamed, because the public URL is built from the slug. Delete and recreate, knowing the URL changes and every caller has to be updated.
 </Warning>
@@ -107,7 +109,7 @@ The previous URL stops working immediately, so every service already configured 
 
 ## delete_trigger
 
-Deletes a trigger. Its URL stops working at once and any service calling it starts failing.
+Deletes a trigger. Its URL stops working at once and any service calling it starts failing. Deleting the trigger of an app or of the coworker's email address turns the setting behind it off.
 
 <ParamField body="agentId" type="string" required />
 <ParamField body="slug" type="string" required />

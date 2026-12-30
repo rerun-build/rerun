@@ -1,6 +1,6 @@
 import { tool, type ToolSet } from 'ai'
 import { z } from 'zod'
-import { providerSchema, triggerMethodSchema } from '@rerun/contracts'
+import { ADDON_NAMES, addonSlugSchema, engineSlug, providerSchema, triggerMethodSchema } from '@rerun/contracts'
 import { deleteTrigger, listTriggers, readTrigger, rotateTriggerToken, triggerExists, writeTrigger } from '../../triggers/loader.js'
 import { triggerPublicUrl, urlLine } from '../../triggers/url.js'
 import type { RunContext } from '../../runtime/context.js'
@@ -10,6 +10,19 @@ import { PROVIDER_WITHOUT_MODEL, pinnedModel } from './automation-model.js'
 // reaches a coworker's triggers is named only to a run whose brief holds it.
 const foremanTriggerNote = (coworkerTriggers: boolean) =>
     ` A run it starts has nobody in front of it and none of your account tools: when the work is a coworker's job, give that coworker the trigger instead${coworkerTriggers ? ' (coworker_triggers)' : ''}.`
+
+function addonName(managedBy: string): string {
+    const addon = addonSlugSchema.safeParse(managedBy)
+    return addon.success ? ADDON_NAMES[addon.data] : managedBy
+}
+
+// The trigger of an add-on follows a setting of the app: changed here, the two would disagree and the
+// coworker would stop waking up with the setting still on.
+function managedElsewhere(trigger: { slug: string; managedBy: string | null }): string | null {
+    if (!trigger.managedBy) return null
+    const addon = addonName(trigger.managedBy)
+    return `Trigger ${trigger.slug} belongs to ${addon}: what wakes you there is a setting of the Rerun app, so nothing was changed. The user switches it on or off in Settings › Add-ons › ${addon}, or on your Triggers tab. You can still change its instruction with trigger_edit.`
+}
 
 export function triggerTools(ctx: RunContext): ToolSet {
     const id = ctx.agent.id
@@ -24,7 +37,7 @@ export function triggerTools(ctx: RunContext): ToolSet {
                 return triggers
                     .map(t => {
                         const state = t.enabled ? `${t.fireCount} call(s)${t.lastFiredAt ? `, last ${t.lastFiredAt}` : ''}` : 'disabled'
-                        return `- ${t.name} (${t.slug}): ${t.methods.join('/')}, ${state}`
+                        return `- ${t.name} (${t.slug}): ${t.managedBy ? `wakes you for ${addonName(t.managedBy)}` : t.methods.join('/')}, ${state}`
                     })
                     .join('\n')
             },
@@ -43,6 +56,9 @@ export function triggerTools(ctx: RunContext): ToolSet {
             execute: async ({ name, description, body, methods, provider, model }) => {
                 const pin = await pinnedModel(ctx, provider, model)
                 if ('refusal' in pin) return pin.refusal
+                const slug = engineSlug(name)
+                const refusal = triggerExists(id, slug) ? managedElsewhere(await readTrigger(id, slug)) : null
+                if (refusal) return refusal
                 const trigger = await writeTrigger(id, { name, description, body, methods, ...pin }, ctx.author)
                 const url = await triggerPublicUrl(id, trigger)
                 return `Created trigger ${trigger.slug} (${trigger.methods.join('/')}). ${urlLine(url)}`
@@ -55,14 +71,14 @@ export function triggerTools(ctx: RunContext): ToolSet {
             execute: async ({ slug }) => {
                 if (!triggerExists(id, slug)) return `Trigger not found: ${slug}`
                 const trigger = await readTrigger(id, slug)
-                const url = await triggerPublicUrl(id, trigger)
+                const address = trigger.managedBy ? `Called by Rerun itself for ${addonName(trigger.managedBy)}: it has no URL to give. Switched on and off in Settings › Add-ons.` : urlLine(await triggerPublicUrl(id, trigger))
                 const lines = [
                     `${trigger.name} (${trigger.slug})`,
                     trigger.description ? `Description: ${trigger.description}` : '',
                     `Methods: ${trigger.methods.join('/')}`,
                     `Enabled: ${trigger.enabled}`,
                     `Calls: ${trigger.fireCount}${trigger.lastFiredAt ? ` (last ${trigger.lastFiredAt})` : ''}`,
-                    urlLine(url),
+                    address,
                     '',
                     trigger.body,
                 ]
@@ -117,6 +133,10 @@ export function triggerTools(ctx: RunContext): ToolSet {
                 const pin = model ? await pinnedModel(ctx, provider, model) : {}
                 if ('refusal' in pin) return pin.refusal
                 const current = await readTrigger(id, slug)
+                const switched = enabled !== undefined && enabled !== current.enabled
+                const calledOtherwise = methods !== undefined && (methods.length !== current.methods.length || methods.some(method => !current.methods.includes(method)))
+                const refusal = switched || calledOtherwise ? managedElsewhere(current) : null
+                if (refusal) return refusal
                 await writeTrigger(id, {
                     name: current.name,
                     description: description ?? current.description,
@@ -134,6 +154,8 @@ export function triggerTools(ctx: RunContext): ToolSet {
             inputSchema: z.object({ slug: z.string() }),
             execute: async ({ slug }) => {
                 if (!triggerExists(id, slug)) return `Trigger not found: ${slug}`
+                const refusal = managedElsewhere(await readTrigger(id, slug))
+                if (refusal) return refusal
                 const trigger = await rotateTriggerToken(id, slug)
                 const url = await triggerPublicUrl(id, trigger)
                 return `Rotated the secret of ${slug}. ${urlLine(url)}`
@@ -144,6 +166,8 @@ export function triggerTools(ctx: RunContext): ToolSet {
             inputSchema: z.object({ slug: z.string() }),
             execute: async ({ slug }) => {
                 if (!triggerExists(id, slug)) return `Trigger not found: ${slug}`
+                const refusal = managedElsewhere(await readTrigger(id, slug))
+                if (refusal) return refusal
                 await deleteTrigger(id, slug)
                 return `Deleted trigger ${slug}`
             },

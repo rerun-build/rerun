@@ -34,6 +34,8 @@ export type Trigger = {
     deliveryHeader: string | null
     // Read from each call's payload: calls that render the same key share one conversation.
     conversationKey: string | null
+    // The add-on whose setting it follows; null for a trigger someone made.
+    managedBy: string | null
     body: string
     createdAt: string
 }
@@ -53,6 +55,7 @@ export type TriggerInput = {
     trusted?: boolean
     deliveryHeader?: string | null
     conversationKey?: string | null
+    managedBy?: string | null
 }
 
 const PROVIDERS: Provider[] = providerSchema.options
@@ -113,6 +116,7 @@ function toTrigger(slug: string, raw: string): Trigger {
         trusted: data.trusted === true && data.verification !== undefined && data.verification !== null,
         deliveryHeader: str(data.deliveryHeader),
         conversationKey: str(data.conversationKey),
+        managedBy: str(data.managedBy),
         body: body.trim(),
         createdAt: typeof data.createdAt === 'string' ? data.createdAt : '',
     }
@@ -137,6 +141,7 @@ function serialize(trigger: Trigger): string {
         ...(trigger.trusted ? { trusted: true } : {}),
         ...(trigger.deliveryHeader ? { deliveryHeader: trigger.deliveryHeader } : {}),
         ...(trigger.conversationKey ? { conversationKey: trigger.conversationKey } : {}),
+        ...(trigger.managedBy ? { managedBy: trigger.managedBy } : {}),
         createdAt: trigger.createdAt,
     })
 }
@@ -145,8 +150,9 @@ function serialize(trigger: Trigger): string {
 // ones that belong to this box. The token is emptied rather than kept, and the webhook arrives off
 // so a copy only starts listening once its installation is over. Serializing lives here because
 // the file format is the loader's, and an archive writing its own front matter would drift.
+// The copy holds no account of the add-on yet, so nothing manages its trigger there.
 export function redactTriggerForArchive(trigger: Trigger): string {
-    return serialize({ ...trigger, token: '', enabled: false, lastFiredAt: null, fireCount: 0 })
+    return serialize({ ...trigger, token: '', enabled: false, lastFiredAt: null, fireCount: 0, managedBy: null })
 }
 
 export function triggerExists(agentId: string, slug: string): boolean {
@@ -215,6 +221,7 @@ export async function writeTrigger(agentId: string, input: TriggerInput, author?
             trusted: (input.trusted ?? existing?.trusted ?? false) && (checks.verification !== null || checks.unreadableVerification !== undefined),
             deliveryHeader: input.deliveryHeader !== undefined ? input.deliveryHeader : (existing?.deliveryHeader ?? null),
             conversationKey: input.conversationKey !== undefined ? input.conversationKey : (existing?.conversationKey ?? null),
+            managedBy: input.managedBy !== undefined ? input.managedBy : (existing?.managedBy ?? null),
             body: input.body,
             createdAt: existing?.createdAt || nowIso(),
         }

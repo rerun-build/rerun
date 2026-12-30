@@ -56,6 +56,7 @@ triggerRoutes.patch('/:slug', async c => {
         trusted: body.trusted,
         deliveryHeader: body.deliveryHeader,
         conversationKey: body.conversationKey,
+        managedBy: body.managedBy,
     })
     return c.json(trigger)
 })
