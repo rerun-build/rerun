@@ -1,9 +1,9 @@
 import { mkdir, mkdtemp, readdir, readFile, rename, rm, writeFile } from 'node:fs/promises'
-import { createWriteStream, existsSync } from 'node:fs'
+import { createWriteStream, existsSync, type Stats } from 'node:fs'
 import { resolve } from 'node:path'
 import { Readable } from 'node:stream'
 import { pipeline } from 'node:stream/promises'
-import { extract } from 'tar'
+import { extract, type ReadEntry } from 'tar'
 import { agentImportResultSchema, type AgentArchiveMcpAuth, type AgentImportResult, type McpServer } from '@rerun/contracts'
 import { agentDir, agentsDir, dataDir, skillsDir, soulPath, workspaceDir } from '../config/paths.js'
 import { newId, nowIso } from '../lib/ids.js'
@@ -67,6 +67,17 @@ function normalizeEntryPath(path: string): string {
     return path.replace(/^\.?\//, '').replace(/(?<!\/)\/+$/, '')
 }
 
+// The bytes tar actually reads and writes for an entry, not the size it advertises. node-tar takes
+// `header.size` from the local PAX header, else from the global one, else from the ustar block, and
+// sizes the body from it (`blockRemain`, and `write()` throws past it): that is the count that reaches
+// the disk. `entry.size` is not: the global PAX header is applied over it last, so it can say 1 while
+// gigabytes are written. Enforce the ceiling on the larger of the two, so neither a low nor a high
+// claim slips through. `Stats` (the create-side shape) carries no header, so its own size is all there is.
+function bodyBytesOf(entry: ReadEntry | Stats): number {
+    const declared = entry.size ?? 0
+    return 'header' in entry && typeof entry.header?.size === 'number' ? Math.max(declared, entry.header.size) : declared
+}
+
 type ExtractOutcome = { skipped: string[] }
 
 async function extractArchive(tarball: string, staging: string): Promise<ExtractOutcome> {
@@ -101,13 +112,19 @@ async function extractArchive(tarball: string, staging: string): Promise<Extract
                 const type = 'type' in entry ? entry.type : 'File'
                 const isDirectory = type === 'Directory'
 
-                const keep = (isDirectory || type === 'File') && !rel.split('/').includes('..') && isAllowed(rel, isDirectory) && entry.size <= ARCHIVE_LIMITS.maxFileBytes
-                if (!keep) {
+                // A wrong kind, an escape or an unlisted root is dropped quietly, exactly as the
+                // capture's own allowlist dropped it on the way out. A body over the ceiling is not
+                // quiet: our own exporter never writes one, so it is a malformed archive and gets a
+                // 400, counted on the real byte count rather than any size a header claims.
+                const allowed = (isDirectory || type === 'File') && !rel.split('/').includes('..') && isAllowed(rel, isDirectory)
+                if (!allowed) {
                     if (skipped.length < MAX_SKIPPED_REPORTED) skipped.push(rel)
                     return false
                 }
 
-                extractedBytes += entry.size
+                const bytes = bodyBytesOf(entry)
+                if (bytes > ARCHIVE_LIMITS.maxFileBytes) return refuse(`A file in this archive is larger than ${ARCHIVE_LIMITS.maxFileBytes / 1024 / 1024} MB.`)
+                extractedBytes += bytes
                 if (extractedBytes > ARCHIVE_LIMITS.maxTotalBytes) return refuse(`This archive unpacks to more than ${ARCHIVE_LIMITS.maxTotalBytes / 1024 / 1024} MB.`)
                 return true
             },

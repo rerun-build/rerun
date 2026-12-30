@@ -1278,7 +1278,7 @@ Response `201`:
 `envKeys` are the variables the copy must be given again, `mcpAuth` the servers to re-authorize,
 `triggers` the webhooks it now owns behind new URLs, `skippedPaths` the entries refused on the way
 in (a path outside the agent folder), `droppedMcpServers` the servers `dropCommandServers` left out. `400` for a body that is not an agent archive, has no
-readable `config.json`, or holds more than 100,000 entries.
+readable `config.json`, holds more than 100,000 entries, a file over 25 MB, or unpacks to more than 150 MB.
 
 ---
 

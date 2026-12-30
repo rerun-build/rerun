@@ -454,6 +454,35 @@ describe('importAgent', () => {
         await expect(importAgent({ body: bodyOf(tarball), name: 'fat' })).rejects.toThrow(/unpacks to more than/)
     }, 30_000)
 
+    // A PAX global header re-applies its `size` onto the entry after the local one, so `entry.size`
+    // can read 1 while the body tar actually streams is gigabytes (RER-1996). The ceiling is counted
+    // on the bytes really written, not on anything a header claims, so the oversized file is refused.
+    it('refuses a file whose body is larger than its declared PAX size', async () => {
+        const huge = 40 * 1024 * 1024
+        const fat = Buffer.from(randomBytes(huge).map(byte => byte & 0x03))
+        const fileHeader = Buffer.alloc(512)
+        new Header({ path: 'workspace/huge.bin', mode: 0o644, size: huge, type: 'File', mtime: new Date(0) }).encode(fileHeader)
+        const pad = (512 - (fat.length % 512)) % 512
+        const tar = Buffer.concat([
+            new Pax({ size: 1 }, true).encode(),
+            new Pax({ path: 'workspace/huge.bin', size: huge }).encode(),
+            fileHeader,
+            fat,
+            Buffer.alloc(pad),
+            Buffer.alloc(1024),
+        ])
+        const scratch = mkdtempSync(resolve(tmpdir(), 'rerun-impax-'))
+        const tarball = resolve(scratch, 'pax.tar.gz')
+        await writeFile(resolve(scratch, 'config.json'), JSON.stringify(config))
+        const prefix = Buffer.alloc(512)
+        new Header({ path: 'config.json', mode: 0o644, size: Buffer.byteLength(JSON.stringify(config)), type: 'File', mtime: new Date(0) }).encode(prefix)
+        const configBody = Buffer.from(JSON.stringify(config))
+        const configPad = Buffer.alloc((512 - (configBody.length % 512)) % 512)
+        await writeFile(tarball, gzipSync(Buffer.concat([prefix, configBody, configPad, tar])))
+
+        await expect(importAgent({ body: bodyOf(tarball), name: 'pax_bypass' })).rejects.toThrow(/larger than|unpacks to more than/)
+    }, 30_000)
+
     // Every root is matched the same way, so a prefix test alone would let `data/agent.db/x`
     // through and leave the copy with a directory where its database has to be a file.
     it('refuses a directory planted where a file root belongs', async () => {
