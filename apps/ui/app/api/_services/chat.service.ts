@@ -16,6 +16,7 @@ import { isPlanLimited } from './capacity.service'
 import { SWITCHED_OFF_BY_HAND } from '@/lib/board/types'
 import { participantIdOf, recordSessionParticipant, recordSessionRead, type MessageSender } from './notification-audience.service'
 import { recordSentMessage } from './session-preview.service'
+import { answersQuestion, setAsideSameQuestion } from './superseded-request.service'
 import { findWorkspaceEngine, NoEngineError, type WorkspaceEngine } from './workspace-engine.service'
 import { workspaceHasChiefOfStaff } from '@/lib/foreman/availability.server'
 import { MEMBER_MENTIONED_EVENT } from '@/lib/notifications/mention'
@@ -265,7 +266,9 @@ export async function claimWaitingSession(sessionId: string, waitingAs: SessionS
 export async function recordMessageSent(sessionId: string, sender: MessageSender, preview: string | null) {
     bestEffort(Promise.all([recordSessionParticipant(sessionId, participantIdOf(sender)), recordSessionRead(sessionId, sender.userId)]), 'participant or read not recorded', { sessionId })
     await updateSessionStatus(sessionId, 'working')
-    if (preview !== null) void recordSentMessage(sessionId, preview, sender.userId)
+    if (preview === null) return
+    void recordSentMessage(sessionId, preview, sender.userId)
+    if (answersQuestion(preview)) bestEffort(setAsideSameQuestion(sessionId), 'same question not set aside', { sessionId })
 }
 
 // A heads-up read, or the error a run stopped on once seen in its conversation (RER-1328): only those are

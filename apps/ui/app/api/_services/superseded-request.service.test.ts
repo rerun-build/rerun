@@ -1,3 +1,4 @@
+import { HITL_CANCELLED, serializeAnswers } from '@rerun/contracts'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { fakeSupabase, keeps, writeMethodOf } from '@/test/supabase-fake'
@@ -55,6 +56,7 @@ function world(sessions: Row[], extra: Record<string, Row[]> = {}) {
         let rows = (tables[table] ?? []).filter(row => calls.every(call => keeps(row, call)))
         if (method === 'update') for (const row of rows) Object.assign(row, write?.args[0] as Row)
         else if (method) return { data: null }
+        if (calls.some(call => call.method === 'order' && call.args[0] === 'notified_at')) rows = [...rows].sort((a, b) => String(b.notified_at).localeCompare(String(a.notified_at)))
         if (calls.some(call => call.method === 'single' || call.method === 'maybeSingle')) return { data: rows[0] ?? null }
         const range = calls.find(call => call.method === 'range')
         if (range) rows = rows.slice(range.args[0] as number, (range.args[1] as number) + 1)
@@ -190,5 +192,60 @@ describe('a routine of the Chief of Staff that asks again', () => {
         world(runs)
         await asks(runs[1])
         expect(statuses(runs)).toEqual(['idle', 'awaiting_question'])
+    })
+})
+
+describe('the same question asked in several conversations', () => {
+    const chat = (hour: number, over: Row = {}) => run(hour, { source: 'dashboard', automation_name: null, status: 'awaiting_question', ...over })
+    const asked = (session: Row, questions: string[], notified = session.created_at) => ({ agent_id: session.agent_id, engine_session_id: session.engine_session_id, kind: 'question', notified_at: notified, metadata: { input: { questions: questions.map(question => ({ question })) } } })
+    const answer = serializeAnswers([{ question: 'Which list should I use?', answers: ['Customers'] }])
+    const skipped = serializeAnswers([{ question: 'Which list should I use?', answers: [] }])
+    const settle = () => new Promise(resolve => setTimeout(resolve, 0))
+    const send = async (id: string, text: string | null) => {
+        await recordMessageSent(id, { userId: ANA } as never, text)
+        await settle()
+    }
+
+    it('is settled everywhere by one answer, case and spaces aside', async () => {
+        const chats = [chat(8), chat(9), chat(10)]
+        world(chats, { notifications: [asked(chats[0], ['Which list should I use?']), asked(chats[1], ['which list  should I use? ']), asked(chats[2], ['Which budget?'])] })
+        await send('run-8', answer)
+        expect(statuses(chats)).toEqual(['working', 'idle', 'awaiting_question'])
+        expect(errors).not.toHaveBeenCalled()
+    })
+
+    it.each([['a message typed instead', 'Use the customers one'], ['the card closed', HITL_CANCELLED.question], ['every question skipped', skipped], ['an install guide', null]])('keeps the others waiting after %s', async (_what, text) => {
+        const chats = [chat(8), chat(9)]
+        world(chats, { notifications: chats.map(each => asked(each, ['Which list should I use?'])) })
+        await send('run-8', text)
+        expect(statuses(chats)).toEqual(['working', 'awaiting_question'])
+    })
+
+    it('tells apart two cards that only start with the same question', async () => {
+        const chats = [chat(8), chat(9)]
+        world(chats, { notifications: [asked(chats[0], ['Which list should I use?', 'When?']), asked(chats[1], ['Which list should I use?', 'Who signs?'])] })
+        await send('run-8', answer)
+        expect(chats[1].status).toBe('awaiting_question')
+    })
+
+    it('compares the last question of each conversation', async () => {
+        const chats = [chat(8), chat(9)]
+        world(chats, { notifications: [asked(chats[0], ['Which list should I use?']), asked(chats[1], ['Which list should I use?'], at(9)), asked(chats[1], ['Which budget?'], at(11))] })
+        await send('run-8', answer)
+        expect(chats[1].status).toBe('awaiting_question')
+    })
+
+    it('never takes two questions nobody can read for the same one', async () => {
+        const chats = [chat(8), chat(9)]
+        world(chats, { notifications: chats.map(each => ({ ...asked(each, []), metadata: null })) })
+        await send('run-8', answer)
+        expect(chats[1].status).toBe('awaiting_question')
+    })
+
+    it('answers for nobody else with the Chief of Staff', async () => {
+        const chats = [ANA, BEN].map((owner_user_id, index) => chat(8 + index, { agent_id: 'cos-1', owner_user_id, agent: { kind: 'foreman' } }))
+        world(chats, { notifications: chats.map(each => asked(each, ['Which list should I use?'])) })
+        await send('run-8', answer)
+        expect(chats[1].status).toBe('awaiting_question')
     })
 })

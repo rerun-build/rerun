@@ -1,10 +1,10 @@
 import 'server-only'
 
-import type { SessionStatus } from '@rerun/contracts'
+import { agentKindPolicy, hitlInputIsUsable, isRecord, parseHitlReply, pendingQuestions, type SessionStatus } from '@rerun/contracts'
 
 import type { Database } from '@/app/api/database.types'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
-import { inBatches, selectAll, selectInBatches, selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
+import { inBatches, selectAll, selectInBatches, selectMany, selectMaybeSingle, selectMaybeSingleWithJoins } from '@/supabase/supabase-helpers'
 
 type SessionUpdate = Database['public']['Tables']['sessions']['Update']
 type ServiceRoleClient = ReturnType<typeof createServiceRoleClient>
@@ -49,4 +49,51 @@ export async function setAsideEarlierRequests(supabase: ServiceRoleClient, sessi
     if (writtenError) throw writtenError
     const taken = new Set(written?.map(row => row.session_id))
     return setAside(supabase, earlier.map(session => session.id).filter(id => !taken.has(id)), status)
+}
+
+const normalized = (text: string) => text.trim().replace(/\s+/g, ' ').toLowerCase()
+
+// Every question of the card, not the summary the notification shows ("… (+2 more)"): two cards that
+// open on the same question may go on differently.
+function questionKeyOf(metadata: unknown): string | null {
+    const input = isRecord(metadata) && isRecord(metadata.input) ? metadata.input : null
+    if (!input || !hitlInputIsUsable('question', input)) return null
+    return JSON.stringify(pendingQuestions(input).map(item => normalized(item.question)))
+}
+
+// The question each conversation asked last, by engine session.
+async function lastQuestionsOf(supabase: ServiceRoleClient, agentId: string, engineSessionIds: string[]): Promise<Map<string, string | null>> {
+    const { data, error } = await selectInBatches(engineSessionIds, batch =>
+        selectMany(supabase, 'notifications', ['engine_session_id', 'metadata'] as const, { agent_id: agentId, kind: 'question', engine_session_id: batch }, { column: 'notified_at', ascending: false }),
+    )
+    if (error) throw error
+    const questions = new Map<string, string | null>()
+    for (const row of data ?? []) {
+        if (row.engine_session_id && !questions.has(row.engine_session_id)) questions.set(row.engine_session_id, questionKeyOf(row.metadata))
+    }
+    return questions
+}
+
+// A card sent back with every question skipped has answered nothing.
+export function answersQuestion(text: string): boolean {
+    const reply = parseHitlReply(text)
+    return reply?.kind === 'question' && reply.answers.some(({ answers, attachments }) => answers.length > 0 || !!attachments?.length)
+}
+
+// A coworker that asked the very same thing in several conversations has its answer once one of them is
+// answered. The conversations of the Chief of Staff are each member's own: nobody answers for another.
+export async function setAsideSameQuestion(sessionId: string): Promise<void> {
+    const supabase = createServiceRoleClient()
+    const { data: answered, error } = await selectMaybeSingleWithJoins(supabase, 'sessions', ['agent_id', 'engine_session_id'] as const, { agent: { table: 'agents', foreignKey: 'agent_id', columns: ['kind'] } } as const, { id: sessionId })
+    if (error) throw error
+    if (!answered || agentKindPolicy(answered.agent.kind).conversations !== 'shared') return
+
+    const { data: waiting, error: waitingError } = await selectAll(supabase, 'sessions', ['id', 'engine_session_id'] as const, { agent_id: answered.agent_id, status: 'awaiting_question', id: { neq: sessionId }, archived_at: { isNull: true } })
+    if (waitingError) throw waitingError
+    if (!waiting?.length) return
+
+    const questions = await lastQuestionsOf(supabase, answered.agent_id, [answered.engine_session_id, ...waiting.map(session => session.engine_session_id)])
+    const question = questions.get(answered.engine_session_id)
+    if (!question) return
+    await setAside(supabase, waiting.filter(session => questions.get(session.engine_session_id) === question).map(session => session.id), 'awaiting_question')
 }
