@@ -153,6 +153,39 @@ describe('x pricing', () => {
         expect(xPricing.estimate('x_create_post', { text: 'see rerun.build' })).toEqual({ operation: 'post', costMicros: X_PRICES.postWithLink })
     })
 
+    it.each([
+        'read docs.rerun.build/path?q=1#f',
+        '(rerun.build)',
+        'ping me at a@b.com',
+        'Visit rerun.build.',
+        'Go to rerun.build: it is live',
+        'Link:https://rerun.build',
+        'rerun.build:8080/x',
+        'https://é.com',
+    ])('prices a link whatever touches it: %s', text => {
+        expect(xPricing.estimate('x_create_post', { text })?.costMicros).toBe(X_PRICES.postWithLink)
+    })
+
+    it.each(['ver 1.2 is out', 'see the path/to/file', 'just plain words here'])('prices a text without a link as a plain post: %s', text => {
+        expect(xPricing.estimate('x_create_post', { text })?.costMicros).toBe(X_PRICES.post)
+    })
+
+    it.each(['a-', 'a ', 'a.aa_'])('prices the longest post X takes in bounded time: %j repeated', unit => {
+        const text = unit.repeat(25_000 / unit.length)
+        const started = performance.now()
+        const charge = xPricing.estimate('x_create_post', { text })
+        expect(performance.now() - started).toBeLessThan(50)
+        expect(charge?.costMicros).toBe(X_PRICES.post)
+    })
+
+    it('prices a text longer than any post at the worst, without reading it', () => {
+        const text = 'a '.repeat(5_000_000)
+        const started = performance.now()
+        const charge = xPricing.estimate('x_create_post', { text })
+        expect(performance.now() - started).toBeLessThan(50)
+        expect(charge?.costMicros).toBe(X_PRICES.postWithLink)
+    })
+
     it('bills a link only when X stored one', () => {
         expect(xPricing.actual('x_create_post', { text: 'see rerun.build' }, { data: { id: '1', text: 'see https://t.co/abc' } })?.costMicros).toBe(X_PRICES.postWithLink)
         expect(xPricing.actual('x_create_post', { text: 'Node.js rocks' }, { data: { id: '1', text: 'Node.js rocks' } })?.costMicros).toBe(X_PRICES.post)

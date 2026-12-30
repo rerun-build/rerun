@@ -19,8 +19,11 @@ const X_DEFAULT_PAGE = 10
 const X_MAX_PAGE = 100
 
 // X makes a link of any web address, bare domains included, and bills such a post 13 times more. The
-// check before the call reads the text the worst way; the bill reads what X stored.
-const MAYBE_A_LINK = /https?:\/\/\S|\b[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}\b/i
+// check before the call reads the text the worst way; the bill reads what X stored. A text longer than
+// the longest post X takes (Premium) is priced at the worst without being read.
+const MAYBE_A_LINK = /https?:\/\/\S|[a-z0-9-]\.[a-z]{2,}\b/i
+const X_MAX_POST_CHARS = 25_000
+const maybeHasLink = (text: string) => text.length > X_MAX_POST_CHARS || MAYBE_A_LINK.test(text)
 // X answers a created post with its text, every link in it shortened through t.co, plus one more t.co
 // link at the end for the images it carries.
 const STORED_LINKS = /https:\/\/t\.co\//g
@@ -71,7 +74,7 @@ const TOOLS: Record<string, Tool> = {
     },
     x_create_post: {
         operation: 'post',
-        estimate: args => (MAYBE_A_LINK.test(str(args, 'text') ?? '') ? X_PRICES.postWithLink : X_PRICES.post),
+        estimate: args => (maybeHasLink(str(args, 'text') ?? '') ? X_PRICES.postWithLink : X_PRICES.post),
         actual: (args, result) => {
             const stored = dataOf(result)
             const links = isRecord(stored) && typeof stored.text === 'string' ? (stored.text.match(STORED_LINKS)?.length ?? 0) : 0

@@ -41,7 +41,8 @@ const BOUNDED = [
 const isBounded = literal => BOUNDED.some(entry => entry.file === literal.file && (entry.body === undefined || entry.body === literal.body))
 
 describe('superLinearInput', () => {
-    it.each([String.raw`<meta[^>]+og:image`, String.raw`\[\[[^\]]+\]\]`, String.raw`files\(([^)]*)\)`])('finds the opener a text can repeat: /%s/', body => {
+    // Measured in time: a busy machine can blur one reading, never several in a row.
+    it.each([String.raw`<meta[^>]+og:image`, String.raw`\[\[[^\]]+\]\]`, String.raw`files\(([^)]*)\)`, String.raw`\b[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}\b`])('finds the opener a text can repeat: /%s/', { retry: 3, timeout: 60_000 }, body => {
         expect(superLinearInput(body, 'i')).not.toBeNull()
     })
 

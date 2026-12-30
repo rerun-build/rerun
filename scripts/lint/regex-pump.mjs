@@ -15,6 +15,8 @@ const FIRST_SIZE = SIZE / 32
 const SLOW_MS = 10
 const GROWTH = 2.8
 const MAX_PREFIXES = 24
+// Non-word characters a greedy run often swallows, each making a word boundary mid-run.
+const BOUNDARY_SEPARATORS = ['-', '.', '/', ':']
 const SAMPLE_CHARS = ['a', '0', ' ', '-', '_', 'x', '\n', '<', '[', '.', '/', ':', '"', '#', '|', '*', 'A', '=', '(', ',', '\t', '{', '@', '>', ']', ')', "'", '`', '~', '\\', '$', '!', '?', '+', '&', ';', '%']
 
 function* sourceFiles(dir) {
@@ -103,8 +105,10 @@ export function superLinearInput(body, flags) {
         return null
     }
     for (const opener of openers(pattern, flags)) {
-        // The opener once more with a blank in place of its last character, for a `\b` right after a name.
-        for (const token of [opener, `${opener}\n`, `\n${opener}`, `${opener} `, `${opener.slice(0, -1)} `]) {
+        // The opener once more with a blank in place of its last character, for a `\b` right after a name;
+        // and with a non-word separator the greedy run itself swallows (`a-a-a-`), so a repetition that
+        // reads to the end from each word boundary is pumped on the text that makes it do the most work.
+        for (const token of [opener, `${opener}\n`, `\n${opener}`, `${opener} `, `${opener.slice(0, -1)} `, ...BOUNDARY_SEPARATORS.map(sep => `${opener}${sep}`)]) {
             for (const tail of ['', '\u0007']) {
                 const timeOf = size => elapsedMs(() => (pumped(token, size) + tail).replace(global, ''))
                 // Grown from a short text, so a cubic pattern is caught in milliseconds instead of read for hours.
