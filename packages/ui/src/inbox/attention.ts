@@ -13,5 +13,7 @@ export const ATTENTION_STATUS_META: Record<string, { label: string; icon: Lucide
     done: { label: 'Finished', icon: CheckCircle2Icon, color: 'text-success', tint: 'border-success/20 bg-success/10 text-success', tone: 'green', beam: 'green' },
     // A teammate mentioned you in a conversation, in the sky of a mention of a person.
     mentioned: { label: 'Mention', icon: BellIcon, color: 'text-info', tint: 'border-info/20 bg-info/10 text-info', tone: 'cyan', beam: 'cyan' },
+    // A message of the team behind the app, in its own colour: no state of a coworker.
+    system: { label: 'Message', icon: BellIcon, color: 'text-brand-text', tint: 'border-brand/20 bg-brand/10 text-brand-text', tone: 'brand', beam: 'brand' },
     waiting_human: { label: 'Waiting', icon: HelpCircleIcon, color: 'text-info', tint: 'border-info/20 bg-info/10 text-info', tone: 'cyan', beam: 'cyan' },
 }

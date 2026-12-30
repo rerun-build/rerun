@@ -1,4 +1,5 @@
 import type { Database, Json } from '@/app/api/database.types'
+import { phoneShowsSystemMessages } from '@/app/api/v1/_lib/legacy-client'
 import type { StoredNotification } from '@/lib/notifications/inbound'
 import { appIconUrl } from '@/lib/brand/icons'
 import { brandAppUrl, brandNotificationUrl } from '@/lib/brand/urls'
@@ -9,7 +10,7 @@ import { translatorFor } from '@/lib/i18n/server-translator'
 import { coworkerPortraitUrl, whiteLabelPortraitUrl } from '@/lib/og/coworker-portrait'
 import { warmImage } from '@/lib/og/warm'
 import { noticeText } from '@/lib/notifications/notice-copy'
-import { mentionPushCopyOf, pushCopyOf } from '@/lib/notifications/push-copy'
+import { mentionPushCopyOf, oneLine, pushCopyOf } from '@/lib/notifications/push-copy'
 import { pushButtonsOf } from '@/lib/notifications/push-buttons'
 import { pushAllowed, pushWindowStart } from '@/lib/notifications/push-limits'
 import { wantsPush, type NotificationRecipients, type RoutedMember } from '@/lib/notifications/routing'
@@ -99,16 +100,17 @@ export async function pushNotification(supabase: SupabaseClient<Database>, conte
 }
 
 // A notice of the workspace no coworker sends (a declined payment), to the phones of one member
-// that run the mobile app: a browser has the email. No agent nor conversation: a tap opens the app.
+// that run the mobile app: a browser has the email. No agent nor conversation: a tap opens the app,
+// on its inbox for a `system` message, which waits there: only the builds that list it ring for one.
 // Best-effort like every push; true when one left.
-export async function pushWorkspaceNotice(supabase: SupabaseClient<Database>, notice: { workspaceId: number; userId: string; title: string; body: string }): Promise<boolean> {
+export async function pushWorkspaceNotice(supabase: SupabaseClient<Database>, notice: { workspaceId: number; userId: string; title: string; body: string; kind?: 'notice' | 'system' }): Promise<boolean> {
     try {
-        const { data: active, error } = await selectMany(supabase, 'device_tokens', DEVICE_COLUMNS, { user_id: notice.userId, revoked_at: { isNull: true } })
+        const { data: active, error } = await selectMany(supabase, 'device_tokens', [...DEVICE_COLUMNS, 'app_version'] as const, { user_id: notice.userId, revoked_at: { isNull: true } })
         if (error) throw error
-        const phones = (active ?? []).filter(device => device.platform !== WEB_PUSH_PLATFORM && ringsFor(device, notice.workspaceId))
+        const phones = (active ?? []).filter(device => device.platform !== WEB_PUSH_PLATFORM && ringsFor(device, notice.workspaceId) && (notice.kind !== 'system' || phoneShowsSystemMessages(device)))
         if (!phones.length) return false
-        const data: PushData = { workspaceId: notice.workspaceId, agentId: null, conversationId: null, kind: 'notice' }
-        const message = { title: notice.title, body: notice.body, data }
+        const data: PushData = { workspaceId: notice.workspaceId, agentId: null, conversationId: null, kind: notice.kind ?? 'notice' }
+        const message = { title: notice.title, body: oneLine(notice.body), data }
         return await sendToExpo(
             supabase,
             phones.map((device): ExpoMessage => (device.platform === 'android' ? { ...message, ...androidFieldsOf(false), to: device.token } : { ...message, sound: 'default', to: device.token })),

@@ -1,6 +1,6 @@
 import 'server-only'
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { DAY_MS, MAX_RETIREMENTS_PER_CALL, mapWithConcurrency, normalizeModelPins, type ModelRetirement, type Provider } from '@rerun/contracts'
+import { DAY_MS, MAX_RETIREMENTS_PER_CALL, mapWithConcurrency, normalizeModelPins, type ConnectionSummary, type ModelRetirement, type Provider } from '@rerun/contracts'
 import { reportModelRetirements } from '@rerun/cloud/model-watch'
 import { toJson } from '@rerun/db/json'
 
@@ -16,6 +16,7 @@ import { readAiModels, writeAiModels } from './model-discovery.service'
 type Client = SupabaseClient<Database>
 type MemberUpdate = Database['public']['Tables']['workspace_members']['Update']
 type CodeModelInsert = Database['public']['Tables']['code_models']['Insert']
+type ProvidersInsert = Database['public']['Tables']['workspace_ai_providers']['Insert']
 
 // A box restored from an archive weeks later still names what retired meanwhile.
 const RETIREMENTS_KEPT_DAYS = 90
@@ -56,6 +57,14 @@ async function sweepMemberPins(supabase: Client, workspaceId: number, providerOf
     }
 }
 
+// The providers a workspace is connected to, which only its engine knows: a message about one of them
+// (RER-2017) finds its readers here, engines asleep included. Missing it never holds the sweep back.
+async function keepProviders(supabase: Client, workspaceId: number, connections: readonly Pick<ConnectionSummary, 'provider' | 'connected'>[], at: string): Promise<void> {
+    const providers = [...new Set(connections.filter(connection => connection.connected).map(connection => connection.provider))].sort()
+    const { error } = await supabase.from('workspace_ai_providers').upsert<ProvidersInsert>({ workspace_id: workspaceId, providers, read_at: at }, { onConflict: 'workspace_id' })
+    if (error) console.error('[model-sweep] providers not kept', workspaceId, error)
+}
+
 // Every claimed engine of the fleet, once a day after the discovery: its connections take the models
 // discovered since and their windows, and the ones a release added to the code; the pins of a retired
 // model move to its successor, and what the subscriptions' CLIs list for its accounts is kept for the
@@ -77,10 +86,12 @@ export async function sweepModels(supabase: Client, { outages = [] }: { outages?
     await mapWithConcurrency(workspaceIds, ENGINES_AT_ONCE, async workspaceId => {
         try {
             const engine = await findWorkspaceEngine(workspaceId)
+            if (!engine) return
+            const list = await listConnections(engine.conn)
+            await keepProviders(supabase, workspaceId, list.connections, at)
             // A box older than the sweep would drop `catalogSyncedAt`, and get back every day a model a
             // member switched off: it waits for its update.
-            if (!engine || !(await supportsModelCatalog(engine.conn))) return
-            const list = await listConnections(engine.conn)
+            if (!(await supportsModelCatalog(engine.conn))) return
             sweep.engines++
             for (const model of cliListedModels(list.connections)) listed.set(aiModelKey(model.provider, model.modelId), model)
             for (const connection of list.connections) {

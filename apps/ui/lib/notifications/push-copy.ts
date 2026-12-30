@@ -41,7 +41,7 @@ function bodyOf(notification: StoredNotification, tErrors: ChatErrorCopy): strin
     return notification.message
 }
 
-function oneLine(text: string | undefined): string | undefined {
+export function oneLine(text: string | undefined): string | undefined {
     const line = text?.replace(/\s+/g, ' ').trim()
     if (!line) return undefined
     return line.length > BODY_LIMIT ? `${line.slice(0, BODY_LIMIT - 1).trimEnd()}…` : line

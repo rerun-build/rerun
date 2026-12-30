@@ -5348,6 +5348,32 @@ export type Database = {
           },
         ]
       }
+      workspace_ai_providers: {
+        Row: {
+          providers: string[]
+          read_at: string
+          workspace_id: number
+        }
+        Insert: {
+          providers?: string[]
+          read_at?: string
+          workspace_id: number
+        }
+        Update: {
+          providers?: string[]
+          read_at?: string
+          workspace_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "workspace_ai_providers_workspace_id_fkey"
+            columns: ["workspace_id"]
+            isOneToOne: true
+            referencedRelation: "workspaces"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       workspace_archives: {
         Row: {
           archived_at: string | null

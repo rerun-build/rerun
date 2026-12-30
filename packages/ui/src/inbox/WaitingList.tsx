@@ -11,6 +11,7 @@ import { AnimatedSize } from '../steps'
 import { shortRelativeTime } from '../time'
 import { AttentionBuddy } from './AttentionBuddy'
 import { MemberAvatar } from './MemberAvatar'
+import { SystemMark } from './SystemMark'
 import { statusSentence } from './status-sentence'
 import type { InboxEntry, RowDecisionProps } from './types'
 import { useDeferredRows } from './useDeferredRows'
@@ -113,15 +114,22 @@ const WaitingRow = memo(function WaitingRow({ item, onOpen, Decision, onHold, on
 
     return (
         <div className="group relative isolate flex cursor-pointer gap-3 rounded-xl bg-linear-to-r from-transparent to-transparent px-2.5 py-2.5 transition-colors duration-(--motion-fast) ease-standard hover:from-accent has-[[data-row-open]:focus-visible]:ring-2 has-[[data-row-open]:focus-visible]:ring-ring">
-            <span className="shrink-0 pt-0.5">{item.actor ? <MemberAvatar name={item.actor.name} photo={item.actor.avatarUrl} size={32} /> : <AttentionBuddy agentId={item.agentId} status={item.status} />}</span>
+            <span className="shrink-0 pt-0.5">{item.system ? <SystemMark /> : item.actor ? <MemberAvatar name={item.actor.name} photo={item.actor.avatarUrl} size={32} /> : <AttentionBuddy agentId={item.agentId} status={item.status} />}</span>
             <div className="flex min-w-0 flex-1 flex-col gap-0.5">
                 <button type="button" data-row-open onClick={() => onOpen(item)} className="flex min-w-0 cursor-pointer flex-col gap-0.5 text-start outline-none after:absolute after:inset-0 after:rounded-xl">
                     <span className="flex w-full min-w-0 items-baseline gap-1.5 text-xs">
-                        <span className="truncate font-medium text-foreground">{item.actor?.name ?? item.agentName}</span>
+                        <span className="truncate font-medium text-foreground">{item.system?.name ?? item.actor?.name ?? item.agentName}</span>
                         {item.actor && <span className="truncate text-muted-foreground">{t('inbox.inPlace', { place: item.agentName })}</span>}
                         {item.updatedAt && <span className="ms-auto shrink-0 ps-1 text-[11px] text-muted-foreground tabular-nums">{shortRelativeTime(item.updatedAt, locale)}</span>}
                     </span>
-                    <span className="line-clamp-2 text-sm break-words text-foreground">{item.message ?? statusSentence(item, t)}</span>
+                    {item.system ? (
+                        <>
+                            <span className="line-clamp-2 text-sm font-medium break-words text-foreground">{item.title}</span>
+                            {item.message && <span className="line-clamp-2 text-[13px] leading-snug break-words text-muted-foreground">{item.message}</span>}
+                        </>
+                    ) : (
+                        <span className="line-clamp-2 text-sm break-words text-foreground">{item.message ?? statusSentence(item, t)}</span>
+                    )}
                 </button>
                 {Decision && (
                     <div className="pointer-events-none relative z-10 [&_button]:pointer-events-auto">

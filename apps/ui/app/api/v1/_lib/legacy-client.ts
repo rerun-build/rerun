@@ -1,4 +1,4 @@
-import { type AgentModels, type AgentView, type AiConnectionsView, type BoardAgent, type ClientPlatform, type ConversationMessage, COWORKER_COLORS, conversationLinksOf, parseCallEnd, parseForkedFrom, parseMeetingWake, nearestHashedCoworkerColor, type Provider, quoteAsMarkdown, commonReasoningEffort, type PaidAppSlug, parseServiceSetupResult, serializeServiceSetupResult } from '@rerun/contracts'
+import { type AgentModels, type AgentView, type AiConnectionsView, type BoardAgent, type ClientIdentity, type ClientPlatform, type ConversationMessage, COWORKER_COLORS, conversationLinksOf, parseCallEnd, parseClientHeader, parseForkedFrom, parseMeetingWake, nearestHashedCoworkerColor, type Provider, quoteAsMarkdown, commonReasoningEffort, type PaidAppSlug, parseServiceSetupResult, serializeServiceSetupResult } from '@rerun/contracts'
 import { clientOf } from './client-platform'
 
 // The builds already in people's hands parse `providerSchema` strictly: one provider they do not know
@@ -167,11 +167,22 @@ export function clientScopesOneDrive(req: Request): boolean {
     return clientAtOrPast(req, FIRST_ONEDRIVE_SCOPE_BUILD_ENV)
 }
 
-function clientAtOrPast(req: Request, firstBuildEnv: Record<ClientPlatform, string>): boolean {
-    const client = clientOf(req)
+function atOrPast(client: ClientIdentity | null, firstBuildEnv: Record<ClientPlatform, string>): boolean {
     if (!client) return false
-    const firstBuild = Number.parseInt(process.env[firstBuildEnv[client.platform]] ?? '', 10)
-    return Number.isInteger(firstBuild) && firstBuild > 0 && client.build >= firstBuild
+    const first = firstBuild(firstBuildEnv[client.platform])
+    return first !== null && client.build >= first
+}
+
+const clientAtOrPast = (req: Request, firstBuildEnv: Record<ClientPlatform, string>): boolean => atOrPast(clientOf(req), firstBuildEnv)
+
+// A build lists the messages of the team (RER-2017) only since the one each variable names: an older one
+// would ring, then open an inbox without the message. Unset, no phone of that platform rings for one. The
+// process that sends them reads these variables, not the hub the phone talks to.
+const FIRST_SYSTEM_MESSAGE_BUILD_ENV: Record<ClientPlatform, string> = { ios: 'MOBILE_IOS_SYSTEM_MESSAGE_BUILD', android: 'MOBILE_ANDROID_SYSTEM_MESSAGE_BUILD' }
+
+/** `app_version` as the phone registered it: `1.0.6 (95)`. */
+export function phoneShowsSystemMessages({ platform, app_version }: { platform: string; app_version: string | null }): boolean {
+    return atOrPast(parseClientHeader(`${platform}/${app_version}`), FIRST_SYSTEM_MESSAGE_BUILD_ENV)
 }
 
 // A look's colour is any `#rrggbb` only since the builds these variables name: an older one parses

@@ -13,7 +13,12 @@ export type InboxEntry = {
     count?: number
     /** The teammate a `mentioned` row comes from: their face stands where the coworker's would, `title` says what they did and `message` what they wrote. */
     actor?: { name: string; avatarUrl: string | null }
+    /** A `system` row, written by the team behind the app and not by a coworker: its mark stands where a face would, `title` heads it and `message` is its whole text. */
+    system?: SystemSender
 }
+
+/** Who signs a system message. `action` words the button that opens the right screen, none when there is nothing to open. */
+export type SystemSender = { name: string; action?: string }
 
 /** What the Chief of Staff has to tell on its own: `id` names its conversation, `items` are its points, none when it gave only a title. */
 export type ChiefOfStaffRecap = { id: string; title: string; items: string[] }

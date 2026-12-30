@@ -5,4 +5,6 @@ export { CoworkerPortrait, PortraitFace, initialsOf, type PortraitArt } from './
 export { CoworkerPortraitsProvider, useCoworkerPortraits, type PortraitIdentity } from './coworker-portraits'
 export { InboxRow, InboxSurface } from './InboxSurface'
 export { MemberAvatar } from './MemberAvatar'
+export { SystemMark } from './SystemMark'
+export type { SystemSender } from './types'
 export type { ChiefOfStaffRecap, InboxAnnouncement, InboxEntry, InboxSurfaceProps, RowDecisionProps } from './InboxSurface'

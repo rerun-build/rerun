@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 const counts = { source: 0, user: 0 }
-let devices: { token: string; platform: string; web_push_p256dh?: string | null; web_push_auth?: string | null; workspace_ids?: number[] | null }[] = []
+let devices: { token: string; platform: string; web_push_p256dh?: string | null; web_push_auth?: string | null; app_version?: string | null; workspace_ids?: number[] | null }[] = []
 let userLocale: string | null = null
 let agentRow: { data: { look: unknown } | null; error?: unknown } = { data: { look: null } }
 vi.mock('@/supabase/supabase-helpers', () => ({
@@ -367,6 +367,39 @@ describe('pushWorkspaceNotice', () => {
             { to: 'ExponentPushToken[android]', title: 'Payment', body: 'Update your card.', channelId: 'messages', priority: 'high', data: notice },
         ])
         expect(sendNotification).not.toHaveBeenCalled()
+    })
+
+    describe('a message of the team', () => {
+        const message = { workspaceId: 1, userId: 'user-1', title: 'Google', body: 'Switch.', kind: 'system' } as const
+        const rung = () => expo.mock.calls.flatMap(call => JSON.parse(call[1].body).map(({ to }: { to: string }) => to))
+        afterEach(() => vi.unstubAllEnvs())
+        beforeEach(() => {
+            vi.stubEnv('MOBILE_IOS_SYSTEM_MESSAGE_BUILD', '100')
+            vi.stubEnv('MOBILE_ANDROID_SYSTEM_MESSAGE_BUILD', '')
+        })
+
+        it('rings only the phones whose build lists it', async () => {
+            devices = [
+                { token: 'old', platform: 'ios', app_version: '1.0.6 (99)' },
+                { token: 'first', platform: 'ios', app_version: '1.0.7 (100)' },
+                { token: 'unknown', platform: 'ios', app_version: null },
+                { token: 'no-build-yet', platform: 'android', app_version: '1.0.7 (100)' },
+            ]
+            expect(await pushWorkspaceNotice(supabase, message)).toBe(true)
+            expect(rung()).toEqual(['first'])
+        })
+
+        it('says no phone rang when none of them lists it', async () => {
+            devices = [{ token: 'old', platform: 'ios', app_version: '1.0.6 (99)' }]
+            expect(await pushWorkspaceNotice(supabase, message)).toBe(false)
+            expect(expo).not.toHaveBeenCalled()
+        })
+
+        it('leaves a declined payment ring on every build', async () => {
+            devices = [{ token: 'old', platform: 'ios', app_version: '1.0.6 (99)' }]
+            expect(await pushWorkspaceNotice(supabase, { ...message, kind: 'notice' })).toBe(true)
+            expect(rung()).toEqual(['old'])
+        })
     })
 
     it('sends nothing to someone without the mobile app', async () => {

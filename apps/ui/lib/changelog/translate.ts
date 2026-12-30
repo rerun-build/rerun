@@ -1,19 +1,16 @@
 import 'server-only'
 import { DEFAULT_LOCALE, LOCALES } from '@rerun/i18n'
-import { glossaryInstructions, LANGUAGE_NAMES } from '@rerun/i18n/glossary'
-import glossary from '@rerun/i18n/glossary.json'
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { generateObject } from 'ai'
 import { z } from 'zod'
 
 import type { Database } from '@/app/api/database.types'
-import { hasOpenRouterKey, openrouter } from '@/lib/ai/openrouter'
-import { CONTENT_TRANSLATION_MODEL, linkTargetsOf } from '@/lib/i18n/content-translation'
+import { hasOpenRouterKey } from '@/lib/ai/openrouter'
+import { linkTargetsOf } from '@/lib/i18n/content-translation'
+import { translateContent } from '@/lib/i18n/translate-content'
 import { selectAll, selectMaybeSingle } from '@/supabase/supabase-helpers'
 
 import { changelogEnglishText, changelogSourceHash, parseChangelogTranslations, type ChangelogText, type ChangelogTranslation, type ChangelogTranslations } from './translations'
 
-const TIMEOUT_MS = 120_000
 const TARGET_LOCALES = LOCALES.filter(locale => locale !== DEFAULT_LOCALE)
 const TRANSLATED_COLUMNS = ['id', 'slug', 'title', 'body_md', 'image_alt', 'level', 'for_clients', 'translations'] as const
 
@@ -37,34 +34,17 @@ export function translationProblem(english: ChangelogText, translated: z.infer<t
     return null
 }
 
-function systemPrompt(locale: string): string {
-    return [
-        `You translate the "What's new" announcements of Rerun, a SaaS product where AI coworkers do work for a team, from English to ${LANGUAGE_NAMES[locale] ?? locale}. The person reads them inside the app, in their interface language.`,
-        ...glossaryInstructions(glossary, locale),
-        'The body is Markdown: keep its structure, its links, its URLs, its images and its code exactly as they are, and translate only the words. The title stays a short headline, with the capitalization titles take in the target language. image_alt is the alternative text of the visual.',
-    ].join('\n\n')
-}
-
 async function translateInto(english: ChangelogText, locale: string): Promise<ChangelogTranslation | null> {
-    try {
-        const { object } = await generateObject({
-            model: openrouter(CONTENT_TRANSLATION_MODEL),
-            schema: translationSchema,
-            system: systemPrompt(locale),
-            prompt: JSON.stringify({ title: english.title, body_md: english.body_md, image_alt: english.image_alt ?? '' }, null, 2),
-            temperature: 0,
-            abortSignal: AbortSignal.timeout(TIMEOUT_MS),
-        })
-        const problem = translationProblem(english, object)
-        if (problem) {
-            console.error(`[changelog] ${locale} translation dropped: ${problem}`)
-            return null
-        }
-        return { title: object.title.trim(), body_md: object.body_md.trim(), image_alt: english.image_alt ? object.image_alt.trim() || null : null, source: changelogSourceHash(english) }
-    } catch (err) {
-        console.error(`[changelog] ${locale} translation failed`, err instanceof Error ? err.message : err)
-        return null
-    }
+    const translated = await translateContent({
+        tag: 'changelog',
+        locale,
+        brief: language => `You translate the "What's new" announcements of Rerun, a SaaS product where AI coworkers do work for a team, from English to ${language}. The person reads them inside the app, in their interface language.`,
+        rules: 'The body is Markdown: keep its structure, its links, its URLs, its images and its code exactly as they are, and translate only the words. The title stays a short headline, with the capitalization titles take in the target language. image_alt is the alternative text of the visual.',
+        schema: translationSchema,
+        content: { title: english.title, body_md: english.body_md, image_alt: english.image_alt ?? '' },
+        problemOf: object => translationProblem(english, object),
+    })
+    return translated && { title: translated.title.trim(), body_md: translated.body_md.trim(), image_alt: english.image_alt ? translated.image_alt.trim() || null : null, source: changelogSourceHash(english) }
 }
 
 // Translates the languages an entry lacks, or whose translation was made from an older English

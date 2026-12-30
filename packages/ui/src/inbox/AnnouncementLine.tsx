@@ -8,6 +8,7 @@ import { shortRelativeTime } from '../time'
 import { ATTENTION_STATUS_META } from './attention'
 import { AttentionBuddy } from './AttentionBuddy'
 import { MemberAvatar } from './MemberAvatar'
+import { SystemMark } from './SystemMark'
 import { statusSentence } from './status-sentence'
 import type { InboxAnnouncement } from './types'
 
@@ -35,13 +36,13 @@ export function AnnouncementLine({ announcement, animated, wrap = false }: { ann
         <>
             {loud && <BorderBeam pattern="arcs" tone={meta.beam} animated={animated} glow width={1} duration={4} />}
             <span className="relative flex min-w-0 items-start gap-2.5 p-2.5">
-                {item.actor ? <MemberAvatar name={item.actor.name} photo={item.actor.avatarUrl} size={28} className="mt-0.5" /> : <AttentionBuddy agentId={item.agentId} status={item.status} />}
+                {item.system ? <SystemMark /> : item.actor ? <MemberAvatar name={item.actor.name} photo={item.actor.avatarUrl} size={28} className="mt-0.5" /> : <AttentionBuddy agentId={item.agentId} status={item.status} />}
                 <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                     <span className="flex items-baseline justify-between gap-2">
-                        <span className="truncate text-xs text-muted-foreground">{item.actor ? item.title : item.title ? `${item.agentName} · ${item.title}` : item.agentName}</span>
+                        <span className="truncate text-xs text-muted-foreground">{item.system ? item.system.name : item.actor ? item.title : item.title ? `${item.agentName} · ${item.title}` : item.agentName}</span>
                         {item.updatedAt && <span className="shrink-0 text-[11px] text-muted-foreground tabular-nums">{shortRelativeTime(item.updatedAt, locale)}</span>}
                     </span>
-                    <span className={cn('text-sm font-medium text-foreground', wrap ? 'line-clamp-2' : 'truncate')}>{item.message ?? statusSentence(item, t)}</span>
+                    <span className={cn('text-sm font-medium text-foreground', wrap ? 'line-clamp-2' : 'truncate')}>{item.system ? item.title : (item.message ?? statusSentence(item, t))}</span>
                 </span>
             </span>
         </>

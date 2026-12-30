@@ -109,6 +109,7 @@ const PRIMARY_KEYS: { [T in TableWithoutId]: readonly (keyof TableRow<T> & strin
     user_presence: ['user_id'],
     vault_drive_scopes: ['workspace_id', 'vault_item_id'],
     web_search_cache: ['query_key'],
+    workspace_ai_providers: ['workspace_id'],
     workspace_apps: ['workspace_id', 'app_slug'],
     workspace_getting_started: ['workspace_id', 'item'],
     workspace_members: ['user_id', 'workspace_id'],
