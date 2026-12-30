@@ -342,6 +342,17 @@
             "confirmTitle": "Kemas kini ruang kerja?",
             "confirmDescription": "Mesin anda dimulakan semula selama beberapa saat. Kerja yang sedang berjalan terhenti.",
             "confirm": "Kemas kini"
+        },
+        "restart": {
+            "action": "Mulakan semula mesin",
+            "scheduled": "Mula semula dijadualkan",
+            "title": "Mulakan semula mesin?",
+            "idle": "Coworker anda tidak tersedia selama kira-kira seminit.",
+            "stops": "Kerja yang sedang berjalan terhenti.",
+            "confirm": "Mulakan semula",
+            "now": "Mulakan semula sekarang",
+            "whenIdle": "Selepas selesai",
+            "cancel": "Batalkan mula semula"
         }
     },
     "addOns": {

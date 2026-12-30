@@ -342,6 +342,17 @@
             "confirmTitle": "Zaktualizować workspace?",
             "confirmDescription": "Maszyna uruchomi się ponownie, to kilka sekund. Trwająca praca się zatrzyma.",
             "confirm": "Aktualizuj"
+        },
+        "restart": {
+            "action": "Zrestartuj maszynę",
+            "scheduled": "Restart zaplanowany",
+            "title": "Zrestartować maszynę?",
+            "idle": "Coworkerzy będą niedostępni przez około minutę.",
+            "stops": "Restart teraz przerwie trwającą pracę.",
+            "confirm": "Zrestartuj",
+            "now": "Zrestartuj teraz",
+            "whenIdle": "Po zakończeniu",
+            "cancel": "Anuluj restart"
         }
     },
     "addOns": {

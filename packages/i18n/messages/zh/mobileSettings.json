@@ -342,6 +342,17 @@
             "confirmTitle": "更新工作区？",
             "confirmDescription": "机器会重启几秒钟，正在进行的工作将停止。",
             "confirm": "更新"
+        },
+        "restart": {
+            "action": "重启机器",
+            "scheduled": "重启已安排",
+            "title": "重启机器？",
+            "idle": "您的同事会离开约一分钟。",
+            "stops": "现在重启会停止正在进行的工作。",
+            "confirm": "重启",
+            "now": "立即重启",
+            "whenIdle": "等工作完成后",
+            "cancel": "取消重启"
         }
     },
     "addOns": {

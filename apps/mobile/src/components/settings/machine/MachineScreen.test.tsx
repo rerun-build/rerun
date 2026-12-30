@@ -2,7 +2,8 @@ import type { MachineHealthView } from '@rerun/contracts'
 import { act, fireEvent, render, screen } from '@testing-library/react-native'
 import { Alert } from 'react-native'
 
-import { fetchMachineHealth, updateMachine } from '@/api/machine'
+import { ApiError } from '@/api/client'
+import { cancelMachineRestart, fetchMachineHealth, restartMachine, updateMachine } from '@/api/machine'
 import { MachineScreen } from '@/components/settings/machine/MachineScreen'
 import { palette } from '@/theme/tokens'
 
@@ -10,7 +11,7 @@ jest.mock('expo-router', () => ({ router: { back: jest.fn(), push: jest.fn() }, 
 jest.mock('react-native-safe-area-context', () => jest.requireActual('react-native-safe-area-context/jest/mock').default)
 let mockManagesMachine = true
 jest.mock('@/auth/AuthProvider', () => ({ useCan: () => mockManagesMachine, useAuth: () => ({ session: { access_token: 'token' }, me: { workspace: { id: 7 } } }) }))
-jest.mock('@/api/machine', () => ({ fetchMachineHealth: jest.fn(), fetchMachineSaturation: jest.fn(), updateMachine: jest.fn() }))
+jest.mock('@/api/machine', () => ({ fetchMachineHealth: jest.fn(), fetchMachineSaturation: jest.fn(), updateMachine: jest.fn(), restartMachine: jest.fn(), cancelMachineRestart: jest.fn() }))
 const mockBiggerMachine = jest.fn()
 let mockSellsMachine = true
 jest.mock('@/store/useStoreBilling', () => ({ usePurchaseSheet: () => (mockSellsMachine ? mockBiggerMachine : null) }))
@@ -22,6 +23,8 @@ beforeEach(() => {
     mockSellsMachine = true
     mockManagesMachine = true
     jest.mocked(updateMachine).mockReset()
+    jest.mocked(restartMachine).mockReset().mockResolvedValue(undefined)
+    jest.mocked(cancelMachineRestart).mockReset().mockResolvedValue(undefined)
     mockBiggerMachine.mockReset()
 })
 
@@ -71,7 +74,7 @@ describe('the machine page of the settings', () => {
 
     it('keeps the button and says why when the update could not start', async () => {
         jest.mocked(fetchMachineHealth).mockResolvedValue(behind('failed'))
-        jest.mocked(updateMachine).mockRejectedValue(new Error('The update could not start.'))
+        jest.mocked(updateMachine).mockRejectedValue(new ApiError(502, 'The update could not start.'))
         await render(<MachineScreen />)
         expect(await screen.findByText("Update didn't finish")).toBeTruthy()
         const alert = answerWith('Update')
@@ -86,5 +89,69 @@ describe('the machine page of the settings', () => {
         await render(<MachineScreen />)
         expect(await screen.findByText('Small machine')).toBeTruthy()
         expect(screen.queryByText('Update workspace')).toBeNull()
+    })
+
+    const restarting = (restart: MachineHealthView['restart']): MachineHealthView => ({ ...health({ mood: 'running', size: 'small', diskGib: 20, usedDiskGib: 9, usage }), restart })
+    const caller = { accessToken: 'token', workspaceId: 7 }
+
+    it('restarts a machine at rest once confirmed, and reads it again at once', async () => {
+        jest.mocked(fetchMachineHealth).mockResolvedValueOnce(restarting({ waiting: false, working: false })).mockResolvedValue(health({ mood: 'restarting', size: 'small', diskGib: 20, usedDiskGib: 9, usage: null }))
+        await render(<MachineScreen />)
+        const row = await screen.findByText('Restart machine')
+        answerWith('Cancel')
+        await fireEvent.press(row)
+        expect(restartMachine).not.toHaveBeenCalled()
+
+        answerWith('Restart')
+        await act(async () => fireEvent.press(row))
+        expect(restartMachine).toHaveBeenCalledWith(caller, 'idle')
+        expect(await screen.findByText('Restarting')).toBeTruthy()
+        expect(screen.queryByText('Restart machine')).toBeNull()
+    })
+
+    it('waits for the work in progress, then restarts now or cancels', async () => {
+        jest.mocked(fetchMachineHealth).mockResolvedValueOnce(restarting({ waiting: false, working: true })).mockResolvedValue(restarting({ waiting: true, working: true }))
+        await render(<MachineScreen />)
+        const alert = answerWith("When it's done")
+        await act(async () => fireEvent.press(await screen.findByText('Restart machine')))
+        expect(alert).toHaveBeenCalledWith('Restart the machine?', 'Restarting now stops the work in progress.', expect.anything())
+        expect(restartMachine).toHaveBeenCalledWith(caller, 'idle')
+        expect(await screen.findByText('Restart scheduled')).toBeTruthy()
+
+        answerWith('Restart now')
+        await act(async () => fireEvent.press(screen.getByText('Restart now')))
+        expect(restartMachine).toHaveBeenLastCalledWith(caller, 'now')
+
+        jest.mocked(fetchMachineHealth).mockResolvedValue(restarting({ waiting: false, working: true }))
+        await act(async () => fireEvent.press(screen.getByText('Cancel restart')))
+        expect(cancelMachineRestart).toHaveBeenCalledWith(caller)
+        expect(await screen.findByText('Restart machine')).toBeTruthy()
+    })
+
+    it('says why the machine could not restart', async () => {
+        jest.mocked(fetchMachineHealth).mockResolvedValue(restarting({ waiting: false, working: false }))
+        jest.mocked(restartMachine).mockRejectedValue(new ApiError(500, 'Failed to restart the workspace machine'))
+        await render(<MachineScreen />)
+        const alert = answerWith('Restart')
+        await act(async () => fireEvent.press(await screen.findByText('Restart machine')))
+        expect(alert).toHaveBeenLastCalledWith('Restart machine', 'Failed to restart the workspace machine')
+
+        jest.mocked(restartMachine).mockRejectedValue(new Error('fetch failed: java.net.ConnectException: Failed to connect to localhost/127.0.0.1:3000'))
+        await act(async () => fireEvent.press(screen.getByText('Restart machine')))
+        expect(alert).toHaveBeenLastCalledWith('Restart machine', 'Try again in a moment.')
+    })
+
+    it('offers no restart to someone who does not manage the machine, nor from a hub that knows none', async () => {
+        jest.mocked(fetchMachineHealth).mockResolvedValue(behind('available'))
+        await render(<MachineScreen />)
+        expect(await screen.findByText('Update workspace')).toBeTruthy()
+        expect(screen.queryByText('Restart machine')).toBeNull()
+        await screen.unmount()
+
+        mockManagesMachine = false
+        jest.mocked(fetchMachineHealth).mockResolvedValue(restarting({ waiting: false, working: false }))
+        await render(<MachineScreen />)
+        expect(await screen.findByText('Small machine')).toBeTruthy()
+        expect(screen.queryByText('Restart machine')).toBeNull()
     })
 })

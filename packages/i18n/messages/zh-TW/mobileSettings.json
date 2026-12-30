@@ -342,6 +342,17 @@
             "confirmTitle": "要更新工作區嗎？",
             "confirmDescription": "機器會重新啟動幾秒鐘，進行中的工作將停止。",
             "confirm": "更新"
+        },
+        "restart": {
+            "action": "重新啟動機器",
+            "scheduled": "已排定重新啟動",
+            "title": "要重新啟動機器嗎？",
+            "idle": "您的同事會離開約一分鐘。",
+            "stops": "現在重新啟動會停止進行中的工作。",
+            "confirm": "重新啟動",
+            "now": "立即重新啟動",
+            "whenIdle": "等工作完成後",
+            "cancel": "取消重新啟動"
         }
     },
     "addOns": {

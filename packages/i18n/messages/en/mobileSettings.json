@@ -181,6 +181,11 @@
         "machine.update.available": "State beside the machine's row that installs a newer version of its software.",
         "machine.update.scheduled": "The update was asked for and has not started yet.",
         "machine.update.confirm": "Button that confirms the update. A verb.",
+        "machine.restart.action": "Row that restarts the workspace's machine.",
+        "machine.restart.scheduled": "The restart was asked for and waits for the work in progress to end.",
+        "machine.restart.confirm": "Button that confirms the restart. A verb.",
+        "machine.restart.whenIdle": "Button: the machine restarts once the work in progress is done.",
+        "machine.restart.cancel": "Row that cancels the restart waiting for the work in progress to end.",
         "machine.upgrade": "Row that opens the purchase of a larger machine.",
         "addOns.title": "Settings row and screen listing the add-ons of the workspace: LinkedIn Pro, WhatsApp Pro, Email, Meetings, Slack, Telegram and X",
         "addOns.signedOut": "How many accounts of an add-on the provider signed out, to reconnect",
@@ -384,6 +389,17 @@
             "confirmTitle": "Update workspace?",
             "confirmDescription": "Your machine restarts for a few seconds. Work in progress stops.",
             "confirm": "Update"
+        },
+        "restart": {
+            "action": "Restart machine",
+            "scheduled": "Restart scheduled",
+            "title": "Restart the machine?",
+            "idle": "Your coworkers are away for about a minute.",
+            "stops": "Restarting now stops the work in progress.",
+            "confirm": "Restart",
+            "now": "Restart now",
+            "whenIdle": "When it's done",
+            "cancel": "Cancel restart"
         }
     },
     "addOns": {

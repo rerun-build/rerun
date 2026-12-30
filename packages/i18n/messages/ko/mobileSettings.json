@@ -342,6 +342,17 @@
             "confirmTitle": "워크스페이스를 업데이트할까요?",
             "confirmDescription": "머신이 몇 초 동안 다시 시작돼요. 진행 중인 작업은 중단돼요.",
             "confirm": "업데이트"
+        },
+        "restart": {
+            "action": "머신 다시 시작",
+            "scheduled": "다시 시작 예약됨",
+            "title": "머신을 다시 시작할까요?",
+            "idle": "동료가 1분 정도 자리를 비워요.",
+            "stops": "지금 다시 시작하면 진행 중인 작업이 중단돼요.",
+            "confirm": "다시 시작",
+            "now": "지금 다시 시작",
+            "whenIdle": "작업이 끝나면",
+            "cancel": "다시 시작 취소"
         }
     },
     "addOns": {

@@ -1,16 +1,16 @@
 import 'server-only'
 import { connect } from 'node:net'
 
-import { diskAlertLevel, isMachineSaturated, machineMood, type MachineHealthView, type MachineReading, type MachineResources, type MachineTransitionView } from '@rerun/contracts'
+import { diskAlertLevel, engineHasWork, isMachineSaturated, machineMood, type MachineHealthView, type MachineReading, type MachineResources, type MachineTransitionView } from '@rerun/contracts'
 import { isMachineEntitled, isPausedAt } from '@rerun/cloud/billing'
-import { readMachine, readMachinePressure, readMachineTransition, readMachineUpdate } from '@rerun/cloud/engines'
+import { readMachine, readMachinePressure, readMachineRestart, readMachineTransition, readMachineUpdate } from '@rerun/cloud/engines'
 
 import type { WorkspaceContext } from '@/app/api/_auth/ownership'
 import { findWorkspaceEngine } from '@/app/api/_services/workspace-engine.service'
 import { readRestoreStage } from '@/app/api/_services/workspace-restore.service'
 import { getEngineHealth } from '@/lib/engine/client'
 import { pickMachineAlert } from '@/lib/machine/machine-alert'
-import { transitionView } from '@/lib/machine/machine-transition'
+import { RESTARTING, transitionView } from '@/lib/machine/machine-transition'
 
 const UNKNOWN_TIME = { minutesLeft: null, progress: null }
 const PROBE_TIMEOUT_MS = 2000
@@ -67,26 +67,29 @@ export async function readMachineHealthView(ctx: Pick<WorkspaceContext, 'workspa
     if (ctx.workspace.boxes_archived_at) return { alert: null, transition: archivedTransition(ctx.workspace), machine: null }
     if (ctx.workspace.boxes_disabled_at) return { alert: null, transition: null, machine: null }
     const workspaceId = ctx.workspace.id
-    const [machine, engine] = await Promise.all([readMachine(workspaceId).catch(() => null), findWorkspaceEngine(workspaceId).catch(() => null)])
+    const [machine, engine, asked] = await Promise.all([readMachine(workspaceId).catch(() => null), findWorkspaceEngine(workspaceId).catch(() => null), readMachineRestart(workspaceId).catch(() => null)])
     const { health, timedOut } = engine ? await getEngineHealth(engine.conn).then(health => ({ health, timedOut: false }), (err: unknown) => ({ health: null, timedOut: isTimeout(err) })) : { health: null, timedOut: false }
     const silent = engine !== null && health === null
     if (!silent) silentSince.delete(workspaceId)
     else if (!silentSince.has(workspaceId)) silentSince.set(workspaceId, Date.now())
-    const saturated = silent && isMachineSaturated(await readMachinePressure(workspaceId).catch(() => null))
+    const starting = asked === 'starting'
+    const saturated = silent && !starting && isMachineSaturated(await readMachinePressure(workspaceId).catch(() => null))
     const busy = silent && !saturated && timedOut && (await isBusy(workspaceId, engine.conn.baseUrl))
     const resources = health?.resources ?? null
     const diskLevel = machine ? diskAlertLevel(machine.usedDiskGib, machine.diskGib) : null
     const disk = machine && diskLevel ? { level: diskLevel, usedGib: machine.usedDiskGib ?? 0, diskGib: machine.diskGib, canAddStorage: false } : null
-    const reading = silent && !saturated && !busy ? await readMachineTransition(workspaceId).catch(() => null) : null
+    const reading = starting ? RESTARTING : silent && !saturated && !busy ? await readMachineTransition(workspaceId).catch(() => null) : null
     const transition = reading ? transitionView(reading) : null
     const kind = pickMachineAlert(resources, saturated, disk)
     const line = machineLine(machine, resources, saturated, transition)
     const update = engine ? await readMachineUpdate(workspaceId, health?.commit ?? null).catch(() => null) : null
-    if (!kind) return { alert: null, transition, machine: line, update }
+    const restart = machine ? { waiting: asked === 'waiting', working: health !== null && engineHasWork(health) } : null
+    if (!kind) return { alert: null, transition, machine: line, update, restart }
     return {
         transition,
         machine: line,
         update,
+        restart,
         alert: {
             kind,
             diskLevel: kind === 'disk' ? diskLevel : null,

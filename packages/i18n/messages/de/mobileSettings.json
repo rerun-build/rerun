@@ -342,6 +342,17 @@
             "confirmTitle": "Workspace aktualisieren?",
             "confirmDescription": "Deine Maschine startet neu (einige Sekunden). Laufende Arbeit stoppt.",
             "confirm": "Aktualisieren"
+        },
+        "restart": {
+            "action": "Maschine neu starten",
+            "scheduled": "Neustart geplant",
+            "title": "Maschine neu starten?",
+            "idle": "Deine Coworker sind etwa eine Minute weg.",
+            "stops": "Ein Neustart jetzt stoppt die laufende Arbeit.",
+            "confirm": "Neu starten",
+            "now": "Jetzt neu starten",
+            "whenIdle": "Wenn alles fertig ist",
+            "cancel": "Neustart abbrechen"
         }
     },
     "addOns": {

@@ -1,14 +1,15 @@
 import { isMachineAway, isMachineStrained, MACHINE_SPECS, machineMeterLevel, machineMeterShares, type MachineUpdateState } from '@rerun/contracts'
 import { formatNumber } from '@rerun/i18n/format'
-import { useState } from 'react'
 import { Alert, View } from 'react-native'
 import { useLocale, useTranslations } from 'use-intl'
 
 import { updateMachine } from '@/api/machine'
-import { useAuth, useCan } from '@/auth/AuthProvider'
+import { useCan } from '@/auth/AuthProvider'
 import { UsageBar } from '@/components/providers/bits'
 import { MoodDot } from '@/components/settings/machine/MachineMood'
-import { useMachineSettings, type MachineLine } from '@/components/settings/machine/useMachineLine'
+import { RestartSection } from '@/components/settings/machine/RestartSection'
+import { useMachineSettings, type MachineLine, type MachineRestartView } from '@/components/settings/machine/useMachineLine'
+import { useMachineRequest } from '@/components/settings/machine/useMachineRequest'
 import { SettingsSheet } from '@/components/settings/SettingsSheet'
 import { AppText } from '@/components/ui/AppText'
 import { ICON_ROW_INSET, Section, Separator, SettingsRow } from '@/components/ui/GroupedList'
@@ -44,32 +45,24 @@ function Meter({ label, share }: { label: string; share: number | null }) {
 function UpdateRow({ update, onStarted }: { update: MachineUpdateState; onStarted: () => void }) {
     const t = useTranslations('mobileSettings.machine.update')
     const tCommon = useTranslations('mobileCommon')
-    const { session, me } = useAuth()
-    const accessToken = session?.access_token
-    const workspaceId = me?.workspace.id
-    const [starting, setStarting] = useState(false)
+    const { pending, send } = useMachineRequest(t('action'), onStarted)
 
-    const start = () => {
-        if (!accessToken || !workspaceId) return
-        setStarting(true)
-        updateMachine({ accessToken, workspaceId })
-            .then(onStarted, (err: unknown) => Alert.alert(t('action'), err instanceof Error ? err.message : tCommon('errors.tryAgainShortly')))
-            .finally(() => setStarting(false))
-    }
     const ask = () =>
         Alert.alert(t('confirmTitle'), t('confirmDescription'), [
             { text: tCommon('actions.cancel'), style: 'cancel' },
-            { text: t('confirm'), isPreferred: true, onPress: start },
+            { text: t('confirm'), isPreferred: true, onPress: () => send(updateMachine) },
         ])
 
     if (update === 'waiting') return <SettingsRow testID="machine-update" icon="clock" label={t('scheduled')} />
-    return <SettingsRow testID="machine-update" icon="refresh-cw" label={t('action')} accessory="chevron" disabled={starting} onPress={ask} />
+    return <SettingsRow testID="machine-update" icon="refresh-cw" label={t('action')} accessory="chevron" disabled={pending} onPress={ask} />
 }
 
-function MachineBody({ line, update, onUpdateStarted }: { line: MachineLine; update: MachineUpdateState | null; onUpdateStarted: () => void }) {
+type MachineBodyProps = { line: MachineLine; update: MachineUpdateState | null; restart: MachineRestartView | null; onUpdateStarted: () => void; onRestartChanged: () => Promise<unknown> }
+
+function MachineBody({ line, update, restart, onUpdateStarted, onRestartChanged }: MachineBodyProps) {
     const t = useTranslations('mobileSettings.machine')
     const biggerMachine = usePurchaseSheet('machine')
-    const canUpdate = useCan('workspace.machine')
+    const managesMachine = useCan('workspace.machine')
     const spec = MACHINE_SPECS[line.size]
     const away = isMachineAway(line.mood)
     const shares = machineMeterShares(line, line.diskGib)
@@ -80,7 +73,7 @@ function MachineBody({ line, update, onUpdateStarted }: { line: MachineLine; upd
                 <Separator inset={ICON_ROW_INSET} />
                 <SettingsRow icon="cpu" label={t('specs', { vcpus: spec.vcpus, memory: spec.memoryGib })} />
             </Section>
-            {!away && canUpdate && update && (
+            {!away && managesMachine && update && (
                 <Section title={update === 'waiting' ? undefined : t(`update.${update}`)}>
                     <UpdateRow update={update} onStarted={onUpdateStarted} />
                 </Section>
@@ -100,6 +93,7 @@ function MachineBody({ line, update, onUpdateStarted }: { line: MachineLine; upd
                     <SettingsRow testID="machine-upgrade" icon="arrow-up-right" label={t('upgrade')} accessory="chevron" tone={isMachineStrained(line.mood) ? 'warning' : 'default'} onPress={biggerMachine} />
                 </Section>
             )}
+            {!away && managesMachine && restart && <RestartSection restart={restart} onChanged={onRestartChanged} />}
         </>
     )
 }
@@ -108,7 +102,7 @@ function MachineBody({ line, update, onUpdateStarted }: { line: MachineLine; upd
 // the way to a larger one.
 export function MachineScreen() {
     const t = useTranslations('mobileSettings.machine')
-    const { line, update, markUpdateWaiting } = useMachineSettings()
+    const { line, update, restart, markUpdateWaiting, refresh } = useMachineSettings()
     return (
         <SettingsSheet title={t('title')}>
             {line === undefined ? (
@@ -117,7 +111,7 @@ export function MachineScreen() {
                     <Skeleton style={{ height: 168, borderRadius: 18 }} />
                 </View>
             ) : (
-                line && <MachineBody line={line} update={update} onUpdateStarted={markUpdateWaiting} />
+                line && <MachineBody line={line} update={update} restart={restart} onUpdateStarted={markUpdateWaiting} onRestartChanged={refresh} />
             )}
         </SettingsSheet>
     )

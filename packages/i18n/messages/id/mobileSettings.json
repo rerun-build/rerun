@@ -342,6 +342,17 @@
             "confirmTitle": "Perbarui workspace?",
             "confirmDescription": "Mesin dimulai ulang beberapa detik. Pekerjaan berjalan terhenti.",
             "confirm": "Perbarui"
+        },
+        "restart": {
+            "action": "Mulai ulang mesin",
+            "scheduled": "Mulai ulang dijadwalkan",
+            "title": "Mulai ulang mesin?",
+            "idle": "Coworker Anda tidak tersedia selama sekitar satu menit.",
+            "stops": "Pekerjaan berjalan akan terhenti.",
+            "confirm": "Mulai ulang",
+            "now": "Mulai ulang sekarang",
+            "whenIdle": "Setelah selesai",
+            "cancel": "Batalkan mulai ulang"
         }
     },
     "addOns": {

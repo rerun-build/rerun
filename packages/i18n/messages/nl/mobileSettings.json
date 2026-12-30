@@ -342,6 +342,17 @@
             "confirmTitle": "Workspace bijwerken?",
             "confirmDescription": "Je machine start opnieuw op en is een paar seconden weg. Lopend werk stopt.",
             "confirm": "Bijwerken"
+        },
+        "restart": {
+            "action": "Machine herstarten",
+            "scheduled": "Herstart gepland",
+            "title": "Machine herstarten?",
+            "idle": "Je coworkers zijn ongeveer een minuut weg.",
+            "stops": "Nu herstarten stopt het lopende werk.",
+            "confirm": "Herstarten",
+            "now": "Nu herstarten",
+            "whenIdle": "Als het klaar is",
+            "cancel": "Herstart annuleren"
         }
     },
     "addOns": {

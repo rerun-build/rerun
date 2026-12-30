@@ -342,6 +342,17 @@
             "confirmTitle": "¿Actualizar el workspace?",
             "confirmDescription": "Tu máquina se reinicia durante unos segundos. El trabajo en curso se detiene.",
             "confirm": "Actualizar"
+        },
+        "restart": {
+            "action": "Reiniciar máquina",
+            "scheduled": "Reinicio programado",
+            "title": "¿Reiniciar la máquina?",
+            "idle": "Tus coworkers se ausentan cerca de un minuto.",
+            "stops": "Reiniciar ahora detiene el trabajo en curso.",
+            "confirm": "Reiniciar",
+            "now": "Reiniciar ahora",
+            "whenIdle": "Cuando termine",
+            "cancel": "Cancelar reinicio"
         }
     },
     "addOns": {

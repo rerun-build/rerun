@@ -342,6 +342,17 @@
             "confirmTitle": "Aggiornare il workspace?",
             "confirmDescription": "La tua macchina si riavvia per qualche secondo. Il lavoro in corso si interrompe.",
             "confirm": "Aggiorna"
+        },
+        "restart": {
+            "action": "Riavvia macchina",
+            "scheduled": "Riavvio programmato",
+            "title": "Riavviare la macchina?",
+            "idle": "I tuoi coworker sono assenti per circa un minuto.",
+            "stops": "Riavviare ora interrompe il lavoro in corso.",
+            "confirm": "Riavvia",
+            "now": "Riavvia ora",
+            "whenIdle": "Al termine",
+            "cancel": "Annulla riavvio"
         }
     },
     "addOns": {

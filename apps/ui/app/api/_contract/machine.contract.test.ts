@@ -6,7 +6,7 @@ import { CONTRACT_WORKSPACE, callRoute, contractContext, expectContract } from '
 import { fakeSupabase, tableResolver, type FakeSupabase } from '@/test/supabase-fake'
 
 // The banner of the mobile Home: what the machine of the workspace has left, read as the app reads it.
-const state = vi.hoisted(() => ({ db: null as FakeSupabase | null, ctx: null as WorkspaceContext | null, health: null as unknown, reading: null as unknown, pressure: null as unknown, transition: null as unknown, update: null as unknown, started: [] as number[], starts: true }))
+const state = vi.hoisted(() => ({ db: null as FakeSupabase | null, ctx: null as WorkspaceContext | null, health: null as unknown, reading: null as unknown, pressure: null as unknown, transition: null as unknown, update: null as unknown, started: [] as number[], starts: true, restart: null as 'waiting' | 'starting' | null, asked: [] as unknown[] }))
 
 vi.mock('@/app/api/_auth/ownership', async importOriginal => (await import('@/test/mobile-contract')).ownershipMock(state, importOriginal))
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => state.db?.client }))
@@ -16,6 +16,14 @@ vi.mock('@rerun/cloud/engines', () => ({
     readMachineTransition: async () => state.transition,
     readMachineUpdate: async () => state.update,
     requestWorkspaceWake: async () => {},
+    readMachineRestart: async () => state.restart,
+    requestMachineRestart: async (workspaceId: number, mode: string) => {
+        state.asked.push([workspaceId, mode])
+        return state.starts ? 'waiting' : null
+    },
+    cancelMachineRestart: async (workspaceId: number) => {
+        state.asked.push([workspaceId, 'cancel'])
+    },
     requestMachineUpdate: async (workspaceId: number) => {
         state.started.push(workspaceId)
         return state.starts
@@ -50,6 +58,8 @@ describe('the machine banner of the mobile app', () => {
         state.update = null
         state.started = []
         state.starts = true
+        state.restart = null
+        state.asked = []
         state.health = { status: 'ok', activeAgents: 1, capabilities: [], resources: resources('ok') }
     })
 
@@ -61,13 +71,14 @@ describe('the machine banner of the mobile app', () => {
             transition: null,
             machine: { mood: 'running', size: 'small', diskGib: 20, usedDiskGib: 9, usage: { usedMemoryGib: 2, memoryGib: 8, cpuShare: 0.3, vcpus: 2 } },
             update: null,
+            restart: { waiting: false, working: false },
         })
     })
 
     it('reads a machine without a plan or a host as no line at all', async () => {
         state.reading = null
         const { GET } = await import('@/app/api/v1/machine/route')
-        expect(await expectContract(mobileApi.getMachineHealth, await callRoute(GET, mobileApi.getMachineHealth))).toEqual({ alert: null, transition: null, machine: null, update: null })
+        expect(await expectContract(mobileApi.getMachineHealth, await callRoute(GET, mobileApi.getMachineHealth))).toEqual({ alert: null, transition: null, machine: null, update: null, restart: null })
     })
 
     it('names a full memory with what the coworkers share', async () => {
@@ -78,6 +89,7 @@ describe('the machine banner of the mobile app', () => {
             alert: { kind: 'memory', diskLevel: null, diskUsedGib: null, diskGib: null, memoryLimitGb: 6.8 },
             machine: { mood: 'full', size: 'small', diskGib: 20, usedDiskGib: 9, usage: null },
             update: null,
+            restart: { waiting: false, working: false },
         })
     })
 
@@ -89,6 +101,7 @@ describe('the machine banner of the mobile app', () => {
             alert: { kind: 'disk', diskLevel: 'full', diskUsedGib: 18.5, diskGib: 20, memoryLimitGb: null },
             machine: { mood: 'full', size: 'small', diskGib: 20, usedDiskGib: 18.5, usage: null },
             update: null,
+            restart: { waiting: false, working: false },
         })
 
         state.health = new Error('timeout')
@@ -138,6 +151,35 @@ describe('the machine banner of the mobile app', () => {
         state.ctx = contractContext(state.db!, { role: 'member' })
         await expectContract(mobileApi.updateMachine, await callRoute(POST, mobileApi.updateMachine), 403)
         expect(state.started).toEqual([])
+    })
+
+    it('says a restart waits for the work in progress, for whoever manages the machine to change', async () => {
+        state.restart = 'waiting'
+        state.health = { status: 'ok', activeAgents: 1, activeRuns: 1, capabilities: [], resources: resources('ok') }
+        const { GET } = await import('@/app/api/v1/machine/route')
+        expect(await expectContract(mobileApi.getMachineHealth, await callRoute(GET, mobileApi.getMachineHealth))).toMatchObject({ transition: null, restart: { waiting: true, working: true } })
+    })
+
+    it('restarts the machine and cancels a wait, and says when it cannot restart now', async () => {
+        const { POST, DELETE } = await import('@/app/api/v1/machine/restart/route')
+        const restart = () => callRoute(POST, mobileApi.restartMachine, { body: { mode: 'idle' } })
+        const id = state.ctx!.workspace.id
+        await expectContract(mobileApi.restartMachine, await restart())
+        await expectContract(mobileApi.cancelMachineRestart, await callRoute(DELETE, mobileApi.cancelMachineRestart))
+        expect(state.asked).toEqual([[id, 'idle'], [id, 'cancel']])
+
+        state.starts = false
+        await expectContract(mobileApi.restartMachine, await restart(), 409)
+        state.starts = true
+        state.asked = []
+        state.db = fakeSupabase(tableResolver({ workspace_archives: [{ id: 'a1', workspace_id: id, status: 'archiving' }] }))
+        state.ctx = contractContext(state.db)
+        await expectContract(mobileApi.restartMachine, await restart(), 409)
+
+        state.ctx = contractContext(state.db, { role: 'member' })
+        await expectContract(mobileApi.restartMachine, await restart(), 403)
+        await expectContract(mobileApi.cancelMachineRestart, await callRoute(DELETE, mobileApi.cancelMachineRestart), 403)
+        expect(state.asked).toEqual([])
     })
 
     it('gives the welcome of a workspace asleep its stage, beside what the older builds read', async () => {

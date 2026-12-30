@@ -342,6 +342,17 @@
             "confirmTitle": "Aktualizovat prostor?",
             "confirmDescription": "Stroj se na pár sekund restartuje. Rozdělaná práce se zastaví.",
             "confirm": "Aktualizovat"
+        },
+        "restart": {
+            "action": "Restartovat stroj",
+            "scheduled": "Restart je naplánovaný",
+            "title": "Restartovat stroj?",
+            "idle": "Kolegové budou asi minutu nedostupní.",
+            "stops": "Restart teď přeruší rozdělanou práci.",
+            "confirm": "Restartovat",
+            "now": "Restartovat teď",
+            "whenIdle": "Až práce skončí",
+            "cancel": "Zrušit restart"
         }
     },
     "addOns": {

@@ -10,7 +10,7 @@ import { accountDeletionStatusSchema, appSessionSchema, backupCodeRequestSchema,
 import { agentViewSchema, boardAgentSchema, boxSchema, coworkerEmailLevelPatchSchema, coworkerEmailViewSchema, workspaceSummarySchema } from './board.js'
 import { coworkerAddressAvailabilitySchema, coworkerAddressQuerySchema } from './coworker-address.js'
 import { clientConfigSchema } from './client.js'
-import { machineHealthViewSchema, machineSaturationViewSchema } from './health.js'
+import { machineHealthViewSchema, machineRestartRequestSchema, machineSaturationViewSchema } from './health.js'
 import { healthDataViewSchema, sendHealthDaysSchema, setHealthSharingSchema } from './health-data.js'
 import { planNudgeRecordSchema, planNudgeStateSchema } from './plan-nudge.js'
 import { markWhatsNewSeenSchema, whatsNewFeedSchema, whatsNewQuerySchema } from './whats-new.js'
@@ -290,6 +290,10 @@ export const mobileApi = {
     // Restarts the machine on the latest engine, runs in progress included (whoever manages the machine). 409:
     // the update could not be started.
     updateMachine: hubEndpoint({ method: 'POST', path: '/api/v1/machine/update', response: 'none', errors: { 403: hubErrorSchema, 409: hubErrorSchema } }),
+    // Restarts the machine, at once or when its work ends (whoever manages the machine), and cancels that
+    // wait. 409: it cannot restart now.
+    restartMachine: hubEndpoint({ method: 'POST', path: '/api/v1/machine/restart', body: machineRestartRequestSchema, response: 'none', errors: { 403: hubErrorSchema, 409: hubErrorSchema } }),
+    cancelMachineRestart: hubEndpoint({ method: 'DELETE', path: '/api/v1/machine/restart', response: 'none', errors: { 403: hubErrorSchema } }),
     // The yearly Rewind of the workspace, its card as a picture, and its public page.
     getRewind: hubEndpoint({ method: 'GET', path: '/api/v1/rewind', response: rewindViewSchema }),
     getRewindCard: hubEndpoint({ method: 'GET', path: '/api/v1/rewind/card', query: rewindCardQuerySchema, response: 'bytes', errors: { 404: hubErrorSchema } }),

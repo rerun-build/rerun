@@ -25462,6 +25462,22 @@
                                             ],
                                             "type": "object"
                                         },
+                                        "restart": {
+                                            "nullable": true,
+                                            "properties": {
+                                                "waiting": {
+                                                    "type": "boolean"
+                                                },
+                                                "working": {
+                                                    "type": "boolean"
+                                                }
+                                            },
+                                            "required": [
+                                                "waiting",
+                                                "working"
+                                            ],
+                                            "type": "object"
+                                        },
                                         "transition": {
                                             "nullable": true,
                                             "properties": {
@@ -25545,6 +25561,125 @@
                     }
                 },
                 "x-mobile-api": "getMachineHealth"
+            }
+        },
+        "/api/v1/machine/restart": {
+            "delete": {
+                "parameters": [],
+                "responses": {
+                    "204": {
+                        "description": "Success"
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": {},
+                                    "properties": {
+                                        "error": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "error"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "A failure the app tells apart"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "cancelMachineRestart"
+            },
+            "post": {
+                "parameters": [],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "mode": {
+                                        "enum": [
+                                            "now",
+                                            "idle"
+                                        ],
+                                        "type": "string"
+                                    }
+                                },
+                                "required": [
+                                    "mode"
+                                ],
+                                "type": "object"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "204": {
+                        "description": "Success"
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": {},
+                                    "properties": {
+                                        "error": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "error"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "A failure the app tells apart"
+                    },
+                    "409": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": {},
+                                    "properties": {
+                                        "error": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "error"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "A failure the app tells apart"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "restartMachine"
             }
         },
         "/api/v1/machine/saturation": {

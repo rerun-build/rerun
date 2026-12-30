@@ -342,6 +342,17 @@
             "confirmTitle": "Mettre à jour le workspace ?",
             "confirmDescription": "Votre machine redémarre pendant quelques secondes. Le travail en cours s'arrête.",
             "confirm": "Mettre à jour"
+        },
+        "restart": {
+            "action": "Redémarrer la machine",
+            "scheduled": "Redémarrage programmé",
+            "title": "Redémarrer la machine ?",
+            "idle": "Vos coworkers sont absents environ une minute.",
+            "stops": "Redémarrer maintenant arrête le travail en cours.",
+            "confirm": "Redémarrer",
+            "now": "Redémarrer maintenant",
+            "whenIdle": "Une fois terminé",
+            "cancel": "Annuler le redémarrage"
         }
     },
     "addOns": {

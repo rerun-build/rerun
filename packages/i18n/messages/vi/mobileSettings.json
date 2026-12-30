@@ -342,6 +342,17 @@
             "confirmTitle": "Cập nhật workspace?",
             "confirmDescription": "Máy của bạn khởi động lại trong vài giây. Công việc đang chạy sẽ dừng.",
             "confirm": "Cập nhật"
+        },
+        "restart": {
+            "action": "Khởi động lại máy",
+            "scheduled": "Đã lên lịch khởi động lại",
+            "title": "Khởi động lại máy?",
+            "idle": "Các coworker của bạn vắng mặt khoảng một phút.",
+            "stops": "Khởi động lại ngay sẽ dừng công việc đang chạy.",
+            "confirm": "Khởi động lại",
+            "now": "Khởi động lại ngay",
+            "whenIdle": "Khi làm xong",
+            "cancel": "Hủy khởi động lại"
         }
     },
     "addOns": {

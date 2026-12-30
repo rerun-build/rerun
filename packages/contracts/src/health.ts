@@ -460,6 +460,9 @@ export const machineHealthViewSchema = z.object({
         .optional(),
     // Null on the latest engine and on a self-hosted install; left out by the hubs before it.
     update: machineUpdateSchema.nullable().optional(),
+    // `waiting`: a restart someone asked for waits for the work in progress. `working`: a restart now would
+    // cut some. Null without a machine to restart from here; left out by the hubs before it.
+    restart: z.object({ waiting: z.boolean(), working: z.boolean() }).nullable().optional(),
 })
 export type MachineHealthView = z.infer<typeof machineHealthViewSchema>
 

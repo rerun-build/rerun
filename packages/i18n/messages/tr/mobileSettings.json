@@ -342,6 +342,17 @@
             "confirmTitle": "Çalışma alanını güncelle?",
             "confirmDescription": "Makineniz birkaç saniyeliğine yeniden başlar. Devam eden işler durur.",
             "confirm": "Güncelle"
+        },
+        "restart": {
+            "action": "Makineyi yeniden başlat",
+            "scheduled": "Yeniden başlatma planlandı",
+            "title": "Makine yeniden başlatılsın mı?",
+            "idle": "Coworker'larınız yaklaşık bir dakika uzakta olur.",
+            "stops": "Şimdi yeniden başlatmak devam eden işleri durdurur.",
+            "confirm": "Yeniden başlat",
+            "now": "Şimdi yeniden başlat",
+            "whenIdle": "İşler bitince",
+            "cancel": "Başlatmayı iptal et"
         }
     },
     "addOns": {

@@ -342,6 +342,17 @@
             "confirmTitle": "Atualizar o workspace?",
             "confirmDescription": "Sua máquina reinicia por alguns segundos. O trabalho em andamento é interrompido.",
             "confirm": "Atualizar"
+        },
+        "restart": {
+            "action": "Reiniciar máquina",
+            "scheduled": "Reinício agendado",
+            "title": "Reiniciar a máquina?",
+            "idle": "Seus coworkers ficam fora por cerca de um minuto.",
+            "stops": "Reiniciar agora interrompe o trabalho em andamento.",
+            "confirm": "Reiniciar",
+            "now": "Reiniciar agora",
+            "whenIdle": "Quando terminar",
+            "cancel": "Cancelar reinício"
         }
     },
     "addOns": {

@@ -342,6 +342,17 @@
             "confirmTitle": "Actualizați spațiul de lucru?",
             "confirmDescription": "Mașina repornește timp de câteva secunde. Lucrările în curs se opresc.",
             "confirm": "Actualizați"
+        },
+        "restart": {
+            "action": "Reporniți mașina",
+            "scheduled": "Repornire programată",
+            "title": "Reporniți mașina?",
+            "idle": "Coworkerii lipsesc aproximativ un minut.",
+            "stops": "Repornirea acum oprește lucrările în curs.",
+            "confirm": "Reporniți",
+            "now": "Reporniți acum",
+            "whenIdle": "La final",
+            "cancel": "Anulați repornirea"
         }
     },
     "addOns": {
