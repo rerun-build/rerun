@@ -43,6 +43,16 @@ function refuse(status: number, error: string): Response {
     return json({ error }, status)
 }
 
+function inWords(seconds: number): string {
+    if (seconds > 90) return `${Math.ceil(seconds / 60)} minutes`
+    return seconds === 1 ? '1 second' : `${seconds} seconds`
+}
+
+function refuseUntil(retryAfter: number, what: 'reads' | 'changes'): Response {
+    const error = `Too many ${what} from this page. Try again in ${inWords(retryAfter)}.`
+    return Response.json({ error, retryAfter }, { status: 429, headers: { ...HEADERS, 'Retry-After': String(retryAfter) } })
+}
+
 async function databaseBase(database: string, workspaceId: number): Promise<string | null> {
     if (database === SHARED_DATABASE) return SPACE_DATA_BASE
     if (!isUuid(database)) return null
@@ -158,7 +168,8 @@ async function writeRow(entry: DataEntry, request: Request, origin: string, writ
     const refusal = writeRefusal(request, origin)
     if (refusal) return refusal
     if (Number(request.headers.get('content-length') ?? 0) > MAX_BODY_BYTES) return refuse(413, TOO_LARGE)
-    if (!(await claimDataWrite(entry.slug, callerIp(request.headers)))) return refuse(429, 'Too many changes from this page. Try again in a minute.')
+    const wait = await claimDataWrite(entry.slug, callerIp(request.headers))
+    if (wait !== null) return refuseUntil(wait, 'changes')
     const values = await readValues(request)
     if (values === TOO_LARGE) return refuse(413, values)
     if (typeof values === 'string') return refuse(400, values)
@@ -171,7 +182,10 @@ export async function answerDataRequest(entry: DataEntry, request: Request, path
     const [section, table, rows, rowid, ...rest] = path
     if (section !== 'tables' || rest.length > 0) return refuse(404, 'Not found.')
 
-    if (method === 'GET' && !(await claimDataRead(entry.slug, callerIp(request.headers)))) return refuse(429, 'Too many reads from this page. Try again in a minute.')
+    if (method === 'GET') {
+        const wait = await claimDataRead(entry.slug, callerIp(request.headers))
+        if (wait !== null) return refuseUntil(wait, 'reads')
+    }
 
     try {
         if (!table) {

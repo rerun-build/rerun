@@ -207,6 +207,8 @@ Limits worth knowing:
 
 - A page reads at most 200 rows per request, and a visitor makes at most 120 reads a minute.
 - A visitor adds or edits at most 30 rows a minute and 120 an hour, and a page at most 600 an hour.
+- A visitor is counted by their IP address: the tabs they keep open on the page, and the people on the same connection, share these limits.
+- The minute or the hour starts with the first request, and a refused request does not extend it. Past a limit, the page gets a `429` whose `Retry-After` header says how many seconds are left.
 - A value holds at most 10,000 characters, a row at most 50 columns and 64 KB.
 
 Only a page or a site reads tables: a PDF, an image or any other file published with tables gets none. A page built this way only reads its data once published: opened from the coworker's folder, it shows no rows.

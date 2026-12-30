@@ -43,8 +43,8 @@ beforeEach(() => {
     wakeIfAsleep.mockResolvedValue(false)
     selectMaybeSingle.mockResolvedValue({ data: { engine_agent_id: 'ana' } })
     selectMany.mockResolvedValue({ data: [{ id: COWORKER, engine_agent_id: 'ana' }] })
-    claimDataRead.mockResolvedValue(true)
-    claimDataWrite.mockResolvedValue(true)
+    claimDataRead.mockResolvedValue(null)
+    claimDataWrite.mockResolvedValue(null)
     engine.readDbTableRows.mockResolvedValue({ columns: ['name'], rows: [{ __rowid: 1, name: 'Marie' }], total: 1 })
     engine.insertDbTableRow.mockResolvedValue({ __rowid: 2, name: 'Tom' })
     engine.updateDbTableRow.mockResolvedValue({ __rowid: 1, name: 'Marie L.' })
@@ -84,7 +84,7 @@ describe('reading', () => {
     })
 
     it('slows down a visitor that reads too fast', async () => {
-        claimDataRead.mockResolvedValue(false)
+        claimDataRead.mockResolvedValue(42)
         expect((await call('GET', 'tables/clients/rows')).status).toBe(429)
         expect((await call('GET', 'tables')).status).toBe(429)
         expect(engine.readDbTableRows).not.toHaveBeenCalled()
@@ -152,14 +152,14 @@ describe('writing', () => {
     })
 
     it('takes the quota before reading the body', async () => {
-        claimDataWrite.mockResolvedValue(false)
+        claimDataWrite.mockResolvedValue(42)
         const request = new Request(`${ORIGIN}/__rerun/data/tables/clients/rows`, { method: 'POST', headers: { origin: ORIGIN, 'content-type': 'application/json' }, body: 'not json' })
         expect((await answerDataRequest(entry, request, ['tables', 'clients', 'rows'], ORIGIN)).status).toBe(429)
         expect(request.bodyUsed).toBe(false)
     })
 
     it('slows down a page that writes too fast', async () => {
-        claimDataWrite.mockResolvedValue(false)
+        claimDataWrite.mockResolvedValue(42)
         expect((await call('POST', 'tables/clients/rows', { values: { name: 'x' } })).status).toBe(429)
         expect(engine.insertDbTableRow).not.toHaveBeenCalled()
     })

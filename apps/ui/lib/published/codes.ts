@@ -8,7 +8,7 @@ import { inviteAllows } from '@/lib/published/access'
 import { workspaceLocale } from '@/lib/i18n/recipient-locale'
 import type { PublishedEntry } from '@/lib/published/gate'
 import { loadWorkspaceBrand } from '@/lib/published/gate'
-import { claimAttempt } from '@/lib/rate-limit/attempts'
+import { claimAttempt, claimOrWait } from '@/lib/rate-limit/attempts'
 import { EMAIL_SHAPE, reportBestEffortFailure } from '@rerun/contracts'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMany } from '@/supabase/supabase-helpers'
@@ -65,22 +65,23 @@ const DATA_WRITES_PER_CALLER_MINUTE = 30
 const DATA_WRITES_PER_CALLER_HOUR = 120
 const DATA_WRITES_PER_LINK_HOUR = 600
 
-export async function claimDataWrite(slug: string, ip: string): Promise<boolean> {
+// The seconds to wait before the next change, or null when this one may go through.
+export async function claimDataWrite(slug: string, ip: string): Promise<number | null> {
     const caller = callerRateKey(ip)
-    const claims = await Promise.all([
-        claimAttempt([`data-write:${slug}:${caller}`], DATA_WRITES_PER_CALLER_MINUTE, MINUTE_SECONDS),
-        claimAttempt([`data-write-hour:${slug}:${caller}`], DATA_WRITES_PER_CALLER_HOUR, HOUR_SECONDS),
-        claimAttempt([`data-write:${slug}`], DATA_WRITES_PER_LINK_HOUR, HOUR_SECONDS),
+    const waits = await Promise.all([
+        claimOrWait(`data-write:${slug}:${caller}`, DATA_WRITES_PER_CALLER_MINUTE, MINUTE_SECONDS),
+        claimOrWait(`data-write-hour:${slug}:${caller}`, DATA_WRITES_PER_CALLER_HOUR, HOUR_SECONDS),
+        claimOrWait(`data-write:${slug}`, DATA_WRITES_PER_LINK_HOUR, HOUR_SECONDS),
     ])
-    return claims.every(Boolean)
+    return Math.max(...waits.map(wait => wait ?? 0)) || null
 }
 
 // Every read reaches the workspace's machine: enough for about ten open tabs refreshing every five
 // seconds, not for a script hammering it.
 const DATA_READS_PER_CALLER_MINUTE = 120
 
-export async function claimDataRead(slug: string, ip: string): Promise<boolean> {
-    return claimAttempt([`data-read:${slug}:${callerRateKey(ip)}`], DATA_READS_PER_CALLER_MINUTE, MINUTE_SECONDS)
+export async function claimDataRead(slug: string, ip: string): Promise<number | null> {
+    return claimOrWait(`data-read:${slug}:${callerRateKey(ip)}`, DATA_READS_PER_CALLER_MINUTE, MINUTE_SECONDS)
 }
 
 export type SendOutcome = 'sent' | 'silent' | 'limited'
