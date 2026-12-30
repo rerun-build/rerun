@@ -14,6 +14,7 @@ import { isCoworkerAppSlug, type AppSlug } from '@/lib/apps/types'
 import { agentConnections, heldAccountsSignedOut } from '@/lib/apps/connections'
 import { composioUserForKey, revokeComposioAccount } from '@/lib/vault/composio'
 import { type Edition, manifestForEdition, workspaceEdition } from '@/lib/services/editions'
+import { keptReads } from '@/lib/cache/kept-reads'
 import { currentServiceSlug, hiddenSlugsOf, onlyServedInWorkspace, workspaceOfAgent } from './service-editions.service'
 import { staleAccountLabel } from '@/lib/composio/connected-account'
 import { attachVaultItem, getVaultItem, listVaultItems, patchVaultItem, createVaultItem, deleteVaultItem, detachVaultItem } from '@/lib/engine/vault-client'
@@ -88,6 +89,26 @@ export async function loadManifest(slugOrKey: string): Promise<ServiceManifest |
     const { data } = await selectSingle(supabase, 'services', ['manifest', 'enabled'] as const, { slug: parseServiceRegistryKey(slugOrKey).slug })
     if (!data || !data.enabled) return null
     return serviceManifestSchema.parse(data.manifest)
+}
+
+const KEPT_MANIFEST_MS = 60_000
+const KEPT_MANIFESTS_MAX = 2_000
+
+type ManifestRead = { failed: boolean; manifest: ServiceManifest | null; error?: unknown }
+const manifestReads = keptReads<ManifestRead>({ ttlMs: KEPT_MANIFEST_MS, failedTtlMs: 0, max: KEPT_MANIFESTS_MAX })
+
+// The manifest for the calls the engines make to a hosted app, several per connection and thousands at
+// the top of the hour (RER-2016). An app switched off in the catalog still answers them for a minute.
+export async function loadKeptManifest(slugOrKey: string): Promise<ServiceManifest | null> {
+    const { slug } = parseServiceRegistryKey(slugOrKey)
+    const { manifest, error } = await manifestReads(slug, () =>
+        loadManifest(slug).then(
+            (manifest): ManifestRead => ({ failed: manifest === null, manifest }),
+            (error: unknown): ManifestRead => ({ failed: true, manifest: null, error })
+        )
+    )
+    if (error) throw error
+    return manifest
 }
 
 // The manifest as a workspace may use it: only the ways of connecting its edition offers, none at all

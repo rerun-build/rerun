@@ -1,7 +1,7 @@
 import { after } from 'next/server'
 
 import { FOREMAN_AGENT_ID, isRecord, readCapped, SERVICE_INSTANCE_ID_RE, serviceRegistryKey } from '@rerun/contracts'
-import { loadManifest } from '@/app/api/_services/services.service'
+import { loadKeptManifest } from '@/app/api/_services/services.service'
 import { alertLostVaultEntry } from '@/app/api/_services/vault-alert.service'
 import { authenticateEngineToken, getWorkspaceConnection, type AuthenticatedWorkspace } from '@/app/api/_services/workspace-engine.service'
 import { mimeTypeOf } from '@/lib/apps/attachments'
@@ -330,7 +330,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
     if (instanceHeader && !SERVICE_INSTANCE_ID_RE.test(instanceHeader)) return new Response('Invalid x-rerun-instance', { status: 400 })
     const instanceId = instanceHeader || undefined
 
-    const manifest = await loadManifest(slug)
+    const manifest = await loadKeptManifest(slug)
     const method = manifest?.authMethods.find(m => m.kind === 'composio' && m.composio)
     if (!manifest || !method?.composio) return new Response('Unknown Composio service', { status: 404 })
     const { toolkit, allowedTools } = method.composio

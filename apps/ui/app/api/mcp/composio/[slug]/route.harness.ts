@@ -14,7 +14,10 @@ import { fakeSupabase, type FakeSupabase, type SupabaseCall } from '@/test/supab
 // apply to it.
 
 vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
-vi.mock('@/app/api/_services/services.service', () => ({ loadManifest: vi.fn() }))
+vi.mock('@/app/api/_services/services.service', () => {
+    const loadManifest = vi.fn()
+    return { loadManifest, loadKeptManifest: loadManifest }
+})
 vi.mock('@/app/api/_services/workspace-engine.service', () => ({ authenticateEngineToken: vi.fn(), getWorkspaceConnection: vi.fn() }))
 vi.mock('@/lib/services/registry', () => ({ readRegistry: vi.fn(), upsertRegistryEntry: vi.fn() }))
 vi.mock('@/lib/engine/vault-client', () => ({ getVaultItem: vi.fn(), patchVaultItem: vi.fn(async () => ({})) }))
