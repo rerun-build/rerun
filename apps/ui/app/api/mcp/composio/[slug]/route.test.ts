@@ -483,6 +483,16 @@ describe('POST /api/mcp/composio/[slug]', () => {
             })
         })
 
+        it('names the type of a file the box serves as plain bytes', async () => {
+            vi.mocked(fetchRawFile).mockResolvedValue(boxFile(1024, 'application/octet-stream'))
+
+            await POST(send('decks/offer.pptx'), context())
+
+            const mimetype = 'application/vnd.openxmlformats-officedocument.presentationml.presentation'
+            expect(uploadComposioFile).toHaveBeenCalledWith('rerun', 'GMAIL_SEND_EMAIL', 'gmail', expect.objectContaining({ name: 'offer.pptx', mimetype }))
+            expect(executeTool).toHaveBeenCalledWith('rerun', 'GMAIL_SEND_EMAIL', actingAs(composioUserId('agent-own')), expect.objectContaining({ attachment: expect.objectContaining({ mimetype }) }))
+        })
+
         it('reads an absolute path of the shared space in the shared files', async () => {
             await POST(send(['/home/rerun/rerun/shared/content/media-kit.pdf']), context())
 

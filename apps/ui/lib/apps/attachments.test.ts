@@ -2,7 +2,7 @@ import { createHmac } from 'node:crypto'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { transcribeAudio } from '@/lib/ai/transcribe'
 import { LinkupError, downloadAttachment } from '@/lib/apps/linkup/client'
-import { ATTACHMENT_URL_TTL_MS, WORKSPACE_FILE_URL_TTL_MS, attachmentUrl, audioFormatOf, mintAttachmentTicket, parseAttachmentRef, readAttachmentTicket, safeFileName, summarizeAttachments, workspaceFileUrl } from './attachments'
+import { ATTACHMENT_URL_TTL_MS, WORKSPACE_FILE_URL_TTL_MS, attachmentUrl, audioFormatOf, mimeTypeOf, mintAttachmentTicket, parseAttachmentRef, readAttachmentTicket, safeFileName, summarizeAttachments, workspaceFileUrl } from './attachments'
 
 vi.mock('@/lib/apps/linkup/client', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/apps/linkup/client')>()), downloadAttachment: vi.fn() }))
 vi.mock('@/lib/ai/transcribe', () => ({ transcribeAudio: vi.fn() }))
@@ -114,6 +114,26 @@ describe('formats and names', () => {
         expect(safeFileName('Devis 2026.pdf', 'x', 'pdf')).toBe('Devis 2026.pdf')
         expect(safeFileName(null, 'audio-3EB0C1A2', 'ogg')).toBe('audio-3EB0C1A2.ogg')
         expect(safeFileName(undefined, 'file-urn:li:digitalmediaAsset:D4E', 'pdf')).toBe('file-urnlidigitalmediaAssetD4E.pdf')
+    })
+})
+
+describe('mimeTypeOf', () => {
+    const PPTX = 'application/vnd.openxmlformats-officedocument.presentationml.presentation'
+
+    it.each([
+        ['application/pdf', 'deck.pptx', 'application/pdf'],
+        ['Text/HTML; charset=utf-8', 'page.html', 'text/html'],
+        ['application/octet-stream', 'Q4 deck.PPTX', PPTX],
+        [null, 'deck.pptx', PPTX],
+        ['binary', 'photo.heic', 'image/heic'],
+        ['application/octet-stream', 'clip.webm', 'video/webm'],
+        ['application/octet-stream', 'deck.key', 'application/vnd.apple.keynote'],
+        ['application/octet-stream', 'poster.psd', 'image/vnd.adobe.photoshop'],
+        ['application/octet-stream', 'logo.ai', 'application/illustrator'],
+        ['application/octet-stream', 'model.blend', 'application/octet-stream'],
+        ['application/octet-stream', 'README', 'application/octet-stream'],
+    ])('reads %s for %s as %s', (contentType, name, expected) => {
+        expect(mimeTypeOf(contentType, name)).toBe(expected)
     })
 })
 

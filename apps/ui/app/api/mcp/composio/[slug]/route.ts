@@ -4,6 +4,7 @@ import { FOREMAN_AGENT_ID, isRecord, readCapped, SERVICE_INSTANCE_ID_RE, service
 import { loadManifest } from '@/app/api/_services/services.service'
 import { alertLostVaultEntry } from '@/app/api/_services/vault-alert.service'
 import { authenticateEngineToken, getWorkspaceConnection, type AuthenticatedWorkspace } from '@/app/api/_services/workspace-engine.service'
+import { mimeTypeOf } from '@/lib/apps/attachments'
 import { ComposioApiError, type ComposioProject, authConfigIdFor, composioUserId, deleteConnectedAccount, executeTool, getConnectedAccount, listToolkitTools, uploadComposioFile, type ComposioExecuteResult } from '@/lib/composio/client'
 import { actingAccount, composioProjectOf, forgetPinnedAccount } from '@/lib/composio/project'
 import { missingRequestedScopes } from '@/lib/composio/connected-account'
@@ -275,8 +276,7 @@ async function uploadBoxFile(ctx: BoxFileRequest, requested: string): Promise<Co
     const bytes = res.body ? await readCapped(res.body, MAX_ATTACHMENT_BYTES) : new Uint8Array()
     if (!bytes) throw tooLarge
 
-    const contentType = res.headers.get('Content-Type')?.split(';')[0].trim() ?? ''
-    const mimetype = contentType.includes('/') ? contentType : 'application/octet-stream'
+    const mimetype = mimeTypeOf(res.headers.get('Content-Type'), name)
     const s3key = await uploadComposioFile(ctx.project, ctx.tool, ctx.toolkit, { name, mimetype, bytes })
     return { name, mimetype, s3key }
 }

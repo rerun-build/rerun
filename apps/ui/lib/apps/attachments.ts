@@ -103,6 +103,7 @@ export function workspaceFileUrl(connectionId: string, location: { base: string;
 
 // --- Formats and names ---
 
+// Read the other way too, where the first type of an extension wins: `video/webm` comes before `audio/webm`.
 const EXTENSION_BY_MIME: Record<string, string> = {
     'audio/ogg': 'ogg',
     'audio/opus': 'ogg',
@@ -115,6 +116,7 @@ const EXTENSION_BY_MIME: Record<string, string> = {
     'audio/wav': 'wav',
     'audio/x-wav': 'wav',
     'audio/wave': 'wav',
+    'video/webm': 'webm',
     'audio/webm': 'webm',
     'audio/flac': 'flac',
     'audio/x-flac': 'flac',
@@ -125,7 +127,6 @@ const EXTENSION_BY_MIME: Record<string, string> = {
     'image/heic': 'heic',
     'video/mp4': 'mp4',
     'video/quicktime': 'mov',
-    'video/webm': 'webm',
     'video/3gpp': '3gp',
     'application/pdf': 'pdf',
     'application/zip': 'zip',
@@ -137,6 +138,9 @@ const EXTENSION_BY_MIME: Record<string, string> = {
     'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': 'xlsx',
     'application/vnd.ms-powerpoint': 'ppt',
     'application/vnd.openxmlformats-officedocument.presentationml.presentation': 'pptx',
+    'application/vnd.apple.keynote': 'key',
+    'image/vnd.adobe.photoshop': 'psd',
+    'application/illustrator': 'ai',
 }
 
 const TRANSCRIPTION_FORMAT_BY_EXTENSION: Record<string, string> = { ogg: 'ogg', oga: 'ogg', opus: 'ogg', m4a: 'm4a', mp4: 'm4a', aac: 'm4a', mp3: 'mp3', wav: 'wav', webm: 'webm', flac: 'flac' }
@@ -155,10 +159,20 @@ export function attachmentExtension(mimeType: string | null | undefined, name?: 
     return extensionOfName(name) ?? EXTENSION_BY_MIME[baseMime(mimeType) ?? ''] ?? 'bin'
 }
 
+const UNKNOWN_MIME = 'application/octet-stream'
+
+// The engine serves a type for a handful of extensions only: a PowerPoint comes as a stream of bytes.
+export function mimeTypeOf(contentType: string | null | undefined, name: string): string {
+    const served = baseMime(contentType)
+    if (served?.includes('/') && served !== UNKNOWN_MIME) return served
+    const extension = extensionOfName(name)
+    return Object.entries(EXTENSION_BY_MIME).find(([, known]) => known === extension)?.[0] ?? UNKNOWN_MIME
+}
+
 // The `input_audio.format` the transcription API takes, or null when the file is not speech it reads.
 export function audioFormatOf(mimeType: string | null | undefined, name?: string | null): string | null {
     const mime = baseMime(mimeType)
-    if (mime && !mime.startsWith('audio/') && mime !== 'video/mp4' && mime !== 'application/octet-stream') return null
+    if (mime && !mime.startsWith('audio/') && mime !== 'video/mp4' && mime !== UNKNOWN_MIME) return null
     const fromMime = mime ? EXTENSION_BY_MIME[mime] : undefined
     const extension = (mime?.startsWith('audio/') ? fromMime : null) ?? extensionOfName(name) ?? fromMime
     return extension ? (TRANSCRIPTION_FORMAT_BY_EXTENSION[extension] ?? null) : null
