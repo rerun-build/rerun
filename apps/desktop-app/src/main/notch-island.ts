@@ -4,6 +4,7 @@ import { IPC_EVENTS } from '../shared/ipc-channels'
 import { clamp01 } from './coworker-dock-placement'
 import { coworkerDockState, onCoworkerDockState, setPanelFocusable, toMainWindow } from './coworker-dock'
 import { currentServer, getMainWindow, openExternal, PRELOAD_PATH } from './main-window'
+import { keepOutOfMissionControl } from './mission-control'
 import { islandBounds, islandDisplay, notchesOf, storedNotchIsland, type NotchIslandSettings } from './notch-island-placement'
 import { onQuickAskShortcutChange, quickAskShortcut, toggleQuickAsk } from './quick-ask'
 import { helperAvailable, ScreenHelper } from './remote-computer/screen/helper'
@@ -104,6 +105,7 @@ function createIslandWindow(origin: string): BrowserWindow {
     // Above the menu bar, which the island grows over.
     window.setAlwaysOnTop(true, 'status')
     window.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true, skipTransformProcessType: true })
+    keepOutOfMissionControl(window)
     window.setIgnoreMouseEvents(true, { forward: true })
     interactive = false
     pageReady = false

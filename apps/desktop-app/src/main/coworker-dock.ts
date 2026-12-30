@@ -6,6 +6,7 @@ import { clamp01, dockBounds, dockDisplay, dockMaxHeight, dropPlacement, pointIn
 import { cleanDockState, cleanRect, cleanRects } from './coworker-dock-state'
 import { currentServer, getMainWindow, openExternal, PRELOAD_PATH, showMainWindow } from './main-window'
 import { t } from './messages'
+import { keepOutOfMissionControl } from './mission-control'
 import { partitionFor } from './server'
 import { readSettings, updateSettings, type StoredCoworkerDock } from './settings'
 import { decideNavigation } from './url-policy'
@@ -148,6 +149,7 @@ function createDockWindow(origin: string): BrowserWindow {
     // Without skipTransformProcessType, Electron hides the app's Dock icon and drops it from Cmd+Tab:
     // a panel floats over full-screen apps without that.
     window.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true, skipTransformProcessType: true })
+    keepOutOfMissionControl(window)
     window.setIgnoreMouseEvents(true, { forward: true })
     interactive = false
     place(window)
