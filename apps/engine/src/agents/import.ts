@@ -23,6 +23,7 @@ import { ARCHIVE_LIMITS, ARCHIVE_ROOTS, MANIFEST_PATH, mcpAuthServers, registryC
 import { VAULT_SKILLS_MARKER } from '../vault/skills.js'
 import { readRegistry } from '../services/registry.js'
 import { parseEnvFile, writeAgentEnv } from './env.js'
+import { sanitizeImportedEnv } from './env-guard.js'
 import { readSecretFile } from '../secrets/files.js'
 import { writeConfigFile } from './config-write.js'
 import { loadAgentFromDisk } from './loader.js'
@@ -298,7 +299,7 @@ export async function importAgent(input: ImportAgentInput): Promise<AgentImportR
         const { skipped } = await extractArchive(tarball, staging)
 
         const { config, droppedMcpServers } = await readConfig(staging, id, input.name, input.displayName ?? '', input, input.dropCommandServers === true)
-        const env = await readStagedEnv(staging)
+        const env = sanitizeImportedEnv(await readStagedEnv(staging))
         // Both written before the folder lands among the agents: from then on the scheduler and every
         // read of the coworker see it, and must never see what the archive said instead.
         await writeConfigFile(resolve(staging, 'config.json'), config)

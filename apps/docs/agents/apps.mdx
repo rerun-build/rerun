@@ -219,6 +219,8 @@ A key or a header of an MCP server added to the Vault is sent to that server's h
 
 A key an app wrote when you connected it is greyed out too: change it from the **Apps** tab, so the app and its key stay in step. Only a member who manages the coworker can replace or delete a key; the others see the list with both buttons greyed out. Keys of the [Vault](/vault) are not listed here: manage them in the Vault. Deleting a coworker deletes its folder on the machine, and every one of its variables with it.
 
+A few names set how the machine starts a program, so they are never passed on from a coworker's variables, nor from a Vault secret: `NODE_OPTIONS`, `BASH_ENV`, `SHELLOPTS`, `PS4`, `GIT_SSH_COMMAND` and every name that starts with `LD_`, `DYLD_` or `BASH_FUNC_`. Set one in the command itself, or in the environment variables of the MCP server that needs it.
+
 ## Missing an app
 
 Two ways forward.

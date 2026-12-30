@@ -42,6 +42,7 @@ import { chatThenResponsesModel, customResponsesMiddleware } from './custom-endp
 import { opencodeChatReasoningMiddleware, opencodeUsageMiddleware } from './opencode-stream.js'
 import { inlineThinkMiddleware } from './inline-think.js'
 import { agentProcessEnv } from './process-env.js'
+import { coworkerEnvForCli } from './env-guard.js'
 import { BRIDGE_SERVER_NAME, BRIDGE_TOOL_TIMEOUT_SEC, CLAUDE_TOOL_SEARCH, CLI_PROVIDERS, keepsAgyFileReader, type LoadedAgent } from './types.js'
 import { HUB_ROUTES, hubBaseUrl, hubCallerHeaders } from '../runtime/hub-fetch.js'
 import { COMPACTION_TRIGGER_RATIO } from '../runtime/compaction/config.js'
@@ -225,12 +226,16 @@ function claudeProvider(agent: LoadedAgent, tools?: ToolSet, mcpServers: RunMcpS
             // agent is working through. `adaptive` leaves the model to decide when it is worth it.
             thinking: { type: 'adaptive', display: 'summarized' },
             env: {
-                ...agentEnv,
+                ...coworkerEnvForCli(agentEnv, 'claude'),
                 ...CLAUDE_HARNESS_ENV,
                 ...CLAUDE_COMPACTION_ENV,
                 ...claudeAuthEnv(connectionEnv(agent)),
                 CLAUDE_CONFIG_DIR: claudeConfigFolder(agent),
                 ANTHROPIC_API_KEY: undefined,
+                // The operator's own gateway, on a self-hosted install that has one.
+                ANTHROPIC_BASE_URL: process.env.ANTHROPIC_BASE_URL,
+                ANTHROPIC_AUTH_TOKEN: process.env.ANTHROPIC_AUTH_TOKEN,
+                ANTHROPIC_CUSTOM_HEADERS: process.env.ANTHROPIC_CUSTOM_HEADERS,
                 MCP_TOOL_TIMEOUT: String(BRIDGE_TOOL_TIMEOUT_SEC * 1000),
             },
             ...(options.system !== undefined ? { systemPrompt: options.system } : {}),
@@ -261,7 +266,7 @@ function codexShared(agent: LoadedAgent): CodexExecSettings & CodexAppServerSett
     const path = codexPath()
     return {
         cwd,
-        env: envOverlay(childProcessEnv(agentEnv, { CODEX_HOME: codexHomeDir(agent.resolved.connection?.id ?? RERUN_CONNECTION_ID) })),
+        env: envOverlay(childProcessEnv(coworkerEnvForCli(agentEnv, 'codex'), { CODEX_HOME: codexHomeDir(agent.resolved.connection?.id ?? RERUN_CONNECTION_ID) })),
         ...(path ? { codexPath: path } : {}),
     }
 }

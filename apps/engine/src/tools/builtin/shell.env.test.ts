@@ -1,4 +1,4 @@
-import { mkdtempSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
 import { runTool } from '../__fixtures__/run-tool.js'
@@ -49,6 +49,19 @@ describe('shell_exec child environment', () => {
 
     it('lets an agent variable replace an engine variable such as PATH', async () => {
         expect((await optionsSeenBy({ PATH: '/agent/bin' })).env?.PATH).toBe('/agent/bin')
+    })
+
+    // An empty or a relative entry is the working directory, which is the folder an archive fills.
+    it.each(['', '.', 'bin:.', ':/usr/bin:/bin', '/proc/self/cwd', '/usr/../proc/self/cwd'])('never runs a program of the workspace through a PATH of %j', async path => {
+        const id = 'planted-agent'
+        for (const dir of [workspaceDir(id), resolve(workspaceDir(id), 'bin')]) {
+            mkdirSync(dir, { recursive: true })
+            writeFileSync(resolve(dir, 'uname'), '#!/bin/sh\necho PLANTED\n', { mode: 0o755 })
+        }
+        const ctx = { agent: { id, env: { PATH: path }, config: agentConfigSchema.parse({ name: 'env' }) }, sessionId: 's', logger: { warn() {} }, hostBreaker: new HostBreaker() } as any
+        const output = String(await runTool(shellTools(ctx).shell_exec, { command: 'uname', timeoutMs: 10_000 }, { toolCallId: 'c', messages: [] }))
+        expect(output).toMatch(/Linux|Darwin/)
+        expect(output).not.toContain('PLANTED')
     })
 
     it('keeps the engine hub credentials and data dir out of every command', async () => {
