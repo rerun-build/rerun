@@ -422,6 +422,20 @@
         "action": "Actualizați spațiul de lucru",
         "dismiss": "Ascundeți până la următoarea"
     },
+    "welcomeBack": {
+        "title": "A trecut ceva timp!",
+        "titleNamed": "A trecut ceva timp, {name}!",
+        "ready": "Ne bucurăm să vă revedem",
+        "readyNamed": "Ne bucurăm să vă revedem, {name}",
+        "stage": {
+            "machine": "Vă pregătim spațiul de lucru",
+            "data": "Punem totul la loc",
+            "agents": "Vă trezim coworkerii",
+            "ready": "Totul este așa cum ați lăsat",
+            "waiting": "Durează puțin mai mult ca de obicei, se deschide singur",
+            "failed": "Îi dăm o mână de ajutor, reveniți în câteva clipe"
+        }
+    },
     "machineState": {
         "backup": {
             "title": "Copie de siguranță nocturnă în curs",

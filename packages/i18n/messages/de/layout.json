@@ -422,6 +422,20 @@
         "action": "Workspace aktualisieren",
         "dismiss": "Bis zum nächsten Update ausblenden"
     },
+    "welcomeBack": {
+        "title": "Lange nicht gesehen!",
+        "titleNamed": "Lange nicht gesehen, {name}!",
+        "ready": "Schön, dich wiederzusehen",
+        "readyNamed": "Schön, dich wiederzusehen, {name}",
+        "stage": {
+            "machine": "Dein Workspace wird vorbereitet",
+            "data": "Alles kommt wieder an seinen Platz",
+            "agents": "Deine Coworker werden geweckt",
+            "ready": "Alles ist, wie du es verlassen hast",
+            "waiting": "Dauert etwas länger als sonst, öffnet sich von selbst",
+            "failed": "Wir helfen gerade nach, schau gleich wieder vorbei"
+        }
+    },
     "machineState": {
         "backup": {
             "title": "Nächtliches Backup läuft",

@@ -422,6 +422,20 @@
         "action": "Atualizar workspace",
         "dismiss": "Ocultar até a próxima atualização"
     },
+    "welcomeBack": {
+        "title": "Quanto tempo!",
+        "titleNamed": "Quanto tempo, {name}!",
+        "ready": "Que bom ver você de novo",
+        "readyNamed": "Que bom ver você de novo, {name}",
+        "stage": {
+            "machine": "Preparando seu workspace",
+            "data": "Colocando tudo de volta no lugar",
+            "agents": "Acordando seus coworkers",
+            "ready": "Está tudo como você deixou",
+            "waiting": "Um pouco mais demorado que o normal, abre sozinho",
+            "failed": "Estamos dando uma ajuda, volte daqui a pouco"
+        }
+    },
     "machineState": {
         "backup": {
             "title": "Backup noturno em andamento",

@@ -40,6 +40,7 @@ import { useSessionsRealtime } from '@/hooks/useSessionsRealtime'
 import { useSpaceAccessSync } from '@/hooks/useSpaceAccessSync'
 import { useSpacesRealtime } from '@/hooks/useSpacesRealtime'
 import { useUnseenRunsSync } from '@/hooks/useUnseenRunsSync'
+import { useWorkspaceAccess } from '@/hooks/useWorkspaceAccess'
 import { useMentionsSync } from '@/hooks/useMentionsSync'
 import { useAppBootStore } from '@/stores/app-boot.store'
 import { settleLifetimeMachineCheckoutAction } from '@/ee/actions/billing.actions'
@@ -141,12 +142,15 @@ export function HomeContent({ initialSpaces = [], initialWorkspaceId = null }: {
     }, [selectedAgentWorking])
 
     // The changelog thread waits until no journey holds the screen (onboarding, template or share
-    // deep link): its thumbnail does not arrive on top.
+    // deep link): its thumbnail does not arrive on top. A workspace waking from its sleep has
+    // its welcome first.
     const brand = useBrand()
-    const changelogReady = hydrated && Boolean(workspace?.onboarded_at) && !templateLinkSlug && !shareLinkToken
+    const { asleep } = useWorkspaceAccess()
+    const settled = hydrated && !asleep
+    const changelogReady = settled && Boolean(workspace?.onboarded_at) && !templateLinkSlug && !shareLinkToken
     useChangelogFeed(user?.id, changelogReady)
     // The Rewind waits for the same moment, and tells an organization's workspace its year too.
-    useRewindLauncher(workspace?.id, hydrated && Boolean(workspace?.onboarded_at) && !templateLinkSlug && !shareLinkToken)
+    useRewindLauncher(workspace?.id, settled && Boolean(workspace?.onboarded_at) && !templateLinkSlug && !shareLinkToken)
 
     useAgentHealthSync(hydrated ? workspace?.id : undefined)
     useAgentSchedulesSync(hydrated ? workspace?.id : undefined)
@@ -199,7 +203,7 @@ export function HomeContent({ initialSpaces = [], initialWorkspaceId = null }: {
             {foremanVisible && view !== 'simple' && <ForemanDock />}
             <MachineUpdateConfirm />
             {/* The number of a trial owner, asked once right after their first coworker. */}
-            <PhoneVerifyPrompt blocked={!hydrated || foremanWaitlisted || postPaymentOpen || !!templateLinkSlug || !!shareLinkToken} />
+            <PhoneVerifyPrompt blocked={!settled || foremanWaitlisted || postPaymentOpen || !!templateLinkSlug || !!shareLinkToken} />
             {/* The capacity wall, for an account created while the engine pool is empty. It falls by
                 itself on the next load where a machine is available. */}
             <EngineWaitlistDialog open={foremanWaitlisted} />

@@ -422,6 +422,20 @@
         "action": "更新工作區",
         "dismiss": "隱藏至下次更新"
     },
+    "welcomeBack": {
+        "title": "好久不見！",
+        "titleNamed": "好久不見，{name}！",
+        "ready": "很高興再次見到您",
+        "readyNamed": "很高興再次見到您，{name}",
+        "stage": {
+            "machine": "正在準備您的工作區",
+            "data": "正在讓一切回到原位",
+            "agents": "正在喚醒您的同事",
+            "ready": "一切都和您離開時一樣",
+            "waiting": "比平常稍久一些，完成後會自動開啟",
+            "failed": "我們正在處理，請稍後再回來"
+        }
+    },
     "machineState": {
         "backup": {
             "title": "正在進行夜間備份",

@@ -490,6 +490,20 @@
         "action": "Update workspace",
         "dismiss": "Hide until the next update"
     },
+    "welcomeBack": {
+        "title": "It's been a while!",
+        "titleNamed": "It's been a while, {name}!",
+        "ready": "Good to see you again",
+        "readyNamed": "Good to see you again, {name}",
+        "stage": {
+            "machine": "Getting your workspace ready",
+            "data": "Putting everything back in place",
+            "agents": "Waking your coworkers",
+            "ready": "Everything is as you left it",
+            "waiting": "A little longer than usual, it opens on its own",
+            "failed": "We're giving it a hand, come back in a moment"
+        }
+    },
     "machineState": {
         "backup": {
             "title": "Nightly backup in progress",

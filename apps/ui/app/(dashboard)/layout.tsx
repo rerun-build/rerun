@@ -5,6 +5,7 @@ import { CoworkerLooks } from '@/components/agent/CoworkerLooks'
 import { HolidayTheme } from '@/components/festive/HolidayTheme'
 import { BoardChatSplit } from '@/components/layout/BoardChatSplit'
 import { FeatureFlagsProvider } from '@/components/layout/FeatureFlagsProvider'
+import { WelcomeBackFrame } from '@/components/machine/welcome-back/WelcomeBackFrame'
 import { WorkspaceSwitchLoader } from '@/components/layout/WorkspaceSwitchLoader'
 import { QuickAskReceiver } from '@/components/desktop-shell/QuickAskReceiver'
 import { paidAppFlags } from '@rerun/cloud/apps.server'
@@ -90,7 +91,9 @@ export default async function DashboardLayout({ children }: { children: React.Re
                             <WorkspaceViewProvider initialView={workspaceView}>
                                 <HolidayTheme snow>
                                     <CoworkerLooks>
-                                        <BoardChatSplit initialOpen={foremanOpen} initialPlacement={foremanPlacement}>{children}</BoardChatSplit>
+                                        <WelcomeBackFrame>
+                                            <BoardChatSplit initialOpen={foremanOpen} initialPlacement={foremanPlacement}>{children}</BoardChatSplit>
+                                        </WelcomeBackFrame>
                                     </CoworkerLooks>
                                 </HolidayTheme>
                                 <RerunOnly>

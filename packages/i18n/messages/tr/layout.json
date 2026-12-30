@@ -422,6 +422,20 @@
         "action": "Çalışma alanını güncelle",
         "dismiss": "Sonraki güncellemeye kadar gizle"
     },
+    "welcomeBack": {
+        "title": "Uzun zaman oldu!",
+        "titleNamed": "Uzun zaman oldu, {name}!",
+        "ready": "Sizi yeniden görmek güzel",
+        "readyNamed": "Sizi yeniden görmek güzel, {name}",
+        "stage": {
+            "machine": "Çalışma alanınız hazırlanıyor",
+            "data": "Her şey yerine yerleşiyor",
+            "agents": "Coworker'larınız uyandırılıyor",
+            "ready": "Her şey bıraktığınız gibi",
+            "waiting": "Her zamankinden biraz uzun sürüyor, kendiliğinden açılacak",
+            "failed": "Biz ilgileniyoruz, birazdan yeniden gelin"
+        }
+    },
     "machineState": {
         "backup": {
             "title": "Gece yedeklemesi sürüyor",

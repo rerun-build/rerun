@@ -422,6 +422,20 @@
         "action": "Cập nhật workspace",
         "dismiss": "Ẩn đến bản cập nhật tiếp theo"
     },
+    "welcomeBack": {
+        "title": "Lâu rồi không gặp!",
+        "titleNamed": "Lâu rồi không gặp, {name}!",
+        "ready": "Rất vui được gặp lại bạn",
+        "readyNamed": "Rất vui được gặp lại bạn, {name}",
+        "stage": {
+            "machine": "Đang chuẩn bị workspace của bạn",
+            "data": "Đang đưa mọi thứ về đúng chỗ",
+            "agents": "Đang đánh thức coworker",
+            "ready": "Mọi thứ vẫn như khi bạn rời đi",
+            "waiting": "Lâu hơn thường lệ một chút, sẽ tự mở",
+            "failed": "Chúng tôi đang xử lý, hãy quay lại sau giây lát"
+        }
+    },
     "machineState": {
         "backup": {
             "title": "Đang sao lưu hằng đêm",

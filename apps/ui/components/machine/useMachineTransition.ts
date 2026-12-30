@@ -17,18 +17,20 @@ export function useMachineAway(): MachineTransition | null {
     return transition
 }
 
-// The same, with when it comes back, and the short `back` moment once it does.
+// The same, with when it comes back, and the short `back` moment once it does. A workspace waking from
+// its sleep has a welcome of its own (WelcomeBack) in place of the card.
 export function useMachineTransition(): { state: MachineTransitionState; eta: MachineTransitionEta | null } | null {
-    const { access } = useWorkspaceAccess()
+    const { access, asleep } = useWorkspaceAccess()
     const transition = useMachineHealthStore(state => state.transition)
     const back = useMachineHealthStore(state => state.back)
 
-    const previousAccess = useRef(access)
+    const previousAccess = useRef(asleep ? 'live' : access)
     useEffect(() => {
         if (previousAccess.current === 'restoring' && access === 'live') useMachineHealthStore.getState().markBack()
-        previousAccess.current = access
-    }, [access])
+        previousAccess.current = asleep ? 'live' : access
+    }, [access, asleep])
 
+    if (asleep) return null
     if (access === 'paused') return { state: 'archived', eta: null }
     if (access === 'restoring') return { state: 'restoring', eta: { minutesLeft: null, progress: null } }
     if (transition) return { state: transition.kind, eta: { minutesLeft: transition.minutesLeft, progress: transition.progress } }

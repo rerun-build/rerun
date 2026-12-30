@@ -422,6 +422,20 @@
         "action": "워크스페이스 업데이트",
         "dismiss": "다음 업데이트까지 숨기기"
     },
+    "welcomeBack": {
+        "title": "오랜만이에요!",
+        "titleNamed": "{name}님, 오랜만이에요!",
+        "ready": "다시 만나서 반가워요",
+        "readyNamed": "{name}님, 다시 만나서 반가워요",
+        "stage": {
+            "machine": "워크스페이스를 준비하고 있어요",
+            "data": "모든 것을 제자리로 되돌리고 있어요",
+            "agents": "동료를 깨우고 있어요",
+            "ready": "모두 그대로 있어요",
+            "waiting": "평소보다 조금 더 걸려요. 자동으로 열려요",
+            "failed": "저희가 살펴보고 있어요. 잠시 후 다시 와 주세요"
+        }
+    },
     "machineState": {
         "backup": {
             "title": "야간 백업 진행 중",

@@ -1,28 +1,23 @@
 'use client'
 
 import { useRoleCan } from '@/hooks/useCan'
-import { bestEffort } from '@rerun/contracts'
 import { formatDate } from '@rerun/i18n/format'
 import { useLocale, useTranslations } from 'next-intl'
-import { useCallback, useState } from 'react'
 
-import { getWorkspaceRestoreStageAction } from '@/app/api/_actions/workspace-restore.actions'
 import { ContactManagerButton } from '@/components/brand/ContactManagerButton'
 import { MachineTransitionCard, type MachineTransitionEta, type MachineTransitionState } from '@/components/machine/MachineTransition'
 import { useMachineTransition } from '@/components/machine/useMachineTransition'
+import { useRestoreStage } from '@/components/machine/useRestoreStage'
 import { Button } from '@/components/ui/button'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
-import { useVisibleInterval } from '@/hooks/useVisibleInterval'
 import { useWorkspaceAccess } from '@/hooks/useWorkspaceAccess'
-import type { RestoreStage } from '@/lib/archive/restore-stage'
+import type { RestoreStage } from '@rerun/contracts'
 import { ExternalLinkIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 import { useBillingStore } from '@/stores/billing.store'
 import { ResumePauseButton } from '@rerun/cloud/billing.client'
 
 const RESTORE_STEPS: readonly Exclude<RestoreStage, 'waiting' | 'failed'>[] = ['machine', 'data', 'agents']
-
-const STAGE_POLL_MS = 4000
 
 // A long month: the sentences end on the date, and a short one ends on its own period in fr, de, nl, pt ("15 janv..").
 export function formatKeptUntil(date: Date, locale: string): string {
@@ -103,13 +98,6 @@ function PayManagerButton({ billingUrl }: { billingUrl: string }) {
             </a>
         </Button>
     )
-}
-
-function useRestoreStage(): RestoreStage {
-    const [stage, setStage] = useState<RestoreStage>('machine')
-    const poll = useCallback(() => bestEffort(getWorkspaceRestoreStageAction().then(next => next && setStage(next)), 'machine.restore-stage'), [])
-    useVisibleInterval(poll, STAGE_POLL_MS)
-    return stage
 }
 
 // The restore goes through its steps; one that could not land waits for a machine, and one the canary

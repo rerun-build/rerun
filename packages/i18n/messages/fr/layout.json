@@ -422,6 +422,20 @@
         "action": "Mettre à jour le workspace",
         "dismiss": "Masquer jusqu'à la prochaine"
     },
+    "welcomeBack": {
+        "title": "Ça faisait longtemps !",
+        "titleNamed": "Ça faisait longtemps, {name} !",
+        "ready": "Ravis de vous revoir",
+        "readyNamed": "Ravis de vous revoir, {name}",
+        "stage": {
+            "machine": "Votre workspace se prépare",
+            "data": "Tout se remet en place",
+            "agents": "Vos coworkers se réveillent",
+            "ready": "Tout est comme vous l'avez laissé",
+            "waiting": "Un peu plus long que d'habitude, ça s'ouvre tout seul",
+            "failed": "On lui donne un coup de main, revenez dans un instant"
+        }
+    },
     "machineState": {
         "backup": {
             "title": "Sauvegarde nocturne en cours",

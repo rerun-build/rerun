@@ -16,6 +16,9 @@ export type WorkspaceAccess = 'live' | 'paused' | 'restoring'
 
 type WorkspaceAccessState = {
     access: WorkspaceAccess
+    // Nobody used the workspace for a while and its machine was given back: it wakes behind a welcome of
+    // its own (WelcomeBack), which says nothing of an archive nor of a payment.
+    asleep: boolean
     keptUntil: Date | null
     needsMachineReason: string | null
     paymentFailed: boolean
@@ -25,7 +28,7 @@ type WorkspaceAccessState = {
     manager: WorkspaceManager | null
 }
 
-const LIVE: WorkspaceAccessState = { access: 'live', keptUntil: null, needsMachineReason: null, paymentFailed: false, pausedUntil: null, manager: null }
+const LIVE: WorkspaceAccessState = { access: 'live', asleep: false, keptUntil: null, needsMachineReason: null, paymentFailed: false, pausedUntil: null, manager: null }
 
 // A pause ends on a date, not on an event the session hears about: read the clock now and then.
 const PAUSE_CLOCK_MS = 60_000
@@ -57,10 +60,14 @@ export function useWorkspaceAccess(): WorkspaceAccessState {
         return { ...LIVE, access: 'paused', keptUntil, pausedUntil, needsMachineReason: t('pausedUntil', { date: formatDate(pausedUntil, locale, { month: 'short', day: 'numeric' }) }) }
     }
 
+    const entitled = isMachineEntitled(workspace.subscription_status)
+    if (workspace.asleep_at && entitled) return { ...LIVE, access: 'restoring', asleep: true, needsMachineReason: t('restoring') }
+
     if (!archivedAt) return LIVE
 
-    const access = isMachineEntitled(workspace.subscription_status) ? 'restoring' : 'paused'
+    const access = entitled ? 'restoring' : 'paused'
     const paymentFailed = workspace.subscription_status === 'past_due'
-    const keptUntil = new Date(new Date(archivedAt).getTime() + ARCHIVE_RETENTION_DAYS * DAY_MS)
-    return { access, keptUntil, needsMachineReason: paymentFailed ? t('paymentFailed') : t(access), paymentFailed, pausedUntil: null, manager: null }
+    // A plan that ends during a sleep starts its days of keeping then, not when it fell asleep.
+    const keptUntil = workspace.asleep_at ? null : new Date(new Date(archivedAt).getTime() + ARCHIVE_RETENTION_DAYS * DAY_MS)
+    return { ...LIVE, access, keptUntil, needsMachineReason: paymentFailed ? t('paymentFailed') : t(access), paymentFailed }
 }
