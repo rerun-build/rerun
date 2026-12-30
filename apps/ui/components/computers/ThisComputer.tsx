@@ -1,10 +1,13 @@
 'use client'
 
 import { remoteHandleFromName, type DesktopRemoteComputerState, type DesktopRemoteLink } from '@rerun/contracts'
+import { formatList } from '@rerun/i18n/format'
 import { BorderBeam } from '@rerun/ui'
+import { Appear } from '@rerun/ui/motion'
 import { GlassStatus, PanelList, PanelRow, PanelSection, PanelToggle, Skeleton, Stripes } from '@rerun/ui/primitives'
-import { useTranslations } from 'next-intl'
-import { useEffect, useState, type ReactNode } from 'react'
+import { AnimatedSize } from '@rerun/ui/steps'
+import { useLocale, useTranslations } from 'next-intl'
+import { useState, type ReactNode } from 'react'
 import { toast } from 'sonner'
 
 import { useSession } from '@/supabase/session/SessionProvider'
@@ -14,9 +17,10 @@ import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogFooter } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import { useErrorText } from '@/hooks/useErrorText'
+import { activeLinks, linkedAnywhere, linkHere } from '@/lib/computers/this-computer'
 import type { ComputerStatus } from '@/lib/computers/types'
 import { desktopShell } from '@/lib/desktop-shell/client'
-import { CheckIcon, ExternalLinkIcon, FolderIcon, MonitorIcon, MousePointer2Icon, PauseIcon, PlusIcon } from '@/lib/icons'
+import { CheckIcon, ChevronRightIcon, ExternalLinkIcon, FolderIcon, MonitorIcon, MousePointer2Icon, PauseIcon, PlusIcon } from '@/lib/icons'
 
 import { AdminCommandsSetting } from './AdminCommands'
 import { MacApps } from './MacApps'
@@ -51,14 +55,14 @@ function PermissionRow({ permission, granted, onOpen }: { permission: (typeof SC
 }
 
 // Whether the app this page runs in can switch Screen control on for this computer: an app that ships
-// the native helper, on a Mac or a Windows PC.
-export function canSetScreenHere(state: DesktopRemoteComputerState, shell: RemoteComputerShell): boolean {
+// the native helper, on a screen it can drive.
+function canSetScreenHere(state: DesktopRemoteComputerState, shell: RemoteComputerShell): boolean {
     return !!state.screen && !!shell.setScreen && !!desktopShell('remoteScreen')
 }
 
 // Screen control is switched on only on the computer itself, never from the web: macOS asks for its two
 // permissions, and coworkers are refused until both are on. Windows asks for none.
-export function ScreenControlSetting({ state, shell }: { state: DesktopRemoteComputerState; shell: RemoteComputerShell }) {
+function ScreenControlSetting({ state, shell }: { state: DesktopRemoteComputerState; shell: RemoteComputerShell }) {
     const t = useTranslations('computers.thisComputer.screen')
     const screen = state.screen
     if (!screen || !canSetScreenHere(state, shell)) return null
@@ -107,63 +111,85 @@ function statusOf(link: DesktopRemoteLink, state: DesktopRemoteComputerState): C
     return state.runningJobs > 0 ? 'busy' : 'online'
 }
 
-// The striped row of the Computers dialog that offers to link the computer the app runs on. It says
-// whether this workspace already has it, for the list to leave it out.
-export function ThisComputerLinkRow({ onLinkedChange, onLinked }: { onLinkedChange: (linked: boolean) => void; onLinked: () => Promise<void> | void }) {
+function workspacesOf(state: DesktopRemoteComputerState, locale: string): string {
+    return formatList(
+        activeLinks(state).map(link => link.workspaceName),
+        locale,
+    )
+}
+
+// The striped row that offers to link the computer the app runs on. Lent to another workspace only, it
+// also opens this computer's settings, which hold wherever it is linked.
+export function ThisComputerLinkRow({ state, onOpen, onLinked }: { state: DesktopRemoteComputerState; onOpen?: () => void; onLinked: () => Promise<void> | void }) {
     const t = useTranslations('computers.thisComputer')
-    const state = useThisComputer()
-    const { workspace } = useSession()
+    const locale = useLocale()
     const [linking, setLinking] = useState(false)
-    const linked = state && workspace ? state.links.some(link => link.workspaceId === workspace.id && link.status !== 'revoked') : null
-
-    useEffect(() => {
-        if (linked !== null) onLinkedChange(linked)
-    }, [linked, onLinkedChange])
-
-    if (!state || linked !== false) return null
     return (
         <div className="relative overflow-hidden rounded-xl">
             <Stripes fade="right" color={BRAND_STRIPES} />
             <PanelRow
                 className="relative"
+                onClick={onOpen}
                 leading={<OsTile os={state.machine.os} />}
                 title={state.machine.suggestedName}
-                description={t('offer')}
+                description={linkedAnywhere(state) ? t('linkedElsewhere', { workspaces: workspacesOf(state, locale) }) : t('offer')}
                 actions={
-                    <Button size="xs" onClick={() => setLinking(true)}>
-                        <PlusIcon className="size-3" />
-                        {t('link')}
-                    </Button>
+                    <>
+                        <Button
+                            size="xs"
+                            onClick={event => {
+                                event.stopPropagation()
+                                setLinking(true)
+                            }}
+                        >
+                            <PlusIcon className="size-3" />
+                            {t('link')}
+                        </Button>
+                        {onOpen && <ChevronRightIcon className="ms-1 size-4 text-muted-foreground" />}
+                    </>
                 }
             />
             <BorderBeam pattern="arcs" tone="brand" />
-            <LinkComputerDialog
-                open={linking}
-                onOpenChange={setLinking}
-                state={state}
-                onLinked={onLinked}
-            />
+            <LinkComputerDialog open={linking} onOpenChange={setLinking} state={state} onLinked={onLinked} />
         </div>
     )
 }
 
-// The Desktop tab of the account dialog, in the desktop app only: what this computer lends to the
-// workspace, above the app's own settings.
-export function ThisComputerSection() {
+// What this computer lends, set on the computer itself and the same for every workspace it is linked to.
+function ThisComputerSettings({ state, shell }: { state: DesktopRemoteComputerState; shell: RemoteComputerShell }) {
     const t = useTranslations('computers.thisComputer')
-    const state = useThisComputer()
-    const { workspace } = useSession()
-    const [linking, setLinking] = useState(false)
+    const locale = useLocale()
+    return (
+        <Appear initial={false} show={linkedAnywhere(state)} className="space-y-6">
+            {!state.secureStorage && <ComputerNote>{t('noKeychain')}</ComputerNote>}
+            <PanelSection label={t('lends')} description={activeLinks(state).length > 1 ? t('everywhere', { workspaces: workspacesOf(state, locale) }) : undefined}>
+                <PanelList>
+                    <PanelToggle icon={PauseIcon} title={t('pause')} description={t('pauseHint')} checked={state.paused} onCheckedChange={paused => void shell.setPaused(paused)} data-testid="computer-pause" />
+                    <ScreenControlSetting state={state} shell={shell} />
+                    <AdminCommandsHere state={state} shell={shell} />
+                    <PanelRow
+                        icon={FolderIcon}
+                        title={t('folder')}
+                        description={<span dir="ltr" className="break-all">{state.workDir}</span>}
+                        actions={
+                            <Button size="sm" variant="outline" onClick={() => void shell.chooseWorkDir()}>
+                                {t('changeFolder')}
+                            </Button>
+                        }
+                    />
+                </PanelList>
+            </PanelSection>
+            <MacAppsHere state={state} shell={shell} />
+        </Appear>
+    )
+}
+
+// The workspaces this computer is linked to, each cut from here whichever one the app has open.
+function ThisComputerLinks({ state, shell }: { state: DesktopRemoteComputerState; shell: RemoteComputerShell }) {
+    const t = useTranslations('computers.thisComputer')
+    const errorText = useErrorText()
     const [unlinking, setUnlinking] = useState<DesktopRemoteLink | null>(null)
     const [busy, setBusy] = useState(false)
-    const errorText = useErrorText()
-    const shell = remoteComputerShell()
-    if (!shell) return null
-    if (!state || !workspace) return <Skeleton className="h-16 w-full" />
-
-    // A link of this computer to the workspace open in the app: one per workspace at most.
-    const here = state.links.find(link => link.workspaceId === workspace.id && link.status !== 'revoked') ?? null
-    const elsewhere = state.links.filter(link => link !== here && link.status !== 'revoked')
 
     const unlink = async () => {
         if (!unlinking) return
@@ -179,61 +205,30 @@ export function ThisComputerSection() {
     }
 
     return (
-        <div className="space-y-6">
-            <PanelSection label={t('heading')}>
-                <PanelList>
-                    {here ? (
-                        <LinkRow link={here} state={state} />
-                    ) : (
-                        <PanelRow
-                            leading={<OsTile os={state.machine.os} />}
-                            title={state.machine.suggestedName}
-                            description={t('offerLong')}
-                            actions={
-                                <Button size="sm" onClick={() => setLinking(true)}>
-                                    <PlusIcon className="size-3.5" />
-                                    {t('link')}
-                                </Button>
-                            }
-                        />
-                    )}
-                    {elsewhere.map(link => (
-                        <LinkRow key={link.computerId} link={link} state={state} />
-                    ))}
-                </PanelList>
-            </PanelSection>
-
-            {!state.secureStorage && state.links.length > 0 && <ComputerNote>{t('noKeychain')}</ComputerNote>}
-
-            {state.links.length > 0 && (
-                <>
-                    <PanelList>
-                        <PanelToggle icon={PauseIcon} title={t('pause')} description={t('pauseHint')} checked={state.paused} onCheckedChange={paused => void shell.setPaused(paused)} data-testid="computer-pause" />
-                        <ScreenControlSetting state={state} shell={shell} />
-                        <AdminCommandsHere state={state} shell={shell} />
-                        <PanelRow
-                            icon={FolderIcon}
-                            title={t('folder')}
-                            description={<span className="break-all">{state.workDir}</span>}
-                            actions={
-                                <Button size="sm" variant="outline" onClick={() => void shell.chooseWorkDir()}>
-                                    {t('changeFolder')}
-                                </Button>
-                            }
-                        />
-                    </PanelList>
-                    <MacAppsHere state={state} shell={shell} />
-                    {here && (
-                        <div>
-                            <Button size="sm" variant="destructive" onClick={() => setUnlinking(here)}>
-                                {t('unlink')}
-                            </Button>
-                        </div>
-                    )}
-                </>
-            )}
-
-            <LinkComputerDialog open={linking} onOpenChange={setLinking} state={state} onLinked={() => {}} />
+        <>
+            <Appear initial={false} show={linkedAnywhere(state)}>
+                <PanelSection label={t('linkedTo')}>
+                    <AnimatedSize>
+                        <PanelList>
+                            {activeLinks(state).map(link => (
+                                <PanelRow
+                                    key={link.computerId}
+                                    title={<span dir="auto" className="block truncate">{link.workspaceName}</span>}
+                                    description={<ComputerHandle handle={link.handle} />}
+                                    actions={
+                                        <>
+                                            {link.status === 'connecting' ? <Skeleton className="h-4 w-14 rounded-full" /> : <ComputerStatusBadge status={statusOf(link, state)} jobs={state.runningJobs} />}
+                                            <Button size="xs" variant="outline" className="ms-2" aria-label={t('unlinkFrom', { workspace: link.workspaceName })} onClick={() => setUnlinking(link)}>
+                                                {t('unlinkConfirm')}
+                                            </Button>
+                                        </>
+                                    }
+                                />
+                            ))}
+                        </PanelList>
+                    </AnimatedSize>
+                </PanelSection>
+            </Appear>
             <ConfirmDialog
                 open={unlinking !== null}
                 onOpenChange={open => !open && setUnlinking(null)}
@@ -243,23 +238,25 @@ export function ThisComputerSection() {
                 pending={busy}
                 onConfirm={() => void unlink()}
             />
-        </div>
+        </>
     )
 }
 
-function LinkRow({ link, state }: { link: DesktopRemoteLink; state: DesktopRemoteComputerState }) {
-    const t = useTranslations('computers.thisComputer')
+// This computer on a settings page of its own: where it is linked, then what it lends.
+export function ThisComputerSection() {
+    const state = useThisComputer()
+    const { workspace } = useSession()
+    const shell = remoteComputerShell()
+    if (!shell) return null
+    if (!state || !workspace) return <Skeleton className="h-16 w-full" />
     return (
-        <PanelRow
-            leading={<OsTile os={state.machine.os} />}
-            title={link.name}
-            description={
-                <>
-                    <ComputerHandle handle={link.handle} /> {t('inWorkspace', { workspace: link.workspaceName })}
-                </>
-            }
-            actions={link.status === 'connecting' ? <Skeleton className="h-4 w-14 rounded-full" /> : <ComputerStatusBadge status={statusOf(link, state)} jobs={state.runningJobs} />}
-        />
+        <div className="space-y-6">
+            <Appear preset="collapse" initial={false} show={!linkHere(state, workspace.id)}>
+                <ThisComputerLinkRow state={state} onLinked={() => {}} />
+            </Appear>
+            <ThisComputerLinks state={state} shell={shell} />
+            <ThisComputerSettings state={state} shell={shell} />
+        </div>
     )
 }
 

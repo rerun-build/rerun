@@ -844,7 +844,7 @@
             "asleep": "Que alguien mueva el ratón en ella y vuelve a pedirlo",
             "paused": "Alguien la pausó desde la computadora",
             "offline": "La app de {brand} no se está ejecutando en ella",
-            "screenRecordingOff": "Actívalo en tu cuenta, pestaña App de escritorio",
+            "screenRecordingOff": "Actívalo en Mi cuenta, Esta computadora",
             "notShared": "Activa el control de pantalla en la app de escritorio de {brand}",
             "refused": "El coworker se detuvo ahí"
         },

@@ -8,6 +8,7 @@
         "machineUpdate.confirm.action": "Button that confirms. A verb.",
         "signIn": "Button for an anonymous visitor to sign in.",
         "settings.breadcrumb": "Accessible name of the path above the title of a settings page (Workspace settings › Team), read by screen readers.",
+        "settings.entries.thisComputer.label": "Page of My account, in the desktop app only: the settings of the computer the person is using right now.",
         "mobileApp.appStore": "Button opening the app's page on Apple's store: the store's own name, usually left as is.",
         "mobileApp.playStore": "Button opening the app's page on Google's store: the store's own name, usually left as is.",
         "paused.savedUntil": "{date} is a short date (\"Nov 12\").",
@@ -452,6 +453,10 @@
             "preferences": {
                 "label": "Preferences",
                 "description": "Language, theme and text size."
+            },
+            "thisComputer": {
+                "label": "This computer",
+                "description": "What coworkers may use on the machine you are on"
             },
             "email": {
                 "label": "Email",

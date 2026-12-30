@@ -844,7 +844,7 @@
             "asleep": "Başındaki biri fareyi oynatsın, sonra yeniden isteyin",
             "paused": "Biri bilgisayarın kendisinden duraklattı",
             "offline": "{brand} uygulaması üzerinde çalışmıyor",
-            "screenRecordingOff": "Hesabınızda, Masaüstü uygulaması sekmesinde açın",
+            "screenRecordingOff": "Hesabım, Bu bilgisayar bölümünden açın",
             "notShared": "{brand} masaüstü uygulamasında Ekran kontrolünü açın",
             "refused": "Coworker orada durdu"
         },

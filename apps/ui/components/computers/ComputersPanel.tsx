@@ -1,6 +1,6 @@
 'use client'
 
-import { activeScreenGrants, isInterpreterProgram, remoteAccessModeSchema, type RemoteAccessMode, type RemoteComputerSettingsPatch } from '@rerun/contracts'
+import { activeScreenGrants, isInterpreterProgram, remoteAccessModeSchema, type DesktopRemoteComputerState, type RemoteAccessMode, type RemoteComputerSettingsPatch } from '@rerun/contracts'
 import { formatBytes, shortRelativeTime } from '@rerun/i18n/format'
 import { PanelList, PanelRow, PanelSection, PanelToggle, Skeleton, SkeletonPanelRows } from '@rerun/ui/primitives'
 import { useLocale, useTranslations } from 'next-intl'
@@ -18,28 +18,40 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useCoworkerOptions } from '@/hooks/useCoworkerOptions'
 import { useErrorText } from '@/hooks/useErrorText'
+import { linkedAnywhere, linkHere } from '@/lib/computers/this-computer'
 import type { ComputerItem, ComputersList } from '@/lib/computers/types'
 import { desktopShell } from '@/lib/desktop-shell/client'
 import { ChevronRightIcon, DownloadIcon, FolderIcon, MonitorIcon, TerminalIcon } from '@/lib/icons'
 import { landingUrl } from '@/lib/site'
-import { cn } from '@/lib/utils'
+import { useSession } from '@/supabase/session/SessionProvider'
 
 import { AllowedChip, ComputerHandle, ComputerNote, ComputerStatusBadge, OsTile, osGlyph, osLabel } from './ComputerBits'
 import { ComputerJobs } from './ComputerJobs'
 import { CoworkerApprovals } from './CoworkerApprovals'
-import { remoteComputerShell, useThisComputer } from './link-this-computer'
+import { useThisComputer } from './link-this-computer'
 import { McpLaunches } from './McpLaunches'
 import { ScreenGrants } from './ScreenGrants'
-import { canSetScreenHere, ScreenControlSetting, ThisComputerLinkRow } from './ThisComputer'
+import { ThisComputerLinkRow } from './ThisComputer'
 
-type PanelProps = { list: ComputersList | null; error: string | null; onChanged: () => Promise<void> | void }
+type PanelProps = {
+    list: ComputersList | null
+    error: string | null
+    onChanged: () => Promise<void> | void
+    // Opens the This computer page of My account, where the computer the app runs on is set.
+    onOpenSettings: () => void
+}
 
 // The dialog of the workspace menu, next to the Vault and the AI providers: the computers linked to
 // the workspace, then one computer's settings in a drill-in.
-export function ComputersPanel({ list, error, onChanged }: PanelProps) {
+export function ComputersPanel({ list, error, onChanged, onOpenSettings }: PanelProps) {
     const t = useTranslations('computers')
     const tDetail = useTranslations('computers.detail')
     const [openId, setOpenId] = useState<string | null>(null)
+    const { workspace } = useSession()
+    const machine = useThisComputer()
+    // Until the desktop app says which computer this is, its row would pass for any other one.
+    const askingTheApp = !machine && !!desktopShell('remoteComputer')
+    const here = linkHere(machine, workspace?.id)
     const selected = list?.computers.find(computer => computer.id === openId)
     const header = selected
         ? {
@@ -63,11 +75,11 @@ export function ComputersPanel({ list, error, onChanged }: PanelProps) {
             <div className="flex min-h-0 flex-1 flex-col">
                 <PanelSteps stepKey={selected?.id ?? 'list'} depth={selected ? 1 : 0}>
                     {selected ? (
-                        <ComputerDetail computer={selected} onBack={() => setOpenId(null)} onChanged={onChanged} />
-                    ) : list === null ? (
+                        <ComputerDetail computer={selected} machine={here?.computerId === selected.id ? machine : null} onOpenSettings={onOpenSettings} onBack={() => setOpenId(null)} onChanged={onChanged} />
+                    ) : list === null || askingTheApp ? (
                         error ? <p className="p-4 text-sm text-destructive">{error}</p> : <ComputersSkeleton />
                     ) : (
-                        <ComputerList list={list} onOpen={setOpenId} onChanged={onChanged} />
+                        <ComputerList list={list} machine={machine} hereId={here?.computerId ?? null} onOpen={setOpenId} onOpenSettings={onOpenSettings} onChanged={onChanged} />
                     )}
                 </PanelSteps>
             </div>
@@ -75,11 +87,21 @@ export function ComputersPanel({ list, error, onChanged }: PanelProps) {
     )
 }
 
-function ComputerList({ list, onOpen, onChanged }: { list: ComputersList; onOpen: (id: string) => void; onChanged: () => Promise<void> | void }) {
+type ListProps = {
+    list: ComputersList
+    machine: DesktopRemoteComputerState | null
+    hereId: string | null
+    onOpen: (id: string) => void
+    onOpenSettings: () => void
+    onChanged: () => Promise<void> | void
+}
+
+function ComputerList({ list, machine, hereId, onOpen, onOpenSettings, onChanged }: ListProps) {
     const t = useTranslations('computers')
     const inDesktopApp = !!desktopShell('remoteComputer')
-    const [thisOneLinked, setThisOneLinked] = useState<boolean | null>(null)
-    const offerThisOne = inDesktopApp && thisOneLinked === false
+    const thisOne = list.computers.find(computer => computer.id === hereId)
+    const others = list.computers.filter(computer => computer !== thisOne)
+    const offered = machine && !hereId ? machine : null
 
     if (list.computers.length === 0 && !inDesktopApp) {
         return (
@@ -93,23 +115,22 @@ function ComputerList({ list, onOpen, onChanged }: { list: ComputersList; onOpen
         <PanelScroller className="space-y-6 p-4">
             {list.engine === 'needs-update' && <ComputerNote>{t('engineNeedsUpdate')}</ComputerNote>}
             {list.engine === 'unreachable' && <ComputerNote tone="neutral">{t('engineUnreachable')}</ComputerNote>}
-            {inDesktopApp && (
-                <div className={cn(!offerThisOne && 'hidden')}>
-                    <PanelSection label={t('thisComputer.heading')}>
-                        <ThisComputerLinkRow onLinkedChange={setThisOneLinked} onLinked={onChanged} />
-                    </PanelSection>
-                </div>
+            {(offered || thisOne) && (
+                <PanelSection label={t('thisComputer.heading')}>
+                    {offered && <ThisComputerLinkRow state={offered} onOpen={linkedAnywhere(offered) ? onOpenSettings : undefined} onLinked={onChanged} />}
+                    {thisOne && <ComputerRow computer={thisOne} onClick={() => onOpen(thisOne.id)} />}
+                </PanelSection>
             )}
-            {list.computers.length > 0 && (
-                <PanelSection label={t('linked')}>
+            {others.length > 0 && (
+                <PanelSection label={thisOne ? t('otherComputers') : t('linked')}>
                     <PanelList>
-                        {list.computers.map(computer => (
+                        {others.map(computer => (
                             <ComputerRow key={computer.id} computer={computer} onClick={() => onOpen(computer.id)} />
                         ))}
                     </PanelList>
                 </PanelSection>
             )}
-            {list.computers.length === 0 && !offerThisOne && thisOneLinked !== null && <EmptyComputers />}
+            {list.computers.length === 0 && !offered && <EmptyComputers />}
             {!inDesktopApp && (
                 <p className="flex flex-wrap items-center justify-center gap-x-1 text-xs text-muted-foreground">
                     {t('linkFromApp')}
@@ -184,7 +205,16 @@ function ComputersSkeleton() {
     )
 }
 
-function ComputerDetail({ computer, onBack, onChanged }: { computer: ComputerItem; onBack: () => void; onChanged: () => Promise<void> | void }) {
+type DetailProps = {
+    computer: ComputerItem
+    // Set when it is the computer the app runs on.
+    machine: DesktopRemoteComputerState | null
+    onOpenSettings: () => void
+    onBack: () => void
+    onChanged: () => Promise<void> | void
+}
+
+function ComputerDetail({ computer, machine, onOpenSettings, onBack, onChanged }: DetailProps) {
     const t = useTranslations('computers')
     const tDetail = useTranslations('computers.detail')
     const locale = useLocale()
@@ -249,12 +279,26 @@ function ComputerDetail({ computer, onBack, onChanged }: { computer: ComputerIte
 
     const facts = computer.facts
     const hardware = hardwareOf(computer)
+    const screenGrants = activeScreenGrants(settings?.screenGrants ?? [], new Date()).filter(grant => !removedGrants.includes(grant.id))
 
     return (
         <div className="flex min-h-0 flex-1 flex-col">
             <PanelScroller className="space-y-6 p-4">
                 {computer.status === 'offline' && <ComputerNote tone="neutral">{computer.lastSeenAt ? tDetail('offlineSince', { when: shortRelativeTime(computer.lastSeenAt, locale) }) : tDetail('neverConnected')}</ComputerNote>}
                 {computer.status === 'paused' && <ComputerNote>{tDetail('paused')}</ComputerNote>}
+
+                {machine && (
+                    <PanelRow
+                        icon={osGlyph(computer.os)}
+                        title={tDetail('openSettings', { os: computer.os })}
+                        description={tDetail('openSettingsHint')}
+                        actions={
+                            <Button size="sm" variant="outline" onClick={onOpenSettings}>
+                                {tDetail('open')}
+                            </Button>
+                        }
+                    />
+                )}
 
                 <ComputerJobs computerId={computer.id} online={computer.status !== 'offline'} />
 
@@ -329,18 +373,12 @@ function ComputerDetail({ computer, onBack, onChanged }: { computer: ComputerIte
                     </PanelSection>
                 )}
 
-                <PanelSection label={tDetail('screen')}>
-                    <ScreenOfComputer computer={computer} />
-                    {settings && (
-                        <ScreenGrants
-                            grants={activeScreenGrants(settings.screenGrants, new Date())
-                                .filter(grant => !removedGrants.includes(grant.id))
-                                .map(({ id, agentName, app, title, until }) => ({ id, coworker: agentName, app, title, until }))}
-                            reason={reason}
-                            onRemove={id => void removeKept(id, removeScreenGrantAction)}
-                        />
-                    )}
-                </PanelSection>
+                {(!machine || screenGrants.length > 0) && (
+                    <PanelSection label={tDetail('screen')}>
+                        {!machine && <p className="text-xs text-muted-foreground">{computer.capabilities.includes('screen') ? tDetail('screenOn') : tDetail('screenOff')}</p>}
+                        {settings && <ScreenGrants grants={screenGrants.map(({ id, agentName, app, title, until }) => ({ id, coworker: agentName, app, title, until }))} reason={reason} onRemove={id => void removeKept(id, removeScreenGrantAction)} />}
+                    </PanelSection>
+                )}
 
                 {settings && settings.mcpLaunches.some(launch => !removedGrants.includes(launch.id)) && (
                     <PanelSection label={tDetail('mcpLaunches.title')}>
@@ -368,7 +406,7 @@ function ComputerDetail({ computer, onBack, onChanged }: { computer: ComputerIte
                                 </>
                             )}
                             <dt className="text-muted-foreground">{tDetail('folder')}</dt>
-                            <dd className="truncate font-mono">{facts.workDir}</dd>
+                            <dd className="truncate font-mono"><bdi dir="ltr">{facts.workDir}</bdi></dd>
                         </dl>
                         {facts.software && facts.software.length > 0 && (
                             <div className="flex flex-wrap gap-1 pt-1">
@@ -383,26 +421,16 @@ function ComputerDetail({ computer, onBack, onChanged }: { computer: ComputerIte
                 )}
             </PanelScroller>
 
-            <div className="border-t p-3">
-                <TooltipDisabledReason reason={readOnly ? t('managersOnly') : undefined}>
-                    <Button variant="destructive" size="sm" disabled={readOnly} onClick={() => setConfirmRemove(true)}>
-                        {tDetail('remove')}
-                    </Button>
-                </TooltipDisabledReason>
-            </div>
+            {!machine && (
+                <div className="border-t p-3">
+                    <TooltipDisabledReason reason={readOnly ? t('managersOnly') : undefined}>
+                        <Button variant="destructive" size="sm" disabled={readOnly} onClick={() => setConfirmRemove(true)}>
+                            {tDetail('remove')}
+                        </Button>
+                    </TooltipDisabledReason>
+                </div>
+            )}
             <ConfirmDialog open={confirmRemove} onOpenChange={setConfirmRemove} title={tDetail('removeTitle', { name: computer.name })} description={tDetail('removeBody')} confirmLabel={tDetail('removeConfirm')} pending={removing} onConfirm={() => void remove()} />
         </div>
     )
-}
-
-// The computer the desktop app runs on gets the switch itself: telling its owner to go to the app they
-// are already in leaves them nowhere to click.
-function ScreenOfComputer({ computer }: { computer: ComputerItem }) {
-    const tDetail = useTranslations('computers.detail')
-    const machine = useThisComputer()
-    const shell = remoteComputerShell()
-    if (shell && !machine) return <Skeleton className="h-9 w-full" />
-    const isThisComputer = machine?.links.some(link => link.computerId === computer.id && link.status !== 'revoked') ?? false
-    if (isThisComputer && machine && shell && canSetScreenHere(machine, shell)) return <ScreenControlSetting state={machine} shell={shell} />
-    return <p className="text-xs text-muted-foreground">{computer.capabilities.includes('screen') ? tDetail('screenOn') : tDetail('screenOff')}</p>
 }

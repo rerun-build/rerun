@@ -7,23 +7,26 @@ import type { SettingsEntry, SettingsGroup } from '@/components/settings/setting
 import { useWorkspaceFeatures } from '@/components/workspace/workspace-features'
 import { useCan } from '@/hooks/useCan'
 import { useCanRefer } from '@/hooks/useCanRefer'
-import { AlertTriangle, BarChart3Icon, BellIcon, CreditCardIcon, KeyIcon, LockKeyholeIcon, MailIcon, ScrollTextIcon, ServerIcon, Settings2Icon, ShieldCheck, UserCogIcon, SunMoonIcon, UserPlus, UserRoundIcon, UsersIcon, WebhookIcon } from '@/lib/icons'
+import { AlertTriangle, BarChart3Icon, BellIcon, CreditCardIcon, KeyIcon, LockKeyholeIcon, MailIcon, MonitorIcon, ScrollTextIcon, ServerIcon, Settings2Icon, ShieldCheck, UserCogIcon, SunMoonIcon, UserPlus, UserRoundIcon, UsersIcon, WebhookIcon } from '@/lib/icons'
+import { desktopShell } from '@/lib/desktop-shell/client'
 import { settingsScopeOf, type SettingsPage } from '@/lib/settings/panels'
 import { useBillingStore } from '@/stores/billing.store'
 import { useSettingsStore } from '@/stores/settings.store'
 import { useSession } from '@/supabase/session/SessionProvider'
 import { BILLING_ENABLED, coworkerDomainOffer, isWorkspaceApiEntitled } from '@rerun/cloud/billing'
 import { isWhiteLabel } from '@rerun/contracts'
+import { useClientValue } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
 
-type EntryText = 'general' | 'privacy' | 'members' | 'roles' | 'billing' | 'usage' | 'storage' | 'email' | 'apiKeys' | 'webhooks' | 'auditLog' | 'profile' | 'invite' | 'security' | 'coworkerNotifications' | 'alerts' | 'emails' | 'preferences'
+type EntryText = 'general' | 'privacy' | 'members' | 'roles' | 'billing' | 'usage' | 'storage' | 'email' | 'apiKeys' | 'webhooks' | 'auditLog' | 'profile' | 'invite' | 'security' | 'coworkerNotifications' | 'alerts' | 'emails' | 'preferences' | 'thisComputer'
 
 type EntryExtra = Pick<SettingsEntry, 'disabledReason' | 'action'>
 
 // The entries follow what the workspace menu used to offer, under the same conditions: an entry the
 // workspace cannot have is left out, one the person may not use is shown greyed with its reason.
 // Brain, the Vault, the AI providers and the Computers stay in the workspace menu: they are what the
-// coworkers work with, not settings. One flat list per side under group titles, never a page holding
+// coworkers work with, not settings. What the computer the app runs on lends is one: it holds in every
+// workspace the computer is linked to. One flat list per side under group titles, never a page holding
 // a list of its own pages.
 export function useSettingsEntries(): SettingsEntry[] {
     const t = useTranslations('layout.settings.entries')
@@ -40,6 +43,7 @@ export function useSettingsEntries(): SettingsEntry[] {
     const closeSettings = useSettingsStore(s => s.setOpen)
     const whiteLabel = isWhiteLabel(useBrand())
     const canRefer = useCanRefer()
+    const lendsThisComputer = useClientValue(() => desktopShell('remoteComputer') !== null, false)
 
     const noWorkspace = !workspace
     const managed = manager !== null
@@ -91,6 +95,7 @@ export function useSettingsEntries(): SettingsEntry[] {
         // organization's clients get neither Rerun's news nor its billing notices.
         !whiteLabel && entry('emails', 'account', MailIcon, 'emails'),
         entry('preferences', 'account', SunMoonIcon, 'preferences'),
+        lendsThisComputer && entry('this_computer', 'account', MonitorIcon, 'thisComputer'),
     ]
 
     return [...workspaceEntries, ...accountEntries].filter(item => item !== false)

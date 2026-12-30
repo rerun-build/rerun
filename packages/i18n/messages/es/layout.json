@@ -385,6 +385,10 @@
                 "label": "Preferencias",
                 "description": "Idioma, tema y tamaño del texto."
             },
+            "thisComputer": {
+                "label": "Esta computadora",
+                "description": "Lo que los coworkers pueden usar en el equipo en el que estás"
+            },
             "email": {
                 "label": "Correo",
                 "description": "Direcciones de tus coworkers."

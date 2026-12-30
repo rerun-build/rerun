@@ -385,6 +385,10 @@
                 "label": "Tùy chọn",
                 "description": "Ngôn ngữ, giao diện và cỡ chữ."
             },
+            "thisComputer": {
+                "label": "Máy tính này",
+                "description": "Những gì coworker được dùng trên máy tính bạn đang ngồi"
+            },
             "email": {
                 "label": "Email",
                 "description": "Địa chỉ của các coworker."

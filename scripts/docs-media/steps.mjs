@@ -41,19 +41,31 @@ export async function panelAround(page, inner) {
 }
 
 // The desktop app hands the page a `window.rerunShell`: a stand-in with the same shape lets the
-// browser show the screens only the app shows. `remote` is this computer as the app sees it.
-export async function asDesktopApp(page, { remote } = {}) {
+// browser show the screens only the app shows. `remote` is this computer as the app sees it, not linked by default.
+export async function asDesktopApp(page, { remote = {} } = {}) {
     await page.addInitScript((remote) => {
         const noop = () => {}
         const unsubscribe = () => noop
         let settings = { openAtLogin: true, closeToTray: true, quickAsk: true, quickAskShortcut: 'Shift+Command+Space', quickAskVoiceShortcut: 'Alt+Shift+Space', coworkerDock: true, linkTarget: 'browser', animateWhenUnfocused: true }
-        const remoteState = remote && { links: remote.links, paused: false, workDir: remote.workDir, secureStorage: true, runningJobs: 0, machine: remote.machine }
+        const remoteState = {
+            links: [],
+            paused: false,
+            secureStorage: true,
+            runningJobs: 0,
+            workDir: '/Users/studio/Rerun',
+            machine: { hostname: 'studio-mac.local', os: 'mac', arch: 'arm64', suggestedName: 'Studio Mac' },
+            screen: null,
+            admin: null,
+            macApps: null,
+            ...remote,
+        }
+        const remoteSetters = Object.fromEntries(['link', 'unlink', 'setPaused', 'chooseWorkDir', 'setScreen', 'openScreenPermission', 'setAdmin', 'saveAdminPassword', 'forgetAdminPassword', 'setMacApp', 'openMacAppPermission'].map((name) => [name, async () => remoteState]))
         window.rerunShell = {
             apiVersion: 1,
             version: '0.9.0',
             platform: 'mac',
             channel: 'stable',
-            capabilities: ['window', 'links', 'update', 'notifications', 'badge', 'settings', 'locale', 'quickAsk', 'quickAskShortcut', 'quickAskVoice', 'quickAskVoiceShortcut', 'browser', ...(remote ? ['remoteComputer'] : [])],
+            capabilities: ['window', 'links', 'update', 'notifications', 'badge', 'settings', 'locale', 'quickAsk', 'quickAskShortcut', 'quickAskVoice', 'quickAskVoiceShortcut', 'browser', 'remoteComputer', 'remoteScreen'],
             window: { getState: async () => ({ focused: true, visible: true, fullscreen: false, maximized: false }), onState: unsubscribe, setChrome: noop },
             find: { open: noop },
             links: { openExternal: async () => true },
@@ -78,9 +90,7 @@ export async function asDesktopApp(page, { remote } = {}) {
                 onShortcut: unsubscribe,
                 onHidden: unsubscribe,
             },
-            ...(remoteState
-                ? { remoteComputer: { getState: async () => remoteState, onState: unsubscribe, link: async () => remoteState, unlink: async () => remoteState, setPaused: async () => remoteState, chooseWorkDir: async () => remoteState } }
-                : {}),
+            remoteComputer: { getState: async () => remoteState, onState: unsubscribe, ...remoteSetters },
         }
-    }, remote ?? null)
+    }, remote)
 }

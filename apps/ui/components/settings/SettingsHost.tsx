@@ -3,6 +3,7 @@
 import { ApiKeysPage } from '@/components/dialogs/ApiKeysPage'
 import { WebhooksPage } from '@/components/dialogs/webhooks/WebhooksPage'
 import { AuditLogPage } from '@/components/audit/AuditLogPanel'
+import { ThisComputerSection } from '@/components/computers/ThisComputer'
 import { SecurityTab } from '@/components/account/SecurityTab'
 import { CoworkerNotificationsPage, RunAlertsPage } from '@/components/notifications/settings/NotificationsPage'
 import { AccountEmailsPage, AccountPreferencesPage, AccountProfilePage } from '@/components/settings/AccountSettingsPages'
@@ -134,6 +135,12 @@ function SettingsPageContent({ page, workspaceName, fallbackIconUrl, onClose }: 
             return <AccountEmailsPage />
         case 'preferences':
             return <AccountPreferencesPage />
+        case 'this_computer':
+            return (
+                <div className="px-4 py-5">
+                    <ThisComputerSection />
+                </div>
+            )
         default:
             return null
     }

@@ -385,6 +385,10 @@
                 "label": "環境設定",
                 "description": "言語、テーマ、文字サイズ。"
             },
+            "thisComputer": {
+                "label": "このコンピューター",
+                "description": "今お使いのコンピューターでコワーカーが使えるもの"
+            },
             "email": {
                 "label": "メール",
                 "description": "コワーカーのアドレス。"

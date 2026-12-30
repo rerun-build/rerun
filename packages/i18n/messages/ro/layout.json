@@ -385,6 +385,10 @@
                 "label": "Preferințe",
                 "description": "Limbă, temă și dimensiunea textului."
             },
+            "thisComputer": {
+                "label": "Acest computer",
+                "description": "Ce pot folosi coworkerii pe computerul la care sunteți"
+            },
             "email": {
                 "label": "E-mail",
                 "description": "Adresele coworkerilor."

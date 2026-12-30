@@ -844,7 +844,7 @@
             "asleep": "请有人在电脑前移动鼠标，然后再次请求",
             "paused": "有人在这台电脑上将其暂停",
             "offline": "{brand} 应用未在其上运行",
-            "screenRecordingOff": "请在您的账号的“桌面应用”标签页中开启",
+            "screenRecordingOff": "请在“我的账号”的“这台电脑”中开启",
             "notShared": "请在 {brand} 桌面应用中开启屏幕控制",
             "refused": "同事在此处停止了"
         },

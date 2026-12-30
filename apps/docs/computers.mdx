@@ -12,8 +12,10 @@ The coworker stays where it is. The computer only runs what it is asked, and onl
 ## Link a computer
 
 1. Install the [desktop app](/desktop-app) on the computer and sign in.
-2. Click your name at the foot of the list on the left (on the board or a phone: the workspace pill, then your name at the foot of its menu), then **Preferences**: **Desktop app** is its last section.
-3. Under **This computer**, click **Link**, give the computer a name and click **Link**.
+2. In the app, click your name at the foot of the list on the left (on the board or a phone: the workspace pill, then your name at the foot of its menu), then **This computer**. The page is only there in the desktop app.
+3. Click **Link**, give the computer a name and click **Link**.
+
+The same **Link** waits at the top of **Computers**, in the workspace menu. A computer can be linked to several workspaces: open each one in the app and link it there. **This computer** lists them under **Linked to**. **Pause**, **Screen control**, **Admin commands**, the **Working folder** and **Mac apps** are set there once, for every workspace the computer is linked to.
 
 A coworker that needs your computer while none is linked asks for it in the chat: in the desktop app, the card holds the same form, with the computer's name filled in, and **Link this computer** links it in one click; the coworker then picks up its task. On the web, the card offers to get the desktop app, and waits in the conversation until you open it there. **Not now** leaves the computer unlinked, and the coworker goes on without it. The workspaces of a white label organization do not show this card.
 
@@ -68,7 +70,7 @@ The mode of a coworker covers its commands and files in a chat, its routines and
 
 On a Mac or a Linux computer, a coworker can run `sudo` commands once you allow it, on that computer:
 
-1. In **Preferences**, **Desktop app** section, under **This computer**, switch **Admin commands** on.
+1. In **My account** > **This computer**, switch **Admin commands** on.
 2. Type the password `sudo` asks you for, and click **Save**. The app checks it with `sudo` first, then keeps it in your system's keychain. It never leaves the computer: it is not sent to Rerun nor shown in a chat. A wrong password is not kept.
 
 A `sudo` command then follows the approval mode of the coworker that runs it (its own, or the computer's), like any command that hides what it runs: a card every time in **Ask, then remember** and **Ask every time**, no card in **Full access**, where a schedule can run it too. Like any card, anyone in the workspace who can see the conversation can approve it, and a workspace admin can give the computer, or one coworker on it, **Full access**: with **Admin commands** on, they can all run commands as an administrator there. Switch it on only on a computer where that is fine with you.
@@ -131,7 +133,7 @@ On a Mac, a Windows PC or a Linux desktop, a coworker can use one window of your
 
 The windows of the Rerun desktop app itself are never offered: your approvals and settings live there, so you change them yourself. A coworker that needs one changed tells you which and where.
 
-**Turn it on, on the computer.** In **Preferences**, **Desktop app** section, under **This computer**, switch **Screen control** on. The same switch shows under **Screen** when you open this computer in the **Computers** dialog of the desktop app. It can only be turned on from the computer itself, never from the web. Windows and Linux ask for nothing more. macOS then asks for two permissions, and the section shows both:
+**Turn it on, on the computer.** In **My account** > **This computer**, switch **Screen control** on. It can only be turned on from the computer itself, never from the web. Windows and Linux ask for nothing more. macOS then asks for two permissions, and the page shows both:
 
 - **Screen Recording**, to see the window you pick.
 - **Accessibility**, to click and type in it.
@@ -163,7 +165,7 @@ On Linux, screen control works in an X11 session. In a Wayland session (the defa
 
 On a Mac, your coworkers can use your own **Reminders**, **Notes**, **Messages**, **Mail**, **Contacts** and **Calendar**: add a reminder that shows up on your iPhone, read a note, answer a text, look up a number. Each app is off until you turn it on, on the Mac itself.
 
-**Turn them on, on the Mac.** In **Preferences**, **Desktop app** section, under **This computer**, **Mac apps** lists the six apps: switch on the ones your coworkers may use, or **Turn all on**. macOS then asks for what each one needs, and the list shows it under the app:
+**Turn them on, on the Mac.** In **My account** > **This computer**, **Mac apps** lists the six apps: switch on the ones your coworkers may use, or **Turn all on**. macOS then asks for what each one needs, and the list shows it under the app:
 
 - **Reminders**, **Calendars** and **Contacts**: macOS asks the first time you turn the app on.
 - **Automation**, for Notes, Mail and Messages: macOS asks when you turn the app on (Rerun opens it in the background to ask), or else the first time a coworker uses it.
@@ -190,24 +192,28 @@ The Apple Calendar app of the [Vault](/vault) stays: it reaches your iCloud cale
 
 ## See your computers
 
-Open the workspace menu and click **Computers**. Each computer says whether it is online, paused or offline, and when it was last seen. Click one to see its machine (system, processor or graphics card, memory, working folder, and the programs found on it) and its approval settings.
+Open the workspace menu and click **Computers**. Each computer says whether it is online, paused or offline, and when it was last seen. Click one to see its machine (system, processor or graphics card, memory, working folder, and the programs found on it) and its approval settings. In the desktop app, the computer you are on comes first, under **This computer**, and **Open** takes you to its settings page.
 
 <Shot src="/images/computers/computers-list" alt="The Computers window with one linked computer, Studio Mac, offline and last seen 25 minutes ago" />
 
 <Shot src="/images/computers/computer-detail" alt="Studio Mac opened in Computers: its machine, the programs found on it, its approval mode set to Ask, then remember, and the programs always allowed" />
 
-An admin, or the person who linked a computer, can change its settings and remove it. Removing it stops everything at once: the computer can be linked again from the desktop app.
+An admin, or the person who linked a computer, can change its settings and remove it with **Remove computer**. Removing it stops everything at once: the computer can be linked again from the desktop app.
+
+On the computer itself, unlink it from **My account** > **This computer**: each workspace under **Linked to** has its own **Unlink**, and the others keep the computer.
+
+<Shot src="/images/computers/this-computer" alt="The This computer page of My account: Studio Mac linked to Acme Studio, then Pause, Screen control, Admin commands, the working folder and the Mac apps" />
 
 ## On the computer
 
-In the **Desktop** tab of the app, under **This computer**:
+In the desktop app, under **My account** > **This computer**:
 
 - **Pause** stops everything the coworkers run there and refuses anything new until you resume. The menu of the Rerun icon (right-click it, in the menu bar on a Mac) pauses and resumes too.
 - **Screen control** (Mac, Windows and Linux) lets a coworker use one window of your screen, with your yes for one session or for longer. See [Let a coworker use a window](#let-a-coworker-use-a-window).
 - **Admin commands** (Mac and Linux) lets a coworker run `sudo`, with the password kept in your keychain. See [Run commands as an administrator](#run-commands-as-an-administrator).
 - **Mac apps** (Mac) lets coworkers use your Reminders, Notes, Messages, Mail, Contacts and Calendar, each one turned on here. See [Use the apps of your Mac](#use-the-apps-of-your-mac).
 - **Working folder** is where commands start and files land, `~/Rerun` unless you change it.
-- **Unlink this computer** removes it from the workspace, from the computer itself.
+- **Linked to** lists the workspaces the computer is linked to: **Unlink** removes it from that one, and the others keep it.
 
 While a computer is linked, the app keeps running when you close its window, so your coworkers can still reach it. Quit it from the menu of its icon (right-click it).
 

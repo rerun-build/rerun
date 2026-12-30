@@ -385,6 +385,10 @@
                 "label": "Tercihler",
                 "description": "Dil, tema ve metin boyutu."
             },
+            "thisComputer": {
+                "label": "Bu bilgisayar",
+                "description": "Coworker'ların şu an kullandığınız bilgisayarda kullanabilecekleri"
+            },
             "email": {
                 "label": "E-posta",
                 "description": "Coworker'larınızın adresleri."

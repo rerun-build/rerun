@@ -127,4 +127,16 @@ describe('the card that asks to link a computer', () => {
         expect(desktop.link).not.toHaveBeenCalled()
         expect(onReply).toHaveBeenCalledWith(serializeComputerLinked({ handle: 'studio-pc' }))
     })
+
+    it('links the computer again when its link to the workspace was revoked, or is to another one', async () => {
+        onDesktop([
+            { workspaceId: 'ws-1', status: 'revoked', handle: 'studio-pc' },
+            { workspaceId: 'ws-2', status: 'online', handle: 'other-pc' },
+        ])
+        desktop.link.mockResolvedValue({ handle: 'leas-macbook-pro' })
+        render()
+        await click('Link this computer')
+        expect(desktop.link).toHaveBeenCalledTimes(1)
+        expect(onReply).not.toHaveBeenCalled()
+    })
 })

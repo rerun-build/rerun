@@ -982,7 +982,7 @@
             "asleep": "Someone at it moves the mouse, then ask again",
             "paused": "Someone paused it from the computer",
             "offline": "The {brand} app is not running on it",
-            "screenRecordingOff": "Turn it on in your account, Desktop app tab",
+            "screenRecordingOff": "Turn it on in My account, This computer",
             "notShared": "Turn Screen control on in the {brand} desktop app",
             "refused": "The coworker stopped there"
         },

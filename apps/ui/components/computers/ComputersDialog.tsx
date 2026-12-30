@@ -2,6 +2,7 @@
 
 import { PanelDialogContent } from '@/components/dialogs/PanelDialogContent'
 import { Dialog } from '@/components/ui/dialog'
+import { useSettingsStore } from '@/stores/settings.store'
 
 import { ComputersPanel } from './ComputersPanel'
 import { useComputers } from './useComputers'
@@ -10,10 +11,15 @@ import { useComputers } from './useComputers'
 // machine, never to a Box.
 export function ComputersDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
     const { list, error, reload } = useComputers(open)
+    const openSettings = useSettingsStore(s => s.openSettings)
+    const openThisComputer = () => {
+        onOpenChange(false)
+        openSettings('this_computer')
+    }
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
             <PanelDialogContent className="sm:h-[min(44rem,90dvh)] sm:max-w-xl">
-                <ComputersPanel list={list} error={error} onChanged={reload} />
+                <ComputersPanel list={list} error={error} onChanged={reload} onOpenSettings={openThisComputer} />
             </PanelDialogContent>
         </Dialog>
     )

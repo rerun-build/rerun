@@ -844,7 +844,7 @@
             "asleep": "Quelqu'un devant bouge la souris, puis redemandez",
             "paused": "Quelqu'un l'a mis en pause depuis l'ordinateur",
             "offline": "L'app {brand} n'y est pas lancée",
-            "screenRecordingOff": "Activez-la dans votre compte, onglet App de bureau",
+            "screenRecordingOff": "Activez-le dans Mon compte, Cet ordinateur",
             "notShared": "Activez le contrôle de l'écran dans l'app de bureau {brand}",
             "refused": "Le coworker s'est arrêté là"
         },

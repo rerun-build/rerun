@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { act, createElement, useState, type ReactNode } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
-import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { PanelGrid, PanelList } from '@/components/ui/panel-list'
 import { PanelRow, PanelToggle } from '@/components/ui/panel-row'
@@ -92,5 +92,23 @@ describe('PanelRow', () => {
             </PanelGrid>
         )
         expect(container.querySelector('.rounded-xl.p-4')).not.toBeNull()
+    })
+
+    it.each(['Enter', ' '])('answers the key %j pressed on itself, and leaves it to the button it carries', async key => {
+        const open = vi.fn()
+        await render(<PanelRow title="Studio Mac" onClick={open} actions={<button type="button">Link</button>} />)
+        const press = async (target: Element) => {
+            const event = new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true })
+            await act(async () => target.dispatchEvent(event))
+            return event
+        }
+
+        const onButton = await press(container.querySelector('button')!)
+        expect(open).not.toHaveBeenCalled()
+        expect(onButton.defaultPrevented).toBe(false)
+
+        const onRow = await press(container.querySelector('[role="button"]')!)
+        expect(open).toHaveBeenCalledTimes(1)
+        expect(onRow.defaultPrevented).toBe(true)
     })
 })

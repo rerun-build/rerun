@@ -1,6 +1,5 @@
 'use client'
 
-import { ThisComputerSection } from '@/components/computers/ThisComputer'
 import { Button } from '@/components/ui/button'
 import { PanelList } from '@/components/ui/panel-list'
 import { PanelRow, PanelToggle } from '@/components/ui/panel-row'
@@ -59,7 +58,6 @@ export function DesktopAppPanel() {
 
     return (
         <div className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto px-4 py-5">
-            {desktopShell('remoteComputer') && <ThisComputerSection />}
             {settings ? (
                 <>
                     <PanelList>

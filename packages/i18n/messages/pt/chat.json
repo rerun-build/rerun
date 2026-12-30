@@ -844,7 +844,7 @@
             "asleep": "Alguém no computador mexe o mouse e peça de novo",
             "paused": "Alguém pausou pelo próprio computador",
             "offline": "O app {brand} não está em execução nele",
-            "screenRecordingOff": "Ative em sua conta, aba App para desktop",
+            "screenRecordingOff": "Ative em Minha conta, Este computador",
             "notShared": "Ative o controle da tela no app desktop do {brand}",
             "refused": "O coworker parou aí"
         },

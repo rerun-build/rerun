@@ -844,7 +844,7 @@
             "asleep": "請有人在電腦前移動滑鼠，然後再次請求",
             "paused": "有人在這台電腦上將其暫停",
             "offline": "{brand} 應用程式未在其上執行",
-            "screenRecordingOff": "請在您帳號的「桌面應用程式」分頁中開啟",
+            "screenRecordingOff": "請在「我的帳號」的「這台電腦」中開啟",
             "notShared": "請在 {brand} 桌面應用程式中開啟螢幕控制",
             "refused": "同事在此處停止了"
         },

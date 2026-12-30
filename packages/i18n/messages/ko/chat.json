@@ -844,7 +844,7 @@
             "asleep": "컴퓨터 앞에서 마우스를 움직인 뒤 다시 요청하세요",
             "paused": "누군가 컴퓨터에서 일시 중지했어요",
             "offline": "{brand} 앱이 실행 중이 아니에요",
-            "screenRecordingOff": "계정의 데스크톱 앱 탭에서 켜세요",
+            "screenRecordingOff": "내 계정의 이 컴퓨터에서 켜세요",
             "notShared": "{brand} 데스크톱 앱에서 화면 제어를 켜세요",
             "refused": "동료가 여기서 멈췄어요"
         },

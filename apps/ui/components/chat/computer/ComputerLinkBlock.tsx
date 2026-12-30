@@ -5,6 +5,7 @@ import { useEffect, useEffectEvent, useRef, useState } from 'react'
 
 import { remoteComputerShell, useLinkThisComputer, useThisComputer } from '@/components/computers/link-this-computer'
 import { HITL_CANCELLED, pendingComputerLink, serializeComputerLinked } from '@/lib/chat-hitl'
+import { linkHere } from '@/lib/computers/this-computer'
 import { landingUrl } from '@/lib/site'
 import { useSession } from '@/supabase/session/SessionProvider'
 
@@ -36,13 +37,13 @@ export function ComputerLinkBlock({ input, coworkerName, onReply }: ComputerLink
     }
 
     // The app already holds a link of this computer to this workspace: the coworker only has to hear it.
-    const linkHere = machine && workspace ? machine.links.find(link => link.workspaceId === workspace.id && link.status !== 'revoked') : undefined
+    const here = linkHere(machine, workspace?.id)
 
     // A coworker resumed before the app is connected finds the computer offline and says so: the
     // reply waits for the link to be online, or gives up waiting after a while. The card stays on
     // "Linking…" until the receipt takes its place.
     const resume = useEffectEvent((handle: string) => reply(serializeComputerLinked({ handle })))
-    const online = linkHere?.status === 'online'
+    const online = here?.status === 'online'
     useEffect(() => {
         if (!connecting) return
         if (online) return resume(connecting)
@@ -52,7 +53,7 @@ export function ComputerLinkBlock({ input, coworkerName, onReply }: ComputerLink
 
     const link = async (name: string) => {
         if (answered.current || state.step === 'linking') return
-        if (linkHere) return reply(serializeComputerLinked({ handle: linkHere.handle }))
+        if (here) return reply(serializeComputerLinked({ handle: here.handle }))
         setState({ step: 'linking' })
         const linked = await linkThisComputer(name)
         if (!linked) return setState({ step: 'offer' })

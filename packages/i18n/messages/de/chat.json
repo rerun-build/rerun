@@ -844,7 +844,7 @@
             "asleep": "Jemand am Gerät bewegt die Maus, dann frag erneut",
             "paused": "Jemand hat ihn am Computer pausiert",
             "offline": "Die {brand}-App läuft dort nicht",
-            "screenRecordingOff": "Schalte sie in deinem Konto ein, Tab Desktop-App",
+            "screenRecordingOff": "Aktiviere sie in Mein Konto, Dieser Computer",
             "notShared": "Aktiviere die Bildschirmsteuerung in der {brand}-Desktop-App",
             "refused": "Der Coworker hat dort gestoppt"
         },

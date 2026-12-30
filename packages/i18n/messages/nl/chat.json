@@ -844,7 +844,7 @@
             "asleep": "Iemand bij de computer beweegt de muis, vraag het dan opnieuw",
             "paused": "Iemand heeft hem gepauzeerd vanaf de computer",
             "offline": "De {brand}-app draait er niet op",
-            "screenRecordingOff": "Zet het aan in je account, tabblad Desktop-app",
+            "screenRecordingOff": "Zet het aan in Mijn account, Deze computer",
             "notShared": "Zet Schermbesturing aan in de {brand}-desktopapp",
             "refused": "De coworker stopte daar"
         },

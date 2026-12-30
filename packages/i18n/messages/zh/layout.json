@@ -385,6 +385,10 @@
                 "label": "偏好设置",
                 "description": "语言、主题和文字大小。"
             },
+            "thisComputer": {
+                "label": "这台电脑",
+                "description": "同事可以在您当前使用的电脑上使用的内容"
+            },
             "email": {
                 "label": "邮箱",
                 "description": "同事的邮箱地址。"

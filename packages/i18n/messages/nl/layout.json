@@ -385,6 +385,10 @@
                 "label": "Voorkeuren",
                 "description": "Taal, thema en tekstgrootte."
             },
+            "thisComputer": {
+                "label": "Deze computer",
+                "description": "Wat coworkers mogen gebruiken op de computer waarop je nu werkt"
+            },
             "email": {
                 "label": "E-mail",
                 "description": "Adressen van je coworkers."

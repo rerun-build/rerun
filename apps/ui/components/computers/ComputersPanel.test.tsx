@@ -66,28 +66,26 @@ const MBP = computer({})
 const LINUX = computer({ id: 'lubu-id', name: 'lubu', handle: 'lubu', os: 'linux', arch: 'x64' })
 const OTHER_MAC = computer({ id: 'studio-id', name: 'Studio', handle: 'studio' })
 
-const setScreen = vi.fn<(enabled: boolean) => Promise<DesktopRemoteComputerState>>()
+const openSettings = vi.fn()
 
-// The desktop app on the Mac linked as MBP, Screen control still off. `answer` holds getState back
-// until the test releases it.
-function runInDesktopApp(answer?: Promise<void>) {
+// The desktop app on the Mac linked as MBP. `answer` holds getState back until the test releases it.
+function runInDesktopApp({ answer, workspaceId = 7 }: { answer?: Promise<void>; workspaceId?: number } = {}) {
     const state: DesktopRemoteComputerState = {
         machine: { os: 'mac', arch: 'arm64', hostname: 'mbp', suggestedName: 'MBP' },
-        links: [{ computerId: MBP.id, name: 'MBP', handle: 'mbp', workspaceId: 7, workspaceName: 'Acme', hubOrigin: 'https://app.rerun.build', linkedAt: MBP.linkedAt, status: 'online' }],
+        links: [{ computerId: MBP.id, name: 'MBP', handle: 'mbp', workspaceId, workspaceName: 'Acme', hubOrigin: 'https://app.rerun.build', linkedAt: MBP.linkedAt, status: 'online' }],
         paused: false,
         workDir: '/Users/lea/Rerun',
         secureStorage: true,
         runningJobs: 0,
         screen: { enabled: false, permissions: { screenRecording: false, accessibility: false }, session: null },
-    } as DesktopRemoteComputerState
-    setScreen.mockResolvedValue(state)
+    }
     window.rerunShell = {
         apiVersion: DESKTOP_SHELL_API_VERSION,
         version: '0.10.0',
         platform: 'mac',
         channel: 'stable',
         capabilities: ['remoteComputer', 'remoteScreen'],
-        remoteComputer: { getState: async () => (await answer, state), onState: () => () => {}, setScreen },
+        remoteComputer: { getState: async () => (await answer, state), onState: () => () => {} },
     } as never
 }
 
@@ -99,7 +97,7 @@ beforeEach(() => {
     container = document.createElement('div')
     document.body.append(container)
     root = createRoot(container)
-    setScreen.mockReset()
+    openSettings.mockReset()
 })
 
 afterEach(() => {
@@ -108,41 +106,64 @@ afterEach(() => {
     delete window.rerunShell
 })
 
-async function openDetail(item: ComputerItem, computers: ComputerItem[] = [MBP, LINUX, OTHER_MAC]) {
-    await act(async () => root.render(createElement(ComputersPanel, { list: { computers, engine: 'ok' }, error: null, onChanged: () => {} })))
+async function renderList(computers: ComputerItem[] = [LINUX, MBP, OTHER_MAC]) {
+    await act(async () => root.render(createElement(ComputersPanel, { list: { computers, engine: 'ok' }, error: null, onChanged: () => {}, onOpenSettings: openSettings })))
+}
+
+async function openDetail(item: ComputerItem, computers?: ComputerItem[]) {
+    await renderList(computers)
     const row = [...container.querySelectorAll('button, [role="button"]')].find(element => element.textContent?.includes(item.name)) as HTMLElement
     await act(async () => row.click())
 }
 
-const screenSwitch = () => container.querySelector<HTMLElement>('[data-testid="computer-screen"]')
+const buttonNamed = (label: string) => [...container.querySelectorAll('button')].find(element => element.textContent === label)
 
-describe('the Screen block of a computer', () => {
-    it('offers the switch on the computer the desktop app runs on', async () => {
+describe('the computer the app runs on', () => {
+    it('comes first, apart from the others', async () => {
+        runInDesktopApp()
+        await renderList()
+        expect(container.textContent).toMatch(/This computer.*MBP.*Other computers.*lubu.*Studio/)
+    })
+
+    it('waits for the desktop app to say which one it is', async () => {
+        let release = () => {}
+        runInDesktopApp({ answer: new Promise<void>(resolve => (release = resolve)) })
+        await renderList()
+        expect(container.textContent).not.toContain('MBP')
+        await act(async () => release())
+        expect(container.textContent).toMatch(/This computer.*MBP/)
+    })
+
+    it('sends to its settings page, where it is unlinked', async () => {
         runInDesktopApp()
         await openDetail(MBP)
+        expect(container.textContent).toContain('Screen control, Mac apps, working folder')
         expect(container.textContent).not.toContain(SCREEN_OFF)
-        expect(screenSwitch()).not.toBeNull()
-        await act(async () => screenSwitch()?.click())
-        expect(setScreen).toHaveBeenCalledWith(true)
+        expect(buttonNamed('Remove computer')).toBeUndefined()
+        await act(async () => buttonNamed('Open')?.click())
+        expect(openSettings).toHaveBeenCalled()
     })
 
-    it('shows a skeleton until the desktop app answers', async () => {
-        let release = () => {}
-        runInDesktopApp(new Promise<void>(resolve => (release = resolve)))
-        await openDetail(MBP)
-        expect(container.textContent).not.toContain(SCREEN_OFF)
-        expect(screenSwitch()).toBeNull()
-        await act(async () => release())
-        expect(container.textContent).not.toContain(SCREEN_OFF)
-        expect(screenSwitch()).not.toBeNull()
+    it('opens its settings from the list while it is linked to another workspace only', async () => {
+        runInDesktopApp({ workspaceId: 8 })
+        await openDetail(MBP, [LINUX])
+        expect(openSettings).toHaveBeenCalled()
+        expect(buttonNamed('Link')).toBeDefined()
     })
 
+    it('says no computer is linked when the workspace lost it before the app heard', async () => {
+        runInDesktopApp()
+        await renderList([])
+        expect(container.textContent).toContain('No computer linked')
+    })
+})
+
+describe('the Screen block of another computer', () => {
     it('reads the screen of a Linux computer as of any other, from what it offers', async () => {
         runInDesktopApp()
         await openDetail(LINUX)
         expect(container.textContent).toContain(SCREEN_OFF)
         expect(container.textContent).not.toContain('Not on Linux yet')
-        expect(screenSwitch()).toBeNull()
     })
 
     it('says a Linux computer whose screen is on is on', async () => {
@@ -151,17 +172,19 @@ describe('the Screen block of a computer', () => {
         expect(container.textContent).toContain('On. A coworker may use one window of it, with your yes.')
     })
 
-    it('sends to the app from the web', async () => {
+    it('sends to the app from the web, where any computer can be removed', async () => {
         await openDetail(MBP)
         expect(container.textContent).toContain(SCREEN_OFF)
-        expect(screenSwitch()).toBeNull()
+        expect(buttonNamed('Open')).toBeUndefined()
+        expect(buttonNamed('Remove computer')).toBeDefined()
     })
 
-    it('sends to the app for another computer than this one', async () => {
+    it('sends to the app for another computer than this one, removed from here', async () => {
         runInDesktopApp()
         await openDetail(OTHER_MAC)
         expect(container.textContent).toContain(SCREEN_OFF)
-        expect(screenSwitch()).toBeNull()
+        expect(buttonNamed('Open')).toBeUndefined()
+        expect(buttonNamed('Remove computer')).toBeDefined()
     })
 })
 

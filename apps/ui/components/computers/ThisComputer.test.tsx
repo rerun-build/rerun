@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { DESKTOP_SHELL_API_VERSION, type DesktopAdminPasswordResult, type DesktopMacAppState, type DesktopRemoteAdminState, type DesktopRemoteComputerState, type MacApp, type MacPermission } from '@rerun/contracts'
+import { DESKTOP_SHELL_API_VERSION, type DesktopAdminPasswordResult, type DesktopMacAppState, type DesktopRemoteAdminState, type DesktopRemoteComputerState, type DesktopRemoteLink, type MacApp, type MacPermission } from '@rerun/contracts'
 import { act, createElement } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -87,6 +87,64 @@ function type(value: string) {
         input.dispatchEvent(new Event('input', { bubbles: true }))
     })
 }
+
+const unlink = vi.fn<(computerId: string) => Promise<DesktopRemoteComputerState>>()
+
+const linkTo = (computerId: string, workspaceId: number, workspaceName: string, status: DesktopRemoteLink['status'] = 'online'): DesktopRemoteLink => ({ computerId, name: 'lubu', handle: 'lubu', workspaceId, workspaceName, hubOrigin: 'https://app.rerun.build', linkedAt: '2026-12-04T13:27:14Z', status })
+const HERE = linkTo('c1', 7, 'Acme')
+const ELSEWHERE = linkTo('c2', 8, 'Léa Personal')
+
+function runLinkedTo(links: DesktopRemoteLink[]) {
+    const state = { ...stateWith(null), links }
+    unlink.mockReset().mockResolvedValue(state)
+    window.rerunShell = {
+        apiVersion: DESKTOP_SHELL_API_VERSION,
+        version: '0.11.0',
+        platform: 'linux',
+        channel: 'stable',
+        capabilities: ['remoteComputer'],
+        remoteComputer: { getState: async () => state, onState: () => () => {}, setPaused: async () => state, chooseWorkDir: async () => state, unlink },
+    } as never
+}
+
+describe('the workspaces of This computer', () => {
+    it('are each unlinked on their own, once confirmed', async () => {
+        runLinkedTo([HERE, ELSEWHERE])
+        await render()
+        expect(container.textContent).toContain('The same for every workspace it is linked to: Acme and Léa Personal')
+        expect(button('Link')).toBeUndefined()
+        await act(async () => container.querySelector<HTMLElement>('[aria-label="Unlink from Léa Personal"]')?.click())
+        expect(document.body.textContent).toContain('Coworkers of Léa Personal will no longer run anything here')
+        expect(unlink).not.toHaveBeenCalled()
+        const confirm = [...document.querySelectorAll<HTMLElement>('[role="alertdialog"] button, [role="dialog"] button')].find(element => element.textContent === 'Unlink')
+        await act(async () => confirm?.click())
+        expect(unlink).toHaveBeenCalledWith('c2')
+    })
+
+    it('say nothing of the others while there is one', async () => {
+        runLinkedTo([HERE])
+        await render()
+        expect(container.textContent).toContain('What coworkers can use')
+        expect(container.textContent).not.toContain('The same for every workspace')
+    })
+
+    it('offer to link this one while the computer is lent to another, whose settings stay', async () => {
+        runLinkedTo([ELSEWHERE])
+        await render()
+        expect(container.textContent).toContain('Linked to Léa Personal, not to this workspace')
+        expect(button('Link')).toBeDefined()
+        expect(container.textContent).toContain('Working folder')
+    })
+
+    it('leave only the offer when there is none, a revoked link counting for none', async () => {
+        runLinkedTo([linkTo('c1', 7, 'Acme', 'revoked')])
+        await render()
+        expect(container.textContent).toContain('Let coworkers run commands and long jobs here')
+        expect(button('Link')).toBeDefined()
+        expect(container.textContent).not.toContain('Linked to')
+        expect(container.textContent).not.toContain('Working folder')
+    })
+})
 
 describe('Admin commands in This computer', () => {
     it('are switched on here, off by default, without asking for a password yet', async () => {

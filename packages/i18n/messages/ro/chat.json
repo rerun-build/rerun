@@ -844,7 +844,7 @@
             "asleep": "Cineva de lângă el mișcă mouse-ul, apoi cereți din nou",
             "paused": "Cineva l-a pus în pauză de pe computer",
             "offline": "Aplicația {brand} nu rulează pe el",
-            "screenRecordingOff": "Activați-o din cont, fila Aplicația desktop",
+            "screenRecordingOff": "Activați din Contul meu, Acest computer",
             "notShared": "Activați Controlul ecranului în aplicația desktop {brand}",
             "refused": "Coworkerul s-a oprit aici"
         },

@@ -98,7 +98,7 @@ export function PanelRow({ title, description, footer, icon, leading, meta, acti
     // reached by Tab on the one picked, then by the arrows of its `PanelRadioGroup`.
     if (actions || choice) {
         const activate = (e: KeyboardEvent<HTMLDivElement>) => {
-            if (disabled || (e.key !== 'Enter' && e.key !== ' ')) return
+            if (disabled || e.target !== e.currentTarget || (e.key !== 'Enter' && e.key !== ' ')) return
             e.preventDefault()
             onClick()
         }
