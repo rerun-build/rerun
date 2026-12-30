@@ -5,27 +5,25 @@ import { useCallback, useEffect, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { attachAgentToConnectionAction, detachAgentFromConnectionAction, getAgentAppAccountsAction, getAppsOverviewAction, setAgentWakeEventsAction } from '@/app/api/_actions/apps.actions'
 import { usePaidAppEnabled } from '@/components/layout/FeatureFlagsProvider'
-import { AccountAvatar, AppIcon } from '@/components/apps/PaidAppViews'
+import { AppIcon } from '@/components/apps/PaidAppViews'
+import { AppAccountCard } from '@/components/services/AppAccountCard'
 import { Button } from '@/components/ui/button'
-import { Checkbox } from '@/components/ui/checkbox'
 import { Field } from '@/components/ui/field'
-import { PanelList, PanelSection } from '@/components/ui/panel-list'
-import { PANEL_CARD, PANEL_CARD_INTERACTIVE, PanelToggle } from '@/components/ui/panel-row'
 import { SkeletonPanelRows } from '@/components/ui/skeleton'
-import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { appInfo } from '@/lib/apps/catalog'
 import type { WakeEvent as LinkedinWakeEvent } from '@/lib/apps/linkedin/wake-events'
 import { isCoworkerAppSlug, type AgentAppAccount, type AppSlug, type AppsOverview, type CoworkerAppSlug } from '@/lib/apps/types'
 import type { WakeEvent as WhatsappWakeEvent } from '@/lib/apps/whatsapp/wake-events'
 import { MessageSquareIcon, PlusIcon, UserCheck, UserPlus } from '@/lib/icons'
-import { cn } from '@/lib/utils'
 import { usePaidAppsStore } from '@/stores/paid-apps.store'
 
 const PICKABLE = new Set(['connected', 'paused', 'needs_reconnect'])
 
 const pickableAccounts = (overview: AppsOverview | null) => overview?.connections.filter(connection => PICKABLE.has(connection.status)) ?? []
 
-const WAKE_ROWS: Record<AppSlug, { event: LinkedinWakeEvent | WhatsappWakeEvent; icon: typeof MessageSquareIcon; timing: 'rightAway' | 'everyFewHours' }[]> = {
+type WakeEvent = LinkedinWakeEvent | WhatsappWakeEvent
+
+const WAKE_ROWS: Record<AppSlug, { event: WakeEvent; icon: typeof MessageSquareIcon; timing: 'rightAway' | 'everyFewHours' }[]> = {
     linkedin: [
         { event: 'message_received', icon: MessageSquareIcon, timing: 'rightAway' },
         { event: 'accepted_invitation', icon: UserCheck, timing: 'everyFewHours' },
@@ -98,7 +96,7 @@ function AppAccountPickerBody({ slug, overview, held, pending, error, accounts, 
     return (
         <div className="space-y-4">
             <Field label={t('actsAs')}>
-                <div role="group" aria-label={t('accountName', { provider: providerLabel })} className="space-y-1.5">
+                <div role="group" aria-label={t('accountName', { provider: providerLabel })} className="space-y-3">
                     {accounts.map(account => (
                         <AccountCard
                             key={account.id}
@@ -140,35 +138,23 @@ function AccountCard({ slug, account, binding, isLast, disabled, onToggle, onWak
     const name = account.label ?? t('accountName', { provider: providerLabel })
     const wake = binding?.wakeOnEvents ?? []
     const lastReason = binding && isLast ? t('lastAccount', { app: appName }) : undefined
-    const toggleEvent = (event: string, on: boolean) => onWakeChange(on ? [...wake, event] : wake.filter(current => current !== event))
+    const toggleEvent = (event: WakeEvent, on: boolean) => onWakeChange(on ? [...wake, event] : wake.filter(current => current !== event))
 
     return (
-        <div className="space-y-2">
-            <div className={cn(PANEL_CARD, PANEL_CARD_INTERACTIVE)}>
-                <TooltipDisabledReason reason={lastReason} className="flex w-full">
-                    <label className={cn('flex w-full items-center gap-3 px-4 py-3 text-start', lastReason ? 'cursor-not-allowed' : 'cursor-pointer', disabled && !binding && 'opacity-60')}>
-                        <AccountAvatar name={name} />
-                        <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                            <span className="truncate text-sm font-medium">{name}</span>
-                            <span className="truncate text-xs text-muted-foreground">{account.status === 'connected' ? (binding ? t('selected') : t('appAccount', { app: appName })) : t('needsAttention', { app: appName })}</span>
-                        </span>
-                        <Checkbox size="sm" checked={!!binding} disabled={disabled || !!lastReason} onCheckedChange={on => onToggle(on === true)} aria-label={name} />
-                    </label>
-                </TooltipDisabledReason>
-            </div>
-
-            {binding && (
-                <div role="group" aria-label={t('wakeWhenAccount', { account: name })} className="ps-4">
-                    <PanelSection label={t('wakeWhen')}>
-                        <PanelList>
-                            {WAKE_ROWS[slug].map(row => (
-                                <PanelToggle key={row.event} icon={row.icon} title={t(`wakeEvents.${row.event}`)} description={t(`timing.${row.timing}`)} checked={wake.includes(row.event)} disabled={disabled} onCheckedChange={on => toggleEvent(row.event, on)} />
-                            ))}
-                        </PanelList>
-                    </PanelSection>
-                </div>
-            )}
-        </div>
+        <AppAccountCard
+            name={name}
+            description={account.status === 'connected' ? undefined : <span className="text-warning">{t('needsAttention', { app: appName })}</span>}
+            checked={!!binding}
+            disabled={disabled}
+            lockedReason={lastReason}
+            wake={{
+                title: t('wakeWhen'),
+                label: t('wakeWhenAccount', { account: name }),
+                events: WAKE_ROWS[slug].map(({ event, icon, timing }) => ({ key: event, icon, title: t(`wakeEvents.${event}`), description: t(`timing.${timing}`), on: wake.includes(event) })),
+            }}
+            onToggle={onToggle}
+            onEvent={toggleEvent}
+        />
     )
 }
 
