@@ -3,6 +3,8 @@ import { fireEvent, render, screen } from '@testing-library/react-native'
 import { ErrorCard } from './ErrorCard'
 
 jest.mock('react-native-svg', () => ({ __esModule: true, default: () => null, Path: () => null }))
+let mockFeatures: Record<string, boolean> | undefined
+jest.mock('@/auth/AuthProvider', () => ({ useAuth: () => ({ me: { workspace: { features: mockFeatures } } }) }))
 jest.mock('@/store/useStoreBilling', () => ({ usePurchaseSheet: () => null }))
 
 const SIGNED_OUT = 'claude 401: {"type":"error","error":{"type":"authentication_error","message":"OAuth token has expired."}}'
@@ -17,6 +19,10 @@ const TOOL_LOOP = 'Stopped: the coworker called mcp_search 20 times in a row wit
 const actions = () => ({ onRetry: jest.fn(), onReconnect: jest.fn(), onSwitchModel: jest.fn(), onConnect: jest.fn() })
 
 describe('ErrorCard', () => {
+    beforeEach(() => {
+        mockFeatures = undefined
+    })
+
     it('offers to sign in again rather than a retry that would be refused the same way', async () => {
         const handlers = actions()
         await render(<ErrorCard message={SIGNED_OUT} {...handlers} />)
@@ -57,6 +63,17 @@ describe('ErrorCard', () => {
         expect(screen.getByText('Connect Claude')).toBeTruthy()
         await fireEvent.press(screen.getByText('Add credit'))
         expect(onAddCredit).toHaveBeenCalledTimes(1)
+    })
+
+    it('says there is no AI, and never a word of credits, once the organization closed them', async () => {
+        mockFeatures = { credits: false }
+        const { rerender } = await render(<ErrorCard message={CREDITS} {...actions()} onAddCredit={jest.fn()} />)
+        expect(screen.getByText('No AI to run on')).toBeTruthy()
+        expect(screen.getByText('Connect Claude')).toBeTruthy()
+        expect(screen.queryByText(/credit/i)).toBeNull()
+        await rerender(<ErrorCard message={CREDITS} {...actions()} onConnect={undefined} />)
+        expect(screen.queryByText('Connect Claude')).toBeNull()
+        expect(screen.queryByText(/credit/i)).toBeNull()
     })
 
     it('offers no credit to an error that is not about credit', async () => {

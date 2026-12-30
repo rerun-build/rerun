@@ -1,4 +1,4 @@
-import type { AddableProvider, AiConnectionKind, AiConnectionView, AiConnectionsView } from '@rerun/contracts'
+import { RERUN_CONNECTION_ID, type AddableProvider, type AiConnectionKind, type AiConnectionView, type AiConnectionsView } from '@rerun/contracts'
 import { Fragment } from 'react'
 import { Pressable, View } from 'react-native'
 import { useTranslations } from 'use-intl'
@@ -13,6 +13,7 @@ import { Skeleton } from '@/components/ui/Skeleton'
 import { useTheme } from '@/theme/theme'
 import { radius, spacing } from '@/theme/tokens'
 import { useBrandName } from '@/data/useBrand'
+import { useCreditsOpen } from '@/data/useCreditsOpen'
 
 import { ConnectionBadge, LOGO_TILE, ProviderRow, ReadOnlyNote, SheetFrame, UsageBar } from './bits'
 import { signsIn } from './routes'
@@ -37,6 +38,7 @@ type ProvidersListProps = {
 // and keys. An empty group offers its providers in place, a full one ends on its Add row.
 export function ProvidersList({ view, failed, onClose, onOpen, onAdd, onAddKind, onChangeDefault, readOnlyReason, defaultReadOnlyReason = readOnlyReason }: ProvidersListProps) {
     const t = useTranslations('mobileProviders.list')
+    const credits = useCreditsOpen()
     const readOnly = !!readOnlyReason
     const of = (kind: AiConnectionKind) => view?.connections.filter(connection => connection.kind === kind) ?? []
 
@@ -59,15 +61,19 @@ export function ProvidersList({ view, failed, onClose, onOpen, onAdd, onAddKind,
                         <DefaultCard view={view} readOnly={readOnly} routingReadOnly={!!defaultReadOnlyReason} onChange={onChangeDefault} onFix={onOpen} />
                     </View>
 
-                    <Section title={t('included')}>
-                        {of('included').map(source => (
-                            <ProviderRow key={source.id} id={`provider-${source.id}`} provider={source.provider} title={source.name} subtitle={source.summary} trailing={<ConnectionBadge connection={source} />} onPress={() => onOpen(source.id)}>
-                                <View style={{ marginTop: spacing.xs, maxWidth: 200 }}>
-                                    <UsageBar percent={view.credit.percent} />
-                                </View>
-                            </ProviderRow>
-                        ))}
-                    </Section>
+                    {of('included').length > 0 && (
+                        <Section title={t('included')}>
+                            {of('included').map(source => (
+                                <ProviderRow key={source.id} id={`provider-${source.id}`} provider={source.provider} title={source.name} subtitle={source.summary} trailing={<ConnectionBadge connection={source} />} onPress={() => onOpen(source.id)}>
+                                    {credits && (
+                                        <View style={{ marginTop: spacing.xs, maxWidth: 200 }}>
+                                            <UsageBar percent={view.credit.percent} />
+                                        </View>
+                                    )}
+                                </ProviderRow>
+                            ))}
+                        </Section>
+                    )}
 
                     <SourceGroup title={t('subscriptions')} kind="plan" sources={of('plan')} view={view} pitch={t('subscriptionsPitch')} addLabel={t('addSubscription')} readOnly={readOnly} onOpen={onOpen} onAdd={onAdd} onAddKind={onAddKind} />
                     <SourceGroup title={t('apiKeys')} kind="key" sources={of('key')} view={view} pitch={t('apiKeysPitch')} addLabel={t('addApiKey')} readOnly={readOnly} onOpen={onOpen} onAdd={onAdd} onAddKind={onAddKind} />
@@ -84,17 +90,21 @@ function DefaultCard({ view, readOnly, routingReadOnly, onChange, onFix }: { vie
     const canChange = view.connections.some(connection => connection.status === 'connected')
     const t = useTranslations('mobileProviders.list')
     const brandName = useBrandName()
-    const subtitle = !broken
-        ? t('via', { name: source?.name ?? brandName })
-        : creditGone
-          ? canChange
-              ? t('creditsUsedUpPickModel', { backOn: view.credit.backOn })
-              : t('creditsUsedUpAddSource', { backOn: view.credit.backOn })
-          : t('defaultBroken', { name: source.name })
+    // The included models went with the credits: the workspace default still names one, and nothing runs it.
+    const noAi = !useCreditsOpen() && source === undefined && view.default.connectionId === RERUN_CONNECTION_ID
+    const subtitle = noAi
+        ? t(canChange ? 'noAiPick' : 'noAiAdd')
+        : !broken
+          ? t('via', { name: source?.name ?? brandName })
+          : creditGone
+            ? canChange
+                ? t('creditsUsedUpPickModel', { backOn: view.credit.backOn })
+                : t('creditsUsedUpAddSource', { backOn: view.credit.backOn })
+            : t('defaultBroken', { name: source.name })
 
     return (
         <Card>
-            <ProviderRow id="provider-default" provider={source?.provider ?? 'rerun'} title={view.default.label} subtitle={subtitle} subtitleLines={broken ? 0 : 2} onPress={canChange ? onChange : undefined} disabled={routingReadOnly} />
+            <ProviderRow id="provider-default" provider={source?.provider ?? 'rerun'} title={view.default.label} subtitle={subtitle} subtitleLines={broken || noAi ? 0 : 2} onPress={canChange ? onChange : undefined} disabled={routingReadOnly} />
             {broken && !creditGone && (
                 <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, paddingHorizontal: spacing.lg, paddingBottom: spacing.lg }}>
                     <Button label={signsIn(source.provider) ? t('signInAgain') : t('addKey')} size="sm" disabled={readOnly} onPress={() => onFix(source.id)} />

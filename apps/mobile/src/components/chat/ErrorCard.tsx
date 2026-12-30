@@ -7,6 +7,8 @@ import { connectHref } from '@/components/providers/routes'
 import { AppText } from '@/components/ui/AppText'
 import { PillButton } from '@/components/ui/PillButton'
 import { ProviderLogo } from '@/components/ui/ProviderLogo'
+import { useAuth } from '@/auth/AuthProvider'
+import { useChatErrorCopy, useCreditsOpen } from '@/data/useCreditsOpen'
 import { track } from '@/lib/analytics'
 import { usePurchaseSheet } from '@/store/useStoreBilling'
 import { useTheme } from '@/theme/theme'
@@ -26,18 +28,23 @@ export type ErrorCardActions = {
 // the two plans, or the credit where the store sells it. Rerun itself has no sign-in, so it opens the list.
 export function useErrorCardActions(agentId: string, models: AgentModels | null, from: 'chat' | 'profile'): Omit<ErrorCardActions, 'onRetry'> {
     const addCredit = usePurchaseSheet('credit')
+    const credits = useCreditsOpen()
+    const connectsAi = useAuth().me?.workspace.features?.aiProviders !== false
     const runsOn = models?.resolved?.connectionId ?? models?.boxDefault?.connectionId
     return {
-        onAddCredit: addCredit ?? undefined,
+        onAddCredit: (credits && addCredit) || undefined,
         onReconnect: () => {
             track('connection_cta_clicked', { source: from === 'chat' ? 'ios_chat_error' : 'ios_profile_error' })
             router.push(runsOn && runsOn !== RERUN_CONNECTION_ID ? { pathname: '/providers/[id]', params: { id: runsOn } } : '/providers')
         },
         onSwitchModel: () => router.push({ pathname: '/model', params: { agent: agentId } }),
-        onConnect: provider => {
-            track('connection_cta_clicked', { source: from === 'chat' ? `ios_budget_notice_${provider}` : `ios_profile_budget_notice_${provider}` })
-            router.push(connectHref(provider))
-        },
+        onConnect:
+            credits || connectsAi
+                ? provider => {
+                      track('connection_cta_clicked', { source: from === 'chat' ? `ios_budget_notice_${provider}` : `ios_profile_budget_notice_${provider}` })
+                      router.push(connectHref(provider))
+                  }
+                : undefined,
     }
 }
 
@@ -49,7 +56,8 @@ export function ErrorCard({ message, retryLabel, onRetry, onReconnect, onSwitchM
     const theme = useTheme()
     const t = useTranslations('mobileChat.error')
     const tBilling = useTranslations('mobileBilling.sheet.credit')
-    const tErrors = useTranslations('chatErrors')
+    const tErrors = useChatErrorCopy()
+    const credits = useCreditsOpen()
     const kind = classifyChatError(message)
     const budget = kind === 'budget' && onConnect
     const reconnect = kind === 'unauthorized' && onReconnect
@@ -59,9 +67,9 @@ export function ErrorCard({ message, retryLabel, onRetry, onReconnect, onSwitchM
 
     return (
         <View style={{ gap: spacing.sm, padding: spacing.lg, borderRadius: radius.lg, borderCurve: 'continuous', borderWidth: 1, borderColor: withAlpha(theme.destructive, 0.35), backgroundColor: withAlpha(theme.destructive, theme.scheme === 'dark' ? 0.1 : 0.05) }}>
-            <AppText variant="headline">{budget ? t('creditsTitle') : (chatErrorTitle(kind, message, tErrors) ?? t('fallbackTitle'))}</AppText>
+            <AppText variant="headline">{budget && credits ? t('creditsTitle') : (chatErrorTitle(kind, message, tErrors) ?? t('fallbackTitle'))}</AppText>
             <AppText variant="callout" tone="muted">
-                {budget ? t('creditsBody') : friendlyError(message, tErrors)}
+                {budget && credits ? t('creditsBody') : friendlyError(message, tErrors)}
             </AppText>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
                 {budget && (
@@ -70,7 +78,7 @@ export function ErrorCard({ message, retryLabel, onRetry, onReconnect, onSwitchM
                         <PillButton label={t('connectChatGpt')} icon={<ProviderLogo provider="openai" size={14} color={theme.primaryForeground} />} onPress={() => onConnect('codex')} />
                     </>
                 )}
-                {kind === 'budget' && onAddCredit && <PillButton label={tBilling('title')} variant="secondary" onPress={onAddCredit} />}
+                {kind === 'budget' && credits && onAddCredit && <PillButton label={tBilling('title')} variant="secondary" onPress={onAddCredit} />}
                 {reconnect && <PillButton label={t('reconnect')} onPress={onReconnect} />}
                 {retry && <PillButton label={retryLabel ?? t('tryAgain')} variant="secondary" onPress={onRetry} />}
                 {switchable && <PillButton label={t('switchModel')} variant={retry ? 'secondary' : 'primary'} onPress={onSwitchModel} />}

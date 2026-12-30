@@ -343,7 +343,8 @@
             "budget": "Your {brand} credits are used up, so {name} couldn't answer.",
             "planLimit": "This model's plan has reached its usage limit. Pick another model and ask again.",
             "sessionNotFound": "This conversation is no longer there. Open it again to ask on the side.",
-            "failed": "{name} couldn't answer. Try again."
+            "failed": "{name} couldn't answer. Try again.",
+            "noAi": "There is no AI to run on right now, so {name} couldn't answer."
         }
     },
     "runPhase": {

@@ -343,7 +343,8 @@
             "budget": "Creditele {brand} sunt epuizate, așa că {name} nu a putut răspunde.",
             "planLimit": "Abonamentul acestui model a atins limita de utilizare. Alegeți alt model și întrebați din nou.",
             "sessionNotFound": "Această conversație nu mai există. Deschideți-o din nou pentru a întreba în paralel.",
-            "failed": "{name} nu a putut răspunde. Încercați din nou."
+            "failed": "{name} nu a putut răspunde. Încercați din nou.",
+            "noAi": "Momentan nu există niciun AI disponibil, așa că {name} nu a putut răspunde."
         }
     },
     "runPhase": {

@@ -28,6 +28,8 @@
         "creditsUsedUpPickModel": "Credit {brand} đã hết cho đến khi có lại {backOn}, nên các coworker chưa có model riêng bị tạm dừng. Hãy chọn model khác để chúng tiếp tục.",
         "creditsUsedUpAddSource": "Credit {brand} đã hết cho đến khi có lại {backOn}, nên các coworker chưa có model riêng bị tạm dừng. Hãy thêm một gói hoặc khóa API để chúng tiếp tục.",
         "defaultBroken": "Các coworker chưa có model riêng đã dừng. Hãy sửa {name} hoặc chọn model khác.",
+        "noAiPick": "Các coworker không có model riêng không thể chạy. Chọn model khác để chúng tiếp tục.",
+        "noAiAdd": "Các coworker không có model riêng không thể chạy. Thêm gói hoặc khóa API để chúng tiếp tục.",
         "signInAgain": "Đăng nhập lại",
         "addKey": "Thêm khóa"
     },
@@ -222,6 +224,7 @@
     "nudge": {
         "heading": "Cho coworker của bạn dùng AI của chính bạn",
         "description": "Kết nối gói AI bạn đã trả phí: coworker dùng các mô hình mạnh hơn và không tiêu credit {brand} của bạn nữa.",
+        "descriptionNoCredits": "Kết nối gói AI bạn đã trả phí: coworker dùng được model mạnh hơn.",
         "apiKey": "Dùng API key",
         "later": "Để sau"
     },

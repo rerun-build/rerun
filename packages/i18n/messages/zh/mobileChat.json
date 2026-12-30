@@ -343,7 +343,8 @@
             "budget": "您的 {brand} 积分已用完，因此 {name} 无法回答。",
             "planLimit": "此模型的套餐已达到使用上限。请选择其他模型后再问一次。",
             "sessionNotFound": "此对话已不存在。请重新打开后再顺便提问。",
-            "failed": "{name} 无法回答。请重试。"
+            "failed": "{name} 无法回答。请重试。",
+            "noAi": "目前没有可运行的 AI，因此 {name} 无法回答。"
         }
     },
     "runPhase": {

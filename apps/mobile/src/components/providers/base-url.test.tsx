@@ -6,6 +6,7 @@ import { AI_CONNECTIONS_FULL } from './__fixtures__/ai-connections'
 import { ConnectionDetail } from './ConnectionDetail'
 
 jest.mock('expo-router', () => ({ router: { back: jest.fn(), push: jest.fn(), replace: jest.fn(), canGoBack: () => true } }))
+jest.mock('@/auth/AuthProvider', () => ({ useAuth: () => ({ me: null }) }))
 jest.mock('react-native-safe-area-context', () => jest.requireActual('react-native-safe-area-context/jest/mock').default)
 jest.mock('react-native-svg', () => ({ __esModule: true, default: () => null, Path: () => null }))
 

@@ -343,7 +343,8 @@
             "budget": "Dein {brand}-Guthaben ist aufgebraucht, daher konnte {name} nicht antworten.",
             "planLimit": "Der Plan dieses Modells hat sein Nutzungslimit erreicht. Wähle ein anderes Modell und frag noch einmal.",
             "sessionNotFound": "Diese Unterhaltung gibt es nicht mehr. Öffne sie erneut, um nebenbei zu fragen.",
-            "failed": "{name} konnte nicht antworten. Versuch es noch einmal."
+            "failed": "{name} konnte nicht antworten. Versuch es noch einmal.",
+            "noAi": "Gerade ist keine KI verfügbar, deshalb konnte {name} nicht antworten."
         }
     },
     "runPhase": {

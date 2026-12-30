@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from 'use-intl'
 
 import { ThreadDivider, type DividerPiece } from '@/components/chat/origins/ThreadDivider'
 import { ProviderLogo } from '@/components/ui/ProviderLogo'
+import { useChatErrorCopy } from '@/data/useCreditsOpen'
 import { messageTime } from '@/lib/time'
 
 // The web's LimitPauseDivider: a run stopped on a spent plan with no backup to take over, or a routine
@@ -14,7 +15,7 @@ import { messageTime } from '@/lib/time'
 // the hour is known.
 export function LimitPauseDivider({ message = '', resumesAt, onSwitchModel }: { message?: string; resumesAt: string; onSwitchModel?: () => void }) {
     const t = useTranslations('mobileChat.limitPause')
-    const tErrors = useTranslations('chatErrors')
+    const tErrors = useChatErrorCopy()
     const tError = useTranslations('mobileChat.error')
     const locale = useLocale()
     const [now, setNow] = useState(() => Date.now())

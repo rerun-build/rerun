@@ -343,7 +343,8 @@
             "budget": "{brand} kredileriniz bitti, bu yüzden {name} yanıt veremedi.",
             "planLimit": "Bu modelin planı kullanım sınırına ulaştı. Başka bir model seçip tekrar sorun.",
             "sessionNotFound": "Bu konuşma artık yok. Arada sormak için yeniden açın.",
-            "failed": "{name} yanıt veremedi. Tekrar deneyin."
+            "failed": "{name} yanıt veremedi. Tekrar deneyin.",
+            "noAi": "Şu anda kullanılabilecek bir yapay zekâ yok, bu yüzden {name} yanıt veremedi."
         }
     },
     "runPhase": {

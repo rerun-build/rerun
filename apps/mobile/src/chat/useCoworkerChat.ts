@@ -1,5 +1,5 @@
 import { useChat } from '@ai-sdk/react'
-import { bestEffort, engineMessageIdOf, FOREMAN_KICKOFF_MARKER, keepOlderTurns, REQUEST_ALREADY_ANSWERED, MESSAGE_SEEK_PAGES, sleep, STREAM_DROPPED, withConversationReactions, messageText, turnOpenerId, turnsToCover, withOlderPage, withoutLastTurn, type UsageSeed } from '@rerun/contracts'
+import { bestEffort, engineMessageIdOf, FOREMAN_KICKOFF_MARKER, keepOlderTurns, REQUEST_ALREADY_ANSWERED, MESSAGE_SEEK_PAGES, sleep, STREAM_DROPPED, withConversationReactions, messageText, turnOpenerId, turnsToCover, withOlderPage, withoutLastTurn, withoutSpending, type UsageSeed } from '@rerun/contracts'
 import type { FileUIPart } from 'ai'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AppState } from 'react-native'
@@ -9,6 +9,7 @@ import { useAuth } from '@/auth/AuthProvider'
 import { BackgroundGrace } from '@/chat/background-grace'
 import type { ChatEndpoints } from '@/chat/endpoints'
 import { createChatTransport } from '@/chat/transport'
+import { useCreditsOpen } from '@/data/useCreditsOpen'
 import { loadTranscript, loadTranscriptPage, readTranscript, sameTranscript } from '@/data/local-cache'
 
 export type HistoryState = 'loading' | 'ready' | 'error'
@@ -509,7 +510,11 @@ export function useCoworkerChat({ endpoints, initialSessionId, knownUpdatedAt = 
     const activeRunId = useCallback(() => runRef.current, [])
 
     // What the app sent for the Chief of Staff to speak first is not theirs to read.
-    const messages = useMemo(() => chat.messages.filter(message => message.role !== 'user' || messageText(message).trim() !== FOREMAN_KICKOFF_MARKER), [chat.messages])
+    const credits = useCreditsOpen()
+    const messages = useMemo(() => {
+        const read = chat.messages.filter(message => message.role !== 'user' || messageText(message).trim() !== FOREMAN_KICKOFF_MARKER)
+        return credits ? read : withoutSpending(read)
+    }, [chat.messages, credits])
 
     return { messages, usageSeed, olderLeft, loadingOlder, loadOlder, setMessages, clearError, status, runStartedAt, activeRunId, regenerate, retryError, error: recovering ? undefined : connectionLost ? CONNECTION_LOST : error && !error.message.includes('run_in_flight') && !error.message.includes(REQUEST_ALREADY_ANSWERED) ? error : undefined, replayedError, busy, sessionId, history, fresh, send, stop, retry: () => refresh({ resume: true }).catch(() => setHistory('error')) }
 }

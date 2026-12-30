@@ -28,6 +28,8 @@
         "creditsUsedUpPickModel": "{brand} 积分已用完，将于 {backOn} 恢复，因此没有自选模型的同事已暂停。请选择其他模型让他们继续工作。",
         "creditsUsedUpAddSource": "{brand} 积分已用完，将于 {backOn} 恢复，因此没有自选模型的同事已暂停。请添加套餐或 API 密钥让他们继续工作。",
         "defaultBroken": "没有自选模型的同事已停止。请修复 {name} 或选择其他模型。",
+        "noAiPick": "未单独设置模型的同事无法运行。请选择其他模型，让它们继续工作。",
+        "noAiAdd": "未单独设置模型的同事无法运行。请添加订阅方案或 API 密钥，让它们继续工作。",
         "signInAgain": "重新登录",
         "addKey": "添加密钥"
     },
@@ -222,6 +224,7 @@
     "nudge": {
         "heading": "让您的同事用上您自己的 AI",
         "description": "连接您已在付费的 AI 套餐：您的同事将使用更强的模型，不再消耗您的 {brand} 积分。",
+        "descriptionNoCredits": "连接您已在付费的 AI 套餐：您的同事将获得更强的模型。",
         "apiKey": "使用 API 密钥",
         "later": "稍后"
     },

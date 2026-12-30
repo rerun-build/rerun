@@ -28,6 +28,8 @@
         "creditsUsedUpPickModel": "Das {brand}-Guthaben ist aufgebraucht, bis es {backOn} zurück ist, daher sind Coworker ohne eigenes Modell pausiert. Wähle ein anderes Modell, damit sie weiterarbeiten.",
         "creditsUsedUpAddSource": "Das {brand}-Guthaben ist aufgebraucht, bis es {backOn} zurück ist, daher sind Coworker ohne eigenes Modell pausiert. Füge einen Tarif oder einen API-Schlüssel hinzu, damit sie weiterarbeiten.",
         "defaultBroken": "Coworker ohne eigenes Modell sind gestoppt. Repariere {name} oder wähle ein anderes Modell.",
+        "noAiPick": "Coworker ohne eigenes Modell können nicht laufen. Wähle ein anderes Modell, damit sie weiterarbeiten.",
+        "noAiAdd": "Coworker ohne eigenes Modell können nicht laufen. Füge einen Tarif oder einen API-Schlüssel hinzu, damit sie weiterarbeiten.",
         "signInAgain": "Neu anmelden",
         "addKey": "Schlüssel hinzufügen"
     },
@@ -222,6 +224,7 @@
     "nudge": {
         "heading": "Gib deinen Coworkern deine eigene KI",
         "description": "Verbinde den KI-Tarif, den du schon bezahlst: Deine Coworker nutzen stärkere Modelle und verbrauchen kein {brand}-Guthaben mehr.",
+        "descriptionNoCredits": "Verbinde den KI-Tarif, den du schon bezahlst: Deine Coworker bekommen stärkere Modelle.",
         "apiKey": "API-Schlüssel nutzen",
         "later": "Später"
     },

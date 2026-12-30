@@ -7,6 +7,7 @@ import { AppText } from '@/components/ui/AppText'
 import { useGlassStyle } from '@/components/ui/GlassButton'
 import { GlassSurface } from '@/components/ui/GlassSurface'
 import { Icon } from '@/components/ui/Icon'
+import { useCreditsOpen } from '@/data/useCreditsOpen'
 import { useTheme } from '@/theme/theme'
 import { radius, spacing, withAlpha } from '@/theme/tokens'
 
@@ -62,6 +63,7 @@ export function SideQuestionCard({ side, name, onClose }: { side: SideQuestion; 
     const theme = useTheme()
     const glass = useGlassStyle()
     const t = useTranslations('mobileChat.side')
+    const credits = useCreditsOpen()
     return (
         <GlassSurface key={theme.scheme} colorScheme={theme.scheme} glassEffectStyle={glass} tintColor={withAlpha(theme.card, GLASS_TINT_ALPHA)} style={[styles.card, { borderColor: theme.border, boxShadow: GLASS_SHADOW[theme.scheme] }]}>
             <View style={[styles.head, { borderBottomColor: theme.border }]}>
@@ -74,7 +76,7 @@ export function SideQuestionCard({ side, name, onClose }: { side: SideQuestion; 
             <ScrollView style={{ maxHeight: 180 }} contentContainerStyle={{ paddingHorizontal: spacing.md, paddingVertical: spacing.sm }} accessibilityLiveRegion="polite">
                 {side.error ? (
                     <AppText variant="callout" tone="destructive">
-                        {t(ERROR_KEY[side.error], { name })}
+                        {t(side.error === SIDE_QUESTION_ERRORS.budget && !credits ? 'errors.noAi' : ERROR_KEY[side.error], { name })}
                     </AppText>
                 ) : side.answer === null ? (
                     <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>

@@ -343,7 +343,8 @@
             "budget": "Vos crédits {brand} sont épuisés, {name} n'a donc pas pu répondre.",
             "planLimit": "Le forfait de ce modèle a atteint sa limite d'utilisation. Choisissez un autre modèle et redemandez.",
             "sessionNotFound": "Cette conversation n'existe plus. Rouvrez-la pour demander en passant.",
-            "failed": "{name} n'a pas pu répondre. Réessayez."
+            "failed": "{name} n'a pas pu répondre. Réessayez.",
+            "noAi": "Aucune IA n'est disponible pour le moment, {name} n'a donc pas pu répondre."
         }
     },
     "runPhase": {

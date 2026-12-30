@@ -28,6 +28,8 @@
         "creditsUsedUpPickModel": "I crediti {brand} sono esauriti fino al loro ritorno {backOn}, quindi i coworker senza un modello proprio sono in pausa. Scegli un altro modello per farli ripartire.",
         "creditsUsedUpAddSource": "I crediti {brand} sono esauriti fino al loro ritorno {backOn}, quindi i coworker senza un modello proprio sono in pausa. Aggiungi un piano o una chiave API per farli ripartire.",
         "defaultBroken": "I coworker senza un modello proprio sono fermi. Sistema {name} o scegli un altro modello.",
+        "noAiPick": "I coworker senza un modello proprio non possono funzionare. Scegli un altro modello per farli andare avanti.",
+        "noAiAdd": "I coworker senza un modello proprio non possono funzionare. Aggiungi un piano o una chiave API per farli andare avanti.",
         "signInAgain": "Accedi di nuovo",
         "addKey": "Aggiungi chiave"
     },
@@ -222,6 +224,7 @@
     "nudge": {
         "heading": "Dai ai tuoi coworker la tua AI",
         "description": "Collega il piano AI che già paghi: i tuoi coworker usano modelli più potenti e smettono di consumare i tuoi crediti {brand}.",
+        "descriptionNoCredits": "Collega il piano AI che già paghi: i tuoi coworker usano modelli più potenti.",
         "apiKey": "Usa una chiave API",
         "later": "Più tardi"
     },

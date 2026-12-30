@@ -4,6 +4,7 @@ import { View } from 'react-native'
 import { useTranslations } from 'use-intl'
 
 import type { AccessReason } from '@/auth/access'
+import { useCreditsOpen } from '@/data/useCreditsOpen'
 
 import { AppText } from '@/components/ui/AppText'
 import { TONES } from '@/components/ui/Badge'
@@ -44,6 +45,7 @@ type ConnectionDetailProps = {
 // an OpenRouter router or a custom endpoint, and the delete at the very bottom. Every edit persists at once.
 export function ConnectionDetail({ connection, view, error, onBack, onRename, onModels, onBaseUrl, onExtraModels, onRetry, onSignInAgain, replacement, onRemove, readOnlyReason, onAddCredit }: ConnectionDetailProps) {
     const t = useTranslations('mobileProviders.detail')
+    const credits = useCreditsOpen()
     const readOnly = !!readOnlyReason
     const isRerun = connection.kind === 'included'
     const isOpenRouter = connection.provider === 'openrouter'
@@ -63,7 +65,7 @@ export function ConnectionDetail({ connection, view, error, onBack, onRename, on
             <ReadOnlyNote reason={readOnlyReason} />
             <ErrorLine error={error} />
 
-            {isRerun ? <CreditBlock view={view} onAddCredit={onAddCredit ?? null} /> : connection.status === 'reconnect' && <ReconnectBlock connection={connection} readOnly={readOnly} onSignInAgain={onSignInAgain} replacement={replacement} />}
+            {isRerun ? credits && <CreditBlock view={view} onAddCredit={onAddCredit ?? null} /> : connection.status === 'reconnect' && <ReconnectBlock connection={connection} readOnly={readOnly} onSignInAgain={onSignInAgain} replacement={replacement} />}
 
             {connection.kind === 'plan' && connection.status === 'connected' && <PlanUsage connection={connection} />}
 

@@ -3,6 +3,7 @@ import { fireEvent, render, screen } from '@testing-library/react-native'
 import { LimitPauseDivider } from './LimitPauseDivider'
 
 jest.mock('react-native-svg', () => ({ __esModule: true, default: () => null, Path: () => null, Defs: () => null, LinearGradient: () => null, Stop: () => null }))
+jest.mock('@/auth/AuthProvider', () => ({ useAuth: () => ({ me: null }) }))
 
 const CHATGPT_LIMIT = "You've hit your usage limit. Upgrade to Pro or try again at 4:44 PM."
 const NOW = new Date(2026, 11, 4, 10, 0)

@@ -11,6 +11,7 @@ import { AppText } from '@/components/ui/AppText'
 import { Button } from '@/components/ui/Button'
 import { Section, Separator, SettingsRow } from '@/components/ui/GroupedList'
 import { useAiConnections } from '@/data/useAiConnections'
+import { useCreditsOpen } from '@/data/useCreditsOpen'
 import { track } from '@/lib/analytics'
 import { spacing } from '@/theme/tokens'
 
@@ -19,6 +20,7 @@ import { spacing } from '@/theme/tokens'
 export default function PlanNudgeSheet() {
     const t = useTranslations('mobileProviders.nudge')
     const { show } = useLocalSearchParams<{ show?: string }>()
+    const credits = useCreditsOpen()
     const { view } = useAiConnections()
     const picked = useRef(false)
     const plans = view?.addable.filter(entry => entry.kind === 'plan') ?? []
@@ -49,7 +51,7 @@ export default function PlanNudgeSheet() {
                     {t('heading')}
                 </AppText>
                 <AppText variant="callout" tone="muted" style={{ textAlign: 'center' }}>
-                    {t('description')}
+                    {t(credits ? 'description' : 'descriptionNoCredits')}
                 </AppText>
             </View>
             <Section>

@@ -28,6 +28,8 @@
         "creditsUsedUpPickModel": "Creditele {brand} sunt epuizate până la reînnoire ({backOn}), așa că coworkerii fără model propriu sunt în pauză. Alegeți alt model ca să continue.",
         "creditsUsedUpAddSource": "Creditele {brand} sunt epuizate până la reînnoire ({backOn}), așa că coworkerii fără model propriu sunt în pauză. Adăugați un abonament sau o cheie API ca să continue.",
         "defaultBroken": "Coworkerii fără model propriu sunt opriți. Remediați {name} sau alegeți alt model.",
+        "noAiPick": "Coworkerii fără model propriu nu pot rula. Alegeți alt model ca să continue.",
+        "noAiAdd": "Coworkerii fără model propriu nu pot rula. Adăugați un plan sau o cheie API ca să continue.",
         "signInAgain": "Reconectați-vă",
         "addKey": "Adăugați cheia"
     },
@@ -222,6 +224,7 @@
     "nudge": {
         "heading": "Dați coworkerilor dumneavoastră propriul AI",
         "description": "Conectați planul de AI pe care îl plătiți deja: coworkerii folosesc modele mai puternice și nu vă mai consumă creditele {brand}.",
+        "descriptionNoCredits": "Conectați planul de AI pe care îl plătiți deja: coworkerii primesc modele mai puternice.",
         "apiKey": "Folosiți o cheie API",
         "later": "Mai târziu"
     },

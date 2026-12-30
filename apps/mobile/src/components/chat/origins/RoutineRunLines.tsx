@@ -6,6 +6,7 @@ import { useLocale, useTranslations } from 'use-intl'
 
 import { AppText } from '@/components/ui/AppText'
 import { Icon } from '@/components/ui/Icon'
+import { useChatErrorCopy } from '@/data/useCreditsOpen'
 import { messageTime } from '@/lib/time'
 import { useTheme } from '@/theme/theme'
 import { radius, spacing } from '@/theme/tokens'
@@ -55,7 +56,7 @@ function QuietRunsLine({ runs, next }: { runs: string[]; next: string | null }) 
 
 function FailedRunLine({ at, next, error }: { at: string; next: string | null; error: string | null }) {
     const t = useTranslations('mobileChat.origins.routineRuns')
-    const tErrors = useTranslations('chatErrors')
+    const tErrors = useChatErrorCopy()
     const locale = useLocale()
     const theme = useTheme()
     const [open, setOpen] = useState(false)

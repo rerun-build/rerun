@@ -28,6 +28,8 @@
         "creditsUsedUpPickModel": "{brand} kredileri tükendi, yenilenme tarihi: {backOn}. Bu yüzden kendi modeli olmayan coworker'lar duraklatıldı. Devam etmeleri için başka bir model seçin.",
         "creditsUsedUpAddSource": "{brand} kredileri tükendi, yenilenme tarihi: {backOn}. Bu yüzden kendi modeli olmayan coworker'lar duraklatıldı. Devam etmeleri için bir plan veya API anahtarı ekleyin.",
         "defaultBroken": "Kendi modeli olmayan coworker'lar durduruldu. {name} bağlantısını düzeltin veya başka bir model seçin.",
+        "noAiPick": "Kendi modeli olmayan coworker'lar çalışamaz. Devam etmeleri için başka bir model seçin.",
+        "noAiAdd": "Kendi modeli olmayan coworker'lar çalışamaz. Devam etmeleri için bir plan veya API anahtarı ekleyin.",
         "signInAgain": "Yeniden giriş yapın",
         "addKey": "Anahtar ekle"
     },
@@ -222,6 +224,7 @@
     "nudge": {
         "heading": "Coworker'larınıza kendi yapay zekânızı verin",
         "description": "Zaten ödediğiniz yapay zekâ planını bağlayın: coworker'larınız daha güçlü modeller kullanır ve {brand} kredilerinizi harcamaz.",
+        "descriptionNoCredits": "Zaten ödediğiniz yapay zekâ planını bağlayın: coworker'larınız daha güçlü modellere kavuşur.",
         "apiKey": "API anahtarı kullan",
         "later": "Daha sonra"
     },
