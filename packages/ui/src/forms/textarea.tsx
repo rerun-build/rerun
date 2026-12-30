@@ -20,7 +20,8 @@ function Textarea({ className, label, optional, helperText, hideRequired, ...pro
       <textarea
         data-slot="textarea"
         className={cn(
-          "flex field-sizing-content min-h-20 w-full px-3 py-2 text-base placeholder:text-muted-foreground md:text-sm",
+          // field-sizing-content sizes the field on its longest word: without wrap-anywhere, a long URL widens the grid around it.
+          "flex field-sizing-content wrap-anywhere min-h-20 w-full px-3 py-2 text-base placeholder:text-muted-foreground md:text-sm",
           surface,
           className
         )}
