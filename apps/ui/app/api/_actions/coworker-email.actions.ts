@@ -1,12 +1,12 @@
 'use server'
 
 import { assertAgentInWorkspace } from '@/app/api/_auth/access'
-import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
 import { assertPermissionOnAgent, requirePermission } from '@/app/api/_auth/permissions'
 import type { Database } from '@/app/api/database.types'
+import { setMailLevel } from '@/lib/apps/wake-triggers'
 import { coworkerAddressAvailability, coworkerEmailDomainOf, ensureCoworkerAddress, renewCoworkerAddress, workspaceReceivesMail } from '@/lib/email/coworker-address'
 import { isUnknownSenderPolicy, normalizeSenders, type CoworkerEmailSettings, type CoworkerEmailState, type UnknownSenderPolicy } from '@/lib/email/coworker-senders'
-import { coworkerEmailDomain, senderName } from '@/lib/email/sender'
+import { senderName } from '@/lib/email/sender'
 import { failureOf, refusal, refusalOf, type ActionFailure, type SuccessResult } from '@/lib/i18n/action-error'
 import { requireFeatureContext } from '@/lib/workspace/features.server'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
@@ -37,8 +37,9 @@ export async function updateCoworkerEmailAction(agentId: string, input: { sender
         const allowedSenders = normalizeSenders(input.allowedSenders)
         if (!allowedSenders || !isUnknownSenderPolicy(input.unknownSenders) || !isCoworkerMailLevel(input.level)) return { success: false, ...refusal('invalidEmail') }
         const supabase = createServiceRoleClient()
-        const { error } = await supabase.from('agents').update<AgentUpdate>({ email_sender_name: (typeof input.senderName === 'string' && senderName(input.senderName)) || null, email_allowed_senders: allowedSenders, email_unknown_senders: input.unknownSenders, email_level: input.level }).eq('id', agent.id)
+        const { error } = await supabase.from('agents').update<AgentUpdate>({ email_sender_name: (typeof input.senderName === 'string' && senderName(input.senderName)) || null, email_allowed_senders: allowedSenders, email_unknown_senders: input.unknownSenders }).eq('id', agent.id)
         if (error) throw new Error(`Failed to save the email settings of coworker ${agent.id}: ${error.message}`)
+        await setMailLevel(supabase, agent, input.level)
         const email = await ensureCoworkerAddress(supabase, agent.id)
         return email ? { success: true, email } : { success: false, ...refusal('generic') }
     } catch (err) {
@@ -58,18 +59,7 @@ export async function newCoworkerAddressAction(agentId: string): Promise<Success
     }
 }
 
-// The admin's switch for every coworker's mail, read by any member. Null when the install sends no
-// mail: the Privacy page then shows no such switch.
-export async function loadWorkspaceInboundMailAction(): Promise<{ ok: true; receives: boolean | null } | ActionFailure> {
-    try {
-        const { workspace } = await requireWorkspaceContext()
-        if (!coworkerEmailDomain()) return { ok: true, receives: null }
-        return { ok: true, receives: await workspaceReceivesMail(createServiceRoleClient(), workspace.id) }
-    } catch (err) {
-        return failureOf(err)
-    }
-}
-
+// The admin's switch for every coworker's mail, the Chief of Staff's included.
 export async function saveWorkspaceInboundMailAction(receives: boolean): Promise<{ ok: true } | ActionFailure> {
     try {
         const { workspace } = await requirePermission('workspace.settings', 'adminOnlySettings')

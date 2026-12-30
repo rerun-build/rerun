@@ -12,6 +12,7 @@ import type { CoworkerEmailSettings, CoworkerEmailState } from '@/lib/email/cowo
 import type { SuccessResult } from '@/lib/i18n/action-error'
 
 import { CoworkerEmailLine } from './CoworkerEmailLine'
+import { CoworkerEmailPanel } from './CoworkerEmailPanel'
 
 // Read once a page: a card reopened shows its address at once, and once one address came back the
 // next card waits on a skeleton of the line rather than growing under it. An install that sends no
@@ -88,4 +89,15 @@ export function CoworkerEmail({ agentId, name }: { agentId: string; name: string
     if (loading && addressesShown) return <Skeleton className="my-1 h-4 w-44 rounded-md" />
     if (!email) return null
     return <CoworkerEmailLine name={name} email={email} onChange={change} onNewAddress={renew} workspaceReceives={email.workspaceReceives} manageReason={canManage ? undefined : manageReason} />
+}
+
+/** The same settings on a screen of their own, opened from the Email add-on. */
+export function CoworkerEmailScreen({ agentId, name }: { agentId: string; name: string }) {
+    const { email, loading, change, renew } = useCoworkerEmail(agentId)
+    const canManage = useCanOnAgent('coworkers.edit', agentId)
+    const manageReason = useAgentPermissionReason('coworkers.edit', agentId)
+
+    if (loading) return <Skeleton className="mx-4 mt-2 h-64 rounded-xl" />
+    if (!email) return null
+    return <CoworkerEmailPanel name={name} email={email} onChange={change} onNewAddress={renew} workspaceReceives={email.workspaceReceives} manageReason={canManage ? undefined : manageReason} />
 }

@@ -21,7 +21,7 @@ In a workspace of an [organization](/organizations), the address never names Rer
 
 ## Your own domain
 
-An admin can put the addresses of every coworker of the workspace on a domain of yours, like `nora.k7f2@agents.acme.com`, once the workspace's plan is paid for (Pro after its trial, or the lifetime plan). Open **Settings > Email**: the page shows the domain the addresses are on and every coworker's address.
+An admin can put the addresses of every coworker of the workspace on a domain of yours, like `nora.k7f2@agents.acme.com`, once the workspace's plan is paid for (Pro after its trial, or the lifetime plan). Open **Settings > Add-ons > Email** and click the domain under **Connection**: the page shows the domain the addresses are on and every coworker's address.
 
 <Steps>
   <Step title="Add the domain">
@@ -61,7 +61,7 @@ Click the address on the card and pick one of three levels under **Mail**:
 
 - **Open**, the default: the members of the workspace and the addresses you list write to it, and it acts on what they ask.
 - **Strict**: only the addresses you list write to it, the members included only if they are listed. What their mail asks never acts on its own.
-- **Off**: it receives no mail.
+- **Off**: it receives no mail. Its **Email to your address** trigger, on the **Triggers** tab, is paused with it, and pausing that trigger there turns the address off.
 
 | Sender | Open | Strict | Off |
 | --- | --- | --- | --- |
@@ -84,7 +84,7 @@ Click the address on the card, then **New address** under it, and confirm with *
 
 ## Turn mail off for the workspace
 
-An admin can turn every coworker's mail off at once, the Chief of Staff included: in **Settings › Privacy**, switch off **Coworkers receive mail** under **Email**. No address wakes anyone while it is off, whatever level each coworker is at, and every address shows **Off for the whole workspace**. Switch it back on to return each coworker to its own level.
+An admin can turn every coworker's mail off at once, the Chief of Staff included: in **Settings > Add-ons > Email**, switch off **Receive emails** under **Rules**. No address wakes anyone while it is off, whatever level each coworker is at, and every address shows **Off for the whole workspace**. Switch it back on to return each coworker to its own level.
 
 A sender counts as who they say only when their own domain vouches for the mail (it passes DMARC). A mail that only claims to come from a member, without that proof, is treated like a stranger's. Out-of-office answers, bounces and mailing lists are never read, so two coworkers cannot keep answering each other.
 
