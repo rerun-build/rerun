@@ -70,7 +70,7 @@ const group = { id: -1001234, type: 'supergroup' as const, title: 'Acme sales', 
 beforeEach(() => {
     vi.clearAllMocks()
     tables = {
-        app_connection_agents: [{ agent_id: 'agent-1', connection_id: 'c1' }],
+        app_connection_agents: [{ agent_id: 'agent-1', connection_id: 'c1', wake_on_events: ['dm', 'mention', 'reply', 'command'], allowed_chats: null }],
         agents: [{ id: 'agent-1', workspace_id: 7, name: 'Léa', kind: 'coworker', space_id: 'box-1', engine_agent_id: 'eng-lea', disabled_at: null }],
         workspace_apps: [{ workspace_id: 7, app_slug: 'telegram', status: 'active' }],
         sessions: [],
@@ -121,6 +121,20 @@ describe('handleTelegramUpdate', () => {
         expect(vi.mocked(sendMessage).mock.calls[0][2]).toBe('I am paused: my Telegram slot in Rerun is not paid for. Ask an admin to add one in Billing.')
     })
 
+    it('stays mute on an event switched off and in a group it was not given, whose name it still keeps', async () => {
+        const mention = dm({ chat: group, text: '@lea_acme_bot status?', entities: [{ type: 'mention', offset: 0, length: 13 }] })
+        tables.app_connection_agents[0].wake_on_events = ['dm']
+        await handleTelegramUpdate(database(), connection(), { update_id: 30, message: mention })
+        Object.assign(tables.app_connection_agents[0], { wake_on_events: ['dm', 'mention'], allowed_chats: ['-1009999'] })
+        await handleTelegramUpdate(database(), connection(), { update_id: 31, message: mention })
+        expect(vi.mocked(startChat)).not.toHaveBeenCalled()
+        expect(vi.mocked(sendMessage)).not.toHaveBeenCalled()
+        expect(tables.app_connection_chats).toEqual([expect.objectContaining({ chat_id: '-1001234', title: 'Acme sales' })])
+
+        await handleTelegramUpdate(database(), connection(), { update_id: 32, message: dm() })
+        expect(vi.mocked(startChat)).toHaveBeenCalledOnce()
+    })
+
     it('says it reached its limit for the day', async () => {
         vi.mocked(claimQuota).mockResolvedValueOnce(false)
         await handleTelegramUpdate(database(), connection(), { update_id: 6, message: dm() })
@@ -166,6 +180,13 @@ describe('handleTelegramUpdate', () => {
         await handleTelegramUpdate(database(), connection(), { update_id: 8, message: dm() })
         expect(vi.mocked(sendMessage).mock.calls[0][2]).toBe('I could not start on this one. Try again in a minute.')
         expect(vi.mocked(setMessageReaction)).toHaveBeenLastCalledWith(TOKEN, '42', 10, null)
+    })
+
+    it('keeps a channel that made it an administrator, to post there', async () => {
+        const channel = { id: -1009876, type: 'channel' as const, title: 'Announcements' }
+        await handleTelegramUpdate(database(), connection(), { update_id: 10, my_chat_member: { chat: channel, from: paul, date: 1765000000, new_chat_member: { status: 'administrator', user: { id: 555, is_bot: true, first_name: 'Léa' } } } })
+        expect(tables.app_connection_chats).toContainEqual(expect.objectContaining({ connection_id: 'c1', chat_id: '-1009876', title: 'Announcements', left_at: null }))
+        expect(startChat).not.toHaveBeenCalled()
     })
 
     it('marks a group it was removed from as left', async () => {

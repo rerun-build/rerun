@@ -1,6 +1,8 @@
 // What a Slack event means for the coworker whose app received it. Pure: the route verifies and the
 // inbound service acts, this only decides.
 
+import { ADDON_EVENTS } from '@rerun/contracts'
+
 export type SlackFile = { name?: string; title?: string; mimetype?: string; size?: number }
 
 export type SlackMessageEvent = {
@@ -43,9 +45,10 @@ export function hopsOf(event: SlackMessageEvent): number {
  * In a channel a mention arrives twice (`app_mention` and `message.channels`): only the first wakes.
  * Never its own posts; another bot only when it is a Rerun coworker under the hop limit, and only
  * by a DM or a mention: in a thread two coworkers follow, the answer of one is not a request to
- * the other.
+ * the other. `events` are the ones its settings leave on: a mention switched off in a thread it follows
+ * is one more message of that thread.
  */
-export function wakeDecision(event: SlackMessageEvent, self: { botUserId: string | null; appId: string | null }, threadHasConversation: boolean): WakeDecision {
+export function wakeDecision(event: SlackMessageEvent, self: { botUserId: string | null; appId: string | null }, threadHasConversation: boolean, events: readonly string[] = ADDON_EVENTS.slack): WakeDecision {
     if (event.type !== 'message' && event.type !== 'app_mention') return { wake: false, why: 'not a message' }
     if (!WAKING_SUBTYPES.has(event.subtype)) return { wake: false, why: `subtype ${event.subtype}` }
     if ((self.botUserId && event.user === self.botUserId) || (self.appId && (event.app_id === self.appId || event.bot_profile?.app_id === self.appId))) return { wake: false, why: 'own message' }
@@ -54,11 +57,15 @@ export function wakeDecision(event: SlackMessageEvent, self: { botUserId: string
     const hops = hopsOf(event)
     if (fromBot && (event.metadata?.event_type !== RERUN_METADATA_TYPE || hops + 1 >= MAX_COWORKER_HOPS)) return { wake: false, why: 'bot' }
 
-    if (event.type === 'app_mention') return { wake: true, reason: 'mention', hops }
-    if (event.channel_type === 'im') return { wake: true, reason: 'dm', hops }
+    const follows = !!event.thread_ts && threadHasConversation && !fromBot && events.includes('thread')
+    if (event.type === 'app_mention') {
+        if (events.includes('mention')) return { wake: true, reason: 'mention', hops }
+        return follows ? { wake: true, reason: 'thread', hops } : { wake: false, why: 'switched off' }
+    }
+    if (event.channel_type === 'im') return events.includes('dm') ? { wake: true, reason: 'dm', hops } : { wake: false, why: 'switched off' }
     const mentionsSelf = !!self.botUserId && (event.text ?? '').includes(`<@${self.botUserId}>`)
     if (mentionsSelf) return { wake: false, why: 'mention arrives as app_mention' }
-    if (event.thread_ts && threadHasConversation && !fromBot) return { wake: true, reason: 'thread', hops }
+    if (follows) return { wake: true, reason: 'thread', hops }
     return { wake: false, why: 'not addressed' }
 }
 

@@ -1,6 +1,8 @@
 // What a Telegram update means for the coworker whose bot received it. Pure: the route verifies and
 // the inbound service acts, this only decides.
 
+import { ADDON_EVENTS } from '@rerun/contracts'
+
 import type { TelegramPlace } from './client'
 
 export type TelegramUser = { id: number; is_bot: boolean; first_name: string; last_name?: string; username?: string; language_code?: string }
@@ -76,20 +78,21 @@ function mentionsSelf(message: TelegramMessage, self: TelegramSelf): { mention: 
 /**
  * Wakes on a private message, and in a group on a mention of the bot, a reply to one of its messages,
  * or a command addressed to it (privacy mode delivers nothing else). Never another bot, a channel post,
- * or a message without anything to read.
+ * or a message without anything to read. `events` are the ones its settings leave on: a message that is
+ * two of them at once wakes it as long as one is.
  */
-export function wakeDecision(message: TelegramMessage, self: TelegramSelf): TelegramWakeDecision {
+export function wakeDecision(message: TelegramMessage, self: TelegramSelf, events: readonly string[] = ADDON_EVENTS.telegram): TelegramWakeDecision {
     if (message.chat.type === 'channel') return { wake: false, why: 'channel post' }
     if (!message.from || message.from.is_bot) return { wake: false, why: 'bot' }
     if (message.forum_topic_created) return { wake: false, why: 'service message' }
     if (!hasContent(message)) return { wake: false, why: 'nothing to read' }
     if (isStartHandshake(message)) return { wake: false, why: 'start' }
-    if (message.chat.type === 'private') return { wake: true, reason: 'private' }
+    if (message.chat.type === 'private') return events.includes('dm') ? { wake: true, reason: 'private' } : { wake: false, why: 'switched off' }
     const { mention, command } = mentionsSelf(message, self)
-    if (mention) return { wake: true, reason: 'mention' }
-    if (command) return { wake: true, reason: 'command' }
-    if (String(message.reply_to_message?.from?.id) === self.botId) return { wake: true, reason: 'reply' }
-    return { wake: false, why: 'not addressed' }
+    const reasons = [mention && 'mention', command && 'command', String(message.reply_to_message?.from?.id) === self.botId && 'reply'] as const
+    const reason = reasons.filter(found => found !== false).find(found => events.includes(found))
+    if (reason) return { wake: true, reason }
+    return { wake: false, why: reasons.some(Boolean) ? 'switched off' : 'not addressed' }
 }
 
 // The /start Telegram sends for the person: the Start button of a private chat, or `/start@<bot> <payload>`

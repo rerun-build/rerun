@@ -231,6 +231,7 @@ export type Database = {
           disabled_schedule_slugs: string[]
           email_allowed_senders: string[]
           email_level: string
+          email_level_when_on: string | null
           email_local_part: string | null
           email_sender_name: string | null
           email_trigger_slug: string | null
@@ -259,6 +260,7 @@ export type Database = {
           disabled_schedule_slugs?: string[]
           email_allowed_senders?: string[]
           email_level?: string
+          email_level_when_on?: string | null
           email_local_part?: string | null
           email_sender_name?: string | null
           email_trigger_slug?: string | null
@@ -287,6 +289,7 @@ export type Database = {
           disabled_schedule_slugs?: string[]
           email_allowed_senders?: string[]
           email_level?: string
+          email_level_when_on?: string | null
           email_local_part?: string | null
           email_sender_name?: string | null
           email_trigger_slug?: string | null
@@ -625,6 +628,7 @@ export type Database = {
       app_connections: {
         Row: {
           app_slug: string
+          ask_before_posting: boolean
           connected_by: string | null
           created_at: string
           disconnected_setup: Json | null
@@ -646,6 +650,7 @@ export type Database = {
         }
         Insert: {
           app_slug: string
+          ask_before_posting?: boolean
           connected_by?: string | null
           created_at?: string
           disconnected_setup?: Json | null
@@ -667,6 +672,7 @@ export type Database = {
         }
         Update: {
           app_slug?: string
+          ask_before_posting?: boolean
           connected_by?: string | null
           created_at?: string
           disconnected_setup?: Json | null
@@ -3883,6 +3889,7 @@ export type Database = {
           icon: string | null
           manifest: Json
           name: string
+          replaced_by: string | null
           slug: string
           summary: string
           summary_i18n: Json
@@ -3900,6 +3907,7 @@ export type Database = {
           icon?: string | null
           manifest: Json
           name: string
+          replaced_by?: string | null
           slug: string
           summary?: string
           summary_i18n?: Json
@@ -3917,13 +3925,22 @@ export type Database = {
           icon?: string | null
           manifest?: Json
           name?: string
+          replaced_by?: string | null
           slug?: string
           summary?: string
           summary_i18n?: Json
           updated_at?: string
           verified?: boolean
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "services_replaced_by_fkey"
+            columns: ["replaced_by"]
+            isOneToOne: false
+            referencedRelation: "services"
+            referencedColumns: ["slug"]
+          },
+        ]
       }
       session_participants: {
         Row: {

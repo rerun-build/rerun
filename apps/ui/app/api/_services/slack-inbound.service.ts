@@ -101,7 +101,7 @@ function conversationOf(supabase: Client, agentId: string, teamId: string, event
     return recentConversation(supabase, agentId, dmKeyPrefix(teamId, channel), channelKey(teamId, channel, event.ts as string), now)
 }
 
-export async function threadHasConversation(supabase: Client, agentId: string, teamId: string, event: SlackMessageEvent): Promise<boolean> {
+async function threadHasConversation(supabase: Client, agentId: string, teamId: string, event: SlackMessageEvent): Promise<boolean> {
     if (!event.thread_ts || !event.channel) return false
     const { data } = await selectMaybeSingle(supabase, 'sessions', ['id'] as const, { agent_id: agentId, channel: channelKey(teamId, event.channel, event.thread_ts) })
     return !!data
@@ -131,7 +131,7 @@ export async function handleSlackEvent(supabase: Client, connection: SlackConnec
     const botToken = openAppSecrets(connection.provider_credentials)?.botToken
     if (!botToken || !event.channel || !event.ts) return
 
-    const { data: binding } = await selectMaybeSingle(supabase, 'app_connection_agents', ['agent_id'] as const, { connection_id: connection.id })
+    const { data: binding } = await selectMaybeSingle(supabase, 'app_connection_agents', ['agent_id', 'wake_on_events', 'allowed_chats'] as const, { connection_id: connection.id })
     if (!binding) return
     const { data: agent } = await selectMaybeSingle(supabase, 'agents', ['id', 'name', 'kind', 'space_id', 'engine_agent_id', 'disabled_at'] as const, { id: binding.agent_id })
     if (!agent?.engine_agent_id || agentKindPolicy(agent.kind).conversations === 'per-member') return
@@ -142,8 +142,9 @@ export async function handleSlackEvent(supabase: Client, connection: SlackConnec
     const teamId = app?.provider_team_id ?? envelope.team_id
     if (!teamId) return
 
-    const decision = wakeDecision(event, { botUserId: connection.provider_member_id, appId: connection.provider_account_id }, await threadHasConversation(supabase, agent.id, teamId, event))
+    const decision = wakeDecision(event, { botUserId: connection.provider_member_id, appId: connection.provider_account_id }, await threadHasConversation(supabase, agent.id, teamId, event), binding.wake_on_events)
     if (!decision.wake) return
+    if (decision.reason !== 'dm' && binding.allowed_chats && !binding.allowed_chats.includes(event.channel)) return
     const answers = channelAnswers({ provider: 'Slack', brandName: (await workspaceBrand(connection.workspace_id)).name, startAgain: 'mention me in a new thread' })
     const replyThread = decision.reason === 'dm' ? undefined : (event.thread_ts ?? event.ts)
     const say = (text: string) => postInThread(botToken, event.channel as string, replyThread, text, decision.hops + 1).catch(err => reportBestEffortFailure(err, 'slack reply not posted'))

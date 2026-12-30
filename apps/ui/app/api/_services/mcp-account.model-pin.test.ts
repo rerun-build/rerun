@@ -52,6 +52,7 @@ describe('dispatchAccountTool, what a coworker runs on', () => {
         vi.mocked(getWorkspaceConnection).mockResolvedValue(CONN)
         vi.mocked(listConnections).mockResolvedValue({ connections: CONNECTIONS, default: { connectionId: 'claude-rerun', model: 'claude-opus-5-5' }, backups: { backups: [], rerunCreditLastResort: false }, routes: { enabled: false, routes: [] }, spaceRoutes: {} })
         vi.mocked(getAgent).mockResolvedValue(onCodex(null))
+        withServiceRole(fakeSupabase(() => undefined))
     })
 
     it('lists the connections with the one that holds the default', async () => {

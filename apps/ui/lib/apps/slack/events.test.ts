@@ -28,6 +28,13 @@ describe('wakeDecision', () => {
         expect(wakeDecision(message(), self, false)).toMatchObject({ wake: false })
     })
 
+    it('takes a mention that is switched off as a message of the thread it follows', () => {
+        const inThread = message({ type: 'app_mention', text: '<@U_LEA> help', thread_ts: '1765000000.000001' })
+        expect(wakeDecision(inThread, self, true, ['thread'])).toEqual({ wake: true, reason: 'thread', hops: 0 })
+        expect(wakeDecision(inThread, self, false, ['thread'])).toMatchObject({ wake: false, why: 'switched off' })
+        expect(wakeDecision(message({ channel_type: 'im' }), self, false, ['mention'])).toMatchObject({ wake: false, why: 'switched off' })
+    })
+
     it('never wakes on its own posts, edits, deletions or joins', () => {
         expect(wakeDecision(message({ user: 'U_LEA', channel_type: 'im' }), self, false)).toMatchObject({ wake: false })
         expect(wakeDecision(message({ bot_id: 'B1', bot_profile: { app_id: 'A_LEA' }, channel_type: 'im' }), self, false)).toMatchObject({ wake: false })

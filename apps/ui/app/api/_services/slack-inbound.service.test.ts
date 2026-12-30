@@ -71,7 +71,7 @@ const calls = (method: string) => vi.mocked(slackApi).mock.calls.filter(call => 
 beforeEach(() => {
     vi.clearAllMocks()
     tables = {
-        app_connection_agents: [{ agent_id: 'agent-1', connection_id: 'c1' }],
+        app_connection_agents: [{ agent_id: 'agent-1', connection_id: 'c1', wake_on_events: ['dm', 'mention', 'thread'], allowed_chats: null }],
         agents: [{ id: 'agent-1', workspace_id: 7, name: 'Léa', kind: 'coworker', space_id: 'box-1', engine_agent_id: 'eng-lea', disabled_at: null }],
         workspace_apps: [{ workspace_id: 7, app_slug: 'slack', status: 'active', provider_team_id: 'T1' }],
         workspace_members: [{ workspace_id: 7, user_id: 'user-paul', organization_staff: false }],
@@ -163,6 +163,27 @@ describe('handleSlackEvent', () => {
         await handleSlackEvent(database(), connection({ status: 'paused', pause_reason: 'slots' }), reply)
         expect(startChat).not.toHaveBeenCalled()
         expect(calls('chat.postMessage')).toEqual([])
+    })
+
+    it('stays mute on an event switched off, even to say it is paused, and still answers the others', async () => {
+        tables.app_connection_agents[0].wake_on_events = ['dm']
+        await handleSlackEvent(database(), connection({ status: 'paused', pause_reason: 'slots' }), mention)
+        await handleSlackEvent(database(), connection(), mention)
+        expect(startChat).not.toHaveBeenCalled()
+        expect(calls('chat.postMessage')).toEqual([])
+        expect(calls('reactions.add')).toEqual([])
+
+        await handleSlackEvent(database(), connection(), { ...mention, event: { ...mention.event, type: 'message', channel: 'D1', channel_type: 'im' } })
+        expect(startChat).toHaveBeenCalledOnce()
+    })
+
+    it('stays mute in a channel it was not given, never in a direct message', async () => {
+        tables.app_connection_agents[0].allowed_chats = ['C2']
+        await handleSlackEvent(database(), connection(), mention)
+        expect(startChat).not.toHaveBeenCalled()
+        await handleSlackEvent(database(), connection(), { ...mention, event: { ...mention.event, channel: 'C2' } })
+        await handleSlackEvent(database(), connection(), { ...mention, event: { ...mention.event, type: 'message', channel: 'D1', channel_type: 'im', ts: '1765000300.000100' } })
+        expect(startChat).toHaveBeenCalledTimes(2)
     })
 
     it('stops at the daily wake-up limit', async () => {

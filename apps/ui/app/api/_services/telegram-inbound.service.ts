@@ -87,9 +87,9 @@ async function keepMembership(supabase: Client, connectionId: string, update: Te
 }
 
 // The item of an album (or the lone message) that wakes the coworker, with why.
-function wakingItemOf(items: TelegramMessage[], self: TelegramSelf): { message: TelegramMessage; from: TelegramUser; reason: TelegramWakeReason } | null {
+function wakingItemOf(items: TelegramMessage[], self: TelegramSelf, events: string[]): { message: TelegramMessage; from: TelegramUser; reason: TelegramWakeReason } | null {
     for (const message of items) {
-        const decision = wakeDecision(message, self)
+        const decision = wakeDecision(message, self, events)
         if (decision.wake && message.from) return { message, from: message.from, reason: decision.reason }
     }
     return null
@@ -113,12 +113,12 @@ export async function handleTelegramUpdate(supabase: Client, connection: Telegra
     // An album is one turn: its photos without a caption follow the one that mentions the bot.
     const items = album ?? (incoming.media_group_id ? await gatherAlbum(`${connection.id}:${incoming.media_group_id}`, incoming) : [incoming])
     if (!items) return
-    const woken = wakingItemOf(items, self)
+    const { data: binding } = await selectMaybeSingle(supabase, 'app_connection_agents', ['agent_id', 'wake_on_events', 'allowed_chats'] as const, { connection_id: connection.id })
+    const woken = binding && wakingItemOf(items, self, binding.wake_on_events)
     if (!woken) return
     const { message, from, reason } = woken
+    if (reason !== 'private' && binding.allowed_chats && !binding.allowed_chats.includes(String(message.chat.id))) return
 
-    const { data: binding } = await selectMaybeSingle(supabase, 'app_connection_agents', ['agent_id'] as const, { connection_id: connection.id })
-    if (!binding) return
     const { data: agent } = await selectMaybeSingle(supabase, 'agents', ['id', 'name', 'kind', 'space_id', 'engine_agent_id', 'disabled_at'] as const, { id: binding.agent_id })
     if (!agent?.engine_agent_id || agentKindPolicy(agent.kind).conversations === 'per-member') return
     const engineAgentId = agent.engine_agent_id

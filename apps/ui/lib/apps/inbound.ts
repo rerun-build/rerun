@@ -9,6 +9,7 @@ import { DAILY_WAKE_LIMIT, dayKey } from '@/lib/apps/quotas'
 import { linkupApp, linkupSlugs } from '@/lib/apps/registry'
 import { routedSubscribers, type SenderRouting } from '@/lib/apps/routing'
 import { isAppSlug, type AppSlug } from '@/lib/apps/types'
+import { repairAccountTrigger, type StoredTrigger } from '@/lib/apps/wake-triggers'
 import { accessOfRow, CHAT_ACCESS_COLUMNS, wakesOnChatAndType, wakesOnKeywords } from '@/lib/apps/whatsapp/chat-access'
 import { fireTrigger } from '@/lib/engine/client'
 import { workspaceAiRegion } from '@/lib/workspace/ai-data.server'
@@ -89,17 +90,19 @@ async function wakeSubscribers(supabase: Client, connection: InboundConnection, 
             const agent = agentById.get(binding.agent_id)
             if (!agent?.engine_agent_id || agent.disabled_at) return false
             if (!(await claimQuota(supabase, connectionScope(connection.id), 'wake', [day], [DAILY_WAKE_LIMIT]))) return false
-            const outcome = await fireTrigger(
-                conn,
-                agent.engine_agent_id,
-                binding.trigger_slug as string,
-                { token: binding.trigger_token as string, method: 'POST', query: '', contentType: 'application/json', body, bodyBytes: Buffer.byteLength(body, 'utf8') },
-                AbortSignal.timeout(fireTimeoutMs),
-            ).catch(err => {
-                console.warn(`[apps:${connection.app_slug}] could not wake agent ${binding.agent_id}`, err instanceof Error ? err.message : err)
-                return null
-            })
-            return outcome?.fired === true
+            const woken = { id: agent.id, workspace_id: connection.workspace_id, engine_agent_id: agent.engine_agent_id }
+            const deadline = AbortSignal.timeout(fireTimeoutMs)
+            const fire = ({ slug, token }: StoredTrigger) => fireTrigger(conn, woken.engine_agent_id, slug, { token, method: 'POST', query: '', contentType: 'application/json', body, bodyBytes: Buffer.byteLength(body, 'utf8') }, deadline)
+            try {
+                const outcome = await fire({ slug: binding.trigger_slug as string, token: binding.trigger_token as string })
+                if (outcome.fired || outcome.status !== 404) return outcome.fired
+                const trigger = await repairAccountTrigger(supabase, conn, woken, connection.id)
+                console.warn(`[apps:${connection.app_slug}] the engine refused the trigger of agent ${agent.id}: ${trigger ? 'put back' : 'found paused, its events are switched off'}`)
+                return trigger ? (await fire(trigger)).fired : false
+            } catch (err) {
+                console.warn(`[apps:${connection.app_slug}] could not wake agent ${agent.id}`, err instanceof Error ? err.message : err)
+                return false
+            }
         }),
     )
     return fired.filter(Boolean).length

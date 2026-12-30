@@ -24,6 +24,14 @@ describe('wakeDecision', () => {
         expect(wakeDecision(message({ chat: group, text: 'just chatting' }), self)).toMatchObject({ wake: false })
     })
 
+    it('stays silent on what its settings turned off, unless the message is something else too', () => {
+        const mention = message({ chat: group, text: 'hey @lea_acme_bot', entities: [{ type: 'mention', offset: 4, length: 13 }] })
+        expect(wakeDecision(message(), self, ['mention'])).toEqual({ wake: false, why: 'switched off' })
+        expect(wakeDecision(mention, self, ['dm', 'reply'])).toEqual({ wake: false, why: 'switched off' })
+        expect(wakeDecision({ ...mention, reply_to_message: message({ message_id: 9, from: { id: 555, is_bot: true, first_name: 'Léa' } }) }, self, ['reply'])).toEqual({ wake: true, reason: 'reply' })
+        expect(wakeDecision(message({ chat: group, text: 'just chatting' }), self, [])).toEqual({ wake: false, why: 'not addressed' })
+    })
+
     it('never wakes on the /start Telegram sends for the person, in a private chat or a group', () => {
         expect(wakeDecision(message({ text: '/start', entities: [{ type: 'bot_command', offset: 0, length: 6 }] }), self)).toEqual({ wake: false, why: 'start' })
         expect(wakeDecision(message({ text: '/start rerun', entities: [{ type: 'bot_command', offset: 0, length: 6 }] }), self)).toEqual({ wake: false, why: 'start' })

@@ -67,6 +67,9 @@ export const triggerSchema = z.object({
     deliveryHeader: z.string().nullable().default(null),
     // Calls whose payload renders the same key run in one conversation; null opens one per call.
     conversationKey: z.string().nullable().default(null),
+    // The add-on (`AddonSlug`) whose setting this trigger follows: the setting switches it on and off, never
+    // the coworker itself. Null for a trigger someone made; an engine older than the field sends none.
+    managedBy: z.string().nullable().optional(),
     createdAt: z.string(),
 })
 export type Trigger = z.infer<typeof triggerSchema>
@@ -92,6 +95,7 @@ export const createTriggerSchema = z.object({
     // The header whose value names one delivery: a delivery seen before starts no second run.
     deliveryHeader: headerNameSchema.nullable().optional(),
     conversationKey: conversationKeyTemplateSchema.nullable().optional(),
+    managedBy: z.string().min(1).max(40).nullable().optional(),
 })
 
 // The slug is derived from the name and the public URL is built from the slug, so renaming
@@ -110,6 +114,7 @@ export const updateTriggerSchema = z.object({
     trusted: z.boolean().optional(),
     deliveryHeader: headerNameSchema.nullable().optional(),
     conversationKey: conversationKeyTemplateSchema.nullable().optional(),
+    managedBy: z.string().min(1).max(40).nullable().optional(),
 })
 
 export const triggerHoldReasonSchema = z.enum(['unknown-sender'])
