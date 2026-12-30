@@ -390,13 +390,18 @@ describe('GET /api/mcp/oauth/callback with a Vault', () => {
         const VAULT_CONTEXT: OAuthContext = { ...CONTEXT, agentId: '', vault: { itemId: 'item-1', workspaceId: SESSION_WORKSPACE } }
 
         function signedIn(memberRole: 'admin' | 'member', workspaceId = SESSION_WORKSPACE) {
+            role = memberRole
             vi.mocked(getServerSession).mockResolvedValue({ user: { id: 'user-1', workspace_id: workspaceId }, workspaceRefused: false, membership: { role: memberRole, box_scope: 'all' } } as never)
         }
 
         beforeEach(() => {
             vi.mocked(supportsVault).mockResolvedValue(true)
             vi.mocked(createServiceRoleClient).mockReturnValue(
-                fakeSupabase(table => {
+                fakeSupabase((table, calls) => {
+                    if (table === 'workspace_members') {
+                        const asked = calls.find(call => call.method === 'eq' && call.args[0] === 'workspace_id')?.args[1]
+                        return { data: memberOfAgentWorkspace ? { user_id: 'user-1', workspace_id: asked, role, box_scope: 'all' } : null }
+                    }
                     if (table === 'agents') return { data: [] }
                     if (table === 'spaces') return { data: [{ id: 'space-1', workspace_id: SESSION_WORKSPACE, visibility: 'workspace' }] }
                     if (table === 'space_members') return { data: [] }
@@ -509,14 +514,28 @@ describe('GET /api/mcp/oauth/callback with a Vault', () => {
             expect(patchVaultItem).not.toHaveBeenCalled()
         })
 
-        it('refuses a sign-in started in another workspace', async () => {
+        // RER-1998: the provider sends back a window that names no workspace, while another tab may have picked one since.
+        it('writes the token in the workspace the sign-in started in, not in the one another tab last picked', async () => {
             signedIn('admin', OTHER_WORKSPACE)
+            vi.mocked(findWorkspaceEngine).mockImplementation(async workspaceId => ({ instanceId: `i${workspaceId}`, conn: { baseUrl: `https://engine-${workspaceId}.test`, apiKey: null }, managed: true }))
             withContext(VAULT_CONTEXT)
 
             const res = await callback({ code: 'code-1', state: STATE })
 
-            expect(await res.text()).toContain('another workspace')
+            expect(await res.text()).toContain('mcp-oauth-success')
+            expect(putVaultToken).toHaveBeenCalledExactlyOnceWith({ baseUrl: `https://engine-${SESSION_WORKSPACE}.test`, apiKey: null }, 'item-1', 'acme', expect.objectContaining({ accessToken: 'access' }))
+        })
+
+        it('refuses who left the workspace the sign-in started in, before the code reaches the token endpoint', async () => {
+            signedIn('admin', OTHER_WORKSPACE)
+            memberOfAgentWorkspace = false
+            withContext(VAULT_CONTEXT)
+
+            const res = await callback({ code: 'code-1', state: STATE })
+
+            expect(await res.text()).toContain('"code":"notMember"')
             expect(exchangeCode).not.toHaveBeenCalled()
+            expect(putVaultToken).not.toHaveBeenCalled()
         })
 
         describe('from the desktop app, finished in the system browser', () => {

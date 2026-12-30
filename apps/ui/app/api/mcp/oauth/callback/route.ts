@@ -8,10 +8,11 @@ import { appReturnUrl } from '@/lib/oauth/app-return'
 import { callbackGrant, signInApp, type SignInClaim } from '@/lib/oauth/mobile-ticket'
 import { returnToHost, type HostReturn } from '@/lib/oauth/host-sign-in'
 import { parkForHost, parkSignIn } from '@/lib/oauth/pending-grant'
-import { requireAgentWorkspaceId, requireLightSessionActor, workspaceActor } from '@/app/api/_auth/access'
-import { assertCanAdd, vaultContext } from '@/app/api/_services/vault.service'
+import { requireAgentWorkspaceId, workspaceActor } from '@/app/api/_auth/access'
+import { vaultSignInContext } from '@/app/api/_services/vault-sign-in.service'
+import { vaultContext } from '@/app/api/_services/vault.service'
 import { getVaultItem, getVaultOAuthClient, patchVaultItem, putVaultToken } from '@/lib/engine/vault-client'
-import { AppError, refusal, refusalOf, type ActionRefusal } from '@/lib/i18n/action-error'
+import { refusal, refusalOf, type ActionRefusal } from '@/lib/i18n/action-error'
 import { cookies } from 'next/headers'
 import { NextResponse } from 'next/server'
 
@@ -135,11 +136,7 @@ export async function GET(req: Request) {
             if (vaultGrant) {
                 return finish({ ok: true, claim: await parkSignIn(vaultGrant, { kind: 'mcp', serverName: ctx.serverName, mcpUrl: ctx.mcpUrl, token: tokenBundle(ctx, await exchange(ctx, code)) }) })
             }
-            // The member who started it, still allowed to add to this workspace's Vault.
-            const actor = await requireLightSessionActor()
-            if (actor.workspaceId !== ctx.vault.workspaceId) throw new AppError('signInOtherWorkspace')
-            const vaultCtx = await vaultContext(actor)
-            await assertCanAdd(actor)
+            const vaultCtx = await vaultSignInContext(ctx.vault.workspaceId)
             const token = await exchange(ctx, code)
             await putVaultToken(vaultCtx.conn, ctx.vault.itemId, ctx.serverName, { ...tokenBundle(ctx, token), clientSecret: engineClientSecret({ ...ctx, refreshToken: token.refreshToken }) })
             return finish({ ok: true })
