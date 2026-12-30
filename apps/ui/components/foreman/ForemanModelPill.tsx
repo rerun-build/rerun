@@ -14,5 +14,5 @@ export function ForemanModelPill() {
     const foremanName = useTranslations('workspaceView.foreman')('name', useForemanName())
     const open = useForemanStore(state => state.open)
     const modelPicker = useWorkspaceFeature('modelPicker')
-    return open === true && modelPicker ? <ModelSelector agentId={FOREMAN_AGENT_ID} agentName={foremanName} /> : null
+    return open === true && modelPicker ? <ModelSelector agentId={FOREMAN_AGENT_ID} pickerKey={FOREMAN_AGENT_ID} agentName={foremanName} /> : null
 }

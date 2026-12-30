@@ -13,6 +13,7 @@ import { OpencodeModels } from '@/components/connections/OpencodeModels'
 import { AntigravityRiskAlert } from '@/components/connections/plan-connect/AntigravityRisk'
 import { PlanConnect } from '@/components/connections/plan-connect/PlanConnect'
 import { PlanLimitsBlock } from '@/components/connections/PlanLimitsBlock'
+import { RenewPlanLink } from '@/components/connections/SourceBits'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { CreditsUsageBar } from '@rerun/cloud/billing.client'
@@ -20,7 +21,7 @@ import { ContactManagerButton } from '@/components/brand/ContactManagerButton'
 import { useBrand } from '@/components/brand/BrandProvider'
 import { Input } from '@/components/ui/input'
 import { PanelScroller } from '@/components/ui/panel-list'
-import { connectMethod, isCreditUsedUp, signInProviderOf, sourceKind, type RerunCredit } from '@/lib/engine/ai-sources'
+import { connectMethod, isCreditUsedUp, isPlanEnded, signInProviderOf, sourceKind, type RerunCredit } from '@/lib/engine/ai-sources'
 import { catalogFor } from '@/lib/engine/models'
 import type { BoxConnection, UpdateBoxConnectionInput } from '@/lib/engine/types'
 import { AlertTriangle, CoinsIcon } from '@/lib/icons'
@@ -248,10 +249,12 @@ function SourceAlert({ connection, credit, reconnectRequested, onKeys, onSignedI
 
     const method = connectMethod(connection.provider)
     if (method !== 'key') {
+        const planEnded = isPlanEnded(connection)
         return (
             <div className="space-y-5">
                 <AlertBlock>
-                    <p className="text-xs">{connection.connected ? t('detail.signInRejected') : t('detail.signInExpired')}</p>
+                    <p className="text-xs">{planEnded ? t('detail.planEnded') : connection.connected ? t('detail.signInRejected') : t('detail.signInExpired')}</p>
+                    {planEnded && <RenewPlanLink size="sm" />}
                 </AlertBlock>
                 <PlanConnect provider={signInProviderOf(method)} onKeys={onKeys} onSignedIn={onSignedIn} target={{ connectionId: connection.id }} surface="reconnect" lastStep={() => ({ title: t('detail.reconnected') })} onUseKey={onUseGoogleKey} />
             </div>

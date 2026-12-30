@@ -7,7 +7,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 // A Codex turn that failed with a transient error ("thread … already has an active writer", RER-128)
 // left the Chief of Staff's card with nothing to press: the coworker chat offers Retry, this one did not.
 
-const notices = vi.hoisted(() => [] as Array<{ kind: string; onRetry?: () => void; onContinue?: () => void }>)
+const notices = vi.hoisted(() => [] as Array<{ kind: string; onRetry?: () => void; onContinue?: () => void; onSwitchModel?: () => void; onReconnect?: () => void }>)
 const budgetNotices = vi.hoisted(() => [] as Array<{ noCredit?: boolean; manager?: unknown }>)
 const state = vi.hoisted(() => ({ credit: { usedMicros: 0, budgetMicros: 0, resetAt: null, percent: 0 } as Record<string, unknown>, manager: null as { name: string; supportEmail: string | null } | null }))
 
@@ -31,6 +31,9 @@ vi.mock('@/supabase/client', () => ({ createClient: () => ({}) }))
 vi.mock('./useForemanMentionAgents', () => ({ useForemanMentionAgents: () => [] }))
 
 const { ForemanChatLayer } = await import('./ForemanChatLayer')
+const { FOREMAN_AGENT_ID } = await import('@rerun/contracts')
+const { useModelPickerStore } = await import('@/stores/model-picker.store')
+const { useWorkspaceSettingsStore } = await import('@/stores/workspace-settings.store')
 
 const messages: UIMessage[] = [{ id: 'u1', role: 'user', parts: [{ type: 'text', text: 'Draft the weekly report' }] }]
 const error = { kind: 'generic' as const, message: 'JSON-RPC error -32600: thread 01a1df16 already has an active writer' }
@@ -73,6 +76,16 @@ describe('the Chief of Staff error card', () => {
         expect(notice?.kind).toBe('interrupted')
         notice?.onContinue?.()
         expect(onContinue).toHaveBeenCalledOnce()
+    })
+
+    // RER-2009: "switch to another provider" was written on a card with nothing to press.
+    it('opens its own model picker, and the AI providers to sign in again', () => {
+        const planEnded = { kind: 'usage_limit' as const, message: "Claude Code can't use your Claude subscription" }
+        act(() => root.render(createElement(ForemanChatLayer, { messages, restored: true, error: planEnded })))
+        act(() => notices.at(-1)?.onSwitchModel?.())
+        expect(useModelPickerStore.getState().openFor).toBe(FOREMAN_AGENT_ID)
+        act(() => notices.at(-1)?.onReconnect?.())
+        expect(useWorkspaceSettingsStore.getState().panel).toBe('ai_providers')
     })
 })
 

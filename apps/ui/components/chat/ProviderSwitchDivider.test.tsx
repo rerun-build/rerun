@@ -55,6 +55,12 @@ describe('ProviderSwitchDivider', () => {
         expect(container.textContent).not.toContain('signed out')
     })
 
+    it('says the plan is no longer active when that is why the account was turned away', () => {
+        act(() => root.render(createElement(ProviderSwitchDivider, { change: { ...signedOut, planEnded: true } })))
+        expect(container.textContent).toContain('no active plan')
+        expect(container.textContent).not.toContain('signed out')
+    })
+
     // RER-1938: the line reads like every other moment of the thread, between two waves.
     it.each<[string, ProviderSwitch]>([
         ['a limit', { ...signedOut, reason: 'limit', resetsAt: '2099-12-01T09:00:00Z' }],

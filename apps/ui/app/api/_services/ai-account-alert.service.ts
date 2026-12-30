@@ -66,7 +66,7 @@ async function alertSignedOut(supabase: Client, workspaceId: number, conn: Engin
     await sendAlert(supabase, alert, adminIds, async ({ to, locale, unsubscribeUrl }) =>
         sendAccountSignedOutEmail({
             to,
-            kind: isSubscription(connection.provider) ? 'subscription' : 'key',
+            kind: connection.planEnded ? 'plan' : isSubscription(connection.provider) ? 'subscription' : 'key',
             account: planName(connection),
             coworkers: stopped.map(agent => agent.name),
             backedUp,

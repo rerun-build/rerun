@@ -386,6 +386,11 @@ export function isUsable(source: BoxConnection, credit: RerunCredit) {
     return source.connected && !source.credentialRejected && !isCreditExhausted(source, credit) && !isRerunPaused(source, credit) && !isRerunNotIncluded(source, credit)
 }
 
+// The provider turned the account away for its plan, not its sign-in: it has to be renewed there.
+export function isPlanEnded(source: BoxConnection) {
+    return source.connected && !!source.planEnded
+}
+
 // Where a subscription stands against its plan, as of now rather than as of the reading: a window
 // whose reset has passed since then starts over empty, and its next reset is not known yet.
 export function livePlanWindows(source: Pick<BoxConnection, 'planLimits'>, now = Date.now()): PlanLimitWindow[] {

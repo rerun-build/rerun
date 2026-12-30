@@ -2,9 +2,9 @@ import type { Brand } from "@rerun/contracts";
 import { AlertMessage } from "../components/AlertMessage";
 import { emailTranslator, type EmailLocale, type EmailTranslator } from "../i18n";
 
-// A subscription is signed in to, a key is replaced: the same stop, not the same way out. An app of
-// the Vault is reconnected from its entry.
-export type AccountKind = "subscription" | "key" | "app";
+// A subscription is signed in to, a plan that ended is renewed, a key is replaced: the same stop, not
+// the same way out. An app of the Vault is reconnected from its entry.
+export type AccountKind = "subscription" | "plan" | "key" | "app";
 
 const NAMES_SHOWN = 4;
 

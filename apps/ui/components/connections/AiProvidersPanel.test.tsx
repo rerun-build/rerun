@@ -11,7 +11,7 @@ function connection(id: string, name: string, provider: BoxConnection['provider'
     return { id, name, provider, models, extraModels: [], createdAt: '2026-01-01T00:00:00.000Z', connected: true, credentialRejected: false, planLimits: null, cliModels: null, providerModels: null, discoveredModels: null, customHeaders: [] }
 }
 
-const state = vi.hoisted(() => ({ credit: { usedMicros: 4, budgetMicros: 10, resetAt: null, percent: 40, paused: false } as RerunCredit, extra: [] as BoxConnection[] }))
+const state = vi.hoisted(() => ({ claude: {} as Partial<BoxConnection>, credit: { usedMicros: 4, budgetMicros: 10, resetAt: null, percent: 40, paused: false } as RerunCredit, extra: [] as BoxConnection[] }))
 
 vi.mock('@/supabase/session/SessionProvider', () => ({ useSession: () => ({ workspace: null, role: 'admin' }) }))
 vi.mock('@/supabase/client', () => ({ createClient: () => ({}) }))
@@ -24,7 +24,7 @@ vi.mock('@/hooks/useWorkspaceConnections', () => {
     const done = async () => ({ success: true })
     return {
         useWorkspaceConnections: () => ({
-            connections: [connection('rerun', 'Rerun', 'rerun', ['rerun-max']), connection('claude', 'Claude', 'claude', ['claude-opus-5-5']), ...state.extra],
+            connections: [connection('rerun', 'Rerun', 'rerun', ['rerun-max']), { ...connection('claude', 'Claude', 'claude', ['claude-opus-5-5']), ...state.claude }, ...state.extra],
             boxDefault: null,
             backups: { backups: [], rerunCreditLastResort: false },
             opencodeOffered: false,
@@ -58,6 +58,7 @@ afterEach(() => {
     act(() => root.unmount())
     container.remove()
     state.extra = []
+    state.claude = {}
     state.credit = { usedMicros: 4, budgetMicros: 10, resetAt: null, percent: 40, paused: false }
 })
 
@@ -101,6 +102,23 @@ describe('AiProvidersPanel', () => {
         expect(current()).toBe('Subscriptions')
         act(() => container.querySelector<HTMLButtonElement>('button[aria-label="Back to AI providers"]')!.click())
         expect(current()).toBe('Subscriptions')
+    })
+
+    // RER-2009: signing in again with the same account fails the same way.
+    it('says a plan that ended is to renew, on Claude\'s own billing page', () => {
+        state.claude = { credentialRejected: true, planEnded: true }
+        render(<AiProvidersPanel initialConnection={{ connectionId: 'claude', reconnect: false }} />)
+        expect(container.textContent).toContain('No active plan')
+        expect(container.textContent).not.toContain('Sign in again')
+        expect(container.textContent).not.toContain('sign-in was rejected')
+        expect(container.querySelector('a[href="https://claude.ai/settings/billing"]')).not.toBeNull()
+    })
+
+    it('keeps asking for a sign-in when the sign-in was turned away', () => {
+        state.claude = { credentialRejected: true }
+        render(<AiProvidersPanel initialConnection={{ connectionId: 'claude', reconnect: false }} />)
+        expect(container.textContent).toContain('sign-in was rejected')
+        expect(container.querySelector('a[href="https://claude.ai/settings/billing"]')).toBeNull()
     })
 
     it('titles the Rerun page with what its credit really is', () => {

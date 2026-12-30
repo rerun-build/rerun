@@ -39,10 +39,10 @@ afterEach(() => {
 
 const render = (node: ReactNode) => act(() => root.render(createElement(TooltipProvider, null, node)))
 
-function body(section: 'models' | 'plans' | 'keys', onAdd?: (provider: AddableProvider) => void, readOnlyReason?: string) {
+function body(section: 'models' | 'plans' | 'keys', onAdd?: (provider: AddableProvider) => void, readOnlyReason?: string, claude: Partial<BoxConnection> = {}) {
     return createElement(AiSectionBody, {
         section,
-        connections: [RERUN, CLAUDE],
+        connections: [RERUN, { ...CLAUDE, ...claude }],
         current: { connectionId: 'claude', model: 'claude-opus-5-5' },
         credit: CREDIT,
         backups: BACKUPS,
@@ -99,6 +99,21 @@ describe('AiSectionBody', () => {
         expect(container.textContent).toContain('Default model')
         expect(container.textContent).toContain('Add backup')
         expect(container.textContent).toContain('Last resort')
+    })
+
+    const billingLink = () => container.querySelector('a[href="https://claude.ai/settings/billing"]')
+
+    // RER-2009: signing in again changes nothing for a plan that ended.
+    it('renews the plan of the default model rather than sign in again when it ended', () => {
+        render(body('models', vi.fn(), undefined, { credentialRejected: true, planEnded: true }))
+        expect(billingLink()?.textContent).toContain('Renew on claude.ai')
+        expect(container.textContent).not.toContain('Sign in again')
+    })
+
+    it('signs in again when the sign-in of the default model was turned away', () => {
+        render(body('models', vi.fn(), undefined, { credentialRejected: true }))
+        expect(buttonWith('Sign in again')).toBeDefined()
+        expect(billingLink()).toBeNull()
     })
 })
 

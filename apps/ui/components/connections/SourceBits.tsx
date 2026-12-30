@@ -1,9 +1,11 @@
 'use client'
 
+import { Button } from '@/components/ui/button'
 import { Progress } from '@/components/ui/progress'
-import { connectMethod, providerPitch, sourceKind, isCreditExhausted, isRerunNotIncluded, isRerunPaused, type RerunCredit } from '@/lib/engine/ai-sources'
+import { connectMethod, providerPitch, sourceKind, isCreditExhausted, isPlanEnded, isRerunNotIncluded, isRerunPaused, type RerunCredit } from '@/lib/engine/ai-sources'
 import { ProviderIcon } from '@/lib/engine/provider-icons'
 import type { BoxConnection } from '@/lib/engine/types'
+import { ExternalLinkIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 import { RERUN_CONNECTION_ID, addableProviderSchema, planLimitTone } from '@rerun/contracts'
 import { useBrand } from '@/components/brand/BrandProvider'
@@ -22,6 +24,21 @@ export function AddSlot({ className, ...props }: ComponentProps<'button'>) {
                 className,
             )}
         />
+    )
+}
+
+const CLAUDE_BILLING_URL = 'https://claude.ai/settings/billing'
+
+// Claude is the only provider that says a plan ended (`planEnded`).
+export function RenewPlanLink({ size }: { size: 'xs' | 'sm' }) {
+    const t = useTranslations('connections.detail')
+    return (
+        <Button asChild size={size} variant="outline">
+            <a href={CLAUDE_BILLING_URL} target="_blank" rel="noopener noreferrer">
+                {t('renewPlan')}
+                <ExternalLinkIcon className="size-3" />
+            </a>
+        </Button>
     )
 }
 
@@ -45,6 +62,13 @@ export function SourceStatus({ source, credit }: { source: BoxConnection; credit
         return (
             <Badge size="xs" tone="red" className="shrink-0">
                 {t('creditsUsedUp')}
+            </Badge>
+        )
+    }
+    if (isPlanEnded(source)) {
+        return (
+            <Badge size="xs" tone="orange" className="shrink-0">
+                {t('noActivePlan')}
             </Badge>
         )
     }

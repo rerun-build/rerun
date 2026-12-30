@@ -102,6 +102,15 @@ describe('alertSignedOutAccounts', () => {
         )
     })
 
+    // RER-2009: signing in again changes nothing for a plan that ended.
+    it('asks to renew the plan rather than to sign in when the plan ended', async () => {
+        connected({ ...connection('conn-claude', 'claude', true), planEnded: true } as never)
+        await alertSignedOutAccounts(WORKSPACE_ID, 'claude')
+
+        expect(sentTo()).toEqual(['ada@acme.io', 'bob@acme.io'])
+        expect(sendAccountSignedOutEmail).toHaveBeenCalledWith(expect.objectContaining({ kind: 'plan', account: 'Claude', coworkers: ['Lead Scout', 'Inbox Triage'], reconnectUrl: expect.stringMatching(/&reconnect=conn-claude$/) }))
+    })
+
     it('opens on the logo of the account when the close-up of its coworkers did not come back, and on the close-up otherwise', async () => {
         await alertSignedOutAccounts(WORKSPACE_ID, 'claude')
 

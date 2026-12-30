@@ -27,7 +27,7 @@ export function ProviderSwitchDivider({ change }: { change: ProviderSwitch }) {
         const plan = planName(change.from, brand)
         if (change.reason === 'error') return t('failed', { plan, model })
         if (change.suspended) return t('suspended', { plan, model })
-        if (change.reason === 'signedOut') return t('signedOut', { plan, model })
+        if (change.reason === 'signedOut') return t(change.planEnded ? 'noActivePlan' : 'signedOut', { plan, model })
         if (!change.resetsAt || Date.parse(change.resetsAt) <= now) return t('limit', { plan, model })
         const time = messageTime(change.resetsAt, locale)
         return calendarDaysBetween(new Date(now), new Date(change.resetsAt)) === 0 ? t('limitUntil', { plan, model, time }) : t('limitUntilDate', { plan, model, time, date: shortDate(change.resetsAt, locale) })

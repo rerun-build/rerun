@@ -13,7 +13,7 @@ import { AiProvidersAside, AiSectionBody, useSectionHeader } from '@/components/
 import { ConnectionDetail } from '@/components/connections/ConnectionDetail'
 import { DefaultModelPicker } from '@/components/connections/DefaultModelPicker'
 import { useClaudePlanOffered, useNeedsPlanToConnect } from '@/components/connections/NoPlanNotice'
-import { SourceAvatar, SourceStatus, SourceSubtitle } from '@/components/connections/SourceBits'
+import { RenewPlanLink, SourceAvatar, SourceStatus, SourceSubtitle } from '@/components/connections/SourceBits'
 import { DialogHeaderBar } from '@/components/dialogs/DialogHeaderBar'
 import { Button } from '@/components/ui/button'
 import { EditableName } from '@/components/ui/editable-name'
@@ -34,6 +34,7 @@ import {
     sourceKind,
     effectiveDefault,
     isCreditExhausted,
+    isPlanEnded,
     isRerunNotIncluded,
     isRerunPaused,
     isUsable,
@@ -314,6 +315,7 @@ export function DefaultRow({ connections, current, credit, onPick, onFix, readOn
     const locale = useLocale()
     const source = connections.find(c => c.id === current.connectionId)
     const broken = source && !isUsable(source, credit)
+    const planEnded = source && isPlanEnded(source)
     const creditGone = source && isCreditExhausted(source, credit)
     const creditPaused = source && isRerunPaused(source, credit)
     const creditNotIncluded = source && isRerunNotIncluded(source, credit)
@@ -349,7 +351,8 @@ export function DefaultRow({ connections, current, credit, onPick, onFix, readOn
                 description={description}
                 actions={
                     <>
-                        {broken && !creditGone && !creditNotIncluded && (
+                        {planEnded && <RenewPlanLink size="xs" />}
+                        {broken && !planEnded && !creditGone && !creditNotIncluded && (
                             <TooltipDisabledReason reason={readOnlyReason}>
                                 <Button size="xs" variant="outline" disabled={!!readOnlyReason} onClick={() => onFix(source.id)}>
                                     {connectMethod(source.provider) === 'key' ? t('addProvider.addKey') : t('status.signInAgain')}

@@ -100,6 +100,23 @@ export const COWORKER_ALERT_PREVIEWS: EmailPreview[] = [
     ),
   },
   {
+    id: "account-signed-out/plan",
+    group: "AI account stopped",
+    label: "Claude plan ended or unpaid",
+    element: (
+      <AccountSignedOut
+        kind="plan"
+        account="Claude"
+        coworkers={CREW}
+        workspaceName="Acme"
+        reconnectUrl={`${APP_URL}/?reconnect=preview`}
+        boardUrl={alertSampleUrl("claude")}
+        appUrl={APP_URL}
+        unsubscribeUrl={`${APP_URL}/unsubscribe`}
+      />
+    ),
+  },
+  {
     id: "account-signed-out/key",
     group: "AI account stopped",
     label: "Key refused, more coworkers than names",

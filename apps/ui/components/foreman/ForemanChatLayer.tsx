@@ -20,7 +20,6 @@ import { CHAT_THREAD_COLUMN, Conversation, ConversationContent, ConversationScro
 import { mentionTokensOf } from '@/components/chat/MentionAutocomplete'
 import { ChatActivityLoader } from '@/components/chat/ChatActivityLoader'
 import { ChatScreen } from '@/components/chat/ChatScreen'
-import { ConversationErrorNotice } from '@/components/chat/ConversationErrorNotice'
 import { useTablesByTurn } from '@/hooks/useTablesByTurn'
 import { Skeleton } from '@/components/ui/skeleton'
 import type { ReadChatFile } from '@/components/chat/AttachmentLightbox'
@@ -44,6 +43,7 @@ import { useForemanName } from '@/hooks/useForemanName'
 
 import { ForemanTeamEmptyStateSlot } from './empty-state/ForemanTeamEmptyStateSlot'
 import { FloatingMessage } from './FloatingMessage'
+import { ForemanErrorNotice } from './ForemanErrorNotice'
 import { ForemanActivityIndicator } from './ForemanActivityIndicator'
 import { Orb } from './Orb'
 import { useForemanMentionAgents } from './useForemanMentionAgents'
@@ -239,9 +239,7 @@ export function ForemanChatLayer({ messages, older, streaming, runHeld = false, 
     const restoring = empty && !restored
     const activityLoader = streaming ? <ChatActivityLoader message={visible.at(-1)} indicator={<ForemanActivityIndicator />} /> : null
 
-    // No subscription cell nor model switch: there is no Box behind the Chief of Staff, so nowhere to
-    // plug a Claude or ChatGPT plan into.
-    const notice = error ? <ConversationErrorNotice error={error} limitResumesAt={limitResumesAt} budget={{ preTrial: !entitled }} provider={{ onStopRun: onStop, onRetry, onContinue, onRestore: onRetry && foremanConversationId ? () => void restoreConversationAction(foremanConversationId).then(restored => restored.ok && onRetry()) : undefined }} /> : null
+    const notice = error ? <ForemanErrorNotice error={error} limitResumesAt={limitResumesAt} budget={{ preTrial: !entitled }} provider={{ onStopRun: onStop, onRetry, onContinue, onRestore: onRetry && foremanConversationId ? () => void restoreConversationAction(foremanConversationId).then(restored => restored.ok && onRetry()) : undefined }} /> : null
 
     return (
         <FeatureRequestConversationProvider value={featureRequestConversation}>

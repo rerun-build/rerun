@@ -237,13 +237,21 @@ See [Microsoft 365 Copilot](/self-host/models#microsoft-365-copilot).
 
 The Claude plan does not serve the model picked: a **1M** variant (such as **Opus 4.6 1M**) that it only serves with usage credits turned on, or a model it does not include, such as Fable. Click **Switch** and pick a model without **1M** (Opus 5.6, Sonnet 5.6, Sonnet 4.6…), or turn on usage credits in your Claude settings. The plan itself is not spent, so the coworker does not move to your backup models nor to the Rerun credit.
 
-See [Your Claude, ChatGPT, Grok, Google AI or Kimi plan](/self-host/models#your-claude-chatgpt-grok-google-ai-or-kimi-plan).
+See [Your Claude, ChatGPT, Grok, Google AI, Kimi, Microsoft 365 Copilot or OpenCode plan](/self-host/models#your-claude-chatgpt-grok-google-ai-kimi-microsoft-365-copilot-or-opencode-plan).
+
+## A coworker on Claude stops on "No active Claude plan"
+
+The sign-in works, but the Claude account behind it has no active plan that includes Claude Code: the plan ended, a payment is past due, or the account is on the free plan. The connection shows **No active plan** in **AI providers**. Signing in again with the same account does not help. Open the connection and click **Renew on claude.ai**, or sign in with another Claude account. The badge goes away with the first run that goes through.
+
+With a [backup](/agents/configure#backups) free, the coworker carries on there instead of stopping, and Rerun tries the Claude account again every 30 minutes. The admins get an email either way.
+
+See [Your Claude, ChatGPT, Grok, Google AI, Kimi, Microsoft 365 Copilot or OpenCode plan](/self-host/models#your-claude-chatgpt-grok-google-ai-kimi-microsoft-365-copilot-or-opencode-plan).
 
 ## A coworker on ChatGPT stops on "Connection signed out"
 
 OpenAI no longer renews the ChatGPT sign-in: its refresh token was already used, expired or was revoked. An older version shows the Codex message instead: "Your access token could not be refreshed". The chat offers **Reconnect**, the connection shows as signed out in **AI providers**, and your backup models no longer pick it. With a [backup](/agents/configure#backups) free, the coworker carries on there instead of stopping, and the admins get an email asking to sign in again. Open the connection and click **Sign in again**. An older engine could lose a renewed sign-in when several coworkers used the same ChatGPT plan at once: update the engine. The same notice shows when the ChatGPT workspace of that sign-in was deactivated, a Team or Business plan that ended (`deactivated_workspace`): signing in again with the same account fails the same way, so sign in with an account whose plan is active, or pick another model for the coworker.
 
-See [Your Claude, ChatGPT, Grok, Google AI or Kimi plan](/self-host/models#your-claude-chatgpt-grok-google-ai-or-kimi-plan).
+See [Your Claude, ChatGPT, Grok, Google AI, Kimi, Microsoft 365 Copilot or OpenCode plan](/self-host/models#your-claude-chatgpt-grok-google-ai-kimi-microsoft-365-copilot-or-opencode-plan).
 
 ## The Chief of Staff does not answer
 
