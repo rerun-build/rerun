@@ -59,6 +59,8 @@ export function organizationRow(overrides: MemoryRow = {}): MemoryRow {
         apps_pack_period_end: null,
         apps_pack_cancel_at: null,
         apps_setup: {},
+        scheduled_seats: null,
+        seats_locked_until: '1970-01-01T00:00:00.000Z',
         ...overrides,
     }
 }

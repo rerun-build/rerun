@@ -12,7 +12,7 @@ import { spentPerDay } from '@/ee/lib/billing/credit-usage'
 import { addOneMonth } from '@/ee/lib/billing/cancel-flow'
 import { ORGANIZATION_PLAN_SLUG, organizationLimitsToColumns } from '@/ee/lib/billing/plans'
 import { organizationMachineState, organizationWorkspaceStatus, type OrganizationMachineState, type OrganizationWorkspaceStatus } from '@/ee/lib/organizations/workspace-state'
-import { readOrganization, readOrganizationWorkspaces, requireOrganizationWorkspace, type OrganizationContext, type OrganizationWorkspaceRow } from '@/ee/services/organization-context.service'
+import { countActiveWorkspaces, readOrganization, readOrganizationWorkspaces, requireOrganizationWorkspace, type OrganizationContext, type OrganizationWorkspaceRow } from '@/ee/services/organization-context.service'
 import { batchesOf } from '@/ee/lib/organizations/batches'
 import { allocateOrganizationCredit, allocatedMicrosByWorkspace, returnAllocatedCredit } from '@/ee/services/organization-credit.service'
 import { inviteWithRole, pendingInvitationUrl } from '@/ee/services/organization-members.service'
@@ -25,7 +25,7 @@ import { ensureForemanAgentRow } from '@/lib/foreman/agent-row'
 import { AppError } from '@/lib/i18n/action-error'
 import { WORKSPACE_NAME_MAX } from '@/lib/naming/workspace-name'
 import { readWorkspaceLogo } from '@/lib/workspace/read-logo'
-import { selectAll, selectCount, selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
+import { selectAll, selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { requestAgentActivationSync } from '@/trigger/sync-agent-activation'
 import { archiveOrganizationMachine, readOrganizationMachine, readOrganizationMachines, restartOrganizationMachine, restoreOrganizationMachine, type OrganizationMachine } from '@rerun/cloud/organizations.server'
 import { listWorkspaceRegions, readMachine, readWorkspaceRegion, type RegionPlace } from '@rerun/cloud/engines'
@@ -188,13 +188,6 @@ function workspaceLocaleOf(raw: string | null | undefined): string | undefined {
     if (raw === null || raw === undefined || raw === '') return undefined
     if (!isStableLocale(raw)) throw new AppError('unknownLanguage')
     return raw
-}
-
-// What the organization's maximum holds: a workspace it archived pays for nothing.
-export async function countActiveWorkspaces(supabase: Client, organizationId: string): Promise<number> {
-    const { data, error } = await selectCount(supabase, 'workspaces', { organization_id: organizationId, organization_archived_at: { isNull: true } })
-    if (error || data === null) throw new Error(error?.message ?? 'Could not count the workspaces')
-    return data
 }
 
 export const limitReached = (max: number) => new AppError('organizationWorkspaceLimit', { max })

@@ -64,6 +64,15 @@ export function Section({ title, description, meta, actions, children, className
     )
 }
 
+export function AmountLine({ label, value }: { label: string; value: string }) {
+    return (
+        <div className="flex items-baseline justify-between gap-4">
+            <dt className="min-w-0 text-pretty text-muted-foreground">{label}</dt>
+            <dd className="shrink-0 tabular-nums">{value}</dd>
+        </div>
+    )
+}
+
 export function Search({ label, value, onChange, className }: { label: string; value: string; onChange: (value: string) => void; className?: string }) {
     return (
         <div className={cn('relative min-w-0', className)}>

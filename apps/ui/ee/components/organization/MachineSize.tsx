@@ -1,6 +1,6 @@
 'use client'
 
-import { useLocale, useTranslations } from 'next-intl'
+import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 
 import { DialogHeaderBar } from '@/components/dialogs/DialogHeaderBar'
@@ -12,9 +12,10 @@ import { SummaryRows } from '@/ee/components/dialogs/billing/parts'
 import { tooFullFor } from '@/ee/components/dialogs/billing/tiles/useMachineChange'
 import { compareMachineSizes, machinePriceCents } from '@/ee/lib/billing/plans'
 import { ServerIcon } from '@/lib/icons'
-import { MACHINE_SIZES, PLAN_CURRENCY, formatAmount, machineDiskGib, type MachineReading, type MachineSize } from '@rerun/contracts'
+import { MACHINE_SIZES, machineDiskGib, type MachineReading, type MachineSize } from '@rerun/contracts'
 
 import type { ConsoleResult } from './types'
+import { useMoney } from './useMoney'
 
 // The size of a client's machine, as the agency changes it from the console. The agency pays for it,
 // so the price shown is what its organization pays a month on top of the workspace.
@@ -35,7 +36,6 @@ type ResizeProps = { workspaceName: string; resize: MachineResize; reason?: stri
 function useResizeDraft({ resize, reason }: ResizeProps) {
     const t = useTranslations('organization.machine.size')
     const tSize = useTranslations('billing.machine.sizes')
-    const locale = useLocale()
     const [size, setSize] = useState<MachineSize>(resize.current)
     const [submitting, setSubmitting] = useState(false)
     const usedGb = Math.ceil(resize.machine?.usedDiskGib ?? 0)
@@ -46,7 +46,7 @@ function useResizeDraft({ resize, reason }: ResizeProps) {
     const lockedReason = reason ?? (resize.resizing ? t('resizing') : undefined)
     const direction = compareMachineSizes(size, resize.current)
     const deltaCents = machinePriceCents(size) - machinePriceCents(resize.current)
-    const money = (cents: number) => formatAmount(cents, PLAN_CURRENCY, locale)
+    const money = useMoney()
     const impact = direction === 0 ? null : [
         { label: t('rows.organization'), value: t(deltaCents >= 0 ? 'cost.more' : 'cost.less', { amount: money(Math.abs(deltaCents)) }) },
         { label: t('rows.machine'), value: t(direction > 0 ? 'grows' : 'shrinks') },

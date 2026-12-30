@@ -8,7 +8,7 @@ import type { BillingInterval } from './billing.js'
 export const WHITE_LABEL_MIN_WORKSPACES = 5
 
 // Bought alone up to here; beyond it, the agency talks to the team first.
-export const WHITE_LABEL_SELF_SERVE_MAX = 60
+export const WHITE_LABEL_SELF_SERVE_MAX = 100
 
 const FROM_CENTS = 2000
 const FIRST_STEP_CENTS = 20
@@ -69,10 +69,12 @@ export function whiteLabelSliderPosition(workspaces: number): number {
 }
 
 // Where the slider was moved to. The first segment has more positions than workspaces, so a step of the
-// keyboard can round back to the count it left: it moves by one workspace instead.
+// keyboard can round back to the count it left: it moves by one workspace instead. So does one step back
+// from past the last tier, where every count sits on the slider's end.
 export function whiteLabelSliderStep(position: number, current: number): number {
     const count = whiteLabelSliderCount(position)
-    if (count !== current) return count
+    const oneStepFromPastTheEnd = position === WHITE_LABEL_SLIDER_MAX - 1 && current > WHITE_LABEL_TIERS[LAST_TIER]!.from
+    if (count !== current && !oneStepFromPastTheEnd) return count
     return current + Math.sign(position - whiteLabelSliderPosition(current))
 }
 
@@ -84,11 +86,12 @@ export type WhiteLabelStripeTier = { up_to: number | 'inf'; unit_amount: number 
 
 // The volume tiers of the Stripe price: one per count the price changes at, the last one open. Stripe
 // bills every unit at the tier the whole quantity falls in, which is "everyone pays the price of the
-// total". Below the minimum, the first tier: the app never sells fewer.
+// total". Below the minimum, the first tier: the app never sells fewer. They stop where the price does,
+// whatever is sold alone: a tier more would be another Stripe price.
 export function whiteLabelStripeTiers(): WhiteLabelStripeTier[] {
     const tiers: WhiteLabelStripeTier[] = []
-    for (let workspaces = WHITE_LABEL_MIN_WORKSPACES; workspaces < WHITE_LABEL_SELF_SERVE_MAX; workspaces++) tiers.push({ up_to: workspaces, unit_amount: whiteLabelWorkspaceCents(workspaces) })
-    tiers.push({ up_to: 'inf', unit_amount: whiteLabelWorkspaceCents(WHITE_LABEL_SELF_SERVE_MAX) })
+    for (let workspaces = WHITE_LABEL_MIN_WORKSPACES; workspaces < WHITE_LABEL_PRICE_RULE.floorFrom; workspaces++) tiers.push({ up_to: workspaces, unit_amount: whiteLabelWorkspaceCents(workspaces) })
+    tiers.push({ up_to: 'inf', unit_amount: whiteLabelWorkspaceCents(WHITE_LABEL_PRICE_RULE.floorFrom) })
     return tiers
 }
 

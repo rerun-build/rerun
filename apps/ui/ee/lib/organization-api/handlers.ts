@@ -14,7 +14,7 @@ import { changeMemberBoxScope } from '@/app/api/_services/members.service'
 import { grantSpaceAccess, listSpaceGrants, revokeSpaceAccess } from '@/app/api/_services/space-access.service'
 import { getCreditUsage } from '@/ee/services/credit-usage.service'
 import type { OrganizationApiKey } from '@/ee/services/organization-api-keys.service'
-import { readOrganization, readOrganizationWorkspaces, requireOrganizationWorkspace, type OrganizationContext, type OrganizationWorkspaceRow } from '@/ee/services/organization-context.service'
+import { countActiveWorkspaces, readOrganization, readOrganizationWorkspaces, requireOrganizationWorkspace, type OrganizationContext, type OrganizationWorkspaceRow } from '@/ee/services/organization-context.service'
 import { allocateOrganizationCredit, loadOrganizationCredit, reserveBalanceMicros, takeBackOrganizationCredit } from '@/ee/services/organization-credit.service'
 import { inviteOrganizationWorkspaceMember, listOrganizationWorkspaceMembers, pendingInvitationUrl, removeOrganizationWorkspaceMember, resendOrganizationWorkspaceInvitation, revokeOrganizationWorkspaceInvitation, setOrganizationWorkspaceMemberRole } from '@/ee/services/organization-members.service'
 import { hostCoworkerImage, readCoworkerImageLibrary, writeCoworkerImageLibrary } from '@/ee/services/organization-coworker-images.service'
@@ -35,7 +35,6 @@ import { createOrganizationWebhook, deleteOrganizationWebhook, listOrganizationW
 import { inviteTeamMember, listOrganizationTeam, removeTeamMember, revokeTeamInvitation } from '@/ee/services/organization-team.service'
 import {
     archiveOrganizationWorkspace,
-    countActiveWorkspaces,
     createOrganizationWorkspaceFor,
     deleteOrganizationWorkspace,
     restoreOrganizationWorkspace,

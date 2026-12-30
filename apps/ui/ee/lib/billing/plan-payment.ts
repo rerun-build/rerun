@@ -1,5 +1,5 @@
 import { abandonCreditInvoiceAction, buyCreditAction, changeLifetimeMachineAction, changePlanAction, settleCreditInvoiceAction } from '@/ee/actions/billing.actions'
-import { changeOrganizationSeatsAction } from '@/ee/actions/organization-billing.actions'
+import { abandonOrganizationSeatsAction, changeOrganizationSeatsAction } from '@/ee/actions/organization-billing.actions'
 import type { PlanSelection } from '@/ee/services/billing'
 import type { LifetimeMachineSelection } from '@/ee/services/lifetime-addons.service'
 import { stripeBrowser } from '@/ee/lib/billing/stripe-client'
@@ -72,7 +72,8 @@ export async function runCreditPurchase(packs: number): ReturnType<typeof buyCre
 }
 
 // How many workspaces an organization pays for, as its console changes it: a raise is charged on the
-// card on file and held by Stripe until the bank confirms it, so a refusal leaves the count as it was.
+// card on file and held by Stripe until the bank confirms it. A refusal leaves the count as it was, and drops
+// what Stripe holds before it is shown, so trying again works.
 export async function runOrganizationSeatsChange(seats: number): ReturnType<typeof changeOrganizationSeatsAction> {
     const result = await changeOrganizationSeatsAction(seats)
     if (!result.ok || !result.paymentClientSecret) return result
@@ -80,6 +81,7 @@ export async function runOrganizationSeatsChange(seats: number): ReturnType<type
         await confirmPlanPayment(result.paymentClientSecret)
         return result
     } catch (err) {
+        await abandonOrganizationSeatsAction().catch(() => undefined)
         const message = err instanceof Error ? err.message : NOT_CONFIRMED
         return message === NOT_CONFIRMED ? { ok: false, error: NOT_CONFIRMED, code: 'bankNotConfirmed' } : { ok: false, error: message }
     }

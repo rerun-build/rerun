@@ -190,6 +190,7 @@ export const BILLING: OrganizationBilling = {
     cancelAt: null,
     endedAt: null,
     deletionAt: null,
+    scheduledSeats: null,
     card: { brand: 'visa', last4: '4242', expMonth: 8, expYear: 2028 },
 }
 

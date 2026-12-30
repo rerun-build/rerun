@@ -8,7 +8,7 @@ import { startAppTrial } from '@/app/api/v1/onboarding/_lib/start-trial'
 import { runActionLinkAction } from '@/ee/actions/action-link.actions'
 import { buyCreditAction, changeLifetimeMachineAction, changePlanAction, createPlanCardSetupAction, createPlanCheckoutAction, startTrialAction } from '@/ee/actions/billing.actions'
 import { buyAppsPackAction, requestAppsPackAction } from '@/ee/actions/organization-apps.actions'
-import { changeOrganizationSeatsAction, renewOrganizationAction, startOrganizationAction } from '@/ee/actions/organization-billing.actions'
+import { changeOrganizationSeatsAction, keepOrganizationSeatsAction, renewOrganizationAction, startOrganizationAction } from '@/ee/actions/organization-billing.actions'
 import { buyOrganizationCreditAction } from '@/ee/actions/organization.actions'
 import { refuseWithoutBilling } from '@/ee/lib/billing/selling'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
@@ -60,6 +60,7 @@ const SALES: [string, () => Promise<unknown>][] = [
     ['an organization', () => startOrganizationAction(startForm())],
     ['the renewal of an organization', () => renewOrganizationAction(3)],
     ['more workspaces for an organization', () => changeOrganizationSeatsAction(4)],
+    ['the workspaces an organization was about to give up', () => keepOrganizationSeatsAction()],
     ['credit for an organization', () => buyOrganizationCreditAction({ dollars: 100 })],
     ["an organization's apps pack", () => buyAppsPackAction('pack', 'monthly')],
     ["an organization's request for its apps pack", () => requestAppsPackAction('pack', 'monthly')],

@@ -384,7 +384,7 @@ describe('the checkout', () => {
 
     it.each([
         [{ name: 'Studio', workspaces: 4, trial: true, color: null, icon: null }, 'organizationWorkspaceCount'],
-        [{ name: 'Studio', workspaces: 61, trial: true, color: null, icon: null }, 'organizationWorkspaceCount'],
+        [{ name: 'Studio', workspaces: 101, trial: true, color: null, icon: null }, 'organizationWorkspaceCount'],
         [{ name: '', workspaces: 5, trial: true, color: null, icon: null }, 'organizationNameInvalid'],
         [{ name: 'A <b>', workspaces: 5, trial: true, color: null, icon: null }, 'organizationNameInvalid'],
     ])('refuses %j', async (start, code) => {

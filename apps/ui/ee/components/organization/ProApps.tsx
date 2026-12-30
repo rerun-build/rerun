@@ -1,7 +1,7 @@
 'use client'
 
-import { ADDON_MAX_QUANTITIES, formatAmount, PLAN_CURRENCY } from '@rerun/contracts'
-import { useLocale, useTranslations } from 'next-intl'
+import { ADDON_MAX_QUANTITIES } from '@rerun/contracts'
+import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 
 import { AppIcon } from '@/components/apps/PaidAppViews'
@@ -17,17 +17,13 @@ import { APP_ADDON_KEYS, type OrganizationAppSlug } from '@/lib/apps/types'
 import { CountStepper } from './CountStepper'
 import { Section } from './parts'
 import type { ConsoleResult } from './types'
+import { useMoney } from './useMoney'
 
 // WhatsApp Pro and LinkedIn Pro for the clients of an agency: each account a client connects holds a
 // slot, and every slot is billed to the agency with its white label subscription.
 
 function maxSlotsOf(slug: OrganizationAppSlug): number {
     return ADDON_MAX_QUANTITIES[APP_ADDON_KEYS[slug]]
-}
-
-function useMoney() {
-    const locale = useLocale()
-    return (cents: number) => formatAmount(cents, PLAN_CURRENCY, locale)
 }
 
 function SaveActions({ dirty, saving, onDiscard, onSave, blockReason }: { dirty: boolean; saving: boolean; onDiscard: () => void; onSave: () => void; blockReason?: string }) {

@@ -1,11 +1,11 @@
 import 'server-only'
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { tieredMonthlyCents, tieredWorkspaceCents, WHITE_LABEL_MIN_WORKSPACES, WHITE_LABEL_SELF_SERVE_MAX, WHITE_LABEL_TRIAL_WORKSPACES, whiteLabelStripeTiers, type WhiteLabelStripeTier } from '@rerun/contracts'
+import { tieredMonthlyCents, tieredWorkspaceCents, WHITE_LABEL_MIN_WORKSPACES, WHITE_LABEL_SELF_SERVE_MAX, whiteLabelStripeTiers, type WhiteLabelStripeTier } from '@rerun/contracts'
 import type Stripe from 'stripe'
 
 import type { Database } from '@/app/api/database.types'
 import { WHITE_LABEL_TERMS_VERSION, whiteLabelSubscriptionConsent } from '@/ee/lib/billing/consent'
-import { assertSubscriptionEditable } from '@/ee/lib/billing/organization-items'
+import { subscriptionColumns } from '@/ee/lib/billing/organization-seats'
 import { idOf, stripe, subscriptionOfInvoice } from '@/ee/lib/billing/stripe'
 import {
     deletionDayOf,
@@ -21,20 +21,34 @@ import {
     type OrganizationBillingStatus,
 } from '@/ee/lib/billing/white-label'
 import { CONSOLE_HOME, START_DONE_PATH } from '@/ee/lib/organizations/console-routes'
-import { savedCard, updateWithPayment, type SavedCard } from '@/ee/services/billing'
+import { savedCard, type SavedCard } from '@/ee/services/billing'
 import { reportWhiteLabelTrial } from '@/ee/services/billing-analytics.service'
 import { machineCountsOf, machineItemsFor, machinesMonthlyCents } from '@/ee/services/organization-machines.service'
 import { proAppItemsFor, proAppSlotsOf, proAppsMonthlyCents } from '@/ee/services/organization-pro-apps.service'
 import { noticeOrganizationPaymentFailed, noticeOrganizationSuspended } from '@/ee/services/organization-billing-notices.service'
-import type { OrganizationContext } from '@/ee/services/organization-context.service'
-import { subscriptionColumns } from '@/ee/services/organization-signup.service'
-import { countActiveWorkspaces, resumeOrganization, suspendOrganization } from '@/ee/services/organization-workspaces.service'
+import { countActiveWorkspaces, type OrganizationContext } from '@/ee/services/organization-context.service'
+import {
+    abandonHeldRaise,
+    assertSeats,
+    keepPaidSeats,
+    organizationOfSubscription,
+    payFromConsole,
+    priceTiersOf,
+    quoteSeats,
+    readBillingRow,
+    requireEditableSeats,
+    setPaidSeats,
+    writeSubscription,
+    type BillingRow,
+    type EditableSeats,
+    type SeatsQuote,
+} from '@/ee/services/organization-seats.service'
+import { resumeOrganization, suspendOrganization } from '@/ee/services/organization-workspaces.service'
 import { getAppOrigin } from '@/lib/app-origin'
 import { AppError } from '@/lib/i18n/action-error'
 import { requestLocale } from '@/lib/i18n/request-locale'
 import { landingUrl } from '@/lib/site'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
-import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 
 // What an organization billed on its own pays and how it changes it: the subscription kept in step
 // from Stripe's events, the number of workspaces it pays for, the card and the invoices on Stripe's
@@ -44,52 +58,23 @@ type Client = SupabaseClient<Database>
 type OrganizationUpdate = Database['public']['Tables']['organizations']['Update']
 
 const CONSOLE_BILLING = `${CONSOLE_HOME}/billing`
-// The column's own bound: a quantity typed by hand in the dashboard never breaks the write.
-const MAX_SEATS_COLUMN = 1000
-
-const BILLING_COLUMNS = ['id', 'name', 'status', 'billing', 'max_workspaces', 'stripe_customer_id', 'stripe_subscription_id', 'subscription_status', 'current_period_end', 'cancel_at', 'ended_at', 'deletion_notice_at', 'suspended_by', 'trial_ends_at', 'trial_converted_at'] as const
-
-type BillingRow = Pick<Database['public']['Tables']['organizations']['Row'], (typeof BILLING_COLUMNS)[number]>
-
-async function readBillingRow(supabase: Client, organizationId: string): Promise<BillingRow> {
-    const { data, error } = await selectMaybeSingle(supabase, 'organizations', BILLING_COLUMNS, { id: organizationId })
-    if (error) throw new Error(error.message)
-    if (!data) throw new AppError('organizationNotFound')
-    return data
-}
-
-async function organizationOfSubscription(supabase: Client, subscriptionId: string): Promise<BillingRow | null> {
-    const { data, error } = await selectMaybeSingle(supabase, 'organizations', BILLING_COLUMNS, { stripe_subscription_id: subscriptionId })
-    if (error) throw new Error(error.message)
-    return data
-}
-
-function columnsOf(subscription: Stripe.Subscription): OrganizationUpdate {
-    const columns = subscriptionColumns(subscription)
-    return { ...columns, max_workspaces: Math.min(columns.max_workspaces ?? 0, MAX_SEATS_COLUMN) }
-}
 
 // --- Stripe's events -----------------------------------------------------------------------------
 
-// `customer.subscription.created|updated`, and `invoice.paid|payment_failed` through the subscription
-// they bill. Before its checkout opened the organization there is nothing to keep in step.
-export async function applyOrganizationSubscription(subscription: Stripe.Subscription): Promise<void> {
+// `customer.subscription.created|updated`. Stripe orders no event, so what is written is the subscription
+// as it stands now: a late copy would undo a cut, or the raise that came after it. Before its checkout
+// opened the organization there is nothing to keep in step.
+export async function applyOrganizationSubscription(event: Stripe.Subscription): Promise<void> {
     const supabase = createServiceRoleClient()
-    const organization = await organizationOfSubscription(supabase, subscription.id)
-    if (!organization) return
+    const organization = await organizationOfSubscription(supabase, event.id)
+    if (organization) await keepInStep(supabase, organization, await stripe.subscriptions.retrieve(event.id))
+}
 
-    const columns = columnsOf(subscription)
-    const trialEndsAt = columns.trial_ends_at ?? organization.trial_ends_at
+async function keepInStep(supabase: Client, organization: BillingRow, subscription: Stripe.Subscription): Promise<void> {
+    const trialEndsAt = subscriptionColumns(subscription).trial_ends_at ?? organization.trial_ends_at
     const converting = !!trialEndsAt && !organization.trial_converted_at && (await firstInvoicePaid(subscription))
     const trial = { trial_ends_at: trialEndsAt, trial_converted_at: converting ? new Date().toISOString() : organization.trial_converted_at }
-    // Until its first invoice is paid, an organization keeps what its trial held: Stripe calls the
-    // subscription `active` an hour before it charges the card.
-    const maxWorkspaces = isUnpaidTrial(trial) ? Math.min(columns.max_workspaces ?? 0, WHITE_LABEL_TRIAL_WORKSPACES) : columns.max_workspaces
-    const { error } = await supabase
-        .from('organizations')
-        .update<OrganizationUpdate>({ ...columns, max_workspaces: maxWorkspaces, ...(converting ? { trial_converted_at: trial.trial_converted_at } : {}) })
-        .eq('id', organization.id)
-    if (error) throw new Error(error.message)
+    await writeSubscription(supabase, organization, subscription, { trial_ends_at: trialEndsAt, ...(converting ? { trial_converted_at: trial.trial_converted_at } : {}) })
 
     if (converting) await reportWhiteLabelTrial('white_label_trial_converted', organization.id, subscription)
     const failed = failedFirstInvoice(subscription, trial)
@@ -120,7 +105,7 @@ export async function endOrganizationSubscription(subscription: Stripe.Subscript
     const supabase = createServiceRoleClient()
     const organization = await organizationOfSubscription(supabase, subscription.id)
     if (!organization) return
-    const { error } = await supabase.from('organizations').update<OrganizationUpdate>({ subscription_status: subscription.status, cancel_at: null }).eq('id', organization.id)
+    const { error } = await supabase.from('organizations').update<OrganizationUpdate>({ subscription_status: subscription.status, cancel_at: null, scheduled_seats: null }).eq('id', organization.id)
     if (error) throw new Error(error.message)
     if (isUnpaidTrial(organization) && !organization.ended_at) await reportWhiteLabelTrial('white_label_trial_canceled', organization.id, subscription)
     await endOrganization(supabase, organization)
@@ -162,10 +147,12 @@ export async function recordOrganizationInvoice(invoice: Stripe.Invoice, outcome
     const subscription = await subscriptionOfInvoice(invoice)
     if (!subscription || !isOrganizationSubscription(subscription)) return false
     if (outcome === 'failed' && awaitsPendingUpdatePayment(subscription, invoice)) return true
-    await applyOrganizationSubscription(subscription)
+    const supabase = createServiceRoleClient()
+    const organization = await organizationOfSubscription(supabase, subscription.id)
+    if (!organization) return true
+    await keepInStep(supabase, organization, subscription)
     if (outcome === 'failed' && invoice.attempt_count <= 1) {
-        const organization = await organizationOfSubscription(createServiceRoleClient(), subscription.id)
-        if (organization) await noticeOrganizationPaymentFailed(createServiceRoleClient(), organization.id, { amountDueCents: invoice.amount_due, currency: invoice.currency, hostedUrl: invoice.hosted_invoice_url ?? null })
+        await noticeOrganizationPaymentFailed(supabase, organization.id, { amountDueCents: invoice.amount_due, currency: invoice.currency, hostedUrl: invoice.hosted_invoice_url ?? null })
     }
     return true
 }
@@ -195,40 +182,12 @@ export type OrganizationBilling =
           endedAt: string | null
           // When everything goes, for an organization whose subscription ended.
           deletionAt: string | null
+          // A lower count asked for, in force once the month paid is over.
+          scheduledSeats: { seats: number; date: string } | null
           // Rerun's team suspended it: subscribing again would not bring it back.
           heldByRerun?: boolean
           card: SavedCard | null
       }
-
-// --- The grid it is billed on ----------------------------------------------------------------------
-
-// An agency keeps the price it subscribed on, and that price's tiers once the formula has moved on: the
-// console counts on them so it says what Stripe charges. A price's amounts never change, so its tiers
-// are read once per process. Null when Stripe does not tell them: the formula may no longer be its price.
-const tiersByPrice = new Map<string, WhiteLabelStripeTier[]>()
-
-function tiersOfPrice(price: Stripe.Price): WhiteLabelStripeTier[] | null {
-    if (price.billing_scheme === 'tiered') {
-        const tiers = (price.tiers ?? []).flatMap(tier => (typeof tier.unit_amount === 'number' ? [{ up_to: tier.up_to ?? ('inf' as const), unit_amount: tier.unit_amount }] : []))
-        return tiers.length ? tiers : null
-    }
-    return typeof price.unit_amount === 'number' ? [{ up_to: 'inf', unit_amount: price.unit_amount }] : null
-}
-
-async function priceTiersOf(item: Stripe.SubscriptionItem | null): Promise<WhiteLabelStripeTier[] | null> {
-    const price = item?.price
-    if (!price) return null
-    const known = tiersByPrice.get(price.id)
-    if (known) return known
-    try {
-        const tiers = tiersOfPrice(price.billing_scheme === 'tiered' && !price.tiers ? await stripe.prices.retrieve(price.id, { expand: ['tiers'] }) : price)
-        if (tiers) tiersByPrice.set(price.id, tiers)
-        return tiers
-    } catch (err) {
-        console.error('[organizations] could not read the tiers of a white label price', price.id, err)
-        return null
-    }
-}
 
 // The card, the workspaces the subscription bills (during the trial the organization holds fewer than
 // that, so the row does not say it) and the grid of its price. Without a subscription, a new one would
@@ -280,6 +239,7 @@ export async function loadOrganizationBilling({ supabase, organization }: Organi
         cancelAt: row.cancel_at,
         endedAt: row.ended_at,
         deletionAt: row.ended_at ? deletionDayOf(row.ended_at, row.deletion_notice_at, retentionDaysOf(row)).toISOString() : null,
+        scheduledSeats: row.scheduled_seats !== null && row.current_period_end ? { seats: row.scheduled_seats, date: row.current_period_end } : null,
         heldByRerun: isHeldByRerun(row),
         card,
     }
@@ -287,98 +247,38 @@ export async function loadOrganizationBilling({ supabase, organization }: Organi
 
 // --- How many workspaces it pays for --------------------------------------------------------------
 
-type Editable = { row: BillingRow; subscription: Stripe.Subscription; item: Stripe.SubscriptionItem; activeWorkspaces: number }
-
-// A trial changes how many workspaces it pays for only by ending: the change is the first invoice.
-async function requireEditableSubscription({ supabase, organization }: OrganizationContext): Promise<Editable> {
-    const row = await readBillingRow(supabase, organization.id)
-    if (row.billing !== 'stripe') throw new AppError('organizationBillingManual')
-    if (!row.stripe_subscription_id) throw new AppError('organizationSubscriptionMissing')
-    const subscription = await stripe.subscriptions.retrieve(row.stripe_subscription_id, { expand: ['items.data.price.tiers'] })
-    assertSubscriptionEditable(subscription)
-    const item = seatItemOf(subscription)
-    if (!item) throw new AppError('organizationSubscriptionMissing')
-    return { row, subscription, item, activeWorkspaces: await countActiveWorkspaces(supabase, row.id) }
-}
-
-// Never under the minimum nor under the workspaces running now, never above what is sold alone. Ending
-// a trial may keep the count it chose.
-function assertSeats(seats: number, { subscription, item, activeWorkspaces }: Pick<Editable, 'subscription' | 'item' | 'activeWorkspaces'>): void {
-    if (!Number.isInteger(seats) || seats > WHITE_LABEL_SELF_SERVE_MAX) throw new AppError('organizationSeatsAboveMax', { max: WHITE_LABEL_SELF_SERVE_MAX })
-    const floor = Math.max(WHITE_LABEL_MIN_WORKSPACES, activeWorkspaces)
-    if (seats < floor) throw new AppError(activeWorkspaces > WHITE_LABEL_MIN_WORKSPACES ? 'organizationSeatsBelowActive' : 'organizationWorkspaceCount', { count: activeWorkspaces, min: WHITE_LABEL_MIN_WORKSPACES, max: WHITE_LABEL_SELF_SERVE_MAX })
-    if (seats === item.quantity && subscription.status !== 'trialing') throw new AppError('organizationSeatsUnchanged')
-}
-
-// On the grid of its own price, with the Pro apps accounts it gives and its larger machines.
-async function nextMonthlyCents(supabase: SupabaseClient<Database>, organizationId: string, item: Stripe.SubscriptionItem, seats: number): Promise<number> {
-    const [tiers, proApps, machines] = await Promise.all([priceTiersOf(item), proAppsMonthlyCents(supabase, organizationId), machinesMonthlyCents(supabase, organizationId)])
-    if (!tiers) throw new Error(`The tiers of the white label price of organization ${organizationId} could not be read`)
-    return tieredMonthlyCents(tiers, seats) + proApps + machines
-}
-
-export type SeatsQuote = {
-    seats: number
-    direction: 'up' | 'down'
-    // Paying now ends the free trial: `dueNowCents` is the whole first invoice.
-    endsTrial: boolean
-    // A raise is charged now, prorated, tax included; a cut charges nothing now.
-    dueNowCents: number
-    // Before tax, with the Pro apps accounts it gives and its larger machines.
-    nextMonthlyCents: number
-    periodEnd: string | null
-}
-
-export async function quoteOrganizationSeats(ctx: OrganizationContext, seats: number): Promise<SeatsQuote> {
-    const editable = await requireEditableSubscription(ctx)
-    assertSeats(seats, editable)
-    if (editable.subscription.status === 'trialing') return quoteOrganizationTrialEnd(ctx, editable, seats)
-    const { row, subscription, item } = editable
-    const direction = seats > (item.quantity ?? 0) ? 'up' : 'down'
-    let dueNowCents = 0
-    if (direction === 'up') {
-        const preview = await stripe.invoices.createPreview({
-            customer: row.stripe_customer_id ?? idOf(subscription.customer) ?? undefined,
-            subscription: subscription.id,
-            subscription_details: { items: [{ id: item.id, quantity: seats }], proration_behavior: 'always_invoice' },
-        })
-        dueNowCents = Math.max(preview.amount_due ?? preview.total, 0)
-    }
-    return { seats, direction, endsTrial: false, dueNowCents, nextMonthlyCents: await nextMonthlyCents(ctx.supabase, row.id, item, seats), periodEnd: row.current_period_end }
-}
-
-// The trial ends now on `seats` workspaces: the whole first invoice is due, tax included, and the next
-// one comes a month later.
-async function quoteOrganizationTrialEnd(ctx: OrganizationContext, { row, subscription, item }: Editable, seats: number): Promise<SeatsQuote> {
-    const preview = await stripe.invoices.createPreview({
-        customer: row.stripe_customer_id ?? idOf(subscription.customer) ?? undefined,
-        subscription: subscription.id,
-        subscription_details: { items: [{ id: item.id, quantity: seats }], trial_end: 'now', proration_behavior: 'none' },
-    })
-    return { seats, direction: 'up', endsTrial: true, dueNowCents: Math.max(preview.amount_due ?? preview.total, 0), nextMonthlyCents: await nextMonthlyCents(ctx.supabase, row.id, item, seats), periodEnd: null }
+export async function quoteOrganizationSeats({ supabase, organization }: OrganizationContext, seats: number): Promise<SeatsQuote> {
+    return quoteSeats(supabase, organization.id, seats, { trial: 'quote' })
 }
 
 export type SeatsChange = { paymentClientSecret: string | null }
 
-// A raise is billed at once, prorated, and holds until the bank confirms; a cut starts from the next
-// invoice, credited to nobody. The quantity the console counts is written from what Stripe answers.
+// From the console, where the owner confirms with their bank when it asks. A trial changes how many
+// workspaces it pays for only by ending: the change is the first invoice.
 export async function changeOrganizationSeats(ctx: OrganizationContext, seats: number): Promise<SeatsChange> {
-    const editable = await requireEditableSubscription(ctx)
-    assertSeats(seats, editable)
-    const { subscription, item } = editable
-    let paymentClientSecret: string | null = null
-    if (subscription.status === 'trialing') paymentClientSecret = await endOrganizationTrial(subscription.id, item.id, seats)
-    else if (seats > (item.quantity ?? 0)) paymentClientSecret = await updateWithPayment(subscription.id, { items: [{ id: item.id, quantity: seats }], proration_behavior: 'always_invoice' })
-    else await stripe.subscriptions.update(subscription.id, { items: [{ id: item.id, quantity: seats }], proration_behavior: 'none' })
+    const { supabase, organization } = ctx
+    const editable = await requireEditableSeats(supabase, organization.id)
+    const { row, subscription, activeWorkspaces } = editable
+    if (subscription.status !== 'trialing') return { paymentClientSecret: (await setPaidSeats(supabase, organization.id, seats, 'browser')).paymentClientSecret }
 
-    if (!paymentClientSecret) await applyOrganizationSubscription(await stripe.subscriptions.retrieve(subscription.id))
+    assertSeats(seats, activeWorkspaces)
+    const paymentClientSecret = await endOrganizationTrial(editable, seats)
+    if (!paymentClientSecret) await keepInStep(supabase, row, await stripe.subscriptions.retrieve(subscription.id))
     return { paymentClientSecret }
+}
+
+export async function abandonOrganizationSeatsChange({ supabase, organization }: OrganizationContext): Promise<void> {
+    await abandonHeldRaise(supabase, organization.id)
+}
+
+export async function keepOrganizationSeats({ supabase, organization }: OrganizationContext): Promise<void> {
+    await keepPaidSeats(supabase, organization.id)
 }
 
 // "Pay now": the trial ends on the spot and the first invoice is charged, held while the bank asks for
 // 3-D Secure. Its webhook lifts the cap of one workspace to `seats`.
-async function endOrganizationTrial(subscriptionId: string, itemId: string, seats: number): Promise<string | null> {
-    return updateWithPayment(subscriptionId, { items: [{ id: itemId, quantity: seats }], trial_end: 'now', proration_behavior: 'none' })
+async function endOrganizationTrial(editable: EditableSeats, seats: number): Promise<string | null> {
+    return payFromConsole(editable, { items: [{ id: editable.item.id, quantity: seats }], trial_end: 'now', proration_behavior: 'none' }, editable.item.quantity ?? seats)
 }
 
 // --- Stripe's portal: the card, the invoices, the cancellation -------------------------------------
@@ -420,8 +320,7 @@ export async function keepOrganizationSubscription({ supabase, organization }: O
     if (!row.stripe_subscription_id || row.ended_at) throw new AppError('organizationSubscriptionMissing')
     const live = await stripe.subscriptions.retrieve(row.stripe_subscription_id)
     const params: Stripe.SubscriptionUpdateParams = live.cancel_at_period_end ? { cancel_at_period_end: false } : { cancel_at: '' }
-    const subscription = await stripe.subscriptions.update(row.stripe_subscription_id, params)
-    await applyOrganizationSubscription(subscription)
+    await keepInStep(supabase, row, await stripe.subscriptions.update(row.stripe_subscription_id, params))
 }
 
 // A new subscription for an organization whose last one ended, inside the 90 days: its workspaces come

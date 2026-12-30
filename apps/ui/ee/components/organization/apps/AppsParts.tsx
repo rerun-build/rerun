@@ -1,8 +1,8 @@
 'use client'
 
-import { brandPalette, formatAmount, PLAN_CURRENCY, type AppPlatform, type OrganizationAppStatus, type Brand } from '@rerun/contracts'
+import { brandPalette, type AppPlatform, type OrganizationAppStatus, type Brand } from '@rerun/contracts'
 import { Badge, GlassStatus, type BadgeTone } from '@rerun/ui/primitives'
-import { useLocale, useTranslations } from 'next-intl'
+import { useTranslations } from 'next-intl'
 import type { ReactNode } from 'react'
 
 import { PlatformLogo } from '@/components/brand/PlatformLogo'
@@ -13,11 +13,6 @@ import { cn } from '@/lib/utils'
 
 import { BrandAppIcon } from './AppsDevices'
 import { isDone, type AppsSetupStep, type OrganizationApp } from './types'
-
-export function useMoney() {
-    const locale = useLocale()
-    return (cents: number) => formatAmount(cents, PLAN_CURRENCY, locale)
-}
 
 export function PlatformLogos({ platforms, className }: { platforms: readonly AppPlatform[]; className?: string }) {
     const marks = platforms.filter((platform, index) => platform !== 'mac' || !platforms.slice(0, index).includes('ios'))

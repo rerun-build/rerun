@@ -1,16 +1,20 @@
 'use client'
 
-import { formatAmount, PLAN_CURRENCY, WHITE_LABEL_MIN_WORKSPACES, whiteLabelMonthlyCents } from '@rerun/contracts'
+import { tieredMonthlyCents, WHITE_LABEL_MIN_WORKSPACES, whiteLabelMonthlyCents } from '@rerun/contracts'
 import { longDate } from '@rerun/i18n/format'
+import { Appear } from '@rerun/ui/motion'
 import { Badge, type BadgeTone } from '@rerun/ui/primitives'
 import { useLocale, useTranslations } from 'next-intl'
-import { useState, type ReactNode } from 'react'
+import { useState, type ComponentType, type ReactNode } from 'react'
 
 import { Button } from '@/components/ui/button'
+import { PanelList } from '@/components/ui/panel-list'
+import { PanelRow } from '@/components/ui/panel-row'
 import { Skeleton } from '@/components/ui/skeleton'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import type { OrganizationBillingStatus } from '@/ee/lib/billing/white-label'
-import type { OrganizationBilling, SeatsQuote } from '@/ee/services/organization-billing.service'
+import type { OrganizationBilling } from '@/ee/services/organization-billing.service'
+import type { SeatsQuote } from '@/ee/services/organization-seats.service'
 import { useErrorText } from '@/hooks/useErrorText'
 import { CreditCardIcon, ExternalLinkIcon } from '@/lib/icons'
 
@@ -18,6 +22,7 @@ import { Heading, Page, Section } from './parts'
 import { SeatsDialog } from './SeatsDialog'
 import type { ConsoleResult, WriteBlock } from './types'
 import { useBlockReason } from './useBlockReason'
+import { useMoney } from './useMoney'
 
 const WIDTH = 'max-w-3xl'
 const HELP_EMAIL = 'help@rerun.build'
@@ -32,15 +37,16 @@ type BillingViewProps = {
     onPortal: () => Promise<ConsoleResult>
     onKeep: () => Promise<ConsoleResult>
     onRenew: (seats: number) => Promise<ConsoleResult>
+    onKeepSeats: () => Promise<ConsoleResult>
 }
 
-export function BillingView({ billing, block, onQuote, onChangeSeats, onPortal, onKeep, onRenew }: BillingViewProps) {
+export function BillingView({ billing, ...props }: BillingViewProps) {
     const t = useTranslations('organization.billing')
     return (
         <Page width={WIDTH}>
             <div className="space-y-10">
                 <Heading title={t('title')} />
-                {billing.mode === 'manual' ? <ManualBilling /> : <StripeBilling billing={billing} block={block} onQuote={onQuote} onChangeSeats={onChangeSeats} onPortal={onPortal} onKeep={onKeep} onRenew={onRenew} />}
+                {billing.mode === 'manual' ? <ManualBilling /> : <StripeBilling billing={billing} {...props} />}
             </div>
         </Page>
     )
@@ -63,11 +69,11 @@ function ManualBilling() {
     )
 }
 
-type Pending = 'portal' | 'keep' | 'renew' | null
+type Pending = 'portal' | 'keep' | 'renew' | 'keepSeats' | null
 
 type Hints = Record<OrganizationBillingStatus, string>
 
-function StripeBilling({ billing, block, onQuote, onChangeSeats, onPortal, onKeep, onRenew }: Omit<BillingViewProps, 'billing'> & { billing: Extract<OrganizationBilling, { mode: 'stripe' }> }) {
+function StripeBilling({ billing, block, onQuote, onChangeSeats, onPortal, onKeep, onRenew, onKeepSeats }: Omit<BillingViewProps, 'billing'> & { billing: Extract<OrganizationBilling, { mode: 'stripe' }> }) {
     const t = useTranslations('organization.billing')
     const locale = useLocale()
     const errorText = useErrorText()
@@ -76,9 +82,9 @@ function StripeBilling({ billing, block, onQuote, onChangeSeats, onPortal, onKee
     const [changing, setChanging] = useState(false)
     const [pending, setPending] = useState<Pending>(null)
     const [error, setError] = useState<string | null>(null)
-    const money = (cents: number) => formatAmount(cents, PLAN_CURRENCY, locale)
+    const money = useMoney()
     const date = (iso: string | null) => (iso ? longDate(iso, locale) : '')
-    const { status, seats, activeWorkspaces, workspaceCents, proAppsCents, machinesCents, monthlyCents, periodEnd, trialEndsAt, cancelAt, deletionAt, card } = billing
+    const { status, seats, activeWorkspaces, workspaceCents, proAppsCents, machinesCents, monthlyCents, periodEnd, trialEndsAt, cancelAt, deletionAt, card, scheduledSeats } = billing
     const addOnsCents = proAppsCents + machinesCents
     const monthlyDetail = (perWorkspaceCents: number) => {
         const parts = { workspace: money(perWorkspaceCents), apps: money(proAppsCents), machines: money(machinesCents) }
@@ -93,7 +99,7 @@ function StripeBilling({ billing, block, onQuote, onChangeSeats, onPortal, onKee
         setPending(which)
         setError(null)
         const result = await action()
-        if (result.ok && which !== 'keep') return
+        if (result.ok && which !== 'keep' && which !== 'keepSeats') return
         setPending(null)
         if (!result.ok) setError(errorText(result))
     }
@@ -106,32 +112,52 @@ function StripeBilling({ billing, block, onQuote, onChangeSeats, onPortal, onKee
     return (
         <>
             <Section title={t('plan')} meta={<Badge size="xs" tone={TONES[status]}>{t(`status.${status}`)}</Badge>}>
-                <Row
-                    label={t('seats', { count: seats })}
-                    detail={t('running', { count: activeWorkspaces })}
-                    action={
-                        <TooltipDisabledReason reason={changeReason}>
-                            <Button variant="outline" size="sm" disabled={!!changeReason} onClick={() => setChanging(true)}>
-                                {t('change')}
-                            </Button>
-                        </TooltipDisabledReason>
-                    }
-                />
-                {monthlyCents !== null && workspaceCents !== null && <Row label={t('monthly', { amount: money(monthlyCents) })} detail={monthlyDetail(workspaceCents)} />}
-                <Row label={when[status]} detail={hint[status]} />
+                <PanelList>
+                    <Row
+                        label={t('seats', { count: seats })}
+                        detail={t('places', { running: activeWorkspaces, left: Math.max(seats - activeWorkspaces, 0) })}
+                        action={
+                            <TooltipDisabledReason reason={changeReason}>
+                                <Button variant="outline" size="sm" disabled={!!changeReason} onClick={() => setChanging(true)}>
+                                    {t('change')}
+                                </Button>
+                            </TooltipDisabledReason>
+                        }
+                    />
+                    <Appear preset="collapse" show={!!scheduledSeats} initial={false}>
+                        {scheduledSeats && (
+                            <Row
+                                separated
+                                label={t('scheduled', { count: scheduledSeats.seats, date: date(scheduledSeats.date) })}
+                                detail={billing.priceTiers ? t('monthly', { amount: money(tieredMonthlyCents(billing.priceTiers, scheduledSeats.seats) + addOnsCents) }) : undefined}
+                                action={
+                                    <TooltipDisabledReason reason={changeReason}>
+                                        <Button variant="outline" size="sm" loading={pending === 'keepSeats'} disabled={!!changeReason} onClick={() => run('keepSeats', onKeepSeats)}>
+                                            {t('keepSeats', { count: seats })}
+                                        </Button>
+                                    </TooltipDisabledReason>
+                                }
+                            />
+                        )}
+                    </Appear>
+                    {monthlyCents !== null && workspaceCents !== null && <Row label={t('monthly', { amount: money(monthlyCents) })} detail={monthlyDetail(workspaceCents)} />}
+                    <Row label={when[status]} detail={hint[status]} />
+                </PanelList>
             </Section>
             <Section title={t('payment')}>
-                <Row
-                    label={card ? t('card', { cardBrand: card.brand.charAt(0).toUpperCase() + card.brand.slice(1), last4: card.last4 }) : t('noCard')}
-                    detail={t('portalHint')}
-                    leading={<CreditCardIcon className="size-4 text-muted-foreground" />}
-                    action={
-                        <Button variant="outline" size="sm" loading={pending === 'portal'} onClick={() => run('portal', onPortal)}>
-                            {t('portal')}
-                            <ExternalLinkIcon />
-                        </Button>
-                    }
-                />
+                <PanelList>
+                    <Row
+                        label={card ? t('card', { cardBrand: card.brand.charAt(0).toUpperCase() + card.brand.slice(1), last4: card.last4 }) : t('noCard')}
+                        detail={t('portalHint')}
+                        icon={CreditCardIcon}
+                        action={
+                            <Button variant="outline" size="sm" loading={pending === 'portal'} onClick={() => run('portal', onPortal)}>
+                                {t('portal')}
+                                <ExternalLinkIcon />
+                            </Button>
+                        }
+                    />
+                </PanelList>
             </Section>
             {status === 'trialing' && (
                 <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border p-4">
@@ -167,16 +193,12 @@ function StripeBilling({ billing, block, onQuote, onChangeSeats, onPortal, onKee
     )
 }
 
-function Row({ label, detail, leading, action }: { label: string; detail?: string; leading?: ReactNode; action?: ReactNode }) {
+// `separated`: a row wrapped in its own motion is always the first of its parent, and would lose its hairline.
+function Row({ label, detail, icon, action, separated = false }: { label: string; detail?: string; icon?: ComponentType<{ className?: string }>; action?: ReactNode; separated?: boolean }) {
     return (
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-border py-4 last:border-b-0">
-            {leading}
-            <div className="min-w-0 flex-1 basis-56">
-                <p className="text-sm font-medium break-words">{label}</p>
-                {detail && <p className="text-sm text-muted-foreground text-pretty">{detail}</p>}
-            </div>
-            {action && <div className="shrink-0">{action}</div>}
-        </div>
+        <PanelRow title={<span className="block text-pretty whitespace-normal">{label}</span>} icon={icon} actions={action} className={separated ? '[&>span]:border-t!' : undefined}>
+            {detail && <span className="text-xs text-pretty text-muted-foreground">{detail}</span>}
+        </PanelRow>
     )
 }
 
@@ -188,15 +210,14 @@ export function BillingSkeleton() {
                 <Heading title={t('title')} />
                 {[3, 1].map((rows, index) => (
                     <Section key={index} title={index === 0 ? t('plan') : t('payment')}>
-                        {Array.from({ length: rows }, (_, row) => (
-                            <div key={row} className="flex items-center gap-4 border-b border-border py-4 last:border-b-0">
-                                <div className="flex-1 space-y-2">
+                        <PanelList>
+                            {Array.from({ length: rows }, (_, row) => (
+                                <PanelRow key={row} actions={row === 0 ? <Skeleton className="h-8 w-20 rounded-lg" /> : undefined}>
                                     <Skeleton className="h-4 w-40" />
                                     <Skeleton className="h-3.5 w-56" />
-                                </div>
-                                {row === 0 && <Skeleton className="h-8 w-20 rounded-lg" />}
-                            </div>
-                        ))}
+                                </PanelRow>
+                            ))}
+                        </PanelList>
                     </Section>
                 ))}
             </div>

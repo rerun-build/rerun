@@ -36,6 +36,12 @@ describe('white label price', () => {
         expect(whiteLabelSliderStep(3, 7)).toBe(6)
     })
 
+    it('steps back one workspace at a time from past the last tier, and lands where it is dragged', () => {
+        expect(whiteLabelSliderStep(59, 80)).toBe(79)
+        expect(whiteLabelSliderStep(59, 60)).toBe(59)
+        expect(whiteLabelSliderStep(40, 80)).toBe(40)
+    })
+
     it('sells alone only a whole count between the minimum and the self-serve ceiling', () => {
         expect(isSelfServeWorkspaceCount(WHITE_LABEL_MIN_WORKSPACES)).toBe(true)
         expect(isSelfServeWorkspaceCount(WHITE_LABEL_SELF_SERVE_MAX)).toBe(true)
@@ -46,9 +52,9 @@ describe('white label price', () => {
 
     it('writes one Stripe volume tier per count, the last one open, each at the price of its count', () => {
         const tiers = whiteLabelStripeTiers()
-        expect(tiers).toHaveLength(WHITE_LABEL_SELF_SERVE_MAX - WHITE_LABEL_MIN_WORKSPACES + 1)
+        expect(tiers).toHaveLength(WHITE_LABEL_PRICE_RULE.floorFrom - WHITE_LABEL_MIN_WORKSPACES + 1)
         expect(tiers[0]).toEqual({ up_to: WHITE_LABEL_MIN_WORKSPACES, unit_amount: 2000 })
-        expect(tiers.at(-2)).toEqual({ up_to: WHITE_LABEL_SELF_SERVE_MAX - 1, unit_amount: 1410 })
+        expect(tiers.at(-2)).toEqual({ up_to: WHITE_LABEL_PRICE_RULE.floorFrom - 1, unit_amount: 1410 })
         expect(tiers.at(-1)).toEqual({ up_to: 'inf', unit_amount: 1400 })
         for (const tier of tiers.slice(0, -1)) expect(tier.unit_amount).toBe(whiteLabelWorkspaceCents(tier.up_to as number))
     })

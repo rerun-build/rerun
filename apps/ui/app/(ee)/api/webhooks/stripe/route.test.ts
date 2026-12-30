@@ -13,6 +13,7 @@ import { reportPlanPaymentAdConversions, reportPlanTrialAdConversion } from '@/e
 import { markPaymentMethodAdded } from '@/app/api/_services/getting-started.service'
 import { enforceTrialCardClaim } from '@/ee/services/trial-card.service'
 import { recordCreditCheckoutSession, recordCreditInvoice, refundCreditPurchase } from '@/ee/services/credit-purchase.service'
+import { restoreScheduledCut } from '@/ee/services/organization-seats.service'
 import { recordOrganizationCreditCheckoutSession, refundOrganizationCreditPurchase } from '@/ee/services/organization-credit-purchase.service'
 import { deliverLifetimeCheckout, refundLifetimePurchase } from '@/ee/services/lifetime-deal.service'
 import { deliverPartnerOfferCheckout } from '@/ee/services/partner-offer.service'
@@ -63,6 +64,7 @@ vi.mock('@/ee/services/partner-offer.service', async importOriginal => ({
     deliverPartnerOfferCheckout: vi.fn(),
 }))
 vi.mock('@/ee/services/lifetime-addons.service', () => ({ applyLifetimeAddonsSubscription: vi.fn(), finishPendingLifetimeMachineChange: vi.fn() }))
+vi.mock('@/ee/services/organization-seats.service', async importOriginal => ({ ...(await importOriginal<object>()), restoreScheduledCut: vi.fn() }))
 vi.mock('@/ee/services/referral.service', () => ({ rewardReferral: vi.fn() }))
 vi.mock('./idempotency', async importOriginal => ({ ...(await importOriginal<typeof import('./idempotency')>()), claimStripeEvent: vi.fn(), markStripeEventProcessed: vi.fn(), releaseStripeEvent: vi.fn() }))
 
@@ -339,6 +341,14 @@ describe('customer.subscription.*', () => {
         await deliver('customer.subscription.pending_update_applied', lifetimeAddonsSubscription)
         expect(finishPendingLifetimeMachineChange).toHaveBeenCalledWith(expect.objectContaining({ id: 'sub_addons' }))
         expect(finishPendingPlanChange).not.toHaveBeenCalled()
+    })
+
+    it('puts the scheduled cut of an organization back once the raise that replaced it expired', async () => {
+        await deliver('customer.subscription.pending_update_expired', { ...planSubscription, metadata: { kind: 'organization_subscription' } })
+        expect(restoreScheduledCut).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ id: 'sub_plan' }))
+        vi.mocked(restoreScheduledCut).mockClear()
+        await deliver('customer.subscription.pending_update_expired', planSubscription)
+        expect(restoreScheduledCut).not.toHaveBeenCalled()
     })
 
     it('finishes nothing for an applied pending update on a template subscription', async () => {

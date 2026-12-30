@@ -37,6 +37,16 @@ export function assertSubscriptionEditable(subscription: Stripe.Subscription): v
     if (!['active', 'trialing'].includes(subscription.status) || subscription.pending_update) throw new AppError('organizationSubscriptionNotActive')
 }
 
+// Stripe's answer to a charge made while nobody is there to pay: the bank wants its holder to confirm, or
+// the card was declined. Null for anything else.
+const NEEDS_CONFIRMATION_CODES: readonly string[] = ['subscription_payment_intent_requires_action', 'authentication_required']
+
+export function cardRefusal(err: unknown): AppError | null {
+    const { type, code, decline_code: declineCode } = (err ?? {}) as { type?: string; code?: string; decline_code?: string }
+    if (NEEDS_CONFIRMATION_CODES.includes(code ?? '') || NEEDS_CONFIRMATION_CODES.includes(declineCode ?? '')) return new AppError('organizationSeatsConfirm')
+    return type === 'StripeCardError' ? new AppError('chargeRefused') : null
+}
+
 export type RunningWorkspace = Pick<Database['public']['Tables']['workspaces']['Row'], 'id' | 'machine_size'>
 
 // The workspaces it pays add-ons for: the archived and deleted ones hold no machine to use them.

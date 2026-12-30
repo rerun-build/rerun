@@ -16,8 +16,9 @@ import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { cn } from '@/lib/utils'
 
 import { Page } from '../parts'
+import { useMoney } from '../useMoney'
 import { DesktopWindow, Phone, StoreListing } from './AppsDevices'
-import { PlatformLogos, useMoney } from './AppsParts'
+import { PlatformLogos } from './AppsParts'
 import type { AppsPack } from './types'
 
 export type AppsOfferProps = {

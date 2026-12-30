@@ -46,7 +46,7 @@ describe('the metadata of a checkout', () => {
         expect(organizationCheckoutMetadata({ ...meta, color: null, iconUrl: null })).not.toHaveProperty('color')
     })
 
-    it.each([{ ...subscription, workspaces: '61' }, { ...subscription, kind: 'lifetime_deal' }, { ...subscription, user_id: '' }])('refuses %j', metadata => {
+    it.each([{ ...subscription, workspaces: '101' }, { ...subscription, kind: 'lifetime_deal' }, { ...subscription, user_id: '' }])('refuses %j', metadata => {
         expect(readOrganizationCheckoutMetadata(metadata)).toBeNull()
     })
 })

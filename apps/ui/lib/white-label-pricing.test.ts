@@ -1,4 +1,4 @@
-import { isSelfServeWorkspaceCount, WHITE_LABEL_MIN_WORKSPACES, WHITE_LABEL_PRICE_RULE, WHITE_LABEL_SELF_SERVE_MAX, WHITE_LABEL_TIERS, whiteLabelMonthlyCents, whiteLabelStripeTiers, whiteLabelWorkspaceCents } from '@rerun/contracts'
+import { isSelfServeWorkspaceCount, WHITE_LABEL_MIN_WORKSPACES, WHITE_LABEL_PRICE_RULE, WHITE_LABEL_TIERS, whiteLabelMonthlyCents, whiteLabelStripeTiers, whiteLabelWorkspaceCents } from '@rerun/contracts'
 import { describe, expect, it } from 'vitest'
 
 // Every client workspace pays the price the agency's count reaches (RER-434, RER-1833): the landing, the app
@@ -75,14 +75,14 @@ describe('the Stripe volume tiers', () => {
 
     it('rise one count at a time and end open', () => {
         const tiers = whiteLabelStripeTiers()
-        expect(tiers).toHaveLength(WHITE_LABEL_SELF_SERVE_MAX - 5 + 1)
+        expect(tiers).toHaveLength(WHITE_LABEL_PRICE_RULE.floorFrom - 5 + 1)
         expect(tiers.at(-1)).toEqual({ up_to: 'inf', unit_amount: 1400 })
         tiers.slice(0, -1).forEach((tier, index) => expect(tier.up_to).toBe(5 + index))
     })
 })
 
 describe('the self-serve bounds', () => {
-    it('sell 5 to 60 workspaces, whole', () => {
-        expect([4, 5, 60, 61, 10.5].map(isSelfServeWorkspaceCount)).toEqual([false, true, true, false, false])
+    it('sell 5 to 100 workspaces, whole', () => {
+        expect([4, 5, 100, 101, 10.5].map(isSelfServeWorkspaceCount)).toEqual([false, true, true, false, false])
     })
 })

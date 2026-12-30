@@ -27,15 +27,16 @@ describe('the console’s Billing', () => {
         cancelAt: null,
         endedAt: null,
         deletionAt: null,
+        scheduledSeats: null,
         card: { brand: 'visa', last4: '4242', expMonth: 1, expYear: 2030 },
         ...overrides,
     })
-    const handlers = () => ({ onQuote: vi.fn(), onChangeSeats: vi.fn(), onPortal: vi.fn(async () => ({ ok: true as const })), onKeep: vi.fn(async () => ({ ok: true as const })), onRenew: vi.fn(async () => ({ ok: true as const })) })
+    const handlers = () => ({ onQuote: vi.fn(), onChangeSeats: vi.fn(), onPortal: vi.fn(async () => ({ ok: true as const })), onKeep: vi.fn(async () => ({ ok: true as const })), onRenew: vi.fn(async () => ({ ok: true as const })), onKeepSeats: vi.fn(async () => ({ ok: true as const })) })
 
     it('shows what it pays, when it renews and the card', async () => {
         await render(<BillingView billing={stripe()} block={null} {...handlers()} />)
         expect(text()).toContain('10 client workspaces')
-        expect(text()).toContain('7 running')
+        expect(text()).toContain('7 running, archived ones aside · 3 left')
         expect(text()).toContain('$150 per month')
         expect(text()).toContain('Renews on')
         expect(text()).toContain('Visa ending in 4242')
@@ -84,6 +85,20 @@ describe('the console’s Billing', () => {
         expect(actions.onQuote).toHaveBeenCalledWith(12)
         expect(text()).toContain('Your free trial ends now: $216 is charged today')
         expect(button('Pay $216')!.disabled).toBe(false)
+    })
+
+    it('shows the cut to come, and drops it', async () => {
+        const actions = handlers()
+        await render(<BillingView billing={stripe({ scheduledSeats: { seats: 7, date: '2027-01-01T00:00:00.000Z' } })} block={null} {...actions} />)
+        expect(text()).toContain('10 client workspaces')
+        expect(text()).toContain('$105 per month')
+        await act(async () => button('Keep 10')!.click())
+        expect(actions.onKeepSeats).toHaveBeenCalledOnce()
+    })
+
+    it('keeps the cut to come out of reach while a payment is due', async () => {
+        await render(<BillingView billing={stripe({ status: 'past_due', scheduledSeats: { seats: 7, date: '2027-01-01T00:00:00.000Z' } })} block={null} {...handlers()} />)
+        expect(button('Keep 10')!.disabled).toBe(true)
     })
 
     it('takes a cancellation back', async () => {

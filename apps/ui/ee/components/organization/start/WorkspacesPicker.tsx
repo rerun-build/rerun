@@ -61,7 +61,7 @@ export function WorkspacesPicker({ id, workspaces, onChange }: { id: string; wor
                     ))}
                 </ol>
             </div>
-            {workspaces >= WHITE_LABEL_SELF_SERVE_MAX && (
+            {tier === WHITE_LABEL_TIERS[LAST] && (
                 <p className="text-xs text-muted-foreground">
                     {t.rich('moreThanMax', {
                         max: WHITE_LABEL_SELF_SERVE_MAX,

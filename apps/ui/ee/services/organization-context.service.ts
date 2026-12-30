@@ -7,7 +7,7 @@ import { realEmail } from '@/lib/auth/placeholder-email'
 import { getBrand } from '@/lib/brand/server'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { getSessionIdentity, getSessionWorkspace } from '@/supabase/session/getServerSession'
-import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
+import { selectCount, selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { ORGANIZATIONS_ENABLED } from '@rerun/cloud/organizations'
 
 export type OrganizationRole = 'owner' | 'admin'
@@ -108,4 +108,11 @@ export async function readOrganizationWorkspaces(ctx: OrganizationContext): Prom
     const { data, error } = await selectMany(ctx.supabase, 'workspaces', WORKSPACE_COLUMNS, { organization_id: ctx.organization.id }, { column: 'created_at' })
     if (error) throw new Error(error.message)
     return data ?? []
+}
+
+// What the organization's maximum holds: a workspace it archived pays for nothing.
+export async function countActiveWorkspaces(supabase: SupabaseClient<Database>, organizationId: string): Promise<number> {
+    const { data, error } = await selectCount(supabase, 'workspaces', { organization_id: organizationId, organization_archived_at: { isNull: true } })
+    if (error || data === null) throw new Error(error?.message ?? 'Could not count the workspaces')
+    return data
 }

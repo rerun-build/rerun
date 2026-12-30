@@ -1,6 +1,6 @@
 import 'server-only'
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { isSelfServeWorkspaceCount, normalizeHex, TRIAL_DAYS, WHITE_LABEL_MIN_WORKSPACES, WHITE_LABEL_SELF_SERVE_MAX, WHITE_LABEL_TRIAL_WORKSPACES, whiteLabelMonthlyCents } from '@rerun/contracts'
+import { isSelfServeWorkspaceCount, normalizeHex, TRIAL_DAYS, WHITE_LABEL_MIN_WORKSPACES, WHITE_LABEL_SELF_SERVE_MAX, whiteLabelMonthlyCents } from '@rerun/contracts'
 import { isLocale, type Locale } from '@rerun/i18n'
 import type Stripe from 'stripe'
 
@@ -12,8 +12,8 @@ import { attributionMetadata } from '@/ee/lib/billing/attribution'
 import { WHITE_LABEL_TERMS_VERSION } from '@/ee/lib/billing/consent'
 import { stopBilling } from '@/ee/lib/billing/stop-billing'
 import { idOf, stripe } from '@/ee/lib/billing/stripe'
-import { subscriptionCancelAtIso, subscriptionPeriodEndIso } from '@/ee/lib/billing/marketplace'
-import { ENDED_SUBSCRIPTION_STATUSES, isHeldByRerun, isUnpaidTrial, organizationCheckoutMetadata, readOrganizationCheckoutMetadata, seatsOfSubscription, whiteLabelPriceId, type OrganizationCheckoutMetadata } from '@/ee/lib/billing/white-label'
+import { subscriptionColumns } from '@/ee/lib/billing/organization-seats'
+import { ENDED_SUBSCRIPTION_STATUSES, isHeldByRerun, isUnpaidTrial, organizationCheckoutMetadata, readOrganizationCheckoutMetadata, whiteLabelPriceId, type OrganizationCheckoutMetadata } from '@/ee/lib/billing/white-label'
 import { START_DONE_PATH } from '@/ee/lib/organizations/console-routes'
 import { isOrganizationName, ORGANIZATION_NAME_MAX } from '@/ee/lib/organizations/names'
 import { slugProblem, suggestSlug } from '@/ee/lib/organizations/slugs'
@@ -206,22 +206,6 @@ function slugCandidate(slug: string, attempt: number): string {
     if (attempt === 0) return slug
     const suffix = `-${attempt + 1}`
     return `${slug.slice(0, MAX_SLUG_LENGTH - suffix.length).replace(/(?<!-)-+$/, '')}${suffix}`
-}
-
-// While its trial runs, an organization holds one workspace whatever it chose: the rest opens when
-// Stripe bills them. The date its trial ends is kept once the trial is over, never cleared: it is what
-// says the organization had its trial.
-export function subscriptionColumns(subscription: Stripe.Subscription): Pick<OrganizationUpdate, 'stripe_customer_id' | 'stripe_subscription_id' | 'subscription_status' | 'current_period_end' | 'cancel_at' | 'max_workspaces' | 'trial_ends_at'> {
-    const seats = seatsOfSubscription(subscription)
-    return {
-        stripe_customer_id: idOf(subscription.customer),
-        stripe_subscription_id: subscription.id,
-        subscription_status: subscription.status,
-        current_period_end: subscriptionPeriodEndIso(subscription),
-        cancel_at: subscriptionCancelAtIso(subscription),
-        max_workspaces: subscription.status === 'trialing' ? Math.min(seats, WHITE_LABEL_TRIAL_WORKSPACES) : seats,
-        ...(subscription.trial_end ? { trial_ends_at: new Date(subscription.trial_end * 1000).toISOString() } : {}),
-    }
 }
 
 type Opened = { organizationId: string; created: boolean }

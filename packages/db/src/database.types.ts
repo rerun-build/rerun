@@ -3089,6 +3089,8 @@ export type Database = {
           name: string
           password_sign_in: boolean
           privacy_url: string | null
+          scheduled_seats: number | null
+          seats_locked_until: string
           sign_in_image_url: string | null
           sign_in_panel: string
           slug: string
@@ -3096,8 +3098,8 @@ export type Database = {
           stripe_customer_id: string | null
           stripe_subscription_id: string | null
           subscription_status: string | null
-          suspended_by: string | null
           support_email: string | null
+          suspended_by: string | null
           terms_accepted_at: string | null
           terms_url: string | null
           terms_version: string | null
@@ -3142,6 +3144,8 @@ export type Database = {
           name: string
           password_sign_in?: boolean
           privacy_url?: string | null
+          scheduled_seats?: number | null
+          seats_locked_until?: string
           sign_in_image_url?: string | null
           sign_in_panel?: string
           slug: string
@@ -3149,8 +3153,8 @@ export type Database = {
           stripe_customer_id?: string | null
           stripe_subscription_id?: string | null
           subscription_status?: string | null
-          suspended_by?: string | null
           support_email?: string | null
+          suspended_by?: string | null
           terms_accepted_at?: string | null
           terms_url?: string | null
           terms_version?: string | null
@@ -3195,6 +3199,8 @@ export type Database = {
           name?: string
           password_sign_in?: boolean
           privacy_url?: string | null
+          scheduled_seats?: number | null
+          seats_locked_until?: string
           sign_in_image_url?: string | null
           sign_in_panel?: string
           slug?: string
@@ -3202,8 +3208,8 @@ export type Database = {
           stripe_customer_id?: string | null
           stripe_subscription_id?: string | null
           subscription_status?: string | null
-          suspended_by?: string | null
           support_email?: string | null
+          suspended_by?: string | null
           terms_accepted_at?: string | null
           terms_url?: string | null
           terms_version?: string | null

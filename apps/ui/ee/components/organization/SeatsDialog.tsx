@@ -1,9 +1,9 @@
 'use client'
 
-import { formatAmount, PLAN_CURRENCY, tieredMonthlyCents, tieredWorkspaceCents, WHITE_LABEL_MIN_WORKSPACES, WHITE_LABEL_SELF_SERVE_MAX, type WhiteLabelStripeTier } from '@rerun/contracts'
+import { tieredMonthlyCents, tieredWorkspaceCents, WHITE_LABEL_MIN_WORKSPACES, WHITE_LABEL_SELF_SERVE_MAX, type WhiteLabelStripeTier } from '@rerun/contracts'
 import { longDate } from '@rerun/i18n/format'
 import { useLocale, useTranslations } from 'next-intl'
-import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { useRef, useState, type FormEvent } from 'react'
 
 import { DialogHeaderBar } from '@/components/dialogs/DialogHeaderBar'
 import { Button } from '@/components/ui/button'
@@ -12,17 +12,17 @@ import { Field } from '@/components/ui/field'
 import { PANEL_CARD } from '@/components/ui/panel-row'
 import { Skeleton } from '@/components/ui/skeleton'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
-import type { SeatsQuote } from '@/ee/services/organization-billing.service'
 import { useErrorText } from '@/hooks/useErrorText'
 import { LayoutGridIcon } from '@/lib/icons'
 import { landingUrl } from '@/lib/site'
 import { cn } from '@/lib/utils'
 
 import { CountStepper } from './CountStepper'
+import { AmountLine } from './parts'
 import type { ConsoleResult } from './types'
 import { useHeldDialog, type Hold } from './useHeldDialog'
-
-const QUOTE_DELAY_MS = 300
+import { useMoney } from './useMoney'
+import { useSeatsQuote, type QuoteSeats } from './useSeatsQuote'
 
 type SeatsFormProps = {
     seats: number
@@ -37,45 +37,29 @@ type SeatsFormProps = {
     addOnsCents?: number
     // On the free trial: paying ends it, on the count it chose or another one.
     endsTrial?: boolean
-    onQuote: (seats: number) => Promise<ConsoleResult<{ quote: SeatsQuote }>>
+    onQuote: QuoteSeats
     onChange: (seats: number) => Promise<ConsoleResult>
 }
 
-export function SeatsDialog({ open, onOpenChange, ...form }: SeatsFormProps & { open: boolean; onOpenChange: (open: boolean) => void }) {
+type SeatsDialogProps = SeatsFormProps & { open: boolean; onOpenChange: (open: boolean) => void }
+
+export function SeatsDialog({ open, onOpenChange, ...form }: SeatsDialogProps) {
     const dialog = useHeldDialog(onOpenChange)
     return (
         <Dialog open={open} onOpenChange={dialog.onOpenChange}>
-            <DialogContent className="sm:max-w-md">{open && <SeatsForm {...form} hold={dialog.hold} onClose={dialog.close} />}</DialogContent>
+            <DialogContent className="sm:max-w-md">
+                {open && <SeatsForm {...form} hold={dialog.hold} onClose={dialog.close} />}
+            </DialogContent>
         </Dialog>
     )
 }
 
-// `current`: the count nothing is quoted for, null when every count is (ending a trial).
-function useQuote(target: number, current: number | null, onQuote: SeatsFormProps['onQuote']): { quote: SeatsQuote | null; failed: boolean } {
-    const [state, setState] = useState<{ target: number | null; quote: SeatsQuote | null; failed: boolean }>({ target: current, quote: null, failed: false })
-    const latest = useRef(onQuote)
-    useEffect(() => {
-        latest.current = onQuote
-    })
-    useEffect(() => {
-        if (target === current) return
-        let left = false
-        const timer = setTimeout(async () => {
-            const result = await latest.current(target).catch(() => null)
-            if (!left) setState({ target, quote: result?.ok ? result.quote : null, failed: !result?.ok })
-        }, QUOTE_DELAY_MS)
-        return () => {
-            left = true
-            clearTimeout(timer)
-        }
-    }, [target, current])
-    return state.target === target ? { quote: state.quote, failed: state.failed } : { quote: null, failed: false }
-}
+type FrameProps = { hold: Hold; onClose: () => void }
 
 // How many client workspaces the organization pays for. A raise is charged today, prorated; a cut
-// starts from the next invoice. Everyone pays the price the total reaches. On the free trial, paying
+// starts at the end of the month paid. Everyone pays the price the total reaches. On the free trial, paying
 // ends it: the first invoice is charged today.
-function SeatsForm({ seats, floor, initial, tiers, addOnsCents = 0, endsTrial = false, onQuote, onChange, hold, onClose }: SeatsFormProps & { hold: Hold; onClose: () => void }) {
+function SeatsForm({ seats, floor, initial, tiers, addOnsCents = 0, endsTrial = false, onQuote, onChange, hold, onClose }: SeatsFormProps & FrameProps) {
     const t = useTranslations('organization.seats')
     const tCommon = useTranslations('common')
     const locale = useLocale()
@@ -85,8 +69,8 @@ function SeatsForm({ seats, floor, initial, tiers, addOnsCents = 0, endsTrial = 
     const [sending, setSending] = useState(false)
     const sendingNow = useRef(false)
     const [error, setError] = useState<string | null>(null)
-    const { quote, failed } = useQuote(target, endsTrial ? null : seats, onQuote)
-    const money = (cents: number) => formatAmount(cents, PLAN_CURRENCY, locale)
+    const { quote, failed } = useSeatsQuote(target, endsTrial ? null : seats, onQuote)
+    const money = useMoney()
 
     const unchanged = target === seats && !endsTrial
     const reason = unchanged ? t('unchanged') : !quote ? (failed ? t('quoteFailed') : t('quoting')) : undefined
@@ -115,11 +99,11 @@ function SeatsForm({ seats, floor, initial, tiers, addOnsCents = 0, endsTrial = 
                     <dl className={cn('space-y-2 p-3 text-sm', PANEL_CARD)}>
                         {tiers ? (
                             <>
-                                <Line label={t('perWorkspace')} value={money(tieredWorkspaceCents(tiers, target))} />
-                                <Line label={t('monthly')} value={money(tieredMonthlyCents(tiers, target) + addOnsCents)} />
+                                <AmountLine label={t('perWorkspace')} value={money(tieredWorkspaceCents(tiers, target))} />
+                                <AmountLine label={t('monthly')} value={money(tieredMonthlyCents(tiers, target) + addOnsCents)} />
                             </>
                         ) : (
-                            quote && <Line label={t('monthly')} value={money(quote.nextMonthlyCents)} />
+                            quote && <AmountLine label={t('monthly')} value={money(quote.nextMonthlyCents)} />
                         )}
                         {!unchanged && (
                             <div className={cn((tiers || quote) && 'border-t border-border pt-2')}>
@@ -129,7 +113,7 @@ function SeatsForm({ seats, floor, initial, tiers, addOnsCents = 0, endsTrial = 
                                             ? t('trial.due', { amount: money(quote.dueNowCents) })
                                             : quote.direction === 'up'
                                             ? t('up', { amount: money(quote.dueNowCents) })
-                                            : t('down', { date: quote.periodEnd ? longDate(quote.periodEnd, locale) : '', amount: money(quote.nextMonthlyCents) })}
+                                            : t('down', { count: seats, date: quote.periodEnd ? longDate(quote.periodEnd, locale) : '', amount: money(quote.nextMonthlyCents) })}
                                     </p>
                                 ) : failed ? (
                                     <p className="text-sm text-destructive">{t('quoteFailed')}</p>
@@ -164,14 +148,5 @@ function SeatsForm({ seats, floor, initial, tiers, addOnsCents = 0, endsTrial = 
                 </TooltipDisabledReason>
             </DialogFooter>
         </form>
-    )
-}
-
-function Line({ label, value }: { label: string; value: string }) {
-    return (
-        <div className="flex items-baseline justify-between gap-4">
-            <dt className="min-w-0 truncate text-muted-foreground">{label}</dt>
-            <dd className="shrink-0 tabular-nums">{value}</dd>
-        </div>
     )
 }

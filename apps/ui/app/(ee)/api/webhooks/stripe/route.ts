@@ -25,6 +25,7 @@ import { isAppsPackCheckoutSession } from '@/ee/lib/billing/apps-pack'
 import { applyAppsPackSubscription, deliverAppsPackCheckout, endAppsPackSubscription, recordAppsPackInvoice } from '@/ee/services/organization-apps.service'
 import { routeSubscription } from '@/ee/lib/billing/subscription-kind'
 import { applyOrganizationSubscription, endOrganizationSubscription, recordOrganizationInvoice } from '@/ee/services/organization-billing.service'
+import { restoreScheduledCut } from '@/ee/services/organization-seats.service'
 import { deliverOrganizationCheckout } from '@/ee/services/organization-signup.service'
 import type Stripe from 'stripe'
 import { claimStripeEvent, markStripeEventProcessed, releaseStripeEvent, unclaimedResponse } from './idempotency'
@@ -171,6 +172,10 @@ export async function POST(req: Request) {
                     lifetime_addons: finishPendingLifetimeMachineChange,
                     plan: finishPendingPlanChange,
                 })
+                break
+            // Nobody confirmed the raise of an organization with the bank: the cut it replaced comes back.
+            case 'customer.subscription.pending_update_expired':
+                await routeSubscription(event.data.object, { organization: restoreScheduledCut })
                 break
             // Each step runs whatever the others do: a credit ledger that keeps failing must not hold
             // back the plan's own stamp through every retry. All of them are safe to replay.

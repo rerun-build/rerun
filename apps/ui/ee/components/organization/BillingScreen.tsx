@@ -1,6 +1,6 @@
 'use client'
 
-import { keepOrganizationSubscriptionAction, loadOrganizationBillingAction, openOrganizationPortalAction, quoteOrganizationSeatsAction, renewOrganizationAction } from '@/ee/actions/organization-billing.actions'
+import { keepOrganizationSeatsAction, keepOrganizationSubscriptionAction, loadOrganizationBillingAction, openOrganizationPortalAction, quoteOrganizationSeatsAction, renewOrganizationAction } from '@/ee/actions/organization-billing.actions'
 import { runOrganizationSeatsChange } from '@/ee/lib/billing/plan-payment'
 import type { OrganizationBilling } from '@/ee/services/organization-billing.service'
 
@@ -29,6 +29,7 @@ export function BillingScreen({ initial }: { initial: { billing: OrganizationBil
             onChangeSeats={seats => submit(() => runOrganizationSeatsChange(seats))}
             onPortal={() => leaveFor(openOrganizationPortalAction)}
             onKeep={() => submit(keepOrganizationSubscriptionAction)}
+            onKeepSeats={() => submit(keepOrganizationSeatsAction)}
             onRenew={seats => leaveFor(() => renewOrganizationAction(seats))}
         />
     )

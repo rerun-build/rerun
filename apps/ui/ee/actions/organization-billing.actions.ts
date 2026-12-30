@@ -4,18 +4,20 @@ import { MACHINE_SIZES, type MachineSize } from '@rerun/contracts'
 import { z } from 'zod'
 
 import {
+    abandonOrganizationSeatsChange,
     changeOrganizationSeats,
     createOrganizationPortalUrl,
     createOrganizationRenewalCheckout,
+    keepOrganizationSeats,
     keepOrganizationSubscription,
     loadOrganizationBilling,
     quoteOrganizationSeats,
     type OrganizationBilling,
     type SeatsChange,
-    type SeatsQuote,
 } from '@/ee/services/organization-billing.service'
 import { requireActiveOrganization, requireOrganizationContext } from '@/ee/services/organization-context.service'
 import { resizeOrganizationWorkspace } from '@/ee/services/organization-machines.service'
+import type { SeatsQuote } from '@/ee/services/organization-seats.service'
 import { acceptOrganizationTerms, createOrganizationCheckout, readOrganizationCheckout, type CheckoutReturn, type OrganizationCheckoutSession } from '@/ee/services/organization-signup.service'
 import { reportRequestConversion } from '@/lib/ads/server-conversions'
 import { AppError, failure, type ActionFailure, type ErrorCode } from '@/lib/i18n/action-error'
@@ -81,6 +83,21 @@ export async function quoteOrganizationSeatsAction(seats: number): Promise<Resul
 
 export async function changeOrganizationSeatsAction(seats: number): Promise<Result<SeatsChange>> {
     return attempt(async () => changeOrganizationSeats(await requireActiveOrganization('owner'), seatsSchema.parse(seats)))
+}
+
+// The bank did not confirm the raise: nothing was charged, and the next try is free to start.
+export async function abandonOrganizationSeatsAction(): Promise<Result> {
+    return attempt(async () => {
+        await abandonOrganizationSeatsChange(await requireActiveOrganization('owner'))
+        return {}
+    })
+}
+
+export async function keepOrganizationSeatsAction(): Promise<Result> {
+    return attempt(async () => {
+        await keepOrganizationSeats(await requireActiveOrganization('owner'))
+        return {}
+    })
 }
 
 // The card and the invoices stay reachable while the organization is suspended: that is how it pays.
