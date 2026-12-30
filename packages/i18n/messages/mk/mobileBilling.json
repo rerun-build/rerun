@@ -1,0 +1,175 @@
+{
+    "paywall": {
+        "title": "Премини на {brand} Pro",
+        "trialEnded": {
+            "title": "Пробниот период заврши",
+            "subtitle": "Твоите колеги се паузирани."
+        },
+        "close": "Затвори",
+        "perks": {
+            "subscriptions": "Поврзи <b>AI претплата</b> по избор",
+            "coworkers": "<b>Неограничен број колеги</b> на работа",
+            "team": "Покани <b>го целиот тим</b>",
+            "runs": "<b>Неограничени извршувања</b>, 24/7",
+            "models": "Вклучени <b>паметни модели</b>",
+            "apps": "Поврзи <b>{count}+ апликации</b>",
+            "logos": "Claude, ChatGPT и Grok",
+            "modelsInfo": "Види ги компатибилните модели"
+        },
+        "plan": {
+            "monthly": "Месечно",
+            "yearly": "Годишно",
+            "popular": "Популарно",
+            "save": "−{percent}%",
+            "trial": "{days, plural, one {# ден бесплатно} other {# дена бесплатно}}",
+            "perMonthHint": "{price}/мес.",
+            "priceMonthly": "{price}/мес.",
+            "priceYearly": "{price}/год.",
+            "perMonth": "/мес.",
+            "perYear": "/год."
+        },
+        "renew": {
+            "afterTrial": "{days, plural, one {# ден бесплатно} other {# дена бесплатно}}, потоа {price} месечно. Откажи кога сакаш.",
+            "monthly": "Се обновува месечно. Откажи кога сакаш.",
+            "yearly": "Се обновува годишно. Откажи кога сакаш."
+        },
+        "cta": {
+            "startTrial": "Почни бесплатно",
+            "subscribe": "Претплати се"
+        },
+        "links": {
+            "terms": "Услови",
+            "privacy": "Приватност",
+            "restore": "Врати"
+        },
+        "web": "Претплати се на веб",
+        "failed": "Купувањето не успеа. Ништо не ти е наплатено.",
+        "unapplied": "Платено, но сѐ уште не е применето. Малку подоцна пробај „Врати“.",
+        "nothingToRestore": {
+            "title": "Нема што да се врати",
+            "message": "Нема претплата на {brand} Pro поврзана со оваа сметка."
+        },
+        "pro": {
+            "title": "Користиш {brand} Pro",
+            "manage": "Управувај со претплатата",
+            "web": "Претплата преку веб: управувај со неа од својата сметка на {brand}.",
+            "otherStore": "{store, select, apple {Претплата преку App Store} other {Претплата преку Google Play}}: управувај со неа таму."
+        }
+    },
+    "welcome": {
+        "badge": "{brand} Pro",
+        "title": "Добре дојде во {brand} Pro",
+        "body": "Твоите колеги можат да почнат со работа.",
+        "cta": "Продолжи"
+    },
+    "noPlan": {
+        "title": "Твоите колеги чекаат",
+        "body": "{days, plural, one {# ден бесплатно} other {# дена бесплатно}}, потоа {price} месечно.",
+        "cta": "Почни бесплатно",
+        "bodyNoTrial": "{price} месечно. Откажи кога сакаш.",
+        "upgrade": "Надгради"
+    },
+    "subscription": {
+        "title": "Претплата",
+        "plan": "План",
+        "pro": "{brand} Pro",
+        "monthly": "Месечно",
+        "yearly": "Годишно",
+        "renews": "Се обновува на {date}",
+        "ends": "Завршува на {date}",
+        "trialEnds": "Пробно до {date}",
+        "trial": "Пробен период",
+        "source": {
+            "apple": "App Store",
+            "google": "Google Play",
+            "web": "Веб"
+        },
+        "manage": {
+            "apple": "Управувај во App Store",
+            "google": "Управувај во Google Play"
+        },
+        "restore": "Врати купувања",
+        "web": "Управувај на веб",
+        "credit": "Кредит",
+        "balance": "{amount} кредити",
+        "addCredit": "Додај кредит",
+        "options": "Опции",
+        "off": "Исклучено",
+        "addon": {
+            "machine": "Машина",
+            "storage": "Складиште",
+            "linkedin": "LinkedIn Pro",
+            "whatsapp": "WhatsApp Pro"
+        },
+        "storageValue": "+{gb} GB",
+        "accounts": "{count, plural, one {# сметка} other {# сметки}}",
+        "size": {
+            "small": "Мала",
+            "medium": "Средна",
+            "large": "Голема"
+        },
+        "upgrade": "Премини на Pro"
+    },
+    "sheet": {
+        "credit": {
+            "title": "Додај кредит",
+            "reason": "Нема повеќе кредит",
+            "pack": "{count} кредити"
+        },
+        "machine": {
+            "title": "Поголема машина",
+            "reason": "Твојата машина е полна",
+            "specs": "{cpu} vCPU · {ram} GB"
+        },
+        "storage": {
+            "title": "Повеќе складиште",
+            "reason": "Складиштето е речиси полно",
+            "level": "+{gb} GB"
+        },
+        "slot": {
+            "title": "{app}",
+            "reason": "Бесплатната сметка е зафатена"
+        },
+        "current": "Тековно",
+        "perMonth": "{price}/мес.",
+        "buy": "Купи · {price}",
+        "subscribe": "Претплати се · {price}/мес.",
+        "choose": "Купи",
+        "web": "Купи на веб",
+        "notSold": "Додај на {host}",
+        "held": {
+            "storage": "+{gb} GB на веб",
+            "slot": "{count, plural, one {+# сметка} other {+# сметки}} на веб",
+            "machine": "{size} на веб"
+        }
+    },
+    "trialNotice": {
+        "line": "Пробен период · {days, plural, one {уште # ден} other {уште # дена}}",
+        "cta": "Премини на Pro"
+    },
+    "models": {
+        "title": "Поврзи AI по избор",
+        "subtitle": "Твоите колеги работат со твојата претплата или твојот API-клуч. Моделите на {brand} остануваат вклучени.",
+        "subscriptions": "Твоите претплати",
+        "apiKeys": "Твоите API-клучеви",
+        "included": "Вклучено во Pro",
+        "line": "{models} и {count, plural, one {уште #} other {уште #}}",
+        "openrouter": "и уште стотици",
+        "custom": {
+            "name": "Твојот сервер",
+            "line": "Кој било сервер компатибилен со OpenAI"
+        },
+        "ok": "Разбрав"
+    },
+    "paused": {
+        "body": "Твојот план нема слободно место за колега.",
+        "cta": "Премини на Pro"
+    },
+    "spend": {
+        "creditsShort": "Уште само {amount} {count, plural, one {кредит} other {кредити}}."
+    },
+    "unpriced": {
+        "title": "Не успеа вчитувањето на цените",
+        "retry": "Обиди се повторно"
+    }
+}

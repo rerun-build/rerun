@@ -1,0 +1,117 @@
+{
+    "title": "Додатоци",
+    "empty": "Нема достапни додатоци",
+    "name": {
+        "linkedin": "LinkedIn Pro",
+        "whatsapp": "WhatsApp Pro",
+        "email": "Имејл",
+        "meetings": "Состаноци",
+        "slack": "Slack",
+        "telegram": "Telegram",
+        "x": "X"
+    },
+    "pitch": {
+        "linkedin": "Наоѓај клиенти на LinkedIn",
+        "whatsapp": "Одговарај на WhatsApp",
+        "email": "Адреса за секој колега",
+        "meetings": "Колегите на твоите повици",
+        "slack": "Колегите влегуваат во твојот Slack",
+        "telegram": "Telegram бот за секој колега",
+        "x": "Објави на X"
+    },
+    "summary": {
+        "both": "{what} · {who}",
+        "accounts": "{count, plural, one {# сметка} other {# сметки}}",
+        "numbers": "{count, plural, one {# број} other {# броја}}",
+        "coworkers": "{count, plural, =0 {нема колеги} one {# колега} other {# колеги}}",
+        "everyCoworker": "сите колеги",
+        "signedOut": "{count, plural, one {# одјавена} other {# одјавени}}"
+    },
+    "cost": {
+        "title": "Трошок",
+        "free": "Бесплатно",
+        "included": "Вклучено",
+        "credits": "Кредити по употреба",
+        "monthly": {
+            "account": "{price}/мес. по сметка",
+            "number": "{price}/мес. по број"
+        },
+        "credit": "{credits, plural, one {# кредит} other {# кредити}}",
+        "rates": {
+            "post": "Објава",
+            "postWithLink": "Објава со линк",
+            "dm": "Праќање DM",
+            "dmRead": "Читање DM",
+            "postRead": "Читање објава",
+            "userRead": "Читање профил"
+        }
+    },
+    "connect": "Поврзи",
+    "connection": {
+        "title": "Врска",
+        "add": "Додај",
+        "connected": "Поврзано",
+        "signedOut": "Одјавено",
+        "paused": "Паузирано",
+        "connecting": "Се поврзува",
+        "reconnect": "Поврзи повторно",
+        "disconnect": "Исклучи",
+        "openInVault": "Отвори во Vault",
+        "options": "Опции за {name}"
+    },
+    "coworkers": {
+        "title": "Колеги"
+    },
+    "wake": {
+        "title": "Се буди на",
+        "label": "{name} се буди на: {event}",
+        "mailOff": "Примањето имејлови е исклучено",
+        "unreached": "Неговата имејл-адреса е исклучена",
+        "events": {
+            "message": "Нова порака",
+            "invitationReceived": "Примена покана",
+            "invitationAccepted": "Прифатена покана",
+            "mail": "Нов имејл",
+            "meetingInvite": "Покана за состанок",
+            "dm": "Директна порака",
+            "mention": "Спомнување",
+            "thread": "Одговор во неговата нишка",
+            "reply": "Одговор на порака",
+            "command": "Команда"
+        }
+    },
+    "rules": {
+        "title": "Правила",
+        "askBeforePosting": "Прашај пред објавување",
+        "receivesMail": "Примај имејлови",
+        "whoAnswers": "Кој одговара",
+        "chats": "Разговори што може да ги чита",
+        "callsAtOnce": "Истовремени повици",
+        "callsAtOnceValue": "{calls} на {machine, select, small {мала} medium {средна} large {голема} other {{machine}}} машина",
+        "channels": "Канали",
+        "groups": "Групи",
+        "everyPlace": "Сите",
+        "whoCanWrite": "Кој може да пишува",
+        "mail": {
+            "open": "Отворено",
+            "strict": "Строго"
+        },
+        "whoAnswersValue": "{senders, plural, =0 {{others, select, everyone {Сите негови колеги} nobody {Никој} other {{name}}}} one {# испраќач, потоа {others, select, everyone {сите негови колеги} nobody {никој} other {{name}}}} other {# испраќачи, потоа {others, select, everyone {сите негови колеги} nobody {никој} other {{name}}}}}",
+        "chatsValue": "{count, plural, =0 {Сите} one {Ограничено за # колега} other {Ограничено за # колеги}}",
+        "noPlace": "Нема"
+    },
+    "triggers": {
+        "addons": "Додатоци",
+        "webhooks": "Webhooks",
+        "new": "Ново",
+        "newWebhook": "Webhook",
+        "newAddon": "Настан од додаток",
+        "instructions": "Упатства",
+        "none": "Исклучено",
+        "settings": "Поставки за {name}"
+    },
+    "machineOff": "Машината не одговара",
+    "steps": {
+        "domain": "Имејл-домен"
+    }
+}

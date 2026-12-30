@@ -1,0 +1,925 @@
+{
+    "actions": {
+        "copy": "Копирај",
+        "copied": "Копирано",
+        "connect": "Поврзи",
+        "cancel": "Откажи",
+        "continue": "Продолжи",
+        "notNow": "Не сега",
+        "copiedExclaim": "Копирано!"
+    },
+    "messageActions": {
+        "edit": "Уреди",
+        "regenerate": "Генерирај повторно",
+        "copy": "Копирај",
+        "copyLink": "Копирај линк",
+        "copyAppLink": "Копирај десктоп-линк",
+        "link": "Линк",
+        "fork": "Разграни",
+        "delete": "Избриши",
+        "editHint": "Одговорите по оваа порака се заменуваат.",
+        "cancel": "Откажи",
+        "send": "Испрати",
+        "copied": "Пораката е копирана",
+        "selectionCopied": "Изборот е копиран",
+        "linkCopied": "Линкот е копиран",
+        "deleted": "Пораката е избришана",
+        "deleteTitle": "Да се избрише оваа порака?",
+        "deleteUserDescription": "И {name} повеќе нема да ја гледа. Одговорите остануваат во разговорот.",
+        "deleteReplyDescription": "Се отстранува од разговорот, па и {name} повеќе нема да ја гледа.",
+        "voiceNotEditable": "Гласовна порака не може да се уредува.",
+        "busy": "Почекај да заврши одговорот пред да менуваш порака.",
+        "engineOutdated": "Ажурирај ја машината на овој работен простор за да уредуваш пораки.",
+        "notReady": "Оваа порака сѐ уште се зачувува. Обиди се повторно за момент.",
+        "failed": "Не успеа промената на пораката. Обиди се повторно.",
+        "readAloud": "Прочитај на глас",
+        "stopReading": "Запри читање"
+    },
+    "sources": {
+        "used": "{count, plural, one {Искористен е # извор} other {Искористени се # извори}}"
+    },
+    "draft": {
+        "label": "Нацрт"
+    },
+    "mcpServer": {
+        "failed": "Не успеа поврзувањето на {name}",
+        "notAdded": "Не е додадено",
+        "added": "Додадено: {name}",
+        "custom": "Приспособен MCP сервер",
+        "customWithHost": "Приспособен MCP сервер · {host}"
+    },
+    "mcpSignIn": {
+        "title": "Најави се на {name}",
+        "signInAgain": "Најави се повторно"
+    },
+    "mentions": {
+        "coworkers": "Колеги",
+        "people": "Луѓе",
+        "coworkersAndPeople": "Колеги и луѓе",
+        "commands": "Команди",
+        "skills": "Вештини",
+        "computers": "Компјутери",
+        "button": "Спомни колега, вештина или компјутер",
+        "coworker": {
+            "action": "Спомни колега",
+            "description": "Вклучи колега во овој разговор",
+            "empty": "Сѐ уште нема друг колега во овој работен простор",
+            "descriptionWithPeople": "Вклучи колега или извести член на тимот",
+            "emptyWithPeople": "Нема таков колега или член на тимот"
+        },
+        "skill": {
+            "action": "Користи вештина",
+            "description": "Пушти зачувана постапка што колегата ја знае",
+            "empty": "Овој колега сѐ уште нема вештини"
+        },
+        "computer": {
+            "action": "Користи компјутер",
+            "description": "Дозволи колегата да работи на поврзан компјутер",
+            "empty": "Сѐ уште нема поврзан компјутер"
+        },
+        "cantSee": "Нема пристап до {box}",
+        "cantSeeReason": "{name} нема пристап до Box {box}, па нема да го добие ова"
+    },
+    "paidSources": {
+        "count": "{count, plural, one {# извор} other {# извори}}",
+        "emailsVerified": "Потврдени се {valid} од {checked} имејлови"
+    },
+    "tableCard": {
+        "openDisabledReason": "Отвори го колегата од таблата за да ја разгледаш неговата база на податоци."
+    },
+    "tableLinks": {
+        "action": "{action, select, created {Создадена табела} updated {Ажурирана табела} other {Прочитана табела}}",
+        "openTable": "Отвори ја табелата {table}"
+    },
+    "conversation": {
+        "emptyTitle": "Сѐ уште нема пораки",
+        "emptyDescription": "Започни разговор за да ги видиш пораките овде",
+        "scrollToLatest": "Оди до најновата порака",
+        "loadOlderFailed": "Не успеа вчитувањето на пораките. Обиди се повторно"
+    },
+    "brainProposal": {
+        "create": "Нова страница во Brain: {title}",
+        "edit": "Измена во Brain: {title}",
+        "description": "Предложено за преглед. Ништо не се менува додека некој не го прифати.",
+        "review": "Прегледај"
+    },
+    "attachments": {
+        "attach": "Прикачи датотеки",
+        "open": "Отвори {name}",
+        "position": "{current} / {total}",
+        "previous": "Претходен прилог",
+        "next": "Следен прилог",
+        "download": "Преземи",
+        "waiting": "Се чека",
+        "finishing": "Се довршува",
+        "progress": "{percent}%",
+        "progressWithEta": "{percent}% · {eta}",
+        "fileFallback": "датотека",
+        "uploading": "Се прикачува {name}",
+        "retryUpload": "Прикачи повторно",
+        "cancelUpload": "Откажи прикачување",
+        "remove": "Отстрани прилог",
+        "openMore": "Отвори уште {count}",
+        "uploadFailed": "Не успеа прикачувањето",
+        "uploadingProgress": "Се прикачува · {percent}%",
+        "retryUploading": "Прикачи повторно {name}",
+        "removeNamed": "Отстрани {name}"
+    },
+    "screen": {
+        "openBrowser": "Отвори прелистувач",
+        "takeControl": "Преземи контрола"
+    },
+    "composer": {
+        "link": {
+            "open": "Отвори",
+            "unlink": "Отстрани линк"
+        },
+        "subscriptionCta": "Веќе плаќаш AI претплата? Искористи ја за овој колега.",
+        "placeholder": "Внеси @ за колега, / за вештина, # за компјутер",
+        "placeholderNoSkill": "Внеси @ за колега, # за компјутер",
+        "attachmentsMissing": "Некои прилози не се прикачени. Отстрани ги и додај ги повторно пред да испратиш.",
+        "attachmentsFailed": "{count, plural, one {Не успеа прикачувањето на # прилог. Обиди се повторно или отстрани го пред да испратиш.} other {Не успеа прикачувањето на # прилози. Обиди се повторно или отстрани ги пред да испратиш.}}",
+        "noFiles": "Овој разговор сѐ уште не прима датотеки.",
+        "sendFailed": "Не успеа испраќањето на пораката",
+        "openEditor": "Отвори го целиот уредувач",
+        "stop": "Запри го тековното извршување",
+        "editor": {
+            "title": "Напиши ја пораката",
+            "description": "Простор за уредување долга порака. Enter започнува нов ред.",
+            "hint": "Испрати со Cmd + Enter",
+            "cancel": "Откажи",
+            "send": "Испрати"
+        },
+        "sidePlaceholder": "Прашај без да го прекинеш {name}"
+    },
+    "message": {
+        "showLess": "Прикажи помалку",
+        "showMore": "Прикажи повеќе",
+        "openFile": "Отвори {path}",
+        "goodResponse": "Добар одговор",
+        "badResponse": "Лош одговор",
+        "regenerate": "Генерирај повторно",
+        "relayedFor": "{named, select, yes {{name} за {person}} other {Chief of Staff за {person}}}",
+        "notified": "{count, plural, =1 {{names} доби известување} one {{names} добија известување} other {{names} добија известување}}"
+    },
+    "installGate": {
+        "title": "Постави {name}",
+        "inProgressTitle": "{name} се поставува",
+        "inProgressHint": "Во друг разговор",
+        "facts": "{apps, plural, =0 {~{minutes} мин.} one {# апликација · ~{minutes} мин.} other {# апликации · ~{minutes} мин.}}",
+        "continue": "Продолжи со поставување",
+        "installing": "Се инсталира",
+        "install": "Инсталирај {name}",
+        "skip": "Прескокни засега"
+    },
+    "activity": {
+        "thinking": "Размислува...",
+        "processing": "Го обработува барањето...",
+        "crafting": "Составува одговор...",
+        "writing": "Пишува...",
+        "runningTool": "Се извршува {tool}",
+        "waitingOn": "Чека на {name}",
+        "building": "Се создава {name}",
+        "buildingCoworkers": "{count, plural, one {Се создава # колега} other {Се создаваат # колеги}} · {done} готови",
+        "waitingOnSubCoworkers": "Чека на {count, plural, one {# помошен колега} other {# помошни колеги}} · {done} готови"
+    },
+    "hitlCue": {
+        "question": "{count, plural, =0 {Чека прашање} =1 {Чека прашање} one {Чека # прашање} other {Чекаат # прашања}}",
+        "approval": "{count, plural, =0 {Потребно е одобрување} =1 {Потребно е одобрување} one {Потребно е # одобрување} other {Потребни се # одобрувања}}",
+        "secret": "{count, plural, =0 {Потребен е податок за пристап} =1 {Потребен е податок за пристап} one {Потребен е # податок за пристап} other {Потребни се # податоци за пристап}}",
+        "mcpNamed": "Најави се на {name}",
+        "mcp": "Потребна е најава",
+        "service": "{count, plural, =0 {Апликација за поврзување} =1 {Апликација за поврзување} one {# апликација за поврзување} other {# апликации за поврзување}}",
+        "takeover": "Ти си на ред на екранот",
+        "spend": "Трошок за одобрување",
+        "computer": "Одобри команда на #{computer}",
+        "computerLink": "Поврзи го својот компјутер",
+        "feature": "Барање за испраќање до тимот на {brand}",
+        "health": "Сподели здравствени податоци"
+    },
+    "pendingHitl": {
+        "goTo": "{label}, оди таму"
+    },
+    "reasoning": {
+        "thinking": "Размислува...",
+        "thought": "Размислување"
+    },
+    "secretRequest": {
+        "saveFailed": "Податоците за пристап не се зачувани"
+    },
+    "brainChange": {
+        "headline": {
+            "saved": "Brain е ажуриран: {title}",
+            "created": "Нова страница во Brain: {title}",
+            "deleted": "Отстрането од Brain: {title}",
+            "accepted": "Прифатена измена: {title}",
+            "acceptedBy": "Прифатена измена од {name}: {title}",
+            "dismissed": "Отфрлена измена: {title}",
+            "dismissedBy": "Отфрлена измена од {name}: {title}"
+        },
+        "notes": {
+            "saved": "Зачувано. Секој колега ја чита од своето следно извршување.",
+            "deleted": "Избришано засекогаш, заедно со историјата на верзии.",
+            "accepted": "Зачувано. Секој колега ја чита од своето следно извршување.",
+            "dismissed": "Страницата е непроменета."
+        },
+        "undone": "Поништено: {title}",
+        "undoneNote": "Претходната верзија е вратена.",
+        "undo": "Врати",
+        "open": "Отвори"
+    },
+    "compaction": {
+        "running": "Контекстот се компресира…",
+        "failed": "Не успеа компресирањето на контекстот",
+        "done": "Контекстот е компресиран",
+        "summarized": "{count, plural, one {Резимирана е # претходна порака} other {Резимирани се # претходни пораки}}",
+        "recovered": "Ослободени се ~{tokens} токени"
+    },
+    "routeDivider": {
+        "label": "Паметно насочување",
+        "otherwise": "Сѐ друго",
+        "modelOn": "{model} преку {connection}",
+        "why": "Зошто",
+        "whyTitle": "Зошто {route}",
+        "boundary": {
+            "first-message": "Паметното насочување ја прочита првата порака од овој разговор.",
+            "compaction": "Паметното насочување повторно ја прочита пораката откако разговорот беше резимиран.",
+            "idle": "Паметното насочување повторно ја прочита пораката по пауза подолга од времето на чување во кешот."
+        },
+        "matched": "Одговара на рутата:",
+        "matchedSure": "Одговара на рутата, со {percent}% сигурност:",
+        "unsure": "Ниту една рута не одговара јасно, па овој разговор работи на {model}, резервниот модел.",
+        "unavailable": "Паметното насочување не одговори навреме, па овој разговор работи на {model}, резервниот модел.",
+        "stays": "Овој разговор останува на {model} до следната пауза или резиме, за кешот да продолжи да работи."
+    },
+    "providerSwitch": {
+        "limit": "Достигнат е лимитот на {plan} · {model}",
+        "limitUntil": "Достигнат е лимитот на {plan} · {model} до {time}",
+        "limitUntilDate": "Достигнат е лимитот на {plan} · {model} до {date}, {time}",
+        "back": "{plan} се обнови. Повторно на {model}.",
+        "backSignedIn": "{plan} е повторно поврзан. Повторно на {model}.",
+        "failed": "{plan} е недостапен · {model}",
+        "signedOut": "{plan} е одјавен · {model}"
+    },
+    "limitPause": {
+        "resumesAt": "продолжува во {time}",
+        "resumesOn": "продолжува на {date}, {time}",
+        "resuming": "продолжува сега",
+        "switch": "Смени модел"
+    },
+    "scheduledRun": {
+        "label": "Закажано извршување",
+        "viewPrompt": "Прикажи промпт",
+        "promptTitle": "Промпт на {name}"
+    },
+    "routineRuns": {
+        "quietSummary": "{count, plural, =1 {Проверено во {time} · нема ништо ново} one {Проверено # пат · нема ништо ново · {time}} other {Проверено # пати · нема ништо ново · {time}}}",
+        "nextRun": "Следно во {time}",
+        "failedSummary": "Неуспешно извршување во {time} · нов обид во {next}",
+        "checking": "Се проверува…",
+        "paused": "Паузирано",
+        "failedSummaryNoRetry": "Неуспешно извршување во {time}"
+    },
+    "steps": {
+        "count": "{count, plural, one {# чекор} other {# чекори}}",
+        "countWithFailures": "{count, plural, one {# чекор} other {# чекори}}, {failed} неуспешни",
+        "failed": "{failed} неуспешни",
+        "thinking": "Размислува",
+        "compacting": "Компресира"
+    },
+    "subRun": {
+        "failuresInARow": "{count} неуспеси по ред",
+        "idle": "Неактивна {minutes} мин.",
+        "stopTask": "Запри ја оваа задача",
+        "stopped": "Запрено, дел од работата е зачуван",
+        "stoppedWithRun": "Запрено со извршувањето",
+        "failed": "Не успеа",
+        "earlier": "+{count} претходни",
+        "verbs": {
+            "search": "Пребарува {summary}",
+            "read": "Чита {summary}",
+            "browse": "Прелистува {summary}",
+            "run": "Извршува {summary}",
+            "write": "Пишува {summary}",
+            "edit": "Уредува {summary}"
+        }
+    },
+    "triggerPayload": {
+        "truncated": "скратено",
+        "empty": "Нема содржина",
+        "payload": "Содржина"
+    },
+    "voice": {
+        "sendFailed": "Не успеа испраќањето на снимката.",
+        "sendFailedHint": "Обиди се повторно или отфрли ја.",
+        "waitingForMicrophone": "Се чека микрофонот...",
+        "microphone": "Микрофон...",
+        "transcribing": "Се транскрибира...",
+        "hideTranscript": "Сокриј транскрипт",
+        "transcript": "Транскрипт",
+        "copyTranscript": "Копирај транскрипт",
+        "pause": "Паузирај",
+        "play": "Пушти гласовна порака",
+        "seek": "Премотај",
+        "record": "Сними гласовна порака",
+        "discard": "Отфрли",
+        "discardLabel": "Отфрли снимка",
+        "retry": "Обиди се повторно",
+        "send": "Испрати",
+        "retryLabel": "Испрати ја снимката повторно",
+        "sendLabel": "Испрати ја снимката",
+        "unsupported": "Овој прелистувач не поддржува гласовни пораки.",
+        "microphoneBlocked": "Пристапот до микрофонот е блокиран. Дозволи го во поставките на прелистувачот за да снимаш.",
+        "noMicrophone": "Нема достапен микрофон.",
+        "startFailed": "Не успеа започнувањето на снимањето.",
+        "nothingHeard": "Во снимката не се слуша ништо.",
+        "voiceMessageFailed": "Не успеа испраќањето на гласовната порака.",
+        "nothingRecorded": "Ништо не е снимено."
+    },
+    "agentInstall": {
+        "started": "Инсталацијата започна",
+        "complete": "Инсталацијата заврши",
+        "viewGuide": "Прикажи водич",
+        "guideTitle": "Водич за инсталација на {name}"
+    },
+    "setupEvents": {
+        "notificationSent": "Ти испрати известување",
+        "read": "Прочитано",
+        "schedulesOn": "{count, plural, one {# вклучен распоред} other {# вклучени распореди}}",
+        "triggersOn": "{count, plural, one {# вклучен активатор} other {# вклучени активатори}}",
+        "setUp": "{name} е поставен",
+        "setupComplete": "Поставувањето заврши",
+        "connectedHint": "Поврзано е, колегата може да го користи",
+        "signInHint": "Најави се еднаш за колегата да може да го користи",
+        "connected": "Поврзано",
+        "signIn": "Најави се"
+    },
+    "takeover": {
+        "opened": "Прелистувачот е отворен на работната површина на твојот колега. Врати се овде кога ќе завршиш.",
+        "opensSite": "Го отвора {site} во прелистувачот на твојот колега, а ти управуваш.",
+        "opens": "Го отвора прелистувачот на твојот колега, а ти управуваш.",
+        "skipLabel": "Прескокни преземање на прелистувачот",
+        "privacy": "Твоите најави остануваат во прелистувачот на овој колега, на твојата машина.",
+        "openAgain": "Отвори повторно",
+        "closing": "Се затвора…",
+        "done": "Готово",
+        "skip": "Прескокни",
+        "openBrowser": "Отвори прелистувач"
+    },
+    "video": {
+        "play": "Пушти {name}",
+        "pause": "Паузирај {name}",
+        "previewUnavailable": "Прегледот е недостапен",
+        "openFullScreen": "Отвори {name} на цел екран"
+    },
+    "tool": {
+        "error": "Грешка",
+        "output": "Излез",
+        "input": "Влез",
+        "completedIn": "Завршено за {duration}"
+    },
+    "webhookRun": {
+        "label": "Примен webhook",
+        "viewPrompt": "Прикажи промпт",
+        "viewPayload": "Прикажи содржина",
+        "promptTitle": "Промпт на {name}",
+        "payloadTitle": "Содржина на {name}"
+    },
+    "triggerOrigin": {
+        "active": "Активно",
+        "paused": "Паузирано",
+        "url": "URL",
+        "copyUrl": "Копирај URL",
+        "calls": "Повици",
+        "callsValue": "{count, plural, one {# повик} other {# повици}}, последен {when}",
+        "callsNever": "Без ниту еден повик",
+        "when": "Кога",
+        "lastRun": "Последно извршување",
+        "lastRunNever": "Никогаш извршено",
+        "instruction": "Инструкција",
+        "openInTriggers": "Отвори во Активатори",
+        "openInScheduled": "Отвори во Закажано",
+        "webhookDeleted": "Овој webhook повеќе не постои",
+        "routineDeleted": "Оваа рутина повеќе не постои",
+        "webhookDeletedDescription": "Избришан е по ова извршување.",
+        "routineDeletedDescription": "Избришана е по ова извршување."
+    },
+    "question": {
+        "tooManyFiles": "Можеш да прикачиш најмногу {max} датотеки. {rejected} не се додадени.",
+        "uploadsFailed": "{count, plural, one {Не успеа прикачувањето на # прилог. Обиди се повторно или отстрани го пред да одговориш.} other {Не успеа прикачувањето на # прилози. Обиди се повторно или отстрани ги пред да одговориш.}}"
+    },
+    "queued": {
+        "stopping": "Се запира тековното извршување",
+        "badge": "На чекање",
+        "attachmentsOnly": "Само прилози",
+        "sendNowStops": "Испрати сега и запри го извршувањето",
+        "sendNow": "Испрати сега",
+        "sendNowLabel": "Испрати ја сега пораката на чекање",
+        "remove": "Отстрани",
+        "removeLabel": "Отстрани ја пораката на чекање",
+        "badgeCount": "На чекање · {count}",
+        "order": "Една по една, по редослед",
+        "clear": "Исчисти",
+        "clearLabel": "Отстрани ги сите пораки на чекање",
+        "reorderRole": "порака на чекање",
+        "reorderInstructions": "Притисни Space за да ја земеш пораката, стрелките за да ја поместиш, повторно Space за да ја пуштиш, Escape за да ја вратиш.",
+        "reorderPicked": "Земена е порака {position} од {count}",
+        "reorderMoved": "Сега е на место {position} од {count}",
+        "reorderDropped": "Пуштена е на место {position} од {count}",
+        "reorderCancelled": "Вратена е таму каде што беше"
+    },
+    "side": {
+        "command": "Прашај патем",
+        "commandDescription": "Брзо прашање, {name} продолжува да работи",
+        "strip": "{name} продолжува да работи · не се додава во разговорот",
+        "exit": "Назад кон обична порака",
+        "badge": "Патем",
+        "close": "Затвори (Esc)",
+        "closeLabel": "Затвори",
+        "answering": "{name} одговара…",
+        "footer": "Не се додава во разговорот · Esc за затворање",
+        "errors": {
+            "engineOutdated": "Машината на работниот простор сѐ уште не може да одговара патем. Се ажурира автоматски, обиди се подоцна.",
+            "budget": "Твоите кредити на {brand} се потрошени, па {name} не можеше да одговори.",
+            "planLimit": "Планот на овој модел го достигна лимитот на употреба. Избери друг модел и прашај повторно.",
+            "sessionNotFound": "Овој разговор повеќе го нема. Отвори го повторно за да прашаш патем.",
+            "failed": "{name} не одговори. Обиди се повторно.",
+            "noAi": "Во моментов нема AI на располагање, па {name} не можеше да одговори."
+        }
+    },
+    "quote": {
+        "reply": "Одговори",
+        "replyToBubble": "Одговори на оваа порака",
+        "placeholder": "Одговори на овој дел…",
+        "remove": "Отстрани го цитатот",
+        "you": "Ти",
+        "showSource": "Оди до цитираната порака"
+    },
+    "context": {
+        "usedLabel": "Искористен контекст: {percent}%",
+        "title": "Контекст",
+        "input": "Влез",
+        "cached": "Од кеш",
+        "reasoning": "Размислување",
+        "output": "Излез",
+        "total": "Вкупно",
+        "conversation": "Овој разговор"
+    },
+    "feedback": {
+        "negativeTitle": "Дај негативно мислење",
+        "positiveTitle": "Дај позитивно мислење",
+        "categoryLabel": "Каков проблем сакаш да пријавиш?",
+        "categoryPlaceholder": "Избери…",
+        "detailsLabel": "Наведи детали",
+        "negativePlaceholder": "Што не беше добро во овој одговор?",
+        "positivePlaceholder": "Што беше добро во овој одговор?",
+        "disclaimer": "Со испраќањето, овој разговор се споделува со тимот на {brand} за да ги подобриме твоите колеги.",
+        "cancel": "Откажи",
+        "submit": "Испрати",
+        "categories": {
+            "ui_bug": "Грешка на екранот",
+            "did_not_follow": "Не го следеше моето барање",
+            "not_factual": "Неточни факти",
+            "incomplete": "Нецелосен одговор",
+            "wrong_tool": "Погрешна алатка или апликација",
+            "tool_error": "Грешка во алатка или врска",
+            "too_slow": "Премногу бавно",
+            "memory": "Проблем со меморијата",
+            "other": "Друго"
+        },
+        "removeFailed": "Не успеа отстранувањето на мислењето",
+        "saveFailed": "Не успеа зачувувањето на мислењето",
+        "thanks": "Ти благодариме за мислењето"
+    },
+    "providerError": {
+        "fallbackTitle": "Нешто тргна наопаку",
+        "runInFlight": "Претходно започнато извршување сѐ уште го зафаќа овој разговор. Запри го за да ја испратиш пораката.",
+        "stop": {
+            "title": "Запри го ова извршување",
+            "cta": "Запри извршување",
+            "description": "Го ослободува разговорот за твојата порака."
+        },
+        "newConversation": {
+            "title": "Започни нов разговор",
+            "cta": "Нов разговор",
+            "description": "Отвора нов разговор со овој колега."
+        },
+        "restore": {
+            "title": "Врати го овој разговор",
+            "cta": "Врати",
+            "description": "Го враќа во списокот и повторно ја испраќа твојата порака."
+        },
+        "continue": {
+            "title": "Продолжи го извршувањето",
+            "cta": "Продолжи",
+            "description": "Продолжува од местото каде што прекина."
+        },
+        "retry": {
+            "title": "Обиди се повторно",
+            "cta": "Обиди се повторно",
+            "description": "Повторно ја испраќа последната порака."
+        },
+        "switch": {
+            "title": "Премини на друг модел",
+            "cta": "Смени",
+            "descriptionModel": "Избери друг модел за овој колега.",
+            "descriptionConnection": "Избери друга врска во овој работен простор."
+        },
+        "reconnect": {
+            "title": "Поврзи повторно",
+            "cta": "Поврзи повторно",
+            "description": "Најави се повторно на врската што ја користи овој колега.",
+            "descriptionReplaceKey": "Залепи го новиот клуч во врската што ја користи овој колега."
+        }
+    },
+    "budget": {
+        "title": "Кредити на {brand}",
+        "paused": {
+            "title": "Кредитите на {brand} се паузирани",
+            "body": "Твоите колеги не можат да користат модели на {brand} ниту платени податоци додека некој не ги продолжи.",
+            "actionTitle": "Продолжи со кредитите на {brand}",
+            "actionDescription": "Трошењето веднаш започнува повторно.",
+            "cta": "Продолжи"
+        },
+        "preTrial": {
+            "body": "Ги потроши сите {credits, plural, one {# кредит} other {# кредити}} што доаѓаат со нова сметка. Остатокот се отклучува со претплата.",
+            "actionDescription": "Твоите колеги продолжуваат да работат, откажи кога сакаш."
+        },
+        "subscribe": {
+            "title": "Претплати се сега",
+            "cta": "Претплати се",
+            "descriptionTrial": "Пробниот период завршува денес. Секој месец добиваш {credits, plural, one {# кредит} other {# кредити}}.",
+            "description": "Секој месец добиваш {credits, plural, one {# кредит} other {# кредити}}."
+        },
+        "topUp": {
+            "title": "Дополни ги кредитите на {brand}",
+            "cta": "Дополни",
+            "description": "Или почекај, се обновуваат следниот месец."
+        },
+        "usedUp": {
+            "noCredit": "Овој работен простор сѐ уште нема кредити на {brand}.",
+            "trial": "Ги потроши сите {credits, plural, one {# кредит} other {# кредити}} од бесплатниот пробен период.",
+            "period": "Ги потроши кредитите на {brand} за овој период."
+        },
+        "ownConnection": {
+            "body": "Овој разговор работеше на {brand}, а твојот план {plan} е поврзан."
+        },
+        "runOn": "Користи {plan}",
+        "or": "Или",
+        "connectProvider": {
+            "body": "Веќе плаќаш за Claude или ChatGPT? Нека твоите колеги работат на тој план, без дополнителен трошок овде.",
+            "claude": "Поврзи Claude",
+            "chatgpt": "Поврзи ChatGPT"
+        },
+        "subscribeToKeepWorking": "Претплати се за твоите колеги да продолжат да работат.",
+        "resetsNextMonth": "Се обновуваат следниот месец.",
+        "lifetime": {
+            "ownConnection": "Твојот доживотен план работи на твојот сопствен AI, а твојот план {plan} е поврзан.",
+            "connectProvider": "Твојот доживотен план работи на твојот сопствен AI. Додај API-клуч или поврзи ChatGPT за твоите колеги да продолжат да работат.",
+            "connectProviderWithClaude": "Твојот доживотен план работи на твојот сопствен AI. Додај API-клуч или поврзи Claude или ChatGPT за твоите колеги да продолжат да работат.",
+            "apiKeyTitle": "Користи API-клуч",
+            "apiKeyDescription": "Anthropic, OpenAI, Google, OpenRouter или сопствена крајна точка.",
+            "apiKeyCta": "Додај клуч",
+            "body": "Твојот доживотен план работи на твојот сопствен AI.",
+            "connectTitle": "Поврзи го својот AI",
+            "connectDescription": "API-клуч или ChatGPT.",
+            "connectDescriptionWithClaude": "API-клуч, Claude или ChatGPT.",
+            "connectCta": "Поврзи"
+        },
+        "trial": {
+            "onPro": "Сега си на Pro.",
+            "resuming": "Колегата ја продолжува задачата.",
+            "resumingNamed": "{name} ја продолжува задачата.",
+            "title": "Пробните кредити се потрошени",
+            "stopped": "{name} запре.",
+            "continueWithPro": "Продолжи со Pro · {price}/мес.",
+            "useMyPlan": "Или користи го мојот план:"
+        }
+    },
+    "receipt": {
+        "status": {
+            "connected": "Поврзано",
+            "skipped": "Прескокнато",
+            "notReconnected": "Не е повторно поврзано",
+            "notFound": "Не е пронајдено",
+            "stored": "Зачувано",
+            "approved": "Одобрено",
+            "notNow": "Не сега"
+        },
+        "apps": {
+            "title": "Апликации",
+            "meta": "Поврзани {connected} од {total}",
+            "insteadOf": "Наместо {name}"
+        },
+        "answers": {
+            "title": {
+                "one": "Одговор",
+                "other": "Одговори"
+            },
+            "meta": "Одговорени {answered} од {total}"
+        },
+        "keys": {
+            "title": "Клучеви",
+            "meta": "Зачувани {stored} од {total}",
+            "note": "Зачувано во Box. Колегата ги гледа само имињата.",
+            "vaultNote": "Зачувано во Vault. Chief of Staff ги гледа само имињата."
+        },
+        "approvals": {
+            "title": {
+                "one": "Одобрување",
+                "other": "Одобрувања"
+            },
+            "metaBoth": "{approved} одобрени, {declined} не сега",
+            "metaApproved": "{approved} одобрени",
+            "metaDeclined": "{declined} не сега"
+        },
+        "mcp": {
+            "title": "MCP сервер"
+        },
+        "takeover": {
+            "handedBackOn": "Ти го врати прелистувачот, на {url}",
+            "handedBack": "Ти го врати прелистувачот"
+        },
+        "dismissed": {
+            "service": "Ти го затвори поставувањето",
+            "question": "Ти ги прескокна прашањата",
+            "secret": "Ти одби да ги споделиш клучевите",
+            "mcp": "Ти ја прескокна најавата",
+            "takeover": "Ти му го остави прелистувачот на колегата",
+            "feature": "Барањето не е испратено",
+            "health": "Здравствени податоци не се дадени"
+        },
+        "computer": {
+            "status": {
+                "allowed": "Дозволено",
+                "always": "Секогаш дозволено",
+                "denied": "Одбиено"
+            },
+            "screen": "Екран, глувче и тастатура"
+        },
+        "screen": {
+            "using": "{coworker} користи {window}",
+            "used": "{end, select, taken_back {{coworker} користеше {window}, ти го врати назад} stopped {{coworker} користеше {window}, запрено од разговорот} done {{coworker} користеше {window}, па го врати} other {{coworker} користеше {window}}}",
+            "stop": "Запри",
+            "denied": "Одбиен пристап до екранот на <computer></computer>"
+        }
+    },
+    "agentChat": {
+        "stopFailed": "Не успеа запирањето на тековното извршување. Пораката ќе се испрати кога ќе заврши.",
+        "stopRunFailed": "Извршувањето не можеше да запре",
+        "selectModel": "Избери модел за почеток: отвори го менито со модели подолу.",
+        "emptyTitle": "Започни разговор",
+        "emptyDescription": "Испрати порака до овој колега",
+        "runStoppedResponding": "Извршувањето престана да одговара. Запри го за да испратиш друга порака.",
+        "continueWhereLeftOff": "Продолжи од каде што застана.",
+        "alwaysAllowFailed": "Не успеа вклучувањето на „Троши без прашување“. Ова одобрување сепак важи, до проценетиот износ."
+    },
+    "promptInput": {
+        "tooLarge": "{count, plural, =1 {{names} е преголема за прилог.} =2 {{names} се преголеми за прилог.} one {{names} и уште {more} се преголеми за прилог.} other {{names} и уште {more} се преголеми за прилог.}}",
+        "noMatchingFiles": "Ниедна датотека не е од прифатените типови.",
+        "tooManyFiles": "Можеш да приложиш најмногу {max} датотеки. Недодадени: {rejected}.",
+        "uploadFiles": "Прикачи датотеки",
+        "dropFiles": "Пушти датотеки за прилог",
+        "placeholder": "Што сакаш да дознаеш?",
+        "stop": "Запри",
+        "submit": "Испрати"
+    },
+    "spend": {
+        "estimatedTotal": "Проценет вкупен износ",
+        "creditsUnit": "{count, plural, one {кредит} other {кредити}}",
+        "creditsLeft": "Уште {amount} {count, plural, one {кредит} other {кредити}}",
+        "creditsMissing": "Недостасуваат {amount}",
+        "notNow": "Не сега",
+        "alwaysAllow": "Секогаш дозволувај",
+        "approveOnce": "Одобри еднаш",
+        "addCredits": "Додај кредити",
+        "receipt": {
+            "approvedOnce": "Одобрено еднаш",
+            "alwaysAllowed": "Секогаш дозволено",
+            "notNow": "Не сега",
+            "ofTotal": "/ {amount} {count, plural, one {кредит} other {кредити}}"
+        }
+    },
+    "computerAccess": {
+        "titleCommand": "Извршување команда на <computer></computer>",
+        "titleCommands": "Извршување {count} команди на <computer></computer>",
+        "titleScreen": "Користење на екранот на <computer></computer>",
+        "deny": "Одбиј",
+        "allow": "Дозволи",
+        "alwaysAllow": "Секогаш дозволувај {program}",
+        "interpreterWarning": "Трајна дозвола за {program} важи и за секој код што го извршува",
+        "alwaysFailed": "Правилото не можеше да се зачува на компјутерот: дозволено само овојпат.",
+        "titleFiles": "{count, plural, =1 {Користење датотека на <computer></computer>} one {Користење # датотека на <computer></computer>} other {Користење # датотеки на <computer></computer>}}",
+        "alwaysAllowFolder": "Секогаш дозволувај ја оваа папка",
+        "folderNote": "„Секогаш“ ги дозволува сите датотеки во {folder}",
+        "inFolder": "Во {folder}",
+        "titleWindow": "{coworker, select, none {Користење на {app} на <computer></computer>} other {{coworker} сака да користи {app} на <computer></computer>}}",
+        "onlyThisWindow": "Само овој прозорец",
+        "screenNote": "Ги користи твоето глувче и тастатура додека не заврши. Помести го глувчето за да си ги вратиш.",
+        "screenGrant": {
+            "allowOnce": "Дозволи еднаш",
+            "moreDurations": "Дозволи подолго",
+            "allWindows": "Сите прозорци на {app}",
+            "routinesOff": "Рутините сепак нема да го користат: овој компјутер работи само додека некој е во разговор",
+            "menu": {
+                "hour": "За 1 час",
+                "tonight": "До вечерва",
+                "always": "Секогаш"
+            }
+        }
+    },
+    "computerLink": {
+        "title": "Поврзи го својот компјутер",
+        "askedBy": "На {coworker} му треба твојот компјутер",
+        "name": "Име",
+        "handle": "Во разговорот: <handle></handle>",
+        "guarded": "За секоја нова програма прво се бара твое одобрување. Паузирај или прекини ја врската кога сакаш.",
+        "webHint": "Инсталирај ја десктоп-апликацијата {brand} и отвори го овој разговор таму: се поврзува со еден клик.",
+        "link": "Поврзи го овој компјутер",
+        "linking": "Се поврзува…",
+        "getApp": "Преземи ја десктоп-апликацијата",
+        "notNow": "Не сега",
+        "linked": "{coworker, select, none {Поврзан како <handle></handle>} other {Поврзан како <handle></handle>, {coworker} продолжува}}",
+        "skipped": "Засега не е поврзан"
+    },
+    "health": {
+        "title": "Потребни се здравствени податоци",
+        "askedBy": "{coworker} ги бара твоите здравствени податоци",
+        "onPhone": "Одговори од апликацијата {brand} на телефонот.",
+        "notNow": "Не сега",
+        "shared": "{coworker, select, none {Споделено} other {Споделено со {coworker}}}",
+        "kinds": {
+            "steps": "Чекори",
+            "sleep": "Сон",
+            "heart": "Пулс",
+            "workouts": "Тренинзи"
+        }
+    },
+    "computerJob": {
+        "state": {
+            "running": "Се извршува",
+            "succeeded": "Готово",
+            "failed": "Неуспешно",
+            "stopped": "Запрено",
+            "lost": "Изгубено",
+            "offline": "Компјутерот е офлајн",
+            "gone": "Недостапно"
+        },
+        "stop": "Запри",
+        "offlineNote": "Таму продолжува да се извршува. Колегата ќе добие одговор кога компјутерот ќе се врати.",
+        "lostNote": "{brand} беше затворен на компјутерот додека се извршуваше.",
+        "goneNote": "Оваа задача повеќе не може да се прочита: компјутерот е отстранет или повеќе не ја препознава."
+    },
+    "jobEnd": {
+        "label": "Задачата заврши на <computer>#{handle}</computer>",
+        "viewReport": "Прикажи извештај",
+        "reportTitle": "Што пријави #{computer}"
+    },
+    "callEnd": {
+        "failed": "Неуспешно",
+        "answered": "Одговорено",
+        "viewReport": "Прикажи извештај"
+    },
+    "meeting": {
+        "event": {
+            "joined": "Се приклучи",
+            "waiting": "Чека дозвола за влез",
+            "admitted": "Влезот е дозволен",
+            "posted": "Напиша во разговорот на повикот",
+            "left": "Излезе",
+            "recapSent": "Резимето е испратено",
+            "failed": "Не успеа да се приклучи"
+        },
+        "failure": {
+            "invalidLink": "Овој линк не отвора повик",
+            "denied": "Домаќинот не дозволи влез",
+            "removed": "Отстрането од повикот",
+            "unavailable": "Повикот не беше достапен",
+            "cancelled": "За повици треба поголема машина",
+            "busy": "Веќе е во друг повик"
+        },
+        "open": "Отвори го повикот",
+        "leave": "Напушти",
+        "retry": "Обиди се повторно",
+        "actions": "{count, plural, =0 {Нема дејства} one {# дејство} other {# дејства}}",
+        "needsMachine": {
+            "title": "Достапно од {size}",
+            "description": "За повици треба поголема машина",
+            "upgrade": "Префрли се на {size}"
+        }
+    },
+    "featureRequest": {
+        "kinds": {
+            "feature": "Функција",
+            "bug": "Грешка",
+            "improvement": "Подобрување"
+        },
+        "today": "<strong>Денес:</strong> {workaround}",
+        "notNow": "Не сега",
+        "edit": "Уреди",
+        "done": "Готово",
+        "send": "Испрати до тимот",
+        "titleLabel": "Наслов",
+        "descriptionLabel": "Опис",
+        "sent": "Испратено до тимот на {brand}: <muted>{title}</muted>",
+        "reviewIt": "Прегледај",
+        "sendFailed": "Барањето не можеше да се испрати. Обиди се повторно."
+    },
+    "screenStep": {
+        "label": {
+            "look": "Погледна во {app} на #{computer}",
+            "click": "Кликна во {app}",
+            "clickOn": "Кликна на „{target}“ во {app}",
+            "doubleClick": "Кликна двапати во {app}",
+            "rightClick": "Кликна со десното копче во {app}",
+            "move": "Покажа во {app}",
+            "drag": "Повлече во {app}",
+            "type": "Внесе текст во {app}",
+            "typing": "Внесува текст во {app}",
+            "key": "Притисна {keys} во {app}",
+            "scroll": "Лизна {direction, select, up {нагоре} left {налево} right {надесно} other {надолу}} во {app}",
+            "gaveBack": "Го врати екранот",
+            "takenBack": "Екранот е преземен назад",
+            "stopped": "Контролата на екранот е запрена",
+            "ended": "Контролата на екранот заврши",
+            "needsYes": "Побара пристап до екранот на #{computer}",
+            "outsideWindow": "Одбиен клик надвор од {app}",
+            "locked": "#{computer} е заклучен",
+            "asleep": "Екранот на #{computer} е исклучен",
+            "paused": "#{computer} е паузиран",
+            "offline": "#{computer} е офлајн",
+            "screenRecordingOff": "Снимањето на екранот е исклучено на #{computer}",
+            "accessibilityOff": "Пристапноста е исклучена на #{computer}",
+            "notShared": "#{computer} не го споделува својот екран",
+            "refused": "Одбиено на #{computer}",
+            "notDone": "Чекорот не е завршен во {app}"
+        },
+        "why": {
+            "outsideWindow": "Само избраниот прозорец: {title}",
+            "locked": "Отклучи го, па побарај повторно",
+            "asleep": "Некој нека го помести глувчето, па побарај повторно",
+            "paused": "Некој го паузирал од компјутерот",
+            "offline": "Апликацијата {brand} не е вклучена на него",
+            "screenRecordingOff": "Вклучи го во Мојата сметка, Овој компјутер",
+            "notShared": "Вклучи ја контролата на екранот во десктоп-апликацијата {brand}",
+            "refused": "Колегата застана тука"
+        },
+        "captureGone": "Снимката повеќе не се чува",
+        "captureAlt": "Прозорецот што го виде колегата"
+    },
+    "audio": {
+        "play": "Пушти {name}",
+        "pause": "Паузирај {name}",
+        "seek": "Премотај во {name}",
+        "download": "Преземи {name}"
+    },
+    "fork": {
+        "forkedNew": "Разгрането во нов разговор",
+        "open": "Отвори",
+        "forkedFrom": "Разгрането од"
+    },
+    "conversationLink": {
+        "open": "Отвори",
+        "openTitle": "Отвори {title}",
+        "archived": "Архивирано",
+        "withCoworker": "Со {name} · {when}",
+        "found": "Пронајдени разговори"
+    },
+    "reactions": {
+        "chip": "{emoji}, {count, plural, one {# лице} other {# лица}}{mine, select, true {, меѓу нив и ти} other {}}",
+        "names": {
+            "thumbsUp": "Палец горе",
+            "heart": "Срце",
+            "laugh": "Смеа",
+            "surprise": "Изненадување",
+            "sad": "Тага",
+            "thanks": "Благодарам",
+            "fire": "Оган",
+            "party": "Забава"
+        }
+    },
+    "call": {
+        "callName": "Повикај {name}",
+        "calling": "Се повикува…",
+        "listening": "Слуша",
+        "thinking": "Размислува…",
+        "speaking": "Зборува",
+        "muted": "Исклучен микрофон",
+        "mute": "Исклучи микрофон",
+        "unmute": "Вклучи микрофон",
+        "end": "Заврши повик",
+        "showCaptions": "Прикажи титлови",
+        "hideCaptions": "Сокриј титлови",
+        "interrupt": "Прекини",
+        "microphoneBlocked": "Дозволи го микрофонот во прелистувачот за да зборуваш со {name}.",
+        "transcriptionFailed": "Не се слушна добро. Кажи го повторно.",
+        "sendFailed": "Одговорот запре. Кажи го повторно.",
+        "pill": {
+            "back": "Назад кон повикот со {name}"
+        }
+    },
+    "readAloud": {
+        "reading": "Се чита на глас",
+        "stop": "Запри"
+    }
+}

@@ -1,0 +1,30 @@
+{
+    "untitledTask": "Потколега {index}",
+    "untitledAgent": "Колега",
+    "trouble": {
+        "stalled": "{count} во застој",
+        "failing": "{count} со грешки"
+    },
+    "progress": {
+        "step": "Чекор {steps}",
+        "calls": "{count, plural, =0 {# повици} one {# повик} other {# повици}}"
+    },
+    "headline": {
+        "messageSent": "Испратена е порака до {name}",
+        "calling": "Се повикува {name}",
+        "callFailed": "{name} не успеа",
+        "callStopped": "{name} запре",
+        "callAnswered": "{name} одговори",
+        "building": "Се создава {name}",
+        "buildFailed": "Не успеа создавањето на {name}",
+        "built": "Создаден колега: {name}",
+        "buildingTeam": "Се создава твојот тим · {count, plural, =0 {# колеги} one {# колега} other {# колеги}}",
+        "delegating": "Се доделуваат задачи · {count, plural, =0 {# задачи} one {# задача} other {# задачи}}",
+        "doneOfTotal": "{done}/{total} готови",
+        "coworkersBuilt": "{count, plural, =0 {Создадени се # колеги} one {Создаден е # колега} other {Создадени се # колеги}}",
+        "openFromBoard": "Отвори некој од таблата",
+        "tasksDone": "{count, plural, =0 {# завршени задачи} one {# завршена задача} other {# завршени задачи}}",
+        "doneAndFailed": "{done} завршени · {failed} неуспешни",
+        "doneAndStopped": "{done} завршени · {stopped} запрени"
+    }
+}

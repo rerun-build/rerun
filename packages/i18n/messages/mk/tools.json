@@ -1,0 +1,467 @@
+{
+    "labels": {
+        "shell_exec": "Терминал",
+        "fs_read": "Читање датотека",
+        "fs_write": "Пишување датотека",
+        "fs_edit": "Уредување датотека",
+        "fs_list": "Список на датотеки",
+        "fs_search": "Пребарување датотеки",
+        "shared_read": "Читање споделена датотека",
+        "shared_write": "Пишување споделена датотека",
+        "shared_edit": "Уредување споделена датотека",
+        "shared_list": "Список на споделени датотеки",
+        "shared_search": "Пребарување споделени датотеки",
+        "browser_navigate": "Прелистување веб",
+        "computer": "Користење на компјутерот",
+        "computer_open_app": "Отворање апликација",
+        "web_fetch": "Вчитување страница",
+        "api_request": "API-барање",
+        "read_health": "Здравствени податоци",
+        "web_search": "Веб-пребарување",
+        "WebSearch": "Веб-пребарување",
+        "x_search": "Пребарување на X",
+        "leads_people_search": "Наоѓање луѓе",
+        "leads_email_find": "Наоѓање имејл",
+        "leads_email_verify": "Проверка на имејл",
+        "leads_phone_find": "Наоѓање телефон",
+        "google_serp": "Резултати од Google",
+        "google_maps_search": "Google Maps",
+        "paid_data": "Платени податоци",
+        "paid_data_catalog": "Каталог на платени податоци",
+        "paid_data_read": "Читање платени податоци",
+        "tool_result_read": "Читање на целиот резултат",
+        "download": "Преземање",
+        "memory_write": "Зачувување во меморија",
+        "memory_recall": "Присетување од меморија",
+        "conversation_search": "Пребарување на разговорот",
+        "conversation_read": "Читање на разговорот",
+        "brain_search": "Пребарување во Brain",
+        "brain_read": "Читање од Brain",
+        "brain_propose": "Предлог за Brain",
+        "brain_write": "Запишување во Brain",
+        "brain_delete": "Отстранување од Brain",
+        "brain_proposals": "Преглед на промени во Brain",
+        "brain_decide": "Одлука за промена во Brain",
+        "vision_analyze": "Анализа на слика",
+        "delegate_tasks": "Доделување задачи",
+        "call_agent": "Повикување колега",
+        "team_status": "Статус на тимот",
+        "team_list_schedules": "Распореди на колега",
+        "team_list_triggers": "Активатори на колега",
+        "team_list_runs": "Извршувања на колега",
+        "team_get_run": "Читање извршување на колега",
+        "ai_status": "Проверка на AI провајдери",
+        "set_own_model": "Промена на модел",
+        "my_capabilities": "Проверка на способности",
+        "schedule_list": "Список на распореди",
+        "schedule_create": "Создавање распоред",
+        "schedule_update": "Ажурирање распоред",
+        "schedule_delete": "Бришење распоред",
+        "trigger_list": "Список на активатори",
+        "trigger_create": "Создавање активатор",
+        "trigger_get": "Читање активатор",
+        "trigger_update": "Ажурирање активатор",
+        "trigger_rotate_token": "Нова тајна за активатор",
+        "trigger_delete": "Бришење активатор",
+        "skill_list": "Список на вештини",
+        "skill_read": "Читање вештина",
+        "skill_read_file": "Читање датотека на вештина",
+        "skill_write_file": "Пишување датотека на вештина",
+        "skill_delete_file": "Бришење датотека на вештина",
+        "skill_create": "Создавање вештина",
+        "skill_import": "Увоз на вештина",
+        "skill_edit": "Уредување вештина",
+        "skill_update": "Ажурирање вештина",
+        "skill_delete": "Бришење вештина",
+        "skill_propose": "Предлог за вештина",
+        "skill_brain_list": "Список на вештини во Brain",
+        "skill_brain_join": "Користење вештина од Brain",
+        "skill_share": "Споделување вештина во Brain",
+        "soul_update": "Ажурирање на личноста",
+        "verbosity_set": "Должина на одговорите",
+        "tool_install": "Инсталирање алатка",
+        "mcp_register": "Поврзување интеграција",
+        "mcp_login": "Најава во интеграција",
+        "mcp_login_complete": "Завршување на најавата",
+        "mcp_status": "Статус на интеграција",
+        "mcp_search": "Наоѓање алатки",
+        "tool_search": "Наоѓање алатки",
+        "ToolSearch": "Наоѓање алатки",
+        "card_table": "Прикажување табела",
+        "card_file": "Прикажување датотека",
+        "image_generation": "Создавање слика",
+        "sound_generation": "Создавање звук",
+        "table_view_save": "Зачувување приказ на табела",
+        "table_view_delete": "Бришење приказ на табела",
+        "rerun_hub_service_search": "Пребарување апликации",
+        "rerun_hub_service_details": "Детали за апликација",
+        "rerun_hub_service_install": "Инсталирање апликација",
+        "rerun_hub_service_list_installed": "Список апликации",
+        "rerun_hub_service_uninstall": "Бришење апликација",
+        "rerun_hub_board_look": "Преглед на таблата",
+        "rerun_hub_board_move": "Движење по таблата",
+        "rerun_hub_publish_file": "Објавување датотека",
+        "rerun_hub_unpublish_file": "Повлекување објава",
+        "rerun_hub_list_published": "Список на објавени датотеки",
+        "rerun_hub_show_published": "Приказ на објавена страница",
+        "rerun_hub_list_threads": "Пребарување разговори",
+        "rerun_hub_show_conversations": "Прикажување разговори",
+        "task_complete": "Задачата е завршена",
+        "list_spaces": "Список на Boxes",
+        "list_agents": "Список на колеги",
+        "get_agent": "Преглед на колега",
+        "create_agent": "Создавање колега",
+        "update_agent": "Ажурирање колега",
+        "update_agent_look": "Промена на изглед на колега",
+        "update_agent_capabilities": "Промена на способности на колега",
+        "delete_agent": "Бришење колега",
+        "list_ai_connections": "Список на AI провајдери",
+        "set_default_model": "Избор на стандарден модел",
+        "set_backup_models": "Избор на резервни модели",
+        "set_model_routes": "Поставување рути",
+        "list_conversations": "Список на разговори",
+        "show_conversations": "Прикажување разговори",
+        "archive_conversations": "Архивирање разговори",
+        "restore_conversations": "Враќање разговори",
+        "delete_conversations": "Бришење разговори",
+        "enable_smart_routing_for_all": "Паметно насочување за сите",
+        "list_skills": "Список на вештини",
+        "get_skill": "Читање вештина",
+        "upsert_skill": "Пишување вештина",
+        "delete_skill": "Бришење вештина",
+        "list_brain_skills": "Список на вештини во Brain",
+        "get_brain_skill": "Читање вештина од Brain",
+        "update_brain_skill": "Уредување вештина во Brain",
+        "share_skill_to_brain": "Споделување вештина во Brain",
+        "set_brain_skill_audience": "Избор кој користи вештина",
+        "delete_brain_skill": "Бришење вештина од Brain",
+        "list_schedules": "Список на закажани задачи",
+        "upsert_schedule": "Закажување задача",
+        "run_schedule_now": "Извршување задача сега",
+        "delete_schedule": "Бришење закажана задача",
+        "list_runs": "Список на извршувања",
+        "get_run": "Читање извршување",
+        "cancel_run": "Запирање извршување",
+        "search_connectors": "Пребарување апликации",
+        "list_agent_connectors": "Список апликации",
+        "attach_connector": "Нова апликација",
+        "detach_connector": "Бришење апликација",
+        "list_vault": "Читање на Vault",
+        "attach_vault_entry": "Доделување од Vault",
+        "detach_vault_entry": "Одземање пристап од Vault",
+        "share_vault_entry": "Споделување ставка од Vault",
+        "rename_vault_entry": "Преименување ставка во Vault",
+        "delete_vault_entry": "Бришење ставка од Vault",
+        "add_vault_entry": "Додавање во Vault",
+        "move_variable_to_vault": "Преместување во Vault",
+        "open_vault": "Отворање на Vault",
+        "send_message": "Порака до колега",
+        "list_pending_cards": "Преглед на сандачето",
+        "answer_card": "Одговор на картичка",
+        "create_boxes": "Создавање Boxes",
+        "build_team": "Создавање тим",
+        "write_agent": "Ги пишува SOUL и инсталацијата",
+        "rename_box": "Преименување Box",
+        "move_box": "Преместување Box",
+        "delete_box": "Бришење Box",
+        "file_in_box": "Сместување во Box",
+        "focus_agent": "Отворање колега",
+        "show_agents": "Прикажување колеги",
+        "open_connector_setup": "Поставување апликација",
+        "offer_subscription": "Понуда на твојот AI план",
+        "open_settings": "Отворање поставки",
+        "recenter_board": "Центрирање на таблата",
+        "open_brain_page": "Отворање на Brain",
+        "read_attachment": "Читање прилог",
+        "search_docs": "Пребарување упатства",
+        "rerun_hub_search_docs": "Пребарување упатства",
+        "rerun_hub_email_send": "Испраќање имејл",
+        "analyze_website": "Читање веб-страница",
+        "save_company_website": "Зачувување веб-страница",
+        "save_profile": "Зачувување профил",
+        "save_needs": "Зачувување потреби",
+        "list_templates": "Преглед на шаблони",
+        "propose_plan": "Пишување план",
+        "install_template": "Инсталирање шаблон",
+        "install_shared_agent": "Инсталирање споделен колега",
+        "open_template_card": "Отворање шаблон",
+        "start_agent_setup": "Предавање на поставувањето",
+        "open_checkout": "Почеток на проба",
+        "open_template_purchase": "Купување шаблон",
+        "ask_choice": "Го праша корисникот",
+        "ask_either": "Го праша корисникот",
+        "ask_input": "Го праша корисникот",
+        "show_templates": "Прикажа шаблони",
+        "show_plan": "Го прикажа планот",
+        "show_starter_pack": "Го прикажа почетниот пакет",
+        "contact_team": "Го понуди тимот",
+        "ask_user": "Го праша корисникот",
+        "request_approval": "Побара одобрување",
+        "suggest_service": "Предложи апликација",
+        "request_secret": "Побара податоци за пристап",
+        "request_mcp_sign_in": "Побара да се најавиш на MCP сервер",
+        "request_takeover": "Побара да го преземеш прелистувачот",
+        "request_spend": "Побара да троши кредити",
+        "notify_user": "Те извести",
+        "install_complete": "Го заврши поставувањето",
+        "remote_computers": "Ги прегледа поврзаните компјутери",
+        "remote_exec": "{program, select, none {Изврши команда} other {Изврши {program}}} на #{computer}",
+        "request_computer_access": "Побара пристап до #{computer}",
+        "request_computer_link": "Побара да го поврзеш компјутерот",
+        "request_health_data": "Побара твои здравствени податоци",
+        "remote_job": "Провери задача на #{computer}",
+        "join_meeting": "Се приклучи на повик",
+        "meeting_chat_send": "Напиша во разговорот на повикот",
+        "leave_meeting": "Го напушти повикот",
+        "meeting_recap": "Напиша резиме на повикот",
+        "remote_file_list": "Прегледа датотеки на #{computer}",
+        "remote_file_read": "Прочита датотека на #{computer}",
+        "remote_file_write": "Запиша датотека на #{computer}",
+        "remote_transfer": "Копира датотека со #{computer}",
+        "remote_screen": "{action, select, look {Погледна во #{computer}} click {Кликна на #{computer}} double_click {Кликна на #{computer}} right_click {Кликна на #{computer}} type {Пишуваше на #{computer}} key {Притисна копчиња на #{computer}} scroll {Лизгаше на #{computer}} done {Го врати екранот на #{computer}} other {Го користеше екранот на #{computer}}}",
+        "remote_mac_app": "Користеше {app, select, reminders {Потсетници} notes {Белешки} messages {Пораки} mail {Имејл} contacts {Контакти} calendar {Календар} other {апликација}} на #{computer}",
+        "request_feature": "Подготви барање за тимот на {brand}",
+        "routine_nothing_new": "Ништо ново"
+    },
+    "activities": {
+        "shell_exec": "Извршува команда",
+        "fs_read": "Чита датотека",
+        "fs_write": "Пишува датотека",
+        "fs_edit": "Уредува датотека",
+        "fs_list": "Прегледува датотеки",
+        "fs_search": "Пребарува датотеки",
+        "shared_read": "Чита споделена датотека",
+        "shared_write": "Пишува споделена датотека",
+        "shared_edit": "Уредува споделена датотека",
+        "shared_list": "Прегледува споделени датотеки",
+        "shared_search": "Пребарува споделени датотеки",
+        "browser_navigate": "Прелистува на веб",
+        "computer": "Го користи компјутерот",
+        "computer_open_app": "Отвора апликација",
+        "web_fetch": "Чита страница",
+        "api_request": "Повикува API",
+        "read_health": "Чита здравствени податоци",
+        "web_search": "Пребарува на веб",
+        "WebSearch": "Пребарува на веб",
+        "x_search": "Пребарува на X",
+        "leads_people_search": "Бара луѓе",
+        "leads_email_find": "Бара имејл",
+        "leads_email_verify": "Проверува имејл",
+        "leads_phone_find": "Бара телефонски број",
+        "google_serp": "Пребарува на Google",
+        "google_maps_search": "Пребарува на Google Maps",
+        "download": "Презема",
+        "memory_write": "Зачувува во меморијата",
+        "memory_recall": "Се присетува",
+        "conversation_search": "Го пребарува разговорот",
+        "conversation_read": "Го препрочитува разговорот",
+        "brain_search": "Пребарува во Brain",
+        "brain_read": "Чита од Brain",
+        "brain_propose": "Предлага промена во Brain",
+        "brain_write": "Запишува во Brain",
+        "vision_analyze": "Разгледува слика",
+        "image_generation": "Создава слика",
+        "sound_generation": "Создава звук",
+        "delegate_tasks": "Доделува задачи",
+        "call_agent": "Повикува колега",
+        "team_status": "Го проверува тимот",
+        "team_list_runs": "Чита извршувања на колега",
+        "team_get_run": "Чита извршување на колега",
+        "ai_status": "Проверува AI провајдери",
+        "set_own_model": "Го менува моделот",
+        "skill_read": "Чита вештина",
+        "skill_read_file": "Чита вештина",
+        "skill_create": "Создава вештина",
+        "skill_edit": "Уредува вештина",
+        "skill_update": "Ажурира вештина",
+        "skill_brain_join": "Зема вештина од Brain",
+        "skill_share": "Споделува вештина во Brain",
+        "mcp_search": "Бара алатки",
+        "tool_search": "Бара алатки",
+        "ToolSearch": "Бара алатки",
+        "rerun_hub_service_search": "Пребарува апликации",
+        "rerun_hub_service_install": "Инсталира апликација",
+        "rerun_hub_board_look": "Ја гледа таблата",
+        "rerun_hub_board_move": "Се движи по таблата",
+        "list_agents": "Го разгледува тимот",
+        "create_agent": "Создава колега",
+        "update_agent": "Ажурира колега",
+        "update_agent_look": "Менува изглед на колега",
+        "send_message": "Пишува порака до колега",
+        "list_pending_cards": "Го чита твоето сандаче",
+        "answer_card": "Одговара на картичка",
+        "build_team": "Го создава тимот",
+        "search_docs": "Ги пребарува упатствата",
+        "rerun_hub_search_docs": "Ги пребарува упатствата",
+        "rerun_hub_list_threads": "Прегледува разговори",
+        "rerun_hub_email_send": "Испраќа имејл",
+        "analyze_website": "Ја чита веб-страницата",
+        "save_company_website": "Ја чита страницата на компанијата",
+        "list_templates": "Прегледува шаблони",
+        "propose_plan": "Го пишува планот",
+        "install_template": "Инсталира шаблон",
+        "remote_computers": "Ги прегледува поврзаните компјутери",
+        "remote_exec": "{program, select, none {Извршува команда} other {Извршува {program}}} на #{computer}",
+        "remote_screen": "{action, select, look {Гледа во #{computer}} type {Пишува на #{computer}} done {Го враќа екранот на #{computer}} other {Го користи екранот на #{computer}}}",
+        "remote_mac_app": "Користи {app, select, reminders {Потсетници} notes {Белешки} messages {Пораки} mail {Имејл} contacts {Контакти} calendar {Календар} other {апликација}} на #{computer}"
+    },
+    "paidData": {
+        "people": {
+            "search": "Бара луѓе",
+            "email": {
+                "find": "Бара имејлови",
+                "verify": "Проверува имејлови"
+            },
+            "phone": {
+                "find": "Бара телефонски броеви"
+            },
+            "enrich": "Дополнува податоци за луѓе",
+            "identity": {
+                "resolve": "Бара профили на LinkedIn"
+            }
+        },
+        "companies": {
+            "search": "Бара компании",
+            "enrich": "Дополнува податоци за фирми",
+            "similar": "Бара слични компании",
+            "jobs": {
+                "search": "Чита огласи за работа"
+            },
+            "news": "Чита вести за компании"
+        },
+        "google": {
+            "serp": {
+                "organic": "Чита резултати од Google",
+                "maps": "Пребарува на Google Maps",
+                "local": "Чита локални рангирања",
+                "news": "Чита Google News"
+            },
+            "keywords": {
+                "volume": "Проверува обем на пребарување",
+                "ideas": "Бара идеи за клучни зборови",
+                "trends": "Чита Google Trends"
+            }
+        },
+        "web": {
+            "backlinks": {
+                "summary": "Чита повратни линкови",
+                "list": "Собира повратни линкови"
+            },
+            "anchors": {
+                "list": "Чита текстови на линкови"
+            },
+            "url": {
+                "metrics": "Проверува авторитет на домен"
+            }
+        },
+        "linkedin": {
+            "user": {
+                "profile": "Чита LinkedIn",
+                "posts": "Чита објави на LinkedIn"
+            },
+            "company": {
+                "profile": "Чита LinkedIn"
+            },
+            "post": {
+                "detail": "Чита објави на LinkedIn",
+                "comments": "Чита коментари на LinkedIn",
+                "reactions": "Чита реакции на LinkedIn"
+            }
+        },
+        "tiktok": {
+            "user": {
+                "profile": "Чита TikTok",
+                "videos": "Чита видеа на TikTok"
+            },
+            "search": {
+                "users": "Пребарува на TikTok",
+                "videos": "Пребарува на TikTok"
+            },
+            "video": {
+                "detail": "Чита видеа на TikTok",
+                "comments": "Чита коментари на TikTok"
+            },
+            "comment": {
+                "replies": "Чита коментари на TikTok"
+            }
+        },
+        "instagram": {
+            "user": {
+                "profile": "Чита Instagram",
+                "posts": "Чита објави на Instagram",
+                "reels": "Чита Reels на Instagram"
+            },
+            "search": {
+                "users": "Пребарува на Instagram",
+                "reels": "Пребарува на Instagram"
+            },
+            "hashtag": {
+                "posts": "Чита хаштагови на Instagram"
+            },
+            "post": {
+                "detail": "Чита објави на Instagram",
+                "comments": "Чита коментари на Instagram"
+            }
+        },
+        "x": {
+            "user": {
+                "profile": "Чита X",
+                "posts": "Чита објави на X"
+            },
+            "search": {
+                "posts": "Пребарува на X"
+            },
+            "post": {
+                "comments": "Чита одговори на X"
+            }
+        },
+        "youtube": {
+            "channel": {
+                "profile": "Чита YouTube",
+                "videos": "Чита видеа на YouTube"
+            },
+            "search": {
+                "videos": "Пребарува на YouTube"
+            },
+            "video": {
+                "detail": "Чита видеа на YouTube",
+                "comments": "Чита коментари на YouTube"
+            }
+        },
+        "facebook": {
+            "user": {
+                "profile": "Чита Facebook",
+                "posts": "Чита објави на Facebook"
+            },
+            "post": {
+                "comments": "Чита коментари на Facebook"
+            }
+        },
+        "reddit": {
+            "subreddit": {
+                "posts": "Чита Reddit"
+            },
+            "post": {
+                "detail": "Чита Reddit"
+            }
+        },
+        "video": {
+            "generate": "Создава видео",
+            "sound": {
+                "generate": "Создава видео со звук"
+            }
+        },
+        "music": {
+            "generate": "Создава музика"
+        },
+        "image": {
+            "generate": "Создава слика",
+            "gpt": {
+                "generate": "Создава слика со GPT"
+            }
+        }
+    },
+    "errors": {
+        "notFound": "Алатката не е најдена"
+    }
+}

@@ -10,6 +10,7 @@ import hebrew from 'i18n-iso-countries/langs/he.json'
 import italian from 'i18n-iso-countries/langs/it.json'
 import japanese from 'i18n-iso-countries/langs/ja.json'
 import korean from 'i18n-iso-countries/langs/ko.json'
+import macedonian from 'i18n-iso-countries/langs/mk.json'
 import dutch from 'i18n-iso-countries/langs/nl.json'
 import portuguese from 'i18n-iso-countries/langs/pt.json'
 import romanian from 'i18n-iso-countries/langs/ro.json'
@@ -41,6 +42,7 @@ countries.registerLocale(ukrainian)
 countries.registerLocale(russian)
 countries.registerLocale(bulgarian)
 countries.registerLocale(serbian)
+countries.registerLocale(macedonian)
 countries.registerLocale(japanese)
 // The Dutch, Vietnamese and Italian lists put the official name first ("Bondsrepubliek Duitsland", "Hợp chủng
 // quốc Hoa Kỳ", "Repubblica di Cina"): the picker shows the everyday one.
@@ -80,6 +82,7 @@ const MISSING_NAMES: Record<Locale, Partial<Record<CountryCode, string>>> = {
     ru: { AC: 'Остров Вознесения', TA: 'Тристан-да-Кунья' },
     bg: { AC: 'Остров Възнесение', TA: 'Тристан да Куня' },
     sr: { AC: 'Острво Асенсион', TA: 'Тристан да Куња' },
+    mk: { AC: 'Остров Асенсион', TA: 'Тристан да Куња' },
 }
 
 // Where the i18n-iso-countries name is not the one people type: it only has European Portuguese, so
@@ -87,8 +90,10 @@ const MISSING_NAMES: Record<Locale, Partial<Record<CountryCode, string>>> = {
 // its Italian one glues two names for Myanmar and keeps the official one for the United States, and
 // its Russian one keeps the official names of Russia, China and the two Koreas.
 // Its Serbian one has the former name of Eswatini and tells the two Congos apart by their capital.
+// Its Macedonian one does the same for the Congos, and has the former names of Eswatini and Cape Verde.
 const REGIONAL_NAMES: Partial<Record<Locale, Partial<Record<CountryCode, string>>>> = {
     it: { MM: 'Myanmar', US: 'Stati Uniti' },
+    mk: { CD: 'Демократска Република Конго', CG: 'Република Конго', CV: 'Кабо Верде', HK: 'Хонг Конг', SZ: 'Есватини', TL: 'Тимор Лесте' },
     ru: { CN: 'Китай', KP: 'Северная Корея', KR: 'Южная Корея', RU: 'Россия' },
     sr: { CD: 'Демократска Република Конго', CG: 'Република Конго', SZ: 'Есватини' },
     ja: {

@@ -1,0 +1,570 @@
+{
+    "close": "Затвори",
+    "chat": {
+        "actionApproval": {
+            "title": "Потребно е одобрување",
+            "decline": "Не сега",
+            "explain": "Објасни",
+            "approve": "Одобри",
+            "approved": "Одобрено",
+            "waitingFor": "Се чека {name}",
+            "onlyApprover": "Може да одговори само {name}"
+        },
+        "alert": {
+            "title": "Известување",
+            "markAsRead": "Означи како прочитано",
+            "heldTitle": "Задржана порака",
+            "heldMessage": "Оваа порака изгледа како подметнати команди за колегата, па не е извршена. Прочитај ја погоре и изврши ја само ако му веруваш на испраќачот.",
+            "runAnyway": "Сепак изврши"
+        },
+        "approval": {
+            "title": "Потребно е одобрување: {label}",
+            "responded": "Одговорено: <b>{choice}</b>",
+            "choices": {
+                "once": "Дозволи еднаш",
+                "session": "Во оваа сесија",
+                "always": "Секогаш",
+                "deny": "Одбиј"
+            }
+        },
+        "decline": {
+            "placeholder": "Зошто не? (изборно)",
+            "back": "Назад",
+            "confirm": "Потврди"
+        },
+        "question": {
+            "typeAnswer": "Напиши го одговорот…",
+            "somethingElse": "Нешто друго",
+            "attachFiles": "Прикачи датотеки",
+            "dropFiles": "Пушти датотеки за да ги прикачиш",
+            "record": "Одговори со глас",
+            "useRecording": "Користи ја снимката",
+            "discardRecording": "Отфрли ја снимката",
+            "selectAll": "Избери сѐ што важи",
+            "dismiss": "Отфрли ги прашањата",
+            "skip": "Прескокни",
+            "submit": "Испрати ги одговорите",
+            "next": "Следно прашање"
+        },
+        "reasoning": {
+            "thinking": "Размислува...",
+            "thoughtFor": "Размислуваше {duration}",
+            "thought": "Размислување"
+        },
+        "secret": {
+            "saveFailed": "Податоците за пристап не се зачувани",
+            "titleOne": "Потребен податок за пристап",
+            "titleMany": "Потребни податоци за пристап",
+            "dismiss": "Отфрли го барањето за пристап",
+            "storedAs": "Зачувано како {key}",
+            "replacePlaceholder": "Веќе зачувано. Внеси вредност за замена",
+            "placeholder": "Залепи ја вредноста",
+            "whereToFind": "Каде да го најдеш",
+            "storageNote": "Се чува на твојот мотор како променлива на колегата. Никогаш не се испраќа до моделот.",
+            "vaultNote": "Зачувано во Vault на твојот работен простор. Никогаш не се испраќа до моделот.",
+            "skip": "Прескокни",
+            "saving": "Се зачувува…",
+            "save": "Зачувај"
+        },
+        "skillProposal": {
+            "remembering": "Се запомнува",
+            "remembered": "Запомнето",
+            "failed": "Не успеа запомнувањето",
+            "retry": "Обиди се повторно",
+            "dismiss": "Отфрли",
+            "notRemembered": "Не е запомнето",
+            "remember": "Запомни",
+            "no": "Не",
+            "view": "Прикажи",
+            "hideDetails": "Сокриј детали",
+            "showDetails": "Прикажи детали"
+        },
+        "steps": {
+            "previous": "Претходен чекор",
+            "next": "Следен чекор",
+            "goTo": "Оди на чекор {step}"
+        },
+        "table": {
+            "boxDatabase": "База на Box",
+            "coworkerDatabase": "База на колегата",
+            "rows": "{count, plural, one {# ред} other {# редови}}",
+            "columnsHidden": "некои колони се сокриени",
+            "groupedBy": "групирано по {column}",
+            "open": "Отвори ја базата",
+            "empty": "Сѐ уште нема редови.",
+            "more": "+ уште {count}",
+            "rating": "{value} од 5"
+        },
+        "routineOffer": {
+            "title": "{name} ја заврши првата задача",
+            "text": "Сакаш да се повторува секое утро, без да бараш? Претвори ја во рутина со еден клик.",
+            "accept": "Да, секое утро",
+            "notNow": "Не сега",
+            "created": "Рутината е создадена: секое утро во 8",
+            "view": "Прикажи"
+        }
+    },
+    "canvas": {
+        "zoomIn": "Зголеми",
+        "zoomOut": "Намали",
+        "recenter": "Центрирај",
+        "recenterView": "Центрирај го приказот"
+    },
+    "consent": {
+        "rejectAll": "Одбиј ги сите",
+        "acceptAll": "Прифати ги сите",
+        "region": "Согласност за колачиња",
+        "title": "Колачиња",
+        "short": "Користиме {ads, select, true {аналитички и рекламни колачиња} other {аналитички колачиња}}. <policy>Политика за колачиња</policy>",
+        "long": "{ads, select, true {Користиме аналитички и рекламни колачиња за да разбереме како се користи {brand} и да ги мериме нашите реклами.} other {Користиме аналитички колачиња за да разбереме како се користи {brand}.}} Колачињата потребни за најава, за разговорот со поддршката и за твоите претпочитања се секогаш вклучени. <policy>Политика за колачиња</policy>"
+    },
+    "experts": {
+        "wizard": {
+            "steps": {
+                "identity": {
+                    "title": "Твојот идентитет",
+                    "description": "Твојата фотографија, банер, име и начин на работа."
+                },
+                "about": {
+                    "title": "За тебе",
+                    "description": "Каде се наоѓаш и што работиш."
+                },
+                "pricing": {
+                    "title": "Цени и достапност",
+                    "description": "Твојата достапност и приближни цени."
+                },
+                "expertise": {
+                    "title": "Твојата експертиза",
+                    "description": "Вештините и јазиците со кои работиш. Незадолжително."
+                },
+                "links": {
+                    "title": "Линкови и објавување",
+                    "description": "Додај ги линковите, па објави го профилот."
+                }
+            },
+            "name": "Име",
+            "namePlaceholder": "на пр. Mira Labs",
+            "email": "Имејл",
+            "emailHelper": "Приватно. Го гледа само тимот на Rerun.",
+            "type": "Тип",
+            "location": "Локација",
+            "locationPlaceholder": "на пр. Скопје",
+            "bio": "Биографија",
+            "bioPlaceholder": "Што создаваш и кому му помагаш.",
+            "availability": "Достапност",
+            "budget": "Буџет",
+            "budgetPlaceholder": "Избери опсег",
+            "skills": "Вештини",
+            "skillsPlaceholder": "Избери вештини",
+            "languages": "Јазици",
+            "languagesPlaceholder": "Избери јазици",
+            "website": "Веб-страница",
+            "back": "Назад",
+            "continue": "Продолжи"
+        },
+        "types": {
+            "studio": {
+                "title": "Студио",
+                "description": "Агенција или тим што работи за клиенти"
+            },
+            "freelancer": {
+                "title": "Фриленсер",
+                "description": "Независно лице што работи самостојно"
+            },
+            "expert": {
+                "title": "Експерт",
+                "description": "Специјалист што нуди совети и насоки"
+            }
+        },
+        "availability": {
+            "tooltip": "{label}: {hint}",
+            "available": {
+                "label": "На располагање",
+                "hint": "Сега прифаќа нова работа"
+            },
+            "soon": {
+                "label": "Наскоро на располагање",
+                "hint": "Наскоро ќе има место"
+            },
+            "unavailable": {
+                "label": "Не е на располагање",
+                "hint": "Засега нема слободни термини"
+            }
+        },
+        "validation": {
+            "nameRequired": "Името е задолжително",
+            "nameTooLong": "Името е предолго",
+            "nameInvalid": "Името не може да содржи < или >",
+            "emailRequired": "Имејлот е задолжителен",
+            "emailInvalid": "Неважечки имејл",
+            "bioTooLong": "Биографијата е предолга",
+            "budgetInvalid": "Неважечки буџет",
+            "skillInvalid": "Неважечка вештина",
+            "languageInvalid": "Неважечки јазик"
+        },
+        "images": {
+            "title": "Фотографија и банер",
+            "drop": "Пушти",
+            "dropBanner": "Пушти го банерот",
+            "dropPhoto": "Пушти ја фотографијата",
+            "upload": "Прикачи",
+            "uploading": "Се прикачува…",
+            "changeBanner": "Смени банер",
+            "uploadPhoto": "Прикачи фотографија",
+            "remove": "Отстрани",
+            "notAnImage": "Избери датотека со слика."
+        },
+        "card": {
+            "location": "Локација",
+            "status": "Статус",
+            "links": "Линкови",
+            "namePlaceholder": "Твоето име",
+            "rolePlaceholder": "Експерт за Rerun"
+        },
+        "preview": {
+            "hire": "Ангажирај"
+        },
+        "skills": {
+            "agentDesign": "Дизајн на агенти",
+            "workflowAutomation": "Автоматизација на работа",
+            "ragKnowledgeBases": "RAG и бази на знаење",
+            "integrationsApis": "Интеграции и API",
+            "mcpServers": "MCP сервери",
+            "promptEngineering": "Промпт-инженерство",
+            "dataPipelines": "Текови на податоци",
+            "chatbotsSupport": "Чатботови и поддршка",
+            "voiceAgents": "Гласовни агенти",
+            "leadGenOutreach": "Наоѓање и контактирање клиенти",
+            "crmAutomation": "Автоматизација на CRM",
+            "webScraping": "Собирање податоци од веб",
+            "ecommerceAutomation": "Автоматизација на е-трговија",
+            "analyticsReporting": "Аналитика и извештаи",
+            "fineTuning": "Дообучување модели",
+            "noCodeAutomation": "Автоматизација без код"
+        }
+    },
+    "foreman": {
+        "orbLabel": "Прашај го твојот Chief of Staff",
+        "tabsLabel": "Chief of Staff",
+        "empty": {
+            "title": "Прашај што било за твојот работен простор",
+            "description": "Твојот Chief of Staff ги создава и води колегите заедно со тебе"
+        },
+        "header": {
+            "closeChat": "Затвори го разговорот",
+            "resize": "Промени ја големината"
+        },
+        "tabs": {
+            "assistant": "Прашај",
+            "tasks": "Задачи",
+            "routines": "Рутини",
+            "card": "Картичка"
+        },
+        "periods": {
+            "running": "Во тек",
+            "morning": "Ова утро",
+            "afternoon": "Ова попладне",
+            "tonight": "Вечерва",
+            "tomorrow": "Утре",
+            "week": "Оваа недела",
+            "later": "Подоцна",
+            "paused": "Паузирано"
+        },
+        "routines": {
+            "setupFirst": "Прво доврши го поставувањето",
+            "pause": "Паузирај {name}",
+            "resume": "Продолжи {name}",
+            "nameLabel": "Име на рутината",
+            "runningJustNow": "Во тек · <1 мин",
+            "runningMinutes": "Во тек · {minutes} мин",
+            "runningHours": "Во тек · {hours} ч",
+            "startsNow": "Почнува сега",
+            "startsInMinutes": "Почнува за {minutes} мин",
+            "startsInHours": "Почнува за {hours} ч"
+        },
+        "agentPicker": {
+            "openTab": "Отвори {tab} за {name}"
+        }
+    },
+    "forms": {
+        "optional": "Незадолжително",
+        "hidePassword": "Сокриј ја лозинката",
+        "showPassword": "Прикажи ја лозинката",
+        "select": "Избери…",
+        "search": "Пишувај за пребарување…",
+        "noResults": "Нема резултати",
+        "dropFile": "Пушти ја датотеката тука",
+        "remove": "Отстрани {item}",
+        "colorPicker": {
+            "hex": "Hex-боја",
+            "wheel": "Нијанса и заситеност",
+            "wheelValue": "Нијанса {hue}°, заситеност {saturation}%",
+            "lightness": "Осветленост",
+            "open": "Избери боја"
+        },
+        "combobox": {
+            "placeholder": "Избери опција",
+            "placeholderMultiple": "Избери опции",
+            "search": "Пребарај…",
+            "empty": "Нема резултати",
+            "selected": "Избрано",
+            "remove": "Отстрани {option}",
+            "reorder": "Премести {option}"
+        },
+        "filter": {
+            "search": "Пребарај {label}…",
+            "empty": "Нема совпаѓања",
+            "clear": "Исчисти"
+        },
+        "createBar": {
+            "cancel": "Откажи",
+            "missing": "Уште недостига: {fields}",
+            "ready": "Може да се создаде"
+        },
+        "unsavedChanges": {
+            "unsaved": "Незачувани промени",
+            "discard": "Отфрли",
+            "save": "Зачувај",
+            "saved": "Зачувано"
+        }
+    },
+    "primitives": {
+        "loading": "Се вчитува",
+        "scrollLeft": "Помести налево",
+        "scrollRight": "Помести надесно",
+        "carousel": {
+            "previous": "Претходно: {label}",
+            "next": "Следно: {label}",
+            "goTo": "Оди на {label} {index}"
+        },
+        "intelligence": "Интелигенција: {tier, select, light {Основна} balanced {Балансирана} smart {Висока} other {Највисока}} ({power} од {max})",
+        "waveform": {
+            "live": "Аудиобран во живо",
+            "processing": "Се обработува звукот",
+            "idle": "Аудиобранот мирува"
+        },
+        "uploadProgress": "Напредок на прикачувањето"
+    },
+    "monitoring": {
+        "metrics": {
+            "count": "Број",
+            "totalTokens": "Вкупно токени",
+            "inputTokens": "Влезни токени",
+            "outputTokens": "Излезни токени",
+            "cachedInputTokens": "Кеширани токени",
+            "reasoningTokens": "Токени за размислување",
+            "cost": "Трошок",
+            "avgDurationMs": "Просечно траење",
+            "errorCount": "Грешки",
+            "errorRate": "Стапка на грешки"
+        },
+        "live": "Во живо",
+        "runStatus": {
+            "running": "Во тек",
+            "done": "Готово",
+            "error": "Грешка",
+            "cancelled": "Откажано"
+        },
+        "runs": {
+            "emptyTitle": "Сѐ уште нема извршувања",
+            "emptyDescription": "Тука се запишува секое извршување на колегата",
+            "steps": "{count, plural, one {# чекор} other {# чекори}}",
+            "tokens": "{tokens} токени"
+        },
+        "agentStatus": {
+            "idle": "Мирува",
+            "working": "Работи",
+            "error": "Грешка",
+            "waiting_human": "Чека човек",
+            "offline": "Офлајн",
+            "empty": "Нема колеги за прикажување."
+        },
+        "chart": {
+            "rowCount": {
+                "runs": "{count} извршувања",
+                "runSteps": "{count} чекори од извршувања",
+                "toolCalls": "{count} повици на алатки",
+                "sessions": "{count} сесии"
+            },
+            "other": "Друго",
+            "loading": "Се вчитува...",
+            "noData": "Нема податоци за овој период."
+        },
+        "usage": {
+            "input": "Влез",
+            "output": "Излез",
+            "cached": "Кеширано",
+            "cost": "Трошок",
+            "tokens": "Токени",
+            "totalCost": "Вкупен трошок",
+            "totalTokens": "Вкупно токени",
+            "runs": "{count, plural, one {# извршување} other {# извршувања}}",
+            "noUsage": "Нема употреба во овој период."
+        }
+    },
+    "inbox": {
+        "resize": "Големина на известувањата",
+        "close": "Затвори ги известувањата",
+        "preferences": "Претпочитања",
+        "preferencesUnavailable": "Претпочитањата не се достапни тука",
+        "markRead": "Означи како прочитано",
+        "noUpdates": "Нема новости",
+        "pillLabel": "Известувања: {summary}",
+        "pillLabelEmpty": "Известувања: нема новости",
+        "needsYouRow": "Те чека",
+        "settled": "Сѐ е средено",
+        "inPlace": "во {place}",
+        "recap": {
+            "open": "Прикажи детали"
+        },
+        "needsYouCount": "{count, plural, one {# те чека} other {# те чекаат}}",
+        "doneCount": "{count, plural, one {# готово} other {# готови}}",
+        "needsYouRich": "{count, plural, one {<b>#</b> те чека} other {<b>#</b> те чекаат}}",
+        "doneRich": "{count, plural, one {<b>#</b> готово} other {<b>#</b> готови}}",
+        "newUpdates": "{count, plural, one {<b>#</b> новост} other {<b>#</b> новости}}",
+        "sentences": {
+            "awaiting_question": "{agent} ти постави прашање",
+            "awaiting_approval": "{agent} го чека твоето одобрување",
+            "awaiting_connector": "{agent} бара да се поврзе апликација",
+            "waiting_human": "{agent} те чека",
+            "awaiting_ack": "{agent} ти посочи нешто",
+            "error": "{agent} наиде на грешка",
+            "done": "{agent} го заврши извршувањето"
+        }
+    },
+    "richText": {
+        "bold": "Задебелено",
+        "italic": "Курзив",
+        "heading": "Наслов",
+        "subheading": "Поднаслов",
+        "bulletList": "Список со точки",
+        "numberedList": "Нумериран список",
+        "quote": "Цитат",
+        "inlineCode": "Код во ред",
+        "codeBlock": "Блок со код",
+        "link": "Линк",
+        "linkPrompt": "URL на линкот"
+    },
+    "theme": {
+        "label": "Тема",
+        "options": {
+            "system": "Системска",
+            "light": "Светла",
+            "dark": "Темна"
+        }
+    },
+    "newAgent": {
+        "create": "Создај {name}",
+        "createCoworker": "Создај колега",
+        "createShort": "Создај",
+        "apps": "Апликации",
+        "pickedApps": "Апликации: {apps}",
+        "or": "Или",
+        "browseTemplates": "Разгледај шаблони",
+        "job": {
+            "placeholder": "Опиши ја работата како да му ја објаснуваш на соработник.",
+            "label": "Што треба да прави твојот нов колега?"
+        },
+        "name": {
+            "placeholder": "Дај му име на колегата",
+            "label": "Име на колегата"
+        },
+        "forYou": {
+            "heading": "Или почни од некој избран за тебе",
+            "closeToIdea": "Блиску до твојата идеја",
+            "otherIdeas": "Други идеи"
+        },
+        "appsPicker": {
+            "search": "Пребарај апликации",
+            "all": "Сите",
+            "empty": "Нема апликација со тоа име.",
+            "limit": "Најмногу {max} апликации за почеток. Агентот може да поврзе уште подоцна.",
+            "categories": {
+                "payments": "Плаќања",
+                "ecommerce": "Е-трговија",
+                "crm": "CRM",
+                "marketing": "Маркетинг",
+                "seo": "SEO",
+                "analytics": "Аналитика",
+                "dev": "Програмирање",
+                "productivity": "Продуктивност",
+                "other": "Друго"
+            }
+        },
+        "schedule": {
+            "button": "Распоред",
+            "readFromDescription": "Прочитано од твојот опис",
+            "onASchedule": "По распоред",
+            "custom": "Приспособено",
+            "noSchedule": "Без распоред",
+            "onDemand": "Само кога ќе побарам",
+            "timeOfDay": "Време во денот",
+            "presets": {
+                "weekday": {
+                    "label": "Секој работен ден во 9:00",
+                    "detail": "Од понеделник до петок"
+                },
+                "monday": {
+                    "label": "Секој понеделник во 9:00",
+                    "detail": "Еднаш неделно"
+                }
+            },
+            "everyDay": "Секој ден во {time}",
+            "everyWeekday": "Секој работен ден во {time}",
+            "everyDays": "Во {days} во {time}"
+        }
+    },
+    "isoGrid": {
+        "board": "Табла со колеги",
+        "addBlock": "Додај блок на оваа страна",
+        "status": {
+            "idle": "Мирува",
+            "working": "Работи",
+            "error": "Грешка",
+            "offline": "Офлајн",
+            "waiting_human": "Те чека",
+            "disabled": "Неактивен",
+            "paused": "Паузиран",
+            "restoring": "Се враќа"
+        },
+        "countdown": {
+            "seconds": "{count}с",
+            "minutes": "{count}м",
+            "hours": "{count}ч",
+            "days": "{count}д"
+        },
+        "untitledBox": "Box без име",
+        "boxAria": "Box: {name}",
+        "tileAria": "{name}, {state}{toHandle, plural, =0 {} one {, # разговор те чека} other {, # разговори те чекаат}}{results, plural, =0 {} one {, # нов резултат} other {, # нови резултати}}"
+    },
+    "templateStory": {
+        "states": {
+            "running": "Во тек",
+            "approval": "Те чека",
+            "success": "Готово",
+            "done": "Готово"
+        },
+        "approve": "Одобри",
+        "edit": "Уреди"
+    },
+    "tour": {
+        "boxes": {
+            "marketing": "Маркетинг",
+            "sales": "Продажба",
+            "ops": "Операции"
+        },
+        "roles": {
+            "headOfGrowth": "Раководител за раст",
+            "accountExecutive": "Менаџер за продажба",
+            "operationsSpecialist": "Специјалист за операции"
+        }
+    },
+    "mobileApp": {
+        "installBanner": {
+            "region": "Преземи ја апликацијата {brand}",
+            "title": "{brand}",
+            "line": "Подобро во апликацијата",
+            "install": "Преземи"
+        }
+    }
+}

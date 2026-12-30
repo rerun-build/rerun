@@ -63,6 +63,11 @@ describe('phone helpers', () => {
         expect(countryByCode('SZ', 'sr').name).toBe('Есватини')
         expect(countryByCode('AC', 'sr').name).toBe('Острво Асенсион')
         expect(countryByCode('TA', 'sr').name).toBe('Тристан да Куња')
+        expect(countryByCode('DE', 'mk').name).toBe('Германија')
+        expect(countryByCode('MK', 'mk').name).toBe('Северна Македонија')
+        expect(countryByCode('SZ', 'mk').name).toBe('Есватини')
+        expect(countryByCode('AC', 'mk').name).toBe('Остров Асенсион')
+        expect(countryByCode('TA', 'mk').name).toBe('Тристан да Куња')
     })
 
     it('names the countries in Traditional characters, the Taiwan way, for zh-TW', () => {

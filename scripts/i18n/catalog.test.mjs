@@ -90,6 +90,7 @@ describe('targetLocales', () => {
         expect(targetLocales()).toContain('ru')
         expect(targetLocales()).toContain('bg')
         expect(targetLocales()).toContain('sr')
+        expect(targetLocales()).toContain('mk')
         expect(targetLocales()).not.toContain('en')
     })
 })

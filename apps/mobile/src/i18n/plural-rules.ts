@@ -50,6 +50,11 @@ function cardinal(locale: Locale, value: number): PluralCategory {
         const [whole, fraction = ''] = String(absolute).split('.')
         return slavicOneOrFew(Number(fraction || whole)) ?? 'other'
     }
+    if (locale === 'mk') {
+        // The last digit of the whole number, or of the decimals when there are some: 1, 21, 0.1, 1.1.
+        const digits = String(absolute).split('.')[1] ?? String(absolute)
+        return digits.endsWith('1') && !digits.endsWith('11') ? 'one' : 'other'
+    }
     if (locale === 'he') {
         if (absolute === 1 && integer) return 'one'
         if (Math.floor(absolute) === 0 && !integer) return 'one'
@@ -76,14 +81,15 @@ const CARDINAL_CATEGORIES: Partial<Record<Locale, PluralCategory[]>> = {
     vi: ['other'],
 }
 
-const ORDINAL_CATEGORIES: Partial<Record<Locale, PluralCategory[]>> = { en: ['one', 'two', 'few', 'other'], fr: ['one', 'other'], ro: ['one', 'other'], vi: ['one', 'other'] }
+const ORDINAL_CATEGORIES: Partial<Record<Locale, PluralCategory[]>> = { en: ['one', 'two', 'few', 'other'], fr: ['one', 'other'], ro: ['one', 'other'], vi: ['one', 'other'], mk: ['one', 'two', 'many', 'other'] }
 
 function ordinal(locale: Locale, value: number): PluralCategory {
     if (locale === 'fr' || locale === 'ro' || locale === 'vi') return value === 1 ? 'one' : 'other'
-    if (locale !== 'en') return 'other'
+    if (locale !== 'en' && locale !== 'mk') return 'other'
     const tens = value % 100
     if (value % 10 === 1 && tens !== 11) return 'one'
     if (value % 10 === 2 && tens !== 12) return 'two'
+    if (locale === 'mk') return (value % 10 === 7 && tens !== 17) || (value % 10 === 8 && tens !== 18) ? 'many' : 'other'
     if (value % 10 === 3 && tens !== 13) return 'few'
     return 'other'
 }

@@ -1,0 +1,39 @@
+{
+    "time": {
+        "today": "Денес",
+        "yesterday": "Вчера",
+        "now": "сега",
+        "minutesAgo": "{count}м",
+        "hoursAgo": "{count}ч",
+        "daysAgo": "{count}д"
+    },
+    "actions": {
+        "close": "Затвори",
+        "back": "Назад",
+        "cancel": "Откажи",
+        "done": "Готово",
+        "share": "Сподели",
+        "update": "Ажурирај",
+        "clear": "Исчисти"
+    },
+    "errors": {
+        "tryAgainShortly": "Обиди се повторно малку подоцна.",
+        "generic": "Нешто тргна наопаку. Обиди се повторно.",
+        "requestFailed": "Барањето не успеа: {status}",
+        "uploadFailed": "Прикачувањето не успеа: {status}"
+    },
+    "unread": "Непрочитано",
+    "viewer": {
+        "shareFailed": "Не успеа споделувањето на датотеката",
+        "noPreview": "Нема преглед за оваа датотека. Сподели ја за да ја отвориш во друга апликација.",
+        "downloadFailed": "Не успеа преземањето на датотеката. Провери ја врската и обиди се повторно.",
+        "retry": "Обиди се повторно",
+        "position": "{index} / {total}"
+    },
+    "vault": {
+        "fromVault": "Веќе во Vault",
+        "useAccount": "Користи {label}",
+        "manageBox": "Не управуваш со Box на овој колега",
+        "lendFailed": "Сметката не може да се користи"
+    }
+}

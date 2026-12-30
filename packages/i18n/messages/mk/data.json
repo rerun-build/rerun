@@ -1,0 +1,129 @@
+{
+    "browser": {
+        "tableNotFound": "Табелата не е пронајдена",
+        "deleteRowsFailed": "Не успеа бришењето на редовите",
+        "saveRowFailed": "Не успеа зачувувањето на редот",
+        "deleteTableFailed": "Не успеа бришењето на табелата",
+        "purgeTableFailed": "Не успеа празнењето на табелата",
+        "addViewFailed": "Не успеа додавањето на приказот",
+        "deleteViewFailed": "Не успеа бришењето на приказот",
+        "saveWidthFailed": "Не успеа зачувувањето на ширината",
+        "unavailable": "Базата на податоци е недостапна",
+        "tryAgain": "Обиди се повторно",
+        "rowCount": "{count, plural, one {{total} ред} other {{total} редови}}",
+        "rowCountFound": "{count, plural, one {Пронајден {total} ред} other {Пронајдени {total} редови}}",
+        "noRows": "Нема редови",
+        "noSearchMatch": "Нема редови за ова пребарување.",
+        "tableEmpty": "Оваа табела е празна."
+    },
+    "pagination": {
+        "count": "Вкупно <value>{count}</value>",
+        "rowsPerPage": "Редови по страница",
+        "perPage": "{size} по страница",
+        "range": "{range} од {total}",
+        "firstPage": "Прва страница",
+        "previousPage": "Претходна страница",
+        "nextPage": "Следна страница",
+        "lastPage": "Последна страница"
+    },
+    "toolbar": {
+        "selected": "{count, plural, one {# избран} other {# избрани}}",
+        "deleteRowTitle": "Да се избрише овој ред?",
+        "deleteRowsTitle": "{count, plural, one {Да се избрише # ред?} other {Да се избришат # редови?}}",
+        "deleteRowDescription": "Редот трајно се отстранува од табелата. Ова не може да се врати.",
+        "deleteRowsDescription": "Редовите трајно се отстрануваат од табелата. Ова не може да се врати.",
+        "delete": "Избриши",
+        "clearSelection": "Поништи избор",
+        "search": "Пребарај",
+        "searchRows": "Пребарај редови",
+        "clearSearch": "Исчисти пребарување",
+        "tableActions": "Дејства за табелата",
+        "export": "Извоз",
+        "purgeTable": "Испразни табела",
+        "deleteTable": "Избриши табела"
+    },
+    "viewBar": {
+        "allRows": "Сите редови",
+        "viewOptions": "Опции за {name}",
+        "editView": "Уреди приказ",
+        "deleteView": "Избриши приказ",
+        "addView": "Додај приказ",
+        "addNewView": "Додај нов приказ",
+        "expand": "Прошири",
+        "deleteViewTitle": "Да се избрише приказот „{name}“?",
+        "deleteViewDescription": "Се брише само приказот. Редовите во табелата остануваат недопрени."
+    },
+    "layouts": {
+        "table": "Табела",
+        "list": "Листа",
+        "gallery": "Галерија",
+        "board": "Табла"
+    },
+    "table": {
+        "selectAllRows": "Избери ги сите редови на страницава",
+        "selectRow": "Избери ред",
+        "sources": "Извори",
+        "resizeColumn": "Промени ширина: {column}",
+        "openRow": "Отвори го овој ред"
+    },
+    "cell": {
+        "yes": "Да",
+        "no": "Не"
+    },
+    "board": {
+        "moveFailed": "Не успеа преместувањето на редот",
+        "unavailable": "Таблата е недостапна",
+        "showMore": "Прикажи уште {count}"
+    },
+    "sources": {
+        "verdicts": {
+            "verified": {
+                "label": "Проверено",
+                "detail": "Сандачето постои"
+            },
+            "unconfirmed": {
+                "label": "Непотврдено",
+                "detail": "Сандачето не е потврдено"
+            },
+            "invalid": {
+                "label": "Неважечко",
+                "detail": "Сандачето не постои"
+            }
+        },
+        "openSource": "Отвори го изворот",
+        "verified": "Проверено",
+        "row": "Ред",
+        "cellLabel": "Извори: {names}"
+    },
+    "shared": {
+        "emptyTitle": "Сѐ уште нема заеднички табели",
+        "emptyDescription": "Секој колега од работниот простор чита и запишува во оваа база на податоци. Кога им треба заедничка евиденција (каталог, редица, листа на која работат повеќе колеги), тука создаваат табели што можеш да ги разгледаш во секое време.",
+        "unreachable": "Машината на овој работен простор не е достапна."
+    },
+    "attachments": {
+        "title": "Датотеки",
+        "privacy": "Само членовите на овој работен простор ги гледаат овие датотеки",
+        "summary": "Проверени {verified} од {total} · само за членови",
+        "request": "Побарај датотека",
+        "requestPlaceholder": "Наведи ја датотеката што ја бараш",
+        "add": "Додај",
+        "upload": "Прикачи",
+        "drop": "Пушти снимки од екранот, фотографии или PDF",
+        "browse": "Разгледај",
+        "dropOverlay": "Пушти за прилог кон овој ред",
+        "unsupported": "Кон ред можат да се приложат само снимки од екранот, фотографии и PDF.",
+        "uploadFailed": "Не успеа прикачувањето на датотеката.",
+        "waiting": "Се чека датотека",
+        "uploading": "Се прикачува · {percent}%",
+        "fileMeta": "{size} · {name}",
+        "download": "Преземи",
+        "remove": "Отстрани",
+        "more": "Повеќе дејства",
+        "status": {
+            "requested": "Побарано",
+            "received": "Примено",
+            "verified": "Проверено",
+            "change": "Промени статус"
+        }
+    }
+}

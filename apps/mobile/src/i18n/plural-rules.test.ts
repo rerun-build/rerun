@@ -10,9 +10,9 @@ describe('PackPluralRules', () => {
         expect([0, 1, 1.5, 2].map(n => new PackPluralRules('tr-TR').select(n))).toEqual(['other', 'one', 'other', 'other'])
     })
 
-    it('gives Arabic, Hebrew, Chinese, Korean, Romanian, Ukrainian, Dutch, Vietnamese, Japanese, Italian, Russian, Bulgarian and Serbian the categories of the platform', () => {
-        const numbers = [0, 1, 2, 3, 4, 5, 10, 11, 12, 14, 21, 22, 25, 99, 100, 101, 102, 103, 111, 112, 1000, 1.5, 0.5, 1.1, 1.2, 2.11, 2.21, 3.14]
-        for (const locale of ['ar', 'he', 'zh', 'zh-TW', 'ko', 'ro', 'uk', 'nl', 'vi', 'ja', 'it', 'ru', 'bg', 'sr']) {
+    it('gives Arabic, Hebrew, Chinese, Korean, Romanian, Ukrainian, Dutch, Vietnamese, Japanese, Italian, Russian, Bulgarian, Serbian and Macedonian the categories of the platform', () => {
+        const numbers = [0, 1, 2, 3, 4, 5, 10, 11, 12, 14, 21, 22, 25, 99, 100, 101, 102, 103, 111, 112, 1000, 1.5, 0.5, 1.1, 1.2, 2.11, 2.21, 3.14, 0.1, 1.11, 1.21, 2.1]
+        for (const locale of ['ar', 'he', 'zh', 'zh-TW', 'ko', 'ro', 'uk', 'nl', 'vi', 'ja', 'it', 'ru', 'bg', 'sr', 'mk']) {
             const native = new Intl.PluralRules(locale)
             const pack = new PackPluralRules(locale)
             expect(numbers.map(n => pack.select(n))).toEqual(numbers.map(n => native.select(n)))
@@ -20,11 +20,12 @@ describe('PackPluralRules', () => {
         }
     })
 
-    it('gives Romanian and Vietnamese ordinals the categories of the platform', () => {
-        for (const locale of ['ro', 'vi']) {
+    it('gives Romanian, Vietnamese and Macedonian ordinals the categories of the platform', () => {
+        for (const locale of ['ro', 'vi', 'mk']) {
             const native = new Intl.PluralRules(locale, { type: 'ordinal' })
             const pack = new PackPluralRules(locale, { type: 'ordinal' })
-            expect([1, 2, 3, 11, 21, 101].map(n => pack.select(n))).toEqual([1, 2, 3, 11, 21, 101].map(n => native.select(n)))
+            const numbers = [1, 2, 3, 7, 8, 11, 12, 17, 18, 21, 22, 27, 101]
+            expect(numbers.map(n => pack.select(n))).toEqual(numbers.map(n => native.select(n)))
             expect([...pack.resolvedOptions().pluralCategories].sort()).toEqual([...native.resolvedOptions().pluralCategories].sort())
         }
     })

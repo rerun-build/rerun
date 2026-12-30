@@ -1,0 +1,143 @@
+{
+    "contextMenu": {
+        "newCoworker": "Нов колега",
+        "rename": "Преименувај",
+        "share": "Сподели",
+        "duplicate": "Дуплирај",
+        "saveAsTemplate": "Зачувај како шаблон",
+        "moveToBox": "Премести во Box",
+        "noOtherBox": "Нема друг Box со кој управуваш",
+        "delete": "Избриши",
+        "manageAccess": "Управувај со пристапот",
+        "boxAccessAdminOnly": "Само администратор може да менува кој има пристап до Box",
+        "untitledBox": "Box без име",
+        "thisCoworker": "овој колега"
+    },
+    "toolbar": {
+        "placementPrompt": "Постави {name} во Box",
+        "placementPromptDefault": "Постави го својот колега во Box",
+        "placementProgress": "Колега {current} од {total}",
+        "newCoworker": "Нов колега",
+        "template": "Шаблон",
+        "create": "Создај",
+        "search": "Пребарај",
+        "unplaced": "{count} непоставени"
+    },
+    "isoBoard": {
+        "boxCta": "Истражи шаблони за {name}",
+        "boxCtaFallback": "Истражи шаблони",
+        "recruitFirst": "Кликни за да го вработиш првиот колега",
+        "createBox": "Кликни за да создадеш Box",
+        "settingUpTemplate": "Се поставува {title}…",
+        "settingUpCoworker": "Се поставува твојот колега…",
+        "installTemplate": "Кликни за да инсталираш {title}",
+        "addBoxOnSide": "Додај Box на оваа страна",
+        "numberedBox": "{number} · {name}",
+        "keys": {
+            "wholeBoard": "Цела табла",
+            "noBox": "Нема Box {number}"
+        }
+    },
+    "discoveries": {
+        "statusDigging": "Ја запознаваме компанијата {name}",
+        "statusDone": "{name}, накратко",
+        "found": "{count} пронајдени",
+        "sources": {
+            "website": "Твојата веб-страница",
+            "domain": "Твојот домен",
+            "registry": "Јавен регистар",
+            "web": "Интернет"
+        },
+        "teasers": {
+            "profile": "Читаме {domain}…",
+            "stack": "Ѕиркаме под хаубата на {domain}…",
+            "dns": "Проверуваме како користиш имејл…",
+            "registry": "Те бараме во јавниот регистар…",
+            "site": "Ја читаме секоја страница на {domain}…",
+            "search": "Бараме {name} на интернет…",
+            "linkedinPerson": "Те бараме на LinkedIn…",
+            "linkedinCompany": "Бараме {name} на LinkedIn…",
+            "googleBusiness": "Ги читаме твоите рецензии на Google…",
+            "catalog": "Ја гледаме продавницата {domain}…",
+            "synthesis": "Ги составуваме парчињата…"
+        },
+        "cards": {
+            "identity": {
+                "title": "Те најдовме"
+            },
+            "audience": {
+                "title": "Кому му продаваш"
+            },
+            "tools": {
+                "title": "Алатки што ги забележавме"
+            },
+            "mail": {
+                "title": "Твоето сандаче",
+                "runsOn": "Имејлот работи на <b>{provider}</b>"
+            },
+            "social": {
+                "title": "Каде се појавуваш"
+            },
+            "brand": {
+                "title": "Твојот бренд"
+            },
+            "registry": {
+                "title": "На хартија",
+                "since": "Од <b>{year}</b>",
+                "people": "<b>{headcount}</b> луѓе"
+            },
+            "person": {
+                "title": "Ова си ти, {firstName}?"
+            },
+            "linkedin": {
+                "title": "Твојата страница на LinkedIn",
+                "followers": "следбеници",
+                "team": "во тимот"
+            },
+            "reviews": {
+                "title": "Што велат клиентите",
+                "count": "<n>{count}</n> рецензии на Google"
+            },
+            "products": {
+                "title": "Што продаваш"
+            },
+            "competitors": {
+                "title": "Со кого се натпреваруваш"
+            },
+            "customers": {
+                "title": "Кој веќе купува"
+            },
+            "brain": {
+                "title": "Brain на компанијата",
+                "pages": "{count, plural, one {# страница што твоите агенти ја читаат} other {# страници што твоите агенти ги читаат}} пред да почнат",
+                "productsAndCompetitors": "+ {products, plural, one {# производ} other {# производи}}, {competitors, plural, one {# конкурент} other {# конкуренти}}",
+                "productsOnly": "+ {products, plural, one {# производ} other {# производи}}",
+                "competitorsOnly": "+ {competitors, plural, one {# конкурент} other {# конкуренти}}"
+            }
+        }
+    },
+    "boardToasts": {
+        "createdInactive": "„{name}“ е создаден, но е неактивен",
+        "createdInactiveHint": "Во твојот план нема слободно место за колега. Активирај го од панелот на колегата.",
+        "addFailed": "Не успеа додавањето на колегата",
+        "lookFailed": "Не успеа промената на изгледот на колегата",
+        "duplicateFailed": "Не успеа дуплирањето на колегата",
+        "importFailed": "Не успеа увозот на шаблонот",
+        "importInterrupted": "Увозот е прекинат",
+        "importInterruptedHint": "Провери ја машината пред повторно да увезуваш.",
+        "moveAgentFailed": "Не успеа преместувањето на колегата",
+        "moveBoxFailed": "Не успеа преместувањето на овој Box",
+        "renameAgentFailed": "Не успеа преименувањето на колегата",
+        "renameBoxFailed": "Не успеа преименувањето на овој Box",
+        "resizeBoxFailed": "Не успеа промена на големина на Box",
+        "markReadFailed": "Не успеа означувањето како прочитано",
+        "deleteBoxFailed": "Не успеа бришењето на овој Box",
+        "checkConnection": "Провери ја интернет-врската и обиди се повторно.",
+        "shareLinkGone": "Овој линк за споделување повеќе не е достапен",
+        "prepareBoxFailed": "Не успеа подготовката на твојот Box",
+        "startCoworkerFailed": "Не успеа пуштањето на колегата",
+        "placeOutsideBox": "Допри слободно место во некој Box",
+        "placeOnTakenSpot": "Ова место е зафатено. Допри слободно место.",
+        "placeInBox": "Допри слободно место во {box}"
+    }
+}

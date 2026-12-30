@@ -9,6 +9,7 @@ import hebrew from "@rerun/i18n/messages/he/emails.json";
 import italian from "@rerun/i18n/messages/it/emails.json";
 import japanese from "@rerun/i18n/messages/ja/emails.json";
 import korean from "@rerun/i18n/messages/ko/emails.json";
+import macedonian from "@rerun/i18n/messages/mk/emails.json";
 import dutch from "@rerun/i18n/messages/nl/emails.json";
 import portuguese from "@rerun/i18n/messages/pt/emails.json";
 import romanian from "@rerun/i18n/messages/ro/emails.json";
@@ -44,6 +45,7 @@ const PACKS: Record<Locale, typeof english | Partial<typeof english>> = {
   ru: russian,
   bg: bulgarian,
   sr: serbian,
+  mk: macedonian,
 };
 
 // Built synchronously: an email is rendered once, outside any request, by code that already knows

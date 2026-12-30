@@ -23,6 +23,7 @@ export const SUPPORTED_LOCALES = {
     ru: 'stable',
     bg: 'stable',
     sr: 'stable',
+    mk: 'stable',
 } as const satisfies Record<string, LocaleStatus>
 
 export type Locale = keyof typeof SUPPORTED_LOCALES
@@ -117,14 +118,15 @@ export function resolveLocale({ userLocale, cookie, acceptLanguage }: { userLoca
     return parseAcceptLanguage(acceptLanguage) ?? DEFAULT_LOCALE
 }
 
-// The two Chinese packs are named by their script, so they read apart in a list.
-const CHINESE_NATIVE_NAMES: Partial<Record<Locale, string>> = { zh: '简体中文', 'zh-TW': '繁體中文 (台灣)' }
+// The two Chinese packs are named by their script, so they read apart in a list. Chrome
+// has no name of its own for Macedonian.
+const GIVEN_NATIVE_NAMES: Partial<Record<Locale, string>> = { zh: '简体中文', 'zh-TW': '繁體中文 (台灣)', mk: 'Македонски' }
 
 // Each language is shown in its own words ("Français", "Español"), so whoever cannot read the
 // current one still finds theirs.
 export function localeNativeName(locale: Locale): string {
-    const chinese = CHINESE_NATIVE_NAMES[locale]
-    if (chinese) return chinese
+    const given = GIVEN_NATIVE_NAMES[locale]
+    if (given) return given
     const name = new Intl.DisplayNames([locale], { type: 'language' }).of(locale) ?? locale
     return name.charAt(0).toLocaleUpperCase(locale) + name.slice(1)
 }

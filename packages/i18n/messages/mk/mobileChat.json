@@ -1,0 +1,566 @@
+{
+    "composer": {
+        "attach": "Прикачи",
+        "attachSelected": "Прикачи",
+        "attachCount": "{count, plural, one {Прикачи # ставка} other {Прикачи # ставки}}",
+        "allPhotos": "Сите фотографии",
+        "cameraOff": "Нема пристап до камерата",
+        "flipCamera": "Сврти ја камерата",
+        "openSettings": "Отвори поставки",
+        "takePhoto": "Фотографирај",
+        "camera": "Камера",
+        "coworkers": "Колеги",
+        "people": "Луѓе",
+        "coworkersAndPeople": "Колеги и луѓе",
+        "cantSee": "Нема пристап до {box}",
+        "discardRecording": "Отфрли ја снимката",
+        "files": "Датотеки",
+        "modelLabel": "Модел, {model}",
+        "modelUsageLabel": "Модел, {model}, {usage}",
+        "windowUsed": "{name}: искористено {percent}%",
+        "photos": "Фотографии",
+        "recordVoice": "Сними гласовна порака",
+        "removeAttachment": "Отстрани {name}",
+        "retryRecording": "Испрати ја снимката повторно",
+        "send": "Испрати",
+        "sendRecording": "Испрати ја снимката",
+        "skills": "Вештини",
+        "stop": "Запри",
+        "tooLargeBody": "{files}: најмногу {megabytes} MB.",
+        "tooLargeTitle": "{count, plural, =1 {Датотеката е преголема} one {Датотеките се преголеми} other {Датотеките се преголеми}}",
+        "tooManyBody": "Најмногу {max}. Изоставено: {files}.",
+        "tooManyTitle": "Премногу датотеки",
+        "computers": "Компјутери",
+        "offline": "офлајн",
+        "commands": {
+            "coworker": {
+                "menuLabel": "@ Спомни колега",
+                "description": "Вклучи колега во овој разговор",
+                "empty": "Сѐ уште нема друг колега во овој работен простор",
+                "descriptionWithPeople": "Вклучи колега или извести член на тимот",
+                "emptyWithPeople": "Нема таков колега ниту член на тимот"
+            },
+            "skill": {
+                "menuLabel": "/ Користи вештина",
+                "description": "Изврши зачувана постапка што ја знае колегата",
+                "empty": "Овој колега сѐ уште нема вештини"
+            },
+            "computer": {
+                "menuLabel": "# Користи компјутер",
+                "description": "Нека колегата работи на поврзан компјутер",
+                "empty": "Сѐ уште нема поврзан компјутер"
+            },
+            "side": {
+                "menuLabel": "/btw Прашај патем"
+            }
+        },
+        "defaultFor": "Стандарден за {name}",
+        "request": "Напиши го барањето"
+    },
+    "context": {
+        "usedLabel": "Искористен контекст: {percent}%",
+        "percent": "{percent}%",
+        "title": "Контекст",
+        "input": "Влез",
+        "cached": "Кеширано",
+        "reasoning": "Размислување",
+        "output": "Излез",
+        "total": "Вкупно",
+        "usedOfMax": "{used} / {max}",
+        "conversation": "Овој разговор"
+    },
+    "desktop": {
+        "connecting": "Се поврзува со екранот…",
+        "dropping": "Врската со екранот се прекинува. Обиди се повторно малку подоцна.",
+        "handingBack": "Се враќа контролата…",
+        "keys": {
+            "delete": "Избриши",
+            "return": "Enter",
+            "tab": "Tab"
+        },
+        "retry": "Обиди се повторно",
+        "screen": "Екран",
+        "screenOf": "Екранот на {name}",
+        "type": "Пишувај",
+        "typePlaceholder": "Пишувај на екранот",
+        "unreachable": "Не успеа поврзувањето со екранот."
+    },
+    "empty": {
+        "asleep": "Спие. Порака ќе го разбуди.",
+        "loading": "Се вчитува",
+        "pulseCoworkers": "{count, plural, one {# колега} other {# колеги}}",
+        "pulseWorking": "Сега работат: {count}",
+        "sendToCoworker": "Испрати порака на овој колега",
+        "startTitle": "Започни разговор",
+        "starters": {
+            "capabilities": "Со што можеш да ми помогнеш?",
+            "recentWork": "Резимирај што работеше неодамна",
+            "projectFiles": "Прегледај датотеки од проектот",
+            "tools": "До кои алатки имаш пристап?"
+        },
+        "team": {
+            "greeting": "{named, select, yes {Здраво, јас сум {name}} other {Здраво, јас сум твојот Chief of Staff}}",
+            "greetingNamed": "{named, select, yes {Здраво {firstName}, јас сум {name}} other {Здраво {firstName}, јас сум твојот Chief of Staff}}",
+            "greetingWithTeam": "{greeting}. Ова е твојот тим.",
+            "emptySubtitle": "Сѐ уште немаш колеги. Кажи ми која работа сакаш да ја препуштиш и ќе го создадам првиот.",
+            "buildPrompt": "Создај ми колега што ",
+            "buildFirst": {
+                "title": "Создај го мојот прв колега",
+                "description": "Опиши ја работата во една реченица"
+            },
+            "template": {
+                "title": "Почни од шаблон",
+                "description": "Готови колеги за твојот вид бизнис",
+                "send": "Покажи ми шаблони што одговараат на мојот бизнис"
+            },
+            "guide": {
+                "title": "Како функционира ова?",
+                "description": "Колеги, Boxes, рутини, за две минути",
+                "send": "Како функционира Rerun?"
+            },
+            "checkWorking": {
+                "title": "Што прави {name}?",
+                "description": "Работи во моментов",
+                "send": "Што прави {mention} во моментов?"
+            },
+            "checkIdle": {
+                "title": "Што направи {name} денес?",
+                "description": "Види ги последните извршувања",
+                "send": "Што направи {mention} денес?"
+            },
+            "handOff": {
+                "title": "Додели задача на {name}",
+                "description": "Јас ја објаснувам и ја следам до крај",
+                "prefill": "Побарај од {mention} да "
+            },
+            "build": {
+                "title": "Создај нов колега",
+                "description": "За работа што уште никој не ја врши"
+            }
+        }
+    },
+    "error": {
+        "clearError": "Исчисти ја грешката",
+        "connectChatGpt": "Поврзи ChatGPT",
+        "connectClaude": "Поврзи Claude",
+        "creditsBody": "Ги потроши кредитите на {brand} за овој период. Веќе плаќаш за Claude или ChatGPT? Нека колегите работат на тој план, без дополнителен трошок тука.",
+        "creditsTitle": "Кредити на {brand}",
+        "fallbackTitle": "Нешто тргна наопаку",
+        "reconnect": "Поврзи повторно",
+        "switchModel": "Смени модел",
+        "tryAgain": "Обиди се повторно"
+    },
+    "feedback": {
+        "cancel": "Откажи",
+        "categories": {
+            "did_not_follow": "Не го следеше моето барање",
+            "incomplete": "Нецелосен одговор",
+            "memory": "Проблем со меморијата",
+            "not_factual": "Фактички неточно",
+            "other": "Друго",
+            "too_slow": "Премногу бавно",
+            "tool_error": "Грешка во алатка или врска",
+            "ui_bug": "Грешка на екранот",
+            "wrong_tool": "Погрешна алатка или апликација"
+        },
+        "categoryLabel": "Каков проблем сакаш да пријавиш?",
+        "disclaimer": "Со испраќање на пријавата, овој разговор се споделува со тимот на Rerun за да ги подобриме твоите колеги.",
+        "negativePlaceholder": "Што не ти се допадна во одговорот?",
+        "negativeTitle": "Дај негативно мислење",
+        "positivePlaceholder": "Што ти се допадна во одговорот?",
+        "removeFailed": "Не успеа отстранувањето на мислењето",
+        "saveFailed": "Не успеа зачувувањето на мислењето",
+        "skip": "Прескокни",
+        "submit": "Испрати"
+    },
+    "foreman": {
+        "away": {
+            "none": {
+                "body": "Овој работен простор во моментов нема машина. Провери на {host}.",
+                "title": "Rerun не работи"
+            },
+            "onboarding": {
+                "body": "Заврши го поставувањето на {host}.",
+                "title": "Rerun го поставува твојот работен простор"
+            }
+        },
+        "retry": "Обиди се повторно",
+        "role": "Твојот Chief of Staff",
+        "unreachableBody": "Провери ја врската и обиди се повторно.",
+        "unreachableTitle": "Не успеа поврзувањето со Rerun"
+    },
+    "header": {
+        "archiveConversation": "Архивирај",
+        "archiveFailed": "Не успеа архивирањето",
+        "back": "Назад",
+        "copySessionId": "Копирај ID на разговор",
+        "coworkerDetails": "Детали за колегата",
+        "deleteConversation": "Избриши",
+        "deleteFailed": "Не успеа бришењето",
+        "deleteMessage": "Пораките се бришат засекогаш. Архивирај го разговорот за да ги задржиш.",
+        "deleteTitle": "Да се избрише овој разговор?",
+        "general": "Општо",
+        "generalActions": "Дејства за „Општо“",
+        "identityLabel": "{name}, {title}",
+        "markUnread": "Означи како непрочитано",
+        "markUnreadFailed": "Не успеа означувањето",
+        "newThread": "Нов разговор",
+        "rename": "Преименувај",
+        "renameConversation": "Преименувај разговор",
+        "renameFailed": "Не успеа преименувањето",
+        "resetConfirm": "Ресетирај",
+        "resetFailed": "Не успеа ресетирањето",
+        "resetGeneral": "Ресетирај „Општо“",
+        "resetMessage": "Го чисти разговорот за сите.",
+        "resetMessageOwn": "Го чисти твојот разговор.",
+        "resetTitle": "Да се ресетира „Општо“?",
+        "save": "Зачувај",
+        "conversations": "Разговори",
+        "conversationsWaiting": "Разговори, {count} на чекање",
+        "waitingOnYou": "Те чека"
+    },
+    "markdown": {
+        "code": "код",
+        "copied": "Копирано",
+        "copy": "Копирај",
+        "draft": "Нацрт",
+        "image": "Слика",
+        "diagram": "Дијаграм",
+        "formula": "Формула",
+        "source": "Изворен код"
+    },
+    "messages": {
+        "badResponse": "Лош одговор",
+        "compacting": "Се сажима",
+        "copy": "Копирај",
+        "goodResponse": "Добар одговор",
+        "open": "Отвори {name}",
+        "photo": "Фотографија",
+        "regenerate": "Генерирај повторно",
+        "runningTool": "Се извршува {tool}",
+        "scrollToLatest": "Оди до последната порака",
+        "sentBy": "Испратено од {name}",
+        "relayedFor": "{named, select, yes {{name} за {person}} other {Chief of Staff за {person}}}",
+        "share": "Сподели",
+        "showLess": "Прикажи помалку",
+        "showMore": "Прикажи повеќе",
+        "thinking": "Размислува"
+    },
+    "origins": {
+        "copied": "Копирано",
+        "copy": "Копирај",
+        "installComplete": "Инсталацијата заврши",
+        "installGuideOf": "Водич за инсталација на {name}",
+        "installStarted": "Инсталацијата започна",
+        "noPayload": "Нема содржина",
+        "payload": "Содржина",
+        "prompt": "Промпт",
+        "promptOf": "Промпт на {name}",
+        "scheduledRun": "Закажано извршување",
+        "startedBy": "Оваа сесија ја започна <strong>{name}</strong>",
+        "truncated": "скратено",
+        "viewDetails": "Прикажи детали",
+        "viewGuide": "Прикажи водич",
+        "viewPayload": "Прикажи содржина",
+        "viewPrompt": "Прикажи промпт",
+        "webhookReceived": "Примен webhook",
+        "jobEnded": "Задачата заврши на #{computer}",
+        "viewReport": "Прикажи извештај",
+        "reportOf": "Извештај од #{computer}",
+        "callFailed": "Неуспешно",
+        "callAnswered": "Одговорено",
+        "smartRouting": "Паметно насочување",
+        "routeOtherwise": "Сѐ друго",
+        "routeModelOn": "{model} преку {connection}",
+        "routeWhy": "Зошто",
+        "routeWhyTitle": "Зошто {route}",
+        "routeBoundary": {
+            "first-message": "Паметното насочување ја прочита првата порака од разговорот.",
+            "compaction": "Паметното насочување повторно ја прочита пораката откако разговорот беше резимиран.",
+            "idle": "Паметното насочување повторно ја прочита пораката по пауза подолга од траењето на кешот."
+        },
+        "routeMatched": "Се совпадна со рутата:",
+        "routeMatchedSure": "Се совпадна со рутата, {percent}% сигурност:",
+        "routeUnsure": "Ниту една рута не се совпадна јасно, па разговорот работи со резервниот модел {model}.",
+        "routeUnavailable": "Паметното насочување не одговори навреме, па разговорот работи со резервниот модел {model}.",
+        "routeStays": "Разговорот останува на {model} до следната пауза или резиме, за да се искористи кешот.",
+        "routineRuns": {
+            "quietSummary": "{count, plural, =1 {Проверено во {time} · ништо ново} one {Проверено # пат · ништо ново · {time}} other {Проверено # пати · ништо ново · {time}}}",
+            "nextRun": "Следно во {time}",
+            "failedSummary": "Извршувањето во {time} не успеа · нов обид во {next}",
+            "failedSummaryNoRetry": "Извршувањето во {time} не успеа",
+            "checking": "Се проверува…",
+            "paused": "Паузирано"
+        }
+    },
+    "newThreadPull": {
+        "hint": "Повлечи нагоре за нов разговор",
+        "release": "Пушти за нов разговор"
+    },
+    "paidSources": {
+        "count": "{count, plural, one {# извор} other {# извори}}",
+        "emailsVerified": "Потврдени {valid} од {checked, plural, one {# имејл} other {# имејлови}}",
+        "title": "Извори"
+    },
+    "pane": {
+        "answerPlaceholder": "Одговори на {name}",
+        "attachFailed": "Не успеа прикачувањето на датотеките",
+        "attachConnectionLost": "Врската се прекина додека се испраќаа датотеките. Обиди се повторно со постабилна врска.",
+        "defaultModel": "Стандарден · {model}",
+        "smartRouting": "Паметно насочување",
+        "loadFailed": "Не успеа вчитувањето на разговорот.",
+        "loading": "Разговорот се вчитува",
+        "openBrowser": "Отвори прелистувач",
+        "retry": "Обиди се повторно",
+        "stopTaskFailed": "Не успеа запирањето на задачата",
+        "stopRunFailed": "Не успеа запирањето на извршувањето",
+        "takeControl": "Преземи контрола"
+    },
+    "queued": {
+        "attachmentsOnly": "Само прилози",
+        "badge": "На чекање",
+        "remove": "Отстрани ја пораката на чекање",
+        "sendNow": "Испрати сега",
+        "sendNowStops": "Испрати сега, го запира извршувањето",
+        "badgeCount": "На чекање · {count}",
+        "order": "Се испраќаат една по една, по ред",
+        "clear": "Исчисти",
+        "clearLabel": "Отстрани ги сите пораки на чекање",
+        "dragToReorder": "Задржи и повлечи за друг редослед",
+        "moveUp": "Помести нагоре",
+        "moveDown": "Помести надолу"
+    },
+    "side": {
+        "strip": "{name} продолжува со работа · не се додава во разговорот",
+        "exit": "Назад кон обична порака",
+        "placeholder": "Прашај, {name} продолжува со работа",
+        "badge": "Патем",
+        "close": "Затвори",
+        "answering": "{name} одговара…",
+        "footer": "Не е додадено во разговорот",
+        "errors": {
+            "engineOutdated": "Машината на работниот простор сѐ уште не одговара на прашања патем. Се ажурира автоматски, обиди се повторно подоцна.",
+            "budget": "Твоите кредити на {brand} се потрошени, па {name} не можеше да одговори.",
+            "planLimit": "Планот на овој модел го достигна лимитот за употреба. Избери друг модел и прашај повторно.",
+            "sessionNotFound": "Овој разговор веќе го нема. Отвори го повторно за да прашаш патем.",
+            "failed": "{name} не одговори. Обиди се повторно.",
+            "noAi": "Во моментов нема достапен AI, па {name} не можеше да одговори."
+        }
+    },
+    "runPhase": {
+        "label": "{name}: {phase}",
+        "thinking": "Размислува",
+        "waking": "Се буди",
+        "working": "Работи",
+        "writing": "Пишува"
+    },
+    "resume": {
+        "continue": "<verb>Продолжи</verb> <name>{title}</name>",
+        "dismiss": "Отфрли",
+        "untitled": "Нов разговор"
+    },
+    "screen": {
+        "disconnected": "Екранот се исклучи",
+        "error": "Екранот не е достапен",
+        "handBackFailed": "Не успеа враќањето на прелистувачот",
+        "resize": "Смени големина на екранот"
+    },
+    "skillUpdateFailed": "Не успеа ажурирањето на вештината",
+    "takeover": {
+        "closing": "Се затвора…",
+        "done": "Готово",
+        "openAgain": "Отвори повторно",
+        "openBrowser": "Отвори прелистувач",
+        "opened": "Прелистувачот е отворен на работната површина на колегата. Врати се тука кога ќе завршиш.",
+        "opensBrowser": "Го отвора прелистувачот на колегата за да управуваш ти.",
+        "opensSite": "Отвора {site} во прелистувачот на колегата за да управуваш ти.",
+        "privacy": "Твоите најави остануваат во прелистувачот на овој колега, на твојата машина.",
+        "skip": "Прескокни",
+        "skipTakeover": "Прескокни го прелистувачот"
+    },
+    "threadBranch": {
+        "needs": "Те чека",
+        "error": "Грешка",
+        "running": "Се извршува",
+        "open": "Отвори го разговорот {title}",
+        "opener": {
+            "schedule": "Закажано извршување · {name}",
+            "trigger": "Webhook · {name}",
+            "askedBy": "Побарано од {name}",
+            "askedByUnknown": "Побарано од друг колега",
+            "started": "Започна разговор"
+        }
+    },
+    "voice": {
+        "copyTranscript": "Копирај транскрипт",
+        "hideTranscript": "Сокриј транскрипт",
+        "pause": "Паузирај",
+        "play": "Пушти гласовна порака",
+        "recording": "Се снима",
+        "recordingStopped": "Снимањето запре",
+        "seek": "Премотај",
+        "sendFailed": "Не успеа испраќањето на снимката.",
+        "sending": "Снимката се испраќа",
+        "silent": "На снимката не се слуша ништо.",
+        "transcript": "Транскрипт",
+        "waitingForMicrophone": "Се чека микрофонот…"
+    },
+    "browser": {
+        "close": "Затвори",
+        "reload": "Вчитај повторно",
+        "pageActions": "Дејства за {host}",
+        "share": "Сподели",
+        "openInBrowser": "Отвори во прелистувач",
+        "copyLink": "Копирај линк",
+        "backToChat": "Назад кон разговорот",
+        "brand": "{brand}"
+    },
+    "quote": {
+        "placeholder": "Одговори на овој дел…",
+        "remove": "Отстрани го цитатот",
+        "you": "Ти",
+        "showSource": "Оди до цитираната порака"
+    },
+    "messageActions": {
+        "reply": "Одговори",
+        "edit": "Уреди",
+        "regenerate": "Генерирај повторно",
+        "readAloud": "Прочитај на глас",
+        "stopReading": "Запри со читање",
+        "copy": "Копирај",
+        "copyLink": "Копирај линк",
+        "fork": "Разграни",
+        "delete": "Избриши",
+        "cancel": "Откажи",
+        "editing": "Се уредува порака",
+        "editHint": "Одговорите по неа се заменуваат.",
+        "cancelEdit": "Откажи го уредувањето",
+        "deleteTitle": "Да се избрише оваа порака?",
+        "deleteUserDescription": "И {name} повеќе нема да ја гледа. Одговорите остануваат во разговорот.",
+        "deleteReplyDescription": "Се отстранува од разговорот, а и {name} повеќе нема да ја гледа.",
+        "busy": "Почекај да заврши одговорот пред да менуваш порака.",
+        "engineOutdated": "Ажурирај ја машината на овој работен простор за да уредуваш пораки.",
+        "notReady": "Пораката сѐ уште се зачувува. Обиди се повторно малку подоцна.",
+        "failed": "Не успеа измената на пораката. Обиди се повторно.",
+        "select": "Избери",
+        "share": "Сподели"
+    },
+    "fork": {
+        "forkedNew": "Разгрането во нов разговор",
+        "open": "Отвори",
+        "dismiss": "Во ред",
+        "forkedFrom": "Разгрането од",
+        "failed": "Не успеа разгранувањето на пораката."
+    },
+    "limitPause": {
+        "resumesAt": "продолжува во {time}",
+        "resumesOn": "продолжува на {date}, {time}",
+        "resuming": "продолжува сега"
+    },
+    "call": {
+        "call": "Јави се",
+        "noMachine": "За повици треба машината на работниот простор",
+        "calling": "Се повикува…",
+        "listening": "Слуша",
+        "thinking": "Размислува…",
+        "speaking": "Зборува",
+        "muted": "Стишено",
+        "mute": "Исклучи микрофон",
+        "unmute": "Вклучи микрофон",
+        "end": "Заврши повик",
+        "showCaptions": "Прикажи титлови",
+        "hideCaptions": "Сокриј титлови",
+        "interrupt": "Прекини",
+        "microphoneBlocked": "Дозволи микрофон и препознавање говор во поставките",
+        "recognitionFailed": "Препознавањето говор запре",
+        "stillAnswering": "Сѐ уште одговара. Кажи повторно.",
+        "sendFailed": "Не успеа испраќањето. Кажи повторно.",
+        "ack1": "Аха.",
+        "ack2": "Секако, да видам.",
+        "ack3": "Хм, само секунда.",
+        "ack4": "Добро, да проверам.",
+        "hangingWords": "и, а, но, па, или, затоа, дека, што, да, до, од, со, на, во, за, ами, ааа"
+    },
+    "car": {
+        "coworkers": "Колеги",
+        "recent": "Неодамнешни",
+        "others": "Сите",
+        "signedOut": "Најави се на {brand} на телефонот",
+        "offline": "Нема врска",
+        "microphone": "Дозволи го микрофонот на телефонот",
+        "waitingOnPhone": "{name} чека твоја потврда на телефонот",
+        "ok": "Во ред"
+    },
+    "paused": {
+        "title": "{name} е на пауза",
+        "body": "Твојот план нема слободно место за колега. Промени го на rerun.build."
+    },
+    "panel": {
+        "title": "Разговори",
+        "new": "Нов разговор",
+        "back": "Разговори",
+        "search": "Пребарај",
+        "filters": {
+            "all": "Сите",
+            "chats": "Разговори",
+            "automatic": "Автоматски"
+        },
+        "sections": {
+            "today": "Денес",
+            "yesterday": "Вчера",
+            "week": "Претходни 7 дена",
+            "older": "Постари",
+            "routines": "Рутини и активатори",
+            "fromCoworkers": "Од колеги"
+        },
+        "results": "{count, plural, one {# резултат} other {# резултати}}",
+        "noMatch": "Нема разговор со име „{query}“.",
+        "emptyTitle": "Сѐ уште нема разговори",
+        "emptyDescription": "Разговорот го одделува барањето од „Општо“.",
+        "waiting": "Те чека",
+        "running": "Се извршува",
+        "handedBy": "{title}, предадено од {from}",
+        "runs": "{count, plural, one {# извршување} other {# извршувања}}",
+        "showOlder": "Прикажи постари разговори",
+        "close": "Затвори ги разговорите",
+        "markAllRead": {
+            "action": "Означи сѐ како прочитано",
+            "waiting": "{count, plural, one {# чека} other {# чекаат}}",
+            "title": "Да се означи сѐ како прочитано?",
+            "description": "Прашањата и одобрувањата што те чекаат се тргаат без одговор.",
+            "confirm": "Означи сѐ како прочитано",
+            "failed": "Не успеа означувањето како прочитано"
+        },
+        "folders": {
+            "title": "Папки",
+            "new": "Нова папка",
+            "create": "Создај",
+            "rename": "Преименувај папка",
+            "save": "Зачувај",
+            "delete": "Избриши папка",
+            "moveTo": "Премести во папка",
+            "takeOut": "Извади од папка",
+            "empty": "Празна папка",
+            "failed": "Не успеа измената на папките"
+        }
+    },
+    "reactions": {
+        "close": "Затвори",
+        "more": "Повеќе емоџија",
+        "chip": "{emoji}, {count, plural, one {# лице} other {# лица}}{mine, select, true {, вклучително и ти} other {}}",
+        "names": {
+            "thumbsUp": "Палец горе",
+            "heart": "Срце",
+            "laugh": "Смеење",
+            "surprise": "Изненадување",
+            "sad": "Тага",
+            "thanks": "Благодарност",
+            "fire": "Оган",
+            "party": "Забава"
+        },
+        "react": "Додај реакција",
+        "recent": "Неодамнешни",
+        "title": "Реакции",
+        "all": "Сите"
+    }
+}

@@ -1,0 +1,35 @@
+{
+    "close": "Затвори",
+    "back": "Назад",
+    "deleteConfirmTitle": "{label}?",
+    "command": {
+        "title": "Палета со команди",
+        "description": "Пребарај команда за извршување..."
+    },
+    "phone": {
+        "code": "Повикувачки број на земја, внеси број или земја",
+        "noCountry": "Не е најдена земја"
+    },
+    "markdown": {
+        "openEditor": "Отвори го целиот уредувач",
+        "done": "Готово"
+    },
+    "upload": {
+        "menu": "Прикачи",
+        "files": "Прикачи датотеки",
+        "folder": "Прикачи папка",
+        "failed": "Прикачувањето не успеа",
+        "finishing": "Се довршува",
+        "waiting": "Чека · {size}",
+        "uploadingFile": "Се прикачува {name}",
+        "totalProgress": "Вкупен напредок на прикачувањето",
+        "retry": "Обиди се повторно",
+        "cancel": "Откажи",
+        "cancelAll": "Откажи ги сите",
+        "dismiss": "Отфрли",
+        "headingFailed": "Не се прикачени {failed} од {total} датотеки",
+        "headingDone": "{count, plural, one {Прикачена е # датотека} other {Прикачени се # датотеки}}",
+        "headingUploading": "Се прикачува {current} од {total}",
+        "more": "+ уште {count}"
+    }
+}

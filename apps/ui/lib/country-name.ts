@@ -1,11 +1,15 @@
+import { displayNames } from '@rerun/i18n/display-names'
+
+type RegionNames = ReturnType<typeof displayNames>
+
 // The name of a country in the person's language, English when the browser has none for that language.
 // Web only: the mobile app runs on Hermes, which has no Intl.DisplayNames.
-const namesByLocale = new Map<string, Intl.DisplayNames | null>()
+const namesByLocale = new Map<string, RegionNames | null>()
 
-function regionNames(locale: string): Intl.DisplayNames | null {
+function regionNames(locale: string): RegionNames | null {
     if (!namesByLocale.has(locale)) {
         try {
-            namesByLocale.set(locale, new Intl.DisplayNames([locale, 'en'], { type: 'region' }))
+            namesByLocale.set(locale, displayNames(locale, 'region'))
         } catch {
             namesByLocale.set(locale, null)
         }

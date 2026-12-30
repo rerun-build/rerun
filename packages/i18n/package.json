@@ -7,9 +7,11 @@
     "sideEffects": false,
     "exports": {
         ".": "./src/index.ts",
+        "./display-names": "./src/display-names.ts",
         "./format": "./src/format.ts",
         "./glossary": "./src/glossary.ts",
         "./glossary.json": "./glossary.json",
+        "./macedonian-intl": "./src/macedonian-intl.ts",
         "./messages": "./src/messages.ts",
         "./messages/en": "./src/english.ts",
         "./messages/en/*": "./messages/en/*",

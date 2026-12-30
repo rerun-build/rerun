@@ -1,5 +1,6 @@
 'use client'
 
+import { displayNames } from '@rerun/i18n/display-names'
 import { useMemo } from 'react'
 
 import { useKitTranslations, useUiLocale } from '../locale'
@@ -82,7 +83,7 @@ export function useExpertLabels() {
     const locale = useUiLocale()
 
     return useMemo(() => {
-        const languageNames = locale === 'en' ? null : new Intl.DisplayNames([locale], { type: 'language' })
+        const languageNames = locale === 'en' ? null : displayNames(locale, 'language')
         return {
             badge: (badge: ExpertBadge) => {
                 const type = EXPERT_TYPES.find(candidate => EXPERT_TYPE_LABELS[candidate] === badge)

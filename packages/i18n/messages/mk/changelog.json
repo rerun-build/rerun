@@ -1,0 +1,22 @@
+{
+    "eyebrow": "Што е ново · {date}",
+    "seeAll": "Види ги сите новости",
+    "back": "Назад",
+    "next": "Следно",
+    "done": "Готово",
+    "corner": {
+        "dismiss": "Затвори"
+    },
+    "page": {
+        "title": "Што е ново",
+        "count": "{count, plural, one {# новост} other {# новости}}, прво најновите",
+        "improvements": "Подобрувања",
+        "fixes": "Поправки",
+        "empty": "Сѐ уште нема новости",
+        "summary": {
+            "highlights": "{count, plural, one {# најава} other {# најави}}",
+            "improvements": "{count, plural, one {# подобрување} other {# подобрувања}}",
+            "fixes": "{count, plural, one {# поправка} other {# поправки}}"
+        }
+    }
+}

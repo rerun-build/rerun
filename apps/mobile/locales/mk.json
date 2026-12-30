@@ -1,0 +1,9 @@
+{
+    "ios": {
+        "NSPhotoLibraryUsageDescription": "Rerun ја користи твојата фотогалерија за да прикачува слики во пораките.",
+        "NSCameraUsageDescription": "Rerun ја користи камерата за да прикачува слики во пораките.",
+        "NSMicrophoneUsageDescription": "Rerun го користи микрофонот за да снима гласовни пораки.",
+        "NSFaceIDUsageDescription": "Rerun користи Face ID за да ја отклучи апликацијата кога ќе го вклучиш заклучувањето.",
+        "NSHealthShareUsageDescription": "Rerun ги чита твоите чекори, спиење, пулс и тренинзи за да можат избраните колеги да те тренираат."
+    }
+}

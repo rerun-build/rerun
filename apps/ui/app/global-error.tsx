@@ -13,6 +13,7 @@ import hebrewCommon from '@rerun/i18n/messages/he/common.json'
 import italianCommon from '@rerun/i18n/messages/it/common.json'
 import japaneseCommon from '@rerun/i18n/messages/ja/common.json'
 import koreanCommon from '@rerun/i18n/messages/ko/common.json'
+import macedonianCommon from '@rerun/i18n/messages/mk/common.json'
 import dutchCommon from '@rerun/i18n/messages/nl/common.json'
 import portugueseCommon from '@rerun/i18n/messages/pt/common.json'
 import romanianCommon from '@rerun/i18n/messages/ro/common.json'
@@ -27,7 +28,7 @@ import { NextIntlClientProvider } from 'next-intl'
 
 // This replaces the root layout and its intl provider, so the crash screen brings its own small pack,
 // in the language the page was showing (the `lang` the root layout wrote on <html>).
-const COMMON_PACKS: Record<Locale, Partial<typeof englishCommon>> = { en: englishCommon, fr: frenchCommon, es: spanishCommon, pt: portugueseCommon, de: germanCommon, tr: turkishCommon, ar: arabicCommon, zh: chineseCommon, 'zh-TW': taiwaneseCommon, he: hebrewCommon, ko: koreanCommon, ro: romanianCommon, uk: ukrainianCommon, nl: dutchCommon, vi: vietnameseCommon, ja: japaneseCommon, it: italianCommon, ru: russianCommon, bg: bulgarianCommon, sr: serbianCommon }
+const COMMON_PACKS: Record<Locale, Partial<typeof englishCommon>> = { en: englishCommon, fr: frenchCommon, es: spanishCommon, pt: portugueseCommon, de: germanCommon, tr: turkishCommon, ar: arabicCommon, zh: chineseCommon, 'zh-TW': taiwaneseCommon, he: hebrewCommon, ko: koreanCommon, ro: romanianCommon, uk: ukrainianCommon, nl: dutchCommon, vi: vietnameseCommon, ja: japaneseCommon, it: italianCommon, ru: russianCommon, bg: bulgarianCommon, sr: serbianCommon, mk: macedonianCommon }
 
 export default function GlobalError() {
     // This replaces the root layout, so the theme class next-themes put on <html> would be dropped.
