@@ -1,5 +1,6 @@
 import { z } from 'zod'
 
+import { addonSlugSchema } from './addons.js'
 import { EVERY_WEEKS_MAX } from './schedule-weeks.js'
 
 // A coworker's scheduled tasks and triggers as one list, the way the web's Routines tile groups them.
@@ -16,6 +17,8 @@ export const routineViewSchema = z.object({
     cronLabel: z.string().nullable(),
     runAt: z.string().nullable(),
     timezone: z.string().nullable(),
+    // The add-on a trigger belongs to: it is set there, and is not deleted on its own.
+    addon: addonSlugSchema.nullable().optional(),
 })
 export type RoutineView = z.infer<typeof routineViewSchema>
 

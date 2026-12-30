@@ -2,7 +2,7 @@ import 'server-only'
 import { actorFromContext, agentRowIdOf, assertAgentAccess, COWORKER_NOT_FOUND } from '@/app/api/_auth/access'
 import { assertPermissionOnAgent } from '@/app/api/_auth/permissions'
 import { AuthorizationError } from '@/app/api/_auth/errors'
-import { agentKindOfEngineId, agentKindPolicy } from '@rerun/contracts'
+import { addonSlugSchema, agentKindOfEngineId, agentKindPolicy } from '@rerun/contracts'
 import { FOREMAN_NAME_MAX, sanitizeForemanName } from '@/lib/foreman/name'
 import { saveForemanName } from '@/lib/foreman/profile'
 import { ApiError } from '@/lib/api-error'
@@ -10,10 +10,11 @@ import { AppError, refusal } from '@/lib/i18n/action-error'
 import type { WorkspaceContext } from '@/app/api/_auth/ownership'
 import type { EngineSchedule, EngineTrigger } from '@/lib/engine/types'
 import { deleteAgent, renameAgent, setAgentLook } from '@/app/api/_services/agent.service'
+import { deleteAgentTrigger, listAgentTriggers, readAgentTrigger, updateAgentTrigger } from '@/app/api/_services/agent-triggers.service'
 import { adoptEngineSession } from '@/app/api/_services/conversation.service'
 import { resolveAgentTarget } from '@/app/api/_services/chat.service'
 import { patchNotificationPrefs, readNotificationPrefs } from '@/app/api/_services/notification-prefs.service'
-import { agentDataBase, deleteSchedule, deleteTrigger, EngineRequestError, engineRefusal, getAgent, getSchedule, getTrigger, listFiles, listSchedules, listSkillSummaries, listTriggers, readDbTableRows, runScheduleNow, SPACE_DATA_BASE, supportsScheduleRename, supportsScheduleWeeks, updateSchedule, updateTrigger } from '@/lib/engine/client'
+import { agentDataBase, deleteSchedule, EngineRequestError, engineRefusal, getAgent, getSchedule, listFiles, listSchedules, listSkillSummaries, readDbTableRows, runScheduleNow, SPACE_DATA_BASE, supportsScheduleRename, supportsScheduleWeeks, updateSchedule } from '@/lib/engine/client'
 import { isSetupPending } from '@/lib/engine/setup-pending'
 import { recipientLocale } from '@/lib/i18n/recipient-locale'
 import { translatorFor } from '@/lib/i18n/server-translator'
@@ -57,7 +58,7 @@ async function cronLabeler(ctx: WorkspaceContext, schedules: EngineSchedule[]): 
 }
 
 const scheduleView = (schedule: EngineSchedule, label: CronLabeler) => ({ kind: 'schedule' as const, slug: schedule.slug, name: schedule.name, enabled: schedule.enabled, cronLabel: label(schedule), runAt: schedule.runAt, timezone: schedule.timezone })
-const triggerView = (trigger: EngineTrigger) => ({ kind: 'trigger' as const, slug: trigger.slug, name: trigger.name, enabled: trigger.enabled, cronLabel: null, runAt: null, timezone: null })
+const triggerView = (trigger: EngineTrigger) => ({ kind: 'trigger' as const, slug: trigger.slug, name: trigger.name, enabled: trigger.enabled, cronLabel: null, runAt: null, timezone: null, addon: addonSlugSchema.safeParse(trigger.managedBy).data ?? null })
 
 // The phone shows scheduled tasks and triggers in one list, and an organization closes each on its own
 // (Routines, Incoming webhooks), as on the web: the list keeps what is open, a closed kind is a 403.
@@ -81,7 +82,7 @@ export async function listCoworkerRoutines(ctx: WorkspaceContext, agentId: strin
     const [schedulesOpen, triggersOpen] = await Promise.all([kindOpen(ctx, 'schedule'), kindOpen(ctx, 'trigger')])
     if (!schedulesOpen && !triggersOpen) throw new FeatureUnavailableError()
     const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'use', actorFromContext(ctx))
-    const [schedules, triggers] = await Promise.all([schedulesOpen ? listSchedules(conn, engineAgentId) : [], triggersOpen ? listTriggers(conn, engineAgentId) : []])
+    const [schedules, triggers] = await Promise.all([schedulesOpen ? listSchedules(conn, engineAgentId) : [], triggersOpen ? listAgentTriggers(agentId, actorFromContext(ctx)) : []])
     const label = await cronLabeler(ctx, schedules)
     return { routines: [...schedules.map(schedule => scheduleView(schedule, label)), ...triggers.map(triggerView)] }
 }
@@ -91,7 +92,7 @@ export async function getCoworkerRoutine(ctx: WorkspaceContext, agentId: string,
     await assertRoutineKindOpen(ctx, kind)
     const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'use', actorFromContext(ctx))
     if (kind === 'trigger') {
-        const trigger = await onRoutine(() => getTrigger(conn, engineAgentId, slug))
+        const trigger = await onRoutine(() => readAgentTrigger(agentId, slug, actorFromContext(ctx)))
         return { ...triggerView(trigger), cron: null, everyWeeks: null, weeksFrom: null, body: trigger.body, script: false, canRename: false }
     }
     const [schedule, canRename] = await Promise.all([onRoutine(() => getSchedule(conn, engineAgentId, slug)), supportsScheduleRename(conn)])
@@ -109,7 +110,7 @@ export async function updateCoworkerRoutine(ctx: WorkspaceContext, agentId: stri
     if (kind === 'trigger') {
         // A trigger's name is set where it is created: the engine renames none.
         if ([name, cron, runAt, everyWeeks].some(value => value !== undefined)) throw new ApiError(400, refusal('updateScheduleFailed'))
-        await onRoutine(() => updateTrigger(conn, engineAgentId, slug, { enabled, body }))
+        await onRoutine(() => updateAgentTrigger(agentId, slug, { enabled, body }, actorFromContext(ctx)))
         return
     }
     if (body !== undefined) {
@@ -126,7 +127,7 @@ export async function updateCoworkerRoutine(ctx: WorkspaceContext, agentId: stri
 export async function deleteCoworkerRoutine(ctx: WorkspaceContext, agentId: string, kind: RoutineKind, slug: string): Promise<void> {
     await assertRoutineKindOpen(ctx, kind)
     const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'coworkers.edit', actorFromContext(ctx))
-    await onRoutine(() => (kind === 'schedule' ? deleteSchedule(conn, engineAgentId, slug) : deleteTrigger(conn, engineAgentId, slug)))
+    await onRoutine(() => (kind === 'schedule' ? deleteSchedule(conn, engineAgentId, slug) : deleteAgentTrigger(agentId, slug, actorFromContext(ctx))))
 }
 
 export async function listCoworkerSkills(ctx: WorkspaceContext, agentId: string): Promise<SkillSummariesView> {

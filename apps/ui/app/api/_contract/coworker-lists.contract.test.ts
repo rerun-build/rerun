@@ -184,7 +184,7 @@ describe('a coworker in the mobile app', () => {
         it('reads one trigger, with no cron', async () => {
             const { GET } = await import('@/app/api/v1/agents/[id]/routines/[kind]/[slug]/route')
             const res = await callRoute(GET, mobileApi.getAgentRoutine, { params: { id: SCOUT, kind: 'trigger', slug: 'new-lead' } })
-            expect(await expectContract(mobileApi.getAgentRoutine, res)).toMatchObject({ kind: 'trigger', cron: null, body: 'Qualify the lead in the payload.' })
+            expect(await expectContract(mobileApi.getAgentRoutine, res)).toMatchObject({ kind: 'trigger', cron: null, body: 'Qualify the lead in the payload.', addon: null })
         })
 
         it('answers a routine the engine does not have as missing', async () => {

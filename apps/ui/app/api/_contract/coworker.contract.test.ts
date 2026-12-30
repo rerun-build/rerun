@@ -166,7 +166,7 @@ describe('a coworker in the mobile app', () => {
             try {
                 Object.assign(state.rows.agents.find(row => (row as { id: string }).id === SCOUT)!, { email_local_part: 'scout.k7f2' })
                 await expectContract(mobileApi.updateAgentEmailLevel, await callRoute(PATCH, mobileApi.updateAgentEmailLevel, { params: { id: SCOUT }, body: { level: 'strict' } }))
-                expect(state.db?.writes('agents')).toContainEqual(expect.objectContaining({ method: 'update', payload: { email_level: 'strict' } }))
+                expect(state.db?.writes('agents')).toContainEqual(expect.objectContaining({ method: 'update', payload: { email_level: 'strict', email_level_when_on: null } }))
                 await expectContract(mobileApi.updateAgentEmailLevel, await callRoute(PATCH, mobileApi.updateAgentEmailLevel, { params: { id: SCOUT }, body: { level: 'loud' as 'off' } }), 400)
 
                 await expectContract(mobileApi.newAgentEmailAddress, await callRoute(POST, mobileApi.newAgentEmailAddress, { params: { id: SCOUT } }))

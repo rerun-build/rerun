@@ -55,6 +55,7 @@ const CALL_NEEDS: Partial<Record<MobileCall, FeatureNeed>> = {
     addVaultSecret: { feature: 'vault' },
     addVaultApi: { feature: 'vault' },
     replaceVaultValues: { feature: 'vault' },
+    setAddonCoworker: connectApps,
     getPaidApp: connectApps,
     connectPaidAppAccount: connectApps,
     disconnectPaidAppAccount: connectApps,
