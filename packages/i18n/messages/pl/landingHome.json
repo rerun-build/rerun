@@ -1,0 +1,850 @@
+{
+    "hero": {
+        "title": {
+            "lead": "<chip>Coworkerzy AI</chip> <nowrap>dla twojej firmy.</nowrap>",
+            "leadTeam": "<chip>Zespół AI</chip> <nowrap>dla twojej firmy.</nowrap>",
+            "tail": "Działają na każdym AI."
+        },
+        "subtitle": "Chatboty mówią, co zrobić. Coworkerzy AI to robią. Podłącz do Rerun LLM, za który już płacisz, i daj im pracę.",
+        "cta": "Wypróbuj 5 dni za {price}",
+        "productHuntAlt": "Wesprzyj Rerun na Product Hunt",
+        "trust": "{count, number}+ użytkowników ufa Rerun w swojej firmie",
+        "pillLeads": {
+            "jobs": "Zatrudnij:",
+            "tasks": "Zatrudnij coworkera, który",
+            "sectors": "Rerun dla:"
+        },
+        "tiles": {
+            "tour-research": {
+                "job": "Handlowiec B2B",
+                "pill": "Handlowiec",
+                "task": "Szuka klientów"
+            },
+            "tour-social": {
+                "job": "Community manager",
+                "pill": "Community manager",
+                "task": "Publikuje posty"
+            },
+            "tour-docs": {
+                "job": "Obsługa klienta",
+                "pill": "Obsługa klienta",
+                "task": "Odpisuje na maile"
+            },
+            "tour-invoices": {
+                "job": "Asystent zarządu",
+                "pill": "Asystent zarządu",
+                "task": "Ogarnia papiery"
+            },
+            "tour-watch": {
+                "job": "Analityk rynku",
+                "pill": "Analityk rynku",
+                "task": "Śledzi konkurencję"
+            },
+            "tour-writer": {
+                "job": "Content marketer"
+            },
+            "tour-desk": {
+                "job": "Analityk przychodów"
+            }
+        },
+        "boxes": {
+            "tour-marketing": "Marketing",
+            "tour-sales": "Sprzedaż",
+            "tour-ops": "Admin"
+        },
+        "handoffs": {
+            "handoff-marketing-sales": "Wczorajszy post dał 14 zapytań. Cztery ze służbowym mailem.",
+            "handoff-marketing-ops": "Case study Acme wychodzi w czwartek. Czy ich faktura już jest?"
+        },
+        "sources": {
+            "lead": "Działa z subskrypcją, za którą już płacisz",
+            "router": "albo dowolny inny model, przez<router></router>",
+            "also": "Działa też na",
+            "openSource": "Modele open source"
+        },
+        "tools": {
+            "title": "<chip>Coworkerzy</chip> pracują na twoich narzędziach.",
+            "count": "{count, number}+ integracji"
+        },
+        "screen": {
+            "hint": {
+                "tap": "Stuknij coworkera i zobacz go w akcji",
+                "click": "Kliknij coworkera, by zobaczyć pracę, albo zapytaj Chief of Staff"
+            },
+            "inboxSettings": "Preferencje: dostępne w twoim workspace",
+            "useCases": {
+                "find-leads": {
+                    "label": "Szukaj leadów",
+                    "ask": "Znajdź firmy SaaS we Francji, które właśnie zaczęły zatrudniać handlowców.",
+                    "request": "Po usunięciu firm z HubSpot zostało 26. Jak ułożyć ranking?"
+                },
+                "post-on-social": {
+                    "label": "Publikuj posty",
+                    "ask": "Zrób z wpisu z tego tygodnia posty na X i Instagram.",
+                    "request": "Dwa otwarcia wątku. Które brzmi jak ty?"
+                },
+                "reply-to-customers": {
+                    "label": "Odpisuj klientom",
+                    "ask": "Co rano przejrzyj skrzynkę wsparcia i przygotuj, co się da.",
+                    "request": "Wyślij 31 gotowych odpowiedzi"
+                },
+                "handle-admin": {
+                    "label": "Ogarnij papiery",
+                    "ask": "Co noc uzgadniaj faktury. Budź mnie tylko, gdy utkniesz.",
+                    "request": "W nocy trzy faktury się nie zgodziły, razem 4210 $. Acme i Northwind mają wygasłe karty, więc bez nowej metody płatności nie ponowię obciążenia."
+                },
+                "track-sales": {
+                    "label": "Śledź sprzedaż",
+                    "ask": "W każdy poniedziałek przed naradą sprzedaży przejrzyj lejek. Powiedz, czy dowieziemy cel.",
+                    "request": "Wyślij 2 przypomnienia"
+                },
+                "watch-competitors": {
+                    "label": "Obserwuj konkurencję",
+                    "ask": "Daj znać, gdy trójka naszych konkurentów zmieni coś ważnego.",
+                    "request": "Takie zmiany zgłaszać od razu, gdy je widzę, czy zbiorczo?"
+                },
+                "create-content": {
+                    "label": "Twórz treści",
+                    "ask": "Napisz artykuł tygodnia pod frazę, przy której najbliżej nam do czołówki.",
+                    "request": "„Orkiestracja agentów” jest na 11. miejscu, 2400 wyszukiwań miesięcznie. Przerobić obecny wpis czy napisać nowy?"
+                }
+            },
+            "scripts": {
+                "find-leads": {
+                    "steps": {
+                        "1": "Czytam ogłoszenia na LinkedIn",
+                        "2": "Porównuję z twoim ICP",
+                        "3": "Sprawdzam twój CRM"
+                    },
+                    "say": "Z 62 ogłoszeń zostało 26 firm, po odrzuceniu tych, z którymi już rozmawiacie.",
+                    "checks": {
+                        "linkedin": "Przeczytane ogłoszenia: 62",
+                        "apollo": "Wzbogacone firmy: 38",
+                        "hubspot": "12 odrzuconych · już twoje"
+                    },
+                    "found": "26 firm, 3 najlepiej dopasowane",
+                    "cards": {
+                        "forma": {
+                            "name": "Forma",
+                            "meta": "Head of Sales",
+                            "line": "Zatrudnia 2 account executives"
+                        },
+                        "northstar": {
+                            "name": "Northstar",
+                            "meta": "Dyrektor sprzedaży",
+                            "line": "Buduje zespół sprzedaży w Paryżu"
+                        },
+                        "arc-labs": {
+                            "name": "Arc Labs",
+                            "meta": "VP Sales",
+                            "line": "Zatrudnia 3 SDR"
+                        }
+                    },
+                    "relay": "Northstar dwie godziny temu obniżył plan podstawowy do 59 $. Warto od tego zacząć.",
+                    "reply": "Top 3 wygląda dobrze. Dodaj je do HubSpot i powtarzaj co poniedziałek.",
+                    "routine": "Co poniedziałek o 9:00, tylko nowe firmy"
+                },
+                "post-on-social": {
+                    "steps": {
+                        "1": "Czytam artykuł z tego tygodnia",
+                        "2": "Rysuję 5 slajdów karuzeli",
+                        "3": "Kolejkuję oba posty"
+                    },
+                    "say": "Jeden artykuł, dwa posty: wątek na X dziś, karuzela z pięciu slajdów jutro o 9:00.",
+                    "checks": {
+                        "canva": "Zaprojektowane slajdy: 5",
+                        "buffer": "Zaplanowane posty: 2"
+                    },
+                    "found": "2 posty czekają na twoje OK",
+                    "cards": {
+                        "x": {
+                            "name": "Wątek na X",
+                            "meta": "Dziś",
+                            "line": "Zaczyna od 20 zgłoszeń, które wracają w kółko"
+                        },
+                        "instagram": {
+                            "name": "Instagram",
+                            "meta": "Jutro, 9:00",
+                            "line": "5 slajdów, po jednej myśli"
+                        }
+                    },
+                    "relay": "Artykuł wyszedł godzinę temu. Karuzela powstała prosto z niego.",
+                    "reply": "Oba dobre. Rób tak po każdym artykule.",
+                    "routine": "Po każdym opublikowanym artykule"
+                },
+                "reply-to-customers": {
+                    "steps": {
+                        "1": "Czytam 34 nieprzeczytane wątki",
+                        "2": "Szukam w dokumentacji",
+                        "3": "Sprawdzam nasze wcześniejsze odpowiedzi"
+                    },
+                    "say": "31 z 34 ma już szkice oparte na naszych wcześniejszych odpowiedziach. Te trzy są dla ciebie.",
+                    "checks": {
+                        "gmail": "34 wątki przeczytane · 31 szkiców",
+                        "notion": "Pasujące artykuły pomocy: 19",
+                        "intercom": "Wykorzystane stare rozmowy: 7"
+                    },
+                    "found": "3 wątki dla ciebie",
+                    "cards": {
+                        "refund": {
+                            "name": "Zwrot #1042",
+                            "meta": "Czeka 2 dni",
+                            "line": "Sporna płatność, poza regulaminem"
+                        },
+                        "renewal": {
+                            "name": "Odnowienie umowy",
+                            "meta": "Czeka 1 dzień",
+                            "line": "Prosi o własne SLA"
+                        },
+                        "export": {
+                            "name": "Eksport danych",
+                            "meta": "Czeka 4 godziny",
+                            "line": "Zapisy prawne, nie będę zgadywać"
+                        }
+                    },
+                    "relay": "Zwrot do #1042 nie przeszedł w banku, wstrzymaj ten wątek, aż go zamknę.",
+                    "reply": "Wyślij te 31. Te trzy biorę na siebie.",
+                    "routine": "Co rano o 7:30, tylko trudne przypadki"
+                },
+                "handle-admin": {
+                    "steps": {
+                        "1": "Sprawdzam 148 opłaconych faktur",
+                        "2": "Porównuję je z bankiem",
+                        "3": "Archiwizuję każdy paragon"
+                    },
+                    "say": "Wszystkie 148 potwierdzeń w archiwum, tylko trzy faktury się nie zgadzają, razem 4210 $.",
+                    "checks": {
+                        "stripe": "Uzgodnione faktury: 148",
+                        "mercury": "Dopasowane przelewy: 141",
+                        "gmail": "Zapisane paragony: 148"
+                    },
+                    "found": "3 faktury, utknęło 4210 $",
+                    "cards": {
+                        "acme": {
+                            "name": "Acme",
+                            "meta": "#1042",
+                            "line": "Karta wygasła, nie mogę ponowić obciążenia"
+                        },
+                        "northwind": {
+                            "name": "Northwind",
+                            "meta": "#1057",
+                            "line": "Karta wygasła, potrzebna nowa"
+                        },
+                        "halden": {
+                            "name": "Halden Group",
+                            "meta": "#1061",
+                            "line": "Przelew niższy o 120 $"
+                        }
+                    },
+                    "relay": "Brakujące 120 $ od Halden to opłata ich banku, nie niedopłata. Można zamknąć.",
+                    "reply": "To zamknij Halden. Dwie pozostałe ścigaj co noc.",
+                    "routine": "Co noc o 2:00, budzę cię tylko, gdy utknę"
+                },
+                "track-sales": {
+                    "steps": {
+                        "1": "Czytam 38 otwartych szans",
+                        "2": "Sprawdzam ostatnią aktywność każdej szansy",
+                        "3": "Piszę przypomnienia dla opiekunów"
+                    },
+                    "say": "Wygrane 42 tys. $, prognoza 31 tys. $: brakuje 17 tys. $ z 90 tys. $.",
+                    "checks": {
+                        "deals": "Przeczytane szanse: 38",
+                        "activity": "2 ciche od 14+ dni",
+                        "gmail": "Szkice przypomnień: 2"
+                    },
+                    "found": "3 szanse przesądzą o kwartale",
+                    "cards": {
+                        "larchmont": {
+                            "name": "Larchmont Freight",
+                            "meta": "14 000 $",
+                            "line": "Etap oferty, największa z trzech"
+                        },
+                        "halvorsen": {
+                            "name": "Halvorsen Dental",
+                            "meta": "9500 $",
+                            "line": "W negocjacjach, najbliżej finału"
+                        },
+                        "brightline": {
+                            "name": "Brightline Studio",
+                            "meta": "8000 $",
+                            "line": "Demo za nami, wciąż najwcześniejszy etap"
+                        }
+                    },
+                    "relay": "Brightline po demo prosi o ofertę. Piszę ją dzisiaj.",
+                    "reply": "Wyślij oba. Rób tak co poniedziałek przed naradą.",
+                    "routine": "Co poniedziałek o 8:00, przed naradą"
+                },
+                "watch-competitors": {
+                    "steps": {
+                        "1": "Sprawdzam ponownie 3 cenniki",
+                        "2": "Szukam nowych premier",
+                        "3": "Porównuję 212 luk w frazach"
+                    },
+                    "say": "Ruszył tylko jeden z trzech i to ten, który cię kosztuje: cennik Northstar.",
+                    "checks": {
+                        "firecrawl": "Przejrzane cenniki: 3",
+                        "producthunt": "Znaleziona premiera: 1",
+                        "semrush": "Porównane luki w frazach: 212"
+                    },
+                    "found": "3 konkurentów, 1 realna zmiana",
+                    "cards": {
+                        "northstar": {
+                            "name": "Northstar",
+                            "meta": "2 godziny temu",
+                            "line": "Plan podstawowy z 79 $ na 59 $, doszedł darmowy"
+                        },
+                        "cobalt": {
+                            "name": "Cobalt",
+                            "meta": "Wczoraj",
+                            "line": "Uruchomił katalog integracji"
+                        },
+                        "tenley": {
+                            "name": "Tenley",
+                            "meta": "Sprawdzone dziś",
+                            "line": "Bez zmian, cennik nietknięty"
+                        }
+                    },
+                    "relay": "Już przerabiam nasz cennik pod ich 59 $. Szkic będzie do wieczora.",
+                    "reply": "O zmianach cen dawaj znać w ciągu godziny.",
+                    "routine": "Ceny w ciągu godziny, reszta w piątek"
+                },
+                "create-content": {
+                    "steps": {
+                        "1": "Czytam 1204 zapytania z wyszukiwarki",
+                        "2": "Otwieram 3 najlepsze wyniki",
+                        "3": "Przerabiam wpis"
+                    },
+                    "say": "Przerobiłem obecny wpis, zamiast pisać nowy, który byłby w rankingu za nim.",
+                    "checks": {
+                        "searchConsole": "Przeczytane zapytania: 1204",
+                        "firecrawl": "Otwarte wyniki: 3 najlepsze",
+                        "notion": "Napisane słowa: 1850"
+                    },
+                    "found": "1 szkic, 1850 słów",
+                    "cards": {
+                        "orchestration": {
+                            "name": "Orkiestracja",
+                            "meta": "Pozycja 11",
+                            "line": "2400 wyszukiwań miesięcznie, dziś druga strona"
+                        },
+                        "rewrite": {
+                            "name": "Nowa wersja",
+                            "meta": "1850 słów",
+                            "line": "Oparta na 3 pytaniach z pierwszej strony"
+                        }
+                    },
+                    "relay": "Northstar od dwóch dni pojawia się na tę frazę. Warto przerobić wpis.",
+                    "reply": "Publikuj. To samo w każdy wtorek.",
+                    "routine": "Co wtorek o 10:00, najbliższa fraza"
+                }
+            },
+            "chat": {
+                "customer": "Klient",
+                "routineCreated": "Utworzono rutynę · {routine}",
+                "relayFrom": "Wiadomość od: {agent}",
+                "wantTitle": "Chcesz takiego coworkera jak {name}?",
+                "wantBody": "Twój, na twoich aplikacjach, 5 dni za {price}.",
+                "start": "Zacznij z tym coworkerem"
+            },
+            "panel": {
+                "chats": "Czaty",
+                "card": "Karta coworkera",
+                "close": "Zamknij coworkera",
+                "newConversation": "Nowa rozmowa"
+            },
+            "foreman": {
+                "newTask": "Nowe zadanie",
+                "unknown": "Nieznany coworker",
+                "running": {
+                    "prompt": "Co jest teraz w toku?",
+                    "tool": "Lista coworkerów",
+                    "toolResult": "Coworkerzy: {count}",
+                    "answer": "Teraz pracuje **3 coworkerów**. {writer} pisze artykuł z tego tygodnia, {research} wzbogaca 40 nowych leadów, a {invoices} przegląda zaległe faktury."
+                },
+                "waiting": {
+                    "prompt": "Kto na mnie czeka?",
+                    "tool": "Odczyt powiadomień",
+                    "toolResult": "Otwarte: {count}",
+                    "answer": "Na ciebie **{count, plural, one {czeka # coworker} few {czekają # coworkerzy} many {czeka # coworkerów} other {czeka # coworkera}}**. Najdłużej {name}: {message}",
+                    "empty": "Teraz nikt. Skrzynka powiadomień pusta, a każdy coworker pracuje lub już skończył."
+                },
+                "handoff": {
+                    "prompt": "Niech {writer} zrobi brief: {social}",
+                    "ask": "Niech {writer} przekaże brief o artykule tygodnia. Odbiorca: {social}.",
+                    "plan": "Artykuł to działka: {writer}, a publikacja to działka: {social}. Przekazuję to dalej, zamiast pisać od nowa.",
+                    "tool": "Wiadomość do: {writer}",
+                    "toolResult": "wysłano",
+                    "answer": "Gotowe. {writer} przekazuje szkic dalej do: {social}. Powstanie z niego post na LinkedIn i wątek na X."
+                },
+                "routines": {
+                    "chase-overdue": {
+                        "name": "Ściganie zaległych faktur",
+                        "frequency": "Co 4 godziny"
+                    },
+                    "enrich-leads": {
+                        "name": "Wzbogacanie leadów",
+                        "frequency": "Co godzinę"
+                    },
+                    "overnight-tickets": {
+                        "name": "Odpowiedzi na nocne zgłoszenia",
+                        "frequency": "Codziennie o 7:00"
+                    },
+                    "competitor-digest": {
+                        "name": "Dzienny przegląd konkurencji",
+                        "frequency": "Codziennie o 8:00"
+                    },
+                    "morning-thread": {
+                        "name": "Publikacja porannego wątku",
+                        "frequency": "Codziennie o 9:00"
+                    },
+                    "pipeline-digest": {
+                        "name": "Przegląd lejka",
+                        "frequency": "Codziennie o 17:00"
+                    },
+                    "weekly-seo": {
+                        "name": "Tygodniowy raport SEO",
+                        "frequency": "Co tydzień o 8:00"
+                    },
+                    "churn-review": {
+                        "name": "Miesięczny przegląd churnu",
+                        "frequency": "Co miesiąc, 1. dnia o 9:00"
+                    }
+                }
+            },
+            "classic": {
+                "search": "Szukaj",
+                "inbox": "Skrzynka",
+                "coworkers": "Coworkerzy",
+                "chiefOfStaff": "Chief of Staff",
+                "chiefOfStaffLine": "Zapytaj o wszystko o zespole",
+                "recent": "Ostatnie",
+                "byBox": "Według Box",
+                "back": "Wstecz"
+            }
+        },
+        "lines": {
+            "plans": "Podłącz do Rerun subskrypcję <keep><chatgpt>ChatGPT</chatgpt>,</keep> <keep><claude>Claude</claude>,</keep> <keep><grok>Grok</grok> lub</keep> <copilot>Microsoft 365 Copilot</copilot>.",
+            "work": "Coworkerzy szukają leadów, tworzą treści, ogarniają papiery i dużo więcej, cały dzień, nawet przy zamkniętym laptopie."
+        },
+        "reviews": {
+            "worthTenThousand": {
+                "value": "10 000 $",
+                "label": "tyle daje plan Claude za 120 $"
+            },
+            "notTechnical": {
+                "value": "2",
+                "label": "zastąpione narzędzia do automatyzacji"
+            },
+            "threeTimes": {
+                "value": "3×",
+                "label": "większa produktywność"
+            }
+        },
+        "demoTitle": "Rerun, aplikacja"
+    },
+    "cases": {
+        "title": "Zatrudnij <keep><chip>Coworkerów</chip> AI</keep>",
+        "industriesLead": "Dla:",
+        "industries": {
+            "agency": "Agencja",
+            "freelancer": "Freelancer",
+            "ecommerce": "E-commerce",
+            "real-estate": "Nieruchomości",
+            "startup": "Startup",
+            "other": "Inne"
+        },
+        "create": "Stwórz własnego Coworkera",
+        "quoteByline": "<author>{name}</author>, {role} w {company}",
+        "quoted": "„{quote}”",
+        "card": {
+            "tasks": "· {count, plural, one {# zadanie} few {# zadania} many {# zadań} other {# zadania}}",
+            "noApps": "Bez żadnych aplikacji",
+            "apps": "Aplikacje: {list}",
+            "run": "Uruchom coworkera"
+        }
+    },
+    "coworker": {
+        "label": "Skąd ich siła",
+        "title": "<keep><chip>Coworkerzy</chip></keep> to koledzy z zespołu z supermocami.",
+        "traits": {
+            "delivers": {
+                "title": "Robią prawdziwą robotę.",
+                "body": "Połączeni z {count, number}+ narzędziami i danymi, do których ChatGPT i Claude same nie sięgną."
+            },
+            "tools": {
+                "title": "Pracuje na komputerze jak człowiek",
+                "body": "Otwiera aplikacje na własnym ekranie i klika po nich, nawet tych bez integracji."
+            },
+            "always": {
+                "title": "Działa 24/7 na własnej maszynie",
+                "body": "Noce, weekendy, zamknięty laptop: działa dalej. Twój śpi, jego maszyna nigdy."
+            },
+            "asks": {
+                "title": "Samodzielny, aż trzeba zgody",
+                "body": "Działa sam i zatrzymuje się przed ważnym krokiem. Zgodę może dać każdy z zespołu."
+            },
+            "together": {
+                "title": "Coworkerzy grają zespołowo",
+                "body": "Jeden znajduje leady, drugi do nich pisze, trzeci wpisuje je do CRM."
+            }
+        },
+        "subjectJob": "Księgowy",
+        "delivers": {
+            "ask": "Znajdź 50 leadów podobnych do naszych najlepszych klientów i dodaj je do HubSpot.",
+            "steps": {
+                "deals": {
+                    "label": "Przeczytane wygrane szanse: 42",
+                    "elapsed": "6 s"
+                },
+                "screen": {
+                    "label": "Przesiane firmy: 312, zostało 50 najbliższych",
+                    "elapsed": "1 min 12 s"
+                },
+                "verify": {
+                    "label": "47 służbowych e-maili sprawdzonych, zero zgadywania",
+                    "elapsed": "48 s"
+                },
+                "create": {
+                    "label": "Utworzone leady: 50, opiekun: ty",
+                    "elapsed": "19 s"
+                }
+            },
+            "table": {
+                "name": "Leady",
+                "noun": "leady",
+                "company": "Firma",
+                "contact": "Kontakt",
+                "fit": "Dlaczego pasuje",
+                "rows": {
+                    "alvera": {
+                        "company": "Alvera Logistics",
+                        "contact": "Camille Perrin · COO",
+                        "fit": "Twoja skala, twój stack"
+                    },
+                    "northbay": {
+                        "company": "Northbay Freight",
+                        "contact": "Tom Vasquez · Head of Ops",
+                        "fit": "Świeżo na Shopify"
+                    },
+                    "kerio": {
+                        "company": "Kerio Supply",
+                        "contact": "Lena Haas · Supply lead",
+                        "fit": "4 mln € rundy w styczniu"
+                    },
+                    "portside": {
+                        "company": "Portside Group",
+                        "contact": "Marc Dubreuil · CFO",
+                        "fit": "Po odejściu od rywala"
+                    },
+                    "mairon": {
+                        "company": "Mairon & Co",
+                        "contact": "Sofia Lindqvist · CEO",
+                        "fit": "Pasuje, brak e-maila"
+                    }
+                }
+            },
+            "reply": "50 leadów w HubSpot, dobranych pod 42 wygrane szanse. 47 ma sprawdzony służbowy e-mail. Przy trzech się nie udało, więc pole zostaje puste zamiast zgadywania."
+        },
+        "tools": {
+            "windowTitle": "Odebrane - Gmail - Chromium",
+            "tab": "Odebrane (12)",
+            "available": "Dostępne aplikacje: <strong>{count, number}</strong>",
+            "gmail": {
+                "search": "Szukaj w poczcie",
+                "compose": "Utwórz",
+                "folders": {
+                    "inbox": "Odebrane",
+                    "starred": "Z gwiazdką",
+                    "snoozed": "Odłożone",
+                    "sent": "Wysłane",
+                    "drafts": "Wersje robocze"
+                },
+                "threads": {
+                    "invoice4412": {
+                        "subject": "Faktura #4412",
+                        "preview": "- termin minął 14 dni temu, brak płatności",
+                        "at": "09:12"
+                    },
+                    "payment": {
+                        "subject": "Płatność otrzymana",
+                        "preview": "- dzięki, #4408 już opłacona",
+                        "at": "08:40"
+                    },
+                    "summary": {
+                        "subject": "Podsumowanie tygodnia",
+                        "preview": "- zebrano 14 208 € z 62 płatności",
+                        "at": "07:55"
+                    },
+                    "statement": {
+                        "subject": "Wyciąg gotowy",
+                        "preview": "- wrzesień 2026 można już pobrać",
+                        "at": "1 paź"
+                    },
+                    "vat": {
+                        "subject": "Szkic deklaracji VAT",
+                        "preview": "- 3 wpisy bez kategorii przed złożeniem",
+                        "at": "30 wrz"
+                    },
+                    "invoice4390": {
+                        "subject": "Faktura #4390 opłacona",
+                        "preview": "- potwierdzenie w załączniku, dziękujemy",
+                        "at": "28 wrz"
+                    },
+                    "payout": {
+                        "subject": "Wypłata w drodze",
+                        "preview": "- 3912 € dotrze 3 października",
+                        "at": "27 wrz"
+                    },
+                    "card": {
+                        "subject": "Wyciąg z karty",
+                        "preview": "- 48 transakcji z września do uzgodnienia",
+                        "at": "25 wrz"
+                    },
+                    "invoice4377": {
+                        "subject": "Faktura #4377 rozliczona",
+                        "preview": "- nic do zrobienia, w archiwum",
+                        "at": "24 wrz"
+                    }
+                },
+                "newMessage": "Nowa wiadomość",
+                "to": "Do",
+                "subject": "Trzecie przypomnienie: faktura #4412",
+                "typed1": "Cześć, faktura #4412: 14 dni po terminie.",
+                "typed2": "Kiedy możemy liczyć na przelew?",
+                "send": "Wyślij",
+                "sent": "Wiadomość wysłana",
+                "undo": "Cofnij",
+                "view": "Zobacz wiadomość"
+            }
+        },
+        "apps": {
+            "caption": "{count, number}+ aplikacji i dowolny serwer MCP",
+            "beyond": "+{count, number}"
+        }
+    },
+    "workspaces": {
+        "your-company": {
+            "name": "Twoja firma",
+            "crew": "6 coworkerów · Marketing, Finanse, Admin"
+        },
+        "your-second-company": {
+            "name": "Twoja druga firma",
+            "crew": "3 coworkerów · Sprzedaż, Wsparcie"
+        },
+        "your-side-project": {
+            "name": "Twój projekt po godzinach",
+            "crew": "1 coworker · Treści"
+        }
+    },
+    "jobs": {
+        "title": "Daj każdemu <chip>Coworkerowi</chip> <end>pracę.</end>",
+        "lead": "Coworkerzy to agenci AI dla każdej firmy. Zacznij od pracy, którą dostałby nowy pracownik."
+    },
+    "abilities": {
+        "title": "Każdy <chip>Coworker</chip> jest samodzielny.",
+        "items": {
+            "memory": {
+                "title": "Własna pamięć",
+                "line": "Pamięta to, co powiesz raz: klientów, twój ton i czego więcej nie robić."
+            },
+            "skills": {
+                "title": "Własne umiejętności",
+                "line": "Spisane kroki pracy. Naucz go nowej, a będzie ją robić za każdym razem tak samo."
+            },
+            "apps": {
+                "title": "Własne aplikacje",
+                "line": "Narzędzia połączone raz: sam się loguje i w nich pracuje."
+            },
+            "computer": {
+                "title": "Własny komputer",
+                "line": "Własny ekran w chmurze, by otwierać aplikacje i klikać w nich jak człowiek."
+            }
+        },
+        "card": {
+            "share": "Udostępnij",
+            "apps": "Aplikacje",
+            "skills": "Umiejętności",
+            "knowledge": "Wiedza",
+            "routines": "Rutyny",
+            "files": "Pliki",
+            "database": "Baza danych",
+            "working": "Pracuje na swoim komputerze",
+            "activity": "Aktywność",
+            "settings": "Ustawienia",
+            "delete": "Usuń tego coworkera"
+        },
+        "hubspot": {
+            "contacts": "Kontakty",
+            "search": "Szukaj",
+            "create": "Utwórz kontakt",
+            "name": "Nazwa",
+            "company": "Firma",
+            "jobTitle": "Stanowisko",
+            "stage": "Etap",
+            "lead": "Lead"
+        }
+    },
+    "everywhere": {
+        "title": "Nocna zmiana, która pracuje, gdy śpisz.",
+        "line": "Działa w chmurze. Wróć do tego na każdym ekranie.",
+        "receivable": "Należności",
+        "notes": {
+            "assistant": "Plan dnia gotowy. Pierwsza rozmowa o 10, z notatkami.",
+            "sales": "12 maili gotowych. Mogę je wysłać?",
+            "receivable": "6 faktur z przypomnieniem, 4210 $ w drodze.",
+            "support": "31 zgłoszeń z odpowiedzią. 2 zwroty czekają na zgodę."
+        },
+        "get": "Pobierz",
+        "getOn": "Pobierz Rerun na {platform}",
+        "open": "Otwórz",
+        "web": "Web",
+        "license": "Open source, AGPL‑3.0"
+    },
+    "tools": {
+        "title": "<keep>Twoi <chip>Coworkerzy</chip></keep> pracują w twoich narzędziach.",
+        "lines": {
+            "apps": "{count, number}+ aplikacji, a dla twoich narzędzi MCP lub API.",
+            "noConnector": "Brak integracji? Otworzą je na komputerze w chmurze."
+        }
+    },
+    "useCases": {
+        "title": "Daj każdemu <chip>Coworkerowi</chip> pracę.",
+        "line": "Zacznij od pracy dla nowego pracownika. Każdy jest gotowy od razu i pyta, zanim coś wyjdzie na zewnątrz.",
+        "previous": "Poprzednie zastosowanie",
+        "next": "Następne zastosowanie",
+        "use": "Użyj tego Coworkera",
+        "worksWith": "Działa z {apps} i {count, number}+ innymi aplikacjami",
+        "cases": {
+            "leads": {
+                "title": "Znajdź leady pasujące do oferty",
+                "badge": "SDR",
+                "bubble": "W każdy poniedziałek przynoszę pasujących klientów, każdego ze szkicem pierwszego maila."
+            },
+            "linkedin": {
+                "title": "Prospecting na LinkedIn",
+                "badge": "Outreach na LinkedIn",
+                "bubble": "Znajduję idealnych klientów na LinkedIn i po twojej akceptacji wysyłam im osobiste wiadomości."
+            },
+            "social": {
+                "title": "Publikuj w social media",
+                "badge": "Social Media Lead",
+                "bubble": "Piszę posty na przyszły tydzień do każdej sieci i publikuję, gdy dasz znak."
+            },
+            "blog": {
+                "title": "Pisz artykuły na bloga",
+                "badge": "Redaktor",
+                "bubble": "Daj mi frazę. Napiszę artykuł, sprawdzę każdy fakt i poczekam na twoją zgodę."
+            },
+            "assistant": {
+                "title": "Odbierz poranny brief",
+                "badge": "Asystent zarządu",
+                "bubble": "Co rano sortuję skrzynkę i mówię, które trzy sprawy czekają na ciebie."
+            }
+        },
+        "own": {
+            "title": "Zbuduj go pod swoją pracę",
+            "badge": "Twoja praca",
+            "bubble": "Brak na liście? Opisz pracę własnymi słowami. Ty wybierasz moje aplikacje i moje AI.",
+            "button": "Zbuduj Coworkera",
+            "apps": "Twoje aplikacje",
+            "appsLabel": "Twoje aplikacje, spośród {count, number}+"
+        }
+    },
+    "ai": {
+        "title": "Używaj AI, za które już płacisz.",
+        "tail": "Wybierz dowolny model.",
+        "line": "Zaloguj się swoim planem, bez dodatkowych opłat za AI. Zmieniaj, kiedy chcesz.",
+        "plans": {
+            "label": "Zaloguj się swoimi planami",
+            "sub": "Kilka kont u tego samego dostawcy."
+        },
+        "others": {
+            "label": "Albo dodaj model inaczej",
+            "sub": "Klucz, OpenRouter, open source, kredyty Rerun"
+        },
+        "caption": "Wbudowane zapasy: do 5 modeli na Coworkera.",
+        "hint": {
+            "click": "Kliknij AI, aby zmienić",
+            "tap": "Stuknij AI, aby zmienić"
+        },
+        "limitReached": "Limit {plan} wyczerpany",
+        "crew": {
+            "leadScout": "Łowca leadów",
+            "copywriter": "Copywriter",
+            "executiveAssistant": "Asystent zarządu"
+        },
+        "sources": {
+            "claude": "Claude {number, number}",
+            "apiKey": "Klucz API",
+            "openSource": "Open source",
+            "credits": "Kredyty Rerun"
+        }
+    },
+    "team": {
+        "title": "<nowrap><chip>Zespół AI</chip></nowrap>, który działa jak prawdziwy zespół.",
+        "line": "Oddaj powtarzalną robotę. Zyskaj czas na to, co naprawdę wymaga ciebie.",
+        "chief": "Chief of Staff",
+        "you": "Ty",
+        "tiles": {
+            "chief": {
+                "title": "Chief of Staff, gdy go potrzebujesz.",
+                "sub": "Buduje zespół i pyta właściwego Coworkera. Możesz też pisać do nich bezpośrednio."
+            },
+            "own": {
+                "title": "Każdy z własną rolą i pamięcią."
+            },
+            "pass": {
+                "title": "Podają sobie pracę."
+            },
+            "yes": {
+                "title": "Nic wrażliwego nie wychodzi bez twojej zgody."
+            }
+        },
+        "exchanges": {
+            "build": {
+                "ask": "Zbuduj zespół do szukania klientów.",
+                "answer": "Gotowe. {first}, {second}, {third}."
+            },
+            "route": {
+                "ask": "Kto w tym tygodniu odpisał na maile?",
+                "answer": "Sprawdzone ({coworker}): 4 odpowiedzi, 2 chcą rozmowy."
+            }
+        },
+        "own": {
+            "memory": "Pamięć",
+            "skills": "Umiejętności",
+            "apps": "Aplikacje",
+            "computer": "Komputer"
+        },
+        "status": {
+            "waiting": "Czeka",
+            "working": "Pracuje",
+            "done": "Gotowe"
+        },
+        "approval": "Wysłać 20 maili do nowych leadów?",
+        "approved": "Zatwierdzono. Wysyłanie.",
+        "mates": {
+            "leadScout": {
+                "job": "Znajduje leady",
+                "memory": "Cel: agencje, od 10 do 50 osób",
+                "skill": "Kwalifikacja leada",
+                "handoff": "{count, plural, one {# lead} few {# leady} many {# leadów} other {# leada}}",
+                "says": "Szukam w Google Maps…"
+            },
+            "copywriter": {
+                "job": "Pisze do każdego",
+                "memory": "Ton: krótko, miło, bez żargonu",
+                "skill": "Pisanie cold maili",
+                "handoff": "{count, plural, one {# rozmowa do umówienia} few {# rozmowy do umówienia} many {# rozmów do umówienia} other {# rozmowy do umówienia}}",
+                "says": "Piszę maila 3 z 20…"
+            },
+            "executiveAssistant": {
+                "job": "Umawia rozmowy",
+                "memory": "Rozmowy: od wtorku do czwartku, 30 min",
+                "skill": "Umawianie spotkań",
+                "handoff": "{count, plural, one {# umówiona rozmowa} few {# umówione rozmowy} many {# umówionych rozmów} other {# umówionej rozmowy}}",
+                "says": "Umawiam 2 rozmowy…"
+            }
+        }
+    }
+}

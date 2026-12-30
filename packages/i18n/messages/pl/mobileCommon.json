@@ -1,0 +1,39 @@
+{
+    "time": {
+        "today": "Dziś",
+        "yesterday": "Wczoraj",
+        "now": "teraz",
+        "minutesAgo": "{count} min",
+        "hoursAgo": "{count} h",
+        "daysAgo": "{count} d"
+    },
+    "actions": {
+        "close": "Zamknij",
+        "back": "Wstecz",
+        "cancel": "Anuluj",
+        "done": "Gotowe",
+        "share": "Udostępnij",
+        "update": "Aktualizuj",
+        "clear": "Wyczyść"
+    },
+    "errors": {
+        "tryAgainShortly": "Spróbuj ponownie za chwilę.",
+        "generic": "Coś poszło nie tak. Spróbuj ponownie.",
+        "requestFailed": "Żądanie nieudane, kod {status}",
+        "uploadFailed": "Przesyłanie nieudane, kod {status}"
+    },
+    "unread": "Nieprzeczytane",
+    "viewer": {
+        "shareFailed": "Nie udało się udostępnić pliku",
+        "noPreview": "Brak podglądu tego pliku. Udostępnij go, aby otworzyć w innej aplikacji.",
+        "downloadFailed": "Nie udało się pobrać pliku. Sprawdź połączenie i spróbuj ponownie.",
+        "retry": "Spróbuj ponownie",
+        "position": "{index} / {total}"
+    },
+    "vault": {
+        "fromVault": "Jest już w Vault",
+        "useAccount": "Użyj: {label}",
+        "manageBox": "Nie zarządzasz Box tego coworkera",
+        "lendFailed": "Nie udało się użyć tego konta"
+    }
+}

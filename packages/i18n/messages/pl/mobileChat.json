@@ -1,0 +1,566 @@
+{
+    "composer": {
+        "attach": "Załącz",
+        "attachSelected": "Załącz",
+        "attachCount": "{count, plural, one {Załącz # element} few {Załącz # elementy} many {Załącz # elementów} other {Załącz # elementu}}",
+        "allPhotos": "Wszystkie zdjęcia",
+        "cameraOff": "Dostęp do aparatu jest wyłączony",
+        "flipCamera": "Obróć aparat",
+        "openSettings": "Otwórz Ustawienia",
+        "takePhoto": "Zrób zdjęcie",
+        "camera": "Aparat",
+        "coworkers": "Coworkerzy",
+        "people": "Osoby",
+        "coworkersAndPeople": "Coworkerzy i osoby",
+        "cantSee": "Nie widzi: {box}",
+        "discardRecording": "Odrzuć nagranie",
+        "files": "Pliki",
+        "modelLabel": "Model, {model}",
+        "modelUsageLabel": "Model, {model}, {usage}",
+        "windowUsed": "{name}: wykorzystano {percent}%",
+        "photos": "Zdjęcia",
+        "recordVoice": "Nagraj wiadomość głosową",
+        "removeAttachment": "Usuń: {name}",
+        "retryRecording": "Wyślij nagranie ponownie",
+        "send": "Wyślij",
+        "sendRecording": "Wyślij nagranie",
+        "skills": "Umiejętności",
+        "stop": "Zatrzymaj",
+        "tooLargeBody": "{files}: maksymalnie {megabytes} MB.",
+        "tooLargeTitle": "{count, plural, one {Ten plik jest za duży} few {Te pliki są za duże} many {Te pliki są za duże} other {Te pliki są za duże}}",
+        "tooManyBody": "Maksymalnie {max}. Pominięto: {files}.",
+        "tooManyTitle": "Zbyt wiele plików",
+        "computers": "Komputery",
+        "offline": "offline",
+        "commands": {
+            "coworker": {
+                "menuLabel": "@ Wspomnij coworkera",
+                "description": "Dodaj coworkera do tej rozmowy",
+                "empty": "Nie ma jeszcze innego coworkera w tym workspace",
+                "descriptionWithPeople": "Dodaj coworkera lub powiadom osobę z zespołu",
+                "emptyWithPeople": "Brak pasującego coworkera ani osoby"
+            },
+            "skill": {
+                "menuLabel": "/ Użyj umiejętności",
+                "description": "Uruchom zapisaną instrukcję, którą zna coworker",
+                "empty": "Ten coworker nie ma jeszcze umiejętności"
+            },
+            "computer": {
+                "menuLabel": "# Użyj komputera",
+                "description": "Pozwól coworkerowi pracować na połączonym komputerze",
+                "empty": "Brak komputera"
+            },
+            "side": {
+                "menuLabel": "/btw Zapytaj na boku"
+            }
+        },
+        "defaultFor": "Domyślny: {name}",
+        "request": "Napisz, czego potrzebujesz"
+    },
+    "context": {
+        "usedLabel": "Wykorzystany kontekst: {percent}%",
+        "percent": "{percent}%",
+        "title": "Kontekst",
+        "input": "Wejście",
+        "cached": "Cache",
+        "reasoning": "Rozumowanie",
+        "output": "Wyjście",
+        "total": "Razem",
+        "usedOfMax": "{used} / {max}",
+        "conversation": "Ta rozmowa"
+    },
+    "desktop": {
+        "connecting": "Łączenie z ekranem…",
+        "dropping": "Ekran ciągle się rozłącza. Spróbuj ponownie za chwilę.",
+        "handingBack": "Oddawanie…",
+        "keys": {
+            "delete": "Usuń",
+            "return": "Enter",
+            "tab": "Tab"
+        },
+        "retry": "Ponów",
+        "screen": "Ekran",
+        "screenOf": "Ekran: {name}",
+        "type": "Pisz",
+        "typePlaceholder": "Pisz na ekranie",
+        "unreachable": "Nie udało się połączyć z ekranem."
+    },
+    "empty": {
+        "asleep": "Śpi. Wiadomość go obudzi.",
+        "loading": "Ładowanie",
+        "pulseCoworkers": "{count, plural, one {# coworker} few {# coworkerzy} many {# coworkerów} other {# coworkera}}",
+        "pulseWorking": "Teraz pracuje: {count}",
+        "sendToCoworker": "Wyślij wiadomość do tego coworkera",
+        "startTitle": "Zacznij rozmowę",
+        "starters": {
+            "capabilities": "W czym możesz mi pomóc?",
+            "recentWork": "Podsumuj swoją ostatnią pracę",
+            "projectFiles": "Przejrzyj pliki mojego projektu",
+            "tools": "Do jakich narzędzi masz dostęp?"
+        },
+        "team": {
+            "greeting": "{named, select, yes {Cześć, jestem {name}} other {Cześć, tu twój Chief of Staff}}",
+            "greetingNamed": "{named, select, yes {Cześć {firstName}, jestem {name}} other {Cześć {firstName}, tu twój Chief of Staff}}",
+            "greetingWithTeam": "{greeting}. Oto twój zespół.",
+            "emptySubtitle": "Nie masz jeszcze coworkerów. Napisz, jakie zadanie chcesz oddać, a zbuduję pierwszego.",
+            "buildPrompt": "Zbuduj mi coworkera, który ",
+            "buildFirst": {
+                "title": "Zbuduj pierwszego coworkera",
+                "description": "Opisz zadanie jednym zdaniem"
+            },
+            "template": {
+                "title": "Zacznij od szablonu",
+                "description": "Gotowi coworkerzy dla twojej branży",
+                "send": "Pokaż szablony pasujące do mojej firmy"
+            },
+            "guide": {
+                "title": "Jak to działa?",
+                "description": "Coworkerzy, Boxes i rutyny w dwie minuty",
+                "send": "Jak działa Rerun?"
+            },
+            "checkWorking": {
+                "title": "Co robi {name}?",
+                "description": "Teraz pracuje",
+                "send": "Co teraz robi {mention}?"
+            },
+            "checkIdle": {
+                "title": "Dzisiejsza praca: {name}",
+                "description": "Sprawdź ostatnie uruchomienia",
+                "send": "Co {mention} ma dziś za sobą?"
+            },
+            "handOff": {
+                "title": "Daj zadanie: {name}",
+                "description": "Przekażę i dopilnuję",
+                "prefill": "Poproś {mention}, aby "
+            },
+            "build": {
+                "title": "Zbuduj nowego coworkera",
+                "description": "Do zadań, których nikt jeszcze nie robi"
+            }
+        }
+    },
+    "error": {
+        "clearError": "Wyczyść błąd",
+        "connectChatGpt": "Połącz ChatGPT",
+        "connectClaude": "Połącz Claude",
+        "creditsBody": "Kredyty {brand} na ten okres są wykorzystane. Płacisz już za Claude lub ChatGPT? Uruchamiaj coworkerów na tym planie, bez dodatkowych opłat tutaj.",
+        "creditsTitle": "Kredyty {brand}",
+        "fallbackTitle": "Coś poszło nie tak",
+        "reconnect": "Połącz ponownie",
+        "switchModel": "Zmień model",
+        "tryAgain": "Spróbuj ponownie"
+    },
+    "feedback": {
+        "cancel": "Anuluj",
+        "categories": {
+            "did_not_follow": "Niezgodne z moją prośbą",
+            "incomplete": "Niepełna odpowiedź",
+            "memory": "Problem z pamięcią",
+            "not_factual": "Nieprawdziwe informacje",
+            "other": "Inne",
+            "too_slow": "Za wolno",
+            "tool_error": "Błąd narzędzia lub połączenia",
+            "ui_bug": "Błąd interfejsu",
+            "wrong_tool": "Zły wybór narzędzia lub aplikacji"
+        },
+        "categoryLabel": "Jaki problem chcesz zgłosić?",
+        "disclaimer": "Wysłanie zgłoszenia udostępnia tę rozmowę zespołowi Rerun, abyśmy mogli ulepszać coworkerów.",
+        "negativePlaceholder": "Co w tej odpowiedzi było nie tak?",
+        "negativeTitle": "Oceń negatywnie",
+        "positivePlaceholder": "Co w tej odpowiedzi było dobre?",
+        "removeFailed": "Nie udało się usunąć opinii",
+        "saveFailed": "Nie udało się zapisać opinii",
+        "skip": "Pomiń",
+        "submit": "Wyślij"
+    },
+    "foreman": {
+        "away": {
+            "none": {
+                "body": "Ten workspace nie ma teraz maszyny. Sprawdź na {host}.",
+                "title": "Rerun nie działa"
+            },
+            "onboarding": {
+                "body": "Dokończ konfigurację na {host}.",
+                "title": "Rerun przygotowuje twój workspace"
+            }
+        },
+        "retry": "Ponów",
+        "role": "Twój Chief of Staff",
+        "unreachableBody": "Sprawdź połączenie i spróbuj ponownie.",
+        "unreachableTitle": "Brak połączenia z Rerun"
+    },
+    "header": {
+        "archiveConversation": "Archiwizuj",
+        "archiveFailed": "Nie udało się zarchiwizować",
+        "back": "Wstecz",
+        "copySessionId": "Kopiuj ID sesji",
+        "coworkerDetails": "O coworkerze",
+        "deleteConversation": "Usuń",
+        "deleteFailed": "Nie udało się usunąć",
+        "deleteMessage": "Wiadomości znikną na zawsze. Aby je zachować, zarchiwizuj.",
+        "deleteTitle": "Usunąć tę rozmowę?",
+        "general": "Ogólny",
+        "generalActions": "Działania czatu Ogólny",
+        "identityLabel": "{name}, {title}",
+        "markUnread": "Oznacz jako nieprzeczytane",
+        "markUnreadFailed": "Nie udało się oznaczyć",
+        "newThread": "Nowa rozmowa",
+        "rename": "Zmień nazwę",
+        "renameConversation": "Zmień nazwę rozmowy",
+        "renameFailed": "Nie udało się zmienić nazwy",
+        "resetConfirm": "Resetuj",
+        "resetFailed": "Nie udało się zresetować",
+        "resetGeneral": "Resetuj Ogólny",
+        "resetMessage": "Czyści rozmowę dla wszystkich.",
+        "resetMessageOwn": "Czyści twoją rozmowę.",
+        "resetTitle": "Zresetować czat Ogólny?",
+        "save": "Zapisz",
+        "conversations": "Rozmowy",
+        "conversationsWaiting": "Rozmowy, czekające na ciebie: {count}",
+        "waitingOnYou": "Czeka na ciebie"
+    },
+    "markdown": {
+        "code": "kod",
+        "copied": "Skopiowano",
+        "copy": "Kopiuj",
+        "draft": "Wersja robocza",
+        "image": "Obraz",
+        "diagram": "Diagram",
+        "formula": "Wzór",
+        "source": "Źródło"
+    },
+    "messages": {
+        "badResponse": "Zła odpowiedź",
+        "compacting": "Kompaktowanie",
+        "copy": "Kopiuj",
+        "goodResponse": "Dobra odpowiedź",
+        "open": "Otwórz: {name}",
+        "photo": "Zdjęcie",
+        "regenerate": "Wygeneruj ponownie",
+        "runningTool": "Działa narzędzie {tool}",
+        "scrollToLatest": "Przewiń do najnowszej wiadomości",
+        "sentBy": "Wysłano przez: {name}",
+        "relayedFor": "{named, select, yes {{name} w imieniu: {person}} other {Chief of Staff w imieniu: {person}}}",
+        "share": "Udostępnij",
+        "showLess": "Pokaż mniej",
+        "showMore": "Pokaż więcej",
+        "thinking": "Myśli"
+    },
+    "origins": {
+        "copied": "Skopiowano",
+        "copy": "Kopiuj",
+        "installComplete": "Instalacja zakończona",
+        "installGuideOf": "Poradnik instalacji: {name}",
+        "installStarted": "Rozpoczęto instalację",
+        "noPayload": "Brak treści żądania",
+        "payload": "Treść żądania",
+        "prompt": "Prompt",
+        "promptOf": "Prompt: {name}",
+        "scheduledRun": "Harmonogram",
+        "startedBy": "Sesję rozpoczęto przez: <strong>{name}</strong>",
+        "truncated": "skrócono",
+        "viewDetails": "Zobacz szczegóły",
+        "viewGuide": "Zobacz poradnik",
+        "viewPayload": "Zobacz treść",
+        "viewPrompt": "Zobacz prompt",
+        "webhookReceived": "Odebrano webhook",
+        "jobEnded": "Zadanie zakończone na #{computer}",
+        "viewReport": "Zobacz raport",
+        "reportOf": "Raport z #{computer}",
+        "callFailed": "Niepowodzenie",
+        "callAnswered": "Odebrano",
+        "smartRouting": "Inteligentny wybór modelu",
+        "routeOtherwise": "Wszystko inne",
+        "routeModelOn": "{model} przez {connection}",
+        "routeWhy": "Dlaczego",
+        "routeWhyTitle": "Dlaczego {route}",
+        "routeBoundary": {
+            "first-message": "Inteligentny wybór modelu przeczytał pierwszą wiadomość tego czatu.",
+            "compaction": "Inteligentny wybór modelu przeczytał wiadomość ponownie po streszczeniu czatu.",
+            "idle": "Ponowny odczyt: przerwa dłuższa niż pamięć czatu."
+        },
+        "routeMatched": "Pasująca trasa:",
+        "routeMatchedSure": "Pasująca trasa, pewność {percent}%:",
+        "routeUnsure": "Żadna trasa nie pasowała wyraźnie, więc ten czat działa na modelu zapasowym {model}.",
+        "routeUnavailable": "Inteligentny wybór modelu nie odpowiedział na czas, więc ten czat działa na modelu zapasowym {model}.",
+        "routeStays": "Ten czat zostaje na modelu {model} do następnej przerwy lub streszczenia, więc pamięć podręczna działa dalej.",
+        "routineRuns": {
+            "quietSummary": "{count, plural, one {Sprawdzono o {time} · nic nowego} few {Sprawdzono # razy · nic nowego · {time}} many {Sprawdzono # razy · nic nowego · {time}} other {Sprawdzono # razy · nic nowego · {time}}}",
+            "nextRun": "Następne o {time}",
+            "failedSummary": "Uruchomienie o {time} nieudane · ponowienie o {next}",
+            "failedSummaryNoRetry": "Uruchomienie o {time} nieudane",
+            "checking": "Sprawdzanie…",
+            "paused": "Wstrzymano"
+        }
+    },
+    "newThreadPull": {
+        "hint": "Przesuń w górę: nowa rozmowa",
+        "release": "Puść: nowa rozmowa"
+    },
+    "paidSources": {
+        "count": "{count, plural, one {# źródło} few {# źródła} many {# źródeł} other {# źródła}}",
+        "emailsVerified": "Zweryfikowano {valid} z {checked, plural, one {# e-maila} few {# e-maili} many {# e-maili} other {# e-maila}}",
+        "title": "Źródła"
+    },
+    "pane": {
+        "answerPlaceholder": "Odpowiedz: {name}",
+        "attachFailed": "Nie udało się załączyć plików",
+        "attachConnectionLost": "Połączenie zerwało się podczas wysyłania plików. Spróbuj ponownie przy stabilniejszym łączu.",
+        "defaultModel": "Domyślny · {model}",
+        "smartRouting": "Inteligentny wybór modelu",
+        "loadFailed": "Nie udało się wczytać tej rozmowy.",
+        "loading": "Ładowanie rozmowy",
+        "openBrowser": "Otwórz przeglądarkę",
+        "retry": "Ponów",
+        "stopTaskFailed": "Nie udało się zatrzymać zadania",
+        "stopRunFailed": "Nie udało się zatrzymać",
+        "takeControl": "Przejmij kontrolę"
+    },
+    "queued": {
+        "attachmentsOnly": "Tylko załączniki",
+        "badge": "W kolejce",
+        "remove": "Usuń wiadomość z kolejki",
+        "sendNow": "Wyślij teraz",
+        "sendNowStops": "Wyślij teraz, przerywa bieżące uruchomienie",
+        "badgeCount": "W kolejce · {count}",
+        "order": "Wysyłane po kolei, jedna po drugiej",
+        "clear": "Wyczyść",
+        "clearLabel": "Usuń wszystkie wiadomości z kolejki",
+        "dragToReorder": "Przytrzymaj i przeciągnij",
+        "moveUp": "W górę",
+        "moveDown": "W dół"
+    },
+    "side": {
+        "strip": "{name} pracuje dalej · bez dodawania do rozmowy",
+        "exit": "Wróć do zwykłej wiadomości",
+        "placeholder": "Zapytaj, nie przerywając: {name}",
+        "badge": "Na boku",
+        "close": "Zamknij",
+        "answering": "{name} odpowiada…",
+        "footer": "Nie dodano do rozmowy",
+        "errors": {
+            "engineOutdated": "Maszyna twojego workspace nie odpowiada jeszcze na boku. Zaktualizuje się sama, spróbuj później.",
+            "budget": "Kredyty {brand} są wykorzystane, więc {name} nie odpowie.",
+            "planLimit": "Plan tego modelu osiągnął limit użycia. Wybierz inny model i zapytaj ponownie.",
+            "sessionNotFound": "Tej rozmowy już nie ma. Otwórz ją ponownie, aby zapytać na boku.",
+            "failed": "{name} nie odpowiada. Spróbuj ponownie.",
+            "noAi": "Nie ma teraz AI do działania, więc {name} nie odpowie."
+        }
+    },
+    "runPhase": {
+        "label": "{name}: {phase}",
+        "thinking": "Myśli",
+        "waking": "Budzi się",
+        "working": "Pracuje",
+        "writing": "Pisze"
+    },
+    "resume": {
+        "continue": "<verb>Kontynuuj</verb> <name>{title}</name>",
+        "dismiss": "Zamknij",
+        "untitled": "Nowa rozmowa"
+    },
+    "screen": {
+        "disconnected": "Ekran zniknął",
+        "error": "Ekran jest niedostępny",
+        "handBackFailed": "Nie udało się oddać przeglądarki",
+        "resize": "Zmień rozmiar ekranu"
+    },
+    "skillUpdateFailed": "Błąd zmiany umiejętności",
+    "takeover": {
+        "closing": "Zamykanie…",
+        "done": "Gotowe",
+        "openAgain": "Otwórz ponownie",
+        "openBrowser": "Otwórz przeglądarkę",
+        "opened": "Przeglądarka jest otwarta na pulpicie coworkera. Wróć tu, gdy skończysz.",
+        "opensBrowser": "Otwiera przeglądarkę coworkera do samodzielnej obsługi.",
+        "opensSite": "Otwiera {site} w przeglądarce coworkera do samodzielnej obsługi.",
+        "privacy": "Twoje logowania zostają w przeglądarce tego coworkera na twojej maszynie.",
+        "skip": "Pomiń",
+        "skipTakeover": "Pomiń przejęcie przeglądarki"
+    },
+    "threadBranch": {
+        "needs": "Czeka na ciebie",
+        "error": "Błąd",
+        "running": "W toku",
+        "open": "Otwórz rozmowę {title}",
+        "opener": {
+            "schedule": "Z harmonogramu · {name}",
+            "trigger": "Webhook · {name}",
+            "askedBy": "Prośba od: {name}",
+            "askedByUnknown": "Prośba od innego coworkera",
+            "started": "Rozpoczęto rozmowę"
+        }
+    },
+    "voice": {
+        "copyTranscript": "Kopiuj transkrypcję",
+        "hideTranscript": "Ukryj transkrypcję",
+        "pause": "Pauza",
+        "play": "Odtwórz wiadomość głosową",
+        "recording": "Nagrywanie",
+        "recordingStopped": "Zatrzymano nagrywanie",
+        "seek": "Przewiń",
+        "sendFailed": "Nie udało się wysłać nagrania.",
+        "sending": "Wysyłanie nagrania",
+        "silent": "W nagraniu nic nie słychać.",
+        "transcript": "Transkrypcja",
+        "waitingForMicrophone": "Czekanie na mikrofon…"
+    },
+    "browser": {
+        "close": "Zamknij",
+        "reload": "Odśwież",
+        "pageActions": "Działania dla {host}",
+        "share": "Udostępnij",
+        "openInBrowser": "Otwórz w przeglądarce",
+        "copyLink": "Kopiuj link",
+        "backToChat": "Wróć do rozmowy",
+        "brand": "{brand}"
+    },
+    "quote": {
+        "placeholder": "Odpowiedz na ten fragment…",
+        "remove": "Usuń cytat",
+        "you": "Ty",
+        "showSource": "Przejdź do cytowanej wiadomości"
+    },
+    "messageActions": {
+        "reply": "Odpowiedz",
+        "edit": "Edytuj",
+        "regenerate": "Wygeneruj ponownie",
+        "readAloud": "Czytaj na głos",
+        "stopReading": "Przestań czytać",
+        "copy": "Kopiuj",
+        "copyLink": "Kopiuj link",
+        "fork": "Rozgałęź",
+        "delete": "Usuń",
+        "cancel": "Anuluj",
+        "editing": "Edycja wiadomości",
+        "editHint": "Odpowiedzi po niej zostaną zastąpione.",
+        "cancelEdit": "Anuluj edycję",
+        "deleteTitle": "Usunąć tę wiadomość?",
+        "deleteUserDescription": "{name} też już jej nie zobaczy. Odpowiedzi zostają w rozmowie.",
+        "deleteReplyDescription": "Zniknie z rozmowy, a {name} też już jej nie zobaczy.",
+        "busy": "Poczekaj na koniec odpowiedzi, zanim zmienisz wiadomość.",
+        "engineOutdated": "Zaktualizuj maszynę tego workspace, aby edytować wiadomości.",
+        "notReady": "Wiadomość jeszcze się zapisuje. Spróbuj ponownie za chwilę.",
+        "failed": "Nie udało się zmienić wiadomości. Spróbuj ponownie.",
+        "select": "Zaznacz",
+        "share": "Udostępnij"
+    },
+    "fork": {
+        "forkedNew": "Rozgałęziono do nowej rozmowy",
+        "open": "Otwórz",
+        "dismiss": "OK",
+        "forkedFrom": "Rozgałęziono z",
+        "failed": "Nie udało się rozgałęzić wiadomości."
+    },
+    "limitPause": {
+        "resumesAt": "wznowi o {time}",
+        "resumesOn": "wznowi {date}, {time}",
+        "resuming": "wznawianie"
+    },
+    "call": {
+        "call": "Zadzwoń",
+        "noMachine": "Połączenia wymagają maszyny workspace",
+        "calling": "Łączenie…",
+        "listening": "Słucha",
+        "thinking": "Myśli…",
+        "speaking": "Mówi",
+        "muted": "Wyciszono",
+        "mute": "Wycisz",
+        "unmute": "Włącz mikrofon",
+        "end": "Zakończ",
+        "showCaptions": "Pokaż napisy",
+        "hideCaptions": "Ukryj napisy",
+        "interrupt": "Przerwij",
+        "microphoneBlocked": "Zezwól na mikrofon i rozpoznawanie mowy w Ustawieniach",
+        "recognitionFailed": "Rozpoznawanie mowy zatrzymane",
+        "stillAnswering": "Jeszcze odpowiada. Powiedz ponownie.",
+        "sendFailed": "Nie wysłano. Powiedz ponownie.",
+        "ack1": "Mhm.",
+        "ack2": "Jasne, zerknę.",
+        "ack3": "Hmm, sekundę.",
+        "ack4": "Okej, sprawdzę.",
+        "hangingWords": "i, a, ale, więc, albo, lub, bo, że, czy, oraz, do, z, ze, w, na, o, eee, yyy"
+    },
+    "car": {
+        "coworkers": "Coworkerzy",
+        "recent": "Ostatnie",
+        "others": "Wszyscy",
+        "signedOut": "Zaloguj się w {brand} na telefonie",
+        "offline": "Brak połączenia",
+        "microphone": "Zezwól na mikrofon w telefonie",
+        "waitingOnPhone": "{name} czeka na twoją zgodę w telefonie",
+        "ok": "OK"
+    },
+    "paused": {
+        "title": "{name}: wstrzymano",
+        "body": "Plan nie ma wolnego miejsca dla coworkera. Zmień go na rerun.build."
+    },
+    "panel": {
+        "title": "Rozmowy",
+        "new": "Nowa rozmowa",
+        "back": "Rozmowy",
+        "search": "Szukaj",
+        "filters": {
+            "all": "Wszystko",
+            "chats": "Czaty",
+            "automatic": "Auto"
+        },
+        "sections": {
+            "today": "Dziś",
+            "yesterday": "Wczoraj",
+            "week": "Poprzednie 7 dni",
+            "older": "Starsze",
+            "routines": "Rutyny i wyzwalacze",
+            "fromCoworkers": "Od coworkerów"
+        },
+        "results": "{count, plural, one {# wynik} few {# wyniki} many {# wyników} other {# wyniku}}",
+        "noMatch": "Żadna rozmowa nie nazywa się „{query}”.",
+        "emptyTitle": "Nie ma jeszcze rozmów",
+        "emptyDescription": "Rozmowa oddziela prośbę od czatu Ogólny.",
+        "waiting": "Czeka na ciebie",
+        "running": "W toku",
+        "handedBy": "{title}, przekazane przez: {from}",
+        "runs": "{count, plural, one {# uruchomienie} few {# uruchomienia} many {# uruchomień} other {# uruchomienia}}",
+        "showOlder": "Pokaż starsze rozmowy",
+        "close": "Zamknij rozmowy",
+        "markAllRead": {
+            "action": "Oznacz jako przeczytane",
+            "waiting": "{count, plural, one {# czeka} few {# czekają} many {# czeka} other {# czeka}}",
+            "title": "Oznaczyć wszystko jako przeczytane?",
+            "description": "Czekające na ciebie pytania i zatwierdzenia znikną bez odpowiedzi.",
+            "confirm": "Oznacz jako przeczytane",
+            "failed": "Nie udało się oznaczyć jako przeczytane"
+        },
+        "folders": {
+            "title": "Foldery",
+            "new": "Nowy folder",
+            "create": "Utwórz",
+            "rename": "Zmień nazwę folderu",
+            "save": "Zapisz",
+            "delete": "Usuń folder",
+            "moveTo": "Przenieś do folderu",
+            "takeOut": "Wyjmij z folderu",
+            "empty": "Pusty folder",
+            "failed": "Nie udało się zmienić folderów"
+        }
+    },
+    "reactions": {
+        "close": "Zamknij",
+        "more": "Więcej emoji",
+        "chip": "{emoji}, {count, plural, one {# osoba} few {# osoby} many {# osób} other {# osoby}}{mine, select, true {, w tym ty} other {}}",
+        "names": {
+            "thumbsUp": "Kciuk w górę",
+            "heart": "Serce",
+            "laugh": "Śmiech",
+            "surprise": "Zaskoczenie",
+            "sad": "Smutek",
+            "thanks": "Dzięki",
+            "fire": "Ogień",
+            "party": "Impreza"
+        },
+        "react": "Dodaj reakcję",
+        "recent": "Ostatnie",
+        "title": "Reakcje",
+        "all": "Wszystkie"
+    }
+}

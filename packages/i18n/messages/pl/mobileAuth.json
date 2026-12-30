@@ -1,0 +1,160 @@
+{
+    "start": {
+        "title": "Witaj w Rerun",
+        "continueWithApple": "Kontynuuj z Apple",
+        "continueWithGoogle": "Kontynuuj z Google",
+        "continueWithPhone": "Kontynuuj z telefonem",
+        "continueWithEmail": "Kontynuuj z e-mailem",
+        "continueWithPasskey": "Użyj klucza dostępu",
+        "or": "Lub",
+        "welcome": "Witaj w Rerun",
+        "ownServer": "Użyj własnego serwera",
+        "useCloud": "Użyj Rerun Cloud"
+    },
+    "back": "Wstecz",
+    "phone": {
+        "title": "Twój numer telefonu",
+        "unsupportedCountry": "Nie wysyłamy jeszcze kodów do tego kraju.",
+        "consent": "Kontynuując, zgadzasz się na kontakt od Rerun przez WhatsApp lub SMS.",
+        "sendByWhatsapp": "Wyślij przez WhatsApp",
+        "sendBySms": "Wyślij SMS-em",
+        "countryLabel": "Kraj, {name}",
+        "numberLabel": "Numer telefonu"
+    },
+    "email": {
+        "title": "Kontynuuj z e-mailem",
+        "label": "E-mail",
+        "placeholder": "ty@firma.com",
+        "send": "Wyślij kod"
+    },
+    "code": {
+        "title": "Wpisz kod",
+        "sentByPhone": "Wysłano przez {channel} na {number}",
+        "sentByEmail": "Wysłano na {email}",
+        "fieldLabel": "Kod weryfikacyjny",
+        "continue": "Kontynuuj",
+        "resendIn": "Wyślij ponownie za {seconds}s",
+        "resend": "Wyślij ponownie",
+        "switchChannel": "Wyślij przez {channel}",
+        "differentNumber": "Użyj innego numeru",
+        "differentEmail": "Użyj innego e-maila"
+    },
+    "password": {
+        "use": "Zaloguj się hasłem",
+        "label": "Hasło",
+        "signIn": "Zaloguj się",
+        "forgot": "Nie pamiętasz hasła?",
+        "useCode": "Wyślij kod e-mailem",
+        "newTitle": "Ustaw nowe hasło",
+        "new": "Nowe hasło",
+        "save": "Zapisz i dalej",
+        "tooShort": "Minimalna liczba znaków: {min}",
+        "tooLong": "Maksymalna liczba znaków: {max}",
+        "notSaved": {
+            "title": "Nie zapisano hasła",
+            "two_step": "Dokończ weryfikację dwuetapową, a potem ustaw hasło w Ustawienia › Bezpieczeństwo w wersji webowej.",
+            "same_password": "To jest już twoje hasło.",
+            "weak_password": "To hasło zbyt łatwo odgadnąć. Użyj ponownie „Nie pamiętasz hasła?”, aby wybrać inne.",
+            "unavailable": "Hasło nie jest dostępne dla twojego konta. Zaloguj się kodem."
+        }
+    },
+    "country": {
+        "search": "Szukaj",
+        "searchLabel": "Szukaj krajów"
+    },
+    "errors": {
+        "generic": "Coś poszło nie tak. Spróbuj ponownie.",
+        "offline": "Brak połączenia z Rerun. Sprawdź internet i spróbuj ponownie.",
+        "session": "Nie udało się otworzyć sesji. Spróbuj ponownie.",
+        "apple": "Nie udało się zalogować przez Apple. Spróbuj ponownie.",
+        "google": "Nie udało się zalogować przez Google. Spróbuj ponownie.",
+        "phone": {
+            "taken": "Ten numer loguje już na inne konto Rerun.",
+            "same_number": "To już jest numer twojego konta.",
+            "not_required": "Twój numer telefonu jest już zweryfikowany.",
+            "too_soon": "Kod jest już w drodze. Poczekaj chwilę, zanim poprosisz o nowy.",
+            "too_many": "Zbyt wiele próśb o kod dla tego numeru. Spróbuj później.",
+            "tooManyCodesWait": "Zbyt wiele próśb o kod dla tego numeru. Spróbuj ponownie za {wait} lub zaloguj się inaczej.",
+            "too_many_tries": "Zbyt wiele prób dla tego numeru. Poczekaj kilka minut albo wróć i zaloguj się inaczej.",
+            "tooManyTriesWait": "Zbyt wiele prób dla tego numeru. Poczekaj do {wait} albo wróć i zaloguj się inaczej.",
+            "invalid_number": "Wpisz prawidłowy numer komórkowy.",
+            "unsupported_country": "Nie wysyłamy jeszcze kodów do tego kraju. Użyj e-maila lub Google.",
+            "undeliverable": "Nie udało się dostarczyć kodu na ten numer. Spróbuj innym kanałem albo użyj e-maila lub Google.",
+            "blocked": "Nie możemy wysłać kodu na ten numer. Użyj e-maila lub Google.",
+            "rate_limited": "Zbyt wiele prób dla tego numeru. Spróbuj później.",
+            "wrong_code": "Kod jest błędny lub wygasł.",
+            "expired": "Kod wygasł. Poproś o nowy.",
+            "unavailable": "Nie udało się połączyć z telefonem. Spróbuj ponownie lub użyj innego kanału.",
+            "busy": "Logowanie telefonem jest teraz przeciążone. Użyj e-maila lub Google.",
+            "captcha_failed": "Nie udało się potwierdzić, że nie jesteś robotem. Spróbuj ponownie.",
+            "signed_out": "Najpierw utwórz konto."
+        },
+        "email": {
+            "invalid_email": "Wpisz prawidłowy e-mail",
+            "captcha_failed": "Nie udało się potwierdzić, że nie jesteś robotem. Spróbuj ponownie.",
+            "blocked_domain": "Ta domena e-mail nie jest akceptowana. Użyj innego adresu.",
+            "too_many": "Z twojej sieci utworzono zbyt wiele kont. Spróbuj później.",
+            "too_many_codes": "Z twojej sieci poproszono o zbyt wiele kodów. Spróbuj później.",
+            "unavailable": "Nie udało się wysłać kodu. Spróbuj ponownie.",
+            "rate_limited": "Zbyt wiele próśb o kod dla tego adresu. Spróbuj później.",
+            "wrong_code": "Kod jest błędny lub wygasł."
+        },
+        "passkey": {
+            "refused": "Tym kluczem dostępu nie zalogujesz się tutaj. Zaloguj się inaczej, a potem sprawdź klucze w wersji webowej.",
+            "too_many": "Zbyt wiele prób. Poczekaj kilka minut i spróbuj ponownie."
+        },
+        "password": {
+            "wrong_password": "Błędny e-mail lub hasło.",
+            "wrong_code": "Kod jest błędny lub wygasł. Wróć i poproś o nowy.",
+            "unavailable": "Logowanie hasłem nie jest tu dostępne. Poproś o kod e-mailem.",
+            "too_many": "Zbyt wiele prób. Spróbuj ponownie za kilka minut."
+        }
+    },
+    "consent": {
+        "title": "Twoi coworkerzy działają na AI",
+        "body": "Aby wykonywać zadania, {brand} wysyła twoje wiadomości, zdjęcia, nagrania głosowe, pliki i stronę internetową do dostawców AI: OpenAI, Anthropic i Google przez OpenRouter oraz do dostawców, których sam połączysz.",
+        "noTraining": "Dostawcy {brand} nie trenują na twoich danych.",
+        "privacy": "Polityka prywatności",
+        "notNow": "Nie teraz",
+        "agree": "Zgadzam się"
+    },
+    "server": {
+        "title": "Twój serwer Rerun",
+        "address": "Adres serwera",
+        "connect": "Połącz",
+        "problems": {
+            "invalid": "Wpisz adres swojego serwera Rerun.",
+            "insecure": "Poza siecią lokalną używaj https://.",
+            "unreachable": "Nie udało się połączyć z tym serwerem.",
+            "not-rerun": "Pod tym adresem nie ma serwera Rerun.",
+            "outdated": "Zaktualizuj ten serwer Rerun, aby używać go w aplikacji."
+        }
+    },
+    "secondStep": {
+        "code": {
+            "title": "Jeszcze jeden krok",
+            "subtitle": "Wpisz 6-cyfrowy kod z aplikacji uwierzytelniającej.",
+            "wrong": "Błędny kod. Wpisz ten, który aplikacja pokazuje teraz.",
+            "verify": "Zweryfikuj"
+        },
+        "passkey": {
+            "title": "Potwierdź, że to ty",
+            "subtitle": "Użyj klucza dostępu na tym urządzeniu: Face ID, Touch ID lub klucza bezpieczeństwa.",
+            "use": "Użyj klucza",
+            "failed": "Klucz dostępu nie odpowiedział. Spróbuj ponownie lub użyj innej metody."
+        },
+        "backup": {
+            "title": "Użyj kodu zapasowego",
+            "subtitle": "Każdy kod działa raz. Wpisz jeden z zapisanych kodów.",
+            "placeholder": "XXXX-XXXX",
+            "verify": "Zweryfikuj",
+            "wrong": "Ten kod nie działa. Sprawdź go lub spróbuj innego.",
+            "tooMany": "Zbyt wiele prób. Poczekaj kilka minut i spróbuj ponownie.",
+            "back": "Wróć do innych metod"
+        },
+        "useApp": "Użyj aplikacji uwierzytelniającej",
+        "usePasskey": "Użyj klucza dostępu",
+        "useBackup": "Użyj kodu zapasowego",
+        "otherAccount": "Zaloguj się na inne konto"
+    }
+}

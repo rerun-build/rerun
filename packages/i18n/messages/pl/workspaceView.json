@@ -1,0 +1,127 @@
+{
+    "switch": {
+        "label": "Widok",
+        "board": "Tablica",
+        "simple": "Klasyczny"
+    },
+    "list": {
+        "label": "Coworkerzy",
+        "search": "Szukaj",
+        "templates": "Szablony",
+        "fromTemplate": "Z szablonu",
+        "empty": "Nie ma jeszcze coworkerów",
+        "newBox": "Nowy Box",
+        "emptyBox": "Brak coworkerów",
+        "boxMore": "Działania: {name}",
+        "boxWaiting": "{count, plural, one {# coworker czeka na ciebie} few {# coworkerzy czekają na ciebie} many {# coworkerów czeka na ciebie} other {# coworkera czeka na ciebie}}"
+    },
+    "conversations": {
+        "label": "Rozmowy",
+        "filter": "Filtruj",
+        "routines": "Rutyny",
+        "empty": "Nie ma jeszcze rozmów",
+        "general": "Ogólny",
+        "loadFailed": "Nie udało się wczytać rozmów",
+        "retry": "Spróbuj ponownie"
+    },
+    "tile": {
+        "more": "Więcej: {name}",
+        "mute": "Wycisz: {name}",
+        "muted": "Wyciszono: {name}.",
+        "unfollow": "Przestań śledzić jego zadania z harmonogramem",
+        "unfollowed": "Nie śledzisz już zadań z harmonogramem: {name}.",
+        "undo": "Cofnij",
+        "newConversation": "Nowa rozmowa",
+        "card": "Karta coworkera",
+        "pin": "Przypnij na górze",
+        "unpin": "Odepnij",
+        "clearError": "Wyczyść błąd"
+    },
+    "chat": {
+        "allConversations": "Wszystkie rozmowy",
+        "pick": "Wybierz coworkera po lewej.",
+        "cardToggle": "{open, select, yes {Zamknij kartę: {name}} other {Otwórz kartę: {name}}}"
+    },
+    "line": {
+        "paused": "Wstrzymano",
+        "waiting": "Czeka na ciebie",
+        "error": "Coś poszło nie tak",
+        "working": "Pracuje",
+        "workingOn": "Pracuje · {detail}",
+        "asleep": "Śpi",
+        "asleepAbout": "Śpi · {about}",
+        "you": "Ty: {message}"
+    },
+    "state": {
+        "waiting": "Twoja kolej",
+        "doneCount": "Gotowe <number>{count}</number>",
+        "error": "Błąd"
+    },
+    "foreman": {
+        "name": "{named, select, yes {{name}} other {Chief of Staff}}",
+        "line": "Zapytaj o cokolwiek",
+        "card": "{named, select, yes {Karta: {name}} other {Karta Chief of Staff}}",
+        "rename": "Nazwij Chief of Staff"
+    },
+    "details": {
+        "label": "Karta: {name}"
+    },
+    "phone": {
+        "pinned": "Przypięte",
+        "recent": "Ostatnie",
+        "byBox": "Według Box",
+        "section": "{label}, {count}"
+    },
+    "checkins": {
+        "title": "Check-iny",
+        "toggle": "Sam się odzywa",
+        "next": "Kolejny przegląd {when}",
+        "waiting": "Czeka, aż ktoś napisze pierwszy",
+        "off": "Wył.",
+        "unavailable": "Wyłączone na tym serwerze",
+        "switchedOff": "Najpierw włącz check-iny",
+        "recent": "Ostatnie",
+        "runNow": "Sprawdź teraz",
+        "started": "Sprawdzanie. Napisze tylko, jeśli będzie o czym.",
+        "empty": "Brak check-inów",
+        "clear": "Wyczyść",
+        "clearTitle": "Wyczyścić ostatnie check-iny?",
+        "clearDescription": "Znikną z listy, a kolejne nie będą wiedzieć, co już przekazały. Ich rozmowy w Ogólnym zostaną.",
+        "nothingToClear": "Nie ma czego czyścić",
+        "clearUnsupported": "Zaktualizuj maszynę, by czyścić",
+        "cleared": "Wyczyszczono check-iny",
+        "reasons": {
+            "pulse": "Codzienny przegląd, nic nowego",
+            "promise": "Powrót zgodnie z obietnicą, bez nowości",
+            "manual": "Sprawdzono, nic do przekazania"
+        },
+        "failed": "Check-in się nie zakończył",
+        "running": "Sprawdzanie",
+        "stopped": "Check-in zatrzymany"
+    },
+    "glance": {
+        "kind": {
+            "question": "Pytanie",
+            "approval": "Zatwierdzenie",
+            "connector": "Aplikacja do połączenia",
+            "headsUp": "Uwaga",
+            "error": "Błąd",
+            "mention": "Wzmianka",
+            "done": "Ukończono",
+            "waiting": "Czeka na ciebie"
+        },
+        "action": {
+            "approve": "Zatwierdź",
+            "decline": "Odrzuć",
+            "markRead": "Oznacz jako przeczytane"
+        },
+        "openChat": "Otwórz czat",
+        "working": "Pracuje · {detail}",
+        "last": "Ostatnio · {detail}",
+        "asleep": "Śpi",
+        "paused": "Wstrzymano",
+        "nothing": "Nic na ciebie nie czeka",
+        "replyTo": "Odpowiedz: {name}…",
+        "send": "Wyślij"
+    }
+}

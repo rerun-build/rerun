@@ -1,0 +1,463 @@
+{
+    "site": {
+        "title": "Rerun: agenci AI dla twojej firmy, na dowolnym modelu AI",
+        "description": "Zespół coworkerów AI do sprzedaży, obsługi, marketingu i administracji. Pracują na twoim planie ChatGPT lub Claude, nawet bez laptopa. {trialDays} dni za {free}."
+    },
+    "nav": {
+        "items": {
+            "features": "Funkcje",
+            "useCases": "Zastosowania",
+            "industries": "Branże",
+            "templates": "Szablony",
+            "whiteLabel": "White label",
+            "pricing": "Cennik",
+            "affiliates": "Partnerzy",
+            "community": "Społeczność"
+        },
+        "features": {
+            "coworkers": {
+                "label": "Coworkerzy",
+                "description": "Dajesz zadanie, dostajesz gotową pracę."
+            },
+            "coworker-manager": {
+                "label": "Szef coworkerów",
+                "description": "Mówisz, czego trzeba, on przekazuje to dalej."
+            },
+            "computer-use": {
+                "label": "Obsługa komputera",
+                "description": "Pracuje w twoich aplikacjach jak człowiek."
+            },
+            "tools": {
+                "label": "{count}+ narzędzi w pakiecie",
+                "description": "Gmail, Stripe, HubSpot i dowolny serwer MCP."
+            },
+            "human-in-the-loop": {
+                "label": "Człowiek decyduje",
+                "description": "Przed każdym ważnym krokiem pytają."
+            },
+            "runs-24-7": {
+                "label": "Działa 24/7, w chmurze",
+                "description": "Noce, weekendy, zamknięty laptop: działa dalej."
+            },
+            "second-brain": {
+                "label": "Drugi mózg",
+                "description": "Zna twoją ofertę, rynek i styl."
+            },
+            "workspaces": {
+                "label": "Workspace’y",
+                "description": "Jedno konto, workspace dla każdej firmy."
+            },
+            "invite-your-team": {
+                "label": "Zaproś cały zespół",
+                "description": "Wszyscy bez dopłat, na jednej tablicy."
+            },
+            "coworkers-work-together": {
+                "label": "Coworkerzy grają zespołowo",
+                "description": "Jeden znajduje leady, drugi do nich pisze."
+            }
+        },
+        "industries": {
+            "agencies": {
+                "label": "Agencje",
+                "description": "Nowi klienci, realizacja i raporty dla klientów."
+            },
+            "freelancers": {
+                "label": "Freelancerzy",
+                "description": "Zaplecze, na które zawsze brakowało czasu."
+            },
+            "ecommerce": {
+                "label": "E-commerce",
+                "description": "Zamówienia, magazyn, opinie i konkurencja."
+            },
+            "real-estate": {
+                "label": "Nieruchomości",
+                "description": "Sprzedający, zapytania, oferty i najem."
+            },
+            "startups": {
+                "label": "Startupy",
+                "description": "Lejek, premiery, metryki i wsparcie."
+            },
+            "saas": {
+                "label": "SaaS",
+                "description": "Churn, opinie, wydania i leady."
+            },
+            "legal": {
+                "label": "Prawo i compliance",
+                "description": "Umowy, zobowiązania, terminy i audyty."
+            },
+            "recruiting": {
+                "label": "Rekrutacja i HR",
+                "description": "Selekcja, rozmowy i kontakt z kandydatami."
+            }
+        },
+        "useCases": {
+            "findLeads": {
+                "label": "Szukaj leadów",
+                "description": "Ogłoszenia o pracę, zatrudnienie i CRM razem."
+            },
+            "trackSales": {
+                "label": "Śledź sprzedaż",
+                "description": "Przychody, lejek i arkusz, każdego ranka."
+            },
+            "runAds": {
+                "label": "Prowadź reklamy",
+                "description": "Wydatki czytane co dzień, stratne wstrzymane."
+            },
+            "watchCompetitors": {
+                "label": "Obserwuj konkurencję",
+                "description": "Ich ceny, premiery i twoje luki w słowach."
+            },
+            "createContent": {
+                "label": "Twórz treści",
+                "description": "Od spadającej frazy do odświeżonego wpisu."
+            },
+            "postSocial": {
+                "label": "Publikuj w social media",
+                "description": "Post każdego ranka, odpowiedzi na komentarze."
+            },
+            "replyCustomers": {
+                "label": "Odpisuj klientom",
+                "description": "Nieprzeczytane posortowane, odpisane twoim tonem."
+            },
+            "triageInbox": {
+                "label": "Ogarnij skrzynkę",
+                "description": "Etykiety, gotowe szkice, dwa maile dla ciebie."
+            },
+            "prepareMeetings": {
+                "label": "Przygotuj spotkania",
+                "description": "Krótki brief o rozmówcy przed każdą rozmową."
+            },
+            "trackOrders": {
+                "label": "Śledź zamówienia",
+                "description": "Opóźnienia wyłapane, klienci wiedzą pierwsi."
+            }
+        },
+        "community": {
+            "experts": {
+                "label": "Eksperci",
+                "description": "Znajdź twórców coworkerów i ich zatrudnij."
+            },
+            "discord": {
+                "label": "Discord",
+                "description": "Dołącz do społeczności i zyskaj pomoc na żywo."
+            }
+        },
+        "faq": "FAQ",
+        "solution": "Rozwiązanie",
+        "trialCta": "Wypróbuj {trialDays} dni za {free}",
+        "openMenu": "Otwórz menu",
+        "closeMenu": "Zamknij menu",
+        "menu": "Menu",
+        "main": "Główne",
+        "login": "Zaloguj się",
+        "download": "Pobierz",
+        "openWebApp": "Otwórz w sieci",
+        "browseAll": {
+            "label": "Przeglądaj wszystkie szablony",
+            "description": "Cała biblioteka, wszystkie kategorie na jednej stronie."
+        },
+        "allFeatures": "Wszystkie funkcje",
+        "allUseCases": "Wszystkie zastosowania",
+        "allIndustries": "Wszystkie branże",
+        "becomeExpert": "Zostań ekspertem",
+        "startFree": "Zacznij za darmo",
+        "goToApp": "Do aplikacji",
+        "logo": {
+            "brandKit": "Zobacz brand kit",
+            "copy": "Kopiuj logo (SVG)",
+            "download": "Pobierz logo"
+        },
+        "featureGroups": {
+            "team": "Twój zespół",
+            "work": "Co robią",
+            "control": "Twoje AI i kontrola",
+            "everywhere": "Wszędzie"
+        },
+        "featurePages": {
+            "coworkers": {
+                "label": "Coworkerzy",
+                "description": "Agenci AI, każdy od jednego zadania, uczą się twojej pracy."
+            },
+            "chief-of-staff": {
+                "label": "Chief of Staff",
+                "description": "Mówisz, czego trzeba. On buduje coworkera."
+            },
+            "second-brain": {
+                "label": "Drugi mózg",
+                "description": "Firma opisana raz, czytana przez każdego coworkera."
+            },
+            "computer-use": {
+                "label": "Obsługa komputera",
+                "description": "Własny komputer w chmurze oraz twój Mac lub PC."
+            },
+            "your-computer": {
+                "label": "Twój komputer",
+                "description": "Połącz Maca lub PC i wywołaj go przez # na czacie."
+            },
+            "tools": {
+                "label": "{connectors}+ aplikacji",
+                "description": "Gmail, Slack, HubSpot lub własny serwer MCP, połączone raz."
+            },
+            "routines": {
+                "label": "Rutyny",
+                "description": "Napisz po prostu kiedy, albo uruchom je webhookiem."
+            },
+            "lead-data": {
+                "label": "Dane o leadach i SEO",
+                "description": "E-maile, telefony i pozycje na żądanie."
+            },
+            "desktop-app": {
+                "label": "Na komputer",
+                "description": "Mac, Windows, Linux: pytaj i odpowiadaj z każdej aplikacji."
+            },
+            "mobile-app": {
+                "label": "Aplikacja mobilna",
+                "description": "iPhone, iPad i Android. Zatwierdzaj prosto z powiadomienia."
+            },
+            "runs-24-7": {
+                "label": "Działa 24/7",
+                "description": "Prywatna maszyna w chmurze, działa przy zamkniętym laptopie."
+            },
+            "human-in-the-loop": {
+                "label": "Człowiek decyduje",
+                "description": "Pyta, zanim coś wyśle, wyda lub uruchomi polecenie."
+            },
+            "bring-your-own-ai": {
+                "label": "Twoje własne AI",
+                "description": "Działają na planie Claude lub ChatGPT, za który już płacisz."
+            },
+            "security": {
+                "label": "Bezpieczeństwo",
+                "description": "Własna maszyna, klucze poza czatem, otwarty kod."
+            },
+            "workspaces": {
+                "label": "Workspace’y",
+                "description": "Jeden login, osobny zespół AI dla każdej firmy."
+            },
+            "team": {
+                "label": "Zespół",
+                "description": "Zaproś wszystkich za darmo. Decyduj, kto co może."
+            },
+            "channels": {
+                "label": "Kanały",
+                "description": "Własny e-mail, twój Slack i twoje spotkania Meet."
+            },
+            "api-and-mcp": {
+                "label": "API i MCP",
+                "description": "Steruj Rerun z Claude, Cursora lub innego agenta."
+            }
+        },
+        "industryPages": {
+            "agencies": {
+                "label": "Agencje",
+                "description": "Workspace z coworkerami dla każdego klienta."
+            },
+            "freelancers": {
+                "label": "Freelancerzy",
+                "description": "Cały zespół dla jednej osoby."
+            },
+            "consulting": {
+                "label": "Doradztwo i coaching",
+                "description": "Brief przed każdą rozmową, notatki w trakcie."
+            },
+            "real-estate": {
+                "label": "Nieruchomości",
+                "description": "Poranny przegląd najmów, wycenione okazje."
+            },
+            "saas": {
+                "label": "SaaS",
+                "description": "Leady znalezione, zgłoszenia posortowane, premiery ogłoszone."
+            },
+            "ecommerce": {
+                "label": "E-commerce",
+                "description": "Każde zamówienie: odpowiedzi, zwroty i wysyłka."
+            },
+            "creators": {
+                "label": "Twórcy i media",
+                "description": "Klipy, posty i odpowiedzi na komentarze do każdego filmu."
+            },
+            "startups": {
+                "label": "Startupy",
+                "description": "Coworkerzy do ról, na które jeszcze cię nie stać."
+            },
+            "sales": {
+                "label": "Sprzedaż",
+                "description": "Każda rozmowa w CRM, follow-up przygotowany."
+            },
+            "marketing": {
+                "label": "Marketing",
+                "description": "Od frazy do posta, dla twojej marki."
+            },
+            "legal": {
+                "label": "Prawo i compliance",
+                "description": "Wstępna analiza każdej umowy i akt sprawy."
+            },
+            "recruiting": {
+                "label": "Rekrutacja i HR",
+                "description": "Każda aplikacja przeczytana, krótka lista z uzasadnieniem."
+            }
+        },
+        "useCasePages": {
+            "find-leads": {
+                "label": "Szukaj leadów",
+                "description": "Osoby pasujące do oferty i szkic pierwszego maila."
+            },
+            "seo": {
+                "label": "Daj się znaleźć w Google",
+                "description": "Poprawki według efektu, pozycje sprawdzane w każdy poniedziałek."
+            },
+            "create-content": {
+                "label": "Twórz treści",
+                "description": "Notatki zamienione w artykuły, w twoim stylu."
+            },
+            "post-on-social": {
+                "label": "Publikuj w social media",
+                "description": "Tydzień postów, publikacja po twojej zgodzie."
+            },
+            "run-ads": {
+                "label": "Prowadź reklamy",
+                "description": "Wydatki czytane co rano, zmiany za twoją zgodą."
+            },
+            "triage-inbox": {
+                "label": "Odbierz poranny brief",
+                "description": "Skrzynka posortowana i szkice gotowe na 7:30."
+            },
+            "reply-to-customers": {
+                "label": "Odpisuj klientom",
+                "description": "Odpowiedzi według zamówienia i twoich zasad."
+            },
+            "track-sales": {
+                "label": "Śledź sprzedaż",
+                "description": "Prognoza gotowa przed poniedziałkową naradą."
+            },
+            "watch-competitors": {
+                "label": "Obserwuj konkurencję",
+                "description": "Zmiany ich cen i stron, przed i po."
+            },
+            "build-software": {
+                "label": "Buduj software",
+                "description": "Zgłoszenia zamienione w przetestowane zmiany."
+            }
+        },
+        "breadcrumb": "Ścieżka"
+    },
+    "github": {
+        "star": "Daj gwiazdkę",
+        "ariaStar": "Daj gwiazdkę Rerun na GitHub",
+        "ariaCount": "Rerun na GitHub, gwiazdki: {count}"
+    },
+    "heroCta": "Zacznij za darmo",
+    "finalCta": {
+        "proof": "{count, number}+ użytkowników ufa Rerun",
+        "title": "Czas na pierwszego <chip>Coworkera</chip>?",
+        "line": "{trialDays} dni, by zatrudnić {agents} coworkerów na AI, za które już płacisz. Kartę zapisujemy dziś, a do dnia {chargeDay} nic nie pobieramy.",
+        "note": "{free} dziś · anulujesz jednym kliknięciem"
+    },
+    "footer": {
+        "tagline": "Coworkerzy AI na AI, za które już płacisz. Cały dzień, nawet przy zamkniętym laptopie.",
+        "productHuntAlt": "Rerun - coworkerzy AI open source, którzy naprawdę pracują | Product Hunt",
+        "social": "Rerun na {network}",
+        "columns": {
+            "compare": "Porównaj",
+            "aiModels": "Modele AI",
+            "resources": "Materiały",
+            "freeTools": "Darmowe narzędzia",
+            "company": "Firma"
+        },
+        "links": {
+            "download": "Pobierz",
+            "allComparisons": "Wszystkie porównania",
+            "allModels": "Wszystkie modele",
+            "blog": "Blog",
+            "docs": "Dokumentacja",
+            "academy": "Akademia",
+            "templates": "Szablony",
+            "whatsNew": "Nowości",
+            "support": "Pomoc",
+            "personalAgents": "Osobiści agenci AI",
+            "noCodeBuilders": "Kreatory agentów AI no-code",
+            "about": "O nas",
+            "findExpert": "Znajdź eksperta",
+            "becomeExpert": "Zostań ekspertem",
+            "brandKit": "Brand kit",
+            "partnerBadge": "Odznaka partnera",
+            "community": "Społeczność",
+            "contact": "Kontakt"
+        },
+        "legal": {
+            "terms": "Regulamin",
+            "privacy": "Prywatność",
+            "cookies": "Cookie",
+            "refunds": "Zwroty",
+            "dpa": "DPA",
+            "acceptableUse": "Zasady korzystania",
+            "partnerTerms": "Warunki white label"
+        },
+        "copyright": "© {year} Rerun by {legalName}. Wszelkie prawa zastrzeżone.",
+        "language": "Język",
+        "cookieSettings": "Ustawienia cookie"
+    },
+    "discord": "Dołącz na Discord",
+    "tabNudge": {
+        "firstCoworker": "3 min do pierwszego coworkera",
+        "allDay": "Coworkerzy pracują dla ciebie 24/7",
+        "welcomeGuest": "Witaj ponownie. Pierwszy coworker za 3 minuty.",
+        "welcomeMember": "Witaj ponownie. Twoi coworkerzy działają w aplikacji.",
+        "start": "Zacznij za darmo",
+        "goToApp": "Do aplikacji",
+        "dismiss": "Zamknij"
+    },
+    "notFound": {
+        "homeAria": "Strona główna Rerun",
+        "title": "Ta strona wypadła ze scenariusza.",
+        "body": "Strona, której szukasz, nie istnieje lub została przeniesiona. Wróćmy na właściwe tory.",
+        "back": "Na stronę główną"
+    },
+    "crash": {
+        "title": "Coś poszło nie tak.",
+        "body": "Na tej stronie wystąpił błąd. Odśwież ją, aby wrócić tam, gdzie jesteś.",
+        "reload": "Odśwież",
+        "back": "Na stronę główną"
+    },
+    "og": {
+        "default": {
+            "line1": "Twoje zadania",
+            "line2": "robi AI",
+            "accent": "Nawet gdy śpisz."
+        },
+        "experts": {
+            "line1": "Zatrudnij najlepszych",
+            "accent": "ekspertów AI",
+            "cta": "Zatrudnij eksperta",
+            "hire": "Zatrudnij",
+            "badges": {
+                "Studio": "Studio",
+                "Freelancer": "Freelancer",
+                "Expert": "Ekspert"
+            }
+        },
+        "compare": {
+            "vs": "Rerun vs",
+            "cta": "Zobacz porównanie"
+        }
+    },
+    "composerPlaceholder": "Wyślij wiadomość...",
+    "dialog": {
+        "close": "Zamknij"
+    },
+    "app": {
+        "download": "Pobierz aplikację",
+        "appStore": "Pobierz w App Store",
+        "playStore": "Pobierz z Google Play",
+        "menu": "macOS, Windows i Linux",
+        "desktop": "Na komputer",
+        "mac": "macOS",
+        "windows": "Windows",
+        "linux": "Linux",
+        "appleSilicon": "Apple Silicon",
+        "intel": "Intel",
+        "x64": "x64",
+        "arm64": "Arm",
+        "appImage": "AppImage"
+    }
+}

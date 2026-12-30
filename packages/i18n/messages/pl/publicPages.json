@@ -1,0 +1,79 @@
+{
+    "linkOff": {
+        "title": "Ten link już nie działa",
+        "subtitle": "Osoba, która go udostępniła, wyłączyła go."
+    },
+    "unsubscribe": {
+        "title": "Preferencje e-mail",
+        "subtitle": "Wybierz, jakie e-maile wysyła ci {brand}. Bez logowania.",
+        "subtitleRuns": "Zdecyduj, czy coworkerzy mogą pisać do ciebie e-maile. Bez logowania.",
+        "subtitleAlerts": "Wyłącz e-maile z ustawionych alertów. Nadal będą widoczne w aplikacji. Bez logowania.",
+        "invalid": "Ten link rezygnacji jest nieprawidłowy lub wygasł.",
+        "logIn": "Zaloguj się, aby zarządzać preferencjami",
+        "stopAlerts": "Wyłącz e-maile z alertami",
+        "alertsStopped": "Gotowe. Alerty widać teraz tylko w aplikacji."
+    },
+    "publishedView": {
+        "protectedTitle": "Strona chroniona",
+        "protectedDescription": "Udostępnia: {workspace}. Zaloguj się lub potwierdź e-mail, aby ją otworzyć.",
+        "publishedBy": "Autor: {agent} w {workspace}",
+        "publishedByUnknown": "Opublikowane przez coworkera w {workspace}",
+        "untitled": "Opublikowana strona"
+    },
+    "publishedAuth": {
+        "metaTitle": "Otwórz stronę",
+        "noAccess": "Nie masz dostępu",
+        "signedInAs": "Zalogowano jako {email}. Ta strona jest dla członków workspace {workspace}.",
+        "signedInAsOther": "Zalogowano na inne konto. Ta strona jest dla członków workspace {workspace}."
+    },
+    "gate": {
+        "open": "Otwórz",
+        "errors": {
+            "limited": "Zbyt wiele prób. Poczekaj kilka minut.",
+            "password": "Błędne hasło",
+            "code": "Błędny lub przeterminowany kod",
+            "email": "Podaj prawidłowy e-mail"
+        },
+        "password": {
+            "subtitle": "{workspace} chroni tę stronę hasłem",
+            "placeholder": "Hasło"
+        },
+        "code": {
+            "title": "Sprawdź skrzynkę",
+            "subtitle": "Jeśli {email} ma dostęp do strony, kod jest już w drodze",
+            "otherEmail": "Użyj innego e-maila"
+        },
+        "email": {
+            "subtitle": "Potwierdź e-mail, aby otworzyć",
+            "submit": "Wyślij kod"
+        },
+        "members": {
+            "subtitle": "Dla członków workspace {workspace}",
+            "continue": "Kontynuuj z {brand}"
+        }
+    },
+    "publishedSite": {
+        "notFound": "Nie znaleziono"
+    },
+    "helpCenter": {
+        "title": "Centrum pomocy",
+        "hero": "Jak możemy pomóc?",
+        "search": "Szukaj w centrum pomocy",
+        "clear": "Wyczyść",
+        "noResults": "Brak wyników dla „{query}”",
+        "contact": "Skontaktuj się z nami",
+        "previous": "Poprzedni",
+        "next": "Następny",
+        "articles": "{count, plural, one {# artykuł} few {# artykuły} many {# artykułów} other {# artykułu}}",
+        "more": "Jeszcze {count}",
+        "inTopic": "Więcej w {topic}",
+        "notFound": "Nie znaleziono strony",
+        "groups": {
+            "start": "Na początek",
+            "workspace": "Twój workspace",
+            "coworkers": "Coworkerzy",
+            "templates": "Szablony",
+            "api": "API"
+        }
+    }
+}

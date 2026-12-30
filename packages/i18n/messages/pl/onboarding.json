@@ -1,0 +1,286 @@
+{
+    "metaTitle": "Witaj",
+    "back": "Wstecz",
+    "continue": "Kontynuuj",
+    "sector": {
+        "title": "Czym się zajmujesz?",
+        "description": "Wybierz najbliższą branżę lub wyszukaj swoją.",
+        "search": "Szukaj swojej branży",
+        "placeholder": "Szukaj, np. student, piekarnia…",
+        "more": "Zobacz więcej",
+        "use": "Użyj „{words}”",
+        "notListed": "Nie ma takiej nazwy na liście, i to w porządku: użyjemy twoich słów.",
+        "panel": {
+            "heading": "Zespół na start",
+            "anyone": "Każda firma",
+            "title": "Zespół zmienia się razem z wyborem.",
+            "line": "Agencja zaczyna od kogoś, kto szuka klientów, sklep od kogoś, kto czyta sprzedaż, kancelaria od kogoś, kto sprawdza umowy. Każdego możesz potem zmienić."
+        },
+        "forClients": {
+            "label": "Robisz to dla klientów?",
+            "yes": "Tak",
+            "no": "Nie"
+        }
+    },
+    "sectors": {
+        "freelance": {
+            "label": "Freelance",
+            "keywords": "solo niezależny samozatrudnienie b2b kontrakt freelancer jednoosobowa działalność"
+        },
+        "agency": {
+            "label": "Agencja",
+            "keywords": "studio marketing design branding strony dev pr komunikacja reklama"
+        },
+        "consulting": {
+            "label": "Doradztwo i coaching",
+            "keywords": "konsultant coach doradca trener mentor"
+        },
+        "creators": {
+            "label": "Twórcy i media",
+            "keywords": "youtube podcast newsletter influencer treści copywriter autor artysta muzyk fotograf"
+        },
+        "ecommerce": {
+            "label": "Sklep online",
+            "keywords": "sklep shopify allegro amazon etsy handel detaliczny d2c marka dropshipping"
+        },
+        "saas": {
+            "label": "Software i tech",
+            "keywords": "startup oprogramowanie aplikacja saas programista it platforma"
+        },
+        "sales": {
+            "label": "Sprzedaż i B2B",
+            "keywords": "sprzedaż zespół handlowy rozwój biznesu pozyskiwanie leadów outbound"
+        },
+        "real-estate": {
+            "label": "Nieruchomości",
+            "keywords": "agent pośrednik nieruchomość wynajem właściciel airbnb"
+        },
+        "legal": {
+            "label": "Prawo i compliance",
+            "keywords": "prawnik adwokat radca kancelaria notariusz"
+        },
+        "finance": {
+            "label": "Księgowość i finanse",
+            "keywords": "księgowy rachunkowość podatki cfo inwestycje bank ubezpieczenia"
+        },
+        "recruiting": {
+            "label": "Rekrutacja i HR",
+            "keywords": "rekruter zatrudnianie kadry talenty ludzie"
+        },
+        "health": {
+            "label": "Zdrowie i wellness",
+            "keywords": "lekarz dentysta klinika terapeuta fizjo siłownia joga fitness uroda salon spa"
+        },
+        "education": {
+            "label": "Edukacja i szkolenia",
+            "keywords": "szkoła nauczyciel korepetytor kurs akademia"
+        },
+        "hospitality": {
+            "label": "Gastronomia i hotele",
+            "keywords": "kawiarnia bar piekarnia hotel catering wesele"
+        },
+        "trades": {
+            "label": "Fachowcy i usługi",
+            "keywords": "hydraulik elektryk budowlaniec budowa sprzątanie naprawa ogrodnik malarz"
+        },
+        "nonprofit": {
+            "label": "Non profit",
+            "keywords": "stowarzyszenie ngo charytatywna fundacja kościół klub"
+        },
+        "personal": {
+            "label": "Użytek prywatny",
+            "keywords": "dla siebie ja życie hobby projekt po godzinach rodzina dom"
+        },
+        "student": {
+            "label": "Studia i nauka",
+            "keywords": "nauka studia szkoła uczelnia student doktorat praca dyplomowa badania"
+        }
+    },
+    "promises": {
+        "briefMeEveryMorning": "Zdawaj mi raport co rano",
+        "chaseMyUnpaidInvoices": "Upominaj się o zaległe faktury",
+        "keepMyProjectsOnTrack": "Pilnuj moich projektów",
+        "closeMyBooksEveryMonth": "Zamykaj mi księgi co miesiąc",
+        "findMyNextHire": "Znajdź mi kandydata",
+        "findOwnersAboutToSell": "Znajdź właścicieli gotowych sprzedać",
+        "runYourRentalsWithoutTheChasing": "Prowadź najem bez ganiania",
+        "knowIfADealIsWorthIt": "Sprawdź, czy transakcja się opłaca",
+        "findYourNextClients": "Znajdź kolejnych klientów",
+        "getFoundOnGoogle": "Daj się znaleźć w Google",
+        "deliverClientProjectsOnTime": "Oddawaj projekty klientów na czas",
+        "bookMoreDemos": "Umawiaj więcej prezentacji",
+        "saveAccountsBeforeTheyChurn": "Ratuj klientów, zanim odejdą",
+        "makeTheNextLaunchLand": "Zrób udaną kolejną premierę",
+        "bookMoreMeetings": "Umawiaj więcej spotkań",
+        "seeThePipelineBeforeYourMondayCall": "Zobacz lejek przed poniedziałkową naradą",
+        "walkIntoEveryMeetingPrepared": "Przychodź na spotkania z przygotowaniem",
+        "knowWhatYourStoreDidThisWeek": "Wiedz, jak szedł sklep w tym tygodniu",
+        "winBackTheAbandonedCarts": "Odzyskaj porzucone koszyki",
+        "getTheOrdersOutTheDoor": "Wysyłaj zamówienia bez zwłoki",
+        "postEverywhereWithoutDoingItTwice": "Publikuj wszędzie, bez robienia tego dwa razy",
+        "neverRunOutOfContentIdeas": "Miej zawsze pomysły na treści",
+        "turnOneIdeaIntoAFinishedArticle": "Zrób z pomysłu gotowy artykuł",
+        "reviewContractsBeforeYouSign": "Sprawdzaj umowy przed podpisem",
+        "stayAuditReady": "Gotowość na audyt",
+        "buildACaseFileFromAClientMatter": "Zbuduj akta ze sprawy klienta",
+        "findAndScreenYourNextHires": "Szukaj i oceniaj kandydatów",
+        "onboardEveryNewHireProperly": "Wdrażaj porządnie każdą nową osobę",
+        "runPayrollWithoutTheErrors": "Rób listę płac bez błędów",
+        "keepMyCourseworkOnTrack": "Pilnuj moich zaliczeń"
+    },
+    "team": {
+        "title": "Zaproś zespół",
+        "description": "Coworkerzy pracują dla was wszystkich.",
+        "label": "E-mail osoby z zespołu",
+        "placeholder": "imie@firma.pl",
+        "invite": "Zaproś",
+        "invited": "Zaproszono",
+        "link": "Link z zaproszeniem",
+        "copy": "Kopiuj",
+        "copied": "Skopiowano",
+        "skip": "Na razie pomiń",
+        "panel": {
+            "title": "Jeden zespół dla was wszystkich.",
+            "line": "Każda zaproszona osoba pracuje z tymi samymi coworkerami, widzi ich pracę i może im ją zlecać. Zaproś cały zespół za darmo.",
+            "shared": "Każdy coworker pracuje dla was wszystkich",
+            "more": "{count, plural, one {+# więcej} few {+# więcej} many {+# więcej} other {+# więcej}}"
+        }
+    },
+    "view": {
+        "title": "Jak chcesz widzieć swój zespół?",
+        "description": "Wybierz, zmienisz w każdej chwili.",
+        "popular": "Najpopularniejsze",
+        "options": {
+            "simple": {
+                "line": "Coworkerzy na liście, czat obok."
+            },
+            "board": {
+                "line": "Zespół na tablicy 3D, Box dla każdego zespołu lub klienta."
+            }
+        },
+        "perks": {
+            "messaging": "Działa jak komunikator",
+            "smallScreen": "Świetne na małym ekranie",
+            "glance": "Wszyscy na jeden rzut oka",
+            "live": "Praca na żywo"
+        },
+        "continue": {
+            "simple": "Dalej: widok klasyczny",
+            "board": "Dalej: tablica"
+        },
+        "hint": "Zmienisz to w menu workspace.",
+        "panel": {
+            "simple": {
+                "title": "Rozmawiaj z zespołem.",
+                "line": "Coworkerzy na liście, czat obok, jak w komunikatorach, których już używasz."
+            },
+            "board": {
+                "title": "Patrz, jak pracują.",
+                "line": "Coworkerzy mieszkają w Boxes, po jednym na zespół lub klienta, a obok nich pracują ludzie z zespołu. Świecą, gdy pracują, i podnoszą rękę, gdy czekają na ciebie."
+            },
+            "app": {
+                "growth": "Wzrost",
+                "backOffice": "Zaplecze",
+                "triage": "Sortowanie poczty",
+                "report": "Raport tygodniowy",
+                "now": "teraz",
+                "lines": {
+                    "nova": "Ty: Wyślij te dwie.",
+                    "atlas": "14 leadów zakwalifikowanych dziś rano",
+                    "iris": "Wersja robocza gotowa na czwartek",
+                    "pico": "Upomina o fakturę #2214"
+                },
+                "messages": {
+                    "first": "Przejrzane 34 e-maile z nocy. Dziewięć to odpowiedzi w wątku o cenach, więc odpowiedzi czekają w wersjach roboczych.",
+                    "second": "Wyślij te dwie od Acme, resztę wstrzymaj.",
+                    "third": "Wysłane. Pozostałe siedem czeka na ciebie w Gmail, a kolejną rundę zrobię o 9:00.",
+                    "fourth": "Możesz też upomnieć się o dwie wyceny z zeszłego tygodnia?",
+                    "fifth": "Gotowe, jedna odpowiedź już przyszła. Jest na górze twojej skrzynki, a w sprawie drugiej przypomnę się w czwartek, jeśli będzie cisza."
+                },
+                "foreman": "Prowadzi z tobą workspace",
+                "workspace": "Acme"
+            }
+        }
+    },
+    "trial": {
+        "proof": {
+            "title": "Dołącz do {count} zespołów, które zatrudniły coworkerów",
+            "line": "Zaczynały tak samo: kilka dni próby, a potem coworkerzy pracowali dalej."
+        }
+    },
+    "engine": {
+        "title": "Konfigurujemy workspace",
+        "milestones": {
+            "trial": "Potwierdzamy okres próbny…",
+            "machine": "Rezerwujemy maszynę…",
+            "engine": "Budzimy Chief of Staff…"
+        },
+        "ready": "Zbudujmy razem twój zespół.",
+        "greeting": "Cześć, tu twój Chief of Staff",
+        "greetingNamed": "Cześć {name}, tu twój Chief of Staff",
+        "failed": "Maszyna potrzebuje więcej czasu niż zwykle.",
+        "retry": "Spróbuj ponownie",
+        "enterAnyway": "Wejdź mimo to",
+        "enter": "Zaczynamy",
+        "wait": "Chwileczkę"
+    },
+    "showcase": {
+        "connect": {
+            "tab": "Twój plan AI",
+            "title": "Połącz swoją subskrypcję AI.",
+            "line": "Twoi coworkerzy działają w ramach planu Claude, ChatGPT, SuperGrok, Google AI lub OpenCode, za który już płacisz. Wolisz rozliczenie za tokeny? Podaj klucz Anthropic, OpenAI, Google lub OpenRouter albo model, który hostujesz u siebie."
+        },
+        "create": {
+            "tab": "Coworkerzy",
+            "title": "Twórz coworkerów.",
+            "line": "Połącz ich z dowolną aplikacją, której używasz: Gmail, Slack, Notion, HubSpot i ponad 200 innych z katalogu, a także z każdym narzędziem z API lub serwerem MCP, nawet takim, którego nikt nie wymienił.",
+            "job": "Odpowiadaj {when} na e-maile klientów w Gmail i publikuj podsumowanie w Slack",
+            "when": "w każdy dzień roboczy o 8",
+            "schedule": "W każdy dzień roboczy o 8:00"
+        },
+        "task": {
+            "tab": "Dowolne zadanie",
+            "title": "Daj im dowolne zadanie.",
+            "line": "Opisz je jednym zdaniem. Raz albo w każdy poniedziałek o dziewiątej.",
+            "conversation": "CFO z Dubaju",
+            "placeholder": "Zapytaj o cokolwiek: {name}…",
+            "ask": "Znajdź 30 dyrektorów finansowych z firm logistycznych w Dubaju i dodaj ich do HubSpot.",
+            "answer": "Dodano 30 CFO do HubSpot. W Gmail mam szkic maila dla każdego.",
+            "added": "W HubSpot",
+            "columns": {
+                "name": "Imię i nazwisko",
+                "company": "Firma",
+                "title": "Stanowisko",
+                "status": "Status"
+            }
+        },
+        "done": {
+            "tab": "Gotowe",
+            "title": "Praca zrobiona.",
+            "line": "Pracują w nocy, w weekendy i wtedy, gdy twój laptop jest zamknięty.",
+            "routine": "Poranna skrzynka",
+            "instructions": "Czytaj nowe e-maile, szkicuj odpowiedzi, oznacz pilne i daj skrót w Slack.",
+            "answer": "Gotowe przed twoją pobudką: przeczytane e-maile: 34, szkice odpowiedzi: 9, dla ciebie: 1. Podsumowanie jest w Slack.",
+            "draftReady": "Szkic gotowy",
+            "needsYou": "Czeka na ciebie",
+            "columns": {
+                "from": "Od",
+                "subject": "Temat",
+                "status": "Status"
+            },
+            "subjects": {
+                "invoice": "Faktura #2214",
+                "renewal": "Cennik odnowienia",
+                "delivery": "Dostawa do Lyonu",
+                "call": "Rozmowa wdrożeniowa"
+            }
+        }
+    },
+    "trust": {
+        "users": "<b>Ponad {count} użytkowników</b> ufa {brand} w swojej firmie"
+    },
+    "tools": {
+        "title": "Jakich narzędzi używasz?",
+        "optional": "Opcjonalnie, odznacz te, których nie używasz"
+    }
+}

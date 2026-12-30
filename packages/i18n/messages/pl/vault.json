@@ -1,0 +1,305 @@
+{
+    "title": "Vault",
+    "description": "Zaloguj się do aplikacji raz, potem wybierz coworkerów, którzy z niej korzystają.",
+    "row": {
+        "everyone": "Każdy coworker",
+        "everyoneShort": "Wszyscy",
+        "unused": "Jeszcze bez coworkera",
+        "usedBy": "{names}",
+        "usedByMore": "{names} i {count, plural, one {# inny} few {# inni} many {# innych} other {# innego}}"
+    },
+    "status": {
+        "connected": "Połączono",
+        "needsAuth": "Wylogowano",
+        "signInRequired": "Wymagane logowanie",
+        "needsConfig": "Bez konfiguracji"
+    },
+    "health": {
+        "title": "Połączenie",
+        "test": "Testuj połączenie",
+        "testAgain": "Testuj ponownie",
+        "testing": "Testowanie…",
+        "stage": {
+            "saved": "Zapisano",
+            "authorized": "Autoryzowano",
+            "connected": "Połączono",
+            "operational": "Działa"
+        },
+        "running": {
+            "authorized": "Sprawdzanie klucza…",
+            "connected": "Łączenie z serwerem…",
+            "operational": "Pobieranie narzędzi…"
+        },
+        "badge": {
+            "operational": "Działa",
+            "connected": "Połączono",
+            "noTools": "Brak narzędzi",
+            "notTested": "Nie testowano",
+            "noAnswer": "Brak odpowiedzi",
+            "failing": "Błędy"
+        },
+        "key": "Klucz",
+        "tools": "{count, plural, one {# narzędzie} few {# narzędzia} many {# narzędzi} other {# narzędzia}}",
+        "coworkers": "{count, plural, =0 {brak coworkerów} one {# coworker} few {# coworkerzy} many {# coworkerów} other {# coworkera}}",
+        "block": {
+            "notSetUp": "Jeszcze bez konfiguracji.",
+            "signedOut": "Wylogowano {when}. Coworkerzy nie mogą z tego korzystać, dopóki ktoś nie zaloguje się ponownie.",
+            "neverTested": "Nigdy nie testowano. Uruchom test, aby sprawdzić, czy coworkerzy mogą z tego korzystać.",
+            "noTools": "Serwer odpowiada, ale nie ma narzędzi: coworkerzy nie mają czego wywołać.",
+            "noCoworker": "Działa, ale żaden coworker jeszcze tego nie ma."
+        },
+        "rawError": "Odpowiedź serwera",
+        "testedAgo": "Testowano {when}",
+        "passedAgo": "Zaliczono {when}",
+        "signIn": {
+            "rejected": {
+                "title": "{name}: logowanie odrzucone.",
+                "detail": "Połącz ponownie, aby się zalogować."
+            },
+            "forbidden": {
+                "detail": "To logowanie nie daje dostępu do konta {name}."
+            },
+            "outage": {
+                "detail": "Logowanie zachowane. Spróbuj za minutę."
+            }
+        }
+    },
+    "detail": {
+        "signedOut": "Wylogowano: coworkerzy nie mogą korzystać z {name}, dopóki ktoś nie zaloguje się ponownie.",
+        "moreScopes": "Coworkerowi brakuje {count, plural, one {uprawnienia} few {# uprawnień} many {# uprawnień} other {# uprawnienia}} od {name}. Połącz ponownie, aby {count, plural, one {je} few {je} many {je} other {je}} przyznać.",
+        "notSetUp": "{name}: brak konfiguracji.",
+        "reconnect": "Połącz ponownie",
+        "changeCredentials": "Zmień dane logowania",
+        "replaceValue": "Zastąp wartość",
+        "replace": "Zastąp",
+        "valueReplaced": "Zastąpiono wartość",
+        "everyone": "Każdy coworker",
+        "everyoneHint": "Dodani później też go dostaną.",
+        "coworkers": "Coworkerzy",
+        "noCoworkers": "W tym workspace nie ma jeszcze coworkerów.",
+        "hiddenCoworkers": "{count, plural, one {# coworker} few {# coworkerzy} many {# coworkerów} other {# coworkera}} w niewidocznych dla ciebie Boxes",
+        "variables": "Zmienne",
+        "rename": "Zmień nazwę konta",
+        "accountName": "Nazwa konta",
+        "namePlaceholder": "Nazwij to konto",
+        "renameSecret": "Zmień nazwę sekretu",
+        "secretName": "Nazwa sekretu",
+        "boxHolders": "{count, plural, =0 {Nie ma go żaden coworker z tego Box} other {Ma go {count} z {total}}}",
+        "wholeBox": "Wszyscy coworkerzy z {box}"
+    },
+    "delete": {
+        "button": "Usuń",
+        "title": "Usunąć {name}?",
+        "loses": "Dostęp stracą: {names}.",
+        "nobody": "Nikt nie korzysta.",
+        "confirm": "Usuń",
+        "deleted": "Usunięto: {name}"
+    },
+    "reasons": {
+        "adminOnly": "Tylko dla administratora",
+        "manageBox": "Nie zarządzasz Box tego coworkera",
+        "manageAny": "Zarządzaj Box, aby dodawać do Vault",
+        "paidAppEveryone": "Płatną aplikację dodaje się każdemu coworkerowi osobno",
+        "updateBox": "Maszyna workspace pozwoli zmieniać nazwy kont po aktualizacji"
+    },
+    "addPage": {
+        "title": "Dodaj do Vault",
+        "mcp": "Serwer MCP",
+        "secret": "Sekret",
+        "api": "API"
+    },
+    "errors": {
+        "changeFailed": "Nie udało się zapisać zmiany"
+    },
+    "addSecret": {
+        "name": "Nazwa",
+        "namePlaceholder": "Klucz Stripe live",
+        "variable": "Zmienna",
+        "variableHint": "Pod tą nazwą czytają go coworkerzy.",
+        "variableInvalid": "Litery, cyfry i podkreślenia, nie zaczyna się od cyfry",
+        "value": "Wartość",
+        "valueHint": "Nie będzie już widoczna.",
+        "add": "Dodaj sekret"
+    },
+    "addApi": {
+        "name": "Nazwa",
+        "namePlaceholder": "API planowania",
+        "url": "Adres",
+        "urlHint": "Żądania zostają pod tym adresem.",
+        "urlInvalid": "Adres https://",
+        "methods": "Dozwolone metody",
+        "auth": "Uwierzytelnianie",
+        "authBasic": "Basic",
+        "authBearer": "Token Bearer",
+        "authNone": "Brak",
+        "username": "Nazwa użytkownika",
+        "password": "Hasło",
+        "token": "Token",
+        "add": "Dodaj API"
+    },
+    "addMcp": {
+        "name": "Nazwa",
+        "namePlaceholder": "Dokumentacja firmy",
+        "target": "Adres lub polecenie",
+        "targetHint": "Adres https lub polecenie uruchamiane przez maszynę.",
+        "header": "Nagłówek",
+        "headerValue": "Wartość",
+        "variable": "Zmienna",
+        "add": "Dodaj serwer",
+        "addServers": "Dodaj serwery: {count}",
+        "incomplete": "Podaj dla każdego serwera nazwę i adres lub polecenie",
+        "partlyAdded": "{count, plural, one {Dodano # serwer, następny się nie udał: {reason}} few {Dodano # serwery, następny się nie udał: {reason}} many {Dodano # serwerów, następny się nie udał: {reason}} other {Dodano # serwera, następny się nie udał: {reason}}}",
+        "addHeader": "Dodaj nagłówek",
+        "auth": {
+            "key": "Klucz API",
+            "keyPlaceholder": "Wklej klucz",
+            "keyHint": "W każdym wywołaniu, bez logowania.",
+            "emptyKeyHint": "Zostaw puste, aby logować się w przeglądarce, gdy serwer o to poprosi.",
+            "places": {
+                "bearer": "Authorization: Bearer",
+                "query": "W adresie",
+                "bearerShort": "Bearer",
+                "queryShort": "W URL"
+            },
+            "param": "Nazwa parametru",
+            "tabs": {
+                "label": "Sposób połączenia",
+                "key": "Klucz API",
+                "client": "Aplikacja OAuth",
+                "headers": "Nagłówki"
+            },
+            "client": {
+                "redirect": "Adres przekierowania",
+                "redirectHint": "Dodaj go do aplikacji OAuth, którą tworzysz u dostawcy.",
+                "copy": "Kopiuj adres przekierowania",
+                "id": "Client ID",
+                "secret": "Client secret",
+                "methods": {
+                    "post": "Wysyłane w treści żądania",
+                    "basic": "Nagłówek HTTP Basic",
+                    "postShort": "Treść",
+                    "basicShort": "Basic"
+                }
+            }
+        }
+    },
+    "editMcp": {
+        "title": "Serwer",
+        "edit": "Edytuj",
+        "save": "Zapisz",
+        "cancel": "Anuluj",
+        "unchanged": "Bez zmian",
+        "incomplete": "Podaj nazwę serwera i adres lub polecenie"
+    },
+    "paid": {
+        "openInAddons": "Zarządzaj w Dodatkach",
+        "paused": "Wstrzymano",
+        "connecting": "Łączenie",
+        "disconnectDescription": "Coworkerzy od razu stracą narzędzia {provider}. Miejsce zostaje w planie, gotowe na inne konto.",
+        "disconnected": "Odłączono: {name}"
+    },
+    "list": {
+        "unnamed": "Konto bez nazwy"
+    },
+    "naming": {
+        "title": "Nazwij to konto",
+        "label": "Nazwa konta",
+        "hint": "Ta nazwa pojawia się wszędzie, gdzie widać {app}, więc wybierz taką, która wyróżnia konto.",
+        "work": "Praca",
+        "personal": "Prywatne",
+        "others": "Inne twoje konta {app}",
+        "required": "Nadaj nazwę temu kontu.",
+        "taken": "Inne konto {app} ma już tę nazwę.",
+        "save": "Zapisz"
+    },
+    "apps": {
+        "search": "Szukaj aplikacji",
+        "searchTitle": "Szukaj",
+        "custom": "Własne",
+        "featured": "Polecane",
+        "seeAll": "Zobacz wszystko",
+        "connect": "Połącz",
+        "manage": "Zarządzaj",
+        "noMatch": "Brak wyników: „{query}”",
+        "signInFirst": "Zaloguj się",
+        "signIn": "Zaloguj ponownie",
+        "accounts": "Konta",
+        "addAccount": "Dodaj konto",
+        "coworkers": "Coworkerzy",
+        "whoUses": "Coworkerzy z dostępem do {app}",
+        "moreApps": "{count, plural, one {Jeszcze # aplikacja} few {Jeszcze # aplikacje} many {Jeszcze # aplikacji} other {Jeszcze # aplikacji}}",
+        "categoryHeads": {
+            "productivity": {
+                "title": "Tam, gdzie dzieje się praca",
+                "line": "Poczta, kalendarze, dokumenty i czaty."
+            },
+            "payments": {
+                "title": "Śledź pieniądze",
+                "line": "Płatności, faktury i konta bankowe."
+            },
+            "ecommerce": {
+                "title": "Prowadź sklep",
+                "line": "Zamówienia, produkty i witryny."
+            },
+            "crm": {
+                "title": "Poznaj każdego klienta",
+                "line": "Kontakty, szanse sprzedaży i rozmowy."
+            },
+            "marketing": {
+                "title": "Daj się poznać",
+                "line": "Posty, kampanie i reklamy."
+            },
+            "seo": {
+                "title": "Pnij się w rankingach",
+                "line": "Słowa kluczowe, audyty i pozycje."
+            },
+            "analytics": {
+                "title": "Czytaj liczby",
+                "line": "Ruch, lejki i użycie."
+            },
+            "dev": {
+                "title": "Wypuszczaj",
+                "line": "Kod, zgłoszenia, wdrożenia i błędy."
+            },
+            "other": {
+                "title": "Cała reszta",
+                "line": "Więcej aplikacji dla coworkerów."
+            }
+        },
+        "toolCount": "{count, plural, one {# narzędzie} few {# narzędzia} many {# narzędzi} other {# narzędzia}}",
+        "toolsChange": "{count, plural, =0 {Wszystkie tylko czytają} one {# z nich coś zmienia} few {# z nich coś zmieniają} many {# z nich coś zmienia} other {# z nich coś zmienia}}",
+        "installed": "Zainstalowane",
+        "categories": "Kategorie",
+        "appCount": "{count, plural, one {# aplikacja} few {# aplikacje} many {# aplikacji} other {# aplikacji}}",
+        "results": "{count, plural, =0 {Brak aplikacji} one {# aplikacja} few {# aplikacje} many {# aplikacji} other {# aplikacji}}",
+        "discover": "Odkrywaj"
+    },
+    "approval": {
+        "title": "Publikowanie",
+        "askBeforePosting": "Pytaj przed publikacją",
+        "askBeforePostingHint": "Coworker pokazuje, co pisze przez tę aplikację, i czeka na twoją zgodę. Odczyt działa bez pytania."
+    },
+    "usagePrice": {
+        "post": "{count, plural, one {# kredyt} few {# kredyty} many {# kredytów} other {# kredytu}} za post"
+    },
+    "creditBilling": {
+        "title": "Płatności",
+        "paidWith": "Płatne z twoich kredytów {brand}",
+        "usedUp": "Brak kredytów",
+        "buy": "Kup kredyty",
+        "billing": "Płatności"
+    },
+    "folderScope": {
+        "title": "Dostęp",
+        "wholeDrive": "Cały Drive",
+        "someFolders": "Wybrane foldery",
+        "folderCount": "{count, plural, one {# folder} few {# foldery} many {# folderów} other {# folderu}}",
+        "search": "Szukaj folderów",
+        "myDrive": "Mój dysk",
+        "myFiles": "Moje pliki",
+        "empty": "Brak folderów",
+        "noResults": "Nie znaleziono folderu",
+        "pickOne": "Wybierz folder",
+        "failed": "Nie udało się wczytać folderów"
+    }
+}

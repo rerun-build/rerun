@@ -1,0 +1,30 @@
+{
+    "untitledTask": "Podcoworker {index}",
+    "untitledAgent": "Coworker",
+    "trouble": {
+        "stalled": "stoi w miejscu: {count}",
+        "failing": "z błędami: {count}"
+    },
+    "progress": {
+        "step": "Krok {steps}",
+        "calls": "{count, plural, =0 {# wywołań} one {# wywołanie} few {# wywołania} many {# wywołań} other {# wywołania}}"
+    },
+    "headline": {
+        "messageSent": "Wiadomość wysłana do: {name}",
+        "calling": "Wywołanie: {name}",
+        "callFailed": "{name}: niepowodzenie",
+        "callStopped": "{name}: zatrzymano",
+        "callAnswered": "{name}: jest odpowiedź",
+        "building": "Tworzenie: {name}",
+        "buildFailed": "Nie udało się utworzyć: {name}",
+        "built": "Utworzono: {name}",
+        "buildingTeam": "Tworzenie zespołu · {count, plural, =0 {# coworkerów} one {# coworker} few {# coworkerzy} many {# coworkerów} other {# coworkera}}",
+        "delegating": "Delegowanie · {count, plural, =0 {# zadań} one {# zadanie} few {# zadania} many {# zadań} other {# zadania}}",
+        "doneOfTotal": "Gotowe: {done}/{total}",
+        "coworkersBuilt": "Utworzono {count, plural, =0 {# coworkerów} one {# coworkera} few {# coworkerów} many {# coworkerów} other {# coworkera}}",
+        "openFromBoard": "Otwórz któregoś z tablicy",
+        "tasksDone": "Ukończono {count, plural, =0 {# zadań} one {# zadanie} few {# zadania} many {# zadań} other {# zadania}}",
+        "doneAndFailed": "Gotowe: {done} · niepowodzenie: {failed}",
+        "doneAndStopped": "Gotowe: {done} · zatrzymane: {stopped}"
+    }
+}

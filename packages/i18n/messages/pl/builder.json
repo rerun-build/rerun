@@ -1,0 +1,143 @@
+{
+    "contextMenu": {
+        "newCoworker": "Nowy coworker",
+        "rename": "Zmień nazwę",
+        "share": "Udostępnij",
+        "duplicate": "Duplikuj",
+        "saveAsTemplate": "Zapisz jako szablon",
+        "moveToBox": "Przenieś do Box",
+        "noOtherBox": "Brak innego twojego Box",
+        "delete": "Usuń",
+        "manageAccess": "Zarządzaj dostępem",
+        "boxAccessAdminOnly": "Tylko administrator może zmienić dostęp do Box",
+        "untitledBox": "Box bez nazwy",
+        "thisCoworker": "ten coworker"
+    },
+    "toolbar": {
+        "placementPrompt": "Umieść w Box: {name}",
+        "placementPromptDefault": "Umieść coworkera w Box",
+        "placementProgress": "Coworker {current} z {total}",
+        "newCoworker": "Nowy coworker",
+        "template": "Szablon",
+        "create": "Utwórz",
+        "search": "Szukaj",
+        "unplaced": "Nieumieszczone: {count}"
+    },
+    "isoBoard": {
+        "boxCta": "Zobacz szablony: {name}",
+        "boxCtaFallback": "Zobacz szablony",
+        "recruitFirst": "Kliknij, aby zatrudnić pierwszego coworkera",
+        "createBox": "Kliknij, aby utworzyć Box",
+        "settingUpTemplate": "Konfigurowanie: {title}…",
+        "settingUpCoworker": "Konfigurowanie coworkera…",
+        "installTemplate": "Kliknij, aby zainstalować: {title}",
+        "addBoxOnSide": "Dodaj Box z tej strony",
+        "numberedBox": "{number} · {name}",
+        "keys": {
+            "wholeBoard": "Cała tablica",
+            "noBox": "Brak Box {number}"
+        }
+    },
+    "discoveries": {
+        "statusDigging": "Poznajemy: {name}",
+        "statusDone": "{name} w skrócie",
+        "found": "Znaleziono: {count}",
+        "sources": {
+            "website": "Twoja strona",
+            "domain": "Twoja domena",
+            "registry": "Rejestr publiczny",
+            "web": "Sieć"
+        },
+        "teasers": {
+            "profile": "Czytamy {domain}…",
+            "stack": "Zaglądamy pod maskę {domain}…",
+            "dns": "Sprawdzamy, jak działa twoja poczta…",
+            "registry": "Szukamy cię w rejestrze publicznym…",
+            "site": "Czytamy każdą stronę w {domain}…",
+            "search": "Szukamy w sieci: {name}…",
+            "linkedinPerson": "Szukamy cię na LinkedIn…",
+            "linkedinCompany": "Szukamy na LinkedIn: {name}…",
+            "googleBusiness": "Czytamy twoje opinie w Google…",
+            "catalog": "Przeglądamy sklep {domain}…",
+            "synthesis": "Składamy to w całość…"
+        },
+        "cards": {
+            "identity": {
+                "title": "Mamy cię"
+            },
+            "audience": {
+                "title": "Komu sprzedajesz"
+            },
+            "tools": {
+                "title": "Wykryte narzędzia"
+            },
+            "mail": {
+                "title": "Twoja poczta",
+                "runsOn": "Poczta działa na <b>{provider}</b>"
+            },
+            "social": {
+                "title": "Gdzie cię widać"
+            },
+            "brand": {
+                "title": "Twoja marka"
+            },
+            "registry": {
+                "title": "W papierach",
+                "since": "Od <b>{year}</b>",
+                "people": "Liczba osób: <b>{headcount}</b>"
+            },
+            "person": {
+                "title": "Czy to ty, {firstName}?"
+            },
+            "linkedin": {
+                "title": "Twoja strona na LinkedIn",
+                "followers": "obserwujących",
+                "team": "w zespole"
+            },
+            "reviews": {
+                "title": "Co mówią klienci",
+                "count": "Opinie w Google: <n>{count}</n>"
+            },
+            "products": {
+                "title": "Co sprzedajesz"
+            },
+            "competitors": {
+                "title": "Z kim konkurujesz"
+            },
+            "customers": {
+                "title": "Kto już kupuje"
+            },
+            "brain": {
+                "title": "Brain firmy",
+                "pages": "{count, plural, one {# strona, którą twoi agenci czytają} few {# strony, które twoi agenci czytają} many {# stron, które twoi agenci czytają} other {# strony, które twoi agenci czytają}} przed startem",
+                "productsAndCompetitors": "+ {products, plural, one {# produkt} few {# produkty} many {# produktów} other {# produktu}}, {competitors, plural, one {# konkurent} few {# konkurentów} many {# konkurentów} other {# konkurenta}}",
+                "productsOnly": "+ {products, plural, one {# produkt} few {# produkty} many {# produktów} other {# produktu}}",
+                "competitorsOnly": "+ {competitors, plural, one {# konkurent} few {# konkurentów} many {# konkurentów} other {# konkurenta}}"
+            }
+        }
+    },
+    "boardToasts": {
+        "createdInactive": "Utworzono „{name}”, ale bez aktywacji",
+        "createdInactiveHint": "Twój plan nie ma wolnego miejsca na coworkera. Aktywuj go w panelu coworkera.",
+        "addFailed": "Nie udało się dodać coworkera",
+        "lookFailed": "Nie udało się zmienić wyglądu coworkera",
+        "duplicateFailed": "Nie udało się zduplikować coworkera",
+        "importFailed": "Nie udało się zaimportować szablonu",
+        "importInterrupted": "Import przerwano",
+        "importInterruptedHint": "Sprawdź maszynę, zanim zaimportujesz ponownie.",
+        "moveAgentFailed": "Nie udało się przenieść coworkera",
+        "moveBoxFailed": "Nie udało się przenieść Box",
+        "renameAgentFailed": "Nie udało się zmienić nazwy coworkera",
+        "renameBoxFailed": "Nie udało się zmienić nazwy Box",
+        "resizeBoxFailed": "Nie udało się zmienić rozmiaru Box",
+        "markReadFailed": "Nie udało się oznaczyć jako przeczytane",
+        "deleteBoxFailed": "Nie udało się usunąć Box",
+        "checkConnection": "Sprawdź połączenie i spróbuj ponownie.",
+        "shareLinkGone": "Ten link udostępniania już nie działa",
+        "prepareBoxFailed": "Nie udało się przygotować Box",
+        "startCoworkerFailed": "Nie udało się uruchomić coworkera",
+        "placeOutsideBox": "Dotknij wolnego miejsca w Box",
+        "placeOnTakenSpot": "To miejsce jest zajęte. Dotknij wolnego.",
+        "placeInBox": "Dotknij wolnego miejsca w {box}"
+    }
+}

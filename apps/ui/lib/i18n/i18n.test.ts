@@ -18,13 +18,13 @@ describe('resolveLocale', () => {
     it('takes the account first, then the cookie, then the browser', () => {
         expect(resolveLocale({ userLocale: 'es', cookie: 'fr', acceptLanguage: 'en' })).toBe('es')
         expect(resolveLocale({ userLocale: null, cookie: 'fr', acceptLanguage: 'es' })).toBe('fr')
-        expect(resolveLocale({ acceptLanguage: 'pl-PL,es;q=0.8,fr;q=0.9' })).toBe('fr')
-        expect(resolveLocale({ acceptLanguage: 'pl-PL' })).toBe('en')
+        expect(resolveLocale({ acceptLanguage: 'sv-SE,es;q=0.8,fr;q=0.9' })).toBe('fr')
+        expect(resolveLocale({ acceptLanguage: 'sv-SE' })).toBe('en')
         expect(resolveLocale({})).toBe('en')
     })
 
     it('ignores what it does not ship', () => {
-        expect(resolveLocale({ userLocale: 'pl', cookie: 'xx', acceptLanguage: 'es-MX' })).toBe('es')
+        expect(resolveLocale({ userLocale: 'sv', cookie: 'xx', acceptLanguage: 'es-MX' })).toBe('es')
         expect(matchLocale('FR-ca')).toBe('fr')
         expect(matchLocale('pt-PT')).toBe('pt')
         expect(matchLocale('de-CH')).toBe('de')
@@ -54,6 +54,8 @@ describe('resolveLocale', () => {
         expect(parseAcceptLanguage('mk-MK,mk;q=0.9,en-US;q=0.8')).toBe('mk')
         expect(matchLocale('cs-CZ')).toBe('cs')
         expect(parseAcceptLanguage('cs-CZ,cs;q=0.9,en-US;q=0.8')).toBe('cs')
+        expect(matchLocale('pl-PL')).toBe('pl')
+        expect(parseAcceptLanguage('pl-PL,pl;q=0.9,en-US;q=0.8')).toBe('pl')
         expect(parseAcceptLanguage('*, fr;q=0')).toBeNull()
     })
 
@@ -88,12 +90,13 @@ describe('resolveLocale', () => {
         expect(localeNativeName('sr')).toBe('Српски')
         expect(localeNativeName('mk')).toBe('Македонски')
         expect(localeNativeName('cs')).toBe('Čeština')
+        expect(localeNativeName('pl')).toBe('Polski')
     })
 
     it('reads Arabic and Hebrew right to left, and only them', () => {
         expect(localeDirection('ar')).toBe('rtl')
         expect(localeDirection('he')).toBe('rtl')
-        expect(['en', 'fr', 'es', 'pt', 'de', 'tr', 'zh', 'zh-TW', 'ko', 'ro', 'uk', 'nl', 'vi', 'ja', 'it', 'ru', 'bg', 'sr', 'mk', 'cs', 'en-XA'].map(localeDirection)).toEqual(Array(21).fill('ltr'))
+        expect(['en', 'fr', 'es', 'pt', 'de', 'tr', 'zh', 'zh-TW', 'ko', 'ro', 'uk', 'nl', 'vi', 'ja', 'it', 'ru', 'bg', 'sr', 'mk', 'cs', 'pl', 'en-XA'].map(localeDirection)).toEqual(Array(22).fill('ltr'))
     })
 
     it('names Chinese and Serbian with their script for a model', () => {
@@ -112,6 +115,7 @@ describe('resolveLocale', () => {
         expect(languageName('sr')).toBe('Serbian (Cyrillic)')
         expect(languageName('mk')).toBe('Macedonian')
         expect(languageName('cs')).toBe('Czech')
+        expect(languageName('pl')).toBe('Polish')
     })
 })
 

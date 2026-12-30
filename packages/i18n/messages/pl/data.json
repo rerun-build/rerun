@@ -1,0 +1,129 @@
+{
+    "browser": {
+        "tableNotFound": "Nie znaleziono tabeli",
+        "deleteRowsFailed": "Nie udało się usunąć wierszy",
+        "saveRowFailed": "Nie udało się zapisać tego wiersza",
+        "deleteTableFailed": "Nie udało się usunąć tabeli",
+        "purgeTableFailed": "Nie udało się wyczyścić tabeli",
+        "addViewFailed": "Nie udało się dodać tego widoku",
+        "deleteViewFailed": "Nie udało się usunąć tego widoku",
+        "saveWidthFailed": "Nie udało się zapisać szerokości kolumny",
+        "unavailable": "Baza danych niedostępna",
+        "tryAgain": "Spróbuj ponownie",
+        "rowCount": "{count, plural, one {{total} wiersz} few {{total} wiersze} many {{total} wierszy} other {{total} wiersza}}",
+        "rowCountFound": "{count, plural, one {Znaleziono {total} wiersz} few {Znaleziono {total} wiersze} many {Znaleziono {total} wierszy} other {Znaleziono {total} wiersza}}",
+        "noRows": "Brak wierszy",
+        "noSearchMatch": "Brak pasujących wierszy.",
+        "tableEmpty": "Ta tabela jest pusta."
+    },
+    "pagination": {
+        "count": "Liczba: <value>{count}</value>",
+        "rowsPerPage": "Wierszy na stronę",
+        "perPage": "{size} na stronę",
+        "range": "{range} z {total}",
+        "firstPage": "Pierwsza strona",
+        "previousPage": "Poprzednia strona",
+        "nextPage": "Następna strona",
+        "lastPage": "Ostatnia strona"
+    },
+    "toolbar": {
+        "selected": "{count, plural, one {Zaznaczono: #} few {Zaznaczono: #} many {Zaznaczono: #} other {Zaznaczono: #}}",
+        "deleteRowTitle": "Usunąć ten wiersz?",
+        "deleteRowsTitle": "Usunąć wiersze ({count})?",
+        "deleteRowDescription": "Wiersz zniknie z tabeli na zawsze. Tego nie można cofnąć.",
+        "deleteRowsDescription": "Wiersze znikną z tabeli na zawsze. Tego nie można cofnąć.",
+        "delete": "Usuń",
+        "clearSelection": "Wyczyść zaznaczenie",
+        "search": "Szukaj",
+        "searchRows": "Szukaj wierszy",
+        "clearSearch": "Wyczyść wyszukiwanie",
+        "tableActions": "Działania na tabeli",
+        "export": "Eksport",
+        "purgeTable": "Wyczyść tabelę",
+        "deleteTable": "Usuń tabelę"
+    },
+    "viewBar": {
+        "allRows": "Wszystkie wiersze",
+        "viewOptions": "Opcje: {name}",
+        "editView": "Edytuj widok",
+        "deleteView": "Usuń widok",
+        "addView": "Dodaj widok",
+        "addNewView": "Dodaj nowy widok",
+        "expand": "Rozwiń",
+        "deleteViewTitle": "Usunąć widok „{name}”?",
+        "deleteViewDescription": "Znika tylko widok. Wiersze tabeli zostają bez zmian."
+    },
+    "layouts": {
+        "table": "Tabela",
+        "list": "Lista",
+        "gallery": "Galeria",
+        "board": "Tablica"
+    },
+    "table": {
+        "selectAllRows": "Zaznacz wszystkie wiersze na tej stronie",
+        "selectRow": "Zaznacz wiersz",
+        "sources": "Źródła",
+        "resizeColumn": "Zmień szerokość: {column}",
+        "openRow": "Otwórz ten wiersz"
+    },
+    "cell": {
+        "yes": "Tak",
+        "no": "Nie"
+    },
+    "board": {
+        "moveFailed": "Błąd przenoszenia",
+        "unavailable": "Tablica niedostępna",
+        "showMore": "Pokaż jeszcze {count}"
+    },
+    "sources": {
+        "verdicts": {
+            "verified": {
+                "label": "Zweryfikowano",
+                "detail": "Skrzynka istnieje"
+            },
+            "unconfirmed": {
+                "label": "Niepotwierdzone",
+                "detail": "Skrzynka niepotwierdzona"
+            },
+            "invalid": {
+                "label": "Nieprawidłowe",
+                "detail": "Skrzynka nie istnieje"
+            }
+        },
+        "openSource": "Otwórz źródło",
+        "verified": "Zweryfikowano",
+        "row": "Wiersz",
+        "cellLabel": "Źródła: {names}"
+    },
+    "shared": {
+        "emptyTitle": "Nie ma jeszcze wspólnych tabel",
+        "emptyDescription": "Każdy coworker w workspace odczytuje i zapisuje tę bazę danych. Gdy potrzebują wspólnych danych (katalogu, kolejki, listy, nad którą pracuje kilku coworkerów), tworzą tu tabele, które możesz przeglądać w każdej chwili.",
+        "unreachable": "Brak połączenia z maszyną tego workspace."
+    },
+    "attachments": {
+        "title": "Pliki",
+        "privacy": "Te pliki widzą tylko członkowie tego workspace",
+        "summary": "Zweryfikowano {verified} z {total} · tylko członkowie",
+        "request": "Poproś o plik",
+        "requestPlaceholder": "Nazwij plik, o który prosisz",
+        "add": "Dodaj",
+        "upload": "Prześlij",
+        "drop": "Upuść nagrania ekranu, zdjęcia lub pliki PDF",
+        "browse": "Przeglądaj",
+        "dropOverlay": "Upuść, aby załączyć do tego wiersza",
+        "unsupported": "Do wiersza można załączyć tylko nagrania ekranu, zdjęcia i pliki PDF.",
+        "uploadFailed": "Nie udało się przesłać tego pliku.",
+        "waiting": "Czeka na plik",
+        "uploading": "Przesyłanie · {percent}%",
+        "fileMeta": "{size} · {name}",
+        "download": "Pobierz",
+        "remove": "Usuń",
+        "more": "Więcej działań",
+        "status": {
+            "requested": "Poproszono",
+            "received": "Otrzymano",
+            "verified": "Zweryfikowano",
+            "change": "Zmień status"
+        }
+    }
+}

@@ -1,0 +1,547 @@
+{
+    "common": {
+        "footer": {
+            "tagline": "Powierz pracę coworkerom. Twórz ich, patrz, jak pracują, i miej wszystko na oku.",
+            "copyright": "© 2026 {brand}",
+            "unsubscribe": "Wypisz się"
+        },
+        "openConversation": "Otwórz rozmowę",
+        "openRerun": "Otwórz {brand}",
+        "useThisCoworker": "Użyj tego coworkera",
+        "yourWorkspace": "twój workspace",
+        "dateAtTime": "{date}, {time} UTC",
+        "meta": {
+            "accessEnds": "Koniec dostępu",
+            "amount": "Kwota",
+            "archivedOn": "Data archiwizacji",
+            "backOn": "Powrót",
+            "coworker": "Coworker",
+            "coworkers": "Coworkerzy",
+            "coworkersSaved": "Zapisani coworkerzy",
+            "created": "Utworzono",
+            "deletedOn": "Data usunięcia",
+            "included": "W cenie",
+            "lastOpened": "Ostatnie otwarcie",
+            "pausedSince": "Wstrzymano od",
+            "renewsOn": "Data odnowienia",
+            "runs": "Uruchomienia",
+            "runsLast90Days": "Uruchomienia z 90 dni",
+            "savedUntil": "Przechowywane do",
+            "then": "Potem",
+            "trialEnded": "Koniec okresu próbnego",
+            "trialEnds": "Koniec próby",
+            "workspace": "Workspace",
+            "workspacePaused": "Wstrzymanie workspace"
+        }
+    },
+    "subjects": {
+        "signInCode": "Twój kod {brand}: {code}",
+        "publishedAccessCode": "Twój kod do „{pageTitle}”: {code}",
+        "lifetimeCode": "Twój dożywotni kod Rerun: {code}",
+        "partnerOffer": "Twoja oferta {partner} w {brand} jest opłacona",
+        "workspaceInvite": "Zaproszenie do {workspaceName} w {brand}",
+        "appNotice": "{appName}: wymagane działanie",
+        "budgetExhausted": "{workspace}: brak kredytów {brand}",
+        "onboardingResume": "Dokończ konfigurację {brand}, już tęsknimy",
+        "agentRecommendations": "{count, plural, one {# coworker {brand} dla: {company}} few {# coworkerzy {brand} dla: {company}} many {# coworkerów {brand} dla: {company}} other {# coworkera {brand} dla: {company}}}",
+        "agentIdle": "{agentName}: wszystko gotowe, ale jeszcze bez uruchomień",
+        "teamInvite": "Zaproś zespół do {workspaceName} za darmo ({brand})",
+        "automateAgent": "Niech twój coworker pracuje na autopilocie, bez ciebie",
+        "trialStarted": "Twój {trialDays}-dniowy okres próbny {brand} jest aktywny",
+        "trialEnding": "{daysLeft, plural, =1 {Twój okres próbny {brand} kończy się jutro} one {Twój okres próbny {brand} kończy się za # dzień} few {Twój okres próbny {brand} kończy się za # dni} many {Twój okres próbny {brand} kończy się za # dni} other {Twój okres próbny {brand} kończy się za # dnia}}",
+        "trialFinalNoticeNoCard": "Okres próbny {brand} kończy się za 2 godziny, dodaj kartę, aby coworkerzy działali dalej",
+        "trialEndedPaymentFailed": "Pierwsza płatność za {brand} nie przeszła, workspace zostanie wstrzymany za 24 godziny",
+        "trialEndedNoCard": "Okres próbny {brand} się skończył, workspace zostanie wstrzymany za 2 godziny",
+        "paymentFailed": "Płatność odrzucona: workspace zostanie wstrzymany za {days, plural, =1 {dzień} one {# dzień} few {# dni} many {# dni} other {# dnia}}",
+        "subscriptionEnding": "{daysLeft, plural, =1 {Twoja subskrypcja {brand} kończy się jutro} one {Twoja subskrypcja {brand} kończy się za # dzień} few {Twoja subskrypcja {brand} kończy się za # dni} many {Twoja subskrypcja {brand} kończy się za # dni} other {Twoja subskrypcja {brand} kończy się za # dnia}}",
+        "archiveExpiring": "Twój wstrzymany workspace {brand} usuniemy {date}",
+        "renewalReminder": "{daysLeft, plural, =1 {Twój plan {brand} odnowi się jutro} one {Twój plan {brand} odnowi się za # dzień} few {Twój plan {brand} odnowi się za # dni} many {Twój plan {brand} odnowi się za # dni} other {Twój plan {brand} odnowi się za # dnia}}",
+        "organizationCreditOut": "{workspaceName}: brak kredytów",
+        "expertHireRequest": "{expert}: {visitor} chce nawiązać współpracę",
+        "organizationBillingWelcome": "{organization}: wszystko gotowe w {brand}",
+        "organizationBillingTrialStarted": "Rozpoczął się bezpłatny okres próbny {organization}",
+        "organizationBillingTrialEnding": "Bezpłatny okres próbny {organization} kończy się jutro",
+        "organizationBillingPaymentFailed": "{organization}: płatność odrzucona",
+        "organizationBillingSuspended": "{organization}: konto zawieszone",
+        "organizationBillingDeletion": "{organization} i jej workspace’y usuniemy {date}",
+        "organizationBillingAppsPack": "Aplikacje {organization} są już w drodze",
+        "machineDisk": "Dysk {workspace} jest zapełniony w {percent}",
+        "runAlert": "Alert: {sentence}",
+        "workspacePaused": "Twój workspace {brand} jest wstrzymany, wszystko przechowamy do {keptUntil}",
+        "connectAi": "Podłącz swoje AI do {brand} (Claude, ChatGPT...)",
+        "connectTool": "Połącz {tool} z {brand}, żeby coworkerzy mogli w nim pracować",
+        "moreTime": "Potrzeba więcej czasu? Dodatkowe dni: {count}",
+        "cardAbandonedReminder": "Coś zostało do dokończenia? Mamy dla ciebie prezent",
+        "cardAbandonedCardless": "{days}-dniowy bezpłatny okres próbny {brand}, bez karty",
+        "organizationCheckoutReminder": "{organization}: został jeden krok",
+        "organizationCheckoutLastCall": "{days}-dniowy bezpłatny okres próbny {organization} wciąż czeka",
+        "pauseResuming": "{daysLeft, plural, =1 {Twój workspace {brand} wraca jutro} one {Twój workspace {brand} wraca {date}} few {Twój workspace {brand} wraca {date}} many {Twój workspace {brand} wraca {date}} other {Twój workspace {brand} wraca {date}}}",
+        "switchToYearly": "Oszczędź {percent}% na {brand} w planie rocznym",
+        "referralInvite": "Podaruj znajomej osobie miesiąc {brand} i zyskaj też miesiąc",
+        "usageReview": "{months} mies. z {brand}: co zrobili twoi coworkerzy",
+        "usageDrop": "Co w tym miesiącu zrobili twoi coworkerzy {brand}",
+        "agencyWhiteLabelIntro": "{brand} White Label: sprzedawaj agentów AI swoim klientom",
+        "agencyWhiteLabelCancelled": "Jeszcze jedno: może przyda ci się {brand} White Label?",
+        "trustpilotInvite": "Twoja opinia o {brand} bardzo nam pomoże",
+        "connectToolAny": "Połącz LinkedIn i WhatsApp z {brand}, żeby coworkerzy mogli w nich pracować",
+        "moreTimeLight": "Potrzeba więcej czasu? Dodatkowe dni okresu próbnego: {count}"
+    },
+    "reasons": {
+        "mine": "Twoje uruchomienie.",
+        "participant": "Bierzesz udział w tej rozmowie.",
+        "followed": "Obserwujesz zaplanowane zadania coworkera {agentName}.",
+        "allActivity": "Otrzymujesz całą aktywność coworkera {agentName}.",
+        "everything": "Otrzymujesz każde uruchomienie w tym workspace.",
+        "workspace": "To dotyczy twojego workspace.",
+        "mentioned": "Ktoś z zespołu wspomniał o tobie w rozmowie."
+    },
+    "signInCode": {
+        "preview": "Twój kod {brand} to {code}",
+        "headingSignIn": "Zaloguj się do {brand}",
+        "headingConfirm": "Potwierdź nowy e-mail",
+        "bodySignIn": "Wpisz ten kod w karcie, w której pojawiła się o niego prośba, albo użyj przycisku poniżej, żeby od razu się zalogować.",
+        "bodyConfirm": "Wpisz ten kod w ustawieniach konta {brand}, żeby ten adres stał się e-mailem twojego konta.",
+        "button": "Zaloguj się do {brand}",
+        "footnoteSignIn": "Kod i przycisk wygasają za {minutes, plural, one {# minutę} few {# minuty} many {# minut} other {# minuty}} i działają tylko raz. Jeśli to nie twoja prośba, po prostu zignoruj tę wiadomość.",
+        "footnoteConfirm": "Kod wygasa za {minutes, plural, one {# minutę} few {# minuty} many {# minut} other {# minuty}} i działa tylko raz. Jeśli to nie twoja prośba, po prostu zignoruj tę wiadomość."
+    },
+    "publishedAccessCode": {
+        "preview": "Twój kod do otwarcia {pageTitle}: {code}",
+        "heading": "Otwórz {pageTitle}",
+        "body": "{workspaceName} udostępnia ci tę stronę. Wpisz ten kod na stronie, żeby ją otworzyć.",
+        "footnote": "Kod wygasa za {minutes, plural, one {# minutę} few {# minuty} many {# minut} other {# minuty}} i działa tylko raz. Jeśli to nie twoja prośba, po prostu zignoruj tę wiadomość.",
+        "untitledPage": "stronę"
+    },
+    "lifetimeCode": {
+        "preview": "Twój dożywotni kod Rerun to {code}",
+        "heading": "Twój dożywotni dostęp jest gotowy",
+        "body": "Dziękujemy za zakup. Oto twój kod: zrealizuj go w swoim workspace Rerun, żeby przełączyć go na plan dożywotni.",
+        "button": "Zrealizuj kod",
+        "footnote": "Kod działa raz, w jednym workspace. Zachowaj tę wiadomość: to twój dowód zakupu. Pytania? Odpowiedz na ten e-mail."
+    },
+    "partnerOffer": {
+        "preview": "Twoja oferta {partner} jest opłacona, aktywuj ją w swoim workspace",
+        "heading": "Oferta opłacona",
+        "body": "Dziękujemy za zakup. {months, plural, one {Pierwszy miesiąc} few {Pierwsze # miesiące} many {Pierwsze # miesięcy} other {Pierwsze # miesiąca}} {brand} masz już opłacone. Zaloguj się albo utwórz konto, żeby uruchomić plan.",
+        "button": "Aktywuj ofertę",
+        "footnote": "Oferta działa raz, w jednym workspace. Potem plan odnawia się co miesiąc w zwykłej cenie, dopóki go nie anulujesz. Pytania? Odpowiedz na ten e-mail."
+    },
+    "workspaceInvite": {
+        "preview": "Zaproszenie do {workspaceName} w {brand}",
+        "heading": "Masz zaproszenie",
+        "bodyWithInviter": "<strong>{inviter}</strong> zaprasza cię do <strong>{workspaceName}</strong> w {brand}.",
+        "bodyAnonymous": "Masz zaproszenie do <strong>{workspaceName}</strong> w {brand}.",
+        "pitch": "{brand} prowadzi twoją firmę z pomocą autonomicznych coworkerów AI. Przyjmij zaproszenie, żeby zacząć współpracę w tym workspace.",
+        "button": "Dołącz do {workspaceName}",
+        "footnote": "To zaproszenie wygasa za 7 dni. Jeśli to niespodziewana wiadomość, możesz ją po prostu zignorować."
+    },
+    "teamInvite": {
+        "preview": "Zaproś zespół do {workspaceName}",
+        "heading": "Zaproś zespół do {workspaceName}",
+        "button": "Zaproś zespół",
+        "footnote": "Ty decydujesz, kto dołącza. Nic nie jest udostępniane, dopóki nie wyślesz zaproszenia.",
+        "fallbackAgent": "Twój coworker",
+        "alone": "W tym workspace nadal nie ma nikogo poza tobą, a <strong>{agentName}</strong> pracuje tylko dla ciebie.",
+        "free": "Zaproszeni członkowie nic nie płacą: rozmawiają z tymi samymi coworkerami, zlecają im zadania i zatwierdzają to, co ci mają zrobić.",
+        "dayOnUs": "Zaproszenie osoby z zespołu dodaje darmowy dzień do okresu próbnego."
+    },
+    "budgetExhausted": {
+        "heading": "Skończyły się twoje kredyty {brand}",
+        "body": "Zaplanowane i wyzwalane uruchomienia na modelach {brand} są wstrzymane do {date} lub do czasu dodania kredytów. Coworkerzy z własnymi kluczami API działają dalej.",
+        "bodyNoReset": "Zaplanowane i wyzwalane uruchomienia na modelach {brand} są wstrzymane do czasu dodania kredytów. Coworkerzy z własnymi kluczami API działają dalej.",
+        "button": "Dodaj kredyty"
+    },
+    "agentNotification": {
+        "question": {
+            "heading": "{agentName} ma pytanie",
+            "button": "Odpowiedz"
+        },
+        "approval": {
+            "heading": "{agentName} czeka na twoją zgodę",
+            "button": "Zatwierdź lub odrzuć"
+        },
+        "connector": {
+            "heading": "{agentName} chce {app}",
+            "headingUnnamed": "{agentName} potrzebuje aplikacji",
+            "button": "Połącz {app}"
+        }
+    },
+    "accountSignedOut": {
+        "more": "{count, plural, one {jeszcze #} few {jeszcze #} many {jeszcze #} other {jeszcze #}}",
+        "subscription": {
+            "subject": "{account}: wylogowano, {count, plural, one {# coworker stoi} few {# coworkerzy stoją} many {# coworkerów stoi} other {# coworkera stoi}}",
+            "heading": "{account}: wylogowano",
+            "body": "{count, plural, one {{coworkers} ({workspace}) wznowi pracę, gdy tylko się zalogujesz.} few {{coworkers} ({workspace}) wznowią pracę, gdy tylko się zalogujesz.} many {{coworkers} ({workspace}) wznowią pracę, gdy tylko się zalogujesz.} other {{coworkers} ({workspace}) wznowią pracę, gdy tylko się zalogujesz.}}",
+            "bodyUnnamed": "Coworkerzy z {workspace}, którzy działają na {account}, wznowią pracę, gdy tylko się zalogujesz.",
+            "bodyBackedUp": "Do czasu zalogowania coworkerzy z {workspace} działają na twoich modelach zapasowych.",
+            "button": "Zaloguj się do {account}"
+        },
+        "key": {
+            "subject": "{account}: klucz odrzucony, {count, plural, one {# coworker stoi} few {# coworkerzy stoją} many {# coworkerów stoi} other {# coworkera stoi}}",
+            "heading": "{account}: twój klucz został odrzucony",
+            "body": "{count, plural, one {{coworkers} ({workspace}) wznowi pracę, gdy tylko zaktualizujesz klucz.} few {{coworkers} ({workspace}) wznowią pracę, gdy tylko zaktualizujesz klucz.} many {{coworkers} ({workspace}) wznowią pracę, gdy tylko zaktualizujesz klucz.} other {{coworkers} ({workspace}) wznowią pracę, gdy tylko zaktualizujesz klucz.}}",
+            "bodyUnnamed": "Coworkerzy z {workspace}, którzy działają na {account}, wznowią pracę, gdy tylko zaktualizujesz klucz.",
+            "bodyBackedUp": "Do czasu aktualizacji klucza coworkerzy z {workspace} działają na twoich modelach zapasowych.",
+            "button": "Zaktualizuj klucz"
+        },
+        "app": {
+            "subject": "{account} nie działa: {count, plural, one {# coworker nie może z niego korzystać} few {# coworkerzy nie mogą z niego korzystać} many {# coworkerów nie może z niego korzystać} other {# coworkera nie może z niego korzystać}}",
+            "heading": "{account} nie działa",
+            "body": "{count, plural, one {{coworkers} ({workspace}) nie może z niej korzystać, dopóki nie połączysz jej ponownie w Vault.} few {{coworkers} ({workspace}) nie mogą z niej korzystać, dopóki nie połączysz jej ponownie w Vault.} many {{coworkers} ({workspace}) nie mogą z niej korzystać, dopóki nie połączysz jej ponownie w Vault.} other {{coworkers} ({workspace}) nie mogą z niej korzystać, dopóki nie połączysz jej ponownie w Vault.}}",
+            "bodyUnnamed": "Coworkerzy z {workspace} bez {account}: połącz ponownie w Vault.",
+            "button": "Otwórz Vault"
+        }
+    },
+    "agentIdle": {
+        "preview": "{agentName}: gotowy, bez uruchomień",
+        "heading": "{agentName}: jeszcze bez uruchomień",
+        "body": "<strong>{agentName}</strong> istnieje, ale nie ma jeszcze żadnego uruchomienia. Najpierw daj jedno małe zadanie: wynik, który przeczytasz w minutę, pokaże, czy konfiguracja jest dobra, zanim ustawisz harmonogram.",
+        "button": "Otwórz {agentName}",
+        "footnote": "Otwarcie tej strony nie zaczyna uruchomienia.",
+        "createdHoursAgo": "{count, plural, one {# godzinę temu} few {# godziny temu} many {# godzin temu} other {# godziny temu}}",
+        "createdYesterday": "wczoraj",
+        "createdDaysAgo": "{count, plural, one {# dzień temu} few {# dni temu} many {# dni temu} other {# dnia temu}}"
+    },
+    "agentRecommendations": {
+        "preview": "{count, plural, one {# coworker {brand} pasujący do {company}} few {# coworkerzy {brand} pasujący do {company}} many {# coworkerów {brand} pasujących do {company}} other {# coworkera {brand} pasującego do {company}}}",
+        "yourCompany": "twojej firmie",
+        "heading": "Od czego zacząć w {company}",
+        "bodyWithSite": "Podczas konfiguracji podano <strong>{domain}</strong>. Na podstawie opisanej tam powtarzalnej pracy i narzędzi, z których korzystasz, to najbardziej oczywiste konfiguracje na start.",
+        "bodyWithoutSite": "Na podstawie narzędzi, z których korzystasz, to najbardziej oczywiste konfiguracje na start.",
+        "button": "Przejrzyj bibliotekę",
+        "footnote": "Nic nie ruszy, dopóki nie wybierzesz i nie sprawdzisz."
+    },
+    "automateAgent": {
+        "preview": "{agentName} może pracować samodzielnie, każdego dnia",
+        "heading": "Niech {agentName} pracuje bez ciebie",
+        "body": "Na razie <strong>{agentName}</strong> pracuje tylko na twoją prośbę. Daj mu zadanie, które uruchamia się samo, codziennie, nawet gdy cię nie ma.",
+        "examples": "Poranny briefing, tygodniowy raport, przypomnienie się leadom, które zamilkły: ustawiasz to raz.",
+        "button": "Daj codzienne zadanie",
+        "footnote": "Sprawdzasz harmonogram przed zapisaniem i możesz go wstrzymać w każdej chwili."
+    },
+    "onboardingResume": {
+        "preview": "Konfiguracja {brand} nie jest dokończona",
+        "headingNamed": "{firstName}, twoja konfiguracja nie jest dokończona",
+        "heading": "Dokończ swoją konfigurację",
+        "leftEarly": "Workspace już istnieje, ale konfiguracja została przerwana przed końcem. Wszystkie odpowiedzi są zapisane: możesz wrócić tam, gdzie się zatrzymała.",
+        "whyItMatters": "Gdy ją skończysz, Chief of Staff zbuduje razem z tobą pierwszych coworkerów do pracy, którą chcesz mieć z głowy.",
+        "button": "Dokończ konfigurację",
+        "stoppedAt": "Zatrzymano na etapie <strong>{step}</strong>. Wszystkie odpowiedzi są zapisane: możesz wrócić dokładnie w to miejsce.",
+        "steps": {
+            "industry": "opis tego, czym się zajmujesz",
+            "team": "zapraszanie zespołu",
+            "view": "wybór widoku workspace",
+            "engine": "uruchamianie workspace"
+        },
+        "video": "Pierwszy raz w {brand}? <video>Zobacz, jak w 5 minut zbudować pierwszego coworkera</video>."
+    },
+    "archiveExpiring": {
+        "preview": "Twój wstrzymany workspace {brand} usuniemy {date}",
+        "heading": "Twój wstrzymany workspace usuniemy {date}",
+        "statusNamed": "<strong>{workspaceName}</strong> ma wstrzymane działanie od <strong>{pausedOn}</strong>. Jego coworkerzy i cała ich wiedza są wciąż zapisani, ale to ostatni tydzień.",
+        "statusUnnamed": "Twój workspace ma wstrzymane działanie od <strong>{pausedOn}</strong>. Jego coworkerzy i cała ich wiedza są wciąż zapisani, ale to ostatni tydzień.",
+        "deletion": "<strong>{date}</strong> zapisana kopia zostanie trwale usunięta i nie da się jej odzyskać. Wykup subskrypcję przed tym terminem, a workspace wróci dokładnie w takim stanie, w jakim go zostawiono.",
+        "button": "Przywróć mój workspace",
+        "footnote": "To ostatni e-mail w sprawie tego workspace."
+    },
+    "paymentFailed": {
+        "heading": "Twoja płatność została odrzucona",
+        "renewal": {
+            "bodyWithAmount": "Odnowienie {workspace} na kwotę {amount} się nie powiodło. Twoi coworkerzy przestaną pracować {pausedAt}. Nic nie zostanie usunięte. Zapłać inną kartą, a będą działać dalej.",
+            "body": "Odnowienie {workspace} się nie powiodło. Twoi coworkerzy przestaną pracować {pausedAt}. Nic nie zostanie usunięte. Zapłać inną kartą, a będą działać dalej."
+        },
+        "first": {
+            "bodyWithAmount": "Pierwsza płatność za {workspace} na kwotę {amount} się nie powiodła. Twoi coworkerzy przestaną pracować {pausedAt}. Nic nie zostanie usunięte. Zapłać inną kartą, a będą działać dalej.",
+            "body": "Pierwsza płatność za {workspace} się nie powiodła. Twoi coworkerzy przestaną pracować {pausedAt}. Nic nie zostanie usunięte. Zapłać inną kartą, a będą działać dalej."
+        },
+        "button": "Zapłać inną kartą"
+    },
+    "renewalReminder": {
+        "preview": "Twój plan {brand} odnowi się {date}",
+        "heading": "{daysLeft, plural, =1 {Twój plan odnowi się za dzień} one {Twój plan odnowi się za # dzień} few {Twój plan odnowi się za # dni} many {Twój plan odnowi się za # dni} other {Twój plan odnowi się za # dnia}}",
+        "body": "Czeka obiecane przypomnienie przed odnowieniem planu <strong>{workspace}</strong>. Plan odnowi się <strong>{date}</strong> i wtedy obciążymy zapisaną kartę. Do tego dnia coworkerzy działają bez zmian.",
+        "button": "Sprawdź plan",
+        "footnote": "Chcesz anulować? Zrób to przed {date} w sekcji Płatności w menu workspace, a karta nie zostanie ponownie obciążona."
+    },
+    "subscriptionEnding": {
+        "preview": "Twoja subskrypcja {brand} kończy się {date}",
+        "heading": "{daysLeft, plural, =1 {Twoja subskrypcja kończy się jutro} one {Twoja subskrypcja kończy się za # dzień} few {Twoja subskrypcja kończy się za # dni} many {Twoja subskrypcja kończy się za # dni} other {Twoja subskrypcja kończy się za # dnia}}",
+        "cancelled": "Subskrypcja <strong>{workspace}</strong> została anulowana i kończy się <strong>{date}</strong>. Tego dnia coworkerzy przestaną pracować, a workspace zostanie wstrzymany.",
+        "nothingDeleted": "Nic nie zostanie usunięte. Coworkerzy, ich pamięć, pliki i historia będą przechowywane do <strong>{keptUntil}</strong>, a ponowna subskrypcja przywróci wszystko dokładnie tak, jak było.",
+        "button": "Zachowaj subskrypcję",
+        "footnote": "Zmiana zdania? Wznów subskrypcję przed {date}, a wszystko będzie działać dalej, bez przywracania."
+    },
+    "trialEnded": {
+        "preview": "{reason, select, payment_failed {Pierwsza płatność za {brand} się nie powiodła, workspace zostanie wstrzymany {pausedAt}} other {Okres próbny {brand} dobiegł końca, workspace zostanie wstrzymany {pausedAt}}}",
+        "heading": "{reason, select, payment_failed {Pierwsza płatność się nie powiodła} other {Okres próbny dobiegł końca}}",
+        "ended": "{reason, select, payment_failed {Okres próbny <strong>{workspace}</strong> zakończył się <strong>{date}</strong>, a pierwsze obciążenie karty się nie powiodło. Być może bank po prostu prosi cię o potwierdzenie.} other {Okres próbny <strong>{workspace}</strong> zakończył się <strong>{date}</strong> i coworkerzy przestali pracować.}}",
+        "paused": "{reason, select, payment_failed {Twój workspace zostanie <strong>wstrzymany {pausedAt}</strong>. Nic nie zostanie usunięte: coworkerzy i cała ich wiedza będą przechowywani do <strong>{keptUntil}</strong>. Opłać fakturę przed wstrzymaniem, żeby działał dalej, albo wykup subskrypcję w dowolnej chwili przed tym terminem, a wszystko wróci dokładnie tak, jak było.} other {Twój workspace zostanie <strong>wstrzymany {pausedAt}</strong>. Nic nie zostanie usunięte: coworkerzy i cała ich wiedza będą przechowywani do <strong>{keptUntil}</strong>. Wykup subskrypcję w dowolnej chwili przed tym terminem, a wszystko wróci dokładnie tak, jak było.}}",
+        "button": "{reason, select, payment_failed {Opłać fakturę} other {Aktywuj subskrypcję}}",
+        "footnote": "To nie jest dobry moment? Możesz to zostawić, nic więcej nie pobierzemy. Workspace będzie przechowywany do {keptUntil}."
+    },
+    "trialEnding": {
+        "preview": "Twój okres próbny {brand} kończy się {date}",
+        "heading": "{daysLeft, plural, =1 {Okres próbny kończy się za dzień} one {Okres próbny kończy się za # dzień} few {Okres próbny kończy się za # dni} many {Okres próbny kończy się za # dni} other {Okres próbny kończy się za # dnia}}",
+        "endsOn": "Okres próbny <strong>{workspace}</strong> kończy się <strong>{date}</strong>. Żeby coworkerzy działali dalej, aktywuj subskrypcję tutaj: zajmie to minutę, na bezpiecznej stronie Stripe. Bez tego workspace zostanie wstrzymany 2 godziny po końcu okresu próbnego.",
+        "nothingDeleted": "Nic nie zostanie usunięte: coworkerzy i cała ich wiedza będą przechowywani do {keptUntil}, a subskrypcja przywróci wszystko dokładnie tak, jak było.",
+        "button": "Aktywuj subskrypcję",
+        "card": {
+            "heading": "Twój plan rusza jutro",
+            "chargeWithAmount": "Okres próbny <strong>{workspace}</strong> kończy się <strong>{when}</strong>. Wtedy rusza plan: <strong>{amount}</strong> pobierzemy z zapisanej karty, a potem co miesiąc.",
+            "charge": "Okres próbny <strong>{workspace}</strong> kończy się <strong>{when}</strong>. Wtedy rusza plan i obciążamy zapisaną kartę, a potem co miesiąc.",
+            "promise": "Zgodnie z obietnicą przypominamy dzień wcześniej. Nie musisz nic robić, żeby coworkerzy działali dalej.",
+            "button": "Zarządzaj subskrypcją",
+            "footnote": "Nie chcesz kontynuować? Anuluj przed {when} w sekcji Płatności w menu workspace, a nic nie pobierzemy."
+        }
+    },
+    "trialFinalNotice": {
+        "previewNoCard": "Dodaj kartę przed {date}, żeby coworkerzy {brand} działali dalej",
+        "heading": "Okres próbny kończy się za 2 godziny",
+        "noCard": "Okres próbny <strong>{workspace}</strong> kończy się <strong>{date}</strong>, a nie ma zapisanej karty.",
+        "noCardPause": "Bez planu coworkerzy przestaną pracować z końcem okresu próbnego, a workspace zostanie <strong>wstrzymany {pausedAt}</strong>. Nic nie zostanie usunięte: coworkerzy i cała ich wiedza będą przechowywani do {keptUntil}, a subskrypcja przywróci wszystko dokładnie tak, jak było.",
+        "buttonNoCard": "Uruchom plan"
+    },
+    "trialStarted": {
+        "preview": "{trialDays}-dniowy okres próbny {brand} jest aktywny",
+        "heading": "Okres próbny jest aktywny",
+        "body": "<strong>{workspace}</strong> ma {trialDays}-dniowy bezpłatny okres próbny. Coworkerzy działają, harmonogramy się uruchamiają i dziś nic nie płacisz.",
+        "included": "{coworkers, plural, one {# coworker} few {# coworkerzy} many {# coworkerów} other {# coworkera}} i {credits, plural, one {# kredyt} few {# kredyty} many {# kredytów} other {# kredytu}}",
+        "perMonth": "{price}/mies.",
+        "button": "Otwórz workspace",
+        "footnoteCard": "Plan ruszy sam {date}: {price} pobierzemy z dodanej karty, a potem co miesiąc. Dzień przed pierwszym obciążeniem wyślemy e-mail, a anulujesz jednym kliknięciem w sekcji Płatności w menu workspace.",
+        "footnoteNoCard": "Okres próbny nie wymaga karty. Żeby korzystać po {date}, dodaj ją w sekcji Płatności w menu workspace, a plan ruszy w cenie {price}/mies. Bez karty coworkerzy przestaną pracować i nic nie pobierzemy."
+    },
+    "organizationCreditOut": {
+        "preview": "W jednym z twoich workspace’ów skończyły się kredyty",
+        "heading": "W workspace skończyły się kredyty",
+        "bodyNamed": "<strong>{workspaceName}</strong> ma już zużyte wszystkie przyznane kredyty. Zaplanowane i wyzwalane uruchomienia są wstrzymane, dopóki nie dodasz kolejnych.",
+        "bodyUnnamed": "Jeden z twoich workspace’ów ma już zużyte wszystkie przyznane kredyty. Zaplanowane i wyzwalane uruchomienia są wstrzymane, dopóki nie dodasz kolejnych.",
+        "members": "Członkowie widzą, że kredyty się skończyły, i mają się z tobą skontaktować.",
+        "button": "Dodaj kredyty"
+    },
+    "expertHireRequest": {
+        "heading": "{visitor} chce nawiązać z tobą współpracę",
+        "body": "Ta wiadomość przyszła z profilu <strong>{expert}</strong> na stronie Experts w {brand}.",
+        "email": "E-mail",
+        "website": "Strona internetowa",
+        "reply": "Odpowiedz na ten e-mail: twoja odpowiedź trafi prosto do nadawcy."
+    },
+    "organizationBilling": {
+        "welcome": {
+            "heading": "Witamy w {brand}, {organization}",
+            "body": "Twoja organizacja jest otwarta i mieści {count, plural, one {# workspace klienta} few {# workspace’y klientów} many {# workspace’ów klientów} other {# workspace klienta}}. Dodaj logo i kolor, podłącz domenę, zaproś zespół, a potem otwórz pierwszego klienta.",
+            "button": "Otwórz konsolę"
+        },
+        "trialStarted": {
+            "heading": "Bezpłatny okres próbny ruszył, {organization}",
+            "body": "{organization} działa przez {days} dni z jednym workspace klienta, za darmo. {date} obciążymy kartę kwotą {amount} miesięcznie za {count, plural, one {# workspace klienta} few {# workspace’y klientów} many {# workspace’ów klientów} other {# workspace klienta}}, bez podatków, a potem co miesiąc do anulowania. Żeby zrezygnować wcześniej, anuluj w sekcji Płatności w konsoli: nic nie pobierzemy.",
+            "button": "Otwórz konsolę"
+        },
+        "trialEnding": {
+            "heading": "Bezpłatny okres próbny kończy się jutro",
+            "body": "{date} obciążymy kartę kwotą {amount} za {count, plural, one {# workspace klienta} few {# workspace’y klientów} many {# workspace’ów klientów} other {# workspace klienta}} {organization}, bez podatków, a potem co miesiąc do anulowania. Żeby zrezygnować, anuluj wcześniej w sekcji Płatności w konsoli.",
+            "button": "Zarządzaj płatnościami"
+        },
+        "paymentFailed": {
+            "heading": "Twoja płatność została odrzucona",
+            "bodyWithAmount": "Nie udało się pobrać {amount} za {organization}. Spróbujemy ponownie w kolejnych dniach: opłać fakturę albo zmień kartę, żeby workspace’y klientów działały dalej.",
+            "body": "Nie udało się pobrać opłaty za subskrypcję {organization}. Spróbujemy ponownie w kolejnych dniach: opłać fakturę albo zmień kartę, żeby workspace’y klientów działały dalej.",
+            "button": "Opłać fakturę"
+        },
+        "suspended": {
+            "heading": "{organization}: konto zawieszone",
+            "body": "Twoja subskrypcja dobiegła końca, więc workspace’y klientów są zatrzymane, a ich maszyny zarchiwizowane. Wykup subskrypcję ponownie przed {date}, żeby wszystko odzyskać. Po tym dniu organizacja, jej workspace’y i ich archiwa zostaną usunięte.",
+            "button": "Subskrybuj ponownie"
+        },
+        "deletion": {
+            "heading": "{organization}: usunięcie {date}",
+            "body": "Twoja subskrypcja dobiegła końca, a workspace’y klientów są zarchiwizowane. {date} organizacja, jej workspace’y i ich archiwa zostaną trwale usunięte. Wykup subskrypcję ponownie przed tym terminem, żeby je zachować.",
+            "button": "Subskrybuj ponownie"
+        },
+        "appsPack": {
+            "heading": "Twoje aplikacje są w drodze, {organization}",
+            "body": "{organization} ma teraz własne aplikacje pod swoją marką. Przewodnik wymienia konta do otwarcia i osoby do zaproszenia; aplikacje zbudujemy, przetestujemy i opublikujemy, gdy twoja część będzie gotowa. Postęp każdego kroku śledzisz w karcie Aplikacje w konsoli.",
+            "button": "Otwórz przewodnik"
+        }
+    },
+    "machineDisk": {
+        "heading": "Dysk twojej maszyny jest zapełniony w {percent}",
+        "usage": "Zajęte: {used} z {total} GB. Gdy dysk się zapełni, coworkerzy nie będą mogli zapisywać swojej pracy.",
+        "free": "Żeby zwolnić miejsce, poproś któregoś coworkera o usunięcie starych, niepotrzebnych plików.",
+        "grow": "Albo powiększ dysk, pliki zostaną zachowane:",
+        "storageOption": "{gb} GB więcej miejsca za {price} miesięcznie",
+        "machineOption": "{size, select, medium {Maszyna Medium} large {Maszyna Large} other {Większa maszyna}} za {price} więcej miesięcznie",
+        "openBilling": "Zobacz opcje"
+    },
+    "runAlert": {
+        "body": "Ten alert ustawiono w Powiadomienia, Alerty. Tam możesz go zmienić lub wyłączyć.",
+        "openRuns": "Zobacz uruchomienia",
+        "openRequests": "Zobacz, co czeka"
+    },
+    "workspacePaused": {
+        "preview": "Twój workspace jest wstrzymany, wszystko przechowamy do {keptUntil}",
+        "heading": "Twój workspace jest wstrzymany",
+        "body": "Płatność za <strong>{workspace}</strong> się nie powiodła, więc jego coworkerzy są wstrzymani. Nic nie zostanie usunięte: oni i cała ich wiedza będą przechowywani do <strong>{keptUntil}</strong>. Dodaj inną kartę, a wszystko wróci jednym kliknięciem, dokładnie tak, jak było.",
+        "button": "Użyj innej karty",
+        "footnote": "To nie jest dobry moment? Podczas wstrzymania nic więcej nie pobieramy."
+    },
+    "connectAi": {
+        "preview": "Coworkerzy działają na twoim AI, bez kredytów, które mogą się skończyć",
+        "heading": "Podłącz swoją subskrypcję AI (Claude, ChatGPT...)",
+        "body": "Bez podłączonego własnego AI <strong>{agentName}</strong> i pozostali coworkerzy działają na twoich kredytach {brand} i zatrzymują się, gdy te się skończą.",
+        "how": "Podłącz subskrypcję Claude, ChatGPT lub Grok albo klucz API: zajmuje to 2 minuty i nic nie kosztuje.",
+        "button": "Podłącz moje AI",
+        "dayOnUs": "Podłączenie AI dodaje darmowy dzień do okresu próbnego."
+    },
+    "founderNote": {
+        "subject": "Szybkie pytanie",
+        "greetingNamed": "Cześć {firstName},",
+        "greeting": "Cześć,",
+        "intro": "Tu Théo, współzałożyciel {brand}. Dzięki za rozpoczęcie okresu próbnego.",
+        "question": "Tylko jedno pytanie: co {brand} ma dla ciebie robić?",
+        "templates": "Jeśli nie masz jeszcze pomysłu, kliknij „Szablony” w aplikacji (lewa kolumna albo przycisk szablonu na tablicy). Znajdziesz tam gotowych coworkerów do zainstalowania od razu.",
+        "video": "A tu zobaczysz, jak w 5 minut zbudować pierwszego coworkera: {url}",
+        "reply": "Po prostu odpowiedz na ten e-mail, czytam wszystko.",
+        "signature": "Théo",
+        "unsubscribe": "Wypisz się z tych e-maili: {url}"
+    },
+    "connectTool": {
+        "preview": "Twój coworker pracuje w twoich narzędziach, nawet gdy komputer jest wyłączony",
+        "headingNamed": "Połącz {tool} ze swoim workspace",
+        "heading": "Połącz narzędzie pracy z coworkerem {agentName}",
+        "bodyNamed": "Po połączeniu {tool} <strong>{agentName}</strong> pracuje tam za ciebie: sortuje, odpowiada i przypomina się, nawet gdy komputer jest wyłączony.",
+        "body": "Połącz LinkedIn lub WhatsApp, a <strong>{agentName}</strong> może szukać dla ciebie klientów lub odpowiadać na wiadomości, nawet gdy komputer jest wyłączony.",
+        "button": "Połącz narzędzie",
+        "video": "<video>Zobacz, jak zbudować coworkera do outreachu</video>.",
+        "dayOnUs": "Połączenie narzędzia dodaje 1 dzień do bezpłatnego okresu próbnego."
+    },
+    "moreTime": {
+        "preview": "Jednym kliknięciem, dni próbne: {count}",
+        "heading": "Potrzeba więcej czasu?",
+        "body": "W ostatnich dniach regularnie tu wracasz, a <strong>{agentName}</strong> ma ci jeszcze sporo do pokazania. Weź {count, plural, one {# dodatkowy dzień} few {# dodatkowe dni} many {# dodatkowych dni} other {# dodatkowego dnia}} okresu próbnego, bez opłat.",
+        "button": "{count, plural, one {Dodaj # dzień do okresu próbnego} few {Dodaj # dni do okresu próbnego} many {Dodaj # dni do okresu próbnego} other {Dodaj # dnia do okresu próbnego}}",
+        "footnote": "Kartę obciążymy dopiero po zakończeniu okresu próbnego. Do tego czasu możesz anulować jednym kliknięciem."
+    },
+    "cardAbandoned": {
+        "reminder": {
+            "preview": "Do twoich coworkerów został jeden krok",
+            "heading": "{days}-dniowy okres próbny {brand} czeka na ciebie",
+            "body": "Odpowiedzi są zapisane, a workspace gotowy: rozpocznij {days}-dniowy okres próbny, a Chief of Staff zbuduje z tobą pierwszych coworkerów.",
+            "button": "Zacznij okres próbny",
+            "footnote": "Dzień przed pierwszym obciążeniem wyślemy e-mail, a anulujesz jednym kliknięciem w sekcji Płatności."
+        },
+        "cardless": {
+            "preview": "{days} dni na wypróbowanie, bez karty",
+            "heading": "Wypróbuj {brand} przez {days} dni, bez karty",
+            "body": "Rozpocznij teraz {days}-dniowy okres próbny bez karty: Chief of Staff zbuduje z tobą pierwszych coworkerów i nic nie pobierzemy.",
+            "button": "Rozpocznij bez karty",
+            "footnote": "Link działa przez 7 dni, tylko dla twojego workspace. Po okresie próbnym dodaj kartę, żeby coworkerzy działali dalej."
+        }
+    },
+    "organizationCheckoutAbandoned": {
+        "reminder": {
+            "preview": "{count, plural, one {# workspace klienta} few {# workspace’y klientów} many {# workspace’ów klientów} other {# workspace klienta}}: gotowe do otwarcia",
+            "heading": "{organization}: został jeden krok",
+            "body": "Twój wybór dla {organization}: {count, plural, one {# workspace klienta} few {# workspace’y klientów} many {# workspace’ów klientów} other {# workspace klienta}}. Rozpocznij {days}-dniowy bezpłatny okres próbny: dziś nic nie płacisz.",
+            "button": "Otwórz {organization}",
+            "footnote": "Formularz jest wypełniony, tak jak go zostawiono."
+        },
+        "lastCall": {
+            "preview": "Nic nie pobierzemy przed końcem okresu próbnego",
+            "heading": "Twój bezpłatny okres próbny wciąż czeka",
+            "body": "{organization}: wszystko gotowe ({count, plural, one {# workspace klienta} few {# workspace’y klientów} many {# workspace’ów klientów} other {# workspace klienta}}). Rozpocznij dziś {days}-dniowy bezpłatny okres próbny: nic nie pobierzemy przed jego końcem.",
+            "button": "Zacznij okres próbny",
+            "footnote": "Przed końcem okresu próbnego wyślemy e-mail."
+        }
+    },
+    "pauseResuming": {
+        "preview": "Twój workspace {brand} wraca {date}",
+        "heading": "{daysLeft, plural, =1 {Twój workspace wraca za dzień} one {Twój workspace wraca za # dzień} few {Twój workspace wraca za # dni} many {Twój workspace wraca za # dni} other {Twój workspace wraca za # dnia}}",
+        "body": "Przerwa <strong>{workspace}</strong> kończy się <strong>{date}</strong>. Tego dnia coworkerzy wracają ze swoją pamięcią i plikami, a plan znów jest rozliczany.",
+        "button": "Sprawdź plan",
+        "footnote": "Jeszcze za wcześnie na powrót? Anuluj przed {date} w sekcji Płatności w menu workspace, a karta nie zostanie ponownie obciążona."
+    },
+    "switchToYearly": {
+        "preview": "Ten sam plan, {percent}% taniej, płatny raz w roku",
+        "heading": "Oszczędź {percent}% w planie rocznym",
+        "headingNamed": "{firstName}, oszczędź {percent}% w planie rocznym",
+        "body": "Korzystasz z {brand}: <strong>{days, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}}</strong> z ostatnich 30. Przy płatności raz w roku ten sam plan kosztuje <strong>{percent}% mniej</strong> niż miesięcznie.",
+        "button": "Przejdź na roczny",
+        "footnote": "Rok liczy się od dnia zmiany, a niewykorzystaną część tego miesiąca zaliczymy na poczet opłaty."
+    },
+    "referral": {
+        "rule": "Znajoma osoba dostaje miesiąc za darmo, a ty dostajesz darmowy miesiąc za każdą taką osobę, która wykupi subskrypcję (limit: {cap})."
+    },
+    "referralInvite": {
+        "preview": "Twój link na darmowy miesiąc dla znajomej osoby",
+        "heading": "Podaruj znajomej osobie miesiąc {brand}",
+        "headingNamed": "{firstName}, podaruj znajomej osobie miesiąc {brand}",
+        "body": "Komuś ze znajomych też przydaliby się coworkerzy? Wyślij swój link.",
+        "button": "Zaproś znajomych",
+        "footnote": "Z linku może skorzystać tylko nowe konto. Miesiące odliczamy od kolejnych faktur."
+    },
+    "usageReview": {
+        "preview": "{months} mies. za nami: co zrobili twoi coworkerzy",
+        "heading": "{months} mies. z {brand}",
+        "headingNamed": "{firstName}, to już {months} mies. z {brand}",
+        "body": "Oto, co zrobili dla ciebie coworkerzy.",
+        "coworkers": "{count, plural, one {# coworker} few {# coworkerzy} many {# coworkerów} other {# coworkera}}",
+        "runs": "{count, plural, one {# udane uruchomienie} few {# udane uruchomienia} many {# udanych uruchomień} other {# udanego uruchomienia}}",
+        "highlight": {
+            "storage": "Dysk twojej maszyny jest zapełniony w {percent}%. Dodatkowe {gb} GB kosztuje {price} {period, select, year {rocznie} other {miesięcznie}}, a wszystkie pliki zostają na miejscu.",
+            "linkedin": "Daj coworkerowi konto LinkedIn do pozyskiwania klientów, z wiadomościami, zaproszeniami i wyszukiwaniem profili, za {price} {period, select, year {rocznie} other {miesięcznie}}.",
+            "whatsapp": "Daj coworkerowi numer WhatsApp do odpowiadania, z tekstem, plikami i wiadomościami głosowymi, za {price} {period, select, year {rocznie} other {miesięcznie}}."
+        },
+        "button": {
+            "storage": "Dodaj miejsce",
+            "linkedin": "Dodaj LinkedIn Pro",
+            "whatsapp": "Dodaj WhatsApp Pro",
+            "open": "Otwórz {brand}"
+        },
+        "referralIntro": "Komuś ze znajomych przydaliby się coworkerzy?"
+    },
+    "usageDrop": {
+        "preview": "Co w tym miesiącu zrobili twoi coworkerzy i jeszcze jeden do wypróbowania",
+        "heading": "Wypróbuj jeszcze jednego",
+        "headingNamed": "{firstName}, jeszcze jeden coworker do wypróbowania",
+        "headingRuns": "{count, plural, one {# uruchomienie dla ciebie w tym miesiącu} few {# uruchomienia dla ciebie w tym miesiącu} many {# uruchomień dla ciebie w tym miesiącu} other {# uruchomienia dla ciebie w tym miesiącu}}",
+        "runs": "Przez ostatnie 30 dni twoi coworkerzy ukończyli <strong>{count, plural, one {# uruchomienie} few {# uruchomienia} many {# uruchomień} other {# uruchomienia}}</strong>, podczas gdy ciebie zajmowała reszta.",
+        "idea": "Pomysł na następne: <strong>{title}</strong>. {line}.",
+        "button": {
+            "idea": "Skonfiguruj w aplikacji",
+            "open": "Otwórz {brand}"
+        }
+    },
+    "agencyWhiteLabel": {
+        "intro": {
+            "preview": "White label: workspace dla każdego klienta, pod twoją marką",
+            "heading": "Twoi coworkerzy, dla twoich klientów, pod twoją marką",
+            "headingNamed": "{firstName}, twoi coworkerzy dla twoich klientów, pod twoją marką",
+            "body": "Dzięki white label każdy z twoich klientów dostaje własny workspace z coworkerami, pod twoją nazwą i logo. Od 5 workspace’ów klientów, z bezpłatnym okresem próbnym.",
+            "video": "<video>Zobacz: agenci AI white label pod twoją marką</video>"
+        },
+        "cancelled": {
+            "preview": "Jeśli tworzysz coworkerów dla klientów",
+            "heading": "Jeszcze jedno: {brand} pod twoją marką",
+            "headingNamed": "{firstName}, jeszcze jedno: {brand} pod twoją marką",
+            "body": "Jeśli sprzedajesz klientom AI, white label daje każdemu z nich własny workspace, pod twoją nazwą i logo. Od 5 workspace’ów klientów, z bezpłatnym okresem próbnym.",
+            "video": "<video>Zobacz: agenci AI white label pod twoją marką</video>"
+        },
+        "button": "Zobacz {brand} White Label",
+        "footnote": "Wolisz najpierw o tym porozmawiać? <call>Umów rozmowę</call>, to opcjonalne."
+    },
+    "trustpilotInvite": {
+        "preview": "Dwie minuty na Trustpilot, niezależnie od twojej opinii",
+        "heading": "Jak sprawdza się {brand}?",
+        "headingNamed": "{firstName}, jak sprawdza się {brand}?",
+        "body": "Jakakolwiek jest twoja opinia, recenzja na Trustpilot mówi kolejnym zespołom, czego się spodziewać, a nam, co poprawić. Zajmuje dwie minuty.",
+        "button": "Napisz opinię",
+        "footnote": "Zajmuje to dwie minuty, a czytamy każdą opinię."
+    },
+    "moreTimeLight": {
+        "preview": "Darmowe dni próbne dla ciebie: {count}",
+        "heading": "Darmowe dni próbne dla ciebie: {count}",
+        "body": "Mamy wrażenie, że potencjał {brand} to dla ciebie jeszcze nieodkryty teren. Dlatego dajemy ci dodatkowe dni za darmo ({count}), żeby można było lepiej wypróbować {brand}.",
+        "button": "{count, plural, one {Dodaj jeszcze # dzień próbny} few {Dodaj jeszcze # dni próbne} many {Dodaj jeszcze # dni próbnych} other {Dodaj jeszcze # dnia próbnego}}"
+    }
+}

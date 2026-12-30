@@ -1,0 +1,41 @@
+{
+    "session": {
+        "title": "Pulpit: {name}",
+        "titleFallback": "Pulpit",
+        "description": "Ekran, na którym pracuje ten coworker. To, co tu zrobisz, zobaczy potem.",
+        "takeoverDescription": "To przeglądarka twojego coworkera. Naciśnij Gotowe, gdy może kontynuować.",
+        "takeoverHoldsBrowser": "Przeglądarka twojego coworkera jest już otwarta dla tej prośby.",
+        "clipboardDenied": "Twoja przeglądarka nie pozwoliła {brand} odczytać schowka.",
+        "disconnectedDescription": "Połączenie z maszyną zostało zamknięte. Nic na niej nie zginęło.",
+        "reconnect": "Połącz ponownie",
+        "tryAgain": "Spróbuj ponownie"
+    },
+    "screen": {
+        "connecting": "Łączenie z ekranem...",
+        "unavailable": "Ekran jest niedostępny",
+        "wentAway": "Utracono połączenie z ekranem",
+        "resize": "Zmień rozmiar ekranu"
+    },
+    "notch": {
+        "browser": "Przeglądarka",
+        "closeBrowser": "Zamknij przeglądarkę",
+        "files": "Pliki",
+        "terminal": "Terminal",
+        "paste": "Wklej",
+        "done": "Gotowe",
+        "close": "Zamknij"
+    },
+    "screenCard": {
+        "openBrowser": "Otwórz przeglądarkę",
+        "takeControl": "Przejmij kontrolę"
+    },
+    "typing": {
+        "placeholder": "Pisz na ekranie",
+        "send": "Wpisz",
+        "keys": {
+            "tab": "Tab",
+            "delete": "Delete",
+            "return": "Enter"
+        }
+    }
+}

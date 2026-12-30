@@ -1,0 +1,277 @@
+{
+    "language": {
+        "field": "Język",
+        "coworkers": "Tylko dla ciebie: coworkerzy mówią w języku workspace.",
+        "appLanguage": "Język aplikacji",
+        "automatic": "Automatycznie",
+        "automaticHint": "Zgodnie z przeglądarką: {language}.",
+        "chosen": "Twój wybór, na wszystkich twoich urządzeniach.",
+        "failed": "Nie udało się zmienić języka. Spróbuj ponownie."
+    },
+    "display": {
+        "title": "Wygląd",
+        "thisDevice": "Tylko na tym urządzeniu, działa od razu.",
+        "theme": "Motyw",
+        "font": "Czcionka",
+        "fontDefault": "Domyślna",
+        "fontSystem": "Systemowa",
+        "fontSerif": "Szeryfowa",
+        "themeHint": "Jasny, ciemny lub jak w systemie.",
+        "chatTextSize": "Rozmiar tekstu czatu",
+        "chatTextSizeHint": "Zmienia się tylko rozmiar wiadomości na czacie.",
+        "small": "Mały",
+        "default": "Domyślny",
+        "large": "Duży",
+        "sidebar": "Pasek boczny",
+        "sidebarCoworkers": "Coworkerzy",
+        "sidebarConversations": "Rozmowy",
+        "chatWidth": "Szerokość czatu",
+        "wide": "Szeroki",
+        "full": "Pełny",
+        "enterKey": "Klawisz Enter",
+        "enterKeySend": "Wysyła",
+        "enterKeyNewLine": "Nowa linia",
+        "enterKeySendHint": "Shift + Enter: nowa linia",
+        "enterKeyNewLineHint": "{mod} + Enter wysyła",
+        "contextGauge": "Wskaźnik kontekstu",
+        "contextGaugeHint": "Zapełnienie rozmowy, widoczne w polu wiadomości.",
+        "linksHint": "Gdzie otwiera się link wysłany na czacie.",
+        "animations": "Animacje",
+        "reduceMotion": "Ogranicz ruch",
+        "reduceMotionHint": "Okna i listy pojawiają się bez ruchu.",
+        "reduceMotionSystem": "Twój system już ogranicza ruch",
+        "holidayTheme": "Motyw świąteczny",
+        "holidayThemeHint": "Czapki Mikołaja i śnieg do 6 stycznia",
+        "voice": "Głos",
+        "readAloud": "Czytaj odpowiedzi na głos",
+        "readAloudHint": "Każda nowa odpowiedź coworkera jest odczytywana, gdy tylko przyjdzie."
+    },
+    "microphone": {
+        "title": "Mikrofon",
+        "input": "Wejście",
+        "systemDefault": "Domyślny systemowy",
+        "numbered": "Mikrofon {index}"
+    },
+    "profile": {
+        "photo": "Zdjęcie",
+        "photoHelp": "Widoczne dla zespołu obok twoich wiadomości i kursora.",
+        "dropPhoto": "Upuść zdjęcie",
+        "changePhoto": "Zmień zdjęcie",
+        "uploadPhoto": "Prześlij zdjęcie",
+        "removePhoto": "Usuń",
+        "name": "Imię i nazwisko",
+        "namePlaceholder": "np. Ada Lovelace",
+        "notAnImage": "Wybierz plik graficzny.",
+        "failed": "Coś poszło nie tak. Spróbuj ponownie."
+    },
+    "signIn": {
+        "email": {
+            "title": "E-mail",
+            "empty": "Niepołączony. Dodaj adres, aby logować się kodem wysyłanym na skrzynkę."
+        },
+        "phone": {
+            "title": "Telefon",
+            "empty": "Niepołączony. Dodaj numer, aby logować się kodem z WhatsApp lub SMS.",
+            "otherAccount": "Ten numer loguje na inne konto {brand}. Zmień go, aby logować się tu przez telefon."
+        },
+        "change": "Zmień",
+        "add": "Dodaj",
+        "connect": "Połącz",
+        "disconnect": "Odłącz",
+        "connected": "Połączono",
+        "notConnected": "Nie połączono.",
+        "onlyMethod": "{provider} to jedyna metoda logowania połączona z tym kontem.",
+        "disconnectTitle": "Odłączyć {provider}?",
+        "disconnectDescription": "Logowanie na to konto przez {provider} przestanie działać. Pozostałe metody logowania będą działać dalej.",
+        "linkError": {
+            "identityTaken": "To konto {provider} loguje już na inne konto {brand}.",
+            "denied": "Nie połączono: {provider}.",
+            "failed": "Nie udało się połączyć: {provider}. Spróbuj ponownie."
+        }
+    },
+    "delete": {
+        "consequences": {
+            "shared": {
+                "title": "Wspólne workspace’y",
+                "description": "Opuszczasz każdy workspace dzielony z zespołem. Zespół go zachowuje, razem z coworkerami i plikami."
+            },
+            "own": {
+                "title": "Twoje własne workspace’y",
+                "description": "Workspace, w którym jesteś tylko ty, kończy działanie na zawsze: coworkerzy zostają wyłączeni, a maszyna usunięta wraz z plikami."
+            },
+            "signIn": {
+                "title": "Logowanie",
+                "description": "Nastąpi wylogowanie na wszystkich urządzeniach. E-mail, konto Google i numer telefonu zostaną zwolnione, więc możesz później zarejestrować się ponownie."
+            }
+        },
+        "blocker": {
+            "current": "Subskrypcja nadal się odnawia. Anuluj ją w sekcji Płatności przed usunięciem konta.",
+            "other": "Subskrypcja nadal się odnawia. Przełącz się na ten workspace i anuluj ją w sekcji Płatności przed usunięciem konta.",
+            "openBilling": "Otwórz płatności"
+        },
+        "submit": "Usuń konto",
+        "failed": "Nie udało się usunąć konta.",
+        "store": {
+            "title": "{store, select, apple {Subskrypcja w App Store} other {Subskrypcja w Google Play}}",
+            "cancel": "{store, select, apple {Nadal się odnawia: anuluj ją w ustawieniach iPhone’a.} other {Nadal się odnawia: anuluj ją w Sklepie Play.}}"
+        }
+    },
+    "security": {
+        "twoStep": "Weryfikacja dwuetapowa",
+        "on": "Wł.",
+        "off": "Wył.",
+        "onHint": "Logowanie wymaga też kodu lub klucza.",
+        "offHint": "Logowanie ma jeden krok. Dodaj metodę, aby chronić konto.",
+        "remove": "Usuń",
+        "app": {
+            "title": "Aplikacja uwierzytelniająca",
+            "description": "6-cyfrowy kod z aplikacji.",
+            "added": "Dodano {date}",
+            "setUp": "Skonfiguruj",
+            "removeTitle": "Usunąć aplikację uwierzytelniającą?",
+            "removeDescription": "Logowanie nie będzie już wymagać jej kodu."
+        },
+        "passkeys": {
+            "title": "Klucze dostępu",
+            "description": "Touch ID, Face ID lub klucz bezpieczeństwa.",
+            "add": "Dodaj",
+            "addInBrowser": "Dodaj klucz dostępu w przeglądarce: ta aplikacja nie ma dostępu do Touch ID ani Windows Hello.",
+            "notHere": "Klucze dostępu nie są dostępne pod tym adresem.",
+            "rename": "Zmień nazwę",
+            "used": "Dodano {added} · użyto {used}",
+            "neverUsed": "Dodano {added} · nigdy nie użyto",
+            "removeTitle": "Usunąć {name}?",
+            "removeDescription": "Ten klucz dostępu nie otworzy już twojego konta.",
+            "failed": "Nie dodano klucza dostępu. Spróbuj ponownie."
+        },
+        "lastMethod": "To twoja ostatnia metoda: weryfikacja dwuetapowa się wyłączy, a kody zapasowe przestaną działać.",
+        "backup": {
+            "title": "Kody zapasowe",
+            "left": "Zostało: {left, number} z {total, number} · do logowania bez telefonu",
+            "few": "{left, plural, =0 {Nie ma już kodów} one {Został tylko # kod z {total, number}} few {Zostały tylko # kody z {total, number}} many {Zostało tylko # kodów z {total, number}} other {Zostało tylko # kodu z {total, number}}}: utwórz nowe",
+            "newCodes": "Nowe kody",
+            "newTitle": "Utworzyć nowe kody zapasowe?",
+            "newDescription": "Zapisane kody przestaną działać."
+        },
+        "sessions": {
+            "title": "Aktywne logowania",
+            "thisDevice": "To urządzenie",
+            "signOut": "Wyloguj",
+            "signOutOthers": "Wyloguj wszędzie indziej",
+            "signOutOthersTitle": "Wylogować wszędzie indziej?",
+            "signOutOthersDescription": "Każda inna przeglądarka i aplikacja zalogowana na to konto będzie wymagać ponownego logowania.",
+            "signedOut": "Wylogowano",
+            "activeNow": "Aktywne teraz",
+            "lastActive": "Aktywność {ago}",
+            "lastActiveOn": "Ostatnia aktywność: {date}",
+            "device": {
+                "browserOn": "{browser} w systemie {os}",
+                "browser": "{browser}",
+                "browserOnOs": "Web, {os}",
+                "desktopOn": "{brand} na komputerze, {os}",
+                "desktop": "{brand} na komputerze",
+                "ios": "{brand} na iPhone’a",
+                "android": "{brand} na Androida",
+                "unknown": "Nieznane urządzenie"
+            }
+        },
+        "setup": {
+            "app": {
+                "title": "Skonfiguruj aplikację uwierzytelniającą",
+                "scan": "Zeskanuj kod aplikacją lub wpisz klucz.",
+                "copyKey": "Kopiuj klucz",
+                "keyCopied": "Skopiowano klucz",
+                "codeLabel": "6-cyfrowy kod z aplikacji",
+                "confirm": "Potwierdź",
+                "wrong": "Ten kod się nie zgadza. Sprawdź godzinę w telefonie i wpisz następny kod.",
+                "qrAlt": "Kod QR do zeskanowania aplikacją uwierzytelniającą"
+            },
+            "codes": {
+                "title": "Zapisz kody zapasowe",
+                "intro": "Jeśli stracisz telefon i klucze dostępu, każdy kod otworzy konto jeden raz. Nie pokażemy ich ponownie.",
+                "copy": "Kopiuj",
+                "download": "Pobierz",
+                "saved": "Kody zapisane",
+                "copied": "Skopiowano kody",
+                "fileHeading": "Kody zapasowe {brand} dla konta {account}. Każdy kod otwiera konto jeden raz."
+            },
+            "passkey": {
+                "title": "Nazwij ten klucz dostępu",
+                "renameTitle": "Zmień nazwę klucza dostępu",
+                "added": "Dodano klucz dostępu",
+                "hint": "Nadaj mu nazwę, którą łatwo rozpoznasz na liście.",
+                "save": "Zapisz"
+            }
+        },
+        "passkeyNames": {
+            "mac": "Mac (Touch ID)",
+            "iphone": "iPhone (Face ID)",
+            "ipad": "iPad",
+            "windows": "Windows Hello",
+            "android": "Android",
+            "chromebook": "Chromebook",
+            "securityKey": "Klucz bezpieczeństwa",
+            "passkey": "Klucz dostępu"
+        },
+        "password": {
+            "title": "Hasło",
+            "notSet": "Nie ustawiono",
+            "changed": "Zmieniono {date}",
+            "set": "Ustaw hasło",
+            "change": "Zmień",
+            "stepTitle": "Hasło",
+            "save": "Zapisz hasło",
+            "saved": "Zapisano hasło"
+        }
+    },
+    "overview": {
+        "memberSince": "Członek od {date}",
+        "changePhoto": "Zmień zdjęcie",
+        "edit": "Edytuj profil",
+        "graph": {
+            "title": "{count, plural, one {# uruchomienie w ostatnim roku} few {# uruchomienia w ostatnim roku} many {# uruchomień w ostatnim roku} other {# uruchomienia w ostatnim roku}}",
+            "detail": "Twoja obecność: {days, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}} · {streak, plural, =0 {teraz bez serii} one {# dzień z rzędu} few {# dni z rzędu} many {# dni z rzędu} other {# dnia z rzędu}}, rekord to {record, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}}",
+            "label": "{count, plural, one {# uruchomienie w ostatnim roku} few {# uruchomienia w ostatnim roku} many {# uruchomień w ostatnim roku} other {# uruchomienia w ostatnim roku}}",
+            "runs": "{count, plural, =0 {Brak uruchomień} one {# uruchomienie} few {# uruchomienia} many {# uruchomień} other {# uruchomienia}}",
+            "here": "z twoją obecnością",
+            "less": "Mniej",
+            "more": "Więcej"
+        },
+        "crew": {
+            "title": "Twój zespół",
+            "detail": "Coworkerzy, którzy zrobili dla ciebie najwięcej w tym roku",
+            "runs": "{count, plural, one {# uruchomienie} few {# uruchomienia} many {# uruchomień} other {# uruchomienia}}"
+        },
+        "card": {
+            "subtitle": "Mój {year} z coworkerami",
+            "hoursValue": "{hours} h",
+            "hoursLabel": "oddanej pracy",
+            "runsLabel": "{count, plural, one {uruchomienie} few {uruchomienia} many {uruchomień} other {uruchomienia}}",
+            "daysLabel": "{count, plural, one {aktywny dzień} few {aktywne dni} many {aktywnych dni} other {aktywnego dnia}}",
+            "topValue": "Top {percent} %",
+            "topLabel": "workspace’ów {brand}"
+        },
+        "share": {
+            "title": "Udostępnij swoją kartę",
+            "withLink": "Każde udostępnienie zawiera twój link polecający. Gdy ktoś z niego wykupi subskrypcję, oboje dostajecie miesiąc.",
+            "withoutLink": "Pobierz obraz swojego roku lub skopiuj go, aby opublikować.",
+            "copy": "Kopiuj",
+            "copyLink": "Kopiuj link",
+            "copied": "Skopiowano",
+            "copyFailed": "Nie udało się skopiować linku.",
+            "postX": "Opublikuj na X",
+            "linkedin": "LinkedIn",
+            "download": "Pobierz",
+            "copyImage": "Kopiuj obraz",
+            "pictureFailed": "Nie udało się utworzyć obrazu. Spróbuj ponownie.",
+            "postText": "Mój {year} z coworkerami w {brand}",
+            "fileName": "moj-{year}-w-rerun.png"
+        },
+        "referrals": {
+            "count": "{count, plural, =0 {Nie ma jeszcze rejestracji z twojego linku} one {# rejestracja dzięki tobie} few {# rejestracje dzięki tobie} many {# rejestracji dzięki tobie} other {# rejestracji dzięki tobie}}",
+            "none": "Subskrypcja poleconej osoby daje miesiąc wam obojgu.",
+            "statuses": "{subscribed, plural, one {# z subskrypcją} few {# z subskrypcją} many {# z subskrypcją} other {# z subskrypcją}} · {trial, plural, one {# na okresie próbnym} few {# na okresie próbnym} many {# na okresie próbnym} other {# na okresie próbnym}}",
+            "months": "{count, plural, one {# zdobyty miesiąc} few {# zdobyte miesiące} many {# zdobytych miesięcy} other {# zdobytego miesiąca}}"
+        }
+    }
+}

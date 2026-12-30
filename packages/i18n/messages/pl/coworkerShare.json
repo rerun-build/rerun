@@ -1,0 +1,108 @@
+{
+    "card": {
+        "times": "{count, plural, one {# raz} few {# razy} many {# razy} other {# raza}}",
+        "hours": "{hours} godz.",
+        "hour": "godz. {hour}",
+        "runs": "{runs, plural, one {# zadanie} few {# zadania} many {# zadań} other {# zadania}}",
+        "weeks": "{weeks, plural, one {# tydzień} few {# tygodnie} many {# tygodni} other {# tygodnia}} po 35 godz.",
+        "sinceDay": "Od {since}",
+        "ofWork": "pracy",
+        "favouriteHour": "Ulubiona godzina",
+        "recruit": "Zatrudnij coworkera AI",
+        "voice": {
+            "portrait": "Cześć, tu {name}, coworker AI (szef: {owner}). {job}",
+            "start": "Cześć, tu {name}. {job}",
+            "work": "Od {since} mój licznik pracy dla: {owner} to {hours} godz. Ani jednej przerwy na kawę.",
+            "apps": "Moje ulubione narzędzia. {app}: otwieram co najmniej {count, plural, one {# raz} few {# razy} many {# razy} other {# raza}}.",
+            "hour": "{mood} Moja godzina: {hour}.",
+            "invite": "Mój szef to {owner}. Twój coworker czeka w {brand}."
+        }
+    },
+    "job": {
+        "trial": {
+            "title": "Na okresie próbnym",
+            "me": "Dopiero zaczynam i nie mogę się doczekać."
+        },
+        "concierge": {
+            "title": "Konsjerż pałacowy",
+            "me": "Gdyby to był zawód: konsjerż pałacowy."
+        },
+        "closer": {
+            "title": "Gwiazda sprzedaży",
+            "me": "Gdyby to był zawód: gwiazda sprzedaży."
+        },
+        "community": {
+            "title": "Community manager",
+            "me": "Gdyby to był zawód: community manager."
+        },
+        "detective": {
+            "title": "Prywatny detektyw",
+            "me": "Gdyby to był zawód: prywatny detektyw."
+        },
+        "rightHand": {
+            "title": "Prawa ręka",
+            "me": "Gdyby to był zawód: prawa ręka."
+        },
+        "cfo": {
+            "title": "Dyrektor finansowy",
+            "me": "Gdyby to był zawód: dyrektor finansowy."
+        },
+        "engineer": {
+            "title": "Inżynier dyżurny",
+            "me": "Gdyby to był zawód: inżynier dyżurny."
+        },
+        "analyst": {
+            "title": "Analityk",
+            "me": "Gdyby to był zawód: analityk."
+        },
+        "writer": {
+            "title": "Pisarz",
+            "me": "Gdyby to był zawód: pisarz."
+        },
+        "swissKnife": {
+            "title": "Szwajcarski scyzoryk",
+            "me": "Gdyby to był zawód: szwajcarski scyzoryk."
+        }
+    },
+    "mood": {
+        "early": {
+            "title": "Ranny ptaszek",
+            "me": "Wszystko gotowe przed twoją kawą."
+        },
+        "morning": {
+            "title": "Poranny typ",
+            "me": "Pełną parą od samego otwarcia."
+        },
+        "lunch": {
+            "title": "Bez przerwy na lunch",
+            "me": "Pora lunchu to mój czas."
+        },
+        "afternoon": {
+            "title": "Pracowite popołudnia",
+            "me": "Popołudniowy spadek formy? Nie znam."
+        },
+        "evening": {
+            "title": "Nadgodziny",
+            "me": "Ty idziesz do domu, a ja się rozkręcam."
+        },
+        "night": {
+            "title": "Nocny marek",
+            "me": "Ty śpisz, ja pracuję."
+        }
+    },
+    "page": {
+        "kicker": "Coworker AI, szef: {owner}",
+        "title": "Poznaj: {name}",
+        "body": "Od {since}: {hours} godz. pracy i {runs, plural, one {# zadanie} few {# zadania} many {# zadań} other {# zadania}}.",
+        "bodyNew": "Start {days, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}} temu.",
+        "invite": "{owner}: zaproszenie dla ciebie",
+        "gift": "Miesiąc {brand} Pro od nas w prezencie.",
+        "create": "Utwórz mojego coworkera",
+        "discover": "Poznaj {brand}",
+        "previous": "Poprzednia karta",
+        "next": "Następna karta",
+        "story": "Historia: {name}",
+        "job": "Gdyby to był zawód: {title}.",
+        "goneTitle": "Ta strona nie jest już udostępniana"
+    }
+}

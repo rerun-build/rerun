@@ -1,0 +1,21 @@
+{
+    "save": "Zapisz",
+    "saving": "Zapisywanie",
+    "cancel": "Anuluj",
+    "somethingWentWrong": "Coś poszło nie tak. Spróbuj ponownie.",
+    "backToDashboard": "Wróć do panelu",
+    "notFound": {
+        "title": "Nie znaleziono strony",
+        "body": "Ta strona nie istnieje lub ją przeniesiono. Wracajmy na właściwy tor."
+    },
+    "crash": {
+        "title": "Coś poszło nie tak",
+        "body": "Na tej stronie wystąpił nieoczekiwany błąd. Coworkerzy i ich praca są bezpieczni. Odśwież, aby wrócić tam, gdzie się skończyło.",
+        "reload": "Odśwież"
+    },
+    "readFailed": {
+        "title": "Nie udało się tego wczytać",
+        "description": "Sprawdź połączenie i spróbuj ponownie.",
+        "retry": "Spróbuj ponownie"
+    }
+}

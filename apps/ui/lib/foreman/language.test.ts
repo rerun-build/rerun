@@ -20,6 +20,7 @@ describe('shownLanguage', () => {
         expect(shownLanguage(request({ cookie: 'NEXT_LOCALE=sr' }))).toBe('Serbian (Cyrillic)')
         expect(shownLanguage(request({ cookie: 'NEXT_LOCALE=mk' }))).toBe('Macedonian')
         expect(shownLanguage(request({ cookie: 'NEXT_LOCALE=cs' }))).toBe('Czech')
+        expect(shownLanguage(request({ cookie: 'NEXT_LOCALE=pl' }))).toBe('Polish')
     })
 
     it('falls back on the browser when the device chose nothing it has a pack for', () => {
@@ -30,9 +31,9 @@ describe('shownLanguage', () => {
 
     // A browser language with no pack is not the one the app is shown in.
     it('skips a browser language the app has no pack for, as the app does', () => {
-        expect(shownLanguage(request({ 'accept-language': 'pl-PL,pl;q=0.9,fr;q=0.8' }))).toBe('French')
-        expect(shownLanguage(request({ 'accept-language': 'pl,en' }))).toBe('English')
-        expect(shownLanguage(request({ 'accept-language': 'pl' }))).toBe('English')
+        expect(shownLanguage(request({ 'accept-language': 'sv-SE,sv;q=0.9,fr;q=0.8' }))).toBe('French')
+        expect(shownLanguage(request({ 'accept-language': 'sv,en' }))).toBe('English')
+        expect(shownLanguage(request({ 'accept-language': 'sv' }))).toBe('English')
     })
 
     it('has no guess when neither says', () => {
@@ -50,7 +51,7 @@ describe('preferredLanguage', () => {
         expect(preferredLanguage('zh-TW,zh;q=0.9')).toBe('Traditional Chinese (Taiwan)')
         expect(preferredLanguage('zh-HK')).toBe('Traditional Chinese (Taiwan)')
         expect(preferredLanguage('zh-CN')).toBe('Simplified Chinese')
-        expect(preferredLanguage('pl-PL')).toBe('Polish')
+        expect(preferredLanguage('sv-SE')).toBe('Swedish')
         expect(preferredLanguage('ko-KR,ko;q=0.9')).toBe('Korean')
         expect(preferredLanguage('ro-RO,ro;q=0.9')).toBe('Romanian')
         expect(preferredLanguage('uk-UA,uk;q=0.9')).toBe('Ukrainian')
@@ -63,6 +64,7 @@ describe('preferredLanguage', () => {
         expect(preferredLanguage('sr-RS,sr;q=0.9')).toBe('Serbian (Cyrillic)')
         expect(preferredLanguage('mk-MK,mk;q=0.9')).toBe('Macedonian')
         expect(preferredLanguage('cs-CZ,cs;q=0.9')).toBe('Czech')
+        expect(preferredLanguage('pl-PL,pl;q=0.9')).toBe('Polish')
     })
 
     it('skips empty entries', () => {

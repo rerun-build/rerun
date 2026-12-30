@@ -1,0 +1,270 @@
+{
+    "toast": {
+        "close": "Zamknij powiadomienie",
+        "openConversation": "Otwórz rozmowę",
+        "coworker": "Coworker",
+        "scheduledTask": "{name} · Zaplanowane zadanie"
+    },
+    "inbox": {
+        "unknownCoworker": "Coworker",
+        "markAll": {
+            "label": "Oznacz powiadomienia jako przeczytane",
+            "markRead": "{count, plural, one {Oznacz # powiadomienie jako przeczytane} few {Oznacz # powiadomienia jako przeczytane} many {Oznacz # powiadomień jako przeczytane} other {Oznacz # powiadomienia jako przeczytane}}",
+            "nothingToMark": "Brak powiadomień do oznaczenia",
+            "clearAll": "{count, plural, one {Wyczyść wszystko, w tym # prośbę} few {Wyczyść wszystko, w tym # prośby} many {Wyczyść wszystko, w tym # próśb} other {Wyczyść wszystko, w tym # prośby}}",
+            "confirmTitle": "Wyczyścić wszystkie powiadomienia?",
+            "confirmDescription": "{count, plural, one {# oczekująca prośba zniknie ze skrzynki bez odpowiedzi, a coworker nadal będzie na nią czekać.} few {# oczekujące prośby znikną ze skrzynki bez odpowiedzi, a coworkerzy nadal będą na nie czekać.} many {# oczekujących próśb zniknie ze skrzynki bez odpowiedzi, a coworkerzy nadal będą na nie czekać.} other {# oczekującej prośby zniknie ze skrzynki bez odpowiedzi, a coworkerzy nadal będą na nie czekać.}}",
+            "confirm": "Wyczyść"
+        },
+        "detail": {
+            "close": "Zamknij",
+            "back": "Wstecz",
+            "seeAll": "Zobacz wszystko",
+            "seeAllCount": "Zobacz wszystko ({count})",
+            "markRead": "Oznacz jako przeczytane",
+            "notInList": "Tej aktualizacji nie ma jeszcze na liście",
+            "openConversation": "Otwórz rozmowę",
+            "noCoworker": "Ta aktualizacja nie dotyczy coworkera",
+            "status": {
+                "error": "Błąd",
+                "awaiting_question": "Pytanie",
+                "awaiting_approval": "Zgoda",
+                "awaiting_ack": "Nieprzeczytane",
+                "done": "Zakończono",
+                "waiting_human": "Czeka"
+            }
+        },
+        "peek": {
+            "close": "Zamknij",
+            "back": "Wstecz",
+            "openConversation": "Otwórz rozmowę",
+            "showMore": "Pokaż więcej",
+            "showLess": "Pokaż mniej",
+            "sent": "Wysłano do: {agent}",
+            "stale": "Na to już udzielono odpowiedzi.",
+            "openToAnswer": "Otwórz rozmowę, aby odpowiedzieć.",
+            "answeredInConversation": "Na to odpowiada się w rozmowie.",
+            "busy": "{agent} nadal pracuje. Spróbuj ponownie za chwilę.",
+            "failed": "Odpowiedź nie dotarła. Spróbuj ponownie."
+        },
+        "decision": {
+            "approve": "Zatwierdź",
+            "decline": "Odrzuć",
+            "approved": "Zatwierdzono",
+            "declined": "Odrzucono",
+            "sent": "Wysłano: „{answer}”",
+            "connect": "Połącz {app}"
+        },
+        "quickReply": {
+            "start": "Szybko odpisz",
+            "title": "Czeka na ciebie",
+            "progress": "{position} / {total}",
+            "progressLabel": "Prośba {position} z {total}",
+            "skip": "Pomiń",
+            "waitingInConversation": "{agent} czeka na ciebie w rozmowie.",
+            "allCaughtUp": "Wszystko nadrobione",
+            "passDone": "Runda skończona",
+            "summary": "{which, select, both {{answered, plural, one {# odpowiedź} few {# odpowiedzi} many {# odpowiedzi} other {# odpowiedzi}} · {skipped, plural, one {# pominięta} few {# pominięte} many {# pominiętych} other {# pominiętej}}} answered {{answered, plural, one {# odpowiedź} few {# odpowiedzi} many {# odpowiedzi} other {# odpowiedzi}}} skipped {{skipped, plural, one {# pominięta} few {# pominięte} many {# pominiętych} other {# pominiętej}}} other {}}",
+            "stillWaiting": "Nadal czekają na ciebie",
+            "backToInbox": "Wróć do skrzynki",
+            "goThroughSkipped": "Przejrzyj pominięte"
+        },
+        "untitledSession": "Sesja bez tytułu",
+        "mention": {
+            "title": "{name} wspomina o tobie",
+            "body": "W {agent} · {message}"
+        }
+    },
+    "settings": {
+        "scopeTitle": "O czym powiadamiać",
+        "recommended": "Polecane",
+        "notificationsFor": "Powiadomienia: {name}",
+        "scopes": {
+            "everything": {
+                "label": "Wszystko",
+                "detail": "Każde uruchomienie w workspace, bez względu na to, kto je zaczął."
+            },
+            "mine": {
+                "label": "Moje i obserwowane",
+                "detail": "Twoje uruchomienia, rozmowy z twoim udziałem, obserwowani coworkerzy."
+            },
+            "needed": {
+                "label": "Tylko gdy trzeba",
+                "detail": "Pytania, zgody i błędy w twoich uruchomieniach oraz wzmianki. Zakończone nie powiadamia."
+            },
+            "nothing": {
+                "label": "Nic",
+                "detail": "Samodzielnie zaglądam do skrzynki."
+            }
+        },
+        "modes": {
+            "default": {
+                "label": "Domyślne",
+                "yourSetting": "Twoje ustawienie: „{scope}”."
+            },
+            "everything": {
+                "label": "Cała aktywność",
+                "hint": "Każde uruchomienie, czyjekolwiek."
+            },
+            "muted": {
+                "label": "Wyciszony",
+                "hint": "Nic. Tablica nadal to pokazuje."
+            }
+        },
+        "bell": {
+            "title": "Powiadomienia: {name}",
+            "follow": "Śledź zaplanowane zadania",
+            "noSchedule": "{name}: brak zaplanowanych zadań",
+            "nothingScheduled": "Nic nie zaplanowano.",
+            "scheduled": "Zaplanowane: {count}. Dotrą do ciebie jak twoje uruchomienia.",
+            "allSettings": "Wszystkie ustawienia powiadomień"
+        },
+        "perCoworker": {
+            "title": "Wyjątki dla coworkerów",
+            "detail": "Ci, których nie obowiązuje ustawienie powyżej. Ustawisz to też dzwonkiem przy coworkerze.",
+            "add": "Dodaj",
+            "allListed": "Wszyscy coworkerzy są już na liście",
+            "empty": "Każdego obowiązuje ustawienie powyżej.",
+            "following": "Śledzone zaplanowane zadania",
+            "alreadyDefault": "{name} już ma twoje ustawienie",
+            "reset": "Zresetuj: {name}",
+            "emptyTitle": "Brak wyjątków"
+        },
+        "channels": {
+            "title": "Gdzie powiadamiać",
+            "toast": {
+                "label": "W aplikacji",
+                "description": "Dymek nad skrzynką, gdy {brand} jest otwarty."
+            },
+            "sound": {
+                "label": "Dźwięk",
+                "description": "Tylko gdy coworker czeka na ciebie lub coś się psuje.",
+                "play": "Odtwórz dźwięk powiadomienia"
+            },
+            "email": {
+                "label": "E-mail",
+                "description": "Gdy trzeba cię, a nie ma cię w aplikacji. Jeden e-mail na zdarzenie, maks. 3 dziennie."
+            },
+            "detail": "Gdy uruchomienie cię dotyczy, zgodnie z ustawieniem powyżej.",
+            "silentDetail": "Nic nie dostaniesz, dopóki powyżej wybrane jest „Nic”.",
+            "silentReason": "Powyżej wybrano „Nic”"
+        },
+        "accountEmails": {
+            "title": "E-maile od {brand}",
+            "sentTo": "Wysyłane na {email}, tak samo w każdym workspace.",
+            "sameEverywhere": "Tak samo w każdym workspace.",
+            "billing": {
+                "label": "Okres próbny i płatności",
+                "description": "Koniec okresu próbnego, faktury oraz zatrzymania coworkera przez kredyty lub konto AI.",
+                "off": "Wył.: nie dowiesz się, gdy coworker stanie z braku kredytów."
+            },
+            "product": {
+                "label": "Nowości w produkcie",
+                "description": "Nowe funkcje i czasem kilka wskazówek."
+            },
+            "coworkerAlerts": {
+                "title": "Alerty coworkerów",
+                "description": "Nieudane uruchomienie, czekająca zgoda: ustawiane osobno w każdym workspace.",
+                "row": "Powiadomienia workspace",
+                "rowHint": "W ustawieniach workspace"
+            },
+            "billingNoCredits": {
+                "description": "Koniec okresu próbnego, faktury oraz zatrzymania coworkera przez konto AI.",
+                "off": "Wył.: nie dowiesz się, gdy coworker stanie."
+            }
+        },
+        "saveFailed": "Nie udało się zapisać ustawień powiadomień",
+        "networkError": "Błąd sieci",
+        "alerts": {
+            "title": "Alarmuj mnie, gdy",
+            "detail": "Tylko twoje. Liczone z uruchomień, które widzisz.",
+            "kinds": {
+                "failures": {
+                    "label": "Uruchomienia zawodzą"
+                },
+                "routine": {
+                    "label": "Rutyna się nie udaje"
+                },
+                "approvals": {
+                    "label": "Zgody czekają"
+                }
+            },
+            "windowNames": {
+                "1": "1 godz.",
+                "24": "24 godz.",
+                "168": "7 dni"
+            },
+            "summary": {
+                "failures": "<b>{count, plural, one {# nieudane uruchomienie} few {# nieudane uruchomienia} many {# nieudanych uruchomień} other {# nieudanego uruchomienia}}</b> w ciągu <b>{window}</b>, zakres: <b>{scope}</b>",
+                "routine": "<b>{count, plural, one {Rutyna zawodzi} few {Rutyna zawodzi # razy z rzędu} many {Rutyna zawodzi # razy z rzędu} other {Rutyna zawodzi # razy z rzędu}}</b>, zakres: <b>{scope}</b>",
+                "approvals": "Zgoda czeka dłużej niż <b>{wait}</b>, zakres: <b>{scope}</b>"
+            },
+            "scope": {
+                "every": "Wszyscy coworkerzy",
+                "inSentence": "wszyscy coworkerzy",
+                "many": "{count, plural, one {# coworker} few {# coworkerzy} many {# coworkerów} other {# coworkera}}"
+            },
+            "channel": {
+                "app": "W aplikacji",
+                "email": "Aplikacja i e-mail",
+                "appInSentence": "w aplikacji",
+                "emailInSentence": "w aplikacji i e-mailem"
+            },
+            "estimate": "{count, plural, =0 {Nie włączyłby się ani razu w ostatnich 7 dniach.} one {Włączyłby się raz w ostatnich 7 dniach.} few {Włączyłby się # razy w ostatnich 7 dniach.} many {Włączyłby się # razy w ostatnich 7 dniach.} other {Włączyłby się # razy w ostatnich 7 dniach.}}",
+            "rules": {
+                "add": "Nowy alert",
+                "fired": "{count, plural, =0 {Cisza w tym tygodniu} one {Raz w tym tygodniu} few {# razy w tym tygodniu} many {# razy w tym tygodniu} other {# razy w tym tygodniu}}",
+                "startTitle": "Zacznij od jednego",
+                "startDetail": "Wybierz i dopasuj.",
+                "use": "Użyj tego alertu",
+                "limit": "Maksymalna liczba alertów: {max}. Usuń jeden, aby dodać kolejny.",
+                "off": "Wył."
+            },
+            "values": {
+                "failures": "{count, plural, one {# uruchomienie} few {# uruchomienia} many {# uruchomień} other {# uruchomienia}}",
+                "routine": "{count, plural, one {rutyna zawiedzie} few {rutyna zawiedzie # razy z rzędu} many {rutyna zawiedzie # razy z rzędu} other {rutyna zawiedzie # razy z rzędu}}",
+                "approvals": "{count, plural, =24 {1 dzień} =48 {2 dni} one {# godz.} few {# godz.} many {# godz.} other {# godz.}}"
+            },
+            "sentence": {
+                "failures": "Powiadom mnie, gdy <countToken></countToken> {count, plural, one {zawiedzie} few {zawiodą} many {zawiedzie} other {zawiedzie}} w ciągu <windowToken></windowToken>, zakres: <scopeToken></scopeToken>, <channelToken></channelToken>.",
+                "routine": "Powiadom mnie, gdy <countToken></countToken>, zakres: <scopeToken></scopeToken>, <channelToken></channelToken>.",
+                "approvals": "Powiadom mnie, gdy zgoda czeka dłużej niż <countToken></countToken>, zakres: <scopeToken></scopeToken>, <channelToken></channelToken>."
+            },
+            "editor": {
+                "delete": "Usuń alert",
+                "confirmTitle": "Usunąć ten alert?",
+                "confirmDescription": "Nie dostaniesz już o tym informacji."
+            },
+            "loadFailed": "Nie udało się wczytać alertów.",
+            "retry": "Spróbuj ponownie"
+        },
+        "scopeDetail": "Tylko w tym workspace: inne zachowują własne ustawienie."
+    },
+    "emailPreferences": {
+        "coworkerTitle": "Powiadomienia od coworkerów",
+        "email": {
+            "label": "E-mail",
+            "description": "Gdy coworker czeka na ciebie, a nie ma cię w aplikacji. Jeden e-mail na zdarzenie, maks. 3 dziennie."
+        },
+        "saveFailed": "Nie udało się zapisać preferencji",
+        "saving": "Zapisywanie…",
+        "saved": "Zapisano wszystkie zmiany"
+    },
+    "notices": {
+        "slotsPaused": "Twój plan ma teraz {slots, plural, one {# miejsce {provider}} few {# miejsca {provider}} many {# miejsc {provider}} other {# miejsca {provider}}}, więc {paused, plural, one {# połączone konto jest wstrzymane} few {# połączone konta są wstrzymane} many {# połączonych kont jest wstrzymanych} other {# połączonego konta jest wstrzymane}}. Dodaj miejsce w Płatnościach, aby {paused, plural, one {je} few {je} many {je} other {je}} przywrócić.",
+        "workspaceBack": "Twój workspace wrócił. Połącz ponownie konto {provider} w Ustawienia → Aplikacje, aby coworkerzy mogli z niego korzystać.",
+        "trialEndsSoon": "Darmowe miejsce {provider} kończy się {endsAt, date, long}. Potem stanie się płatnym miejscem w planie. Jeśli nie chcesz go zachować, wcześniej odłącz konto w Ustawienia → Aplikacje.",
+        "trialEndedPlanInactive": "Darmowe miejsce {provider} skończyło się, gdy plan jest nieaktywny, więc {account, select, none {konto} other {konto {account}}} jest wstrzymane. Dodaj miejsce w Płatnościach w ciągu tygodnia, inaczej konto zostanie odłączone.",
+        "trialEndedDeclined": "Darmowe miejsce {provider} skończyło się, a kartę odrzucono, więc {account, select, none {konto} other {konto {account}}} jest wstrzymane. Dodaj miejsce w Płatnościach w ciągu tygodnia, inaczej konto zostanie odłączone.",
+        "rateLimited": "{provider} prosi o zwolnienie tempa: {account, select, none {jedno z twoich kont} other {{account}}}. Coworkerzy nie użyją go przez 24 godziny, aby konto było bezpieczne.",
+        "signedOut": "{provider} wylogowuje {account, select, none {jedno z twoich kont} other {konto {account}}}. Połącz je ponownie w Ustawienia → Aplikacje, aby coworkerzy mogli z niego korzystać.",
+        "budgetExhausted": "Kredyty {brand} na ten miesiąc są wyczerpane. Zaplanowane i wyzwalane uruchomienia na modelach {brand} są wstrzymane, a coworkerzy nie mogą kupować leadów ani danych SEO i społecznościowych, dopóki kredyty się nie odnowią lub ich nie dodasz.",
+        "rerunCreditNotIncluded": "Twój plan nie obejmuje kredytów {brand}, więc coworkerzy nie mogą działać na modelach {brand} ani kupować leadów czy danych SEO i społecznościowych. Uruchom ich na swoim AI w Dostawcach AI lub kup kredyty {brand}.",
+        "managedCreditOut": "W tym workspace skończyły się kredyty. Po więcej napisz do {manager}: do tego czasu zaplanowane i wyzwalane uruchomienia są wstrzymane, a coworkerzy nie mogą kupować leadów ani danych SEO i społecznościowych.",
+        "managedCreditNotGiven": "Od {manager} ten workspace nie dostał kredytów, więc coworkerzy nie mogą działać na modelach {manager} ani kupować leadów czy danych SEO i społecznościowych. Uruchom ich na swoim AI w Dostawcach AI.",
+        "vaultLost": "{app} przestaje działać. Połącz ponownie w Vault, aby coworkerzy mogli z tego korzystać.",
+        "runAlertFailures": "{count, plural, one {# nieudane uruchomienie} few {# nieudane uruchomienia} many {# nieudanych uruchomień} other {# nieudanego uruchomienia}} w ciągu {hours, select, 1 {ostatniej godziny} 24 {ostatnich 24 godzin} other {ostatnich 7 dni}}{agent, select, none {} other {, coworker: {agent}}}.",
+        "runAlertRoutine": "{count, plural, one {{routine}: niepowodzenie, coworker: {agent}.} few {{routine}: # niepowodzenia z rzędu, coworker: {agent}.} many {{routine}: # niepowodzeń z rzędu, coworker: {agent}.} other {{routine}: # niepowodzenia z rzędu, coworker: {agent}.}}",
+        "runAlertApprovals": "{count, plural, one {# prośba czeka} few {# prośby czekają} many {# próśb czeka} other {# prośby czeka}} ponad {hours, plural, =24 {1 dzień} =48 {2 dni} one {# godzinę} few {# godziny} many {# godzin} other {# godziny}}{agent, select, none {} other {, coworker: {agent}}}."
+    }
+}

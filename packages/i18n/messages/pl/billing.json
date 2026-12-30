@@ -1,0 +1,1439 @@
+{
+    "credits": "{count, plural, one {# kredyt} few {# kredyty} many {# kredytów} other {# kredytu}}",
+    "plan": {
+        "billed": {
+            "monthly": "{price}/mies.",
+            "yearly": "{price}/rok"
+        },
+        "yourRenewal": "twojego odnowienia",
+        "status": {
+            "ends": "Koniec: {date}"
+        },
+        "success": {
+            "done": "Gotowe",
+            "backOnTitle": "Pro znów działa",
+            "backOnBody": "Data odnowienia planu: {date}."
+        },
+        "acceptTerms": "Najpierw zaakceptuj regulamin",
+        "pleaseWait": "Proszę czekać",
+        "nextInvoice": "Następna faktura",
+        "overview": {
+            "title": "Płatności",
+            "invoices": "Faktury",
+            "viewAll": "Zobacz wszystkie",
+            "creditUsage": "Zużycie kredytów",
+            "creditsLeft": "Pozostało: {credits}"
+        },
+        "change": {
+            "changeScheduledTitle": "Zmiana zaplanowana",
+            "changeToSlots": "Zmień na {count, plural, one {<n></n> miejsce {provider}} few {<n></n> miejsca {provider}} many {<n></n> miejsc {provider}} other {<n></n> miejsca {provider}}}",
+            "changeAppSlots": "Zmień miejsca na aplikacje",
+            "dueTodayTaxIncluded": "Do zapłaty dziś, z podatkiem",
+            "from": "Od {date}",
+            "until": "Do {date}",
+            "keepMyPlan": "Zostaw mój plan",
+            "confirmAndPay": "Potwierdź i zapłać",
+            "scheduleFor": "Zaplanuj na dzień {date}",
+            "nothingToday": "Dziś nic nie zostanie pobrane."
+        },
+        "cancelPending": {
+            "endOfPeriod": "końca okresu rozliczeniowego",
+            "resumeFailed": "Nie udało się wznowić planu"
+        },
+        "card": {
+            "notSaved": "Nie udało się zapisać karty"
+        },
+        "pastDue": {
+            "declinedOn": "Płatność {amount} z dnia {date} została odrzucona.",
+            "lastDeclined": "Ostatnia płatność została odrzucona.",
+            "paused": "Twój workspace jest wstrzymany i wróci, gdy tylko płatność przejdzie.",
+            "keepRunning": "Zapłać teraz, aby workspace działał dalej.",
+            "cta": "Zmień kartę i zapłać"
+        },
+        "invoices": {
+            "loadFailed": "Nie udało się wczytać faktur",
+            "status": {
+                "draft": "Wersja robocza",
+                "open": "Nieopłacona",
+                "uncollectible": "Nieściągalna",
+                "void": "Anulowana"
+            }
+        },
+        "credit": {
+            "addedTitle": "Dodano kredyty",
+            "addedBody": "{count, plural, one {W twoim workspace jest # kredyt.} few {W twoim workspace są # kredyty.} many {W twoim workspace jest # kredytów.} other {W twoim workspace jest # kredytu.}} Nie wygasają, a coworkerzy wracają do pracy tam, gdzie przerwali.",
+            "title": "Kup kredyty {brand}",
+            "checkoutFootnote": "Płacisz na bezpiecznej stronie Stripe, a potem wracasz tutaj."
+        }
+    },
+    "lifetime": {
+        "badge": "Dożywotni",
+        "title": "Rerun Lifetime",
+        "subtitle": "Coworkerzy bez limitu · płacisz raz, masz na zawsze",
+        "appsDescription": "Dodatkowe supermoce dla coworkerów, rozliczane co miesiąc poza ofertą dożywotnią.",
+        "overview": {
+            "deal": "Oferta dożywotnia",
+            "paidOnce": "Zapłacono raz",
+            "apps": "Aplikacje",
+            "aiProviders": "Dostawcy AI",
+            "machine": "Maszyna"
+        },
+        "slots": {
+            "oneOnCheckout": "Jedno miejsce przy pierwszej płatności, kolejne dodasz zaraz po niej",
+            "oneDuringTrial": "Jedno miejsce na aplikację w okresie próbnym",
+            "slotLine": "{count, plural, one {# miejsce {provider}} few {# miejsca {provider}} many {# miejsc {provider}} other {# miejsca {provider}}}",
+            "freeThen": "Za darmo przez {days} dni, potem {price}",
+            "monthlyBill": "Aplikacje, co miesiąc",
+            "billedToday": "Dziś opłata za resztę miesiąca, potem co miesiąc razem z innymi miejscami.",
+            "freeDuringTrial": "Za darmo do końca okresu próbnego, potem rozliczane co miesiąc.",
+            "continueToPayment": "Przejdź do płatności",
+            "confirm": "Potwierdź",
+            "addedTitle": "Dodano miejsca",
+            "addedBody": "Połącz konto w aplikacji, aby zaczęły działać.",
+            "scheduledBody": "Oddane miejsca działają do {date}, a potem znikną z rachunku."
+        }
+    },
+    "apps": {
+        "title": "Aplikacje",
+        "description": "Dodatkowe supermoce dla coworkerów, na tej samej fakturze co plan.",
+        "unit": {
+            "monthly": "/mies.",
+            "yearly": "/rok"
+        },
+        "lessReason": {
+            "freeUntil": "Za darmo do {date}",
+            "loading": "Wczytywanie kont",
+            "disconnectFirst": "Najpierw odłącz konto w {app}"
+        },
+        "free": "Za darmo",
+        "slots": {
+            "none": "Nie masz jeszcze miejsc",
+            "used": "{total, plural, one {Wykorzystano <used></used> z <n></n> miejsca} few {Wykorzystano <used></used> z <n></n> miejsc} many {Wykorzystano <used></used> z <n></n> miejsc} other {Wykorzystano <used></used> z <n></n> miejsca}}",
+            "count": "{total, plural, one {<n></n> miejsce} few {<n></n> miejsca} many {<n></n> miejsc} other {<n></n> miejsca}}",
+            "lineMonthly": "<slots></slots>, po {price}/mies.",
+            "lineYearly": "<slots></slots>, po {price}/rok"
+        },
+        "trial": {
+            "free": "<b>1 miejsce za darmo do {date}</b>, potem {price}",
+            "withPaid": "{count, plural, one {<trial></trial>, plus <n></n> płatne miejsce} few {<trial></trial>, plus <n></n> płatne miejsca} many {<trial></trial>, plus <n></n> płatnych miejsc} other {<trial></trial>, plus <n></n> płatnego miejsca}}",
+            "withPaidInUse": "{count, plural, one {<trial></trial>, plus <n></n> płatne miejsce (w użyciu: <inUse></inUse>)} few {<trial></trial>, plus <n></n> płatne miejsca (w użyciu: <inUse></inUse>)} many {<trial></trial>, plus <n></n> płatnych miejsc (w użyciu: <inUse></inUse>)} other {<trial></trial>, plus <n></n> płatnego miejsca (w użyciu: <inUse></inUse>)}}"
+        },
+        "lessAria": "O jedno miejsce {provider} mniej",
+        "moreAria": "O jedno miejsce {provider} więcej",
+        "leaving": "{count, plural, one {# miejsce znika z dniem {date}} few {# miejsca znikają z dniem {date}} many {# miejsc znika z dniem {date}} other {# miejsca znika z dniem {date}}}"
+    },
+    "business": {
+        "noAddress": "Najpierw dodaj kartę",
+        "title": "Dane firmy",
+        "add": "Dodaj",
+        "saved": "Zapisano dane firmy",
+        "removeFailed": "Nie udało się usunąć numeru",
+        "removed": "Usunięto numer",
+        "noTaxId": "Brak ID podatkowego w Stripe: {country}.",
+        "nameLabel": "Nazwa firmy",
+        "typeLabel": "Typ",
+        "euVat": "VAT UE",
+        "field": {
+            "vat": "Numer VAT",
+            "taxId": "Numer podatkowy"
+        },
+        "confirm": {
+            "title": "Usunąć ten numer?",
+            "description": "Nie pojawi się na kolejnych fakturach.",
+            "confirm": "Usuń"
+        },
+        "removeNumber": "Usuń numer",
+        "footnote": "Widoczne na kolejnych fakturach.",
+        "status": {
+            "verified": "Zweryfikowano",
+            "pending": "Sprawdzanie",
+            "unverified": "Niezweryfikowano"
+        }
+    },
+    "dialog": {
+        "title": "Płatności",
+        "adminOnly": {
+            "title": "Płatnościami zarządza administrator",
+            "description": "Poproś administratora tego workspace o zmianę planu lub dodanie kredytów.",
+            "gotIt": "Rozumiem"
+        },
+        "error": {
+            "title": "Nie udało się wczytać planu",
+            "description": "Stripe nie odpowiada. Subskrypcja pozostaje bez zmian, spróbuj ponownie za chwilę.",
+            "retry": "Spróbuj ponownie"
+        }
+    },
+    "postPayment": {
+        "title": "Wszystko gotowe",
+        "ready": {
+            "place": "Plan jest aktywny. Umieść „{title}” na tablicy.",
+            "setUp": "Plan jest aktywny. Czas skonfigurować „{title}”?",
+            "first": "Plan jest aktywny. Czas ożywić pierwszego coworkera?"
+        },
+        "finalizing": "Finalizujemy subskrypcję, to potrwa tylko chwilę.",
+        "button": {
+            "placeOne": "Umieść coworkera",
+            "placeMany": "Umieść {count} coworkerów",
+            "placingOne": "Umieszczanie coworkera",
+            "placingMany": "Umieszczanie {count} coworkerów",
+            "startOne": "Uruchom coworkera",
+            "startMany": "Uruchom {count} coworkerów",
+            "startingOne": "Uruchamianie coworkera",
+            "startingMany": "Uruchamianie {count} coworkerów",
+            "finalizing": "Finalizowanie subskrypcji"
+        }
+    },
+    "checkout": {
+        "trialEndFallback": "ostatniego dnia okresu próbnego",
+        "badge": {
+            "freeTrial": "Bezpłatny okres próbny",
+            "freeTrialEndsToday": "Okres próbny · kończy się dziś",
+            "freeTrialDaysLeft": "Okres próbny · {count, plural, one {został # dzień} few {zostały # dni} many {zostało # dni} other {zostało # dnia}}",
+            "trialDays": "Okres próbny: {days} dni",
+            "complimentary": "Dostęp gratisowy",
+            "paused": "Wstrzymano",
+            "pausedUntil": "Wstrzymano · zapisane do {date}",
+            "yourCoworker": "Twój coworker",
+            "parkedMany": "{title} · {count} coworkerów"
+        },
+        "timeline": {
+            "today": "Dziś",
+            "anytime": "W każdej chwili",
+            "cancelTitle": "Anulujesz jednym kliknięciem",
+            "noNotice": "Bez okresu wypowiedzenia",
+            "reminderDayBefore": "Przypomnienie dzień wcześniej",
+            "proStarts": "Start Pro",
+            "unlimitedCoworkers": "Coworkerzy bez limitu",
+            "nextInvoice": "Następna faktura",
+            "billedExclVat": "<billed></billed>, bez VAT",
+            "trialEndsProStarts": "Koniec próby, start Pro",
+            "chargedToday": "Dziś pobieramy <billed></billed>, coworkerzy bez limitu",
+            "trialRunning": "Okres próbny trwa",
+            "zeroToday": "Dziś 0 $",
+            "trialEnds": "Koniec okresu próbnego",
+            "nothingCharged": "Nic nie pobieramy",
+            "reminder": "Przypomnienie e-mailem",
+            "reminderDetail": "Dzień wcześniej, na spokojną decyzję",
+            "firstCharge": "{charge}, anuluj wcześniej i nie płać nic",
+            "trialStarts": "Start okresu próbnego",
+            "trialStartsDetail": "Dziś 0 $, coworkerzy: {agents} i {credits, plural, one {# kredyt} few {# kredyty} many {# kredytów} other {# kredytu}} na AI",
+            "proStartsDetail": "Pobieramy {charge}, coworkerzy bez limitu i {credits, plural, one {# kredyt} few {# kredyty} many {# kredytów} other {# kredytu}} miesięcznie",
+            "restoreStarts": "Start przywracania",
+            "restoreDetail": "Coworkerzy wracają w minutę",
+            "installs": "Instalacja",
+            "placedCount": "{count, plural, one {Umieszczono # coworkera} few {Umieszczono # coworkerów} many {Umieszczono # coworkerów} other {Umieszczono # coworkera}}",
+            "placedOnBoard": "Umieszczono na tablicy"
+        },
+        "variants": {
+            "startTrial": {
+                "title": "Rozpocznij bezpłatny okres próbny",
+                "subtitle": "Wymagana karta, dziś 0 $. {price} pobierzemy {date}, chyba że wcześniej anulujesz.",
+                "cta": "Rozpocznij okres próbny",
+                "footnote": "Dziś 0 $. Dzień przed pierwszą opłatą ({date}) wyślemy e-mail, a anulujesz jednym kliknięciem."
+            },
+            "trialCardless": {
+                "title": "Przejdź na Pro",
+                "subtitle": "Wszystko, co powstało w okresie próbnym, zostaje i działa dalej.",
+                "cta": "Zakończ próbę i subskrybuj"
+            },
+            "trialCard": {
+                "title": "Twój okres próbny",
+                "subtitle": "Dziś nic nie płacisz. Pro ruszy samo {date}.",
+                "subtitleWithReminder": "Dziś nic nie płacisz. Pro ruszy samo {date}, a dzień wcześniej wyślemy e-mail.",
+                "subtitleCancelled": "Okres próbny anulowano. Coworkerzy działają do {date} i nic nie zostanie pobrane.",
+                "cta": "Przejdź na Pro teraz"
+            },
+            "trialCardPayNow": {
+                "title": "Przejdź na Pro",
+                "subtitle": "Limit coworkerów w okresie próbnym: {agents}. Uruchom Pro teraz i miej ich bez limitu albo poczekaj, aż Pro ruszy {date}.",
+                "cta": "Zakończ próbę i włącz Pro teraz",
+                "footnote": "To dziś zakończy okres próbny. Aby dziś nic nie płacić, zostań przy nim: Pro ruszy samo {date}."
+            },
+            "creditLocked": {
+                "title": "Kredyty {brand} są w planie Pro",
+                "titleCoworker": "Działaj dalej z Pro",
+                "subtitle": "Kredyty z okresu próbnego ({trialCredits, number}) są wykorzystane. Pro to {credits, plural, one {# kredyt} few {# kredyty} many {# kredytów} other {# kredytu}} co miesiąc, a kolejne dodasz w każdej chwili.",
+                "subtitleCoworker": "{coworker} wraca do pracy od miejsca przerwania.",
+                "cta": "Zakończ próbę i subskrybuj",
+                "ctaCoworker": "Zapłać i wznów",
+                "payCta": "Zapłać {amount} i wznów",
+                "footnote": "Jeśli to zamkniesz, nic nie pobierzemy. Okres próbny zostaje bez zmian."
+            },
+            "noPlan": {
+                "title": "Wykup Pro",
+                "subtitle": "Coworkerzy bez limitu w jednej cenie. Anulujesz w każdej chwili.",
+                "cta": "Subskrybuj"
+            },
+            "complimentary": {
+                "title": "Wykup Pro",
+                "subtitle": "Twój workspace ma dostęp gratisowy. Wykup subskrypcję, aby dokupić do niego kredyty.",
+                "cta": "Subskrybuj"
+            },
+            "paused": {
+                "title": "Wznów Pro",
+                "subtitle": "Coworkerzy, pamięć i pliki są w archiwum. Wrócą dokładnie w takim stanie.",
+                "cta": "Wznów Pro"
+            },
+            "template": {
+                "title": "Wykup Pro, aby zainstalować",
+                "subtitle": "Wszystko gotowe. Trafi na tablicę zaraz po wykupieniu subskrypcji.",
+                "cta": "Subskrybuj"
+            }
+        },
+        "refusal": {
+            "unchanged": "{message} Okres próbny pozostaje bez zmian.",
+            "nothingCharged": "{message} Nic nie zostało pobrane, a okres próbny pozostaje bez zmian."
+        },
+        "usageBack": {
+            "trial": "Okres próbny",
+            "back": "Wstecz"
+        },
+        "pastInvoices": "Poprzednie faktury",
+        "success": {
+            "plan": "Plan",
+            "planValue": "Pro · Coworkerzy bez limitu",
+            "nextInvoice": "Następna faktura",
+            "backToBoard": "Wróć na moją tablicę",
+            "lastDayFallback": "ostatniego dnia okresu próbnego",
+            "placeCoworkers": "Umieść {count} coworkerów",
+            "placeOnBoard": "Umieść na mojej tablicy",
+            "startCoworker": "Uruchom mojego coworkera",
+            "paid": {
+                "title": "Masz plan Pro",
+                "body": "Potwierdzenie płatności przyjdzie e-mailem."
+            },
+            "cardSaved": {
+                "title": "Zapisano kartę",
+                "body": "Okres próbny trwa dalej. Pro ruszy {date}, a z tej karty pobierzemy {charge}."
+            },
+            "trialStarted": {
+                "title": "Okres próbny ruszył",
+                "body": "Dziś nic nie pobrano. {charge} pobierzemy {date}, chyba że wcześniej anulujesz.",
+                "cta": "Zbuduj moich coworkerów"
+            },
+            "restoring": {
+                "title": "Witaj ponownie",
+                "body": "Przywracamy twój workspace. Coworkerzy obudzą się za około minutę."
+            },
+            "creditUnlocked": {
+                "body": "{coworker} może wrócić do zadania. Potwierdzenie płatności przyjdzie e-mailem.",
+                "bodyNoCoworker": "Coworker może wrócić do zadania. Potwierdzenie płatności przyjdzie e-mailem.",
+                "credits": "Kredyty",
+                "creditsValue": "{credits, plural, one {# kredyt} few {# kredyty} many {# kredytów} other {# kredytu}} miesięcznie",
+                "coworkers": "Coworkerzy",
+                "coworkersValue": "Bez limitu",
+                "resume": "Wznów zadanie"
+            }
+        },
+        "pay": {
+            "tryAgain": "Spróbuj ponownie",
+            "trialRefused": "Ta karta miała już bezpłatny okres próbny",
+            "trialRefusedDescription": "Nadal możesz wykupić subskrypcję, z opłatą dziś.",
+            "genericError": "Coś poszło nie tak",
+            "acceptTerms": "Najpierw zaakceptuj regulamin",
+            "updateFailed": "Nie udało się zaktualizować planu",
+            "stillUpdating": "Plan nadal się aktualizuje",
+            "pleaseWait": "Proszę czekać",
+            "freeFor": "{brand} Pro, za darmo przez {days} dni",
+            "subscribe": "Wykup {brand} Pro",
+            "dueToday": "do zapłaty dziś",
+            "perYear": "rocznie",
+            "perMonth": "miesięcznie",
+            "thenPerMonth": "Potem <amount></amount> miesięcznie, bez VAT.",
+            "authorize": "Wykupując subskrypcję, upoważniasz Rerun do pobierania opłat do czasu anulowania."
+        },
+        "card": {
+            "exclVat": "Bez VAT, obliczanego na podstawie adresu.",
+            "payLaterFootnote": "Płacąc teraz, kończysz dziś okres próbny i upoważniasz Rerun do pobierania opłat do czasu anulowania. Wolisz dokończyć próbę? <later></later>",
+            "saving": "Zapisywanie…",
+            "payOn": "Zapłać {date}",
+            "payOnLastDay": "Zapłać ostatniego dnia"
+        },
+        "cardOnFile": {
+            "back": "Twój okres próbny",
+            "title": "Uruchom Pro dziś",
+            "header": "Zakończ próbę i uruchom {brand} Pro",
+            "tax": "Podatek",
+            "taxFromAddress": "Podatek, na podstawie adresu",
+            "dueToday": "Do zapłaty dziś",
+            "change": "Zmień"
+        },
+        "cancelTrial": "Anuluj okres próbny",
+        "referral": {
+            "trial": "Okres próbny",
+            "trialValue": "{days, plural, one {# dzień za darmo} few {# dni za darmo} many {# dni za darmo} other {# dnia za darmo}}",
+            "invitedBy": "Zaproszenie od: {name}",
+            "invitedByFriend": "Zaproszenie od znajomego",
+            "secondMonthFree": "2. miesiąc za darmo"
+        },
+        "trial": {
+            "title": "Twój okres próbny",
+            "included": "W cenie",
+            "includedValue": "Coworkerzy: {agents} i {credits, plural, one {# kredyt} few {# kredyty} many {# kredytów} other {# kredytu}}",
+            "slots": "{count, plural, one {Miejsce {provider} × #} few {Miejsca {provider} × #} many {Miejsca {provider} × #} other {Miejsca {provider} × #}}",
+            "slotPriceMonthly": "Teraz 0 $, {amount}/mies. od {date}",
+            "slotPriceYearly": "Teraz 0 $, {amount}/rok od {date}",
+            "ends": "Koniec okresu próbnego",
+            "reminder": "Przypomnienie e-mailem",
+            "firstCharge": "Pierwsza opłata",
+            "firstChargeValue": "<charge></charge> {date}",
+            "cancelBefore": "Anuluj przed {date}, a nic nie pobierzemy. Do tego czasu coworkerzy działają dalej.",
+            "continue": "Kontynuuj okres próbny"
+        },
+        "trialCancelled": {
+            "resumeFailed": "Nie udało się wznowić okresu próbnego",
+            "title": "Okres próbny kończy się",
+            "unit": "nic nie pobrano",
+            "body": "Okres próbny anulowano. Coworkerzy działają do tego dnia i nic nie zostanie pobrane.",
+            "resume": "Wznów okres próbny"
+        },
+        "paneError": "Nie udało się otworzyć formularza płatności"
+    },
+    "parts": {
+        "interval": {
+            "monthly": "Miesięcznie",
+            "yearly": "Rocznie",
+            "perYear": "<amount></amount>/rok",
+            "perMonth": "<amount></amount>/mies."
+        },
+        "features": {
+            "runs": "<b>Uruchomienia bez limitu</b>, 24/7",
+            "models": "<b>Inteligentne modele</b> w cenie",
+            "autopilot": "<b>Autopilot</b> dla twojej firmy",
+            "trial": {
+                "agents": "<b>Coworkerzy: {count}</b> w okresie próbnym, w Pro bez limitu",
+                "teammates": "Zaproś <b>swój zespół</b> od pierwszego dnia",
+                "credit": "<b>{credits, plural, one {# kredyt} few {# kredyty} many {# kredytów} other {# kredytu}} na AI</b>, potem {monthly, number} miesięcznie"
+            },
+            "pro": {
+                "agents": "<b>Coworkerzy bez limitu</b> w pracy",
+                "teammates": "Zaproś <b>cały zespół</b>",
+                "credit": "<b>{credits, plural, one {# kredyt} few {# kredyty} many {# kredytów} other {# kredytu}} na AI</b> miesięcznie"
+            },
+            "lifetime": {
+                "ownAi": "Działa na <b>twoim własnym AI</b>",
+                "credit": "<b>Kredyty {brand}</b>, gdy ich potrzebujesz"
+            }
+        },
+        "plan": {
+            "title": "Plan Pro",
+            "freeTrialLine": "Okres próbny, potem coworkerzy bez limitu",
+            "freeTrialShort": "Okres próbny",
+            "unlimited": "Coworkerzy bez limitu",
+            "billedYearly": "rozliczane rocznie: <amount></amount>",
+            "billedMonthly": "rozliczane co miesiąc",
+            "forDays": "przez {days} dni",
+            "perMonth": "miesięcznie"
+        },
+        "showTestimonial": "Pokaż {company}",
+        "quoted": "„{quote}”",
+        "cardOnFile": "Zapisana karta",
+        "promo": {
+            "add": "Dodaj kod promocyjny",
+            "label": "Kod promocyjny",
+            "apply": "Zastosuj",
+            "remove": "Usuń kod promocyjny"
+        },
+        "backToPlan": "Plan",
+        "terms": "Akceptuję <terms>Regulamin</terms> i proszę Rerun o natychmiastowe rozpoczęcie usługi. Jeśli jestem konsumentem, moje prawo odstąpienia wygasa z chwilą rozpoczęcia świadczenia usługi.",
+        "lifetime": {
+            "title": "Oferta dożywotnia",
+            "line": "Coworkerzy bez limitu · płacisz raz",
+            "paidOnce": "Zapłacono raz",
+            "forGood": "na zawsze"
+        },
+        "included": "Co zawiera ({count})"
+    },
+    "stripe": {
+        "orPayWithCard": "lub zapłać kartą",
+        "percentOff": "{percent}% zniżki",
+        "amountOff": "{amount} zniżki"
+    },
+    "perks": {
+        "feature": "Funkcja",
+        "trial": "Okres próbny",
+        "pro": "Pro",
+        "rows": {
+            "credits": {
+                "title": "Zużycie AI",
+                "trial": "{credits, plural, one {# kredyt} few {# kredyty} many {# kredytów} other {# kredytu}}, jednorazowo",
+                "pro": "{credits, plural, one {# kredyt} few {# kredyty} many {# kredytów} other {# kredytu}} co miesiąc"
+            },
+            "coworkers": {
+                "title": "Coworkerzy",
+                "trial": "Aktywni: {count}",
+                "pro": "Bez limitu"
+            },
+            "team": {
+                "title": "Osoby w zespole",
+                "trial": "Tylko ty",
+                "pro": "Zaproś cały zespół"
+            }
+        },
+        "headlines": {
+            "credits": "{credits, plural, one {# kredyt/mies.} few {# kredyty/mies.} many {# kredytów/mies.} other {# kredytu/mies.}}",
+            "coworkers": "Coworkerzy bez limitu",
+            "team": "Zaproś zespół"
+        }
+    },
+    "cancel": {
+        "toasts": {
+            "openFailed": "Nie udało się otworzyć anulowania",
+            "remindFailed": "Nie udało się ustawić przypomnienia",
+            "claimFailed": "Nie udało się zastosować oferty",
+            "cancelFailed": "Nie udało się anulować subskrypcji",
+            "resumeFailed": "Nie udało się wznowić subskrypcji",
+            "trialResumed": "Okres próbny znów trwa",
+            "subscriptionResumed": "Subskrypcja znów działa"
+        },
+        "header": {
+            "goodbyeTitle": "Jeszcze nie wiesz? Zdecyduj {date}",
+            "goodbyeTrialDescription": "Nie przerywaj okresu próbnego. Wyślemy e-mail dzień przed pierwszą opłatą.",
+            "goodbyePaidDescription": "Niech coworkerzy działają dalej. Wyślemy e-mail tydzień przed opłatą, więc nadal zdążysz anulować.",
+            "sunkTrialTitle": "Twoi coworkerzy są już skonfigurowani",
+            "sunkTrialDescription": "Najtrudniejsze za tobą. Jeśli teraz odejdziesz, przestaną z tego korzystać.",
+            "sunkPaidTitle": "To już opłacone",
+            "sunkPaidDescription": "Tak czy inaczej korzystasz z tego do {date}. Niewykorzystane kredyty przepadną razem z planem.",
+            "reasonTitle": "Dlaczego odchodzisz?",
+            "reasonDescription": "Własnymi słowami. Dzięki temu wiemy, co naprawić najpierw.",
+            "offerDescription": "Gdy workspace śpi, nic nie pobieramy i nic nie ginie.",
+            "farewellTitle": "Twoi coworkerzy zamilkną {date}",
+            "farewellDescription": "Harmonogramy przestaną się uruchamiać, a workspace zostanie wstrzymany.",
+            "claimedTitle": "Dziękujemy, że zostajesz",
+            "claimedDescription": "Coworkerzy pracowali cały czas.",
+            "remindedTitle": "Przypomnimy ci {date}",
+            "remindedDescription": "Do tego czasu nic się nie zmienia. Coworkerzy pracują dalej.",
+            "cancelledTitle": "Anulowanie potwierdzone",
+            "cancelledDescription": "Nie będzie więcej opłat. Coworkerzy pracują do {date}.",
+            "offerTrialDescription": "Okres próbny i coworkerzy zostają dokładnie tak, jak są.",
+            "pausedTitle": "Twój workspace zrobi sobie przerwę",
+            "pausedDescription": "W czasie przerwy nic nie pobieramy."
+        },
+        "offerTitle": {
+            "too_expensive": "Zrób przerwę zamiast płacić",
+            "unused": "Wstrzymaj, aż się przyda",
+            "too_complex": "Wstrzymaj i wróć do tego",
+            "low_quality": "Przykro nam, że coś zawiodło",
+            "missing_features": "Wydajemy nowości co tydzień",
+            "switched_service": "Zanim zmienisz narzędzie",
+            "other": "Zanim odejdziesz"
+        },
+        "comeback": {
+            "coming_back": "Wrócę!",
+            "maybe": "Być może wrócę.",
+            "not_coming_back": "Raczej nie."
+        },
+        "reason": {
+            "field": "Co sprawiło, że odchodzisz?",
+            "placeholder": "Wystarczy jedno zdanie",
+            "comebackField": "Czy wrócisz jeszcze do {brand}?",
+            "missingComment": "Napisz w kilku słowach, dlaczego odchodzisz",
+            "missingComeback": "Daj znać, czy wrócisz",
+            "required": "Napisz w kilku słowach, dlaczego odchodzisz.",
+            "tooLong": "Zmieść się w {max, number} znakach.",
+            "notAReason": "To nie wygląda na powód. Co sprawiło, że odchodzisz?"
+        },
+        "milestones": {
+            "youStay": "Zostajesz",
+            "email": "E-mail",
+            "reminder": "Przypomnienie",
+            "firstCharge": "Pierwsza opłata",
+            "renewal": "Odnowienie"
+        },
+        "daysLeft": {
+            "trial": "Okres próbny potrwa jeszcze <days>{count, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}}</days>",
+            "paid": "Twój plan potrwa jeszcze <days>{count, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}}</days>",
+            "runsSoFar": "{count, plural, one {<figure>#</figure> uruchomienie dotąd} few {<figure>#</figure> uruchomienia dotąd} many {<figure>#</figure> uruchomień dotąd} other {<figure>#</figure> uruchomienia dotąd}}",
+            "runsThisWeek": "{count, plural, one {<figure>#</figure> uruchomienie w tym tygodniu} few {<figure>#</figure> uruchomienia w tym tygodniu} many {<figure>#</figure> uruchomień w tym tygodniu} other {<figure>#</figure> uruchomienia w tym tygodniu}}"
+        },
+        "offer": {
+            "pause": {
+                "headline": "Wstrzymaj zamiast odchodzić",
+                "terms": "W czasie wstrzymania nic nie pobieramy. Workspace działa do {startsOn}, potem śpi z zachowanymi coworkerami i plikami, a po przerwie sam wraca.",
+                "claim": "{count, plural, one {Wstrzymaj na # miesiąc, powrót {date}} few {Wstrzymaj na # miesiące, powrót {date}} many {Wstrzymaj na # miesięcy, powrót {date}} other {Wstrzymaj na # miesiąca, powrót {date}}}",
+                "claimedTitle": "Wstrzymano do {date}",
+                "claimed": "Workspace działa do {startsOn}, potem śpi do {date}, kiedy wracają opłaty. Do tego czasu nic nie pobieramy, a wznowisz go wcześniej z tablicy."
+            },
+            "trialDays": {
+                "headline": "{count, plural, one {Jeszcze # dzień próby} few {Jeszcze # dni próby} many {Jeszcze # dni próby} other {Jeszcze # dnia próby}}",
+                "terms": "Okres próbny kończy się teraz {date} zamiast {endsOn}. Do tego czasu nic nie pobieramy, a anulować nadal można jednym kliknięciem.",
+                "claim": "{count, plural, one {Weź jeszcze # dzień} few {Weź jeszcze # dni} many {Weź jeszcze # dni} other {Weź jeszcze # dnia}}",
+                "claimedTitle": "{count, plural, one {Dodano # dzień} few {Dodano # dni} many {Dodano # dni} other {Dodano # dnia}}",
+                "claimed": "Okres próbny kończy się teraz {date}. Dzień wcześniej wyślemy e-mail."
+            }
+        },
+        "sunk": {
+            "paidCaption": "z tego miesiąca, już opłacone",
+            "creditsLeft": "Pozostałe kredyty",
+            "runsThisMonth": "Uruchomienia w tym miesiącu",
+            "agents": "{count, plural, one {# coworker} few {# coworkerzy} many {# coworkerów} other {# coworkera}}",
+            "agentsCaption": "po konfiguracji, z połączeniami i w pracy",
+            "creditsCaption": "pozostałych kredytów {brand}",
+            "runsSoFar": "Uruchomienia dotąd",
+            "schedules": "Harmonogramy"
+        },
+        "remindMe": "Przypomnij mi {date}",
+        "keepRunning": "Niech moi coworkerzy działają",
+        "keepCoworkers": "Zostaw coworkerów",
+        "saved": {
+            "title": "Zapisane do {date}",
+            "description": "Pamięć, pliki i umiejętności zostają. Wykup subskrypcję ponownie przed tym terminem, a wszystko wróci."
+        },
+        "done": {
+            "emailTitle": "E-mail {date}",
+            "emailTrialDescription": "Dzień przed pierwszą opłatą. Możesz anulować z tego e-maila.",
+            "emailPaidDescription": "Tydzień przed odnowieniem planu ({date}).",
+            "changedMindTitle": "Zmiana zdania?",
+            "changedMindDescription": "Wznów przed {endsOn}, a nic się nie zatrzyma. Potem workspace będzie przechowywany do {keptUntil}."
+        },
+        "buttons": {
+            "resumeTrial": "Wznów okres próbny",
+            "resumeSubscription": "Wznów subskrypcję",
+            "done": "Gotowe",
+            "goBack": "Wróć",
+            "continueToCancel": "Przejdź do anulowania",
+            "continue": "Kontynuuj",
+            "noThanks": "Nie, dziękuję",
+            "cancelTrial": "Anuluj okres próbny",
+            "cancelSubscription": "Anuluj subskrypcję"
+        },
+        "trialOfferTitle": {
+            "too_expensive": "Możesz użyć własnego AI",
+            "unused": "Testuj jeszcze kilka dni",
+            "too_complex": "Weź kilka dni na konfigurację",
+            "low_quality": "Przykro nam, że coś zawiodło",
+            "missing_features": "Wydajemy nowości co tydzień",
+            "switched_service": "Zanim zmienisz narzędzie",
+            "other": "Zanim odejdziesz"
+        },
+        "ownAi": {
+            "title": "Bez rachunku za AI poza planem",
+            "description": "Podłącz subskrypcję Claude lub ChatGPT albo klucz API: coworkerzy będą na tym działać, więc AI nic nie kosztuje poza planem.",
+            "button": "Podłącz moje AI"
+        }
+    },
+    "usage": {
+        "card": {
+            "title": "Kredyty {brand}",
+            "subtitle": "Wydane przez coworkerów na modele {brand} i płatne dane",
+            "addCredits": "Dodaj kredyty",
+            "startProNow": "Włącz Pro teraz",
+            "usedTrial": "Wykorzystane · kredyty próbne",
+            "used": "Wykorzystane",
+            "usedResets": "Wykorzystane · reset {date}",
+            "usedOf": "{used} z {whole} kredytów",
+            "seeUsage": "Zobacz zużycie"
+        },
+        "outOfCredits": {
+            "trialTitle": "Skończyły się kredyty próbne",
+            "title": "Skończyły się kredyty",
+            "trialDescription": "Coworkerzy nie mogą korzystać z modeli {brand} ani płatnych danych. Pro to {count, plural, one {# kredyt} few {# kredyty} many {# kredytów} other {# kredytu}} co miesiąc.",
+            "description": "Coworkerzy nie mogą korzystać z modeli {brand} ani płatnych danych.",
+            "descriptionUntil": "Coworkerzy nie mogą korzystać z modeli {brand} ani płatnych danych do {date}."
+        },
+        "switch": {
+            "label": "Zezwalaj na wydatki",
+            "on": "Coworkerzy mogą korzystać z modeli {brand} i płatnych danych.",
+            "off": "Wstrzymano. Bez modeli {brand} i płatnych danych."
+        },
+        "kind": {
+            "ai": "Modele AI",
+            "data": "Płatne dane"
+        },
+        "tier": {
+            "fast": "Szybki model",
+            "balanced": "Zrównoważony model",
+            "smart": "Inteligentny model"
+        },
+        "bar": {
+            "aiSpent": "Modele AI · kredyty: {figure}",
+            "dataSpent": "Płatne dane · kredyty: {figure}",
+            "leftThisMonth": "Zostało w tym miesiącu · kredyty: {figure}",
+            "left": "Zostało · kredyty: {figure}",
+            "topup": "Doładowanie, nie wygasa · kredyty: {figure}"
+        },
+        "legendLeft": "Zostało",
+        "calls": "{count, plural, one {# wywołanie} few {# wywołania} many {# wywołań} other {# wywołania}}",
+        "otherCoworker": "Inne",
+        "pace": {
+            "onTopup": "Kredyty z tego miesiąca są wydane. Coworkerzy korzystają teraz z doładowania, zostało: {figure}.",
+            "runsOutBeforeTrialEnds": "W tym tempie kredyty skończą się około {date}, {days, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}} przed końcem okresu próbnego.",
+            "runsOutBeforeReset": "W tym tempie kredyty skończą się około {date}, {days, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}} przed resetem."
+        },
+        "pane": {
+            "title": "Zużycie kredytów",
+            "loadFailed": "Nie udało się wczytać zużycia kredytów. Spróbuj ponownie za chwilę.",
+            "creditsUsed": "{figure} <muted>wykorzystanych kredytów</muted>",
+            "periodLeft": "Od {start} do {end} · zostało: {left}",
+            "perDay": "Dziennie",
+            "pace": "Tempo",
+            "nothingSpentTrial": "W tej próbie nic nie wydano.",
+            "nothingSpentPeriod": "W tym okresie nic jeszcze nie wydano.",
+            "bySource": "Według źródła",
+            "byCoworker": "Według coworkera",
+            "latestCharges": "Ostatnie opłaty"
+        },
+        "chart": {
+            "spentSoFar": "<value>{figure}</value> wydane dotąd",
+            "ai": "AI <value>{figure}</value>",
+            "data": "Dane <value>{figure}</value>",
+            "perDay": "Kredyty dziennie",
+            "paceCaption": "Wydane dotąd i prognoza przy tym tempie",
+            "monthly": "Miesięczne {figure}",
+            "trialCredits": "Kredyty próbne {figure}",
+            "topup": "+ doładowanie {figure}",
+            "credits": "Kredyty {figure}",
+            "today": "Dziś",
+            "trialEnds": "Koniec próby: {date}",
+            "resets": "Reset: {date}"
+        },
+        "paidData": {
+            "people": {
+                "search": "Profile",
+                "email": {
+                    "find": "E-maile służbowe",
+                    "verify": "Weryfikacje e-maili"
+                },
+                "phone": {
+                    "find": "Numery telefonów"
+                },
+                "enrich": "Profile osób",
+                "identity": {
+                    "resolve": "Wyszukiwania w LinkedIn"
+                }
+            },
+            "companies": {
+                "search": "Firmy",
+                "enrich": "Profile firm",
+                "similar": "Wyszukiwania podobnych firm",
+                "jobs": {
+                    "search": "Wyszukiwania ofert pracy"
+                },
+                "news": "Wyszukiwania wiadomości o firmach"
+            },
+            "google": {
+                "serp": {
+                    "organic": "Pozycje w Google",
+                    "maps": "Wyszukiwania w Google Maps",
+                    "local": "Pozycje lokalne",
+                    "news": "Wyszukiwania w Google News"
+                },
+                "keywords": {
+                    "volume": "Wolumen słów kluczowych",
+                    "ideas": "Pomysły na frazy",
+                    "trends": "Wykresy trendów"
+                }
+            },
+            "web": {
+                "backlinks": {
+                    "summary": "Raporty o linkach zwrotnych",
+                    "list": "Listy linków zwrotnych"
+                },
+                "anchors": {
+                    "list": "Listy anchor tekstów"
+                },
+                "url": {
+                    "metrics": "Sprawdzenia autorytetu"
+                }
+            },
+            "linkedin": {
+                "user": {
+                    "profile": "Profile LinkedIn",
+                    "posts": "Listy postów z LinkedIn"
+                },
+                "company": {
+                    "profile": "Strony firmowe na LinkedIn"
+                },
+                "post": {
+                    "detail": "Posty z LinkedIn",
+                    "comments": "Listy komentarzy z LinkedIn",
+                    "reactions": "Listy reakcji z LinkedIn"
+                }
+            },
+            "tiktok": {
+                "user": {
+                    "profile": "Profile TikTok",
+                    "videos": "Listy filmów z TikTok"
+                },
+                "search": {
+                    "users": "Wyszukiwania kont w TikTok",
+                    "videos": "Wyszukiwania filmów w TikTok"
+                },
+                "video": {
+                    "detail": "Filmy z TikTok",
+                    "comments": "Listy komentarzy z TikTok"
+                },
+                "comment": {
+                    "replies": "Listy odpowiedzi z TikTok"
+                }
+            },
+            "instagram": {
+                "user": {
+                    "profile": "Profile Instagram",
+                    "posts": "Listy postów z Instagram",
+                    "reels": "Listy rolek z Instagram"
+                },
+                "search": {
+                    "users": "Wyszukiwania kont w Instagram",
+                    "reels": "Wyszukiwania rolek w Instagram"
+                },
+                "hashtag": {
+                    "posts": "Wyszukiwania hashtagów w Instagram"
+                },
+                "post": {
+                    "detail": "Posty z Instagram",
+                    "comments": "Listy komentarzy z Instagram"
+                }
+            },
+            "x": {
+                "user": {
+                    "profile": "Profile X",
+                    "posts": "Listy postów z X"
+                },
+                "search": {
+                    "posts": "Wyszukiwania w X"
+                },
+                "post": {
+                    "comments": "Listy odpowiedzi z X"
+                }
+            },
+            "youtube": {
+                "channel": {
+                    "profile": "Kanały YouTube",
+                    "videos": "Listy filmów z YouTube"
+                },
+                "search": {
+                    "videos": "Wyszukiwania w YouTube"
+                },
+                "video": {
+                    "detail": "Filmy z YouTube",
+                    "comments": "Listy komentarzy z YouTube"
+                }
+            },
+            "facebook": {
+                "user": {
+                    "profile": "Strony na Facebook",
+                    "posts": "Listy postów z Facebook"
+                },
+                "post": {
+                    "comments": "Listy komentarzy z Facebook"
+                }
+            },
+            "reddit": {
+                "subreddit": {
+                    "posts": "Kanały subredditów"
+                },
+                "post": {
+                    "detail": "Posty z Reddit"
+                }
+            },
+            "video": {
+                "generate": "Sekundy wideo",
+                "sound": {
+                    "generate": "Sekundy wideo z dźwiękiem"
+                }
+            },
+            "music": {
+                "generate": "Utwory muzyczne"
+            },
+            "image": {
+                "generate": "Obrazy",
+                "gpt": {
+                    "generate": "Obrazy GPT"
+                }
+            },
+            "managed": {
+                "x": {
+                    "post": "Posty na X",
+                    "post_read": "Przeczytane posty z X",
+                    "user_read": "Przeczytane profile z X",
+                    "dm": "Wiadomości wysłane na X",
+                    "dm_read": "Przeczytane wiadomości z X",
+                    "delete": "Posty usunięte z X"
+                }
+            }
+        }
+    },
+    "layout": {
+        "pill": {
+            "updatePayment": "Zmień płatność",
+            "freeTrial": "Okres próbny",
+            "upgrade": "Ulepsz plan",
+            "daysLeft": "Jeszcze {count} d",
+            "underADayLeft": "'<'1 d"
+        },
+        "meter": {
+            "trialCredits": "Kredyty próbne",
+            "credits": "Kredyty",
+            "noTrialCreditsLeft": "Brak kredytów próbnych",
+            "outOfCredits": "Brak kredytów",
+            "left": "Zostało: {figure}",
+            "ariaUsed": "Wykorzystane kredyty {brand}",
+            "info": {
+                "open": "Do czego służą kredyty",
+                "title": "Kredyty są opcjonalne",
+                "subtitle": "Coworkerzy działają bez nich.",
+                "ownAi": "Własne AI od {brand}",
+                "bestModel": "Najlepszy model do każdego zadania",
+                "paidData": "Płatne dane",
+                "paidDataDetail": "E-maile, telefony, firmy…",
+                "spends": "Kredyty",
+                "docs": "Jak działają kredyty"
+            }
+        }
+    },
+    "creditsBar": {
+        "used": "Wykorzystane kredyty",
+        "resetsOn": "Reset: {date}"
+    },
+    "trialOffer": {
+        "limitsDuringTrial": "W okresie próbnym: coworkerzy: {agents}, a do tego {credits, plural, one {# kredyt} few {# kredyty} many {# kredytów} other {# kredytu}}.",
+        "chargeLine": "Wymagana karta, dziś 0 $. {price} pobierzemy {date}, chyba że wcześniej anulujesz.",
+        "cardlessLine": "Bez karty, dziś 0 $. Dodaj ją przed {date}, aby korzystać dalej za {price}/mies.",
+        "startTrial": "Rozpocznij {days}-dniowy okres próbny",
+        "subscribe": "Subskrybuj za {price}/mies.",
+        "billedToday": "Opłata dziś. Anulujesz w każdej chwili.",
+        "trialUsed": "Okres próbny wykorzystany. Opłata dziś, anulujesz zawsze."
+    },
+    "startPlan": {
+        "trialFailed": "Nie udało się zacząć próby",
+        "trialStarted": "Okres próbny rozpoczęty"
+    },
+    "tiles": {
+        "pages": {
+            "billing": "Płatności",
+            "home": {
+                "title": "Płatności",
+                "description": "Plan, kredyty, maszyna i faktury."
+            },
+            "plan": {
+                "title": "Zarządzaj planem",
+                "description": "Jak wygląda rozliczenie i co zawiera Pro.",
+                "trialTitle": "Włącz {brand} Pro",
+                "trialDescription": "Zakończ próbę dziś i zachowaj wszystkie ustawienia."
+            },
+            "credits": {
+                "title": "Kredyty {brand}",
+                "description": "Płacą za modele {brand} i płatne dane.",
+                "trialDescription": "Kredyty próbne przechodzą dalej po starcie Pro."
+            },
+            "usage": {
+                "title": "Zużycie kredytów",
+                "description": "Ile wydali coworkerzy i na co."
+            },
+            "machine": {
+                "title": "Maszyna",
+                "description": "Jedna maszyna na workspace, wspólna dla wszystkich coworkerów."
+            },
+            "apps": {
+                "title": "Płatne aplikacje",
+                "description": "Jedno miejsce na każde konto używane przez coworkerów."
+            },
+            "payment": {
+                "title": "Płatność",
+                "description": "Karta do opłat i dane na fakturach."
+            },
+            "card": {
+                "replaceTitle": "Zmień kartę",
+                "addTitle": "Dodaj kartę",
+                "payTitle": "Zmień kartę i zapłać",
+                "description": "Zabezpieczone przez Stripe. {brand} nigdy nie widzi twojej karty."
+            },
+            "business": {
+                "title": "Dane firmy",
+                "description": "Od teraz drukowane na każdej fakturze."
+            },
+            "invoices": {
+                "title": "Faktury",
+                "description": "Wszystkie opłaty, gotowe do pobrania."
+            },
+            "cancel": {
+                "title": "Anuluj {brand} Pro",
+                "trialTitle": "Anuluj okres próbny",
+                "description": "Oto co będzie dalej."
+            }
+        },
+        "card": {
+            "number": "{network} •••• {last4}",
+            "expires": "Ważna do {date}",
+            "none": "Brak zapisanej karty"
+        },
+        "home": {
+            "notice": {
+                "lowTitle": "{count, plural, one {Został tylko # kredyt.} few {Zostały tylko # kredyty.} many {Zostało tylko # kredytów.} other {Zostało tylko # kredytu.}}",
+                "lowBody": "Coworkerzy na modelach {brand} zatrzymają się na zerze.",
+                "addCredits": "Dodaj kredyty",
+                "endsTitle": "Twój plan kończy się {date}.",
+                "trialEndsTitle": "Okres próbny kończy się {date}.",
+                "endsBody": "Potem workspace zostanie wstrzymany i zachowany przez {days} dni.",
+                "pauseTitle": "Wstrzymano od {start} do {end}",
+                "resumePro": "Wznów Pro",
+                "resumeTrial": "Wznów okres próbny",
+                "trialResumedTitle": "Wznowiono okres próbny",
+                "trialResumedBody": "Pro ruszy samo {date}.",
+                "trialTitle": "{amount} {date}, wcześniej nic.",
+                "trialBody": "Dzień wcześniej wyślemy e-mail."
+            },
+            "plan": {
+                "name": "{brand} Pro",
+                "manage": "Zarządzaj planem",
+                "startPro": "Włącz Pro teraz",
+                "badge": {
+                    "monthly": "Miesięczny",
+                    "yearly": "Roczny",
+                    "trial": "Okres próbny",
+                    "declined": "Płatność odrzucona",
+                    "ends": "Koniec: {date}",
+                    "monthlyFrom": "Miesięczny od {date}"
+                },
+                "trialLine": "Za darmo do {date}, potem {amount} miesięcznie",
+                "offerLine": "Oferta {offer} do {date}, potem {amount} miesięcznie",
+                "lines": {
+                    "planDetail": "Workspace, jego coworkerzy i Brain",
+                    "slots": "{count, plural, one {# miejsce} few {# miejsca} many {# miejsc} other {# miejsca}}",
+                    "discount": "Zniżka",
+                    "adjustment": "Podatek i kredyty"
+                },
+                "sheet": {
+                    "title": "Następna faktura",
+                    "firstTitle": "Pierwsza faktura",
+                    "lastTitle": "Po tym okresie nie będzie faktury",
+                    "on": "{date}",
+                    "onCard": "{date}, z karty {card}",
+                    "ends": "Plan kończy się {date}: nic więcej nie pobierzemy.",
+                    "totalMonth": "Razem miesięcznie",
+                    "totalYear": "Razem rocznie"
+                }
+            },
+            "credits": {
+                "title": "Kredyty {brand}",
+                "add": "Dodaj kredyty",
+                "seeUsage": "Zobacz zużycie",
+                "details": "Szczegóły",
+                "leftLabel": "Pozostałe kredyty",
+                "trialLine": "Kredyty próbne, przechodzą dalej po starcie Pro",
+                "locked": {
+                    "pastDue": "Najpierw opłać odrzuconą fakturę.",
+                    "canceling": "Wznów Pro, aby dodać kredyty."
+                },
+                "left": "{count, plural, one {Został <n>{countText}</n> kredyt} few {Zostały <n>{countText}</n> kredyty} many {Zostało <n>{countText}</n> kredytów} other {Zostało <n>{countText}</n> kredytu}}",
+                "monthOf": "{month} z miesięcznej puli {total}",
+                "monthOfAndPacks": "{month} z miesięcznej puli {total} · {packs} z pakietów",
+                "resets": "Nowy miesiąc zaczyna się od {total}: {date}."
+            },
+            "machine": {
+                "title": "Maszyna",
+                "change": "Zmień rozmiar",
+                "locked": {
+                    "pastDue": "Najpierw opłać odrzuconą fakturę.",
+                    "canceling": "Wznów Pro, aby zmienić maszynę.",
+                    "paused": "Wznów Pro, aby zmienić maszynę."
+                },
+                "from": "{size} od {date}",
+                "usage": {
+                    "disk": "Dysk",
+                    "memory": "Pamięć",
+                    "cpu": "CPU",
+                    "used": "{used} z {total} GB",
+                    "total": "{total} GB",
+                    "vcpus": "{count} vCPU",
+                    "gauge": "{label}: {percent}"
+                }
+            },
+            "apps": {
+                "title": "Płatne aplikacje",
+                "manage": "Zarządzaj miejscami",
+                "notOn": "Nieaktywne",
+                "slotsMonthly": "{count, plural, one {# miejsce} few {# miejsca} many {# miejsc} other {# miejsca}} · {amount}/mies.",
+                "slotsYearly": "{count, plural, one {# miejsce} few {# miejsca} many {# miejsc} other {# miejsca}} · {amount}/rok"
+            },
+            "payment": {
+                "title": "Płatność",
+                "update": "Zmień",
+                "add": "Dodaj kartę",
+                "noCard": "Nie ma jeszcze karty",
+                "change": "Zmień kartę",
+                "declinedOn": "Odrzucono {date}",
+                "billedTo": "Faktury na: {name}"
+            },
+            "history": "Historia",
+            "allInvoices": "Wszystkie faktury",
+            "noInvoice": "Nie ma jeszcze faktur.",
+            "noInvoiceTrial": "Nie ma jeszcze faktur. Pierwsza przyjdzie po starcie Pro.",
+            "refer": "Poleć znajomemu",
+            "referEarned": "Poleć znajomemu · {count, plural, one {zdobyty # miesiąc} few {zdobyte # miesiące} many {zdobytych # miesięcy} other {zdobytego # miesiąca}}",
+            "cancelPlan": "Anuluj plan",
+            "cancelTrial": "Anuluj okres próbny"
+        },
+        "plan": {
+            "name": "{brand} Pro",
+            "billedMonthly": "Rozliczane co miesiąc",
+            "billedYearly": "Rozliczane rocznie: <amount></amount>",
+            "perMonth": "<amount></amount><unit> / miesiąc</unit>",
+            "included": {
+                "coworkers": "Coworkerzy i miejsca bez limitu",
+                "machine": "Własna prywatna maszyna",
+                "credits": "Kredyty {brand} co miesiąc: {credits}",
+                "apps": "Wszystkie aplikacje z biblioteki, twoje AI lub nasze",
+                "api": "API {brand}, uruchomienia bez limitu"
+            },
+            "yearlySaves": "Rozliczenie roczne to oszczędność {amount} rocznie na planie. Ceny miejsc na aplikacje się nie zmieniają.",
+            "proMonthly": "{brand} Pro, miesięcznie",
+            "proYearly": "{brand} Pro, rocznie",
+            "appLine": "{app} × {count}",
+            "unusedMonth": "Niewykorzystana część tego okresu",
+            "dueToday": "Do zapłaty dziś, z podatkiem",
+            "startPro": "Zakończ próbę i włącz Pro teraz",
+            "switchYearly": "Przejdź na roczne",
+            "keepTrial": "Albo zostań przy okresie próbnym: Pro ruszy samo {date}.",
+            "yearStartsToday": "Twój rok zaczyna się dziś. Niewykorzystana część tego okresu zostanie odjęta.",
+            "acceptTerms": "Najpierw zaakceptuj regulamin",
+            "until": "Do {date}",
+            "from": "Od {date}",
+            "yearlyAt": "Rocznie · {amount}",
+            "monthlyAt": "{amount} miesięcznie",
+            "switchOn": "Przełącz z dniem {date}",
+            "nothingToday": "Dziś nic nie płacisz. Opłacony rok trwa do końca.",
+            "pendingSwitch": "Od {date} rozliczenie miesięczne.",
+            "keepYearly": "Zostaw rozliczenie roczne",
+            "yourRenewal": "twojego odnowienia",
+            "locked": {
+                "pastDue": "Opłać odrzuconą fakturę przed zmianą rozliczenia.",
+                "canceling": "Wznów Pro przed zmianą rozliczenia.",
+                "paused": "Wznów Pro przed zmianą rozliczenia."
+            },
+            "success": {
+                "proTitle": "Witaj w Pro",
+                "proBody": "Okres próbny się skończył i dziś rusza Pro. Wyłączeni coworkerzy wracają do pracy.",
+                "yearlyTitle": "Masz rozliczenie roczne",
+                "yearlyBody": "Twój rok zaczyna się dziś, a data odnowienia to {date}.",
+                "monthlyTitle": "Miesięcznie od {date}",
+                "monthlyBody": "Plan roczny trwa do końca, potem rozliczenie będzie miesięczne.",
+                "keptYearlyTitle": "Zostajesz przy rozliczeniu rocznym",
+                "keptYearlyBody": "Plan odnowi się {date} na kolejny rok."
+            }
+        },
+        "credits": {
+            "leftLabel": "Pozostałe kredyty",
+            "ownAi": "Coworkerzy na twoim AI nie zużywają kredytów.",
+            "thisMonth": "Ten miesiąc",
+            "thisMonthResets": "Ten miesiąc, reset {date}",
+            "monthOf": "{left} z {total}",
+            "fromPacks": "Z pakietów, nie wygasają",
+            "seeUsage": "Zobacz zużycie",
+            "acceptTerms": "Najpierw zaakceptuj regulamin",
+            "trialLeft": "Pozostałe kredyty próbne, z puli {trial}. Pro dodaje {monthly} co miesiąc.",
+            "packsAfterTrial": "Pakiety kredytów będą dostępne po starcie Pro.",
+            "startPro": "Włącz Pro teraz",
+            "locked": {
+                "pastDue": "Najpierw opłać odrzuconą fakturę.",
+                "canceling": "Wznów Pro, aby dodać kredyty."
+            },
+            "success": {
+                "title": "{count, plural, one {Dodano # kredyt} few {Dodano # kredyty} many {Dodano # kredytów} other {Dodano # kredytu}}",
+                "body": "Masz teraz {count, plural, one {# kredyt} few {# kredyty} many {# kredytów} other {# kredytu}}.",
+                "chargedTo": "Pobrano z karty {card}"
+            },
+            "popular": "Najpopularniejszy",
+            "creditsWord": "{count, plural, one {kredyt} few {kredyty} many {kredytów} other {kredytu}}",
+            "payAmount": "Zapłać {amount}"
+        },
+        "usage": {
+            "lastDays": "{count, plural, one {Ostatni dzień} few {Ostatnie # dni} many {Ostatnie # dni} other {Ostatnie # dnia}} · kredyty: {credits}",
+            "byCoworker": "Według coworkera",
+            "empty": "W tym okresie nic jeszcze nie wydano."
+        },
+        "apps": {
+            "inUse": "Wykorzystano {used} z {count, plural, one {# miejsca} few {# miejsc} many {# miejsc} other {# miejsca}}",
+            "noSlotMonthly": "Brak miejsc · {price} miesięcznie",
+            "noSlotYearly": "Brak miejsc · {price} rocznie",
+            "freeUntil": "Jedno miejsce za darmo do {date}",
+            "lessAria": "O jedno miejsce {app} mniej",
+            "moreAria": "O jedno miejsce {app} więcej",
+            "loading": "Sprawdzanie używanych kont…",
+            "disconnectFirst": "Najpierw odłącz konto {app}.",
+            "trialOneSlot": "Próba ma jedno miejsce. Więcej daje Pro.",
+            "trialKeepsSlot": "Miejsce z okresu próbnego zostaje do startu Pro.",
+            "connectHint": "Konta połączysz w samej aplikacji: każde zajmuje jedno miejsce.",
+            "cantRemoveUsed": "Nie można usunąć miejsca z kontem: najpierw odłącz konto.",
+            "addedLine": "{app}, +{count, plural, one {# miejsce} few {# miejsca} many {# miejsc} other {# miejsca}}",
+            "removedLine": "{app}, -{count, plural, one {# miejsce} few {# miejsca} many {# miejsc} other {# miejsca}}",
+            "newTotal": "Nowa suma",
+            "dueToday": "Do zapłaty dziś za resztę okresu",
+            "dueTodayTrial": "Do zapłaty dziś, w okresie próbnym",
+            "removedNote": "Usunięte miejsce zostaje w planie do {date}.",
+            "addAndPay": "Dodaj {count, plural, one {# miejsce} few {# miejsca} many {# miejsc} other {# miejsca}} · zapłać <amount></amount>",
+            "save": "Zapisz",
+            "acceptTerms": "Najpierw zaakceptuj regulamin",
+            "yourRenewal": "twojego odnowienia",
+            "locked": {
+                "pastDue": "Opłać odrzuconą fakturę przed zmianą miejsc.",
+                "canceling": "Wznów Pro przed zmianą miejsc.",
+                "paused": "Wznów Pro przed zmianą miejsc."
+            },
+            "success": {
+                "title": "Zaktualizowano miejsca",
+                "addedBody": "Połącz nowe konto w aplikacji, aby miejsce zaczęło działać.",
+                "removedBody": "Miejsce zniknie z planu z dniem {date}."
+            },
+            "creditSold": {
+                "paidWith": "Opłacane kredytami {brand}",
+                "open": "Otwórz"
+            }
+        },
+        "payment": {
+            "card": "Karta",
+            "replace": "Zmień",
+            "add": "Dodaj",
+            "everyCharge": "Wszystkie opłaty idą z tej karty.",
+            "onInvoices": "Na fakturach",
+            "edit": "Edytuj",
+            "company": "Firma",
+            "country": "Kraj",
+            "taxId": "Numer VAT lub podatkowy",
+            "saveCard": "Zapisz kartę",
+            "saveAndPay": "Zapisz kartę i zapłać {amount}",
+            "cardFootnote": "Kolejne faktury będą opłacane tą kartą.",
+            "invoiceOf": "Faktura z {date}",
+            "success": {
+                "cardTitle": "Zapisano kartę",
+                "cardBody": "Kolejne opłaty pójdą z tej karty.",
+                "paidTitle": "Płatność otrzymana",
+                "paidBody": "Twój workspace wrócił do normy.",
+                "detailsTitle": "Zapisano dane",
+                "numberRemovedTitle": "Usunięto numer",
+                "detailsBody": "Pojawią się na kolejnych fakturach."
+            }
+        },
+        "invoice": {
+            "plan": "{brand} Pro",
+            "machine": "Maszyna {size}",
+            "storage": "{count, plural, one {Pakiet dyskowy} few {Pakiety dyskowe × #} many {Pakiety dyskowe × #} other {Pakiety dyskowe × #}}",
+            "appSlots": "{count, plural, one {{app}} few {{app} × #} many {{app} × #} other {{app} × #}}",
+            "creditPacks": "{count, plural, one {Pakiet kredytów} few {Pakiety kredytów × #} many {Pakiety kredytów × #} other {Pakiety kredytów × #}}",
+            "prorated": "{items} (proporcjonalnie)",
+            "other": "Faktura",
+            "paid": "Opłacona",
+            "unpaid": "Nieopłacona",
+            "download": "Pobierz fakturę"
+        },
+        "invoices": {
+            "empty": "Nie ma jeszcze faktur.",
+            "emptyTrial": "Nie ma jeszcze faktur. Pierwsza przyjdzie po starcie Pro."
+        },
+        "cancel": {
+            "periodEnd": "końca okresu rozliczeniowego",
+            "trial": {
+                "nothingCharged": "Nic nie pobierzemy.",
+                "keepRunning": "Coworkerzy działają do końca okresu próbnego, który minie za {count, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}}.",
+                "saved": "Potem workspace zostanie wstrzymany i zachowany przez {days} dni."
+            },
+            "paid": {
+                "keepRunning": "Coworkerzy działają do {date}.",
+                "pauses": "Potem harmonogramy i workspace staną.",
+                "saved": "Coworkerzy, pamięć, umiejętności i pliki zostaną zachowane przez {days} dni.",
+                "restart": "Wznów Pro kiedy chcesz i działaj dalej."
+            },
+            "keep": "Zostaw mój plan",
+            "cancelPlan": "Anuluj plan",
+            "cancelTrial": "Anuluj okres próbny"
+        }
+    },
+    "onboardingTrial": {
+        "addCardFree": "Dodaj kartę, dziś {amount}",
+        "addCard": "Dodaj kartę"
+    },
+    "machine": {
+        "sizes": {
+            "small": "Mała",
+            "medium": "Średnia",
+            "large": "Duża"
+        },
+        "current": "Obecna",
+        "included": "W cenie",
+        "extraMonthly": "+{amount} / miesiąc",
+        "extraYearly": "+{amount} / miesiąc, płatne rocznie",
+        "specs": {
+            "disk": "{gb} GB na dysku",
+            "memory": "{gb} GB pamięci",
+            "vcpus": "{count} vCPU",
+            "backups": "{days, plural, =0 {Bez kopii zapasowych} one {# dzień kopii zapasowych} few {# dni kopii zapasowych} many {# dni kopii zapasowych} other {# dnia kopii zapasowych}}"
+        },
+        "storage": {
+            "title": "Dodatkowy dysk",
+            "line": "+{gb} GB za {amount} miesięcznie każdy",
+            "less": "O jeden pakiet dyskowy mniej",
+            "more": "O jeden pakiet dyskowy więcej",
+            "max": "Maks. pakietów: {count}."
+        },
+        "lifetimeTrialReason": "Okres próbny aplikacji jeszcze trwa. Rozmiar maszyny wybierzesz po jego zakończeniu.",
+        "locked": {
+            "pastDue": "Najpierw opłać odrzuconą fakturę.",
+            "canceling": "Wznów Pro, aby zmienić maszynę.",
+            "paused": "Wznów Pro, aby zmienić maszynę."
+        },
+        "yourRenewal": "twojego odnowienia",
+        "tooFull": "Na maszynie jest {used} GB, to za dużo na {size} GB.",
+        "acceptTerms": "Najpierw zaakceptuj regulamin",
+        "nothingToday": "Dziś nic nie płacisz.",
+        "rows": {
+            "storage": "Dysk",
+            "change": "{from} → {to} {unit}",
+            "dueToday": "Do zapłaty dziś",
+            "until": "Do {date}",
+            "from": "Od {date}",
+            "machine": "{size}, {disk} GB",
+            "monthly": "Co miesiąc",
+            "perMonth": "{amount} miesięcznie"
+        },
+        "notes": {
+            "diskLive": "Dysk powiększa się na miejscu. Nic się nie restartuje.",
+            "partLater": "To, co oddajesz, zostaje do {date}.",
+            "move": "Z dniem {date} workspace przeniesie się na nową maszynę w tym rozmiarze: kilka minut przerwy, a wszystko przechodzi razem z nim.",
+            "pending": "Z dniem {date} maszyna zmieni się na: {size}, {disk} GB. Wybierz obecny rozmiar, aby go zachować.",
+            "resizing": "Trwa zmiana rozmiaru maszyny. Będzie gotowa za kilka minut.",
+            "diskUsed": "Dysk: wykorzystano {used} z {total} GB. Większa maszyna to więcej miejsca na pliki i więcej coworkerów naraz.",
+            "lifetimeCheckout": "Rozliczane co miesiąc razem z miejscami na aplikacje, od dziś.",
+            "lifetimeProrated": "Dziś opłata za resztę miesiąca, potem co miesiąc razem z miejscami na aplikacje.",
+            "restartShort": "Maszyna uruchomi się ponownie raz, w niecałą minutę. Pliki, coworkerzy i czaty zostają."
+        },
+        "cta": {
+            "upgrade": "Powiększ · zapłać <amount></amount>",
+            "upgradePlain": "Powiększ",
+            "keep": "Zostaw: {size}",
+            "switchOn": "Przełącz z dniem {date}",
+            "subscribe": "Subskrybuj · {amount} miesięcznie",
+            "startPro": "Włącz Pro · zapłać <amount></amount>",
+            "startProPlain": "Włącz Pro"
+        },
+        "success": {
+            "upTitle": "Maszyna {size} już w drodze",
+            "upBody": "Maszyna powiększy się w ciągu kilku minut.",
+            "keptTitle": "Zostaje maszyna {size}",
+            "keptBody": "Rachunek się nie zmienia.",
+            "downTitle": "Maszyna {size} od {date}",
+            "downBody": "Do tego czasu masz większą maszynę.",
+            "proTitle": "Pro włączone, maszyna {size} już w drodze"
+        },
+        "lifetimeTitle": "Maszyna",
+        "trial": {
+            "body": "Wybierz większy rozmiar, aby włączyć Pro dziś i płacić za nie razem."
+        },
+        "total": {
+            "then": "Potem <amount></amount>",
+            "startsProBadge": "Włącza Pro dziś"
+        },
+        "payment": {
+            "needed": "Najpierw dodaj metodę płatności.",
+            "add": "Dodaj metodę płatności",
+            "change": "Zmień"
+        }
+    },
+    "actionLink": {
+        "pageTitle": "Twój workspace",
+        "yourWorkspace": "twój workspace",
+        "openApp": "Otwórz {brand}",
+        "invalid": {
+            "title": "Ten link już nie działa",
+            "subtitle": "Wygasł albo był przeznaczony dla innego konta. Otwórz aplikację, aby działać dalej."
+        },
+        "checkout": {
+            "title": "Niech coworkerzy działają dalej",
+            "subtitle": "Dodaj kartę dla {workspace} na bezpiecznej stronie Stripe. Plan trwa dalej i wszystko zostaje bez zmian.",
+            "button": "Przejdź do płatności",
+            "doneTitle": "Twój plan jest już aktywny",
+            "doneSubtitle": "Nic nie trzeba robić: coworkerzy działają dalej."
+        },
+        "trial": {
+            "title": "Rozpocznij bezpłatny okres próbny",
+            "subtitle": "Rozpocznij teraz okres próbny dla {workspace}, bez karty.",
+            "button": "Rozpocznij okres próbny",
+            "doneTitle": "Okres próbny już trwa",
+            "doneSubtitle": "Otwórz aplikację, aby zobaczyć coworkerów."
+        },
+        "more_time": {
+            "title": "Weź 3 dodatkowe dni próbne",
+            "subtitle": "Wracasz do {workspace} raz po raz, więc okres próbny wydłuża się o 3 dni za darmo. Kartę obciążymy dopiero po jego zakończeniu.",
+            "button": "Dodaj 3 dni do okresu próbnego",
+            "doneTitle": "Dodano 3 dodatkowe dni",
+            "doneSubtitle": "Okres próbny potrwa 3 dni dłużej. Otwórz aplikację i działaj dalej z coworkerami.",
+            "subtitleLight": "Okres próbny dla {workspace} wydłuża się o 3 dni za darmo. Kartę obciążymy dopiero po jego zakończeniu."
+        },
+        "credit": {
+            "title": "Kup kredyty",
+            "subtitle": "Wybierz kwotę dla {workspace}. Płatność obsługuje Stripe.",
+            "button": "Przejdź do płatności",
+            "pack": "{amount} · kredyty: {credits}",
+            "doneTitle": "Dodano kredyty",
+            "doneSubtitle": "Otwórz aplikację i działaj dalej z coworkerami."
+        }
+    },
+    "moreTime": {
+        "title": "Potrzebujesz więcej czasu?",
+        "description": "{count, plural, one {Okres próbny kończy się za mniej niż dzień. Weź jeszcze # dzień za darmo.} few {Okres próbny kończy się za mniej niż dzień. Weź jeszcze # dni za darmo.} many {Okres próbny kończy się za mniej niż dzień. Weź jeszcze # dni za darmo.} other {Okres próbny kończy się za mniej niż dzień. Weź jeszcze # dnia za darmo.}}",
+        "claim": "{count, plural, one {Dodaj # dzień} few {Dodaj # dni} many {Dodaj # dni} other {Dodaj # dnia}}",
+        "notNow": "Nie teraz",
+        "addedTitle": "{count, plural, one {Dodano # dzień} few {Dodano # dni} many {Dodano # dni} other {Dodano # dnia}}",
+        "addedDescription": "Okres próbny kończy się teraz {date}.",
+        "close": "Zamknij",
+        "failed": "Nie udało się dodać dni"
+    },
+    "pause": {
+        "resumeNow": "Wznów teraz",
+        "resumed": "Twój workspace wraca",
+        "resumeFailed": "Nie udało się wznowić workspace"
+    },
+    "store": {
+        "billedBy": "{store, select, apple {Rozlicza App Store} other {Rozlicza Google Play}}",
+        "trialing": "Za darmo do {date}",
+        "renews": "Odnowienie: {date}",
+        "ending": "Koniec: {date}",
+        "pastDue": "Płatność odrzucona",
+        "manage": "Zarządzaj tym na telefonie."
+    },
+    "referralPreview": {
+        "title": "Znajomy zaprasza cię do {brand}",
+        "titleNamed": "Zaproszenie do {brand} od: {name}",
+        "description": "Coworkerzy AI, którzy pracują dla ciebie. Wykup subskrypcję przez ten link, a każde z was dostanie darmowy miesiąc {brand}."
+    },
+    "invite": {
+        "title": "Znajomy subskrybuje, każde z was zyskuje miesiąc",
+        "rule": "Gdy znajomy opłaci pierwszy miesiąc z twojego linku, jeden miesiąc odejmiemy od jego następnej faktury i od twojej. Zaproś więcej osób: darmowe miesiące się sumują.",
+        "postX": "Opublikuj na X",
+        "linkedin": "Na LinkedIn",
+        "email": "E-mailem",
+        "copy": "Kopiuj",
+        "copied": "Skopiowano",
+        "copyLink": "Kopiuj link",
+        "tagMe": "+1 miesiąc dla ciebie",
+        "tagFriend": "+1 miesiąc dla znajomego",
+        "postText": "Moi coworkerzy AI działają w {brand}. Wykup subskrypcję z mojego linku, a oboje dostaniemy darmowy miesiąc.",
+        "mailSubject": "Darmowy miesiąc {brand}",
+        "mailBody": "Cześć,\n\nkorzystam z {brand}, gdzie pracują moi coworkerzy AI. Załóż konto z mojego linku: gdy wykupisz subskrypcję, oboje dostaniemy miesiąc za darmo.\n\n{link}",
+        "months": {
+            "title": "{count, plural, one {# zdobyty miesiąc} few {# zdobyte miesiące} many {# zdobytych miesięcy} other {# zdobytego miesiąca}} z {cap}",
+            "none": "Pierwszy miesiąc dostaniesz, gdy znajomy opłaci swój plan.",
+            "earned": "Każdy zdobyty miesiąc jest odejmowany od faktury.",
+            "nextInvoice": "Każdy zdobyty miesiąc jest odejmowany od faktury. Następna faktura {date}: {amount}",
+            "capped": "Masz już wszystkie miesiące: {cap}. Twój link nadal daje miesiąc każdemu znajomemu."
+        },
+        "friends": {
+            "title": "{count, plural, one {# znajomy z kontem z twojego linku} few {# znajomych z kontem z twojego linku} many {# znajomych z kontem z twojego linku} other {# znajomego z kontem z twojego linku}}",
+            "emptyTitle": "Twoi znajomi",
+            "empty": "Jeszcze nikogo. Tu pojawią się znajomi, którzy założą konto z twojego linku.",
+            "more": "+{count} więcej",
+            "line": {
+                "subscribed": "Subskrypcja od {date} · darmowy miesiąc dla każdego z was",
+                "trial": "Okres próbny do {date} · po wykupieniu subskrypcji oboje dostaniecie miesiąc",
+                "signed_up": "Konto od {date} · jeszcze bez okresu próbnego",
+                "canceled": "Rezygnacja {date} · bez subskrypcji"
+            },
+            "badge": {
+                "subscribed": "+1 miesiąc",
+                "trial": "Okres próbny",
+                "signed_up": "Konto założone",
+                "canceled": "Rezygnacja"
+            }
+        }
+    }
+}

@@ -1,0 +1,157 @@
+{
+    "agentPicker": {
+        "open": "{tab, select, chat {Czat: {name}} actions {Do załatwienia: {name}} services {Aplikacje: {name}} mcp {MCP: {name}} skills {Umiejętności: {name}} data {Baza danych: {name}} memories {Wiedza: {name}} files {Pliki: {name}} scheduled {Rutyny: {name}} triggers {Wyzwalacze: {name}} other {{name}}}"
+    },
+    "meeting": {
+        "event": {
+            "joined": "Dołączono",
+            "waiting": "Czeka na wpuszczenie",
+            "admitted": "Wpuszczono",
+            "posted": "Napisano na czacie rozmowy",
+            "left": "Rozłączono",
+            "recapSent": "Wysłano podsumowanie",
+            "failed": "Nie udało się dołączyć"
+        },
+        "failure": {
+            "invalidLink": "Ten link nie otwiera rozmowy",
+            "denied": "Gospodarz nie wpuścił",
+            "removed": "Usunięto z rozmowy",
+            "unavailable": "Brak połączenia z rozmową",
+            "cancelled": "Rozmowy wymagają większej maszyny",
+            "busy": "Trwa już inna rozmowa"
+        },
+        "open": "Otwórz rozmowę",
+        "leave": "Wyjdź",
+        "retry": "Spróbuj ponownie",
+        "actions": "{count, plural, =0 {Brak działań} one {# działanie} few {# działania} many {# działań} other {# działania}}",
+        "actionFailed": "Brak połączenia z rozmową",
+        "needsMachine": {
+            "title": "Dostępne od rozmiaru {size}",
+            "description": "Rozmowy wymagają większej maszyny"
+        },
+        "sizes": {
+            "small": "Mała",
+            "medium": "Średnia",
+            "large": "Duża"
+        }
+    },
+    "connect": {
+        "added": "Dodano: {name}",
+        "connectedNote": "Połączono, coworker może z tego korzystać",
+        "signInNote": "Zaloguj się raz, aby coworker mógł z tego korzystać",
+        "connected": "Połączono",
+        "signingIn": "Logowanie…",
+        "signIn": "Zaloguj się",
+        "connectNew": "Nowe konto",
+        "signInNeeded": "Wymagane logowanie",
+        "unreachable": "Niedostępne",
+        "couldNotConnect": "Nie udało się połączyć: {name}",
+        "notAdded": "Nie dodano",
+        "customServer": "Własny serwer MCP",
+        "customServerAt": "Własny serwer MCP · {host}",
+        "connecting": "Łączenie…",
+        "connect": "Połącz",
+        "installed": "Zainstalowano: {name}",
+        "availableNextTurn": "Dostępne od następnej tury: {tools}"
+    },
+    "event": {
+        "notification": "Masz powiadomienie",
+        "setUp": "{name}: konfiguracja gotowa",
+        "setupComplete": "Konfiguracja zakończona",
+        "schedules": "{count, plural, one {# włączony harmonogram} few {# włączone harmonogramy} many {# włączonych harmonogramów} other {# włączonego harmonogramu}}",
+        "triggers": "{count, plural, one {# włączony wyzwalacz} few {# włączone wyzwalacze} many {# włączonych wyzwalaczy} other {# włączonego wyzwalacza}}",
+        "newBrainPage": "Nowa strona w Brain: {title}",
+        "brainChange": "Zmiana w Brain: {title}",
+        "proposedNote": "Propozycja do przejrzenia. Nic się nie zmieni, dopóki ktoś jej nie zatwierdzi.",
+        "undone": "Cofnięto: {title}",
+        "undoneNote": "Wróciła poprzednia wersja.",
+        "undo": "Cofnij",
+        "undoFailed": "Nie udało się cofnąć zmiany",
+        "tryAgainShortly": "Spróbuj ponownie za chwilę."
+    },
+    "brain": {
+        "saved": "Zaktualizowano Brain: {title}",
+        "created": "Nowa strona w Brain: {title}",
+        "deleted": "Usunięto z Brain: {title}",
+        "accepted": "Zatwierdzono zmianę: {title}",
+        "acceptedBy": "Zatwierdzono zmianę (autor: {name}): {title}",
+        "dismissed": "Odrzucono zmianę: {title}",
+        "dismissedBy": "Odrzucono zmianę (autor: {name}): {title}",
+        "notes": {
+            "saved": "Zapisano. Każdy coworker przeczyta to od następnego uruchomienia.",
+            "deleted": "Usunięto na zawsze wraz z historią wersji.",
+            "accepted": "Zapisano. Każdy coworker przeczyta to od następnego uruchomienia.",
+            "dismissed": "Strona bez zmian."
+        }
+    },
+    "file": {
+        "open": "Otwórz: {name}",
+        "play": "Odtwórz: {name}",
+        "pause": "Wstrzymaj: {name}",
+        "seek": "Przewiń: {name}",
+        "title": "{count, plural, =0 {Plik} one {Plik} few {# pliki} many {# plików} other {# pliku}}",
+        "size": {
+            "b": "{value} B",
+            "kb": "{value} KB",
+            "mb": "{value} MB"
+        }
+    },
+    "skill": {
+        "remembering": "Zapamiętywanie",
+        "remembered": "Zapamiętano",
+        "failed": "Nie udało się zapamiętać",
+        "retry": "Spróbuj ponownie",
+        "dismiss": "Zamknij",
+        "notRemembered": "Nie zapamiętano",
+        "remember": "Zapamiętaj",
+        "no": "Nie",
+        "hideDetails": "Ukryj szczegóły",
+        "showDetails": "Pokaż szczegóły"
+    },
+    "sources": {
+        "count": "{count, plural, one {# źródło} few {# źródła} many {# źródeł} other {# źródła}}"
+    },
+    "table": {
+        "partial": "{shown} z {total}",
+        "open": "Otwórz tabelę",
+        "openTable": "Otwórz tabelę {table}",
+        "rowsAndColumns": "{rows, plural, one {# wiersz} few {# wiersze} many {# wierszy} other {# wiersza}} · {columns, plural, one {# kolumna} few {# kolumny} many {# kolumn} other {# kolumny}}",
+        "boxDatabase": "Baza danych Box",
+        "empty": "Ta tabela nie ma jeszcze wierszy."
+    },
+    "conversationLink": {
+        "open": "Otwórz",
+        "archived": "W archiwum",
+        "withCoworker": "Z coworkerem {name} · {when}"
+    },
+    "published": {
+        "asksPublic": "{coworker} chce, by otworzyć to mógł każdy z linkiem",
+        "keepPrivate": "Zostaw prywatne",
+        "makePublic": "Upublicznij",
+        "madePublicByYou": "Upubliczniono przez ciebie",
+        "madePublic": "Upubliczniono",
+        "keptFor": "Tylko dla członków {workspace}",
+        "unpublished": "Cofnięto publikację",
+        "copy": "Kopiuj link",
+        "copied": "Skopiowano",
+        "open": "Otwórz",
+        "reload": "Odśwież",
+        "updateFailed": "Nie udało się zmienić linku",
+        "fallbackCoworker": "Twój coworker",
+        "fallbackWorkspace": "Workspace",
+        "access": {
+            "public": "Każdy z linkiem",
+            "workspace": "Członkowie {workspace}",
+            "password": "Każdy z hasłem",
+            "invited": "Tylko zaproszone osoby"
+        }
+    },
+    "routineOffer": {
+        "title": "{name}: pierwsze zadanie gotowe",
+        "text": "Ma się to robić co rano, bez proszenia? Zmień to w rutynę jednym kliknięciem.",
+        "accept": "Tak, co rano",
+        "notNow": "Nie teraz",
+        "created": "Utworzono rutynę: co rano o 8",
+        "failed": "Nie udało się utworzyć rutyny. Spróbuj ponownie za chwilę."
+    }
+}

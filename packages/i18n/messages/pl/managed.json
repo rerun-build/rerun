@@ -1,0 +1,50 @@
+{
+    "contact": "Skontaktuj się z {manager}",
+    "contactShort": "Kontakt",
+    "pay": "Zapłać",
+    "removeAsk": "O usunięcie poproś: {manager}",
+    "paused": {
+        "title": "Ten workspace jest wstrzymany.",
+        "body": "Skontaktuj się z {manager}, aby go przywrócić.",
+        "reason": "Ten workspace jest wstrzymany. Skontaktuj się z {manager}.",
+        "coworker": "Skontaktuj się z {manager}, a {name} wróci dokładnie tam, gdzie przerwano."
+    },
+    "restoring": {
+        "waiting": "Ten workspace jest na początku kolejki.",
+        "failed": "Dostaliśmy alert i przywracamy go ręcznie."
+    },
+    "credit": {
+        "title": "Kredyty",
+        "providedBy": "Zapewnia {manager}",
+        "outTitle": "Brak kredytów",
+        "out": "Po więcej: {manager}.",
+        "outOwnPlan": "Po więcej: {manager}, albo korzystaj ze swojego planu {plan}, już połączonego.",
+        "outOwnAi": "Skontaktuj się z {manager}, aby dostać więcej, lub uruchamiaj coworkerów na własnym AI.",
+        "usedUp": "Kredyty wykorzystane. Skontaktuj się z {manager}.",
+        "usage": "Wykorzystano {percent}% kredytów",
+        "detailUsedUp": "Coworkerzy korzystający z tych kredytów są wstrzymani. Skontaktuj się z {manager}, aby dostać więcej, lub wybierz inny model domyślny, by działali dalej.",
+        "detailIncluded": "Zapewnia {manager}. Bez klucza i konfiguracji.",
+        "defaultPick": "Kredyty się skończyły, więc coworkerzy bez własnego modelu są wstrzymani. Skontaktuj się z {manager} lub wybierz inny model, by działali dalej.",
+        "defaultAdd": "Kredyty się skończyły, więc coworkerzy bez własnego modelu są wstrzymani. Skontaktuj się z {manager} lub dodaj plan albo klucz API, by działali dalej.",
+        "noneTitle": "Brak kredytów w pakiecie",
+        "noneBody": "Coworkerzy działają na połączonym przez ciebie AI. Jeśli chcesz kredyty, zapytaj organizację {manager}.",
+        "notGiven": "{manager} nie przyznaje temu workspace kredytów. Uruchamiaj coworkerów na własnym AI."
+    },
+    "host": {
+        "noAccess": {
+            "title": "Brak dostępu",
+            "body": "{email} nie ma tu workspace. Poproś {brand} o zaproszenie.",
+            "bodyUnnamed": "To konto nie ma tu workspace. Poproś {brand} o zaproszenie."
+        },
+        "unavailable": {
+            "title": "{brand}: usługa niedostępna",
+            "body": "Wróć później."
+        }
+    },
+    "noAi": {
+        "title": "Brak AI do działania",
+        "contact": "Skontaktuj się z {manager}, aby coworkerzy znów ruszyli.",
+        "ownPlan": "Korzystaj z planu {plan}, już połączonego, lub napisz: {manager}.",
+        "ownAi": "Uruchamiaj coworkerów na własnym AI lub skontaktuj się z {manager}."
+    }
+}

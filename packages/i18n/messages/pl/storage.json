@@ -1,0 +1,108 @@
+{
+    "title": "Pamięć dyskowa",
+    "description": "Co zajmuje dysk maszyny",
+    "disk": {
+        "title": "Dysk maszyny",
+        "hint": "Wszystko, co przechowują twoi coworkerzy: pliki, bazy danych, pamięć."
+    },
+    "headline": {
+        "label": "Zajęte miejsce",
+        "of": "z {total}",
+        "free": "Wolne: {free}",
+        "measured": "zmierzono {ago}",
+        "addStorage": "Dodaj miejsce"
+    },
+    "kinds": {
+        "coworker": "Coworkerzy",
+        "shared": "Pliki udostępnione",
+        "brain": "Brain",
+        "uploads": "Przesłane na czacie",
+        "caches": "Pamięć podręczna",
+        "logs": "Logi",
+        "system": "System"
+    },
+    "hints": {
+        "coworker": "Ich pliki, bazy danych, pamięć i umiejętności",
+        "shared": "Wspólny folder i baza danych",
+        "brain": "Strony firmowe i wspólne umiejętności",
+        "uploads": "Pliki wysłane na czatach",
+        "caches": "Pobrane instalatory, ściągane ponownie w razie potrzeby",
+        "logs": "To, co zapisały silnik i polecenia",
+        "system": "Silnik i system operacyjny"
+    },
+    "parts": {
+        "files": "Pliki",
+        "database": "Baza danych",
+        "memory": "Pamięć",
+        "skills": "Umiejętności",
+        "browser": "Przeglądarka"
+    },
+    "coworkerCount": "{count, plural, one {# coworker} few {# coworkerzy} many {# coworkerów} other {# coworkera}}",
+    "grew": "{size} w tym tygodniu",
+    "systemLocked": "Potrzebne do działania maszyny",
+    "empty": "Nie ma tu nic dużego",
+    "actions": {
+        "delete": "Usuń",
+        "clear": "Wyczyść"
+    },
+    "confirm": {
+        "deleteTitle": "Usunąć {name}?",
+        "deleteBody": "Zwolni się {size}. Tego nie można cofnąć.",
+        "deleteFolderBody": "Folder i cała jego zawartość znikną, a zwolni się {size}. Tego nie można cofnąć.",
+        "deleteManyTitle": "Usunąć {count, plural, one {# plik} few {# pliki} many {# plików} other {# pliku}}?",
+        "deleteManyBody": "Zwolni się {size}. Tego nie można cofnąć.",
+        "deleteCta": "Usuń",
+        "clearTitle": "Wyczyścić: {name}?",
+        "clearBody": "Zwolni się {size}. Coworkerzy pobiorą potrzebne rzeczy ponownie przy następnej instalacji.",
+        "clearCta": "Wyczyść",
+        "clearLogsBody": "Zwolni się {size}."
+    },
+    "overview": {
+        "title": "Co zajmuje dysk"
+    },
+    "cleanup": {
+        "freeLossless": "Zwolnij {size} bez utraty danych",
+        "freeLosslessHint": "Pliki, które maszyna w razie potrzeby tworzy sama od nowa.",
+        "why": {
+            "caches": "Pobrane pakiety pip, npm i modele, ściągane ponownie w razie potrzeby",
+            "logs": "Stare logi silnika i poleceń"
+        },
+        "largest": "Największe pliki",
+        "filters": {
+            "all": "Wszystkie",
+            "coworker": "Coworkerzy",
+            "shared": "Udostępnione",
+            "uploads": "Przesłane",
+            "caches": "Pamięć podręczna"
+        },
+        "picked": "{count, plural, one {# plik} few {# pliki} many {# plików} other {# pliku}} · {size}",
+        "unpick": "Odznacz",
+        "deletePicked": "Usuń"
+    },
+    "makeRoom": {
+        "title": "Zrób miejsce",
+        "hint": "Pliki do przejrzenia, od największych: zachowaj lub usuń, po jednym.",
+        "grew": "Przybyło {size} w tym tygodniu: {count, plural, one {jeden, największy plik do przejrzenia} few {# największe pliki do przejrzenia} many {# największych plików do przejrzenia} other {# największego pliku do przejrzenia}}.",
+        "forgotten": "Zapomniane pliki",
+        "forgottenHint": "{count, plural, one {# duży plik} few {# duże pliki} many {# dużych plików} other {# dużego pliku}} bez zmian od ponad miesiąca.",
+        "see": "Zobacz"
+    },
+    "otherCoworkers": "Inni coworkerzy",
+    "freeAdminOnly": "Tylko administrator workspace może zwalniać miejsce.",
+    "addStorageAdminOnly": "Tylko administrator workspace może dodać miejsce.",
+    "freeFailed": "Nie udało się zwolnić miejsca. Spróbuj ponownie za chwilę.",
+    "error": {
+        "noEngine": {
+            "title": "Nie ma jeszcze maszyny",
+            "description": "Dane o dysku pojawią się, gdy maszyna workspace uruchomi pierwszego coworkera."
+        },
+        "unreachable": {
+            "title": "Dane o dysku są teraz niedostępne",
+            "description": "Maszyna workspace nie odpowiada. Widok odświeży się sam, gdy wróci."
+        },
+        "outdated": {
+            "title": "Dane o dysku wymagają nowszej maszyny",
+            "description": "Maszyna workspace ma starszą wersję. Dane o dysku pojawią się po aktualizacji."
+        }
+    }
+}

@@ -1,0 +1,147 @@
+{
+    "menu": {
+        "app": {
+            "about": "{name}: informacje",
+            "hide": "Ukryj {name}",
+            "hideOthers": "Ukryj pozostałe",
+            "showAll": "Pokaż wszystko",
+            "quit": "Zakończ {name}",
+            "checkForUpdates": "Sprawdź aktualizacje…",
+            "settings": "Ustawienia…",
+            "changeServer": "Zmień serwer…"
+        },
+        "file": {
+            "title": "Plik",
+            "closeWindow": "Zamknij okno",
+            "newWindow": "Nowe okno"
+        },
+        "edit": {
+            "title": "Edycja",
+            "undo": "Cofnij",
+            "redo": "Ponów",
+            "cut": "Wytnij",
+            "copy": "Kopiuj",
+            "paste": "Wklej",
+            "pasteAndMatchStyle": "Wklej i dopasuj styl",
+            "delete": "Usuń",
+            "selectAll": "Zaznacz wszystko",
+            "find": "Znajdź…"
+        },
+        "view": {
+            "title": "Widok",
+            "reload": "Odśwież",
+            "forceReload": "Wymuś odświeżenie",
+            "toggleDevTools": "Narzędzia deweloperskie",
+            "actualSize": "Rozmiar rzeczywisty",
+            "zoomIn": "Powiększ",
+            "zoomOut": "Pomniejsz",
+            "toggleFullScreen": "Pełny ekran"
+        },
+        "window": {
+            "title": "Okno",
+            "minimize": "Minimalizuj",
+            "zoom": "Powiększenie",
+            "front": "Wszystkie na wierzch"
+        },
+        "help": {
+            "title": "Pomoc",
+            "docs": "Dokumentacja"
+        }
+    },
+    "offline": {
+        "title": "Brak połączenia z {brand}",
+        "body": "Sprawdź połączenie. Aplikacja sama połączy się ponownie z {host}.",
+        "unavailable": "{host} teraz nie odpowiada. Aplikacja sama spróbuje ponownie.",
+        "retry": "Spróbuj ponownie"
+    },
+    "incompatible": {
+        "title": "Zaktualizuj {brand}, aby kontynuować",
+        "body": "Ta wersja aplikacji jest za stara dla {host}.",
+        "download": "Pobierz najnowszą wersję",
+        "downloading": "Pobieranie aktualizacji… {percent}%",
+        "restart": "Zrestartuj"
+    },
+    "unload": {
+        "message": "Opuścić tę stronę?",
+        "detail": "Coworker nadal pracuje lub plik ma niezapisane zmiany.",
+        "leave": "Opuść",
+        "stay": "Zostań"
+    },
+    "find": {
+        "placeholder": "Znajdź na stronie",
+        "matches": "{active} z {total}",
+        "noMatches": "Brak wyników",
+        "previous": "Poprzednie dopasowanie",
+        "next": "Następne dopasowanie",
+        "close": "Zamknij"
+    },
+    "server": {
+        "title": "Połącz z własnym serwerem",
+        "description": "Wpisz adres serwera Rerun, którego używasz.",
+        "label": "Adres serwera",
+        "connect": "Połącz",
+        "invalid": "Wpisz adres, np. rerun.example.com.",
+        "unreachable": "Ten adres nie odpowiada.",
+        "notRerun": "Pod tym adresem nie ma serwera Rerun.",
+        "tooOld": "Ten serwer wymaga aplikacji w wersji {version} lub nowszej.",
+        "insecure": "Ten adres nie jest szyfrowany. Użyj https://, chyba że serwer działa na tym komputerze.",
+        "useRerunCloud": "Użyj Rerun Cloud",
+        "cancel": "Anuluj"
+    },
+    "updates": {
+        "upToDate": "Masz aktualną wersję",
+        "upToDateDetail": "{brand} {version} to najnowsza wersja.",
+        "failed": "Nie udało się sprawdzić aktualizacji",
+        "readyToInstall": "{brand} {version}: gotowe do instalacji",
+        "readyDetail": "Restart aplikacji dokończy aktualizację.",
+        "restartNow": "Uruchom ponownie",
+        "later": "Później"
+    },
+    "tray": {
+        "open": "Otwórz {name}",
+        "waiting": "{count, plural, one {# czeka na ciebie} few {# czekają na ciebie} many {# czeka na ciebie} other {# czeka na ciebie}}",
+        "openAtLogin": "Otwieraj po zalogowaniu",
+        "stillRunning": "{name} nadal działa tutaj. Zakończ z tej ikony.",
+        "quickAsk": "Szybkie pytanie",
+        "quickAskVoice": "Szybkie pytanie głosowe",
+        "notchIsland": "Wyspa w notchu"
+    },
+    "context": {
+        "addToDictionary": "Dodaj do słownika",
+        "openLink": "Otwórz link w przeglądarce",
+        "copyLink": "Kopiuj link",
+        "copyImage": "Kopiuj obraz",
+        "saveImage": "Zapisz obraz"
+    },
+    "computer": {
+        "defaultName": "Mój komputer",
+        "chooseFolder": "Wybierz folder, w którym pracują coworkerzy",
+        "trayOnline": "Ten komputer: online",
+        "trayOffline": "Ten komputer: offline",
+        "trayPaused": "Ten komputer: wstrzymano",
+        "trayJobs": "{count, plural, one {Ten komputer: # zadanie w toku} few {Ten komputer: # zadania w toku} many {Ten komputer: # zadań w toku} other {Ten komputer: # zadania w toku}}",
+        "stopScreen": "Zatrzymaj sterowanie ekranem",
+        "pause": "Wstrzymaj coworkerów na tym komputerze",
+        "resume": "Wznów coworkerów na tym komputerze",
+        "quitWithJobs": "{count, plural, one {Na tym komputerze działa zadanie coworkera} few {Na tym komputerze działają # zadania coworkerów} many {Na tym komputerze działa # zadań coworkerów} other {Na tym komputerze działa # zadania coworkerów}}",
+        "quitWithJobsDetail": "Zakończenie {brand} je zatrzyma. Aby działało dalej, zamknij tylko okno.",
+        "quitAnyway": "Zakończ mimo to",
+        "keepRunning": "Nie kończ"
+    },
+    "screen": {
+        "using": "<name>{coworker}</name> używa {app}",
+        "stop": "Zatrzymaj",
+        "takenBack": "Ekran znów jest twój · {coworker}: zatrzymano",
+        "done": "{coworker}: gotowe · ekran jest twój",
+        "hint": "Porusz myszą lub naciśnij <keys></keys>, aby go odzyskać"
+    },
+    "dock": {
+        "collapse": "Zwiń",
+        "expand": "Rozwiń",
+        "moveLeft": "Przenieś do lewej krawędzi",
+        "moveRight": "Przenieś do prawej krawędzi",
+        "hide": "Ukryj dok",
+        "hideCoworker": "Ukryj w doku: {name}",
+        "showInDock": "Pokaż w doku"
+    }
+}

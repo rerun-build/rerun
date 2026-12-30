@@ -1,0 +1,254 @@
+{
+    "badge": {
+        "creditsUsedUp": "Brak kredytów",
+        "signInAgain": "Zaloguj ponownie",
+        "keyRejected": "Klucz odrzucony",
+        "keyMissing": "Brak klucza",
+        "ready": "Gotowe"
+    },
+    "usage": {
+        "agentsFallBack": "{agents} przejdą na domyślny model workspace.",
+        "automationsFallBack": "{count, plural, one {1 automatyzacja przejdzie} few {# automatyzacje przejdą} many {# automatyzacji przejdzie} other {# automatyzacji przejdzie}} na domyślny model workspace.",
+        "agentsAndAutomationsFallBack": "{agents} oraz {count, plural, one {1 automatyzacja} few {# automatyzacje} many {# automatyzacji} other {# automatyzacji}} przejdą na domyślny model workspace.",
+        "holdsDefault": "Ma domyślny model workspace, który zostanie wyczyszczony: coworkerzy bez własnego modelu przejdą na {brand}.",
+        "nothingRuns": "Dane dostępowe zostaną usunięte. Nic z nich nie korzysta."
+    },
+    "list": {
+        "title": "Dostawcy AI",
+        "notAnswering": "Maszyna tego workspace nie odpowiada. Spróbuj ponownie za chwilę.",
+        "defaultModel": "Domyślny model",
+        "included": "W cenie",
+        "subscriptions": "Twoje subskrypcje",
+        "subscriptionsPitch": "Masz Claude Code lub Codex? Coworkerzy mogą działać na twoim planie.",
+        "addSubscription": "Dodaj subskrypcję",
+        "apiKeys": "Twoje klucze API",
+        "apiKeysPitch": "Płacisz dostawcy bezpośrednio, za tokeny.",
+        "addApiKey": "Dodaj klucz API",
+        "via": "Przez {name}",
+        "creditsUsedUpPickModel": "Kredyty {brand} są wyczerpane i wrócą {backOn}, więc coworkerzy bez własnego modelu są wstrzymani. Wybierz inny model, aby działali dalej.",
+        "creditsUsedUpAddSource": "Kredyty {brand} są wyczerpane i wrócą {backOn}, więc coworkerzy bez własnego modelu są wstrzymani. Dodaj plan lub klucz API, aby działali dalej.",
+        "defaultBroken": "Coworkerzy bez własnego modelu nie działają. Napraw {name} lub wybierz inny model.",
+        "noAiPick": "Coworkerzy bez własnego modelu nie mogą działać. Wybierz inny model, aby działali dalej.",
+        "noAiAdd": "Coworkerzy bez własnego modelu nie mogą działać. Dodaj plan lub klucz API, aby działali dalej.",
+        "signInAgain": "Zaloguj ponownie",
+        "addKey": "Dodaj klucz"
+    },
+    "add": {
+        "addSubscription": "Dodaj subskrypcję",
+        "addApiKey": "Dodaj klucz API",
+        "addProvider": "Dodaj dostawcę",
+        "subscriptions": "Subskrypcje",
+        "apiKeys": "Klucze API"
+    },
+    "defaultModel": {
+        "title": "Domyślny model",
+        "changeFailed": "Nie udało się zmienić domyślnego modelu"
+    },
+    "detail": {
+        "name": "Nazwa",
+        "removeButton": "Usuń: {name}",
+        "saveFailed": "Nie zapisano",
+        "renameTitle": "Zmień nazwę",
+        "renameMessage": "Widoczna w wyborze modelu każdego coworkera.",
+        "keySaveFailed": "Nie udało się zapisać danych dostępowych",
+        "removeTitle": "Usunąć: {name}?",
+        "removeConfirm": "Usuń",
+        "deleteFailed": "Nie udało się usunąć połączenia"
+    },
+    "credit": {
+        "title": "Kredyty w tym miesiącu",
+        "percent": "{percent}%",
+        "usedUp": "Coworkerzy na {brand} są wstrzymani, dopóki kredyty nie wrócą {backOn}. Wybierz inny domyślny model, aby działali dalej.",
+        "included": "W cenie planu {brand}. Bez klucza i konfiguracji."
+    },
+    "reconnect": {
+        "signInRejected": "To logowanie odrzucono. Coworkerzy, którzy z niego korzystają, stoją, dopóki nie zalogujesz się ponownie.",
+        "signInExpired": "To logowanie wygasło. Coworkerzy, którzy z niego korzystają, stoją, dopóki nie zalogujesz się ponownie.",
+        "signInAgain": "Zaloguj ponownie",
+        "keyRejected": "Ten klucz odrzucono. Coworkerzy, którzy z niego korzystają, stoją, dopóki nie wkleisz nowego.",
+        "keyMissing": "Brak klucza. Coworkerzy, którzy z niego korzystają, stoją, dopóki go nie wkleisz.",
+        "keyLabel": "Klucz API",
+        "keyPlaceholder": "Wklej klucz",
+        "save": "Zapisz"
+    },
+    "planUsage": {
+        "title": "Zużycie planu",
+        "empty": "Zużycie pojawi się tu po następnym uruchomieniu na tym planie.",
+        "percent": "{percent}%"
+    },
+    "models": {
+        "title": "Coworkerzy mogą używać",
+        "enabledCount": "{enabled} z {total}",
+        "lockDefault": "Domyślny model",
+        "lockCustom": "Własny model. Usuń go poniżej.",
+        "lockLast": "Coworkerzy potrzebują co najmniej jednego modelu z tego źródła."
+    },
+    "baseUrl": {
+        "label": "Własny bazowy URL",
+        "help": "Wysyłaj zapytania do własnego routera zgodnego z OpenRouter",
+        "customLabel": "Bazowy URL",
+        "customHelp": "Adres twojego serwera zgodnego z OpenAI",
+        "save": "Zapisz"
+    },
+    "customModels": {
+        "title": "Własne modele",
+        "remove": "Usuń",
+        "addLabel": "Dodaj model",
+        "addHelp": "Dowolne ID modelu OpenRouter, np. x-ai/grok-4.",
+        "addHelpCustom": "Dowolne ID modelu z twojego serwera, np. llama3.3:70b.",
+        "add": "Dodaj"
+    },
+    "retry": {
+        "title": "Gdy serwer zawodzi",
+        "attempts": "Próby",
+        "attemptsHelp": "Od {min} do {max}",
+        "delay": "Pierwsza przerwa w sekundach",
+        "delayHelp": "Od {min} do {max}, za każdym razem x2",
+        "save": "Zapisz",
+        "later": "Ponawiaj rutyny później",
+        "laterHelp": "Co {minutes} min przez {hours, plural, one {godzinę} few {# godziny} many {# godzin} other {# godziny}}"
+    },
+    "apiKey": {
+        "name": "Nazwa",
+        "keyLabel": "Klucz API",
+        "keyOptional": "Klucz API (opcjonalnie)",
+        "modelLabel": "ID modelu",
+        "keyPlaceholder": "Wklej klucz",
+        "connect": "Połącz",
+        "azureEndpoint": "Endpoint",
+        "azureDeployments": "Wdrożenia"
+    },
+    "modelSheet": {
+        "title": "Wybierz model",
+        "notAnswering": "Maszyna tego workspace nie odpowiada. Spróbuj ponownie za chwilę.",
+        "workspaceDefault": "Domyślny workspace",
+        "smartRouting": "Inteligentny wybór modelu",
+        "smartRoutingLead": "Kieruje każdy czat do właściwego modelu",
+        "smartRoutingFallback": "W razie braku: {model} na {connection}",
+        "smartRoutingFallbackModel": "W razie braku: {model}",
+        "smartRoutingNoRoute": "Najpierw dodaj trasę w Dostawcach AI w sieci",
+        "addProvider": "Dodaj dostawcę",
+        "reasoning": "Rozumowanie",
+        "pinned": "Przypięte",
+        "pinToTop": "Przypnij na górze",
+        "unpin": "Odepnij",
+        "rowMenu": "Opcje: {model}",
+        "effortDefault": "Domyślne",
+        "effortLow": "Niskie",
+        "effortMedium": "Średnie",
+        "effortHigh": "Wysokie",
+        "effortXhigh": "Bardzo wysokie",
+        "effortMax": "Max",
+        "effortUltra": "Ultra",
+        "withEffort": "{description} · {effort}"
+    },
+    "ending": {
+        "coworkersStart": "Coworkerzy znów działają",
+        "nameIt": "Nazwij",
+        "connectionName": "Nazwa połączenia",
+        "nameHelp": "Widoczna w wyborze modelu każdego coworkera.",
+        "saving": "Zapisywanie…",
+        "done": "Gotowe"
+    },
+    "claude": {
+        "claudeTokenIsApiKey": "To klucz API Anthropic. Dodaj go jako połączenie Anthropic (API).",
+        "claudeTokenIsCode": "To kod z Claude. Najpierw kliknij Get token, potem wklej kod tutaj.",
+        "approve": "Zatwierdź {brand} w Claude",
+        "open": "Otwórz Claude",
+        "openAgain": "Otwórz Claude ponownie",
+        "pasteStep": "Wklej kod",
+        "codeLabel": "Kod z Claude",
+        "checking": "Sprawdzanie kodu…",
+        "paste": "Wklej",
+        "connect": "Połącz"
+    },
+    "chatgpt": {
+        "allowStep": "Zezwól w ChatGPT na logowanie kodem",
+        "openSettings": "Otwórz ustawienia ChatGPT",
+        "alreadyOn": "Już włączone",
+        "adminSwitches": "Twój administrator ChatGPT włącza to dla całego workspace.",
+        "onPlusOrPro": "Mam Plus lub Pro",
+        "onBusiness": "Masz ChatGPT Business lub Enterprise?",
+        "enterStep": "Wpisz kod w OpenAI",
+        "copied": "Skopiowano",
+        "copyAdminMessage": "Kopiuj wiadomość dla admina",
+        "adminMessage": "Cześć! Czy możesz włączyć „Device code authorization for Codex” w ustawieniach naszego workspace ChatGPT? Potrzebuję tego, żeby połączyć mój plan ChatGPT z {brand}.",
+        "copyCode": "Kopiuj kod",
+        "openOpenAI": "Otwórz OpenAI",
+        "enterHint": "Wpisz go na stronie OpenAI i zatwierdź. Ten ekran sam to wykryje.",
+        "gettingCode": "Pobieranie kodu…",
+        "getNewCode": "Pobierz nowy kod",
+        "getCode": "Pobierz kod",
+        "stuck": {
+            "expiredAdmin": "Kod wygasł. Pewnie administrator nie zezwolił jeszcze na logowanie kodem.",
+            "errorAdmin": "Błąd na stronie OpenAI? Pewnie administrator nie zezwolił jeszcze na logowanie kodem.",
+            "expiredSetting": "Kod wygasł. Logowanie kodem jest chyba nadal wyłączone: włącz je w <link>Settings → Security</link> i pobierz nowy kod.",
+            "errorSetting": "Błąd na stronie OpenAI? Logowanie kodem jest chyba nadal wyłączone: włącz je w <link>Settings → Security</link> i wpisz kod ponownie."
+        }
+    },
+    "connect": {
+        "renameFailed": "Nie udało się zmienić nazwy połączenia",
+        "startFailed": "Nie udało się rozpocząć połączenia",
+        "notSignedIn": "Nie zalogowano",
+        "createFailed": "Nie udało się utworzyć połączenia"
+    },
+    "oauth": {
+        "unfinished": "Logowanie się nie dokończyło. Spróbuj ponownie.",
+        "authorizationFailed": "Autoryzacja nieudana",
+        "startFailed": "Nie udało się rozpocząć logowania"
+    },
+    "grok": {
+        "codeStep": "Pobierz kod od xAI",
+        "approveStep": "Zatwierdź go w xAI",
+        "getCode": "Pobierz kod",
+        "gettingCode": "Pobieranie kodu…",
+        "getNewCode": "Pobierz nowy kod",
+        "copyCode": "Kopiuj kod",
+        "openXai": "Otwórz xAI",
+        "enterHint": "Wklej kod na stronie xAI i zatwierdź. Ten ekran sam to wykryje.",
+        "plans": "Działa z planem Grok z Grok Build, np. SuperGrok.",
+        "expired": "Ten kod wygasł. Pobierz nowy."
+    },
+    "kimi": {
+        "codeStep": "Pobierz kod od Kimi",
+        "approveStep": "Zatwierdź go w Kimi",
+        "getCode": "Pobierz kod",
+        "gettingCode": "Pobieranie kodu…",
+        "getNewCode": "Pobierz nowy kod",
+        "copyCode": "Kopiuj kod",
+        "openKimi": "Otwórz Kimi",
+        "enterHint": "Wklej kod na stronie Kimi i zatwierdź. Ten ekran sam to wykryje.",
+        "plans": "Działa z planem Kimi z Kimi Code, np. Plus.",
+        "expired": "Ten kod wygasł. Pobierz nowy."
+    },
+    "nudge": {
+        "heading": "Daj coworkerom swoje AI",
+        "description": "Połącz plan AI, za który już płacisz: coworkerzy dostaną mocniejsze modele i przestaną zużywać twoje kredyty {brand}.",
+        "descriptionNoCredits": "Połącz plan AI, za który już płacisz: coworkerzy dostaną mocniejsze modele.",
+        "apiKey": "Użyj klucza API",
+        "later": "Później"
+    },
+    "antigravity": {
+        "signInStep": "Zaloguj się do Google",
+        "open": "Zaloguj się przez Google",
+        "openAgain": "Otwórz Google ponownie",
+        "newLink": "Pobierz nowy link",
+        "pasteStep": "Wklej kod",
+        "codeLabel": "Kod z Google",
+        "checking": "Sprawdzanie kodu…",
+        "paste": "Wklej",
+        "connect": "Połącz"
+    },
+    "microsoft": {
+        "codeStep": "Pobierz kod od Microsoft",
+        "approveStep": "Zatwierdź go w Microsoft",
+        "getCode": "Pobierz kod",
+        "gettingCode": "Pobieranie kodu…",
+        "getNewCode": "Pobierz nowy kod",
+        "copyCode": "Kopiuj kod",
+        "openMicrosoft": "Otwórz Microsoft",
+        "enterHint": "Wklej kod na stronie Microsoft i zaloguj się kontem służbowym. Ten ekran sam to wykryje.",
+        "plans": "Działa z płatną licencją Microsoft 365 Copilot.",
+        "expired": "Ten kod wygasł. Pobierz nowy."
+    }
+}

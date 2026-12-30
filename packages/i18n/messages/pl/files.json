@@ -1,0 +1,98 @@
+{
+    "detail": {
+        "readOnly": "Ten plik jest tylko do odczytu",
+        "stillLoading": "Plik jeszcze się wczytuje",
+        "previousFile": "Poprzedni plik",
+        "nextFile": "Następny plik",
+        "editNotText": "Edytować można tu tylko pliki tekstowe.",
+        "editTruncated": "Plik przekracza {limit} znaków i nie można go tu edytować. Pobierz go albo poproś coworkera o edycję.",
+        "editBinary": "Ten plik nie jest tekstowy, więc edycja tutaj by go uszkodziła."
+    },
+    "actions": {
+        "truncated": "Skrócono",
+        "edit": "Edytuj",
+        "download": "Pobierz",
+        "deleteFile": "Usuń plik"
+    },
+    "delete": {
+        "title": "Usunąć {name}?",
+        "file": "Plik zostanie usunięty z Box. Nie można tego cofnąć.",
+        "folder": "Folder i cała jego zawartość zostaną usunięte z Box. Nie można tego cofnąć."
+    },
+    "editor": {
+        "unsaved": "Niezapisane",
+        "cancel": "Anuluj",
+        "noChanges": "Brak zmian do zapisania",
+        "save": "Zapisz zmiany",
+        "conflictTitle": "{name}: zmiana w Box",
+        "conflictDescription": "Ktoś lub coworker zapisał ten plik po jego otwarciu. Zapis teraz zastąpi tamtą wersję twoją.",
+        "overwrite": "Nadpisz",
+        "keepTheirs": "Zachowaj tamtą",
+        "discardTitle": "Odrzucić zmiany?",
+        "discardDescription": "Zmiany w {name} nie są jeszcze zapisane. Zamknięcie edytora je usunie.",
+        "discard": "Odrzuć zmiany",
+        "keepEditing": "Edytuj dalej"
+    },
+    "preview": {
+        "noPreview": "Brak podglądu dla tego typu pliku",
+        "download": "Pobierz",
+        "readFailed": "Nie udało się odczytać pliku",
+        "showSource": "Pokaż źródło",
+        "showRendered": "Pokaż jako stronę"
+    },
+    "publish": {
+        "publish": "Opublikuj",
+        "publishPublicly": "Opublikuj publicznie",
+        "publishedLink": "Opublikowany link",
+        "publicLink": "Link publiczny",
+        "open": "Otwórz",
+        "openPublicLink": "Otwórz link publiczny",
+        "copyLink": "Kopiuj link",
+        "copyPublicLink": "Kopiuj link publiczny",
+        "shareSettings": "Udostępnianie",
+        "unpublish": "Cofnij publikację",
+        "unshare": "Wyłącz link",
+        "unpublishTitle": "Cofnąć publikację {name}?",
+        "unshareTitle": "Wyłączyć link {name}?",
+        "unpublishDescription": "Link od razu przestanie działać u wszystkich, którzy go mają.",
+        "unshareDescription": "Link publiczny od razu przestanie działać. Każdy, kto go ma, zobaczy błąd 404."
+    },
+    "empty": {
+        "title": "Pusty folder",
+        "goUp": "Poziom wyżej"
+    },
+    "grid": {
+        "parentDirectory": "Folder nadrzędny",
+        "openFolder": "Otwórz folder",
+        "open": "Otwórz",
+        "download": "Pobierz",
+        "downloadZip": "Pobierz jako ZIP",
+        "rename": "Zmień nazwę",
+        "delete": "Usuń",
+        "published": "Opublikowano"
+    },
+    "list": {
+        "newName": "Nowa nazwa",
+        "dropHere": "Upuść pliki lub foldery, aby je przesłać",
+        "name": "Nazwa",
+        "size": "Rozmiar",
+        "type": "Typ",
+        "empty": "Na razie pusto. Do tego folderu trafia wszystko, co coworker pobiera, tworzy lub edytuje dla całego workspace, a także to, co upuścisz na tę stronę.",
+        "actionsFor": "Działania: {name}",
+        "folder": "Folder",
+        "file": "Plik"
+    },
+    "uploadOutcome": {
+        "allFailed": "Nie udało się przesłać",
+        "someFailed": "Nie udało się przesłać {failed} z {total, plural, one {# pliku} few {# plików} many {# plików} other {# pliku}}",
+        "uploaded": "{count, plural, one {Przesłano # plik} few {Przesłano # pliki} many {Przesłano # plików} other {Przesłano # pliku}}",
+        "sessionExpired": "Twoja sesja wygasła. Odśwież stronę i spróbuj ponownie.",
+        "tooLarge": "Ten plik jest za duży, aby go przesłać.",
+        "retryLater": "Błąd przesyłania. Ponów za chwilę.",
+        "networkFailed": "Nie udało się przesłać. Sprawdź połączenie i spróbuj ponownie.",
+        "oversized": "{names}{more, plural, =0 {} one { i jeszcze #} few { i jeszcze #} many { i jeszcze #} other { i jeszcze #}} {count, plural, one {przekracza} few {przekraczają} many {przekracza} other {przekracza}} limit {limit} MB.",
+        "machineUpdating": "Maszyna tego workspace była w trakcie aktualizacji. Prześlij plik ponownie.",
+        "engineUpdateNeeded": "Maszyna tego workspace wymaga aktualizacji silnika, aby przyjmować pliki powyżej {limit} MB. Zaktualizuje się sama, więc spróbuj ponownie za kilka minut.",
+        "machineUnreachable": "Nie udało się przesłać pliku {name}. Twoja maszyna może być nieosiągalna."
+    }
+}

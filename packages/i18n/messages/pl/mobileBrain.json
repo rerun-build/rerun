@@ -1,0 +1,163 @@
+{
+    "title": "Brain",
+    "search": "Szukaj",
+    "compose": "Nowy",
+    "newPage": "Nowa strona",
+    "createSkill": "Nowa umiejętność",
+    "newSkill": {
+        "title": "Nowa umiejętność",
+        "name": "Nazwa",
+        "description": "Kiedy jej używać",
+        "body": "Instrukcje",
+        "add": "Dodaj do Brain"
+    },
+    "importFiles": "Importuj pliki",
+    "downloadAllPages": "Pobierz wszystkie strony",
+    "proposals": "Propozycje",
+    "proposalsEmpty": "Wszystko aktualne",
+    "everyone": "Wszyscy",
+    "products": "Produkty",
+    "boxes": "Boxes",
+    "untitledBox": "Box bez nazwy",
+    "sharedOutside": "Udostępnione poza",
+    "published": "Opublikowane",
+    "publishedEmpty": "Nic jeszcze nie opublikowano",
+    "shareSkill": "Udostępnij umiejętność coworkera",
+    "noResults": "Brak wyników",
+    "noFiles": "Nie ma jeszcze plików",
+    "noTables": "Nie ma jeszcze tabel",
+    "loadFailed": "Nie udało się wczytać",
+    "noMachine": "Brain pojawi się z pierwszym coworkerem",
+    "outdated": "Zaktualizuj maszynę, aby otworzyć tu Brain",
+    "seeding": "{brand} czyta twoją stronę",
+    "fold": "Zwiń",
+    "unfold": "Rozwiń",
+    "tabs": {
+        "pages": "Strony",
+        "skills": "Umiejętności",
+        "files": "Pliki",
+        "data": "Dane"
+    },
+    "empty": {
+        "title": "Brain jest pusty",
+        "body": "{brand} wypełni go na podstawie twojej strony.",
+        "website": "Strona",
+        "fill": "Wypełnij z mojej strony",
+        "write": "Napisz stronę"
+    },
+    "types": {
+        "company": "Firma",
+        "offering": "Oferta",
+        "market": "Rynek",
+        "team": "Zespół",
+        "voice": "Głos",
+        "stack": "Narzędzia",
+        "priorities": "Priorytety",
+        "customer": "Klient",
+        "competitor": "Konkurent",
+        "person": "Osoba",
+        "product": "Produkt",
+        "decision": "Decyzja",
+        "note": "Notatka"
+    },
+    "authors": {
+        "website": "Twoja strona"
+    },
+    "page": {
+        "untitled": "Bez tytułu",
+        "box": "Box",
+        "tags": "Tagi",
+        "addTag": "Dodaj tag",
+        "addedBy": "Dodano przez",
+        "type": "Typ",
+        "sources": "Źródła",
+        "toVerify": "Do sprawdzenia",
+        "confirm": "Potwierdź",
+        "modified": "Zmieniono",
+        "emptyBody": "Dotknij, aby pisać",
+        "saving": "Zapisywanie…",
+        "done": "Gotowe",
+        "history": "Historia wersji",
+        "download": "Pobierz",
+        "more": "Więcej",
+        "delete": "Usuń",
+        "cancel": "Anuluj",
+        "deleteTitle": "Usunąć „{title}”?",
+        "deleteBody": "Zniknie na zawsze wraz z historią wersji.",
+        "conflict": "Strona zmieniła się gdzie indziej. Dotknij, aby wczytać ponownie.",
+        "proposalBanner": "{name} proponuje zmianę",
+        "backlinks": "{count, plural, one {# strona linkuje tutaj} few {# strony linkują tutaj} many {# stron linkuje tutaj} other {# strony linkuje tutaj}}",
+        "access": {
+            "label": "Dostęp",
+            "everyone": "Cały workspace",
+            "members": "Członkowie",
+            "coworkers": "Coworkerzy",
+            "viaBox": "przez Box",
+            "readsAll": "Wszystkie strony",
+            "nobody": "Jeszcze nikt",
+            "restricted": "Ograniczony"
+        }
+    },
+    "editor": {
+        "placeholder": "Pisz lub dotknij +, aby dodać blok",
+        "insert": "Wstaw blok",
+        "linkPage": "Linkuj stronę",
+        "hideKeyboard": "Ukryj klawiaturę",
+        "divider": "Separator, przytrzymaj, aby usunąć",
+        "kinds": {
+            "text": "Tekst",
+            "heading": "Nagłówek",
+            "subheading": "Podtytuł",
+            "bullet": "Lista punktowana",
+            "number": "Lista numerowana",
+            "todo": "Lista zadań",
+            "quote": "Cytat",
+            "divider": "Separator",
+            "code": "Kod"
+        }
+    },
+    "proposal": {
+        "headlineCreate": "Nowa strona: {title}",
+        "headlineEdit": "Aktualizacja: {title}",
+        "details": "Szczegóły",
+        "before": "Przed",
+        "after": "Po",
+        "nothingYet": "Jeszcze nic",
+        "removed": "Usunięto",
+        "accept": "Przyjmij",
+        "dismiss": "Odrzuć"
+    },
+    "history": {
+        "title": "Historia wersji",
+        "current": "Obecna wersja",
+        "empty": "Brak wcześniejszych wersji",
+        "restore": "Przywróć",
+        "restoreTitle": "Przywrócić tę wersję?",
+        "cancel": "Anuluj",
+        "outside": "Poza Brain",
+        "undone": "Cofnięto",
+        "removed": "Usunięto umiejętność"
+    },
+    "box": {
+        "readBy": "Czytają",
+        "empty": "Ten Box jest pusty"
+    },
+    "skill": {
+        "usedBy": "Używają",
+        "everyone": "Wszyscy",
+        "nobody": "Nikt",
+        "edit": "Edytuj",
+        "deleteTitle": "Usunąć „{name}”?",
+        "selfJoin": "Dołączanie"
+    },
+    "share": {
+        "empty": "Brak umiejętności",
+        "inBrain": "W Brain"
+    },
+    "table": {
+        "empty": "Brak wierszy",
+        "range": "{from} do {to} z {total}",
+        "previous": "Wstecz",
+        "next": "Dalej"
+    }
+}

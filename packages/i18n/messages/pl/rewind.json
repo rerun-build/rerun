@@ -1,0 +1,113 @@
+{
+    "story": {
+        "label": "Twój Rewind {year}",
+        "close": "Zamknij",
+        "previous": "Poprzedni",
+        "next": "Następny",
+        "soundOn": "Włącz muzykę",
+        "soundOff": "Wycisz muzykę"
+    },
+    "intro": {
+        "kicker": "Rewind {year}",
+        "title": "{workspace}: rok w skrócie",
+        "firstDays": "Twoje pierwsze {days, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}} z {maker}",
+        "team": "{count, plural, one {# coworker} few {# coworkerzy} many {# coworkerów} other {# coworkera}} w zespole"
+    },
+    "hours": {
+        "kicker": "Przepracowany czas",
+        "unit": "godzin",
+        "weeks": "To {weeks, plural, one {# tydzień} few {# tygodnie} many {# tygodni} other {# tygodnia}} pracy na pełny etat.",
+        "people": "To tyle, co praca na pełny etat przez cały rok. Liczba osób: {people}.",
+        "runs": "Liczba uruchomień: {runs}.",
+        "legend": "Jedna figurka to jedna osoba na pełny etat przez rok"
+    },
+    "night": {
+        "kicker": "W czasie snu",
+        "unit": "uruchomień między 23:00 a 7:00",
+        "share": "{percent}% wszystkiego, co zrobił twój zespół.",
+        "midnight": "0:00",
+        "noon": "12:00"
+    },
+    "mvp": {
+        "kicker": "Coworker roku",
+        "runs": "Uruchomienia: {runs} · godziny: {hours}",
+        "busiest": "Rekord: {date}, liczba: {runs}",
+        "rest": "Reszta zespołu"
+    },
+    "marathon": {
+        "kicker": "Maraton",
+        "lead": "{coworker} spędza",
+        "on": "nad jednym zadaniem"
+    },
+    "apps": {
+        "kicker": "Twój zestaw narzędzi",
+        "title": "Liczba użyć {app}: {calls}",
+        "calls": "Wywołania: {calls}"
+    },
+    "reading": {
+        "kicker": "Czytanie i pisanie",
+        "pages": "przeczytanych stron",
+        "words": "napisanych słów",
+        "books": "Tyle, co {books, plural, one {# egzemplarz} few {# egzemplarze} many {# egzemplarzy} other {# egzemplarza}} „Wojny i pokoju”.",
+        "files": "Dostarczone pliki: {files}"
+    },
+    "memory": {
+        "kicker": "Co pamiętają najlepiej",
+        "recalls": "Przywołane {recalls} razy przez: {coworker}"
+    },
+    "persona": {
+        "kicker": "Twój zespół to",
+        "top": "Top {percent}% workspace’ów {maker}",
+        "night-shift": {
+            "title": "Nocna zmiana",
+            "line": "Najwięcej pracy dzieje się przy zgaszonym świetle."
+        },
+        "lead-machine": {
+            "title": "Maszyna do leadów",
+            "line": "Kontakty wchodzą, sprzedaż rośnie, codziennie."
+        },
+        "conductor": {
+            "title": "Dyrygent",
+            "line": "Coworkerzy przekazują sobie pracę jak orkiestra."
+        },
+        "researcher": {
+            "title": "Badacz",
+            "line": "Wszystko przeczytać, potem to spisać."
+        }
+    },
+    "share": {
+        "kicker": "Udostępnij swój Rewind",
+        "download": "Pobierz",
+        "copyLink": "Kopiuj link",
+        "share": "Udostępnij",
+        "hours": "przepracowanych godzin",
+        "runs": "uruchomień",
+        "mvp": "Coworker roku",
+        "apps": "Top aplikacje",
+        "made": "Stworzono w {maker}",
+        "shareTitle": "Nasz Rewind {year}",
+        "copied": "Skopiowano link",
+        "copyFailed": "Nie udało się skopiować linku.",
+        "shareFailed": "Nie udało się zaktualizować linku. Spróbuj ponownie.",
+        "downloadFailed": "Nie udało się utworzyć karty. Spróbuj ponownie.",
+        "stopSharing": "Przestań udostępniać",
+        "stopped": "Link publiczny jest wyłączony",
+        "publicTitle": "Upublicznić twój Rewind?",
+        "publicDescription": "Każdy, kto ma link, zobaczy historię twojego roku: godziny, uruchomienia, coworkerów i aplikacje. Pamięć z tego roku zostaje prywatna. Link możesz wyłączyć w każdej chwili.",
+        "publicConfirm": "Upublicznij"
+    },
+    "corner": {
+        "title": "Twój Rewind {year} już czeka",
+        "dismiss": "Ukryj",
+        "menu": "Rewind {year}"
+    },
+    "publicPage": {
+        "title": "{workspace}: Rewind {year}",
+        "description": "{hours, plural, one {# godzina} few {# godziny} many {# godzin} other {# godziny}} pracy i {runs, plural, one {# uruchomienie} few {# uruchomienia} many {# uruchomień} other {# uruchomienia}} w formie opowieści."
+    },
+    "banner": {
+        "until": "Rewind {year} · do {date}",
+        "title": "Twój rok w skrócie",
+        "watch": "Obejrzyj"
+    }
+}

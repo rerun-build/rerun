@@ -1,0 +1,216 @@
+{
+    "title": "Komputery",
+    "description": "Twoje komputery, na których coworkerzy wykonują polecenia i długie zadania",
+    "thisComputer": {
+        "heading": "Ten komputer",
+        "offer": "Pozwól coworkerom wykonywać tu polecenia i długie zadania",
+        "link": "Połącz",
+        "pause": "Wstrzymaj",
+        "pauseHint": "Nic się tu nie uruchomi do wznowienia",
+        "folder": "Folder roboczy",
+        "changeFolder": "Zmień",
+        "unlinkTitle": "Odłączyć ten komputer?",
+        "unlinkBody": "Coworkerzy {workspace} nie będą już tu nic uruchamiać. Możesz połączyć go później.",
+        "unlinkConfirm": "Odłącz",
+        "lends": "Z czego mogą korzystać coworkerzy",
+        "everywhere": "Tak samo w każdym połączonym workspace: {workspaces}",
+        "linkedElsewhere": "Połączony z: {workspaces}, nie z tym workspace",
+        "linkedTo": "Połączony z",
+        "unlinkFrom": "Odłącz od: {workspace}",
+        "noKeychain": "Ten system nie ma pęku kluczy: połączenie jest zapisane w pliku, który odczyta tylko twoje konto.",
+        "screen": {
+            "label": "Sterowanie ekranem",
+            "hint": "Coworker może używać jednego wybranego okna, za twoją zgodą",
+            "allowed": "Zezwolono",
+            "openSettings": "Otwórz Ustawienia systemowe",
+            "missing": "Włącz {brand} na liście i wróć tutaj. Do tego czasu coworkerzy dostają odmowę.",
+            "screenRecording": {
+                "label": "Nagrywanie ekranu",
+                "why": "Aby widzieć wybrane okno"
+            },
+            "accessibility": {
+                "label": "Dostępność",
+                "why": "Aby w nim klikać i pisać"
+            }
+        },
+        "admin": {
+            "label": "Polecenia administratora",
+            "hint": "sudo, hasło w pęku kluczy",
+            "password": "Hasło",
+            "wrong": "Błędne hasło",
+            "save": "Zapisz",
+            "cancel": "Anuluj",
+            "saved": "W pęku kluczy",
+            "change": "Zmień",
+            "forget": "Usuń"
+        },
+        "macApps": {
+            "heading": "Aplikacje na Maca",
+            "turnAllOn": "Włącz wszystkie",
+            "allowed": "Zezwolono",
+            "openSettings": "Otwórz Ustawienia systemowe",
+            "apps": {
+                "reminders": {
+                    "label": "Przypomnienia",
+                    "does": "Tworzy i odhacza"
+                },
+                "notes": {
+                    "label": "Notatki",
+                    "does": "Czyta i pisze"
+                },
+                "messages": {
+                    "label": "Wiadomości",
+                    "does": "Czyta i wysyła"
+                },
+                "mail": {
+                    "label": "Mail",
+                    "does": "Czyta i szkicuje"
+                },
+                "contacts": {
+                    "label": "Kontakty",
+                    "does": "Wyszukuje"
+                },
+                "calendar": {
+                    "label": "Kalendarz",
+                    "does": "Czyta i dodaje"
+                }
+            },
+            "permissions": {
+                "reminders": "Przypomnienia",
+                "calendars": "Kalendarze",
+                "contacts": "Kontakty",
+                "automation": "Automatyzacja",
+                "fullDiskAccess": "Pełny dostęp do dysku"
+            }
+        }
+    },
+    "linked": "Połączone",
+    "otherComputers": "Inne komputery",
+    "linkFromApp": "Połącz komputer z poziomu aplikacji na komputer.",
+    "getTheApp": "Pobierz aplikację",
+    "lastSeen": "Ostatnio widziany {when}",
+    "neverConnected": "Jeszcze nie połączono",
+    "engineNeedsUpdate": "Komputery pojawią się po następnej aktualizacji maszyny tego workspace. Do tego czasu są widoczne jako offline.",
+    "engineUnreachable": "Maszyna workspace nie odpowiada: komputery są na razie widoczne jako offline.",
+    "managersOnly": "Zmienić to może tylko administrator lub osoba, która połączyła komputer",
+    "settingsNeedEngine": "Dostępne, gdy maszyna workspace odpowie",
+    "empty": {
+        "title": "Brak połączonego komputera",
+        "body": "Coworkerzy wykonują ciężką pracę na twoim komputerze: wideo, modele lokalne, twoje GPU.",
+        "getApp": "Pobierz aplikację na komputer"
+    },
+    "status": {
+        "online": "Online",
+        "busy": "{count, plural, one {# zadanie w toku} few {# zadania w toku} many {# zadań w toku} other {# zadania w toku}}",
+        "paused": "Wstrzymano",
+        "offline": "Offline"
+    },
+    "modes": {
+        "ask": {
+            "label": "Pytaj za każdym razem",
+            "description": "Każde polecenie czeka na zgodę"
+        },
+        "remember": {
+            "label": "Pytaj, potem pamiętaj",
+            "description": "Zaufany program dozwolisz na stałe"
+        },
+        "full": {
+            "label": "Pełny dostęp",
+            "description": "Działa bez pytania, poza wrażliwymi folderami"
+        }
+    },
+    "detail": {
+        "linkedBy": "Połączone przez: {name}",
+        "offlineSince": "Offline od {when}. Coworkerzy o tym informują, zamiast cokolwiek uruchamiać.",
+        "neverConnected": "Jeszcze nie połączono. Będzie online, gdy uruchomi się na nim aplikacja {brand}.",
+        "paused": "Wstrzymano z poziomu komputera. Nic się nie uruchomi, dopóki nie zostanie tam wznowiony.",
+        "approvals": "Zatwierdzanie",
+        "openSettings": "{os, select, mac {Sterowanie ekranem, aplikacje na Maca, folder roboczy} other {Sterowanie ekranem, folder roboczy}}",
+        "openSettingsHint": "Ustawisz w: Moje konto, Ten komputer",
+        "open": "Otwórz",
+        "commands": "Polecenia",
+        "modeLabel": "Tryb zatwierdzania",
+        "unattended": "Bez nikogo na czacie",
+        "unattendedHint": "Mogą go używać harmonogramy, wyzwalacze, inni coworkerzy i koniec zadania",
+        "alwaysAllowed": "Zawsze dozwolone",
+        "nothingAllowed": "Na razie nic. Wybierz „Zawsze zezwalaj” przy zatwierdzaniu na czacie.",
+        "interpreterWarning": "Zgoda na interpreter pozwala na każdy kod, który uruchomi",
+        "stopAllowing": "Przestań zezwalać: {label}",
+        "coworkers": {
+            "title": "Dla coworkerów",
+            "everyoneElse": "Tryb pozostałych coworkerów: {mode}",
+            "add": "Dodaj coworkera",
+            "pick": "Wybierz coworkera",
+            "allListed": "Wszyscy coworkerzy są na liście",
+            "modeFor": "Tryb zatwierdzania na tym komputerze: {name}",
+            "untilFor": "Jak długo {name} zachowuje swój tryb",
+            "remove": "Przywróć tryb komputera: {name}",
+            "durations": {
+                "none": "Bez końca",
+                "hour": "Na 1 godzinę",
+                "tonight": "Do wieczora",
+                "week": "Na 7 dni"
+            },
+            "noEnd": "Bez daty końcowej",
+            "ends": "Koniec: {when}",
+            "ended": "Zakończono",
+            "exclusions": "Zawsze pyta",
+            "exclusionPlaceholder": "git push, ~/.ssh…",
+            "exclusionLabel": "Dodaj program lub folder, o który zawsze trzeba pytać",
+            "stopAsking": "Przestań pytać o {label}"
+        },
+        "screen": "Ekran",
+        "screenOn": "Wł. Coworker może używać jednego okna, za twoją zgodą.",
+        "screenOff": "Wył. Można włączyć tylko w aplikacji {brand} na tym komputerze.",
+        "machine": "Maszyna",
+        "system": "System",
+        "processor": "Procesor",
+        "graphics": "Grafika",
+        "memory": "Pamięć",
+        "folder": "Folder",
+        "remove": "Usuń komputer",
+        "removeTitle": "Usunąć {name}?",
+        "removeBody": "Coworkerzy nie będą już nic na nim uruchamiać. Jego reguły znikną, a komputer można ponownie połączyć z aplikacji na komputer.",
+        "removeConfirm": "Usuń",
+        "jobs": "Zadania",
+        "screenGrants": {
+            "window": "{coworker} · {app}",
+            "until": "Do {time}",
+            "always": "Zawsze",
+            "remove": "Przestań zezwalać: {app}"
+        },
+        "mcpLaunches": {
+            "title": "Serwery MCP",
+            "remove": "Przestań zezwalać: {server}"
+        }
+    },
+    "linkDialog": {
+        "title": "Połącz ten komputer",
+        "description": "Coworkerzy tego workspace będą mogli wykonywać tu polecenia",
+        "name": "Nazwa",
+        "handle": "Na czacie: <handle></handle>",
+        "everyone": "Wszyscy w tym workspace mogą z niego korzystać przez swoich coworkerów",
+        "approval": "Każdy nowy program wymaga najpierw twojej zgody",
+        "pauseAnyTime": "Wstrzymasz lub odłączysz w każdej chwili stąd lub z zasobnika",
+        "cancel": "Anuluj",
+        "link": "Połącz",
+        "linked": "Połączono. Dla coworkerów to #{handle}"
+    },
+    "computerSelect": {
+        "label": "Działa na",
+        "workspaceMachine": "Maszyna workspace",
+        "linkedComputer": "{name} (połączony komputer)",
+        "unlinkedComputer": "Komputer już niepołączony"
+    },
+    "mcpLaunch": {
+        "title": "Uruchomić {server} na <computer></computer>?",
+        "exact": "Tylko dokładnie to polecenie",
+        "hidden": "Ukryta wartość",
+        "vault": "Vault",
+        "deny": "Odrzuć",
+        "allow": "Zezwól na to uruchomienie",
+        "allowed": "Zezwolono",
+        "denied": "Odrzucono",
+        "failed": "Nie zapisano na komputerze. Spróbuj ponownie."
+    }
+}

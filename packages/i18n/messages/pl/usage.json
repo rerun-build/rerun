@@ -1,0 +1,155 @@
+{
+    "live": "Na żywo",
+    "truncated": "Widać tylko najnowsze uruchomienia z tego okresu. Wybierz krótszy okres, aby zobaczyć wszystkie.",
+    "lessThan": "<{amount}",
+    "noPrice": "Brak ceny",
+    "noPriceHint": "Za ten model płacisz u dostawcy (subskrypcja, własny klucz API lub własny endpoint). {brand} liczy tokeny, ale nie może ich wycenić.",
+    "runsCount": "{count, plural, one {# uruchomienie} few {# uruchomienia} many {# uruchomień} other {# uruchomienia}}",
+    "coworker": {
+        "gone": "Usunięty coworker"
+    },
+    "model": {
+        "unknown": "Nieznany model",
+        "subscription": "{model} (subskrypcja)"
+    },
+    "starter": {
+        "member": "Członek",
+        "formerMember": "Były członek",
+        "one": {
+            "coworker": "Inny coworker",
+            "schedule": "Harmonogram",
+            "webhook": "Webhook",
+            "checkin": "Check-in",
+            "job": "Zadanie na komputerze",
+            "api": "API",
+            "unknown": "Nie zapisano"
+        },
+        "many": {
+            "coworker": "Inni coworkerzy",
+            "schedule": "Harmonogramy",
+            "webhook": "Webhooki",
+            "checkin": "Check-iny",
+            "job": "Zadania na komputerze",
+            "api": "API",
+            "unknown": "Nie zapisano"
+        },
+        "sub": {
+            "coworker": "Praca delegowana",
+            "schedule": "Nikt za tym nie stoi",
+            "webhook": "Uruchomione z zewnątrz",
+            "checkin": "Chief of Staff z własnej inicjatywy",
+            "job": "Zakończone zadanie na komputerze",
+            "api": "API lub klient MCP",
+            "unknown": "Uruchomienia sprzed śledzenia"
+        }
+    },
+    "pricing": {
+        "priced": "Z ceną",
+        "unpriced": "Bez ceny"
+    },
+    "period": {
+        "today": "Dziś",
+        "7d": "Ostatnie 7 dni",
+        "30d": "Ostatnie 30 dni",
+        "90d": "Ostatnie 90 dni",
+        "mtd": "Od początku miesiąca",
+        "range": "{from} - {to}",
+        "cancel": "Anuluj",
+        "apply": "Zastosuj"
+    },
+    "filters": {
+        "coworkers": "Coworkerzy",
+        "starters": "Uruchomił",
+        "models": "Modele",
+        "pricing": "Koszt",
+        "export": "Eksportuj CSV",
+        "remove": "Usuń filtr",
+        "clearAll": "Wyczyść wszystko",
+        "shown": "{shownText} z {totalText} {total, plural, one {uruchomienia} few {uruchomień} many {uruchomień} other {uruchomienia}}"
+    },
+    "figures": {
+        "runs": "{count, plural, one {<n>{countText}</n> uruchomienie} few {<n>{countText}</n> uruchomienia} many {<n>{countText}</n> uruchomień} other {<n>{countText}</n> uruchomienia}}",
+        "tokens": "<n>{tokens}</n> tokenów",
+        "tokensSplit": "{input} odczytu · {output} zapisu",
+        "unpriced": "{count, plural, one {<n>{countText}</n> bez ceny} few {<n>{countText}</n> bez ceny} many {<n>{countText}</n> bez ceny} other {<n>{countText}</n> bez ceny}}",
+        "unpricedDetail": "Subskrypcja lub własny model",
+        "unattributed": "{count, plural, one {<n>{countText}</n> bez autora} few {<n>{countText}</n> bez autora} many {<n>{countText}</n> bez autora} other {<n>{countText}</n> bez autora}}",
+        "unattributedDetail": "Nieznany autor",
+        "same": "Tak samo jak w poprzednim okresie",
+        "vsBefore": "<change>{percent}%</change> wobec poprzedniego okresu"
+    },
+    "chart": {
+        "spend": "Wydatki",
+        "tokens": "Tokeny",
+        "total": {
+            "cost": "Łączne wydatki",
+            "tokens": "Łącznie tokenów"
+        },
+        "average": {
+            "hour": "Średnio na godzinę",
+            "day": "Średnio na dzień",
+            "week": "Średnio na tydzień"
+        },
+        "busiest": "{label} · szczyt",
+        "soFar": "{label} · dotąd",
+        "before": "Wcześniej <value></value>",
+        "share": "{percent}%",
+        "delta": "{percent, number, ::sign-always}%",
+        "other": "Inne",
+        "by": {
+            "coworker": "Wg coworkera",
+            "starter": "Wg autora",
+            "model": "Wg modelu"
+        },
+        "granularity": {
+            "hour": "Godzina",
+            "day": "Dzień",
+            "week": "Tydzień"
+        }
+    },
+    "rankings": {
+        "coworker": "Według coworkera",
+        "starter": "Uruchomił",
+        "model": "Według modelu",
+        "title": "Kto ile wydał",
+        "hint": "Kliknij wiersz, aby widzieć na stronie tylko jego."
+    },
+    "coverage": {
+        "unpriced": "{count, plural, one {# uruchomienie użyło modelu, którego {brand} nie może wycenić (subskrypcja, własny klucz lub własny endpoint): tokeny są liczone, koszt pominięty.} few {# uruchomienia użyły modelu, którego {brand} nie może wycenić (subskrypcja, własny klucz lub własny endpoint): tokeny są liczone, koszt pominięty.} many {# uruchomień użyło modelu, którego {brand} nie może wycenić (subskrypcja, własny klucz lub własny endpoint): tokeny są liczone, koszt pominięty.} other {# uruchomienia użyło modelu, którego {brand} nie może wycenić (subskrypcja, własny klucz lub własny endpoint): tokeny są liczone, koszt pominięty.}}",
+        "unattributed": "{count, plural, one {# uruchomienie nie ma zapisanego autora i nikomu nie jest przypisywane.} few {# uruchomienia nie mają zapisanego autora i nikomu nie są przypisywane.} many {# uruchomień nie ma zapisanego autora i nikomu nie jest przypisywane.} other {# uruchomienia nie ma zapisanego autora i nikomu nie jest przypisywane.}}"
+    },
+    "runs": {
+        "title": "Uruchomienia",
+        "search": "Szukaj uruchomień",
+        "when": "Kiedy",
+        "coworker": "Coworker",
+        "startedBy": "Uruchomił",
+        "model": "Model",
+        "input": "Wejście",
+        "cached": "Z cache",
+        "output": "Wyjście",
+        "cost": "Koszt",
+        "running": "W toku",
+        "inOut": "{input} wej. · {output} wyj.",
+        "inCachedOut": "{input} wej. ({cached} z cache) · {output} wyj.",
+        "none": "Żadne uruchomienie nie pasuje do filtrów.",
+        "more": "Pokaż jeszcze {count}"
+    },
+    "empty": {
+        "short": "Brak uruchomień w tym okresie."
+    },
+    "error": {
+        "noEngine": {
+            "title": "Nie ma jeszcze maszyny",
+            "description": "Zużycie pojawi się, gdy maszyna workspace uruchomi pierwszego coworkera."
+        },
+        "unreachable": {
+            "title": "Zużycie jest teraz niedostępne",
+            "description": "Maszyna workspace nie odpowiada. Widok odświeży się sam, gdy wróci."
+        },
+        "outdated": {
+            "title": "Zużycie wymaga nowszej maszyny",
+            "description": "Maszyna workspace ma starszą wersję. Zużycie pojawi się po aktualizacji."
+        }
+    }
+}

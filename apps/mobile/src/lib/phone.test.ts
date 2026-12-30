@@ -74,6 +74,9 @@ describe('phone helpers', () => {
         expect(searchCountries('česko', 'cs').map(country => country.code)).toContain('CZ')
         expect(countryByCode('AC', 'cs').name).toBe('Ascension')
         expect(countryByCode('TA', 'cs').name).toBe('Tristan da Cunha')
+        expect(countryByCode('DE', 'pl').name).toBe('Niemcy')
+        expect(countryByCode('PL', 'pl').name).toBe('Polska')
+        expect(countryByCode('AC', 'pl').name).toBe('Wyspa Wniebowstąpienia')
     })
 
     it('names the countries in Traditional characters, the Taiwan way, for zh-TW', () => {

@@ -1,0 +1,187 @@
+{
+    "header": {
+        "move": "Przenieś",
+        "moveChat": "Przenieś czat",
+        "position": {
+            "dockLeft": "Przypnij z lewej",
+            "dockRight": "Przypnij z prawej",
+            "float": "Pływający"
+        },
+        "newConversation": "Nowa rozmowa",
+        "conversations": "Rozmowy"
+    },
+    "threads": {
+        "general": "Ogólny",
+        "back": "Wróć do czatu Ogólny",
+        "untitled": "Nowa rozmowa"
+    },
+    "history": {
+        "title": "Rozmowy",
+        "moreForGeneral": "Więcej dla czatu Ogólny",
+        "resetEmpty": "Nie ma jeszcze czego resetować",
+        "resetBusy": "Poczekaj na koniec odpowiedzi"
+    },
+    "resize": "Zmień rozmiar czatu",
+    "dock": {
+        "tooltip": "{named, select, yes {Szukaj lub zapytaj: {name}} other {Szukaj lub zapytaj Chief of Staff}} <key>{shortcut}</key>",
+        "failedReply": "Przy tym coś poszło nie tak."
+    },
+    "nudge": {
+        "approval": "Wymaga twojej zgody",
+        "question": "Czeka na twoją odpowiedź",
+        "more": "+{count} więcej",
+        "review": "Sprawdź",
+        "answer": "Odpowiedz",
+        "later": "Później"
+    },
+    "reply": {
+        "open": "Otwórz rozmowę",
+        "dismiss": "Zamknij"
+    },
+    "voice": {
+        "listening": "Słucham · puść spację, aby wysłać",
+        "transcribing": "Transkrypcja...",
+        "nothingHeard": "Nic nie słychać na tym nagraniu.",
+        "sendFailed": "Nie udało się wysłać wiadomości głosowej."
+    },
+    "pill": {
+        "prompts": {
+            "lastNight": "Co uruchomiło się w nocy?",
+            "failedRun": "Skąd ten błąd?",
+            "newCoworker": "Zbuduj mi nowego coworkera"
+        },
+        "ask": "{named, select, yes {Zapytaj: {name}} other {Zapytaj Chief of Staff}}",
+        "send": "Wyślij"
+    },
+    "routines": {
+        "resumeFailed": "Nie udało się wznowić: {name}",
+        "pauseFailed": "Nie udało się wstrzymać: {name}",
+        "renameFailed": "Błąd zmiany nazwy: {name}",
+        "runFailed": "Nie udało się uruchomić: {name}",
+        "started": "Uruchomiono: {name}",
+        "emptyTitle": "Nie ma jeszcze rutyn",
+        "emptyDescription": "Poproś coworkera o zadanie według harmonogramu (raport dzienny, podsumowanie tygodnia), a pojawi się tutaj.",
+        "unknownCoworker": "Nieznany coworker",
+        "options": "Opcje: {name}",
+        "rename": "Zmień nazwę",
+        "edit": "Edytuj",
+        "runNow": "Uruchom teraz"
+    },
+    "gettingStarted": {
+        "title": "Pierwsze kroki",
+        "hide": "Ukryj",
+        "skip": "Pomiń",
+        "skipLabel": "Pomiń: {step}",
+        "pillLabel": "Pierwsze kroki: {done} z {total} gotowe",
+        "steps": {
+            "phone": {
+                "title": "Zweryfikuj swój numer telefonu",
+                "description": "Wyślemy ci na WhatsApp kilka wskazówek, jak najlepiej wykorzystać okres próbny, oraz link do aplikacji mobilnej.",
+                "descriptionUnblock": "Twój coworker napisze na WhatsApp, gdy czegoś mu zabraknie na start, np. twojego AI lub narzędzia do podłączenia."
+            },
+            "mobile_app": {
+                "title": "Zainstaluj aplikację mobilną",
+                "description": "Coworkerzy w kieszeni, a ich prośby w powiadomieniach."
+            },
+            "ai_provider": {
+                "title": "Podłącz swoją subskrypcję AI",
+                "description": "Claude, ChatGPT, SuperGrok, Google AI, Kimi Code lub własny klucz API."
+            },
+            "work_tool": {
+                "title": "Połącz narzędzie pracy z coworkerem",
+                "description": "LinkedIn, WhatsApp, Gmail… aby działał tam, gdzie pracujesz.",
+                "titleNamed": "Połącz {tool} z coworkerem"
+            },
+            "invite": {
+                "title": "Zaproś kogoś z zespołu",
+                "description": "Udostępnij coworkerów osobom, z którymi pracujesz."
+            }
+        },
+        "prompts": {
+            "ai_provider": "Pomóż mi podłączyć subskrypcję Claude, ChatGPT, SuperGrok, Google AI lub Kimi Code albo klucz API",
+            "invite": "Pomóż mi zaprosić do workspace kogoś z zespołu",
+            "work_tool": "Pomóż mi połączyć narzędzie pracy z coworkerem, np. LinkedIn, WhatsApp lub Gmail"
+        },
+        "day": {
+            "available": "+{days, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}} od nas",
+            "granted": "{days, plural, one {Dodano # dzień} few {Dodano # dni} many {Dodano # dni} other {Dodano # dnia}}"
+        },
+        "done": {
+            "title": "Twój workspace jest gotowy",
+            "description": "Twoi coworkerzy mogą już działać samodzielnie."
+        }
+    },
+    "agentTabs": {
+        "chat": "Czat",
+        "actions": "Do obsłużenia",
+        "services": "Aplikacje",
+        "mcp": "MCP",
+        "skills": "Umiejętności",
+        "data": "Baza danych",
+        "memories": "Wiedza",
+        "files": "Pliki",
+        "published": "Opublikowane",
+        "scheduled": "Rutyny",
+        "triggers": "Wyzwalacze",
+        "tools": "Możliwości",
+        "monitoring": "Monitoring",
+        "logs": "Logi",
+        "settings": "Ustawienia"
+    },
+    "teamPulse": {
+        "coworkers": "{count, plural, one {# coworker} few {# coworkerzy} many {# coworkerów} other {# coworkera}}",
+        "working": "Pracuje teraz: {count}"
+    },
+    "teamEmptyState": {
+        "greeting": "{named, select, yes {Cześć, tu {name}} other {Cześć, tu twój Chief of Staff}}",
+        "greetingNamed": "{named, select, yes {Cześć {firstName}, tu {name}} other {Cześć {firstName}, tu twój Chief of Staff}}",
+        "greetingWithTeam": "{greeting}. Oto twój zespół.",
+        "emptySubtitle": "Nie masz jeszcze coworkerów. Napisz, jaką pracę chcesz oddać, a zbuduję pierwszego.",
+        "buildPrompt": "Zbuduj mi coworkera, który ",
+        "buildFirst": {
+            "title": "Zbuduj pierwszego coworkera",
+            "description": "Opisz zadanie jednym zdaniem"
+        },
+        "template": {
+            "title": "Zacznij od szablonu",
+            "description": "Gotowi coworkerzy dla twojego rodzaju firmy",
+            "send": "Pokaż szablony dla mojej firmy"
+        },
+        "guide": {
+            "title": "Jak to działa?",
+            "description": "Coworkerzy, Boxes i rutyny w dwie minuty",
+            "send": "Jak działa {brand}?"
+        },
+        "checkWorking": {
+            "title": "Co robi {name}?",
+            "description": "Pracuje teraz",
+            "send": "Co teraz robi {mention}?"
+        },
+        "checkIdle": {
+            "title": "Co dziś zrobił coworker {name}?",
+            "description": "Sprawdź ostatnie uruchomienia",
+            "send": "Co dziś zrobił {mention}?"
+        },
+        "handOff": {
+            "title": "Daj zadanie: {name}",
+            "description": "Przekażę je i dopilnuję do końca",
+            "prefill": "Poproś {mention}, aby "
+        },
+        "build": {
+            "title": "Zbuduj nowego coworkera",
+            "description": "Do zadania, którego nikt w zespole jeszcze nie robi"
+        }
+    },
+    "subscriptionCard": {
+        "title": "Uruchamiaj coworkerów na własnym planie",
+        "creditLeft": "Zostało {left} z {total} kredytów",
+        "ownPlan": "Na twoim planie uruchomienie nie zużywa kredytów",
+        "connect": "Połącz",
+        "apiKey": "Użyj klucza API",
+        "notNow": "Nie teraz",
+        "connected": "Połączono: {name}",
+        "connectedDetail": "Coworkerzy już z niego korzystają.",
+        "declined": "Na razie zostajesz przy kredytach {brand}",
+        "connectLater": "Połącz plan"
+    }
+}

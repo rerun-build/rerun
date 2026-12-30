@@ -1,0 +1,22 @@
+{
+    "states": {
+        "done": "Gotowe",
+        "error": "Niepowodzenie",
+        "question": "Pytanie",
+        "approval": "Wymaga zatwierdzenia",
+        "connector": "Potrzebuje aplikacji",
+        "info": "Aktualizacja"
+    },
+    "subtitle": "{source} · {state}",
+    "androidTitle": "{agent} · {subtitle}",
+    "fallbackAgent": "twój coworker",
+    "mention": {
+        "title": "{name} wspomina o tobie",
+        "body": "W rozmowie z {agent}: {message}"
+    },
+    "paymentFailed": {
+        "title": "Płatność za {brand} nie przeszła",
+        "body": "Zaktualizuj kartę przed {date}, aby coworkerzy działali dalej. Link jest w e-mailu.",
+        "storeBody": "{store, select, apple {Zaktualizuj metodę płatności w App Store przed {date}, aby coworkerzy działali dalej.} other {Zaktualizuj metodę płatności w Google Play przed {date}, aby coworkerzy działali dalej.}}"
+    }
+}

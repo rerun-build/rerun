@@ -1,0 +1,117 @@
+{
+    "title": "Dodatki",
+    "empty": "Brak dostępnych dodatków",
+    "name": {
+        "linkedin": "LinkedIn Pro",
+        "whatsapp": "WhatsApp Pro",
+        "email": "E-mail",
+        "meetings": "Spotkania",
+        "slack": "Slack",
+        "telegram": "Telegram",
+        "x": "X"
+    },
+    "pitch": {
+        "linkedin": "Pozyskuj z LinkedIn",
+        "whatsapp": "Odpisuj na WhatsApp",
+        "email": "Adres dla każdego coworkera",
+        "meetings": "Coworkerzy dołączają do spotkań",
+        "slack": "Coworkerzy dołączają do Slack",
+        "telegram": "Bot Telegram dla każdego coworkera",
+        "x": "Publikuj na X"
+    },
+    "summary": {
+        "both": "{what} · {who}",
+        "accounts": "{count, plural, one {# konto} few {# konta} many {# kont} other {# konta}}",
+        "numbers": "{count, plural, one {# numer} few {# numery} many {# numerów} other {# numeru}}",
+        "coworkers": "{count, plural, =0 {brak coworkerów} one {# coworker} few {# coworkerzy} many {# coworkerów} other {# coworkera}}",
+        "everyCoworker": "wszyscy coworkerzy",
+        "signedOut": "{count, plural, one {# wylogowane} few {# wylogowane} many {# wylogowanych} other {# wylogowanego}}"
+    },
+    "cost": {
+        "title": "Koszt",
+        "free": "Za darmo",
+        "included": "W cenie",
+        "credits": "Kredyty za użycie",
+        "monthly": {
+            "account": "{price}/mies. za konto",
+            "number": "{price}/mies. za numer"
+        },
+        "credit": "{credits, plural, one {# kredyt} few {# kredyty} many {# kredytów} other {# kredytu}}",
+        "rates": {
+            "post": "Post",
+            "postWithLink": "Post z linkiem",
+            "dm": "Wysłanie DM",
+            "dmRead": "Odczyt DM",
+            "postRead": "Odczyt posta",
+            "userRead": "Odczyt profilu"
+        }
+    },
+    "connect": "Połącz",
+    "connection": {
+        "title": "Połączenie",
+        "add": "Dodaj",
+        "connected": "Połączono",
+        "signedOut": "Wylogowano",
+        "paused": "Wstrzymano",
+        "connecting": "Łączenie",
+        "reconnect": "Połącz ponownie",
+        "disconnect": "Odłącz",
+        "openInVault": "Otwórz w Vault",
+        "options": "Opcje: {name}"
+    },
+    "coworkers": {
+        "title": "Coworkerzy"
+    },
+    "wake": {
+        "title": "Budzi się przy",
+        "label": "{event} budzi: {name}",
+        "mailOff": "Odbieranie e-maili wyłączone",
+        "unreached": "Adres e-mail wyłączony",
+        "events": {
+            "message": "Nowa wiadomość",
+            "invitationReceived": "Otrzymane zaproszenie",
+            "invitationAccepted": "Przyjęte zaproszenie",
+            "mail": "Nowy e-mail",
+            "meetingInvite": "Zaproszenie na spotkanie",
+            "dm": "Wiadomość prywatna",
+            "mention": "Wzmianka",
+            "thread": "Odpowiedź w jego wątku",
+            "reply": "Odpowiedź mu",
+            "command": "Polecenie"
+        }
+    },
+    "rules": {
+        "title": "Zasady",
+        "askBeforePosting": "Pytaj przed publikacją",
+        "receivesMail": "Odbieraj e-maile",
+        "whoAnswers": "Kto odpowiada",
+        "chats": "Czytane czaty",
+        "callsAtOnce": "Spotkania naraz",
+        "callsAtOnceValue": "{calls} na {machine, select, small {małej} medium {średniej} large {dużej} other {{machine}}} maszynie",
+        "channels": "Kanały",
+        "groups": "Grupy",
+        "everyPlace": "Wszystkie",
+        "whoCanWrite": "Kto może pisać",
+        "mail": {
+            "open": "Otwarty",
+            "strict": "Ścisły"
+        },
+        "whoAnswersValue": "{senders, plural, =0 {{others, select, everyone {Wszyscy jego coworkerzy} nobody {Nikt} other {{name}}}} one {# nadawca, potem {others, select, everyone {wszyscy jego coworkerzy} nobody {nikt} other {{name}}}} few {# nadawcy, potem {others, select, everyone {wszyscy jego coworkerzy} nobody {nikt} other {{name}}}} many {# nadawców, potem {others, select, everyone {wszyscy jego coworkerzy} nobody {nikt} other {{name}}}} other {# nadawcy, potem {others, select, everyone {wszyscy jego coworkerzy} nobody {nikt} other {{name}}}}}",
+        "chatsValue": "{count, plural, =0 {Wszystkie} one {Ograniczone dla # coworkera} few {Ograniczone dla # coworkerów} many {Ograniczone dla # coworkerów} other {Ograniczone dla # coworkera}}",
+        "noPlace": "Brak"
+    },
+    "triggers": {
+        "addons": "Dodatki",
+        "webhooks": "Webhooki",
+        "new": "Nowy",
+        "newWebhook": "Webhook",
+        "newAddon": "Zdarzenie dodatku",
+        "instructions": "Instrukcje",
+        "none": "Wył.",
+        "settings": "Ustawienia: {name}"
+    },
+    "machineOff": "Maszyna nie odpowiada",
+    "steps": {
+        "domain": "Domena e-mail"
+    }
+}

@@ -1,0 +1,368 @@
+{
+    "title": "Coworkerzy",
+    "loadFailed": "Nie udało się wczytać coworkerów.",
+    "retry": "Ponów",
+    "empty": "Brak coworkerów.",
+    "loadingCoworkers": "Ładowanie coworkerów",
+    "newCoworker": "Nowy coworker",
+    "add": "Dodaj",
+    "untitledBox": "Box bez nazwy",
+    "teammate": "Osoba z zespołu",
+    "conversations": {
+        "empty": "Brak rozmów.",
+        "general": "Ogólny",
+        "loadFailed": "Nie udało się wczytać rozmów.",
+        "retry": "Ponów"
+    },
+    "pinned": {
+        "dragToReorder": "Przeciągnij, aby ułożyć",
+        "done": "Gotowe",
+        "unpin": "Odepnij",
+        "details": "Szczegóły coworkera",
+        "edit": "Edytuj przypięte",
+        "unreadLabel": "{name}, nieprzeczytane",
+        "waitingLabel": "{name}, czeka na ciebie",
+        "mute": "Wycisz: {name}",
+        "unfollow": "Nie śledź zaplanowanych zadań"
+    },
+    "row": {
+        "label": "{name}, {line}",
+        "opensConversation": "Otwiera rozmowę",
+        "pin": "Przypnij",
+        "unpin": "Odepnij",
+        "pinToTop": "Przypnij na górze"
+    },
+    "line": {
+        "paused": "Wstrzymano",
+        "waiting": "Czeka na ciebie",
+        "error": "Coś poszło nie tak",
+        "working": "Pracuje",
+        "workingOn": "Pracuje · {detail}",
+        "asleep": "Śpi",
+        "asleepAbout": "Śpi · {about}",
+        "you": "Ty: {message}"
+    },
+    "state": {
+        "waiting": "Twoja kolej",
+        "error": "Błąd",
+        "doneCount": "Gotowe <number>{count}</number>",
+        "doneLabel": "{count, plural, one {# nieotwarty wynik} few {# nieotwarte wyniki} many {# nieotwartych wyników} other {# nieotwartego wyniku}}"
+    },
+    "foreman": {
+        "askAnything": "Zapytaj o cokolwiek"
+    },
+    "header": {
+        "account": "Konto"
+    },
+    "account": {
+        "contactSupport": "Skontaktuj się z pomocą",
+        "signOut": "Wyloguj się",
+        "subscriptionTitle": "Najpierw anuluj subskrypcję",
+        "subscriptionMessage": "Nadal odnawiane: {workspaces}. Anuluj w Płatnościach na rerun.build, potem usuń konto.",
+        "deleteTitle": "Usunąć konto?",
+        "deleteMessage": "Opuścisz współdzielone workspace’y. Workspace, w którym jesteś tylko ty, przestanie działać na zawsze, razem z coworkerami i plikami. Tego nie można cofnąć.",
+        "delete": "Usuń",
+        "cancel": "Anuluj",
+        "reauthTitle": "Zaloguj się ponownie, aby usunąć konto",
+        "reauthMessage": "Dla bezpieczeństwa usunięcie konta wymaga świeżego logowania. Zaloguj się ponownie i usuń je stąd.",
+        "deleteFailedTitle": "Nie udało się usunąć konta",
+        "deleteFailedMessage": "Spróbuj ponownie za chwilę.",
+        "leaveServerTitle": "Opuścić {host}?",
+        "leaveServerMessage": "Nastąpi wylogowanie, a Rerun otworzy się ponownie w Rerun Cloud.",
+        "leaveServer": "Opuść"
+    },
+    "workspace": {
+        "untitled": "Mój workspace",
+        "menuLabel": "Workspace {name}",
+        "joinFailed": "Nie udało się dołączyć do workspace",
+        "otherServer": "To zaproszenie dotyczy {host}. Zaloguj się na tym serwerze, aby dołączyć."
+    },
+    "section": {
+        "label": "{label}, {count}"
+    },
+    "search": {
+        "title": "Szukaj",
+        "back": "Wstecz",
+        "placeholder": "Szukaj coworkerów i rozmów",
+        "askRerun": "{named, select, yes {Zapytaj: {name}} other {Zapytaj Chief of Staff}}",
+        "quotedAsk": "„{query}”",
+        "coworkers": "Coworkerzy",
+        "conversations": "Rozmowy",
+        "noCoworker": "Brak coworkera o tej nazwie.",
+        "newConversation": "Nowa rozmowa",
+        "hitDetail": "{coworker} · {time}"
+    },
+    "inbox": {
+        "notifications": "Powiadomienia",
+        "bellLabel": "Powiadomienia, {count}",
+        "title": "Czeka na ciebie",
+        "close": "Zamknij",
+        "settings": "Ustawienia powiadomień",
+        "markLabel": "Oznacz powiadomienia jako przeczytane",
+        "markRead": "{count, plural, one {Oznacz # powiadomienie jako przeczytane} few {Oznacz # powiadomienia jako przeczytane} many {Oznacz # powiadomień jako przeczytane} other {Oznacz # powiadomienia jako przeczytane}}",
+        "nothingToMark": "Brak powiadomień do oznaczenia",
+        "clearAll": "{count, plural, one {Wyczyść wszystko, w tym # prośbę} few {Wyczyść wszystko, w tym # prośby} many {Wyczyść wszystko, w tym # próśb} other {Wyczyść wszystko, w tym # prośby}}",
+        "clearAllTitle": "Wyczyścić wszystkie powiadomienia?",
+        "clearAllMessage": "{count, plural, one {# oczekująca prośba zniknie ze skrzynki bez odpowiedzi, a coworker nadal będzie na nią czekać.} few {# oczekujące prośby znikną ze skrzynki bez odpowiedzi, a coworkerzy nadal będą na nie czekać.} many {# oczekujących próśb zniknie ze skrzynki bez odpowiedzi, a coworkerzy nadal będą na nie czekać.} other {# oczekującej prośby zniknie ze skrzynki bez odpowiedzi, a coworkerzy nadal będą na nie czekać.}}",
+        "clearAllConfirm": "Wyczyść",
+        "cancel": "Anuluj",
+        "loadFailed": "Nie udało się wczytać powiadomień.",
+        "retry": "Ponów",
+        "settled": "Wszystko załatwione",
+        "sentences": {
+            "awaiting_question": "{agent} ma do ciebie pytanie",
+            "awaiting_approval": "{agent} czeka na zgodę",
+            "awaiting_connector": "{agent} potrzebuje połączenia z aplikacją",
+            "waiting_human": "{agent} czeka na ciebie",
+            "awaiting_ack": "{agent} ma dla ciebie ważną informację",
+            "error": "{agent}: błąd",
+            "done": "{agent}: koniec uruchomienia"
+        },
+        "row": {
+            "detail": "{agent} · {title}",
+            "label": "{headline}, {detail}",
+            "read": "Przeczytane",
+            "markRead": "Oznacz: przeczytane",
+            "opensConversation": "Otwiera rozmowę"
+        },
+        "mention": {
+            "title": "{name} wspomina o tobie",
+            "detail": "W {agent}: {message}"
+        },
+        "decision": {
+            "approve": "Zatwierdź",
+            "decline": "Odrzuć",
+            "approved": "Zatwierdzono",
+            "declined": "Odrzucono",
+            "sent": "Wysłano: „{answer}”",
+            "failed": "Odpowiedź nie dotarła. Spróbuj ponownie."
+        },
+        "recap": {
+            "open": "Szczegóły"
+        }
+    },
+    "widgets": {
+        "headline": {
+            "both": "{waiting, plural, one {# czeka} few {# czekają} many {# czeka} other {# czeka}} · {working} w pracy",
+            "waiting": "{waiting, plural, one {# czeka} few {# czekają} many {# czeka} other {# czeka}}",
+            "working": "{working} w pracy",
+            "none": "Gotowe",
+            "stopped": "{done, plural, =0 {} one {Gotowe: # · } few {Gotowe: # · } many {Gotowe: # · } other {Gotowe: # · }}Stop: {stopped}"
+        },
+        "crew": "Ekipa",
+        "needsYou": "Czeka",
+        "atWork": "w pracy",
+        "allDone": "gotowe",
+        "you": "Ty",
+        "stopped": "Stop",
+        "done": "Gotowe",
+        "review": "Sprawdź",
+        "minutes": "{count} min",
+        "asks": "{name} pyta",
+        "othersAtWork": "+{count} w pracy"
+    },
+    "watch": {
+        "askChief": "{named, select, yes {Zapytaj: {name}} other {Zapytaj Chief of Staff}}",
+        "atWork": "W pracy",
+        "reply": "Odpisz",
+        "thinking": "Myśli…",
+        "openOnPhone": "Połącz na iPhonie",
+        "others": "{count, plural, one {+# inny czeka} few {+# inne czekają} many {+# innych czeka} other {+# innego czeka}}",
+        "failed": "Wiadomość nie dotarła. Spróbuj ponownie."
+    },
+    "boxes": {
+        "newBox": "Nowy Box",
+        "newCoworkerIn": "Nowy coworker w {box}",
+        "empty": "Brak coworkerów",
+        "count": "{count, plural, one {# coworker} few {# coworkerzy} many {# coworkerów} other {# coworkera}}",
+        "openToAll": "Otwarty dla workspace",
+        "restricted": "Ograniczony",
+        "share": {
+            "open": "Udostępnij coworkerów",
+            "title": "Udostępnij coworkerów",
+            "full": "Maks. coworkerów: {max}",
+            "count": "{count, plural, one {# coworker} few {# coworkerzy} many {# coworkerów} other {# coworkera}}",
+            "all": "Zaznacz wszystko",
+            "none": "Wyczyść",
+            "leftBehind": "{from} przekazuje pracę do {to}",
+            "add": "Dodaj",
+            "continue": "{count, plural, =0 {Dalej} one {Dalej · #} few {Dalej · #} many {Dalej · #} other {Dalej · #}}",
+            "refused": "Nie możesz udostępnić tych coworkerów"
+        },
+        "create": {
+            "title": "Nowy Box",
+            "stage": "Nazwij Box",
+            "nameLabel": "Nazwa",
+            "placeholder": "Marketing",
+            "hint": "Box grupuje coworkerów na tablicy. Wszyscy korzystają z tej samej maszyny.",
+            "submit": "Utwórz Box",
+            "failed": "Nie udało się utworzyć Box"
+        },
+        "waiting": "{count, plural, one {# coworker czeka na ciebie} few {# coworkerzy czekają na ciebie} many {# coworkerów czeka na ciebie} other {# coworkera czeka na ciebie}}"
+    },
+    "machine": {
+        "saturated": {
+            "title": "Maszyna jest przeciążona",
+            "body": "Za dużo działa na niej naraz, więc nie odpowiada. Nadrobi sama, gdy obciążenie spadnie."
+        },
+        "memory": {
+            "title": "Pamięć maszyny jest pełna",
+            "body": "Polecenia są zatrzymywane, gdy kończy się {limit} GB wspólne dla coworkerów. Zamknij zbędne przeglądarki lub dawaj mniejsze kroki."
+        },
+        "cpu": {
+            "title": "Maszyna działa na pełnej mocy",
+            "body": "Wszystkie procesory są zajęte: coworkerzy działają wolniej, a osoby piszące mają priorytet."
+        },
+        "diskFull": {
+            "title": "Dysk maszyny jest prawie pełny"
+        },
+        "diskFilling": {
+            "title": "Dysk maszyny: zajęte {percent}"
+        },
+        "disk": {
+            "body": "Zajęte {used} z {total} GB. Usuń pliki, których coworkerzy już nie potrzebują.",
+            "open": "Otwiera to, co zapełnia dysk"
+        }
+    },
+    "machineRecap": {
+        "title": "Maszyna pełna {duration}",
+        "details": "w ostatnich 24 h{count, plural, =0 {} one { · # zadanie nieudane} few { · # zadania nieudane} many { · # zadań nieudanych} other { · # zadania nieudanego}}",
+        "dismiss": "Zamknij"
+    },
+    "rewind": {
+        "title": "Twój Rewind {year} jest gotowy",
+        "body": "Rok twojego zespołu w około minutę.",
+        "dismiss": "Ukryj",
+        "failed": "Nie udało się otworzyć Rewind.",
+        "publicTitle": "Upublicznić twój Rewind?",
+        "publicBody": "Każdy z linkiem zobaczy historię twojego roku: godziny, uruchomienia, coworkerów i aplikacje. Wspomnienia z roku zostają prywatne. Link można wyłączyć w każdej chwili.",
+        "publicConfirm": "Upublicznij",
+        "cancel": "Anuluj",
+        "shareFailed": "Nie udało się zmienić linku. Spróbuj ponownie.",
+        "downloadFailed": "Nie udało się utworzyć karty. Spróbuj ponownie."
+    },
+    "split": {
+        "pick": "Wybierz coworkera po lewej."
+    },
+    "welcomeBack": {
+        "title": "Kopę lat!",
+        "titleNamed": "Kopę lat, {name}!",
+        "ready": "Miło cię znów widzieć",
+        "readyNamed": "Miło cię znów widzieć, {name}",
+        "stage": {
+            "machine": "Przygotowujemy workspace",
+            "data": "Układamy wszystko na miejsce",
+            "agents": "Budzimy coworkerów",
+            "ready": "Wszystko jest tak, jak przedtem",
+            "waiting": "Trwa to trochę dłużej, otworzy się samo",
+            "failed": "Pomagamy mu, wróć za chwilę"
+        }
+    },
+    "machineState": {
+        "backup": {
+            "title": "Trwa nocna kopia zapasowa",
+            "description": "Coworkerzy śpią, gdy zapisujemy ich dane."
+        },
+        "updating": {
+            "title": "Aktualizacja maszyny",
+            "description": "Coworkerzy dostają najnowszy silnik."
+        },
+        "restarting": {
+            "title": "Restart maszyny",
+            "description": "Coworkerzy obudzą się za chwilę."
+        },
+        "archived": {
+            "title": "Maszyna jest w archiwum",
+            "description": "Coworkerzy i ich dane są bezpieczni."
+        },
+        "restoring": {
+            "title": "Przywracanie maszyny",
+            "description": "Najpierw wrócą dane, potem obudzą się coworkerzy."
+        },
+        "back": {
+            "title": "Maszyna znów działa",
+            "description": "Coworkerzy znów nie śpią."
+        },
+        "eta": "Wróci za około {minutes, plural, one {# minutę} few {# minuty} many {# minut} other {# minuty}}",
+        "etaSoon": "Wróci za chwilę",
+        "etaUnknown": "Wróci za kilka minut",
+        "tile": {
+            "backup": "Śpi podczas kopii",
+            "updating": "Śpi podczas aktualizacji",
+            "restarting": "Budzi się po restarcie",
+            "archived": "W archiwum z maszyną",
+            "restoring": "Budzi się"
+        },
+        "composer": "Wiadomość wyślesz, gdy maszyna wróci."
+    },
+    "rail": {
+        "menu": "Menu",
+        "close": "Zamknij menu",
+        "workspaceSection": "Workspace",
+        "moreSection": "Więcej",
+        "coworkers": "Coworkerzy",
+        "brain": "Brain",
+        "vault": "Vault i konektory",
+        "settings": "Ustawienia",
+        "support": "Pomoc i wsparcie",
+        "switchWorkspace": "Workspace {name}, zmień workspace",
+        "account": "Konto, {name}",
+        "plan": "{plan, select, free {Darmowy} lifetime {Dożywotni} lifetime_restricted {Dożywotni} organization {Organizacja} other {Pro}}",
+        "noPlan": "Brak planu",
+        "planAndCoworkers": "{plan} · {count, plural, one {# coworker} few {# coworkerzy} many {# coworkerów} other {# coworkera}}",
+        "inviteFriends": "Zaproś znajomych"
+    },
+    "referral": {
+        "title": "Zaproś znajomych",
+        "offer": "Daj znajomej osobie miesiąc {brand} Pro. Gdy przejdzie na Pro, też dostaniesz miesiąc. Maksymalnie miesięcy: {cap}.",
+        "scratch": "Zdrap, aby zobaczyć link",
+        "reveal": "Pokaż mój link",
+        "copyLink": "Kopiuj {link}",
+        "shareMessage": "Miesiąc {brand} Pro ode mnie: {link}",
+        "follow": "Twoje polecenia",
+        "monthsEarned": "Zdobyte miesiące",
+        "monthsOf": "{earned} z {cap}",
+        "monthsLabel": "Darmowe miesiące: {earned} z {cap}",
+        "capped": "Komplet miesięcy: {cap}. Twój link nadal daje znajomym miesiąc.",
+        "empty": "Tu pojawią się osoby, które założą konto z twojego linku.",
+        "more": "{count, plural, one {+# inny} few {+# inne} many {+# innych} other {+# innego}}",
+        "status": {
+            "subscribed": "+1 miesiąc",
+            "trial": "Okres próbny",
+            "signed_up": "Rejestracja",
+            "canceled": "Anulowano"
+        },
+        "loadFailed": "Nie udało się wczytać poleceń",
+        "retry": "Spróbuj ponownie"
+    },
+    "share": {
+        "more": "Udostępnij",
+        "messages": "Wiadomości",
+        "whatsapp": "WhatsApp",
+        "mail": "Poczta",
+        "save": "Zapisz",
+        "copy": "Kopiuj",
+        "copyLink": "Kopiuj link",
+        "saved": "Zapisano obraz",
+        "copied": "Skopiowano link"
+    },
+    "whatsNew": {
+        "skip": "Pomiń",
+        "done": "Gotowe"
+    },
+    "templates": {
+        "fromTemplate": "Z szablonu",
+        "title": "Szablony",
+        "empty": "Brak szablonów",
+        "install": "Instaluj",
+        "installNamed": "Instaluj: {title}",
+        "installing": "Instalowanie…",
+        "failed": "Nie udało się zainstalować szablonu",
+        "loadFailed": "Nie udało się wczytać szablonów",
+        "alreadyInstalled": "„{title}” już jest na tablicy",
+        "open": "Otwórz",
+        "landed": "{count, plural, one {Na tablicy jest # nowy coworker z „{title}”} few {Na tablicy są nowi coworkerzy (#) z „{title}”} many {Na tablicy jest # nowych coworkerów z „{title}”} other {Na tablicy jest # nowego coworkera z „{title}”}}",
+        "notImported": "Nie udało się zaimportować: {name}.",
+        "inactiveCount": "{count, plural, one {# z nich jest nieaktywny: plan nie ma wolnego miejsca na coworkera.} few {# z nich są nieaktywni: plan nie ma wolnego miejsca na coworkera.} many {# z nich jest nieaktywnych: plan nie ma wolnego miejsca na coworkera.} other {# z nich jest nieaktywnych: plan nie ma wolnego miejsca na coworkera.}}"
+    }
+}

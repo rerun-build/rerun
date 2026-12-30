@@ -1,0 +1,423 @@
+{
+    "preferences": {
+        "title": "Preferencje",
+        "yourAccount": "Twoje konto",
+        "workspace": "Workspace",
+        "aiProviders": "Dostawcy AI",
+        "appearance": "Wygląd",
+        "appearanceSystem": "System",
+        "appearanceLight": "Jasny",
+        "appearanceDark": "Ciemny",
+        "holidayTheme": "Motyw świąteczny",
+        "groupRecent": "Ostatnie",
+        "groupByBox": "Wg Box",
+        "groupConversations": "Rozmowy",
+        "linksBrowser": "Przeglądarka",
+        "linksRerun": "{brand}",
+        "language": "Język",
+        "notifications": "Powiadomienia",
+        "pushOff": "Push wył.",
+        "storage": "Pamięć dyskowa",
+        "computers": "Komputery",
+        "contactSupport": "Skontaktuj się z pomocą",
+        "privacy": "Polityka prywatności",
+        "terms": "Regulamin",
+        "version": "Wersja",
+        "environment": "Środowisko",
+        "signOut": "Wyloguj się",
+        "deleteAccount": "Usuń konto",
+        "server": "Serwer",
+        "voice": "Głos w rozmowie",
+        "microphone": "Mikrofon",
+        "microphoneSystem": "Automatycznie",
+        "appLock": "Blokada",
+        "openLinks": "Otwieraj linki",
+        "coworkerList": "Lista coworkerów",
+        "email": "E-mail"
+    },
+    "notifications": {
+        "title": "Powiadomienia",
+        "saveFailed": "Nie zapisano",
+        "tryAgainShortly": "Spróbuj ponownie za chwilę.",
+        "loadFailed": "Nie udało się wczytać ustawień. Spróbuj ponownie za chwilę.",
+        "push": {
+            "label": "Powiadomienia push",
+            "off": "Wył.",
+            "turnOn": "Włącz",
+            "openSettings": "{platform, select, android {Ustawienia Androida} other {Ustawienia iOS}}",
+            "footnote": "{platform, select, android {Nic z poniższych nie dotrze na ten telefon bez włączonego push.} other {Nic z poniższych nie dotrze na tego iPhone’a bez włączonego push.}}",
+            "workspaceOn": "{platform, select, android {Ten telefon dzwoni dla {workspace}. Każdy workspace ma własny przełącznik.} other {Ten iPhone dzwoni dla {workspace}. Każdy workspace ma własny przełącznik.}}",
+            "workspaceOff": "{platform, select, android {Nic z {workspace} nie dotrze na ten telefon, dopóki push tu nie jest włączony.} other {Nic z {workspace} nie dotrze na tego iPhone’a, dopóki push tu nie jest włączony.}}"
+        },
+        "channels": {
+            "messages": {
+                "name": "Wiadomości coworkerów",
+                "description": "Gdy coworker czeka na ciebie lub chce coś przekazać."
+            },
+            "silent": {
+                "name": "Skończone zadania",
+                "description": "Gdy coworker skończy zadanie, bez dźwięku."
+            },
+            "crew": {
+                "name": "Ekipa w pracy",
+                "description": "Kto pracuje i kto czeka na ciebie, na górze, dopóki trwa."
+            }
+        },
+        "scopeTitle": "Powiadamiaj o",
+        "recommended": "Polecane",
+        "scopes": {
+            "everything": {
+                "label": "Wszystko",
+                "detail": "Każde uruchomienie w workspace, bez względu na to, kto je zaczął."
+            },
+            "mine": {
+                "label": "Moje i obserwowane",
+                "detail": "Twoje uruchomienia, rozmowy z twoim udziałem, obserwowani coworkerzy."
+            },
+            "needed": {
+                "label": "Tylko gdy trzeba",
+                "detail": "Pytania, zgody i błędy w twoich uruchomieniach. Zakończone nie powiadamia."
+            },
+            "nothing": {
+                "label": "Nic",
+                "detail": "Samodzielnie zaglądam do skrzynki."
+            }
+        },
+        "email": {
+            "label": "E-mail",
+            "footnote": "Gdy trzeba cię, a nie ma cię w aplikacji. Jeden e-mail na zdarzenie, maks. 3 dziennie."
+        },
+        "perCoworker": {
+            "title": "Dla coworkerów",
+            "add": "Dodaj coworkera",
+            "pickTitle": "Dotrze do ciebie każde jego uruchomienie",
+            "cancel": "Anuluj",
+            "empty": "Wszystkich coworkerów obowiązuje reguła powyżej.",
+            "detail": "Ustawisz to też w szczegółach coworkera.",
+            "rowLabel": "{name}, {value}",
+            "followsTasks": "Śledzi zadania",
+            "yourSetting": "Twoje ustawienie"
+        },
+        "accountEmails": {
+            "title": "E-maile o koncie",
+            "billing": "Okres próbny i płatności",
+            "product": "Nowości w produkcie"
+        },
+        "modes": {
+            "default": {
+                "label": "Domyślne",
+                "hint": "Według twojego ustawienia."
+            },
+            "everything": {
+                "label": "Cała aktywność",
+                "hint": "Każde uruchomienie, czyjekolwiek."
+            },
+            "muted": {
+                "label": "Wyciszony",
+                "hint": "Nic. Tablica nadal to pokazuje."
+            }
+        },
+        "coworker": {
+            "title": "Powiadomienia: {name}",
+            "yourSetting": "Twoje ustawienie",
+            "quotedScope": "„{scope}”",
+            "follow": "Śledź zaplanowane zadania",
+            "nothingScheduled": "Nic nie zaplanowano.",
+            "scheduled": "Zaplanowane: {count}. Dotrą do ciebie jak twoje uruchomienia.",
+            "reachYou": "Dotrą do ciebie jak twoje uruchomienia.",
+            "tasksTitle": "Zaplanowane zadania",
+            "tasksFailed": "Nie udało się wczytać zadań. Spróbuj ponownie za chwilę.",
+            "taskSwitch": "Powiadamiaj: {name}",
+            "muted": "Wyciszono: {name}."
+        },
+        "actions": {
+            "approve": "Zatwierdź",
+            "deny": "Odrzuć",
+            "answer": "Odpowiedz",
+            "reply": "Odpisz",
+            "open": "Otwórz",
+            "replyPlaceholder": "Twoja odpowiedź",
+            "send": "Wyślij"
+        },
+        "receipts": {
+            "approve": "Zatwierdzono. {agent} już działa.",
+            "deny": "Odrzucono. {agent} tego nie zrobi.",
+            "reply": "Wysłano. {agent} już działa.",
+            "failed": "Nie wysłano: {reason}",
+            "signedOut": "Otwórz {brand} i zaloguj się.",
+            "fallbackAgent": "Twój coworker"
+        }
+    },
+    "storage": {
+        "title": "Pamięć dyskowa",
+        "of": "z {total}",
+        "free": "{percent} · wolne {free}",
+        "measured": "Zmierzono {ago}",
+        "measuring": "Mierzenie dysku…",
+        "tabs": {
+            "overview": "Przegląd",
+            "files": "Duże pliki"
+        },
+        "freeNow": "Zwolnij {size}",
+        "overview": "Co zapełnia dysk",
+        "kinds": {
+            "coworker": "Coworkerzy",
+            "shared": "Pliki wspólne",
+            "brain": "Brain",
+            "uploads": "Pliki z czatów",
+            "caches": "Pamięć podręczna",
+            "logs": "Logi",
+            "system": "System"
+        },
+        "hints": {
+            "coworker": "Ich pliki, bazy, pamięć i umiejętności",
+            "shared": "Wspólny folder i baza",
+            "brain": "Strony firmy i wspólne umiejętności",
+            "uploads": "Pliki wysłane na czatach",
+            "caches": "Pobrane instalatory, wrócą w razie potrzeby",
+            "logs": "Zapisy silnika i poleceń",
+            "system": "Potrzebne do działania maszyny"
+        },
+        "parts": {
+            "files": "Pliki",
+            "database": "Baza danych",
+            "memory": "Pamięć",
+            "skills": "Umiejętności",
+            "browser": "Przeglądarka"
+        },
+        "otherCoworkers": "Inni coworkerzy",
+        "grew": "+{size} w tym tygodniu",
+        "empty": "Nic dużego",
+        "clear": "Wyczyść",
+        "delete": "Usuń",
+        "cancel": "Anuluj",
+        "confirm": {
+            "deleteTitle": "Usunąć: {name}?",
+            "deleteBody": "Zwolni to {size}. Tego nie można cofnąć.",
+            "deleteFolderBody": "Folder zniknie z całą zawartością i zwolni {size}. Tego nie można cofnąć.",
+            "clearTitle": "Wyczyścić: {name}?",
+            "clearBody": "Zwolni to {size}. Coworkerzy pobiorą potrzebne rzeczy przy następnej instalacji.",
+            "clearLogsBody": "Zwolni to {size}."
+        },
+        "freeAdminOnly": "Miejsce może zwolnić tylko administrator workspace.",
+        "freeFailed": "Nie udało się zwolnić miejsca. Spróbuj ponownie za chwilę.",
+        "error": {
+            "noEngine": {
+                "title": "Brak maszyny",
+                "description": "Pamięć pojawi się, gdy maszyna workspace uruchomi pierwszego coworkera."
+            },
+            "unreachable": {
+                "title": "Pamięć jest teraz niedostępna",
+                "description": "Maszyna workspace nie odpowiedziała. Spróbuj ponownie za chwilę."
+            },
+            "outdated": {
+                "title": "Pamięć wymaga nowszej maszyny",
+                "description": "Maszyna workspace ma starszą wersję. Pamięć pojawi się po aktualizacji."
+            }
+        }
+    },
+    "computers": {
+        "title": "Komputery",
+        "loadFailed": "Nie udało się wczytać komputerów",
+        "empty": "Brak połączonych komputerów",
+        "perCoworker": "Dla coworkerów",
+        "everyoneElse": "Pozostali coworkerzy: {mode}",
+        "add": "Dodaj coworkera",
+        "modeOf": "Tryb zgód: {name}",
+        "durationOf": "Jak długo {name} ma swój tryb",
+        "remove": "Wróć do trybu komputera",
+        "modes": {
+            "ask": {
+                "label": "Pytaj zawsze",
+                "description": "Każde polecenie czeka na zgodę"
+            },
+            "remember": {
+                "label": "Pytaj i pamiętaj",
+                "description": "Zaufanym programom możesz zezwalać zawsze"
+            },
+            "full": {
+                "label": "Pełny dostęp",
+                "description": "Działa bez pytania, poza wrażliwymi folderami"
+            }
+        },
+        "durations": {
+            "none": "Bez końca",
+            "hour": "Na 1 godzinę",
+            "tonight": "Do wieczora",
+            "week": "Na 7 dni"
+        },
+        "noEnd": "Bez końca",
+        "endsIn": "{unit, select, minute {Koniec za {count} min} hour {Koniec za {count} godz.} other {Koniec za {count} dni}}",
+        "ended": "Koniec",
+        "exclusions": "Zawsze pyta",
+        "exclusionPlaceholder": "git push, ~/.ssh…",
+        "stopAsking": "Nie pytaj już o {label}",
+        "managersOnly": "Zmieni to tylko administrator lub osoba, która połączyła komputer",
+        "needsEngine": "Dostępne, gdy maszyna workspace odpowie",
+        "link": "Połącz komputer",
+        "linkHint": "Otwórz ten link na komputerze, aby zainstalować {brand}"
+    },
+    "voice": {
+        "title": "Głos w rozmowie",
+        "phone": "Głos telefonu",
+        "preview": "Cześć, tu {name}. Co mogę dla ciebie zrobić?",
+        "previewPhone": "Cześć, to głos twojego telefonu. Co mogę dla ciebie zrobić?"
+    },
+    "appearance": {
+        "title": "Wygląd",
+        "chatTheme": "Motyw czatu",
+        "coworkerColor": "Kolor coworkera",
+        "brandColor": "Fiolet {brand}",
+        "ink": "Atrament",
+        "wallpaper": "Tapeta",
+        "wallpaperNone": "Brak",
+        "wallpaperMine": "Moje zdjęcie",
+        "wallpaperChoose": "Wybierz",
+        "wallpaperChange": "Zmień",
+        "avatar": "Awatar",
+        "avatarSize": "Rozmiar",
+        "avatarBackdrop": "Tło",
+        "small": "Mały",
+        "medium": "Średni",
+        "large": "Duży",
+        "backdropSystem": "System",
+        "backdropNone": "Brak",
+        "text": "Tekst",
+        "textSize": "Rozmiar tekstu",
+        "textSmall": "Mały",
+        "textDefault": "Domyślny",
+        "textLarge": "Duży",
+        "contextGauge": "Licznik kontekstu",
+        "mode": "Tryb",
+        "previewMine1": "Możesz wrócić do Clary w sprawie wyceny?",
+        "previewTheirs1": "Gotowe. Rano poszła wiadomość, odpowie przed wieczorem.",
+        "previewMine2": "Świetnie, dzięki!"
+    },
+    "lock": {
+        "title": "Blokada",
+        "toggle": "{biometry, select, face {Blokada Face ID} touch {Blokada Touch ID} fingerprint {Blokada odciskiem palca} other {Blokada kodem}}",
+        "refused": "{brand} nie ma dostępu do Face ID.",
+        "refusedHint": "Zezwól na to w Ustawieniach iPhone’a i spróbuj ponownie.",
+        "openSettings": "Otwórz Ustawienia",
+        "noScreenLock": "Telefon nie ma blokady ekranu.",
+        "after": "Blokuj",
+        "immediately": "Od razu",
+        "afterMinutes": "{minutes, plural, one {Po # minucie} few {Po # minutach} many {Po # minutach} other {Po # minuty}}",
+        "afterHour": "Po 1 godzinie",
+        "locked": "{brand}: blokada",
+        "failed": "{biometry, select, face {Face ID cię nie rozpoznaje.} touch {Touch ID cię nie rozpoznaje.} fingerprint {Nie rozpoznano odcisku palca.} other {Nie udało się.}} Spróbuj ponownie.",
+        "lockout": "{biometry, select, face {Face ID} touch {Touch ID} fingerprint {Odblokowanie palcem} other {Odblokowywanie}}: blokada po zbyt wielu próbach. Odblokuj telefon kodem i wróć.",
+        "unlock": "{biometry, select, face {Odblokuj Face ID} touch {Odblokuj Touch ID} fingerprint {Odblokuj palcem} other {Odblokuj}}",
+        "retry": "{biometry, select, face {Ponów Face ID} touch {Ponów Touch ID} other {Spróbuj ponownie}}",
+        "signOut": "Wyloguj się",
+        "prompt": "Odblokuj {brand}",
+        "cancel": "Anuluj"
+    },
+    "machine": {
+        "title": "Maszyna",
+        "name": "{size, select, small {Mała maszyna} medium {Średnia maszyna} large {Duża maszyna} other {Maszyna}}",
+        "specs": "{vcpus} vCPU · {memory} GB",
+        "state": {
+            "running": "Działa",
+            "memory": "Mało pamięci",
+            "disk": "Dysk się zapełnia",
+            "full": "Na pełnej mocy",
+            "backup": "Kopia zapasowa",
+            "updating": "Aktualizacja",
+            "restarting": "Restart",
+            "archived": "W archiwum",
+            "restoring": "Przywracanie"
+        },
+        "meter": {
+            "disk": "Dysk",
+            "memory": "Pamięć",
+            "cpu": "CPU"
+        },
+        "upgrade": "Większa maszyna",
+        "update": {
+            "action": "Aktualizuj workspace",
+            "scheduled": "Aktualizacja w planie",
+            "available": "Jest aktualizacja",
+            "failed": "Aktualizacja przerwana",
+            "confirmTitle": "Zaktualizować workspace?",
+            "confirmDescription": "Maszyna uruchomi się ponownie, to kilka sekund. Trwająca praca się zatrzyma.",
+            "confirm": "Aktualizuj"
+        }
+    },
+    "addOns": {
+        "title": "Dodatki",
+        "name": {
+            "linkedin": "LinkedIn Pro",
+            "whatsapp": "WhatsApp Pro",
+            "email": "E-mail",
+            "meetings": "Spotkania",
+            "slack": "Slack",
+            "telegram": "Telegram",
+            "x": "X"
+        },
+        "hint": {
+            "linkedin": "Pozyskuj z LinkedIn",
+            "whatsapp": "Odpisuj w WhatsApp",
+            "email": "Adres dla każdego coworkera",
+            "meetings": "Coworkerzy dołączają do spotkań",
+            "slack": "Coworkerzy dołączają do Slack",
+            "telegram": "Bot Telegram dla każdego coworkera",
+            "x": "Publikuj na X"
+        },
+        "accounts": "{count, plural, =0 {Brak} one {# konto} few {# konta} many {# kont} other {# konta}}",
+        "signedOut": "{count, plural, one {# wylogowane} few {# wylogowane} many {# wylogowanych} other {# wylogowanego}}",
+        "coworkers": "{count, plural, =0 {Brak coworkerów} one {# coworker} few {# coworkerzy} many {# coworkerów} other {# coworkera}}",
+        "connection": "Połączenie",
+        "usedBy": "Korzystają",
+        "domain": "Domena",
+        "wakes": "Budzi się przy",
+        "wakesOn": "Budzi się przy: {event}",
+        "events": {
+            "message": "Nowa wiadomość",
+            "invitationReceived": "Otrzymane zaproszenie",
+            "invitationAccepted": "Przyjęte zaproszenie",
+            "mail": "Nowy e-mail",
+            "meetingInvite": "Zaproszenie na spotkanie",
+            "dm": "Wiadomość prywatna",
+            "mention": "Wzmianka",
+            "thread": "Odpowiedź w jego wątku",
+            "reply": "Odpowiedź mu",
+            "command": "Polecenie"
+        },
+        "cost": {
+            "title": "Koszt",
+            "free": "Za darmo",
+            "included": "W cenie",
+            "monthly": "Miesięcznie",
+            "credits": "Kredyty za użycie",
+            "credit": "{credits, plural, one {# kredyt} few {# kredyty} many {# kredytów} other {# kredytu}}",
+            "rates": {
+                "post": "Post",
+                "postWithLink": "Post z linkiem",
+                "dm": "Wysłanie DM",
+                "dmRead": "Odczyt DM",
+                "postRead": "Odczyt posta",
+                "userRead": "Odczyt profilu"
+            }
+        },
+        "mailOff": "Ten workspace nie odbiera e-maili.",
+        "unreached": "Adres e-mail wyłączony",
+        "machineOff": "Maszyna nie odpowiada",
+        "moreOnWeb": "Więcej ustawień na {host}",
+        "saveFailed": "Nie zapisano"
+    },
+    "email": {
+        "title": "E-mail",
+        "domain": "Domena",
+        "coworkers": "Coworkerzy",
+        "status": {
+            "pending": "Czeka na DNS",
+            "verified": "Zweryfikowano",
+            "error": "Błąd kontroli"
+        },
+        "problems": {
+            "records": "Rekordów jeszcze nie ma lub są błędne. Sprawdź je w aplikacji webowej.",
+            "removed": "Ta domena nie jest już skonfigurowana. Usuń ją i dodaj ponownie w aplikacji webowej."
+        }
+    }
+}

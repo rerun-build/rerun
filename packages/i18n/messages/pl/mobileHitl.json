@@ -1,0 +1,211 @@
+{
+    "actions": {
+        "notNow": "Nie teraz",
+        "explain": "Wyjaśnij",
+        "skip": "Pomiń",
+        "connect": "Połącz",
+        "connectNew": "Nowe konto",
+        "connecting": "Łączenie…",
+        "continue": "Kontynuuj",
+        "signInAgain": "Zaloguj ponownie",
+        "loading": "Ładowanie…",
+        "openOnWeb": "Otwórz w sieci",
+        "back": "Wstecz",
+        "confirm": "Potwierdź",
+        "send": "Wyślij",
+        "next": "Dalej",
+        "save": "Zapisz",
+        "saving": "Zapisywanie…"
+    },
+    "pending": {
+        "question": "{count, plural, =0 {Pytanie czeka} one {Pytanie czeka} few {# pytania czekają} many {# pytań czeka} other {# pytania czeka}}",
+        "approval": "{count, plural, =0 {Wymagana zgoda} one {Wymagana zgoda} few {Wymagane # zgody} many {Wymaganych # zgód} other {Wymagane # zgody}}",
+        "secret": "{count, plural, =0 {Potrzebne dane dostępowe} one {Potrzebne dane dostępowe} few {Potrzebne # dane dostępowe} many {Potrzebnych # danych dostępowych} other {Potrzebne # danej dostępowej}}",
+        "mcpNamed": "Zaloguj się: {name}",
+        "mcp": "Wymagane logowanie",
+        "service": "{count, plural, =0 {Aplikacja do połączenia} one {Aplikacja do połączenia} few {# aplikacje do połączenia} many {# aplikacji do połączenia} other {# aplikacji do połączenia}}",
+        "takeover": "Twoja kolej na ekranie",
+        "jumpTo": "{label}, przejdź",
+        "spend": "Wydatek do zgody",
+        "computer": "Zatwierdź polecenie na #{computer}",
+        "computerLink": "Połącz swój komputer",
+        "feature": "Prośba do zespołu Rerun",
+        "health": "Udostępnij dane o zdrowiu"
+    },
+    "alert": {
+        "label": "Powiadomienie",
+        "heldLabel": "Wiadomość wstrzymana",
+        "runAnyway": "Uruchom mimo to",
+        "failed": "Nie oznaczono. Spróbuj ponownie.",
+        "marking": "Oznaczanie…",
+        "markAsRead": "Oznacz: przeczytane"
+    },
+    "approval": {
+        "label": "Wymagana zgoda",
+        "approved": "Zatwierdzono",
+        "approve": "Zatwierdź",
+        "waitingFor": "Czeka na: {name}",
+        "onlyApprover": "Odpowiedzieć może tylko {name}"
+    },
+    "decline": {
+        "placeholder": "Dlaczego nie? (opcjonalnie)",
+        "reason": "Powód"
+    },
+    "fallback": {
+        "replyBelow": "Odpowiedz poniżej lub",
+        "typeOnWeb": "Wpisz to w {brand} w sieci, nigdy na tym czacie.",
+        "needsYou": "{name} czeka na ciebie"
+    },
+    "steps": {
+        "previous": "Poprzedni krok",
+        "next": "Następny krok",
+        "goTo": "Przejdź do kroku {step} z {count}",
+        "position": "{step} / {count}"
+    },
+    "mcp": {
+        "label": "Wymagane logowanie",
+        "connected": "Połączono",
+        "signInNeeded": "Wymagane logowanie",
+        "unreachable": "Niedostępny",
+        "customServer": "Własny serwer MCP",
+        "customServerAt": "Własny serwer MCP · {host}",
+        "signInTo": "Zaloguj się: {name}",
+        "loadFailed": "Nie udało się wczytać serwera. Połącz go w sieci lub pomiń."
+    },
+    "question": {
+        "dismiss": "Zamknij pytania",
+        "selectAll": "Zaznacz wszystkie pasujące",
+        "typeAnswer": "Wpisz odpowiedź…",
+        "somethingElse": "Coś innego",
+        "yourAnswer": "Twoja odpowiedź",
+        "record": "Odpowiedz głosem",
+        "useRecording": "Użyj nagrania",
+        "discardRecording": "Odrzuć nagranie",
+        "retryRecording": "Ponów transkrypcję",
+        "uploadFailed": "Nie udało się załączyć plików. Spróbuj ponownie."
+    },
+    "secret": {
+        "labelOne": "Potrzebne dane dostępowe",
+        "labelMany": "Potrzebne dane dostępowe",
+        "dismiss": "Zamknij prośbę o dane",
+        "storedAs": "Zapisane jako {key}",
+        "alreadySaved": "Już zapisano. Wpisz, aby zastąpić",
+        "paste": "Wklej wartość",
+        "whereToFind": "Gdzie to znaleźć",
+        "storedNote": "Zapisane w Box jako zmienna coworkera. Nigdy nie trafia do modelu.",
+        "vaultNote": "Zapisane w Vault twojego workspace. Nigdy nie trafia do modelu.",
+        "saveFailed": "Nie udało się zapisać danych dostępowych"
+    },
+    "service": {
+        "label": "Aplikacja do połączenia",
+        "loadFailed": "Nie udało się wczytać aplikacji. Połącz je w sieci lub pomiń.",
+        "loading": "Ładowanie aplikacji…",
+        "webOnly": "W tej aplikacji konto wybiera się w sieci. Połącz ją tam lub pomiń.",
+        "connectFailed": "Nie udało się połączyć aplikacji",
+        "connected": "Połączono: {name}",
+        "notFound": "Brak w katalogu, pominięto.",
+        "skipped": "Pominięto.",
+        "orFree": "Lub za darmo",
+        "useComputer": "Użyj {site} na komputerze",
+        "onComputer": "Na komputerze, w {site}. Otworzę stronę i przekażę ci logowanie."
+    },
+    "receipts": {
+        "cancelled": {
+            "question": "Pominięto pytania",
+            "service": "Zamknięto konfigurację aplikacji",
+            "secret": "Odmowa udostępnienia kluczy",
+            "mcp": "Pominięto logowanie",
+            "takeover": "Przeglądarka zostaje u coworkera",
+            "feature": "Nie wysłano prośby",
+            "computerLink": "Na razie niepołączony",
+            "health": "Dane o zdrowiu: na razie nieudostępnione"
+        },
+        "answer": "Odpowiedź",
+        "answers": "Odpowiedzi",
+        "answeredCount": "Odpowiedzi: {answered} z {total}",
+        "skipped": "Pominięto",
+        "approval": "Zgoda",
+        "approvals": "Zgody",
+        "approvalCount": "Zatwierdzone: {approved}, nie teraz: {declined}",
+        "approved": "Zatwierdzono",
+        "notNow": "Nie teraz",
+        "quotedNote": "„{note}”",
+        "connected": "Połączono",
+        "notReconnected": "Nie połączono ponownie",
+        "notFound": "Nie znaleziono",
+        "onComputer": "Na komputerze",
+        "inSite": "{name}, w {site}",
+        "apps": "Aplikacje",
+        "appsConnected": "Połączono {connected} z {total}",
+        "instead": "{name} (zamiast: {replaced})",
+        "keys": "Klucze",
+        "keysStored": "Zapisano {stored} z {total}",
+        "stored": "Zapisano",
+        "storedOnBox": "Zapisane w Box. Coworker widzi tylko nazwy.",
+        "storedInVault": "Zapisane w Vault. Chief of Staff widzi tylko nazwy.",
+        "mcpServer": "Serwer MCP",
+        "handedBackOn": "Oddano przeglądarkę na stronie {url}",
+        "handedBack": "Oddano przeglądarkę",
+        "spend": "Płatne dane",
+        "approvedOnce": "Zatwierdzono raz",
+        "alwaysAllowed": "Zawsze dozwolone",
+        "featureSent": "Wysłano do zespołu Rerun: {title}",
+        "computerLinked": "Połączono #{handle}"
+    },
+    "spend": {
+        "estimatedTotal": "Szacowana suma",
+        "creditsUnit": "{count, plural, one {kredyt} few {kredyty} many {kredytów} other {kredytu}}",
+        "creditsShort": "Masz tylko {amount} {count, plural, one {kredyt} few {kredyty} many {kredytów} other {kredytu}}: dodaj kredyty w sieci lub wybierz „Nie teraz”.",
+        "alwaysAllow": "Zawsze zezwalaj",
+        "approveOnce": "Zatwierdź raz",
+        "addCredits": "Dodaj kredyty",
+        "alwaysAllowFailed": "Nie udało się włączyć „Wydawaj bez pytania”. Ta zgoda nadal obowiązuje, do wysokości szacunku."
+    },
+    "computer": {
+        "runOn": "Uruchom na #{computer}",
+        "filesOn": "Użyj plików na #{computer}",
+        "deny": "Odrzuć",
+        "allow": "Zezwól",
+        "alwaysProgram": "Zawsze zezwalaj: {program}",
+        "alwaysFolder": "Zawsze zezwalaj na ten folder",
+        "interpreterWarning": "Stała zgoda na {program} obejmuje każdy kod, który uruchomi",
+        "alwaysFailed": "Nie udało się zapisać reguły na komputerze: zezwolono ten jeden raz.",
+        "inFolder": "W {folder}",
+        "folderNote": "„Zawsze” obejmuje każdy plik w {folder}",
+        "screen": {
+            "title": "Użyj {app} na #{computer}",
+            "titleBy": "{coworker} chce użyć {app} na #{computer}",
+            "note": "Do końca pracy używa twojej myszy i klawiatury. Porusz myszą, aby je odzyskać.",
+            "routinesOff": "Rutyny nadal z niej nie skorzystają: ten komputer działa tylko, gdy ktoś jest na czacie",
+            "once": "Zezwól raz",
+            "longer": "Zezwól na dłużej",
+            "allWindows": "Wszystkie okna {app}",
+            "hour": "Na 1 godzinę",
+            "tonight": "Do wieczora",
+            "always": "Zawsze",
+            "cancel": "Anuluj"
+        },
+        "mcp": {
+            "title": "Uruchomić {server} na #{computer}?",
+            "exact": "Tylko dokładnie to polecenie",
+            "hidden": "Ukryta wartość",
+            "vault": "Vault",
+            "allow": "Zezwól na start",
+            "failed": "Nie zapisano na komputerze. Spróbuj ponownie."
+        }
+    },
+    "feature": {
+        "kinds": {
+            "feature": "Funkcja",
+            "bug": "Błąd",
+            "improvement": "Ulepszenie"
+        },
+        "today": "<strong>Już dziś:</strong> {workaround}",
+        "edit": "Edytuj",
+        "done": "Gotowe",
+        "send": "Wyślij do zespołu",
+        "titleLabel": "Tytuł",
+        "descriptionLabel": "Opis",
+        "sendFailed": "Nie udało się wysłać prośby. Spróbuj ponownie."
+    }
+}

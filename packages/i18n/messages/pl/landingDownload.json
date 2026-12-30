@@ -1,0 +1,62 @@
+{
+    "title": "Pobierz aplikację Rerun na komputer",
+    "eyebrow": "Na komputer",
+    "headline": "Rerun na twoim komputerze",
+    "description": "Coworkerzy we własnym oknie, z powiadomieniami, ikoną na pasku menu lub w zasobniku oraz Szybkim pytaniem.",
+    "mac": "Pobierz na macOS",
+    "windows": "Pobierz na Windows",
+    "linux": "Pobierz na Linux",
+    "allPlatforms": "Wszystkie systemy",
+    "alternatives": {
+        "macIntel": "Pobierz na Maca z Intelem",
+        "macAppleSilicon": "Pobierz na Maca z Apple Silicon",
+        "windowsArm64": "Pobierz na Windows na Arm",
+        "windowsX64": "Pobierz na Windows x64"
+    },
+    "beta": "Beta",
+    "webApp": "Rerun działa też w przeglądarce: <link>otwórz aplikację w sieci</link>.",
+    "platforms": {
+        "label": "Pobieranie",
+        "title": "macOS, Windows i Linux",
+        "mac": {
+            "name": "macOS",
+            "requirements": "macOS 13 lub nowszy, Apple Silicon i Intel.",
+            "appleSilicon": "Apple Silicon",
+            "intel": "Intel"
+        },
+        "windows": {
+            "name": "Windows",
+            "requirements": "Windows 10 lub nowszy, x64 i Arm.",
+            "warning": "Aplikacja na Windows nie jest jeszcze podpisana. Przy „System Windows ochronił ten komputer” kliknij Więcej informacji, potem Uruchom mimo to.",
+            "x64": "x64",
+            "arm64": "Arm"
+        },
+        "linux": {
+            "name": "Linux",
+            "requirements": "x64. AppImage działa na większości dystrybucji i sam się aktualizuje.",
+            "appImage": "AppImage",
+            "deb": ".deb (Debian, Ubuntu)",
+            "rpm": ".rpm (Fedora, openSUSE)"
+        }
+    },
+    "features": {
+        "label": "Co daje aplikacja",
+        "title": "Cały Rerun, o jeden skrót od ciebie",
+        "notifications": {
+            "title": "Powiadomienia, dzięki którym wracasz",
+            "body": "Coworkerzy dają znać, gdy jesteś w innej aplikacji, a kliknięcie otwiera rozmowę."
+        },
+        "quickAsk": {
+            "title": "Szybkie pytanie",
+            "body": "⌘⇧Space na Macu, Ctrl+Shift+Space na Windows i Linux: pytanie do Chief of Staff z każdej aplikacji, a odpowiedź czeka w Rerun."
+        },
+        "always": {
+            "title": "Zawsze działa",
+            "body": "Po zamknięciu okna Rerun zostaje na pasku menu lub w zasobniku, a ikona pokazuje, ile spraw na ciebie czeka."
+        }
+    },
+    "section": {
+        "iphone": "iPhone",
+        "android": "Android"
+    }
+}

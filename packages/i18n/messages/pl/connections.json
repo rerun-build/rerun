@@ -1,0 +1,697 @@
+{
+    "sources": {
+        "kinds": {
+            "included": "W cenie",
+            "plan": "Plan",
+            "key": "Klucz API"
+        },
+        "pitch": {
+            "claude": {
+                "title": "Claude Pro lub Max",
+                "hint": "Zaloguj się kontem Claude"
+            },
+            "codex": {
+                "title": "ChatGPT Plus lub Pro",
+                "hint": "Zaloguj się kontem ChatGPT"
+            },
+            "anthropic": {
+                "title": "Anthropic",
+                "hint": "Modele Claude, płatność za tokeny"
+            },
+            "openai": {
+                "title": "OpenAI",
+                "hint": "Modele GPT, płatność za tokeny"
+            },
+            "google": {
+                "title": "Google",
+                "hint": "Modele Gemini, płatność za tokeny"
+            },
+            "openrouter": {
+                "title": "OpenRouter",
+                "hint": "Wszystkie modele pod jednym kluczem"
+            },
+            "opencode": {
+                "title": "OpenCode Go lub Console",
+                "hint": "Wklej klucz OpenCode"
+            },
+            "custom": {
+                "title": "Własny endpoint",
+                "hint": "Ollama, LM Studio, vLLM lub dowolny serwer zgodny z OpenAI"
+            },
+            "grok": {
+                "title": "SuperGrok",
+                "hint": "Zaloguj się kontem xAI"
+            },
+            "antigravity": {
+                "title": "Google AI Pro lub Ultra",
+                "hint": "Zaloguj się kontem Google"
+            },
+            "azure": {
+                "title": "Microsoft Azure",
+                "hint": "Budżet Azure twojej firmy"
+            },
+            "microsoft": {
+                "title": "Microsoft 365 Copilot",
+                "hint": "Zaloguj się kontem służbowym"
+            },
+            "kimi": {
+                "title": "Kimi Code",
+                "hint": "Zaloguj się kontem Kimi"
+            }
+        },
+        "summary": "{kind} · {count, plural, one {# model} few {# modele} many {# modeli} other {# modelu}}",
+        "summaryWindow": "{name} {percent}",
+        "creditPaused": "Kredyty {brand} są wstrzymane",
+        "creditNotIncluded": "Poza twoim planem",
+        "creditUsed": "Zużyto {percent}% kredytów z tego miesiąca",
+        "creditUsedUpOn": "Miesięczne kredyty zużyte, wrócą {date}",
+        "creditUsedUpNextMonth": "Miesięczne kredyty zużyte, wrócą za miesiąc",
+        "creditBackOn": "{date}",
+        "creditBackNextMonth": "w przyszłym miesiącu",
+        "windows": {
+            "session": "Sesja",
+            "fiveHour": "5-godzinny",
+            "groupFiveHour": "{label}, 5 godz.",
+            "weekly": "Tygodniowy",
+            "monthly": "Miesięczny",
+            "modelWeekly": "{label}, tygodniowy",
+            "modelWeeklyUnnamed": "Tygodniowy modelu",
+            "monthlyCredit": "Kredyt miesięczny",
+            "credit": "Kredyty"
+        },
+        "windowResets": "odnowienie {when}",
+        "tiers": {
+            "fast": "Szybki i tani",
+            "smart": "Najmądrzejszy"
+        },
+        "opencodePlan": {
+            "go": "W cenie Go",
+            "console": "Kredyty Console",
+            "free": "Za darmo"
+        },
+        "unavailable": {
+            "opencodeRetired": "OpenCode już go nie oferuje",
+            "codexOutdated": "Przestarzały Codex CLI w tym Box",
+            "notInChatgptPlan": "Poza twoim planem ChatGPT",
+            "notInGrokPlan": "Poza twoim planem Grok",
+            "notInGooglePlan": "Poza twoim planem Google AI",
+            "azureNoQuota": "Brak limitu w subskrypcji Azure",
+            "notInCopilotLicense": "Poza twoją licencją Copilot",
+            "notInKimiPlan": "Poza twoim planem Kimi Code"
+        },
+        "pricePerMillion": "wej. {input} · wyj. {output} /mln",
+        "guide": {
+            "anthropic": {
+                "title": "Jak zdobyć klucz Anthropic",
+                "step1": "Otwórz [Anthropic Console](https://console.anthropic.com/settings/keys) i zaloguj się.",
+                "step2": "Kliknij **Create Key** i nadaj mu nazwę, np. „{brand}”.",
+                "step3": "Skopiuj klucz (zaczyna się od `sk-ant-`) i wklej go powyżej. Widać go tylko raz."
+            },
+            "openai": {
+                "title": "Jak zdobyć klucz OpenAI",
+                "step1": "Otwórz [OpenAI API keys](https://platform.openai.com/api-keys) i zaloguj się.",
+                "step2": "Kliknij **Create new secret key** i nadaj mu nazwę, np. „{brand}”.",
+                "step3": "Skopiuj klucz (zaczyna się od `sk-`) i wklej go powyżej. Widać go tylko raz."
+            },
+            "google": {
+                "title": "Jak zdobyć klucz Google",
+                "step1": "Otwórz [Google AI Studio](https://aistudio.google.com/apikey) i zaloguj się kontem Google.",
+                "step2": "Kliknij **Create API key** i wybierz projekt Google Cloud.",
+                "step3": "Skopiuj klucz i wklej go powyżej."
+            },
+            "openrouter": {
+                "title": "Jak zdobyć klucz OpenRouter",
+                "step1": "Otwórz [OpenRouter keys](https://openrouter.ai/keys) i zaloguj się.",
+                "step2": "Kliknij **Create API Key** i dodaj kredyty, jeśli saldo jest puste.",
+                "step3": "Skopiuj klucz (zaczyna się od `sk-or-`) i wklej go powyżej. Widać go tylko raz."
+            },
+            "opencode": {
+                "title": "Jak zdobyć klucz OpenCode",
+                "step1": "Otwórz [OpenCode](https://opencode.ai/auth) i zaloguj się.",
+                "step2": "Wykup **OpenCode Go** albo dodaj kredyty, aby korzystać z modeli Console.",
+                "step3": "Utwórz klucz API, skopiuj go (zaczyna się od `oc_sk_`) i wklej powyżej."
+            }
+        },
+        "creditManagedUsed": "Zużyto {percent}% kredytów",
+        "creditManagedUsedUp": "Kredyty zużyte",
+        "creditBackManaged": "po dodaniu kolejnych"
+    },
+    "noPlan": {
+        "trialText": "Rozpocznij bezpłatny okres próbny, aby połączyć własny plan Claude, plan ChatGPT lub klucz API.",
+        "subscribeText": "Wykup subskrypcję, aby połączyć własny plan Claude, plan ChatGPT lub klucz API.",
+        "startTrial": "Zacznij okres próbny",
+        "subscribe": "Subskrybuj"
+    },
+    "baseUrl": {
+        "label": "Własny bazowy adres URL",
+        "helper": "Wysyłaj żądania do własnego routera zgodnego z OpenRouter",
+        "inputLabel": "Bazowy adres URL OpenRouter"
+    },
+    "openaiBaseUrl": {
+        "label": "Endpoint regionalny",
+        "helper": "Dla projektu z rezydencją danych, np. europejskie eu.api.openai.com",
+        "inputLabel": "Bazowy adres URL OpenAI"
+    },
+    "planLimits": {
+        "title": "Zużycie planu",
+        "empty": "Zużycie pojawi się tu po następnym uruchomieniu na tym planie.",
+        "updatedJustNow": "Zaktualizowano przed chwilą",
+        "updatedAgo": "Zaktualizowano {age} temu",
+        "used": "Zużyto {percent}",
+        "usedWithReset": "Zużyto {percent}, {reset}",
+        "resetsToday": "odnowienie o {time}",
+        "resetsOn": "odnowienie {day} o {time}"
+    },
+    "meter": {
+        "planLimit": "Wykorzystany limit: {name}",
+        "monthlyCredits": "Zużyte miesięczne kredyty"
+    },
+    "status": {
+        "paused": "Wstrzymano",
+        "notIncluded": "Poza planem",
+        "creditsUsedUp": "Kredyty zużyte",
+        "signInAgain": "Zaloguj się ponownie",
+        "keyRejected": "Klucz odrzucony",
+        "keyMissing": "Brak klucza",
+        "ready": "Gotowe"
+    },
+    "subtitle": {
+        "included": "W cenie twojego planu",
+        "notIncluded": "Poza twoim planem",
+        "apiKey": "Klucz API {provider}"
+    },
+    "key": {
+        "label": "Klucz API",
+        "placeholder": "Wklej klucz"
+    },
+    "name": {
+        "label": "Nazwa",
+        "helper": "Widoczna w wyborze modelu każdego coworkera"
+    },
+    "becomesDefault": "To będzie domyślne w workspace: będą na nim działać wszyscy coworkerzy bez własnego modelu.",
+    "connecting": "Łączenie…",
+    "errors": {
+        "nameRequired": "Nadaj połączeniu nazwę",
+        "createFailed": "Nie udało się utworzyć połączenia",
+        "renameFailed": "Nie udało się zmienić nazwy połączenia",
+        "saveFailed": "Nie udało się zapisać",
+        "startFailed": "Nie udało się uruchomić połączenia",
+        "saveTokenFailed": "Nie udało się zapisać tokenu",
+        "saveConnectionFailed": "Nie udało się zapisać połączenia",
+        "codeExpired": "Kod wygasł, zacznij od nowa",
+        "deleteFailed": "Nie udało się usunąć połączenia",
+        "defaultFailed": "Nie udało się zmienić modelu domyślnego",
+        "backupsFailed": "Nie udało się zapisać modeli zapasowych",
+        "routesFailed": "Nie udało się zapisać tras",
+        "smartRoutingForAllFailed": "Nie udało się zmienić wyboru modelu"
+    },
+    "addProvider": {
+        "addKey": "Dodaj klucz"
+    },
+    "remove": {
+        "button": "Usuń: {name}",
+        "confirmTitle": "Usunąć {name}?",
+        "confirm": "Usuń",
+        "removed": "Usunięto: {name}",
+        "checking": "Sprawdzanie, co jeszcze z niego korzysta…",
+        "fallBack": {
+            "agents": "Na domyślny model workspace wrócą: {agents}.",
+            "automations": "{count, plural, one {# automatyzacja wróci} few {# automatyzacje wrócą} many {# automatyzacji wróci} other {# automatyzacji wróci}} na domyślny model workspace.",
+            "both": "Na domyślny model workspace wrócą: {agents} oraz {count, plural, one {# automatyzacja} few {# automatyzacje} many {# automatyzacji} other {# automatyzacji}}."
+        },
+        "holdsDefault": "Zawiera domyślny model workspace, który zostanie wyczyszczony: każdy coworker bez własnego modelu przejdzie na {brand}.",
+        "nothingRuns": "Dane dostępu zostaną usunięte z Box. Nic z nich nie korzysta.",
+        "released": {
+            "agents": "Na domyślnym modelu workspace działają teraz: {agents}.",
+            "automations": "{count, plural, one {# automatyzacja działa} few {# automatyzacje działają} many {# automatyzacji działa} other {# automatyzacji działa}} teraz na domyślnym modelu workspace.",
+            "both": "Na domyślnym modelu workspace działają teraz: {agents} oraz {count, plural, one {# automatyzacja} few {# automatyzacje} many {# automatyzacji} other {# automatyzacji}}."
+        },
+        "defaultCleared": "Wyczyszczono domyślny model workspace."
+    },
+    "customModels": {
+        "remove": "Usuń",
+        "add": "Dodaj",
+        "addCustom": "Dodaj własny model",
+        "openrouterHint": "Dodaj dowolny identyfikator modelu OpenRouter (np. <mono>x-ai/grok-4</mono>).",
+        "serverHint": "Dodaj model, który serwer obsługuje, ale go nie wyświetla (np. <mono>llama3.3:70b</mono>).",
+        "idPlaceholder": "identyfikator modelu"
+    },
+    "models": {
+        "title": "Modele",
+        "defaultModel": "Model domyślny",
+        "turnOff": "Wyłącz: {model}",
+        "turnOn": "Włącz: {model}",
+        "lockDefault": "To model domyślny. Najpierw wybierz inny domyślny.",
+        "lockLast": "Coworkerzy potrzebują co najmniej jednego modelu z tego źródła.",
+        "lockCustom": "Własny model. Usuń go poniżej.",
+        "availableEmpty": "Przeciągnij tu model, aby coworkerzy mogli go używać.",
+        "hidden": "Wyłączone",
+        "hiddenEmpty": "Przeciągnij tu model, aby coworkerzy go nie używali.",
+        "picker": {
+            "title": "W wyborze modelu",
+            "hint": "Coworkerzy widzą je w tej kolejności."
+        },
+        "hiddenHint": "Coworkerzy nie mogą ich wybrać."
+    },
+    "opencode": {
+        "goTitle": "W cenie OpenCode Go",
+        "goHint": "Opłacane z planu Go. Darmowe są wyłączone, dopóki ich nie włączysz.",
+        "consoleTitle": "Console, płatne z twoich kredytów",
+        "consoleHint": "Płatność za tokeny, wyłączone, dopóki któregoś nie włączysz.",
+        "included": "W cenie",
+        "credits": "Kredyty",
+        "free": "Za darmo",
+        "new": "Nowe",
+        "noVision": "Bez obrazów",
+        "search": "Szukaj modeli",
+        "emptySection": "OpenCode nie ma tu teraz żadnego modelu.",
+        "noMatch": "Żaden model nie pasuje do „{query}”."
+    },
+    "detail": {
+        "readOnly": "{reason}.",
+        "keyReplaced": "Zmieniono klucz",
+        "signedInAgain": "Zalogowano ponownie",
+        "creditsTitle": "Kredyty w tym miesiącu",
+        "topUp": "Doładuj",
+        "creditsUsedUpOn": "Coworkerzy działający na {brand} są wstrzymani do powrotu kredytów: {date}. Doładuj lub wybierz inny model domyślny, aby działali dalej.",
+        "creditsUsedUpNextMonth": "Coworkerzy działający na {brand} są wstrzymani do powrotu kredytów w przyszłym miesiącu. Doładuj lub wybierz inny model domyślny, aby działali dalej.",
+        "creditsIncluded": "W cenie planu {brand}. Bez klucza i konfiguracji.",
+        "creditsNotIncluded": "Twój plan nie obejmuje kredytów {brand}. Aby coworkerzy pracowali dalej, dodaj plan lub klucz API i ustaw go jako domyślny albo doładuj kredyty {brand}.",
+        "signInRejected": "To logowanie odrzucono. Coworkerzy, którzy z niego korzystają, stoją, dopóki nie zalogujesz się ponownie.",
+        "signInExpired": "To logowanie wygasło. Coworkerzy, którzy z niego korzystają, stoją, dopóki nie zalogujesz się ponownie.",
+        "reconnected": "Coworkerzy ruszają ponownie",
+        "keyRejected": "Ten klucz odrzucono. Coworkerzy, którzy z niego korzystają, stoją, dopóki nie wkleisz nowego.",
+        "keyMissing": "Brak zapisanego klucza. Coworkerzy, którzy z niego korzystają, stoją, dopóki go nie wkleisz."
+    },
+    "panel": {
+        "adminOnly": "Dostawców AI może zmieniać tylko administrator",
+        "groups": {
+            "default": "Model domyślny",
+            "routes": "Trasy",
+            "backups": "Zapasowe",
+            "lastResort": "Ostateczność"
+        },
+        "default": {
+            "via": "Przez {source}. Działają na nim coworkerzy bez własnego modelu.",
+            "pausedPick": "Kredyty {brand} są wstrzymane, więc coworkerzy bez własnego modelu też. Wybierz inny model, aby działali dalej.",
+            "pausedAdd": "Kredyty {brand} są wstrzymane, więc coworkerzy bez własnego modelu też. Dodaj plan lub klucz API, aby działali dalej.",
+            "notIncludedPick": "Twój plan nie obejmuje kredytów {brand}, więc coworkerzy bez własnego modelu nie mogą działać. Wybierz inny model, aby działali dalej.",
+            "notIncludedAdd": "Twój plan nie obejmuje kredytów {brand}, więc coworkerzy bez własnego modelu nie mogą działać. Dodaj plan lub klucz API, aby działali dalej.",
+            "usedUpOnPick": "Kredyty {brand} są zużyte do ich powrotu ({date}), więc coworkerzy bez własnego modelu są wstrzymani. Wybierz inny model, aby działali dalej.",
+            "usedUpOnAdd": "Kredyty {brand} są zużyte do ich powrotu ({date}), więc coworkerzy bez własnego modelu są wstrzymani. Dodaj plan lub klucz API, aby działali dalej.",
+            "usedUpNextMonthPick": "Kredyty {brand} są zużyte do przyszłego miesiąca, więc coworkerzy bez własnego modelu są wstrzymani. Wybierz inny model, aby działali dalej.",
+            "usedUpNextMonthAdd": "Kredyty {brand} są zużyte do przyszłego miesiąca, więc coworkerzy bez własnego modelu są wstrzymani. Dodaj plan lub klucz API, aby działali dalej.",
+            "stopped": "Coworkerzy bez własnego modelu są zatrzymani. Napraw {source} lub wybierz inny model.",
+            "noOtherModel": "Żaden inny model nie jest gotowy. Najpierw dodaj plan lub klucz API.",
+            "change": "Zmień",
+            "noAiPick": "Coworkerzy bez własnego modelu nie mogą działać. Wybierz inny model, aby działali dalej.",
+            "noAiAdd": "Coworkerzy bez własnego modelu nie mogą działać. Dodaj plan lub klucz API, aby działali dalej."
+        },
+        "routes": {
+            "auto": "Inteligentny wybór modelu",
+            "otherwise": "Cała reszta",
+            "followsDefault": "Model domyślny ({model})",
+            "add": "Dodaj trasę",
+            "full": "Maksymalna liczba tras: {max}",
+            "notReady": "{source} nie jest gotowe: ta trasa działa na modelu domyślnym",
+            "remove": "Usuń trasę",
+            "done": "Gotowe",
+            "removeExample": "Usuń „{example}”",
+            "pickTemplate": "Jaki rodzaj zadania?",
+            "custom": {
+                "name": "Własna trasa",
+                "description": "Opisz własny rodzaj zadania"
+            },
+            "templates": {
+                "quick": {
+                    "name": "Szybkie pytania",
+                    "description": "zadaje krótkie pytanie o fakt, definicję lub szybką informację",
+                    "example1": "Która godzina jest w Tokio?",
+                    "example2": "Co oznacza EBITDA?"
+                },
+                "rewrite": {
+                    "name": "Przeróbki i tłumaczenia",
+                    "description": "prosi o przeredagowanie, skrócenie, korektę, tłumaczenie lub sformatowanie podanego tekstu",
+                    "example1": "Skróć ten e-mail",
+                    "example2": "Przetłumacz to na hiszpański"
+                },
+                "summaries": {
+                    "name": "Streszczenia",
+                    "description": "prosi o streszczenie e-maila, dokumentu, strony internetowej lub wątku",
+                    "example1": "Streść ten wątek",
+                    "example2": "Co jest w tym PDF?"
+                },
+                "digests": {
+                    "name": "Cykliczne zestawienia",
+                    "description": "prosi o cykliczne zestawienie lub raport o stanie, jak w rutynie",
+                    "example1": "Dzienne podsumowanie nowych leadów",
+                    "example2": "Tygodniowy stan otwartych zgłoszeń"
+                },
+                "inbox": {
+                    "name": "Sortowanie poczty",
+                    "description": "prosi o sortowanie, etykietowanie lub archiwizację przychodzących e-maili i wiadomości, bez pisania do nikogo",
+                    "example1": "Posortuj nowe e-maile",
+                    "example2": "Zarchiwizuj newslettery"
+                },
+                "code": {
+                    "name": "Kod",
+                    "description": "prosi o napisanie, przegląd lub debugowanie kodu albo skryptu",
+                    "example1": "Napraw niedziałający test w tym repozytorium",
+                    "example2": "Napisz skrypt, który zmieni nazwy tych plików"
+                },
+                "planning": {
+                    "name": "Planowanie i strategia",
+                    "description": "prosi o plan, strategię lub decyzję wymagającą porównania opcji",
+                    "example1": "Zaplanuj start naszej nowej oferty",
+                    "example2": "Czy podnieść ceny?"
+                },
+                "analysis": {
+                    "name": "Pogłębiona analiza",
+                    "description": "prosi o wieloetapową analizę danych, liczb lub dokumentów i wnioski",
+                    "example1": "Czemu sprzedaż spadła?",
+                    "example2": "Porównaj te trzy umowy"
+                },
+                "clients": {
+                    "name": "Wiadomości do klientów",
+                    "description": "prosi o napisanie czegoś, co przeczyta klient lub potencjalny klient",
+                    "example1": "Odpowiedz na skargę tego klienta",
+                    "example2": "Napisz ofertę dla tego potencjalnego klienta"
+                }
+            },
+            "whenPlaceholder": "zadaje krótkie pytanie lub chce streszczenia",
+            "thenRun": "Uruchom na",
+            "exampleAdd": "Przykład",
+            "examplesFull": "Limit przykładów: {max}",
+            "name": "Nazwa trasy",
+            "when": "Gdy pierwsza wiadomość…",
+            "toggle": "Wybór automatyczny",
+            "autoLead": "Kieruje każdy czat do właściwego modelu",
+            "forAll": "Użyj dla wszystkich coworkerów",
+            "forAllNoRoute": "Najpierw dodaj trasę",
+            "forAllTitle": "Inteligentny wybór dla wszystkich?",
+            "forAllDescription": "Każdy zachowa swój model jako zapasowy.",
+            "forAllConfirm": "Użyj dla wszystkich",
+            "forAllDone": "{count, plural, one {# coworker korzysta} few {# coworkerzy korzystają} many {# coworkerów korzysta} other {# coworkera korzysta}} teraz z Inteligentnego wyboru modelu",
+            "forAllAlready": "Wszyscy coworkerzy już mają ten wybór",
+            "forAllFailed": "{count, plural, one {# coworker nie korzysta} few {# coworkerzy nie korzystają} many {# coworkerów nie korzysta} other {# coworkera nie korzysta}} z Inteligentnego wyboru modelu: {names}",
+            "groupLight": "Lżejsze · {model}",
+            "groupStrong": "Mocniejsze · {model}"
+        },
+        "backups": {
+            "add": "Dodaj zapasowy",
+            "addHint": "Przejmuje pracę, gdy plan się wyczerpie lub wyloguje",
+            "rank": "{rank, selectordinal, other {#.}} · przez {source}",
+            "rankNotReady": "{rank, selectordinal, other {#.}} · {source}: brak gotowości, pominięto",
+            "moveUp": "Przesuń w górę: {model}",
+            "moveDown": "Przesuń w dół: {model}",
+            "remove": "Usuń: {model}",
+            "full": "Maks. liczba zapasowych: {max}",
+            "noneLeft": "Żaden inny model nie jest gotowy. Najpierw dodaj plan lub klucz API.",
+            "credit": {
+                "title": "Środki {brand} w ostateczności",
+                "description": "Gdy żaden plan nie odpowie"
+            }
+        },
+        "addSubscription": "Dodaj subskrypcję",
+        "addApiKey": "Dodaj klucz API",
+        "sections": {
+            "models": {
+                "label": "Routing",
+                "description": "Który model działa i co go zastępuje"
+            },
+            "plans": {
+                "label": "Subskrypcje",
+                "description": "Korzystaj z planu, za który już płacisz"
+            },
+            "keys": {
+                "label": "Klucze API",
+                "description": "Płać dostawcy bezpośrednio, za tokeny"
+            }
+        },
+        "boxRoutes": {
+            "menu": "Inteligentny wybór modelu",
+            "title": "Inteligentny wybór modelu",
+            "follow": "Trasy workspace",
+            "followsReason": "Aby je zmienić, użyj własnych tras",
+            "workspace": "Workspace",
+            "scope": "Trasy dla",
+            "done": "Gotowe",
+            "followsLine": "Korzysta z tras workspace",
+            "ownLine": "Własne trasy",
+            "customize": "Dostosuj",
+            "reset": "Użyj tras workspace",
+            "resetTitle": "Usunąć trasy tego Box?",
+            "ownDot": "Ma własne trasy"
+        }
+    },
+    "chatgpt": {
+        "allowStep": "Zezwól w ChatGPT na logowanie kodem",
+        "openSettings": "Otwórz ustawienia ChatGPT",
+        "alreadyOn": "Jest już włączone",
+        "codeStep": "Wpisz kod w OpenAI",
+        "remarks": {
+            "connected": "Wszystko gotowe!",
+            "starting": "Pobieram kod",
+            "expired": "Ten kod wygasł.",
+            "stuck": "OpenAI wciąż milczy.",
+            "waiting": "Czekam na OpenAI",
+            "grabCode": "Teraz pobierz kod.",
+            "turnOn": "Włącz to raz."
+        },
+        "setting": {
+            "path": "Gdzie jest to ustawienie w ChatGPT",
+            "settings": "Ustawienia",
+            "security": "Bezpieczeństwo",
+            "deviceCode": "Włącz autoryzację kodem urządzenia dla Codex"
+        },
+        "adminSwitches": "Włącza to administrator ChatGPT dla całego workspace. <copy></copy>",
+        "plusOrPro": "Mam plan Plus lub Pro",
+        "businessQuestion": "Masz ChatGPT Business lub Enterprise?",
+        "copyCode": "Kopiuj kod",
+        "enterCode": "Wpisz go na <link>stronie OpenAI</link> i zatwierdź. To okno samo to wykryje.",
+        "opening": "OpenAI otwiera się w nowej karcie",
+        "gettingCode": "Pobieranie kodu…",
+        "newCode": "Pobierz nowy kod",
+        "getCode": "Pobierz kod",
+        "stuck": {
+            "expiredAdmin": "Kod wygasł. Prawdopodobnie administrator nie zezwala jeszcze na logowanie kodem. <copy></copy>",
+            "errorAdmin": "Błąd na stronie OpenAI? Prawdopodobnie administrator nie zezwala jeszcze na logowanie kodem. <copy></copy>",
+            "expiredSelf": "Kod wygasł. Logowanie kodem jest pewnie nadal wyłączone: włącz je w <link>Ustawienia → Bezpieczeństwo</link>, a potem pobierz nowy kod.",
+            "errorSelf": "Błąd na stronie OpenAI? Logowanie kodem jest pewnie nadal wyłączone: włącz je w <link>Ustawienia → Bezpieczeństwo</link>, a potem wpisz kod ponownie."
+        },
+        "copied": "Skopiowano",
+        "copyMessage": "Kopiuj wiadomość dla administratora",
+        "adminMessage": "Cześć! Czy możesz włączyć „Włącz autoryzację kodem urządzenia dla Codex” w ustawieniach naszego workspace ChatGPT? Potrzebuję tego, żeby połączyć mój plan ChatGPT z {brand}."
+    },
+    "claude": {
+        "remarks": {
+            "idle": "Poczekam tutaj.",
+            "waiting": "Wklej to, co daje Claude.",
+            "checking": "Sprawdzam",
+            "connected": "Wszystko gotowe!"
+        },
+        "approveStep": "Zatwierdź {brand} w Claude",
+        "opening": "Claude otwiera się w nowej karcie",
+        "openAgain": "Otwórz Claude ponownie",
+        "open": "Otwórz Claude",
+        "pasteStep": "Wklej kod",
+        "checkingCode": "Sprawdzanie kodu…",
+        "codeAccepted": "Kod przyjęty",
+        "codePlaceholder": "Kod z Claude",
+        "paste": "Wklej",
+        "pasteHint": "Wklej go w pole skrótem ⌘V lub Ctrl+V."
+    },
+    "nameStep": {
+        "title": "Nadaj nazwę",
+        "remark": "Na koniec: nazwa.",
+        "fieldLabel": "Nazwa połączenia",
+        "saving": "Zapisywanie…",
+        "done": "Gotowe",
+        "helper": "Widoczna w wyborze modelu u każdego coworkera."
+    },
+    "custom": {
+        "server": "Serwer",
+        "other": "Inne",
+        "baseUrl": "Bazowy adres URL",
+        "checkingAddress": "Sprawdzanie serwera pod tym adresem…",
+        "keyOptionalPlaceholder": "Brak dla serwera lokalnego",
+        "modelId": "Id modelu",
+        "connect": "Połącz",
+        "endpoint": "Punkt końcowy",
+        "contextWindow": "Okno kontekstu",
+        "contextWindowHelper": "W tokenach, dla modeli, których rozmiaru serwer sam nie określa",
+        "vision": "Modele widzą obrazy",
+        "visionHelper": "Wymagane przez zrzuty ekranu i komputer",
+        "responsesApi": "Używaj Responses API",
+        "responsesApiHelper": "Dla wszystkich modeli. Te, które go wymagają, włączają go same",
+        "retryAttempts": "Próby",
+        "retryAttemptsHelper": "Od {min} do {max}, gdy serwer zawodzi",
+        "retryDelay": "Pierwsze czekanie (sekundy)",
+        "retryDelayHelper": "{min} do {max}, potem x2",
+        "retryLater": "Uruchamiaj rutyny ponownie później",
+        "retryLaterHelper": "Co {minutes} min przez {hours, plural, one {godzinę} few {# godziny} many {# godzin} other {# godziny}}",
+        "probe": {
+            "unreachableCloud": "Brak połączenia z {host}. To musi być publiczny adres, który odpowiada.",
+            "unreachableLocal": "Brak połączenia z {host}. Sprawdź, czy serwer działa i jest dostępny z silnika.",
+            "unauthorized": "Serwer odrzucił ten klucz. Sprawdź, czy został skopiowany w całości.",
+            "forbiddenNoKey": "Serwer odrzucił żądanie bez klucza ({status}). Za tunelem Ollama wymaga w tunelu --http-host-header localhost:11434. Za Cloudflare Access dodaj jego token usługi jako nagłówki. W innym przypadku wklej klucz, którego oczekuje serwer.",
+            "notListed": "Ten serwer nie podaje listy modeli. Wpisz id modelu do uruchomienia.",
+            "refused": "Serwer odrzucił {model}: {detail}",
+            "refusedPlain": "Serwer odrzucił {model}.",
+            "refusedUnnamedDetail": "Serwer odrzucił ten model: {detail}",
+            "refusedUnnamed": "Serwer odrzucił ten model.",
+            "unauthorizedHeaders": "Serwer odrzucił żądanie ({status}). Sprawdź, czy klucz i nagłówki zostały skopiowane w całości.",
+            "cloudflareAccess": "Cloudflare Access odrzucił żądanie. Dodaj jego token usługi jako nagłówki: CF-Access-Client-Id i CF-Access-Client-Secret."
+        },
+        "headers": {
+            "add": "Dodaj nagłówki",
+            "addOne": "Dodaj nagłówek",
+            "title": "Nagłówki",
+            "helper": "Wysyłane z każdym żądaniem, np. token usługi Cloudflare Access",
+            "name": "Nagłówek",
+            "value": "Wartość",
+            "saved": "Zapisano, wpisz, aby zastąpić",
+            "saveFailed": "Nie udało się zapisać nagłówka.",
+            "invalid": "Sprawdź nagłówek {name}: wartość musi składać się ze zwykłych znaków, a nazwa z liter, cyfr i łączników, użyta raz i inna niż Authorization, Host lub Content-Type.",
+            "removeTitle": "Usunąć nagłówek {name}?",
+            "removeDescription": "Żądania do serwera przestaną go zawierać. Serwer, który go wymaga, je odrzuci.",
+            "remove": "Usuń"
+        }
+    },
+    "grok": {
+        "codeStep": "Pobierz kod z xAI",
+        "approveStep": "Zatwierdź go w xAI",
+        "getCode": "Pobierz kod",
+        "gettingCode": "Pobieranie kodu…",
+        "newCode": "Pobierz nowy kod",
+        "copyCode": "Kopiuj kod",
+        "enterCode": "Wpisz go na <link>stronie xAI</link> i zatwierdź. To okno samo to wykryje.",
+        "opening": "xAI otwiera się w nowej karcie",
+        "plans": "Działa z planem Grok obejmującym Grok Build, np. SuperGrok.",
+        "remarks": {
+            "connected": "Wszystko gotowe!",
+            "starting": "Pobieram kod",
+            "waiting": "Czekam na xAI",
+            "expired": "Ten kod wygasł.",
+            "retry": "Spróbujmy jeszcze raz.",
+            "grabCode": "Najpierw pobierz kod."
+        }
+    },
+    "kimi": {
+        "codeStep": "Pobierz kod z Kimi",
+        "approveStep": "Zatwierdź go w Kimi",
+        "getCode": "Pobierz kod",
+        "gettingCode": "Pobieranie kodu…",
+        "newCode": "Pobierz nowy kod",
+        "copyCode": "Kopiuj kod",
+        "enterCode": "Wpisz go na <link>stronie Kimi</link> i zatwierdź.",
+        "opening": "Kimi otwiera się w nowej karcie",
+        "plans": "Wymaga planu Kimi Code.",
+        "remarks": {
+            "connected": "Wszystko gotowe!",
+            "starting": "Pobieram kod",
+            "waiting": "Czekam na Kimi",
+            "expired": "Ten kod wygasł.",
+            "retry": "Spróbujmy jeszcze raz.",
+            "grabCode": "Najpierw pobierz kod."
+        }
+    },
+    "antigravity": {
+        "remarks": {
+            "idle": "Poczekam tutaj.",
+            "waiting": "Wklej to, co daje Google.",
+            "checking": "Sprawdzam",
+            "expired": "Ten link wygasł.",
+            "connected": "Wszystko gotowe!"
+        },
+        "signInStep": "Zaloguj się w Google",
+        "opening": "Google otwiera się w nowej karcie",
+        "open": "Zaloguj się przez Google",
+        "openAgain": "Otwórz Google ponownie",
+        "newLink": "Pobierz nowy link",
+        "pasteStep": "Wklej kod",
+        "checkingCode": "Sprawdzanie kodu…",
+        "codeAccepted": "Kod przyjęty",
+        "codePlaceholder": "Kod z Google",
+        "paste": "Wklej",
+        "pasteHint": "Wklej go w pole skrótem ⌘V lub Ctrl+V.",
+        "freeTier": "W ramach darmowego limitu Antigravity. Google AI Pro i Ultra są dostępne z osobistym kontem Google."
+    },
+    "foundPlans": {
+        "onComputer": "Zalogowano na tym komputerze",
+        "connect": "Połącz",
+        "later": "Nie teraz",
+        "pair": {
+            "title": "Używać {plan} w {brand}?",
+            "titleMany": "Używać twoich planów AI w {brand}?",
+            "linked": "Twój plan AI połączony z {brand}"
+        }
+    },
+    "azure": {
+        "endpoint": "Punkt końcowy",
+        "deployments": "Wdrożenia",
+        "connect": "Połącz",
+        "endpointInvalid": "Wklej punkt końcowy swojego zasobu Azure AI Foundry.",
+        "limits": "Limity",
+        "perMinute": "Na minutę: żądania {requests}, tokeny {tokens}",
+        "noQuota": "Brak limitu przydziału",
+        "requestQuota": "Poproś o limit",
+        "addHint": "Wdrożenie utworzone później w Azure AI Foundry.",
+        "deploymentPlaceholder": "nazwa wdrożenia",
+        "addDeployment": "Dodaj wdrożenie",
+        "signInStep": "Zaloguj się przez Microsoft",
+        "signIn": "Zaloguj się przez Microsoft",
+        "pickStep": "Subskrypcja i modele",
+        "createStep": "Tworzenie",
+        "subscription": "Subskrypcja",
+        "resource": "Zasób",
+        "newResource": "Nowy zasób, Sweden Central (UE)",
+        "models": "Modele",
+        "anyRegion": "Może działać poza UE",
+        "alreadyDeployed": "Już wdrożono",
+        "create": "Utwórz",
+        "useKey": "Użyj punktu końcowego i klucza",
+        "useMicrosoft": "Zaloguj się przez Microsoft",
+        "signInFailed": "Logowanie przez Microsoft nie zostało ukończone.",
+        "setupFailed": "Azure nie może dokończyć konfiguracji.",
+        "partner": {
+            "organization": "Organizacja",
+            "country": "Kraj",
+            "industry": "Branża"
+        },
+        "progress": {
+            "creating": "Tworzenie: {name}",
+            "reused": "Używany zasób: {name}",
+            "deployed": "Wdrożono {model}",
+            "notDeployed": "Nie wdrożono {model}: {reason}",
+            "tooSlow": "Azure odpowiada zbyt długo. Spróbuj ponownie za kilka minut."
+        },
+        "remarks": {
+            "idle": "Zaloguj się kontem swojej subskrypcji Azure.",
+            "signing-in": "Czekam na Microsoft…",
+            "choosing": "Wybierz miejsce dla nich.",
+            "creating": "Konfiguruję…",
+            "connected": "Twoi coworkerzy mogą na nim działać.",
+            "retry": "Coś poszło nie tak. Spróbuj ponownie."
+        }
+    },
+    "microsoft": {
+        "codeStep": "Pobierz kod z Microsoft",
+        "approveStep": "Zatwierdź go w Microsoft",
+        "getCode": "Pobierz kod",
+        "gettingCode": "Pobieranie kodu…",
+        "newCode": "Pobierz nowy kod",
+        "copyCode": "Kopiuj kod",
+        "enterCode": "Wpisz go na <link>stronie Microsoft</link> i zaloguj się kontem służbowym. To okno samo to wykryje.",
+        "opening": "Microsoft otwiera się w nowej karcie",
+        "plans": "Działa z płatną licencją Microsoft 365 Copilot.",
+        "remarks": {
+            "connected": "Twoi coworkerzy mogą działać na Copilot.",
+            "starting": "Pobieram kod",
+            "waiting": "Czekam na Microsoft",
+            "expired": "Ten kod wygasł.",
+            "retry": "Spróbujmy jeszcze raz.",
+            "grabCode": "Najpierw pobierz kod."
+        }
+    }
+}

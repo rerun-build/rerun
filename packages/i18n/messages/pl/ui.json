@@ -1,0 +1,35 @@
+{
+    "close": "Zamknij",
+    "back": "Wstecz",
+    "deleteConfirmTitle": "{label}?",
+    "command": {
+        "title": "Paleta poleceń",
+        "description": "Znajdź polecenie do wykonania..."
+    },
+    "phone": {
+        "code": "Numer kierunkowy kraju, wpisz numer lub kraj",
+        "noCountry": "Nie znaleziono kraju"
+    },
+    "markdown": {
+        "openEditor": "Otwórz pełny edytor",
+        "done": "Gotowe"
+    },
+    "upload": {
+        "menu": "Prześlij",
+        "files": "Prześlij pliki",
+        "folder": "Prześlij folder",
+        "failed": "Nie udało się przesłać",
+        "finishing": "Kończenie",
+        "waiting": "Oczekuje · {size}",
+        "uploadingFile": "Przesyłanie: {name}",
+        "totalProgress": "Całkowity postęp przesyłania",
+        "retry": "Spróbuj ponownie",
+        "cancel": "Anuluj",
+        "cancelAll": "Anuluj wszystko",
+        "dismiss": "Zamknij",
+        "headingFailed": "Nieprzesłane pliki: {failed} z {total}",
+        "headingDone": "{count, plural, one {Przesłano # plik} few {Przesłano # pliki} many {Przesłano # plików} other {Przesłano # pliku}}",
+        "headingUploading": "Przesyłanie {current} z {total}",
+        "more": "+ {count} więcej"
+    }
+}

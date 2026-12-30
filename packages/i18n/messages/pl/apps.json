@@ -1,0 +1,251 @@
+{
+    "linkedToRerun": "{provider} połączone z {brand}",
+    "slotPrice": {
+        "monthly": "{price}/mies.",
+        "yearly": "{price}/rok"
+    },
+    "blocked": {
+        "notSubscribed": "Najpierw wykup subskrypcję {brand}",
+        "paused": "Twój workspace jest wstrzymany",
+        "trialSlot": "Okres próbny obejmuje jedno miejsce {provider}. Zmień plan na wyższy, aby dodać więcej.",
+        "lifetimeTrialSlot": "Okres próbny ma jedno miejsce {provider}. Więcej po jego końcu.",
+        "adminOnly": "Tylko dla administratora"
+    },
+    "slots": {
+        "footer": "<b>Wykorzystano {used} z {total, plural, one {# miejsca} few {# miejsc} many {# miejsc} other {# miejsca}}</b>, {description}",
+        "subscriberTrial": "pierwsze za darmo do {date}, potem {price}",
+        "workspaceTrial": "0 $ w okresie próbnym, potem {price} za każde oprócz planu Pro ({planPrice})",
+        "paid": "{price} za każde, rozliczane z twoim planem",
+        "lifetime": "{price} za każde, rozliczane co miesiąc",
+        "lifetimeTrial": "za darmo w okresie próbnym, potem {price} za każde",
+        "lifetimeEnding": "wygasają: {date}"
+    },
+    "offer": {
+        "subscriberTrial": {
+            "headline": "Za darmo przez {days} dni",
+            "detail": "Potem {price} za konto, rozliczane z twoim planem"
+        },
+        "workspaceTrial": {
+            "headline": "0 $ w okresie próbnym",
+            "detail": "Potem {price} za konto, oprócz planu Pro ({planPrice})"
+        },
+        "lifetimeTrial": {
+            "detail": "Potem {price} za konto, rozliczane co miesiąc"
+        },
+        "freeSlot": {
+            "headline": "Miejsce już czeka",
+            "detail": "Jest już w twoim planie",
+            "detailLifetime": "Jest już wśród twoich miesięcznych miejsc",
+            "detailLifetimeEnding": "Twoje miejsca wygasają: {date}"
+        },
+        "buySlot": {
+            "headline": "{price} za konto",
+            "detail": "Dodawane do planu, dziś opłata za resztę okresu"
+        },
+        "lifetimeSlot": {
+            "detail": "Rozliczane co miesiąc, poza planem dożywotnim"
+        }
+    },
+    "connectHint": {
+        "reconnect": "Zaloguj się ponownie jako {label}",
+        "subscriberTrial": "Za darmo przez {days} dni, potem {price}",
+        "workspaceTrial": "0 $ w okresie próbnym, potem {price} + plan Pro ({planPrice})",
+        "lifetimeTrial": "0 $ w okresie próbnym, potem {price}",
+        "default": "Konto, z którego działają twoi coworkerzy"
+    },
+    "addSlot": {
+        "title": "Dodać miejsce {provider}?",
+        "description": "Do twojego planu zostanie dodane {price}. Dziś zapłacisz za pozostałą część bieżącego okresu.",
+        "descriptionLifetime": "Do twoich miesięcznych miejsc zostanie dodane {price}. Dziś zapłacisz za pozostałą część miesiąca.",
+        "confirm": "Dodaj miejsce",
+        "button": "Dodaj miejsce",
+        "startTrial": "Rozpocznij okres próbny"
+    },
+    "intro": {
+        "connect": "Połącz {provider}",
+        "yourAccounts": "{count, plural, one {Twoje konto} few {Twoje # konta} many {Twoich # kont} other {Twojego # konta}}"
+    },
+    "presentation": {
+        "pitch": {
+            "linkedin": "Twoi coworkerzy pozyskują klientów z twojego konta LinkedIn. Piszą, zapraszają do kontaktu i przypominają się za ciebie.",
+            "whatsapp": "Twoi coworkerzy odpowiadają z twojego numeru WhatsApp. Czytają rozmowę, odpisują i przypominają się za ciebie.",
+            "slack": "Twoi coworkerzy dołączają do twojego Slack pod własnym imieniem. Każdy może ich oznaczyć lub wysłać im wiadomość prywatną.",
+            "telegram": "Każdy coworker odpowiada przez własnego bota Telegram, prywatnie lub w twoich grupach."
+        },
+        "capabilities": {
+            "linkedinMessages": {
+                "title": "Wiadomości i zaproszenia",
+                "text": "Pisze do potencjalnych klientów i przypomina się, w granicach dziennych limitów LinkedIn."
+            },
+            "linkedinSearch": {
+                "title": "Szukanie i czytanie profili",
+                "text": "Znajduje właściwe osoby i czyta ich profil przed napisaniem."
+            },
+            "linkedinReplies": {
+                "title": "Budzi się po odpowiedzi",
+                "text": "Odpowiedź lub przyjęte zaproszenie od razu uruchamia coworkera."
+            },
+            "whatsappReplies": {
+                "title": "Odpowiedzi i przypomnienia",
+                "text": "Odpisuje osobom, które do ciebie piszą, tekstem, plikami i wiadomościami głosowymi."
+            },
+            "whatsappMessages": {
+                "title": "Budzi się po wiadomości",
+                "text": "Nowa wiadomość od razu uruchamia coworkera."
+            },
+            "whatsappCareful": {
+                "title": "Dba o twój numer",
+                "text": "Trzyma się dziennych limitów WhatsApp i nigdy nie pisze do nieznajomych."
+            },
+            "slackProfile": {
+                "title": "Własny profil",
+                "text": "Każdy coworker to aplikacja w twoim Slack, z własną nazwą i twarzą."
+            },
+            "slackThreads": {
+                "title": "Odpowiada w wątku",
+                "text": "Oznaczenie lub wiadomość prywatna uruchamia coworkera, a odpowiedź trafia do tego samego wątku."
+            },
+            "slackApprovals": {
+                "title": "Pytania jako przyciski",
+                "text": "Prośby o zgodę i pytania wracają jako przyciski, a rozmowa jest też w {brand}."
+            }
+        }
+    },
+    "accounts": {
+        "pausedAlert": "Twój workspace jest wstrzymany, więc jego konta {provider} są wylogowane. Przywróć workspace, a potem połącz je ponownie.",
+        "freeSlot": "Wolne miejsce",
+        "freeSlotHint": {
+            "subscriberTrial": "Połącz konto, za darmo przez {days} dni",
+            "workspaceTrial": "Połącz konto, 0 $ w okresie próbnym",
+            "default": "Połącz konto {provider}, aby je zająć"
+        },
+        "addAnother": "Dodaj kolejne konto",
+        "addAnotherCoworker": "Dodaj kolejnego coworkera",
+        "addAnotherHint": "Dodaje do planu miejsce za {price}",
+        "addAnotherHintLifetime": "Dodaje miejsce za {price}",
+        "status": {
+            "connected": "Gotowe",
+            "needsReconnect": "Zaloguj się ponownie",
+            "paused": "Wstrzymano",
+            "connecting": "Łączenie",
+            "disconnected": "Odłączono"
+        },
+        "summary": {
+            "signedOutWhilePaused": "Wylogowano, gdy workspace był wstrzymany",
+            "signedOut": "{provider} wylogował to konto",
+            "rateLimited": "Odpoczywa przez dzień, {provider} prosi o wolniejsze tempo",
+            "unpaid": "Jego miejsce nie jest opłacone",
+            "unused": "Żaden coworker jeszcze go nie używa. Wybierz je w usługach coworkera.",
+            "usedBy": "Korzystają: {names}",
+            "slackIn": "W Slack",
+            "slackWaiting": "Czeka na zgodę w Slack",
+            "slackRemoved": "Usunięto ze Slack, zezwól ponownie",
+            "telegramIn": "@{username} · {count, plural, =0 {brak czatów} one {# czat} few {# czaty} many {# czatów} other {# czatu}}",
+            "telegramTokenDead": "Token bota przestał działać, wklej nowy"
+        },
+        "defaultName": "Konto {provider}",
+        "reconnect": "Połącz ponownie",
+        "resume": "Wznów",
+        "disconnectLabel": "Odłącz {name}",
+        "routing": "Kto odpowiada na koncie {name}",
+        "routingTooltip": "Kto odpowiada",
+        "disconnectTitle": "Odłączyć {name}?",
+        "disconnectDescription": "Jego coworkerzy od razu tracą narzędzia {provider}. Miejsce zostaje w twoim planie, dopóki nie usuniesz go w sekcji Płatności.",
+        "disconnectDescriptionLifetime": "Jego coworkerzy od razu tracą narzędzia {provider}. Miejsce pozostaje twoje, dopóki go tu nie oddasz.",
+        "disconnect": "Odłącz",
+        "disconnectTooltip": "Odłącz to konto",
+        "giveBack": "Oddaj",
+        "giveBackTitle": "Oddać to miejsce {provider}?",
+        "giveBackDescription": "Od następnego odnowienia nie będzie naliczane, a do tego czasu można z niego korzystać.",
+        "openBot": "Otwórz @{username} w Telegram",
+        "disconnectDescriptionSlack": "Od razu opuści twój Slack.",
+        "disconnectDescriptionTelegram": "Jego bot od razu przestanie odpowiadać."
+    },
+    "success": {
+        "connectedIcon": "Połączono: {provider}",
+        "title": "{app} działa",
+        "body": "Konto <b>{label}</b> jest połączone. Wybierz je w usługach coworkera, aby zaczęło pracować.",
+        "bodySlack": "<b>{label}</b> jest w twoim Slack. Wyślij wiadomość prywatną albo zaproś na kanał i oznacz.",
+        "yourAccount": "Twoje konto",
+        "done": "Gotowe"
+    },
+    "linkedin": {
+        "method": {
+            "password": "E-mail i hasło",
+            "cookie": "Plik cookie sesji"
+        },
+        "cookieLabel": "Plik cookie sesji (li_at)",
+        "cookieHelp": "Dla konta otwieranego przez Google lub Apple. Skopiuj z przeglądarki plik cookie li_at z linkedin.com.",
+        "emailLabel": "E-mail LinkedIn",
+        "emailPlaceholder": "anna@firma.pl",
+        "passwordLabel": "Hasło LinkedIn",
+        "passwordPlaceholder": "Twoje hasło LinkedIn",
+        "signInFrom": "Logowanie z kraju",
+        "signInFromHelp": "LinkedIn ufa logowaniu z kraju, w którym zwykle pracujesz.",
+        "searchCountry": "Szukaj kraju",
+        "noCountry": "Nie znaleziono kraju",
+        "neverStored": "{brand} nigdy nie przechowuje twojego hasła ani pliku cookie.",
+        "connect": "Połącz",
+        "approval": {
+            "figureLabel": "Telefon z prośbą o logowanie i podświetlonym przyciskiem zatwierdzenia",
+            "title": "Zatwierdź na telefonie",
+            "body": "LinkedIn wysłał na twój telefon prośbę o logowanie. Otwórz aplikację LinkedIn i kliknij <b>Tak</b>.",
+            "approved": "Zatwierdzone",
+            "polling": "Czekamy na twoje zatwierdzenie",
+            "slow": "Nadal nic? Sprawdź aplikację LinkedIn, a potem kliknij poniżej."
+        },
+        "code": {
+            "title": "Wpisz kod",
+            "description": "Kod ({length} cyfr) {where}.",
+            "where": {
+                "authenticator": "z aplikacji uwierzytelniającej",
+                "sentTo": "wysłany przez LinkedIn na: {sentTo}",
+                "sms": "wysłany przez LinkedIn SMS-em",
+                "email": "wysłany przez LinkedIn e-mailem"
+            },
+            "resend": "Wyślij nowy kod",
+            "verify": "Zweryfikuj"
+        }
+    },
+    "whatsapp": {
+        "connect": {
+            "phoneLabel": "Numer WhatsApp",
+            "invalidPhone": "To nie wygląda na pełny numer telefonu.",
+            "linkBy": "Sposób połączenia",
+            "linkByQr": "Skanujesz telefonem kod wyświetlony tutaj.",
+            "linkByCode": "Gdy ta strona jest otwarta na tym telefonie: zamiast skanować, wpisujesz kod w WhatsApp.",
+            "method": {
+                "qr": "Zeskanuj kod QR",
+                "code": "Wpisz kod"
+            },
+            "linkedDevice": "{brand} dołącza jako połączone urządzenie, tak jak WhatsApp Web. Telefon działa jak zwykle.",
+            "submit": "Pobierz kod"
+        },
+        "link": {
+            "steps": {
+                "open": "Otwórz WhatsApp na telefonie",
+                "settings": "Ustawienia, potem Połączone urządzenia, potem Połącz urządzenie",
+                "pointQr": "Skieruj telefon na ten kod",
+                "typeCode": "Kliknij „Połącz za pomocą numeru telefonu”, a potem wpisz ten kod"
+            },
+            "expiredTitle": "Ten kod wygasł",
+            "scanTitle": "Zeskanuj w WhatsApp",
+            "typeTitle": "Wpisz ten kod w WhatsApp",
+            "expiredBody": "Kod działa trzy minuty. Poproś o nowy i od razu połącz telefon.",
+            "onPhone": "Na telefonie z numerem <b>{phone}</b>",
+            "waiting": "Czekamy na telefon",
+            "switchToCode": "Wpisz kod zamiast tego",
+            "switchToQr": "Zeskanuj kod QR zamiast tego",
+            "newCode": "Nowy kod",
+            "codeLabel": "Kod {code}",
+            "qrAlt": "Kod QR do połączenia WhatsApp"
+        }
+    },
+    "managed": {
+        "slots": "przydzielone przez: {organization}",
+        "given": "Przydziela: {organization}",
+        "full": "Wszystkie konta są zajęte",
+        "askMore": "Poproś o dodanie konta: {organization}",
+        "disconnectDescription": "Jego coworkerzy od razu tracą narzędzia {provider}. Miejsce pozostaje wolne dla innego konta."
+    }
+}

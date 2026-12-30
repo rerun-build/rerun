@@ -13,6 +13,7 @@ import japanese from 'i18n-iso-countries/langs/ja.json'
 import korean from 'i18n-iso-countries/langs/ko.json'
 import macedonian from 'i18n-iso-countries/langs/mk.json'
 import dutch from 'i18n-iso-countries/langs/nl.json'
+import polish from 'i18n-iso-countries/langs/pl.json'
 import portuguese from 'i18n-iso-countries/langs/pt.json'
 import romanian from 'i18n-iso-countries/langs/ro.json'
 import russian from 'i18n-iso-countries/langs/ru.json'
@@ -45,6 +46,7 @@ countries.registerLocale(bulgarian)
 countries.registerLocale(serbian)
 countries.registerLocale(macedonian)
 countries.registerLocale(czech)
+countries.registerLocale(polish)
 countries.registerLocale(japanese)
 // The Dutch, Vietnamese and Italian lists put the official name first ("Bondsrepubliek Duitsland", "Hợp chủng
 // quốc Hoa Kỳ", "Repubblica di Cina"): the picker shows the everyday one.
@@ -86,6 +88,7 @@ const MISSING_NAMES: Record<Locale, Partial<Record<CountryCode, string>>> = {
     sr: { AC: 'Острво Асенсион', TA: 'Тристан да Куња' },
     mk: { AC: 'Остров Асенсион', TA: 'Тристан да Куња' },
     cs: { AC: 'Ascension', TA: 'Tristan da Cunha' },
+    pl: { AC: 'Wyspa Wniebowstąpienia', TA: 'Tristan da Cunha' },
 }
 
 // Where the i18n-iso-countries name is not the one people type: it only has European Portuguese, so

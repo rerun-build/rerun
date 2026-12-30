@@ -1,0 +1,316 @@
+{
+    "installFeedback": {
+        "noLongerAvailable": "„{title}” nie jest już dostępny",
+        "alreadyOnBoard": "„{title}” jest już na twojej tablicy",
+        "alreadyOnBoardHint": "Coworkerzy otwierają się tam, gdzie byli ostatnio.",
+        "notImported": "Nie udało się zaimportować: {name}.",
+        "inactiveCount": "{count, plural, one {# z nich jest nieaktywny: w twoim planie nie ma wolnego miejsca dla coworkera.} few {# z nich są nieaktywni: w twoim planie nie ma wolnych miejsc dla coworkerów.} many {# z nich jest nieaktywnych: w twoim planie nie ma wolnych miejsc dla coworkerów.} other {# z nich jest nieaktywne: w twoim planie nie ma wolnych miejsc dla coworkerów.}}",
+        "landed": "{count, plural, one {# coworker z szablonu „{title}” trafił na twoją tablicę} few {# coworkerzy z szablonu „{title}” trafili na twoją tablicę} many {# coworkerów z szablonu „{title}” trafiło na twoją tablicę} other {# coworkera z szablonu „{title}” trafiło na twoją tablicę}}",
+        "openOne": "Otwórz któregoś i zacznij instalację: razem z tobą połączy potrzebne aplikacje.",
+        "landedInactive": "Jest nieaktywny: brak miejsca w planie.",
+        "agentLanded": "„{name}” jest już na twojej tablicy",
+        "teamLanded": "{count, plural, one {# coworker trafił na twoją tablicę} few {# coworkerzy trafili na twoją tablicę} many {# coworkerów trafiło na twoją tablicę} other {# coworkera trafiło na twoją tablicę}}",
+        "openIt": "Otwórz go i zacznij instalację: razem z tobą połączy potrzebne aplikacje.",
+        "webhooksMoved": "{count, plural, one {# webhook ma nowy adres URL: skieruj swoje usługi na adres kopii.} few {# webhooki mają nowe adresy URL: skieruj swoje usługi na adresy kopii.} many {# webhooków ma nowe adresy URL: skieruj swoje usługi na adresy kopii.} other {# webhooka ma nowe adresy URL: skieruj swoje usługi na adresy kopii.}}",
+        "schedulesDoubled": "{count, plural, one {# harmonogram działa też na kopii. Wyłącz go, jeśli praca nie ma się wykonywać dwa razy.} few {# harmonogramy działają też na kopii. Wyłącz je, jeśli praca nie ma się wykonywać dwa razy.} many {# harmonogramów działa też na kopii. Wyłącz je, jeśli praca nie ma się wykonywać dwa razy.} other {# harmonogramu działa też na kopii. Wyłącz je, jeśli praca nie ma się wykonywać dwa razy.}}",
+        "copyReady": "Ma wszystko, co miał oryginał, i można go od razu uruchomić.",
+        "prepareBoxFailed": "Nie udało się przygotować Box",
+        "settingUp": "Konfigurowanie „{title}”",
+        "settingUpHint": "Za chwilę coworkerzy pojawią się na tablicy.",
+        "setUpFailed": "Nie udało się skonfigurować „{title}”"
+    },
+    "connectors": {
+        "none": "Nie wymaga aplikacji",
+        "label": "Aplikacje: {names}"
+    },
+    "creator": {
+        "rerunTeam": "Zespół {brand}"
+    },
+    "about": {
+        "showMore": "Pokaż więcej",
+        "showLess": "Pokaż mniej"
+    },
+    "agentCard": {
+        "comesWith": "W zestawie",
+        "apps": "Aplikacje",
+        "skills": "Umiejętności",
+        "schedules": "Zadania z harmonogramem",
+        "webhooks": "Webhooki",
+        "more": "+{count} więcej"
+    },
+    "detail": {
+        "coworkers": "Coworkerzy",
+        "useCases": "Zastosowania",
+        "alsoDoes": "{coworker} robi też",
+        "apps": "Aplikacje",
+        "setupTime": "Czas konfiguracji",
+        "minutes": "{minutes} min",
+        "category": "Kategoria",
+        "about": "Opis",
+        "whatYouNeed": "Czego potrzebujesz",
+        "carousel": "coworkerzy w tym szablonie",
+        "securityTitle": "Bezpieczeństwo",
+        "securityBody": "Z szablonu usunięto dane logowania i dane prywatne. Aplikacje są odłączone, autoryzujesz je po imporcie."
+    },
+    "library": {
+        "title": "Biblioteka szablonów",
+        "templates": "Szablony",
+        "hideDetails": "Ukryj szczegóły",
+        "newCoworker": "Nowy coworker",
+        "createCoworker": "Utwórz nowego coworkera",
+        "filters": {
+            "app": "Aplikacja",
+            "status": "Status"
+        },
+        "search": {
+            "placeholder": "Szukaj szablonów",
+            "describe": "Opisz, co ma być zrobione",
+            "clear": "Wyczyść wyszukiwanie"
+        },
+        "mode": {
+            "coworkers": "Coworkerzy",
+            "use-cases": "Zastosowania"
+        },
+        "nav": {
+            "discover": "Odkrywaj",
+            "all": "Wszystko"
+        },
+        "heading": {
+            "coworkers": "{count, plural, one {# coworker} few {# coworkerzy} many {# coworkerów} other {# coworkera}}",
+            "useCases": "{count, plural, one {# zastosowanie} few {# zastosowania} many {# zastosowań} other {# zastosowania}}",
+            "results": "Wyniki dla „{query}”",
+            "discoverEmpty": "Tu trafią utworzone przez ciebie szablony.",
+            "discover": "Gotowi coworkerzy od ludzi, którzy sami z nich korzystają."
+        },
+        "discover": {
+            "seeAll": "Zobacz wszystko",
+            "forYou": "Dla ciebie",
+            "forYouSubtitle": "Dopasowane do twojej branży i używanych aplikacji.",
+            "featured": "Polecane",
+            "featuredSubtitle": "Wybrane zestawy, od których warto zacząć.",
+            "justAdded": "Nowo dodane",
+            "justAddedSubtitle": "Najnowsze szablony opublikowane w {brand}."
+        },
+        "empty": {
+            "filtered": "Żaden szablon nie pasuje do tych filtrów",
+            "none": "Nie ma tu jeszcze szablonów",
+            "selfHosted": "Zatrudnij coworkera, a potem zapisz go jako szablon.",
+            "cloud": "Zbuduj go samodzielnie albo sprzedawaj coworkerów pod własną marką.",
+            "become": "Zostań ekspertem Rerun"
+        }
+    },
+    "scratch": {
+        "title": "Zacznij od zera",
+        "description": "Bez szablonu. Nazwij coworkera i upuść go na siatkę."
+    },
+    "section": {
+        "back": "Wróć do wszystkich szablonów",
+        "filterBy": "Filtruj według: {title}"
+    },
+    "authoring": {
+        "prefill": "Magiczne wypełnianie",
+        "altText": "Napisz tekst alternatywny",
+        "content": {
+            "title": "Treść",
+            "tagline": "Hasło",
+            "taglineHelp": "{count}/{limit}, jedno zdanie.",
+            "taglinePlaceholder": "Znajduje potencjalnych klientów, pisze pierwszą wiadomość i ponawia kontakt aż do odpowiedzi.",
+            "longDescription": "Długi opis",
+            "longDescriptionPlaceholder": "Co robi ten szablon, dla kogo jest i czego potrzebuje do działania."
+        },
+        "faq": {
+            "title": "FAQ",
+            "hint": "Widoczne na stronie publicznej i wysyłane do wyszukiwarek jako dane strukturalne FAQ.",
+            "empty": "Nie ma jeszcze pytań. Wypełnij je automatycznie lub dodaj ręcznie.",
+            "question": "Pytanie",
+            "questionPlaceholder": "Które konta trzeba połączyć?",
+            "answer": "Odpowiedź",
+            "answerPlaceholder": "Dwa lub trzy zdania, które odpowiadają same w sobie.",
+            "remove": "Usuń to pytanie",
+            "add": "Dodaj pytanie"
+        },
+        "media": {
+            "title": "Multimedia",
+            "videoUrl": "Adres URL filmu",
+            "videoPlaceholder": "https://youtube.com/watch?v=… lub link do Loom",
+            "ogImage": "Własny obraz OG",
+            "ogImagePlaceholder": "Zostaw puste, aby wygenerować",
+            "ogImageHelp": "Tylko dla własnej karty social.",
+            "gallery": "Galeria",
+            "galleryHelp": "Opcjonalnie: karty pokazują zamiast tego tablicę coworkerów. Te obrazy ilustrują stronę szczegółów, pierwszy idzie na początek i tam trafia też wygenerowany. Zapisz, aby zachować. Warto dodać tekst alternatywny: obrazy trafiają na indeksowaną stronę.",
+            "altCover": "Tekst alternatywny (okładka)",
+            "alt": "Tekst alternatywny",
+            "cover": "Okładka",
+            "remove": "Usuń",
+            "dropOverlay": "Upuść obrazy",
+            "uploading": "Przesyłanie…",
+            "drop": "Upuść obrazy tutaj lub kliknij, aby wybrać"
+        },
+        "meta": {
+            "title": "Metadane",
+            "titleLabel": "Tytuł",
+            "titlePlaceholder": "SDR od outboundu",
+            "slug": "Slug",
+            "category": "Kategoria",
+            "setupTime": "Czas konfiguracji (minuty)",
+            "setupTimeHelp": "Widoczny publicznie. Nie zaniżaj czasu.",
+            "tags": "Tagi",
+            "tagsPlaceholder": "kontakt, sprzedaż, automatyzacja",
+            "tagsHelp": "Oddzielone przecinkami. Służą do filtrowania na stronie publicznej.",
+            "metaTitle": "Meta tytuł",
+            "metaTitlePlaceholder": "{title}, szablon coworkera AI",
+            "metaTitleDefault": "Domyślnie tytuł",
+            "metaDescription": "Meta opis",
+            "metaDescriptionHelp": "{count}/{limit}, do publikacji potrzeba od {min} do {limit} znaków.",
+            "metaDescriptionPlaceholder": "Jedno lub dwa zdania do wyników wyszukiwania."
+        }
+    },
+    "capture": {
+        "failedRequest": "Żądanie nie dotarło. Sprawdź połączenie i spróbuj ponownie.",
+        "steps": {
+            "select": {
+                "title": "Przechwyć coworkerów",
+                "description": "Wybierz coworkerów, których folder ma stać się tym szablonem."
+            },
+            "review": {
+                "title": "Przegląd bezpieczeństwa",
+                "description": "Sprawdź, co zawiera każdy coworker, i potwierdź przed przechwyceniem."
+            },
+            "done": {
+                "title": "Przechwycono",
+                "description": "Archiwa są zapisane, a szablon opisuje teraz tych coworkerów."
+            }
+        },
+        "stages": {
+            "title": {
+                "title": "Nazwij szablon",
+                "description": "Wersja robocza zapisze się po potwierdzeniu.",
+                "points": {
+                    "private": "Prywatny do publikacji",
+                    "signed": "Podpisany twoim imieniem"
+                }
+            },
+            "select": {
+                "title": "Wybierz coworkerów",
+                "description": "Zapisujemy migawkę folderu coworkera w obecnym stanie.",
+                "points": {
+                    "snapshot": "Migawka, nie odnośnik",
+                    "edits": "Późniejsze zmiany zostają u ciebie"
+                }
+            },
+            "review": {
+                "title": "Przegląd bezpieczeństwa",
+                "description": "Sekrety są usuwane, zanim cokolwiek opuści Box.",
+                "points": {
+                    "env": "Wartości env wyczyszczone",
+                    "apps": "Aplikacje zresetowane",
+                    "scan": "Skan sekretów w plikach i ścieżkach",
+                    "memories": "Wspomnienia zostają"
+                }
+            },
+            "done": {
+                "title": "Przechwycenie",
+                "description": "Archiwum jest przechowywane prywatnie i opisuje szablon.",
+                "points": {
+                    "stored": "Przechowywane poza zasięgiem",
+                    "warnings": "Ostrzeżenia zamiast niespodzianek"
+                }
+            }
+        },
+        "select": {
+            "emptyTitle": "Nie ma coworkera do przechwycenia",
+            "emptyDescription": "Najpierw utwórz coworkera w Box, a potem tu wróć.",
+            "box": "Box",
+            "boxPlaceholder": "Wybierz Box z coworkerami",
+            "boxFallback": "Box",
+            "coworkers": "Coworkerzy",
+            "coworkersIn": "Coworkerzy w {box}",
+            "search": "Szukaj po nazwie lub identyfikatorze",
+            "selected": "Wybrano {selected} z {total}",
+            "clear": "Wyczyść",
+            "selectAll": "Zaznacz wszystko",
+            "noMatch": "Żaden coworker nie pasuje do wyszukiwania."
+        },
+        "review": {
+            "reviewed": "Przejrzano {approved} z {total, plural, one {# coworkera} few {# coworkerów} many {# coworkerów} other {# coworkera}}",
+            "files": "Pliki: {kept} z {total}, {size}",
+            "tools": "Narzędzia",
+            "apps": "Aplikacje",
+            "skills": "Umiejętności",
+            "schedules": "Harmonogramy",
+            "oneShot": "Jednorazowe",
+            "webhooks": "Webhooki",
+            "memories": "Wspomnienia",
+            "memoriesNote": "Zapisane: {count}, domyślnie poza archiwum",
+            "removed": "Usunięte przy eksporcie",
+            "toProvide": "Do ponownego podania w kopii",
+            "envKeys": "Klucze env",
+            "flagged": "Oflagowane pliki",
+            "flaggedKept": "Nadal dołączone pliki, które wyglądają na zawierające dane logowania: {kept} z {total}. Trafią do archiwum.",
+            "flaggedOut": "{count, plural, one {# plik wygląda na zawierający dane logowania. Zostaje poza archiwum.} few {# pliki wyglądają na zawierające dane logowania. Zostają poza archiwum.} many {# plików wygląda na zawierające dane logowania. Zostają poza archiwum.} other {# pliku wygląda na zawierające dane logowania. Zostają poza archiwum.}}",
+            "install": "Instalacja",
+            "chiefOfStaff": "Chief of Staff",
+            "filesGroup": "Pliki",
+            "hideFolder": "Ukryj folder",
+            "showFolder": "Pokaż folder",
+            "kept": "Zachowane: {kept} z {total}",
+            "confirm": "Zawartość tego coworkera sprawdzona",
+            "answerFirst": "Najpierw odpowiedz na pytanie o instalację powyżej.",
+            "writeFirst": "Najpierw napisz powyżej instrukcje instalacji.",
+            "flaggedTravel": "Oflagowane pliki, które trafią do archiwum: {count}.",
+            "nothingSecret": "Na tej liście nie ma sekretów, których nie należy udostępniać.",
+            "more": "+{count} więcej"
+        },
+        "tree": {
+            "collapse": "Zwiń",
+            "expand": "Rozwiń",
+            "flagged": "Oflagowane: {count}"
+        },
+        "done": "{count, plural, one {Przechwycono # coworkera} few {Przechwycono # coworkerów} many {Przechwycono # coworkerów} other {Przechwycono # coworkera}}. Ich umiejętności, harmonogramy i aplikacje opisują teraz ten szablon.",
+        "panel": {
+            "inspect": "Sprawdź {count, plural, =0 {coworkerów} one {# coworkera} few {# coworkerów} many {# coworkerów} other {# coworkera}}",
+            "reviewEach": "Przejrzyj każdego agenta, aby włączyć przechwytywanie ({approved}/{total})",
+            "back": "Wstecz",
+            "capture": "Przechwyć"
+        },
+        "dialog": {
+            "cancel": "Anuluj",
+            "done": "Gotowe"
+        }
+    },
+    "categories": {
+        "agencies": "Agencje",
+        "ecommerce": "E-commerce",
+        "saas": "SaaS",
+        "sales": "Sprzedaż",
+        "recruiting": "Rekrutacja",
+        "real-estate": "Nieruchomości",
+        "legal": "Prawo i zgodność",
+        "creators": "Twórcy",
+        "productivity": "Produktywność",
+        "other": "Inne"
+    },
+    "status": {
+        "draft": "Wersja robocza",
+        "in_review": "W weryfikacji",
+        "published": "Opublikowano",
+        "unlisted": "Ukryty",
+        "archived": "W archiwum"
+    },
+    "cta": {
+        "place": "{count, plural, one {Umieść # coworkera} few {Umieść # coworkerów} many {Umieść # coworkerów} other {Umieść # coworkera}}",
+        "placeCaption": "{count, plural, one {Przeciągnij go na tablicę, gotowego do działania.} few {Przeciągnij ich na tablicę, gotowych do działania.} many {Przeciągnij ich na tablicę, gotowych do działania.} other {Przeciągnij ich na tablicę, gotowych do działania.}}",
+        "trialInstall": "Rozpocznij okres próbny i zainstaluj",
+        "planInstall": "Subskrybuj za {plan}/mies. i zainstaluj",
+        "useTemplate": "Użyj tego szablonu",
+        "nothingCaptured": "Do tego szablonu nie przechwycono jeszcze żadnego coworkera.",
+        "open": "Otwórz: {name}",
+        "alreadyOnBoard": "Już na twojej tablicy.",
+        "installAgain": "Zainstaluj ponownie"
+    },
+    "activate": {
+        "routines": "Włącz rutyny",
+        "webhooks": "Włącz webhooki"
+    },
+    "boardAlt": "Tablica coworkerów: {title}"
+}

@@ -1,0 +1,22 @@
+{
+    "eyebrow": "Nowości · {date}",
+    "seeAll": "Zobacz wszystkie zmiany",
+    "back": "Wstecz",
+    "next": "Dalej",
+    "done": "Gotowe",
+    "corner": {
+        "dismiss": "Zamknij"
+    },
+    "page": {
+        "title": "Nowości",
+        "count": "{count, plural, one {# aktualizacja} few {# aktualizacje} many {# aktualizacji} other {# aktualizacji}}, od najnowszych",
+        "improvements": "Ulepszenia",
+        "fixes": "Poprawki",
+        "empty": "Na razie nic nowego",
+        "summary": {
+            "highlights": "{count, plural, one {# ogłoszenie} few {# ogłoszenia} many {# ogłoszeń} other {# ogłoszenia}}",
+            "improvements": "{count, plural, one {# ulepszenie} few {# ulepszenia} many {# ulepszeń} other {# ulepszenia}}",
+            "fixes": "{count, plural, one {# poprawka} few {# poprawki} many {# poprawek} other {# poprawki}}"
+        }
+    }
+}

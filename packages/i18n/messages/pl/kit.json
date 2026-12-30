@@ -1,0 +1,570 @@
+{
+    "close": "Zamknij",
+    "chat": {
+        "actionApproval": {
+            "title": "Wymagana zgoda",
+            "decline": "Nie teraz",
+            "explain": "Wyjaśnij",
+            "approve": "Zatwierdź",
+            "approved": "Zatwierdzono",
+            "waitingFor": "Czeka na: {name}",
+            "onlyApprover": "Odpowiedzieć może tylko {name}"
+        },
+        "alert": {
+            "title": "Powiadomienie",
+            "markAsRead": "Oznacz jako przeczytane",
+            "heldTitle": "Wiadomość wstrzymana",
+            "heldMessage": "Ta wiadomość wygląda na polecenia podstawione coworkerowi, więc jej nie uruchomiono. Przeczytaj ją powyżej i uruchom tylko, jeśli ufasz nadawcy.",
+            "runAnyway": "Uruchom mimo to"
+        },
+        "approval": {
+            "title": "Wymagana zgoda: {label}",
+            "responded": "Odpowiedź: <b>{choice}</b>",
+            "choices": {
+                "once": "Zezwól raz",
+                "session": "W tej sesji",
+                "always": "Zawsze",
+                "deny": "Odrzuć"
+            }
+        },
+        "decline": {
+            "placeholder": "Dlaczego nie? (opcjonalnie)",
+            "back": "Wstecz",
+            "confirm": "Potwierdź"
+        },
+        "question": {
+            "typeAnswer": "Wpisz odpowiedź…",
+            "somethingElse": "Coś innego",
+            "attachFiles": "Załącz pliki",
+            "dropFiles": "Upuść pliki, aby je załączyć",
+            "record": "Odpowiedz głosowo",
+            "useRecording": "Użyj nagrania",
+            "discardRecording": "Odrzuć nagranie",
+            "selectAll": "Zaznacz wszystkie pasujące",
+            "dismiss": "Zamknij pytania",
+            "skip": "Pomiń",
+            "submit": "Wyślij odpowiedzi",
+            "next": "Następne pytanie"
+        },
+        "reasoning": {
+            "thinking": "Myśli...",
+            "thoughtFor": "Czas namysłu: {duration}",
+            "thought": "Przemyślano"
+        },
+        "secret": {
+            "saveFailed": "Nie udało się zapisać danych dostępowych",
+            "titleOne": "Potrzebne dane dostępowe",
+            "titleMany": "Potrzebne dane dostępowe",
+            "dismiss": "Zamknij prośbę o dane dostępowe",
+            "storedAs": "Zapisano jako {key}",
+            "replacePlaceholder": "Już zapisane. Wpisz wartość, aby ją zastąpić",
+            "placeholder": "Wklej wartość",
+            "whereToFind": "Gdzie to znaleźć",
+            "storageNote": "Zapisane na twoim silniku jako zmienna coworkera. Nigdy nie trafia do modelu.",
+            "vaultNote": "Zapisane w Vault twojego workspace. Nigdy nie trafia do modelu.",
+            "skip": "Pomiń",
+            "saving": "Zapisywanie…",
+            "save": "Zapisz"
+        },
+        "skillProposal": {
+            "remembering": "Zapamiętywanie",
+            "remembered": "Zapamiętano",
+            "failed": "Nie udało się tego zapamiętać",
+            "retry": "Spróbuj ponownie",
+            "dismiss": "Zamknij",
+            "notRemembered": "Nie zapamiętano",
+            "remember": "Zapamiętaj",
+            "no": "Nie",
+            "view": "Zobacz",
+            "hideDetails": "Ukryj szczegóły",
+            "showDetails": "Pokaż szczegóły"
+        },
+        "steps": {
+            "previous": "Poprzedni krok",
+            "next": "Następny krok",
+            "goTo": "Przejdź do kroku {step}"
+        },
+        "table": {
+            "boxDatabase": "Baza danych Box",
+            "coworkerDatabase": "Baza danych coworkera",
+            "rows": "{count, plural, one {# wiersz} few {# wiersze} many {# wierszy} other {# wiersza}}",
+            "columnsHidden": "część kolumn ukryta",
+            "groupedBy": "grupowanie: {column}",
+            "open": "Otwórz bazę danych",
+            "empty": "Nie ma jeszcze wierszy.",
+            "more": "+ {count} więcej",
+            "rating": "{value} na 5"
+        },
+        "routineOffer": {
+            "title": "{name} ma za sobą pierwsze zadanie",
+            "text": "Chcesz to dostawać co rano, bez proszenia? Zrób z tego rutynę jednym kliknięciem.",
+            "accept": "Tak, co rano",
+            "notNow": "Nie teraz",
+            "created": "Utworzono rutynę: codziennie o 8 rano",
+            "view": "Zobacz"
+        }
+    },
+    "canvas": {
+        "zoomIn": "Przybliż",
+        "zoomOut": "Oddal",
+        "recenter": "Wyśrodkuj",
+        "recenterView": "Wyśrodkuj widok"
+    },
+    "consent": {
+        "rejectAll": "Odrzuć wszystkie",
+        "acceptAll": "Zaakceptuj wszystkie",
+        "region": "Zgoda na pliki cookie",
+        "title": "Pliki cookie",
+        "short": "Używamy {ads, select, true {analitycznych i reklamowych plików cookie} other {analitycznych plików cookie}}. <policy>Polityka cookie</policy>",
+        "long": "{ads, select, true {Używamy analitycznych i reklamowych plików cookie, aby rozumieć, jak używany jest {brand}, i mierzyć skuteczność reklam.} other {Używamy analitycznych plików cookie, aby rozumieć, jak używany jest {brand}.}} Pliki cookie niezbędne do logowania, działania czatu pomocy i zapamiętania preferencji są zawsze włączone. <policy>Polityka cookie</policy>"
+    },
+    "experts": {
+        "wizard": {
+            "steps": {
+                "identity": {
+                    "title": "Twoja tożsamość",
+                    "description": "Zdjęcie, baner, nazwa i sposób pracy."
+                },
+                "about": {
+                    "title": "O tobie",
+                    "description": "Gdzie działasz i czym się zajmujesz."
+                },
+                "pricing": {
+                    "title": "Stawki i dostępność",
+                    "description": "Twoja dostępność i orientacyjne stawki."
+                },
+                "expertise": {
+                    "title": "Twoje kompetencje",
+                    "description": "Umiejętności i języki, z którymi pracujesz. Opcjonalnie."
+                },
+                "links": {
+                    "title": "Linki i publikacja",
+                    "description": "Dodaj linki i opublikuj profil."
+                }
+            },
+            "name": "Nazwa",
+            "namePlaceholder": "np. Mira Labs",
+            "email": "E-mail",
+            "emailHelper": "Prywatny. Widzi go tylko zespół Rerun.",
+            "type": "Typ",
+            "location": "Lokalizacja",
+            "locationPlaceholder": "np. Paryż",
+            "bio": "Bio",
+            "bioPlaceholder": "Co budujesz i komu pomagasz.",
+            "availability": "Dostępność",
+            "budget": "Budżet",
+            "budgetPlaceholder": "Wybierz przedział",
+            "skills": "Umiejętności",
+            "skillsPlaceholder": "Wybierz umiejętności",
+            "languages": "Języki",
+            "languagesPlaceholder": "Wybierz języki",
+            "website": "Strona WWW",
+            "back": "Wstecz",
+            "continue": "Kontynuuj"
+        },
+        "types": {
+            "studio": {
+                "title": "Studio",
+                "description": "Agencja lub zespół budujący dla klientów"
+            },
+            "freelancer": {
+                "title": "Freelancer",
+                "description": "Niezależny twórca działający solo"
+            },
+            "expert": {
+                "title": "Ekspert",
+                "description": "Specjalista oferujący porady i wsparcie"
+            }
+        },
+        "availability": {
+            "tooltip": "{label}: {hint}",
+            "available": {
+                "label": "Dostępność: teraz",
+                "hint": "Przyjmuje nowe zlecenia"
+            },
+            "soon": {
+                "label": "Wkrótce dostępność",
+                "hint": "Terminy zwolnią się niebawem"
+            },
+            "unavailable": {
+                "label": "Brak dostępności",
+                "hint": "Na razie komplet zleceń"
+            }
+        },
+        "validation": {
+            "nameRequired": "Nazwa jest wymagana",
+            "nameTooLong": "Nazwa jest za długa",
+            "nameInvalid": "Nazwa nie może zawierać < ani >",
+            "emailRequired": "E-mail jest wymagany",
+            "emailInvalid": "Nieprawidłowy e-mail",
+            "bioTooLong": "Bio jest za długie",
+            "budgetInvalid": "Nieprawidłowy budżet",
+            "skillInvalid": "Nieprawidłowa umiejętność",
+            "languageInvalid": "Nieprawidłowy język"
+        },
+        "images": {
+            "title": "Zdjęcie i baner",
+            "drop": "Upuść",
+            "dropBanner": "Upuść baner",
+            "dropPhoto": "Upuść zdjęcie",
+            "upload": "Prześlij",
+            "uploading": "Przesyłanie…",
+            "changeBanner": "Zmień baner",
+            "uploadPhoto": "Prześlij zdjęcie",
+            "remove": "Usuń",
+            "notAnImage": "Wybierz plik graficzny."
+        },
+        "card": {
+            "location": "Lokalizacja",
+            "status": "Status",
+            "links": "Linki",
+            "namePlaceholder": "Twoja nazwa",
+            "rolePlaceholder": "Ekspert Rerun"
+        },
+        "preview": {
+            "hire": "Zatrudnij"
+        },
+        "skills": {
+            "agentDesign": "Projektowanie agentów",
+            "workflowAutomation": "Automatyzacja procesów",
+            "ragKnowledgeBases": "RAG i bazy wiedzy",
+            "integrationsApis": "Integracje i API",
+            "mcpServers": "Serwery MCP",
+            "promptEngineering": "Inżynieria promptów",
+            "dataPipelines": "Potoki danych",
+            "chatbotsSupport": "Chatboty i obsługa klienta",
+            "voiceAgents": "Agenci głosowi",
+            "leadGenOutreach": "Pozyskiwanie leadów i outreach",
+            "crmAutomation": "Automatyzacja CRM",
+            "webScraping": "Web scraping",
+            "ecommerceAutomation": "Automatyzacja e-commerce",
+            "analyticsReporting": "Analityka i raporty",
+            "fineTuning": "Fine-tuning",
+            "noCodeAutomation": "Automatyzacja no-code"
+        }
+    },
+    "foreman": {
+        "orbLabel": "Zapytaj Chief of Staff",
+        "tabsLabel": "Chief of Staff",
+        "empty": {
+            "title": "Zapytaj o cokolwiek w swoim workspace",
+            "description": "Chief of Staff buduje i prowadzi coworkerów razem z tobą"
+        },
+        "header": {
+            "closeChat": "Zamknij czat",
+            "resize": "Zmień rozmiar czatu"
+        },
+        "tabs": {
+            "assistant": "Zapytaj",
+            "tasks": "Zadania",
+            "routines": "Rutyny",
+            "card": "Karta"
+        },
+        "periods": {
+            "running": "W toku",
+            "morning": "Dziś rano",
+            "afternoon": "Dziś po południu",
+            "tonight": "Dziś wieczorem",
+            "tomorrow": "Jutro",
+            "week": "W tym tygodniu",
+            "later": "Później",
+            "paused": "Wstrzymane"
+        },
+        "routines": {
+            "setupFirst": "Najpierw dokończ konfigurację",
+            "pause": "Wstrzymaj: {name}",
+            "resume": "Wznów: {name}",
+            "nameLabel": "Nazwa rutyny",
+            "runningJustNow": "W toku · <1 min",
+            "runningMinutes": "W toku · {minutes} min",
+            "runningHours": "W toku · {hours} godz.",
+            "startsNow": "Rusza teraz",
+            "startsInMinutes": "Start za {minutes} min",
+            "startsInHours": "Start za {hours} godz."
+        },
+        "agentPicker": {
+            "openTab": "Otwórz kartę {tab}: {name}"
+        }
+    },
+    "forms": {
+        "optional": "Opcjonalne",
+        "hidePassword": "Ukryj hasło",
+        "showPassword": "Pokaż hasło",
+        "select": "Wybierz…",
+        "search": "Pisz, aby szukać…",
+        "noResults": "Brak wyników",
+        "dropFile": "Upuść tu plik",
+        "remove": "Usuń: {item}",
+        "colorPicker": {
+            "hex": "Kolor hex",
+            "wheel": "Odcień i nasycenie",
+            "wheelValue": "odcień {hue}°, nasycenie {saturation}%",
+            "lightness": "Jasność",
+            "open": "Wybierz kolor"
+        },
+        "combobox": {
+            "placeholder": "Wybierz opcję",
+            "placeholderMultiple": "Wybierz opcje",
+            "search": "Szukaj…",
+            "empty": "Nie znaleziono wyników",
+            "selected": "Wybrane",
+            "remove": "Usuń: {option}",
+            "reorder": "Zmień kolejność: {option}"
+        },
+        "filter": {
+            "search": "Szukaj: {label}…",
+            "empty": "Brak dopasowań",
+            "clear": "Wyczyść"
+        },
+        "createBar": {
+            "cancel": "Anuluj",
+            "missing": "Do uzupełnienia: {fields}",
+            "ready": "Można utworzyć"
+        },
+        "unsavedChanges": {
+            "unsaved": "Niezapisane zmiany",
+            "discard": "Odrzuć",
+            "save": "Zapisz",
+            "saved": "Zapisano"
+        }
+    },
+    "primitives": {
+        "loading": "Ładowanie",
+        "scrollLeft": "Przewiń w lewo",
+        "scrollRight": "Przewiń w prawo",
+        "carousel": {
+            "previous": "Wstecz: {label}",
+            "next": "Dalej: {label}",
+            "goTo": "Przejdź do: {label} {index}"
+        },
+        "intelligence": "Inteligencja: {tier, select, light {Lekki} balanced {Zrównoważony} smart {Bystry} other {Najbystrzejszy}} ({power} z {max})",
+        "waveform": {
+            "live": "Fala dźwiękowa na żywo",
+            "processing": "Przetwarzanie dźwięku",
+            "idle": "Fala dźwiękowa bezczynna"
+        },
+        "uploadProgress": "Postęp przesyłania"
+    },
+    "monitoring": {
+        "metrics": {
+            "count": "Liczba",
+            "totalTokens": "Tokeny łącznie",
+            "inputTokens": "Tokeny wejściowe",
+            "outputTokens": "Tokeny wyjściowe",
+            "cachedInputTokens": "Tokeny z cache",
+            "reasoningTokens": "Tokeny rozumowania",
+            "cost": "Koszt",
+            "avgDurationMs": "Śr. czas",
+            "errorCount": "Błędy",
+            "errorRate": "Odsetek błędów"
+        },
+        "live": "Na żywo",
+        "runStatus": {
+            "running": "W toku",
+            "done": "Gotowe",
+            "error": "Błąd",
+            "cancelled": "Anulowano"
+        },
+        "runs": {
+            "emptyTitle": "Brak uruchomień",
+            "emptyDescription": "Tu trafia każde uruchomienie coworkera",
+            "steps": "{count, plural, one {# krok} few {# kroki} many {# kroków} other {# kroku}}",
+            "tokens": "Tokeny: {tokens}"
+        },
+        "agentStatus": {
+            "idle": "Bezczynność",
+            "working": "Pracuje",
+            "error": "Błąd",
+            "waiting_human": "Czeka na człowieka",
+            "offline": "Offline",
+            "empty": "Brak coworkerów do pokazania."
+        },
+        "chart": {
+            "rowCount": {
+                "runs": "Uruchomienia: {count}",
+                "runSteps": "Kroki: {count}",
+                "toolCalls": "Wywołania: {count}",
+                "sessions": "Sesje: {count}"
+            },
+            "other": "Inne",
+            "loading": "Ładowanie...",
+            "noData": "Brak danych w tym okresie."
+        },
+        "usage": {
+            "input": "Wejście",
+            "output": "Wyjście",
+            "cached": "Z cache",
+            "cost": "Koszt",
+            "tokens": "Tokeny",
+            "totalCost": "Łączny koszt",
+            "totalTokens": "Tokeny łącznie",
+            "runs": "{count, plural, one {# uruchomienie} few {# uruchomienia} many {# uruchomień} other {# uruchomienia}}",
+            "noUsage": "Brak zużycia w tym okresie."
+        }
+    },
+    "inbox": {
+        "resize": "Zmień rozmiar powiadomień",
+        "close": "Zamknij powiadomienia",
+        "preferences": "Preferencje",
+        "preferencesUnavailable": "Preferencje są tu niedostępne",
+        "markRead": "Oznacz jako przeczytane",
+        "noUpdates": "Brak nowości",
+        "pillLabel": "Powiadomienia: {summary}",
+        "pillLabelEmpty": "Powiadomienia: brak nowości",
+        "needsYouRow": "Czeka na ciebie",
+        "settled": "Wszystko załatwione",
+        "inPlace": "w: {place}",
+        "recap": {
+            "open": "Zobacz szczegóły"
+        },
+        "needsYouCount": "{count, plural, one {# czeka na ciebie} few {# czekają na ciebie} many {# czeka na ciebie} other {# czeka na ciebie}}",
+        "doneCount": "{count, plural, one {# gotowe} few {# gotowe} many {# gotowych} other {# gotowego}}",
+        "needsYouRich": "{count, plural, one {<b>#</b> czeka na ciebie} few {<b>#</b> czekają na ciebie} many {<b>#</b> czeka na ciebie} other {<b>#</b> czeka na ciebie}}",
+        "doneRich": "{count, plural, one {<b>#</b> gotowe} few {<b>#</b> gotowe} many {<b>#</b> gotowych} other {<b>#</b> gotowego}}",
+        "newUpdates": "{count, plural, one {<b>#</b> nowa aktualizacja} few {<b>#</b> nowe aktualizacje} many {<b>#</b> nowych aktualizacji} other {<b>#</b> nowej aktualizacji}}",
+        "sentences": {
+            "awaiting_question": "{agent} ma do ciebie pytanie",
+            "awaiting_approval": "{agent} czeka na twoją zgodę",
+            "awaiting_connector": "{agent} potrzebuje połączenia z aplikacją",
+            "waiting_human": "{agent} czeka na ciebie",
+            "awaiting_ack": "{agent} ma coś dla ciebie",
+            "error": "{agent}: wystąpił błąd",
+            "done": "{agent}: praca zakończona"
+        }
+    },
+    "richText": {
+        "bold": "Pogrubienie",
+        "italic": "Kursywa",
+        "heading": "Nagłówek",
+        "subheading": "Podtytuł",
+        "bulletList": "Lista punktowana",
+        "numberedList": "Lista numerowana",
+        "quote": "Cytat",
+        "inlineCode": "Kod w tekście",
+        "codeBlock": "Blok kodu",
+        "link": "Link",
+        "linkPrompt": "Adres linku"
+    },
+    "theme": {
+        "label": "Motyw",
+        "options": {
+            "system": "Systemowy",
+            "light": "Jasny",
+            "dark": "Ciemny"
+        }
+    },
+    "newAgent": {
+        "create": "Utwórz: {name}",
+        "createCoworker": "Utwórz coworkera",
+        "createShort": "Utwórz",
+        "apps": "Aplikacje",
+        "pickedApps": "Aplikacje: {apps}",
+        "or": "Lub",
+        "browseTemplates": "Przeglądaj szablony",
+        "job": {
+            "placeholder": "Opisz zadanie tak, jak komuś z zespołu.",
+            "label": "Co ma robić nowy coworker?"
+        },
+        "name": {
+            "placeholder": "Nazwij coworkera",
+            "label": "Nazwa coworkera"
+        },
+        "forYou": {
+            "heading": "Albo zacznij od propozycji dla ciebie",
+            "closeToIdea": "Bliskie twojemu pomysłowi",
+            "otherIdeas": "Inne pomysły"
+        },
+        "appsPicker": {
+            "search": "Szukaj aplikacji",
+            "all": "Wszystkie",
+            "empty": "Brak aplikacji o tej nazwie.",
+            "limit": "Na start do {max} aplikacji. Więcej agent podłączy później.",
+            "categories": {
+                "payments": "Płatności",
+                "ecommerce": "E-commerce",
+                "crm": "CRM",
+                "marketing": "Marketing",
+                "seo": "SEO",
+                "analytics": "Analityka",
+                "dev": "Dla programistów",
+                "productivity": "Produktywność",
+                "other": "Inne"
+            }
+        },
+        "schedule": {
+            "button": "Harmonogram",
+            "readFromDescription": "Odczytane z twojego opisu",
+            "onASchedule": "Według harmonogramu",
+            "custom": "Własne",
+            "noSchedule": "Bez harmonogramu",
+            "onDemand": "Tylko na moją prośbę",
+            "timeOfDay": "Pora dnia",
+            "presets": {
+                "weekday": {
+                    "label": "W dni robocze o 9:00",
+                    "detail": "Od poniedziałku do piątku"
+                },
+                "monday": {
+                    "label": "W każdy poniedziałek o 9:00",
+                    "detail": "Raz w tygodniu"
+                }
+            },
+            "everyDay": "Codziennie o {time}",
+            "everyWeekday": "W dni robocze o {time}",
+            "everyDays": "Co tydzień: {days}, {time}"
+        }
+    },
+    "isoGrid": {
+        "board": "Tablica coworkerów",
+        "addBlock": "Dodaj blok z tej strony",
+        "status": {
+            "idle": "Bezczynność",
+            "working": "Pracuje",
+            "error": "Błąd",
+            "offline": "Offline",
+            "waiting_human": "Czeka na ciebie",
+            "disabled": "Nieaktywny",
+            "paused": "Wstrzymano",
+            "restoring": "Przywracanie"
+        },
+        "countdown": {
+            "seconds": "{count} s",
+            "minutes": "{count} m",
+            "hours": "{count} h",
+            "days": "{count} d"
+        },
+        "untitledBox": "Box bez nazwy",
+        "boxAria": "Box: {name}",
+        "tileAria": "{name}, {state}{toHandle, plural, =0 {} one {, do obsłużenia: #} few {, do obsłużenia: #} many {, do obsłużenia: #} other {, do obsłużenia: #}}{results, plural, =0 {} one {, # nowy wynik} few {, # nowe wyniki} many {, # nowych wyników} other {, # nowego wyniku}}"
+    },
+    "templateStory": {
+        "states": {
+            "running": "W toku",
+            "approval": "Czeka na ciebie",
+            "success": "Gotowe",
+            "done": "Gotowe"
+        },
+        "approve": "Zatwierdź",
+        "edit": "Edytuj"
+    },
+    "tour": {
+        "boxes": {
+            "marketing": "Marketing",
+            "sales": "Sprzedaż",
+            "ops": "Operacje"
+        },
+        "roles": {
+            "headOfGrowth": "Szef wzrostu",
+            "accountExecutive": "Account executive",
+            "operationsSpecialist": "Specjalista ds. operacji"
+        }
+    },
+    "mobileApp": {
+        "installBanner": {
+            "region": "Pobierz aplikację {brand}",
+            "title": "{brand}",
+            "line": "Lepiej w aplikacji",
+            "install": "Pobierz"
+        }
+    }
+}

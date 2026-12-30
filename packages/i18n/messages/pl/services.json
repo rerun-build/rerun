@@ -1,0 +1,240 @@
+{
+    "appAccount": {
+        "addAccount": "Dodaj konto",
+        "connectTitle": "Połącz konto {provider}",
+        "connectHint": "Wystarczy połączyć raz dla workspace, potem każdy coworker może z niego korzystać.",
+        "connect": "Połącz {provider}",
+        "actsAs": "Działa jako",
+        "accountName": "Konto {provider}",
+        "selected": "Ten coworker działa jako to konto",
+        "lastAccount": "Odinstaluj {app}, aby usunąć ostatnie konto coworkera",
+        "appAccount": "Konto {app}",
+        "needsAttention": "Wymaga uwagi w {app}",
+        "wakeWhen": "Obudź coworkera, gdy",
+        "wakeWhenAccount": "Obudź coworkera z konta {account}, gdy",
+        "done": "Gotowe",
+        "timing": {
+            "rightAway": "Od razu",
+            "everyFewHours": "Sprawdzane co kilka godzin"
+        },
+        "unavailable": "Aplikacja {app} nie jest jeszcze dostępna w tym workspace.",
+        "wakeEvents": {
+            "message_received": "Przychodzi wiadomość",
+            "accepted_invitation": "Zaproszenie zostaje przyjęte",
+            "invitation_received": "Przychodzi zaproszenie"
+        },
+        "slackOwnApp": "W Slack coworker to osobna aplikacja pod własną nazwą.",
+        "slackOpen": "Skonfiguruj Slack",
+        "telegramOwnApp": "W Telegram coworker to osobny bot pod własną nazwą.",
+        "telegramOpen": "Skonfiguruj Telegram"
+    },
+    "authMethod": {
+        "label": {
+            "oauth": "Zaloguj się",
+            "key": "Klucz API",
+            "stdio": "Lokalnie",
+            "app": "Konto workspace",
+            "other": "Połącz"
+        },
+        "description": {
+            "oauth": "Zaloguj się w bezpiecznym oknie.",
+            "key": "Wklej klucz API z usługi.",
+            "stdio": "Działa lokalnie na twoim silniku.",
+            "app": "Wybierz konto połączone z workspace.",
+            "other": "Dane logowania niepotrzebne."
+        }
+    },
+    "connect": {
+        "authorizationFailed": "Autoryzacja nieudana",
+        "startFailed": "Nie udało się rozpocząć połączenia",
+        "startOAuthFailed": "Nie udało się rozpocząć OAuth",
+        "connectedAs": "Połączono jako {account}",
+        "connected": "Połączono",
+        "retry": "Spróbuj ponownie",
+        "secureTitle": "Bezpieczne połączenie",
+        "secureBody": "To połączenie obsługuje jeden z naszych zaufanych partnerów.",
+        "waiting": "Czekanie na autoryzację…",
+        "connect": "Połącz"
+    },
+    "credentialGuide": {
+        "title": "Jak uzyskać {label}"
+    },
+    "customMcp": {
+        "custom": "Własny",
+        "connect": "Połącz",
+        "edit": "Edytuj: {name}",
+        "remove": "Usuń: {name}",
+        "removeTitle": "Usunąć: {name}?",
+        "removeDescription": "Coworker straci wszystkie narzędzia tego serwera, a logowanie zostanie usunięte.",
+        "removeConfirm": "Usuń",
+        "status": {
+            "connected": "Połączono · {count, plural, one {# narzędzie} few {# narzędzia} many {# narzędzi} other {# narzędzia}}",
+            "needsAuth": "Wymagane logowanie",
+            "unreachable": "Nieosiągalny",
+            "noAnswer": "Serwer nie odpowiedział."
+        }
+    },
+    "requestApp": {
+        "required": "Opisz potrzebną aplikację",
+        "sent": "Wysłano prośbę. Dzięki, przyjrzymy się.",
+        "title": "Poproś o aplikację",
+        "description": "Napisz, jakiej aplikacji potrzebujesz i do czego. Resztą zajmiemy się my.",
+        "placeholder": "Opisz potrzebną aplikację…",
+        "cancel": "Anuluj",
+        "send": "Wyślij prośbę"
+    },
+    "alternatives": {
+        "label": "Działa też z"
+    },
+    "configForm": {
+        "configured": "Skonfigurowano: {name}",
+        "connectTitle": "Połącz {name}",
+        "signInOAuth": "Zaloguj się do {name}, aby agent mógł z niej korzystać.",
+        "signInManaged": "Zaloguj się z {name}, aby agent mógł z niej korzystać. {brand} obsłuży połączenie za ciebie.",
+        "setUp": "Skonfiguruj {name}",
+        "authentication": "Uwierzytelnianie",
+        "backToMethods": "Wróć do metod",
+        "connecting": "Łączenie…",
+        "connect": "Połącz",
+        "installing": "Instalowanie…",
+        "chooseAccount": "Wybierz konto",
+        "install": "Zainstaluj",
+        "noTarget": "Ta usługa wymaga logowania, ale nie zwróciła celu połączenia.",
+        "missingFields": "Brakuje niektórych wymaganych pól."
+    },
+    "fields": {
+        "selectPlaceholder": "Wybierz…",
+        "chooseFile": "albo wybierz plik",
+        "dropFile": "Upuść plik, aby wypełnić pole",
+        "fileTooLarge": "Ten plik jest za duży na dane logowania."
+    },
+    "installed": {
+        "title": "Zainstalowano: {name}",
+        "nextTurn": "Dostępne od następnej tury: {tools}"
+    },
+    "list": {
+        "addAccount": "Dodaj konto",
+        "needsSignIn": "Wymagane logowanie",
+        "needsSetup": "Wymaga konfiguracji",
+        "add": "Dodaj"
+    },
+    "suggestion": {
+        "loading": "Wczytywanie sugerowanych aplikacji…",
+        "loadFailed": "Nie udało się wczytać: {name}.",
+        "notFoundSkipped": "Brak w katalogu, pominięto.",
+        "notNow": "Nie teraz",
+        "unreachable": "Z tego czatu nie da się dotrzeć do tego coworkera.",
+        "connect": "Połącz",
+        "cancel": "Anuluj",
+        "connected": "Połączono: {name}",
+        "reconnect": "Połącz ponownie",
+        "notFound": "Brak w katalogu.",
+        "skipped": "Pominięto.",
+        "skip": "Pomiń",
+        "finish": "Zakończ",
+        "nextApp": "Następna aplikacja",
+        "fromVault": "Już w Vault",
+        "useAccount": "Użyj: {label}",
+        "connectNew": "Nowe konto",
+        "otherAccountHint": "Najpierw wyloguj się z {name} w przeglądarce albo wybierz inne konto, jeśli {name} o to zapyta.",
+        "computer": {
+            "divider": "Albo za darmo",
+            "or": "Lub",
+            "use": "Użyj {site} na komputerze",
+            "chosenTitle": "Na komputerze, w {site}",
+            "chosenHint": "Otworzę i przekażę ci logowanie."
+        }
+    },
+    "signInPopup": {
+        "title": "Połącz {brand} z {name}",
+        "opening": "Otwieranie…",
+        "connectedTitle": "Połączono: {name}",
+        "failedTitle": "Nie połączono: {name}",
+        "connectedUnnamed": "Połączono",
+        "failedUnnamed": "Nie połączono",
+        "close": "Zamknij"
+    },
+    "categories": {
+        "payments": "Płatności",
+        "ecommerce": "E-commerce",
+        "crm": "CRM",
+        "marketing": "Marketing",
+        "seo": "SEO",
+        "analytics": "Analityka",
+        "dev": "Deweloperskie",
+        "productivity": "Produktywność",
+        "other": "Inne"
+    },
+    "connectionTest": {
+        "title": {
+            "testing": "Testowanie",
+            "success": "Zaliczony",
+            "danger": "Niepowodzenie",
+            "warning": "Brak odpowiedzi"
+        },
+        "step": {
+            "key": "Klucz",
+            "server": "Serwer",
+            "tools": "Narzędzia"
+        },
+        "running": {
+            "key": "Sprawdzanie klucza…",
+            "server": "Łączenie z serwerem…",
+            "tools": "Pobieranie narzędzi…"
+        },
+        "value": {
+            "key": "Pełny klucz"
+        },
+        "problem": {
+            "masked": {
+                "title": "Ten klucz wygląda na zamaskowany.",
+                "detail": "Skopiuj pełny klucz z {name}."
+            },
+            "rejected": {
+                "title": "{name} odrzuca ten klucz.",
+                "detail": "Sprawdź, czy to właściwy klucz."
+            },
+            "forbidden": {
+                "title": "Brak uprawnienia.",
+                "detail": "Ten klucz nie odczyta twojego konta {name}."
+            },
+            "unreachable": {
+                "title": "Serwer nieosiągalny.",
+                "detail": "Nic nie odpowiada pod {host}."
+            },
+            "blocked": {
+                "title": "{name} blokuje {brand}.",
+                "detail": "Ochrona przed botami odrzuca serwery {brand}. Poproś właściciela o przepuszczenie ich lub uruchom z połączonego komputera."
+            },
+            "outage": {
+                "title": "{name} nie odpowiada.",
+                "detail": "Klucz zachowany. Spróbuj za minutę."
+            },
+            "failed": {
+                "title": "{name} nie przechodzi testu.",
+                "detail": "{reason}"
+            }
+        },
+        "passed": "Test połączenia zaliczony.",
+        "connected": "Połączono: {name}",
+        "tools": "{count, plural, one {# narzędzie} few {# narzędzia} many {# narzędzi} other {# narzędzia}}",
+        "badge": {
+            "testing": "Testowanie",
+            "connected": "Połączono",
+            "notTested": "Nie sprawdzono",
+            "notConnected": "Nie połączono"
+        },
+        "close": "Zamknij",
+        "tryAgain": "Spróbuj ponownie"
+    },
+    "thirdParty": {
+        "filter": "Filtr",
+        "direct": "Bezpośrednie",
+        "premium": "Premium",
+        "through": "Przez {name}",
+        "directHint": "Bez pośrednika",
+        "premiumHint": "Płatne aplikacje, np. LinkedIn Pro lub X",
+        "hiddenByFilter": "{count, plural, one {Filtr ukrywa # aplikację} few {Filtr ukrywa # aplikacje} many {Filtr ukrywa # aplikacji} other {Filtr ukrywa # aplikacji}}",
+        "clearFilters": "Wyczyść filtry"
+    }
+}

@@ -1,0 +1,153 @@
+{
+    "setup": {
+        "blocked": {
+            "title": "Ten workspace nie może tu ruszyć",
+            "body": "Dokończ konfigurację na {host}."
+        }
+    },
+    "waitlist": {
+        "title": "Mamy teraz komplet",
+        "body": "Wszystkie maszyny są zajęte. Jesteś na liście oczekujących: odpowiedzi są zapisane, a wszystko otworzy się samo, gdy zwolni się miejsce."
+    },
+    "noPlan": {
+        "title": "Ten workspace jest wstrzymany",
+        "body": "Zmień workspace lub konto w menu powyżej."
+    },
+    "update": {
+        "title": "Wymagana aktualizacja",
+        "body": "Ta wersja nie jest już obsługiwana."
+    },
+    "questions": {
+        "back": "Wstecz",
+        "progress": "Pytanie {current} z {total}",
+        "continue": "Kontynuuj",
+        "later": "Później",
+        "saveFailed": "Nie zapisano. Spróbuj ponownie.",
+        "name": {
+            "title": "Twoje imię",
+            "placeholder": "Imię"
+        },
+        "sector": {
+            "title": "Twoja branża",
+            "description": "Wybierz najbliższą branżę lub wyszukaj swoją.",
+            "placeholder": "Szukaj swojej branży",
+            "more": "Wszystkie branże ({count})",
+            "use": "Użyj „{words}”",
+            "siteHint": "Przeczytamy {site}, aby zrozumieć, czym się zajmujesz."
+        },
+        "sectors": {
+            "freelance": {
+                "label": "Freelance",
+                "keywords": "solo niezależny samozatrudnienie b2b kontrakt freelancer jednoosobowa działalność"
+            },
+            "agency": {
+                "label": "Agencja",
+                "keywords": "studio marketing design branding strony dev pr komunikacja reklama"
+            },
+            "consulting": {
+                "label": "Doradztwo i coaching",
+                "keywords": "konsultant coach doradca trener mentor"
+            },
+            "creators": {
+                "label": "Twórcy i media",
+                "keywords": "youtube podcast newsletter influencer treści copywriter autor artysta muzyk fotograf"
+            },
+            "ecommerce": {
+                "label": "Sklep online",
+                "keywords": "sklep shopify allegro amazon etsy handel detaliczny d2c marka dropshipping"
+            },
+            "saas": {
+                "label": "Software i tech",
+                "keywords": "startup oprogramowanie aplikacja saas programista it platforma"
+            },
+            "sales": {
+                "label": "Sprzedaż i B2B",
+                "keywords": "sprzedaż zespół handlowy rozwój biznesu pozyskiwanie leadów outbound"
+            },
+            "real-estate": {
+                "label": "Nieruchomości",
+                "keywords": "agent pośrednik nieruchomość wynajem właściciel airbnb"
+            },
+            "legal": {
+                "label": "Prawo i compliance",
+                "keywords": "prawnik adwokat radca kancelaria notariusz"
+            },
+            "finance": {
+                "label": "Księgowość i finanse",
+                "keywords": "księgowy rachunkowość podatki cfo inwestycje bank ubezpieczenia"
+            },
+            "recruiting": {
+                "label": "Rekrutacja i HR",
+                "keywords": "rekruter zatrudnianie kadry talenty ludzie"
+            },
+            "health": {
+                "label": "Zdrowie i wellness",
+                "keywords": "lekarz dentysta klinika terapeuta fizjo siłownia joga fitness uroda salon spa"
+            },
+            "education": {
+                "label": "Edukacja i szkolenia",
+                "keywords": "szkoła nauczyciel korepetytor kurs akademia"
+            },
+            "hospitality": {
+                "label": "Gastronomia i hotele",
+                "keywords": "kawiarnia bar piekarnia hotel catering wesele"
+            },
+            "trades": {
+                "label": "Fachowcy i usługi",
+                "keywords": "hydraulik elektryk budowlaniec budowa sprzątanie naprawa ogrodnik malarz"
+            },
+            "nonprofit": {
+                "label": "Non profit",
+                "keywords": "stowarzyszenie ngo charytatywna fundacja kościół klub"
+            },
+            "personal": {
+                "label": "Użytek prywatny",
+                "keywords": "dla siebie ja życie hobby projekt po godzinach rodzina dom"
+            },
+            "student": {
+                "label": "Studia i nauka",
+                "keywords": "nauka studia szkoła uczelnia student doktorat praca dyplomowa badania"
+            }
+        },
+        "notifications": {
+            "title": "Powiadomienia",
+            "description": "Wiedz, gdy coworker czeka na ciebie lub skończy. Nic więcej.",
+            "allow": "Włącz powiadomienia",
+            "exampleQuote": "Wycena dla Acme gotowa. Wysłać?",
+            "exampleReport": "Raport tygodniowy: 14 zamówień, 2 zwroty.",
+            "now": "teraz"
+        },
+        "team": {
+            "title": "Zaproś zespół",
+            "description": "Coworkerzy pracują dla was wszystkich. Zapraszanie jest darmowe.",
+            "placeholder": "imie@firma.pl",
+            "invite": "Zaproś",
+            "invited": "Zaproszono",
+            "skip": "Na razie pomiń",
+            "alreadyIn": "{email} jest już w workspace.",
+            "noSeat": "Brak miejsca dla {email}.",
+            "failed": "Nie udało się zaprosić: {email}."
+        },
+        "apps": {
+            "title": "Twoje aplikacje",
+            "description": "Wybierz te, których już używasz. Trafią do Vault, a połączysz je później.",
+            "search": "Szukaj aplikacji",
+            "forYou": "Dla twojej branży",
+            "none": "Brak aplikacji o tej nazwie.",
+            "cta": "{count, plural, one {Dodaj # aplikację} few {Dodaj # aplikacje} many {Dodaj # aplikacji} other {Dodaj # aplikacji}}"
+        },
+        "setup": {
+            "title": "Konfigurujemy workspace",
+            "machine": "Rezerwujemy maszynę…",
+            "waking": "Budzimy Chief of Staff…",
+            "greeting": "Cześć {name}, tu twój Chief of Staff",
+            "greetingNoName": "Cześć, tu twój Chief of Staff",
+            "ready": "Zbudujmy razem twój zespół.",
+            "enter": "Zaczynamy",
+            "wait": "Chwileczkę",
+            "slow": "Maszyna potrzebuje więcej czasu niż zwykle.",
+            "retry": "Spróbuj ponownie",
+            "enterAnyway": "Wejdź mimo to"
+        }
+    }
+}

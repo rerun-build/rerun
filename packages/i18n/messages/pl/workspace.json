@@ -1,0 +1,162 @@
+{
+    "settings": {
+        "fallbackName": "Workspace",
+        "adminOnly": "Ustawienia workspace może zmieniać tylko administrator",
+        "identity": "Tożsamość",
+        "identityHint": "Jak workspace widzą członkowie, w menu i w e-mailach.",
+        "changeLogo": "Zmień logo",
+        "coworkers": "Coworkerzy",
+        "coworkersHint": "Ustawienia wyjściowe coworkera, gdy pracuje sam, z harmonogramu lub wyzwalacza.",
+        "language": "Język",
+        "languageHint": "W tym języku piszą coworkerzy, gdy pracują sami.",
+        "timeZone": "Strefa czasowa",
+        "timeZoneHint": "Ich daty i godziny oraz nowych rutyn. Każda rutyna może mieć własną.",
+        "nameRequired": "Nazwa jest wymagana",
+        "nameTooLong": "Maksymalnie {max} znaków",
+        "uploadLogo": "Prześlij logo",
+        "name": "Nazwa",
+        "namePlaceholder": "np. Acme Inc.",
+        "logoLink": "Logo ze strony lub linku",
+        "noLogoFound": "Pod tym adresem nie ma logo",
+        "showLess": "Pokaż mniej",
+        "showAll": "Pokaż wszystkie: {count}",
+        "illustrationOption": "Ilustracja {number}",
+        "delete": {
+            "section": "Usuwanie workspace",
+            "title": "Usuń ten workspace",
+            "consequence": "Coworkerzy, Brain i maszyna znikną na zawsze. Konto i inne workspace’y zostaną.",
+            "button": "Usuń workspace",
+            "openBilling": "Otwórz płatności",
+            "blocked": {
+                "organization": "Tym workspace zarządza twoja organizacja.",
+                "member": "Usunąć go może tylko administrator tego workspace.",
+                "only": "To twój jedyny workspace. Zamiast tego usuń konto.",
+                "renews": "Subskrypcja nadal się odnawia. Najpierw ją anuluj.",
+                "busy": "Coworker jeszcze pracuje. Spróbuj, gdy skończy."
+            }
+        },
+        "coworkerDomain": {
+            "next": "Dalej",
+            "done": "Gotowe",
+            "wizard": {
+                "domainTitle": "Twoja domena",
+                "domainDescription": "Domena, którą masz.",
+                "recordsTitle": "Rekordy DNS",
+                "recordsDescription": "Dodaj je tam, gdzie kupiono domenę.",
+                "liveTitle": "Coworkerzy przeniesieni"
+            },
+            "invalid": "Wpisz domenę, np. acme.com",
+            "domainSection": "Domena",
+            "coworkersSection": "Coworkerzy",
+            "status": {
+                "pending": "Czekam na DNS",
+                "error": "Błąd sprawdzania",
+                "verified": "Zweryfikowano"
+            }
+        }
+    },
+    "access": {
+        "paused": "Najpierw wykup subskrypcję, aby przywrócić workspace",
+        "restoring": "Dostępne po przywróceniu workspace",
+        "paymentFailed": "Najpierw zaktualizuj płatność, aby przywrócić workspace",
+        "adminsOnly": "Tylko administratorzy",
+        "pausedUntil": "Wstrzymano do {date}"
+    },
+    "aiData": {
+        "managed": "Ustawia: {organization}",
+        "saved": "Zapisano",
+        "replays": {
+            "title": "Nagrywanie ekranu",
+            "hint": "Sesje są nagrywane, aby naprawiać napotkane błędy. Po wyłączeniu nadal wysyłane są otwarte strony i napotkane błędy.",
+            "label": "Nagrywaj ekran",
+            "description": "Zapis ekranu, z ukrytym wpisywanym tekstem, dla wszystkich w tym workspace.",
+            "setBy": "Wyłączone przez: {organization}"
+        },
+        "lock": {
+            "member": "Widzisz te ustawienia; zmienia je administrator.",
+            "managed": "Modele i funkcje w swoich workspace’ach wybiera organizacja."
+        },
+        "machine": {
+            "title": "Twoja maszyna",
+            "hint": "Tu przechowywane są pliki coworkerów, Brain i wspólna baza danych.",
+            "where": "{city} · {time} na miejscu"
+        },
+        "route": {
+            "title": "Modele z kredytów {brand}",
+            "hint": "Wywołania AI płatne kredytami {brand} idą tylko przez dostawców z tego regionu.",
+            "options": {
+                "global": {
+                    "title": "Cały świat",
+                    "summary": "Każdy dostawca, każdy model."
+                },
+                "eu": {
+                    "title": "Tylko w Europie",
+                    "summary": "Dostawcy z Unii Europejskiej."
+                },
+                "us": {
+                    "title": "Tylko w Stanach Zjednoczonych",
+                    "summary": "Dostawcy z USA."
+                }
+            },
+            "confirm": {
+                "title": "{region, select, eu {Przełączyć na Europę? Oto co się zmieni.} other {Przełączyć na USA? Oto co się zmieni.}}",
+                "helpersOff": "Te funkcje zostaną wyłączone: korzystają z modelu działającego poza Europą.",
+                "coworkersStop": "{count, plural, one {Ten coworker zatrzyma się, dopóki nie dostanie innego modelu:} few {Ci coworkerzy zatrzymają się, dopóki nie dostaną innego modelu:} many {Tych coworkerów zatrzyma się, dopóki nie dostaną innego modelu:} other {Ci coworkerzy zatrzymają się, dopóki nie dostaną innego modelu:}}",
+                "cta": "{region, select, eu {Przełącz na Europę} other {Przełącz na USA}}"
+            },
+            "coworkerModel": "{name} ({model})",
+            "titleNoCredits": "Modele {brand}",
+            "hintNoCredits": "Wywołania AI na tych modelach idą tylko przez dostawców z tego regionu."
+        },
+        "region": {
+            "title": "Region",
+            "options": {
+                "global": {
+                    "label": "Dowolny",
+                    "summary": "Każdy model"
+                },
+                "eu": {
+                    "label": "Europa",
+                    "summary": "Tylko z UE"
+                },
+                "us": {
+                    "label": "USA",
+                    "summary": "Tylko z USA"
+                }
+            },
+            "missing": "{count, plural, one {# coworker używa} few {# coworkerzy używają} many {# coworkerów używa} other {# coworkera używa}} modelu, którego {region, select, eu {Europa} other {USA}} nie oferuje"
+        },
+        "helpers": {
+            "offInEurope": "Niedostępne w Europie",
+            "uses": {
+                "screen": {
+                    "label": "Ochrona przed wstrzyknięciem",
+                    "hint": "Sprawdza strony i odpowiedzi aplikacji"
+                },
+                "routing": {
+                    "label": "Inteligentny wybór modelu",
+                    "hint": "Wybiera model dla każdego czatu"
+                },
+                "checkins": {
+                    "label": "Check-iny Chief of Staff",
+                    "hint": "Decyduje, kiedy się odezwać"
+                },
+                "industry": {
+                    "label": "Wykrywanie branży",
+                    "hint": "Poznaje firmę przy starcie"
+                },
+                "ideas": {
+                    "label": "Sugestie coworkerów",
+                    "hint": "Porządkuje sugerowanych coworkerów"
+                }
+            },
+            "screenOff": "Coworkerzy czytają treści z zewnątrz bez kontroli",
+            "title": "Funkcje",
+            "hint": "Wyłącz to, co nie ma czytać twoich danych."
+        },
+        "workspacesMayChange": {
+            "label": "Workspace’y mogą to zmieniać",
+            "hint": "Inaczej ustawiasz to tylko ty"
+        }
+    }
+}

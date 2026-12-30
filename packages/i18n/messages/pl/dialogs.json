@@ -1,0 +1,1224 @@
+{
+    "account": {
+        "emailChangeNeedsCurrentAddress": "Tę zmianę trzeba jeszcze potwierdzić z obecnego adresu.",
+        "emailUpdated": "Zaktualizowano e-mail",
+        "phoneUpdated": "Zaktualizowano numer telefonu",
+        "connectFailed": "Nie udało się połączyć: {provider}. Spróbuj ponownie.",
+        "disconnectFailed": "Nie udało się odłączyć: {provider}. Spróbuj ponownie.",
+        "onlySignInMethod": "{provider} to jedyny sposób logowania na to konto.",
+        "disconnected": "Odłączono: {provider}",
+        "changeEmail": "Zmień e-mail",
+        "addEmail": "Dodaj e-mail",
+        "changePhone": "Zmień numer telefonu",
+        "addPhone": "Dodaj numer telefonu",
+        "googleNeedsBrowser": "Aby połączyć Google, otwórz {brand} w przeglądarce."
+    },
+    "members": {
+        "title": "Członkowie",
+        "description": "Kto jest w workspace i z jaką rolą.",
+        "adminOnly": "Członkami zarządza tylko administrator",
+        "seatsFullOne": "Twój workspace ma limit jednego miejsca.",
+        "seatsFull": "Limit twojego workspace: {count, plural, one {# miejsce} few {# miejsca} many {# miejsc} other {# miejsca}}.",
+        "fallbackLabel": "Członek",
+        "removed": "Usunięto z workspace: {name}",
+        "unknownUser": "Nieznany użytkownik",
+        "lastAdmin": "Wymagany co najmniej 1 administrator",
+        "you": "Ty",
+        "adminBadge": "Administrator",
+        "manage": "Zarządzaj: {email}",
+        "remove": "Usuń",
+        "removeConfirm": {
+            "title": "Usunąć {email}?",
+            "description": "Dostęp do tego workspace i wszystkiego w nim zniknie od razu. Później możesz zaprosić tę osobę ponownie."
+        },
+        "revokeConfirm": {
+            "title": "Unieważnić zaproszenie dla {email}?",
+            "description": "Link z zaproszeniem przestanie działać. W każdej chwili możesz wysłać nowy.",
+            "confirm": "Unieważnij"
+        },
+        "invite": {
+            "assignLater": "przypisz później",
+            "pending": "Oczekuje",
+            "revoke": "Unieważnij zaproszenie",
+            "linkHint": "Wyślij ten link na {email}. Działa tylko dla tej osoby i tylko raz.",
+            "copyLink": "Kopiuj link z zaproszeniem",
+            "emailLabel": "Zaproś e-mailem",
+            "emailPlaceholder": "osoba@{domain}",
+            "boxes": "Boxes",
+            "submit": "Zaproś",
+            "sent": "Wysłano zaproszenie na {email}",
+            "role": "Rola",
+            "bandTitle": "Zaproś zespół",
+            "bandDescription": "Każda osoba dostaje e-mail i własny link. Ty wybierasz rolę i Boxes, w których pracuje.",
+            "adminsOnly": "Zaprasza tylko administrator",
+            "askAdmins": "Poproś: {admins}.",
+            "team": "{people, plural, one {# osoba} few {# osoby} many {# osób} other {# osoby}}{pending, plural, =0 {} one { · # oczekuje} few { · # oczekują} many { · # oczekuje} other { · # oczekuje}}"
+        },
+        "scope": {
+            "all": {
+                "label": "Wszystkie Boxes",
+                "description": "Każdy Box otwarty dla workspace"
+            },
+            "assigned": {
+                "label": "Żaden, przypisz później",
+                "description": "Tylko te Boxes, które przydzielisz"
+            }
+        },
+        "boxes": {
+            "title": "Boxes: {person}",
+            "adminsSeeAll": "Administratorzy mają dostęp do każdego Box",
+            "sharedField": "Boxes udostępnione w workspace",
+            "sharedAll": "Wszystkie otwarte Boxes",
+            "sharedAssigned": "Korzysta tylko z Boxes wskazanych poniżej",
+            "limit": {
+                "title": "Ograniczyć do wskazanych Boxes: {person}?",
+                "confirm": "Ogranicz"
+            },
+            "group": "Boxes",
+            "empty": "Brak Boxes",
+            "everyone": {
+                "label": "Wszyscy",
+                "description": "Ma dostęp, bo Box jest otwarty dla workspace"
+            },
+            "coworkers": "{count, plural, one {# coworker} few {# coworkerzy} many {# coworkerów} other {# coworkera}}",
+            "coworkersRestricted": "{count, plural, one {# coworker} few {# coworkerzy} many {# coworkerów} other {# coworkera}} · Tylko wybrane osoby",
+            "accessTo": "Dostęp do {box}",
+            "restrictBox": "Ogranicz ten Box",
+            "restrict": {
+                "title": "Ograniczyć {box}?",
+                "description": "Dostęp zachowają tylko: {person}, osoby już do niego dodane i administratorzy.",
+                "confirm": "Ogranicz"
+            },
+            "removeAccess": {
+                "title": "Odebrać dostęp do {box}?",
+                "confirm": "Usuń"
+            }
+        },
+        "descriptionManaged": "Administratorzy zarządzają, członkowie korzystają z coworkerów.",
+        "role": "Rola",
+        "ownRole": "Nie możesz zmienić własnej roli",
+        "adminGivesAdmin": "Tylko dla administratora",
+        "roleTooWide": "Poza zakresem twojej roli",
+        "nowRole": "{name}: nowa rola to {role}",
+        "sectionCount": "{count, plural, one {# osoba} few {# osoby} many {# osób} other {# osoby}}",
+        "noRole": "Brak roli",
+        "namedBoxes": "Wskazane Boxes"
+    },
+    "createWorkspace": {
+        "nameRequired": "Nazwa jest wymagana",
+        "invitesFailed": "Utworzono workspace, ale nie udało się wysłać {count, plural, one {# zaproszenia} few {# zaproszeń} many {# zaproszeń} other {# zaproszenia}}. Przejdź na wyższy plan, aby zapraszać do zespołu.",
+        "steps": {
+            "name": {
+                "title": "Nazwij swój workspace",
+                "description": "Workspace grupuje twoje Boxes, coworkerów i zespół. Nazwę możesz zmienić później."
+            },
+            "icon": {
+                "title": "Wybierz ikonę",
+                "description": "Wybierz ilustrację dla workspace. Możesz ją zmienić później."
+            },
+            "team": {
+                "title": "Zaproś zespół",
+                "description": "Dodaj osoby do współpracy w tym workspace."
+            }
+        },
+        "name": "Nazwa",
+        "namePlaceholder": "np. Acme Inc.",
+        "email": "E-mail",
+        "emailPlaceholder": "osoba@{domain}",
+        "emailHint": "Po utworzeniu workspace te osoby dostaną zaproszenie e-mailem. Zapraszanie wymaga planu Team lub Scale.",
+        "add": "Dodaj",
+        "removeMember": "Usuń {email}",
+        "open": "Otwórz workspace",
+        "back": "Wstecz",
+        "continue": "Kontynuuj",
+        "creating": "Tworzenie",
+        "create": "Utwórz workspace",
+        "preview": {
+            "you": "ty",
+            "namePlaceholder": "Nazwa workspace",
+            "solo": "Solo",
+            "members": "Członkowie",
+            "owner": "Właściciel"
+        }
+    },
+    "deleteAccount": {
+        "title": "Usunąć konto?",
+        "description": "Nastąpi wylogowanie i nie będzie można zalogować się na to konto ponownie. Workspace’y, w których nie ma nikogo poza tobą, przestaną działać na zawsze. Tego nie można cofnąć.",
+        "typeToConfirm": "Wpisz <strong>{word}</strong>, aby potwierdzić.",
+        "confirm": "Usuń"
+    },
+    "deleteBox": {
+        "title": "Usunąć Box?",
+        "holdsCoworkers": "W tym Box {count, plural, one {jest jeszcze # coworker. Najpierw przenieś go do innego Box lub usuń.} few {są jeszcze # coworkerzy. Najpierw przenieś ich do innego Box lub usuń.} many {jest jeszcze # coworkerów. Najpierw przenieś ich do innego Box lub usuń.} other {jest jeszcze # coworkera. Najpierw przenieś ich do innego Box lub usuń.}}",
+        "description": "Tego działania nie można cofnąć. Box zostanie trwale usunięty.",
+        "typeToConfirm": "Wpisz <strong>{name}</strong>, aby potwierdzić.",
+        "confirm": "Usuń"
+    },
+    "claimBox": {
+        "title": "Nowy Box",
+        "description": "Nazwij Box lub wybierz sugerowaną nazwę.",
+        "boxFirst": {
+            "heading": "Najpierw utwórz Box",
+            "description": "Twój nowy coworker trafi do niego, a ty będziesz nim zarządzać."
+        }
+    },
+    "boxExplainer": {
+        "title": "Czym jest Box?",
+        "points": {
+            "room": {
+                "label": "Pokój w workspace",
+                "description": "Po jednym na zespół, klienta lub projekt."
+            },
+            "home": {
+                "label": "Dom dla wielu coworkerów",
+                "description": "Coworkerzy mieszkają i pracują w nim obok siebie."
+            },
+            "shared": {
+                "label": "Żadnych murów",
+                "description": "Każdy coworker korzysta z plików i danych całego workspace."
+            },
+            "free": {
+                "label": "Za darmo i od ręki",
+                "description": "Twórz tyle, ile wymaga praca."
+            }
+        }
+    },
+    "boxAccess": {
+        "title": "Dostęp do {box}",
+        "description": "Dostęp dotyczy każdego coworkera w tym Box",
+        "unnamedBox": "Box bez nazwy",
+        "visibilityField": "Kto może korzystać z tego Box",
+        "visibility": {
+            "workspace": "Wszyscy w workspace",
+            "restricted": "Tylko wybrane osoby"
+        },
+        "people": "Osoby",
+        "addPeople": "Dodaj osoby",
+        "emptyRestricted": "Box na razie tylko dla adminów.",
+        "emptyOpen": "Wskaż osoby, które mają zarządzać tym Box.",
+        "restrict": {
+            "title": "Ograniczyć {box}?",
+            "descriptionWithPeople": "Dostęp zachowają tylko osoby z listy i administratorzy.",
+            "descriptionEmpty": "Do czasu dodania osób dostęp mają tylko administratorzy.",
+            "confirm": "Ogranicz"
+        },
+        "admin": "Administrator",
+        "createdBox": "Twórca tego Box",
+        "accessOf": "Dostęp: {person}",
+        "remove": {
+            "title": "Usunąć: {person}?",
+            "confirm": "Usuń",
+            "ariaLabel": "Usuń: {person}"
+        },
+        "add": {
+            "title": "Dodaj osoby",
+            "peopleField": "Osoby",
+            "placeholder": "Wybierz osoby z zespołu",
+            "search": "Szukaj po nazwie lub e-mailu",
+            "empty": "Nie ma kogo dodać",
+            "accessField": "Dostęp",
+            "submit": "Dodaj",
+            "submitMany": "Dodaj {count, plural, one {# osobę} few {# osoby} many {# osób} other {# osoby}}"
+        },
+        "levels": {
+            "none": {
+                "label": "Brak dostępu",
+                "description": "Nie widzi tego Box"
+            },
+            "use": {
+                "label": "Może używać",
+                "description": "Czat z jego coworkerami i wgląd w ich pracę"
+            },
+            "manage": {
+                "label": "Może zarządzać",
+                "description": "Także edycja, przenoszenie i usuwanie coworkerów"
+            }
+        },
+        "teammate": "Osoba z zespołu",
+        "adminOnly": "Dostęp do Box zmienia tylko administrator",
+        "adminsAlways": "Administratorzy zawsze mają dostęp",
+        "outcome": {
+            "admin": "Administratorzy mają dostęp do każdego Box; to tylko usuwa wpis.",
+            "restricted": "Dostęp do tego Box i jego coworkerów zniknie od razu.",
+            "manage": "Zarządzanie tym Box się kończy. Nadal jest otwarty dla wszystkich w workspace.",
+            "use": "Osobisty dostęp znika. Box nadal jest otwarty dla wszystkich w workspace.",
+            "scope": "Zostaną tylko Boxes wskazane poniżej. Dostęp do Boxes otwartych dla wszystkich zniknie od razu.",
+            "level": "Dostęp do tego Box i jego coworkerów zniknie od razu."
+        }
+    },
+    "newBox": {
+        "heading": "Nazwij nowy Box",
+        "description": "Box to nazwa na tablicy, miejsce na coworkerów według działów.",
+        "creating": "Tworzenie…",
+        "createNamed": "Utwórz {name}",
+        "create": "Utwórz Box",
+        "nameLabel": "Nazwa Box",
+        "failed": "Nie udało się utworzyć Box",
+        "placeholderName": "Marketing",
+        "suggestedNames": {
+            "clients": "Klienci",
+            "marketing": "Marketing",
+            "newBusiness": "Nowy biznes",
+            "operations": "Operacje",
+            "finance": "Finanse",
+            "personal": "Prywatne",
+            "store": "Sklep",
+            "customerCare": "Obsługa klienta",
+            "supplyChain": "Łańcuch dostaw",
+            "product": "Produkt",
+            "engineering": "Inżynieria",
+            "support": "Wsparcie",
+            "sales": "Sprzedaż",
+            "accounts": "Księgowość",
+            "recruiting": "Rekrutacja",
+            "listings": "Oferty",
+            "legal": "Prawne",
+            "compliance": "Zgodność",
+            "content": "Treści",
+            "business": "Biznes",
+            "community": "Społeczność",
+            "sponsors": "Sponsorzy",
+            "work": "Praca",
+            "projects": "Projekty",
+            "admin": "Administracja",
+            "ops": "Ops"
+        }
+    },
+    "renameBox": {
+        "title": "Zmień nazwę Box",
+        "description": "Nazwa widoczna na tablicy. Nic więcej od niej nie zależy.",
+        "nameLabel": "Nazwa",
+        "placeholder": "Box bez nazwy",
+        "submit": "Zmień nazwę",
+        "nameRequired": "Nazwa jest wymagana",
+        "nameTooLong": "Maks. liczba znaków: {max}"
+    },
+    "newAgent": {
+        "headingNamed": "Co ma robić {name}?",
+        "heading": "Co ma robić nowy coworker?",
+        "model": "Model: {model}"
+    },
+    "newCoworker": {
+        "title": "Nowy coworker",
+        "description": "Daj mu wygląd, nazwę i Box. Potem przedstawi się w swoim czacie.",
+        "nameLabel": "Nazwa",
+        "namePlaceholder": "Ada",
+        "boxLabel": "Box",
+        "modelLabel": "Model",
+        "roll": "Losuj inny wygląd",
+        "faceAndSticker": "Twarz i naklejka",
+        "create": "Utwórz",
+        "createNamed": "Utwórz: {name}",
+        "emailLabel": "E-mail"
+    },
+    "renameAgent": {
+        "title": "Zmień nazwę coworkera",
+        "description": "Nazwa widoczna na tablicy i w czatach. @uchwyt zmieni się razem z nią.",
+        "nameLabel": "Nazwa",
+        "submit": "Zmień nazwę",
+        "nameRequired": "Nazwa jest wymagana",
+        "nameTooLong": "Maks. liczba znaków: {max}"
+    },
+    "deleteAgent": {
+        "title": "Usunąć tego coworkera?",
+        "description": "Coworker i jego dane na silniku zostaną trwale usunięte. Tego działania nie można cofnąć.",
+        "typeToConfirm": "Wpisz <b>{name}</b>, aby potwierdzić.",
+        "confirm": "Usuń"
+    },
+    "agentShare": {
+        "unavailable": "Ten link udostępniania jest już niedostępny",
+        "titleNamed": "Dodaj: {name}",
+        "title": "Dodaj tego coworkera",
+        "description": "{count, plural, one {Sprawdź, co robi ten coworker, i umieść go na tablicy.} few {Sprawdź, co robią ci coworkerzy, i umieść ich na tablicy.} many {Sprawdź, co robią ci coworkerzy, i umieść ich na tablicy.} other {Sprawdź, co robią ci coworkerzy, i umieść ich na tablicy.}}",
+        "sentBy": "{name} przesyła ci kopię tego coworkera. Będzie działać w twoim Box.",
+        "sentBySomeone": "Ktoś przesyła ci kopię tego coworkera. Będzie działać w twoim Box."
+    },
+    "templateDeepLink": {
+        "unavailable": "Ten link do szablonu jest już niedostępny",
+        "titleNamed": "Zainstaluj „{title}”",
+        "title": "Zainstaluj ten szablon",
+        "description": "Sprawdź, co instaluje ten szablon, a potem umieść jego coworkerów na tablicy."
+    },
+    "createTemplate": {
+        "title": "Nowy szablon",
+        "doneLabel": "Otwórz szablon",
+        "titleField": "Tytuł",
+        "titlePlaceholder": "np. SDR outbound",
+        "helperWithSlug": "{length}/{limit} · /templates/{slug}",
+        "helperEmpty": "{length}/{limit} · Adres publiczny powstaje z tytułu.",
+        "titleRequired": "Tytuł jest wymagany",
+        "continue": "Kontynuuj"
+    },
+    "apiKeys": {
+        "title": "Klucze API",
+        "connectSection": "Połącz klienta MCP",
+        "connectDescription": "Claude, ChatGPT, Cursor lub inne narzędzie działa w {brand} z kluczem tego workspace.",
+        "keysSection": "Klucze API",
+        "keysDescription": "{count, plural, =0 {Każdy klucz działa w ramach swojego dostępu: traktuj go jak hasło.} one {# klucz · działa w ramach swojego dostępu: traktuj go jak hasło.} few {# klucze · każdy działa w ramach swojego dostępu: traktuj je jak hasło.} many {# kluczy · każdy działa w ramach swojego dostępu: traktuj je jak hasło.} other {# klucza · każdy działa w ramach swojego dostępu: traktuj je jak hasło.}}",
+        "docsLink": "Klucze API",
+        "newKey": {
+            "open": "Nowy klucz",
+            "title": "Nowy klucz",
+            "description": "Nazwij go i ustaw dostęp.",
+            "name": "Nazwa",
+            "namePlaceholder": "Claude Code, MacBook",
+            "type": "Typ",
+            "create": "Utwórz klucz",
+            "grantsNothing": "Daj kluczowi odczyt lub zapis w co najmniej jednej grupie."
+        },
+        "types": {
+            "read_only": {
+                "label": "Tylko odczyt",
+                "summary": "Listuje, czyta i szuka. Każda zmiana jest odrzucana."
+            },
+            "full": {
+                "label": "Pełny dostęp",
+                "summary": "Wszystko, co możesz ty, łącznie z usuwaniem coworkerów."
+            },
+            "custom": {
+                "label": "Własne",
+                "summary": "Wybierasz grupa po grupie."
+            },
+            "import": {
+                "label": "Import"
+            }
+        },
+        "groups": {
+            "coworkers": "Coworkerzy",
+            "conversations": "Rozmowy",
+            "memory": "Pamięć i pliki",
+            "databases": "Bazy danych",
+            "automations": "Automatyzacje",
+            "vault": "Vault i aplikacje"
+        },
+        "levels": {
+            "none": "Brak",
+            "read": "Odczyt",
+            "write": "Zapis"
+        },
+        "revoked": "Unieważniono: {name}",
+        "adminOnly": "Kluczami API zarządza tylko administrator",
+        "empty": "Nie ma jeszcze kluczy.",
+        "neverUsed": "nieużywany",
+        "usedAgo": "użyto {time}",
+        "neverUsedFor": "nieużywany od {days, plural, one {# dnia} few {# dni} many {# dni} other {# dnia}}",
+        "createdBy": "utworzono przez {name}, {date}",
+        "revokeOne": "Unieważnij",
+        "revokeNamed": "Unieważnij: {name}",
+        "created": {
+            "warning": "Skopiuj ten klucz teraz. Nie zobaczysz go ponownie.",
+            "copyKey": "Kopiuj klucz",
+            "dismiss": "Skopiowano"
+        },
+        "revoke": {
+            "title": "Unieważnić ten klucz?",
+            "description": "{name} od razu przestanie działać, a wszystko, co z niego korzysta, straci dostęp do workspace. Klucza nie da się przywrócić, ale możesz utworzyć nowy.",
+            "descriptionUnnamed": "Ten klucz od razu przestanie działać, a wszystko, co z niego korzysta, straci dostęp do workspace. Klucza nie da się przywrócić, ale możesz utworzyć nowy.",
+            "confirm": "Unieważnij"
+        }
+    },
+    "webhooks": {
+        "title": "Webhooki",
+        "adminOnly": "Webhookami zarządza tylko administrator",
+        "endpointsSection": "Twoje punkty końcowe",
+        "endpointsDescription": "{brand} wysyła podpisane żądanie POST na każdy URL, gdy zajdzie wybrane zdarzenie.",
+        "emptyTitle": "Nie ma jeszcze webhooków",
+        "emptyDescription": "Otrzymuj POST na serwer, w Slack lub na telefon, gdy uruchomienie się kończy lub coworker na ciebie czeka.",
+        "docsLink": "Jak działają webhooki",
+        "health": {
+            "ok": "Sprawny",
+            "failing": "Błędy",
+            "never": "Brak dostaw",
+            "paused": "Wstrzymano"
+        },
+        "rowScope": "{count, plural, one {# zdarzenie} few {# zdarzenia} many {# zdarzeń} other {# zdarzenia}} · {coworkers}",
+        "last": {
+            "delivered": "Ostatnio wysłano {time} · {code}",
+            "pending": "Wysłano {time} · czeka na odpowiedź",
+            "retrying": "Błąd {time} · {code} · kolejna próba {when}",
+            "retryingSoon": "Błąd {time} · {code} · ponawianie",
+            "failed": "Rezygnacja {time} · liczba prób: {attempts} · {code}",
+            "paused": "Wstrzymano: nic nie jest wysyłane"
+        },
+        "toggle": "Wysyłaj do {name}",
+        "paused": "Wstrzymano: {name}",
+        "resumed": "Włączono: {name}",
+        "new": {
+            "open": "Nowy webhook",
+            "title": "Nowy webhook",
+            "description": "{brand} wysyła wybrane zdarzenia na twój URL.",
+            "name": "Nazwa",
+            "namePlaceholder": "Alerty Ops",
+            "url": "URL",
+            "urlPlaceholder": "https://example.com/rerun",
+            "urlHelp": "Gdy brak odpowiedzi 2xx, {brand} próbuje {attempts} razy w ciągu 2 godzin.",
+            "create": "Utwórz webhook",
+            "created": "Utworzono: {name}"
+        },
+        "detail": {
+            "secretSection": "Sekret podpisu",
+            "secretHelp": "Sprawdzaj nim nagłówek <mono>{header}</mono> każdej dostawy: to dowód, że pochodzi z {brand}.",
+            "showSecret": "Pokaż sekret",
+            "hideSecret": "Ukryj sekret",
+            "copySecret": "Kopiuj sekret",
+            "secretCopied": "Skopiowano sekret",
+            "rotate": "Wymień",
+            "deliveriesSection": "Ostatnie dostawy",
+            "deliveriesDescription": "{brand} ponawia nieudaną dostawę przez {hours, plural, one {# godzinę} few {# godziny} many {# godzin} other {# godziny}}.",
+            "sendTest": "Wyślij test",
+            "testSent": "Wysłano zdarzenie testowe",
+            "noDeliveries": "Nic jeszcze nie wysłano. Wyślij zdarzenie testowe, aby je tu zobaczyć.",
+            "retryIn": "{code} · ponowienie {when}",
+            "timedOut": "Przekroczono czas",
+            "pending": "Wysyłanie",
+            "attempt": "Próba {attempt} z {max}",
+            "answeredIn": "Próba {attempt} z {max} · odpowiedź po {ms} ms",
+            "nextAttempt": "Następna próba {when}",
+            "redeliver": "Wyślij ponownie",
+            "redelivered": "Wysłano ponownie",
+            "testEvent": "Zdarzenie testowe",
+            "coworkersSection": "Coworkerzy",
+            "coworkersDescription": "Wysyłane są tylko zdarzenia tych coworkerów.",
+            "eventsSection": "Zdarzenia",
+            "eventsDescription": "Co wywołuje dostawę.",
+            "delete": "Usuń",
+            "deleteTitle": "Usuń ten webhook",
+            "deleteDescription": "Nic więcej nie otrzyma, a jego dziennik dostaw zniknie razem z nim."
+        },
+        "delete": {
+            "title": "Usunąć ten webhook?",
+            "description": "{name} przestanie otrzymywać zdarzenia, a dziennik dostaw zniknie razem z nim.",
+            "confirm": "Usuń",
+            "done": "Usunięto: {name}"
+        },
+        "rotate": {
+            "title": "Wymienić sekret podpisu?",
+            "description": "Obecny sekret od razu przestanie działać. Zaktualizuj serwer nowym.",
+            "confirm": "Wymień",
+            "done": "Nowy sekret gotowy"
+        },
+        "coworkers": {
+            "all": "Wszyscy coworkerzy",
+            "search": "Szukaj coworkerów",
+            "empty": "Nie znaleziono coworkera"
+        },
+        "events": {
+            "selectAll": "Zaznacz wszystko",
+            "selectedCount": "Zaznaczono {count} z {total}",
+            "search": "Szukaj zdarzeń",
+            "noMatch": "Brak zdarzeń dla „{query}”.",
+            "groupSelected": "Zaznaczono: {count}",
+            "groupCount": "{count, plural, one {# zdarzenie} few {# zdarzenia} many {# zdarzeń} other {# zdarzenia}}",
+            "selectGroup": "Zaznacz wszystkie zdarzenia: {group}",
+            "needsOne": "Wybierz co najmniej jedno zdarzenie",
+            "groups": {
+                "run": "Uruchomienia",
+                "message": "Wiadomości",
+                "approval": "Zatwierdzenia",
+                "question": "Pytania",
+                "access": "Logowania i połączenia",
+                "spend": "Wydatki",
+                "computer": "Komputer",
+                "skill": "Umiejętności",
+                "brain": "Brain",
+                "routine": "Harmonogramy i wyzwalacze",
+                "coworker": "Coworkerzy",
+                "workspace": "Workspace"
+            },
+            "summaries": {
+                "run_started": "Gdy coworker zaczyna uruchomienie: od osoby, harmonogramu, wyzwalacza, API lub innego coworkera.",
+                "run_completed": "Gdy uruchomienie kończy się odpowiedzią.",
+                "run_failed": "Gdy uruchomienie przerywa błąd.",
+                "run_cancelled": "Gdy ktoś zatrzyma uruchomienie przed końcem.",
+                "run_skipped": "Gdy zaplanowane uruchomienie nie startuje, bo w workspace brak środków lub przekroczono limit subskrypcji.",
+                "conversation_created": "Gdy zaczyna się nowa rozmowa z coworkerem.",
+                "message_created": "Gdy coworker publikuje wiadomość w rozmowie.",
+                "mention_created": "Gdy coworker lub osoba z zespołu wspomni o członku.",
+                "approval_requested": "Gdy coworker czeka na zgodę przed działaniem.",
+                "approval_approved": "Gdy ktoś zatwierdza prośbę.",
+                "approval_refused": "Gdy ktoś odrzuca prośbę.",
+                "question_asked": "Gdy coworker pyta o coś, zanim będzie działać dalej.",
+                "question_answered": "Gdy ktoś odpowiada na pytanie.",
+                "credential_requested": "Gdy coworker potrzebuje danych logowania lub klucza, aby kontynuować.",
+                "credential_provided": "Gdy ktoś podaje dane logowania lub klucz.",
+                "connection_requested": "Gdy coworker prosi o połączenie aplikacji lub serwera MCP.",
+                "connection_connected": "Gdy aplikacja lub serwer MCP zostaje połączony.",
+                "connection_expired": "Gdy połączenie przestaje działać i wymaga ponownego logowania.",
+                "spend_requested": "Gdy coworker prosi o wydanie pieniędzy lub płatnych kredytów.",
+                "spend_answered": "Gdy ktoś zezwala na wydatek lub go odrzuca.",
+                "credit_low": "Gdy środki workspace spadają poniżej jednej piątej miesięcznej puli.",
+                "credit_exhausted": "Gdy środki workspace się kończą i uruchomienia są wstrzymywane.",
+                "takeover_requested": "Gdy coworker prosi o przejęcie jego komputera.",
+                "takeover_ended": "Gdy osoba oddaje komputer.",
+                "skill_proposal_created": "Gdy coworker proponuje nową umiejętność lub zmianę istniejącej.",
+                "skill_proposal_accepted": "Gdy ktoś przyjmuje propozycję i umiejętność zostaje zastosowana.",
+                "skill_proposal_dismissed": "Gdy ktoś odrzuca propozycję.",
+                "brain_proposal_created": "Gdy coworker proponuje dodanie lub edycję strony Brain.",
+                "brain_proposal_accepted": "Gdy ktoś przyjmuje zmianę.",
+                "brain_proposal_dismissed": "Gdy ktoś odrzuca zmianę.",
+                "published_created": "Gdy coworker publikuje stronę lub plik pod publicznym linkiem.",
+                "schedule_fired": "Gdy nadchodzi termin harmonogramu i budzi coworkera.",
+                "trigger_received": "Gdy przychodzący webhook trafia do wyzwalacza.",
+                "coworker_created": "Gdy coworker dołącza do workspace, zbudowany lub zainstalowany z szablonu.",
+                "coworker_updated": "Gdy zmienia się jego nazwa, model, dusza lub Box.",
+                "coworker_paused": "Gdy coworker zostaje wyłączony.",
+                "coworker_resumed": "Gdy coworker zostaje ponownie włączony.",
+                "coworker_deleted": "Gdy coworker zostaje usunięty.",
+                "member_joined": "Gdy ktoś dołącza do workspace.",
+                "member_removed": "Gdy członek odchodzi lub zostaje usunięty.",
+                "machine_alert": "Gdy dysk maszyny zapełnia się powyżej 80 % lub 95 %.",
+                "machine_recovered": "Gdy dysk maszyny wraca poniżej progu alertu.",
+                "member_roleChanged": "Gdy członek dostaje inną rolę.",
+                "run_skipped_no_credits": "Gdy zaplanowane uruchomienie nie startuje, bo workspace nie ma żadnego AI do działania lub przekroczył limit subskrypcji."
+            }
+        }
+    },
+    "copy": {
+        "snippet": "Kopiuj: {label}",
+        "fullGuide": "Pełna instrukcja"
+    },
+    "servers": {
+        "title": "Serwery",
+        "description": "Maszyna, na której działają coworkerzy. Jedna na workspace.",
+        "connected": "Połączono",
+        "unreachable": "Niedostępny",
+        "runningSummary": "{address} · {count, plural, one {# coworker pracuje} few {# coworkerzy pracują} many {# coworkerów pracuje} other {# coworkera pracuje}}",
+        "runningSummaryWithCommit": "{address} · {count, plural, one {# coworker pracuje} few {# coworkerzy pracują} many {# coworkerów pracuje} other {# coworkera pracuje}} · {commit}",
+        "unreachableSummary": "{address} · aplikacja nie może się teraz z nim połączyć",
+        "thisWorkspace": "Serwer tego workspace",
+        "remove": "Usuń",
+        "manualSection": "Wpisz serwer ręcznie",
+        "address": "Adres",
+        "apiKey": "Klucz API",
+        "apiKeyPlaceholder": "RERUN_API_KEY silnika",
+        "back": "Wstecz",
+        "connect": "Połącz",
+        "addSection": "Dodaj serwer",
+        "addIntro": "Coworkerzy działają na twojej maszynie. Uruchom to na niej, z zainstalowanym Docker. Połączy się sama.",
+        "publicAddress": "Adres dostępu dla aplikacji (opcjonalnie)",
+        "copyCommand": "Kopiuj polecenie",
+        "waiting": "Oczekiwanie na serwer. Polecenie działa raz, przez 15 minut.",
+        "enterManually": "Wpisz adres i klucz",
+        "add": "Dodaj serwer",
+        "removed": "Usunięto serwer",
+        "confirmRemove": {
+            "title": "Usunąć ten serwer?",
+            "description": "Coworkerzy przestaną odpowiadać, dopóki nie podłączysz znów serwera. Wszystko, co wiedzą, zostaje na maszynie: podłącz ją ponownie, aby ich odzyskać.",
+            "confirm": "Usuń"
+        }
+    },
+    "aiProviders": {
+        "title": "Dostawcy AI",
+        "description": "Plany i klucze API, na których działają coworkerzy."
+    },
+    "knowledgeBase": {
+        "title": "Brain",
+        "description": "To, co każdy coworker w tym workspace wie o firmie, oraz wspólne pliki i tabele."
+    },
+    "clearMemories": {
+        "title": "Wyczyścić całą pamięć?",
+        "description": "Cała pamięć tego coworkera zostanie trwale usunięta. Tego nie można cofnąć.",
+        "confirm": "Wyczyść wszystko"
+    },
+    "deleteTable": {
+        "title": "Usunąć tabelę „{table}”?",
+        "description": "Cała tabela i wszystkie jej wiersze zostaną trwale usunięte. Tego nie można cofnąć.",
+        "confirm": "Usuń"
+    },
+    "purgeTable": {
+        "title": "Wyczyścić tabelę „{table}”?",
+        "description": "Usunie to wszystkie wiersze tabeli, także te ukryte przez bieżące wyszukiwanie. Tabela i kolumny zostaną. Tego nie można cofnąć.",
+        "confirm": "Wyczyść"
+    },
+    "notifications": {
+        "pickCoworker": "Wybierz coworkera"
+    },
+    "notificationPermission": {
+        "title": "Powiadomić, gdy coworker skończy?",
+        "description": "Działa dalej po zamknięciu karty. Damy znać, gdy będzie na ciebie czekać.",
+        "enable": "Włącz powiadomienia",
+        "later": "Nie teraz"
+    },
+    "confirm": {
+        "confirm": "Usuń"
+    },
+    "closeRunningTab": {
+        "title": "Zamknąć tę rozmowę?",
+        "description": "Agent nadal pracuje nad tą rozmową. Zamknięcie karty nie zatrzyma uruchomienia: będzie działać w tle.",
+        "confirm": "Zamknij"
+    },
+    "shortcuts": {
+        "title": "Skróty klawiszowe",
+        "description": "Poruszaj się szybciej po {brand} dzięki tym skrótom.",
+        "groups": {
+            "general": "Ogólne",
+            "chat": "Czat",
+            "files": "Pliki",
+            "board": "Tablica"
+        },
+        "actions": {
+            "controlCenter": "Otwórz centrum sterowania",
+            "searchConversations": "Szukaj w rozmowach",
+            "preferences": "Otwórz preferencje",
+            "askRerun": "{named, select, yes {Zapytaj {name} poza czatem} other {Zapytaj Chief of Staff poza czatem}}",
+            "askRerunAnywhere": "{named, select, yes {Zapytaj {name} z dowolnego miejsca} other {Zapytaj Chief of Staff z dowolnego miejsca}}",
+            "holdToTalk": "{named, select, yes {Przytrzymaj, aby mówić do: {name}} other {Przytrzymaj, aby mówić do Chief of Staff}}",
+            "searchInPage": "Szukaj na stronie",
+            "newConversation": "Nowa rozmowa",
+            "closeTab": "Zamknij aktywną kartę",
+            "sendMessage": "Wyślij wiadomość",
+            "newLine": "Nowy wiersz",
+            "sendNow": "Wyślij teraz i zatrzymaj bieżące uruchomienie",
+            "selectMessage": "Zaznacz wiadomość",
+            "editMessage": "Edytuj zaznaczoną wiadomość",
+            "regenerateReply": "Wygeneruj ponownie zaznaczoną odpowiedź",
+            "quoteSelection": "Odpowiedz na zaznaczony tekst",
+            "copyMessage": "Kopiuj zaznaczoną wiadomość",
+            "copyMessageLink": "Kopiuj link do zaznaczonej wiadomości",
+            "deleteMessage": "Usuń zaznaczoną wiadomość",
+            "deselectMessage": "Wyczyść zaznaczenie",
+            "previousFile": "Poprzedni plik",
+            "nextFile": "Następny plik",
+            "zoomIn": "Powiększ",
+            "zoomOut": "Pomniejsz",
+            "fitBoard": "Dopasuj całą tablicę",
+            "fitBox": "Dopasuj Box od 1 do 9"
+        }
+    },
+    "viewSettings": {
+        "layoutDescriptions": {
+            "table": "Porównuj wartości w kolumnach.",
+            "list": "Wiersze czytane po nazwie: osoby, firmy, wiadomości.",
+            "gallery": "Wiersze rozpoznawane po obrazie: produkty, oferty.",
+            "board": "Wiersze przechodzące przez statusy: lejek, zadania."
+        },
+        "editTitle": "Edytuj widok",
+        "newTitle": "Nowy widok",
+        "description": "Widok tabeli <mono>{table}</mono>. Widzi go każdy, kto ją otwiera, a coworker może go narysować w czacie.",
+        "name": "Nazwa",
+        "namePlaceholder": "np. Lejek",
+        "layout": "Układ",
+        "columns": "Kolumny",
+        "columnsHint": "Odznaczone kolumny zostają w tabeli, są tylko ukryte w tym widoku.",
+        "groupBy": "Grupuj według",
+        "roles": {
+            "title": "Tytuł",
+            "subtitle": "Podtytuł",
+            "image": "Obraz",
+            "badge": "Plakietka",
+            "value": "Wartość",
+            "date": "Data"
+        },
+        "pictureShape": "Kształt obrazu",
+        "shapes": {
+            "square": "Kwadrat",
+            "landscape": "Poziomy",
+            "portrait": "Pionowy"
+        },
+        "sortBy": "Sortuj według",
+        "insertionOrder": "Kolejność dodania",
+        "ascending": "Rosnąco",
+        "descending": "Malejąco",
+        "formats": "Formaty",
+        "formatsHint": "Jak czytać każdą wartość: cena, data, ocena, status.",
+        "formatOf": "Format: {column}",
+        "plainFormat": "Zwykły",
+        "colors": "Kolory",
+        "colorsBoardHint": "Wymienione tu kolumny są pierwsze, w tej kolejności.",
+        "emptyValue": "Puste",
+        "colorOf": "Kolor: {value}",
+        "colorOfEmpty": "Kolor pustych wartości",
+        "automaticColor": "Automatyczny",
+        "create": "Utwórz widok",
+        "none": "Brak",
+        "pickColumn": "Wybierz kolumnę",
+        "preview": "Podgląd",
+        "nameRequired": "Nazwij widok",
+        "titleColumnRequired": "Wybierz kolumnę z nazwami elementów",
+        "groupByRequired": "Wybierz kolumnę, której wartości staną się kolumnami"
+    },
+    "engineWaitlist": {
+        "title": "Mamy teraz komplet",
+        "subtitle": "Dziś dołączyło zbyt wiele zespołów i wszystkie maszyny są zajęte. Jesteś na liście oczekujących: odpowiedzi są zapisane, a ta strona sama się odblokuje, gdy zwolni się maszyna.",
+        "signedInAs": "Zalogowano jako <b>{email}</b>",
+        "signOut": "Wyloguj się"
+    },
+    "paidApp": {
+        "slotAdded": "Dodano miejsce do planu.",
+        "slotAddedTrial": "Dodano miejsce, {price} w okresie próbnym.",
+        "slotRemoved": "Oddano miejsce. Działa do następnego odnowienia."
+    },
+    "linkedinPro": {
+        "description": "Konta LinkedIn, z których działają coworkerzy.",
+        "connectDescription": "Połącz konto LinkedIn, z którego działają coworkerzy.",
+        "approvalNotSeen": "LinkedIn nie widzi jeszcze zgody. Dotknij Tak w aplikacji i spróbuj ponownie.",
+        "codeResent": "Nowy kod jest w drodze.",
+        "connect": {
+            "title": "Połącz LinkedIn",
+            "reconnectTitle": "Połącz LinkedIn ponownie"
+        },
+        "checkpoint": {
+            "title": "Potwierdź, że to ty",
+            "hint": "LinkedIn prosi o drugi krok"
+        }
+    },
+    "whatsappPro": {
+        "description": "Numery WhatsApp, z których działają coworkerzy.",
+        "connectDescription": "Połącz numer WhatsApp, z którego działają coworkerzy.",
+        "connect": {
+            "title": "Połącz WhatsApp",
+            "reconnectTitle": "Połącz WhatsApp ponownie"
+        },
+        "link": {
+            "title": "Połącz telefon",
+            "hint": "WhatsApp doda {brand} jako połączone urządzenie"
+        },
+        "routing": {
+            "title": "Kto odpowiada",
+            "description": "Każdy nadawca na {account} budzi swojego coworkera",
+            "senders": "Nadawcy",
+            "coworkerOf": "Coworker odpowiadający: {name}",
+            "remove": "Usuń: {name}",
+            "addSender": "Dodaj nadawcę",
+            "number": "Numer",
+            "invalidNumber": "Sprawdź numer z kodem kraju.",
+            "name": "Nazwa",
+            "namePlaceholder": "Kto z niego pisze",
+            "answeredBy": "Odpowiada",
+            "pickCoworker": "Wybierz coworkera",
+            "coworkerMissing": "Wybierz coworkera, który im odpowiada.",
+            "cancel": "Anuluj",
+            "add": "Dodaj",
+            "anyoneElse": "Pozostali",
+            "unlistedTitle": "Numer spoza listy",
+            "unlistedHint": "Klienci, dostawcy, nowe osoby",
+            "everyone": "Wszyscy coworkerzy na nim",
+            "nobody": "Nikt, ignoruj",
+            "coworkers": "Coworkerzy",
+            "reach": "Widzi czaty: {seen} z {total}",
+            "readOnly": "Tylko odczyt",
+            "coworkersHint": "Co każdy czyta i czy odpowiada",
+            "sendersHint": "Ich wiadomości budzą wybranego coworkera",
+            "anyoneElseHint": "Każdy inny numer, który pisze"
+        },
+        "access": {
+            "seesOf": "Widzi czaty: {count} z {total}",
+            "hideAll": "Ukryj wszystkie",
+            "showAll": "Pokaż wszystkie",
+            "hide": "Ukryj: {name}",
+            "show": "Pokaż: {name}",
+            "keyword": "Słowo kluczowe",
+            "removeKeyword": "Usuń: {word}",
+            "anyWord": "Dowolne słowo",
+            "anyType": "Dowolny typ",
+            "type": {
+                "text": "Tekst",
+                "voice": "Głos",
+                "document": "Dokument",
+                "image": "Obraz"
+            },
+            "canReply": "Może odpowiadać",
+            "wakesOn": "Budzi się przy",
+            "wakesOnHint": "Tylko pasujące wiadomości",
+            "chats": "Czytane czaty",
+            "chatsHint": "Ukryty czat pozostaje prywatny",
+            "replies": "Odpowiedzi",
+            "repliesHint": "Wył.: tylko czyta",
+            "group": "Grupa",
+            "noChats": "Brak czatów"
+        }
+    },
+    "subscriptionOffer": {
+        "connect": "Połącz",
+        "or": "lub",
+        "useApiKey": "Użyj klucza API",
+        "plans": {
+            "claude": "Claude Pro lub Max",
+            "codex": "ChatGPT Plus lub Pro",
+            "grok": "SuperGrok",
+            "antigravity": "Google AI",
+            "microsoft": "Microsoft 365 Copilot",
+            "kimi": "Kimi Code"
+        },
+        "arguments": {
+            "ownPlan": {
+                "label": "Każdy ma własny plan",
+                "description": "Każda osoba w zespole łączy opłacany przez siebie plan. Bez dzielenia konta."
+            },
+            "password": {
+                "label": "{brand} nigdy nie widzi hasła",
+                "description": "Zatwierdzasz to tylko na stronie swojego dostawcy."
+            },
+            "unplug": {
+                "label": "Odłącz, kiedy chcesz",
+                "descriptionCloud": "Odłącz jednym kliknięciem, a coworkerzy wrócą do kredytów {brand}.",
+                "descriptionSelfHosted": "Odłącz jednym kliknięciem, a coworkerzy wrócą do twojego klucza OpenRouter.",
+                "descriptionNoCredits": "Odłącz jednym kliknięciem, w tym samym miejscu."
+            }
+        },
+        "board": {
+            "title": "Każdy coworker na twoim połączeniu",
+            "description": "Dwie subskrypcje i klucz API obok siebie na jednej tablicy.",
+            "crew": {
+                "sales": "Sprzedaż",
+                "customer_support": "Obsługa klienta",
+                "accounting": "Księgowość"
+            }
+        },
+        "nudge": {
+            "title": "Daj coworkerom własne AI",
+            "description": "Połącz plan AI, za który już płacisz: coworkerzy dostaną mocniejsze modele i przestaną zużywać twoje kredyty {brand}.",
+            "later": "Później",
+            "descriptionNoCredits": "Połącz plan AI, za który już płacisz: coworkerzy będą na nim działać."
+        }
+    },
+    "boxPicker": {
+        "title": "Wybierz Box",
+        "description": "Nowy coworker dołączy do niego, na wolne miejsce.",
+        "coworkers": "{count, plural, =0 {Brak coworkerów} one {# coworker} few {# coworkerzy} many {# coworkerów} other {# coworkera}}"
+    },
+    "mcpConnect": {
+        "otherClient": "Inne",
+        "labels": {
+            "terminal": "Terminal",
+            "shellProfile": "Profil powłoki",
+            "coworkerPanel": "Panel coworkera, MCP, Nowy",
+            "serverUrl": "URL serwera",
+            "header": "Nagłówek",
+            "stdioClients": "Klienci obsługujący tylko stdio"
+        },
+        "hints": {
+            "codexCliOnly": "Codex CLI. W aplikacji ChatGPT dodaj konektor z samym adresem URL serwera: zaloguje się sam.",
+            "coworkerReach": "Daje jednemu z twoich coworkerów taki sam zasięg w tym workspace jak klientowi z zewnątrz.",
+            "urlOnly": "Dodaj własny konektor z samym tym URL. Poprosi o zalogowanie, a potem o wybór workspace i dostępu."
+        }
+    },
+    "headerBar": {
+        "back": "Wstecz",
+        "backTo": "Wróć: {page}"
+    },
+    "slackPro": {
+        "description": "Twoi coworkerzy w twoim Slack, każdy pod własną nazwą.",
+        "connectedTo": "Połączono z {team}.",
+        "tokenMissing": "Wklej nowy token Slack, aby dodawać, zmieniać nazwy lub usuwać coworkerów. Ci, którzy są już w Slack, działają dalej.",
+        "tokenRenew": "Wklej token",
+        "allowed": "{name} jest w Slack.",
+        "notAllowed": "Nie dodano coworkera do Slack.",
+        "token": {
+            "title": "Połącz swój Slack",
+            "description": "Raz na każdy Slack, przez jego administratora.",
+            "renew": "Twoi coworkerzy są w {team}. Nowy token ich tam utrzyma.",
+            "stepOpen": "Otwórz ustawienia aplikacji Slack, po zalogowaniu do swojego Slack.",
+            "stepGenerate": "Na dole, w sekcji Your App Configuration Tokens, kliknij Generate Token i wybierz swój Slack.",
+            "stepPaste": "Skopiuj Refresh Token (lub oba tokeny) i wklej poniżej.",
+            "label": "Token Slack",
+            "helper": "Zaszyfrowany. Służy tylko do zarządzania aplikacjami coworkerów.",
+            "freePlan": "Darmowy Slack mieści 10 aplikacji, w tym własne Slack: licz po jednej na coworkera.",
+            "save": "Połącz Slack",
+            "saved": "Slack połączony."
+        },
+        "pick": {
+            "title": "Dodaj coworkera do Slack",
+            "description": "Dołącza do twojego Slack jako osobna aplikacja.",
+            "empty": "Każdy coworker tego workspace jest już w Slack.",
+            "creating": "Tworzenie…",
+            "freePlan": "Każdy w twoim Slack może wspomnieć coworkera lub wysłać mu DM."
+        },
+        "allow": {
+            "header": "Zezwól w Slack",
+            "description": "Jedno kliknięcie w Slack i coworker jest w środku.",
+            "title": "Zezwól w Slack: {name}",
+            "hint": "Slack prosi osobę dodającą aplikację o zezwolenie. Kliknij Allow na stronie, która się otworzy.",
+            "open": "Otwórz Slack",
+            "waiting": "Ta strona sama przejdzie dalej po zezwoleniu dla: {name}. Jeśli w twoim Slack aplikacje zatwierdza administrator, czeka na niego."
+        }
+    },
+    "telegram": {
+        "description": "Rozmawiaj z coworkerami z Telegram.",
+        "intro": {
+            "pitch": "Napisz lub powiedz coś do coworkera z Telegram. Odpowie tam, gdzie piszesz.",
+            "voice": {
+                "title": "Wiadomości głosowe",
+                "text": "Transkrybowane, zanim coworker je przeczyta."
+            },
+            "where": {
+                "title": "Czaty prywatne, grupy i tematy",
+                "text": "Każda odpowiedź trafia do czatu, z którego przyszła."
+            },
+            "files": {
+                "title": "Zdjęcia i pliki",
+                "text": "Trafiają do coworkera jako załączniki."
+            },
+            "start": "Skonfiguruj"
+        },
+        "pick": {
+            "title": "Wybierz coworkera",
+            "description": "Odpowiada jako własny bot.",
+            "empty": "Każdy coworker jest już na Telegram."
+        },
+        "token": {
+            "title": "Utwórz bota: {name}",
+            "description": "Raz, w Telegram.",
+            "stepOpen": "Otwórz @BotFather w Telegram.",
+            "stepCreate": "Wyślij /newbot i nadaj nazwę: {name}.",
+            "stepPaste": "Wklej token, który odeśle.",
+            "label": "Token bota",
+            "helper": "Szyfrowany.",
+            "save": "Połącz"
+        },
+        "ready": {
+            "title": "{name} jest na Telegram",
+            "body": "Napisz do @{username} lub dodaj bota do grupy.",
+            "open": "Otwórz w Telegram",
+            "addToGroup": "Dodaj do grupy",
+            "done": "Gotowe"
+        }
+    },
+    "deleteWorkspace": {
+        "title": "Usunąć {name}?",
+        "description": "Tego nie można cofnąć.",
+        "consequences": {
+            "erased": "Coworkerzy, pliki i rozmowy zostaną wymazane.",
+            "members": "Członkowie stracą dostęp.",
+            "stays": "Twoje konto i pozostałe workspace’y zostaną."
+        },
+        "lifetime": "Dożywotni plan zniknie razem z nim. Nie można go przenieść do innego workspace.",
+        "type": "Wpisz <strong></strong>, aby potwierdzić.",
+        "confirm": "Usuń workspace"
+    },
+    "auditLog": {
+        "title": "Dziennik zdarzeń",
+        "description": "Kto, co i kiedy zmienił w tym workspace.",
+        "rerun": "{brand}",
+        "coworker": "Coworker",
+        "truncated": "Tu i w eksporcie widać tylko ostatnie zdarzenia (maks. {limit, number}).",
+        "filters": {
+            "who": "Kto",
+            "type": "Typ",
+            "box": "Box",
+            "noBox": "Cały workspace",
+            "search": "Szukaj zdarzeń",
+            "export": "Eksportuj CSV",
+            "remove": "Usuń filtr",
+            "clearAll": "Wyczyść wszystko",
+            "shown": "{shown} z {total, plural, one {# zdarzenia} few {# zdarzeń} many {# zdarzeń} other {# zdarzenia}}"
+        },
+        "categories": {
+            "access": "Dostęp",
+            "approval": "Zatwierdzenia",
+            "publish": "Publikowanie",
+            "vault": "Vault",
+            "soul": "Dusza"
+        },
+        "table": {
+            "title": "{count, plural, one {# zdarzenie} few {# zdarzenia} many {# zdarzeń} other {# zdarzenia}}",
+            "more": "Pokaż jeszcze {count}",
+            "none": "Żadne zdarzenie nie pasuje do filtrów",
+            "description": "Od najnowszych. Otwórz wiersz, aby zobaczyć zmiany.",
+            "inBox": "{sentence} · {box}"
+        },
+        "sources": {
+            "app": "Aplikacja {brand}",
+            "api": "API",
+            "mobile": "Aplikacja mobilna",
+            "run": "Uruchomienie coworkera"
+        },
+        "detail": {
+            "who": "Przez",
+            "when": "Data",
+            "change": "Zmiana",
+            "source": "Źródło"
+        },
+        "empty": {
+            "title": "Nie ma jeszcze wpisów",
+            "description": "Tu pojawią się zmiany ról, zatwierdzenia, publikacje i zmiany w Vault."
+        },
+        "error": {
+            "noEngine": {
+                "title": "Nie ma jeszcze maszyny",
+                "description": "Dziennik pojawi się, gdy maszyna workspace uruchomi pierwszego coworkera."
+            },
+            "unreachable": {
+                "title": "Dziennik zdarzeń jest teraz niedostępny",
+                "description": "Maszyna workspace nie odpowiada. Otwórz dziennik za chwilę."
+            },
+            "outdated": {
+                "title": "Dziennik zdarzeń wymaga nowszej maszyny",
+                "description": "Maszyna workspace ma starszą wersję. Dziennik zacznie działać po aktualizacji."
+            }
+        },
+        "actions": {
+            "memberInvited": "Zaproszono: {target}",
+            "memberJoined": "Dołączenie: {target}, rola {after}",
+            "inviteRevoked": "Unieważniono zaproszenie: {target}",
+            "memberRemoved": "Usunięto z workspace: {target}",
+            "roleChanged": "Zmieniono rolę ({target}) z {before} na {after}",
+            "roleCreated": "Utworzono rolę: {target}",
+            "roleUpdated": "Zmieniono uprawnienia roli: {target}",
+            "roleRenamed": "Zmieniono nazwę roli z {before} na {after}",
+            "roleDeleted": "Usunięto rolę: {target}",
+            "boxAccessChanged": "Zmieniono dostępne Boxes dla: {target}",
+            "boxVisibilityChanged": "Zmieniono, kto może otworzyć Box: {target}",
+            "actionApproved": "Zatwierdzono: {target}",
+            "actionDenied": "Odrzucono: {target}",
+            "pagePublished": "Opublikowano: {target}",
+            "pageUnpublished": "Cofnięto publikację: {target}",
+            "vaultAppAdded": "Dodano do Vault: {target}",
+            "vaultAppRemoved": "Usunięto z Vault: {target}",
+            "vaultAccessChanged": "Zmieniono dostęp do: {target}",
+            "soulChanged": "Edytowano duszę: {target}"
+        }
+    },
+    "phonePrompt": {
+        "title": "Pomoc na WhatsApp w okresie próbnym",
+        "description": "Wyślemy ci na WhatsApp kilka wskazówek, jak najlepiej wykorzystać okres próbny, oraz link do aplikacji mobilnej.",
+        "later": "Później",
+        "descriptionUnblock": "Coworker napisze do ciebie na WhatsApp, gdy czegoś mu brakuje na start, np. twojego AI lub narzędzia do połączenia."
+    },
+    "roles": {
+        "title": "Role",
+        "description": "Co może każda rola",
+        "newRole": "Nowa rola",
+        "duplicate": "Duplikuj",
+        "delete": "Usuń",
+        "memberCount": "{count, plural, =0 {Nikt} one {# członek} few {# członków} many {# członków} other {# członka}}",
+        "locked": {
+            "admin": "Administratorzy zawsze mają wszystkie uprawnienia",
+            "organization": "Ustala {organization}"
+        },
+        "closed": "Wyłączone przez: {organization}",
+        "kind": {
+            "custom": "Własna"
+        },
+        "custom": "Własne",
+        "levels": {
+            "none": "Brak",
+            "read": "Odczyt",
+            "write": "Zapis",
+            "manage": "Zarządzanie"
+        },
+        "defaults": {
+            "admin": {
+                "name": "Administrator",
+                "summary": "Wszystko, także płatności i role"
+            },
+            "manager": {
+                "name": "Menedżer",
+                "summary": "Prowadzi coworkerów, Boxes i Brain, zaprasza ludzi"
+            },
+            "member": {
+                "name": "Członek",
+                "summary": "Zleca pracę coworkerom ze swoich Boxes"
+            },
+            "viewer": {
+                "name": "Obserwator",
+                "summary": "Czyta Brain, niczego nie zmienia"
+            },
+            "billing": {
+                "name": "Płatności",
+                "summary": "Opłaca faktury, śledzi zużycie"
+            }
+        },
+        "groups": {
+            "coworkers": "Coworkerzy",
+            "conversations": "Rozmowy",
+            "chiefOfStaff": "Chief of Staff",
+            "boxes": "Boxes",
+            "brain": "Brain",
+            "apps": "Aplikacje i Vault",
+            "publishing": "Publikowanie",
+            "computers": "Komputery",
+            "ai": "Dostawcy AI",
+            "members": "Członkowie",
+            "workspace": "Workspace"
+        },
+        "permissions": {
+            "coworkers": {
+                "use": "Rozmowa z coworkerami",
+                "create": "Tworzenie coworkerów",
+                "edit": "Edycja instrukcji, umiejętności i rutyn",
+                "delete": "Usuwanie coworkerów",
+                "share": "Udostępnianie coworkerów"
+            },
+            "conversations": {
+                "answer": "Odpowiadanie na pytania i zatwierdzanie działań"
+            },
+            "chiefOfStaff": {
+                "use": "Rozmowa z Chief of Staff",
+                "configure": "Konfigurowanie Chief of Staff"
+            },
+            "boxes": {
+                "seeAll": "Widok ograniczonych Boxes",
+                "create": "Tworzenie Boxes",
+                "delete": "Zmiana nazw i usuwanie Boxes",
+                "manageAll": "Zarządzanie każdym Box",
+                "access": "Zarządzanie dostępem do Box"
+            },
+            "brain": {
+                "read": "Czytanie Brain",
+                "edit": "Edycja Brain",
+                "approve": "Zatwierdzanie proponowanych zmian"
+            },
+            "apps": {
+                "connect": "Łączenie aplikacji",
+                "manageShared": "Wspólne dane logowania",
+                "paid": "Włączanie płatnych aplikacji"
+            },
+            "publishing": {
+                "workspace": "Publikowanie w workspace",
+                "public": "Publikowanie publicznych linków"
+            },
+            "computers": {
+                "use": "Korzystanie z komputerów",
+                "manage": "Dodawanie i usuwanie komputerów"
+            },
+            "ai": {
+                "providers": "Zarządzanie dostawcami AI",
+                "routing": "Zmiana wyboru modelu"
+            },
+            "members": {
+                "invite": "Zapraszanie członków",
+                "manage": "Zmiana ról i usuwanie członków",
+                "roles": "Tworzenie i edycja ról"
+            },
+            "workspace": {
+                "usage": "Podgląd zużycia",
+                "audit": "Podgląd dziennika zdarzeń",
+                "settings": "Edycja ustawień workspace",
+                "machine": "Restart i zmiana rozmiaru maszyny",
+                "developers": "Zarządzanie kluczami API i webhookami",
+                "billing": "Zarządzanie płatnościami"
+            }
+        },
+        "rename": "Zmień nazwę",
+        "reset": "Resetuj",
+        "readOnly": "Twoja rola na to nie pozwala",
+        "copyName": "{name} (kopia)",
+        "boxScope": {
+            "manage": "Tylko w Boxes, którymi zarządza",
+            "use": "Tylko w Boxes, do których ma dostęp"
+        },
+        "nameDialog": {
+            "createTitle": "Nowa rola",
+            "renameTitle": "Zmień nazwę roli",
+            "label": "Nazwa",
+            "placeholder": "Dział sprzedaży",
+            "required": "Nazwij rolę",
+            "tooLong": "Maks. liczba znaków: {max}",
+            "create": "Utwórz",
+            "save": "Zapisz"
+        },
+        "deleteDialog": {
+            "title": "Usunąć {name}?",
+            "heldBy": "{count, plural, one {# członek ma} few {# członków ma} many {# członków ma} other {# członka ma}} tę rolę. Nadaj im:",
+            "replacement": "Ich nowa rola",
+            "confirm": "Usuń"
+        },
+        "summaryGroups": "Obejmuje: {groups}",
+        "summaryNothing": "Brak uprawnień",
+        "listTitle": "{count, plural, one {# rola} few {# role} many {# ról} other {# roli}}",
+        "listDescription": "Każdy ma jedną. Rolę zmienisz w sekcji Członkowie.",
+        "matrixTitle": "Szczegóły, grupa po grupie",
+        "matrixDescription": "Każde kliknięcie podnosi komórkę o poziom: Odczyt, Zapis, Zarządzanie. Otwórz grupę, aby zaznaczyć pojedyncze uprawnienie."
+    }
+}

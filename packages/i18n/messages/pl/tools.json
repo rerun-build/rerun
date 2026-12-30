@@ -1,0 +1,467 @@
+{
+    "labels": {
+        "shell_exec": "Terminal",
+        "fs_read": "Odczyt pliku",
+        "fs_write": "Zapis pliku",
+        "fs_edit": "Edycja pliku",
+        "fs_list": "Lista plików",
+        "fs_search": "Szukanie plików",
+        "shared_read": "Odczyt udostępnionego pliku",
+        "shared_write": "Zapis udostępnionego pliku",
+        "shared_edit": "Edycja udostępnionego pliku",
+        "shared_list": "Lista udostępnionych plików",
+        "shared_search": "Szukanie udostępnionych plików",
+        "browser_navigate": "Przeglądanie sieci",
+        "computer": "Użycie komputera",
+        "computer_open_app": "Otwarto aplikację",
+        "web_fetch": "Pobranie strony",
+        "api_request": "Żądanie API",
+        "read_health": "Dane o zdrowiu",
+        "web_search": "Wyszukiwanie w sieci",
+        "WebSearch": "Wyszukiwanie w sieci",
+        "x_search": "Wyszukiwanie w X",
+        "leads_people_search": "Szukanie osób",
+        "leads_email_find": "Szukanie e-maila",
+        "leads_email_verify": "Weryfikacja e-maila",
+        "leads_phone_find": "Szukanie telefonu",
+        "google_serp": "Wyniki Google",
+        "google_maps_search": "Google Maps",
+        "paid_data": "Płatne dane",
+        "paid_data_catalog": "Katalog płatnych danych",
+        "paid_data_read": "Odczyt płatnych danych",
+        "tool_result_read": "Odczyt pełnego wyniku",
+        "download": "Pobieranie",
+        "memory_write": "Zapis w pamięci",
+        "memory_recall": "Przywołanie z pamięci",
+        "conversation_search": "Szukanie w rozmowie",
+        "conversation_read": "Odczyt rozmowy",
+        "brain_search": "Szukanie w Brain",
+        "brain_read": "Odczyt Brain",
+        "brain_propose": "Propozycja do Brain",
+        "brain_write": "Zapis w Brain",
+        "brain_delete": "Usunięcie z Brain",
+        "brain_proposals": "Przegląd zmian w Brain",
+        "brain_decide": "Decyzja o zmianie w Brain",
+        "vision_analyze": "Analiza obrazu",
+        "delegate_tasks": "Delegowanie zadań",
+        "call_agent": "Wywołanie coworkera",
+        "team_status": "Status zespołu",
+        "team_list_schedules": "Lista harmonogramów coworkera",
+        "team_list_triggers": "Lista wyzwalaczy coworkera",
+        "team_list_runs": "Lista uruchomień coworkera",
+        "team_get_run": "Odczyt uruchomienia coworkera",
+        "ai_status": "Sprawdzenie dostawców AI",
+        "set_own_model": "Zmiana modelu",
+        "my_capabilities": "Sprawdzenie możliwości",
+        "schedule_list": "Lista harmonogramów",
+        "schedule_create": "Tworzenie harmonogramu",
+        "schedule_update": "Aktualizacja harmonogramu",
+        "schedule_delete": "Usunięcie harmonogramu",
+        "trigger_list": "Lista wyzwalaczy",
+        "trigger_create": "Tworzenie wyzwalacza",
+        "trigger_get": "Odczyt wyzwalacza",
+        "trigger_update": "Aktualizacja wyzwalacza",
+        "trigger_rotate_token": "Zmiana sekretu wyzwalacza",
+        "trigger_delete": "Usunięcie wyzwalacza",
+        "skill_list": "Lista umiejętności",
+        "skill_read": "Odczyt umiejętności",
+        "skill_read_file": "Odczyt pliku umiejętności",
+        "skill_write_file": "Zapis pliku umiejętności",
+        "skill_delete_file": "Usunięcie pliku umiejętności",
+        "skill_create": "Tworzenie umiejętności",
+        "skill_import": "Import umiejętności",
+        "skill_edit": "Edycja umiejętności",
+        "skill_update": "Zmiana umiejętności",
+        "skill_delete": "Usunięcie umiejętności",
+        "skill_propose": "Propozycja umiejętności",
+        "skill_brain_list": "Lista umiejętności z Brain",
+        "skill_brain_join": "Użycie umiejętności z Brain",
+        "skill_share": "Umiejętność do Brain",
+        "soul_update": "Aktualizacja osobowości",
+        "verbosity_set": "Zmiana długości odpowiedzi",
+        "tool_install": "Instalacja narzędzia",
+        "mcp_register": "Połącz integrację",
+        "mcp_login": "Logowanie do integracji",
+        "mcp_login_complete": "Dokończ logowanie",
+        "mcp_status": "Status integracji",
+        "mcp_search": "Szukanie narzędzi",
+        "tool_search": "Szukanie narzędzi",
+        "ToolSearch": "Szukanie narzędzi",
+        "card_table": "Pokaż tabelę",
+        "card_file": "Pokaż plik",
+        "image_generation": "Wygeneruj obraz",
+        "sound_generation": "Wygeneruj dźwięk",
+        "table_view_save": "Zapisz widok tabeli",
+        "table_view_delete": "Usuń widok tabeli",
+        "rerun_hub_service_search": "Szukaj aplikacji",
+        "rerun_hub_service_details": "Szczegóły aplikacji",
+        "rerun_hub_service_install": "Instalacja aplikacji",
+        "rerun_hub_service_list_installed": "Lista aplikacji",
+        "rerun_hub_service_uninstall": "Usuń aplikację",
+        "rerun_hub_board_look": "Spojrzenie na tablicę",
+        "rerun_hub_board_move": "Ruch na tablicy",
+        "rerun_hub_publish_file": "Publikacja pliku",
+        "rerun_hub_unpublish_file": "Cofnij publikację pliku",
+        "rerun_hub_list_published": "Lista opublikowanych plików",
+        "rerun_hub_show_published": "Pokaż opublikowaną stronę",
+        "rerun_hub_list_threads": "Szukanie rozmów",
+        "rerun_hub_show_conversations": "Pokaż rozmowy",
+        "task_complete": "Zadanie ukończone",
+        "list_spaces": "Lista Boxes",
+        "list_agents": "Lista coworkerów",
+        "get_agent": "Odczyt coworkera",
+        "create_agent": "Utwórz coworkera",
+        "update_agent": "Aktualizacja coworkera",
+        "update_agent_look": "Zmiana wyglądu coworkera",
+        "update_agent_capabilities": "Zmiana możliwości coworkera",
+        "delete_agent": "Usuń coworkera",
+        "list_ai_connections": "Lista dostawców AI",
+        "set_default_model": "Ustaw model domyślny",
+        "set_backup_models": "Ustaw modele zapasowe",
+        "set_model_routes": "Ustaw trasy",
+        "list_conversations": "Lista rozmów",
+        "show_conversations": "Pokaż rozmowy",
+        "archive_conversations": "Archiwizacja rozmów",
+        "restore_conversations": "Przywracanie rozmów",
+        "delete_conversations": "Usuwanie rozmów",
+        "enable_smart_routing_for_all": "Inteligentny wybór dla wszystkich",
+        "list_skills": "Lista umiejętności",
+        "get_skill": "Odczyt umiejętności",
+        "upsert_skill": "Zapis umiejętności",
+        "delete_skill": "Usuń umiejętność",
+        "list_brain_skills": "Lista umiejętności z Brain",
+        "get_brain_skill": "Odczyt umiejętności z Brain",
+        "update_brain_skill": "Edycja umiejętności z Brain",
+        "share_skill_to_brain": "Umiejętność do Brain",
+        "set_brain_skill_audience": "Wybór użytkowników umiejętności",
+        "delete_brain_skill": "Usuń umiejętność z Brain",
+        "list_schedules": "Lista zadań z harmonogramem",
+        "upsert_schedule": "Zaplanuj zadanie",
+        "run_schedule_now": "Uruchom zadanie teraz",
+        "delete_schedule": "Usuń zaplanowane zadanie",
+        "list_runs": "Lista uruchomień",
+        "get_run": "Odczyt uruchomienia",
+        "cancel_run": "Zatrzymaj",
+        "search_connectors": "Szukaj aplikacji",
+        "list_agent_connectors": "Lista aplikacji",
+        "attach_connector": "Dodaj aplikację",
+        "detach_connector": "Usuń aplikację",
+        "list_vault": "Odczyt Vault",
+        "attach_vault_entry": "Użyczenie z Vault",
+        "detach_vault_entry": "Zwrot do Vault",
+        "share_vault_entry": "Udostępnij wpis z Vault",
+        "rename_vault_entry": "Zmiana nazwy wpisu Vault",
+        "delete_vault_entry": "Usuń wpis z Vault",
+        "add_vault_entry": "Dodaj do Vault",
+        "move_variable_to_vault": "Przenieś do Vault",
+        "open_vault": "Otwórz Vault",
+        "send_message": "Wiadomość do coworkera",
+        "list_pending_cards": "Odczyt skrzynki",
+        "answer_card": "Odpowiedz na kartę",
+        "create_boxes": "Utwórz Boxes",
+        "build_team": "Zbuduj zespół",
+        "write_agent": "Pisze SOUL i instalację",
+        "rename_box": "Zmień nazwę Box",
+        "move_box": "Przenieś Box",
+        "delete_box": "Usuń Box",
+        "file_in_box": "Włóż do Box",
+        "focus_agent": "Otwórz coworkera",
+        "show_agents": "Pokaż coworkerów",
+        "open_connector_setup": "Konfiguracja aplikacji",
+        "offer_subscription": "Propozycja planu AI",
+        "open_settings": "Otwórz ustawienia",
+        "recenter_board": "Wyśrodkuj tablicę",
+        "open_brain_page": "Otwórz Brain",
+        "read_attachment": "Odczyt załącznika",
+        "search_docs": "Szukaj w dokumentacji",
+        "rerun_hub_search_docs": "Szukaj w dokumentacji",
+        "rerun_hub_email_send": "Wyślij e-mail",
+        "analyze_website": "Odczyt strony",
+        "save_company_website": "Zapisz stronę firmy",
+        "save_profile": "Zapisz profil",
+        "save_needs": "Zapisz potrzeby",
+        "list_templates": "Przegląd szablonów",
+        "propose_plan": "Napisz plan",
+        "install_template": "Instalacja szablonu",
+        "install_shared_agent": "Instalacja coworkera",
+        "open_template_card": "Otwórz szablon",
+        "start_agent_setup": "Przekaż konfigurację",
+        "open_checkout": "Rozpocznij okres próbny",
+        "open_template_purchase": "Kup szablon",
+        "ask_choice": "Pytanie do użytkownika",
+        "ask_either": "Pytanie do użytkownika",
+        "ask_input": "Pytanie do użytkownika",
+        "show_templates": "Pokazano szablony",
+        "show_plan": "Pokazano plan",
+        "show_starter_pack": "Pokazano Starter Pack",
+        "contact_team": "Oferta kontaktu z zespołem",
+        "ask_user": "Pytanie do użytkownika",
+        "request_approval": "Prośba o zatwierdzenie",
+        "suggest_service": "Propozycja aplikacji",
+        "request_secret": "Prośba o dane logowania",
+        "request_mcp_sign_in": "Prośba o logowanie do serwera MCP",
+        "request_takeover": "Prośba o przejęcie przeglądarki",
+        "request_spend": "Prośba o wydanie kredytów",
+        "notify_user": "Masz powiadomienie",
+        "install_complete": "Konfiguracja ukończona",
+        "remote_computers": "Sprawdzono połączone komputery",
+        "remote_exec": "{program, select, none {Wykonano polecenie} other {Uruchomiono: {program}}} na #{computer}",
+        "request_computer_access": "Prośba o użycie #{computer}",
+        "request_computer_link": "Prośba o połączenie komputera",
+        "request_health_data": "Prośba o dane o zdrowiu",
+        "remote_job": "Sprawdzono zadanie na #{computer}",
+        "join_meeting": "Dołączono do rozmowy",
+        "meeting_chat_send": "Wpis na czacie rozmowy",
+        "leave_meeting": "Opuszczono rozmowę",
+        "meeting_recap": "Napisano podsumowanie rozmowy",
+        "remote_file_list": "Lista plików na #{computer}",
+        "remote_file_read": "Odczyt pliku na #{computer}",
+        "remote_file_write": "Zapis pliku na #{computer}",
+        "remote_transfer": "Skopiowano plik z #{computer}",
+        "remote_screen": "{action, select, look {Podgląd ekranu #{computer}} click {Kliknięto na #{computer}} double_click {Kliknięto na #{computer}} right_click {Kliknięto na #{computer}} type {Pisano na #{computer}} key {Naciśnięto klawisze na #{computer}} scroll {Przewinięto na #{computer}} done {Oddano ekran #{computer}} other {Użyto ekranu #{computer}}}",
+        "remote_mac_app": "Użyto: {app, select, reminders {Przypomnienia} notes {Notatki} messages {Wiadomości} mail {Mail} contacts {Kontakty} calendar {Kalendarz} other {aplikacja}} na #{computer}",
+        "request_feature": "Szkic prośby do zespołu {brand}",
+        "routine_nothing_new": "Nic nowego"
+    },
+    "activities": {
+        "shell_exec": "Wykonywanie polecenia",
+        "fs_read": "Czytanie pliku",
+        "fs_write": "Zapisywanie pliku",
+        "fs_edit": "Edytowanie pliku",
+        "fs_list": "Listowanie plików",
+        "fs_search": "Szukanie plików",
+        "shared_read": "Czytanie udostępnionego pliku",
+        "shared_write": "Zapisywanie udostępnionego pliku",
+        "shared_edit": "Edytowanie udostępnionego pliku",
+        "shared_list": "Listowanie udostępnionych plików",
+        "shared_search": "Szukanie udostępnionych plików",
+        "browser_navigate": "Przeglądanie sieci",
+        "computer": "Używanie komputera",
+        "computer_open_app": "Otwieranie aplikacji",
+        "web_fetch": "Czytanie strony",
+        "api_request": "Wywoływanie API",
+        "read_health": "Czytanie danych o zdrowiu",
+        "web_search": "Szukanie w sieci",
+        "WebSearch": "Szukanie w sieci",
+        "x_search": "Szukanie w X",
+        "leads_people_search": "Szukanie osób",
+        "leads_email_find": "Szukanie e-maila",
+        "leads_email_verify": "Weryfikowanie e-maila",
+        "leads_phone_find": "Szukanie numeru telefonu",
+        "google_serp": "Szukanie w Google",
+        "google_maps_search": "Szukanie w Google Maps",
+        "download": "Pobieranie",
+        "memory_write": "Zapisywanie w pamięci",
+        "memory_recall": "Przywoływanie z pamięci",
+        "conversation_search": "Szukanie w rozmowie",
+        "conversation_read": "Ponowne czytanie rozmowy",
+        "brain_search": "Szukanie w Brain",
+        "brain_read": "Czytanie Brain",
+        "brain_propose": "Propozycja zmiany w Brain",
+        "brain_write": "Zapisywanie w Brain",
+        "vision_analyze": "Oglądanie obrazu",
+        "image_generation": "Generowanie obrazu",
+        "sound_generation": "Generowanie dźwięku",
+        "delegate_tasks": "Delegowanie zadań",
+        "call_agent": "Wywoływanie coworkera",
+        "team_status": "Sprawdzanie zespołu",
+        "team_list_runs": "Czytanie uruchomień coworkera",
+        "team_get_run": "Czytanie uruchomienia coworkera",
+        "ai_status": "Sprawdzanie dostawców AI",
+        "set_own_model": "Zmienianie modelu",
+        "skill_read": "Czytanie umiejętności",
+        "skill_read_file": "Czytanie umiejętności",
+        "skill_create": "Tworzenie umiejętności",
+        "skill_edit": "Edytowanie umiejętności",
+        "skill_update": "Aktualizowanie umiejętności",
+        "skill_brain_join": "Pobieranie umiejętności z Brain",
+        "skill_share": "Udostępnianie umiejętności w Brain",
+        "mcp_search": "Szukanie narzędzi",
+        "tool_search": "Szukanie narzędzi",
+        "ToolSearch": "Szukanie narzędzi",
+        "rerun_hub_service_search": "Szukanie aplikacji",
+        "rerun_hub_service_install": "Instalowanie aplikacji",
+        "rerun_hub_board_look": "Oglądanie tablicy",
+        "rerun_hub_board_move": "Przesuwanie na tablicy",
+        "list_agents": "Przegląd zespołu",
+        "create_agent": "Tworzenie coworkera",
+        "update_agent": "Aktualizowanie coworkera",
+        "update_agent_look": "Zmienianie wyglądu coworkera",
+        "send_message": "Pisanie do coworkera",
+        "list_pending_cards": "Czytanie skrzynki",
+        "answer_card": "Odpowiadanie na kartę",
+        "build_team": "Budowanie zespołu",
+        "search_docs": "Szukanie w dokumentacji",
+        "rerun_hub_search_docs": "Szukanie w dokumentacji",
+        "rerun_hub_list_threads": "Przeglądanie rozmów",
+        "rerun_hub_email_send": "Wysyłanie e-maila",
+        "analyze_website": "Czytanie strony",
+        "save_company_website": "Czytanie strony firmy",
+        "list_templates": "Przeglądanie szablonów",
+        "propose_plan": "Pisanie planu",
+        "install_template": "Instalowanie szablonu",
+        "remote_computers": "Sprawdzanie połączonych komputerów",
+        "remote_exec": "{program, select, none {Wykonywanie polecenia} other {Uruchamianie: {program}}} na #{computer}",
+        "remote_screen": "{action, select, look {Podgląd ekranu #{computer}} type {Pisanie na #{computer}} done {Oddawanie ekranu #{computer}} other {Używanie ekranu #{computer}}}",
+        "remote_mac_app": "Używanie: {app, select, reminders {Przypomnienia} notes {Notatki} messages {Wiadomości} mail {Mail} contacts {Kontakty} calendar {Kalendarz} other {aplikacja}} na #{computer}"
+    },
+    "paidData": {
+        "people": {
+            "search": "Szukanie osób",
+            "email": {
+                "find": "Szukanie e-maili",
+                "verify": "Weryfikowanie e-maili"
+            },
+            "phone": {
+                "find": "Szukanie numerów telefonu"
+            },
+            "enrich": "Wzbogacanie danych o osobach",
+            "identity": {
+                "resolve": "Szukanie profili LinkedIn"
+            }
+        },
+        "companies": {
+            "search": "Szukanie firm",
+            "enrich": "Wzbogacanie danych o firmach",
+            "similar": "Szukanie podobnych firm",
+            "jobs": {
+                "search": "Czytanie ofert pracy"
+            },
+            "news": "Czytanie wiadomości o firmie"
+        },
+        "google": {
+            "serp": {
+                "organic": "Czytanie wyników Google",
+                "maps": "Szukanie w Google Maps",
+                "local": "Czytanie rankingów lokalnych",
+                "news": "Czytanie Google News"
+            },
+            "keywords": {
+                "volume": "Sprawdzanie liczby wyszukiwań",
+                "ideas": "Szukanie słów kluczowych",
+                "trends": "Czytanie Google Trends"
+            }
+        },
+        "web": {
+            "backlinks": {
+                "summary": "Czytanie linków zwrotnych",
+                "list": "Listowanie linków zwrotnych"
+            },
+            "anchors": {
+                "list": "Czytanie tekstów kotwic"
+            },
+            "url": {
+                "metrics": "Sprawdzanie autorytetu domeny"
+            }
+        },
+        "linkedin": {
+            "user": {
+                "profile": "Czytanie LinkedIn",
+                "posts": "Czytanie postów LinkedIn"
+            },
+            "company": {
+                "profile": "Czytanie LinkedIn"
+            },
+            "post": {
+                "detail": "Czytanie postów LinkedIn",
+                "comments": "Czytanie komentarzy LinkedIn",
+                "reactions": "Czytanie reakcji LinkedIn"
+            }
+        },
+        "tiktok": {
+            "user": {
+                "profile": "Czytanie TikTok",
+                "videos": "Czytanie filmów TikTok"
+            },
+            "search": {
+                "users": "Szukanie w TikTok",
+                "videos": "Szukanie w TikTok"
+            },
+            "video": {
+                "detail": "Czytanie filmów TikTok",
+                "comments": "Czytanie komentarzy TikTok"
+            },
+            "comment": {
+                "replies": "Czytanie komentarzy TikTok"
+            }
+        },
+        "instagram": {
+            "user": {
+                "profile": "Czytanie Instagram",
+                "posts": "Czytanie postów Instagram",
+                "reels": "Czytanie rolek Instagram"
+            },
+            "search": {
+                "users": "Szukanie w Instagram",
+                "reels": "Szukanie w Instagram"
+            },
+            "hashtag": {
+                "posts": "Czytanie hashtagów Instagram"
+            },
+            "post": {
+                "detail": "Czytanie postów Instagram",
+                "comments": "Czytanie komentarzy Instagram"
+            }
+        },
+        "x": {
+            "user": {
+                "profile": "Czytanie X",
+                "posts": "Czytanie postów X"
+            },
+            "search": {
+                "posts": "Szukanie w X"
+            },
+            "post": {
+                "comments": "Czytanie odpowiedzi X"
+            }
+        },
+        "youtube": {
+            "channel": {
+                "profile": "Czytanie YouTube",
+                "videos": "Czytanie filmów YouTube"
+            },
+            "search": {
+                "videos": "Szukanie w YouTube"
+            },
+            "video": {
+                "detail": "Czytanie filmów YouTube",
+                "comments": "Czytanie komentarzy YouTube"
+            }
+        },
+        "facebook": {
+            "user": {
+                "profile": "Czytanie Facebook",
+                "posts": "Czytanie postów Facebook"
+            },
+            "post": {
+                "comments": "Czytanie komentarzy Facebook"
+            }
+        },
+        "reddit": {
+            "subreddit": {
+                "posts": "Czytanie Reddit"
+            },
+            "post": {
+                "detail": "Czytanie Reddit"
+            }
+        },
+        "video": {
+            "generate": "Tworzenie filmu",
+            "sound": {
+                "generate": "Tworzenie filmu z dźwiękiem"
+            }
+        },
+        "music": {
+            "generate": "Tworzenie muzyki"
+        },
+        "image": {
+            "generate": "Tworzenie obrazu",
+            "gpt": {
+                "generate": "Tworzenie obrazu GPT"
+            }
+        }
+    },
+    "errors": {
+        "notFound": "Nie znaleziono narzędzia"
+    }
+}

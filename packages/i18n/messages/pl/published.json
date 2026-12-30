@@ -1,0 +1,208 @@
+{
+    "access": {
+        "short": {
+            "public": "Publiczny",
+            "workspace": "Workspace",
+            "password": "Hasło",
+            "invited": "Zaproszeni"
+        },
+        "hint": {
+            "public": "Bez logowania",
+            "workspace": "Tylko zalogowani członkowie",
+            "password": "Goście wpisują je raz",
+            "invited": "Goście potwierdzają e-mail"
+        },
+        "label": {
+            "public": "Każdy, kto ma link",
+            "workspace": "Członkowie: {workspace}",
+            "password": "Każdy, kto zna hasło",
+            "invited": "Tylko zaproszone osoby"
+        },
+        "anyoneAt": "Wszyscy z {domain}",
+        "workspaceFallback": "Workspace"
+    },
+    "gate": {
+        "madeWith": "Stworzono w {brand}",
+        "locked": "{workspace}: strona zablokowana",
+        "code": "Kod",
+        "switchAccount": "Zmień konto"
+    },
+    "viewer": {
+        "download": "Pobierz",
+        "report": "Zgłoś",
+        "updated": "Zaktualizowano {when}",
+        "slides": "{count, plural, one {# slajd} few {# slajdy} many {# slajdów} other {# slajdu}}",
+        "page": "Strona {page}",
+        "previousSlide": "Poprzedni slajd",
+        "nextSlide": "Następny slajd"
+    },
+    "csv": {
+        "meta": "{rows, plural, one {# wiersz} few {# wiersze} many {# wierszy} other {# wiersza}}{truncated, select, true {+} other {}} · {columns, plural, one {# kolumna} few {# kolumny} many {# kolumn} other {# kolumny}}",
+        "truncated": "Widać {rows, plural, one {pierwszy # wiersz} few {pierwsze # wiersze} many {pierwsze # wierszy} other {pierwsze # wiersza}}. Pobierz plik, aby zobaczyć resztę."
+    },
+    "row": {
+        "more": "Więcej",
+        "open": "Otwórz",
+        "copyLink": "Kopiuj link",
+        "shareSettings": "Ustawienia udostępniania",
+        "unpublish": "Cofnij publikację",
+        "unpublishFailed": "Nie udało się cofnąć publikacji"
+    },
+    "unpublishConfirm": {
+        "title": "Cofnąć publikację: {title}?",
+        "description": "Link od razu przestanie działać u wszystkich, którzy go mają.",
+        "confirm": "Cofnij publikację"
+    },
+    "panel": {
+        "emptyTitle": "Nic jeszcze nie opublikowano",
+        "emptyDescription": "Tu pojawią się strony, raporty i pliki, które udostępnia {agent}.",
+        "updated": "Zaktualizowano {when}",
+        "copyLink": "Kopiuj link"
+    },
+    "list": {
+        "filterAll": "Wszystkie {count}",
+        "emptyTitle": "Nic jeszcze nie opublikowano",
+        "emptyDescription": "Tu pojawią się strony, raporty i pliki od coworkerów.",
+        "fallbackCoworker": "Coworker"
+    },
+    "chat": {
+        "unpublished": "Cofnięto publikację",
+        "updateFailed": "Nie udało się zaktualizować linku",
+        "copy": "Kopiuj",
+        "open": "Otwórz",
+        "fallbackCoworker": "Twój coworker",
+        "asksPublic": "Coworker {coworker} chce, aby każdy z linkiem mógł to otworzyć",
+        "keepPrivate": "Zostaw prywatne",
+        "makePublic": "Upublicznij",
+        "madePublicByYou": "Upubliczniono przez ciebie",
+        "madePublic": "Upubliczniono",
+        "keptFor": "Tylko dla członków {workspace}"
+    },
+    "share": {
+        "title": "Udostępnij",
+        "description": "Kto może otworzyć tę stronę i co może robić z twoimi danymi.",
+        "updateFailed": "Nie udało się zaktualizować linku",
+        "unpublishFailed": "Nie udało się cofnąć publikacji",
+        "unpublish": "Cofnij publikację",
+        "publicOff": "Wyłączone dla {workspace}",
+        "noEmail": "Ten serwer nie wysyła e-maili",
+        "passwordSet": "Hasło ustawione",
+        "setPassword": "Ustaw hasło",
+        "password": "Hasło",
+        "invitePlaceholder": "E-maile lub @firma.pl",
+        "invite": "Zaproś adresy lub domeny",
+        "removeInvite": "Usuń: {entry}",
+        "copyLink": "Kopiuj link",
+        "copied": "Skopiowano",
+        "data": {
+            "title": "Dane na żywo",
+            "empty": "Ta strona pokazuje to, co było na niej w chwili publikacji.",
+            "addTable": "Dodaj tabelę",
+            "rows": "{count, plural, one {# wiersz} few {# wiersze} many {# wierszy} other {# wiersza}}",
+            "tableMeta": "{owner} · {rows}",
+            "workspace": "Workspace",
+            "grant": {
+                "read": {
+                    "label": "Podgląd",
+                    "hint": "Goście widzą wiersze na żywo"
+                },
+                "write": {
+                    "label": "Podgląd i dodawanie",
+                    "hint": "Goście mogą też dodawać i edytować wiersze"
+                },
+                "off": {
+                    "label": "Brak dostępu",
+                    "hint": "Strona nie widzi tej tabeli"
+                }
+            },
+            "publicWrite": "Każdy, kto ma link, może dodawać wiersze do tabel tej strony.",
+            "updateFailed": "Nie udało się zmienić, co strona może robić z danymi",
+            "loadFailed": "Nie udało się odczytać tabel tego workspace"
+        }
+    },
+    "policy": {
+        "label": "Linki publiczne",
+        "hint": "Czy to, co publikują coworkerzy, może wyjść poza workspace?",
+        "people": {
+            "title": "Upubliczniać mogą tylko ludzie",
+            "hint": "Coworkerzy publikują dla {workspace} i pytają, zanim upublicznią"
+        },
+        "anyone": {
+            "title": "Coworkerzy mogą upubliczniać",
+            "hint": "Sami wybierają dostęp"
+        },
+        "never": {
+            "title": "Nic nie jest publiczne",
+            "hint": "Tylko workspace, hasło i zaproszenia"
+        },
+        "turnOffTitle": "Wyłączyć linki publiczne?",
+        "turnOffDescription": "{count, plural, one {Po zapisaniu # link publiczny będzie tylko dla członków {workspace}.} few {Po zapisaniu # linki publiczne będą tylko dla członków {workspace}.} many {Po zapisaniu # linków publicznych będzie tylko dla członków {workspace}.} other {Po zapisaniu # linku publicznego będzie tylko dla członków {workspace}.}}",
+        "turnOff": "Wyłącz"
+    },
+    "embed": {
+        "reload": "Odśwież",
+        "fullScreen": "Pełny ekran",
+        "openInTab": "Otwórz w nowej karcie"
+    },
+    "domain": {
+        "hostname": "Domena",
+        "hint": "Subdomena domeny, którą posiadasz. HTTPS ustawimy za ciebie.",
+        "continue": "Kontynuuj",
+        "check": "Sprawdź teraz",
+        "checkedAt": "Ostatnie sprawdzenie: {time}",
+        "setup": {
+            "domain": {
+                "title": "Domena",
+                "description": "Adres i strona, którą otwiera."
+            },
+            "records": {
+                "title": "Dodaj rekordy DNS",
+                "description": "Tam, gdzie kupiono domenę, dokładnie jak tutaj."
+            },
+            "verify": {
+                "title": "Weryfikacja",
+                "description": "Sprawdzamy co godzinę lub na żądanie."
+            },
+            "https": {
+                "title": "HTTPS",
+                "description": "{brand} ustawi certyfikat przy pierwszej wizycie."
+            }
+        },
+        "status": {
+            "pending": "Czekanie na DNS",
+            "active": "Działa",
+            "lost": "Przestała wskazywać tutaj"
+        },
+        "problems": {
+            "noRecord": "Żaden rekord jeszcze tu nie wskazuje.",
+            "elsewhere": "Ta domena wskazuje gdzie indziej.",
+            "noToken": "Brakuje rekordu TXT.",
+            "lookupFailed": "DNS tej domeny nie odpowiedział. Spróbujemy ponownie.",
+            "taken": "Inny workspace już obsługuje tę domenę."
+        },
+        "disconnect": "Odłącz",
+        "disconnectConfirm": {
+            "title": "Odłączyć: {hostname}?",
+            "description": "Strona wróci na adres {fallback}. Linki do {hostname} przestaną działać.",
+            "confirm": "Odłącz",
+            "descriptionNoPage": "Linki do {hostname} przestaną działać."
+        },
+        "workspace": {
+            "title": "Domeny",
+            "description": "Każda otwiera opublikowaną stronę.",
+            "add": "Dodaj domenę",
+            "empty": "Otwieraj opublikowaną stronę pod własnym adresem.",
+            "opens": "Otwiera: {title}",
+            "page": "Strona",
+            "pagePlaceholder": "Wybierz stronę",
+            "addDescription": "Subdomena twojej domeny, skierowana na jedną stronę.",
+            "noPage": "Nie otwiera żadnej strony",
+            "noPages": "Najpierw opublikuj stronę.",
+            "allPagesTaken": "Każda strona ma już domenę."
+        },
+        "blocked": {
+            "adminOnly": "Domenami może zarządzać tylko administrator.",
+            "needsPlan": "Własna domena wymaga aktywnej subskrypcji."
+        }
+    }
+}

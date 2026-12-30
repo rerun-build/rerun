@@ -1,0 +1,21 @@
+{
+    "price": {
+        "useForFree": "Użyj za darmo"
+    },
+    "categories": {
+        "agencies": "Agencje",
+        "ecommerce": "E-commerce",
+        "saas": "SaaS",
+        "sales": "Sprzedaż",
+        "recruiting": "Rekrutacja",
+        "real-estate": "Nieruchomości",
+        "legal": "Prawo i compliance",
+        "creators": "Twórcy",
+        "productivity": "Produktywność",
+        "other": "Inne"
+    },
+    "connectors": {
+        "none": "Bez żadnych aplikacji",
+        "label": "Aplikacje: {apps}"
+    }
+}

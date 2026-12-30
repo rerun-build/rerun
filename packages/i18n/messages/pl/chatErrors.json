@@ -1,0 +1,124 @@
+{
+    "generic": "Coś poszło nie tak. Spróbuj wysłać wiadomość ponownie.",
+    "modelAtCapacity": {
+        "title": "Model jest przeciążony",
+        "message": "Ten model nie ma teraz wolnych zasobów. Spróbuj za chwilę lub wybierz inny model."
+    },
+    "providerRefusal": {
+        "message": "Dostawca modelu odrzucił to żądanie: „{reason}” Ponowne wysłanie da tę samą odpowiedź, więc przełącz model, aby działać dalej."
+    },
+    "opencodePrivacy": {
+        "title": "Zablokowane przez ustawienia OpenCode",
+        "region": "Twoje konto OpenCode zezwala tylko na modele hostowane w Europie i Stanach Zjednoczonych. Wybierz Global w Privacy w konsoli OpenCode albo inny model.",
+        "training": "Twoje konto OpenCode odrzuca modele, które trenują na przesyłanych danych. Zezwól na nie w Privacy w konsoli OpenCode albo wybierz inny model."
+    },
+    "anthropicKeyNotScoped": {
+        "title": "Klucz Anthropic bez workspace",
+        "message": "Ten klucz działa we wszystkich workspace’ach swojej organizacji Anthropic. Utwórz klucz w jednym workspace w Anthropic Console i połącz ponownie."
+    },
+    "kimi": {
+        "concurrency": {
+            "title": "Konto Kimi jest zajęte",
+            "message": "To konto Kimi odpowiada już na inne żądanie. Wyślij wiadomość ponownie, gdy skończy."
+        },
+        "clientRefused": {
+            "title": "Kimi Code wymaga aktualizacji",
+            "message": "Kimi nie obsługuje już tej wersji Kimi Code. Zaktualizuj silnik i spróbuj ponownie."
+        }
+    },
+    "titles": {
+        "budget": "Kredyty {brand} zużyte",
+        "unauthorized": "Połączenie wylogowane",
+        "overloaded": "Dostawca przeciążony",
+        "context_window": "Rozmowa jest za długa",
+        "provider_error": "Model nie odpowiedział",
+        "thinking_replay": "Nie udało się kontynuować",
+        "interrupted": "Uruchomienie przerwane",
+        "run_in_flight": "Ta rozmowa jest jeszcze zajęta",
+        "session_gone": "Rozmowa niedostępna",
+        "session_archived": "Rozmowa w archiwum",
+        "machine_memory": "Brak pamięci w maszynie",
+        "machine_disk": "Dysk maszyny jest pełny",
+        "machine_busy": "Maszyna zbyt obciążona",
+        "machine_starting": "Maszyna się uruchamia",
+        "tool_loop": "Coworker utknął w pętli",
+        "connection_lost": "Utracono połączenie"
+    },
+    "messages": {
+        "budget": "Kredyty {brand} na ten okres są zużyte. Dodaj kredyty lub poczekaj na miesięczne odnowienie.",
+        "unauthorized": "Zaloguj się ponownie w tym połączeniu, aby coworker mógł działać.",
+        "overloaded": "Dostawca jest teraz przeciążony. Spróbuj za chwilę.",
+        "context_window": "Ta rozmowa nie mieści się już w modelu, a ponowne wysłanie skończy się tak samo. Przełącz na model z większym oknem kontekstu lub zacznij nową rozmowę.",
+        "provider_error": "Dostawca modelu odrzucił to żądanie, a ponowne wysłanie da tę samą odpowiedź. Przełącz model, aby działać dalej.",
+        "thinking_replay": "Silnik odtworzył tę turę w sposób, który dostawca modelu odrzuca. To błąd silnika, nie modelu: zmiana modelu nie pomoże. Spróbuj ponownie, a jeśli to się powtarza, zaktualizuj silnik.",
+        "interrupted": "Uruchomienie przerwano przed zakończeniem.",
+        "session_gone": "Ten coworker nie ma już dostępu do tej rozmowy, więc wiadomości nie wysłano. Zacznij nową rozmowę, aby działać dalej.",
+        "session_archived": "Ta rozmowa jest w archiwum, więc wiadomości nie wysłano. Przywróć ją, aby tu kontynuować.",
+        "machine_memory": "Pamięć maszyny się zapełniła i zatrzymano polecenie. Zamknij niepotrzebne przeglądarki coworkerów, dawaj im mniejsze kroki lub przejdź na większą maszynę.",
+        "machine_disk": "Dysk maszyny jest pełny, więc nic więcej nie da się zapisać. Usuń niepotrzebne pliki coworkerów lub dodaj miejsce na dysku.",
+        "machine_busy": "Maszyna była zbyt obciążona, aby odpowiedzieć na czas: działa na niej za dużo naraz. Spróbuj za chwilę lub przejdź na większą maszynę.",
+        "machine_starting": "Maszyna się restartuje i nie jest jeszcze gotowa. Spróbuj za chwilę.",
+        "tool_loop": "Coworker w kółko powtarzał to samo wywołanie z tym samym wynikiem, więc uruchomienie zatrzymano. Przełącz na mocniejszy model lub sformułuj prośbę inaczej.",
+        "connection_lost": "Sprawdź połączenie i spróbuj ponownie."
+    },
+    "limits": {
+        "titles": {
+            "usageLimit": "Osiągnięto limit zużycia",
+            "modelUnavailable": "{model} niedostępny",
+            "anyModelUnavailable": "Model niedostępny",
+            "modelNotInPlan": "{model} nie jest w planie {plan}",
+            "anyModelNotInPlan": "Model spoza planu {plan}",
+            "credits": "Kredyty {plan} zużyte",
+            "spend": "Osiągnięto limit wydatków {plan}",
+            "window": "Osiągnięto {window, select, weekly {tygodniowy} other {miesięczny}} limit {plan}",
+            "model": "Osiągnięto limit {plan} {model}",
+            "claudeSession": "Osiągnięto limit sesji {plan}",
+            "usage": "Osiągnięto limit zużycia {plan}",
+            "opencodeCredits": "Kredyty OpenCode zużyte",
+            "opencodeNoGo": "Brak subskrypcji OpenCode Go",
+            "opencodeWindow": "Osiągnięto {window, select, weekly {tygodniowy} other {miesięczny}} limit OpenCode Go",
+            "opencode": "Osiągnięto limit OpenCode Go",
+            "openaiCredits": "Kredyty OpenAI API zużyte",
+            "anthropicCredits": "Kredyty Anthropic API zużyte",
+            "anthropicSpend": "Osiągnięto limit wydatków Anthropic API",
+            "grokNoSubscription": "Brak subskrypcji Grok",
+            "kimiNoPlan": "Brak planu Kimi Code",
+            "googleFreeTier": "{model} poza darmowym progiem Google",
+            "antigravityVerify": "Google musi zweryfikować to konto"
+        },
+        "messages": {
+            "openaiCredits": "Na koncie OpenAI API nie ma już kredytów. Dodaj je na platform.openai.com lub przełącz tego coworkera na inny model.",
+            "anthropicCredits": "Na koncie Anthropic API nie ma już kredytów. Dodaj je w Anthropic Console w sekcji Billing lub przełącz tego coworkera na inny model.",
+            "anthropicSpend": "Klucz Anthropic API osiągnął limit wydatków ustawiony w Anthropic Console. Podnieś go w Limits lub przełącz tego coworkera na inny model.",
+            "grokNoSubscription": "To konto xAI nie ma subskrypcji Grok obejmującej Grok Build. Wykup ją na grok.com lub przełącz tego coworkera na innego dostawcę.",
+            "kimiNoPlan": "To konto Kimi nie ma planu obejmującego Kimi Code. Wykup Plus lub wyższy na kimi.com albo przełącz tego coworkera na innego dostawcę.",
+            "googleFreeTier": "Darmowy próg Google nie obejmuje modelu {model}. Włącz płatności dla klucza AI Studio lub wybierz inny model.",
+            "chatgptCredits": "W twoim workspace ChatGPT nie ma już kredytów. Dodaj je w ChatGPT lub poproś o to właściciela albo przełącz tego coworkera na inny model.",
+            "chatgptSpend": "Twój workspace ChatGPT osiągnął limit wydatków. Właściciel może go podnieść; tymczasem przełącz tego coworkera na inny model.",
+            "opencodeCredits": "Brak kredytów w Console. Dodaj je na opencode.ai lub wybierz model Go, aby działać dalej.",
+            "opencodeNoGo": "Ten klucz OpenCode nie ma aktywnej subskrypcji Go, więc każdy model Go jest odrzucany, także darmowe. Wykup OpenCode Go albo wybierz model Console lub innego dostawcę.",
+            "opencodeWindowResets": "Twój plan OpenCode Go osiągnął {window, select, weekly {tygodniowy} monthly {miesięczny} other {5-godzinny}} limit. Odnowi się: {resetsAt}; do tego czasu przełącz na model Console lub innego dostawcę.",
+            "opencodeWindow": "Twój plan OpenCode Go osiągnął {window, select, weekly {tygodniowy} monthly {miesięczny} other {5-godzinny}} limit. Do odnowienia przełącz na model Console lub innego dostawcę.",
+            "modelUnavailable": "To połączenie nie obsługuje modelu {model}. Wybierz inny, aby działać dalej.",
+            "anyModelUnavailable": "To połączenie nie obsługuje tego modelu. Wybierz inny, aby działać dalej.",
+            "modelNotInPlan": "Twój plan {plan} nie obejmuje modelu {model}. Wybierz inny, aby działać dalej.",
+            "anyModelNotInPlan": "Twój plan {plan} nie obejmuje tego modelu. Wybierz inny, aby działać dalej.",
+            "usageLimit": "Ta subskrypcja osiągnęła limit zużycia. Przełącz na inny model lub poczekaj na odnowienie limitu.",
+            "credits": "W twoim planie {plan} skończyły się kredyty. Wybierz model objęty planem, aby działać dalej.",
+            "spend": "Twoja organizacja osiągnęła miesięczny limit wydatków {plan}. Administrator może go podnieść; tymczasem przełącz tego coworkera na inny model.",
+            "weeklyResets": "Twój plan {plan} osiągnął limit tygodniowy. Odnowi się: {resetsAt}; do tego czasu przełącz tego coworkera na inny model.",
+            "weekly": "Twój plan {plan} osiągnął limit tygodniowy. Do nowego tygodnia przełącz tego coworkera na inny model.",
+            "monthlyResets": "Twój plan {plan} osiągnął limit miesięczny. Odnowi się: {resetsAt}; do tego czasu przełącz tego coworkera na inny model.",
+            "monthly": "Twój plan {plan} osiągnął limit miesięczny. Do nowego miesiąca przełącz tego coworkera na inny model.",
+            "model": "Twój plan {plan} osiągnął limit modelu {model}. Pozostałe modele {plan} nadal działają: przełącz na któryś z nich.",
+            "sessionResets": "W twoim planie {plan} wyczerpano bieżące okno zużycia. Odnowi się: {resetsAt}; tymczasem przełącz tego coworkera na inny model.",
+            "session": "W twoim planie {plan} wyczerpano bieżące okno zużycia. Odnowi się samo; tymczasem przełącz tego coworkera na inny model.",
+            "antigravityVerify": "Google wstrzymuje to konto do czasu weryfikacji. Otwórz Antigravity na tym koncie i wyślij wiadomość, np. „cześć”: Google zacznie wtedy sprawdzanie. Dokończ je i wyślij tu wiadomość ponownie. Jeśli sprawdzanie się nie zacznie, potwierdź swój wiek pod adresem {url} i poczekaj kilka minut bez VPN i proxy.",
+            "antigravityVerifyLink": "Google wstrzymuje to konto, dopóki go nie zweryfikujesz. Otwórz {url}, wykonaj kroki od Google i wyślij wiadomość ponownie."
+        }
+    },
+    "noAi": {
+        "title": "Brak AI do użycia",
+        "message": "Nie ma tu teraz żadnego AI do użycia. Skontaktuj się z osobą zarządzającą tym workspace."
+    }
+}

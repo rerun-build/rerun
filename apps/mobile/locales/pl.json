@@ -1,0 +1,9 @@
+{
+    "ios": {
+        "NSPhotoLibraryUsageDescription": "Rerun używa biblioteki zdjęć, aby dołączać zdjęcia do wiadomości.",
+        "NSCameraUsageDescription": "Rerun używa aparatu, aby dołączać zdjęcia do wiadomości.",
+        "NSMicrophoneUsageDescription": "Rerun używa mikrofonu, aby nagrywać wiadomości głosowe.",
+        "NSFaceIDUsageDescription": "Rerun używa Face ID, aby odblokować aplikację, gdy włączysz jej blokadę.",
+        "NSHealthShareUsageDescription": "Rerun odczytuje twoje kroki, sen, tętno i treningi, aby wybrani przez ciebie coworkerzy mogli cię trenować."
+    }
+}

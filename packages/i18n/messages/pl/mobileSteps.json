@@ -1,0 +1,44 @@
+{
+    "group": {
+        "steps": "{count, plural, one {# krok} few {# kroki} many {# kroków} other {# kroku}}",
+        "stepsWithFailures": "{count, plural, one {# krok} few {# kroki} many {# kroków} other {# kroku}}, błędy: {failed}",
+        "failed": "Błędy: {failed}"
+    },
+    "tool": {
+        "input": "Wejście",
+        "error": "Błąd",
+        "output": "Wynik",
+        "completedInMs": "Gotowe w {ms} ms",
+        "completedInSeconds": "Gotowe w {seconds} s",
+        "tableAction": "{action, select, created {Utworzono tabelę} updated {Zmieniono tabelę} other {Odczytano tabelę}}"
+    },
+    "reasoning": {
+        "thinking": "Myśli...",
+        "thought": "Przemyślenia"
+    },
+    "compaction": {
+        "running": "Kompaktowanie kontekstu…",
+        "failed": "Błąd kompaktowania kontekstu",
+        "done": "Skompaktowano kontekst",
+        "summarized": "Streszczone starsze wiadomości: {count}",
+        "recovered": "Odzyskano ~{count} tokenów"
+    },
+    "subRun": {
+        "failures": "{count, plural, one {# błąd} few {# błędy} many {# błędów} other {# błędu}}",
+        "idle": "Bez ruchu {minutes} min",
+        "stop": "Zatrzymaj zadanie",
+        "failed": "Niepowodzenie",
+        "stopped": "Zatrzymano, zachowano postęp",
+        "stoppedWithRun": "Zatrzymano z uruchomieniem",
+        "earlier": "+{count} wcześniej",
+        "verbs": {
+            "web_search": "Szuka: {summary}",
+            "web_fetch": "Czyta: {summary}",
+            "browser_navigate": "Przegląda: {summary}",
+            "shell_exec": "Uruchamia: {summary}",
+            "fs_read": "Czyta: {summary}",
+            "fs_write": "Zapisuje: {summary}",
+            "fs_edit": "Edytuje: {summary}"
+        }
+    }
+}

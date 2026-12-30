@@ -1,0 +1,483 @@
+{
+    "loading": "Ładowanie...",
+    "signIn": "Zaloguj się",
+    "help": {
+        "label": "Pomoc",
+        "contactSupport": "Kontakt z pomocą"
+    },
+    "menu": {
+        "whatsNew": "Nowości",
+        "whatsNewUnread": "Coś nowego",
+        "gettingStarted": "Pierwsze kroki",
+        "docs": "Dokumentacja",
+        "community": "Społeczność",
+        "shortcuts": "Skróty",
+        "installApp": "Zainstaluj aplikację",
+        "desktopApp": "Pobierz aplikację na komputer",
+        "hireExpert": "Zatrudnij eksperta",
+        "mobileApp": "Pobierz aplikację mobilną",
+        "academy": "{brand} Academy"
+    },
+    "providerStatus": {
+        "headline": {
+            "one": "{providers}: występują problemy.",
+            "many": "{providers}: występują problemy."
+        },
+        "headlineLong": {
+            "one": "{providers}: występują problemy. Coworkerzy mogą działać wolniej lub zawodzić.",
+            "many": "{providers}: występują problemy. Coworkerzy mogą działać wolniej lub zawodzić."
+        },
+        "viewStatus": "Zobacz status",
+        "dismiss": "Zamknij status dostawcy"
+    },
+    "sidePanel": {
+        "close": "Zamknij panel",
+        "resize": "Zmień rozmiar panelu"
+    },
+    "paused": {
+        "paymentFailed": "Płatność nieudana, workspace wstrzymany.",
+        "savedUntil": "Coworkerzy i ich dane są przechowywani do {date}.",
+        "updatePayment": "Zaktualizuj płatność",
+        "pausedUntil": "Wstrzymano do {date}. Coworkerzy i ich pliki zostają, a do tego czasu nic nie pobieramy."
+    },
+    "restoring": {
+        "waitingPaid": "Płatność otrzymana, jesteś na początku kolejki.",
+        "waitingHint": "Sam wróci w ciągu kilku minut.",
+        "failed": "Przywracanie wymaga sprawdzenia po naszej stronie.",
+        "failedPaid": "Płatność otrzymana. Dostaliśmy alert i ręcznie przywracamy twój workspace.",
+        "steps": {
+            "machine": "Przydzielono maszynę",
+            "machineActive": "Przydzielanie maszyny",
+            "data": "Przywracanie danych",
+            "agents": "Budzenie coworkerów"
+        }
+    },
+    "workspaceMenu": {
+        "defaultName": "Workspace",
+        "rename": "Zmień nazwę workspace",
+        "summary": {
+            "seats": "{count, plural, one {# miejsce} few {# miejsca} many {# miejsc} other {# miejsca}}",
+            "unlimitedSeats": "miejsca bez limitu",
+            "limits": "Coworkerzy: {agents} · {seats}",
+            "trial": "Okres próbny · {limits}",
+            "lifetime": "Dożywotni · {limits}",
+            "limitsUnlimited": "coworkerzy bez limitu · {seats}"
+        },
+        "adminOnly": {
+            "apiKeys": "Kluczami API zarządza tylko administrator",
+            "settings": "Ustawienia workspace zmienia tylko administrator",
+            "servers": "Serwerami zarządza tylko administrator",
+            "billing": "Płatnościami zarządza tylko administrator",
+            "auditLog": "Dziennik audytu czyta tylko administrator"
+        },
+        "needsPlan": "Dostępne od rozpoczęcia bezpłatnego okresu próbnego",
+        "apiKeys": "Klucze API i MCP",
+        "webhooks": "Webhooki",
+        "settings": "Ustawienia",
+        "members": "Członkowie",
+        "title": "Menu workspace",
+        "tools": "Narzędzia",
+        "brain": "Brain",
+        "brainProposals": "{count, plural, one {# propozycja do przejrzenia} few {# propozycje do przejrzenia} many {# propozycji do przejrzenia} other {# propozycji do przejrzenia}}",
+        "vaultAndApps": "Vault i aplikacje",
+        "aiProviders": "Dostawcy AI",
+        "computers": "Komputery",
+        "servers": "Serwery",
+        "discover": "Odkrywaj",
+        "inviteFriends": "Zaproś znajomych",
+        "freeMonth": "1 miesiąc gratis",
+        "newWorkspace": "Nowy workspace",
+        "account": "Konto",
+        "signOut": "Wyloguj się",
+        "machine": {
+            "title": "Maszyna",
+            "name": "{size, select, small {Mała maszyna} medium {Średnia maszyna} large {Duża maszyna} other {Maszyna}}",
+            "specs": "{vcpus} vCPU · {memory} GB",
+            "state": {
+                "running": "Działa",
+                "memory": "Mało pamięci",
+                "disk": "Dysk się zapełnia",
+                "full": "Pełne obciążenie",
+                "backup": "Trwa kopia",
+                "updating": "Aktualizacja",
+                "restarting": "Restart",
+                "archived": "W archiwum",
+                "restoring": "Wznawianie"
+            },
+            "upgrade": "Ulepsz maszynę"
+        }
+    },
+    "update": {
+        "reload": "Odśwież",
+        "available": {
+            "title": "Dostępna nowa wersja",
+            "description": "Odśwież, aby mieć najnowszą wersję {brand}."
+        },
+        "required": {
+            "title": "Aktualizacja {brand}",
+            "description": "Działa nowa wersja. Odśwież, aby kontynuować."
+        }
+    },
+    "controlCenter": {
+        "title": "Centrum sterowania",
+        "description": "{named, select, yes {Przejdź do agenta, ustawienia lub rozmowy albo zapytaj: {name}.} other {Przejdź do agenta, ustawienia lub rozmowy albo zapytaj swojego Chief of Staff.}}",
+        "descriptionWithoutAssistant": "Przejdź do coworkera, ustawienia lub rozmowy.",
+        "back": "Wstecz",
+        "askRerun": "{named, select, yes {Zapytaj: {name}} other {Zapytaj swojego Chief of Staff}}",
+        "quotedQuery": "„{query}”",
+        "unnamedBox": "Box bez nazwy",
+        "pro": "Pro",
+        "boxAgents": "{count, plural, one {# agent} few {# agentów} many {# agentów} other {# agenta}}",
+        "status": {
+            "off": "Wył.",
+            "waiting_human": "Czeka na ciebie",
+            "working": "Pracuje",
+            "error": "Błąd",
+            "offline": "Offline"
+        },
+        "headings": {
+            "actions": "Działania",
+            "settings": "Ustawienia",
+            "agents": "Agenci",
+            "needsYou": "Czeka na ciebie",
+            "recent": "Ostatnie",
+            "boxes": "Boxes",
+            "conversations": "Rozmowy",
+            "recentConversations": "Ostatnie rozmowy",
+            "assistant": "{named, select, yes {{name}} other {Chief of Staff}}",
+            "open": "Otwórz",
+            "moveTo": "Przenieś do",
+            "bestMatches": "Najlepsze wyniki"
+        },
+        "agent": {
+            "desktop": "Pulpit",
+            "desktopDetail": "Przejmij ekran tego coworkera",
+            "move": "Przenieś do innego Box",
+            "notifications": "Powiadomienia",
+            "notificationsDetail": "Kiedy ten agent się z tobą kontaktuje"
+        },
+        "placeholder": {
+            "rootAssistant": "{named, select, yes {Szukaj lub zapytaj: {name}…} other {Szukaj lub zapytaj Chief of Staff…}}",
+            "root": "Szukaj w całym workspace…",
+            "agent": "Szukaj w: {name}…",
+            "agentUnknown": "Szukaj w tym agencie…",
+            "box": "Szukaj agentów w tym Box…",
+            "move": "Wybierz Box…"
+        },
+        "empty": {
+            "box": "W tym Box nie ma jeszcze agentów.",
+            "noMatch": "Brak wyników.",
+            "nothingMentions": "W tym workspace nic nie wspomina o „{query}”."
+        },
+        "notice": {
+            "unavailable": "Nie udało się przeszukać dusz, umiejętności, plików, Brain ani tabel.",
+            "partial": "Wyszukiwanie przerwano wcześniej, część wyników może brakować."
+        },
+        "hints": {
+            "open": "Otwórz",
+            "more": "Więcej",
+            "searchPage": "<keys></keys> ponownie, aby szukać na stronie",
+            "nextSource": "Następne źródło"
+        },
+        "commands": {
+            "new_agent": "Nowy agent",
+            "browse_templates": "Przeglądaj szablony",
+            "new_box": "Nowy Box",
+            "ask_assistant": "{named, select, yes {Zapytaj: {name}} other {Zapytaj swojego Chief of Staff}}",
+            "contact_support": "Kontakt z pomocą",
+            "recenter_board": "Wyśrodkuj tablicę",
+            "toggle_theme_light": "Przełącz na jasny motyw",
+            "toggle_theme_dark": "Przełącz na ciemny motyw",
+            "workspace": "Ustawienia workspace",
+            "members": "Członkowie",
+            "billing": "Płatności",
+            "ai_providers": "Dostawcy AI",
+            "api_keys": "Klucze API i MCP",
+            "webhooks": "Webhooki",
+            "company_brain": "Brain firmy",
+            "shared_files": "Pliki wspólne",
+            "account": "Konto",
+            "notifications": "Powiadomienia",
+            "shortcuts": "Skróty klawiszowe",
+            "whats_new": "Nowości"
+        },
+        "sources": {
+            "all": "Wszystko",
+            "coworker": "Coworkerzy",
+            "skill": "Umiejętności",
+            "file": "Pliki",
+            "brain": "Brain",
+            "table": "Tabele",
+            "conversation": "Rozmowy"
+        },
+        "hit": {
+            "sourceWhere": "{source} · {where}",
+            "shared": "Wspólne",
+            "soul": "{box} · Dusza",
+            "skill": "{owner} · SKILL.md",
+            "brainSkill": "Brain · SKILL.md",
+            "file": "{owner}{hasFolder, select, yes { · {folder}} other {}}{hasLine, select, yes { · wiersz {line}} other {}}",
+            "table": "{hasOwner, select, yes {{owner} · } other {}}{table}{hasRow, select, yes { · wiersz {row}} other {}}",
+            "conversation": "{agent} · {when}"
+        }
+    },
+    "boxNameSuggestions": "Lub wybierz nazwę",
+    "dashboard": {
+        "metaTitle": "Pulpit",
+        "metaDescription": "Twoje Boxes i coworkerzy w {brand}."
+    },
+    "site": {
+        "title": "{brand} | Zleć zadania AI, nawet gdy śpisz",
+        "description": "Wybierz gotowego agenta AI z biblioteki lub zbuduj własnego, połącz narzędzia, a on działa 24/7 na twojej prywatnej maszynie w chmurze. Bezpłatny okres próbny, liczba dni: {trialDays}."
+    },
+    "machineDisk": {
+        "warn": {
+            "title": "Dysk twojej maszyny jest zapełniony w {percent}",
+            "canAdd": "Zajęte {used} z {total} GB. Dodaj miejsce, zanim dysk się zapełni: powiększa się od razu, bez restartu.",
+            "cannotAdd": "Zajęte {used} z {total} GB. Usuń pliki, których coworkerzy już nie potrzebują, zanim dysk się zapełni."
+        },
+        "full": {
+            "title": "Dysk twojej maszyny jest prawie pełny",
+            "canAdd": "Zajęte {used} z {total} GB. Gdy dysk się zapełni, coworkerzy nie zapiszą już swojej pracy. Dodaj miejsce: dysk powiększa się od razu, bez restartu.",
+            "cannotAdd": "Zajęte {used} z {total} GB. Gdy dysk się zapełni, coworkerzy nie zapiszą już swojej pracy. Usuń pliki, których już nie potrzebują."
+        },
+        "addStorage": "Dodaj {gb} GB · {price}/mies.",
+        "dismiss": "Zamknij ostrzeżenie o dysku",
+        "seeWhat": "Zobacz, co go zapełnia",
+        "cleaned": "Maszyna sama opróżniła już {size} GB pamięci podręcznej."
+    },
+    "machineHealth": {
+        "saturated": {
+            "title": "Twoja maszyna jest przeciążona",
+            "description": "Jest zbyt zajęta, aby odpowiadać: za dużo działa na niej naraz. Nadrobi sama, gdy obciążenie spadnie; osoby piszące są nadal pierwsze w kolejce."
+        },
+        "memory": {
+            "title": "Pamięć twojej maszyny jest pełna",
+            "description": "Polecenia są zatrzymywane, gdy kończy się {limit} GB współdzielone przez coworkerów. Zamknij niepotrzebne przeglądarki lub dawaj im mniejsze kroki.",
+            "top": "Najwięcej zajmuje {name}: {size} GB."
+        },
+        "cpu": {
+            "title": "Twoja maszyna pracuje na pełnych obrotach",
+            "description": "Wszystkie procesory są zajęte: coworkerzy działają wolniej, a osoby piszące mają pierwszeństwo przed rutynami."
+        },
+        "upgrade": "Większa maszyna",
+        "noUpgrade": "Poproś administratora workspace o większą maszynę."
+    },
+    "machineRecap": {
+        "summary": "<strong>Maszyna pełna przez {duration}</strong><extra> w ostatnich 24 h{count, plural, =0 {} one { · # zadanie nieudane} few { · # zadania nieudane} many { · # zadań nieudanych} other { · # zadania nieudanego}}</extra>",
+        "action": "Przejdź na {size}",
+        "dismiss": "Zamknij"
+    },
+    "mobileApp": {
+        "title": "Pobierz aplikację mobilną",
+        "description": "Twoi coworkerzy w telefonie",
+        "scan": "Zeskanuj aparatem telefonu",
+        "qrLabel": "Kod QR do pobrania aplikacji mobilnej",
+        "appStore": "App Store",
+        "playStore": "Google Play"
+    },
+    "mobileAppNudge": {
+        "menuTitle": "Pobierz aplikację mobilną",
+        "cornerTitle": "Pobierz aplikację",
+        "scanShort": "Zeskanuj telefonem",
+        "action": "Pobierz aplikację",
+        "dismiss": "Nie teraz"
+    },
+    "discordCard": {
+        "title": "Dołącz do nas na Discord",
+        "description": "Społeczność {brand}",
+        "join": "Dołącz",
+        "dismiss": "Nie teraz"
+    },
+    "academy": {
+        "title": "{brand} Academy",
+        "description": "Krótkie filmy, jak lepiej korzystać z coworkerów.",
+        "openOnSite": "Otwórz Academy",
+        "play": "Odtwórz: {title}",
+        "meta": "{topic} · {duration}",
+        "next": "Następne",
+        "readGuide": "Przeczytaj poradnik",
+        "empty": "Nie ma jeszcze filmów.",
+        "loadFailed": "Nie udało się wczytać Academy."
+    },
+    "settings": {
+        "title": "Ustawienia",
+        "workspaceSettings": "Ustawienia workspace",
+        "breadcrumb": "Ścieżka nawigacji",
+        "back": "Wróć do aplikacji",
+        "escKey": "Esc",
+        "scopes": {
+            "account": "Moje konto"
+        },
+        "groups": {
+            "workspace": "Workspace",
+            "team": "Zespół",
+            "plan": "Plan",
+            "developers": "Dla programistów",
+            "activity": "Alerty i audyt"
+        },
+        "entries": {
+            "general": {
+                "label": "Ogólne",
+                "description": "Nazwa, logo, język i strefa czasowa."
+            },
+            "privacy": {
+                "label": "Prywatność",
+                "description": "Gdzie działa AI i co czyta."
+            },
+            "storage": {
+                "label": "Pamięć dyskowa",
+                "description": "Co zajmuje dysk maszyny."
+            },
+            "members": {
+                "label": "Członkowie",
+                "description": "Kto jest w workspace i jaką ma rolę."
+            },
+            "roles": {
+                "label": "Role",
+                "description": "Co może każda rola"
+            },
+            "billing": {
+                "label": "Płatności",
+                "description": "Plan, środki i faktury.",
+                "descriptionNoCredits": "Plan i faktury."
+            },
+            "usage": {
+                "label": "Zużycie",
+                "description": "Wydatki coworkerów, dzień po dniu."
+            },
+            "apiKeys": {
+                "label": "Klucze API i MCP",
+                "description": "Klucze i serwer MCP dla twoich narzędzi."
+            },
+            "webhooks": {
+                "label": "Webhooki",
+                "description": "Zdarzenia wysyłane na twoje endpointy."
+            },
+            "coworkerNotifications": {
+                "label": "Powiadomienia",
+                "description": "Co jest warte przerwania ci. Zapisywane na bieżąco."
+            },
+            "alerts": {
+                "label": "Alerty",
+                "description": "Błędy i zaległe zgody."
+            },
+            "auditLog": {
+                "label": "Dziennik audytu",
+                "description": "Kto, co i kiedy zmienił."
+            },
+            "profile": {
+                "label": "Profil",
+                "description": "Twój rok, karta, zdjęcie i sposób logowania."
+            },
+            "invite": {
+                "label": "Zaproś znajomego",
+                "description": "Darmowy miesiąc dla ciebie i dla każdego znajomego, który wykupi subskrypcję z twojego linku."
+            },
+            "security": {
+                "label": "Bezpieczeństwo",
+                "description": "Weryfikacja dwuetapowa, klucze dostępu i połączone urządzenia."
+            },
+            "emails": {
+                "label": "E-maile",
+                "description": "Wybierz, które e-maile o koncie dostajesz."
+            },
+            "preferences": {
+                "label": "Preferencje",
+                "description": "Język, motyw i rozmiar tekstu."
+            },
+            "thisComputer": {
+                "label": "Ten komputer",
+                "description": "Z czego coworkerzy mogą korzystać na tym komputerze"
+            },
+            "addons": {
+                "label": "Dodatki",
+                "description": "Konta, numery i adresy, z których pracują coworkerzy"
+            }
+        },
+        "signOut": "Wyloguj się",
+        "dangerZone": "Strefa zagrożenia",
+        "sections": {
+            "signIn": "Logowanie",
+            "desktop": "Aplikacja na komputer",
+            "photo": "Zdjęcie i imię"
+        }
+    },
+    "machineUpdate": {
+        "available": {
+            "title": "Dostępna aktualizacja",
+            "short": "Aktualizacja",
+            "description": "Coworkerzy robią przerwę na czas instalacji."
+        },
+        "waiting": {
+            "title": "Aktualizacja zaplanowana",
+            "short": "Zaplanowano",
+            "description": "Maszyna zaraz się zrestartuje."
+        },
+        "failed": {
+            "title": "Aktualizacja przerwana",
+            "short": "Aktualizacja",
+            "description": "Maszyna nadal działa na poprzedniej wersji."
+        },
+        "confirm": {
+            "title": "Zaktualizować workspace?",
+            "description": "Maszyna zrestartuje się na kilka sekund. Trwająca praca zostanie przerwana.",
+            "action": "Aktualizuj"
+        },
+        "action": "Aktualizuj workspace",
+        "dismiss": "Ukryj do następnej aktualizacji"
+    },
+    "welcomeBack": {
+        "title": "Dawno się nie widzieliśmy!",
+        "titleNamed": "Dawno się nie widzieliśmy, {name}!",
+        "ready": "Miło cię znów widzieć",
+        "readyNamed": "Miło cię znów widzieć, {name}",
+        "stage": {
+            "machine": "Przygotowujemy twój workspace",
+            "data": "Układamy wszystko na miejsce",
+            "agents": "Budzimy twoich coworkerów",
+            "ready": "Wszystko jest tak, jak było",
+            "waiting": "Trwa to trochę dłużej, otworzy się samo",
+            "failed": "Pomagamy mu, wróć za chwilę"
+        }
+    },
+    "machineState": {
+        "backup": {
+            "title": "Trwa nocna kopia zapasowa",
+            "description": "Coworkerzy śpią, gdy zapisywane są ich dane."
+        },
+        "updating": {
+            "title": "Aktualizacja maszyny",
+            "description": "Coworkerzy dostają najnowszy silnik."
+        },
+        "restarting": {
+            "title": "Restart maszyny",
+            "description": "Coworkerzy zaraz się obudzą."
+        },
+        "archived": {
+            "title": "Twoja maszyna jest w archiwum",
+            "description": "Coworkerzy i ich dane są bezpieczni. Wznów ją, aby ich obudzić."
+        },
+        "restoring": {
+            "title": "Wznawianie maszyny",
+            "description": "Wracają dane, potem budzą się coworkerzy."
+        },
+        "back": {
+            "title": "Twoja maszyna wróciła",
+            "description": "Coworkerzy znów nie śpią."
+        },
+        "eta": "Wróci za około {minutes, plural, one {# minutę} few {# minuty} many {# minut} other {# minuty}}",
+        "etaSoon": "Zaraz wróci",
+        "etaUnknown": "Wróci w ciągu kilku minut",
+        "reactivate": "Wznów",
+        "tile": {
+            "backup": "Śpi na czas kopii",
+            "updating": "Śpi na czas aktualizacji",
+            "restarting": "Budzi się po restarcie",
+            "archived": "W archiwum z maszyną",
+            "restoring": "Budzi się"
+        },
+        "modelWaiting": "Czekanie na maszynę",
+        "composer": "Wyślesz wiadomość, gdy maszyna wróci."
+    }
+}
