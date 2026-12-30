@@ -5,13 +5,14 @@ import { mkdtempSync, readFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
 import { startFakeHub } from './fake-hub.js'
+import { isBilled } from './providers.js'
 
 // Before the engine is imported: `env()` keeps the first values it reads.
 const hub = await startFakeHub()
 process.env.RERUN_HUB_BASE_URL = hub.url
 process.env.RERUN_API_KEY = process.env.RERUN_API_KEY || 'bench-engine-key'
 
-const { agentDir, callOf, captured, chat, connect, engineGet, LABEL, MODEL, PROVIDER, recordedCalls, runName, save, totalsOf } = await import('./engine.js')
+const { agentDir, callOf, chat, connect, LABEL, MODEL, PROVIDER, recordedCalls, runName, save, sessionCalls, totalsOf } = await import('./engine.js')
 const { FOREMAN_SCENARIOS, NOTION_MCP_SCRIPT, readMcpLog } = await import('./scenarios.foreman.js')
 const { FOREMAN_AGENT_ID, foremanBriefSchema } = await import('@rerun/contracts')
 const { ensureForeman } = await import('../../src/agents/foreman.js')
@@ -37,12 +38,6 @@ await writeAgentConfig(
 )
 await ensureForeman()
 
-async function cliCalls() {
-    const res = await engineGet(`/agents/${FOREMAN_AGENT_ID}/runs?limit=200`)
-    const { runs } = (await res.json()) as { runs: { id: string }[] }
-    return (await Promise.all(runs.map(run => recordedCalls(FOREMAN_AGENT_ID, run.id)))).flat()
-}
-
 let sessionId: string | undefined
 const turns: Record<string, unknown>[] = []
 const checks: { turn: number; name: string; pass: boolean }[] = []
@@ -51,7 +46,7 @@ for (const [i, message] of spec.turns.entries()) {
     const turn = await chat(FOREMAN_AGENT_ID, message, connectionId, sessionId, brief)
     sessionId = turn.sessionId ?? sessionId
     const hubCalls = hub.calls.slice(firstHubCall)
-    const calls = PROVIDER === 'openrouter' ? turn.requests.map(callOf) : await recordedCalls(FOREMAN_AGENT_ID, turn.runId)
+    const calls = isBilled(PROVIDER) ? turn.requests.map(callOf) : await recordedCalls(FOREMAN_AGENT_ID, turn.runId)
     const ctx = { workspace: resolve(agentDir(FOREMAN_AGENT_ID), 'workspace'), text: turn.text, hubCalls, toolNames: turn.toolNames, intents: turn.intents, mcpLog: readMcpLog(mcpLogFile) }
     for (const check of spec.checks.filter(c => c.turn === i)) checks.push({ turn: i, name: check.name, pass: check.pass(ctx) })
     const t = totalsOf(calls)
@@ -59,7 +54,7 @@ for (const [i, message] of spec.turns.entries()) {
     console.log(`[${SCENARIO}/${PROVIDER}/${LABEL}] turn ${i} ${turn.status} steps=${turn.steps} calls=${t.calls} max=${t.maxPrompt} uncached=${t.uncached} eq=$${t.equivalent} misses=${turn.heldMisses} tools=${turn.toolNames.join(',')} hub=${hubCalls.map(call => call.tool).join(',')} intents=${turn.intents.join(',')}`)
 }
 
-const calls = PROVIDER === 'openrouter' ? captured.map(callOf) : await cliCalls()
+const calls = await sessionCalls([FOREMAN_AGENT_ID])
 const totals = totalsOf(calls)
 const passed = checks.filter(c => c.pass).length
 const file = save(runName(SCENARIO), { scenario: SCENARIO, provider: PROVIDER, model: MODEL, label: LABEL, at: new Date().toISOString(), brief: spec.brief, totals, checks, turns, calls })

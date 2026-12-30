@@ -2,6 +2,7 @@
 // later. What the second and third runs still read from the cache says how long it lives.
 // ROUTINE_GAPS (seconds, comma separated) changes the gaps: `0` alone measures one cold run.
 import { app, callOf, captured, connect, LABEL, makeAgent, MODEL, PROVIDER, recordedCalls, runName, save, totalsOf, waitForRun, type Call } from './engine.js'
+import { isBilled } from './providers.js'
 
 const GAPS = (process.env.ROUTINE_GAPS ?? '0,120,600').split(',').map(Number)
 const json = { 'content-type': 'application/json' }
@@ -30,7 +31,7 @@ for (const gap of GAPS) {
     const res = await app.request(`/agents/${agentId}/schedules/${slug}/run`, { method: 'POST', headers: json })
     const { runId } = (await res.json()) as { runId: string }
     await waitForRun(agentId, runId)
-    const calls = PROVIDER === 'openrouter' ? captured.slice(first).map(callOf) : await recordedCalls(agentId, runId)
+    const calls = isBilled(PROVIDER) ? captured.slice(first).map(callOf) : await recordedCalls(agentId, runId)
     runs.push({ gapSeconds: gap, runId, calls })
     const t = totalsOf(calls)
     console.log(`[routine/${PROVIDER}/${LABEL}] after ${gap}s: calls=${t.calls} read=${t.read} write=${t.write} uncached=${t.uncached} billed=$${t.billed} eq=$${t.equivalent}`)

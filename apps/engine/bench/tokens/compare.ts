@@ -3,6 +3,7 @@
 // `--hours=24` (the default) leaves out the runs older than that: pages and models move.
 import { readdirSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { isBilled } from './providers.js'
 
 const args = new Map(process.argv.slice(2).map(a => a.replace(/^--/, '').split('=') as [string, string]))
 const OUT = resolve(process.env.TOKBENCH_OUT ?? resolve(import.meta.dirname, '../../../../.context/tokens-bench'))
@@ -18,9 +19,9 @@ const runs: Run[] = readdirSync(OUT)
     .map(f => JSON.parse(readFileSync(resolve(OUT, f), 'utf8')) as Run)
     .filter(r => r.totals && r.label && Date.parse(r.at) >= since)
 
-// What a run costs: billed dollars on OpenRouter, the full-price equivalent on a subscription.
-const costOf = (r: Run) => (r.provider === 'openrouter' ? r.totals.billed : r.totals.equivalent)
-const turnCost = (r: Run, turn: Turn | undefined) => (turn ? (r.provider === 'openrouter' ? turn.totals.billed : turn.totals.equivalent) : 0)
+// What a run costs: what OpenRouter billed, or the full-price equivalent on a subscription.
+const costOf = (r: Run) => (isBilled(r.provider) ? r.totals.billed : r.totals.equivalent)
+const turnCost = (r: Run, turn: Turn | undefined) => (turn ? (isBilled(r.provider) ? turn.totals.billed : turn.totals.equivalent) : 0)
 const mean = (xs: number[]) => xs.reduce((s, x) => s + x, 0) / Math.max(1, xs.length)
 
 // Around a pause: the first turn after it, the turns after that one, and what ran while nobody wrote
@@ -95,7 +96,7 @@ if (before && after) {
         const change = (sa.cost - sb.cost) / sb.cost
         const beyondNoise = sa.max < sb.min || (sa.n >= 5 && sb.n >= 5)
         const qualityHeld = sa.passed / Math.max(1, sa.checks) >= sb.passed / Math.max(1, sb.checks)
-        const verdict = change <= -0.1 && beyondNoise && qualityHeld ? 'keep' : change > 0.03 ? 'loses' : 'not proven'
+        const verdict = !qualityHeld ? 'loses checks' : change <= -0.1 && beyondNoise ? 'keep' : change > 0.03 ? 'loses' : 'not proven'
         console.log(`| ${b.scenario} | ${b.provider} | ${sb.cost.toFixed(4)} (${sb.n}) | ${sa.cost.toFixed(4)} (${sa.n}) | ${(change * 100).toFixed(1)} % | ${sb.compaction.toFixed(4)} → ${sa.compaction.toFixed(4)} | ${sb.followUpReads.toFixed(1)} → ${sa.followUpReads.toFixed(1)} | ${sb.passed}/${sb.checks} → ${sa.passed}/${sa.checks} | ${verdict} |`)
         const pb = pauseStats(b)
         const pa = pauseStats(a)

@@ -11,6 +11,7 @@ import { spawn } from 'node:child_process'
 import { mkdtempSync, readFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
+import { isBilled } from './providers.js'
 
 const args = new Map(process.argv.slice(2).map(a => a.replace(/^--/, '').split(/=(.*)/s).slice(0, 2) as [string, string]))
 const runs = Number(args.get('runs') ?? 3)
@@ -27,7 +28,7 @@ const claudeConfigDir = process.env.CLAUDE_CONFIG_DIR ?? mkdtempSync(resolve(tmp
 
 function scriptOf(scenario: string): string {
     if (scenario.startsWith('cos-')) return 'bench/tokens/foreman.ts'
-    if (['routine', 'routing', 'floor'].includes(scenario)) return `bench/tokens/${scenario}.ts`
+    if (['routine', 'routing', 'floor', 'skill-choice'].includes(scenario)) return `bench/tokens/${scenario}.ts`
     return 'bench/tokens/session.ts'
 }
 
@@ -78,7 +79,7 @@ await Promise.all(
     }),
 )
 
-const billed = results.flatMap(r => (r.file ? [(JSON.parse(readFileSync(r.file, 'utf8')) as { provider: string; totals: { billed: number } })] : [])).filter(r => r.provider === 'openrouter').reduce((s, r) => s + r.totals.billed, 0)
+const billed = results.flatMap(r => (r.file ? [(JSON.parse(readFileSync(r.file, 'utf8')) as { provider: string; totals: { billed: number } })] : [])).filter(r => isBilled(r.provider)).reduce((s, r) => s + r.totals.billed, 0)
 const failed = results.filter(r => r.code !== 0 || !r.file)
 console.log(`\n${results.length - failed.length}/${results.length} runs done, OpenRouter billed ${billed.toFixed(4)} $`)
 for (const r of failed) console.log(`  failed: ${r.job.scenario}/${r.job.provider}/${r.job.label} #${r.job.run}`)

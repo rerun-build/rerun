@@ -276,3 +276,13 @@ stays in the list. Six runs a side on OpenRouter, both sides interleaved:
   carries that few runs need is about 2.6K characters, 2 % of the floor, and its longest rules (the Vault,
   images) are pinned by tests born of customer cases the plan asked to replay first. The rest is in the
   engine's sections every coworker shares: a step of its own, measured on the coworker bench.
+- A shorter list of skills in the prompt (RER-1701): the names alone, or the first descriptions then the
+  names, once the list grows long. It saves two thirds of the cost of a coworker with 229 skills and opens
+  the wrong one, or none. Measured by hand on 8 models when it was proposed (60 requests each): the right skill 83 %
+  of the time with the whole list, 71 % with the names alone, 43 % with the list cut. Scenario
+  `skill-choice` now guards it; the names alone past 8,000 characters, on 30/12/2026:
+
+  | scenario | provider | before $ (n) | after $ (n) | change | checks before → after | verdict |
+  |---|---|---|---|---|---|---|
+  | skill-choice | openrouter:claude-haiku-5.5 | 0.1674 (3) | 0.0585 (3) | -65.1 % | 58/69 → 42/69 | loses checks |
+  | skill-choice | custom:gpt-6-luna | 0.1014 (1) | 0.0319 (1) | -68.5 % | 23/23 → 18/23 | loses checks |

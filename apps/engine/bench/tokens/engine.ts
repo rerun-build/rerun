@@ -5,6 +5,7 @@ import { mkdir, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
 import { openrouterKey } from '../injection/openrouter-key.js'
+import { DEFAULT_MODELS, isBilled, type Provider } from './providers.js'
 
 export const OUT = resolve(process.env.TOKBENCH_OUT ?? resolve(import.meta.dirname, '../../../../.context/tokens-bench'))
 mkdirSync(OUT, { recursive: true })
@@ -58,9 +59,8 @@ export const app = createServer()
 // `env()` keeps the first values it reads.
 const json = { 'content-type': 'application/json', ...(process.env.RERUN_API_KEY ? { authorization: `Bearer ${process.env.RERUN_API_KEY}` } : {}) }
 
-export type Provider = 'openrouter' | 'claude' | 'codex'
 export const PROVIDER = (process.env.PROVIDER ?? 'openrouter') as Provider
-export const MODEL = process.env.MODEL ?? { openrouter: 'anthropic/claude-haiku-5.5', claude: 'claude-sonnet-5-5', codex: 'gpt-5.6-terra' }[PROVIDER]
+export const MODEL = process.env.MODEL ?? DEFAULT_MODELS[PROVIDER]
 export const LABEL = process.env.LABEL ?? 'base'
 
 async function createConnection(body: Record<string, unknown>): Promise<string> {
@@ -78,6 +78,7 @@ function codexKeys(): Record<string, string> {
 
 export async function connect(provider: Provider = PROVIDER, models: string[] = [MODEL]): Promise<string> {
     if (provider === 'openrouter') return createConnection({ name: 'OpenRouter', provider, models, keys: { OPENROUTER_API_KEY: openrouterKey() } })
+    if (provider === 'custom') return createConnection({ name: 'Custom', provider, models, baseUrl: 'https://openrouter.ai/api/v1', keys: { CUSTOM_API_KEY: openrouterKey() } })
     if (provider === 'claude') {
         const token = process.env.CLAUDE_CODE_OAUTH_TOKEN
         if (!token) throw new Error('CLAUDE_CODE_OAUTH_TOKEN missing (claude setup-token)')
@@ -101,7 +102,7 @@ export function engineGet(path: string): Promise<Response> {
 // `heldMisses`: the answers of a tool held back that ran nothing, a name that is no tool or arguments it refused.
 // `followUpReads`: the calls that read on in a copy the engine saved (a page, a cut result), what a
 // shorter result can cost back.
-export type Turn = { text: string; runId?: string; sessionId?: string; status?: string; steps?: number; requests: Captured[]; toolNames: string[]; intents: string[]; heldMisses: number; followUpReads: number; compactions: number; context?: number; seconds: number }
+export type Turn = { text: string; runId?: string; sessionId?: string; status?: string; steps?: number; requests: Captured[]; toolNames: string[]; skillsRead: string[]; intents: string[]; heldMisses: number; followUpReads: number; compactions: number; context?: number; seconds: number }
 
 const HELD_MISS = /None of your tools is named|These arguments do not fit/
 
@@ -133,6 +134,7 @@ export async function chat(agentId: string, message: string, connectionId: strin
         steps: run?.stepCount,
         requests: captured.slice(first),
         toolNames: chunks.filter(c => c.type === 'tool-input-available').map(c => String(c.toolName)),
+        skillsRead: chunks.filter(c => c.type === 'tool-input-available' && /skill_read$/.test(String(c.toolName))).map(c => String((c.input as { slug?: string } | undefined)?.slug ?? '').replace(/^\//, '')),
         followUpReads: chunks.filter(c => c.type === 'tool-input-available' && isFollowUpRead(String(c.toolName), c.input)).length,
         intents: chunks.filter(c => c.type === FOREMAN_INTENT_PART).map(c => String((c.data as { tool?: string })?.tool)),
         heldMisses: chunks.filter(c => (c.type === 'tool-output-available' || c.type === 'tool-output-error') && HELD_MISS.test(JSON.stringify(c.output ?? c.errorText ?? ''))).length,
@@ -206,6 +208,18 @@ export async function recordedCalls(agentId: string, runId: string | undefined):
     return steps.map(s => ({ prompt: n(s.inputTokens), read: n(s.cachedInputTokens), write: n(s.cacheWriteTokens), write5m: n(s.cacheWrite5mTokens), out: n(s.outputTokens), cost: n(s.costMicros) / 1e6, tools: 0, msgs: 0, compaction: s.finishReason === 'compaction' }))
 }
 
+// Every call of a session: what the spy caught, or the recorded steps of every run of its coworkers.
+export async function sessionCalls(agentIds: string[]): Promise<Call[]> {
+    if (isBilled(PROVIDER)) return captured.map(callOf)
+    const calls: Call[] = []
+    for (const id of agentIds) {
+        const res = await engineGet(`/agents/${id}/runs?limit=200`)
+        const { runs } = (await res.json()) as { runs: { id: string }[] }
+        for (const run of runs) calls.push(...(await recordedCalls(id, run.id)))
+    }
+    return calls
+}
+
 // Per million tokens: input, cache read multiplier, cache write multipliers (1 h, 5 min), output, and
 // the prompt size past which Haiku 5.5 bills every token five times over.
 const PRICES: Record<string, { input: number; read: number; write: number; write5m: number; output: number; tier?: number }> = {
@@ -229,7 +243,7 @@ export function equivalentCost(call: Call, model = MODEL): number {
 
 // What a call cost: billed dollars on OpenRouter, the full-price equivalent on a subscription.
 export function costOfCall(call: Call, model = MODEL): number {
-    return PROVIDER === 'openrouter' ? call.cost : equivalentCost(call, model)
+    return isBilled(PROVIDER) ? call.cost : equivalentCost(call, model)
 }
 
 // `compactions` and `compactionCost`: the calls that wrote a summary, and what they cost.

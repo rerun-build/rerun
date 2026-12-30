@@ -26,6 +26,7 @@ records.
 | `browse` | `scenarios.ts` | 8 visits in the browser to a small shop site on localhost (`site.ts`), the same pages read again after one line, one price, then a whole page changed |
 | `reread` | `scenarios.ts` | a skill of ~30K characters and 2 files read again in the same run, after the coworker edits one, then after a change made behind its back |
 | `mcp` | `scenarios.ts` | a Microsoft 365 connector too heavy to send (`fixtures/graph-mcp.mjs`): the agenda of the day through `mcp_search` and `mcp_call` |
+| `skill-choice` | `skill-choice.ts` | 229 skills with close neighbours (`fixtures/skills.json`, fictional), 23 requests, each in a conversation of its own: the first skill opened must be the right one |
 | `routine` | `routine.ts` | the same routine run cold, 2 minutes later, then 10 minutes later |
 | `routing` | `routing.ts` | 8 conversations on a fixed model, then on Smart routing (light routes on Haiku): the routed ones must cost less or as much, and never change model mid-conversation |
 | `floor` | `floor.ts` | one "Hello": the request split by section of the prompt and by tool schema |
@@ -84,6 +85,8 @@ From `apps/engine`:
 ```sh
 SCENARIO=research PROVIDER=openrouter LABEL=before npx tsx bench/tokens/session.ts
 SCENARIO=ops PROVIDER=claude MODEL=claude-sonnet-5-5 LABEL=before npx tsx bench/tokens/session.ts
+SCENARIO=ops PROVIDER=custom LABEL=before npx tsx bench/tokens/session.ts
+LABEL=before npx tsx bench/tokens/skill-choice.ts
 LABEL=before npx tsx bench/tokens/routine.ts
 LABEL=routing npx tsx bench/tokens/routing.ts --budget=5
 LABEL=before npx tsx bench/tokens/floor.ts
@@ -93,6 +96,9 @@ npx tsx bench/tokens/compare.ts --before=before --after=after
 
 - `openrouter` reads `OPENROUTER_API_KEY` from the environment or `apps/ui/.env` (default model
   `anthropic/claude-haiku-5.5`, the model of Rerun Balanced, on the same caching path).
+- `custom` is a custom endpoint, the path of a customer's own gateway: OpenRouter behind it, on the same key
+  (default model `openai/gpt-6-luna`). It measures what the engine sends on that path, not how a gateway of
+  another maker caches it.
 - `claude` needs `CLAUDE_CODE_OAUTH_TOKEN` (`claude setup-token`). The engine gives the CLI no setting source
   and a config folder of its own per connection, so your own `CLAUDE.md` stays out of the bench; it once
   did not, and a "reply in French" there made a whole session French. `codex` copies the Mac's
@@ -124,11 +130,12 @@ npx tsx bench/tokens/matrix.ts --cases=long:openrouter,ops:claude --runs=3 --tre
 1. Before: the branch below in the stack, same scenarios, same models, the same day.
 2. After: the branch of the change, at least 3 runs per scenario and provider, 5 when the expected gain
    is under 20 %. One run of the same variant varies by up to a factor of two.
-3. Counted: billed dollars (OpenRouter), the full-price equivalent (subscriptions), tokens read,
+3. Counted: billed dollars (OpenRouter, `custom` included), the full-price equivalent (subscriptions), tokens read,
    written, uncached, output, calls, the largest prompt, the share of calls above 100K, and the checks.
 4. A change is kept when it saves at least 10 % on a provider beyond the noise (its worst run beats
    the best run before, or 5 runs on each side), with no check lost, and no other provider losing more
-   than 3 %. `compare.ts` prints that verdict.
+   than 3 %. `compare.ts` prints that verdict, and `loses checks` whatever the saving once the share of
+   checks passed drops.
 5. Otherwise it leaves the stack, and its numbers stay in `RESULTS.md` under "tried, not kept".
 
 The guard tests that run without a model stay in the suite: `src/runtime/prompt-prefix.test.ts` (a
