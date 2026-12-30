@@ -238,6 +238,31 @@ tokens of the whole conversation, every model call added, cache reads included.
   `cos-template`, `cos-boxes`).
 - OpenRouter spend of the whole measurement: about 2 $.
 
+## Meetings and table views on demand (RER-1926, 29/12/2026)
+
+The list sent with every call had grown to 48,027 characters. The meeting tools and the two that save or
+delete a view of a table now wait on demand, for a coworker as for the Chief of Staff: 41,397. `card_table`
+stays in the list. Six runs a side on OpenRouter, both sides interleaved:
+
+| scenario | model | before $ (n) | after $ (n) | change | checks before → after |
+|---|---|---|---|---|---|
+| ops | Haiku 5.5 | 0.0207 (6) | 0.0184 (6) | -11.0 % | 18/18 → 18/18 |
+| ops | GPT-6 Luna | 0.0137 (6) | 0.0127 (6) | -7.2 % | 18/18 → 16/18 |
+| ondemand | Haiku 5.5 | 0.0071 (6) | 0.0064 (6) | -10.3 % | 11/12 → 10/12 |
+| ondemand | GPT-6 Luna | 0.0029 (6) | 0.0028 (6) | -3.3 % | 9/12 → 11/12 |
+| views | Haiku 5.5 | 0.0093 (6) | 0.0095 (6) | 2.8 % | 18/18 → 18/18 |
+| views | GPT-6 Luna | 0.0047 (6) | 0.0050 (6) | 6.5 % | 18/18 → 18/18 |
+| meeting | Haiku 5.5 | 0.0069 (6) | 0.0076 (6) | 11.1 % | 18/18 → 18/18 |
+| meeting | GPT-6 Luna | 0.0030 (6) | 0.0035 (6) | 19.2 % | 13/18 → 15/18 |
+
+- Every call was planned, every recap recorded and every view saved and shown, on both sides.
+- A conversation that uses the tools pays the search: under 0.001 $ for a meeting. One that does not, which
+  is most of them, costs less. Kept on that balance.
+- The two misses of `ops` on Luna are answers given in French, with both facts right, that the check read in
+  English only; it now reads both. The misses of `ondemand` are skills proposed instead of written, on both
+  sides; those of `meeting` are the date or the owner left out of the last answer, on both sides.
+- OpenRouter spend: 0.80 $.
+
 ## Tried, not kept
 
 - Five-minute cache on the Claude CLI (`CLAUDE_CODE_PROMPT_CACHE_TTL=5m` for the runs nobody waits

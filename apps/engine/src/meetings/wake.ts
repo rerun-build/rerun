@@ -71,7 +71,7 @@ function heardReport(meeting: MeetingRow, heard: Heard[], tail: string): string 
         .join('\n\n')
 }
 
-function endReport(meeting: MeetingRow): string {
+export function endReport(meeting: MeetingRow): string {
     if (meeting.state === 'failed') {
         const why = meeting.failure ? FAILURE_WORDS[meeting.failure] : 'the call could not be reached'
         return `You could not join the call "${meeting.title}": ${why}. Tell the person in one short line, and what they can do (send another link, let you in, try again from the card).`

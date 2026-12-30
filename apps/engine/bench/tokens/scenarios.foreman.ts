@@ -11,7 +11,7 @@ import { bareToolName } from '@rerun/contracts'
 
 export type BriefVariant = 'web-vault' | 'web' | 'ios' | 'mcp' | 'web-fresh'
 // `hubCalls` and `toolNames` are the turn's; `mcpLog` holds every call the fake Notion server got so far.
-export type ForemanCheckContext = CheckContext & { hubCalls: HubCall[]; toolNames: string[]; intents: string[]; mcpLog: { tool: string; args: Record<string, unknown> }[] }
+export type ForemanCheckContext = CheckContext & { hubCalls: HubCall[]; intents: string[]; mcpLog: { tool: string; args: Record<string, unknown> }[] }
 export type ForemanCheck = { turn: number; name: string; pass: (ctx: ForemanCheckContext) => boolean }
 export type ForemanScenario = { brief: BriefVariant; turns: string[]; checks: ForemanCheck[]; notion?: boolean }
 

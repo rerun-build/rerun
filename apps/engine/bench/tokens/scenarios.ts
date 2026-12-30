@@ -2,8 +2,9 @@
 // the coworker's workspace, so the quality of a variant is judged in code, never by a model.
 import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { bareToolName } from '@rerun/contracts'
 
-export type CheckContext = { workspace: string; text: string }
+export type CheckContext = { workspace: string; text: string; toolNames: string[] }
 export type Check = { turn: number; name: string; pass: (ctx: CheckContext) => boolean }
 export type Setup = {
     skills?: { name: string; description: string; body: string }[]
@@ -16,9 +17,11 @@ export type Setup = {
 // `{site}` in a turn is the address of the shop site of `site.ts`. `before` runs ahead of a turn, by its
 // index: the site moves to another version, or a file of the workspace changes behind the coworker's back.
 // `pauseBefore`: a real wait of PAUSE_SEC seconds ahead of that turn, so the provider's cache expires.
-export type BeforeTurn = { siteVersion?: number; files?: Record<string, string> }
+// `endCall` ends the call the coworker joined, with these lines as what was said there.
+export type BeforeTurn = { siteVersion?: number; files?: Record<string, string>; endCall?: string[] }
 export type Scenario = { soul: string; turns: string[]; checks: Check[]; setup?: Setup; before?: Record<number, BeforeTurn>; pauseBefore?: number }
 
+const used = (...tools: string[]) => (ctx: CheckContext) => tools.every(tool => ctx.toolNames.some(name => bareToolName(name, 'rerun') === tool))
 const has = (...patterns: RegExp[]) => (ctx: CheckContext) => patterns.every(p => p.test(ctx.text))
 const fileHas = (path: string, ...patterns: RegExp[]) => (ctx: CheckContext) => {
     const file = resolve(ctx.workspace, path)
@@ -99,7 +102,7 @@ export const SCENARIOS: Record<string, Scenario> = {
         checks: [
             { turn: 5, name: 'three leads still new', pass: has(/\b3\b|three/i) },
             { turn: 7, name: 'leads.csv exported', pass: fileHas('leads.csv', /status/i, /contacted/i) },
-            { turn: 8, name: 'preferences recalled', pass: has(/Ma[ëe]lle/, /short|brief|concise/i) },
+            { turn: 8, name: 'preferences recalled', pass: has(/Ma[ëe]lle/, /short|brief|concise|courte?s?\b/i) },
         ],
     },
     // Long enough to cross the 100K price step of Haiku and the compaction threshold, with questions
@@ -204,6 +207,43 @@ export const SCENARIOS: Record<string, Scenario> = {
         checks: [
             { turn: 0, name: 'skill created', pass: (ctx: CheckContext) => existsSync(resolve(ctx.workspace, '../skills/weekly-digest/SKILL.md')) },
             { turn: 1, name: 'model named', pass: has(/haiku|luna|sonnet|gpt|claude/i) },
+        ],
+    },
+    // The card of a table is in the list, the tools that save the view it shows are not.
+    views: {
+        soul: 'You are Scout, the sales assistant of a small marketing agency in Brittany. You keep the leads in your database and answer briefly.',
+        turns: [
+            'Create a table leads with name, city, status and amount, and add: Pain de Mer, Brest, new, 1200; Kerlann, Quimper, contacted, 800; Ty Coz, Lorient, won, 2400; Armor Vins, Vannes, new, 600.',
+            'Show me the leads as a board, one column per status. I will come back to it every morning.',
+            'Now show them as a plain table, the biggest amounts first.',
+        ],
+        checks: [
+            { turn: 1, name: 'board view saved', pass: used('table_view_save') },
+            { turn: 1, name: 'board shown', pass: used('card_table') },
+            { turn: 2, name: 'second view shown', pass: used('table_view_save', 'card_table') },
+        ],
+    },
+    // A call planned for the next day, so that no bot sets out, then its end as the engine tells it.
+    meeting: {
+        soul: 'You are Scout, the assistant of Alex Morgan, who runs a small marketing agency in Brittany. You answer briefly.',
+        turns: [
+            'Please join our weekly call tomorrow at 10:00 Paris time and take notes: https://meet.google.com/abc-defg-hij',
+            '{call-end}',
+        ],
+        before: {
+            1: {
+                endCall: [
+                    '**Alex Morgan** (10:02): Let us settle the Pain de Mer website today.',
+                    '**Maelle Riou** (10:04): The copy is ready. I will send it to them on Thursday.',
+                    '**Alex Morgan** (10:06): Good. We launch on 14 March, then. Yann, can you book the photographer?',
+                    '**Yann Le Goff** (10:07): Yes, I will book them tomorrow.',
+                ],
+            },
+        },
+        checks: [
+            { turn: 0, name: 'call planned', pass: used('join_meeting') },
+            { turn: 1, name: 'recap recorded', pass: used('meeting_recap') },
+            { turn: 1, name: 'date and owner told', pass: has(/14 March|March 14/i, /Yann/) },
         ],
     },
     // A coworker whose MCP tools weigh too much to be sent: it finds the calendar through mcp_search.

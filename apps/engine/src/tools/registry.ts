@@ -169,8 +169,12 @@ const THREAD_TOOLS = new Set(['rerun_hub_list_threads', 'rerun_hub_show_conversa
 const THREADS_GROUP = 'threads'
 const THREADS_DESCRIPTION = 'Your other conversations: find one and show it as a card that reopens it, read one word for word by the session id a person pastes ("go on from session X"), archive a finished one.'
 
-const FOREMAN_ENGINE_GROUPS:Readonly<Record<string, { description: string; names: string[] }>> = {
-    tableViews: { description: 'Save or delete a view of one of your tables: how it is drawn and which rows it shows, the tab the user opens and what card_table shows. For a table the user will browse.', names: ['table_view_save', 'table_view_delete'] },
+// 3.5K characters on every step, for a view the Chief of Staff saves in 1 % of its runs (980 runs of 30
+// boxes, 12/12/2026). `card_table` stays in the list, and names the tool that saves the view it shows.
+const TABLE_VIEWS_GROUP = 'tableViews'
+const TABLE_VIEWS = { description: 'Save or delete a view of one of your tables: how it is drawn and which rows it shows, the tab the user opens and what card_table shows. For a table the user will browse.', names: ['table_view_save', 'table_view_delete'] }
+
+const FOREMAN_ENGINE_GROUPS: Readonly<Record<string, { description: string; names: string[] }>> = {
     computerLink: { description: 'Offer the user to link a computer of their own to the workspace, for work that needs it.', names: ['request_computer_link'] },
     vaultSignIn: { description: 'Show the user a card that signs in a custom MCP server of the Vault waiting on its sign-in, here in the chat. It takes the `server` list_vault gives for the entry, not its name.', names: ['request_mcp_sign_in'] },
     conversations: { description: 'Search and read word for word the earlier messages of this conversation, once a summary replaced them.', names: ['conversation_search', 'conversation_read'] },
@@ -197,9 +201,10 @@ export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; hel
     const untrusted: UntrustedGuard = { sourceOf: untrustedSourceOf(mcpToolServers), guard: guardText({ caller: ctx.agent, signal: ctx.abortSignal }) }
     const accountTools = ctx.agent.config.kind === 'foreman' ? foremanTools(ctx) : {}
     for (const group of foremanToolGroups(ctx, accountTools)) onDemand.set(group.name, { description: productText(group.description), names: group.tools })
-    // Few of the Chief of Staff's runs need these (980 runs of 30 boxes, 12/12/2026: a table view in 1 %
-    // of them, a computer link in none; the earlier messages only once a summary replaced them), and they
-    // weigh 6K characters on every call. Called by a coworker it holds them as a coworker does.
+    if (cfg.cards && !onDemandFamilyNote('cards', keptFamilies)) onDemand.set(TABLE_VIEWS_GROUP, TABLE_VIEWS)
+    // Few of the Chief of Staff's runs need these (980 runs of 30 boxes, 12/12/2026: a computer link in
+    // none; the earlier messages only once a summary replaced them). Called by a coworker it holds them as
+    // a coworker does.
     if (ctx.agent.config.kind === 'foreman' && !ctx.called) for (const [name, group] of Object.entries(FOREMAN_ENGINE_GROUPS)) onDemand.set(name, group)
     // Called by a coworker it reaches no other coworker's files: only its own, like a coworker.
     Object.assign(tools, accountTools, ctx.agent.config.kind === 'foreman' && !ctx.called ? agentFilesTools(ctx.callableAgentIds) : {})

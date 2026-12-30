@@ -13,6 +13,9 @@ if (!spec) throw new Error(`unknown scenario ${SCENARIO}: ${Object.keys(SCENARIO
 const { getAgent } = await import('../../src/agents/registry.js')
 const { writeMemory } = await import('../../src/memory/store.js')
 const { writeSkill } = await import('../../src/skills/loader.js')
+const { ongoingMeetings, patchMeeting, getMeeting } = await import('../../src/db/repos/meetings.js')
+const { appendTranscript } = await import('../../src/meetings/transcript.js')
+const { endReport } = await import('../../src/meetings/wake.js')
 
 const connectionId = await connect()
 const pin = { connectionId, provider: PROVIDER, model: MODEL }
@@ -38,6 +41,15 @@ const site = spec.turns.some(turn => turn.includes('{site}')) ? await startSite(
 // A real wait: the TTL of a cache is counted by the provider, no clock of ours can stand in for it.
 const PAUSE_SEC = Number(process.env.PAUSE_SEC ?? 3_900)
 
+// What the engine wakes the coworker with once its call is over, or nothing when it joined none.
+async function endCall(lines: string[]): Promise<string> {
+    const [call] = await ongoingMeetings(agentId)
+    if (!call) return ''
+    for (const line of lines) await appendTranscript(agentId, call.transcriptPath!, line)
+    await patchMeeting(agentId, call.id, { state: 'ended', liveAt: new Date(Date.now() - 30 * 60_000).toISOString(), endedAt: new Date().toISOString() })
+    return endReport((await getMeeting(agentId, call.id))!)
+}
+
 // The CLI providers run outside the fetch spy: their calls are read back from the steps the engine
 // recorded, for every run of every coworker of the scenario, the callee's included.
 async function cliCalls(): Promise<Call[]> {
@@ -59,17 +71,18 @@ for (const [i, template] of spec.turns.entries()) {
     const before = spec.before?.[i]
     if (before?.siteVersion) setSiteVersion(before.siteVersion)
     await writeWorkspaceFiles(before?.files)
+    const callEnd = before?.endCall ? await endCall(before.endCall) : ''
     if (spec.pauseBefore === i) {
         const from = captured.length
         console.log(`[${SCENARIO}/${PROVIDER}/${LABEL}] pause of ${PAUSE_SEC} s`)
         await new Promise(r => setTimeout(r, PAUSE_SEC * 1000))
         pause = { seconds: PAUSE_SEC, calls: PROVIDER === 'openrouter' ? captured.slice(from).map(callOf) : [] }
     }
-    const message = site ? template.replaceAll('{site}', site.url) : template
+    const message = (site ? template.replaceAll('{site}', site.url) : template).replace('{call-end}', () => callEnd || 'The call is over.')
     const turn = await chat(agentId, message, connectionId, sessionId)
     sessionId = turn.sessionId ?? sessionId
     const calls = PROVIDER === 'openrouter' ? turn.requests.map(callOf) : await recordedCalls(agentId, turn.runId)
-    for (const check of spec.checks.filter(c => c.turn === i)) checks.push({ turn: i, name: check.name, pass: check.pass({ workspace, text: turn.text }) })
+    for (const check of spec.checks.filter(c => c.turn === i)) checks.push({ turn: i, name: check.name, pass: check.pass({ workspace, text: turn.text, toolNames: turn.toolNames }) })
     turns.push({ i, message: template, status: turn.status, steps: turn.steps, tools: turn.toolNames, followUpReads: turn.followUpReads, compactions: turn.compactions, context: turn.context, seconds: turn.seconds, text: turn.text, calls, totals: totalsOf(calls) })
     const t = totalsOf(calls)
     console.log(`[${SCENARIO}/${PROVIDER}/${LABEL}] turn ${i} ${turn.status} steps=${turn.steps} compactions=${turn.compactions} context=${turn.context ?? '-'} calls=${t.calls} max=${t.maxPrompt} uncached=${t.uncached} billed=$${t.billed} eq=$${t.equivalent} tools=${turn.toolNames.join(',')}`)

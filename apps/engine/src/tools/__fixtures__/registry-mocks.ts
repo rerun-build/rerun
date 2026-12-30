@@ -79,6 +79,9 @@ vi.mock('../../runtime/hub.js', async importOriginal => {
     return { ...actual, callHub: (...args: Parameters<typeof actual.callHub>) => (registryState.hubAnswer === undefined ? actual.callHub(...args) : Promise.resolve(registryState.hubAnswer)) }
 })
 
+// The bot of the calls only runs on Linux: the list of tools is the same on every machine.
+vi.mock('../../meetings/bot.js', async importOriginal => ({ ...(await importOriginal<typeof import('../../meetings/bot.js')>()), meetingsRunHere: () => true }))
+
 // What the organization of the machine left its client, as the hub told it.
 vi.mock('../../brand/brand.js', async importOriginal => ({
     ...(await importOriginal<typeof import('../../brand/brand.js')>()),

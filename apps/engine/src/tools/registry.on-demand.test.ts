@@ -103,17 +103,18 @@ describe('buildTools', () => {
     })
 
     describe('own tools on demand', () => {
-        const HELD_GROUPS = ['capabilities', 'skillWriting', 'self', 'schedule', 'trigger', 'delegate', 'aiProviders', 'browser', 'vision', 'notify', 'hub', 'threads', 'healthData']
+        const HELD_GROUPS = ['tableViews', 'capabilities', 'skillWriting', 'self', 'schedule', 'trigger', 'delegate', 'aiProviders', 'browser', 'vision', 'notify', 'hub', 'threads', 'healthData', 'meetings']
         const THREAD_TOOLS = ['rerun_hub_list_threads', 'rerun_hub_show_conversations', 'rerun_hub_read_thread', 'rerun_hub_archive_thread']
         // The Chief of Staff has no thread tool of its own: it reads conversations with read_conversation.
-        const FOREMAN_HELD_GROUPS = HELD_GROUPS.filter(group => group !== 'threads')
-        const noFamilyOnDemand = { tools: { schedule: false, trigger: false, hub: false, paidData: false, delegate: false, aiProviders: false, browser: false, vision: false, notify: false, skills: false }, selfImprovement: { enabled: false } }
+        const FOREMAN_HELD_GROUPS = HELD_GROUPS.filter(group => group !== 'threads' && group !== 'tableViews')
+        const GROUPS_WITHIN_A_FAMILY = ['tableViews', 'skillWriting', 'threads', 'capabilities', 'healthData']
+        const noFamilyOnDemand = { tools: { schedule: false, trigger: false, hub: false, paidData: false, delegate: false, aiProviders: false, browser: false, vision: false, notify: false, skills: false, meetings: false, cards: false }, selfImprovement: { enabled: false } }
 
         it('holds back the families marked on demand, each one whole, behind the search and the call', async () => {
             const { tools, heldBackTools, close } = await buildTools(ctxWith())
             await close()
             expect(heldBackTools?.map(group => group.name)).toEqual(HELD_GROUPS)
-            for (const group of heldBackTools!.filter(group => group.name !== 'skillWriting' && !['threads', 'capabilities', 'healthData'].includes(group.name))) {
+            for (const group of heldBackTools!.filter(group => !GROUPS_WITHIN_A_FAMILY.includes(group.name))) {
                 const expected = group.name === 'hub' ? familyTools.hub.filter(name => !THREAD_TOOLS.includes(name)) : familyTools[group.name]
                 expect(group.tools.map(held => held.name).sort(), group.name).toEqual([...expected].sort())
                 expect(group.description, group.name).toBe(toolCatalog().find(family => family.family === group.name)?.description)
@@ -122,6 +123,9 @@ describe('buildTools', () => {
             const threads = heldBackTools!.find(group => group.name === 'threads')!
             expect(threads.tools.map(held => held.name)).toEqual(THREAD_TOOLS)
             expect(threads.description).toContain('session id')
+            // The card stays in the list, and names the tool that saves the view it shows.
+            expect(heldBackTools!.find(group => group.name === 'tableViews')!.tools.map(held => held.name)).toEqual(['table_view_save', 'table_view_delete'])
+            expect(sentToolNames(tools, heldToolsOf(heldBackTools!))).toContain('card_table')
             // A coworker reads its skills in the list, and searches for the tools that write one.
             const skillWriting = heldBackTools!.find(group => group.name === 'skillWriting')!.tools.map(held => held.name)
             expect(skillWriting).toEqual(expect.arrayContaining(['skill_create', 'skill_edit', 'skill_delete']))
@@ -233,22 +237,6 @@ describe('buildTools', () => {
                 return ctx
             }
 
-            // Its brief reads the team on the hub (get_team_status, list_runs, get_run…): the engine's
-            // team_ twins would be the same reads under a second name. A run without a brief (a routine,
-            // a webhook, a coworker's call) has no account tool and keeps them.
-            // Few of its runs save a table view or offer a computer link (RER-1061): they wait on demand,
-            // whole, and only for its own runs.
-            it('holds back its table views and its computer link, never for a coworker', async () => {
-                const { tools, heldBackTools, close } = await buildTools(chiefOfStaff())
-                await close()
-                expect(heldBackTools!.find(group => group.name === 'tableViews')?.tools.map(held => held.name)).toEqual(['table_view_save', 'table_view_delete'])
-                expect(sentToolNames(tools, heldToolsOf(heldBackTools!))).not.toContain('table_view_save')
-                expect(sentToolNames(tools, heldToolsOf(heldBackTools!))).toContain('card_table')
-                const coworker = await buildTools(ctxWith({}, { provider: 'custom' }))
-                await coworker.close()
-                expect(coworker.heldBackTools?.map(group => group.name)).not.toContain('tableViews')
-            })
-
             // The earlier messages of a conversation are read only once a summary replaced them.
             it('holds back the search of its earlier messages, never for a coworker nor when a coworker called it', async () => {
                 const { tools, heldBackTools, close } = await buildTools(chiefOfStaff())
@@ -263,6 +251,9 @@ describe('buildTools', () => {
                 }
             })
 
+            // Its brief reads the team on the hub (get_team_status, list_runs, get_run…): the engine's
+            // team_ twins would be the same reads under a second name. A run without a brief (a routine,
+            // a webhook, a coworker's call) has no account tool and keeps them.
             it('drops the team_ twins of its account tools, and keeps them on a run without a brief', async () => {
                 const TEAM = ['team_status', 'team_list_runs', 'team_get_run', 'team_list_schedules', 'team_list_triggers']
                 const briefed = await buildTools(chiefOfStaff())

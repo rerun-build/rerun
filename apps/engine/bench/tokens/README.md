@@ -19,6 +19,8 @@ records.
 | `pasted` | `scenarios.ts` | 5 order logs pasted whole, then 2 questions: crosses the 204K a Codex session is summarised at |
 | `skill` | `scenarios.ts` | a coworker with 2 skills and 10 memories, a task that needs one of the skills |
 | `ondemand` | `scenarios.ts` | a skill to create and a question on the model: tools reached through `tool_search` |
+| `views` | `scenarios.ts` | a table filled, a board view of it saved and shown, then a second view: `table_view_save` through `tool_search`, `card_table` in the list |
+| `meeting` | `scenarios.ts` | a call planned from its link with `join_meeting`, then its end: the transcript read and `meeting_recap` recorded. Linux only |
 | `call` | `scenarios.ts` | a coworker that calls another one twice, each call a new session |
 | `pause` | `scenarios.ts` | 12 turns past half of the compaction threshold, a real pause of `PAUSE_SEC` seconds (3,900 by default: the provider's cache expires, no clock of ours can stand in for it), then 3 turns on facts from before it |
 | `browse` | `scenarios.ts` | 8 visits in the browser to a small shop site on localhost (`site.ts`), the same pages read again after one line, one price, then a whole page changed |
