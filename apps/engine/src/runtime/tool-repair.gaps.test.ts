@@ -1,4 +1,6 @@
-import { InvalidToolInputError, NoSuchToolError } from 'ai'
+import { requestSpendSchema } from '@rerun/contracts'
+import { InvalidToolInputError, NoSuchToolError, simulateReadableStream, stepCountIs, streamText, tool } from 'ai'
+import { MockLanguageModelV3 } from 'ai/test'
 import { describe, expect, it } from 'vitest'
 import { repairToolCall } from './tool-repair.js'
 
@@ -49,5 +51,46 @@ describe('repairToolCall', () => {
     it('gives up on a prefixed name whose tool does not exist in this run', async () => {
         const call = { toolName: 'mcp__rerun__schedule_delete', input: '{}' }
         expect(await repair(new NoSuchToolError({ toolName: call.toolName }), call.input, call, loopTools)).toBeNull()
+    })
+})
+
+describe('a request_spend whose numbers are written as text', () => {
+    const usage = { inputTokens: { total: 1, noCache: 1, cacheRead: 0, cacheWrite: 0 }, outputTokens: { total: 1, text: 1, reasoning: 0 } }
+
+    async function received(input: unknown): Promise<unknown[]> {
+        const inputs: unknown[] = []
+        const chunks = [
+            { type: 'stream-start', warnings: [] },
+            { type: 'tool-call', toolCallId: 'call-1', toolName: 'request_spend', input: JSON.stringify(input) },
+            { type: 'finish', finishReason: { unified: 'tool-calls', raw: 'tool_calls' }, usage },
+        ]
+        const result = streamText({
+            model: new MockLanguageModelV3({ doStream: async () => ({ stream: simulateReadableStream({ chunks: chunks as never }) }) }),
+            prompt: 'Find the schools',
+            stopWhen: stepCountIs(1),
+            experimental_repairToolCall: repairToolCall,
+            tools: { request_spend: tool({ inputSchema: requestSpendSchema, execute: async args => { inputs.push(args); return 'ok' } }) },
+        })
+        await result.consumeStream()
+        return inputs
+    }
+
+    const spend = (count: unknown, rest: Record<string, unknown> = {}) => ({ purpose: 'List of schools', calls: [{ capability: 'people.search', count, ...rest }] })
+
+    it('reaches the tool with its numbers (MiniMax-M4)', async () => {
+        const written = { purpose: 'List of schools', calls: [{ capability: 'google.serp.maps', count: '10' }, { capability: 'people.search', count: '6', limit: '5' }] }
+        expect(await received(written)).toEqual([{ purpose: 'List of schools', calls: [{ capability: 'google.serp.maps', count: 10 }, { capability: 'people.search', count: 6, limit: 5 }] }])
+    })
+
+    it('is repaired together with the nulls of the same call', async () => {
+        expect(await received({ ...spend('6', { limit: null }), soFar: null })).toEqual([spend(6)])
+    })
+
+    it('keeps a text field made of digits as text', async () => {
+        expect(await received({ ...spend('6'), purpose: '2026' })).toEqual([{ ...spend(6), purpose: '2026' }])
+    })
+
+    it.each(['abc', '', '0', '3.5', '1e3', ' 6'])('is still refused when the count is %j', async count => {
+        expect(await received(spend(count))).toEqual([])
     })
 })

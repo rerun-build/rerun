@@ -388,7 +388,7 @@ describe('a tool held back', () => {
         'trigger_create',
         tool({
             description: 'Create a webhook trigger.',
-            inputSchema: z.object({ slug: z.string(), note: z.string().optional() }),
+            inputSchema: z.object({ slug: z.string(), note: z.string().optional(), retries: z.array(z.object({ afterMinutes: z.number() })).optional() }),
             execute: async input => {
                 ran.push(input)
                 return 'created'
@@ -401,6 +401,21 @@ describe('a tool held back', () => {
         expect(await run({ slug: 'stripe' })).toBe('created')
         expect(await run({ slug: 'paypal', note: null })).toBe('created')
         expect(ran).toEqual([{ slug: 'stripe' }, { slug: 'paypal' }])
+    })
+
+    it('runs with its numbers when the model wrote them as text, next to a null or not', async () => {
+        ran.length = 0
+        expect(await run({ slug: '2026', retries: [{ afterMinutes: '5' }] })).toBe('created')
+        expect(await run({ slug: 'paypal', note: null, retries: [{ afterMinutes: '10' }] })).toBe('created')
+        expect(ran).toEqual([{ slug: '2026', retries: [{ afterMinutes: 5 }] }, { slug: 'paypal', retries: [{ afterMinutes: 10 }] }])
+    })
+
+    it('still refuses a text that is no number', async () => {
+        ran.length = 0
+        const refused = await run({ slug: 'stripe', retries: [{ afterMinutes: 'soon' }] })
+        expect(refused.error).toContain('These arguments do not fit trigger_create')
+        expect(refused.inputSchema).toMatchObject({ required: ['slug'] })
+        expect(ran).toEqual([])
     })
 
     it('refuses the arguments it does not take with its input schema, so the next call is right', async () => {

@@ -1,4 +1,6 @@
-import { InvalidToolInputError, NoSuchToolError, type ToolCallRepairFunction, type ToolSet } from 'ai'
+import { numbersFromText } from '@rerun/contracts'
+import { InvalidToolInputError, NoSuchToolError, TypeValidationError, type ToolCallRepairFunction, type ToolSet } from 'ai'
+import { z } from 'zod'
 import { canonicalBridgeName } from '../tools/builtin/hitl.js'
 
 // Many OpenAI-compatible models serialise an omitted optional field as an explicit `null`, which
@@ -27,6 +29,13 @@ export function repairNullToolInput(inputText: string): string | null {
     return repaired === JSON.stringify(parsed) ? null : repaired
 }
 
+// `refused` is the error of the schema that turned `value` down.
+export function repairRefusedInput(value: unknown, refused: unknown): string | null {
+    const withNumbers = refused instanceof z.core.$ZodError ? numbersFromText(value, refused.issues) : null
+    const input = JSON.stringify(withNumbers ?? value)
+    return repairNullToolInput(input) ?? (withNumbers === null ? null : input)
+}
+
 // `mcp__<server>__<tool>` as `<server>_<tool>`, the server ending at the first `__` after it.
 function connectorToolName(toolName: string): string | null {
     if (!toolName.startsWith('mcp__') || /[\n\r\u2028\u2029]/.test(toolName)) return null
@@ -50,6 +59,6 @@ export const repairToolCall: ToolCallRepairFunction<ToolSet> = async ({ toolCall
         return toolName ? { ...toolCall, toolName, input: repairNullToolInput(toolCall.input) ?? toolCall.input } : null
     }
     if (!InvalidToolInputError.isInstance(error)) return null
-    const input = repairNullToolInput(toolCall.input)
+    const input = TypeValidationError.isInstance(error.cause) ? repairRefusedInput(error.cause.value, error.cause.cause) : repairNullToolInput(toolCall.input)
     return input === null ? null : { ...toolCall, input }
 }

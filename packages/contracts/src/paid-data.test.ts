@@ -111,3 +111,22 @@ describe('billedMicrosOf', () => {
         expect(billedMicrosOf(undefined)).toBe(0)
     })
 })
+
+describe('parsePaidDataParams', () => {
+    const search = (limit: unknown) => parsePaidDataParams('people.search', { q: 'schools', limit })
+
+    it('reads a number written as text', () => {
+        expect(search('5')).toEqual({ ok: true, params: { q: 'schools', limit: 5 } })
+    })
+
+    it('still refuses what is not a number, or one out of bounds', () => {
+        expect(search('abc').ok).toBe(false)
+        expect(search('500').ok).toBe(false)
+    })
+
+    it('reads a duration written as text among the ones a video takes', () => {
+        const video = (duration: unknown) => parsePaidDataParams('video.sound.generate', { prompt: 'A cat', duration })
+        expect(video('8')).toMatchObject({ ok: true, params: { duration: 8 } })
+        expect(video('5').ok).toBe(false)
+    })
+})

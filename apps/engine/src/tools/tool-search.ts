@@ -1,7 +1,7 @@
 import { asSchema, jsonSchema, tool, type Tool, type ToolSet } from 'ai'
 import { z } from 'zod'
 import { SEARCH_DEFAULT_LIMIT, SEARCH_MAX_LIMIT, queryPiecesOf, rankTools } from './held-search.js'
-import { repairNullToolInput } from '../runtime/tool-repair.js'
+import { repairRefusedInput } from '../runtime/tool-repair.js'
 import { canonicalBridgeName } from './builtin/hitl.js'
 import { heldCallTool, type HeldWire } from './held-wire.js'
 import { MCP_CALL_TOOL, MCP_SEARCH_TOOL, type McpCatalogEntry } from './mcp-search.js'
@@ -162,9 +162,9 @@ export function checkingItsArguments(name: string, held: Tool, log?: HeldLog): T
         inputSchema: jsonSchema(schema.jsonSchema),
         execute: async (input: unknown, options: Parameters<typeof execute>[1]) => {
             let checked = await validate(input)
-            // An optional field sent as null is the field left out, as for a tool of the list.
-            const withoutNulls = checked.success ? null : repairNullToolInput(JSON.stringify(input ?? {}))
-            if (withoutNulls !== null) checked = await validate(JSON.parse(withoutNulls))
+            // A null for a field left out, a number written as text: repaired as for a tool of the list.
+            const repaired = checked.success ? null : repairRefusedInput(input ?? {}, checked.error)
+            if (repaired !== null) checked = await validate(JSON.parse(repaired))
             if (!checked.success) {
                 log?.logger.warn({ agent: log.agent, tool: name }, 'held tool arguments rejected')
                 return { error: `These arguments do not fit ${name}: ${checked.error.message} Nothing was run.`, inputSchema: schema.jsonSchema }

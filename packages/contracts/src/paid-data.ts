@@ -5,6 +5,7 @@
 import { z } from 'zod'
 
 import { formatCreditsLabel } from './credits.js'
+import { numbersFromText } from './json-input.js'
 import { GPT_IMAGE_QUALITIES, PAID_MEDIA_CATALOG, VIDEO_RESOLUTIONS } from './paid-data-media.js'
 import { unwrapToolOutputEnvelope } from './tool-output.js'
 
@@ -806,7 +807,9 @@ export type ParsedPaidDataParams = { ok: true; params: Record<string, unknown> }
 export function parsePaidDataParams(capability: string, params: unknown): ParsedPaidDataParams {
     if (!isPaidDataCapability(capability)) return { ok: false, error: `Unknown capability "${capability}": pick one from ${PAID_DATA_CATALOG_TOOL}.` }
     const entry = paidDataEntry(capability)
-    const parsed = entry.params.safeParse(params ?? {})
+    const given = entry.params.safeParse(params ?? {})
+    const withNumbers = given.success ? null : numbersFromText(params ?? {}, given.error.issues)
+    const parsed = withNumbers === null ? given : entry.params.safeParse(withNumbers)
     if (!parsed.success) {
         const issues = parsed.error.issues.map(issue => `${issue.path.join('.') || 'params'}: ${issue.message}`).join('; ')
         const expected = JSON.stringify(z.toJSONSchema(entry.params, { io: 'input' }).properties)
