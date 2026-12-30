@@ -360,8 +360,9 @@ describe('mcp_status', () => {
     })
 
     it('sends a server of the Vault that asks for sign-in to the Vault, unless a key of its own is turned down', async () => {
-        const open = await createVaultItem({ kind: 'mcp', name: 'Docs', agentIds: [id], mcpServers: [{ name: 'docs', url: 'https://d.example/mcp' }] })
-        const keyed = await createVaultItem({ kind: 'mcp', name: 'Keyed', agentIds: [id], env: { VAULT_KEY: 'k' }, mcpServers: [{ name: 'keyed', url: 'https://k.example/mcp', headers: { Authorization: 'Bearer ${VAULT_KEY}' } }] })
+        // Both may be created in the same millisecond, and the Vault then sorts them by id.
+        const open = await createVaultItem({ kind: 'mcp', name: 'Docs', agentIds: [id], mcpServers: [{ name: 'docs', url: 'https://d.example/mcp' }] }, 'vault-1-docs')
+        const keyed = await createVaultItem({ kind: 'mcp', name: 'Keyed', agentIds: [id], env: { VAULT_KEY: 'k' }, mcpServers: [{ name: 'keyed', url: 'https://k.example/mcp', headers: { Authorization: 'Bearer ${VAULT_KEY}' } }] }, 'vault-2-keyed')
         try {
             for (const name of ['docs', 'keyed']) mocks.probes.set(name, { ok: false, transport: 'http', toolNames: [], error: 'Unauthorized (HTTP 401)' })
             expect((await call('mcp_status', {})).split('\n')).toEqual([`needs sign-in docs (http): ${VAULT_NOTE('docs')}`, 'failed keyed (http): Unauthorized (HTTP 401)'])
