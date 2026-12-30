@@ -1,0 +1,30 @@
+{
+    "untitledTask": "Подколега {index}",
+    "untitledAgent": "Колега",
+    "trouble": {
+        "stalled": "застало: {count}",
+        "failing": "не успева: {count}"
+    },
+    "progress": {
+        "step": "Корак {steps}",
+        "calls": "{count, plural, =0 {# позива} one {# позив} few {# позива} other {# позива}}"
+    },
+    "headline": {
+        "messageSent": "Порука послата: {name}",
+        "calling": "Позив: {name}",
+        "callFailed": "{name}: неуспешно",
+        "callStopped": "{name}: заустављено",
+        "callAnswered": "{name}: стигао је одговор",
+        "building": "Прави се {name}",
+        "buildFailed": "{name}: прављење није успело",
+        "built": "{name}: направљено",
+        "buildingTeam": "Прави се твој тим · {count, plural, =0 {# колега} one {# колега} few {# колеге} other {# колега}}",
+        "delegating": "Делегирање · {count, plural, =0 {# задатака} one {# задатак} few {# задатка} other {# задатака}}",
+        "doneOfTotal": "Готово {done}/{total}",
+        "coworkersBuilt": "Направљено: {count, plural, =0 {# колега} one {# колега} few {# колеге} other {# колега}}",
+        "openFromBoard": "Отвори неког са табле",
+        "tasksDone": "Готово: {count, plural, =0 {# задатака} one {# задатак} few {# задатка} other {# задатака}}",
+        "doneAndFailed": "готово: {done} · неуспешно: {failed}",
+        "doneAndStopped": "готово: {done} · заустављено: {stopped}"
+    }
+}

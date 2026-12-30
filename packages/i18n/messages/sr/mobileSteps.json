@@ -1,0 +1,44 @@
+{
+    "group": {
+        "steps": "{count, plural, one {# корак} few {# корака} other {# корака}}",
+        "stepsWithFailures": "{count, plural, one {# корак} few {# корака} other {# корака}}, неуспешно: {failed}",
+        "failed": "Неуспешно: {failed}"
+    },
+    "tool": {
+        "input": "Улаз",
+        "error": "Грешка",
+        "output": "Излаз",
+        "completedInMs": "Завршено за {ms} ms",
+        "completedInSeconds": "Завршено за {seconds} s",
+        "tableAction": "{action, select, created {Табела направљена} updated {Табела ажурирана} other {Табела прочитана}}"
+    },
+    "reasoning": {
+        "thinking": "Размишља...",
+        "thought": "Размишљање"
+    },
+    "compaction": {
+        "running": "Сажимање контекста…",
+        "failed": "Сажимање контекста није успело",
+        "done": "Контекст је сажет",
+        "summarized": "Сажето ранијих порука: {count}",
+        "recovered": "Ослобођено токена: ~{count}"
+    },
+    "subRun": {
+        "failures": "{count, plural, one {# грешка} few {# грешке} other {# грешака}}",
+        "idle": "Мирује {minutes} мин",
+        "stop": "Заустави овај задатак",
+        "failed": "Неуспешно",
+        "stopped": "Заустављено, урађено је сачувано",
+        "stoppedWithRun": "Заустављено са извршавањем",
+        "earlier": "+{count} раније",
+        "verbs": {
+            "web_search": "Тражи {summary}",
+            "web_fetch": "Чита {summary}",
+            "browser_navigate": "Прегледа {summary}",
+            "shell_exec": "Покреће {summary}",
+            "fs_read": "Чита {summary}",
+            "fs_write": "Пише {summary}",
+            "fs_edit": "Мења {summary}"
+        }
+    }
+}

@@ -1,0 +1,127 @@
+{
+    "switch": {
+        "label": "Приказ",
+        "board": "Табла",
+        "simple": "Класично"
+    },
+    "list": {
+        "label": "Колеге",
+        "search": "Претражи",
+        "templates": "Шаблони",
+        "fromTemplate": "Из шаблона",
+        "empty": "Још нема колега",
+        "newBox": "Нови Box",
+        "emptyBox": "Нема колега",
+        "boxMore": "Радње за {name}",
+        "boxWaiting": "{count, plural, one {# колега чека на тебе} few {# колеге чекају на тебе} other {# колега чека на тебе}}"
+    },
+    "conversations": {
+        "label": "Разговори",
+        "filter": "Филтер",
+        "routines": "Рутине",
+        "empty": "Још нема разговора",
+        "general": "Опште",
+        "loadFailed": "Учитавање разговора није успело",
+        "retry": "Покушај поново"
+    },
+    "tile": {
+        "more": "Још за {name}",
+        "mute": "Утишај {name}",
+        "muted": "Утишано: {name}.",
+        "unfollow": "Престани да пратиш заказане задатке",
+        "unfollowed": "Више не пратиш заказане задатке колеге {name}.",
+        "undo": "Опозови",
+        "newConversation": "Нови разговор",
+        "card": "Картица колеге",
+        "pin": "Закачи на врх",
+        "unpin": "Откачи",
+        "clearError": "Обриши грешку"
+    },
+    "chat": {
+        "allConversations": "Сви разговори",
+        "pick": "Изабери колегу са леве стране.",
+        "cardToggle": "{open, select, yes {Затвори картицу: {name}} other {Отвори картицу: {name}}}"
+    },
+    "line": {
+        "paused": "Паузирано",
+        "waiting": "Чека на тебе",
+        "error": "Нешто није у реду",
+        "working": "Ради",
+        "workingOn": "Ради · {detail}",
+        "asleep": "Спава",
+        "asleepAbout": "Спава · {about}",
+        "you": "Ти: {message}"
+    },
+    "state": {
+        "waiting": "Ти си на реду",
+        "doneCount": "Готово <number>{count}</number>",
+        "error": "Грешка"
+    },
+    "foreman": {
+        "name": "{named, select, yes {{name}} other {Chief of Staff}}",
+        "line": "Питај било шта",
+        "card": "{named, select, yes {Картица: {name}} other {Картица: Chief of Staff}}",
+        "rename": "Дај име свом Chief of Staff"
+    },
+    "details": {
+        "label": "Картица: {name}"
+    },
+    "phone": {
+        "pinned": "Закачено",
+        "recent": "Недавно",
+        "byBox": "По Box",
+        "section": "{label}, {count}"
+    },
+    "checkins": {
+        "title": "Провере",
+        "toggle": "Самосталне провере",
+        "next": "Следећа провера {when}",
+        "waiting": "Чека да неко први напише поруку",
+        "off": "Искључено",
+        "unavailable": "Искључено на овом серверу",
+        "switchedOff": "Прво укључи провере",
+        "recent": "Недавно",
+        "runNow": "Провери сада",
+        "started": "Провера је у току. Јавља ти се само ако има нешто да каже.",
+        "empty": "Још нема провера",
+        "clear": "Обриши",
+        "clearTitle": "Обрисати недавне провере?",
+        "clearDescription": "Нестају са ове листе, а следеће провере више не знају шта су ти ове већ рекле. Њихови разговори у картици Опште остају.",
+        "nothingToClear": "Нема шта да се обрише",
+        "clearUnsupported": "Ажурирај машину да би брисање провера било могуће",
+        "cleared": "Провере су обрисане",
+        "reasons": {
+            "pulse": "Дневна провера, нема шта да се каже",
+            "promise": "Провера по обећању, ништа ново",
+            "manual": "Провера обављена, нема шта да се каже"
+        },
+        "failed": "Провера није завршена",
+        "running": "Провера је у току",
+        "stopped": "Провера је заустављена"
+    },
+    "glance": {
+        "kind": {
+            "question": "Питање",
+            "approval": "Одобрење",
+            "connector": "Апликација за повезивање",
+            "headsUp": "Напомена",
+            "error": "Грешка",
+            "mention": "Помињање",
+            "done": "Завршено",
+            "waiting": "Чека на тебе"
+        },
+        "action": {
+            "approve": "Одобри",
+            "decline": "Одбиј",
+            "markRead": "Означи као прочитано"
+        },
+        "openChat": "Отвори разговор",
+        "working": "Ради · {detail}",
+        "last": "Последње · {detail}",
+        "asleep": "Спава",
+        "paused": "Паузирано",
+        "nothing": "Ништа не чека на тебе",
+        "replyTo": "Одговори: {name}…",
+        "send": "Пошаљи"
+    }
+}

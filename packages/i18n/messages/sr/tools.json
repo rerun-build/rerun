@@ -1,0 +1,467 @@
+{
+    "labels": {
+        "shell_exec": "Терминал",
+        "fs_read": "Читање фајла",
+        "fs_write": "Писање фајла",
+        "fs_edit": "Измена фајла",
+        "fs_list": "Листа фајлова",
+        "fs_search": "Претрага фајлова",
+        "shared_read": "Читање дељеног фајла",
+        "shared_write": "Писање дељеног фајла",
+        "shared_edit": "Измена дељеног фајла",
+        "shared_list": "Листа дељених фајлова",
+        "shared_search": "Претрага дељених фајлова",
+        "browser_navigate": "Прегледање веба",
+        "computer": "Рад на рачунару",
+        "computer_open_app": "Отварање апликације",
+        "web_fetch": "Преузимање странице",
+        "api_request": "API захтев",
+        "read_health": "Подаци о здрављу",
+        "web_search": "Претрага веба",
+        "WebSearch": "Претрага веба",
+        "x_search": "Претрага на X",
+        "leads_people_search": "Проналажење људи",
+        "leads_email_find": "Проналажење имејла",
+        "leads_email_verify": "Провера имејла",
+        "leads_phone_find": "Проналажење телефона",
+        "google_serp": "Google резултати",
+        "google_maps_search": "Google Maps",
+        "paid_data": "Плаћени подаци",
+        "paid_data_catalog": "Каталог плаћених података",
+        "paid_data_read": "Читање плаћених података",
+        "tool_result_read": "Читање целог резултата",
+        "download": "Преузимање",
+        "memory_write": "Чување у меморију",
+        "memory_recall": "Присећање из меморије",
+        "conversation_search": "Претрага разговора",
+        "conversation_read": "Читање разговора",
+        "brain_search": "Претрага у Brain",
+        "brain_read": "Читање из Brain",
+        "brain_propose": "Предлог за Brain",
+        "brain_write": "Упис у Brain",
+        "brain_delete": "Уклањање из Brain",
+        "brain_proposals": "Преглед измена у Brain",
+        "brain_decide": "Одлука о измени у Brain",
+        "vision_analyze": "Анализа слике",
+        "delegate_tasks": "Делегирање задатака",
+        "call_agent": "Позив колеги",
+        "team_status": "Стање тима",
+        "team_list_schedules": "Листа распореда колеге",
+        "team_list_triggers": "Листа окидача колеге",
+        "team_list_runs": "Листа извршавања колеге",
+        "team_get_run": "Читање извршавања колеге",
+        "ai_status": "Провера AI провајдера",
+        "set_own_model": "Промена модела",
+        "my_capabilities": "Провера могућности",
+        "schedule_list": "Листа распореда",
+        "schedule_create": "Прављење распореда",
+        "schedule_update": "Ажурирање распореда",
+        "schedule_delete": "Брисање распореда",
+        "trigger_list": "Листа окидача",
+        "trigger_create": "Прављење окидача",
+        "trigger_get": "Читање окидача",
+        "trigger_update": "Ажурирање окидача",
+        "trigger_rotate_token": "Замена тајног кључа окидача",
+        "trigger_delete": "Брисање окидача",
+        "skill_list": "Листа вештина",
+        "skill_read": "Читање вештине",
+        "skill_read_file": "Читање фајла вештине",
+        "skill_write_file": "Писање фајла вештине",
+        "skill_delete_file": "Брисање фајла вештине",
+        "skill_create": "Прављење вештине",
+        "skill_import": "Увоз вештине",
+        "skill_edit": "Измена вештине",
+        "skill_update": "Ажурирање вештине",
+        "skill_delete": "Брисање вештине",
+        "skill_propose": "Предлог вештине",
+        "skill_brain_list": "Листа вештина у Brain",
+        "skill_brain_join": "Коришћење вештине из Brain",
+        "skill_share": "Дељење вештине у Brain",
+        "soul_update": "Ажурирање личности",
+        "verbosity_set": "Подешавање дужине одговора",
+        "tool_install": "Инсталирање алата",
+        "mcp_register": "Повезивање интеграције",
+        "mcp_login": "Пријава на интеграцију",
+        "mcp_login_complete": "Завршетак пријаве",
+        "mcp_status": "Статус интеграције",
+        "mcp_search": "Проналажење алата",
+        "tool_search": "Проналажење алата",
+        "ToolSearch": "Проналажење алата",
+        "card_table": "Приказ табеле",
+        "card_file": "Приказ фајла",
+        "image_generation": "Прављење слике",
+        "sound_generation": "Прављење звука",
+        "table_view_save": "Чување приказа табеле",
+        "table_view_delete": "Брисање приказа табеле",
+        "rerun_hub_service_search": "Претрага апликација",
+        "rerun_hub_service_details": "Детаљи апликације",
+        "rerun_hub_service_install": "Инсталирање апликације",
+        "rerun_hub_service_list_installed": "Листа апликација",
+        "rerun_hub_service_uninstall": "Уклањање апликације",
+        "rerun_hub_board_look": "Преглед табле",
+        "rerun_hub_board_move": "Премештање на табли",
+        "rerun_hub_publish_file": "Објављивање фајла",
+        "rerun_hub_unpublish_file": "Повлачење објаве фајла",
+        "rerun_hub_list_published": "Листа објављених фајлова",
+        "rerun_hub_show_published": "Приказ објављене странице",
+        "rerun_hub_list_threads": "Претрага разговора",
+        "rerun_hub_show_conversations": "Приказ разговора",
+        "task_complete": "Задатак завршен",
+        "list_spaces": "Листа за Boxes",
+        "list_agents": "Листа колега",
+        "get_agent": "Читање података о колеги",
+        "create_agent": "Прављење колеге",
+        "update_agent": "Ажурирање колеге",
+        "update_agent_look": "Промена изгледа колеге",
+        "update_agent_capabilities": "Промена могућности колеге",
+        "delete_agent": "Брисање колеге",
+        "list_ai_connections": "Листа AI провајдера",
+        "set_default_model": "Избор подразумеваног модела",
+        "set_backup_models": "Избор резервних модела",
+        "set_model_routes": "Подешавање усмеравања",
+        "list_conversations": "Листа разговора",
+        "show_conversations": "Приказ разговора",
+        "archive_conversations": "Архивирање разговора",
+        "restore_conversations": "Враћање разговора",
+        "delete_conversations": "Брисање разговора",
+        "enable_smart_routing_for_all": "Паметно усмеравање за све",
+        "list_skills": "Листа вештина",
+        "get_skill": "Читање вештине",
+        "upsert_skill": "Писање вештине",
+        "delete_skill": "Брисање вештине",
+        "list_brain_skills": "Листа вештина у Brain",
+        "get_brain_skill": "Читање вештине из Brain",
+        "update_brain_skill": "Измена вештине у Brain",
+        "share_skill_to_brain": "Дељење вештине у Brain",
+        "set_brain_skill_audience": "Избор корисника вештине",
+        "delete_brain_skill": "Брисање вештине из Brain",
+        "list_schedules": "Листа заказаних задатака",
+        "upsert_schedule": "Заказивање задатка",
+        "run_schedule_now": "Покретање задатка одмах",
+        "delete_schedule": "Брисање заказаног задатка",
+        "list_runs": "Листа извршавања",
+        "get_run": "Читање извршавања",
+        "cancel_run": "Прекид извршавања",
+        "search_connectors": "Претрага апликација",
+        "list_agent_connectors": "Листа апликација",
+        "attach_connector": "Додавање апликације",
+        "detach_connector": "Уклањање апликације",
+        "list_vault": "Читање Vault садржаја",
+        "attach_vault_entry": "Позајмљивање из Vault",
+        "detach_vault_entry": "Враћање у Vault",
+        "share_vault_entry": "Дељење ставке из Vault",
+        "rename_vault_entry": "Преименовање Vault ставке",
+        "delete_vault_entry": "Брисање ставке из Vault",
+        "add_vault_entry": "Додавање у Vault",
+        "move_variable_to_vault": "Премештање у Vault",
+        "open_vault": "Отварање Vault",
+        "send_message": "Порука колеги",
+        "list_pending_cards": "Читање пријемног сандучета",
+        "answer_card": "Одговор на картицу",
+        "create_boxes": "Прављење Boxes",
+        "build_team": "Прављење тима",
+        "write_agent": "Писање SOUL и инсталације",
+        "rename_box": "Преименовање Box",
+        "move_box": "Премештање Box",
+        "delete_box": "Брисање Box",
+        "file_in_box": "Смештање у Box",
+        "focus_agent": "Отварање колеге",
+        "show_agents": "Приказ колега",
+        "open_connector_setup": "Подешавање апликације",
+        "offer_subscription": "Понуда твог AI плана",
+        "open_settings": "Отварање подешавања",
+        "recenter_board": "Центрирање табле",
+        "open_brain_page": "Отварање Brain",
+        "read_attachment": "Читање прилога",
+        "search_docs": "Претрага документације",
+        "rerun_hub_search_docs": "Претрага документације",
+        "rerun_hub_email_send": "Слање имејла",
+        "analyze_website": "Читање веб-сајта",
+        "save_company_website": "Чување веб-сајта компаније",
+        "save_profile": "Чување профила",
+        "save_needs": "Чување потреба",
+        "list_templates": "Преглед шаблона",
+        "propose_plan": "Писање плана",
+        "install_template": "Инсталирање шаблона",
+        "install_shared_agent": "Инсталирање дељеног колеге",
+        "open_template_card": "Отварање шаблона",
+        "start_agent_setup": "Предаја подешавања",
+        "open_checkout": "Почетак пробног периода",
+        "open_template_purchase": "Куповина шаблона",
+        "ask_choice": "Питање кориснику",
+        "ask_either": "Питање кориснику",
+        "ask_input": "Питање кориснику",
+        "show_templates": "Приказ шаблона",
+        "show_plan": "Приказ плана",
+        "show_starter_pack": "Приказ почетног пакета",
+        "contact_team": "Понуда контакта са тимом",
+        "ask_user": "Питање кориснику",
+        "request_approval": "Захтев за одобрење",
+        "suggest_service": "Предлог апликације",
+        "request_secret": "Захтев за приступне податке",
+        "request_mcp_sign_in": "Захтев да се пријавиш на MCP сервер",
+        "request_takeover": "Захтев да преузмеш прегледач",
+        "request_spend": "Захтев за трошење кредита",
+        "notify_user": "Обавештење за тебе",
+        "install_complete": "Подешавање завршено",
+        "remote_computers": "Преглед повезаних рачунара",
+        "remote_exec": "{program, select, none {Извршавање команде} other {Покретање {program}}} на #{computer}",
+        "request_computer_access": "Захтев за рад на #{computer}",
+        "request_computer_link": "Захтев да повежеш свој рачунар",
+        "request_health_data": "Захтев за твоје податке о здрављу",
+        "remote_job": "Провера посла на #{computer}",
+        "join_meeting": "Придруживање позиву",
+        "meeting_chat_send": "Порука у ћаскању позива",
+        "leave_meeting": "Излазак из позива",
+        "meeting_recap": "Писање резимеа позива",
+        "remote_file_list": "Листа фајлова на #{computer}",
+        "remote_file_read": "Читање фајла на #{computer}",
+        "remote_file_write": "Писање фајла на #{computer}",
+        "remote_transfer": "Копирање фајла: #{computer}",
+        "remote_screen": "{action, select, look {Преглед екрана #{computer}} click {Клик на #{computer}} double_click {Клик на #{computer}} right_click {Клик на #{computer}} type {Куцање на #{computer}} key {Притискање тастера на #{computer}} scroll {Скроловање на #{computer}} done {Враћање екрана #{computer}} other {Коришћење екрана #{computer}}}",
+        "remote_mac_app": "Рад у {app, select, reminders {апликацији Reminders} notes {апликацији Notes} messages {апликацији Messages} mail {апликацији Mail} contacts {апликацији Contacts} calendar {апликацији Calendar} other {апликацији}} на #{computer}",
+        "request_feature": "Нацрт захтева за {brand} тим",
+        "routine_nothing_new": "Ништа ново"
+    },
+    "activities": {
+        "shell_exec": "Извршава команду",
+        "fs_read": "Чита фајл",
+        "fs_write": "Пише фајл",
+        "fs_edit": "Мења фајл",
+        "fs_list": "Прегледа листу фајлова",
+        "fs_search": "Претражује фајлове",
+        "shared_read": "Чита дељени фајл",
+        "shared_write": "Пише дељени фајл",
+        "shared_edit": "Мења дељени фајл",
+        "shared_list": "Прегледа листу дељених фајлова",
+        "shared_search": "Претражује дељене фајлове",
+        "browser_navigate": "Прегледа веб",
+        "computer": "Користи свој рачунар",
+        "computer_open_app": "Отвара апликацију",
+        "web_fetch": "Чита страницу",
+        "api_request": "Позива API",
+        "read_health": "Чита податке о здрављу",
+        "web_search": "Претражује веб",
+        "WebSearch": "Претражује веб",
+        "x_search": "Претражује X",
+        "leads_people_search": "Тражи људе",
+        "leads_email_find": "Тражи имејл",
+        "leads_email_verify": "Проверава имејл",
+        "leads_phone_find": "Тражи број телефона",
+        "google_serp": "Претражује Google",
+        "google_maps_search": "Претражује Google Maps",
+        "download": "Преузима",
+        "memory_write": "Чува у меморију",
+        "memory_recall": "Присећа се из меморије",
+        "conversation_search": "Претражује разговор",
+        "conversation_read": "Поново чита разговор",
+        "brain_search": "Претражује Brain",
+        "brain_read": "Чита Brain",
+        "brain_propose": "Предлаже измену за Brain",
+        "brain_write": "Пише у Brain",
+        "vision_analyze": "Гледа слику",
+        "image_generation": "Прави слику",
+        "sound_generation": "Прави звук",
+        "delegate_tasks": "Делегира задатке",
+        "call_agent": "Позива колегу",
+        "team_status": "Проверава тим",
+        "team_list_runs": "Чита извршавања колеге",
+        "team_get_run": "Чита извршавање колеге",
+        "ai_status": "Проверава AI провајдере",
+        "set_own_model": "Мења модел",
+        "skill_read": "Чита вештину",
+        "skill_read_file": "Чита вештину",
+        "skill_create": "Прави вештину",
+        "skill_edit": "Мења вештину",
+        "skill_update": "Ажурира вештину",
+        "skill_brain_join": "Узима вештину из Brain",
+        "skill_share": "Дели вештину у Brain",
+        "mcp_search": "Тражи алате",
+        "tool_search": "Тражи алате",
+        "ToolSearch": "Тражи алате",
+        "rerun_hub_service_search": "Претражује апликације",
+        "rerun_hub_service_install": "Инсталира апликацију",
+        "rerun_hub_board_look": "Гледа таблу",
+        "rerun_hub_board_move": "Премешта на табли",
+        "list_agents": "Гледа тим",
+        "create_agent": "Прави колегу",
+        "update_agent": "Ажурира колегу",
+        "update_agent_look": "Мења изглед колеге",
+        "send_message": "Пише колеги",
+        "list_pending_cards": "Чита твоје пријемно сандуче",
+        "answer_card": "Одговара на картицу",
+        "build_team": "Прави тим",
+        "search_docs": "Претражује документацију",
+        "rerun_hub_search_docs": "Претражује документацију",
+        "rerun_hub_list_threads": "Прегледа разговоре",
+        "rerun_hub_email_send": "Шаље имејл",
+        "analyze_website": "Чита веб-сајт",
+        "save_company_website": "Чита веб-сајт компаније",
+        "list_templates": "Прегледа шаблоне",
+        "propose_plan": "Пише план",
+        "install_template": "Инсталира шаблон",
+        "remote_computers": "Гледа повезане рачунаре",
+        "remote_exec": "{program, select, none {Извршава команду} other {Покреће {program}}} на #{computer}",
+        "remote_screen": "{action, select, look {Гледа екран #{computer}} type {Куца на #{computer}} done {Враћа екран #{computer}} other {Користи екран #{computer}}}",
+        "remote_mac_app": "Користи {app, select, reminders {Reminders} notes {Notes} messages {Messages} mail {Mail} contacts {Contacts} calendar {Calendar} other {апликацију}} на #{computer}"
+    },
+    "paidData": {
+        "people": {
+            "search": "Тражи људе",
+            "email": {
+                "find": "Тражи имејлове",
+                "verify": "Проверава имејлове"
+            },
+            "phone": {
+                "find": "Тражи бројеве телефона"
+            },
+            "enrich": "Допуњује податке о људима",
+            "identity": {
+                "resolve": "Тражи LinkedIn профиле"
+            }
+        },
+        "companies": {
+            "search": "Тражи компаније",
+            "enrich": "Допуњује податке о компанијама",
+            "similar": "Тражи сличне компаније",
+            "jobs": {
+                "search": "Чита огласе за посао"
+            },
+            "news": "Чита вести о компанијама"
+        },
+        "google": {
+            "serp": {
+                "organic": "Чита Google резултате",
+                "maps": "Претражује Google Maps",
+                "local": "Чита локалне позиције",
+                "news": "Чита Google News"
+            },
+            "keywords": {
+                "volume": "Проверава обим претраге",
+                "ideas": "Тражи идеје за кључне речи",
+                "trends": "Чита Google Trends"
+            }
+        },
+        "web": {
+            "backlinks": {
+                "summary": "Чита повратне линкове",
+                "list": "Набраја повратне линкове"
+            },
+            "anchors": {
+                "list": "Чита текстове линкова"
+            },
+            "url": {
+                "metrics": "Проверава ауторитет домена"
+            }
+        },
+        "linkedin": {
+            "user": {
+                "profile": "Чита LinkedIn",
+                "posts": "Чита LinkedIn објаве"
+            },
+            "company": {
+                "profile": "Чита LinkedIn"
+            },
+            "post": {
+                "detail": "Чита LinkedIn објаве",
+                "comments": "Чита LinkedIn коментаре",
+                "reactions": "Чита LinkedIn реакције"
+            }
+        },
+        "tiktok": {
+            "user": {
+                "profile": "Чита TikTok",
+                "videos": "Гледа TikTok видео-снимке"
+            },
+            "search": {
+                "users": "Претражује TikTok",
+                "videos": "Претражује TikTok"
+            },
+            "video": {
+                "detail": "Гледа TikTok видео-снимке",
+                "comments": "Чита TikTok коментаре"
+            },
+            "comment": {
+                "replies": "Чита TikTok коментаре"
+            }
+        },
+        "instagram": {
+            "user": {
+                "profile": "Чита Instagram",
+                "posts": "Чита Instagram објаве",
+                "reels": "Гледа Instagram Reels"
+            },
+            "search": {
+                "users": "Претражује Instagram",
+                "reels": "Претражује Instagram"
+            },
+            "hashtag": {
+                "posts": "Чита Instagram хештегове"
+            },
+            "post": {
+                "detail": "Чита Instagram објаве",
+                "comments": "Чита Instagram коментаре"
+            }
+        },
+        "x": {
+            "user": {
+                "profile": "Чита X",
+                "posts": "Чита X објаве"
+            },
+            "search": {
+                "posts": "Претражује X"
+            },
+            "post": {
+                "comments": "Чита X одговоре"
+            }
+        },
+        "youtube": {
+            "channel": {
+                "profile": "Чита YouTube",
+                "videos": "Гледа YouTube видео-снимке"
+            },
+            "search": {
+                "videos": "Претражује YouTube"
+            },
+            "video": {
+                "detail": "Гледа YouTube видео-снимке",
+                "comments": "Чита YouTube коментаре"
+            }
+        },
+        "facebook": {
+            "user": {
+                "profile": "Чита Facebook",
+                "posts": "Чита Facebook објаве"
+            },
+            "post": {
+                "comments": "Чита Facebook коментаре"
+            }
+        },
+        "reddit": {
+            "subreddit": {
+                "posts": "Чита Reddit"
+            },
+            "post": {
+                "detail": "Чита Reddit"
+            }
+        },
+        "video": {
+            "generate": "Прави видео",
+            "sound": {
+                "generate": "Прави видео са звуком"
+            }
+        },
+        "music": {
+            "generate": "Прави музику"
+        },
+        "image": {
+            "generate": "Прави слику",
+            "gpt": {
+                "generate": "Прави GPT слику"
+            }
+        }
+    },
+    "errors": {
+        "notFound": "Алат није пронађен"
+    }
+}

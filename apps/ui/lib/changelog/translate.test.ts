@@ -1,3 +1,4 @@
+import { LOCALES } from '@rerun/i18n'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { listStaleChangelogEntries, staleLocales, translateChangelogEntry, translateStaleChangelogEntries, translationProblem } from './translate'
@@ -17,7 +18,7 @@ vi.mock('@/supabase/supabase-helpers', () => ({ selectMaybeSingle, selectAll }))
 
 const english = { title: 'Calendar sync', body_md: 'Read [the guide](https://docs.rerun.build/calendar).\n\n![Calendar](https://cdn.rerun.build/a.png)', image_alt: 'A calendar' }
 const source = changelogSourceHash(english)
-const OTHER_LOCALES = 18
+const OTHER_LOCALES = LOCALES.length - 1
 
 const row = (translations: Json = {}, level = 'highlight', for_clients = false) => ({ id: 'entry-id', slug: 'calendar-sync', ...english, level, for_clients, translations })
 

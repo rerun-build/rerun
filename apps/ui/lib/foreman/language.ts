@@ -13,7 +13,7 @@ export function preferredLanguage(header: string | null | undefined): string | n
         .find(Boolean)
     if (!tag) return null
 
-    // A language with a pack is named as the packs name it: Chinese with its script.
+    // A language with a pack is named as the packs name it: Chinese and Serbian with their script.
     const locale = matchLocale(tag)
     if (locale) return languageName(locale)
     try {

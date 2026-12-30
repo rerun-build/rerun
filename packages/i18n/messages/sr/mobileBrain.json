@@ -1,0 +1,163 @@
+{
+    "title": "Brain",
+    "search": "Претражи",
+    "compose": "Ново",
+    "newPage": "Нова страница",
+    "createSkill": "Нова вештина",
+    "newSkill": {
+        "title": "Нова вештина",
+        "name": "Назив",
+        "description": "Када се користи",
+        "body": "Упутства",
+        "add": "Додај у Brain"
+    },
+    "importFiles": "Увези фајлове",
+    "downloadAllPages": "Преузми све странице",
+    "proposals": "Предлози",
+    "proposalsEmpty": "Све је ажурно",
+    "everyone": "Сви",
+    "products": "Производи",
+    "boxes": "Boxes",
+    "untitledBox": "Box без назива",
+    "sharedOutside": "Дељено споља",
+    "published": "Објављено",
+    "publishedEmpty": "Још ништа није објављено",
+    "shareSkill": "Подели вештину колеге",
+    "noResults": "Нема резултата",
+    "noFiles": "Још нема фајлова",
+    "noTables": "Још нема табела",
+    "loadFailed": "Учитавање није успело",
+    "noMachine": "Brain стиже са твојим првим колегом",
+    "outdated": "Ажурирај машину да би Brain могао да се отвори овде",
+    "seeding": "{brand} чита твој веб-сајт",
+    "fold": "Скупи",
+    "unfold": "Прошири",
+    "tabs": {
+        "pages": "Странице",
+        "skills": "Вештине",
+        "files": "Фајлови",
+        "data": "Подаци"
+    },
+    "empty": {
+        "title": "Твој Brain је празан",
+        "body": "{brand} га попуњава са твог веб-сајта.",
+        "website": "Веб-сајт",
+        "fill": "Попуни са мог веб-сајта",
+        "write": "Напиши страницу"
+    },
+    "types": {
+        "company": "Компанија",
+        "offering": "Понуда",
+        "market": "Тржиште",
+        "team": "Тим",
+        "voice": "Тон",
+        "stack": "Алати",
+        "priorities": "Приоритети",
+        "customer": "Купац",
+        "competitor": "Конкурент",
+        "person": "Особа",
+        "product": "Производ",
+        "decision": "Одлука",
+        "note": "Белешка"
+    },
+    "authors": {
+        "website": "Твој веб-сајт"
+    },
+    "page": {
+        "untitled": "Без назива",
+        "box": "Box",
+        "tags": "Ознаке",
+        "addTag": "Додај ознаку",
+        "addedBy": "Аутор",
+        "type": "Врста",
+        "sources": "Извори",
+        "toVerify": "За проверу",
+        "confirm": "Потврди",
+        "modified": "Измењено",
+        "emptyBody": "Додирни да пишеш",
+        "saving": "Чување…",
+        "done": "Готово",
+        "history": "Историја верзија",
+        "download": "Преузми",
+        "more": "Још",
+        "delete": "Избриши",
+        "cancel": "Откажи",
+        "deleteTitle": "Избрисати „{title}“?",
+        "deleteBody": "Трајно се брише, заједно са историјом верзија.",
+        "conflict": "Ова страница је измењена на другом месту. Додирни да је поново учиташ.",
+        "proposalBanner": "{name} предлаже измену",
+        "backlinks": "{count, plural, one {# страница води овде} few {# странице воде овде} other {# страница води овде}}",
+        "access": {
+            "label": "Приступ",
+            "everyone": "Цео радни простор",
+            "members": "Чланови",
+            "coworkers": "Колеге",
+            "viaBox": "преко Box",
+            "readsAll": "Све странице",
+            "nobody": "Још нико",
+            "restricted": "Ограничено"
+        }
+    },
+    "editor": {
+        "placeholder": "Пиши или додирни + за блок",
+        "insert": "Уметни блок",
+        "linkPage": "Повежи страницу",
+        "hideKeyboard": "Сакриј тастатуру",
+        "divider": "Разделник, додирни и задржи да га уклониш",
+        "kinds": {
+            "text": "Текст",
+            "heading": "Наслов",
+            "subheading": "Поднаслов",
+            "bullet": "Листа са тачкама",
+            "number": "Нумерисана листа",
+            "todo": "Листа обавеза",
+            "quote": "Цитат",
+            "divider": "Разделник",
+            "code": "Код"
+        }
+    },
+    "proposal": {
+        "headlineCreate": "Нова страница: {title}",
+        "headlineEdit": "Измена: {title}",
+        "details": "Детаљи",
+        "before": "Пре",
+        "after": "После",
+        "nothingYet": "Још ништа",
+        "removed": "Уклоњено",
+        "accept": "Прихвати",
+        "dismiss": "Одбаци"
+    },
+    "history": {
+        "title": "Историја верзија",
+        "current": "Тренутна верзија",
+        "empty": "Нема ранијих верзија",
+        "restore": "Врати",
+        "restoreTitle": "Вратити ову верзију?",
+        "cancel": "Откажи",
+        "outside": "Ван Brain",
+        "undone": "Опозвано",
+        "removed": "Вештина је уклоњена"
+    },
+    "box": {
+        "readBy": "Ко чита",
+        "empty": "Нема ничега у овом Box"
+    },
+    "skill": {
+        "usedBy": "Ко користи",
+        "everyone": "Сви",
+        "nobody": "Нико",
+        "edit": "Измени",
+        "deleteTitle": "Избрисати „{name}“?",
+        "selfJoin": "Самостално додавање"
+    },
+    "share": {
+        "empty": "Нема вештина за дељење",
+        "inBrain": "У Brain"
+    },
+    "table": {
+        "empty": "Нема редова",
+        "range": "{from} до {to} од {total}",
+        "previous": "Претходно",
+        "next": "Даље"
+    }
+}

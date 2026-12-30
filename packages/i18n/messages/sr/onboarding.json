@@ -1,0 +1,286 @@
+{
+    "metaTitle": "Добродошлица",
+    "back": "Назад",
+    "continue": "Настави",
+    "sector": {
+        "title": "Реци нам чиме се бавиш",
+        "description": "Изабери најближе или потражи своје.",
+        "search": "Претражи своју делатност",
+        "placeholder": "Претражи, нпр. студент, пекара…",
+        "more": "Види још",
+        "use": "Користи „{words}“",
+        "notListed": "Тога нема на листи, и то је у реду: користимо твоје речи.",
+        "panel": {
+            "heading": "Твој почетни тим",
+            "anyone": "Било који посао",
+            "title": "Твој тим се мења уз то.",
+            "line": "Агенција почиње са неким ко тражи клијенте, продавница са неким ко чита продају, адвокатска канцеларија са неким ко прегледа уговоре. Сваког од њих можеш касније да промениш."
+        },
+        "forClients": {
+            "label": "Радиш ли ово за клијенте?",
+            "yes": "Да",
+            "no": "Не"
+        }
+    },
+    "sectors": {
+        "freelance": {
+            "label": "Фриленс",
+            "keywords": "фриленсер самостално хонорарно предузетник frilens samostalno honorarno preduzetnik"
+        },
+        "agency": {
+            "label": "Агенција",
+            "keywords": "студио маркетинг дизајн веб pr реклама agencija studio marketing dizajn veb reklama brending"
+        },
+        "consulting": {
+            "label": "Консалтинг и коучинг",
+            "keywords": "коуч саветник тренер ментор konsalting savetnik trener"
+        },
+        "creators": {
+            "label": "Креатори и медији",
+            "keywords": "youtube подкаст билтен инфлуенсер писац уметник музичар фотограф podkast influenser pisac umetnik muzičar fotograf"
+        },
+        "ecommerce": {
+            "label": "Онлајн продавница",
+            "keywords": "продавница радња shopify amazon etsy бренд prodavnica radnja brend dropshipping"
+        },
+        "saas": {
+            "label": "Софтвер и технологија",
+            "keywords": "стартап апликација saas програмер it softver aplikacija programer"
+        },
+        "sales": {
+            "label": "Продаја и B2B",
+            "keywords": "тим лидови развој пословања prodaja tim lidovi razvoj poslovanja outbound"
+        },
+        "real-estate": {
+            "label": "Некретнине",
+            "keywords": "агент посредник стан закуп airbnb nekretnine agent stan zakup"
+        },
+        "legal": {
+            "label": "Право и усклађеност",
+            "keywords": "адвокат правник нотар pravo advokat"
+        },
+        "finance": {
+            "label": "Рачуноводство и финансије",
+            "keywords": "књиговођа порез банка осигурање računovodstvo knjigovođa porez banka cfo"
+        },
+        "recruiting": {
+            "label": "Регрутација и HR",
+            "keywords": "запошљавање кадрови regrutacija kadrovi posao hr"
+        },
+        "health": {
+            "label": "Здравље и велнес",
+            "keywords": "лекар зубар клиника терапеут теретана јога салон zdravlje lekar zubar klinika teretana joga spa"
+        },
+        "education": {
+            "label": "Образовање и обука",
+            "keywords": "школа наставник курс škola nastavnik kurs obuka"
+        },
+        "hospitality": {
+            "label": "Ресторани и угоститељство",
+            "keywords": "кафић бар пекара хотел кетеринг restoran kafić hotel ketering"
+        },
+        "trades": {
+            "label": "Занати и кућне услуге",
+            "keywords": "водоинсталатер електричар мајстор грађевина чишћење молер vodoinstalater električar majstor čišćenje"
+        },
+        "nonprofit": {
+            "label": "Непрофитни сектор",
+            "keywords": "удружење нво фондација црква клуб udruženje nvo fondacija crkva"
+        },
+        "personal": {
+            "label": "Лична употреба",
+            "keywords": "ја мене живот хоби породица кућа lično život hobi porodica"
+        },
+        "student": {
+            "label": "Студент",
+            "keywords": "учење школа универзитет факултет докторат studije škola univerzitet fakultet doktorat"
+        }
+    },
+    "promises": {
+        "briefMeEveryMorning": "Дај ми преглед сваког јутра",
+        "chaseMyUnpaidInvoices": "Јури моје неплаћене рачуне",
+        "keepMyProjectsOnTrack": "Држи моје пројекте у року",
+        "closeMyBooksEveryMonth": "Затвори ми књиге сваког месеца",
+        "findMyNextHire": "Нађи ми новог запосленог",
+        "findOwnersAboutToSell": "Нађи власнике пред продајом",
+        "runYourRentalsWithoutTheChasing": "Издавање без јурења станара",
+        "knowIfADealIsWorthIt": "Сазнај да ли се посао исплати",
+        "findYourNextClients": "Нађи нове клијенте",
+        "getFoundOnGoogle": "Нека те нађу на Google",
+        "deliverClientProjectsOnTime": "Предај пројекте клијентима на време",
+        "bookMoreDemos": "Закажи више демо позива",
+        "saveAccountsBeforeTheyChurn": "Задржи клијенте пре него што оду",
+        "makeTheNextLaunchLand": "Нека следеће лансирање успе",
+        "bookMoreMeetings": "Закажи више састанака",
+        "seeThePipelineBeforeYourMondayCall": "Види продају пре позива у понедељак",
+        "walkIntoEveryMeetingPrepared": "Дођи са припремом на сваки састанак",
+        "knowWhatYourStoreDidThisWeek": "Сазнај како је продавница радила ове недеље",
+        "winBackTheAbandonedCarts": "Врати напуштене корпе",
+        "getTheOrdersOutTheDoor": "Пошаљи поруџбине на време",
+        "postEverywhereWithoutDoingItTwice": "Објави свуда без дуплог посла",
+        "neverRunOutOfContentIdeas": "Увек имај идеје за садржај",
+        "turnOneIdeaIntoAFinishedArticle": "Претвори једну идеју у готов чланак",
+        "reviewContractsBeforeYouSign": "Прегледај уговоре пре потписа",
+        "stayAuditReady": "Увек спремно за ревизију",
+        "buildACaseFileFromAClientMatter": "Састави досије из предмета клијента",
+        "findAndScreenYourNextHires": "Нађи и провери нове кандидате",
+        "onboardEveryNewHireProperly": "Уведи сваког новог запосленог како треба",
+        "runPayrollWithoutTheErrors": "Обрачунај плате без грешака",
+        "keepMyCourseworkOnTrack": "Држи моје обавезе на студијама у року"
+    },
+    "team": {
+        "title": "Позови свој тим",
+        "description": "Твоје колеге раде за цео тим.",
+        "label": "Имејл члана тима",
+        "placeholder": "name@company.com",
+        "invite": "Позови",
+        "invited": "Позивница послата",
+        "link": "Линк позивнице",
+        "copy": "Копирај",
+        "copied": "Копирано",
+        "skip": "Прескочи за сада",
+        "panel": {
+            "title": "Један тим, за све.",
+            "line": "Сви које позовеш раде са истим колегама, виде њихов рад и могу да им дају посао. Позови цео тим бесплатно.",
+            "shared": "Сваки колега ради за цео тим",
+            "more": "{count, plural, one {још #} few {још #} other {још #}}"
+        }
+    },
+    "view": {
+        "title": "Како желиш да видиш свој тим?",
+        "description": "Изабери, можеш да промениш било када.",
+        "popular": "Најпопуларније",
+        "options": {
+            "simple": {
+                "line": "Твоје колеге на листи, разговор поред њих."
+            },
+            "board": {
+                "line": "Твој тим на 3D табли, у једном Box по тиму или клијенту."
+            }
+        },
+        "perks": {
+            "messaging": "Као апликација за поруке",
+            "smallScreen": "Одлично на малом екрану",
+            "glance": "Сви на први поглед",
+            "live": "Гледај их уживо док раде"
+        },
+        "continue": {
+            "simple": "Настави са класичним приказом",
+            "board": "Настави са таблом"
+        },
+        "hint": "Промени било када из менија радног простора.",
+        "panel": {
+            "simple": {
+                "title": "Разговарај са својим тимом.",
+                "line": "Твоје колеге на листи, разговор поред њих, као у апликацијама за поруке које већ користиш."
+            },
+            "board": {
+                "title": "Гледај их како раде.",
+                "line": "Твоје колеге живе у Boxes, по један за сваки тим или клијента, а чланови твог тима раде поред њих. Светле док раде и дижу руку када чекају на тебе."
+            },
+            "app": {
+                "growth": "Раст",
+                "backOffice": "Администрација",
+                "triage": "Сортирање поште",
+                "report": "Недељни извештај",
+                "now": "сада",
+                "lines": {
+                    "nova": "Ти: Пошаљи та два.",
+                    "atlas": "14 лидова квалификовано јутрос",
+                    "iris": "Нацрт за четвртак је спреман",
+                    "pico": "Јури рачун #2214"
+                },
+                "messages": {
+                    "first": "Прегледана су сва 34 имејла која су стигла током ноћи. Девет њих су одговори у преписци о ценама, па те нацрти одговора чекају у фасцикли са нацртима.",
+                    "second": "Пошаљи та два за Acme, остале задржи.",
+                    "third": "Послато. Осталих седам те чека у апликацији Gmail, а следећи преглед је у 9 ч.",
+                    "fourth": "Можеш ли да подсетиш и на две понуде од прошле недеље?",
+                    "fifth": "Готово, и један одговор је већ стигао. Сада је на врху твог сандучета, а за други шаљем подсетник у четвртак ако не буде одговора."
+                },
+                "foreman": "Води радни простор са тобом",
+                "workspace": "Acme"
+            }
+        }
+    },
+    "trial": {
+        "proof": {
+            "title": "{count} тимова већ има своје колеге",
+            "line": "Почели су исто: неколико дана пробе, а онда су њихове колеге наставиле да раде."
+        }
+    },
+    "engine": {
+        "title": "Припремамо твој радни простор",
+        "milestones": {
+            "trial": "Потврђујемо твој пробни период…",
+            "machine": "Резервишемо твоју машину…",
+            "engine": "Будимо твог Chief of Staff…"
+        },
+        "ready": "Хајде да заједно направимо твој тим.",
+        "greeting": "Здраво, ја сам твој Chief of Staff",
+        "greetingNamed": "Здраво {name}, ја сам твој Chief of Staff",
+        "failed": "Твојој машини треба више времена него иначе.",
+        "retry": "Покушај поново",
+        "enterAnyway": "Ипак уђи",
+        "enter": "Идемо",
+        "wait": "Само тренутак"
+    },
+    "showcase": {
+        "connect": {
+            "tab": "Твој AI план",
+            "title": "Повежи своју AI претплату.",
+            "line": "Твоје колеге раде на Claude, ChatGPT, SuperGrok, Google AI или OpenCode плану који већ плаћаш. Више волиш наплату по токену? Додај Anthropic, OpenAI, Google или OpenRouter кључ, или модел са свог сервера."
+        },
+        "create": {
+            "tab": "Колеге",
+            "title": "Направи колеге.",
+            "line": "Повежи их са сваком апликацијом коју користиш: Gmail, Slack, Notion, HubSpot и још 200 у каталогу, као и са сваким другим алатом који има API или MCP сервер, чак и ако га нема на листи.",
+            "job": "Одговарај на имејлове клијената у Gmail {when} и објави резиме у Slack",
+            "when": "сваког радног дана у 8",
+            "schedule": "Сваког радног дана у 8:00"
+        },
+        "task": {
+            "tab": "Било који задатак",
+            "title": "Дај им било који задатак.",
+            "line": "Реци то у једној реченици. Једном или сваког понедељка у девет.",
+            "conversation": "Директори у Дубаију",
+            "placeholder": "Питај било шта: {name}…",
+            "ask": "Нађи 30 финансијских директора у логистичким фирмама у Дубаију и додај их у HubSpot.",
+            "answer": "30 финансијских директора је нађено и додато у HubSpot. Нацрти уводних имејлова су у Gmail.",
+            "added": "У HubSpot",
+            "columns": {
+                "name": "Име",
+                "company": "Компанија",
+                "title": "Позиција",
+                "status": "Статус"
+            }
+        },
+        "done": {
+            "tab": "Готово",
+            "title": "Нека посао буде завршен.",
+            "line": "Раде ноћу, викендом и док је твој лаптоп затворен.",
+            "routine": "Јутарња пошта",
+            "instructions": "Прочитај непрочитане имејлове, припреми одговоре, означи шта чека на мене и објави резиме у апликацији Slack.",
+            "answer": "Готово пре твог буђења: 34 имејла прочитана, 9 одговора припремљено, 1 за тебе. Резиме је у апликацији Slack.",
+            "draftReady": "Нацрт је ту",
+            "needsYou": "Чека на тебе",
+            "columns": {
+                "from": "Од",
+                "subject": "Наслов",
+                "status": "Статус"
+            },
+            "subjects": {
+                "invoice": "Рачун #2214",
+                "renewal": "Цена обнове",
+                "delivery": "Испорука у Лион",
+                "call": "Уводни позив"
+            }
+        }
+    },
+    "trust": {
+        "users": "<b>{count}+ корисника</b> поверава свој посао апликацији {brand}"
+    },
+    "tools": {
+        "title": "Које алате користиш?",
+        "optional": "Опционо, уклони ознаку са оних које не користиш"
+    }
+}

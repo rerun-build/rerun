@@ -1,0 +1,463 @@
+{
+    "site": {
+        "title": "Rerun: AI агенти за твој посао, на било ком AI моделу",
+        "description": "Запосли AI колеге за продају, подршку, маркетинг и администрацију. Раде цео дан, лаптоп затворен, на твом плану ChatGPT или Claude. {trialDays} дана за {free}."
+    },
+    "nav": {
+        "items": {
+            "features": "Могућности",
+            "useCases": "Примене",
+            "industries": "Делатности",
+            "templates": "Шаблони",
+            "whiteLabel": "White label",
+            "pricing": "Цене",
+            "affiliates": "Партнерски програм",
+            "community": "Заједница"
+        },
+        "features": {
+            "coworkers": {
+                "label": "Колеге",
+                "description": "Дај колеги посао, добијаш га завршеног."
+            },
+            "coworker-manager": {
+                "label": "Менаџер твојих колега",
+                "description": "Реци шта ти треба, он јавља правом колеги."
+            },
+            "computer-use": {
+                "label": "Рад на рачунару",
+                "description": "Ради у твојим апликацијама као човек."
+            },
+            "tools": {
+                "label": "{count}+ алата у пакету",
+                "description": "Gmail, Stripe, HubSpot и сваки MCP сервер."
+            },
+            "human-in-the-loop": {
+                "label": "Човек има последњу реч",
+                "description": "Питају пре сваког важног потеза."
+            },
+            "runs-24-7": {
+                "label": "Ради 24/7, у облаку",
+                "description": "Ноћу, викендом, уз затворен лаптоп: и даље ради."
+            },
+            "second-brain": {
+                "label": "Други мозак",
+                "description": "Зна твоју понуду, твоје тржиште и твој тон."
+            },
+            "workspaces": {
+                "label": "Радни простори",
+                "description": "Један налог, радни простор за сваки посао."
+            },
+            "invite-your-team": {
+                "label": "Позови цео тим",
+                "description": "Сви на истој табли, без доплате."
+            },
+            "coworkers-work-together": {
+                "label": "Колеге раде заједно",
+                "description": "Један налази лидове, други им пише."
+            }
+        },
+        "industries": {
+            "agencies": {
+                "label": "Агенције",
+                "description": "Нови клијенти, испорука и извештаји."
+            },
+            "freelancers": {
+                "label": "Фриленс",
+                "description": "Администрација за коју никад немаш времена."
+            },
+            "ecommerce": {
+                "label": "Е-трговина",
+                "description": "Поруџбине, залихе, рецензије и конкуренција."
+            },
+            "real-estate": {
+                "label": "Некретнине",
+                "description": "Продавци, упити, огласи и издавање."
+            },
+            "startups": {
+                "label": "Стартап",
+                "description": "Продаја, лансирања, метрике и подршка."
+            },
+            "saas": {
+                "label": "SaaS",
+                "description": "Одлив, утисци, нове верзије и упити."
+            },
+            "legal": {
+                "label": "Право и усклађеност",
+                "description": "Уговори, обавезе, рокови и ревизије."
+            },
+            "recruiting": {
+                "label": "Регрутација и HR",
+                "description": "Селекција, интервјуи и контакт с кандидатима."
+            }
+        },
+        "useCases": {
+            "findLeads": {
+                "label": "Пронађи лидове",
+                "description": "Огласи за посао, број запослених и твој CRM, укрштени."
+            },
+            "trackSales": {
+                "label": "Прати продају",
+                "description": "Приходи, послови у току и табела, свако јутро."
+            },
+            "runAds": {
+                "label": "Води огласе",
+                "description": "Трошак под оком сваки дан, губиташи на паузи."
+            },
+            "watchCompetitors": {
+                "label": "Прати конкуренцију",
+                "description": "Њихове цене, лансирања и кључне речи које ти фале."
+            },
+            "createContent": {
+                "label": "Прави садржај",
+                "description": "Од упита који пада до поново објављеног чланка."
+            },
+            "postSocial": {
+                "label": "Објављуј на мрежама",
+                "description": "Објава свако јутро, одговор на сваки коментар."
+            },
+            "replyCustomers": {
+                "label": "Одговарај купцима",
+                "description": "Непрочитане поруке сређене, одговори у твом тону."
+            },
+            "triageInbox": {
+                "label": "Среди пријемно сандуче",
+                "description": "Ознаке стављене, одговори спремни, два чекају тебе."
+            },
+            "prepareMeetings": {
+                "label": "Припреми састанке",
+                "description": "Кратак преглед саговорника пре сваког позива."
+            },
+            "trackOrders": {
+                "label": "Прати поруџбине",
+                "description": "Кашњења уочена, купци први сазнају."
+            }
+        },
+        "community": {
+            "experts": {
+                "label": "Стручњаци",
+                "description": "Нађи и ангажуј људе који праве AI колеге."
+            },
+            "discord": {
+                "label": "Discord",
+                "description": "Уђи у заједницу и добиј помоћ уживо."
+            }
+        },
+        "faq": "Честа питања",
+        "solution": "Решење",
+        "trialCta": "Пробај {trialDays} дана за {free}",
+        "openMenu": "Отвори мени",
+        "closeMenu": "Затвори мени",
+        "menu": "Мени",
+        "main": "Главно",
+        "login": "Пријави се",
+        "download": "Преузми",
+        "openWebApp": "Отвори веб-апликацију",
+        "browseAll": {
+            "label": "Погледај све шаблоне",
+            "description": "Цела библиотека, све категорије на једној страници."
+        },
+        "allFeatures": "Све могућности",
+        "allUseCases": "Све примене",
+        "allIndustries": "Све делатности",
+        "becomeExpert": "Постани стручњак",
+        "startFree": "Почни бесплатно",
+        "goToApp": "Иди у апликацију",
+        "logo": {
+            "brandKit": "Погледај бренд пакет",
+            "copy": "Копирај лого (SVG)",
+            "download": "Преузми лого"
+        },
+        "featureGroups": {
+            "team": "Твој тим",
+            "work": "Шта раде",
+            "control": "Твој AI и контрола",
+            "everywhere": "Свуда"
+        },
+        "featurePages": {
+            "coworkers": {
+                "label": "Колеге",
+                "description": "AI агенти, сваки са својим послом, уче како ти радиш."
+            },
+            "chief-of-staff": {
+                "label": "Chief of Staff",
+                "description": "Реци шта ти треба. Он прави колегу."
+            },
+            "second-brain": {
+                "label": "Други мозак",
+                "description": "Твоја компанија, записана једном, свим колегама на дохват."
+            },
+            "computer-use": {
+                "label": "Рад на рачунару",
+                "description": "Свој рачунар у облаку, уз твој Mac или PC."
+            },
+            "your-computer": {
+                "label": "Твој рачунар",
+                "description": "Повежи Mac или PC и позови га знаком # у разговору."
+            },
+            "tools": {
+                "label": "{connectors}+ апликација",
+                "description": "Gmail, Slack, HubSpot или твој MCP сервер, повезани једном."
+            },
+            "routines": {
+                "label": "Рутине",
+                "description": "Реци кад својим речима или нека их покрене webhook."
+            },
+            "lead-data": {
+                "label": "Лидови и SEO подаци",
+                "description": "Имејлови, телефони и позиције на захтев."
+            },
+            "desktop-app": {
+                "label": "Апликација за рачунар",
+                "description": "Mac, Windows, Linux: питај и одговарај из сваке апликације."
+            },
+            "mobile-app": {
+                "label": "Мобилна апликација",
+                "description": "iPhone, iPad и Android. Одобри право из обавештења."
+            },
+            "runs-24-7": {
+                "label": "Ради 24/7",
+                "description": "Приватна машина у облаку која ради и кад је лаптоп затворен."
+            },
+            "human-in-the-loop": {
+                "label": "Човек има последњу реч",
+                "description": "Пита пре него што пошаље, потроши или покрене команду."
+            },
+            "bring-your-own-ai": {
+                "label": "Користи свој AI",
+                "description": "Нека раде на плану Claude или ChatGPT који већ плаћаш."
+            },
+            "security": {
+                "label": "Безбедност",
+                "description": "Своја машина, кључеви ван разговора, отворен код."
+            },
+            "workspaces": {
+                "label": "Радни простори",
+                "description": "Једна пријава, посебан AI тим за сваки посао."
+            },
+            "team": {
+                "label": "Тим",
+                "description": "Позови све бесплатно. Одлучи ко шта сме."
+            },
+            "channels": {
+                "label": "Канали",
+                "description": "Свој имејл, у твом Slack и на позивима у Meet."
+            },
+            "api-and-mcp": {
+                "label": "API и MCP",
+                "description": "Води Rerun из Claude, Cursor или било ког агента."
+            }
+        },
+        "industryPages": {
+            "agencies": {
+                "label": "Агенције",
+                "description": "Радни простор пун колега за сваког клијента."
+            },
+            "freelancers": {
+                "label": "Фриленс",
+                "description": "Цео тим за једну особу."
+            },
+            "consulting": {
+                "label": "Консалтинг и коучинг",
+                "description": "Припрема пре сваког позива, белешке током њега."
+            },
+            "real-estate": {
+                "label": "Некретнине",
+                "description": "Јутарња провера сваког закупа, цена за сваку понуду."
+            },
+            "saas": {
+                "label": "SaaS",
+                "description": "Лидови нађени, тикети сређени, верзије најављене."
+            },
+            "ecommerce": {
+                "label": "Е-трговина",
+                "description": "Свака поруџбина: одговори, повраћаји и слање."
+            },
+            "creators": {
+                "label": "Креатори и медији",
+                "description": "Клипови, објаве и одговори на коментаре за сваки видео."
+            },
+            "startups": {
+                "label": "Стартап",
+                "description": "Колеге за послове за које још немаш људе."
+            },
+            "sales": {
+                "label": "Продаја",
+                "description": "Сваки позив уписан у CRM, следећа порука спремна."
+            },
+            "marketing": {
+                "label": "Маркетинг",
+                "description": "Од кључне речи до објаве, за твој бренд."
+            },
+            "legal": {
+                "label": "Право и усклађеност",
+                "description": "Прво читање сваког уговора и сваког предмета."
+            },
+            "recruiting": {
+                "label": "Регрутација и HR",
+                "description": "Свака пријава прочитана, ужи избор образложен."
+            }
+        },
+        "useCasePages": {
+            "find-leads": {
+                "label": "Пронађи лидове",
+                "description": "Људи којима треба твоја понуда, први имејл спреман."
+            },
+            "seo": {
+                "label": "Нека те нађу на Google",
+                "description": "Исправке по важности, провера позиција сваког понедељка."
+            },
+            "create-content": {
+                "label": "Прави садржај",
+                "description": "Твоје белешке постају чланци, у твом стилу."
+            },
+            "post-on-social": {
+                "label": "Објављуј на мрежама",
+                "description": "Објаве за целу недељу, излазе кад их одобриш."
+            },
+            "run-ads": {
+                "label": "Води огласе",
+                "description": "Трошак огласа свако јутро, измене тек уз твоје „да“."
+            },
+            "triage-inbox": {
+                "label": "Добиј јутарњи преглед",
+                "description": "Сандуче сређено и одговори спремни до 7:30."
+            },
+            "reply-to-customers": {
+                "label": "Одговарај купцима",
+                "description": "Одговори састављени према поруџбини и твојим правилима."
+            },
+            "track-sales": {
+                "label": "Прати продају",
+                "description": "Прогноза готова пре позива у понедељак."
+            },
+            "watch-competitors": {
+                "label": "Прати конкуренцију",
+                "description": "Промене њихових цена и страница, пре и после."
+            },
+            "build-software": {
+                "label": "Прави софтвер",
+                "description": "Од тикета до тестираних измена које ти одобраваш."
+            }
+        },
+        "breadcrumb": "Путања странице"
+    },
+    "github": {
+        "star": "Дај звездицу",
+        "ariaStar": "Дај звездицу за Rerun на GitHub",
+        "ariaCount": "Rerun на GitHub, број звездица: {count}"
+    },
+    "heroCta": "Почни одмах, бесплатно",
+    "finalCta": {
+        "proof": "{count, number}+ корисника верује у Rerun",
+        "title": "Хоћеш свог првог <chip>колегу</chip>?",
+        "line": "{trialDays} дана да {agents, plural, one {# колега ради} few {# колеге раде} other {# колега ради}} на AI који већ плаћаш. Картица се чува данас, а ништа се не наплаћује пре {chargeDay}. дана.",
+        "note": "{free} данас · откажи једним кликом"
+    },
+    "footer": {
+        "tagline": "AI колеге које раде на AI који већ плаћаш. Цео дан, чак и кад је лаптоп затворен.",
+        "productHuntAlt": "Rerun - AI колеге отвореног кода које заиста заврше посао | Product Hunt",
+        "social": "Rerun на мрежи {network}",
+        "columns": {
+            "compare": "Поређења",
+            "aiModels": "AI модели",
+            "resources": "Ресурси",
+            "freeTools": "Бесплатни алати",
+            "company": "Компанија"
+        },
+        "links": {
+            "download": "Преузми",
+            "allComparisons": "Сва поређења",
+            "allModels": "Сви модели",
+            "blog": "Блог",
+            "docs": "Документација",
+            "academy": "Академија",
+            "templates": "Шаблони",
+            "whatsNew": "Шта је ново",
+            "support": "Подршка",
+            "personalAgents": "Лични AI агенти",
+            "noCodeBuilders": "Алати за AI агенте без кода",
+            "about": "О нама",
+            "findExpert": "Нађи стручњака",
+            "becomeExpert": "Постани стручњак",
+            "brandKit": "Бренд пакет",
+            "partnerBadge": "Партнерска значка",
+            "community": "Заједница",
+            "contact": "Контакт"
+        },
+        "legal": {
+            "terms": "Услови",
+            "privacy": "Приватност",
+            "cookies": "Колачићи",
+            "refunds": "Повраћај новца",
+            "dpa": "DPA",
+            "acceptableUse": "Дозвољена употреба",
+            "partnerTerms": "Услови за White label"
+        },
+        "copyright": "© {year} Rerun, {legalName}. Сва права задржана.",
+        "language": "Језик",
+        "cookieSettings": "Подешавања колачића"
+    },
+    "discord": "Уђи на наш Discord",
+    "tabNudge": {
+        "firstCoworker": "3 мин до твог првог колеге",
+        "allDay": "Колеге које раде за тебе 24/7",
+        "welcomeGuest": "Лепо је видети те опет. Први колега је на 3 минута од тебе.",
+        "welcomeMember": "Лепо је видети те опет. Твоје колеге раде у апликацији.",
+        "start": "Почни бесплатно",
+        "goToApp": "Иди у апликацију",
+        "dismiss": "Одбаци"
+    },
+    "notFound": {
+        "homeAria": "Rerun почетна",
+        "title": "Ова страница је скренула с пута.",
+        "body": "Страница коју тражиш не постоји или је премештена. Хајде да те вратимо на прави пут.",
+        "back": "Назад на почетну"
+    },
+    "crash": {
+        "title": "Нешто није у реду.",
+        "body": "Дошло је до неочекиване грешке. Учитај страницу поново и настави где је стало.",
+        "reload": "Учитај поново",
+        "back": "Назад на почетну"
+    },
+    "og": {
+        "default": {
+            "line1": "Твоје задатке",
+            "line2": "завршава AI",
+            "accent": "Чак и док спаваш."
+        },
+        "experts": {
+            "line1": "Ангажуј најбоље",
+            "accent": "AI стручњаке",
+            "cta": "Ангажуј стручњака",
+            "hire": "Ангажуј",
+            "badges": {
+                "Studio": "Студио",
+                "Freelancer": "Фриленсер",
+                "Expert": "Стручњак"
+            }
+        },
+        "compare": {
+            "vs": "Rerun или",
+            "cta": "Погледај поређење"
+        }
+    },
+    "composerPlaceholder": "Пошаљи поруку...",
+    "dialog": {
+        "close": "Затвори"
+    },
+    "app": {
+        "download": "Преузми апликацију",
+        "appStore": "Преузми из App Store",
+        "playStore": "Набави на Google Play",
+        "menu": "macOS, Windows и Linux",
+        "desktop": "Апликација за рачунар",
+        "mac": "macOS",
+        "windows": "Windows",
+        "linux": "Linux",
+        "appleSilicon": "Apple Silicon",
+        "intel": "Intel",
+        "x64": "x64",
+        "arm64": "Arm",
+        "appImage": "AppImage"
+    }
+}

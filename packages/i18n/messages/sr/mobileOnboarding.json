@@ -1,0 +1,153 @@
+{
+    "setup": {
+        "blocked": {
+            "title": "Покретање овде није могуће",
+            "body": "Доврши подешавање на {host}."
+        }
+    },
+    "waitlist": {
+        "title": "Тренутно су сва места попуњена",
+        "body": "Све машине су заузете. На листи чекања си: твоји одговори су сачувани, а ово се отвара само чим се нека машина ослободи."
+    },
+    "noPlan": {
+        "title": "Овај радни простор је паузиран",
+        "body": "Промени радни простор или налог у менијима изнад."
+    },
+    "update": {
+        "title": "Потребно је ажурирање",
+        "body": "Ова верзија више није подржана."
+    },
+    "questions": {
+        "back": "Назад",
+        "progress": "Питање {current} од {total}",
+        "continue": "Настави",
+        "later": "Касније",
+        "saveFailed": "Чување није успело. Покушај поново.",
+        "name": {
+            "title": "Твоје име",
+            "placeholder": "Име"
+        },
+        "sector": {
+            "title": "Твоја делатност",
+            "description": "Изабери најближу или потражи своју.",
+            "placeholder": "Претражи делатности",
+            "more": "Погледај све делатности ({count})",
+            "use": "Користи „{words}“",
+            "siteHint": "Прочитаћемо {site} да разумемо чиме се бавиш."
+        },
+        "sectors": {
+            "freelance": {
+                "label": "Фриленс",
+                "keywords": "фриленсер самостално хонорарно предузетник frilens samostalno honorarno preduzetnik"
+            },
+            "agency": {
+                "label": "Агенција",
+                "keywords": "студио маркетинг дизајн веб pr реклама agencija studio marketing dizajn veb reklama brending"
+            },
+            "consulting": {
+                "label": "Консалтинг и коучинг",
+                "keywords": "коуч саветник тренер ментор konsalting savetnik trener"
+            },
+            "creators": {
+                "label": "Креатор и медији",
+                "keywords": "youtube подкаст билтен инфлуенсер писац уметник музичар фотограф podkast influenser pisac umetnik muzičar fotograf"
+            },
+            "ecommerce": {
+                "label": "Онлајн продавница",
+                "keywords": "продавница радња shopify amazon etsy бренд prodavnica radnja brend dropshipping"
+            },
+            "saas": {
+                "label": "Софтвер и технологија",
+                "keywords": "стартап апликација saas програмер it softver aplikacija programer"
+            },
+            "sales": {
+                "label": "Продаја и B2B",
+                "keywords": "тим лидови развој пословања prodaja tim lidovi razvoj poslovanja outbound"
+            },
+            "real-estate": {
+                "label": "Некретнине",
+                "keywords": "агент посредник стан закуп airbnb nekretnine agent stan zakup"
+            },
+            "legal": {
+                "label": "Право и усклађеност",
+                "keywords": "адвокат правник нотар pravo advokat"
+            },
+            "finance": {
+                "label": "Рачуноводство и финансије",
+                "keywords": "књиговођа порез банка осигурање računovodstvo knjigovođa porez banka cfo"
+            },
+            "recruiting": {
+                "label": "Регрутација и HR",
+                "keywords": "запошљавање кадрови regrutacija kadrovi posao hr"
+            },
+            "health": {
+                "label": "Здравље и велнес",
+                "keywords": "лекар зубар клиника терапеут теретана јога салон zdravlje lekar zubar klinika teretana joga spa"
+            },
+            "education": {
+                "label": "Образовање и обука",
+                "keywords": "школа наставник курс škola nastavnik kurs obuka"
+            },
+            "hospitality": {
+                "label": "Ресторани и угоститељство",
+                "keywords": "кафић бар пекара хотел кетеринг restoran kafić hotel ketering"
+            },
+            "trades": {
+                "label": "Занати и кућне услуге",
+                "keywords": "водоинсталатер електричар мајстор грађевина чишћење молер vodoinstalater električar majstor čišćenje"
+            },
+            "nonprofit": {
+                "label": "Непрофитно",
+                "keywords": "удружење нво фондација црква клуб udruženje nvo fondacija crkva"
+            },
+            "personal": {
+                "label": "Лична употреба",
+                "keywords": "ја мене живот хоби породица кућа lično život hobi porodica"
+            },
+            "student": {
+                "label": "Студије",
+                "keywords": "учење школа универзитет факултет докторат studije škola univerzitet fakultet doktorat"
+            }
+        },
+        "notifications": {
+            "title": "Обавештења",
+            "description": "Сазнај када те колега чека или када заврши. Ништа друго.",
+            "allow": "Укључи обавештења",
+            "exampleQuote": "Понуда за Acme је спремна. Да је пошаљем?",
+            "exampleReport": "Недељни извештај је спреман: 14 поруџбина, 2 повраћаја.",
+            "now": "сада"
+        },
+        "team": {
+            "title": "Позови свој тим",
+            "description": "Твоје колеге раде за цео тим. Позивање је бесплатно.",
+            "placeholder": "name@company.com",
+            "invite": "Позови",
+            "invited": "Позвано",
+            "skip": "Прескочи за сада",
+            "alreadyIn": "{email} је већ у радном простору.",
+            "noSeat": "Нема више места за {email}.",
+            "failed": "Позивање није успело: {email}."
+        },
+        "apps": {
+            "title": "Твоје апликације",
+            "description": "Изабери оне које већ користиш. Иду у твој Vault, а повезујеш их касније.",
+            "search": "Претражи апликације",
+            "forYou": "За твоју делатност",
+            "none": "Нема апликације са тим називом.",
+            "cta": "{count, plural, one {Додај # апликацију} few {Додај # апликације} other {Додај # апликација}}"
+        },
+        "setup": {
+            "title": "Припрема твог радног простора",
+            "machine": "Резервисање твоје машине…",
+            "waking": "Твој Chief of Staff се буди…",
+            "greeting": "Здраво, {name}, ја сам твој Chief of Staff",
+            "greetingNoName": "Здраво, ја сам твој Chief of Staff",
+            "ready": "Хајде да заједно направимо твој тим.",
+            "enter": "Идемо",
+            "wait": "Само тренутак",
+            "slow": "Припрема твоје машине траје дуже него обично.",
+            "retry": "Покушај поново",
+            "enterAnyway": "Ипак уђи"
+        }
+    }
+}

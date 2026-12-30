@@ -1,0 +1,22 @@
+{
+    "states": {
+        "done": "Готово",
+        "error": "Неуспешно",
+        "question": "Питање",
+        "approval": "Чека одобрење",
+        "connector": "Потребна апликација",
+        "info": "Новост"
+    },
+    "subtitle": "{source} · {state}",
+    "androidTitle": "{agent} · {subtitle}",
+    "fallbackAgent": "твој колега",
+    "mention": {
+        "title": "{name} те помиње",
+        "body": "Разговор ({agent}): {message}"
+    },
+    "paymentFailed": {
+        "title": "Твоја уплата за {brand} није прошла",
+        "body": "Ажурирај картицу пре {date} да би твоје колеге наставиле да раде. Линк је у нашем имејлу.",
+        "storeBody": "{store, select, apple {Ажурирај начин плаћања у продавници App Store пре {date} да би твоје колеге наставиле да раде.} other {Ажурирај начин плаћања у продавници Google Play пре {date} да би твоје колеге наставиле да раде.}}"
+    }
+}

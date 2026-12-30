@@ -1,0 +1,211 @@
+{
+    "actions": {
+        "notNow": "Не сада",
+        "explain": "Објасни",
+        "skip": "Прескочи",
+        "connect": "Повежи",
+        "connectNew": "Нови налог",
+        "connecting": "Повезивање…",
+        "continue": "Настави",
+        "signInAgain": "Пријави се поново",
+        "loading": "Учитавање…",
+        "openOnWeb": "Отвори на вебу",
+        "back": "Назад",
+        "confirm": "Потврди",
+        "send": "Пошаљи",
+        "next": "Даље",
+        "save": "Сачувај",
+        "saving": "Чување…"
+    },
+    "pending": {
+        "question": "{count, plural, =0 {Питање чека} one {# питање чека} few {# питања чекају} other {# питања чека}}",
+        "approval": "{count, plural, =0 {Потребно одобрење} one {Потребно # одобрење} few {Потребна # одобрења} other {Потребно # одобрења}}",
+        "secret": "{count, plural, =0 {Потребан кључ} one {Потребан # кључ} few {Потребна # кључа} other {Потребно # кључева}}",
+        "mcpNamed": "Пријави се на {name}",
+        "mcp": "Потребна је пријава",
+        "service": "{count, plural, =0 {Апликација за повезивање} one {# апликација за повезивање} few {# апликације за повезивање} other {# апликација за повезивање}}",
+        "takeover": "Ти си на потезу на екрану",
+        "jumpTo": "{label}, иди на то",
+        "spend": "Трошак за одобрење",
+        "computer": "Одобри команду на #{computer}",
+        "computerLink": "Повежи свој рачунар",
+        "feature": "Захтев за слање Rerun тиму",
+        "health": "Подели здравствене податке"
+    },
+    "alert": {
+        "label": "Обавештење",
+        "heldLabel": "Порука је задржана",
+        "runAnyway": "Ипак покрени",
+        "failed": "Означавање није успело. Покушај поново.",
+        "marking": "Означавање…",
+        "markAsRead": "Означи као прочитано"
+    },
+    "approval": {
+        "label": "Потребно је одобрење",
+        "approved": "Одобрено",
+        "approve": "Одобри",
+        "waitingFor": "Чека се {name}",
+        "onlyApprover": "Само {name} може да одговори"
+    },
+    "decline": {
+        "placeholder": "Зашто не? (опционо)",
+        "reason": "Разлог"
+    },
+    "fallback": {
+        "replyBelow": "Одговори испод или",
+        "typeOnWeb": "Унеси га у {brand} на вебу, никада у овом ћаскању.",
+        "needsYou": "{name} те чека"
+    },
+    "steps": {
+        "previous": "Претходни корак",
+        "next": "Следећи корак",
+        "goTo": "Иди на корак {step} од {count}",
+        "position": "{step} / {count}"
+    },
+    "mcp": {
+        "label": "Потребна је пријава",
+        "connected": "Повезано",
+        "signInNeeded": "Потребна је пријава",
+        "unreachable": "Недоступно",
+        "customServer": "Прилагођени MCP сервер",
+        "customServerAt": "Прилагођени MCP сервер · {host}",
+        "signInTo": "Пријави се на {name}",
+        "loadFailed": "Учитавање овог сервера није успело. Повежи га на вебу или га прескочи."
+    },
+    "question": {
+        "dismiss": "Одбаци питања",
+        "selectAll": "Изабери све што одговара",
+        "typeAnswer": "Унеси свој одговор…",
+        "somethingElse": "Нешто друго",
+        "yourAnswer": "Твој одговор",
+        "record": "Одговори гласом",
+        "useRecording": "Користи овај снимак",
+        "discardRecording": "Одбаци снимак",
+        "retryRecording": "Поново направи транскрипт",
+        "uploadFailed": "Прилагање тих фајлова није успело. Покушај поново."
+    },
+    "secret": {
+        "labelOne": "Потребан је кључ",
+        "labelMany": "Потребни су кључеви",
+        "dismiss": "Одбаци захтев за кључ",
+        "storedAs": "Сачувано као {key}",
+        "alreadySaved": "Већ је сачувано. Куцај да замениш",
+        "paste": "Налепи вредност",
+        "whereToFind": "Где се налази",
+        "storedNote": "Чува се у твом Box као променљива колеге. Никада се не шаље моделу.",
+        "vaultNote": "Чува се у Vault твог радног простора. Никада се не шаље моделу.",
+        "saveFailed": "Чување кључева није успело"
+    },
+    "service": {
+        "label": "Апликација за повезивање",
+        "loadFailed": "Учитавање апликација није успело. Повежи их на вебу или их прескочи.",
+        "loading": "Учитавање апликација…",
+        "webOnly": "Налог за ову апликацију се бира на вебу. Повежи је тамо или је прескочи.",
+        "connectFailed": "Повезивање апликације није успело",
+        "connected": "Повезано: {name}",
+        "notFound": "Није пронађено у каталогу, прескочено.",
+        "skipped": "Прескочено.",
+        "orFree": "Или бесплатно",
+        "useComputer": "Користи {site} на рачунару",
+        "onComputer": "На рачунару, на сајту {site}. Ја га отварам, а пријаву препуштам теби."
+    },
+    "receipts": {
+        "cancelled": {
+            "question": "Питања су прескочена",
+            "service": "Подешавање апликације је затворено",
+            "secret": "Кључеви нису подељени",
+            "mcp": "Пријава је прескочена",
+            "takeover": "Прегледач је препуштен колеги",
+            "feature": "Захтев није послат",
+            "computerLink": "За сада није повезано",
+            "health": "Здравствени подаци за сада нису подељени"
+        },
+        "answer": "Одговор",
+        "answers": "Одговори",
+        "answeredCount": "Одговорено: {answered} од {total}",
+        "skipped": "Прескочено",
+        "approval": "Одобрење",
+        "approvals": "Одобрења",
+        "approvalCount": "Одобрено: {approved}, не сада: {declined}",
+        "approved": "Одобрено",
+        "notNow": "Не сада",
+        "quotedNote": "„{note}“",
+        "connected": "Повезано",
+        "notReconnected": "Није поново повезано",
+        "notFound": "Није пронађено",
+        "onComputer": "На рачунару",
+        "inSite": "{name}, на сајту {site}",
+        "apps": "Апликације",
+        "appsConnected": "Повезано: {connected} од {total}",
+        "instead": "{name} (уместо {replaced})",
+        "keys": "Кључеви",
+        "keysStored": "Сачувано: {stored} од {total}",
+        "stored": "Сачувано",
+        "storedOnBox": "Сачувано у Box. Колега види само називе.",
+        "storedInVault": "Сачувано у Vault. Chief of Staff види само називе.",
+        "mcpServer": "MCP сервер",
+        "handedBackOn": "Прегледач је враћен на {url}",
+        "handedBack": "Прегледач је враћен",
+        "spend": "Плаћени подаци",
+        "approvedOnce": "Одобрено једном",
+        "alwaysAllowed": "Увек дозвољено",
+        "featureSent": "Послато Rerun тиму: {title}",
+        "computerLinked": "Повезано: #{handle}"
+    },
+    "spend": {
+        "estimatedTotal": "Процењено укупно",
+        "creditsUnit": "{count, plural, one {кредит} few {кредита} other {кредита}}",
+        "creditsShort": "Преостаје само {amount} {count, plural, one {кредит} few {кредита} other {кредита}}: додај кредите на вебу или изабери „Не сада“.",
+        "alwaysAllow": "Увек дозволи",
+        "approveOnce": "Одобри једном",
+        "addCredits": "Додај кредите",
+        "alwaysAllowFailed": "Укључивање опције „Троши без питања“ није успело. Ово одобрење и даље важи, до процењеног износа."
+    },
+    "computer": {
+        "runOn": "Покрени на #{computer}",
+        "filesOn": "Користи фајлове на #{computer}",
+        "deny": "Одбиј",
+        "allow": "Дозволи",
+        "alwaysProgram": "Увек дозволи {program}",
+        "alwaysFolder": "Увек дозволи ову фасциклу",
+        "interpreterWarning": "„Увек“ за {program} дозвољава сваки код који покреће",
+        "alwaysFailed": "Чување правила на рачунару није успело: дозвољено је само овај пут.",
+        "inFolder": "У {folder}",
+        "folderNote": "„Увек“ дозвољава сваки фајл у {folder}",
+        "screen": {
+            "title": "Користи {app} на #{computer}",
+            "titleBy": "{coworker} жели да користи {app} на #{computer}",
+            "note": "Користи твој миш и тастатуру док не заврши. Помери миш да их преузмеш.",
+            "routinesOff": "Рутине га и даље неће користити: овај рачунар ради само док је неко у ћаскању",
+            "once": "Дозволи једном",
+            "longer": "Дозволи на дуже",
+            "allWindows": "Сви прозори: {app}",
+            "hour": "1 сат",
+            "tonight": "До вечерас",
+            "always": "Увек",
+            "cancel": "Откажи"
+        },
+        "mcp": {
+            "title": "Покренути {server} на #{computer}?",
+            "exact": "Само ова тачна команда",
+            "hidden": "Скривена вредност",
+            "vault": "Vault",
+            "allow": "Дозволи ово покретање",
+            "failed": "Није сачувано на рачунару. Покушај поново."
+        }
+    },
+    "feature": {
+        "kinds": {
+            "feature": "Функција",
+            "bug": "Грешка",
+            "improvement": "Побољшање"
+        },
+        "today": "<strong>Данас:</strong> {workaround}",
+        "edit": "Измени",
+        "done": "Готово",
+        "send": "Пошаљи тиму",
+        "titleLabel": "Наслов",
+        "descriptionLabel": "Опис",
+        "sendFailed": "Слање захтева није успело. Покушај поново."
+    }
+}

@@ -57,6 +57,12 @@ describe('phone helpers', () => {
         expect(countryByCode('BG', 'bg').name).toBe('България')
         expect(countryByCode('AC', 'bg').name).toBe('Остров Възнесение')
         expect(countryByCode('TA', 'bg').name).toBe('Тристан да Куня')
+        expect(countryByCode('DE', 'sr').name).toBe('Немачка')
+        expect(countryByCode('RS', 'sr').name).toBe('Србија')
+        expect(countryByCode('CD', 'sr').name).toBe('Демократска Република Конго')
+        expect(countryByCode('SZ', 'sr').name).toBe('Есватини')
+        expect(countryByCode('AC', 'sr').name).toBe('Острво Асенсион')
+        expect(countryByCode('TA', 'sr').name).toBe('Тристан да Куња')
     })
 
     it('names the countries in Traditional characters, the Taiwan way, for zh-TW', () => {

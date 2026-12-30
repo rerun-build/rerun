@@ -1,0 +1,240 @@
+{
+    "appAccount": {
+        "addAccount": "Додај налог",
+        "connectTitle": "Повежи {provider} налог",
+        "connectHint": "Повезује се једном за радни простор, а затим сваки колега може да га користи.",
+        "connect": "Повежи {provider}",
+        "actsAs": "Наступа као",
+        "accountName": "{provider} налог",
+        "selected": "Овај колега наступа као овај налог",
+        "lastAccount": "Деинсталирај {app} да уклониш последњи налог овог колеге",
+        "appAccount": "{app} налог",
+        "needsAttention": "Захтева пажњу у апликацији {app}",
+        "wakeWhen": "Пробуди овог колегу када",
+        "wakeWhenAccount": "Пробуди овог колегу са налога {account} када",
+        "done": "Готово",
+        "timing": {
+            "rightAway": "Одмах",
+            "everyFewHours": "Проверава се на свака неколико сата"
+        },
+        "unavailable": "{app} још није доступно у овом радном простору.",
+        "wakeEvents": {
+            "message_received": "Стигне порука",
+            "accepted_invitation": "Позивница буде прихваћена",
+            "invitation_received": "Стигне позивница"
+        },
+        "slackOwnApp": "У апликацији Slack колега је засебна апликација, под својим именом.",
+        "slackOpen": "Подеси Slack",
+        "telegramOwnApp": "У апликацији Telegram колега је засебан бот, под својим именом.",
+        "telegramOpen": "Подеси Telegram"
+    },
+    "authMethod": {
+        "label": {
+            "oauth": "Пријава",
+            "key": "API кључ",
+            "stdio": "Локално",
+            "app": "Налог радног простора",
+            "other": "Повежи"
+        },
+        "description": {
+            "oauth": "Пријави се кроз безбедан искачући прозор.",
+            "key": "Налепи API кључ из сервиса.",
+            "stdio": "Ради локално на твом engine.",
+            "app": "Изабери налог повезан са радним простором.",
+            "other": "Приступни подаци нису потребни."
+        }
+    },
+    "connect": {
+        "authorizationFailed": "Ауторизација није успела",
+        "startFailed": "Покретање повезивања није успело",
+        "startOAuthFailed": "OAuth пријава није покренута",
+        "connectedAs": "Повезан налог: {account}",
+        "connected": "Повезано",
+        "retry": "Покушај поново",
+        "secureTitle": "Безбедна веза",
+        "secureBody": "Ову везу обезбеђује један од наших поузданих партнера.",
+        "waiting": "Чека се ауторизација…",
+        "connect": "Повежи"
+    },
+    "credentialGuide": {
+        "title": "Како да добијеш {label}"
+    },
+    "customMcp": {
+        "custom": "Прилагођено",
+        "connect": "Повежи",
+        "edit": "Измени {name}",
+        "remove": "Уклони {name}",
+        "removeTitle": "Уклонити {name}?",
+        "removeDescription": "Колега губи све алате које овај сервер нуди, а његова пријава се брише.",
+        "removeConfirm": "Уклони",
+        "status": {
+            "connected": "Повезано · {count, plural, one {# алат} few {# алата} other {# алата}}",
+            "needsAuth": "Потребна је пријава",
+            "unreachable": "Недоступно",
+            "noAnswer": "Сервер није одговорио."
+        }
+    },
+    "requestApp": {
+        "required": "Опиши апликацију која ти је потребна",
+        "sent": "Захтев је послат. Хвала, погледаћемо.",
+        "title": "Затражи апликацију",
+        "description": "Реци нам која апликација ти је потребна и за шта би ти служила. Ми настављамо одатле.",
+        "placeholder": "Опиши апликацију која ти је потребна…",
+        "cancel": "Откажи",
+        "send": "Пошаљи захтев"
+    },
+    "alternatives": {
+        "label": "Ради и са"
+    },
+    "configForm": {
+        "configured": "{name}: подешено",
+        "connectTitle": "Повежи {name}",
+        "signInOAuth": "Пријави се у {name} и омогући приступ свом колеги.",
+        "signInManaged": "Пријави се преко {name} и омогући приступ свом колеги. {brand} уместо тебе брине о вези.",
+        "setUp": "Подеси {name}",
+        "authentication": "Аутентификација",
+        "backToMethods": "Назад на начине повезивања",
+        "connecting": "Повезивање…",
+        "connect": "Повежи",
+        "installing": "Инсталирање…",
+        "chooseAccount": "Изабери налог",
+        "install": "Инсталирај",
+        "noTarget": "Овај сервис захтева пријаву, али није вратио адресу за повезивање.",
+        "missingFields": "Нека обавезна поља још нису попуњена."
+    },
+    "fields": {
+        "selectPlaceholder": "Изабери…",
+        "chooseFile": "или изабери фајл",
+        "dropFile": "Превуци фајл овде да попуниш ово поље",
+        "fileTooLarge": "Овај фајл је превелик да би садржао приступне податке."
+    },
+    "installed": {
+        "title": "{name}: инсталирано",
+        "nextTurn": "Доступно у следећем кораку: {tools}"
+    },
+    "list": {
+        "addAccount": "Додај налог",
+        "needsSignIn": "Потребна је пријава",
+        "needsSetup": "Потребно подешавање",
+        "add": "Додај"
+    },
+    "suggestion": {
+        "loading": "Учитавање предложених апликација…",
+        "loadFailed": "Учитавање {name} није успело.",
+        "notFoundSkipped": "Нема је у каталогу, прескочено.",
+        "notNow": "Не сада",
+        "unreachable": "Овај колега није доступан из овог разговора.",
+        "connect": "Повежи",
+        "cancel": "Откажи",
+        "connected": "{name}: повезано",
+        "reconnect": "Повежи поново",
+        "notFound": "Нема је у каталогу.",
+        "skipped": "Прескочено.",
+        "skip": "Прескочи",
+        "finish": "Заврши",
+        "nextApp": "Следећа апликација",
+        "fromVault": "Већ је у Vault",
+        "useAccount": "Користи {label}",
+        "connectNew": "Нови налог",
+        "otherAccountHint": "Прво се у прегледачу одјави из апликације {name} или изабери други налог ако {name} то понуди.",
+        "computer": {
+            "divider": "Или бесплатно",
+            "or": "Или",
+            "use": "Користи {site} на рачунару",
+            "chosenTitle": "На рачунару, на сајту {site}",
+            "chosenHint": "Ја отварам сајт, а пријаву препуштам теби."
+        }
+    },
+    "signInPopup": {
+        "title": "Повежи {brand} и {name}",
+        "opening": "Отварање…",
+        "connectedTitle": "{name}: повезано",
+        "failedTitle": "{name}: није повезано",
+        "connectedUnnamed": "Повезано",
+        "failedUnnamed": "Није повезано",
+        "close": "Затвори"
+    },
+    "categories": {
+        "payments": "Плаћања",
+        "ecommerce": "Е-трговина",
+        "crm": "CRM",
+        "marketing": "Маркетинг",
+        "seo": "SEO",
+        "analytics": "Аналитика",
+        "dev": "За програмере",
+        "productivity": "Продуктивност",
+        "other": "Остало"
+    },
+    "connectionTest": {
+        "title": {
+            "testing": "Тестирање",
+            "success": "Успешно",
+            "danger": "Неуспешно",
+            "warning": "Нема одговора"
+        },
+        "step": {
+            "key": "Кључ",
+            "server": "Сервер",
+            "tools": "Алати"
+        },
+        "running": {
+            "key": "Провера кључа…",
+            "server": "Повезивање са сервером…",
+            "tools": "Преузимање листе алата…"
+        },
+        "value": {
+            "key": "Цео кључ"
+        },
+        "problem": {
+            "masked": {
+                "title": "Овај кључ изгледа скривено.",
+                "detail": "Копирај цео кључ из апликације {name}."
+            },
+            "rejected": {
+                "title": "{name} не прихвата овај кључ.",
+                "detail": "Провери да ли је копиран прави кључ."
+            },
+            "forbidden": {
+                "title": "Недостаје дозвола.",
+                "detail": "Овај кључ не може да чита твој {name} налог."
+            },
+            "unreachable": {
+                "title": "Сервер није доступан.",
+                "detail": "Ништа не одговара на адреси {host}."
+            },
+            "blocked": {
+                "title": "{name} блокира {brand}.",
+                "detail": "Заштита од ботова одбија сервере које користи {brand}. Замоли власника да их пропусти или покрени сервер са повезаног рачунара."
+            },
+            "outage": {
+                "title": "{name} не одговара.",
+                "detail": "Кључ је сачуван. Покушај поново за минут."
+            },
+            "failed": {
+                "title": "{name}: тест није прошао.",
+                "detail": "{reason}"
+            }
+        },
+        "passed": "Тест везе је успешан.",
+        "connected": "{name}: повезано",
+        "tools": "{count, plural, one {# алат} few {# алата} other {# алата}}",
+        "badge": {
+            "testing": "Тестирање",
+            "connected": "Повезано",
+            "notTested": "Није тестирано",
+            "notConnected": "Није повезано"
+        },
+        "close": "Затвори",
+        "tryAgain": "Покушај поново"
+    },
+    "thirdParty": {
+        "filter": "Филтер",
+        "direct": "Директно",
+        "premium": "Премијум",
+        "through": "Иде преко {name}",
+        "directHint": "Без треће стране",
+        "premiumHint": "Плаћене апликације, нпр. LinkedIn Pro и X",
+        "hiddenByFilter": "{count, plural, one {Филтер скрива # апликацију} few {Филтер скрива # апликације} other {Филтер скрива # апликација}}",
+        "clearFilters": "Обриши филтере"
+    }
+}

@@ -22,6 +22,7 @@ export const SUPPORTED_LOCALES = {
     it: 'stable',
     ru: 'stable',
     bg: 'stable',
+    sr: 'stable',
 } as const satisfies Record<string, LocaleStatus>
 
 export type Locale = keyof typeof SUPPORTED_LOCALES
@@ -128,12 +129,14 @@ export function localeNativeName(locale: Locale): string {
     return name.charAt(0).toLocaleUpperCase(locale) + name.slice(1)
 }
 
+// Named with their script, so a model answers in the characters of the pack.
+const SCRIPT_TAGS: Partial<Record<string, string>> = { zh: 'zh-Hans', sr: 'sr-Cyrl' }
+
 // The language as the prompts of a model name it ("French"), whatever the language of the reader.
-// Chinese is named with its script, so a model answers in the characters of the pack.
 export function languageName(locale: string): string {
     if (locale === 'zh-TW') return 'Traditional Chinese (Taiwan)'
     try {
-        return new Intl.DisplayNames(['en'], { type: 'language' }).of(locale === 'zh' ? 'zh-Hans' : locale) ?? locale
+        return new Intl.DisplayNames(['en'], { type: 'language' }).of(SCRIPT_TAGS[locale] ?? locale) ?? locale
     } catch {
         return locale
     }

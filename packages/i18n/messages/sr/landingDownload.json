@@ -1,0 +1,62 @@
+{
+    "title": "Преузми Rerun апликацију за рачунар",
+    "eyebrow": "Апликација за рачунар",
+    "headline": "Rerun на твом рачунару",
+    "description": "Твоје колеге у свом прозору, уз обавештења, иконицу у траци менија или системској палети и брзо питање.",
+    "mac": "Преузми за macOS",
+    "windows": "Преузми за Windows",
+    "linux": "Преузми за Linux",
+    "allPlatforms": "Све платформе",
+    "alternatives": {
+        "macIntel": "Преузми за Mac са чипом Intel",
+        "macAppleSilicon": "Преузми за Mac са чипом Apple Silicon",
+        "windowsArm64": "Преузми за Windows на Arm",
+        "windowsX64": "Преузми за Windows x64"
+    },
+    "beta": "Бета",
+    "webApp": "Rerun ради и у прегледачу: <link>отвори веб-апликацију</link>.",
+    "platforms": {
+        "label": "Преузми",
+        "title": "macOS, Windows и Linux",
+        "mac": {
+            "name": "macOS",
+            "requirements": "macOS 13 или новији, Apple Silicon и Intel.",
+            "appleSilicon": "Apple Silicon",
+            "intel": "Intel"
+        },
+        "windows": {
+            "name": "Windows",
+            "requirements": "Windows 10 или новији, x64 и Arm.",
+            "warning": "Windows апликација још није потписана. Ако се појави „Windows је заштитио рачунар“, кликни на „Више информација“, па на „Ипак покрени“.",
+            "x64": "x64",
+            "arm64": "Arm"
+        },
+        "linux": {
+            "name": "Linux",
+            "requirements": "x64. AppImage ради на већини дистрибуција и сам се ажурира.",
+            "appImage": "AppImage",
+            "deb": ".deb (Debian, Ubuntu)",
+            "rpm": ".rpm (Fedora, openSUSE)"
+        }
+    },
+    "features": {
+        "label": "Шта апликација додаје",
+        "title": "Цео Rerun, на једну пречицу од тебе",
+        "notifications": {
+            "title": "Обавештења која те враћају",
+            "body": "Колеге ти се јаве чим пређеш у другу апликацију, а клик отвара разговор."
+        },
+        "quickAsk": {
+            "title": "Брзо питање",
+            "body": "⌘⇧Space на Mac рачунару, Ctrl+Shift+Space на Windows и Linux: питање за твој Chief of Staff из сваке апликације, а одговор чека у Rerun."
+        },
+        "always": {
+            "title": "Увек ради",
+            "body": "Кад затвориш прозор, Rerun остаје у траци менија или системској палети, а на иконици пише колико тога те чека."
+        }
+    },
+    "section": {
+        "iphone": "iPhone",
+        "android": "Android"
+    }
+}

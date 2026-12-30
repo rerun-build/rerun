@@ -1,0 +1,117 @@
+{
+    "title": "Додаци",
+    "empty": "Нема доступних додатака",
+    "name": {
+        "linkedin": "LinkedIn Pro",
+        "whatsapp": "WhatsApp Pro",
+        "email": "Имејл",
+        "meetings": "Састанци",
+        "slack": "Slack",
+        "telegram": "Telegram",
+        "x": "X"
+    },
+    "pitch": {
+        "linkedin": "Тражи клијенте преко LinkedIn",
+        "whatsapp": "Одговарај преко WhatsApp",
+        "email": "Адреса за сваког колегу",
+        "meetings": "Колеге улазе у твоје позиве",
+        "slack": "Колеге улазе у твој Slack",
+        "telegram": "Telegram бот за сваког колегу",
+        "x": "Објави на X"
+    },
+    "summary": {
+        "both": "{what} · {who}",
+        "accounts": "{count, plural, one {# налог} few {# налога} other {# налога}}",
+        "numbers": "{count, plural, one {# број} few {# броја} other {# бројева}}",
+        "coworkers": "{count, plural, =0 {нема колега} one {# колега} few {# колеге} other {# колега}}",
+        "everyCoworker": "све колеге",
+        "signedOut": "{count, plural, one {# одјављен} few {# одјављена} other {# одјављених}}"
+    },
+    "cost": {
+        "title": "Трошак",
+        "free": "Бесплатно",
+        "included": "Укључено",
+        "credits": "Кредити по употреби",
+        "monthly": {
+            "account": "{price}/мес. по налогу",
+            "number": "{price}/мес. по броју"
+        },
+        "credit": "{credits, plural, one {# кредит} few {# кредита} other {# кредита}}",
+        "rates": {
+            "post": "Објава",
+            "postWithLink": "Објава са линком",
+            "dm": "Слање DM",
+            "dmRead": "Читање DM",
+            "postRead": "Читање објаве",
+            "userRead": "Читање профила"
+        }
+    },
+    "connect": "Повежи",
+    "connection": {
+        "title": "Веза",
+        "add": "Додај",
+        "connected": "Повезано",
+        "signedOut": "Одјављено",
+        "paused": "Паузирано",
+        "connecting": "Повезивање",
+        "reconnect": "Повежи поново",
+        "disconnect": "Прекини везу",
+        "openInVault": "Отвори у Vault",
+        "options": "Опције: {name}"
+    },
+    "coworkers": {
+        "title": "Колеге"
+    },
+    "wake": {
+        "title": "Буди се на",
+        "label": "{event}: буди се {name}",
+        "mailOff": "Пријем имејлова је искључен",
+        "unreached": "Имејл адреса је искључена",
+        "events": {
+            "message": "Нова порука",
+            "invitationReceived": "Примљена позивница",
+            "invitationAccepted": "Прихваћена позивница",
+            "mail": "Нови имејл",
+            "meetingInvite": "Позивница за састанак",
+            "dm": "Директна порука",
+            "mention": "Помињање",
+            "thread": "Одговор у његовој нити",
+            "reply": "Одговор њему",
+            "command": "Команда"
+        }
+    },
+    "rules": {
+        "title": "Правила",
+        "askBeforePosting": "Питај пре објављивања",
+        "receivesMail": "Пријем имејлова",
+        "whoAnswers": "Ко одговара",
+        "chats": "Разговори које може да чита",
+        "callsAtOnce": "Истовремени позиви",
+        "callsAtOnceValue": "{calls} на {machine, select, small {малој} medium {средњој} large {великој} other {{machine}}} машини",
+        "channels": "Канали",
+        "groups": "Групе",
+        "everyPlace": "Све",
+        "whoCanWrite": "Ко може да пише",
+        "mail": {
+            "open": "Отворено",
+            "strict": "Строго"
+        },
+        "whoAnswersValue": "{senders, plural, =0 {{others, select, everyone {Све његове колеге} nobody {Нико} other {{name}}}} one {# пошиљалац, затим {others, select, everyone {све његове колеге} nobody {нико} other {{name}}}} few {# пошиљаоца, затим {others, select, everyone {све његове колеге} nobody {нико} other {{name}}}} other {# пошиљалаца, затим {others, select, everyone {све његове колеге} nobody {нико} other {{name}}}}}",
+        "chatsValue": "{count, plural, =0 {Сви} one {Ограничено за # колегу} few {Ограничено за # колеге} other {Ограничено за # колега}}",
+        "noPlace": "Нема"
+    },
+    "triggers": {
+        "addons": "Додаци",
+        "webhooks": "Webhook везе",
+        "new": "Ново",
+        "newWebhook": "Webhook",
+        "newAddon": "Догађај додатка",
+        "instructions": "Упутства",
+        "none": "Искључено",
+        "settings": "Подешавања: {name}"
+    },
+    "machineOff": "Машина не одговара",
+    "steps": {
+        "domain": "Имејл домен"
+    }
+}

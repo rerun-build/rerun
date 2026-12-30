@@ -94,6 +94,20 @@ describe('in the reader\'s language', () => {
         expect(humanCron('0 9 * * *', 'bg')).not.toBe(humanCron('0 9 * * *', 'en'))
     })
 
+    it('writes Serbian in Cyrillic, its days and months declined', () => {
+        const serbian = (expression: string) => humanCron(expression, 'sr')
+        expect(serbian('0 9 * * *')).toBe('У 09:00')
+        expect(serbian('0 9-17 * * 1-5')).toBe('Сваког сата, између 09:00 и 17:00, од понедељка до петка')
+        expect(serbian('*/2 * * * *')).toBe('Свака 2 минута')
+        expect(serbian('*/15 * * * *')).toBe('Сваких 15 минута')
+        expect(serbian('0 9 * * 1,3')).toBe('У 09:00, само у понедељак и среду')
+        expect(serbian('30 8 * * 1#2')).toBe('У 08:30, у други понедељак у месецу')
+        expect(serbian('30 8 * * 3#2')).toBe('У 08:30, у другу среду у месецу')
+        expect(serbian('0 9 1,15 * *')).toBe('У 09:00, 1. и 15. дана у месецу')
+        expect(serbian('0 9 * 3-6 *')).toBe('У 09:00, од марта до јуна')
+        expect(serbian('0 9 1 1 *')).toBe('У 09:00, 1. дана у месецу, само у јануару')
+    })
+
     it('keeps cronstrue in English for a language without a pack', () => {
         expect(humanCron('0 9 * * *', 'en-XA')).toBe('At 09:00 AM')
     })

@@ -1,0 +1,157 @@
+{
+    "agentPicker": {
+        "open": "{tab, select, chat {{name}: отвори ћаскање} actions {{name}: отвори „За решавање“} services {{name}: отвори апликације} mcp {{name}: отвори MCP} skills {{name}: отвори вештине} data {{name}: отвори базу података} memories {{name}: отвори знање} files {{name}: отвори фајлове} scheduled {{name}: отвори рутине} triggers {{name}: отвори окидаче} other {{name}}}"
+    },
+    "meeting": {
+        "event": {
+            "joined": "Улазак",
+            "waiting": "Чека на улазак",
+            "admitted": "Улазак одобрен",
+            "posted": "Порука у ћаскању позива",
+            "left": "Излазак",
+            "recapSent": "Резиме послат",
+            "failed": "Улазак није успео"
+        },
+        "failure": {
+            "invalidLink": "Овај линк не отвара позив",
+            "denied": "Домаћин није одобрио улазак",
+            "removed": "Уклоњено из позива",
+            "unavailable": "Позив није доступан",
+            "cancelled": "За позиве је потребна већа машина",
+            "busy": "Већ у другом позиву"
+        },
+        "open": "Отвори позив",
+        "leave": "Напусти",
+        "retry": "Покушај поново",
+        "actions": "{count, plural, =0 {Нема радњи} one {# радња} few {# радње} other {# радњи}}",
+        "actionFailed": "Позив није доступан",
+        "needsMachine": {
+            "title": "Доступно од величине: {size}",
+            "description": "За позиве је потребна већа машина"
+        },
+        "sizes": {
+            "small": "Мала",
+            "medium": "Средња",
+            "large": "Велика"
+        }
+    },
+    "connect": {
+        "added": "Додато: {name}",
+        "connectedNote": "Повезано, колега може да је користи",
+        "signInNote": "Пријави се једном да би колега могао да је користи",
+        "connected": "Повезано",
+        "signingIn": "Пријављивање…",
+        "signIn": "Пријави се",
+        "connectNew": "Нови налог",
+        "signInNeeded": "Потребна је пријава",
+        "unreachable": "Недоступно",
+        "couldNotConnect": "Повезивање није успело: {name}",
+        "notAdded": "Није додато",
+        "customServer": "Прилагођени MCP сервер",
+        "customServerAt": "Прилагођени MCP сервер · {host}",
+        "connecting": "Повезивање…",
+        "connect": "Повежи",
+        "installed": "Инсталирано: {name}",
+        "availableNextTurn": "Доступно у следећем кораку: {tools}"
+    },
+    "event": {
+        "notification": "Послато ти је обавештење",
+        "setUp": "{name}: подешено",
+        "setupComplete": "Подешавање је завршено",
+        "schedules": "{count, plural, one {# распоред укључен} few {# распореда укључена} other {# распореда укључено}}",
+        "triggers": "{count, plural, one {# окидач укључен} few {# окидача укључена} other {# окидача укључено}}",
+        "newBrainPage": "Нова Brain страница: {title}",
+        "brainChange": "Измена у Brain: {title}",
+        "proposedNote": "Предложено за преглед. Ништа се не мења док неко не прихвати.",
+        "undone": "Опозвано: {title}",
+        "undoneNote": "Претходна верзија је враћена.",
+        "undo": "Опозови",
+        "undoFailed": "Опозивање ове измене није успело",
+        "tryAgainShortly": "Покушај поново за који тренутак."
+    },
+    "brain": {
+        "saved": "Brain је ажуриран: {title}",
+        "created": "Нова Brain страница: {title}",
+        "deleted": "Уклоњено из Brain: {title}",
+        "accepted": "Измена је прихваћена: {title}",
+        "acceptedBy": "Прихваћена измена ({name}): {title}",
+        "dismissed": "Измена је одбачена: {title}",
+        "dismissedBy": "Одбачена измена ({name}): {title}",
+        "notes": {
+            "saved": "Сачувано. Све колеге то читају од следећег извршавања.",
+            "deleted": "Трајно избрисано, заједно са историјом верзија.",
+            "accepted": "Сачувано. Све колеге то читају од следећег извршавања.",
+            "dismissed": "Страница је непромењена."
+        }
+    },
+    "file": {
+        "open": "Отвори {name}",
+        "play": "Пусти {name}",
+        "pause": "Паузирај {name}",
+        "seek": "Премотај {name}",
+        "title": "{count, plural, =0 {Фајл} one {# фајл} few {# фајла} other {# фајлова}}",
+        "size": {
+            "b": "{value} B",
+            "kb": "{value} KB",
+            "mb": "{value} MB"
+        }
+    },
+    "skill": {
+        "remembering": "Памћење",
+        "remembered": "Запамћено",
+        "failed": "Памћење није успело",
+        "retry": "Покушај поново",
+        "dismiss": "Одбаци",
+        "notRemembered": "Није запамћено",
+        "remember": "Запамти",
+        "no": "Не",
+        "hideDetails": "Сакриј детаље",
+        "showDetails": "Прикажи детаље"
+    },
+    "sources": {
+        "count": "{count, plural, one {# извор} few {# извора} other {# извора}}"
+    },
+    "table": {
+        "partial": "{shown} од {total}",
+        "open": "Отвори табелу",
+        "openTable": "Отвори табелу {table}",
+        "rowsAndColumns": "{rows, plural, one {# ред} few {# реда} other {# редова}} · {columns, plural, one {# колона} few {# колоне} other {# колона}}",
+        "boxDatabase": "База података за Box",
+        "empty": "Ова табела још нема редова."
+    },
+    "conversationLink": {
+        "open": "Отвори",
+        "archived": "Архивирано",
+        "withCoworker": "{name} · {when}"
+    },
+    "published": {
+        "asksPublic": "{coworker} жели да свако са линком може да је отвори",
+        "keepPrivate": "Остави приватно",
+        "makePublic": "Учини јавним",
+        "madePublicByYou": "Јавно по твојој одлуци",
+        "madePublic": "Јавно доступно",
+        "keptFor": "Само за чланове: {workspace}",
+        "unpublished": "Повучено",
+        "copy": "Копирај линк",
+        "copied": "Копирано",
+        "open": "Отвори",
+        "reload": "Учитај поново",
+        "updateFailed": "Ажурирање линка није успело",
+        "fallbackCoworker": "Твој колега",
+        "fallbackWorkspace": "Радни простор",
+        "access": {
+            "public": "Свако са линком",
+            "workspace": "Чланови: {workspace}",
+            "password": "Свако са лозинком",
+            "invited": "Само људи које позовеш"
+        }
+    },
+    "routineOffer": {
+        "title": "{name}: први посао је завршен",
+        "text": "Желиш ли да се то понавља свако јутро, без питања? Претвори га у рутину једним кликом.",
+        "accept": "Да, свако јутро",
+        "notNow": "Не сада",
+        "created": "Рутина је направљена: свако јутро у 8",
+        "failed": "Прављење рутине није успело. Покушај поново за који тренутак."
+    }
+}

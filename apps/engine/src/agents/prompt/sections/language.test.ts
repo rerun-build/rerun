@@ -21,6 +21,10 @@ describe('languageSection', () => {
         expect(note).not.toContain('the language its instruction is written in.')
     })
 
+    it('names Serbian with the script of the app', () => {
+        expect(render('sr')).toContain('and failing that Serbian (Cyrillic), the language of this workspace')
+    })
+
     it("writes a message to a coworker in the user's language, never in that of its notes", () => {
         expect(render('fr')).toContain('A message you send to another coworker with call_agent is read by the people here: write it in the language you write to the user in, never in that of your notes or of your instructions.')
         expect(render(undefined)).toContain('write it in the language you write to the user in, never in that of your notes or of your instructions.')

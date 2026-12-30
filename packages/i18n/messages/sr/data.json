@@ -1,0 +1,129 @@
+{
+    "browser": {
+        "tableNotFound": "Табела није пронађена",
+        "deleteRowsFailed": "Брисање редова није успело",
+        "saveRowFailed": "Чување овог реда није успело",
+        "deleteTableFailed": "Брисање табеле није успело",
+        "purgeTableFailed": "Пражњење табеле није успело",
+        "addViewFailed": "Додавање овог приказа није успело",
+        "deleteViewFailed": "Брисање овог приказа није успело",
+        "saveWidthFailed": "Чување ширине ове колоне није успело",
+        "unavailable": "База података није доступна",
+        "tryAgain": "Покушај поново",
+        "rowCount": "{count, plural, one {{total} ред} few {{total} реда} other {{total} редова}}",
+        "rowCountFound": "{count, plural, one {Пронађен {total} ред} few {Пронађена {total} реда} other {Пронађено {total} редова}}",
+        "noRows": "Нема редова",
+        "noSearchMatch": "Ниједан ред не одговара овој претрази.",
+        "tableEmpty": "Ова табела је празна."
+    },
+    "pagination": {
+        "count": "Укупно <value>{count}</value>",
+        "rowsPerPage": "Редова по страници",
+        "perPage": "{size} по страници",
+        "range": "{range} од {total}",
+        "firstPage": "Прва страница",
+        "previousPage": "Претходна страница",
+        "nextPage": "Следећа страница",
+        "lastPage": "Последња страница"
+    },
+    "toolbar": {
+        "selected": "{count, plural, one {Изабран #} few {Изабрана #} other {Изабрано #}}",
+        "deleteRowTitle": "Избрисати овај ред?",
+        "deleteRowsTitle": "Избрисати редове ({count})?",
+        "deleteRowDescription": "Ред се трајно уклања из табеле. Ово не може да се опозове.",
+        "deleteRowsDescription": "Редови се трајно уклањају из табеле. Ово не може да се опозове.",
+        "delete": "Избриши",
+        "clearSelection": "Поништи избор",
+        "search": "Претражи",
+        "searchRows": "Претражи редове",
+        "clearSearch": "Обриши претрагу",
+        "tableActions": "Радње за табелу",
+        "export": "Извоз",
+        "purgeTable": "Испразни табелу",
+        "deleteTable": "Избриши табелу"
+    },
+    "viewBar": {
+        "allRows": "Сви редови",
+        "viewOptions": "Опције: {name}",
+        "editView": "Измени приказ",
+        "deleteView": "Избриши приказ",
+        "addView": "Додај приказ",
+        "addNewView": "Додај нови приказ",
+        "expand": "Прошири",
+        "deleteViewTitle": "Избрисати приказ „{name}“?",
+        "deleteViewDescription": "Нестаје само приказ. Редови табеле остају нетакнути."
+    },
+    "layouts": {
+        "table": "Табела",
+        "list": "Листа",
+        "gallery": "Галерија",
+        "board": "Табла"
+    },
+    "table": {
+        "selectAllRows": "Изабери све редове на овој страници",
+        "selectRow": "Изабери ред",
+        "sources": "Извори",
+        "resizeColumn": "Ширина колоне {column}",
+        "openRow": "Отвори овај ред"
+    },
+    "cell": {
+        "yes": "Да",
+        "no": "Не"
+    },
+    "board": {
+        "moveFailed": "Померање овог реда није успело",
+        "unavailable": "Табла није доступна",
+        "showMore": "Прикажи још {count}"
+    },
+    "sources": {
+        "verdicts": {
+            "verified": {
+                "label": "Верификовано",
+                "detail": "Сандуче постоји"
+            },
+            "unconfirmed": {
+                "label": "Непотврђено",
+                "detail": "Сандуче није потврђено"
+            },
+            "invalid": {
+                "label": "Неважеће",
+                "detail": "Сандуче не постоји"
+            }
+        },
+        "openSource": "Отвори извор",
+        "verified": "Верификовано",
+        "row": "Ред",
+        "cellLabel": "Извори: {names}"
+    },
+    "shared": {
+        "emptyTitle": "Још нема дељених табела",
+        "emptyDescription": "Све колеге радног простора читају ову базу података и уписују у њу. Када им треба заједничка евиденција (каталог, ред чекања, листа на којој ради више колега), овде праве табеле које увек можеш да прегледаш.",
+        "unreachable": "Машина овог радног простора није доступна."
+    },
+    "attachments": {
+        "title": "Фајлови",
+        "privacy": "Ове фајлове виде само чланови овог радног простора",
+        "summary": "Верификовано {verified} од {total} · само чланови",
+        "request": "Затражи фајл",
+        "requestPlaceholder": "Назив фајла који тражиш",
+        "add": "Додај",
+        "upload": "Отпреми",
+        "drop": "Превуци снимке екрана, слике или PDF фајлове",
+        "browse": "Потражи",
+        "dropOverlay": "Отпусти да приложиш овом реду",
+        "unsupported": "Уз ред можеш да приложиш само видео-снимке екрана, фотографије и PDF фајлове.",
+        "uploadFailed": "Отпремање овог фајла није успело.",
+        "waiting": "Чека се фајл",
+        "uploading": "Отпремање · {percent}%",
+        "fileMeta": "{size} · {name}",
+        "download": "Преузми",
+        "remove": "Уклони",
+        "more": "Још радњи",
+        "status": {
+            "requested": "Затражено",
+            "received": "Примљено",
+            "verified": "Верификовано",
+            "change": "Промени статус"
+        }
+    }
+}

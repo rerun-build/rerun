@@ -1,0 +1,35 @@
+{
+    "close": "Затвори",
+    "back": "Назад",
+    "deleteConfirmTitle": "{label}?",
+    "command": {
+        "title": "Палета команди",
+        "description": "Пронађи команду за покретање..."
+    },
+    "phone": {
+        "code": "Позивни број земље, укуцај број или земљу",
+        "noCountry": "Земља није пронађена"
+    },
+    "markdown": {
+        "openEditor": "Отвори цео уређивач",
+        "done": "Готово"
+    },
+    "upload": {
+        "menu": "Отпреми",
+        "files": "Отпреми фајлове",
+        "folder": "Отпреми фасциклу",
+        "failed": "Отпремање није успело",
+        "finishing": "Завршавање",
+        "waiting": "Чека · {size}",
+        "uploadingFile": "Отпрема се {name}",
+        "totalProgress": "Укупан напредак отпремања",
+        "retry": "Покушај поново",
+        "cancel": "Откажи",
+        "cancelAll": "Откажи све",
+        "dismiss": "Одбаци",
+        "headingFailed": "Неуспешна отпремања: {failed} од {total}",
+        "headingDone": "{count, plural, one {# фајл је отпремљен} few {# фајла су отпремљена} other {# фајлова је отпремљено}}",
+        "headingUploading": "Отпрема се {current} од {total}",
+        "more": "још {count}"
+    }
+}

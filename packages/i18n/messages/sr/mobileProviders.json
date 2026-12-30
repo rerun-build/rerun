@@ -1,0 +1,254 @@
+{
+    "badge": {
+        "creditsUsedUp": "Кредити су потрошени",
+        "signInAgain": "Пријави се поново",
+        "keyRejected": "Кључ је одбијен",
+        "keyMissing": "Недостаје кључ",
+        "ready": "Спремно"
+    },
+    "usage": {
+        "agentsFallBack": "На подразумевани модел радног простора прелазе: {agents}.",
+        "automationsFallBack": "{count, plural, one {# аутоматизација прелази} few {# аутоматизације прелазе} other {# аутоматизација прелази}} на подразумевани модел радног простора.",
+        "agentsAndAutomationsFallBack": "На подразумевани модел радног простора прелазе: {agents} и {count, plural, one {# аутоматизација} few {# аутоматизације} other {# аутоматизација}}.",
+        "holdsDefault": "Садржи подразумевани модел радног простора, који се уклања: сваки колега без изабраног модела прелази на {brand}.",
+        "nothingRuns": "Приступни подаци се уклањају. Ништа их не користи."
+    },
+    "list": {
+        "title": "AI провајдери",
+        "notAnswering": "Машина овог радног простора не одговара. Покушај поново за који тренутак.",
+        "defaultModel": "Подразумевани модел",
+        "included": "Укључено",
+        "subscriptions": "Твоје претплате",
+        "subscriptionsPitch": "Већ користиш Claude Code или Codex? Твоје колеге могу да раде преко твог плана.",
+        "addSubscription": "Додај претплату",
+        "apiKeys": "Твоји API кључеви",
+        "apiKeysPitch": "Плаћај директно свом провајдеру, по токену.",
+        "addApiKey": "Додај API кључ",
+        "via": "Преко {name}",
+        "creditsUsedUpPickModel": "{brand} кредити су потрошени до обнове ({backOn}), па су колеге без свог модела паузиране. Изабери други модел да би наставиле са радом.",
+        "creditsUsedUpAddSource": "{brand} кредити су потрошени и враћају се {backOn}, па колеге без свог модела паузирају. Додај план или API кључ да наставе с радом.",
+        "defaultBroken": "Колеге без свог модела не раде. Поправи {name} или изабери други модел.",
+        "noAiPick": "Колеге без свог модела не могу да раде. Изабери други модел да наставе с радом.",
+        "noAiAdd": "Колеге без свог модела не могу да раде. Додај план или API кључ да наставе с радом.",
+        "signInAgain": "Пријави се поново",
+        "addKey": "Додај кључ"
+    },
+    "add": {
+        "addSubscription": "Додај претплату",
+        "addApiKey": "Додај API кључ",
+        "addProvider": "Додај провајдера",
+        "subscriptions": "Претплате",
+        "apiKeys": "API кључеви"
+    },
+    "defaultModel": {
+        "title": "Подразумевани модел",
+        "changeFailed": "Промена подразумеваног модела није успела"
+    },
+    "detail": {
+        "name": "Назив",
+        "removeButton": "Уклони {name}",
+        "saveFailed": "Чување није успело",
+        "renameTitle": "Преименуј",
+        "renameMessage": "Види се у избору модела сваког колеге.",
+        "keySaveFailed": "Чување приступних података није успело",
+        "removeTitle": "Уклонити {name}?",
+        "removeConfirm": "Уклони",
+        "deleteFailed": "Брисање везе није успело"
+    },
+    "credit": {
+        "title": "Кредити за овај месец",
+        "percent": "{percent}%",
+        "usedUp": "Колеге које користе {brand} паузирају док се кредити не врате {backOn}. Изабери други подразумевани модел да наставе с радом.",
+        "included": "Стиже уз твој {brand} план. Без кључа и без подешавања."
+    },
+    "reconnect": {
+        "signInRejected": "Ова пријава је одбијена. Колеге које је користе не раде док се поново не пријавиш.",
+        "signInExpired": "Ова пријава је истекла. Колеге које је користе не раде док се поново не пријавиш.",
+        "signInAgain": "Пријави се поново",
+        "keyRejected": "Овај кључ је одбијен. Колеге које га користе не раде док не налепиш нови.",
+        "keyMissing": "Нема сачуваног кључа. Колеге које га користе не раде док га не налепиш.",
+        "keyLabel": "API кључ",
+        "keyPlaceholder": "Налепи свој кључ",
+        "save": "Сачувај"
+    },
+    "planUsage": {
+        "title": "Потрошња плана",
+        "empty": "Потрошња се појављује овде после следећег извршавања на овом плану.",
+        "percent": "{percent}%"
+    },
+    "models": {
+        "title": "Твоје колеге могу да користе",
+        "enabledCount": "{enabled} од {total}",
+        "lockDefault": "Подразумевани модел",
+        "lockCustom": "Прилагођени модел. Уклони га испод.",
+        "lockLast": "Колегама треба бар један модел из овог извора."
+    },
+    "baseUrl": {
+        "label": "Прилагођени основни URL",
+        "help": "Шаљи захтеве на свој рутер компатибилан са OpenRouter",
+        "customLabel": "Основни URL",
+        "customHelp": "Адреса твог сервера компатибилног са OpenAI",
+        "save": "Сачувај"
+    },
+    "customModels": {
+        "title": "Прилагођени модели",
+        "remove": "Уклони",
+        "addLabel": "Додај модел",
+        "addHelp": "Било који ID модела са OpenRouter, нпр. x-ai/grok-4.",
+        "addHelpCustom": "Било који ID модела са твог сервера, нпр. llama3.3:70b.",
+        "add": "Додај"
+    },
+    "retry": {
+        "title": "Када сервер откаже",
+        "attempts": "Покушаји",
+        "attemptsHelp": "{min} до {max}",
+        "delay": "Прво чекање, у секундама",
+        "delayHelp": "{min} до {max}, сваки пут дупло дуже",
+        "save": "Сачувај",
+        "later": "Поново покрени рутине касније",
+        "laterHelp": "На сваких {minutes} мин, током {hours, plural, one {# сата} few {# сата} other {# сати}}"
+    },
+    "apiKey": {
+        "name": "Назив",
+        "keyLabel": "API кључ",
+        "keyOptional": "API кључ (опционо)",
+        "modelLabel": "ID модела",
+        "keyPlaceholder": "Налепи свој кључ",
+        "connect": "Повежи",
+        "azureEndpoint": "Крајња тачка",
+        "azureDeployments": "Примене модела"
+    },
+    "modelSheet": {
+        "title": "Изабери модел",
+        "notAnswering": "Машина овог радног простора не одговара. Покушај поново за који тренутак.",
+        "workspaceDefault": "Модел радног простора",
+        "smartRouting": "Паметно усмеравање",
+        "smartRoutingLead": "Шаље сваки разговор правом моделу",
+        "smartRoutingFallback": "Резервно: {model} преко {connection}",
+        "smartRoutingFallbackModel": "Резервно: {model}",
+        "smartRoutingNoRoute": "Прво на вебу додај руту у одељку AI провајдери",
+        "addProvider": "Додај провајдера",
+        "reasoning": "Размишљање",
+        "pinned": "Закачено",
+        "pinToTop": "Закачи на врх",
+        "unpin": "Откачи",
+        "rowMenu": "Опције за {model}",
+        "effortDefault": "Подразумевано",
+        "effortLow": "Ниско",
+        "effortMedium": "Средње",
+        "effortHigh": "Високо",
+        "effortXhigh": "Веома високо",
+        "effortMax": "Max",
+        "effortUltra": "Ултра",
+        "withEffort": "{description} · {effort}"
+    },
+    "ending": {
+        "coworkersStart": "Твоје колеге поново раде",
+        "nameIt": "Дај јој назив",
+        "connectionName": "Назив везе",
+        "nameHelp": "Види се у избору модела сваког колеге.",
+        "saving": "Чување…",
+        "done": "Готово"
+    },
+    "claude": {
+        "claudeTokenIsApiKey": "Ово је Anthropic API кључ. Додај га као Anthropic (API) везу.",
+        "claudeTokenIsCode": "То је код из апликације Claude. Прво додирни „Преузми токен“, па овде налепи код.",
+        "approve": "Одобри {brand} у апликацији Claude",
+        "open": "Отвори Claude",
+        "openAgain": "Поново отвори Claude",
+        "pasteStep": "Налепи код",
+        "codeLabel": "Код из апликације Claude",
+        "checking": "Провера кода…",
+        "paste": "Налепи",
+        "connect": "Повежи"
+    },
+    "chatgpt": {
+        "allowStep": "Дозволи пријаву кодом у апликацији ChatGPT",
+        "openSettings": "Отвори ChatGPT подешавања",
+        "alreadyOn": "Већ је укључено",
+        "adminSwitches": "Твој ChatGPT администратор то укључује за цео радни простор.",
+        "onPlusOrPro": "Имам Plus или Pro",
+        "onBusiness": "Користиш ChatGPT Business или Enterprise?",
+        "enterStep": "Унеси код на страници OpenAI",
+        "copied": "Копирано",
+        "copyAdminMessage": "Копирај поруку за администратора",
+        "adminMessage": "Здраво! Можеш ли да укључиш „Device code authorization for Codex“ у подешавањима нашег ChatGPT радног простора? То ми треба да повежем свој ChatGPT план са апликацијом {brand}.",
+        "copyCode": "Копирај код",
+        "openOpenAI": "Отвори OpenAI",
+        "enterHint": "Унеси га на страници OpenAI и одобри. Овај екран га сам препознаје.",
+        "gettingCode": "Преузимање кода…",
+        "getNewCode": "Затражи нови код",
+        "getCode": "Узми код",
+        "stuck": {
+            "expiredAdmin": "Код је истекао. Твој администратор вероватно још није дозволио пријаву кодом.",
+            "errorAdmin": "Грешка на страници OpenAI? Твој администратор вероватно још није дозволио пријаву кодом.",
+            "expiredSetting": "Код је истекао. Пријава кодом је вероватно још искључена: укључи је у <link>Settings → Security</link>, па узми нови код.",
+            "errorSetting": "Грешка на страници OpenAI? Пријава кодом је вероватно још искључена: укључи је у <link>Settings → Security</link>, па поново унеси код."
+        }
+    },
+    "connect": {
+        "renameFailed": "Преименовање везе није успело",
+        "startFailed": "Покретање везе није успело",
+        "notSignedIn": "Нема пријаве",
+        "createFailed": "Прављење везе није успело"
+    },
+    "oauth": {
+        "unfinished": "Пријава није завршена. Покушај поново.",
+        "authorizationFailed": "Ауторизација није успела",
+        "startFailed": "Покретање пријаве није успело"
+    },
+    "grok": {
+        "codeStep": "Узми код од xAI",
+        "approveStep": "Одобри га на страници xAI",
+        "getCode": "Узми код",
+        "gettingCode": "Преузимање кода…",
+        "getNewCode": "Затражи нови код",
+        "copyCode": "Копирај код",
+        "openXai": "Отвори xAI",
+        "enterHint": "Налепи код на страници xAI и одобри. Овај екран га сам препознаје.",
+        "plans": "Ради са Grok планом који укључује Grok Build, као што је SuperGrok.",
+        "expired": "Тај код је истекао. Узми нови."
+    },
+    "kimi": {
+        "codeStep": "Узми код од Kimi",
+        "approveStep": "Одобри га на страници Kimi",
+        "getCode": "Узми код",
+        "gettingCode": "Преузимање кода…",
+        "getNewCode": "Затражи нови код",
+        "copyCode": "Копирај код",
+        "openKimi": "Отвори Kimi",
+        "enterHint": "Налепи код на страници Kimi и одобри. Овај екран га сам препознаје.",
+        "plans": "Ради са Kimi планом који укључује Kimi Code, као што је Plus.",
+        "expired": "Тај код је истекао. Узми нови."
+    },
+    "nudge": {
+        "heading": "Дај колегама свој AI",
+        "description": "Повежи AI план који већ плаћаш: колеге добијају јаче моделе и више не троше твоје {brand} кредите.",
+        "descriptionNoCredits": "Повежи AI план који већ плаћаш: колеге добијају јаче моделе.",
+        "apiKey": "Користи API кључ",
+        "later": "Касније"
+    },
+    "antigravity": {
+        "signInStep": "Пријави се на Google",
+        "open": "Пријави се преко Google",
+        "openAgain": "Поново отвори Google",
+        "newLink": "Узми нови линк",
+        "pasteStep": "Налепи код",
+        "codeLabel": "Код од Google",
+        "checking": "Провера кода…",
+        "paste": "Налепи",
+        "connect": "Повежи"
+    },
+    "microsoft": {
+        "codeStep": "Узми код од Microsoft",
+        "approveStep": "Одобри га на страници Microsoft",
+        "getCode": "Узми код",
+        "gettingCode": "Преузимање кода…",
+        "getNewCode": "Затражи нови код",
+        "copyCode": "Копирај код",
+        "openMicrosoft": "Отвори Microsoft",
+        "enterHint": "Налепи код на страници Microsoft и пријави се пословним налогом. Овај екран га сам препознаје.",
+        "plans": "Ради са плаћеном лиценцом Microsoft 365 Copilot.",
+        "expired": "Тај код је истекао. Узми нови."
+    }
+}

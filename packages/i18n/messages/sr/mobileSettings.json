@@ -1,0 +1,423 @@
+{
+    "preferences": {
+        "title": "Поставке",
+        "yourAccount": "Твој налог",
+        "workspace": "Радни простор",
+        "aiProviders": "AI провајдери",
+        "appearance": "Изглед",
+        "appearanceSystem": "Систем",
+        "appearanceLight": "Светла",
+        "appearanceDark": "Тамна",
+        "holidayTheme": "Празнична тема",
+        "groupRecent": "Недавно",
+        "groupByBox": "По Box",
+        "groupConversations": "Разговори",
+        "linksBrowser": "Прегледач",
+        "linksRerun": "{brand}",
+        "language": "Језик",
+        "notifications": "Обавештења",
+        "pushOff": "Push искључен",
+        "storage": "Складиште",
+        "computers": "Рачунари",
+        "contactSupport": "Контактирај подршку",
+        "privacy": "Политика приватности",
+        "terms": "Услови коришћења",
+        "version": "Верзија",
+        "environment": "Окружење",
+        "signOut": "Одјави се",
+        "deleteAccount": "Избриши налог",
+        "server": "Сервер",
+        "voice": "Глас за позиве",
+        "microphone": "Микрофон",
+        "microphoneSystem": "Аутоматски",
+        "appLock": "Закључавање",
+        "openLinks": "Отварај линкове",
+        "coworkerList": "Листа колега",
+        "email": "Имејл"
+    },
+    "notifications": {
+        "title": "Обавештења",
+        "saveFailed": "Чување није успело",
+        "tryAgainShortly": "Покушај поново за који тренутак.",
+        "loadFailed": "Учитавање подешавања није успело. Покушај поново за који тренутак.",
+        "push": {
+            "label": "Push обавештења",
+            "off": "Искључено",
+            "turnOn": "Укључи",
+            "openSettings": "{platform, select, android {Отвори Android подешавања} other {Отвори iOS подешавања}}",
+            "footnote": "{platform, select, android {Ништа од овога не стиже на овај телефон док је push искључен.} other {Ништа од овога не стиже на овај iPhone док је push искључен.}}",
+            "workspaceOn": "{platform, select, android {Овај телефон звони за {workspace}. Сваки твој радни простор има свој прекидач.} other {Овај iPhone звони за {workspace}. Сваки твој радни простор има свој прекидач.}}",
+            "workspaceOff": "{platform, select, android {Ништа из радног простора {workspace} не стиже на овај телефон док је push овде искључен.} other {Ништа из радног простора {workspace} не стиже на овај iPhone док је push овде искључен.}}"
+        },
+        "channels": {
+            "messages": {
+                "name": "Поруке колега",
+                "description": "Када те колега чека или има нешто да ти каже."
+            },
+            "silent": {
+                "name": "Завршени задаци",
+                "description": "Када колега заврши задатак, без звука."
+            },
+            "crew": {
+                "name": "Екипа на послу",
+                "description": "Ко ради и ко те чека, на врху док траје."
+            }
+        },
+        "scopeTitle": "Обавештења за мене",
+        "recommended": "Препоручено",
+        "scopes": {
+            "everything": {
+                "label": "Све",
+                "detail": "Свако извршавање у радном простору, ко год да га покрене."
+            },
+            "mine": {
+                "label": "Моја извршавања и што пратим",
+                "detail": "Извршавања која покрећем, разговори у којима учествујем, колеге које пратим."
+            },
+            "needed": {
+                "label": "Само када се чека на мене",
+                "detail": "Питања, одобрења и грешке у мојим извршавањима. Завршено извршавање се не оглашава."
+            },
+            "nothing": {
+                "label": "Ништа",
+                "detail": "Сандуче отварам по потреби."
+            }
+        },
+        "email": {
+            "label": "Имејл",
+            "footnote": "Када се чека на тебе, а ниси ту. Један имејл по догађају, никад више од 3 дневно."
+        },
+        "perCoworker": {
+            "title": "По колеги",
+            "add": "Додај колегу",
+            "pickTitle": "Свако извршавање овог колеге стиже до тебе",
+            "cancel": "Откажи",
+            "empty": "Све колеге прате правило изнад.",
+            "detail": "Подешава се и у детаљима сваког колеге.",
+            "rowLabel": "{name}, {value}",
+            "followsTasks": "Прати задатке",
+            "yourSetting": "Твоје подешавање"
+        },
+        "accountEmails": {
+            "title": "Имејлови о налогу",
+            "billing": "Пробни период и наплата",
+            "product": "Новости о производу"
+        },
+        "modes": {
+            "default": {
+                "label": "Подразумевано",
+                "hint": "Прати твоје подешавање."
+            },
+            "everything": {
+                "label": "Све активности",
+                "hint": "Свако извршавање, ко год да га покрене."
+            },
+            "muted": {
+                "label": "Утишано",
+                "hint": "Ништа. Табла и даље све приказује."
+            }
+        },
+        "coworker": {
+            "title": "Обавештења за {name}",
+            "yourSetting": "Твоје подешавање",
+            "quotedScope": "„{scope}“",
+            "follow": "Прати заказане задатке",
+            "nothingScheduled": "Још ништа није заказано.",
+            "scheduled": "Заказано: {count}. Стижу до тебе као и твоја извршавања.",
+            "reachYou": "Стижу до тебе као и твоја извршавања.",
+            "tasksTitle": "Заказани задаци",
+            "tasksFailed": "Учитавање задатака није успело. Покушај поново за који тренутак.",
+            "taskSwitch": "Обавештења за {name}",
+            "muted": "Утишано: {name}."
+        },
+        "actions": {
+            "approve": "Одобри",
+            "deny": "Одбиј",
+            "answer": "Одговори",
+            "reply": "Одговори",
+            "open": "Отвори",
+            "replyPlaceholder": "Твој одговор",
+            "send": "Пошаљи"
+        },
+        "receipts": {
+            "approve": "Одобрено. {agent} ради на томе.",
+            "deny": "Одбијено. {agent} то неће урадити.",
+            "reply": "Послато. {agent} ради на томе.",
+            "failed": "Није послато: {reason}",
+            "signedOut": "Отвори {brand} да се поново пријавиш.",
+            "fallbackAgent": "Твој колега"
+        }
+    },
+    "storage": {
+        "title": "Складиште",
+        "of": "од {total}",
+        "free": "{percent} · слободно {free}",
+        "measured": "Измерено {ago}",
+        "measuring": "Мерење диска…",
+        "tabs": {
+            "overview": "Преглед",
+            "files": "Највећи фајлови"
+        },
+        "freeNow": "Ослободи {size} сада",
+        "overview": "Шта заузима диск",
+        "kinds": {
+            "coworker": "Колеге",
+            "shared": "Дељени фајлови",
+            "brain": "Brain",
+            "uploads": "Фајлови из разговора",
+            "caches": "Кеш",
+            "logs": "Логови",
+            "system": "Систем"
+        },
+        "hints": {
+            "coworker": "Њихови фајлови, базе, меморија и вештине",
+            "shared": "Дељена фасцикла и база података",
+            "brain": "Странице компаније и дељене вештине",
+            "uploads": "Фајлови послати у разговорима",
+            "caches": "Инсталациони фајлови, поново се преузимају по потреби",
+            "logs": "Записи машине и команди",
+            "system": "Потребно за рад машине"
+        },
+        "parts": {
+            "files": "Фајлови",
+            "database": "База података",
+            "memory": "Меморија",
+            "skills": "Вештине",
+            "browser": "Прегледач"
+        },
+        "otherCoworkers": "Остале колеге",
+        "grew": "+{size} ове недеље",
+        "empty": "Овде нема ничег великог",
+        "clear": "Испразни",
+        "delete": "Избриши",
+        "cancel": "Откажи",
+        "confirm": {
+            "deleteTitle": "Избрисати {name}?",
+            "deleteBody": "Ово ослобађа {size}. Не може да се опозове.",
+            "deleteFolderBody": "Брише се фасцикла и све у њој, што ослобађа {size}. Не може да се опозове.",
+            "clearTitle": "Испразнити {name}?",
+            "clearBody": "Ово ослобађа {size}. Колеге поново преузимају оно што им треба при следећој инсталацији.",
+            "clearLogsBody": "Ово ослобађа {size}."
+        },
+        "freeAdminOnly": "Само администратор радног простора може да ослободи простор.",
+        "freeFailed": "Ослобађање простора није успело. Покушај поново за који тренутак.",
+        "error": {
+            "noEngine": {
+                "title": "Још нема машине",
+                "description": "Складиште се појављује када машина радног простора покрене првог колегу."
+            },
+            "unreachable": {
+                "title": "Складиште тренутно није доступно",
+                "description": "Машина радног простора не одговара. Покушај поново за који тренутак."
+            },
+            "outdated": {
+                "title": "За складиште треба новија машина",
+                "description": "Машина радног простора користи старију верзију. Складиште се појављује после ажурирања."
+            }
+        }
+    },
+    "computers": {
+        "title": "Рачунари",
+        "loadFailed": "Учитавање рачунара није успело",
+        "empty": "Нема повезаних рачунара",
+        "perCoworker": "По колеги",
+        "everyoneElse": "Остале колеге: {mode}",
+        "add": "Додај колегу",
+        "modeOf": "Режим одобравања за {name}",
+        "durationOf": "Колико дуго {name} задржава свој режим",
+        "remove": "Врати на режим рачунара",
+        "modes": {
+            "ask": {
+                "label": "Питај сваки пут",
+                "description": "Свака команда чека одобрење"
+            },
+            "remember": {
+                "label": "Питај, па запамти",
+                "description": "Увек дозволи програм коме верујеш"
+            },
+            "full": {
+                "label": "Пун приступ",
+                "description": "Ради без питања, осим у осетљивим фасциклама"
+            }
+        },
+        "durations": {
+            "none": "Без рока",
+            "hour": "1 сат",
+            "tonight": "До вечерас",
+            "week": "7 дана"
+        },
+        "noEnd": "Без рока",
+        "endsIn": "{unit, select, minute {Истиче за {count} мин} hour {Истиче за {count} ч} other {Истиче за {count} д}}",
+        "ended": "Истекло",
+        "exclusions": "Увек пита",
+        "exclusionPlaceholder": "git push, ~/.ssh…",
+        "stopAsking": "Не питај више за {label}",
+        "managersOnly": "Ово може да промени само администратор или особа која је повезала рачунар",
+        "needsEngine": "Доступно када машина радног простора одговори",
+        "link": "Повежи рачунар",
+        "linkHint": "Отвори овај линк на рачунару да инсталираш {brand}"
+    },
+    "voice": {
+        "title": "Глас за позиве",
+        "phone": "Глас телефона",
+        "preview": "Здраво, овде {name}. Како могу да ти помогнем?",
+        "previewPhone": "Здраво, ово је глас твог телефона. Како могу да ти помогнем?"
+    },
+    "appearance": {
+        "title": "Изглед",
+        "chatTheme": "Тема разговора",
+        "coworkerColor": "Боја колеге",
+        "brandColor": "{brand} љубичаста",
+        "ink": "Мастило",
+        "wallpaper": "Позадина",
+        "wallpaperNone": "Без позадине",
+        "wallpaperMine": "Моја фотографија",
+        "wallpaperChoose": "Изабери",
+        "wallpaperChange": "Промени",
+        "avatar": "Аватар",
+        "avatarSize": "Величина",
+        "avatarBackdrop": "Позадина",
+        "small": "Мала",
+        "medium": "Средња",
+        "large": "Велика",
+        "backdropSystem": "Системска",
+        "backdropNone": "Без позадине",
+        "text": "Текст",
+        "textSize": "Величина текста",
+        "textSmall": "Мала",
+        "textDefault": "Подразумевана",
+        "textLarge": "Велика",
+        "contextGauge": "Мерач контекста",
+        "mode": "Режим",
+        "previewMine1": "Clara још није одговорила на понуду. Можеш ли да јој пишеш?",
+        "previewTheirs1": "Готово. Порука је послата јутрос, одговориће до вечерас.",
+        "previewMine2": "Одлично, хвала!"
+    },
+    "lock": {
+        "title": "Закључавање",
+        "toggle": "{biometry, select, face {Закључај помоћу Face ID} touch {Закључај помоћу Touch ID} fingerprint {Закључај отиском прста} other {Закључај шифром}}",
+        "refused": "{brand} нема приступ функцији Face ID.",
+        "refusedHint": "Дозволи приступ у подешавањима телефона iPhone, па покушај поново.",
+        "openSettings": "Отвори подешавања",
+        "noScreenLock": "Твој телефон нема закључавање екрана.",
+        "after": "Закључај",
+        "immediately": "Одмах",
+        "afterMinutes": "{minutes, plural, one {После # минута} few {После # минута} other {После # минута}}",
+        "afterHour": "После 1 сата",
+        "locked": "Закључано: {brand}",
+        "failed": "{biometry, select, face {Face ID те није препознао.} touch {Touch ID те није препознао.} fingerprint {Отисак прста није препознат.} other {Није успело.}} Покушај поново.",
+        "lockout": "{biometry, select, face {Face ID је блокиран} touch {Touch ID је блокиран} fingerprint {Откључавање отиском је блокирано} other {Откључавање је блокирано}} после превише покушаја. Откључај телефон шифром, па се врати овде.",
+        "unlock": "{biometry, select, face {Откључај помоћу Face ID} touch {Откључај помоћу Touch ID} fingerprint {Откључај отиском прста} other {Откључај}}",
+        "retry": "{biometry, select, face {Пробај Face ID поново} touch {Пробај Touch ID поново} other {Покушај поново}}",
+        "signOut": "Одјави се",
+        "prompt": "Откључај {brand}",
+        "cancel": "Откажи"
+    },
+    "machine": {
+        "title": "Машина",
+        "name": "{size, select, small {Мала машина} medium {Средња машина} large {Велика машина} other {Машина}}",
+        "specs": "{vcpus} vCPU · {memory} GB",
+        "state": {
+            "running": "Ради",
+            "memory": "Мало меморије",
+            "disk": "Диск се пуни",
+            "full": "Пуним капацитетом",
+            "backup": "Резервна копија",
+            "updating": "Ажурира се",
+            "restarting": "Рестартује се",
+            "archived": "Архивирана",
+            "restoring": "Враћа се у рад"
+        },
+        "meter": {
+            "disk": "Диск",
+            "memory": "Меморија",
+            "cpu": "CPU"
+        },
+        "upgrade": "Надогради машину",
+        "update": {
+            "action": "Ажурирај радни простор",
+            "scheduled": "Ажурирање је заказано",
+            "available": "Доступно ажурирање",
+            "failed": "Ажурирање није завршено",
+            "confirmTitle": "Ажурирати радни простор?",
+            "confirmDescription": "Твоја машина се рестартује на неколико секунди. Рад у току се прекида.",
+            "confirm": "Ажурирај"
+        }
+    },
+    "addOns": {
+        "title": "Додаци",
+        "name": {
+            "linkedin": "LinkedIn Pro",
+            "whatsapp": "WhatsApp Pro",
+            "email": "Имејл",
+            "meetings": "Састанци",
+            "slack": "Slack",
+            "telegram": "Telegram",
+            "x": "X"
+        },
+        "hint": {
+            "linkedin": "Тражи клијенте преко LinkedIn",
+            "whatsapp": "Одговарај преко WhatsApp",
+            "email": "Адреса за сваког колегу",
+            "meetings": "Колеге улазе у твоје позиве",
+            "slack": "Колеге улазе у твој Slack",
+            "telegram": "Telegram бот за сваког колегу",
+            "x": "Објави на X"
+        },
+        "accounts": "{count, plural, =0 {Нема} one {# налог} few {# налога} other {# налога}}",
+        "signedOut": "{count, plural, one {# одјављен} few {# одјављена} other {# одјављених}}",
+        "coworkers": "{count, plural, =0 {Нема колега} one {# колега} few {# колеге} other {# колега}}",
+        "connection": "Веза",
+        "usedBy": "Користе",
+        "domain": "Домен",
+        "wakes": "Буди се на",
+        "wakesOn": "Буди се на: {event}",
+        "events": {
+            "message": "Нова порука",
+            "invitationReceived": "Примљена позивница",
+            "invitationAccepted": "Прихваћена позивница",
+            "mail": "Нови имејл",
+            "meetingInvite": "Позивница за састанак",
+            "dm": "Директна порука",
+            "mention": "Помињање",
+            "thread": "Одговор у његовој нити",
+            "reply": "Одговор њему",
+            "command": "Команда"
+        },
+        "cost": {
+            "title": "Трошак",
+            "free": "Бесплатно",
+            "included": "Укључено",
+            "monthly": "Месечно",
+            "credits": "Кредити по употреби",
+            "credit": "{credits, plural, one {# кредит} few {# кредита} other {# кредита}}",
+            "rates": {
+                "post": "Објава",
+                "postWithLink": "Објава са линком",
+                "dm": "Слање DM",
+                "dmRead": "Читање DM",
+                "postRead": "Читање објаве",
+                "userRead": "Читање профила"
+            }
+        },
+        "mailOff": "Овај радни простор не прима имејлове.",
+        "unreached": "Имејл адреса је искључена",
+        "machineOff": "Машина не одговара",
+        "moreOnWeb": "Још подешавања на {host}",
+        "saveFailed": "Чување није успело"
+    },
+    "email": {
+        "title": "Имејл",
+        "domain": "Домен",
+        "coworkers": "Колеге",
+        "status": {
+            "pending": "Чека се DNS",
+            "verified": "Потврђено",
+            "error": "Провера није успела"
+        },
+        "problems": {
+            "records": "Записи још нису ту или нису исправни. Провери их у веб апликацији.",
+            "removed": "Овај домен више није подешен. Уклони га и поново га додај у веб апликацији."
+        }
+    }
+}

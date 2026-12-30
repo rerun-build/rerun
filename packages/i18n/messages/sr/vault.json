@@ -1,0 +1,305 @@
+{
+    "title": "Vault",
+    "description": "Пријави се у апликацију једном, па изабери колеге које је користе.",
+    "row": {
+        "everyone": "Све колеге",
+        "everyoneShort": "Сви",
+        "unused": "Још нема колега",
+        "usedBy": "{names}",
+        "usedByMore": "{names} и још {count, plural, one {# колега} few {# колеге} other {# колега}}"
+    },
+    "status": {
+        "connected": "Повезано",
+        "needsAuth": "Одјављено",
+        "signInRequired": "Потребна је пријава",
+        "needsConfig": "Није подешено"
+    },
+    "health": {
+        "title": "Веза",
+        "test": "Тестирај везу",
+        "testAgain": "Тестирај поново",
+        "testing": "Тестирање…",
+        "stage": {
+            "saved": "Сачувано",
+            "authorized": "Ауторизовано",
+            "connected": "Повезано",
+            "operational": "Ради"
+        },
+        "running": {
+            "authorized": "Провера кључа…",
+            "connected": "Повезивање са сервером…",
+            "operational": "Преузимање листе алата…"
+        },
+        "badge": {
+            "operational": "Ради",
+            "connected": "Повезано",
+            "noTools": "Нема алата",
+            "notTested": "Није тестирано",
+            "noAnswer": "Нема одговора",
+            "failing": "Не ради"
+        },
+        "key": "Кључ",
+        "tools": "{count, plural, one {# алат} few {# алата} other {# алата}}",
+        "coworkers": "{count, plural, =0 {нема колега} one {# колега} few {# колеге} other {# колега}}",
+        "block": {
+            "notSetUp": "Још није подешено.",
+            "signedOut": "Одјављено {when}. Колеге не могу да користе ову везу док се неко поново не пријави.",
+            "neverTested": "Још није тестирано. Покрени тест да видиш да ли колеге могу да користе ову везу.",
+            "noTools": "Сервер одговара, али не наводи ниједан алат: колеге немају шта да позову.",
+            "noCoworker": "Ради, али је још не користи ниједан колега."
+        },
+        "rawError": "Одговор сервера",
+        "testedAgo": "Тестирано {when}",
+        "passedAgo": "Успешно {when}",
+        "signIn": {
+            "rejected": {
+                "title": "{name} не прихвата пријаву.",
+                "detail": "Повежи поново да се пријавиш."
+            },
+            "forbidden": {
+                "detail": "Ова пријава не може да чита твој {name} налог."
+            },
+            "outage": {
+                "detail": "Пријава је сачувана. Покушај поново за минут."
+            }
+        }
+    },
+    "detail": {
+        "signedOut": "Одјављено: колеге не могу да користе {name} док се неко поново не пријави.",
+        "moreScopes": "{count, plural, one {Колеги недостаје # дозвола} few {Колеги недостају # дозволе} other {Колеги недостаје # дозвола}} за {name}. Повежи поново да {count, plural, one {је} few {их} other {их}} одобриш.",
+        "notSetUp": "{name} још није подешено.",
+        "reconnect": "Повежи поново",
+        "changeCredentials": "Промени приступне податке",
+        "replaceValue": "Замени вредност",
+        "replace": "Замени",
+        "valueReplaced": "Вредност је замењена",
+        "everyone": "Све колеге",
+        "everyoneHint": "Добијају га и колеге додате касније.",
+        "coworkers": "Колеге",
+        "noCoworkers": "У овом радном простору још нема колега.",
+        "hiddenCoworkers": "{count, plural, one {# колега} few {# колеге} other {# колега}} у Boxes које не видиш",
+        "variables": "Променљиве",
+        "rename": "Преименуј налог",
+        "accountName": "Назив налога",
+        "namePlaceholder": "Дај назив овом налогу",
+        "renameSecret": "Преименуј тајни податак",
+        "secretName": "Назив тајног податка",
+        "boxHolders": "{count, plural, =0 {Нема га ниједан колега из овог Box} one {Има га {count} од {total}} few {Имају га {count} од {total}} other {Има га {count} од {total}}}",
+        "wholeBox": "Све колеге из {box}"
+    },
+    "delete": {
+        "button": "Избриши",
+        "title": "Избрисати {name}?",
+        "loses": "Ове колеге остају без приступа: {names}.",
+        "nobody": "Не користи га ниједан колега.",
+        "confirm": "Избриши",
+        "deleted": "{name}: избрисано"
+    },
+    "reasons": {
+        "adminOnly": "Ово може само администратор",
+        "manageBox": "Не управљаш Box у ком је овај колега",
+        "manageAny": "За Vault је потребно да управљаш неким Box",
+        "paidAppEveryone": "Плаћена апликација се додељује сваком колеги посебно",
+        "updateBox": "Машина твог радног простора моћи ће да преименује налоге после следећег ажурирања"
+    },
+    "addPage": {
+        "title": "Додај у Vault",
+        "mcp": "MCP сервер",
+        "secret": "Тајни податак",
+        "api": "API"
+    },
+    "errors": {
+        "changeFailed": "Чување измене није успело"
+    },
+    "addSecret": {
+        "name": "Назив",
+        "namePlaceholder": "Stripe live кључ",
+        "variable": "Променљива",
+        "variableHint": "Колеге га читају под овим називом.",
+        "variableInvalid": "Слова, цифре и доње црте, без цифре на почетку",
+        "value": "Вредност",
+        "valueHint": "Више се никада не приказује.",
+        "add": "Додај тајни податак"
+    },
+    "addApi": {
+        "name": "Назив",
+        "namePlaceholder": "API за планирање",
+        "url": "Адреса",
+        "urlHint": "Захтеви остају у оквиру ове адресе.",
+        "urlInvalid": "https:// адреса",
+        "methods": "Дозвољене методе",
+        "auth": "Аутентификација",
+        "authBasic": "Basic",
+        "authBearer": "Bearer токен",
+        "authNone": "Без",
+        "username": "Корисничко име",
+        "password": "Лозинка",
+        "token": "Токен",
+        "add": "Додај API"
+    },
+    "addMcp": {
+        "name": "Назив",
+        "namePlaceholder": "Документација компаније",
+        "target": "Адреса или команда",
+        "targetHint": "https адреса или команда коју машина покреће.",
+        "header": "Заглавље",
+        "headerValue": "Вредност",
+        "variable": "Променљива",
+        "add": "Додај сервер",
+        "addServers": "Додај сервере ({count})",
+        "incomplete": "Сваком серверу дај назив и адресу или команду",
+        "partlyAdded": "{count, plural, one {# сервер је додат, следећи није успео: {reason}} few {# сервера су додата, следећи није успео: {reason}} other {# сервера је додато, следећи није успео: {reason}}}",
+        "addHeader": "Додај заглавље",
+        "auth": {
+            "key": "API кључ",
+            "keyPlaceholder": "Налепи кључ",
+            "keyHint": "Шаље се уз сваки позив. Без пријаве у прегледачу.",
+            "emptyKeyHint": "Остави празно за пријаву из прегледача ако је сервер затражи.",
+            "places": {
+                "bearer": "Authorization: Bearer",
+                "query": "У адреси",
+                "bearerShort": "Bearer",
+                "queryShort": "У URL адреси"
+            },
+            "param": "Назив параметра",
+            "tabs": {
+                "label": "Начин повезивања",
+                "key": "API кључ",
+                "client": "OAuth апликација",
+                "headers": "Заглавља"
+            },
+            "client": {
+                "redirect": "URI за преусмеравање",
+                "redirectHint": "Додај га у OAuth апликацију коју правиш код провајдера.",
+                "copy": "Копирај URI за преусмеравање",
+                "id": "ID клијента",
+                "secret": "Тајни кључ клијента",
+                "methods": {
+                    "post": "Шаље се у телу захтева",
+                    "basic": "HTTP Basic заглавље",
+                    "postShort": "Тело",
+                    "basicShort": "Basic"
+                }
+            }
+        }
+    },
+    "editMcp": {
+        "title": "Сервер",
+        "edit": "Измени",
+        "save": "Сачувај",
+        "cancel": "Откажи",
+        "unchanged": "Непромењено",
+        "incomplete": "Дај серверу назив и адресу или команду"
+    },
+    "paid": {
+        "openInAddons": "Управљај у одељку Додаци",
+        "paused": "Паузирано",
+        "connecting": "Повезивање",
+        "disconnectDescription": "Његове колеге одмах губе {provider} алате. Његов слот остаје у твом плану, слободан за други налог.",
+        "disconnected": "{name}: веза је прекинута"
+    },
+    "list": {
+        "unnamed": "Налог без назива"
+    },
+    "naming": {
+        "title": "Дај назив овом налогу",
+        "label": "Назив налога",
+        "hint": "Овај назив видиш ти и твоје колеге свуда где се појављује {app}, па изабери неки који се јасно разликује.",
+        "work": "Посао",
+        "personal": "Лично",
+        "others": "Твоји други {app} налози",
+        "required": "Дај назив овом налогу.",
+        "taken": "Други {app} налог већ има овај назив.",
+        "save": "Сачувај"
+    },
+    "apps": {
+        "search": "Претражи апликације",
+        "searchTitle": "Претражи",
+        "custom": "Прилагођено",
+        "featured": "Издвојено",
+        "seeAll": "Прикажи све",
+        "connect": "Повежи",
+        "manage": "Управљај",
+        "noMatch": "Нема апликације „{query}“",
+        "signInFirst": "Пријави се",
+        "signIn": "Пријави се поново",
+        "accounts": "Налози",
+        "addAccount": "Додај налог",
+        "coworkers": "Колеге",
+        "whoUses": "Колеге које могу да користе {app}",
+        "moreApps": "{count, plural, one {Још # апликација} few {Још # апликације} other {Још # апликација}}",
+        "categoryHeads": {
+            "productivity": {
+                "title": "Где се посао одвија",
+                "line": "Пошта, календари, документи и ћаскања."
+            },
+            "payments": {
+                "title": "Прати новац",
+                "line": "Плаћања, рачуни и банке."
+            },
+            "ecommerce": {
+                "title": "Води продавницу",
+                "line": "Поруџбине, производи и излози."
+            },
+            "crm": {
+                "title": "Упознај сваког купца",
+                "line": "Контакти, послови и разговори."
+            },
+            "marketing": {
+                "title": "Нека се чује за тебе",
+                "line": "Објаве, кампање и огласи."
+            },
+            "seo": {
+                "title": "Попни се у претрази",
+                "line": "Кључне речи, анализе и позиције."
+            },
+            "analytics": {
+                "title": "Читај бројке",
+                "line": "Саобраћај, продајни токови и коришћење."
+            },
+            "dev": {
+                "title": "Лансирај",
+                "line": "Код, тикети, објављивања и грешке."
+            },
+            "other": {
+                "title": "Све остало",
+                "line": "Још апликација за твоје колеге."
+            }
+        },
+        "toolCount": "{count, plural, one {# алат} few {# алата} other {# алата}}",
+        "toolsChange": "{count, plural, =0 {Сви само читају} one {# од њих прави измене} few {# од њих праве измене} other {# од њих прави измене}}",
+        "installed": "Инсталирано",
+        "categories": "Категорије",
+        "appCount": "{count, plural, one {# апликација} few {# апликације} other {# апликација}}",
+        "results": "{count, plural, =0 {Нема апликација} one {# апликација} few {# апликације} other {# апликација}}",
+        "discover": "Откриј"
+    },
+    "approval": {
+        "title": "Објављивање",
+        "askBeforePosting": "Питај пре објављивања",
+        "askBeforePostingHint": "Колега ти показује шта пише преко ове апликације и чека твоје „да“. Читање пролази без питања."
+    },
+    "usagePrice": {
+        "post": "{count, plural, one {# кредит} few {# кредита} other {# кредита}} по објави"
+    },
+    "creditBilling": {
+        "title": "Наплата",
+        "paidWith": "Плаћа се твојим {brand} кредитима",
+        "usedUp": "Нема више кредита",
+        "buy": "Купи кредите",
+        "billing": "Наплата"
+    },
+    "folderScope": {
+        "title": "Приступ",
+        "wholeDrive": "Цео Drive",
+        "someFolders": "Неке фасцикле",
+        "folderCount": "{count, plural, one {# фасцикла} few {# фасцикле} other {# фасцикли}}",
+        "search": "Претражи фасцикле",
+        "myDrive": "Мој Drive",
+        "myFiles": "Моји фајлови",
+        "empty": "Нема фасцикли",
+        "noResults": "Нема такве фасцикле",
+        "pickOne": "Изабери фасциклу",
+        "failed": "Учитавање фасцикли није успело"
+    }
+}

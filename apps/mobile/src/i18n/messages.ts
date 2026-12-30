@@ -144,6 +144,24 @@ import bgMobileSettings from '@rerun/i18n/messages/bg/mobileSettings.json'
 import bgMobileSteps from '@rerun/i18n/messages/bg/mobileSteps.json'
 import bgSubRuns from '@rerun/i18n/messages/bg/subRuns.json'
 import bgTools from '@rerun/i18n/messages/bg/tools.json'
+import srChatErrors from '@rerun/i18n/messages/sr/chatErrors.json'
+import srErrors from '@rerun/i18n/messages/sr/errors.json'
+import srMobileAuth from '@rerun/i18n/messages/sr/mobileAuth.json'
+import srMobileBilling from '@rerun/i18n/messages/sr/mobileBilling.json'
+import srMobileCards from '@rerun/i18n/messages/sr/mobileCards.json'
+import srMobileChat from '@rerun/i18n/messages/sr/mobileChat.json'
+import srMobileCommon from '@rerun/i18n/messages/sr/mobileCommon.json'
+import srMobileConnectors from '@rerun/i18n/messages/sr/mobileConnectors.json'
+import srMobileCoworker from '@rerun/i18n/messages/sr/mobileCoworker.json'
+import srMobileHitl from '@rerun/i18n/messages/sr/mobileHitl.json'
+import srMobileBrain from '@rerun/i18n/messages/sr/mobileBrain.json'
+import srMobileHome from '@rerun/i18n/messages/sr/mobileHome.json'
+import srMobileOnboarding from '@rerun/i18n/messages/sr/mobileOnboarding.json'
+import srMobileProviders from '@rerun/i18n/messages/sr/mobileProviders.json'
+import srMobileSettings from '@rerun/i18n/messages/sr/mobileSettings.json'
+import srMobileSteps from '@rerun/i18n/messages/sr/mobileSteps.json'
+import srSubRuns from '@rerun/i18n/messages/sr/subRuns.json'
+import srTools from '@rerun/i18n/messages/sr/tools.json'
 import zhChatErrors from '@rerun/i18n/messages/zh/chatErrors.json'
 import zhErrors from '@rerun/i18n/messages/zh/errors.json'
 import zhMobileAuth from '@rerun/i18n/messages/zh/mobileAuth.json'
@@ -363,10 +381,11 @@ const japanese = { chatErrors: jaChatErrors, errors: jaErrors, mobileAuth: jaMob
 const italian = { chatErrors: itChatErrors, errors: itErrors, mobileAuth: itMobileAuth, mobileBilling: itMobileBilling, mobileCards: itMobileCards, mobileChat: itMobileChat, mobileCommon: itMobileCommon, mobileConnectors: itMobileConnectors, mobileCoworker: itMobileCoworker, mobileHitl: itMobileHitl, mobileBrain: itMobileBrain, mobileHome: itMobileHome, mobileOnboarding: itMobileOnboarding, mobileProviders: itMobileProviders, mobileSettings: itMobileSettings, mobileSteps: itMobileSteps, subRuns: itSubRuns, tools: itTools }
 const russian = { chatErrors: ruChatErrors, errors: ruErrors, mobileAuth: ruMobileAuth, mobileBilling: ruMobileBilling, mobileCards: ruMobileCards, mobileChat: ruMobileChat, mobileCommon: ruMobileCommon, mobileConnectors: ruMobileConnectors, mobileCoworker: ruMobileCoworker, mobileHitl: ruMobileHitl, mobileBrain: ruMobileBrain, mobileHome: ruMobileHome, mobileOnboarding: ruMobileOnboarding, mobileProviders: ruMobileProviders, mobileSettings: ruMobileSettings, mobileSteps: ruMobileSteps, subRuns: ruSubRuns, tools: ruTools }
 const bulgarian = { chatErrors: bgChatErrors, errors: bgErrors, mobileAuth: bgMobileAuth, mobileBilling: bgMobileBilling, mobileCards: bgMobileCards, mobileChat: bgMobileChat, mobileCommon: bgMobileCommon, mobileConnectors: bgMobileConnectors, mobileCoworker: bgMobileCoworker, mobileHitl: bgMobileHitl, mobileBrain: bgMobileBrain, mobileHome: bgMobileHome, mobileOnboarding: bgMobileOnboarding, mobileProviders: bgMobileProviders, mobileSettings: bgMobileSettings, mobileSteps: bgMobileSteps, subRuns: bgSubRuns, tools: bgTools }
+const serbian = { chatErrors: srChatErrors, errors: srErrors, mobileAuth: srMobileAuth, mobileBilling: srMobileBilling, mobileCards: srMobileCards, mobileChat: srMobileChat, mobileCommon: srMobileCommon, mobileConnectors: srMobileConnectors, mobileCoworker: srMobileCoworker, mobileHitl: srMobileHitl, mobileBrain: srMobileBrain, mobileHome: srMobileHome, mobileOnboarding: srMobileOnboarding, mobileProviders: srMobileProviders, mobileSettings: srMobileSettings, mobileSteps: srMobileSteps, subRuns: srSubRuns, tools: srTools }
 
 export type MobileMessages = typeof english
 
-const PACKS: Record<Locale, Partial<Record<keyof MobileMessages, object>>> = { en: english, fr: french, es: spanish, pt: portuguese, de: german, tr: turkish, ar: arabic, zh: chinese, 'zh-TW': taiwanese, he: hebrew, ko: korean, ro: romanian, uk: ukrainian, nl: dutch, vi: vietnamese, ja: japanese, it: italian, ru: russian, bg: bulgarian }
+const PACKS: Record<Locale, Partial<Record<keyof MobileMessages, object>>> = { en: english, fr: french, es: spanish, pt: portuguese, de: german, tr: turkish, ar: arabic, zh: chinese, 'zh-TW': taiwanese, he: hebrew, ko: korean, ro: romanian, uk: ukrainian, nl: dutch, vi: vietnamese, ja: japanese, it: italian, ru: russian, bg: bulgarian, sr: serbian }
 
 const merged = new Map<string, MobileMessages>()
 

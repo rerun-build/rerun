@@ -1,0 +1,1439 @@
+{
+    "credits": "{count, plural, one {# кредит} few {# кредита} other {# кредита}}",
+    "plan": {
+        "billed": {
+            "monthly": "{price}/мес.",
+            "yearly": "{price}/год."
+        },
+        "yourRenewal": "следеће обнове",
+        "status": {
+            "ends": "Истиче {date}"
+        },
+        "success": {
+            "done": "Готово",
+            "backOnTitle": "Pro је поново активан",
+            "backOnBody": "Твој план се обнавља {date}."
+        },
+        "acceptTerms": "Прво прихвати услове",
+        "pleaseWait": "Сачекај",
+        "nextInvoice": "Следећи рачун",
+        "overview": {
+            "title": "Наплата",
+            "invoices": "Рачуни",
+            "viewAll": "Прикажи све",
+            "creditUsage": "Потрошња кредита",
+            "creditsLeft": "Преостало: {credits}"
+        },
+        "change": {
+            "changeScheduledTitle": "Промена је заказана",
+            "changeToSlots": "Промени на {count, plural, one {<n></n> слот за {provider}} few {<n></n> слота за {provider}} other {<n></n> слотова за {provider}}}",
+            "changeAppSlots": "Промени слотове за апликације",
+            "dueTodayTaxIncluded": "За плаћање данас, са порезом",
+            "from": "Од {date}",
+            "until": "До {date}",
+            "keepMyPlan": "Задржи мој план",
+            "confirmAndPay": "Потврди и плати",
+            "scheduleFor": "Примени од {date}",
+            "nothingToday": "Данас се ништа не наплаћује."
+        },
+        "cancelPending": {
+            "endOfPeriod": "краја периода",
+            "resumeFailed": "Настављање плана није успело"
+        },
+        "card": {
+            "notSaved": "Картица није сачувана"
+        },
+        "pastDue": {
+            "declinedOn": "Твоја уплата од {amount} је одбијена {date}.",
+            "lastDeclined": "Твоја последња уплата је одбијена.",
+            "paused": "Твој радни простор је паузиран и враћа се чим уплата прође.",
+            "keepRunning": "Плати сада да би твој радни простор наставио да ради.",
+            "cta": "Ажурирај картицу и плати"
+        },
+        "invoices": {
+            "loadFailed": "Учитавање рачуна није успело",
+            "status": {
+                "draft": "Нацрт",
+                "open": "Неплаћен",
+                "uncollectible": "Ненаплатив",
+                "void": "Поништен"
+            }
+        },
+        "credit": {
+            "addedTitle": "Кредити су додати",
+            "addedBody": "{count, plural, one {# кредит је} few {# кредита су} other {# кредита је}} у твом радном простору. Кредити никад не истичу, а твоје колеге настављају посао тамо где је стао.",
+            "title": "Купи {brand} кредите",
+            "checkoutFootnote": "Плаћаш на безбедној Stripe страници, па се враћаш овде."
+        }
+    },
+    "lifetime": {
+        "badge": "Доживотно",
+        "title": "Rerun Lifetime",
+        "subtitle": "Неограничен број колега · платиш једном, твоје заувек",
+        "appsDescription": "Додатне супермоћи за твоје колеге, наплаћују се месечно, одвојено од доживотне понуде.",
+        "overview": {
+            "deal": "Доживотна понуда",
+            "paidOnce": "Плаћено једном",
+            "apps": "Апликације",
+            "aiProviders": "AI провајдери",
+            "machine": "Машина"
+        },
+        "slots": {
+            "oneOnCheckout": "Један слот уз прву уплату, остале додајеш одмах после",
+            "oneDuringTrial": "Један слот по апликацији у пробном периоду",
+            "slotLine": "{count, plural, one {# слот за {provider}} few {# слота за {provider}} other {# слотова за {provider}}}",
+            "freeThen": "Бесплатно {days, plural, one {# дан} few {# дана} other {# дана}}, затим {price}",
+            "monthlyBill": "Апликације, месечно",
+            "billedToday": "Данас се наплаћује остатак месеца, затим месечно са осталим слотовима.",
+            "freeDuringTrial": "Бесплатно до краја пробног периода, затим се наплаћује месечно.",
+            "continueToPayment": "Настави на плаћање",
+            "confirm": "Потврди",
+            "addedTitle": "Слотови су додати",
+            "addedBody": "Повежи налог у апликацији да почну да раде.",
+            "scheduledBody": "Враћени слотови могу да се користе до {date}, а онда нестају са рачуна."
+        }
+    },
+    "apps": {
+        "title": "Апликације",
+        "description": "Додатне супермоћи за твоје колеге, на истом рачуну као и твој план.",
+        "unit": {
+            "monthly": "/мес.",
+            "yearly": "/год."
+        },
+        "lessReason": {
+            "freeUntil": "Бесплатно до {date}",
+            "loading": "Учитавање твојих налога",
+            "disconnectFirst": "Прво прекини везу налога: {app}"
+        },
+        "free": "Бесплатно",
+        "slots": {
+            "none": "Још нема слотова",
+            "used": "{total, plural, one {Користи се <used></used> од <n></n> слота} few {Користи се <used></used> од <n></n> слота} other {Користи се <used></used> од <n></n> слотова}}",
+            "count": "{total, plural, one {<n></n> слот} few {<n></n> слота} other {<n></n> слотова}}",
+            "lineMonthly": "<slots></slots>, {price}/мес. по слоту",
+            "lineYearly": "<slots></slots>, {price}/год. по слоту"
+        },
+        "trial": {
+            "free": "<b>1 слот бесплатно до {date}</b>, затим {price}",
+            "withPaid": "{count, plural, one {<trial></trial>, плус <n></n> плаћени слот} few {<trial></trial>, плус <n></n> плаћена слота} other {<trial></trial>, плус <n></n> плаћених слотова}}",
+            "withPaidInUse": "{count, plural, one {<trial></trial>, плус <n></n> плаћени слот (у употреби: <inUse></inUse>)} few {<trial></trial>, плус <n></n> плаћена слота (у употреби: <inUse></inUse>)} other {<trial></trial>, плус <n></n> плаћених слотова (у употреби: <inUse></inUse>)}}"
+        },
+        "lessAria": "Један слот мање за {provider}",
+        "moreAria": "Један слот више за {provider}",
+        "leaving": "{count, plural, one {# слот важи само до {date}} few {# слота важе само до {date}} other {# слотова важи само до {date}}}"
+    },
+    "business": {
+        "noAddress": "Прво додај картицу",
+        "title": "Подаци о фирми",
+        "add": "Додај",
+        "saved": "Подаци о фирми су сачувани",
+        "removeFailed": "Уклањање броја није успело",
+        "removed": "Број је уклоњен",
+        "noTaxId": "Stripe не прима порески број: {country}.",
+        "nameLabel": "Назив фирме",
+        "typeLabel": "Врста",
+        "euVat": "ПДВ у ЕУ",
+        "field": {
+            "vat": "ПДВ број",
+            "taxId": "Порески број"
+        },
+        "confirm": {
+            "title": "Уклонити овај број?",
+            "description": "Неће се приказивати на следећим рачунима.",
+            "confirm": "Уклони"
+        },
+        "removeNumber": "Уклони број",
+        "footnote": "Приказује се на следећим рачунима.",
+        "status": {
+            "verified": "Потврђен",
+            "pending": "Проверава се",
+            "unverified": "Није потврђен"
+        }
+    },
+    "dialog": {
+        "title": "Наплата",
+        "adminOnly": {
+            "title": "Наплатом управља администратор",
+            "description": "Замоли администратора овог радног простора да промени план или дода кредите.",
+            "gotIt": "Разумем"
+        },
+        "error": {
+            "title": "Учитавање плана није успело",
+            "description": "Stripe не одговара. Твоја претплата је нетакнута, покушај поново за који тренутак.",
+            "retry": "Покушај поново"
+        }
+    },
+    "postPayment": {
+        "title": "Све је спремно",
+        "ready": {
+            "place": "Твој план је активан. Постави „{title}“ на своју таблу.",
+            "setUp": "Твој план је активан. Желиш ли да подесиш „{title}“?",
+            "first": "Твој план је активан. Желиш ли да оживиш свог првог колегу?"
+        },
+        "finalizing": "Завршавамо твоју претплату, траје само тренутак.",
+        "button": {
+            "placeOne": "Постави свог колегу",
+            "placeMany": "{count, plural, one {Постави свог # колегу} few {Постави своје # колеге} other {Постави својих # колега}}",
+            "placingOne": "Постављање твог колеге",
+            "placingMany": "{count, plural, one {Постављање # колеге} few {Постављање # колеге} other {Постављање # колега}}",
+            "startOne": "Покрени свог колегу",
+            "startMany": "{count, plural, one {Покрени свог # колегу} few {Покрени своје # колеге} other {Покрени својих # колега}}",
+            "startingOne": "Покретање твог колеге",
+            "startingMany": "{count, plural, one {Покретање # колеге} few {Покретање # колеге} other {Покретање # колега}}",
+            "finalizing": "Завршавање претплате"
+        }
+    },
+    "checkout": {
+        "trialEndFallback": "на крају пробног периода",
+        "badge": {
+            "freeTrial": "Пробни период",
+            "freeTrialEndsToday": "Пробни период · до данас",
+            "freeTrialDaysLeft": "Пробни период · {count, plural, one {још # дан} few {још # дана} other {још # дана}}",
+            "trialDays": "Бесплатно {days, plural, one {# дан} few {# дана} other {# дана}}",
+            "complimentary": "Приступ на поклон",
+            "paused": "Паузирано",
+            "pausedUntil": "Паузирано · чува се до {date}",
+            "yourCoworker": "Твој колега",
+            "parkedMany": "{title} · {count, plural, one {# колега} few {# колеге} other {# колега}}"
+        },
+        "timeline": {
+            "today": "Данас",
+            "anytime": "Било када",
+            "cancelTitle": "Откажи једним кликом",
+            "noNotice": "Без отказног рока",
+            "reminderDayBefore": "Подсетник дан раније",
+            "proStarts": "Pro почиње",
+            "unlimitedCoworkers": "Неограничен број колега",
+            "nextInvoice": "Следећи рачун",
+            "billedExclVat": "<billed></billed>, без ПДВ-а",
+            "trialEndsProStarts": "Крај пробе, Pro почиње",
+            "chargedToday": "<billed></billed> се наплаћује данас, неограничен број колега",
+            "trialRunning": "Пробни период траје",
+            "zeroToday": "$0 данас",
+            "trialEnds": "Крај пробног периода",
+            "nothingCharged": "Ништа се не наплаћује",
+            "reminder": "Подсетник имејлом",
+            "reminderDetail": "Дан раније, да на миру одлучиш",
+            "firstCharge": "{charge}, откажи пре тога и не плаћаш ништа",
+            "trialStarts": "Почетак пробног периода",
+            "trialStartsDetail": "$0 данас, {agents, plural, one {# колега} few {# колеге} other {# колега}} и {credits, plural, one {# кредит} few {# кредита} other {# кредита}} за AI",
+            "proStartsDetail": "Наплаћује се {charge}, неограничен број колега и {credits, plural, one {# кредит} few {# кредита} other {# кредита}} месечно",
+            "restoreStarts": "Враћање почиње",
+            "restoreDetail": "Колеге се враћају за минут",
+            "installs": "Инсталира се",
+            "placedCount": "{count, plural, one {# колега постављен} few {# колеге постављене} other {# колега постављено}}",
+            "placedOnBoard": "Постављено на твоју таблу"
+        },
+        "variants": {
+            "startTrial": {
+                "title": "Започни бесплатни пробни период",
+                "subtitle": "Картица је обавезна, $0 данас. {price} се наплаћује {date}, осим ако откажеш раније.",
+                "cta": "Започни пробни период",
+                "footnote": "$0 данас. Шаљемо ти имејл дан пре прве наплате ({date}), а отказујеш једним кликом."
+            },
+            "trialCardless": {
+                "title": "Надогради на Pro",
+                "subtitle": "Све што је настало током пробног периода остаје и ради даље.",
+                "cta": "Заврши пробу и претплати се"
+            },
+            "trialCard": {
+                "title": "Твој пробни период",
+                "subtitle": "Данас ништа не плаћаш. Pro сам почиње {date}.",
+                "subtitleWithReminder": "Данас ништа не плаћаш. Pro сам почиње {date}, а дан раније ти шаљемо имејл.",
+                "subtitleCancelled": "Пробни период је отказан. Твоје колеге престају да раде {date} и ништа се не наплаћује.",
+                "cta": "Надогради на Pro сада"
+            },
+            "trialCardPayNow": {
+                "title": "Надогради на Pro",
+                "subtitle": "Током пробног периода {agents, plural, one {ради # колега} few {раде # колеге} other {ради # колега}}. Покрени Pro сада за неограничен број колега или пусти да пробни период сам пређе у Pro {date}.",
+                "cta": "Заврши пробу и покрени Pro сада",
+                "footnote": "Овим се твој бесплатни пробни период завршава данас. Ако не желиш ништа да платиш данас, задржи пробни период: Pro сам почиње {date}."
+            },
+            "creditLocked": {
+                "title": "{brand} кредити стижу уз Pro",
+                "titleCoworker": "Настави уз Pro",
+                "subtitle": "Кредити из пробног периода ({trialCredits, number}) су потрошени. Pro сваког месеца укључује {credits, plural, one {# кредит} few {# кредита} other {# кредита}}, а још можеш да додаш било када.",
+                "subtitleCoworker": "{coworker} наставља посао тамо где је стао.",
+                "cta": "Заврши пробу и претплати се",
+                "ctaCoworker": "Плати и настави",
+                "payCta": "Плати {amount} и настави",
+                "footnote": "Ако ово затвориш, ништа се не наплаћује. Твој пробни период остаје исти."
+            },
+            "noPlan": {
+                "title": "Претплати се на Pro",
+                "subtitle": "Неограничен број колега, једна цена. Откажи било када.",
+                "cta": "Претплати се"
+            },
+            "complimentary": {
+                "title": "Претплати се на Pro",
+                "subtitle": "Твој радни простор има приступ на поклон. Претплати се да поврх тога додаш кредите.",
+                "cta": "Претплати се"
+            },
+            "paused": {
+                "title": "Поново покрени Pro",
+                "subtitle": "Твоје колеге, меморије и фајлови су архивирани. Враћају се у потпуно истом стању.",
+                "cta": "Поново покрени Pro"
+            },
+            "template": {
+                "title": "Узми Pro да га инсталираш",
+                "subtitle": "Шаблон чека. Стиже на твоју таблу чим се претплатиш.",
+                "cta": "Претплати се"
+            }
+        },
+        "refusal": {
+            "unchanged": "{message} Твој пробни период је непромењен.",
+            "nothingCharged": "{message} Ништа није наплаћено и твој пробни период је непромењен."
+        },
+        "usageBack": {
+            "trial": "Пробни период",
+            "back": "Назад"
+        },
+        "pastInvoices": "Претходни рачуни",
+        "success": {
+            "plan": "План",
+            "planValue": "Pro · Неограничен број колега",
+            "nextInvoice": "Следећи рачун",
+            "backToBoard": "Назад на моју таблу",
+            "lastDayFallback": "последњег дана пробног периода",
+            "placeCoworkers": "{count, plural, one {Постави # колегу} few {Постави # колеге} other {Постави # колега}}",
+            "placeOnBoard": "Постави на моју таблу",
+            "startCoworker": "Покрени мог колегу",
+            "paid": {
+                "title": "Имаш Pro",
+                "body": "Потврда о уплати стиже имејлом."
+            },
+            "cardSaved": {
+                "title": "Картица је сачувана",
+                "body": "Твој пробни период траје даље. Pro почиње {date}, а са ове картице се наплаћује {charge}."
+            },
+            "trialStarted": {
+                "title": "Твој пробни период је почео",
+                "body": "Данас се ништа не наплаћује. {charge} се наплаћује {date}, осим ако откажеш раније.",
+                "cta": "Направи моје колеге"
+            },
+            "restoring": {
+                "title": "Лепо је видети те опет",
+                "body": "Твој радни простор се враћа. Твоје колеге се буде за отприлике минут."
+            },
+            "creditUnlocked": {
+                "body": "{coworker} може да настави задатак. Потврда о уплати стиже имејлом.",
+                "bodyNoCoworker": "Твој колега може да настави задатак. Потврда о уплати стиже имејлом.",
+                "credits": "Кредити",
+                "creditsValue": "{credits, plural, one {# кредит} few {# кредита} other {# кредита}} месечно",
+                "coworkers": "Колеге",
+                "coworkersValue": "Неограничено",
+                "resume": "Настави задатак"
+            }
+        },
+        "pay": {
+            "tryAgain": "Покушај поново",
+            "trialRefused": "Ова картица је већ имала пробни период",
+            "trialRefusedDescription": "И даље можеш да се претплатиш, уз наплату данас.",
+            "genericError": "Нешто није у реду",
+            "acceptTerms": "Прво прихвати услове",
+            "updateFailed": "Ажурирање плана није успело",
+            "stillUpdating": "Твој план се још ажурира",
+            "pleaseWait": "Сачекај",
+            "freeFor": "{brand} Pro, бесплатно {days, plural, one {# дан} few {# дана} other {# дана}}",
+            "subscribe": "Претплати се на {brand} Pro",
+            "dueToday": "за плаћање данас",
+            "perYear": "годишње",
+            "perMonth": "месечно",
+            "thenPerMonth": "Затим <amount></amount> месечно, без ПДВ-а.",
+            "authorize": "Претплатом овлашћујеш Rerun да ти наплаћује док не откажеш."
+        },
+        "card": {
+            "exclVat": "Без ПДВ-а, који се рачуна према твојој адреси.",
+            "payLaterFootnote": "Ако платиш сада, твој бесплатни пробни период се завршава данас и овлашћујеш Rerun да ти наплаћује док не откажеш. Желиш ли ипак да довршиш пробни период? <later></later>",
+            "saving": "Чување…",
+            "payOn": "Плати {date}",
+            "payOnLastDay": "Плати последњег дана"
+        },
+        "cardOnFile": {
+            "back": "Твој пробни период",
+            "title": "Покрени Pro данас",
+            "header": "Заврши пробу, покрени {brand} Pro",
+            "tax": "Порез",
+            "taxFromAddress": "Порез, према твојој адреси",
+            "dueToday": "За плаћање данас",
+            "change": "Промени"
+        },
+        "cancelTrial": "Откажи пробни период",
+        "referral": {
+            "trial": "Пробни период",
+            "trialValue": "{days, plural, one {# дан бесплатно} few {# дана бесплатно} other {# дана бесплатно}}",
+            "invitedBy": "Позивница од: {name}",
+            "invitedByFriend": "Позивница од пријатеља",
+            "secondMonthFree": "2. месец бесплатно"
+        },
+        "trial": {
+            "title": "Твој пробни период",
+            "included": "Укључено",
+            "includedValue": "{agents, plural, one {# колега} few {# колеге} other {# колега}} и {credits, plural, one {# кредит} few {# кредита} other {# кредита}}",
+            "slots": "{count, plural, one {Слот за {provider} × #} few {Слотови за {provider} × #} other {Слотови за {provider} × #}}",
+            "slotPriceMonthly": "$0 сада, {amount}/мес. од {date}",
+            "slotPriceYearly": "$0 сада, {amount}/год. од {date}",
+            "ends": "Крај пробног периода",
+            "reminder": "Подсетник имејлом",
+            "firstCharge": "Прва наплата",
+            "firstChargeValue": "<charge></charge>, {date}",
+            "cancelBefore": "Ако откажеш раније, ништа се не наплаћује. Прва наплата је {date}, а твоје колеге раде до тада.",
+            "continue": "Настави мој пробни период"
+        },
+        "trialCancelled": {
+            "resumeFailed": "Настављање пробног периода није успело",
+            "title": "Твој пробни период истиче",
+            "unit": "ништа се не наплаћује",
+            "body": "Пробни период је отказан. Твоје колеге раде до тада и ништа се не наплаћује.",
+            "resume": "Настави мој пробни период"
+        },
+        "paneError": "Отварање обрасца за плаћање није успело"
+    },
+    "parts": {
+        "interval": {
+            "monthly": "Месечно",
+            "yearly": "Годишње",
+            "perYear": "<amount></amount>/год.",
+            "perMonth": "<amount></amount>/мес."
+        },
+        "features": {
+            "runs": "<b>Неограничена извршавања</b>, 24/7",
+            "models": "<b>Паметни модели</b> су укључени",
+            "autopilot": "<b>Аутопилот</b> за твој посао",
+            "trial": {
+                "agents": "<b>{count, plural, one {# колега} few {# колеге} other {# колега}}</b> током пробног периода, неограничено уз Pro",
+                "teammates": "Позови <b>свој тим</b> од првог дана",
+                "credit": "<b>{credits, plural, one {# кредит} few {# кредита} other {# кредита}} за AI</b>, затим {monthly, number} месечно"
+            },
+            "pro": {
+                "agents": "<b>Неограничен број колега</b> на послу",
+                "teammates": "Позови <b>цео свој тим</b>",
+                "credit": "<b>{credits, plural, one {# кредит} few {# кредита} other {# кредита}} за AI</b> месечно"
+            },
+            "lifetime": {
+                "ownAi": "Ради на <b>твом AI</b>",
+                "credit": "<b>{brand} кредити</b> кад ти затребају"
+            }
+        },
+        "plan": {
+            "title": "План Pro",
+            "freeTrialLine": "Пробни период, па неограничено колега",
+            "freeTrialShort": "Пробни период",
+            "unlimited": "Неограничен број колега",
+            "billedYearly": "наплаћује се <amount></amount> годишње",
+            "billedMonthly": "наплаћује се месечно",
+            "forDays": "{days, plural, one {за # дан} few {за # дана} other {за # дана}}",
+            "perMonth": "месечно"
+        },
+        "showTestimonial": "Прикажи {company}",
+        "quoted": "„{quote}“",
+        "cardOnFile": "Сачувана картица",
+        "promo": {
+            "add": "Додај промо код",
+            "label": "Промо код",
+            "apply": "Примени",
+            "remove": "Уклони промо код"
+        },
+        "backToPlan": "План",
+        "terms": "Прихватам <terms>Услове</terms> и тражим да Rerun почне одмах. Ако сам потрошач, моје право на одустанак престаје чим услуга почне.",
+        "lifetime": {
+            "title": "Доживотна понуда",
+            "line": "Неограничен број колега · плаћено једном",
+            "paidOnce": "Плаћено једном",
+            "forGood": "твоје заувек"
+        },
+        "included": "Шта је укључено ({count})"
+    },
+    "stripe": {
+        "orPayWithCard": "или плати картицом",
+        "percentOff": "{percent}% попуста",
+        "amountOff": "{amount} попуста"
+    },
+    "perks": {
+        "feature": "Функција",
+        "trial": "Пробни период",
+        "pro": "Pro",
+        "rows": {
+            "credits": {
+                "title": "AI потрошња",
+                "trial": "{credits, plural, one {# кредит} few {# кредита} other {# кредита}}, једном",
+                "pro": "{credits, plural, one {# кредит} few {# кредита} other {# кредита}} сваког месеца"
+            },
+            "coworkers": {
+                "title": "Колеге",
+                "trial": "Активно: {count}",
+                "pro": "Неограничено"
+            },
+            "team": {
+                "title": "Чланови тима",
+                "trial": "Само ти",
+                "pro": "Позови цео свој тим"
+            }
+        },
+        "headlines": {
+            "credits": "{credits, plural, one {# кредит/мес.} few {# кредита/мес.} other {# кредита/мес.}}",
+            "coworkers": "Неограничен број колега",
+            "team": "Позови свој тим"
+        }
+    },
+    "cancel": {
+        "toasts": {
+            "openFailed": "Отварање отказивања није успело",
+            "remindFailed": "Постављање подсетника није успело",
+            "claimFailed": "Примена понуде није успела",
+            "cancelFailed": "Отказивање претплате није успело",
+            "resumeFailed": "Настављање претплате није успело",
+            "trialResumed": "Твој пробни период је настављен",
+            "subscriptionResumed": "Твоја претплата је поново активна"
+        },
+        "header": {
+            "goodbyeTitle": "Још размишљаш? Одлучи {date}",
+            "goodbyeTrialDescription": "Нека твој пробни период траје. Шаљемо ти имејл дан пре прве наплате.",
+            "goodbyePaidDescription": "Нека твоје колеге раде даље. Шаљемо ти имејл недељу дана пре наплате, па и тада можеш да откажеш.",
+            "sunkTrialTitle": "Твоје колеге су већ подешене",
+            "sunkTrialDescription": "Најтежи део је готов. Ако сада одеш, твоје колеге престају да раде.",
+            "sunkPaidTitle": "Ово је већ плаћено",
+            "sunkPaidDescription": "У сваком случају је твоје до {date}. Кредити које не потрошиш нестају тада.",
+            "reasonTitle": "Зашто одлазиш?",
+            "reasonDescription": "Својим речима. Тако знамо шта прво да поправимо.",
+            "offerDescription": "Док спава, ништа се не наплаћује и ништа се не губи.",
+            "farewellTitle": "Твоје колеге ће утихнути {date}",
+            "farewellDescription": "Распореди се више не покрећу, а твој радни простор се паузира.",
+            "claimedTitle": "Хвала што остајеш",
+            "claimedDescription": "Твоје колеге нису ни престајале да раде.",
+            "remindedTitle": "Подсетићемо те {date}",
+            "remindedDescription": "До тада се ништа не мења. Твоје колеге раде даље.",
+            "cancelledTitle": "Отказивање је потврђено",
+            "cancelledDescription": "Више ти се ништа не наплаћује. Твоје колеге раде до {date}.",
+            "offerTrialDescription": "Твој пробни период и твоје колеге остају тачно такви какви јесу.",
+            "pausedTitle": "Твој радни простор иде на паузу",
+            "pausedDescription": "Током паузе се ништа не наплаћује."
+        },
+        "offerTitle": {
+            "too_expensive": "Направи паузу уместо да плаћаш",
+            "unused": "Паузирај док ти не затреба",
+            "too_complex": "Паузирај, па се врати касније",
+            "low_quality": "Жао нам је што те је изневерило",
+            "missing_features": "Новине стижу сваке недеље",
+            "switched_service": "Пре него што пређеш",
+            "other": "Пре него што одеш"
+        },
+        "comeback": {
+            "coming_back": "Враћам се!",
+            "maybe": "Можда се вратим.",
+            "not_coming_back": "Вероватно не."
+        },
+        "reason": {
+            "field": "Због чега одлазиш?",
+            "placeholder": "Једна реченица је сасвим довољна",
+            "comebackField": "Хоћеш ли опет користити {brand}?",
+            "missingComment": "Реци нам у неколико речи зашто одлазиш",
+            "missingComeback": "Реци нам да ли се враћаш",
+            "required": "Реци нам у неколико речи зашто одлазиш.",
+            "tooLong": "Највише {max, number} знакова.",
+            "notAReason": "Ово не личи на разлог. Због чега одлазиш?"
+        },
+        "milestones": {
+            "youStay": "Остајеш",
+            "email": "Имејл",
+            "reminder": "Подсетник",
+            "firstCharge": "Прва наплата",
+            "renewal": "Обнова"
+        },
+        "daysLeft": {
+            "trial": "Твој пробни период траје још <days>{count, plural, one {# дан} few {# дана} other {# дана}}</days>",
+            "paid": "Твој план траје још <days>{count, plural, one {# дан} few {# дана} other {# дана}}</days>",
+            "runsSoFar": "{count, plural, one {<figure>#</figure> извршавање до сада} few {<figure>#</figure> извршавања до сада} other {<figure>#</figure> извршавања до сада}}",
+            "runsThisWeek": "{count, plural, one {<figure>#</figure> извршавање ове недеље} few {<figure>#</figure> извршавања ове недеље} other {<figure>#</figure> извршавања ове недеље}}"
+        },
+        "offer": {
+            "pause": {
+                "headline": "Паузирај уместо да одеш",
+                "terms": "Током паузе се ништа не наплаћује. Твој радни простор ради до {startsOn}, затим спава док се твоје колеге и њихови фајлови чувају, и сам се враћа када се пауза заврши.",
+                "claim": "{count, plural, one {Паузирај на # месец, повратак {date}} few {Паузирај на # месеца, повратак {date}} other {Паузирај на # месеци, повратак {date}}}",
+                "claimedTitle": "Паузирано до {date}",
+                "claimed": "Твој радни простор ради до {startsOn}, затим спава до {date}, када наплата поново почиње. Пре тога се ништа не наплаћује, а можеш и раније да наставиш са своје табле."
+            },
+            "trialDays": {
+                "headline": "{count, plural, one {Још # дан пробног периода} few {Још # дана пробног периода} other {Још # дана пробног периода}}",
+                "terms": "Твој пробни период сада истиче {date} уместо {endsOn}. Пре тога се ништа не наплаћује, а и даље можеш да откажеш једним кликом.",
+                "claim": "{count, plural, one {Узми још # дан} few {Узми још # дана} other {Узми још # дана}}",
+                "claimedTitle": "{count, plural, one {Додат је # дан} few {Додата су # дана} other {Додато је # дана}}",
+                "claimed": "Твој пробни период сада истиче {date}. Шаљемо ти имејл дан раније."
+            }
+        },
+        "sunk": {
+            "paidCaption": "за овај месец, већ плаћено",
+            "creditsLeft": "Преостали кредити",
+            "runsThisMonth": "Извршавања овог месеца",
+            "agents": "{count, plural, one {# агент} few {# агента} other {# агената}}",
+            "agentsCaption": "све подешено, повезано и ради",
+            "creditsCaption": "преостали {brand} кредити",
+            "runsSoFar": "Извршавања до сада",
+            "schedules": "Распореди"
+        },
+        "remindMe": "Подсети ме {date}",
+        "keepRunning": "Нека моје колеге раде даље",
+        "keepCoworkers": "Задржи моје колеге",
+        "saved": {
+            "title": "Чува се до {date}",
+            "description": "Меморије, фајлови и вештине се чувају. Претплати се поново пре тог датума и све се враћа."
+        },
+        "done": {
+            "emailTitle": "Имејл {date}",
+            "emailTrialDescription": "Дан пре прве наплате. Ако желиш, откажи директно из тог имејла.",
+            "emailPaidDescription": "Недељу дана пре обнове плана ({date}).",
+            "changedMindTitle": "Ипак остајеш?",
+            "changedMindDescription": "Настави пре {endsOn} и ништа не стаје. После тога се твој радни простор чува до {keptUntil}."
+        },
+        "buttons": {
+            "resumeTrial": "Настави пробни период",
+            "resumeSubscription": "Настави претплату",
+            "done": "Готово",
+            "goBack": "Назад",
+            "continueToCancel": "Настави на отказивање",
+            "continue": "Настави",
+            "noThanks": "Не, хвала",
+            "cancelTrial": "Откажи пробни период",
+            "cancelSubscription": "Откажи претплату"
+        },
+        "trialOfferTitle": {
+            "too_expensive": "Може и са твојим AI",
+            "unused": "Узми још неколико дана да пробаш",
+            "too_complex": "Узми још неколико дана за подешавање",
+            "low_quality": "Жао нам је што те је изневерило",
+            "missing_features": "Новине стижу сваке недеље",
+            "switched_service": "Пре него што пређеш",
+            "other": "Пре него што одеш"
+        },
+        "ownAi": {
+            "title": "Без рачуна за AI поврх плана",
+            "description": "Повежи своју Claude или ChatGPT претплату, или API кључ: твоје колеге раде на њима, па те AI не кошта ништа поврх плана.",
+            "button": "Повежи мој AI"
+        }
+    },
+    "usage": {
+        "card": {
+            "title": "{brand} кредити",
+            "subtitle": "Твоје колеге их троше на {brand} моделе и плаћене податке",
+            "addCredits": "Додај кредите",
+            "startProNow": "Покрени Pro сада",
+            "usedTrial": "Потрошено · пробни кредити",
+            "used": "Потрошено",
+            "usedResets": "Потрошено · обнавља се {date}",
+            "usedOf": "{used} од {whole} кредита",
+            "seeUsage": "Прикажи потрошњу"
+        },
+        "outOfCredits": {
+            "trialTitle": "Пробни кредити су потрошени",
+            "title": "Кредити су потрошени",
+            "trialDescription": "Твоје колеге не могу да користе {brand} моделе ни плаћене податке. Уз Pro сваког месеца стиже {count, plural, one {# кредит} few {# кредита} other {# кредита}}.",
+            "description": "Твоје колеге не могу да користе {brand} моделе ни плаћене податке.",
+            "descriptionUntil": "Твоје колеге не могу да користе {brand} моделе ни плаћене податке до {date}."
+        },
+        "switch": {
+            "label": "Дозволи трошење",
+            "on": "Колеге могу да користе {brand} моделе и плаћене податке.",
+            "off": "Паузирано. Колеге не могу да користе {brand} моделе ни плаћене податке."
+        },
+        "kind": {
+            "ai": "AI модели",
+            "data": "Плаћени подаци"
+        },
+        "tier": {
+            "fast": "Брз модел",
+            "balanced": "Уравнотежен модел",
+            "smart": "Паметан модел"
+        },
+        "bar": {
+            "aiSpent": "AI модели · {figure} кредита",
+            "dataSpent": "Плаћени подаци · {figure} кредита",
+            "leftThisMonth": "Преостало овог месеца · {figure} кредита",
+            "left": "Преостало · {figure} кредита",
+            "topup": "Допуна, никад не истиче · {figure} кредита"
+        },
+        "legendLeft": "Преостало",
+        "calls": "{count, plural, one {# позив} few {# позива} other {# позива}}",
+        "otherCoworker": "Остало",
+        "pace": {
+            "onTopup": "Кредити за овај месец су потрошени. Колеге сада троше твоју допуну, преостало: {figure}.",
+            "runsOutBeforeTrialEnds": "Овим темпом кредити нестају око {date}, {days, plural, one {# дан} few {# дана} other {# дана}} пре краја пробног периода.",
+            "runsOutBeforeReset": "Овим темпом кредити нестају око {date}, {days, plural, one {# дан} few {# дана} other {# дана}} пре обнављања."
+        },
+        "pane": {
+            "title": "Потрошња кредита",
+            "loadFailed": "Учитавање потрошње кредита није успело. Покушај поново за који тренутак.",
+            "creditsUsed": "{figure} <muted>потрошених кредита</muted>",
+            "periodLeft": "Од {start} до {end} · преостало {left}",
+            "perDay": "По дану",
+            "pace": "Темпо",
+            "nothingSpentTrial": "Још нема потрошње у пробном периоду.",
+            "nothingSpentPeriod": "Још нема потрошње у овом периоду.",
+            "bySource": "По извору",
+            "byCoworker": "По колеги",
+            "latestCharges": "Последњи трошкови"
+        },
+        "chart": {
+            "spentSoFar": "<value>{figure}</value> потрошено до сада",
+            "ai": "AI <value>{figure}</value>",
+            "data": "Подаци <value>{figure}</value>",
+            "perDay": "Кредити по дану",
+            "paceCaption": "Потрошено до сада и докле води овај темпо",
+            "monthly": "Месечно {figure}",
+            "trialCredits": "Пробни кредити {figure}",
+            "topup": "+ допуна {figure}",
+            "credits": "Кредити {figure}",
+            "today": "Данас",
+            "trialEnds": "Крај пробног периода {date}",
+            "resets": "Обнавља се {date}"
+        },
+        "paidData": {
+            "people": {
+                "search": "Профили",
+                "email": {
+                    "find": "Пословни имејлови",
+                    "verify": "Провере имејлова"
+                },
+                "phone": {
+                    "find": "Бројеви телефона"
+                },
+                "enrich": "Профили особа",
+                "identity": {
+                    "resolve": "LinkedIn провере"
+                }
+            },
+            "companies": {
+                "search": "Фирме",
+                "enrich": "Профили фирми",
+                "similar": "Претраге сличних фирми",
+                "jobs": {
+                    "search": "Претраге огласа за посао"
+                },
+                "news": "Претраге вести о фирмама"
+            },
+            "google": {
+                "serp": {
+                    "organic": "Google позиције",
+                    "maps": "Google Maps претраге",
+                    "local": "Локалне позиције",
+                    "news": "Google News претраге"
+                },
+                "keywords": {
+                    "volume": "Провере обима кључних речи",
+                    "ideas": "Листе идеја за кључне речи",
+                    "trends": "Графикони трендова"
+                }
+            },
+            "web": {
+                "backlinks": {
+                    "summary": "Извештаји о беклинковима",
+                    "list": "Листе беклинкова"
+                },
+                "anchors": {
+                    "list": "Листе текстова линкова"
+                },
+                "url": {
+                    "metrics": "Провере ауторитета"
+                }
+            },
+            "linkedin": {
+                "user": {
+                    "profile": "LinkedIn профили",
+                    "posts": "Листе LinkedIn објава"
+                },
+                "company": {
+                    "profile": "LinkedIn странице фирми"
+                },
+                "post": {
+                    "detail": "LinkedIn објаве",
+                    "comments": "Листе LinkedIn коментара",
+                    "reactions": "Листе LinkedIn реакција"
+                }
+            },
+            "tiktok": {
+                "user": {
+                    "profile": "TikTok профили",
+                    "videos": "Листе TikTok видео-снимака"
+                },
+                "search": {
+                    "users": "Претраге TikTok налога",
+                    "videos": "Претраге TikTok видео-снимака"
+                },
+                "video": {
+                    "detail": "TikTok видео-снимци",
+                    "comments": "Листе TikTok коментара"
+                },
+                "comment": {
+                    "replies": "Листе TikTok одговора"
+                }
+            },
+            "instagram": {
+                "user": {
+                    "profile": "Instagram профили",
+                    "posts": "Листе Instagram објава",
+                    "reels": "Листе Instagram рилсова"
+                },
+                "search": {
+                    "users": "Претраге Instagram налога",
+                    "reels": "Претраге Instagram рилсова"
+                },
+                "hashtag": {
+                    "posts": "Претраге Instagram хештегова"
+                },
+                "post": {
+                    "detail": "Instagram објаве",
+                    "comments": "Листе Instagram коментара"
+                }
+            },
+            "x": {
+                "user": {
+                    "profile": "X профили",
+                    "posts": "Листе X објава"
+                },
+                "search": {
+                    "posts": "X претраге"
+                },
+                "post": {
+                    "comments": "Листе X одговора"
+                }
+            },
+            "youtube": {
+                "channel": {
+                    "profile": "YouTube канали",
+                    "videos": "Листе YouTube видео-снимака"
+                },
+                "search": {
+                    "videos": "YouTube претраге"
+                },
+                "video": {
+                    "detail": "YouTube видео-снимци",
+                    "comments": "Листе YouTube коментара"
+                }
+            },
+            "facebook": {
+                "user": {
+                    "profile": "Facebook странице",
+                    "posts": "Листе Facebook објава"
+                },
+                "post": {
+                    "comments": "Листе Facebook коментара"
+                }
+            },
+            "reddit": {
+                "subreddit": {
+                    "posts": "Објаве са сабредита"
+                },
+                "post": {
+                    "detail": "Reddit објаве"
+                }
+            },
+            "video": {
+                "generate": "Секунде видеа",
+                "sound": {
+                    "generate": "Секунде видеа са звуком"
+                }
+            },
+            "music": {
+                "generate": "Музичке нумере"
+            },
+            "image": {
+                "generate": "Слике",
+                "gpt": {
+                    "generate": "GPT слике"
+                }
+            },
+            "managed": {
+                "x": {
+                    "post": "Објаве на X",
+                    "post_read": "Прочитане X објаве",
+                    "user_read": "Прочитани X профили",
+                    "dm": "Поруке послате на X",
+                    "dm_read": "Прочитане X поруке",
+                    "delete": "Објаве избрисане на X"
+                }
+            }
+        }
+    },
+    "layout": {
+        "pill": {
+            "updatePayment": "Ажурирај плаћање",
+            "freeTrial": "Пробни период",
+            "upgrade": "Надогради",
+            "daysLeft": "још {count} д",
+            "underADayLeft": "још '<'1 д"
+        },
+        "meter": {
+            "trialCredits": "Пробни кредити",
+            "credits": "Кредити",
+            "noTrialCreditsLeft": "Нема више пробних кредита",
+            "outOfCredits": "Нема више кредита",
+            "left": "Преостало: {figure}",
+            "ariaUsed": "Потрошени {brand} кредити",
+            "info": {
+                "open": "За шта служе кредити",
+                "title": "Кредити нису обавезни",
+                "subtitle": "Твоје колеге раде и без њих.",
+                "ownAi": "{brand} AI модели",
+                "bestModel": "Најбољи модел за сваки задатак",
+                "paidData": "Плаћени подаци",
+                "paidDataDetail": "Имејлови, телефони, фирме…",
+                "spends": "Кредити",
+                "docs": "Како раде кредити"
+            }
+        }
+    },
+    "creditsBar": {
+        "used": "Потрошени кредити",
+        "resetsOn": "Обнавља се {date}"
+    },
+    "trialOffer": {
+        "limitsDuringTrial": "{agents, plural, one {# колега} few {# колеге} other {# колега}} и {credits, plural, one {# кредит} few {# кредита} other {# кредита}} током пробног периода.",
+        "chargeLine": "Картица је обавезна, $0 данас. {price} се наплаћује {date}, осим ако откажеш раније.",
+        "cardlessLine": "Картица није потребна, $0 данас. Додај је пре {date} да наставиш за {price} месечно.",
+        "startTrial": "{days, plural, one {Започни # дан бесплатно} few {Започни # дана бесплатно} other {Започни # дана бесплатно}}",
+        "subscribe": "Претплати се за {price}/мес.",
+        "billedToday": "Наплаћује се данас. Откажи било када.",
+        "trialUsed": "Твој бесплатни пробни период је искоришћен. Наплаћује се данас, откажи било када."
+    },
+    "startPlan": {
+        "trialFailed": "Пробни период није покренут",
+        "trialStarted": "Пробни период је почео"
+    },
+    "tiles": {
+        "pages": {
+            "billing": "Наплата",
+            "home": {
+                "title": "Наплата",
+                "description": "Твој план, твоји кредити, твоја машина и твоји рачуни."
+            },
+            "plan": {
+                "title": "Управљај планом",
+                "description": "Како ти се наплаћује и шта Pro укључује.",
+                "trialTitle": "Покрени {brand} Pro",
+                "trialDescription": "Заврши пробни период данас и задржи све што је подешено."
+            },
+            "credits": {
+                "title": "{brand} кредити",
+                "description": "Њима се плаћају {brand} модели и плаћени подаци.",
+                "trialDescription": "Пробни кредити се преносе када Pro почне."
+            },
+            "usage": {
+                "title": "Потрошња кредита",
+                "description": "Колико су твоје колеге потрошиле и на шта."
+            },
+            "machine": {
+                "title": "Машина",
+                "description": "Једна машина за радни простор, заједничка за све колеге."
+            },
+            "apps": {
+                "title": "Плаћене апликације",
+                "description": "Један слот за сваки налог који твоје колеге користе."
+            },
+            "payment": {
+                "title": "Плаћање",
+                "description": "Картица са које наплаћујемо и шта пише на твојим рачунима."
+            },
+            "card": {
+                "replaceTitle": "Замени картицу",
+                "addTitle": "Додај картицу",
+                "payTitle": "Ажурирај картицу и плати",
+                "description": "Штити Stripe. {brand} никад не види твоју картицу."
+            },
+            "business": {
+                "title": "Подаци о фирми",
+                "description": "Од сада на сваком рачуну."
+            },
+            "invoices": {
+                "title": "Рачуни",
+                "description": "Свака наплата, доступна за преузимање."
+            },
+            "cancel": {
+                "title": "Откажи {brand} Pro",
+                "trialTitle": "Откажи пробни период",
+                "description": "Ево шта следи."
+            }
+        },
+        "card": {
+            "number": "{network} •••• {last4}",
+            "expires": "Истиче {date}",
+            "none": "Нема сачуване картице"
+        },
+        "home": {
+            "notice": {
+                "lowTitle": "{count, plural, one {Преостао је само # кредит.} few {Преостала су само # кредита.} other {Преостало је само # кредита.}}",
+                "lowBody": "Колеге на {brand} моделима стају на нули.",
+                "addCredits": "Додај кредите",
+                "endsTitle": "Твој план истиче {date}.",
+                "trialEndsTitle": "Твој пробни период истиче {date}.",
+                "endsBody": "Радни простор се затим паузира и чува {days, plural, one {# дан} few {# дана} other {# дана}}.",
+                "pauseTitle": "Паузирано од {start} до {end}",
+                "resumePro": "Настави Pro",
+                "resumeTrial": "Настави пробни период",
+                "trialResumedTitle": "Пробни период тече даље",
+                "trialResumedBody": "Pro сам почиње {date}.",
+                "trialTitle": "{date}: {amount}, пре тога ништа.",
+                "trialBody": "Шаљемо ти имејл дан раније."
+            },
+            "plan": {
+                "name": "{brand} Pro",
+                "manage": "Управљај планом",
+                "startPro": "Покрени Pro сада",
+                "badge": {
+                    "monthly": "Месечно",
+                    "yearly": "Годишње",
+                    "trial": "Пробни период",
+                    "declined": "Плаћање је одбијено",
+                    "ends": "Истиче {date}",
+                    "monthlyFrom": "Месечно од {date}"
+                },
+                "trialLine": "Бесплатно до {date}, затим {amount} месечно",
+                "offerLine": "Понуда {offer} до {date}, затим {amount} месечно",
+                "lines": {
+                    "planDetail": "Радни простор, његове колеге и Brain",
+                    "slots": "{count, plural, one {# слот} few {# слота} other {# слотова}}",
+                    "discount": "Попуст",
+                    "adjustment": "Порез и кредити"
+                },
+                "sheet": {
+                    "title": "Следећи рачун",
+                    "firstTitle": "Први рачун",
+                    "lastTitle": "Нема рачуна после овог периода",
+                    "on": "{date}",
+                    "onCard": "{date}, са картице {card}",
+                    "ends": "План истиче {date}: ништа се више не наплаћује.",
+                    "totalMonth": "Укупно месечно",
+                    "totalYear": "Укупно годишње"
+                }
+            },
+            "credits": {
+                "title": "{brand} кредити",
+                "add": "Додај кредите",
+                "seeUsage": "Прикажи потрошњу",
+                "details": "Детаљи",
+                "leftLabel": "Преостали кредити",
+                "trialLine": "Пробни кредити, преносе се када Pro почне",
+                "locked": {
+                    "pastDue": "Прво плати одбијени рачун.",
+                    "canceling": "Настави Pro да додаш кредите."
+                },
+                "left": "{count, plural, one {<n>{countText}</n> преостали кредит} few {<n>{countText}</n> преостала кредита} other {<n>{countText}</n> преосталих кредита}}",
+                "monthOf": "{month} од месечних {total}",
+                "monthOfAndPacks": "{month} од месечних {total} · {packs} из пакета",
+                "resets": "Од {date} месец поново почиње са {total}."
+            },
+            "machine": {
+                "title": "Машина",
+                "change": "Промени величину",
+                "locked": {
+                    "pastDue": "Прво плати одбијени рачун.",
+                    "canceling": "Настави Pro да промениш машину.",
+                    "paused": "Настави Pro да промениш машину."
+                },
+                "from": "{size} од {date}",
+                "usage": {
+                    "disk": "Диск",
+                    "memory": "Меморија",
+                    "cpu": "CPU",
+                    "used": "{used} од {total} GB",
+                    "total": "{total} GB",
+                    "vcpus": "{count} vCPU",
+                    "gauge": "{label}: {percent}"
+                }
+            },
+            "apps": {
+                "title": "Плаћене апликације",
+                "manage": "Управљај слотовима",
+                "notOn": "Није укључено",
+                "slotsMonthly": "{count, plural, one {# слот} few {# слота} other {# слотова}} · {amount}/мес.",
+                "slotsYearly": "{count, plural, one {# слот} few {# слота} other {# слотова}} · {amount}/год."
+            },
+            "payment": {
+                "title": "Плаћање",
+                "update": "Ажурирај",
+                "add": "Додај картицу",
+                "noCard": "Још нема картице",
+                "change": "Промени картицу",
+                "declinedOn": "Одбијено {date}",
+                "billedTo": "Рачун на име: {name}"
+            },
+            "history": "Историја",
+            "allInvoices": "Сви рачуни",
+            "noInvoice": "Још нема рачуна.",
+            "noInvoiceTrial": "Још нема рачуна. Први стиже када Pro почне.",
+            "refer": "Позови пријатеља",
+            "referEarned": "Позови пријатеља · {count, plural, one {зарађен # месец} few {зарађена # месеца} other {зарађено # месеци}}",
+            "cancelPlan": "Откажи план",
+            "cancelTrial": "Откажи пробни период"
+        },
+        "plan": {
+            "name": "{brand} Pro",
+            "billedMonthly": "Наплаћује се сваког месеца",
+            "billedYearly": "Наплаћује се <amount></amount> годишње",
+            "perMonth": "<amount></amount><unit> / месец</unit>",
+            "included": {
+                "coworkers": "Неограничен број колега и чланова",
+                "machine": "Твоја приватна машина",
+                "credits": "{credits} {brand} кредита сваког месеца",
+                "apps": "Све апликације из библиотеке, твој AI или наш",
+                "api": "{brand} API, неограничена извршавања"
+            },
+            "yearlySaves": "Годишња наплата штеди {amount} годишње на плану. Слотови за апликације задржавају цену.",
+            "proMonthly": "{brand} Pro, месечно",
+            "proYearly": "{brand} Pro, годишње",
+            "appLine": "{app} × {count}",
+            "unusedMonth": "Неискоришћени део овог периода",
+            "dueToday": "За плаћање данас, са порезом",
+            "startPro": "Заврши пробу и покрени Pro сада",
+            "switchYearly": "Пређи на годишњу наплату",
+            "keepTrial": "Или задржи пробни период: Pro сам почиње {date}.",
+            "yearStartsToday": "Твоја година почиње данас. Неискоришћени део овог периода се одбија.",
+            "acceptTerms": "Прво прихвати услове",
+            "until": "До {date}",
+            "from": "Од {date}",
+            "yearlyAt": "Годишње · {amount}",
+            "monthlyAt": "{amount} месечно",
+            "switchOn": "Пређи од {date}",
+            "nothingToday": "Данас ништа не плаћаш. Плаћена година траје до краја.",
+            "pendingSwitch": "Твоја наплата је месечна од {date}.",
+            "keepYearly": "Задржи годишњу наплату",
+            "yourRenewal": "следеће обнове",
+            "locked": {
+                "pastDue": "Плати одбијени рачун пре него што промениш наплату.",
+                "canceling": "Настави Pro пре него што промениш наплату.",
+                "paused": "Настави Pro пре него што промениш наплату."
+            },
+            "success": {
+                "proTitle": "Стиже ти Pro",
+                "proBody": "Твој пробни период је завршен и Pro почиње данас. Искључене колеге се поново укључују.",
+                "yearlyTitle": "Сада имаш годишњу наплату",
+                "yearlyBody": "Твоја година почиње данас и обнавља се {date}.",
+                "monthlyTitle": "Месечно од {date}",
+                "monthlyBody": "Твој годишњи план траје до краја, а затим наплата постаје месечна.",
+                "keptYearlyTitle": "Остаје ти годишња наплата",
+                "keptYearlyBody": "Твој план се обнавља {date}, годишње."
+            }
+        },
+        "credits": {
+            "leftLabel": "Преостали кредити",
+            "ownAi": "Колеге на твом AI не троше кредите.",
+            "thisMonth": "Овог месеца",
+            "thisMonthResets": "Овог месеца, обнавља се {date}",
+            "monthOf": "{left} од {total}",
+            "fromPacks": "Из пакета, никад не истичу",
+            "seeUsage": "Прикажи потрошњу",
+            "acceptTerms": "Прво прихвати услове",
+            "trialLeft": "Преостали пробни кредити, од укупно {trial}. Pro додаје још {monthly} сваког месеца.",
+            "packsAfterTrial": "Пакети кредита су доступни када Pro почне.",
+            "startPro": "Покрени Pro сада",
+            "locked": {
+                "pastDue": "Прво плати одбијени рачун.",
+                "canceling": "Настави Pro да додаш кредите."
+            },
+            "success": {
+                "title": "{count, plural, one {Додат је # кредит} few {Додата су # кредита} other {Додато је # кредита}}",
+                "body": "Сада имаш {count, plural, one {# кредит} few {# кредита} other {# кредита}}.",
+                "chargedTo": "Наплаћено са картице {card}"
+            },
+            "popular": "Најпопуларније",
+            "creditsWord": "{count, plural, one {кредит} few {кредита} other {кредита}}",
+            "payAmount": "Плати {amount}"
+        },
+        "usage": {
+            "lastDays": "{count, plural, =1 {Последњи дан} one {Последњи # дан} few {Последња # дана} other {Последњих # дана}} · {credits} кредита",
+            "byCoworker": "По колеги",
+            "empty": "Још нема потрошње у овом периоду."
+        },
+        "apps": {
+            "inUse": "Користи се {used} од {count, plural, one {# слота} few {# слота} other {# слотова}}",
+            "noSlotMonthly": "Нема слота · {price} месечно",
+            "noSlotYearly": "Нема слота · {price} годишње",
+            "freeUntil": "Један слот бесплатно до {date}",
+            "lessAria": "Један слот мање за {app}",
+            "moreAria": "Један слот више за {app}",
+            "loading": "Провера налога у употреби…",
+            "disconnectFirst": "Прво прекини везу налога: {app}.",
+            "trialOneSlot": "Пробни период има један слот. Покрени Pro за више.",
+            "trialKeepsSlot": "Твој пробни слот остаје док Pro не почне.",
+            "connectHint": "Повежи налоге из саме апликације: сваки попуњава један слот.",
+            "cantRemoveUsed": "Слот у коме је налог не може да се уклони: прво прекини везу са налогом.",
+            "addedLine": "{app}, +{count, plural, one {# слот} few {# слота} other {# слотова}}",
+            "removedLine": "{app}, -{count, plural, one {# слот} few {# слота} other {# слотова}}",
+            "newTotal": "Ново укупно",
+            "dueToday": "За плаћање данас, за остатак периода",
+            "dueTodayTrial": "За плаћање данас, током пробног периода",
+            "removedNote": "Уклоњени слот остаје у твом плану до {date}.",
+            "addAndPay": "Додај {count, plural, one {# слот} few {# слота} other {# слотова}} · плати <amount></amount>",
+            "save": "Сачувај",
+            "acceptTerms": "Прво прихвати услове",
+            "yourRenewal": "следеће обнове",
+            "locked": {
+                "pastDue": "Плати одбијени рачун пре него што промениш слотове.",
+                "canceling": "Настави Pro пре него што промениш слотове.",
+                "paused": "Настави Pro пре него што промениш слотове."
+            },
+            "success": {
+                "title": "Слотови су ажурирани",
+                "addedBody": "Повежи нови налог из апликације да слот почне да ради.",
+                "removedBody": "Слот остаје у твом плану до {date}."
+            },
+            "creditSold": {
+                "paidWith": "Плаћа се {brand} кредитима",
+                "open": "Отвори"
+            }
+        },
+        "payment": {
+            "card": "Картица",
+            "replace": "Замени",
+            "add": "Додај",
+            "everyCharge": "Свака наплата иде са ове картице.",
+            "onInvoices": "На твојим рачунима",
+            "edit": "Измени",
+            "company": "Компанија",
+            "country": "Земља",
+            "taxId": "ПДВ или порески број",
+            "saveCard": "Сачувај картицу",
+            "saveAndPay": "Сачувај картицу и плати {amount}",
+            "cardFootnote": "Следећи рачуни се наплаћују са ове картице.",
+            "invoiceOf": "Рачун од {date}",
+            "success": {
+                "cardTitle": "Картица је сачувана",
+                "cardBody": "Следеће наплате иду са ове картице.",
+                "paidTitle": "Уплата је примљена",
+                "paidBody": "Твој радни простор поново ради нормално.",
+                "detailsTitle": "Подаци су сачувани",
+                "numberRemovedTitle": "Број је уклоњен",
+                "detailsBody": "Приказују се на следећим рачунима."
+            }
+        },
+        "invoice": {
+            "plan": "{brand} Pro",
+            "machine": "{size} машина",
+            "storage": "{count, plural, =1 {Пакет простора} one {Пакети простора × #} few {Пакети простора × #} other {Пакети простора × #}}",
+            "appSlots": "{count, plural, =1 {{app}} one {{app} × #} few {{app} × #} other {{app} × #}}",
+            "creditPacks": "{count, plural, =1 {Пакет кредита} one {Пакети кредита × #} few {Пакети кредита × #} other {Пакети кредита × #}}",
+            "prorated": "{items} (сразмерно)",
+            "other": "Рачун",
+            "paid": "Плаћен",
+            "unpaid": "Неплаћен",
+            "download": "Преузми рачун"
+        },
+        "invoices": {
+            "empty": "Још нема рачуна.",
+            "emptyTrial": "Још нема рачуна. Први стиже када Pro почне."
+        },
+        "cancel": {
+            "periodEnd": "краја периода",
+            "trial": {
+                "nothingCharged": "Ништа се не наплаћује.",
+                "keepRunning": "Твоје колеге раде до краја пробног периода, још {count, plural, one {# дан} few {# дана} other {# дана}}.",
+                "saved": "Радни простор се затим паузира и чува {days, plural, one {# дан} few {# дана} other {# дана}}."
+            },
+            "paid": {
+                "keepRunning": "Твоје колеге раде до {date}.",
+                "pauses": "Затим распореди стају и радни простор се паузира.",
+                "saved": "Колеге, меморије, вештине и фајлови се чувају {days, plural, one {# дан} few {# дана} other {# дана}}.",
+                "restart": "Поново покрени Pro било када и настави тамо где је посао стао."
+            },
+            "keep": "Задржи мој план",
+            "cancelPlan": "Откажи план",
+            "cancelTrial": "Откажи пробни период"
+        }
+    },
+    "onboardingTrial": {
+        "addCardFree": "Додај картицу, {amount} данас",
+        "addCard": "Додај картицу"
+    },
+    "machine": {
+        "sizes": {
+            "small": "Мала",
+            "medium": "Средња",
+            "large": "Велика"
+        },
+        "current": "Тренутна",
+        "included": "Укључено",
+        "extraMonthly": "+{amount} / месец",
+        "extraYearly": "+{amount} / месец, наплаћује се годишње",
+        "specs": {
+            "disk": "{gb} GB простора",
+            "memory": "{gb} GB меморије",
+            "vcpus": "{count} vCPU",
+            "backups": "{days, plural, =0 {Без резервних копија} one {Резервне копије за # дан} few {Резервне копије за # дана} other {Резервне копије за # дана}}"
+        },
+        "storage": {
+            "title": "Додатни простор",
+            "line": "+{gb} GB за {amount} месечно по пакету",
+            "less": "Један пакет простора мање",
+            "more": "Један пакет простора више",
+            "max": "Највише {count, plural, one {# пакет} few {# пакета} other {# пакета}}."
+        },
+        "lifetimeTrialReason": "Твој пробни период за апликације још траје. Изабери величину машине када се заврши.",
+        "locked": {
+            "pastDue": "Прво плати одбијени рачун.",
+            "canceling": "Настави Pro да промениш машину.",
+            "paused": "Настави Pro да промениш машину."
+        },
+        "yourRenewal": "следеће обнове",
+        "tooFull": "На твојој машини је {used} GB, превише за {size} GB.",
+        "acceptTerms": "Прво прихвати услове",
+        "nothingToday": "Данас ништа не плаћаш.",
+        "rows": {
+            "storage": "Простор",
+            "change": "{from} → {to} {unit}",
+            "dueToday": "За плаћање данас",
+            "until": "До {date}",
+            "from": "Од {date}",
+            "machine": "{size}, {disk} GB",
+            "monthly": "Сваког месеца",
+            "perMonth": "{amount} месечно"
+        },
+        "notes": {
+            "diskLive": "Диск се повећава у ходу. Ништа се не покреће поново.",
+            "partLater": "Оно што враћаш остаје до {date}.",
+            "move": "Од {date} твој радни простор ради на новој машини те величине: неколико минута није доступан, а све прелази са њим.",
+            "pending": "Од {date} твоја машина прелази на величину {size} са {disk} GB. Изабери данашњу величину да је задржиш.",
+            "resizing": "Твоја машина мења величину. Завршава се за неколико минута.",
+            "diskUsed": "Искоришћено је {used} од {total} GB диска. Већа машина даје више места за фајлове и више колега истовремено.",
+            "lifetimeCheckout": "Наплаћује се сваког месеца са твојим слотовима за апликације, од данас.",
+            "lifetimeProrated": "Данас се наплаћује остатак месеца, затим сваког месеца са твојим слотовима за апликације.",
+            "restartShort": "Твоја машина се једном поново покреће, за мање од минута. Фајлови, колеге и разговори остају."
+        },
+        "cta": {
+            "upgrade": "Надогради · плати <amount></amount>",
+            "upgradePlain": "Надогради",
+            "keep": "Задржи: {size}",
+            "switchOn": "Пређи од {date}",
+            "subscribe": "Претплати се · {amount} месечно",
+            "startPro": "Покрени Pro · плати <amount></amount>",
+            "startProPlain": "Покрени Pro"
+        },
+        "success": {
+            "upTitle": "{size} машина стиже",
+            "upBody": "Твоја машина расте у наредних неколико минута.",
+            "keptTitle": "{size} машина остаје",
+            "keptBody": "На твом рачуну се ништа не мења.",
+            "downTitle": "{size} машина од {date}",
+            "downBody": "До тада задржаваш већу машину.",
+            "proTitle": "Pro је почео, {size} машина стиже"
+        },
+        "lifetimeTitle": "Машина",
+        "trial": {
+            "body": "Изабери већу величину да покренеш Pro данас, уз заједничку наплату."
+        },
+        "total": {
+            "then": "Затим <amount></amount>",
+            "startsProBadge": "Pro почиње данас"
+        },
+        "payment": {
+            "needed": "Прво додај начин плаћања.",
+            "add": "Додај начин плаћања",
+            "change": "Промени"
+        }
+    },
+    "actionLink": {
+        "pageTitle": "Твој радни простор",
+        "yourWorkspace": "твој радни простор",
+        "openApp": "Отвори {brand}",
+        "invalid": {
+            "title": "Овај линк више не ради",
+            "subtitle": "Истекао је или је намењен другом налогу. Отвори апликацију да наставиш тамо где је посао стао."
+        },
+        "checkout": {
+            "title": "Нека твоје колеге раде даље",
+            "subtitle": "Додај картицу за {workspace} на безбедној Stripe страници. Твој план се наставља и све остаје како јесте.",
+            "button": "Настави на плаћање",
+            "doneTitle": "Твој план је већ активан",
+            "doneSubtitle": "Овде нема шта да се ради: твоје колеге раде даље."
+        },
+        "trial": {
+            "title": "Започни бесплатни пробни период",
+            "subtitle": "Започни пробни период за {workspace} сада, картица није потребна.",
+            "button": "Започни мој пробни период",
+            "doneTitle": "Твој пробни период је већ почео",
+            "doneSubtitle": "Отвори апликацију да видиш своје колеге."
+        },
+        "more_time": {
+            "title": "Узми још 3 дана пробног периода",
+            "subtitle": "Стално се враћаш у {workspace}: твој пробни период добија још 3 дана, бесплатно. Наплата са картице почиње тек када се заврши.",
+            "button": "Додај 3 дана мом пробном периоду",
+            "doneTitle": "Твоја 3 додатна дана су ту",
+            "doneSubtitle": "Твој пробни период траје 3 дана дуже. Отвори апликацију да наставиш са својим колегама.",
+            "subtitleLight": "Твој пробни период за {workspace} добија још 3 дана, бесплатно. Наплата са картице почиње тек када се заврши."
+        },
+        "credit": {
+            "title": "Купи кредите",
+            "subtitle": "Изабери износ за {workspace}. Плаћање иде преко Stripe.",
+            "button": "Настави на плаћање",
+            "pack": "{amount} · {credits} кредита",
+            "doneTitle": "Твоји кредити су додати",
+            "doneSubtitle": "Отвори апликацију да наставиш са својим колегама."
+        }
+    },
+    "moreTime": {
+        "title": "Треба ти још времена?",
+        "description": "{count, plural, one {Твој пробни период истиче за мање од једног дана. Узми још # дан, бесплатно.} few {Твој пробни период истиче за мање од једног дана. Узми још # дана, бесплатно.} other {Твој пробни период истиче за мање од једног дана. Узми још # дана, бесплатно.}}",
+        "claim": "{count, plural, one {Додај # дан} few {Додај # дана} other {Додај # дана}}",
+        "notNow": "Не сада",
+        "addedTitle": "{count, plural, one {Додат је # дан} few {Додата су # дана} other {Додато је # дана}}",
+        "addedDescription": "Твој пробни период сада истиче {date}.",
+        "close": "Затвори",
+        "failed": "Додавање дана није успело"
+    },
+    "pause": {
+        "resumeNow": "Настави сада",
+        "resumed": "Твој радни простор се враћа",
+        "resumeFailed": "Настављање радног простора није успело"
+    },
+    "store": {
+        "billedBy": "{store, select, apple {Наплаћује App Store} other {Наплаћује Google Play}}",
+        "trialing": "Бесплатно до {date}",
+        "renews": "Обнавља се {date}",
+        "ending": "Истиче {date}",
+        "pastDue": "Плаћање је одбијено",
+        "manage": "Управљај њиме на телефону."
+    },
+    "referralPreview": {
+        "title": "Пријатељ те позива на {brand}",
+        "titleNamed": "{name} те позива на {brand}",
+        "description": "AI колеге које раде за тебе. Претплати се преко овог линка и обоје добијате по један бесплатан месец за {brand}."
+    },
+    "invite": {
+        "title": "Пријатељ се претплати, обоје добијате месец",
+        "rule": "Када пријатељ плати први месец преко твог линка, један месец се одбија од његовог следећег рачуна и од твог. Позови више пријатеља: бесплатни месеци се сабирају.",
+        "postX": "Објави на X",
+        "linkedin": "На LinkedIn",
+        "email": "Имејлом",
+        "copy": "Копирај",
+        "copied": "Копирано",
+        "copyLink": "Копирај линк",
+        "tagMe": "+1 месец за тебе",
+        "tagFriend": "+1 месец за пријатеља",
+        "postText": "Моје AI колеге раде на {brand}. Претплати се преко мог линка и обоје добијамо бесплатан месец.",
+        "mailSubject": "Бесплатан месец за {brand}",
+        "mailBody": "Здраво,\n\nКористим {brand} за своје AI колеге. Направи налог преко мог линка: када се претплатиш, обоје добијамо бесплатан месец.\n\n{link}",
+        "months": {
+            "title": "{count, plural, one {Зарађен # месец} few {Зарађена # месеца} other {Зарађено # месеци}} од {cap}",
+            "none": "Први месец стиже када пријатељ плати свој план.",
+            "earned": "Сваки зарађени месец се одбија од рачуна.",
+            "nextInvoice": "Сваки зарађени месец се одбија од рачуна. Следећи рачун {date}: {amount}",
+            "capped": "Зарађени су сви месеци ({cap}). Твој линк и даље сваком пријатељу даје месец."
+        },
+        "friends": {
+            "title": "{count, plural, one {# пријатељ има налог преко твог линка} few {# пријатеља имају налог преко твог линка} other {# пријатеља има налог преко твог линка}}",
+            "emptyTitle": "Твоји пријатељи",
+            "empty": "Још нема никога. Овде се појављују пријатељи који направе налог преко твог линка.",
+            "more": "и још {count}",
+            "line": {
+                "subscribed": "Претплата од {date} · по један бесплатан месец за обоје",
+                "trial": "Пробни период до {date} · уз претплату обоје добијате месец",
+                "signed_up": "Налог направљен {date} · пробни период још није почео",
+                "canceled": "Одлазак {date} · без претплате"
+            },
+            "badge": {
+                "subscribed": "+1 месец",
+                "trial": "Пробни период",
+                "signed_up": "Има налог",
+                "canceled": "Одлазак"
+            }
+        }
+    }
+}

@@ -1,0 +1,62 @@
+{
+    "seo": {
+        "metaTitle": "Rerun блог: водичи за AI агенте, поређења и новости",
+        "pagedTitle": "Rerun блог: водичи за AI агенте, поређења и новости (страница {page})",
+        "metaDescription": "Практични водичи за AI агенте, поштена поређења алата између којих се људи двоуме и све што објављујемо, од тима који прави Rerun.",
+        "blogName": "Rerun блог",
+        "home": "Почетна"
+    },
+    "index": {
+        "eyebrow": "Водичи, инжењеринг и новости о производу",
+        "title": "Блог и новости",
+        "lede": "Како да направиш, покренеш и пратиш AI колеге: практични водичи, технички чланци и новости о производу од тима који прави Rerun.",
+        "empty": "Овде још нема чланака.",
+        "latestLabel": "Најновије",
+        "latestTitle": "Најновије од тима.",
+        "latestInCategory": "Најновије: {category}.",
+        "moreArticles": "Још чланака.",
+        "categoryArticles": "{category}: чланци.",
+        "pageLabel": "Страница {page}",
+        "all": "Све",
+        "readArticle": "Прочитај чланак"
+    },
+    "categories": {
+        "Product": "Производ",
+        "Engineering": "Инжењеринг",
+        "Tutorials": "Упутства",
+        "Company": "Компанија"
+    },
+    "pagination": {
+        "label": "Странице блога",
+        "previous": "Претходно",
+        "next": "Даље"
+    },
+    "article": {
+        "breadcrumb": "Путања странице",
+        "blog": "Блог",
+        "readingTime": "{minutes} мин читања",
+        "faq": "Честа питања",
+        "writtenBy": "Аутор",
+        "backToBlog": "Назад на блог",
+        "ctaTitle": "Препусти то колеги",
+        "ctaBody": "Направи га за пар минута и гледај га уживо како ради.",
+        "ctaButton": "Почни бесплатно",
+        "compare": "Упореди Rerun",
+        "compareWith": "Rerun или {competitor}",
+        "related": "Слични чланци",
+        "onThisPage": "На овој страници",
+        "shareX": "Rerun на мрежи X",
+        "shareLinkedIn": "Rerun на LinkedIn",
+        "copyLink": "Копирај линк",
+        "summarizeWith": "Сажми уз",
+        "summarizePrompt": "Сажми и анализирај кључне увиде са {url}",
+        "copyCode": "Копирај код",
+        "prompt": "Промпт",
+        "showFullPrompt": "Прикажи цео промпт",
+        "collapse": "Скупи"
+    },
+    "feed": {
+        "title": "Rerun блог",
+        "description": "Водичи, техничке белешке и новости о производу од тима који прави Rerun."
+    }
+}

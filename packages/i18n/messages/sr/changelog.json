@@ -1,0 +1,22 @@
+{
+    "eyebrow": "Шта је ново · {date}",
+    "seeAll": "Прикажи све новости",
+    "back": "Назад",
+    "next": "Даље",
+    "done": "Готово",
+    "corner": {
+        "dismiss": "Одбаци"
+    },
+    "page": {
+        "title": "Шта је ново",
+        "count": "{count, plural, one {# новост} few {# новости} other {# новости}}, најновије прво",
+        "improvements": "Побољшања",
+        "fixes": "Исправке",
+        "empty": "Још нема новости",
+        "summary": {
+            "highlights": "{count, plural, one {# најава} few {# најаве} other {# најава}}",
+            "improvements": "{count, plural, one {# побољшање} few {# побољшања} other {# побољшања}}",
+            "fixes": "{count, plural, one {# исправка} few {# исправке} other {# исправки}}"
+        }
+    }
+}

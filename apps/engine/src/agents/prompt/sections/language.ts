@@ -9,7 +9,8 @@ const languageNames = new Intl.DisplayNames(['en'], { type: 'language' })
 function languageName(workspaceLanguage: string | null | undefined): string | null {
     if (!workspaceLanguage) return null
     try {
-        return languageNames.of(workspaceLanguage) ?? workspaceLanguage
+        // The app speaks Serbian in Cyrillic, and a model told "Serbian" alone often writes it in Latin.
+        return languageNames.of(workspaceLanguage === 'sr' ? 'sr-Cyrl' : workspaceLanguage) ?? workspaceLanguage
     } catch {
         return null
     }

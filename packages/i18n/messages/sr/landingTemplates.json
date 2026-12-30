@@ -1,0 +1,21 @@
+{
+    "price": {
+        "useForFree": "Користи бесплатно"
+    },
+    "categories": {
+        "agencies": "Агенције",
+        "ecommerce": "Е-трговина",
+        "saas": "SaaS",
+        "sales": "Продаја",
+        "recruiting": "Регрутација",
+        "real-estate": "Некретнине",
+        "legal": "Право и усклађеност",
+        "creators": "Креатори",
+        "productivity": "Продуктивност",
+        "other": "Остало"
+    },
+    "connectors": {
+        "none": "Без апликација",
+        "label": "Апликације: {apps}"
+    }
+}

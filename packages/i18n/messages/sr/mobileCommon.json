@@ -1,0 +1,39 @@
+{
+    "time": {
+        "today": "Данас",
+        "yesterday": "Јуче",
+        "now": "сада",
+        "minutesAgo": "{count} мин",
+        "hoursAgo": "{count} ч",
+        "daysAgo": "{count} д"
+    },
+    "actions": {
+        "close": "Затвори",
+        "back": "Назад",
+        "cancel": "Откажи",
+        "done": "Готово",
+        "share": "Подели",
+        "update": "Ажурирај",
+        "clear": "Обриши"
+    },
+    "errors": {
+        "tryAgainShortly": "Покушај поново за који тренутак.",
+        "generic": "Нешто није у реду. Покушај поново.",
+        "requestFailed": "Захтев није успео: {status}",
+        "uploadFailed": "Отпремање није успело: {status}"
+    },
+    "unread": "Непрочитано",
+    "viewer": {
+        "shareFailed": "Дељење фајла није успело",
+        "noPreview": "Нема прегледа за овај фајл. Подели га да би се отворио у другој апликацији.",
+        "downloadFailed": "Преузимање овог фајла није успело. Провери везу и покушај поново.",
+        "retry": "Покушај поново",
+        "position": "{index} / {total}"
+    },
+    "vault": {
+        "fromVault": "Већ је у Vault",
+        "useAccount": "Користи {label}",
+        "manageBox": "Не управљаш Box групом овог колеге",
+        "lendFailed": "Коришћење овог налога није успело"
+    }
+}

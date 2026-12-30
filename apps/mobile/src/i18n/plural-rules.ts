@@ -7,6 +7,13 @@ type PluralCategory = 'zero' | 'one' | 'two' | 'few' | 'many' | 'other'
 
 const MILLION = 1_000_000
 
+function slavicOneOrFew(digits: number): 'one' | 'few' | null {
+    const units = digits % 10
+    const hundreds = digits % 100
+    if (units === 1 && hundreds !== 11) return 'one'
+    return units >= 2 && units <= 4 && (hundreds < 12 || hundreds > 14) ? 'few' : null
+}
+
 function cardinal(locale: Locale, value: number): PluralCategory {
     const absolute = Math.abs(value)
     const integer = Number.isInteger(absolute)
@@ -37,12 +44,11 @@ function cardinal(locale: Locale, value: number): PluralCategory {
         return absolute === 0 || (hundreds >= 1 && hundreds <= 19) ? 'few' : 'other'
     }
     if (locale === 'uk' || locale === 'ru') {
-        if (!integer) return 'other'
-        const units = absolute % 10
-        const hundreds = absolute % 100
-        if (units === 1 && hundreds !== 11) return 'one'
-        if (units >= 2 && units <= 4 && (hundreds < 12 || hundreds > 14)) return 'few'
-        return 'many'
+        return integer ? (slavicOneOrFew(absolute) ?? 'many') : 'other'
+    }
+    if (locale === 'sr') {
+        const [whole, fraction = ''] = String(absolute).split('.')
+        return slavicOneOrFew(Number(fraction || whole)) ?? 'other'
     }
     if (locale === 'he') {
         if (absolute === 1 && integer) return 'one'
@@ -66,6 +72,7 @@ const CARDINAL_CATEGORIES: Partial<Record<Locale, PluralCategory[]>> = {
     ro: ['one', 'few', 'other'],
     uk: ['one', 'few', 'many', 'other'],
     ru: ['one', 'few', 'many', 'other'],
+    sr: ['one', 'few', 'other'],
     vi: ['other'],
 }
 
