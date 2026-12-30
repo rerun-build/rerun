@@ -1483,6 +1483,8 @@ export type Database = {
           provider: Database["public"]["Enums"]["cloud_provider"]
           provider_server_id: string | null
           region: string | null
+          restart_asked_at: string | null
+          restart_mode: string | null
           server_type: string | null
           status: Database["public"]["Enums"]["engine_pool_status"]
           update_queued_at: string | null
@@ -1508,6 +1510,8 @@ export type Database = {
           provider?: Database["public"]["Enums"]["cloud_provider"]
           provider_server_id?: string | null
           region?: string | null
+          restart_asked_at?: string | null
+          restart_mode?: string | null
           server_type?: string | null
           status?: Database["public"]["Enums"]["engine_pool_status"]
           update_queued_at?: string | null
@@ -1533,6 +1537,8 @@ export type Database = {
           provider?: Database["public"]["Enums"]["cloud_provider"]
           provider_server_id?: string | null
           region?: string | null
+          restart_asked_at?: string | null
+          restart_mode?: string | null
           server_type?: string | null
           status?: Database["public"]["Enums"]["engine_pool_status"]
           update_queued_at?: string | null

@@ -1,15 +1,15 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-const mocks = vi.hoisted(() => ({ selectMany: vi.fn(), selectMaybeSingle: vi.fn(), spaceAccessMap: vi.fn(), findWorkspaceEngine: vi.fn(), getMachineResources: vi.fn(), readMachinePressure: vi.fn(), readMachineTransition: vi.fn(), readMachineUpdate: vi.fn(), requestMachineUpdate: vi.fn(), getEngineHealth: vi.fn() }))
+const mocks = vi.hoisted(() => ({ selectMany: vi.fn(), selectMaybeSingle: vi.fn(), spaceAccessMap: vi.fn(), findWorkspaceEngine: vi.fn(), getMachineResources: vi.fn(), readMachinePressure: vi.fn(), readMachineRestart: vi.fn(), readMachineTransition: vi.fn(), readMachineUpdate: vi.fn(), requestMachineUpdate: vi.fn(), getEngineHealth: vi.fn() }))
 
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => ({}) }))
 vi.mock('@/supabase/supabase-helpers', () => ({ selectMany: mocks.selectMany, selectMaybeSingle: mocks.selectMaybeSingle }))
 vi.mock('@/app/api/_auth/access', () => ({ spaceAccessMap: mocks.spaceAccessMap }))
 vi.mock('./workspace-engine.service', () => ({ findWorkspaceEngine: mocks.findWorkspaceEngine }))
-vi.mock('@rerun/cloud/engines', () => ({ readMachinePressure: mocks.readMachinePressure, readMachineTransition: mocks.readMachineTransition, readMachineUpdate: mocks.readMachineUpdate, requestMachineUpdate: mocks.requestMachineUpdate }))
+vi.mock('@rerun/cloud/engines', () => ({ readMachinePressure: mocks.readMachinePressure, readMachineRestart: mocks.readMachineRestart, readMachineTransition: mocks.readMachineTransition, readMachineUpdate: mocks.readMachineUpdate, requestMachineUpdate: mocks.requestMachineUpdate }))
 vi.mock('@/lib/engine/client', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/engine/client')>()), getMachineResources: mocks.getMachineResources, getEngineHealth: mocks.getEngineHealth }))
 
-const { checkAllAgentsHealth, startMachineUpdate } = await import('./gateway.service')
+const { checkAllAgentsHealth, forgetEngineReading, startMachineUpdate } = await import('./gateway.service')
 
 const member = { kind: 'user' as const, userId: 'u2', workspaceId: 1, role: 'member' as const, boxScope: 'all' as const }
 
@@ -28,16 +28,32 @@ describe('checkAllAgentsHealth', () => {
         mocks.readMachineTransition.mockReset().mockResolvedValue(null)
         mocks.readMachinePressure.mockReset().mockResolvedValue(null)
         mocks.readMachineUpdate.mockReset().mockResolvedValue(null)
-        mocks.getEngineHealth.mockReset().mockResolvedValue({ status: 'ok', activeAgents: 0, capabilities: [] })
+        mocks.readMachineRestart.mockReset().mockResolvedValue(null)
+        mocks.getEngineHealth.mockReset().mockResolvedValue({ status: 'ok', activeAgents: 0, activeRuns: 0, capabilities: [] })
     })
 
     it('answers only for the coworkers of the Boxes the caller reaches, and names those Boxes', async () => {
-        await expect(checkAllAgentsHealth(member)).resolves.toEqual({ statuses: { seen: 'offline' }, links: [], spaceIds: ['open', 'managed'], machine: { resources: null, saturated: false, transition: null, update: null } })
+        await expect(checkAllAgentsHealth(member)).resolves.toEqual({ statuses: { seen: 'offline' }, links: [], spaceIds: ['open', 'managed'], machine: { resources: null, saturated: false, transition: null, update: null, restart: null, foremanWorking: false } })
     })
 
-    it('still names the Boxes the caller reaches when none holds a coworker', async () => {
+    it('still names the Boxes and reads the machine when no Box the caller reaches holds a coworker', async () => {
         mocks.selectMany.mockResolvedValue({ data: [{ id: 'hidden', engine_agent_id: 'e2', space_id: 'closed' }], error: null })
-        await expect(checkAllAgentsHealth(member)).resolves.toEqual({ statuses: {}, links: [], spaceIds: ['open', 'managed'] })
+        mocks.findWorkspaceEngine.mockResolvedValue({ conn: { baseUrl: 'http://engine-empty.test', apiKey: 'k' } })
+        mocks.getMachineResources.mockResolvedValue(null)
+        mocks.readMachineRestart.mockResolvedValueOnce('waiting')
+        vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ agents: [] }))))
+        const machine = { resources: null, saturated: false, transition: null, update: null, foremanWorking: false }
+        await expect(checkAllAgentsHealth(member)).resolves.toEqual({ statuses: {}, links: [], spaceIds: ['open', 'managed'], machine: { ...machine, restart: 'waiting' } })
+        await forgetEngineReading(1)
+        await expect(checkAllAgentsHealth(member)).resolves.toMatchObject({ machine: { ...machine, restart: null } })
+        vi.unstubAllGlobals()
+    })
+
+    it.each(['boxes_disabled_at', 'boxes_archived_at'])('asks nothing of a machine that is off or archived (%s)', async column => {
+        mocks.selectMaybeSingle.mockResolvedValue({ data: { boxes_disabled_at: null, boxes_archived_at: null, [column]: '2026-12-30T00:00:00Z' }, error: null })
+        mocks.findWorkspaceEngine.mockClear()
+        await expect(checkAllAgentsHealth(member)).resolves.toEqual({ statuses: { seen: 'offline' }, links: [], spaceIds: ['open', 'managed'] })
+        expect(mocks.findWorkspaceEngine).not.toHaveBeenCalled()
     })
 
     it('hands on what the machine has left, its heaviest coworkers named by their hub id, without those of a Box the caller does not reach', async () => {
@@ -46,7 +62,7 @@ describe('checkAllAgentsHealth', () => {
         const resources = { sampledAt: '2026-11-30T12:00:00Z', isolated: true, memory: { state: 'full', usedMb: 6700, limitMb: 6912, availableMb: 300, pressure: 40, oomKills: 1 }, cpu: { state: 'ok', pressure: 5 }, disk: { state: 'ok', freeMb: 9000, totalMb: 19000 }, top: [{ agentId: 'e2', memoryMb: 4100, processes: 12, browserProcesses: 9 }, { agentId: 'e1', memoryMb: 3200, processes: 9, browserProcesses: 7 }] }
         mocks.getMachineResources.mockResolvedValue(resources)
         const result = await checkAllAgentsHealth(member)
-        expect(result.machine).toEqual({ resources: { ...resources, top: [{ ...resources.top[1], agentId: 'seen' }] }, saturated: false, transition: null, update: null })
+        expect(result.machine).toEqual({ resources: { ...resources, top: [{ ...resources.top[1], agentId: 'seen' }] }, saturated: false, transition: null, update: null, restart: null, foremanWorking: false })
         expect(mocks.readMachinePressure).not.toHaveBeenCalled()
         expect(mocks.readMachineTransition).not.toHaveBeenCalled()
         vi.unstubAllGlobals()
@@ -131,6 +147,47 @@ describe('checkAllAgentsHealth', () => {
         await expect(startMachineUpdate(1)).resolves.toBe(true)
         expect(mocks.requestMachineUpdate).toHaveBeenCalledWith(1, 'aaa1111')
         await expect(checkAllAgentsHealth(member)).resolves.toMatchObject({ machine: { update: { state: 'waiting' } } })
+        vi.unstubAllGlobals()
+    })
+
+    it('says a restart waits, whom it waits for, then that the machine restarts while the engine still answers', async () => {
+        mocks.findWorkspaceEngine.mockResolvedValue({ conn: { baseUrl: 'http://engine-restarting.test', apiKey: 'k' } })
+        mocks.getMachineResources.mockResolvedValue(null)
+        mocks.readMachineTransition.mockClear()
+        mocks.readMachineRestart.mockResolvedValueOnce('waiting').mockResolvedValueOnce('starting')
+        vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ agents: [{ id: 'e1', status: 'idle', calledBy: null }] }))))
+        await expect(checkAllAgentsHealth(member)).resolves.toMatchObject({ machine: { restart: 'waiting', transition: null } })
+        await forgetEngineReading(1)
+        await expect(checkAllAgentsHealth(member)).resolves.toMatchObject({ machine: { restart: 'starting', transition: { kind: 'restarting', minutesLeft: null, progress: null } } })
+        expect(mocks.readMachineTransition).not.toHaveBeenCalled()
+        vi.unstubAllGlobals()
+    })
+
+    it('reads the Chief of Staff at work from its runs, only while the machine has some', async () => {
+        const run = { id: 'r1', agentId: 'foreman', sessionId: 's1', status: 'running', stepCount: 0, usageJson: null, provider: null, model: null, triggerSource: null, triggerSlug: null, costMicros: null, inputTokens: null, outputTokens: null, cachedInputTokens: null, reasoningTokens: null, totalTokens: null, startedAt: '2026-12-30T12:00:00Z', finishedAt: null, error: null }
+        let runs = () => new Response(JSON.stringify({ runs: [run] }))
+        const fetch = vi.fn(async (url: string) => (url.includes('/agents/foreman/runs') ? runs() : new Response(JSON.stringify({ agents: [{ id: 'e1', status: 'idle', calledBy: null }] }))))
+        vi.stubGlobal('fetch', fetch)
+        mocks.findWorkspaceEngine.mockResolvedValue({ conn: { baseUrl: 'http://engine-foreman.test', apiKey: 'k' } })
+        mocks.getMachineResources.mockResolvedValue(null)
+        const read = async () => {
+            await forgetEngineReading(1)
+            fetch.mockClear()
+            return (await checkAllAgentsHealth(member)).machine?.foremanWorking
+        }
+        const asked = () => fetch.mock.calls.some(([url]) => url.includes('/runs'))
+
+        await expect(read()).resolves.toBe(false)
+        expect(asked()).toBe(false)
+        mocks.getEngineHealth.mockResolvedValue({ status: 'ok', activeAgents: 1, activeRuns: 1, capabilities: [] })
+        await expect(read()).resolves.toBe(true)
+        runs = () => new Response(JSON.stringify({ runs: [{ ...run, status: 'done' }] }))
+        await expect(read()).resolves.toBe(false)
+        runs = () => new Response('{}', { status: 500 })
+        await expect(read()).resolves.toBe(false)
+        mocks.getEngineHealth.mockRejectedValue(new Error('timeout'))
+        await expect(read()).resolves.toBe(false)
+        expect(asked()).toBe(false)
         vi.unstubAllGlobals()
     })
 

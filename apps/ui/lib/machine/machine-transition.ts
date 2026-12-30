@@ -5,6 +5,9 @@ const OVERRUN_SHARE = 1.5
 // The bar never fills while the machine is still away.
 const MAX_PROGRESS = 0.95
 
+// The restart someone asked for, which nothing times.
+export const RESTARTING: MachineTransitionReading = { kind: 'restarting', startedAt: null, expectedMs: null }
+
 export function transitionView(reading: MachineTransitionReading, now: Date = new Date()): MachineTransitionView {
     const unknown = { kind: reading.kind, minutesLeft: null, progress: null }
     if (!reading.startedAt || !reading.expectedMs || reading.expectedMs <= 0) return unknown

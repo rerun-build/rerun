@@ -59,7 +59,6 @@ vi.mock('@rerun/cloud/engines', () => ({
     desktopRelayBase: async () => null,
     DESKTOP_DIRECT: true,
     requestBoxRestore: async () => {},
-    restartManagedEngine: async () => {},
     poolHasRoom: async () => state.poolHasRoom,
 }))
 vi.mock('@rerun/cloud/billing.server', async importOriginal => ({ ...(await importOriginal<typeof import('@rerun/cloud/billing.server')>()), logRerunUsage: async () => {}, meteredFetch: () => fetch }))

@@ -1,13 +1,13 @@
 import { spaceAccessMap, type Actor } from '@/app/api/_auth/access'
-import { isMachineSaturated, type AgentHealthResult, type AgentCallLink, type AgentStatus, type MachineResources, type MachineUpdate } from '@rerun/contracts'
-import { readMachinePressure, readMachineTransition, readMachineUpdate, requestMachineUpdate } from '@rerun/cloud/engines'
+import { FOREMAN_AGENT_ID, isMachineSaturated, type AgentHealthResult, type AgentCallLink, type AgentStatus, type MachineResources, type MachineRestartState, type MachineUpdate } from '@rerun/contracts'
+import { readMachinePressure, readMachineRestart, readMachineTransition, readMachineUpdate, requestMachineUpdate } from '@rerun/cloud/engines'
 import { getEngineHealth, getMachineResources, getSession, listRuns, listSessions } from '@/lib/engine/client'
-import type { EngineConnection } from '@/lib/engine/types'
+import type { EngineConnection, EngineRun } from '@/lib/engine/types'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMaybeSingle, selectMany } from '@/supabase/supabase-helpers'
 import { findWorkspaceEngine } from './workspace-engine.service'
 import { sitsInABox } from '@/lib/agents/in-box'
-import { transitionView } from '@/lib/machine/machine-transition'
+import { RESTARTING, transitionView } from '@/lib/machine/machine-transition'
 
 // Result of verifying that a Space points at a real, reachable rerun-engine whose
 // RERUN_API_KEY we hold. Used at Space creation time to block invalid Spaces.
@@ -80,7 +80,7 @@ function statusFromEngine(statuses: Map<string, EngineAgent> | null, engineAgent
 // What the workspace's machine says, the same for every member who asks: read once every few
 // seconds however many tabs poll, and filtered for each of them afterwards. An engine slow to answer
 // is shown as it last answered, for a short while, rather than as off.
-type EngineReading = { statuses: Map<string, EngineAgent> | null; sample: MachineResources | null; callers: Map<string, string | null>; update: MachineUpdate | null }
+type EngineReading = { statuses: Map<string, EngineAgent> | null; sample: MachineResources | null; callers: Map<string, string | null>; update: MachineUpdate | null; restart: MachineRestartState | null; foremanWorking: boolean }
 
 const READING_TTL_MS = 5000
 const LAST_KNOWN_MS = 60_000
@@ -91,10 +91,13 @@ const lastKnown = new Map<string, { at: number; statuses: Map<string, EngineAgen
 const runningCommit = (conn: EngineConnection): Promise<string | null> => getEngineHealth(conn).then(health => health.commit ?? null, () => null)
 
 async function readEngine(key: string, workspaceId: number, conn: EngineConnection): Promise<EngineReading> {
-    const [answer, sample, update] = await Promise.all([
+    const health = getEngineHealth(conn).catch(() => null)
+    const [answer, sample, update, restart, foremanWorking] = await Promise.all([
         fetchEngineStatuses(conn),
         getMachineResources(conn).catch(() => null),
-        runningCommit(conn).then(commit => readMachineUpdate(workspaceId, commit)).catch(() => null),
+        health.then(read => readMachineUpdate(workspaceId, read?.commit ?? null)).catch(() => null),
+        readMachineRestart(workspaceId).catch(() => null),
+        health.then(read => read !== null && read.activeRuns !== 0 && isForemanWorking(conn)),
     ])
     let statuses: Map<string, EngineAgent> | null = null
     if (answer instanceof Map) {
@@ -113,7 +116,7 @@ async function readEngine(key: string, workspaceId: number, conn: EngineConnecti
             })
         )
     }
-    return { statuses, sample, callers, update }
+    return { statuses, sample, callers, update, restart, foremanWorking }
 }
 
 const readingKey = (workspaceId: number, conn: EngineConnection) => `${workspaceId} ${conn.baseUrl}`
@@ -140,13 +143,26 @@ export async function startMachineUpdate(workspaceId: number): Promise<boolean> 
     return started
 }
 
+// What someone just asked of the machine shows on the next check, not once the held reading expires.
+export async function forgetEngineReading(workspaceId: number): Promise<void> {
+    const engine = await findWorkspaceEngine(workspaceId)
+    if (engine) readings.delete(readingKey(workspaceId, engine.conn))
+}
+
+async function runningRun(conn: EngineConnection, engineAgentId: string): Promise<EngineRun | undefined> {
+    const runs = await listRuns(conn, engineAgentId, { status: 'running', limit: 5 })
+    return runs.find(run => run.status === 'running')
+}
+
+// The engine leaves the Chief of Staff out of its agent index: only its runs say it is at work.
+const isForemanWorking = (conn: EngineConnection): Promise<boolean> => runningRun(conn, FOREMAN_AGENT_ID).then(run => run !== undefined, () => false)
+
 // For a busy agent, resolve who triggered its current run: the running run pins
 // the active session, whose `originAgentId` (engine id) is the caller. null when
 // the run was user/schedule-initiated (no origin) or nothing is running.
 async function resolveCaller(conn: EngineConnection, engineAgentId: string): Promise<string | null> {
     try {
-        const runs = await listRuns(conn, engineAgentId, { status: 'running', limit: 5 })
-        const running = runs.find(r => r.status === 'running')
+        const running = await runningRun(conn, engineAgentId)
         if (!running) return null
         const session = (await getSession(conn, engineAgentId, running.sessionId)) ?? (await listSessions(conn, engineAgentId)).find(s => s.id === running.sessionId)
         return session?.originAgentId ?? null
@@ -169,8 +185,6 @@ export async function checkAllAgentsHealth(actor: Actor): Promise<AgentHealthRes
     const spaceIds = [...accessBySpace].filter(([, access]) => access !== 'none').map(([id]) => id)
     const agents = (workspaceAgents ?? []).filter(sitsInABox).filter(agent => (accessBySpace.get(agent.space_id) ?? 'none') !== 'none')
 
-    if (agents.length === 0) return { statuses: {}, links: [], spaceIds }
-
     // The teardown powered this machine off or archived it away, so no address answers. Every call
     // below would spend its full timeout to learn what these columns already say, once every ten
     // seconds, for as long as the workspace stays lapsed.
@@ -188,15 +202,24 @@ export async function checkAllAgentsHealth(actor: Actor): Promise<AgentHealthRes
     const reading = engine ? await engineReading(workspaceId, engine.conn) : null
     const engineStatuses = reading?.statuses ?? null
     const sample = reading?.sample ?? null
+    const starting = reading?.restart === 'starting'
     // An engine that answers nothing may be alive under a load it cannot get out of: its host knows.
-    const saturated = engine !== null && engineStatuses === null && isMachineSaturated(await readMachinePressure(workspaceId).catch(() => null))
+    const saturated = !starting && engine !== null && engineStatuses === null && isMachineSaturated(await readMachinePressure(workspaceId).catch(() => null))
     // The board knows its coworkers by their hub id: the heaviest are named in its terms, and one in a
     // Box the caller does not reach is left out like everything else about it.
     const resources = sample ? { ...sample, top: (sample.top ?? []).flatMap(consumer => (engineToSupabase.has(consumer.agentId) ? [{ ...consumer, agentId: engineToSupabase.get(consumer.agentId)! }] : [])) } : null
-    // A saturated machine has its own banner; a silent one that is not says what it is going through.
+    // A saturated machine has its own banner; a silent one that is not says what it is going through. A
+    // restart someone asked for shows before the engine goes silent.
     const silent = engine !== null && engineStatuses === null && !saturated
-    const transition = silent ? await readMachineTransition(workspaceId).catch(() => null) : null
-    const machine = { resources, saturated, transition: transition ? transitionView(transition) : null, update: reading?.update ?? null }
+    const transition = starting ? RESTARTING : silent ? await readMachineTransition(workspaceId).catch(() => null) : null
+    const machine = {
+        resources,
+        saturated,
+        transition: transition ? transitionView(transition) : null,
+        update: reading?.update ?? null,
+        restart: reading?.restart ?? null,
+        foremanWorking: reading?.foremanWorking ?? false,
+    }
     const statuses: Record<string, AgentStatus | 'unconfigured'> = {}
 
     for (const agent of agents) {

@@ -1,6 +1,6 @@
 import 'server-only'
 
-import type { MachinePressure, MachineReading, MachineSaturationSamples, MachineTransitionReading, MachineUpdate, OrganizationRegion } from '@rerun/contracts'
+import type { MachinePressure, MachineReading, MachineRestartMode, MachineRestartState, MachineSaturationSamples, MachineTransitionReading, MachineUpdate, OrganizationRegion } from '@rerun/contracts'
 import type { Database } from '@/app/api/database.types'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
@@ -62,10 +62,6 @@ export async function requestBoxRestore(_workspaceId: number): Promise<void> {}
 // Nor is it put to sleep when nobody uses it: it runs for as long as its owner keeps it on.
 export async function requestWorkspaceWake(_workspaceId: number): Promise<void> {}
 
-export async function restartManagedEngine(_instanceId: string): Promise<void> {
-    throw new Error('Restart this server from the machine it runs on.')
-}
-
 // No pool to run out of: a workspace without an engine is asked to pair one, never put on a list.
 export async function poolHasRoom(): Promise<boolean> {
     return true
@@ -110,6 +106,17 @@ export async function readMachineUpdate(_workspaceId: number, _commit: string | 
 
 export async function requestMachineUpdate(_workspaceId: number, _commit: string | null): Promise<boolean> {
     return false
+}
+
+// Nor does it restart it: whoever runs it does, from the machine it runs on.
+export async function requestMachineRestart(_workspaceId: number, _mode: MachineRestartMode): Promise<MachineRestartState | null> {
+    return null
+}
+
+export async function cancelMachineRestart(_workspaceId: number): Promise<void> {}
+
+export async function readMachineRestart(_workspaceId: number): Promise<MachineRestartState | null> {
+    return null
 }
 
 export async function readMachineSaturation(_workspaceId: number, _since: Date): Promise<MachineSaturationSamples | null> {

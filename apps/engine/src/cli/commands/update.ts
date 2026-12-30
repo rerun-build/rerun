@@ -1,4 +1,4 @@
-import { errorMessage, isRecord, sleep } from '@rerun/contracts'
+import { engineHasWork, errorMessage, isRecord, sleep } from '@rerun/contracts'
 import { spawn } from 'node:child_process'
 import { existsSync, lstatSync, mkdirSync, readlinkSync, realpathSync, rmSync } from 'node:fs'
 import { homedir } from 'node:os'
@@ -278,7 +278,7 @@ async function readEngineActivity(): Promise<EngineActivity | 'down' | 'unknown'
     }
 }
 
-const atRest = (activity: EngineActivity): boolean => !activity.activeRuns && !activity.backgroundCommands && !activity.desktopViewers && !activity.liveMeetings
+const atRest = (activity: EngineActivity): boolean => !engineHasWork(activity) && !activity.desktopViewers
 
 // The engine refused the update only if something ran when it was asked. A message sent during the
 // download and the swap started a run that the restart would kill (RER-1153), so the restart waits for

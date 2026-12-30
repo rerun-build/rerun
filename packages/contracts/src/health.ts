@@ -72,6 +72,11 @@ export type Health = z.infer<typeof healthSchema>
 // What the engine writes, before the hub's parse fills the defaults.
 export type HealthAnswer = z.input<typeof healthSchema>
 
+// What a restart of the machine would cut. An engine that predates one of these counts says nothing of it.
+export function engineHasWork({ activeRuns, backgroundCommands, liveMeetings }: Pick<Health, 'activeRuns' | 'backgroundCommands' | 'liveMeetings'>): boolean {
+    return !!activeRuns || !!backgroundCommands || !!liveMeetings
+}
+
 export const engineDoctorCheckSchema = z.object({ name: z.string(), ok: z.boolean(), detail: z.string().optional() })
 export type EngineDoctorCheck = z.infer<typeof engineDoctorCheckSchema>
 
@@ -393,6 +398,15 @@ export const MACHINE_UPDATE_STATES = ['available', 'waiting', 'failed'] as const
 export type MachineUpdateState = (typeof MACHINE_UPDATE_STATES)[number]
 export const machineUpdateSchema = z.object({ state: z.enum(MACHINE_UPDATE_STATES), version: z.string() })
 export type MachineUpdate = z.infer<typeof machineUpdateSchema>
+
+// When a restart someone asks for happens: at once, cutting what runs, or once nothing does.
+export const machineRestartModeSchema = z.enum(['now', 'idle'])
+export type MachineRestartMode = z.infer<typeof machineRestartModeSchema>
+export const machineRestartRequestSchema = z.object({ mode: machineRestartModeSchema })
+
+// Where that restart stands: `waiting` for the work in progress, or `starting`, the engine still
+// answering for the seconds before it goes.
+export type MachineRestartState = 'waiting' | 'starting'
 
 // Where the return of a workspace's archived machine stands. `waiting`: no machine could take it yet, it
 // is tried again on its own; `failed`: it landed and does not answer, a person is on it.
