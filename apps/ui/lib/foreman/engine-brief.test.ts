@@ -99,8 +99,8 @@ describe('foremanEngineBrief', () => {
         expect(conversationTools.filter(name => !FOREMAN_ENGINE_HUB_TOOL_NAMES.has(name))).toEqual([])
     })
 
-    it('hands the email settings, which are only read, to a box past the 64 tools, on demand', () => {
-        const emailTools = ['list_email_settings']
+    it('hands the email tools, which only read, to a box past the 64 tools, on demand together', () => {
+        const emailTools = ['list_email_settings', 'list_received_emails']
         expect(brief.tools.map(tool => tool.name)).not.toContain('list_email_settings')
         const updated = foremanEngineBrief(state, { vault: true })
         expect(updated.toolsOnDemand?.find(group => group.name === 'emails')?.tools).toEqual(emailTools)

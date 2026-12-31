@@ -134,6 +134,7 @@
         "restore_conversations": "Restore Conversations",
         "delete_conversations": "Delete Conversations",
         "list_email_settings": "Read Email Settings",
+        "list_received_emails": "List Received Emails",
         "enable_smart_routing_for_all": "Smart Routing for All",
         "list_skills": "List Skills",
         "get_skill": "Read Skill",

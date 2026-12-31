@@ -1,12 +1,12 @@
 {
-    "systemChars": 27436,
+    "systemChars": 27643,
     "toolsChars": 65782,
     "sections": {
         "identity": 4588,
         "vocabulary": 229,
         "environment": 1767,
         "your_workspace": 577,
-        "tools_on_demand": 7049,
+        "tools_on_demand": 7256,
         "operating_notes": 2103,
         "untrusted_content": 900,
         "service_catalog": 929,

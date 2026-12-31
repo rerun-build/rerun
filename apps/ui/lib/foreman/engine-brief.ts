@@ -162,6 +162,7 @@ export const FOREMAN_READ_TOOL_NAMES: ReadonlySet<string> = new Set([
     'list_pending_cards',
     'list_vault',
     'list_email_settings',
+    'list_received_emails',
 ])
 
 // The hub tools the engine does not send on every step: the Chief of Staff finds them with tool_search
@@ -186,7 +187,7 @@ export const FOREMAN_ON_DEMAND_GROUPS: readonly ForemanToolGroup[] = [
     { name: 'coworker_skills', description: "Any coworker's skills, by its id; yours are the skill_ tools.", tools: ['list_skills', 'get_skill', 'read_skill_file', 'upsert_skill', 'delete_skill'] },
     { name: 'brain_skills', description: "The skills of the Brain, one copy several coworkers share: list them, read one, change what one says once the user approved, share a coworker's skill into it, change who uses one, delete one.", tools: ['list_brain_skills', 'get_brain_skill', 'update_brain_skill', 'share_skill_to_brain', 'set_brain_skill_audience', 'delete_brain_skill'] },
     { name: 'conversations', description: "The coworkers' conversations and the user's own with you: find one and hand it back as a card that reopens it, read one (the session id they paste is its conversationId), or tidy them (archive, restore or delete several at once).", tools: ['list_conversations', 'show_conversations', 'read_conversation', 'archive_conversations', 'restore_conversations', 'delete_conversations'] },
-    { name: 'emails', description: "The team's own email addresses: every coworker's address and who may write to it. Read only.", tools: ['list_email_settings'] },
+    { name: 'emails', description: "The team's own email addresses: every coworker's address and who may write to it, and the mail people outside the workspace sent there. Read only.", tools: ['list_email_settings', 'list_received_emails'] },
     { name: 'inbox', description: "The cards your coworkers left waiting on the user (questions, approvals, spends, apps, keys): read them, answer one in the user's name.", tools: ['list_pending_cards', 'answer_card'] },
     { name: 'members', description: 'Invite people to the workspace by email.', tools: ['invite_members'] },
     { name: 'vault', description: 'The Vault, where the apps, keys and MCP servers of the coworkers are kept once and lent to them.', tools: ['list_vault', 'add_vault_entry', 'move_variable_to_vault', 'attach_vault_entry', 'detach_vault_entry', 'share_vault_entry', 'rename_vault_entry', 'delete_vault_entry'] },

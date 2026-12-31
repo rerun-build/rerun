@@ -125,6 +125,7 @@
         "restore_conversations": "Възстановяване на разговори",
         "delete_conversations": "Изтриване на разговори",
         "list_email_settings": "Четене на имейл настройките",
+        "list_received_emails": "Списък с получени имейли",
         "enable_smart_routing_for_all": "Умно рутиране за всички",
         "list_skills": "Списък с умения",
         "get_skill": "Четене на умение",

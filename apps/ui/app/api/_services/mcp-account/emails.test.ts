@@ -4,6 +4,7 @@ import type { Actor } from '@/app/api/_auth/access'
 import { withServiceRole } from '@/test/service-role'
 import { fakeSupabase } from '@/test/supabase-fake'
 
+import { listReceivedEmails } from '../received-emails.service'
 import { emailTools } from './emails'
 
 const access = vi.hoisted(() => ({ visible: 'all' as 'all' | Set<string>, chiefOfStaff: true }))
@@ -13,6 +14,7 @@ vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/lib/brand/workspace', async () => ({ workspaceBrand: async () => (await import('@rerun/contracts')).RERUN_BRAND }))
 vi.mock('@rerun/cloud/coworker-domain.server', () => ({ verifiedWorkspaceCoworkerDomain: async () => null }))
 vi.mock('@/lib/foreman/availability.server', () => ({ workspaceHasChiefOfStaff: vi.fn(async () => access.chiefOfStaff) }))
+vi.mock('../received-emails.service', () => ({ listReceivedEmails: vi.fn(async () => ({ emails: [], unreadable: [], before: null })) }))
 vi.mock('@/app/api/_auth/access', async importOriginal => ({
     keepVisible: (await importOriginal<typeof import('@/app/api/_auth/access')>()).keepVisible,
     visibleAgentIds: vi.fn(async () => access.visible),
@@ -71,5 +73,12 @@ describe('list_email_settings', () => {
         vi.stubEnv('COWORKER_EMAIL_DOMAIN', '')
         world()
         expect(await call('list_email_settings')).toEqual({ coworkers: [], note: expect.stringContaining('no email address') })
+    })
+})
+
+describe('list_received_emails', () => {
+    it('says that ignored mail is not listed, and keeps the page within its bounds', async () => {
+        expect(await call('list_received_emails', { limit: 500, agentId: 'nora' })).toMatchObject({ emails: [], note: expect.stringContaining('kept nowhere') })
+        expect(listReceivedEmails).toHaveBeenCalledWith(ACTOR, { limit: 50, agentId: 'nora', before: undefined })
     })
 })

@@ -169,6 +169,7 @@ const SYMBOL_OF_TOOL: Record<LabelledTool, ToolSymbol> = {
     restore_conversations: 'refresh',
     delete_conversations: 'trash',
     list_email_settings: 'mail',
+    list_received_emails: 'inbox',
     search_connectors: 'search',
     list_agent_connectors: 'plug',
     attach_connector: 'plug',

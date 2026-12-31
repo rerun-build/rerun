@@ -125,6 +125,7 @@
         "restore_conversations": "Pulihkan percakapan",
         "delete_conversations": "Hapus percakapan",
         "list_email_settings": "Baca pengaturan email",
+        "list_received_emails": "Daftar email masuk",
         "enable_smart_routing_for_all": "Smart Routing untuk semua",
         "list_skills": "Daftar skill",
         "get_skill": "Baca skill",

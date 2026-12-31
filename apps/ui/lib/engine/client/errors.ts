@@ -1,16 +1,9 @@
 import { isRecord } from '@rerun/contracts'
-
-function parseJson(text: string): unknown {
-    try {
-        return JSON.parse(text) as unknown
-    } catch {
-        return null
-    }
-}
+import { jsonOrNull } from '@/lib/json'
 
 // The JSON object an engine answered a refusal with, null for any other body.
 export function jsonObjectOf(text: string): unknown {
-    return /^\{[\s\S]*\}$/.test(text) ? parseJson(text) : null
+    return /^\{[\s\S]*\}$/.test(text) ? jsonOrNull(text) : null
 }
 
 type EngineRequestDetail = { method: string; path: string; body: unknown }
@@ -46,7 +39,7 @@ export class EngineUnreachableError extends Error {
 }
 
 function uploadRefusal(body: string): string | null {
-    const parsed = parseJson(body)
+    const parsed = jsonOrNull(body)
     return isRecord(parsed) && typeof parsed.error === 'string' ? parsed.error : null
 }
 
@@ -65,7 +58,7 @@ export function engineErrorBody(err: unknown): unknown {
     if (err instanceof EngineRequestError && err.body !== undefined) return err.body
     const message = err instanceof Error ? err.message : ''
     const status = message.endsWith('}') ? /failed: \d+ \{/.exec(message) : null
-    return status ? parseJson(message.slice(status.index + status[0].length - 1)) : null
+    return status ? jsonOrNull(message.slice(status.index + status[0].length - 1)) : null
 }
 
 // The `{ error }` an engine answers a refusal it can explain with.

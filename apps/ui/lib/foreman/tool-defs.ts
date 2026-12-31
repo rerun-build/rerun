@@ -78,8 +78,9 @@ export const FOREMAN_ROUTE_TOOL_NAMES = ['set_model_routes'] as const
 // brief of more than 64 tools (supportsForemanVault).
 export const FOREMAN_CONVERSATION_TOOL_NAMES = ['list_conversations', 'read_conversation', 'archive_conversations', 'restore_conversations', 'delete_conversations'] as const
 
-// Auditing the addresses of the team, read only, handed over only to a box that takes a brief of more than 64 tools (supportsForemanVault).
-export const FOREMAN_EMAIL_TOOL_NAMES = ['list_email_settings'] as const
+// Auditing the addresses of the team and the mail strangers sent to them, read only, handed over only to a
+// box that takes a brief of more than 64 tools (supportsForemanVault).
+export const FOREMAN_EMAIL_TOOL_NAMES = ['list_email_settings', 'list_received_emails'] as const
 
 // The conversations the Chief of Staff found, handed back as cards the person reopens in one click. Its
 // own: the account MCP server answers assistants outside Rerun, where no card is drawn.

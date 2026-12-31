@@ -1,8 +1,8 @@
 import { posix } from 'node:path'
+import type { UntrustedSource } from '@rerun/contracts'
 import { ENGINE_FILES_DIR } from '../files/store.js'
 import { savedResultToolName, TOOL_RESULTS_DIR } from '../tools/builtin/tool-result-file.js'
 import { PAGES_DIR } from '../tools/builtin/page-file.js'
-import type { UntrustedSource } from './untrusted.js'
 
 export type UntrustedSourceOf = (toolName: string, input?: unknown) => UntrustedSource | null
 

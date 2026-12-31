@@ -1,9 +1,8 @@
-import type { ScreenRange } from '@rerun/contracts'
+import { untrusted, type ScreenRange, type UntrustedSource } from '@rerun/contracts'
 import { productText } from '../brand/brand.js'
 import type { HubCaller } from '../runtime/hub-fetch.js'
 import { screenWithHub } from './screen.js'
 import type { UntrustedSourceOf } from './tool-sources.js'
-import { untrusted, type UntrustedSource } from './untrusted.js'
 
 // What a run does to a text written outside the workspace before its model reads it.
 export type GuardText = (source: UntrustedSource, text: string) => Promise<string>

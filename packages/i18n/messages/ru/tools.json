@@ -125,6 +125,7 @@
         "restore_conversations": "Восстановить диалоги",
         "delete_conversations": "Удалить диалоги",
         "list_email_settings": "Чтение настроек почты",
+        "list_received_emails": "Список полученных писем",
         "enable_smart_routing_for_all": "Умная маршрутизация для всех",
         "list_skills": "Список навыков",
         "get_skill": "Чтение навыка",

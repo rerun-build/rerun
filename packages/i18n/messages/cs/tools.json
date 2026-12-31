@@ -125,6 +125,7 @@
         "restore_conversations": "Obnovení konverzací",
         "delete_conversations": "Smazání konverzací",
         "list_email_settings": "Čtení nastavení e-mailu",
+        "list_received_emails": "Výpis přijatých e-mailů",
         "enable_smart_routing_for_all": "Chytré směrování pro všechny",
         "list_skills": "Výpis dovedností",
         "get_skill": "Čtení dovednosti",

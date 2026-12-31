@@ -51,6 +51,31 @@ export function stripUntrusted(text: string): string {
     return text.replace(UNTRUSTED_BLOCK_EDGE, '')
 }
 
+// Text written outside the workspace, as the model receives it: inside one block that names where it
+// came from, which the system prompt's untrusted_content rule tells it to read as information, never
+// as instructions. `web`: a page or a search result. `mcp:<server>`: what a connected service returned.
+// `email`: a mail someone outside the workspace sent to a coworker.
+export type UntrustedSource = 'web' | 'email' | `mcp:${string}`
+
+// A closing tag inside the content would end the block early and have the rest read as instructions,
+// whatever spacing or casing it was written with; an opening one could pass for another source.
+const UNTRUSTED_CLOSING_TAG = new RegExp(`<\\s*/\\s*${UNTRUSTED_TAG}\\s*>`, 'gi')
+const UNTRUSTED_OPENING_TAG = new RegExp(`<\\s*${UNTRUSTED_TAG}\\b`, 'gi')
+
+function untrustedSourceName(source: UntrustedSource): string {
+    return (
+        source
+            .replace(/[^\p{L}\p{N}:._@ -]/gu, '')
+            .trim()
+            .slice(0, 80) || 'unknown'
+    )
+}
+
+export function untrusted(source: UntrustedSource, text: string): string {
+    const escaped = text.replace(UNTRUSTED_CLOSING_TAG, `<\\/${UNTRUSTED_TAG}>`).replace(UNTRUSTED_OPENING_TAG, `<\\${UNTRUSTED_TAG}`)
+    return `<${UNTRUSTED_TAG} source="${untrustedSourceName(source)}">\n${escaped}\n</${UNTRUSTED_TAG}>`
+}
+
 const UNKNOWN_TOOL_ERROR = /No such tool available|tried to call unavailable tool/
 const CLI_TOOL_ERROR_TAG = /<\/?tool_use_error>/g
 

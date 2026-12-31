@@ -125,6 +125,7 @@
         "restore_conversations": "Restaurare conversații",
         "delete_conversations": "Ștergere conversații",
         "list_email_settings": "Citire setări e-mail",
+        "list_received_emails": "Listare e-mailuri primite",
         "enable_smart_routing_for_all": "Rutare inteligentă pentru toți",
         "list_skills": "Listare skill-uri",
         "get_skill": "Citire skill",

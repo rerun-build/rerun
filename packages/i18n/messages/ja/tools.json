@@ -125,6 +125,7 @@
         "restore_conversations": "会話を復元",
         "delete_conversations": "会話を削除",
         "list_email_settings": "メール設定を確認",
+        "list_received_emails": "受信メールの一覧",
         "enable_smart_routing_for_all": "すべてにスマートルーティング",
         "list_skills": "スキル一覧",
         "get_skill": "スキルを読み込み",

@@ -70,6 +70,7 @@ export const TOOL_ACCESS: Readonly<Record<string, ToolClass>> = {
     list_conversations: read('conversations'),
     read_conversation: read('conversations'),
     search_conversations: read('conversations'),
+    list_received_emails: read('conversations'),
     cancel_run: destroy('conversations'),
     rename_conversation: write('conversations'),
     archive_conversation: destroy('conversations'),

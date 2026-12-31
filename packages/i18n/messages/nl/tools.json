@@ -125,6 +125,7 @@
         "restore_conversations": "Gesprekken herstellen",
         "delete_conversations": "Gesprekken verwijderen",
         "list_email_settings": "E-mailinstellingen lezen",
+        "list_received_emails": "Ontvangen e-mails weergeven",
         "enable_smart_routing_for_all": "Slimme routering voor iedereen",
         "list_skills": "Skills tonen",
         "get_skill": "Skill lezen",
