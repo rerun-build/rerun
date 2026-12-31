@@ -4,6 +4,7 @@
         "attachSelected": "Bijvoegen",
         "attachCount": "{count, plural, one {# item bijvoegen} other {# items bijvoegen}}",
         "allPhotos": "Alle foto's",
+        "showRecentPhotos": "Recente foto's tonen",
         "cameraOff": "Cameratoegang staat uit",
         "flipCamera": "Camera omdraaien",
         "openSettings": "Instellingen openen",

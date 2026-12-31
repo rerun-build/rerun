@@ -4,6 +4,7 @@
         "attachSelected": "Ekle",
         "attachCount": "{count, plural, one {# öğe ekle} other {# öğe ekle}}",
         "allPhotos": "Tüm fotoğraflar",
+        "showRecentPhotos": "Son fotoğrafları göster",
         "cameraOff": "Kamera erişimi kapalı",
         "flipCamera": "Kamerayı çevir",
         "openSettings": "Ayarları aç",

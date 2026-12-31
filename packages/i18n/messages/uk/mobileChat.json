@@ -4,6 +4,7 @@
         "attachSelected": "Додати",
         "attachCount": "{count, plural, one {Додати # елемент} few {Додати # елементи} many {Додати # елементів} other {Додати # елемента}}",
         "allPhotos": "Усі фото",
+        "showRecentPhotos": "Показати недавні фото",
         "cameraOff": "Доступ до камери вимкнено",
         "flipCamera": "Перемкнути камеру",
         "openSettings": "Відкрити налаштування",

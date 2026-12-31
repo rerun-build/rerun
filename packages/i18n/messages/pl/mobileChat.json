@@ -4,6 +4,7 @@
         "attachSelected": "Załącz",
         "attachCount": "{count, plural, one {Załącz # element} few {Załącz # elementy} many {Załącz # elementów} other {Załącz # elementu}}",
         "allPhotos": "Wszystkie zdjęcia",
+        "showRecentPhotos": "Pokaż ostatnie zdjęcia",
         "cameraOff": "Dostęp do aparatu jest wyłączony",
         "flipCamera": "Obróć aparat",
         "openSettings": "Otwórz Ustawienia",

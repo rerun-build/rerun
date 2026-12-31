@@ -40,6 +40,14 @@ const mockPermission = { granted: true }
 const mockRequest = jest.fn(async () => mockPermission)
 jest.mock('expo-camera', () => ({ CameraView: () => null, useCameraPermissions: () => [mockPermission, mockRequest] }))
 jest.mock('expo-router', () => ({ useFocusEffect: () => {} }))
+type PhotoAccess = { status: 'undetermined' | 'granted' | 'denied'; accessPrivileges: 'all' | 'limited' | 'none' }
+const NEVER_ASKED: PhotoAccess = { status: 'undetermined', accessPrivileges: 'none' }
+const ALL: PhotoAccess = { status: 'granted', accessPrivileges: 'all' }
+const LIMITED: PhotoAccess = { status: 'granted', accessPrivileges: 'limited' }
+const REFUSED: PhotoAccess = { status: 'denied', accessPrivileges: 'none' }
+const mockReadPhotoAccess = jest.fn(async () => ALL)
+const mockAskPhotoAccess = jest.fn(async () => ALL)
+jest.mock('@/lib/media-library', () => ({ mediaLibrary: { getPermissionsAsync: () => mockReadPhotoAccess(), requestPermissionsAsync: () => mockAskPhotoAccess() } }))
 const mockPickPhotos = jest.fn(async () => ({ canceled: false, assets: [{ uri: 'file:///system.jpg', type: 'image' }] }))
 jest.mock('expo-image-picker', () => ({ launchImageLibraryAsync: () => mockPickPhotos(), UIImagePickerPreferredAssetRepresentationMode: { Compatible: 'compatible' } }))
 const mockPickFiles = jest.fn()
@@ -83,6 +91,8 @@ describe('the attach panel', () => {
         jest.clearAllMocks()
         mockGallery.embedded = true
         mockPermission.granted = true
+        mockReadPhotoAccess.mockResolvedValue(ALL)
+        mockAskPhotoAccess.mockResolvedValue(ALL)
     })
     afterEach(() => jest.useRealTimers())
 
@@ -178,6 +188,53 @@ describe('the attach panel', () => {
         expect(screen.getByText('Camera access is off')).toBeTruthy()
         expect(screen.getByText('Open Settings')).toBeTruthy()
     })
+
+    if (Platform.OS === 'ios') {
+        it('offers to show the recent photos, without asking on its own, until the person lets the app see them', async () => {
+            mockReadPhotoAccess.mockResolvedValue(NEVER_ASKED)
+            await open()
+            expect(screen.queryByText('gallery strip')).toBeNull()
+            expect(mockAskPhotoAccess).not.toHaveBeenCalled()
+            expect(screen.getAllByLabelText('All photos')).toHaveLength(1)
+            await fireEvent.press(screen.getByLabelText('Show recent photos'))
+            expect(screen.getByText('gallery strip')).toBeTruthy()
+            expect(screen.queryByLabelText('Show recent photos')).toBeNull()
+        })
+
+        it.each([
+            ['refused', REFUSED],
+            ['only a few photos', LIMITED],
+        ])('leads to all the photos once asked and answered: %s', async (_, answer) => {
+            mockReadPhotoAccess.mockResolvedValue(NEVER_ASKED)
+            mockAskPhotoAccess.mockResolvedValue(answer)
+            await open()
+            await fireEvent.press(screen.getByLabelText('Show recent photos'))
+            expect(screen.queryByText('gallery strip')).toBeNull()
+            expect(screen.getAllByLabelText('All photos')).toHaveLength(1)
+            await fireEvent.press(screen.getByLabelText('All photos'))
+            expect(screen.getByText('gallery grid')).toBeTruthy()
+        })
+
+        it('still leads to all the photos when the access cannot be read', async () => {
+            mockReadPhotoAccess.mockRejectedValue(new Error('no answer'))
+            await open()
+            await fireEvent.press(screen.getByLabelText('All photos'))
+            expect(screen.getByText('gallery grid')).toBeTruthy()
+        })
+
+        it('offers no photo in the place of the row once the message is full', async () => {
+            mockReadPhotoAccess.mockResolvedValue(NEVER_ASKED)
+            await open({ initial: Array.from({ length: MAX_ATTACHMENTS }, (_, index) => pdf(index)) })
+            expect(screen.getByLabelText('Show recent photos')).toBeDisabled()
+        })
+    } else {
+        it('shows the recent photos without reading nor asking for the access', async () => {
+            await open()
+            expect(screen.getByText('gallery strip')).toBeTruthy()
+            expect(mockReadPhotoAccess).not.toHaveBeenCalled()
+            expect(mockAskPhotoAccess).not.toHaveBeenCalled()
+        })
+    }
 
     it('opens the picker of the system where the gallery cannot be drawn in the app', async () => {
         mockGallery.embedded = false

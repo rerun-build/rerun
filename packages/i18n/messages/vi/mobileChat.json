@@ -4,6 +4,7 @@
         "attachSelected": "Đính kèm",
         "attachCount": "{count, plural, other {Đính kèm # mục}}",
         "allPhotos": "Tất cả ảnh",
+        "showRecentPhotos": "Hiện ảnh gần đây",
         "cameraOff": "Quyền truy cập máy ảnh đang tắt",
         "flipCamera": "Đổi máy ảnh",
         "openSettings": "Mở Cài đặt",

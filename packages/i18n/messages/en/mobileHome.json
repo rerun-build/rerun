@@ -382,6 +382,7 @@
         "copy": "Copy",
         "copyLink": "Copy link",
         "saved": "Image saved",
+        "photosOff": "Photo access is off",
         "copied": "Link copied"
     },
     "whatsNew": {

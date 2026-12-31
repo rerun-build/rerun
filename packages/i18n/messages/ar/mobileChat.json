@@ -4,6 +4,7 @@
         "attachSelected": "إرفاق",
         "attachCount": "{count, plural, zero {إرفاق # عنصر} one {إرفاق عنصر واحد (#)} two {إرفاق عنصرين (#)} few {إرفاق # عناصر} many {إرفاق # عنصرًا} other {إرفاق # عنصر}}",
         "allPhotos": "كل الصور",
+        "showRecentPhotos": "عرض الصور الحديثة",
         "cameraOff": "الوصول إلى الكاميرا متوقف",
         "flipCamera": "تبديل الكاميرا",
         "openSettings": "فتح الإعدادات",

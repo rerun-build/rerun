@@ -25,6 +25,8 @@ import { AttachPanelProvider, useAttachPanel } from './AttachPanelProvider'
 import { AttachRows, type AttachAction } from './AttachRows'
 import { Camera, CameraOff } from './Camera'
 import { Gallery, GALLERY_REOPENS_PICKED } from './Gallery'
+import { usePhotoAccess } from './photo-access'
+import { PhotosTile } from './PhotosTile'
 
 const MARGIN = spacing.sm
 const PANEL_RADIUS = 36
@@ -33,6 +35,7 @@ const ATTACH_ROOM = 44
 const ATTACH_FADE = { height: 60, solid: 24 } as const
 const TILE = 92
 const TRAY_TOP = spacing.xl
+const BESIDE_CAMERA = spacing.lg + TILE + spacing.sm
 const CLOSE_PULL = 90
 const FLICK = 900
 // Android's gallery is drawn over the rest of the app: the buttons stand around it, not on it.
@@ -96,6 +99,7 @@ function OpenPanel({ topRoom }: { topRoom: number }) {
     const t = useTranslations('mobileChat.composer')
     const tCommon = useTranslations('mobileCommon')
     const [permission, requestPermission] = useCameraPermissions()
+    const { access: photoAccess, ask: askForPhotos } = usePhotoAccess()
     const [picked, setPicked] = useState<GalleryItem[]>([])
     const start = useSharedValue(0)
     const tallest = Math.max(base, pane.height - topRoom)
@@ -188,9 +192,10 @@ function OpenPanel({ topRoom }: { topRoom: number }) {
         // Android's grid comes with its own tabs and its own Done: it needs the room.
         if (GALLERY_COVERS) travel(tallest)
     }
+    const tileOpensPhotos = GALLERY_EMBEDDED && photoAccess === 'off'
     const actions: AttachAction[] = [
         ...(GALLERY_EMBEDDED ? [] : [{ key: 'camera', label: t('camera'), icon: 'camera' as const, disabled: filled, onPress: () => void openCamera() }]),
-        { key: 'photos', label: t('allPhotos'), icon: 'images', disabled: full, onPress: pickPhotos },
+        ...(tileOpensPhotos ? [] : [{ key: 'photos', label: t('allPhotos'), icon: 'images' as const, disabled: full, onPress: pickPhotos }]),
         { key: 'files', label: t('files'), icon: 'folder', disabled: filled, onPress: () => void (target && pickElsewhere(() => target.pickFiles(takePicked))) },
         ...(target?.actions ?? []).map(action => ({
             ...action,
@@ -203,7 +208,7 @@ function OpenPanel({ topRoom }: { topRoom: number }) {
     ]
 
     const tile = { width: TILE, height: TILE, borderRadius: radius.lg, borderCurve: 'continuous', overflow: 'hidden', alignItems: 'center', justifyContent: 'center' } as const
-    const galleryPlace = view === 'tray' ? { top: TRAY_TOP, start: spacing.lg + TILE + spacing.sm, end: 0, height: TILE } : GALLERY_COVERS ? { top: TOP_BAR, start: spacing.sm, end: spacing.sm, bottom: foot } : { inset: 0 }
+    const galleryPlace = view === 'tray' ? { top: TRAY_TOP, start: BESIDE_CAMERA, end: 0, height: TILE } : GALLERY_COVERS ? { top: TOP_BAR, start: spacing.sm, end: spacing.sm, bottom: foot } : { inset: 0 }
 
     return (
         <View pointerEvents="box-none" style={{ position: 'absolute', start: 0, end: 0, bottom: MARGIN, alignItems: 'center' }}>
@@ -216,12 +221,15 @@ function OpenPanel({ topRoom }: { topRoom: number }) {
                                 <Icon name="camera" size={26} color="#ffffff" />
                             </Pressable>
                         )}
+                        {GALLERY_EMBEDDED && (photoAccess === 'ask' || photoAccess === 'off') && (
+                            <PhotosTile label={tileOpensPhotos ? t('allPhotos') : t('showRecentPhotos')} disabled={full} onPress={tileOpensPhotos ? pickPhotos : () => void askForPhotos()} style={{ position: 'absolute', top: TRAY_TOP, start: BESIDE_CAMERA, end: spacing.lg, height: TILE }} />
+                        )}
                         <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: spacing.lg, paddingBottom: picked.length > 0 ? foot + ATTACH_ROOM : foot }}>
                             <AttachRows actions={actions} />
                         </ScrollView>
                     </Animated.View>
                 )}
-                {risen && view !== 'camera' && !full && <Gallery mode={view === 'tray' ? 'strip' : 'grid'} room={room} picked={picked} onPick={pick} onDone={attach} style={{ position: 'absolute', ...galleryPlace }} />}
+                {risen && view !== 'camera' && !full && (view === 'photos' || photoAccess === 'all') && <Gallery mode={view === 'tray' ? 'strip' : 'grid'} room={room} picked={picked} onPick={pick} onDone={attach} style={{ position: 'absolute', ...galleryPlace }} />}
                 {view === 'camera' && (
                     <Animated.View entering={FADE_IN} style={{ flex: 1 }}>
                         {shooting ? <Camera bottomRoom={foot + spacing.xs} onShot={attachShot} onGallery={pickPhotos} /> : <CameraOff />}

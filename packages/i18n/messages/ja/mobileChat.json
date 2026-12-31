@@ -4,6 +4,7 @@
         "attachSelected": "添付",
         "attachCount": "{count, plural, other {#件を添付}}",
         "allPhotos": "すべての写真",
+        "showRecentPhotos": "最近の写真を表示",
         "cameraOff": "カメラへのアクセスがオフです",
         "flipCamera": "カメラを切り替える",
         "openSettings": "設定を開く",

@@ -2,7 +2,7 @@ import type { CoworkerShareFormat, CoworkerShareView } from '@rerun/contracts'
 import { Image } from 'expo-image'
 import { router, useLocalSearchParams } from 'expo-router'
 import { useMemo, useState, type ReactNode } from 'react'
-import { Alert, useWindowDimensions, View, type LayoutChangeEvent } from 'react-native'
+import { Alert, Linking, useWindowDimensions, View, type LayoutChangeEvent } from 'react-native'
 import Animated, { FadeIn, interpolate, useAnimatedScrollHandler, useAnimatedStyle, useSharedValue, type SharedValue } from 'react-native-reanimated'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useTranslations } from 'use-intl'
@@ -45,6 +45,7 @@ export default function CoworkerShareSheet() {
     const { id } = useLocalSearchParams<{ id: string }>()
     const t = useTranslations('mobileCoworker.share')
     const ts = useTranslations('mobileHome.share')
+    const tComposer = useTranslations('mobileChat.composer')
     const theme = useTheme()
     const insets = useSafeAreaInsets()
     const { width: screenWidth } = useWindowDimensions()
@@ -137,7 +138,11 @@ export default function CoworkerShareSheet() {
                       icon: 'download' as const,
                       onPress: () =>
                           run(async () => {
-                              if (await saveImage(await picture())) setToast(toastOf(ts('saved')))
+                              if (await saveImage(await picture())) return setToast(toastOf(ts('saved')))
+                              Alert.alert(ts('photosOff'), undefined, [
+                                  { text: t('cancel'), style: 'cancel' },
+                                  { text: tComposer('openSettings'), isPreferred: true, onPress: () => void Linking.openSettings() },
+                              ])
                           }),
                   },
               ]

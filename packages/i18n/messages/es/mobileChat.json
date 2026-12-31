@@ -4,6 +4,7 @@
         "attachSelected": "Adjuntar",
         "attachCount": "{count, plural, one {Adjuntar # elemento} many {Adjuntar # de elementos} other {Adjuntar # elementos}}",
         "allPhotos": "Todas las fotos",
+        "showRecentPhotos": "Mostrar fotos recientes",
         "cameraOff": "Cámara sin permiso",
         "flipCamera": "Girar la cámara",
         "openSettings": "Abrir Ajustes",

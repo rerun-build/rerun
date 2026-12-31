@@ -4,6 +4,7 @@
         "attachSelected": "Прикачи",
         "attachCount": "{count, plural, one {Прикачи # ставка} other {Прикачи # ставки}}",
         "allPhotos": "Сите фотографии",
+        "showRecentPhotos": "Прикажи скорешни фотографии",
         "cameraOff": "Нема пристап до камерата",
         "flipCamera": "Сврти ја камерата",
         "openSettings": "Отвори поставки",

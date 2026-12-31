@@ -4,6 +4,7 @@
         "attachSelected": "Lampirkan",
         "attachCount": "{count, plural, other {Lampirkan # item}}",
         "allPhotos": "Semua foto",
+        "showRecentPhotos": "Tunjukkan foto terkini",
         "cameraOff": "Akses kamera dimatikan",
         "flipCamera": "Terbalikkan kamera",
         "openSettings": "Buka Tetapan",

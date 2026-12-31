@@ -4,6 +4,7 @@
         "attachSelected": "Anexar",
         "attachCount": "{count, plural, one {Anexar # item} many {Anexar # de itens} other {Anexar # itens}}",
         "allPhotos": "Todas as fotos",
+        "showRecentPhotos": "Mostrar fotos recentes",
         "cameraOff": "Câmera sem permissão",
         "flipCamera": "Virar a câmera",
         "openSettings": "Abrir Ajustes",

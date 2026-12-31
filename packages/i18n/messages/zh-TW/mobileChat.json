@@ -4,6 +4,7 @@
         "attachSelected": "附加",
         "attachCount": "{count, plural, other {附加 # 個項目}}",
         "allPhotos": "所有照片",
+        "showRecentPhotos": "顯示最近的照片",
         "cameraOff": "相機存取權限已關閉",
         "flipCamera": "翻轉相機",
         "openSettings": "打開設定",

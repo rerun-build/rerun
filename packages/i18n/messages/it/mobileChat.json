@@ -4,6 +4,7 @@
         "attachSelected": "Allega",
         "attachCount": "{count, plural, one {Allega # elemento} many {Allega # di elementi} other {Allega # elementi}}",
         "allPhotos": "Tutte le foto",
+        "showRecentPhotos": "Mostra foto recenti",
         "cameraOff": "Fotocamera non autorizzata",
         "flipCamera": "Gira la fotocamera",
         "openSettings": "Apri Impostazioni",

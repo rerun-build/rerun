@@ -4,6 +4,7 @@
         "attachSelected": "첨부",
         "attachCount": "{count, plural, other {항목 #개 첨부}}",
         "allPhotos": "모든 사진",
+        "showRecentPhotos": "최근 사진 보기",
         "cameraOff": "카메라 접근이 꺼져 있습니다",
         "flipCamera": "카메라 전환",
         "openSettings": "설정 열기",

@@ -4,6 +4,7 @@
         "attachSelected": "Přiložit",
         "attachCount": "{count, plural, one {Přiložit # položku} few {Přiložit # položky} many {Přiložit # položky} other {Přiložit # položek}}",
         "allPhotos": "Všechny fotky",
+        "showRecentPhotos": "Zobrazit nedávné fotky",
         "cameraOff": "Přístup k fotoaparátu je vypnutý",
         "flipCamera": "Přepnout fotoaparát",
         "openSettings": "Otevřít Nastavení",

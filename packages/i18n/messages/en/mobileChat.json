@@ -4,6 +4,7 @@
         "attachSelected": "Attach",
         "attachCount": "{count, plural, one {Attach # item} other {Attach # items}}",
         "allPhotos": "All photos",
+        "showRecentPhotos": "Show recent photos",
         "cameraOff": "Camera access is off",
         "flipCamera": "Flip the camera",
         "openSettings": "Open Settings",

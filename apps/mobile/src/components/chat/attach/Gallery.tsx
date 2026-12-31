@@ -17,7 +17,7 @@ export const GALLERY_REOPENS_PICKED = Platform.OS === 'ios'
 
 type GalleryProps = { mode: 'strip' | 'grid'; room: number; picked: GalleryItem[]; onPick: (picked: GalleryItem[]) => void; onDone: () => void; style: StyleProp<ViewStyle> }
 
-// The system's own gallery: it needs no access to the photos, and draws the numbers of the ones picked.
+// The system's own gallery: it hands over only the photos picked, whatever the access, and draws their numbers.
 export function Gallery({ mode, room, picked, onPick, onDone, style }: GalleryProps) {
     const theme = useTheme()
     const rowTouch = useRowTouch()

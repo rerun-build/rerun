@@ -347,6 +347,7 @@
         "copy": "复制",
         "copyLink": "复制链接",
         "saved": "图片已保存",
+        "photosOff": "照片访问权限已关闭",
         "copied": "链接已复制"
     },
     "whatsNew": {

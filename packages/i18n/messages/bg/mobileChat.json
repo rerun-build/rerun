@@ -4,6 +4,7 @@
         "attachSelected": "Прикачване",
         "attachCount": "{count, plural, one {Прикачване на # елемент} other {Прикачване на # елемента}}",
         "allPhotos": "Всички снимки",
+        "showRecentPhotos": "Показване на последните снимки",
         "cameraOff": "Достъпът до камерата е изключен",
         "flipCamera": "Обръщане на камерата",
         "openSettings": "Отваряне на настройките",

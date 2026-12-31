@@ -4,6 +4,7 @@
         "attachSelected": "Прикрепить",
         "attachCount": "{count, plural, one {Прикрепить # объект} few {Прикрепить # объекта} many {Прикрепить # объектов} other {Прикрепить # объекта}}",
         "allPhotos": "Все фото",
+        "showRecentPhotos": "Показать недавние фото",
         "cameraOff": "Доступ к камере выключен",
         "flipCamera": "Переключить камеру",
         "openSettings": "Открыть настройки",

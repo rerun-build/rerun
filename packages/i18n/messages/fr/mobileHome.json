@@ -347,6 +347,7 @@
         "copy": "Copier",
         "copyLink": "Copier le lien",
         "saved": "Image enregistrée",
+        "photosOff": "Accès aux photos non autorisé",
         "copied": "Lien copié"
     },
     "whatsNew": {

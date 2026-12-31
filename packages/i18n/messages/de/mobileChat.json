@@ -4,6 +4,7 @@
         "attachSelected": "Anhängen",
         "attachCount": "{count, plural, one {# Element anhängen} other {# Elemente anhängen}}",
         "allPhotos": "Alle Fotos",
+        "showRecentPhotos": "Neueste Fotos anzeigen",
         "cameraOff": "Kamerazugriff ist deaktiviert",
         "flipCamera": "Kamera wechseln",
         "openSettings": "Einstellungen öffnen",

@@ -4,6 +4,7 @@
         "attachSelected": "Atașați",
         "attachCount": "{count, plural, one {Atașați # element} few {Atașați # elemente} other {Atașați # de elemente}}",
         "allPhotos": "Toate fotografiile",
+        "showRecentPhotos": "Afișează fotografiile recente",
         "cameraOff": "Camera nu are acces",
         "flipCamera": "Comutați camera",
         "openSettings": "Deschideți Configurările",
