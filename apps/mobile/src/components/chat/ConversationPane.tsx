@@ -51,7 +51,7 @@ import { spacing } from '@/theme/tokens'
 import { AttachPanelScope } from './attach/AttachPanel'
 import { usePaneRaise } from './attach/usePaneRaise'
 import { attachFailureMessage, filePartsOf } from './attachments'
-import { FOLDED_HEADER_HEIGHT, useChatHeaderHeight } from './ChatHeader'
+import { FOLDED_HEADER_HEIGHT, HEADER_FADE, useChatHeaderHeight } from './ChatHeader'
 import { ChatWallpaper } from './ChatWallpaper'
 import { useChatHeaderFold } from './ChatHeaderFold'
 import { ReactionsProvider } from './reactions/MessageReactions'
@@ -535,7 +535,7 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
                             )}
                         </TranscriptScrollView>
                         {liveScreen.floating && (
-                            <FloatingScreen top={insets.top + (headerFold.folded ? FOLDED_HEADER_HEIGHT : headerHeight) + spacing.xs} label={takeover ? t('openBrowser') : t('takeControl')} onTakeControl={takeControl}>
+                            <FloatingScreen top={insets.top + (headerFold.folded ? FOLDED_HEADER_HEIGHT + spacing.xs : headerHeight + HEADER_FADE)} label={takeover ? t('openBrowser') : t('takeControl')} onTakeControl={takeControl}>
                                 <ScreenMirror frames={screen.frames} />
                             </FloatingScreen>
                         )}

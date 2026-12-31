@@ -1,6 +1,9 @@
 import { act, fireEvent, render, renderHook, screen } from '@testing-library/react-native'
+import { StyleSheet } from 'react-native'
 
-import { DEFAULT_CHAT_LOOK, useChatLook } from '@/lib/chat-look'
+import { GLASS_BUTTON_SIZE } from '@/components/ui/GlassButton'
+import { DEFAULT_CHAT_LOOK, useChatLook, type AvatarSize } from '@/lib/chat-look'
+import { palette, spacing } from '@/theme/tokens'
 
 import { ChatHeader, useChatHeaderHeight } from './ChatHeader'
 
@@ -66,6 +69,26 @@ describe('the face chosen on the Appearance page', () => {
         expect(hook.result.current.height).toBe(medium + 20)
         await render(<ChatHeader coworker={coworker} conversation={{ kind: 'general' }} running={false} />)
         expect(screen.getByTestId('chat-header-face-bare')).toBeTruthy()
+        await act(() => hook.result.current.look.setLook(DEFAULT_CHAT_LOOK))
+    })
+})
+
+describe('the band that hides the messages passing under the header', () => {
+    const bandBottom = () => {
+        const { height, backgroundColor, transform } = StyleSheet.flatten(screen.getByTestId('chat-header-band').props.style)
+        expect(backgroundColor).toBe(palette.light.background)
+        return height + transform[0].translateY
+    }
+    const header = (folded: boolean) => <ChatHeader coworker={coworker} conversation={{ kind: 'general' }} running={false} folded={folded} />
+
+    it.each<AvatarSize>(['small', 'medium', 'large'])('is opaque down to the name, then to the capsule once folded, with a %s face', async avatarSize => {
+        const hook = await renderHook(() => ({ look: useChatLook(), height: useChatHeaderHeight() }))
+        await act(() => hook.result.current.look.setLook({ avatarSize }))
+        const unfolded = await render(header(false))
+        expect(bandBottom()).toBe(hook.result.current.height)
+        await unfolded.unmount()
+        await render(header(true))
+        expect(bandBottom()).toBe(spacing.xs + GLASS_BUTTON_SIZE)
         await act(() => hook.result.current.look.setLook(DEFAULT_CHAT_LOOK))
     })
 })

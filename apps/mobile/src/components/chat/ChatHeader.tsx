@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Platform, Pressable, View } from 'react-native'
+import { Pressable, View } from 'react-native'
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useTranslations } from 'use-intl'
@@ -29,6 +29,7 @@ const BADGE = 20
 // Appearance page), its name in a pill that overlaps it.
 const NAME_PILL = 38
 const NAME_OVERLAP = 10
+export const HEADER_FADE = spacing.sm
 
 // What the top of a conversation keeps clear under the safe area, for the unfolded header.
 export function useChatHeaderHeight(): number {
@@ -185,7 +186,8 @@ export function ChatHeader({ coworker, conversation, running, onBack, onOpenDeta
     const faceStyle = useAnimatedStyle(() => ({ opacity: 1 - progress.get(), transform: [{ translateY: -14 * progress.get() }, { scale: 1 - 0.45 * progress.get() }] }))
     const capsuleStyle = useAnimatedStyle(() => ({ opacity: progress.get(), transform: [{ translateY: 10 * (1 - progress.get()) }, { scale: 0.94 + 0.06 * progress.get() }] }))
     const unfoldedHeight = useChatHeaderHeight()
-    const bandHeight = folded ? FOLDED_HEADER_HEIGHT : unfoldedHeight
+    // The band slides instead of changing height: react-native-svg keeps a gradient at the size it first drew.
+    const bandStyle = useAnimatedStyle(() => ({ transform: [{ translateY: (spacing.xs + PILL_HEIGHT - unfoldedHeight) * progress.get() }] }))
 
     const capsule = (
         <GlassSurface isInteractive={Boolean(onOpenDetails)} colorScheme={theme.scheme} glassEffectStyle={glass} style={{ height: PILL_HEIGHT, maxWidth: capsuleWidth, flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingStart: FACE_INSET, paddingEnd: spacing.lg, borderRadius: PILL_HEIGHT / 2, overflow: 'hidden' }}>
@@ -199,8 +201,11 @@ export function ChatHeader({ coworker, conversation, running, onBack, onOpenDeta
 
     return (
         <View pointerEvents="box-none" style={{ position: 'absolute', top: 0, left: 0, right: 0 }}>
-            {/* Android's pill is opaque, not glass: what scrolls under it is hidden down to its bottom, then fades. */}
-            <EdgeFade edge="top" height={insets.top + bandHeight + 16} solid={Platform.OS === 'android' ? insets.top + spacing.xs + PILL_HEIGHT : undefined} />
+            <Animated.View testID="chat-header-band" pointerEvents="none" style={[{ position: 'absolute', top: 0, left: 0, right: 0, height: insets.top + unfoldedHeight, backgroundColor: theme.background }, bandStyle]}>
+                <View style={{ position: 'absolute', top: '100%', left: 0, right: 0, height: HEADER_FADE }}>
+                    <EdgeFade edge="top" height={HEADER_FADE} />
+                </View>
+            </Animated.View>
             <View pointerEvents="box-none" style={{ paddingTop: insets.top + spacing.xs, paddingLeft: spacing.lg + pane.left, paddingRight: spacing.lg + pane.right, flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm }}>
                 <View style={{ width: GLASS_BUTTON_SIZE }}>{onBack && <GlassButton symbol="chevron-left" label={t('back')} onPress={onBack} />}</View>
                 <View pointerEvents="box-none" style={{ flex: 1, height: PILL_HEIGHT, flexDirection: 'row', alignItems: 'center', justifyContent: 'center' }}>
