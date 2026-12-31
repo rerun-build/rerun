@@ -791,5 +791,9 @@
     "kimiSignInExpired": "Bu Kimi girişinin süresi doldu. Yeni bir kod alın ve tekrar oturum açın.",
     "kimiAccountAlreadyConnected": "Bu Kimi hesabı bu çalışma alanına zaten bağlı.",
     "kimiSignInBusy": "Çok fazla Kimi girişi sürüyor. Birkaç dakika sonra tekrar deneyin.",
-    "kimiRuntimeUnavailable": "Bu makine Kimi girişini başlatamadı. Biraz sonra tekrar deneyin."
+    "kimiRuntimeUnavailable": "Bu makine Kimi girişini başlatamadı. Biraz sonra tekrar deneyin.",
+    "currencyLocked": "Para birimin şu anda değiştirilemiyor. Nedenini görmek için sayfayı yenile.",
+    "currencyChangeBusy": "Bir değişiklik zaten sürüyor. Bir dakika sonra tekrar dene.",
+    "currencyChangeFailed": "Para birimin değiştirilemedi. Planın eskisi gibi devam ediyor.",
+    "currencyChangeLost": "Para birimi değişirken aboneliğin durdu. Yeniden abone ol veya desteğe yaz: hiçbir ücret alınmadı."
 }

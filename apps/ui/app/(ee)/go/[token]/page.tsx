@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/button'
 import { runActionLinkAction } from '@/ee/actions/action-link.actions'
 import { ACTION_LINK_CREDIT_PACKS, readActionLink } from '@/ee/services/billing/action-link.service'
 import { routes } from '@/lib/routes'
-import { CREDITS_PER_PACK, CREDIT_USD_PER_PACK, formatAmount } from '@rerun/contracts'
+import { CREDITS_PER_PACK, CREDIT_USD_PER_PACK, DEFAULT_CURRENCY, creditPriceCents, formatAmount } from '@rerun/contracts'
 import { formatNumber } from '@rerun/i18n/format'
 import { ActionLinkButton } from './ActionLinkButton'
 
@@ -39,6 +39,7 @@ export default async function ActionLinkPage({ params, searchParams }: { params:
     if (state.kind === 'invalid') return <AuthShell title={t('invalid.title')} subtitle={t('invalid.subtitle')}>{openApp}</AuthShell>
     if (state.kind === 'done') return <AuthShell title={t(`${state.action}.doneTitle`)} subtitle={t(`${state.action}.doneSubtitle`)}>{openApp}</AuthShell>
 
+    const currency = state.currency ?? DEFAULT_CURRENCY
     const workspace = state.workspaceName ?? t('yourWorkspace')
     return (
         <AuthShell title={t(`${state.action}.title`)} subtitle={state.light ? t('more_time.subtitleLight', { workspace }) : t(`${state.action}.subtitle`, { workspace })}>
@@ -48,7 +49,7 @@ export default async function ActionLinkPage({ params, searchParams }: { params:
                     // The web's packs, each a button of its own: the person picks the amount, Stripe takes the payment.
                     ACTION_LINK_CREDIT_PACKS.map(packs => (
                         <form key={packs} action={runActionLinkAction.bind(null, decodeURIComponent(token), packs)}>
-                            <ActionLinkButton label={t('credit.pack', { amount: formatAmount(packs * CREDIT_USD_PER_PACK * 100, 'usd', locale), credits: formatNumber(packs * CREDITS_PER_PACK, locale) })} />
+                            <ActionLinkButton label={t('credit.pack', { amount: formatAmount(creditPriceCents(packs * CREDIT_USD_PER_PACK, currency), currency, locale), credits: formatNumber(packs * CREDITS_PER_PACK, locale) })} />
                         </form>
                     ))
                 ) : (

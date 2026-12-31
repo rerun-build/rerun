@@ -185,14 +185,14 @@
             "trialEndsProStarts": "Пробный период заканчивается, начинается Pro",
             "chargedToday": "<billed></billed> списывается сегодня, неограниченно коллег",
             "trialRunning": "Идёт пробный период",
-            "zeroToday": "0 $ сегодня",
+            "zeroToday": "{zero} сегодня",
             "trialEnds": "Пробный период заканчивается",
             "nothingCharged": "Ничего не списывается",
             "reminder": "Напоминание по почте",
             "reminderDetail": "За день, чтобы спокойно решить",
             "firstCharge": "{charge}, отмените до этого и ничего не платите",
             "trialStarts": "Начинается пробный период",
-            "trialStartsDetail": "0 $ сегодня, коллег: {agents} и {credits, plural, one {# кредит} few {# кредита} many {# кредитов} other {# кредита}} на ИИ",
+            "trialStartsDetail": "{zero} сегодня, коллег: {agents} и {credits, plural, one {# кредит} few {# кредита} many {# кредитов} other {# кредита}} на ИИ",
             "proStartsDetail": "Спишется {charge}, неограниченно коллег и {credits, plural, one {# кредит} few {# кредита} many {# кредитов} other {# кредита}} в месяц",
             "restoreStarts": "Начинается восстановление",
             "restoreDetail": "Коллеги вернутся через минуту",
@@ -203,9 +203,9 @@
         "variants": {
             "startTrial": {
                 "title": "Начните бесплатный период",
-                "subtitle": "Нужна карта, сегодня 0 $. {price} спишется {date}, если не отменить раньше.",
+                "subtitle": "Нужна карта, сегодня {zero}. {price} спишется {date}, если не отменить раньше.",
                 "cta": "Начать бесплатно",
-                "footnote": "Сегодня 0 $. Мы напишем накануне первого списания {date}, а отменить можно в один клик."
+                "footnote": "Сегодня {zero}. Мы напишем накануне первого списания {date}, а отменить можно в один клик."
             },
             "trialCardless": {
                 "title": "Перейти на Pro",
@@ -347,8 +347,8 @@
             "included": "Включено",
             "includedValue": "Коллег: {agents} и {credits, plural, one {# кредит} few {# кредита} many {# кредитов} other {# кредита}}",
             "slots": "{count, plural, one {Слот {provider} × #} few {Слоты {provider} × #} many {Слоты {provider} × #} other {Слоты {provider} × #}}",
-            "slotPriceMonthly": "Сейчас 0 $, с {date} {amount}/мес.",
-            "slotPriceYearly": "Сейчас 0 $, с {date} {amount}/год",
+            "slotPriceMonthly": "Сейчас {zero}, с {date} {amount}/мес.",
+            "slotPriceYearly": "Сейчас {zero}, с {date} {amount}/год",
             "ends": "Пробный период заканчивается",
             "reminder": "Напоминание по почте",
             "firstCharge": "Первое списание",
@@ -864,8 +864,8 @@
     },
     "trialOffer": {
         "limitsDuringTrial": "Коллег: {agents} и {credits, plural, one {# кредит} few {# кредита} many {# кредитов} other {# кредита}} в пробный период.",
-        "chargeLine": "Нужна карта, сегодня 0 $. {price} спишется {date}, если не отменить раньше.",
-        "cardlessLine": "Карта не нужна, сегодня 0 $. Добавьте её до {date}, чтобы продолжить за {price}/мес.",
+        "chargeLine": "Нужна карта, сегодня {zero}. {price} спишется {date}, если не отменить раньше.",
+        "cardlessLine": "Карта не нужна, сегодня {zero}. Добавьте её до {date}, чтобы продолжить за {price}/мес.",
         "startTrial": "Начать бесплатный период: {days, plural, one {# день} few {# дня} many {# дней} other {# дня}}",
         "subscribe": "Подписаться за {price}/мес.",
         "billedToday": "Оплата сегодня. Отмена в любой момент.",
@@ -1179,7 +1179,10 @@
                 "detailsTitle": "Данные сохранены",
                 "numberRemovedTitle": "Номер удалён",
                 "detailsBody": "Они появятся в следующих счетах."
-            }
+            },
+            "currency": "Валюта",
+            "currencyFrom": "В {currency, select, eur {евро} other {долларах США}} со счёта от {date}.",
+            "currencyLocked": "{reason, select, pastDue {Сначала оплатите отклонённый счёт.} paused {Сначала возобновите план.} canceling {Сначала возобновите план.} scheduled {Изменение уже запланировано.} pending {Платёж ещё обрабатывается.} discount {Ваша скидка в текущей валюте.} credit {У вас есть остаток в текущей валюте.} otherSubscription {Другая подписка в текущей валюте.} other {Напишите в поддержку, чтобы изменить.}}"
         },
         "invoice": {
             "plan": "{brand} Pro",

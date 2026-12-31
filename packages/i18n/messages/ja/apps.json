@@ -14,7 +14,7 @@
     "slots": {
         "footer": "<b>{total, plural, other {#枠}}中{used}枠を使用</b>、{description}",
         "subscriberTrial": "1枠目は{date}まで無料、その後{price}",
-        "workspaceTrial": "トライアル中は$0、その後はProプラン（{planPrice}）に1枠{price}を追加",
+        "workspaceTrial": "トライアル中は{zero}、その後はProプラン（{planPrice}）に1枠{price}を追加",
         "paid": "1枠{price}、プランと一緒に請求",
         "lifetime": "1枠{price}、毎月請求",
         "lifetimeTrial": "トライアル中は無料、その後1枠{price}",
@@ -26,7 +26,7 @@
             "detail": "その後1アカウントにつき{price}、プランと一緒に請求"
         },
         "workspaceTrial": {
-            "headline": "トライアル中は$0",
+            "headline": "トライアル中は{zero}",
             "detail": "その後1アカウントにつき{price}、Proプラン（{planPrice}）に追加"
         },
         "lifetimeTrial": {
@@ -49,8 +49,8 @@
     "connectHint": {
         "reconnect": "{label}として再度サインイン",
         "subscriberTrial": "{days}日間無料、その後{price}",
-        "workspaceTrial": "トライアル中は$0、その後{price} + Proプラン（{planPrice}）",
-        "lifetimeTrial": "トライアル中は$0、その後{price}",
+        "workspaceTrial": "トライアル中は{zero}、その後{price} + Proプラン（{planPrice}）",
+        "lifetimeTrial": "トライアル中は{zero}、その後{price}",
         "default": "コワーカーが使用するアカウント"
     },
     "addSlot": {
@@ -121,7 +121,7 @@
         "freeSlot": "空き枠",
         "freeSlotHint": {
             "subscriberTrial": "アカウントを接続、{days}日間無料",
-            "workspaceTrial": "アカウントを接続、トライアル中は$0",
+            "workspaceTrial": "アカウントを接続、トライアル中は{zero}",
             "default": "{provider}アカウントを接続して使用"
         },
         "addAnother": "別のアカウントを追加",

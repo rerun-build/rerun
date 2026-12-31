@@ -22,6 +22,7 @@ const overview = (slug: AppsOverview['slug']): AppsOverview => ({
     slotPriceCents: 1900,
     planPriceCents: 2900,
     interval: 'monthly',
+    currency: 'usd',
     workspaceTrialing: false,
     subscribed: true,
     slotsCheckout: false,

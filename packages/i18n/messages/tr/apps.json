@@ -14,7 +14,7 @@
     "slots": {
         "footer": "<b>{used} / {total, plural, one {# yer} other {# yer}} kullanılıyor</b>, {description}",
         "subscriberTrial": "ilki {date} tarihine kadar ücretsiz, sonra {price}",
-        "workspaceTrial": "denemeniz boyunca $0, sonra Pro planınıza ({planPrice}) ek olarak her biri {price}",
+        "workspaceTrial": "denemeniz boyunca {zero}, sonra Pro planınıza ({planPrice}) ek olarak her biri {price}",
         "paid": "her biri {price}, planınızla faturalandırılır",
         "lifetime": "her biri {price}, aylık faturalandırılır",
         "lifetimeTrial": "denemeniz boyunca ücretsiz, sonra her biri {price}",
@@ -26,7 +26,7 @@
             "detail": "Sonra hesap başına {price}, planınızla faturalandırılır"
         },
         "workspaceTrial": {
-            "headline": "Denemeniz boyunca $0",
+            "headline": "Denemeniz boyunca {zero}",
             "detail": "Sonra hesap başına {price}, Pro planınıza ({planPrice}) ek olarak"
         },
         "lifetimeTrial": {
@@ -49,8 +49,8 @@
     "connectHint": {
         "reconnect": "{label} olarak yeniden giriş yapın",
         "subscriberTrial": "{days} gün ücretsiz, sonra {price}",
-        "workspaceTrial": "Denemeniz boyunca $0, sonra {price} + Pro planı ({planPrice})",
-        "lifetimeTrial": "Denemeniz boyunca $0, sonra {price}",
+        "workspaceTrial": "Denemeniz boyunca {zero}, sonra {price} + Pro planı ({planPrice})",
+        "lifetimeTrial": "Denemeniz boyunca {zero}, sonra {price}",
         "default": "Coworker'larınızın kullanacağı hesap"
     },
     "addSlot": {
@@ -121,7 +121,7 @@
         "freeSlot": "Boş yer",
         "freeSlotHint": {
             "subscriberTrial": "Bir hesap bağlayın, {days} gün ücretsiz",
-            "workspaceTrial": "Bir hesap bağlayın, denemeniz boyunca $0",
+            "workspaceTrial": "Bir hesap bağlayın, denemeniz boyunca {zero}",
             "default": "Doldurmak için bir {provider} hesabı bağlayın"
         },
         "addAnother": "Başka bir hesap ekle",

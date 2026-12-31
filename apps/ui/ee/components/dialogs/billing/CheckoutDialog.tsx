@@ -1,6 +1,8 @@
 'use client'
 
 import { useErrorText } from '@/hooks/useErrorText'
+import { usePriceText } from '@/hooks/usePriceText'
+import { useCurrency } from '@rerun/ui/forms'
 import { APP_INFO } from '@/lib/apps/catalog'
 import { APP_ADDON_KEYS } from '@/lib/apps/types'
 import { SLOT_APP_SLUGS } from '@rerun/contracts'
@@ -19,7 +21,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { useWorkspaceAccess } from '@/hooks/useWorkspaceAccess'
 import type { CheckoutRoute } from '@/ee/lib/billing/checkout-variant'
 import { isSubscriptionEntitled } from '@/ee/lib/billing/entitlement'
-import { BASE_PLAN_CREDITS, INCLUDED_MACHINE_SIZE, PLAN_PRICES_CENTS, TRIAL_ACTIVE_AGENTS, TRIAL_CREDITS, ZERO_QUANTITIES, planPriceCents, trialEndDate, type BillingInterval } from '@/ee/lib/billing/plans'
+import { BASE_PLAN_CREDITS, INCLUDED_MACHINE_SIZE, TRIAL_ACTIVE_AGENTS, TRIAL_CREDITS, ZERO_QUANTITIES, addonPriceCents, planPriceCents, trialEndDate, type BillingInterval } from '@/ee/lib/billing/plans'
 import { TRIAL_ENDING_LEAD_MS } from '@/ee/lib/lifecycle/sequences'
 import { FileTextIcon } from '@/lib/icons'
 import { useStartPending } from '@/lib/onboarding/useStartPending'
@@ -33,7 +35,7 @@ import { UsagePane } from './credit-usage/UsagePane'
 import { useCreditUsage } from './credit-usage/useCreditUsage'
 import { PerksComparison } from './PerksComparison'
 import { checkoutCopy, longDate, nextInvoiceDate, shortDate, type BillingTranslator, type CheckoutContext } from './checkout-copy'
-import { BilledFlow, CardOnFile, Headline, IntervalToggle, PayFooter, PayHeader, PlanCard, RightTitle, SuccessPanel, SummaryRows, TermsConsent, TestimonialStrip, Timeline, UsdFlow, usd } from './parts'
+import { BilledFlow, CardOnFile, Headline, IntervalToggle, PayFooter, PayHeader, PlanCard, RightTitle, SuccessPanel, SummaryRows, TermsConsent, TestimonialStrip, Timeline, UsdFlow } from './parts'
 import { StripeCheckoutProvider, StripePaymentFields } from './StripeCheckout'
 import { PaneError, PaneSkeleton, SubscribePane, type PaneCopy } from './SubscribeCheckout'
 import { usePlanQuote } from './usePlanQuote'
@@ -48,11 +50,6 @@ type Done = 'paid' | 'card_saved' | 'trial_started' | 'restoring'
 // would otherwise be dropped by the change that ends it.
 function selectionOf(interval: BillingInterval, state: SubscriptionState | null): FullPlanSelection {
     return { quantities: state?.quantities ?? ZERO_QUANTITIES, interval, machineSize: state?.machineSize ?? INCLUDED_MACHINE_SIZE }
-}
-
-function billedLabel(t: BillingTranslator, interval: BillingInterval): ReactNode {
-    const amount = usd(planPriceCents(ZERO_QUANTITIES, interval))
-    return t.rich(interval === 'yearly' ? 'parts.interval.perYear' : 'parts.interval.perMonth', { amount: () => amount })
 }
 
 // A year from now reads with its year: "Oct 2" alone would read as today.
@@ -82,6 +79,8 @@ export function CheckoutDialog({
     const locale = useLocale()
     const { workspace, refreshWorkspace } = useSession()
     const { keptUntil } = useWorkspaceAccess()
+    const { currency } = useCurrency()
+    const money = usePriceText()
     const parkedTemplate = useOnboardingStore(s => s.pendingTemplate)
     const parked = useOnboardingStore(s => hasPendingStart(s))
     const startPending = useStartPending()
@@ -103,15 +102,17 @@ export function CheckoutDialog({
     const planFixed = fixedPlan || trialView
     const trialEndsAt = workspace?.trial_ends_at ? new Date(workspace.trial_ends_at) : null
     const reminderAt = trialEndsAt ? new Date(trialEndsAt.getTime() - TRIAL_ENDING_LEAD_MS) : null
-    const firstChargeCents = state?.nextInvoice?.amountCents ?? planPriceCents(state?.quantities ?? ZERO_QUANTITIES, state?.interval ?? 'monthly', state?.machineSize)
+    const firstChargeCents = state?.nextInvoice?.amountCents ?? planPriceCents(state?.quantities ?? ZERO_QUANTITIES, state?.interval ?? 'monthly', state?.machineSize ?? INCLUDED_MACHINE_SIZE, currency)
     const startTrialEnds = trialEndDate(new Date(openedAt))
+    const billed = <BilledFlow cents={planPriceCents(ZERO_QUANTITIES, interval, INCLUDED_MACHINE_SIZE, currency)} interval={interval} />
     const context: CheckoutContext = {
-        billed: <BilledFlow cents={planPriceCents(ZERO_QUANTITIES, interval)} interval={interval} />,
+        billed,
         nextInvoice: invoiceDateLabel(interval, locale),
         trialEnds: route.variant === 'start_trial' ? shortDate(startTrialEnds, locale) : trialEndsAt ? shortDate(trialEndsAt, locale) : null,
         trialDaysLeft: trialEndsAt ? Math.ceil((trialEndsAt.getTime() - openedAt) / DAY_MS) : null,
         reminderOn: reminderAt && reminderAt.getTime() > openedAt ? shortDate(reminderAt, locale) : null,
-        firstCharge: usd(firstChargeCents),
+        firstCharge: money(firstChargeCents),
+        zero: money(0),
         trialCancelled: !!state?.cancelAtPeriodEnd,
         keptUntil: keptUntil ? longDate(keptUntil, locale) : null,
         parked: parkedTemplate ? { title: parkedTemplate.title, agentCount: parkedTemplate.agentCount } : null,
@@ -178,7 +179,7 @@ export function CheckoutDialog({
                 setPlacing(false)
             }
         }
-        const success = creditLocked && done === 'paid' ? creditUnlockedCopy(t, interval, upgrade, locale) : successCopy(t, done, { interval, trialEnds: context.trialEnds, firstCharge: context.firstCharge, locale })
+        const success = creditLocked && done === 'paid' ? creditUnlockedCopy(t, interval, billed, upgrade, locale) : successCopy(t, done, { interval, billed, trialEnds: context.trialEnds, firstCharge: context.firstCharge, locale })
         return (
             <BillingDialogShell
                 title={success.title}
@@ -219,10 +220,10 @@ export function CheckoutDialog({
     return <BillingDialogShell title={copy.title} mobileOrder={planFixed ? 'payment-first' : 'plan-first'} intro={intro} left={left} right={right} />
 }
 
-function successCopy(t: BillingTranslator, done: Done, { interval, trialEnds, firstCharge, locale }: { interval: BillingInterval; trialEnds: string | null; firstCharge: string; locale: string }) {
+function successCopy(t: BillingTranslator, done: Done, { interval, billed, trialEnds, firstCharge, locale }: { interval: BillingInterval; billed: ReactNode; trialEnds: string | null; firstCharge: string; locale: string }) {
     const next = (
         <>
-            {invoiceDateLabel(interval, locale)} · {billedLabel(t, interval)}
+            {invoiceDateLabel(interval, locale)} · {billed}
         </>
     )
     const planRow = { label: t('checkout.success.plan'), value: t('checkout.success.planValue') }
@@ -246,7 +247,7 @@ function successCopy(t: BillingTranslator, done: Done, { interval, trialEnds, fi
 }
 
 // Paying from a chat that ran out of trial credit: what came with Pro, and the way back to the task.
-function creditUnlockedCopy(t: BillingTranslator, interval: BillingInterval, upgrade: BillingUpgrade | null, locale: string) {
+function creditUnlockedCopy(t: BillingTranslator, interval: BillingInterval, billed: ReactNode, upgrade: BillingUpgrade | null, locale: string) {
     return {
         title: t('checkout.success.paid.title'),
         body: upgrade?.coworker ? t('checkout.success.creditUnlocked.body', { coworker: upgrade.coworker }) : t('checkout.success.creditUnlocked.bodyNoCoworker'),
@@ -257,7 +258,7 @@ function creditUnlockedCopy(t: BillingTranslator, interval: BillingInterval, upg
                 label: t('checkout.success.nextInvoice'),
                 value: (
                     <>
-                        {invoiceDateLabel(interval, locale)} · {billedLabel(t, interval)}
+                        {invoiceDateLabel(interval, locale)} · {billed}
                     </>
                 ),
             },
@@ -302,6 +303,7 @@ function CardForm({ sessionId, selection, copy, trialEnds, onDone }: { sessionId
     const loaded = checkout.type === 'success' ? checkout.checkout : null
     const [accepted, setAccepted] = useState(false)
     const [submitting, setSubmitting] = useState<'now' | 'later' | null>(null)
+    const { currency } = useCurrency()
     const [error, setError] = useState<string | null>(null)
     const interval = selection.interval
 
@@ -328,7 +330,7 @@ function CardForm({ sessionId, selection, copy, trialEnds, onDone }: { sessionId
 
     return (
         <>
-            <PayHeader title={t('checkout.pay.subscribe')} amount={<UsdFlow cents={planPriceCents(selection.quantities, interval, selection.machineSize)} />} unit={interval === 'yearly' ? t('checkout.pay.perYear') : t('checkout.pay.perMonth')} />
+            <PayHeader title={t('checkout.pay.subscribe')} amount={<UsdFlow cents={planPriceCents(selection.quantities, interval, selection.machineSize, currency)} />} unit={interval === 'yearly' ? t('checkout.pay.perYear') : t('checkout.pay.perMonth')} />
             <p className="mt-2 text-sm text-muted-foreground">{t('checkout.card.exclVat')}</p>
             <div className="mt-6">
                 <StripePaymentFields wallet={{ onConfirm: event => void save('now', event), disabledReason: !accepted ? t('checkout.pay.acceptTerms') : submitting ? t('checkout.pay.pleaseWait') : undefined }} />
@@ -380,6 +382,8 @@ function CardOnFilePane({
     const t = useTranslations('billing')
     const errorText = useErrorText()
     const quote = usePlanQuote(selection, true)
+    const { currency } = useCurrency()
+    const money = usePriceText()
     const [accepted, setAccepted] = useState(false)
     const [submitting, setSubmitting] = useState(false)
     const [error, setError] = useState<string | null>(null)
@@ -395,8 +399,8 @@ function CardOnFilePane({
         onDone()
     }
 
-    const listCents = planPriceCents(selection.quantities, interval, selection.machineSize)
-    const dueToday = quote === 'loading' ? null : usd(quote?.dueTodayCents ?? listCents)
+    const listCents = planPriceCents(selection.quantities, interval, selection.machineSize, currency)
+    const dueToday = quote === 'loading' ? null : money(quote?.dueTodayCents ?? listCents)
     const amount = dueToday ?? <Skeleton className="inline-block h-7 w-24 align-middle" />
 
     if (state?.cancelAtPeriodEnd) return <TrialCancelledPane trialEnds={trialEnds} onResumed={onResumed} />
@@ -417,7 +421,7 @@ function CardOnFilePane({
                         { label: t('checkout.success.planValue'), value: <BilledFlow cents={listCents} interval={interval} /> },
                         {
                             label: quote && quote !== 'loading' && quote.taxIncluded ? t('checkout.cardOnFile.tax') : t('checkout.cardOnFile.taxFromAddress'),
-                            value: quote === 'loading' ? <Skeleton className="inline-block h-4 w-12" /> : quote ? usd(quote.taxCents) : '-',
+                            value: quote === 'loading' ? <Skeleton className="inline-block h-4 w-12" /> : quote ? money(quote.taxCents) : '-',
                             muted: true,
                         },
                         { label: t('checkout.cardOnFile.dueToday'), value: amount, strong: true },
@@ -469,12 +473,14 @@ function TrialPane({
     onResumed: () => void
 }) {
     const t = useTranslations('billing')
+    const { currency } = useCurrency()
+    const money = usePriceText()
     if (state?.cancelAtPeriodEnd) return <TrialCancelledPane trialEnds={trialEnds} onResumed={onResumed} />
 
     const chargeDate = trialEnds ?? t('checkout.trialEndFallback')
     return (
         <>
-            <PayHeader title={t('checkout.trial.title')} amount={usd(0)} unit={t('checkout.pay.dueToday')} />
+            <PayHeader title={t('checkout.trial.title')} amount={money(0)} unit={t('checkout.pay.dueToday')} />
             <div className="mt-6 flex flex-col gap-3">
                 <SummaryRows
                     rows={[
@@ -482,8 +488,8 @@ function TrialPane({
                         ...SLOT_APP_SLUGS.flatMap(slug => {
                             const count = state?.quantities[APP_ADDON_KEYS[slug]] ?? 0
                             if (!state || count === 0) return []
-                            const cents = count * PLAN_PRICES_CENTS[state.interval][APP_ADDON_KEYS[slug]]
-                            const values = { amount: usd(cents), date: chargeDate }
+                            const cents = count * addonPriceCents(APP_ADDON_KEYS[slug], state.interval, currency)
+                            const values = { amount: money(cents), date: chargeDate, zero: money(0) }
                             return [
                                 {
                                     label: t('checkout.trial.slots', { provider: APP_INFO[slug].providerLabel, count }),

@@ -1,5 +1,6 @@
 'use client'
 
+import { usePriceText } from '@/hooks/usePriceText'
 import { MACHINE_SPECS } from '@rerun/contracts'
 import { Appear, staggerDelay } from '@rerun/ui/motion'
 import { useLocale, useTranslations } from 'next-intl'
@@ -10,7 +11,7 @@ import { BrandLogo } from '@/components/brand/BrandLogo'
 import { Button } from '@/components/ui/button'
 import { DeepBand } from '@/components/ui/shader-band'
 import { cardBrandName } from '@/ee/lib/billing/card-brand'
-import { INCLUDED_MACHINE_SIZE, PLAN_PRICES_CENTS, ZERO_QUANTITIES, machinePriceCents } from '@/ee/lib/billing/plans'
+import { INCLUDED_MACHINE_SIZE, ZERO_QUANTITIES, addonPriceCents, machinePriceCents } from '@/ee/lib/billing/plans'
 import type { SubscriptionState } from '@/ee/services/billing'
 import { appInfo } from '@/lib/apps/catalog'
 import { APP_ADDON_KEYS } from '@/lib/apps/types'
@@ -19,7 +20,7 @@ import { DatabaseIcon, Receipt, ServerIcon, TagIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 import { useSession } from '@/supabase/session/SessionProvider'
 
-import { BilledFlow, usd } from '../parts'
+import { BilledFlow } from '../parts'
 import { planBadge, planBillCents } from './account'
 import { billingDate } from './bits'
 import type { PanelProps } from './views'
@@ -35,13 +36,13 @@ type BillLine = { key: string; icon: ReactNode; label: string; detail?: string; 
 // What the plan bills each period, line by line. The lines add up to `planBillCents`: a promo the
 // workspace keeps reads as its own line rather than hidden in a price. `dueCents`, what Stripe will
 // actually charge, adds the difference (tax, a month earned by a referral) as one more line.
-function useBillLines(state: Pick<SubscriptionState, 'interval' | 'quantities' | 'machineSize' | 'monthlyDiscountCents' | 'addonDiscountCents'>, dueCents: number | null): { lines: BillLine[]; totalCents: number } {
+function useBillLines(state: Pick<SubscriptionState, 'currency' | 'interval' | 'quantities' | 'machineSize' | 'monthlyDiscountCents' | 'addonDiscountCents'>, dueCents: number | null): { lines: BillLine[]; totalCents: number } {
     const t = useTranslations('billing.tiles.home.plan.lines')
     const tInvoice = useTranslations('billing.tiles.invoice')
     const tSpecs = useTranslations('billing.machine.specs')
     const tSize = useTranslations('billing.machine.sizes')
     const { interval, quantities, machineSize } = state
-    const prices = PLAN_PRICES_CENTS[interval]
+    const { currency } = state
     const specs = MACHINE_SPECS[machineSize]
     const packs = quantities.storage_pack
     const listed: BillLine[] = [
@@ -51,12 +52,12 @@ function useBillLines(state: Pick<SubscriptionState, 'interval' | 'quantities' |
             icon: <ServerIcon className="size-4 text-muted-foreground" />,
             label: tInvoice('machine', { size: tSize(machineSize) }),
             detail: [tSpecs('vcpus', { count: specs.vcpus }), tSpecs('memory', { gb: specs.memoryGib }), tSpecs('disk', { gb: specs.diskGib })].join(' · '),
-            cents: machineSize === INCLUDED_MACHINE_SIZE ? 0 : machinePriceCents(machineSize, interval),
+            cents: machineSize === INCLUDED_MACHINE_SIZE ? 0 : machinePriceCents(machineSize, interval, currency),
         },
-        { key: 'storage', icon: <DatabaseIcon className="size-4 text-muted-foreground" />, label: tInvoice('storage', { count: packs }), cents: packs * prices.storage_pack },
+        { key: 'storage', icon: <DatabaseIcon className="size-4 text-muted-foreground" />, label: tInvoice('storage', { count: packs }), cents: packs * addonPriceCents('storage_pack', interval, currency) },
         ...SLOT_APP_SLUGS.map(slug => {
             const count = quantities[APP_ADDON_KEYS[slug]]
-            return { key: slug, icon: <AppIcon slug={slug} size="xs" />, label: appInfo(slug).name, detail: t('slots', { count }), cents: count * prices[APP_ADDON_KEYS[slug]] }
+            return { key: slug, icon: <AppIcon slug={slug} size="xs" />, label: appInfo(slug).name, detail: t('slots', { count }), cents: count * addonPriceCents(APP_ADDON_KEYS[slug], interval, currency) }
         }),
     ].filter(line => line.cents > 0)
     const totalCents = planBillCents(state, quantities, interval)
@@ -67,6 +68,7 @@ function useBillLines(state: Pick<SubscriptionState, 'interval' | 'quantities' |
 }
 
 function BillLines({ lines }: { lines: BillLine[] }) {
+    const money = usePriceText()
     return (
         <ul className="flex flex-col py-1">
             {lines.map((line, index) => (
@@ -77,7 +79,7 @@ function BillLines({ lines }: { lines: BillLine[] }) {
                             <span className="block truncate">{line.label}</span>
                             {line.detail && <span className="block text-xs text-pretty text-muted-foreground">{line.detail}</span>}
                         </span>
-                        <span className="tabular-nums">{usd(line.cents)}</span>
+                        <span className="tabular-nums">{money(line.cents)}</span>
                     </Appear>
                 </li>
             ))}
@@ -87,6 +89,7 @@ function BillLines({ lines }: { lines: BillLine[] }) {
 
 // The plan on the band, and its next invoice as a white sheet laid on it.
 export function PlanBand({ state, data, go }: Pick<PanelProps, 'state' | 'data' | 'go'>) {
+    const money = usePriceText()
     const t = useTranslations('billing.tiles.home.plan')
     const tCard = useTranslations('billing.tiles.card')
     const locale = useLocale()
@@ -124,7 +127,7 @@ export function PlanBand({ state, data, go }: Pick<PanelProps, 'state' | 'data' 
                         <p className="text-2xl leading-tight font-bold tracking-tight">{t('name')}</p>
                         <span className={cn('shrink-0 rounded-full px-2 py-0.5 text-xs font-medium', badge.tone === 'red' ? 'light bg-white text-destructive' : badge.tone === 'orange' ? 'light bg-white text-warning' : 'bg-white/15 ring-1 ring-white/25')}>{badgeLabel}</span>
                     </div>
-                    <p className="mt-1 text-sm font-semibold">{trial ? t('trialLine', { date, amount: usd(totalCents) }) : offer ? t('offerLine', { offer: offer.name, date, amount: usd(planCents) }) : <BilledFlow cents={planCents} interval={state.interval} />}</p>
+                    <p className="mt-1 text-sm font-semibold">{trial ? t('trialLine', { date, amount: money(totalCents) }) : offer ? t('offerLine', { offer: offer.name, date, amount: money(planCents) }) : <BilledFlow cents={planCents} interval={state.interval} />}</p>
                 </div>
                 <Button variant="band" onClick={() => go('plan')}>
                     {trial ? t('startPro') : t('manage')}
@@ -140,7 +143,7 @@ export function PlanBand({ state, data, go }: Pick<PanelProps, 'state' | 'data' 
                         </div>
                         <div className="flex items-baseline justify-between gap-3 border-t border-border/70 py-3">
                             <span className="text-sm font-medium">{billed.interval === 'yearly' ? t('sheet.totalYear') : t('sheet.totalMonth')}</span>
-                            <span className="text-lg font-semibold tabular-nums">{usd(totalCents)}</span>
+                            <span className="text-lg font-semibold tabular-nums">{money(totalCents)}</span>
                         </div>
                     </>
                 )}

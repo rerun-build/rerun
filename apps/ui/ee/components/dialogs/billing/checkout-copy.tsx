@@ -30,6 +30,8 @@ export type CheckoutContext = {
     reminderOn: string | null
     // What the card is charged when the trial rolls into Pro.
     firstCharge: string
+    // Nothing due, in the currency of the prices around it.
+    zero: string
     trialCancelled: boolean
     keptUntil: string | null
     parked: { title: string; agentCount: number } | null
@@ -92,7 +94,7 @@ function parkedLabel(t: BillingTranslator, parked: CheckoutContext['parked']): s
 export type CheckoutCopyKey = CheckoutVariant | 'trial_card_pay_now'
 
 function trialTimeline(t: BillingTranslator, trialEnds: string, context: CheckoutContext): TimelineStep[] {
-    const running: TimelineStep = { when: t('checkout.timeline.today'), title: t('checkout.timeline.trialRunning'), detail: t('checkout.timeline.zeroToday') }
+    const running: TimelineStep = { when: t('checkout.timeline.today'), title: t('checkout.timeline.trialRunning'), detail: t('checkout.timeline.zeroToday', { zero: context.zero }) }
     if (context.trialCancelled) return [running, { when: trialEnds, title: t('checkout.timeline.trialEnds'), detail: t('checkout.timeline.nothingCharged') }]
     return [
         running,
@@ -108,14 +110,14 @@ export function checkoutCopy(t: BillingTranslator, variant: CheckoutCopyKey, con
             return {
                 badge: { label: t('checkout.badge.trialDays', { days: TRIAL_DAYS }), tone: 'green' },
                 title: t('checkout.variants.startTrial.title'),
-                subtitle: t('checkout.variants.startTrial.subtitle', { price: context.firstCharge, date: trialEnds }),
+                subtitle: t('checkout.variants.startTrial.subtitle', { price: context.firstCharge, date: trialEnds, zero: context.zero }),
                 timeline: [
-                    { when: t('checkout.timeline.today'), title: t('checkout.timeline.trialStarts'), detail: t('checkout.timeline.trialStartsDetail', { agents: TRIAL_ACTIVE_AGENTS, credits: TRIAL_CREDITS }) },
+                    { when: t('checkout.timeline.today'), title: t('checkout.timeline.trialStarts'), detail: t('checkout.timeline.trialStartsDetail', { agents: TRIAL_ACTIVE_AGENTS, credits: TRIAL_CREDITS, zero: context.zero }) },
                     { when: trialEnds, title: t('checkout.timeline.proStarts'), detail: t('checkout.timeline.proStartsDetail', { charge: context.firstCharge, credits: BASE_PLAN_CREDITS }) },
                     { when: t('checkout.timeline.anytime'), title: t('checkout.timeline.cancelTitle'), detail: t('checkout.timeline.reminderDayBefore') },
                 ],
                 cta: t('checkout.variants.startTrial.cta'),
-                footnote: t('checkout.variants.startTrial.footnote', { date: trialEnds }),
+                footnote: t('checkout.variants.startTrial.footnote', { date: trialEnds, zero: context.zero }),
             }
         case 'trial_cardless':
             return {

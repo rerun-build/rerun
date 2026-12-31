@@ -185,14 +185,14 @@
             "trialEndsProStarts": "Se încheie proba, începe Pro",
             "chargedToday": "<billed></billed> plătit azi, coworkeri nelimitați",
             "trialRunning": "Probă în curs",
-            "zeroToday": "$0 azi",
+            "zeroToday": "{zero} azi",
             "trialEnds": "Se încheie proba",
             "nothingCharged": "Nu se plătește nimic",
             "reminder": "Memento prin e-mail",
             "reminderDetail": "Cu o zi înainte, ca să decideți liniștit",
             "firstCharge": "{charge}, anulați înainte și nu plătiți nimic",
             "trialStarts": "Începe proba",
-            "trialStartsDetail": "$0 azi, {agents, plural, one {# coworker} few {# coworkeri} other {# de coworkeri}} și {credits, plural, one {# credit} few {# credite} other {# de credite}} de utilizare AI",
+            "trialStartsDetail": "{zero} azi, {agents, plural, one {# coworker} few {# coworkeri} other {# de coworkeri}} și {credits, plural, one {# credit} few {# credite} other {# de credite}} de utilizare AI",
             "proStartsDetail": "{charge} plătit, coworkeri nelimitați și {credits, plural, one {# credit} few {# credite} other {# de credite}} pe lună",
             "restoreStarts": "Începe restaurarea",
             "restoreDetail": "Coworkerii revin într-un minut",
@@ -203,9 +203,9 @@
         "variants": {
             "startTrial": {
                 "title": "Începeți proba gratuită",
-                "subtitle": "Card necesar, $0 azi. Se plătesc {price} pe {date}, dacă nu anulați înainte.",
+                "subtitle": "Card necesar, {zero} azi. Se plătesc {price} pe {date}, dacă nu anulați înainte.",
                 "cta": "Începeți proba gratuită",
-                "footnote": "0 $ astăzi. Vă trimitem un e-mail cu o zi înainte de prima debitare, pe {date}, iar anulați dintr-un clic."
+                "footnote": "{zero} astăzi. Vă trimitem un e-mail cu o zi înainte de prima debitare, pe {date}, iar anulați dintr-un clic."
             },
             "trialCardless": {
                 "title": "Treceți la Pro",
@@ -347,8 +347,8 @@
             "included": "Inclus",
             "includedValue": "{agents, plural, one {# coworker} few {# coworkeri} other {# de coworkeri}} și {credits, plural, one {# credit} few {# credite} other {# de credite}}",
             "slots": "{count, plural, one {Loc {provider} × #} few {Locuri {provider} × #} other {Locuri {provider} × #}}",
-            "slotPriceMonthly": "$0 acum, {amount}/lună de la {date}",
-            "slotPriceYearly": "$0 acum, {amount}/an de la {date}",
+            "slotPriceMonthly": "{zero} acum, {amount}/lună de la {date}",
+            "slotPriceYearly": "{zero} acum, {amount}/an de la {date}",
             "ends": "Se încheie proba",
             "reminder": "Memento prin e-mail",
             "firstCharge": "Prima plată",
@@ -864,8 +864,8 @@
     },
     "trialOffer": {
         "limitsDuringTrial": "{agents, plural, one {# coworker} few {# coworkeri} other {# de coworkeri}} și {credits, plural, one {# credit} few {# credite} other {# de credite}} în perioada de probă.",
-        "chargeLine": "Card necesar, $0 azi. Se plătesc {price} pe {date}, dacă nu anulați înainte.",
-        "cardlessLine": "Fără card, $0 azi. Adăugați unul înainte de {date} pentru a continua la {price}/lună.",
+        "chargeLine": "Card necesar, {zero} azi. Se plătesc {price} pe {date}, dacă nu anulați înainte.",
+        "cardlessLine": "Fără card, {zero} azi. Adăugați unul înainte de {date} pentru a continua la {price}/lună.",
         "startTrial": "Începeți proba gratuită de {days, plural, one {# zi} few {# zile} other {# de zile}}",
         "subscribe": "Abonați-vă la {price}/lună",
         "billedToday": "Facturat azi. Anulați oricând.",
@@ -1179,7 +1179,10 @@
                 "detailsTitle": "Date salvate",
                 "numberRemovedTitle": "Număr eliminat",
                 "detailsBody": "Vor apărea pe facturile următoare."
-            }
+            },
+            "currency": "Monedă",
+            "currencyFrom": "În {currency, select, eur {euro} other {dolari americani}} de la factura din {date}.",
+            "currencyLocked": "{reason, select, pastDue {Plătiți mai întâi factura refuzată.} paused {Reluați mai întâi planul.} canceling {Reluați mai întâi planul.} scheduled {O modificare este deja programată.} pending {O plată este încă în curs.} discount {Reducerea este în moneda actuală.} credit {Mai aveți sold în moneda actuală.} otherSubscription {Alt abonament este în moneda actuală.} other {Contactați asistența pentru a o schimba.}}"
         },
         "invoice": {
             "plan": "{brand} Pro",

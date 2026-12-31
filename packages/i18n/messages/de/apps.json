@@ -14,7 +14,7 @@
     "slots": {
         "footer": "<b>{used} von {total, plural, one {# Platz} other {# Plätzen}} belegt</b>, {description}",
         "subscriberTrial": "der erste kostenlos bis {date}, danach {price}",
-        "workspaceTrial": "0 $ während deiner Testphase, danach je {price} zusätzlich zu deinem Pro-Plan ({planPrice})",
+        "workspaceTrial": "{zero} während deiner Testphase, danach je {price} zusätzlich zu deinem Pro-Plan ({planPrice})",
         "paid": "je {price}, mit deinem Plan abgerechnet",
         "lifetime": "je {price}, monatlich abgerechnet",
         "lifetimeTrial": "kostenlos während deines Tests, danach je {price}",
@@ -26,7 +26,7 @@
             "detail": "Danach {price} pro Konto, mit deinem Plan abgerechnet"
         },
         "workspaceTrial": {
-            "headline": "0 $ während deiner Testphase",
+            "headline": "{zero} während deiner Testphase",
             "detail": "Danach {price} pro Konto, zusätzlich zu deinem Pro-Plan ({planPrice})"
         },
         "lifetimeTrial": {
@@ -49,8 +49,8 @@
     "connectHint": {
         "reconnect": "Melde dich erneut als {label} an",
         "subscriberTrial": "{days} Tage kostenlos, danach {price}",
-        "workspaceTrial": "0 $ in der Testphase, danach {price} + Pro-Plan ({planPrice})",
-        "lifetimeTrial": "0 $ in der Testphase, danach {price}",
+        "workspaceTrial": "{zero} in der Testphase, danach {price} + Pro-Plan ({planPrice})",
+        "lifetimeTrial": "{zero} in der Testphase, danach {price}",
         "default": "Das Konto, mit dem deine Coworker handeln"
     },
     "addSlot": {
@@ -121,7 +121,7 @@
         "freeSlot": "Freier Platz",
         "freeSlotHint": {
             "subscriberTrial": "Verbinde ein Konto, {days} Tage kostenlos",
-            "workspaceTrial": "Verbinde ein Konto, 0 $ während deiner Testphase",
+            "workspaceTrial": "Verbinde ein Konto, {zero} während deiner Testphase",
             "default": "Verbinde ein {provider}-Konto, um ihn zu belegen"
         },
         "addAnother": "Weiteres Konto hinzufügen",

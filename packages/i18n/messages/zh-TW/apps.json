@@ -14,7 +14,7 @@
     "slots": {
         "footer": "<b>已使用 {used} / {total, plural, other {# 個名額}}</b>，{description}",
         "subscriberTrial": "第一個名額在 {date} 前免費，之後為 {price}",
-        "workspaceTrial": "試用期間 $0，之後每個 {price}，另加您的 Pro 方案（{planPrice}）",
+        "workspaceTrial": "試用期間 {zero}，之後每個 {price}，另加您的 Pro 方案（{planPrice}）",
         "paid": "每個 {price}，隨您的方案計費",
         "lifetime": "每個 {price}，按月計費",
         "lifetimeTrial": "試用期間免費，之後每個 {price}",
@@ -26,7 +26,7 @@
             "detail": "之後每個帳號 {price}，隨您的方案計費"
         },
         "workspaceTrial": {
-            "headline": "試用期間 $0",
+            "headline": "試用期間 {zero}",
             "detail": "之後每個帳號 {price}，另加您的 Pro 方案（{planPrice}）"
         },
         "lifetimeTrial": {
@@ -49,8 +49,8 @@
     "connectHint": {
         "reconnect": "以 {label} 重新登入",
         "subscriberTrial": "免費 {days} 天，之後為 {price}",
-        "workspaceTrial": "試用期間 $0，之後 {price} + Pro 方案（{planPrice}）",
-        "lifetimeTrial": "試用期間 $0，之後 {price}",
+        "workspaceTrial": "試用期間 {zero}，之後 {price} + Pro 方案（{planPrice}）",
+        "lifetimeTrial": "試用期間 {zero}，之後 {price}",
         "default": "您的同事代表您使用的帳號"
     },
     "addSlot": {
@@ -121,7 +121,7 @@
         "freeSlot": "空名額",
         "freeSlotHint": {
             "subscriberTrial": "連結一個帳號，免費 {days} 天",
-            "workspaceTrial": "連結一個帳號，試用期間 $0",
+            "workspaceTrial": "連結一個帳號，試用期間 {zero}",
             "default": "連結一個 {provider} 帳號以使用此名額"
         },
         "addAnother": "新增其他帳號",

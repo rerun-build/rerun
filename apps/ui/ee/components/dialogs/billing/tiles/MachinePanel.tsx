@@ -1,11 +1,12 @@
 'use client'
 
+import { useCurrency } from '@rerun/ui/forms'
 import { Badge } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
 
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
-import { INCLUDED_MACHINE_SIZE, PLAN_PRICES_CENTS, machineDiskGib, machinePriceCents } from '@/ee/lib/billing/plans'
+import { INCLUDED_MACHINE_SIZE, addonPriceCents, machineDiskGib, machinePriceCents, type Currency } from '@/ee/lib/billing/plans'
 import { cardBrandName } from '@/ee/lib/billing/card-brand'
 import { cn } from '@/lib/utils'
 
@@ -60,6 +61,7 @@ function MachineNotes({ change }: { change: MachineChange }) {
 function Checkout({ change, go }: { change: MachineChange; go: PanelProps['go'] }) {
     const t = useTranslations('billing.machine')
     const tSize = useTranslations('billing.machine.sizes')
+    const { currency } = useCurrency()
     const tInvoice = useTranslations('billing.tiles.invoice')
     return (
         <div className={cn('flex flex-col divide-y divide-border', TILE_FRAME)}>
@@ -73,7 +75,7 @@ function Checkout({ change, go }: { change: MachineChange; go: PanelProps['go'] 
             </div>
             {change.startsPro && (
                 <div className="flex flex-col gap-1.5 px-4 py-3 text-sm">
-                    {checkoutRows(change, tInvoice, tSize).map(row => (
+                    {checkoutRows(change, currency, tInvoice, tSize).map(row => (
                         <div key={row.label} className="flex justify-between gap-4 text-muted-foreground">
                             <span>{row.label}</span>
                             <span className="tabular-nums">{row.value}</span>
@@ -132,11 +134,11 @@ function PaymentLine({ change, go }: { change: MachineChange; go: PanelProps['go
 }
 
 // What the bill reads once the change is made: on a trial, the whole plan starting today.
-function checkoutRows(change: MachineChange, t: ReturnType<typeof useTranslations<'billing.tiles.invoice'>>, tSize: ReturnType<typeof useTranslations<'billing.machine.sizes'>>): SummaryRow[] {
+function checkoutRows(change: MachineChange, currency: Currency, t: ReturnType<typeof useTranslations<'billing.tiles.invoice'>>, tSize: ReturnType<typeof useTranslations<'billing.machine.sizes'>>): SummaryRow[] {
     const { size, packs, state, recurringCents } = change
     const interval = state.interval
-    const machineCents = size === INCLUDED_MACHINE_SIZE ? 0 : machinePriceCents(size, interval)
-    const storageCents = packs * PLAN_PRICES_CENTS[interval].storage_pack
+    const machineCents = size === INCLUDED_MACHINE_SIZE ? 0 : machinePriceCents(size, interval, currency)
+    const storageCents = packs * addonPriceCents('storage_pack', interval, currency)
     return [
         { label: t('plan'), value: <UsdFlow cents={Math.max(0, recurringCents - machineCents - storageCents)} /> },
         ...(machineCents ? [{ label: t('machine', { size: tSize(size) }), value: <UsdFlow cents={machineCents} /> }] : []),

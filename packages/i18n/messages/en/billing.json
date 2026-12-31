@@ -3,8 +3,8 @@
         "store.billedBy": "A plan bought in the mobile app. Keep \"App Store\" and \"Google Play\" as they are.",
         "store.manage": "Under the Billing title of a plan bought in the mobile app: it is changed and cancelled in the phone's store.",
         "trialOffer.limitsDuringTrial": "{agents} is how many coworkers can run during the trial, {credits} the credit it comes with.",
-        "trialOffer.chargeLine": "{price} is the monthly plan price like \"$49\", {date} a short date.",
-        "trialOffer.cardlessLine": "{price} is the monthly plan price like \"$49\", {date} a short date.",
+        "trialOffer.chargeLine": "{price} is the monthly plan price like \"$49\", {date} a short date. {zero} is the amount zero in the person's currency (\"$0\", \"€0\").",
+        "trialOffer.cardlessLine": "{price} is the monthly plan price like \"$49\", {date} a short date. {zero} is the amount zero in the person's currency (\"$0\", \"€0\").",
         "business.add": "Shown when no tax number is saved: opens the form to add one.",
         "business.status.pending": "Badge: Stripe is still checking the tax number.",
         "business.typeLabel": "Field label: the kind of tax number.",
@@ -41,7 +41,7 @@
         "checkout.usageBack.trial": "Back link of the usage pane, returning to the trial pane.",
         "checkout.variants.creditLocked.payCta": "Pay button. {amount} is the amount charged today in dollars.",
         "checkout.variants.creditLocked.subtitleCoworker": "{coworker} is the name of the coworker that stopped for lack of credits.",
-        "checkout.variants.startTrial.subtitle": "{price} is an amount in dollars, {date} the day the trial ends.",
+        "checkout.variants.startTrial.subtitle": "{price} is an amount in dollars, {date} the day the trial ends. {zero} is the amount zero in the person's currency (\"$0\", \"€0\").",
         "credits": "A number of Rerun credits (the unit AI usage is billed in). {count} is the number, formatted by ICU.",
         "dialog.adminOnly.gotIt": "Button that closes the dialog.",
         "layout.meter.left": "{figure} is a number of credits, already formatted (can be '<1').",
@@ -118,7 +118,15 @@
         "invite.friends.line.signed_up": "{date} is a short date: when the friend signed up.",
         "invite.friends.line.canceled": "{date} is a short date: when the friend's trial ended without paying.",
         "invite.postText": "Text of a post on X, followed by the referral link.",
-        "invite.mailBody": "Body of an email the person sends to a friend; {link} is the referral link."
+        "invite.mailBody": "Body of an email the person sends to a friend; {link} is the referral link.",
+        "checkout.timeline.zeroToday": "{zero} is the amount zero in the person's currency (\"$0\", \"€0\").",
+        "checkout.timeline.trialStartsDetail": "{zero} is the amount zero in the person's currency (\"$0\", \"€0\").",
+        "checkout.variants.startTrial.footnote": "{zero} is the amount zero in the person's currency (\"$0\", \"€0\").",
+        "checkout.trial.slotPriceMonthly": "{zero} is the amount zero in the person's currency (\"$0\", \"€0\").",
+        "checkout.trial.slotPriceYearly": "{zero} is the amount zero in the person's currency (\"$0\", \"€0\").",
+        "tiles.payment.currency": "Label of the row that says which currency the invoices are in, beside a switch between \"$ USD\" and \"€ EUR\".",
+        "tiles.payment.currencyFrom": "Under that row once the currency was changed: {date} is the short date of the first invoice in the new currency.",
+        "tiles.payment.currencyLocked": "Tooltip on the disabled currency switch: why it cannot be changed now. Keep it very short."
     },
     "credits": "{count, plural, one {# credit} other {# credits}}",
     "plan": {
@@ -306,14 +314,14 @@
             "trialEndsProStarts": "Trial ends, Pro starts",
             "chargedToday": "<billed></billed> charged today, unlimited coworkers",
             "trialRunning": "Trial running",
-            "zeroToday": "$0 today",
+            "zeroToday": "{zero} today",
             "trialEnds": "Trial ends",
             "nothingCharged": "Nothing charged",
             "reminder": "Reminder by email",
             "reminderDetail": "The day before, to decide calmly",
             "firstCharge": "{charge}, cancel before and pay nothing",
             "trialStarts": "Trial starts",
-            "trialStartsDetail": "$0 today, {agents} coworkers and {credits, plural, one {# credit} other {# credits}} of AI usage",
+            "trialStartsDetail": "{zero} today, {agents} coworkers and {credits, plural, one {# credit} other {# credits}} of AI usage",
             "proStartsDetail": "{charge} charged, unlimited coworkers and {credits, plural, one {# credit} other {# credits}} a month",
             "restoreStarts": "Restore starts",
             "restoreDetail": "Coworkers back in a minute",
@@ -324,9 +332,9 @@
         "variants": {
             "startTrial": {
                 "title": "Start your free trial",
-                "subtitle": "Card required, $0 today. {price} charged on {date} unless you cancel before.",
+                "subtitle": "Card required, {zero} today. {price} charged on {date} unless you cancel before.",
                 "cta": "Start free trial",
-                "footnote": "$0 today. We email you the day before the first charge on {date}, and you cancel in one click."
+                "footnote": "{zero} today. We email you the day before the first charge on {date}, and you cancel in one click."
             },
             "trialCardless": {
                 "title": "Upgrade to Pro",
@@ -468,8 +476,8 @@
             "included": "Included",
             "includedValue": "{agents} coworkers and {credits, plural, one {# credit} other {# credits}}",
             "slots": "{count, plural, one {{provider} slot × #} other {{provider} slots × #}}",
-            "slotPriceMonthly": "$0 now, {amount}/mo from {date}",
-            "slotPriceYearly": "$0 now, {amount}/yr from {date}",
+            "slotPriceMonthly": "{zero} now, {amount}/mo from {date}",
+            "slotPriceYearly": "{zero} now, {amount}/yr from {date}",
             "ends": "Trial ends",
             "reminder": "Reminder by email",
             "firstCharge": "First charge",
@@ -985,8 +993,8 @@
     },
     "trialOffer": {
         "limitsDuringTrial": "{agents} coworkers and {credits, plural, one {# credit} other {# credits}} during the trial.",
-        "chargeLine": "Card required, $0 today. {price} charged on {date} unless you cancel before.",
-        "cardlessLine": "No card needed, $0 today. Add one before {date} to keep going at {price}/month.",
+        "chargeLine": "Card required, {zero} today. {price} charged on {date} unless you cancel before.",
+        "cardlessLine": "No card needed, {zero} today. Add one before {date} to keep going at {price}/month.",
         "startTrial": "Start your {days}-day free trial",
         "subscribe": "Subscribe {price}/mo",
         "billedToday": "Billed today. Cancel anytime.",
@@ -1300,7 +1308,10 @@
                 "detailsTitle": "Details saved",
                 "numberRemovedTitle": "Number removed",
                 "detailsBody": "Your next invoices carry them."
-            }
+            },
+            "currency": "Currency",
+            "currencyFrom": "In {currency, select, eur {euros} other {US dollars}} from your {date} invoice.",
+            "currencyLocked": "{reason, select, pastDue {Pay the declined invoice first.} paused {Resume your plan first.} canceling {Resume your plan first.} scheduled {A change is already scheduled.} pending {A payment is still going through.} discount {Your discount is in the current currency.} credit {You have credit left in the current currency.} otherSubscription {Another subscription is in the current currency.} other {Contact support to change it.}}"
         },
         "invoice": {
             "plan": "{brand} Pro",

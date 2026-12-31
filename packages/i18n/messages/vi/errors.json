@@ -791,5 +791,9 @@
     "kimiSignInExpired": "Phiên đăng nhập Kimi này đã hết hạn. Hãy lấy mã mới và đăng nhập lại.",
     "kimiAccountAlreadyConnected": "Tài khoản Kimi này đã được kết nối với workspace này.",
     "kimiSignInBusy": "Có quá nhiều lượt đăng nhập Kimi đang diễn ra. Vui lòng thử lại sau vài phút.",
-    "kimiRuntimeUnavailable": "Máy này không thể bắt đầu đăng nhập Kimi. Vui lòng thử lại sau ít phút."
+    "kimiRuntimeUnavailable": "Máy này không thể bắt đầu đăng nhập Kimi. Vui lòng thử lại sau ít phút.",
+    "currencyLocked": "Hiện chưa thể đổi tiền tệ. Hãy tải lại trang để xem lý do.",
+    "currencyChangeBusy": "Một thay đổi đang được thực hiện. Hãy thử lại sau một phút.",
+    "currencyChangeFailed": "Không thể đổi tiền tệ. Gói của bạn vẫn hoạt động như trước.",
+    "currencyChangeLost": "Gói đăng ký của bạn đã dừng khi đang đổi tiền tệ. Hãy đăng ký lại hoặc liên hệ hỗ trợ: không có khoản nào bị trừ."
 }

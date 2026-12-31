@@ -185,14 +185,14 @@
             "trialEndsProStarts": "Proefperiode eindigt, Pro start",
             "chargedToday": "<billed></billed> vandaag afgeschreven, onbeperkt coworkers",
             "trialRunning": "Proefperiode loopt",
-            "zeroToday": "$0 vandaag",
+            "zeroToday": "{zero} vandaag",
             "trialEnds": "Proefperiode eindigt",
             "nothingCharged": "Niets afgeschreven",
             "reminder": "Herinnering per e-mail",
             "reminderDetail": "De dag ervoor, om rustig te beslissen",
             "firstCharge": "{charge}, zeg je eerder op, dan betaal je niets",
             "trialStarts": "Proefperiode start",
-            "trialStartsDetail": "$0 vandaag, {agents} coworkers en {credits, plural, one {# credit} other {# credits}} AI-gebruik",
+            "trialStartsDetail": "{zero} vandaag, {agents} coworkers en {credits, plural, one {# credit} other {# credits}} AI-gebruik",
             "proStartsDetail": "{charge} afgeschreven, onbeperkt coworkers en {credits, plural, one {# credit} other {# credits}} per maand",
             "restoreStarts": "Herstel start",
             "restoreDetail": "Coworkers binnen een minuut terug",
@@ -203,9 +203,9 @@
         "variants": {
             "startTrial": {
                 "title": "Start je gratis proefperiode",
-                "subtitle": "Kaart vereist, $0 vandaag. Op {date} wordt {price} afgeschreven, tenzij je eerder opzegt.",
+                "subtitle": "Kaart vereist, {zero} vandaag. Op {date} wordt {price} afgeschreven, tenzij je eerder opzegt.",
                 "cta": "Gratis proefperiode starten",
-                "footnote": "Vandaag $0. We mailen je de dag voor de eerste afschrijving op {date}, en je zegt met één klik op."
+                "footnote": "Vandaag {zero}. We mailen je de dag voor de eerste afschrijving op {date}, en je zegt met één klik op."
             },
             "trialCardless": {
                 "title": "Upgraden naar Pro",
@@ -347,8 +347,8 @@
             "included": "Inbegrepen",
             "includedValue": "{agents} coworkers en {credits, plural, one {# credit} other {# credits}}",
             "slots": "{count, plural, one {{provider}-plek × #} other {{provider}-plekken × #}}",
-            "slotPriceMonthly": "Nu $0, {amount}/mnd vanaf {date}",
-            "slotPriceYearly": "Nu $0, {amount}/jr vanaf {date}",
+            "slotPriceMonthly": "Nu {zero}, {amount}/mnd vanaf {date}",
+            "slotPriceYearly": "Nu {zero}, {amount}/jr vanaf {date}",
             "ends": "Proefperiode eindigt",
             "reminder": "Herinnering per e-mail",
             "firstCharge": "Eerste afschrijving",
@@ -864,8 +864,8 @@
     },
     "trialOffer": {
         "limitsDuringTrial": "{agents} coworkers en {credits, plural, one {# credit} other {# credits}} tijdens de proefperiode.",
-        "chargeLine": "Kaart vereist, $0 vandaag. Op {date} wordt {price} afgeschreven, tenzij je eerder opzegt.",
-        "cardlessLine": "Geen kaart nodig, $0 vandaag. Voeg er vóór {date} een toe om door te gaan voor {price}/maand.",
+        "chargeLine": "Kaart vereist, {zero} vandaag. Op {date} wordt {price} afgeschreven, tenzij je eerder opzegt.",
+        "cardlessLine": "Geen kaart nodig, {zero} vandaag. Voeg er vóór {date} een toe om door te gaan voor {price}/maand.",
         "startTrial": "Start je {days} dagen gratis proefperiode",
         "subscribe": "Abonneren voor {price}/mnd",
         "billedToday": "Vandaag gefactureerd. Altijd opzegbaar.",
@@ -1179,7 +1179,10 @@
                 "detailsTitle": "Gegevens opgeslagen",
                 "numberRemovedTitle": "Nummer verwijderd",
                 "detailsBody": "Je volgende facturen vermelden ze."
-            }
+            },
+            "currency": "Valuta",
+            "currencyFrom": "In {currency, select, eur {euro’s} other {Amerikaanse dollars}} vanaf je factuur van {date}.",
+            "currencyLocked": "{reason, select, pastDue {Betaal eerst de geweigerde factuur.} paused {Hervat eerst je abonnement.} canceling {Hervat eerst je abonnement.} scheduled {Er is al een wijziging gepland.} pending {Er loopt nog een betaling.} discount {Je korting is in de huidige valuta.} credit {Je hebt nog tegoed in de huidige valuta.} otherSubscription {Een ander abonnement is in de huidige valuta.} other {Neem contact op met support om te wijzigen.}}"
         },
         "invoice": {
             "plan": "{brand} Pro",

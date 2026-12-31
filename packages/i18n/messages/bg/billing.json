@@ -185,14 +185,14 @@
             "trialEndsProStarts": "Край на пробния, старт на Pro",
             "chargedToday": "<billed></billed> се таксуват днес, неограничен брой колеги",
             "trialRunning": "Пробният период тече",
-            "zeroToday": "0 $ днес",
+            "zeroToday": "{zero} днес",
             "trialEnds": "Край на пробния период",
             "nothingCharged": "Нищо не се таксува",
             "reminder": "Напомняне по имейл",
             "reminderDetail": "Един ден преди това, за да решиш спокойно",
             "firstCharge": "{charge}, откажи се преди това и не плащаш нищо",
             "trialStarts": "Започва пробният период",
-            "trialStartsDetail": "0 $ днес, {agents} колеги и {credits, plural, one {# кредит} other {# кредита}} за ИИ",
+            "trialStartsDetail": "{zero} днес, {agents} колеги и {credits, plural, one {# кредит} other {# кредита}} за ИИ",
             "proStartsDetail": "{charge} се таксуват, неограничен брой колеги и {credits, plural, one {# кредит} other {# кредита}} месечно",
             "restoreStarts": "Започва възстановяването",
             "restoreDetail": "Колегите се връщат след минута",
@@ -203,9 +203,9 @@
         "variants": {
             "startTrial": {
                 "title": "Започни безплатно",
-                "subtitle": "Нужна е карта, 0 $ днес. {price} се таксуват на {date}, освен ако не се откажеш преди това.",
+                "subtitle": "Нужна е карта, {zero} днес. {price} се таксуват на {date}, освен ако не се откажеш преди това.",
                 "cta": "Безплатен старт",
-                "footnote": "0 $ днес. Пращаме ти имейл един ден преди първото таксуване на {date}, а се отказваш с един клик."
+                "footnote": "{zero} днес. Пращаме ти имейл един ден преди първото таксуване на {date}, а се отказваш с един клик."
             },
             "trialCardless": {
                 "title": "Премини към Pro",
@@ -347,8 +347,8 @@
             "included": "Включено",
             "includedValue": "{agents} колеги и {credits, plural, one {# кредит} other {# кредита}}",
             "slots": "{count, plural, one {{provider} място × #} other {{provider} места × #}}",
-            "slotPriceMonthly": "0 $ сега, {amount}/мес. от {date}",
-            "slotPriceYearly": "0 $ сега, {amount}/год. от {date}",
+            "slotPriceMonthly": "{zero} сега, {amount}/мес. от {date}",
+            "slotPriceYearly": "{zero} сега, {amount}/год. от {date}",
             "ends": "Край на пробния период",
             "reminder": "Напомняне по имейл",
             "firstCharge": "Първо таксуване",
@@ -864,8 +864,8 @@
     },
     "trialOffer": {
         "limitsDuringTrial": "{agents} колеги и {credits, plural, one {# кредит} other {# кредита}} по време на пробния период.",
-        "chargeLine": "Нужна е карта, 0 $ днес. {price} се таксуват на {date}, освен ако не се откажеш преди това.",
-        "cardlessLine": "Не е нужна карта, 0 $ днес. Добави такава преди {date}, за да продължиш за {price}/месец.",
+        "chargeLine": "Нужна е карта, {zero} днес. {price} се таксуват на {date}, освен ако не се откажеш преди това.",
+        "cardlessLine": "Не е нужна карта, {zero} днес. Добави такава преди {date}, за да продължиш за {price}/месец.",
         "startTrial": "Започни {days}-дневния безплатен период",
         "subscribe": "Абонамент {price}/мес.",
         "billedToday": "Таксува се днес. Отказ по всяко време.",
@@ -1179,7 +1179,10 @@
                 "detailsTitle": "Данните са запазени",
                 "numberRemovedTitle": "Номерът е премахнат",
                 "detailsBody": "Следващите ти фактури ще ги съдържат."
-            }
+            },
+            "currency": "Валута",
+            "currencyFrom": "В {currency, select, eur {евро} other {щатски долари}} от фактурата ти на {date}.",
+            "currencyLocked": "{reason, select, pastDue {Първо плати отказаната фактура.} paused {Първо поднови плана си.} canceling {Първо поднови плана си.} scheduled {Вече има планирана промяна.} pending {Плащане все още се обработва.} discount {Отстъпката ти е в текущата валута.} credit {Имаш остатък в текущата валута.} otherSubscription {Друг абонамент е в текущата валута.} other {Пиши на поддръжката, за да я смениш.}}"
         },
         "invoice": {
             "plan": "{brand} Pro",

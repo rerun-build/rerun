@@ -185,14 +185,14 @@
             "trialEndsProStarts": "Koniec próby, start Pro",
             "chargedToday": "Dziś pobieramy <billed></billed>, coworkerzy bez limitu",
             "trialRunning": "Okres próbny trwa",
-            "zeroToday": "Dziś 0 $",
+            "zeroToday": "Dziś {zero}",
             "trialEnds": "Koniec okresu próbnego",
             "nothingCharged": "Nic nie pobieramy",
             "reminder": "Przypomnienie e-mailem",
             "reminderDetail": "Dzień wcześniej, na spokojną decyzję",
             "firstCharge": "{charge}, anuluj wcześniej i nie płać nic",
             "trialStarts": "Start okresu próbnego",
-            "trialStartsDetail": "Dziś 0 $, coworkerzy: {agents} i {credits, plural, one {# kredyt} few {# kredyty} many {# kredytów} other {# kredytu}} na AI",
+            "trialStartsDetail": "Dziś {zero}, coworkerzy: {agents} i {credits, plural, one {# kredyt} few {# kredyty} many {# kredytów} other {# kredytu}} na AI",
             "proStartsDetail": "Pobieramy {charge}, coworkerzy bez limitu i {credits, plural, one {# kredyt} few {# kredyty} many {# kredytów} other {# kredytu}} miesięcznie",
             "restoreStarts": "Start przywracania",
             "restoreDetail": "Coworkerzy wracają w minutę",
@@ -203,9 +203,9 @@
         "variants": {
             "startTrial": {
                 "title": "Rozpocznij bezpłatny okres próbny",
-                "subtitle": "Wymagana karta, dziś 0 $. {price} pobierzemy {date}, chyba że wcześniej anulujesz.",
+                "subtitle": "Wymagana karta, dziś {zero}. {price} pobierzemy {date}, chyba że wcześniej anulujesz.",
                 "cta": "Rozpocznij okres próbny",
-                "footnote": "Dziś 0 $. Dzień przed pierwszą opłatą ({date}) wyślemy e-mail, a anulujesz jednym kliknięciem."
+                "footnote": "Dziś {zero}. Dzień przed pierwszą opłatą ({date}) wyślemy e-mail, a anulujesz jednym kliknięciem."
             },
             "trialCardless": {
                 "title": "Przejdź na Pro",
@@ -347,8 +347,8 @@
             "included": "W cenie",
             "includedValue": "Coworkerzy: {agents} i {credits, plural, one {# kredyt} few {# kredyty} many {# kredytów} other {# kredytu}}",
             "slots": "{count, plural, one {Miejsce {provider} × #} few {Miejsca {provider} × #} many {Miejsca {provider} × #} other {Miejsca {provider} × #}}",
-            "slotPriceMonthly": "Teraz 0 $, {amount}/mies. od {date}",
-            "slotPriceYearly": "Teraz 0 $, {amount}/rok od {date}",
+            "slotPriceMonthly": "Teraz {zero}, {amount}/mies. od {date}",
+            "slotPriceYearly": "Teraz {zero}, {amount}/rok od {date}",
             "ends": "Koniec okresu próbnego",
             "reminder": "Przypomnienie e-mailem",
             "firstCharge": "Pierwsza opłata",
@@ -864,8 +864,8 @@
     },
     "trialOffer": {
         "limitsDuringTrial": "W okresie próbnym: coworkerzy: {agents}, a do tego {credits, plural, one {# kredyt} few {# kredyty} many {# kredytów} other {# kredytu}}.",
-        "chargeLine": "Wymagana karta, dziś 0 $. {price} pobierzemy {date}, chyba że wcześniej anulujesz.",
-        "cardlessLine": "Bez karty, dziś 0 $. Dodaj ją przed {date}, aby korzystać dalej za {price}/mies.",
+        "chargeLine": "Wymagana karta, dziś {zero}. {price} pobierzemy {date}, chyba że wcześniej anulujesz.",
+        "cardlessLine": "Bez karty, dziś {zero}. Dodaj ją przed {date}, aby korzystać dalej za {price}/mies.",
         "startTrial": "Rozpocznij {days}-dniowy okres próbny",
         "subscribe": "Subskrybuj za {price}/mies.",
         "billedToday": "Opłata dziś. Anulujesz w każdej chwili.",
@@ -1179,7 +1179,10 @@
                 "detailsTitle": "Zapisano dane",
                 "numberRemovedTitle": "Usunięto numer",
                 "detailsBody": "Pojawią się na kolejnych fakturach."
-            }
+            },
+            "currency": "Waluta",
+            "currencyFrom": "W {currency, select, eur {euro} other {dolarach amerykańskich}} od faktury z {date}.",
+            "currencyLocked": "{reason, select, pastDue {Najpierw opłać odrzuconą fakturę.} paused {Najpierw wznów swój plan.} canceling {Najpierw wznów swój plan.} scheduled {Zmiana jest już zaplanowana.} pending {Płatność jest jeszcze w toku.} discount {Twój rabat jest w obecnej walucie.} credit {Masz jeszcze środki w obecnej walucie.} otherSubscription {Inna subskrypcja jest w obecnej walucie.} other {Napisz do wsparcia, aby ją zmienić.}}"
         },
         "invoice": {
             "plan": "{brand} Pro",

@@ -791,5 +791,9 @@
     "kimiSignInExpired": "Dit Kimi-login is verlopen. Haal een nieuwe code op en log opnieuw in.",
     "kimiAccountAlreadyConnected": "Dit Kimi-account is al gekoppeld aan deze workspace.",
     "kimiSignInBusy": "Er lopen te veel Kimi-logins tegelijk. Probeer het over een paar minuten opnieuw.",
-    "kimiRuntimeUnavailable": "Deze machine kon het inloggen bij Kimi niet starten. Probeer het straks opnieuw."
+    "kimiRuntimeUnavailable": "Deze machine kon het inloggen bij Kimi niet starten. Probeer het straks opnieuw.",
+    "currencyLocked": "Je valuta kan nu niet worden gewijzigd. Herlaad de pagina om te zien waarom.",
+    "currencyChangeBusy": "Er loopt al een wijziging. Probeer het over een minuut opnieuw.",
+    "currencyChangeFailed": "Je valuta kon niet worden gewijzigd. Je abonnement loopt gewoon door.",
+    "currencyChangeLost": "Je abonnement stopte tijdens het wijzigen van de valuta. Abonneer je opnieuw of neem contact op met support: er is niets afgeschreven."
 }

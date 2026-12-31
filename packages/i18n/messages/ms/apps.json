@@ -14,7 +14,7 @@
     "slots": {
         "footer": "<b>{used} daripada {total, plural, other {# slot}} digunakan</b>, {description}",
         "subscriberTrial": "yang pertama percuma sehingga {date}, kemudian {price}",
-        "workspaceTrial": "$0 semasa percubaan, kemudian {price} setiap satu di atas pelan Pro ({planPrice})",
+        "workspaceTrial": "{zero} semasa percubaan, kemudian {price} setiap satu di atas pelan Pro ({planPrice})",
         "paid": "{price} setiap satu, dibil bersama pelan anda",
         "lifetime": "{price} setiap satu, dibil bulanan",
         "lifetimeTrial": "percuma semasa percubaan, kemudian {price} setiap satu",
@@ -26,7 +26,7 @@
             "detail": "Kemudian {price} setiap akaun, dibil bersama pelan anda"
         },
         "workspaceTrial": {
-            "headline": "$0 semasa percubaan",
+            "headline": "{zero} semasa percubaan",
             "detail": "Kemudian {price} setiap akaun, di atas pelan Pro ({planPrice})"
         },
         "lifetimeTrial": {
@@ -49,8 +49,8 @@
     "connectHint": {
         "reconnect": "Log masuk semula sebagai {label}",
         "subscriberTrial": "Percuma {days} hari, kemudian {price}",
-        "workspaceTrial": "$0 semasa percubaan, kemudian {price} + pelan Pro ({planPrice})",
-        "lifetimeTrial": "$0 semasa percubaan, kemudian {price}",
+        "workspaceTrial": "{zero} semasa percubaan, kemudian {price} + pelan Pro ({planPrice})",
+        "lifetimeTrial": "{zero} semasa percubaan, kemudian {price}",
         "default": "Akaun yang digunakan coworker anda"
     },
     "addSlot": {
@@ -121,7 +121,7 @@
         "freeSlot": "Slot kosong",
         "freeSlotHint": {
             "subscriberTrial": "Sambung akaun, percuma {days} hari",
-            "workspaceTrial": "Sambung akaun, $0 semasa percubaan",
+            "workspaceTrial": "Sambung akaun, {zero} semasa percubaan",
             "default": "Sambung akaun {provider} untuk mengisinya"
         },
         "addAnother": "Tambah akaun lain",

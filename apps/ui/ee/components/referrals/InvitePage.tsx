@@ -1,5 +1,6 @@
 'use client'
 
+import { usePriceText } from '@/hooks/usePriceText'
 import { shortDate } from '@rerun/i18n/format'
 import { CardAvatar } from '@rerun/ui/chat'
 import { Orb } from '@rerun/ui/foreman'
@@ -26,7 +27,6 @@ import { useCopy } from '@/lib/use-copy'
 import { cn } from '@/lib/utils'
 import { useSession } from '@/supabase/session/SessionProvider'
 
-import { usd } from '../dialogs/billing/parts'
 import { useReferrals } from '../dialogs/billing/referrals/useReferrals'
 
 const STATUS_TONE: Record<ReferralStatus, BadgeTone> = { subscribed: 'green', trial: 'brand', signed_up: 'neutral', canceled: 'neutral' }
@@ -90,6 +90,7 @@ function MonthsTrack({ earned, cap }: { earned: number; cap: number }) {
 }
 
 function Months({ overview, nextInvoice }: { overview: ReferralOverview; nextInvoice: SubscriptionState['nextInvoice'] }) {
+    const money = usePriceText()
     const t = useTranslations('billing.invite.months')
     const locale = useLocale()
     const earned = overview.monthsEarned
@@ -99,7 +100,7 @@ function Months({ overview, nextInvoice }: { overview: ReferralOverview; nextInv
             : !earned
               ? t('none')
               : nextInvoice
-                ? t('nextInvoice', { date: shortDate(nextInvoice.at, locale), amount: usd(nextInvoice.amountCents) })
+                ? t('nextInvoice', { date: shortDate(nextInvoice.at, locale), amount: money(nextInvoice.amountCents) })
                 : t('earned')
     return (
         <PanelSection label={t('title', { count: earned, cap: overview.cap })} description={detail}>

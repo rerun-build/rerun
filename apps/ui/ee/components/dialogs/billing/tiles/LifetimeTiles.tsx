@@ -1,5 +1,6 @@
 'use client'
 
+import { CurrencyProvider } from '@rerun/ui/forms'
 import { PanelSection } from '@rerun/ui/primitives'
 import { useLocale, useTranslations } from 'next-intl'
 import { useState } from 'react'
@@ -120,11 +121,13 @@ export function LifetimeTiles({
         <LifetimeHome state={state} data={data} machineOffered={machineOffered} go={setView} onConnectAi={onConnectAi} />
     )
 
-    return (
+    const frame = (
         <TilesFrame header={header} stepKey={stepKey} depth={depth} fill={view === 'business' && !success}>
             {body}
         </TilesFrame>
     )
+    // Nothing billed yet: the first add-on is bought in the person's own currency.
+    return state.currency ? <CurrencyProvider currency={state.currency}>{frame}</CurrencyProvider> : frame
 }
 
 function LifetimeHome({ state, data, machineOffered, go, onConnectAi }: { state: LifetimeBillingState; data: LifetimeData; machineOffered: boolean; go: (view: LifetimeView) => void; onConnectAi: () => void }) {

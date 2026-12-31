@@ -185,14 +185,14 @@
             "trialEndsProStarts": "Končí zkušební období, začíná Pro",
             "chargedToday": "Dnes se strhne <billed></billed>, neomezený počet kolegů",
             "trialRunning": "Zkušební období běží",
-            "zeroToday": "Dnes 0 $",
+            "zeroToday": "Dnes {zero}",
             "trialEnds": "Zkušební období končí",
             "nothingCharged": "Nic se nestrhne",
             "reminder": "Připomínka e-mailem",
             "reminderDetail": "Den předem, ať se v klidu rozhodneš",
             "firstCharge": "{charge}, při zrušení předem neplatíš nic",
             "trialStarts": "Začíná zkušební období",
-            "trialStartsDetail": "Dnes 0 $, kolegové: {agents} a {credits, plural, one {# kredit} few {# kredity} many {# kreditu} other {# kreditů}} na AI",
+            "trialStartsDetail": "Dnes {zero}, kolegové: {agents} a {credits, plural, one {# kredit} few {# kredity} many {# kreditu} other {# kreditů}} na AI",
             "proStartsDetail": "Strhne se {charge}, neomezený počet kolegů a {credits, plural, one {# kredit} few {# kredity} many {# kreditu} other {# kreditů}} měsíčně",
             "restoreStarts": "Začíná obnova",
             "restoreDetail": "Kolegové zpět za minutu",
@@ -203,9 +203,9 @@
         "variants": {
             "startTrial": {
                 "title": "Vyzkoušej zdarma",
-                "subtitle": "Je potřeba karta, dnes 0 $. {price} se strhne {date}, pokud předplatné předtím nezrušíš.",
+                "subtitle": "Je potřeba karta, dnes {zero}. {price} se strhne {date}, pokud předplatné předtím nezrušíš.",
                 "cta": "Vyzkoušet zdarma",
-                "footnote": "Dnes 0 $. Den před první platbou, která proběhne {date}, ti pošleme e-mail a zrušit můžeš jedním klikem."
+                "footnote": "Dnes {zero}. Den před první platbou, která proběhne {date}, ti pošleme e-mail a zrušit můžeš jedním klikem."
             },
             "trialCardless": {
                 "title": "Přejít na Pro",
@@ -347,8 +347,8 @@
             "included": "V ceně",
             "includedValue": "Kolegové: {agents} a {credits, plural, one {# kredit} few {# kredity} many {# kreditu} other {# kreditů}}",
             "slots": "{count, plural, one {slot {provider} × #} few {sloty {provider} × #} many {slotu {provider} × #} other {slotů {provider} × #}}",
-            "slotPriceMonthly": "Teď 0 $, od {date} {amount}/měs.",
-            "slotPriceYearly": "Teď 0 $, od {date} {amount}/rok",
+            "slotPriceMonthly": "Teď {zero}, od {date} {amount}/měs.",
+            "slotPriceYearly": "Teď {zero}, od {date} {amount}/rok",
             "ends": "Zkušební období končí",
             "reminder": "Připomínka e-mailem",
             "firstCharge": "První platba",
@@ -864,8 +864,8 @@
     },
     "trialOffer": {
         "limitsDuringTrial": "Ve zkoušce kolegové: {agents} a {credits, plural, one {# kredit} few {# kredity} many {# kreditu} other {# kreditů}}.",
-        "chargeLine": "Je potřeba karta, dnes 0 $. {price} se strhne {date}, pokud předplatné předtím nezrušíš.",
-        "cardlessLine": "Bez karty, dnes 0 $. Přidej ji před {date} a pokračuj za {price}/měsíc.",
+        "chargeLine": "Je potřeba karta, dnes {zero}. {price} se strhne {date}, pokud předplatné předtím nezrušíš.",
+        "cardlessLine": "Bez karty, dnes {zero}. Přidej ji před {date} a pokračuj za {price}/měsíc.",
         "startTrial": "Vyzkoušet {days} dní zdarma",
         "subscribe": "Předplatit za {price}/měs.",
         "billedToday": "Platba dnes. Zrušíš kdykoli.",
@@ -1179,7 +1179,10 @@
                 "detailsTitle": "Údaje uloženy",
                 "numberRemovedTitle": "Číslo odebráno",
                 "detailsBody": "Objeví se na dalších fakturách."
-            }
+            },
+            "currency": "Měna",
+            "currencyFrom": "V {currency, select, eur {eurech} other {amerických dolarech}} od faktury z {date}.",
+            "currencyLocked": "{reason, select, pastDue {Nejdřív zaplať odmítnutou fakturu.} paused {Nejdřív obnov svůj plán.} canceling {Nejdřív obnov svůj plán.} scheduled {Změna už je naplánovaná.} pending {Platba se ještě zpracovává.} discount {Tvoje sleva je v aktuální měně.} credit {Máš zůstatek v aktuální měně.} otherSubscription {Jiné předplatné je v aktuální měně.} other {Pro změnu kontaktuj podporu.}}"
         },
         "invoice": {
             "plan": "{brand} Pro",

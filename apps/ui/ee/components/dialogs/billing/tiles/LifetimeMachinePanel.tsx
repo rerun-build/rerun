@@ -1,21 +1,23 @@
 'use client'
 
+import { useCurrency } from '@rerun/ui/forms'
+import { usePriceText } from '@/hooks/usePriceText'
 import { useLocale, useTranslations } from 'next-intl'
 import { useState } from 'react'
 
 import { runLifetimeMachineChange } from '@/ee/lib/billing/plan-payment'
-import { INCLUDED_MACHINE_SIZE, MACHINE_SIZES, MAX_STORAGE_PACKS, PLAN_PRICES_CENTS, compareMachineSizes, machineDiskGib, machinePriceCents, type MachineSize } from '@/ee/lib/billing/plans'
+import { INCLUDED_MACHINE_SIZE, MACHINE_SIZES, MAX_STORAGE_PACKS, addonPriceCents, compareMachineSizes, machineDiskGib, machinePriceCents, type Currency, type MachineSize } from '@/ee/lib/billing/plans'
 import type { LifetimeBillingState } from '@/ee/services/lifetime-addons.service'
 import { useErrorText } from '@/hooks/useErrorText'
 
 import { MachineSizeCards, StorageRow } from '../machine/MachinePicker'
-import { PayFooter, SummaryRows, TermsConsent, usd } from '../parts'
+import { PayFooter, PriceLine, SummaryRows, TermsConsent } from '../parts'
 import { billingDate, Note, Panel } from './bits'
 import { minPacksFor, tooFullFor } from './useMachineChange'
 import type { Success } from './views'
 
-function monthlyCents(size: MachineSize, packs: number): number {
-    return machinePriceCents(size, 'monthly') + packs * PLAN_PRICES_CENTS.monthly.storage_pack
+function monthlyCents(size: MachineSize, packs: number, currency: Currency): number {
+    return machinePriceCents(size, 'monthly', currency) + packs * addonPriceCents('storage_pack', 'monthly', currency)
 }
 
 // What the add-ons subscription pays for from its next renewal. Set to end, it still carries what was
@@ -28,6 +30,8 @@ export function lifetimePaidMachine(state: Pick<LifetimeBillingState, 'cancelAtP
 // the first purchase through Stripe's Checkout, a larger size billed today for the rest of the month,
 // a smaller one at the renewal, when the workspace moves to a fresh machine of that size.
 export function LifetimeMachinePanel({ state, onDone }: { state: LifetimeBillingState; onDone: (success: Success) => void | Promise<void> }) {
+    const { currency } = useCurrency()
+    const money = usePriceText()
     const t = useTranslations('billing.machine')
     const tSize = useTranslations('billing.machine.sizes')
     const locale = useLocale()
@@ -55,7 +59,7 @@ export function LifetimeMachinePanel({ state, onDone }: { state: LifetimeBilling
     const grows = sizeChange > 0 || targetDisk > heldDisk
     const shrinks = sizeChange < 0 || targetDisk < heldDisk
     const checkout = !!state.slotsCheckout
-    const monthly = monthlyCents(size, packs)
+    const monthly = monthlyCents(size, packs, currency)
     const from = { size: tSize(held.machineSize), disk: heldDisk }
     const to = { size: tSize(size), disk: targetDisk }
 
@@ -63,7 +67,7 @@ export function LifetimeMachinePanel({ state, onDone }: { state: LifetimeBilling
         if (submitting) return
         setSubmitting(true)
         setError(null)
-        const result = await runLifetimeMachineChange({ machineSize: size, storagePacks: packs })
+        const result = await runLifetimeMachineChange({ machineSize: size, storagePacks: packs }, currency)
         if (!result.ok) {
             setSubmitting(false)
             return setError(errorText(result))
@@ -79,16 +83,17 @@ export function LifetimeMachinePanel({ state, onDone }: { state: LifetimeBilling
         if (grows) {
             return (
                 <>
+                    {checkout && <PriceLine />}
                     <SummaryRows
                         rows={[
                             { label: t('rows.storage'), value: t('rows.change', { from: heldDisk, to: targetDisk, unit: 'GB' }) },
-                            { label: t('rows.monthly'), value: t('rows.perMonth', { amount: usd(monthly) }), strong: true },
+                            { label: t('rows.monthly'), value: t('rows.perMonth', { amount: money(monthly) }), strong: true },
                         ]}
                     />
                     <Note>{checkout ? t('notes.lifetimeCheckout') : t('notes.lifetimeProrated')}</Note>
                     {shrinks && <Note>{t('notes.partLater', { date: renewal })}</Note>}
                     <PayFooter
-                        cta={checkout ? t('cta.subscribe', { amount: usd(monthly) }) : t('cta.upgradePlain')}
+                        cta={checkout ? t('cta.subscribe', { amount: money(monthly) }) : t('cta.upgradePlain')}
                         onClick={() => void apply({ title: t('success.upTitle', to), body: t('success.upBody') })}
                         loading={submitting}
                         disabled={!checkout && !accepted}

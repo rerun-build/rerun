@@ -1,9 +1,13 @@
 'use client'
 
-import { errorMessage, sleep } from '@rerun/contracts'
+import { errorMessage, sleep, type Currency } from '@rerun/contracts'
 import { reportAdConversion } from '@rerun/contracts/browser'
+import { CurrencyProvider, useCurrency } from '@rerun/ui/forms'
+import { MOTION } from '@rerun/ui/motion'
+import { AnimatePresence, motion } from 'motion/react'
 
 import { useErrorText } from '@/hooks/useErrorText'
+import { usePriceText } from '@/hooks/usePriceText'
 import { useCheckout } from '@stripe/react-stripe-js/checkout'
 import type { StripeExpressCheckoutElementConfirmEvent } from '@stripe/stripe-js'
 import { useLocale, useTranslations } from 'next-intl'
@@ -16,7 +20,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { TRIAL_DAYS, planPriceCents, trialEndDate } from '@/ee/lib/billing/plans'
 
 import { shortDate } from './checkout-copy'
-import { PayFooter, PayHeader, SummaryRows, TermsConsent, UsdFlow, usd } from './parts'
+import { PayFooter, PayHeader, PriceLine, SummaryRows, TermsConsent, UsdFlow } from './parts'
 import { StripeCheckoutProvider, StripePaymentFields, StripePaymentFieldsSkeleton, StripePromoCode } from './StripeCheckout'
 import { usePendingReferrer } from './referrals/usePendingReferrer'
 
@@ -49,7 +53,13 @@ function defaultFooter({ consent, ...submit }: SubscribeSubmit) {
 
 // The server decides whether the session carries the trial, so "$0 due today" is read off the session
 // it created rather than off the variant the browser guessed.
-type PlanSessionState = { clientSecret: string; sessionId: string; trial: boolean } | { error: string } | null
+// `requested` is the currency it was asked in, `currency` the one it is sold in: a customer already
+// billed for something else keeps the currency of that.
+type PlanSession = { clientSecret: string; sessionId: string; trial: boolean; requested: Currency; currency: Currency; selection: FullPlanSelection }
+type PlanSessionState = PlanSession | { error: string } | null
+
+// What Stripe totals for the session on screen, the tax and a promotion code included.
+type PricedSession = { sessionId: string; dueCents: number; afterTrialCents: number }
 
 export function SubscribePane({
     selection,
@@ -67,19 +77,26 @@ export function SubscribePane({
     const t = useTranslations('billing')
     const [session, setSession] = useState<PlanSessionState>(null)
     const errorText = useErrorText()
-    const [sessionSelection] = useState(selection)
+    const { currency, setCurrency } = useCurrency()
+    const [priced, setPriced] = useState<PricedSession | null>(null)
+    const [submitting, setSubmitting] = useState(false)
 
+    // A session is sold in one currency: picking the other opens a new one.
     useEffect(() => {
+        if (session && 'requested' in session && session.requested === currency) return
         let cancelled = false
-        createPlanCheckoutAction(sessionSelection).then(result => {
+        createPlanCheckoutAction(selection, currency).then(result => {
             if (cancelled) return
             if (result.ok) reportAdConversion(result.adConversion)
-            setSession(result.ok ? { clientSecret: result.clientSecret, sessionId: result.sessionId, trial: result.trial } : { error: errorText(result) })
+            setSession(result.ok ? { clientSecret: result.clientSecret, sessionId: result.sessionId, trial: result.trial, requested: currency, currency: result.currency, selection } : { error: errorText(result) })
         })
         return () => {
             cancelled = true
         }
-    }, [sessionSelection])
+        // eslint-disable-next-line react-hooks/exhaustive-deps -- a new selection updates the session already open: only the other currency opens another
+    }, [currency])
+
+    const idleFooter = { cta: copy.cta, footnote: copy.footnote ?? t('checkout.pay.authorize'), onClick: () => {}, loading: false, disabled: true, error: null, consent: null }
 
     // A surface with its own footer keeps it, and the way back in it, while the session loads or fails.
     if (!session || 'error' in session) {
@@ -88,15 +105,63 @@ export function SubscribePane({
         return (
             <>
                 {pane}
-                {footer({ cta: copy.cta, footnote: copy.footnote ?? t('checkout.pay.authorize'), onClick: () => {}, loading: false, disabled: true, error: null, consent: null })}
+                {footer(idleFooter)}
             </>
         )
     }
 
+    const ready = session.requested === currency
+    const held = ready && session.currency !== currency
     return (
-        <StripeCheckoutProvider clientSecret={session.clientSecret}>
-            <SubscribeForm sessionId={session.sessionId} sessionSelection={sessionSelection} selection={selection} trial={session.trial} copy={copy} onDone={() => onDone(session.trial)} onTrialRefused={onTrialRefused} footer={footer} />
-        </StripeCheckoutProvider>
+        <CurrencyProvider currency={held ? session.currency : currency} onChange={held ? null : setCurrency}>
+            <SubscribeHeader selection={selection} trial={session.trial} locked={submitting} priced={ready && priced?.sessionId === session.sessionId ? priced : null} />
+            <AnimatePresence mode="wait" initial={false}>
+                <motion.div key={ready ? session.sessionId : 'switching'} {...MOTION.fade} className="flex flex-1 flex-col">
+                    {ready ? (
+                        <StripeCheckoutProvider clientSecret={session.clientSecret}>
+                            <SubscribeForm sessionId={session.sessionId} sessionSelection={session.selection} selection={selection} trial={session.trial} copy={copy} submitting={submitting} onSubmitting={setSubmitting} onPriced={setPriced} onDone={() => onDone(session.trial)} onTrialRefused={onTrialRefused} footer={footer} />
+                        </StripeCheckoutProvider>
+                    ) : (
+                        <>
+                            <div className="mt-4">
+                                <StripePaymentFieldsSkeleton />
+                            </div>
+                            {(footer ?? defaultFooter)(idleFooter)}
+                        </>
+                    )}
+                </motion.div>
+            </AnimatePresence>
+        </CurrencyProvider>
+    )
+}
+
+// Stays on screen while the session is opened again in another currency: only its figures move.
+function SubscribeHeader({ selection, trial, locked, priced }: { selection: FullPlanSelection; trial: boolean; locked: boolean; priced: PricedSession | null }) {
+    const t = useTranslations('billing')
+    const locale = useLocale()
+    const { currency } = useCurrency()
+    const money = usePriceText()
+    const referrer = usePendingReferrer(trial)
+    const [trialEnds] = useState(() => trialEndDate(new Date()))
+    const { interval } = selection
+    const amount = trial ? money(0) : <UsdFlow cents={priced?.dueCents ?? planPriceCents(selection.quantities, interval, selection.machineSize, currency)} />
+    const afterTrialCents = priced?.afterTrialCents ?? planPriceCents(selection.quantities, 'monthly', selection.machineSize, currency)
+    return (
+        <>
+            <PayHeader title={trial ? t('checkout.pay.freeFor', { days: TRIAL_DAYS }) : t('checkout.pay.subscribe')} amount={amount} unit={trial ? t('checkout.pay.dueToday') : interval === 'yearly' ? t('checkout.pay.perYear') : t('checkout.pay.perMonth')} />
+            <PriceLine locked={locked}>{trial && !referrer ? t.rich('checkout.pay.thenPerMonth', { amount: () => <UsdFlow cents={afterTrialCents} /> }) : null}</PriceLine>
+            {trial && referrer && (
+                <div className="mt-4">
+                    <SummaryRows
+                        rows={[
+                            { label: t('checkout.referral.trial'), value: t('checkout.referral.trialValue', { days: TRIAL_DAYS }) },
+                            { label: t('checkout.trial.firstCharge'), value: t.rich('checkout.trial.firstChargeValue', { charge: () => <UsdFlow cents={afterTrialCents} />, date: shortDate(trialEnds, locale) }) },
+                            { label: referrer.firstName ? t('checkout.referral.invitedBy', { name: referrer.firstName }) : t('checkout.referral.invitedByFriend'), value: t('checkout.referral.secondMonthFree'), strong: true },
+                        ]}
+                    />
+                </div>
+            )}
+        </>
     )
 }
 
@@ -106,6 +171,9 @@ function SubscribeForm({
     selection,
     trial,
     copy,
+    submitting,
+    onSubmitting,
+    onPriced,
     onDone,
     onTrialRefused,
     footer = defaultFooter,
@@ -116,17 +184,19 @@ function SubscribeForm({
     selection: FullPlanSelection
     trial: boolean
     copy: PaneCopy
+    submitting: boolean
+    onSubmitting: (submitting: boolean) => void
+    onPriced: (priced: PricedSession) => void
     onDone: () => void
     onTrialRefused: () => void
     footer?: SubscribeFooter
 }) {
     const t = useTranslations('billing')
-    const locale = useLocale()
     const errorText = useErrorText()
+    const { currency } = useCurrency()
     const checkout = useCheckout()
     const [accepted, setAccepted] = useState(false)
     const [recordingTerms, setRecordingTerms] = useState(false)
-    const [submitting, setSubmitting] = useState(false)
     const [updating, setUpdating] = useState(false)
     const [error, setError] = useState<ReactNode>(null)
     const [syncedKey, setSyncedKey] = useState(() => JSON.stringify(sessionSelection))
@@ -171,13 +241,14 @@ function SubscribeForm({
     }, [key, stale, failedKey, updating, trial, checkout, sessionId, t])
 
     const loaded = checkout.type === 'success' ? checkout.checkout : null
-    const interval = selection.interval
-    const referrer = usePendingReferrer(trial)
-    const [trialEnds] = useState(() => trialEndDate(new Date()))
-    const amount = trial ? usd(0) : <UsdFlow cents={loaded?.total.total.minorUnitsAmount ?? planPriceCents(selection.quantities, interval, selection.machineSize)} />
+    const dueCents = loaded?.total.total.minorUnitsAmount
     // The price after the trial follows a promotion code; without one it stays the list price.
     const nextInvoice = loaded?.discountAmounts?.length ? loaded.recurring?.dueNext : null
-    const afterTrialCents = nextInvoice ? Math.max(0, nextInvoice.subtotal.minorUnitsAmount - nextInvoice.discount.minorUnitsAmount) : planPriceCents(selection.quantities, 'monthly', selection.machineSize)
+    const afterTrialCents = nextInvoice ? Math.max(0, nextInvoice.subtotal.minorUnitsAmount - nextInvoice.discount.minorUnitsAmount) : planPriceCents(selection.quantities, 'monthly', selection.machineSize, currency)
+
+    useEffect(() => {
+        if (dueCents !== undefined) onPriced({ sessionId, dueCents, afterTrialCents })
+    }, [sessionId, dueCents, afterTrialCents, onPriced])
 
     // Recorded when the box is ticked, never on the pay click: Safari only opens the Apple Pay sheet
     // inside the tap itself, so nothing may be awaited between that tap and `confirm`.
@@ -195,7 +266,7 @@ function SubscribeForm({
 
     const pay = async (expressCheckoutConfirmEvent?: StripeExpressCheckoutElementConfirmEvent) => {
         if (!loaded || submitting) return
-        setSubmitting(true)
+        onSubmitting(true)
         setError(null)
         try {
             const result = await loaded.confirm({ redirect: 'if_required', expressCheckoutConfirmEvent })
@@ -212,7 +283,7 @@ function SubscribeForm({
         } catch (err) {
             setError(errorMessage(err, t('checkout.pay.genericError')))
         } finally {
-            setSubmitting(false)
+            onSubmitting(false)
         }
     }
 
@@ -221,21 +292,6 @@ function SubscribeForm({
 
     return (
         <>
-            <PayHeader title={trial ? t('checkout.pay.freeFor', { days: TRIAL_DAYS }) : t('checkout.pay.subscribe')} amount={amount} unit={trial ? t('checkout.pay.dueToday') : interval === 'yearly' ? t('checkout.pay.perYear') : t('checkout.pay.perMonth')} />
-            {trial &&
-                (referrer ? (
-                    <div className="mt-4">
-                        <SummaryRows
-                            rows={[
-                                { label: t('checkout.referral.trial'), value: t('checkout.referral.trialValue', { days: TRIAL_DAYS }) },
-                                { label: t('checkout.trial.firstCharge'), value: t.rich('checkout.trial.firstChargeValue', { charge: () => <UsdFlow cents={afterTrialCents} />, date: shortDate(trialEnds, locale) }) },
-                                { label: referrer.firstName ? t('checkout.referral.invitedBy', { name: referrer.firstName }) : t('checkout.referral.invitedByFriend'), value: t('checkout.referral.secondMonthFree'), strong: true },
-                            ]}
-                        />
-                    </div>
-                ) : (
-                    <p className="mt-2 text-sm text-muted-foreground">{t.rich('checkout.pay.thenPerMonth', { amount: () => <UsdFlow cents={afterTrialCents} /> })}</p>
-                ))}
             <div className="mt-4 flex flex-col">
                 <StripePromoCode disabled={submitting || updating} />
             </div>

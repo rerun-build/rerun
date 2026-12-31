@@ -185,14 +185,14 @@
             "trialEndsProStarts": "체험 종료, Pro 시작",
             "chargedToday": "오늘 <billed></billed> 결제, 동료 무제한",
             "trialRunning": "체험 진행 중",
-            "zeroToday": "오늘 $0",
+            "zeroToday": "오늘 {zero}",
             "trialEnds": "체험 종료",
             "nothingCharged": "결제 없음",
             "reminder": "이메일 알림",
             "reminderDetail": "하루 전에 보내드려서 여유 있게 결정할 수 있어요",
             "firstCharge": "{charge}, 그 전에 취소하면 결제되지 않아요",
             "trialStarts": "체험 시작",
-            "trialStartsDetail": "오늘 $0, 동료 {agents}명과 AI 사용량 {credits, plural, other {#크레딧}}",
+            "trialStartsDetail": "오늘 {zero}, 동료 {agents}명과 AI 사용량 {credits, plural, other {#크레딧}}",
             "proStartsDetail": "{charge} 결제, 동료 무제한과 매달 {credits, plural, other {#크레딧}}",
             "restoreStarts": "복원 시작",
             "restoreDetail": "1분 안에 동료가 돌아와요",
@@ -203,9 +203,9 @@
         "variants": {
             "startTrial": {
                 "title": "무료 체험 시작하기",
-                "subtitle": "카드 등록 필요, 오늘은 $0. 그 전에 취소하지 않으면 {date}에 {price} 결제돼요.",
+                "subtitle": "카드 등록 필요, 오늘은 {zero}. 그 전에 취소하지 않으면 {date}에 {price} 결제돼요.",
                 "cta": "무료 체험 시작",
-                "footnote": "오늘은 0 $예요. {date} 첫 결제 하루 전에 이메일로 알려드리고, 한 번의 클릭으로 취소할 수 있어요."
+                "footnote": "오늘은 {zero}예요. {date} 첫 결제 하루 전에 이메일로 알려드리고, 한 번의 클릭으로 취소할 수 있어요."
             },
             "trialCardless": {
                 "title": "Pro로 업그레이드",
@@ -347,8 +347,8 @@
             "included": "포함 사항",
             "includedValue": "동료 {agents}명과 {credits, plural, other {#크레딧}}",
             "slots": "{count, plural, other {{provider} 슬롯 × #}}",
-            "slotPriceMonthly": "지금 $0, {date}부터 {amount}/월",
-            "slotPriceYearly": "지금 $0, {date}부터 {amount}/년",
+            "slotPriceMonthly": "지금 {zero}, {date}부터 {amount}/월",
+            "slotPriceYearly": "지금 {zero}, {date}부터 {amount}/년",
             "ends": "체험 종료",
             "reminder": "이메일 알림",
             "firstCharge": "첫 결제",
@@ -864,8 +864,8 @@
     },
     "trialOffer": {
         "limitsDuringTrial": "체험 중 동료 {agents}명과 {credits, plural, other {#크레딧}}.",
-        "chargeLine": "카드 등록 필요, 오늘은 $0. 그 전에 취소하지 않으면 {date}에 {price} 결제돼요.",
-        "cardlessLine": "카드 없이 오늘은 $0. 계속 쓰려면 {date} 전에 카드를 등록하세요. 요금: 월 {price}.",
+        "chargeLine": "카드 등록 필요, 오늘은 {zero}. 그 전에 취소하지 않으면 {date}에 {price} 결제돼요.",
+        "cardlessLine": "카드 없이 오늘은 {zero}. 계속 쓰려면 {date} 전에 카드를 등록하세요. 요금: 월 {price}.",
         "startTrial": "{days}일 무료 체험 시작",
         "subscribe": "{price}/월 구독",
         "billedToday": "오늘 결제돼요. 언제든 취소할 수 있어요.",
@@ -1179,7 +1179,10 @@
                 "detailsTitle": "정보 저장됨",
                 "numberRemovedTitle": "번호 삭제됨",
                 "detailsBody": "다음 청구서부터 표시돼요."
-            }
+            },
+            "currency": "통화",
+            "currencyFrom": "{date} 청구서부터 {currency, select, eur {유로} other {미국 달러}}로 청구돼요.",
+            "currencyLocked": "{reason, select, pastDue {거절된 청구서를 먼저 결제하세요.} paused {먼저 플랜을 재개하세요.} canceling {먼저 플랜을 재개하세요.} scheduled {이미 예약된 변경이 있어요.} pending {아직 처리 중인 결제가 있어요.} discount {할인이 현재 통화로 적용돼 있어요.} credit {현재 통화로 남은 잔액이 있어요.} otherSubscription {다른 구독이 현재 통화를 쓰고 있어요.} other {변경하려면 지원팀에 문의하세요.}}"
         },
         "invoice": {
             "plan": "{brand} Pro",

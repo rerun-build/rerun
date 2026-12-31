@@ -1,5 +1,6 @@
 'use client'
 
+import { usePriceText } from '@/hooks/usePriceText'
 import { BASE_PLAN_CREDITS, TRIAL_CREDITS, creditsFromMicros, formatCredits } from '@rerun/contracts'
 import { useLocale, useTranslations } from 'next-intl'
 
@@ -14,7 +15,7 @@ import { useCreditPackPurchase } from '../credit-packs/useCreditPackPurchase'
 import { RerunCreditSwitch } from '../credit-usage/RerunCreditSwitch'
 import { UsageChart } from '../credit-usage/UsageChart'
 import type { CreditUsageState } from '../credit-usage/useCreditUsage'
-import { CountFlow, PayFooter, SummaryRows, usd } from '../parts'
+import { CountFlow, PayFooter, SummaryRows } from '../parts'
 import { LOW_CREDITS } from './account'
 import { billingDate, CardLine, Explain, Note, Panel } from './bits'
 import type { PanelProps, TilesData } from './views'
@@ -68,6 +69,7 @@ export function CreditsPanel({
 
 // Mounted only once packs are on sale, so a trial quotes nothing with Stripe.
 function PaidCreditsPanel({ state, data, go, onDone }: Parameters<typeof CreditsPanel>[0]) {
+    const money = usePriceText()
     const t = useTranslations('billing.tiles.credits')
     const locale = useLocale()
     const { workspace } = useSession()
@@ -82,7 +84,7 @@ function PaidCreditsPanel({ state, data, go, onDone }: Parameters<typeof Credits
             onDone({
                 title: t('success.title', { count: added }),
                 body: t('success.body', { count: figures.left + added }),
-                rows: charged ? [{ label: t('success.chargedTo', { card: `${cardBrandName(charged.brand)} •••• ${charged.last4}` }), value: usd(chargedCents) }] : undefined,
+                rows: charged ? [{ label: t('success.chargedTo', { card: `${cardBrandName(charged.brand)} •••• ${charged.last4}` }), value: money(chargedCents) }] : undefined,
             })
         },
     })

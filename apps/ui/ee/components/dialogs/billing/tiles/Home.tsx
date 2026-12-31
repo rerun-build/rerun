@@ -1,5 +1,7 @@
 'use client'
 
+import { usePriceText } from '@/hooks/usePriceText'
+import { useCurrency } from '@rerun/ui/forms'
 import { creditsFromMicros, type MachineReading } from '@rerun/contracts'
 import { formatNumber } from '@rerun/i18n/format'
 import { Appear } from '@rerun/ui/motion'
@@ -18,7 +20,7 @@ import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { resumeSubscriptionAction } from '@/ee/actions/billing.actions'
 import { ResumePauseButton } from '@/ee/components/layout/ResumePauseButton'
 import { cardBrandName } from '@/ee/lib/billing/card-brand'
-import { PLAN_PRICES_CENTS, machineDiskGib, type MachineSize } from '@/ee/lib/billing/plans'
+import { addonPriceCents, machineDiskGib, type MachineSize } from '@/ee/lib/billing/plans'
 import type { SubscriptionState } from '@/ee/services/billing'
 import { useCanRefer } from '@/hooks/useCanRefer'
 import { useErrorText } from '@/hooks/useErrorText'
@@ -34,7 +36,6 @@ import { useCreditSoldApps } from '@/components/vault/useCreditSoldApps'
 import { useSettingsStore } from '@/stores/settings.store'
 import { useSession } from '@/supabase/session/SessionProvider'
 
-import { usd } from '../parts'
 import { LOW_CREDITS, planBillCents, tilesAccountState } from './account'
 import { billingDate, CardBrand, cardExpiry, TILE_FRAME } from './bits'
 import { creditsLeftOf, creditsPercent } from './CreditsPanels'
@@ -127,6 +128,7 @@ function PlanMachineTile({ state, go }: Pick<PanelProps, 'state' | 'go'>) {
 }
 
 function StateNotice({ state, data, go, onDone, onChanged }: HomeProps) {
+    const money = usePriceText()
     const t = useTranslations('billing.tiles.home.notice')
     const tPlan = useTranslations('billing.plan')
     const locale = useLocale()
@@ -151,7 +153,7 @@ function StateNotice({ state, data, go, onDone, onChanged }: HomeProps) {
             const invoice = state.openInvoice
             return {
                 danger: true,
-                title: invoice ? tPlan('pastDue.declinedOn', { amount: usd(invoice.amountCents), date: billingDate(invoice.createdAt, locale) }) : tPlan('pastDue.lastDeclined'),
+                title: invoice ? tPlan('pastDue.declinedOn', { amount: money(invoice.amountCents), date: billingDate(invoice.createdAt, locale) }) : tPlan('pastDue.lastDeclined'),
                 body: access === 'paused' ? tPlan('pastDue.paused') : tPlan('pastDue.keepRunning'),
                 action: (
                     <Button size="sm" onClick={() => go('card')}>
@@ -195,7 +197,7 @@ function StateNotice({ state, data, go, onDone, onChanged }: HomeProps) {
             }
         }
         if (kind === 'trial') {
-            const amount = usd(state.nextInvoice?.amountCents ?? planBillCents(state, state.quantities, state.interval))
+            const amount = money(state.nextInvoice?.amountCents ?? planBillCents(state, state.quantities, state.interval))
             const date = data.trialEndsAt ? billingDate(data.trialEndsAt, locale) : ends
             return { danger: false, title: t('trialTitle', { amount, date }), body: t('trialBody'), action: null }
         }
@@ -286,6 +288,8 @@ export function CreditsTile({ state, data, go }: { state: Pick<SubscriptionState
 }
 
 export function AppsTile({ state, data, go }: { state: Pick<SubscriptionState, 'status' | 'quantities' | 'interval'>; data: Pick<TilesData, 'apps'>; go: (view: 'apps') => void }) {
+    const { currency } = useCurrency()
+    const money = usePriceText()
     const t = useTranslations('billing.tiles.home.apps')
     const trial = state.status === 'trialing'
     const creditSold = useCreditSoldApps()
@@ -305,7 +309,7 @@ export function AppsTile({ state, data, go }: { state: Pick<SubscriptionState, '
                     <div key={slug} className="flex items-center gap-2.5 text-sm">
                         <AppIcon slug={slug} size="sm" />
                         <span className="min-w-0 flex-1 truncate">{appInfo(slug).name}</span>
-                        <span className="text-muted-foreground tabular-nums">{count ? t(state.interval === 'yearly' ? 'slotsYearly' : 'slotsMonthly', { count, amount: usd(trial ? 0 : count * PLAN_PRICES_CENTS[state.interval][APP_ADDON_KEYS[slug]]) }) : t('notOn')}</span>
+                        <span className="text-muted-foreground tabular-nums">{count ? t(state.interval === 'yearly' ? 'slotsYearly' : 'slotsMonthly', { count, amount: money(trial ? 0 : count * addonPriceCents(APP_ADDON_KEYS[slug], state.interval, currency)) }) : t('notOn')}</span>
                     </div>
                 )
             })}

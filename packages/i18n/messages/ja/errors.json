@@ -791,5 +791,9 @@
     "kimiSignInExpired": "このKimiのサインインは期限切れです。新しいコードを取得して、もう一度サインインしてください。",
     "kimiAccountAlreadyConnected": "このKimiアカウントはすでにこのワークスペースに接続されています。",
     "kimiSignInBusy": "Kimiのサインインが多数進行中です。数分後にもう一度お試しください。",
-    "kimiRuntimeUnavailable": "このマシンでKimiのサインインを開始できませんでした。しばらくしてから再試行してください。"
+    "kimiRuntimeUnavailable": "このマシンでKimiのサインインを開始できませんでした。しばらくしてから再試行してください。",
+    "currencyLocked": "現在、通貨を変更できません。理由を確認するにはページを再読み込みしてください。",
+    "currencyChangeBusy": "すでに変更が進行中です。1分後にもう一度お試しください。",
+    "currencyChangeFailed": "通貨を変更できませんでした。プランはこれまでどおり続きます。",
+    "currencyChangeLost": "通貨の変更中にサブスクリプションが停止しました。もう一度登録するか、サポートにご連絡ください。請求は発生していません。"
 }

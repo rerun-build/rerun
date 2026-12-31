@@ -1,10 +1,11 @@
 'use client'
 
 import { TRIAL_DAYS, formatAmount, trialLimitsCaption, type TemplateKeepOff } from '@rerun/contracts'
+import { useCurrency } from '@rerun/ui/forms'
 import { useLocale, useTranslations } from 'next-intl'
 import { useTransition } from 'react'
 import { useWorkspaceManager } from '@/components/brand/useWorkspaceManager'
-import { isSubscriptionEntitled, PLAN_CURRENCY, basePriceCents, trialOffer, trialOfferLine } from '@rerun/cloud/billing'
+import { isSubscriptionEntitled, basePriceCents, trialOffer, trialOfferLine } from '@rerun/cloud/billing'
 import { startPlan } from '@rerun/cloud/billing.client'
 import { CreditCard, LayoutGridIcon, type LucideIcon } from '@/lib/icons'
 import { useBoardStore } from '@/stores/board.store'
@@ -50,16 +51,17 @@ export function useTemplateCta(template: LibraryTemplate, onDone: () => void, ke
     const tManaged = useTranslations('managed')
     const tTrial = useTranslations('billing.trialOffer')
     const locale = useLocale()
+    const { currency } = useCurrency()
 
     const count = template.archiveAgentNames.length
-    const planPrice = formatAmount(basePriceCents(), PLAN_CURRENCY, locale)
+    const planPrice = formatAmount(basePriceCents('monthly', currency), currency, locale)
     const placeLabel = t('place', { count })
 
     // One free trial per workspace, with or without a card depending on the test arm. Here for the
     // label only: the server decides at the click.
     const offer = trialOffer(workspace)
     const trialEligible = offer !== 'paid'
-    const trialTerms = trialOfferLine(offer, tTrial, locale)
+    const trialTerms = trialOfferLine(offer, tTrial, locale, currency)
 
     const trialStep: TemplateStep = trialEligible
         ? { label: tTrial('startTrial', { days: TRIAL_DAYS }), caption: trialLimitsCaption(tTrial), icon: CreditCard }

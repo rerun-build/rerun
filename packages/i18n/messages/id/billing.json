@@ -185,14 +185,14 @@
             "trialEndsProStarts": "Uji coba berakhir, Pro dimulai",
             "chargedToday": "<billed></billed> ditagih hari ini, coworker tanpa batas",
             "trialRunning": "Uji coba berjalan",
-            "zeroToday": "$0 hari ini",
+            "zeroToday": "{zero} hari ini",
             "trialEnds": "Uji coba berakhir",
             "nothingCharged": "Tidak ada tagihan",
             "reminder": "Pengingat lewat email",
             "reminderDetail": "Sehari sebelumnya, putuskan dengan tenang",
             "firstCharge": "{charge}, batalkan sebelumnya dan tidak membayar",
             "trialStarts": "Uji coba dimulai",
-            "trialStartsDetail": "$0 hari ini, {agents} coworker dan {credits, plural, other {# kredit}} penggunaan AI",
+            "trialStartsDetail": "{zero} hari ini, {agents} coworker dan {credits, plural, other {# kredit}} penggunaan AI",
             "proStartsDetail": "{charge} ditagih, coworker tanpa batas dan {credits, plural, other {# kredit}} per bulan",
             "restoreStarts": "Pemulihan dimulai",
             "restoreDetail": "Coworker kembali dalam semenit",
@@ -203,9 +203,9 @@
         "variants": {
             "startTrial": {
                 "title": "Mulai uji coba gratis",
-                "subtitle": "Perlu kartu, $0 hari ini. {price} ditagih pada {date} kecuali dibatalkan sebelumnya.",
+                "subtitle": "Perlu kartu, {zero} hari ini. {price} ditagih pada {date} kecuali dibatalkan sebelumnya.",
                 "cta": "Mulai uji coba gratis",
-                "footnote": "$0 hari ini. Kami mengirim email sehari sebelum tagihan pertama pada {date}, dan Anda bisa membatalkan sekali klik."
+                "footnote": "{zero} hari ini. Kami mengirim email sehari sebelum tagihan pertama pada {date}, dan Anda bisa membatalkan sekali klik."
             },
             "trialCardless": {
                 "title": "Upgrade ke Pro",
@@ -347,8 +347,8 @@
             "included": "Termasuk",
             "includedValue": "{agents} coworker dan {credits, plural, other {# kredit}}",
             "slots": "{count, plural, other {slot {provider} × #}}",
-            "slotPriceMonthly": "$0 sekarang, {amount}/bln mulai {date}",
-            "slotPriceYearly": "$0 sekarang, {amount}/thn mulai {date}",
+            "slotPriceMonthly": "{zero} sekarang, {amount}/bln mulai {date}",
+            "slotPriceYearly": "{zero} sekarang, {amount}/thn mulai {date}",
             "ends": "Uji coba berakhir",
             "reminder": "Pengingat lewat email",
             "firstCharge": "Tagihan pertama",
@@ -864,8 +864,8 @@
     },
     "trialOffer": {
         "limitsDuringTrial": "{agents} coworker dan {credits, plural, other {# kredit}} selama uji coba.",
-        "chargeLine": "Perlu kartu, $0 hari ini. {price} ditagih pada {date} kecuali dibatalkan sebelumnya.",
-        "cardlessLine": "Tanpa kartu, $0 hari ini. Tambahkan sebelum {date} untuk lanjut dengan {price}/bulan.",
+        "chargeLine": "Perlu kartu, {zero} hari ini. {price} ditagih pada {date} kecuali dibatalkan sebelumnya.",
+        "cardlessLine": "Tanpa kartu, {zero} hari ini. Tambahkan sebelum {date} untuk lanjut dengan {price}/bulan.",
         "startTrial": "Mulai uji coba gratis {days} hari",
         "subscribe": "Berlangganan {price}/bln",
         "billedToday": "Ditagih hari ini. Batalkan kapan saja.",
@@ -1179,7 +1179,10 @@
                 "detailsTitle": "Detail disimpan",
                 "numberRemovedTitle": "Nomor dihapus",
                 "detailsBody": "Faktur berikutnya memuatnya."
-            }
+            },
+            "currency": "Mata uang",
+            "currencyFrom": "Dalam {currency, select, eur {euro} other {dolar AS}} mulai tagihan {date}.",
+            "currencyLocked": "{reason, select, pastDue {Bayar dulu tagihan yang ditolak.} paused {Lanjutkan dulu paketmu.} canceling {Lanjutkan dulu paketmu.} scheduled {Perubahan sudah dijadwalkan.} pending {Pembayaran masih diproses.} discount {Diskonmu dalam mata uang saat ini.} credit {Masih ada saldo dalam mata uang saat ini.} otherSubscription {Langganan lain memakai mata uang saat ini.} other {Hubungi dukungan untuk mengubahnya.}}"
         },
         "invoice": {
             "plan": "{brand} Pro",

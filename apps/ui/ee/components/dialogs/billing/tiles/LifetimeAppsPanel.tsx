@@ -1,12 +1,14 @@
 'use client'
 
+import { usePriceText } from '@/hooks/usePriceText'
+import { useCurrency } from '@rerun/ui/forms'
 import { useLocale, useTranslations } from 'next-intl'
 import { useState } from 'react'
 
 import { useCan } from '@/hooks/useCan'
 
 import { addAppSlotAction, removeAppSlotAction } from '@/app/api/_actions/apps.actions'
-import { PLAN_PRICES_CENTS } from '@/ee/lib/billing/plans'
+import { addonPriceCents, type Currency } from '@/ee/lib/billing/plans'
 import type { LifetimeBillingState } from '@/ee/services/lifetime-addons.service'
 import { useErrorText } from '@/hooks/useErrorText'
 import { appInfo } from '@/lib/apps/catalog'
@@ -15,13 +17,13 @@ import { SLOT_APP_SLUGS, type SlotAppSlug } from '@rerun/contracts'
 import { randomUuid } from '@/lib/random-uuid'
 
 import { appSlotsOf, type AppSlots } from '../app-slots'
-import { BilledFlow, PayFooter, SummaryRows, TermsConsent, usd } from '../parts'
+import { BilledFlow, PayFooter, PriceLine, SummaryRows, TermsConsent } from '../parts'
 import { AppSlotRows, type SlotLimits } from './AppsPanel'
 import { billingDate, Explain, Note, Panel } from './bits'
 import type { Success, TilesData } from './views'
 
-function monthlyBillCents(slots: AppSlots): number {
-    return SLOT_APP_SLUGS.reduce((sum, slug) => sum + slots[slug] * PLAN_PRICES_CENTS.monthly[APP_ADDON_KEYS[slug]], 0)
+function monthlyBillCents(slots: AppSlots, currency: Currency): number {
+    return SLOT_APP_SLUGS.reduce((sum, slug) => sum + slots[slug] * addonPriceCents(APP_ADDON_KEYS[slug], 'monthly', currency), 0)
 }
 
 // The app slots of a lifetime workspace, billed monthly on a subscription of their own: the first one
@@ -38,6 +40,8 @@ export function LifetimeAppsPanel({
     onDone: (success: Success) => void | Promise<void>
     onFailed: () => Promise<void>
 }) {
+    const { currency } = useCurrency()
+    const money = usePriceText()
     const locale = useLocale()
     const t = useTranslations('billing')
     const tApps = useTranslations('billing.tiles.apps')
@@ -92,7 +96,7 @@ export function LifetimeAppsPanel({
         setError(null)
         for (const slug of changed) {
             for (let done = 0; done < slots[slug] - current[slug]; done += 1) {
-                const result = await addAppSlotAction(slug, randomUuid())
+                const result = await addAppSlotAction(slug, randomUuid(), currency)
                 if (!result.ok) return fail(errorText(result))
                 if (result.value.checkoutUrl) return window.location.assign(result.value.checkoutUrl)
             }
@@ -110,10 +114,10 @@ export function LifetimeAppsPanel({
         }
     }
 
-    const newBill = <BilledFlow cents={monthlyBillCents(slots)} interval="monthly" />
+    const newBill = <BilledFlow cents={monthlyBillCents(slots, currency)} interval="monthly" />
     const rows = checkout
         ? changed.map(slug => {
-              const price = `${usd(PLAN_PRICES_CENTS.monthly[APP_ADDON_KEYS[slug]])}${perMonth}`
+              const price = `${money(addonPriceCents(APP_ADDON_KEYS[slug], 'monthly', currency))}${perMonth}`
               return {
                   label: t('lifetime.slots.slotLine', { count: 1, provider: appInfo(slug).providerLabel }),
                   value: checkout.trialDays > 0 ? t('lifetime.slots.freeThen', { days: checkout.trialDays, price }) : price,
@@ -123,7 +127,7 @@ export function LifetimeAppsPanel({
         : adding
           ? [{ label: t('lifetime.slots.monthlyBill'), value: newBill, strong: true }]
           : [
-                { label: t('plan.change.until', { date: renewal }), value: <BilledFlow cents={monthlyBillCents(current)} interval="monthly" /> },
+                { label: t('plan.change.until', { date: renewal }), value: <BilledFlow cents={monthlyBillCents(current, currency)} interval="monthly" /> },
                 { label: t('plan.change.from', { date: renewal }), value: newBill, strong: true },
             ]
 
@@ -136,6 +140,7 @@ export function LifetimeAppsPanel({
             <Explain>{tApps('connectHint')}</Explain>
             {changed.length > 0 ? (
                 <>
+                    {checkout && <PriceLine />}
                     <SummaryRows rows={rows} />
                     <PayFooter cta={cta} footnote={footnote} onClick={() => void apply()} loading={submitting} disabled={chargesToday && !accepted} disabledReason={t('plan.acceptTerms')} error={error}>
                         {chargesToday && <TermsConsent checked={accepted} onChange={setAccepted} />}

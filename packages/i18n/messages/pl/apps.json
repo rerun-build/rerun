@@ -14,7 +14,7 @@
     "slots": {
         "footer": "<b>Wykorzystano {used} z {total, plural, one {# miejsca} few {# miejsc} many {# miejsc} other {# miejsca}}</b>, {description}",
         "subscriberTrial": "pierwsze za darmo do {date}, potem {price}",
-        "workspaceTrial": "0 $ w okresie próbnym, potem {price} za każde oprócz planu Pro ({planPrice})",
+        "workspaceTrial": "{zero} w okresie próbnym, potem {price} za każde oprócz planu Pro ({planPrice})",
         "paid": "{price} za każde, rozliczane z twoim planem",
         "lifetime": "{price} za każde, rozliczane co miesiąc",
         "lifetimeTrial": "za darmo w okresie próbnym, potem {price} za każde",
@@ -26,7 +26,7 @@
             "detail": "Potem {price} za konto, rozliczane z twoim planem"
         },
         "workspaceTrial": {
-            "headline": "0 $ w okresie próbnym",
+            "headline": "{zero} w okresie próbnym",
             "detail": "Potem {price} za konto, oprócz planu Pro ({planPrice})"
         },
         "lifetimeTrial": {
@@ -49,8 +49,8 @@
     "connectHint": {
         "reconnect": "Zaloguj się ponownie jako {label}",
         "subscriberTrial": "Za darmo przez {days} dni, potem {price}",
-        "workspaceTrial": "0 $ w okresie próbnym, potem {price} + plan Pro ({planPrice})",
-        "lifetimeTrial": "0 $ w okresie próbnym, potem {price}",
+        "workspaceTrial": "{zero} w okresie próbnym, potem {price} + plan Pro ({planPrice})",
+        "lifetimeTrial": "{zero} w okresie próbnym, potem {price}",
         "default": "Konto, z którego działają twoi coworkerzy"
     },
     "addSlot": {
@@ -121,7 +121,7 @@
         "freeSlot": "Wolne miejsce",
         "freeSlotHint": {
             "subscriberTrial": "Połącz konto, za darmo przez {days} dni",
-            "workspaceTrial": "Połącz konto, 0 $ w okresie próbnym",
+            "workspaceTrial": "Połącz konto, {zero} w okresie próbnym",
             "default": "Połącz konto {provider}, aby je zająć"
         },
         "addAnother": "Dodaj kolejne konto",

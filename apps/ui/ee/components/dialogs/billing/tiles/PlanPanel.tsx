@@ -1,5 +1,7 @@
 'use client'
 
+import { usePriceText } from '@/hooks/usePriceText'
+import { useCurrency } from '@rerun/ui/forms'
 import { BASE_PLAN_CREDITS } from '@rerun/contracts'
 import { GlassStatus } from '@rerun/ui/primitives'
 import { useLocale, useTranslations } from 'next-intl'
@@ -11,14 +13,14 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { cancelPendingSwitchAction } from '@/ee/actions/billing.actions'
 import { runPlanChange } from '@/ee/lib/billing/plan-payment'
-import { INCLUDED_MACHINE_SIZE, PLAN_PRICES_CENTS, ZERO_QUANTITIES, machinePriceCents, type BillingInterval } from '@/ee/lib/billing/plans'
+import { INCLUDED_MACHINE_SIZE, addonPriceCents, ZERO_QUANTITIES, machinePriceCents, type BillingInterval } from '@/ee/lib/billing/plans'
 import { useErrorText } from '@/hooks/useErrorText'
 import { appInfo } from '@/lib/apps/catalog'
 import { APP_ADDON_KEYS } from '@/lib/apps/types'
 import { SLOT_APP_SLUGS } from '@rerun/contracts'
 import { useBillingStore } from '@/stores/billing.store'
 
-import { IntervalToggle, PayFooter, SummaryRows, TermsConsent, UsdFlow, usd, type SummaryRow } from '../parts'
+import { IntervalToggle, PayFooter, SummaryRows, TermsConsent, UsdFlow, type SummaryRow } from '../parts'
 import { usePlanQuote } from '../usePlanQuote'
 import { planBillCents, yearlySavingsCents } from './account'
 import { billingDate, CardLine, Note, Panel, TILE_FRAME } from './bits'
@@ -35,6 +37,8 @@ function inAYear(locale: string): string {
 // How the plan is billed, and the way from the trial to Pro. A switch to yearly is charged today, the
 // unused part of the month taken off; a switch back to monthly waits for the end of the paid year.
 export function PlanPanel({ state, data, go, onDone }: PanelProps) {
+    const { currency } = useCurrency()
+    const money = usePriceText()
     const t = useTranslations('billing.tiles.plan')
     const tHome = useTranslations('billing.tiles.home')
     const tInvoice = useTranslations('billing.tiles.invoice')
@@ -85,12 +89,12 @@ export function PlanPanel({ state, data, go, onDone }: PanelProps) {
     const appRows: SummaryRow[] = SLOT_APP_SLUGS.flatMap(slug => {
         const count = state.quantities[APP_ADDON_KEYS[slug]]
         if (!count) return []
-        return [{ label: t('appLine', { app: appInfo(slug).name, count }), value: <UsdFlow cents={count * PLAN_PRICES_CENTS[interval][APP_ADDON_KEYS[slug]]} /> }]
+        return [{ label: t('appLine', { app: appInfo(slug).name, count }), value: <UsdFlow cents={count * addonPriceCents(APP_ADDON_KEYS[slug], interval, currency)} /> }]
     })
     const packs = state.quantities.storage_pack
     const machineRows: SummaryRow[] = [
-        ...(state.machineSize === INCLUDED_MACHINE_SIZE ? [] : [{ label: tInvoice('machine', { size: tSize(state.machineSize) }), value: <UsdFlow cents={machinePriceCents(state.machineSize, interval)} /> }]),
-        ...(packs > 0 ? [{ label: tInvoice('storage', { count: packs }), value: <UsdFlow cents={packs * PLAN_PRICES_CENTS[interval].storage_pack} /> }] : []),
+        ...(state.machineSize === INCLUDED_MACHINE_SIZE ? [] : [{ label: tInvoice('machine', { size: tSize(state.machineSize) }), value: <UsdFlow cents={machinePriceCents(state.machineSize, interval, currency)} /> }]),
+        ...(packs > 0 ? [{ label: tInvoice('storage', { count: packs }), value: <UsdFlow cents={packs * addonPriceCents('storage_pack', interval, currency)} /> }] : []),
     ]
     const yearlySaving = yearlySavingsCents(state)
     const dueToday = quote === 'loading' ? <Skeleton className="inline-block h-4 w-14" /> : <UsdFlow cents={quote?.dueTodayCents ?? planBillCents(state, state.quantities, interval)} />
@@ -118,7 +122,7 @@ export function PlanPanel({ state, data, go, onDone }: PanelProps) {
                             { label: interval === 'yearly' ? t('proYearly') : t('proMonthly'), value: <UsdFlow cents={baseCents} /> },
                             ...machineRows,
                             ...appRows,
-                            ...(!trial && quote && quote !== 'loading' && quote.unusedCreditCents > 0 ? [{ label: t('unusedMonth'), value: `-${usd(quote.unusedCreditCents)}`, muted: true }] : []),
+                            ...(!trial && quote && quote !== 'loading' && quote.unusedCreditCents > 0 ? [{ label: t('unusedMonth'), value: `-${money(quote.unusedCreditCents)}`, muted: true }] : []),
                             { label: t('dueToday'), value: dueToday, strong: true },
                         ]}
                     />
@@ -139,8 +143,8 @@ export function PlanPanel({ state, data, go, onDone }: PanelProps) {
                 <>
                     <SummaryRows
                         rows={[
-                            { label: t('until', { date: renewal }), value: t('yearlyAt', { amount: usd(planBillCents(state, state.quantities, 'yearly')) }) },
-                            { label: t('from', { date: renewal }), value: t('monthlyAt', { amount: usd(planBillCents(state, state.quantities, 'monthly')) }), strong: true },
+                            { label: t('until', { date: renewal }), value: t('yearlyAt', { amount: money(planBillCents(state, state.quantities, 'yearly')) }) },
+                            { label: t('from', { date: renewal }), value: t('monthlyAt', { amount: money(planBillCents(state, state.quantities, 'monthly')) }), strong: true },
                         ]}
                     />
                     <PayFooter cta={t('switchOn', { date: renewal })} footnote={t('nothingToday')} onClick={() => void apply()} loading={submitting} error={error} />
@@ -165,7 +169,7 @@ export function PlanPanel({ state, data, go, onDone }: PanelProps) {
                             {error && <p className="text-sm text-destructive">{error}</p>}
                         </div>
                     )}
-                    {!lockedReason && !state.pendingSwitch && state.interval === 'monthly' && yearlySaving > 0 && <Note>{t('yearlySaves', { amount: usd(yearlySaving) })}</Note>}
+                    {!lockedReason && !state.pendingSwitch && state.interval === 'monthly' && yearlySaving > 0 && <Note>{t('yearlySaves', { amount: money(yearlySaving) })}</Note>}
                     {state.cancelPhase && !state.cancelAtPeriodEnd && (
                         <Button variant="outline" className="mt-auto w-full sm:w-fit sm:self-center" onClick={() => go('cancel')}>
                             {tHome('cancelPlan')}

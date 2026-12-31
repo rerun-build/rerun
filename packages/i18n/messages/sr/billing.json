@@ -185,14 +185,14 @@
             "trialEndsProStarts": "Крај пробе, Pro почиње",
             "chargedToday": "<billed></billed> се наплаћује данас, неограничен број колега",
             "trialRunning": "Пробни период траје",
-            "zeroToday": "$0 данас",
+            "zeroToday": "{zero} данас",
             "trialEnds": "Крај пробног периода",
             "nothingCharged": "Ништа се не наплаћује",
             "reminder": "Подсетник имејлом",
             "reminderDetail": "Дан раније, да на миру одлучиш",
             "firstCharge": "{charge}, откажи пре тога и не плаћаш ништа",
             "trialStarts": "Почетак пробног периода",
-            "trialStartsDetail": "$0 данас, {agents, plural, one {# колега} few {# колеге} other {# колега}} и {credits, plural, one {# кредит} few {# кредита} other {# кредита}} за AI",
+            "trialStartsDetail": "{zero} данас, {agents, plural, one {# колега} few {# колеге} other {# колега}} и {credits, plural, one {# кредит} few {# кредита} other {# кредита}} за AI",
             "proStartsDetail": "Наплаћује се {charge}, неограничен број колега и {credits, plural, one {# кредит} few {# кредита} other {# кредита}} месечно",
             "restoreStarts": "Враћање почиње",
             "restoreDetail": "Колеге се враћају за минут",
@@ -203,9 +203,9 @@
         "variants": {
             "startTrial": {
                 "title": "Започни бесплатни пробни период",
-                "subtitle": "Картица је обавезна, $0 данас. {price} се наплаћује {date}, осим ако откажеш раније.",
+                "subtitle": "Картица је обавезна, {zero} данас. {price} се наплаћује {date}, осим ако откажеш раније.",
                 "cta": "Започни пробни период",
-                "footnote": "$0 данас. Шаљемо ти имејл дан пре прве наплате ({date}), а отказујеш једним кликом."
+                "footnote": "{zero} данас. Шаљемо ти имејл дан пре прве наплате ({date}), а отказујеш једним кликом."
             },
             "trialCardless": {
                 "title": "Надогради на Pro",
@@ -347,8 +347,8 @@
             "included": "Укључено",
             "includedValue": "{agents, plural, one {# колега} few {# колеге} other {# колега}} и {credits, plural, one {# кредит} few {# кредита} other {# кредита}}",
             "slots": "{count, plural, one {Слот за {provider} × #} few {Слотови за {provider} × #} other {Слотови за {provider} × #}}",
-            "slotPriceMonthly": "$0 сада, {amount}/мес. од {date}",
-            "slotPriceYearly": "$0 сада, {amount}/год. од {date}",
+            "slotPriceMonthly": "{zero} сада, {amount}/мес. од {date}",
+            "slotPriceYearly": "{zero} сада, {amount}/год. од {date}",
             "ends": "Крај пробног периода",
             "reminder": "Подсетник имејлом",
             "firstCharge": "Прва наплата",
@@ -864,8 +864,8 @@
     },
     "trialOffer": {
         "limitsDuringTrial": "{agents, plural, one {# колега} few {# колеге} other {# колега}} и {credits, plural, one {# кредит} few {# кредита} other {# кредита}} током пробног периода.",
-        "chargeLine": "Картица је обавезна, $0 данас. {price} се наплаћује {date}, осим ако откажеш раније.",
-        "cardlessLine": "Картица није потребна, $0 данас. Додај је пре {date} да наставиш за {price} месечно.",
+        "chargeLine": "Картица је обавезна, {zero} данас. {price} се наплаћује {date}, осим ако откажеш раније.",
+        "cardlessLine": "Картица није потребна, {zero} данас. Додај је пре {date} да наставиш за {price} месечно.",
         "startTrial": "{days, plural, one {Започни # дан бесплатно} few {Започни # дана бесплатно} other {Започни # дана бесплатно}}",
         "subscribe": "Претплати се за {price}/мес.",
         "billedToday": "Наплаћује се данас. Откажи било када.",
@@ -1179,7 +1179,10 @@
                 "detailsTitle": "Подаци су сачувани",
                 "numberRemovedTitle": "Број је уклоњен",
                 "detailsBody": "Приказују се на следећим рачунима."
-            }
+            },
+            "currency": "Валута",
+            "currencyFrom": "У {currency, select, eur {еврима} other {америчким доларима}} од рачуна за {date}.",
+            "currencyLocked": "{reason, select, pastDue {Прво плати одбијени рачун.} paused {Прво настави свој план.} canceling {Прво настави свој план.} scheduled {Промена је већ заказана.} pending {Плаћање је још у току.} discount {Твој попуст је у тренутној валути.} credit {Имаш преостало стање у тренутној валути.} otherSubscription {Друга претплата је у тренутној валути.} other {Обрати се подршци да је промениш.}}"
         },
         "invoice": {
             "plan": "{brand} Pro",

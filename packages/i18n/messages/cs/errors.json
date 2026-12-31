@@ -791,5 +791,9 @@
     "kimiSignInExpired": "Toto přihlášení Kimi vypršelo. Vyžádej si nový kód a přihlas se znovu.",
     "kimiAccountAlreadyConnected": "Tento účet Kimi už je k pracovnímu prostoru připojený.",
     "kimiSignInBusy": "Probíhá příliš mnoho přihlášení Kimi. Zkus to za pár minut znovu.",
-    "kimiRuntimeUnavailable": "Na tomto stroji se nepodařilo spustit přihlášení Kimi. Zkus to za chvíli znovu."
+    "kimiRuntimeUnavailable": "Na tomto stroji se nepodařilo spustit přihlášení Kimi. Zkus to za chvíli znovu.",
+    "currencyLocked": "Měnu teď nejde změnit. Načti stránku znovu a uvidíš proč.",
+    "currencyChangeBusy": "Změna už probíhá. Zkus to znovu za minutu.",
+    "currencyChangeFailed": "Měnu se nepodařilo změnit. Tvůj plán běží dál jako dřív.",
+    "currencyChangeLost": "Předplatné se během změny měny zastavilo. Předplať si znovu nebo kontaktuj podporu: nic se neúčtovalo."
 }

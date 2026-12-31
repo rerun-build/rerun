@@ -1,3 +1,4 @@
+import { WorkspaceCurrency } from '@/components/layout/WorkspaceCurrency'
 import type { Metadata } from 'next'
 import { cookies } from 'next/headers'
 import { CrispChat } from '@rerun/cloud/support'
@@ -85,26 +86,28 @@ export default async function DashboardLayout({ children }: { children: React.Re
     return (
         <RouteMessages route="app">
             <SessionProvider initial={initialSession} hostScope={hostScope}>
-                <WorkspaceBrandProvider initial={brand}>
-                    <WorkspaceFeaturesProvider initial={initialFeatures}>
-                        <FeatureFlagsProvider apps={apps}>
-                            <WorkspaceViewProvider initialView={workspaceView}>
-                                <HolidayTheme snow>
-                                    <CoworkerLooks>
-                                        <WelcomeBackFrame>
-                                            <BoardChatSplit initialOpen={foremanOpen} initialPlacement={foremanPlacement}>{children}</BoardChatSplit>
-                                        </WelcomeBackFrame>
-                                    </CoworkerLooks>
-                                </HolidayTheme>
-                                <RerunOnly>
-                                    <CrispChat tokenId={supportChatToken} hideLauncher position="left" />
-                                </RerunOnly>
-                                <WorkspaceSwitchLoader />
-                                <QuickAskReceiver />
-                            </WorkspaceViewProvider>
-                        </FeatureFlagsProvider>
-                    </WorkspaceFeaturesProvider>
-                </WorkspaceBrandProvider>
+                <WorkspaceCurrency>
+                    <WorkspaceBrandProvider initial={brand}>
+                        <WorkspaceFeaturesProvider initial={initialFeatures}>
+                            <FeatureFlagsProvider apps={apps}>
+                                <WorkspaceViewProvider initialView={workspaceView}>
+                                    <HolidayTheme snow>
+                                        <CoworkerLooks>
+                                            <WelcomeBackFrame>
+                                                <BoardChatSplit initialOpen={foremanOpen} initialPlacement={foremanPlacement}>{children}</BoardChatSplit>
+                                            </WelcomeBackFrame>
+                                        </CoworkerLooks>
+                                    </HolidayTheme>
+                                    <RerunOnly>
+                                        <CrispChat tokenId={supportChatToken} hideLauncher position="left" />
+                                    </RerunOnly>
+                                    <WorkspaceSwitchLoader />
+                                    <QuickAskReceiver />
+                                </WorkspaceViewProvider>
+                            </FeatureFlagsProvider>
+                        </WorkspaceFeaturesProvider>
+                    </WorkspaceBrandProvider>
+                </WorkspaceCurrency>
             </SessionProvider>
         </RouteMessages>
     )

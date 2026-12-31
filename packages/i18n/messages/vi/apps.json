@@ -14,7 +14,7 @@
     "slots": {
         "footer": "<b>Đã dùng {used}/{total, plural, other {# slot}}</b>, {description}",
         "subscriberTrial": "slot đầu tiên miễn phí đến {date}, sau đó {price}",
-        "workspaceTrial": "0 $ trong thời gian dùng thử, sau đó {price} mỗi slot, cộng thêm vào gói Pro của bạn ({planPrice})",
+        "workspaceTrial": "{zero} trong thời gian dùng thử, sau đó {price} mỗi slot, cộng thêm vào gói Pro của bạn ({planPrice})",
         "paid": "{price} mỗi slot, tính cùng gói của bạn",
         "lifetime": "{price} mỗi slot, tính theo tháng",
         "lifetimeTrial": "miễn phí trong thời gian dùng thử, sau đó {price} mỗi slot",
@@ -26,7 +26,7 @@
             "detail": "Sau đó {price} mỗi tài khoản, tính cùng gói của bạn"
         },
         "workspaceTrial": {
-            "headline": "0 $ trong thời gian dùng thử",
+            "headline": "{zero} trong thời gian dùng thử",
             "detail": "Sau đó {price} mỗi tài khoản, cộng thêm vào gói Pro của bạn ({planPrice})"
         },
         "lifetimeTrial": {
@@ -49,8 +49,8 @@
     "connectHint": {
         "reconnect": "Đăng nhập lại bằng {label}",
         "subscriberTrial": "Miễn phí {days} ngày, sau đó {price}",
-        "workspaceTrial": "0 $ khi dùng thử, sau đó {price} + gói Pro ({planPrice})",
-        "lifetimeTrial": "0 $ khi dùng thử, sau đó {price}",
+        "workspaceTrial": "{zero} khi dùng thử, sau đó {price} + gói Pro ({planPrice})",
+        "lifetimeTrial": "{zero} khi dùng thử, sau đó {price}",
         "default": "Tài khoản mà các coworker dùng để làm việc"
     },
     "addSlot": {
@@ -121,7 +121,7 @@
         "freeSlot": "Slot trống",
         "freeSlotHint": {
             "subscriberTrial": "Kết nối một tài khoản, miễn phí {days} ngày",
-            "workspaceTrial": "Kết nối một tài khoản, 0 $ trong thời gian dùng thử",
+            "workspaceTrial": "Kết nối một tài khoản, {zero} trong thời gian dùng thử",
             "default": "Kết nối một tài khoản {provider} để dùng slot này"
         },
         "addAnother": "Thêm tài khoản khác",

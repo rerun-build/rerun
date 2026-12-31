@@ -1,7 +1,8 @@
 'use client'
 
-import { PLAN_CURRENCY, PLAN_PRICES_CENTS, STORAGE_PACK_GIB } from '@rerun/contracts'
+import { STORAGE_PACK_GIB, addonPriceCents } from '@rerun/contracts'
 import { formatNumber } from '@rerun/i18n/format'
+import { useCurrency } from '@rerun/ui/forms'
 import { useLocale, useTranslations } from 'next-intl'
 import { useCallback, useEffect, useState } from 'react'
 
@@ -9,6 +10,7 @@ import type { MachineDiskAlert } from '@/app/api/_actions/machine.actions'
 import { readBootPart } from '@/lib/boot/read-boot-part'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
+import { usePriceText } from '@/hooks/usePriceText'
 import { useVisibleInterval } from '@/hooks/useVisibleInterval'
 import { PlusIcon, ServerIcon, XIcon } from '@/lib/icons'
 import { useBillingStore } from '@/stores/billing.store'
@@ -47,6 +49,8 @@ export function MachineDiskAlertView({ alert, cleanedMb }: { alert: MachineDiskA
     const key = dismissedKey(workspace?.id)
     const [dismissedNow, setDismissedNow] = useState<boolean | null>(null)
 
+    const money = usePriceText()
+    const { currency } = useCurrency()
     const full = alert.level === 'full'
 
     // Once nearly full, a warning put away earlier comes back the next time the disk crosses 80 %.
@@ -70,7 +74,7 @@ export function MachineDiskAlertView({ alert, cleanedMb }: { alert: MachineDiskA
     }
     // Shown to one decimal: under 0.1 GB the line would read "0 GB".
     const cleanedGb = Math.round(((cleanedMb ?? 0) / 1024) * 10) / 10
-    const price = formatNumber(PLAN_PRICES_CENTS.monthly.storage_pack / 100, locale, { style: 'currency', currency: PLAN_CURRENCY, maximumFractionDigits: 0 })
+    const price = money(addonPriceCents('storage_pack', 'monthly', currency))
 
     return (
         <div className="shrink-0 px-2 pt-2 md:px-0 md:pt-0 md:pb-2">

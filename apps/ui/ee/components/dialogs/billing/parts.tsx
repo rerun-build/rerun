@@ -3,9 +3,10 @@
 import { useLocale, useTranslations } from 'next-intl'
 import { useState, type ReactNode } from 'react'
 
-import { AMOUNT_LOCALE, amountFormat, formatAmount } from '@rerun/contracts'
+import { AMOUNT_LOCALE, amountFormat } from '@rerun/contracts'
 import { BorderBeam } from '@rerun/ui'
 import { ExpertAvatar, initialsFromName } from '@rerun/ui/experts'
+import { CurrencyPicker, useCurrency } from '@rerun/ui/forms'
 import { Badge, useScrollFade, type BadgeTone } from '@rerun/ui/primitives'
 import NumberFlow from '@number-flow/react'
 import { AnimatePresence, motion } from 'motion/react'
@@ -19,20 +20,17 @@ import { Input } from '@/components/ui/input'
 import { Progress } from '@/components/ui/progress'
 import { Segmented } from '@/components/ui/segmented'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
-import { BASE_PLAN_CREDITS, PLAN_CURRENCY, TRIAL_ACTIVE_AGENTS, TRIAL_CREDITS, TRIAL_DAYS, ZERO_QUANTITIES, perMonthCents, planPriceCents, yearlyDiscountPercent, type BillingInterval } from '@/ee/lib/billing/plans'
+import { BASE_PLAN_CREDITS, INCLUDED_MACHINE_SIZE, TRIAL_ACTIVE_AGENTS, TRIAL_CREDITS, TRIAL_DAYS, ZERO_QUANTITIES, perMonthCents, planPriceCents, yearlyDiscountPercent, type BillingInterval } from '@/ee/lib/billing/plans'
 import { ArrowLeft, BrainIcon, CheckIcon, ChevronDownIcon, CoinsIcon, CpuIcon, CreditCardIcon, KeyIcon, Loader2Icon, Package, Repeat, TriangleAlertIcon, UserPlus, XIcon, ZapIcon, type LucideIcon } from '@/lib/icons'
 import { TESTIMONIALS, testimonialCopy } from '@rerun/cloud/testimonials'
 import { useTimedRotation } from '@/hooks/useTimedRotation'
 import { landingUrl } from '@/lib/site'
 import { cn } from '@/lib/utils'
 
-export function usd(cents: number): string {
-    return formatAmount(cents, PLAN_CURRENCY)
-}
-
-// The animated twins of `usd` and a plain count, for every figure the slider or the toggle moves.
+// The animated twins of `usePriceText` and a plain count, for every figure the slider or the toggle moves.
 export function UsdFlow({ cents }: { cents: number }) {
-    return <NumberFlow value={cents / 100} format={amountFormat(cents, PLAN_CURRENCY)} locales={AMOUNT_LOCALE} />
+    const { currency } = useCurrency()
+    return <NumberFlow value={cents / 100} format={amountFormat(cents, currency)} locales={AMOUNT_LOCALE} />
 }
 
 export function CountFlow({ value }: { value: number }) {
@@ -88,6 +86,7 @@ export function Timeline({ steps }: { steps: TimelineStep[] }) {
 // `yearlyBadge`: what the yearly option wins, the plan's discount unless the offer says otherwise.
 export function IntervalToggle({ value, onChange, disabled, yearlyBadge }: { value: BillingInterval; onChange: (value: BillingInterval) => void; disabled?: boolean; yearlyBadge?: string }) {
     const t = useTranslations('billing.parts.interval')
+    const { currency } = useCurrency()
     return (
         <Segmented
             value={value}
@@ -103,7 +102,7 @@ export function IntervalToggle({ value, onChange, disabled, yearlyBadge }: { val
                         <>
                             {t('yearly')}
                             <Badge size="xs" tone="green">
-                                {yearlyBadge ?? `-${yearlyDiscountPercent()}%`}
+                                {yearlyBadge ?? `-${yearlyDiscountPercent(currency)}%`}
                             </Badge>
                         </>
                     ),
@@ -190,8 +189,9 @@ function FeatureList({ list, className }: { list: ReturnType<typeof features>; c
 // narrower than the dialog's.
 export function PlanCard({ interval, discountCents = 0, freeTrial = false, compact = false }: { interval: BillingInterval; discountCents?: number; freeTrial?: boolean; compact?: boolean }) {
     const t = useTranslations('billing.parts.plan')
+    const { currency } = useCurrency()
     const quantities = ZERO_QUANTITIES
-    const periodCents = Math.max(0, planPriceCents(quantities, interval) - discountCents)
+    const periodCents = Math.max(0, planPriceCents(quantities, interval, INCLUDED_MACHINE_SIZE, currency) - discountCents)
     const monthCents = interval === 'yearly' ? Math.round(periodCents / 12) : periodCents
     const struckListPrice = freeTrial || interval === 'yearly' || discountCents > 0
     const billing = interval === 'yearly' ? t.rich('billedYearly', { amount: () => <UsdFlow cents={periodCents} /> }) : t('billedMonthly')
@@ -220,7 +220,7 @@ export function PlanCard({ interval, discountCents = 0, freeTrial = false, compa
                         {struckListPrice && (
                             // A drawn strike: `line-through` does not reach NumberFlow's inline-block digits.
                             <span className="relative text-base text-muted-foreground tabular-nums after:absolute after:inset-x-0 after:top-1/2 after:h-px after:bg-current">
-                                <UsdFlow cents={perMonthCents(quantities, 'monthly')} />
+                                <UsdFlow cents={perMonthCents(quantities, 'monthly', INCLUDED_MACHINE_SIZE, currency)} />
                             </span>
                         )}
                     </p>
@@ -286,6 +286,18 @@ export function PayHeader({ title, amount, unit }: { title: string; amount: Reac
                     {amount} <span className="text-sm font-normal text-muted-foreground">{unit}</span>
                 </div>
             </div>
+        </div>
+    )
+}
+
+// Under the price: what the plan costs once the trial is over (`children`), and the choice of the currency.
+export function PriceLine({ locked, children }: { locked?: boolean; children?: ReactNode }) {
+    const { currency, setCurrency } = useCurrency()
+    if (!children && !setCurrency) return null
+    return (
+        <div className="mt-2 flex items-center justify-between gap-3">
+            {children && <p className="text-sm text-muted-foreground">{children}</p>}
+            {setCurrency && <CurrencyPicker value={currency} onChange={setCurrency} disabled={locked} />}
         </div>
     )
 }

@@ -1,5 +1,7 @@
 'use client'
 
+import { usePriceText } from '@/hooks/usePriceText'
+import { useCurrency } from '@rerun/ui/forms'
 import { track } from '@rerun/analytics/client'
 import { bestEffort } from '@rerun/contracts'
 import { TESTIMONIALS } from '@rerun/cloud/testimonials'
@@ -14,7 +16,7 @@ import { TrustStrip } from '@/components/onboarding/TrustStrip'
 import { Button } from '@/components/ui/button'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { checkoutCopy, longDate, nextInvoiceDate, shortDate, type CheckoutContext } from '@/ee/components/dialogs/billing/checkout-copy'
-import { BilledFlow, PlanCard, usd } from '@/ee/components/dialogs/billing/parts'
+import { BilledFlow, PlanCard } from '@/ee/components/dialogs/billing/parts'
 import { SubscribePane, type SubscribeSubmit } from '@/ee/components/dialogs/billing/SubscribeCheckout'
 import { checkoutRouteFor, trialOffer } from '@/ee/lib/billing/checkout-variant'
 import { isSubscriptionEntitled } from '@/ee/lib/billing/entitlement'
@@ -33,6 +35,8 @@ type View = 'offer' | 'card'
 // that already had a trial turns the step to the paid plan, as the dialog does. On a phone the
 // buttons ride the bottom of the screen and the proof the panel holds comes under the card.
 export function OnboardingTrialStep({ onBack, waitlisted, userCount }: { onBack: () => void; waitlisted: boolean; userCount: number }) {
+    const { currency } = useCurrency()
+    const money = usePriceText()
     const t = useTranslations('billing')
     const locale = useLocale()
     const { workspace, refreshWorkspace } = useSession()
@@ -60,14 +64,15 @@ export function OnboardingTrialStep({ onBack, waitlisted, userCount }: { onBack:
     if (!entitled && current !== kept) setKept(current)
     const variant = entitled ? kept : current
     const trial = variant === 'start_trial'
-    const listCents = planPriceCents(ZERO_QUANTITIES, 'monthly')
+    const listCents = planPriceCents(ZERO_QUANTITIES, 'monthly', INCLUDED_MACHINE_SIZE, currency)
     const context: CheckoutContext = {
         billed: <BilledFlow cents={listCents} interval="monthly" />,
         nextInvoice: shortDate(nextInvoiceDate('monthly', openedAt), locale),
         trialEnds: shortDate(trialEndDate(openedAt), locale),
         trialDaysLeft: null,
         reminderOn: null,
-        firstCharge: usd(listCents),
+        firstCharge: money(listCents),
+        zero: money(0),
         trialCancelled: false,
         keptUntil: keptUntil ? longDate(keptUntil, locale) : null,
         parked: null,
@@ -98,7 +103,7 @@ export function OnboardingTrialStep({ onBack, waitlisted, userCount }: { onBack:
                         <div className="flex gap-2">
                             <BackButton onClick={onBack} />
                             <Button size="lg" className="flex-1" onClick={addCard}>
-                                {trial ? t('onboardingTrial.addCardFree', { amount: usd(0) }) : t('onboardingTrial.addCard')}
+                                {trial ? t('onboardingTrial.addCardFree', { amount: money(0) }) : t('onboardingTrial.addCard')}
                             </Button>
                         </div>
                     </PinnedActions>

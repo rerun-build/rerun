@@ -1,3 +1,4 @@
+import { PreferredCurrency } from '@rerun/ui/forms'
 import { AuthTerms } from '@/components/auth/AuthShell'
 import { RerunOnly } from '@/components/brand/RerunOnly'
 import { OnboardingHeading, OnboardingPage, OnboardingStepLayout } from '@/components/onboarding/OnboardingPage'
@@ -45,12 +46,30 @@ export default async function AuthPage({ searchParams }: { searchParams: Promise
     // An agency on its way from the white label page to its organization's form.
     const agency = ORGANIZATIONS_ENABLED && !invitedOnly ? agencyOfferOf(typeof search.next === 'string' ? search.next : null) : null
     const title = agency ? t('agency.title') : invitedOnly ? t('invited.title') : t('title')
-    const subtitle = agency ? <AgencySubtitle offer={agency} /> : moved ? t('invited.moved') : invitedOnly ? t('invited.subtitle') : t('subtitle')
+    const subtitle = agency ? (
+        <PreferredCurrency fixed>
+            <AgencySubtitle offer={agency} />
+        </PreferredCurrency>
+    ) : moved ? (
+        t('invited.moved')
+    ) : invitedOnly ? (
+        t('invited.subtitle')
+    ) : (
+        t('subtitle')
+    )
     return (
         <OnboardingPage
             stepKey="signin"
             corner={<SignInSettingsMenu language={isStableLocale(chosenLocale) ? chosenLocale : null} className="ms-auto" />}
-            panel={agency ? <LazyAgencyShowcase offer={agency} /> : <LazyShowcase />}
+            panel={
+                agency ? (
+                    <PreferredCurrency fixed>
+                        <LazyAgencyShowcase offer={agency} />
+                    </PreferredCurrency>
+                ) : (
+                    <LazyShowcase />
+                )
+            }
             brandPanel={invitedOnly}
             footer={
                 <p className="max-w-sm pt-10 text-center text-xs text-muted-foreground text-balance">

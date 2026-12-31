@@ -185,14 +185,14 @@
             "trialEndsProStarts": "Dùng thử kết thúc, Pro bắt đầu",
             "chargedToday": "<billed></billed> được tính hôm nay, không giới hạn coworker",
             "trialRunning": "Đang dùng thử",
-            "zeroToday": "0 $ hôm nay",
+            "zeroToday": "{zero} hôm nay",
             "trialEnds": "Dùng thử kết thúc",
             "nothingCharged": "Không bị tính phí",
             "reminder": "Nhắc qua email",
             "reminderDetail": "Một ngày trước, để bạn thong thả quyết định",
             "firstCharge": "{charge}, hủy trước đó thì không mất gì",
             "trialStarts": "Bắt đầu dùng thử",
-            "trialStartsDetail": "0 $ hôm nay, {agents} coworker và {credits, plural, other {# credit}} sử dụng AI",
+            "trialStartsDetail": "{zero} hôm nay, {agents} coworker và {credits, plural, other {# credit}} sử dụng AI",
             "proStartsDetail": "Tính {charge}, không giới hạn coworker và {credits, plural, other {# credit}} mỗi tháng",
             "restoreStarts": "Bắt đầu khôi phục",
             "restoreDetail": "Các coworker trở lại sau một phút",
@@ -203,9 +203,9 @@
         "variants": {
             "startTrial": {
                 "title": "Bắt đầu dùng thử miễn phí",
-                "subtitle": "Cần có thẻ, 0 $ hôm nay. {price} sẽ được tính vào {date} nếu bạn không hủy trước đó.",
+                "subtitle": "Cần có thẻ, {zero} hôm nay. {price} sẽ được tính vào {date} nếu bạn không hủy trước đó.",
                 "cta": "Dùng thử miễn phí",
-                "footnote": "Hôm nay 0 $. Chúng tôi gửi email cho bạn một ngày trước lần trừ tiền đầu tiên vào {date}, và bạn hủy chỉ với một cú nhấp."
+                "footnote": "Hôm nay {zero}. Chúng tôi gửi email cho bạn một ngày trước lần trừ tiền đầu tiên vào {date}, và bạn hủy chỉ với một cú nhấp."
             },
             "trialCardless": {
                 "title": "Nâng cấp lên Pro",
@@ -347,8 +347,8 @@
             "included": "Đã bao gồm",
             "includedValue": "{agents} coworker và {credits, plural, other {# credit}}",
             "slots": "{count, plural, other {Slot {provider} × #}}",
-            "slotPriceMonthly": "0 $ bây giờ, {amount}/tháng từ {date}",
-            "slotPriceYearly": "0 $ bây giờ, {amount}/năm từ {date}",
+            "slotPriceMonthly": "{zero} bây giờ, {amount}/tháng từ {date}",
+            "slotPriceYearly": "{zero} bây giờ, {amount}/năm từ {date}",
             "ends": "Dùng thử kết thúc",
             "reminder": "Nhắc qua email",
             "firstCharge": "Lần tính phí đầu tiên",
@@ -864,8 +864,8 @@
     },
     "trialOffer": {
         "limitsDuringTrial": "{agents} coworker và {credits, plural, other {# credit}} trong thời gian dùng thử.",
-        "chargeLine": "Cần có thẻ, hôm nay $0. Sẽ trừ {price} vào {date} trừ khi bạn hủy trước đó.",
-        "cardlessLine": "Không cần thẻ, hôm nay $0. Hãy thêm thẻ trước {date} để tiếp tục với giá {price}/tháng.",
+        "chargeLine": "Cần có thẻ, hôm nay {zero}. Sẽ trừ {price} vào {date} trừ khi bạn hủy trước đó.",
+        "cardlessLine": "Không cần thẻ, hôm nay {zero}. Hãy thêm thẻ trước {date} để tiếp tục với giá {price}/tháng.",
         "startTrial": "Bắt đầu dùng thử miễn phí {days} ngày",
         "subscribe": "Đăng ký {price}/tháng",
         "billedToday": "Tính phí hôm nay. Hủy bất cứ lúc nào.",
@@ -1179,7 +1179,10 @@
                 "detailsTitle": "Đã lưu thông tin",
                 "numberRemovedTitle": "Đã xóa mã số",
                 "detailsBody": "Các hóa đơn tiếp theo sẽ mang thông tin này."
-            }
+            },
+            "currency": "Tiền tệ",
+            "currencyFrom": "Bằng {currency, select, eur {euro} other {đô la Mỹ}} từ hóa đơn ngày {date}.",
+            "currencyLocked": "{reason, select, pastDue {Hãy thanh toán hóa đơn bị từ chối trước.} paused {Hãy tiếp tục gói của bạn trước.} canceling {Hãy tiếp tục gói của bạn trước.} scheduled {Đã có một thay đổi được lên lịch.} pending {Một khoản thanh toán vẫn đang xử lý.} discount {Ưu đãi của bạn dùng tiền tệ hiện tại.} credit {Bạn còn số dư bằng tiền tệ hiện tại.} otherSubscription {Một gói đăng ký khác dùng tiền tệ hiện tại.} other {Liên hệ hỗ trợ để thay đổi.}}"
         },
         "invoice": {
             "plan": "{brand} Pro",

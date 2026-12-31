@@ -185,14 +185,14 @@
             "trialEndsProStarts": "Кінець пробного періоду, старт Pro",
             "chargedToday": "<billed></billed> сьогодні, необмежено колег",
             "trialRunning": "Пробний період триває",
-            "zeroToday": "$0 сьогодні",
+            "zeroToday": "{zero} сьогодні",
             "trialEnds": "Кінець пробного періоду",
             "nothingCharged": "Нічого не списано",
             "reminder": "Нагадування поштою",
             "reminderDetail": "Напередодні, щоб спокійно вирішити",
             "firstCharge": "{charge}, скасуйте раніше й нічого не платіть",
             "trialStarts": "Старт пробного періоду",
-            "trialStartsDetail": "$0 сьогодні, {agents, plural, one {# колега} few {# колеги} many {# колег} other {# колеги}} і {credits, plural, one {# кредит} few {# кредити} many {# кредитів} other {# кредиту}} на ШІ",
+            "trialStartsDetail": "{zero} сьогодні, {agents, plural, one {# колега} few {# колеги} many {# колег} other {# колеги}} і {credits, plural, one {# кредит} few {# кредити} many {# кредитів} other {# кредиту}} на ШІ",
             "proStartsDetail": "Списано {charge}, необмежено колег і {credits, plural, one {# кредит} few {# кредити} many {# кредитів} other {# кредиту}} на місяць",
             "restoreStarts": "Початок відновлення",
             "restoreDetail": "Колеги повернуться за хвилину",
@@ -203,9 +203,9 @@
         "variants": {
             "startTrial": {
                 "title": "Почніть безкоштовний пробний період",
-                "subtitle": "Потрібна картка, сьогодні $0. {date} буде списано {price}, якщо не скасуєте раніше.",
+                "subtitle": "Потрібна картка, сьогодні {zero}. {date} буде списано {price}, якщо не скасуєте раніше.",
                 "cta": "Почати пробний період",
-                "footnote": "Сьогодні 0 $. Ми напишемо вам за день до першого списання {date}, а скасувати можна одним кліком."
+                "footnote": "Сьогодні {zero}. Ми напишемо вам за день до першого списання {date}, а скасувати можна одним кліком."
             },
             "trialCardless": {
                 "title": "Перейти на Pro",
@@ -347,8 +347,8 @@
             "included": "Включено",
             "includedValue": "{agents, plural, one {# колега} few {# колеги} many {# колег} other {# колеги}} і {credits, plural, one {# кредит} few {# кредити} many {# кредитів} other {# кредиту}}",
             "slots": "{count, plural, one {Слот {provider} × #} few {Слоти {provider} × #} many {Слоти {provider} × #} other {Слоти {provider} × #}}",
-            "slotPriceMonthly": "$0 зараз, {amount}/міс. з {date}",
-            "slotPriceYearly": "$0 зараз, {amount}/рік з {date}",
+            "slotPriceMonthly": "{zero} зараз, {amount}/міс. з {date}",
+            "slotPriceYearly": "{zero} зараз, {amount}/рік з {date}",
             "ends": "Кінець пробного періоду",
             "reminder": "Нагадування поштою",
             "firstCharge": "Перше списання",
@@ -864,8 +864,8 @@
     },
     "trialOffer": {
         "limitsDuringTrial": "{agents, plural, one {# колега} few {# колеги} many {# колег} other {# колеги}} і {credits, plural, one {# кредит} few {# кредити} many {# кредитів} other {# кредиту}} під час пробного періоду.",
-        "chargeLine": "Потрібна картка, сьогодні $0. {date} буде списано {price}, якщо не скасуєте раніше.",
-        "cardlessLine": "Картка не потрібна, сьогодні $0. Додайте її до {date}, щоб продовжити за {price}/міс.",
+        "chargeLine": "Потрібна картка, сьогодні {zero}. {date} буде списано {price}, якщо не скасуєте раніше.",
+        "cardlessLine": "Картка не потрібна, сьогодні {zero}. Додайте її до {date}, щоб продовжити за {price}/міс.",
         "startTrial": "Почати {days, plural, one {# день} few {# дні} many {# днів} other {# дня}} безкоштовно",
         "subscribe": "Підписатися за {price}/міс.",
         "billedToday": "Оплата сьогодні. Скасування будь-коли.",
@@ -1179,7 +1179,10 @@
                 "detailsTitle": "Дані збережено",
                 "numberRemovedTitle": "Номер видалено",
                 "detailsBody": "Вони будуть у ваших наступних рахунках."
-            }
+            },
+            "currency": "Валюта",
+            "currencyFrom": "В {currency, select, eur {євро} other {доларах США}} з рахунку від {date}.",
+            "currencyLocked": "{reason, select, pastDue {Спершу оплатіть відхилений рахунок.} paused {Спершу відновіть план.} canceling {Спершу відновіть план.} scheduled {Зміну вже заплановано.} pending {Платіж ще обробляється.} discount {Ваша знижка в поточній валюті.} credit {У вас є залишок у поточній валюті.} otherSubscription {Інша підписка в поточній валюті.} other {Зверніться до підтримки, щоб змінити.}}"
         },
         "invoice": {
             "plan": "{brand} Pro",

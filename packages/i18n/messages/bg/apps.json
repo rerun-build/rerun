@@ -14,7 +14,7 @@
     "slots": {
         "footer": "<b>{used} от {total, plural, one {# място} other {# места}} използвани</b>, {description}",
         "subscriberTrial": "първото е безплатно до {date}, после {price}",
-        "workspaceTrial": "0 $ по време на пробния период, после {price} за всяко, върху плана ти Pro ({planPrice})",
+        "workspaceTrial": "{zero} по време на пробния период, после {price} за всяко, върху плана ти Pro ({planPrice})",
         "paid": "{price} за всяко, фактурирани с плана ти",
         "lifetime": "{price} за всяко, фактурирани месечно",
         "lifetimeTrial": "безплатно в пробния период, после {price}",
@@ -26,7 +26,7 @@
             "detail": "После {price} на акаунт, фактурирани с плана ти"
         },
         "workspaceTrial": {
-            "headline": "0 $ по време на пробния период",
+            "headline": "{zero} по време на пробния период",
             "detail": "После {price} на акаунт, върху плана ти Pro ({planPrice})"
         },
         "lifetimeTrial": {
@@ -49,8 +49,8 @@
     "connectHint": {
         "reconnect": "Влез отново като {label}",
         "subscriberTrial": "Безплатно за {days} дни, после {price}",
-        "workspaceTrial": "0 $ по време на пробния период, после {price} + план Pro ({planPrice})",
-        "lifetimeTrial": "0 $ по време на пробния период, после {price}",
+        "workspaceTrial": "{zero} по време на пробния период, после {price} + план Pro ({planPrice})",
+        "lifetimeTrial": "{zero} по време на пробния период, после {price}",
         "default": "Акаунтът, с който действат колегите ти"
     },
     "addSlot": {
@@ -121,7 +121,7 @@
         "freeSlot": "Свободно място",
         "freeSlotHint": {
             "subscriberTrial": "Свържи акаунт, безплатно за {days} дни",
-            "workspaceTrial": "Свържи акаунт, 0 $ по време на пробния период",
+            "workspaceTrial": "Свържи акаунт, {zero} по време на пробния период",
             "default": "Свържи акаунт в {provider}, за да го заемеш"
         },
         "addAnother": "Добавяне на още един акаунт",

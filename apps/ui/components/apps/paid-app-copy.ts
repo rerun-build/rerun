@@ -9,17 +9,21 @@ import { appInfo } from '@/lib/apps/catalog'
 
 export type AppsTranslator = ReturnType<typeof useTranslations<'apps'>>
 
-export function pricePerInterval(t: AppsTranslator, cents: number, interval: AppsOverview['interval']): string {
-    return t(interval === 'yearly' ? 'slotPrice.yearly' : 'slotPrice.monthly', { price: formatAmount(cents, 'usd') })
+export function pricePerInterval(t: AppsTranslator, cents: number, { interval, currency }: Pick<AppsOverview, 'interval' | 'currency'>): string {
+    return t(interval === 'yearly' ? 'slotPrice.yearly' : 'slotPrice.monthly', { price: formatAmount(cents, currency) })
 }
 
-export function slotPriceLabel(t: AppsTranslator, overview: Pick<AppsOverview, 'slotPriceCents' | 'interval'>): string {
-    return pricePerInterval(t, overview.slotPriceCents, overview.interval)
+export function slotPriceLabel(t: AppsTranslator, overview: Pick<AppsOverview, 'slotPriceCents' | 'interval' | 'currency'>): string {
+    return pricePerInterval(t, overview.slotPriceCents, overview)
 }
 
 // A workspace on its trial may never have seen what the plan costs: the slot's price names it too.
-export function planPriceLabel(t: AppsTranslator, overview: Pick<AppsOverview, 'planPriceCents' | 'interval'>): string {
-    return pricePerInterval(t, overview.planPriceCents, overview.interval)
+export function planPriceLabel(t: AppsTranslator, overview: Pick<AppsOverview, 'planPriceCents' | 'interval' | 'currency'>): string {
+    return pricePerInterval(t, overview.planPriceCents, overview)
+}
+
+export function zeroLabel({ currency }: Pick<AppsOverview, 'currency'>): string {
+    return formatAmount(0, currency)
 }
 
 export function shortDate(iso: string, locale: string) {
@@ -62,7 +66,7 @@ export function slotsDescription(t: AppsTranslator, overview: AppsOverview, loca
     if (overview.slotsEndAt) return t('slots.lifetimeEnding', { date: shortDate(overview.slotsEndAt, locale) })
     if (overview.lifetime) return overview.workspaceTrialing ? t('slots.lifetimeTrial', { price: slotPriceLabel(t, overview) }) : t('slots.lifetime', { price: slotPriceLabel(t, overview) })
     if (overview.subscriberTrialEndsAt) return t('slots.subscriberTrial', { date: shortDate(overview.subscriberTrialEndsAt, locale), price: slotPriceLabel(t, overview) })
-    if (overview.workspaceTrialing && overview.stripeSlots > 0) return t('slots.workspaceTrial', { price: slotPriceLabel(t, overview), planPrice: planPriceLabel(t, overview) })
+    if (overview.workspaceTrialing && overview.stripeSlots > 0) return t('slots.workspaceTrial', { zero: zeroLabel(overview), price: slotPriceLabel(t, overview), planPrice: planPriceLabel(t, overview) })
     return t('slots.paid', { price: slotPriceLabel(t, overview) })
 }
 
@@ -78,8 +82,8 @@ export function offer(t: AppsTranslator, overview: AppsOverview, locale: string,
     if (overview.lifetime && overview.allowance === 'buy_slot') return { headline: slotPrice, detail: t('offer.lifetimeSlot.detail') }
     if (overview.allowance === 'subscriber_trial') return { headline: t('offer.subscriberTrial.headline', { days: TRIAL_DAYS }), detail: t('offer.subscriberTrial.detail', { price }) }
     // A lifetime workspace is on the trial of its slots subscription, not of a Pro plan it does not have.
-    if (overview.allowance === 'workspace_trial_slot' && overview.lifetime) return { headline: t('offer.workspaceTrial.headline'), detail: t('offer.lifetimeTrial.detail', { price }) }
-    if (overview.allowance === 'workspace_trial_slot') return { headline: t('offer.workspaceTrial.headline'), detail: t('offer.workspaceTrial.detail', { price, planPrice: planPriceLabel(t, overview) }) }
+    if (overview.allowance === 'workspace_trial_slot' && overview.lifetime) return { headline: t('offer.workspaceTrial.headline', { zero: zeroLabel(overview) }), detail: t('offer.lifetimeTrial.detail', { price }) }
+    if (overview.allowance === 'workspace_trial_slot') return { headline: t('offer.workspaceTrial.headline', { zero: zeroLabel(overview) }), detail: t('offer.workspaceTrial.detail', { price, planPrice: planPriceLabel(t, overview) }) }
     if (overview.allowance === 'free_slot') return { headline: t('offer.freeSlot.headline'), detail: freeSlotDetail(t, overview, locale) }
     return { headline: slotPrice, detail: t('offer.buySlot.detail') }
 }
@@ -92,6 +96,6 @@ function freeSlotDetail(t: AppsTranslator, overview: AppsOverview, locale: strin
 
 export function freeSlotHint(t: AppsTranslator, overview: AppsOverview): string {
     if (overview.allowance === 'subscriber_trial') return t('accounts.freeSlotHint.subscriberTrial', { days: TRIAL_DAYS })
-    if (overview.allowance === 'workspace_trial_slot') return t('accounts.freeSlotHint.workspaceTrial')
+    if (overview.allowance === 'workspace_trial_slot') return t('accounts.freeSlotHint.workspaceTrial', { zero: zeroLabel(overview) })
     return t('accounts.freeSlotHint.default', { provider: appInfo(overview.slug).providerLabel })
 }

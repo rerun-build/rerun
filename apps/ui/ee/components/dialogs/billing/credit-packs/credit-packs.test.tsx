@@ -68,12 +68,12 @@ describe('credit packs', () => {
         await draw()
 
         expect(mocks.quoteCreditPacksAction).toHaveBeenCalledTimes(1)
-        expect(mocks.quoteCreditPacksAction).toHaveBeenCalledWith([1, 2, 5, 10, 20, 50])
+        expect(mocks.quoteCreditPacksAction).toHaveBeenCalledWith([1, 2, 5, 10, 20, 50], 'usd')
         for (const price of ['$10', '$20', '$50', '$100', '$200', '$500']) expect(payButton(price).disabled).toBe(false)
         expect(document.body.textContent).toContain('Most popular')
 
         await act(async () => payButton('$50').click())
-        expect(mocks.runCreditPurchase).toHaveBeenCalledWith(5)
+        expect(mocks.runCreditPurchase).toHaveBeenCalledWith(5, 'usd')
         expect(mocks.assign).toHaveBeenCalledWith('https://checkout.stripe.test/cs_1')
         expect(onDone).not.toHaveBeenCalled()
     })
@@ -89,7 +89,7 @@ describe('credit packs', () => {
         expect(payButton('$60').disabled).toBe(false)
 
         await act(async () => payButton('$60').click())
-        expect(mocks.runCreditPurchase).toHaveBeenCalledWith(5)
+        expect(mocks.runCreditPurchase).toHaveBeenCalledWith(5, 'usd')
         expect(onDone).toHaveBeenCalledWith({ title: expect.any(String), body: expect.stringContaining('5,000') })
         expect(payButton('$12').disabled).toBe(true)
     })

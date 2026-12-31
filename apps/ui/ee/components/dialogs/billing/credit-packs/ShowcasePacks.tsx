@@ -1,5 +1,6 @@
 'use client'
 
+import { usePriceText } from '@/hooks/usePriceText'
 import { CREDIT_PACK_OFFERS_USD, creditsFromUsd } from '@rerun/contracts'
 import { formatNumber } from '@rerun/i18n/format'
 import { BorderBeam } from '@rerun/ui'
@@ -10,7 +11,6 @@ import { Button } from '@/components/ui/button'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { Loader2Icon } from '@/lib/icons'
 
-import { usd } from '../parts'
 import { BuddyToken } from './art'
 import { FEATURED_PACK_USD, PACK_COLORS, PopularBadge, StickerFigure, type CreditPackUsd } from './shared'
 
@@ -30,6 +30,7 @@ type ShowcasePacksProps = {
 // A shop window: each pack a glossy tile in its hue with a glass Buddy floating in it and its credits as a
 // sticker, then its own pay button, which carries the price.
 export function ShowcasePacks({ onPay, prices, paying, disabled, disabledReason, error, consent }: ShowcasePacksProps) {
+    const money = usePriceText()
     const t = useTranslations('billing.tiles.credits')
     const locale = useLocale()
     return (
@@ -65,7 +66,7 @@ export function ShowcasePacks({ onPay, prices, paying, disabled, disabledReason,
                             <TooltipDisabledReason reason={disabledReason} className="mt-auto w-full">
                                 <Button className="w-full" variant={featured ? 'default' : 'outline'} disabled={disabled || !!disabledReason || !!paying} onClick={() => onPay(amount)}>
                                     {paying === amount && <Loader2Icon className="animate-spin" />}
-                                    {t('payAmount', { amount: usd(prices[amount]) })}
+                                    {t('payAmount', { amount: money(prices[amount]) })}
                                 </Button>
                             </TooltipDisabledReason>
                         </div>

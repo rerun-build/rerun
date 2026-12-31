@@ -1,5 +1,6 @@
 'use client'
 
+import { usePriceText } from '@/hooks/usePriceText'
 import { BillingAddressElement, CheckoutElementsProvider, ExpressCheckoutElement, PaymentElement, TaxIdElement, useCheckout } from '@stripe/react-stripe-js/checkout'
 import type { Appearance, StripeCheckoutExpressCheckoutElementOptions, StripeExpressCheckoutElementConfirmEvent } from '@stripe/stripe-js'
 import { useTranslations } from 'next-intl'
@@ -11,7 +12,7 @@ import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { stripeBrowser } from '@/ee/lib/billing/stripe-client'
 import { cn } from '@/lib/utils'
 
-import { Notice, PromoCodeField, usd } from './parts'
+import { Notice, PromoCodeField } from './parts'
 
 // No `verification` option: the element refuses to load with it on an account without Stripe Tax
 // Complete. The number is still checked against VIES once it lands on the customer.
@@ -126,6 +127,7 @@ export function StripePaymentFields({ wallet }: { wallet?: WalletPayment }) {
 // The session takes promotion codes, but in this mode Stripe draws no field for them. The discount
 // reads off the next invoice when nothing is due today, which is every trial.
 export function StripePromoCode({ disabled }: { disabled?: boolean }) {
+    const money = usePriceText()
     const t = useTranslations('billing.stripe')
     const checkout = useCheckout()
     if (checkout.type !== 'success') return null
@@ -134,7 +136,7 @@ export function StripePromoCode({ disabled }: { disabled?: boolean }) {
     const discount = session.discountAmounts?.find(amount => amount.promotionCode)
     const discountCents = Math.max(discount?.minorUnitsAmount ?? 0, session.recurring?.dueNext.discount.minorUnitsAmount ?? 0)
     const applied = discount?.promotionCode
-        ? { code: discount.promotionCode, discount: discount.percentOff != null ? t('percentOff', { percent: discount.percentOff }) : t('amountOff', { amount: usd(discountCents) }) }
+        ? { code: discount.promotionCode, discount: discount.percentOff != null ? t('percentOff', { percent: discount.percentOff }) : t('amountOff', { amount: money(discountCents) }) }
         : null
 
     return (

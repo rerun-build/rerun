@@ -4,7 +4,6 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import type { SubscriptionState } from '@/ee/services/billing'
 
-import { usd } from '../parts'
 import { billingDate } from './bits'
 import type { TilesData } from './views'
 
@@ -15,7 +14,7 @@ const session = vi.hoisted(() => ({ workspace: {} as Record<string, unknown> }))
 vi.mock('@/supabase/session/SessionProvider', () => ({ useSession: () => ({ workspace: session.workspace, refreshWorkspace: vi.fn() }) }))
 vi.mock('@/hooks/useCan', () => ({ useCan: () => true }))
 vi.mock('@/hooks/useWorkspaceAccess', () => ({ useWorkspaceAccess: () => ({ access: 'live' }) }))
-vi.mock('@/ee/actions/billing.actions', () => ({ resumeSubscriptionAction: vi.fn(), resumePausedSubscriptionAction: vi.fn() }))
+vi.mock('@/ee/actions/billing.actions', () => ({ changePlanCurrencyAction: vi.fn(), resumeSubscriptionAction: vi.fn(), resumePausedSubscriptionAction: vi.fn() }))
 vi.mock('./CreditsPanels', () => ({ creditsLeftOf: () => ({ left: 100, whole: 100 }), creditsPercent: () => 100 }))
 vi.mock('./MachineUsage', () => ({ MachineUsage: () => null }))
 
@@ -26,6 +25,9 @@ const PAUSED: SubscriptionState = {
     status: 'active',
     quantities: { linkedin_slot: 0, whatsapp_slot: 0, storage_pack: 0 },
     interval: 'monthly',
+    currency: 'usd',
+    pendingCurrency: null,
+    currencyLock: null,
     machineSize: 'small',
     machine: null,
     heldMachine: { machineSize: 'small', storagePacks: 0 },
@@ -119,8 +121,8 @@ describe('the next invoice on the plan band', () => {
     it('totals what Stripe will charge, its tax as a line of its own', () => {
         const html = home({ ...ACTIVE, nextInvoice: { at: '2027-01-19T18:28:15Z', amountCents: 3480 } })
         expect(html).toContain('Tax and credits')
-        expect(html).toContain(usd(580))
-        expect(html).toContain(usd(3480))
+        expect(html).toContain('$5.80')
+        expect(html).toContain('$34.80')
     })
 
     it('bills the interval a switch sets for the renewal', () => {

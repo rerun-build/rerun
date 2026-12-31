@@ -36,7 +36,7 @@ export function ConnectConfirm({ overview, onConnectStart, children }: { overvie
     return (
         <ConfirmDialog
             title={t('resumeSlot.title', { count: resumes.slots })}
-            description={t('resumeSlot.description', { count: resumes.slots, date: shortDate(slotsEndAt, locale), price: pricePerInterval(t, resumes.priceCents, overview.interval) })}
+            description={t('resumeSlot.description', { count: resumes.slots, date: shortDate(slotsEndAt, locale), price: pricePerInterval(t, resumes.priceCents, overview) })}
             confirmLabel={t('resumeSlot.confirm')}
             confirmVariant="default"
             onConfirm={onConnectStart}

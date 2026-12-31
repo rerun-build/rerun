@@ -185,14 +185,14 @@
             "trialEndsProStarts": "トライアル終了、Pro開始",
             "chargedToday": "本日<billed></billed>を請求、コワーカー無制限",
             "trialRunning": "トライアル中",
-            "zeroToday": "本日は$0",
+            "zeroToday": "本日は{zero}",
             "trialEnds": "トライアル終了",
             "nothingCharged": "請求なし",
             "reminder": "メールでリマインド",
             "reminderDetail": "前日にお知らせするので、落ち着いて判断できます",
             "firstCharge": "{charge}、それまでに解約すれば請求なし",
             "trialStarts": "トライアル開始",
-            "trialStartsDetail": "本日は$0、コワーカー{agents}人とAI利用分の{credits, plural, other {#クレジット}}",
+            "trialStartsDetail": "本日は{zero}、コワーカー{agents}人とAI利用分の{credits, plural, other {#クレジット}}",
             "proStartsDetail": "{charge}を請求、コワーカー無制限、毎月{credits, plural, other {#クレジット}}",
             "restoreStarts": "復元開始",
             "restoreDetail": "コワーカーは1分ほどで戻ります",
@@ -203,9 +203,9 @@
         "variants": {
             "startTrial": {
                 "title": "無料トライアルを開始",
-                "subtitle": "カードの登録が必要です。本日は$0です。それまでに解約しない限り、{date}に{price}が請求されます。",
+                "subtitle": "カードの登録が必要です。本日は{zero}です。それまでに解約しない限り、{date}に{price}が請求されます。",
                 "cta": "無料トライアルを開始",
-                "footnote": "今日は0ドルです。最初の請求日{date}の前日にメールでお知らせします。解約はワンクリックでできます。"
+                "footnote": "今日は{zero}です。最初の請求日{date}の前日にメールでお知らせします。解約はワンクリックでできます。"
             },
             "trialCardless": {
                 "title": "Proにアップグレード",
@@ -347,8 +347,8 @@
             "included": "含まれるもの",
             "includedValue": "コワーカー{agents}人と{credits, plural, other {#クレジット}}",
             "slots": "{count, plural, other {{provider}の枠 × #}}",
-            "slotPriceMonthly": "現在は$0、{date}から{amount}/月",
-            "slotPriceYearly": "現在は$0、{date}から{amount}/年",
+            "slotPriceMonthly": "現在は{zero}、{date}から{amount}/月",
+            "slotPriceYearly": "現在は{zero}、{date}から{amount}/年",
             "ends": "トライアル終了",
             "reminder": "メールでリマインド",
             "firstCharge": "初回請求",
@@ -864,8 +864,8 @@
     },
     "trialOffer": {
         "limitsDuringTrial": "トライアル中はコワーカー{agents}人と{credits, plural, other {#クレジット}}。",
-        "chargeLine": "カードの登録が必要です。本日は$0です。それまでに解約しない限り、{date}に{price}が請求されます。",
-        "cardlessLine": "カードは不要、本日は$0です。月額{price}で続けるには、{date}より前にカードを追加してください。",
+        "chargeLine": "カードの登録が必要です。本日は{zero}です。それまでに解約しない限り、{date}に{price}が請求されます。",
+        "cardlessLine": "カードは不要、本日は{zero}です。月額{price}で続けるには、{date}より前にカードを追加してください。",
         "startTrial": "{days}日間の無料トライアルを開始",
         "subscribe": "月額{price}で購読",
         "billedToday": "本日請求されます。いつでも解約できます。",
@@ -1179,7 +1179,10 @@
                 "detailsTitle": "情報を保存しました",
                 "numberRemovedTitle": "番号を削除しました",
                 "detailsBody": "今後の請求書に記載されます。"
-            }
+            },
+            "currency": "通貨",
+            "currencyFrom": "{date}の請求書から{currency, select, eur {ユーロ} other {米ドル}}になります。",
+            "currencyLocked": "{reason, select, pastDue {先に未払いの請求書をお支払いください。} paused {先にプランを再開してください。} canceling {先にプランを再開してください。} scheduled {すでに変更が予定されています。} pending {処理中の支払いがあります。} discount {割引が現在の通貨で適用されています。} credit {現在の通貨の残高が残っています。} otherSubscription {別のサブスクリプションが現在の通貨です。} other {変更するにはサポートにご連絡ください。}}"
         },
         "invoice": {
             "plan": "{brand} Pro",

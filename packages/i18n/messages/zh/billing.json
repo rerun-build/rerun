@@ -185,14 +185,14 @@
             "trialEndsProStarts": "试用结束，Pro 开始",
             "chargedToday": "今天收取 <billed></billed>，无限同事",
             "trialRunning": "试用中",
-            "zeroToday": "今天 $0",
+            "zeroToday": "今天 {zero}",
             "trialEnds": "试用结束",
             "nothingCharged": "不收取任何费用",
             "reminder": "邮件提醒",
             "reminderDetail": "提前一天，让您从容决定",
             "firstCharge": "{charge}，在此之前取消则无需付费",
             "trialStarts": "试用开始",
-            "trialStartsDetail": "今天 $0，{agents} 位同事和 {credits, plural, other {# 积分}}的 AI 用量",
+            "trialStartsDetail": "今天 {zero}，{agents} 位同事和 {credits, plural, other {# 积分}}的 AI 用量",
             "proStartsDetail": "收取 {charge}，无限同事，每月 {credits, plural, other {# 积分}}",
             "restoreStarts": "开始恢复",
             "restoreDetail": "同事一分钟内回归",
@@ -203,9 +203,9 @@
         "variants": {
             "startTrial": {
                 "title": "开始免费试用",
-                "subtitle": "需要绑定银行卡，今天 $0。除非您提前取消，否则将于 {date} 收取 {price}。",
+                "subtitle": "需要绑定银行卡，今天 {zero}。除非您提前取消，否则将于 {date} 收取 {price}。",
                 "cta": "开始免费试用",
-                "footnote": "今天 0 美元。首次扣款日 {date} 的前一天我们会给您发邮件，您可一键取消。"
+                "footnote": "今天 {zero}。首次扣款日 {date} 的前一天我们会给您发邮件，您可一键取消。"
             },
             "trialCardless": {
                 "title": "升级到 Pro",
@@ -347,8 +347,8 @@
             "included": "包含",
             "includedValue": "{agents} 位同事和 {credits, plural, other {# 积分}}",
             "slots": "{count, plural, other {{provider} 席位 × #}}",
-            "slotPriceMonthly": "现在 $0，{date} 起 {amount}/月",
-            "slotPriceYearly": "现在 $0，{date} 起 {amount}/年",
+            "slotPriceMonthly": "现在 {zero}，{date} 起 {amount}/月",
+            "slotPriceYearly": "现在 {zero}，{date} 起 {amount}/年",
             "ends": "试用结束",
             "reminder": "邮件提醒",
             "firstCharge": "首次扣费",
@@ -864,8 +864,8 @@
     },
     "trialOffer": {
         "limitsDuringTrial": "试用期间可用 {agents} 位同事和 {credits, plural, other {# 积分}}。",
-        "chargeLine": "需要绑定银行卡，今天 $0。除非您提前取消，否则将于 {date} 收取 {price}。",
-        "cardlessLine": "无需银行卡，今天 $0。在 {date} 前添加银行卡，即可以 {price}/月继续使用。",
+        "chargeLine": "需要绑定银行卡，今天 {zero}。除非您提前取消，否则将于 {date} 收取 {price}。",
+        "cardlessLine": "无需银行卡，今天 {zero}。在 {date} 前添加银行卡，即可以 {price}/月继续使用。",
         "startTrial": "开始 {days} 天免费试用",
         "subscribe": "订阅 {price}/月",
         "billedToday": "今天开始计费。随时取消。",
@@ -1179,7 +1179,10 @@
                 "detailsTitle": "信息已保存",
                 "numberRemovedTitle": "号码已移除",
                 "detailsBody": "之后的发票将显示这些信息。"
-            }
+            },
+            "currency": "币种",
+            "currencyFrom": "从 {date} 的账单起以{currency, select, eur {欧元} other {美元}}计费。",
+            "currencyLocked": "{reason, select, pastDue {请先支付被拒的账单。} paused {请先恢复您的套餐。} canceling {请先恢复您的套餐。} scheduled {已安排了一项更改。} pending {有一笔付款仍在处理中。} discount {您的折扣使用当前币种。} credit {您还有当前币种的余额。} otherSubscription {另一项订阅使用当前币种。} other {请联系支持团队更改。}}"
         },
         "invoice": {
             "plan": "{brand} Pro",

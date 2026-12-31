@@ -1,5 +1,7 @@
 'use client'
 
+import { usePriceText } from '@/hooks/usePriceText'
+import { useCurrency } from '@rerun/ui/forms'
 import { formatDate } from '@rerun/i18n/format'
 import { useLocale, useTranslations } from 'next-intl'
 import { useState } from 'react'
@@ -14,7 +16,7 @@ import { PanelList } from '@/components/ui/panel-list'
 import { PanelRow } from '@/components/ui/panel-row'
 import { Skeleton } from '@/components/ui/skeleton'
 import { runPlanChange } from '@/ee/lib/billing/plan-payment'
-import { PLAN_PRICES_CENTS, type BillingInterval } from '@/ee/lib/billing/plans'
+import { addonPriceCents, type BillingInterval } from '@/ee/lib/billing/plans'
 import { useErrorText } from '@/hooks/useErrorText'
 import { appInfo } from '@/lib/apps/catalog'
 import { APP_ADDON_KEYS } from '@/lib/apps/types'
@@ -25,7 +27,7 @@ import { UsagePriceLabel } from '@/components/vault/UsagePriceLabel'
 import { openCreditSoldApp, useCreditSoldApps } from '@/components/vault/useCreditSoldApps'
 
 import { appSlotsOf, withAppSlots, type AppSlots } from '../app-slots'
-import { BilledFlow, PayFooter, SummaryRows, TermsConsent, UsdFlow, usd } from '../parts'
+import { BilledFlow, PayFooter, SummaryRows, TermsConsent, UsdFlow } from '../parts'
 import { usePlanQuote } from '../usePlanQuote'
 import { planBillCents } from './account'
 import { billingDate, Explain, Note, Panel, Stepper } from './bits'
@@ -54,6 +56,8 @@ export function AppSlotRows({
     limitsOf: (slug: SlotAppSlug, inUse: number | null) => SlotLimits
     onChange: (slug: SlotAppSlug, next: number) => void
 }) {
+    const { currency } = useCurrency()
+    const money = usePriceText()
     const t = useTranslations('billing.tiles.apps')
     const locale = useLocale()
     const creditSold = useCreditSoldApps()
@@ -65,7 +69,7 @@ export function AppSlotRows({
                 const freeUntil = slotsState?.overview?.subscriberTrialEndsAt ?? null
                 const limits = limitsOf(slug, inUse)
                 const { name } = appInfo(slug)
-                const price = usd(PLAN_PRICES_CENTS[interval][APP_ADDON_KEYS[slug]])
+                const price = money(addonPriceCents(APP_ADDON_KEYS[slug], interval, currency))
                 return (
                     <PanelRow
                         key={slug}
@@ -112,6 +116,7 @@ export function AppSlotRows({
 // One slot per account the coworkers use. Adding one is charged today for what is left of the period,
 // removing one takes effect at the renewal, and a slot an account fills cannot be removed.
 export function AppsPanel({ state, data, onDone }: PanelProps) {
+    const { currency } = useCurrency()
     const t = useTranslations('billing.tiles.apps')
     const locale = useLocale()
     const errorText = useErrorText()
@@ -133,7 +138,7 @@ export function AppsPanel({ state, data, onDone }: PanelProps) {
     const selection = { quantities: withAppSlots(state.quantities, slots), interval }
     const quote = usePlanQuote(selection, added > 0 && !trial)
     const changed = data.apps.filter(slug => slots[slug] !== current[slug])
-    const slotPrice = (slug: SlotAppSlug) => PLAN_PRICES_CENTS[interval][APP_ADDON_KEYS[slug]]
+    const slotPrice = (slug: SlotAppSlug) => addonPriceCents(APP_ADDON_KEYS[slug], interval, currency)
     const dueTodayCents = trial ? 0 : quote && quote !== 'loading' ? quote.dueTodayCents : null
 
     const limitsOf = (slug: SlotAppSlug, inUse: number | null): SlotLimits => ({
@@ -148,7 +153,7 @@ export function AppsPanel({ state, data, onDone }: PanelProps) {
         setError(null)
         if (trial) {
             for (const slug of changed) {
-                const result = await addAppSlotAction(slug, randomUuid())
+                const result = await addAppSlotAction(slug, randomUuid(), currency)
                 if (!result.ok) {
                     setSubmitting(false)
                     return setError(errorText(result))

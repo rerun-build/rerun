@@ -791,5 +791,9 @@
     "kimiSignInExpired": "Această conectare la Kimi a expirat. Obțineți un cod nou și conectați-vă din nou.",
     "kimiAccountAlreadyConnected": "Acest cont Kimi este deja conectat la acest spațiu de lucru.",
     "kimiSignInBusy": "Prea multe conectări la Kimi sunt în curs. Încercați din nou în câteva minute.",
-    "kimiRuntimeUnavailable": "Această mașină nu a putut porni conectarea la Kimi. Încercați din nou puțin mai târziu."
+    "kimiRuntimeUnavailable": "Această mașină nu a putut porni conectarea la Kimi. Încercați din nou puțin mai târziu.",
+    "currencyLocked": "Moneda nu poate fi schimbată acum. Reîncărcați pagina pentru a vedea de ce.",
+    "currencyChangeBusy": "O modificare este deja în curs. Încercați din nou într-un minut.",
+    "currencyChangeFailed": "Moneda nu a putut fi schimbată. Planul continuă ca înainte.",
+    "currencyChangeLost": "Abonamentul s-a oprit în timpul schimbării monedei. Abonați-vă din nou sau contactați asistența: nu s-a încasat nimic."
 }

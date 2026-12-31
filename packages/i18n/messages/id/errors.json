@@ -791,5 +791,9 @@
     "kimiSignInExpired": "Proses masuk Kimi ini kedaluwarsa. Minta kode baru dan masuk lagi.",
     "kimiAccountAlreadyConnected": "Akun Kimi ini sudah terhubung ke workspace ini.",
     "kimiSignInBusy": "Terlalu banyak proses masuk Kimi berlangsung. Coba lagi beberapa menit lagi.",
-    "kimiRuntimeUnavailable": "Mesin ini tidak dapat memulai proses masuk Kimi. Coba lagi nanti."
+    "kimiRuntimeUnavailable": "Mesin ini tidak dapat memulai proses masuk Kimi. Coba lagi nanti.",
+    "currencyLocked": "Mata uangmu tidak bisa diubah sekarang. Muat ulang halaman untuk melihat alasannya.",
+    "currencyChangeBusy": "Perubahan sedang berjalan. Coba lagi sebentar lagi.",
+    "currencyChangeFailed": "Mata uangmu tidak bisa diubah. Paketmu tetap berjalan seperti biasa.",
+    "currencyChangeLost": "Langgananmu berhenti saat mata uang diubah. Berlangganan lagi atau hubungi dukungan: tidak ada yang ditagih."
 }

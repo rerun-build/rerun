@@ -1,4 +1,3 @@
-import { PLAN_PRICES_CENTS } from '@rerun/contracts'
 
 import { saveAddonAction } from '@/app/api/_actions/addons.actions'
 import { disconnectAppConnectionAction } from '@/app/api/_actions/apps.actions'
@@ -24,9 +23,9 @@ let onTheHub: AddonView[] = [
         coworkers: TEAM.slice(0, 2).map((member, index) => ({ ...member, accountId: LINKEDIN_ACCOUNT, events: index === 0 ? ['message', 'invitationAccepted'] : ['message'] })),
         team: TEAM,
         rules: { askBeforePosting: true },
-        cost: { kind: 'monthly', cents: PLAN_PRICES_CENTS.monthly.linkedin_slot, unit: 'account' },
+        cost: { kind: 'monthly', slot: 'linkedin_slot', unit: 'account' },
     },
-    { slug: 'whatsapp', connected: false, accounts: [], coworkers: [], team: TEAM, rules: {}, cost: { kind: 'monthly', cents: PLAN_PRICES_CENTS.monthly.whatsapp_slot, unit: 'number' } },
+    { slug: 'whatsapp', connected: false, accounts: [], coworkers: [], team: TEAM, rules: {}, cost: { kind: 'monthly', slot: 'whatsapp_slot', unit: 'number' } },
     {
         slug: 'email',
         connected: true,

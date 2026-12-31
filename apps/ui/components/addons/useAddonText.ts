@@ -1,13 +1,16 @@
 'use client'
 
-import { coworkersUsing } from '@rerun/contracts'
-import { formatNumber } from '@rerun/i18n/format'
+import { addonPriceCents, coworkersUsing } from '@rerun/contracts'
+import { useCurrency } from '@rerun/ui/forms'
 import { useLocale, useTranslations } from 'next-intl'
+import { usePriceText } from '@/hooks/usePriceText'
 import { COWORKER_IS_ACCOUNT, type AddonAccount, type AddonCost, type AddonView } from './addon'
 
 export function useAddonText() {
     const t = useTranslations('addons')
     const locale = useLocale()
+    const money = usePriceText()
+    const { currency } = useCurrency()
 
     const coworkers = (addon: AddonView) => {
         const count = coworkersUsing(addon)
@@ -36,8 +39,7 @@ export function useAddonText() {
         cost: (cost: AddonCost | null) => {
             if (!cost) return null
             if (cost.kind !== 'monthly') return t(`cost.${cost.kind}`)
-            const price = formatNumber(cost.cents / 100, locale, { style: 'currency', currency: 'USD', maximumFractionDigits: 0 })
-            return t(`cost.monthly.${cost.unit}`, { price })
+            return t(`cost.monthly.${cost.unit}`, { price: money(addonPriceCents(cost.slot, 'monthly', currency)) })
         },
     }
 }

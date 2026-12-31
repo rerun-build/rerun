@@ -14,7 +14,7 @@
     "slots": {
         "footer": "<b>{used} de {total, plural, one {# vaga usada} other {# vagas usadas}}</b>, {description}",
         "subscriberTrial": "a primeira grátis até {date}, depois {price}",
-        "workspaceTrial": "US$ 0 durante o teste, depois {price} cada, além do seu plano Pro ({planPrice})",
+        "workspaceTrial": "{zero} durante o teste, depois {price} cada, além do seu plano Pro ({planPrice})",
         "paid": "{price} cada, cobrado com seu plano",
         "lifetime": "{price} cada, cobrado mensalmente",
         "lifetimeTrial": "grátis durante o teste, depois {price} cada",
@@ -26,7 +26,7 @@
             "detail": "Depois {price} por conta, cobrado com seu plano"
         },
         "workspaceTrial": {
-            "headline": "US$ 0 durante o teste",
+            "headline": "{zero} durante o teste",
             "detail": "Depois {price} por conta, além do seu plano Pro ({planPrice})"
         },
         "lifetimeTrial": {
@@ -49,8 +49,8 @@
     "connectHint": {
         "reconnect": "Entre de novo como {label}",
         "subscriberTrial": "Grátis por {days} dias, depois {price}",
-        "workspaceTrial": "US$ 0 durante o teste, depois {price} + plano Pro ({planPrice})",
-        "lifetimeTrial": "US$ 0 durante o teste, depois {price}",
+        "workspaceTrial": "{zero} durante o teste, depois {price} + plano Pro ({planPrice})",
+        "lifetimeTrial": "{zero} durante o teste, depois {price}",
         "default": "A conta com que seus coworkers agem"
     },
     "addSlot": {
@@ -121,7 +121,7 @@
         "freeSlot": "Vaga livre",
         "freeSlotHint": {
             "subscriberTrial": "Conecte uma conta, grátis por {days} dias",
-            "workspaceTrial": "Conecte uma conta, US$ 0 durante o teste",
+            "workspaceTrial": "Conecte uma conta, {zero} durante o teste",
             "default": "Conecte uma conta {provider} para preenchê-la"
         },
         "addAnother": "Adicionar outra conta",

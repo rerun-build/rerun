@@ -11,7 +11,6 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { Textarea } from '@/components/ui/textarea'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { CANCEL_COMEBACKS, cancelReasonTextSchema, pauseOfferEvent, trialAnswerFor, type CancelComeback, type CancelReason, type PauseMonths, type TrialAnswer } from '@/ee/lib/billing/cancel-flow'
-import { PLAN_CURRENCY } from '@/ee/lib/billing/plans'
 import { fireRerunConfetti } from '@/lib/confetti'
 import { ActivityIcon, BellIcon, CalendarClockIcon, CalendarIcon, CircleCheckIcon, CoinsIcon, HeartIcon, LockIcon, PauseIcon, ShieldCheckIcon } from '@/lib/icons'
 import { useSettingsStore } from '@/stores/settings.store'
@@ -19,7 +18,7 @@ import { useWorkspaceSettingsStore } from '@/stores/workspace-settings.store'
 import { cn } from '@/lib/utils'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { track } from '@rerun/analytics/client'
-import { formatAmount } from '@rerun/contracts'
+import { usePriceText } from '@/hooks/usePriceText'
 import { formatNumber } from '@rerun/i18n/format'
 import { OptionRow } from '@rerun/ui/chat'
 import { GlassStatus } from '@rerun/ui/primitives'
@@ -87,6 +86,7 @@ export type CancelFlowHeader = Header & { key: string; depth: number; onBack?: (
 
 export function CancelFlow({ state, activity, activityLoading, agentCount, creditLeftLabel, onRemind, onClaim, onCancel, onCheckReason, onResume, onClose, onStepChange, embedded }: CancelFlowProps) {
     const locale = useLocale()
+    const money = usePriceText()
     const t = useTranslations('billing')
     const firstStep: CancelStep = embedded?.firstStep ?? (state.reminderAt ? 'goodbye' : 'sunk')
     const stepper = useStepper(CANCEL_STEPS.length, CANCEL_STEPS.indexOf(firstStep))
@@ -238,7 +238,7 @@ export function CancelFlow({ state, activity, activityLoading, agentCount, credi
 
     const boardAgents = useMemo((): BoardAgent[] => (activity?.agents ?? []).map(({ key, name, connectorSlugs }) => ({ key, name, connectorSlugs })), [activity])
 
-    const sunk = sunkFigures({ t, trial, state, activity, agentCount, creditLeftLabel, locale })
+    const sunk = sunkFigures({ t, trial, paidLeft: money(state.paidLeftCents), activity, agentCount, creditLeftLabel, locale })
     const contentKey = `${step}-${outcome}`
 
     const onHeader = embedded?.onHeader
@@ -444,7 +444,7 @@ function offerCopyOf(t: BillingT, offer: NonNullable<CancelFlowState['offer']>, 
     }
 }
 
-function sunkFigures({ t, trial, state, activity, agentCount, creditLeftLabel, locale }: { t: BillingT; trial: boolean; state: CancelFlowState; activity: CancelFlowActivity | null; agentCount: number; creditLeftLabel: string; locale: string }): {
+function sunkFigures({ t, trial, paidLeft, activity, agentCount, creditLeftLabel, locale }: { t: BillingT; trial: boolean; paidLeft: string; activity: CancelFlowActivity | null; agentCount: number; creditLeftLabel: string; locale: string }): {
     value: string
     caption: string
     stats: SunkStat[]
@@ -453,7 +453,7 @@ function sunkFigures({ t, trial, state, activity, agentCount, creditLeftLabel, l
 
     if (!trial) {
         return {
-            value: formatAmount(state.paidLeftCents, PLAN_CURRENCY),
+            value: paidLeft,
             caption: t('cancel.sunk.paidCaption'),
             stats: [
                 { icon: CoinsIcon, label: t('cancel.sunk.creditsLeft'), value: creditLeftLabel },

@@ -14,7 +14,7 @@
     "slots": {
         "footer": "<b>Искористени {used} од {total, plural, one {# место} other {# места}}</b>, {description}",
         "subscriberTrial": "првото е бесплатно до {date}, потоа {price}",
-        "workspaceTrial": "$0 во пробниот период, потоа по {price} покрај твојот план Pro ({planPrice})",
+        "workspaceTrial": "{zero} во пробниот период, потоа по {price} покрај твојот план Pro ({planPrice})",
         "paid": "по {price}, се наплаќа со твојот план",
         "lifetime": "по {price}, се наплаќа месечно",
         "lifetimeTrial": "бесплатно во пробниот период, потоа по {price}",
@@ -26,7 +26,7 @@
             "detail": "Потоа {price} по сметка, се наплаќа со твојот план"
         },
         "workspaceTrial": {
-            "headline": "$0 во пробниот период",
+            "headline": "{zero} во пробниот период",
             "detail": "Потоа {price} по сметка, покрај твојот план Pro ({planPrice})"
         },
         "lifetimeTrial": {
@@ -49,8 +49,8 @@
     "connectHint": {
         "reconnect": "Најави се повторно како {label}",
         "subscriberTrial": "Бесплатно {days} дена, потоа {price}",
-        "workspaceTrial": "$0 во пробниот период, потоа {price} + план Pro ({planPrice})",
-        "lifetimeTrial": "$0 во пробниот период, потоа {price}",
+        "workspaceTrial": "{zero} во пробниот период, потоа {price} + план Pro ({planPrice})",
+        "lifetimeTrial": "{zero} во пробниот период, потоа {price}",
         "default": "Сметката со која дејствуваат твоите колеги"
     },
     "addSlot": {
@@ -121,7 +121,7 @@
         "freeSlot": "Слободно место",
         "freeSlotHint": {
             "subscriberTrial": "Поврзи сметка, бесплатно {days} дена",
-            "workspaceTrial": "Поврзи сметка, $0 во пробниот период",
+            "workspaceTrial": "Поврзи сметка, {zero} во пробниот период",
             "default": "Поврзи {provider} сметка за да го пополниш"
         },
         "addAnother": "Додај друга сметка",

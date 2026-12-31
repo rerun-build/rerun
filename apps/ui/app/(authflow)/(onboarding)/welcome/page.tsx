@@ -1,3 +1,4 @@
+import { WorkspaceCurrency } from '@/components/layout/WorkspaceCurrency'
 import { cleanWorkTools } from '@/lib/onboarding/work-tools'
 import type { Metadata } from 'next'
 import { getTranslations } from 'next-intl/server'
@@ -68,25 +69,27 @@ export default async function WelcomePage({ searchParams }: { searchParams: Prom
 
     return (
         <SessionProvider hostScope={await requestHostScope()}>
-            <WelcomeFlow
-                initialStep={state.step}
-                afterQuestions={BILLING_ENABLED && !isSubscriptionEntitled(ctx.workspace.subscription_status) ? 'trial' : 'engine'}
-                initial={{
-                    sector: sectorById(answers.onboarding?.sector)?.id ?? null,
-                    sectorLabel: answers.onboarding?.industryLabel ?? '',
-                    industry,
-                    view: answers.onboarding?.view ?? 'simple',
-                    invites: (pending ?? []).map(invite => ({ email: invite.email })),
-                    tools: cleanWorkTools(answers.tools ?? []),
-                    forClients: answers.onboarding?.forClients ?? null,
-                }}
-                starterRoles={starterRoles}
-                firstName={state.firstName}
-                next={next}
-                waitlisted={waitlisted}
-                canSwitchWorkspace={canSwitchWorkspace}
-                userCount={userCount}
-            />
+            <WorkspaceCurrency>
+                <WelcomeFlow
+                    initialStep={state.step}
+                    afterQuestions={BILLING_ENABLED && !isSubscriptionEntitled(ctx.workspace.subscription_status) ? 'trial' : 'engine'}
+                    initial={{
+                        sector: sectorById(answers.onboarding?.sector)?.id ?? null,
+                        sectorLabel: answers.onboarding?.industryLabel ?? '',
+                        industry,
+                        view: answers.onboarding?.view ?? 'simple',
+                        invites: (pending ?? []).map(invite => ({ email: invite.email })),
+                        tools: cleanWorkTools(answers.tools ?? []),
+                        forClients: answers.onboarding?.forClients ?? null,
+                    }}
+                    starterRoles={starterRoles}
+                    firstName={state.firstName}
+                    next={next}
+                    waitlisted={waitlisted}
+                    canSwitchWorkspace={canSwitchWorkspace}
+                    userCount={userCount}
+                />
+            </WorkspaceCurrency>
             <WorkspaceSwitchLoader />
         </SessionProvider>
     )

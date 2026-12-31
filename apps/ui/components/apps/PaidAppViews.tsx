@@ -24,7 +24,7 @@ import { usePaidAppsStore } from '@/stores/paid-apps.store'
 import { cn } from '@/lib/utils'
 import { PaidAppCapabilities, PaidAppHero } from './PaidAppHero'
 import { AddSlotConfirm, ConnectConfirm } from './SlotConfirms'
-import { blockedReason, disconnectDescriptionKey, freeSlotHint, managedAskMore, offer, planPriceLabel, slotPriceLabel, slotsDescription, slotTotal, workspaceBlockedReason, type AppsTranslator } from './paid-app-copy'
+import { blockedReason, disconnectDescriptionKey, freeSlotHint, managedAskMore, offer, planPriceLabel, slotPriceLabel, slotsDescription, slotTotal, workspaceBlockedReason, zeroLabel, type AppsTranslator } from './paid-app-copy'
 
 // The screens every paid app shares in its dialog: what it does before the first account, the
 // accounts and slots, the drilled-in page header, the success. Each app adds its own sign-in.
@@ -61,8 +61,8 @@ function ConnectHint({ overview, reconnectLabel }: { overview: AppsOverview | nu
     const t = useTranslations('apps')
     if (reconnectLabel) return t('connectHint.reconnect', { label: reconnectLabel })
     if (overview?.allowance === 'subscriber_trial') return t('connectHint.subscriberTrial', { days: TRIAL_DAYS, price: slotPriceLabel(t, overview) })
-    if (overview?.allowance === 'workspace_trial_slot' && overview.lifetime) return t('connectHint.lifetimeTrial', { price: slotPriceLabel(t, overview) })
-    if (overview?.allowance === 'workspace_trial_slot') return t('connectHint.workspaceTrial', { price: slotPriceLabel(t, overview), planPrice: planPriceLabel(t, overview) })
+    if (overview?.allowance === 'workspace_trial_slot' && overview.lifetime) return t('connectHint.lifetimeTrial', { zero: zeroLabel(overview), price: slotPriceLabel(t, overview) })
+    if (overview?.allowance === 'workspace_trial_slot') return t('connectHint.workspaceTrial', { zero: zeroLabel(overview), price: slotPriceLabel(t, overview), planPrice: planPriceLabel(t, overview) })
     return t('connectHint.default')
 }
 

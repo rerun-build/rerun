@@ -63,7 +63,7 @@ type AddonRules = {
     callsAtOnce?: { calls: number; machine: MachineSize }
 }
 
-export type AddonCost = { kind: 'free' } | { kind: 'included' } | { kind: 'monthly'; cents: number; unit: 'account' | 'number' } | { kind: 'credits'; rates: { key: AddonRateKey; credits: number }[] }
+export type AddonCost = { kind: 'free' } | { kind: 'included' } | { kind: 'monthly'; slot: 'linkedin_slot' | 'whatsapp_slot'; unit: 'account' | 'number' } | { kind: 'credits'; rates: { key: AddonRateKey; credits: number }[] }
 
 export type AddonView = {
     slug: AddonSlug

@@ -1,20 +1,21 @@
 'use client'
 
+import { usePriceText } from '@/hooks/usePriceText'
+import { useCurrency } from '@rerun/ui/forms'
 import { BorderBeam } from '@rerun/ui'
 import { Badge } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
 
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
-import { MACHINE_PRICES_CENTS, MACHINE_SIZES, MACHINE_SPECS, MAX_STORAGE_PACKS, PLAN_PRICES_CENTS, STORAGE_PACK_GIB, type BillingInterval, type MachineSize } from '@/ee/lib/billing/plans'
+import { MACHINE_SIZES, MACHINE_SPECS, MAX_STORAGE_PACKS, STORAGE_PACK_GIB, addonPriceCents, machinePriceCents, type BillingInterval, type Currency, type MachineSize } from '@/ee/lib/billing/plans'
 import { cn } from '@/lib/utils'
 
-import { usd } from '../parts'
 import { Stepper, TILE_FRAME } from '../tiles/bits'
 
 // What a size costs a month on top of the plan, a yearly plan's brought back to one month.
-function monthlyExtraCents(size: MachineSize, interval: BillingInterval): number {
-    if (size === 'small') return 0
-    return interval === 'yearly' ? Math.round(MACHINE_PRICES_CENTS.yearly[size] / 12) : MACHINE_PRICES_CENTS.monthly[size]
+function monthlyExtraCents(size: MachineSize, interval: BillingInterval, currency: Currency): number {
+    const cents = machinePriceCents(size, interval, currency)
+    return interval === 'yearly' ? Math.round(cents / 12) : cents
 }
 
 // The sizes side by side, or stacked with their figures on one line in a narrow column, the current
@@ -35,13 +36,15 @@ export function MachineSizeCards({
     unavailable?: Partial<Record<MachineSize, string>>
     disabledReason?: string
 }) {
+    const { currency } = useCurrency()
+    const money = usePriceText()
     const t = useTranslations('billing.machine')
     const tSize = useTranslations('billing.machine.sizes')
     return (
         <div className="grid gap-2 @md:grid-cols-3">
             {MACHINE_SIZES.map(size => {
                 const spec = MACHINE_SPECS[size]
-                const extra = monthlyExtraCents(size, interval)
+                const extra = monthlyExtraCents(size, interval, currency)
                 const reason = disabledReason ?? unavailable?.[size]
                 const picked = size === selected
                 return (
@@ -66,7 +69,7 @@ export function MachineSizeCards({
                                         </Badge>
                                     )}
                                 </span>
-                                <span className="text-sm tabular-nums @md:w-full">{extra ? t(interval === 'yearly' ? 'extraYearly' : 'extraMonthly', { amount: usd(extra) }) : t('included')}</span>
+                                <span className="text-sm tabular-nums @md:w-full">{extra ? t(interval === 'yearly' ? 'extraYearly' : 'extraMonthly', { amount: money(extra) }) : t('included')}</span>
                             </span>
                             <span className="flex flex-wrap gap-x-3 gap-y-0.5 text-xs text-muted-foreground tabular-nums @md:flex-col">
                                 <span>{t('specs.disk', { gb: spec.diskGib })}</span>
@@ -84,13 +87,15 @@ export function MachineSizeCards({
 
 // Storage on top of any size, by packs of 50 GB. `minPacks` is what the data on the machine needs.
 export function StorageRow({ packs, onChange, interval, minPacks = 0, lessReason, disabledReason }: { packs: number; onChange: (packs: number) => void; interval: BillingInterval; minPacks?: number; lessReason?: string; disabledReason?: string }) {
+    const { currency } = useCurrency()
+    const money = usePriceText()
     const t = useTranslations('billing.machine.storage')
-    const packCents = interval === 'yearly' ? Math.round(PLAN_PRICES_CENTS.yearly.storage_pack / 12) : PLAN_PRICES_CENTS.monthly.storage_pack
+    const packCents = interval === 'yearly' ? Math.round(addonPriceCents('storage_pack', 'yearly', currency) / 12) : addonPriceCents('storage_pack', 'monthly', currency)
     return (
         <div className={cn('flex flex-wrap items-center gap-3 px-4 py-3', TILE_FRAME)}>
             <div className="min-w-0 flex-1 basis-48">
                 <p className="text-sm font-medium">{t('title')}</p>
-                <p className="text-xs text-muted-foreground tabular-nums">{t('line', { gb: STORAGE_PACK_GIB, amount: usd(packCents) })}</p>
+                <p className="text-xs text-muted-foreground tabular-nums">{t('line', { gb: STORAGE_PACK_GIB, amount: money(packCents) })}</p>
             </div>
             <TooltipDisabledReason reason={disabledReason}>
                 <Stepper

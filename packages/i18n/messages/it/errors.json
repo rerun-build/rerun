@@ -791,5 +791,9 @@
     "kimiSignInExpired": "Questo accesso a Kimi è scaduto. Ottieni un nuovo codice e accedi di nuovo.",
     "kimiAccountAlreadyConnected": "Questo account Kimi è già collegato a questo workspace.",
     "kimiSignInBusy": "Ci sono troppi accessi a Kimi in corso. Riprova tra qualche minuto.",
-    "kimiRuntimeUnavailable": "Questa macchina non ha potuto avviare l'accesso a Kimi. Riprova tra un po'."
+    "kimiRuntimeUnavailable": "Questa macchina non ha potuto avviare l'accesso a Kimi. Riprova tra un po'.",
+    "currencyLocked": "Ora non puoi cambiare valuta. Ricarica la pagina per vedere il motivo.",
+    "currencyChangeBusy": "Una modifica è già in corso. Riprova tra un minuto.",
+    "currencyChangeFailed": "Non è stato possibile cambiare valuta. Il tuo piano continua come prima.",
+    "currencyChangeLost": "Il tuo abbonamento si è fermato durante il cambio di valuta. Abbonati di nuovo o contatta l’assistenza: non è stato addebitato nulla."
 }

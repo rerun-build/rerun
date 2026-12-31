@@ -14,7 +14,7 @@
     "slots": {
         "footer": "<b>Využito {used} z {total, plural, one {# slotu} few {# slotů} many {# slotu} other {# slotů}}</b>, {description}",
         "subscriberTrial": "první zdarma do {date}, pak {price}",
-        "workspaceTrial": "během zkušebního období 0 $, pak {price} za každý k tvému tarifu Pro ({planPrice})",
+        "workspaceTrial": "během zkušebního období {zero}, pak {price} za každý k tvému tarifu Pro ({planPrice})",
         "paid": "{price} za každý, účtováno s tarifem",
         "lifetime": "{price} za každý, účtováno měsíčně",
         "lifetimeTrial": "během zkušebního období zdarma, pak {price} za každý",
@@ -26,7 +26,7 @@
             "detail": "Pak {price} za účet, účtováno s tarifem"
         },
         "workspaceTrial": {
-            "headline": "Během zkušebního období 0 $",
+            "headline": "Během zkušebního období {zero}",
             "detail": "Pak {price} za účet k tvému tarifu Pro ({planPrice})"
         },
         "lifetimeTrial": {
@@ -49,8 +49,8 @@
     "connectHint": {
         "reconnect": "Přihlas se znovu jako {label}",
         "subscriberTrial": "{days} dní zdarma, pak {price}",
-        "workspaceTrial": "Ve zkušebním období 0 $, pak {price} + tarif Pro ({planPrice})",
-        "lifetimeTrial": "Během zkušebního období 0 $, pak {price}",
+        "workspaceTrial": "Ve zkušebním období {zero}, pak {price} + tarif Pro ({planPrice})",
+        "lifetimeTrial": "Během zkušebního období {zero}, pak {price}",
         "default": "Účet, pod kterým jednají tvoji kolegové"
     },
     "addSlot": {
@@ -121,7 +121,7 @@
         "freeSlot": "Volný slot",
         "freeSlotHint": {
             "subscriberTrial": "Připoj účet, {days} dní zdarma",
-            "workspaceTrial": "Připoj účet, ve zkušebním období za 0 $",
+            "workspaceTrial": "Připoj účet, ve zkušebním období za {zero}",
             "default": "Obsaď ho připojením účtu {provider}"
         },
         "addAnother": "Přidat další účet",

@@ -185,14 +185,14 @@
             "trialEndsProStarts": "Deneme biter, Pro başlar",
             "chargedToday": "Bugün <billed></billed> tahsil edilir, sınırsız coworker",
             "trialRunning": "Deneme sürüyor",
-            "zeroToday": "Bugün $0",
+            "zeroToday": "Bugün {zero}",
             "trialEnds": "Deneme biter",
             "nothingCharged": "Ücret alınmaz",
             "reminder": "E-postayla hatırlatma",
             "reminderDetail": "Sakin karar vermeniz için bir gün önce",
             "firstCharge": "{charge}, önce iptal ederseniz ücretsiz",
             "trialStarts": "Deneme başlar",
-            "trialStartsDetail": "Bugün $0, {agents} coworker ve {credits, plural, one {# kredi} other {# kredi}} yapay zeka kullanımı",
+            "trialStartsDetail": "Bugün {zero}, {agents} coworker ve {credits, plural, one {# kredi} other {# kredi}} yapay zeka kullanımı",
             "proStartsDetail": "{charge} tahsil edilir, sınırsız coworker ve ayda {credits, plural, one {# kredi} other {# kredi}}",
             "restoreStarts": "Geri yükleme başlar",
             "restoreDetail": "Coworker'lar bir dakikada geri gelir",
@@ -203,9 +203,9 @@
         "variants": {
             "startTrial": {
                 "title": "Ücretsiz denemenizi başlatın",
-                "subtitle": "Kart gerekli, bugün $0. Öncesinde iptal etmezseniz {date} tarihinde {price} tahsil edilir.",
+                "subtitle": "Kart gerekli, bugün {zero}. Öncesinde iptal etmezseniz {date} tarihinde {price} tahsil edilir.",
                 "cta": "Ücretsiz denemeyi başlat",
-                "footnote": "Bugün 0 $. {date} tarihindeki ilk tahsilattan bir gün önce size e-posta göndeririz, tek tıkla iptal edersiniz."
+                "footnote": "Bugün {zero}. {date} tarihindeki ilk tahsilattan bir gün önce size e-posta göndeririz, tek tıkla iptal edersiniz."
             },
             "trialCardless": {
                 "title": "Pro'ya geçin",
@@ -347,8 +347,8 @@
             "included": "Dahil",
             "includedValue": "{agents} coworker ve {credits, plural, one {# kredi} other {# kredi}}",
             "slots": "{count, plural, one {{provider} yeri × #} other {{provider} yeri × #}}",
-            "slotPriceMonthly": "Şimdi $0, {date} itibarıyla {amount}/ay",
-            "slotPriceYearly": "Şimdi $0, {date} itibarıyla {amount}/yıl",
+            "slotPriceMonthly": "Şimdi {zero}, {date} itibarıyla {amount}/ay",
+            "slotPriceYearly": "Şimdi {zero}, {date} itibarıyla {amount}/yıl",
             "ends": "Deneme biter",
             "reminder": "E-postayla hatırlatma",
             "firstCharge": "İlk tahsilat",
@@ -864,8 +864,8 @@
     },
     "trialOffer": {
         "limitsDuringTrial": "Deneme boyunca {agents} coworker ve {credits, plural, one {# kredi} other {# kredi}}.",
-        "chargeLine": "Kart gerekli, bugün $0. Öncesinde iptal etmezseniz {date} tarihinde {price} tahsil edilir.",
-        "cardlessLine": "Kart gerekmez, bugün $0. Ayda {price} ile devam etmek için {date} tarihinden önce bir kart ekleyin.",
+        "chargeLine": "Kart gerekli, bugün {zero}. Öncesinde iptal etmezseniz {date} tarihinde {price} tahsil edilir.",
+        "cardlessLine": "Kart gerekmez, bugün {zero}. Ayda {price} ile devam etmek için {date} tarihinden önce bir kart ekleyin.",
         "startTrial": "{days} günlük ücretsiz denemenizi başlatın",
         "subscribe": "Abone ol: {price}/ay",
         "billedToday": "Bugün faturalandırılır. İstediğiniz zaman iptal edin.",
@@ -1179,7 +1179,10 @@
                 "detailsTitle": "Bilgiler kaydedildi",
                 "numberRemovedTitle": "Numara kaldırıldı",
                 "detailsBody": "Sonraki faturalarınızda yer alır."
-            }
+            },
+            "currency": "Para birimi",
+            "currencyFrom": "{date} tarihli faturandan itibaren {currency, select, eur {avro} other {ABD doları}}.",
+            "currencyLocked": "{reason, select, pastDue {Önce reddedilen faturayı öde.} paused {Önce planını devam ettir.} canceling {Önce planını devam ettir.} scheduled {Zaten planlanmış bir değişiklik var.} pending {Bir ödeme hâlâ işleniyor.} discount {İndirimin mevcut para biriminde.} credit {Mevcut para biriminde bakiyen var.} otherSubscription {Başka bir abonelik mevcut para biriminde.} other {Değiştirmek için desteğe yaz.}}"
         },
         "invoice": {
             "plan": "{brand} Pro",

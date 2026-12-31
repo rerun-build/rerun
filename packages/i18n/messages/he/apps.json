@@ -14,7 +14,7 @@
     "slots": {
         "footer": "<b>נוצלו {used} מתוך {total, plural, one {משבצת אחת} two {2 משבצות} other {# משבצות}}</b>, {description}",
         "subscriberTrial": "הראשונה בחינם עד {date}, ואז {price}",
-        "workspaceTrial": "$0 בתקופת הניסיון, ואז {price} לכל אחת בנוסף לתוכנית Pro שלך ({planPrice})",
+        "workspaceTrial": "{zero} בתקופת הניסיון, ואז {price} לכל אחת בנוסף לתוכנית Pro שלך ({planPrice})",
         "paid": "{price} לכל אחת, בחיוב עם התוכנית שלך",
         "lifetime": "{price} לכל אחת, בחיוב חודשי",
         "lifetimeTrial": "בחינם בתקופת הניסיון, ואז {price} לכל אחת",
@@ -26,7 +26,7 @@
             "detail": "לאחר מכן {price} לחשבון, בחיוב עם התוכנית שלך"
         },
         "workspaceTrial": {
-            "headline": "$0 בתקופת הניסיון",
+            "headline": "{zero} בתקופת הניסיון",
             "detail": "לאחר מכן {price} לחשבון, בנוסף לתוכנית Pro שלך ({planPrice})"
         },
         "lifetimeTrial": {
@@ -49,8 +49,8 @@
     "connectHint": {
         "reconnect": "להתחבר שוב בתור {label}",
         "subscriberTrial": "בחינם למשך {days} ימים, ואז {price}",
-        "workspaceTrial": "$0 בתקופת הניסיון, ואז {price} + תוכנית Pro ({planPrice})",
-        "lifetimeTrial": "$0 בתקופת הניסיון, ואז {price}",
+        "workspaceTrial": "{zero} בתקופת הניסיון, ואז {price} + תוכנית Pro ({planPrice})",
+        "lifetimeTrial": "{zero} בתקופת הניסיון, ואז {price}",
         "default": "החשבון שבו העמיתים שלך פועלים"
     },
     "addSlot": {
@@ -121,7 +121,7 @@
         "freeSlot": "משבצת פנויה",
         "freeSlotHint": {
             "subscriberTrial": "לחבר חשבון, בחינם למשך {days} ימים",
-            "workspaceTrial": "לחבר חשבון, $0 בתקופת הניסיון",
+            "workspaceTrial": "לחבר חשבון, {zero} בתקופת הניסיון",
             "default": "לחבר חשבון {provider} כדי למלא אותה"
         },
         "addAnother": "להוסיף חשבון נוסף",

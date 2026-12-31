@@ -185,14 +185,14 @@
             "trialEndsProStarts": "תקופת הניסיון מסתיימת, Pro מתחיל",
             "chargedToday": "<billed></billed> בחיוב היום, עמיתים ללא הגבלה",
             "trialRunning": "תקופת הניסיון פעילה",
-            "zeroToday": "$0 היום",
+            "zeroToday": "{zero} היום",
             "trialEnds": "תקופת הניסיון מסתיימת",
             "nothingCharged": "שום חיוב",
             "reminder": "תזכורת באימייל",
             "reminderDetail": "יום לפני, כדי להחליט בנחת",
             "firstCharge": "{charge}, אפשר לבטל לפני ולא לשלם כלום",
             "trialStarts": "תקופת הניסיון מתחילה",
-            "trialStartsDetail": "$0 היום, {agents} עמיתים ו-{credits, plural, one {קרדיט אחד} two {# קרדיטים} other {# קרדיטים}} לשימוש ב-AI",
+            "trialStartsDetail": "{zero} היום, {agents} עמיתים ו-{credits, plural, one {קרדיט אחד} two {# קרדיטים} other {# קרדיטים}} לשימוש ב-AI",
             "proStartsDetail": "חיוב של {charge}, עמיתים ללא הגבלה ו-{credits, plural, one {קרדיט אחד} two {# קרדיטים} other {# קרדיטים}} בחודש",
             "restoreStarts": "השחזור מתחיל",
             "restoreDetail": "העמיתים חוזרים תוך דקה",
@@ -203,9 +203,9 @@
         "variants": {
             "startTrial": {
                 "title": "להתחיל את תקופת הניסיון החינמית",
-                "subtitle": "נדרש כרטיס, $0 היום. חיוב של {price} ב-{date} אלא אם מבטלים לפני כן.",
+                "subtitle": "נדרש כרטיס, {zero} היום. חיוב של {price} ב-{date} אלא אם מבטלים לפני כן.",
                 "cta": "להתחיל תקופת ניסיון חינם",
-                "footnote": "0 $ היום. נשלח לך אימייל יום לפני החיוב הראשון ב-{date}, ואפשר לבטל בלחיצה אחת."
+                "footnote": "{zero} היום. נשלח לך אימייל יום לפני החיוב הראשון ב-{date}, ואפשר לבטל בלחיצה אחת."
             },
             "trialCardless": {
                 "title": "לשדרג ל-Pro",
@@ -347,8 +347,8 @@
             "included": "כלול",
             "includedValue": "{agents} עמיתים ו-{credits, plural, one {קרדיט אחד} two {# קרדיטים} other {# קרדיטים}}",
             "slots": "{count, plural, one {משבצת {provider} × #} two {משבצות {provider} × #} other {משבצות {provider} × #}}",
-            "slotPriceMonthly": "$0 עכשיו, {amount}/חודש מ-{date}",
-            "slotPriceYearly": "$0 עכשיו, {amount}/שנה מ-{date}",
+            "slotPriceMonthly": "{zero} עכשיו, {amount}/חודש מ-{date}",
+            "slotPriceYearly": "{zero} עכשיו, {amount}/שנה מ-{date}",
             "ends": "תקופת הניסיון מסתיימת",
             "reminder": "תזכורת באימייל",
             "firstCharge": "החיוב הראשון",
@@ -864,8 +864,8 @@
     },
     "trialOffer": {
         "limitsDuringTrial": "{agents} עמיתים ו-{credits, plural, one {קרדיט אחד} two {# קרדיטים} other {# קרדיטים}} בתקופת הניסיון.",
-        "chargeLine": "נדרש כרטיס, $0 היום. חיוב של {price} ב-{date} אלא אם מבטלים לפני כן.",
-        "cardlessLine": "לא נדרש כרטיס, $0 היום. יש להוסיף כרטיס לפני {date} כדי להמשיך ב-{price}/חודש.",
+        "chargeLine": "נדרש כרטיס, {zero} היום. חיוב של {price} ב-{date} אלא אם מבטלים לפני כן.",
+        "cardlessLine": "לא נדרש כרטיס, {zero} היום. יש להוסיף כרטיס לפני {date} כדי להמשיך ב-{price}/חודש.",
         "startTrial": "להתחיל תקופת ניסיון חינם של {days} ימים",
         "subscribe": "להירשם ב-{price}/חודש",
         "billedToday": "חיוב היום. אפשר לבטל בכל עת.",
@@ -1179,7 +1179,10 @@
                 "detailsTitle": "הפרטים נשמרו",
                 "numberRemovedTitle": "המספר הוסר",
                 "detailsBody": "הם יופיעו בחשבוניות הבאות שלך."
-            }
+            },
+            "currency": "מטבע",
+            "currencyFrom": "{currency, select, eur {באירו} other {בדולר אמריקאי}} החל מהחשבונית של {date}.",
+            "currencyLocked": "{reason, select, pastDue {צריך קודם לשלם את החשבונית שנדחתה.} paused {צריך קודם לחדש את התוכנית.} canceling {צריך קודם לחדש את התוכנית.} scheduled {כבר מתוכנן שינוי.} pending {תשלום עדיין בעיבוד.} discount {ההנחה שלך במטבע הנוכחי.} credit {נשארה לך יתרה במטבע הנוכחי.} otherSubscription {מינוי אחר הוא במטבע הנוכחי.} other {אפשר לפנות לתמיכה כדי לשנות.}}"
         },
         "invoice": {
             "plan": "{brand} Pro",

@@ -1,5 +1,7 @@
 'use client'
 
+import { usePriceText } from '@/hooks/usePriceText'
+import { useCurrency } from '@rerun/ui/forms'
 import { useErrorText } from '@/hooks/useErrorText'
 import { useTranslations } from 'next-intl'
 import { toast } from 'sonner'
@@ -17,8 +19,7 @@ import { useBillingStore } from '@/stores/billing.store'
 import { useWorkspaceSettingsStore } from '@/stores/workspace-settings.store'
 import { BorderBeam } from '@rerun/ui'
 import { ArrowRightIcon, CheckIcon, CoinsIcon, CreditCardIcon, KeyIcon, LinkIcon, PauseIcon, Play, ZapOffIcon } from '@/lib/icons'
-import { usd } from '@/ee/components/dialogs/billing/parts'
-import { BASE_PLAN_CREDITS, TRIAL_CREDITS, ZERO_QUANTITIES, planPriceCents } from '@/ee/lib/billing/plans'
+import { BASE_PLAN_CREDITS, TRIAL_CREDITS, INCLUDED_MACHINE_SIZE, ZERO_QUANTITIES, planPriceCents } from '@/ee/lib/billing/plans'
 import { NOTICE_PERKS } from '@/ee/lib/billing/pro-perks'
 
 type SubscriptionProvider = 'claude' | 'codex'
@@ -318,6 +319,8 @@ function LifetimeNotice({ onConnectProvider, ownConnection, claudePlanOffered }:
 }
 
 function TrialUpgradeNotice({ coworker, onPaid, resuming, onResumeNow, onConnectProvider, ownConnection }: TrialUpgrade & { onConnectProvider?: (provider: SubscriptionProvider) => void; ownConnection?: BudgetNoticeOwnConnection }) {
+    const { currency } = useCurrency()
+    const money = usePriceText()
     const t = useTranslations('chat.budget')
     const tPerks = useTranslations('billing.perks.headlines')
     const openBilling = useBillingStore(s => s.openBilling)
@@ -340,7 +343,7 @@ function TrialUpgradeNotice({ coworker, onPaid, resuming, onResumeNow, onConnect
         )
     }
 
-    const monthly = usd(planPriceCents(ZERO_QUANTITIES, 'monthly'))
+    const monthly = money(planPriceCents(ZERO_QUANTITIES, 'monthly', INCLUDED_MACHINE_SIZE, currency))
     return (
         <div className="relative mb-2 space-y-3 overflow-hidden rounded-lg px-4 pt-3 pb-4">
             <BorderBeam animated pattern="arcs" tone="red" glow width={1} duration={7} />

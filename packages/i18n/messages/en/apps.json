@@ -3,7 +3,7 @@
         "linkedToRerun": "Accessible label of a picture of the app's logo linked to Rerun's. {provider} is the app's brand (LinkedIn, WhatsApp).",
         "slots.footer": "Footer of the list of accounts. {description} is one of the slots.* sentences, starting lower case.",
         "slots.subscriberTrial": "Starts lower case: it follows a comma in slots.footer.",
-        "slots.workspaceTrial": "Starts lower case: it follows a comma in slots.footer. {planPrice} is the price of the Pro plan with its period (\"$29/mo\"), {price} the price of one slot (\"$9/mo\"): the slot is billed on top of the plan once the trial ends.",
+        "slots.workspaceTrial": "Starts lower case: it follows a comma in slots.footer. {planPrice} is the price of the Pro plan with its period (\"$29/mo\"), {price} the price of one slot (\"$9/mo\"): the slot is billed on top of the plan once the trial ends. {zero} is the amount zero in the person's currency (\"$0\", \"€0\").",
         "slots.paid": "Starts lower case: it follows a comma in slots.footer.",
         "accounts.status.needsReconnect": "Badge of an account the app signed out.",
         "accounts.freeSlot": "Title of an empty, already paid place for one more account.",
@@ -16,15 +16,17 @@
         "whatsapp.link.onPhone": "{phone} is the phone number being linked.",
         "slotPrice.monthly": "A price per month: one account slot, or the plan itself. {price} is already formatted (\"$9\").",
         "offer.workspaceTrial.detail": "{planPrice} is the price of the Pro plan with its period (\"$29/mo\"), {price} the price of one slot (\"$9/mo\"): the slot is billed on top of the plan once the trial ends.",
-        "connectHint.workspaceTrial": "{planPrice} is the price of the Pro plan with its period (\"$29/mo\"), {price} the price of one slot (\"$9/mo\"): the slot is billed on top of the plan once the trial ends.",
-        "connectHint.lifetimeTrial": "A lifetime workspace during the trial of its slots subscription: it has no Pro plan, so none is named. {price} is the price of one slot with its period (\"$9/mo\").",
+        "connectHint.workspaceTrial": "{planPrice} is the price of the Pro plan with its period (\"$29/mo\"), {price} the price of one slot (\"$9/mo\"): the slot is billed on top of the plan once the trial ends. {zero} is the amount zero in the person's currency (\"$0\", \"€0\").",
+        "connectHint.lifetimeTrial": "A lifetime workspace during the trial of its slots subscription: it has no Pro plan, so none is named. {price} is the price of one slot with its period (\"$9/mo\"). {zero} is the amount zero in the person's currency (\"$0\", \"€0\").",
         "resumeSlot.title": "Confirmation shown when an account is connected while the customer's slots are set to end: they stay, and so does their monthly charge. {count} is how many slots stay, all apps together.",
         "resumeSlot.description": "\"It\" and \"they\" are the slots. {date} is the day they were going to end, {price} what the {count} slots cost together with the period (\"$18/mo\"), charged again from that day.",
         "managed.slots": "End of the sentence \"2 of 3 slots used, given by {organization}\". {organization} is the agency that runs the client workspace and gives it its WhatsApp/LinkedIn accounts.",
         "managed.askMore": "{organization} is the agency (white-label partner) that runs this workspace: only it can add a paid app account.",
         "accounts.summary.telegramIn": "Under a coworker's name in the Telegram list: {username} is its bot's Telegram username (without @), {count} how many Telegram chats the bot is in.",
         "accounts.disconnectDescriptionSlack": "Confirmation shown before taking an AI coworker out of the customer's Slack.",
-        "accounts.disconnectDescriptionTelegram": "Confirmation shown before taking an AI coworker off Telegram."
+        "accounts.disconnectDescriptionTelegram": "Confirmation shown before taking an AI coworker off Telegram.",
+        "offer.workspaceTrial.headline": "{zero} is the amount zero in the person's currency (\"$0\", \"€0\").",
+        "accounts.freeSlotHint.workspaceTrial": "{zero} is the amount zero in the person's currency (\"$0\", \"€0\")."
     },
     "linkedToRerun": "{provider} linked to {brand}",
     "slotPrice": {
@@ -41,7 +43,7 @@
     "slots": {
         "footer": "<b>{used} of {total, plural, one {# slot} other {# slots}} used</b>, {description}",
         "subscriberTrial": "first one free until {date}, then {price}",
-        "workspaceTrial": "$0 during your trial, then {price} each on top of your Pro plan ({planPrice})",
+        "workspaceTrial": "{zero} during your trial, then {price} each on top of your Pro plan ({planPrice})",
         "paid": "{price} each, billed with your plan",
         "lifetime": "{price} each, billed monthly",
         "lifetimeTrial": "free during your trial, then {price} each",
@@ -53,7 +55,7 @@
             "detail": "Then {price} per account, billed with your plan"
         },
         "workspaceTrial": {
-            "headline": "$0 during your trial",
+            "headline": "{zero} during your trial",
             "detail": "Then {price} per account, on top of your Pro plan ({planPrice})"
         },
         "lifetimeTrial": {
@@ -76,8 +78,8 @@
     "connectHint": {
         "reconnect": "Sign in again as {label}",
         "subscriberTrial": "Free for {days} days, then {price}",
-        "workspaceTrial": "$0 during your trial, then {price} + Pro plan ({planPrice})",
-        "lifetimeTrial": "$0 during your trial, then {price}",
+        "workspaceTrial": "{zero} during your trial, then {price} + Pro plan ({planPrice})",
+        "lifetimeTrial": "{zero} during your trial, then {price}",
         "default": "The account your coworkers act with"
     },
     "addSlot": {
@@ -148,7 +150,7 @@
         "freeSlot": "Free slot",
         "freeSlotHint": {
             "subscriberTrial": "Connect an account, free for {days} days",
-            "workspaceTrial": "Connect an account, $0 during your trial",
+            "workspaceTrial": "Connect an account, {zero} during your trial",
             "default": "Connect a {provider} account to fill it"
         },
         "addAnother": "Add another account",

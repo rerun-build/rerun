@@ -791,5 +791,9 @@
     "kimiSignInExpired": "Este inicio de sesión de Kimi caducó. Obtén un código nuevo y vuelve a iniciar sesión.",
     "kimiAccountAlreadyConnected": "Esta cuenta de Kimi ya está conectada a este workspace.",
     "kimiSignInBusy": "Hay demasiados inicios de sesión de Kimi en curso. Vuelve a intentarlo en unos minutos.",
-    "kimiRuntimeUnavailable": "Esta máquina no pudo iniciar el inicio de sesión de Kimi. Vuelve a intentarlo en un rato."
+    "kimiRuntimeUnavailable": "Esta máquina no pudo iniciar el inicio de sesión de Kimi. Vuelve a intentarlo en un rato.",
+    "currencyLocked": "Ahora no se puede cambiar tu moneda. Recarga la página para ver por qué.",
+    "currencyChangeBusy": "Ya hay un cambio en curso. Inténtalo de nuevo en un minuto.",
+    "currencyChangeFailed": "No se pudo cambiar tu moneda. Tu plan sigue como antes.",
+    "currencyChangeLost": "Tu suscripción se detuvo durante el cambio de moneda. Suscríbete de nuevo o contacta con soporte: no se cobró nada."
 }

@@ -185,14 +185,14 @@
             "trialEndsProStarts": "O teste termina, o Pro começa",
             "chargedToday": "<billed></billed> cobrado hoje, coworkers ilimitados",
             "trialRunning": "Teste em andamento",
-            "zeroToday": "$0 hoje",
+            "zeroToday": "{zero} hoje",
             "trialEnds": "O teste termina",
             "nothingCharged": "Nada é cobrado",
             "reminder": "Lembrete por e-mail",
             "reminderDetail": "Na véspera, para decidir com calma",
             "firstCharge": "{charge}, cancele antes e não pague nada",
             "trialStarts": "O teste começa",
-            "trialStartsDetail": "$0 hoje, {agents} coworkers e {credits, plural, one {# crédito} other {# créditos}} de uso de IA",
+            "trialStartsDetail": "{zero} hoje, {agents} coworkers e {credits, plural, one {# crédito} other {# créditos}} de uso de IA",
             "proStartsDetail": "{charge} cobrado, coworkers ilimitados e {credits, plural, one {# crédito} other {# créditos}} por mês",
             "restoreStarts": "A restauração começa",
             "restoreDetail": "Coworkers de volta em um minuto",
@@ -203,9 +203,9 @@
         "variants": {
             "startTrial": {
                 "title": "Comece seu teste grátis",
-                "subtitle": "Cartão obrigatório, $0 hoje. {price} cobrado em {date}, a menos que você cancele antes.",
+                "subtitle": "Cartão obrigatório, {zero} hoje. {price} cobrado em {date}, a menos que você cancele antes.",
                 "cta": "Começar teste grátis",
-                "footnote": "US$ 0 hoje. Enviamos um e-mail na véspera da primeira cobrança em {date}, e você cancela com um clique."
+                "footnote": "{zero} hoje. Enviamos um e-mail na véspera da primeira cobrança em {date}, e você cancela com um clique."
             },
             "trialCardless": {
                 "title": "Passe para o Pro",
@@ -347,8 +347,8 @@
             "included": "Incluído",
             "includedValue": "{agents} coworkers e {credits, plural, one {# crédito} other {# créditos}}",
             "slots": "{count, plural, one {Vaga de {provider} × #} other {Vagas de {provider} × #}}",
-            "slotPriceMonthly": "$0 agora, {amount}/mês a partir de {date}",
-            "slotPriceYearly": "$0 agora, {amount}/ano a partir de {date}",
+            "slotPriceMonthly": "{zero} agora, {amount}/mês a partir de {date}",
+            "slotPriceYearly": "{zero} agora, {amount}/ano a partir de {date}",
             "ends": "O teste termina",
             "reminder": "Lembrete por e-mail",
             "firstCharge": "Primeira cobrança",
@@ -864,8 +864,8 @@
     },
     "trialOffer": {
         "limitsDuringTrial": "{agents} coworkers e {credits, plural, one {# crédito} other {# créditos}} durante o teste.",
-        "chargeLine": "Cartão obrigatório, $0 hoje. {price} cobrado em {date}, a menos que você cancele antes.",
-        "cardlessLine": "Sem cartão, $0 hoje. Adicione um antes de {date} para continuar por {price}/mês.",
+        "chargeLine": "Cartão obrigatório, {zero} hoje. {price} cobrado em {date}, a menos que você cancele antes.",
+        "cardlessLine": "Sem cartão, {zero} hoje. Adicione um antes de {date} para continuar por {price}/mês.",
         "startTrial": "Comece seu teste grátis de {days} dias",
         "subscribe": "Assinar por {price}/mês",
         "billedToday": "Cobrado hoje. Cancele quando quiser.",
@@ -1179,7 +1179,10 @@
                 "detailsTitle": "Dados salvos",
                 "numberRemovedTitle": "Número removido",
                 "detailsBody": "Suas próximas faturas vão mostrá-los."
-            }
+            },
+            "currency": "Moeda",
+            "currencyFrom": "Em {currency, select, eur {euros} other {dólares americanos}} a partir da sua fatura de {date}.",
+            "currencyLocked": "{reason, select, pastDue {Pague primeiro a fatura recusada.} paused {Retome seu plano primeiro.} canceling {Retome seu plano primeiro.} scheduled {Já há uma mudança agendada.} pending {Um pagamento ainda está em andamento.} discount {Seu desconto está na moeda atual.} credit {Você ainda tem saldo na moeda atual.} otherSubscription {Outra assinatura está na moeda atual.} other {Fale com o suporte para mudar.}}"
         },
         "invoice": {
             "plan": "{brand} Pro",

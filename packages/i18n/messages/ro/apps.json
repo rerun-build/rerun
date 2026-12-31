@@ -14,7 +14,7 @@
     "slots": {
         "footer": "<b>{used} din {total, plural, one {# loc folosit} few {# locuri folosite} other {# de locuri folosite}}</b>, {description}",
         "subscriberTrial": "primul gratuit până la {date}, apoi {price}",
-        "workspaceTrial": "$0 în perioada de probă, apoi {price} fiecare, pe lângă planul dvs. Pro ({planPrice})",
+        "workspaceTrial": "{zero} în perioada de probă, apoi {price} fiecare, pe lângă planul dvs. Pro ({planPrice})",
         "paid": "{price} fiecare, facturat cu planul dvs.",
         "lifetime": "{price} fiecare, facturat lunar",
         "lifetimeTrial": "gratuit în perioada de probă, apoi {price} fiecare",
@@ -26,7 +26,7 @@
             "detail": "Apoi {price} pe cont, facturat cu planul dvs."
         },
         "workspaceTrial": {
-            "headline": "$0 în perioada de probă",
+            "headline": "{zero} în perioada de probă",
             "detail": "Apoi {price} pe cont, pe lângă planul dvs. Pro ({planPrice})"
         },
         "lifetimeTrial": {
@@ -49,8 +49,8 @@
     "connectHint": {
         "reconnect": "Conectați-vă din nou ca {label}",
         "subscriberTrial": "Gratuit timp de {days} zile, apoi {price}",
-        "workspaceTrial": "$0 în perioada de probă, apoi {price} + planul Pro ({planPrice})",
-        "lifetimeTrial": "$0 în perioada de probă, apoi {price}",
+        "workspaceTrial": "{zero} în perioada de probă, apoi {price} + planul Pro ({planPrice})",
+        "lifetimeTrial": "{zero} în perioada de probă, apoi {price}",
         "default": "Contul cu care acționează coworkerii dvs."
     },
     "addSlot": {
@@ -121,7 +121,7 @@
         "freeSlot": "Loc liber",
         "freeSlotHint": {
             "subscriberTrial": "Conectați un cont, gratuit timp de {days} zile",
-            "workspaceTrial": "Conectați un cont, $0 în perioada de probă",
+            "workspaceTrial": "Conectați un cont, {zero} în perioada de probă",
             "default": "Conectați un cont {provider} pentru a-l ocupa"
         },
         "addAnother": "Adăugați încă un cont",

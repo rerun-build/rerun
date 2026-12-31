@@ -185,14 +185,14 @@
             "trialEndsProStarts": "تنتهي التجربة، وتبدأ خطة Pro",
             "chargedToday": "<billed></billed> تُخصم اليوم، زملاء بلا حدود",
             "trialRunning": "التجربة جارية",
-            "zeroToday": "$0 اليوم",
+            "zeroToday": "{zero} اليوم",
             "trialEnds": "تنتهي التجربة",
             "nothingCharged": "لا يُخصم شيء",
             "reminder": "تذكير عبر البريد الإلكتروني",
             "reminderDetail": "في اليوم السابق، لتقرر بهدوء",
             "firstCharge": "{charge}، ألغِ قبلها ولن تدفع شيئًا",
             "trialStarts": "تبدأ التجربة",
-            "trialStartsDetail": "$0 اليوم، {agents} زملاء و{credits, plural, zero {لا أرصدة} one {رصيد واحد} two {رصيدان} few {# أرصدة} many {# رصيدًا} other {# رصيد}} لاستخدام الذكاء الاصطناعي",
+            "trialStartsDetail": "{zero} اليوم، {agents} زملاء و{credits, plural, zero {لا أرصدة} one {رصيد واحد} two {رصيدان} few {# أرصدة} many {# رصيدًا} other {# رصيد}} لاستخدام الذكاء الاصطناعي",
             "proStartsDetail": "يُخصم {charge}، زملاء بلا حدود و{credits, plural, zero {لا أرصدة} one {رصيد واحد} two {رصيدان} few {# أرصدة} many {# رصيدًا} other {# رصيد}} شهريًا",
             "restoreStarts": "تبدأ الاستعادة",
             "restoreDetail": "يعود الزملاء خلال دقيقة",
@@ -203,9 +203,9 @@
         "variants": {
             "startTrial": {
                 "title": "ابدأ تجربتك المجانية",
-                "subtitle": "البطاقة مطلوبة، $0 اليوم. يُخصم {price} في {date} ما لم تُلغِ قبل ذلك.",
+                "subtitle": "البطاقة مطلوبة، {zero} اليوم. يُخصم {price} في {date} ما لم تُلغِ قبل ذلك.",
                 "cta": "بدء التجربة المجانية",
-                "footnote": "0 $ اليوم. نراسلك قبل يوم من أول خصم في {date}، ويمكنك الإلغاء بنقرة واحدة."
+                "footnote": "{zero} اليوم. نراسلك قبل يوم من أول خصم في {date}، ويمكنك الإلغاء بنقرة واحدة."
             },
             "trialCardless": {
                 "title": "الترقية إلى Pro",
@@ -347,8 +347,8 @@
             "included": "المضمّن",
             "includedValue": "{agents} زملاء و{credits, plural, zero {لا أرصدة} one {رصيد واحد} two {رصيدان} few {# أرصدة} many {# رصيدًا} other {# رصيد}}",
             "slots": "{count, plural, zero {خانة {provider} × #} one {خانة {provider} × #} two {خانات {provider} × #} few {خانات {provider} × #} many {خانات {provider} × #} other {خانات {provider} × #}}",
-            "slotPriceMonthly": "$0 الآن، {amount}/شهريًا بدءًا من {date}",
-            "slotPriceYearly": "$0 الآن، {amount}/سنويًا بدءًا من {date}",
+            "slotPriceMonthly": "{zero} الآن، {amount}/شهريًا بدءًا من {date}",
+            "slotPriceYearly": "{zero} الآن، {amount}/سنويًا بدءًا من {date}",
             "ends": "تنتهي التجربة",
             "reminder": "تذكير عبر البريد الإلكتروني",
             "firstCharge": "أول خصم",
@@ -864,8 +864,8 @@
     },
     "trialOffer": {
         "limitsDuringTrial": "{agents} زملاء و{credits, plural, zero {لا أرصدة} one {رصيد واحد} two {رصيدان} few {# أرصدة} many {# رصيدًا} other {# رصيد}} خلال التجربة.",
-        "chargeLine": "البطاقة مطلوبة، $0 اليوم. يُخصم {price} في {date} ما لم تُلغِ قبل ذلك.",
-        "cardlessLine": "لا حاجة إلى بطاقة، $0 اليوم. أضف بطاقة قبل {date} لتواصل بسعر {price}/شهريًا.",
+        "chargeLine": "البطاقة مطلوبة، {zero} اليوم. يُخصم {price} في {date} ما لم تُلغِ قبل ذلك.",
+        "cardlessLine": "لا حاجة إلى بطاقة، {zero} اليوم. أضف بطاقة قبل {date} لتواصل بسعر {price}/شهريًا.",
         "startTrial": "ابدأ تجربتك المجانية لمدة {days} يومًا",
         "subscribe": "اشترك بـ {price}/شهريًا",
         "billedToday": "تُفوتر اليوم. ألغِ في أي وقت.",
@@ -1179,7 +1179,10 @@
                 "detailsTitle": "تم حفظ البيانات",
                 "numberRemovedTitle": "تمت إزالة الرقم",
                 "detailsBody": "تظهر في فواتيرك القادمة."
-            }
+            },
+            "currency": "العملة",
+            "currencyFrom": "{currency, select, eur {باليورو} other {بالدولار الأمريكي}} بدءًا من فاتورتك بتاريخ {date}.",
+            "currencyLocked": "{reason, select, pastDue {ادفع الفاتورة المرفوضة أولًا.} paused {استأنف خطتك أولًا.} canceling {استأنف خطتك أولًا.} scheduled {هناك تغيير مجدول بالفعل.} pending {ما زالت هناك دفعة قيد المعالجة.} discount {خصمك بالعملة الحالية.} credit {لديك رصيد متبقٍّ بالعملة الحالية.} otherSubscription {هناك اشتراك آخر بالعملة الحالية.} other {تواصل مع الدعم لتغييرها.}}"
         },
         "invoice": {
             "plan": "{brand} Pro",

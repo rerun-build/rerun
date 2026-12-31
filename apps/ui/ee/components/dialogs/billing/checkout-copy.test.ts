@@ -13,6 +13,7 @@ const context: CheckoutContext = {
     trialDaysLeft: 3,
     reminderOn: null,
     firstCharge: '$29',
+    zero: '$0',
     trialCancelled: false,
     keptUntil: null,
     parked: null,

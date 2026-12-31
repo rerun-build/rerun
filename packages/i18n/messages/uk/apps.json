@@ -14,7 +14,7 @@
     "slots": {
         "footer": "<b>Використано {used} з {total, plural, one {# слота} few {# слотів} many {# слотів} other {# слота}}</b>, {description}",
         "subscriberTrial": "перший безкоштовно до {date}, потім {price}",
-        "workspaceTrial": "$0 під час пробного періоду, потім {price} за кожен на додачу до плану Pro ({planPrice})",
+        "workspaceTrial": "{zero} під час пробного періоду, потім {price} за кожен на додачу до плану Pro ({planPrice})",
         "paid": "{price} за кожен, оплата разом із планом",
         "lifetime": "{price} за кожен, оплата щомісяця",
         "lifetimeTrial": "безкоштовно під час пробного періоду, потім {price} за кожен",
@@ -26,7 +26,7 @@
             "detail": "Потім {price} за акаунт, оплата разом із планом"
         },
         "workspaceTrial": {
-            "headline": "$0 під час пробного періоду",
+            "headline": "{zero} під час пробного періоду",
             "detail": "Потім {price} за акаунт, на додачу до плану Pro ({planPrice})"
         },
         "lifetimeTrial": {
@@ -49,8 +49,8 @@
     "connectHint": {
         "reconnect": "Увійдіть знову як {label}",
         "subscriberTrial": "Безкоштовно {days, plural, one {# день} few {# дні} many {# днів} other {# дня}}, потім {price}",
-        "workspaceTrial": "$0 під час пробного періоду, потім {price} + план Pro ({planPrice})",
-        "lifetimeTrial": "$0 під час пробного періоду, потім {price}",
+        "workspaceTrial": "{zero} під час пробного періоду, потім {price} + план Pro ({planPrice})",
+        "lifetimeTrial": "{zero} під час пробного періоду, потім {price}",
         "default": "Акаунт, від імені якого діють колеги"
     },
     "addSlot": {
@@ -121,7 +121,7 @@
         "freeSlot": "Вільний слот",
         "freeSlotHint": {
             "subscriberTrial": "Підключіть акаунт, безкоштовно {days, plural, one {# день} few {# дні} many {# днів} other {# дня}}",
-            "workspaceTrial": "Підключіть акаунт, $0 під час пробного періоду",
+            "workspaceTrial": "Підключіть акаунт, {zero} під час пробного періоду",
             "default": "Підключіть акаунт {provider}, щоб заповнити його"
         },
         "addAnother": "Додати ще акаунт",

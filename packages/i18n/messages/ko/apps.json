@@ -14,7 +14,7 @@
     "slots": {
         "footer": "<b>{total, plural, other {슬롯 #개}} 중 {used}개 사용</b>, {description}",
         "subscriberTrial": "첫 슬롯은 {date}까지 무료, 이후 {price}",
-        "workspaceTrial": "체험 중 $0, 이후 Pro 요금제({planPrice})에 개당 {price} 추가",
+        "workspaceTrial": "체험 중 {zero}, 이후 Pro 요금제({planPrice})에 개당 {price} 추가",
         "paid": "개당 {price}, 요금제와 함께 청구",
         "lifetime": "개당 {price}, 매달 청구",
         "lifetimeTrial": "체험 중 무료, 이후 개당 {price}",
@@ -26,7 +26,7 @@
             "detail": "이후 계정당 {price}, 요금제와 함께 청구"
         },
         "workspaceTrial": {
-            "headline": "체험 중 $0",
+            "headline": "체험 중 {zero}",
             "detail": "이후 계정당 {price}, Pro 요금제({planPrice})에 추가"
         },
         "lifetimeTrial": {
@@ -49,8 +49,8 @@
     "connectHint": {
         "reconnect": "{label} 계정으로 다시 로그인",
         "subscriberTrial": "{days}일 무료, 이후 {price}",
-        "workspaceTrial": "체험 중 $0, 이후 {price} + Pro 요금제({planPrice})",
-        "lifetimeTrial": "체험 중 $0, 이후 {price}",
+        "workspaceTrial": "체험 중 {zero}, 이후 {price} + Pro 요금제({planPrice})",
+        "lifetimeTrial": "체험 중 {zero}, 이후 {price}",
         "default": "동료가 사용할 계정"
     },
     "addSlot": {
@@ -121,7 +121,7 @@
         "freeSlot": "빈 슬롯",
         "freeSlotHint": {
             "subscriberTrial": "계정을 연결하세요, {days}일 무료",
-            "workspaceTrial": "계정을 연결하세요, 체험 중 $0",
+            "workspaceTrial": "계정을 연결하세요, 체험 중 {zero}",
             "default": "{provider} 계정을 연결해 채우세요"
         },
         "addAnother": "다른 계정 추가",

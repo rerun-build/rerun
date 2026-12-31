@@ -791,5 +791,9 @@
     "kimiSignInExpired": "이 Kimi 로그인이 만료되었어요. 새 코드를 받아 다시 로그인하세요.",
     "kimiAccountAlreadyConnected": "이 Kimi 계정은 이미 이 워크스페이스에 연결되어 있어요.",
     "kimiSignInBusy": "진행 중인 Kimi 로그인이 너무 많아요. 몇 분 후 다시 시도하세요.",
-    "kimiRuntimeUnavailable": "이 머신에서 Kimi 로그인을 시작하지 못했어요. 잠시 후 다시 시도하세요."
+    "kimiRuntimeUnavailable": "이 머신에서 Kimi 로그인을 시작하지 못했어요. 잠시 후 다시 시도하세요.",
+    "currencyLocked": "지금은 통화를 변경할 수 없어요. 이유를 보려면 페이지를 새로고침하세요.",
+    "currencyChangeBusy": "이미 변경이 진행 중이에요. 1분 후에 다시 시도하세요.",
+    "currencyChangeFailed": "통화를 변경하지 못했어요. 플랜은 그대로 유지돼요.",
+    "currencyChangeLost": "통화를 변경하는 동안 구독이 중단됐어요. 다시 구독하거나 지원팀에 문의하세요. 청구된 금액은 없어요."
 }

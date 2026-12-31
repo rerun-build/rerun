@@ -14,7 +14,7 @@
     "slots": {
         "footer": "<b>已使用 {used} / {total, plural, other {# 个名额}}</b>，{description}",
         "subscriberTrial": "第一个免费至 {date}，之后 {price}",
-        "workspaceTrial": "试用期内 $0，之后每个 {price}，另加您的 Pro 套餐（{planPrice}）",
+        "workspaceTrial": "试用期内 {zero}，之后每个 {price}，另加您的 Pro 套餐（{planPrice}）",
         "paid": "每个 {price}，随套餐计费",
         "lifetime": "每个 {price}，按月计费",
         "lifetimeTrial": "试用期内免费，之后每个 {price}",
@@ -26,7 +26,7 @@
             "detail": "之后每个账号 {price}，随套餐计费"
         },
         "workspaceTrial": {
-            "headline": "试用期内 $0",
+            "headline": "试用期内 {zero}",
             "detail": "之后每个账号 {price}，另加您的 Pro 套餐（{planPrice}）"
         },
         "lifetimeTrial": {
@@ -49,8 +49,8 @@
     "connectHint": {
         "reconnect": "以 {label} 重新登录",
         "subscriberTrial": "免费 {days} 天，之后 {price}",
-        "workspaceTrial": "试用期内 $0，之后 {price} + Pro 套餐（{planPrice}）",
-        "lifetimeTrial": "试用期内 $0，之后 {price}",
+        "workspaceTrial": "试用期内 {zero}，之后 {price} + Pro 套餐（{planPrice}）",
+        "lifetimeTrial": "试用期内 {zero}，之后 {price}",
         "default": "您的同事用来操作的账号"
     },
     "addSlot": {
@@ -121,7 +121,7 @@
         "freeSlot": "空余名额",
         "freeSlotHint": {
             "subscriberTrial": "连接一个账号，免费 {days} 天",
-            "workspaceTrial": "连接一个账号，试用期内 $0",
+            "workspaceTrial": "连接一个账号，试用期内 {zero}",
             "default": "连接一个 {provider} 账号来使用它"
         },
         "addAnother": "添加另一个账号",

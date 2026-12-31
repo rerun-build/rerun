@@ -791,5 +791,9 @@
     "kimiSignInExpired": "此 Kimi 登录已过期。请获取新代码并重新登录。",
     "kimiAccountAlreadyConnected": "此 Kimi 账号已连接到此工作区。",
     "kimiSignInBusy": "正在进行的 Kimi 登录过多。请几分钟后再试。",
-    "kimiRuntimeUnavailable": "此机器无法启动 Kimi 登录。请稍后再试。"
+    "kimiRuntimeUnavailable": "此机器无法启动 Kimi 登录。请稍后再试。",
+    "currencyLocked": "目前无法更改币种。请刷新页面查看原因。",
+    "currencyChangeBusy": "更改正在进行中。请一分钟后重试。",
+    "currencyChangeFailed": "无法更改币种。您的套餐照常运行。",
+    "currencyChangeLost": "更改币种时您的订阅已停止。请重新订阅或联系支持团队：没有扣款。"
 }

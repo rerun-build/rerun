@@ -14,7 +14,7 @@
     "slots": {
         "footer": "<b>{used} de {total, plural, one {# espacio usado} other {# espacios usados}}</b>, {description}",
         "subscriberTrial": "el primero gratis hasta el {date}, después {price}",
-        "workspaceTrial": "0 $ durante tu prueba, después {price} cada uno además de tu plan Pro ({planPrice})",
+        "workspaceTrial": "{zero} durante tu prueba, después {price} cada uno además de tu plan Pro ({planPrice})",
         "paid": "{price} cada uno, facturado con tu plan",
         "lifetime": "{price} cada uno, facturado cada mes",
         "lifetimeTrial": "gratis durante tu prueba, después {price} cada uno",
@@ -26,7 +26,7 @@
             "detail": "Después {price} por cuenta, facturado con tu plan"
         },
         "workspaceTrial": {
-            "headline": "0 $ durante tu prueba",
+            "headline": "{zero} durante tu prueba",
             "detail": "Después {price} por cuenta, además de tu plan Pro ({planPrice})"
         },
         "lifetimeTrial": {
@@ -49,8 +49,8 @@
     "connectHint": {
         "reconnect": "Vuelve a iniciar sesión como {label}",
         "subscriberTrial": "Gratis durante {days} días, después {price}",
-        "workspaceTrial": "0 $ durante tu prueba, después {price} + plan Pro ({planPrice})",
-        "lifetimeTrial": "0 $ durante tu prueba, después {price}",
+        "workspaceTrial": "{zero} durante tu prueba, después {price} + plan Pro ({planPrice})",
+        "lifetimeTrial": "{zero} durante tu prueba, después {price}",
         "default": "La cuenta con la que actúan tus coworkers"
     },
     "addSlot": {
@@ -121,7 +121,7 @@
         "freeSlot": "Espacio libre",
         "freeSlotHint": {
             "subscriberTrial": "Conecta una cuenta, gratis durante {days} días",
-            "workspaceTrial": "Conecta una cuenta, 0 $ durante tu prueba",
+            "workspaceTrial": "Conecta una cuenta, {zero} durante tu prueba",
             "default": "Conecta una cuenta de {provider} para llenarlo"
         },
         "addAnother": "Añadir otra cuenta",

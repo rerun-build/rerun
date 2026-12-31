@@ -899,5 +899,9 @@
     "kimiSignInExpired": "This Kimi sign-in has expired. Get a new code and sign in again.",
     "kimiAccountAlreadyConnected": "This Kimi account is already connected to this workspace.",
     "kimiSignInBusy": "Too many Kimi sign-ins are under way. Try again in a few minutes.",
-    "kimiRuntimeUnavailable": "This machine could not start Kimi's sign-in. Try again in a little while."
+    "kimiRuntimeUnavailable": "This machine could not start Kimi's sign-in. Try again in a little while.",
+    "currencyLocked": "Your currency cannot be changed right now. Reload the page to see why.",
+    "currencyChangeBusy": "A change is already under way. Try again in a minute.",
+    "currencyChangeFailed": "Your currency could not be changed. Your plan runs on as before.",
+    "currencyChangeLost": "Your subscription stopped while its currency was changing. Subscribe again or contact support: nothing was charged."
 }

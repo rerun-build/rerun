@@ -14,7 +14,7 @@
     "slots": {
         "footer": "<b>{used} di {total, plural, one {# slot} other {# slot}} usati</b>, {description}",
         "subscriberTrial": "il primo è gratis fino al {date}, poi {price}",
-        "workspaceTrial": "0 $ durante la prova, poi {price} ciascuno in aggiunta al tuo piano Pro ({planPrice})",
+        "workspaceTrial": "{zero} durante la prova, poi {price} ciascuno in aggiunta al tuo piano Pro ({planPrice})",
         "paid": "{price} ciascuno, fatturato con il tuo piano",
         "lifetime": "{price} ciascuno, fatturato ogni mese",
         "lifetimeTrial": "gratis durante la prova, poi {price} ciascuno",
@@ -26,7 +26,7 @@
             "detail": "Poi {price} per account, fatturato con il tuo piano"
         },
         "workspaceTrial": {
-            "headline": "0 $ durante la prova",
+            "headline": "{zero} durante la prova",
             "detail": "Poi {price} per account, in aggiunta al tuo piano Pro ({planPrice})"
         },
         "lifetimeTrial": {
@@ -49,8 +49,8 @@
     "connectHint": {
         "reconnect": "Accedi di nuovo come {label}",
         "subscriberTrial": "Gratis per {days} giorni, poi {price}",
-        "workspaceTrial": "0 $ durante la prova, poi {price} + piano Pro ({planPrice})",
-        "lifetimeTrial": "0 $ durante la prova, poi {price}",
+        "workspaceTrial": "{zero} durante la prova, poi {price} + piano Pro ({planPrice})",
+        "lifetimeTrial": "{zero} durante la prova, poi {price}",
         "default": "L'account con cui agiscono i tuoi coworker"
     },
     "addSlot": {
@@ -121,7 +121,7 @@
         "freeSlot": "Slot gratuito",
         "freeSlotHint": {
             "subscriberTrial": "Collega un account, gratis per {days} giorni",
-            "workspaceTrial": "Collega un account, 0 $ durante la prova",
+            "workspaceTrial": "Collega un account, {zero} durante la prova",
             "default": "Collega un account {provider} per occuparlo"
         },
         "addAnother": "Aggiungi un altro account",

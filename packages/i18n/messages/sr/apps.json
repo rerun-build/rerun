@@ -14,7 +14,7 @@
     "slots": {
         "footer": "<b>Искоришћено {used} од {total, plural, one {# слота} few {# слота} other {# слотова}}</b>, {description}",
         "subscriberTrial": "прво је бесплатно до {date}, а затим {price}",
-        "workspaceTrial": "$0 током пробног периода, а затим {price} по месту уз твој Pro план ({planPrice})",
+        "workspaceTrial": "{zero} током пробног периода, а затим {price} по месту уз твој Pro план ({planPrice})",
         "paid": "{price} по месту, наплаћује се уз твој план",
         "lifetime": "{price} по месту, наплаћује се месечно",
         "lifetimeTrial": "бесплатно током пробног периода, а затим {price} по месту",
@@ -26,7 +26,7 @@
             "detail": "Затим {price} по налогу, наплаћује се уз твој план"
         },
         "workspaceTrial": {
-            "headline": "$0 током пробног периода",
+            "headline": "{zero} током пробног периода",
             "detail": "Затим {price} по налогу, уз твој Pro план ({planPrice})"
         },
         "lifetimeTrial": {
@@ -49,8 +49,8 @@
     "connectHint": {
         "reconnect": "Пријави се поново као {label}",
         "subscriberTrial": "Бесплатно {days} дана, а затим {price}",
-        "workspaceTrial": "$0 током пробног периода, а затим {price} + Pro план ({planPrice})",
-        "lifetimeTrial": "$0 током пробног периода, а затим {price}",
+        "workspaceTrial": "{zero} током пробног периода, а затим {price} + Pro план ({planPrice})",
+        "lifetimeTrial": "{zero} током пробног периода, а затим {price}",
         "default": "Налог преко којег твоје колеге раде"
     },
     "addSlot": {
@@ -121,7 +121,7 @@
         "freeSlot": "Слободан слот",
         "freeSlotHint": {
             "subscriberTrial": "Повежи налог, бесплатно {days} дана",
-            "workspaceTrial": "Повежи налог, $0 током пробног периода",
+            "workspaceTrial": "Повежи налог, {zero} током пробног периода",
             "default": "Повежи {provider} налог да га попуниш"
         },
         "addAnother": "Додај још један налог",

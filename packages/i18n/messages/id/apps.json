@@ -14,7 +14,7 @@
     "slots": {
         "footer": "<b>{used} dari {total, plural, other {# slot}} terpakai</b>, {description}",
         "subscriberTrial": "yang pertama gratis sampai {date}, lalu {price}",
-        "workspaceTrial": "$0 selama uji coba, lalu {price} per slot di atas paket Pro ({planPrice})",
+        "workspaceTrial": "{zero} selama uji coba, lalu {price} per slot di atas paket Pro ({planPrice})",
         "paid": "{price} per slot, ditagih bersama paket",
         "lifetime": "{price} per slot, ditagih bulanan",
         "lifetimeTrial": "gratis selama uji coba, lalu {price} per slot",
@@ -26,7 +26,7 @@
             "detail": "Lalu {price} per akun, ditagih bersama paket"
         },
         "workspaceTrial": {
-            "headline": "$0 selama uji coba",
+            "headline": "{zero} selama uji coba",
             "detail": "Lalu {price} per akun, di atas paket Pro ({planPrice})"
         },
         "lifetimeTrial": {
@@ -49,8 +49,8 @@
     "connectHint": {
         "reconnect": "Masuk lagi sebagai {label}",
         "subscriberTrial": "Gratis {days} hari, lalu {price}",
-        "workspaceTrial": "$0 selama uji coba, lalu {price} + paket Pro ({planPrice})",
-        "lifetimeTrial": "$0 selama uji coba, lalu {price}",
+        "workspaceTrial": "{zero} selama uji coba, lalu {price} + paket Pro ({planPrice})",
+        "lifetimeTrial": "{zero} selama uji coba, lalu {price}",
         "default": "Akun yang dipakai coworker untuk bertindak"
     },
     "addSlot": {
@@ -121,7 +121,7 @@
         "freeSlot": "Slot kosong",
         "freeSlotHint": {
             "subscriberTrial": "Hubungkan akun, gratis {days} hari",
-            "workspaceTrial": "Hubungkan akun, $0 selama uji coba",
+            "workspaceTrial": "Hubungkan akun, {zero} selama uji coba",
             "default": "Hubungkan akun {provider} untuk mengisinya"
         },
         "addAnother": "Tambah akun lain",

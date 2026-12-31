@@ -230,6 +230,7 @@ export const WORKSPACE = {
     icon_url: null,
     plan: 'pro',
     stripe_customer_id: null,
+    billing_currency: 'usd',
     max_agents: 25,
     max_seats: 12,
     model_access: 'all',
