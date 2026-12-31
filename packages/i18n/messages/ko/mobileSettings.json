@@ -264,7 +264,21 @@
         "title": "통화 음성",
         "phone": "휴대폰 음성",
         "preview": "안녕하세요, {name} 여기 있어요. 무엇을 도와드릴까요?",
-        "previewPhone": "안녕하세요, 휴대폰 음성이에요. 무엇을 도와드릴까요?"
+        "previewPhone": "안녕하세요, 휴대폰 음성이에요. 무엇을 도와드릴까요?",
+        "styles": {
+            "warmFriendly": "따뜻하고 친근함",
+            "warmSoft": "따뜻하고 부드러움",
+            "warmDeep": "따뜻하고 깊음",
+            "calmSoft": "차분하고 부드러움",
+            "calmClear": "차분하고 또렷함",
+            "calmDeep": "차분하고 깊음",
+            "brightCheerful": "밝고 명랑함",
+            "youngLively": "젊고 활기참",
+            "relaxedNatural": "편안하고 자연스러움",
+            "clearProfessional": "또렷하고 전문적임",
+            "confidentClear": "자신감 있고 또렷함",
+            "livelyExpressive": "생동감 있고 표현력 풍부함"
+        }
     },
     "appearance": {
         "title": "화면 모양",

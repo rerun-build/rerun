@@ -264,7 +264,21 @@
         "title": "Gespreksstem",
         "phone": "Telefoonstem",
         "preview": "Hoi, met {name}. Wat kan ik voor je doen?",
-        "previewPhone": "Hoi, dit is de stem van je telefoon. Wat kan ik voor je doen?"
+        "previewPhone": "Hoi, dit is de stem van je telefoon. Wat kan ik voor je doen?",
+        "styles": {
+            "warmFriendly": "Warm, vriendelijk",
+            "warmSoft": "Warm, zacht",
+            "warmDeep": "Warm, diep",
+            "calmSoft": "Rustig, zacht",
+            "calmClear": "Rustig, helder",
+            "calmDeep": "Rustig, diep",
+            "brightCheerful": "Helder, vrolijk",
+            "youngLively": "Jong, levendig",
+            "relaxedNatural": "Ontspannen, natuurlijk",
+            "clearProfessional": "Helder, professioneel",
+            "confidentClear": "Zelfverzekerd, helder",
+            "livelyExpressive": "Levendig, expressief"
+        }
     },
     "appearance": {
         "title": "Weergave",

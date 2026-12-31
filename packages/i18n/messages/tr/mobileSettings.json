@@ -264,7 +264,21 @@
         "title": "Arama sesi",
         "phone": "Telefon sesi",
         "preview": "Merhaba, ben {name}. Sizin için ne yapabilirim?",
-        "previewPhone": "Merhaba, ben telefonunuzun sesiyim. Sizin için ne yapabilirim?"
+        "previewPhone": "Merhaba, ben telefonunuzun sesiyim. Sizin için ne yapabilirim?",
+        "styles": {
+            "warmFriendly": "Sıcak, samimi",
+            "warmSoft": "Sıcak, yumuşak",
+            "warmDeep": "Sıcak, tok",
+            "calmSoft": "Sakin, yumuşak",
+            "calmClear": "Sakin, net",
+            "calmDeep": "Sakin, tok",
+            "brightCheerful": "Parlak, neşeli",
+            "youngLively": "Genç, canlı",
+            "relaxedNatural": "Rahat, doğal",
+            "clearProfessional": "Net, profesyonel",
+            "confidentClear": "Kendinden emin, net",
+            "livelyExpressive": "Canlı, etkileyici"
+        }
     },
     "appearance": {
         "title": "Görünüm",

@@ -264,7 +264,21 @@
         "title": "Głos w rozmowie",
         "phone": "Głos telefonu",
         "preview": "Cześć, tu {name}. Co mogę dla ciebie zrobić?",
-        "previewPhone": "Cześć, to głos twojego telefonu. Co mogę dla ciebie zrobić?"
+        "previewPhone": "Cześć, to głos twojego telefonu. Co mogę dla ciebie zrobić?",
+        "styles": {
+            "warmFriendly": "Ciepły, przyjazny",
+            "warmSoft": "Ciepły, miękki",
+            "warmDeep": "Ciepły, głęboki",
+            "calmSoft": "Spokojny, miękki",
+            "calmClear": "Spokojny, wyraźny",
+            "calmDeep": "Spokojny, głęboki",
+            "brightCheerful": "Jasny, radosny",
+            "youngLively": "Młody, żywy",
+            "relaxedNatural": "Swobodny, naturalny",
+            "clearProfessional": "Wyraźny, profesjonalny",
+            "confidentClear": "Pewny, wyraźny",
+            "livelyExpressive": "Żywy, ekspresyjny"
+        }
     },
     "appearance": {
         "title": "Wygląd",

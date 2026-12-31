@@ -64,7 +64,7 @@ export function VoiceScreen() {
         <SettingsSheet title={t('title')}>
             <Card>
                 {voices.map(voice => (
-                    <CheckRow key={voice.id} testID={`voice-${voice.id}`} label={voice.name} checked={chosen?.id === voice.id} onPress={() => pick(voice)} />
+                    <CheckRow key={voice.id} testID={`voice-${voice.id}`} label={voice.name} detail={t(`styles.${voice.style}`)} checked={chosen?.id === voice.id} onPress={() => pick(voice)} />
                 ))}
                 {voices.length > 0 && <Separator />}
                 <CheckRow testID="voice-phone" label={t('phone')} checked={chosen === null} onPress={() => pick(null)} />

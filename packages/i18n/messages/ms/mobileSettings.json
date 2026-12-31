@@ -264,7 +264,21 @@
         "title": "Suara panggilan",
         "phone": "Telefon",
         "preview": "Hai, saya {name}. Boleh saya bantu?",
-        "previewPhone": "Hai, ini suara telefon anda. Boleh saya bantu?"
+        "previewPhone": "Hai, ini suara telefon anda. Boleh saya bantu?",
+        "styles": {
+            "warmFriendly": "Mesra, ramah",
+            "warmSoft": "Mesra, lembut",
+            "warmDeep": "Mesra, dalam",
+            "calmSoft": "Tenang, lembut",
+            "calmClear": "Tenang, jelas",
+            "calmDeep": "Tenang, dalam",
+            "brightCheerful": "Cerah, ceria",
+            "youngLively": "Muda, lincah",
+            "relaxedNatural": "Santai, semula jadi",
+            "clearProfessional": "Jelas, profesional",
+            "confidentClear": "Yakin, jelas",
+            "livelyExpressive": "Lincah, ekspresif"
+        }
     },
     "appearance": {
         "title": "Rupa",

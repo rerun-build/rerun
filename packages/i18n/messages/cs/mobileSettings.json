@@ -264,7 +264,21 @@
         "title": "Hlas při hovoru",
         "phone": "Hlas telefonu",
         "preview": "Ahoj, tady {name}. Jak ti můžu pomoct?",
-        "previewPhone": "Ahoj, tohle je hlas tvého telefonu. Jak ti můžu pomoct?"
+        "previewPhone": "Ahoj, tohle je hlas tvého telefonu. Jak ti můžu pomoct?",
+        "styles": {
+            "warmFriendly": "Vřelý, přátelský",
+            "warmSoft": "Vřelý, jemný",
+            "warmDeep": "Vřelý, hluboký",
+            "calmSoft": "Klidný, jemný",
+            "calmClear": "Klidný, jasný",
+            "calmDeep": "Klidný, hluboký",
+            "brightCheerful": "Jasný, veselý",
+            "youngLively": "Mladý, živý",
+            "relaxedNatural": "Uvolněný, přirozený",
+            "clearProfessional": "Jasný, profesionální",
+            "confidentClear": "Sebejistý, jasný",
+            "livelyExpressive": "Živý, výrazný"
+        }
     },
     "appearance": {
         "title": "Vzhled",

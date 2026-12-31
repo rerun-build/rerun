@@ -264,7 +264,21 @@
         "title": "Глас за позиве",
         "phone": "Глас телефона",
         "preview": "Здраво, овде {name}. Како могу да ти помогнем?",
-        "previewPhone": "Здраво, ово је глас твог телефона. Како могу да ти помогнем?"
+        "previewPhone": "Здраво, ово је глас твог телефона. Како могу да ти помогнем?",
+        "styles": {
+            "warmFriendly": "Топао, пријатељски",
+            "warmSoft": "Топао, мек",
+            "warmDeep": "Топао, дубок",
+            "calmSoft": "Миран, мек",
+            "calmClear": "Миран, јасан",
+            "calmDeep": "Миран, дубок",
+            "brightCheerful": "Ведар, весео",
+            "youngLively": "Млад, живахан",
+            "relaxedNatural": "Опуштен, природан",
+            "clearProfessional": "Јасан, професионалан",
+            "confidentClear": "Сигуран, јасан",
+            "livelyExpressive": "Живахан, изражајан"
+        }
     },
     "appearance": {
         "title": "Изглед",

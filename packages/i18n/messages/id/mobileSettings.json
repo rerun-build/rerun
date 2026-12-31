@@ -264,7 +264,21 @@
         "title": "Suara panggilan",
         "phone": "Ponsel",
         "preview": "Hai, ini {name}. Ada yang bisa dibantu?",
-        "previewPhone": "Hai, ini suara ponsel Anda. Ada yang bisa dibantu?"
+        "previewPhone": "Hai, ini suara ponsel Anda. Ada yang bisa dibantu?",
+        "styles": {
+            "warmFriendly": "Hangat, ramah",
+            "warmSoft": "Hangat, lembut",
+            "warmDeep": "Hangat, dalam",
+            "calmSoft": "Tenang, lembut",
+            "calmClear": "Tenang, jelas",
+            "calmDeep": "Tenang, dalam",
+            "brightCheerful": "Cerah, ceria",
+            "youngLively": "Muda, lincah",
+            "relaxedNatural": "Santai, alami",
+            "clearProfessional": "Jelas, profesional",
+            "confidentClear": "Percaya diri, jelas",
+            "livelyExpressive": "Lincah, ekspresif"
+        }
     },
     "appearance": {
         "title": "Tampilan",

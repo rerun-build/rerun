@@ -149,6 +149,18 @@
         }
     },
     "_context": {
+        "voice.styles.warmFriendly": "How a call voice sounds, two words under its name in the list of voices. The adjectives describe the voice, not the person: they agree with the word for voice where the language has genders.",
+        "voice.styles.warmSoft": "How a call voice sounds, two words under its name in the list of voices. The adjectives describe the voice, not the person: they agree with the word for voice where the language has genders.",
+        "voice.styles.warmDeep": "How a call voice sounds, two words under its name in the list of voices. The adjectives describe the voice, not the person: they agree with the word for voice where the language has genders.",
+        "voice.styles.calmSoft": "How a call voice sounds, two words under its name in the list of voices. The adjectives describe the voice, not the person: they agree with the word for voice where the language has genders.",
+        "voice.styles.calmClear": "How a call voice sounds, two words under its name in the list of voices. The adjectives describe the voice, not the person: they agree with the word for voice where the language has genders.",
+        "voice.styles.calmDeep": "How a call voice sounds, two words under its name in the list of voices. The adjectives describe the voice, not the person: they agree with the word for voice where the language has genders.",
+        "voice.styles.brightCheerful": "How a call voice sounds, two words under its name in the list of voices. The adjectives describe the voice, not the person: they agree with the word for voice where the language has genders.",
+        "voice.styles.youngLively": "How a call voice sounds, two words under its name in the list of voices. The adjectives describe the voice, not the person: they agree with the word for voice where the language has genders.",
+        "voice.styles.relaxedNatural": "How a call voice sounds, two words under its name in the list of voices. The adjectives describe the voice, not the person: they agree with the word for voice where the language has genders.",
+        "voice.styles.clearProfessional": "How a call voice sounds, two words under its name in the list of voices. The adjectives describe the voice, not the person: they agree with the word for voice where the language has genders.",
+        "voice.styles.confidentClear": "How a call voice sounds, two words under its name in the list of voices. The adjectives describe the voice, not the person: they agree with the word for voice where the language has genders.",
+        "voice.styles.livelyExpressive": "How a call voice sounds, two words under its name in the list of voices. The adjectives describe the voice, not the person: they agree with the word for voice where the language has genders.",
         "preferences.language": "Settings row that opens the iOS settings of the app, where its language is chosen. Its value is the current language in its own words.",
         "preferences.pushOff": "Value of the Notifications row when push notifications are turned off in iOS.",
         "notifications.perCoworker.followsTasks": "Value of a coworker's row: it keeps the global setting but also follows the coworker's scheduled tasks.",
@@ -312,7 +324,21 @@
         "title": "Call voice",
         "phone": "Phone voice",
         "preview": "Hi, it's {name}. What can I do for you?",
-        "previewPhone": "Hi, this is your phone's voice. What can I do for you?"
+        "previewPhone": "Hi, this is your phone's voice. What can I do for you?",
+        "styles": {
+            "warmFriendly": "Warm, friendly",
+            "warmSoft": "Warm, soft",
+            "warmDeep": "Warm, deep",
+            "calmSoft": "Calm, soft",
+            "calmClear": "Calm, clear",
+            "calmDeep": "Calm, deep",
+            "brightCheerful": "Bright, cheerful",
+            "youngLively": "Young, lively",
+            "relaxedNatural": "Relaxed, natural",
+            "clearProfessional": "Clear, professional",
+            "confidentClear": "Confident, clear",
+            "livelyExpressive": "Lively, expressive"
+        }
     },
     "appearance": {
         "title": "Appearance",

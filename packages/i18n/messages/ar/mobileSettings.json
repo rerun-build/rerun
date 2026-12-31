@@ -264,7 +264,21 @@
         "title": "صوت المكالمة",
         "phone": "صوت الهاتف",
         "preview": "مرحبًا، أنا {name}. كيف يمكنني مساعدتك؟",
-        "previewPhone": "مرحبًا، أنا صوت هاتفك. كيف يمكنني مساعدتك؟"
+        "previewPhone": "مرحبًا، أنا صوت هاتفك. كيف يمكنني مساعدتك؟",
+        "styles": {
+            "warmFriendly": "دافئ، ودود",
+            "warmSoft": "دافئ، ناعم",
+            "warmDeep": "دافئ، عميق",
+            "calmSoft": "هادئ، ناعم",
+            "calmClear": "هادئ، واضح",
+            "calmDeep": "هادئ، عميق",
+            "brightCheerful": "مشرق، مرح",
+            "youngLively": "شاب، حيوي",
+            "relaxedNatural": "مسترخٍ، طبيعي",
+            "clearProfessional": "واضح، مهني",
+            "confidentClear": "واثق، واضح",
+            "livelyExpressive": "حيوي، معبّر"
+        }
     },
     "appearance": {
         "title": "المظهر",

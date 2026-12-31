@@ -264,7 +264,21 @@
         "title": "Voz da chamada",
         "phone": "Voz do celular",
         "preview": "Oi, aqui é {name}. Em que posso ajudar?",
-        "previewPhone": "Oi, aqui é a voz do seu celular. Em que posso ajudar?"
+        "previewPhone": "Oi, aqui é a voz do seu celular. Em que posso ajudar?",
+        "styles": {
+            "warmFriendly": "Calorosa, amigável",
+            "warmSoft": "Calorosa, suave",
+            "warmDeep": "Calorosa, grave",
+            "calmSoft": "Calma, suave",
+            "calmClear": "Calma, clara",
+            "calmDeep": "Calma, grave",
+            "brightCheerful": "Luminosa, alegre",
+            "youngLively": "Jovem, animada",
+            "relaxedNatural": "Descontraída, natural",
+            "clearProfessional": "Clara, profissional",
+            "confidentClear": "Confiante, clara",
+            "livelyExpressive": "Viva, expressiva"
+        }
     },
     "appearance": {
         "title": "Aparência",

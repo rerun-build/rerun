@@ -264,7 +264,21 @@
         "title": "Vocea apelului",
         "phone": "Vocea telefonului",
         "preview": "Bună, sunt {name}. Cu ce vă pot ajuta?",
-        "previewPhone": "Bună, aceasta este vocea telefonului dumneavoastră. Cu ce vă pot ajuta?"
+        "previewPhone": "Bună, aceasta este vocea telefonului dumneavoastră. Cu ce vă pot ajuta?",
+        "styles": {
+            "warmFriendly": "Caldă, prietenoasă",
+            "warmSoft": "Caldă, blândă",
+            "warmDeep": "Caldă, gravă",
+            "calmSoft": "Calmă, blândă",
+            "calmClear": "Calmă, clară",
+            "calmDeep": "Calmă, gravă",
+            "brightCheerful": "Luminoasă, veselă",
+            "youngLively": "Tânără, vioaie",
+            "relaxedNatural": "Relaxată, naturală",
+            "clearProfessional": "Clară, profesională",
+            "confidentClear": "Sigură, clară",
+            "livelyExpressive": "Vioaie, expresivă"
+        }
     },
     "appearance": {
         "title": "Aspect",

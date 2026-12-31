@@ -264,7 +264,21 @@
         "title": "Voce della chiamata",
         "phone": "Voce del telefono",
         "preview": "Ciao, sono {name}. Cosa posso fare per te?",
-        "previewPhone": "Ciao, sono la voce del tuo telefono. Cosa posso fare per te?"
+        "previewPhone": "Ciao, sono la voce del tuo telefono. Cosa posso fare per te?",
+        "styles": {
+            "warmFriendly": "Calda, amichevole",
+            "warmSoft": "Calda, morbida",
+            "warmDeep": "Calda, profonda",
+            "calmSoft": "Calma, morbida",
+            "calmClear": "Calma, chiara",
+            "calmDeep": "Calma, profonda",
+            "brightCheerful": "Luminosa, allegra",
+            "youngLively": "Giovane, vivace",
+            "relaxedNatural": "Rilassata, naturale",
+            "clearProfessional": "Chiara, professionale",
+            "confidentClear": "Sicura, chiara",
+            "livelyExpressive": "Vivace, espressiva"
+        }
     },
     "appearance": {
         "title": "Aspetto",

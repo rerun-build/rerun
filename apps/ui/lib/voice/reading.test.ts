@@ -41,7 +41,7 @@ class FakeAudio {
 }
 
 const spoken: string[] = []
-const hub: SpeechVoice = { voice: { id: 'en-hope', name: 'Hope', elevenLabsId: 'x' }, lang: 'en', reason: 'read' }
+const hub: SpeechVoice = { voice: { id: 'en-hope', name: 'Hope', style: 'calmClear', elevenLabsId: 'x' }, lang: 'en', reason: 'read' }
 const sentenceOf = (audio: FakeAudio) => new URL(audio.src, 'http://hub').searchParams.get('text')
 const tick = () => new Promise(resolve => setTimeout(resolve, 0))
 

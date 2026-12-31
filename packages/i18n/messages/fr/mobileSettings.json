@@ -264,7 +264,21 @@
         "title": "Voix d’appel",
         "phone": "Voix du téléphone",
         "preview": "Bonjour, c’est {name}. Que puis-je faire pour vous ?",
-        "previewPhone": "Bonjour, c’est la voix de votre téléphone. Que puis-je faire pour vous ?"
+        "previewPhone": "Bonjour, c’est la voix de votre téléphone. Que puis-je faire pour vous ?",
+        "styles": {
+            "warmFriendly": "Chaleureuse, amicale",
+            "warmSoft": "Chaleureuse, douce",
+            "warmDeep": "Chaleureuse, grave",
+            "calmSoft": "Calme, douce",
+            "calmClear": "Calme, claire",
+            "calmDeep": "Calme, grave",
+            "brightCheerful": "Lumineuse, joyeuse",
+            "youngLively": "Jeune, vive",
+            "relaxedNatural": "Détendue, naturelle",
+            "clearProfessional": "Claire, professionnelle",
+            "confidentClear": "Assurée, claire",
+            "livelyExpressive": "Vive, expressive"
+        }
     },
     "appearance": {
         "title": "Apparence",

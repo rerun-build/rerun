@@ -264,7 +264,21 @@
         "title": "通話語音",
         "phone": "手機語音",
         "preview": "你好，我是{name}。有什麼可以幫您？",
-        "previewPhone": "你好，我是您手機的語音。有什麼可以幫您？"
+        "previewPhone": "你好，我是您手機的語音。有什麼可以幫您？",
+        "styles": {
+            "warmFriendly": "溫暖、親切",
+            "warmSoft": "溫暖、柔和",
+            "warmDeep": "溫暖、低沉",
+            "calmSoft": "平靜、柔和",
+            "calmClear": "平靜、清晰",
+            "calmDeep": "平靜、低沉",
+            "brightCheerful": "明亮、開朗",
+            "youngLively": "年輕、活潑",
+            "relaxedNatural": "放鬆、自然",
+            "clearProfessional": "清晰、專業",
+            "confidentClear": "自信、清晰",
+            "livelyExpressive": "活潑、富有表現力"
+        }
     },
     "appearance": {
         "title": "外觀",

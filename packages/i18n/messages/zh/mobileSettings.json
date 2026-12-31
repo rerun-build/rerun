@@ -264,7 +264,21 @@
         "title": "通话语音",
         "phone": "手机语音",
         "preview": "你好，我是{name}。有什么可以帮您？",
-        "previewPhone": "你好，我是您手机的语音。有什么可以帮您？"
+        "previewPhone": "你好，我是您手机的语音。有什么可以帮您？",
+        "styles": {
+            "warmFriendly": "温暖、亲切",
+            "warmSoft": "温暖、柔和",
+            "warmDeep": "温暖、低沉",
+            "calmSoft": "平静、柔和",
+            "calmClear": "平静、清晰",
+            "calmDeep": "平静、低沉",
+            "brightCheerful": "明亮、欢快",
+            "youngLively": "年轻、活泼",
+            "relaxedNatural": "放松、自然",
+            "clearProfessional": "清晰、专业",
+            "confidentClear": "自信、清晰",
+            "livelyExpressive": "活泼、富有表现力"
+        }
     },
     "appearance": {
         "title": "外观",

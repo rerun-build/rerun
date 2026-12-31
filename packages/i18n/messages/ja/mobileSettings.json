@@ -264,7 +264,21 @@
         "title": "通話の音声",
         "phone": "スマートフォンの音声",
         "preview": "こんにちは、{name}です。何をお手伝いしましょうか？",
-        "previewPhone": "こんにちは、スマートフォンの音声です。何をお手伝いしましょうか？"
+        "previewPhone": "こんにちは、スマートフォンの音声です。何をお手伝いしましょうか？",
+        "styles": {
+            "warmFriendly": "温かく親しみやすい",
+            "warmSoft": "温かく柔らかい",
+            "warmDeep": "温かく深い",
+            "calmSoft": "穏やかで柔らかい",
+            "calmClear": "穏やかで明瞭",
+            "calmDeep": "穏やかで深い",
+            "brightCheerful": "明るく朗らか",
+            "youngLively": "若々しく元気",
+            "relaxedNatural": "リラックスして自然",
+            "clearProfessional": "明瞭でプロらしい",
+            "confidentClear": "自信があり明瞭",
+            "livelyExpressive": "生き生きと表情豊か"
+        }
     },
     "appearance": {
         "title": "外観",

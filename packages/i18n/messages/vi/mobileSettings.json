@@ -264,7 +264,21 @@
         "title": "Giọng cuộc gọi",
         "phone": "Giọng điện thoại",
         "preview": "Chào bạn, mình là {name}. Mình giúp gì được cho bạn?",
-        "previewPhone": "Chào bạn, đây là giọng nói của điện thoại bạn. Mình giúp gì được cho bạn?"
+        "previewPhone": "Chào bạn, đây là giọng nói của điện thoại bạn. Mình giúp gì được cho bạn?",
+        "styles": {
+            "warmFriendly": "Ấm áp, thân thiện",
+            "warmSoft": "Ấm áp, nhẹ nhàng",
+            "warmDeep": "Ấm áp, trầm",
+            "calmSoft": "Điềm tĩnh, nhẹ nhàng",
+            "calmClear": "Điềm tĩnh, rõ ràng",
+            "calmDeep": "Điềm tĩnh, trầm",
+            "brightCheerful": "Tươi sáng, vui vẻ",
+            "youngLively": "Trẻ trung, sôi nổi",
+            "relaxedNatural": "Thoải mái, tự nhiên",
+            "clearProfessional": "Rõ ràng, chuyên nghiệp",
+            "confidentClear": "Tự tin, rõ ràng",
+            "livelyExpressive": "Sôi nổi, biểu cảm"
+        }
     },
     "appearance": {
         "title": "Giao diện",

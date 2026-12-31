@@ -264,7 +264,21 @@
         "title": "Anrufstimme",
         "phone": "Telefonstimme",
         "preview": "Hi, hier ist {name}. Was kann ich für dich tun?",
-        "previewPhone": "Hi, hier ist die Stimme deines Telefons. Was kann ich für dich tun?"
+        "previewPhone": "Hi, hier ist die Stimme deines Telefons. Was kann ich für dich tun?",
+        "styles": {
+            "warmFriendly": "Warm, freundlich",
+            "warmSoft": "Warm, sanft",
+            "warmDeep": "Warm, tief",
+            "calmSoft": "Ruhig, sanft",
+            "calmClear": "Ruhig, klar",
+            "calmDeep": "Ruhig, tief",
+            "brightCheerful": "Hell, fröhlich",
+            "youngLively": "Jung, lebhaft",
+            "relaxedNatural": "Entspannt, natürlich",
+            "clearProfessional": "Klar, professionell",
+            "confidentClear": "Selbstbewusst, klar",
+            "livelyExpressive": "Lebhaft, ausdrucksstark"
+        }
     },
     "appearance": {
         "title": "Darstellung",

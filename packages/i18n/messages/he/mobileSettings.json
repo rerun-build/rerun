@@ -264,7 +264,21 @@
         "title": "קול השיחה",
         "phone": "קול הטלפון",
         "preview": "היי, כאן {name}. איך אפשר לעזור?",
-        "previewPhone": "היי, זה הקול של הטלפון שלך. איך אפשר לעזור?"
+        "previewPhone": "היי, זה הקול של הטלפון שלך. איך אפשר לעזור?",
+        "styles": {
+            "warmFriendly": "חם, ידידותי",
+            "warmSoft": "חם, רך",
+            "warmDeep": "חם, עמוק",
+            "calmSoft": "רגוע, רך",
+            "calmClear": "רגוע, ברור",
+            "calmDeep": "רגוע, עמוק",
+            "brightCheerful": "בהיר, עליז",
+            "youngLively": "צעיר, תוסס",
+            "relaxedNatural": "נינוח, טבעי",
+            "clearProfessional": "ברור, מקצועי",
+            "confidentClear": "בטוח, ברור",
+            "livelyExpressive": "תוסס, מלא הבעה"
+        }
     },
     "appearance": {
         "title": "מראה",
