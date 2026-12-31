@@ -38,7 +38,7 @@ every route a coworker answers, plus `GET /checkins` (its check-ins and their se
 `POST /checkins/run` (a check-in now) and `DELETE /checkins` (clears its list, see [Check-ins](#check-ins)), except what its kind does not do
 (`AGENT_KIND_POLICY.foreman` in `@rerun/contracts`):
 
-- `DELETE` itself, `POST /duplicate`, `GET /archive` and `/archive/plan`, `POST /automations/activate`;
+- `DELETE` itself, `POST /duplicate`, `GET` and `POST` on `/archive` and `/archive/plan`, `POST /automations/activate`;
 - a `PATCH` that carries a field the engine owns (`name`, `kind`, `ephemeral`, `enabled`,
   `displayName`, `description`, `selfImprovement`, `setup`), a `soul` or an `install`, or that
   switches off one of the tools its kind locks (`hub`, `cards`, `askUser`, `requestApproval`,
@@ -1212,7 +1212,9 @@ attached to every Vault item the source was attached to.
 ### `GET /agents/:id/archive/plan`
 
 What the archive of this agent would carry, before it is built: the review a template capture
-shows. `?exclude=<path>` (repeatable) leaves paths out.
+shows. `?exclude=<path>` (repeatable) leaves paths out. An address holds about 200 of them (Node answers
+`431` past 16 KB): `POST` on the same path takes the list as a body, `{ "exclude": ["<path>"] }`, whatever
+its length.
 
 ```json
 {
@@ -1237,7 +1239,7 @@ unchecked.
 ### `GET /agents/:id/archive`
 
 The agent folder as a `.tar.gz` (`Content-Disposition: attachment; filename="<id>.tar.gz"`), with
-the same `?exclude=`. It carries `SOUL.md`, `INSTALL.md`, `config.json`, `.env`, `skills/`,
+the same `?exclude=`, or the same body with `POST`. It carries `SOUL.md`, `INSTALL.md`, `config.json`, `.env`, `skills/`,
 `schedules/`, `triggers/`, `workspace/`, `memory/` and `data/agent.db`; never the browser profile,
 the MCP tokens nor `system.db`. Literal secrets in `config.json` become `${VAR}` references, `.env`
 ships its names with empty values, and every trigger ships with an empty token. `400` when a file is

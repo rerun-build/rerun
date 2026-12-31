@@ -5,6 +5,8 @@ import { dirname, relative, resolve, sep } from 'node:path'
 import type { Readable } from 'node:stream'
 import { create } from 'tar'
 import {
+    AGENT_DB_PATH,
+    ARCHIVE_LIMITS,
     CONNECTION_ENV_KEYS,
     mcpPlaceholderNames,
     parseServiceRegistryKey,
@@ -56,7 +58,6 @@ const CONFIG_PATH = 'config.json'
 const INSTALL_PATH = 'INSTALL.md'
 const TRIGGERS_PREFIX = 'triggers/'
 const REGISTRY_PATH = 'workspace/.rerun/services.json'
-const AGENT_DB_PATH = 'data/agent.db'
 export const MANIFEST_PATH = '.rerun-capture.json'
 
 // Re-provisioned by the engine that receives the copy. An empty value would be worse than an
@@ -65,11 +66,7 @@ export const MANIFEST_PATH = '.rerun-capture.json'
 // they stay listed for an archive taken from a box that has not migrated yet.
 const ENGINE_MANAGED_KEYS = new Set<string>([...CONNECTION_ENV_KEYS, 'RERUN_API_KEY', 'RERUN_HUB_BASE_URL'])
 
-const MAX_FILE_BYTES = 25 * 1024 * 1024
-const MAX_TOTAL_BYTES = 150 * 1024 * 1024
 const MAX_SCAN_BYTES = 1024 * 1024
-
-export const ARCHIVE_LIMITS = { maxFileBytes: MAX_FILE_BYTES, maxTotalBytes: MAX_TOTAL_BYTES }
 
 // Any `${...}` span, `${agent.id}` included, which the engine's own resolver would reject for its
 // dot. Removing them is how a value gets judged on what is left, not on what it references.
@@ -393,11 +390,11 @@ async function stageArchive(id: string, agent: LoadedAgent, exclude: string[]): 
 
     let totalBytes = 0
     for (const { path, bytes } of entries) {
-        if (bytes > MAX_FILE_BYTES) throw badRequest(`"${path}" is larger than ${MAX_FILE_BYTES / 1024 / 1024} MB. Exclude it to capture this agent.`)
+        if (bytes > ARCHIVE_LIMITS.maxFileBytes) throw badRequest(`"${path}" is larger than ${ARCHIVE_LIMITS.maxFileBytes / 1024 / 1024} MB. Exclude it to capture this agent.`)
         totalBytes += bytes
     }
-    if (totalBytes > MAX_TOTAL_BYTES) {
-        throw badRequest(`This agent weighs ${Math.round(totalBytes / 1024 / 1024)} MB, over the ${MAX_TOTAL_BYTES / 1024 / 1024} MB limit. Exclude its heaviest folders.`)
+    if (totalBytes > ARCHIVE_LIMITS.maxTotalBytes) {
+        throw badRequest(`This agent weighs ${Math.round(totalBytes / 1024 / 1024)} MB, over the ${ARCHIVE_LIMITS.maxTotalBytes / 1024 / 1024} MB limit. Exclude its heaviest folders.`)
     }
 
     const keep = new Set(entries.map(entry => entry.path))

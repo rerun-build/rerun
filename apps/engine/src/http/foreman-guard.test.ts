@@ -84,6 +84,8 @@ describe('foremanGuard', () => {
         ['POST', '/agents/foreman/duplicate'],
         ['GET', '/agents/foreman/archive'],
         ['GET', '/agents/foreman/archive/plan'],
+        ['POST', '/agents/foreman/archive'],
+        ['POST', '/agents/foreman/archive/plan'],
         ['POST', '/agents/foreman/automations/activate'],
     ])('refuses %s %s with a 403', async (method, path) => {
         const res = await call(method, path)

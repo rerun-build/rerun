@@ -9,6 +9,7 @@ const FOREMAN_CLOSED_ROUTES: Array<{ method: string; path: RegExp; open: boolean
     { method: 'DELETE', path: /^\/agents\/foreman$/, open: policy.deletable },
     { method: 'POST', path: /^\/agents\/foreman\/duplicate$/, open: policy.duplicable },
     { method: 'GET', path: /^\/agents\/foreman\/archive(\/plan)?$/, open: policy.exportable },
+    { method: 'POST', path: /^\/agents\/foreman\/archive(\/plan)?$/, open: policy.exportable },
     { method: 'POST', path: /^\/agents\/foreman\/automations\/activate$/, open: policy.installable },
 ]
 

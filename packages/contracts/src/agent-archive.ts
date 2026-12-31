@@ -93,6 +93,14 @@ export const agentArchivePlanSchema = z.object({
 })
 export type AgentArchivePlan = z.infer<typeof agentArchivePlanSchema>
 
+// What a coworker leaves behind can be its whole workspace, one path per file: thousands of them do not fit
+// in an address, which Node refuses past 16 KB, so the archive routes take the list as a body too.
+export const agentArchiveRequestSchema = z.object({ exclude: z.array(z.string()).default([]) })
+
+const MB = 1024 * 1024
+export const AGENT_DB_PATH = 'data/agent.db'
+export const ARCHIVE_LIMITS = { maxFileBytes: 25 * MB, maxTotalBytes: 150 * MB }
+
 // What starts out unchecked in a review, and what a capture leaves out when nobody says otherwise.
 // It lives here rather than in either caller because the flag is the engine's own verdict, and the
 // review screen and the MCP capture must not disagree on how to read it.

@@ -1,8 +1,8 @@
-import { Hono } from 'hono'
+import { Hono, type Context } from 'hono'
 import { rm, writeFile, readFile } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
 import { Readable } from 'node:stream'
-import { createAgentSchema, duplicateAgentSchema, mcpTokenSchema, updateAgentKeysSchema, updateAgentMcpServersSchema, validTimeZone, type BoxDefaultModel, type ModelRoute } from '@rerun/contracts'
+import { agentArchiveRequestSchema, createAgentSchema, duplicateAgentSchema, mcpTokenSchema, updateAgentKeysSchema, updateAgentMcpServersSchema, validTimeZone, type BoxDefaultModel, type ModelRoute } from '@rerun/contracts'
 import { refuseBackupChain } from '../../connections/backups.js'
 import { readBoxRoutes, readSpaceRoutes, refuseRoutes } from '../../connections/routes.js'
 import { agentSpaceId } from '../../brain/boxes.js'
@@ -129,16 +129,22 @@ agentRoutes.post('/:id/duplicate', async c => {
     return c.json(copy, 201)
 })
 
-agentRoutes.get('/:id/archive/plan', async c => {
+// A few exclusions travel in the address of a GET, a whole workspace of them in the body of a POST.
+async function readExclusions(c: Context): Promise<string[]> {
+    if (c.req.method === 'POST') return agentArchiveRequestSchema.parse(await c.req.json()).exclude
+    return c.req.queries('exclude') ?? []
+}
+
+agentRoutes.on(['GET', 'POST'], '/:id/archive/plan', async c => {
     const id = c.req.param('id')
     if (!agentExists(id)) return c.json({ error: 'agent not found' }, 404)
-    return c.json(await planArchive(id, c.req.queries('exclude') ?? []))
+    return c.json(await planArchive(id, await readExclusions(c)))
 })
 
-agentRoutes.get('/:id/archive', async c => {
+agentRoutes.on(['GET', 'POST'], '/:id/archive', async c => {
     const id = c.req.param('id')
     if (!agentExists(id)) return c.json({ error: 'agent not found' }, 404)
-    const { stream, bytes } = await buildArchive(id, c.req.queries('exclude') ?? [])
+    const { stream, bytes } = await buildArchive(id, await readExclusions(c))
     return new Response(Readable.toWeb(stream) as ReadableStream, {
         headers: {
             'Content-Type': 'application/gzip',

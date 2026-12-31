@@ -247,7 +247,7 @@ PUT|DELETE /vault/:id/agents/:agentId   PUT|DELETE /vault/:id/tokens/:server
 GET|POST /agents   POST /agents/import   GET|PATCH|DELETE /agents/:id   GET /agents/:id/tools
 GET|PATCH /agents/:id/keys   PATCH /agents/:id/mcp-servers   GET /agents/:id/mcp-servers/status
 PUT|DELETE /agents/:id/mcp/:name/token   POST /agents/:id/duplicate   POST /agents/:id/automations/activate
-GET /agents/:id/archive   GET /agents/:id/archive/plan
+GET|POST /agents/:id/archive   GET|POST /agents/:id/archive/plan
 
 POST   /agents/:id/chat                      stream a run (AI SDK UI message stream)
 POST   /agents/:id/side-question             answer a quick question beside a conversation, outside it

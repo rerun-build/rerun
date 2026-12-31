@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import type { AgentArchivePlan } from './agent-archive.js'
+import { AGENT_DB_PATH, type AgentArchivePlan } from './agent-archive.js'
 import { templateAgentSchema, templateConnectorSchema } from './template.js'
 
 // A share link is a template capture without the marketplace: the same engine archive, uploaded
@@ -29,7 +29,6 @@ export function resolveShareInclude(input: unknown): AgentShareInclude {
 
 const MEMORY_PREFIX = 'memory/'
 const WORKSPACE_PREFIX = 'workspace/'
-const AGENT_DB_PATH = 'data/agent.db'
 // The agent's own connector registry. It lives under `workspace/` but it is not workspace data:
 // dropping it would land a copy that cannot say which services it needs reconnecting.
 const REGISTRY_PATH = 'workspace/.rerun/services.json'
