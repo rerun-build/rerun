@@ -39,6 +39,14 @@ describe('markSubscriptionCanceled', () => {
         expect(m.reportSubscriptionCancelled).toHaveBeenCalledWith(subscription, WORKSPACE_ID)
     })
 
+    it('ends nothing when the subscription only made way for the same one in another currency', async () => {
+        const db = useDb({ row: { stripe_subscription_id: 'sub_2' } })
+        await markSubscriptionCanceled(sub({ status: 'canceled', metadata: { workspace_id: String(WORKSPACE_ID), plan: 'base', replaced_for_currency: 'eur' } }))
+        expect(db.updates()).toEqual([])
+        expect(m.reconcileAgentActivation).not.toHaveBeenCalled()
+        expect(m.reportSubscriptionCancelled).not.toHaveBeenCalled()
+    })
+
     it('fails when the workspace write fails', async () => {
         useDb({ row: { stripe_subscription_id: 'sub_1' }, updateError: { message: 'db down' } })
         await expect(markSubscriptionCanceled(sub())).rejects.toMatchObject({ message: 'db down' })

@@ -1,6 +1,6 @@
 import Stripe from 'stripe'
 import { COWORKER_APP_SLUGS, type CoworkerAppSlug } from '@/lib/apps/types'
-import { ADDON_KEYS, BILLING_INTERVALS, INCLUDED_MACHINE_SIZE, PAID_MACHINE_SIZES, PLAN_CURRENCY, ZERO_QUANTITIES, basePriceCents, compareMachineSizes, type AddonKey, type AddonQuantities, type BillingInterval, type MachineSize, type PaidMachineSize } from './plans'
+import { ADDON_KEYS, BILLING_INTERVALS, INCLUDED_MACHINE_SIZE, PAID_MACHINE_SIZES, PLAN_CURRENCY, ZERO_QUANTITIES, basePriceCents, compareMachineSizes, currencyOf, legacyBasePriceCents, type AddonKey, type AddonQuantities, type BillingInterval, type MachineSize, type PaidMachineSize } from './plans'
 
 // A deployment that sells nothing has no key. The client still builds, so the routes that import it
 // load (Next evaluates them at build time), and a call it should never make fails on authentication.
@@ -155,18 +155,24 @@ export function intervalOfItems(items: Stripe.SubscriptionItem[]): BillingInterv
     return base?.price?.recurring?.interval === 'year' ? 'yearly' : 'monthly'
 }
 
+type BilledPlan = Pick<Stripe.Subscription, 'items' | 'currency'>
+
 // What a workspace still on a legacy base price saves on every invoice against the list price, so
 // the figures derived from the plan table can be brought back to what it is actually billed. Below
 // zero for a legacy price above the list price: a workspace still on $49 is billed $20 more.
-export function legacyBaseDiscountCents(items: Stripe.SubscriptionItem[]): number {
-    const price = items.find(item => isBasePriceId(item.price?.id))?.price
+//
+// A price object says its amount in dollars whatever the subscription bills in, hence the table.
+export function legacyBaseDiscountCents({ items, currency: billed }: BilledPlan): number {
+    const price = items.data.find(item => isBasePriceId(item.price?.id))?.price
     if (!price || !isLegacyBasePriceId(price.id) || price.currency !== PLAN_CURRENCY || price.unit_amount == null) return 0
-    return basePriceCents(intervalOfItems(items)) - price.unit_amount
+    const currency = currencyOf(billed)
+    const legacyCents = legacyBasePriceCents(price.unit_amount, currency)
+    return legacyCents === null ? 0 : basePriceCents(intervalOfItems(items.data), currency) - legacyCents
 }
 
 // What the base item alone bills on every invoice, a legacy price included.
-export function baseItemCents(items: Stripe.SubscriptionItem[]): number {
-    return basePriceCents(intervalOfItems(items)) - legacyBaseDiscountCents(items)
+export function baseItemCents(subscription: BilledPlan): number {
+    return basePriceCents(intervalOfItems(subscription.items.data), currencyOf(subscription.currency)) - legacyBaseDiscountCents(subscription)
 }
 
 // A price belonging to the Rerun plan subscription: the base plan, one of its add-ons or the size of
@@ -187,6 +193,13 @@ export function lifetimePriceId(): string {
     const id = process.env.STRIPE_PRICE_LIFETIME
     if (!id) throw new Error('No Stripe price configured for the lifetime deal (set STRIPE_PRICE_LIFETIME)')
     return id
+}
+
+// A subscription in any of these is still being billed.
+const LIVE_SUBSCRIPTION_STATUSES = new Set<Stripe.Subscription.Status>(['active', 'trialing', 'past_due', 'unpaid'])
+
+export function isLiveSubscription(status: Stripe.Subscription.Status): boolean {
+    return LIVE_SUBSCRIPTION_STATUSES.has(status)
 }
 
 export function idOf(value: string | { id: string } | null | undefined): string | null {

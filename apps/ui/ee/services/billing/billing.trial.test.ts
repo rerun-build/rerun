@@ -3,11 +3,15 @@ import { m, PERIOD_END, useDb, sub, resetBillingMocks } from './billing.harness'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { stripe } from '@/ee/lib/billing/stripe'
 import { trialArm } from '@/ee/lib/billing/trial-experiment'
-import { TRIAL_DAYS } from '@rerun/contracts'
+import { CURRENCY_COOKIE, TRIAL_DAYS } from '@rerun/contracts'
 import { extendTrial, startCardlessTrial } from '@/ee/services/billing'
+import { withRequest } from '@/test/request'
 import { fakeSupabase, writeMethodOf } from '@/test/supabase-fake'
 
-beforeEach(resetBillingMocks)
+beforeEach(() => {
+    resetBillingMocks()
+    withRequest()
+})
 
 describe('startCardlessTrial', () => {
     const ids = Array.from({ length: 200 }, (_, i) => i + 1)
@@ -50,7 +54,7 @@ describe('startCardlessTrial', () => {
         m.requireWorkspaceId.mockResolvedValue(cardId)
         useDb({ row: { ...freshWorkspace, id: cardId } })
         await expect(startCardlessTrial('ios')).resolves.toBe(true)
-        expect(stripe.subscriptions.create).toHaveBeenCalledWith(expect.objectContaining({ trial_settings: { end_behavior: { missing_payment_method: 'cancel' } }, metadata: expect.objectContaining({ workspace_id: String(cardId), origin: 'ios' }) }), { idempotencyKey: `cardless-trial-ws-${cardId}` })
+        expect(stripe.subscriptions.create).toHaveBeenCalledWith(expect.objectContaining({ trial_settings: { end_behavior: { missing_payment_method: 'cancel' } }, metadata: expect.objectContaining({ workspace_id: String(cardId), origin: 'ios' }) }), { idempotencyKey: `cardless-trial-ws-${cardId}-usd` })
     })
 
     it('still refuses a spent trial from the app', async () => {
@@ -89,9 +93,28 @@ describe('startCardlessTrial', () => {
                 automatic_tax: { enabled: false },
                 metadata: { workspace_id: String(cardlessId), plan: 'base', origin: 'web', affonso_referral: 'ref_1' },
             }),
-            { idempotencyKey: `cardless-trial-ws-${cardlessId}` },
+            { idempotencyKey: `cardless-trial-ws-${cardlessId}-usd` },
         )
         expect(db.updates()).toContainEqual(expect.objectContaining({ subscription_status: 'trialing', stripe_subscription_id: 'sub_1' }))
+    })
+
+    it('starts in the currency the person picked when nothing is billed yet', async () => {
+        useDb({ row: freshWorkspace })
+        withRequest({ cookies: { [CURRENCY_COOKIE]: 'eur' } })
+
+        await expect(startCardlessTrial()).resolves.toBe(true)
+
+        expect(stripe.subscriptions.create).toHaveBeenCalledWith(expect.objectContaining({ currency: 'eur' }), { idempotencyKey: `cardless-trial-ws-${cardlessId}-eur` })
+    })
+
+    it('keeps the currency of a template already billed over the one the person picked', async () => {
+        useDb({ row: freshWorkspace })
+        withRequest({ cookies: { [CURRENCY_COOKIE]: 'eur' } })
+        vi.mocked(stripe.subscriptions.list).mockResolvedValue({ data: [sub({ id: 'sub_template', status: 'active', currency: 'usd', metadata: { kind: 'template_purchase' } })] } as never)
+
+        await expect(startCardlessTrial()).resolves.toBe(true)
+
+        expect(stripe.subscriptions.create).toHaveBeenCalledWith(expect.objectContaining({ currency: 'usd' }), { idempotencyKey: `cardless-trial-ws-${cardlessId}-usd` })
     })
 
     it('carries how the owner reached Rerun, first and last touch, without an empty key', async () => {

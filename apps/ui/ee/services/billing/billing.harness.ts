@@ -33,6 +33,7 @@ vi.mock('@/ee/lib/billing/stripe', async importOriginal => ({
     stripe: (await import('@/ee/test/stripe-fake')).fakeStripe(),
     subscriptionOfInvoice: vi.fn(),
 }))
+vi.mock('next/headers', () => import('@/test/request'))
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: m.createServiceRoleClient }))
 vi.mock('@/app/api/_auth/ownership', () => ({ requireWorkspaceId: m.requireWorkspaceId }))
 vi.mock('@/supabase/session/getServerSession', () => ({ getServerSession: m.getServerSession, getSessionWorkspace: m.getServerSession }))
@@ -84,6 +85,7 @@ export function sub(fields: Record<string, unknown> & { items?: ItemSpec[] } = {
         id: 'sub_1',
         object: 'subscription',
         status: 'active',
+        currency: 'usd',
         customer: 'cus_1',
         metadata: { workspace_id: String(WORKSPACE_ID), plan: 'base' },
         trial_end: null,

@@ -1,8 +1,9 @@
-import { adEventId, reportBestEffortFailure } from '@rerun/contracts'
+import { adEventId, currencyOf, reportBestEffortFailure } from '@rerun/contracts'
 import type Stripe from 'stripe'
 
 import { resolveWorkspaceOwner } from '@/app/api/_services/workspace-owner.service'
-import { planTrialConversion, whiteLabelTrialConversion } from '@/ee/lib/billing/ad-conversions'
+import { adCurrency, planTrialConversion, whiteLabelTrialConversion } from '@/ee/lib/billing/ad-conversions'
+import { wasAlreadyBilled } from '@/ee/lib/billing/currency-change'
 import { stripe, subscriptionOfInvoice } from '@/ee/lib/billing/stripe'
 import { isOrganizationSubscription, readOrganizationCheckoutMetadata, seatsOfSubscription } from '@/ee/lib/billing/white-label'
 import { reportStoredConversion } from '@/lib/ads/server-conversions'
@@ -34,7 +35,7 @@ export async function reportPlanTrialAdConversion(subscription: Stripe.Subscript
     try {
         if (subscription.status !== 'trialing') return
         const account = await workspaceAccount(subscription)
-        if (account) await reportStoredConversion(account, planTrialConversion(subscription.id))
+        if (account) await reportStoredConversion(account, planTrialConversion(subscription.id, currencyOf(subscription.currency)))
     } catch (err) {
         reportBestEffortFailure(err, 'ads trial not reported', { subscriptionId: subscription.id })
     }
@@ -44,7 +45,7 @@ export async function reportWhiteLabelTrialAdConversion(subscription: Stripe.Sub
     try {
         if (subscription.status !== 'trialing') return
         const account = await organizationAccount(subscription)
-        if (account) await reportStoredConversion(account, whiteLabelTrialConversion(subscription.id, seatsOfSubscription(subscription)))
+        if (account) await reportStoredConversion(account, whiteLabelTrialConversion(subscription.id, seatsOfSubscription(subscription), currencyOf(subscription.currency)))
     } catch (err) {
         reportBestEffortFailure(err, 'ads white label trial not reported', { subscriptionId: subscription.id })
     }
@@ -77,12 +78,13 @@ export async function reportOrganizationPaymentAdConversions(invoice: Stripe.Inv
 // whatever brought it (its creation, the end of its trial, a trial paid early).
 async function reportPayment(invoice: Stripe.Invoice, subscription: Stripe.Subscription, account: Account): Promise<void> {
     if (!invoice.id) return
-    const value = invoice.amount_paid / 100
-    const told = await reportStoredConversion(account, { event: 'Purchase', eventId: adEventId.invoice(invoice.id), value, currency: 'USD' })
-    if (told && (await isFirstCharge(invoice, subscription.id))) await reportStoredConversion(account, { event: 'Subscribe', eventId: adEventId.subscription(subscription.id), value, currency: 'USD' })
+    const paid = { value: invoice.amount_paid / 100, currency: adCurrency(invoice.currency) }
+    const told = await reportStoredConversion(account, { event: 'Purchase', eventId: adEventId.invoice(invoice.id), ...paid })
+    if (told && (await isFirstCharge(invoice, subscription))) await reportStoredConversion(account, { event: 'Subscribe', eventId: adEventId.subscription(subscription.id), ...paid })
 }
 
-async function isFirstCharge(invoice: Stripe.Invoice, subscriptionId: string): Promise<boolean> {
-    const { data: paid } = await stripe.invoices.list({ subscription: subscriptionId, status: 'paid', limit: 100 })
+async function isFirstCharge(invoice: Stripe.Invoice, subscription: Stripe.Subscription): Promise<boolean> {
+    if (wasAlreadyBilled(subscription)) return false
+    const { data: paid } = await stripe.invoices.list({ subscription: subscription.id, status: 'paid', limit: 100 })
     return !paid.some(earlier => earlier.id !== invoice.id && earlier.amount_paid > 0 && earlier.created <= invoice.created)
 }

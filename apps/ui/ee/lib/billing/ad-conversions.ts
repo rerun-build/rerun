@@ -1,21 +1,23 @@
-import { adEventId, planPriceCents, whiteLabelMonthlyCents, type AdConversion } from '@rerun/contracts'
+import { adEventId, currencyOf, planPriceCents, whiteLabelMonthlyCents, type AdConversion, type AdCurrency, type Currency } from '@rerun/contracts'
 
-import { ZERO_QUANTITIES } from './plans'
+import { INCLUDED_MACHINE_SIZE, ZERO_QUANTITIES } from './plans'
 
 type CheckoutConversion = Extract<AdConversion, { event: 'InitiateCheckout' }>
 type TrialConversion = Extract<AdConversion, { event: 'StartTrial' }>
 
+export function adCurrency(currency: string | null): AdCurrency {
+    return currencyOf(currency) === 'eur' ? 'EUR' : 'USD'
+}
+
+export function checkoutConversion(checkoutSessionId: string, valueCents: number, currency: Currency, priceIds: string[]): CheckoutConversion {
+    return { event: 'InitiateCheckout', eventId: adEventId.checkout(checkoutSessionId), value: valueCents / 100, currency: adCurrency(currency), contentIds: priceIds }
+}
+
 // What a trial is worth to the ads: the base plan it turns into, without the add-ons picked with it.
-const PLAN_TRIAL_VALUE = planPriceCents(ZERO_QUANTITIES, 'monthly') / 100
-
-export function checkoutConversion(checkoutSessionId: string, valueCents: number, priceIds: string[]): CheckoutConversion {
-    return { event: 'InitiateCheckout', eventId: adEventId.checkout(checkoutSessionId), value: valueCents / 100, currency: 'USD', contentIds: priceIds }
+export function planTrialConversion(subscriptionId: string, currency: Currency): TrialConversion {
+    return { event: 'StartTrial', eventId: adEventId.trial(subscriptionId), value: planPriceCents(ZERO_QUANTITIES, 'monthly', INCLUDED_MACHINE_SIZE, currency) / 100, currency: adCurrency(currency) }
 }
 
-export function planTrialConversion(subscriptionId: string): TrialConversion {
-    return { event: 'StartTrial', eventId: adEventId.trial(subscriptionId), value: PLAN_TRIAL_VALUE, currency: 'USD' }
-}
-
-export function whiteLabelTrialConversion(subscriptionId: string, workspaces: number): TrialConversion {
-    return { event: 'StartTrial', eventId: adEventId.trial(subscriptionId), value: whiteLabelMonthlyCents(workspaces) / 100, currency: 'USD' }
+export function whiteLabelTrialConversion(subscriptionId: string, workspaces: number, currency: Currency): TrialConversion {
+    return { event: 'StartTrial', eventId: adEventId.trial(subscriptionId), value: whiteLabelMonthlyCents(workspaces, currency) / 100, currency: adCurrency(currency) }
 }

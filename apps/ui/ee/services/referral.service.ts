@@ -7,7 +7,7 @@ import { ensureReferralCode } from '@/ee/services/referral-attach.service'
 import { getAppOrigin } from '@/lib/app-origin'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
-import { basePriceCents, isLifetimePlan } from '@/ee/lib/billing/plans'
+import { basePriceCents, currencyOf, isLifetimePlan } from '@/ee/lib/billing/plans'
 import { workspaceBrand } from '@/lib/brand/workspace'
 import { isManagedWorkspace } from '@/lib/workspace/managed'
 import { isWhiteLabel, type ReferralView } from '@rerun/contracts'
@@ -83,8 +83,7 @@ export async function getReferralOverview(workspaceId: number, user: Pick<User, 
 // subscriber still on $49 a month gets $49 back, not the list price. A yearly plan gets a month of
 // the monthly list price.
 function monthOfSubscription(subscription: Stripe.Subscription): number {
-    const items = subscription.items.data
-    return Math.max(0, intervalOfItems(items) === 'monthly' ? baseItemCents(items) : basePriceCents('monthly'))
+    return Math.max(0, intervalOfItems(subscription.items.data) === 'monthly' ? baseItemCents(subscription) : basePriceCents('monthly', currencyOf(subscription.currency)))
 }
 
 // A negative line on the plan subscription's next invoice: neither a credit pack nor a template,
@@ -93,7 +92,7 @@ async function creditMonth(subscription: Stripe.Subscription, cents: number, ref
     const customer = idOf(subscription.customer)
     if (!customer) throw new Error(`Subscription ${subscription.id} has no customer`)
     await stripe.invoiceItems.create(
-        { customer, subscription: subscription.id, amount: -cents, currency: 'usd', description: 'Refer a friend: one month free', metadata: { referral_id: referralId, side } },
+        { customer, subscription: subscription.id, amount: -cents, currency: subscription.currency, description: 'Refer a friend: one month free', metadata: { referral_id: referralId, side } },
         { idempotencyKey: `referral-${referralId}-${side}` },
     )
 }

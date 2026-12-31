@@ -58,6 +58,7 @@ const overview = (over: Partial<AppsOverview> = {}): AppsOverview => ({
     slotPriceCents: 3900,
     planPriceCents: 4900,
     interval: 'monthly',
+    currency: 'usd',
     workspaceTrialing: false,
     subscribed: true,
     slotsCheckout: false,

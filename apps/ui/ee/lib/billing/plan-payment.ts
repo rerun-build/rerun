@@ -4,7 +4,7 @@ import type { PlanSelection } from '@/ee/services/billing'
 import type { LifetimeMachineSelection } from '@/ee/services/lifetime-addons.service'
 import { stripeBrowser } from '@/ee/lib/billing/stripe-client'
 import { randomUuid } from '@/lib/random-uuid'
-import { bestEffort, reportBestEffortFailure } from '@rerun/contracts'
+import { bestEffort, reportBestEffortFailure, type Currency } from '@rerun/contracts'
 
 const NOT_CONFIRMED = "Your bank didn't confirm the payment. Nothing was charged, try again."
 
@@ -36,8 +36,8 @@ export async function runPlanChange(selection: PlanSelection): ReturnType<typeof
 // The machine of a lifetime workspace as its dialog changes it: on the subscription of its app slots,
 // confirmed with the bank when it asks, or handed to Stripe's Checkout for a first purchase, which
 // leaves the page.
-export async function runLifetimeMachineChange(selection: LifetimeMachineSelection): ReturnType<typeof changeLifetimeMachineAction> {
-    const result = await changeLifetimeMachineAction(selection, randomUuid())
+export async function runLifetimeMachineChange(selection: LifetimeMachineSelection, currency: Currency): ReturnType<typeof changeLifetimeMachineAction> {
+    const result = await changeLifetimeMachineAction(selection, randomUuid(), currency)
     if (!result.ok) return result
     if (result.checkoutUrl) {
         window.location.assign(result.checkoutUrl)
@@ -57,8 +57,8 @@ export async function runLifetimeMachineChange(selection: LifetimeMachineSelecti
 // it asks, or handed to a Stripe Checkout page when there is no card to charge. The credit is granted
 // by the server once the payment succeeds, never by this page: after the bank's confirmation the page
 // only asks the server to settle the invoice, so the credit is there before `invoice.paid` arrives.
-export async function runCreditPurchase(packs: number): ReturnType<typeof buyCreditAction> {
-    const result = await buyCreditAction(packs)
+export async function runCreditPurchase(packs: number, currency: Currency): ReturnType<typeof buyCreditAction> {
+    const result = await buyCreditAction(packs, currency)
     if (!result.ok || result.kind !== 'confirm') return result
     try {
         await confirmPlanPayment(result.clientSecret)

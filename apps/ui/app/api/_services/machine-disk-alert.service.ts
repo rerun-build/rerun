@@ -1,6 +1,6 @@
 import 'server-only'
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { machinePriceCents, MACHINE_SIZES, PAID_MACHINE_SIZES, PLAN_CURRENCY, PLAN_PRICES_CENTS, STORAGE_PACK_GIB, type BillingInterval, type MachineReading } from '@rerun/contracts'
+import { addonPriceCents, currencyOf, formatAmount, machinePriceCents, MACHINE_SIZES, PAID_MACHINE_SIZES, STORAGE_PACK_GIB, type BillingInterval, type MachineReading } from '@rerun/contracts'
 import { formatNumber } from '@rerun/i18n/format'
 import { readMachine } from '@rerun/cloud/engines'
 
@@ -58,19 +58,20 @@ export function planDiskEmail(usedDiskGib: number, diskGib: number, state: DiskE
     return 'send'
 }
 
-type DiskWorkspace = { id: number; name: string | null; plan: string | null; subscription_status: string | null; organization_id: string | null; stripe_price_id: string | null }
+type DiskWorkspace = { id: number; name: string | null; plan: string | null; subscription_status: string | null; organization_id: string | null; stripe_price_id: string | null; billing_currency: string }
 
 // The ways to grow a workspace that can buy them: storage, then each bigger machine, each at what it
 // adds to this plan a month: over the machine it runs now, and brought back to a month on a yearly plan.
 function growOptions(workspace: DiskWorkspace, machine: MachineReading, locale: string): MachineDiskGrowth | undefined {
     if (!isStoragePackOffered(workspace)) return undefined
     const interval: BillingInterval = isYearlyBasePriceId(workspace.stripe_price_id) ? 'yearly' : 'monthly'
+    const currency = currencyOf(workspace.billing_currency)
     const perMonth = (cents: number) => (interval === 'yearly' ? Math.round(cents / 12) : cents)
-    const price = (cents: number) => formatNumber(perMonth(cents) / 100, locale, { style: 'currency', currency: PLAN_CURRENCY, maximumFractionDigits: 0 })
+    const price = (cents: number) => formatAmount(perMonth(cents), currency, locale)
     const sizes = isLifetimePlan(workspace) ? [] : PAID_MACHINE_SIZES.filter(size => MACHINE_SIZES.indexOf(size) > MACHINE_SIZES.indexOf(machine.size))
     return {
-        storage: { gb: STORAGE_PACK_GIB, price: price(PLAN_PRICES_CENTS[interval].storage_pack) },
-        machines: sizes.map(size => ({ size, price: price(machinePriceCents(size, interval) - machinePriceCents(machine.size, interval)) })),
+        storage: { gb: STORAGE_PACK_GIB, price: price(addonPriceCents('storage_pack', interval, currency)) },
+        machines: sizes.map(size => ({ size, price: price(machinePriceCents(size, interval, currency) - machinePriceCents(machine.size, interval, currency)) })),
     }
 }
 
@@ -179,7 +180,7 @@ export async function sweepMachineDisks(supabase: Client, now = new Date()): Pro
             const emailState = emailStates.get(workspaceId) ?? NO_EMAIL_YET
             const quiet = machine.usedDiskGib === null || (machine.usedDiskGib / machine.diskGib) * 100 < DISK_WEBHOOK_TIERS[0] - REARM_POINTS
             if (quiet && !emailState.open && !emailState.legacyOpen.length && !DISK_WEBHOOK_TIERS.some(tier => toldWebhooks.has(diskTierKey(workspaceId, tier)))) continue
-            const { data: workspace } = await selectMaybeSingle(supabase, 'workspaces', ['id', 'name', 'plan', 'subscription_status', 'organization_id', 'stripe_price_id'] as const, { id: workspaceId })
+            const { data: workspace } = await selectMaybeSingle(supabase, 'workspaces', ['id', 'name', 'plan', 'subscription_status', 'organization_id', 'stripe_price_id', 'billing_currency'] as const, { id: workspaceId })
             if (!workspace) continue
             if (await alertMachineDisk(supabase, workspace, machine, emailState, toldWebhooks, now)) sweep.emailed.push(workspaceId)
         } catch (err) {

@@ -37,7 +37,7 @@ describe('lifetimeCodeOf', () => {
 
 describe('createLifetimeCheckoutUrl', () => {
     it('sells the lifetime price once, credits the affiliate, keeps the buyer language and comes back to /redeem', async () => {
-        await expect(createLifetimeCheckoutUrl('https://rerun.test/deal')).resolves.toBe('https://checkout.stripe.test/cs_1')
+        await expect(createLifetimeCheckoutUrl('https://rerun.test/deal', 'usd')).resolves.toBe('https://checkout.stripe.test/cs_1')
         expect(vi.mocked(stripe.checkout.sessions.create).mock.calls[0][0]).toMatchObject({
             mode: 'payment',
             line_items: [{ price: 'price_lifetime', quantity: 1 }],
@@ -46,6 +46,11 @@ describe('createLifetimeCheckoutUrl', () => {
             success_url: 'https://app.rerun.test/redeem?session_id={CHECKOUT_SESSION_ID}',
             cancel_url: 'https://rerun.test/deal',
         })
+    })
+
+    it('sells it in the currency the page showed', async () => {
+        await createLifetimeCheckoutUrl('https://rerun.test/deal', 'eur')
+        expect(stripe.checkout.sessions.create).toHaveBeenCalledWith(expect.objectContaining({ currency: 'eur', line_items: [{ price: 'price_lifetime', quantity: 1 }] }))
     })
 })
 

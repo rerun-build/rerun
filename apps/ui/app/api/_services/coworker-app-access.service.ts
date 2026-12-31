@@ -1,6 +1,6 @@
 import 'server-only'
 import { isMachineEntitled } from '@rerun/cloud/billing'
-import { basePriceCents } from '@rerun/contracts'
+import { DEFAULT_CURRENCY, basePriceCents } from '@rerun/contracts'
 import type { SupabaseClient } from '@supabase/supabase-js'
 
 import type { Database } from '@/app/api/database.types'
@@ -30,6 +30,7 @@ export function freeTerms(access: AppAccess): AppTerms {
         heldSlots: 0,
         slotPriceCents: 0,
         planPriceCents: basePriceCents('monthly'),
+        currency: DEFAULT_CURRENCY,
         interval: 'monthly',
         workspaceTrialing: false,
         subscribed: access.entitled,

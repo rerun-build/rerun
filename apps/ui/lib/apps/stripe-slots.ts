@@ -1,6 +1,7 @@
 // No 'server-only': the subscriber trial sweep converts trials from Trigger.dev.
 import type Stripe from 'stripe'
 import type { AddonKey } from '@rerun/contracts'
+import { withPaidTime } from '@/ee/lib/billing/currency-change'
 import { isLifetimePlan } from '@/ee/lib/billing/plans'
 import { addonForPriceId, intervalOfItems, priceIdForAddon, stripe } from '@/ee/lib/billing/stripe'
 
@@ -46,5 +47,6 @@ export async function addPaidSlot(subscription: Stripe.Subscription, addonKey: A
     const current = await releasePendingSwitch(subscription)
     const item = slotItem(current, addonKey)
     const change = item ? { id: item.id, quantity: (item.quantity ?? 0) + 1 } : { price: priceIdForAddon(addonKey, intervalOfItems(current.items.data)), quantity: 1 }
-    await stripe.subscriptions.update(current.id, { items: [change], proration_behavior: 'always_invoice', payment_behavior: 'error_if_incomplete' }, { idempotencyKey })
+    const paid = withPaidTime(current, [change])
+    await stripe.subscriptions.update(current.id, { items: paid.items, ...paid.invoiceItems, proration_behavior: 'always_invoice', payment_behavior: 'error_if_incomplete' }, { idempotencyKey })
 }

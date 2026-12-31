@@ -26,7 +26,7 @@ const linkedin: AddonView = {
     coworkers: [{ id: NORA, name: 'Nora', accountId: ACCOUNT, events: ['message'] }],
     team: [{ id: 'foreman', name: 'Chief of Staff', locked: true }, { id: NORA, name: 'Nora' }],
     rules: { askBeforePosting: true },
-    cost: { kind: 'monthly', cents: 3900, unit: 'account' },
+    cost: { kind: 'monthly', slot: 'linkedin_slot', unit: 'account' },
 }
 const email: AddonView = {
     slug: 'email',

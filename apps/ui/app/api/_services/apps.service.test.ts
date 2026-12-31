@@ -14,6 +14,7 @@ import { createTrigger, getTrigger, updateTrigger } from '@/lib/engine/client'
 import { addPaidSlot } from '@/lib/apps/stripe-slots'
 import { addAppSlot, attachAgentToConnection, detachAgentFromConnection, getAgentAppAccounts, getAppsOverview, removeAppSlot, setAgentWakeEvents, submitAppCheckpoint, takeSlot, type SlotClaim } from './apps.service'
 
+vi.mock('next/headers', () => import('@/test/request'))
 vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/app/api/_auth/access', () => ({ assertAgentInWorkspace: vi.fn(), actorFromContext: vi.fn(), can: vi.fn(), visibleSpaceIds: vi.fn() }))
 vi.mock('@/app/api/_auth/permissions', () => ({ assertPermissionOnAgent: vi.fn() }))
@@ -182,16 +183,16 @@ describe('slots of a lifetime workspace', () => {
     it('sends its first slot to Checkout, with the free trial', async () => {
         useWorkspace(LIFETIME)
 
-        await expect(addAppSlot('linkedin', 'req-1')).resolves.toEqual({ trialSlot: false, checkoutUrl: 'https://checkout.stripe.test/cs_1' })
-        expect(createLifetimeAddonsCheckout).toHaveBeenCalledWith('linkedin', 'linkedin_slot', 'req-1', { trial: true })
+        await expect(addAppSlot('linkedin', 'req-1', 'usd')).resolves.toEqual({ trialSlot: false, checkoutUrl: 'https://checkout.stripe.test/cs_1' })
+        expect(createLifetimeAddonsCheckout).toHaveBeenCalledWith('linkedin', 'linkedin_slot', 'req-1', { trial: true, currency: 'usd' })
     })
 
     it('offers no second trial once a slots subscription has ended', async () => {
         useWorkspace({ ...LIFETIME, stripe_addons_subscription_id: 'sub_old' })
         vi.mocked(stripe.subscriptions.retrieve).mockResolvedValue(slotsSubscription('canceled', 1) as never)
 
-        await addAppSlot('linkedin', 'req-1')
-        expect(createLifetimeAddonsCheckout).toHaveBeenCalledWith('linkedin', 'linkedin_slot', 'req-1', { trial: false })
+        await addAppSlot('linkedin', 'req-1', 'usd')
+        expect(createLifetimeAddonsCheckout).toHaveBeenCalledWith('linkedin', 'linkedin_slot', 'req-1', { trial: false, currency: 'usd' })
     })
 
     it('tells the overview to start with Checkout', async () => {
@@ -203,7 +204,7 @@ describe('slots of a lifetime workspace', () => {
     it('sells nothing to an AppSumo workspace', async () => {
         useWorkspace({ ...LIFETIME, plan: 'lifetime_restricted' })
 
-        await expect(addAppSlot('linkedin', 'req-1')).rejects.toMatchObject({ reason: 'not_entitled' })
+        await expect(addAppSlot('linkedin', 'req-1', 'usd')).rejects.toMatchObject({ reason: 'not_entitled' })
         expect(createLifetimeAddonsCheckout).not.toHaveBeenCalled()
     })
 
@@ -211,7 +212,7 @@ describe('slots of a lifetime workspace', () => {
         useWorkspace({ ...LIFETIME, stripe_addons_subscription_id: 'sub_addons' })
         vi.mocked(stripe.subscriptions.retrieve).mockResolvedValue(slotsSubscription('trialing', 1) as never)
 
-        await expect(addAppSlot('linkedin', 'req-1')).rejects.toMatchObject({ reason: 'needs_slot', code: 'appSlotsTrialOneSlot' })
+        await expect(addAppSlot('linkedin', 'req-1', 'usd')).rejects.toMatchObject({ reason: 'needs_slot', code: 'appSlotsTrialOneSlot' })
     })
 
     it('bills one more slot on its slots subscription once paid', async () => {
@@ -219,7 +220,7 @@ describe('slots of a lifetime workspace', () => {
         const subscription = slotsSubscription('active', 1)
         vi.mocked(stripe.subscriptions.retrieve).mockResolvedValue(subscription as never)
 
-        await expect(addAppSlot('linkedin', 'req-1')).resolves.toEqual({ trialSlot: false, checkoutUrl: null })
+        await expect(addAppSlot('linkedin', 'req-1', 'usd')).resolves.toEqual({ trialSlot: false, checkoutUrl: null })
         expect(addPaidSlot).toHaveBeenCalledWith(subscription, 'linkedin_slot', 'slot-req-1')
     })
 
@@ -229,7 +230,7 @@ describe('slots of a lifetime workspace', () => {
         vi.mocked(stripe.subscriptions.retrieve).mockResolvedValue(ending as never)
         vi.mocked(resumeLifetimeAddons).mockResolvedValue(slotsSubscription('active', 1) as never)
 
-        await expect(addAppSlot('linkedin', 'req-1')).resolves.toEqual({ trialSlot: false, checkoutUrl: null })
+        await expect(addAppSlot('linkedin', 'req-1', 'usd')).resolves.toEqual({ trialSlot: false, checkoutUrl: null })
         expect(resumeLifetimeAddons).toHaveBeenCalledWith(ending)
         expect(addPaidSlot).not.toHaveBeenCalled()
     })
@@ -240,7 +241,7 @@ describe('slots of a lifetime workspace', () => {
         vi.mocked(stripe.subscriptions.retrieve).mockResolvedValue(ending as never)
         vi.mocked(resumeLifetimeAddons).mockResolvedValue(ending as never)
 
-        await expect(addAppSlot('linkedin', 'req-1')).resolves.toEqual({ trialSlot: false, checkoutUrl: null })
+        await expect(addAppSlot('linkedin', 'req-1', 'usd')).resolves.toEqual({ trialSlot: false, checkoutUrl: null })
         expect(addPaidSlot).toHaveBeenCalledWith(ending, 'linkedin_slot', 'slot-req-1')
         expect(resumeLifetimeAddons).toHaveBeenCalledTimes(2)
     })
@@ -248,6 +249,7 @@ describe('slots of a lifetime workspace', () => {
     it.each([
         ['a slot set to end', 1, { cancel_at_period_end: true }, { slots: 1, priceCents: 900 }],
         ['every slot set to end', 3, { cancel_at_period_end: true }, { slots: 3, priceCents: 2700 }],
+        ['the slots of a subscription in euros', 2, { cancel_at_period_end: true, currency: 'eur' }, { slots: 2, priceCents: 1700 }],
         ['nothing while the slots run on', 1, {}, null],
     ])('says the next account puts back on the bill %s', async (_, slots, fields, resumes) => {
         useWorkspace({ ...LIFETIME, stripe_addons_subscription_id: 'sub_addons' })
@@ -404,7 +406,7 @@ describe('the accounts an organization gives a client workspace', () => {
     it('never buys a slot itself', async () => {
         useClientWorkspace(1, [{ id: 'c1', status: 'connected', pause_reason: null }])
 
-        await expect(addAppSlot('whatsapp', 'req-1')).rejects.toThrow('managedWorkspace')
+        await expect(addAppSlot('whatsapp', 'req-1', 'usd')).rejects.toThrow('managedWorkspace')
         expect(addPaidSlot).not.toHaveBeenCalled()
         expect(createLifetimeAddonsCheckout).not.toHaveBeenCalled()
     })

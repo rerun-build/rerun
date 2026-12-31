@@ -101,18 +101,18 @@ describe('planDiscountCents', () => {
     const linkedin = { linkedin_slot: 1, whatsapp_slot: 0, storage_pack: 0 }
 
     it('keeps a legacy base price or a permanent promo on the same interval', () => {
-        expect(planDiscountCents(legacy, 'monthly', linkedin)).toBe(2500)
-        expect(planPriceCents(linkedin, 'monthly') - planDiscountCents(legacy, 'monthly', linkedin)).toBe(1300)
+        expect(planDiscountCents(legacy, 'monthly', linkedin, 'usd')).toBe(2500)
+        expect(planPriceCents(linkedin, 'monthly') - planDiscountCents(legacy, 'monthly', linkedin, 'usd')).toBe(1300)
     })
 
     it('promises nothing past a change of interval', () => {
-        expect(planDiscountCents(legacy, 'yearly', linkedin)).toBe(0)
+        expect(planDiscountCents(legacy, 'yearly', linkedin, 'usd')).toBe(0)
     })
 
     it('keeps a promo on one add-on only while that add-on is kept (RER-705)', () => {
         const gifted = { interval: 'monthly' as const, monthlyDiscountCents: 0, addonDiscountCents: { linkedin_slot: 900, whatsapp_slot: 0, storage_pack: 0 } }
-        expect(planDiscountCents(gifted, 'monthly', linkedin)).toBe(900)
-        expect(planDiscountCents(gifted, 'monthly', { ...linkedin, linkedin_slot: 2 })).toBe(900)
-        expect(planDiscountCents(gifted, 'monthly', { ...linkedin, linkedin_slot: 0 })).toBe(0)
+        expect(planDiscountCents(gifted, 'monthly', linkedin, 'usd')).toBe(900)
+        expect(planDiscountCents(gifted, 'monthly', { ...linkedin, linkedin_slot: 2 }, 'usd')).toBe(900)
+        expect(planDiscountCents(gifted, 'monthly', { ...linkedin, linkedin_slot: 0 }, 'usd')).toBe(0)
     })
 })

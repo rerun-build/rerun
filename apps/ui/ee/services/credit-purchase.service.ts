@@ -1,11 +1,12 @@
-import { CREDIT_PACK_PRICE_CENTS, CREDIT_USD_PER_PACK, MAX_CREDIT_PACKS_PER_PURCHASE } from '@rerun/contracts'
+import { CREDIT_USD_PER_PACK, MAX_CREDIT_PACKS_PER_PURCHASE, creditPriceCents, type Currency } from '@rerun/contracts'
 import type Stripe from 'stripe'
 import { requireWorkspaceId } from '@/app/api/_auth/ownership'
 import { getAppOrigin } from '@/lib/app-origin'
 import { AppError } from '@/lib/i18n/action-error'
 import { CREDIT_PURCHASE_CONSENT } from '@/ee/lib/billing/consent'
 import { CREDIT_PURCHASE_KIND } from '@/ee/lib/billing/invoice-items'
-import { MICROS_PER_USD, PLAN_CURRENCY } from '@/ee/lib/billing/plans'
+import { requestCurrency, saleCurrency } from '@/ee/lib/billing/currency'
+import { MICROS_PER_USD } from '@/ee/lib/billing/plans'
 import { creditPackOncePriceId, idOf, stripe } from '@/ee/lib/billing/stripe'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMaybeSingle, selectSingle } from '@/supabase/supabase-helpers'
@@ -17,6 +18,7 @@ import { assertPaymentAwaitsConfirmation, ensureStripeCustomer, savedCard, type 
 
 export type CreditQuote = {
     dueTodayCents: number
+    currency: Currency
     taxCents: number
     // False when the purchase goes through Checkout: the tax is only known once the address is.
     taxIncluded: boolean
@@ -25,7 +27,7 @@ export type CreditQuote = {
 
 export type CreditPurchaseResult = { kind: 'paid' } | { kind: 'confirm'; clientSecret: string; invoiceId: string } | { kind: 'checkout'; url: string }
 
-type PurchaseContext = { workspaceId: number; customerId: string | null; customer: Stripe.Customer | null; paymentMethod: Stripe.PaymentMethod | null }
+type PurchaseContext = { workspaceId: number; customerId: string | null; customer: Stripe.Customer | null; paymentMethod: Stripe.PaymentMethod | null; currency: Currency }
 
 function assertPacks(packs: number): void {
     if (!Number.isInteger(packs) || packs < 1 || packs > MAX_CREDIT_PACKS_PER_PURCHASE) throw new AppError('invalidAddonQuantity')
@@ -37,23 +39,23 @@ function creditMicros(packs: number): number {
 
 // The card a one-off invoice can be charged on: the customer's default, or the one the plan
 // subscription pays with. Only once the customer has a country, without which Stripe cannot tax it.
-async function loadPurchaseContext(): Promise<PurchaseContext> {
+async function loadPurchaseContext(picked: Currency | undefined): Promise<PurchaseContext> {
     const workspaceId = await requireWorkspaceId()
     const supabase = createServiceRoleClient()
     const { data: workspace } = await selectSingle(supabase, 'workspaces', ['stripe_customer_id', 'stripe_subscription_id'] as const, { id: workspaceId })
     const customerId = workspace?.stripe_customer_id ?? null
-    if (!customerId) return { workspaceId, customerId: null, customer: null, paymentMethod: null }
+    if (!customerId) return { workspaceId, customerId: null, customer: null, paymentMethod: null, currency: picked ?? (await requestCurrency()) }
 
-    const customer = await stripe.customers.retrieve(customerId, { expand: ['invoice_settings.default_payment_method', 'tax_ids'] })
-    if (customer.deleted) return { workspaceId, customerId: null, customer: null, paymentMethod: null }
-    if (!customer.address?.country) return { workspaceId, customerId, customer, paymentMethod: null }
+    const [customer, currency] = await Promise.all([stripe.customers.retrieve(customerId, { expand: ['invoice_settings.default_payment_method', 'tax_ids', 'invoice_credit_balance'] }), saleCurrency(customerId, picked)])
+    if (customer.deleted) return { workspaceId, customerId: null, customer: null, paymentMethod: null, currency }
+    if (!customer.address?.country) return { workspaceId, customerId, customer, paymentMethod: null, currency }
 
     let paymentMethod = customer.invoice_settings?.default_payment_method ?? null
     if (!paymentMethod && workspace?.stripe_subscription_id) {
         const subscription = await stripe.subscriptions.retrieve(workspace.stripe_subscription_id, { expand: ['default_payment_method'] })
         paymentMethod = subscription.default_payment_method
     }
-    return { workspaceId, customerId, customer, paymentMethod: paymentMethod && typeof paymentMethod === 'object' ? paymentMethod : null }
+    return { workspaceId, customerId, customer, paymentMethod: paymentMethod && typeof paymentMethod === 'object' ? paymentMethod : null, currency }
 }
 
 function chargeable(context: PurchaseContext): context is PurchaseContext & { customerId: string; customer: Stripe.Customer; paymentMethod: Stripe.PaymentMethod } {
@@ -75,36 +77,37 @@ function taxedCustomerDetails(customer: Stripe.Customer): Stripe.InvoiceCreatePr
 
 // What Stripe would charge today for each of these numbers of packs, in their order: the customer is
 // loaded once and the previews run side by side.
-export async function quoteCreditPacks(packsList: number[]): Promise<CreditQuote[]> {
+export async function quoteCreditPacks(packsList: number[], picked?: Currency): Promise<CreditQuote[]> {
     packsList.forEach(assertPacks)
-    const context = await loadPurchaseContext()
-    if (!chargeable(context)) return packsList.map(packs => ({ dueTodayCents: packs * CREDIT_PACK_PRICE_CENTS, taxCents: 0, taxIncluded: false, card: null }))
+    const context = await loadPurchaseContext(picked)
+    const { currency } = context
+    if (!chargeable(context)) return packsList.map(packs => ({ dueTodayCents: creditPriceCents(packs * CREDIT_USD_PER_PACK, currency), currency, taxCents: 0, taxIncluded: false, card: null }))
     return Promise.all(packsList.map(packs => previewQuote(context, packs)))
 }
 
 async function previewQuote(context: PurchaseContext & { customer: Stripe.Customer; paymentMethod: Stripe.PaymentMethod }, packs: number): Promise<CreditQuote> {
     const preview = await stripe.invoices.createPreview({
         customer_details: taxedCustomerDetails(context.customer),
-        currency: PLAN_CURRENCY,
+        currency: context.currency,
         invoice_items: [{ price: creditPackOncePriceId(), quantity: packs }],
         automatic_tax: { enabled: true },
     })
     const taxCents = (preview.total_taxes ?? []).reduce((sum, tax) => sum + tax.amount, 0)
-    // A credit balance on the customer pays its next invoice first, this one included.
-    const balanceCreditCents = Math.max(-context.customer.balance, 0)
-    return { dueTodayCents: Math.max(preview.total - balanceCreditCents, 0), taxCents, taxIncluded: true, card: savedCard(context.paymentMethod) }
+    // A credit balance on the customer pays its next invoice of the same currency first, this one included.
+    const balanceCreditCents = Math.max(-(context.customer.invoice_credit_balance?.[context.currency] ?? 0), 0)
+    return { dueTodayCents: Math.max(preview.total - balanceCreditCents, 0), currency: context.currency, taxCents, taxIncluded: true, card: savedCard(context.paymentMethod) }
 }
 
-export async function buyCredit(packs: number): Promise<CreditPurchaseResult> {
+export async function buyCredit(packs: number, picked?: Currency): Promise<CreditPurchaseResult> {
     assertPacks(packs)
-    const context = await loadPurchaseContext()
-    if (!chargeable(context)) return { kind: 'checkout', url: await createCreditCheckoutSession(packs) }
+    const context = await loadPurchaseContext(picked)
+    if (!chargeable(context)) return { kind: 'checkout', url: await createCreditCheckoutSession(packs, context.currency) }
 
     const metadata: Stripe.MetadataParam = { kind: CREDIT_PURCHASE_KIND, workspace_id: String(context.workspaceId), packs: String(packs) }
     const draft = await stripe.invoices.create({
         customer: context.customerId,
-        // Else the account's own currency, which the USD price refuses.
-        currency: PLAN_CURRENCY,
+        // Else the account's own currency.
+        currency: context.currency,
         collection_method: 'charge_automatically',
         auto_advance: false,
         automatic_tax: { enabled: true },
@@ -176,14 +179,14 @@ export async function abandonCreditInvoice(invoiceId: string): Promise<void> {
     if (invoice.status === 'open') await voidUnpaidInvoice(invoiceId)
 }
 
-async function createCreditCheckoutSession(packs: number): Promise<string> {
+async function createCreditCheckoutSession(packs: number, currency: Currency): Promise<string> {
     const { workspaceId, customerId } = await ensureStripeCustomer()
-    return createCreditCheckoutSessionFor(workspaceId, customerId, packs, `${await getAppOrigin()}/?billing=cancel`)
+    return createCreditCheckoutSessionFor(workspaceId, customerId, packs, currency, `${await getAppOrigin()}/?billing=cancel`)
 }
 
 // The same Checkout for a workspace named by something other than the browser's session: the signed
 // link (`/go`) the mobile app opens in the United States, whose person may not be signed in here.
-export async function createCreditCheckoutSessionFor(workspaceId: number, customerId: string, packs: number, cancelUrl: string): Promise<string> {
+export async function createCreditCheckoutSessionFor(workspaceId: number, customerId: string, packs: number, currency: Currency, cancelUrl: string): Promise<string> {
     assertPacks(packs)
     const origin = await getAppOrigin()
     const metadata: Stripe.MetadataParam = { kind: CREDIT_PURCHASE_KIND, workspace_id: String(workspaceId), packs: String(packs) }
@@ -191,6 +194,7 @@ export async function createCreditCheckoutSessionFor(workspaceId: number, custom
     const checkout = await stripe.checkout.sessions.create({
         mode: 'payment',
         customer: customerId,
+        currency,
         line_items: [{ price: creditPackOncePriceId(), quantity: packs }],
         // Card only: a delayed method completes the session as `unpaid`, and the credit is granted on
         // completion, so every grant requires `payment_status: 'paid'`.

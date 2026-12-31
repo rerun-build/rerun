@@ -17,9 +17,9 @@ import {
 } from '@/ee/lib/email/lifecycle-emails'
 import { REFERRAL_MONTHS_CAP, referralLink } from '@/ee/lib/billing/referral'
 import { ensureReferralCode, userById } from '@/ee/services/referral-attach.service'
-import { arePaidAppsOffered, isStoragePackOffered, PLAN_CURRENCY } from '@/ee/lib/billing/plans'
+import { arePaidAppsOffered, isStoragePackOffered } from '@/ee/lib/billing/plans'
 import { intervalOfItems, legacyBaseDiscountCents, machineOfItems, quantitiesFromItems, stripe } from '@/ee/lib/billing/stripe'
-import { DAY_MS, formatAmount, isWhiteLabel, PLAN_PRICES_CENTS, STORAGE_PACK_GIB, yearlySavingPercent, type Brand } from '@rerun/contracts'
+import { addonPriceCents, currencyOf, DAY_MS, formatAmount, isWhiteLabel, STORAGE_PACK_GIB, yearlySavingPercent, type AddonKey, type Brand } from '@rerun/contracts'
 import { DEFAULT_LOCALE } from '@rerun/i18n'
 import type { TeamStatus } from '@/lib/og/team-board'
 import { PAID_APP_PARAM } from '@/lib/apps/types'
@@ -96,8 +96,8 @@ async function yearlySavingOf(subscriptionId: string | null): Promise<number | n
         const subscription = await stripe.subscriptions.retrieve(subscriptionId)
         const items = subscription.items.data
         if (subscription.status !== 'active' || subscription.cancel_at_period_end || subscription.pause_collection || intervalOfItems(items) !== 'monthly') return null
-        if (subscription.discounts?.length || legacyBaseDiscountCents(items) !== 0) return null
-        const percent = yearlySavingPercent(quantitiesFromItems(items).quantities, machineOfItems(items).size)
+        if (subscription.discounts?.length || legacyBaseDiscountCents(subscription) !== 0) return null
+        const percent = yearlySavingPercent(quantitiesFromItems(items).quantities, machineOfItems(items).size, currencyOf(subscription.currency))
         return percent > 0 ? percent : null
     } catch (err) {
         console.error('[lifecycle] could not read the subscription', subscriptionId, err)
@@ -240,9 +240,10 @@ async function usageHighlight(supabase: Client, workspace: WorkspaceRow, yearly:
         whatsappSlots: slotsOf('whatsapp'),
     })
     if (!kind) return null
-    const prices = PLAN_PRICES_CENTS[yearly ? 'yearly' : 'monthly']
-    if (kind === 'storage') return { kind, percent: Math.round((diskShare ?? 0) * 100), gb: STORAGE_PACK_GIB, price: formatAmount(prices.storage_pack, PLAN_CURRENCY), perYear: yearly }
-    return { kind, price: formatAmount(kind === 'linkedin' ? prices.linkedin_slot : prices.whatsapp_slot, PLAN_CURRENCY), perYear: yearly }
+    const currency = currencyOf(workspace.billing_currency)
+    const priceOf = (addon: AddonKey) => formatAmount(addonPriceCents(addon, yearly ? 'yearly' : 'monthly', currency), currency)
+    if (kind === 'storage') return { kind, percent: Math.round((diskShare ?? 0) * 100), gb: STORAGE_PACK_GIB, price: priceOf('storage_pack'), perYear: yearly }
+    return { kind, price: priceOf(kind === 'linkedin' ? 'linkedin_slot' : 'whatsapp_slot'), perYear: yearly }
 }
 
 function highlightUrl(appUrl: string, highlight: UsageHighlight): string {

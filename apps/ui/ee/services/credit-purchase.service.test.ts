@@ -3,11 +3,13 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { requireWorkspaceId } from '@/app/api/_auth/ownership'
 import { stripe } from '@/ee/lib/billing/stripe'
 import { fakeSupabase, type FakeSupabase } from '@/test/supabase-fake'
+import { withRequest } from '@/test/request'
 import { withServiceRole } from '@/test/service-role'
 import { assertPaymentAwaitsConfirmation, ensureStripeCustomer } from './billing'
 import { abandonCreditInvoice, buyCredit, confirmCreditCheckout, quoteCreditPacks, recordCreditCheckoutSession, recordCreditInvoice, refundCreditPurchase, settleCreditInvoice } from './credit-purchase.service'
 
 vi.mock('@/ee/lib/billing/stripe', async importOriginal => ({ ...(await importOriginal<typeof import('@/ee/lib/billing/stripe')>()), stripe: (await import('@/ee/test/stripe-fake')).fakeStripe() }))
+vi.mock('next/headers', () => import('@/test/request'))
 vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/app/api/_auth/ownership', () => ({ requireWorkspaceId: vi.fn() }))
 vi.mock('@/lib/app-origin', () => ({ getAppOrigin: vi.fn().mockResolvedValue('https://app.rerun.test') }))
@@ -26,7 +28,7 @@ let purchase: { micros: number } | null
 let db: FakeSupabase
 
 function customer(overrides: Record<string, unknown> = {}) {
-    return { id: 'cus_1', deleted: false, balance: 0, address: { country: 'FR' }, tax_exempt: 'none', tax_ids: { data: [] }, invoice_settings: { default_payment_method: CARD }, ...overrides }
+    return { id: 'cus_1', deleted: false, address: { country: 'FR' }, tax_exempt: 'none', tax_ids: { data: [] }, invoice_settings: { default_payment_method: CARD }, ...overrides }
 }
 
 function grants() {
@@ -35,6 +37,7 @@ function grants() {
 
 beforeEach(() => {
     vi.clearAllMocks()
+    withRequest()
     workspace = { stripe_customer_id: 'cus_1', stripe_subscription_id: 'sub_1' }
     purchase = { micros: 20_000_000 }
     db = fakeSupabase(table => {
@@ -47,6 +50,7 @@ beforeEach(() => {
     vi.mocked(ensureStripeCustomer).mockResolvedValue({ workspaceId: WORKSPACE_ID, customerId: 'cus_1' })
     vi.mocked(stripe.customers.retrieve).mockResolvedValue(customer() as never)
     vi.mocked(stripe.invoices.create).mockResolvedValue({ id: 'in_1' } as never)
+    vi.mocked(stripe.invoiceItems.create).mockResolvedValue({} as never)
     vi.mocked(stripe.invoices.pay).mockResolvedValue({ id: 'in_1', status: 'paid', metadata: METADATA, payments: { data: [{ payment: { payment_intent: 'pi_1' } }] } } as never)
     vi.mocked(stripe.checkout.sessions.create).mockResolvedValue({ url: 'https://checkout.stripe.test/cs_1' } as never)
 })
@@ -54,7 +58,7 @@ beforeEach(() => {
 describe('quoteCreditPacks', () => {
     it('quotes the invoice the card is about to pay, tax included', async () => {
         vi.mocked(stripe.invoices.createPreview).mockResolvedValue({ total: 2400, total_taxes: [{ amount: 400 }] } as never)
-        await expect(quoteCreditPacks([2])).resolves.toEqual([{ dueTodayCents: 2400, taxCents: 400, taxIncluded: true, card: { brand: 'visa', last4: '4242', expMonth: 12, expYear: 2030 } }])
+        await expect(quoteCreditPacks([2])).resolves.toEqual([{ dueTodayCents: 2400, currency: 'usd', taxCents: 400, taxIncluded: true, card: { brand: 'visa', last4: '4242', expMonth: 12, expYear: 2030 } }])
         expect(vi.mocked(stripe.invoices.createPreview).mock.calls[0][0]).toMatchObject({ invoice_items: [{ price: 'price_credit_once', quantity: 2 }], automatic_tax: { enabled: true } })
     })
 
@@ -70,7 +74,7 @@ describe('quoteCreditPacks', () => {
     })
 
     it('takes a credit balance off what the card pays', async () => {
-        vi.mocked(stripe.customers.retrieve).mockResolvedValue(customer({ balance: -500 }) as never)
+        vi.mocked(stripe.customers.retrieve).mockResolvedValue(customer({ invoice_credit_balance: { usd: -500 } }) as never)
         vi.mocked(stripe.invoices.createPreview).mockResolvedValue({ total: 1200, total_taxes: [{ amount: 200 }] } as never)
         await expect(quoteCreditPacks([1])).resolves.toMatchObject([{ dueTodayCents: 700, taxCents: 200 }])
     })
@@ -78,8 +82,8 @@ describe('quoteCreditPacks', () => {
     it('quotes the bare price for a workspace that will pay on Checkout', async () => {
         workspace = { stripe_customer_id: null, stripe_subscription_id: null }
         await expect(quoteCreditPacks([3, 5])).resolves.toEqual([
-            { dueTodayCents: 3000, taxCents: 0, taxIncluded: false, card: null },
-            { dueTodayCents: 5000, taxCents: 0, taxIncluded: false, card: null },
+            { dueTodayCents: 3000, currency: 'usd', taxCents: 0, taxIncluded: false, card: null },
+            { dueTodayCents: 5000, currency: 'usd', taxCents: 0, taxIncluded: false, card: null },
         ])
         expect(stripe.invoices.createPreview).not.toHaveBeenCalled()
     })
@@ -177,6 +181,33 @@ describe('buyCredit', () => {
             metadata: METADATA,
         })
         expect(stripe.invoices.create).not.toHaveBeenCalled()
+    })
+})
+
+describe('buying credit in euros', () => {
+    const billedIn = (currency: string, status = 'active') => vi.mocked(stripe.subscriptions.list).mockResolvedValueOnce({ data: [{ id: 'sub_1', status, currency }] } as never)
+
+    it('follows the plan, whatever the page was showing', async () => {
+        billedIn('eur')
+        await buyCredit(2, 'usd')
+        expect(stripe.invoices.create).toHaveBeenCalledWith(expect.objectContaining({ currency: 'eur' }))
+    })
+
+    it('quotes and takes off what the customer holds in euros, not in dollars', async () => {
+        billedIn('eur')
+        vi.mocked(stripe.customers.retrieve).mockResolvedValue(customer({ invoice_credit_balance: { usd: -5000, eur: -300 } }) as never)
+        vi.mocked(stripe.invoices.createPreview).mockResolvedValue({ total: 1900, total_taxes: [] } as never)
+        await expect(quoteCreditPacks([2])).resolves.toMatchObject([{ currency: 'eur', dueTodayCents: 1600 }])
+        expect(stripe.invoices.createPreview).toHaveBeenCalledWith(expect.objectContaining({ currency: 'eur' }))
+    })
+
+    it('takes the currency picked once nothing is billed, then the one of the country', async () => {
+        workspace = { stripe_customer_id: null, stripe_subscription_id: null }
+        await expect(quoteCreditPacks([1], 'eur')).resolves.toMatchObject([{ currency: 'eur', dueTodayCents: 950 }])
+        withRequest({ cookies: { 'rerun-tz': 'Europe/Paris' } })
+        await expect(quoteCreditPacks([1])).resolves.toMatchObject([{ currency: 'eur' }])
+        withRequest({ cookies: { 'rerun-tz': 'Europe/Paris', 'rerun-currency': 'usd' } })
+        await expect(quoteCreditPacks([1])).resolves.toMatchObject([{ currency: 'usd', dueTodayCents: 1000 }])
     })
 })
 

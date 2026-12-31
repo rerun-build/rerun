@@ -3072,6 +3072,7 @@ export type Database = {
           auto_top_up_paused_at: string | null
           auto_top_up_threshold: number | null
           billing: string
+          billing_currency: string
           billing_url: string | null
           cancel_at: string | null
           chief_of_staff_image_url: string | null
@@ -3133,6 +3134,7 @@ export type Database = {
           auto_top_up_paused_at?: string | null
           auto_top_up_threshold?: number | null
           billing?: string
+          billing_currency?: string
           billing_url?: string | null
           cancel_at?: string | null
           chief_of_staff_image_url?: string | null
@@ -3194,6 +3196,7 @@ export type Database = {
           auto_top_up_paused_at?: string | null
           auto_top_up_threshold?: number | null
           billing?: string
+          billing_currency?: string
           billing_url?: string | null
           cancel_at?: string | null
           chief_of_staff_image_url?: string | null
@@ -6047,6 +6050,7 @@ export type Database = {
           ai_data: Json | null
           asleep_at: string | null
           attribution: Json | null
+          billing_currency: string
           billing_provider: string | null
           boxes_archived_at: string | null
           boxes_deleted_at: string | null
@@ -6118,6 +6122,7 @@ export type Database = {
           ai_data?: Json | null
           asleep_at?: string | null
           attribution?: Json | null
+          billing_currency?: string
           billing_provider?: string | null
           boxes_archived_at?: string | null
           boxes_deleted_at?: string | null
@@ -6189,6 +6194,7 @@ export type Database = {
           ai_data?: Json | null
           asleep_at?: string | null
           attribution?: Json | null
+          billing_currency?: string
           billing_provider?: string | null
           boxes_archived_at?: string | null
           boxes_deleted_at?: string | null

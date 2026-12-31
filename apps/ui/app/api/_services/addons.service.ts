@@ -2,7 +2,7 @@ import 'server-only'
 
 import { paidAppFlags } from '@rerun/cloud/apps.server'
 import { meetingSlots, readMachine } from '@rerun/cloud/engines'
-import { ADDON_RATE_KEYS, addonEventOf, agentAddress, agentKindPolicy, JOINABLE_MEETING_PROVIDERS, MEETING_PROVIDER_NAMES, permissionOpen, PLAN_PRICES_CENTS, type AddonEventKey, type PermissionKey } from '@rerun/contracts'
+import { ADDON_RATE_KEYS, addonEventOf, agentAddress, agentKindPolicy, JOINABLE_MEETING_PROVIDERS, MEETING_PROVIDER_NAMES, permissionOpen, type AddonEventKey, type PermissionKey } from '@rerun/contracts'
 
 import { actorFromContext, can, visibleSpaceIds, type Actor } from '@/app/api/_auth/access'
 import { requireWorkspaceContext, type WorkspaceContext } from '@/app/api/_auth/ownership'
@@ -81,7 +81,7 @@ const ACCOUNT_STATUS: Record<string, AddonAccountStatus> = { connected: 'connect
 function appCost(slug: AppSlug, managed: boolean): AddonCost | null {
     if (isCoworkerAppSlug(slug)) return { kind: 'free' }
     if (managed) return null
-    return slug === 'linkedin' ? { kind: 'monthly', cents: PLAN_PRICES_CENTS.monthly.linkedin_slot, unit: 'account' } : { kind: 'monthly', cents: PLAN_PRICES_CENTS.monthly.whatsapp_slot, unit: 'number' }
+    return slug === 'linkedin' ? { kind: 'monthly', slot: 'linkedin_slot', unit: 'account' } : { kind: 'monthly', slot: 'whatsapp_slot', unit: 'number' }
 }
 
 function limitsReading(binding: BindingRow): boolean {

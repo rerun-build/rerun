@@ -1,11 +1,18 @@
+import { PLAN_PRICES_CENTS } from '@rerun/contracts'
 import type Stripe from 'stripe'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { BASE_PLAN, PLAN_PRICES_CENTS } from './plans'
+import { BASE_PLAN } from './plans'
 import { addonForPriceId, basePriceId, intervalOfItems, isBasePriceId, isLegacyAgentPackPriceId, isLegacyCreditPackPriceId, isLegacyPlanItemPriceId, isPlanPriceId, isLegacyBasePriceId, isYearlyBasePriceId, baseItemCents, legacyBaseDiscountCents, legacySlotAppForPriceId, priceIdForAddon, quantitiesFromItems, stripe, subscriptionIdOfInvoice, subscriptionOfInvoice } from './stripe'
 
 function item(priceId: string | null, quantity?: number, price: Partial<Stripe.Price> = {}): Stripe.SubscriptionItem {
     return { id: `si_${priceId}`, quantity, price: priceId === null ? null : { id: priceId, currency: 'usd', unit_amount: BASE_PLAN.priceCents, ...price } } as unknown as Stripe.SubscriptionItem
 }
+
+function billed(currency: string, ...data: Stripe.SubscriptionItem[]): Pick<Stripe.Subscription, 'items' | 'currency'> {
+    return { items: { data }, currency } as unknown as Pick<Stripe.Subscription, 'items' | 'currency'>
+}
+
+const plan = (...data: Stripe.SubscriptionItem[]) => billed('usd', ...data)
 
 afterEach(() => {
     vi.unstubAllEnvs()
@@ -42,41 +49,52 @@ describe('quantitiesFromItems', () => {
 
 describe('legacyBaseDiscountCents', () => {
     it('gives the difference between the legacy price and the list price', () => {
-        expect(legacyBaseDiscountCents([item('price_agent_pack', 1), item('price_base_legacy', 1, { unit_amount: 2400 })])).toBe(BASE_PLAN.priceCents - 2400)
+        expect(legacyBaseDiscountCents(plan(item('price_agent_pack', 1), item('price_base_legacy', 1, { unit_amount: 2400 })))).toBe(BASE_PLAN.priceCents - 2400)
     })
 
-    it('reads nothing off a base price in another currency', () => {
-        expect(legacyBaseDiscountCents([item('price_base_legacy', 1, { unit_amount: 2400, currency: 'eur' })])).toBe(0)
+    // Stripe says a price in dollars on a subscription in euros too.
+    it('reads the euros of a legacy price on a subscription in euros', () => {
+        expect(legacyBaseDiscountCents(billed('eur', item('price_base_legacy', 1, { unit_amount: 2400 })))).toBe(2700 - 2200)
+        expect(legacyBaseDiscountCents(billed('eur', item('price_base_49', 1, { unit_amount: 4900 })))).toBe(2700 - 4600)
+    })
+
+    it('reads nothing off a base price written in euros', () => {
+        expect(legacyBaseDiscountCents(plan(item('price_base_legacy', 1, { unit_amount: 2400, currency: 'eur' })))).toBe(0)
     })
 
     it('reads nothing off a price without a unit amount', () => {
-        expect(legacyBaseDiscountCents([item('price_base_legacy', 1, { unit_amount: null })])).toBe(0)
+        expect(legacyBaseDiscountCents(plan(item('price_base_legacy', 1, { unit_amount: null })))).toBe(0)
     })
 
     it('never reads a discount off the current base price, whatever its amount says', () => {
-        expect(legacyBaseDiscountCents([item('price_base', 1, { unit_amount: BASE_PLAN.priceCents + 1000 })])).toBe(0)
+        expect(legacyBaseDiscountCents(plan(item('price_base', 1, { unit_amount: BASE_PLAN.priceCents + 1000 })))).toBe(0)
     })
 
     it('is zero without a base item', () => {
-        expect(legacyBaseDiscountCents([item('price_seat', 1)])).toBe(0)
+        expect(legacyBaseDiscountCents(plan(item('price_seat', 1)))).toBe(0)
     })
 
     it('turns the $49 a workspace still pays into a negative discount, on its own interval', () => {
-        expect(legacyBaseDiscountCents([item('price_base_49', 1, { unit_amount: 4900 })])).toBe(PLAN_PRICES_CENTS.monthly.base - 4900)
-        expect(legacyBaseDiscountCents([item('price_base_49_yearly', 1, { unit_amount: 46800, recurring: { interval: 'year' } as Stripe.Price.Recurring })])).toBe(PLAN_PRICES_CENTS.yearly.base - 46800)
+        expect(legacyBaseDiscountCents(plan(item('price_base_49', 1, { unit_amount: 4900 })))).toBe(PLAN_PRICES_CENTS.monthly.base - 4900)
+        expect(legacyBaseDiscountCents(plan(item('price_base_49_yearly', 1, { unit_amount: 46800, recurring: { interval: 'year' } as Stripe.Price.Recurring })))).toBe(PLAN_PRICES_CENTS.yearly.base - 46800)
     })
 })
 
 describe('baseItemCents', () => {
     it('is the list price on the current base price', () => {
-        expect(baseItemCents([item('price_base', 1)])).toBe(PLAN_PRICES_CENTS.monthly.base)
-        expect(baseItemCents([item('price_base_yearly', 1, { unit_amount: 27600 })])).toBe(PLAN_PRICES_CENTS.yearly.base)
+        expect(baseItemCents(plan(item('price_base', 1)))).toBe(PLAN_PRICES_CENTS.monthly.base)
+        expect(baseItemCents(plan(item('price_base_yearly', 1, { unit_amount: 27600 })))).toBe(PLAN_PRICES_CENTS.yearly.base)
+    })
+
+    it('is in the currency of the subscription, whatever the price object says', () => {
+        expect(baseItemCents(billed('eur', item('price_base', 1)))).toBe(2700)
+        expect(baseItemCents(billed('eur', item('price_base_49', 1, { unit_amount: 4900 })))).toBe(4600)
     })
 
     it('is what a legacy price bills', () => {
-        expect(baseItemCents([item('price_base_legacy', 1, { unit_amount: 2400 })])).toBe(2400)
-        expect(baseItemCents([item('price_base_49', 1, { unit_amount: 4900 })])).toBe(4900)
-        expect(baseItemCents([item('price_base_49_yearly', 1, { unit_amount: 46800, recurring: { interval: 'year' } as Stripe.Price.Recurring })])).toBe(46800)
+        expect(baseItemCents(plan(item('price_base_legacy', 1, { unit_amount: 2400 })))).toBe(2400)
+        expect(baseItemCents(plan(item('price_base_49', 1, { unit_amount: 4900 })))).toBe(4900)
+        expect(baseItemCents(plan(item('price_base_49_yearly', 1, { unit_amount: 46800, recurring: { interval: 'year' } as Stripe.Price.Recurring })))).toBe(46800)
     })
 })
 

@@ -1,6 +1,6 @@
 'use server'
 
-import { FOREMAN_AGENT_ID, SLOT_APP_SLUGS, linkedinConnectRequestSchema, whatsappConnectRequestSchema, whatsappSenderRouteRequestSchema, whatsappUnlistedRouteSchema, type SlotAppSlug } from '@rerun/contracts'
+import { CURRENCIES, FOREMAN_AGENT_ID, SLOT_APP_SLUGS, linkedinConnectRequestSchema, whatsappConnectRequestSchema, whatsappSenderRouteRequestSchema, whatsappUnlistedRouteSchema, type Currency, type SlotAppSlug } from '@rerun/contracts'
 import { z } from 'zod'
 import { refuseManagedSession } from '@/app/api/_auth/managed-workspace'
 import { assertPaidAppOffered } from '@/app/api/_services/paid-app-view.service'
@@ -79,8 +79,8 @@ export async function getAppsOverviewAction(slug: AppSlug): Promise<Result<AppsO
 
 // `requestId` is minted by the button, once per click: a retry of the same click is folded into one
 // charge, a new click is a new slot.
-export async function addAppSlotAction(slug: SlotAppSlug, requestId: string): Promise<Result<AddSlotOutcome>> {
-    return runBuyingSlots(slug, 'addSlotFailed', app => addAppSlot(app, id.parse(requestId)))
+export async function addAppSlotAction(slug: SlotAppSlug, requestId: string, currency: Currency): Promise<Result<AddSlotOutcome>> {
+    return runBuyingSlots(slug, 'addSlotFailed', app => addAppSlot(app, id.parse(requestId), z.enum(CURRENCIES).parse(currency)))
 }
 
 export async function removeAppSlotAction(slug: SlotAppSlug): Promise<Result<void>> {

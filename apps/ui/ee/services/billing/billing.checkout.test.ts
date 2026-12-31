@@ -93,6 +93,19 @@ describe('createPlanCheckoutSession', () => {
         expect(params.subscription_data).not.toHaveProperty('trial_period_days')
     })
 
+    it('sells the same prices in euros, and tells the ads so', async () => {
+        useDb({ row: { stripe_customer_id: 'cus_1', trial_ends_at: '2026-01-01', subscription_status: 'canceled' } })
+        const created = await createPlanCheckoutSession(BASE_SELECTION, 'eur')
+        expect(vi.mocked(stripe.checkout.sessions.create).mock.calls[0][0]).toMatchObject({ currency: 'eur', line_items: [{ price: 'price_base', quantity: 1 }] })
+        expect(created).toMatchObject({ currency: 'eur', adConversion: { value: 27, currency: 'EUR' } })
+    })
+
+    it('keeps the currency of another subscription still running, which Stripe requires', async () => {
+        useDb({ row: { stripe_customer_id: 'cus_1', trial_ends_at: '2026-01-01', subscription_status: 'canceled' } })
+        vi.mocked(stripe.subscriptions.list).mockResolvedValue({ data: [{ id: 'sub_apps', status: 'active', currency: 'usd', metadata: { kind: 'lifetime_addons' }, items: { data: [] } }] } as never)
+        await expect(createPlanCheckoutSession(BASE_SELECTION, 'eur')).resolves.toMatchObject({ currency: 'usd' })
+    })
+
     it('sells the base plan monthly on a card trial, whatever was asked', async () => {
         useDb({ row: { stripe_customer_id: 'cus_1', trial_ends_at: null, subscription_status: null } })
         await expect(createPlanCheckoutSession({ quantities: { linkedin_slot: 0, whatsapp_slot: 2, storage_pack: 0 }, interval: 'yearly' })).resolves.toMatchObject({ trial: true })

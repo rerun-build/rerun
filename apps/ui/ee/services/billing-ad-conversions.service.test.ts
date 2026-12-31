@@ -67,6 +67,15 @@ describe('reportPlanPaymentAdConversions', () => {
         expect(mocks.report).toHaveBeenCalledWith(owner, expect.objectContaining({ event: 'Purchase', eventId: 'inv_in_2' }))
     })
 
+    it('reports the first invoice after a change of currency as a purchase, not as a new subscription', async () => {
+        const inEuros = { ...invoice('in_3', 2700, 300), currency: 'eur' } as Stripe.Invoice
+        mocks.paidPlanInvoiceWorkspace.mockResolvedValue({ workspaceId: 7, subscription: { ...planSubscription, id: 'sub_2', metadata: { workspace_id: '7', already_billed: 'true' } } })
+
+        await reportPlanPaymentAdConversions(inEuros)
+
+        expect(mocks.report).toHaveBeenCalledExactlyOnceWith(owner, { event: 'Purchase', eventId: 'inv_in_3', value: 27, currency: 'EUR' })
+    })
+
     it('asks Stripe nothing more for an account whose click was never kept', async () => {
         mocks.paidPlanInvoiceWorkspace.mockResolvedValue({ workspaceId: 7, subscription: planSubscription })
         mocks.report.mockResolvedValue(false)

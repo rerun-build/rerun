@@ -1,6 +1,8 @@
 import { BILLING_ENABLED } from '@rerun/cloud/billing'
 import { createLifetimeCheckoutUrl } from '@/ee/services/lifetime-deal.service'
+import { requestCurrency } from '@/ee/lib/billing/currency'
 import { landingReturnUrl } from '@/lib/site'
+import { isCurrency } from '@rerun/contracts'
 
 // The "Get lifetime access" button of the lifetime deal page: no account needed to pay, the code is
 // redeemed on a workspace afterwards. A link and not a form, so the landing stays a static page.
@@ -10,6 +12,8 @@ import { landingReturnUrl } from '@/lib/site'
 // workspace for someone who is only on their way to Stripe.
 export async function GET(request: Request): Promise<Response> {
     if (!BILLING_ENABLED) return new Response(null, { status: 404 })
-    const cancelUrl = landingReturnUrl(new URL(request.url).searchParams.get('from'))
-    return Response.redirect(await createLifetimeCheckoutUrl(cancelUrl), 303)
+    const { searchParams } = new URL(request.url)
+    const shown = searchParams.get('currency')
+    const currency = isCurrency(shown) ? shown : await requestCurrency()
+    return Response.redirect(await createLifetimeCheckoutUrl(landingReturnUrl(searchParams.get('from')), currency), 303)
 }

@@ -54,6 +54,7 @@ export type WorkspaceRow = {
     payment_failed_at: string | null
     organization_id: string | null
     billing_provider: string | null
+    billing_currency: string
     renewal_reminder_at: string | null
     renewal_reminder_user_id: string | null
     trial_more_time_at: string | null
@@ -90,6 +91,7 @@ const WORKSPACE_COLUMNS = [
     'payment_failed_at',
     'organization_id',
     'billing_provider',
+    'billing_currency',
 ] as const
 export type UserRow = { id: string; workspace_id: number; signed_up_at: string | null; email_notification_prefs: unknown }
 export type LifecycleContext = {

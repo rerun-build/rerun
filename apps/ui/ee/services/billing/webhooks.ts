@@ -1,7 +1,8 @@
 import type { Database } from '@/app/api/database.types'
-import { BASE_PLAN_SLUG, baseLimitsToColumns } from '@/ee/lib/billing/plans'
+import { BASE_PLAN_SLUG, baseLimitsToColumns, currencyOf } from '@/ee/lib/billing/plans'
 import { maxLimit, mergeHeldLimits } from '@/ee/lib/billing/held-limits'
 import { storeOptionTotals, withStoreOptions } from '@/ee/lib/billing/store/options'
+import { replacedInAnotherCurrency, trialStartOf } from '@/ee/lib/billing/currency-change'
 import { isMachineEntitled } from '@/ee/lib/billing/entitlement'
 import { PAUSE_STARTS_AT_METADATA_KEY } from '@/ee/lib/billing/cancel-flow'
 import { isTemplateSubscription, stripeTimestampIso, subscriptionPeriodEndIso } from '@/ee/lib/billing/marketplace'
@@ -156,7 +157,7 @@ export async function applySubscriptionToWorkspace(subscription: Stripe.Subscrip
     const limits = advanced || !existing ? derived : mergeHeldLimits(existing, derived)
 
     const trialEndsAt = stripeTimestampIso(subscription.trial_end)
-    const trialStartedAt = stripeTimestampIso(subscription.trial_start)
+    const trialStartedAt = stripeTimestampIso(trialStartOf(subscription))
     // A machine or storage bought in the mobile app's store is the store's to take back, not Stripe's.
     const storeOptions = await storeOptionTotals(supabase, workspaceId, new Date())
     const update: WorkspaceUpdate = {
@@ -164,6 +165,7 @@ export async function applySubscriptionToWorkspace(subscription: Stripe.Subscrip
         stripe_subscription_id: subscription.id,
         stripe_price_id: subscription.items.data.find(item => isBasePriceId(item.price?.id))?.price.id ?? basePriceId(),
         subscription_status: subscription.status,
+        billing_currency: currencyOf(subscription.currency),
         // Stripe sends this and `invoice.payment_failed` in no set order: whichever lands first dates
         // the decline, so the teardown never reads a past_due without a date, or with an old one.
         ...(subscription.status === 'past_due' && existing?.subscription_status !== 'past_due' ? { payment_failed_at: new Date().toISOString() } : {}),
@@ -277,6 +279,7 @@ export async function markSubscriptionCanceled(subscription: Stripe.Subscription
     if (isTemplateSubscription(subscription) || isLifetimeAddonsSubscription(subscription)) return
     const workspaceId = await findWorkspaceId(subscription)
     if (!workspaceId) return
+    if (await replacedInAnotherCurrency(subscription, () => ownsWorkspacePlan(workspaceId, subscription))) return
     if (!(await ownsWorkspacePlan(workspaceId, subscription))) return
     const supabase = createServiceRoleClient()
     // A pause ends with the plan: the board would otherwise keep saying it comes back on its own.

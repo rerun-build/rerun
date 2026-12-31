@@ -6,7 +6,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { selectWorkspaceMembers } from '@/app/api/_auth/workspace-members'
 import type { Database } from '@/app/api/database.types'
-import { PLAN_CURRENCY, basePriceCents } from '@/ee/lib/billing/plans'
+import { basePriceCents, currencyOf } from '@/ee/lib/billing/plans'
 import { BANNER_WARM_INLINE_MS, emailBoardBanner } from '@/lib/email/board-banner'
 import { brandAppUrl } from '@/lib/brand/urls'
 import { workspaceBrand } from '@/lib/brand/workspace'
@@ -33,7 +33,7 @@ const SEQUENCE_KEY = 'trial_started' as const
  */
 export async function sendTrialStartedReceipt(supabase: SupabaseClient<Database>, workspaceId: number, trialEndsAt: string, trialDays: number, hasCard: boolean): Promise<void> {
     try {
-        const { data: workspace } = await selectSingle(supabase, 'workspaces', ['id', 'name', 'organization_id'] as const, { id: workspaceId })
+        const { data: workspace } = await selectSingle(supabase, 'workspaces', ['id', 'name', 'organization_id', 'billing_currency'] as const, { id: workspaceId })
         if (!workspace || isManagedWorkspace(workspace)) return
 
         const { data: members } = await selectWorkspaceMembers(supabase, ['user_id'] as const, { workspace_id: workspaceId })
@@ -53,6 +53,7 @@ export async function sendTrialStartedReceipt(supabase: SupabaseClient<Database>
         const locale = await recipientLocale(supabase, owner.user_id, workspaceId)
         const brand = await workspaceBrand(workspaceId)
         const appUrl = brandAppUrl(brand)
+        const currency = currencyOf(workspace.billing_currency)
         const boardUrl = await emailBoardBanner(supabase, workspaceId, 'working', BANNER_WARM_INLINE_MS, brand)
         const result = await sendTrialStartedEmail(
             { to: recipient.email, unsubscribeUrl: `${buildUnsubscribeUrl(owner.user_id, appUrl)}&category=billing`, locale, brand },
@@ -62,7 +63,7 @@ export async function sendTrialStartedReceipt(supabase: SupabaseClient<Database>
                 trialEndsLabel: emailDateLabel(new Date(trialEndsAt), locale),
                 // The list price, before any promotion code entered at Checkout: it lowers the first
                 // charge, and overstating is the safe direction for a receipt.
-                monthlyPriceLabel: formatAmount(basePriceCents(), PLAN_CURRENCY),
+                monthlyPriceLabel: formatAmount(basePriceCents('monthly', currency), currency),
                 includedLabel: emailTranslator(locale, brand.name)('trialStarted.included', { coworkers: TRIAL_ACTIVE_AGENTS, credits: TRIAL_CREDITS }),
                 hasCard,
                 workspaceUrl: appUrl,

@@ -1,10 +1,11 @@
 import type Stripe from 'stripe'
-import { ADDON_MAX_QUANTITIES, INCLUDED_MACHINE_SIZE, PLAN_CURRENCY, TRIAL_DAYS, ZERO_QUANTITIES, isMachineSize, parseMachineSize, type SlotAppSlug, type AddonKey, type AddonQuantities, type MachineReading, type MachineSize } from '@rerun/contracts'
+import { ADDON_MAX_QUANTITIES, INCLUDED_MACHINE_SIZE, TRIAL_DAYS, ZERO_QUANTITIES, currencyOf, isMachineSize, parseMachineSize, type SlotAppSlug, type AddonKey, type AddonQuantities, type Currency, type MachineReading, type MachineSize } from '@rerun/contracts'
 import type { Database } from '@/app/api/database.types'
 import { requireWorkspaceId } from '@/app/api/_auth/ownership'
 import { LIFETIME_ADDONS_CONSENT, LIFETIME_MACHINE_CONSENT } from '@/ee/lib/billing/consent'
 import { isSubscriptionEntitled } from '@/ee/lib/billing/entitlement'
 import { isLifetimeAddonsCheckoutSession, isLifetimeAddonsSubscription, LIFETIME_ADDONS_KIND, MACHINE_CHECKOUT_PARAM } from '@/ee/lib/billing/lifetime-addons'
+import { saleCurrency } from '@/ee/lib/billing/currency'
 import { arePaidAppsOffered, LIFETIME_PLAN_SLUG } from '@/ee/lib/billing/plans'
 import { subscriptionPeriodEndIso } from '@/ee/lib/billing/marketplace'
 import { hasPeriodAdvanced } from '@/ee/lib/billing/period'
@@ -56,6 +57,7 @@ export async function applyLifetimeAddonsSubscription(subscription: Stripe.Subsc
         .update<WorkspaceUpdate>({
             stripe_addons_subscription_id: subscription.id,
             addons_current_period_end: periodEnd,
+            billing_currency: currencyOf(subscription.currency),
             ...withStoreOptions(machineColumns(items, workspace, { held: !periodAdvanced }), quantities.storage_pack, storeOptions),
         })
         .eq('id', workspaceId)
@@ -79,8 +81,9 @@ export async function adoptPendingLifetimeAddonsSubscription(): Promise<boolean>
 // The first slot of a lifetime workspace: a subscription made of that slot alone, sold through
 // Checkout because there is no card on file. Monthly only. The free trial comes with the first one
 // the workspace ever starts.
-export async function createLifetimeAddonsCheckout(slug: SlotAppSlug, addonKey: AddonKey, requestId: string, { trial }: { trial: boolean }): Promise<string> {
+export async function createLifetimeAddonsCheckout(slug: SlotAppSlug, addonKey: AddonKey, requestId: string, { trial, currency: picked }: { trial: boolean; currency?: Currency }): Promise<string> {
     const { workspaceId, customerId } = await ensureStripeCustomer()
+    const currency = await saleCurrency(customerId, picked)
     const origin = await getAppOrigin()
     const metadata: Stripe.MetadataParam = { kind: LIFETIME_ADDONS_KIND, workspace_id: String(workspaceId) }
 
@@ -89,8 +92,7 @@ export async function createLifetimeAddonsCheckout(slug: SlotAppSlug, addonKey: 
             mode: 'subscription',
             customer: customerId,
             line_items: [{ price: priceIdForAddon(addonKey, 'monthly'), quantity: 1 }],
-            // Same trap as the plan checkout: left out, Stripe picks the currency from the buyer's IP.
-            currency: PLAN_CURRENCY,
+            currency,
             subscription_data: { metadata, ...(trial ? { trial_period_days: TRIAL_DAYS } : {}) },
             payment_method_collection: 'always',
             payment_method_types: PLAN_PAYMENT_METHOD_TYPES,
@@ -103,7 +105,7 @@ export async function createLifetimeAddonsCheckout(slug: SlotAppSlug, addonKey: 
             success_url: `${origin}/?${PAID_APP_PARAM}=${slug}&${SLOTS_CHECKOUT_PARAM}={CHECKOUT_SESSION_ID}`,
             cancel_url: `${origin}/?${PAID_APP_PARAM}=${slug}`,
         },
-        { idempotencyKey: `lifetime-addons-${requestId}` },
+        { idempotencyKey: `lifetime-addons-${requestId}-${currency}` },
     )
     if (!checkout.url) throw new Error('Stripe did not return a checkout URL')
     return checkout.url
@@ -136,6 +138,9 @@ export async function removeLifetimeAddonSlot(subscription: Stripe.Subscription,
 }
 
 export type LifetimeBillingState = {
+    // What the add-ons subscription bills in, null without a live one: the next purchase is then in the
+    // currency its person picks.
+    currency: Currency | null
     quantities: AddonQuantities
     // The machine size the add-ons subscription pays for, and the size and storage the workspace keeps
     // until the renewal when it gave some back.
@@ -177,6 +182,7 @@ export async function getLifetimeBillingState(): Promise<LifetimeBillingState> {
     const liveCustomer = customer && !customer.deleted ? customer : null
 
     return {
+        currency: live ? currencyOf(live.currency) : null,
         quantities: live ? quantitiesFromItems(live.items.data).quantities : ZERO_QUANTITIES,
         machineSize: live ? machineOfItems(live.items.data).size : INCLUDED_MACHINE_SIZE,
         heldMachine: { machineSize: parseMachineSize(workspace?.machine_size), storagePacks: workspace?.storage_packs ?? 0 },
@@ -238,7 +244,7 @@ function machineLineItems({ machineSize, storagePacks }: LifetimeMachineSelectio
 // A larger size or more storage is billed today for the rest of the month, a smaller one lands at the
 // renewal and is never refunded. Without a live subscription to put it on, the first purchase goes
 // through Checkout, with no free trial: the trial comes with the first app slot only.
-export async function changeLifetimeMachine(selection: LifetimeMachineSelection, requestId: string): Promise<LifetimeMachineChange> {
+export async function changeLifetimeMachine(selection: LifetimeMachineSelection, requestId: string, picked?: Currency): Promise<LifetimeMachineChange> {
     assertValidLifetimeMachine(selection)
     let buyer = await requireLifetimeMachineBuyer()
     const lineItems = machineLineItems(selection)
@@ -249,7 +255,7 @@ export async function changeLifetimeMachine(selection: LifetimeMachineSelection,
 
     if (!subscription) {
         if (lineItems.length === 0) return { checkoutUrl: null, paymentClientSecret: null }
-        return { checkoutUrl: await createLifetimeMachineCheckout(lineItems, requestId), paymentClientSecret: null }
+        return { checkoutUrl: await createLifetimeMachineCheckout(lineItems, requestId, picked), paymentClientSecret: null }
     }
     // Its trial bills nothing until it ends: a size bought during it would run for free until then.
     if (subscription.status === 'trialing') throw new AppError('lifetimeMachineDuringTrial')
@@ -336,8 +342,9 @@ export async function finishPendingLifetimeMachineChange(subscription: Stripe.Su
     await finishLifetimeMachineChange(live, target, { clearAfterPayment: true })
 }
 
-async function createLifetimeMachineCheckout(lineItems: { price: string; quantity: number }[], requestId: string): Promise<string> {
+async function createLifetimeMachineCheckout(lineItems: { price: string; quantity: number }[], requestId: string, picked: Currency | undefined): Promise<string> {
     const { workspaceId, customerId } = await ensureStripeCustomer()
+    const currency = await saleCurrency(customerId, picked)
     const origin = await getAppOrigin()
     const metadata: Stripe.MetadataParam = { kind: LIFETIME_ADDONS_KIND, workspace_id: String(workspaceId) }
 
@@ -346,7 +353,7 @@ async function createLifetimeMachineCheckout(lineItems: { price: string; quantit
             mode: 'subscription',
             customer: customerId,
             line_items: lineItems,
-            currency: PLAN_CURRENCY,
+            currency,
             subscription_data: { metadata },
             payment_method_collection: 'always',
             payment_method_types: PLAN_PAYMENT_METHOD_TYPES,
@@ -359,7 +366,7 @@ async function createLifetimeMachineCheckout(lineItems: { price: string; quantit
             success_url: `${origin}/?billing=1&${MACHINE_CHECKOUT_PARAM}={CHECKOUT_SESSION_ID}`,
             cancel_url: `${origin}/?billing=1`,
         },
-        { idempotencyKey: `lifetime-machine-${requestId}` },
+        { idempotencyKey: `lifetime-machine-${requestId}-${currency}` },
     )
     if (!checkout.url) throw new Error('Stripe did not return a checkout URL')
     return checkout.url

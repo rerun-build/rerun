@@ -9,6 +9,7 @@ import { claimMoreTime, moreTimeClaimed, readMoreTimeOffer } from './more-time.s
 import { createCreditCheckoutSessionFor } from '../credit-purchase.service'
 
 vi.mock('server-only', () => ({}))
+vi.mock('next/headers', () => import('@/test/request'))
 vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/ee/lib/billing/stripe', async importOriginal => ({ ...(await importOriginal<typeof import('@/ee/lib/billing/stripe')>()), stripe: (await import('@/ee/test/stripe-fake')).fakeStripe() }))
 vi.mock('@/lib/app-origin', () => ({ getAppOrigin: async () => 'https://app.rerun.test' }))
@@ -110,9 +111,9 @@ describe('the billing link of an email', () => {
     describe('the credit link the mobile app opens in the United States', () => {
         it("sells the web's packs, the 200 and 500 dollar ones included, to a plan a store bills too", async () => {
             world({ subscription_status: 'active', billing_provider: 'apple' })
-            expect(await readActionLink(token('credit'))).toEqual({ kind: 'ready', action: 'credit', workspaceName: 'Acme' })
+            expect(await readActionLink(token('credit'))).toEqual({ kind: 'ready', action: 'credit', workspaceName: 'Acme', currency: 'usd' })
             expect(await runActionLink(token('credit'), 50)).toBe('https://checkout.stripe.test/credit')
-            expect(createCreditCheckoutSessionFor).toHaveBeenCalledWith(42, 'cus_1', 50, `https://app.rerun.test/go/${token('credit')}`)
+            expect(createCreditCheckoutSessionFor).toHaveBeenCalledWith(42, 'cus_1', 50, 'usd', `https://app.rerun.test/go/${token('credit')}`)
         })
 
         it('sells no pack the page does not show', async () => {

@@ -1,4 +1,5 @@
 import { ADDON_KEYS, INCLUDED_MACHINE_SIZE, type AddonQuantities, type BillingInterval, type MachineSize } from '@/ee/lib/billing/plans'
+import { isPaidTimeLine, trialStartOf, withPaidTime } from '@/ee/lib/billing/currency-change'
 import { canEndTrialNow } from '@/ee/lib/billing/entitlement'
 import { isTemplateSubscription, subscriptionPeriodEndIso } from '@/ee/lib/billing/marketplace'
 import { isLifetimeAddonsSubscription } from '@/ee/lib/billing/lifetime-addons'
@@ -82,8 +83,10 @@ export async function previewSubscriptionUpdate(requested: Pick<PlanSelection, '
     const { increases, endingTrial } = planItemChanges(subscription, target)
     if (increases.length === 0) return null
 
+    const paid = withPaidTime(subscription, increases)
     const invoice = await stripe.invoices.createPreview({
         subscription: subscription.id,
+        ...paid.previewItems,
         subscription_details: {
             items: increases,
             proration_behavior: endingTrial ? 'none' : 'always_invoice',
@@ -100,7 +103,7 @@ export async function previewSubscriptionUpdate(requested: Pick<PlanSelection, '
     if (endingTrial) return trialEndPreview(invoice, subscription)
 
     const taxIncluded = subscription.automatic_tax?.enabled ?? true
-    const prorations = invoice.lines.data.filter(isProrationLine)
+    const prorations = invoice.lines.data.filter(line => isProrationLine(line) || isPaidTimeLine(line))
     // No proration line means the preview holds nothing chargeable today that we can name with
     // confidence. Quoting the invoice total there would announce the next cycle as if it were
     // due now, so the dialog falls back to its generic wording instead.
@@ -171,7 +174,8 @@ export async function extendTrial(workspaceId: number, subscriptionId: string, d
     return withTrialExtension(workspaceId, async () => {
         const subscription = await stripe.subscriptions.retrieve(subscriptionId)
         if (subscription.status !== 'trialing' || !subscription.trial_end) return false
-        const trial = { startedAt: subscription.trial_start ? new Date(subscription.trial_start * 1000) : null, endsAt: new Date(subscription.trial_end * 1000) }
+        const startedAt = trialStartOf(subscription)
+        const trial = { startedAt: startedAt ? new Date(startedAt * 1000) : null, endsAt: new Date(subscription.trial_end * 1000) }
         if (grantableTrialDays(trial, days) < days) return false
 
         await stripe.subscriptions.update(subscription.id, { trial_end: subscription.trial_end + days * 86_400, proration_behavior: 'none' }, { idempotencyKey })
@@ -317,10 +321,8 @@ export async function changePlan(requested: PlanSelection): Promise<PlanChangeRe
 
     if (kind === 'switch_now') {
         await assertPaymentMethod(subscription)
-        const paymentClientSecret = await updateWithPayment(subscription.id, {
-            items: replacementItems(subscription, selection),
-            proration_behavior: 'always_invoice',
-        })
+        const paid = withPaidTime(subscription, replacementItems(subscription, selection))
+        const paymentClientSecret = await updateWithPayment(subscription.id, { items: paid.items, ...paid.invoiceItems, ...paid.startsNow, proration_behavior: 'always_invoice' })
         return { trialEnded: false, switchAt: null, paymentClientSecret }
     }
 
@@ -333,7 +335,8 @@ export async function changePlan(requested: PlanSelection): Promise<PlanChangeRe
     let paymentClientSecret: string | null = null
     if (increases.length > 0) {
         await assertPaymentMethod(subscription)
-        paymentClientSecret = await updateWithPayment(subscription.id, { items: increases, proration_behavior: 'always_invoice' }, finishesLater ? selection : null)
+        const paid = withPaidTime(subscription, increases)
+        paymentClientSecret = await updateWithPayment(subscription.id, { items: paid.items, ...paid.invoiceItems, proration_behavior: 'always_invoice' }, finishesLater ? selection : null)
     }
     if (paymentClientSecret) return { trialEnded: false, switchAt: kind === 'same_interval' ? null : subscriptionPeriodEndIso(subscription), paymentClientSecret }
 
@@ -455,15 +458,19 @@ export async function previewPlanChange(requested: PlanSelection): Promise<PlanQ
     const kind = planChangeKind(subscription.status, intervalOfItems(subscription.items.data), selection.interval)
 
     if (kind === 'end_trial' || kind === 'switch_now') {
+        const items = replacementItems(subscription, selection)
+        const paid = withPaidTime(subscription, items)
         const invoice = await stripe.invoices.createPreview({
             subscription: subscription.id,
+            ...paid.previewItems,
             subscription_details: {
-                items: replacementItems(subscription, selection),
+                items,
+                ...paid.startsNow,
                 proration_behavior: kind === 'end_trial' ? 'none' : 'always_invoice',
                 ...(kind === 'end_trial' ? { trial_end: 'now' as const } : {}),
             },
         })
-        const unusedCreditCents = -invoice.lines.data.filter(line => isProrationLine(line) && line.amount < 0).reduce((sum, line) => sum + line.amount, 0)
+        const unusedCreditCents = -invoice.lines.data.filter(line => (isProrationLine(line) && line.amount < 0) || isPaidTimeLine(line)).reduce((sum, line) => sum + line.amount, 0)
         return { ...trialEndPreview(invoice, subscription), kind, unusedCreditCents }
     }
 

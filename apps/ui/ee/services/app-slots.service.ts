@@ -12,7 +12,7 @@ import { isStoreBilled } from '@/ee/lib/billing/ownership'
 import { arePaidAppsOffered, isLifetimePlan, isOrganizationPlan } from '@/ee/lib/billing/plans'
 import { intervalOfItems, stripe } from '@/ee/lib/billing/stripe'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
-import { isStoreProvider, PLAN_PRICES_CENTS, SLOT_APP_SLUGS, type SlotAppSlug, type StoreProvider } from '@rerun/contracts'
+import { addonPriceCents, currencyOf, isStoreProvider, SLOT_APP_SLUGS, type SlotAppSlug, type StoreProvider } from '@rerun/contracts'
 import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 
 // What a workspace may do with the accounts of a paid app: its plan, its slots subscription on Stripe,
@@ -121,13 +121,14 @@ export function slotsToKeep(state: SlotState, connectionId?: string): Stripe.Sub
 export function resumedSlots(state: SlotState, slug: SlotAppSlug): { slots: number; priceCents: number } | null {
     const subscription = slotsToKeep(state)
     if (!subscription) return null
-    const prices = PLAN_PRICES_CENTS[intervalOfItems(subscription.items.data)]
+    const interval = intervalOfItems(subscription.items.data)
+    const currency = currencyOf(subscription.currency)
     const added = allowanceOf(state) === 'workspace_trial_slot' ? slug : null
     const resumed = { slots: 0, priceCents: 0 }
     for (const app of SLOT_APP_SLUGS) {
         const slots = slotQuantity(subscription, APP_ADDON_KEYS[app]) + (app === added ? 1 : 0)
         resumed.slots += slots
-        resumed.priceCents += slots * prices[APP_ADDON_KEYS[app]]
+        resumed.priceCents += slots * addonPriceCents(APP_ADDON_KEYS[app], interval, currency)
     }
     return resumed.slots > 0 ? resumed : null
 }

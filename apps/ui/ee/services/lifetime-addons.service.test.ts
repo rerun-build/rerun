@@ -6,6 +6,7 @@ import { applyLifetimeAddonsSubscription, changeLifetimeMachine, createLifetimeA
 
 const m = vi.hoisted(() => ({ createServiceRoleClient: vi.fn(), findWorkspaceId: vi.fn(), syncWorkspaceAppSlots: vi.fn(), ensureStripeCustomer: vi.fn(), readNextInvoice: vi.fn(), updateWithPayment: vi.fn(), assertMachineFits: vi.fn(), readMachine: vi.fn(), applyMachineSize: vi.fn() }))
 
+vi.mock('next/headers', () => import('@/test/request'))
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: m.createServiceRoleClient }))
 vi.mock('./billing', () => ({
     findWorkspaceId: m.findWorkspaceId,
@@ -34,6 +35,7 @@ function subscription(fields: Partial<Stripe.Subscription> = {}): Stripe.Subscri
         id: 'sub_addons',
         object: 'subscription',
         status: 'active',
+        currency: 'usd',
         customer: 'cus_1',
         metadata: { kind: 'lifetime_addons', workspace_id: String(WORKSPACE_ID) },
         items: {
@@ -69,7 +71,7 @@ describe('applyLifetimeAddonsSubscription', () => {
     it('adopts a purchased subscription and opens its slots, touching nothing of the plan', async () => {
         const db = useDb({ stripe_addons_subscription_id: null, addons_current_period_end: null })
         await applyLifetimeAddonsSubscription(subscription(), { adopt: true })
-        expect(db.updates()).toEqual([{ stripe_addons_subscription_id: 'sub_addons', addons_current_period_end: PERIOD_END_ISO, machine_size: 'small', storage_packs: 0 }])
+        expect(db.updates()).toEqual([{ stripe_addons_subscription_id: 'sub_addons', addons_current_period_end: PERIOD_END_ISO, machine_size: 'small', storage_packs: 0, billing_currency: 'usd' }])
         expect(m.syncWorkspaceAppSlots).toHaveBeenCalledWith(db.client, WORKSPACE_ID, { linkedin_slot: 2, whatsapp_slot: 1, storage_pack: 0 }, { periodAdvanced: true })
     })
 
@@ -121,7 +123,7 @@ describe('createLifetimeAddonsCheckout', () => {
             success_url: 'https://app.rerun.test/?app=linkedin&slots_session={CHECKOUT_SESSION_ID}',
             cancel_url: 'https://app.rerun.test/?app=linkedin',
         })
-        expect(options).toEqual({ idempotencyKey: 'lifetime-addons-req-1' })
+        expect(options).toEqual({ idempotencyKey: 'lifetime-addons-req-1-usd' })
     })
 
     it('bills from day one once the trial has been used', async () => {
@@ -165,7 +167,7 @@ describe('settleLifetimeAddonsCheckout', () => {
         vi.mocked(stripe.subscriptions.retrieve).mockResolvedValue(subscription() as never)
 
         await settleLifetimeAddonsCheckout('cs_1')
-        expect(db.updates()).toEqual([{ stripe_addons_subscription_id: 'sub_addons', addons_current_period_end: PERIOD_END_ISO, machine_size: 'small', storage_packs: 0 }])
+        expect(db.updates()).toEqual([{ stripe_addons_subscription_id: 'sub_addons', addons_current_period_end: PERIOD_END_ISO, machine_size: 'small', storage_packs: 0, billing_currency: 'usd' }])
     })
 
     it('ignores a session of another customer', async () => {
@@ -188,6 +190,7 @@ describe('getLifetimeBillingState', () => {
         useBillingRow({ stripe_customer_id: null, stripe_addons_subscription_id: null, addons_current_period_end: null })
 
         await expect(getLifetimeBillingState()).resolves.toEqual({
+            currency: null,
             quantities: { linkedin_slot: 0, whatsapp_slot: 0, storage_pack: 0 },
             periodEnd: null,
             nextInvoice: null,
@@ -298,7 +301,7 @@ describe('the machine of a lifetime workspace', () => {
             success_url: 'https://app.rerun.test/?billing=1&machine_session={CHECKOUT_SESSION_ID}',
         })
         expect(params?.subscription_data).not.toHaveProperty('trial_period_days')
-        expect(options).toEqual({ idempotencyKey: 'lifetime-machine-req-1' })
+        expect(options).toEqual({ idempotencyKey: 'lifetime-machine-req-1-usd' })
     })
 
     it('puts a larger size on the live subscription, billed for the rest of the month', async () => {

@@ -1,7 +1,7 @@
 import { markWorkToolConnected } from '@/app/api/_services/getting-started.service'
 import 'server-only'
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { PLAN_PRICES_CENTS, TRIAL_DAYS, appNeedsSlot, basePriceCents, type SlotAppSlug } from '@rerun/contracts'
+import { TRIAL_DAYS, addonPriceCents, appNeedsSlot, basePriceCents, currencyOf, type Currency, type SlotAppSlug } from '@rerun/contracts'
 import { actorFromContext, assertAgentInWorkspace, type Actor } from '@/app/api/_auth/access'
 import { assertPermissionOnAgent } from '@/app/api/_auth/permissions'
 import { AuthorizationError, requireWorkspaceContext } from '@/app/api/_auth/ownership'
@@ -41,6 +41,7 @@ import { readRegistry } from '@/lib/services/registry'
 import { appUrl } from '@/lib/app-url'
 import { AppError, type ErrorCode, type ErrorParams } from '@/lib/i18n/action-error'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
+import { requestCurrency } from '@/ee/lib/billing/currency'
 import { allowanceOf, readSlotState, resumedSlots, slotsToKeep, type SlotState } from '@/ee/services/app-slots.service'
 import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 
@@ -74,14 +75,16 @@ function slotsInUseOf(state: SlotState): number {
     return Math.max(0, occupying - (subscriberTrialOpen(state.app) ? 1 : 0))
 }
 
-function slotTerms(slug: SlotAppSlug, state: SlotState): AppTerms {
+async function slotTerms(slug: SlotAppSlug, state: SlotState): Promise<AppTerms> {
+    const currency = state.subscription ? currencyOf(state.subscription.currency) : await requestCurrency()
     const interval = state.subscription ? intervalOfItems(state.subscription.items.data) : 'monthly'
     const slotsInUse = slotsInUseOf(state)
     return {
         stripeSlots: state.stripeSlots,
         heldSlots: state.app?.slots ?? state.stripeSlots,
-        slotPriceCents: PLAN_PRICES_CENTS[interval][APP_ADDON_KEYS[slug]],
-        planPriceCents: basePriceCents(interval),
+        slotPriceCents: addonPriceCents(APP_ADDON_KEYS[slug], interval, currency),
+        planPriceCents: basePriceCents(interval, currency),
+        currency,
         interval,
         workspaceTrialing: state.workspaceTrialing,
         subscribed: state.entitled,
@@ -138,7 +141,7 @@ export async function getAppsOverview(slug: AppSlug): Promise<AppsOverview> {
 // no slots subscription yet is sent to Checkout for it.
 export type AddSlotOutcome = { trialSlot: boolean; checkoutUrl: string | null }
 
-export async function addAppSlot(slug: SlotAppSlug, requestId: string): Promise<AddSlotOutcome> {
+export async function addAppSlot(slug: SlotAppSlug, requestId: string, currency: Currency): Promise<AddSlotOutcome> {
     const { workspace, supabase } = await requireWorkspaceContext()
     let state = await readSlotState(supabase, workspace.id, slug)
     const app = appDefinition(slug)
@@ -151,7 +154,7 @@ export async function addAppSlot(slug: SlotAppSlug, requestId: string): Promise<
     // A Checkout already paid whose webhook has not landed holds the slot this click asks for.
     if (state.lifetime && !state.subscription && (await adoptPendingLifetimeAddonsSubscription())) state = await readSlotState(supabase, workspace.id, slug)
     if (!state.subscription) {
-        const checkoutUrl = await createLifetimeAddonsCheckout(slug, APP_ADDON_KEYS[slug], requestId, { trial: state.lifetimeTrialAvailable })
+        const checkoutUrl = await createLifetimeAddonsCheckout(slug, APP_ADDON_KEYS[slug], requestId, { trial: state.lifetimeTrialAvailable, currency })
         await reportWorkspaceEvent(supabase, workspace.id, 'app_slot_checkout', { app: slug, trial: state.lifetimeTrialAvailable })
         return { trialSlot: false, checkoutUrl }
     }

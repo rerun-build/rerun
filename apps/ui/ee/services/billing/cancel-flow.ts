@@ -1,8 +1,9 @@
-import { planPriceCents } from '@/ee/lib/billing/plans'
+import { currencyOf, planPriceCents } from '@/ee/lib/billing/plans'
 import { CANCEL_COMEBACK_METADATA_KEY, CANCEL_REASON_CHECK_METADATA_KEY, PAUSE_MONTHS, PAUSE_STARTS_AT_METADATA_KEY, RETENTION_CLAIMED_METADATA_KEY, TRIAL_DAYS_OFFER, cancelFlowPhase, paidLeftCents, PAUSE_RESUMES_BEFORE_RENEWAL_MS, pauseWindow, reminderDate, retentionOfferFor, type CancelComeback, type CancelPhase, type CancelReason, type CancelReasonCheck, type PauseMonths, type RetentionOfferKind } from '@/ee/lib/billing/cancel-flow'
 import { grantableTrialDays } from '@/lib/onboarding/trial-extension'
 import { pausedArchiveExpiry } from '@/lib/archive/latest'
 import { ARCHIVE_RETENTION_DAYS } from '@/lib/archive/retention'
+import { trialStartOf } from '@/ee/lib/billing/currency-change'
 import { BOX_DELETION_GRACE_MS } from '@/ee/lib/billing/grace'
 import { stripeTimestampIso, subscriptionPeriodEndIso } from '@/ee/lib/billing/marketplace'
 import { intervalOfItems, isBasePriceId, legacyBaseDiscountCents, machineOfItems, quantitiesFromItems, stripe } from '@/ee/lib/billing/stripe'
@@ -61,7 +62,7 @@ async function requireCancellableSubscription(): Promise<CancellableSubscription
 // What one period of the plan costs this workspace before tax, a grandfathered base price included.
 function planPeriodCents(subscription: Stripe.Subscription): number {
     const { quantities } = quantitiesFromItems(subscription.items.data)
-    return planPriceCents(quantities, intervalOfItems(subscription.items.data), machineOfItems(subscription.items.data).size) - legacyBaseDiscountCents(subscription.items.data)
+    return planPriceCents(quantities, intervalOfItems(subscription.items.data), machineOfItems(subscription.items.data).size, currencyOf(subscription.currency)) - legacyBaseDiscountCents(subscription)
 }
 
 // The renewal a reminder warns of: the first one the card pays, after the months a partner's offer
@@ -80,8 +81,9 @@ function retentionOfferOf({ subscription, phase }: CancellableSubscription): Ret
 
 // The days a cancelling trial can still be given, under the ceiling every extension shares.
 function trialDaysLeftToGive(subscription: Stripe.Subscription): number {
-    if (!subscription.trial_start || !subscription.trial_end) return 0
-    return grantableTrialDays({ startedAt: new Date(subscription.trial_start * 1000), endsAt: new Date(subscription.trial_end * 1000) }, TRIAL_DAYS_OFFER)
+    const startedAt = trialStartOf(subscription)
+    if (!startedAt || !subscription.trial_end) return 0
+    return grantableTrialDays({ startedAt: new Date(startedAt * 1000), endsAt: new Date(subscription.trial_end * 1000) }, TRIAL_DAYS_OFFER)
 }
 
 function offerOf(cancellable: CancellableSubscription): CancelFlowOffer | null {

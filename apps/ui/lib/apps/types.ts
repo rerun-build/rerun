@@ -1,4 +1,4 @@
-import { PAID_APP_SLUGS, type AddonKey, type SlotAppSlug } from '@rerun/contracts'
+import { PAID_APP_SLUGS, type AddonKey, type Currency, type SlotAppSlug } from '@rerun/contracts'
 import type { LinkupLinkCode } from './linkup/client'
 import type { ConnectAllowance } from './slots'
 
@@ -87,6 +87,7 @@ export type AppsOverview = {
     slotPriceCents: number
     // The plan a slot is billed on top of, over the same interval: a trial names both prices.
     planPriceCents: number
+    currency: Currency
     interval: 'monthly' | 'yearly'
     workspaceTrialing: boolean
     subscribed: boolean

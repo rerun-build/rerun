@@ -10,7 +10,7 @@
 // applySubscriptionToWorkspace); after that snapshot the columns are freely editable per workspace,
 // independent of the subscription.
 
-import { ADDON_KEYS, BASE_PLAN, PLAN_PRICES_CENTS, TRIAL_CREDIT_USD, type AddonKey, type AddonQuantities, type BillingInterval } from '@rerun/contracts'
+import { ADDON_KEYS, BASE_PLAN, TRIAL_CREDIT_USD, addonPriceCents, type AddonKey, type AddonQuantities, type BillingInterval, type Currency } from '@rerun/contracts'
 import { isManagedWorkspace } from '@/lib/workspace/managed'
 
 export {
@@ -20,26 +20,28 @@ export {
     BASE_PLAN_CREDITS,
     BILLING_INTERVALS,
     INCLUDED_MACHINE_SIZE,
-    MACHINE_PRICES_CENTS,
     MACHINE_SIZES,
     MACHINE_SPECS,
     MAX_STORAGE_PACKS,
     PAID_MACHINE_SIZES,
     PLAN_CURRENCY,
-    PLAN_PRICES_CENTS,
     STORAGE_PACK_GIB,
     TRIAL_ACTIVE_AGENTS,
     TRIAL_CREDITS,
     TRIAL_DAYS,
     ZERO_QUANTITIES,
+    addonPriceCents,
     creditsFromMicros,
+    currencyOf,
     formatCredits,
     basePriceCents,
     compareMachineSizes,
     isMachineSize,
     largerMachineSize,
+    legacyBasePriceCents,
     machineDiskGib,
     machinePriceCents,
+    otherCurrency,
     parseMachineSize,
     perMonthCents,
     planPriceCents,
@@ -48,6 +50,7 @@ export {
     type AddonKey,
     type AddonQuantities,
     type BillingInterval,
+    type Currency,
     type MachineSize,
     type PaidMachineSize,
 } from '@rerun/contracts'
@@ -175,8 +178,7 @@ export type PlanDiscounts = { interval: BillingInterval; monthlyDiscountCents: n
 // add-ons keeps the legacy base price and the subscription's promo, and a promo on one add-on only
 // while that add-on is kept. A change of interval moves the base item onto the list price, so nothing
 // is promised past it.
-export function planDiscountCents(discounts: PlanDiscounts, interval: BillingInterval, quantities: AddonQuantities): number {
+export function planDiscountCents(discounts: PlanDiscounts, interval: BillingInterval, quantities: AddonQuantities, currency: Currency): number {
     if (interval !== discounts.interval) return 0
-    const prices = PLAN_PRICES_CENTS[interval]
-    return ADDON_KEYS.reduce((sum, key) => sum + Math.min(discounts.addonDiscountCents[key], quantities[key] * prices[key]), discounts.monthlyDiscountCents)
+    return ADDON_KEYS.reduce((sum, key) => sum + Math.min(discounts.addonDiscountCents[key], quantities[key] * addonPriceCents(key, interval, currency)), discounts.monthlyDiscountCents)
 }

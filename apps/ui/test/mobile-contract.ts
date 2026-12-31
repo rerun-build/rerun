@@ -80,6 +80,7 @@ export const CONTRACT_WORKSPACE = {
     created_at: '2026-11-02T09:00:00.000Z',
     plan: 'pro',
     stripe_customer_id: null,
+    billing_currency: 'usd',
     max_agents: 10,
     max_seats: 5,
     model_access: 'all',

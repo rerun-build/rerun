@@ -2,6 +2,7 @@ import 'server-only'
 
 import { createHmac } from 'node:crypto'
 import { isLocale } from '@rerun/i18n'
+import type { Currency } from '@rerun/contracts'
 import type Stripe from 'stripe'
 import type { Database } from '@/app/api/database.types'
 import { sendLifetimeCodeEmail } from '@/app/api/_services/email.service'
@@ -22,13 +23,14 @@ type CodeUpdate = Database['public']['Tables']['invitation_codes']['Update']
 // same one-use code AppSumo hands out, redeemed on the same /redeem page.
 const LIFETIME_DEAL_KIND = 'lifetime_deal'
 
-export async function createLifetimeCheckoutUrl(cancelUrl: string): Promise<string> {
+export async function createLifetimeCheckoutUrl(cancelUrl: string, currency: Currency): Promise<string> {
     const origin = await getAppOrigin()
     // The locale travels with the payment: the webhook that emails the code has no browser to read it from.
     const metadata: Stripe.MetadataParam = { kind: LIFETIME_DEAL_KIND, locale: await requestLocale(), ...(await affiliateReferralMetadata()) }
 
     const checkout = await stripe.checkout.sessions.create({
         mode: 'payment',
+        currency,
         line_items: [{ price: lifetimePriceId(), quantity: 1 }],
         // Card only: a delayed method completes the session as `unpaid`, and the code is only shown
         // for a session that is `paid`.

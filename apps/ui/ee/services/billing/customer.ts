@@ -35,7 +35,7 @@ export async function ensureStripeCustomerFor(workspaceId: number, email: string
         email: realEmail(email) ?? undefined,
         name: workspace?.name ?? undefined,
         metadata: { workspace_id: String(workspaceId) },
-        // Stripe writes the invoices and the receipts it emails in this language. Prices stay in USD.
+        // Stripe writes the invoices and the receipts it emails in this language.
         preferred_locales: [locale === PSEUDO_LOCALE ? DEFAULT_LOCALE : locale],
     })
 

@@ -61,6 +61,7 @@ type Workspace = Pick<
     | 'organization_id'
     | 'billing_provider'
     | 'subscription_cancel_at'
+    | 'billing_currency'
     | 'session_replays'
 >
 type User = Pick<Database['public']['Tables']['users']['Row'], 'id' | 'created_at' | 'workspace_id' | 'email_notification_prefs' | 'signed_up_at' | 'locale'>

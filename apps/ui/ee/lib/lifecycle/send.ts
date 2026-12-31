@@ -36,7 +36,6 @@ import { actionLinkUrl } from '@/ee/lib/billing/action-link'
 import { START_PATH } from '@/ee/lib/organizations/console-routes'
 import { selectMany } from '@/supabase/supabase-helpers'
 import { loadMoreTimeFacts, MORE_TIME_DAYS, moreTimeTier } from '@/ee/lib/billing/more-time'
-import { PLAN_CURRENCY } from '@/ee/lib/billing/plans'
 import { stripe } from '@/ee/lib/billing/stripe'
 import { formatAmount, isWhiteLabel, type Brand } from '@rerun/contracts'
 import { FOUNDER_SENDER } from '@rerun/cloud/senders'
@@ -131,7 +130,7 @@ async function renewalAmountLabel(subscriptionId: string | null): Promise<string
     if (!subscriptionId) return undefined
     try {
         const invoice = await stripe.invoices.createPreview({ subscription: subscriptionId })
-        return invoice.currency === PLAN_CURRENCY ? formatAmount(invoice.amount_due, invoice.currency) : undefined
+        return formatAmount(invoice.amount_due, invoice.currency)
     } catch (err) {
         console.error('[lifecycle] could not preview the renewal invoice', subscriptionId, err)
         return undefined

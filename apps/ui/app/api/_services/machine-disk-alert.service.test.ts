@@ -20,7 +20,7 @@ vi.mock('@/app/api/_services/admin-alert.service', () => ({
     }),
 }))
 
-const PRO = { id: 7, name: 'Acme', plan: 'base', subscription_status: 'active', organization_id: null, stripe_price_id: 'price_base_monthly' }
+const PRO = { id: 7, name: 'Acme', plan: 'base', subscription_status: 'active', organization_id: null, stripe_price_id: 'price_base_monthly', billing_currency: 'usd' }
 const machine = (usedDiskGib: number | null, diskGib = 20, size: 'small' | 'medium' | 'large' = 'small') => ({ size, diskGib, usedDiskGib })
 const supabase = {} as never
 const NONE_TOLD: ReadonlySet<string> = new Set()

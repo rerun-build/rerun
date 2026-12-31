@@ -6,9 +6,9 @@ import { GET as partnerOfferCheckout } from '@/app/(ee)/api/public/offer/[partne
 import { AuthorizationError } from '@/app/api/_auth/errors'
 import { startAppTrial } from '@/app/api/v1/onboarding/_lib/start-trial'
 import { runActionLinkAction } from '@/ee/actions/action-link.actions'
-import { buyCreditAction, changeLifetimeMachineAction, changePlanAction, createPlanCardSetupAction, createPlanCheckoutAction, startTrialAction } from '@/ee/actions/billing.actions'
+import { buyCreditAction, changeLifetimeMachineAction, changePlanAction, changePlanCurrencyAction, createPlanCardSetupAction, createPlanCheckoutAction, startTrialAction } from '@/ee/actions/billing.actions'
 import { buyAppsPackAction, requestAppsPackAction } from '@/ee/actions/organization-apps.actions'
-import { changeOrganizationSeatsAction, keepOrganizationSeatsAction, renewOrganizationAction, saveAutoTopUpAction, startOrganizationAction } from '@/ee/actions/organization-billing.actions'
+import { changeOrganizationCurrencyAction, changeOrganizationSeatsAction, keepOrganizationSeatsAction, renewOrganizationAction, saveAutoTopUpAction, startOrganizationAction } from '@/ee/actions/organization-billing.actions'
 import { buyOrganizationCreditAction } from '@/ee/actions/organization.actions'
 import { refuseWithoutBilling } from '@/ee/lib/billing/selling'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
@@ -51,19 +51,21 @@ function startForm(): FormData {
 }
 
 const SALES: [string, () => Promise<unknown>][] = [
-    ['a plan through its Checkout', () => createPlanCheckoutAction(SELECTION)],
+    ['a plan through its Checkout', () => createPlanCheckoutAction(SELECTION, 'eur')],
     ['a plan through the card form', () => createPlanCardSetupAction()],
     ['a plan change', () => changePlanAction(SELECTION)],
+    ['a plan in another currency', () => changePlanCurrencyAction('eur')],
     ['a trial', () => startTrialAction()],
-    ['a pack of Rerun credit', () => buyCreditAction(1)],
-    ['a machine size of a lifetime workspace', () => changeLifetimeMachineAction({ machineSize: 'medium', storagePacks: 0 }, REQUEST_ID)],
+    ['a pack of Rerun credit', () => buyCreditAction(1, 'eur')],
+    ['a machine size of a lifetime workspace', () => changeLifetimeMachineAction({ machineSize: 'medium', storagePacks: 0 }, REQUEST_ID, 'eur')],
     ['an organization', () => startOrganizationAction(startForm())],
-    ['the renewal of an organization', () => renewOrganizationAction(3)],
+    ['the renewal of an organization', () => renewOrganizationAction(3, 'eur')],
+    ['an organization in another currency', () => changeOrganizationCurrencyAction('eur')],
     ['more workspaces for an organization', () => changeOrganizationSeatsAction(4)],
     ['the workspaces an organization was about to give up', () => keepOrganizationSeatsAction()],
     ['workspaces bought automatically', () => saveAutoTopUpAction({ enabled: true, threshold: 2, batch: 5, max: 20 })],
     ['credit for an organization', () => buyOrganizationCreditAction({ dollars: 100 })],
-    ["an organization's apps pack", () => buyAppsPackAction('pack', 'monthly')],
+    ["an organization's apps pack", () => buyAppsPackAction('pack', 'monthly', 'eur')],
     ["an organization's request for its apps pack", () => requestAppsPackAction('pack', 'monthly')],
 ]
 

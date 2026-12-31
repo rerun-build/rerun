@@ -1,4 +1,5 @@
-import { BASE_PLAN_SLUG, INCLUDED_MACHINE_SIZE, PLAN_CURRENCY, ZERO_QUANTITIES, perMonthCents } from '@/ee/lib/billing/plans'
+import { BASE_PLAN_SLUG, INCLUDED_MACHINE_SIZE, PLAN_CURRENCY, ZERO_QUANTITIES, currencyOf, perMonthCents } from '@/ee/lib/billing/plans'
+import { trialStartOf } from '@/ee/lib/billing/currency-change'
 import { storePlanInterval } from '@/ee/lib/billing/store/catalog'
 import type { StoreSubscriptionState } from '@/ee/lib/billing/store/subscription-state'
 import { CANCEL_COMEBACK_METADATA_KEY, CANCEL_REASON_CHECK_METADATA_KEY } from '@/ee/lib/billing/cancel-flow'
@@ -34,7 +35,7 @@ function lifecycleProps(subscription: Stripe.Subscription, workspaceId: number, 
     // amount, which says nothing about what a subscription minted in another currency is billed.
     // Only a legacy base price, checked on its currency, is taken off it.
     const interval = intervalOfItems(items)
-    const mrr = (perMonthCents(quantities, interval, machineOfItems(items).size) - legacyBaseDiscountCents(items) / (interval === 'yearly' ? 12 : 1)) / 100
+    const mrr = (perMonthCents(quantities, interval, machineOfItems(items).size, currencyOf(subscription.currency)) - legacyBaseDiscountCents(subscription) / (interval === 'yearly' ? 12 : 1)) / 100
     const billing_period: BillingPeriod = interval === 'yearly' ? 'annual' : 'monthly'
     return {
         plan: BASE_PLAN_SLUG,
@@ -47,7 +48,7 @@ function lifecycleProps(subscription: Stripe.Subscription, workspaceId: number, 
         mrr,
         currency: subscription.currency,
         billing_period,
-        trial_start: stripeTimestampIso(subscription.trial_start) ?? undefined,
+        trial_start: stripeTimestampIso(trialStartOf(subscription)) ?? undefined,
         trial_end: stripeTimestampIso(subscription.trial_end) ?? undefined,
     }
 }

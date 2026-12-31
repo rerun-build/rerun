@@ -7,6 +7,9 @@ const offline = new Stripe('sk_test_vitest')
 
 export const TEST_WEBHOOK_SECRET = 'whsec_vitest'
 
+// Nothing is listed until a test says so: the currency of a customer is read from their subscriptions.
+const emptyList = () => vi.fn(async () => ({ data: [] })) as unknown as ReturnType<typeof vi.fn>
+
 // Every resource the server code calls, each method a bare vi.fn(). Used as the `stripe` export of
 // @/lib/billing/stripe, keeping the module's pure helpers real:
 //
@@ -18,7 +21,7 @@ export function fakeStripe() {
     return {
         webhooks: offline.webhooks,
         customers: { create: vi.fn(), retrieve: vi.fn(), update: vi.fn(), del: vi.fn(), createTaxId: vi.fn(), deleteTaxId: vi.fn() },
-        subscriptions: { create: vi.fn(), retrieve: vi.fn(), update: vi.fn(), list: vi.fn(), cancel: vi.fn() },
+        subscriptions: { create: vi.fn(), retrieve: vi.fn(), update: vi.fn(), list: emptyList(), cancel: vi.fn() },
         subscriptionSchedules: { create: vi.fn(), retrieve: vi.fn(), update: vi.fn(), release: vi.fn() },
         checkout: { sessions: { create: vi.fn(), retrieve: vi.fn(), update: vi.fn(), list: vi.fn() } },
         setupIntents: { retrieve: vi.fn() },
@@ -29,7 +32,7 @@ export function fakeStripe() {
         refunds: { list: vi.fn() },
         transfers: { create: vi.fn(), createReversal: vi.fn(), retrieve: vi.fn() },
         invoices: { create: vi.fn(), createPreview: vi.fn(), del: vi.fn(), finalizeInvoice: vi.fn(), list: vi.fn(), retrieve: vi.fn(), voidInvoice: vi.fn(), pay: vi.fn() },
-        invoiceItems: { create: vi.fn() },
+        invoiceItems: { create: vi.fn(), list: emptyList() },
         coupons: { create: vi.fn(), retrieve: vi.fn() },
         invoicePayments: { list: vi.fn() },
         billingPortal: { sessions: { create: vi.fn() }, configurations: { list: vi.fn(), create: vi.fn(), update: vi.fn() } },

@@ -1,17 +1,18 @@
 import { refuseManagedWorkspace } from '@/app/api/_auth/managed-workspace'
 import { requireWorkspaceId } from '@/app/api/_auth/ownership'
 import { getAppOrigin } from '@/lib/app-origin'
-import { BASE_PLAN_SLUG, INCLUDED_MACHINE_SIZE, PLAN_CURRENCY, ZERO_QUANTITIES, isLifetimePlan } from '@/ee/lib/billing/plans'
+import { BASE_PLAN_SLUG, INCLUDED_MACHINE_SIZE, ZERO_QUANTITIES, isLifetimePlan } from '@/ee/lib/billing/plans'
 import { affiliateReferralMetadata } from '@/ee/lib/billing/affiliate'
 import { attributionMetadata } from '@/ee/lib/billing/attribution'
 import { isSubscriptionEntitled } from '@/ee/lib/billing/entitlement'
 import { isTemplateSubscription } from '@/ee/lib/billing/marketplace'
 import { isLifetimeAddonsSubscription } from '@/ee/lib/billing/lifetime-addons'
 import { trialArm } from '@/ee/lib/billing/trial-experiment'
-import { basePriceId, idOf, stripe } from '@/ee/lib/billing/stripe'
+import { saleCurrency } from '@/ee/lib/billing/currency'
+import { basePriceId, idOf, isLiveSubscription, stripe } from '@/ee/lib/billing/stripe'
 import { checkoutConversion, planTrialConversion } from '@/ee/lib/billing/ad-conversions'
 import { reportPlanTrialAdConversion } from '@/ee/services/billing-ad-conversions.service'
-import { TRIAL_DAYS, planPriceCents, type ForemanClient } from '@rerun/contracts'
+import { TRIAL_DAYS, currencyOf, planPriceCents, type Currency, type ForemanClient } from '@rerun/contracts'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { getServerSession } from '@/supabase/session/getServerSession'
 import { AppError } from '@/lib/i18n/action-error'
@@ -34,10 +35,12 @@ export const PLAN_PAYMENT_METHOD_TYPES: Stripe.Checkout.SessionCreateParams.Paym
 // start a trial on a workspace with no machine to give it. Every way onto the plan checks here.
 export const ENGINE_WAITLIST_MESSAGE = 'Every machine is taken right now. Your trial can start as soon as one frees up.'
 
+type PlanCheckoutParams = Omit<Stripe.Checkout.SessionCreateParams, 'line_items'> & { currency: Currency }
+
 // Everything the plan Checkout session carries but its line items, which are the caller's: the free
 // trial when the workspace has never had one, billed today otherwise, and the card collected either
 // way. The limits are only applied to the workspace once the session completes, via the webhook.
-async function basePlanCheckoutParams(): Promise<Omit<Stripe.Checkout.SessionCreateParams, 'line_items'>> {
+async function basePlanCheckoutParams(picked: Currency | undefined): Promise<PlanCheckoutParams> {
     // The webhook writes the base plan over the workspace, so cancelling Pro later would take the
     // lifetime access away with it.
     const { data: current } = await selectSingle(createServiceRoleClient(), 'workspaces', ['plan', 'billing_provider', 'subscription_status'] as const, { id: await requireWorkspaceId() })
@@ -46,14 +49,14 @@ async function basePlanCheckoutParams(): Promise<Omit<Stripe.Checkout.SessionCre
     assertNotStoreBilled(current)
 
     const { workspaceId, customerId } = await ensureStripeCustomer()
-    const params = await planCheckoutParamsFor(workspaceId, customerId, await affiliateReferralMetadata())
+    const params = await planCheckoutParamsFor(workspaceId, customerId, await affiliateReferralMetadata(), picked)
     await ensureCustomerEmail(customerId)
     return params
 }
 
 // The same params for a workspace named by something other than the browser's session: the signed
 // link of an email (`/go`), which has no affiliate cookie to read.
-export async function planCheckoutParamsFor(workspaceId: number, customerId: string, referral: Record<string, string>): Promise<Omit<Stripe.Checkout.SessionCreateParams, 'line_items'>> {
+export async function planCheckoutParamsFor(workspaceId: number, customerId: string, referral: Record<string, string>, picked?: Currency): Promise<PlanCheckoutParams> {
     const supabase = createServiceRoleClient()
     const { data: workspace } = await selectSingle(supabase, 'workspaces', ['trial_ends_at', 'subscription_status', 'attribution', 'billing_provider'] as const, { id: workspaceId })
     // One payer for the plan: a store subscription in force is never sold a Stripe one on top.
@@ -69,17 +72,16 @@ export async function planCheckoutParamsFor(workspaceId: number, customerId: str
     // null, so without this check it would be handed a trial on top of the plan it already has.
     const trialEligible = !workspace?.trial_ends_at && !isSubscriptionEntitled(workspace?.subscription_status)
 
-    const params: Omit<Stripe.Checkout.SessionCreateParams, 'line_items'> = {
+    const params: PlanCheckoutParams = {
         mode: 'subscription',
         customer: customerId,
         // On the session because that is where Affonso looks, and on the subscription because that
         // is what bills every month after this one. The workspace id rides along so a session can be
         // read back and matched to its buyer without trusting the caller.
         metadata: { ...referral, workspace_id: String(workspaceId) },
-        // Passed explicitly, and it has to be: left out, Stripe picks the currency from the
-        // buyer's IP, and the live prices still carry the euro `currency_options` from when Rerun
-        // sold in two currencies, so a European buyer would be charged in euros.
-        currency: PLAN_CURRENCY,
+        // Passed explicitly, and it has to be: left out, Stripe picks the currency from the buyer's
+        // IP, which is not always the one the page showed.
+        currency: await saleCurrency(customerId, picked),
         subscription_data: {
             metadata: { workspace_id: String(workspaceId), plan: BASE_PLAN_SLUG, ...referral, ...attributionMetadata(workspace?.attribution) },
             ...(trialEligible ? { trial_period_days: TRIAL_DAYS } : {}),
@@ -135,14 +137,12 @@ export async function startCardlessTrialFor(workspaceId: number, client: Foreman
     const customerId = await ensureStripeCustomerFor(workspaceId, email)
     await refuseSecondPlanSubscription(workspaceId, customerId)
 
-    const referral = await affiliateReferralMetadata()
+    const [referral, currency] = await Promise.all([affiliateReferralMetadata(), saleCurrency(customerId)])
     const subscription = await stripe.subscriptions.create(
         {
             customer: customerId,
             items: [{ price: basePriceId('monthly'), quantity: 1 }],
-            // Same trap as the checkout: left out, Stripe mints the subscription in whatever
-            // `currency_options` the live price still carries.
-            currency: PLAN_CURRENCY,
+            currency,
             trial_period_days: TRIAL_DAYS,
             trial_settings: { end_behavior: { missing_payment_method: 'cancel' } },
             metadata: { workspace_id: String(workspaceId), plan: BASE_PLAN_SLUG, origin: client, ...referral, ...attributionMetadata(workspace.attribution) },
@@ -152,7 +152,7 @@ export async function startCardlessTrialFor(workspaceId: number, client: Foreman
             payment_settings: { save_default_payment_method: 'on_subscription' },
         },
         // A second tab or a retried request resolves to the same subscription instead of two.
-        { idempotencyKey: `cardless-trial-ws-${workspaceId}` }
+        { idempotencyKey: `cardless-trial-ws-${workspaceId}-${currency}` }
     )
 
     await applySubscriptionToWorkspace(subscription)
@@ -168,7 +168,9 @@ const CARD_TRIAL_METADATA_KEY = 'card_trial'
 export const TERMS_ACCEPTED_METADATA_KEY = 'terms_accepted_at'
 
 // `adConversion` is the opened checkout, told to the ads by the browser and by the server under one id.
-export type PlanCheckoutSession = { clientSecret: string; sessionId: string; trial: boolean; adConversion: ReturnType<typeof checkoutConversion> }
+// `currency` is what it is really paid in: the one of what the customer is already billed for wins over the
+// one the dialog asked for.
+export type PlanCheckoutSession = { clientSecret: string; sessionId: string; trial: boolean; currency: Currency; adConversion: ReturnType<typeof checkoutConversion> }
 
 // The plan Checkout, rendered by the app itself (`ui_mode: 'elements'`): the Payment Element sits in
 // the dialog's own column, under the dialog's own summary and button. Stripe still creates the
@@ -178,10 +180,10 @@ export type PlanCheckoutSession = { clientSecret: string; sessionId: string; tri
 // are shown by the dialog, because this mode refuses `custom_text`, and recorded on the session by
 // acceptPlanTerms as the box is ticked. And the line items can change while the session is open
 // (updatePlanCheckoutSession), so the agents slider and the interval toggle need no new session.
-export async function createPlanCheckoutSession(requested: PlanSelection): Promise<PlanCheckoutSession> {
+export async function createPlanCheckoutSession(requested: PlanSelection, picked?: Currency): Promise<PlanCheckoutSession> {
     const selection = fullSelection(requested)
     assertValidSelection(selection)
-    const params = await basePlanCheckoutParams()
+    const params = await basePlanCheckoutParams(picked)
     const trial = !!params.subscription_data?.trial_period_days
     const sold = trial ? CARD_TRIAL_SELECTION : selection
     const lineItems = planLineItems(sold)
@@ -198,8 +200,8 @@ export async function createPlanCheckoutSession(requested: PlanSelection): Promi
     })
 
     if (!checkout.client_secret) throw new Error('Stripe did not return a checkout secret')
-    const adConversion = checkoutConversion(checkout.id, planPriceCents(sold.quantities, sold.interval, sold.machineSize), lineItems.map(item => item.price))
-    return { clientSecret: checkout.client_secret, sessionId: checkout.id, trial, adConversion }
+    const adConversion = checkoutConversion(checkout.id, planPriceCents(sold.quantities, sold.interval, sold.machineSize, params.currency), params.currency, lineItems.map(item => item.price))
+    return { clientSecret: checkout.client_secret, sessionId: checkout.id, trial, currency: params.currency, adConversion }
 }
 
 async function requireOpenPlanSession(sessionId: string): Promise<Stripe.Checkout.Session> {
@@ -251,7 +253,7 @@ export async function readCheckoutOutcome(sessionId: string): Promise<CheckoutOu
     const { data: workspace } = await selectSingle(supabase, 'workspaces', ['subscription_status', 'trial_ends_at'] as const, { id: workspaceId })
     if (isSubscriptionEntitled(workspace?.subscription_status)) {
         const subscriptionId = idOf(session.subscription)
-        return workspace?.subscription_status === 'trialing' && subscriptionId ? { state: 'entitled', trialConversion: planTrialConversion(subscriptionId) } : { state: 'entitled' }
+        return workspace?.subscription_status === 'trialing' && subscriptionId ? { state: 'entitled', trialConversion: planTrialConversion(subscriptionId, currencyOf(session.currency)) } : { state: 'entitled' }
     }
 
     // A trial that was refused for card reuse is cancelled the moment it is created, and the
@@ -260,9 +262,6 @@ export async function readCheckoutOutcome(sessionId: string): Promise<CheckoutOu
     if (session.status === 'complete' && workspace?.trial_ends_at) return { state: 'trial_refused' }
     return { state: 'pending' }
 }
-
-// A subscription in any of these is still being billed, so a second one is a second bill.
-const LIVE_SUBSCRIPTION_STATUSES = new Set<Stripe.Subscription.Status>(['active', 'trialing', 'past_due', 'unpaid'])
 
 // Checkout mints a brand new subscription every time it completes, so a workspace that already has
 // one and reaches this again pays twice for the same month. It is reachable: a failed renewal
@@ -280,11 +279,11 @@ export async function refuseSecondPlanSubscription(workspaceId: number, customer
 
     if (workspace?.stripe_subscription_id && !besides.includes(workspace.stripe_subscription_id)) {
         const current = await stripe.subscriptions.retrieve(workspace.stripe_subscription_id).catch(() => null)
-        if (current && LIVE_SUBSCRIPTION_STATUSES.has(current.status)) throw new AppError('alreadySubscribed')
+        if (current && isLiveSubscription(current.status)) throw new AppError('alreadySubscribed')
     }
 
     const { data: subscriptions } = await stripe.subscriptions.list({ customer: customerId, status: 'all', limit: 100 })
-    if (subscriptions.some(subscription => !besides.includes(subscription.id) && !isTemplateSubscription(subscription) && !isLifetimeAddonsSubscription(subscription) && LIVE_SUBSCRIPTION_STATUSES.has(subscription.status))) {
+    if (subscriptions.some(subscription => !besides.includes(subscription.id) && !isTemplateSubscription(subscription) && !isLifetimeAddonsSubscription(subscription) && isLiveSubscription(subscription.status))) {
         throw new AppError('alreadySubscribed')
     }
 }
@@ -300,7 +299,7 @@ export async function createPlanCardSetupSession(): Promise<{ clientSecret: stri
     const checkout = await stripe.checkout.sessions.create({
         mode: 'setup',
         customer: customerId,
-        currency: PLAN_CURRENCY,
+        currency: subscription.currency,
         payment_method_types: PLAN_PAYMENT_METHOD_TYPES,
         billing_address_collection: 'required',
         customer_update: { address: 'auto', name: 'auto' },
