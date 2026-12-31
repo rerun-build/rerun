@@ -54,6 +54,14 @@
         "waiting": "Se așteaptă autorizarea…",
         "connect": "Conectați"
     },
+    "connectLink": {
+        "copy": "Copiați linkul de conectare",
+        "more": "Alte moduri de conectare",
+        "preparing": "Se obține linkul…",
+        "open": "Lipiți linkul în orice browser",
+        "cancel": "Anulați",
+        "copyFailed": "Linkul nu a putut fi copiat."
+    },
     "credentialGuide": {
         "title": "Cum obțineți {label}"
     },

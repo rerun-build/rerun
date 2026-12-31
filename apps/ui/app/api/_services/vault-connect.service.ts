@@ -25,8 +25,7 @@ export async function startVaultSignIn(req: Request, itemId: string, actor?: Act
 
 // The token the callback parked, claimed by the member who started the sign-in, lands on the entry it
 // was started for. A managed or Composio sign-in turns it active right here; an MCP one, once its
-// token is stored, only when `activate` asks (the desktop turns it active through the Vault's own
-// action after).
+// token is stored, only when `activate` asks.
 export async function claimVaultSignIn(itemId: string, claim: string, { actor, activate = false }: { actor?: Actor; activate?: boolean } = {}): Promise<void> {
     const ctx = await vaultContext(actor)
     const { actor: member, conn } = ctx

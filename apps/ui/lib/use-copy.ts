@@ -9,7 +9,9 @@ const CONFIRMATION_MS = 1200
 function writeClipboard(value: string | Promise<string>): Promise<void> {
     if (typeof value === 'string') return navigator.clipboard.writeText(value)
     if (typeof ClipboardItem === 'undefined') return value.then(text => navigator.clipboard.writeText(text))
-    return navigator.clipboard.write([new ClipboardItem({ 'text/plain': value.then(text => new Blob([text], { type: 'text/plain' })) })])
+    const blob = value.then(text => new Blob([text], { type: 'text/plain' }))
+    // Both are awaited: a write refused before reading the text would leave its failure to nobody.
+    return Promise.all([navigator.clipboard.write([new ClipboardItem({ 'text/plain': blob })]), blob]).then(() => {})
 }
 
 // Copy to the clipboard with the short "copied" confirmation the copy buttons share, and say whether

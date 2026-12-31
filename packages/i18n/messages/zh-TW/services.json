@@ -54,6 +54,14 @@
         "waiting": "正在等待授權…",
         "connect": "連結"
     },
+    "connectLink": {
+        "copy": "複製登入連結",
+        "more": "更多連結方式",
+        "preparing": "正在取得連結…",
+        "open": "將連結貼到任何瀏覽器",
+        "cancel": "取消",
+        "copyFailed": "無法複製連結。"
+    },
     "credentialGuide": {
         "title": "如何取得您的 {label}"
     },

@@ -54,6 +54,14 @@
         "waiting": "Čeká se na autorizaci…",
         "connect": "Připojit"
     },
+    "connectLink": {
+        "copy": "Kopírovat přihlašovací odkaz",
+        "more": "Další způsoby připojení",
+        "preparing": "Připravuje se odkaz…",
+        "open": "Vlož odkaz do libovolného prohlížeče",
+        "cancel": "Zrušit",
+        "copyFailed": "Odkaz se nepodařilo zkopírovat."
+    },
     "credentialGuide": {
         "title": "Kde najít {label}"
     },

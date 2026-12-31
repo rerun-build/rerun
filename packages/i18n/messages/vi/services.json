@@ -54,6 +54,14 @@
         "waiting": "Đang chờ ủy quyền…",
         "connect": "Kết nối"
     },
+    "connectLink": {
+        "copy": "Sao chép liên kết đăng nhập",
+        "more": "Cách kết nối khác",
+        "preparing": "Đang lấy liên kết…",
+        "open": "Dán liên kết vào trình duyệt bất kỳ",
+        "cancel": "Hủy",
+        "copyFailed": "Không thể sao chép liên kết."
+    },
     "credentialGuide": {
         "title": "Cách lấy {label} của bạn"
     },

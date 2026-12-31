@@ -54,6 +54,14 @@
         "waiting": "Menunggu kebenaran…",
         "connect": "Sambung"
     },
+    "connectLink": {
+        "copy": "Salin pautan log masuk",
+        "more": "Cara lain untuk menyambung",
+        "preparing": "Menyediakan pautan…",
+        "open": "Tampal pautan dalam mana-mana pelayar",
+        "cancel": "Batal",
+        "copyFailed": "Pautan tidak dapat disalin."
+    },
     "credentialGuide": {
         "title": "Cara mendapatkan {label} anda"
     },

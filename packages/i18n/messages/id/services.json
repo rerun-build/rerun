@@ -54,6 +54,14 @@
         "waiting": "Menunggu otorisasi…",
         "connect": "Hubungkan"
     },
+    "connectLink": {
+        "copy": "Salin link masuk",
+        "more": "Cara lain untuk terhubung",
+        "preparing": "Menyiapkan link…",
+        "open": "Tempel link di browser mana pun",
+        "cancel": "Batal",
+        "copyFailed": "Link tidak dapat disalin."
+    },
     "credentialGuide": {
         "title": "Cara mendapatkan {label} Anda"
     },

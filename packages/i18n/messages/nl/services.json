@@ -54,6 +54,14 @@
         "waiting": "Wachten op autorisatie…",
         "connect": "Koppelen"
     },
+    "connectLink": {
+        "copy": "Inloglink kopiëren",
+        "more": "Meer manieren om te koppelen",
+        "preparing": "Link ophalen…",
+        "open": "Plak de link in een browser naar keuze",
+        "cancel": "Annuleren",
+        "copyFailed": "De link kon niet worden gekopieerd."
+    },
     "credentialGuide": {
         "title": "Zo krijg je je {label}"
     },

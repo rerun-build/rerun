@@ -54,6 +54,14 @@
         "waiting": "Esperando la autorización…",
         "connect": "Conectar"
     },
+    "connectLink": {
+        "copy": "Copiar enlace de acceso",
+        "more": "Más formas de conectar",
+        "preparing": "Obteniendo el enlace…",
+        "open": "Pega el enlace en cualquier navegador",
+        "cancel": "Cancelar",
+        "copyFailed": "No se pudo copiar el enlace."
+    },
     "credentialGuide": {
         "title": "Cómo obtener tu {label}"
     },

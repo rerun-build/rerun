@@ -1,4 +1,5 @@
 // @vitest-environment happy-dom
+import { MotionGlobalConfig } from 'motion/react'
 import { act, createElement } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -7,14 +8,19 @@ import type { CustomMcpLiveStatus } from '@/lib/services/types'
 // RER-401: the card answered "connected" on a status probed before the token expired, and the agent
 // went straight back to "needs sign-in". It now offers Continue only on a probe made since it opened.
 
+const shell = vi.hoisted(() => ({ desktop: false }))
 vi.mock('@rerun/ui', () => ({ BorderBeam: () => null }))
-vi.mock('@/components/agent/McpOAuthAuthorize', () => ({ McpOAuthAuthorize: ({ serverName, vaultItemId, onAuthorized }: { serverName: string; vaultItemId?: string; onAuthorized: () => void }) => createElement('button', { 'data-authorizing': serverName, 'data-vault': vaultItemId, onClick: onAuthorized }) }))
+vi.mock('@/components/agent/McpOAuthAuthorize', () => ({
+    McpOAuthAuthorize: ({ serverName, vaultItemId, pendingLink, onAuthorized }: { serverName: string; vaultItemId?: string; pendingLink?: unknown; onAuthorized: () => void }) =>
+        createElement('button', { 'data-authorizing': serverName, 'data-vault': vaultItemId, 'data-by-link': pendingLink ? 'yes' : 'no', onClick: onAuthorized }),
+}))
 const markVaultEntryAuthorizedAction = vi.hoisted(() => vi.fn(async (_id: string): Promise<{ ok: boolean; error?: string }> => ({ ok: true })))
 const toastError = vi.hoisted(() => vi.fn())
 vi.mock('sonner', () => ({ toast: { error: toastError } }))
 vi.mock('@/app/api/_actions/vault.actions', () => ({ markVaultEntryAuthorizedAction }))
 vi.mock('@/components/services/sign-in-popup', () => ({ openPendingSignInPopup: () => null }))
 vi.mock('@/components/services/CustomMcpStatusBadge', () => ({ CustomMcpStatusBadge: () => null }))
+vi.mock('@/lib/desktop-shell/service-sign-in', () => ({ desktopServiceSignInAvailable: () => shell.desktop }))
 vi.mock('@/components/ui/icon', () => ({ Icon: () => null }))
 vi.mock('@/hooks/useConnectorServices', () => ({
     invalidateConnectorServices: vi.fn(),
@@ -23,6 +29,8 @@ vi.mock('@/hooks/useConnectorServices', () => ({
 
 const { McpSignInBlock } = await import('./McpSignInBlock')
 const { refreshMcpServerStatuses } = await import('@/hooks/useMcpServerStatuses')
+
+MotionGlobalConfig.skipAnimations = true
 
 const originalFetch = globalThis.fetch
 let liveStatus: CustomMcpLiveStatus
@@ -38,6 +46,7 @@ const flush = () => act(async () => {
 beforeEach(() => {
     ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
     probes = 0
+    shell.desktop = false
     vaultEntry = null
     globalThis.fetch = vi.fn(async (input: string) => {
         if (input.includes('/mcp-sign-in?')) return Response.json({ entry: vaultEntry })
@@ -69,6 +78,13 @@ async function signInFromTheVault() {
     const authorize = container.querySelector<HTMLButtonElement>('[data-vault="vlt_1"]')
     expect(authorize).not.toBeNull()
     await act(async () => authorize?.click())
+}
+
+async function copySignInLink() {
+    await act(async () => {
+        container.querySelector('button[aria-label="More ways to connect"]')!.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, button: 0, pointerType: 'mouse' }))
+    })
+    await act(async () => document.querySelector<HTMLElement>('[role="menuitem"]')!.click())
 }
 
 const buttonLabels = () => [...container.querySelectorAll('button')].map(button => button.textContent)
@@ -153,5 +169,37 @@ describe('McpSignInBlock', () => {
         expect(toastError).toHaveBeenCalledWith('The machine did not answer')
         expect(onDone).not.toHaveBeenCalled()
         expect(buttonLabels()).toContain('Connect')
+    })
+
+    it('signs in through a copied link in the desktop app, and drops the link on Cancel', async () => {
+        shell.desktop = true
+        liveStatus = 'needs_auth'
+        await openCard('agent-link')
+
+        await copySignInLink()
+        expect(container.querySelector('[data-by-link="yes"]')).not.toBeNull()
+
+        await act(async () => [...container.querySelectorAll('button')].find(button => button.textContent === 'Cancel')!.click())
+        expect(container.querySelector('[data-authorizing]')).toBeNull()
+        expect(buttonLabels()).toContain('Connect')
+    })
+
+    it('signs an entry of the Vault in through a copied link too', async () => {
+        shell.desktop = true
+        liveStatus = 'needs_auth'
+        vaultEntry = VAULT_ENTRY
+        await openCard('agent-vault-link')
+
+        await copySignInLink()
+
+        expect(container.querySelector('[data-vault="vlt_1"][data-by-link="yes"]')).not.toBeNull()
+    })
+
+    it('keeps a plain Connect on the web', async () => {
+        liveStatus = 'needs_auth'
+        await openCard('agent-web')
+
+        expect(buttonLabels()).toContain('Connect')
+        expect(container.querySelector('button[aria-label="More ways to connect"]')).toBeNull()
     })
 })

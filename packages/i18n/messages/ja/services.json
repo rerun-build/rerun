@@ -54,6 +54,14 @@
         "waiting": "認可を待っています…",
         "connect": "接続"
     },
+    "connectLink": {
+        "copy": "ログインリンクをコピー",
+        "more": "その他の接続方法",
+        "preparing": "リンクを取得中…",
+        "open": "お好きなブラウザにリンクを貼り付けてください",
+        "cancel": "キャンセル",
+        "copyFailed": "リンクをコピーできませんでした。"
+    },
     "credentialGuide": {
         "title": "{label}の取得方法"
     },

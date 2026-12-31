@@ -54,6 +54,14 @@
         "waiting": "인증을 기다리는 중…",
         "connect": "연결"
     },
+    "connectLink": {
+        "copy": "로그인 링크 복사",
+        "more": "다른 연결 방법",
+        "preparing": "링크를 가져오는 중…",
+        "open": "아무 브라우저에나 링크를 붙여넣으세요",
+        "cancel": "취소",
+        "copyFailed": "링크를 복사하지 못했어요."
+    },
     "credentialGuide": {
         "title": "{label} 받는 방법"
     },

@@ -1,6 +1,7 @@
 'use client'
 
 import { BorderBeam } from '@rerun/ui'
+import { Appear } from '@rerun/ui/motion'
 import { useTranslations } from 'next-intl'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
@@ -8,6 +9,8 @@ import { toast } from 'sonner'
 import { markVaultEntryAuthorizedAction } from '@/app/api/_actions/vault.actions'
 import { McpOAuthAuthorize } from '@/components/agent/McpOAuthAuthorize'
 import { CustomMcpStatusBadge } from '@/components/services/CustomMcpStatusBadge'
+import { ConnectButton } from '@/components/services/connect-link/ConnectButton'
+import { dropSignIn, type PendingLink, type SignInStart } from '@/components/services/connect-link/connect-link'
 import { openPendingSignInPopup } from '@/components/services/sign-in-popup'
 import { Button } from '@/components/ui/button'
 import { Icon } from '@/components/ui/icon'
@@ -38,7 +41,7 @@ export function McpSignInBlock({ agentId, name, reason, onDone, onSkip, inline }
     const connectors = useConnectorServices(agentId)
     const { statuses, loading: probing } = useMcpServerStatuses(agentId)
     const vault = useVaultSignIn(agentId, name)
-    const [signIn, setSignIn] = useState<{ popup: Window | null } | null>(null)
+    const [signIn, setSignIn] = useState<SignInStart | null>(null)
     const [submitted, setSubmitted] = useState(false)
     // An OAuth result can be delivered twice within one render, so the latch answering the agent is a ref.
     const submittedRef = useRef(false)
@@ -83,6 +86,7 @@ export function McpSignInBlock({ agentId, name, reason, onDone, onSkip, inline }
     const service = { name: displayName, icon: server?.icon ?? null }
     const subtitle = reason ?? (server?.host ? t('mcpServer.customWithHost', { host: server.host }) : t('mcpServer.custom'))
     const startSignIn = () => setSignIn({ popup: openPendingSignInPopup(service) })
+    const signInByLink = (link: PendingLink) => setSignIn({ popup: null, link })
 
     const finishSignIn = async () => {
         if (vaultItemId) {
@@ -115,18 +119,18 @@ export function McpSignInBlock({ agentId, name, reason, onDone, onSkip, inline }
                             <>
                                 {/* A server can answer while its tools still refuse the account: a fresh sign-in replaces the token (RER-1663). */}
                                 {server?.signInUrl && (
-                                    <Button size="sm" variant="outline" disabled={submitted} onClick={startSignIn}>
+                                    <ConnectButton variant="outline" disabled={submitted} onConnect={startSignIn} onCopyLink={signInByLink}>
                                         {t('mcpSignIn.signInAgain')}
-                                    </Button>
+                                    </ConnectButton>
                                 )}
                                 <Button size="sm" disabled={submitted} onClick={() => answer(() => onDone(serializeMcpSignInResult(name)))}>
                                     {t('actions.continue')}
                                 </Button>
                             </>
                         ) : (
-                            <Button size="sm" disabled={submitted || !server?.signInUrl} onClick={startSignIn}>
+                            <ConnectButton disabled={submitted || !server?.signInUrl} onConnect={startSignIn} onCopyLink={signInByLink}>
                                 {t('actions.connect')}
-                            </Button>
+                            </ConnectButton>
                         )}
                     </div>
                 )}
@@ -134,7 +138,7 @@ export function McpSignInBlock({ agentId, name, reason, onDone, onSkip, inline }
                     <Button size="sm" variant="ghost" disabled={submitted} onClick={event => {
                             // Cancel takes the place of Connect: the second half of a double click there is not a change of mind.
                             if (event.detail > 1) return
-                            signIn.popup?.close()
+                            dropSignIn(signIn)
                             setSignIn(null)
                         }}
                         className="text-muted-foreground">
@@ -145,17 +149,21 @@ export function McpSignInBlock({ agentId, name, reason, onDone, onSkip, inline }
             {signIn && server?.signInUrl && (
                 <>
                     <Separator className="-mx-3 border-t border-dashed bg-transparent data-horizontal:h-0 data-horizontal:w-auto" />
-                    <McpOAuthAuthorize
-                        url={server.signInUrl}
-                        agentId={agentId}
-                        vaultItemId={vaultItemId}
-                        serverName={name}
-                        service={service}
-                        autoStart
-                        pendingPopup={signIn.popup}
-                        askCoworker={{ app: displayName, send: prompt => answer(() => onDone(prompt)) }}
-                        onAuthorized={finishSignIn}
-                    />
+                    <Appear preset="rise" initial={!!signIn.link}>
+                        <McpOAuthAuthorize
+                            url={server.signInUrl}
+                            agentId={agentId}
+                            vaultItemId={vaultItemId}
+                            serverName={name}
+                            service={service}
+                            autoStart
+                            pendingPopup={signIn.popup}
+                            pendingLink={signIn.link}
+                            cancelable={false}
+                            askCoworker={{ app: displayName, send: prompt => answer(() => onDone(prompt)) }}
+                            onAuthorized={finishSignIn}
+                        />
+                    </Appear>
                 </>
             )}
         </div>

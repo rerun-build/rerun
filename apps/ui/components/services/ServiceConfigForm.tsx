@@ -5,6 +5,9 @@ import { McpOAuthAuthorize, type AskCoworker } from '@/components/agent/McpOAuth
 import { AppAccountPicker } from '@rerun/cloud/apps.client'
 import { AuthMethodPicker, methodKindKey } from '@/components/services/AuthMethodPicker'
 import { ComposioConnect } from '@/components/services/ComposioConnect'
+import { ConnectButton } from '@/components/services/connect-link/ConnectButton'
+import { ConnectElsewhere } from '@/components/services/connect-link/ConnectElsewhere'
+import { dropSignIn, type SignInStart } from '@/components/services/connect-link/connect-link'
 import { ManagedConnect } from '@/components/services/ManagedConnect'
 import { ServiceFields } from '@/components/services/ServiceFields'
 import { CONNECTION_REVEAL_MS, ConnectionPassed, ConnectionTestSteps, faultyFieldOf, type ConnectionTestState } from '@/components/services/ConnectionTestSteps'
@@ -16,7 +19,7 @@ import { PanelSteps } from '@/components/ui/panel-steps'
 import { isAppSlug, type AppSlug } from '@rerun/cloud/apps'
 import type { AppTarget, AuthMethodSummary, ComposioTarget, ManagedTarget, OAuthTarget } from '@/lib/services/types'
 import { ArrowLeftIcon, CheckCircle2Icon, ExternalLinkIcon, Loader2Icon } from '@/lib/icons'
-import { useEffect, useEffectEvent, useMemo, useRef, useState } from 'react'
+import { useEffect, useEffectEvent, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useForm } from 'react-hook-form'
 import { useTranslations } from 'next-intl'
 
@@ -42,8 +45,10 @@ type ServiceConfigFormProps = {
     // agent continues with the new tools available.
     onInstalled?: (key: string, name: string) => void
     // Connects at mount, for a caller whose own Connect button already was the user's click.
-    // The popup is the one it opened inside that click handler.
-    autoConnect?: { popup: Window | null }
+    // The popup is the one it opened inside that click handler, the link the one it is copying.
+    autoConnect?: SignInStart
+    // Whether the wait for a copied link carries its own Cancel; the card around the form may have one.
+    cancelable?: boolean
     // Set up in the Vault: the driver answers with the entry's id as the key, and a sign-in lands on
     // that entry rather than on a coworker.
     vault?: boolean
@@ -82,11 +87,22 @@ export function connectsInOneClick(authMethods: AuthMethodSummary[], initialMeth
     return isConnectKind(method.kind) && !method.inputs.some(i => !i.secret)
 }
 
+// While a copied link waits, that wait says it all: the title and the note come back with the button.
+function SignInStep({ title, note, children }: { title: string; note: string; children: ReactNode }) {
+    return (
+        <div className="group/sign-in space-y-3">
+            <p className="text-sm font-medium group-has-data-[slot=connect-elsewhere]/sign-in:hidden">{title}</p>
+            <p className="text-xs text-muted-foreground group-has-data-[slot=connect-elsewhere]/sign-in:hidden">{note}</p>
+            {children}
+        </div>
+    )
+}
+
 // One install form, rendered identically inline in chat AND in the Services settings tab.
 // When a service offers several auth methods, a picker swaps the fields; submitting compiles
 // the selected method into engine primitives. OAuth methods surface an inline sign-in step,
 // so the form handles both credential and browser-sign-in flows end-to-end.
-export function ServiceConfigForm({ agentId, slug, instanceKey, newInstance, name, icon = null, authMethods, initialMethodId, initialValues, initialAuthTarget, onInstalled, autoConnect, vault, onTestChange, signInHint, askCoworker }: ServiceConfigFormProps) {
+export function ServiceConfigForm({ agentId, slug, instanceKey, newInstance, name, icon = null, authMethods, initialMethodId, initialValues, initialAuthTarget, onInstalled, autoConnect, cancelable = true, vault, onTestChange, signInHint, askCoworker }: ServiceConfigFormProps) {
     const t = useTranslations('services')
     const errorText = useErrorText()
     const driver = useServiceSetupDriver()
@@ -110,7 +126,9 @@ export function ServiceConfigForm({ agentId, slug, instanceKey, newInstance, nam
         const initialApp = initialAuthTarget?.app?.appSlug
         return isAppSlug(initialApp) ? initialApp : null
     })
-    const [signInStart, setSignInStart] = useState<{ popup: Window | null } | null>(() => (autoConnect && hasSignInTarget(initialAuthTarget) ? autoConnect : null))
+    const [signInStart, setSignInStart] = useState<SignInStart | null>(() => (autoConnect && hasSignInTarget(initialAuthTarget) ? autoConnect : null))
+    // The app installs before its sign-in has a link: the wait shows meanwhile in place of the form.
+    const [makingLink, setMakingLink] = useState(() => Boolean(autoConnect?.link && !hasSignInTarget(initialAuthTarget)))
     const [error, setError] = useState<string | null>(null)
     const [test, setTestState] = useState<ConnectionTestState | null>(null)
     const onTestChangeRef = useRef(onTestChange)
@@ -154,7 +172,7 @@ export function ServiceConfigForm({ agentId, slug, instanceKey, newInstance, nam
     // A key method is tested once installed: the steps show while the hub dials it.
     const testsKey = method.kind === 'key' && method.inputs.some(input => input.secret)
 
-    const install = async (vals: Record<string, string>, popup: Window | null) => {
+    const install = async (vals: Record<string, string>, start: SignInStart | null) => {
         setError(null)
         if (testsKey) {
             if (method.inputs.some(input => input.secret && looksMasked(vals[input.key] ?? ''))) {
@@ -166,24 +184,24 @@ export function ServiceConfigForm({ agentId, slug, instanceKey, newInstance, nam
         const res = await driver.install(agentId, activeKey ?? slug, vals, method.id, activeKey ? undefined : { newInstance: true })
         const key = res.ok ? res.result.key : (activeKey ?? slug)
         if (res.ok) setActiveKey(key)
-        // Cancelled while the engine was answering: no sign-in step left to hand the popup to.
+        // Cancelled while the engine was answering: no sign-in step left to hand the popup or the link to.
         if (unmountedRef.current) {
-            popup?.close()
+            dropSignIn(start)
             return
         }
         if (res.ok && res.result.status === 'needs_auth' && res.result.app && isAppSlug(res.result.app.appSlug)) {
-            popup?.close()
+            dropSignIn(start)
             setAppStep(res.result.app.appSlug)
             return
         }
         if (res.ok && res.result.status === 'needs_auth' && (res.result.managed || res.result.composio || res.result.oauth)) {
-            setSignInStart({ popup })
+            setSignInStart(start)
             if (res.result.managed) setManagedStep({ provider: res.result.managed.provider, serverName: res.result.managed.serverName })
             else if (res.result.composio) setComposioStep({ toolkit: res.result.composio.toolkit, serverName: res.result.composio.serverName })
             else if (res.result.oauth) setAuthStep({ serverName: res.result.oauth.serverName, url: res.result.oauth.url })
             return
         }
-        popup?.close()
+        dropSignIn(start)
         if (!res.ok) {
             const problem = problemOfErrorCode(res.code)
             if (testsKey && problem) {
@@ -214,13 +232,23 @@ export function ServiceConfigForm({ agentId, slug, instanceKey, newInstance, nam
         setError(res.result.status === 'needs_auth' ? t('configForm.noTarget') : t('configForm.missingFields'))
     }
     const submit = form.handleSubmit(vals => install(vals, null))
-    const connect = (popup: Window | null) => form.handleSubmit(vals => install(vals, popup))()
+    const connect = async (start: SignInStart) => {
+        setMakingLink(Boolean(start.link))
+        try {
+            await form.handleSubmit(vals => install(vals, start))()
+        } catch (err) {
+            dropSignIn(start)
+            throw err
+        } finally {
+            setMakingLink(false)
+        }
+    }
 
     const autoConnectedRef = useRef(false)
     const autoConnectOnOpen = useEffectEvent(() => {
         if (!autoConnect || autoConnectedRef.current || hasSignInTarget(initialAuthTarget)) return
         autoConnectedRef.current = true
-        connect(autoConnect.popup)
+        void connect(autoConnect)
     })
     useEffect(() => {
         autoConnectOnOpen()
@@ -249,22 +277,26 @@ export function ServiceConfigForm({ agentId, slug, instanceKey, newInstance, nam
         )
     }
 
+    if (makingLink) return <ConnectElsewhere />
+
+    const signInProps = {
+        autoStart: signInStart !== null,
+        pendingPopup: signInStart?.popup,
+        pendingLink: signInStart?.link,
+        cancelable,
+        agentId,
+        vaultItemId: vault ? connectKey : undefined,
+        service,
+    }
+
     if (authStep) {
         return (
-            <div className="space-y-3">
-                <p className="text-sm font-medium">
-                    {t('configForm.connectTitle', { name })}
-                </p>
-                <p className="text-xs text-muted-foreground">{t('configForm.signInOAuth', { name })}</p>
+            <SignInStep title={t('configForm.connectTitle', { name })} note={t('configForm.signInOAuth', { name })}>
                 <McpOAuthAuthorize
+                    {...signInProps}
                     url={authStep.url}
-                    agentId={agentId}
                     serverName={authStep.serverName}
-                    service={service}
                     serviceKey={connectKey}
-                    vaultItemId={vault ? connectKey : undefined}
-                    autoStart={signInStart !== null}
-                    pendingPopup={signInStart?.popup}
                     askCoworker={askCoworker}
                     onAuthorized={async () => {
                         await driver.markAuthorized(agentId, connectKey)
@@ -272,7 +304,7 @@ export function ServiceConfigForm({ agentId, slug, instanceKey, newInstance, nam
                         onInstalled?.(connectKey, name)
                     }}
                 />
-            </div>
+            </SignInStep>
         )
     }
 
@@ -292,49 +324,33 @@ export function ServiceConfigForm({ agentId, slug, instanceKey, newInstance, nam
 
     if (composioStep) {
         return (
-            <div className="space-y-3">
-                <p className="text-sm font-medium">
-                    {t('configForm.connectTitle', { name })}
-                </p>
-                <p className="text-xs text-muted-foreground">{t('configForm.signInManaged', { name })}</p>
+            <SignInStep title={t('configForm.connectTitle', { name })} note={t('configForm.signInManaged', { name })}>
                 <ComposioConnect
-                    autoStart={signInStart !== null}
-                    pendingPopup={signInStart?.popup}
-                    agentId={agentId}
+                    {...signInProps}
                     instanceKey={connectKey}
-                    vaultItemId={vault ? connectKey : undefined}
-                    service={service}
                     onAuthorized={() => {
                         setInstalled(true)
                         onInstalled?.(connectKey, name)
                     }}
                 />
-            </div>
+            </SignInStep>
         )
     }
 
     if (managedStep) {
         return (
-            <div className="space-y-3">
-                <p className="text-sm font-medium">
-                    {t('configForm.connectTitle', { name })}
-                </p>
-                <p className="text-xs text-muted-foreground">{t('configForm.signInManaged', { name })}</p>
+            <SignInStep title={t('configForm.connectTitle', { name })} note={t('configForm.signInManaged', { name })}>
                 <ManagedConnect
-                    autoStart={signInStart !== null}
-                    pendingPopup={signInStart?.popup}
-                    agentId={agentId}
+                    {...signInProps}
                     instanceKey={connectKey}
-                    vaultItemId={vault ? connectKey : undefined}
                     provider={managedStep.provider}
                     serverName={managedStep.serverName}
-                    service={service}
                     onAuthorized={() => {
                         setInstalled(true)
                         onInstalled?.(connectKey, name)
                     }}
                 />
-            </div>
+            </SignInStep>
         )
     }
 
@@ -383,10 +399,10 @@ export function ServiceConfigForm({ agentId, slug, instanceKey, newInstance, nam
                     {isConnect && signInHint && <p className="text-xs text-muted-foreground">{signInHint}</p>}
 
                     {isConnect ? (
-                        <Button variant="outline" size="sm" disabled={loading || missingRequired} onClick={() => connect(openPendingSignInPopup(service))} className="w-full">
+                        <ConnectButton wide variant="outline" disabled={loading || missingRequired} onConnect={() => void connect({ popup: openPendingSignInPopup(service) })} onCopyLink={link => void connect({ popup: null, link })}>
                             {loading ? <Loader2Icon className="size-3.5 animate-spin me-1.5" /> : <ExternalLinkIcon className="size-3.5 me-1.5" />}
                             {loading ? t('configForm.connecting') : t('configForm.connect')}
-                        </Button>
+                        </ConnectButton>
                     ) : (
                         <div className="flex flex-wrap justify-end gap-2">
                             {/* An outage kept the key: closing leaves the app installed with it. */}

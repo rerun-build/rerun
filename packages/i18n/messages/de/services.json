@@ -54,6 +54,14 @@
         "waiting": "Warte auf Autorisierung…",
         "connect": "Verbinden"
     },
+    "connectLink": {
+        "copy": "Anmeldelink kopieren",
+        "more": "Weitere Verbindungswege",
+        "preparing": "Link wird erstellt…",
+        "open": "In beliebigem Browser einfügen",
+        "cancel": "Abbrechen",
+        "copyFailed": "Der Link konnte nicht kopiert werden."
+    },
     "credentialGuide": {
         "title": "So bekommst du deinen {label}"
     },

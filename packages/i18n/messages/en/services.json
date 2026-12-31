@@ -88,6 +88,14 @@
         "waiting": "Waiting for authorization…",
         "connect": "Connect"
     },
+    "connectLink": {
+        "copy": "Copy sign-in link",
+        "more": "More ways to connect",
+        "preparing": "Getting the link…",
+        "open": "Paste the link in any browser",
+        "cancel": "Cancel",
+        "copyFailed": "The link could not be copied."
+    },
     "credentialGuide": {
         "title": "How to get your {label}"
     },

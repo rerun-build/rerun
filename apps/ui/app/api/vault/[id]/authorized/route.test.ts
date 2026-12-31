@@ -1,12 +1,12 @@
 import { AccessDeniedError } from '@/app/api/_auth/access'
-import { assertCanAdd, vaultContext } from '@/app/api/_services/vault.service'
+import { assertCanAdd, markVaultEntryAuthorized, vaultContext } from '@/app/api/_services/vault.service'
 import { connectVaultComposio, connectVaultManaged, discardAbandonedAccount, discardVaultComposioAccount } from '@/app/api/_services/vault-sign-in.service'
 import { getVaultItem, putVaultToken } from '@/lib/engine/vault-client'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 const claimSignIn = vi.fn()
 vi.mock('@/lib/oauth/pending-grant', () => ({ claimSignIn: (...args: unknown[]) => claimSignIn(...args), SIGN_IN_EXPIRED: 'Sign-in expired, please retry', SignInClaimError: class SignInClaimError extends Error { constructor(message: string, readonly abandoned: unknown = null) { super(message) } } }))
-vi.mock('@/app/api/_services/vault.service', () => ({ vaultContext: vi.fn(), assertCanAdd: vi.fn(), readItem: async (ctx: { conn: never }, id: string) => (await import('@/lib/engine/vault-client')).getVaultItem(ctx.conn, id) }))
+vi.mock('@/app/api/_services/vault.service', () => ({ vaultContext: vi.fn(), assertCanAdd: vi.fn(), markVaultEntryAuthorized: vi.fn(), readItem: async (ctx: { conn: never }, id: string) => (await import('@/lib/engine/vault-client')).getVaultItem(ctx.conn, id) }))
 vi.mock('@/app/api/_services/vault-sign-in.service', () => ({ connectVaultComposio: vi.fn(), connectVaultManaged: vi.fn(), discardAbandonedAccount: vi.fn(), discardVaultComposioAccount: vi.fn() }))
 vi.mock('@/lib/engine/vault-client', () => ({ getVaultItem: vi.fn(), putVaultToken: vi.fn() }))
 vi.mock('@/app/api/_services/chat.service', () => ({ resolveAgentTarget: vi.fn() }))
@@ -37,6 +37,14 @@ describe('POST /api/vault/[id]/authorized', () => {
         expect(putVaultToken).toHaveBeenCalledWith(CONN, 'item-1', 'notion', expect.objectContaining({ accessToken: 'at', refreshToken: 'rt', clientId: 'dcr-client' }))
     })
 
+    // The screen that copied the sign-in link may be closed when the browser comes back (RER-1936).
+    it('turns the entry active once its token is stored, with no screen left to do it', async () => {
+        await call({ claim: 'row-1' })
+
+        expect(markVaultEntryAuthorized).toHaveBeenCalledWith('item-1', ACTOR)
+        expect(vi.mocked(putVaultToken).mock.invocationCallOrder[0]).toBeLessThan(vi.mocked(markVaultEntryAuthorized).mock.invocationCallOrder[0])
+    })
+
     it('refuses a sign-in parked for another server, and writes nothing', async () => {
         for (const parked of [{ ...PARKED, serverName: 'notion-2' }, { ...PARKED, mcpUrl: 'https://mcp.linear.app/mcp' }, { kind: 'composio', key: 'gmail', connectedAccountId: 'ca_1' }]) {
             claimSignIn.mockResolvedValueOnce(parked)
@@ -45,6 +53,7 @@ describe('POST /api/vault/[id]/authorized', () => {
             expect(await res.json()).toMatchObject({ code: 'signInForAnotherServer' })
         }
         expect(putVaultToken).not.toHaveBeenCalled()
+        expect(markVaultEntryAuthorized).not.toHaveBeenCalled()
     })
 
     it('connects the Composio or managed account parked for this very entry', async () => {

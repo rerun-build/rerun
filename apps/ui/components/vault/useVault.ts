@@ -41,7 +41,8 @@ export function useVault(open: boolean) {
         return apps
     }, [])
 
-    // Bumped by a paid app's window when an account connects: the Vault lists it without being reopened.
+    // Bumped when an account connects from elsewhere (a paid app's window, a sign-in link finished once its
+    // entry was left): the Vault lists it without being reopened.
     const paidAppsRevision = usePaidAppsStore(s => s.revision)
 
     useEffect(() => {

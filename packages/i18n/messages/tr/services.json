@@ -54,6 +54,14 @@
         "waiting": "Yetkilendirme bekleniyor…",
         "connect": "Bağla"
     },
+    "connectLink": {
+        "copy": "Giriş bağlantısını kopyala",
+        "more": "Diğer bağlanma yolları",
+        "preparing": "Bağlantı alınıyor…",
+        "open": "Herhangi bir tarayıcıya yapıştırın",
+        "cancel": "İptal",
+        "copyFailed": "Bağlantı kopyalanamadı."
+    },
     "credentialGuide": {
         "title": "{label} nasıl alınır"
     },

@@ -13,7 +13,7 @@ type PaidAppsState = {
     openSlug: AppSlug | null
     reconnectId: string | null
     intro: boolean
-    // Bumped whenever an account is connected or removed, for the views that list accounts.
+    // Bumped whenever an account is connected or removed, for the views that list accounts, the Vault included.
     revision: number
     openApp: (slug: AppSlug, options?: OpenPaidAppOptions) => void
     // Once the person moves on from the presentation, the dialog comes back to its list of accounts.

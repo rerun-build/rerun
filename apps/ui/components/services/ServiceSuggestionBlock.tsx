@@ -8,6 +8,8 @@ import { VaultAccountChoice } from '@/components/services/VaultAccountChoice'
 import { ServiceAlternatives } from '@/components/services/ServiceAlternatives'
 import { connectsInOneClick, ServiceConfigForm } from '@/components/services/ServiceConfigForm'
 import { ConnectionTestBadge, type ConnectionTestState } from '@/components/services/ConnectionTestSteps'
+import { ConnectButton } from '@/components/services/connect-link/ConnectButton'
+import { dropSignIn, type PendingLink, type SignInStart } from '@/components/services/connect-link/connect-link'
 import { useServiceSetupDriver } from '@/components/services/service-setup-driver'
 import { openPendingSignInPopup } from '@/components/services/sign-in-popup'
 import { Alert, AlertDescription } from '@/components/ui/alert'
@@ -247,10 +249,10 @@ export function ServiceSuggestionCard({ agentId, services, onDone, inline, defau
 
     // The app whose card is connecting one more account, next to the one the coworker already holds.
     const [addingAccount, setAddingAccount] = useState<string | null>(null)
-    const [autoConnect, setAutoConnect] = useState<{ slug: string; popup: Window | null } | null>(null)
+    const [autoConnect, setAutoConnect] = useState<(SignInStart & { slug: string }) | null>(null)
     const [test, setTest] = useState<{ slug: string; state: ConnectionTestState } | null>(null)
     const dropAutoConnect = () => {
-        autoConnect?.popup?.close()
+        dropSignIn(autoConnect)
         setAutoConnect(null)
     }
 
@@ -269,8 +271,13 @@ export function ServiceSuggestionCard({ agentId, services, onDone, inline, defau
     const alternatives = s.alternatives.filter(a => !otherSlugs.has(a.slug))
     const authTarget = s.installStatus === 'needs_auth' && (s.oauth || s.managed || s.composio) ? { oauth: s.oauth, managed: s.managed, composio: s.composio } : undefined
 
+    const oneClick = connectsInOneClick(s.authMethods, s.installedMethodId, authTarget)
     const connect = () => {
-        if (connectsInOneClick(s.authMethods, s.installedMethodId, authTarget)) setAutoConnect({ slug: s.slug, popup: openPendingSignInPopup(s) })
+        if (oneClick) setAutoConnect({ slug: s.slug, popup: openPendingSignInPopup(s) })
+        setOpen(s.slug, true)
+    }
+    const connectByLink = (link: PendingLink) => {
+        setAutoConnect({ slug: s.slug, popup: null, link })
         setOpen(s.slug, true)
     }
 
@@ -429,9 +436,9 @@ export function ServiceSuggestionCard({ agentId, services, onDone, inline, defau
                                 {s.needsTeamActivation ? (
                                     <ContactSupportButton name={s.name} />
                                 ) : (
-                                    <Button size="sm" variant={vaultAccounts.length > 0 ? 'outline' : 'default'} disabled={locked || swapping !== null || attaching !== null} onClick={connect}>
+                                    <ConnectButton variant={vaultAccounts.length > 0 ? 'outline' : 'default'} disabled={locked || swapping !== null || attaching !== null} onConnect={connect} onCopyLink={oneClick ? connectByLink : undefined}>
                                         {vaultAccounts.length > 0 ? t('suggestion.connectNew') : t('suggestion.connect')}
-                                    </Button>
+                                    </ConnectButton>
                                 )}
                             </div>
                         )}
@@ -465,6 +472,7 @@ export function ServiceSuggestionCard({ agentId, services, onDone, inline, defau
                             initialMethodId={s.installedMethodId}
                             initialAuthTarget={adding ? undefined : authTarget}
                             autoConnect={autoConnect?.slug === s.slug ? autoConnect : undefined}
+                            cancelable={false}
                             signInHint={adding ? t('suggestion.otherAccountHint', { name: s.name }) : undefined}
                             onTestChange={state => setTest(state ? { slug: s.slug, state } : null)}
                             onInstalled={key => {

@@ -15,6 +15,7 @@ vi.mock('next-intl', async () => {
     const translator = (namespace: string) => translators.get(namespace) ?? translators.set(namespace, createTranslator({ locale: 'en', messages, namespace: namespace as never })).get(namespace)!
     return { useLocale: () => 'en', useTranslations: translator }
 })
+vi.mock('@/app/api/_actions/vault.actions', () => ({}))
 vi.mock('@/components/services/service-setup-driver', () => ({ useServiceSetupDriver: () => ({}) }))
 vi.mock('@/components/brand/BrandProvider', () => ({ useBrand: () => ({ name: 'Rerun' }) }))
 vi.mock('@/supabase/client', () => ({ createClient: () => ({}) }))
