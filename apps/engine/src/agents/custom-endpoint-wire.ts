@@ -2,6 +2,9 @@ import { APICallError, type LanguageModelMiddleware } from 'ai'
 import { withoutReasoning } from '../runtime/replayed-reasoning.js'
 import { nonStrictToolsMiddleware, responsesStoreOffMiddleware, type LanguageModelV3 } from './opencode.js'
 
+type StreamResult = Awaited<ReturnType<LanguageModelV3['doStream']>>
+type StreamPart = StreamResult['stream'] extends ReadableStream<infer Part> ? Part : never
+type Usage = Extract<StreamPart, { type: 'finish' }>['usage']
 type PromptPart = { type: string; providerOptions?: Record<string, Record<string, unknown> | undefined> }
 
 const isUnreplayableReasoning = (part: PromptPart): boolean => part.type === 'reasoning' && !part.providerOptions?.openai?.reasoningEncryptedContent
@@ -29,6 +32,36 @@ const responsesEffortMiddleware: LanguageModelMiddleware = {
 }
 
 export const customResponsesMiddleware: LanguageModelMiddleware[] = [responsesStoreOffMiddleware, unreplayableReasoningMiddleware, responsesEffortMiddleware, nonStrictToolsMiddleware]
+
+// OpenAI counts the cached tokens inside the input. Some gateways leave them out (GigaChat on Cloud.ru) or
+// weigh them by their price (Abacus RouteLLM): more cache than input is the one sign of it, and the sum
+// is then the input, a little high on a weighted count.
+function withCacheInInput(usage: Usage): Usage {
+    const { total, cacheRead, cacheWrite } = usage.inputTokens
+    if (total === undefined || cacheRead === undefined || cacheRead <= total) return usage
+    return { ...usage, inputTokens: { ...usage.inputTokens, total: total + cacheRead, noCache: Math.max(0, total - (cacheWrite ?? 0)) } }
+}
+
+export const cacheWithinInputMiddleware: LanguageModelMiddleware = {
+    specificationVersion: 'v3',
+    wrapGenerate: async ({ doGenerate }) => {
+        const result = await doGenerate()
+        return { ...result, usage: withCacheInInput(result.usage) }
+    },
+    wrapStream: async ({ doStream }) => {
+        const result = await doStream()
+        return {
+            ...result,
+            stream: result.stream.pipeThrough(
+                new TransformStream<StreamPart, StreamPart>({
+                    transform(part, controller) {
+                        controller.enqueue(part.type === 'finish' ? { ...part, usage: withCacheInInput(part.usage) } : part)
+                    },
+                }),
+            ),
+        }
+    },
+}
 
 // Azure's GPT reasoning models refuse tools over chat with a 400 "… To use function tools, use
 // /v1/responses", OpenAI's Responses-only models with a 404, while other models of the same resource

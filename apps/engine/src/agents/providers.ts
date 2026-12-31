@@ -38,7 +38,7 @@ import { withConversationId } from '../connections/command-code.js'
 import { MICROSOFT_AGENT_KEY, ensureMicrosoftToken } from '../connections/microsoft-token.js'
 import { customEndpointFetch, ownAttemptsMiddleware } from './custom-endpoint-fetch.js'
 import { googleFetch } from './google-fetch.js'
-import { chatThenResponsesModel, customResponsesMiddleware } from './custom-endpoint-wire.js'
+import { cacheWithinInputMiddleware, chatThenResponsesModel, customResponsesMiddleware } from './custom-endpoint-wire.js'
 import { opencodeChatReasoningMiddleware, opencodeUsageMiddleware } from './opencode-stream.js'
 import { inlineThinkMiddleware } from './inline-think.js'
 import { agentProcessEnv } from './process-env.js'
@@ -382,10 +382,10 @@ type WrappedModel = { model: Parameters<typeof wrapLanguageModel>[0]['model']; m
 // the way OpenCode's chat models are, without asking for it in the request; MiniMax's, between
 // <think> tags in the answer, by `inlineThinkMiddleware`.
 function openaiCompatibleModel(options: NonNullable<Parameters<typeof createOpenAI>[0]>, model: string, wire: 'chat' | 'responses' | undefined): WrappedModel {
-    if (wire === 'responses') return { model: createOpenAI(options).responses(model), middleware: customResponsesMiddleware }
+    if (wire === 'responses') return { model: createOpenAI(options).responses(model), middleware: [cacheWithinInputMiddleware, ...customResponsesMiddleware] }
     const chat = wrapLanguageModel({ model: openaiChat(options).languageModel(model), middleware: [openrouterStreamRetryMiddleware, opencodeChatReasoningMiddleware, ...inlineThinkMiddleware] })
     const responses = wrapLanguageModel({ model: createOpenAI(options).responses(model), middleware: customResponsesMiddleware })
-    return { model: chatThenResponsesModel({ baseUrl: options.baseURL ?? '', chat, responses }), middleware: [] }
+    return { model: chatThenResponsesModel({ baseUrl: options.baseURL ?? '', chat, responses }), middleware: [cacheWithinInputMiddleware] }
 }
 
 function customLanguageModel(agent: LoadedAgent, model: string, sessionId: string): WrappedModel {

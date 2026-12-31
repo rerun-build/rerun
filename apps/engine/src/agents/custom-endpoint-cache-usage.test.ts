@@ -84,3 +84,29 @@ describe('the prompt cache of a custom endpoint reaches the usage of the run', (
         expect(totalUsage).toMatchObject({ inputTokens: 138_000, cachedInputTokens: 118_000, inputTokenDetails: { cacheReadTokens: 118_000, cacheWriteTokens: 2_000 } })
     })
 })
+
+// Some gateways leave the cache out of `prompt_tokens`, or weigh it by its price (RER-2063). The counts
+// are those of real steps.
+describe('a gateway that reports more cache than input', () => {
+    async function streamedUsage(promptTokens: number, cachedTokens: number) {
+        fetchMock.mockResolvedValueOnce(chatStream(promptTokens, cachedTokens, 0))
+        return streamText({ model: resolveModel(agentOn('some-model')).model, prompt: 'hello', maxRetries: 0 }).totalUsage
+    }
+
+    it('has its cache added to the input, over streamed chat completions', async () => {
+        expect(await streamedUsage(867, 48_576)).toMatchObject({ inputTokens: 49_443, cachedInputTokens: 48_576, totalTokens: 49_448, inputTokenDetails: { noCacheTokens: 867, cacheReadTokens: 48_576 } })
+        expect(await streamedUsage(7_955, 73_568)).toMatchObject({ inputTokens: 81_523, cachedInputTokens: 73_568 })
+    })
+
+    it('has its cache added to the input, over the Responses API', async () => {
+        fetchMock.mockResolvedValueOnce(responsesAnswer(867, 48_576, 0))
+
+        const { totalUsage } = await generateText({ model: resolveModel(agentOn('some-model', 'responses')).model, prompt: 'hello', maxRetries: 0 })
+
+        expect(totalUsage).toMatchObject({ inputTokens: 49_443, cachedInputTokens: 48_576, totalTokens: 49_448, inputTokenDetails: { noCacheTokens: 867 } })
+    })
+
+    it('is told apart from an input read whole from the cache', async () => {
+        expect(await streamedUsage(4_096, 4_096)).toMatchObject({ inputTokens: 4_096, cachedInputTokens: 4_096, inputTokenDetails: { noCacheTokens: 0 } })
+    })
+})
