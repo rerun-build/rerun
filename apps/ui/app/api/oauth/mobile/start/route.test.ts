@@ -99,6 +99,25 @@ describe('GET /api/oauth/mobile/start, for a server registered outside the catal
     })
 })
 
+describe('GET /api/oauth/mobile/start, with a link pasted too late (RER-1936)', () => {
+    afterEach(() => vi.useRealTimers())
+
+    it.each([
+        ['the desktop app', 'stable' as const, 'rerun-desktop:'],
+        ['the iOS app', undefined, 'rerun:'],
+    ])('ends in %s it was copied from, nothing spent', async (_, desktop, protocol) => {
+        vi.useFakeTimers({ toFake: ['Date'] })
+        const ticket = mintConnectTicket({ agentId: 'agent-1', server: 'linear', workspaceId: 7, userId: 'user-1', desktop })
+        vi.advanceTimersByTime(601_000)
+
+        const location = new URL((await open(ticket)).headers.get('location')!)
+
+        expect(location.protocol).toBe(protocol)
+        expect(location.searchParams.get('message')).toContain('expired')
+        expect(openPendingGrant).not.toHaveBeenCalled()
+    })
+})
+
 describe('GET /api/oauth/mobile/start, and the sign-ins nobody claimed', () => {
     it('drops the accounts they left, and starts this one whatever becomes of them', async () => {
         purgeExpiredGrants.mockResolvedValueOnce([

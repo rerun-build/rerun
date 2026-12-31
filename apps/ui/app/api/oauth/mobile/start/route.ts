@@ -15,7 +15,7 @@ import { getManagedProvider } from '@/lib/managed/registry'
 import { OAUTH_COOKIE_PATH, OAUTH_COOKIE_PREFIX, type ClientInfo, type OAuthContext, buildAuthorizeUrl, callbackUrl, discoverAuthServer, encodeContext, ownClientOf, resolveClient, withExtraScopes } from '@/lib/mcp-oauth'
 import { createPkce } from '@/lib/oauth/pkce'
 import { appReturnUrl } from '@/lib/oauth/app-return'
-import { mintCallbackGrant, verifyConnectTicket, type ConnectTicket } from '@/lib/oauth/mobile-ticket'
+import { desktopOfExpiredTicket, mintCallbackGrant, verifyConnectTicket, type ConnectTicket } from '@/lib/oauth/mobile-ticket'
 import { openPendingGrant, purgeExpiredGrants } from '@/lib/oauth/pending-grant'
 import { beginVaultComposio, beginVaultManaged, discardAbandonedAccount } from '@/app/api/_services/vault-sign-in.service'
 import { vaultContext } from '@/app/api/_services/vault.service'
@@ -75,7 +75,7 @@ export async function GET(req: Request) {
     try {
         ticket = verifyConnectTicket(new URL(req.url).searchParams.get('t'))
     } catch (err) {
-        return redirect(appReturnUrl({ ok: false, error: err instanceof Error ? err.message : 'Invalid sign-in ticket' }))
+        return redirect(appReturnUrl({ ok: false, error: err instanceof Error ? err.message : 'Invalid sign-in ticket' }, desktopOfExpiredTicket(err)))
     }
 
     const { agentId, workspaceId, userId, jti } = ticket

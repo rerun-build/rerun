@@ -2,7 +2,7 @@ import type { DesktopShellChannel } from '@rerun/contracts'
 import { createCipheriv, createDecipheriv, createHash, createHmac, randomBytes, timingSafeEqual } from 'crypto'
 
 // The in-app browser carries neither the bearer token nor a Supabase session, so the sign-in entry
-// point authenticates with a capability instead: signed, two minutes, and scoped to one agent and
+// point authenticates with a capability instead: signed, short-lived, and scoped to one agent and
 // one service. It holds no secret of its own, and nothing it reaches ends up anywhere but a row the
 // app claims with its own bearer afterwards, so a leaked ticket can only open a sign-in the user was
 // already being shown. `jti` names that row: a ticket is spent the moment its sign-in starts.
@@ -20,6 +20,8 @@ export type ConnectTicket = { kind: 'ticket'; jti: string; agentId: string; work
 export type CallbackGrant = { kind: 'grant'; jti: string; agentId: string; vaultItem?: string; workspaceId: number; userId: string; exp: number; desktop?: DesktopShellChannel }
 
 const TICKET_TTL_MS = 120_000
+// The desktop app also hands the sign-in out as a link, to paste in another browser (RER-1936).
+const DESKTOP_TICKET_TTL_MS = 600_000
 // The provider's own screens (password, 2FA) sit between start and callback, so the grant lives
 // as long as the context cookie does.
 export const GRANT_TTL_MS = 600_000
@@ -39,6 +41,13 @@ export function seal(claims: Record<string, unknown>, ttlMs: number): string {
     return `${payload}.${sign(payload)}`
 }
 
+// Signed by us, only too old: what it says can still be trusted to send the person back.
+class TicketExpiredError extends Error {
+    constructor(readonly claims: Record<string, unknown>) {
+        super('Sign-in expired, please retry')
+    }
+}
+
 export function open<T extends { exp: number }>(raw: string | null | undefined, label: string): T {
     const [payload, signature] = (raw ?? '').split('.')
     if (!payload || !signature) throw new Error(`Missing ${label}`)
@@ -46,7 +55,7 @@ export function open<T extends { exp: number }>(raw: string | null | undefined, 
     const given = Buffer.from(signature)
     if (expected.length !== given.length || !timingSafeEqual(expected, given)) throw new Error(`Invalid ${label}`)
     const claims = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8')) as T
-    if (claims.exp < Date.now()) throw new Error('Sign-in expired, please retry')
+    if (claims.exp < Date.now()) throw new TicketExpiredError({ ...claims })
     return claims
 }
 
@@ -85,7 +94,7 @@ export function openPrivate<T extends { exp: number }>(raw: string | null | unde
 }
 
 export function mintConnectTicket(ticket: { agentId: string; workspaceId: number; userId: string; desktop?: DesktopShellChannel } & ConnectSubject): string {
-    return seal({ ...ticket, kind: 'ticket', jti: randomBytes(16).toString('base64url') }, TICKET_TTL_MS)
+    return seal({ ...ticket, kind: 'ticket', jti: randomBytes(16).toString('base64url') }, ticket.desktop ? DESKTOP_TICKET_TTL_MS : TICKET_TTL_MS)
 }
 
 // The `kind` keeps a grant, signed with the same secret, from opening as a ticket, and the other way round.
@@ -93,6 +102,12 @@ export function verifyConnectTicket(raw: string | null): ConnectTicket {
     const ticket = open<ConnectTicket>(raw, 'sign-in ticket')
     if (ticket.kind !== 'ticket' || typeof ticket.jti !== 'string') throw new Error('Invalid sign-in ticket')
     return ticket
+}
+
+// The app a ticket past its time came from, so its sign-in still ends there.
+export function desktopOfExpiredTicket(err: unknown): DesktopShellChannel | undefined {
+    if (!(err instanceof TicketExpiredError) || err.claims.kind !== 'ticket') return undefined
+    return (err.claims as ConnectTicket).desktop
 }
 
 // What finishes a parked sign-in: a secret drawn by the callback as it parks, handed only to the

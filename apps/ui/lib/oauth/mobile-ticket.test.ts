@@ -1,7 +1,7 @@
 import { randomBytes } from 'node:crypto'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { appReturnUrl } from './app-return'
-import { callbackGrant, drawSignInClaim, mintCallbackGrant, mintConnectTicket, readSignInClaim, verifyConnectTicket } from './mobile-ticket'
+import { callbackGrant, desktopOfExpiredTicket, drawSignInClaim, mintCallbackGrant, mintConnectTicket, readSignInClaim, verifyConnectTicket } from './mobile-ticket'
 
 const TICKET = { agentId: 'agent-1', key: 'notion@k3x9ab', workspaceId: 42, userId: 'user-1' }
 
@@ -47,6 +47,24 @@ describe('connect ticket', () => {
         const ticket = mintConnectTicket(TICKET)
         vi.advanceTimersByTime(121_000)
         expect(() => verifyConnectTicket(ticket)).toThrow('expired')
+    })
+
+    it('leaves ten minutes to paste the link the desktop app copied, then still says which app it came from', () => {
+        const ticket = mintConnectTicket({ ...TICKET, desktop: 'stable' })
+        vi.advanceTimersByTime(599_000)
+        expect(verifyConnectTicket(ticket).desktop).toBe('stable')
+
+        vi.advanceTimersByTime(2_000)
+        const refused = (raw: string) => {
+            try {
+                verifyConnectTicket(raw)
+            } catch (err) {
+                return err
+            }
+        }
+        expect(refused(ticket)).toMatchObject({ message: expect.stringContaining('expired') })
+        expect(desktopOfExpiredTicket(refused(ticket))).toBe('stable')
+        expect(desktopOfExpiredTicket(refused(tamper(ticket)))).toBeUndefined()
     })
 })
 
