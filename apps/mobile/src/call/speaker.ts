@@ -7,6 +7,9 @@ const KEEP_SESSION = { keepAudioSessionActive: true }
 const CLIP_UPDATE_MS = 110
 // A clip that never starts (the hub refused it, the network dropped) is said by the phone instead.
 export const CLIP_STALL_MS = 4000
+// This many sentences in a row the hub never read, and the rest of the call is the phone's: one alone is
+// a passing cut, more is a hub that refuses the voice (older than the app, out of credit).
+const CLIPS_LOST = 2
 // An acknowledgement that never ends must not hold the answer behind it.
 const ACK_STALL_MS = 3000
 const VOICE_TIERS = ['premium', 'enhanced', 'compact']
@@ -18,7 +21,9 @@ export type SpeakerSource = (sentence: string, previous: string | null) => Audio
 // is said (how many), and every sentence queued has been said.
 export type LineEvents = { onSaying: (sentence: string) => void; onWords: (count: number) => void; onIdle: () => void; onLevel: (level: number) => void }
 
-type Clip = { sentence: string; player: AudioPlayer | null }
+// A clip loads while the one before it plays, and its player reports a failure once, never again: it is
+// listened to from the start, or its turn would wait for a sound that cannot come.
+type Clip = { sentence: string; player: AudioPlayer | null; failed: boolean; watch?: { remove: () => void } }
 
 async function bestPhoneVoice(lang: string): Promise<string | undefined> {
     const voices = await Speech.getAvailableVoicesAsync().catch(() => [])
@@ -67,7 +72,11 @@ export class Line {
         if (this.closed) return
         this.pending += 1
         this.said += ` ${sentence}`
-        this.clips.push({ sentence, player: this.speaker.stream(sentence, this.previous) })
+        const clip: Clip = { sentence, player: this.speaker.stream(sentence, this.previous), failed: false }
+        clip.watch = clip.player?.addListener('playbackStatusUpdate', update => {
+            if (update.error) clip.failed = true
+        })
+        this.clips.push(clip)
         this.previous = sentence
         this.next()
     }
@@ -120,7 +129,10 @@ export class Line {
         this.closed = true
         this.ack?.pause()
         this.ack = null
-        this.clips.splice(0).forEach(clip => clip.player?.remove())
+        this.clips.splice(0).forEach(clip => {
+            clip.watch?.remove()
+            clip.player?.remove()
+        })
         this.current?.pause()
         this.current?.remove()
         this.current = null
@@ -140,8 +152,11 @@ export class Line {
         const clip = this.clips.shift()
         if (!clip) return
         this.playing = true
-        if (!clip.player) return this.sayOnPhone(clip.sentence)
-        this.play(clip.sentence, clip.player)
+        clip.watch?.remove()
+        if (clip.failed) this.speaker.clipLost()
+        if (clip.player && !clip.failed && !this.speaker.hubLost) return this.play(clip.sentence, clip.player)
+        clip.player?.remove()
+        this.sayOnPhone(clip.sentence)
     }
 
     private play(sentence: string, player: AudioPlayer): void {
@@ -155,17 +170,22 @@ export class Line {
             player.remove()
             if (this.current === player) this.current = null
         }
-        const stall = setTimeout(() => {
+        const neverStarted = () => {
             if (over || started) return
             over = true
             release()
-            if (!this.closed) this.sayOnPhone(sentence)
-        }, CLIP_STALL_MS)
+            if (this.closed) return
+            this.speaker.clipLost()
+            this.sayOnPhone(sentence)
+        }
+        const stall = setTimeout(neverStarted, CLIP_STALL_MS)
         const status = player.addListener('playbackStatusUpdate', update => {
             if (this.closed || over) return
+            if (update.error && !started) return neverStarted()
             if (update.playing && !started) {
                 started = true
                 clearTimeout(stall)
+                this.speaker.clipStarted()
                 this.events.onSaying(sentence)
             }
             if (update.playing) {
@@ -211,6 +231,7 @@ export class Speaker {
     private waitSound: AudioPlayer | null = null
     private acks: { text: string; player: AudioPlayer }[] = []
     private ackCount = 0
+    private lostInARow = 0
 
     constructor(
         readonly lang: string,
@@ -228,7 +249,20 @@ export class Speaker {
         }
     }
 
+    get hubLost(): boolean {
+        return this.lostInARow >= CLIPS_LOST
+    }
+
+    clipLost(): void {
+        this.lostInARow += 1
+    }
+
+    clipStarted(): void {
+        this.lostInARow = 0
+    }
+
     stream(sentence: string, previous: string | null): AudioPlayer | null {
+        if (this.hubLost) return null
         const source = this.source(sentence, previous)
         if (!source) return null
         try {
@@ -243,7 +277,7 @@ export class Speaker {
     }
 
     nextAck(): { text: string; player: AudioPlayer } | null {
-        if (this.acks.length === 0) return null
+        if (this.hubLost || this.acks.length === 0) return null
         return this.acks[this.ackCount++ % this.acks.length]!
     }
 

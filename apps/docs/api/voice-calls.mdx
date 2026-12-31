@@ -51,7 +51,7 @@ curl https://app.rerun.build/api/mcp/account \
 
 - `language` is the language the call is held in: the coworker picks up and answers in it. Without it, the call takes the language of the member who created the key.
 - `voice` is the voice the answer is read in, one of `voices`. Pass another `voice` to `start_call` to change it.
-- `speech: false` means this server holds no voice for the call's language (a self-hosted install without an ElevenLabs key, or a language with no voice yet, such as Hebrew): the answer comes as text only, and your app reads it with its own voice.
+- `speech: false` means this server holds no voice for the call's language (a self-hosted install without an ElevenLabs key, or a language with no voice yet: Hebrew, Serbian and Macedonian): the answer comes as text only, and your app reads it with its own voice.
 - `sessionId` continues an existing conversation instead of opening a new one, the way [`send_message`](/api/tools/runs#send_message) takes it.
 
 The token lasts 2 hours. Send it on every URL as `Authorization: Bearer <token>`.
