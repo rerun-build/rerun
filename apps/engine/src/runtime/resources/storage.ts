@@ -2,7 +2,7 @@ import { execFile } from 'node:child_process'
 import { existsSync, statfsSync, statSync, truncateSync } from 'node:fs'
 import { lstat, readdir, readFile } from 'node:fs/promises'
 import { homedir } from 'node:os'
-import { resolve } from 'node:path'
+import { dirname, resolve } from 'node:path'
 import { promisify } from 'node:util'
 import { CHAT_ATTACHMENTS_DIR, type CoworkerPart, type MachineStorage, type MachineStorageAnswer, type StorageItem, type StoragePlace, type StorageRef } from '@rerun/contracts'
 import { listAgentIdsOnDisk } from '../../agents/loader.js'
@@ -10,6 +10,7 @@ import { agentsDir, configPath, brainDbDir, brainDir, brainSkillsDir, dataDir, s
 import { badRequest } from '../../lib/errors.js'
 import { logger } from '../../lib/logger.js'
 import { resolveWithin } from '../../tools/sandbox.js'
+import { detectLayout } from '../layout.js'
 import { cleanRegenerableCaches, cleanRunner, FULL_CACHES, TIGHT_CACHES } from './disk.js'
 
 const execFileAsync = promisify(execFile)
@@ -34,7 +35,8 @@ export const STORAGE_CACHES = [...TIGHT_CACHES, ...FULL_CACHES].filter((cache, _
 
 type Node = { name: string; bytes: number; grewBytes: number; mtimeMs: number; folder: boolean; children: Node[] }
 
-type WalkContext = { device: number; seen: Set<string>; since: number }
+// `skip`: folders another place counts, left out where they are met inside the folder walked.
+type WalkContext = { device: number; seen: Set<string>; since: number; skip: Set<string> }
 
 // Like `du -x`: the blocks really taken, a hard link counted once, no symbolic link followed, no other
 // file system entered. Children under MIN_ITEM_BYTES are summed into their folder, not kept.
@@ -51,7 +53,7 @@ async function walk(path: string, ctx: WalkContext, name = ''): Promise<Node | n
         return { name, bytes, grewBytes: stats.mtimeMs >= ctx.since ? bytes : 0, mtimeMs: stats.mtimeMs, folder: false, children: [] }
     }
     const node: Node = { name, bytes, grewBytes: 0, mtimeMs: stats.mtimeMs, folder: true, children: [] }
-    const entries = await readdir(path).catch(() => [] as string[])
+    const entries = (await readdir(path).catch(() => [] as string[])).filter(entry => !ctx.skip.has(resolve(path, entry)))
     for (let start = 0; start < entries.length; start += WALK_BATCH) {
         const children = await Promise.all(entries.slice(start, start + WALK_BATCH).map(entry => walk(resolve(path, entry), ctx, entry)))
         for (const item of children) {
@@ -169,6 +171,25 @@ export type StorageSources = {
     now: () => number
     statfs: (path: string) => { freeBytes: number; totalBytes: number } | null
     journal: (device: number) => Promise<LogsReading>
+    rerunDirs: () => Promise<string[] | null>
+}
+
+// What Rerun put on the machine outside its data-dir: its releases with the disk reserve, and the Chromium its
+// browser runs with the ffmpeg that comes along, which sit among the ones the coworkers installed. Null anywhere but on a machine given to Rerun: in a
+// checkout or a container, the home may be someone's own, and nothing there is said to be the coworkers'.
+async function readRerunDirs(): Promise<string[] | null> {
+    const layout = detectLayout()
+    if (layout.kind !== 'release') return null
+    try {
+        const { chromium } = await import('patchright')
+        const browser = resolve(chromium.executablePath(), '..', '..')
+        const browsers = dirname(browser)
+        const ffmpeg = (await readdir(browsers).catch(() => [])).filter(name => name.startsWith('ffmpeg-'))
+        return [layout.root, browser, ...ffmpeg.map(name => resolve(browsers, name))]
+    } catch (err) {
+        logger.warn({ err }, 'chromium of the engine not found: counted with the home')
+        return [layout.root]
+    }
 }
 
 const defaultSources = (): StorageSources => ({
@@ -183,18 +204,24 @@ const defaultSources = (): StorageSources => ({
         }
     },
     journal: readJournal,
+    rerunDirs: readRerunDirs,
 })
 
-// Walks the data-dir and the caches of the service's home: what each place holds, its largest files
-// and folders, and what was written there this week. What nothing here counts is the system.
+// Walks the data-dir, then the service's home around it: what each place holds, its largest files and
+// folders, and what was written there this week. What nothing here counts is the system: the operating
+// system with its packages, and Rerun with what it keeps in the data-dir (its database, the connections, its tools).
 export async function measureStorage(sources: StorageSources = defaultSources()): Promise<MachineStorage> {
     const now = sources.now()
     const disk = sources.statfs(dataDir())
     const device = statSync(dataDir()).dev
-    const ctx: WalkContext = { device, seen: new Set(), since: now - WEEK_MS }
+    const rerunDirs = await sources.rerunDirs()
+    const agentIds = await listAgentIdsOnDisk()
+    const countedInDataDir = [...agentIds.map(id => resolve(agentsDir(), id)), sharedDir(), sharedDbDir(), brainDir(), brainSkillsDir(), brainDbDir(), updateLogPath()]
+    const skip = new Set([resolve(dataDir()), ...countedInDataDir, ...STORAGE_CACHES.map(cache => resolve(sources.home, cache)), ...(rerunDirs ?? [])])
+    const ctx: WalkContext = { device, seen: new Set(), since: now - WEEK_MS, skip }
 
     const coworkers: Coworker[] = []
-    for (const id of await listAgentIdsOnDisk()) {
+    for (const id of agentIds) {
         const root = await walk(resolve(agentsDir(), id), ctx)
         const name = await readFile(configPath(id), 'utf8').then(text => String(JSON.parse(text).name ?? id), () => id)
         coworkers.push({ id, name, root, uploads: child(child(root, 'workspace'), CHAT_ATTACHMENTS_DIR) })
@@ -204,6 +231,8 @@ export async function measureStorage(sources: StorageSources = defaultSources())
     const sharedDb = await walk(sharedDbDir(), ctx)
     const brain = [await walk(brainDir(), ctx), await walk(brainSkillsDir(), ctx), await walk(brainDbDir(), ctx)]
     const caches = await Promise.all(STORAGE_CACHES.map(async cache => ({ cache, node: await walk(resolve(sources.home, cache), ctx) })))
+    const home = rerunDirs && (await walk(sources.home, ctx))
+    const rerun = rerunDirs && (await Promise.all([...rerunDirs, dataDir()].map(dir => walk(dir, ctx))))
     const journal = await sources.journal(device)
     const updateLog = statSync(updateLogPath(), { throwIfNoEntry: false })
     const updateLogBytes = updateLog ? updateLog.blocks * 512 : 0
@@ -236,6 +265,14 @@ export async function measureStorage(sources: StorageSources = defaultSources())
             clearable: caches.some(({ node }) => (node?.bytes ?? 0) > 0),
         },
         {
+            id: 'home',
+            kind: 'home',
+            bytes: total([home]),
+            grewBytes: grew([home]),
+            largest: largest(itemsOf(home, '~').map(item => toItem(item, null, null))),
+            clearable: false,
+        },
+        {
             id: 'logs',
             kind: 'logs',
             bytes: journal.bytes + updateLogBytes,
@@ -247,7 +284,8 @@ export async function measureStorage(sources: StorageSources = defaultSources())
     const totalBytes = disk?.totalBytes ?? 0
     const usedBytes = disk ? Math.max(0, disk.totalBytes - disk.freeBytes) : places.reduce((sum, place) => sum + place.bytes, 0)
     const counted = places.reduce((sum, place) => sum + place.bytes, 0)
-    places.push({ id: 'system', kind: 'system', bytes: Math.max(0, usedBytes - counted), grewBytes: 0, largest: [], clearable: false })
+    const systemBytes = Math.max(0, usedBytes - counted)
+    places.push({ id: 'system', kind: 'system', bytes: systemBytes, grewBytes: 0, largest: [], clearable: false, ...(rerun && { rerunBytes: Math.min(systemBytes, total(rerun)) }) })
     return { diskBytes: totalBytes, usedBytes, measuredAt: new Date(now).toISOString(), places: places.filter(place => place.bytes > 0 || place.kind === 'coworker') }
 }
 

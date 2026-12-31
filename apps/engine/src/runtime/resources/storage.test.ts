@@ -14,9 +14,13 @@ vi.mock('node:child_process', () => ({
     },
 }))
 
-const DATA = mkdtempSync(resolve(tmpdir(), 'rerun-storage-'))
 const HOME = mkdtempSync(resolve(tmpdir(), 'rerun-storage-home-'))
-process.env.RERUN_DATA_DIR = DATA
+const RELEASES = mkdtempSync(resolve(tmpdir(), 'rerun-storage-opt-'))
+// The data-dir of a Rerun Cloud machine sits in the home of the service's account.
+const DATA = resolve(HOME, 'rerun')
+const CHROMIUM = resolve(HOME, '.cache/ms-playwright/chromium-1248')
+// Written by hand, it may end with a slash.
+process.env.RERUN_DATA_DIR = `${DATA}/`
 
 const { describe, expect, it } = await import('vitest')
 const { clearStorage, measureStorage, parseJournalDiskUsage, STORAGE_CACHES } = await import('./storage.js')
@@ -50,12 +54,22 @@ file(resolve(DATA, 'brain-db/brain.db'), 1)
 file(resolve(HOME, '.cache/pip/wheel.whl'), 2)
 file(resolve(HOME, '.npm/_cacache/blob'), 2)
 file(resolve(HOME, '.cache/huggingface/token'), 0)
+file(resolve(HOME, '.local/lib/python3.13/site-packages/torch/lib.so'), 4)
+file(resolve(HOME, 'scraper/run-1/page.html'), 2, 30)
+file(resolve(HOME, 'scraper/run-2/page.html'), 2, 30)
+file(resolve(HOME, '.cache/ms-playwright/chromium-1194/chrome'), 3)
+file(resolve(CHROMIUM, 'chrome-linux/chrome'), 5)
+file(resolve(RELEASES, 'releases/abc/dist.js'), 2)
+file(resolve(DATA, 'rerun.db'), 1)
+file(resolve(DATA, 'tools/meet/1/browsers/chrome'), 3)
+file(resolve(DATA, 'agents/half-deleted/workspace/left.bin'), 2)
 
 const sources = {
     home: HOME,
     now: () => Date.now(),
     statfs: () => ({ totalBytes: 100 * GIB, freeBytes: 60 * GIB }),
     journal: async () => ({ bytes: 5 * MIB, canVacuum: true }),
+    rerunDirs: async () => [RELEASES, CHROMIUM],
 }
 
 function near(bytes: number, mib: number) {
@@ -108,6 +122,27 @@ describe('what fills the disk', async () => {
         expect(place('caches').largest.map(item => item.ref)).toEqual(expect.arrayContaining([{ root: 'caches', cache: '.cache/pip' }, { root: 'caches', cache: '.npm' }]))
         expect(place('caches').clearable).toBe(true)
         expect(place('logs')).toMatchObject({ bytes: 5 * MIB, clearable: false })
+    })
+
+    it('counts what the coworkers left in the home once, without the data-dir, the caches nor the browser of Rerun', () => {
+        const home = place('home')
+        near(home.bytes, 11)
+        near(home.grewBytes, 7)
+        expect(home.clearable).toBe(false)
+        expect(home.largest.map(item => item.path).sort()).toEqual(['~/.cache/ms-playwright/chromium-1194/chrome', '~/.local/lib/python3.13/site-packages/torch/lib.so', '~/scraper/'])
+        expect(home.largest.every(item => item.action === null && item.ref === null)).toBe(true)
+    })
+
+    it('says what Rerun weighs in the system, what it keeps in the data-dir included, never more than the system', async () => {
+        near(place('system').rerunBytes!, 13)
+        const full = await measureStorage({ ...sources, statfs: () => ({ totalBytes: 100 * GIB, freeBytes: 100 * GIB }) })
+        expect(full.places.find(item => item.id === 'system')).toBeUndefined()
+    })
+
+    it('leaves the home in the system where it may be someone’s own', async () => {
+        const { places } = await measureStorage({ ...sources, rerunDirs: async () => null })
+        expect(places.find(item => item.id === 'home')).toBeUndefined()
+        expect(places.find(item => item.id === 'system')).not.toHaveProperty('rerunBytes')
     })
 
     it('offers to clear the journal only past what a clearing keeps', async () => {
