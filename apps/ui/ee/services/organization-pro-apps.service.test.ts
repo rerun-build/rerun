@@ -127,6 +127,25 @@ describe('the accounts an organization gives a workspace', () => {
         expect(slotsOf(CLIENT)).toEqual({})
     })
 
+    it.each([
+        ['a raise', {}, { whatsapp: 1, linkedin: 0 }],
+        ['the end of the trial', { status: 'trialing', currency: 'usd' }, { whatsapp: 2, linkedin: 0 }],
+    ])('leaves the workspace as it was when the bank wants %s confirmed', async (_charge, fields, slots) => {
+        onStripe(fields)
+        vi.mocked(stripe.subscriptions.update).mockRejectedValueOnce(Object.assign(new Error('Additional user action is required.'), { type: 'StripeCardError', code: 'subscription_payment_intent_requires_action' }))
+
+        await expect(saveWorkspaceProApps(ctx(), CLIENT, slots, REQUEST, { endTrial: true })).rejects.toMatchObject({ code: 'chargeRefused' })
+        expect(slotsOf(CLIENT)).toEqual({})
+    })
+
+    it('lets a failure of Stripe through as it is', async () => {
+        onStripe()
+        vi.mocked(stripe.subscriptions.update).mockRejectedValueOnce(Object.assign(new Error('Stripe is down'), { type: 'StripeAPIError' }))
+
+        await expect(saveWorkspaceProApps(ctx(), CLIENT, { whatsapp: 1, linkedin: 0 }, REQUEST)).rejects.toThrow('Stripe is down')
+        expect(slotsOf(CLIENT)).toEqual({})
+    })
+
     it('waits for a payment to settle before another change', async () => {
         onStripe({ status: 'past_due' })
 

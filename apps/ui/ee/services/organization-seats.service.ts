@@ -4,7 +4,7 @@ import { reportBestEffortFailure, tieredMonthlyCents, WHITE_LABEL_MIN_WORKSPACES
 import type Stripe from 'stripe'
 
 import type { Database } from '@/app/api/database.types'
-import { assertSubscriptionEditable, cardRefusal } from '@/ee/lib/billing/organization-items'
+import { assertSubscriptionEditable } from '@/ee/lib/billing/organization-items'
 import { heldSeats, subscriptionColumns, type HeldSeats } from '@/ee/lib/billing/organization-seats'
 import { idOf, stripe } from '@/ee/lib/billing/stripe'
 import { isUnpaidTrial, seatItemOf } from '@/ee/lib/billing/white-label'
@@ -12,6 +12,7 @@ import { updateWithPayment } from '@/ee/services/billing'
 import { countActiveWorkspaces } from '@/ee/services/organization-context.service'
 import { machinesMonthlyCents } from '@/ee/services/organization-machines.service'
 import { proAppsMonthlyCents } from '@/ee/services/organization-pro-apps.service'
+import { chargeRefusalOf } from '@/lib/charge-refusal'
 import { AppError } from '@/lib/i18n/action-error'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
@@ -276,7 +277,8 @@ export async function raiseSeats(editable: EditableSeats, seats: number, paidBy:
         if (scheduled !== null) {
             await setQuantity(editable, scheduled, { [CUT_ON_HOLD_KEY]: '' }).catch(restoreError => reportBestEffortFailure(restoreError, 'organizations.scheduled-cut', { organizationId: editable.row.id, scheduled }))
         }
-        throw cardRefusal(err) ?? err
+        const refusal = chargeRefusalOf(err)
+        throw refusal ? new AppError(refusal === 'needsConfirmation' ? 'organizationSeatsConfirm' : 'chargeRefused') : err
     }
 }
 

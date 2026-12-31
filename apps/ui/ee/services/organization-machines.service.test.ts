@@ -126,6 +126,18 @@ describe('the size of a client machine', () => {
         expect(m.applyMachineSize).not.toHaveBeenCalled()
     })
 
+    it.each([
+        ['a raise', {}],
+        ['the end of the trial', { status: 'trialing', currency: 'usd' }],
+    ])('leaves the machine as it was when the bank wants %s confirmed', async (_charge, fields) => {
+        onStripe([SEATS], fields)
+        vi.mocked(stripe.subscriptions.update).mockRejectedValueOnce(Object.assign(new Error('Additional user action is required.'), { type: 'StripeCardError', code: 'subscription_payment_intent_requires_action' }))
+
+        await expect(resizeOrganizationWorkspace(ctx(), CLIENT, 'medium', REQUEST, { endTrial: true })).rejects.toMatchObject({ code: 'chargeRefused' })
+        expect(sizeOf(CLIENT)).toBe('small')
+        expect(m.applyMachineSize).not.toHaveBeenCalled()
+    })
+
     it('waits for a payment to settle before another change', async () => {
         onStripe([SEATS], { status: 'past_due' })
 

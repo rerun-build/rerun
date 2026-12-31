@@ -3,6 +3,7 @@ import { SLOT_APP_SLUGS, errorMessage, type SlotAppSlug } from '@rerun/contracts
 import type { SupabaseClient } from '@supabase/supabase-js'
 import type { Database } from '@/app/api/database.types'
 import { stripe } from '@/ee/lib/billing/stripe'
+import { chargeRefusalOf } from '@/lib/charge-refusal'
 import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { reportWorkspaceEvent } from './analytics'
 import { updateConnection } from './connections'
@@ -39,13 +40,6 @@ async function settle(supabase: Client, workspaceId: number, slug: SlotAppSlug, 
     if (error) throw new Error(error.message)
 }
 
-// A charge Stripe refused for the card itself, as opposed to Stripe being unreachable: only the first
-// is the customer's answer, the second is retried on the next tick.
-function isPaymentRefusal(err: unknown): boolean {
-    const type = (err as { type?: string } | null)?.type
-    return type === 'StripeCardError' || (err as { code?: string } | null)?.code === 'subscription_payment_intent_requires_action'
-}
-
 // Settled before Stripe is called: a crash between the two must not charge the slot twice on the
 // next tick. The idempotency key covers a retry of the very same call, and an error that is not a
 // refusal unsettles the trial so the next tick tries again.
@@ -78,7 +72,8 @@ async function convert(supabase: Client, workspaceId: number, slug: SlotAppSlug)
         await addPaidSlot(subscription, APP_ADDON_KEYS[slug], `trial-convert-${workspaceId}-${slug}`)
         return 'charged'
     } catch (err) {
-        if (!isPaymentRefusal(err)) {
+        // Only a refusal of the card is the customer's answer: Stripe being unreachable is retried.
+        if (!chargeRefusalOf(err)) {
             await settle(supabase, workspaceId, slug, { trial_settled_at: null })
             throw err
         }

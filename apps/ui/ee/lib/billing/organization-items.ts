@@ -8,6 +8,7 @@ import type { Database } from '@/app/api/database.types'
 import { stripe } from '@/ee/lib/billing/stripe'
 import { MACHINE_ITEM_KIND, PRO_APP_ITEM_KIND } from '@/ee/lib/billing/white-label'
 import { WORKSPACE_TRIAL_SLOT_CAP } from '@/lib/apps/slots'
+import { chargeRefusalOf } from '@/lib/charge-refusal'
 import { AppError } from '@/lib/i18n/action-error'
 import { requestLocale } from '@/lib/i18n/request-locale'
 import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
@@ -35,16 +36,6 @@ export async function organizationSubscription(supabase: Client, organizationId:
 // takes add-ons too, through `setOrganizationAddOns`.
 export function assertSubscriptionEditable(subscription: Stripe.Subscription): void {
     if (!['active', 'trialing'].includes(subscription.status) || subscription.pending_update) throw new AppError('organizationSubscriptionNotActive')
-}
-
-// Stripe's answer to a charge made while nobody is there to pay: the bank wants its holder to confirm, or
-// the card was declined. Null for anything else.
-const NEEDS_CONFIRMATION_CODES: readonly string[] = ['subscription_payment_intent_requires_action', 'authentication_required']
-
-export function cardRefusal(err: unknown): AppError | null {
-    const { type, code, decline_code: declineCode } = (err ?? {}) as { type?: string; code?: string; decline_code?: string }
-    if (NEEDS_CONFIRMATION_CODES.includes(code ?? '') || NEEDS_CONFIRMATION_CODES.includes(declineCode ?? '')) return new AppError('organizationSeatsConfirm')
-    return type === 'StripeCardError' ? new AppError('chargeRefused') : null
 }
 
 export type RunningWorkspace = Pick<Database['public']['Tables']['workspaces']['Row'], 'id' | 'machine_size'>
@@ -83,8 +74,7 @@ export async function setOrganizationItems(subscription: Stripe.Subscription, wa
     try {
         await stripe.subscriptions.update(subscription.id, { items: prorate ? [...cuts, ...raises] : raises, proration_behavior: 'always_invoice', payment_behavior: 'error_if_incomplete' }, key('raise'))
     } catch (err) {
-        if ((err as { type?: string } | null)?.type === 'StripeCardError') throw new AppError('chargeRefused')
-        throw err
+        throw chargeRefusalOf(err) ? new AppError('chargeRefused') : err
     }
     if (!prorate && cuts.length > 0) await stripe.subscriptions.update(subscription.id, { items: cuts, proration_behavior: 'none' }, key('cut'))
 }
@@ -133,7 +123,6 @@ export async function setOrganizationAddOns(subscription: Stripe.Subscription, w
             options.idempotencyKey ? { idempotencyKey: `${options.idempotencyKey}-end-trial` } : undefined,
         )
     } catch (err) {
-        if ((err as { type?: string } | null)?.type === 'StripeCardError') throw new AppError('chargeRefused')
-        throw err
+        throw chargeRefusalOf(err) ? new AppError('chargeRefused') : err
     }
 }
