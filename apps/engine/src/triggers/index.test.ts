@@ -33,4 +33,12 @@ describe('buildTriggerIndex', () => {
         expect(index).not.toContain(fresh.token)
         expect(index).not.toContain(called.token)
     })
+
+    it('sets the ones a message starts apart, without who writes', async () => {
+        await writeTrigger('texts', { name: 'iMessage', body: 'x', messages: { computerId: 'mac1', chats: [{ id: '+15550100', name: 'Alex Morgan', group: false }] } })
+        const index = await buildTriggerIndex('texts')
+        expect(index).toContain('- iMessage (slug: imessage)')
+        expect(index).not.toContain('public URL')
+        expect(index).not.toContain('Alex')
+    })
 })

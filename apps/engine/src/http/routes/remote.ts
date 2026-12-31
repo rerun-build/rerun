@@ -6,6 +6,7 @@ import { forgetComputer, listComputerViews, liveConnection, viewOf } from '../..
 import { RemoteCallError } from '../../remote/connection.js'
 import { HttpError } from '../../lib/errors.js'
 import { addComputerRule, removeMcpLaunch, removeScreenGrant, upsertComputer } from '../../remote/store.js'
+import { messagesChats } from '../../remote/messages-chats.js'
 import { screenCapture, stopScreenSessions } from '../../remote/screen-sessions.js'
 import { z } from 'zod'
 
@@ -88,6 +89,8 @@ remoteRoutes.post('/computers/:computerId/jobs/:jobId/stop', async c => {
     const { job } = await relay(() => connection.call('job.stop', { jobId: c.req.param('jobId') }))
     return c.json({ job: shown(job) })
 })
+
+remoteRoutes.get('/computers/:computerId/messages/chats', async c => c.json(await relay(() => messagesChats(c.req.param('computerId')))))
 
 const conversationSchema = z.object({ agentId: z.string().min(1).max(100), sessionId: z.string().min(1).max(200) })
 

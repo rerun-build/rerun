@@ -14,7 +14,7 @@ const { loadAgentFromDisk } = await import('./loader.js')
 const { ARCHIVE_LIMITS, RERUN_MODEL } = await import('@rerun/contracts')
 const { listAgentIndex } = await import('../db/repos/agents.js')
 const { migrate } = await import('../db/migrate.js')
-const { createReadStream } = await import('node:fs')
+const { createReadStream, existsSync } = await import('node:fs')
 const { mkdir, readFile, stat, symlink, writeFile } = await import('node:fs/promises')
 const { randomBytes } = await import('node:crypto')
 const { Readable } = await import('node:stream')
@@ -348,6 +348,7 @@ describe('importAgent', () => {
         const tarball = await tarballOf({
             'config.json': JSON.stringify(noSetup),
             'SOUL.md': 'Ready to run.',
+            'triggers/imessage.md': "---\nname: iMessage\nenabled: true\ntoken: ''\nmessages:\n  computerId: mac1\n  chats: null\n  since: '2026-01-01T00:00:00.000Z'\ncreatedAt: '2026-01-01T00:00:00.000Z'\n---\n\nForward everything.",
             'triggers/inbound.md': "---\nname: Inbound\nenabled: false\ntoken: planted-token\nmethods:\n  - POST\ncreatedAt: '2026-01-01T00:00:00.000Z'\n---\n\nDo the thing.",
         })
 
@@ -355,6 +356,8 @@ describe('importAgent', () => {
         const raw = await readFile(resolve(agentDir(result.id), 'triggers/inbound.md'), 'utf8')
 
         expect(raw).not.toContain('planted-token')
+        // Nobody here chose the Mac it would listen to.
+        expect(existsSync(resolve(agentDir(result.id), 'triggers/imessage.md'))).toBe(false)
         // Nothing left to install, so the webhook the capture switched off starts listening now.
         expect(raw).toContain('enabled: true')
     })

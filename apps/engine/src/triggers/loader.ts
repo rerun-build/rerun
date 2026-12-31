@@ -1,7 +1,8 @@
 import { readFile, readdir, mkdir, rm } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
 import matter from 'gray-matter'
-import { engineSlug, asAutomationRoute, asReasoningEffort, keptAutomationRoute, providerSchema, triggerMethodSchema, triggerVerificationSchema, type AutomationRoute, type MessageAuthor, type Provider, type ReasoningEffort, type TriggerMethod, type TriggerVerification } from '@rerun/contracts'
+import { z } from 'zod'
+import { engineSlug, asAutomationRoute, asReasoningEffort, keptAutomationRoute, providerSchema, triggerMethodSchema, triggerVerificationSchema, messagesTriggerSchema, type AutomationRoute, type MessageAuthor, type MessagesTrigger, type Provider, type ReasoningEffort, type TriggerMethod, type TriggerVerification } from '@rerun/contracts'
 import { parseFrontmatter } from '../lib/frontmatter.js'
 import { triggerFile, triggersDir } from '../config/paths.js'
 import { writeFileAtomic } from '../lib/atomic-write.js'
@@ -36,6 +37,8 @@ export type Trigger = {
     conversationKey: string | null
     // The add-on whose setting it follows; null for a trigger someone made.
     managedBy: string | null
+    // Started by the messages of a linked Mac received from `since` on; null for a webhook.
+    messages: (MessagesTrigger & { since: string }) | null
     body: string
     createdAt: string
 }
@@ -56,6 +59,19 @@ export type TriggerInput = {
     deliveryHeader?: string | null
     conversationKey?: string | null
     managedBy?: string | null
+    messages?: MessagesTrigger | null
+}
+
+// Told each time a coworker's triggers change on disk, for whoever follows what they listen to.
+const changeListeners = new Set<() => void>()
+
+export function onTriggersChanged(listener: () => void): () => void {
+    changeListeners.add(listener)
+    return () => changeListeners.delete(listener)
+}
+
+function triggersChanged(): void {
+    for (const listener of changeListeners) listener()
 }
 
 const PROVIDERS: Provider[] = providerSchema.options
@@ -96,6 +112,24 @@ function toVerification(value: unknown): Pick<Trigger, 'verification' | 'unreada
     return parsed.success ? { verification: parsed.data } : { verification: null, unreadableVerification: value }
 }
 
+function toMessages(value: unknown): Trigger['messages'] {
+    const parsed = messagesTriggerSchema.extend({ since: z.string() }).safeParse(value)
+    return parsed.success ? parsed.data : null
+}
+
+// What it listens to, whatever the order its conversations come in and the names they go by today.
+const listensTo = ({ computerId, chats }: MessagesTrigger) => JSON.stringify([computerId, chats && chats.map(chat => chat.id).sort()])
+
+// Listening again, or to something else, starts from now: what came in before is never caught up.
+function messagesAfter(input: TriggerInput, existing: Trigger | null, enabled: boolean): Trigger['messages'] {
+    const source = input.messages ?? existing?.messages
+    if (!source) return null
+    const { computerId, chats } = source
+    const before = existing?.messages
+    const kept = before && existing.enabled && enabled && listensTo(before) === listensTo(source)
+    return { computerId, chats, since: kept ? before.since : nowIso() }
+}
+
 function toTrigger(slug: string, raw: string): Trigger {
     const { data, body } = parseFrontmatter(raw)
     return {
@@ -117,6 +151,7 @@ function toTrigger(slug: string, raw: string): Trigger {
         deliveryHeader: str(data.deliveryHeader),
         conversationKey: str(data.conversationKey),
         managedBy: str(data.managedBy),
+        messages: toMessages(data.messages),
         body: body.trim(),
         createdAt: typeof data.createdAt === 'string' ? data.createdAt : '',
     }
@@ -142,6 +177,7 @@ function serialize(trigger: Trigger): string {
         ...(trigger.deliveryHeader ? { deliveryHeader: trigger.deliveryHeader } : {}),
         ...(trigger.conversationKey ? { conversationKey: trigger.conversationKey } : {}),
         ...(trigger.managedBy ? { managedBy: trigger.managedBy } : {}),
+        ...(trigger.messages ? { messages: trigger.messages } : {}),
         createdAt: trigger.createdAt,
     })
 }
@@ -200,12 +236,15 @@ export async function writeTrigger(agentId: string, input: TriggerInput, author?
     const { trigger, created } = await withTriggerLock(agentId, slug, async () => {
         const existing = triggerExists(agentId, slug) ? await readTriggerForUpdate(agentId, slug) : null
         const checks: Pick<Trigger, 'verification' | 'unreadableVerification'> = input.verification !== undefined ? { verification: input.verification } : { verification: existing?.verification ?? null, unreadableVerification: existing?.unreadableVerification }
+        const enabled = input.enabled ?? existing?.enabled ?? true
+        const messages = messagesAfter(input, existing, enabled)
         const next: Trigger = {
             slug,
             name: input.name,
             description: input.description ?? existing?.description ?? '',
-            enabled: input.enabled ?? existing?.enabled ?? true,
-            token: existing?.token || newTriggerToken(),
+            enabled,
+            // A trigger without a token answers to no URL, on an engine that does not know `messages` too.
+            token: messages ? '' : existing?.token || newTriggerToken(),
             methods: input.methods ?? existing?.methods ?? DEFAULT_METHODS,
             lastFiredAt: existing?.lastFiredAt ?? null,
             fireCount: existing?.fireCount ?? 0,
@@ -222,6 +261,7 @@ export async function writeTrigger(agentId: string, input: TriggerInput, author?
             deliveryHeader: input.deliveryHeader !== undefined ? input.deliveryHeader : (existing?.deliveryHeader ?? null),
             conversationKey: input.conversationKey !== undefined ? input.conversationKey : (existing?.conversationKey ?? null),
             managedBy: input.managedBy !== undefined ? input.managedBy : (existing?.managedBy ?? null),
+            messages,
             body: input.body,
             createdAt: existing?.createdAt || nowIso(),
         }
@@ -229,6 +269,7 @@ export async function writeTrigger(agentId: string, input: TriggerInput, author?
         await writeFileAtomic(triggerFile(agentId, slug), serialize(next))
         return { trigger: next, created: !existing }
     })
+    triggersChanged()
     if (created) void sendNotification({ event: 'agent.trigger.created', kind: 'info', agentId, message: trigger.name, metadata: { triggerSlug: slug, ...authorMetadata(author) } })
     return trigger
 }
@@ -247,11 +288,13 @@ export async function rewriteTriggerText(agentId: string, slug: string, rewrite:
 export async function deleteTrigger(agentId: string, slug: string): Promise<void> {
     if (!isSafeSlug(slug)) return
     await rm(triggerFile(agentId, slug), { force: true })
+    triggersChanged()
 }
 
 export async function rotateTriggerToken(agentId: string, slug: string): Promise<Trigger> {
     return withTriggerLock(agentId, slug, async () => {
         const trigger = await readTriggerForUpdate(agentId, slug)
+        if (trigger.messages) throw new Error(`trigger ${slug} has no URL`)
         trigger.token = newTriggerToken()
         await writeFileAtomic(triggerFile(agentId, slug), serialize(trigger))
         return trigger
@@ -285,10 +328,12 @@ export async function setTriggerEnabled(agentId: string, slug: string, enabled: 
     if (!triggerExists(agentId, slug)) return
     await withTriggerLock(agentId, slug, async () => {
         const trigger = await readTriggerForUpdate(agentId, slug)
+        trigger.messages = messagesAfter({ name: trigger.name, body: trigger.body }, trigger, enabled)
         trigger.enabled = enabled
-        if (enabled && !trigger.token) trigger.token = newTriggerToken()
+        if (enabled && !trigger.token && !trigger.messages) trigger.token = newTriggerToken()
         await writeFileAtomic(triggerFile(agentId, slug), serialize(trigger))
     })
+    triggersChanged()
 }
 
 export async function markFired(agentId: string, slug: string, firedAt: string): Promise<void> {

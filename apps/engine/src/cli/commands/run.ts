@@ -6,6 +6,7 @@ import { DESKTOP_WS_PATH, REMOTE_WS_PATH } from '@rerun/contracts'
 import { desktopUpgradeHandler } from '../../desktop/bridge.js'
 import { attachUpgradeRouter } from '../../http/upgrade.js'
 import { remoteUpgradeHandler } from '../../remote/socket.js'
+import { startMessageWakes } from '../../remote/message-wake.js'
 import { onRemoteConnect } from '../../remote/registry.js'
 import { startJobWakes } from '../../remote/job-wake.js'
 import { resumeScriptJobs, settleScriptJob, stopOverdueScriptJobs } from '../../schedules/script-remote.js'
@@ -133,6 +134,7 @@ export async function runCommand(): Promise<void> {
     // Before the scheduler: a routine whose script is still out on its computer is not started beside it.
     if (remoteComputersEnabled()) {
         startJobWakes({ settleScript: settleScriptJob })
+        startMessageWakes()
         onRemoteConnect(stopOverdueScriptJobs)
         await resumeScriptJobs().catch(err => logger.warn({ err }, 'script jobs not resumed'))
     }

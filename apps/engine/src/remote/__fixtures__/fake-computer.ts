@@ -1,5 +1,5 @@
 import { WebSocket } from 'ws'
-import { REMOTE_PROTOCOL_MAX, REMOTE_PROTOCOL_MIN, type RemoteCapability, type RemoteErrorCode, type RemoteFacts, type RemoteJob, type RemoteMethod } from '@rerun/contracts'
+import { REMOTE_PROTOCOL_MAX, REMOTE_PROTOCOL_MIN, type MacApp, type ReceivedMessage, type RemoteCapability, type RemoteErrorCode, type RemoteFacts, type RemoteJob, type RemoteMethod } from '@rerun/contracts'
 
 // A computer that speaks the real protocol over a real socket, for the tests of the engine: it
 // answers each method with the handler given, or `unsupported`, and records what the engine sent.
@@ -48,7 +48,8 @@ export type FakeComputer = {
     closed: Promise<{ code: number; reason: string }>
     send: (frame: unknown) => void
     jobFinished: (job: RemoteJob) => void
-    status: (paused: boolean, capabilities?: RemoteCapability[]) => void
+    messageReceived: (message: ReceivedMessage) => void
+    status: (paused: boolean, capabilities?: RemoteCapability[], apps?: MacApp[]) => void
     close: () => Promise<void>
 }
 
@@ -62,9 +63,9 @@ export function connectFakeComputer(url: string, options: FakeComputerOptions = 
     const closed = new Promise<{ code: number; reason: string }>(resolve => ws.once('close', (code, reason) => resolve({ code, reason: reason.toString() })))
 
     ws.on('message', async data => {
-        const frame = JSON.parse(data.toString()) as { type: string; id?: string; method?: string; params?: Record<string, unknown>; protocol?: number; computerId?: string; jobId?: string }
+        const frame = JSON.parse(data.toString()) as { type: string; id?: string; method?: string; params?: Record<string, unknown>; protocol?: number; computerId?: string; jobId?: string; messageId?: string }
         if (frame.type === 'welcome') return welcomed({ protocol: frame.protocol!, computerId: frame.computerId! })
-        if (frame.type === 'ack') return void acks.push(frame.jobId!)
+        if (frame.type === 'ack') return void acks.push((frame.jobId ?? frame.messageId)!)
         if (frame.type !== 'req') return
         requests.push({ method: frame.method!, params: frame.params ?? {} })
         const handler = options.handlers?.[frame.method as RemoteMethod]
@@ -101,7 +102,8 @@ export function connectFakeComputer(url: string, options: FakeComputerOptions = 
                 closed,
                 send,
                 jobFinished: job => send({ type: 'event', event: 'job.finished', job }),
-                status: (paused, capabilities) => send({ type: 'event', event: 'status', paused, ...(capabilities ? { capabilities } : {}) }),
+                messageReceived: message => send({ type: 'event', event: 'message.received', message }),
+                status: (paused, capabilities, apps) => send({ type: 'event', event: 'status', paused, ...(capabilities ? { capabilities } : {}), ...(apps ? { apps } : {}) }),
                 close: async () => {
                     if (ws.readyState === WebSocket.CLOSED) return
                     ws.close()

@@ -192,6 +192,47 @@ describe('concurrent writes', () => {
     })
 })
 
+describe('a trigger of messages', () => {
+    const messages = { computerId: 'mac1', chats: [{ id: '+15550100', name: 'Alex Morgan', group: false }] }
+
+    it('writes what it listens to only when given, and holds no token', async () => {
+        await writeTrigger(agentId, { name: 'Plain webhook', body: 'Run.' })
+        expect(await readFile(triggerFile(agentId, 'plain-webhook'), 'utf8')).not.toContain('messages')
+        const created = await writeTrigger(agentId, { name: 'iMessage', body: 'Answer.', messages })
+        expect(created).toMatchObject({ token: '', messages })
+        expect(await readTrigger(agentId, 'imessage')).toEqual(created)
+        await expect(rotateTriggerToken(agentId, 'imessage')).rejects.toThrow('no URL')
+    })
+
+    it('listens from now on when switched on again or given other conversations, not when its prompt changes', async () => {
+        const old = '2026-01-01T00:00:00.000Z'
+        const since = async () => (await readTrigger(agentId, 'imessage-since')).messages?.since
+        const age = async () => {
+            const raw = await readFile(triggerFile(agentId, 'imessage-since'), 'utf8')
+            await writeFile(triggerFile(agentId, 'imessage-since'), raw.replace(/since: .+/, `since: '${old}'`))
+            expect(await since()).toBe(old)
+        }
+        await writeTrigger(agentId, { name: 'iMessage since', body: 'Answer.', messages })
+        await age()
+        await writeTrigger(agentId, { name: 'iMessage since', body: 'Answer briefly.', messages })
+        expect(await since()).toBe(old)
+        const [first] = messages.chats
+        const other = { id: 'another-chat', name: 'Another', group: false }
+        await writeTrigger(agentId, { name: 'iMessage since', body: 'Answer.', messages: { ...messages, chats: [first, other] } })
+        expect(await since()).not.toBe(old)
+        await age()
+        await writeTrigger(agentId, { name: 'iMessage since', body: 'Answer.', messages: { ...messages, chats: [other, { ...first, name: 'Renamed' }] } })
+        expect(await since()).toBe(old)
+        await writeTrigger(agentId, { name: 'iMessage since', body: 'Answer.', messages: { ...messages, chats: null } })
+        expect(await since()).not.toBe(old)
+        await age()
+        await setTriggerEnabled(agentId, 'imessage-since', false)
+        await setTriggerEnabled(agentId, 'imessage-since', true)
+        expect(await since()).not.toBe(old)
+        expect((await readTrigger(agentId, 'imessage-since')).token).toBe('')
+    })
+})
+
 describe('setTriggerEnabled', () => {
     // An archive ships a trigger off and without its token: switching it on must give it a URL.
     it('issues a token when it turns on a trigger that has none', async () => {

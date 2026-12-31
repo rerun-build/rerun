@@ -62,6 +62,7 @@ beforeAll(async () => {
     await writeFile(resolve(root, 'skills/research/SKILL.md'), '---\nname: Research\ndescription: Looks things up\n---\n\nDo research.')
     await writeFile(resolve(root, 'schedules/onboard.md'), `---\nname: Onboard\nenabled: true\nconnection: ${SOURCE_CONNECTION_ID}\nprovider: anthropic\nmodel: ${SOURCE_MODEL}\n---\n\nWalk them through it.`)
     await writeFile(resolve(root, 'schedules/daily.md'), `---\nname: Daily\ncron: 0 9 * * *\nenabled: true\nlastRunAt: '2026-01-01T00:00:00.000Z'\nconnection: ${SOURCE_CONNECTION_ID}\nprovider: anthropic\nmodel: ${SOURCE_MODEL}\n---\n\nReport.`)
+    await writeFile(resolve(root, 'triggers/imessage.md'), "---\nname: iMessage\nenabled: true\ntoken: ''\nmessages:\n  computerId: mac1\n  chats:\n    - id: '+15550100'\n      name: Alex Morgan\n      group: false\n  since: '2026-01-01T00:00:00.000Z'\ncreatedAt: '2026-01-01T00:00:00.000Z'\n---\n\nAnswer.")
     await writeFile(resolve(root, 'triggers/inbound.md'), `---\nname: Inbound\nenabled: true\ntoken: ${SOURCE_TRIGGER_TOKEN}\nmethods:\n  - POST\nconnection: ${SOURCE_CONNECTION_ID}\nprovider: anthropic\nmodel: ${SOURCE_MODEL}\ncreatedAt: '2026-01-01T00:00:00.000Z'\n---\n\nA Stripe refund event arrives, record it.`)
     await writeFile(resolve(root, 'workspace/brief.md'), 'A reference brief.')
     await writeFile(resolve(root, 'workspace/node_modules/left-pad/index.js'), 'module.exports = () => {}')
@@ -135,7 +136,9 @@ describe('duplicateAgent', () => {
         const result = await duplicateAgent(SOURCE_ID, { name: 'source_hooks' })
         const trigger = await readFile(resolve(agentDir(result.id), 'triggers/inbound.md'), 'utf8')
 
+        // The one a Mac's messages start stays with the coworker it was set on.
         expect(result.triggers).toEqual(['inbound'])
+        expect(existsSync(resolve(agentDir(result.id), 'triggers/imessage.md'))).toBe(false)
         expect(trigger).not.toContain(SOURCE_TRIGGER_TOKEN)
         expect(trigger).toContain('token: ')
     })

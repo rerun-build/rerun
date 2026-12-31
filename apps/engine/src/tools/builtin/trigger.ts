@@ -18,7 +18,8 @@ function addonName(managedBy: string): string {
 
 // The trigger of an add-on follows a setting of the app: changed here, the two would disagree and the
 // coworker would stop waking up with the setting still on.
-function managedElsewhere(trigger: { slug: string; managedBy: string | null }): string | null {
+function managedElsewhere(trigger: { slug: string; managedBy: string | null; messages: unknown }): string | null {
+    if (trigger.messages) return `Trigger ${trigger.slug} starts you on the messages a linked Mac receives: only a person sets it, so nothing was changed. The user changes, switches off or deletes it on your Triggers tab.`
     if (!trigger.managedBy) return null
     const addon = addonName(trigger.managedBy)
     return `Trigger ${trigger.slug} belongs to ${addon}: what wakes you there is a setting of the Rerun app, so nothing was changed. The user switches it on or off in Settings › Add-ons › ${addon}, or on your Triggers tab. You can still change its instruction with trigger_edit.`
@@ -29,7 +30,7 @@ export function triggerTools(ctx: RunContext): ToolSet {
     const foremanNote = ctx.agent.config?.kind === 'foreman' ? foremanTriggerNote(!!ctx.agent.brief?.toolsOnDemand?.some(group => group.name === 'coworker_triggers')) : ''
     return {
         trigger_list: tool({
-            description: 'List your webhook triggers. Each one exposes a public URL that starts a run when an external service calls it. Instruction bodies are not included here; read one in full with trigger_get.',
+            description: 'List your triggers: webhooks, each with a public URL that starts a run when an external service calls it, and the ones a new iMessage on a linked Mac starts. Instruction bodies are not included here; read one in full with trigger_get.',
             inputSchema: z.object({}),
             execute: async () => {
                 const triggers = await listTriggers(id)
@@ -37,7 +38,7 @@ export function triggerTools(ctx: RunContext): ToolSet {
                 return triggers
                     .map(t => {
                         const state = t.enabled ? `${t.fireCount} call(s)${t.lastFiredAt ? `, last ${t.lastFiredAt}` : ''}` : 'disabled'
-                        return `- ${t.name} (${t.slug}): ${t.managedBy ? `wakes you for ${addonName(t.managedBy)}` : t.methods.join('/')}, ${state}`
+                        return `- ${t.name} (${t.slug}): ${t.messages ? 'wakes you on a new iMessage' : t.managedBy ? `wakes you for ${addonName(t.managedBy)}` : t.methods.join('/')}, ${state}`
                     })
                     .join('\n')
             },
@@ -71,11 +72,11 @@ export function triggerTools(ctx: RunContext): ToolSet {
             execute: async ({ slug }) => {
                 if (!triggerExists(id, slug)) return `Trigger not found: ${slug}`
                 const trigger = await readTrigger(id, slug)
-                const address = trigger.managedBy ? `Called by Rerun itself for ${addonName(trigger.managedBy)}: it has no URL to give. Switched on and off in Settings › Add-ons.` : urlLine(await triggerPublicUrl(id, trigger))
+                const address = trigger.messages ? `Started by ${trigger.messages.chats ? `the messages of ${trigger.messages.chats.map(chat => chat.name).join(', ')}` : 'any new iMessage'} on a linked Mac: it has no URL. The user sets it on your Triggers tab.` : trigger.managedBy ? `Called by Rerun itself for ${addonName(trigger.managedBy)}: it has no URL to give. Switched on and off in Settings › Add-ons.` : urlLine(await triggerPublicUrl(id, trigger))
                 const lines = [
                     `${trigger.name} (${trigger.slug})`,
                     trigger.description ? `Description: ${trigger.description}` : '',
-                    `Methods: ${trigger.methods.join('/')}`,
+                    trigger.messages ? '' : `Methods: ${trigger.methods.join('/')}`,
                     `Enabled: ${trigger.enabled}`,
                     `Calls: ${trigger.fireCount}${trigger.lastFiredAt ? ` (last ${trigger.lastFiredAt})` : ''}`,
                     address,
@@ -98,6 +99,7 @@ export function triggerTools(ctx: RunContext): ToolSet {
                 if (!triggerExists(id, slug)) return `Trigger not found: ${slug}`
                 if (oldString === newString) return 'oldString and newString are identical; nothing to do.'
                 const current = await readTrigger(id, slug)
+                if (current.messages) return managedElsewhere(current)
                 const occurrences = current.body.split(oldString).length - 1
                 if (occurrences === 0)
                     return `oldString not found in ${slug}. Call trigger_get to read the current body, then retry with an exact excerpt of it. Never fall back to rewriting the whole body from memory.`
@@ -135,7 +137,7 @@ export function triggerTools(ctx: RunContext): ToolSet {
                 const current = await readTrigger(id, slug)
                 const switched = enabled !== undefined && enabled !== current.enabled
                 const calledOtherwise = methods !== undefined && (methods.length !== current.methods.length || methods.some(method => !current.methods.includes(method)))
-                const refusal = switched || calledOtherwise ? managedElsewhere(current) : null
+                const refusal = current.messages || switched || calledOtherwise ? managedElsewhere(current) : null
                 if (refusal) return refusal
                 await writeTrigger(id, {
                     name: current.name,

@@ -1,5 +1,5 @@
 import { Hono } from 'hono'
-import { createTriggerSchema, keptAutomationRoute, SCREEN_MAX_CHARS, triggerFireSchema, updateTriggerSchema } from '@rerun/contracts'
+import { createTriggerSchema, engineSlug, keptAutomationRoute, SCREEN_MAX_CHARS, triggerFireSchema, updateTriggerSchema } from '@rerun/contracts'
 import { deleteTrigger, isSafeSlug, listTriggers, readTrigger, rotateTriggerToken, triggerExists, writeTrigger } from '../../triggers/loader.js'
 import { buildTriggerMessage, callerText } from '../../triggers/message.js'
 import { headerOf, tokenMatches, verifyTriggerCall } from '../../triggers/verify.js'
@@ -11,6 +11,7 @@ import { holdTrigger } from '../../runtime/held-trigger.js'
 import { getAgent } from '../../agents/registry.js'
 import { screenWithHub } from '../../security/screen.js'
 import { nowIso } from '../../lib/ids.js'
+import { badRequest, conflict } from '../../lib/errors.js'
 
 export const triggerRoutes = new Hono()
 
@@ -22,6 +23,10 @@ triggerRoutes.get('/', async c => {
 triggerRoutes.post('/', async c => {
     const agentId = c.req.param('id')!
     const body = createTriggerSchema.parse(await c.req.json())
+    const slug = engineSlug(body.name)
+    // Written again under its name, a webhook is updated; a trigger on messages is not one, and neither
+    // takes the place of the other.
+    if (triggerExists(agentId, slug) && (body.messages || (await readTrigger(agentId, slug)).messages)) throw conflict('a trigger with this name already exists')
     const trigger = await writeTrigger(agentId, body)
     return c.json(trigger, 201)
 })
@@ -39,6 +44,7 @@ triggerRoutes.patch('/:slug', async c => {
     if (!triggerExists(agentId, slug)) return c.json({ error: 'trigger not found' }, 404)
     const current = await readTrigger(agentId, slug)
     const body = updateTriggerSchema.parse(await c.req.json())
+    if (body.messages && !current.messages) throw badRequest('this trigger is a webhook')
     const trigger = await writeTrigger(agentId, {
         name: current.name,
         description: body.description ?? current.description,
@@ -57,6 +63,7 @@ triggerRoutes.patch('/:slug', async c => {
         deliveryHeader: body.deliveryHeader,
         conversationKey: body.conversationKey,
         managedBy: body.managedBy,
+        messages: body.messages,
     })
     return c.json(trigger)
 })
@@ -65,6 +72,7 @@ triggerRoutes.post('/:slug/rotate', async c => {
     const agentId = c.req.param('id')!
     const slug = c.req.param('slug')
     if (!triggerExists(agentId, slug)) return c.json({ error: 'trigger not found' }, 404)
+    if ((await readTrigger(agentId, slug)).messages) throw badRequest('this trigger has no URL')
     return c.json(await rotateTriggerToken(agentId, slug))
 })
 

@@ -30,8 +30,12 @@ export function liveConnection(computerId: string): RemoteConnection | null {
     return connection?.open ? connection : null
 }
 
+export function liveConnections(): RemoteConnection[] {
+    return [...live.values()].filter(connection => connection.open)
+}
+
 export function liveConnectionCount(): number {
-    return [...live.values()].filter(connection => connection.open).length
+    return liveConnections().length
 }
 
 export async function registerConnection(identity: RemoteComputerIdentity, connection: RemoteConnection): Promise<void> {

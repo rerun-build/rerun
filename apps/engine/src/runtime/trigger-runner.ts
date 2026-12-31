@@ -19,7 +19,7 @@ import { logger } from '../lib/logger.js'
 
 export type FiredTrigger = { runId: string; sessionId: string; queued?: true }
 
-type KeyedRun = { agent: LoadedAgent; trigger: Trigger; message: string; override: ModelOverride; key: string; wait: ConversationWait; readOnly?: true }
+type KeyedRun = { agent: LoadedAgent; trigger: Trigger; message: string; override: ModelOverride; key: string; title?: string; wait: ConversationWait; readOnly?: true }
 
 // The calls of one key waiting for their conversation, so a call arriving behind them waits too
 // instead of overtaking them.
@@ -27,13 +27,14 @@ const waitingByKey = new Map<string, number>()
 
 // Deliberately without the in-flight collapsing fireSchedule does: two calls to the same webhook
 // are two distinct events, and each caller must get its own run id back.
-export async function fireTrigger(agentId: string, trigger: Trigger, message: string, call?: TriggerFireInput, wait: ConversationWait = {}): Promise<FiredTrigger> {
+export async function fireTrigger(agentId: string, trigger: Trigger, message: string, call?: TriggerFireInput, wait: ConversationWait = {}, conversation?: { key: string; title: string }): Promise<FiredTrigger> {
     const agent = await getAgent(agentId)
     if (!agent.config.enabled) throw agentDisabled()
     const override = await automationModel(agent, trigger, 'trigger')
     refuseSpentBudget(override)
     const key = trigger.conversationKey && call ? conversationKeyOf(trigger.conversationKey, call) : null
     const readOnly = call?.readOnly
+    if (conversation) return fireInConversation({ agent, trigger, message, override, ...conversation, wait })
     if (key) return fireInConversation({ agent, trigger, message, override, key, wait, readOnly })
 
     const session = await openAutomationSession(agentId, 'trigger', trigger.slug, { message: `Triggered run: ${trigger.name}`, title: trigger.name })
@@ -65,7 +66,8 @@ async function conversationFor(run: KeyedRun): Promise<string> {
             const session = await getSession(agentId, known)
             if (session && !isArchived(session)) return session.id
         }
-        const session = await openAutomationSession(agentId, 'trigger', run.trigger.slug, { message: `Triggered run: ${run.trigger.name}`, title: run.key }, run.key)
+        const title = run.title ?? run.key
+        const session = await openAutomationSession(agentId, 'trigger', run.trigger.slug, { message: `Triggered run: ${run.trigger.name}`, title }, title)
         await rememberConversation(agentId, run.key, session.id)
         return session.id
     })

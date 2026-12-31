@@ -109,6 +109,12 @@ async function walk(root: string, prefix: string, out: string[]): Promise<void> 
     }
 }
 
+// A trigger started by the messages of a linked Mac names that Mac and the people who write to it: it
+// stays with the coworker it was set on.
+async function localTriggerPaths(id: string): Promise<Set<string>> {
+    return new Set((await listTriggers(id)).filter(trigger => trigger.messages).map(trigger => `${TRIGGERS_PREFIX}${trigger.slug}.md`))
+}
+
 // Generalised over the roots because duplication walks a wider set than a capture does: a copy
 // staying on the box keeps its `mcp/` OAuth bundles, which no archive may ever carry.
 export async function listPathsUnder(id: string, roots: readonly string[]): Promise<string[]> {
@@ -120,7 +126,8 @@ export async function listPathsUnder(id: string, roots: readonly string[]): Prom
         if ((await stat(full)).isDirectory()) await walk(root, entry, paths)
         else paths.push(entry)
     }
-    return paths.sort()
+    const local = await localTriggerPaths(id)
+    return paths.filter(path => !local.has(path)).sort()
 }
 
 export async function listArchivablePaths(id: string): Promise<string[]> {
@@ -340,7 +347,7 @@ export async function planArchive(id: string, exclude: string[] = []): Promise<A
 
     const skills = await listSkills(id)
     const schedules = await listSchedules(id)
-    const triggers = await listTriggers(id)
+    const triggers = (await listTriggers(id)).filter(trigger => !trigger.messages)
     const { config: scrubbed, strippedKeys } = scrubConfig(agent.config, id)
 
     return {

@@ -264,6 +264,11 @@ export async function rebaselineSchedules(id: string, clearModel: boolean): Prom
 export async function rotateTriggers(id: string, clearModel: boolean): Promise<string[]> {
     const slugs: string[] = []
     for (const trigger of await listTriggers(id).catch(() => [])) {
+        // No copy carries one: written in an archive by hand, it would listen to a Mac nobody here chose.
+        if (trigger.messages) {
+            await deleteTrigger(id, trigger.slug).catch(err => logger.error({ agentId: id, trigger: trigger.slug, err }, 'messages trigger of a copy not dropped'))
+            continue
+        }
         try {
             if (clearModel) await clearTriggerModel(id, trigger.slug)
             await rotateTriggerToken(id, trigger.slug)

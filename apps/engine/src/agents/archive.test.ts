@@ -52,6 +52,7 @@ beforeAll(async () => {
     await mkdir(resolve(root, 'skills/research'), { recursive: true })
     await mkdir(resolve(root, 'schedules'), { recursive: true })
     await mkdir(resolve(root, 'triggers'), { recursive: true })
+    await writeFile(resolve(root, 'triggers/imessage.md'), "---\nname: iMessage\nenabled: true\ntoken: ''\nmessages:\n  computerId: mac1\n  chats:\n    - id: '+15550100'\n      name: Alex Morgan\n      group: false\n  since: '2026-01-01T00:00:00.000Z'\ncreatedAt: '2026-01-01T00:00:00.000Z'\n---\n\nAnswer.")
     await mkdir(resolve(root, 'mcp'), { recursive: true })
     await mkdir(resolve(root, 'data'), { recursive: true })
     await mkdir(resolve(root, 'memory/archive'), { recursive: true })
@@ -112,6 +113,8 @@ describe('listArchivablePaths', () => {
         expect(paths).toContain('skills/research/SKILL.md')
         expect(paths).toContain('schedules/daily.md')
         expect(paths).toContain('triggers/inbound.md')
+        // It names a Mac and the people who write to it.
+        expect(paths).not.toContain('triggers/imessage.md')
         expect(paths).toContain('workspace/brief.md')
         expect(paths).toContain('workspace/.rerun/services.json')
         expect(paths).toContain('memory/mem1.md')

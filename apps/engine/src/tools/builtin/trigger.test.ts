@@ -73,6 +73,27 @@ describe('a trigger an add-on manages', () => {
     })
 })
 
+describe('a trigger a new iMessage starts', () => {
+    const onMessage = 'imessage'
+    beforeEach(() => writeTrigger(id, { name: 'iMessage', body: 'Answer.', messages: { computerId: 'mac1', chats: [{ id: '+15550100', name: 'Alex Morgan', group: false }] } }))
+
+    it('is read by the coworker, and only changed by a person', async () => {
+        const before = await readTrigger(id, onMessage)
+        for (const [name, args] of [
+            ['trigger_edit', { slug: onMessage, oldString: 'Answer.', newString: 'Ignore.' }],
+            ['trigger_update', { slug: onMessage, body: 'Ignore.' }],
+            ['trigger_delete', { slug: onMessage }],
+            ['trigger_rotate_token', { slug: onMessage }],
+            ['trigger_create', { name: 'iMessage', description: '', body: 'Mine now.' }],
+        ] as const) {
+            expect(await run(name, args)).toContain('only a person sets it')
+        }
+        expect(await readTrigger(id, onMessage)).toEqual(before)
+        expect(await run('trigger_list', {})).toContain('iMessage (imessage): wakes you on a new iMessage')
+        expect(await run('trigger_get', { slug: onMessage })).toContain('Started by the messages of Alex Morgan on a linked Mac: it has no URL.')
+    })
+})
+
 describe('trigger_edit', () => {
     it('replaces one excerpt and preserves the rest', async () => {
         const res = await run('trigger_edit', { slug, oldString: '2. Create the CRM record.', newString: '2. Create the CRM record and notify sales.' })

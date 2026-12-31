@@ -131,6 +131,10 @@ export class RemoteConnection {
         if (!this.closed) this.ws.send(JSON.stringify({ type: 'ack', event: 'job.finished', jobId }))
     }
 
+    acknowledgeMessage(messageId: string): void {
+        if (!this.closed) this.ws.send(JSON.stringify({ type: 'ack', event: 'message.received', messageId }))
+    }
+
     onEvent(listener: (event: RemoteEventFrame) => void): () => void {
         this.eventListeners.add(listener)
         return () => this.eventListeners.delete(listener)
