@@ -158,11 +158,11 @@ final class CarScene: NSObject, CPInterfaceControllerDelegate {
   private func content(of screen: CarScreenRecord) -> String {
     switch screen.kind {
     case "voice":
-      let buttons = (screen.leading + screen.trailing).map { $0.id }.joined(separator: ",")
+      let buttons = screen.trailing.map { $0.id }.joined(separator: ",")
       return "\(screen.state?.id ?? ""):\(buttons)"
     default:
       let items = screen.sections.map { section in
-        "\(section.header ?? ""):" + section.items.map { "\($0.id)=\($0.name):\(faces[$0.id] != nil)" }.joined(separator: ",")
+        "\(section.header ?? ""):" + section.items.map { "\($0.id)=\($0.name):\($0.detail ?? ""):\(faces[$0.id] != nil)" }.joined(separator: ",")
       }
       return "\(screen.title ?? "")|" + items.joined(separator: "|")
     }
@@ -199,11 +199,12 @@ final class CarScene: NSObject, CPInterfaceControllerDelegate {
     }
   }
 
-  // The call's bar: the list of coworkers on the left, the microphone and hanging up on the right. CarPlay
-  // draws them from iOS 26.4, the first to have this kind of app.
+  // The call's bar: the microphone and hanging up, on the right. CarPlay draws them from iOS 26.4, the
+  // first to have this kind of app. Left unset, the left side gets a cross of CarPlay's own, which breaks
+  // the call screen.
   private func setButtons(of voice: CPVoiceControlTemplate, from screen: CarScreenRecord) {
     if #available(iOS 26.4, *) {
-      voice.leadingNavigationBarButtons = screen.leading.map(barButton)
+      voice.leadingNavigationBarButtons = []
       voice.trailingNavigationBarButtons = screen.trailing.map(barButton)
     }
   }
@@ -215,11 +216,25 @@ final class CarScene: NSObject, CPInterfaceControllerDelegate {
     }
   }
 
+  // A row's symbol in a disc of its own: CarPlay never tints a row's picture, and draws a bare symbol black
+  // on its dark list.
+  private func badge(_ symbol: String) -> UIImage? {
+    let size = CPListItem.maximumImageSize
+    let weight = UIImage.SymbolConfiguration(pointSize: size.height * 0.45, weight: .medium)
+    guard let glyph = UIImage(systemName: symbol, withConfiguration: weight)?.withTintColor(.white, renderingMode: .alwaysOriginal) else { return nil }
+    return UIGraphicsImageRenderer(size: size).image { _ in
+      UIColor.systemGray.setFill()
+      UIBezierPath(ovalIn: CGRect(origin: .zero, size: size)).fill()
+      glyph.draw(at: CGPoint(x: (size.width - glyph.size.width) / 2, y: (size.height - glyph.size.height) / 2))
+    }
+  }
+
   private func sections(of screen: CarScreenRecord) -> [CPListSection] {
     screen.sections.map { section in
-      let items = section.items.map { coworker -> CPListItem in
-        let item = CPListItem(text: coworker.name, detailText: nil, image: faces[coworker.id])
-        let id = coworker.id
+      let items = section.items.map { row -> CPListItem in
+        let image = row.symbol.flatMap(badge) ?? faces[row.id]
+        let item = CPListItem(text: row.name, detailText: row.detail, image: image, accessoryImage: nil, accessoryType: row.opens ? .disclosureIndicator : .none)
+        let id = row.id
         item.handler = { [weak self] _, completion in
           self?.module?.sendEvent("pick", ["id": id])
           completion()

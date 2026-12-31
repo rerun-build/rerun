@@ -487,11 +487,11 @@
     "car": {
         "coworkers": "Coworker'lar",
         "recent": "Son aramalar",
-        "others": "Herkes",
         "signedOut": "Telefonunuzda {brand} hesabınıza giriş yapın",
         "offline": "Bağlantı yok",
         "microphone": "Telefonunuzda mikrofona izin verin",
         "waitingOnPhone": "{name} telefonunuzda onayınızı bekliyor",
+        "stillWorking": "{name} hâlâ çalışıyor",
         "ok": "Tamam"
     },
     "paused": {

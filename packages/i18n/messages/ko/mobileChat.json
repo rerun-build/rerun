@@ -487,11 +487,11 @@
     "car": {
         "coworkers": "동료",
         "recent": "최근",
-        "others": "전체",
         "signedOut": "휴대폰에서 {brand}에 로그인하세요",
         "offline": "연결 없음",
         "microphone": "휴대폰에서 마이크를 허용하세요",
         "waitingOnPhone": "{name}님이 휴대폰에서 확인을 기다려요",
+        "stillWorking": "{name}님이 아직 작업 중이에요",
         "ok": "확인"
     },
     "paused": {

@@ -487,11 +487,11 @@
     "car": {
         "coworkers": "同事",
         "recent": "最近",
-        "others": "所有人",
         "signedOut": "請在手機上登入 {brand}",
         "offline": "沒有網路連線",
         "microphone": "請在手機上允許使用麥克風",
         "waitingOnPhone": "{name} 需要你在手機上確認",
+        "stillWorking": "{name} 還在處理中",
         "ok": "好"
     },
     "paused": {

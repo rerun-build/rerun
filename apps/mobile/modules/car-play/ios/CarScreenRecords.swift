@@ -7,9 +7,17 @@ struct CarCoworkerRecord: Record {
   @Field var name: String = ""
 }
 
+struct CarRowRecord: Record {
+  @Field var id: String = ""
+  @Field var name: String = ""
+  @Field var symbol: String?
+  @Field var detail: String?
+  @Field var opens: Bool = false
+}
+
 struct CarSectionRecord: Record {
   @Field var header: String?
-  @Field var items: [CarCoworkerRecord] = []
+  @Field var items: [CarRowRecord] = []
 }
 
 struct CarButtonRecord: Record {
@@ -30,7 +38,6 @@ struct CarScreenRecord: Record {
   @Field var sections: [CarSectionRecord] = []
   @Field var coworker: CarCoworkerRecord?
   @Field var state: CarStateRecord?
-  @Field var leading: [CarButtonRecord] = []
   @Field var trailing: [CarButtonRecord] = []
 }
 

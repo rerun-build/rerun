@@ -487,11 +487,11 @@
     "car": {
         "coworkers": "Coworkeri",
         "recent": "Recente",
-        "others": "Toți",
         "signedOut": "Conectați-vă la {brand} pe telefon",
         "offline": "Fără conexiune",
         "microphone": "Permiteți microfonul pe telefon",
         "waitingOnPhone": "{name} așteaptă OK-ul pe telefon",
+        "stillWorking": "{name} încă lucrează",
         "ok": "OK"
     },
     "paused": {

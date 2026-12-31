@@ -487,11 +487,11 @@
     "car": {
         "coworkers": "الزملاء",
         "recent": "الأخيرة",
-        "others": "الجميع",
         "signedOut": "سجّل الدخول إلى {brand} على هاتفك",
         "offline": "لا يوجد اتصال",
         "microphone": "اسمح باستخدام الميكروفون على هاتفك",
         "waitingOnPhone": "{name} ينتظر موافقتك على هاتفك",
+        "stillWorking": "{name} ما زال يعمل",
         "ok": "حسنًا"
     },
     "paused": {

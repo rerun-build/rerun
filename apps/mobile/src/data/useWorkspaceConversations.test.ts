@@ -81,6 +81,21 @@ describe('useWorkspaceConversations', () => {
         expect(mockFetch).toHaveBeenCalledTimes(2)
     })
 
+    it('leaves the Home as far back as it was read when the car reads its own list, and the other way round', async () => {
+        mockFetch.mockImplementation(async (_caller, limit) => answer(limit > 50 ? ['a', 'b'] : ['a'], '2026-11-19T08:00:00.000Z'))
+        const { result: home } = await mount()
+        await act(async () => home.current.loadOlder())
+        const { result: car } = await renderHook(() => useWorkspaceConversations(true, AGENTS, 'car'))
+        await act(async () => car.current.reload())
+        expect(home.current).toMatchObject({ loadingOlder: false, conversations: [{ id: 'a' }, { id: 'b' }] })
+        expect(car.current).toMatchObject({ loadingOlder: false, conversations: [{ id: 'a' }] })
+
+        await act(async () => car.current.loadOlder())
+        await act(async () => home.current.reload())
+        expect(mockFetch.mock.calls.map(([, limit]) => limit)).toEqual([50, 100, 50, 50, 100, 100])
+        expect(car.current).toMatchObject({ loadingOlder: false, conversations: [{ id: 'a' }, { id: 'b' }] })
+    })
+
     it('says a first read failed, and lists on a retry', async () => {
         mockFetch.mockRejectedValueOnce(new Error('offline'))
         const { result } = await mount()

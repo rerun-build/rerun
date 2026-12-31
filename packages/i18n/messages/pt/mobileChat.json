@@ -487,11 +487,11 @@
     "car": {
         "coworkers": "Coworkers",
         "recent": "Recentes",
-        "others": "Todos",
         "signedOut": "Entre no {brand} pelo seu celular",
         "offline": "Sem conexão",
         "microphone": "Permita o microfone no seu celular",
         "waitingOnPhone": "{name} precisa do seu OK no celular",
+        "stillWorking": "{name} ainda está trabalhando",
         "ok": "OK"
     },
     "paused": {

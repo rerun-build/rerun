@@ -487,11 +487,11 @@
     "car": {
         "coworkers": "Kolegové",
         "recent": "Nedávné",
-        "others": "Všichni",
         "signedOut": "Přihlas se do {brand} v telefonu",
         "offline": "Bez připojení",
         "microphone": "Povol mikrofon v telefonu",
         "waitingOnPhone": "{name} čeká na tvé OK v telefonu",
+        "stillWorking": "{name} ještě pracuje",
         "ok": "OK"
     },
     "paused": {

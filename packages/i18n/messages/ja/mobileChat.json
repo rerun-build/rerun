@@ -487,11 +487,11 @@
     "car": {
         "coworkers": "コワーカー",
         "recent": "最近",
-        "others": "すべて",
         "signedOut": "スマートフォンで {brand} にサインインしてください",
         "offline": "接続がありません",
         "microphone": "スマートフォンでマイクを許可してください",
         "waitingOnPhone": "{name} がスマートフォンでの承認を待っています",
+        "stillWorking": "{name} はまだ作業中です",
         "ok": "OK"
     },
     "paused": {

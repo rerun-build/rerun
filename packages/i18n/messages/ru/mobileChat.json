@@ -487,11 +487,11 @@
     "car": {
         "coworkers": "Коллеги",
         "recent": "Недавние",
-        "others": "Все",
         "signedOut": "Войдите в {brand} на телефоне",
         "offline": "Нет соединения",
         "microphone": "Разрешите микрофон на телефоне",
         "waitingOnPhone": "{name} ждёт вашего OK на телефоне",
+        "stillWorking": "{name} ещё работает",
         "ok": "OK"
     },
     "paused": {

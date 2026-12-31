@@ -487,11 +487,11 @@
     "car": {
         "coworkers": "Coworker",
         "recent": "Terkini",
-        "others": "Semua orang",
         "signedOut": "Log masuk ke {brand} di telefon anda",
         "offline": "Tiada sambungan",
         "microphone": "Benarkan mikrofon di telefon anda",
         "waitingOnPhone": "{name} perlukan kelulusan anda di telefon",
+        "stillWorking": "{name} masih bekerja",
         "ok": "OK"
     },
     "paused": {

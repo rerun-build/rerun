@@ -30,7 +30,8 @@ export type WorkspaceConversationList = ConversationList & { reload: () => void;
 // The conversations of every coworker of the Home, and the caller's own with the Chief of Staff, read
 // again whenever one of them changes. The end of the list asks for more, up to what the hub answers at
 // once: past it, the search finds the rest.
-export function useWorkspaceConversations(enabled: boolean, agentIds: readonly string[]): WorkspaceConversationList {
+// `reader`: the Home and the car each hold a list of their own, as far back as each asked for.
+export function useWorkspaceConversations(enabled: boolean, agentIds: readonly string[], reader: 'home' | 'car' = 'home'): WorkspaceConversationList {
     const { session, me } = useAuth()
     const accessToken = session?.access_token
     const workspaceId = me?.workspace.id
@@ -38,7 +39,7 @@ export function useWorkspaceConversations(enabled: boolean, agentIds: readonly s
     const [limit, setLimit] = useState(CONVERSATIONS_PAGE)
     const persisted = useMemo(() => (workspaceId === undefined ? undefined : cachedWorkspaceConversations(workspaceId)), [workspaceId])
     const on = enabled && !!accessToken && workspaceId !== undefined
-    const { value, failed, reload: readAgain } = useHub(on ? `conversations:${workspaceId}` : null, () => readConversations({ accessToken: accessToken!, workspaceId: workspaceId! }, limit), { persisted, freshFor: 0, foreground: false })
+    const { value, failed, reload: readAgain } = useHub(on ? `${reader === 'car' ? 'car-conversations' : 'conversations'}:${workspaceId}` : null, () => readConversations({ accessToken: accessToken!, workspaceId: workspaceId! }, limit), { persisted, freshFor: 0, foreground: false })
     const reload = useCallback(() => void readAgain(), [readAgain])
     const reloadSoon = useBurstReload(reload)
 
