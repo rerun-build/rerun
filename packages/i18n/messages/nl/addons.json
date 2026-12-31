@@ -107,6 +107,7 @@
         "new": "Nieuw",
         "newWebhook": "Webhook",
         "newAddon": "Add-on-gebeurtenis",
+        "newMessage": "iMessage",
         "instructions": "Instructies",
         "none": "Uit",
         "settings": "Instellingen van {name}"

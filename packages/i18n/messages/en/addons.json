@@ -122,6 +122,7 @@
         "new": "New",
         "newWebhook": "Webhook",
         "newAddon": "Add-on event",
+        "newMessage": "iMessage",
         "instructions": "Instructions",
         "none": "Off",
         "settings": "{name} settings"

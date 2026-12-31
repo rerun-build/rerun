@@ -173,7 +173,7 @@
         "error": "Błąd",
         "opener": {
             "schedule": "Zaplanowane uruchomienie · {name}",
-            "trigger": "Webhook · {name}",
+            "trigger": "Wyzwalacz · {name}",
             "askedBy": "Prośba od: {name}",
             "askedByUnknown": "Prośba od innego coworkera",
             "started": "Rozpoczęto rozmowę"
@@ -561,7 +561,7 @@
     },
     "agentPanelTriggers": {
         "emptyTitle": "Nie ma jeszcze wyzwalaczy",
-        "emptyDescription": "Wyzwalacz daje coworkerowi publiczny adres URL. Gdy inna usługa go wywoła, coworker uruchamia się z otrzymanymi danymi.",
+        "emptyDescription": "Wyzwalacz uruchamia twojego coworkera, gdy coś się dzieje: inna usługa wywołuje jego adres URL albo na twój Mac przychodzi wiadomość.",
         "summary": "{methods} · {count, plural, one {# wywołanie} few {# wywołania} many {# wywołań} other {# wywołania}}",
         "paused": "wstrzymano",
         "neverCalled": "Jeszcze nie wywołano"
@@ -1128,7 +1128,7 @@
         },
         "triggers": {
             "label": "Wyzwalacze",
-            "description": "Publiczne adresy URL, których wywołanie coś uruchamia"
+            "description": "Co samo rozpoczyna uruchomienie: webhook, dodatek, iMessage"
         },
         "tools": {
             "label": "Możliwości",
@@ -1675,5 +1675,37 @@
         "sentBy": "{name} wysyła ci {count, plural, one {# coworkera} few {# coworkerów} many {# coworkerów} other {# coworkera}}.",
         "sentBySomeone": "Ktoś wysyła ci {count, plural, one {# coworkera} few {# coworkerów} many {# coworkerów} other {# coworkera}}.",
         "apps": "Aplikacje do połączenia"
+    },
+    "messagesTrigger": {
+        "title": "iMessage",
+        "mac": "Mac",
+        "any": "Każda nowa wiadomość",
+        "chosen": "Wybrane rozmowy",
+        "search": "Szukaj rozmowy",
+        "noMatch": "Nie znaleziono rozmowy",
+        "prompt": "Instrukcje",
+        "promptPlaceholder": "Przeczytaj odpowiedź, zaktualizuj zgłoszenie, a potem odpisz.",
+        "create": "Utwórz wyzwalacz",
+        "wakesOn": "Uruchamia go",
+        "offTitle": "Wiadomości są wyłączone na {mac}",
+        "offHint": "Włącz je w aplikacji na tym Macu: Moje konto › Ten komputer.",
+        "offlineTitle": "{mac} jest offline",
+        "offlineHint": "Rozmowy pojawią się, gdy wróci do sieci.",
+        "noMacTitle": "Brak połączonego Maca",
+        "noMacHint": "Połącz Maca, który odbiera twoje wiadomości.",
+        "linkMac": "Połącz Maca",
+        "updateTitle": "{brand} wymaga aktualizacji na {mac}",
+        "updateHint": "Zaktualizuj aplikację na tym Macu.",
+        "pausedTitle": "{brand} jest wstrzymany na {mac}",
+        "pausedHint": "Wznów go w aplikacji na tym Macu.",
+        "permissionTitle": "{mac} nie może czytać Wiadomości",
+        "permissionHint": "Zezwól {brand} w Ustawieniach systemowych tego Maca: Pełny dostęp do dysku.",
+        "unlinkedTitle": "Ten Mac nie jest już połączony",
+        "unlinkedHint": "Wybierz inny Mac lub połącz ten ponownie.",
+        "unlinkedMac": "Odłączony Mac",
+        "deleteDescription": "Nowe wiadomości nie będą już uruchamiać tego coworkera.",
+        "noRuns": "Nie ma jeszcze wiadomości",
+        "received": "Otrzymano iMessage",
+        "attachments": "{count, plural, one {# załącznik} few {# załączniki} many {# załączników} other {# załącznika}}"
     }
 }

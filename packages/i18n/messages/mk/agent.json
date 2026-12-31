@@ -173,7 +173,7 @@
         "error": "Грешка",
         "opener": {
             "schedule": "Закажано извршување · {name}",
-            "trigger": "Webhook · {name}",
+            "trigger": "Активатор · {name}",
             "askedBy": "Побарано од {name}",
             "askedByUnknown": "Побарано од друг колега",
             "started": "Започна разговор"
@@ -561,7 +561,7 @@
     },
     "agentPanelTriggers": {
         "emptyTitle": "Сѐ уште нема активатори",
-        "emptyDescription": "Активаторот му дава на твојот колега јавна URL-адреса. Кога друга услуга ќе ја повика, колегата започнува извршување со податоците што ги примил.",
+        "emptyDescription": "Активаторот го стартува твојот колега кога нешто ќе се случи: друга услуга ја повикува неговата URL-адреса или порака стигнува на твојот Mac.",
         "summary": "{methods} · {count, plural, one {# повик} other {# повици}}",
         "paused": "паузиран",
         "neverCalled": "Сѐ уште не е повикан"
@@ -1128,7 +1128,7 @@
         },
         "triggers": {
             "label": "Активатори",
-            "description": "Јавни URL-адреси што започнуваат извршување при повик"
+            "description": "Што само започнува извршување: webhook, додаток, iMessage"
         },
         "tools": {
             "label": "Способности",
@@ -1675,5 +1675,37 @@
         "sentBy": "{name} ти испрати {count, plural, one {# колега} other {# колеги}}.",
         "sentBySomeone": "Некој ти испрати {count, plural, one {# колега} other {# колеги}}.",
         "apps": "Апликации за поврзување"
+    },
+    "messagesTrigger": {
+        "title": "iMessage",
+        "mac": "Mac",
+        "any": "Секоја нова порака",
+        "chosen": "Избрани разговори",
+        "search": "Пребарај разговор",
+        "noMatch": "Нема пронајден разговор",
+        "prompt": "Упатства",
+        "promptPlaceholder": "Прочитај го одговорот, ажурирај го тикетот, па одговори.",
+        "create": "Создај активатор",
+        "wakesOn": "Се буди на",
+        "offTitle": "Messages е исклучено на {mac}",
+        "offHint": "Вклучи го во апликацијата на тој Mac, Моја сметка › Овој компјутер.",
+        "offlineTitle": "{mac} е офлајн",
+        "offlineHint": "Разговорите ќе се вратат со него.",
+        "noMacTitle": "Нема поврзан Mac",
+        "noMacHint": "Поврзи го Mac што ги прима твоите пораки.",
+        "linkMac": "Поврзи Mac",
+        "updateTitle": "{brand} треба да се ажурира на {mac}",
+        "updateHint": "Ажурирај ја апликацијата на тој Mac.",
+        "pausedTitle": "{brand} е паузиран на {mac}",
+        "pausedHint": "Продолжи го во апликацијата на тој Mac.",
+        "permissionTitle": "{mac} не може да го чита Messages",
+        "permissionHint": "Дозволи {brand} во неговите Системски поставки, Целосен пристап до дискот.",
+        "unlinkedTitle": "Овој Mac веќе не е поврзан",
+        "unlinkedHint": "Избери друг Mac или поврзи го повторно.",
+        "unlinkedMac": "Отповрзан Mac",
+        "deleteDescription": "Новите пораки веќе не го стартуваат овој колега.",
+        "noRuns": "Сѐ уште нема пораки",
+        "received": "Примена iMessage порака",
+        "attachments": "{count, plural, one {# прилог} other {# прилози}}"
     }
 }

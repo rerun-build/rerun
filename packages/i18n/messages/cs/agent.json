@@ -173,7 +173,7 @@
         "error": "Chyba",
         "opener": {
             "schedule": "Plánovaný běh · {name}",
-            "trigger": "Webhook · {name}",
+            "trigger": "Spouštěč · {name}",
             "askedBy": "Na žádost: {name}",
             "askedByUnknown": "Na žádost jiného kolegy",
             "started": "Zahájení konverzace"
@@ -561,7 +561,7 @@
     },
     "agentPanelTriggers": {
         "emptyTitle": "Zatím žádné spouštěče",
-        "emptyDescription": "Spouštěč dá kolegovi veřejné URL. Kdykoli ho jiná služba zavolá, kolega se spustí s přijatými daty.",
+        "emptyDescription": "Spouštěč spustí tvého kolegu, když se něco stane: jiná služba zavolá jeho URL nebo na tvůj Mac přijde zpráva.",
         "summary": "{methods} · {count, plural, one {# volání} few {# volání} many {# volání} other {# volání}}",
         "paused": "pozastaveno",
         "neverCalled": "Zatím nevoláno"
@@ -1128,7 +1128,7 @@
         },
         "triggers": {
             "label": "Spouštěče",
-            "description": "Veřejná URL, která po zavolání spustí běh"
+            "description": "Co samo spustí běh: webhook, doplněk, iMessage"
         },
         "tools": {
             "label": "Schopnosti",
@@ -1675,5 +1675,37 @@
         "sentBy": "{name} ti posílá {count, plural, one {# kolegu} few {# kolegy} many {# kolegy} other {# kolegů}}.",
         "sentBySomeone": "Někdo ti posílá {count, plural, one {# kolegu} few {# kolegy} many {# kolegy} other {# kolegů}}.",
         "apps": "Aplikace k připojení"
+    },
+    "messagesTrigger": {
+        "title": "iMessage",
+        "mac": "Mac",
+        "any": "Jakákoli nová zpráva",
+        "chosen": "Vybrané konverzace",
+        "search": "Hledat konverzaci",
+        "noMatch": "Žádná konverzace nenalezena",
+        "prompt": "Instrukce",
+        "promptPlaceholder": "Přečti odpověď, aktualizuj tiket a odpověz.",
+        "create": "Vytvořit spouštěč",
+        "wakesOn": "Probudí se při",
+        "offTitle": "V počítači {mac} jsou Zprávy vypnuté",
+        "offHint": "Zapni je v aplikaci na tom Macu, Můj účet › Tento počítač.",
+        "offlineTitle": "Počítač {mac} je offline",
+        "offlineHint": "Konverzace se zobrazí, až bude zase online.",
+        "noMacTitle": "Žádný propojený Mac",
+        "noMacHint": "Propoj Mac, na který ti chodí zprávy.",
+        "linkMac": "Propojit Mac",
+        "updateTitle": "{mac}: {brand} je zastaralý",
+        "updateHint": "Aktualizuj aplikaci na tom Macu.",
+        "pausedTitle": "{mac}: {brand} stojí",
+        "pausedHint": "Obnov ho v aplikaci na tom Macu.",
+        "permissionTitle": "Počítač {mac} nemůže číst Zprávy",
+        "permissionHint": "Povol {brand} v Nastavení systému na tom Macu, Plný přístup k disku.",
+        "unlinkedTitle": "Tento Mac už není propojený",
+        "unlinkedHint": "Vyber jiný Mac, nebo ho propoj znovu.",
+        "unlinkedMac": "Odpojený Mac",
+        "deleteDescription": "Nové zprávy už tohoto kolegu nespouštějí.",
+        "noRuns": "Zatím žádná zpráva",
+        "received": "Přijatá iMessage",
+        "attachments": "{count, plural, one {# příloha} few {# přílohy} many {# přílohy} other {# příloh}}"
     }
 }

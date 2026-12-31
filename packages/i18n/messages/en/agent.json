@@ -294,7 +294,7 @@
         "error": "Error",
         "opener": {
             "schedule": "Scheduled run · {name}",
-            "trigger": "Webhook · {name}",
+            "trigger": "Trigger · {name}",
             "askedBy": "Asked by {name}",
             "askedByUnknown": "Asked by another coworker",
             "started": "Started a conversation"
@@ -682,7 +682,7 @@
     },
     "agentPanelTriggers": {
         "emptyTitle": "No triggers yet",
-        "emptyDescription": "A trigger gives your coworker a public URL. Whenever another service calls it, the coworker runs with the payload it received.",
+        "emptyDescription": "A trigger starts your coworker when something happens: another service calls its URL, or a message reaches your Mac.",
         "summary": "{methods} · {count, plural, one {# call} other {# calls}}",
         "paused": "paused",
         "neverCalled": "Never called yet"
@@ -1249,7 +1249,7 @@
         },
         "triggers": {
             "label": "Triggers",
-            "description": "Public URLs that start a run when called"
+            "description": "What starts a run on its own: a webhook, an add-on, an iMessage"
         },
         "tools": {
             "label": "Capabilities",
@@ -1796,5 +1796,37 @@
         "sentBy": "{name} sent you {count, plural, one {# coworker} other {# coworkers}}.",
         "sentBySomeone": "Someone sent you {count, plural, one {# coworker} other {# coworkers}}.",
         "apps": "Apps to connect"
+    },
+    "messagesTrigger": {
+        "title": "iMessage",
+        "mac": "Mac",
+        "any": "Any new message",
+        "chosen": "Chosen conversations",
+        "search": "Search a conversation",
+        "noMatch": "No conversation found",
+        "prompt": "Instructions",
+        "promptPlaceholder": "Read the reply, update the ticket, then answer.",
+        "create": "Create trigger",
+        "wakesOn": "Wakes up on",
+        "offTitle": "Messages is off on {mac}",
+        "offHint": "Turn it on in the app of that Mac, My account › This computer.",
+        "offlineTitle": "{mac} is offline",
+        "offlineHint": "Its conversations show once it is back.",
+        "noMacTitle": "No Mac linked",
+        "noMacHint": "Link the Mac that receives your messages.",
+        "linkMac": "Link a Mac",
+        "updateTitle": "{brand} needs an update on {mac}",
+        "updateHint": "Update the app of that Mac.",
+        "pausedTitle": "{brand} is paused on {mac}",
+        "pausedHint": "Resume it in the app of that Mac.",
+        "permissionTitle": "{mac} can't read Messages",
+        "permissionHint": "Allow {brand} in its System Settings, Full Disk Access.",
+        "unlinkedTitle": "This Mac is no longer linked",
+        "unlinkedHint": "Pick another Mac, or link it again.",
+        "unlinkedMac": "Unlinked Mac",
+        "deleteDescription": "New messages no longer start this coworker.",
+        "noRuns": "No message yet",
+        "received": "iMessage received",
+        "attachments": "{count, plural, one {# attachment} other {# attachments}}"
     }
 }

@@ -298,6 +298,7 @@
     "updateScheduleFailed": "Gagal memperbarui jadwal",
     "renameRoutineNeedsUpdate": "Perbarui coworker ini untuk mengganti nama tugas rutinnya",
     "scriptRoutineNeedsUpdate": "Perbarui coworker ini untuk menjalankan perintah terjadwal",
+    "messagesTriggerNeedsUpdate": "Mesin workspace Anda belum bisa menjalankan coworker dari iMessage. Bisa setelah pembaruan berikutnya.",
     "everyWeeksRoutineNeedsUpdate": "Perbarui coworker ini untuk menjalankan tugas rutin tiap beberapa minggu",
     "browserSitesNeedUpdate": "Mesin workspace Anda belum bisa membatasi browser ke daftar situs. Bisa setelah pembaruan berikutnya.",
     "browserSettingNeedsUpdate": "Mesin workspace Anda belum bisa mengubah cara browser menangani cookie. Bisa setelah pembaruan berikutnya.",

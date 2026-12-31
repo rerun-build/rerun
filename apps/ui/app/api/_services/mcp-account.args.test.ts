@@ -207,6 +207,11 @@ describe('dispatchAccountTool arguments', () => {
             await expect(call('test_trigger', { agentId: AGENT_ID, slug: 'hook', method: 'get' })).rejects.toThrow('This trigger does not accept GET. It accepts: POST.')
         })
 
+        it('says a trigger started by the messages of a Mac has no URL to call', async () => {
+            vi.mocked(getTrigger).mockResolvedValue({ slug: 'imessage', methods: ['POST'], enabled: true, token: '', messages: { computerId: 'mac', chats: null } } as never)
+            await expect(call('test_trigger', { agentId: AGENT_ID, slug: 'imessage' })).rejects.toThrow('it has no URL to call')
+        })
+
         it('asks a new scheduled task for a cron or a time before its name', async () => {
             await expect(call('upsert_schedule', { agentId: AGENT_ID, body: 'b' })).rejects.toThrow('A new scheduled task needs either cron (recurring) or runAt (one-off)')
             await expect(call('upsert_schedule', { agentId: AGENT_ID, body: 'b', cron: '0 9 * * *' })).rejects.toThrow('Missing required argument: name')

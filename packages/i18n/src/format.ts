@@ -160,6 +160,12 @@ export function formatList(items: string[], locale: string = DEFAULT_LOCALE, typ
     return new Intl.ListFormat(tag(locale, 'en-US'), { type, style: 'long' }).format(items)
 }
 
+// A contact by name, or by phone number when they have none. In a right-to-left language the groups of a
+// number would come out in reverse ("0001 010 555 1+"): it is isolated as a left-to-right run.
+export function formatContact(name: string, locale: string = DEFAULT_LOCALE): string {
+    return localeDirection(locale) === 'rtl' && !/\p{L}/u.test(name) ? `\u2066${name}\u2069` : name
+}
+
 const BYTE_UNITS = ['byte', 'kilobyte', 'megabyte', 'gigabyte'] as const
 
 export function formatBytes(bytes: number, locale: string = DEFAULT_LOCALE): string {

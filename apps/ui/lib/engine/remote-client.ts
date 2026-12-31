@@ -1,4 +1,4 @@
-import { remoteComputersListSchema, remoteComputerViewSchema, remoteJobLogsSchema, remoteJobSchema, remoteJobsListSchema, type RemoteComputerRule, type RemoteComputerUpsert, type RemoteComputerView, type RemoteJob, type RemoteJobLogs } from '@rerun/contracts'
+import { messagesChatsSchema, remoteComputersListSchema, remoteComputerViewSchema, remoteJobLogsSchema, remoteJobSchema, remoteJobsListSchema, type MessagesChats, type RemoteComputerRule, type RemoteComputerUpsert, type RemoteComputerView, type RemoteJob, type RemoteJobLogs } from '@rerun/contracts'
 import { z } from 'zod'
 
 import { fetchEngineBytes, request } from './client'
@@ -33,6 +33,11 @@ export async function deleteRemoteMcpLaunch(conn: EngineConnection, id: string, 
 
 export async function deleteRemoteComputer(conn: EngineConnection, id: string): Promise<void> {
     await request(conn, computerPath(id), { method: 'DELETE' }, () => undefined)
+}
+
+// The conversations of Messages on a linked Mac, read on the Mac itself; `state` says why there are none.
+export async function listMessagesChats(conn: EngineConnection, id: string): Promise<MessagesChats> {
+    return request(conn, `${computerPath(id)}/messages/chats`, { method: 'GET', signal: AbortSignal.timeout(14_000) }, d => messagesChatsSchema.parse(d))
 }
 
 // A computer's jobs are read from the computer itself, through its socket: an offline one answers 409.

@@ -298,6 +298,7 @@
     "updateScheduleFailed": "Zamanlama güncellenemedi",
     "renameRoutineNeedsUpdate": "Rutinlerini yeniden adlandırmak için bu coworker'ı güncelleyin",
     "scriptRoutineNeedsUpdate": "Zamanlanmış komutları çalıştırmak için bu coworker'ı güncelleyin",
+    "messagesTriggerNeedsUpdate": "Çalışma alanınızın makinesi henüz iMessage'dan coworker başlatamıyor. Sonraki güncellemeyle başlatabilecek.",
     "everyWeeksRoutineNeedsUpdate": "Bir rutini birkaç haftada bir çalıştırmak için bu coworker'ı güncelleyin",
     "browserSitesNeedUpdate": "Çalışma alanınızın makinesi henüz tarayıcıyı bir site listesiyle sınırlayamıyor. Bir sonraki güncellemeyle yapabilecek.",
     "browserSettingNeedsUpdate": "Çalışma alanınızın makinesi henüz tarayıcısının çerezleri nasıl ele aldığını değiştiremiyor. Bir sonraki güncellemeyle yapabilecek.",

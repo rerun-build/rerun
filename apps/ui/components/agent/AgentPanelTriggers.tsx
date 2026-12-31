@@ -1,8 +1,10 @@
 'use client'
 
-import { listTriggerRunsAction } from '@/app/api/_actions/agent-routines.actions'
+import { listTriggerRunsAction, updateTriggerAction } from '@/app/api/_actions/agent-routines.actions'
 import { adoptRunSession, RunHistoryList } from '@/components/agent/AgentRunHistory'
 import { TaskOutcomeFooter } from '@/components/agent/TaskOutcomeFooter'
+import { MessagesTriggerEditor } from '@/components/agent/messages-trigger/MessagesTriggerEditor'
+import { MessagesTriggerRows } from '@/components/agent/messages-trigger/MessagesTriggerRow'
 import { TriggerEditor } from '@/components/agent/TriggerEditor'
 import { addonsOf, addonsWaking, type AddonSlug } from '@/components/addons/addon'
 import { RowChevron } from '@/components/addons/AddonConnection'
@@ -15,19 +17,21 @@ import { useAgentPermissionReason } from '@/hooks/useBoxManageReason'
 import { usePanelFocusRequest } from '@/hooks/usePanelFocusRequest'
 import { EmptyState } from '@/components/ui/empty-state'
 import { ReadError } from '@/components/ui/read-error'
-import { RefusalError } from '@/hooks/useErrorText'
+import { RefusalError, useErrorText } from '@/hooks/useErrorText'
 import { PanelEditorBody, PanelEditorHeader, PanelEditorShell } from '@/components/ui/panel-editor'
 import { PanelList, PanelListHeader, PanelScroller, PanelSection } from '@/components/ui/panel-list'
 import { PanelRow } from '@/components/ui/panel-row'
 import { PanelSteps } from '@/components/ui/panel-steps'
 import { SkeletonPanelRows } from '@/components/ui/skeleton'
 import { Badge } from '@rerun/ui/primitives'
-import { readBootPartFor } from '@/lib/boot/read-boot-part'
+import { readBootPart, readBootPartFor } from '@/lib/boot/read-boot-part'
 import type { EngineRun, EngineTrigger } from '@/lib/engine/types'
-import { FileTextIcon, PauseIcon, WebhookIcon } from '@/lib/icons'
+import type { SuccessResult } from '@/lib/i18n/action-error'
+import { FileTextIcon, MessageSquareIcon, PauseIcon, WebhookIcon } from '@/lib/icons'
 import { outcomeKey, type TaskOutcome } from '@/lib/schedules/outcomes'
 import { useTranslations } from 'next-intl'
 import { useCallback, useState } from 'react'
+import { toast } from 'sonner'
 
 type AgentPanelTriggersProps = {
     agentId: string
@@ -38,7 +42,7 @@ type AgentPanelTriggersProps = {
 }
 
 // `addon`: the add-on a trigger was opened from, where its screens lead back.
-type View = { mode: 'list' } | { mode: 'create' } | { mode: 'pick' } | { mode: 'addon'; addon: AddonSlug } | { mode: 'edit' | 'runs'; slug: string; addon?: AddonSlug }
+type View = { mode: 'list' } | { mode: 'create' | 'message' | 'pick' } | { mode: 'addon'; addon: AddonSlug } | { mode: 'edit' | 'runs'; slug: string; addon?: AddonSlug }
 
 const LIST: View = { mode: 'list' }
 
@@ -52,9 +56,13 @@ export function AgentPanelTriggers({ agentId, agentName, onOpenSession, focusSlu
     const boxManageReason = useAgentPermissionReason('coworkers.edit', agentId)
     const t = useTranslations('agent.agentPanelTriggers')
     const tAddons = useTranslations('addons')
-    const { data: triggers, error, retry } = useActionRead(agentId, () => readBootPartFor('agentTriggers', agentId))
+    const tMessages = useTranslations('agent.messagesTrigger')
+    const errorText = useErrorText()
+    const { data: triggers, error, retry, update } = useActionRead(agentId, () => readBootPartFor('agentTriggers', agentId))
     // How its last runs ended only adds to a row: without it, the row shows as it is.
     const { data: outcomes, retry: reloadOutcomes } = useActionRead(agentId, () => readBootPartFor('agentOutcomes', agentId))
+    // The Macs whose messages can start it only add to the list: it shows without waiting for them.
+    const { data: linked, loading: readingMacs, retry: reloadMacs } = useActionRead('linkedMacs', () => readBootPart('linkedMacs'))
     const [view, setView] = useState<View>(LIST)
     const canManage = useCanOnAgent('coworkers.edit', agentId)
     usePanelFocusRequest(focusSlug, onFocusConsumed, slug => setView({ mode: 'edit', slug }))
@@ -62,7 +70,8 @@ export function AgentPanelTriggers({ agentId, agentName, onOpenSession, focusSlu
     const reload = useCallback(() => {
         retry()
         reloadOutcomes()
-    }, [retry, reloadOutcomes])
+        reloadMacs()
+    }, [retry, reloadOutcomes, reloadMacs])
     // An event switched on or off makes or pauses the trigger behind it.
     const source = useAddons({ onSaved: reload })
 
@@ -71,10 +80,27 @@ export function AgentPanelTriggers({ agentId, agentName, onOpenSession, focusSlu
         reload()
     }
     const addons = source.addons ?? []
-    const webhooks = triggers?.filter(trigger => !trigger.managedBy) ?? []
+    const webhooks = triggers?.filter(trigger => !trigger.managedBy && !trigger.messages) ?? []
+    const messages = triggers?.flatMap(trigger => (trigger.messages ? [{ id: trigger.slug, names: trigger.messages.chats?.map(chat => chat.name) ?? null, mac: macName(trigger.messages.computerId), enabled: trigger.enabled }] : [])) ?? []
+
+    function macName(computerId: string): string | undefined {
+        if (!linked?.open) return undefined
+        return linked.macs.find(mac => mac.id === computerId)?.name ?? (readingMacs ? undefined : tMessages('unlinkedMac'))
+    }
+
+    const switchMessages = async (slug: string, enabled: boolean) => {
+        const set = (value: boolean) => update(current => current.map(trigger => (trigger.slug === slug ? { ...trigger, enabled: value } : trigger)))
+        set(enabled)
+        const result = await updateTriggerAction(agentId, slug, { enabled }).catch((): SuccessResult => ({ success: false }))
+        if (result.success) return
+        set(!enabled)
+        toast.error(errorText(result))
+    }
 
     const screen = () => {
         if (view.mode === 'create') return <TriggerEditor agentId={agentId} onDone={backToList} onBack={() => setView(LIST)} />
+
+        if (view.mode === 'message') return <MessagesTriggerEditor agentId={agentId} onDone={backToList} onBack={() => setView(LIST)} />
 
         if (view.mode === 'pick')
             return (
@@ -96,18 +122,18 @@ export function AgentPanelTriggers({ agentId, agentName, onOpenSession, focusSlu
         if (view.mode === 'edit') {
             const { slug, addon } = view
             const leave = () => setView(addon ? { mode: 'addon', addon } : LIST)
-            return (
-                <TriggerEditor
-                    agentId={agentId}
-                    slug={slug}
-                    onDone={() => {
-                        leave()
-                        reload()
-                    }}
-                    onBack={leave}
-                    onShowHistory={() => setView({ mode: 'runs', slug, addon })}
-                />
-            )
+            const steps = {
+                onDone: () => {
+                    leave()
+                    reload()
+                },
+                onBack: leave,
+                onShowHistory: () => setView({ mode: 'runs', slug, addon }),
+            }
+            // Opened from a notification or a run before the list is read: what kind it is decides its screen.
+            if (!triggers && !error) return <SkeletonPanelRows rows={5} lines={3} />
+            const messageTrigger = triggers?.find(trigger => trigger.slug === slug && trigger.messages)
+            return messageTrigger ? <MessagesTriggerEditor agentId={agentId} trigger={messageTrigger} {...steps} /> : <TriggerEditor agentId={agentId} slug={slug} {...steps} />
         }
 
         if (view.mode === 'runs') return <TriggerRuns agentId={agentId} trigger={triggers?.find(trigger => trigger.slug === view.slug)} slug={view.slug} onBack={() => setView({ ...view, mode: 'edit' })} onOpenSession={onOpenSession} />
@@ -122,18 +148,19 @@ export function AgentPanelTriggers({ agentId, agentName, onOpenSession, focusSlu
         }
         if (!triggers || (!source.addons && !unread)) return <SkeletonPanelRows rows={5} lines={3} badge />
 
-        const newButton = <NewTriggerMenu onWebhook={() => setView({ mode: 'create' })} onAddon={addonsWaking(addons, agentId).length > 0 ? () => setView({ mode: 'pick' }) : undefined} disabledReason={canManage ? undefined : boxManageReason} />
+        const newButton = <NewTriggerMenu onWebhook={() => setView({ mode: 'create' })} onMessage={linked?.open ? () => setView({ mode: 'message' }) : undefined} onAddon={addonsWaking(addons, agentId).length > 0 ? () => setView({ mode: 'pick' }) : undefined} disabledReason={canManage ? undefined : boxManageReason} />
         const woken = addonsWaking(addonsOf(addons, agentId), agentId).length > 0
 
         return (
             <div className="flex h-full flex-col">
                 <PanelListHeader className="justify-end">{newButton}</PanelListHeader>
-                {!woken && !unread && webhooks.length === 0 ? (
+                {!woken && !unread && webhooks.length === 0 && messages.length === 0 ? (
                     <EmptyState icon={WebhookIcon} title={t('emptyTitle')} description={t('emptyDescription')} action={newButton} />
                 ) : (
                     <PanelScroller className="space-y-6">
                         {unread && <ReadError error={new RefusalError(unread)} onRetry={source.reload} />}
                         {woken && <CoworkerAddonTriggers addons={addons} coworkerId={agentId} onOpen={addon => setView({ mode: 'addon', addon })} onChange={source.onChange} />}
+                        {messages.length > 0 && <MessagesTriggerRows items={messages} onOpen={slug => setView({ mode: 'edit', slug })} onEnabled={(slug, enabled) => void switchMessages(slug, enabled)} disabledReason={canManage ? undefined : boxManageReason} />}
                         {webhooks.length > 0 && (
                             <PanelSection label={tAddons('triggers.webhooks')}>
                                 <PanelList>
@@ -188,11 +215,12 @@ function AddonInstructions({ triggers, outcomes, onOpen }: { triggers: EngineTri
 
 function TriggerRuns({ agentId, trigger, slug, onBack, onOpenSession }: { agentId: string; trigger?: EngineTrigger; slug: string; onBack: () => void; onOpenSession: (sessionId: string, title: string, runId: string | null) => void }) {
     const t = useTranslations('agent.agentPanelTriggers')
+    const tMessages = useTranslations('agent.messagesTrigger')
     const loadRuns = useCallback(() => listTriggerRunsAction(agentId, slug), [agentId, slug])
     const title = trigger?.name ?? slug
     const openRun = useCallback(async (run: EngineRun) => {
         const sessionId = await adoptRunSession(agentId, run.sessionId, title)
         onOpenSession(sessionId, title, run.status === 'running' ? run.id : null)
     }, [agentId, title, onOpenSession])
-    return <RunHistoryList title={title} loadRuns={loadRuns} emptyIcon={WebhookIcon} emptyLabel={t('neverCalled')} onBack={onBack} onSelectRun={openRun} />
+    return <RunHistoryList title={title} loadRuns={loadRuns} emptyIcon={trigger?.messages ? MessageSquareIcon : WebhookIcon} emptyLabel={trigger?.messages ? tMessages('noRuns') : t('neverCalled')} onBack={onBack} onSelectRun={openRun} />
 }

@@ -1,10 +1,10 @@
-import { heldRunResultSchema, type AutomationRoute, type ReasoningEffort, type TriggerHoldReason, type TriggerVerification } from '@rerun/contracts'
+import { heldRunResultSchema, type AutomationRoute, type MessagesTrigger, type ReasoningEffort, type TriggerHoldReason, type TriggerVerification } from '@rerun/contracts'
 
 import { engineTriggerSchema, engineTriggersListSchema, type EngineConnection, type EngineProvider, type EngineTrigger, type EngineTriggerMethod } from '../types'
 import { buildHeaders, DEFAULT_TIMEOUT_MS, fetchEngine, refusedRequest, request } from './http'
 
 // Triggers are the public webhook URLs of an agent.
-type TriggerCheckParams = { verification?: TriggerVerification | null; trusted?: boolean; deliveryHeader?: string | null; conversationKey?: string | null; managedBy?: string | null }
+type TriggerCheckParams = { verification?: TriggerVerification | null; trusted?: boolean; deliveryHeader?: string | null; conversationKey?: string | null; managedBy?: string | null; messages?: MessagesTrigger }
 export type TriggerCreateParams = TriggerCheckParams & { name: string; description?: string; body: string; methods?: EngineTriggerMethod[]; enabled?: boolean; connectionId?: string | null; provider?: EngineProvider | null; model?: string | null; effort?: ReasoningEffort | null; smartRoute?: AutomationRoute | null }
 export type TriggerUpdateParams = TriggerCheckParams & { description?: string; body?: string; methods?: EngineTriggerMethod[]; enabled?: boolean; connectionId?: string | null; provider?: EngineProvider | null; model?: string | null; effort?: ReasoningEffort | null; smartRoute?: AutomationRoute | null }
 // `hold` only to a box that lists ENGINE_CAPABILITY_HELD_TRIGGER: an older one would run the call.

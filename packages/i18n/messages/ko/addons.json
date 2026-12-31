@@ -107,6 +107,7 @@
         "new": "새로 만들기",
         "newWebhook": "웹훅",
         "newAddon": "애드온 이벤트",
+        "newMessage": "iMessage",
         "instructions": "지침",
         "none": "꺼짐",
         "settings": "{name} 설정"

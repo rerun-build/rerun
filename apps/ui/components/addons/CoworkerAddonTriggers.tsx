@@ -6,7 +6,7 @@ import { PanelList, PanelSection } from '@/components/ui/panel-list'
 import { PanelRow, PanelToggle } from '@/components/ui/panel-row'
 import { Switch } from '@/components/ui/switch'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
-import { PlusIcon, PuzzleIcon, WebhookIcon } from '@/lib/icons'
+import { MessageSquareIcon, PlusIcon, PuzzleIcon, WebhookIcon } from '@/lib/icons'
 import { formatList } from '@rerun/i18n/format'
 import { AnimatedSize } from '@rerun/ui/steps'
 import { Fragment, useState } from 'react'
@@ -16,32 +16,54 @@ import { AddonIcon } from './AddonIcon'
 import { useAddonText } from './useAddonText'
 import { useWakeLock } from './WakeBlocks'
 
-// Without `onAddon`, for a workspace that has no add-on to offer, the button makes a webhook right away.
-export function NewTriggerMenu({ onWebhook, onAddon, disabledReason }: { onWebhook: () => void; onAddon?: () => void; disabledReason?: string }) {
+type NewTriggerProps = { onWebhook: () => void; onAddon?: () => void; onMessage?: () => void }
+
+function NewTriggerItems({ onWebhook, onAddon, onMessage }: NewTriggerProps) {
     const { t } = useAddonText()
-    const button = (
-        <Button size="sm" variant="outline" disabled={!!disabledReason} onClick={onAddon ? undefined : onWebhook}>
-            <PlusIcon />
-            {t('triggers.new')}
-        </Button>
-    )
-    if (disabledReason || !onAddon) return <TooltipDisabledReason reason={disabledReason}>{button}</TooltipDisabledReason>
     return (
-        <DropdownMenu>
-            <DropdownMenuTrigger asChild>{button}</DropdownMenuTrigger>
-            <DropdownMenuContent align="end">
-                <DropdownMenuItem onSelect={onWebhook}>
-                    <DropdownMenuIcon pose="tilt">
-                        <WebhookIcon />
-                    </DropdownMenuIcon>
-                    {t('triggers.newWebhook')}
-                </DropdownMenuItem>
+        <>
+            <DropdownMenuItem onSelect={onWebhook}>
+                <DropdownMenuIcon pose="tilt">
+                    <WebhookIcon />
+                </DropdownMenuIcon>
+                {t('triggers.newWebhook')}
+            </DropdownMenuItem>
+            {onAddon && (
                 <DropdownMenuItem onSelect={onAddon}>
                     <DropdownMenuIcon pose="turn">
                         <PuzzleIcon />
                     </DropdownMenuIcon>
                     {t('triggers.newAddon')}
                 </DropdownMenuItem>
+            )}
+            {onMessage && (
+                <DropdownMenuItem onSelect={onMessage}>
+                    <DropdownMenuIcon pose="tilt">
+                        <MessageSquareIcon />
+                    </DropdownMenuIcon>
+                    {t('triggers.newMessage')}
+                </DropdownMenuItem>
+            )}
+        </>
+    )
+}
+
+// With a webhook as the only choice, the button makes one right away.
+export function NewTriggerMenu({ onWebhook, onAddon, onMessage, disabledReason }: NewTriggerProps & { disabledReason?: string }) {
+    const { t } = useAddonText()
+    const direct = !onAddon && !onMessage
+    const button = (
+        <Button size="sm" variant="outline" disabled={!!disabledReason} onClick={direct ? onWebhook : undefined}>
+            <PlusIcon />
+            {t('triggers.new')}
+        </Button>
+    )
+    if (disabledReason || direct) return <TooltipDisabledReason reason={disabledReason}>{button}</TooltipDisabledReason>
+    return (
+        <DropdownMenu>
+            <DropdownMenuTrigger asChild>{button}</DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+                <NewTriggerItems onWebhook={onWebhook} onAddon={onAddon} onMessage={onMessage} />
             </DropdownMenuContent>
         </DropdownMenu>
     )

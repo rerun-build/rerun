@@ -8,6 +8,7 @@ import { useLocale, useTranslations } from 'next-intl'
 import { useCallback, useLayoutEffect, useState, type ReactNode, type Ref } from 'react'
 
 import { isScheduledSource, type ThreadRow } from '@rerun/contracts'
+import { formatContact } from '@rerun/i18n/format'
 import { StateDot } from '@/components/agent/sheet/OpenChatsTabs'
 import { isPeekBusy, PeekReceipt, PeekRequest, PeekSkeleton, useHeldRevision, usePeekAnswer } from '@/components/notifications/PendingRequestPeekBody'
 import { useInboxPeek } from '@/hooks/useInboxPeek'
@@ -68,9 +69,9 @@ export type ThreadPeekOwner = { agentId: string; agentName: string }
 
 // What stands in for the opening message when the hub never saw one: a run the engine started, a
 // coworker's request, or a thread older than the column that keeps it.
-function genericOpener(thread: ThreadRow, originAgentName: string | null, t: ReturnType<typeof useTranslations<'agent.threadBranch.opener'>>): string {
+function genericOpener(thread: ThreadRow, originAgentName: string | null, locale: string, t: ReturnType<typeof useTranslations<'agent.threadBranch.opener'>>): string {
     if (thread.source === 'schedule') return t('schedule', { name: thread.automationName ?? thread.title })
-    if (thread.source === 'trigger') return t('trigger', { name: thread.automationName ?? thread.title })
+    if (thread.source === 'trigger') return t('trigger', { name: formatContact(thread.automationName ?? thread.title, locale) })
     if (thread.source === 'agent' || thread.source === 'delegate') return originAgentName ? t('askedBy', { name: originAgentName }) : t('askedByUnknown')
     return t('started')
 }
@@ -84,8 +85,9 @@ function genericOpener(thread: ThreadRow, originAgentName: string | null, t: Ret
  */
 export function ThreadBranch({ thread, onOpen, owner }: { thread: ThreadRow; onOpen: () => void; owner?: ThreadPeekOwner }) {
     const tOpener = useTranslations('agent.threadBranch.opener')
+    const locale = useLocale()
     const originAgentName = useOriginAgentName(thread)
-    const opener = thread.firstMessage ?? genericOpener(thread, originAgentName, tOpener)
+    const opener = thread.firstMessage ?? genericOpener(thread, originAgentName, locale, tOpener)
     return (
         <div className="flex w-full flex-col gap-2" data-thread-row={thread.id}>
             {/* The clamp sits on an inner span: on the padded box itself, a third line would show through the bottom padding. Its right padding keeps the overhang of a last italic glyph. */}
@@ -265,7 +267,7 @@ function ThreadRowContent({ thread, state, badged, open, stretch = false }: { th
         <>
             {state === 'live' && <StateDot state="live" />}
             {isAutomated(thread) && <SourceIcon aria-hidden className="size-3.5 shrink-0 text-muted-foreground" />}
-            <span className={cn('min-w-0 truncate font-medium', stretch && 'flex-1', thread.outcome === 'failed' && 'text-destructive', thread.outcome === 'nothing' && 'text-muted-foreground')}>{thread.title}</span>
+            <span className={cn('min-w-0 truncate font-medium', stretch && 'flex-1', thread.outcome === 'failed' && 'text-destructive', thread.outcome === 'nothing' && 'text-muted-foreground')}>{formatContact(thread.title, locale)}</span>
             {badge && (
                 <Badge size="xs" tone={badge.tone} glow={false} className="shrink-0">
                     {badge.label}

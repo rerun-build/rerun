@@ -173,7 +173,7 @@
         "error": "שגיאה",
         "opener": {
             "schedule": "הרצה מתוזמנת · {name}",
-            "trigger": "וובהוק · {name}",
+            "trigger": "טריגר · {name}",
             "askedBy": "התבקש על ידי {name}",
             "askedByUnknown": "התבקש על ידי עמית אחר",
             "started": "פתח שיחה"
@@ -561,7 +561,7 @@
     },
     "agentPanelTriggers": {
         "emptyTitle": "עדיין אין טריגרים",
-        "emptyDescription": "טריגר נותן לעמית שלך כתובת URL ציבורית. בכל פעם ששירות אחר קורא לה, העמית רץ עם המטען שהוא קיבל.",
+        "emptyDescription": "טריגר מפעיל את העמית שלך כשקורה משהו: שירות אחר קורא ל-URL שלו, או שמגיעה הודעה ל-Mac שלך.",
         "summary": "{methods} · {count, plural, one {קריאה אחת} two {שתי קריאות} other {# קריאות}}",
         "paused": "מושהה",
         "neverCalled": "עדיין לא נקרא"
@@ -1128,7 +1128,7 @@
         },
         "triggers": {
             "label": "טריגרים",
-            "description": "כתובות URL ציבוריות שמתחילות הרצה כשקוראים להן"
+            "description": "מה שמתחיל הרצה מעצמו: webhook, תוסף, iMessage"
         },
         "tools": {
             "label": "יכולות",
@@ -1675,5 +1675,37 @@
         "sentBy": "{count, plural, one {{name} שלח לך עמית אחד.} two {{name} שלח לך שני עמיתים.} other {{name} שלח לך # עמיתים.}}",
         "sentBySomeone": "{count, plural, one {מישהו שלח לך עמית אחד.} two {מישהו שלח לך שני עמיתים.} other {מישהו שלח לך # עמיתים.}}",
         "apps": "אפליקציות לחיבור"
+    },
+    "messagesTrigger": {
+        "title": "iMessage",
+        "mac": "Mac",
+        "any": "כל הודעה חדשה",
+        "chosen": "שיחות נבחרות",
+        "search": "חיפוש שיחה",
+        "noMatch": "לא נמצאה שיחה",
+        "prompt": "הוראות",
+        "promptPlaceholder": "לקרוא את התשובה, לעדכן את הכרטיס ואז לענות.",
+        "create": "ליצור טריגר",
+        "wakesOn": "מתעורר על",
+        "offTitle": "הודעות כבוי ב-{mac}",
+        "offHint": "אפשר להפעיל באפליקציה של אותו Mac, החשבון שלי › המחשב הזה.",
+        "offlineTitle": "{mac} לא מחובר",
+        "offlineHint": "השיחות יוצגו כשיחזור.",
+        "noMacTitle": "אין Mac מקושר",
+        "noMacHint": "יש לקשר את ה-Mac שמקבל את ההודעות שלך.",
+        "linkMac": "לקשר Mac",
+        "updateTitle": "{brand} דורש עדכון ב-{mac}",
+        "updateHint": "יש לעדכן את האפליקציה של אותו Mac.",
+        "pausedTitle": "{brand} מושהה ב-{mac}",
+        "pausedHint": "אפשר לחדש באפליקציה של אותו Mac.",
+        "permissionTitle": "{mac} לא יכול לקרוא את הודעות",
+        "permissionHint": "יש לאשר את {brand} בהגדרות המערכת שלו, גישה מלאה לדיסק.",
+        "unlinkedTitle": "ה-Mac הזה כבר לא מקושר",
+        "unlinkedHint": "יש לבחור Mac אחר, או לקשר אותו שוב.",
+        "unlinkedMac": "Mac לא מקושר",
+        "deleteDescription": "הודעות חדשות כבר לא מפעילות את העמית הזה.",
+        "noRuns": "עדיין אין הודעות",
+        "received": "התקבל iMessage",
+        "attachments": "{count, plural, one {קובץ מצורף אחד} two {שני קבצים מצורפים} other {# קבצים מצורפים}}"
     }
 }

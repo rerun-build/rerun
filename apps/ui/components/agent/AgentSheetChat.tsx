@@ -15,7 +15,8 @@ import { ALERT_STATUS, ERROR_STATUS } from '@/lib/board/attention'
 import { useBoardStore } from '@/stores/board.store'
 import { useSession } from '@/supabase/session/SessionProvider'
 import { AGENT_KIND_POLICY, FOREMAN_AGENT_ID } from '@rerun/contracts'
-import { useTranslations } from 'next-intl'
+import { formatContact } from '@rerun/i18n/format'
+import { useLocale, useTranslations } from 'next-intl'
 import { useEffect, useMemo, type ReactNode } from 'react'
 import { useHasChiefOfStaff } from '@/components/foreman/useHasChiefOfStaff'
 
@@ -49,6 +50,7 @@ type AgentSheetChatProps = {
 
 export function AgentSheetChat({ uid, active, onScreen, agentId, sessionId, sessionPending, onSessionCreated, initialRunId, arrival, focusMessageId, setup, onSetupSkipped, onOpenInstall, onRunFinished, onNewConversation, kind, title, threadFeed, generalReset, onOpenThread, aboveComposer, call }: AgentSheetChatProps) {
     const t = useTranslations('agent')
+    const locale = useLocale()
     const boardAgents = useBoardStore(s => s.agents)
     const spaces = useBoardStore(s => s.spaces)
     const tForeman = useTranslations('workspaceView.foreman')
@@ -109,7 +111,7 @@ export function AgentSheetChat({ uid, active, onScreen, agentId, sessionId, sess
     const body = useMemo(() => ({ source: 'builder' as const, ...(kind === 'general' && { kind }) }), [kind])
     const agentName = boardAgents.find(a => a.id === agentId)?.name ?? t('panelsShared.yourCoworker')
     // A thread keeps the default name until the hub has named it after its first message.
-    const composerPlaceholder = kind === 'general' || !sessionId || !title || title === NEW_THREAD_TITLE ? undefined : t('agentSheetChat.replyPlaceholder', { title })
+    const composerPlaceholder = kind === 'general' || !sessionId || !title || title === NEW_THREAD_TITLE ? undefined : t('agentSheetChat.replyPlaceholder', { title: formatContact(title, locale) })
 
     const opening = opener && <StartedByDivider agentId={opener.agentId} name={opener.name} />
 

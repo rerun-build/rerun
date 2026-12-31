@@ -3,6 +3,7 @@
 import { closestCenter, DndContext, MouseSensor, TouchSensor, useSensor, useSensors, type DragEndEvent } from '@dnd-kit/core'
 import { horizontalListSortingStrategy, SortableContext, useSortable } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
+import { formatContact } from '@rerun/i18n/format'
 import { BorderBeam } from '@rerun/ui'
 import { MOTION, ScrambleText, TRANSITION } from '@rerun/ui/motion'
 import { StatusDot, useScrollFade } from '@rerun/ui/primitives'
@@ -266,6 +267,7 @@ function ThreadTab({ tab, active, state, unseen, onSelect, onClose, onCloseOther
     const t = useTranslations('agent.openChatsTabs')
     const tRename = useTranslations('agent.sessionRename')
     const tList = useTranslations('agent.agentChatsList')
+    const locale = useLocale()
     const browser = use(RowContext).look === 'browser'
     const shownTitle = useRef<string | null>(null)
     const { id: sessionId, title } = tab
@@ -287,7 +289,7 @@ function ThreadTab({ tab, active, state, unseen, onSelect, onClose, onCloseOther
             {active && <ActiveFill />}
             <button type="button" onClick={onSelect} onDoubleClick={onRename} className="flex min-w-0 items-center gap-1.5 after:absolute after:-inset-x-0.5 after:inset-y-0 after:content-['']">
                 <TabStateMark state={state} />
-                <ScrambleText text={title} shown={shownTitle} readKey={titlesRead} className="max-w-[160px] truncate" />
+                <ScrambleText text={formatContact(title, locale)} shown={shownTitle} readKey={titlesRead} className="max-w-[160px] truncate" />
                 <UnseenDot unseen={unseen} />
             </button>
             <button

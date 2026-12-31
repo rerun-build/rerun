@@ -20,6 +20,7 @@ import { loadMemberInstructionsAction } from '@/app/api/_actions/member-instruct
 import { readMobileAppNudgeAction } from '@/app/api/_actions/mobile-app-nudge.actions'
 import { listPublishedAction } from '@/app/api/_actions/publish.actions'
 import { listMentionComputersAction } from '@/app/api/_actions/remote-computers.actions'
+import { listLinkedMacsAction, listMacChatsAction } from '@/app/api/_actions/messages-trigger.actions'
 import { listAgentThreadsAction, listArchivedAgentSessionsAction } from '@/app/api/_actions/session.actions'
 import { coworkerVaultAction, listVaultAction, vaultCatalogAction, vaultPaidAccountsAction } from '@/app/api/_actions/vault.actions'
 import { listAiConnectionsAction } from '@/app/api/_actions/workspace-connection.actions'
@@ -41,6 +42,8 @@ const BOOT_PARTS = {
     agentIdeas: () => loadAgentIdeasAction(),
     aiConnections: () => listAiConnectionsAction(),
     mentionComputers: () => listMentionComputersAction(),
+    linkedMacs: () => listLinkedMacsAction(),
+    macChats: (computerId: string) => listMacChatsAction(computerId),
     // With the id of the conversation on screen, kept in the list however far back it is.
     foremanConversations: (shown?: string) => listForemanConversationsAction(undefined, shown),
     foremanFiles: () => foremanEngineFilesAction(),

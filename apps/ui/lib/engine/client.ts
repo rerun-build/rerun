@@ -44,6 +44,7 @@ export {
     supportsMicrosoft,
     supportsHeldTrigger,
     supportsTriggerJwt,
+    supportsMessagesTrigger,
     supportsReadOnlyTrigger,
     supportsImportKeepOff,
     supportsImportDropCommands,

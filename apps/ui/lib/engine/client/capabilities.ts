@@ -39,6 +39,7 @@ import {
     ENGINE_CAPABILITY_MICROSOFT,
     ENGINE_CAPABILITY_HELD_TRIGGER,
     ENGINE_CAPABILITY_TRIGGER_JWT,
+    ENGINE_CAPABILITY_MESSAGES_TRIGGER,
     ENGINE_CAPABILITY_READ_ONLY_TRIGGER,
     ENGINE_CAPABILITY_IMPORT_KEEP_OFF,
     ENGINE_CAPABILITY_IMPORT_DROP_COMMANDS,
@@ -196,6 +197,7 @@ const CAPABILITY_CHECKS = {
     supportsHeldTrigger: ENGINE_CAPABILITY_HELD_TRIGGER,
     // A trigger may check its caller with a JWT: an older box refuses the whole write.
     supportsTriggerJwt: ENGINE_CAPABILITY_TRIGGER_JWT,
+    supportsMessagesTrigger: ENGINE_CAPABILITY_MESSAGES_TRIGGER,
     // A trigger call may ask for a run that only reads: an older box would run it with every tool.
     supportsReadOnlyTrigger: ENGINE_CAPABILITY_READ_ONLY_TRIGGER,
     // An imported copy may keep its routines or its webhooks off: an older box switches them all on.
@@ -276,6 +278,7 @@ export const {
     supportsCoworkerIntro,
     supportsHeldTrigger,
     supportsTriggerJwt,
+    supportsMessagesTrigger,
     supportsReadOnlyTrigger,
     supportsImportKeepOff,
     supportsImportDropCommands,

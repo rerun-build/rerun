@@ -121,6 +121,7 @@ export const triggerTools: Record<string, AccountToolHandler> = {
         const { agentId, slug, method: requested, body, query, contentType } = parseArgs(testTriggerArgs, args)
         const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'use', actor)
         const trigger = await engineGetTrigger(conn, engineAgentId, slug)
+        if (trigger.messages) throw new Error(`Trigger "${slug}" is started by the iMessages of a linked Mac: it has no URL to call. Test it by sending that Mac a message.`)
         const method = requested ?? trigger.methods[0] ?? 'POST'
 
         // Both of these would come back from the engine as a bare 404 or 405, which reads as

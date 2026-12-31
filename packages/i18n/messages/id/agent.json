@@ -173,7 +173,7 @@
         "error": "Kesalahan",
         "opener": {
             "schedule": "Eksekusi terjadwal · {name}",
-            "trigger": "Webhook · {name}",
+            "trigger": "Pemicu · {name}",
             "askedBy": "Diminta oleh {name}",
             "askedByUnknown": "Diminta oleh coworker lain",
             "started": "Memulai percakapan"
@@ -561,7 +561,7 @@
     },
     "agentPanelTriggers": {
         "emptyTitle": "Belum ada pemicu",
-        "emptyDescription": "Pemicu memberi coworker URL publik. Setiap kali layanan lain memanggilnya, coworker berjalan dengan payload yang diterima.",
+        "emptyDescription": "Pemicu menjalankan coworker Anda saat sesuatu terjadi: layanan lain memanggil URL-nya, atau pesan masuk ke Mac Anda.",
         "summary": "{methods} · {count, plural, other {# panggilan}}",
         "paused": "dijeda",
         "neverCalled": "Belum pernah dipanggil"
@@ -1128,7 +1128,7 @@
         },
         "triggers": {
             "label": "Pemicu",
-            "description": "URL publik yang memulai eksekusi saat dipanggil"
+            "description": "Yang memulai eksekusi sendiri: webhook, add-on, iMessage"
         },
         "tools": {
             "label": "Kemampuan",
@@ -1675,5 +1675,37 @@
         "sentBy": "{name} mengirimi Anda {count, plural, other {# coworker}}.",
         "sentBySomeone": "Seseorang mengirimi Anda {count, plural, other {# coworker}}.",
         "apps": "Aplikasi untuk dihubungkan"
+    },
+    "messagesTrigger": {
+        "title": "iMessage",
+        "mac": "Mac",
+        "any": "Setiap pesan baru",
+        "chosen": "Percakapan pilihan",
+        "search": "Cari percakapan",
+        "noMatch": "Percakapan tidak ditemukan",
+        "prompt": "Instruksi",
+        "promptPlaceholder": "Baca balasannya, perbarui tiket, lalu jawab.",
+        "create": "Buat pemicu",
+        "wakesOn": "Aktif saat",
+        "offTitle": "Pesan nonaktif di {mac}",
+        "offHint": "Aktifkan di aplikasi Mac itu, Akun saya › Komputer ini.",
+        "offlineTitle": "{mac} offline",
+        "offlineHint": "Percakapannya muncul setelah online lagi.",
+        "noMacTitle": "Belum ada Mac tertaut",
+        "noMacHint": "Tautkan Mac yang menerima pesan Anda.",
+        "linkMac": "Tautkan Mac",
+        "updateTitle": "{brand} perlu diperbarui di {mac}",
+        "updateHint": "Perbarui aplikasi di Mac itu.",
+        "pausedTitle": "{brand} dijeda di {mac}",
+        "pausedHint": "Lanjutkan di aplikasi Mac itu.",
+        "permissionTitle": "{mac} tidak bisa membaca Pesan",
+        "permissionHint": "Izinkan {brand} di Pengaturan Sistem Mac itu, Akses Disk Penuh.",
+        "unlinkedTitle": "Mac ini tidak lagi tertaut",
+        "unlinkedHint": "Pilih Mac lain, atau tautkan lagi.",
+        "unlinkedMac": "Mac tidak tertaut",
+        "deleteDescription": "Pesan baru tidak lagi menjalankan coworker ini.",
+        "noRuns": "Belum ada pesan",
+        "received": "iMessage diterima",
+        "attachments": "{count, plural, other {# lampiran}}"
     }
 }

@@ -298,6 +298,7 @@
     "updateScheduleFailed": "Nie udało się zmienić harmonogramu",
     "renameRoutineNeedsUpdate": "Zaktualizuj coworkera, aby zmieniać nazwy rutyn",
     "scriptRoutineNeedsUpdate": "Zaktualizuj coworkera, aby uruchamiać polecenia wg harmonogramu",
+    "messagesTriggerNeedsUpdate": "Maszyna twojego workspace nie może jeszcze uruchamiać coworkera z iMessage. Będzie mogła po następnej aktualizacji.",
     "everyWeeksRoutineNeedsUpdate": "Zaktualizuj coworkera, aby uruchamiać rutynę co kilka tygodni",
     "browserSitesNeedUpdate": "Maszyna twojego workspace nie ogranicza jeszcze przeglądarki do listy stron. Będzie to możliwe po aktualizacji.",
     "browserSettingNeedsUpdate": "Maszyna twojego workspace nie zmienia jeszcze obsługi cookies w przeglądarce. Będzie to możliwe po aktualizacji.",

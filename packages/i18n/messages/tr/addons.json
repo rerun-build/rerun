@@ -107,6 +107,7 @@
         "new": "Yeni",
         "newWebhook": "Webhook",
         "newAddon": "Eklenti olayı",
+        "newMessage": "iMessage",
         "instructions": "Talimatlar",
         "none": "Kapalı",
         "settings": "Ayarlar: {name}"

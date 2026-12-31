@@ -173,7 +173,7 @@
         "error": "Fehler",
         "opener": {
             "schedule": "Geplante Ausführung · {name}",
-            "trigger": "Webhook · {name}",
+            "trigger": "Auslöser · {name}",
             "askedBy": "Angefragt von {name}",
             "askedByUnknown": "Von einem anderen Coworker angefragt",
             "started": "Hat eine Unterhaltung gestartet"
@@ -561,7 +561,7 @@
     },
     "agentPanelTriggers": {
         "emptyTitle": "Noch keine Auslöser",
-        "emptyDescription": "Ein Auslöser gibt deinem Coworker eine öffentliche URL. Ruft ein anderer Dienst sie auf, läuft der Coworker mit den empfangenen Nutzdaten.",
+        "emptyDescription": "Ein Auslöser startet deinen Coworker, wenn etwas passiert: Ein anderer Dienst ruft seine URL auf oder eine Nachricht erreicht deinen Mac.",
         "summary": "{methods} · {count, plural, one {# Aufruf} other {# Aufrufe}}",
         "paused": "pausiert",
         "neverCalled": "Noch nie aufgerufen"
@@ -1128,7 +1128,7 @@
         },
         "triggers": {
             "label": "Auslöser",
-            "description": "Öffentliche URLs, die beim Aufruf eine Ausführung starten"
+            "description": "Was von selbst eine Ausführung startet: ein Webhook, ein Add-on, eine iMessage"
         },
         "tools": {
             "label": "Fähigkeiten",
@@ -1675,5 +1675,37 @@
         "sentBy": "{name} hat dir {count, plural, one {# Coworker} other {# Coworker}} geschickt.",
         "sentBySomeone": "Jemand hat dir {count, plural, one {# Coworker} other {# Coworker}} geschickt.",
         "apps": "Apps zum Verbinden"
+    },
+    "messagesTrigger": {
+        "title": "iMessage",
+        "mac": "Mac",
+        "any": "Jede neue Nachricht",
+        "chosen": "Ausgewählte Unterhaltungen",
+        "search": "Unterhaltung suchen",
+        "noMatch": "Keine Unterhaltung gefunden",
+        "prompt": "Anweisungen",
+        "promptPlaceholder": "Lies die Antwort, aktualisiere das Ticket und antworte dann.",
+        "create": "Auslöser erstellen",
+        "wakesOn": "Wacht auf bei",
+        "offTitle": "Nachrichten ist auf {mac} aus",
+        "offHint": "Aktiviere es in der App auf diesem Mac, Mein Konto › Dieser Computer.",
+        "offlineTitle": "{mac} ist offline",
+        "offlineHint": "Chats erscheinen, wenn er online ist.",
+        "noMacTitle": "Kein Mac verknüpft",
+        "noMacHint": "Verknüpfe den Mac, der deine Nachrichten empfängt.",
+        "linkMac": "Mac verknüpfen",
+        "updateTitle": "{brand} braucht ein Update auf {mac}",
+        "updateHint": "Aktualisiere die App auf diesem Mac.",
+        "pausedTitle": "{brand} ist auf {mac} pausiert",
+        "pausedHint": "Setze es in der App auf diesem Mac fort.",
+        "permissionTitle": "{mac} kann Nachrichten nicht lesen",
+        "permissionHint": "Erlaube {brand} in dessen Systemeinstellungen, Festplattenvollzugriff.",
+        "unlinkedTitle": "Dieser Mac ist nicht mehr verknüpft",
+        "unlinkedHint": "Wähle einen anderen Mac oder verknüpfe ihn neu.",
+        "unlinkedMac": "Nicht verknüpfter Mac",
+        "deleteDescription": "Neue Nachrichten starten diesen Coworker nicht mehr.",
+        "noRuns": "Noch keine Nachricht",
+        "received": "iMessage erhalten",
+        "attachments": "{count, plural, one {# Anhang} other {# Anhänge}}"
     }
 }

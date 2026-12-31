@@ -173,7 +173,7 @@
         "error": "Fout",
         "opener": {
             "schedule": "Geplande run · {name}",
-            "trigger": "Webhook · {name}",
+            "trigger": "Trigger · {name}",
             "askedBy": "Gevraagd door {name}",
             "askedByUnknown": "Gevraagd door een andere coworker",
             "started": "Heeft een gesprek gestart"
@@ -561,7 +561,7 @@
     },
     "agentPanelTriggers": {
         "emptyTitle": "Nog geen triggers",
-        "emptyDescription": "Een trigger geeft je coworker een openbare URL. Zodra een andere dienst die aanroept, draait de coworker met de payload die hij ontving.",
+        "emptyDescription": "Een trigger start je coworker wanneer er iets gebeurt: een andere dienst roept zijn URL aan, of er komt een bericht binnen op je Mac.",
         "summary": "{methods} · {count, plural, one {# aanroep} other {# aanroepen}}",
         "paused": "gepauzeerd",
         "neverCalled": "Nog nooit aangeroepen"
@@ -1128,7 +1128,7 @@
         },
         "triggers": {
             "label": "Triggers",
-            "description": "Openbare URL's die bij aanroep een run starten"
+            "description": "Wat zelf een run start: een webhook, een add-on, een iMessage"
         },
         "tools": {
             "label": "Mogelijkheden",
@@ -1675,5 +1675,37 @@
         "sentBy": "{name} heeft je {count, plural, one {# coworker} other {# coworkers}} gestuurd.",
         "sentBySomeone": "Iemand heeft je {count, plural, one {# coworker} other {# coworkers}} gestuurd.",
         "apps": "Te koppelen apps"
+    },
+    "messagesTrigger": {
+        "title": "iMessage",
+        "mac": "Mac",
+        "any": "Elk nieuw bericht",
+        "chosen": "Gekozen gesprekken",
+        "search": "Gesprek zoeken",
+        "noMatch": "Geen gesprek gevonden",
+        "prompt": "Instructies",
+        "promptPlaceholder": "Lees het antwoord, werk het ticket bij en antwoord dan.",
+        "create": "Trigger aanmaken",
+        "wakesOn": "Start bij",
+        "offTitle": "Berichten staat uit op {mac}",
+        "offHint": "Zet het aan in de app op die Mac, Mijn account › Deze computer.",
+        "offlineTitle": "{mac} is offline",
+        "offlineHint": "De gesprekken verschijnen zodra die weer online is.",
+        "noMacTitle": "Geen Mac gekoppeld",
+        "noMacHint": "Koppel de Mac die je berichten ontvangt.",
+        "linkMac": "Mac koppelen",
+        "updateTitle": "{brand} heeft een update nodig op {mac}",
+        "updateHint": "Werk de app op die Mac bij.",
+        "pausedTitle": "{brand} is gepauzeerd op {mac}",
+        "pausedHint": "Hervat het in de app op die Mac.",
+        "permissionTitle": "{mac} kan Berichten niet lezen",
+        "permissionHint": "Sta {brand} toe in Systeeminstellingen, Volledige schijftoegang.",
+        "unlinkedTitle": "Deze Mac is niet meer gekoppeld",
+        "unlinkedHint": "Kies een andere Mac of koppel deze opnieuw.",
+        "unlinkedMac": "Ontkoppelde Mac",
+        "deleteDescription": "Nieuwe berichten starten deze coworker niet meer.",
+        "noRuns": "Nog geen bericht",
+        "received": "iMessage ontvangen",
+        "attachments": "{count, plural, one {# bijlage} other {# bijlagen}}"
     }
 }

@@ -107,6 +107,7 @@
         "new": "Baru",
         "newWebhook": "Webhook",
         "newAddon": "Peristiwa add-on",
+        "newMessage": "iMessage",
         "instructions": "Instruksi",
         "none": "Nonaktif",
         "settings": "Pengaturan {name}"

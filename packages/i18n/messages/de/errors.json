@@ -298,6 +298,7 @@
     "updateScheduleFailed": "Zeitplan konnte nicht aktualisiert werden",
     "renameRoutineNeedsUpdate": "Aktualisiere diesen Coworker, um seine Routinen umzubenennen",
     "scriptRoutineNeedsUpdate": "Aktualisiere diesen Coworker, um geplante Befehle auszuführen",
+    "messagesTriggerNeedsUpdate": "Die Maschine deines Workspace kann noch keinen Coworker über iMessage starten. Mit dem nächsten Update geht das.",
     "everyWeeksRoutineNeedsUpdate": "Aktualisiere diesen Coworker, um eine Routine alle paar Wochen auszuführen",
     "browserSitesNeedUpdate": "Die Maschine deines Workspace kann den Browser noch nicht auf eine Liste von Websites beschränken. Mit dem nächsten Update geht es.",
     "browserSettingNeedsUpdate": "Die Maschine deines Workspace kann noch nicht ändern, wie ihr Browser mit Cookies umgeht. Mit dem nächsten Update geht es.",

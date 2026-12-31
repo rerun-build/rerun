@@ -1,6 +1,6 @@
 import { loadMessages } from '@rerun/i18n/messages'
 import { languageName, localeDirection, localeNativeName, matchLocale, parseAcceptLanguage, resolveLocale } from '@rerun/i18n'
-import { formatBytes, formatClock, formatDuration, formatPlaybackClock, formatNumber, longDate, messageDayLabel, shortDate, shortRelativeTime, shortUntil, timeAgo } from '@rerun/i18n/format'
+import { formatBytes, formatClock, formatContact, formatDuration, formatPlaybackClock, formatNumber, longDate, messageDayLabel, shortDate, shortRelativeTime, shortUntil, timeAgo } from '@rerun/i18n/format'
 import { pseudoLocalize } from '@rerun/i18n/pseudo'
 import { mergeMessages } from '@rerun/i18n'
 import { describe, expect, it } from 'vitest'
@@ -153,6 +153,13 @@ describe('format', () => {
         expect(formatNumber(29, 'fr', { style: 'currency', currency: 'USD' }).startsWith('\u2066')).toBe(false)
         expect(plain(formatBytes(1536, 'ar'))).toMatch(/1[.,٫]5/)
         expect(longDate('2026-03-05T12:00:00Z', 'ar')).toMatch(/2026/)
+    })
+
+    it('keeps a phone number in order where text reads from right to left, and leaves a name alone', () => {
+        expect(formatContact('+1 555 010 0001', 'ar')).toBe('\u2066+1 555 010 0001\u2069')
+        expect(formatContact('+1 555 010 0001', 'fr')).toBe('+1 555 010 0001')
+        expect(formatContact('ליאור', 'he')).toBe('ליאור')
+        expect(formatContact('Marie Laurent', 'ar')).toBe('Marie Laurent')
     })
 
     it('speaks French and Spanish', () => {

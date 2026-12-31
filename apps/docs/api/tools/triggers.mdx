@@ -7,7 +7,7 @@ A trigger gives a coworker a public URL. Whoever calls it starts a run. See [Web
 
 ## list_triggers
 
-Lists a coworker triggers in full: `slug`, `name`, `description`, `body`, accepted `methods`, `enabled`, the `connectionId`, `model` and `effort` of its own when it has them, `fireCount`, `lastFiredAt`, and `url`, the public webhook address to paste into the other service.
+Lists a coworker triggers in full: `slug`, `name`, `description`, `body`, accepted `methods`, `enabled`, the `connectionId`, `model` and `effort` of its own when it has them, `fireCount`, `lastFiredAt`, and `url`, the public webhook address to paste into the other service. An [iMessage trigger](/agents/automations#wake-on-an-imessage) is listed too, with `url` set to `null`: it is created in the app, and calling it is refused.
 
 <ParamField body="agentId" type="string" required />
 

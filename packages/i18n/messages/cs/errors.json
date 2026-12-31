@@ -298,6 +298,7 @@
     "updateScheduleFailed": "Nepodařilo se aktualizovat plán",
     "renameRoutineNeedsUpdate": "Chceš přejmenovat rutiny? Aktualizuj tohoto kolegu",
     "scriptRoutineNeedsUpdate": "Chceš spouštět příkazy podle plánu? Aktualizuj tohoto kolegu",
+    "messagesTriggerNeedsUpdate": "Stroj tvého pracovního prostoru zatím neumí spustit kolegu z iMessage. Bude to umět po příští aktualizaci.",
     "everyWeeksRoutineNeedsUpdate": "Chceš spouštět rutinu jednou za několik týdnů? Aktualizuj tohoto kolegu",
     "browserSitesNeedUpdate": "Stroj tvého pracovního prostoru zatím neumí omezit prohlížeč na seznam webů. Půjde to po jeho další aktualizaci.",
     "browserSettingNeedsUpdate": "Stroj tvého pracovního prostoru zatím neumí změnit, jak jeho prohlížeč zachází s cookies. Půjde to po jeho další aktualizaci.",

@@ -298,6 +298,7 @@
     "updateScheduleFailed": "スケジュールを更新できませんでした",
     "renameRoutineNeedsUpdate": "ルーティンの名前を変更するには、このコワーカーをアップデートしてください",
     "scriptRoutineNeedsUpdate": "スケジュールでコマンドを実行するには、このコワーカーをアップデートしてください",
+    "messagesTriggerNeedsUpdate": "ワークスペースのマシンは、まだiMessageからコワーカーを開始できません。次の更新で対応します。",
     "everyWeeksRoutineNeedsUpdate": "数週間ごとにルーティンを実行するには、このコワーカーをアップデートしてください",
     "browserSitesNeedUpdate": "このワークスペースのマシンは、まだブラウザをサイトのリストに制限できません。次回のアップデートで可能になります。",
     "browserSettingNeedsUpdate": "このワークスペースのマシンは、まだブラウザの Cookie の扱いを変更できません。次回のアップデートで可能になります。",

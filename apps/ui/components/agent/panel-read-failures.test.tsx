@@ -26,6 +26,7 @@ vi.mock('@/app/api/_actions/data-views.actions', () => ({}))
 vi.mock('@/app/api/_actions/file.actions', () => ({}))
 vi.mock('@/app/api/_actions/foreman-checkins.actions', () => ({}))
 vi.mock('@/app/api/_actions/foreman-conversation.actions', () => ({}))
+vi.mock('@/app/api/_actions/messages-trigger.actions', () => ({}))
 vi.mock('@/app/api/_actions/publish.actions', () => ({}))
 vi.mock('@/app/api/_actions/services.actions', () => ({}))
 vi.mock('@/app/api/_actions/vault.actions', () => ({}))
@@ -73,6 +74,7 @@ const { AgentPanelMemories } = await import('./AgentPanelMemories')
 const { AgentPanelScheduled } = await import('./AgentPanelScheduled')
 const { AgentPanelServices } = await import('./AgentPanelServices')
 const { AgentPanelTriggers } = await import('./AgentPanelTriggers')
+const { MessagesTriggerEditor } = await import('./messages-trigger/MessagesTriggerEditor')
 const { CoworkerEmail } = await import('./email/CoworkerEmail')
 const { AgentPublishedPanel } = await import('@/components/published/AgentPublishedPanel')
 const { ForemanCheckinsRow, ForemanCheckinsScreen } = await import('@/components/foreman/ForemanCheckins')
@@ -102,6 +104,8 @@ const HEALTHY: Record<string, unknown> = {
     workspaceRoutines: { routines: [routine], canRename: true },
     agentOutcomes: {},
     agentTriggers: [{ slug: 'lead', name: 'New lead', enabled: true, methods: ['POST'], fireCount: 2, lastFiredAt: null }],
+    linkedMacs: { open: true, macs: [{ id: 'mac1', name: 'Studio', manageable: true }], engineTooOld: false },
+    macChats: { state: 'ready', chats: [] },
     agentMemories: [{ id: 'm1', content: 'Prefers short answers' }],
     memoryRecall: [{ id: 'm2', content: 'Works from Lyon' }],
     foremanCheckins: { available: true, proactive: { enabled: true, connectionId: null, model: null }, nextAt: null, checkins: [], canClear: true },
@@ -137,6 +141,8 @@ const SCREENS: Screen[] = [
     { screen: 'Routines of the Chief of Staff', render: () => h(ForemanRoutines, { docked: true }), read: 'workspaceRoutines', content: 'Morning digest' },
     { screen: 'Triggers', render: () => h(AgentPanelTriggers, { agentId, agentName: 'Scout', onOpenSession: () => {} }), read: 'agentTriggers', content: 'New lead', empty: 'No triggers' },
     { screen: 'Triggers, its add-ons', render: () => h(AgentPanelTriggers, { agentId, agentName: 'Scout', onOpenSession: () => {} }), read: 'addons', content: 'Slack', empty: 'No triggers' },
+    { screen: 'New iMessage trigger, its Macs', render: () => h(MessagesTriggerEditor, { agentId, onDone: () => {}, onBack: () => {} }), read: 'linkedMacs', content: 'Any new message', empty: 'No Mac linked' },
+    { screen: 'New iMessage trigger, its conversations', render: () => h(MessagesTriggerEditor, { agentId, onDone: () => {}, onBack: () => {} }), read: 'macChats', content: 'Any new message' },
     { screen: 'Memories', render: () => h(AgentPanelMemories, { agentId }), read: 'agentMemories', content: 'Prefers short answers', empty: 'No memories yet' },
     { screen: 'Check-ins', render: () => h(ForemanCheckinsScreen, { name: 'Chief of Staff', avatar: null, onBack: () => {}, onClose: () => {} }), read: 'foremanCheckins', content: 'Check in now' },
     { screen: 'E-mail', render: () => h(CoworkerEmail, { agentId: randomUuid(), name: 'Scout' }), read: 'agentEmail', content: 'scout@mail.test' },

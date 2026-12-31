@@ -173,7 +173,7 @@
         "error": "خطأ",
         "opener": {
             "schedule": "تشغيل مجدول · {name}",
-            "trigger": "عبر Webhook · {name}",
+            "trigger": "المشغّل · {name}",
             "askedBy": "طلبها {name}",
             "askedByUnknown": "طلبها زميل آخر",
             "started": "بدأ محادثة"
@@ -561,7 +561,7 @@
     },
     "agentPanelTriggers": {
         "emptyTitle": "لا توجد مشغّلات بعد",
-        "emptyDescription": "يمنح المشغّل زميلك رابط URL عامًا. كلما استدعته خدمة أخرى، يعمل الزميل بالبيانات التي تلقاها.",
+        "emptyDescription": "يبدأ المشغّل زميلك عند حدوث شيء: خدمة أخرى تستدعي URL الخاص به، أو رسالة تصل إلى جهاز Mac لديك.",
         "summary": "{methods} · {count, plural, zero {# استدعاء} one {استدعاء واحد} two {استدعاءان} few {# استدعاءات} many {# استدعاءً} other {# استدعاء}}",
         "paused": "متوقف",
         "neverCalled": "لم يُستدعَ بعد"
@@ -1128,7 +1128,7 @@
         },
         "triggers": {
             "label": "المشغّلات",
-            "description": "روابط URL عامة تبدأ تشغيلًا عند استدعائها"
+            "description": "ما يبدأ تشغيلًا من تلقاء نفسه: webhook أو إضافة أو iMessage"
         },
         "tools": {
             "label": "القدرات",
@@ -1675,5 +1675,37 @@
         "sentBy": "{count, plural, zero {أرسل إليك {name} # زميل.} one {أرسل إليك {name} زميلًا واحدًا.} two {أرسل إليك {name} زميلين.} few {أرسل إليك {name} # زملاء.} many {أرسل إليك {name} # زميلًا.} other {أرسل إليك {name} # زميل.}}",
         "sentBySomeone": "{count, plural, zero {أرسل إليك شخص ما # زميل.} one {أرسل إليك شخص ما زميلًا واحدًا.} two {أرسل إليك شخص ما زميلين.} few {أرسل إليك شخص ما # زملاء.} many {أرسل إليك شخص ما # زميلًا.} other {أرسل إليك شخص ما # زميل.}}",
         "apps": "تطبيقات للربط"
+    },
+    "messagesTrigger": {
+        "title": "iMessage",
+        "mac": "Mac",
+        "any": "أي رسالة جديدة",
+        "chosen": "محادثات مختارة",
+        "search": "ابحث عن محادثة",
+        "noMatch": "لا توجد محادثة",
+        "prompt": "التعليمات",
+        "promptPlaceholder": "اقرأ الرد وحدّث التذكرة ثم أجب.",
+        "create": "إنشاء المشغّل",
+        "wakesOn": "يستيقظ عند",
+        "offTitle": "الرسائل متوقفة على {mac}",
+        "offHint": "شغّلها من التطبيق على ذلك الـ Mac، حسابي › هذا الجهاز.",
+        "offlineTitle": "{mac} غير متصل",
+        "offlineHint": "تظهر محادثاته بعد عودته.",
+        "noMacTitle": "لا يوجد Mac مرتبط",
+        "noMacHint": "اربط جهاز Mac الذي يستقبل رسائلك.",
+        "linkMac": "ربط Mac",
+        "updateTitle": "يحتاج {brand} إلى تحديث على {mac}",
+        "updateHint": "حدّث التطبيق على ذلك الـ Mac.",
+        "pausedTitle": "{brand} متوقف مؤقتًا على {mac}",
+        "pausedHint": "استأنفه من التطبيق على ذلك الـ Mac.",
+        "permissionTitle": "يتعذّر على {mac} قراءة الرسائل",
+        "permissionHint": "اسمح لـ {brand} في إعدادات نظامه، الوصول الكامل إلى القرص.",
+        "unlinkedTitle": "لم يعد هذا الـ Mac مرتبطًا",
+        "unlinkedHint": "اختر Mac آخر، أو اربطه من جديد.",
+        "unlinkedMac": "Mac غير مرتبط",
+        "deleteDescription": "لن تبدأ الرسائل الجديدة هذا الزميل بعد الآن.",
+        "noRuns": "لا توجد رسائل بعد",
+        "received": "وصلت رسالة iMessage",
+        "attachments": "{count, plural, zero {# مرفق} one {مرفق واحد} two {مرفقان} few {# مرفقات} many {# مرفقًا} other {# مرفق}}"
     }
 }

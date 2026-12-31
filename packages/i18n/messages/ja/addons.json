@@ -107,6 +107,7 @@
         "new": "新規",
         "newWebhook": "Webhook",
         "newAddon": "アドオンのイベント",
+        "newMessage": "iMessage",
         "instructions": "指示",
         "none": "オフ",
         "settings": "{name}の設定"

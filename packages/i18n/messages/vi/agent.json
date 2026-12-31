@@ -173,7 +173,7 @@
         "error": "Lỗi",
         "opener": {
             "schedule": "Lượt chạy theo lịch · {name}",
-            "trigger": "Webhook · {name}",
+            "trigger": "Trigger · {name}",
             "askedBy": "Được {name} yêu cầu",
             "askedByUnknown": "Được một coworker khác yêu cầu",
             "started": "Đã bắt đầu một cuộc trò chuyện"
@@ -561,7 +561,7 @@
     },
     "agentPanelTriggers": {
         "emptyTitle": "Chưa có trigger nào",
-        "emptyDescription": "Trigger cấp cho coworker một URL công khai. Mỗi khi một dịch vụ khác gọi đến, coworker sẽ chạy với payload nhận được.",
+        "emptyDescription": "Trigger khởi động coworker khi có việc xảy ra: một dịch vụ khác gọi URL của nó, hoặc có tin nhắn đến Mac của bạn.",
         "summary": "{methods} · {count, plural, other {# lượt gọi}}",
         "paused": "tạm dừng",
         "neverCalled": "Chưa được gọi lần nào"
@@ -1128,7 +1128,7 @@
         },
         "triggers": {
             "label": "Trigger",
-            "description": "Các URL công khai khởi động một lượt chạy khi được gọi"
+            "description": "Những gì tự bắt đầu lượt chạy: webhook, tiện ích bổ sung, iMessage"
         },
         "tools": {
             "label": "Khả năng",
@@ -1675,5 +1675,37 @@
         "sentBy": "{name} đã gửi cho bạn {count, plural, other {# coworker}}.",
         "sentBySomeone": "Ai đó đã gửi cho bạn {count, plural, other {# coworker}}.",
         "apps": "Ứng dụng cần kết nối"
+    },
+    "messagesTrigger": {
+        "title": "iMessage",
+        "mac": "Mac",
+        "any": "Mọi tin nhắn mới",
+        "chosen": "Cuộc trò chuyện đã chọn",
+        "search": "Tìm cuộc trò chuyện",
+        "noMatch": "Không tìm thấy trò chuyện",
+        "prompt": "Hướng dẫn",
+        "promptPlaceholder": "Đọc phản hồi, cập nhật ticket, rồi trả lời.",
+        "create": "Tạo trigger",
+        "wakesOn": "Thức dậy khi có",
+        "offTitle": "Tin nhắn đang tắt trên {mac}",
+        "offHint": "Bật trong ứng dụng trên Mac đó, Tài khoản của tôi › Máy tính này.",
+        "offlineTitle": "{mac} đang ngoại tuyến",
+        "offlineHint": "Các cuộc trò chuyện sẽ hiện khi máy trực tuyến lại.",
+        "noMacTitle": "Chưa liên kết Mac nào",
+        "noMacHint": "Liên kết chiếc Mac nhận tin nhắn của bạn.",
+        "linkMac": "Liên kết Mac",
+        "updateTitle": "Cần cập nhật {brand} trên {mac}",
+        "updateHint": "Cập nhật ứng dụng trên Mac đó.",
+        "pausedTitle": "{brand} đang tạm dừng trên {mac}",
+        "pausedHint": "Tiếp tục trong ứng dụng trên Mac đó.",
+        "permissionTitle": "{mac} không đọc được Tin nhắn",
+        "permissionHint": "Cho phép {brand}: Truy cập toàn bộ ổ đĩa.",
+        "unlinkedTitle": "Mac này không còn được liên kết",
+        "unlinkedHint": "Chọn Mac khác, hoặc liên kết lại.",
+        "unlinkedMac": "Mac đã hủy liên kết",
+        "deleteDescription": "Tin nhắn mới sẽ không còn khởi động coworker này.",
+        "noRuns": "Chưa có tin nhắn nào",
+        "received": "Đã nhận iMessage",
+        "attachments": "{count, plural, other {# tệp đính kèm}}"
     }
 }

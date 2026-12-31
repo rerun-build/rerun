@@ -173,7 +173,7 @@
         "error": "エラー",
         "opener": {
             "schedule": "スケジュール実行 · {name}",
-            "trigger": "Webhook · {name}",
+            "trigger": "トリガー · {name}",
             "askedBy": "{name}からの依頼",
             "askedByUnknown": "別のコワーカーからの依頼",
             "started": "会話を開始しました"
@@ -561,7 +561,7 @@
     },
     "agentPanelTriggers": {
         "emptyTitle": "トリガーはまだありません",
-        "emptyDescription": "トリガーはコワーカーに公開URLを与えます。他のサービスがそのURLを呼び出すたびに、受け取ったペイロードでコワーカーが実行されます。",
+        "emptyDescription": "トリガーは、何かが起きるとコワーカーを開始します。他のサービスがそのURLを呼び出す、またはMacにメッセージが届くと開始します。",
         "summary": "{methods} · {count, plural, other {#回の呼び出し}}",
         "paused": "一時停止中",
         "neverCalled": "まだ呼び出されていません"
@@ -1128,7 +1128,7 @@
         },
         "triggers": {
             "label": "トリガー",
-            "description": "呼び出されると実行を開始する公開URL"
+            "description": "実行を自動で開始するもの：webhook、アドオン、iMessage"
         },
         "tools": {
             "label": "機能",
@@ -1675,5 +1675,37 @@
         "sentBy": "{count, plural, other {{name}さんから#人のコワーカーが届きました。}}",
         "sentBySomeone": "{count, plural, other {#人のコワーカーが届きました。}}",
         "apps": "接続するアプリ"
+    },
+    "messagesTrigger": {
+        "title": "iMessage",
+        "mac": "Mac",
+        "any": "すべての新着メッセージ",
+        "chosen": "選択した会話",
+        "search": "会話を検索",
+        "noMatch": "会話が見つかりません",
+        "prompt": "指示",
+        "promptPlaceholder": "返信を読み、チケットを更新してから回答してください。",
+        "create": "トリガーを作成",
+        "wakesOn": "起動条件",
+        "offTitle": "{mac}でメッセージがオフです",
+        "offHint": "そのMacのアプリでオンにしてください（マイアカウント › このコンピューター）。",
+        "offlineTitle": "{mac}はオフラインです",
+        "offlineHint": "オンラインに戻ると会話が表示されます。",
+        "noMacTitle": "リンクされたMacがありません",
+        "noMacHint": "メッセージを受信するMacをリンクしてください。",
+        "linkMac": "Macをリンク",
+        "updateTitle": "{mac}の{brand}は更新が必要です",
+        "updateHint": "そのMacのアプリを更新してください。",
+        "pausedTitle": "{mac}の{brand}は一時停止中です",
+        "pausedHint": "そのMacのアプリで再開してください。",
+        "permissionTitle": "{mac}はメッセージを読み取れません",
+        "permissionHint": "そのMacのシステム設定の「フルディスクアクセス」で{brand}を許可してください。",
+        "unlinkedTitle": "このMacはリンクされていません",
+        "unlinkedHint": "別のMacを選ぶか、もう一度リンクしてください。",
+        "unlinkedMac": "リンク解除されたMac",
+        "deleteDescription": "新着メッセージでこのコワーカーは開始されなくなります。",
+        "noRuns": "メッセージはまだありません",
+        "received": "iMessageを受信",
+        "attachments": "{count, plural, other {#件の添付ファイル}}"
     }
 }

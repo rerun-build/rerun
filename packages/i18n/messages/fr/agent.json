@@ -173,7 +173,7 @@
         "error": "Erreur",
         "opener": {
             "schedule": "Exécution planifiée · {name}",
-            "trigger": "Webhook · {name}",
+            "trigger": "Trigger · {name}",
             "askedBy": "Demandé par {name}",
             "askedByUnknown": "Demandé par un autre coworker",
             "started": "A démarré une conversation"
@@ -561,7 +561,7 @@
     },
     "agentPanelTriggers": {
         "emptyTitle": "Aucun trigger pour l'instant",
-        "emptyDescription": "Un trigger donne à votre coworker une URL publique. Chaque fois qu'un autre service l'appelle, le coworker se lance avec les données reçues.",
+        "emptyDescription": "Un trigger lance votre coworker quand il se passe quelque chose : un autre service appelle son URL, ou un message arrive sur votre Mac.",
         "summary": "{methods} · {count, plural, one {# appel} other {# appels}}",
         "paused": "en pause",
         "neverCalled": "Jamais appelé"
@@ -1128,7 +1128,7 @@
         },
         "triggers": {
             "label": "Déclencheurs",
-            "description": "URL publiques qui lancent une exécution quand on les appelle"
+            "description": "Ce qui lance une exécution tout seul : un webhook, un add-on, un iMessage"
         },
         "tools": {
             "label": "Capacités",
@@ -1675,5 +1675,37 @@
         "sentBy": "{name} vous a envoyé {count, plural, one {# coworker} other {# coworkers}}.",
         "sentBySomeone": "Quelqu'un vous a envoyé {count, plural, one {# coworker} other {# coworkers}}.",
         "apps": "Apps à connecter"
+    },
+    "messagesTrigger": {
+        "title": "iMessage",
+        "mac": "Mac",
+        "any": "Tout nouveau message",
+        "chosen": "Conversations choisies",
+        "search": "Rechercher une conversation",
+        "noMatch": "Aucune conversation trouvée",
+        "prompt": "Instructions",
+        "promptPlaceholder": "Lisez la réponse, mettez à jour le ticket, puis répondez.",
+        "create": "Créer le trigger",
+        "wakesOn": "Se réveille sur",
+        "offTitle": "Messages est désactivé sur {mac}",
+        "offHint": "Activez-le dans l'app de ce Mac, Mon compte › Cet ordinateur.",
+        "offlineTitle": "{mac} est hors ligne",
+        "offlineHint": "Ses conversations s'affichent à son retour.",
+        "noMacTitle": "Aucun Mac lié",
+        "noMacHint": "Liez le Mac qui reçoit vos messages.",
+        "linkMac": "Lier un Mac",
+        "updateTitle": "{brand} doit être mis à jour sur {mac}",
+        "updateHint": "Mettez à jour l'app de ce Mac.",
+        "pausedTitle": "{brand} est en pause sur {mac}",
+        "pausedHint": "Réactivez-le dans l'app de ce Mac.",
+        "permissionTitle": "{mac} ne peut pas lire Messages",
+        "permissionHint": "Autorisez {brand} dans ses Réglages Système, Accès complet au disque.",
+        "unlinkedTitle": "Ce Mac n'est plus lié",
+        "unlinkedHint": "Choisissez un autre Mac, ou liez-le à nouveau.",
+        "unlinkedMac": "Mac délié",
+        "deleteDescription": "Les nouveaux messages ne lancent plus ce coworker.",
+        "noRuns": "Aucun message",
+        "received": "iMessage reçu",
+        "attachments": "{count, plural, one {# pièce jointe} other {# pièces jointes}}"
     }
 }

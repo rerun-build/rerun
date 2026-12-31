@@ -5,7 +5,7 @@ description: "Make a coworker run on a schedule, or on an event from another ser
 
 import { Shot } from '/snippets/media.jsx'
 
-A coworker that only answers when you write to it is a chatbot. Two things make it a worker: scheduled tasks and webhook triggers. Both live on the coworker's **Routines** screen: open the coworker card, then **Routines**, and pick the **Scheduled** or the **Triggers** tab.
+A coworker that only answers when you write to it is a chatbot. Two things make it a worker: scheduled tasks and triggers. Both live on the coworker's **Routines** screen: open the coworker card, then **Routines**, and pick the **Scheduled** or the **Triggers** tab.
 
 ```mermaid
 flowchart LR
@@ -13,12 +13,13 @@ flowchart LR
   schedule["Scheduled task<br/>a schedule or one date"] --> run
   trigger["Webhook trigger<br/>a call to its URL"] --> run
   wake["Wake event<br/>LinkedIn Pro, WhatsApp Pro"] --> run
+  message["iMessage<br/>received on a linked Mac"] --> run
   run["Run"] --> done(["Done"])
   run -.->|question or approval| needs["Needs you"]
   needs -.->|your answer| run
 ```
 
-Every automated run opens a conversation of its own, so it never lands in the middle of your conversation. There are two exceptions. A trigger with a [Conversation key](/api/webhooks#one-conversation-per-issue) runs every call about the same piece of work, like one GitHub issue, in one shared conversation. A task a coworker set up in a chat as its follow-up runs in that chat ([Follow-ups in the chat](#follow-ups-in-the-chat)). Open **Conversations** from the pill at the top left of the coworker panel and pick the task or the trigger under **Automations** to see its runs: a scheduled run opens with **Scheduled run** and the task's name (**Scheduled run · Daily digest**), a webhook run with **Webhook received** and the trigger's name. Click that name to see the task or the trigger as it is now: whether it is active, when it runs or its URL, its last run and its instruction. **Open in Scheduled** or **Open in Triggers** takes you to its settings to change it. Every run is also recorded on the **Activity** screen, in **Monitoring** and **Logs**.
+Every automated run opens a conversation of its own, so it never lands in the middle of your conversation. There are three exceptions. An [iMessage trigger](#wake-on-an-imessage) keeps one conversation per person or group. A trigger with a [Conversation key](/api/webhooks#one-conversation-per-issue) runs every call about the same piece of work, like one GitHub issue, in one shared conversation. A task a coworker set up in a chat as its follow-up runs in that chat ([Follow-ups in the chat](#follow-ups-in-the-chat)). Open **Conversations** from the pill at the top left of the coworker panel and pick the task or the trigger under **Automations** to see its runs: a scheduled run opens with **Scheduled run** and the task's name (**Scheduled run · Daily digest**), a webhook run with **Webhook received** and the trigger's name. Click that name to see the task or the trigger as it is now: whether it is active, when it runs or its URL, its last run and its instruction. **Open in Scheduled** or **Open in Triggers** takes you to its settings to change it. Every run is also recorded on the **Activity** screen, in **Monitoring** and **Logs**.
 
 When the Claude, ChatGPT, Grok, Google AI or Kimi Code plan of the coworker hit its usage limit and no [backup](/agents/configure#backups) is free, a scheduled task does not start and waits for the reset. A webhook call is never lost: its run starts, pauses on the limit and carries on by itself once the plan is back.
 
@@ -184,6 +185,17 @@ A coworker can rewrite the prompt of such a trigger, but not pause, delete or ch
 
 On a WhatsApp number the team shares, **Who answers** can send each sender to one coworker: a message then wakes only the coworker of the person who wrote, instead of every coworker with **New message** on. Each coworker can also be woken only by the chats it reads, by keywords or by kinds of message. See [One WhatsApp number for the team](/agents/apps#one-whatsapp-number-for-the-team).
 
+### Wake on an iMessage
+
+A coworker can start as soon as a message reaches Messages on a [linked Mac](/computers#start-a-coworker-on-a-new-message). On the **Triggers** tab, click **New**, then **iMessage**. Pick the Mac when you have several, choose what wakes it up, write the **Instructions**, then **Create trigger**:
+
+- **Any new message**: every iMessage, from people you never wrote with included. An SMS does not start it.
+- **Chosen conversations**: only the ones you check, up to 100, whether the message comes as an iMessage, an SMS or an RCS message.
+
+The coworker gets the message and who wrote it. Each person or group has its own conversation in Rerun, named after them, and a message that comes while the coworker is still working there waits for its turn. To answer, the coworker sends the message like any other change on your Mac, by the computer's [approval mode](/computers#approvals).
+
+Setting one up takes a role that uses the workspace's computers, the right to edit the coworker, and to manage the Mac: you linked it, or your role manages the computers. Whoever sees the coworker sees the messages that start it. The trigger has no URL, and a coworker cannot create or change one. It stays behind when the coworker is shared, duplicated or exported.
+
 ### Which one to use
 
 | You want | Use |
@@ -192,6 +204,7 @@ On a WhatsApp number the team shares, **Who answers** can send each sender to on
 | Something when another service says so | A trigger |
 | Something once, at a date | A one-off scheduled task |
 | Something when a prospect replies on LinkedIn or WhatsApp | A wake event of the paid app |
+| Something when a message reaches your Mac | An iMessage trigger |
 | Something on demand from your own script | A trigger, or [`send_message`](/api/tools/runs#send_message) |
 
 ## Unattended runs still pause for you

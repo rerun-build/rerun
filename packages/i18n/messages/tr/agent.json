@@ -173,7 +173,7 @@
         "error": "Hata",
         "opener": {
             "schedule": "Zamanlanmış çalıştırma · {name}",
-            "trigger": "Webhook · {name}",
+            "trigger": "Tetikleyici · {name}",
             "askedBy": "İsteyen: {name}",
             "askedByUnknown": "Başka bir coworker istedi",
             "started": "Bir konuşma başlattı"
@@ -561,7 +561,7 @@
     },
     "agentPanelTriggers": {
         "emptyTitle": "Henüz tetikleyici yok",
-        "emptyDescription": "Tetikleyici, coworker'ınıza herkese açık bir URL verir. Başka bir servis bu URL'yi çağırdığında coworker, aldığı verilerle çalışır.",
+        "emptyDescription": "Tetikleyici, bir şey olduğunda coworker'ınızı başlatır: başka bir servis URL'sini çağırır ya da Mac'inize bir mesaj gelir.",
         "summary": "{methods} · {count, plural, one {# çağrı} other {# çağrı}}",
         "paused": "duraklatıldı",
         "neverCalled": "Henüz hiç çağrılmadı"
@@ -1128,7 +1128,7 @@
         },
         "triggers": {
             "label": "Tetikleyiciler",
-            "description": "Çağrıldığında çalıştırma başlatan herkese açık URL'ler"
+            "description": "Kendiliğinden çalıştırma başlatanlar: webhook, eklenti, iMessage"
         },
         "tools": {
             "label": "Yetenekler",
@@ -1675,5 +1675,37 @@
         "sentBy": "{name} size {count, plural, one {# coworker} other {# coworker}} gönderdi.",
         "sentBySomeone": "Biri size {count, plural, one {# coworker} other {# coworker}} gönderdi.",
         "apps": "Bağlanacak uygulamalar"
+    },
+    "messagesTrigger": {
+        "title": "iMessage",
+        "mac": "Mac",
+        "any": "Her yeni mesaj",
+        "chosen": "Seçili konuşmalar",
+        "search": "Konuşma ara",
+        "noMatch": "Konuşma bulunamadı",
+        "prompt": "Talimatlar",
+        "promptPlaceholder": "Yanıtı oku, talebi güncelle, sonra cevap ver.",
+        "create": "Tetikleyici oluştur",
+        "wakesOn": "Şunda uyanır",
+        "offTitle": "Mesajlar {mac} üzerinde kapalı",
+        "offHint": "O Mac'teki uygulamadan açın: Hesabım › Bu bilgisayar.",
+        "offlineTitle": "{mac} çevrimdışı",
+        "offlineHint": "Konuşmaları, yeniden çevrimiçi olunca görünür.",
+        "noMacTitle": "Bağlı Mac yok",
+        "noMacHint": "Mesajlarınızı alan Mac'i bağlayın.",
+        "linkMac": "Mac bağla",
+        "updateTitle": "{mac} üzerinde {brand} güncellenmeli",
+        "updateHint": "O Mac'teki uygulamayı güncelleyin.",
+        "pausedTitle": "{brand} {mac} üzerinde duraklatıldı",
+        "pausedHint": "O Mac'teki uygulamadan sürdürün.",
+        "permissionTitle": "{mac} Mesajlar'ı okuyamıyor",
+        "permissionHint": "Sistem Ayarları, Tam Disk Erişimi'nde {brand}'a izin verin.",
+        "unlinkedTitle": "Bu Mac artık bağlı değil",
+        "unlinkedHint": "Başka bir Mac seçin ya da yeniden bağlayın.",
+        "unlinkedMac": "Bağlantısı kesilmiş Mac",
+        "deleteDescription": "Yeni mesajlar artık bu coworker'ı başlatmaz.",
+        "noRuns": "Henüz mesaj yok",
+        "received": "iMessage alındı",
+        "attachments": "{count, plural, one {# ek} other {# ek}}"
     }
 }

@@ -298,6 +298,7 @@
     "updateScheduleFailed": "無法更新排程",
     "renameRoutineNeedsUpdate": "請更新這位同事，才能重新命名它的例行工作",
     "scriptRoutineNeedsUpdate": "請更新這位同事，才能執行排程指令",
+    "messagesTriggerNeedsUpdate": "您工作區的機器目前還無法從 iMessage 啟動同事。下次更新後即可使用。",
     "everyWeeksRoutineNeedsUpdate": "請更新這位同事，才能每隔幾週執行一次例行工作",
     "browserSitesNeedUpdate": "您工作區的機器還無法將瀏覽器限制在網站清單內，下次更新後即可。",
     "browserSettingNeedsUpdate": "您工作區的機器還無法變更其瀏覽器處理 Cookie 的方式，下次更新後即可。",

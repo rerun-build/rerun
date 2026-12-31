@@ -173,7 +173,7 @@
         "error": "错误",
         "opener": {
             "schedule": "定时运行 · {name}",
-            "trigger": "Webhook 触发 · {name}",
+            "trigger": "触发器 · {name}",
             "askedBy": "由 {name} 请求",
             "askedByUnknown": "由另一位同事请求",
             "started": "开始了一个对话"
@@ -561,7 +561,7 @@
     },
     "agentPanelTriggers": {
         "emptyTitle": "还没有触发器",
-        "emptyDescription": "触发器为您的同事提供一个公开 URL。每当其他服务调用它，同事就会使用收到的数据运行。",
+        "emptyDescription": "当有事件发生时，触发器会启动您的同事：其他服务调用它的 URL，或您的 Mac 收到一条消息。",
         "summary": "{methods} · {count, plural, other {# 次调用}}",
         "paused": "已暂停",
         "neverCalled": "尚未被调用"
@@ -1128,7 +1128,7 @@
         },
         "triggers": {
             "label": "触发器",
-            "description": "被调用时启动运行的公开 URL"
+            "description": "自动启动运行的来源：Webhook、附加应用、iMessage"
         },
         "tools": {
             "label": "能力",
@@ -1675,5 +1675,37 @@
         "sentBy": "{count, plural, other {{name} 给您发送了 # 位同事。}}",
         "sentBySomeone": "{count, plural, other {有人给您发送了 # 位同事。}}",
         "apps": "待连接的应用"
+    },
+    "messagesTrigger": {
+        "title": "iMessage",
+        "mac": "Mac",
+        "any": "任何新消息",
+        "chosen": "指定的对话",
+        "search": "搜索对话",
+        "noMatch": "未找到对话",
+        "prompt": "指示",
+        "promptPlaceholder": "阅读回复，更新工单，然后作答。",
+        "create": "创建触发器",
+        "wakesOn": "唤醒条件",
+        "offTitle": "{mac} 上的“信息”已关闭",
+        "offHint": "请在该 Mac 的应用中开启：我的账号 › 这台电脑。",
+        "offlineTitle": "{mac} 已离线",
+        "offlineHint": "重新上线后会显示其对话。",
+        "noMacTitle": "未关联任何 Mac",
+        "noMacHint": "请关联接收您消息的 Mac。",
+        "linkMac": "关联 Mac",
+        "updateTitle": "{mac} 上的 {brand} 需要更新",
+        "updateHint": "请更新该 Mac 上的应用。",
+        "pausedTitle": "{mac} 上的 {brand} 已暂停",
+        "pausedHint": "请在该 Mac 的应用中恢复运行。",
+        "permissionTitle": "{mac} 无法读取“信息”",
+        "permissionHint": "请在该 Mac 的系统设置中，于“完全磁盘访问权限”里允许 {brand}。",
+        "unlinkedTitle": "此 Mac 已取消关联",
+        "unlinkedHint": "请选择其他 Mac，或重新关联。",
+        "unlinkedMac": "已取消关联的 Mac",
+        "deleteDescription": "新消息将不再启动此同事。",
+        "noRuns": "还没有消息",
+        "received": "收到 iMessage",
+        "attachments": "{count, plural, other {# 个附件}}"
     }
 }

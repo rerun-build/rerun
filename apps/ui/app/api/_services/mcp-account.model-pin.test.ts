@@ -2,7 +2,7 @@ import type { ModelRoute, ReasoningEffort } from '@rerun/contracts'
 import { workspaceActor } from '@/app/api/_auth/access'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { createSchedule, deleteSchedule, getAgent, getSchedule, listConnections, listSchedules, listSkills, listTriggers, patchAgent, setBoxBackups, setBoxDefault, supportsAgentBackups, supportsAutomationEffort, supportsBoxRoutes, supportsModelRoutes, supportsScheduleRename, supportsScriptRoutines, updateSchedule, updateTrigger } from '@/lib/engine/client'
+import { createSchedule, deleteSchedule, getAgent, getSchedule, getTrigger, listConnections, listSchedules, listSkills, listTriggers, patchAgent, setBoxBackups, setBoxDefault, supportsAgentBackups, supportsAutomationEffort, supportsBoxRoutes, supportsModelRoutes, supportsScheduleRename, supportsScriptRoutines, updateSchedule, updateTrigger } from '@/lib/engine/client'
 import type { BoxConnection, EngineAgentDetail } from '@/lib/engine/types'
 
 import { renameAgent } from './agent.service'
@@ -123,6 +123,7 @@ describe('dispatchAccountTool, what a coworker runs on', () => {
         const pinned = detail('claude-rerun', 'claude-opus-5-5', 'high')
         vi.mocked(getAgent).mockResolvedValue({ ...pinned, config: { ...pinned.config, setup: { required: null, completedAt: null, sessionId: null }, mcpServers: [] }, resolvedModel: 'claude-sonnet-5-5', soul: '', install: '' } as EngineAgentDetail)
         for (const list of [listSkills, listSchedules, listTriggers]) vi.mocked(list).mockResolvedValue([] as never)
+        vi.mocked(getTrigger).mockResolvedValue({ slug: 'hook', messages: null } as never)
         vi.mocked(listInstalledServices).mockResolvedValue({ services: [] } as never)
 
         await expect(dispatchAccountTool(workspaceActor(WORKSPACE_ID), 'get_agent', { agentId: 'agent-own' })).resolves.toMatchObject({ runsOn: { model: 'claude-sonnet-5-5', effort: null } })

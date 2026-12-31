@@ -306,12 +306,12 @@ export async function deleteTriggerAction(agentId: string, slug: string): Promis
     }
 }
 
-async function runsForSessionTitle(agentId: string, title: string): Promise<EngineRun[]> {
+async function runsForSessionTitle(agentId: string, title: string, isIts: (run: EngineRun) => boolean = () => false): Promise<EngineRun[]> {
     try {
         const { conn, engineAgentId } = await resolveAgentTarget(agentId)
         const [runs, sessions] = await Promise.all([engineListRuns(conn, engineAgentId), engineListSessions(conn, engineAgentId)])
         const sessionIds = new Set(sessions.filter(s => s.title === title).map(s => s.id))
-        return runs.filter(r => r.sessionId && sessionIds.has(r.sessionId)).sort((a, b) => (b.startedAt ?? '').localeCompare(a.startedAt ?? ''))
+        return runs.filter(r => r.sessionId && (sessionIds.has(r.sessionId) || isIts(r))).sort((a, b) => (b.startedAt ?? '').localeCompare(a.startedAt ?? ''))
     } catch {
         return []
     }
@@ -346,6 +346,7 @@ export async function getScriptRunOutputAction(agentId: string, runId: string): 
     }
 }
 
+// A trigger that keeps one conversation per sender names it after them: its runs say whose they are.
 export async function listTriggerRunsAction(agentId: string, slug: string): Promise<EngineRun[]> {
-    return runsForSessionTitle(agentId, `trigger: ${slug}`)
+    return runsForSessionTitle(agentId, `trigger: ${slug}`, run => run.triggerSource === 'trigger' && run.triggerSlug === slug)
 }

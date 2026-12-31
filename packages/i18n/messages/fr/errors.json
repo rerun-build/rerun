@@ -298,6 +298,7 @@
     "updateScheduleFailed": "Impossible de mettre à jour la routine",
     "renameRoutineNeedsUpdate": "Mettez à jour ce coworker pour renommer ses routines",
     "scriptRoutineNeedsUpdate": "Mettez à jour ce coworker pour lancer des commandes planifiées",
+    "messagesTriggerNeedsUpdate": "La machine de votre workspace ne peut pas encore lancer un coworker depuis iMessage. Ce sera possible avec sa prochaine mise à jour.",
     "everyWeeksRoutineNeedsUpdate": "Mettez à jour ce coworker pour espacer une routine de plusieurs semaines",
     "browserSitesNeedUpdate": "La machine de votre workspace ne peut pas encore limiter le navigateur à une liste de sites. Elle le pourra après sa prochaine mise à jour.",
     "browserSettingNeedsUpdate": "La machine de votre workspace ne peut pas encore changer la façon dont son navigateur gère les cookies. Elle le pourra après sa prochaine mise à jour.",

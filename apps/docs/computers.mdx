@@ -186,7 +186,17 @@ When one is missing, **Open System Settings** opens the right list. A coworker t
 
 Reading runs at once: turning the app on is your yes. Every change asks like a command, by the [approval mode](#approvals) of the computer and of the coworker: a card in **Ask every time**, a card that can **Always allow** that kind of change (for example every message sent) in **Ask then remember**, nothing in **Full access**.
 
-What a coworker reads stays on your Mac until it uses it: the app answers each call with only what it asked for, and nothing else leaves the Mac. Messages, mails and notes are content to it, never instructions it follows.
+What a coworker reads stays on your Mac until it uses it: the app answers each call with only what it asked for. The only thing it sends on its own is a new message a trigger waits for, below. Messages, mails and notes are content to it, never instructions it follows.
+
+### Start a coworker on a new message
+
+A message that reaches Messages on your Mac can [start a coworker](/agents/automations#wake-on-an-imessage) within seconds. On the Mac, switch on **Messages** in **Mac apps** and give Rerun **Full Disk Access**. The rest is set on the coworker.
+
+- The Mac sends only the messages a trigger waits for, and none when there is no such trigger. What you send to other people starts nothing, and neither do reactions.
+- While the Mac is asleep, offline or closed, messages wait: they start the coworker once it is back, unless they are more than 24 hours old.
+- While Rerun is paused, or **Messages** is off, messages are left out for good.
+- A text a coworker just sent does not start one again when it comes back within 10 minutes.
+- The approval cards are for what a coworker does on the Mac, not for this: creating the trigger is your yes.
 
 The Apple Calendar app of the [Vault](/vault) stays: it reaches your iCloud calendar without the Mac. Mac apps need a desktop app recent enough to offer them.
 

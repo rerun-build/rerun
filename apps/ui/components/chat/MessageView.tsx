@@ -43,6 +43,7 @@ import { StepGroup, type StepGroupItem } from '@/components/chat/StepGroup'
 import { SubRunBlock } from '@/components/chat/SubRunBlock'
 import { ToolCallStep, toolStatusOf, type ToolState } from '@/components/chat/ToolCallBlock'
 import { VoiceUserMessage } from '@/components/chat/VoiceUserMessage'
+import { MessagesRunBlock } from '@/components/chat/MessagesRunBlock'
 import { WebhookRunBlock } from '@/components/chat/WebhookRunBlock'
 import { ConversationLinkCard } from '@/components/chat/ConversationLinkCard'
 import { ForkedFromDivider } from '@/components/chat/fork/ForkedFromDivider'
@@ -66,7 +67,7 @@ import { parseTriggerPayload } from '@/lib/triggers/trigger-payload'
 import { parseScheduledRun } from '@/lib/schedules/scheduled-run'
 import { parseVoiceMessage } from '@/lib/voice/marker'
 import { cn } from '@/lib/utils'
-import { PROVIDER_SWITCH_PART, QUICK_REPLIES_TOOL, ROUTE_PART, routeChoiceSchema, chatCardOf, connectCardOf, conversationLinksOf, eventCardOf, messageText, parseCallEnd, parseForkedFrom, parseJobEnd, parseMeetingWake, providerSwitchSchema, parseQuote, publishCardOf, quickRepliesOf, quickReplyDraft, readCompactionData, skillProposalIdOf, startedComputerJobOf, startedMeetingOf, meetingNeedsMachineOf, tableRefsOfParts, toolActivityOf, toolGestureOf, toolNameOf, type EventCard, type TableRef, type TableTarget, type MessageFeedbackRating, type PaidTurnSources } from '@rerun/contracts'
+import { PROVIDER_SWITCH_PART, QUICK_REPLIES_TOOL, ROUTE_PART, routeChoiceSchema, chatCardOf, connectCardOf, conversationLinksOf, eventCardOf, messageText, parseCallEnd, parseForkedFrom, parseJobEnd, parseMeetingWake, providerSwitchSchema, parseQuote, parseTriggeringMessage, publishCardOf, quickRepliesOf, quickReplyDraft, readCompactionData, skillProposalIdOf, startedComputerJobOf, startedMeetingOf, meetingNeedsMachineOf, tableRefsOfParts, toolActivityOf, toolGestureOf, toolNameOf, type EventCard, type TableRef, type TableTarget, type MessageFeedbackRating, type PaidTurnSources } from '@rerun/contracts'
 import type { UIMessage } from 'ai'
 import type { BuddyAct } from '@rerun/ui/iso-grid'
 import { BrainIcon, FoldVerticalIcon, RefreshCcwIcon, ThumbsDownIcon, ThumbsUpIcon } from '@/lib/icons'
@@ -427,6 +428,8 @@ function MessageViewInner({ message, isActive = false, settled = false, carriesC
         if (turnRunning) return <RoutineStatusLine name={name} status="running" />
         return wroteNothing ? null : <RoutineRunLabel name={name} at={createdAt} />
     }
+    const triggeringMessage = triggerPayload && parseTriggeringMessage(triggerPayload)
+    if (triggeringMessage) return <MessagesRunBlock message={triggeringMessage} />
     if (triggerPayload) return <WebhookRunBlock agentId={agentId} payload={triggerPayload} name={<RunOriginLink agentId={agentId} kind="webhook" slug={triggerPayload.slug} name={triggerPayload.slug} />} />
     if (jobEnd) return <JobEndBlock agentId={agentId} end={jobEnd} />
     if (callEnd) return <CallEndBlock agentId={agentId} end={callEnd} />

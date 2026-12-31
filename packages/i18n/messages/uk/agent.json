@@ -173,7 +173,7 @@
         "error": "Помилка",
         "opener": {
             "schedule": "Запуск за розкладом · {name}",
-            "trigger": "Вебхук · {name}",
+            "trigger": "Тригер · {name}",
             "askedBy": "Запит від {name}",
             "askedByUnknown": "Запит від іншого колеги",
             "started": "Розпочато розмову"
@@ -561,7 +561,7 @@
     },
     "agentPanelTriggers": {
         "emptyTitle": "Тригерів ще немає",
-        "emptyDescription": "Тригер дає колезі публічний URL. Щойно інший сервіс його викликає, колега запускається з отриманими даними.",
+        "emptyDescription": "Тригер запускає колегу, коли щось стається: інший сервіс викликає його URL або на ваш Mac надходить повідомлення.",
         "summary": "{methods} · {count, plural, one {# виклик} few {# виклики} many {# викликів} other {# виклику}}",
         "paused": "призупинено",
         "neverCalled": "Ще не викликався"
@@ -1128,7 +1128,7 @@
         },
         "triggers": {
             "label": "Тригери",
-            "description": "Публічні URL, які запускають колегу при виклику"
+            "description": "Що саме починає запуск: вебхук, доповнення, iMessage"
         },
         "tools": {
             "label": "Можливості",
@@ -1675,5 +1675,37 @@
         "sentBy": "{name} надсилає вам {count, plural, one {# колегу} few {# колег} many {# колег} other {# колеги}}.",
         "sentBySomeone": "Вам надіслали {count, plural, one {# колегу} few {# колег} many {# колег} other {# колеги}}.",
         "apps": "Застосунки для підключення"
+    },
+    "messagesTrigger": {
+        "title": "iMessage",
+        "mac": "Mac",
+        "any": "Будь-яке нове повідомлення",
+        "chosen": "Вибрані розмови",
+        "search": "Знайти розмову",
+        "noMatch": "Розмов не знайдено",
+        "prompt": "Інструкції",
+        "promptPlaceholder": "Прочитай відповідь, онови тікет, потім відповідай.",
+        "create": "Створити тригер",
+        "wakesOn": "Спрацьовує на",
+        "offTitle": "«Повідомлення»: вимк. {mac}",
+        "offHint": "Увімкніть її в застосунку на цьому Mac: Мій акаунт › Цей компʼютер.",
+        "offlineTitle": "{mac} не в мережі",
+        "offlineHint": "Розмови зʼявляться, коли він повернеться в мережу.",
+        "noMacTitle": "Немає підключеного Mac",
+        "noMacHint": "Підключіть Mac, який отримує ваші повідомлення.",
+        "linkMac": "Підключити Mac",
+        "updateTitle": "{brand} потрібно оновити на {mac}",
+        "updateHint": "Оновіть застосунок на цьому Mac.",
+        "pausedTitle": "{brand} призупинено на {mac}",
+        "pausedHint": "Відновіть роботу в застосунку на цьому Mac.",
+        "permissionTitle": "{mac} не може читати «Повідомлення»",
+        "permissionHint": "Дозвольте {brand}: Повний доступ до диска.",
+        "unlinkedTitle": "Цей Mac більше не підключено",
+        "unlinkedHint": "Виберіть інший Mac або підключіть цей знову.",
+        "unlinkedMac": "Відключений Mac",
+        "deleteDescription": "Нові повідомлення більше не запускатимуть цього колегу.",
+        "noRuns": "Повідомлень ще немає",
+        "received": "Отримано iMessage",
+        "attachments": "{count, plural, one {# вкладення} few {# вкладення} many {# вкладень} other {# вкладення}}"
     }
 }

@@ -107,6 +107,7 @@
         "new": "Создать",
         "newWebhook": "Вебхук",
         "newAddon": "Событие дополнения",
+        "newMessage": "iMessage",
         "instructions": "Инструкции",
         "none": "Выкл.",
         "settings": "Настройки: {name}"

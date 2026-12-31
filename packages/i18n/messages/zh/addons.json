@@ -107,6 +107,7 @@
         "new": "新建",
         "newWebhook": "Webhook",
         "newAddon": "附加应用事件",
+        "newMessage": "iMessage",
         "instructions": "指令说明",
         "none": "关闭",
         "settings": "{name} 设置"

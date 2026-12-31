@@ -298,6 +298,7 @@
     "updateScheduleFailed": "Gagal mengemas kini jadual",
     "renameRoutineNeedsUpdate": "Kemas kini coworker ini untuk menamakan semula rutinnya",
     "scriptRoutineNeedsUpdate": "Kemas kini coworker ini untuk menjalankan arahan berjadual",
+    "messagesTriggerNeedsUpdate": "Mesin ruang kerja anda belum boleh memulakan coworker daripada iMessage. Ia boleh selepas kemas kini seterusnya.",
     "everyWeeksRoutineNeedsUpdate": "Kemas kini coworker ini untuk rutin setiap beberapa minggu",
     "browserSitesNeedUpdate": "Mesin ruang kerja anda belum boleh mengehadkan pelayar kepada senarai laman. Boleh selepas kemas kini seterusnya.",
     "browserSettingNeedsUpdate": "Mesin ruang kerja anda belum boleh mengubah cara pelayarnya mengendalikan kuki. Boleh selepas kemas kini seterusnya.",

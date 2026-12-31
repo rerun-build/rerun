@@ -173,7 +173,7 @@
         "error": "Грешка",
         "opener": {
             "schedule": "Изпълнение по график · {name}",
-            "trigger": "Уебхук · {name}",
+            "trigger": "Тригер · {name}",
             "askedBy": "Попитан от {name}",
             "askedByUnknown": "Попитан от друг колега",
             "started": "Започна разговор"
@@ -561,7 +561,7 @@
     },
     "agentPanelTriggers": {
         "emptyTitle": "Още няма тригери",
-        "emptyDescription": "Тригерът дава на колегата ти публичен URL адрес. Всеки път, когато друга услуга го извика, колегата се изпълнява с получените данни.",
+        "emptyDescription": "Тригерът стартира колегата ти, когато нещо се случи: друга услуга извика URL адреса му или съобщение пристигне на твоя Mac.",
         "summary": "{methods} · {count, plural, one {# извикване} other {# извиквания}}",
         "paused": "на пауза",
         "neverCalled": "Още не е извикван"
@@ -1128,7 +1128,7 @@
         },
         "triggers": {
             "label": "Тригери",
-            "description": "URL адреси, които стартират изпълнение"
+            "description": "Какво стартира изпълнение само: webhook, добавка, iMessage"
         },
         "tools": {
             "label": "Възможности",
@@ -1675,5 +1675,37 @@
         "sentBy": "{name} ти изпрати {count, plural, one {# колега} other {# колеги}}.",
         "sentBySomeone": "Някой ти изпрати {count, plural, one {# колега} other {# колеги}}.",
         "apps": "Приложения за свързване"
+    },
+    "messagesTrigger": {
+        "title": "iMessage",
+        "mac": "Mac",
+        "any": "Всяко ново съобщение",
+        "chosen": "Избрани разговори",
+        "search": "Търсене на разговор",
+        "noMatch": "Няма намерен разговор",
+        "prompt": "Инструкции",
+        "promptPlaceholder": "Прочети отговора, обнови тикета и отговори.",
+        "create": "Създаване на тригер",
+        "wakesOn": "Събужда се при",
+        "offTitle": "Съобщения е изключено на {mac}",
+        "offHint": "Включи го в приложението на този Mac, Моят профил › Този компютър.",
+        "offlineTitle": "{mac} е офлайн",
+        "offlineHint": "Разговорите се показват, щом се върне на линия.",
+        "noMacTitle": "Няма свързан Mac",
+        "noMacHint": "Свържи Mac, който получава съобщенията ти.",
+        "linkMac": "Свързване на Mac",
+        "updateTitle": "{brand} иска обновяване на {mac}",
+        "updateHint": "Обнови приложението на този Mac.",
+        "pausedTitle": "{brand} е на пауза на {mac}",
+        "pausedHint": "Поднови го в приложението на този Mac.",
+        "permissionTitle": "{mac} не може да чете Съобщения",
+        "permissionHint": "Разреши {brand} в Системните настройки на този Mac, Пълен достъп до диска.",
+        "unlinkedTitle": "Този Mac вече не е свързан",
+        "unlinkedHint": "Избери друг Mac или го свържи отново.",
+        "unlinkedMac": "Несвързан Mac",
+        "deleteDescription": "Новите съобщения вече не стартират този колега.",
+        "noRuns": "Още няма съобщения",
+        "received": "Получен iMessage",
+        "attachments": "{count, plural, one {# прикачен файл} other {# прикачени файла}}"
     }
 }

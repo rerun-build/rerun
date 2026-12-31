@@ -298,6 +298,7 @@
     "updateScheduleFailed": "无法更新计划",
     "renameRoutineNeedsUpdate": "请更新这位同事以重命名其例行任务",
     "scriptRoutineNeedsUpdate": "请更新这位同事以运行定时命令",
+    "messagesTriggerNeedsUpdate": "您工作区的机器暂时无法通过 iMessage 启动同事。下次更新后即可支持。",
     "everyWeeksRoutineNeedsUpdate": "请更新这位同事，以便每隔几周运行一次例行任务",
     "browserSitesNeedUpdate": "您工作区的机器暂时无法将浏览器限制在网站列表内，下次更新后即可。",
     "browserSettingNeedsUpdate": "您工作区的机器暂时无法更改其浏览器处理 Cookie 的方式，下次更新后即可。",

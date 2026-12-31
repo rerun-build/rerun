@@ -107,6 +107,7 @@
         "new": "Nuevo",
         "newWebhook": "Webhook",
         "newAddon": "Evento de complemento",
+        "newMessage": "iMessage",
         "instructions": "Instrucciones",
         "none": "Desactivado",
         "settings": "Ajustes de {name}"

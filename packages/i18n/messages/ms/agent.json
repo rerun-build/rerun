@@ -173,7 +173,7 @@
         "error": "Ralat",
         "opener": {
             "schedule": "Pelaksanaan berjadual · {name}",
-            "trigger": "Webhook · {name}",
+            "trigger": "Pencetus · {name}",
             "askedBy": "Diminta oleh {name}",
             "askedByUnknown": "Diminta oleh coworker lain",
             "started": "Memulakan perbualan"
@@ -561,7 +561,7 @@
     },
     "agentPanelTriggers": {
         "emptyTitle": "Belum ada pencetus",
-        "emptyDescription": "Pencetus memberi coworker anda URL awam. Setiap kali perkhidmatan lain memanggilnya, coworker berjalan dengan payload yang diterima.",
+        "emptyDescription": "Pencetus memulakan coworker anda apabila sesuatu berlaku: perkhidmatan lain memanggil URL-nya, atau mesej tiba di Mac anda.",
         "summary": "{methods} · {count, plural, other {# panggilan}}",
         "paused": "dijeda",
         "neverCalled": "Belum pernah dipanggil"
@@ -1128,7 +1128,7 @@
         },
         "triggers": {
             "label": "Pencetus",
-            "description": "URL awam yang memulakan pelaksanaan apabila dipanggil"
+            "description": "Perkara yang memulakan pelaksanaan sendiri: webhook, tambahan, iMessage"
         },
         "tools": {
             "label": "Keupayaan",
@@ -1675,5 +1675,37 @@
         "sentBy": "{name} menghantar {count, plural, other {# coworker}} kepada anda.",
         "sentBySomeone": "Seseorang menghantar {count, plural, other {# coworker}} kepada anda.",
         "apps": "Aplikasi untuk disambungkan"
+    },
+    "messagesTrigger": {
+        "title": "iMessage",
+        "mac": "Mac",
+        "any": "Sebarang mesej baharu",
+        "chosen": "Perbualan dipilih",
+        "search": "Cari perbualan",
+        "noMatch": "Tiada perbualan ditemui",
+        "prompt": "Arahan",
+        "promptPlaceholder": "Baca balasan, kemas kini tiket, kemudian jawab.",
+        "create": "Cipta pencetus",
+        "wakesOn": "Dicetuskan oleh",
+        "offTitle": "Mesej dimatikan di {mac}",
+        "offHint": "Hidupkannya dalam aplikasi Mac itu, Akaun saya › Komputer ini.",
+        "offlineTitle": "{mac} luar talian",
+        "offlineHint": "Perbualan muncul bila ia kembali.",
+        "noMacTitle": "Tiada Mac dipautkan",
+        "noMacHint": "Pautkan Mac yang menerima mesej anda.",
+        "linkMac": "Pautkan Mac",
+        "updateTitle": "{brand} perlu dikemas kini di {mac}",
+        "updateHint": "Kemas kini aplikasi di Mac itu.",
+        "pausedTitle": "{brand} dijeda di {mac}",
+        "pausedHint": "Sambung semula dalam aplikasi di Mac itu.",
+        "permissionTitle": "{mac} tidak dapat membaca Mesej",
+        "permissionHint": "Benarkan {brand} dalam System Settings Mac itu, Akses Cakera Penuh.",
+        "unlinkedTitle": "Mac ini tidak lagi dipautkan",
+        "unlinkedHint": "Pilih Mac lain, atau pautkannya semula.",
+        "unlinkedMac": "Mac dinyahpaut",
+        "deleteDescription": "Mesej baharu tidak lagi memulakan coworker ini.",
+        "noRuns": "Belum ada mesej",
+        "received": "iMessage diterima",
+        "attachments": "{count, plural, other {# lampiran}}"
     }
 }

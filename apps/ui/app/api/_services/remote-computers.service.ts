@@ -136,7 +136,7 @@ export async function connectComputer(token: string, appVersion: string | null):
     return { socketUrl: `${base}?ticket=${encodeURIComponent(mintRemoteTicket(engine.conn.apiKey ?? '', computer))}`, computer, workspaceId: row.workspace_id }
 }
 
-async function liveRow(workspaceId: number, computerId: string): Promise<RemoteComputerRow> {
+export async function liveRow(workspaceId: number, computerId: string): Promise<RemoteComputerRow> {
     const { data } = await selectMaybeSingle(createServiceRoleClient(), 'remote_computers', REMOTE_COMPUTER_COLUMNS, { id: computerId, workspace_id: workspaceId, revoked_at: { isNull: true } })
     if (!data) throw new AppError('computerNotFound')
     return data

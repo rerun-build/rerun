@@ -298,6 +298,7 @@
     "updateScheduleFailed": "Programarea nu a putut fi actualizată",
     "renameRoutineNeedsUpdate": "Actualizați acest coworker pentru a-i redenumi rutinele",
     "scriptRoutineNeedsUpdate": "Actualizați acest coworker pentru a rula comenzi programat",
+    "messagesTriggerNeedsUpdate": "Mașina spațiului dumneavoastră de lucru nu poate încă porni un coworker din iMessage. Va putea după următoarea actualizare.",
     "everyWeeksRoutineNeedsUpdate": "Actualizați acest coworker pentru a rula o rutină la câteva săptămâni",
     "browserSitesNeedUpdate": "Mașina spațiului de lucru nu poate încă limita browserul la o listă de site-uri. Va putea după următoarea actualizare.",
     "browserSettingNeedsUpdate": "Mașina spațiului de lucru nu poate încă schimba modul în care browserul gestionează cookie-urile. Va putea după următoarea actualizare.",

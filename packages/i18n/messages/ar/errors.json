@@ -298,6 +298,7 @@
     "updateScheduleFailed": "تعذّر تحديث الجدول",
     "renameRoutineNeedsUpdate": "حدّث هذا الزميل لإعادة تسمية مهامه الروتينية",
     "scriptRoutineNeedsUpdate": "حدّث هذا الزميل لتشغيل أوامر مجدولة",
+    "messagesTriggerNeedsUpdate": "لا يمكن لجهاز مساحة العمل بدء زميل من iMessage بعد. سيصبح ذلك ممكنًا مع تحديثه التالي.",
     "everyWeeksRoutineNeedsUpdate": "حدّث هذا الزميل لتشغيل روتين كل بضعة أسابيع",
     "browserSitesNeedUpdate": "لا يستطيع جهاز مساحة العمل بعد حصر المتصفح في قائمة مواقع. سيتمكن من ذلك مع تحديثه القادم.",
     "browserSettingNeedsUpdate": "لا يستطيع جهاز مساحة العمل بعد تغيير طريقة تعامل متصفحه مع ملفات تعريف الارتباط. سيتمكن من ذلك مع تحديثه القادم.",

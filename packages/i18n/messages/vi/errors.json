@@ -298,6 +298,7 @@
     "updateScheduleFailed": "Không thể cập nhật lịch",
     "renameRoutineNeedsUpdate": "Hãy cập nhật coworker này để đổi tên các tác vụ định kỳ của nó",
     "scriptRoutineNeedsUpdate": "Hãy cập nhật coworker này để chạy lệnh theo lịch",
+    "messagesTriggerNeedsUpdate": "Máy của workspace bạn chưa thể khởi động coworker từ iMessage. Bản cập nhật tiếp theo sẽ hỗ trợ.",
     "everyWeeksRoutineNeedsUpdate": "Hãy cập nhật coworker này để chạy tác vụ định kỳ cách vài tuần một lần",
     "browserSitesNeedUpdate": "Máy của workspace bạn chưa thể giới hạn trình duyệt trong một danh sách trang. Máy sẽ làm được sau bản cập nhật tiếp theo.",
     "browserSettingNeedsUpdate": "Máy của workspace bạn chưa thể thay đổi cách trình duyệt xử lý cookie. Máy sẽ làm được sau bản cập nhật tiếp theo.",

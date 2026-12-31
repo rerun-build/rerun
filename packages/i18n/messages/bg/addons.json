@@ -107,6 +107,7 @@
         "new": "Нов",
         "newWebhook": "Webhook",
         "newAddon": "Събитие от добавка",
+        "newMessage": "iMessage",
         "instructions": "Инструкции",
         "none": "Изкл.",
         "settings": "Настройки на {name}"

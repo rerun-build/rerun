@@ -26,3 +26,8 @@ export type ComputerItem = {
 type ComputersEngineState = 'ok' | 'unreachable' | 'needs-update' | 'none'
 
 export type ComputersList = { computers: ComputerItem[]; engine: ComputersEngineState }
+
+// `manageable`: whether the caller may let its messages start a coworker.
+type LinkedMac = { id: string; name: string; manageable: boolean }
+// `open` is false for someone who may not use the computers, who then learns nothing of them.
+export type LinkedMacs = { open: boolean; macs: LinkedMac[]; engineTooOld: boolean }

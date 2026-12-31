@@ -208,6 +208,8 @@ const BOOT: { [K in keyof BootParts]: (id: string | null) => BootParts[K] } = {
     agentRoutines: () => ({ routines: [], canRename: false }),
     agentOutcomes: () => ({}),
     agentTriggers: () => [],
+    linkedMacs: () => ({ open: false, macs: [], engineTooOld: false }),
+    macChats: () => ({ state: 'offline', chats: [] }),
     agentMemories: () => [],
     agentTables: () => ({ success: true, tables: [] }),
     agentPublished: () => [],

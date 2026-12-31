@@ -173,7 +173,7 @@
         "error": "Eroare",
         "opener": {
             "schedule": "Rulare programată · {name}",
-            "trigger": "Webhook · {name}",
+            "trigger": "Declanșator · {name}",
             "askedBy": "Cerută de {name}",
             "askedByUnknown": "Cerută de un alt coworker",
             "started": "A început o conversație"
@@ -561,7 +561,7 @@
     },
     "agentPanelTriggers": {
         "emptyTitle": "Niciun declanșator încă",
-        "emptyDescription": "Un declanșator îi oferă coworkerului un URL public. De fiecare dată când un alt serviciu îl apelează, coworkerul rulează cu datele primite.",
+        "emptyDescription": "Un declanșator pornește coworkerul când se întâmplă ceva: un alt serviciu îi apelează URL-ul sau un mesaj ajunge pe Mac-ul dumneavoastră.",
         "summary": "{methods} · {count, plural, one {# apel} few {# apeluri} other {# de apeluri}}",
         "paused": "în pauză",
         "neverCalled": "Încă neapelat"
@@ -1128,7 +1128,7 @@
         },
         "triggers": {
             "label": "Declanșatoare",
-            "description": "URL-uri publice care pornesc o rulare când sunt apelate"
+            "description": "Ce pornește singur o rulare: un webhook, un supliment, un iMessage"
         },
         "tools": {
             "label": "Capabilități",
@@ -1675,5 +1675,37 @@
         "sentBy": "{name} v-a trimis {count, plural, one {# coworker} few {# coworkeri} other {# de coworkeri}}.",
         "sentBySomeone": "Cineva v-a trimis {count, plural, one {# coworker} few {# coworkeri} other {# de coworkeri}}.",
         "apps": "Aplicații de conectat"
+    },
+    "messagesTrigger": {
+        "title": "iMessage",
+        "mac": "Mac",
+        "any": "Orice mesaj nou",
+        "chosen": "Conversații alese",
+        "search": "Căutați o conversație",
+        "noMatch": "Nicio conversație găsită",
+        "prompt": "Instrucțiuni",
+        "promptPlaceholder": "Citiți răspunsul, actualizați tichetul, apoi răspundeți.",
+        "create": "Creați declanșatorul",
+        "wakesOn": "Se activează la",
+        "offTitle": "Mesaje este dezactivat pe {mac}",
+        "offHint": "Activați-l în aplicația de pe acel Mac, Contul meu › Acest computer.",
+        "offlineTitle": "{mac} este offline",
+        "offlineHint": "Conversațiile apar după ce revine online.",
+        "noMacTitle": "Niciun Mac conectat",
+        "noMacHint": "Conectați Mac-ul care vă primește mesajele.",
+        "linkMac": "Conectați un Mac",
+        "updateTitle": "{brand} necesită o actualizare pe {mac}",
+        "updateHint": "Actualizați aplicația de pe acel Mac.",
+        "pausedTitle": "{brand} este în pauză pe {mac}",
+        "pausedHint": "Reluați-l în aplicația de pe acel Mac.",
+        "permissionTitle": "{mac} nu poate citi Mesaje",
+        "permissionHint": "Permiteți {brand} în Setări de sistem, Acces complet la disc.",
+        "unlinkedTitle": "Acest Mac nu mai este conectat",
+        "unlinkedHint": "Alegeți alt Mac sau conectați-l din nou.",
+        "unlinkedMac": "Mac deconectat",
+        "deleteDescription": "Mesajele noi nu mai pornesc acest coworker.",
+        "noRuns": "Niciun mesaj încă",
+        "received": "iMessage primit",
+        "attachments": "{count, plural, one {# atașament} few {# atașamente} other {# de atașamente}}"
     }
 }

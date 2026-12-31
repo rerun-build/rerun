@@ -173,7 +173,7 @@
         "error": "Грешка",
         "opener": {
             "schedule": "Заказано извршавање · {name}",
-            "trigger": "Webhook · {name}",
+            "trigger": "Окидач · {name}",
             "askedBy": "На захтев: {name}",
             "askedByUnknown": "На захтев другог колеге",
             "started": "Започет разговор"
@@ -561,7 +561,7 @@
     },
     "agentPanelTriggers": {
         "emptyTitle": "Још нема окидача",
-        "emptyDescription": "Окидач даје твом колеги јавну URL адресу. Кад год је позове нека друга услуга, колега се покреће са примљеним подацима.",
+        "emptyDescription": "Окидач покреће колегу кад се нешто деси: други сервис позове његов URL или порука стигне на твој Mac.",
         "summary": "{methods} · {count, plural, one {# позив} few {# позива} other {# позива}}",
         "paused": "паузирано",
         "neverCalled": "Још није позвано"
@@ -1128,7 +1128,7 @@
         },
         "triggers": {
             "label": "Окидачи",
-            "description": "Јавне URL адресе које на позив покрећу извршавање"
+            "description": "Шта само покреће извршавање: webhook, додатак, iMessage"
         },
         "tools": {
             "label": "Могућности",
@@ -1675,5 +1675,37 @@
         "sentBy": "{name} ти шаље {count, plural, one {# колегу} few {# колеге} other {# колега}}.",
         "sentBySomeone": "Неко ти шаље {count, plural, one {# колегу} few {# колеге} other {# колега}}.",
         "apps": "Апликације за повезивање"
+    },
+    "messagesTrigger": {
+        "title": "iMessage",
+        "mac": "Mac",
+        "any": "Свака нова порука",
+        "chosen": "Изабрани разговори",
+        "search": "Претражи разговоре",
+        "noMatch": "Нема пронађених разговора",
+        "prompt": "Упутства",
+        "promptPlaceholder": "Прочитај одговор, ажурирај тикет, па одговори.",
+        "create": "Направи окидач",
+        "wakesOn": "Буди се на",
+        "offTitle": "Messages: искључено на {mac}",
+        "offHint": "Укључи је у апликацији на том рачунару Mac, Мој налог › Овај рачунар.",
+        "offlineTitle": "{mac} није на мрежи",
+        "offlineHint": "Разговори ће се приказати кад се врати на мрежу.",
+        "noMacTitle": "Нема Mac-ова",
+        "noMacHint": "Повежи Mac који прима твоје поруке.",
+        "linkMac": "Повежи Mac",
+        "updateTitle": "{brand} треба ажурирати на {mac}",
+        "updateHint": "Ажурирај апликацију тамо.",
+        "pausedTitle": "{brand} је паузиран на {mac}",
+        "pausedHint": "Настави га у апликацији на том рачунару Mac.",
+        "permissionTitle": "{mac} не може да чита Messages",
+        "permissionHint": "Дозволи {brand}: System Settings, Full Disk Access.",
+        "unlinkedTitle": "Овај Mac више није повезан",
+        "unlinkedHint": "Изабери други Mac или га поново повежи.",
+        "unlinkedMac": "Неповезан Mac",
+        "deleteDescription": "Нове поруке више не покрећу овог колегу.",
+        "noRuns": "Још нема порука",
+        "received": "Примљен iMessage",
+        "attachments": "{count, plural, one {# прилог} few {# прилога} other {# прилога}}"
     }
 }

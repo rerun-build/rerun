@@ -298,6 +298,7 @@
     "updateScheduleFailed": "일정을 업데이트하지 못했어요",
     "renameRoutineNeedsUpdate": "루틴 이름을 바꾸려면 이 동료를 업데이트하세요",
     "scriptRoutineNeedsUpdate": "명령을 일정에 따라 실행하려면 이 동료를 업데이트하세요",
+    "messagesTriggerNeedsUpdate": "워크스페이스의 머신은 아직 iMessage로 동료를 시작할 수 없어요. 다음 업데이트부터 가능해요.",
     "everyWeeksRoutineNeedsUpdate": "루틴을 몇 주 간격으로 실행하려면 이 동료를 업데이트하세요",
     "browserSitesNeedUpdate": "워크스페이스의 머신은 아직 브라우저를 사이트 목록으로 제한할 수 없어요. 다음 업데이트 후 가능해요.",
     "browserSettingNeedsUpdate": "워크스페이스의 머신은 아직 브라우저의 쿠키 처리 방식을 바꿀 수 없어요. 다음 업데이트 후 가능해요.",

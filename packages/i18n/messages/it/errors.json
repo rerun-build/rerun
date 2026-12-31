@@ -298,6 +298,7 @@
     "updateScheduleFailed": "Impossibile aggiornare la pianificazione",
     "renameRoutineNeedsUpdate": "Aggiorna questo coworker per rinominare le sue routine",
     "scriptRoutineNeedsUpdate": "Aggiorna questo coworker per eseguire comandi in modo pianificato",
+    "messagesTriggerNeedsUpdate": "La macchina del tuo workspace non può ancora avviare un coworker da iMessage. Potrà con il prossimo aggiornamento.",
     "everyWeeksRoutineNeedsUpdate": "Aggiorna questo coworker per eseguire una routine ogni tot settimane",
     "browserSitesNeedUpdate": "La macchina del tuo workspace non può ancora limitare un browser a un elenco di siti. Potrà farlo con il prossimo aggiornamento.",
     "browserSettingNeedsUpdate": "La macchina del tuo workspace non può ancora cambiare come il browser gestisce i cookie. Potrà farlo con il prossimo aggiornamento.",

@@ -173,7 +173,7 @@
         "error": "Erro",
         "opener": {
             "schedule": "Execução agendada · {name}",
-            "trigger": "Webhook · {name}",
+            "trigger": "Gatilho · {name}",
             "askedBy": "Pedido de {name}",
             "askedByUnknown": "Pedido de outro coworker",
             "started": "Iniciou uma conversa"
@@ -561,7 +561,7 @@
     },
     "agentPanelTriggers": {
         "emptyTitle": "Nenhum gatilho ainda",
-        "emptyDescription": "Um gatilho dá ao seu coworker uma URL pública. Sempre que outro serviço a chama, o coworker roda com o conteúdo recebido.",
+        "emptyDescription": "Um gatilho inicia seu coworker quando algo acontece: outro serviço chama a URL dele ou uma mensagem chega ao seu Mac.",
         "summary": "{methods} · {count, plural, one {# chamada} other {# chamadas}}",
         "paused": "pausado",
         "neverCalled": "Nunca chamado"
@@ -1128,7 +1128,7 @@
         },
         "triggers": {
             "label": "Gatilhos",
-            "description": "URLs públicas que iniciam uma execução quando chamadas"
+            "description": "O que inicia uma execução por conta própria: um webhook, um complemento, um iMessage"
         },
         "tools": {
             "label": "Capacidades",
@@ -1675,5 +1675,37 @@
         "sentBy": "{name} enviou para você {count, plural, one {# coworker} other {# coworkers}}.",
         "sentBySomeone": "Alguém enviou para você {count, plural, one {# coworker} other {# coworkers}}.",
         "apps": "Apps para conectar"
+    },
+    "messagesTrigger": {
+        "title": "iMessage",
+        "mac": "Mac",
+        "any": "Qualquer nova mensagem",
+        "chosen": "Conversas escolhidas",
+        "search": "Buscar uma conversa",
+        "noMatch": "Nenhuma conversa encontrada",
+        "prompt": "Instruções",
+        "promptPlaceholder": "Leia a resposta, atualize o ticket e depois responda.",
+        "create": "Criar gatilho",
+        "wakesOn": "Acorda com",
+        "offTitle": "Mensagens desativado: {mac}",
+        "offHint": "Ative no app desse Mac, Minha conta › Este computador.",
+        "offlineTitle": "{mac} está offline",
+        "offlineHint": "As conversas aparecem quando ele voltar.",
+        "noMacTitle": "Nenhum Mac vinculado",
+        "noMacHint": "Vincule o Mac que recebe suas mensagens.",
+        "linkMac": "Vincular um Mac",
+        "updateTitle": "O {brand} precisa de atualização em {mac}",
+        "updateHint": "Atualize o app desse Mac.",
+        "pausedTitle": "O {brand} está pausado em {mac}",
+        "pausedHint": "Retome no app desse Mac.",
+        "permissionTitle": "{mac} não lê o Mensagens",
+        "permissionHint": "Permita o {brand} nos Ajustes do Sistema dele, Acesso Total ao Disco.",
+        "unlinkedTitle": "Este Mac não está mais vinculado",
+        "unlinkedHint": "Escolha outro Mac ou vincule este de novo.",
+        "unlinkedMac": "Mac desvinculado",
+        "deleteDescription": "Novas mensagens não iniciam mais este coworker.",
+        "noRuns": "Nenhuma mensagem ainda",
+        "received": "iMessage recebido",
+        "attachments": "{count, plural, one {# anexo} other {# anexos}}"
     }
 }

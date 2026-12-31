@@ -173,7 +173,7 @@
         "error": "錯誤",
         "opener": {
             "schedule": "排程執行 · {name}",
-            "trigger": "Webhook · {name}",
+            "trigger": "觸發條件 · {name}",
             "askedBy": "由 {name} 提出",
             "askedByUnknown": "由另一位同事提出",
             "started": "開始了一個對話"
@@ -561,7 +561,7 @@
     },
     "agentPanelTriggers": {
         "emptyTitle": "還沒有觸發條件",
-        "emptyDescription": "觸發條件會為同事提供一個公開 URL。每當其他服務呼叫它，同事就會帶著收到的酬載執行。",
+        "emptyDescription": "當有事情發生時，觸發條件會啟動您的同事：其他服務呼叫它的 URL，或您的 Mac 收到一則訊息。",
         "summary": "{methods} · {count, plural, other {# 次呼叫}}",
         "paused": "已暫停",
         "neverCalled": "尚未被呼叫"
@@ -1128,7 +1128,7 @@
         },
         "triggers": {
             "label": "觸發條件",
-            "description": "被呼叫時會啟動執行的公開 URL"
+            "description": "會自動開始執行的來源：Webhook、附加應用、iMessage"
         },
         "tools": {
             "label": "能力",
@@ -1675,5 +1675,37 @@
         "sentBy": "{count, plural, other {{name} 傳送了 # 位同事給您。}}",
         "sentBySomeone": "{count, plural, other {有人傳送了 # 位同事給您。}}",
         "apps": "待連接的應用程式"
+    },
+    "messagesTrigger": {
+        "title": "iMessage",
+        "mac": "Mac",
+        "any": "任何新訊息",
+        "chosen": "指定的對話",
+        "search": "搜尋對話",
+        "noMatch": "找不到對話",
+        "prompt": "指示",
+        "promptPlaceholder": "閱讀回覆、更新工單，然後回答。",
+        "create": "建立觸發條件",
+        "wakesOn": "喚醒條件",
+        "offTitle": "{mac} 上的「訊息」已關閉",
+        "offHint": "請在該 Mac 的應用程式中開啟：我的帳號 › 這台電腦。",
+        "offlineTitle": "{mac} 已離線",
+        "offlineHint": "重新上線後就會顯示其對話。",
+        "noMacTitle": "尚未連結任何 Mac",
+        "noMacHint": "請連結接收您訊息的 Mac。",
+        "linkMac": "連結 Mac",
+        "updateTitle": "{mac} 上的 {brand} 需要更新",
+        "updateHint": "請更新該 Mac 上的應用程式。",
+        "pausedTitle": "{mac} 上的 {brand} 已暫停",
+        "pausedHint": "請在該 Mac 的應用程式中繼續執行。",
+        "permissionTitle": "{mac} 無法讀取「訊息」",
+        "permissionHint": "請在該 Mac 的系統設定中，於「完整磁碟取用權限」允許 {brand}。",
+        "unlinkedTitle": "此 Mac 已取消連結",
+        "unlinkedHint": "請選擇其他 Mac，或重新連結。",
+        "unlinkedMac": "已取消連結的 Mac",
+        "deleteDescription": "新訊息不會再啟動這位同事。",
+        "noRuns": "還沒有訊息",
+        "received": "已收到 iMessage",
+        "attachments": "{count, plural, other {# 個附件}}"
     }
 }

@@ -107,6 +107,7 @@
         "new": "Nou",
         "newWebhook": "Webhook",
         "newAddon": "Eveniment de supliment",
+        "newMessage": "iMessage",
         "instructions": "Instrucțiuni",
         "none": "Dezactivat",
         "settings": "Setări: {name}"

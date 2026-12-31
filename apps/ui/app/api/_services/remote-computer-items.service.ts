@@ -1,11 +1,11 @@
 import 'server-only'
 import { remoteOsSchema, type ComputerApprovals } from '@rerun/contracts'
 
-import { MissingPermissionError } from '@/app/api/_auth/access'
+import { can, MissingPermissionError, type Actor } from '@/app/api/_auth/access'
 import type { WorkspaceContext } from '@/app/api/_auth/ownership'
-import { contextCan } from '@/app/api/_auth/permissions'
+import { assertRoleHolds, contextCan } from '@/app/api/_auth/permissions'
 import { resolveWorkspaceIdentities } from '@/app/api/_services/members.service'
-import { hasLinkedComputers, listWorkspaceComputers, type WorkspaceComputer } from '@/app/api/_services/remote-computers.service'
+import { hasLinkedComputers, listWorkspaceComputers, liveRow, type WorkspaceComputer } from '@/app/api/_services/remote-computers.service'
 import type { ComputerItem, ComputersList, ComputerStatus } from '@/lib/computers/types'
 import { AppError } from '@/lib/i18n/action-error'
 
@@ -76,6 +76,14 @@ export async function managedComputer(ctx: WorkspaceContext, computerId: string)
     if (!computer) throw new AppError('computerNotFound')
     if (!canManageComputer(ctx, computer)) throw new AppError('computersAdminOnly')
     return computer
+}
+
+// The same rule for whoever acts through the public API, the phone or the hub's MCP server.
+export async function assertActorManagesComputer(actor: Actor, computerId: string): Promise<void> {
+    assertRoleHolds(actor, 'computers.use')
+    const computer = await liveRow(actor.workspaceId, computerId)
+    const person = actor.kind === 'user' ? actor : actor.limitedTo
+    if (!can(actor, 'computers.manage') && computer.linked_by !== person?.userId) throw new AppError('computersAdminOnly')
 }
 
 export function computerApprovalsOf(ctx: WorkspaceContext, computer: WorkspaceComputer): ComputerApprovals {

@@ -298,6 +298,7 @@
     "updateScheduleFailed": "Falha ao atualizar o agendamento",
     "renameRoutineNeedsUpdate": "Atualize este coworker para renomear as rotinas dele",
     "scriptRoutineNeedsUpdate": "Atualize este coworker para executar comandos agendados",
+    "messagesTriggerNeedsUpdate": "A máquina do seu workspace ainda não consegue iniciar um coworker pelo iMessage. Vai conseguir na próxima atualização.",
     "everyWeeksRoutineNeedsUpdate": "Atualize este coworker para executar uma rotina a cada algumas semanas",
     "browserSitesNeedUpdate": "A máquina do seu workspace ainda não consegue limitar o navegador a uma lista de sites. Vai conseguir depois da próxima atualização.",
     "browserSettingNeedsUpdate": "A máquina do seu workspace ainda não consegue mudar como o navegador lida com cookies. Vai conseguir depois da próxima atualização.",

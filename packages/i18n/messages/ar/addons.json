@@ -107,6 +107,7 @@
         "new": "جديد",
         "newWebhook": "Webhook",
         "newAddon": "حدث إضافة",
+        "newMessage": "iMessage",
         "instructions": "التعليمات",
         "none": "متوقف",
         "settings": "إعدادات {name}"
