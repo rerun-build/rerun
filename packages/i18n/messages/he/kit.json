@@ -326,7 +326,8 @@
             "discard": "לבטל",
             "save": "לשמור",
             "saved": "נשמר"
-        }
+        },
+        "currency": "מטבע"
     },
     "primitives": {
         "loading": "טוען",

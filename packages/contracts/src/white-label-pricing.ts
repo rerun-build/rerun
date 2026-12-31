@@ -1,10 +1,11 @@
 import type { BillingInterval } from './billing.js'
+import { DEFAULT_CURRENCY, type Currency } from './currency.js'
 
 // The white label's price, per client workspace and per month, read by the landing, the app and the
 // script that writes it into Stripe. Every workspace pays the price the agency's count reaches:
 // 20 cents less per workspace from $20 at 5 to $19 at 10, then 10 cents less per workspace down to $14
-// from 60 on, so each stop of the slider is $1 below the one before (RER-1833). Billed in USD before
-// tax, monthly only. An agency that subscribed on an older grid keeps it (`tieredWorkspaceCents`).
+// from 60 on, so each stop of the slider is $1 below the one before (RER-1833). In euros, the same steps
+// from €19 down to €13. Billed before tax, monthly only. An agency that subscribed on an older grid keeps it (`tieredWorkspaceCents`).
 export const WHITE_LABEL_MIN_WORKSPACES = 5
 
 // Bought alone up to here; beyond it, the agency talks to the team first.
@@ -14,32 +15,40 @@ export const WHITE_LABEL_SELF_SERVE_MAX = 100
 export const AUTO_TOP_UP_MAX_THRESHOLD = 50
 export const AUTO_TOP_UP_MAX_BATCH = 100
 
-const FROM_CENTS = 2000
+const FROM_CENTS: Record<Currency, number> = { usd: 2000, eur: 1900 }
 const FIRST_STEP_CENTS = 20
 const BREAK_AT = 10
-const BREAK_CENTS = FROM_CENTS - (BREAK_AT - WHITE_LABEL_MIN_WORKSPACES) * FIRST_STEP_CENTS
 const SECOND_STEP_CENTS = 10
-const FLOOR_CENTS = 1400
+const FLOOR_CENTS: Record<Currency, number> = { usd: 1400, eur: 1300 }
 
-// The rule in words' numbers, for the copy that tells it (the landing's FAQ and calculator).
-export const WHITE_LABEL_PRICE_RULE = {
-    fromCents: FROM_CENTS,
-    firstStepCents: FIRST_STEP_CENTS,
-    breakAt: BREAK_AT,
-    breakCents: BREAK_CENTS,
-    secondStepCents: SECOND_STEP_CENTS,
-    floorCents: FLOOR_CENTS,
-    floorFrom: BREAK_AT + (BREAK_CENTS - FLOOR_CENTS) / SECOND_STEP_CENTS,
-} as const
-
-export function whiteLabelWorkspaceCents(workspaces: number): number {
-    const count = Math.max(workspaces, WHITE_LABEL_MIN_WORKSPACES)
-    if (count < BREAK_AT) return FROM_CENTS - (count - WHITE_LABEL_MIN_WORKSPACES) * FIRST_STEP_CENTS
-    return Math.max(FLOOR_CENTS, BREAK_CENTS - (count - BREAK_AT) * SECOND_STEP_CENTS)
+// The rule in words' numbers, for the copy that tells it (the landing's FAQ and calculator). The counts
+// are the same in every currency, only the amounts change.
+export function whiteLabelPriceRule(currency: Currency = DEFAULT_CURRENCY) {
+    const fromCents = FROM_CENTS[currency]
+    const floorCents = FLOOR_CENTS[currency]
+    const breakCents = fromCents - (BREAK_AT - WHITE_LABEL_MIN_WORKSPACES) * FIRST_STEP_CENTS
+    return {
+        fromCents,
+        firstStepCents: FIRST_STEP_CENTS,
+        breakAt: BREAK_AT,
+        breakCents,
+        secondStepCents: SECOND_STEP_CENTS,
+        floorCents,
+        floorFrom: BREAK_AT + (breakCents - floorCents) / SECOND_STEP_CENTS,
+    }
 }
 
-export function whiteLabelMonthlyCents(workspaces: number): number {
-    return Math.max(workspaces, WHITE_LABEL_MIN_WORKSPACES) * whiteLabelWorkspaceCents(workspaces)
+export const WHITE_LABEL_PRICE_RULE = whiteLabelPriceRule()
+
+export function whiteLabelWorkspaceCents(workspaces: number, currency: Currency = DEFAULT_CURRENCY): number {
+    const { fromCents, breakCents, floorCents } = whiteLabelPriceRule(currency)
+    const count = Math.max(workspaces, WHITE_LABEL_MIN_WORKSPACES)
+    if (count < BREAK_AT) return fromCents - (count - WHITE_LABEL_MIN_WORKSPACES) * FIRST_STEP_CENTS
+    return Math.max(floorCents, breakCents - (count - BREAK_AT) * SECOND_STEP_CENTS)
+}
+
+export function whiteLabelMonthlyCents(workspaces: number, currency: Currency = DEFAULT_CURRENCY): number {
+    return Math.max(workspaces, WHITE_LABEL_MIN_WORKSPACES) * whiteLabelWorkspaceCents(workspaces, currency)
 }
 
 // The slider's stops.
@@ -91,11 +100,13 @@ export type WhiteLabelStripeTier = { up_to: number | 'inf'; unit_amount: number 
 // The volume tiers of the Stripe price: one per count the price changes at, the last one open. Stripe
 // bills every unit at the tier the whole quantity falls in, which is "everyone pays the price of the
 // total". Below the minimum, the first tier: the app never sells fewer. They stop where the price does,
-// whatever is sold alone: a tier more would be another Stripe price.
-export function whiteLabelStripeTiers(): WhiteLabelStripeTier[] {
+// whatever is sold alone: a tier more would be another Stripe price. Stripe wants the same counts in
+// every currency of a price.
+export function whiteLabelStripeTiers(currency: Currency = DEFAULT_CURRENCY): WhiteLabelStripeTier[] {
+    const { floorFrom } = whiteLabelPriceRule(currency)
     const tiers: WhiteLabelStripeTier[] = []
-    for (let workspaces = WHITE_LABEL_MIN_WORKSPACES; workspaces < WHITE_LABEL_PRICE_RULE.floorFrom; workspaces++) tiers.push({ up_to: workspaces, unit_amount: whiteLabelWorkspaceCents(workspaces) })
-    tiers.push({ up_to: 'inf', unit_amount: whiteLabelWorkspaceCents(WHITE_LABEL_PRICE_RULE.floorFrom) })
+    for (let workspaces = WHITE_LABEL_MIN_WORKSPACES; workspaces < floorFrom; workspaces++) tiers.push({ up_to: workspaces, unit_amount: whiteLabelWorkspaceCents(workspaces, currency) })
+    tiers.push({ up_to: 'inf', unit_amount: whiteLabelWorkspaceCents(floorFrom, currency) })
     return tiers
 }
 
@@ -126,17 +137,27 @@ export const WHITE_LABEL_TRIAL_RETENTION_DAYS = 30
 export const WHITE_LABEL_APPS_PACKS = ['mobile', 'desktop', 'pack'] as const
 export type WhiteLabelAppsPack = (typeof WHITE_LABEL_APPS_PACKS)[number]
 
-export const WHITE_LABEL_APPS_YEARLY_CENTS: Record<WhiteLabelAppsPack, number> = { mobile: 480_000, desktop: 120_000, pack: 540_000 }
-
-export const WHITE_LABEL_APPS_MONTHLY_CENTS: Record<WhiteLabelAppsPack, number> = { mobile: 40_000, desktop: 10_000, pack: 45_000 }
+const APPS_PRICES: Record<Currency, Record<BillingInterval, Record<WhiteLabelAppsPack, number>>> = {
+    usd: { yearly: { mobile: 480_000, desktop: 120_000, pack: 540_000 }, monthly: { mobile: 40_000, desktop: 10_000, pack: 45_000 } },
+    eur: { yearly: { mobile: 456_000, desktop: 114_000, pack: 510_000 }, monthly: { mobile: 38_000, desktop: 9_500, pack: 42_500 } },
+}
 
 // Billed once, on the first invoice, when the apps are bought monthly; offered when they are bought
 // yearly. The pack's is the mobile one: its desktop setup is offered.
-export const WHITE_LABEL_APPS_SETUP_CENTS: Record<WhiteLabelAppsPack, number> = { mobile: 100_000, desktop: 25_000, pack: 100_000 }
+const APPS_SETUP: Record<Currency, Record<WhiteLabelAppsPack, number>> = {
+    usd: { mobile: 100_000, desktop: 25_000, pack: 100_000 },
+    eur: { mobile: 95_000, desktop: 24_000, pack: 95_000 },
+}
+
+export const WHITE_LABEL_APPS_SETUP_CENTS = APPS_SETUP[DEFAULT_CURRENCY]
+
+export function whiteLabelAppsSetupCents(pack: WhiteLabelAppsPack, currency: Currency = DEFAULT_CURRENCY): number {
+    return APPS_SETUP[currency][pack]
+}
 
 // Bought monthly, the apps are paid for this many months at least, then month to month.
 export const WHITE_LABEL_APPS_COMMITMENT_MONTHS = 12
 
-export function whiteLabelAppsPriceCents(pack: WhiteLabelAppsPack, interval: BillingInterval): number {
-    return (interval === 'monthly' ? WHITE_LABEL_APPS_MONTHLY_CENTS : WHITE_LABEL_APPS_YEARLY_CENTS)[pack]
+export function whiteLabelAppsPriceCents(pack: WhiteLabelAppsPack, interval: BillingInterval, currency: Currency = DEFAULT_CURRENCY): number {
+    return APPS_PRICES[currency][interval][pack]
 }

@@ -30,6 +30,7 @@
         "foreman.routines.runningJustNow": "A routine that started less than a minute ago.",
         "foreman.routines.pause": "Accessible label of the switch that pauses the routine {name}.",
         "foreman.orbLabel": "Accessible label of the round button that opens the Chief of Staff chat.",
+        "forms.currency": "Accessible label of the switch between US dollars and euros.",
         "forms.optional": "Shown next to the title of a form field that can be left empty.",
         "forms.select": "Placeholder of a dropdown with nothing picked yet.",
         "monitoring.live": "Small badge: the data updates in real time.",
@@ -382,6 +383,7 @@
         }
     },
     "forms": {
+        "currency": "Currency",
         "optional": "Optional",
         "hidePassword": "Hide password",
         "showPassword": "Show password",

@@ -326,7 +326,8 @@
             "discard": "Vazgeç",
             "save": "Kaydet",
             "saved": "Kaydedildi"
-        }
+        },
+        "currency": "Para birimi"
     },
     "primitives": {
         "loading": "Yükleniyor",

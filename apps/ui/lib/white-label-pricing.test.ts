@@ -17,7 +17,7 @@ describe('white label pricing', () => {
     })
 
     it('takes 20 cents off each workspace from 5 to 10', () => {
-        expect([5, 6, 7, 8, 9, 10].map(whiteLabelWorkspaceCents)).toEqual([2000, 1980, 1960, 1940, 1920, 1900])
+        expect([5, 6, 7, 8, 9, 10].map(workspaces => whiteLabelWorkspaceCents(workspaces))).toEqual([2000, 1980, 1960, 1940, 1920, 1900])
     })
 
     it('puts the slider stops a dollar apart, at $20, $19, $18, $17, $16, $15 and $14', () => {

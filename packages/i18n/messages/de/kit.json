@@ -326,7 +326,8 @@
             "discard": "Verwerfen",
             "save": "Speichern",
             "saved": "Gespeichert"
-        }
+        },
+        "currency": "Währung"
     },
     "primitives": {
         "loading": "Wird geladen",

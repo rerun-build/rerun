@@ -1,4 +1,5 @@
 import { analyticsAllowed, detectConsentStatus } from './consent.js'
+import type { Currency } from './currency.js'
 
 // A tracking pixel loads `afterInteractive` (or later) while the conversion it has to be told about
 // often happens right after a redirect, so the two race. The call is retried on a short interval
@@ -31,10 +32,12 @@ export const adEventId = {
 
 type SignupKind = 'self_serve' | 'white_label'
 
+export type AdCurrency = Uppercase<Currency>
+
 export type AdConversion =
     | { event: 'CompleteRegistration'; eventId: string; contentName?: SignupKind }
-    | { event: 'InitiateCheckout'; eventId: string; value: number; currency: 'USD'; contentIds?: string[] }
-    | { event: 'StartTrial'; eventId: string; value: number; currency: 'USD' }
+    | { event: 'InitiateCheckout'; eventId: string; value: number; currency: AdCurrency; contentIds?: string[] }
+    | { event: 'StartTrial'; eventId: string; value: number; currency: AdCurrency }
 
 // The fields of Meta's manual advanced matching: the pixel hashes them itself.
 export type MetaPixelUserData = { em?: string; external_id?: string }
@@ -65,7 +68,7 @@ export type AdMatchUser = {
 // A conversion the server reports on its own (Rerun Cloud's Conversions API). `Subscribe` and
 // `Purchase` only exist here: a payment is seen by the Stripe webhook, never by a browser.
 export type ServerAdConversion = {
-    conversion: AdConversion | { event: 'Subscribe' | 'Purchase'; eventId: string; value: number; currency: 'USD' }
+    conversion: AdConversion | { event: 'Subscribe' | 'Purchase'; eventId: string; value: number; currency: AdCurrency }
     user: AdMatchUser
     eventTime: Date
     sourceUrl: string

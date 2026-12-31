@@ -326,7 +326,8 @@
             "discard": "Annulla",
             "save": "Salva",
             "saved": "Salvato"
-        }
+        },
+        "currency": "Valuta"
     },
     "primitives": {
         "loading": "Caricamento",

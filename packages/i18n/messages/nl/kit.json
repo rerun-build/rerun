@@ -326,7 +326,8 @@
             "discard": "Verwerpen",
             "save": "Opslaan",
             "saved": "Opgeslagen"
-        }
+        },
+        "currency": "Valuta"
     },
     "primitives": {
         "loading": "Laden…",

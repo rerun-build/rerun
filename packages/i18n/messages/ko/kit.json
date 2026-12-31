@@ -326,7 +326,8 @@
             "discard": "취소",
             "save": "저장",
             "saved": "저장됨"
-        }
+        },
+        "currency": "통화"
     },
     "primitives": {
         "loading": "불러오는 중",

@@ -326,7 +326,8 @@
             "discard": "Hủy",
             "save": "Lưu",
             "saved": "Đã lưu"
-        }
+        },
+        "currency": "Tiền tệ"
     },
     "primitives": {
         "loading": "Đang tải",

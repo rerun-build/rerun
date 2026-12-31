@@ -326,7 +326,8 @@
             "discard": "Descartar",
             "save": "Salvar",
             "saved": "Salvo"
-        }
+        },
+        "currency": "Moeda"
     },
     "primitives": {
         "loading": "Carregando",

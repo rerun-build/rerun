@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { BASE_PLAN_CREDITS, basePriceCents, CREDITS_PER_PACK, machinePriceCents, monthlyTotalCents, perMonthCents, planPriceCents, PLAN_PRICES_CENTS, TRIAL_CREDITS, trialEndDate, yearlyDiscountPercent, yearlySavingPercent, ZERO_QUANTITIES } from './billing.js'
+import { addonPriceCents, ADDON_KEYS, BASE_PLAN_CREDITS, basePriceCents, creditPriceCents, CREDITS_PER_PACK, legacyBasePriceCents, machinePriceCents, monthlyTotalCents, perMonthCents, planPriceCents, PLAN_PRICES_CENTS, TRIAL_CREDITS, trialEndDate, yearlyDiscountPercent, yearlySavingPercent, ZERO_QUANTITIES } from './billing.js'
 
 const quantities = { linkedin_slot: 2, whatsapp_slot: 1, storage_pack: 1 }
 
@@ -34,6 +34,27 @@ describe('plan prices', () => {
         expect(yearlySavingPercent(ZERO_QUANTITIES)).toBe(yearlyDiscountPercent())
         // $29 + 2 LinkedIn slots: $564 a year by the month, $492 by the year.
         expect(yearlySavingPercent({ ...ZERO_QUANTITIES, linkedin_slot: 2 })).toBe(12)
+    })
+
+    it('sells the same plan in euros, on its own figures', () => {
+        expect(basePriceCents('monthly', 'eur')).toBe(2700)
+        expect(basePriceCents('yearly', 'eur')).toBe(25800)
+        expect(planPriceCents(quantities, 'monthly', 'medium', 'eur')).toBe(2700 + 1900 + 3 * 850 + 950)
+        expect(perMonthCents(ZERO_QUANTITIES, 'yearly', 'small', 'eur')).toBe(2150)
+        expect(yearlyDiscountPercent('eur')).toBe(yearlyDiscountPercent('usd'))
+        for (const key of ADDON_KEYS) expect(addonPriceCents(key, 'yearly', 'eur')).toBe(12 * addonPriceCents(key, 'monthly', 'eur'))
+    })
+
+    it('prices a dollar of credit in the currency it is paid in', () => {
+        expect(creditPriceCents(10)).toBe(1000)
+        expect(creditPriceCents(10, 'eur')).toBe(950)
+        expect(creditPriceCents(37, 'eur')).toBe(3515)
+    })
+
+    it('knows what a former base price costs in euros, and says nothing of one it never sold', () => {
+        expect(legacyBasePriceCents(4900, 'usd')).toBe(4900)
+        expect(legacyBasePriceCents(2400, 'eur')).toBe(2200)
+        expect(legacyBasePriceCents(1234, 'eur')).toBeNull()
     })
 
     it('grants the credits of the trial, the plan and a pack at 100 credits to the dollar', () => {

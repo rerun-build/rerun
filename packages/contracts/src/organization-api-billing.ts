@@ -1,5 +1,6 @@
 import { z } from 'zod'
 
+import { CURRENCIES } from './currency.js'
 import { operation } from './organization-api-schemas.js'
 import { AUTO_TOP_UP_MAX_BATCH, AUTO_TOP_UP_MAX_THRESHOLD, WHITE_LABEL_SELF_SERVE_MAX } from './white-label-pricing.js'
 
@@ -17,15 +18,17 @@ const autoTopUpSchema = autoTopUpRuleSchema.extend({
     pausedAt: z.string().nullable().describe('Since when it buys nothing, after your card was refused. Turn it on again to resume it.'),
 })
 
-const cents = z.number().int().describe('US cents.')
+const cents = z.number().int()
+const currency = z.enum(CURRENCIES).describe('The currency of every amount beside it.')
 
 const organizationBillingSchema = z.object({
     status: z.enum(['trialing', 'active', 'past_due', 'canceling', 'ended', 'manual']).describe('`manual`: Rerun\'s team bills you by hand, so nothing of this changes through the API.'),
     paidWorkspaces: z.number().int().describe('The client workspaces you pay for: creating past it answers `workspace_limit_reached`. During the free trial, the count its first invoice bills.'),
     activeWorkspaces: z.number().int().describe('The workspaces running now, each on one paid place. An archived one takes none.'),
     scheduled: z.object({ workspaces: z.number().int(), startsAt: z.string() }).nullable().describe('The lower count that starts once the month you paid is over.'),
-    workspaceCents: cents.nullable().describe('What each workspace costs a month at this count, in US cents before tax.'),
-    monthlyCents: cents.nullable().describe('What you pay a month, Pro apps and larger machines included, in US cents before tax.'),
+    currency: currency.nullable().describe('The currency the organization pays in, and of every amount here.'),
+    workspaceCents: cents.nullable().describe('What each workspace costs a month at this count, in cents before tax.'),
+    monthlyCents: cents.nullable().describe('What you pay a month, Pro apps and larger machines included, in cents before tax.'),
     periodEnd: z.string().nullable(),
     trialEndsAt: z.string().nullable(),
     autoTopUp: autoTopUpSchema.nullable(),
@@ -36,13 +39,14 @@ export type OrganizationBillingView = z.infer<typeof organizationBillingSchema>
 const paidWorkspacesQuoteSchema = z.object({
     workspaces: z.number().int(),
     change: z.enum(['up', 'down', 'same']),
-    dueNowCents: cents.describe('Charged to your card if you set this count now, prorated and tax included, in US cents. 0 for a lower count.'),
-    monthlyCents: cents.describe('What you would pay a month, Pro apps and larger machines included, in US cents before tax.'),
+    currency,
+    dueNowCents: cents.describe('Charged to your card if you set this count now, prorated and tax included, in cents. 0 for a lower count.'),
+    monthlyCents: cents.describe('What you would pay a month, Pro apps and larger machines included, in cents before tax.'),
     startsAt: z.string().nullable().describe('When a lower count starts. Null when the change is immediate.'),
 })
 
 const chargedBillingSchema = z.object({
-    chargedCents: cents.describe('What your card was charged by this call, in US cents.'),
+    chargedCents: cents.describe('What your card was charged by this call, in cents of `billing.currency`.'),
     billing: organizationBillingSchema,
 })
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { isSelfServeWorkspaceCount, tieredMonthlyCents, tieredWorkspaceCents, WHITE_LABEL_MIN_WORKSPACES, WHITE_LABEL_PRICE_RULE, WHITE_LABEL_SELF_SERVE_MAX, WHITE_LABEL_SLIDER_MAX, whiteLabelMonthlyCents, whiteLabelSliderCount, whiteLabelSliderPosition, whiteLabelSliderStep, whiteLabelStripeTiers, whiteLabelTier, whiteLabelWorkspaceCents, type WhiteLabelStripeTier } from './white-label-pricing.js'
+import { isSelfServeWorkspaceCount, tieredMonthlyCents, tieredWorkspaceCents, WHITE_LABEL_MIN_WORKSPACES, WHITE_LABEL_PRICE_RULE, WHITE_LABEL_SELF_SERVE_MAX, WHITE_LABEL_SLIDER_MAX, whiteLabelAppsPriceCents, whiteLabelMonthlyCents, whiteLabelPriceRule, whiteLabelSliderCount, whiteLabelSliderPosition, whiteLabelSliderStep, whiteLabelStripeTiers, whiteLabelTier, whiteLabelWorkspaceCents, type WhiteLabelStripeTier } from './white-label-pricing.js'
 
 describe('white label price', () => {
     it('takes 20 cents off per workspace from $20 at 5 to $19 at 10, then 10 cents down to a $14 floor', () => {
@@ -57,6 +57,23 @@ describe('white label price', () => {
         expect(tiers.at(-2)).toEqual({ up_to: WHITE_LABEL_PRICE_RULE.floorFrom - 1, unit_amount: 1410 })
         expect(tiers.at(-1)).toEqual({ up_to: 'inf', unit_amount: 1400 })
         for (const tier of tiers.slice(0, -1)) expect(tier.unit_amount).toBe(whiteLabelWorkspaceCents(tier.up_to as number))
+    })
+})
+
+describe('white label price in euros', () => {
+    it('follows the same steps from 19 to 13 euros', () => {
+        expect([5, 10, 60, 500].map(count => whiteLabelWorkspaceCents(count, 'eur'))).toEqual([1900, 1800, 1300, 1300])
+        expect(whiteLabelPriceRule('eur').floorFrom).toBe(WHITE_LABEL_PRICE_RULE.floorFrom)
+    })
+
+    it('writes its Stripe tiers at the counts of the dollar ones, which Stripe requires', () => {
+        expect(whiteLabelStripeTiers('eur').map(tier => tier.up_to)).toEqual(whiteLabelStripeTiers().map(tier => tier.up_to))
+    })
+
+    it('sells both apps for less than the two apart', () => {
+        for (const interval of ['monthly', 'yearly'] as const) {
+            expect(whiteLabelAppsPriceCents('pack', interval, 'eur')).toBeLessThan(whiteLabelAppsPriceCents('mobile', interval, 'eur') + whiteLabelAppsPriceCents('desktop', interval, 'eur'))
+        }
     })
 })
 

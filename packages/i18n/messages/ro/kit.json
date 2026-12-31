@@ -326,7 +326,8 @@
             "discard": "Renunțați",
             "save": "Salvați",
             "saved": "Salvat"
-        }
+        },
+        "currency": "Monedă"
     },
     "primitives": {
         "loading": "Se încarcă",

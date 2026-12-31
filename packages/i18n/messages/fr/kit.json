@@ -326,7 +326,8 @@
             "discard": "Annuler",
             "save": "Enregistrer",
             "saved": "Enregistré"
-        }
+        },
+        "currency": "Devise"
     },
     "primitives": {
         "loading": "Chargement",

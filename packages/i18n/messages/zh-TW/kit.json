@@ -326,7 +326,8 @@
             "discard": "捨棄",
             "save": "儲存",
             "saved": "已儲存"
-        }
+        },
+        "currency": "幣別"
     },
     "primitives": {
         "loading": "載入中",

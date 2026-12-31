@@ -326,7 +326,8 @@
             "discard": "تجاهل",
             "save": "حفظ",
             "saved": "تم الحفظ"
-        }
+        },
+        "currency": "العملة"
     },
     "primitives": {
         "loading": "جارٍ التحميل",

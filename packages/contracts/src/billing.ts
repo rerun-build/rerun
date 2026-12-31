@@ -1,4 +1,5 @@
 import { creditsFromUsd } from './credits.js'
+import { DEFAULT_CURRENCY, type Currency } from './currency.js'
 import { INCLUDED_MACHINE_SIZE, MAX_STORAGE_PACKS, type MachineSize, type PaidMachineSize } from './machine.js'
 import { DAY_MS } from './durations.js'
 
@@ -7,11 +8,13 @@ import { DAY_MS } from './durations.js'
 // figures as the billing dialog, and two hand-typed copies of a price drift the day one changes.
 //
 // Amounts are in minor units, like everything that crosses the Stripe boundary. Render them with
-// `formatAmount(cents, PLAN_CURRENCY)`.
+// `formatAmount(cents, currency)`.
+//
+// Each currency has its own figures, written by hand: a Stripe Price is minted in dollars and carries
+// the others as `currency_options`, so a price never moves with the exchange rate.
 
-// The one currency Rerun sells in, and the one every Stripe Price is minted in. Named rather than
-// left implicit because Checkout picks the buyer's currency from their IP unless it is passed.
-export const PLAN_CURRENCY = 'usd'
+// The currency every Stripe Price is minted in.
+export const PLAN_CURRENCY = DEFAULT_CURRENCY
 
 // The free trial every new account starts on, behind the card form. Read by the checkout, the
 // lifecycle emails and every line of copy that states it, so the number is written once.
@@ -42,14 +45,14 @@ export function trialLimitsCaption(t: TrialCopy): string {
 
 // The one sentence every trial offer says, so the card form never comes as a surprise and the charge
 // is announced with its amount and its date wherever the trial is sold.
-export function trialChargeLine(t: TrialCopy, price: string, chargeDate: string): string {
-    return t('chargeLine', { price, date: chargeDate })
+export function trialChargeLine(t: TrialCopy, price: string, chargeDate: string, zero: string): string {
+    return t('chargeLine', { price, date: chargeDate, zero })
 }
 
 // The same sentence for the cardless arm of the trial test: nothing is asked today, and the trial
 // only turns into the plan if a card is added before it ends.
-export function cardlessTrialLine(t: TrialCopy, price: string, endDate: string): string {
-    return t('cardlessLine', { price, date: endDate })
+export function cardlessTrialLine(t: TrialCopy, price: string, endDate: string, zero: string): string {
+    return t('cardlessLine', { price, date: endDate, zero })
 }
 
 export const BILLING_INTERVALS = ['monthly', 'yearly'] as const
@@ -63,9 +66,21 @@ export type AddonKey = (typeof ADDON_KEYS)[number]
 
 // Every price, per billing interval. An app slot carries no yearly discount: each one is an account
 // Rerun pays for by the month. Nor does a storage pack: the disk is rented by the month too.
-export const PLAN_PRICES_CENTS: Record<BillingInterval, Record<'base' | AddonKey, number>> = {
-    monthly: { base: 2900, linkedin_slot: 900, whatsapp_slot: 900, storage_pack: 1000 },
-    yearly: { base: 27600, linkedin_slot: 10800, whatsapp_slot: 10800, storage_pack: 12000 },
+const PLAN_PRICES: Record<Currency, Record<BillingInterval, Record<'base' | AddonKey, number>>> = {
+    usd: {
+        monthly: { base: 2900, linkedin_slot: 900, whatsapp_slot: 900, storage_pack: 1000 },
+        yearly: { base: 27600, linkedin_slot: 10800, whatsapp_slot: 10800, storage_pack: 12000 },
+    },
+    eur: {
+        monthly: { base: 2700, linkedin_slot: 850, whatsapp_slot: 850, storage_pack: 950 },
+        yearly: { base: 25800, linkedin_slot: 10200, whatsapp_slot: 10200, storage_pack: 11400 },
+    },
+}
+
+export const PLAN_PRICES_CENTS = PLAN_PRICES[PLAN_CURRENCY]
+
+export function addonPriceCents(key: AddonKey, interval: BillingInterval = 'monthly', currency: Currency = PLAN_CURRENCY): number {
+    return PLAN_PRICES[currency][interval][key]
 }
 
 // How many of each add-on one workspace may hold.
@@ -73,18 +88,36 @@ export const ADDON_MAX_QUANTITIES: Record<AddonKey, number> = { linkedin_slot: 1
 
 // What a size above the included one adds to the plan, per billing interval: one item on the
 // subscription, whose price changes with the size. Yearly carries the plan's discount.
-export const MACHINE_PRICES_CENTS: Record<BillingInterval, Record<PaidMachineSize, number>> = {
-    monthly: { medium: 2000, large: 7000 },
-    yearly: { medium: 19200, large: 67200 },
+const MACHINE_PRICES: Record<Currency, Record<BillingInterval, Record<PaidMachineSize, number>>> = {
+    usd: { monthly: { medium: 2000, large: 7000 }, yearly: { medium: 19200, large: 67200 } },
+    eur: { monthly: { medium: 1900, large: 6600 }, yearly: { medium: 18200, large: 63300 } },
 }
 
-export function machinePriceCents(size: MachineSize, interval: BillingInterval = 'monthly'): number {
-    return size === INCLUDED_MACHINE_SIZE ? 0 : MACHINE_PRICES_CENTS[interval][size]
+export const MACHINE_PRICES_CENTS = MACHINE_PRICES[PLAN_CURRENCY]
+
+export function machinePriceCents(size: MachineSize, interval: BillingInterval = 'monthly', currency: Currency = PLAN_CURRENCY): number {
+    return size === INCLUDED_MACHINE_SIZE ? 0 : MACHINE_PRICES[currency][interval][size]
 }
 
-export function basePriceCents(interval: BillingInterval = 'monthly'): number {
-    return PLAN_PRICES_CENTS[interval].base
+export function basePriceCents(interval: BillingInterval = 'monthly', currency: Currency = PLAN_CURRENCY): number {
+    return PLAN_PRICES[currency][interval].base
 }
+
+// The base prices of before the current one, still billed to the workspaces that subscribed back then,
+// by what they cost in dollars: what each costs in another currency.
+const LEGACY_BASE_PRICES: Record<number, Record<Currency, number>> = {
+    2400: { usd: 2400, eur: 2200 },
+    4900: { usd: 4900, eur: 4600 },
+    46800: { usd: 46800, eur: 44000 },
+}
+
+// null when Rerun has no figure of its own for it in that currency.
+export function legacyBasePriceCents(usdCents: number, currency: Currency): number | null {
+    return currency === PLAN_CURRENCY ? usdCents : (LEGACY_BASE_PRICES[usdCents]?.[currency] ?? null)
+}
+
+// The lifetime plan sold on its unlisted page, paid once.
+export const LIFETIME_PRICE_CENTS: Record<Currency, number> = { usd: 8000, eur: 7500 }
 
 // The base plan sold through a partner's page: one charge for the first months, then the monthly plan.
 // Read by the landing for the figures it shows and by the app for what Stripe charges.
@@ -114,8 +147,17 @@ export const CREDITS_PER_PACK = creditsFromUsd(CREDIT_USD_PER_PACK)
 
 // A pack is bought once, outside the plan, and its credit never expires: no renewal resets it. No
 // discount on it either: a dollar of the pack is a dollar of credit, and a model call takes off what
-// OpenRouter charged times the hub's RERUN_CREDIT_PRICE_MULTIPLIER.
-export const CREDIT_PACK_PRICE_CENTS = 1000
+// OpenRouter charged times the hub's RERUN_CREDIT_PRICE_MULTIPLIER. The credit is counted in dollars
+// whatever it was paid in: the euro price only follows the exchange rate closely enough not to sell it
+// at a loss.
+const CREDIT_PACK_PRICES: Record<Currency, number> = { usd: 1000, eur: 950 }
+
+export const CREDIT_PACK_PRICE_CENTS = CREDIT_PACK_PRICES[PLAN_CURRENCY]
+
+// What `creditUsd` dollars of credit cost.
+export function creditPriceCents(creditUsd: number, currency: Currency = PLAN_CURRENCY): number {
+    return Math.round((creditUsd * CREDIT_PACK_PRICES[currency]) / CREDIT_USD_PER_PACK)
+}
 
 export const MAX_CREDIT_PACKS_PER_PURCHASE = 100
 
@@ -144,29 +186,29 @@ export type AddonQuantities = Record<AddonKey, number>
 export const ZERO_QUANTITIES: AddonQuantities = { linkedin_slot: 0, whatsapp_slot: 0, storage_pack: 0 }
 
 // What one invoice of the interval bills, before tax and discounts.
-export function planPriceCents(quantities: AddonQuantities, interval: BillingInterval, machineSize: MachineSize = INCLUDED_MACHINE_SIZE): number {
-    const prices = PLAN_PRICES_CENTS[interval]
-    return basePriceCents(interval) + machinePriceCents(machineSize, interval) + ADDON_KEYS.reduce((sum, key) => sum + quantities[key] * prices[key], 0)
+export function planPriceCents(quantities: AddonQuantities, interval: BillingInterval, machineSize: MachineSize = INCLUDED_MACHINE_SIZE, currency: Currency = PLAN_CURRENCY): number {
+    const prices = PLAN_PRICES[currency][interval]
+    return basePriceCents(interval, currency) + machinePriceCents(machineSize, interval, currency) + ADDON_KEYS.reduce((sum, key) => sum + quantities[key] * prices[key], 0)
 }
 
-export function monthlyTotalCents(quantities: AddonQuantities): number {
-    return planPriceCents(quantities, 'monthly')
+export function monthlyTotalCents(quantities: AddonQuantities, currency: Currency = PLAN_CURRENCY): number {
+    return planPriceCents(quantities, 'monthly', INCLUDED_MACHINE_SIZE, currency)
 }
 
 // The same plan brought back to one month, for "$39/mo, billed yearly" and for MRR.
-export function perMonthCents(quantities: AddonQuantities, interval: BillingInterval, machineSize: MachineSize = INCLUDED_MACHINE_SIZE): number {
-    const total = planPriceCents(quantities, interval, machineSize)
+export function perMonthCents(quantities: AddonQuantities, interval: BillingInterval, machineSize: MachineSize = INCLUDED_MACHINE_SIZE, currency: Currency = PLAN_CURRENCY): number {
+    const total = planPriceCents(quantities, interval, machineSize, currency)
     return interval === 'yearly' ? Math.round(total / 12) : total
 }
 
 // The yearly saving on a whole plan (the base, its machine, its add-ons) as a whole percentage, rounded
 // down like the toggle's: the add-ons carry no yearly discount, so a plan with some saves less.
-export function yearlySavingPercent(quantities: AddonQuantities, machineSize: MachineSize = INCLUDED_MACHINE_SIZE): number {
-    return Math.floor((1 - planPriceCents(quantities, 'yearly', machineSize) / (12 * planPriceCents(quantities, 'monthly', machineSize))) * 100)
+export function yearlySavingPercent(quantities: AddonQuantities, machineSize: MachineSize = INCLUDED_MACHINE_SIZE, currency: Currency = PLAN_CURRENCY): number {
+    return Math.floor((1 - planPriceCents(quantities, 'yearly', machineSize, currency) / (12 * planPriceCents(quantities, 'monthly', machineSize, currency))) * 100)
 }
 
 // The yearly saving on the base plan, as a whole percentage, for the interval toggle. Rounded down:
 // $276 a year on $29 a month is a shade over 20 %, and the toggle never promises more than it gives.
-export function yearlyDiscountPercent(): number {
-    return Math.floor((1 - PLAN_PRICES_CENTS.yearly.base / (12 * PLAN_PRICES_CENTS.monthly.base)) * 100)
+export function yearlyDiscountPercent(currency: Currency = PLAN_CURRENCY): number {
+    return Math.floor((1 - basePriceCents('yearly', currency) / (12 * basePriceCents('monthly', currency))) * 100)
 }

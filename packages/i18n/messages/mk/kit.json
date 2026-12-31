@@ -326,7 +326,8 @@
             "discard": "Отфрли",
             "save": "Зачувај",
             "saved": "Зачувано"
-        }
+        },
+        "currency": "Валута"
     },
     "primitives": {
         "loading": "Се вчитува",

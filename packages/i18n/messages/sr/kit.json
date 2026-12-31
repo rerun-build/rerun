@@ -326,7 +326,8 @@
             "discard": "Одбаци",
             "save": "Сачувај",
             "saved": "Сачувано"
-        }
+        },
+        "currency": "Валута"
     },
     "primitives": {
         "loading": "Учитавање",

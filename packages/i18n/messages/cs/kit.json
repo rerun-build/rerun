@@ -326,7 +326,8 @@
             "discard": "Zahodit",
             "save": "Uložit",
             "saved": "Uloženo"
-        }
+        },
+        "currency": "Měna"
     },
     "primitives": {
         "loading": "Načítání",

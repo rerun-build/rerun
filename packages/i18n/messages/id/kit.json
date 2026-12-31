@@ -326,7 +326,8 @@
             "discard": "Buang",
             "save": "Simpan",
             "saved": "Disimpan"
-        }
+        },
+        "currency": "Mata uang"
     },
     "primitives": {
         "loading": "Memuat",

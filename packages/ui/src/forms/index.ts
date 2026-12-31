@@ -14,6 +14,7 @@ export { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, Command
 export { Checkbox } from './checkbox'
 export { InputOTP, InputOTPGroup, InputOTPSlot } from './input-otp'
 export { ColorPicker, ColorWheel } from './color-picker'
+export { CurrencyPicker, CurrencyProvider, currencyLabel, PreferredCurrency, useCurrency, usePreferredCurrency } from './currency-picker'
 export { Combobox } from './combobox'
 export type { ComboboxOption, ComboboxGroup } from './combobox'
 export { FilterSelect } from './filter-select'
