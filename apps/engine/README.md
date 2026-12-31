@@ -306,7 +306,7 @@ are not sent to the model on every step: it finds them with `tool_search` and ru
 `tool_call` ([docs/GUIDE.md](./docs/GUIDE.md#tools-on-demand)).
 
 With `selfImprovement.enabled`, a coworker can also rewrite its soul, set its answer length,
-install packages and register MCP servers, and a curator reading its turns a few at a time can keep
+install packages, register and remove MCP servers, and a curator reading its turns a few at a time can keep
 durable memories (`autoMemory`). Skills are written by the coworker with its skill tools, or offered with
 `skill_propose` for the user to accept or dismiss.
 

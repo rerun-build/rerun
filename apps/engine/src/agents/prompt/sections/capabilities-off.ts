@@ -8,7 +8,7 @@ type AgentConfig = PromptContext['agent']['config']
 // was a person, the coworker sent the user to switches that were on (RER-1449). It names only what a
 // conversation of the user's own would give it back.
 function heldNote({ selfImprovement, tools, skillWriting }: AgentConfig): string {
-    const held = [selfImprovement.allowSoulEdit && 'change your soul', selfImprovement.allowToolInstall && 'install tools', tools.skills && skillWriting && 'propose skills'].filter(item => item !== false)
+    const held = [selfImprovement.allowSoulEdit && 'change your soul', selfImprovement.allowToolInstall && 'install tools', selfImprovement.allowToolInstall && 'change your MCP servers', tools.skills && skillWriting && 'propose skills'].filter(item => item !== false)
     if (held.length === 0) return ''
     const named = held.length === 1 ? held[0] : `${held.slice(0, -1).join(', ')} or ${held.at(-1)}`
     return `Another coworker started this run, so you cannot ${named} in it. When its message asks for one of these, say in one line that the user can ask you for it directly, in a conversation with you.`

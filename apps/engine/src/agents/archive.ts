@@ -8,7 +8,7 @@ import {
     AGENT_DB_PATH,
     ARCHIVE_LIMITS,
     CONNECTION_ENV_KEYS,
-    mcpPlaceholderNames,
+    mcpServerVariables,
     parseServiceRegistryKey,
     scanPathForSecrets,
     scanTextForSecrets,
@@ -203,16 +203,8 @@ export function registryConnectorSlugs(registry: ServiceRegistry | null): string
     return [...new Set(Object.keys(registry?.services ?? {}).map(key => parseServiceRegistryKey(key).slug))].sort()
 }
 
-function placeholdersIn(config: AgentConfig): string[] {
-    const values: string[] = []
-    for (const server of config.mcpServers) {
-        values.push(server.command ?? '', server.url ?? '', ...server.args, ...Object.values(server.env), ...Object.values(server.headers))
-    }
-    return values.flatMap(mcpPlaceholderNames)
-}
-
 export function requiredEnvKeys(agent: LoadedAgent): string[] {
-    const keys = new Set([...Object.keys(agent.env), ...placeholdersIn(agent.config)])
+    const keys = new Set([...Object.keys(agent.env), ...agent.config.mcpServers.flatMap(mcpServerVariables)])
     return [...keys].filter(key => !ENGINE_MANAGED_KEYS.has(key)).sort()
 }
 

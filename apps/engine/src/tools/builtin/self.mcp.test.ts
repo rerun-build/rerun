@@ -19,6 +19,7 @@ const mocks = vi.hoisted(() => ({
         savePending: vi.fn(),
         loadPending: vi.fn(),
         clearPending: vi.fn(),
+        clearToken: vi.fn(),
         saveToken: vi.fn(),
     },
 }))
@@ -178,6 +179,94 @@ describe('mcp_register', () => {
             ['linear', 'https://new.example/mcp'],
             ['other', undefined],
         ])
+    })
+})
+
+describe('mcp_remove', () => {
+    const remove = (name: string, ctx = ctxWith()) => call('mcp_remove', { name }, ctx)
+    const NOT_YOURS = 'The server of another coworker is out of your reach: only that coworker, or the user from its Apps tab, removes it.\nNothing was removed.'
+    const VAULT_REFUSAL = (name: string) =>
+        `"${name}" comes from the workspace's Vault, so you cannot remove it yourself: ask the user to remove it from the Apps tab of this coworker, or from the Vault (workspace menu, Vault).\nNothing was removed.`
+
+    it('takes the server out of the config with its sign-in, and leaves the others', async () => {
+        await seedServers([{ name: 'linear', url: 'https://l.example/mcp' }, { name: 'other', command: 'npx' }])
+        expect(await remove('linear')).toBe('Removed MCP server "linear", with its sign-in if it had one. Its tools are gone from your next message onward: do not call them again.')
+        expect((await storedServers()).map(s => s.name)).toEqual(['other'])
+        expect((await getAgent(id)).config.mcpServers.map(s => s.name)).toEqual(['other'])
+        expect(mocks.auth.clearToken).toHaveBeenCalledWith(id, 'linear')
+        expect(mocks.auth.clearPending).toHaveBeenCalledWith(id, 'linear')
+    })
+
+    it('names once each variable the server read, which stays', async () => {
+        await seedServers([{ name: 'linear', url: 'https://l.example/mcp?team=${TEAM}', headers: { Authorization: 'Bearer ${LINEAR_KEY}', 'X-Key': '${LINEAR_KEY}' } }])
+        expect(await remove('linear')).toContain('The variables it read are kept (TEAM, LINEAR_KEY): the user deletes them')
+    })
+
+    it('removes a server whose name is no longer accepted, and one that runs on a linked computer', async () => {
+        await seedServers([{ name: 'my server', url: 'https://x.example/mcp' }, { name: 'resolve', command: 'resolve-mcp', runsOn: 'c1' }])
+        await remove('my server')
+        await remove('resolve')
+        expect(await storedServers()).toEqual([])
+    })
+
+    it('refuses an unknown name and lists the servers it can remove', async () => {
+        expect(await remove('ghost')).toBe(`You have no MCP server of your own named "ghost". You have none. ${NOT_YOURS}`)
+        await seedServers([{ name: 'linear', url: 'https://l.example/mcp' }])
+        expect(await remove('Linear')).toBe(`You have no MCP server of your own named "Linear". Yours: linear. ${NOT_YOURS}`)
+        expect((await storedServers()).map(s => s.name)).toEqual(['linear'])
+        expect(mocks.auth.clearToken).not.toHaveBeenCalled()
+    })
+
+    it('never reaches the server of another coworker', async () => {
+        const other = 'self-mcp-other'
+        await mkdir(agentDir(other), { recursive: true })
+        await writeFile(soulPath(other), 'Soul\n', 'utf8')
+        await writeAgentConfig(other, agentConfigSchema.parse({ name: 'other', mcpServers: [{ name: 'notion', url: 'https://n.example/mcp' }] }))
+        expect(await remove('notion')).toMatch(/^You have no MCP server of your own named "notion"/)
+        expect((await getAgent(other)).config.mcpServers.map(s => s.name)).toEqual(['notion'])
+    })
+
+    it.each([
+        ['shared with every coworker', { sharedWithAll: true }],
+        ['lent to it alone', { agentIds: [id] }],
+    ])('refuses a server of the Vault %s, even over a copy of its own', async (_, access) => {
+        await seedServers([{ name: 'docs', url: 'https://d.example/mcp' }])
+        const item = await createVaultItem({ kind: 'mcp', name: 'Docs', ...access, mcpServers: [{ name: 'docs', url: 'https://d.example/mcp' }] })
+        try {
+            expect(await remove('docs')).toBe(VAULT_REFUSAL('docs'))
+            expect(await remove('ghost')).toContain('You have none.')
+            expect((await storedServers()).map(s => s.name)).toEqual(['docs'])
+            expect(mocks.auth.clearToken).not.toHaveBeenCalled()
+        } finally {
+            await deleteVaultItem(item.id)
+        }
+    })
+
+    it.each([
+        ['a routine', { unattended: true }],
+        ['a wake that works for someone', { unattended: true, permissions: new Set(['apps.connect']) }],
+    ])('refuses in %s, where nobody asked for it', async (_, run) => {
+        await seedServers([{ name: 'linear', url: 'https://l.example/mcp' }])
+        expect(await remove('linear', Object.assign(ctxWith(), run))).toBe('Nobody is in the chat to ask for it, and a server is only removed when the user asks. Tell the user in your report.\nNothing was removed.')
+        expect((await storedServers()).map(s => s.name)).toEqual(['linear'])
+        expect(mocks.auth.clearToken).not.toHaveBeenCalled()
+    })
+
+    it('refuses the server of a catalog app and points to its uninstall, by the key of the account', async () => {
+        const registryDir = resolve(workspaceDir(id), '.rerun')
+        await mkdir(registryDir, { recursive: true })
+        await writeFile(resolve(registryDir, 'services.json'), JSON.stringify({ services: { 'gmail@work01': { status: 'active', instanceId: 'work01', mcpServers: ['gmail-work'] } } }), 'utf8')
+        try {
+            await seedServers([{ name: 'gmail-work', url: 'https://hub.example/api/mcp/gmail' }])
+            expect(await remove('gmail-work')).toBe('"gmail-work" is the server of the catalog app "gmail": uninstall the app with rerun_hub_service_uninstall, slug "gmail@work01", if that is what the user wants.\nNothing was removed.')
+            const withoutHub = ctxWith()
+            withoutHub.agent.config.tools.hub = false
+            expect(await remove('gmail-work', withoutHub)).toContain('ask the user to uninstall the app from the Apps tab of this coworker.\nNothing was removed.')
+            expect(await remove('ghost')).toContain('You have none.')
+            expect((await storedServers()).map(s => s.name)).toEqual(['gmail-work'])
+        } finally {
+            await rm(registryDir, { recursive: true, force: true })
+        }
     })
 })
 

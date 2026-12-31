@@ -97,7 +97,7 @@ describe('buildSystemPrompt capabilities a person switched off', () => {
     it('names only what a conversation of its own would give back', async () => {
         const off = offSection(await buildSystemPrompt(agentWith({ selfImprovement: { enabled: false, allowSoulEdit: false } }), calledBy))
 
-        expect(off).toContain('so you cannot install tools or propose skills in it.')
+        expect(off).toContain('so you cannot install tools, change your MCP servers or propose skills in it.')
         expect(off).not.toContain('soul')
     })
 
@@ -145,6 +145,6 @@ describe('buildSystemPrompt capabilities a person switched off', () => {
     it('does not tell a coworker another one called that it cannot propose skills when it never could', async () => {
         const off = offSection(await buildSystemPrompt(agentWith({ skillWriting: false, selfImprovement: { enabled: false } }), calledBy))
 
-        expect(off).toContain('so you cannot change your soul or install tools in it.')
+        expect(off).toContain('so you cannot change your soul, install tools or change your MCP servers in it.')
     })
 })

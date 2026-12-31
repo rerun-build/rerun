@@ -227,7 +227,7 @@ A few names set how the machine starts a program, so they are never passed on fr
 
 ## Missing an app
 
-Two ways forward.
+Three ways forward.
 
 **Ask for it.** Under the library, click **Request an app**. Requests go to the Rerun team and the library grows from them.
 
@@ -259,3 +259,5 @@ Some servers only register the apps on their own list, like Claude or ChatGPT. T
 Invalid JSON, a field Rerun does not know, a value on several lines or a reference only another client resolves (`${input:token}`, `${env:TOKEN}`) shows an error under the box, and nothing is saved. Put the real value in its place, in the box.
 
 Reference a stored secret in an MCP config with `${VARIABLE_NAME}`. It resolves on your workspace's machine at run time. A secret typed straight into a field is detected, moved to the machine and replaced by a `${VARIABLE_NAME}` when you save.
+
+**Ask the coworker.** With **Install tools & MCP** on, a coworker registers an MCP server itself when you ask it in the chat, and removes it when you ask for that. "Remove the Linear docs server" takes the server and its sign-in away at once, without a card, and its tools are gone from the next message. The variables the server read stay, see [Its variables](#its-variables). It only removes a server of its own, and only when someone who may connect its apps asks, never on its own in a routine or a webhook. Ask it in its own chat: a request the Chief of Staff or another coworker passes on removes nothing. It refuses one lent by the [Vault](/vault), which you take back from its **Apps** tab or from the Vault, and the one of another coworker. An app of the library is uninstalled instead, which it can also do when you ask.

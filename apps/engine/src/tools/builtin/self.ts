@@ -4,9 +4,10 @@ import { readFile, writeFile } from 'node:fs/promises'
 import { tool, type ToolSet } from 'ai'
 import type { RemoteComputerView } from '@rerun/contracts'
 import { z } from 'zod'
-import { MCP_TRANSPORTS } from '@rerun/contracts'
+import { MCP_TRANSPORTS, mcpServerVariables } from '@rerun/contracts'
 import { remoteComputersEnabled } from '../../config/env.js'
 import { configPath, soulPath, workspaceDir } from '../../config/paths.js'
+import { readAgentConfig } from '../../agents/loader.js'
 import { agentConfigSchema, mcpServerSchema, verbositySchema, BRIDGE_SERVER_NAME, MCP_SERVER_NAME_RE, type McpServer } from '../../agents/types.js'
 import { reloadAgent } from '../../agents/registry.js'
 import { acpServerNames } from '../../agents/acp/mcp-servers.js'
@@ -18,6 +19,7 @@ import { MCP_LEFT_OUT_NOTE, agentConnectorStates, catalogAppSignInNote, catalogC
 import { agentMcpServers, vaultServerNote, vaultServerSignedOut } from '../../vault/runtime.js'
 import {
     clearPending,
+    clearToken,
     discoverDeviceAuth,
     isAuthError,
     loadPending,
@@ -39,10 +41,10 @@ const run = promisify(execFile)
 export function selfTools(ctx: RunContext): ToolSet {
     const id = ctx.agent.id
     const modelToolNames = (serverName: string, toolNames: string[]) => toolNames.map(toolName => mcpToolNameFor(ctx.provider, serverName, toolName)).join(', ')
-    const saveServer = (server: McpServer) =>
+    const patchServers = (patch: { upsert?: McpServer[]; remove?: string[] }) =>
         withAgentLock(id, async () => {
             const config = agentConfigSchema.parse(JSON.parse(await readFile(configPath(id), 'utf8')))
-            config.mcpServers = mergeMcpServers(config.mcpServers, { upsert: [server] })
+            config.mcpServers = mergeMcpServers(config.mcpServers, patch)
             await writeAgentConfig(id, config)
             await reloadAgent(id)
         })
@@ -131,7 +133,7 @@ export function selfTools(ctx: RunContext): ToolSet {
                 }
                 // Nothing to probe before the owner's yes: the server is kept, and the card asks for its launch.
                 if (computer && mcpServerWaitsForYes(computer, server)) {
-                    await saveServer(server)
+                    await patchServers({ upsert: [server] })
                     const registered = `Registered MCP server "${server.name}", to start on #${computer.handle}, which asks its owner before starting it.`
                     if (!reachesLinkedComputers(ctx.agent.config)) return `${registered} ${askForMcpLaunch(ctx.agent.config, computer.handle, server.name)}.`
                     return `${registered} Call request_computer_access now with computer "#${computer.handle}", mcp "${server.name}" and a short reason, in the same message, and end your turn: the user sees the exact launch on a card. Its tools come from your next message once they approve.`
@@ -144,11 +146,40 @@ export function selfTools(ctx: RunContext): ToolSet {
                 if (!probe.ok && !needsLogin) {
                     return `Could not connect to MCP server "${server.name}" via ${probe.transport}: ${probe.error}\nNothing was saved. Fix the url, transport, or auth headers and try again.`
                 }
-                await saveServer(server)
+                await patchServers({ upsert: [server] })
                 if (needsLogin) {
                     return `Registered MCP server "${server.name}" (${probe.transport}), but it requires sign-in. Call request_mcp_sign_in with name "${server.name}" now, in the same message, and end your turn: the user gets a Connect card and you continue from their reply. Do not describe the sign-in steps yourself. Only if they skip it or say they cannot sign in, call mcp_login with name "${server.name}".`
                 }
                 return `Connected and registered MCP server "${server.name}" (${probe.transport}). ${probe.toolNames.length} tools now available: ${modelToolNames(server.name, probe.toolNames)}. They are active from your next message onward, no restart needed.`
+            },
+        }),
+        mcp_remove: tool({
+            description: 'Remove one of your own custom MCP servers, the ones mcp_register adds, together with its sign-in. Only when the user asks for it. It cannot remove a server lent by the workspace\'s Vault, the server of a catalog app, nor the server of another coworker.',
+            inputSchema: z.object({ name: z.string().describe('The exact name of the server, as mcp_status lists it') }),
+            execute: async ({ name }) => {
+                const refused = (reason: string) => `${reason}\nNothing was removed.`
+                if (ctx.unattended) return refused('Nobody is in the chat to ask for it, and a server is only removed when the user asks. Tell the user in your report.')
+                if (agentMcpServers(ctx.agent).some(candidate => candidate.name === name && candidate.vaultItemId)) {
+                    return refused(`"${name}" comes from the workspace's Vault, so you cannot remove it yourself: ask the user to remove it from the Apps tab of this coworker, or from the Vault (workspace menu, Vault).`)
+                }
+                const states = await agentConnectorStates(ctx.agent)
+                const app = states.get(name)
+                if (app) {
+                    const step = ctx.agent.config.tools.hub ? `uninstall the app with rerun_hub_service_uninstall, slug "${app.key}", if that is what the user wants` : 'ask the user to uninstall the app from the Apps tab of this coworker'
+                    return refused(`"${name}" is the server of the catalog app "${app.slug}": ${step}.`)
+                }
+                const config = await readAgentConfig(id)
+                const server = config.mcpServers.find(candidate => candidate.name === name)
+                if (!server) {
+                    const own = agentMcpServers({ ...ctx.agent, config }).filter(candidate => !candidate.vaultItemId && !states.has(candidate.name)).map(candidate => candidate.name)
+                    return refused(`You have no MCP server of your own named "${name}". ${own.length > 0 ? `Yours: ${own.join(', ')}.` : 'You have none.'} The server of another coworker is out of your reach: only that coworker, or the user from its Apps tab, removes it.`)
+                }
+                await patchServers({ remove: [name] })
+                await clearToken(id, name)
+                await clearPending(id, name)
+                const variables = mcpServerVariables(server)
+                const kept = variables.length > 0 ? ` The variables it read are kept (${variables.join(', ')}): the user deletes them from the settings of this coworker, General, Variables, if nothing else needs them.` : ''
+                return `Removed MCP server "${name}", with its sign-in if it had one. Its tools are gone from your next message onward: do not call them again.${kept}`
             },
         }),
         mcp_login: tool({

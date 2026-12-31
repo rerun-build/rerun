@@ -80,7 +80,7 @@ describe('toolCatalog', () => {
     it('lists the skill capture with the skills and the full self family', () => {
         const byFamily = Object.fromEntries(toolCatalog().map(f => [f.family, f.tools.map(t => t.name)]))
         expect(byFamily.skills).toContain('skill_propose')
-        expect(byFamily.self).toEqual(['soul_update', 'verbosity_set', 'tool_install', 'mcp_register', 'mcp_login', 'mcp_login_complete', 'mcp_status', 'request_mcp_sign_in'])
+        expect(byFamily.self).toEqual(['soul_update', 'verbosity_set', 'tool_install', 'mcp_register', 'mcp_remove', 'mcp_login', 'mcp_login_complete', 'mcp_status', 'request_mcp_sign_in'])
         expect(byFamily.hub.every((name: string) => name.startsWith('rerun_hub_'))).toBe(true)
     })
 

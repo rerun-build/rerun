@@ -209,9 +209,9 @@ describe('buildTools', () => {
     it("leaves out the engine tools the role of the person behind the run lacks, and only those", async () => {
         const all = await namesOf(ctxWith({ tools: { brain: true } }))
         const reader = await namesOf(ctxWith({ tools: { brain: true } }, { permissions: new Set(['coworkers.use', 'brain.read']) }))
-        expect(all).toEqual(expect.arrayContaining(['brain_write', 'brain_propose', 'schedule_create', 'trigger_create']))
+        expect(all).toEqual(expect.arrayContaining(['brain_write', 'brain_propose', 'schedule_create', 'trigger_create', 'mcp_remove']))
         expect(reader).toEqual(expect.arrayContaining(['brain_search', 'brain_read', 'schedule_list', 'trigger_list']))
-        for (const name of ['brain_write', 'brain_propose', 'schedule_create', 'schedule_delete', 'trigger_create', 'trigger_delete']) expect(reader, name).not.toContain(name)
+        for (const name of ['brain_write', 'brain_propose', 'schedule_create', 'schedule_delete', 'trigger_create', 'trigger_delete', 'mcp_remove']) expect(reader, name).not.toContain(name)
         expect(all).toEqual(expect.arrayContaining(['shared_db_query', 'shared_db_execute']))
         expect(reader).toContain('shared_db_query')
         expect(reader).not.toContain('shared_db_execute')
