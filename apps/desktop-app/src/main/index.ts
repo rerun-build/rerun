@@ -72,7 +72,8 @@ if (restartsOnX11 || !app.requestSingleInstanceLock()) {
     app.quit()
 } else {
     app.on('second-instance', (_event, argv) => {
-        showMainWindow()
+        // Before `ready`, start() opens the window; a link waits for it in receiveLink.
+        if (ready) showMainWindow()
         const link = deepLinkInArgv(argv, SCHEME)
         if (link) receiveLink(link)
     })
@@ -95,6 +96,9 @@ app.on('web-contents-created', (_event, contents) => {
 })
 
 app.on('activate', () => {
+    // macOS can send `activate` before `ready` (a Dock click while the app launches, or a reopen right
+    // after a quit): a window then would ask for its session too early and throw. start() opens it.
+    if (!ready) return
     if (getMainWindow()) showMainWindow()
     else createMainWindow(serverOrigin())
 })
