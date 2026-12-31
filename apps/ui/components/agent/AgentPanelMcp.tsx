@@ -9,6 +9,7 @@ import { McpServerEditor } from '@/components/agent/McpServerEditor'
 import { useMentionComputers } from '@/components/computers/useMentionComputers'
 import { CustomMcpRow } from '@/components/services/CustomMcpRow'
 import { useCoworkerVault, useVaultIcons } from '@/components/vault/CoworkerVaultSection'
+import type { SignInStart } from '@/components/services/connect-link/connect-link'
 import { openPendingSignInPopup } from '@/components/services/sign-in-popup'
 import { useAskCoworkerInBrowser } from '@/components/services/useAskCoworkerInBrowser'
 import { Button } from '@/components/ui/button'
@@ -41,7 +42,7 @@ type AgentPanelMcpProps = {
     agentId: string
 }
 
-type View = { mode: 'list' } | { mode: 'create' } | { mode: 'edit'; index: number; readOnly: boolean } | { mode: 'connect'; server: CustomMcpServer; popup: Window | null }
+type View = { mode: 'list' } | { mode: 'create' } | { mode: 'edit'; index: number; readOnly: boolean } | ({ mode: 'connect'; server: CustomMcpServer } & SignInStart)
 
 // A server of the Vault may leave its transport out: the engine reads it from the address.
 function serverSummary(s: Pick<McpServer, 'transport' | 'url' | 'command' | 'args'>): string {
@@ -171,6 +172,7 @@ export function AgentPanelMcp({ agentId }: AgentPanelMcpProps) {
                             service={customMcpSignIn(view.server)}
                             autoStart
                             pendingPopup={view.popup}
+                            pendingLink={view.link}
                             askCoworker={askCoworker}
                             onAuthorized={() => {
                                 refreshMcpServerStatuses(agentId)
@@ -258,6 +260,7 @@ export function AgentPanelMcp({ agentId }: AgentPanelMcpProps) {
                                             statusLoading={statusesLoading}
                                             description={summaryOf(s)}
                                             onConnect={() => setView({ mode: 'connect', server: customServer, popup: openPendingSignInPopup(customMcpSignIn(customServer)) })}
+                                            onCopyLink={link => setView({ mode: 'connect', server: customServer, popup: null, link })}
                                             onEdit={() => setView({ mode: 'edit', index: i, readOnly: false })}
                                             onRemove={() => void removeServer(s.name)}
                                             disabledReason={canManage ? undefined : boxManageReason}

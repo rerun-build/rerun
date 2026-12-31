@@ -13,6 +13,8 @@ import { McpOAuthAuthorize, type AskCoworker } from '@/components/agent/McpOAuth
 import { Group } from '@/components/connections/AiProvidersPanel'
 import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
 import { ComposioConnect } from '@/components/services/ComposioConnect'
+import { ConnectButton } from '@/components/services/connect-link/ConnectButton'
+import type { SignInStart } from '@/components/services/connect-link/connect-link'
 import { ManagedConnect } from '@/components/services/ManagedConnect'
 import { ServiceConfigForm } from '@/components/services/ServiceConfigForm'
 import { ConnectionTestBadge, type ConnectionTestState } from '@/components/services/ConnectionTestSteps'
@@ -101,7 +103,7 @@ export function VaultEntryDetail({ entry, listing, app, iconOf, accounts, onOpen
                 status: <VaultStatusBadge entry={account} />,
                 attention: account.status !== 'active' || !!account.health?.lostAt,
                 onOpen: () => onOpen(account.id),
-                signIn: account.status === 'needs_auth' && signInKindOf(account) && <SignInAgainButton entry={account} canAdd={listing.canAdd} onSignIn={attempt => (account.id === entry.id ? onSignIn(attempt) : onOpen(account.id, attempt))} />,
+                signIn: account.status === 'needs_auth' && signInKindOf(account) && !(signIn?.link && account.id === entry.id) && <SignInAgainButton entry={account} canAdd={listing.canAdd} onSignIn={attempt => (account.id === entry.id ? onSignIn(attempt) : onOpen(account.id, attempt))} />,
             }))}
             activeKey={entry.id}
             usage={entry}
@@ -256,9 +258,10 @@ function EntryNameField({ name, label, placeholder, maxLength, allowEmpty = fals
 }
 
 type SignInKind = 'oauth' | 'brokered'
-// The sign-in under way, and the window its click opened. `startedAt` tells two clicks apart: the
-// browser hands the second one the same window while the first is still open.
-export type SignInAttempt = { popup: Window | null; startedAt: number }
+// The sign-in under way: the window its click opened when Rerun brokers it, or the link it is copying.
+// `startedAt` tells two clicks apart: the browser hands the second one the same window while the first
+// is still open.
+export type SignInAttempt = SignInStart & { startedAt: number }
 
 const isNotSetUp = (entry: VaultEntryView) => entry.status === 'needs_config' && !!entry.slug
 
@@ -285,15 +288,15 @@ function ReconnectButton({ entry, kind, canAdd, onSignIn }: { entry: VaultEntryV
     const reason = kind === 'brokered' && !canAdd ? t('reasons.manageAny') : undefined
     return (
         <TooltipDisabledReason reason={reason} className="shrink-0">
-            <Button
+            <ConnectButton
                 size="xs"
                 variant="outline"
-                className="shrink-0"
                 disabled={!!reason}
-                onClick={() => onSignIn({ popup: kind === 'brokered' ? openPendingSignInPopup(service) : null, startedAt: Date.now() })}
+                onConnect={() => onSignIn({ popup: kind === 'brokered' ? openPendingSignInPopup(service) : null, startedAt: Date.now() })}
+                onCopyLink={link => onSignIn({ popup: null, link, startedAt: Date.now() })}
             >
                 {t('detail.reconnect')}
-            </Button>
+            </ConnectButton>
         </TooltipDisabledReason>
     )
 }
@@ -305,9 +308,9 @@ function SignInAgainButton({ entry, canAdd, onSignIn }: { entry: VaultEntryView;
     const reason = signInKindOf(entry) === 'brokered' && !canAdd ? t('reasons.manageAny') : undefined
     return (
         <TooltipDisabledReason reason={reason} className="shrink-0">
-            <Button size="xs" variant="outline" disabled={!!reason} onClick={() => onSignIn({ popup: openPendingSignInPopup(service), startedAt: Date.now() })}>
+            <ConnectButton size="xs" variant="outline" disabled={!!reason} onConnect={() => onSignIn({ popup: openPendingSignInPopup(service), startedAt: Date.now() })} onCopyLink={link => onSignIn({ popup: null, link, startedAt: Date.now() })}>
                 {t(neverSignedIn(entry) ? 'apps.signInFirst' : 'apps.signIn')}
-            </Button>
+            </ConnectButton>
         </TooltipDisabledReason>
     )
 }
@@ -335,8 +338,9 @@ function SignInSection({ entry, kind, canAdd, signIn, onSignIn, onChanged, onTes
 
     const moreScopes = asksMoreScopes(entry) ? (entry.oauth?.missingScopes ?? []) : []
     if (!kind) return null
-    if (kind === 'brokered' && signIn) return <BrokeredSignIn key={signIn.startedAt} entry={entry} popup={signIn.popup} onSignIn={onSignIn} onChanged={onChanged} />
-    const authorize = (autoStart: boolean) =>
+    if (kind === 'brokered' && signIn) return <BrokeredSignIn key={signIn.startedAt} entry={entry} attempt={signIn} onSignIn={onSignIn} onChanged={onChanged} />
+    const underWay = !!signIn?.popup || !!signIn?.link
+    const authorize = () =>
         entry.oauth && (
             <McpOAuthAuthorize
                 key={signIn?.startedAt}
@@ -345,8 +349,9 @@ function SignInSection({ entry, kind, canAdd, signIn, onSignIn, onChanged, onTes
                 vaultItemId={entry.id}
                 serverName={entry.oauth.serverName}
                 service={service}
-                autoStart={autoStart}
+                autoStart={underWay}
                 pendingPopup={signIn?.popup ?? null}
+                pendingLink={signIn?.link}
                 askCoworker={askCoworker}
                 onAuthorized={async () => {
                     await markVaultEntryAuthorizedAction(entry.id)
@@ -369,18 +374,18 @@ function SignInSection({ entry, kind, canAdd, signIn, onSignIn, onChanged, onTes
                             ))}
                         </div>
                     </div>
-                    {kind === 'oauth' ? authorize(!!signIn?.popup) : <ReconnectButton entry={entry} kind={kind} canAdd={canAdd} onSignIn={onSignIn} />}
+                    {kind === 'oauth' ? authorize() : <ReconnectButton entry={entry} kind={kind} canAdd={canAdd} onSignIn={onSignIn} />}
                 </AlertDescription>
             </Alert>
         )
     // A sign-in under way, started from the header or from the account's tile: the window is open when the click opened it.
-    if (kind === 'oauth' && signIn) return authorize(!!signIn.popup)
+    if (kind === 'oauth' && signIn) return authorize()
     return null
 }
 
 // A managed or Composio account signed in again, once for every coworker using it. The click opened the
 // window and this starts the sign-in, whose callback turns the entry active.
-function BrokeredSignIn({ entry, popup, onSignIn, onChanged }: { entry: VaultEntryView; popup: Window | null; onSignIn: (attempt: SignInAttempt | null) => void; onChanged: () => Promise<void> }) {
+function BrokeredSignIn({ entry, attempt, onSignIn, onChanged }: { entry: VaultEntryView; attempt: SignInAttempt; onSignIn: (attempt: SignInAttempt | null) => void; onChanged: () => Promise<void> }) {
     const service = useEntryService(entry)
     const connect = {
         agentId: '',
@@ -388,7 +393,8 @@ function BrokeredSignIn({ entry, popup, onSignIn, onChanged }: { entry: VaultEnt
         instanceKey: entry.id,
         service,
         autoStart: true,
-        pendingPopup: popup,
+        pendingPopup: attempt.popup,
+        pendingLink: attempt.link,
         onAuthorized: async () => {
             await onChanged()
             onSignIn(null)

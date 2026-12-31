@@ -7,6 +7,8 @@ import { Icon } from '@/components/ui/icon'
 import { PanelDeleteButton } from '@/components/ui/panel-editor'
 import { PanelRow } from '@/components/ui/panel-row'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
+import { ConnectButton } from '@/components/services/connect-link/ConnectButton'
+import type { PendingLink } from '@/components/services/connect-link/connect-link'
 import { CustomMcpStatusBadge } from '@/components/services/CustomMcpStatusBadge'
 import { serviceIconProps } from '@/lib/services/icons'
 import type { CustomMcpServer, CustomMcpStatus } from '@/lib/services/types'
@@ -19,13 +21,14 @@ type CustomMcpRowProps = {
     statusLoading: boolean
     description?: ReactNode
     onConnect: () => void
+    onCopyLink: (link: PendingLink) => void
     onEdit: () => void
     onRemove: () => void
     // Why connecting, editing or removing the server is out of reach: the buttons stay, disabled.
     disabledReason?: string
 }
 
-export function CustomMcpRow({ server, status, statusLoading, description, onConnect, onEdit, onRemove, disabledReason }: CustomMcpRowProps) {
+export function CustomMcpRow({ server, status, statusLoading, description, onConnect, onCopyLink, onEdit, onRemove, disabledReason }: CustomMcpRowProps) {
     const t = useTranslations('services.customMcp')
     const disabled = !!disabledReason
     const canSignIn = status?.status === 'needs_auth' && !!server.signInUrl
@@ -45,9 +48,9 @@ export function CustomMcpRow({ server, status, statusLoading, description, onCon
                 <>
                     {canSignIn && (
                         <TooltipDisabledReason reason={disabledReason}>
-                            <Button size="sm" variant="outline" disabled={disabled} onClick={onConnect}>
+                            <ConnectButton variant="outline" disabled={disabled} onConnect={onConnect} onCopyLink={onCopyLink}>
                                 {t('connect')}
-                            </Button>
+                            </ConnectButton>
                         </TooltipDisabledReason>
                     )}
                     <TooltipDisabledReason reason={disabledReason}>

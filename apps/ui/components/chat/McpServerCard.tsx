@@ -1,13 +1,15 @@
 'use client'
 
+import { Appear } from '@rerun/ui/motion'
 import { Badge, PANEL_CARD } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
 import { useEffect, useRef, useState } from 'react'
 
 import { McpOAuthAuthorize } from '@/components/agent/McpOAuthAuthorize'
 import { CustomMcpStatusBadge } from '@/components/services/CustomMcpStatusBadge'
+import { ConnectButton } from '@/components/services/connect-link/ConnectButton'
+import type { SignInStart } from '@/components/services/connect-link/connect-link'
 import { openPendingSignInPopup } from '@/components/services/sign-in-popup'
-import { Button } from '@/components/ui/button'
 import { Icon } from '@/components/ui/icon'
 import { invalidateConnectorServices, useConnectorServices } from '@/hooks/useConnectorServices'
 import { refreshMcpServerStatuses, useMcpServerStatuses } from '@/hooks/useMcpServerStatuses'
@@ -26,7 +28,7 @@ export function McpServerCard({ agentId, name, url, outcome, failure, signInPend
     const t = useTranslations('chat')
     const connectors = useConnectorServices(outcome === 'saved' ? agentId : undefined)
     const { statuses, loading } = useMcpServerStatuses(outcome === 'saved' ? agentId : undefined)
-    const [signIn, setSignIn] = useState<{ popup: Window | null } | null>(null)
+    const [signIn, setSignIn] = useState<SignInStart | null>(null)
     const refetched = useRef(false)
 
     const server = connectors.custom.find(s => s.name === name)
@@ -72,25 +74,28 @@ export function McpServerCard({ agentId, name, url, outcome, failure, signInPend
                 </div>
                 <CustomMcpStatusBadge status={status} loading={loading || !connectors.loaded} />
                 {canSignIn && !signIn && (
-                    <Button size="sm" variant="outline" onClick={() => setSignIn({ popup: openPendingSignInPopup(service) })}>
+                    <ConnectButton variant="outline" onConnect={() => setSignIn({ popup: openPendingSignInPopup(service) })} onCopyLink={link => setSignIn({ popup: null, link })}>
                         <LogInIcon />
                         {t('actions.connect')}
-                    </Button>
+                    </ConnectButton>
                 )}
             </div>
             {canSignIn && signIn && agentId && server?.signInUrl && (
-                <McpOAuthAuthorize
-                    url={server.signInUrl}
-                    agentId={agentId}
-                    serverName={name}
-                    service={service}
-                    autoStart
-                    pendingPopup={signIn.popup}
-                    onAuthorized={() => {
-                        setSignIn(null)
-                        refreshMcpServerStatuses(agentId)
-                    }}
-                />
+                <Appear preset="rise" initial={!!signIn.link}>
+                    <McpOAuthAuthorize
+                        url={server.signInUrl}
+                        agentId={agentId}
+                        serverName={name}
+                        service={service}
+                        autoStart
+                        pendingPopup={signIn.popup}
+                        pendingLink={signIn.link}
+                        onAuthorized={() => {
+                            setSignIn(null)
+                            refreshMcpServerStatuses(agentId)
+                        }}
+                    />
+                </Appear>
             )}
         </div>
     )

@@ -4,10 +4,11 @@ import { BorderBeam } from '@rerun/ui'
 import { useTranslations } from 'next-intl'
 import { Fragment, type ReactNode } from 'react'
 
+import { useCopySignInLink, useSignInLinkOffered, type PendingLink } from '@/components/services/connect-link/connect-link'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { Skeleton } from '@/components/ui/skeleton'
 import { TooltipLabeled } from '@/components/ui/tooltip'
-import { AlertTriangleIcon, LinkIcon, LockIcon, PencilIcon, PlusIcon, RefreshCwIcon, SettingsIcon, Trash2Icon } from '@/lib/icons'
+import { AlertTriangleIcon, CopyIcon, LinkIcon, LockIcon, PencilIcon, PlusIcon, RefreshCwIcon, SettingsIcon, Trash2Icon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 
 import { type AppTile, type TileStatus, isBroken, mcpSignInAction, worstStatus } from './apps-tab'
@@ -16,6 +17,7 @@ export const TILE_GRID = 'grid grid-cols-[repeat(auto-fill,minmax(5.5rem,1fr))] 
 
 export type TileHandlers = {
     onSignIn: (tile: AppTile) => void
+    onCopySignInLink: (tile: AppTile, link: PendingLink) => void
     onReconnect: (tile: AppTile) => void
     onEdit: (tile: AppTile) => void
     onRemove: (tile: AppTile) => void
@@ -78,6 +80,9 @@ export function AppsHeading({ title, count, hint }: { title: string; count?: num
 function TileActions({ tile, readOnly, handlers }: { tile: AppTile; readOnly: boolean; handlers: TileHandlers }) {
     const t = useTranslations('agent.agentPanelServices')
     const tMcp = useTranslations('services.customMcp')
+    const tLink = useTranslations('services.connectLink')
+    const linkOffered = useSignInLinkOffered()
+    const { copyLink } = useCopySignInLink()
     const sharedWithAll = tile.kind === 'app' ? !!tile.service.vault?.sharedWithAll : tile.kind === 'vault' && tile.item.sharedWithAll
     const lent = tile.kind === 'vault' || (tile.kind === 'app' && !!tile.service.vault)
     const mcpSignIn = tile.kind === 'mcp' ? mcpSignInAction(tile) : null
@@ -101,6 +106,12 @@ function TileActions({ tile, readOnly, handlers }: { tile: AppTile; readOnly: bo
                         <DropdownMenuItem disabled={readOnly} onSelect={() => handlers.onSignIn(tile)}>
                             {mcpSignIn === 'connect' ? <LinkIcon /> : <RefreshCwIcon />}
                             {mcpSignIn === 'connect' ? tMcp('connect') : t('reconnect')}
+                        </DropdownMenuItem>
+                    )}
+                    {mcpSignIn && linkOffered && (
+                        <DropdownMenuItem disabled={readOnly} onSelect={() => handlers.onCopySignInLink(tile, copyLink())}>
+                            <CopyIcon />
+                            {tLink('copy')}
                         </DropdownMenuItem>
                     )}
                     <DropdownMenuItem disabled={readOnly} onSelect={() => handlers.onEdit(tile)}>

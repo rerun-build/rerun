@@ -3,8 +3,13 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it, vi } from 'vitest'
 
+import type { PendingLink } from '@/components/services/connect-link/connect-link'
 import type { AuthMethodSummary } from '@/lib/services/types'
+import type { SignInAttempt } from './VaultEntryDetail'
 
+const shell = vi.hoisted(() => ({ desktop: false }))
+// Server-rendered here: the hook reads the store's server snapshot, always off.
+vi.mock('@/components/services/connect-link/connect-link', async original => ({ ...(await original<object>()), useSignInLinkOffered: () => shell.desktop }))
 vi.mock('@/app/api/_actions/vault.actions', () => ({}))
 vi.mock('@/app/api/_actions/chat.actions', () => ({}))
 vi.mock('@/components/services/service-setup-driver', () => ({ useServiceSetupDriver: () => ({}), ServiceSetupDriverProvider: ({ children }: { children: unknown }) => children }))
@@ -38,9 +43,12 @@ function emailEntry(over: Partial<VaultEntryView> = {}): VaultEntryView {
     } as unknown as VaultEntryView
 }
 
-function detailMarkup(entry: VaultEntryView, accounts: VaultEntryView[] = [entry]): string {
-    return renderToStaticMarkup(createElement(VaultEntryDetail, { entry, listing: LISTING, app: null, iconOf: () => null, accounts, onOpen: () => {}, onCoworkers: () => {}, signIn: null, onSignIn: () => {}, onTestChange: () => {}, onBack: () => {}, onChanged: async () => {} }))
+function detailMarkup(entry: VaultEntryView, accounts: VaultEntryView[] = [entry], signIn: SignInAttempt | null = null): string {
+    return renderToStaticMarkup(createElement(VaultEntryDetail, { entry, listing: LISTING, app: null, iconOf: () => null, accounts, onOpen: () => {}, onCoworkers: () => {}, signIn, onSignIn: () => {}, onTestChange: () => {}, onBack: () => {}, onChanged: async () => {} }))
 }
+
+const linear = (over: Partial<VaultEntryView> = {}) =>
+    emailEntry({ id: 'item-linear', slug: 'linear', name: 'Linear', customLabel: 'Rerun', envKeys: [], mcpServers: [{ name: 'linear', transport: 'http', url: 'https://mcp.linear.test/mcp', headers: {} }], ...over } as Partial<VaultEntryView>)
 
 const DISABLED = /\sdisabled=""/
 const changeButton = (markup: string) => /<button[^>]*>Change credentials<\/button>/.exec(markup)?.[0] ?? null
@@ -61,9 +69,6 @@ describe('VaultEntryDetail', () => {
         expect(changeButton(detailMarkup(oauth))).toBeNull()
         expect(changeButton(detailMarkup(emailEntry({ kind: 'secret', slug: null } as Partial<VaultEntryView>)))).toBeNull()
     })
-
-    const linear = (over: Partial<VaultEntryView> = {}) =>
-        emailEntry({ id: 'item-linear', slug: 'linear', name: 'Linear', customLabel: 'Rerun', envKeys: [], mcpServers: [{ name: 'linear', transport: 'http', url: 'https://mcp.linear.test/mcp', headers: {} }], ...over } as Partial<VaultEntryView>)
 
     it('opens on what the connection lets a coworker do, each tool read the way a person says it', () => {
         const health = { toolCount: 3, tools: [{ name: 'linear_search_issues', reads: true }, { name: 'create_issue', reads: false }, { name: 'x', title: 'Add comment', reads: false }] }
@@ -91,6 +96,27 @@ describe('VaultEntryDetail', () => {
         const markup = detailMarkup(linear(), [linear(), waiting])
         expect(markup).not.toContain('Sign in again')
         expect(markup).toMatch(/>Sign in<\/button>/)
+    })
+})
+
+describe('VaultEntryDetail in the desktop app', () => {
+    const LINK_MENU = 'aria-label="More ways to connect"'
+    const signedOut = () => linear({ status: 'needs_auth', oauth: { serverName: 'linear', url: 'https://mcp.linear.test/mcp' }, tokens: ['linear'] } as Partial<VaultEntryView>)
+
+    it('offers the sign-in link next to Sign in again and Reconnect, and nothing more on the web', () => {
+        const active = linear({ oauth: { serverName: 'linear', url: 'https://mcp.linear.test/mcp' }, tokens: ['linear'] } as Partial<VaultEntryView>)
+        const other = { ...signedOut(), id: 'item-linear-2', customLabel: 'Acme' } as VaultEntryView
+        expect(detailMarkup(active, [active, other])).not.toContain(LINK_MENU)
+
+        shell.desktop = true
+        expect(detailMarkup(active, [active, other])).toContain(LINK_MENU)
+        shell.desktop = false
+    })
+
+    it('leaves no second Sign in again on the tile while a copied link waits, and keeps it to start a refused sign-in again', () => {
+        const link: PendingLink = { url: Promise.resolve(''), fill: () => {}, drop: () => {}, dropped: new AbortController().signal }
+        expect(detailMarkup(signedOut(), undefined, { popup: null, startedAt: 1 })).toContain('Sign in again')
+        expect(detailMarkup(signedOut(), undefined, { popup: null, link, startedAt: 1 })).not.toContain('Sign in again')
     })
 })
 

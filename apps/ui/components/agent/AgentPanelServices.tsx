@@ -8,6 +8,7 @@ import { patchAgentMcpServersAction } from '@/app/api/_actions/agent.actions'
 import { removeCustomMcpServerAction } from '@/app/api/_actions/custom-mcp.actions'
 import { McpOAuthAuthorize } from '@/components/agent/McpOAuthAuthorize'
 import { McpServerEditor } from '@/components/agent/McpServerEditor'
+import type { SignInStart } from '@/components/services/connect-link/connect-link'
 import { openPendingSignInPopup } from '@/components/services/sign-in-popup'
 import { setConnectorServices } from '@/hooks/useConnectorServices'
 import { refreshMcpServerStatuses, useMcpServerStatuses } from '@/hooks/useMcpServerStatuses'
@@ -78,7 +79,7 @@ type SetupTarget = {
 
 // A custom server is edited where it is listed, with the same editor as the MCP tab. The sign-in
 // window opens inside the Connect click, before anything is fetched, or the browser blocks it.
-type CustomStep = { kind: 'connect'; server: CustomMcpServer; popup: Window | null } | { kind: 'edit'; server: EngineMcpServer }
+type CustomStep = ({ kind: 'connect'; server: CustomMcpServer } & SignInStart) | { kind: 'edit'; server: EngineMcpServer }
 
 function pendingAuthTarget(targets: AuthTargets): AuthTargets | undefined {
     return targets.oauth || targets.managed || targets.composio || targets.app ? { oauth: targets.oauth, managed: targets.managed, composio: targets.composio, app: targets.app } : undefined
@@ -318,6 +319,9 @@ export function AgentPanelServices({ agentId, agentName }: AgentPanelServicesPro
             // A server of the Vault is signed in there, once for every coworker that has it.
             if (tile.kind === 'vault') useWorkspaceSettingsStore.getState().openVault(tile.item.id)
         },
+        onCopySignInLink: (tile, link) => {
+            if (tile.kind === 'mcp') setCustomStep({ kind: 'connect', server: tile.server, popup: null, link })
+        },
         onReconnect: tile => void onReconnect(tile.key),
         onEdit: tile => {
             if (tile.kind === 'mcp') void onEditCustom(tile.server.name)
@@ -364,14 +368,14 @@ export function AgentPanelServices({ agentId, agentName }: AgentPanelServicesPro
 
     const signInUrl = customStep?.kind === 'connect' ? customStep.server.signInUrl : null
     if (customStep?.kind === 'connect' && signInUrl) {
-        const { server, popup } = customStep
+        const { server, popup, link } = customStep
         return (
             <PanelSteps stepKey={`connect:${server.name}`} depth={1}>
                 <PanelEditorShell>
                     <PanelEditorHeader title={server.displayName} onBack={() => setCustomStep(null)} />
                     <PanelEditorBody>
                         <p className="text-xs text-muted-foreground">{t('signInHint', { host: server.host ?? server.displayName })}</p>
-                        <McpOAuthAuthorize url={signInUrl} agentId={agentId} serverName={server.name} service={customMcpSignIn(server)} autoStart pendingPopup={popup} askCoworker={askCoworker} onAuthorized={afterCustomChange} />
+                        <McpOAuthAuthorize url={signInUrl} agentId={agentId} serverName={server.name} service={customMcpSignIn(server)} autoStart pendingPopup={popup} pendingLink={link} askCoworker={askCoworker} onAuthorized={afterCustomChange} />
                     </PanelEditorBody>
                 </PanelEditorShell>
             </PanelSteps>
