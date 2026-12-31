@@ -81,6 +81,7 @@
         "verbosity_set": "Antwoordlengte aanpassen",
         "tool_install": "Tool installeren",
         "mcp_register": "Integratie koppelen",
+        "mcp_remove": "Integratie verwijderen",
         "mcp_login": "Inloggen bij integratie",
         "mcp_login_complete": "Inloggen afronden",
         "mcp_status": "Status integratie",

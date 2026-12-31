@@ -81,6 +81,7 @@
         "verbosity_set": "Atur panjang jawaban",
         "tool_install": "Instal alat",
         "mcp_register": "Hubungkan integrasi",
+        "mcp_remove": "Hapus integrasi",
         "mcp_login": "Masuk ke integrasi",
         "mcp_login_complete": "Selesaikan proses masuk",
         "mcp_status": "Status integrasi",

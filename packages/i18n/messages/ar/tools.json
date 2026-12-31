@@ -81,6 +81,7 @@
         "verbosity_set": "ضبط طول الردود",
         "tool_install": "تثبيت أداة",
         "mcp_register": "ربط تكامل",
+        "mcp_remove": "إزالة تكامل",
         "mcp_login": "تسجيل الدخول إلى تكامل",
         "mcp_login_complete": "إكمال تسجيل الدخول",
         "mcp_status": "حالة التكامل",

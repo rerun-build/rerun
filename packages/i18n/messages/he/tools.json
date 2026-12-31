@@ -81,6 +81,7 @@
         "verbosity_set": "התאמת אורך התשובה",
         "tool_install": "התקנת כלי",
         "mcp_register": "חיבור אינטגרציה",
+        "mcp_remove": "הסרת אינטגרציה",
         "mcp_login": "התחברות לאינטגרציה",
         "mcp_login_complete": "סיום ההתחברות",
         "mcp_status": "מצב האינטגרציה",

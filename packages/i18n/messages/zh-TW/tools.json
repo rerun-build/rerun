@@ -81,6 +81,7 @@
         "verbosity_set": "調整回覆長度",
         "tool_install": "安裝工具",
         "mcp_register": "連結整合",
+        "mcp_remove": "移除整合",
         "mcp_login": "登入整合",
         "mcp_login_complete": "完成登入",
         "mcp_status": "整合狀態",

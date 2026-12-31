@@ -81,6 +81,7 @@
         "verbosity_set": "Điều chỉnh độ dài câu trả lời",
         "tool_install": "Cài công cụ",
         "mcp_register": "Kết nối tích hợp",
+        "mcp_remove": "Gỡ tích hợp",
         "mcp_login": "Đăng nhập vào tích hợp",
         "mcp_login_complete": "Hoàn tất đăng nhập",
         "mcp_status": "Trạng thái tích hợp",

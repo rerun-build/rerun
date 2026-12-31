@@ -14,7 +14,7 @@ const LABELLED_TOOLS = [
     'team_list_runs', 'team_get_run', 'ai_status', 'set_own_model', 'my_capabilities', 'schedule_list', 'schedule_create', 'schedule_update', 'schedule_delete', 'trigger_list', 'trigger_create',
     'trigger_get', 'trigger_update', 'trigger_rotate_token', 'trigger_delete', 'skill_list', 'skill_read', 'skill_read_file', 'skill_write_file',
     'skill_delete_file', 'skill_create', 'skill_import', 'skill_edit', 'skill_update', 'skill_delete', 'skill_propose', 'skill_brain_list', 'skill_brain_join', 'skill_share', 'soul_update',
-    'verbosity_set', 'tool_install', 'mcp_register', 'mcp_login', 'mcp_login_complete', 'mcp_status', 'mcp_search', 'tool_search', 'ToolSearch', 'card_table', 'card_file', 'image_generation', 'sound_generation', 'table_view_save',
+    'verbosity_set', 'tool_install', 'mcp_register', 'mcp_remove', 'mcp_login', 'mcp_login_complete', 'mcp_status', 'mcp_search', 'tool_search', 'ToolSearch', 'card_table', 'card_file', 'image_generation', 'sound_generation', 'table_view_save',
     'table_view_delete', 'rerun_hub_service_search', 'rerun_hub_service_details', 'rerun_hub_service_install', 'rerun_hub_service_list_installed',
     'rerun_hub_service_uninstall', 'rerun_hub_board_look', 'rerun_hub_board_move', 'rerun_hub_publish_file', 'rerun_hub_unpublish_file', 'rerun_hub_list_published', 'rerun_hub_show_published', 'rerun_hub_search_docs', 'rerun_hub_email_send',
     'rerun_hub_list_threads', 'rerun_hub_show_conversations', 'task_complete', 'list_spaces',

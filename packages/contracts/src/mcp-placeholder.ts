@@ -1,3 +1,5 @@
+import type { McpServer } from './agent.js'
+
 // A value of an MCP server reads a variable of the coworker, or of its Vault item, as `${VAR}`. Written
 // `${file:VAR}`, the server gets the path of a file the engine writes the variable into, for a server
 // that takes its credential as a file (`GOOGLE_APPLICATION_CREDENTIALS`).
@@ -11,6 +13,11 @@ export function isMcpPlaceholder(value: string): boolean {
 
 export function mcpPlaceholderNames(value: string): string[] {
     return [...value.matchAll(MCP_PLACEHOLDER)].map(match => match[2])
+}
+
+export function mcpServerVariables({ url, command, args, headers, env }: Pick<McpServer, 'url' | 'command' | 'args' | 'headers' | 'env'>): string[] {
+    const values = [url ?? '', command ?? '', ...args, ...Object.values(headers), ...Object.values(env)]
+    return [...new Set(values.flatMap(mcpPlaceholderNames))]
 }
 
 export function renameMcpPlaceholders(value: string, rename: (name: string) => string | undefined): string {

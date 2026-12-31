@@ -81,6 +81,7 @@
         "verbosity_set": "Úprava délky odpovědí",
         "tool_install": "Instalace nástroje",
         "mcp_register": "Připojení integrace",
+        "mcp_remove": "Odebrání integrace",
         "mcp_login": "Přihlášení k integraci",
         "mcp_login_complete": "Dokončení přihlášení",
         "mcp_status": "Stav integrace",

@@ -81,6 +81,7 @@
         "verbosity_set": "调整回复长度",
         "tool_install": "安装工具",
         "mcp_register": "连接集成",
+        "mcp_remove": "移除集成",
         "mcp_login": "登录集成",
         "mcp_login_complete": "完成登录",
         "mcp_status": "集成状态",

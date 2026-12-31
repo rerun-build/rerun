@@ -81,6 +81,7 @@
         "verbosity_set": "回答の長さを調整",
         "tool_install": "ツールをインストール",
         "mcp_register": "連携を接続",
+        "mcp_remove": "連携を削除",
         "mcp_login": "連携にサインイン",
         "mcp_login_complete": "サインインを完了",
         "mcp_status": "連携の状況",

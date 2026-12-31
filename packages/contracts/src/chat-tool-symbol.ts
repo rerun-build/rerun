@@ -102,6 +102,7 @@ const SYMBOL_OF_TOOL: Record<LabelledTool, ToolSymbol> = {
     verbosity_set: 'text-size',
     tool_install: 'wrench',
     mcp_register: 'plug',
+    mcp_remove: 'trash',
     mcp_login: 'plug',
     mcp_login_complete: 'plug',
     mcp_status: 'plug',

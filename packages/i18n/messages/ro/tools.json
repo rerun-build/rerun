@@ -81,6 +81,7 @@
         "verbosity_set": "Ajustare lungime răspuns",
         "tool_install": "Instalare instrument",
         "mcp_register": "Conectare integrare",
+        "mcp_remove": "Eliminare integrare",
         "mcp_login": "Conectare la integrare",
         "mcp_login_complete": "Finalizare conectare",
         "mcp_status": "Starea integrării",

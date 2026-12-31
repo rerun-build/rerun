@@ -1,4 +1,4 @@
-import { mcpPlaceholderNames, parseServiceRegistryKey } from '@rerun/contracts'
+import { mcpServerVariables, parseServiceRegistryKey } from '@rerun/contracts'
 
 import type { EngineMcpServer } from '@/lib/engine/types'
 import { registryFootprint, type ServiceRegistry } from '@/lib/services/registry'
@@ -7,11 +7,6 @@ import { registryFootprint, type ServiceRegistry } from '@/lib/services/registry
 // in the chat and nothing reads yet, the case the list exists for. `app`: the app of the catalog that
 // wrote the key, which only its own setup may change, or null for a key the coworker owns.
 export type AgentVariableItem = { name: string; usedBy: string[]; app: string | null }
-
-function serverReads(server: EngineMcpServer): Set<string> {
-    const values = [server.command ?? '', server.url ?? '', ...server.args, ...Object.values(server.env), ...Object.values(server.headers)]
-    return new Set(values.flatMap(mcpPlaceholderNames))
-}
 
 // A server an app of the catalog compiled is named after that app, so a key it reads says the app
 // rather than the server. A Vault entry puts nothing in the coworker's .env and is skipped.
@@ -29,7 +24,7 @@ export function agentVariableUsage(keys: string[], mcpServers: EngineMcpServer[]
     const readers = new Map<string, Set<string>>()
     for (const server of mcpServers) {
         const reader = appOfServer.get(server.name) ?? server.name
-        for (const key of serverReads(server)) readers.set(key, (readers.get(key) ?? new Set()).add(reader))
+        for (const key of mcpServerVariables(server)) readers.set(key, (readers.get(key) ?? new Set()).add(reader))
     }
 
     return [...keys].sort().map(name => {

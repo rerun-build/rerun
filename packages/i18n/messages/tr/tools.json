@@ -81,6 +81,7 @@
         "verbosity_set": "Yanıt uzunluğunu ayarla",
         "tool_install": "Araç kur",
         "mcp_register": "Entegrasyon bağla",
+        "mcp_remove": "Entegrasyonu kaldır",
         "mcp_login": "Entegrasyonda oturum aç",
         "mcp_login_complete": "Oturum açmayı bitir",
         "mcp_status": "Entegrasyon durumu",

@@ -156,7 +156,7 @@ describe('the engine tools of a person behind a run', () => {
 
     it('denies a Viewer every tool that writes, and a Member nothing', () => {
         const viewerDenied = engineToolsDenied(new Set(DEFAULT_ROLE_PERMISSIONS.viewer))
-        expect(viewerDenied).toEqual(expect.arrayContaining(['brain_write', 'brain_delete', 'schedule_create', 'trigger_create', 'agent_files_write', 'create_agent']))
+        expect(viewerDenied).toEqual(expect.arrayContaining(['brain_write', 'brain_delete', 'schedule_create', 'trigger_create', 'agent_files_write', 'create_agent', 'mcp_remove']))
         expect(viewerDenied).not.toContain('brain_read')
         expect(engineToolsDenied(new Set(DEFAULT_ROLE_PERMISSIONS.member))).toEqual([])
     })

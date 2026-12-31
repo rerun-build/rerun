@@ -81,6 +81,7 @@
         "verbosity_set": "Zmiana długości odpowiedzi",
         "tool_install": "Instalacja narzędzia",
         "mcp_register": "Połącz integrację",
+        "mcp_remove": "Usuń integrację",
         "mcp_login": "Logowanie do integracji",
         "mcp_login_complete": "Dokończ logowanie",
         "mcp_status": "Status integracji",

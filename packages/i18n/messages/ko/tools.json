@@ -81,6 +81,7 @@
         "verbosity_set": "답변 길이 조정",
         "tool_install": "도구 설치",
         "mcp_register": "통합 연결",
+        "mcp_remove": "통합 제거",
         "mcp_login": "통합에 로그인",
         "mcp_login_complete": "로그인 완료",
         "mcp_status": "통합 상태",

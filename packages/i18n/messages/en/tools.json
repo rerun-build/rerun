@@ -90,6 +90,7 @@
         "verbosity_set": "Adjust Response Length",
         "tool_install": "Install Tool",
         "mcp_register": "Connect Integration",
+        "mcp_remove": "Remove Integration",
         "mcp_login": "Sign in to Integration",
         "mcp_login_complete": "Finish Sign-in",
         "mcp_status": "Integration Status",
