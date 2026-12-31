@@ -123,5 +123,40 @@
         "nothing": "Nic na tebe nečeká",
         "replyTo": "Odpovědět: {name}…",
         "send": "Odeslat"
+    },
+    "tour": {
+        "label": "Prohlídka s průvodcem",
+        "leave": "Ukončit prohlídku",
+        "back": "Zpět",
+        "next": "Další",
+        "finish": "Dokončit",
+        "steps": {
+            "team": {
+                "title": "Poznej tým",
+                "line": "Jeden AI kolega na každou práci, celý den."
+            },
+            "chat": {
+                "title": "Než začnou jednat, ptají se",
+                "line": "Odpověď je napsaná. Řekneš ano a odejde."
+            },
+            "model": {
+                "title": "Na AI, kterou už platíš",
+                "line": "Vyber model pro každého kolegu."
+            },
+            "inbox": {
+                "title": "Jen to, co chce tebe",
+                "line": "Každá otázka a schválení v jednom seznamu."
+            },
+            "chief": {
+                "title": "Chief of Staff řídí vše",
+                "line": "Dej mu cíl a práci rozdá."
+            }
+        },
+        "end": {
+            "title": "A teď tvůj tým",
+            "line": "Běží za pár minut.",
+            "trial": "Spustit zkoušku zdarma",
+            "explore": "Prozkoumat dál"
+        }
     }
 }

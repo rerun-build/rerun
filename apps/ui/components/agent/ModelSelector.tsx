@@ -297,7 +297,7 @@ export function ModelSelector({ agentId, agentName, onReadyChange, onOwnConnecti
 
     const trigger = (
         <PopoverTrigger asChild>
-            <ModelPillTrigger provider={active?.provider} icon={routing ? <ZapIcon className="size-3.5" /> : undefined} label={label} usage={usage} usageLabel={usageLabel} confirmation={pillConfirmation} className={refusedReason ? 'text-destructive hover:bg-destructive/10 hover:text-destructive aria-expanded:text-destructive' : undefined} />
+            <ModelPillTrigger data-place="model" provider={active?.provider} icon={routing ? <ZapIcon className="size-3.5" /> : undefined} label={label} usage={usage} usageLabel={usageLabel} confirmation={pillConfirmation} className={refusedReason ? 'text-destructive hover:bg-destructive/10 hover:text-destructive aria-expanded:text-destructive' : undefined} />
         </PopoverTrigger>
     )
 

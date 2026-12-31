@@ -123,5 +123,40 @@
         "nothing": "Nimic nu te așteaptă",
         "replyTo": "Răspunde lui {name}…",
         "send": "Trimiteți"
+    },
+    "tour": {
+        "label": "Tur ghidat",
+        "leave": "Ieșiți din tur",
+        "back": "Înapoi",
+        "next": "Înainte",
+        "finish": "Finalizare",
+        "steps": {
+            "team": {
+                "title": "Iată echipa",
+                "line": "Un coworker AI per rol, la lucru toată ziua."
+            },
+            "chat": {
+                "title": "Întreabă înainte să acționeze",
+                "line": "Mesajul de revenire e scris. Spuneți da și pleacă."
+            },
+            "model": {
+                "title": "Pe AI-ul pe care îl plătiți deja",
+                "line": "Alegeți un model pentru fiecare coworker."
+            },
+            "inbox": {
+                "title": "Doar ce ține de dvs.",
+                "line": "Toate întrebările și aprobările, într-o listă."
+            },
+            "chief": {
+                "title": "Chief of Staff conduce totul",
+                "line": "Îi dați un obiectiv, el împarte munca."
+            }
+        },
+        "end": {
+            "title": "Acum, echipa dvs.",
+            "line": "Gata de lucru în câteva minute.",
+            "trial": "Începeți proba gratuită",
+            "explore": "Explorați în continuare"
+        }
     }
 }

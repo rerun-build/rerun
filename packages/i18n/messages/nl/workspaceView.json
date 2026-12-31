@@ -123,5 +123,40 @@
         "nothing": "Niets wacht op jou",
         "replyTo": "Antwoord {name}…",
         "send": "Versturen"
+    },
+    "tour": {
+        "label": "Rondleiding",
+        "leave": "Rondleiding verlaten",
+        "back": "Terug",
+        "next": "Volgende",
+        "finish": "Klaar",
+        "steps": {
+            "team": {
+                "title": "Maak kennis met het team",
+                "line": "Eén AI-coworker per taak, de hele dag aan het werk."
+            },
+            "chat": {
+                "title": "Ze vragen voor ze handelen",
+                "line": "De opvolgmail staat klaar. Jij zegt ja, hij gaat weg."
+            },
+            "model": {
+                "title": "Op de AI die je al betaalt",
+                "line": "Kies een model voor elke coworker."
+            },
+            "inbox": {
+                "title": "Alleen wat jou nodig heeft",
+                "line": "Elke vraag en goedkeuring in één lijst."
+            },
+            "chief": {
+                "title": "Je Chief of Staff regelt alles",
+                "line": "Geef hem een doel, hij verdeelt het werk."
+            }
+        },
+        "end": {
+            "title": "Nu jouw eigen team",
+            "line": "In een paar minuten aan de slag.",
+            "trial": "Start gratis proef",
+            "explore": "Verder kijken"
+        }
     }
 }

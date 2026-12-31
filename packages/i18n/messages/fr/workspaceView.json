@@ -123,5 +123,40 @@
         "nothing": "Rien ne vous attend",
         "replyTo": "Répondre à {name}…",
         "send": "Envoyer"
+    },
+    "tour": {
+        "label": "Visite guidée",
+        "leave": "Quitter la visite",
+        "back": "Retour",
+        "next": "Suivant",
+        "finish": "Terminer",
+        "steps": {
+            "team": {
+                "title": "Voici l’équipe",
+                "line": "Un coworker IA par métier, au travail toute la journée."
+            },
+            "chat": {
+                "title": "Ils demandent avant d’agir",
+                "line": "La relance est écrite. Vous dites oui, elle part."
+            },
+            "model": {
+                "title": "Sur l’IA que vous payez déjà",
+                "line": "Choisissez un modèle par coworker."
+            },
+            "inbox": {
+                "title": "Seulement ce qui vous attend",
+                "line": "Chaque question et validation, dans une seule liste."
+            },
+            "chief": {
+                "title": "Le Chief of Staff pilote tout",
+                "line": "Donnez un objectif, il répartit le travail."
+            }
+        },
+        "end": {
+            "title": "Maintenant, votre équipe",
+            "line": "Prête en quelques minutes.",
+            "trial": "Démarrer l’essai gratuit",
+            "explore": "Continuer à explorer"
+        }
     }
 }

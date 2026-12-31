@@ -123,5 +123,40 @@
         "nothing": "Nada te espera",
         "replyTo": "Responder a {name}…",
         "send": "Enviar"
+    },
+    "tour": {
+        "label": "Visita guiada",
+        "leave": "Salir de la visita",
+        "back": "Atrás",
+        "next": "Siguiente",
+        "finish": "Terminar",
+        "steps": {
+            "team": {
+                "title": "Conoce al equipo",
+                "line": "Un coworker de IA por puesto, trabajando todo el día."
+            },
+            "chat": {
+                "title": "Preguntan antes de actuar",
+                "line": "El seguimiento está escrito. Dices sí y sale."
+            },
+            "model": {
+                "title": "Con la IA que ya pagas",
+                "line": "Elige un modelo para cada coworker."
+            },
+            "inbox": {
+                "title": "Solo lo que te necesita",
+                "line": "Cada pregunta y aprobación, en una lista."
+            },
+            "chief": {
+                "title": "Tu Chief of Staff lo lleva todo",
+                "line": "Dale un objetivo y reparte el trabajo."
+            }
+        },
+        "end": {
+            "title": "Ahora, tu equipo",
+            "line": "En marcha en unos minutos.",
+            "trial": "Empezar la prueba gratis",
+            "explore": "Seguir explorando"
+        }
     }
 }

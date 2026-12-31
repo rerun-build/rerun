@@ -144,7 +144,7 @@ export const SimpleSidebar = memo(function SimpleSidebar({ onOpenCoworker, actio
                 {createCoworkers && <SidebarCreateMenu newBoxReason={canCreateBox ? null : tErrors('missingPermission')} />}
             </div>
 
-            <nav ref={setListElement} aria-label={byConversation ? tConversations('label') : t('label')} className="me-3 min-h-0 flex-1 overflow-y-auto ps-3" style={{ maskImage: listFade, WebkitMaskImage: listFade }}>
+            <nav ref={setListElement} data-place="coworkers" aria-label={byConversation ? tConversations('label') : t('label')} className="me-3 min-h-0 flex-1 overflow-y-auto ps-3" style={{ maskImage: listFade, WebkitMaskImage: listFade }}>
                 {byConversation ? (
                     <ConversationsList routines={routines} />
                 ) : (

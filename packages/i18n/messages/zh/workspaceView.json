@@ -123,5 +123,40 @@
         "nothing": "没有等你处理的事项",
         "replyTo": "回复 {name}…",
         "send": "发送"
+    },
+    "tour": {
+        "label": "功能导览",
+        "leave": "退出导览",
+        "back": "返回",
+        "next": "下一步",
+        "finish": "完成",
+        "steps": {
+            "team": {
+                "title": "认识团队",
+                "line": "一岗一位 AI 同事，全天在岗。"
+            },
+            "chat": {
+                "title": "先问再做",
+                "line": "跟进邮件已写好。您点头，它就发出。"
+            },
+            "model": {
+                "title": "用您已付费的 AI",
+                "line": "为每位同事选模型。"
+            },
+            "inbox": {
+                "title": "只看需要您的",
+                "line": "所有提问和审批，一个列表。"
+            },
+            "chief": {
+                "title": "Chief of Staff 统筹一切",
+                "line": "给它目标，它分派工作。"
+            }
+        },
+        "end": {
+            "title": "现在，组建您的团队",
+            "line": "几分钟即可上手。",
+            "trial": "开始免费试用",
+            "explore": "继续逛逛"
+        }
     }
 }

@@ -161,5 +161,40 @@
         "nothing": "Nothing waiting on you",
         "replyTo": "Reply to {name}…",
         "send": "Send"
+    },
+    "tour": {
+        "label": "Guided tour",
+        "leave": "Leave the tour",
+        "back": "Back",
+        "next": "Next",
+        "finish": "Finish",
+        "steps": {
+            "team": {
+                "title": "Meet the team",
+                "line": "One AI coworker per job, at work all day."
+            },
+            "chat": {
+                "title": "They ask before they act",
+                "line": "The follow-up is written. You say yes, it goes out."
+            },
+            "model": {
+                "title": "On the AI you already pay for",
+                "line": "Pick a model for each coworker."
+            },
+            "inbox": {
+                "title": "Only what needs you",
+                "line": "Every question and approval, in one list."
+            },
+            "chief": {
+                "title": "Your Chief of Staff runs it all",
+                "line": "Give it a goal, it hands out the work."
+            }
+        },
+        "end": {
+            "title": "Now, your own team",
+            "line": "Up and running in a few minutes.",
+            "trial": "Start the free trial",
+            "explore": "Keep exploring"
+        }
     }
 }

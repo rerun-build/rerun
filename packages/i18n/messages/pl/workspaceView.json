@@ -123,5 +123,40 @@
         "nothing": "Nic na ciebie nie czeka",
         "replyTo": "Odpowiedz: {name}…",
         "send": "Wyślij"
+    },
+    "tour": {
+        "label": "Przewodnik",
+        "leave": "Zakończ zwiedzanie",
+        "back": "Wstecz",
+        "next": "Dalej",
+        "finish": "Gotowe",
+        "steps": {
+            "team": {
+                "title": "Poznaj zespół",
+                "line": "Jeden coworker AI do jednej roli, w pracy cały dzień."
+            },
+            "chat": {
+                "title": "Najpierw pytają, potem działają",
+                "line": "Wiadomość gotowa. Mówisz tak i wychodzi."
+            },
+            "model": {
+                "title": "Na AI, za które już płacisz",
+                "line": "Wybierz model dla każdego coworkera."
+            },
+            "inbox": {
+                "title": "Tylko to, co wymaga ciebie",
+                "line": "Wszystkie pytania i zgody na jednej liście."
+            },
+            "chief": {
+                "title": "Chief of Staff prowadzi całość",
+                "line": "Dajesz cel, on rozdziela pracę."
+            }
+        },
+        "end": {
+            "title": "Teraz twój własny zespół",
+            "line": "Ruszysz w kilka minut.",
+            "trial": "Zacznij okres próbny",
+            "explore": "Zwiedzaj dalej"
+        }
     }
 }

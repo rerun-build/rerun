@@ -123,5 +123,40 @@
         "nothing": "Seni bekleyen bir şey yok",
         "replyTo": "{name} adlı kişiye yanıt ver…",
         "send": "Gönder"
+    },
+    "tour": {
+        "label": "Rehberli tur",
+        "leave": "Turdan çık",
+        "back": "Geri",
+        "next": "İleri",
+        "finish": "Bitir",
+        "steps": {
+            "team": {
+                "title": "Ekiple tanışın",
+                "line": "Her işe bir AI coworker, gün boyu işbaşında."
+            },
+            "chat": {
+                "title": "Harekete geçmeden sorarlar",
+                "line": "Takip mesajı hazır. Siz evet deyin, gitsin."
+            },
+            "model": {
+                "title": "Zaten ödediğiniz AI ile",
+                "line": "Her coworker için model seçin."
+            },
+            "inbox": {
+                "title": "Yalnızca sizi bekleyenler",
+                "line": "Her soru ve onay tek listede."
+            },
+            "chief": {
+                "title": "Hepsini Chief of Staff yürütür",
+                "line": "Hedef verin, işi o dağıtsın."
+            }
+        },
+        "end": {
+            "title": "Sırada kendi ekibiniz",
+            "line": "Birkaç dakikada hazır.",
+            "trial": "Ücretsiz denemeyi başlatın",
+            "explore": "Keşfe devam"
+        }
     }
 }

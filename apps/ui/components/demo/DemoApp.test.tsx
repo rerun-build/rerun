@@ -1,7 +1,9 @@
 // @vitest-environment happy-dom
+import { MotionGlobalConfig } from 'motion/react'
 import { act } from 'react'
 import { createRoot } from 'react-dom/client'
-import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
+import messages from '@rerun/i18n/messages/en/workspaceView.json'
+import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { TooltipProvider } from '@/components/ui/tooltip'
 
@@ -31,7 +33,11 @@ vi.mock('next/navigation', () => ({
 
 // What the page tells the site that frames it, and whether the coworkers were listed by then.
 const told: { type: string; listed: boolean }[] = []
-vi.mock('@/lib/demo/site-frame', () => ({ tellSite: ({ type }: { type: string }) => told.push({ type, listed: !!document.body.textContent?.includes('B2B Sales Rep') }) }))
+const heard = new Map<string, (message: { type: string; zoom?: number }) => void>()
+vi.mock('@/lib/demo/site-frame', () => ({
+    tellSite: ({ type }: { type: string }) => told.push({ type, listed: !!document.body.textContent?.includes('B2B Sales Rep') }),
+    useSiteMessage: (type: string, onMessage: (message: { type: string }) => void) => void heard.set(type, onMessage),
+}))
 
 const network: string[] = []
 window.fetch = vi.fn(async (input: RequestInfo | URL) => {
@@ -136,5 +142,71 @@ describe('the demo of the app', () => {
             await act(() => store().refresh())
             expect(markedIds()).not.toContain(id)
         }
+    })
+
+    describe('the guided tour', () => {
+        const { steps, end } = messages.tour
+        const titles = Object.values(steps).map(step => step.title)
+        // The model's menu is a dialog too, open beside the tour's card.
+        const cards = () => [...document.querySelectorAll('[role="dialog"]')].map(dialog => dialog.textContent).join('\n')
+        const shows = (text: string) => act(() => vi.waitFor(() => expect(cards()).toContain(text), { timeout: 4000 }))
+        const press = (key: string) => act(async () => void document.body.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true })))
+        const click = (label: string) => act(async () => [...document.querySelectorAll('button')].find(button => button.textContent === label)!.click())
+        const start = () => act(async () => heard.get('site-tour-start')!({ type: 'site-tour-start', zoom: 1.2 }))
+
+        beforeAll(() => {
+            // happy-dom rejects the animation a stop leaves on.
+            MotionGlobalConfig.skipAnimations = true
+            // Nothing is laid out under test: without a size, the tour finds nothing to show.
+            vi.spyOn(Element.prototype, 'getBoundingClientRect').mockReturnValue(new DOMRect(100, 100, 200, 80))
+        })
+        beforeEach(() => void told.splice(0))
+        afterAll(() => {
+            MotionGlobalConfig.skipAnimations = false
+            vi.restoreAllMocks()
+        })
+
+        it('walks through its five stops, then offers the trial', async () => {
+            await start()
+            for (const title of titles) {
+                await shows(title)
+                await press('ArrowRight')
+            }
+            await shows(end.title)
+            await click(end.trial)
+            expect(told.map(message => message.type)).toEqual(['site-tour-trial'])
+            await click(end.explore)
+            expect(told.map(message => message.type)).toEqual(['site-tour-trial', 'site-tour-left'])
+            expect(document.body.textContent).not.toContain(end.title)
+        }, 30_000)
+
+        it('goes back a stop, and leaves on Escape with its menu closed', async () => {
+            await start()
+            for (const title of titles.slice(0, 2)) {
+                await shows(title)
+                await press('ArrowRight')
+            }
+            await shows(titles[2])
+            await press('ArrowLeft')
+            await shows(titles[1])
+            await press('Escape')
+            expect(told.map(message => message.type)).toEqual(['site-tour-left'])
+            expect(document.querySelector('[data-place="model"][aria-expanded="true"]')).toBeNull()
+        }, 30_000)
+
+        it('opens the coworker\'s model menu when it comes back from the Chief of Staff', async () => {
+            await start()
+            for (const title of titles.slice(0, -1)) {
+                await shows(title)
+                await press('ArrowRight')
+            }
+            await shows(titles.at(-1)!)
+            await press('ArrowLeft')
+            await press('ArrowLeft')
+            await shows(titles[2])
+            const opened = () => [...document.querySelectorAll('[data-place="model"][aria-expanded="true"]')]
+            await act(() => vi.waitFor(() => expect(opened()).toHaveLength(1), { timeout: 4000 }))
+            expect(opened()[0].closest('section')?.getAttribute('aria-label')).toBe('B2B Sales Rep')
+        }, 30_000)
     })
 })

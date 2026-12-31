@@ -123,5 +123,40 @@
         "nothing": "Tiada yang menunggu anda",
         "replyTo": "Balas {name}…",
         "send": "Hantar"
+    },
+    "tour": {
+        "label": "Lawatan berpandu",
+        "leave": "Keluar lawatan",
+        "back": "Kembali",
+        "next": "Seterusnya",
+        "finish": "Selesai",
+        "steps": {
+            "team": {
+                "title": "Kenali pasukan",
+                "line": "Satu coworker AI setiap tugas, bekerja sepanjang hari."
+            },
+            "chat": {
+                "title": "Mereka tanya sebelum bertindak",
+                "line": "Susulan sudah ditulis. Anda setuju, baru dihantar."
+            },
+            "model": {
+                "title": "Pada AI yang anda dah bayar",
+                "line": "Pilih model untuk setiap coworker."
+            },
+            "inbox": {
+                "title": "Hanya yang perlukan anda",
+                "line": "Semua soalan dan kelulusan, dalam satu senarai."
+            },
+            "chief": {
+                "title": "Chief of Staff urus semuanya",
+                "line": "Beri matlamat, ia agihkan kerja."
+            }
+        },
+        "end": {
+            "title": "Kini, pasukan anda sendiri",
+            "line": "Siap dalam beberapa minit.",
+            "trial": "Mula percubaan percuma",
+            "explore": "Teruskan teroka"
+        }
     }
 }

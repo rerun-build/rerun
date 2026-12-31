@@ -25,6 +25,7 @@ import { SessionFixture, type SessionContextValue } from '@/supabase/session/Ses
 
 import { NORTHWIND_BACKEND } from './northwind-backend'
 import { AGENTS, USER, USER_EMAIL, USER_ID, USER_NAME, WORKSPACE } from './northwind'
+import { DemoTour } from './tour/DemoTour'
 
 installDemoBackend(NORTHWIND_BACKEND)
 useAgentPresetStore.setState({ presets: Object.fromEntries(AGENTS.map(agent => [agent.id, 'full' as const])) })
@@ -136,6 +137,7 @@ export function DemoApp() {
                             <CoworkerLooks>
                                 <BoardChatSplit initialOpen initialPlacement={null}>
                                     <HomeContent initialWorkspaceId={WORKSPACE.id} />
+                                    <DemoTour />
                                 </BoardChatSplit>
                             </CoworkerLooks>
                         </WorkspaceViewProvider>

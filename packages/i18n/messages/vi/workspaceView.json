@@ -123,5 +123,40 @@
         "nothing": "Không có gì đang chờ bạn",
         "replyTo": "Trả lời {name}…",
         "send": "Gửi"
+    },
+    "tour": {
+        "label": "Tour hướng dẫn",
+        "leave": "Rời tour",
+        "back": "Quay lại",
+        "next": "Tiếp",
+        "finish": "Xong",
+        "steps": {
+            "team": {
+                "title": "Gặp đội ngũ",
+                "line": "Mỗi việc một coworker AI, làm cả ngày."
+            },
+            "chat": {
+                "title": "Hỏi trước khi làm",
+                "line": "Thư nhắc đã viết xong. Bạn đồng ý, nó gửi đi."
+            },
+            "model": {
+                "title": "Trên AI bạn đang trả tiền",
+                "line": "Chọn model cho từng coworker."
+            },
+            "inbox": {
+                "title": "Chỉ việc cần bạn",
+                "line": "Mọi câu hỏi và phê duyệt, một danh sách."
+            },
+            "chief": {
+                "title": "Chief of Staff điều hành tất cả",
+                "line": "Giao mục tiêu, nó phân việc."
+            }
+        },
+        "end": {
+            "title": "Giờ đến đội của bạn",
+            "line": "Sẵn sàng sau vài phút.",
+            "trial": "Bắt đầu dùng thử miễn phí",
+            "explore": "Khám phá tiếp"
+        }
     }
 }

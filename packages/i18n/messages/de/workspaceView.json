@@ -123,5 +123,40 @@
         "nothing": "Nichts wartet auf dich",
         "replyTo": "{name} antworten…",
         "send": "Senden"
+    },
+    "tour": {
+        "label": "Geführte Tour",
+        "leave": "Tour verlassen",
+        "back": "Zurück",
+        "next": "Weiter",
+        "finish": "Fertig",
+        "steps": {
+            "team": {
+                "title": "Dein Team",
+                "line": "Ein KI-Coworker pro Job, den ganzen Tag im Einsatz."
+            },
+            "chat": {
+                "title": "Sie fragen, bevor sie handeln",
+                "line": "Die Nachfass-Mail steht. Du sagst Ja, sie geht raus."
+            },
+            "model": {
+                "title": "Mit der KI, die du schon zahlst",
+                "line": "Wähle für jeden Coworker ein Modell."
+            },
+            "inbox": {
+                "title": "Nur, was dich braucht",
+                "line": "Alle Fragen und Freigaben in einer Liste."
+            },
+            "chief": {
+                "title": "Dein Chief of Staff führt alles",
+                "line": "Gib ihm ein Ziel, er verteilt die Arbeit."
+            }
+        },
+        "end": {
+            "title": "Jetzt dein eigenes Team",
+            "line": "In wenigen Minuten startklar.",
+            "trial": "Kostenlos testen",
+            "explore": "Weiter umsehen"
+        }
     }
 }
