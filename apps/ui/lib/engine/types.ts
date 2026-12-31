@@ -113,7 +113,6 @@ export const engineRunStepsListSchema = runStepsListSchema
 export const engineToolCallsListSchema = toolCallsListSchema
 
 export type EngineToolFamily = ToolFamily
-export type EngineSelfImprovement = SelfImprovement
 export type EngineMcpServer = McpServer
 export type EngineMcpServerStatus = McpServerStatus
 export type EngineAgentConfigPatch = Partial<Omit<AgentConfig, 'tools' | 'selfImprovement' | 'setup'>> & {

@@ -314,147 +314,141 @@
         "removeAction": "Elimina"
     },
     "agentPanelTools": {
-        "unreachable": "Impossibile raggiungere l'engine di questo coworker.",
         "updateFailed": "Aggiornamento non riuscito",
         "lockedByKind": "Il Chief of Staff la mantiene sempre.",
         "soundNeedsChatgpt": "Disponibile con un abbonamento ChatGPT",
-        "unavailableTitle": "Capacità non disponibili",
-        "intro": "Scegli cosa può fare questo coworker. Le modifiche valgono dalla prossima esecuzione.",
         "about": "Su {capability}",
         "includes": "Include",
         "selfImprovement": {
             "allowToolInstall": {
-                "label": "Installa strumenti e MCP",
-                "description": "Lascia che il coworker installi pacchetti npm e registri server MCP."
+                "label": "Installa strumenti e MCP"
             },
             "allowSoulEdit": {
-                "label": "Modifica la propria soul",
-                "description": "Lascia che il coworker riscriva la sua identità in SOUL.md."
+                "label": "Modifica la propria soul"
             },
             "autoMemory": {
-                "label": "Memoria automatica",
-                "description": "Cura automaticamente i ricordi dopo ogni turno."
+                "label": "Memoria automatica"
             }
         },
         "capabilities": {
             "filesystem": {
-                "label": "Leggi e scrivi file",
-                "blurb": "Lavora con i file del suo workspace",
+                "label": "File",
+                "blurb": "Legge e scrive i propri",
                 "help": "Permette al coworker di aprire, creare e modificare file nel proprio workspace."
             },
             "shared": {
                 "label": "File condivisi",
-                "blurb": "Lavora con i file che tutti i coworker condividono",
+                "blurb": "Legge e scrive quelli del team",
                 "help": "Permette al coworker di aprire, creare e modificare i file della cartella condivisa da tutti i coworker del workspace."
             },
             "shell": {
-                "label": "Esegui comandi",
-                "blurb": "Esegui comandi sulla sua macchina",
+                "label": "Comandi",
+                "blurb": "Esegue tutto nel suo terminale",
                 "help": "Permette al coworker di eseguire comandi da terminale per installare strumenti e automatizzare attività."
             },
             "web": {
-                "label": "Naviga sul web",
-                "blurb": "Cerca e leggi pagine web",
+                "label": "Ricerca web",
+                "blurb": "Cerca e legge pagine",
                 "help": "Permette al coworker di cercare su internet e leggere pagine web per trovare informazioni."
             },
             "browser": {
-                "label": "Usa un browser",
-                "blurb": "Apri siti in un vero browser",
+                "label": "Browser",
+                "blurb": "Apre siti, clicca, accede",
                 "help": "Permette al coworker di aprire pagine in un vero browser Chromium, anche siti che richiedono JavaScript o un accesso, fare screenshot e passarti il browser per un accesso o un captcha."
             },
             "memory": {
-                "label": "Ricorda le cose",
-                "blurb": "Salva e richiama informazioni",
+                "label": "Memoria",
+                "blurb": "Ricorda tra le esecuzioni",
                 "help": "Permette al coworker di conservare fatti tra un'esecuzione e l'altra e richiamarli dopo."
             },
             "db": {
-                "label": "Accedi ai dati",
-                "blurb": "Interroga il suo database",
+                "label": "Database",
+                "blurb": "Le sue tabelle",
                 "help": "Permette al coworker di leggere e scrivere dati strutturati nel proprio database."
             },
             "brain": {
-                "label": "Usa il brain aziendale",
-                "blurb": "Leggi ciò che l'azienda ha validato",
+                "label": "Brain aziendale",
+                "blurb": "Lo legge, propone modifiche",
                 "help": "Permette al coworker di cercare e leggere il Brain, le pagine sull'azienda validate dal tuo team, e di proporre modifiche che rivedi prima di salvare qualsiasi cosa."
             },
             "sharedDb": {
-                "label": "Accedi ai dati condivisi",
-                "blurb": "Interroga il database condiviso",
+                "label": "Database condiviso",
+                "blurb": "Le tabelle del team",
                 "help": "Permette al coworker di leggere e scrivere il database condiviso da tutti i coworker del workspace."
             },
             "skills": {
-                "label": "Usa le skill",
-                "blurb": "Esegui le skill installate",
+                "label": "Skill",
+                "blurb": "Usa quelle installate",
                 "help": "Permette al coworker di usare le skill che hai installato per attività specializzate."
             },
             "self": {
-                "label": "Migliorati da solo",
-                "blurb": "Regola la sua configurazione",
+                "label": "Automiglioramento",
+                "blurb": "Cambia la sua configurazione",
                 "help": "Permette al coworker di affinare nel tempo le proprie istruzioni e la propria configurazione."
             },
             "schedule": {
-                "label": "Pianifica attività",
-                "blurb": "Programma il lavoro per dopo",
+                "label": "Pianificazione",
+                "blurb": "Pianifica le sue esecuzioni",
                 "help": "Permette al coworker di pianificare attività che partono automaticamente all'ora scelta."
             },
             "trigger": {
-                "label": "Reagisci ai webhook",
-                "blurb": "Parte quando un'altra app lo chiama",
+                "label": "Webhook",
+                "blurb": "Si fa avviare da altre app",
                 "help": "Permette al coworker di esporre URL pubblici che avviano un'esecuzione quando un servizio esterno li chiama."
             },
             "callAgent": {
-                "label": "Lavora con altri coworker",
-                "blurb": "Delega ai colleghi",
+                "label": "Lavoro di squadra",
+                "blurb": "Passa lavoro ai coworker",
                 "help": "Permette al coworker di passare lavoro agli altri coworker del workspace."
             },
             "team": {
-                "label": "Vedi gli altri coworker",
-                "blurb": "Leggi le loro routine ed esecuzioni",
+                "label": "Attività del team",
+                "blurb": "Vede le esecuzioni dei coworker",
                 "help": "Permette al coworker di controllare gli altri coworker del workspace: stato, attività pianificate, trigger ed esecuzioni recenti, con gli strumenti chiamati da ogni esecuzione quando serve capire un errore. Non può cambiare nulla. Un'esecuzione può contenere dati delle app collegate dell'altro coworker."
             },
             "createAgent": {
-                "label": "Crea altri coworker",
-                "blurb": "Aggiungi coworker a un Box",
+                "label": "Nuovi coworker",
+                "blurb": "Li crea in un Box",
                 "help": "Permette al coworker di creare nuovi coworker in qualsiasi Box del workspace, con un nome, un ruolo e istruzioni. Ricevono le capacità di questo coworker, tranne questa. Salvo tua diversa richiesta, chiede prima la tua approvazione. Disattivata di default."
             },
             "aiProviders": {
-                "label": "Vedi i suoi provider AI",
-                "blurb": "Modello in uso, credito e quote",
+                "label": "Utilizzo dell'AI",
+                "blurb": "Vede il suo modello e i limiti",
                 "help": "Permette al coworker di controllare su quale provider AI e modello gira, gli altri provider collegati al workspace e cosa resta su ciascuno: il credito {brand} e i limiti di un abbonamento Claude, Codex o OpenCode. Non può cambiare nulla."
             },
             "askUser": {
-                "label": "Ti fa domande",
-                "blurb": "Si ferma a chiedere con opzioni di risposta",
+                "label": "Domande",
+                "blurb": "Ti chiede prima di continuare",
                 "help": "Permette al coworker di fermarsi e farti una domanda con opzioni di risposta prima di continuare."
             },
             "requestApproval": {
-                "label": "Chiede approvazione",
-                "blurb": "Attende il tuo via libera",
+                "label": "Approvazioni",
+                "blurb": "Aspetta il tuo via libera",
                 "help": "Permette al coworker di fermarsi e chiederti di approvare o rifiutare un'azione prima di eseguirla."
             },
             "cards": {
-                "label": "Mostra schede in chat",
-                "blurb": "Anteprima di tabelle e file",
+                "label": "Schede",
+                "blurb": "Mostra una tabella o un file",
                 "help": "Permette al coworker di inserire nella conversazione una scheda di anteprima: le prime righe di una sua tabella, o un file del suo workspace, che apri con un clic."
             },
             "quickReplies": {
-                "label": "Suggerisci risposte",
-                "blurb": "Offri risposte con un clic",
+                "label": "Risposte suggerite",
+                "blurb": "Risposte in un clic",
                 "help": "Permette al coworker di chiudere un messaggio con fino a tre brevi risposte che puoi inviare con un clic, come \"Trovane altri 100\"."
             },
             "computer": {
-                "label": "Usa il suo computer",
-                "blurb": "Vede e guida il suo schermo",
+                "label": "Il suo computer",
+                "blurb": "Clicca e scrive sul suo schermo",
                 "help": "Permette al coworker di guardare il proprio desktop e di cliccare, scrivere e scorrere nel browser, nei file e nel terminale, per il lavoro che va fatto a mano in un'app o in un sito. Puoi guardarlo in diretta e si ferma mentre guidi tu lo schermo."
             },
             "remoteComputers": {
-                "label": "Usa i computer collegati",
-                "blurb": "Lavora sui PC collegati dalle persone",
+                "label": "Computer collegati",
+                "blurb": "Lavora sui PC del tuo team",
                 "help": "Permette al coworker di eseguire comandi, leggere e scrivere file e avviare lavori lunghi sui computer che le persone hanno collegato al workspace dall'app desktop di {brand}, indicati con #. Ogni comando e ogni cartella fuori da quelle consentite aspetta il sì della persona in chat, a meno che il proprietario del computer non abbia deciso diversamente."
             },
             "sound": {
                 "label": "Sound",
-                "blurb": "Musica, effetti e voci",
+                "blurb": "Musica, effetti, voci",
                 "help": "Permette al coworker di creare effetti sonori, atmosfere, musica strumentale e voci con OpenAI Sound, salvati nei suoi file e riprodotti nella chat. Solo piani ChatGPT a pagamento, ogni generazione conta sul piano, e niente canzoni né canto."
             },
             "paidData": {
@@ -463,33 +457,45 @@
                 "help": "Permette al coworker di trovare prospect, le loro email di lavoro, i numeri di telefono e i dati aziendali, controllare volumi di ricerca, idee di parole chiave e backlink, leggere risultati di Google e attività locali, e leggere profili e post pubblici su LinkedIn, TikTok, Instagram, X, YouTube, Facebook e Reddit, senza un abbonamento Apollo, Semrush o di scraping. Su richiesta crea anche video, tracce musicali e immagini, senza un account Pika o fal.ai. Ogni chiamata è pagata con i tuoi crediti {brand} e il coworker ti chiede prima di approvare un costo stimato."
             },
             "requestSecret": {
-                "label": "Chiede una credenziale",
-                "blurb": "Chiede una chiave in modo sicuro",
+                "label": "Credenziali",
+                "blurb": "Chiede una chiave, in sicurezza",
                 "help": "Permette al coworker di fermarsi e chiederti una chiave API o un token in un campo mascherato. Il valore viene salvato come variabile del coworker e non entra mai nella conversazione."
             },
             "aiProvidersNoCredits": {
-                "blurb": "Modello in uso e quote",
+                "blurb": "Vede il suo modello e i limiti",
                 "help": "Permette al coworker di controllare su quale provider AI e modello gira, gli altri provider collegati al workspace e cosa resta su un abbonamento Claude, Codex o OpenCode. Non può cambiare nulla."
+            },
+            "vision": {
+                "label": "Immagini",
+                "blurb": "Guarda le immagini",
+                "help": "Permette al coworker di guardare da vicino le immagini nei suoi file e dire cosa mostrano."
+            },
+            "delegate": {
+                "label": "Aiutanti",
+                "blurb": "Divide il lavoro in parallelo",
+                "help": "Permette al coworker di dividere un'attività grande tra aiutanti che lavorano insieme, poi raccogliere ciò che hanno trovato."
+            },
+            "hub": {
+                "label": "App e pubblicazione",
+                "blurb": "Installa app, pubblica file",
+                "help": "Permette al coworker di trovare, installare e gestire le app del catalogo, pubblicare i suoi file come pagine web, inviare email, leggere la documentazione di {brand} e ritrovare le tue conversazioni passate."
+            },
+            "suggestService": {
+                "label": "App suggerite",
+                "blurb": "Propone app da collegare",
+                "help": "Permette al coworker di mostrarti in chat un'app da collegare, quando un'attività ne richiede una che non ha."
+            },
+            "notify": {
+                "label": "Notifiche",
+                "blurb": "Ti avvisa fuori dalla chat",
+                "help": "Permette al coworker di avvisarti quando qualcosa merita la tua attenzione, anche se non sei nella chat."
             }
-        },
-        "paidDataAlwaysAllow": {
-            "label": "Spendi senza chiedere",
-            "description": "Salta l'approvazione del costo, così esecuzioni pianificate e attività delegate possono usare dati a pagamento mentre sei via."
         },
         "skillWriting": {
             "label": "Crea e modifica skill"
         },
-        "keepConsentBanners": {
-            "label": "Mantieni i banner dei cookie",
-            "description": "Lascia i banner di consenso sulla pagina e non accetta nulla, per vedere un sito come lo vede un nuovo visitatore."
-        },
-        "freshSession": {
-            "label": "Inizia ogni visita senza cookie",
-            "description": "Apre ogni pagina senza i cookie e gli accessi che il browser conserva, che restano come sono."
-        },
         "allowedSites": {
             "title": "Siti consentiti",
-            "subdomains": "I sottodomini sono inclusi. Premi Invio per aggiungere.",
             "inputLabel": "Sito da consentire",
             "placeholderEnter": "Aggiungi un sito, es. yorby.ai",
             "remove": "Rimuovi {site}",
@@ -501,21 +507,21 @@
             "label": "Preset",
             "full": {
                 "label": "Accesso completo",
-                "description": "Ogni capacità attiva: legge, scrive, esegue e agisce per te."
+                "description": "Legge, scrive e agisce per te."
             },
             "readOnly": {
                 "label": "Sola lettura",
-                "description": "Legge file, web e le sue app. Non scrive, non invia, non esegue nulla.",
+                "description": "Legge, non scrive né invia mai.",
                 "needsUpdate": "La macchina del tuo workspace potrà offrirlo con il prossimo aggiornamento.",
                 "notForKind": "Il Chief of Staff mantiene i suoi strumenti: gestisce il workspace per te."
             },
             "chatOnly": {
                 "label": "Solo chat",
-                "description": "Risponde nella conversazione con la sua memoria e le sue skill. Niente file, web o comandi."
+                "description": "Risponde con la sua memoria e le sue skill."
             },
             "custom": {
                 "label": "Personalizzato",
-                "description": "Capacità impostate una per una qui sotto."
+                "description": "Impostato voce per voce."
             },
             "readsOnly": "Solo lettura"
         },
@@ -523,6 +529,34 @@
             "label": "Approvato da",
             "inChat": "Persona nella chat",
             "owner": "Proprietario"
+        },
+        "themes": {
+            "files": "File e dati",
+            "web": "Web e app",
+            "computer": "Computer",
+            "automation": "Automazione",
+            "team": "Team",
+            "knowledge": "Conoscenza",
+            "media": "Media",
+            "chat": "Nella chat",
+            "other": "Altro"
+        },
+        "config": {
+            "of": "Impostazioni: {capability}"
+        },
+        "settings": {
+            "keepCookies": "Mantieni l'accesso",
+            "acceptBanners": "Accetta i banner dei cookie",
+            "askBeforeSpending": "Chiedi prima di spendere"
+        },
+        "consequences": {
+            "paidData": "Usa i tuoi crediti {brand}",
+            "shell": "Può modificare o eliminare qualsiasi cosa sulla sua macchina",
+            "computer": "Può cliccare ovunque sul suo schermo",
+            "remoteComputers": "Può agire sui computer del tuo team",
+            "trigger": "Chiunque abbia il link può avviarlo",
+            "createAgent": "Può aggiungere coworker al tuo workspace",
+            "self": "Può riscrivere le proprie istruzioni"
         }
     },
     "agentPanelTriggers": {

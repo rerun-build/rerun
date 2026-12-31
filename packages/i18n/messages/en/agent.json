@@ -435,182 +435,188 @@
         "removeAction": "Delete"
     },
     "agentPanelTools": {
-        "unreachable": "Could not reach the engine for this coworker.",
         "updateFailed": "Failed to update",
         "lockedByKind": "The Chief of Staff always keeps this one.",
         "soundNeedsChatgpt": "Available with a ChatGPT subscription",
-        "unavailableTitle": "Capabilities unavailable",
-        "intro": "Choose what this coworker can do. Changes apply on the next run.",
         "about": "About {capability}",
         "includes": "Includes",
         "selfImprovement": {
             "allowToolInstall": {
-                "label": "Install tools & MCP",
-                "description": "Let the coworker npm-install packages and register MCP servers."
+                "label": "Install tools & MCP"
             },
             "allowSoulEdit": {
-                "label": "Edit own soul",
-                "description": "Let the coworker rewrite its SOUL.md identity."
+                "label": "Edit own soul"
             },
             "autoMemory": {
-                "label": "Auto-memory",
-                "description": "Automatically curate memories after each turn."
+                "label": "Auto-memory"
             }
         },
         "capabilities": {
             "filesystem": {
-                "label": "Read & write files",
-                "blurb": "Work with files in its workspace",
+                "label": "Files",
+                "blurb": "Read and write its own",
                 "help": "Lets the coworker open, create and edit files in its own workspace."
             },
             "shared": {
                 "label": "Shared files",
-                "blurb": "Work with the files every coworker shares",
+                "blurb": "Read and write the team's",
                 "help": "Lets the coworker open, create and edit the files of the folder every coworker of the workspace shares."
             },
             "shell": {
-                "label": "Run commands",
-                "blurb": "Execute commands on its machine",
+                "label": "Commands",
+                "blurb": "Run anything in its terminal",
                 "help": "Lets the coworker run terminal commands to install tools and automate tasks."
             },
             "web": {
-                "label": "Browse the web",
-                "blurb": "Search and read web pages",
+                "label": "Web search",
+                "blurb": "Search and read pages",
                 "help": "Lets the coworker search the internet and read web pages to find information."
             },
             "browser": {
-                "label": "Use a browser",
-                "blurb": "Open sites in a real browser",
+                "label": "Browser",
+                "blurb": "Open sites, click, sign in",
                 "help": "Lets the coworker open pages in a real Chromium browser, including sites that need JavaScript or a sign-in, take screenshots, and hand the browser to you for a sign-in or a captcha."
             },
             "memory": {
-                "label": "Remember things",
-                "blurb": "Save and recall information",
+                "label": "Memory",
+                "blurb": "Remember across runs",
                 "help": "Lets the coworker store facts across runs and recall them later."
             },
             "db": {
-                "label": "Access data",
-                "blurb": "Query its database",
+                "label": "Database",
+                "blurb": "Its own tables",
                 "help": "Lets the coworker read and write structured data in its own database."
             },
             "brain": {
-                "label": "Use the company brain",
-                "blurb": "Read what the company validated",
+                "label": "Company Brain",
+                "blurb": "Read it, propose changes",
                 "help": "Lets the coworker search and read the Brain, the pages your team validated about the company, and propose changes you review before anything is saved."
             },
             "sharedDb": {
-                "label": "Access shared data",
-                "blurb": "Query the shared database",
+                "label": "Shared database",
+                "blurb": "The team's tables",
                 "help": "Lets the coworker read and write the database every coworker of the workspace shares."
             },
             "skills": {
-                "label": "Use skills",
-                "blurb": "Run installed skills",
+                "label": "Skills",
+                "blurb": "Use the installed ones",
                 "help": "Lets the coworker use the skills you've installed for specialized tasks."
             },
             "self": {
-                "label": "Improve itself",
-                "blurb": "Adjust its own setup",
+                "label": "Self-improvement",
+                "blurb": "Change its own setup",
                 "help": "Lets the coworker refine its own instructions and configuration over time."
             },
             "schedule": {
-                "label": "Schedule tasks",
-                "blurb": "Plan work for later",
+                "label": "Schedules",
+                "blurb": "Plan its own runs",
                 "help": "Lets the coworker schedule tasks to run automatically at a chosen time."
             },
             "trigger": {
-                "label": "React to webhooks",
-                "blurb": "Run when another app calls it",
+                "label": "Webhooks",
+                "blurb": "Let other apps start it",
                 "help": "Lets the coworker expose public URLs that start a run when an external service calls them."
             },
             "callAgent": {
-                "label": "Work with other coworkers",
-                "blurb": "Delegate to teammates",
+                "label": "Teamwork",
+                "blurb": "Hand work to coworkers",
                 "help": "Lets the coworker hand off work to other coworkers of the workspace."
             },
             "team": {
-                "label": "See other coworkers",
-                "blurb": "Read their routines and runs",
+                "label": "Team activity",
+                "blurb": "See coworkers' runs",
                 "help": "Lets the coworker check the other coworkers of the workspace: their status, scheduled tasks, triggers and recent runs, with the tools each run called when it needs to understand a failure. It cannot change anything. A run can hold data from the other coworker's connected apps."
             },
             "createAgent": {
-                "label": "Create other coworkers",
-                "blurb": "Add coworkers to a Box",
+                "label": "New coworkers",
+                "blurb": "Create them in a Box",
                 "help": "Lets the coworker create new coworkers in any Box of the workspace, with a name, a role and instructions. They get the capabilities this coworker has, except this one. Unless you asked for it, it asks for your approval first. Off by default."
             },
             "aiProviders": {
-                "label": "See its AI providers",
-                "blurb": "Model in use, credit and quotas",
+                "label": "AI usage",
+                "blurb": "See its model and limits",
                 "help": "Lets the coworker check which AI provider and model it runs on, the other providers connected to the workspace, and what is left on each: the {brand} credit and the limits of a Claude, Codex or OpenCode subscription. It cannot change anything."
             },
             "askUser": {
-                "label": "Ask you questions",
-                "blurb": "Pause to ask with answer options",
+                "label": "Questions",
+                "blurb": "Ask you before going on",
                 "help": "Lets the coworker pause and ask you a question with answer options before continuing."
             },
             "requestApproval": {
-                "label": "Request approval",
-                "blurb": "Pause for your go-ahead",
+                "label": "Approvals",
+                "blurb": "Wait for your go-ahead",
                 "help": "Lets the coworker pause and ask you to approve or decline an action before it runs."
             },
             "cards": {
-                "label": "Show cards in chat",
-                "blurb": "Preview a table or a file inline",
+                "label": "Cards",
+                "blurb": "Show a table or a file",
                 "help": "Lets the coworker drop a preview card in the conversation: the first rows of one of its tables, or a file from its workspace, that you can open in one click."
             },
             "quickReplies": {
-                "label": "Suggest replies",
-                "blurb": "Offer one-click answers",
+                "label": "Suggested replies",
+                "blurb": "One-click answers",
                 "help": "Lets the coworker end a message with up to three short replies you can send in one click, such as \"Find 100 more\"."
             },
             "computer": {
-                "label": "Use its computer",
-                "blurb": "See and drive its own screen",
+                "label": "Its computer",
+                "blurb": "Click and type on its screen",
                 "help": "Lets the coworker look at its own desktop and click, type and scroll in its browser, its files and its terminal, for work that has to be done by hand in an app or a site. You can watch it live, and it pauses while you drive the screen yourself."
             },
             "remoteComputers": {
-                "label": "Use linked computers",
-                "blurb": "Work on the PCs people linked",
+                "label": "Linked computers",
+                "blurb": "Work on your team's PCs",
                 "help": "Lets the coworker run commands, read and write files and start long jobs on the computers people linked to the workspace from the {brand} desktop app, named with #. Every command and every folder outside the allowed ones waits for the yes of the person in the chat, unless the computer's owner said otherwise."
             },
             "sound": {
                 "label": "Sound",
-                "blurb": "Music, effects and voices",
+                "blurb": "Music, effects, voices",
                 "help": "Lets the coworker make sound effects, ambiences, instrumental music and voices with OpenAI Sound, saved in its files and played in the chat. Paid ChatGPT plans only, each generation counts against the plan, and no songs nor singing."
             },
             "paidData": {
                 "label": "Leads, data & media",
-                "blurb": "Paid from your {brand} credits",
+                "blurb": "Charged to your {brand} credits",
                 "help": "Lets the coworker find prospects, their work emails and phone numbers and company data, check search volumes, keyword ideas and backlinks, read Google results and local businesses, and read public profiles and posts on LinkedIn, TikTok, Instagram, X, YouTube, Facebook and Reddit, without an Apollo, Semrush or scraping subscription. It also makes videos, music tracks and images on request, without a Pika or fal.ai account. Each call is paid from your {brand} credits, and the coworker asks you to approve an estimated cost first."
             },
             "requestSecret": {
-                "label": "Ask for a credential",
-                "blurb": "Pause for a key, entered securely",
+                "label": "Credentials",
+                "blurb": "Ask for a key, securely",
                 "help": "Lets the coworker pause and ask you for an API key or token in a masked form. The value is stored as a coworker variable and never enters the conversation."
             },
             "aiProvidersNoCredits": {
-                "blurb": "Model in use and quotas",
+                "blurb": "See its model and limits",
                 "help": "Lets the coworker check which AI provider and model it runs on, the other providers connected to the workspace, and what is left on a Claude, Codex or OpenCode subscription. It cannot change anything."
+            },
+            "vision": {
+                "label": "Images",
+                "blurb": "Look at pictures",
+                "help": "Lets the coworker look closely at the images in its files and say what they show."
+            },
+            "delegate": {
+                "label": "Helpers",
+                "blurb": "Split work in parallel",
+                "help": "Lets the coworker split a big task between helpers that work at the same time, then gather what they found."
+            },
+            "hub": {
+                "label": "Apps & publishing",
+                "blurb": "Install apps, publish files",
+                "help": "Lets the coworker find, install and manage the apps of the catalog, publish its files as web pages, send emails, read the {brand} documentation and find your past conversations."
+            },
+            "suggestService": {
+                "label": "App suggestions",
+                "blurb": "Offer apps to connect",
+                "help": "Lets the coworker show you an app to connect, in the chat, when a task needs one it does not have."
+            },
+            "notify": {
+                "label": "Notifications",
+                "blurb": "Reach you outside the chat",
+                "help": "Lets the coworker notify you when something deserves your attention, even when you are not in the chat."
             }
-        },
-        "paidDataAlwaysAllow": {
-            "label": "Spend without asking",
-            "description": "Skip the cost approval, so scheduled runs and delegated tasks can use paid data while you are away."
         },
         "skillWriting": {
             "label": "Create and edit skills"
         },
-        "keepConsentBanners": {
-            "label": "Keep cookie banners",
-            "description": "Leave consent banners on the page and accept nothing, to see a site as a first visitor does."
-        },
-        "freshSession": {
-            "label": "Start each visit without cookies",
-            "description": "Open every page without the cookies and sign-ins the browser keeps, which stay as they are."
-        },
         "allowedSites": {
             "title": "Allowed sites",
-            "subdomains": "Subdomains are included. Press Enter to add.",
             "inputLabel": "Site to allow",
             "placeholderEnter": "Add a site, e.g. yorby.ai",
             "remove": "Remove {site}",
@@ -622,21 +628,21 @@
             "label": "Preset",
             "full": {
                 "label": "Full access",
-                "description": "Every capability on: it reads, writes, runs and acts for you."
+                "description": "Reads, writes and acts for you."
             },
             "readOnly": {
                 "label": "Read only",
-                "description": "Reads files, the web and its apps. Writes, sends and runs nothing.",
+                "description": "Reads, never writes or sends.",
                 "needsUpdate": "Your workspace's machine can offer this with its next update.",
                 "notForKind": "The Chief of Staff keeps its tools: it runs the workspace for you."
             },
             "chatOnly": {
                 "label": "Chat only",
-                "description": "Answers in the conversation with its memory and skills. No files, web or commands."
+                "description": "Answers with its memory and skills."
             },
             "custom": {
                 "label": "Custom",
-                "description": "Capabilities set one by one below."
+                "description": "Set one by one."
             },
             "readsOnly": "Reads only"
         },
@@ -644,6 +650,34 @@
             "label": "Approved by",
             "inChat": "Person in the chat",
             "owner": "Owner"
+        },
+        "themes": {
+            "files": "Files & data",
+            "web": "Web & apps",
+            "computer": "Computers",
+            "automation": "Automation",
+            "team": "Team",
+            "knowledge": "Knowledge",
+            "media": "Media",
+            "chat": "In the chat",
+            "other": "Other"
+        },
+        "config": {
+            "of": "{capability} settings"
+        },
+        "settings": {
+            "keepCookies": "Stay signed in",
+            "acceptBanners": "Accept cookie banners",
+            "askBeforeSpending": "Ask before spending"
+        },
+        "consequences": {
+            "paidData": "Uses your {brand} credits",
+            "shell": "Can change or delete anything on its machine",
+            "computer": "Can click anything on its screen",
+            "remoteComputers": "Can act on your team's computers",
+            "trigger": "Anyone with the link can start it",
+            "createAgent": "Can add coworkers to your workspace",
+            "self": "Can rewrite its own instructions"
         }
     },
     "agentPanelTriggers": {

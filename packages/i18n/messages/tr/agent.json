@@ -314,147 +314,141 @@
         "removeAction": "Sil"
     },
     "agentPanelTools": {
-        "unreachable": "Bu coworker'ın engine'ine erişilemedi.",
         "updateFailed": "Güncellenemedi",
         "lockedByKind": "Chief of Staff bunu her zaman tutar.",
         "soundNeedsChatgpt": "ChatGPT aboneliğiyle kullanılabilir",
-        "unavailableTitle": "Yetenekler kullanılamıyor",
-        "intro": "Bu coworker'ın neler yapabileceğini seçin. Değişiklikler bir sonraki çalıştırmada geçerli olur.",
         "about": "Hakkında: {capability}",
         "includes": "İçerir",
         "selfImprovement": {
             "allowToolInstall": {
-                "label": "Araç ve MCP kurma",
-                "description": "Coworker'ın npm ile paket kurmasına ve MCP sunucusu kaydetmesine izin verin."
+                "label": "Araç ve MCP kurma"
             },
             "allowSoulEdit": {
-                "label": "Kendi soul'unu düzenleme",
-                "description": "Coworker'ın SOUL.md kimliğini yeniden yazmasına izin verin."
+                "label": "Kendi soul'unu düzenleme"
             },
             "autoMemory": {
-                "label": "Otomatik bellek",
-                "description": "Her turdan sonra anıları otomatik olarak düzenler."
+                "label": "Otomatik bellek"
             }
         },
         "capabilities": {
             "filesystem": {
-                "label": "Dosya okuma ve yazma",
-                "blurb": "Çalışma alanındaki dosyalarla çalışır",
+                "label": "Dosyalar",
+                "blurb": "Kendininkileri okur ve yazar",
                 "help": "Coworker'ın kendi çalışma alanında dosya açmasına, oluşturmasına ve düzenlemesine izin verir."
             },
             "shared": {
                 "label": "Paylaşılan dosyalar",
-                "blurb": "Tüm coworker'ların paylaştığı dosyalarla çalışır",
+                "blurb": "Ekibinkileri okur ve yazar",
                 "help": "Coworker'ın, çalışma alanındaki tüm coworker'ların paylaştığı klasörün dosyalarını açmasına, oluşturmasına ve düzenlemesine izin verir."
             },
             "shell": {
-                "label": "Komut çalıştırma",
-                "blurb": "Kendi makinesinde komut çalıştırır",
+                "label": "Komutlar",
+                "blurb": "Terminalinde her şeyi çalıştırır",
                 "help": "Coworker'ın araç kurmak ve görevleri otomatikleştirmek için terminal komutları çalıştırmasına izin verir."
             },
             "web": {
-                "label": "Web'de gezinme",
-                "blurb": "Web sayfalarında arar ve okur",
+                "label": "Web araması",
+                "blurb": "Sayfa arar ve okur",
                 "help": "Coworker'ın bilgi bulmak için internette arama yapmasına ve web sayfalarını okumasına izin verir."
             },
             "browser": {
-                "label": "Tarayıcı kullanma",
-                "blurb": "Siteleri gerçek bir tarayıcıda açar",
+                "label": "Tarayıcı",
+                "blurb": "Site açar, tıklar, oturum açar",
                 "help": "Coworker'ın sayfaları gerçek bir Chromium tarayıcısında açmasına, JavaScript veya oturum açma gerektiren siteler dahil, ekran görüntüsü almasına ve oturum açmanız ya da captcha çözmeniz için tarayıcıyı size devretmesine izin verir."
             },
             "memory": {
-                "label": "Hatırlama",
-                "blurb": "Bilgileri kaydeder ve hatırlar",
+                "label": "Bellek",
+                "blurb": "Önceki çalıştırmaları hatırlar",
                 "help": "Coworker'ın çalıştırmalar arasında bilgileri saklamasına ve sonra hatırlamasına izin verir."
             },
             "db": {
-                "label": "Verilere erişim",
-                "blurb": "Veritabanını sorgular",
+                "label": "Veritabanı",
+                "blurb": "Kendi tabloları",
                 "help": "Coworker'ın kendi veritabanında yapılandırılmış veri okumasına ve yazmasına izin verir."
             },
             "brain": {
-                "label": "Şirket Brain'ini kullanma",
-                "blurb": "Şirketin onayladıklarını okur",
+                "label": "Şirket Brain'i",
+                "blurb": "Okur, değişiklik önerir",
                 "help": "Coworker'ın Brain'de, yani ekibinizin şirket hakkında onayladığı sayfalarda arama yapmasına ve okumasına, ayrıca kaydedilmeden önce sizin incelediğiniz değişiklikler önermesine izin verir."
             },
             "sharedDb": {
-                "label": "Paylaşılan verilere erişim",
-                "blurb": "Paylaşılan veritabanını sorgular",
+                "label": "Paylaşılan veritabanı",
+                "blurb": "Ekibin tabloları",
                 "help": "Coworker'ın, çalışma alanındaki tüm coworker'ların paylaştığı veritabanını okumasına ve yazmasına izin verir."
             },
             "skills": {
-                "label": "Skill kullanma",
-                "blurb": "Kurulu skill'leri çalıştırır",
+                "label": "Skill'ler",
+                "blurb": "Kurulu olanları kullanır",
                 "help": "Coworker'ın uzmanlık gerektiren görevler için kurduğunuz skill'leri kullanmasına izin verir."
             },
             "self": {
                 "label": "Kendini geliştirme",
-                "blurb": "Kendi kurulumunu ayarlar",
+                "blurb": "Kendi kurulumunu değiştirir",
                 "help": "Coworker'ın zamanla kendi talimatlarını ve yapılandırmasını iyileştirmesine izin verir."
             },
             "schedule": {
-                "label": "Görev zamanlama",
-                "blurb": "İşi sonraya planlar",
+                "label": "Zamanlamalar",
+                "blurb": "Kendi işini zamanlar",
                 "help": "Coworker'ın seçilen bir zamanda otomatik çalışacak görevler zamanlamasına izin verir."
             },
             "trigger": {
-                "label": "Webhook'lara tepki verme",
-                "blurb": "Başka bir uygulama çağırınca çalışır",
+                "label": "Webhook'lar",
+                "blurb": "Diğer uygulamalar başlatabilir",
                 "help": "Coworker'ın, harici bir servis çağırdığında çalıştırma başlatan herkese açık URL'ler sunmasına izin verir."
             },
             "callAgent": {
-                "label": "Diğer coworker'larla çalışma",
-                "blurb": "Ekip arkadaşlarına iş devreder",
+                "label": "Ekip çalışması",
+                "blurb": "Coworker'lara iş devreder",
                 "help": "Coworker'ın çalışma alanındaki diğer coworker'lara iş devretmesine izin verir."
             },
             "team": {
-                "label": "Diğer coworker'ları görme",
-                "blurb": "Rutinlerini ve çalıştırmalarını okur",
+                "label": "Ekip etkinliği",
+                "blurb": "Coworker'ların işini görür",
                 "help": "Coworker'ın çalışma alanındaki diğer coworker'ları incelemesine izin verir: durumları, zamanlanmış görevleri, tetikleyicileri ve son çalıştırmaları; bir hatayı anlaması gerektiğinde her çalıştırmanın çağırdığı araçlar da dahil. Hiçbir şeyi değiştiremez. Bir çalıştırma, diğer coworker'ın bağlı uygulamalarından veriler içerebilir."
             },
             "createAgent": {
-                "label": "Başka coworker'lar oluşturma",
-                "blurb": "Bir Box'a coworker ekler",
+                "label": "Yeni coworker'lar",
+                "blurb": "Bir Box'ta oluşturur",
                 "help": "Coworker'ın workspace'in herhangi bir Box'ında ad, rol ve talimatlarla yeni coworker'lar oluşturmasını sağlar. Bunlar bu coworker'ın yetkilerini alır, bu yetki hariç. Siz istemediyseniz önce onayınızı ister. Varsayılan olarak kapalıdır."
             },
             "aiProviders": {
-                "label": "AI sağlayıcılarını görme",
-                "blurb": "Kullanılan model, kredi ve kotalar",
+                "label": "AI kullanımı",
+                "blurb": "Modelini ve limitlerini görür",
                 "help": "Coworker'ın hangi AI sağlayıcısı ve modelle çalıştığını, çalışma alanına bağlı diğer sağlayıcıları ve her birinde ne kaldığını kontrol etmesine izin verir: {brand} kredisi ve Claude, Codex veya OpenCode aboneliğinin limitleri. Hiçbir şeyi değiştiremez."
             },
             "askUser": {
-                "label": "Size soru sorma",
-                "blurb": "Durup yanıt seçenekleriyle sorar",
+                "label": "Sorular",
+                "blurb": "Devam etmeden önce size sorar",
                 "help": "Coworker'ın devam etmeden önce durup size yanıt seçenekleriyle bir soru sormasına izin verir."
             },
             "requestApproval": {
-                "label": "Onay isteme",
-                "blurb": "Onayınız için bekler",
+                "label": "Onaylar",
+                "blurb": "Onayınızı bekler",
                 "help": "Coworker'ın bir işlemi çalıştırmadan önce durup onaylamanızı veya reddetmenizi istemesine izin verir."
             },
             "cards": {
-                "label": "Sohbette kart gösterme",
-                "blurb": "Tablo veya dosyayı satır içinde önizler",
+                "label": "Kartlar",
+                "blurb": "Tablo veya dosya gösterir",
                 "help": "Coworker'ın sohbete bir önizleme kartı eklemesine izin verir: tablolarından birinin ilk satırları veya çalışma alanındaki bir dosya; tek tıkla açabilirsiniz."
             },
             "quickReplies": {
-                "label": "Yanıt önerme",
-                "blurb": "Tek tıkla yanıtlar sunar",
+                "label": "Önerilen yanıtlar",
+                "blurb": "Tek tıkla yanıtlar",
                 "help": "Coworker'ın bir mesajı, tek tıkla gönderebileceğiniz en fazla üç kısa yanıtla bitirmesine izin verir, örneğin \"100 tane daha bul\"."
             },
             "computer": {
-                "label": "Bilgisayarını kullanma",
-                "blurb": "Kendi ekranını görür ve kullanır",
+                "label": "Kendi bilgisayarı",
+                "blurb": "Ekranında tıklar ve yazar",
                 "help": "Coworker'ın kendi masaüstüne bakmasına ve tarayıcısında, dosyalarında ve terminalinde tıklama, yazma ve kaydırma yapmasına izin verir; bir uygulamada veya sitede elle yapılması gereken işler için. Canlı izleyebilirsiniz, ekranı siz kullanırken durur."
             },
             "remoteComputers": {
-                "label": "Bağlı bilgisayarları kullanma",
-                "blurb": "Bağlı bilgisayarlarda çalışır",
+                "label": "Bağlı bilgisayarlar",
+                "blurb": "Ekibinizin PC'lerinde çalışır",
                 "help": "Coworker'ın, kişilerin {brand} masaüstü uygulamasından çalışma alanına bağladığı ve # ile adlandırılan bilgisayarlarda komut çalıştırmasına, dosya okuyup yazmasına ve uzun işler başlatmasına izin verir. Bilgisayarın sahibi aksini belirtmedikçe her komut ve izin verilenlerin dışındaki her klasör, sohbetteki kişinin onayını bekler."
             },
             "sound": {
                 "label": "Sound",
-                "blurb": "Müzik, efektler ve sesler",
+                "blurb": "Müzik, efektler, sesler",
                 "help": "Coworker'ın OpenAI Sound ile ses efektleri, ortam sesleri, enstrümantal müzik ve sesler oluşturmasını sağlar; bunlar dosyalarına kaydedilir ve sohbette çalınır. Yalnızca ücretli ChatGPT planları, her üretim plandan düşülür, şarkı ve vokal yoktur."
             },
             "paidData": {
@@ -463,33 +457,45 @@
                 "help": "Coworker'ın Apollo, Semrush veya scraping aboneliği olmadan potansiyel müşteriler, iş e-postaları, telefon numaraları ve şirket verileri bulmasına; arama hacimlerini, anahtar kelime fikirlerini ve backlink'leri kontrol etmesine; Google sonuçlarını ve yerel işletmeleri okumasına; LinkedIn, TikTok, Instagram, X, YouTube, Facebook ve Reddit'teki herkese açık profilleri ve gönderileri okumasına izin verir. İstek üzerine Pika veya fal.ai hesabı olmadan video, müzik parçası ve görsel de oluşturur. Her çağrı {brand} kredilerinizden ödenir ve coworker önce tahmini bir maliyeti onaylamanızı ister."
             },
             "requestSecret": {
-                "label": "Kimlik bilgisi isteme",
-                "blurb": "Güvenle girilen bir anahtar için bekler",
+                "label": "Kimlik bilgileri",
+                "blurb": "Güvenli şekilde anahtar ister",
                 "help": "Coworker'ın durup sizden maskelenmiş bir formda API anahtarı veya token istemesine izin verir. Değer bir coworker değişkeni olarak saklanır ve sohbete asla girmez."
             },
             "aiProvidersNoCredits": {
-                "blurb": "Kullanılan model ve kotalar",
+                "blurb": "Modelini ve limitlerini görür",
                 "help": "Coworker'ın hangi AI sağlayıcısı ve modelle çalıştığını, çalışma alanına bağlı diğer sağlayıcıları ve Claude, Codex veya OpenCode aboneliğinde ne kaldığını kontrol etmesine izin verir. Hiçbir şeyi değiştiremez."
+            },
+            "vision": {
+                "label": "Görseller",
+                "blurb": "Resimlere bakar",
+                "help": "Coworker'ın dosyalarındaki görselleri yakından incelemesine ve ne gösterdiklerini söylemesine izin verir."
+            },
+            "delegate": {
+                "label": "Yardımcılar",
+                "blurb": "İşi paralel olarak böler",
+                "help": "Coworker'ın büyük bir görevi aynı anda çalışan yardımcılara bölmesine, sonra bulduklarını bir araya getirmesine izin verir."
+            },
+            "hub": {
+                "label": "Uygulamalar ve yayınlama",
+                "blurb": "Uygulama kurar, dosya yayınlar",
+                "help": "Coworker'ın katalogdaki uygulamaları bulmasına, kurmasına ve yönetmesine, dosyalarını web sayfası olarak yayınlamasına, e-posta göndermesine, {brand} belgelerini okumasına ve geçmiş konuşmalarınızı bulmasına izin verir."
+            },
+            "suggestService": {
+                "label": "Uygulama önerileri",
+                "blurb": "Bağlanacak uygulamalar önerir",
+                "help": "Bir görev coworker'da olmayan bir uygulama gerektirdiğinde, sohbette size bağlanacak uygulamayı göstermesine izin verir."
+            },
+            "notify": {
+                "label": "Bildirimler",
+                "blurb": "Size sohbet dışında ulaşır",
+                "help": "Coworker'ın, sohbette olmasanız bile, dikkatinizi hak eden bir şey olduğunda size bildirim göndermesine izin verir."
             }
-        },
-        "paidDataAlwaysAllow": {
-            "label": "Sormadan harca",
-            "description": "Maliyet onayını atlar; böylece siz yokken zamanlanmış çalıştırmalar ve devredilen görevler ücretli verileri kullanabilir."
         },
         "skillWriting": {
             "label": "Skill oluşturma ve düzenleme"
         },
-        "keepConsentBanners": {
-            "label": "Çerez bannerlarını bırak",
-            "description": "Onay bannerlarını sayfada bırakır ve hiçbir şeyi kabul etmez; böylece siteyi ilk kez gelen bir ziyaretçi gibi görürsünüz."
-        },
-        "freshSession": {
-            "label": "Her ziyarete çerezsiz başla",
-            "description": "Her sayfayı tarayıcının sakladığı çerezler ve oturumlar olmadan açar; bunlar olduğu gibi kalır."
-        },
         "allowedSites": {
             "title": "İzin verilen siteler",
-            "subdomains": "Alt alan adları dahildir. Eklemek için Enter'a basın.",
             "inputLabel": "İzin verilecek site",
             "placeholderEnter": "Bir site ekleyin, örn. yorby.ai",
             "remove": "{site} sitesini kaldır",
@@ -501,21 +507,21 @@
             "label": "Ön ayar",
             "full": {
                 "label": "Tam erişim",
-                "description": "Tüm yetenekler açık: okur, yazar, çalıştırır ve sizin için iş yapar."
+                "description": "Okur, yazar ve sizin için iş yapar."
             },
             "readOnly": {
                 "label": "Salt okunur",
-                "description": "Dosyaları, web'i ve uygulamalarını okur. Hiçbir şey yazmaz, göndermez ya da çalıştırmaz.",
+                "description": "Okur, asla yazmaz veya göndermez.",
                 "needsUpdate": "Çalışma alanınızın makinesi bunu bir sonraki güncellemeyle sunabilecek.",
                 "notForKind": "Chief of Staff araçlarını korur: çalışma alanını sizin için yönetir."
             },
             "chatOnly": {
                 "label": "Yalnızca sohbet",
-                "description": "Konuşmada belleği ve skill'leriyle yanıt verir. Dosya, web ya da komut yok."
+                "description": "Belleği ve skill'leriyle yanıt verir."
             },
             "custom": {
                 "label": "Özel",
-                "description": "Yetenekler aşağıda tek tek ayarlanır."
+                "description": "Tek tek ayarlanır."
             },
             "readsOnly": "Yalnızca okur"
         },
@@ -523,6 +529,34 @@
             "label": "Onaylayan",
             "inChat": "Sohbetteki kişi",
             "owner": "Sahip"
+        },
+        "themes": {
+            "files": "Dosyalar ve veriler",
+            "web": "Web ve uygulamalar",
+            "computer": "Bilgisayarlar",
+            "automation": "Otomasyon",
+            "team": "Ekip",
+            "knowledge": "Bilgi",
+            "media": "Medya",
+            "chat": "Sohbette",
+            "other": "Diğer"
+        },
+        "config": {
+            "of": "{capability} ayarları"
+        },
+        "settings": {
+            "keepCookies": "Oturumu açık tut",
+            "acceptBanners": "Çerez bannerlarını kabul et",
+            "askBeforeSpending": "Harcamadan önce sor"
+        },
+        "consequences": {
+            "paidData": "{brand} kredilerinizi kullanır",
+            "shell": "Makinesindeki her şeyi değiştirebilir veya silebilir",
+            "computer": "Ekranındaki her şeye tıklayabilir",
+            "remoteComputers": "Ekibinizin bilgisayarlarında işlem yapabilir",
+            "trigger": "Bağlantıya sahip herkes başlatabilir",
+            "createAgent": "Çalışma alanınıza coworker ekleyebilir",
+            "self": "Kendi talimatlarını yeniden yazabilir"
         }
     },
     "agentPanelTriggers": {

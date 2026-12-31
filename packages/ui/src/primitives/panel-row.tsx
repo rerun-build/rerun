@@ -119,6 +119,8 @@ export function PanelRow({ title, description, footer, icon, leading, meta, acti
 
 type PanelToggleProps = {
     title: ReactNode
+    // A small button of 14px beside the title (what the setting is), left out of the switch's name.
+    titleAside?: ReactNode
     description?: ReactNode
     icon?: IconGlyph
     leading?: ReactNode
@@ -131,6 +133,8 @@ type PanelToggleProps = {
     disabledReason?: string
     // What the setting opens once it is on (a field, a list of permissions), under the row.
     children?: ReactNode
+    // `false` keeps `children` folded while the setting is on, until the person asks for them.
+    expanded?: boolean
     className?: string
     // The switch's own id, when a test or a script reaches it by it.
     id?: string
@@ -138,7 +142,7 @@ type PanelToggleProps = {
 }
 
 // A setting that is on or off: the whole row moves the switch. Its icon fades to 35 % while it is off.
-export function PanelToggle({ title, description, icon, leading, trailing, checked, onCheckedChange, disabled, disabledReason, children, className, id: switchId, 'data-testid': testId }: PanelToggleProps) {
+export function PanelToggle({ title, titleAside, description, icon, leading, trailing, checked, onCheckedChange, disabled, disabledReason, children, expanded = true, className, id: switchId, 'data-testid': testId }: PanelToggleProps) {
     const layout = useContext(PanelLayoutContext)
     const generatedId = useId()
     const id = switchId ?? generatedId
@@ -154,8 +158,12 @@ export function PanelToggle({ title, description, icon, leading, trailing, check
     const glyph = icon ? <Icon icon={icon} size="md" className={cn('transition-opacity ease-standard duration-(--motion-fast)', !checked && 'opacity-35')} /> : leading
     const text = (
         <label htmlFor={id} className={cn('flex min-w-0 flex-1 flex-col gap-0.5 select-none', pointer)}>
-            <span id={titleId} className="text-sm font-medium text-foreground">
-                {title}
+            <span className="text-sm font-medium text-foreground">
+                {/* The title keeps the button's place at its end: once it wraps, the button stays with its last word. */}
+                <span id={titleId} className={cn(titleAside && 'pe-5')}>
+                    {title}
+                </span>
+                {titleAside && <span className="-ms-3.5 inline-flex w-3.5 align-middle">{titleAside}</span>}
             </span>
             {description && (
                 <span id={descriptionId} className="text-xs text-muted-foreground">
@@ -164,7 +172,7 @@ export function PanelToggle({ title, description, icon, leading, trailing, check
             )}
         </label>
     )
-    const revealed = children && <AnimatedSize>{checked && <div className="pt-3">{children}</div>}</AnimatedSize>
+    const revealed = children && <AnimatedSize>{checked && expanded && <div className="pt-3">{children}</div>}</AnimatedSize>
     const hover = !blocked && cn(COLOR_MOTION, layout === 'grid' ? PANEL_CARD_INTERACTIVE : PANEL_ROW_HOVER)
 
     if (layout === 'grid')

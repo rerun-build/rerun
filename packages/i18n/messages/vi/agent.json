@@ -314,147 +314,141 @@
         "removeAction": "Xóa"
     },
     "agentPanelTools": {
-        "unreachable": "Không thể kết nối với engine của coworker này.",
         "updateFailed": "Cập nhật không thành công",
         "lockedByKind": "Chief of Staff luôn giữ mục này.",
         "soundNeedsChatgpt": "Có sẵn với gói đăng ký ChatGPT",
-        "unavailableTitle": "Chưa có khả năng nào",
-        "intro": "Chọn những gì coworker này có thể làm. Thay đổi áp dụng từ lượt chạy tiếp theo.",
         "about": "Về {capability}",
         "includes": "Bao gồm",
         "selfImprovement": {
             "allowToolInstall": {
-                "label": "Cài công cụ và MCP",
-                "description": "Cho phép coworker cài gói npm và đăng ký server MCP."
+                "label": "Cài công cụ và MCP"
             },
             "allowSoulEdit": {
-                "label": "Sửa soul của chính nó",
-                "description": "Cho phép coworker viết lại danh tính SOUL.md của nó."
+                "label": "Sửa soul của chính nó"
             },
             "autoMemory": {
-                "label": "Tự động ghi nhớ",
-                "description": "Tự động chọn lọc ký ức sau mỗi lượt."
+                "label": "Tự động ghi nhớ"
             }
         },
         "capabilities": {
             "filesystem": {
-                "label": "Đọc và ghi tệp",
-                "blurb": "Làm việc với các tệp trong workspace của nó",
+                "label": "Tệp",
+                "blurb": "Đọc và ghi tệp của nó",
                 "help": "Cho phép coworker mở, tạo và chỉnh sửa tệp trong workspace riêng của nó."
             },
             "shared": {
                 "label": "Tệp dùng chung",
-                "blurb": "Làm việc với các tệp mà mọi coworker dùng chung",
+                "blurb": "Đọc và ghi tệp của nhóm",
                 "help": "Cho phép coworker mở, tạo và chỉnh sửa tệp trong thư mục mà mọi coworker của workspace dùng chung."
             },
             "shell": {
-                "label": "Chạy lệnh",
-                "blurb": "Thực thi lệnh trên máy của nó",
+                "label": "Lệnh",
+                "blurb": "Chạy mọi thứ trong terminal",
                 "help": "Cho phép coworker chạy lệnh terminal để cài công cụ và tự động hóa tác vụ."
             },
             "web": {
-                "label": "Duyệt web",
-                "blurb": "Tìm kiếm và đọc trang web",
+                "label": "Tìm kiếm web",
+                "blurb": "Tìm và đọc trang",
                 "help": "Cho phép coworker tìm kiếm trên internet và đọc trang web để tìm thông tin."
             },
             "browser": {
-                "label": "Dùng trình duyệt",
-                "blurb": "Mở trang web trong trình duyệt thật",
+                "label": "Trình duyệt",
+                "blurb": "Mở trang, nhấp, đăng nhập",
                 "help": "Cho phép coworker mở trang trong trình duyệt Chromium thật, kể cả các trang cần JavaScript hoặc đăng nhập, chụp ảnh màn hình và chuyển trình duyệt cho bạn để đăng nhập hoặc giải captcha."
             },
             "memory": {
-                "label": "Ghi nhớ mọi thứ",
-                "blurb": "Lưu và nhớ lại thông tin",
+                "label": "Bộ nhớ",
+                "blurb": "Nhớ giữa các lượt chạy",
                 "help": "Cho phép coworker lưu thông tin giữa các lượt chạy và nhớ lại sau đó."
             },
             "db": {
-                "label": "Truy cập dữ liệu",
-                "blurb": "Truy vấn cơ sở dữ liệu của nó",
+                "label": "Cơ sở dữ liệu",
+                "blurb": "Các bảng riêng của nó",
                 "help": "Cho phép coworker đọc và ghi dữ liệu có cấu trúc trong cơ sở dữ liệu riêng của nó."
             },
             "brain": {
-                "label": "Dùng bộ não công ty",
-                "blurb": "Đọc những gì công ty đã xác nhận",
+                "label": "Bộ não công ty",
+                "blurb": "Đọc, đề xuất thay đổi",
                 "help": "Cho phép coworker tìm kiếm và đọc Brain, các trang mà nhóm bạn đã xác nhận về công ty, và đề xuất thay đổi để bạn duyệt trước khi lưu bất cứ điều gì."
             },
             "sharedDb": {
-                "label": "Truy cập dữ liệu dùng chung",
-                "blurb": "Truy vấn cơ sở dữ liệu dùng chung",
+                "label": "Cơ sở dữ liệu chung",
+                "blurb": "Các bảng của nhóm",
                 "help": "Cho phép coworker đọc và ghi cơ sở dữ liệu mà mọi coworker trong workspace dùng chung."
             },
             "skills": {
-                "label": "Dùng skill",
-                "blurb": "Chạy các skill đã cài",
+                "label": "Skill",
+                "blurb": "Dùng các skill đã cài",
                 "help": "Cho phép coworker dùng các skill bạn đã cài cho những tác vụ chuyên biệt."
             },
             "self": {
                 "label": "Tự cải thiện",
-                "blurb": "Điều chỉnh thiết lập của chính nó",
+                "blurb": "Đổi thiết lập của chính nó",
                 "help": "Cho phép coworker dần tinh chỉnh hướng dẫn và cấu hình của chính nó."
             },
             "schedule": {
-                "label": "Lên lịch tác vụ",
-                "blurb": "Lên kế hoạch công việc cho sau này",
+                "label": "Lịch chạy",
+                "blurb": "Tự lên lịch lượt chạy",
                 "help": "Cho phép coworker lên lịch để tác vụ tự động chạy vào thời điểm đã chọn."
             },
             "trigger": {
-                "label": "Phản ứng với webhook",
-                "blurb": "Chạy khi một ứng dụng khác gọi đến",
+                "label": "Webhook",
+                "blurb": "Để ứng dụng khác khởi chạy",
                 "help": "Cho phép coworker mở các URL công khai để bắt đầu một lượt chạy khi dịch vụ bên ngoài gọi đến."
             },
             "callAgent": {
-                "label": "Làm việc với các coworker khác",
-                "blurb": "Giao việc cho đồng đội",
+                "label": "Làm việc nhóm",
+                "blurb": "Giao việc cho coworker khác",
                 "help": "Cho phép coworker chuyển việc cho các coworker khác trong workspace."
             },
             "team": {
-                "label": "Xem các coworker khác",
-                "blurb": "Đọc tác vụ định kỳ và lượt chạy của họ",
+                "label": "Hoạt động nhóm",
+                "blurb": "Xem coworker khác chạy",
                 "help": "Cho phép coworker xem các coworker khác trong workspace: trạng thái, tác vụ đã lên lịch, trigger và các lượt chạy gần đây, cùng các công cụ mà mỗi lượt chạy đã gọi khi cần tìm hiểu một lỗi. Nó không thể thay đổi gì. Một lượt chạy có thể chứa dữ liệu từ các ứng dụng đã kết nối của coworker kia."
             },
             "createAgent": {
-                "label": "Tạo các coworker khác",
-                "blurb": "Thêm coworker vào một Box",
+                "label": "Coworker mới",
+                "blurb": "Tạo trong một Box",
                 "help": "Cho phép coworker tạo coworker mới trong bất kỳ Box nào của workspace, với tên, vai trò và hướng dẫn. Các coworker mới nhận các khả năng của coworker này, trừ khả năng này. Nếu bạn không tự yêu cầu, nó sẽ xin bạn phê duyệt trước. Mặc định tắt."
             },
             "aiProviders": {
-                "label": "Xem nhà cung cấp AI của nó",
-                "blurb": "Model đang dùng, credit và hạn mức",
+                "label": "Mức dùng AI",
+                "blurb": "Xem model và giới hạn của nó",
                 "help": "Cho phép coworker xem nó đang chạy trên nhà cung cấp AI và model nào, các nhà cung cấp khác đã kết nối với workspace, và phần còn lại của từng nhà cung cấp: credit {brand} và giới hạn của gói Claude, Codex hoặc OpenCode. Nó không thể thay đổi gì."
             },
             "askUser": {
-                "label": "Hỏi bạn",
-                "blurb": "Tạm dừng để hỏi với các lựa chọn trả lời",
+                "label": "Câu hỏi",
+                "blurb": "Hỏi bạn trước khi tiếp tục",
                 "help": "Cho phép coworker tạm dừng và hỏi bạn một câu kèm các lựa chọn trả lời trước khi tiếp tục."
             },
             "requestApproval": {
-                "label": "Xin phê duyệt",
-                "blurb": "Tạm dừng chờ bạn đồng ý",
+                "label": "Phê duyệt",
+                "blurb": "Chờ bạn đồng ý",
                 "help": "Cho phép coworker tạm dừng và nhờ bạn chấp thuận hoặc từ chối một hành động trước khi thực hiện."
             },
             "cards": {
-                "label": "Hiện thẻ trong chat",
-                "blurb": "Xem trước bảng hoặc tệp ngay trong chat",
+                "label": "Thẻ",
+                "blurb": "Hiện một bảng hoặc tệp",
                 "help": "Cho phép coworker thả một thẻ xem trước vào cuộc trò chuyện: vài dòng đầu của một bảng, hoặc một tệp trong workspace của nó, bạn có thể mở chỉ với một cú nhấp."
             },
             "quickReplies": {
-                "label": "Gợi ý câu trả lời",
-                "blurb": "Đưa ra câu trả lời một chạm",
+                "label": "Câu trả lời gợi ý",
+                "blurb": "Trả lời bằng một cú nhấp",
                 "help": "Cho phép coworker kết thúc tin nhắn bằng tối đa ba câu trả lời ngắn mà bạn có thể gửi chỉ với một cú nhấp, chẳng hạn \"Tìm thêm 100\"."
             },
             "computer": {
-                "label": "Dùng máy tính của nó",
-                "blurb": "Nhìn và điều khiển màn hình của chính nó",
+                "label": "Máy tính của nó",
+                "blurb": "Nhấp và gõ trên màn hình của nó",
                 "help": "Cho phép coworker nhìn vào desktop của chính nó rồi nhấp, gõ và cuộn trong trình duyệt, tệp và terminal, cho những việc phải làm thủ công trong một ứng dụng hoặc trang web. Bạn có thể xem trực tiếp, và nó sẽ tạm dừng khi bạn tự điều khiển màn hình."
             },
             "remoteComputers": {
-                "label": "Dùng máy tính đã liên kết",
-                "blurb": "Làm việc trên các máy tính mọi người đã liên kết",
+                "label": "Máy tính đã liên kết",
+                "blurb": "Làm việc trên máy của nhóm bạn",
                 "help": "Cho phép coworker chạy lệnh, đọc và ghi tệp và bắt đầu các tác vụ dài trên những máy tính mà mọi người đã liên kết với workspace từ ứng dụng desktop {brand}, được gọi bằng #. Mỗi lệnh và mỗi thư mục nằm ngoài danh sách cho phép đều chờ người trong chat đồng ý, trừ khi chủ máy đã quy định khác."
             },
             "sound": {
                 "label": "Sound",
-                "blurb": "Nhạc, hiệu ứng và giọng nói",
+                "blurb": "Nhạc, hiệu ứng, giọng nói",
                 "help": "Cho phép coworker tạo hiệu ứng âm thanh, âm thanh nền, nhạc không lời và giọng nói bằng OpenAI Sound, được lưu trong tệp của coworker và phát ngay trong chat. Chỉ dành cho gói ChatGPT trả phí, mỗi lần tạo được trừ vào gói, không có bài hát hay giọng hát."
             },
             "paidData": {
@@ -463,33 +457,45 @@
                 "help": "Cho phép coworker tìm khách hàng tiềm năng, email công việc, số điện thoại và dữ liệu công ty, kiểm tra lượng tìm kiếm, ý tưởng từ khóa và backlink, đọc kết quả Google và doanh nghiệp địa phương, đồng thời đọc hồ sơ và bài đăng công khai trên LinkedIn, TikTok, Instagram, X, YouTube, Facebook và Reddit, mà không cần gói Apollo, Semrush hay công cụ thu thập dữ liệu. Coworker cũng tạo video, nhạc và hình ảnh theo yêu cầu, không cần tài khoản Pika hay fal.ai. Mỗi lần gọi được trừ vào credit {brand} của bạn, và coworker sẽ hỏi bạn duyệt chi phí ước tính trước."
             },
             "requestSecret": {
-                "label": "Yêu cầu thông tin xác thực",
-                "blurb": "Tạm dừng để nhận khóa, nhập an toàn",
+                "label": "Thông tin xác thực",
+                "blurb": "Hỏi khóa một cách an toàn",
                 "help": "Cho phép coworker tạm dừng và yêu cầu bạn nhập khóa API hoặc token trong một ô được ẩn. Giá trị được lưu thành biến của coworker và không bao giờ xuất hiện trong cuộc trò chuyện."
             },
             "aiProvidersNoCredits": {
-                "blurb": "Model đang dùng và hạn mức",
+                "blurb": "Xem model và giới hạn của nó",
                 "help": "Cho phép coworker xem nó đang chạy trên nhà cung cấp AI và model nào, các nhà cung cấp khác đã kết nối với workspace, và phần còn lại của gói Claude, Codex hoặc OpenCode. Nó không thể thay đổi gì."
+            },
+            "vision": {
+                "label": "Hình ảnh",
+                "blurb": "Xem hình ảnh",
+                "help": "Cho phép coworker xem kỹ hình ảnh trong tệp của nó và cho biết hình có gì."
+            },
+            "delegate": {
+                "label": "Trợ thủ",
+                "blurb": "Chia việc chạy song song",
+                "help": "Cho phép coworker chia một tác vụ lớn cho các trợ thủ làm việc cùng lúc, rồi tổng hợp những gì họ tìm được."
+            },
+            "hub": {
+                "label": "Ứng dụng và xuất bản",
+                "blurb": "Cài ứng dụng, xuất bản tệp",
+                "help": "Cho phép coworker tìm, cài và quản lý ứng dụng trong danh mục, xuất bản tệp của nó thành trang web, gửi email, đọc tài liệu {brand} và tìm lại các cuộc trò chuyện trước đây của bạn."
+            },
+            "suggestService": {
+                "label": "Gợi ý ứng dụng",
+                "blurb": "Đề xuất ứng dụng để kết nối",
+                "help": "Cho phép coworker hiện cho bạn một ứng dụng để kết nối, ngay trong chat, khi tác vụ cần ứng dụng mà nó chưa có."
+            },
+            "notify": {
+                "label": "Thông báo",
+                "blurb": "Báo cho bạn ngoài chat",
+                "help": "Cho phép coworker thông báo cho bạn khi có điều đáng chú ý, kể cả khi bạn không ở trong chat."
             }
-        },
-        "paidDataAlwaysAllow": {
-            "label": "Chi tiêu không cần hỏi",
-            "description": "Bỏ qua bước duyệt chi phí, để các lượt chạy theo lịch và tác vụ được giao có thể dùng dữ liệu trả phí khi bạn vắng mặt."
         },
         "skillWriting": {
             "label": "Tạo và sửa skill"
         },
-        "keepConsentBanners": {
-            "label": "Giữ banner cookie",
-            "description": "Để nguyên banner xin đồng ý trên trang và không chấp nhận gì, để xem trang như một người truy cập lần đầu."
-        },
-        "freshSession": {
-            "label": "Bắt đầu mỗi lượt truy cập không có cookie",
-            "description": "Mở mỗi trang mà không dùng cookie và phiên đăng nhập trình duyệt đang lưu. Chúng vẫn được giữ nguyên."
-        },
         "allowedSites": {
             "title": "Trang được phép",
-            "subdomains": "Bao gồm cả tên miền phụ. Nhấn Enter để thêm.",
             "inputLabel": "Trang cho phép",
             "placeholderEnter": "Thêm một trang, ví dụ yorby.ai",
             "remove": "Xóa {site}",
@@ -501,21 +507,21 @@
             "label": "Cài sẵn",
             "full": {
                 "label": "Toàn quyền",
-                "description": "Bật mọi thứ: đọc, ghi, chạy lệnh và hành động thay bạn."
+                "description": "Đọc, ghi và hành động thay bạn."
             },
             "readOnly": {
                 "label": "Chỉ đọc",
-                "description": "Đọc tệp, web và các ứng dụng của nó. Không ghi, gửi hay chạy gì cả.",
+                "description": "Chỉ đọc, không bao giờ ghi hay gửi.",
                 "needsUpdate": "Máy của workspace bạn sẽ hỗ trợ tính năng này sau bản cập nhật tiếp theo.",
                 "notForKind": "Chief of Staff giữ nguyên công cụ của mình: nó vận hành workspace cho bạn."
             },
             "chatOnly": {
                 "label": "Chỉ chat",
-                "description": "Trả lời trong cuộc trò chuyện bằng bộ nhớ và skill của nó. Không có tệp, web hay lệnh."
+                "description": "Trả lời bằng bộ nhớ và skill của nó."
             },
             "custom": {
                 "label": "Tùy chỉnh",
-                "description": "Đặt từng quyền một ở bên dưới."
+                "description": "Đặt từng mục một."
             },
             "readsOnly": "Chỉ đọc"
         },
@@ -523,6 +529,34 @@
             "label": "Người phê duyệt",
             "inChat": "Người trong cuộc trò chuyện",
             "owner": "Chủ sở hữu"
+        },
+        "themes": {
+            "files": "Tệp và dữ liệu",
+            "web": "Web và ứng dụng",
+            "computer": "Máy tính",
+            "automation": "Tự động hóa",
+            "team": "Nhóm",
+            "knowledge": "Kiến thức",
+            "media": "Media",
+            "chat": "Trong chat",
+            "other": "Khác"
+        },
+        "config": {
+            "of": "Cài đặt {capability}"
+        },
+        "settings": {
+            "keepCookies": "Duy trì đăng nhập",
+            "acceptBanners": "Chấp nhận banner cookie",
+            "askBeforeSpending": "Hỏi trước khi chi tiêu"
+        },
+        "consequences": {
+            "paidData": "Dùng credit {brand} của bạn",
+            "shell": "Có thể sửa hoặc xóa mọi thứ trên máy của nó",
+            "computer": "Có thể nhấp mọi thứ trên màn hình của nó",
+            "remoteComputers": "Có thể thao tác trên máy tính của nhóm bạn",
+            "trigger": "Ai có liên kết đều có thể khởi chạy",
+            "createAgent": "Có thể thêm coworker vào workspace của bạn",
+            "self": "Có thể viết lại hướng dẫn của chính nó"
         }
     },
     "agentPanelTriggers": {

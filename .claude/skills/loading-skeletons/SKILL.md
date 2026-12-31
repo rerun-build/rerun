@@ -40,7 +40,8 @@ The counter-example not to reproduce: `SkeletonRows` (stacked `h-4 w-full` bars)
 | `SkeletonMemoryRows` | badge + 2 lines of text | `AgentPanelMemories` |
 | `SkeletonFileTree` | `size-4` icon + variable-width name | `AgentPanelFiles`, `SpacePanelFiles` |
 | `SkeletonTable` | header + rows, `rows`/`cols` | `AgentPanelData` |
-| `SkeletonCardGrid` | bordered cards in a grid | `AgentPanelTools` |
+| `SkeletonPanelRows` | rows of a `PanelList`, `leading` for their icon | `AgentPanelTools` |
+| `SkeletonCardGrid` | bordered cards in a grid | - |
 | `SkeletonChat` | user/assistant bubbles | `AgentChat` |
 | `SkeletonForm` | label+field, separators, switches, textarea | - |
 | `SkeletonRows` | flat bars, **almost never the right choice** | - |

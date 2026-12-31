@@ -314,142 +314,136 @@
         "removeAction": "删除"
     },
     "agentPanelTools": {
-        "unreachable": "无法连接此同事的引擎。",
         "updateFailed": "更新失败",
         "lockedByKind": "Chief of Staff 始终保留此项。",
         "soundNeedsChatgpt": "订阅 ChatGPT 后可用",
-        "unavailableTitle": "能力不可用",
-        "intro": "选择此同事可以做什么。更改将在下次运行时生效。",
         "about": "关于{capability}",
         "includes": "包括",
         "selfImprovement": {
             "allowToolInstall": {
-                "label": "安装工具和 MCP",
-                "description": "允许同事通过 npm 安装软件包并注册 MCP 服务器。"
+                "label": "安装工具和 MCP"
             },
             "allowSoulEdit": {
-                "label": "编辑自己的灵魂",
-                "description": "允许同事改写其 SOUL.md 身份设定。"
+                "label": "编辑自己的灵魂"
             },
             "autoMemory": {
-                "label": "自动记忆",
-                "description": "每轮对话后自动整理记忆。"
+                "label": "自动记忆"
             }
         },
         "capabilities": {
             "filesystem": {
-                "label": "读写文件",
-                "blurb": "处理其工作区中的文件",
+                "label": "文件",
+                "blurb": "读写自己的文件",
                 "help": "允许同事在自己的工作区中打开、创建和编辑文件。"
             },
             "shared": {
                 "label": "共享文件",
-                "blurb": "处理所有同事共享的文件",
+                "blurb": "读写团队的文件",
                 "help": "允许同事打开、创建和编辑工作区中所有同事共享的文件夹里的文件。"
             },
             "shell": {
-                "label": "运行命令",
-                "blurb": "在其机器上执行命令",
+                "label": "命令",
+                "blurb": "在其终端运行任何命令",
                 "help": "允许同事运行终端命令，以安装工具和自动化任务。"
             },
             "web": {
-                "label": "浏览网页",
+                "label": "网页搜索",
                 "blurb": "搜索并阅读网页",
                 "help": "允许同事搜索互联网并阅读网页来查找信息。"
             },
             "browser": {
-                "label": "使用浏览器",
-                "blurb": "在真实浏览器中打开网站",
+                "label": "浏览器",
+                "blurb": "打开网站、点击、登录",
                 "help": "允许同事在真实的 Chromium 浏览器中打开网页，包括需要 JavaScript 或登录的网站，截取屏幕截图，并在需要登录或验证码时把浏览器交给您。"
             },
             "memory": {
-                "label": "记住信息",
-                "blurb": "保存和回忆信息",
+                "label": "记忆",
+                "blurb": "跨运行保留记忆",
                 "help": "允许同事跨运行保存事实，并在之后回忆。"
             },
             "db": {
-                "label": "访问数据",
-                "blurb": "查询其数据库",
+                "label": "数据库",
+                "blurb": "自己的数据表",
                 "help": "允许同事在自己的数据库中读写结构化数据。"
             },
             "brain": {
-                "label": "使用公司 Brain",
-                "blurb": "阅读公司已确认的内容",
+                "label": "公司 Brain",
+                "blurb": "阅读并提出修改建议",
                 "help": "允许同事搜索和阅读 Brain，即您的团队确认过的公司页面，并提出修改建议，由您审核后才会保存。"
             },
             "sharedDb": {
-                "label": "访问共享数据",
-                "blurb": "查询共享数据库",
+                "label": "共享数据库",
+                "blurb": "团队的数据表",
                 "help": "允许同事读写工作区所有同事共享的数据库。"
             },
             "skills": {
-                "label": "使用技能",
-                "blurb": "运行已安装的技能",
+                "label": "技能",
+                "blurb": "使用已安装的技能",
                 "help": "允许同事使用您为专门任务安装的技能。"
             },
             "self": {
                 "label": "自我改进",
-                "blurb": "调整自己的设置",
+                "blurb": "更改自己的设置",
                 "help": "允许同事随着时间推移完善自己的指令和配置。"
             },
             "schedule": {
-                "label": "安排任务",
-                "blurb": "规划之后的工作",
+                "label": "定时任务",
+                "blurb": "安排自己的运行",
                 "help": "允许同事安排任务在指定时间自动运行。"
             },
             "trigger": {
-                "label": "响应 Webhook",
-                "blurb": "在其他应用调用时运行",
+                "label": "Webhook",
+                "blurb": "让其他应用启动它",
                 "help": "允许同事公开 URL，外部服务调用时即启动一次运行。"
             },
             "callAgent": {
-                "label": "与其他同事协作",
-                "blurb": "委派给队友",
+                "label": "团队协作",
+                "blurb": "把工作交给同事",
                 "help": "允许同事将工作交给工作区的其他同事。"
             },
             "team": {
-                "label": "查看其他同事",
-                "blurb": "读取他们的例行任务和运行",
+                "label": "团队动态",
+                "blurb": "查看同事的运行",
                 "help": "允许同事查看工作区的其他同事：他们的状态、定时任务、触发器和最近的运行，需要了解失败原因时还可查看每次运行调用的工具。它无法更改任何内容。一次运行可能包含其他同事已连接应用中的数据。"
             },
             "createAgent": {
-                "label": "创建其他同事",
-                "blurb": "向 Box 添加同事",
+                "label": "新同事",
+                "blurb": "在 Box 中创建",
                 "help": "允许该同事在工作区的任意 Box 中创建新同事，并设置名称、职位和指令。新同事获得该同事的能力，但不包括这一项。除非是你要求的，否则它会先请求你的批准。默认关闭。"
             },
             "aiProviders": {
-                "label": "查看其 AI 提供商",
-                "blurb": "使用中的模型、积分和配额",
+                "label": "AI 用量",
+                "blurb": "查看其模型和限额",
                 "help": "允许同事查看自己运行所用的 AI 提供商和模型、工作区连接的其他提供商，以及各自的剩余额度：{brand} 积分，以及 Claude、Codex 或 OpenCode 订阅的限额。它无法更改任何内容。"
             },
             "askUser": {
-                "label": "向您提问",
-                "blurb": "暂停并提供选项提问",
+                "label": "提问",
+                "blurb": "继续之前先问您",
                 "help": "允许同事在继续之前暂停，并以选项的形式向您提问。"
             },
             "requestApproval": {
-                "label": "请求批准",
-                "blurb": "暂停等待您的同意",
+                "label": "批准",
+                "blurb": "等待您的同意",
                 "help": "允许同事在执行某个操作前暂停，请您批准或拒绝。"
             },
             "cards": {
-                "label": "在聊天中显示卡片",
-                "blurb": "内嵌预览表格或文件",
+                "label": "卡片",
+                "blurb": "显示表格或文件",
                 "help": "允许同事在对话中放入预览卡片：其某个表格的前几行，或其工作区中的文件，一键即可打开。"
             },
             "quickReplies": {
                 "label": "建议回复",
-                "blurb": "提供一键回复",
+                "blurb": "一键回答",
                 "help": "允许同事在消息末尾附上最多三条简短回复，您一键即可发送，例如“再找 100 个”。"
             },
             "computer": {
-                "label": "使用其电脑",
-                "blurb": "查看并操作自己的屏幕",
+                "label": "它的电脑",
+                "blurb": "在其屏幕上点击和输入",
                 "help": "允许同事查看自己的桌面，并在浏览器、文件和终端中点击、输入和滚动，完成必须在应用或网站中手动操作的工作。您可以实时观看，当您亲自操作屏幕时它会暂停。"
             },
             "remoteComputers": {
-                "label": "使用已关联的电脑",
-                "blurb": "在成员关联的电脑上工作",
+                "label": "已关联的电脑",
+                "blurb": "在团队的电脑上工作",
                 "help": "允许同事在成员通过 {brand} 桌面应用关联到工作区的电脑上运行命令、读写文件和启动长时间任务，这些电脑以 # 命名。每条命令以及允许范围之外的每个文件夹，都需要聊天中的相关人员同意，除非电脑的所有者另有设置。"
             },
             "sound": {
@@ -463,33 +457,45 @@
                 "help": "允许同事查找潜在客户及其工作邮箱、电话号码和公司数据，查看搜索量、关键词建议和外链，读取 Google 搜索结果和本地商家，并读取 LinkedIn、TikTok、Instagram、X、YouTube、Facebook 和 Reddit 上的公开资料和帖子，无需订阅 Apollo、Semrush 或爬虫服务。它还能按需生成视频、音乐和图片，无需 Pika 或 fal.ai 账号。每次调用都从您的 {brand} 积分中扣费，同事会先请您批准预估费用。"
             },
             "requestSecret": {
-                "label": "索取凭据",
-                "blurb": "暂停等待安全输入密钥",
+                "label": "凭据",
+                "blurb": "安全地索取密钥",
                 "help": "允许同事暂停，并通过隐藏输入的表单向您索取 API 密钥或令牌。该值会保存为同事变量，绝不会进入对话。"
             },
             "aiProvidersNoCredits": {
-                "blurb": "使用中的模型和配额",
+                "blurb": "查看其模型和限额",
                 "help": "允许同事查看自己运行所用的 AI 提供商和模型、工作区连接的其他提供商，以及 Claude、Codex 或 OpenCode 订阅的剩余额度。它无法更改任何内容。"
+            },
+            "vision": {
+                "label": "图片",
+                "blurb": "查看图片内容",
+                "help": "允许同事仔细查看其文件中的图片，并说明图片内容。"
+            },
+            "delegate": {
+                "label": "助手",
+                "blurb": "拆分工作并行处理",
+                "help": "允许同事将大型任务拆分给同时工作的多个助手，再汇总它们的发现。"
+            },
+            "hub": {
+                "label": "应用与发布",
+                "blurb": "安装应用、发布文件",
+                "help": "允许同事查找、安装和管理目录中的应用，将其文件发布为网页，发送电子邮件，阅读 {brand} 文档，并查找您过去的对话。"
+            },
+            "suggestService": {
+                "label": "应用建议",
+                "blurb": "推荐可连接的应用",
+                "help": "当任务需要某个尚未连接的应用时，允许同事在聊天中向您展示可连接的应用。"
+            },
+            "notify": {
+                "label": "通知",
+                "blurb": "在聊天之外联系您",
+                "help": "当有事项值得您关注时，允许同事通知您，即使您不在聊天中。"
             }
-        },
-        "paidDataAlwaysAllow": {
-            "label": "无需询问即可消费",
-            "description": "跳过费用审批，让定时运行和委派任务在您不在时也能使用付费数据。"
         },
         "skillWriting": {
             "label": "创建和编辑技能"
         },
-        "keepConsentBanners": {
-            "label": "保留 Cookie 横幅",
-            "description": "将同意横幅留在页面上，不接受任何内容，以首次访问者的视角查看网站。"
-        },
-        "freshSession": {
-            "label": "每次访问都不带 Cookie",
-            "description": "打开每个页面时不使用浏览器保存的 Cookie 和登录信息，它们保持不变。"
-        },
         "allowedSites": {
             "title": "允许的网站",
-            "subdomains": "子域名也包含在内。按 Enter 键添加。",
             "inputLabel": "要允许的网站",
             "placeholderEnter": "添加网站，例如 yorby.ai",
             "remove": "移除 {site}",
@@ -501,21 +507,21 @@
             "label": "预设",
             "full": {
                 "label": "完全访问",
-                "description": "所有能力均已开启，可以读取、写入、运行并替您执行操作。"
+                "description": "可读取、写入并替您执行操作。"
             },
             "readOnly": {
                 "label": "只读",
-                "description": "可读取文件、网页和其应用，不写入、不发送、不运行任何内容。",
+                "description": "只读取，从不写入或发送。",
                 "needsUpdate": "您工作区的机器下次更新后即可提供此选项。",
                 "notForKind": "Chief of Staff 会保留它的工具：它为你运营整个工作区。"
             },
             "chatOnly": {
                 "label": "仅聊天",
-                "description": "凭借记忆和技能在对话中回答，不使用文件、网页或命令。"
+                "description": "凭借记忆和技能回答。"
             },
             "custom": {
                 "label": "自定义",
-                "description": "在下方逐项设置能力。"
+                "description": "逐项设置。"
             },
             "readsOnly": "只读"
         },
@@ -523,6 +529,34 @@
             "label": "批准人",
             "inChat": "聊天中的人",
             "owner": "所有者"
+        },
+        "themes": {
+            "files": "文件与数据",
+            "web": "网页与应用",
+            "computer": "电脑",
+            "automation": "自动化",
+            "team": "团队",
+            "knowledge": "知识",
+            "media": "媒体",
+            "chat": "聊天中",
+            "other": "其他"
+        },
+        "config": {
+            "of": "{capability}设置"
+        },
+        "settings": {
+            "keepCookies": "保持登录状态",
+            "acceptBanners": "接受 Cookie 横幅",
+            "askBeforeSpending": "支出前先询问"
+        },
+        "consequences": {
+            "paidData": "会使用您的 {brand} 积分",
+            "shell": "可更改或删除其机器上的任何内容",
+            "computer": "可点击其屏幕上的任何内容",
+            "remoteComputers": "可在您团队的电脑上执行操作",
+            "trigger": "任何拥有链接的人都可启动它",
+            "createAgent": "可向您的工作区添加同事",
+            "self": "可改写自己的指令"
         }
     },
     "agentPanelTriggers": {

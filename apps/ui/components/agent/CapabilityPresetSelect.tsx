@@ -22,7 +22,7 @@ export function CapabilityPresetSelect({ preset, pending, disabledReason, readOn
     const t = useTranslations('agent.agentPanelTools.presets')
     const shown = preset ?? 'custom'
     return (
-        <TooltipDisabledReason reason={disabledReason} className="shrink-0">
+        <TooltipDisabledReason reason={disabledReason} className="w-full">
             <Select value={shown} onValueChange={value => onChange(value as CapabilityPreset)} disabled={!!disabledReason || pending}>
                 <SelectTrigger size="sm" className="w-full" aria-label={t('label')}>
                     {pending && <Loader2Icon className="size-3.5 animate-spin text-muted-foreground" />}

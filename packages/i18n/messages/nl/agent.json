@@ -314,147 +314,141 @@
         "removeAction": "Verwijderen"
     },
     "agentPanelTools": {
-        "unreachable": "Kon de engine van deze coworker niet bereiken.",
         "updateFailed": "Bijwerken mislukt",
         "lockedByKind": "De Chief of Staff houdt deze altijd.",
         "soundNeedsChatgpt": "Beschikbaar met een ChatGPT-abonnement",
-        "unavailableTitle": "Mogelijkheden niet beschikbaar",
-        "intro": "Kies wat deze coworker kan doen. Wijzigingen gelden vanaf de volgende run.",
         "about": "Over {capability}",
         "includes": "Bevat",
         "selfImprovement": {
             "allowToolInstall": {
-                "label": "Tools & MCP installeren",
-                "description": "Laat de coworker pakketten installeren met npm en MCP-servers registreren."
+                "label": "Tools & MCP installeren"
             },
             "allowSoulEdit": {
-                "label": "Eigen soul bewerken",
-                "description": "Laat de coworker zijn SOUL.md-identiteit herschrijven."
+                "label": "Eigen soul bewerken"
             },
             "autoMemory": {
-                "label": "Automatisch geheugen",
-                "description": "Herinneringen automatisch bijwerken na elke beurt."
+                "label": "Automatisch geheugen"
             }
         },
         "capabilities": {
             "filesystem": {
-                "label": "Bestanden lezen & schrijven",
-                "blurb": "Werken met bestanden in zijn workspace",
+                "label": "Bestanden",
+                "blurb": "Zijn eigen lezen en schrijven",
                 "help": "Laat de coworker bestanden openen, aanmaken en bewerken in zijn eigen workspace."
             },
             "shared": {
                 "label": "Gedeelde bestanden",
-                "blurb": "Werken met de bestanden die elke coworker deelt",
+                "blurb": "Die van het team lezen en schrijven",
                 "help": "Laat de coworker bestanden openen, aanmaken en bewerken in de map die elke coworker van de workspace deelt."
             },
             "shell": {
-                "label": "Commando's uitvoeren",
-                "blurb": "Commando's uitvoeren op zijn machine",
+                "label": "Commando's",
+                "blurb": "Alles uitvoeren in zijn terminal",
                 "help": "Laat de coworker terminalcommando's uitvoeren om tools te installeren en taken te automatiseren."
             },
             "web": {
-                "label": "Op het web zoeken",
-                "blurb": "Webpagina's zoeken en lezen",
+                "label": "Zoeken op het web",
+                "blurb": "Pagina's zoeken en lezen",
                 "help": "Laat de coworker op internet zoeken en webpagina's lezen om informatie te vinden."
             },
             "browser": {
-                "label": "Een browser gebruiken",
-                "blurb": "Sites openen in een echte browser",
+                "label": "Browser",
+                "blurb": "Sites openen, klikken, inloggen",
                 "help": "Laat de coworker pagina's openen in een echte Chromium-browser, ook sites die JavaScript of inloggen nodig hebben, schermafbeeldingen maken en de browser aan jou overgeven voor een login of een captcha."
             },
             "memory": {
-                "label": "Dingen onthouden",
-                "blurb": "Informatie opslaan en terughalen",
+                "label": "Geheugen",
+                "blurb": "Onthouden tussen runs",
                 "help": "Laat de coworker feiten bewaren tussen runs en ze later terughalen."
             },
             "db": {
-                "label": "Toegang tot data",
-                "blurb": "Zijn database bevragen",
+                "label": "Database",
+                "blurb": "Zijn eigen tabellen",
                 "help": "Laat de coworker gestructureerde data lezen en schrijven in zijn eigen database."
             },
             "brain": {
-                "label": "Het bedrijfsbrein gebruiken",
-                "blurb": "Lezen wat het bedrijf goedkeurde",
+                "label": "Bedrijfsbrein",
+                "blurb": "Lezen, wijzigingen voorstellen",
                 "help": "Laat de coworker het Brain doorzoeken en lezen, de pagina's die je team over het bedrijf goedkeurde, en wijzigingen voorstellen die je beoordeelt voordat er iets wordt opgeslagen."
             },
             "sharedDb": {
-                "label": "Toegang tot gedeelde data",
-                "blurb": "De gedeelde database bevragen",
+                "label": "Gedeelde database",
+                "blurb": "De tabellen van het team",
                 "help": "Laat de coworker de database lezen en schrijven die elke coworker van de workspace deelt."
             },
             "skills": {
-                "label": "Skills gebruiken",
-                "blurb": "Geïnstalleerde skills uitvoeren",
+                "label": "Skills",
+                "blurb": "De geïnstalleerde gebruiken",
                 "help": "Laat de coworker de skills gebruiken die je voor gespecialiseerde taken installeerde."
             },
             "self": {
-                "label": "Zichzelf verbeteren",
-                "blurb": "Zijn eigen setup bijstellen",
+                "label": "Zelfverbetering",
+                "blurb": "Zijn eigen setup aanpassen",
                 "help": "Laat de coworker zijn eigen instructies en configuratie na verloop van tijd verfijnen."
             },
             "schedule": {
-                "label": "Taken plannen",
-                "blurb": "Werk inplannen voor later",
+                "label": "Planning",
+                "blurb": "Zijn eigen runs plannen",
                 "help": "Laat de coworker taken plannen die automatisch op een gekozen tijdstip draaien."
             },
             "trigger": {
-                "label": "Reageren op webhooks",
-                "blurb": "Draaien als een andere app hem aanroept",
+                "label": "Webhooks",
+                "blurb": "Door andere apps laten starten",
                 "help": "Laat de coworker openbare URL's aanbieden die een run starten als een externe dienst ze aanroept."
             },
             "callAgent": {
-                "label": "Samenwerken met andere coworkers",
-                "blurb": "Delegeren aan teamgenoten",
+                "label": "Teamwork",
+                "blurb": "Werk doorgeven aan coworkers",
                 "help": "Laat de coworker werk doorgeven aan andere coworkers van de workspace."
             },
             "team": {
-                "label": "Andere coworkers zien",
-                "blurb": "Hun routines en runs lezen",
+                "label": "Teamactiviteit",
+                "blurb": "Runs van coworkers zien",
                 "help": "Laat de coworker de andere coworkers van de workspace bekijken: hun status, geplande taken, triggers en recente runs, met de tools die elke run aanriep als hij een fout moet begrijpen. Hij kan niets wijzigen. Een run kan data bevatten uit de gekoppelde apps van de andere coworker."
             },
             "createAgent": {
-                "label": "Andere coworkers maken",
-                "blurb": "Coworkers toevoegen aan een Box",
+                "label": "Nieuwe coworkers",
+                "blurb": "Ze maken in een Box",
                 "help": "Laat de coworker nieuwe coworkers maken in elke Box van de workspace, met een naam, een rol en instructies. Ze krijgen de mogelijkheden van deze coworker, behalve deze. Tenzij jij erom vroeg, vraagt hij eerst je goedkeuring. Standaard uit."
             },
             "aiProviders": {
-                "label": "Zijn AI-providers zien",
-                "blurb": "Gebruikt model, tegoed en limieten",
+                "label": "AI-gebruik",
+                "blurb": "Zijn model en limieten zien",
                 "help": "Laat de coworker zien op welke AI-provider en welk model hij draait, welke andere providers aan de workspace gekoppeld zijn en wat er op elk nog over is: het {brand}-tegoed en de limieten van een Claude-, Codex- of OpenCode-abonnement. Hij kan niets wijzigen."
             },
             "askUser": {
-                "label": "Je vragen stellen",
-                "blurb": "Pauzeren voor een vraag met antwoordopties",
+                "label": "Vragen",
+                "blurb": "Eerst jou iets vragen",
                 "help": "Laat de coworker pauzeren en je een vraag stellen met antwoordopties voordat hij verdergaat."
             },
             "requestApproval": {
-                "label": "Goedkeuring vragen",
-                "blurb": "Pauzeren voor je akkoord",
+                "label": "Goedkeuringen",
+                "blurb": "Wachten op je akkoord",
                 "help": "Laat de coworker pauzeren en je vragen een actie goed of af te keuren voordat hij die uitvoert."
             },
             "cards": {
-                "label": "Kaarten tonen in de chat",
-                "blurb": "Een tabel of bestand inline tonen",
+                "label": "Kaarten",
+                "blurb": "Een tabel of bestand tonen",
                 "help": "Laat de coworker een voorbeeldkaart in het gesprek zetten: de eerste rijen van een van zijn tabellen, of een bestand uit zijn workspace, dat je met één klik opent."
             },
             "quickReplies": {
-                "label": "Antwoorden voorstellen",
-                "blurb": "Antwoorden met één klik aanbieden",
+                "label": "Voorgestelde antwoorden",
+                "blurb": "Antwoorden met één klik",
                 "help": "Laat de coworker een bericht afsluiten met maximaal drie korte antwoorden die je met één klik verstuurt, zoals \"Zoek er nog 100\"."
             },
             "computer": {
-                "label": "Zijn computer gebruiken",
-                "blurb": "Zijn eigen scherm zien en bedienen",
+                "label": "Zijn computer",
+                "blurb": "Klikken en typen op zijn scherm",
                 "help": "Laat de coworker naar zijn eigen desktop kijken en klikken, typen en scrollen in zijn browser, zijn bestanden en zijn terminal, voor werk dat met de hand in een app of site moet gebeuren. Je kunt live meekijken, en hij pauzeert terwijl jij het scherm bedient."
             },
             "remoteComputers": {
-                "label": "Gekoppelde computers gebruiken",
-                "blurb": "Werken op de pc's die mensen koppelden",
+                "label": "Gekoppelde computers",
+                "blurb": "Werken op de pc's van je team",
                 "help": "Laat de coworker commando's uitvoeren, bestanden lezen en schrijven en lange taken starten op de computers die mensen vanuit de {brand}-desktop-app aan de workspace koppelden, genoemd met #. Elk commando en elke map buiten de toegestane wacht op een ja van de persoon in de chat, tenzij de eigenaar van de computer anders heeft ingesteld."
             },
             "sound": {
                 "label": "Sound",
-                "blurb": "Muziek, effecten en stemmen",
+                "blurb": "Muziek, effecten, stemmen",
                 "help": "Laat de coworker met OpenAI Sound geluidseffecten, sferen, instrumentale muziek en stemmen maken, opgeslagen in zijn bestanden en afgespeeld in de chat. Alleen betaalde ChatGPT-abonnementen, elke generatie telt mee in het abonnement, en geen liedjes of zang."
             },
             "paidData": {
@@ -463,33 +457,45 @@
                 "help": "Laat de coworker prospects vinden, met hun zakelijke e-mailadressen, telefoonnummers en bedrijfsgegevens, zoekvolumes, zoekwoordideeën en backlinks bekijken, Google-resultaten en lokale bedrijven lezen, en openbare profielen en posts lezen op LinkedIn, TikTok, Instagram, X, YouTube, Facebook en Reddit, zonder abonnement op Apollo, Semrush of een scraper. Hij maakt op verzoek ook video's, muzieknummers en afbeeldingen, zonder Pika- of fal.ai-account. Elke aanroep wordt betaald met je {brand}-credits, en de coworker vraagt je eerst een geschatte prijs goed te keuren."
             },
             "requestSecret": {
-                "label": "Om inloggegevens vragen",
-                "blurb": "Pauzeren voor een sleutel, veilig ingevuld",
+                "label": "Inloggegevens",
+                "blurb": "Veilig om een sleutel vragen",
                 "help": "Laat de coworker pauzeren en je via een afgeschermd formulier om een API-sleutel of token vragen. De waarde wordt opgeslagen als coworker-variabele en komt nooit in het gesprek."
             },
             "aiProvidersNoCredits": {
-                "blurb": "Gebruikt model en limieten",
+                "blurb": "Zijn model en limieten zien",
                 "help": "Laat de coworker zien op welke AI-provider en welk model hij draait, welke andere providers aan de workspace gekoppeld zijn en wat er nog over is op een Claude-, Codex- of OpenCode-abonnement. Hij kan niets wijzigen."
+            },
+            "vision": {
+                "label": "Afbeeldingen",
+                "blurb": "Afbeeldingen bekijken",
+                "help": "Laat de coworker de afbeeldingen in zijn bestanden goed bekijken en zeggen wat erop staat."
+            },
+            "delegate": {
+                "label": "Helpers",
+                "blurb": "Werk parallel verdelen",
+                "help": "Laat de coworker een grote taak verdelen over helpers die tegelijk werken, en daarna verzamelen wat ze vonden."
+            },
+            "hub": {
+                "label": "Apps & publiceren",
+                "blurb": "Apps installeren, bestanden publiceren",
+                "help": "Laat de coworker de apps uit de catalogus vinden, installeren en beheren, zijn bestanden als webpagina's publiceren, e-mails versturen, de {brand}-documentatie lezen en je eerdere gesprekken terugvinden."
+            },
+            "suggestService": {
+                "label": "App-suggesties",
+                "blurb": "Te koppelen apps voorstellen",
+                "help": "Laat de coworker je in de chat een app tonen om te koppelen, als een taak er een nodig heeft die hij niet heeft."
+            },
+            "notify": {
+                "label": "Meldingen",
+                "blurb": "Je bereiken buiten de chat",
+                "help": "Laat de coworker je een melding sturen als iets je aandacht verdient, ook als je niet in de chat bent."
             }
-        },
-        "paidDataAlwaysAllow": {
-            "label": "Uitgeven zonder te vragen",
-            "description": "Sla de goedkeuring van de kosten over, zodat geplande runs en gedelegeerde taken betaalde data kunnen gebruiken terwijl jij weg bent."
         },
         "skillWriting": {
             "label": "Skills maken en bewerken"
         },
-        "keepConsentBanners": {
-            "label": "Cookiebanners laten staan",
-            "description": "Laat toestemmingsbanners op de pagina staan en accepteert niets, zodat je een site ziet zoals een eerste bezoeker."
-        },
-        "freshSession": {
-            "label": "Elk bezoek zonder cookies starten",
-            "description": "Opent elke pagina zonder de cookies en aanmeldingen die de browser bewaart. Die blijven zoals ze zijn."
-        },
         "allowedSites": {
             "title": "Toegestane sites",
-            "subdomains": "Subdomeinen zijn inbegrepen. Druk op Enter om toe te voegen.",
             "inputLabel": "Site om toe te staan",
             "placeholderEnter": "Voeg een site toe, bijv. yorby.ai",
             "remove": "{site} verwijderen",
@@ -501,21 +507,21 @@
             "label": "Preset",
             "full": {
                 "label": "Volledige toegang",
-                "description": "Alles aan: leest, schrijft, voert uit en handelt voor je."
+                "description": "Leest, schrijft en handelt voor je."
             },
             "readOnly": {
                 "label": "Alleen lezen",
-                "description": "Leest bestanden, het web en zijn apps. Schrijft, verstuurt en voert niets uit.",
+                "description": "Leest, maar schrijft of verstuurt nooit.",
                 "needsUpdate": "De machine van je workspace kan dit aanbieden na de volgende update.",
                 "notForKind": "De Chief of Staff houdt zijn tools: hij runt de workspace voor je."
             },
             "chatOnly": {
                 "label": "Alleen chat",
-                "description": "Antwoordt in het gesprek met zijn geheugen en skills. Geen bestanden, web of commando's."
+                "description": "Antwoordt met zijn geheugen en skills."
             },
             "custom": {
                 "label": "Aangepast",
-                "description": "Mogelijkheden die je hieronder één voor één instelt."
+                "description": "Eén voor één ingesteld."
             },
             "readsOnly": "Alleen lezen"
         },
@@ -523,6 +529,34 @@
             "label": "Goedgekeurd door",
             "inChat": "Persoon in de chat",
             "owner": "Eigenaar"
+        },
+        "themes": {
+            "files": "Bestanden & data",
+            "web": "Web & apps",
+            "computer": "Computers",
+            "automation": "Automatisering",
+            "team": "Team",
+            "knowledge": "Kennis",
+            "media": "Media",
+            "chat": "In de chat",
+            "other": "Overig"
+        },
+        "config": {
+            "of": "Instellingen: {capability}"
+        },
+        "settings": {
+            "keepCookies": "Ingelogd blijven",
+            "acceptBanners": "Cookiebanners accepteren",
+            "askBeforeSpending": "Vragen voor uitgeven"
+        },
+        "consequences": {
+            "paidData": "Gebruikt je {brand}-credits",
+            "shell": "Kan alles op zijn machine wijzigen of verwijderen",
+            "computer": "Kan op alles op zijn scherm klikken",
+            "remoteComputers": "Kan handelen op de computers van je team",
+            "trigger": "Iedereen met de link kan hem starten",
+            "createAgent": "Kan coworkers toevoegen aan je workspace",
+            "self": "Kan zijn eigen instructies herschrijven"
         }
     },
     "agentPanelTriggers": {

@@ -314,147 +314,141 @@
         "removeAction": "Șterge"
     },
     "agentPanelTools": {
-        "unreachable": "Motorul acestui coworker nu a putut fi contactat.",
         "updateFailed": "Actualizarea a eșuat",
         "lockedByKind": "Chief of Staff păstrează mereu această capabilitate.",
         "soundNeedsChatgpt": "Disponibil cu un abonament ChatGPT",
-        "unavailableTitle": "Capabilități indisponibile",
-        "intro": "Alegeți ce poate face acest coworker. Modificările se aplică la următoarea rulare.",
         "about": "Despre {capability}",
         "includes": "Include",
         "selfImprovement": {
             "allowToolInstall": {
-                "label": "Instalare instrumente și MCP",
-                "description": "Permiteți coworkerului să instaleze pachete npm și să înregistreze servere MCP."
+                "label": "Instalare instrumente și MCP"
             },
             "allowSoulEdit": {
-                "label": "Editarea propriului suflet",
-                "description": "Permiteți coworkerului să își rescrie identitatea din SOUL.md."
+                "label": "Editarea propriului suflet"
             },
             "autoMemory": {
-                "label": "Memorie automată",
-                "description": "Organizează automat amintirile după fiecare tură."
+                "label": "Memorie automată"
             }
         },
         "capabilities": {
             "filesystem": {
-                "label": "Citire și scriere fișiere",
-                "blurb": "Lucrează cu fișierele din spațiul său de lucru",
+                "label": "Fișiere",
+                "blurb": "Citește și scrie în ale sale",
                 "help": "Permite coworkerului să deschidă, să creeze și să editeze fișiere în propriul spațiu de lucru."
             },
             "shared": {
                 "label": "Fișiere partajate",
-                "blurb": "Lucrează cu fișierele partajate de toți coworkerii",
+                "blurb": "Citește și scrie în ale echipei",
                 "help": "Permite coworkerului să deschidă, să creeze și să editeze fișierele din dosarul partajat de toți coworkerii spațiului de lucru."
             },
             "shell": {
-                "label": "Executare comenzi",
-                "blurb": "Execută comenzi pe mașina sa",
+                "label": "Comenzi",
+                "blurb": "Execută orice în terminalul său",
                 "help": "Permite coworkerului să execute comenzi în terminal pentru a instala instrumente și a automatiza sarcini."
             },
             "web": {
-                "label": "Navigare pe web",
-                "blurb": "Caută și citește pagini web",
+                "label": "Căutare web",
+                "blurb": "Caută și citește pagini",
                 "help": "Permite coworkerului să caute pe internet și să citească pagini web pentru a găsi informații."
             },
             "browser": {
-                "label": "Folosire browser",
-                "blurb": "Deschide site-uri într-un browser real",
+                "label": "Browser",
+                "blurb": "Navighează, dă clic, se conectează",
                 "help": "Permite coworkerului să deschidă pagini într-un browser Chromium real, inclusiv site-uri care cer JavaScript sau autentificare, să facă capturi de ecran și să vă predea browserul pentru o conectare sau un captcha."
             },
             "memory": {
-                "label": "Memorare",
-                "blurb": "Salvează și își amintește informații",
+                "label": "Memorie",
+                "blurb": "Reține de la o rulare la alta",
                 "help": "Permite coworkerului să rețină informații de la o rulare la alta și să și le amintească mai târziu."
             },
             "db": {
-                "label": "Acces la date",
-                "blurb": "Interoghează baza sa de date",
+                "label": "Bază de date",
+                "blurb": "Propriile tabele",
                 "help": "Permite coworkerului să citească și să scrie date structurate în propria bază de date."
             },
             "brain": {
-                "label": "Folosirea Brain",
-                "blurb": "Citește ce a validat compania",
+                "label": "Brain-ul companiei",
+                "blurb": "Îl citește, propune modificări",
                 "help": "Permite coworkerului să caute și să citească în Brain paginile validate de echipa dumneavoastră despre companie și să propună modificări pe care le verificați înainte de orice salvare."
             },
             "sharedDb": {
-                "label": "Acces la datele comune",
-                "blurb": "Interoghează baza de date comună",
+                "label": "Bază de date comună",
+                "blurb": "Tabelele echipei",
                 "help": "Permite coworkerului să citească și să scrie în baza de date comună tuturor coworkerilor din spațiul de lucru."
             },
             "skills": {
-                "label": "Folosirea skill-urilor",
-                "blurb": "Rulează skill-urile instalate",
+                "label": "Skill-uri",
+                "blurb": "Le folosește pe cele instalate",
                 "help": "Permite coworkerului să folosească skill-urile pe care le-ați instalat pentru sarcini specializate."
             },
             "self": {
                 "label": "Autoperfecționare",
-                "blurb": "Își ajustează propria configurare",
+                "blurb": "Își modifică configurarea",
                 "help": "Permite coworkerului să își rafineze în timp propriile instrucțiuni și configurarea."
             },
             "schedule": {
-                "label": "Programarea sarcinilor",
-                "blurb": "Planifică munca pentru mai târziu",
+                "label": "Programări",
+                "blurb": "Își programează rulările",
                 "help": "Permite coworkerului să programeze sarcini care rulează automat la o oră aleasă."
             },
             "trigger": {
-                "label": "Reacție la webhook-uri",
-                "blurb": "Rulează când o altă aplicație îl apelează",
+                "label": "Webhook-uri",
+                "blurb": "Poate fi pornit de alte aplicații",
                 "help": "Permite coworkerului să expună URL-uri publice care pornesc o rulare atunci când un serviciu extern le apelează."
             },
             "callAgent": {
-                "label": "Colaborare cu alți coworkeri",
-                "blurb": "Deleagă colegilor",
+                "label": "Lucru în echipă",
+                "blurb": "Predă munca altor coworkeri",
                 "help": "Permite coworkerului să predea munca altor coworkeri din spațiul de lucru."
             },
             "team": {
-                "label": "Vizualizarea altor coworkeri",
-                "blurb": "Le citește rutinele și rulările",
+                "label": "Activitatea echipei",
+                "blurb": "Vede rulările coworkerilor",
                 "help": "Permite coworkerului să verifice ceilalți coworkeri din spațiul de lucru: starea lor, sarcinile programate, declanșatoarele și rulările recente, cu instrumentele apelate de fiecare rulare, atunci când trebuie să înțeleagă un eșec. Nu poate modifica nimic. O rulare poate conține date din aplicațiile conectate ale celuilalt coworker."
             },
             "createAgent": {
-                "label": "Crearea altor coworkeri",
-                "blurb": "Adaugă coworkeri într-un Box",
+                "label": "Coworkeri noi",
+                "blurb": "Îi creează într-un Box",
                 "help": "Permite coworkerului să creeze coworkeri noi în orice Box al workspace-ului, cu un nume, un rol și instrucțiuni. Aceștia primesc capabilitățile acestui coworker, cu excepția acesteia. Dacă nu ați cerut-o dumneavoastră, vă cere mai întâi aprobarea. Dezactivat implicit."
             },
             "aiProviders": {
-                "label": "Vizualizarea furnizorilor AI",
-                "blurb": "Modelul folosit, creditul și cotele",
+                "label": "Utilizare AI",
+                "blurb": "Își vede modelul și limitele",
                 "help": "Permite coworkerului să verifice pe ce furnizor AI și model rulează, ceilalți furnizori conectați la spațiul de lucru și ce a mai rămas la fiecare: creditul {brand} și limitele unui abonament Claude, Codex sau OpenCode. Nu poate modifica nimic."
             },
             "askUser": {
-                "label": "Întrebări către dumneavoastră",
-                "blurb": "Se oprește să întrebe, cu variante de răspuns",
+                "label": "Întrebări",
+                "blurb": "Vă întreabă înainte de a continua",
                 "help": "Permite coworkerului să se oprească și să vă pună o întrebare cu variante de răspuns înainte de a continua."
             },
             "requestApproval": {
-                "label": "Cerere de aprobare",
+                "label": "Aprobări",
                 "blurb": "Așteaptă acordul dumneavoastră",
                 "help": "Permite coworkerului să se oprească și să vă ceară să aprobați sau să refuzați o acțiune înainte de a o executa."
             },
             "cards": {
-                "label": "Carduri în chat",
-                "blurb": "Previzualizează un tabel sau un fișier",
+                "label": "Carduri",
+                "blurb": "Arată un tabel sau un fișier",
                 "help": "Permite coworkerului să adauge în conversație un card de previzualizare: primele rânduri ale unuia dintre tabelele sale sau un fișier din spațiul său de lucru, pe care îl deschideți cu un clic."
             },
             "quickReplies": {
-                "label": "Sugestii de răspuns",
-                "blurb": "Oferă răspunsuri dintr-un clic",
+                "label": "Răspunsuri sugerate",
+                "blurb": "Răspunsuri dintr-un clic",
                 "help": "Permite coworkerului să încheie un mesaj cu până la trei răspunsuri scurte pe care le puteți trimite dintr-un clic, de exemplu „Găsește încă 100”."
             },
             "computer": {
-                "label": "Folosirea computerului său",
-                "blurb": "Își vede și își controlează ecranul",
+                "label": "Computerul său",
+                "blurb": "Dă clic și tastează pe ecranul său",
                 "help": "Permite coworkerului să își vadă desktopul și să facă clic, să tasteze și să deruleze în browser, în fișiere și în terminal, pentru munca ce trebuie făcută manual într-o aplicație sau pe un site. Îl puteți urmări în direct, iar el se oprește cât timp controlați dumneavoastră ecranul."
             },
             "remoteComputers": {
-                "label": "Folosirea computerelor asociate",
-                "blurb": "Lucrează pe PC-urile asociate de colegi",
+                "label": "Computere asociate",
+                "blurb": "Lucrează pe PC-urile echipei",
                 "help": "Permite coworkerului să execute comenzi, să citească și să scrie fișiere și să pornească sarcini lungi pe computerele asociate spațiului de lucru din aplicația desktop {brand}, numite cu #. Fiecare comandă și fiecare dosar din afara celor permise așteaptă acordul persoanei din chat, cu excepția cazului în care proprietarul computerului a decis altfel."
             },
             "sound": {
                 "label": "Sound",
-                "blurb": "Muzică, efecte și voci",
+                "blurb": "Muzică, efecte, voci",
                 "help": "Permite coworkerului să creeze efecte sonore, ambianțe, muzică instrumentală și voci cu OpenAI Sound, salvate în fișierele sale și redate în chat. Doar planuri ChatGPT plătite, fiecare generare se scade din plan, fără cântece și fără voce cântată."
             },
             "paidData": {
@@ -463,33 +457,45 @@
                 "help": "Permite coworkerului să găsească prospecți, adresele lor de e-mail profesionale, numerele de telefon și date despre companii, să verifice volume de căutare, idei de cuvinte cheie și backlink-uri, să citească rezultate Google și afaceri locale, precum și profiluri și postări publice pe LinkedIn, TikTok, Instagram, X, YouTube, Facebook și Reddit, fără abonament Apollo, Semrush sau de scraping. De asemenea, creează la cerere videoclipuri, piese muzicale și imagini, fără cont Pika sau fal.ai. Fiecare apel este plătit din creditele {brand}, iar coworkerul vă cere mai întâi să aprobați un cost estimat."
             },
             "requestSecret": {
-                "label": "Cerere de date de acces",
-                "blurb": "Așteaptă o cheie, introdusă în siguranță",
+                "label": "Date de acces",
+                "blurb": "Cere o cheie, în siguranță",
                 "help": "Permite coworkerului să se oprească și să vă ceară o cheie API sau un token într-un formular mascat. Valoarea este stocată ca variabilă a coworkerului și nu ajunge niciodată în conversație."
             },
             "aiProvidersNoCredits": {
-                "blurb": "Modelul folosit și cotele",
+                "blurb": "Își vede modelul și limitele",
                 "help": "Permite coworkerului să verifice pe ce furnizor AI și model rulează, ceilalți furnizori conectați la spațiul de lucru și ce a mai rămas la un abonament Claude, Codex sau OpenCode. Nu poate modifica nimic."
+            },
+            "vision": {
+                "label": "Imagini",
+                "blurb": "Se uită la imagini",
+                "help": "Permite coworkerului să se uite atent la imaginile din fișierele sale și să spună ce arată."
+            },
+            "delegate": {
+                "label": "Ajutoare",
+                "blurb": "Împarte munca în paralel",
+                "help": "Permite coworkerului să împartă o sarcină mare între ajutoare care lucrează în același timp, apoi să adune ce au găsit."
+            },
+            "hub": {
+                "label": "Aplicații și publicare",
+                "blurb": "Instalează aplicații, publică fișiere",
+                "help": "Permite coworkerului să găsească, să instaleze și să gestioneze aplicațiile din catalog, să își publice fișierele ca pagini web, să trimită e-mailuri, să citească documentația {brand} și să vă găsească conversațiile anterioare."
+            },
+            "suggestService": {
+                "label": "Sugestii de aplicații",
+                "blurb": "Propune aplicații de conectat",
+                "help": "Permite coworkerului să vă arate în chat o aplicație de conectat, când o sarcină are nevoie de una pe care nu o are."
+            },
+            "notify": {
+                "label": "Notificări",
+                "blurb": "Vă anunță în afara chatului",
+                "help": "Permite coworkerului să vă anunțe când ceva vă merită atenția, chiar și când nu sunteți în chat."
             }
-        },
-        "paidDataAlwaysAllow": {
-            "label": "Cheltuieli fără confirmare",
-            "description": "Omite aprobarea costului, astfel încât rulările programate și sarcinile delegate pot folosi date plătite cât timp sunteți plecat."
         },
         "skillWriting": {
             "label": "Crearea și editarea skill-urilor"
         },
-        "keepConsentBanners": {
-            "label": "Păstrează bannerele de cookie-uri",
-            "description": "Lasă bannerele de consimțământ pe pagină fără să accepte nimic, ca să vezi un site așa cum îl vede un vizitator nou."
-        },
-        "freshSession": {
-            "label": "Începe fiecare vizită fără cookie-uri",
-            "description": "Deschide fiecare pagină fără cookie-urile și autentificările păstrate de browser, care rămân neschimbate."
-        },
         "allowedSites": {
             "title": "Site-uri permise",
-            "subdomains": "Subdomeniile sunt incluse. Apăsați Enter pentru a adăuga.",
             "inputLabel": "Site de permis",
             "placeholderEnter": "Adăugați un site, de ex. yorby.ai",
             "remove": "Eliminați {site}",
@@ -501,21 +507,21 @@
             "label": "Presetare",
             "full": {
                 "label": "Acces complet",
-                "description": "Totul activat: citește, scrie, execută și acționează pentru dumneavoastră."
+                "description": "Citește, scrie și acționează pentru dvs."
             },
             "readOnly": {
                 "label": "Doar citire",
-                "description": "Citește fișiere, web și aplicațiile sale. Nu scrie, nu trimite și nu execută nimic.",
+                "description": "Citește, nu scrie și nu trimite nimic.",
                 "needsUpdate": "Mașina spațiului dumneavoastră de lucru poate oferi asta după următoarea actualizare.",
                 "notForKind": "Chief of Staff își păstrează instrumentele: el administrează workspace-ul pentru tine."
             },
             "chatOnly": {
                 "label": "Doar chat",
-                "description": "Răspunde în conversație cu memoria și skill-urile sale. Fără fișiere, web sau comenzi."
+                "description": "Răspunde cu memoria și skill-urile sale."
             },
             "custom": {
                 "label": "Personalizat",
-                "description": "Funcții setate una câte una, mai jos."
+                "description": "Setat punct cu punct."
             },
             "readsOnly": "Doar citire"
         },
@@ -523,6 +529,34 @@
             "label": "Aprobat de",
             "inChat": "Persoana din chat",
             "owner": "Proprietar"
+        },
+        "themes": {
+            "files": "Fișiere și date",
+            "web": "Web și aplicații",
+            "computer": "Computere",
+            "automation": "Automatizare",
+            "team": "Echipă",
+            "knowledge": "Cunoștințe",
+            "media": "Media",
+            "chat": "În chat",
+            "other": "Altele"
+        },
+        "config": {
+            "of": "Setări: {capability}"
+        },
+        "settings": {
+            "keepCookies": "Rămâne conectat",
+            "acceptBanners": "Acceptă bannerele cookie",
+            "askBeforeSpending": "Întreabă înainte de a cheltui"
+        },
+        "consequences": {
+            "paidData": "Folosește creditele {brand}",
+            "shell": "Poate modifica sau șterge orice pe mașina sa",
+            "computer": "Poate da clic pe orice de pe ecranul său",
+            "remoteComputers": "Poate acționa pe computerele echipei",
+            "trigger": "Oricine are linkul îl poate porni",
+            "createAgent": "Poate adăuga coworkeri în spațiul de lucru",
+            "self": "Își poate rescrie propriile instrucțiuni"
         }
     },
     "agentPanelTriggers": {

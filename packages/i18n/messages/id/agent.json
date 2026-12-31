@@ -314,182 +314,188 @@
         "removeAction": "Hapus"
     },
     "agentPanelTools": {
-        "unreachable": "Tidak dapat menjangkau engine untuk coworker ini.",
         "updateFailed": "Gagal memperbarui",
         "lockedByKind": "Chief of Staff selalu menyimpan yang ini.",
         "soundNeedsChatgpt": "Tersedia dengan langganan ChatGPT",
-        "unavailableTitle": "Kemampuan tidak tersedia",
-        "intro": "Pilih yang bisa dilakukan coworker ini. Berlaku di eksekusi berikutnya.",
         "about": "Tentang {capability}",
         "includes": "Termasuk",
         "selfImprovement": {
             "allowToolInstall": {
-                "label": "Instal alat & MCP",
-                "description": "Coworker boleh menginstal paket npm dan mendaftarkan server MCP."
+                "label": "Instal alat & MCP"
             },
             "allowSoulEdit": {
-                "label": "Edit soul sendiri",
-                "description": "Coworker boleh menulis ulang identitas SOUL.md-nya."
+                "label": "Edit soul sendiri"
             },
             "autoMemory": {
-                "label": "Memori otomatis",
-                "description": "Memori dikurasi otomatis setelah setiap giliran."
+                "label": "Memori otomatis"
             }
         },
         "capabilities": {
             "filesystem": {
-                "label": "Baca & tulis file",
-                "blurb": "Mengolah file di workspace-nya",
+                "label": "File",
+                "blurb": "Baca dan tulis miliknya",
                 "help": "Coworker bisa membuka, membuat, dan mengedit file di workspace-nya sendiri."
             },
             "shared": {
                 "label": "File bersama",
-                "blurb": "Mengolah file yang dipakai semua coworker",
+                "blurb": "Baca dan tulis milik tim",
                 "help": "Coworker bisa membuka, membuat, dan mengedit file di folder bersama milik semua coworker di workspace."
             },
             "shell": {
-                "label": "Jalankan perintah",
-                "blurb": "Menjalankan perintah di mesinnya",
+                "label": "Perintah",
+                "blurb": "Jalankan apa saja di terminalnya",
                 "help": "Coworker bisa menjalankan perintah terminal untuk menginstal alat dan mengotomatiskan tugas."
             },
             "web": {
-                "label": "Jelajahi web",
-                "blurb": "Cari dan baca halaman web",
+                "label": "Pencarian web",
+                "blurb": "Cari dan baca halaman",
                 "help": "Coworker bisa mencari di internet dan membaca halaman web untuk menemukan informasi."
             },
             "browser": {
-                "label": "Gunakan browser",
-                "blurb": "Buka situs di browser asli",
+                "label": "Browser",
+                "blurb": "Buka situs, klik, masuk",
                 "help": "Coworker bisa membuka halaman di browser Chromium asli, termasuk situs yang perlu JavaScript atau login, mengambil tangkapan layar, dan menyerahkan browser ke Anda untuk login atau captcha."
             },
             "memory": {
-                "label": "Ingat sesuatu",
-                "blurb": "Simpan dan ingat informasi",
+                "label": "Memori",
+                "blurb": "Ingat antar eksekusi",
                 "help": "Coworker bisa menyimpan fakta antar eksekusi dan mengingatnya nanti."
             },
             "db": {
-                "label": "Akses data",
-                "blurb": "Kueri database-nya",
+                "label": "Database",
+                "blurb": "Tabelnya sendiri",
                 "help": "Coworker bisa membaca dan menulis data terstruktur di database-nya sendiri."
             },
             "brain": {
-                "label": "Gunakan Brain perusahaan",
-                "blurb": "Baca yang sudah divalidasi perusahaan",
+                "label": "Brain perusahaan",
+                "blurb": "Baca, usulkan perubahan",
                 "help": "Coworker bisa mencari dan membaca Brain, halaman tentang perusahaan yang sudah divalidasi tim, serta mengusulkan perubahan yang Anda tinjau sebelum disimpan."
             },
             "sharedDb": {
-                "label": "Akses data bersama",
-                "blurb": "Kueri database bersama",
+                "label": "Database bersama",
+                "blurb": "Tabel milik tim",
                 "help": "Coworker bisa membaca dan menulis database yang dipakai semua coworker di workspace."
             },
             "skills": {
-                "label": "Gunakan skill",
-                "blurb": "Jalankan skill terinstal",
+                "label": "Skill",
+                "blurb": "Pakai yang terinstal",
                 "help": "Coworker bisa memakai skill yang Anda instal untuk tugas khusus."
             },
             "self": {
-                "label": "Tingkatkan diri",
-                "blurb": "Sesuaikan pengaturannya",
+                "label": "Peningkatan diri",
+                "blurb": "Ubah pengaturannya sendiri",
                 "help": "Coworker bisa menyempurnakan instruksi dan konfigurasinya seiring waktu."
             },
             "schedule": {
-                "label": "Jadwalkan tugas",
-                "blurb": "Rencanakan untuk nanti",
+                "label": "Jadwal",
+                "blurb": "Atur jadwal eksekusinya",
                 "help": "Coworker bisa menjadwalkan tugas agar berjalan otomatis pada waktu pilihan."
             },
             "trigger": {
-                "label": "Tanggapi webhook",
-                "blurb": "Berjalan saat dipanggil aplikasi lain",
+                "label": "Webhook",
+                "blurb": "Dimulai oleh aplikasi lain",
                 "help": "Coworker bisa membuka URL publik yang memulai eksekusi saat layanan eksternal memanggilnya."
             },
             "callAgent": {
-                "label": "Kerja dengan coworker lain",
-                "blurb": "Delegasikan ke rekan",
+                "label": "Kerja tim",
+                "blurb": "Serahkan tugas ke coworker",
                 "help": "Coworker bisa menyerahkan pekerjaan ke coworker lain di workspace."
             },
             "team": {
-                "label": "Lihat coworker lain",
-                "blurb": "Baca tugas rutin dan eksekusinya",
+                "label": "Aktivitas tim",
+                "blurb": "Lihat eksekusi coworker",
                 "help": "Coworker bisa memeriksa coworker lain di workspace: status, tugas terjadwal, pemicu, dan eksekusi terbaru, beserta alat yang dipanggil tiap eksekusi saat perlu memahami kegagalan. Ia tidak bisa mengubah apa pun. Eksekusi bisa berisi data dari aplikasi terhubung milik coworker lain."
             },
             "createAgent": {
-                "label": "Buat coworker lain",
-                "blurb": "Tambah coworker ke Box",
+                "label": "Coworker baru",
+                "blurb": "Buat di dalam Box",
                 "help": "Coworker bisa membuat coworker baru di Box mana pun di workspace, dengan nama, peran, dan instruksi. Mereka mendapat kemampuan milik coworker ini, kecuali yang satu ini. Kecuali Anda memintanya, ia meminta persetujuan dulu. Nonaktif secara default."
             },
             "aiProviders": {
-                "label": "Lihat penyedia AI-nya",
-                "blurb": "Model dipakai, kredit, dan kuota",
+                "label": "Pemakaian AI",
+                "blurb": "Lihat model dan batasnya",
                 "help": "Coworker bisa memeriksa penyedia AI dan model yang dipakainya, penyedia lain yang terhubung ke workspace, dan sisa masing-masing: kredit {brand} serta batas langganan Claude, Codex, atau OpenCode. Ia tidak bisa mengubah apa pun."
             },
             "askUser": {
-                "label": "Bertanya kepada Anda",
-                "blurb": "Jeda untuk bertanya dengan pilihan",
+                "label": "Pertanyaan",
+                "blurb": "Bertanya sebelum melanjutkan",
                 "help": "Coworker bisa berhenti dan bertanya dengan pilihan jawaban sebelum melanjutkan."
             },
             "requestApproval": {
-                "label": "Minta persetujuan",
-                "blurb": "Jeda menunggu izin Anda",
+                "label": "Persetujuan",
+                "blurb": "Menunggu izin Anda",
                 "help": "Coworker bisa berhenti dan meminta Anda menyetujui atau menolak tindakan sebelum dijalankan."
             },
             "cards": {
-                "label": "Tampilkan kartu di chat",
-                "blurb": "Pratinjau tabel atau file",
+                "label": "Kartu",
+                "blurb": "Tampilkan tabel atau file",
                 "help": "Coworker bisa menaruh kartu pratinjau di percakapan: baris pertama salah satu tabelnya, atau file dari workspace-nya, yang bisa dibuka sekali klik."
             },
             "quickReplies": {
-                "label": "Sarankan balasan",
+                "label": "Saran balasan",
                 "blurb": "Jawaban sekali klik",
                 "help": "Coworker bisa mengakhiri pesan dengan hingga tiga balasan singkat yang terkirim sekali klik, misalnya \"Cari 100 lagi\"."
             },
             "computer": {
-                "label": "Gunakan komputernya",
-                "blurb": "Lihat dan kendalikan layarnya",
+                "label": "Komputernya",
+                "blurb": "Klik dan ketik di layarnya",
                 "help": "Coworker bisa melihat desktopnya sendiri lalu mengklik, mengetik, dan menggulir di browser, file, dan terminalnya, untuk pekerjaan yang harus dilakukan manual di aplikasi atau situs. Anda bisa menontonnya langsung, dan ia berhenti saat Anda mengendalikan layar."
             },
             "remoteComputers": {
-                "label": "Gunakan komputer tertaut",
-                "blurb": "Bekerja di PC yang ditautkan",
+                "label": "Komputer tertaut",
+                "blurb": "Bekerja di PC tim Anda",
                 "help": "Coworker bisa menjalankan perintah, membaca dan menulis file, serta memulai pekerjaan panjang di komputer yang ditautkan ke workspace dari aplikasi desktop {brand}, disebut dengan #. Setiap perintah dan folder di luar yang diizinkan menunggu persetujuan orang di chat, kecuali pemilik komputer menentukan lain."
             },
             "sound": {
                 "label": "Audio",
-                "blurb": "Musik, efek, dan suara",
+                "blurb": "Musik, efek, suara",
                 "help": "Coworker bisa membuat efek suara, suasana, musik instrumental, dan suara orang dengan OpenAI Sound, disimpan di filenya dan diputar di chat. Hanya paket ChatGPT berbayar, setiap pembuatan dihitung dalam paket, tanpa lagu atau nyanyian."
             },
             "paidData": {
                 "label": "Prospek, data & media",
-                "blurb": "Dibayar dari kredit {brand}",
+                "blurb": "Dibayar dari kredit {brand} Anda",
                 "help": "Coworker bisa mencari prospek, email kerja, nomor telepon, dan data perusahaan, memeriksa volume pencarian, ide kata kunci, dan backlink, membaca hasil Google dan bisnis lokal, serta membaca profil dan postingan publik di LinkedIn, TikTok, Instagram, X, YouTube, Facebook, dan Reddit, tanpa langganan Apollo, Semrush, atau scraping. Ia juga membuat video, musik, dan gambar sesuai permintaan, tanpa akun Pika atau fal.ai. Setiap panggilan dibayar dari kredit {brand}, dan coworker meminta Anda menyetujui perkiraan biayanya dulu."
             },
             "requestSecret": {
-                "label": "Minta kredensial",
-                "blurb": "Jeda untuk kunci yang diisi aman",
+                "label": "Kredensial",
+                "blurb": "Minta kunci dengan aman",
                 "help": "Coworker bisa berhenti dan meminta kunci API atau token lewat formulir tersamar. Nilainya disimpan sebagai variabel coworker dan tidak pernah masuk ke percakapan."
             },
             "aiProvidersNoCredits": {
-                "blurb": "Model dipakai dan kuota",
+                "blurb": "Lihat model dan batasnya",
                 "help": "Coworker bisa memeriksa penyedia AI dan model yang dipakainya, penyedia lain yang terhubung ke workspace, dan sisa langganan Claude, Codex, atau OpenCode. Ia tidak bisa mengubah apa pun."
+            },
+            "vision": {
+                "label": "Gambar",
+                "blurb": "Lihat isi gambar",
+                "help": "Coworker bisa mencermati gambar di filenya dan menjelaskan isinya."
+            },
+            "delegate": {
+                "label": "Pembantu",
+                "blurb": "Bagi kerja secara paralel",
+                "help": "Coworker bisa membagi tugas besar ke beberapa pembantu yang bekerja bersamaan, lalu mengumpulkan temuannya."
+            },
+            "hub": {
+                "label": "Aplikasi & publikasi",
+                "blurb": "Instal aplikasi, terbitkan file",
+                "help": "Coworker bisa mencari, menginstal, dan mengelola aplikasi di katalog, menerbitkan filenya sebagai halaman web, mengirim email, membaca dokumentasi {brand}, dan menemukan percakapan Anda sebelumnya."
+            },
+            "suggestService": {
+                "label": "Saran aplikasi",
+                "blurb": "Tawarkan koneksi aplikasi",
+                "help": "Coworker bisa menunjukkan aplikasi untuk dihubungkan di chat, saat tugas butuh aplikasi yang belum dimilikinya."
+            },
+            "notify": {
+                "label": "Notifikasi",
+                "blurb": "Hubungi Anda di luar chat",
+                "help": "Coworker bisa memberi tahu Anda saat ada yang perlu diperhatikan, meski Anda tidak sedang di chat."
             }
-        },
-        "paidDataAlwaysAllow": {
-            "label": "Belanja tanpa bertanya",
-            "description": "Lewati persetujuan biaya, agar eksekusi terjadwal dan tugas delegasi bisa memakai data berbayar saat Anda tidak ada."
         },
         "skillWriting": {
             "label": "Buat dan edit skill"
         },
-        "keepConsentBanners": {
-            "label": "Biarkan banner cookie",
-            "description": "Banner persetujuan dibiarkan di halaman tanpa menerima apa pun, untuk melihat situs seperti pengunjung baru."
-        },
-        "freshSession": {
-            "label": "Mulai tiap kunjungan tanpa cookie",
-            "description": "Buka setiap halaman tanpa cookie dan login yang disimpan browser, yang tetap tidak berubah."
-        },
         "allowedSites": {
             "title": "Situs yang diizinkan",
-            "subdomains": "Termasuk subdomain. Tekan Enter untuk menambah.",
             "inputLabel": "Situs yang diizinkan",
             "placeholderEnter": "Tambah situs, mis. yorby.ai",
             "remove": "Hapus {site}",
@@ -501,21 +507,21 @@
             "label": "Preset",
             "full": {
                 "label": "Akses penuh",
-                "description": "Semua kemampuan aktif: membaca, menulis, menjalankan, dan bertindak untuk Anda."
+                "description": "Membaca, menulis, dan bertindak untuk Anda."
             },
             "readOnly": {
                 "label": "Hanya baca",
-                "description": "Membaca file, web, dan aplikasinya. Tidak menulis, mengirim, atau menjalankan apa pun.",
+                "description": "Membaca, tidak menulis atau mengirim.",
                 "needsUpdate": "Mesin workspace Anda bisa menawarkannya setelah pembaruan berikutnya.",
                 "notForKind": "Chief of Staff tetap punya alatnya: ia menjalankan workspace untuk Anda."
             },
             "chatOnly": {
                 "label": "Hanya chat",
-                "description": "Menjawab di percakapan dengan memori dan skill. Tanpa file, web, atau perintah."
+                "description": "Menjawab dengan memori dan skill."
             },
             "custom": {
                 "label": "Kustom",
-                "description": "Kemampuan diatur satu per satu di bawah."
+                "description": "Diatur satu per satu."
             },
             "readsOnly": "Hanya membaca"
         },
@@ -523,6 +529,34 @@
             "label": "Disetujui oleh",
             "inChat": "Orang di chat",
             "owner": "Pemilik"
+        },
+        "themes": {
+            "files": "File & data",
+            "web": "Web & aplikasi",
+            "computer": "Komputer",
+            "automation": "Otomatisasi",
+            "team": "Tim",
+            "knowledge": "Pengetahuan",
+            "media": "Media",
+            "chat": "Di chat",
+            "other": "Lainnya"
+        },
+        "config": {
+            "of": "Pengaturan {capability}"
+        },
+        "settings": {
+            "keepCookies": "Tetap masuk",
+            "acceptBanners": "Terima banner cookie",
+            "askBeforeSpending": "Tanya sebelum belanja"
+        },
+        "consequences": {
+            "paidData": "Memakai kredit {brand} Anda",
+            "shell": "Bisa mengubah atau menghapus apa pun di mesinnya",
+            "computer": "Bisa mengklik apa pun di layarnya",
+            "remoteComputers": "Bisa bertindak di komputer tim Anda",
+            "trigger": "Siapa pun yang punya link bisa memulainya",
+            "createAgent": "Bisa menambah coworker ke workspace Anda",
+            "self": "Bisa menulis ulang instruksinya sendiri"
         }
     },
     "agentPanelTriggers": {

@@ -314,182 +314,188 @@
         "removeAction": "Smazat"
     },
     "agentPanelTools": {
-        "unreachable": "Nepodařilo se spojit s enginem tohoto kolegy.",
         "updateFailed": "Úprava selhala",
         "lockedByKind": "Tuto si Chief of Staff vždy nechává.",
         "soundNeedsChatgpt": "Dostupné s předplatným ChatGPT",
-        "unavailableTitle": "Schopnosti nejsou dostupné",
-        "intro": "Vyber, co kolega smí. Změny se projeví při dalším běhu.",
         "about": "O schopnosti {capability}",
         "includes": "Obsahuje",
         "selfImprovement": {
             "allowToolInstall": {
-                "label": "Instalovat nástroje a MCP",
-                "description": "Kolega smí instalovat balíčky npm a registrovat servery MCP."
+                "label": "Instalovat nástroje a MCP"
             },
             "allowSoulEdit": {
-                "label": "Upravit vlastní duši",
-                "description": "Kolega smí přepsat svou identitu v SOUL.md."
+                "label": "Upravit vlastní duši"
             },
             "autoMemory": {
-                "label": "Automatická paměť",
-                "description": "Po každé odpovědi si sám třídí vzpomínky."
+                "label": "Automatická paměť"
             }
         },
         "capabilities": {
             "filesystem": {
-                "label": "Číst a zapisovat soubory",
-                "blurb": "Práce se soubory ve svém prostoru",
+                "label": "Soubory",
+                "blurb": "Čte a upravuje vlastní",
                 "help": "Kolega smí otevírat, vytvářet a upravovat soubory ve svém pracovním prostoru."
             },
             "shared": {
                 "label": "Sdílené soubory",
-                "blurb": "Práce se soubory, které sdílí všichni kolegové",
+                "blurb": "Čte a upravuje týmové",
                 "help": "Kolega smí otevírat, vytvářet a upravovat soubory ve sdílené složce všech kolegů v pracovním prostoru."
             },
             "shell": {
-                "label": "Spouštět příkazy",
-                "blurb": "Spouštění příkazů na svém stroji",
+                "label": "Příkazy",
+                "blurb": "Spouští cokoli ve svém terminálu",
                 "help": "Kolega smí spouštět příkazy v terminálu, instalovat nástroje a automatizovat úkoly."
             },
             "web": {
-                "label": "Procházet web",
-                "blurb": "Hledání a čtení webových stránek",
+                "label": "Hledání na webu",
+                "blurb": "Hledá a čte stránky",
                 "help": "Kolega smí hledat na internetu a číst webové stránky, aby našel informace."
             },
             "browser": {
-                "label": "Používat prohlížeč",
-                "blurb": "Otevírání webů ve skutečném prohlížeči",
+                "label": "Prohlížeč",
+                "blurb": "Otevírá weby, kliká, přihlašuje se",
                 "help": "Kolega smí otevírat stránky ve skutečném prohlížeči Chromium, i weby vyžadující JavaScript nebo přihlášení, pořizovat snímky obrazovky a předat ti prohlížeč k přihlášení nebo captche."
             },
             "memory": {
-                "label": "Pamatovat si",
-                "blurb": "Ukládání a vybavování informací",
+                "label": "Paměť",
+                "blurb": "Pamatuje si mezi běhy",
                 "help": "Kolega si smí ukládat fakta napříč běhy a později si je vybavit."
             },
             "db": {
-                "label": "Přístup k datům",
-                "blurb": "Dotazy do vlastní databáze",
+                "label": "Databáze",
+                "blurb": "Vlastní tabulky",
                 "help": "Kolega smí číst a zapisovat strukturovaná data ve své databázi."
             },
             "brain": {
-                "label": "Používat firemní Brain",
-                "blurb": "Čtení toho, co firma schválila",
+                "label": "Firemní Brain",
+                "blurb": "Čte ho, navrhuje změny",
                 "help": "Kolega smí prohledávat a číst Brain, stránky o firmě schválené tvým týmem, a navrhovat změny, které před uložením zkontroluješ."
             },
             "sharedDb": {
-                "label": "Přístup ke sdíleným datům",
-                "blurb": "Dotazy do sdílené databáze",
+                "label": "Sdílená databáze",
+                "blurb": "Tabulky týmu",
                 "help": "Kolega smí číst a zapisovat databázi, kterou sdílí všichni kolegové v pracovním prostoru."
             },
             "skills": {
-                "label": "Používat dovednosti",
-                "blurb": "Spouštění dovedností",
+                "label": "Dovednosti",
+                "blurb": "Používá ty nainstalované",
                 "help": "Kolega smí pro specializované úkoly používat dovednosti, které máš nainstalované."
             },
             "self": {
-                "label": "Zlepšovat se",
-                "blurb": "Úprava vlastního nastavení",
+                "label": "Sebezlepšování",
+                "blurb": "Mění vlastní nastavení",
                 "help": "Kolega si smí postupně ladit instrukce a nastavení."
             },
             "schedule": {
-                "label": "Plánovat úkoly",
-                "blurb": "Plánování práce na později",
+                "label": "Plánování",
+                "blurb": "Plánuje si vlastní běhy",
                 "help": "Kolega smí plánovat úkoly, které se samy spustí ve zvolený čas."
             },
             "trigger": {
-                "label": "Reagovat na webhooky",
-                "blurb": "Spuštění, když ho zavolá jiná aplikace",
+                "label": "Webhooky",
+                "blurb": "Spouští ho jiné aplikace",
                 "help": "Kolega smí zveřejnit veřejné URL, která spustí běh, když je zavolá externí služba."
             },
             "callAgent": {
-                "label": "Pracovat s ostatními kolegy",
-                "blurb": "Delegování na kolegy",
+                "label": "Týmová práce",
+                "blurb": "Předává práci kolegům",
                 "help": "Kolega smí předávat práci ostatním kolegům v pracovním prostoru."
             },
             "team": {
-                "label": "Vidět ostatní kolegy",
-                "blurb": "Čtení jejich rutin a běhů",
+                "label": "Aktivita týmu",
+                "blurb": "Vidí běhy kolegů",
                 "help": "Kolega smí kontrolovat ostatní kolegy v pracovním prostoru: jejich stav, naplánované úkoly, spouštěče a poslední běhy, včetně nástrojů, které běh volal, když potřebuje pochopit selhání. Nic měnit nemůže. Běh může obsahovat data z připojených aplikací druhého kolegy."
             },
             "createAgent": {
-                "label": "Vytvářet další kolegy",
-                "blurb": "Přidávání kolegů do Box",
+                "label": "Noví kolegové",
+                "blurb": "Vytváří je v Box",
                 "help": "Kolega smí vytvářet nové kolegy v kterémkoli Box pracovního prostoru, s názvem, rolí a instrukcemi. Dostanou stejné schopnosti jako on, kromě této. Pokud to není na tvou žádost, nejdřív si vyžádá schválení. Ve výchozím stavu vypnuto."
             },
             "aiProviders": {
-                "label": "Vidět poskytovatele AI",
-                "blurb": "Použitý model, kredit a kvóty",
+                "label": "Využití AI",
+                "blurb": "Vidí svůj model a limity",
                 "help": "Kolega smí zjistit, na kterém poskytovateli AI a modelu běží, jaké další poskytovatele má prostor připojené a kolik u každého zbývá: kredit {brand} a limity předplatného Claude, Codex nebo OpenCode. Nic měnit nemůže."
             },
             "askUser": {
-                "label": "Ptát se tě",
-                "blurb": "Pauza s otázkou a možnostmi odpovědí",
+                "label": "Otázky",
+                "blurb": "Zeptá se tě, než bude pokračovat",
                 "help": "Kolega se smí zastavit a před pokračováním ti položit otázku s možnostmi odpovědí."
             },
             "requestApproval": {
-                "label": "Žádat o schválení",
-                "blurb": "Pauza, dokud to neschválíš",
+                "label": "Schválení",
+                "blurb": "Čeká na tvůj souhlas",
                 "help": "Kolega se smí zastavit a před provedením akce tě požádat o schválení nebo zamítnutí."
             },
             "cards": {
-                "label": "Ukazovat karty v chatu",
-                "blurb": "Náhled tabulky nebo souboru přímo v chatu",
+                "label": "Karty",
+                "blurb": "Ukáže tabulku nebo soubor",
                 "help": "Kolega smí do konverzace vložit náhledovou kartu: první řádky některé ze svých tabulek nebo soubor ze svého prostoru, který otevřeš jedním kliknutím."
             },
             "quickReplies": {
-                "label": "Navrhovat odpovědi",
-                "blurb": "Nabídka odpovědí na jedno kliknutí",
+                "label": "Navržené odpovědi",
+                "blurb": "Odpovědi na jedno kliknutí",
                 "help": "Kolega smí zprávu zakončit až třemi krátkými odpověďmi, které pošleš jedním kliknutím, třeba „Najdi dalších 100“."
             },
             "computer": {
-                "label": "Používat svůj počítač",
-                "blurb": "Vidět a ovládat vlastní obrazovku",
+                "label": "Jeho počítač",
+                "blurb": "Kliká a píše na své obrazovce",
                 "help": "Kolega se smí dívat na svou plochu a klikat, psát a posouvat v prohlížeči, souborech a terminálu, když je potřeba v aplikaci nebo na webu pracovat ručně. Můžeš ho sledovat živě a během tvého ovládání obrazovky se pozastaví."
             },
             "remoteComputers": {
-                "label": "Používat propojené počítače",
-                "blurb": "Práce na počítačích, které lidé propojili",
+                "label": "Propojené počítače",
+                "blurb": "Pracuje na počítačích týmu",
                 "help": "Kolega smí spouštět příkazy, číst a zapisovat soubory a spouštět dlouhé úlohy na počítačích, které lidé propojili s prostorem z aplikace {brand} pro počítač, označených pomocí #. Každý příkaz i složka mimo povolené čekají na souhlas člověka v chatu, pokud majitel počítače neurčil jinak."
             },
             "sound": {
                 "label": "Zvuk",
-                "blurb": "Hudba, efekty a hlasy",
+                "blurb": "Hudba, efekty, hlasy",
                 "help": "Kolega smí s OpenAI Sound vytvářet zvukové efekty, atmosféry, instrumentální hudbu a hlasy, ukládat je do souborů a přehrávat v chatu. Jen s placeným tarifem ChatGPT, každé generování se počítá do tarifu, bez písní a zpěvu."
             },
             "paidData": {
                 "label": "Leady, data a média",
-                "blurb": "Platí se z kreditů {brand}",
+                "blurb": "Platí se z tvých kreditů {brand}",
                 "help": "Kolega smí vyhledávat potenciální zákazníky, jejich pracovní e-maily, telefonní čísla a data o firmách, zjišťovat objemy vyhledávání, nápady na klíčová slova a zpětné odkazy, číst výsledky Google a místní podniky a veřejné profily a příspěvky na LinkedIn, TikTok, Instagram, X, YouTube, Facebook a Reddit, bez předplatného Apollo, Semrush nebo scrapovacích služeb. Na požádání také vytváří videa, hudbu a obrázky bez účtu Pika nebo fal.ai. Každé volání se platí z kreditů {brand} a kolega si nejdřív vyžádá schválení odhadované ceny."
             },
             "requestSecret": {
-                "label": "Žádat o přihlašovací údaj",
-                "blurb": "Pauza na klíč zadaný bezpečně",
+                "label": "Přihlašovací údaje",
+                "blurb": "Bezpečně požádá o klíč",
                 "help": "Kolega se smí zastavit a požádat tě v maskovaném formuláři o klíč API nebo token. Hodnota se uloží jako proměnná kolegy a do konverzace se nikdy nedostane."
             },
             "aiProvidersNoCredits": {
-                "blurb": "Použitý model a kvóty",
+                "blurb": "Vidí svůj model a limity",
                 "help": "Kolega smí zjistit, na kterém poskytovateli AI a modelu běží, jaké další poskytovatele má prostor připojené a kolik zbývá v předplatném Claude, Codex nebo OpenCode. Nic měnit nemůže."
+            },
+            "vision": {
+                "label": "Obrázky",
+                "blurb": "Prohlíží si obrázky",
+                "help": "Kolega si smí pozorně prohlédnout obrázky ve svých souborech a říct, co je na nich."
+            },
+            "delegate": {
+                "label": "Pomocníci",
+                "blurb": "Dělí práci na souběžné části",
+                "help": "Kolega smí rozdělit velký úkol mezi pomocníky, kteří pracují současně, a pak shrnout, co zjistili."
+            },
+            "hub": {
+                "label": "Aplikace a publikování",
+                "blurb": "Instaluje aplikace, publikuje soubory",
+                "help": "Kolega smí hledat, instalovat a spravovat aplikace z katalogu, publikovat své soubory jako webové stránky, posílat e-maily, číst dokumentaci {brand} a dohledat tvé minulé konverzace."
+            },
+            "suggestService": {
+                "label": "Návrhy aplikací",
+                "blurb": "Nabízí aplikace k připojení",
+                "help": "Kolega ti smí v chatu ukázat aplikaci k připojení, když úkol potřebuje nějakou, kterou nemá."
+            },
+            "notify": {
+                "label": "Oznámení",
+                "blurb": "Ozve se ti i mimo chat",
+                "help": "Kolega ti smí dát vědět, když si něco zaslouží tvou pozornost, i když zrovna nejsi v chatu."
             }
-        },
-        "paidDataAlwaysAllow": {
-            "label": "Utrácet bez ptaní",
-            "description": "Přeskočí schválení ceny, takže naplánované běhy a delegované úkoly mohou používat placená data i bez tebe."
         },
         "skillWriting": {
             "label": "Vytvářet a upravovat dovednosti"
         },
-        "keepConsentBanners": {
-            "label": "Zachovat lišty cookies",
-            "description": "Lišty se souhlasem zůstanou na stránce a nic se nepřijme, takže web uvidíš jako nový návštěvník."
-        },
-        "freshSession": {
-            "label": "Každou návštěvu začít bez cookies",
-            "description": "Stránky se otevírají bez cookies a přihlášení uložených v prohlížeči; ty zůstanou beze změny."
-        },
         "allowedSites": {
             "title": "Povolené weby",
-            "subdomains": "Včetně subdomén. Přidáš klávesou Enter.",
             "inputLabel": "Web k povolení",
             "placeholderEnter": "Přidej web, např. yorby.ai",
             "remove": "Odebrat {site}",
@@ -501,21 +507,21 @@
             "label": "Předvolba",
             "full": {
                 "label": "Plný přístup",
-                "description": "Všechny schopnosti zapnuté: čte, zapisuje, spouští a jedná za tebe."
+                "description": "Čte, zapisuje a jedná za tebe."
             },
             "readOnly": {
                 "label": "Jen pro čtení",
-                "description": "Čte soubory, web a své aplikace. Nic nezapisuje, neodesílá ani nespouští.",
+                "description": "Čte, nikdy nezapisuje ani neodesílá.",
                 "needsUpdate": "Stroj tvého pracovního prostoru to bude umět po další aktualizaci.",
                 "notForKind": "Chief of Staff si nástroje ponechává: řídí za tebe pracovní prostor."
             },
             "chatOnly": {
                 "label": "Jen chat",
-                "description": "Odpovídá v konverzaci s pamětí a dovednostmi. Bez souborů, webu a příkazů."
+                "description": "Odpovídá s pamětí a dovednostmi."
             },
             "custom": {
                 "label": "Vlastní",
-                "description": "Schopnosti nastavené po jedné níže."
+                "description": "Nastaveno po jedné."
             },
             "readsOnly": "Jen čte"
         },
@@ -523,6 +529,34 @@
             "label": "Schvaluje",
             "inChat": "Člověk v chatu",
             "owner": "Vlastník"
+        },
+        "themes": {
+            "files": "Soubory a data",
+            "web": "Web a aplikace",
+            "computer": "Počítače",
+            "automation": "Automatizace",
+            "team": "Tým",
+            "knowledge": "Znalosti",
+            "media": "Média",
+            "chat": "V chatu",
+            "other": "Ostatní"
+        },
+        "config": {
+            "of": "Nastavení: {capability}"
+        },
+        "settings": {
+            "keepCookies": "Zachovat přihlášení",
+            "acceptBanners": "Přijímat lišty cookies",
+            "askBeforeSpending": "Zeptat se před útratou"
+        },
+        "consequences": {
+            "paidData": "Čerpá tvé kredity {brand}",
+            "shell": "Může změnit nebo smazat cokoli na svém stroji",
+            "computer": "Může kliknout na cokoli na své obrazovce",
+            "remoteComputers": "Může pracovat na počítačích tvého týmu",
+            "trigger": "Spustí ho kdokoli s odkazem",
+            "createAgent": "Může přidávat kolegy do tvého pracovního prostoru",
+            "self": "Může přepsat vlastní instrukce"
         }
     },
     "agentPanelTriggers": {

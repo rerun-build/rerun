@@ -314,147 +314,141 @@
         "removeAction": "Padam"
     },
     "agentPanelTools": {
-        "unreachable": "Tidak dapat mencapai enjin untuk coworker ini.",
         "updateFailed": "Gagal mengemas kini",
         "lockedByKind": "Chief of Staff sentiasa mengekalkan yang ini.",
         "soundNeedsChatgpt": "Tersedia dengan langganan ChatGPT",
-        "unavailableTitle": "Keupayaan tidak tersedia",
-        "intro": "Pilih keupayaan coworker ini. Digunakan pada pelaksanaan seterusnya.",
         "about": "Perihal {capability}",
         "includes": "Termasuk",
         "selfImprovement": {
             "allowToolInstall": {
-                "label": "Pasang alat & MCP",
-                "description": "Benarkan coworker memasang pakej npm dan mendaftarkan pelayan MCP."
+                "label": "Pasang alat & MCP"
             },
             "allowSoulEdit": {
-                "label": "Edit soul sendiri",
-                "description": "Benarkan coworker menulis semula identiti SOUL.md miliknya."
+                "label": "Edit soul sendiri"
             },
             "autoMemory": {
-                "label": "Memori automatik",
-                "description": "Susun memori secara automatik selepas setiap giliran."
+                "label": "Memori automatik"
             }
         },
         "capabilities": {
             "filesystem": {
-                "label": "Baca & tulis fail",
-                "blurb": "Bekerja dengan fail dalam ruang kerjanya",
+                "label": "Fail",
+                "blurb": "Baca dan tulis failnya sendiri",
                 "help": "Membolehkan coworker membuka, mencipta dan mengedit fail dalam ruang kerjanya sendiri."
             },
             "shared": {
                 "label": "Fail dikongsi",
-                "blurb": "Bekerja dengan fail yang dikongsi semua coworker",
+                "blurb": "Baca dan tulis fail pasukan",
                 "help": "Membolehkan coworker membuka, mencipta dan mengedit fail dalam folder yang dikongsi semua coworker ruang kerja."
             },
             "shell": {
-                "label": "Jalankan arahan",
-                "blurb": "Laksanakan arahan pada mesinnya",
+                "label": "Arahan",
+                "blurb": "Jalankan apa-apa dalam terminalnya",
                 "help": "Membolehkan coworker menjalankan arahan terminal untuk memasang alat dan mengautomasikan tugas."
             },
             "web": {
-                "label": "Layari web",
-                "blurb": "Cari dan baca halaman web",
+                "label": "Carian web",
+                "blurb": "Cari dan baca halaman",
                 "help": "Membolehkan coworker mencari di internet dan membaca halaman web untuk mendapatkan maklumat."
             },
             "browser": {
-                "label": "Guna pelayar",
-                "blurb": "Buka tapak dalam pelayar sebenar",
+                "label": "Pelayar",
+                "blurb": "Buka tapak, klik, log masuk",
                 "help": "Membolehkan coworker membuka halaman dalam pelayar Chromium sebenar, termasuk tapak yang memerlukan JavaScript atau log masuk, mengambil tangkapan skrin, dan menyerahkan pelayar kepada anda untuk log masuk atau captcha."
             },
             "memory": {
-                "label": "Ingat sesuatu",
-                "blurb": "Simpan dan ingat semula maklumat",
+                "label": "Memori",
+                "blurb": "Ingat merentas pelaksanaan",
                 "help": "Membolehkan coworker menyimpan fakta merentas pelaksanaan dan mengingatnya kemudian."
             },
             "db": {
-                "label": "Akses data",
-                "blurb": "Tanya pangkalan datanya",
+                "label": "Pangkalan data",
+                "blurb": "Jadualnya sendiri",
                 "help": "Membolehkan coworker membaca dan menulis data berstruktur dalam pangkalan datanya sendiri."
             },
             "brain": {
-                "label": "Guna Brain syarikat",
-                "blurb": "Baca apa yang disahkan syarikat",
+                "label": "Brain syarikat",
+                "blurb": "Baca, cadangkan perubahan",
                 "help": "Membolehkan coworker mencari dan membaca Brain, halaman tentang syarikat yang disahkan pasukan anda, serta mencadangkan perubahan yang anda semak sebelum apa-apa disimpan."
             },
             "sharedDb": {
-                "label": "Akses data kongsi",
-                "blurb": "Tanya pangkalan data kongsi",
+                "label": "Pangkalan data kongsi",
+                "blurb": "Jadual pasukan",
                 "help": "Membolehkan coworker membaca dan menulis pangkalan data yang dikongsi semua coworker ruang kerja."
             },
             "skills": {
-                "label": "Guna kemahiran",
-                "blurb": "Jalankan kemahiran yang dipasang",
+                "label": "Kemahiran",
+                "blurb": "Guna yang dipasang",
                 "help": "Membolehkan coworker menggunakan kemahiran yang anda pasang untuk tugas khusus."
             },
             "self": {
-                "label": "Perbaiki diri",
-                "blurb": "Laraskan persediaannya sendiri",
+                "label": "Peningkatan diri",
+                "blurb": "Ubah persediaannya sendiri",
                 "help": "Membolehkan coworker memperhalus arahan dan konfigurasinya sendiri dari semasa ke semasa."
             },
             "schedule": {
-                "label": "Jadualkan tugas",
-                "blurb": "Rancang kerja untuk kemudian",
+                "label": "Penjadualan",
+                "blurb": "Rancang pelaksanaannya",
                 "help": "Membolehkan coworker menjadualkan tugas supaya berjalan secara automatik pada masa yang dipilih."
             },
             "trigger": {
-                "label": "Balas webhook",
-                "blurb": "Jalan apabila dipanggil aplikasi",
+                "label": "Webhook",
+                "blurb": "Dimulakan oleh aplikasi lain",
                 "help": "Membolehkan coworker mendedahkan URL awam yang memulakan pelaksanaan apabila perkhidmatan luar memanggilnya."
             },
             "callAgent": {
-                "label": "Bekerja dengan coworker lain",
-                "blurb": "Wakilkan kepada rakan pasukan",
+                "label": "Kerja berpasukan",
+                "blurb": "Serahkan kerja kepada coworker",
                 "help": "Membolehkan coworker menyerahkan kerja kepada coworker lain dalam ruang kerja."
             },
             "team": {
-                "label": "Lihat coworker lain",
-                "blurb": "Baca rutin dan pelaksanaan mereka",
+                "label": "Aktiviti pasukan",
+                "blurb": "Lihat pelaksanaan coworker",
                 "help": "Membolehkan coworker menyemak coworker lain dalam ruang kerja: status, tugas berjadual, pencetus dan pelaksanaan terkini, bersama alat yang dipanggil setiap pelaksanaan apabila perlu memahami kegagalan. Ia tidak boleh mengubah apa-apa. Sesuatu pelaksanaan boleh mengandungi data daripada aplikasi yang disambungkan coworker lain."
             },
             "createAgent": {
-                "label": "Cipta coworker lain",
-                "blurb": "Tambah coworker ke Box",
+                "label": "Coworker baharu",
+                "blurb": "Cipta dalam Box",
                 "help": "Membolehkan coworker mencipta coworker baharu dalam mana-mana Box di ruang kerja, dengan nama, peranan dan arahan. Mereka mendapat keupayaan yang dimiliki coworker ini, kecuali yang ini. Melainkan anda yang memintanya, ia meminta kelulusan anda dahulu. Dimatikan secara lalai."
             },
             "aiProviders": {
-                "label": "Lihat penyedia AInya",
-                "blurb": "Model yang diguna, kredit dan kuota",
+                "label": "Penggunaan AI",
+                "blurb": "Lihat model dan hadnya",
                 "help": "Membolehkan coworker menyemak penyedia AI dan model yang digunakannya, penyedia lain yang disambungkan ke ruang kerja, serta baki setiap satu: kredit {brand} dan had langganan Claude, Codex atau OpenCode. Ia tidak boleh mengubah apa-apa."
             },
             "askUser": {
-                "label": "Tanya anda soalan",
-                "blurb": "Jeda untuk tanya dengan pilihan",
+                "label": "Soalan",
+                "blurb": "Tanya anda sebelum meneruskan",
                 "help": "Membolehkan coworker berhenti dan bertanya anda soalan dengan pilihan jawapan sebelum meneruskan."
             },
             "requestApproval": {
-                "label": "Minta kelulusan",
-                "blurb": "Berhenti menunggu persetujuan anda",
+                "label": "Kelulusan",
+                "blurb": "Tunggu persetujuan anda",
                 "help": "Membolehkan coworker berhenti dan meminta anda meluluskan atau menolak tindakan sebelum ia dijalankan."
             },
             "cards": {
-                "label": "Papar kad dalam sembang",
-                "blurb": "Pratonton jadual atau fail dalam baris",
+                "label": "Kad",
+                "blurb": "Tunjukkan jadual atau fail",
                 "help": "Membolehkan coworker meletakkan kad pratonton dalam perbualan: baris pertama salah satu jadualnya, atau fail daripada ruang kerjanya, yang boleh anda buka dengan satu klik."
             },
             "quickReplies": {
-                "label": "Cadangkan balasan",
-                "blurb": "Tawarkan jawapan satu klik",
+                "label": "Cadangan balasan",
+                "blurb": "Jawapan satu klik",
                 "help": "Membolehkan coworker menamatkan mesej dengan sehingga tiga balasan pendek yang boleh anda hantar dengan satu klik, seperti \"Cari 100 lagi\"."
             },
             "computer": {
-                "label": "Guna komputernya",
-                "blurb": "Lihat dan kawal skrinnya sendiri",
+                "label": "Komputernya",
+                "blurb": "Klik dan taip pada skrinnya",
                 "help": "Membolehkan coworker melihat desktopnya sendiri serta mengklik, menaip dan menatal dalam pelayar, fail dan terminalnya, untuk kerja yang perlu dibuat secara manual dalam aplikasi atau tapak. Anda boleh menontonnya secara langsung, dan ia berhenti seketika semasa anda mengawal skrin itu sendiri."
             },
             "remoteComputers": {
-                "label": "Guna komputer yang dipautkan",
-                "blurb": "Bekerja pada PC yang dipautkan orang",
+                "label": "Komputer yang dipautkan",
+                "blurb": "Bekerja pada PC pasukan anda",
                 "help": "Membolehkan coworker menjalankan arahan, membaca dan menulis fail serta memulakan tugas panjang pada komputer yang dipautkan orang ke ruang kerja daripada aplikasi desktop {brand}, dinamakan dengan #. Setiap arahan dan setiap folder di luar yang dibenarkan menunggu persetujuan orang dalam sembang, melainkan pemilik komputer menyatakan sebaliknya."
             },
             "sound": {
                 "label": "Bunyi",
-                "blurb": "Muzik, kesan bunyi dan suara",
+                "blurb": "Muzik, kesan bunyi, suara",
                 "help": "Membolehkan coworker membuat kesan bunyi, suasana, muzik instrumental dan suara dengan OpenAI Sound, disimpan dalam failnya dan dimainkan dalam sembang. Pelan ChatGPT berbayar sahaja, setiap penjanaan dikira dalam pelan, dan tiada lagu atau nyanyian."
             },
             "paidData": {
@@ -463,33 +457,45 @@
                 "help": "Membolehkan coworker mencari prospek, e-mel kerja dan nombor telefon mereka serta data syarikat, menyemak volum carian, idea kata kunci dan pautan balik, membaca hasil Google dan perniagaan tempatan, serta membaca profil dan siaran awam di LinkedIn, TikTok, Instagram, X, YouTube, Facebook dan Reddit, tanpa langganan Apollo, Semrush atau pengikisan. Ia juga membuat video, trek muzik dan imej atas permintaan, tanpa akaun Pika atau fal.ai. Setiap panggilan dibayar daripada kredit {brand} anda, dan coworker meminta anda meluluskan anggaran kos dahulu."
             },
             "requestSecret": {
-                "label": "Minta bukti kelayakan",
-                "blurb": "Jeda untuk kunci, diisi selamat",
+                "label": "Bukti kelayakan",
+                "blurb": "Minta kunci dengan selamat",
                 "help": "Membolehkan coworker berhenti dan meminta kunci API atau token daripada anda dalam borang bertopeng. Nilainya disimpan sebagai pemboleh ubah coworker dan tidak pernah masuk ke dalam perbualan."
             },
             "aiProvidersNoCredits": {
-                "blurb": "Model yang diguna dan kuota",
+                "blurb": "Lihat model dan hadnya",
                 "help": "Membolehkan coworker menyemak penyedia AI dan model yang digunakannya, penyedia lain yang disambungkan ke ruang kerja, serta baki langganan Claude, Codex atau OpenCode. Ia tidak boleh mengubah apa-apa."
+            },
+            "vision": {
+                "label": "Imej",
+                "blurb": "Lihat gambar",
+                "help": "Membolehkan coworker meneliti imej dalam failnya dan menerangkan apa yang ditunjukkan."
+            },
+            "delegate": {
+                "label": "Pembantu",
+                "blurb": "Bahagikan kerja serentak",
+                "help": "Membolehkan coworker membahagikan tugas besar kepada pembantu yang bekerja serentak, kemudian mengumpulkan hasilnya."
+            },
+            "hub": {
+                "label": "Aplikasi & penerbitan",
+                "blurb": "Pasang aplikasi, terbitkan fail",
+                "help": "Membolehkan coworker mencari, memasang dan mengurus aplikasi dalam katalog, menerbitkan failnya sebagai halaman web, menghantar e-mel, membaca dokumentasi {brand} dan mencari perbualan lama anda."
+            },
+            "suggestService": {
+                "label": "Cadangan aplikasi",
+                "blurb": "Cadangkan sambungan aplikasi",
+                "help": "Membolehkan coworker menunjukkan aplikasi untuk disambungkan dalam sembang, apabila tugas memerlukan aplikasi yang belum ada."
+            },
+            "notify": {
+                "label": "Pemberitahuan",
+                "blurb": "Hubungi anda di luar sembang",
+                "help": "Membolehkan coworker memberitahu anda apabila ada perkara yang patut diberi perhatian, walaupun anda tiada dalam sembang."
             }
-        },
-        "paidDataAlwaysAllow": {
-            "label": "Belanja tanpa bertanya",
-            "description": "Langkau kelulusan kos, supaya pelaksanaan berjadual dan tugas yang diwakilkan boleh menggunakan data berbayar semasa anda tiada."
         },
         "skillWriting": {
             "label": "Cipta dan edit kemahiran"
         },
-        "keepConsentBanners": {
-            "label": "Kekalkan sepanduk kuki",
-            "description": "Biarkan sepanduk persetujuan pada halaman dan jangan terima apa-apa, untuk melihat tapak seperti pelawat kali pertama."
-        },
-        "freshSession": {
-            "label": "Mula setiap lawatan tanpa kuki",
-            "description": "Buka setiap halaman tanpa kuki dan log masuk yang disimpan pelayar, yang kekal seperti sedia ada."
-        },
         "allowedSites": {
             "title": "Tapak dibenarkan",
-            "subdomains": "Subdomain disertakan. Tekan Enter untuk menambah.",
             "inputLabel": "Tapak untuk dibenarkan",
             "placeholderEnter": "Tambah tapak, cth. yorby.ai",
             "remove": "Alih keluar {site}",
@@ -501,21 +507,21 @@
             "label": "Praset",
             "full": {
                 "label": "Akses penuh",
-                "description": "Semua keupayaan hidup: ia membaca, menulis, menjalankan dan bertindak untuk anda."
+                "description": "Membaca, menulis dan bertindak untuk anda."
             },
             "readOnly": {
                 "label": "Baca sahaja",
-                "description": "Membaca fail, web dan aplikasinya. Tidak menulis, menghantar atau menjalankan apa-apa.",
+                "description": "Membaca, tidak menulis atau menghantar.",
                 "needsUpdate": "Mesin ruang kerja anda boleh menawarkan ini dengan kemas kini seterusnya.",
                 "notForKind": "Chief of Staff mengekalkan alatnya: ia mengurus ruang kerja untuk anda."
             },
             "chatOnly": {
                 "label": "Sembang sahaja",
-                "description": "Menjawab dalam perbualan dengan memori dan kemahirannya. Tiada fail, web atau arahan."
+                "description": "Menjawab dengan memori dan kemahirannya."
             },
             "custom": {
                 "label": "Tersuai",
-                "description": "Keupayaan ditetapkan satu demi satu di bawah."
+                "description": "Ditetapkan satu demi satu."
             },
             "readsOnly": "Baca sahaja"
         },
@@ -523,6 +529,34 @@
             "label": "Diluluskan oleh",
             "inChat": "Orang dalam sembang",
             "owner": "Pemilik"
+        },
+        "themes": {
+            "files": "Fail & data",
+            "web": "Web & aplikasi",
+            "computer": "Komputer",
+            "automation": "Automasi",
+            "team": "Pasukan",
+            "knowledge": "Pengetahuan",
+            "media": "Media",
+            "chat": "Dalam sembang",
+            "other": "Lain-lain"
+        },
+        "config": {
+            "of": "Tetapan {capability}"
+        },
+        "settings": {
+            "keepCookies": "Kekal log masuk",
+            "acceptBanners": "Terima sepanduk kuki",
+            "askBeforeSpending": "Tanya sebelum berbelanja"
+        },
+        "consequences": {
+            "paidData": "Menggunakan kredit {brand} anda",
+            "shell": "Boleh mengubah atau memadam apa-apa pada mesinnya",
+            "computer": "Boleh mengklik apa-apa pada skrinnya",
+            "remoteComputers": "Boleh bertindak pada komputer pasukan anda",
+            "trigger": "Sesiapa yang ada pautan boleh memulakannya",
+            "createAgent": "Boleh menambah coworker ke ruang kerja anda",
+            "self": "Boleh menulis semula arahannya sendiri"
         }
     },
     "agentPanelTriggers": {
