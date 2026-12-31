@@ -10,6 +10,7 @@ import { Link2 } from '@/lib/icons'
 
 import { CreateLinkButton } from '../CreateLinkButton'
 import { ShareAgentLink } from '../ShareAgentLink'
+import { ShareError } from '../ShareError'
 import { ShareTeamColumns } from './ShareTeamColumns'
 import type { ShareTeamFlow, TeamBox } from './useShareTeamFlow'
 
@@ -27,6 +28,7 @@ export function ShareTeamDialogBody({ boxes, fromBoxId, flow, onClose }: ShareTe
         <>
             <TeamHeader flow={flow} />
             <div className="min-h-0 flex-1 overflow-y-auto">{flow.share.url ? <LinkStep flow={flow} /> : <ShareTeamColumns boxes={boxes} fromBoxId={fromBoxId} flow={flow} />}</div>
+            <ShareError error={flow.share.error} />
             <DialogFooter className="m-0">
                 <TeamActions flow={flow} onClose={onClose} />
             </DialogFooter>

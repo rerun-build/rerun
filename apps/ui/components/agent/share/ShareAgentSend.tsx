@@ -73,7 +73,6 @@ export function ShareAgentSend({ flow, count = 1 }: { flow: ShareFlow; count?: n
                     ))}
                 </div>
             </PanelSection>
-            {flow.error && <p className="text-xs text-destructive">{flow.error}</p>}
         </div>
     )
 }

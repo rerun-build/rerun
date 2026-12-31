@@ -19,6 +19,7 @@ import { CreateLinkButton } from './CreateLinkButton'
 import { ShareAgentSend } from './ShareAgentSend'
 import { ShareAgentStats, ShareStatsActions, type StatsPick } from './ShareAgentStats'
 import { ShareChoiceTiles, type ShareChoice } from './ShareChoiceTiles'
+import { ShareError } from './ShareError'
 import { useCoworkerShareCards } from './useCoworkerShareCards'
 import { ShareTeamContent, useShareableBoxes } from './team/ShareTeamDialog'
 import { useShareAgentFlow, type ShareActions } from './useShareAgentFlow'
@@ -81,6 +82,7 @@ function ShareAgentBody({ agentId, agentName, onClose, onAddCoworkers }: ShareCo
                 </AnimatedSize>
             </div>
 
+            <ShareError error={choice === 'copy' ? flow.error : null} />
             <DialogFooter className="m-0">
                 {choice === 'stats' ? (
                     <ShareStatsActions agentId={agentId} cards={cards} pick={pick} />

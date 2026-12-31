@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { agentArchivePlanSchema, type AgentShareInclude, type AgentSharePreview } from '@rerun/contracts'
 import { selectMany } from '@/supabase/supabase-helpers'
 import { appOriginOf } from '@/lib/app-origin'
+import { AppError } from '@/lib/i18n/action-error'
 import { removePrivateFiles } from '@/lib/storage/private'
 import { captureAgentArchive } from './capture-archive'
 import { createAgentShare, previewUnchanged } from './share-create'
@@ -189,6 +190,17 @@ describe('createAgentShare', () => {
 
             expect(insertShare).not.toHaveBeenCalled()
             expect(vi.mocked(removePrivateFiles).mock.calls[0]?.[2]).toHaveLength(2)
+        })
+
+        it('says how heavy a coworker is, not only that it could not be packed', async () => {
+            existing([], [])
+            vi.mocked(captureAgentArchive)
+                .mockResolvedValueOnce({ plan: PLAN, bytes: new Uint8Array([1]) } as never)
+                .mockRejectedValueOnce(new AppError('coworkerTooHeavy', { name: 'Outreach', size: 356, max: 150 }))
+
+            await expect(createAgentShare(supabase, team)).rejects.toMatchObject({ code: 'coworkerTooHeavy', params: { name: 'Outreach', size: 356, max: 150 } })
+
+            expect(insertShare).not.toHaveBeenCalled()
         })
 
         it('sends and records nothing when the address of the link cannot be told', async () => {

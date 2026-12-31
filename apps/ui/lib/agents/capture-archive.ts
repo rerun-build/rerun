@@ -1,4 +1,4 @@
-import type { AgentArchivePlan } from '@rerun/contracts'
+import { AGENT_DB_PATH, ARCHIVE_LIMITS, type AgentArchivePlan } from '@rerun/contracts'
 import { fetchAgentArchive, planAgentArchive } from '@/lib/engine/client'
 import type { EngineConnection } from '@/lib/engine/types'
 import { AppError } from '@/lib/i18n/action-error'
@@ -15,6 +15,19 @@ export function isMissingRoute(err: unknown): boolean {
     return err instanceof Error && /failed: 404/.test(err.message)
 }
 
+const inMb = (bytes: number) => Math.ceil(bytes / 1024 / 1024)
+
+// The engine refuses these too, in a sentence written for its own logs: read off the plan, the refusal says
+// which coworker, how heavy and what the limit is, in the person's language, before anything is packed.
+function assertWithinLimits(plan: AgentArchivePlan): void {
+    const name = plan.displayName || plan.name
+    const heavy = plan.files.find(file => file.bytes > ARCHIVE_LIMITS.maxFileBytes)
+    const max = inMb(ARCHIVE_LIMITS.maxFileBytes)
+    if (heavy?.path === AGENT_DB_PATH) throw new AppError('coworkerDatabaseTooHeavy', { name, max })
+    if (heavy) throw new AppError('coworkerFileTooHeavy', { file: heavy.path, name, max })
+    if (plan.totalBytes > ARCHIVE_LIMITS.maxTotalBytes) throw new AppError('coworkerTooHeavy', { name, size: inMb(plan.totalBytes), max: inMb(ARCHIVE_LIMITS.maxTotalBytes) })
+}
+
 export type CapturedArchive = { plan: AgentArchivePlan; bytes: Uint8Array }
 
 // The plan is re-taken with the exclusions applied, so it describes the archive that is actually
@@ -26,6 +39,8 @@ export async function captureAgentArchive(conn: EngineConnection, engineAgentId:
     } catch (err) {
         throw isMissingRoute(err) ? staleExportError() : err
     }
+
+    assertWithinLimits(plan)
 
     const response = await fetchAgentArchive(conn, engineAgentId, exclude)
     if (!response.ok) throw new Error(`Failed to export "${plan.name}": ${response.status} ${await response.text().catch(() => '')}`)

@@ -105,23 +105,28 @@ export async function listAgentTools(conn: EngineConnection, agentId: string): P
     return request(conn, `/agents/${encodeURIComponent(agentId)}/tools`, { method: 'GET' }, d => engineToolsListSchema.parse(d).families)
 }
 
+// The engine's HTTP server refuses an address past 16 KB, headers included, and a list names every file
+// left behind: a short one stays a GET, which an engine that predates the POST reads, a long one is a body.
+const MAX_EXCLUDE_QUERY = 15_000
+
+function archiveCall(exclude: string[]): { query: string; init: RequestInit } {
+    const query = new URLSearchParams(exclude.map(path => ['exclude', path])).toString()
+    if (query.length > MAX_EXCLUDE_QUERY) return { query: '', init: { method: 'POST', body: JSON.stringify({ exclude }) } }
+    return { query: query ? `?${query}` : '', init: { method: 'GET' } }
+}
+
 // A template captures the agent's folder rather than re-describing it. The plan is what the
 // folder looks like before it is tarred: it drives the admin's security review and the
 // editorial projection, so nothing here ever has to open the archive.
-function excludeQuery(exclude: string[]): string {
-    const qs = new URLSearchParams()
-    for (const path of exclude) qs.append('exclude', path)
-    const query = qs.toString()
-    return query ? `?${query}` : ''
-}
-
 export async function planAgentArchive(conn: EngineConnection, agentId: string, exclude: string[] = []): Promise<AgentArchivePlan> {
-    return request(conn, `/agents/${encodeURIComponent(agentId)}/archive/plan${excludeQuery(exclude)}`, { method: 'GET', signal: AbortSignal.timeout(ARCHIVE_TIMEOUT_MS) }, d => agentArchivePlanSchema.parse(d))
+    const { query, init } = archiveCall(exclude)
+    return request(conn, `/agents/${encodeURIComponent(agentId)}/archive/plan${query}`, { ...init, signal: AbortSignal.timeout(ARCHIVE_TIMEOUT_MS) }, d => agentArchivePlanSchema.parse(d))
 }
 
 // Streamed rather than parsed: the caller pipes it straight into private storage.
 export async function fetchAgentArchive(conn: EngineConnection, agentId: string, exclude: string[] = []): Promise<Response> {
-    return fetchEngine(`${conn.baseUrl}/agents/${encodeURIComponent(agentId)}/archive${excludeQuery(exclude)}`, { method: 'GET', headers: authHeaders(conn), signal: AbortSignal.timeout(ARCHIVE_TIMEOUT_MS) })
+    const { query, init } = archiveCall(exclude)
+    return fetchEngine(`${conn.baseUrl}/agents/${encodeURIComponent(agentId)}/archive${query}`, { ...init, headers: buildHeaders(conn), signal: AbortSignal.timeout(ARCHIVE_TIMEOUT_MS) })
 }
 
 export type AgentRename = { from: string; to: string }
