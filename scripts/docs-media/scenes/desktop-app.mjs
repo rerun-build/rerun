@@ -9,11 +9,9 @@ export default {
             height: 1200,
             open: async ({ page, base }) => {
                 await asDesktopApp(page)
-                await visit(page, base, '/?settings=preferences')
-                // The Desktop app section closes the Preferences page: brought down to its last settings, Open links included.
-                await dialog({ page }).getByText('Open links', { exact: true }).scrollIntoViewIfNeeded()
+                await visit(page, base, '/?settings=desktop_app')
             },
-            ready: ({ page }) => dialog({ page }).getByText('Open links', { exact: true }),
+            ready: ({ page }) => dialog({ page }).getByText('Island sounds', { exact: true }),
             frame: dialog,
             fit: true,
         },

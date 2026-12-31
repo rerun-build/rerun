@@ -386,6 +386,10 @@
                 "label": "Tùy chọn",
                 "description": "Ngôn ngữ, giao diện và cỡ chữ."
             },
+            "desktopApp": {
+                "label": "Ứng dụng máy tính",
+                "description": "Cách ứng dụng hoạt động trên máy tính này."
+            },
             "thisComputer": {
                 "label": "Máy tính này",
                 "description": "Những gì coworker được dùng trên máy tính bạn đang ngồi"
@@ -399,7 +403,6 @@
         "dangerZone": "Vùng nguy hiểm",
         "sections": {
             "signIn": "Đăng nhập",
-            "desktop": "Ứng dụng máy tính",
             "photo": "Ảnh và tên"
         }
     },

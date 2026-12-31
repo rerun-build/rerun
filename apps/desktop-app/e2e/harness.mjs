@@ -24,8 +24,8 @@ export const waitUpTo =
 // once a scenario has seeded it on the same database.
 export const WORKSPACE_MENU = /workspace|Acme Studio/i
 
-// The desktop app's settings are a section of the Preferences page, shown in the app only.
+// The desktop app's settings have a page of their own in the account, shown in the app only.
 export async function openDesktopSettings(page, base) {
-    await page.goto(`${base}/?settings=preferences`)
+    await page.goto(`${base}/?settings=desktop_app`)
     await page.locator('#desktop-open-at-login').waitFor({ timeout: 60_000 })
 }

@@ -10,6 +10,7 @@
         "machineRestart.waiting.short": "In one word: the restart was asked for and waits for the coworkers to finish.",
         "signIn": "Button for an anonymous visitor to sign in.",
         "settings.breadcrumb": "Accessible name of the path above the title of a settings page (Workspace settings › Team), read by screen readers.",
+        "settings.entries.desktopApp.label": "Page of My account, in the desktop app only: the settings of the Rerun app installed on the computer.",
         "settings.entries.thisComputer.label": "Page of My account, in the desktop app only: the settings of the computer the person is using right now.",
         "mobileApp.appStore": "Button opening the app's page on Apple's store: the store's own name, usually left as is.",
         "mobileApp.playStore": "Button opening the app's page on Google's store: the store's own name, usually left as is.",
@@ -457,6 +458,10 @@
                 "label": "Preferences",
                 "description": "Language, theme and text size."
             },
+            "desktopApp": {
+                "label": "Desktop app",
+                "description": "How the app behaves on this computer."
+            },
             "thisComputer": {
                 "label": "This computer",
                 "description": "What coworkers may use on the machine you are on"
@@ -470,7 +475,6 @@
         "dangerZone": "Danger zone",
         "sections": {
             "signIn": "Sign-in",
-            "desktop": "Desktop app",
             "photo": "Photo and name"
         }
     },

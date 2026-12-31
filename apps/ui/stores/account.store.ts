@@ -17,7 +17,7 @@ const ACCOUNT_TAB_PAGE: Record<AccountTab, { page: SettingsPage; section?: Setti
     security: { page: 'security' },
     language: { page: 'preferences' },
     display: { page: 'preferences' },
-    desktop: { page: 'preferences' },
+    desktop: { page: 'desktop_app' },
 }
 
 type AccountState = {

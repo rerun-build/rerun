@@ -46,7 +46,7 @@ export async function asDesktopApp(page, { remote = {} } = {}) {
     await page.addInitScript((remote) => {
         const noop = () => {}
         const unsubscribe = () => noop
-        let settings = { openAtLogin: true, closeToTray: true, quickAsk: true, quickAskShortcut: 'Shift+Command+Space', quickAskVoiceShortcut: 'Alt+Shift+Space', coworkerDock: true, linkTarget: 'browser', animateWhenUnfocused: true }
+        let settings = { openAtLogin: true, closeToTray: true, quickAsk: true, quickAskShortcut: 'Shift+Command+Space', quickAskVoiceShortcut: 'Alt+Shift+Space', coworkerDock: true, notchIsland: true, notchIslandSounds: true, linkTarget: 'browser', reduceMotionOnBattery: true, animateWhenUnfocused: true }
         const remoteState = {
             links: [],
             paused: false,

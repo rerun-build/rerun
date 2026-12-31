@@ -386,6 +386,10 @@
                 "label": "Předvolby",
                 "description": "Jazyk, motiv a velikost textu."
             },
+            "desktopApp": {
+                "label": "Aplikace pro počítač",
+                "description": "Jak se aplikace chová na tomto počítači."
+            },
             "thisComputer": {
                 "label": "Tento počítač",
                 "description": "Co kolegové smí používat na stroji, u kterého jsi"
@@ -399,7 +403,6 @@
         "dangerZone": "Nebezpečná zóna",
         "sections": {
             "signIn": "Přihlášení",
-            "desktop": "Aplikace pro počítač",
             "photo": "Fotka a jméno"
         }
     },

@@ -116,7 +116,7 @@ export function isDesktopOpenPath(path: string): boolean {
 // what it opens.
 export type DesktopNotification = { id: string; title: string; body?: string; silent?: boolean }
 
-// What the person sets for the app itself, in the Desktop app section of Preferences.
+// What the person sets for the app itself, on the Desktop app page of their account.
 export type DesktopSettings = {
     openAtLogin: boolean
     // Windows and Linux: closing the window leaves the app in the tray. macOS always does.

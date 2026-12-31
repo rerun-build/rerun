@@ -41,10 +41,12 @@ describe('the openers of Settings', () => {
         expect(shown().landing.section).toBe('danger')
         useAccountStore.getState().openAccount('security')
         expect(shown().page).toBe('security')
-        for (const tab of ['language', 'display', 'desktop'] as const) {
+        for (const tab of ['language', 'display'] as const) {
             useAccountStore.getState().openAccount(tab)
             expect(shown().page).toBe('preferences')
         }
+        useAccountStore.getState().openAccount('desktop')
+        expect(shown().page).toBe('desktop_app')
     })
 
     it('opens the notifications on their page, keeping the coworker or the alert asked for', () => {

@@ -4,6 +4,9 @@ import { act, createElement } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
+const mocks = vi.hoisted(() => ({ chiefOfStaff: true }))
+
+vi.mock('@/components/foreman/useHasChiefOfStaff', () => ({ useHasChiefOfStaff: () => mocks.chiefOfStaff }))
 vi.mock('next-intl', async () => {
     const { createTranslator } = await import('use-intl')
     const { loadMessages } = await import('@rerun/i18n/messages')
@@ -12,6 +15,7 @@ vi.mock('next-intl', async () => {
 })
 
 const { DesktopAnimationFields } = await import('@/components/account/DesktopAnimationFields')
+const { DesktopAppPanel } = await import('@/components/account/DesktopAppPanel')
 const { TooltipProvider } = await import('@/components/ui/tooltip')
 
 const OLD_APP: DesktopSettings = { openAtLogin: false, closeToTray: true, quickAsk: true }
@@ -26,6 +30,7 @@ const MAC: DesktopSettings = {
     reduceMotionOnBattery: true,
     animateWhenUnfocused: true,
 }
+const { notchIsland: _island, notchIslandSounds: _sounds, ...WINDOWS } = MAC
 
 let container: HTMLDivElement
 let root: Root
@@ -62,6 +67,7 @@ function expectInOrder(...labels: string[]) {
 
 beforeEach(() => {
     ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
+    mocks.chiefOfStaff = true
     container = document.createElement('div')
     document.body.appendChild(container)
     root = createRoot(container)
@@ -71,6 +77,50 @@ afterEach(() => {
     act(() => root.unmount())
     container.remove()
     delete window.rerunShell
+})
+
+describe('the Desktop app page', () => {
+    it('puts every setting of a Mac in its group', async () => {
+        installShell(MAC)
+        await render(DesktopAppPanel)
+        expectInOrder('General', 'Open at login', 'Open links', 'Updates', 'Quick ask', 'Text', 'Voice', 'On your screen', 'Coworker dock', 'Island in the notch', 'Island sounds')
+        expect(text()).not.toContain('Keep running when closed')
+        expect(text()).not.toContain('Reduce motion on battery')
+    })
+
+    it('offers to keep running when closed on Windows, and no island', async () => {
+        installShell(WINDOWS, 'win')
+        await render(DesktopAppPanel)
+        expectInOrder('General', 'Open at login', 'Keep running when closed', 'On your screen', 'Coworker dock')
+        expect(text()).not.toContain('Island')
+    })
+
+    it('leaves no empty group on an older app, whose Quick ask is a switch', async () => {
+        installShell(OLD_APP, 'mac', ['settings'])
+        await render(DesktopAppPanel)
+        expectInOrder('General', 'Open at login', 'Updates', 'Quick ask', 'Text')
+        expect(text()).not.toContain('On your screen')
+        expect(text()).not.toContain('Open links')
+        expect(text()).not.toContain('Voice')
+        expect(byId('desktop-quick-ask')?.getAttribute('role')).toBe('switch')
+    })
+
+    it('leaves Quick ask out of a workspace without a Chief of Staff', async () => {
+        mocks.chiefOfStaff = false
+        installShell(MAC)
+        await render(DesktopAppPanel)
+        expect(text()).not.toContain('Quick ask')
+        expectInOrder('General', 'On your screen')
+    })
+
+    it('shows the sounds of the island only while the island is on', async () => {
+        installShell({ ...MAC, notchIsland: false })
+        await render(DesktopAppPanel)
+        expect(byId('desktop-notch-island-sounds')).toBeNull()
+        await act(async () => byId('desktop-notch-island')!.click())
+        expect(byId('desktop-notch-island-sounds')?.getAttribute('aria-checked')).toBe('true')
+        expect(set.mock.calls).toEqual([[{ notchIsland: true }]])
+    })
 })
 
 describe('the animations of the desktop app', () => {

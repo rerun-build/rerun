@@ -386,6 +386,10 @@
                 "label": "Preferencias",
                 "description": "Idioma, tema y tamaño del texto."
             },
+            "desktopApp": {
+                "label": "App de escritorio",
+                "description": "Cómo se comporta la app en esta computadora."
+            },
             "thisComputer": {
                 "label": "Esta computadora",
                 "description": "Lo que los coworkers pueden usar en el equipo en el que estás"
@@ -399,7 +403,6 @@
         "dangerZone": "Zona de peligro",
         "sections": {
             "signIn": "Inicio de sesión",
-            "desktop": "App de escritorio",
             "photo": "Foto y nombre"
         }
     },

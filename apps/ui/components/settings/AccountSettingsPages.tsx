@@ -36,7 +36,6 @@ import { forgetLinkIntent, rememberLinkIntent } from '@/lib/auth/link-intent'
 import { OAUTH_PROVIDER_CONFIG, type OAuthProvider } from '@/lib/auth/oauth-providers'
 import { realEmail } from '@/lib/auth/placeholder-email'
 import { displayNameOf, readProfile } from '@/lib/auth/user-profile'
-import { desktopShell } from '@/lib/desktop-shell/client'
 import { MailIcon, PhoneIcon } from '@/lib/icons'
 import { detectInAppBrowser } from '@/lib/in-app-browser'
 import { routes } from '@/lib/routes'
@@ -47,7 +46,6 @@ import { useSession } from '@/supabase/session/SessionProvider'
 import { PHONE_ENABLED } from '@rerun/cloud/phone'
 import { PhoneChangeForm } from '@rerun/cloud/phone.client'
 import { isWhiteLabel } from '@rerun/contracts'
-import { useClientValue } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
 import { useEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
@@ -322,25 +320,25 @@ export function AccountProfilePage() {
     )
 }
 
-// What changes only for you: the language, how the app looks, the microphone, and on the desktop app how it behaves.
+// What changes only for you: the language, how the app looks, the microphone.
 export function AccountPreferencesPage() {
-    const t = useTranslations('layout.settings')
-    const showDesktop = useClientValue(() => desktopShell('settings') !== null, false)
     return (
-        <>
-            <SettingsPageSection>
-                <div className="flex flex-col gap-5 px-4 py-5">
-                    <Language />
-                    <DisplayPanel />
-                    <MicrophonePanel />
-                </div>
-            </SettingsPageSection>
-            {showDesktop && (
-                <SettingsPageSection title={t('sections.desktop')}>
-                    <DesktopAppPanel />
-                </SettingsPageSection>
-            )}
-        </>
+        <SettingsPageSection>
+            <div className="flex flex-col gap-5 px-4 py-5">
+                <Language />
+                <DisplayPanel />
+                <MicrophonePanel />
+            </div>
+        </SettingsPageSection>
+    )
+}
+
+// How the desktop app behaves on this computer.
+export function AccountDesktopPage() {
+    return (
+        <div className="flex flex-col gap-6 px-4 py-5">
+            <DesktopAppPanel />
+        </div>
     )
 }
 

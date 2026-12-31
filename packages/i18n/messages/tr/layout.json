@@ -386,6 +386,10 @@
                 "label": "Tercihler",
                 "description": "Dil, tema ve metin boyutu."
             },
+            "desktopApp": {
+                "label": "Masaüstü uygulaması",
+                "description": "Uygulamanın bu bilgisayardaki davranışı."
+            },
             "thisComputer": {
                 "label": "Bu bilgisayar",
                 "description": "Coworker'ların şu an kullandığınız bilgisayarda kullanabilecekleri"
@@ -399,7 +403,6 @@
         "dangerZone": "Tehlikeli bölge",
         "sections": {
             "signIn": "Giriş",
-            "desktop": "Masaüstü uygulaması",
             "photo": "Fotoğraf ve ad"
         }
     },

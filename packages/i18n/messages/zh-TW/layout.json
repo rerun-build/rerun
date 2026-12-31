@@ -386,6 +386,10 @@
                 "label": "偏好設定",
                 "description": "語言、主題和文字大小。"
             },
+            "desktopApp": {
+                "label": "桌面應用程式",
+                "description": "應用程式在這台電腦上的運作方式。"
+            },
             "thisComputer": {
                 "label": "這台電腦",
                 "description": "同事可以在您目前使用的電腦上使用的項目"
@@ -399,7 +403,6 @@
         "dangerZone": "危險區域",
         "sections": {
             "signIn": "登入方式",
-            "desktop": "桌面應用程式",
             "photo": "相片和名稱"
         }
     },

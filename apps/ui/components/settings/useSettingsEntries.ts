@@ -7,7 +7,7 @@ import type { SettingsEntry, SettingsGroup } from '@/components/settings/setting
 import { useWorkspaceFeatures } from '@/components/workspace/workspace-features'
 import { useCan } from '@/hooks/useCan'
 import { useCanRefer } from '@/hooks/useCanRefer'
-import { AlertTriangle, BarChart3Icon, BellIcon, CreditCardIcon, KeyIcon, LockKeyholeIcon, MailIcon, MonitorIcon, PuzzleIcon, ScrollTextIcon, ServerIcon, Settings2Icon, ShieldCheck, UserCogIcon, SunMoonIcon, UserPlus, UserRoundIcon, UsersIcon, WebhookIcon } from '@/lib/icons'
+import { AlertTriangle, BarChart3Icon, BellIcon, CreditCardIcon, KeyIcon, LockKeyholeIcon, MailIcon, MonitorIcon, PictureInPicture2Icon, PuzzleIcon, ScrollTextIcon, ServerIcon, Settings2Icon, ShieldCheck, UserCogIcon, SunMoonIcon, UserPlus, UserRoundIcon, UsersIcon, WebhookIcon } from '@/lib/icons'
 import { desktopShell } from '@/lib/desktop-shell/client'
 import { settingsScopeOf, type SettingsPage } from '@/lib/settings/panels'
 import { useBillingStore } from '@/stores/billing.store'
@@ -18,7 +18,7 @@ import { isWhiteLabel } from '@rerun/contracts'
 import { useClientValue } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
 
-type EntryText = 'general' | 'addons' | 'privacy' | 'members' | 'roles' | 'billing' | 'usage' | 'storage' | 'apiKeys' | 'webhooks' | 'auditLog' | 'profile' | 'invite' | 'security' | 'coworkerNotifications' | 'alerts' | 'emails' | 'preferences' | 'thisComputer'
+type EntryText = 'general' | 'addons' | 'privacy' | 'members' | 'roles' | 'billing' | 'usage' | 'storage' | 'apiKeys' | 'webhooks' | 'auditLog' | 'profile' | 'invite' | 'security' | 'coworkerNotifications' | 'alerts' | 'emails' | 'preferences' | 'desktopApp' | 'thisComputer'
 
 type EntryExtra = Pick<SettingsEntry, 'disabledReason' | 'action'> & Partial<Pick<SettingsEntry, 'description'>>
 
@@ -43,6 +43,7 @@ export function useSettingsEntries(): SettingsEntry[] {
     const closeSettings = useSettingsStore(s => s.setOpen)
     const whiteLabel = isWhiteLabel(useBrand())
     const canRefer = useCanRefer()
+    const hasDesktopSettings = useClientValue(() => desktopShell('settings') !== null, false)
     const lendsThisComputer = useClientValue(() => desktopShell('remoteComputer') !== null, false)
 
     const noWorkspace = !workspace
@@ -94,6 +95,7 @@ export function useSettingsEntries(): SettingsEntry[] {
         // organization's clients get neither Rerun's news nor its billing notices.
         !whiteLabel && entry('emails', 'account', MailIcon, 'emails'),
         entry('preferences', 'account', SunMoonIcon, 'preferences'),
+        hasDesktopSettings && entry('desktop_app', 'account', PictureInPicture2Icon, 'desktopApp'),
         lendsThisComputer && entry('this_computer', 'account', MonitorIcon, 'thisComputer'),
     ]
 

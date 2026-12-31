@@ -386,6 +386,10 @@
                 "label": "環境設定",
                 "description": "言語、テーマ、文字サイズ。"
             },
+            "desktopApp": {
+                "label": "デスクトップアプリ",
+                "description": "このコンピューターでのアプリの動作。"
+            },
             "thisComputer": {
                 "label": "このコンピューター",
                 "description": "今お使いのコンピューターでコワーカーが使えるもの"
@@ -399,7 +403,6 @@
         "dangerZone": "危険な操作",
         "sections": {
             "signIn": "サインイン",
-            "desktop": "デスクトップアプリ",
             "photo": "写真と名前"
         }
     },

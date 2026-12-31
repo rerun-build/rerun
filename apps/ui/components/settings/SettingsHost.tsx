@@ -6,7 +6,7 @@ import { AuditLogPage } from '@/components/audit/AuditLogPanel'
 import { ThisComputerSection } from '@/components/computers/ThisComputer'
 import { SecurityTab } from '@/components/account/SecurityTab'
 import { CoworkerNotificationsPage, RunAlertsPage } from '@/components/notifications/settings/NotificationsPage'
-import { AccountEmailsPage, AccountPreferencesPage, AccountProfilePage } from '@/components/settings/AccountSettingsPages'
+import { AccountDesktopPage, AccountEmailsPage, AccountPreferencesPage, AccountProfilePage } from '@/components/settings/AccountSettingsPages'
 import { firstOpenEntry, opensPage, resolveEntry, type SettingsEntry } from '@/components/settings/settings-entry'
 import { WorkspaceRolesPage } from '@/components/settings/roles/WorkspaceRolesPage'
 import { isSettingsStep, SettingsSubPageProvider, type SettingsSubPage } from '@/components/settings/settings-sub-page'
@@ -135,6 +135,8 @@ function SettingsPageContent({ page, workspaceName, fallbackIconUrl, onClose }: 
             return <AccountEmailsPage />
         case 'preferences':
             return <AccountPreferencesPage />
+        case 'desktop_app':
+            return <AccountDesktopPage />
         case 'this_computer':
             return (
                 <div className="px-4 py-5">

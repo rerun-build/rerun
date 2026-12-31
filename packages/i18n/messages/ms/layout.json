@@ -386,6 +386,10 @@
                 "label": "Keutamaan",
                 "description": "Bahasa, tema dan saiz teks."
             },
+            "desktopApp": {
+                "label": "Aplikasi desktop",
+                "description": "Cara aplikasi berfungsi pada komputer ini."
+            },
             "thisComputer": {
                 "label": "Komputer ini",
                 "description": "Apa yang coworker boleh guna pada mesin anda sekarang"
@@ -399,7 +403,6 @@
         "dangerZone": "Zon bahaya",
         "sections": {
             "signIn": "Log masuk",
-            "desktop": "Aplikasi desktop",
             "photo": "Foto dan nama"
         }
     },

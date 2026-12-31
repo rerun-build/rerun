@@ -198,7 +198,7 @@ export default async function quickAskScenario({ app, page, step, base }) {
     await step('shortcut recorded')
     await recorder.click()
     await page.keyboard.press('Backspace')
-    await page.getByText('Off. Record a shortcut to turn it on.').waitFor()
+    await recorder.getByText('Record shortcut').waitFor()
     check(!(await isRegistered(app, 'Control+Alt+L')), '⌫ in the recorder turns Quick ask off')
     await step('quick ask off')
     await setShortcut(page, null)

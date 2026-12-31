@@ -71,7 +71,7 @@ export default async function nativeScenario({ app, page, step, base }) {
     await page.evaluate(() => window.rerunShell.locale.set('en'))
     await waitUntil(() => app.evaluate(({ Menu }) => Menu.getApplicationMenu().items.map((item) => item.label)), (labels) => labels.includes('Edit'), 'and back to English')
 
-    // 5. The app's own section of Preferences, in the app only.
+    // 5. The app's own page of the account, in the app only.
     await openDesktopSettings(page, base)
     await step('desktop settings')
     const version = await page.evaluate(() => window.rerunShell.version)
