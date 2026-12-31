@@ -238,6 +238,8 @@
     "setRoutesFailed": "Nie udało się zapisać tras",
     "setModelPinFailed": "Nie udało się przypiąć modelu",
     "modelPinsFull": "Limit przypiętych modeli: {max}. Najpierw odepnij jeden.",
+    "setConversationPinFailed": "Nie udało się zaktualizować przypiętych rozmów",
+    "conversationPinsFull": "Limit przypiętych rozmów: {max}. Najpierw odepnij jedną.",
     "trialToConnectClaude": "Rozpocznij okres próbny, aby podłączyć własny plan Claude lub klucz API.",
     "createConnectionFailed": "Nie udało się utworzyć połączenia",
     "updateConnectionFailed": "Nie udało się zmienić połączenia",

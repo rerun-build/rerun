@@ -21743,6 +21743,12 @@
                                                 "type": "object"
                                             },
                                             "type": "array"
+                                        },
+                                        "pins": {
+                                            "items": {
+                                                "type": "string"
+                                            },
+                                            "type": "array"
                                         }
                                     },
                                     "required": [
@@ -21767,6 +21773,68 @@
                     }
                 },
                 "x-mobile-api": "listWorkspaceConversations"
+            }
+        },
+        "/api/v1/conversations/pins": {
+            "put": {
+                "parameters": [],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "pin": {
+                                        "pattern": "^(general:)?[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$",
+                                        "type": "string"
+                                    },
+                                    "pinned": {
+                                        "type": "boolean"
+                                    }
+                                },
+                                "required": [
+                                    "pin",
+                                    "pinned"
+                                ],
+                                "type": "object"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "pins": {
+                                            "items": {
+                                                "type": "string"
+                                            },
+                                            "type": "array"
+                                        }
+                                    },
+                                    "required": [
+                                        "pins"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "setConversationPin"
             }
         },
         "/api/v1/conversations/search": {

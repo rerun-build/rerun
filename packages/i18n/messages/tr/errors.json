@@ -238,6 +238,8 @@
     "setRoutesFailed": "Rotalar kaydedilemedi",
     "setModelPinFailed": "Model sabitlenemedi",
     "modelPinsFull": "En fazla {max} model sabitleyebilirsiniz. Önce birinin sabitlemesini kaldırın.",
+    "setConversationPinFailed": "Sabitlenmiş konuşmalarınız güncellenemedi",
+    "conversationPinsFull": "En fazla {max} konuşma sabitlenebilir. Önce birini kaldırın.",
     "trialToConnectClaude": "Kendi Claude planınızı veya API anahtarınızı bağlamak için ücretsiz denemenizi başlatın.",
     "createConnectionFailed": "Bağlantı oluşturulamadı",
     "updateConnectionFailed": "Bağlantı güncellenemedi",

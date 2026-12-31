@@ -5846,6 +5846,7 @@ export type Database = {
           created_at: string
           notification_prefs: Json | null
           organization_staff: boolean
+          pinned_conversations: string[]
           pinned_models: Json
           role: Database["public"]["Enums"]["workspace_role"]
           role_id: string
@@ -5858,6 +5859,7 @@ export type Database = {
           created_at?: string
           notification_prefs?: Json | null
           organization_staff?: boolean
+          pinned_conversations?: string[]
           pinned_models?: Json
           role?: Database["public"]["Enums"]["workspace_role"]
           role_id?: string
@@ -5870,6 +5872,7 @@ export type Database = {
           created_at?: string
           notification_prefs?: Json | null
           organization_staff?: boolean
+          pinned_conversations?: string[]
           pinned_models?: Json
           role?: Database["public"]["Enums"]["workspace_role"]
           role_id?: string

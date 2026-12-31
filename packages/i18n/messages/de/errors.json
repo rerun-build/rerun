@@ -238,6 +238,8 @@
     "setRoutesFailed": "Routen konnten nicht gespeichert werden",
     "setModelPinFailed": "Das Modell konnte nicht angeheftet werden",
     "modelPinsFull": "Du kannst bis zu {max} Modelle anheften. Löse zuerst eines.",
+    "setConversationPinFailed": "Angeheftete Unterhaltungen nicht aktualisiert",
+    "conversationPinsFull": "Du kannst bis zu {max} Unterhaltungen anheften. Löse zuerst eine.",
     "trialToConnectClaude": "Starte deinen kostenlosen Test, um deinen eigenen Claude-Tarif oder API-Schlüssel zu verbinden.",
     "createConnectionFailed": "Verbindung konnte nicht erstellt werden",
     "updateConnectionFailed": "Verbindung konnte nicht aktualisiert werden",

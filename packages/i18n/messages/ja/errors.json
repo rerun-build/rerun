@@ -238,6 +238,8 @@
     "setRoutesFailed": "ルートを保存できませんでした",
     "setModelPinFailed": "モデルをピン留めできませんでした",
     "modelPinsFull": "固定できるモデルは最大 {max} 個です。先にどれかの固定を解除してください。",
+    "setConversationPinFailed": "ピン留めした会話を更新できませんでした",
+    "conversationPinsFull": "ピン留めできる会話は最大 {max} 件です。先にどれかのピンを外してください。",
     "trialToConnectClaude": "自分のClaudeプランまたはAPIキーを接続するには、無料トライアルを開始してください。",
     "createConnectionFailed": "接続を作成できませんでした",
     "updateConnectionFailed": "接続を更新できませんでした",

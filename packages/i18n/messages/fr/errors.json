@@ -238,6 +238,8 @@
     "setRoutesFailed": "Impossible d’enregistrer les routes",
     "setModelPinFailed": "Impossible d'épingler le modèle",
     "modelPinsFull": "Vous pouvez épingler jusqu’à {max} modèles. Désépinglez-en un d’abord.",
+    "setConversationPinFailed": "Impossible de mettre à jour vos conversations épinglées",
+    "conversationPinsFull": "Vous pouvez épingler jusqu’à {max} conversations. Désépinglez-en une d’abord.",
     "trialToConnectClaude": "Démarrez votre essai gratuit pour connecter votre propre abonnement Claude ou votre clé API.",
     "createConnectionFailed": "Impossible de créer la connexion",
     "updateConnectionFailed": "Impossible de mettre à jour la connexion",

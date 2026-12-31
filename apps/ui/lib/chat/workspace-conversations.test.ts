@@ -53,6 +53,24 @@ describe('readWorkspaceConversations', () => {
         expect(seen.size).toBe(23)
     })
 
+    it('reads what the person pinned with the first page alone, never another member’s thread', async () => {
+        const pinned = '3f6c1d2e-4a5b-4c7d-8e9f-0a1b2c3d4e5f'
+        const supabase = fakeSupabase(
+            tableResolver({
+                sessions: [session('new', 'scout', 9), session('next', 'scout', 8), session(pinned, 'writer', 1), session('theirs', 'chief', 2, { owner_user_id: 'grace' }), session('scout-general', 'scout', 1, { kind: 'general' }), session('writer-general', 'writer', 1, { kind: 'general' })],
+                workspace_members: [
+                    { workspace_id: 7, user_id: 'ada', pinned_conversations: [pinned, 'theirs', 'general:scout', 'general:stranger'] },
+                    { workspace_id: 7, user_id: 'grace', pinned_conversations: ['general:writer'] },
+                ],
+            })
+        ).client
+        const pinOwner = { workspaceId: 7, userId: 'ada' }
+        const page = await readWorkspaceConversations(supabase, SCOPE, { routines: false, limit: 1, pinOwner })
+        expect(idsOf(page.rows).sort()).toEqual([pinned, 'new', 'scout-general'].sort())
+        expect(page.pins).toEqual([pinned, 'theirs', 'general:scout', 'general:stranger'])
+        expect((await readWorkspaceConversations(supabase, SCOPE, { routines: false, limit: 1, before: page.before!, pinOwner })).pins).toBeNull()
+    })
+
     it('says it failed rather than answering an empty list', async () => {
         const { client } = fakeSupabase(() => ({ data: null, error: { message: 'timeout' } }))
         await expect(readWorkspaceConversations(client, SCOPE, { routines: false })).rejects.toMatchObject({ message: 'timeout' })

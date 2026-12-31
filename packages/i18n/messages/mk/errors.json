@@ -238,6 +238,8 @@
     "setRoutesFailed": "Не успеа зачувувањето на рутите",
     "setModelPinFailed": "Не успеа закачувањето на моделот",
     "modelPinsFull": "Можеш да закачиш најмногу {max} модели. Прво откачи еден.",
+    "setConversationPinFailed": "Не успеа ажурирањето на закачените разговори",
+    "conversationPinsFull": "Можеш да закачиш најмногу {max} разговори. Прво откачи еден.",
     "trialToConnectClaude": "Почни го бесплатниот пробен период за да поврзеш свој план на Claude или API-клуч.",
     "createConnectionFailed": "Не успеа создавањето на врската",
     "updateConnectionFailed": "Не успеа ажурирањето на врската",

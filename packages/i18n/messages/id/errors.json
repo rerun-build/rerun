@@ -238,6 +238,8 @@
     "setRoutesFailed": "Gagal menyimpan rute",
     "setModelPinFailed": "Gagal menyematkan model",
     "modelPinsFull": "Maksimal {max} model disematkan. Lepas satu dulu.",
+    "setConversationPinFailed": "Gagal memperbarui percakapan yang disematkan",
+    "conversationPinsFull": "Maksimal {max} percakapan disematkan. Lepas satu dulu.",
     "trialToConnectClaude": "Mulai uji coba gratis untuk menghubungkan paket Claude atau kunci API Anda.",
     "createConnectionFailed": "Gagal membuat koneksi",
     "updateConnectionFailed": "Gagal memperbarui koneksi",

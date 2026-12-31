@@ -1,6 +1,6 @@
 // Must stay the first import: it registers the mocks the modules imported below are bound to.
 import { AGENT, BAKERIES, CHIEF, CHIEF_GRACE, CHIEF_MINE, DIGEST, ELSEWHERE, FOR_GRACE, MORNING_RUN_1, MORNING_RUN_2, PRICING, notifications, resetConversationsContract, state, tables, unseenRuns } from './conversations-contract.harness'
-import { mobileApi, type WorkspaceConversations } from '@rerun/contracts'
+import { CONVERSATION_PINS_MAX, mobileApi, type WorkspaceConversations } from '@rerun/contracts'
 import { beforeEach, describe, expect, it } from 'vitest'
 
 import { callRoute, contractContext, expectContract } from '@/test/mobile-contract'
@@ -109,6 +109,53 @@ describe('a conversation in the mobile app', () => {
             expect(first.conversations.map(conversation => conversation.id)).toEqual(['c', 'b'])
             const next = await read({ limit: '2', before: first.before! })
             expect(next.conversations.map(conversation => conversation.id)).toEqual(['b', 'a'])
+        })
+
+        const pinnedBy = (pins: string[], sessions: object[]) => {
+            const db = fakeSupabase(tableResolver({ ...tables, sessions, workspace_members: [{ workspace_id: 7, user_id: 'user-ada', role: 'admin', pinned_conversations: pins }] }))
+            state.db = db
+            state.ctx = contractContext(db)
+        }
+
+        const pin = async (body: { pin: string; pinned: boolean }) => {
+            const { PUT } = await import('@/app/api/v1/conversations/pins/route')
+            return callRoute(PUT, mobileApi.setConversationPin, { body })
+        }
+
+        // RER-2037
+        it('brings what the caller pinned with the first page, however old, a General by its coworker', async () => {
+            const pins = [`general:${AGENT}`, DIGEST]
+            pinnedBy(pins, [row(PRICING, AGENT, 50), row(BAKERIES, AGENT, 40), row(DIGEST, AGENT, 11, { source: 'schedule' }), row('the-general', AGENT, 10, { kind: 'general' })])
+            const first = await read({ limit: '1' })
+            expect(first.pins).toEqual(pins)
+            expect(first.conversations.map(conversation => conversation.id)).toEqual([PRICING, DIGEST, 'the-general'])
+            const next = await read({ limit: '1', before: first.before! })
+            expect(next).not.toHaveProperty('pins')
+        })
+
+        it('pins after the ones already there, once, and unpins, for the caller alone', async () => {
+            pinnedBy([DIGEST], [])
+            expect(await expectContract(mobileApi.setConversationPin, await pin({ pin: PRICING, pinned: true }))).toEqual({ pins: [DIGEST, PRICING] })
+            expect(state.db!.writes('workspace_members')).toEqual([expect.objectContaining({ method: 'update', payload: { pinned_conversations: [DIGEST, PRICING] }, filters: expect.arrayContaining([expect.objectContaining({ method: 'eq', args: ['user_id', 'user-ada'] })]) })])
+            expect(await expectContract(mobileApi.setConversationPin, await pin({ pin: DIGEST, pinned: true }))).toEqual({ pins: [DIGEST] })
+            expect(await expectContract(mobileApi.setConversationPin, await pin({ pin: DIGEST, pinned: false }))).toEqual({ pins: [] })
+        })
+
+        const threads = Array.from({ length: CONVERSATION_PINS_MAX }, (_, index) => `00000000-0000-4000-8000-${String(index).padStart(12, '0')}`)
+
+        it('refuses one past the limit, and first makes room with what is archived', async () => {
+            pinnedBy(threads, threads.map(id => row(id, AGENT, 10, { archived_at: null })))
+            const refused = await pin({ pin: PRICING, pinned: true })
+            expect(refused.status).toBe(422)
+            expect(await refused.json()).toMatchObject({ code: 'conversationPinsFull', params: { max: CONVERSATION_PINS_MAX } })
+            pinnedBy(threads, threads.map((id, index) => row(id, AGENT, 10, { archived_at: index === 0 ? '2026-11-19T08:00:00.000Z' : null })))
+            expect(await expectContract(mobileApi.setConversationPin, await pin({ pin: PRICING, pinned: true }))).toEqual({ pins: [...threads.slice(1), PRICING] })
+        })
+
+        it('takes nothing but the id of a conversation or of a coworker’s General', async () => {
+            pinnedBy([], [])
+            expect((await pin({ pin: 'general:', pinned: true })).status).toBe(400)
+            expect(state.db!.writes('workspace_members')).toEqual([])
         })
     })
 

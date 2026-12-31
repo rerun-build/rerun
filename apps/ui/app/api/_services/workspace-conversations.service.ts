@@ -23,7 +23,7 @@ export async function listWorkspaceConversations(ctx: WorkspaceContext, { before
     const scope = { coworkerIds: agents.map(agent => agent.id), foreman: foremanId ? { rowId: foremanId, ownerId: ctx.userId } : null }
     const unseenIds = unseen && new Set([...countedUnseenRuns(unseen.runs, unseen.prefs, foremanId), ...unseen.marked].map(row => row.session_id))
 
-    const page = await readWorkspaceConversations(asCaller, scope, { routines: false, before, limit })
+    const page = await readWorkspaceConversations(asCaller, scope, { routines: false, before, limit, pinOwner: { workspaceId: ctx.workspace.id, userId: ctx.userId } })
     const listed = new Set(page.rows.map(row => row.id))
     const unlisted = before ? [] : await readConversationsById(asCaller, scope, [...(unseenIds ?? [])].filter(id => !listed.has(id)))
 
@@ -44,5 +44,5 @@ export async function listWorkspaceConversations(ctx: WorkspaceContext, { before
             ...(unseenIds && { unseen: unseenIds.has(row.id) }),
             lastMessage: lastMessageOf(row, ctx.userId),
         }))
-    return { conversations, before: page.before }
+    return { conversations, before: page.before, ...(page.pins && { pins: page.pins }) }
 }

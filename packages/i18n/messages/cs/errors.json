@@ -238,6 +238,8 @@
     "setRoutesFailed": "Trasy se nepodařilo uložit",
     "setModelPinFailed": "Nepodařilo se připnout model",
     "modelPinsFull": "Připnout jde nejvýš tolik modelů: {max}. Nejdřív jeden odepni.",
+    "setConversationPinFailed": "Připnuté konverzace se nepodařilo aktualizovat",
+    "conversationPinsFull": "Připnout jde nejvýš tolik konverzací: {max}. Nejdřív jednu odepni.",
     "trialToConnectClaude": "Chceš připojit vlastní tarif Claude nebo klíč API? Spusť bezplatné zkušební období.",
     "createConnectionFailed": "Nepodařilo se vytvořit připojení",
     "updateConnectionFailed": "Nepodařilo se aktualizovat připojení",

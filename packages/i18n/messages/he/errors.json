@@ -238,6 +238,8 @@
     "setRoutesFailed": "לא ניתן היה לשמור את הנתיבים",
     "setModelPinFailed": "לא ניתן להצמיד את המודל",
     "modelPinsFull": "אפשר להצמיד עד {max} מודלים. בטלו קודם הצמדה של אחד מהם.",
+    "setConversationPinFailed": "לא ניתן לעדכן את השיחות המוצמדות",
+    "conversationPinsFull": "אפשר להצמיד עד {max} שיחות. בטלו קודם הצמדה של אחת מהן.",
     "trialToConnectClaude": "יש להתחיל את תקופת הניסיון החינמית כדי לחבר מינוי Claude או מפתח API משלך.",
     "createConnectionFailed": "יצירת החיבור נכשלה",
     "updateConnectionFailed": "עדכון החיבור נכשל",

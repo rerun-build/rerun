@@ -257,7 +257,8 @@ export function conversationListLimitOf(limit: string | undefined): number | und
 // The conversations of every coworker the caller reaches and their own with the Chief of Staff (`agentId`
 // `FOREMAN_AGENT_ID`), newest first. A routine's runs are left out, unless one waits on the person or was
 // not opened yet. `before` is set while older ones are left past `limit`.
-export const workspaceConversationsSchema = z.object({ conversations: z.array(conversationSchema), before: z.string().nullable() })
+// `pins`: what the caller pinned at the top, in order (`conversationPinOf`). Absent from a hub older than it.
+export const workspaceConversationsSchema = z.object({ conversations: z.array(conversationSchema), before: z.string().nullable(), pins: z.array(z.string()).optional() })
 export type WorkspaceConversations = z.infer<typeof workspaceConversationsSchema>
 export const workspaceConversationsQuerySchema = conversationListQuerySchema.omit({ with: true })
 

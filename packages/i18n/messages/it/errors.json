@@ -238,6 +238,8 @@
     "setRoutesFailed": "Impossibile salvare le route",
     "setModelPinFailed": "Impossibile fissare il modello",
     "modelPinsFull": "Puoi fissare fino a {max} modelli. Rimuovine uno prima.",
+    "setConversationPinFailed": "Impossibile aggiornare le conversazioni fissate",
+    "conversationPinsFull": "Puoi fissare fino a {max} conversazioni. Rimuovine una prima.",
     "trialToConnectClaude": "Avvia la prova gratuita per collegare il tuo piano Claude o la tua chiave API.",
     "createConnectionFailed": "Impossibile creare la connessione",
     "updateConnectionFailed": "Impossibile aggiornare la connessione",

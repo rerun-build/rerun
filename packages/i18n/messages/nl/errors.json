@@ -238,6 +238,8 @@
     "setRoutesFailed": "Kon de routes niet opslaan",
     "setModelPinFailed": "Het model kon niet worden vastgezet",
     "modelPinsFull": "Je kunt maximaal {max} modellen vastzetten. Maak er eerst een los.",
+    "setConversationPinFailed": "Je vastgezette gesprekken konden niet worden bijgewerkt",
+    "conversationPinsFull": "Je kunt maximaal {max} gesprekken vastzetten. Maak er eerst een los.",
     "trialToConnectClaude": "Start je gratis proefperiode om je eigen Claude-abonnement of API-sleutel te koppelen.",
     "createConnectionFailed": "Kan de koppeling niet maken",
     "updateConnectionFailed": "Kan de koppeling niet bijwerken",

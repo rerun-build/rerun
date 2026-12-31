@@ -238,6 +238,8 @@
     "setRoutesFailed": "无法保存路由",
     "setModelPinFailed": "无法置顶该模型",
     "modelPinsFull": "最多可置顶 {max} 个模型。请先取消置顶一个。",
+    "setConversationPinFailed": "无法更新置顶的对话",
+    "conversationPinsFull": "最多可置顶 {max} 个对话。请先取消置顶一个。",
     "trialToConnectClaude": "开始免费试用以连接您自己的 Claude 订阅或 API 密钥。",
     "createConnectionFailed": "无法创建连接",
     "updateConnectionFailed": "无法更新连接",

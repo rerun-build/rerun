@@ -238,6 +238,8 @@
     "setRoutesFailed": "無法儲存路由",
     "setModelPinFailed": "無法釘選此模型",
     "modelPinsFull": "最多可釘選 {max} 個模型。請先取消釘選一個。",
+    "setConversationPinFailed": "無法更新釘選的對話",
+    "conversationPinsFull": "最多可釘選 {max} 個對話。請先取消釘選一個。",
     "trialToConnectClaude": "開始免費試用，即可連結您自己的 Claude 方案或 API 金鑰。",
     "createConnectionFailed": "無法建立連線",
     "updateConnectionFailed": "無法更新連線",

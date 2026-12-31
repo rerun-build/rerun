@@ -238,6 +238,8 @@
     "setRoutesFailed": "Gagal menyimpan laluan",
     "setModelPinFailed": "Gagal menyemat model",
     "modelPinsFull": "Anda boleh menyemat sehingga {max} model. Nyahsemat satu dahulu.",
+    "setConversationPinFailed": "Gagal mengemas kini perbualan yang disemat",
+    "conversationPinsFull": "Anda boleh menyemat sehingga {max} perbualan. Nyahsemat satu dahulu.",
     "trialToConnectClaude": "Mulakan percubaan percuma untuk menyambung pelan Claude atau kunci API sendiri.",
     "createConnectionFailed": "Gagal mencipta sambungan",
     "updateConnectionFailed": "Gagal mengemas kini sambungan",

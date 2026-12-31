@@ -2,7 +2,7 @@
 
 import { z } from 'zod'
 
-import { CONVERSATION_BULK_MAX, conversationTargetSchema, FOREMAN_AGENT_ID, reportBestEffortFailure, THREAD_PAGE_SIZE, type SessionHistoryEntry, type SessionHistoryPage, type ThreadPage, type ThreadPlaces, type ForkedThread, type ConversationTarget } from '@rerun/contracts'
+import { CONVERSATION_BULK_MAX, conversationTargetSchema, FOREMAN_AGENT_ID, reportBestEffortFailure, THREAD_PAGE_SIZE, type SessionHistoryEntry, type SessionHistoryPage, type ThreadPage, type ThreadPlaces, type ForkedThread, type ConversationTarget, conversationPinInputSchema, type ConversationPinInput } from '@rerun/contracts'
 import { assertSessionInWorkspace } from '@/app/api/_auth/access'
 import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
 import { clearSessionAlert, findIdleSessions, findSessionActiveRun, runHeldSessionMessage } from '@/app/api/_services/chat.service'
@@ -15,6 +15,7 @@ import { copyToShippedForemanRow, readForemanPendingRequest } from '@/lib/forema
 import { listSessionsOfPlace, listThreadPlaces } from '@/app/api/_services/thread-folders.service'
 import { adoptEngineSession, archiveConversation, cancelSessionRuns, conversationsDeletable, conversationTakesMessageEdits, deleteConversation, deleteConversationMessage, finalizeSession, generalMessageCount, resetGeneral, restoreConversation, searchWorkspaceConversations, type ConversationHit } from '@/app/api/_services/conversation.service'
 import { readPendingRequest } from '@/app/api/_services/pending-request.service'
+import { setConversationPin } from '@/app/api/_services/conversation-pins.service'
 import { renameSession } from '@/app/api/_services/conversation-rename.service'
 import { listArchivedAgentSessions } from '@/app/api/_services/session-history.service'
 import { archiveConversations, deleteConversations, listFinishedThreads, restoreConversations, type BulkOutcome } from '@/app/api/_services/conversation-bulk.service'
@@ -103,6 +104,17 @@ export async function restoreConversationAction(sessionId: string): Promise<Thre
 
 export async function deleteConversationAction(sessionId: string): Promise<ThreadActionResult> {
     return threadAction(() => deleteConversation(sessionId))
+}
+
+export async function setConversationPinAction(input: ConversationPinInput): Promise<{ ok: true; pins: string[] } | ActionFailure> {
+    const parsed = conversationPinInputSchema.safeParse(input)
+    if (!parsed.success) return failure('setConversationPinFailed')
+    try {
+        const ctx = await requireWorkspaceContext()
+        return { ok: true, pins: await setConversationPin(ctx.supabase, { workspaceId: ctx.workspace.id, userId: ctx.userId }, parsed.data) }
+    } catch (err) {
+        return failureOf(err, 'setConversationPinFailed')
+    }
 }
 
 const conversationTargetsSchema = z.array(conversationTargetSchema).max(CONVERSATION_BULK_MAX)

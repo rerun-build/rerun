@@ -238,6 +238,8 @@
     "setRoutesFailed": "Не удалось сохранить маршруты",
     "setModelPinFailed": "Не удалось закрепить модель",
     "modelPinsFull": "Можно закрепить не больше {max} моделей. Сначала открепите одну.",
+    "setConversationPinFailed": "Не удалось обновить закреплённые беседы",
+    "conversationPinsFull": "Можно закрепить не больше {max} бесед. Сначала открепите одну.",
     "trialToConnectClaude": "Начните бесплатный пробный период, чтобы подключить свой тариф Claude или API-ключ.",
     "createConnectionFailed": "Не удалось создать подключение",
     "updateConnectionFailed": "Не удалось обновить подключение",
