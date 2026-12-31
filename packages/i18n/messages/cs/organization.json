@@ -800,13 +800,13 @@
             "line": "{count, plural, one {<n></n> pracovní prostor} few {<n></n> pracovní prostory} many {<n></n> pracovního prostoru} other {<n></n> pracovních prostorů}} × <price></price>",
             "total": "Celkem měsíčně",
             "dueToday": "K úhradě dnes",
-            "terms": "Účtuje se měsíčně v amerických dolarech, bez daní. První měsíc se platí dnes, zrušit můžeš kdykoli.",
-            "trialTerms": "{days} dní zdarma s {count, plural, one {# prostorem klienta} few {# prostory klientů} many {# prostoru klientů} other {# prostory klientů}}, potřeba je karta. Od {date} se účtuje měsíčně v amerických dolarech, bez daní. Zrušíš-li dřív, nic se neúčtuje.",
+            "terms": "Účtuje se měsíčně v {currency, select, eur {eurech} other {amerických dolarech}}, bez daní. První měsíc se platí dnes, zrušit můžeš kdykoli.",
+            "trialTerms": "{days} dní zdarma s {count, plural, one {# prostorem klienta} few {# prostory klientů} many {# prostoru klientů} other {# prostory klientů}}, potřeba je karta. Od {date} se účtuje měsíčně v {currency, select, eur {eurech} other {amerických dolarech}}, bez daní. Zrušíš-li dřív, nic se neúčtuje.",
             "included": {
                 "brand": "Tvoje logo, tvoje barva a vlastní doména",
                 "clients": "Pracovní prostor a vlastní stroj pro každého klienta",
                 "team": "Tvůj tým v každém prostoru klienta, pro klienty neviditelný",
-                "credit": "Kredit na modely se kupuje zvlášť, od 20 $"
+                "credit": "Kredit na modely se kupuje zvlášť, od {price}"
             }
         },
         "owned": {

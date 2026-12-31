@@ -155,7 +155,7 @@ describe('the white label sign-up', () => {
         expect(text()).toContain('Make it yours')
         await submitForm()
         const values = { name: 'Nordlys', workspaces: 10, trial: true }
-        expect(onContinue).toHaveBeenCalledExactlyOnceWith(values, { color: '#3B6BF6', icon: null })
+        expect(onContinue).toHaveBeenCalledExactlyOnceWith(values, { color: '#3B6BF6', icon: null }, 'usd')
         expect(text()).toContain('Payment')
         expect(text()).toContain('nordlys.rerun.work · 10 workspaces')
         expect(text()).toContain('Cancel anytime')
@@ -284,7 +284,7 @@ describe('the white label sign-up', () => {
         expect(text()).toContain('Replace')
         await act(async () => button('#7C3AED')!.click())
         await submitForm()
-        expect(onContinue).toHaveBeenCalledExactlyOnceWith({ name: 'Studio', workspaces: 10, trial: true }, { color: '#7C3AED', icon: logo })
+        expect(onContinue).toHaveBeenCalledExactlyOnceWith({ name: 'Studio', workspaces: 10, trial: true }, { color: '#7C3AED', icon: logo }, 'usd')
         expect(text()).toContain('Payment')
         expect(document.querySelector('img[src^="blob:"]')).not.toBeNull()
         vi.unstubAllGlobals()
@@ -308,7 +308,7 @@ describe('the white label sign-up', () => {
         expect(text()).toContain('Use a PNG, JPEG, SVG or WebP image')
         await act(async () => button('No color')!.click())
         await submitForm()
-        expect(onContinue).toHaveBeenCalledExactlyOnceWith({ name: 'Studio', workspaces: 10, trial: true }, { color: null, icon: null })
+        expect(onContinue).toHaveBeenCalledExactlyOnceWith({ name: 'Studio', workspaces: 10, trial: true }, { color: null, icon: null }, 'usd')
     })
 
     it('unticks the terms they could not be recorded, and says a declined card', async () => {
@@ -344,7 +344,7 @@ describe('the white label sign-up', () => {
         await continueToPayment()
         expect(actions.startOrganizationAction).toHaveBeenCalledOnce()
         const sent = actions.startOrganizationAction.mock.calls[0]![0] as FormData
-        expect(Object.fromEntries(sent)).toEqual({ name: 'Studio', workspaces: '12', trial: 'true', color: '#3B6BF6' })
+        expect(Object.fromEntries(sent)).toEqual({ name: 'Studio', workspaces: '12', trial: 'true', currency: 'usd', color: '#3B6BF6' })
         expect(analytics.track).toHaveBeenCalledWith('white_label_start_submitted', { workspaces: 12, trial: true, logo: false, color: 'default' })
         expect(text()).toContain('then $165 a month.')
         expect(document.querySelector('[data-client-secret="cs_1_secret"] [data-stripe-fields]')).not.toBeNull()

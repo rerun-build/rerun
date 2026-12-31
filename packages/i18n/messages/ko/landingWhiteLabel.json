@@ -274,7 +274,7 @@
         "items": {
             "seats": {
                 "question": "가격은 좌석당인가요, 워크스페이스당인가요?",
-                "answer": "고객 워크스페이스당이며 좌석 요금은 없어요. 고객 팀 전체가 추가 비용 없이 들어와요. {min}곳이면 곳당 월 {from}, {breakAt}곳이면 {breakPrice}, {floorFrom}곳부터 {floor}. 월간, USD, 세금 별도. {max}곳 넘게 필요하면 문의하세요."
+                "answer": "고객 워크스페이스당이며 좌석 요금은 없어요. 고객 팀 전체가 추가 비용 없이 들어와요. {min}곳이면 곳당 월 {from}, {breakAt}곳이면 {breakPrice}, {floorFrom}곳부터 {floor}. 월간, USD 또는 EUR, 세금 별도. {max}곳 넘게 필요하면 문의하세요."
             },
             "oneClient": {
                 "question": "고객 한 곳으로 시작할 수 있나요?",

@@ -1,5 +1,5 @@
 import 'server-only'
-import { CREDITS_PER_USD, ORGANIZATION_CREDIT_MAX_USD, ORGANIZATION_CREDIT_MIN_USD } from '@rerun/contracts'
+import { creditPriceCents, CREDITS_PER_USD, currencyOf, ORGANIZATION_CREDIT_MAX_USD, ORGANIZATION_CREDIT_MIN_USD, type Currency } from '@rerun/contracts'
 import { deterministicUuid } from '@rerun/analytics/server'
 import { DEFAULT_LOCALE, PSEUDO_LOCALE } from '@rerun/i18n'
 import type { SupabaseClient } from '@supabase/supabase-js'
@@ -9,7 +9,8 @@ import type Stripe from 'stripe'
 import type { Database } from '@/app/api/database.types'
 import { cardBrandName } from '@/ee/lib/billing/card-brand'
 import { ORGANIZATION_CREDIT_PURCHASE_CONSENT } from '@/ee/lib/billing/consent'
-import { PLAN_CURRENCY, TAX_BEHAVIOR } from '@/ee/lib/billing/plans'
+import { saleCurrency } from '@/ee/lib/billing/currency'
+import { TAX_BEHAVIOR } from '@/ee/lib/billing/plans'
 import { creditPackOncePriceId, idOf, stripe } from '@/ee/lib/billing/stripe'
 import { CONSOLE_HOME, consoleWorkspacePath } from '@/ee/lib/organizations/console-routes'
 import { requireOrganizationWorkspace, type OrganizationContext } from '@/ee/services/organization-context.service'
@@ -27,8 +28,6 @@ import { selectSingle } from '@/supabase/supabase-helpers'
 type OrganizationUpdate = Database['public']['Tables']['organizations']['Update']
 
 const ORGANIZATION_CREDIT_PURCHASE_KIND = 'organization_credit_purchase'
-
-const CENTS_PER_USD = 100
 
 function assertOrganizationCreditDollars(dollars: number): void {
     if (!Number.isInteger(dollars) || dollars < ORGANIZATION_CREDIT_MIN_USD || dollars > ORGANIZATION_CREDIT_MAX_USD) throw new AppError('invalidRequest')
@@ -71,7 +70,7 @@ export async function ensureOrganizationStripeCustomer(ctx: OrganizationContext)
 }
 
 // The product of a workspace's credit pack, so both purchases share its name and tax code, priced
-// here by the dollar.
+// here by the dollar of credit.
 async function creditProductId(): Promise<string> {
     const product = idOf((await stripe.prices.retrieve(creditPackOncePriceId())).product)
     if (!product) throw new Error('The credit pack price has no product')
@@ -87,17 +86,18 @@ async function consolePageOf(ctx: OrganizationContext, workspaceId: number | und
     return `${origin}${consoleWorkspacePath(workspace.id)}`
 }
 
-export async function createOrganizationCreditCheckout(ctx: OrganizationContext, { dollars, workspaceId }: { dollars: number; workspaceId?: number }): Promise<string> {
+export async function createOrganizationCreditCheckout(ctx: OrganizationContext, { dollars, workspaceId, currency: picked }: { dollars: number; workspaceId?: number; currency?: Currency }): Promise<string> {
     assertOrganizationCreditDollars(dollars)
     const page = await consolePageOf(ctx, workspaceId)
     const [customerId, product] = await Promise.all([ensureOrganizationStripeCustomer(ctx), creditProductId()])
+    const currency = await saleCurrency(customerId, picked)
     const metadata: Stripe.MetadataParam = { kind: ORGANIZATION_CREDIT_PURCHASE_KIND, organization_id: ctx.organization.id, user_id: ctx.userId, dollars: String(dollars) }
 
     const checkout = await stripe.checkout.sessions.create({
         mode: 'payment',
         customer: customerId,
         // One line at the amount picked: a quantity of dollars would read "100 packs at $1".
-        line_items: [{ price_data: { currency: PLAN_CURRENCY, product, unit_amount: dollars * CENTS_PER_USD, tax_behavior: TAX_BEHAVIOR }, quantity: 1 }],
+        line_items: [{ price_data: { currency, product, unit_amount: creditPriceCents(dollars, currency), tax_behavior: TAX_BEHAVIOR }, quantity: 1 }],
         // Card only: a delayed method completes the session as `unpaid`, and the credit is granted on
         // completion, so every grant requires `payment_status: 'paid'`.
         payment_method_types: ['card'],
@@ -146,7 +146,7 @@ export async function recordOrganizationCreditCheckoutSession(session: Stripe.Ch
     const intentId = idOf(session.payment_intent)
     if (!meta || session.payment_status !== 'paid' || !intentId) return null
     // The credit follows what was charged, never a figure written beside it.
-    if (session.amount_subtotal !== meta.dollars * CENTS_PER_USD) throw new Error(`Organization credit session ${session.id} charged ${session.amount_subtotal} cents for ${meta.dollars} dollars`)
+    if (session.amount_subtotal !== creditPriceCents(meta.dollars, currencyOf(session.currency))) throw new Error(`Organization credit session ${session.id} charged ${session.amount_subtotal} cents for ${meta.dollars} dollars`)
 
     const intent = await stripe.paymentIntents.retrieve(intentId, { expand: ['payment_method'] })
     const credits = meta.dollars * CREDITS_PER_USD

@@ -274,7 +274,7 @@
         "items": {
             "seats": {
                 "question": "O preço é por assento ou por workspace?",
-                "answer": "Por workspace de cliente, nunca por assento: toda a equipe do cliente entra sem custo extra. {from} por workspace por mês com {min}, {breakPrice} com {breakAt} e {floor} a partir de {floorFrom}. Mensal, em USD sem impostos. Mais de {max}? Fale com a nossa equipe."
+                "answer": "Por workspace de cliente, nunca por assento: toda a equipe do cliente entra sem custo extra. {from} por workspace por mês com {min}, {breakPrice} com {breakAt} e {floor} a partir de {floorFrom}. Mensal, em USD ou EUR sem impostos. Mais de {max}? Fale com a nossa equipe."
             },
             "oneClient": {
                 "question": "Posso começar com um só cliente?",

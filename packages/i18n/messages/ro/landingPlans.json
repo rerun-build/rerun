@@ -421,7 +421,7 @@
             },
             "whiteLabelCost": {
                 "question": "Cât costă white label?",
-                "answer": "Per spațiu de lucru client, pe lună, de la {min} spații: {from} fiecare la {min} ({minTotal} pe lună), apoi {breakPrice} la {breakAt} și {floor} de la {floorFrom}. Peste {max}, scrieți-ne. Niciodată per loc. Doar lunar, USD fără taxe."
+                "answer": "Per spațiu de lucru client, pe lună, de la {min} spații: {from} fiecare la {min} ({minTotal} pe lună), apoi {breakPrice} la {breakAt} și {floor} de la {floorFrom}. Peste {max}, scrieți-ne. Niciodată per loc. Doar lunar, USD sau EUR fără taxe."
             },
             "whiteLabelTrial": {
                 "question": "Pot să-l încerc sau să încep cu un client?",

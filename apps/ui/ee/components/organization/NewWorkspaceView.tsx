@@ -1,7 +1,7 @@
 'use client'
 
 import type { WorkspaceRegion } from '@rerun/cloud/engines'
-import { DEFAULT_AI_DATA, formatAmount, PLAN_CURRENCY, tieredMonthlyCents, type AiDataSettings, type AiRegion, type Brand, type TemplateKeepOff, type WhiteLabelStripeTier } from '@rerun/contracts'
+import { DEFAULT_AI_DATA, tieredMonthlyCents, type AiDataSettings, type AiRegion, type Brand, type TemplateKeepOff, type WhiteLabelStripeTier } from '@rerun/contracts'
 import { formatNumber } from '@rerun/i18n/format'
 import { Appear } from '@rerun/ui/motion'
 import { useTimeZone } from '@rerun/ui/new-agent'
@@ -39,6 +39,7 @@ import { TemplateActivationChoice } from '@/components/templates/TemplateActivat
 import { TemplateChecklist, type PickableTemplate } from './TemplatePicker'
 import type { ConsoleResult, WriteBlock } from './types'
 import { useBlockReason } from './useBlockReason'
+import { useMoney } from './useMoney'
 
 export type NewWorkspace = { name: string; adminEmail: string; logo: File | null; starting: StartingCredit | null; templateIds: string[]; keepOff: TemplateKeepOff; region: string | null; aiRegion: AiRegion }
 
@@ -213,7 +214,7 @@ export function NewWorkspaceView({ brand, email: invitation, reserveMicros, limi
 function AddPlaceNotice({ seats, tiers, onAdd }: { seats: number; tiers: WhiteLabelStripeTier[] | null; onAdd: () => void }) {
     const t = useTranslations('organization.create.addPlace')
     const tSeats = useTranslations('organization.seats')
-    const locale = useLocale()
+    const money = useMoney()
     const more = tiers ? tieredMonthlyCents(tiers, seats + 1) - tieredMonthlyCents(tiers, seats) : null
     return (
         <Alert variant="brand" animated={false} glow={false}>
@@ -222,7 +223,7 @@ function AddPlaceNotice({ seats, tiers, onAdd }: { seats: number; tiers: WhiteLa
             <AlertDescription>{t('description')}</AlertDescription>
             <div className="col-start-2 mt-2">
                 <Button type="button" size="sm" onClick={onAdd}>
-                    {more === null ? tSeats('title') : t('add', { amount: formatAmount(more, PLAN_CURRENCY, locale) })}
+                    {more === null ? tSeats('title') : t('add', { amount: money(more) })}
                 </Button>
             </div>
         </Alert>

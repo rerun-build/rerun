@@ -421,7 +421,7 @@
             },
             "whiteLabelCost": {
                 "question": "White label ne kadar?",
-                "answer": "Müşteri alanı başına aylık, {min} alandan itibaren: {min} adette tanesi {from} (ayda {minTotal}), {breakAt} adette {breakPrice}, {floorFrom} adetten itibaren {floor}. {max} üstü için bize ulaşın. Koltuk ücreti yok. Yalnızca aylık, vergi hariç USD."
+                "answer": "Müşteri alanı başına aylık, {min} alandan itibaren: {min} adette tanesi {from} (ayda {minTotal}), {breakAt} adette {breakPrice}, {floorFrom} adetten itibaren {floor}. {max} üstü için bize ulaşın. Koltuk ücreti yok. Yalnızca aylık, vergi hariç USD veya EUR."
             },
             "whiteLabelTrial": {
                 "question": "Deneyebilir ya da tek müşteriyle başlayabilir miyim?",

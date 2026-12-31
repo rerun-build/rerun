@@ -1,13 +1,15 @@
 'use client'
 
-import { PLAN_CURRENCY, WHITE_LABEL_MIN_WORKSPACES, WHITE_LABEL_SELF_SERVE_MAX, WHITE_LABEL_SLIDER_MAX, WHITE_LABEL_TIERS, formatAmount, whiteLabelSliderPosition, whiteLabelSliderStep, whiteLabelTier } from '@rerun/contracts'
+import { WHITE_LABEL_MIN_WORKSPACES, WHITE_LABEL_SELF_SERVE_MAX, WHITE_LABEL_SLIDER_MAX, WHITE_LABEL_TIERS, whiteLabelSliderPosition, whiteLabelSliderStep, whiteLabelTier, whiteLabelWorkspaceCents } from '@rerun/contracts'
 import { formatNumber } from '@rerun/i18n/format'
+import { useCurrency } from '@rerun/ui/forms'
 import { useLocale, useTranslations } from 'next-intl'
 import { Slider } from 'radix-ui'
 import type { CSSProperties } from 'react'
 
 import { Button } from '@/components/ui/button'
 import { CountFlow } from '@/ee/components/dialogs/billing/parts'
+import { usePriceText } from '@/hooks/usePriceText'
 import { MinusIcon, PlusIcon } from '@/lib/icons'
 import { landingUrl } from '@/lib/site'
 import { cn } from '@/lib/utils'
@@ -19,6 +21,8 @@ const LAST = WHITE_LABEL_TIERS.length - 1
 export function WorkspacesPicker({ id, workspaces, onChange }: { id: string; workspaces: number; onChange: (count: number) => void }) {
     const t = useTranslations('organization.start')
     const locale = useLocale()
+    const { currency } = useCurrency()
+    const money = usePriceText()
     const tier = whiteLabelTier(workspaces)
     const set = (count: number) => onChange(Math.min(WHITE_LABEL_SELF_SERVE_MAX, Math.max(WHITE_LABEL_MIN_WORKSPACES, count)))
     return (
@@ -55,7 +59,7 @@ export function WorkspacesPicker({ id, workspaces, onChange }: { id: string; wor
                             <button type="button" tabIndex={-1} onClick={() => set(stop.from)} className="group flex flex-col items-center gap-0.5 px-1">
                                 <span className={cn('mb-0.5 h-1.5 w-px', workspaces >= stop.from ? 'bg-brand' : 'bg-border')} />
                                 <span className={cn('text-xs tabular-nums', stop === tier ? 'text-foreground' : 'text-muted-foreground')}>{formatNumber(stop.from, locale)}</span>
-                                <span className={cn('text-[11px] tabular-nums transition-colors group-hover:text-foreground', stop === tier ? 'font-medium text-brand-text' : 'text-muted-foreground/70')}>{formatAmount(stop.cents, PLAN_CURRENCY)}</span>
+                                <span className={cn('text-[11px] tabular-nums transition-colors group-hover:text-foreground', stop === tier ? 'font-medium text-brand-text' : 'text-muted-foreground/70')}>{money(whiteLabelWorkspaceCents(stop.from, currency))}</span>
                             </button>
                         </li>
                     ))}

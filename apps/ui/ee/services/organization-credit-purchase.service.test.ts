@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { stripe } from '@/ee/lib/billing/stripe'
 import { CLIENT, HAVRE, NORDLYS, OWNER, organizationContext, organizationRow, organizationWorld, RIVAL_WORKSPACE, type OrganizationWorld } from '@/ee/test/organization-world'
+import { withRequest } from '@/test/request'
 import { writeMethodOf } from '@/test/supabase-fake'
 import { withServiceRole } from '@/test/service-role'
 
@@ -10,8 +11,8 @@ vi.mock('@/ee/lib/billing/stripe', async importOriginal => ({ ...(await importOr
 vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/supabase/session/getServerSession', () => ({ getSessionIdentity: vi.fn() }))
 vi.mock('@rerun/cloud/organizations', () => ({ ORGANIZATIONS_ENABLED: true }))
-vi.mock('@/lib/i18n/request-locale', () => ({ requestLocale: vi.fn().mockResolvedValue('en') }))
-vi.mock('next/headers', () => ({ headers: vi.fn().mockResolvedValue(new Headers({ host: 'console.nordlys.test', 'x-forwarded-proto': 'https' })) }))
+vi.mock('@/lib/i18n/request-locale', () => ({ requestLocale: async () => 'en', requestTimeZone: async () => undefined }))
+vi.mock('next/headers', () => import('@/test/request'))
 
 const { confirmOrganizationCreditCheckout, createOrganizationCreditCheckout, recordOrganizationCreditCheckoutSession, refundOrganizationCreditPurchase } = await import('./organization-credit-purchase.service')
 
@@ -34,6 +35,7 @@ function paidSession(overrides: Record<string, unknown> = {}) {
 beforeEach(() => {
     vi.clearAllMocks()
     process.env.STRIPE_PRICE_CREDIT_ONCE = 'price_credit'
+    withRequest({ headers: { host: 'console.nordlys.test', 'x-forwarded-proto': 'https' } })
     world = organizationWorld()
     withServiceRole(world)
     vi.mocked(stripe.prices.retrieve).mockResolvedValue({ id: 'price_credit', product: 'prod_credit' } as never)

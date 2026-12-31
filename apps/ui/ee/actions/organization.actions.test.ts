@@ -30,8 +30,8 @@ vi.mock('@/lib/apps/lifecycle', () => ({ syncWorkspaceAppsSafely: vi.fn(async ()
 vi.mock('@/ee/lib/billing/stop-billing', () => ({ stopBilling: async () => null }))
 vi.mock('@/trigger/sync-agent-activation', () => ({ requestAgentActivationSync: vi.fn(async () => {}) }))
 vi.mock('@/ee/lib/billing/stripe', async importOriginal => ({ ...(await importOriginal<typeof import('@/ee/lib/billing/stripe')>()), stripe: (await import('@/ee/test/stripe-fake')).fakeStripe() }))
-vi.mock('next/headers', () => ({ headers: async () => new Headers({ host: 'console.nordlys.test' }) }))
-vi.mock('@/lib/i18n/request-locale', () => ({ requestLocale: async () => 'en' }))
+vi.mock('next/headers', () => import('@/test/request'))
+vi.mock('@/lib/i18n/request-locale', () => ({ requestLocale: async () => 'en', requestTimeZone: async () => undefined }))
 
 // The replays of a workspace sit in a file of their own, under the same guards.
 const actions = { ...(await import('./organization.actions')), ...(await import('./organization-replays.actions')), ...(await import('./organization-ai-data.actions')) }

@@ -1,7 +1,7 @@
 import 'server-only'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { applyMachineSize } from '@rerun/cloud/engines'
-import { INCLUDED_MACHINE_SIZE, PAID_MACHINE_SIZES, compareMachineSizes, machinePriceCents, parseMachineSize, type MachineSize, type PaidMachineSize } from '@rerun/contracts'
+import { INCLUDED_MACHINE_SIZE, PAID_MACHINE_SIZES, compareMachineSizes, machinePriceCents, parseMachineSize, type Currency, type MachineSize, type PaidMachineSize } from '@rerun/contracts'
 
 import type { Database } from '@/app/api/database.types'
 import { assertSubscriptionEditable, organizationSubscription, runningWorkspaces, setOrganizationAddOns, type RunningWorkspace, type WantedItem } from '@/ee/lib/billing/organization-items'
@@ -44,9 +44,9 @@ export function machineItemsFor(counts: MachineCounts): WantedItem[] {
 }
 
 // What the organization pays a month for the larger machines, for its Billing page.
-export async function machinesMonthlyCents(supabase: Client, organizationId: string): Promise<number> {
+export async function machinesMonthlyCents(supabase: Client, organizationId: string, currency: Currency): Promise<number> {
     const counts = await machineCountsOf(supabase, organizationId)
-    return PAID_MACHINE_SIZES.reduce((sum, size) => sum + counts[size] * machinePriceCents(size), 0)
+    return PAID_MACHINE_SIZES.reduce((sum, size) => sum + counts[size] * machinePriceCents(size, 'monthly', currency), 0)
 }
 
 // Stripe first: a card that declines leaves the machine as it was. A larger machine grows in place, a

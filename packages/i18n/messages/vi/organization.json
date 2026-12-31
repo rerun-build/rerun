@@ -800,13 +800,13 @@
             "line": "{count, plural, other {<n></n> workspace}} × <price></price>",
             "total": "Tổng mỗi tháng",
             "dueToday": "Cần thanh toán hôm nay",
-            "terms": "Thanh toán hằng tháng bằng đô la Mỹ, chưa gồm thuế. Tháng đầu tiên tính phí ngay hôm nay, hủy bất cứ lúc nào.",
-            "trialTerms": "Miễn phí {days} ngày với {count, plural, other {# workspace khách hàng}}, cần có thẻ. Sau đó tính phí hằng tháng bằng đô la Mỹ từ {date}, chưa gồm thuế. Hủy trước đó thì sẽ không bị tính phí.",
+            "terms": "Thanh toán hằng tháng bằng {currency, select, eur {euro} other {đô la Mỹ}}, chưa gồm thuế. Tháng đầu tiên tính phí ngay hôm nay, hủy bất cứ lúc nào.",
+            "trialTerms": "Miễn phí {days} ngày với {count, plural, other {# workspace khách hàng}}, cần có thẻ. Sau đó tính phí hằng tháng bằng {currency, select, eur {euro} other {đô la Mỹ}} từ {date}, chưa gồm thuế. Hủy trước đó thì sẽ không bị tính phí.",
             "included": {
                 "brand": "Logo, màu sắc và tên miền riêng của bạn",
                 "clients": "Một workspace và một máy riêng cho mỗi khách hàng",
                 "team": "Đội của bạn có mặt trong mọi workspace khách hàng, mà khách không thấy",
-                "credit": "Credit model mua riêng, từ 20 $"
+                "credit": "Credit model mua riêng, từ {price}"
             }
         },
         "owned": {

@@ -274,7 +274,7 @@
         "items": {
             "seats": {
                 "question": "Fiyat koltuk başı mı, çalışma alanı başı mı?",
-                "answer": "Müşteri alanı başına, asla koltuk başına değil: müşterinizin tüm ekibi ek ücretsiz katılır. {min} adette alan başı ayda {from}, {breakAt} adette {breakPrice}, {floorFrom} adetten itibaren {floor}. Aylık, vergi hariç USD. {max} üstü mü? Ekibimize yazın."
+                "answer": "Müşteri alanı başına, asla koltuk başına değil: müşterinizin tüm ekibi ek ücretsiz katılır. {min} adette alan başı ayda {from}, {breakAt} adette {breakPrice}, {floorFrom} adetten itibaren {floor}. Aylık, vergi hariç USD veya EUR. {max} üstü mü? Ekibimize yazın."
             },
             "oneClient": {
                 "question": "Tek müşteriyle başlayabilir miyim?",

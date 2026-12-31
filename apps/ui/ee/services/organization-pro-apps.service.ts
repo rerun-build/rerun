@@ -1,6 +1,6 @@
 import 'server-only'
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { PLAN_PRICES_CENTS } from '@rerun/contracts'
+import { addonPriceCents, currencyOf, type Currency } from '@rerun/contracts'
 
 import type { Database } from '@/app/api/database.types'
 import { assertSubscriptionEditable, organizationSubscription, runningWorkspaces, setOrganizationAddOns, type WantedItem } from '@/ee/lib/billing/organization-items'
@@ -30,8 +30,8 @@ export type WorkspaceProAppLine = { slug: OrganizationAppSlug; slots: number; ac
 export type WorkspaceProAppsView = { apps: WorkspaceProAppLine[]; manual: boolean }
 
 // The price of one place a month, the same as for the slots a plan sells.
-function slotCentsOf(slug: OrganizationAppSlug): number {
-    return PLAN_PRICES_CENTS.monthly[APP_ADDON_KEYS[slug]]
+function slotCentsOf(slug: OrganizationAppSlug, currency: Currency): number {
+    return addonPriceCents(APP_ADDON_KEYS[slug], 'monthly', currency)
 }
 
 const NO_SLOTS = Object.fromEntries(ORGANIZATION_APP_SLUGS.map(slug => [slug, 0])) as ProAppSlots
@@ -67,7 +67,7 @@ export async function loadWorkspaceProApps(ctx: OrganizationContext, workspaceId
     await requireOrganizationWorkspace(ctx, workspaceId)
     const [slots, accounts] = await Promise.all([slotsOf(ctx.supabase, [workspaceId]), accountsOf(ctx.supabase, workspaceId)])
     return {
-        apps: ORGANIZATION_APP_SLUGS.map(slug => ({ slug, slots: slots[slug], accounts: accounts[slug], slotCents: slotCentsOf(slug) })),
+        apps: ORGANIZATION_APP_SLUGS.map(slug => ({ slug, slots: slots[slug], accounts: accounts[slug], slotCents: slotCentsOf(slug, currencyOf(ctx.organization.billing_currency)) })),
         manual: ctx.organization.billing !== 'stripe',
     }
 }
@@ -78,9 +78,9 @@ export async function proAppSlotsOf(supabase: Client, organizationId: string): P
 }
 
 // What the organization pays a month for the accounts it gave, for its Billing page.
-export async function proAppsMonthlyCents(supabase: Client, organizationId: string): Promise<number> {
+export async function proAppsMonthlyCents(supabase: Client, organizationId: string, currency: Currency): Promise<number> {
     const slots = await proAppSlotsOf(supabase, organizationId)
-    return ORGANIZATION_APP_SLUGS.reduce((sum, slug) => sum + slots[slug] * slotCentsOf(slug), 0)
+    return ORGANIZATION_APP_SLUGS.reduce((sum, slug) => sum + slots[slug] * slotCentsOf(slug, currency), 0)
 }
 
 // The item of each app, whose quantity is what the organization gave over its running workspaces.

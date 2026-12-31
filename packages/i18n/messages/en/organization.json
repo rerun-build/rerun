@@ -877,13 +877,13 @@
             "line": "{count, plural, one {<n></n> workspace} other {<n></n> workspaces}} × <price></price>",
             "total": "Total per month",
             "dueToday": "Due today",
-            "terms": "Billed monthly in US dollars, taxes excluded. First month charged today, cancel anytime.",
-            "trialTerms": "Free for {days} days with {count, plural, one {# client workspace} other {# client workspaces}}, card required. Then billed monthly in US dollars from {date}, taxes excluded. Cancel before and nothing is charged.",
+            "terms": "Billed monthly in {currency, select, eur {euros} other {US dollars}}, taxes excluded. First month charged today, cancel anytime.",
+            "trialTerms": "Free for {days} days with {count, plural, one {# client workspace} other {# client workspaces}}, card required. Then billed monthly in {currency, select, eur {euros} other {US dollars}} from {date}, taxes excluded. Cancel before and nothing is charged.",
             "included": {
                 "brand": "Your logo, your colour and your own domain",
                 "clients": "A workspace and a private machine per client",
                 "team": "Your team in every client workspace, invisible to them",
-                "credit": "Model credit bought apart, from $20"
+                "credit": "Model credit bought apart, from {price}"
             }
         },
         "owned": {

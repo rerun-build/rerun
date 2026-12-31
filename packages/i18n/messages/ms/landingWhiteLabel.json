@@ -274,7 +274,7 @@
         "items": {
             "seats": {
                 "question": "Harga ikut pengguna atau ruang kerja?",
-                "answer": "Ikut ruang kerja pelanggan, tak pernah ikut pengguna: seluruh pasukan pelanggan masuk tanpa kos tambahan. {from} setiap ruang kerja sebulan pada {min}, turun ke {breakPrice} pada {breakAt} dan {floor} mulai {floorFrom}. Bulanan, dalam USD, sebelum cukai. Perlu lebih {max}? Hubungi pasukan kami."
+                "answer": "Ikut ruang kerja pelanggan, tak pernah ikut pengguna: seluruh pasukan pelanggan masuk tanpa kos tambahan. {from} setiap ruang kerja sebulan pada {min}, turun ke {breakPrice} pada {breakAt} dan {floor} mulai {floorFrom}. Bulanan, dalam USD atau EUR, sebelum cukai. Perlu lebih {max}? Hubungi pasukan kami."
             },
             "oneClient": {
                 "question": "Boleh mula dengan seorang pelanggan?",

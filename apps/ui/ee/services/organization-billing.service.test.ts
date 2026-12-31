@@ -9,6 +9,8 @@ import { withServiceRole } from '@/test/service-role'
 const mocks = vi.hoisted(() => ({
     stripe: null as unknown as FakeStripe,
     updateWithPayment: vi.fn(async () => null as string | null),
+    currencyLock: vi.fn(async () => null as string | null),
+    replaceInCurrency: vi.fn(),
     sendEmail: vi.fn(async () => ({ ok: true, id: 'email' })),
     archive: vi.fn(async () => {}),
     restore: vi.fn(async () => {}),
@@ -23,14 +25,15 @@ vi.mock('@/ee/lib/billing/stripe', async importOriginal => ({
     },
     subscriptionOfInvoice: async () => mocks.stripe.subscriptions.retrieve('sub_1'),
 }))
-vi.mock('@/ee/services/billing', () => ({ updateWithPayment: mocks.updateWithPayment, savedCard: () => null }))
+vi.mock('@/ee/services/billing', () => ({ updateWithPayment: mocks.updateWithPayment, savedCard: () => null, CURRENCY_LOCK_EXPAND: [], currencyLock: mocks.currencyLock, replaceInCurrency: mocks.replaceInCurrency }))
 vi.mock('@/app/api/_services/email.service', () => ({ sendOrganizationBillingEmail: mocks.sendEmail }))
 vi.mock('@/lib/email/recipient', async () => {
     const { EMAILS } = await import('@/ee/test/organization-world')
     return { loadEmailRecipient: async (_supabase: unknown, userId: string) => (EMAILS[userId] ? { email: EMAILS[userId] } : null) }
 })
 vi.mock('@/lib/i18n/recipient-locale', () => ({ recipientLocale: async () => 'en' }))
-vi.mock('@/lib/i18n/request-locale', () => ({ requestLocale: async () => 'en' }))
+vi.mock('@/lib/i18n/request-locale', () => ({ requestLocale: async () => 'en', requestTimeZone: async () => undefined }))
+vi.mock('next/headers', () => import('@/test/request'))
 vi.mock('@/lib/app-origin', () => ({ getAppOrigin: async () => 'https://app.test' }))
 vi.mock('@rerun/cloud/organizations', () => ({ ORGANIZATIONS_ENABLED: true }))
 vi.mock('@rerun/cloud/organizations.server', () => ({
@@ -59,12 +62,13 @@ function subscription(overrides: Partial<Stripe.Subscription> & { quantity?: num
         object: 'subscription',
         customer: 'cus_1',
         status: 'active',
+        currency: 'usd',
         metadata: { kind: 'organization_subscription' },
         cancel_at: null,
         cancel_at_period_end: false,
         pending_update: null,
         latest_invoice: 'in_1',
-        items: { data: [{ id: 'si_1', quantity, price: { id: PRICE, billing_scheme: 'tiered', tiers: whiteLabelStripeTiers() }, current_period_end: PERIOD_END }] },
+        items: { data: [{ id: 'si_1', quantity, price: { id: PRICE, currency: 'usd', billing_scheme: 'tiered', tiers: whiteLabelStripeTiers() }, current_period_end: PERIOD_END }] },
         ...rest,
     } as unknown as Stripe.Subscription
 }
@@ -165,7 +169,7 @@ describe('keeping the subscription in step', () => {
 
     it('sells no new subscription to an organization Rerun holds', async () => {
         open(paidOrganization({ status: 'suspended', suspended_by: 'rerun', subscription_status: 'canceled', ended_at: '2026-11-01T00:00:00.000Z' }))
-        await expect(billing.createOrganizationRenewalCheckout(ctx(), 10)).rejects.toMatchObject({ code: 'organizationSuspended' })
+        await expect(billing.createOrganizationRenewalCheckout(ctx(), 10, 'usd')).rejects.toMatchObject({ code: 'organizationSuspended' })
         expect(mocks.stripe.checkout.sessions.create).not.toHaveBeenCalled()
     })
 
@@ -174,7 +178,7 @@ describe('keeping the subscription in step', () => {
         world.rows('workspace_apps').push({ workspace_id: CLIENT, app_slug: 'whatsapp', slots: 2, status: 'active' }, { workspace_id: CLIENT, app_slug: 'linkedin', slots: 0, status: 'active' })
         vi.mocked(mocks.stripe.checkout.sessions.create).mockResolvedValue({ url: 'https://checkout.test/renew' } as never)
 
-        await billing.createOrganizationRenewalCheckout(ctx(), 10)
+        await billing.createOrganizationRenewalCheckout(ctx(), 10, 'usd')
 
         expect(vi.mocked(mocks.stripe.checkout.sessions.create).mock.calls[0][0]).toMatchObject({
             line_items: [
@@ -270,6 +274,7 @@ describe('the free trial', () => {
 
     it('deletes a trial never paid 30 days after it ended', async () => {
         open(paidOrganization({ subscription_status: 'canceled', ended_at: '2026-12-01T00:00:00.000Z', trial_ends_at: '2026-12-01T00:00:00.000Z' }))
+        mocks.stripe.subscriptions.retrieve.mockResolvedValue(subscription({ status: 'canceled' }))
         const view = await billing.loadOrganizationBilling(ctx())
         expect(view).toMatchObject({ mode: 'stripe', deletionAt: '2026-12-31T00:00:00.000Z' })
     })
@@ -405,6 +410,50 @@ describe('changing how many workspaces it pays for', () => {
     })
 })
 
+describe('changing the currency of its invoices', () => {
+    const inEuros = (overrides: Parameters<typeof subscription>[0] = {}) => subscription({ id: 'sub_2', currency: 'eur', ...overrides })
+
+    it('moves to the subscription in euros, its workspaces untouched', async () => {
+        mocks.stripe.subscriptions.retrieve.mockResolvedValue(subscription())
+        mocks.replaceInCurrency.mockResolvedValueOnce({ subscription: inEuros(), switched: true })
+        await billing.changeOrganizationCurrency(ctx(), 'eur')
+        expect(mocks.replaceInCurrency).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ id: 'sub_1' }), 'eur')
+        expect(organization()).toMatchObject({ stripe_subscription_id: 'sub_2', billing_currency: 'eur', max_workspaces: 10, status: 'active' })
+        expect(mocks.archive).not.toHaveBeenCalled()
+    })
+
+    it('waits for a lower count already scheduled, and for whatever holds the currency', async () => {
+        mocks.stripe.subscriptions.retrieve.mockResolvedValue(subscription())
+        open(paidOrganization({ scheduled_seats: 6 }))
+        await expect(billing.changeOrganizationCurrency(ctx(), 'eur')).rejects.toMatchObject({ code: 'currencyLocked' })
+        open()
+        mocks.currencyLock.mockResolvedValueOnce('discount')
+        await expect(billing.changeOrganizationCurrency(ctx(), 'eur')).rejects.toMatchObject({ code: 'currencyLocked' })
+        expect(mocks.replaceInCurrency).not.toHaveBeenCalled()
+    })
+
+    it('says the change failed when it runs on in dollars', async () => {
+        mocks.stripe.subscriptions.retrieve.mockResolvedValue(subscription())
+        mocks.replaceInCurrency.mockResolvedValueOnce({ subscription: subscription({ id: 'sub_2' }), switched: false })
+        await expect(billing.changeOrganizationCurrency(ctx(), 'eur')).rejects.toMatchObject({ code: 'currencyChangeFailed' })
+        expect(organization()).toMatchObject({ stripe_subscription_id: 'sub_2', billing_currency: 'usd' })
+    })
+
+    it('is not suspended by the end of the subscription that made way', async () => {
+        open(paidOrganization({ stripe_subscription_id: 'sub_2', billing_currency: 'eur' }))
+        await billing.endOrganizationSubscription(subscription({ status: 'canceled', metadata: { kind: 'organization_subscription', replaced_for_currency: 'eur' } }))
+        expect(organization()).toMatchObject({ status: 'active', subscription_status: 'active' })
+        expect(mocks.archive).not.toHaveBeenCalled()
+    })
+
+    it('counts its workspaces on the grid in euros, though Stripe shows the price in dollars', async () => {
+        open(paidOrganization({ stripe_subscription_id: 'sub_2', billing_currency: 'eur' }))
+        mocks.stripe.subscriptions.retrieve.mockResolvedValue(inEuros())
+        mocks.stripe.prices.retrieve.mockResolvedValue({ id: PRICE, currency: 'usd', billing_scheme: 'tiered', tiers: whiteLabelStripeTiers(), currency_options: { eur: { tiers: whiteLabelStripeTiers('eur') } } })
+        expect(await billing.loadOrganizationBilling(ctx())).toMatchObject({ currency: 'eur', monthlyCents: whiteLabelMonthlyCents(10, 'eur') })
+    })
+})
+
 describe('the console’s Billing', () => {
     it('says an organization billed by hand is', async () => {
         open(organizationRow())
@@ -423,7 +472,7 @@ describe('the console’s Billing', () => {
     })
 
     it('counts an agency that kept an older price on the tiers of that price', async () => {
-        const older = { id: 'price_older', billing_scheme: 'tiered', tiers: [{ up_to: 9, unit_amount: 2000 }, { up_to: 'inf', unit_amount: 1500 }] }
+        const older = { id: 'price_older', currency: 'usd', billing_scheme: 'tiered', tiers: [{ up_to: 9, unit_amount: 2000 }, { up_to: 'inf', unit_amount: 1500 }] }
         const onOlderPrice = subscription({ items: { data: [{ id: 'si_1', quantity: 10, price: older, current_period_end: PERIOD_END }] } as unknown as Stripe.ApiList<Stripe.SubscriptionItem> })
         mocks.stripe.subscriptions.retrieve.mockResolvedValue(onOlderPrice)
         mocks.stripe.invoices.createPreview.mockResolvedValue({ amount_due: 3_000, total: 3_000 })
@@ -433,11 +482,13 @@ describe('the console’s Billing', () => {
 
     it('puts the deletion 14 days after a notice that came late', async () => {
         open(paidOrganization({ status: 'suspended', suspended_by: 'billing', ended_at: '2026-12-01T00:00:00.000Z', deletion_notice_at: '2027-03-05T00:00:00.000Z', subscription_status: 'canceled' }))
+        mocks.stripe.subscriptions.retrieve.mockResolvedValue(subscription({ status: 'canceled' }))
         expect(await billing.loadOrganizationBilling(ctx())).toMatchObject({ deletionAt: '2027-03-19T00:00:00.000Z', heldByRerun: false })
     })
 
     it('says when Rerun is who suspended it', async () => {
         open(paidOrganization({ status: 'suspended', suspended_by: 'rerun', ended_at: '2026-12-01T00:00:00.000Z', subscription_status: 'canceled' }))
+        mocks.stripe.subscriptions.retrieve.mockResolvedValue(subscription({ status: 'canceled' }))
         expect(await billing.loadOrganizationBilling(ctx())).toMatchObject({ status: 'ended', heldByRerun: true })
     })
 })

@@ -800,13 +800,13 @@
             "line": "{count, plural, one {<n></n> çalışma alanı} other {<n></n> çalışma alanı}} × <price></price>",
             "total": "Aylık toplam",
             "dueToday": "Bugün ödenecek",
-            "terms": "ABD doları cinsinden aylık faturalandırılır, vergiler hariç. İlk ay bugün tahsil edilir, istediğin zaman iptal et.",
-            "trialTerms": "{count, plural, one {# müşteri çalışma alanı} other {# müşteri çalışma alanı}} ile {days} gün ücretsiz, kart gerekli. Ardından {date} tarihinden itibaren ABD doları cinsinden aylık faturalandırılır, vergiler hariç. Öncesinde iptal ederseniz hiçbir şey tahsil edilmez.",
+            "terms": "{currency, select, eur {avro} other {ABD doları}} cinsinden aylık faturalandırılır, vergiler hariç. İlk ay bugün tahsil edilir, istediğin zaman iptal et.",
+            "trialTerms": "{count, plural, one {# müşteri çalışma alanı} other {# müşteri çalışma alanı}} ile {days} gün ücretsiz, kart gerekli. Ardından {date} tarihinden itibaren {currency, select, eur {avro} other {ABD doları}} cinsinden aylık faturalandırılır, vergiler hariç. Öncesinde iptal ederseniz hiçbir şey tahsil edilmez.",
             "included": {
                 "brand": "Logonuz, renginiz ve kendi alan adınız",
                 "clients": "Her müşteri için bir çalışma alanı ve özel bir makine",
                 "team": "Ekibiniz her müşteri çalışma alanında, onlara görünmeden",
-                "credit": "Model kredisi ayrıca satın alınır, 20 $'dan başlayarak"
+                "credit": "Model kredisi ayrıca satın alınır, {price}'dan başlayarak"
             }
         },
         "owned": {

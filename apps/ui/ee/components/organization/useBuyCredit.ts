@@ -9,8 +9,8 @@ import type { BuyCredit } from './BuyCreditDialog'
 // Opened from the page of a workspace, Stripe brings the team back there. Undefined where nothing is sold.
 export function useBuyCredit(workspaceId?: number): BuyCredit | undefined {
     if (!BILLING_ENABLED) return undefined
-    return async dollars => {
-        const result = await buyOrganizationCreditAction({ dollars, workspaceId })
+    return async (dollars, currency) => {
+        const result = await buyOrganizationCreditAction({ dollars, workspaceId, currency })
         if (result.ok) window.location.assign(result.url)
         return result
     }

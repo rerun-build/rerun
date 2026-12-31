@@ -1,6 +1,6 @@
 'use server'
 
-import { BILLING_INTERVALS, WHITE_LABEL_APPS_PACKS } from '@rerun/contracts'
+import { BILLING_INTERVALS, CURRENCIES, WHITE_LABEL_APPS_PACKS, type Currency } from '@rerun/contracts'
 import { z } from 'zod'
 
 import type { AppsState } from '@/ee/components/organization/apps/types'
@@ -29,8 +29,8 @@ export async function loadOrganizationAppsAction(): Promise<Result<{ apps: AppsS
     return attempt(async () => ({ apps: await loadOrganizationApps(await requireOrganizationContext()) }))
 }
 
-export async function buyAppsPackAction(pack: string, interval: string): Promise<Result<{ url: string }>> {
-    return attempt(async () => createAppsPackCheckout(await requireActiveOrganization('owner'), packSchema.parse(pack), intervalSchema.parse(interval)))
+export async function buyAppsPackAction(pack: string, interval: string, currency: Currency): Promise<Result<{ url: string }>> {
+    return attempt(async () => createAppsPackCheckout(await requireActiveOrganization('owner'), packSchema.parse(pack), intervalSchema.parse(interval), z.enum(CURRENCIES).parse(currency)))
 }
 
 export async function requestAppsPackAction(pack: string, interval: string): Promise<Result> {

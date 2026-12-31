@@ -800,13 +800,13 @@
             "line": "{count, plural, other {<n></n> 個工作區}} × <price></price>",
             "total": "每月總計",
             "dueToday": "今日應付",
-            "terms": "以美元按月計費，不含稅。首月費用今天扣款，可隨時取消。",
-            "trialTerms": "免費 {days} 天，含 {count, plural, other {# 個客戶工作區}}，需綁定信用卡。之後自 {date} 起按月以美元計費，不含稅。在此之前取消，不會收取任何費用。",
+            "terms": "以{currency, select, eur {歐元} other {美元}}按月計費，不含稅。首月費用今天扣款，可隨時取消。",
+            "trialTerms": "免費 {days} 天，含 {count, plural, other {# 個客戶工作區}}，需綁定信用卡。之後自 {date} 起按月以{currency, select, eur {歐元} other {美元}}計費，不含稅。在此之前取消，不會收取任何費用。",
             "included": {
                 "brand": "您的標誌、您的品牌色與您自己的網域",
                 "clients": "每位客戶一個工作區與一台專屬機器",
                 "team": "您的團隊可進入每個客戶工作區，客戶看不到",
-                "credit": "另行購買的模型點數，$20 起"
+                "credit": "另行購買的模型點數，{price} 起"
             }
         },
         "owned": {

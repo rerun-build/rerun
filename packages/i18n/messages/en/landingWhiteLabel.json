@@ -278,7 +278,7 @@
         "items": {
             "seats": {
                 "question": "Is the price per seat or per workspace?",
-                "answer": "Per client workspace, never per seat: your client's whole team comes in at no extra cost. {from} a workspace a month at {min}, down to {breakPrice} at {breakAt} and {floor} from {floorFrom}. Monthly, in USD, before tax. Need more than {max}? Talk to our team."
+                "answer": "Per client workspace, never per seat: your client's whole team comes in at no extra cost. {from} a workspace a month at {min}, down to {breakPrice} at {breakAt} and {floor} from {floorFrom}. Monthly, in US dollars or euros, before tax. Need more than {max}? Talk to our team."
             },
             "oneClient": {
                 "question": "Can I start with one client?",

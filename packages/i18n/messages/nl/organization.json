@@ -800,13 +800,13 @@
             "line": "{count, plural, one {<n></n> workspace} other {<n></n> workspaces}} × <price></price>",
             "total": "Totaal per maand",
             "dueToday": "Vandaag verschuldigd",
-            "terms": "Maandelijks gefactureerd in Amerikaanse dollars, excl. btw. Eerste maand vandaag afgeschreven, op elk moment opzegbaar.",
-            "trialTerms": "{days} dagen gratis met {count, plural, one {# klantworkspace} other {# klantworkspaces}}, kaart vereist. Daarna maandelijks gefactureerd in Amerikaanse dollars vanaf {date}, excl. btw. Zeg eerder op en er wordt niets afgeschreven.",
+            "terms": "Maandelijks gefactureerd in {currency, select, eur {euro’s} other {Amerikaanse dollars}}, excl. btw. Eerste maand vandaag afgeschreven, op elk moment opzegbaar.",
+            "trialTerms": "{days} dagen gratis met {count, plural, one {# klantworkspace} other {# klantworkspaces}}, kaart vereist. Daarna maandelijks gefactureerd in {currency, select, eur {euro’s} other {Amerikaanse dollars}} vanaf {date}, excl. btw. Zeg eerder op en er wordt niets afgeschreven.",
             "included": {
                 "brand": "Je logo, je kleur en je eigen domein",
                 "clients": "Een workspace en een privémachine per klant",
                 "team": "Je team in elke klantworkspace, onzichtbaar voor hen",
-                "credit": "Modeltegoed apart te koop, vanaf $20"
+                "credit": "Modeltegoed apart te koop, vanaf {price}"
             }
         },
         "owned": {

@@ -1,12 +1,13 @@
 'use server'
 
-import { autoTopUpRuleSchema, MACHINE_SIZES, type MachineSize } from '@rerun/contracts'
+import { autoTopUpRuleSchema, CURRENCIES, MACHINE_SIZES, type Currency, type MachineSize } from '@rerun/contracts'
 import { z } from 'zod'
 
 import type { AutoTopUpChange } from '@/ee/lib/billing/auto-top-up'
 import { saveAutoTopUp } from '@/ee/services/organization-auto-top-up.service'
 import {
     abandonOrganizationSeatsChange,
+    changeOrganizationCurrency,
     changeOrganizationSeats,
     createOrganizationPortalUrl,
     createOrganizationRenewalCheckout,
@@ -36,6 +37,7 @@ const startSchema = z.object({
     trial: z.enum(['true', 'false']).transform(value => value === 'true'),
     color: z.string().max(20).nullable(),
     icon: z.instanceof(File).nullable(),
+    currency: z.enum(CURRENCIES),
 })
 
 // What an agency reads is one of ours: a Stripe or a database error stays in the logs.
@@ -52,12 +54,12 @@ async function attempt<T extends object>(work: () => Promise<T>, fallback: Error
 
 // --- Signing up -----------------------------------------------------------------------------------
 
-// name, workspaces, trial, and the look picked before paying: color, and `icon` when one was given.
+// name, workspaces, trial, currency, and the look picked before paying: color, and `icon` when one was given.
 export async function startOrganizationAction(formData: FormData): Promise<Result<OrganizationCheckoutSession>> {
     return attempt(async () => {
         const form = z.instanceof(FormData).parse(formData)
         const field = (key: string) => form.get(key)
-        const session = await createOrganizationCheckout(startSchema.parse({ name: field('name'), workspaces: field('workspaces'), trial: field('trial'), color: field('color') || null, icon: field('icon') || null }))
+        const session = await createOrganizationCheckout(startSchema.parse({ name: field('name'), workspaces: field('workspaces'), trial: field('trial'), color: field('color') || null, icon: field('icon') || null, currency: field('currency') }))
         await reportRequestConversion(session.adConversion)
         return session
     })
@@ -123,8 +125,15 @@ export async function keepOrganizationSubscriptionAction(): Promise<Result> {
     })
 }
 
-export async function renewOrganizationAction(workspaces: number): Promise<Result<{ url: string }>> {
-    return attempt(async () => createOrganizationRenewalCheckout(await requireOrganizationContext('owner'), seatsSchema.parse(workspaces)))
+export async function renewOrganizationAction(workspaces: number, currency: Currency): Promise<Result<{ url: string }>> {
+    return attempt(async () => createOrganizationRenewalCheckout(await requireOrganizationContext('owner'), seatsSchema.parse(workspaces), z.enum(CURRENCIES).parse(currency)))
+}
+
+export async function changeOrganizationCurrencyAction(currency: Currency): Promise<Result> {
+    return attempt(async () => {
+        await changeOrganizationCurrency(await requireActiveOrganization('owner'), z.enum(CURRENCIES).parse(currency))
+        return {}
+    }, 'currencyChangeFailed')
 }
 
 // --- The size of a client's machine ---------------------------------------------------------------

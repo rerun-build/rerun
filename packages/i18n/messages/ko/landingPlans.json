@@ -421,7 +421,7 @@
             },
             "whiteLabelCost": {
                 "question": "화이트 라벨 비용은 얼마인가요?",
-                "answer": "고객 워크스페이스당 월 요금, {min}개부터: {min}개면 개당 {from}(월 {minTotal}), {breakAt}개면 {breakPrice}, {floorFrom}개부터 {floor}. {max}개 초과는 문의하세요. 좌석 요금 없음. 월간만, USD 세금 별도."
+                "answer": "고객 워크스페이스당 월 요금, {min}개부터: {min}개면 개당 {from}(월 {minTotal}), {breakAt}개면 {breakPrice}, {floorFrom}개부터 {floor}. {max}개 초과는 문의하세요. 좌석 요금 없음. 월간만, USD 또는 EUR 세금 별도."
             },
             "whiteLabelTrial": {
                 "question": "체험하거나 고객 한 곳으로 시작할 수 있나요?",

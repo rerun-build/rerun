@@ -1,6 +1,6 @@
 import 'server-only'
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { DAY_MS, formatAmount, PLAN_CURRENCY, TRIAL_DAYS, whiteLabelMonthlyCents } from '@rerun/contracts'
+import { DAY_MS, formatAmount, TRIAL_DAYS, whiteLabelMonthlyCents, type Currency } from '@rerun/contracts'
 import { longDate } from '@rerun/i18n/format'
 import type { Locale } from '@rerun/i18n'
 
@@ -71,17 +71,17 @@ export async function noticeAppsPackStarted(supabase: Client, organizationId: st
 }
 
 // What the end of the trial bills: the workspaces it chose, every month from that day.
-export type TrialTerms = { workspaces: number; trialEndsAt: string }
+type TrialTerms = { workspaces: number; trialEndsAt: string }
 
 // What the card is charged every month from the end of the trial, before tax.
 type TrialCharge = { cents: number; currency: string }
 
 // The receipt of a trial the card networks ask for: how long it lasts, when the card is first charged,
 // how much, and how to cancel before. It just opened, with no add-on yet: the workspaces are the bill.
-export async function noticeOrganizationTrialStarted(supabase: Client, organizationId: string, terms: TrialTerms, locale?: Locale): Promise<boolean> {
+export async function noticeOrganizationTrialStarted(supabase: Client, organizationId: string, terms: TrialTerms & { currency: Currency }, locale?: Locale): Promise<boolean> {
     const organization = await organizationOf(supabase, organizationId)
     if (!organization) return false
-    const charge = { cents: whiteLabelMonthlyCents(terms.workspaces), currency: PLAN_CURRENCY }
+    const charge = { cents: whiteLabelMonthlyCents(terms.workspaces, terms.currency), currency: terms.currency }
     return tellOwners(supabase, organizationId, owner => {
         const language = locale ?? owner.locale
         return sendOrganizationBillingEmail({ to: owner.email, kind: 'trialStarted', organizationName: organization.name, ...trialLabels(terms, charge, language), trialDays: TRIAL_DAYS, actionUrl: BILLING_URL, locale: language })
@@ -159,11 +159,11 @@ export async function noticeOrganizationPaymentFailed(supabase: Client, organiza
 }
 
 // What the auto top-up just did, or could not do: the only charges made while nobody was looking.
-export async function noticeAutoTopUpBought(supabase: Client, organizationId: string, purchase: { seats: number; added: number; chargedCents: number; monthlyCents: number | null }): Promise<boolean> {
+export async function noticeAutoTopUpBought(supabase: Client, organizationId: string, purchase: { seats: number; added: number; chargedCents: number; monthlyCents: number | null; currency: Currency }): Promise<boolean> {
     const organization = await organizationOf(supabase, organizationId)
     if (!organization) return false
     return tellOwners(supabase, organizationId, owner => {
-        const money = (cents: number) => formatAmount(cents, PLAN_CURRENCY, owner.locale)
+        const money = (cents: number) => formatAmount(cents, purchase.currency, owner.locale)
         return sendOrganizationBillingEmail({
             to: owner.email,
             kind: 'topUpBought',

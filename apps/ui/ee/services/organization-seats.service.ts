@@ -1,9 +1,10 @@
 import 'server-only'
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { reportBestEffortFailure, tieredMonthlyCents, WHITE_LABEL_MIN_WORKSPACES, WHITE_LABEL_SELF_SERVE_MAX, WHITE_LABEL_TRIAL_WORKSPACES, type WhiteLabelStripeTier } from '@rerun/contracts'
+import { currencyOf, reportBestEffortFailure, tieredMonthlyCents, WHITE_LABEL_MIN_WORKSPACES, WHITE_LABEL_SELF_SERVE_MAX, WHITE_LABEL_TRIAL_WORKSPACES, type Currency, type WhiteLabelStripeTier } from '@rerun/contracts'
 import type Stripe from 'stripe'
 
 import type { Database } from '@/app/api/database.types'
+import { withPaidTime, type PaidTime } from '@/ee/lib/billing/currency-change'
 import { assertSubscriptionEditable } from '@/ee/lib/billing/organization-items'
 import { heldSeats, subscriptionColumns, type HeldSeats } from '@/ee/lib/billing/organization-seats'
 import { idOf, stripe } from '@/ee/lib/billing/stripe'
@@ -34,6 +35,7 @@ const BILLING_COLUMNS = [
     'stripe_customer_id',
     'stripe_subscription_id',
     'subscription_status',
+    'billing_currency',
     'current_period_end',
     'cancel_at',
     'ended_at',
@@ -138,25 +140,32 @@ export function assertSeats(seats: number, activeWorkspaces: number): void {
 
 // An agency keeps the price it subscribed on, and that price's tiers once the formula has moved on: the
 // console counts on them so it says what Stripe charges. A price's amounts never change, so its tiers
-// are read once per process. Null when Stripe does not tell them: the formula may no longer be its price.
+// are read once per process. On a subscription in another currency than the price's own, Stripe still shows
+// the price's: the amounts it bills are in its options. Null when Stripe does not tell them: the formula
+// may no longer be its price.
 const tiersByPrice = new Map<string, WhiteLabelStripeTier[]>()
 
-function tiersOfPrice(price: Stripe.Price): WhiteLabelStripeTier[] | null {
+function tiersOfPrice(price: Stripe.Price, currency: Currency): WhiteLabelStripeTier[] | null {
+    const amounts = price.currency === currency ? price : price.currency_options?.[currency]
+    if (!amounts) return null
     if (price.billing_scheme === 'tiered') {
-        const tiers = (price.tiers ?? []).flatMap(tier => (typeof tier.unit_amount === 'number' ? [{ up_to: tier.up_to ?? ('inf' as const), unit_amount: tier.unit_amount }] : []))
+        const tiers = (amounts.tiers ?? []).flatMap(tier => (typeof tier.unit_amount === 'number' ? [{ up_to: tier.up_to ?? ('inf' as const), unit_amount: tier.unit_amount }] : []))
         return tiers.length ? tiers : null
     }
-    return typeof price.unit_amount === 'number' ? [{ up_to: 'inf', unit_amount: price.unit_amount }] : null
+    return typeof amounts.unit_amount === 'number' ? [{ up_to: 'inf', unit_amount: amounts.unit_amount }] : null
 }
 
-export async function priceTiersOf(item: Stripe.SubscriptionItem | null): Promise<WhiteLabelStripeTier[] | null> {
+export async function priceTiersOf(item: Stripe.SubscriptionItem | null, currency: Currency): Promise<WhiteLabelStripeTier[] | null> {
     const price = item?.price
     if (!price) return null
-    const known = tiersByPrice.get(price.id)
+    const key = `${price.id}:${currency}`
+    const known = tiersByPrice.get(key)
     if (known) return known
     try {
-        const tiers = tiersOfPrice(price.billing_scheme === 'tiered' && !price.tiers ? await stripe.prices.retrieve(price.id, { expand: ['tiers'] }) : price)
-        if (tiers) tiersByPrice.set(price.id, tiers)
+        const complete = price.currency === currency && (price.billing_scheme !== 'tiered' || !!price.tiers)
+        const expand = price.currency === currency ? ['tiers'] : [`currency_options.${currency}.tiers`]
+        const tiers = tiersOfPrice(complete ? price : await stripe.prices.retrieve(price.id, { expand }), currency)
+        if (tiers) tiersByPrice.set(key, tiers)
         return tiers
     } catch (err) {
         console.error('[organizations] could not read the tiers of a white label price', price.id, err)
@@ -165,8 +174,9 @@ export async function priceTiersOf(item: Stripe.SubscriptionItem | null): Promis
 }
 
 // On the grid of its own price, with the Pro apps accounts it gives and its larger machines.
-export async function monthlyCentsAt(supabase: Client, organizationId: string, item: Stripe.SubscriptionItem, seats: number): Promise<number> {
-    const [tiers, proApps, machines] = await Promise.all([priceTiersOf(item), proAppsMonthlyCents(supabase, organizationId), machinesMonthlyCents(supabase, organizationId)])
+export async function monthlyCentsAt(supabase: Client, organizationId: string, { item, subscription }: Pick<EditableSeats, 'item' | 'subscription'>, seats: number): Promise<number> {
+    const currency = currencyOf(subscription.currency)
+    const [tiers, proApps, machines] = await Promise.all([priceTiersOf(item, currency), proAppsMonthlyCents(supabase, organizationId, currency), machinesMonthlyCents(supabase, organizationId, currency)])
     if (!tiers) throw new Error(`The tiers of the white label price of organization ${organizationId} could not be read`)
     return tieredMonthlyCents(tiers, seats) + proApps + machines
 }
@@ -175,6 +185,7 @@ export async function monthlyCentsAt(supabase: Client, organizationId: string, i
 
 export type SeatsQuote = {
     seats: number
+    currency: Currency
     direction: 'up' | 'down' | 'same'
     // Paying now ends the free trial: `dueNowCents` is the whole first invoice.
     endsTrial: boolean
@@ -192,20 +203,27 @@ export async function quoteSeats(supabase: Client, organizationId: string, seats
     if (trialing && trial === 'refuse') throw new AppError('organizationTrialRunning')
     if (trialing || seats !== editable.seats) assertSeats(seats, editable.activeWorkspaces)
     const raises = seats > editable.seats
-    const [dueNowCents, monthlyCents] = await Promise.all([trialing ? trialEndDueCents(editable, seats) : raises ? raiseDueCents(editable, seats) : 0, monthlyCentsAt(supabase, organizationId, editable.item, seats)])
+    const [dueNowCents, monthlyCents] = await Promise.all([trialing ? trialEndDueCents(editable, seats) : raises ? raiseDueCents(editable, seats) : 0, monthlyCentsAt(supabase, organizationId, editable, seats)])
     const direction = trialing || raises ? 'up' : seats < editable.seats ? 'down' : 'same'
-    return { seats, direction, endsTrial: trialing, dueNowCents, nextMonthlyCents: monthlyCents, periodEnd: trialing ? null : editable.row.current_period_end }
+    return { seats, currency: currencyOf(editable.subscription.currency), direction, endsTrial: trialing, dueNowCents, nextMonthlyCents: monthlyCents, periodEnd: trialing ? null : editable.row.current_period_end }
 }
 
 function customerOf({ row, subscription }: EditableSeats): string | undefined {
     return row.stripe_customer_id ?? idOf(subscription.customer) ?? undefined
 }
 
-function previewRaise(editable: EditableSeats, quantity: number): Promise<Stripe.Invoice> {
+// The seats brought to `quantity`, with what was paid for the ones held before a change of currency taken off.
+function raiseOf({ subscription, item, seats }: EditableSeats, quantity: number): PaidTime {
+    const paidFor = { ...subscription, items: { ...subscription.items, data: subscription.items.data.map(each => (each.id === item.id ? { ...each, quantity: seats } : each)) } }
+    return withPaidTime(paidFor, [{ id: item.id, quantity }])
+}
+
+function previewRaise(editable: EditableSeats, items: Stripe.InvoiceCreatePreviewParams.SubscriptionDetails.Item[], paid: Partial<PaidTime['previewItems']> = {}): Promise<Stripe.Invoice> {
     return stripe.invoices.createPreview({
         customer: customerOf(editable),
         subscription: editable.subscription.id,
-        subscription_details: { items: [{ id: editable.item.id, quantity }], proration_behavior: 'always_invoice' },
+        subscription_details: { items, proration_behavior: 'always_invoice' },
+        ...paid,
     })
 }
 
@@ -213,10 +231,11 @@ function previewRaise(editable: EditableSeats, quantity: number): Promise<Stripe
 // places paid until the end of the month, so their part is taken off.
 async function raiseDueCents(editable: EditableSeats, seats: number): Promise<number> {
     if (editable.scheduled === null) {
-        const preview = await previewRaise(editable, seats)
+        const { items, previewItems } = raiseOf(editable, seats)
+        const preview = await previewRaise(editable, items, previewItems)
         return Math.max(preview.amount_due ?? preview.total, 0)
     }
-    const [target, paid] = await Promise.all([previewRaise(editable, seats), previewRaise(editable, editable.seats)])
+    const [target, paid] = await Promise.all([seats, editable.seats].map(quantity => previewRaise(editable, [{ id: editable.item.id, quantity }])))
     const credit = Math.min(target.starting_balance ?? 0, 0)
     return Math.max(target.total - paid.total + credit, 0)
 }
@@ -265,9 +284,10 @@ export async function payFromConsole(editable: EditableSeats, params: Stripe.Sub
 // leaves everything as it was. The quantity is first brought back to what is paid: from the lower one, a
 // subscription in Stripe's classic billing mode is charged again for the places in between. Under the lock.
 export async function raiseSeats(editable: EditableSeats, seats: number, paidBy: PaidBy): Promise<SeatsRaise> {
-    const { subscription, item, scheduled } = editable
+    const { subscription, scheduled } = editable
+    const { items, invoiceItems } = raiseOf(editable, seats)
     if (scheduled !== null) await setQuantity(editable, editable.seats, { [CUT_ON_HOLD_KEY]: String(scheduled) })
-    const params: Stripe.SubscriptionUpdateParams = { items: [{ id: item.id, quantity: seats }], proration_behavior: 'always_invoice', ...(scheduled !== null ? { metadata: { [CUT_ON_HOLD_KEY]: '' } } : {}) }
+    const params: Stripe.SubscriptionUpdateParams = { items, ...invoiceItems, proration_behavior: 'always_invoice', ...(scheduled !== null ? { metadata: { [CUT_ON_HOLD_KEY]: '' } } : {}) }
     try {
         if (paidBy === 'browser') return { paymentClientSecret: await payFromConsole(editable, params, editable.seats), chargedCents: 0 }
         const raised = await stripe.subscriptions.update(subscription.id, { ...params, payment_behavior: 'error_if_incomplete', expand: ['latest_invoice'] })

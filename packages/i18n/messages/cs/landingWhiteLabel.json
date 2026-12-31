@@ -274,7 +274,7 @@
         "items": {
             "seats": {
                 "question": "Je cena za místo, nebo za pracovní prostor?",
-                "answer": "Za prostor klienta, nikdy za místo: celý tým klienta vstupuje bez příplatku. {from} za prostor a měsíc při {min}, až {breakPrice} při {breakAt} a {floor} od {floorFrom}. Měsíčně, v USD, bez daně. Víc než {max}? Promluv s naším týmem."
+                "answer": "Za prostor klienta, nikdy za místo: celý tým klienta vstupuje bez příplatku. {from} za prostor a měsíc při {min}, až {breakPrice} při {breakAt} a {floor} od {floorFrom}. Měsíčně, v USD nebo EUR, bez daně. Víc než {max}? Promluv s naším týmem."
             },
             "oneClient": {
                 "question": "Můžu začít s jedním klientem?",

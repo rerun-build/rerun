@@ -12,7 +12,7 @@ const m = vi.hoisted(() => ({
 vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@rerun/cloud/engines', async importOriginal => ({ ...(await importOriginal<object>()), readMachine: m.readMachine, applyMachineSize: m.applyMachineSize }))
 vi.mock('@/ee/lib/billing/stripe', async importOriginal => ({ ...(await importOriginal<typeof import('@/ee/lib/billing/stripe')>()), stripe: (await import('@/ee/test/stripe-fake')).fakeStripe() }))
-vi.mock('@/lib/i18n/request-locale', () => ({ requestLocale: async () => 'en' }))
+vi.mock('@/lib/i18n/request-locale', () => ({ requestLocale: async () => 'en', requestTimeZone: async () => undefined }))
 
 const { stripe } = await import('@/ee/lib/billing/stripe')
 const { seatItemOf } = await import('@/ee/lib/billing/white-label')
@@ -28,10 +28,10 @@ let world: OrganizationWorld
 type Item = { id: string; price: string; quantity: number; kind?: string }
 
 const SEAT_PRICE = 'price_white_label'
-const priceOf = (id: string) => (id === SEAT_PRICE ? { id, billing_scheme: 'tiered', tiers: whiteLabelStripeTiers() } : { id })
+const priceOf = (id: string) => (id === SEAT_PRICE ? { id, currency: 'usd', billing_scheme: 'tiered', tiers: whiteLabelStripeTiers() } : { id })
 
 function subscription(items: Item[], fields: Record<string, unknown> = {}) {
-    return { id: 'sub_org', status: 'active', pending_update: null, items: { data: items.map(item => ({ id: item.id, price: priceOf(item.price), quantity: item.quantity, metadata: item.kind ? { kind: item.kind } : {} })) }, ...fields }
+    return { id: 'sub_org', status: 'active', currency: 'usd', pending_update: null, items: { data: items.map(item => ({ id: item.id, price: priceOf(item.price), quantity: item.quantity, metadata: item.kind ? { kind: item.kind } : {} })) }, ...fields }
 }
 
 const SEATS: Item = { id: 'si_seats', price: SEAT_PRICE, quantity: 3 }

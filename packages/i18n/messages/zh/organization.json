@@ -800,13 +800,13 @@
             "line": "{count, plural, other {<n></n> 个工作区}} × <price></price>",
             "total": "每月合计",
             "dueToday": "今日应付",
-            "terms": "以美元按月计费，不含税。首月费用今天扣款，可随时取消。",
-            "trialTerms": "免费 {days} 天，含 {count, plural, other {# 个客户工作区}}，需绑定银行卡。之后自 {date} 起按月以美元计费，不含税。在此之前取消，不会收取任何费用。",
+            "terms": "以{currency, select, eur {欧元} other {美元}}按月计费，不含税。首月费用今天扣款，可随时取消。",
+            "trialTerms": "免费 {days} 天，含 {count, plural, other {# 个客户工作区}}，需绑定银行卡。之后自 {date} 起按月以{currency, select, eur {欧元} other {美元}}计费，不含税。在此之前取消，不会收取任何费用。",
             "included": {
                 "brand": "您的标志、您的品牌色和您自己的域名",
                 "clients": "每个客户一个工作区和一台专属机器",
                 "team": "您的团队可进入每个客户工作区，客户看不到",
-                "credit": "模型积分单独购买，$20 起"
+                "credit": "模型积分单独购买，{price} 起"
             }
         },
         "owned": {

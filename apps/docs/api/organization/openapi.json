@@ -2128,6 +2128,22 @@
                                                 }
                                             ]
                                         },
+                                        "currency": {
+                                            "anyOf": [
+                                                {
+                                                    "description": "The currency of every amount beside it.",
+                                                    "enum": [
+                                                        "usd",
+                                                        "eur"
+                                                    ],
+                                                    "type": "string"
+                                                },
+                                                {
+                                                    "type": "null"
+                                                }
+                                            ],
+                                            "description": "The currency the organization pays in, and of every amount here."
+                                        },
                                         "maxWorkspaces": {
                                             "description": "The most you can buy without talking to Rerun's team.",
                                             "maximum": 9007199254740991,
@@ -2137,7 +2153,6 @@
                                         "monthlyCents": {
                                             "anyOf": [
                                                 {
-                                                    "description": "US cents.",
                                                     "maximum": 9007199254740991,
                                                     "minimum": -9007199254740991,
                                                     "type": "integer"
@@ -2146,7 +2161,7 @@
                                                     "type": "null"
                                                 }
                                             ],
-                                            "description": "What you pay a month, Pro apps and larger machines included, in US cents before tax."
+                                            "description": "What you pay a month, Pro apps and larger machines included, in cents before tax."
                                         },
                                         "paidWorkspaces": {
                                             "description": "The client workspaces you pay for: creating past it answers `workspace_limit_reached`. During the free trial, the count its first invoice bills.",
@@ -2207,7 +2222,6 @@
                                         "workspaceCents": {
                                             "anyOf": [
                                                 {
-                                                    "description": "US cents.",
                                                     "maximum": 9007199254740991,
                                                     "minimum": -9007199254740991,
                                                     "type": "integer"
@@ -2216,7 +2230,7 @@
                                                     "type": "null"
                                                 }
                                             ],
-                                            "description": "What each workspace costs a month at this count, in US cents before tax."
+                                            "description": "What each workspace costs a month at this count, in cents before tax."
                                         }
                                     },
                                     "required": [
@@ -2224,6 +2238,7 @@
                                         "paidWorkspaces",
                                         "activeWorkspaces",
                                         "scheduled",
+                                        "currency",
                                         "workspaceCents",
                                         "monthlyCents",
                                         "periodEnd",
@@ -2374,6 +2389,22 @@
                                                         }
                                                     ]
                                                 },
+                                                "currency": {
+                                                    "anyOf": [
+                                                        {
+                                                            "description": "The currency of every amount beside it.",
+                                                            "enum": [
+                                                                "usd",
+                                                                "eur"
+                                                            ],
+                                                            "type": "string"
+                                                        },
+                                                        {
+                                                            "type": "null"
+                                                        }
+                                                    ],
+                                                    "description": "The currency the organization pays in, and of every amount here."
+                                                },
                                                 "maxWorkspaces": {
                                                     "description": "The most you can buy without talking to Rerun's team.",
                                                     "maximum": 9007199254740991,
@@ -2383,7 +2414,6 @@
                                                 "monthlyCents": {
                                                     "anyOf": [
                                                         {
-                                                            "description": "US cents.",
                                                             "maximum": 9007199254740991,
                                                             "minimum": -9007199254740991,
                                                             "type": "integer"
@@ -2392,7 +2422,7 @@
                                                             "type": "null"
                                                         }
                                                     ],
-                                                    "description": "What you pay a month, Pro apps and larger machines included, in US cents before tax."
+                                                    "description": "What you pay a month, Pro apps and larger machines included, in cents before tax."
                                                 },
                                                 "paidWorkspaces": {
                                                     "description": "The client workspaces you pay for: creating past it answers `workspace_limit_reached`. During the free trial, the count its first invoice bills.",
@@ -2453,7 +2483,6 @@
                                                 "workspaceCents": {
                                                     "anyOf": [
                                                         {
-                                                            "description": "US cents.",
                                                             "maximum": 9007199254740991,
                                                             "minimum": -9007199254740991,
                                                             "type": "integer"
@@ -2462,7 +2491,7 @@
                                                             "type": "null"
                                                         }
                                                     ],
-                                                    "description": "What each workspace costs a month at this count, in US cents before tax."
+                                                    "description": "What each workspace costs a month at this count, in cents before tax."
                                                 }
                                             },
                                             "required": [
@@ -2470,6 +2499,7 @@
                                                 "paidWorkspaces",
                                                 "activeWorkspaces",
                                                 "scheduled",
+                                                "currency",
                                                 "workspaceCents",
                                                 "monthlyCents",
                                                 "periodEnd",
@@ -2480,7 +2510,7 @@
                                             "type": "object"
                                         },
                                         "chargedCents": {
-                                            "description": "What your card was charged by this call, in US cents.",
+                                            "description": "What your card was charged by this call, in cents of `billing.currency`.",
                                             "maximum": 9007199254740991,
                                             "minimum": -9007199254740991,
                                             "type": "integer"
@@ -2557,14 +2587,22 @@
                                             ],
                                             "type": "string"
                                         },
+                                        "currency": {
+                                            "description": "The currency of every amount beside it.",
+                                            "enum": [
+                                                "usd",
+                                                "eur"
+                                            ],
+                                            "type": "string"
+                                        },
                                         "dueNowCents": {
-                                            "description": "Charged to your card if you set this count now, prorated and tax included, in US cents. 0 for a lower count.",
+                                            "description": "Charged to your card if you set this count now, prorated and tax included, in cents. 0 for a lower count.",
                                             "maximum": 9007199254740991,
                                             "minimum": -9007199254740991,
                                             "type": "integer"
                                         },
                                         "monthlyCents": {
-                                            "description": "What you would pay a month, Pro apps and larger machines included, in US cents before tax.",
+                                            "description": "What you would pay a month, Pro apps and larger machines included, in cents before tax.",
                                             "maximum": 9007199254740991,
                                             "minimum": -9007199254740991,
                                             "type": "integer"
@@ -2585,6 +2623,7 @@
                                     "required": [
                                         "workspaces",
                                         "change",
+                                        "currency",
                                         "dueNowCents",
                                         "monthlyCents",
                                         "startsAt"
@@ -2717,6 +2756,22 @@
                                                         }
                                                     ]
                                                 },
+                                                "currency": {
+                                                    "anyOf": [
+                                                        {
+                                                            "description": "The currency of every amount beside it.",
+                                                            "enum": [
+                                                                "usd",
+                                                                "eur"
+                                                            ],
+                                                            "type": "string"
+                                                        },
+                                                        {
+                                                            "type": "null"
+                                                        }
+                                                    ],
+                                                    "description": "The currency the organization pays in, and of every amount here."
+                                                },
                                                 "maxWorkspaces": {
                                                     "description": "The most you can buy without talking to Rerun's team.",
                                                     "maximum": 9007199254740991,
@@ -2726,7 +2781,6 @@
                                                 "monthlyCents": {
                                                     "anyOf": [
                                                         {
-                                                            "description": "US cents.",
                                                             "maximum": 9007199254740991,
                                                             "minimum": -9007199254740991,
                                                             "type": "integer"
@@ -2735,7 +2789,7 @@
                                                             "type": "null"
                                                         }
                                                     ],
-                                                    "description": "What you pay a month, Pro apps and larger machines included, in US cents before tax."
+                                                    "description": "What you pay a month, Pro apps and larger machines included, in cents before tax."
                                                 },
                                                 "paidWorkspaces": {
                                                     "description": "The client workspaces you pay for: creating past it answers `workspace_limit_reached`. During the free trial, the count its first invoice bills.",
@@ -2796,7 +2850,6 @@
                                                 "workspaceCents": {
                                                     "anyOf": [
                                                         {
-                                                            "description": "US cents.",
                                                             "maximum": 9007199254740991,
                                                             "minimum": -9007199254740991,
                                                             "type": "integer"
@@ -2805,7 +2858,7 @@
                                                             "type": "null"
                                                         }
                                                     ],
-                                                    "description": "What each workspace costs a month at this count, in US cents before tax."
+                                                    "description": "What each workspace costs a month at this count, in cents before tax."
                                                 }
                                             },
                                             "required": [
@@ -2813,6 +2866,7 @@
                                                 "paidWorkspaces",
                                                 "activeWorkspaces",
                                                 "scheduled",
+                                                "currency",
                                                 "workspaceCents",
                                                 "monthlyCents",
                                                 "periodEnd",
@@ -2823,7 +2877,7 @@
                                             "type": "object"
                                         },
                                         "chargedCents": {
-                                            "description": "What your card was charged by this call, in US cents.",
+                                            "description": "What your card was charged by this call, in cents of `billing.currency`.",
                                             "maximum": 9007199254740991,
                                             "minimum": -9007199254740991,
                                             "type": "integer"

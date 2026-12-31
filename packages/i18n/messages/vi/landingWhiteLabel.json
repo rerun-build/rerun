@@ -274,7 +274,7 @@
         "items": {
             "seats": {
                 "question": "Giá tính theo ghế hay workspace?",
-                "answer": "Theo workspace khách, không theo ghế: cả đội của khách vào không tốn thêm. {from} mỗi workspace/tháng ở {min}, còn {breakPrice} ở {breakAt} và {floor} từ {floorFrom}. Theo tháng, USD, chưa thuế. Cần hơn {max}? Trao đổi với đội chúng tôi."
+                "answer": "Theo workspace khách, không theo ghế: cả đội của khách vào không tốn thêm. {from} mỗi workspace/tháng ở {min}, còn {breakPrice} ở {breakAt} và {floor} từ {floorFrom}. Theo tháng, USD hoặc EUR, chưa thuế. Cần hơn {max}? Trao đổi với đội chúng tôi."
             },
             "oneClient": {
                 "question": "Tôi bắt đầu với một khách được không?",

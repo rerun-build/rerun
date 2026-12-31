@@ -274,7 +274,7 @@
         "items": {
             "seats": {
                 "question": "Harganya per kursi atau per workspace?",
-                "answer": "Per workspace klien, tak pernah per kursi: seluruh tim klien masuk tanpa biaya tambahan. {from} per workspace per bulan untuk {min}, turun ke {breakPrice} di {breakAt} dan {floor} mulai {floorFrom}. Bulanan, USD, belum pajak. Butuh lebih dari {max}? Hubungi tim kami."
+                "answer": "Per workspace klien, tak pernah per kursi: seluruh tim klien masuk tanpa biaya tambahan. {from} per workspace per bulan untuk {min}, turun ke {breakPrice} di {breakAt} dan {floor} mulai {floorFrom}. Bulanan, USD atau EUR, belum pajak. Butuh lebih dari {max}? Hubungi tim kami."
             },
             "oneClient": {
                 "question": "Bisa mulai dengan satu klien?",

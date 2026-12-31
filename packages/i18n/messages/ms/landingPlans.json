@@ -421,7 +421,7 @@
             },
             "whiteLabelCost": {
                 "question": "Berapa harga white label?",
-                "answer": "Setiap ruang kerja pelanggan, sebulan, mulai {min} ruang kerja: {from} setiap satu pada {min} ({minTotal} sebulan), turun ke {breakPrice} pada {breakAt}, kemudian {floor} mulai {floorFrom}. Lebih {max}, hubungi kami. Tak pernah ikut pengguna. Bulanan sahaja, USD sebelum cukai."
+                "answer": "Setiap ruang kerja pelanggan, sebulan, mulai {min} ruang kerja: {from} setiap satu pada {min} ({minTotal} sebulan), turun ke {breakPrice} pada {breakAt}, kemudian {floor} mulai {floorFrom}. Lebih {max}, hubungi kami. Tak pernah ikut pengguna. Bulanan sahaja, USD atau EUR sebelum cukai."
             },
             "whiteLabelTrial": {
                 "question": "Boleh cuba, atau mula dengan seorang pelanggan?",

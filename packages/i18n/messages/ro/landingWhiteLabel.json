@@ -274,7 +274,7 @@
         "items": {
             "seats": {
                 "question": "Prețul e per loc sau per spațiu de lucru?",
-                "answer": "Per spațiu client, niciodată per loc: toată echipa clientului intră fără costuri. {from} pe spațiu pe lună la {min}, {breakPrice} la {breakAt} și {floor} de la {floorFrom}. Lunar, în USD, fără taxe. Peste {max}? Vorbiți cu echipa noastră."
+                "answer": "Per spațiu client, niciodată per loc: toată echipa clientului intră fără costuri. {from} pe spațiu pe lună la {min}, {breakPrice} la {breakAt} și {floor} de la {floorFrom}. Lunar, în USD sau EUR, fără taxe. Peste {max}? Vorbiți cu echipa noastră."
             },
             "oneClient": {
                 "question": "Pot începe cu un singur client?",

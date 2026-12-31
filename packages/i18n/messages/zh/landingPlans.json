@@ -421,7 +421,7 @@
             },
             "whiteLabelCost": {
                 "question": "白标多少钱？",
-                "answer": "按客户工作区按月计费，{min} 个起：{min} 个时每个 {from}（每月 {minTotal}），{breakAt} 个时降至每个 {breakPrice}，{floorFrom} 个起 {floor}。超过 {max} 个请联系我们。绝不按席位。仅按月，美元不含税。"
+                "answer": "按客户工作区按月计费，{min} 个起：{min} 个时每个 {from}（每月 {minTotal}），{breakAt} 个时降至每个 {breakPrice}，{floorFrom} 个起 {floor}。超过 {max} 个请联系我们。绝不按席位。仅按月，美元或欧元不含税。"
             },
             "whiteLabelTrial": {
                 "question": "能试用或只从一个客户开始吗？",

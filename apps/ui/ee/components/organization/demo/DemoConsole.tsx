@@ -82,7 +82,7 @@ function pageOfHref(href: string): Page | null | 'inert' {
 // A change of seats priced as Stripe would, about: the raise prorated on the ten days left of the month.
 const quoteOf = (seats: number): SeatsQuote => {
     const up = seats > BILLING_SEATS
-    return { seats, direction: up ? 'up' : 'down', endsTrial: false, dueNowCents: up ? Math.round(((whiteLabelMonthlyCents(seats) - whiteLabelMonthlyCents(BILLING_SEATS)) * 10) / 31) : 0, nextMonthlyCents: whiteLabelMonthlyCents(seats), periodEnd: DEMO_PERIOD_END }
+    return { seats, currency: 'usd', direction: up ? 'up' : 'down', endsTrial: false, dueNowCents: up ? Math.round(((whiteLabelMonthlyCents(seats) - whiteLabelMonthlyCents(BILLING_SEATS)) * 10) / 31) : 0, nextMonthlyCents: whiteLabelMonthlyCents(seats), periodEnd: DEMO_PERIOD_END }
 }
 
 const noop = () => {}
@@ -243,7 +243,7 @@ export function DemoConsole({ invitation, fontCatalog }: { invitation: string; f
                     {page.kind === 'team' && <TeamView people={TEAM} invitations={[]} block={null} onInvite={ok} onRoleChange={noop} onRemove={noop} onRevoke={noop} />}
                     {page.kind === 'brand' && <BrandView fields={BRAND_FIELDS} brand={BRAND} iconUrl={BRAND.iconUrl} coworkerImages={[]} chiefOfStaffImageUrl={null} pictures={BRAND_PICTURES} block={null} onSave={ok} />}
                     {page.kind === 'apps' && <AppsView state={APPS} brand={BRAND} brandHref={HREFS.brand ?? CONSOLE_HOME} pending={null} onBuy={noop} />}
-                    {page.kind === 'billing' && <BillingView billing={BILLING} block={null} onQuote={async seats => ({ ok: true as const, quote: quoteOf(seats) })} onChangeSeats={ok} onPortal={ok} onKeep={ok} onKeepSeats={ok} onAutoTopUp={ok} onRenew={ok} />}
+                    {page.kind === 'billing' && <BillingView billing={BILLING} block={null} onQuote={async seats => ({ ok: true as const, quote: quoteOf(seats) })} onChangeSeats={ok} onPortal={ok} onKeep={ok} onKeepSeats={ok} onAutoTopUp={ok} onRenew={ok} onCurrency={ok} />}
                     {page.kind === 'roles' && <RolesView roles={ROLES} workspaces={workspaces} features={FULL_ACCESS} block={null} onCreate={noop} onChange={noop} onDelete={noop} />}
                     {page.kind === 'api' && <ApiView restUrl={`${APP_URL}${ORGANIZATION_API_BASE}`} mcpUrl={`${APP_URL}${ORGANIZATION_MCP_PATH}`} serverName={SERVER_NAME} keys={API_KEYS} block={null} revokeBlock={null} onCreate={async () => ({ ok: true as const, key: 'rko_demo' })} onRevoke={noop} />}
                 </OrganizationShell>

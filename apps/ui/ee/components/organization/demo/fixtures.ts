@@ -178,6 +178,9 @@ export const DEMO_PERIOD_END = daysAgo(-10, 0)
 export const BILLING: OrganizationBilling = {
     mode: 'stripe',
     status: 'active',
+    currency: 'usd',
+    pendingCurrency: null,
+    currencyLock: null,
     seats: MAX_WORKSPACES,
     activeWorkspaces: WORKSPACES.length,
     workspaceCents: whiteLabelWorkspaceCents(MAX_WORKSPACES),

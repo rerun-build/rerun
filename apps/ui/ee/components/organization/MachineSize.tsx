@@ -1,5 +1,6 @@
 'use client'
 
+import { useCurrency } from '@rerun/ui/forms'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 
@@ -34,6 +35,7 @@ export type MachineResize = {
 type ResizeProps = { workspaceName: string; resize: MachineResize; reason?: string }
 
 function useResizeDraft({ resize, reason }: ResizeProps) {
+    const { currency } = useCurrency()
     const t = useTranslations('organization.machine.size')
     const tSize = useTranslations('billing.machine.sizes')
     const [size, setSize] = useState<MachineSize>(resize.current)
@@ -45,7 +47,7 @@ function useResizeDraft({ resize, reason }: ResizeProps) {
     )
     const lockedReason = reason ?? (resize.resizing ? t('resizing') : undefined)
     const direction = compareMachineSizes(size, resize.current)
-    const deltaCents = machinePriceCents(size) - machinePriceCents(resize.current)
+    const deltaCents = machinePriceCents(size, 'monthly', currency) - machinePriceCents(resize.current, 'monthly', currency)
     const money = useMoney()
     const impact = direction === 0 ? null : [
         { label: t('rows.organization'), value: t(deltaCents >= 0 ? 'cost.more' : 'cost.less', { amount: money(Math.abs(deltaCents)) }) },

@@ -461,7 +461,7 @@
             },
             "whiteLabelCost": {
                 "question": "How much does the white label cost?",
-                "answer": "Per client workspace, per month, from {min} workspaces: {from} each at {min} ({minTotal} a month), down to {breakPrice} each at {breakAt}, then {floor} each from {floorFrom}. Above {max}, talk to us. Never per seat. Monthly only, USD before tax."
+                "answer": "Per client workspace, per month, from {min} workspaces: {from} each at {min} ({minTotal} a month), down to {breakPrice} each at {breakAt}, then {floor} each from {floorFrom}. Above {max}, talk to us. Never per seat. Monthly only, in US dollars or euros, before tax."
             },
             "whiteLabelTrial": {
                 "question": "Can I try it, or start with one client?",

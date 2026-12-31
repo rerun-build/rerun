@@ -136,8 +136,8 @@ Four operations, for the keys of an owner only:
 
 | Operation | What it does |
 | --- | --- |
-| `GET /organization/billing` | What you pay for: `paidWorkspaces`, `activeWorkspaces`, the lower number to come (`scheduled`), the price, the end of the month paid and the auto top-up |
-| `GET /organization/billing/quote?workspaces=15` | What another number costs: `dueNowCents` charged now, `monthlyCents` every month. Changes nothing |
+| `GET /organization/billing` | What you pay for: `paidWorkspaces`, `activeWorkspaces`, the lower number to come (`scheduled`), the price and its `currency` (`usd` or `eur`), the end of the month paid and the auto top-up |
+| `GET /organization/billing/quote?workspaces=15` | What another number costs: `dueNowCents` charged now, `monthlyCents` every month, in cents of `currency`. Changes nothing |
 | `PUT /organization/billing/workspaces` | Sets the number, as a total: `{ "workspaces": 15 }` |
 | `PATCH /organization/billing/auto-top-up` | Turns the auto top-up on or off, or changes it: `{ "enabled": true, "threshold": 2, "batch": 5, "max": 40 }`. A field left out keeps its value |
 

@@ -1,6 +1,6 @@
 'use server'
 
-import { ADDON_MAX_QUANTITIES, linkTokenSchema, ORGANIZATION_API_ACCESS, ORGANIZATION_CREDIT_MAX_USD, ORGANIZATION_CREDIT_MIN_USD, THEME_FONT_ROLES, updateOrganizationModelsSchema, updateWorkspaceModelsSchema, templateKeepOffSchema, type OrganizationTheme, workspaceSettingsSchema, type OrganizationModels, type RerunTier, type TemplateKeepOff, type UpdateOrganizationModels, type UpdateWorkspaceModels, type WorkspaceSettings, type WorkspaceRoleEntry } from '@rerun/contracts'
+import { ADDON_MAX_QUANTITIES, CURRENCIES, linkTokenSchema, ORGANIZATION_API_ACCESS, ORGANIZATION_CREDIT_MAX_USD, ORGANIZATION_CREDIT_MIN_USD, THEME_FONT_ROLES, updateOrganizationModelsSchema, updateWorkspaceModelsSchema, templateKeepOffSchema, type Currency, type OrganizationTheme, workspaceSettingsSchema, type OrganizationModels, type RerunTier, type TemplateKeepOff, type UpdateOrganizationModels, type UpdateWorkspaceModels, type WorkspaceSettings, type WorkspaceRoleEntry } from '@rerun/contracts'
 import { getLocale } from 'next-intl/server'
 import { z } from 'zod'
 
@@ -57,7 +57,7 @@ const teamRoleSchema = z.enum(['owner', 'admin'])
 const creditChangeSchema = z.object({ workspaceId: workspaceIdSchema, credits: z.number().int().min(1).max(MAX_CREDITS_PER_MOVEMENT), requestId: uuidSchema })
 const startingCreditSchema = creditChangeSchema.omit({ workspaceId: true }).optional()
 const hostnameSchema = z.string().max(300)
-const creditPurchaseSchema = z.object({ dollars: z.number().int().min(ORGANIZATION_CREDIT_MIN_USD).max(ORGANIZATION_CREDIT_MAX_USD), workspaceId: workspaceIdSchema.optional() })
+const creditPurchaseSchema = z.object({ dollars: z.number().int().min(ORGANIZATION_CREDIT_MIN_USD).max(ORGANIZATION_CREDIT_MAX_USD), workspaceId: workspaceIdSchema.optional(), currency: z.enum(CURRENCIES).optional() })
 const stripeIdSchema = z.string().trim().min(1).max(200)
 const seqSchema = z.number().int().positive().optional()
 const proAppSlotSchema = z.number().int().min(0).max(ADDON_MAX_QUANTITIES.whatsapp_slot)
@@ -262,7 +262,7 @@ export async function takeBackOrganizationCreditAction(change: { workspaceId: nu
 }
 
 // Paid on Stripe: the credit lands in the reserve once the payment succeeds, never here.
-export async function buyOrganizationCreditAction(purchase: { dollars: number; workspaceId?: number }): Promise<Result<{ url: string }>> {
+export async function buyOrganizationCreditAction(purchase: { dollars: number; workspaceId?: number; currency?: Currency }): Promise<Result<{ url: string }>> {
     try {
         const ctx = await requireActiveOrganization()
         return { ok: true, url: await createOrganizationCreditCheckout(ctx, creditPurchaseSchema.parse(purchase)) }

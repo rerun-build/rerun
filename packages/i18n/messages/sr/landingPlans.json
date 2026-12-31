@@ -421,7 +421,7 @@
             },
             "whiteLabelCost": {
                 "question": "Колико кошта white label?",
-                "answer": "По клијентском простору, месечно, од {min} простора: {from} по простору за {min} ({minTotal} месечно), до {breakPrice} за {breakAt}, затим {floor} од {floorFrom}. Преко {max}, јави нам се. Никад по месту. Само месечно, USD без пореза."
+                "answer": "По клијентском простору, месечно, од {min} простора: {from} по простору за {min} ({minTotal} месечно), до {breakPrice} за {breakAt}, затим {floor} од {floorFrom}. Преко {max}, јави нам се. Никад по месту. Само месечно, USD или EUR без пореза."
             },
             "whiteLabelTrial": {
                 "question": "Могу ли да пробам или кренем с једним клијентом?",

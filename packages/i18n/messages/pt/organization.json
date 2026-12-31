@@ -800,13 +800,13 @@
             "line": "{count, plural, one {<n></n> workspace} other {<n></n> workspaces}} × <price></price>",
             "total": "Total por mês",
             "dueToday": "A pagar hoje",
-            "terms": "Cobrado mensalmente em dólares americanos, sem impostos. Primeiro mês cobrado hoje, cancele quando quiser.",
-            "trialTerms": "Grátis por {days} dias com {count, plural, one {# workspace de cliente} other {# workspaces de clientes}}, cartão obrigatório. Depois cobrado todo mês em dólares americanos a partir de {date}, sem impostos. Cancele antes e nada é cobrado.",
+            "terms": "Cobrado mensalmente em {currency, select, eur {euros} other {dólares americanos}}, sem impostos. Primeiro mês cobrado hoje, cancele quando quiser.",
+            "trialTerms": "Grátis por {days} dias com {count, plural, one {# workspace de cliente} other {# workspaces de clientes}}, cartão obrigatório. Depois cobrado todo mês em {currency, select, eur {euros} other {dólares americanos}} a partir de {date}, sem impostos. Cancele antes e nada é cobrado.",
             "included": {
                 "brand": "Seu logo, sua cor e seu próprio domínio",
                 "clients": "Um workspace e uma máquina privada por cliente",
                 "team": "Sua equipe em cada workspace de cliente, invisível para ele",
-                "credit": "Crédito de modelos comprado à parte, a partir de $20"
+                "credit": "Crédito de modelos comprado à parte, a partir de {price}"
             }
         },
         "owned": {

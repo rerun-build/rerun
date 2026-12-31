@@ -1,8 +1,9 @@
 'use client'
 
 import { BorderBeam } from '@rerun/ui'
-import { creditsFromUsd, formatAmount, ORGANIZATION_CREDIT_DEFAULT_USD, ORGANIZATION_CREDIT_MAX_USD, ORGANIZATION_CREDIT_MIN_USD, ORGANIZATION_CREDIT_PACKS_USD, PLAN_CURRENCY } from '@rerun/contracts'
+import { creditPriceCents, creditsFromUsd, ORGANIZATION_CREDIT_DEFAULT_USD, ORGANIZATION_CREDIT_MAX_USD, ORGANIZATION_CREDIT_MIN_USD, ORGANIZATION_CREDIT_PACKS_USD, type Currency } from '@rerun/contracts'
 import { formatNumber } from '@rerun/i18n/format'
+import { useCurrency } from '@rerun/ui/forms'
 import { useLocale, useTranslations } from 'next-intl'
 import { useRef, useState, type ReactNode } from 'react'
 import { toast } from 'sonner'
@@ -12,19 +13,20 @@ import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogFooter } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
+import { PriceLine } from '@/ee/components/dialogs/billing/parts'
 import { useErrorText } from '@/hooks/useErrorText'
 import { CoinsIcon, LockIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 
 import type { ConsoleResult } from './types'
 import { useHeldDialog, type Hold } from './useHeldDialog'
+import { useMoney } from './useMoney'
 
 type Pack = (typeof ORGANIZATION_CREDIT_PACKS_USD)[number] | 'other'
 
 // Leaves for Stripe when it answers: what it resolves with is only ever a refusal.
-export type BuyCredit = (dollars: number) => Promise<ConsoleResult>
-
-const usd = (dollars: number) => formatAmount(dollars * 100, PLAN_CURRENCY)
+// `dollars` counts the credit, whatever the currency it is paid in.
+export type BuyCredit = (dollars: number, currency: Currency) => Promise<ConsoleResult>
 
 export function BuyCreditDialog({ open, onOpenChange, onBuy }: { open: boolean; onOpenChange: (open: boolean) => void; onBuy: BuyCredit }) {
     const dialog = useHeldDialog(onOpenChange)
@@ -41,6 +43,9 @@ function BuyCreditForm({ onBuy, hold, onClose }: { onBuy: BuyCredit; hold: Hold;
     const t = useTranslations('organization.credit.buy')
     const locale = useLocale()
     const errorText = useErrorText()
+    const { currency } = useCurrency()
+    const money = useMoney()
+    const priceOf = (dollars: number) => money(creditPriceCents(dollars, currency))
     const [pack, setPack] = useState<Pack>(ORGANIZATION_CREDIT_DEFAULT_USD)
     const [custom, setCustom] = useState<number>(ORGANIZATION_CREDIT_MIN_USD)
     const [sending, setSending] = useState(false)
@@ -48,13 +53,13 @@ function BuyCreditForm({ onBuy, hold, onClose }: { onBuy: BuyCredit; hold: Hold;
     const sendingNow = useRef(false)
 
     const dollars = pack === 'other' ? custom : pack
-    const reason = dollars < ORGANIZATION_CREDIT_MIN_USD ? t('atLeast', { price: usd(ORGANIZATION_CREDIT_MIN_USD) }) : dollars > ORGANIZATION_CREDIT_MAX_USD ? t('atMost', { price: usd(ORGANIZATION_CREDIT_MAX_USD) }) : undefined
+    const reason = dollars < ORGANIZATION_CREDIT_MIN_USD ? t('atLeast', { price: priceOf(ORGANIZATION_CREDIT_MIN_USD) }) : dollars > ORGANIZATION_CREDIT_MAX_USD ? t('atMost', { price: priceOf(ORGANIZATION_CREDIT_MAX_USD) }) : undefined
 
     const pay = async () => {
         if (reason || sendingNow.current) return
         sendingNow.current = true
         setSending(true)
-        const result = await hold(() => onBuy(dollars))
+        const result = await hold(() => onBuy(dollars, currency))
         if (result.ok) return
         sendingNow.current = false
         setSending(false)
@@ -64,11 +69,12 @@ function BuyCreditForm({ onBuy, hold, onClose }: { onBuy: BuyCredit; hold: Hold;
     return (
         <>
             <DialogHeaderBar icon={CoinsIcon} title={t('title')} description={t('description')} />
+            <PriceLine locked={sending} />
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                 {ORGANIZATION_CREDIT_PACKS_USD.map(price => (
-                    <Choice key={price} picked={pack === price} disabled={sending} onPick={() => setPack(price)} title={usd(price)} subtitle={t('credits', { count: creditsFromUsd(price) })} />
+                    <Choice key={price} picked={pack === price} disabled={sending} onPick={() => setPack(price)} title={priceOf(price)} subtitle={t('credits', { count: creditsFromUsd(price) })} />
                 ))}
-                <Choice picked={pack === 'other'} disabled={sending} onPick={() => setPack('other')} title={t('other')} subtitle={t('from', { price: usd(ORGANIZATION_CREDIT_MIN_USD) })}>
+                <Choice picked={pack === 'other'} disabled={sending} onPick={() => setPack('other')} title={t('other')} subtitle={t('from', { price: priceOf(ORGANIZATION_CREDIT_MIN_USD) })}>
                     {pack === 'other' && (
                         <span className="relative mt-1 block">
                             <span aria-hidden className="pointer-events-none absolute start-2.5 top-1/2 -translate-y-1/2 text-sm text-muted-foreground">
@@ -92,7 +98,7 @@ function BuyCreditForm({ onBuy, hold, onClose }: { onBuy: BuyCredit; hold: Hold;
             </div>
             <div className="space-y-2 text-sm">
                 <Row label={t('goesToReserve')} value={t('credits', { count: creditsFromUsd(dollars) })} />
-                <Row label={t('dueToday')} value={usd(dollars)} strong />
+                <Row label={t('dueToday')} value={priceOf(dollars)} strong />
                 <p className="text-xs text-muted-foreground">{t('footnote')}</p>
             </div>
             <DialogFooter>
@@ -102,7 +108,7 @@ function BuyCreditForm({ onBuy, hold, onClose }: { onBuy: BuyCredit; hold: Hold;
                 <TooltipDisabledReason reason={reason} className="max-sm:w-full">
                     <Button type="button" loading={sending} disabled={!!reason} onClick={pay} className="max-sm:w-full">
                         <LockIcon />
-                        {t('pay', { price: usd(dollars) })}
+                        {t('pay', { price: priceOf(dollars) })}
                     </Button>
                 </TooltipDisabledReason>
             </DialogFooter>

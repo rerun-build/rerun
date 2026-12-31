@@ -1,9 +1,10 @@
 'use client'
 
 import NumberFlow from '@number-flow/react'
-import { AMOUNT_LOCALE, TRIAL_DAYS, trialEndDate, WHITE_LABEL_MIN_WORKSPACES, WHITE_LABEL_TIERS, WHITE_LABEL_TRIAL_WORKSPACES, whiteLabelMonthlyCents, whiteLabelWorkspaceCents } from '@rerun/contracts'
+import { AMOUNT_LOCALE, creditPriceCents, ORGANIZATION_CREDIT_MIN_USD, TRIAL_DAYS, trialEndDate, WHITE_LABEL_MIN_WORKSPACES, WHITE_LABEL_TRIAL_WORKSPACES, whiteLabelMonthlyCents, whiteLabelWorkspaceCents, type Currency } from '@rerun/contracts'
 import { longDate } from '@rerun/i18n/format'
 import { ExpertAvatar, initialsFromName } from '@rerun/ui/experts'
+import { CurrencyPicker, CurrencyProvider, useCurrency } from '@rerun/ui/forms'
 import { Logo } from '@rerun/ui/logo'
 import { Badge, GlassStatus, useScrollFade } from '@rerun/ui/primitives'
 import { StepTransition, useStepDirection } from '@rerun/ui/steps'
@@ -17,12 +18,13 @@ import { Field } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { OnboardingPanel } from '@/components/onboarding/panels/OnboardingPanel'
-import { CountFlow, UsdFlow } from '@/ee/components/dialogs/billing/parts'
+import { CountFlow, PriceLine, UsdFlow } from '@/ee/components/dialogs/billing/parts'
 import { clampWorkspaces } from '@/ee/lib/organizations/agency-offer'
 import type { PreviewTheme } from '@/ee/lib/organizations/console-routes'
 import { isOrganizationName, ORGANIZATION_NAME_MAX } from '@/ee/lib/organizations/names'
 import { suggestSlug } from '@/ee/lib/organizations/slugs'
 import { useErrorText } from '@/hooks/useErrorText'
+import { usePriceText } from '@/hooks/usePriceText'
 import { ArrowLeftIcon, CheckIcon, XIcon } from '@/lib/icons'
 import { landingUrl } from '@/lib/site'
 import { cn } from '@/lib/utils'
@@ -52,8 +54,9 @@ type StartViewProps = {
     payment: ReactNode
     // Null until Stripe's session has loaded: the payment cannot be confirmed before.
     charge: StripeCharge | null
-    // From the brand step to the payment: the payment is prepared with what was chosen.
-    onContinue: (values: StartValues, look: StartLook) => Promise<ConsoleResult>
+    // From the brand step to the payment, and again when another currency is picked there: the payment is
+    // prepared with what was chosen.
+    onContinue: (values: StartValues, look: StartLook, currency: Currency) => Promise<ConsoleResult>
     onAcceptTerms: () => Promise<ConsoleResult>
     // `email`: typed on the page by an account that has no address of its own (one born from a phone).
     onStart: (values: StartValues, payer: { email: string | null }) => Promise<ConsoleResult>
@@ -67,6 +70,7 @@ export function StartView({ initial, rootDomain, email, closeHref, payment, char
     const t = useTranslations('organization.start')
     const tBrand = useTranslations('organization.start.brand')
     const errorText = useErrorText()
+    const { currency, setCurrency } = useCurrency()
     const [name, setName] = useState(initial.name)
     const [workspaces, setWorkspaces] = useState(clampWorkspaces(initial.workspaces))
     const [accepted, setAccepted] = useState(false)
@@ -94,6 +98,25 @@ export function StartView({ initial, rootDomain, email, closeHref, payment, char
     const reason = missing ? t(`missing.${missing}`) : undefined
     const cta = beforePayment ? t('next') : t(initial.trial ? 'submitTrial' : 'subscribe')
 
+    const values = { name: name.trim(), workspaces, trial: initial.trial }
+    const prepare = (paidIn: Currency) => onContinue(values, { color: look.color, icon: look.icon?.file ?? null }, paidIn)
+
+    // A payment is sold in one currency: on that step, picking the other prepares a new one, whose terms are
+    // ticked again.
+    const pickCurrency = async (picked: Currency) => {
+        if (startingNow.current) return
+        setCurrency?.(picked)
+        if (beforePayment) return
+        startingNow.current = true
+        setStarting(true)
+        setAccepted(false)
+        setError(null)
+        const result = await prepare(picked)
+        startingNow.current = false
+        setStarting(false)
+        if (!result.ok) setError(errorText(result))
+    }
+
     const submit = async (event: FormEvent) => {
         event.preventDefault()
         if (!ready || startingNow.current) return
@@ -101,8 +124,7 @@ export function StartView({ initial, rootDomain, email, closeHref, payment, char
         startingNow.current = true
         setStarting(true)
         setError(null)
-        const values = { name: name.trim(), workspaces, trial: initial.trial }
-        const result = beforePayment ? await onContinue(values, { color: look.color, icon: look.icon?.file ?? null }) : await onStart(values, { email: email ? null : payerEmail.trim() })
+        const result = beforePayment ? await prepare(currency) : await onStart(values, { email: email ? null : payerEmail.trim() })
         // A payment that went through leaves the page: the button stays busy until it is gone.
         if (result.ok && !beforePayment) return
         startingNow.current = false
@@ -145,6 +167,7 @@ export function StartView({ initial, rootDomain, email, closeHref, payment, char
     const errorLine = error && <p className="text-sm text-destructive">{error}</p>
 
     return (
+        <CurrencyProvider currency={currency} onChange={setCurrency && pickCurrency}>
         <div className="flex h-dvh flex-col bg-card text-foreground">
             <header className="shrink-0 border-b border-border pt-[env(safe-area-inset-top)]">
                 <div className="flex h-14 items-center gap-3 px-3 sm:grid sm:grid-cols-[minmax(0,1fr)_auto_1fr] sm:px-5">
@@ -195,7 +218,10 @@ export function StartView({ initial, rootDomain, email, closeHref, payment, char
                             <StepTransition stepKey={step} direction={direction} mode="popLayout" className="space-y-6">
                                 {!beforePayment ? (
                                     <>
-                                        <h1 className="text-3xl font-medium tracking-tight text-balance">{t('payment')}</h1>
+                                        <div className="flex flex-wrap items-center justify-between gap-3">
+                                            <h1 className="text-3xl font-medium tracking-tight text-balance">{t('payment')}</h1>
+                                            {setCurrency && <CurrencyPicker value={currency} onChange={picked => void pickCurrency(picked)} disabled={starting} className="lg:hidden" />}
+                                        </div>
                                         <StepRecap name={brand.name} address={brand.address} workspaces={workspaces} look={look} onEdit={backToDetails} />
                                     </>
                                 ) : step === 'brand' ? (
@@ -214,7 +240,7 @@ export function StartView({ initial, rootDomain, email, closeHref, payment, char
                                         </Field>
                                         <WorkspacesField workspaces={workspaces} onChange={setWorkspaces} />
                                         <div className="lg:hidden">
-                                            <Summary workspaces={workspaces} brand={brand} look={look} trial={initial.trial} />
+                                            <Summary workspaces={workspaces} brand={brand} look={look} trial={initial.trial} locked={starting} />
                                         </div>
                                     </>
                                 )}
@@ -268,7 +294,7 @@ export function StartView({ initial, rootDomain, email, closeHref, payment, char
                         ) : (
                             <FadeScroller className="relative h-full">
                                 <div className="my-auto flex w-full flex-col items-center gap-8 px-8 py-10">
-                                    <Summary workspaces={workspaces} brand={brand} look={look} trial={initial.trial} />
+                                    <Summary workspaces={workspaces} brand={brand} look={look} trial={initial.trial} locked={starting} />
                                     <AgencyQuote />
                                 </div>
                             </FadeScroller>
@@ -277,6 +303,7 @@ export function StartView({ initial, rootDomain, email, closeHref, payment, char
                 </OnboardingPanel>
             </main>
         </div>
+        </CurrencyProvider>
     )
 }
 
@@ -321,19 +348,20 @@ function TermsLink({ href, children }: { href: string; children: ReactNode }) {
 
 const INCLUDED = ['brand', 'clients', 'team', 'credit'] as const
 
-const BASE_CENTS = WHITE_LABEL_TIERS[0]!.cents
-
 type BrandPreview = { name: string; address: string }
 
 // What the count costs, every workspace at the price the total reaches, under the agency's own brand
 // as it is typed. With the trial, nothing today and the total from the day it ends.
-export function Summary({ workspaces, brand, look, trial }: { workspaces: number; brand: BrandPreview; look?: BrandLook; trial: boolean }) {
+export function Summary({ workspaces, brand, look, trial, locked }: { workspaces: number; brand: BrandPreview; look?: BrandLook; trial: boolean; locked?: boolean }) {
+    const { currency } = useCurrency()
+    const money = usePriceText()
     const t = useTranslations('organization.start')
     const locale = useLocale()
-    const workspaceCents = whiteLabelWorkspaceCents(workspaces)
-    const totalCents = whiteLabelMonthlyCents(workspaces)
-    const savedCents = Math.max(workspaces, WHITE_LABEL_MIN_WORKSPACES) * (BASE_CENTS - workspaceCents)
-    const saving = 1 - workspaceCents / BASE_CENTS
+    const workspaceCents = whiteLabelWorkspaceCents(workspaces, currency)
+    const totalCents = whiteLabelMonthlyCents(workspaces, currency)
+    const baseCents = whiteLabelWorkspaceCents(WHITE_LABEL_MIN_WORKSPACES, currency)
+    const savedCents = Math.max(workspaces, WHITE_LABEL_MIN_WORKSPACES) * (baseCents - workspaceCents)
+    const saving = 1 - workspaceCents / baseCents
     const shownName = brand.name || t('namePlaceholder')
     return (
         <section aria-label={t('summary.title')} className="w-full max-w-md overflow-hidden rounded-2xl bg-card ring-1 ring-border lg:shadow-2xl">
@@ -360,7 +388,7 @@ export function Summary({ workspaces, brand, look, trial }: { workspaces: number
                         </span>
                         <span className="text-sm text-muted-foreground">{t('summary.perMonth')}</span>
                     </p>
-                    {savedCents > 0 && <p className="text-sm text-brand-text">{t.rich('summary.saved', { amount: () => <UsdFlow cents={savedCents} /> })}</p>}
+                    <PriceLine locked={locked}>{savedCents > 0 ? <span className="text-brand-text">{t.rich('summary.saved', { amount: () => <UsdFlow cents={savedCents} /> })}</span> : null}</PriceLine>
                 </div>
                 <dl className="space-y-2 border-t border-border pt-4 text-sm">
                     <div className="flex items-center justify-between gap-3">
@@ -388,12 +416,12 @@ export function Summary({ workspaces, brand, look, trial }: { workspaces: number
                     {INCLUDED.map(id => (
                         <li key={id} className="flex items-start gap-3 text-sm">
                             <CheckIcon aria-hidden className="mt-0.5 size-4 shrink-0 text-brand-text" />
-                            <span>{t(`summary.included.${id}`)}</span>
+                            <span>{id === 'credit' ? t('summary.included.credit', { price: money(creditPriceCents(ORGANIZATION_CREDIT_MIN_USD, currency)) }) : t(`summary.included.${id}`)}</span>
                         </li>
                     ))}
                 </ul>
                 <p className="text-xs text-muted-foreground text-pretty">
-                    {trial ? t('summary.trialTerms', { days: TRIAL_DAYS, count: WHITE_LABEL_TRIAL_WORKSPACES, date: longDate(trialEndDate(), locale) }) : t('summary.terms')}
+                    {trial ? t('summary.trialTerms', { days: TRIAL_DAYS, count: WHITE_LABEL_TRIAL_WORKSPACES, date: longDate(trialEndDate(), locale), currency }) : t('summary.terms', { currency })}
                 </p>
             </div>
         </section>

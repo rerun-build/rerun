@@ -274,7 +274,7 @@
         "items": {
             "seats": {
                 "question": "Cena za miejsce czy za workspace?",
-                "answer": "Za workspace klienta, nigdy za miejsce: cały zespół klienta wchodzi bez dopłat. {from} za workspace miesięcznie przy {min}, {breakPrice} przy {breakAt} i {floor} od {floorFrom}. Co miesiąc, w USD, bez podatku. Ponad {max}? Napisz do naszego zespołu."
+                "answer": "Za workspace klienta, nigdy za miejsce: cały zespół klienta wchodzi bez dopłat. {from} za workspace miesięcznie przy {min}, {breakPrice} przy {breakAt} i {floor} od {floorFrom}. Co miesiąc, w USD lub EUR, bez podatku. Ponad {max}? Napisz do naszego zespołu."
             },
             "oneClient": {
                 "question": "Czy mogę zacząć od jednego klienta?",

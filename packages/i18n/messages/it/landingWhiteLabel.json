@@ -274,7 +274,7 @@
         "items": {
             "seats": {
                 "question": "Il prezzo è per posto o per workspace?",
-                "answer": "Per workspace cliente, mai per posto: tutto il team del cliente entra senza costi. {from} a workspace al mese con {min}, fino a {breakPrice} con {breakAt} e {floor} da {floorFrom}. Mensile, in USD, tasse escluse. Ne servono più di {max}? Parla col team."
+                "answer": "Per workspace cliente, mai per posto: tutto il team del cliente entra senza costi. {from} a workspace al mese con {min}, fino a {breakPrice} con {breakAt} e {floor} da {floorFrom}. Mensile, in USD o EUR, tasse escluse. Ne servono più di {max}? Parla col team."
             },
             "oneClient": {
                 "question": "Posso iniziare con un cliente?",

@@ -421,7 +421,7 @@
             },
             "whiteLabelCost": {
                 "question": "Kolik stojí white label?",
-                "answer": "Za prostor klienta a měsíc, od {min} prostorů: {from} při {min} ({minTotal} měsíčně), až {breakPrice} při {breakAt}, pak {floor} od {floorFrom}. Nad {max} se ozvi nám. Nikdy za místo. Jen měsíčně, USD bez daně."
+                "answer": "Za prostor klienta a měsíc, od {min} prostorů: {from} při {min} ({minTotal} měsíčně), až {breakPrice} při {breakAt}, pak {floor} od {floorFrom}. Nad {max} se ozvi nám. Nikdy za místo. Jen měsíčně, USD nebo EUR bez daně."
             },
             "whiteLabelTrial": {
                 "question": "Můžu to zkusit nebo začít s jedním klientem?",

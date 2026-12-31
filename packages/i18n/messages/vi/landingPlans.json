@@ -421,7 +421,7 @@
             },
             "whiteLabelCost": {
                 "question": "White label giá bao nhiêu?",
-                "answer": "Tính theo workspace khách, theo tháng, từ {min} cái: {from} mỗi cái ở {min} ({minTotal}/tháng), còn {breakPrice} ở {breakAt}, rồi {floor} từ {floorFrom}. Trên {max}, hãy trao đổi. Không tính theo ghế. Chỉ theo tháng, USD chưa thuế."
+                "answer": "Tính theo workspace khách, theo tháng, từ {min} cái: {from} mỗi cái ở {min} ({minTotal}/tháng), còn {breakPrice} ở {breakAt}, rồi {floor} từ {floorFrom}. Trên {max}, hãy trao đổi. Không tính theo ghế. Chỉ theo tháng, USD hoặc EUR chưa thuế."
             },
             "whiteLabelTrial": {
                 "question": "Tôi thử, hoặc bắt đầu với một khách được không?",

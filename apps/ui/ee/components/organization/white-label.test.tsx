@@ -15,6 +15,9 @@ describe('the console’s Billing', () => {
     const stripe = (overrides: Partial<Extract<OrganizationBilling, { mode: 'stripe' }>> = {}): OrganizationBilling => ({
         mode: 'stripe',
         status: 'active',
+        currency: 'usd',
+        pendingCurrency: null,
+        currencyLock: null,
         seats: 10,
         activeWorkspaces: 7,
         workspaceCents: 1500,
@@ -32,7 +35,7 @@ describe('the console’s Billing', () => {
         card: { brand: 'visa', last4: '4242', expMonth: 1, expYear: 2030 },
         ...overrides,
     })
-    const handlers = () => ({ onQuote: vi.fn(), onChangeSeats: vi.fn(), onPortal: vi.fn(async () => ({ ok: true as const })), onKeep: vi.fn(async () => ({ ok: true as const })), onRenew: vi.fn(async () => ({ ok: true as const })), onKeepSeats: vi.fn(async () => ({ ok: true as const })), onAutoTopUp: vi.fn(async () => ({ ok: true as const })) })
+    const handlers = () => ({ onQuote: vi.fn(), onChangeSeats: vi.fn(), onPortal: vi.fn(async () => ({ ok: true as const })), onKeep: vi.fn(async () => ({ ok: true as const })), onRenew: vi.fn(async () => ({ ok: true as const })), onKeepSeats: vi.fn(async () => ({ ok: true as const })), onAutoTopUp: vi.fn(async () => ({ ok: true as const })), onCurrency: vi.fn(async () => ({ ok: true as const })) })
 
     it('shows what it pays, when it renews and the card', async () => {
         await render(<BillingView billing={stripe()} block={null} {...handlers()} />)
@@ -77,7 +80,7 @@ describe('the console’s Billing', () => {
     })
 
     it('says when the trial ends and opens the payment that ends it, on the workspaces it chose', async () => {
-        const actions = { ...handlers(), onQuote: vi.fn(async () => ({ ok: true as const, quote: { seats: 12, direction: 'up' as const, endsTrial: true, dueNowCents: 21_600, nextMonthlyCents: 21_600, periodEnd: null } })) }
+        const actions = { ...handlers(), onQuote: vi.fn(async () => ({ ok: true as const, quote: { currency: 'usd' as const, seats: 12, direction: 'up' as const, endsTrial: true, dueNowCents: 21_600, nextMonthlyCents: 21_600, periodEnd: null } })) }
         await render(<BillingView billing={stripe({ status: 'trialing', seats: 12, activeWorkspaces: 1, trialEndsAt: '2026-12-19T00:00:00.000Z' })} block={null} {...actions} />)
         expect(text()).toContain('Free trial until')
         expect(text()).toContain('Open your 12 client workspaces today')
@@ -112,7 +115,7 @@ describe('the console’s Billing', () => {
     })
 
     it('turns the auto top-up on, saying what it buys at once', async () => {
-        const actions = { ...handlers(), onQuote: vi.fn(async () => ({ ok: true as const, quote: { seats: 15, direction: 'up' as const, endsTrial: false, dueNowCents: 4_000, nextMonthlyCents: 22_500, periodEnd: null } })) }
+        const actions = { ...handlers(), onQuote: vi.fn(async () => ({ ok: true as const, quote: { currency: 'usd' as const, seats: 15, direction: 'up' as const, endsTrial: false, dueNowCents: 4_000, nextMonthlyCents: 22_500, periodEnd: null } })) }
         await render(<BillingView billing={stripe({ activeWorkspaces: 9 })} block={null} {...actions} />)
         await act(async () => button('Set up')!.click())
         await act(async () => new Promise(resolve => setTimeout(resolve, 400)))

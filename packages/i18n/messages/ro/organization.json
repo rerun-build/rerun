@@ -800,13 +800,13 @@
             "line": "{count, plural, one {<n></n> spațiu de lucru} few {<n></n> spații de lucru} other {<n></n> de spații de lucru}} × <price></price>",
             "total": "Total pe lună",
             "dueToday": "De plată astăzi",
-            "terms": "Facturat lunar în dolari americani, fără taxe. Prima lună se încasează astăzi, puteți anula oricând.",
-            "trialTerms": "Gratuit timp de {days, plural, one {# zi} few {# zile} other {# de zile}}, cu {count, plural, one {# spațiu de lucru pentru clienți} few {# spații de lucru pentru clienți} other {# de spații de lucru pentru clienți}}, cardul este necesar. Apoi se facturează lunar în dolari americani începând cu {date}, taxe excluse. Anulați înainte și nu se percepe nimic.",
+            "terms": "Facturat lunar în {currency, select, eur {euro} other {dolari americani}}, fără taxe. Prima lună se încasează astăzi, puteți anula oricând.",
+            "trialTerms": "Gratuit timp de {days, plural, one {# zi} few {# zile} other {# de zile}}, cu {count, plural, one {# spațiu de lucru pentru clienți} few {# spații de lucru pentru clienți} other {# de spații de lucru pentru clienți}}, cardul este necesar. Apoi se facturează lunar în {currency, select, eur {euro} other {dolari americani}} începând cu {date}, taxe excluse. Anulați înainte și nu se percepe nimic.",
             "included": {
                 "brand": "Logoul, culoarea și domeniul dumneavoastră",
                 "clients": "Un spațiu de lucru și o mașină privată pentru fiecare client",
                 "team": "Echipa dumneavoastră în fiecare spațiu de lucru al clienților, invizibilă pentru ei",
-                "credit": "Creditele pentru modele se cumpără separat, de la 20 $"
+                "credit": "Creditele pentru modele se cumpără separat, de la {price}"
             }
         },
         "owned": {

@@ -48,13 +48,14 @@ function subscription(): Stripe.Subscription {
         id: 'sub_1',
         object: 'subscription',
         customer: 'cus_1',
+        currency: 'usd',
         status: live.status,
         metadata: { kind: 'organization_subscription', ...live.metadata },
         cancel_at: null,
         cancel_at_period_end: false,
         pending_update: live.pendingUpdate,
         latest_invoice: { id: 'in_1', amount_paid: charges.at(-1) ?? 0 },
-        items: { data: [{ id: 'si_1', quantity: live.quantity, price: { id: PRICE, billing_scheme: 'tiered', tiers: whiteLabelStripeTiers() }, current_period_end: live.periodEnd }] },
+        items: { data: [{ id: 'si_1', quantity: live.quantity, price: { id: PRICE, currency: 'usd', billing_scheme: 'tiered', tiers: whiteLabelStripeTiers() }, current_period_end: live.periodEnd }] },
     } as unknown as Stripe.Subscription
 }
 

@@ -1,5 +1,6 @@
 'use client'
 
+import { useCurrency } from '@rerun/ui/forms'
 import { trialEndDate, whiteLabelMonthlyCents } from '@rerun/contracts'
 import { longDate } from '@rerun/i18n/format'
 import { useLocale, useTranslations } from 'next-intl'
@@ -27,9 +28,10 @@ export type StripeCharge = { todayCents: number; nextCents: number | null; trial
 // What the button commits to, in one line under it: the trial's end and the monthly amount after it.
 // The list price stands in until Stripe's session has loaded.
 export function ChargeLine({ workspaces, trial, charge }: { workspaces: number; trial: boolean; charge: StripeCharge | null }) {
+    const { currency } = useCurrency()
     const t = useTranslations('organization.start')
     const locale = useLocale()
-    const listCents = whiteLabelMonthlyCents(workspaces)
+    const listCents = whiteLabelMonthlyCents(workspaces, currency)
     const cents = trial ? (charge?.nextCents ?? listCents) : (charge?.todayCents ?? listCents)
     const amount = () => <UsdFlow cents={cents} />
     return (

@@ -800,13 +800,13 @@
             "line": "{count, plural, one {<n></n> workspace} other {<n></n> workspace}} × <price></price>",
             "total": "Totale al mese",
             "dueToday": "Da pagare oggi",
-            "terms": "Fatturazione mensile in dollari USA, tasse escluse. Primo mese addebitato oggi, disdici quando vuoi.",
-            "trialTerms": "Gratis per {days} giorni con {count, plural, one {# workspace cliente} other {# workspace cliente}}, carta richiesta. Poi fatturazione mensile in dollari USA dal {date}, tasse escluse. Disdici prima e non ti viene addebitato nulla.",
+            "terms": "Fatturazione mensile in {currency, select, eur {euro} other {dollari USA}}, tasse escluse. Primo mese addebitato oggi, disdici quando vuoi.",
+            "trialTerms": "Gratis per {days} giorni con {count, plural, one {# workspace cliente} other {# workspace cliente}}, carta richiesta. Poi fatturazione mensile in {currency, select, eur {euro} other {dollari USA}} dal {date}, tasse escluse. Disdici prima e non ti viene addebitato nulla.",
             "included": {
                 "brand": "Il tuo logo, il tuo colore e il tuo dominio",
                 "clients": "Un workspace e una macchina privata per cliente",
                 "team": "Il tuo team in ogni workspace dei clienti, invisibile a loro",
-                "credit": "Credito per i modelli acquistato a parte, da $20"
+                "credit": "Credito per i modelli acquistato a parte, da {price}"
             }
         },
         "owned": {

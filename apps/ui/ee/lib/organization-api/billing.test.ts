@@ -17,8 +17,8 @@ const { runOrganizationOperation } = await import('./dispatch')
 const world = organizationWorld()
 const ORGANIZATION = organizationContext(world).organization.id
 const AUTO_TOP_UP = { enabled: false, pausedAt: null, threshold: 2, batch: 5, max: 30 }
-const BILLING = { mode: 'stripe', status: 'active', seats: 10, activeWorkspaces: 8, workspaceCents: 1900, monthlyCents: 19_000, periodEnd: '2027-01-01T00:00:00.000Z', trialEndsAt: null, scheduledSeats: { seats: 8, date: '2027-01-01T00:00:00.000Z' }, autoTopUp: AUTO_TOP_UP }
-const VIEW = { status: 'active', paidWorkspaces: 10, activeWorkspaces: 8, scheduled: { workspaces: 8, startsAt: '2027-01-01T00:00:00.000Z' }, maxWorkspaces: 100, autoTopUp: AUTO_TOP_UP }
+const BILLING = { mode: 'stripe', status: 'active', seats: 10, activeWorkspaces: 8, currency: 'eur', workspaceCents: 1900, monthlyCents: 19_000, periodEnd: '2027-01-01T00:00:00.000Z', trialEndsAt: null, scheduledSeats: { seats: 8, date: '2027-01-01T00:00:00.000Z' }, autoTopUp: AUTO_TOP_UP }
+const VIEW = { status: 'active', paidWorkspaces: 10, activeWorkspaces: 8, scheduled: { workspaces: 8, startsAt: '2027-01-01T00:00:00.000Z' }, currency: 'eur', monthlyCents: 19_000, maxWorkspaces: 100, autoTopUp: AUTO_TOP_UP }
 
 const callAs = (role: 'owner' | 'admin' = 'owner', access: 'read' | 'write' = 'write') => ({ ctx: organizationContext(world, { role }), key: { id: 'key', access } }) as OrganizationApiCall
 const run = (name: Parameters<typeof runOrganizationOperation>[1], parts: { query?: Record<string, unknown>; body?: unknown } = {}, call = callAs()) => runOrganizationOperation(call, name, { params: {}, query: {}, body: undefined, ...parts })
@@ -35,13 +35,13 @@ describe('the billing of an organization over its API', () => {
 
     it('says an organization billed by hand is, without a price', async () => {
         mocks.load.mockResolvedValue({ mode: 'manual' })
-        await expect(run('getBilling')).resolves.toMatchObject({ status: 'manual', paidWorkspaces: 3, activeWorkspaces: 1, monthlyCents: null, autoTopUp: null })
+        await expect(run('getBilling')).resolves.toMatchObject({ status: 'manual', paidWorkspaces: 3, activeWorkspaces: 1, currency: null, monthlyCents: null, autoTopUp: null })
         await expect(run('setAutoTopUp', { body: { enabled: true } })).rejects.toMatchObject({ code: 'organizationBillingManual' })
     })
 
     it('prices another count read from a query string, changing nothing', async () => {
-        mocks.quote.mockResolvedValue({ seats: 12, direction: 'up', endsTrial: false, dueNowCents: 1_200, nextMonthlyCents: 22_560, periodEnd: '2027-01-01T00:00:00.000Z' })
-        await expect(run('quotePaidWorkspaces', { query: { workspaces: '12' } })).resolves.toEqual({ workspaces: 12, change: 'up', dueNowCents: 1_200, monthlyCents: 22_560, startsAt: null })
+        mocks.quote.mockResolvedValue({ seats: 12, currency: 'eur', direction: 'up', endsTrial: false, dueNowCents: 1_200, nextMonthlyCents: 22_560, periodEnd: '2027-01-01T00:00:00.000Z' })
+        await expect(run('quotePaidWorkspaces', { query: { workspaces: '12' } })).resolves.toEqual({ workspaces: 12, change: 'up', currency: 'eur', dueNowCents: 1_200, monthlyCents: 22_560, startsAt: null })
         expect(mocks.quote).toHaveBeenCalledExactlyOnceWith(expect.anything(), ORGANIZATION, 12, { trial: 'refuse' })
         expect(mocks.set).not.toHaveBeenCalled()
     })

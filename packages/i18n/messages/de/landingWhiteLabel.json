@@ -274,7 +274,7 @@
         "items": {
             "seats": {
                 "question": "Gilt der Preis pro Platz oder pro Workspace?",
-                "answer": "Pro Kunden-Workspace, nie pro Platz: Das ganze Team deines Kunden kommt ohne Aufpreis dazu. {from} pro Workspace und Monat bei {min}, bis {breakPrice} bei {breakAt} und {floor} ab {floorFrom}. Monatlich, in USD, ohne Steuern. Mehr als {max}? Sprich mit unserem Team."
+                "answer": "Pro Kunden-Workspace, nie pro Platz: Das ganze Team deines Kunden kommt ohne Aufpreis dazu. {from} pro Workspace und Monat bei {min}, bis {breakPrice} bei {breakAt} und {floor} ab {floorFrom}. Monatlich, in USD oder EUR, ohne Steuern. Mehr als {max}? Sprich mit unserem Team."
             },
             "oneClient": {
                 "question": "Kann ich mit einem Kunden starten?",

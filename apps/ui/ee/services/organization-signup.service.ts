@@ -1,6 +1,6 @@
 import 'server-only'
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { isSelfServeWorkspaceCount, normalizeHex, TRIAL_DAYS, WHITE_LABEL_MIN_WORKSPACES, WHITE_LABEL_SELF_SERVE_MAX, whiteLabelMonthlyCents } from '@rerun/contracts'
+import { currencyOf, isSelfServeWorkspaceCount, normalizeHex, TRIAL_DAYS, WHITE_LABEL_MIN_WORKSPACES, WHITE_LABEL_SELF_SERVE_MAX, whiteLabelMonthlyCents, type Currency } from '@rerun/contracts'
 import { isLocale, type Locale } from '@rerun/i18n'
 import type Stripe from 'stripe'
 
@@ -82,7 +82,7 @@ const addressOfName = (name: string) => suggestSlug(name) || `org-${randomUuid()
 
 // `trial: false` for an account whose card already had its trial: it subscribes with the first month paid.
 // `color` and `icon`: the look it gave its app before paying, none when it skipped them.
-export type OrganizationStart = { name: string; workspaces: number; trial: boolean; color: string | null; icon: File | null }
+export type OrganizationStart = { name: string; workspaces: number; trial: boolean; color: string | null; icon: File | null; currency: Currency }
 
 function assertStart({ name, workspaces }: Pick<OrganizationStart, 'name' | 'workspaces'>): void {
     if (!isOrganizationName(name)) throw new AppError('organizationNameInvalid', { max: ORGANIZATION_NAME_MAX })
@@ -121,6 +121,7 @@ export async function createOrganizationCheckout(start: OrganizationStart): Prom
         mode: 'subscription',
         ...(account.email ? { customer_email: account.email } : {}),
         client_reference_id: account.userId,
+        currency: start.currency,
         line_items: [{ price: whiteLabelPriceId(), quantity: input.workspaces }],
         // Card only, taken even for the trial: a delayed method never pays the first invoice in time.
         payment_method_types: ['card'],
@@ -137,7 +138,7 @@ export async function createOrganizationCheckout(start: OrganizationStart): Prom
     })
     if (!checkout.client_secret) throw new Error('Stripe did not return a checkout secret')
     if (start.trial) await recordCheckoutStart(supabase, account.userId, input)
-    return { clientSecret: checkout.client_secret, sessionId: checkout.id, adConversion: checkoutConversion(checkout.id, whiteLabelMonthlyCents(input.workspaces), [whiteLabelPriceId()]) }
+    return { clientSecret: checkout.client_secret, sessionId: checkout.id, adConversion: checkoutConversion(checkout.id, whiteLabelMonthlyCents(input.workspaces, start.currency), start.currency, [whiteLabelPriceId()]) }
 }
 
 // How the agency reached Rerun, so its subscription carries a source in Stripe like the plan's. It is kept
@@ -381,7 +382,7 @@ export async function deliverOrganizationCheckout(session: Stripe.Checkout.Sessi
     if (opened.created) {
         if (!owned) console.error('[organizations] a paid organization has no owner: the account that paid is gone', { organizationId: opened.organizationId, session: session.id })
         const trialEndsAt = subscription.status === 'trialing' && subscription.trial_end ? new Date(subscription.trial_end * 1000).toISOString() : null
-        await afterOpening(supabase, opened.organizationId, meta, session, owned, trialEndsAt)
+        await afterOpening(supabase, opened.organizationId, meta, session, owned, trialEndsAt ? { trialEndsAt, currency: currencyOf(subscription.currency) } : null)
         if (trialEndsAt) {
             await reportWhiteLabelTrial('white_label_trial_started', opened.organizationId, subscription)
             await reportWhiteLabelTrialAdConversion(subscription)
@@ -390,22 +391,24 @@ export async function deliverOrganizationCheckout(session: Stripe.Checkout.Sessi
     return { organizationId: opened.organizationId, ownerUserId: meta.userId }
 }
 
+type OpenedTrial = { trialEndsAt: string; currency: Currency }
+
 // Neither may undo an organization already paid for: each is logged and left behind.
-// `trialEndsAt`: it opened on its free trial, which ends then. Its owner gets the trial's receipt
+// `trial`: it opened on its free trial. Its owner gets the trial's receipt
 // instead of the welcome.
-async function afterOpening(supabase: Client, organizationId: string, meta: OrganizationCheckoutMetadata, session: Stripe.Checkout.Session, owned: boolean, trialEndsAt: string | null): Promise<void> {
+async function afterOpening(supabase: Client, organizationId: string, meta: OrganizationCheckoutMetadata, session: Stripe.Checkout.Session, owned: boolean, trial: OpenedTrial | null): Promise<void> {
     const locale = isLocale(meta.locale) ? meta.locale : undefined
     const { data: organization } = await selectMaybeSingle(supabase, 'organizations', ['slug'] as const, { id: organizationId })
     await Promise.allSettled([
-        announceNewOrganization({ organizationId, name: meta.name, slug: organization?.slug ?? meta.slug, workspaces: meta.workspaces, email: session.customer_details?.email ?? null, ownerMissing: !owned, trial: !!trialEndsAt }).catch(err =>
+        announceNewOrganization({ organizationId, name: meta.name, slug: organization?.slug ?? meta.slug, workspaces: meta.workspaces, email: session.customer_details?.email ?? null, ownerMissing: !owned, trial: !!trial }).catch(err =>
             console.error('[organizations] the team was not told of a new organization', organizationId, err),
         ),
-        owned ? welcomeOwner(supabase, organizationId, meta.workspaces, trialEndsAt, locale).catch(err => console.error('[organizations] the welcome email did not leave', organizationId, err)) : null,
+        owned ? welcomeOwner(supabase, organizationId, meta.workspaces, trial, locale).catch(err => console.error('[organizations] the welcome email did not leave', organizationId, err)) : null,
     ])
 }
 
-function welcomeOwner(supabase: Client, organizationId: string, workspaces: number, trialEndsAt: string | null, locale: Locale | undefined): Promise<boolean> {
-    return trialEndsAt ? noticeOrganizationTrialStarted(supabase, organizationId, { workspaces, trialEndsAt }, locale) : welcomeOrganization(supabase, organizationId, locale)
+function welcomeOwner(supabase: Client, organizationId: string, workspaces: number, trial: OpenedTrial | null, locale: Locale | undefined): Promise<boolean> {
+    return trial ? noticeOrganizationTrialStarted(supabase, organizationId, { workspaces, ...trial }, locale) : welcomeOrganization(supabase, organizationId, locale)
 }
 
 export type CheckoutReturn = { state: 'ready' } | { state: 'pending' } | { state: 'canceled'; workspaces: number | null } | { state: 'trialUsed'; workspaces: number }

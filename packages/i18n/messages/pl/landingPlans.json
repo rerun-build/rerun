@@ -421,7 +421,7 @@
             },
             "whiteLabelCost": {
                 "question": "Ile kosztuje white label?",
-                "answer": "Za workspace klienta miesięcznie, od {min} workspace’ów: {from} za każdy przy {min} ({minTotal} miesięcznie), potem {breakPrice} przy {breakAt} i {floor} od {floorFrom}. Powyżej {max} napisz do nas. Nigdy za miejsce. Tylko miesięcznie, w USD bez podatku."
+                "answer": "Za workspace klienta miesięcznie, od {min} workspace’ów: {from} za każdy przy {min} ({minTotal} miesięcznie), potem {breakPrice} przy {breakAt} i {floor} od {floorFrom}. Powyżej {max} napisz do nas. Nigdy za miejsce. Tylko miesięcznie, w USD lub EUR bez podatku."
             },
             "whiteLabelTrial": {
                 "question": "Mogę wypróbować albo zacząć od jednego klienta?",

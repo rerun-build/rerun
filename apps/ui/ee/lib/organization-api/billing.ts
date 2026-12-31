@@ -21,6 +21,7 @@ export async function readBillingView(ctx: OrganizationContext): Promise<Organiz
             paidWorkspaces: ctx.organization.max_workspaces,
             activeWorkspaces: await countActiveWorkspaces(ctx.supabase, ctx.organization.id),
             scheduled: null,
+            currency: null,
             workspaceCents: null,
             monthlyCents: null,
             periodEnd: null,
@@ -29,12 +30,13 @@ export async function readBillingView(ctx: OrganizationContext): Promise<Organiz
             maxWorkspaces: WHITE_LABEL_SELF_SERVE_MAX,
         }
     }
-    const { status, seats, activeWorkspaces, scheduledSeats, workspaceCents, monthlyCents, periodEnd, trialEndsAt, autoTopUp } = billing
+    const { status, seats, activeWorkspaces, scheduledSeats, currency, workspaceCents, monthlyCents, periodEnd, trialEndsAt, autoTopUp } = billing
     return {
         status,
         paidWorkspaces: seats,
         activeWorkspaces,
         scheduled: scheduledSeats && { workspaces: scheduledSeats.seats, startsAt: scheduledSeats.date },
+        currency,
         workspaceCents,
         monthlyCents,
         periodEnd,
@@ -45,8 +47,8 @@ export async function readBillingView(ctx: OrganizationContext): Promise<Organiz
 }
 
 export async function quotePaidWorkspaces({ supabase, organization }: OrganizationContext, workspaces: number) {
-    const { seats, direction, dueNowCents, nextMonthlyCents, periodEnd } = await quoteSeats(supabase, organization.id, workspaces, { trial: 'refuse' })
-    return { workspaces: seats, change: direction, dueNowCents, monthlyCents: nextMonthlyCents, startsAt: direction === 'down' ? periodEnd : null }
+    const { seats, currency, direction, dueNowCents, nextMonthlyCents, periodEnd } = await quoteSeats(supabase, organization.id, workspaces, { trial: 'refuse' })
+    return { workspaces: seats, change: direction, currency, dueNowCents, monthlyCents: nextMonthlyCents, startsAt: direction === 'down' ? periodEnd : null }
 }
 
 export async function setPaidWorkspaces(ctx: OrganizationContext, workspaces: number): Promise<Charged> {

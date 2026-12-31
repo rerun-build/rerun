@@ -274,7 +274,7 @@
         "items": {
             "seats": {
                 "question": "按席位还是按工作区计价？",
-                "answer": "按客户工作区，绝不按席位：客户整个团队无额外费用。{min} 个时每工作区每月 {from}，{breakAt} 个时降至 {breakPrice}，{floorFrom} 个起 {floor}。按月付，美元，不含税。超过 {max} 个？联系我们团队。"
+                "answer": "按客户工作区，绝不按席位：客户整个团队无额外费用。{min} 个时每工作区每月 {from}，{breakAt} 个时降至 {breakPrice}，{floorFrom} 个起 {floor}。按月付，美元或欧元，不含税。超过 {max} 个？联系我们团队。"
             },
             "oneClient": {
                 "question": "可以只从一个客户开始吗？",

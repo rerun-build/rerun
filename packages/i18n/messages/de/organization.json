@@ -800,13 +800,13 @@
             "line": "{count, plural, one {<n></n> Workspace} other {<n></n> Workspaces}} × <price></price>",
             "total": "Gesamt pro Monat",
             "dueToday": "Heute fällig",
-            "terms": "Monatliche Abrechnung in US-Dollar, zzgl. Steuern. Der erste Monat wird heute berechnet, jederzeit kündbar.",
-            "trialTerms": "{days} Tage kostenlos mit {count, plural, one {# Kunden-Workspace} other {# Kunden-Workspaces}}, Karte erforderlich. Danach monatliche Abrechnung in US-Dollar ab dem {date}, zzgl. Steuern. Kündige vorher und es wird nichts abgebucht.",
+            "terms": "Monatliche Abrechnung in {currency, select, eur {Euro} other {US-Dollar}}, zzgl. Steuern. Der erste Monat wird heute berechnet, jederzeit kündbar.",
+            "trialTerms": "{days} Tage kostenlos mit {count, plural, one {# Kunden-Workspace} other {# Kunden-Workspaces}}, Karte erforderlich. Danach monatliche Abrechnung in {currency, select, eur {Euro} other {US-Dollar}} ab dem {date}, zzgl. Steuern. Kündige vorher und es wird nichts abgebucht.",
             "included": {
                 "brand": "Dein Logo, deine Farbe und deine eigene Domain",
                 "clients": "Ein Workspace und eine private Maschine pro Kunde",
                 "team": "Dein Team in jedem Kunden-Workspace, für Kunden unsichtbar",
-                "credit": "Modell-Guthaben separat, ab $20"
+                "credit": "Modell-Guthaben separat, ab {price}"
             }
         },
         "owned": {

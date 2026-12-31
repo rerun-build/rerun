@@ -1,8 +1,11 @@
 'use client'
 
 import { identifyPerson, track } from '@rerun/analytics/client'
+import type { Currency } from '@rerun/contracts'
 import { reportAdConversion } from '@rerun/contracts/browser'
+import { PreferredCurrency } from '@rerun/ui/forms'
 import { Logo } from '@rerun/ui/logo'
+import { StepTransition } from '@rerun/ui/steps'
 import { useCheckout } from '@stripe/react-stripe-js/checkout'
 import { useTranslations } from 'next-intl'
 import Link from 'next/link'
@@ -25,7 +28,15 @@ import { StartView, type StartLook, type StartValues } from './StartView'
 
 type StartScreenProps = { initial: StartValues; rootDomain: string | null; email: string | null; closeHref: string; userId: string; signedUpAt: string | null }
 
-export function StartScreen({ userId, signedUpAt, ...view }: StartScreenProps) {
+export function StartScreen(props: StartScreenProps) {
+    return (
+        <PreferredCurrency>
+            <StartForm {...props} />
+        </PreferredCurrency>
+    )
+}
+
+function StartForm({ userId, signedUpAt, ...view }: StartScreenProps) {
     const { email } = view
     // The page has no session provider: it names the person itself, which merges the visitor of the
     // landing into the account, under the email the payment is told by too. It comes before the
@@ -42,23 +53,26 @@ export function StartScreen({ userId, signedUpAt, ...view }: StartScreenProps) {
             {...view}
             charge={loaded?.charge ?? null}
             payment={
-                session ? (
-                    <StripeCheckoutProvider key={session.sessionId} clientSecret={session.clientSecret}>
-                        <StripePaymentFields />
-                        <CheckoutHandle onLoaded={setLoaded} />
-                    </StripeCheckoutProvider>
-                ) : (
-                    <StripePaymentFieldsSkeleton />
-                )
+                <StepTransition stepKey={session?.sessionId ?? 'preparing'} direction={0}>
+                    {session ? (
+                        <StripeCheckoutProvider key={session.sessionId} clientSecret={session.clientSecret}>
+                            <StripePaymentFields />
+                            <CheckoutHandle onLoaded={setLoaded} />
+                        </StripeCheckoutProvider>
+                    ) : (
+                        <StripePaymentFieldsSkeleton />
+                    )}
+                </StepTransition>
             }
-            onContinue={async (values, look) => {
-                const key = sessionKey(values, look)
+            onContinue={async (values, look, currency) => {
+                const key = sessionKey(values, look, currency)
                 if (session?.key === key) return { ok: true }
-                const result = await startOrganizationAction(startForm(values, look))
+                setLoaded(null)
+                setSession(null)
+                const result = await startOrganizationAction(startForm(values, look, currency))
                 if (!result.ok) return result
                 reportAdConversion(result.adConversion)
                 track('white_label_start_submitted', { workspaces: values.workspaces, trial: values.trial, logo: !!look.icon, color: colorChoice(look.color) })
-                setLoaded(null)
                 setSession({ key, clientSecret: result.clientSecret, sessionId: result.sessionId })
                 return { ok: true }
             }}
@@ -80,13 +94,14 @@ const colorChoice = (color: string | null): 'default' | 'picked' | 'none' => (co
 // What the session was opened with: the same details reuse it, others open a new one.
 type PaymentSession = { key: string; clientSecret: string; sessionId: string }
 
-const sessionKey = ({ name, workspaces, trial }: StartValues, { color, icon }: StartLook) => JSON.stringify([name, workspaces, trial, color, icon && [icon.name, icon.size, icon.lastModified]])
+const sessionKey = ({ name, workspaces, trial }: StartValues, { color, icon }: StartLook, currency: Currency) => JSON.stringify([currency, name, workspaces, trial, color, icon && [icon.name, icon.size, icon.lastModified]])
 
-function startForm({ name, workspaces, trial }: StartValues, { color, icon }: StartLook): FormData {
+function startForm({ name, workspaces, trial }: StartValues, { color, icon }: StartLook, currency: Currency): FormData {
     const form = new FormData()
     form.set('name', name)
     form.set('workspaces', String(workspaces))
     form.set('trial', String(trial))
+    form.set('currency', currency)
     if (color) form.set('color', color)
     if (icon) form.set('icon', icon)
     return form

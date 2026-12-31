@@ -5,6 +5,7 @@ import type Stripe from 'stripe'
 import { formatAmount } from '@rerun/contracts'
 
 import type { Database } from '@/app/api/database.types'
+import { withPaidTime } from '@/ee/lib/billing/currency-change'
 import { stripe } from '@/ee/lib/billing/stripe'
 import { MACHINE_ITEM_KIND, PRO_APP_ITEM_KIND } from '@/ee/lib/billing/white-label'
 import { WORKSPACE_TRIAL_SLOT_CAP } from '@/lib/apps/slots'
@@ -78,7 +79,8 @@ export async function setOrganizationItems(subscription: Stripe.Subscription, wa
         return
     }
     try {
-        await stripe.subscriptions.update(subscription.id, { items: prorate ? [...cuts, ...raises] : raises, proration_behavior: 'always_invoice', payment_behavior: 'error_if_incomplete' }, key('raise'))
+        const { items, invoiceItems } = withPaidTime(subscription, prorate ? [...cuts, ...raises] : raises)
+        await stripe.subscriptions.update(subscription.id, { items, ...invoiceItems, proration_behavior: 'always_invoice', payment_behavior: 'error_if_incomplete' }, key('raise'))
     } catch (err) {
         throw addOnRefusal(err) ?? err
     }
@@ -120,7 +122,7 @@ export async function setOrganizationAddOns(subscription: Stripe.Subscription, w
     if (trialHoldsAddOns(subscription, wanted)) return setOrganizationItems(subscription, wanted, { charge: false, idempotencyKey: options.idempotencyKey })
     if (!options.endTrial) {
         const [dueCents, locale] = await Promise.all([trialEndDueCents(subscription, wanted), requestLocale()])
-        throw new AppError('organizationTrialEnds', { amount: formatAmount(dueCents, subscription.currency ?? 'usd', locale), cents: dueCents })
+        throw new AppError('organizationTrialEnds', { amount: formatAmount(dueCents, subscription.currency, locale), cents: dueCents })
     }
     try {
         await stripe.subscriptions.update(

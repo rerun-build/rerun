@@ -274,7 +274,7 @@
         "items": {
             "seats": {
                 "question": "Is de prijs per plek of per workspace?",
-                "answer": "Per klantworkspace, nooit per plek: het hele team van je klant komt gratis mee. {from} per workspace per maand bij {min}, tot {breakPrice} bij {breakAt} en {floor} vanaf {floorFrom}. Maandelijks, in USD, excl. belasting. Meer dan {max}? Praat met ons team."
+                "answer": "Per klantworkspace, nooit per plek: het hele team van je klant komt gratis mee. {from} per workspace per maand bij {min}, tot {breakPrice} bij {breakAt} en {floor} vanaf {floorFrom}. Maandelijks, in USD of EUR, excl. belasting. Meer dan {max}? Praat met ons team."
             },
             "oneClient": {
                 "question": "Kan ik met één klant beginnen?",

@@ -274,7 +274,7 @@
         "items": {
             "seats": {
                 "question": "Le prix est-il par siège ou par workspace ?",
-                "answer": "Par workspace client, jamais par siège : toute l’équipe du client entre sans surcoût. {from} par workspace et par mois à {min}, {breakPrice} à {breakAt}, {floor} dès {floorFrom}. Au mois, en USD hors taxes. Plus de {max} ? Parlez à notre équipe."
+                "answer": "Par workspace client, jamais par siège : toute l’équipe du client entre sans surcoût. {from} par workspace et par mois à {min}, {breakPrice} à {breakAt}, {floor} dès {floorFrom}. Au mois, en dollars ou en euros, hors taxes. Plus de {max} ? Parlez à notre équipe."
             },
             "oneClient": {
                 "question": "Puis-je commencer avec un seul client ?",

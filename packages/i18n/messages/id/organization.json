@@ -800,13 +800,13 @@
             "line": "{count, plural, other {<n></n> workspace}} × <price></price>",
             "total": "Total per bulan",
             "dueToday": "Dibayar hari ini",
-            "terms": "Ditagih bulanan dalam dolar AS, belum termasuk pajak. Bulan pertama ditagih hari ini, batalkan kapan saja.",
-            "trialTerms": "Gratis {days} hari dengan {count, plural, other {# workspace klien}}, perlu kartu. Lalu ditagih bulanan dalam dolar AS mulai {date}, belum termasuk pajak. Batalkan sebelumnya dan tidak ada tagihan.",
+            "terms": "Ditagih bulanan dalam {currency, select, eur {euro} other {dolar AS}}, belum termasuk pajak. Bulan pertama ditagih hari ini, batalkan kapan saja.",
+            "trialTerms": "Gratis {days} hari dengan {count, plural, other {# workspace klien}}, perlu kartu. Lalu ditagih bulanan dalam {currency, select, eur {euro} other {dolar AS}} mulai {date}, belum termasuk pajak. Batalkan sebelumnya dan tidak ada tagihan.",
             "included": {
                 "brand": "Logo, warna, dan domain Anda sendiri",
                 "clients": "Workspace dan mesin pribadi per klien",
                 "team": "Tim Anda di setiap workspace klien, tak terlihat oleh mereka",
-                "credit": "Kredit model dibeli terpisah, mulai $20"
+                "credit": "Kredit model dibeli terpisah, mulai {price}"
             }
         },
         "owned": {

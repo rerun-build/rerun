@@ -421,7 +421,7 @@
             },
             "whiteLabelCost": {
                 "question": "كم تكلّف العلامة البيضاء؟",
-                "answer": "لكل مساحة عميل شهريًا، من {min} مساحات: {from} للواحدة عند {min} ({minTotal} شهريًا)، حتى {breakPrice} عند {breakAt}، ثم {floor} من {floorFrom}. فوق {max} كلّمنا. لا رسوم مقاعد. شهريًا فقط، بالدولار قبل الضريبة."
+                "answer": "لكل مساحة عميل شهريًا، من {min} مساحات: {from} للواحدة عند {min} ({minTotal} شهريًا)، حتى {breakPrice} عند {breakAt}، ثم {floor} من {floorFrom}. فوق {max} كلّمنا. لا رسوم مقاعد. شهريًا فقط، بالدولار أو اليورو قبل الضريبة."
             },
             "whiteLabelTrial": {
                 "question": "هل أجرّبها أو أبدأ بعميل واحد؟",

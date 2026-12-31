@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { CLIENT, NORDLYS, organizationContext, organizationRow, organizationWorld, workspaceRow, type OrganizationWorld } from '@/ee/test/organization-world'
 
 vi.mock('@/ee/lib/billing/stripe', async importOriginal => ({ ...(await importOriginal<typeof import('@/ee/lib/billing/stripe')>()), stripe: (await import('@/ee/test/stripe-fake')).fakeStripe() }))
-vi.mock('@/lib/i18n/request-locale', () => ({ requestLocale: async () => 'en' }))
+vi.mock('@/lib/i18n/request-locale', () => ({ requestLocale: async () => 'en', requestTimeZone: async () => undefined }))
 
 const { stripe } = await import('@/ee/lib/billing/stripe')
 const { loadOrganizationBilling } = await import('./organization-billing.service')
@@ -15,12 +15,12 @@ const OTHER = 21
 const REQUEST = '00000000-0000-4000-8000-0000000f0001'
 
 const SEAT_PRICE = 'price_white_label'
-const priceOf = (id: string) => (id === SEAT_PRICE ? { id, billing_scheme: 'tiered', tiers: whiteLabelStripeTiers() } : { id })
+const priceOf = (id: string) => (id === SEAT_PRICE ? { id, currency: 'usd', billing_scheme: 'tiered', tiers: whiteLabelStripeTiers() } : { id })
 
 let world: OrganizationWorld
 
 function subscription(items: { id: string; price: string; quantity: number }[], fields: Record<string, unknown> = {}) {
-    return { id: 'sub_org', status: 'active', pending_update: null, items: { data: items.map(item => ({ id: item.id, price: priceOf(item.price), quantity: item.quantity, metadata: {} })) }, ...fields }
+    return { id: 'sub_org', status: 'active', currency: 'usd', pending_update: null, items: { data: items.map(item => ({ id: item.id, price: priceOf(item.price), quantity: item.quantity, metadata: {} })) }, ...fields }
 }
 
 const SEATS = { id: 'si_seats', price: SEAT_PRICE, quantity: 3 }

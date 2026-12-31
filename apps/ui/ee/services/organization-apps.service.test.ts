@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { NORDLYS, organizationContext, organizationRow, organizationWorld, type OrganizationWorld } from '@/ee/test/organization-world'
 import type { FakeStripe } from '@/ee/test/stripe-fake'
+import { withRequest } from '@/test/request'
 import { withServiceRole } from '@/test/service-role'
 
 const mocks = vi.hoisted(() => ({
@@ -20,14 +21,14 @@ vi.mock('@/ee/lib/billing/stripe', async importOriginal => ({
     },
     subscriptionOfInvoice: async () => mocks.invoiceSubscription,
 }))
-vi.mock('next/headers', () => ({ headers: async () => new Headers({ host: 'console.nordlys.test', 'x-forwarded-proto': 'https' }) }))
+vi.mock('next/headers', () => import('@/test/request'))
 vi.mock('@/app/api/_services/email.service', () => ({ sendOrganizationBillingEmail: mocks.sendEmail }))
 vi.mock('@/lib/email/recipient', async () => {
     const { EMAILS } = await import('@/ee/test/organization-world')
     return { loadEmailRecipient: async (_supabase: unknown, userId: string) => (EMAILS[userId] ? { email: EMAILS[userId] } : null) }
 })
 vi.mock('@/lib/i18n/recipient-locale', () => ({ recipientLocale: async () => 'en' }))
-vi.mock('@/lib/i18n/request-locale', () => ({ requestLocale: async () => 'en' }))
+vi.mock('@/lib/i18n/request-locale', () => ({ requestLocale: async () => 'en', requestTimeZone: async () => undefined }))
 vi.mock('@rerun/cloud/organizations.server', () => ({ announceAppsPack: mocks.announce }))
 vi.mock('@rerun/cloud/apps-setup', () => ({
     APPS_SETUP_EMAIL: 'apps@rerun.test',
@@ -73,6 +74,7 @@ beforeEach(() => {
     vi.stubEnv('STRIPE_PRICE_WHITE_LABEL_APPS_DESKTOP_MONTHLY', 'price_apps_desktop_monthly')
     vi.stubEnv('STRIPE_PRICE_WHITE_LABEL_APPS_DESKTOP_SETUP', 'price_apps_desktop_setup')
     mocks.stripe = fakeStripe()
+    withRequest({ headers: { host: 'console.nordlys.test', 'x-forwarded-proto': 'https' } })
     mocks.invoiceSubscription = null
 })
 

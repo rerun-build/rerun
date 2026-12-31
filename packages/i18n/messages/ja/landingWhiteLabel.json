@@ -274,7 +274,7 @@
         "items": {
             "seats": {
                 "question": "席単位？ワークスペース単位？",
-                "answer": "顧客ワークスペース単位で、席料はなし。顧客のチーム全員が追加料金なしで使えます。{min}個なら1個月{from}、{breakAt}個で{breakPrice}、{floorFrom}個以上は{floor}。月払い、米ドル税抜。{max}超はご相談を。"
+                "answer": "顧客ワークスペース単位で、席料はなし。顧客のチーム全員が追加料金なしで使えます。{min}個なら1個月{from}、{breakAt}個で{breakPrice}、{floorFrom}個以上は{floor}。月払い、米ドルまたはユーロ、税抜。{max}超はご相談を。"
             },
             "oneClient": {
                 "question": "顧客1社から始められる？",

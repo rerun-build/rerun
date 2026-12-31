@@ -1,5 +1,5 @@
 import 'server-only'
-import { APP_PLATFORMS, APPS_SETUP_STEP_IDS, MOBILE_APP_PLATFORMS, PACK_PLATFORMS, reportBestEffortFailure, stepsOfPack, WHITE_LABEL_APPS_COMMITMENT_MONTHS, type AppPlatform, type AppsSetupStepId, type OrganizationAppStatus, type WhiteLabelAppsPack } from '@rerun/contracts'
+import { APP_PLATFORMS, APPS_SETUP_STEP_IDS, MOBILE_APP_PLATFORMS, PACK_PLATFORMS, reportBestEffortFailure, stepsOfPack, WHITE_LABEL_APPS_COMMITMENT_MONTHS, type AppPlatform, type AppsSetupStepId, type Currency, type OrganizationAppStatus, type WhiteLabelAppsPack } from '@rerun/contracts'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { headers } from 'next/headers'
 import type Stripe from 'stripe'
@@ -9,6 +9,7 @@ import type { AppsSetupStep, AppsState, OrganizationApp } from '@/ee/components/
 import { appsPackMetadata, appsPackPriceId, appsPackSetupPriceId, isAppsPack, isAppsPackSubscription, isBillingInterval, readAppsPackMetadata, type AppsPackMetadata } from '@/ee/lib/billing/apps-pack'
 import { addMonthsOnDay } from '@/ee/lib/billing/cancel-flow'
 import { appsPackSubscriptionConsent } from '@/ee/lib/billing/consent'
+import { saleCurrency } from '@/ee/lib/billing/currency'
 import { subscriptionCancelAtIso, subscriptionPeriodEndIso } from '@/ee/lib/billing/marketplace'
 import { idOf, stripe, subscriptionOfInvoice } from '@/ee/lib/billing/stripe'
 import { ENDED_SUBSCRIPTION_STATUSES } from '@/ee/lib/billing/white-label'
@@ -100,7 +101,7 @@ export async function loadOrganizationApps({ supabase, organization }: Pick<Orga
 // Paid on a Stripe Checkout page, for a year or monthly, by an agency that pays Rerun on its own. One
 // billed by hand asks instead (`requestAppsPack`). Monthly, the setup is a one-time line: Stripe bills
 // it with the first invoice only.
-export async function createAppsPackCheckout(ctx: OrganizationContext, pack: unknown, interval: unknown): Promise<{ url: string }> {
+export async function createAppsPackCheckout(ctx: OrganizationContext, pack: unknown, interval: unknown, currency?: Currency): Promise<{ url: string }> {
     if (!isAppsPack(pack) || !isBillingInterval(interval)) throw new AppError('invalidRequest')
     const row = await readPack(ctx.supabase, ctx.organization.id)
     if (row.billing !== 'stripe') throw new AppError('organizationBillingManual')
@@ -117,6 +118,7 @@ export async function createAppsPackCheckout(ctx: OrganizationContext, pack: unk
     const checkout = await stripe.checkout.sessions.create({
         mode: 'subscription',
         customer,
+        currency: await saleCurrency(customer, currency),
         customer_update: { address: 'auto', name: 'auto' },
         client_reference_id: ctx.userId,
         line_items: lineItems,

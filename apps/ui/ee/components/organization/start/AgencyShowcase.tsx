@@ -1,5 +1,7 @@
 'use client'
 
+import { usePriceText } from '@/hooks/usePriceText'
+import { useCurrency } from '@rerun/ui/forms'
 import { MICROS_PER_CREDIT, TRIAL_DAYS, whiteLabelWorkspaceCents, type CoworkerLook } from '@rerun/contracts'
 import { usePrefersReducedMotion } from '@rerun/ui/motion'
 import { motion } from 'motion/react'
@@ -13,7 +15,6 @@ import { ForemanAccent } from '@/components/onboarding/panels/ForemanAccent'
 import { PanelStage } from '@/components/onboarding/panels/PanelStage'
 import { ShowcaseChapters } from '@/components/onboarding/showcase/Showcase'
 import { LaptopFrame, PhoneFrame } from '@/components/ui/device-frames'
-import { usd } from '@/ee/components/dialogs/billing/parts'
 import type { AgencyOffer } from '@/ee/lib/organizations/agency-offer'
 import { brandSideStyle } from '@/lib/brand/css'
 import { GlobeIcon } from '@/lib/icons'
@@ -246,9 +247,11 @@ function trialSlide(offer: AgencyOffer): ComponentType {
 // The panel of the sign-in an agency meets on its way to the white label: what its clients will see,
 // in four chapters, then what it pays.
 export function AgencyShowcase({ offer }: { offer: AgencyOffer }) {
+    const { currency } = useCurrency()
+    const money = usePriceText()
     const t = useTranslations('auth.page.agency.showcase')
     const TrialSlide = useMemo(() => trialSlide(offer), [offer])
-    const price = usd(whiteLabelWorkspaceCents(offer.workspaces))
+    const price = money(whiteLabelWorkspaceCents(offer.workspaces, currency))
     return (
         <ShowcaseChapters
             chapters={[
@@ -260,7 +263,7 @@ export function AgencyShowcase({ offer }: { offer: AgencyOffer }) {
                     Slide: TrialSlide,
                     tab: t('trial.tab'),
                     title: offer.trial ? t('trial.title', { days: TRIAL_DAYS }) : t('trial.paidTitle'),
-                    line: offer.trial ? t('trial.line', { price }) : t('trial.paidLine', { price }),
+                    line: offer.trial ? t('trial.line', { price, zero: money(0) }) : t('trial.paidLine', { price }),
                 },
             ]}
         />

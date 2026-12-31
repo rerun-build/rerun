@@ -332,7 +332,7 @@ describe('buying credit', () => {
         await click(choice('$250'))
         expect(document.body.textContent).toContain('25,000 credits')
         await click(lastButton('Pay $250 on Stripe'))
-        expect(onBuy).toHaveBeenCalledWith(250)
+        expect(onBuy).toHaveBeenCalledWith(250, 'usd')
     })
 
     it('takes another amount between $20 and $10,000', async () => {
@@ -346,7 +346,7 @@ describe('buying credit', () => {
         expect(await reasonOf(lastButton('Pay $20,000 on Stripe'))).toBe('At most $10,000')
         await type('input[aria-label="Amount in dollars"]', '75')
         await click(lastButton('Pay $75 on Stripe'))
-        expect(onBuy).toHaveBeenCalledWith(75)
+        expect(onBuy).toHaveBeenCalledWith(75, 'usd')
     })
 
     it('keeps the dialog and says why when Stripe could not be reached', async () => {
@@ -372,7 +372,7 @@ describe('buying credit', () => {
         expect(document.querySelector('#workspace-credit-amount')).toBeNull()
         await click(button('Buy credit'))
         await click(lastButton('Pay $100 on Stripe'))
-        expect(onBuy).toHaveBeenCalledWith(100)
+        expect(onBuy).toHaveBeenCalledWith(100, 'usd')
         await render(detail({ workspace: workspace('a', 0, 'outOfCredit'), reserveMicros: 500 * MICROS_PER_CREDIT, onBuy }))
         expect(document.querySelector('#workspace-credit-amount')).not.toBeNull()
     })

@@ -421,7 +421,7 @@
             },
             "whiteLabelCost": {
                 "question": "Wat kost white label?",
-                "answer": "Per klantworkspace per maand, vanaf {min} workspaces: {from} per stuk bij {min} ({minTotal} per maand), tot {breakPrice} bij {breakAt}, daarna {floor} vanaf {floorFrom}. Boven {max}? Praat met ons. Nooit per plek. Alleen maandelijks, USD excl. belasting."
+                "answer": "Per klantworkspace per maand, vanaf {min} workspaces: {from} per stuk bij {min} ({minTotal} per maand), tot {breakPrice} bij {breakAt}, daarna {floor} vanaf {floorFrom}. Boven {max}? Praat met ons. Nooit per plek. Alleen maandelijks, USD of EUR excl. belasting."
             },
             "whiteLabelTrial": {
                 "question": "Kan ik het proberen, of met één klant starten?",

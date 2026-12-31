@@ -421,7 +421,7 @@
             },
             "whiteLabelCost": {
                 "question": "ホワイトラベルの料金は？",
-                "answer": "顧客ワークスペース単位の月額で{min}個から：{min}個なら各{from}（月{minTotal}）、{breakAt}個で各{breakPrice}、{floorFrom}個以上は各{floor}。{max}超はご相談を。席単位の課金はなし。月払い、米ドル税抜。"
+                "answer": "顧客ワークスペース単位の月額で{min}個から：{min}個なら各{from}（月{minTotal}）、{breakAt}個で各{breakPrice}、{floorFrom}個以上は各{floor}。{max}超はご相談を。席単位の課金はなし。月払い、米ドルまたはユーロ、税抜。"
             },
             "whiteLabelTrial": {
                 "question": "試用や顧客1社からの開始は？",

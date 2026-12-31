@@ -4,7 +4,7 @@ import type { Database } from '@/app/api/database.types'
 import { subscriptionCancelAtIso, subscriptionPeriodEndIso } from '@/ee/lib/billing/marketplace'
 import { idOf } from '@/ee/lib/billing/stripe'
 import { ENDED_SUBSCRIPTION_STATUSES, isUnpaidTrial, seatsOfSubscription } from '@/ee/lib/billing/white-label'
-import { WHITE_LABEL_TRIAL_WORKSPACES } from '@rerun/contracts'
+import { currencyOf, WHITE_LABEL_TRIAL_WORKSPACES } from '@rerun/contracts'
 
 type OrganizationRow = Database['public']['Tables']['organizations']['Row']
 type OrganizationUpdate = Database['public']['Tables']['organizations']['Update']
@@ -15,12 +15,13 @@ const MAX_SEATS_COLUMN = 1000
 // While its trial runs, an organization holds one workspace whatever it chose: the rest opens when
 // Stripe bills them. The date its trial ends is kept once the trial is over, never cleared: it is what
 // says the organization had its trial.
-export function subscriptionColumns(subscription: Stripe.Subscription): Pick<OrganizationUpdate, 'stripe_customer_id' | 'stripe_subscription_id' | 'subscription_status' | 'current_period_end' | 'cancel_at' | 'max_workspaces' | 'scheduled_seats' | 'trial_ends_at'> {
+export function subscriptionColumns(subscription: Stripe.Subscription): Pick<OrganizationUpdate, 'stripe_customer_id' | 'stripe_subscription_id' | 'subscription_status' | 'billing_currency' | 'current_period_end' | 'cancel_at' | 'max_workspaces' | 'scheduled_seats' | 'trial_ends_at'> {
     const seats = billedSeats(subscription)
     return {
         stripe_customer_id: idOf(subscription.customer),
         stripe_subscription_id: subscription.id,
         subscription_status: subscription.status,
+        billing_currency: currencyOf(subscription.currency),
         current_period_end: subscriptionPeriodEndIso(subscription),
         cancel_at: subscriptionCancelAtIso(subscription),
         max_workspaces: subscription.status === 'trialing' ? Math.min(seats, WHITE_LABEL_TRIAL_WORKSPACES) : seats,

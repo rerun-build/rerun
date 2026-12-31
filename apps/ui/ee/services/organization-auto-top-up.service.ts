@@ -1,6 +1,6 @@
 import 'server-only'
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { reportBestEffortFailure } from '@rerun/contracts'
+import { currencyOf, reportBestEffortFailure, type Currency } from '@rerun/contracts'
 import { after } from 'next/server'
 
 import type { Database } from '@/app/api/database.types'
@@ -24,7 +24,7 @@ function buysAlone(row: BillingRow): boolean {
     return organizationBillingStatus({ subscriptionStatus: row.subscription_status, cancelAt: row.cancel_at, endedAt: row.ended_at }) === 'active'
 }
 
-type Purchase = { seats: number; added: number; chargedCents: number; monthlyCents: number | null }
+type Purchase = { seats: number; added: number; chargedCents: number; monthlyCents: number | null; currency: Currency }
 
 // One batch when no more than the threshold are left. A refusal pauses the rule until an owner resumes
 // it. Anything else that fails is logged, and the next workspace opened tries again.
@@ -62,11 +62,11 @@ async function purchaseBatch(supabase: Client, editable: EditableSeats, rule: Au
     const { chargedCents } = await raiseSeats(editable, seats, 'offSession')
     await refreshSeats(supabase, editable)
     // The card is charged: a price that cannot be read only leaves the email without its monthly line.
-    const monthlyCents = await monthlyCentsAt(supabase, organizationId, editable.item, seats).catch(err => {
+    const monthlyCents = await monthlyCentsAt(supabase, organizationId, editable, seats).catch(err => {
         reportBestEffortFailure(err, 'organizations.auto-top-up-price', { organizationId })
         return null
     })
-    return { seats, added: seats - editable.seats, chargedCents, monthlyCents }
+    return { seats, added: seats - editable.seats, chargedCents, monthlyCents, currency: currencyOf(editable.subscription.currency) }
 }
 
 async function pause(supabase: Client, organizationId: string): Promise<boolean> {

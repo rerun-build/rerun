@@ -421,7 +421,7 @@
             },
             "whiteLabelCost": {
                 "question": "כמה עולה ה-White Label?",
-                "answer": "לפי סביבת לקוח, לחודש, מ-{min} סביבות: {from} כל אחת ב-{min} ({minTotal} בחודש), עד {breakPrice} ב-{breakAt}, ואז {floor} מ-{floorFrom}. מעל {max}, דברו איתנו. לעולם לא לפי מושב. חודשי בלבד, ב-USD לפני מס."
+                "answer": "לפי סביבת לקוח, לחודש, מ-{min} סביבות: {from} כל אחת ב-{min} ({minTotal} בחודש), עד {breakPrice} ב-{breakAt}, ואז {floor} מ-{floorFrom}. מעל {max}, דברו איתנו. לעולם לא לפי מושב. חודשי בלבד, ב-USD או EUR לפני מס."
             },
             "whiteLabelTrial": {
                 "question": "אפשר לנסות, או להתחיל עם לקוח אחד?",

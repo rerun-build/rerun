@@ -800,13 +800,13 @@
             "line": "{count, plural, other {<n></n> ruang kerja}} × <price></price>",
             "total": "Jumlah sebulan",
             "dueToday": "Bayar hari ini",
-            "terms": "Dibil bulanan dalam dolar AS, tidak termasuk cukai. Bulan pertama dicaj hari ini, batalkan bila-bila masa.",
-            "trialTerms": "Percuma {days} hari dengan {count, plural, other {# ruang kerja pelanggan}}, kad diperlukan. Kemudian dibil bulanan dalam dolar AS mulai {date}, tidak termasuk cukai. Batalkan sebelum itu dan tiada caj.",
+            "terms": "Dibil bulanan dalam {currency, select, eur {euro} other {dolar AS}}, tidak termasuk cukai. Bulan pertama dicaj hari ini, batalkan bila-bila masa.",
+            "trialTerms": "Percuma {days} hari dengan {count, plural, other {# ruang kerja pelanggan}}, kad diperlukan. Kemudian dibil bulanan dalam {currency, select, eur {euro} other {dolar AS}} mulai {date}, tidak termasuk cukai. Batalkan sebelum itu dan tiada caj.",
             "included": {
                 "brand": "Logo, warna dan domain anda sendiri",
                 "clients": "Ruang kerja dan mesin peribadi bagi setiap pelanggan",
                 "team": "Pasukan anda di setiap ruang kerja, tersembunyi",
-                "credit": "Kredit model dibeli berasingan, dari $20"
+                "credit": "Kredit model dibeli berasingan, dari {price}"
             }
         },
         "owned": {

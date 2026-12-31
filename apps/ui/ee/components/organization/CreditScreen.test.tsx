@@ -66,14 +66,14 @@ describe('buying credit', () => {
         await inConsole(<CreditScreen initial={credit({ balanceMicros: 0, movements: [] })} />, { shown: overview([workspace()], 0) })
         await click(button('Buy credit'))
         await click(lastButton('Pay $100 on Stripe'))
-        expect(actions.buyOrganizationCreditAction).toHaveBeenCalledWith({ dollars: 100, workspaceId: undefined })
+        expect(actions.buyOrganizationCreditAction).toHaveBeenCalledWith({ dollars: 100, workspaceId: undefined, currency: 'usd' })
         expect(toast.error).toHaveBeenCalled()
 
         await clear()
         await detail({ coworkerCount: 0, leftMicros: 0 }, { shown: overview([workspace({ coworkerCount: 0, leftMicros: 0 })], 0) })
         await click(button('Buy credit'))
         await click(lastButton('Pay $100 on Stripe'))
-        expect(actions.buyOrganizationCreditAction).toHaveBeenLastCalledWith({ dollars: 100, workspaceId: 7 })
+        expect(actions.buyOrganizationCreditAction).toHaveBeenLastCalledWith({ dollars: 100, workspaceId: 7, currency: 'usd' })
     })
 
     it('confirms the purchase back from Stripe, once, then reads the reserve again', async () => {

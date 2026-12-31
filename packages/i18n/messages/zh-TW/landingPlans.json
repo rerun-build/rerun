@@ -421,7 +421,7 @@
             },
             "whiteLabelCost": {
                 "question": "白牌多少錢？",
-                "answer": "按客戶工作區按月計費，{min} 個起：{min} 個時每個 {from}（每月 {minTotal}），{breakAt} 個時降至每個 {breakPrice}，{floorFrom} 個起 {floor}。超過 {max} 個請聯絡我們。絕不按席次。僅月繳，美元未稅。"
+                "answer": "按客戶工作區按月計費，{min} 個起：{min} 個時每個 {from}（每月 {minTotal}），{breakAt} 個時降至每個 {breakPrice}，{floorFrom} 個起 {floor}。超過 {max} 個請聯絡我們。絕不按席次。僅月繳，美元或歐元未稅。"
             },
             "whiteLabelTrial": {
                 "question": "能試用，或先從一個客戶開始嗎？",

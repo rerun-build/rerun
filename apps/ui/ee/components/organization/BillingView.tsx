@@ -1,7 +1,8 @@
 'use client'
 
-import { tieredMonthlyCents, WHITE_LABEL_MIN_WORKSPACES, whiteLabelMonthlyCents } from '@rerun/contracts'
+import { tieredMonthlyCents, WHITE_LABEL_MIN_WORKSPACES, whiteLabelMonthlyCents, type Currency } from '@rerun/contracts'
 import { longDate } from '@rerun/i18n/format'
+import { CurrencyPicker, CurrencyProvider } from '@rerun/ui/forms'
 import { Appear } from '@rerun/ui/motion'
 import { Badge, type BadgeTone } from '@rerun/ui/primitives'
 import { useLocale, useTranslations } from 'next-intl'
@@ -12,12 +13,13 @@ import { PanelList } from '@/components/ui/panel-list'
 import { PanelRow } from '@/components/ui/panel-row'
 import { Skeleton } from '@/components/ui/skeleton'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
+import { useInvoiceCurrency } from '@/ee/components/dialogs/billing/useInvoiceCurrency'
 import type { AutoTopUp, AutoTopUpChange } from '@/ee/lib/billing/auto-top-up'
 import type { OrganizationBillingStatus } from '@/ee/lib/billing/white-label'
 import type { OrganizationBilling } from '@/ee/services/organization-billing.service'
 import type { SeatsQuote } from '@/ee/services/organization-seats.service'
 import { useErrorText } from '@/hooks/useErrorText'
-import { CreditCardIcon, ExternalLinkIcon } from '@/lib/icons'
+import { CoinsIcon, CreditCardIcon, ExternalLinkIcon } from '@/lib/icons'
 
 import { useAutoTopUpSummary } from './auto-top-up/parts'
 import { Heading, Page, Section } from './parts'
@@ -41,6 +43,7 @@ type BillingViewProps = {
     onRenew: (seats: number) => Promise<ConsoleResult>
     onKeepSeats: () => Promise<ConsoleResult>
     onAutoTopUp: (change: AutoTopUpChange) => Promise<ConsoleResult>
+    onCurrency: (currency: Currency) => Promise<ConsoleResult>
 }
 
 export function BillingView({ billing, ...props }: BillingViewProps) {
@@ -49,7 +52,13 @@ export function BillingView({ billing, ...props }: BillingViewProps) {
         <Page width={WIDTH}>
             <div className="space-y-10">
                 <Heading title={t('title')} />
-                {billing.mode === 'manual' ? <ManualBilling /> : <StripeBilling billing={billing} {...props} />}
+                {billing.mode === 'manual' ? (
+                    <ManualBilling />
+                ) : (
+                    <CurrencyProvider currency={billing.currency}>
+                        <StripeBilling billing={billing} {...props} />
+                    </CurrencyProvider>
+                )}
             </div>
         </Page>
     )
@@ -76,7 +85,7 @@ type Pending = 'portal' | 'keep' | 'renew' | 'keepSeats' | null
 
 type Hints = Record<OrganizationBillingStatus, string>
 
-function StripeBilling({ billing, block, onQuote, onChangeSeats, onPortal, onKeep, onRenew, onKeepSeats, onAutoTopUp }: Omit<BillingViewProps, 'billing'> & { billing: Extract<OrganizationBilling, { mode: 'stripe' }> }) {
+function StripeBilling({ billing, block, onQuote, onChangeSeats, onPortal, onKeep, onRenew, onKeepSeats, onAutoTopUp, onCurrency }: Omit<BillingViewProps, 'billing'> & { billing: Extract<OrganizationBilling, { mode: 'stripe' }> }) {
     const t = useTranslations('organization.billing')
     const tTopUp = useTranslations('organization.autoTopUp')
     const locale = useLocale()
@@ -168,6 +177,7 @@ function StripeBilling({ billing, block, onQuote, onChangeSeats, onPortal, onKee
                             </Button>
                         }
                     />
+                    <CurrencyRow billing={billing} blockReason={status === 'ended' ? heldReason : blockReason} onCurrency={onCurrency} />
                 </PanelList>
             </Section>
             {status === 'trialing' && (
@@ -182,7 +192,7 @@ function StripeBilling({ billing, block, onQuote, onChangeSeats, onPortal, onKee
             )}
             {(status === 'canceling' || status === 'ended') && (
                 <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border p-4">
-                    <p className="min-w-0 text-sm text-pretty">{status === 'canceling' ? t('keepLead', { date: date(cancelAt) }) : t('renewLead', { count: renewSeats, amount: money(whiteLabelMonthlyCents(renewSeats) + addOnsCents), date: date(deletionAt) })}</p>
+                    <p className="min-w-0 text-sm text-pretty">{status === 'canceling' ? t('keepLead', { date: date(cancelAt) }) : t('renewLead', { count: renewSeats, amount: money(whiteLabelMonthlyCents(renewSeats, billing.currency) + addOnsCents), date: date(deletionAt) })}</p>
                     {status === 'canceling' ? (
                         <TooltipDisabledReason reason={blockReason}>
                             <Button loading={pending === 'keep'} disabled={!!blockReason} onClick={() => run('keep', onKeep)}>
@@ -214,6 +224,27 @@ function StripeBilling({ billing, block, onQuote, onChangeSeats, onPortal, onKee
                 onChange={onChangeSeats}
             />
         </>
+    )
+}
+
+// The invoices already out keep the currency they were in: the date of the first one in the new currency
+// shows until it comes.
+function CurrencyRow({ billing, blockReason, onCurrency }: { billing: Extract<OrganizationBilling, { mode: 'stripe' }>; blockReason?: string; onCurrency: BillingViewProps['onCurrency'] }) {
+    const t = useTranslations('billing.tiles.payment')
+    const locale = useLocale()
+    const currency = useInvoiceCurrency(billing, onCurrency)
+    const reason = blockReason ?? currency.locked
+    return (
+        <Row
+            label={t('currency')}
+            detail={currency.startsAt ? t('currencyFrom', { currency: currency.value, date: longDate(currency.startsAt, locale) }) : undefined}
+            icon={CoinsIcon}
+            action={
+                <TooltipDisabledReason reason={reason}>
+                    <CurrencyPicker value={currency.value} onChange={currency.onChange} disabled={!!reason || currency.changing} />
+                </TooltipDisabledReason>
+            }
+        />
     )
 }
 
@@ -261,7 +292,7 @@ export function BillingSkeleton() {
         <Page width={WIDTH}>
             <div className="space-y-10">
                 <Heading title={t('title')} />
-                {[4, 1].map((rows, index) => (
+                {[4, 2].map((rows, index) => (
                     <Section key={index} title={index === 0 ? t('plan') : t('payment')}>
                         <PanelList>
                             {Array.from({ length: rows }, (_, row) => (

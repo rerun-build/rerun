@@ -421,7 +421,7 @@
             },
             "whiteLabelCost": {
                 "question": "Berapa biaya white label?",
-                "answer": "Per workspace klien, per bulan, mulai {min} workspace: @{from} untuk {min} ({minTotal}/bulan), turun ke {breakPrice} di {breakAt}, lalu {floor} mulai {floorFrom}. Di atas {max}, hubungi kami. Tak pernah per kursi. Hanya bulanan, USD belum pajak."
+                "answer": "Per workspace klien, per bulan, mulai {min} workspace: @{from} untuk {min} ({minTotal}/bulan), turun ke {breakPrice} di {breakAt}, lalu {floor} mulai {floorFrom}. Di atas {max}, hubungi kami. Tak pernah per kursi. Hanya bulanan, USD atau EUR belum pajak."
             },
             "whiteLabelTrial": {
                 "question": "Bisa coba, atau mulai dengan satu klien?",
