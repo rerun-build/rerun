@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { ModelMessage } from 'ai'
+import type { ModelMessage, ToolResultPart } from 'ai'
 import { streamedTurn } from './streamed-turn.js'
 
 describe('streamedTurn', () => {
@@ -45,6 +45,27 @@ describe('streamedTurn', () => {
             },
             { role: 'tool', content: [{ type: 'tool-result', toolCallId: 'c2', toolName: 'fs_list', output: { type: 'text', value: 'a.md' } }] },
         ])
+    })
+
+    it('puts an answer known before its chunk beside its call, once', () => {
+        const call = (toolCallId: string) => ({ type: 'tool-call', toolCallId, toolName: 'mcp__crm__save', input: {}, providerExecuted: true })
+        const answer = (toolCallId: string, output: ToolResultPart['output']) => ({ type: 'tool-result', toolCallId, toolName: 'mcp__crm__save', output })
+        const turn = streamedTurn()
+        turn.add(call('saved'))
+        turn.answered({ toolCallId: 'saved', toolName: 'mcp__crm__save', output: 'Saved.', isError: false })
+        turn.add(call('failed'))
+        turn.answered({ toolCallId: 'failed', toolName: 'mcp__crm__save', output: 'id is unknown', isError: true })
+        turn.answered({ toolCallId: 'not streamed yet', toolName: 'mcp__crm__save', output: 'Saved.', isError: false })
+        const expected = [{ role: 'assistant', content: [call('saved'), answer('saved', { type: 'text', value: 'Saved.' }), call('failed'), answer('failed', { type: 'error-json', value: 'id is unknown' })] }]
+
+        expect(turn.messages()).toEqual(expected)
+
+        const late = streamedTurn()
+        late.add(call('saved'))
+        late.answered({ toolCallId: 'saved', toolName: 'mcp__crm__save', output: 'Saved.', isError: false })
+        late.add({ type: 'tool-result', toolCallId: 'saved', toolName: 'mcp__crm__save', input: {}, output: 'Saved.', providerExecuted: true })
+
+        expect(late.messages()).toEqual([{ role: 'assistant', content: expected[0].content.slice(0, 2) }])
     })
 
     it('drops a step that only reasoned', () => {

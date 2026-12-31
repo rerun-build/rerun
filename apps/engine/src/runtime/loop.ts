@@ -430,6 +430,8 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
         const recordLiveToolCall = (call: LiveToolCall): void => {
             if (liveToolCalls.has(call.toolCallId)) return
             liveToolCalls.add(call.toolCallId)
+            streamed.answered(call)
+            toolLoop.seen(call.isError ? { ...call, type: 'tool-error', error: call.output } : { ...call, type: 'tool-result' })
             const stepNumber = state.steps + 1
             liveToolWrites = liveToolWrites
                 .then(() => recordToolCall({ agentId: agent.id, sessionId, runId: run.id }, stepNumber, call, call))
@@ -477,7 +479,9 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
             },
             onChunk: ({ chunk }) => {
                 streamed.add(chunk)
-                toolLoop.seen(chunk)
+                // The calls of a CLI are counted by `recordLiveToolCall`: here they come without their input,
+                // their failures never come, and the output a command streams reads as so many results (RER-2062).
+                if (!runtime.cli) toolLoop.seen(chunk)
             },
             experimental_onToolCallFinish: event => toolLoop.onToolCallFinish(event),
             onStepFinish: async step => {

@@ -62,6 +62,16 @@ describe('toolLoopGuard', () => {
         expect(stops.map(({ at, loop }) => [at, loop.toolName])).toEqual([[TOOL_LOOP_LIMIT, 'mcp_search']])
     })
 
+    it('reads the input of a call the provider ran on the call itself, its result comes without one', () => {
+        const ran = (count: number, inputOf: (i: number) => unknown) =>
+            Array.from({ length: count }, (_, i) => [
+                { type: 'tool-call', toolCallId: `c${i}`, toolName: 'x_search', input: inputOf(i), providerExecuted: true },
+                { type: 'tool-result', toolCallId: `c${i}`, toolName: 'x_search', input: undefined, output: 'same' },
+            ]).flat()
+        expect(stopsOn(ran(TOOL_LOOP_LIMIT * 2, i => ({ query: i })))).toEqual([])
+        expect(stopsOn(ran(TOOL_LOOP_LIMIT, () => ({ query: 'rerun' }))).map(stop => stop.at)).toEqual([TOOL_LOOP_LIMIT * 2])
+    })
+
     it('words its stop the way the chat recognises it', () => {
         expect(TOOL_LOOP.test(new ToolLoopError('mcp_search').message)).toBe(true)
     })

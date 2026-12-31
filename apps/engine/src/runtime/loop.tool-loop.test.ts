@@ -7,12 +7,15 @@ process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-loop-tool-loop
 process.env.RERUN_API_KEY = ''
 process.env.RERUN_LOG_LEVEL = 'fatal'
 
+type PromptMessage = { role: string; content: string | Array<{ type: string; toolCallId?: string; output?: { value?: unknown } }> }
+
 // A model that keeps sending the same call and getting the same answer (RER-817): the run stops on
 // the 20th, however the calls come.
 const { sent, stream } = vi.hoisted(() => ({
     sent: [] as Array<Record<string, unknown>>,
     // `cap` ends a model that would loop forever, so a run with no guard still lets the test finish.
-    stream: { parts: [] as unknown[], calls: 0, cap: 200 },
+    // `cli` runs the turn on a ChatGPT plan, whose CLI calls its tools itself.
+    stream: { parts: [] as unknown[], calls: 0, cap: 200, cli: false, prompts: [] as PromptMessage[][] },
 }))
 
 vi.mock('./notify.js', async importOriginal => ({
@@ -26,6 +29,15 @@ vi.mock('./notify.js', async importOriginal => ({
 vi.mock('./curator.js', () => ({ curate: async () => {} }))
 
 vi.mock('../connections/grok-plan-limits.js', () => ({ grokPlanLimits: { refresh: async () => {}, refreshStale: () => {}, pending: () => undefined, forget: () => {}, lastAttemptAt: () => 0 } }))
+
+vi.mock('../connections/cli-auth.js', () => ({ ensureCliAuth: async () => () => {} }))
+vi.mock('../connections/codex-auth.js', () => ({ syncCodexAuth: async () => {} }))
+vi.mock('../connections/codex-plan-limits.js', () => ({ codexPlanLimits: { refresh: async () => {}, refreshStale: () => {}, pending: () => undefined, forget: () => {}, lastAttemptAt: () => 0 } }))
+vi.mock('../agents/availability.js', async importOriginal => {
+    const actual = await importOriginal<typeof import('../agents/availability.js')>()
+    const onChatGpt = { provider: 'codex', model: 'gpt-5.5', connection: { id: 'codex-cnx', provider: 'codex', env: {}, config: {} } }
+    return { ...actual, resolveRunModel: async (...args: Parameters<typeof actual.resolveRunModel>) => (stream.cli ? onChatGpt : actual.resolveRunModel(...args)) }
+})
 
 vi.mock('../tools/registry.js', async () => {
     const { tool } = await import('ai')
@@ -54,8 +66,9 @@ vi.mock('../agents/providers.js', async importOriginal => {
         ...actual,
         resolveModel: () => ({
             model: new MockLanguageModelV3({
-                doStream: async () => {
+                doStream: async ({ prompt }) => {
                     stream.calls += 1
+                    stream.prompts.push(prompt as PromptMessage[])
                     const parts = stream.calls >= stream.cap ? textTurn('Done.') : stream.parts
                     return {
                         stream: new ReadableStream({
@@ -109,29 +122,45 @@ function callsTurn(toolName: string, input: Record<string, unknown>, count = 1):
     ]
 }
 
-async function run(message: string) {
-    const session = await createSession(id, message)
-    const started = await runAgent(await getAgent(id), session.id, message, undefined, undefined, undefined, { source: 'chat' })
+const REPEATS = TOOL_LOOP_LIMIT + 5
+
+const repeated = (each: (i: number) => unknown[]): unknown[] => Array.from({ length: REPEATS }, (_, i) => each(i)).flat()
+
+const ranCall = (i: number, toolName: string, input: unknown) => ({ type: 'tool-call', toolCallId: `ran-${i}`, toolName, input: JSON.stringify(input), providerExecuted: true, dynamic: true })
+
+const ranResult = (i: number, toolName: string, result: unknown, more: Record<string, unknown> = {}) => ({ type: 'tool-result', toolCallId: `ran-${i}`, toolName, result, dynamic: true, ...more })
+
+// A turn whose tools the provider ran itself, named in none of the `tools` the SDK is given.
+function ranTurn(parts: unknown[]): unknown[] {
+    const [start, ...reply] = textTurn('Done.')
+    return [start, ...parts, ...reply]
+}
+
+async function run(message: string, sessionId?: string) {
+    sessionId ??= (await createSession(id, message)).id
+    const started = await runAgent(await getAgent(id), sessionId, message, undefined, undefined, undefined, { source: 'chat' })
     await started.settled
     // The terminal event leaves after `settled` resolves.
     await new Promise(r => setTimeout(r, 10))
-    return { runId: started.runId, row: await getRun(id, started.runId) }
+    return { sessionId, runId: started.runId, row: await getRun(id, started.runId) }
 }
 
+beforeAll(async () => {
+    await migrate()
+    await mkdir(agentDir(id), { recursive: true })
+    await writeAgentConfig(id, agentConfigSchema.parse({ name: 'looping', selfImprovement: { enabled: false } }))
+})
+
+afterEach(() => {
+    sent.length = 0
+    stream.parts = []
+    stream.calls = 0
+    stream.cap = 200
+    stream.cli = false
+    stream.prompts = []
+})
+
 describe('a run that repeats the same tool call', () => {
-    beforeAll(async () => {
-        await migrate()
-        await mkdir(agentDir(id), { recursive: true })
-        await writeAgentConfig(id, agentConfigSchema.parse({ name: 'looping', selfImprovement: { enabled: false } }))
-    })
-
-    afterEach(() => {
-        sent.length = 0
-        stream.parts = []
-        stream.calls = 0
-        stream.cap = 200
-    })
-
     it('stops on the 20th identical call, one per step, and asks the model nothing more', async () => {
         stream.parts = callsTurn('probe', { q: 1 })
 
@@ -183,5 +212,84 @@ describe('a run that repeats the same tool call', () => {
         const { row } = await run('look it up')
 
         expect(row?.status).toBe('done')
+    })
+})
+
+// The SDK hands the result of a tool it was not given without its input (RER-2062).
+describe.each([
+    { where: 'a CLI', cli: true },
+    { where: 'an API that runs its own search', cli: false },
+])('the tools run by $where', ({ cli }) => {
+    const tool = 'mcp__mailer__send_reminder'
+
+    it('lets different calls that all get the same answer finish', async () => {
+        stream.cli = cli
+        stream.parts = ranTurn(repeated(i => [ranCall(i, tool, { client: i }), ranResult(i, tool, 'Sent.')]))
+
+        const { row } = await run('remind every client')
+
+        expect(row).toMatchObject({ status: 'done', error: null })
+    })
+
+    it('tells apart calls sent together, before any answer', async () => {
+        stream.cli = cli
+        stream.parts = ranTurn([...repeated(i => [ranCall(i, tool, { client: i })]), ...repeated(i => [ranResult(i, tool, 'Sent.')])])
+
+        const { row } = await run('remind every client at once')
+
+        expect(row).toMatchObject({ status: 'done', error: null })
+    })
+
+    it('still stops the same call that gets the same answer', async () => {
+        stream.cli = cli
+        stream.parts = ranTurn(repeated(i => [ranCall(i, tool, { client: 1 }), ranResult(i, tool, 'Sent.')]))
+
+        const { row } = await run('remind the client')
+
+        expect(row?.status).toBe('error')
+        expect(row?.error).toMatch(TOOL_LOOP)
+        expect(row?.error).toContain(tool)
+    })
+})
+
+describe('a CLI turn', () => {
+    it('stops on the same call that fails the same way each time', async () => {
+        stream.cli = true
+        stream.parts = ranTurn(repeated(i => [ranCall(i, 'mcp__crm__save', { id: 1 }), ranResult(i, 'mcp__crm__save', 'id is unknown', { isError: true })]))
+
+        const { row } = await run('save the contact')
+
+        expect(row?.status).toBe('error')
+        expect(row?.error).toMatch(TOOL_LOOP)
+        expect(row?.error).toContain('mcp__crm__save')
+    })
+
+    it('lets one command print the same thing again and again', async () => {
+        stream.cli = true
+        stream.parts = ranTurn([ranCall(0, 'exec', { command: 'npm test' }), ...repeated(() => [ranResult(0, 'exec', { type: 'output-delta', delta: '.' }, { preliminary: true })]), ranResult(0, 'exec', { exitCode: 0 })])
+
+        const { row } = await run('run the tests')
+
+        expect(row).toMatchObject({ status: 'done', error: null })
+    })
+
+    it.each([
+        { answers: 'succeed', result: 'Saved.', more: {} },
+        { answers: 'fail', result: 'id is unknown', more: { isError: true } },
+    ])('leaves a conversation that goes on after the stop, with the real answer of calls that $answers', async ({ result, more }) => {
+        stream.cli = true
+        stream.parts = ranTurn(repeated(i => [ranCall(i, 'mcp__crm__save', { id: 1 }), ranResult(i, 'mcp__crm__save', result, more)]))
+        const { sessionId } = await run('save the contact again')
+        stream.parts = textTurn('Moving on.')
+
+        const { row } = await run('go on', sessionId)
+
+        expect(row?.status).toBe('done')
+        const parts = stream.prompts.at(-1)!.flatMap(message => (typeof message.content === 'string' ? [] : message.content))
+        const calls = parts.filter(part => part.type === 'tool-call')
+        const results = parts.filter(part => part.type === 'tool-result')
+        expect(calls.length).toBeGreaterThanOrEqual(TOOL_LOOP_LIMIT - 1)
+        expect(results.map(part => part.toolCallId)).toEqual(calls.map(part => part.toolCallId))
+        expect(new Set(results.map(part => part.output?.value))).toEqual(new Set([result]))
     })
 })

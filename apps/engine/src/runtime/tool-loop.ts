@@ -12,7 +12,7 @@ export class ToolLoopError extends Error {
     }
 }
 
-type ToolChunk = { type: string; toolName?: string; input?: unknown; output?: unknown; error?: unknown; preliminary?: boolean; invalid?: boolean }
+type ToolChunk = { type: string; toolCallId?: string; toolName?: string; input?: unknown; output?: unknown; error?: unknown; preliminary?: boolean; invalid?: boolean; providerExecuted?: boolean }
 type ToolCallFinish = { success: boolean; toolCall: { toolName: string; input: unknown }; error?: unknown }
 
 function answerOf(chunk: ToolChunk): string {
@@ -25,12 +25,17 @@ function answerOf(chunk: ToolChunk): string {
 export function toolLoopGuard(stop: (loop: ToolLoopError) => void, context: Record<string, unknown> = {}) {
     let previous: string | null = null
     let streak = 0
+    // The SDK gives the result of a tool it was not told about (a search xAI runs) without its input (RER-2062).
+    const ranByProvider = new Map<string, unknown>()
     const seen = (chunk: ToolChunk): void => {
         // A call its tool's schema refuses never runs: its `tool-error` skips `onChunk`, only the call is seen.
         if (chunk.type === 'tool-call' && chunk.invalid) return seen({ ...chunk, type: 'tool-error' })
+        if (chunk.type === 'tool-call' && chunk.providerExecuted && chunk.toolCallId) ranByProvider.set(chunk.toolCallId, chunk.input)
         if (chunk.type !== 'tool-result' && chunk.type !== 'tool-error') return
         if (chunk.preliminary) return
-        const key = `${chunk.toolName}\u0000${JSON.stringify(chunk.input)}\u0000${answerOf(chunk)}`
+        const input = chunk.input ?? ranByProvider.get(chunk.toolCallId ?? '')
+        ranByProvider.delete(chunk.toolCallId ?? '')
+        const key = `${chunk.toolName}\u0000${JSON.stringify(input)}\u0000${answerOf(chunk)}`
         streak = key === previous ? streak + 1 : 1
         previous = key
         if (streak !== TOOL_LOOP_LIMIT) return
