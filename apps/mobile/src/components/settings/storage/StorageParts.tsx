@@ -21,6 +21,7 @@ const KIND_ICON: Record<StorageKind, IconName> = {
     uploads: 'paperclip',
     caches: 'archive',
     logs: 'file',
+    home: 'package',
     system: 'cpu',
 }
 

@@ -17,3 +17,9 @@ GET /api/v1/agents/{id} added the new `microsoft` enum value to the `detail/reso
 GET /api/v1/agents/{id}/models added the new `microsoft` enum value to the `groups/items/provider` response property for the response status `200`
 GET /api/v1/ai-connections added the new `microsoft` enum value to the `addable/items/provider` response property for the response status `200`
 GET /api/v1/ai-connections added the new `microsoft` enum value to the `connections/items/provider` response property for the response status `200`
+# The Storage page counts what the coworkers added to the machine outside their own folders (RER-2018). This
+# build knows no `home` place: below MOBILE_IOS_STORAGE_HOME_BUILD / MOBILE_ANDROID_STORAGE_HOME_BUILD the hub
+# puts it back in the system one (apps/ui/app/api/v1/_lib/legacy-client.ts, machineStorageForClient, tested in
+# machine-storage.contract.test.ts).
+GET /api/v1/machine/storage added the new `home` enum value to the `storage/places/items/kind` response property for the response status `200`
+POST /api/v1/machine/storage/free added the new `home` enum value to the `storage/places/items/kind` response property for the response status `200`

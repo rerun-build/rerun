@@ -1,6 +1,6 @@
 'use client'
 
-import { diskAlertLevel, OTHER_COWORKERS_PLACE_ID, splitStoragePath, STORAGE_GROWTH_SHOWN_BYTES, storageKindColor, targetBytes, type MachineStorage, type StorageItem, type StorageKind, type StoragePlace, type StorageTarget } from '@rerun/contracts'
+import { diskAlertLevel, FOREMAN_AGENT_ID, OTHER_COWORKERS_PLACE_ID, splitStoragePath, STORAGE_GROWTH_SHOWN_BYTES, storageKindColor, targetBytes, type MachineStorage, type StorageItem, type StorageKind, type StoragePlace, type StorageTarget } from '@rerun/contracts'
 import { formatBytes, formatNumber, timeAgo } from '@rerun/i18n/format'
 import { CoworkerFace } from '@rerun/ui/inbox'
 import { Skeleton } from '@rerun/ui/primitives'
@@ -12,9 +12,9 @@ import { Button } from '@/components/ui/button'
 import { Icon } from '@/components/ui/icon'
 import { Progress } from '@/components/ui/progress'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
-import { ArchiveIcon, ArrowUpIcon, BrainIcon, CpuIcon, FileIcon, FolderIcon, PaperclipIcon, PlusIcon, ScrollTextIcon, Trash2Icon, UsersIcon } from '@/lib/icons'
+import { ArchiveIcon, ArrowUpIcon, Box3Icon, BrainIcon, CpuIcon, FileIcon, FolderIcon, PaperclipIcon, PlusIcon, ScrollTextIcon, Trash2Icon, UsersIcon } from '@/lib/icons'
+import { useForemanName } from '@/hooks/useForemanName'
 import { cn } from '@/lib/utils'
-
 
 // The way to a bigger disk: the billing of Rerun Cloud, absent on a self-hosted install.
 export type ManageMachine = { onClick: () => void; disabledReason?: string } | null
@@ -25,6 +25,8 @@ export type StorageViewProps = {
     onFree: (target: StorageTarget) => void
     // Why nothing can be deleted nor cleared from here: only an admin frees the disk.
     freeDisabledReason?: string
+    // Hands the question to the Chief of Staff: it can say who uses a folder and remove it. Absent without one.
+    onAskChief?: () => void
 }
 
 const FreeDisabledReason = createContext<string | undefined>(undefined)
@@ -38,6 +40,7 @@ const KIND_ICON: Record<StorageKind, ComponentType<{ className?: string }>> = {
     uploads: PaperclipIcon,
     caches: ArchiveIcon,
     logs: ScrollTextIcon,
+    home: Box3Icon,
     system: CpuIcon,
 }
 
@@ -158,12 +161,13 @@ export function ItemRow({ item, place, showPlace, onFree, leading }: { item: Sto
             {leading}
             <Glyph className="size-4 shrink-0 text-muted-foreground" />
             <div className="min-w-0 flex-1">
-                <p dir="auto" className="truncate text-sm">
+                <p dir="auto" className="truncate text-sm rtl:text-right">
                     {name}
                 </p>
                 <p className="truncate text-xs text-muted-foreground">
                     {showPlace ? `${placeName(place)} · ` : ''}
-                    {folder && <span dir="auto">{folder} · </span>}
+                    {folder && <span dir="auto">{folder}</span>}
+                    {folder && ' · '}
                     {format.ago(item.modifiedAt)}
                 </p>
             </div>
@@ -178,6 +182,18 @@ export function ItemRow({ item, place, showPlace, onFree, leading }: { item: Sto
                 <span className="size-7 shrink-0" />
             )}
         </div>
+    )
+}
+
+// Who to ask before removing what the coworkers left outside their own folders.
+export function AskChiefButton({ onAsk }: { onAsk: () => void }) {
+    const t = useTranslations('storage.home')
+    const foremanName = useForemanName()
+    return (
+        <Button size="sm" variant="outline" className="ms-auto" onClick={onAsk}>
+            <CoworkerFace agentId={FOREMAN_AGENT_ID} size={16} />
+            {t('ask', foremanName)}
+        </Button>
     )
 }
 

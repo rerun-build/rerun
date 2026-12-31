@@ -214,6 +214,7 @@
             "uploads": "Chat uploads",
             "caches": "Caches",
             "logs": "Logs",
+            "home": "Programs and other files",
             "system": "System"
         },
         "hints": {
@@ -223,6 +224,7 @@
             "uploads": "Files sent in the chats",
             "caches": "Install downloads, fetched again when needed",
             "logs": "What the engine and the commands wrote",
+            "home": "Added by your coworkers outside their own folders",
             "system": "Needed to run the machine"
         },
         "parts": {

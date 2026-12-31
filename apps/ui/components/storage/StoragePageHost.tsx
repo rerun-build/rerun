@@ -7,10 +7,12 @@ import { useCallback, useRef, useState } from 'react'
 import { toast } from 'sonner'
 
 import { freeMachineStorageAction, readMachineStorageAction } from '@/app/api/_actions/storage.actions'
+import { useHasChiefOfStaff } from '@/components/foreman/useHasChiefOfStaff'
 import { OutdatedMachineAction } from '@/components/machine/MachineUpdate'
 import { useVisibleInterval } from '@/hooks/useVisibleInterval'
 import { ServerIcon } from '@/lib/icons'
 import { useBillingStore } from '@/stores/billing.store'
+import { useForemanStore } from '@/stores/foreman.store'
 import { useSettingsStore } from '@/stores/settings.store'
 
 import { StorageSkeleton, type ManageMachine } from './StorageParts'
@@ -27,6 +29,8 @@ export function StoragePageHost() {
     const [view, setView] = useState<MachineStorageView | null>(null)
     const openBilling = useBillingStore(s => s.openBilling)
     const closeSettings = useSettingsStore(s => s.setOpen)
+    const askForeman = useForemanStore(s => s.askForeman)
+    const chiefOfStaff = useHasChiefOfStaff()
 
     // What was freed stays off the page until the engine has measured the disk again without it.
     const [pending, setPending] = useState<StorageRef[]>([])
@@ -67,5 +71,9 @@ export function StoragePageHost() {
               disabledReason: view.addStorage === 'adminOnly' ? t('addStorageAdminOnly') : undefined,
           }
         : null
-    return <StorageView storage={view.storage && shownStorage(view.storage, pending)} manage={manage} onFree={target => void onFree(target)} freeDisabledReason={view.canFree ? undefined : t('freeAdminOnly')} />
+    const askChief = () => {
+        closeSettings(false)
+        askForeman(t('home.prompt'))
+    }
+    return <StorageView storage={view.storage && shownStorage(view.storage, pending)} manage={manage} onFree={target => void onFree(target)} freeDisabledReason={view.canFree ? undefined : t('freeAdminOnly')} onAskChief={chiefOfStaff ? askChief : undefined} />
 }

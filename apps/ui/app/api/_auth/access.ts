@@ -252,6 +252,11 @@ export async function visibleSpaceIds(actor: Actor): Promise<'all' | Set<string>
     return new Set([...map].filter(([, access]) => access !== 'none').map(([id]) => id))
 }
 
+export async function reachesEveryBox(actor: Actor): Promise<boolean> {
+    if (can(actor, 'boxes.manageAll') || can(actor, 'boxes.seeAll')) return true
+    return [...(await spaceAccessMap(actor)).values()].every(access => access !== 'none')
+}
+
 // The coworkers of the Boxes the actor reaches, and the Chief of Staff, whom every member reaches.
 export async function visibleAgentIds(actor: Actor): Promise<'all' | Set<string>> {
     const spaces = await visibleSpaceIds(actor)

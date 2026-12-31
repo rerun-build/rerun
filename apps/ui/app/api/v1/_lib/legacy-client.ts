@@ -1,4 +1,4 @@
-import { type AgentModels, type AgentView, type AiConnectionsView, type BoardAgent, type ClientIdentity, type ClientPlatform, type ConversationMessage, COWORKER_COLORS, conversationLinksOf, parseCallEnd, parseClientHeader, parseForkedFrom, parseMeetingWake, nearestHashedCoworkerColor, type Provider, quoteAsMarkdown, commonReasoningEffort, type PaidAppSlug, parseServiceSetupResult, serializeServiceSetupResult } from '@rerun/contracts'
+import { type AgentModels, type AgentView, type AiConnectionsView, type BoardAgent, type ClientIdentity, type ClientPlatform, type ConversationMessage, COWORKER_COLORS, conversationLinksOf, parseCallEnd, parseClientHeader, parseForkedFrom, parseMeetingWake, type MachineStorageView, nearestHashedCoworkerColor, type Provider, quoteAsMarkdown, commonReasoningEffort, type PaidAppSlug, parseServiceSetupResult, serializeServiceSetupResult, type StoragePlace } from '@rerun/contracts'
 import { clientOf } from './client-platform'
 
 // The builds already in people's hands parse `providerSchema` strictly: one provider they do not know
@@ -183,6 +183,21 @@ const FIRST_SYSTEM_MESSAGE_BUILD_ENV: Record<ClientPlatform, string> = { ios: 'M
 /** `app_version` as the phone registered it: `1.0.6 (95)`. */
 export function phoneShowsSystemMessages({ platform, app_version }: { platform: string; app_version: string | null }): boolean {
     return atOrPast(parseClientHeader(`${platform}/${app_version}`), FIRST_SYSTEM_MESSAGE_BUILD_ENV)
+}
+
+// The Storage screen knows what the coworkers left in the machine's home (`home`) only since the builds
+// these variables name: an older one parses a place against the kinds it knows, and that one fails its
+// whole screen. It reads it in the system, where the engine counted it before. Unset, no build of that
+// platform gets it.
+const FIRST_STORAGE_HOME_BUILD_ENV: Record<ClientPlatform, string> = { ios: 'MOBILE_IOS_STORAGE_HOME_BUILD', android: 'MOBILE_ANDROID_STORAGE_HOME_BUILD' }
+
+export function machineStorageForClient(req: Request, view: MachineStorageView): MachineStorageView {
+    if (!view.storage || clientAtOrPast(req, FIRST_STORAGE_HOME_BUILD_ENV)) return view
+    const isSystem = ({ kind }: StoragePlace) => kind === 'home' || kind === 'system'
+    const bytes = view.storage.places.filter(isSystem).reduce((sum, place) => sum + place.bytes, 0)
+    if (bytes === 0) return view
+    const system: StoragePlace = { id: 'system', kind: 'system', bytes, grewBytes: 0, largest: [], clearable: false }
+    return { ...view, storage: { ...view.storage, places: [...view.storage.places.filter(place => !isSystem(place)), system] } }
 }
 
 // A look's colour is any `#rrggbb` only since the builds these variables name: an older one parses

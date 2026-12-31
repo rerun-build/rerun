@@ -167,6 +167,7 @@
             "uploads": "Nahrané v chatech",
             "caches": "Mezipaměť",
             "logs": "Protokoly",
+            "home": "Programy a další soubory",
             "system": "Systém"
         },
         "hints": {
@@ -176,6 +177,7 @@
             "uploads": "Soubory odeslané v chatech",
             "caches": "Stažené instalace, v případě potřeby se stáhnou znovu",
             "logs": "Co zapsaly engine a příkazy",
+            "home": "Přidali je tvoji kolegové mimo své složky",
             "system": "Nutné pro běh stroje"
         },
         "parts": {

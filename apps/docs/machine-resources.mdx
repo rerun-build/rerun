@@ -47,18 +47,19 @@ At the top, the disk in use and what is left, with how long ago it was measured,
 | **Brain** | The company pages, the shared skills and their database |
 | **Caches** | The downloads of pip, npm, yarn, uv and the Hugging Face models, fetched again when a coworker needs them |
 | **Logs** | What the engine and the commands wrote |
-| **System** | The engine and the operating system, everything the other categories do not count |
+| **Programs and other files** | What your coworkers installed or left on the machine outside their own folders: Python packages, browsers, AI models, folders they made. On Rerun Cloud, and on a self-hosted server set up with [`rerun install-layout`](/self-host/troubleshooting) |
+| **System** | The operating system and Rerun, with the size of each. It also holds the programs installed with the system's package manager (`apt`). On any other self-hosted server, or on a machine not updated yet, it is one size, with everything the other categories do not count |
 
 The page is one list, from the quickest win to the detail:
 
 - **Free … without losing anything**, with the size the caches and the logs hold together: the machine makes them again on its own. Each has its size, what it grew this week and a **Clear** button.
 - **Make room**: what frees room once you have looked, biggest first. A coworker that grew by 1 GB or more this week, with its largest files to sort, and **Forgotten files**, the large files nobody changed for more than 30 days. **See** opens the files, each with its own delete button.
-- **What fills the disk** lists the categories by size. Open one to see its largest files and folders, with their size and when they last changed; **Coworkers** opens on one line per coworker with the size of its parts, then on its own files. **+1.2 GB this week** says what was written there in the last 7 days, shown from 50 MB.
+- **What fills the disk** lists the categories by size. Open one to see its largest files and folders, with their size and when they last changed; **Coworkers** opens on one line per coworker with the size of its parts, then on its own files. **Programs and other files** lists its largest folders without a delete button, because a coworker may still need them: **Ask the Chief of Staff** sends it the question, and it says who uses what and asks you before it deletes anything (on the web and desktop app). **+1.2 GB this week** says what was written there in the last 7 days, shown from 50 MB.
 - **Largest files** lists the largest files and folders of the whole machine that can be deleted, filtered by **Coworkers**, **Shared**, **Uploads** or **Caches**. Tick several files to delete them at once; a cache is not ticked, it has its own **Clear** button. A database, a coworker's memory, its skills, its browser and the Brain are shown but cannot be deleted from here.
 
 Everything that leaves the disk is confirmed first, with the space it frees, and cannot be undone. Clearing the logs empties the system journal, past entries included; on a self-hosted server whose engine cannot run `journalctl` with `sudo`, only the engine's update log is cleared. Clearing the caches never removes the Hugging Face sign-in of a coworker.
 
-Every member can open the page, but only an admin of the workspace can delete a file or clear a cache. A member kept out of some Boxes sees the coworkers of those Boxes on one **Other coworkers** line, without their names or files. **Add storage** opens the **Machine** tile of [Billing](/billing#machine-sizes) for an admin of a workspace that sells storage; it is absent on a self-hosted server and in the mobile app.
+Every member can open the page, but only an admin of the workspace can delete a file or clear a cache. A member kept out of some Boxes sees the coworkers of those Boxes on one **Other coworkers** line, without their names or files, and the size of **Programs and other files** without its folders. **Add storage** opens the **Machine** tile of [Billing](/billing#machine-sizes) for an admin of a workspace that sells storage; it is absent on a self-hosted server and in the mobile app.
 
 The machine measures again when the page opens and the last measure is more than 10 minutes old, and right after something is deleted or cleared. A machine whose engine predates the page says it needs a newer machine, with [**Update workspace**](#update-the-machine) for whoever manages it.
 

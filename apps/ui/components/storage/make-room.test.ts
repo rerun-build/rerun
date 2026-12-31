@@ -21,6 +21,11 @@ describe('makeRoomSuggestions', () => {
         ])
     })
 
+    it('leaves what the coworkers installed to the Chief of Staff', () => {
+        const home = { ...place('home', 4 * GB, [{ ...item('~/.local/torch/', 4 * GB, '2026-10-01T10:00:00.000Z', null), ref: null }]), kind: 'home' as const }
+        expect(makeRoomSuggestions(storage([home]), NOW)).toEqual([])
+    })
+
     it('leaves the caches, a small growth and what cannot be deleted out', () => {
         const kept = item('cache/pip', 5 * GB, '2026-09-01T10:00:00.000Z', 'clear')
         const suggestions = makeRoomSuggestions(storage([place('caches', 4 * GB, [kept], true), place('ada', 0.5 * GB, [item('a.txt', GB, '2026-12-19T10:00:00.000Z')])]), NOW)

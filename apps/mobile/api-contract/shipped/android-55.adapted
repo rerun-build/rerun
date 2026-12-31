@@ -8,3 +8,9 @@ GET /api/v1/apps/{app} added the new `telegram` enum value to the `app` response
 # The hub answers the kind of the product bought: this build's STORE_PRODUCTS has no rerun.telegram.*, so
 # it never buys one and never reads telegram_slot.
 POST /api/v1/billing/store/purchases added the new `telegram_slot` enum value to the `oneOf[subschema #1]/kind` response property for the response status `200`
+# The Storage page counts what the coworkers added to the machine outside their own folders (RER-2018). This
+# build knows no `home` place: below MOBILE_IOS_STORAGE_HOME_BUILD / MOBILE_ANDROID_STORAGE_HOME_BUILD the hub
+# puts it back in the system one (apps/ui/app/api/v1/_lib/legacy-client.ts, machineStorageForClient, tested in
+# machine-storage.contract.test.ts).
+GET /api/v1/machine/storage added the new `home` enum value to the `storage/places/items/kind` response property for the response status `200`
+POST /api/v1/machine/storage/free added the new `home` enum value to the `storage/places/items/kind` response property for the response status `200`

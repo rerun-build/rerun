@@ -19,6 +19,7 @@
         "uploads": "Chat-uploads",
         "caches": "Caches",
         "logs": "Logs",
+        "home": "Programma's en andere bestanden",
         "system": "Systeem"
     },
     "hints": {
@@ -28,7 +29,8 @@
         "uploads": "Bestanden die in de chats zijn verstuurd",
         "caches": "Installatiedownloads, opnieuw opgehaald als dat nodig is",
         "logs": "Wat de engine en de opdrachten schreven",
-        "system": "De engine en het besturingssysteem"
+        "home": "Door je coworkers buiten hun eigen mappen gezet",
+        "system": "Besturingssysteem, {brand} en geïnstalleerde programma's"
     },
     "parts": {
         "files": "Bestanden",
@@ -39,7 +41,11 @@
     },
     "coworkerCount": "{count, plural, one {# coworker} other {# coworkers}}",
     "grew": "{size} deze week",
-    "systemLocked": "Nodig om de machine te laten draaien",
+    "home": {
+        "split": "Besturingssysteem {os} · {brand} {rerun}",
+        "ask": "{named, select, yes {Vraag het {name}} other {Vraag het de Chief of Staff}}",
+        "prompt": "Maak een lijst van wat onze coworkers buiten hun eigen mappen op de machine hebben geïnstalleerd of achtergelaten, het grootste eerst, met wie wat gebruikt. Wat kunnen we verwijderen? Vraag het me voordat je iets verwijdert."
+    },
     "empty": "Niets groots hier",
     "actions": {
         "delete": "Verwijderen",

@@ -14,7 +14,7 @@ vi.mock('@/lib/foreman/agent-row', () => ({ ensureForemanAgentRow: async () => '
 vi.mock('@/supabase/supabase-helpers', () => ({ selectSingle: vi.fn(), selectMaybeSingle: mocks.selectMaybeSingle, selectMaybeSingleWithJoins: mocks.selectMaybeSingleWithJoins, selectMany: mocks.selectMany, selectAll: mocks.selectAll }))
 
 const { AuthorizationError } = await import('./ownership')
-const { AccessDeniedError, assertAgentAccess, managesEveryBox, assertRunInReach, assertSessionInWorkspace, runSessionsInReach, boxAccessOf, callableEngineAgentIds, coworkerRowIdsOf, hasAccess, keepVisible, requireAgentWorkspaceId, requireWorkspaceActor, visibleSpaceIds, workspaceActor } = await import('./access')
+const { AccessDeniedError, assertAgentAccess, managesEveryBox, reachesEveryBox, assertRunInReach, assertSessionInWorkspace, runSessionsInReach, boxAccessOf, callableEngineAgentIds, coworkerRowIdsOf, hasAccess, keepVisible, requireAgentWorkspaceId, requireWorkspaceActor, visibleSpaceIds, workspaceActor } = await import('./access')
 type Actor = import('./access').Actor
 type UserActor = import('./access').UserActor
 
@@ -371,6 +371,25 @@ describe('visibleSpaceIds', () => {
         await expect(visibleSpaceIds(member('all'))).resolves.toEqual(new Set(['open', 'granted']))
         await expect(visibleSpaceIds(member('assigned'))).resolves.toEqual(new Set(['granted']))
         await expect(visibleSpaceIds(workspaceActor(1, member('assigned') as UserActor))).resolves.toEqual(new Set(['granted']))
+    })
+})
+
+describe('reachesEveryBox', () => {
+    beforeEach(() => {
+        mocks.selectAll.mockReset()
+        mocks.selectMany.mockReset()
+        mocks.selectAll.mockResolvedValue({ data: [{ id: 'open', ...openBox }, { id: 'granted', ...restrictedBox }], error: null })
+    })
+
+    it('is true for an admin, and for a member let in each restricted Box', async () => {
+        await expect(reachesEveryBox(admin)).resolves.toBe(true)
+        mocks.selectMany.mockResolvedValue({ data: [{ space_id: 'granted', access: 'use' }], error: null })
+        await expect(reachesEveryBox(member('all'))).resolves.toBe(true)
+    })
+
+    it('is false for a member kept out of one Box', async () => {
+        mocks.selectMany.mockResolvedValue({ data: [], error: null })
+        await expect(reachesEveryBox(member('all'))).resolves.toBe(false)
     })
 })
 

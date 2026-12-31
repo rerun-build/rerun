@@ -19,6 +19,7 @@
         "uploads": "Tệp gửi trong chat",
         "caches": "Bộ nhớ đệm",
         "logs": "Nhật ký",
+        "home": "Chương trình và tệp khác",
         "system": "Hệ thống"
     },
     "hints": {
@@ -28,7 +29,8 @@
         "uploads": "Tệp được gửi trong các cuộc chat",
         "caches": "Tệp tải về khi cài đặt, sẽ tải lại khi cần",
         "logs": "Những gì engine và các lệnh đã ghi",
-        "system": "Engine và hệ điều hành"
+        "home": "Do coworker của bạn thêm vào bên ngoài thư mục của họ",
+        "system": "Hệ điều hành, {brand} và các chương trình đã cài đặt"
     },
     "parts": {
         "files": "Tệp",
@@ -39,7 +41,11 @@
     },
     "coworkerCount": "{count, plural, other {# coworker}}",
     "grew": "{size} trong tuần này",
-    "systemLocked": "Cần thiết để máy hoạt động",
+    "home": {
+        "split": "Hệ điều hành {os} · {brand} {rerun}",
+        "ask": "{named, select, yes {Hỏi {name}} other {Hỏi Chief of Staff}}",
+        "prompt": "Liệt kê những gì các coworker của chúng ta đã cài đặt hoặc để lại trên máy bên ngoài thư mục của họ, từ lớn đến nhỏ, kèm theo ai đang dùng từng mục. Có thể gỡ bỏ những gì? Hãy hỏi tôi trước khi xóa bất cứ thứ gì."
+    },
     "empty": "Không có gì lớn ở đây",
     "actions": {
         "delete": "Xóa",

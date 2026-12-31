@@ -10,6 +10,7 @@ import {
     type AuditEvent,
     type MachineStorageView,
     type MemberProfile,
+    type StorageItem,
     type StoragePlace,
     type WebhookEventType,
     type WorkspaceRoleEntry,
@@ -146,6 +147,8 @@ const coworkerPlace = (name: string, bytes: number, grewBytes: number): StorageP
     return { id: `coworker:${agent.id}`, kind: 'coworker', bytes, grewBytes, coworker: { id: agent.id, name: agent.name }, largest: [], clearable: false }
 }
 
+const homeFolder = (path: string, bytes: number, days: number): StorageItem => ({ path, bytes, modifiedAt: ago(days * DAY_MS), folder: true, action: null, ref: null })
+
 const STORAGE: MachineStorageView = {
     state: 'ready',
     measuring: false,
@@ -165,7 +168,8 @@ const STORAGE: MachineStorageView = {
             { id: 'brain', kind: 'brain', bytes: gib(0.4), grewBytes: 0, largest: [], clearable: false },
             { id: 'caches', kind: 'caches', bytes: gib(2.7), grewBytes: gib(0.5), largest: [], clearable: true },
             { id: 'logs', kind: 'logs', bytes: gib(0.6), grewBytes: 0, largest: [], clearable: true },
-            { id: 'system', kind: 'system', bytes: gib(7.4), grewBytes: 0, largest: [], clearable: false },
+            { id: 'home', kind: 'home', bytes: gib(2.6), grewBytes: gib(0.3), largest: [homeFolder('~/.local/lib/python3.12/site-packages/', gib(1.6), 4), homeFolder('~/.cache/ms-playwright/', gib(0.7), 12)], clearable: false },
+            { id: 'system', kind: 'system', bytes: gib(4.8), grewBytes: 0, largest: [], clearable: false, rerunBytes: gib(1.3) },
         ],
     },
 }

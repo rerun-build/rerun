@@ -167,6 +167,7 @@
             "uploads": "Încărcări din chat",
             "caches": "Cache",
             "logs": "Jurnale",
+            "home": "Programe și alte fișiere",
             "system": "Sistem"
         },
         "hints": {
@@ -176,6 +177,7 @@
             "uploads": "Fișiere trimise în chaturi",
             "caches": "Descărcări de instalare, preluate din nou la nevoie",
             "logs": "Ce au scris engine-ul și comenzile",
+            "home": "Adăugate de coworkerii dumneavoastră în afara folderelor lor",
             "system": "Necesar pentru funcționarea mașinii"
         },
         "parts": {

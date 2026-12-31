@@ -1,7 +1,7 @@
 import { isStoragePackOffered } from '@rerun/cloud/billing'
 import { agentAddress, OTHER_COWORKERS_PLACE_ID, type MachineStorage, type MachineStorageView, type StoragePlace, type StorageRef } from '@rerun/contracts'
 
-import { actorFromContext, visibleAgentIds } from '@/app/api/_auth/access'
+import { actorFromContext, reachesEveryBox, visibleAgentIds } from '@/app/api/_auth/access'
 import { contextPermissions, type WorkspaceContext } from '@/app/api/_auth/ownership'
 import { getWorkspaceConnection, NoEngineError } from '@/app/api/_services/workspace-engine.service'
 import { agentFilesBase, clearMachineStorage, deleteFile, getMachineStorage, SHARED_FILES_BASE } from '@/lib/engine/client'
@@ -16,9 +16,11 @@ function addStorageFor(ctx: WorkspaceContext): MachineStorageView['addStorage'] 
 }
 
 // The coworkers by their name in the app. A member kept out of some Box sees what the coworkers there
-// take in one line, never their names nor their files.
+// take in one line, never their names nor their files, and of the home its size alone: a folder there says
+// neither whose it is nor for which client.
 async function asSeenBy(ctx: WorkspaceContext, storage: MachineStorage): Promise<MachineStorage> {
-    const [visible, { data: agents }] = await Promise.all([visibleAgentIds(actorFromContext(ctx)), selectAll(createServiceRoleClient(), 'agents', ['id', ...STORAGE_AGENT_COLUMNS], { workspace_id: ctx.workspace.id })])
+    const actor = actorFromContext(ctx)
+    const [visible, everyBox, { data: agents }] = await Promise.all([visibleAgentIds(actor), reachesEveryBox(actor), selectAll(createServiceRoleClient(), 'agents', ['id', ...STORAGE_AGENT_COLUMNS], { workspace_id: ctx.workspace.id })])
     const byEngineId = new Map((agents ?? []).flatMap(agent => (agent.engine_agent_id ? [[agent.engine_agent_id, agent] as const] : [])))
     const reached = (engineId: string) => {
         const agent = byEngineId.get(engineId)
@@ -30,7 +32,7 @@ async function asSeenBy(ctx: WorkspaceContext, storage: MachineStorage): Promise
         : []
     const places = storage.places.flatMap((place): StoragePlace[] => {
         if (hidden.includes(place)) return []
-        const largest = place.largest.filter(item => item.ref?.root !== 'agent' || reached(item.ref.agentId))
+        const largest = place.kind === 'home' && !everyBox ? [] : place.largest.filter(item => item.ref?.root !== 'agent' || reached(item.ref.agentId))
         if (!place.coworker) return [{ ...place, largest }]
         // Its id in the app draws its face; the refs of its files keep the engine's, which frees them.
         const agent = byEngineId.get(place.coworker.id)

@@ -19,6 +19,7 @@
         "uploads": "Muat naik sembang",
         "caches": "Cache",
         "logs": "Log",
+        "home": "Program dan fail lain",
         "system": "Sistem"
     },
     "hints": {
@@ -28,7 +29,8 @@
         "uploads": "Fail yang dihantar dalam sembang",
         "caches": "Muat turun pemasangan, diambil semula apabila perlu",
         "logs": "Catatan enjin dan arahan",
-        "system": "Enjin dan sistem pengendalian"
+        "home": "Ditambah oleh coworker anda di luar folder mereka",
+        "system": "Sistem pengendalian, {brand} dan program yang dipasang"
     },
     "parts": {
         "files": "Fail",
@@ -39,7 +41,11 @@
     },
     "coworkerCount": "{count, plural, other {# coworker}}",
     "grew": "{size} minggu ini",
-    "systemLocked": "Diperlukan untuk menjalankan mesin",
+    "home": {
+        "split": "Sistem pengendalian {os} · {brand} {rerun}",
+        "ask": "{named, select, yes {Tanya {name}} other {Tanya Chief of Staff}}",
+        "prompt": "Senaraikan apa yang dipasang atau ditinggalkan oleh coworker kita pada mesin di luar folder mereka, daripada yang terbesar, berserta siapa yang menggunakannya. Yang mana boleh kita buang? Tanya saya dahulu sebelum memadam apa-apa."
+    },
     "empty": "Tiada yang besar di sini",
     "actions": {
         "delete": "Padam",

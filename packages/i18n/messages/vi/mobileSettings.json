@@ -167,6 +167,7 @@
             "uploads": "Tệp gửi trong chat",
             "caches": "Bộ nhớ đệm",
             "logs": "Nhật ký",
+            "home": "Chương trình và tệp khác",
             "system": "Hệ thống"
         },
         "hints": {
@@ -176,6 +177,7 @@
             "uploads": "Tệp được gửi trong các cuộc chat",
             "caches": "Tệp tải về khi cài đặt, sẽ tải lại khi cần",
             "logs": "Những gì engine và các lệnh đã ghi",
+            "home": "Do coworker của bạn thêm vào bên ngoài thư mục của họ",
             "system": "Cần thiết để máy hoạt động"
         },
         "parts": {

@@ -2,16 +2,17 @@
 
 import { storageKindTotals, type MachineStorage, type StorageKindTotal, type StoragePlace, type StorageTarget } from '@rerun/contracts'
 import { PANEL_CARD, PanelSection } from '@rerun/ui/primitives'
+import { AnimatedSize } from '@rerun/ui/steps'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 
 import { ChevronRightIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 
-import { ClearButton, Grew, ItemRow, KindDot, KindGlyph, PlaceFace, usePlaceName, useStorageFormat } from './StorageParts'
+import { AskChiefButton, ClearButton, Grew, ItemRow, KindDot, KindGlyph, PlaceFace, usePlaceName, useStorageFormat } from './StorageParts'
 
 // The kinds by size, each opening in place on what fills it: the coworkers, then their files.
-export function KindList({ storage, onFree }: { storage: MachineStorage; onFree: (target: StorageTarget) => void }) {
+export function KindList({ storage, onFree, onAskChief }: { storage: MachineStorage; onFree: (target: StorageTarget) => void; onAskChief?: () => void }) {
     const t = useTranslations('storage')
     const totals = storageKindTotals(storage)
     const [open, setOpen] = useState<string | null>(null)
@@ -19,18 +20,25 @@ export function KindList({ storage, onFree }: { storage: MachineStorage; onFree:
         <PanelSection label={t('overview.title')}>
             <div className={cn(PANEL_CARD, 'overflow-hidden')}>
                 {totals.map(total => (
-                    <KindRow key={total.kind} total={total} storage={storage} open={open === total.kind} onToggle={() => setOpen(open === total.kind ? null : total.kind)} onFree={onFree} />
+                    <KindRow key={total.kind} total={total} storage={storage} open={open === total.kind} onToggle={() => setOpen(open === total.kind ? null : total.kind)} onFree={onFree} onAskChief={onAskChief} />
                 ))}
             </div>
         </PanelSection>
     )
 }
 
-function KindRow({ total, storage, open, onToggle, onFree }: { total: StorageKindTotal; storage: MachineStorage; open: boolean; onToggle: () => void; onFree: (target: StorageTarget) => void }) {
+function KindRow({ total, storage, open, onToggle, onFree, onAskChief }: { total: StorageKindTotal; storage: MachineStorage; open: boolean; onToggle: () => void; onFree: (target: StorageTarget) => void; onAskChief?: () => void }) {
     const t = useTranslations('storage')
     const format = useStorageFormat()
-    const locked = total.kind === 'system'
-    const hint = total.kind === 'coworker' ? t('coworkerCount', { count: total.places.length }) : t(`hints.${total.kind}`)
+    const system = total.kind === 'system'
+    const home = total.kind === 'home'
+    // The hub keeps the folders of the home from a member who does not reach every Box.
+    const locked = system || (home && total.places.every(place => place.largest.length === 0))
+    const hint = () => {
+        if (total.kind === 'coworker') return t('coworkerCount', { count: total.places.length })
+        const rerun = total.places[0]?.rerunBytes
+        return rerun ? t('home.split', { os: format.bytes(total.bytes - rerun), rerun: format.bytes(rerun) }) : t(`hints.${total.kind}`)
+    }
     const single = total.places.length === 1 ? total.places[0] : null
     return (
         <div className="relative not-first:before:absolute not-first:before:end-0 not-first:before:start-15 not-first:before:top-0 not-first:before:border-t not-first:before:border-border/60">
@@ -39,9 +47,9 @@ function KindRow({ total, storage, open, onToggle, onFree }: { total: StorageKin
                 <span className="min-w-0 flex-1">
                     <span className="flex items-center gap-2 text-sm font-medium">
                         <KindDot kind={total.kind} />
-                        <span className="truncate">{t(`kinds.${total.kind}`)}</span>
+                        <span className="min-w-0 text-pretty">{t(`kinds.${total.kind}`)}</span>
                     </span>
-                    <span className="block truncate text-xs text-muted-foreground">{locked ? t('systemLocked') : hint}</span>
+                    <span className={cn('text-xs text-muted-foreground', 'block', system || home ? 'text-pretty' : 'truncate')}>{hint()}</span>
                 </span>
                 <span className="flex shrink-0 flex-col items-end">
                     <span className="text-sm tabular-nums">{format.bytes(total.bytes)}</span>
@@ -49,15 +57,18 @@ function KindRow({ total, storage, open, onToggle, onFree }: { total: StorageKin
                 </span>
                 {locked ? <span className="size-4 shrink-0" /> : <ChevronRightIcon className={cn('size-4 shrink-0 text-muted-foreground transition-transform rtl:rotate-180', open && 'rotate-90 rtl:rotate-90')} />}
             </button>
-            {open && !locked && (
-                <div className="border-t border-border/60 bg-background/40">
-                    {total.kind === 'coworker' ? total.places.map(place => <CoworkerLine key={place.id} place={place} onFree={onFree} />) : single ? <PlaceItems place={single} onFree={onFree} /> : total.places.map(place => <PlaceItems key={place.id} place={place} onFree={onFree} />)}
-                    <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2">
-                        <Grew bytes={total.grewBytes} />
-                        {single && <ClearButton place={single} onFree={onFree} size="xs" />}
+            <AnimatedSize>
+                {open && !locked && (
+                    <div className="border-t border-border/60 bg-background/40">
+                        {total.places.map(place => (total.kind === 'coworker' ? <CoworkerLine key={place.id} place={place} onFree={onFree} /> : <PlaceItems key={place.id} place={place} onFree={onFree} />))}
+                        <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2">
+                            <Grew bytes={total.grewBytes} />
+                            {single && <ClearButton place={single} onFree={onFree} size="xs" />}
+                            {home && onAskChief && <AskChiefButton onAsk={onAskChief} />}
+                        </div>
                     </div>
-                </div>
-            )}
+                )}
+            </AnimatedSize>
         </div>
     )
 }

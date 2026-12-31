@@ -167,6 +167,7 @@
             "uploads": "Pliki z czatów",
             "caches": "Pamięć podręczna",
             "logs": "Logi",
+            "home": "Programy i inne pliki",
             "system": "System"
         },
         "hints": {
@@ -176,6 +177,7 @@
             "uploads": "Pliki wysłane na czatach",
             "caches": "Pobrane instalatory, wrócą w razie potrzeby",
             "logs": "Zapisy silnika i poleceń",
+            "home": "Dodane przez twoich coworkerów poza ich folderami",
             "system": "Potrzebne do działania maszyny"
         },
         "parts": {

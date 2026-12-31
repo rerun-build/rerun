@@ -19,6 +19,7 @@
         "uploads": "Soubory z chatu",
         "caches": "Mezipaměť",
         "logs": "Protokoly",
+        "home": "Programy a další soubory",
         "system": "Systém"
     },
     "hints": {
@@ -28,7 +29,8 @@
         "uploads": "Soubory poslané v chatech",
         "caches": "Stažené instalace, v případě potřeby se stáhnou znovu",
         "logs": "Co zapsal engine a příkazy",
-        "system": "Engine a operační systém"
+        "home": "Přidali je tvoji kolegové mimo své složky",
+        "system": "Operační systém, {brand} a nainstalované programy"
     },
     "parts": {
         "files": "Soubory",
@@ -39,7 +41,11 @@
     },
     "coworkerCount": "{count, plural, one {# kolega} few {# kolegové} many {# kolegy} other {# kolegů}}",
     "grew": "{size} za týden",
-    "systemLocked": "Potřebné pro běh stroje",
+    "home": {
+        "split": "Operační systém {os} · {brand} {rerun}",
+        "ask": "{named, select, yes {Zeptat se: {name}} other {Zeptat se Chief of Staff}}",
+        "prompt": "Vypiš, co naši kolegové na stroji nainstalovali nebo nechali mimo své složky, od největšího po nejmenší, a kdo co používá. Co z toho můžeme odstranit? Než něco smažeš, zeptej se mě."
+    },
     "empty": "Nic velkého tu není",
     "actions": {
         "delete": "Smazat",

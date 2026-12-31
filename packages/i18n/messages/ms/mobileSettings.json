@@ -167,6 +167,7 @@
             "uploads": "Muat naik sembang",
             "caches": "Cache",
             "logs": "Log",
+            "home": "Program dan fail lain",
             "system": "Sistem"
         },
         "hints": {
@@ -176,6 +177,7 @@
             "uploads": "Fail yang dihantar dalam sembang",
             "caches": "Muat turun pemasangan, diambil semula apabila perlu",
             "logs": "Catatan enjin dan arahan",
+            "home": "Ditambah oleh coworker anda di luar folder mereka",
             "system": "Diperlukan untuk menjalankan mesin"
         },
         "parts": {

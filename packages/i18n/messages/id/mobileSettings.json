@@ -167,6 +167,7 @@
             "uploads": "Unggahan chat",
             "caches": "Cache",
             "logs": "Log",
+            "home": "Program dan file lain",
             "system": "Sistem"
         },
         "hints": {
@@ -176,6 +177,7 @@
             "uploads": "File yang dikirim di chat",
             "caches": "Unduhan instalasi, diunduh lagi bila perlu",
             "logs": "Catatan dari engine dan perintah",
+            "home": "Ditambahkan coworker Anda di luar folder mereka",
             "system": "Diperlukan untuk menjalankan mesin"
         },
         "parts": {

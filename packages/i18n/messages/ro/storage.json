@@ -19,6 +19,7 @@
         "uploads": "Încărcări din chat",
         "caches": "Cache",
         "logs": "Jurnale",
+        "home": "Programe și alte fișiere",
         "system": "Sistem"
     },
     "hints": {
@@ -28,7 +29,8 @@
         "uploads": "Fișiere trimise în chaturi",
         "caches": "Descărcări de instalare, preluate din nou la nevoie",
         "logs": "Ce au scris engine-ul și comenzile",
-        "system": "Engine-ul și sistemul de operare"
+        "home": "Adăugate de coworkerii dumneavoastră în afara folderelor lor",
+        "system": "Sistemul de operare, {brand} și programele instalate"
     },
     "parts": {
         "files": "Fișiere",
@@ -39,7 +41,11 @@
     },
     "coworkerCount": "{count, plural, one {# coworker} few {# coworkeri} other {# de coworkeri}}",
     "grew": "{size} săptămâna aceasta",
-    "systemLocked": "Necesar pentru funcționarea mașinii",
+    "home": {
+        "split": "Sistem de operare {os} · {brand} {rerun}",
+        "ask": "{named, select, yes {Întrebați {name}} other {Întrebați Chief of Staff}}",
+        "prompt": "Listează ce au instalat sau au lăsat coworkerii noștri pe mașină în afara folderelor lor, de la cel mai mare la cel mai mic, și cine folosește fiecare element. Ce putem elimina? Întreabă-mă înainte să ștergi ceva."
+    },
     "empty": "Nimic mare aici",
     "actions": {
         "delete": "Ștergeți",

@@ -14,7 +14,7 @@ const sizeOf = (items: PlacedItem[]) => items.reduce((sum, { item }) => sum + it
 // then the large files nobody changed for a month. The caches and the logs are left to the quick wins.
 export function makeRoomSuggestions(storage: MachineStorage, now: number): MakeRoomSuggestion[] {
     const grew: MakeRoomSuggestion[] = storage.places
-        .filter(place => !place.clearable && place.grewBytes >= GROWTH_POINTED_BYTES && place.largest.length > 0)
+        .filter(place => !place.clearable && place.kind !== 'home' && place.grewBytes >= GROWTH_POINTED_BYTES && place.largest.length > 0)
         .map(place => {
             const items = place.largest.map(item => ({ item, place }))
             return { kind: 'grew', place, bytes: sizeOf(items), items }

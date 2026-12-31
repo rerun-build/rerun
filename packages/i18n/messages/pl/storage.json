@@ -19,6 +19,7 @@
         "uploads": "Przesłane na czacie",
         "caches": "Pamięć podręczna",
         "logs": "Logi",
+        "home": "Programy i inne pliki",
         "system": "System"
     },
     "hints": {
@@ -28,7 +29,8 @@
         "uploads": "Pliki wysłane na czatach",
         "caches": "Pobrane instalatory, ściągane ponownie w razie potrzeby",
         "logs": "To, co zapisały silnik i polecenia",
-        "system": "Silnik i system operacyjny"
+        "home": "Dodane przez twoich coworkerów poza ich folderami",
+        "system": "System operacyjny, {brand} i zainstalowane programy"
     },
     "parts": {
         "files": "Pliki",
@@ -39,7 +41,11 @@
     },
     "coworkerCount": "{count, plural, one {# coworker} few {# coworkerzy} many {# coworkerów} other {# coworkera}}",
     "grew": "{size} w tym tygodniu",
-    "systemLocked": "Potrzebne do działania maszyny",
+    "home": {
+        "split": "System operacyjny {os} · {brand} {rerun}",
+        "ask": "{named, select, yes {Zapytaj: {name}} other {Zapytaj Chief of Staff}}",
+        "prompt": "Wypisz, co nasi coworkerzy zainstalowali lub zostawili na maszynie poza swoimi folderami, od największych do najmniejszych, i kto czego używa. Co możemy usunąć? Zapytaj mnie, zanim cokolwiek usuniesz."
+    },
     "empty": "Nie ma tu nic dużego",
     "actions": {
         "delete": "Usuń",

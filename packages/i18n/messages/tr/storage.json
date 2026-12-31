@@ -19,6 +19,7 @@
         "uploads": "Sohbet dosyaları",
         "caches": "Önbellekler",
         "logs": "Kayıtlar",
+        "home": "Programlar ve diğer dosyalar",
         "system": "Sistem"
     },
     "hints": {
@@ -28,7 +29,8 @@
         "uploads": "Sohbetlerde gönderilen dosyalar",
         "caches": "Kurulum indirmeleri, gerektiğinde yeniden alınır",
         "logs": "Altyapının ve komutların yazdıkları",
-        "system": "Altyapı ve işletim sistemi"
+        "home": "Coworker'larınızın kendi klasörleri dışına ekledikleri",
+        "system": "İşletim sistemi, {brand} ve yüklü programlar"
     },
     "parts": {
         "files": "Dosyalar",
@@ -39,7 +41,11 @@
     },
     "coworkerCount": "{count, plural, one {# coworker} other {# coworker}}",
     "grew": "Bu hafta {size} arttı",
-    "systemLocked": "Makinenin çalışması için gerekli",
+    "home": {
+        "split": "İşletim sistemi {os} · {brand} {rerun}",
+        "ask": "{named, select, yes {Sor: {name}} other {Chief of Staff'a sor}}",
+        "prompt": "Coworker'larımızın kendi klasörleri dışında makineye yüklediği veya bıraktığı her şeyi, en büyükten başlayarak ve kimin kullandığını belirterek listele. Hangilerini kaldırabiliriz? Bir şey silmeden önce bana sor."
+    },
     "empty": "Burada büyük bir şey yok",
     "actions": {
         "delete": "Sil",

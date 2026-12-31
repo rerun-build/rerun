@@ -19,6 +19,7 @@
         "uploads": "聊天上傳",
         "caches": "快取",
         "logs": "記錄",
+        "home": "程式和其他檔案",
         "system": "系統"
     },
     "hints": {
@@ -28,7 +29,8 @@
         "uploads": "在聊天中傳送的檔案",
         "caches": "安裝時下載的內容，需要時會重新取得",
         "logs": "引擎和指令寫入的內容",
-        "system": "引擎和作業系統"
+        "home": "由您的同事新增在各自資料夾之外",
+        "system": "作業系統、{brand} 和已安裝的程式"
     },
     "parts": {
         "files": "檔案",
@@ -39,7 +41,11 @@
     },
     "coworkerCount": "{count, plural, other {# 位同事}}",
     "grew": "本週增加 {size}",
-    "systemLocked": "執行機器所需",
+    "home": {
+        "split": "作業系統 {os} · {brand} {rerun}",
+        "ask": "{named, select, yes {詢問 {name}} other {詢問 Chief of Staff}}",
+        "prompt": "列出我們的同事在各自資料夾之外安裝或留在機器上的內容，由大到小排列，並說明每一項由誰使用。哪些可以移除？刪除任何內容之前請先問我。"
+    },
     "empty": "這裡沒有大型檔案",
     "actions": {
         "delete": "刪除",

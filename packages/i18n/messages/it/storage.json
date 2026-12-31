@@ -19,6 +19,7 @@
         "uploads": "Caricamenti della chat",
         "caches": "Cache",
         "logs": "Log",
+        "home": "Programmi e altri file",
         "system": "Sistema"
     },
     "hints": {
@@ -28,7 +29,8 @@
         "uploads": "File inviati nelle chat",
         "caches": "Download di installazione, riscaricati quando servono",
         "logs": "Ciò che hanno scritto l'engine e i comandi",
-        "system": "L'engine e il sistema operativo"
+        "home": "Aggiunti dai tuoi coworker fuori dalle loro cartelle",
+        "system": "Sistema operativo, {brand} e programmi installati"
     },
     "parts": {
         "files": "File",
@@ -39,7 +41,11 @@
     },
     "coworkerCount": "{count, plural, one {# coworker} other {# coworker}}",
     "grew": "{size} questa settimana",
-    "systemLocked": "Serve alla macchina",
+    "home": {
+        "split": "Sistema operativo {os} · {brand} {rerun}",
+        "ask": "{named, select, yes {Chiedi a {name}} other {Chiedi al Chief of Staff}}",
+        "prompt": "Elenca ciò che i nostri coworker hanno installato o lasciato sulla macchina fuori dalle loro cartelle, dal più grande al più piccolo, con chi usa ogni elemento. Cosa possiamo rimuovere? Chiedimelo prima di eliminare qualcosa."
+    },
     "empty": "Niente di grande qui",
     "actions": {
         "delete": "Elimina",

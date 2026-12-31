@@ -167,6 +167,7 @@
             "uploads": "Archivos del chat",
             "caches": "Cachés",
             "logs": "Logs",
+            "home": "Programas y otros archivos",
             "system": "Sistema"
         },
         "hints": {
@@ -176,6 +177,7 @@
             "uploads": "Archivos enviados en los chats",
             "caches": "Descargas de instalación, se vuelven a bajar si hace falta",
             "logs": "Lo que escribieron el engine y los comandos",
+            "home": "Añadidos por tus coworkers fuera de sus carpetas",
             "system": "Necesario para que funcione la máquina"
         },
         "parts": {

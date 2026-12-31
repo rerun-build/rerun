@@ -19,6 +19,7 @@
         "uploads": "Unggahan chat",
         "caches": "Cache",
         "logs": "Log",
+        "home": "Program dan file lain",
         "system": "Sistem"
     },
     "hints": {
@@ -28,7 +29,8 @@
         "uploads": "File yang dikirim di chat",
         "caches": "Unduhan instalasi, diambil lagi saat perlu",
         "logs": "Yang ditulis engine dan perintah",
-        "system": "Engine dan sistem operasi"
+        "home": "Ditambahkan coworker Anda di luar folder mereka",
+        "system": "Sistem operasi, {brand}, dan program yang terpasang"
     },
     "parts": {
         "files": "File",
@@ -39,7 +41,11 @@
     },
     "coworkerCount": "{count, plural, other {# coworker}}",
     "grew": "{size} minggu ini",
-    "systemLocked": "Diperlukan untuk menjalankan mesin",
+    "home": {
+        "split": "Sistem operasi {os} · {brand} {rerun}",
+        "ask": "{named, select, yes {Tanya {name}} other {Tanya Chief of Staff}}",
+        "prompt": "Buat daftar apa saja yang dipasang atau ditinggalkan coworker kita di mesin di luar folder mereka, dari yang terbesar, beserta siapa yang memakainya. Mana yang bisa kita hapus? Tanya saya dulu sebelum menghapus apa pun."
+    },
     "empty": "Tidak ada yang besar di sini",
     "actions": {
         "delete": "Hapus",

@@ -17,7 +17,7 @@ export function StorageView(props: StorageViewProps) {
     return <StoragePage {...props} storage={props.storage} />
 }
 
-function StoragePage({ storage, manage, onFree, freeDisabledReason }: StorageViewProps & { storage: MachineStorage }) {
+function StoragePage({ storage, manage, onFree, freeDisabledReason, onAskChief }: StorageViewProps & { storage: MachineStorage }) {
     const t = useTranslations('storage.disk')
     const totals = storageKindTotals(storage)
     const confirm = useFreeConfirm(onFree)
@@ -36,7 +36,7 @@ function StoragePage({ storage, manage, onFree, freeDisabledReason }: StorageVie
                     </PanelSection>
                     <FreeNow storage={storage} onFree={confirm.ask} />
                     <MakeRoom storage={storage} onFree={confirm.ask} />
-                    <KindList storage={storage} onFree={confirm.ask} />
+                    <KindList storage={storage} onFree={confirm.ask} onAskChief={onAskChief} />
                 </div>
                 <LargestFiles storage={storage} onFree={confirm.ask} />
                 {confirm.dialog}

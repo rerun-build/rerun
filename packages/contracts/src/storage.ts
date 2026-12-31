@@ -1,8 +1,9 @@
 import { z } from 'zod'
 import { CHART_FALLBACK_COLOR, CHART_PALETTE } from './chart-palette.js'
 
-// What the disk of the machine holds, place by place, as the engine measures it (GET /storage).
-export const STORAGE_KINDS = ['coworker', 'uploads', 'shared', 'brain', 'caches', 'logs', 'system'] as const
+// What the disk of the machine holds, place by place, as the engine measures it (GET /storage). `home`:
+// what the coworkers left in the home of the engine's account, outside their own folders.
+export const STORAGE_KINDS = ['coworker', 'uploads', 'shared', 'brain', 'caches', 'logs', 'home', 'system'] as const
 export const storageKindSchema = z.enum(STORAGE_KINDS)
 export type StorageKind = z.infer<typeof storageKindSchema>
 
@@ -14,6 +15,7 @@ const STORAGE_KIND_COLORS: Record<StorageKind, string> = {
     uploads: CHART_PALETTE[3],
     caches: CHART_PALETTE[2],
     logs: CHART_PALETTE[7],
+    home: CHART_PALETTE[1],
     system: CHART_FALLBACK_COLOR,
 }
 
@@ -64,6 +66,9 @@ export const storagePlaceSchema = z.object({
     largest: z.array(storageItemSchema),
     // A cache or the logs: emptied in one click, nothing of the coworkers' work is lost.
     clearable: z.boolean(),
+    // Of the system: what Rerun itself weighs, the rest being the operating system. Absent where the
+    // home is not measured either: the system then holds it too.
+    rerunBytes: z.number().optional(),
 })
 export type StoragePlace = z.infer<typeof storagePlaceSchema>
 
