@@ -10,8 +10,8 @@ import type { SessionTab } from '@/hooks/useSessionTabs'
 // The Chief of Staff's "+" used to swap the thread on screen for the new one: its bar only ever held
 // General and the conversation on screen, where a coworker's keeps every thread opened.
 
-type TabsProps = { rename: SessionRename; tabs: SessionTab[]; activeIndex: number; onSelect: (index: number) => void; onClose: (index: number) => void; onCreate: () => void }
-const bar = vi.hoisted(() => ({ props: null as TabsProps | null, workspaceId: 1, generalId: null as string | null }))
+type TabsProps = { rename: SessionRename; tabs: SessionTab[]; activeIndex: number; onSelect: (index: number) => void; onClose: (index: number) => void; onCreate: () => void; onArchive: (index: number) => void }
+const bar = vi.hoisted(() => ({ props: null as TabsProps | null, workspaceId: 1, generalId: null as string | null, archive: vi.fn() }))
 
 vi.mock('@/components/agent/sheet/OpenChatsTabs', () => ({
     OpenChatsTabs: (props: TabsProps) => {
@@ -19,6 +19,7 @@ vi.mock('@/components/agent/sheet/OpenChatsTabs', () => ({
         return null
     },
 }))
+vi.mock('@/hooks/useArchiveConversation', () => ({ useArchiveConversation: () => bar.archive }))
 vi.mock('@/app/api/_actions/session.actions', () => ({ renameSessionAction: vi.fn(async () => true), listArchivedAgentSessionsAction: vi.fn() }))
 vi.mock('@/stores/board.store', () => ({ useBoardStore: { getState: () => ({ selectAgent: vi.fn(), selectSpace: vi.fn() }) } }))
 vi.mock('@/lib/foreman-open', () => ({ rememberForemanOpen: vi.fn() }))
@@ -131,6 +132,16 @@ describe('the Chief of Staff tabs', () => {
     })
 
     // The tab reads its title in the list, which the sessions channel brings half a second later.
+    it('archives a thread from its tab, and only closes a "New conversation" the hub never heard of', () => {
+        act(() => useForemanStore.getState().openThread('thread-1'))
+        press(props => props.onArchive(1))
+        expect(bar.archive).toHaveBeenCalledExactlyOnceWith('thread-1')
+        press(props => props.onCreate())
+        press(props => props.onArchive(2))
+        expect(bar.archive).toHaveBeenCalledTimes(1)
+        expect(bar.props!.tabs.map(tab => tab.id)).toEqual([null, 'thread-1'])
+    })
+
     it('writes a title renamed from its tab into the list at once', async () => {
         useForemanThreadsStore.setState({ conversations: [{ id: 'thread-1', title: 'Quarterly review', kind: 'thread' } as Conversation] })
         await act(async () => bar.props!.rename.submit('thread-1', 'Pipeline'))

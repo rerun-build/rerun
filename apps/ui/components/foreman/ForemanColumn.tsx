@@ -47,6 +47,7 @@ import { useQueuedMessage } from '@/hooks/useQueuedMessage'
 import { useQueuedFlush } from '@/hooks/useQueuedFlush'
 import { classifyChatError, resumesByItself, unwrapChatError } from '@/lib/chat-error'
 import { cn } from '@/lib/utils'
+import { useConversationGone } from '@/lib/chat/conversation-gone'
 import type { MessageAction } from '@/lib/chat/message-actions'
 import { mergeQueued, shouldFlush, shouldKeepQueue } from '@/lib/chat/queued-message'
 import { KICKOFF_MARKER } from '@/lib/foreman/kickoff-marker'
@@ -209,6 +210,7 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
         },
         [conversations, inThread, sessionId, backToGeneral]
     )
+    useConversationGone(threadGone)
     const threadOnScreen = useMemo(() => {
         if (!inThread) return null
         // An archived thread opened from the Archived section is not among the threads in use.

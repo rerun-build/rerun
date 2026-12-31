@@ -7,6 +7,7 @@ import { toast } from 'sonner'
 
 import { useMarkUnread } from '@/components/agent/sheet/SessionRename'
 import { useForemanVisible } from '@/components/foreman/useForemanVisible'
+import { useArchiveConversation } from '@/hooks/useArchiveConversation'
 import { useErrorText } from '@/hooks/useErrorText'
 import { useForemanName } from '@/hooks/useForemanName'
 import { useForemanRowId } from '@/hooks/useForemanRowId'
@@ -50,6 +51,7 @@ export function useWorkspaceConversations(routines: boolean): WorkspaceConversat
     const viewing = useUnseenRunsStore(s => s.viewing)
     const unseenRuns = useCountedUnseenRuns(foremanId ?? null)
     const rows = useWorkspaceConversationsStore(s => s.rows)
+    const leaving = useWorkspaceConversationsStore(s => s.leaving)
     const agentIds = agents
         .map(agent => agent.id)
         .sort()
@@ -71,7 +73,7 @@ export function useWorkspaceConversations(routines: boolean): WorkspaceConversat
         const names = new Map(agents.map(agent => [agent.id, agent.name]))
         const unseen = new Set(unseenRuns.map(run => run.session_id))
         return [...rows.values()]
-            .filter(row => row.agent_id === foremanId || names.has(row.agent_id))
+            .filter(row => !leaving.has(row.id) && (row.agent_id === foremanId || names.has(row.agent_id)))
             .sort(byLastUpdate)
             .map(row => {
                 const foreman = row.agent_id === foremanId
@@ -89,7 +91,7 @@ export function useWorkspaceConversations(routines: boolean): WorkspaceConversat
                     updatedAt: row.updated_at,
                 }
             })
-    }, [rows, agents, unseenRuns, viewing, foremanId, foremanName])
+    }, [rows, leaving, agents, unseenRuns, viewing, foremanId, foremanName])
 }
 
 export function usePinnedConversationIds(conversations: readonly WorkspaceConversation[] | null): string[] {
@@ -101,6 +103,7 @@ export function usePinnedConversationIds(conversations: readonly WorkspaceConver
 export function useConversationActions(pinnedIds: readonly string[]) {
     const errorText = useErrorText()
     const markUnread = useMarkUnread()
+    const archive = useArchiveConversation()
     return (conversation: WorkspaceConversation): ConversationActions => {
         const pinned = pinnedIds.includes(conversation.id)
         return {
@@ -110,6 +113,8 @@ export function useConversationActions(pinnedIds: readonly string[]) {
                 if (refused) toast.error(errorText(refused))
             },
             onMarkUnread: conversation.unread ? undefined : () => void markUnread(conversation.id),
+            onArchive: conversation.general ? undefined : () => void archive(conversation.id),
+            working: conversation.state === 'working',
         }
     }
 }

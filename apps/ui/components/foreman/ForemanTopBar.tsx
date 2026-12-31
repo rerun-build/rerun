@@ -9,10 +9,12 @@ import { OpenChatsTabs } from '@/components/agent/sheet/OpenChatsTabs'
 import { useSessionRename } from '@/components/agent/sheet/SessionRename'
 import { CloseRunningTabDialog } from '@/components/dialogs/CloseRunningTabDialog'
 import type { ForemanTabs } from '@/components/foreman/useForemanTabs'
+import { useArchiveConversation } from '@/hooks/useArchiveConversation'
 import { isGeneralTab } from '@/hooks/useSessionTabs'
 import { useCountedUnseenSessionIds } from '@/hooks/useUnseenGroups'
 import { isTypingTarget } from '@/lib/typing-target'
 import { cn } from '@/lib/utils'
+import { useForemanStore } from '@/stores/foreman.store'
 import { useForemanThreadsStore } from '@/stores/foreman-threads.store'
 
 type ForemanTopBarProps = {
@@ -61,6 +63,15 @@ export function ForemanTopBar({ conversations, onNewTask, start, history, end, o
         [tabs, rowById, close]
     )
 
+    // A "New conversation" the hub has not written down yet has nothing to archive: its tab closes.
+    const draftId = useForemanStore(state => state.draftId)
+    const archiveConversation = useArchiveConversation()
+    const archive = (index: number) => {
+        const id = tabs[index]?.id
+        if (!id || (id === draftId && !rowById.has(id))) close(index)
+        else void archiveConversation(id)
+    }
+
     // Cmd/Ctrl+Backspace closes the thread on screen, outside a field where it deletes the last word.
     useEffect(() => {
         if (!active) return
@@ -92,7 +103,7 @@ export function ForemanTopBar({ conversations, onNewTask, start, history, end, o
         <div onPointerDown={onDragPointerDown} className={cn('relative z-10 flex min-h-12 shrink-0 items-end gap-1 px-2 [--accent:var(--shell-hover)] *:not-data-[slot=tabs]:mb-1.5', onDragPointerDown && 'md:cursor-grab')}>
             {start}
             <div data-slot="tabs" className="min-w-0 flex-1">
-                <OpenChatsTabs look="browser" tabs={shownTabs} activeIndex={activeIndex} onSelect={index => { show(index); onConversation?.() }} onClose={requestClose} onCloseOthers={index => closeOthers(index, tab => !!tab.id && rowById.get(tab.id)?.status === 'working')} onCreate={() => { onNewTask(); onConversation?.() }} onMove={move} rename={rename} titlesRead={titlesRead} statusOf={tab => (tab.id ? rowById.get(tab.id)?.status : undefined)} unseenIds={unseenIds} onResetGeneral={onResetGeneral} />
+                <OpenChatsTabs look="browser" tabs={shownTabs} activeIndex={activeIndex} onSelect={index => { show(index); onConversation?.() }} onClose={requestClose} onCloseOthers={index => closeOthers(index, tab => !!tab.id && rowById.get(tab.id)?.status === 'working')} onArchive={archive} onCreate={() => { onNewTask(); onConversation?.() }} onMove={move} rename={rename} titlesRead={titlesRead} statusOf={tab => (tab.id ? rowById.get(tab.id)?.status : undefined)} unseenIds={unseenIds} onResetGeneral={onResetGeneral} />
             </div>
             {history}
             {end}

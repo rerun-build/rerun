@@ -19,7 +19,7 @@ const row = (agentId: string, sessionId: string | null, updatedAt: string | null
     last_message_author_id: null,
     ...patch,
 })
-const live = (id: string, agentId: string, updated_at: string, patch: Record<string, unknown> = {}) => ({ id, agent_id: agentId, title: id, status: 'idle' as const, updated_at, last_message: null, last_message_from: null, last_message_author_id: null, ...patch })
+const live = (id: string, agentId: string, updated_at: string, patch: Record<string, unknown> = {}) => ({ id, agent_id: agentId, title: id, status: 'idle' as const, updated_at, last_message: null, last_message_from: null, last_message_author_id: null, archived_at: null, ...patch })
 const answer = (data: unknown) => Promise.resolve({ data, error: null })
 
 beforeEach(() => {
@@ -51,6 +51,16 @@ describe('coworker previews', () => {
         expect(useCoworkerPreviewsStore.getState().byAgent.a.sessionId).toBe('s1')
         useCoworkerPreviewsStore.getState().applySession(live('s2', 'a', '2026-11-13T11:00:00.123456+00:00', { last_message: 'hi', last_message_from: 'user', last_message_author_id: 'me' }))
         expect(useCoworkerPreviewsStore.getState().byAgent.a).toMatchObject({ sessionId: 's2', lastMessage: { text: 'hi', from: 'user', authorId: 'me' } })
+    })
+
+    it('goes back to the conversation before the one that was archived', async () => {
+        rpc.mockReturnValueOnce(answer([row('a', 's1', '2026-11-13T10:00:00+00:00')]))
+        await useCoworkerPreviewsStore.getState().load(7)
+        useCoworkerPreviewsStore.getState().applySession(live('other', 'a', '2026-11-13T11:00:00+00:00', { archived_at: '2026-11-13T11:00:00+00:00' }))
+        expect(useCoworkerPreviewsStore.getState().byAgent.a.sessionId).toBe('s1')
+        rpc.mockReturnValueOnce(answer([row('a', 's0', '2026-11-13T09:00:00+00:00')]))
+        useCoworkerPreviewsStore.getState().applySession(live('s1', 'a', '2026-11-13T11:00:00+00:00', { archived_at: '2026-11-13T11:00:00+00:00' }))
+        await vi.waitFor(() => expect(useCoworkerPreviewsStore.getState().byAgent.a?.sessionId).toBe('s0'))
     })
 
     it('keeps a row the channel delivered while the read was in flight', async () => {

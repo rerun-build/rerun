@@ -7,7 +7,7 @@ import { CONTEXT_KIT, DROPDOWN_KIT, type MenuKit } from '@/components/agent/Cowo
 import { Button } from '@/components/ui/button'
 import { ContextMenu, ContextMenuContent, ContextMenuTrigger } from '@/components/ui/context-menu'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
-import { CircleIcon, EllipsisIcon, PinIcon } from '@/lib/icons'
+import { ArchiveIcon, CircleIcon, EllipsisIcon, PinIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 
 export type ConversationActions = {
@@ -15,10 +15,15 @@ export type ConversationActions = {
     onTogglePin: () => void
     // Undefined on one already unread.
     onMarkUnread?: () => void
+    // Undefined on General, which is never archived.
+    onArchive?: () => void
+    // Archiving one that still works stops it first.
+    working: boolean
 }
 
-function ConversationMenuItems({ actions, kit: { Item } }: { actions: ConversationActions; kit: MenuKit }) {
+function ConversationMenuItems({ actions, kit: { Item, Separator } }: { actions: ConversationActions; kit: MenuKit }) {
     const t = useTranslations('workspaceView.tile')
+    const tList = useTranslations('agent.agentChatsList')
     const tSession = useTranslations('agent.sessionRename')
     return (
         <>
@@ -30,6 +35,15 @@ function ConversationMenuItems({ actions, kit: { Item } }: { actions: Conversati
                 <CircleIcon className="size-4" />
                 {tSession('markUnread')}
             </Item>
+            {actions.onArchive && (
+                <>
+                    <Separator />
+                    <Item onSelect={actions.onArchive} className="gap-2 whitespace-nowrap">
+                        <ArchiveIcon className="size-4" />
+                        {actions.working ? tList('stopAndArchive') : tList('archive')}
+                    </Item>
+                </>
+            )}
         </>
     )
 }

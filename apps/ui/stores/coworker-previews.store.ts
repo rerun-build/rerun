@@ -25,7 +25,7 @@ type CoworkerPreviewsState = {
     loaded: boolean
     load: (workspaceId: number) => Promise<void>
     reload: () => Promise<void>
-    applySession: (row: Pick<SessionRow, 'id' | 'agent_id' | 'title' | 'status' | 'updated_at' | 'last_message' | 'last_message_from' | 'last_message_author_id'>) => void
+    applySession: (row: Pick<SessionRow, 'id' | 'agent_id' | 'title' | 'status' | 'updated_at' | 'last_message' | 'last_message_from' | 'last_message_author_id' | 'archived_at'>) => void
     reset: () => void
 }
 
@@ -86,6 +86,14 @@ export const useCoworkerPreviewsStore = create<CoworkerPreviewsState>((set, get)
 
     applySession: row => {
         if (get().workspaceId === null) return
+        // Archiving dates the row to now: it would read as the latest thing said.
+        if (row.archived_at) {
+            if (get().byAgent[row.agent_id]?.sessionId !== row.id) return
+            const byAgent = { ...get().byAgent }
+            delete byAgent[row.agent_id]
+            set({ byAgent })
+            return void get().reload()
+        }
         const preview = previewOf(row.id, row)
         if (!preview || !isNewer(preview, get().byAgent[row.agent_id])) return
         set(state => ({ byAgent: { ...state.byAgent, [row.agent_id]: preview } }))

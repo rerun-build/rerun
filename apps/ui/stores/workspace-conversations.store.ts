@@ -17,6 +17,8 @@ type WorkspaceConversationsState = {
     rows: ReadonlyMap<string, WorkspaceConversationRow> | null
     // What the person pinned, in order; null until the first read.
     pins: readonly string[] | null
+    // Being archived: out of the list at once, held until the server answers.
+    leaving: ReadonlySet<string>
     before: string | null
     failed: boolean
     loadingOlder: boolean
@@ -29,9 +31,10 @@ type WorkspaceConversationsState = {
     applySession: (row: WorkspaceConversationRow) => void
     forget: (id: string) => void
     setPinned: (pin: string, pinned: boolean) => Promise<Refusal | null>
+    setLeaving: (id: string, leaving: boolean) => void
 }
 
-const CLOSED = { scope: null, rows: null, pins: null, before: null, failed: false, loadingOlder: false, olderFailed: false }
+const CLOSED = { scope: null, rows: null, pins: null, leaving: new Set<string>(), before: null, failed: false, loadingOlder: false, olderFailed: false }
 
 const isOlder = (row: WorkspaceConversationRow, held: WorkspaceConversationRow | undefined) => !!held && Date.parse(row.updated_at) < Date.parse(held.updated_at)
 
@@ -174,5 +177,12 @@ export const useWorkspaceConversationsStore = create<WorkspaceConversationsState
             set({ pins: result.ok ? result.pins : pins })
         }
         return result.ok ? null : result
+    },
+
+    setLeaving: (id, leaving) => {
+        const next = new Set(get().leaving)
+        if (leaving) next.add(id)
+        else next.delete(id)
+        set({ leaving: next })
     },
 }))

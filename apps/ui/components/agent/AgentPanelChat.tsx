@@ -1,7 +1,9 @@
 'use client'
 
 import { renameSessionAction } from '@/app/api/_actions/session.actions'
+import { useConversationGone } from '@/lib/chat/conversation-gone'
 import { fetchGeneralSession } from '@/lib/chat/session-snapshot'
+import { useArchiveConversation } from '@/hooks/useArchiveConversation'
 import { useOpenChatsSync } from '@/hooks/useOpenChatsSync'
 import { useAgentSetup } from '@/hooks/useAgentSetup'
 import { useAgentThreads } from '@/hooks/useAgentThreads'
@@ -254,6 +256,16 @@ export function AgentPanelChat({ agentId, agentName, selected, openSessionReques
         },
         [tabs, closeTab]
     )
+    const archiveConversation = useArchiveConversation()
+    const archiveTab = (index: number) => {
+        const sessionId = tabs[index]?.id
+        if (sessionId) void archiveConversation(sessionId)
+    }
+    const closeTabOf = (sessionId: string) => {
+        const index = tabs.findIndex(tab => tab.id === sessionId)
+        if (index >= 0) closeTab(index)
+    }
+    useConversationGone(closeTabOf)
     const closeOtherThreads = useCallback((index: number) => closeOtherTabs(index, isWorking), [closeOtherTabs])
 
     // The tab takes the new title at once: the sessions channel brings it too, to every other client.
@@ -327,7 +339,7 @@ export function AgentPanelChat({ agentId, agentName, selected, openSessionReques
     })
 
     const onFrame = surfaceClassName !== undefined
-    const openChatsTabs = <OpenChatsTabs look={onFrame ? 'browser' : 'chip'} tabs={tabs} activeIndex={activeIndex} onSelect={selectTab} onClose={requestCloseTab} onCloseOthers={closeOtherThreads} onCreate={createNew} onMove={moveTab} rename={tabRename} titlesRead={sessionTabs.hubRevision} unseenIds={unseenIds} onResetGeneral={generalWorking ? undefined : generalReset.request} />
+    const openChatsTabs = <OpenChatsTabs look={onFrame ? 'browser' : 'chip'} tabs={tabs} activeIndex={activeIndex} onSelect={selectTab} onClose={requestCloseTab} onCloseOthers={closeOtherThreads} onArchive={archiveTab} onCreate={createNew} onMove={moveTab} rename={tabRename} titlesRead={sessionTabs.hubRevision} unseenIds={unseenIds} onResetGeneral={generalWorking ? undefined : generalReset.request} />
     // Closing sets `chats` to null while the popover is still fading out: its list stays on the last filter until it has left.
     const [lastChats, setLastChats] = useState(chats)
     if (chats && chats !== lastChats) setLastChats(chats)
@@ -344,10 +356,7 @@ export function AgentPanelChat({ agentId, agentName, selected, openSessionReques
                 onCloseChats()
             }}
             onRename={renameSession}
-            onThreadGone={sessionId => {
-                const index = tabs.findIndex(tab => tab.id === sessionId)
-                if (index >= 0) closeTab(index)
-            }}
+            onThreadGone={closeTabOf}
             onCreateNew={() => {
                 createNew()
                 onCloseChats()
